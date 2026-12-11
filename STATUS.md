@@ -18,6 +18,8 @@ All 107 frozen Taiwan and retained rule cases, 8 scoped Japan cases, 6 repair ca
 
 The model checks scoped requirements for endorsed reporting, using records of operative FSC instruments and standard publication lineage. Both official inventory links returned publisher security denials. Exact period-matched local editions require an authorized dated inventory or written FSC confirmation. GRI access and rights, broader IFRS integration rights, and qualified practitioner review remain open. The packages identify where authenticated company evidence would be required. [Endorsement evidence and resumption](cases/taiwan/law/endorsement-evidence.json) · [Live task queue](research/tasks.jsonl)
 
+The original Gazette order confirms that the separately published SFB inventory controls exact sustainability editions. Both companies’ domestic statements provide a separate dated view of their FSC-endorsed financial reporting basis. The 2026 interim notes show the distinction between IFRS 18’s IASB effective date and Taiwan application. [Gazette and issuer evidence](cases/taiwan/law/endorsement-followup.json)
+
 ## Prior U.S. reporting release
 
 The reporting expansion is on `codex/world-standards-engine-mission` in [draft PR #1](https://github.com/andydrewie/world-standards-engine/pull/1). The reviewed implementation is [`86c39c9`](https://github.com/andydrewie/world-standards-engine/commit/86c39c991d87c33a53e194ba9997d963eede50b7). The original release at `330fdfe` remains in branch history. [Observed GitHub Actions run](https://github.com/andydrewie/world-standards-engine/actions/runs/48836573840)

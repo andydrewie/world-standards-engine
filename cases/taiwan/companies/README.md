@@ -13,6 +13,8 @@ Both calendar FY2025 SEC submissions are Form 20-Fs and identify IFRS Accounting
 
 The separate processor adapter validates the original document and its taxonomy graph, including issuer extensions. The package verifier checks selected lexical assertions and source bytes. [Arelle profiles and validation](../../../adapters/company_ixbrl/README.md)
 
+The domestic audited FY2025 and reviewed 2026 interim reports disclose the Taiwanese basis and their own reporting boundaries. Both 2026 interim reports describe IFRS 18 as FSC-endorsed and distinguish Taiwan's FY2028 application from the IASB's 2027 effective date. These disclosures support the edition investigation at their issuer and period scope. [Domestic primary source records](../law/endorsement-followup.json)
+
 ## Sustainability comparability
 
 **UMC.** Page 214 of the FY2025 Sustainability Report presents 82.3% in FY2024 and 85.6% in FY2025 for sustainable products as a percentage of total revenue. The reported FY2022–FY2024 values cover UMC. The FY2025 population expands to UMC and HJ, USCXM, Wavetek, and USJC. A comparable trend requires evidence that reconciles that reporting population. SGS assurance covers specified FY2025 information. The report’s GRI Content Index marks the KPI, and the separate assurance statement specifies its own scope and limitations. This example concerns comparability. [UMC original-language sustainability reporting library](https://www.umc.com/zh-TW/Download/corporate_sustainability_reports)

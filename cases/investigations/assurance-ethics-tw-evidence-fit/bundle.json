@@ -288,7 +288,7 @@
   "interpretations": [
     {
       "id": "wse.int.tw.assurance.document-available",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "Scoped signed assurance document",
       "titleZhHant": "範圍明確的已簽署確信意見",
       "sourceRefs": [
@@ -303,12 +303,14 @@
       "proposition": "The dated original must be inspectable, known by the cutoff and issued by the assessment action. Other reports referring to the engagement leave absence of the selected document unresolved.",
       "review": {
         "status": "research",
-        "practitionerStatus": "pending"
+        "practitionerStatus": "pending",
+        "machineReviewer": "Codex /root/facilities",
+        "machineReviewedAt": "2026-12-11T19:40:22Z"
       }
     },
     {
       "id": "wse.int.tw.assurance.direct-verification",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "Direct greenhouse-gas verification",
       "titleZhHant": "溫室氣體原始資料查證",
       "sourceRefs": [
@@ -323,12 +325,14 @@
       "proposition": "A known exclusion of underlying verification makes an umbrella report ineligible as direct verification evidence. Check the scoped verification opinion rather than treating transcription or a pointer as direct verification.",
       "review": {
         "status": "research",
-        "practitionerStatus": "pending"
+        "practitionerStatus": "pending",
+        "machineReviewer": "Codex /root/facilities",
+        "machineReviewedAt": "2026-12-11T19:40:22Z"
       }
     },
     {
       "id": "wse.int.tw.assurance.subject",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "Issuer, metric and measured amount",
       "titleZhHant": "發行人、指標及衡量值",
       "sourceRefs": [
@@ -343,12 +347,14 @@
       "proposition": "A selected claim must identify the issuer and Scope 1 and, where measured, the exact amount and unit. A report-level subject does not supply these direct scope elements.",
       "review": {
         "status": "research",
-        "practitionerStatus": "pending"
+        "practitionerStatus": "pending",
+        "machineReviewer": "Codex /root/facilities",
+        "machineReviewedAt": "2026-12-11T19:40:22Z"
       }
     },
     {
       "id": "wse.int.tw.assurance.period",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "Reporting period",
       "titleZhHant": "報告期間",
       "sourceRefs": [
@@ -363,12 +369,14 @@
       "proposition": "The subject period is compared independently of signing and observation dates. Earlier or later assurance cannot be transferred into this claim.",
       "review": {
         "status": "research",
-        "practitionerStatus": "pending"
+        "practitionerStatus": "pending",
+        "machineReviewer": "Codex /root/facilities",
+        "machineReviewedAt": "2026-12-11T19:40:22Z"
       }
     },
     {
       "id": "wse.int.tw.assurance.boundary",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "Verified sites and entities",
       "titleZhHant": "查證場址及實體",
       "sourceRefs": [
@@ -383,12 +391,14 @@
       "proposition": "The entity and site boundary must agree with the selected scoped claim. Group descriptions and unchanged numerical values do not by themselves support a different population.",
       "review": {
         "status": "research",
-        "practitionerStatus": "pending"
+        "practitionerStatus": "pending",
+        "machineReviewer": "Codex /root/facilities",
+        "machineReviewedAt": "2026-12-11T19:40:22Z"
       }
     },
     {
       "id": "wse.int.tw.assurance.criteria",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "Declared procedure and inventory criteria",
       "titleZhHant": "聲明的查證程序與盤查準則",
       "sourceRefs": [
@@ -403,12 +413,14 @@
       "proposition": "Compare the specific engagement procedure and inventory criteria stated on the signed evidence, separately from presentation and issuer reporting standards. This is a research evidence-fit rule and does not implement, adopt or assess conformance with the third-party standards.",
       "review": {
         "status": "research",
-        "practitionerStatus": "pending"
+        "practitionerStatus": "pending",
+        "machineReviewer": "Codex /root/facilities",
+        "machineReviewedAt": "2026-12-11T19:40:22Z"
       }
     },
     {
       "id": "wse.int.tw.assurance.level",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "Exact requested assurance level",
       "titleZhHant": "指定的確信程度",
       "sourceRefs": [
@@ -423,7 +435,9 @@
       "proposition": "This scoped evidence check requires the exact requested level as stated for Scope 1 under the selected engagement evidence. Other schemes and Scope 3 levels do not establish an equivalent label.",
       "review": {
         "status": "research",
-        "practitionerStatus": "pending"
+        "practitionerStatus": "pending",
+        "machineReviewer": "Codex /root/facilities",
+        "machineReviewedAt": "2026-12-11T19:40:22Z"
       }
     }
   ]

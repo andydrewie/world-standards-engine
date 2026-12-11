@@ -33,7 +33,7 @@
       "domains": [
         "facilities-local-operations"
       ],
-      "from": "2025-05-13"
+      "from": "2025-05-15"
     },
     {
       "id": "tw.fac.use.final-approval",
@@ -79,7 +79,7 @@
       "domains": [
         "facilities-local-operations"
       ],
-      "from": "2025-05-13"
+      "from": "2025-05-15"
     },
     {
       "id": "tw.fac.use.enforcement-response",
@@ -109,13 +109,13 @@
       "domains": [
         "facilities-local-operations"
       ],
-      "from": "2025-05-13"
+      "from": "2025-05-15"
     }
   ],
   "interpretations": [
     {
       "id": "wse.int.tw.fac.use.zoning-and-dossier",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "Conforming land use and building review",
       "titleZh": "土地容許使用與建築工作文件",
       "ruleId": "tw.fac.use.zoning-and-dossier",
@@ -130,10 +130,11 @@
         },
         {
           "sourceId": "wse.src.tw.building-use-regulations.20250513",
-          "sourceVersion": "1.0.0",
+          "sourceVersion": "1.1.0",
           "provisions": [
             "Articles 2–5",
-            "Annexes 3–4"
+            "Annexes 3–4",
+            "Article 11"
           ]
         },
         {
@@ -142,13 +143,21 @@
           "provisions": [
             "Point 7"
           ]
+        },
+        {
+          "sourceId": "wse.src.tw.central-regulation-standard-act.20040519",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Articles 13–14"
+          ]
         }
       ],
       "proposition": "Before switching use groups, check permitted land use, identify the original and proposed classes and complete the applicable building review. The New Taipei exemption also requires the City Planning and Development Department to confirm permitted land use.",
       "applicability": "An ordinary urban-plan site within New Taipei City, a historically authorized whole-floor C-2 warehouse, and its possible change to a G-2 general office. The fictional site is outside special building authorities, public-benefit facilities and mixed or partial-floor use.",
       "conditions": [
         "Use class is taken from the identified occupancy approval for the original whole floor. The proposed general office is compared with that class.",
-        "Article 74 requires original occupancy license or copy and a written statement for a changed-use application. Additional public-use filing elements and Annex 3–4 checks depend on the accepted site design."
+        "Article 74 requires original occupancy license or copy and a written statement for a changed-use application. Additional public-use filing elements and Annex 3–4 checks depend on the accepted site design.",
+        "This case package uses the national edition published on 13 May 2025 for actions from 15 May 2025, the third day from publication under Article 13. Earlier operative editions are outside this research case."
       ],
       "exceptions": [
         "The scoped exception concerns the change-of-use license; it retains the local planning confirmation and applicable fire review.",
@@ -165,7 +174,9 @@
         "status": "research-modeled",
         "author": "Codex Traditional Chinese source investigation",
         "practitionerStatus": "pending",
-        "operationalReliance": "not-approved"
+        "operationalReliance": "not-approved",
+        "machineReviewer": "Codex /root/assurance",
+        "machineReviewedAt": "2026-12-11T19:41:02Z"
       },
       "unresolvedQuestions": [
         "Whether real premises satisfy zoning, parking, fire/egress, accessibility and public-building documentation requires authority and practitioner review of the actual plans."
@@ -173,7 +184,7 @@
     },
     {
       "id": "wse.int.tw.fac.use.final-approval",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "Final change-of-use authorization before the change",
       "titleZh": "變更使用前取得最終核准",
       "ruleId": "tw.fac.use.final-approval",
@@ -187,11 +198,12 @@
         },
         {
           "sourceId": "wse.src.tw.building-use-regulations.20250513",
-          "sourceVersion": "1.0.0",
+          "sourceVersion": "1.1.0",
           "provisions": [
             "Articles 2–3",
             "Article 9",
-            "Annexes 1–2"
+            "Annexes 1–2",
+            "Article 11"
           ]
         },
         {
@@ -201,13 +213,21 @@
             "Point 7",
             "Annex 1 commercial-zone G-2 general office row"
           ]
+        },
+        {
+          "sourceId": "wse.src.tw.central-regulation-standard-act.20040519",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Articles 13–14"
+          ]
         }
       ],
       "proposition": "The owner or user needs a final changed-use license or final approval document from the municipal building authority before using a covered C-2 warehouse floor as a G-2 general office. Construction consent is an interim step and the construction route needs final inspection and approval.",
       "applicability": "An ordinary urban-plan site within New Taipei City, a historically authorized whole-floor C-2 warehouse, and its possible change to a G-2 general office. The fictional site is outside special building authorities, public-benefit facilities and mixed or partial-floor use.",
       "conditions": [
         "Match the final document to premises, authorized use, competent issuer and both proposed-use and evidence dates.",
-        "For the selected New Taipei commercial-zone row, the general office must be on floors one through fourteen and have strictly less than 500 m² to qualify on scale. Point 7 additionally requires confirmed permitted land use."
+        "For the selected New Taipei commercial-zone row, the general office must be on floors one through fourteen and have strictly less than 500 m² to qualify on scale. Point 7 additionally requires confirmed permitted land use.",
+        "This case package uses the national edition published on 13 May 2025 for actions from 15 May 2025, the third day from publication under Article 13. Earlier operative editions are outside this research case."
       ],
       "exceptions": [
         "A certified 500 m² floor is outside this row. The separate approved public-benefit pathway is out of scope. The narrowed example excludes an independent change of structures, fire protection, parking or other Article 8 items."
@@ -229,7 +249,9 @@
         "author": "Codex Traditional Chinese source investigation",
         "practitionerStatus": "pending",
         "operationalReliance": "not-approved",
-        "scope": "exemption"
+        "scope": "exemption",
+        "machineReviewer": "Codex /root/assurance",
+        "machineReviewedAt": "2026-12-11T19:41:02Z"
       },
       "unresolvedQuestions": [
         "The actual City determination and private permits are unavailable. Other districts, uses and competent authorities are unassessed."
@@ -237,7 +259,7 @@
     },
     {
       "id": "wse.int.tw.fac.use.enforcement-response",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "Respond to an issued corrective order",
       "titleZh": "辦理已發出改正命令",
       "ruleId": "tw.fac.use.enforcement-response",
@@ -248,13 +270,21 @@
           "provisions": [
             "Article 91 paragraph 1 subparagraph 1"
           ]
+        },
+        {
+          "sourceId": "wse.src.tw.central-regulation-standard-act.20040519",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Articles 13–14"
+          ]
         }
       ],
       "proposition": "When a real Article 91 corrective order has been issued after an actual unauthorized change, the owner or user must improve or complete the directed procedures by the specified deadline. Future deferral leaves that order in force unless separately resolved.",
       "applicability": "An ordinary urban-plan site within New Taipei City, a historically authorized whole-floor C-2 warehouse, and its possible change to a G-2 general office. The fictional site is outside special building authorities, public-benefit facilities and mixed or partial-floor use.",
       "conditions": [
         "The scenario must identify a dated observation of prior changed use and an actual order, rather than infer occurrence from a proposal or absence of papers.",
-        "For the scoped infringement the statute provides NT$60,000–300,000 plus an improvement or supplemental procedure deadline, with further possible consequences on continued use."
+        "For the scoped infringement the statute provides NT$60,000–300,000 plus an improvement or supplemental procedure deadline, with further possible consequences on continued use.",
+        "This case package uses the national edition published on 13 May 2025 for actions from 15 May 2025, the third day from publication under Article 13. Earlier operative editions are outside this research case."
       ],
       "exceptions": [
         "The enforcement risk of a proposed future action creates no applied penalty. This rule assesses order response evidence for the modeled occurrence only."
@@ -275,7 +305,9 @@
         "status": "research-modeled",
         "author": "Codex Traditional Chinese source investigation",
         "practitionerStatus": "pending",
-        "operationalReliance": "not-approved"
+        "operationalReliance": "not-approved",
+        "machineReviewer": "Codex /root/assurance",
+        "machineReviewedAt": "2026-12-11T19:41:02Z"
       },
       "unresolvedQuestions": [
         "Authority action, actual sanction, appeal or eventual remediation cost is determined outside the modeled workflow."
@@ -325,7 +357,7 @@
     },
     {
       "id": "wse.src.tw.building-use-regulations.20250513",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "title": "Regulations on Building Use Classification and Changes of Use",
       "titleZh": "建築物使用類組及變更使用辦法",
       "issuer": "Taiwan Ministry of the Interior",
@@ -341,9 +373,9 @@
       ],
       "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070141",
       "dates": {
-        "amended": "2025-05-13",
-        "reviewedThrough": "2026-12-11",
-        "amendedAndEffective": "2025-05-13"
+        "published": "2025-05-13",
+        "effective": "2025-05-15",
+        "reviewedThrough": "2026-12-11"
       },
       "acquisition": {
         "status": "acquired",
@@ -387,6 +419,14 @@
             "sizeBytes": 216880,
             "mediaType": "application/pdf",
             "role": "Annex 4, building review criteria"
+          },
+          {
+            "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=D0070141",
+            "acquiredAt": "2026-12-11T19:40:37Z",
+            "sha256": "38d4905077236acf3f4cd94964e1710a2ebd7aad2a1c34e7ca9251bb8976c38b",
+            "sizeBytes": 42023,
+            "mediaType": "text/html",
+            "role": "Official order history. Order 台內國字第1140805758號 amended Article 2 Annex 2 and specified no separate effective date."
           }
         ]
       },
@@ -441,6 +481,43 @@
             "sizeBytes": 475338,
             "mediaType": "application/pdf",
             "role": "Official Annex 1, scale and zoning matrix"
+          }
+        ]
+      },
+      "rights": {
+        "status": "government-legal-text-under-taiwan-copyright-act-article-9",
+        "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&flno=9",
+        "notes": "Official legal texts and legal annexes were inspected. This package records locators, raw-byte digests and independently authored summaries. Publisher pages, raw attachments and incorporated private materials are outside this package."
+      }
+    },
+    {
+      "id": "wse.src.tw.central-regulation-standard-act.20040519",
+      "version": "1.0.0",
+      "title": "Central Regulation Standard Act",
+      "titleZh": "中央法規標準法",
+      "issuer": "Republic of China (Taiwan) President; Ministry of Justice official publication",
+      "sourceType": "statute",
+      "authority": "Taiwan statute governing promulgation and legal effect of laws and regulations.",
+      "jurisdiction": "TW",
+      "language": "zh-Hant",
+      "provisions": [
+        "Articles 13–14"
+      ],
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030133",
+      "dates": {
+        "amended": "2004-05-19",
+        "reviewedThrough": "2026-12-11"
+      },
+      "acquisition": {
+        "status": "acquired",
+        "artifacts": [
+          {
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030133",
+            "acquiredAt": "2026-12-11T19:40:37Z",
+            "sha256": "57a6e66f8bd010ac651a027fb765f316e3d5357c80e408eacf1113d30fc3323e",
+            "sizeBytes": 54837,
+            "mediaType": "text/html",
+            "role": "Official consolidated Chinese law"
           }
         ]
       },

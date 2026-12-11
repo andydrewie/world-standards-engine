@@ -10,17 +10,18 @@ from wse.taiwan import assess, decision_brief
 LOCK = ROOT / "research/benchmark/taiwan-enterprise-workspace-v1.json"
 
 
-def score():
-    frozen_digest = LOCK.with_suffix(".sha256").read_text().strip()
-    if digest(LOCK.read_bytes()) != frozen_digest:
+def score(lock=LOCK):
+    frozen_digest = lock.with_suffix(".sha256").read_text().strip()
+    if digest(lock.read_bytes()) != frozen_digest:
         raise ValueError("Workspace benchmark differs from its frozen inputs")
-    frozen = load(LOCK)
+    frozen = load(lock)
     observations = []
     for case in frozen["cases"]:
         args = (case["company"], case["workflow"], case["overrides"])
         result = assess(*args)
         expected = case["expected"]
-        selected = next(option for option in result["alternatives"] if option["id"] == result["proposedAlternativeId"])
+        options = {option["id"]: option for option in result["alternatives"]}
+        selected = options[result["proposedAlternativeId"]]
         findings = {row["ruleId"]: row["evaluation"] for row in selected["findings"]}
         errors = []
         if result["status"] != expected["status"]:
@@ -28,8 +29,12 @@ def score():
         for key, value in expected["findings"].items():
             if findings.get(key) != value:
                 errors.append(f"{key}: expected {value}, observed {findings.get(key)}")
+        for identifier, status in expected.get("alternativeStatuses", {}).items():
+            actual = options[identifier]["status"]
+            if actual != status:
+                errors.append(f"{identifier}: expected {status}, observed {actual}")
         for identifier, rules in expected.get("alternativeFindings", {}).items():
-            option = next(option for option in result["alternatives"] if option["id"] == identifier)
+            option = options[identifier]
             actual = {row["ruleId"]: row["evaluation"] for row in option["findings"]}
             for key, value in rules.items():
                 if actual.get(key) != value:
@@ -72,9 +77,10 @@ def score():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--lock", type=Path, default=LOCK)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    result = score()
+    result = score(args.lock)
     output = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
     if args.output:
         with args.output.open("x", encoding="utf-8") as stream:

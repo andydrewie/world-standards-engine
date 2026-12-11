@@ -6,7 +6,9 @@ PREFIX = 'tw.fac.use.'
 REGULATION = 'wse.src.tw.building-use-regulations.20250513'
 CITY_DIRECTIONS = 'wse.src.tw.new-taipei.small-change-of-use.20220912'
 BUILDING_ACT = 'wse.src.tw.building-act.20220511'
-REVIEW_FROM = '2025-05-13'
+COMMENCEMENT_ACT = 'wse.src.tw.central-regulation-standard-act.20040519'
+PUBLISHED = '2025-05-13'
+EFFECTIVE = '2025-05-15'
 REVIEW_THROUGH = '2026-12-11'
 ISSUED = '2026-12-01'
 CHECKED = '2026-12-11'
@@ -56,7 +58,7 @@ def prepare(company, parameters):
     prior_operation = variant == 'operation-started'
     permit = inputs.get('permitRecord', 'not-issued' if prior_operation else 'missing')
     area = None if variant == 'exemption-unresolved' else 499 if variant == 'small-scale-exempt' else 500
-    reviewed = REVIEW_FROM <= min(action, knowledge) and max(action, knowledge) <= REVIEW_THROUGH
+    reviewed = (EFFECTIVE <= action <= REVIEW_THROUGH and PUBLISHED <= knowledge <= REVIEW_THROUGH)
     # The simulation fixes commercial zone, first floor and applicable planning confirmation.
     size_exemption = area < EXEMPTION_LIMIT_M2 if area is not None else None
     exemption_state = _state(size_exemption if new_taipei and reviewed else None)
@@ -96,6 +98,10 @@ def prepare(company, parameters):
              ('General office in the selected commercial zone, floors 1–14, strictly less than 500 m² and City confirmation of permitted land use.',
               '指定商業區內的一般辦公室，第 1 至 14 層，樓地板面積小於 500 平方公尺，並須經市府確認符合容許使用。'),
              'public-evidence', sourceId=CITY_DIRECTIONS),
+        _row('national-edition', ('National edition dates', '全國法規版本日期'),
+             (f'This edition was published on {PUBLISHED} and took effect on {EFFECTIVE} under Article 13.',
+              f'本版本於 {PUBLISHED} 發布，依中央法規標準法第 13 條於 {EFFECTIVE} 生效。'),
+             'public-evidence', sourceId=COMMENCEMENT_ACT),
         _row('dossier', ('Planning and design review', '土地使用與設計檢討'),
              ('Fictional City confirmation of permitted land use and applicable building review for the identified floor.',
               '假設市府確認該樓層符合土地容許使用及適用建築檢討。') if new_taipei else ('Competent authority and review documents unavailable.', '未取得主管機關及檢討文件。'),
@@ -125,7 +131,8 @@ def prepare(company, parameters):
              ('Obtain quotes for plans, inspections and any retrofit, plus relocation or deferral costs and schedule exposure.',
               '須估算圖說、查驗、必要改善、搬遷或延後的支出及時程影響。'), 'missing'),
     ]
-    return {'claims': claims, 'sources': [], 'gaps': gaps, 'hypothetical': True, 'evidence': {
+    return {'claims': claims, 'sources': [], 'gaps': gaps, 'hypothetical': True,
+            'coverageSourceIds': [REGULATION, COMMENCEMENT_ACT] if not reviewed else [], 'evidence': {
         'title': _pair('Facility decision evidence', '場址決策證據'),
         'sections': [{'id': 'route', 'title': _pair('Permitting route and simulation', '許可途徑與假設'), 'rows': facts},
                      {'id': 'private', 'title': _pair('Private and commercial evidence', '內部與商業證據'), 'rows': private}],

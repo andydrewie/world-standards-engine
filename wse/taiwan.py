@@ -447,6 +447,8 @@ def assess(company_id, workflow_id, overrides=None):
         contributor["sourceId"] for resolution in resolutions.values() for entry in resolution.values()
         for contributor in entry["contributors"] if contributor.get("sourceId") and contributor["state"] != "unknown"
     )
+    if decision_data:
+        source_refs.update(decision_data.get("coverageSourceIds", []))
     if operating and company["japanFacility"]["knownBy"] <= knowledge:
         source_refs.add(company["japanFacility"]["source"]["sourceId"])
     if reuse and report["state"] == "accepted":

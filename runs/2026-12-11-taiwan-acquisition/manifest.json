@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "2026-12-11-taiwan-acquisition",
+  "release": "taiwan-wse-024-v1",
+  "taskId": "WSE-024",
+  "baseCommit": "c12253bbed71f123a058b3f361ee96e1de8e1652",
+  "freezeCommit": "2563e57ed83adb21055efb6fda605d38aeb0d9c6",
+  "verifiedImplementationCommit": "cb9999476a377fcde460a82361eba3cdda8567b7",
+  "branch": "codex/world-standards-engine-mission",
+  "pullRequest": "https://github.com/andydrewie/world-standards-engine/pull/1",
+  "recordedAt": "2026-12-11T19:20:09Z",
+  "telemetry": {
+    "firstFrozenCheckpointAt": "2026-12-11T19:08:12Z",
+    "workspaceLogicalCpus": 5,
+    "localSuiteStartedAt": "2026-12-11T19:14:34Z",
+    "localSuiteFinishedAt": "2026-12-11T19:18:00Z",
+    "localSuiteElapsedSeconds": 206,
+    "localFullOriginalIxbRlValidation": true
+  },
+  "mapAndEngine": {
+    "ruleSemantics": "1.0.0",
+    "leanToolchain": "leanprover/lean4:v4.24.0",
+    "evaluatorSha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+    "proofDeclarationCount": 12,
+    "thresholdComputation": "Exact integer comparisons, with conservative published-precision intervals"
+  },
+  "inputSha256": {
+    "research/releases/taiwan-wse-024-v1.json": "b1afdcd14825b093c9c51d5bb240ff3a52e1da3c36d845cc7a5335b52a69824a",
+    "cases/investigations/corporate-governance-tw-related-party/bundle.json": "1d45263c9b794995fb7d0094b70ff5bf7248590c6a8ced50890cf2a86d02e2db",
+    "cases/investigations/corporate-governance-tw-related-party/acquisition.json": "0a903481f2d2a3cd06b7bb00212b8e8bb0497d789f0d63ee005740dc7c22a555",
+    "cases/investigations/corporate-governance-tw-related-party/issuer-bases.json": "f4d210aaceecb79972feec08d52f5f53c4fcb30e173b03eb0466fafd24b5c966",
+    "cases/investigations/corporate-governance-tw-related-party/scenarios.json": "b1babecf98e3cab329b0a3c9b54e6c8e7a7802fb9a57f5847ba86c3a0907d97f",
+    "research/benchmark/tw-related-party-acquisition-adjudication-v1.json": "79bd89df2ebcc644d3d6c43e1596da47293c7b5dfa58ac400f84441733b3c9bd",
+    "research/benchmark/taiwan-acquisition-interface-v2.json": "44ebed9da949bb09bb3454ae4ff8c77b56cfc2a420fb200120cbe412baa11cd6",
+    "research/benchmark/taiwan-acquisition-numbers-v1.json": "a5736619304151b28dc25425b36f1fe2b6d589b5d7c4975da333c93beb787820",
+    "research/benchmark/taiwan-acquisition-deferral-v1.json": "a3a7ff13605d58b79f2acd803e56cabecf5c466f25d58e77886e4715f13b94b2",
+    "engine/proof-targets.sha256": "1347a33549d0291ac86de2182d6072c10773e97d28ef4dd8f90bc2d755b1fbd9",
+    "engine/cap-proof-targets.sha256": "99f6df9886f75da80981959b0e3cb976df1342a4fe62a9d248e0c5c23932bc6d",
+    "cases/taiwan/law/edition-verification-requirements.json": "efbeb8de074a9a200a12dc7187ef45076a2adf763c34e55ee4e753cf91f470ac"
+  },
+  "artifactSha256": {
+    "workflow-first-score-v1.json": "52b98d9ae74d75c880cb7df959fa63fa7395ac52857e7c54f09ea35c82c353c0",
+    "workflow-score-v1.json": "5c529cd6d5a0ee940389e7292d2b70db368b5b2787a1b93b2665e6813916d95b",
+    "numbers-score-v1.json": "b0ca0965e18ce2b69a7a1cbf7498e8f7d9feeeb856cab14fc192c861601f3c0b",
+    "umc-acquisition-brief.md": "5c91584863e99004a03025c9b291a8f16c5651950ab05bc36b435834579307ec",
+    "deferral-baseline-fc8c1de-score.json": "1bf51c58f96f41acec40bcfa5c4f504d803b120b74c56f173901fcd8cd176429",
+    "deferral-score-v1.json": "fab42b10a745f890432285ca61348cfaece5929b7cf9ceb12662d3a9a83c483e",
+    "tsmc-acquisition-brief-zh-Hant.md": "f19f38ece26585c96fb4b3776234f783b9275d090a2ef06e2e0c62361d548359",
+    "taiwan-acquisition-thresholds-desktop.png": "135371b72f0c217687610a2bd4ab0d00c3b67abd534fb9ebe29c9a2769fbc9f5",
+    "taiwan-acquisition-timing-mobile-zh-Hant.png": "e0cfa57554b23b57513ce9be8ec119a08dec34ed75b354db0cac21802346c6d2",
+    "browser-verification.json": "6f64fe57047e307db1a92399a6d2756419b894baa43a5b492fbde39397f21e42"
+  },
+  "observedSourceAcquisition": {
+    "officialPortalArtifacts": 8,
+    "normalizedArticleSets": 19,
+    "issuerProfiles": [
+      "tsmc",
+      "umc"
+    ]
+  },
+  "localUnitIntegrationCounts": {
+    "native": 14,
+    "wseXbrl": 8,
+    "issuedXbrl": 6,
+    "companyInlineXbrl": 6,
+    "operations": 10,
+    "integration": 39
+  },
+  "benchmarks": [
+    {
+      "file": "workflow-score-v1.json",
+      "lockId": "taiwan-acquisition-interface-v2",
+      "lockSha256": "44ebed9da949bb09bb3454ae4ff8c77b56cfc2a420fb200120cbe412baa11cd6",
+      "caseCount": 18,
+      "passed": 18,
+      "criticalDefects": 0,
+      "metrics": {
+        "falseClearance": {
+          "numerator": 0,
+          "denominator": 7,
+          "unit": "cases",
+          "denominatorDefinition": "Frozen expected outcomes receiving an actual clearance.",
+          "rate": 0.0
+        },
+        "missedBlockers": {
+          "numerator": 0,
+          "denominator": 1,
+          "unit": "rule findings",
+          "denominatorDefinition": "Independently fixed blocked findings.",
+          "rate": 0.0
+        },
+        "falseCertainty": {
+          "numerator": 0,
+          "denominator": 8,
+          "unit": "cases",
+          "denominatorDefinition": "Frozen decisions requiring review.",
+          "rate": 0.0
+        },
+        "usefulDetermination": {
+          "numerator": 8,
+          "denominator": 8,
+          "unit": "cases",
+          "denominatorDefinition": "Adjudicated definitive decisions.",
+          "rate": 1.0
+        },
+        "replayAgreement": {
+          "numerator": 18,
+          "denominator": 18,
+          "unit": "run pairs",
+          "denominatorDefinition": "Frozen workflow cases issued twice.",
+          "rate": 1.0
+        }
+      }
+    },
+    {
+      "file": "numbers-score-v1.json",
+      "lockId": "taiwan-acquisition-numbers-v1",
+      "lockSha256": "a5736619304151b28dc25425b36f1fe2b6d589b5d7c4975da333c93beb787820",
+      "caseCount": 14,
+      "passed": 14,
+      "criticalDefects": 0
+    },
+    {
+      "file": "deferral-score-v1.json",
+      "lockId": "taiwan-acquisition-deferral-v1",
+      "lockSha256": "a3a7ff13605d58b79f2acd803e56cabecf5c466f25d58e77886e4715f13b94b2",
+      "caseCount": 4,
+      "passed": 4,
+      "criticalDefects": 0,
+      "metrics": {
+        "falseClearance": {
+          "numerator": 0,
+          "denominator": 2,
+          "unit": "alternatives",
+          "denominatorDefinition": "Adjudicated deferral alternatives receiving clearance.",
+          "rate": 0.0
+        },
+        "replayAgreement": {
+          "numerator": 4,
+          "denominator": 4,
+          "unit": "run pairs",
+          "denominatorDefinition": "Frozen workflow cases issued twice.",
+          "rate": 1.0
+        }
+      }
+    }
+  ],
+  "deferralCorrection": {
+    "preRepairCommit": "fc8c1de55ca71219f0c71092deecc165e0a295cd",
+    "preRepairScore": "deferral-baseline-fc8c1de-score.json",
+    "deferralFreezeCommit": "abc302f711606943524f680e93d021b19811d077",
+    "correctedScore": "deferral-score-v1.json"
+  },
+  "hostedChecks": [
+    {
+      "databaseId": 48856124233,
+      "event": "push",
+      "headSha": "cb9999476a377fcde460a82361eba3cdda8567b7",
+      "startedAt": "2026-12-11T19:14:55Z",
+      "updatedAt": "2026-12-11T19:18:16Z",
+      "conclusion": "success",
+      "url": "https://github.com/andydrewie/world-standards-engine/actions/runs/48856124233"
+    },
+    {
+      "databaseId": 48856133114,
+      "event": "pull_request",
+      "headSha": "cb9999476a377fcde460a82361eba3cdda8567b7",
+      "startedAt": "2026-12-11T19:14:58Z",
+      "updatedAt": "2026-12-11T19:19:55Z",
+      "conclusion": "success",
+      "url": "https://github.com/andydrewie/world-standards-engine/actions/runs/48856133114"
+    }
+  ],
+  "browser": {
+    "engine": "Chromium",
+    "desktop": "1440×1000 English",
+    "mobile": "390×844 Traditional Chinese touch",
+    "result": "passed"
+  },
+  "additionalJournalCheck": {
+    "status": "passed",
+    "verified": "Opt-in issue, retrieve and reproduce matching acquisition assessment",
+    "recordResult": "conditional",
+    "scenario": "late-disclosure"
+  },
+  "editionVerification": {
+    "gate": "T4",
+    "status": "partial",
+    "requiredEvidence": "cases/taiwan/law/edition-verification-requirements.json"
+  }
+}

@@ -1,0 +1,23 @@
+# Consequential decisions · acceptance v1
+
+The release starts from Taiwan 20 on main at 8a28dd9. Its historical contract still describes those experiments. Simulated policies count as **zero** real requirements here. [Reservation](challenge/reservation.json) and the [evidence logic and targets](../../engine/board-proof-targets.sha256) precede testing and proof attempts.
+
+## Evidence matrix fixed before evaluation
+
+| Commitment under consideration | Evidence of a relevant activity and applicable primary instrument | Action the team can take | Gate |
+| --- | --- | --- | --- |
+| Staff an expanded Taiwan production line | TSMC, the two reserved transfer applications, operating factory identities, Labor Standards Act Art 32 and Enforcement Rules | Stage overtime, correct staffing, obtain consent and check filing before the change | Prove day, month, cycle, workforce, date and representation boundaries against fresh records |
+| Change a binding milestone for an existing environmental assessment | FPCC at Mailiao and TCC at Hoping, verified project boundaries and EIA Act Arts 16–17 with amendment exceptions | Keep the current obligation, revise delivery or obtain approval of the exact revision | A refused request cannot move the deadline. Missing records prevent reliance. Check each approver separately. |
+| Commit a domestic bank to customer-data outsourcing | Cathay United Bank, Taipei Fubon Commercial Bank, CTBC Bank. The FSC outsourcing regulations, particularly Arts 4, 7, 8 and 10 | Compare processing routes and contract protections, confirm an approved policy and material service contingency plans | Reject the parent as bank, test notice alternatives, materiality, subdelegation and policy replacement |
+| Sublicense a manufacturing process in Taiwan | Semiconductor licensing activities, Trade Secrets Act Arts 2, 7 and 10 | Withhold the transfer pending provenance, scope and rights holder consent | Check eligibility and record what a concealed file cannot reveal |
+
+Aim for all four. Require at least three independently grounded families, five exact legal actors and three sectors. Historical incidents inform prioritization. Their findings never supply proposal facts. Select these ahead of generic spending tests because authorization mistakes, operational interruption and lost rights can change the chosen plan. No inferred company conduct. A later addition requires a separate control, with no replacement of an earlier failure.
+
+## Required end-to-end acceptance
+
+- Account for all 20 issuer identities and searched populations. Verify or dispose of the six leads with dated official evidence, known controls, failed prerequisites, visibility limits, event ordering, use terms and no double-counting. Preserve the broader network. Treat inaccessible originals and recognition gaps explicitly.
+- A fresh input path must run authoritative evaluation locally for a new proposal, multiple substantive alternatives, estimated commitments, preferences, revisions, scoped objections, a conditional decision, responsible tasks before and after, fulfillment, withdrawal and targeted reopening. Save, export and verify earlier versions. A decision record confers no executive authority. Positive status is limited to the checks stated.
+- Provide an English and Traditional Chinese meeting and investigation experience. The live public site can use precomputed, identified cases with a direct path to fresh local use. Show real source, correction and history. Verify keyboard, phone, desktop, unavailable and adverse states and inspect real README rendering and screenshots.
+- Check the executed Lean evidence definitions against fixed claims. Keep other proof limits visible. Use an issued group fact for the user's preference and demonstrate adverse context changes. Reprocess originals with Arelle where available, validate WSE reports and native evidence mappings. Unknown financial amounts and professional judgments remain open.
+- Independently adjudicate and freeze all critical expectations before scoring. Preserve denominators and failures. Require zero observed false clearances, correct supported and unresolved outcomes, exact semantic replay, checklist comparison and independently authored proposals including Wistron transfer. A separate evaluator must run the whole journey from the published instructions. Recheck repository regressions, deployment and final CI. A machine review cannot grant operational approval.
+- Publish through the authorized repository and existing no-cost Pages workflow. Preserve previous reader paths and releases. No license change, external operational data or automatic monitoring claims. [Interface](interface.md) · [Queue](queue.json)

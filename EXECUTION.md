@@ -1,8 +1,12 @@
 # World Standards Engine — enterprise execution principles
 
-The [charter](CHARTER.md) and the integrity, execution and delivery controls below apply across releases. The [active contract](research/tw20/contract.md) and [dependency queue](research/tw20/queue.json) define the current deliverable. See [status](STATUS.md) and [generated coverage](COVERAGE.md). Follow the current assignment for scope and authorization.
+The [charter](CHARTER.md) and the integrity, execution and delivery controls below apply across releases. The [active contract](research/board/contract.md) and [dependency queue](research/board/queue.json) define the current deliverable. See [status](STATUS.md) and [generated coverage](COVERAGE.md). Follow the current assignment for scope and authorization.
 
 The bootstrap, first integration floor, original GitHub setup and suggested initial investigations below describe the founding campaign. Keep those results and the [Taiwan closure](runs/2026-12-11-taiwan-enterprise-closure/README.md) as prior evidence. They do not direct a fresh bootstrap, new repository settings or a rerun of exhausted access attempts. Report only observed capabilities and resource use.
+
+## Standing release rule
+
+Start with a consequential commitment. For each promoted capability record the decision, supporting evidence, a concrete user action and verification. Carry proposals through challenge, human decision, accountable action and reassessment. Separate agent preparation from human authority. Expand reusable coverage through verified applications. Treat modeled proposals and synthetic records as exercises. Count a requirement only when its authority, binding route, edition and scope are established. Preserve both the historical record and the evidence for current applicability.
 
 ## 1. Mission and ambition
 

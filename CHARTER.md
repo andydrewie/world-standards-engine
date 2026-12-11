@@ -2,6 +2,10 @@
 
 ## Mission
 
+A proposal is a shared record that stays useful through deliberation, a human decision, follow-through and later change. Boards, investment committees, executives and advisers need an explanation of what they could do differently before committing. Agents can investigate, prepare alternatives, challenge assumptions and monitor evidence. People retain responsibility for choosing, authorizing, resolving disagreement and following up. This is a working hypothesis about collaboration.
+
+For every capability we promote, name the decision it improves, the evidence supporting that claim, the action a user can take and the check that demonstrated it. Continue to look for stronger applications and deeper reuse within the agreed release, even when an initial demonstration works.
+
 **North star: make consequential business decisions traceable, testable, and continuously revisable across the requirements and evidence that affect them.**
 
 World Standards Engine is being developed to evaluate proposed business decisions against versioned requirements, organizational evidence, and explicit objectives.

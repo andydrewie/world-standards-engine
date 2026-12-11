@@ -1,0 +1,104 @@
+[
+  {
+    "id": "B1",
+    "owner": "labor_cases",
+    "artifact": "labor.md",
+    "acceptance": "Exact employers and working time gates",
+    "after": [],
+    "state": "active"
+  },
+  {
+    "id": "B2",
+    "owner": "env_cases",
+    "artifact": "env.md",
+    "acceptance": "Dual consent and environmental baseline",
+    "after": [],
+    "state": "active"
+  },
+  {
+    "id": "B3",
+    "owner": "bank_cases",
+    "artifact": "banks.md",
+    "acceptance": "Bank-specific agency and approval facts",
+    "after": [],
+    "state": "active"
+  },
+  {
+    "id": "B4",
+    "owner": "ip_and_scope",
+    "artifact": "rights.md",
+    "acceptance": "Technical rights and blind spots",
+    "after": [],
+    "state": "active"
+  },
+  {
+    "id": "B5",
+    "owner": "ip_and_scope",
+    "artifact": "entities.json",
+    "acceptance": "20 sponsor identities and retrieval coverage",
+    "after": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "state": "active"
+  },
+  {
+    "id": "B6",
+    "owner": "proof_action",
+    "artifact": "engine/check_board.py",
+    "acceptance": "Frozen evidence and authority proof targets",
+    "after": [],
+    "state": "active"
+  },
+  {
+    "id": "B7",
+    "owner": "integration",
+    "artifact": "wse/board.py",
+    "acceptance": "Actual evaluation, human record, valuation, challenge and resume",
+    "after": [],
+    "state": "active"
+  },
+  {
+    "id": "B8",
+    "owner": "challenge_board",
+    "artifact": "challenge",
+    "acceptance": "Independent cases frozen before scoring and transfer",
+    "after": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "state": "active"
+  },
+  {
+    "id": "B9",
+    "owner": "integration",
+    "artifact": "apps/board",
+    "acceptance": "Meeting and investigation, hosted and local",
+    "after": [
+      "B7"
+    ],
+    "state": "queued"
+  },
+  {
+    "id": "B10",
+    "owner": "integration",
+    "artifact": "runs/board",
+    "acceptance": "Review and publish exact verified revisions",
+    "after": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B7",
+      "B8",
+      "B9"
+    ],
+    "state": "queued"
+  }
+]

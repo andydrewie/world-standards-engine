@@ -1,5 +1,9 @@
 # Execution status
 
+## Consequential decisions
+
+Branch `codex/decisions` starts from the verified Taiwan 20 release. The [new contract](research/board/contract.md), [reserved transfer](research/board/challenge/reservation.json), [queue](research/board/queue.json) and [intake](research/board/interface.md) govern the current work. Prospective authority now requires operative, independently reviewed instruments. Evidence investigations and implementation are active. Prior releases below retain their historical gates.
+
 ## Taiwan 20 research release · 12 December 2026
 
 [Live explorer](https://andydrewie.github.io/world-standards-engine/#2330-tool-review) · [Forty decisions](runs/tw20/README.md) · [Acceptance matrix](research/tw20/matrix.json) · [Run manifest](runs/tw20/manifest.json) · [Queue](research/tw20/queue.json) · [PR #3 and final CI](https://github.com/andydrewie/world-standards-engine/pull/3)

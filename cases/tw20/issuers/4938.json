@@ -1,0 +1,224 @@
+{
+  "version": "1.0",
+  "code": "4938",
+  "name": "Pegatron",
+  "sector": [
+    "Electronics and network equipment",
+    "電子與網路設備"
+  ],
+  "extra": {
+    "tx": {
+      "source": "pegatron-5g-mwc26",
+      "url": "https://5g.pegatroncorp.com/news/18",
+      "sha256": "0743d63837e891c41befbddb0485ba71039ef60722adfedc710a016f643b328e",
+      "version": "Pegatron 5G MWC 2026 announcement, English, 4 March 2026 page",
+      "rights": "Copyright retained by the issuer. Public citation and isolated numerical facts only. No redistribution rights assumed.",
+      "asOf": "2026-12-12",
+      "value": "8",
+      "unit": "transmit paths",
+      "period": "2026-03-04",
+      "scope": "Pegatron 5G PR2850 as advertised",
+      "boundaryZh": "和碩 5G 公開介紹的 PR2850 型號",
+      "field": "8T in 8T8R",
+      "locator": "MWC 2026, 5G platforms section, PR2850 specification, 8T8R 40W"
+    },
+    "radioPower": {
+      "source": "pegatron-5g-mwc26",
+      "url": "https://5g.pegatroncorp.com/news/18",
+      "sha256": "0743d63837e891c41befbddb0485ba71039ef60722adfedc710a016f643b328e",
+      "version": "Pegatron 5G MWC 2026 announcement, English, 4 March 2026 page",
+      "rights": "Copyright retained by the issuer. Public citation and isolated numerical facts only. No redistribution rights assumed.",
+      "asOf": "2026-12-12",
+      "value": "40",
+      "unit": "W",
+      "period": "2026-03-04",
+      "scope": "Pegatron 5G PR2850 published power designation",
+      "boundaryZh": "和碩 5G PR2850 公布的功率標示",
+      "field": "40W",
+      "locator": "MWC 2026, 5G platforms section, PR2850 specification, 8T8R 40W"
+    },
+    "demo": {
+      "source": "pegatron-5g-imc24",
+      "url": "https://5g.pegatroncorp.com/news/14",
+      "sha256": "b8d5d7885658eb794f09f982ecd2ae6b344da0c4a95f17bd3966f2e316002954",
+      "version": "Pegatron 5G PR-1450 demo news, English, 18 October 2024",
+      "rights": "Copyright retained by the issuer. Public citation and isolated numerical facts only. No redistribution rights assumed.",
+      "asOf": "2026-12-12",
+      "value": "40",
+      "unit": "percent",
+      "period": "2024-10-18",
+      "scope": "Pegatron 5G PR-1450 live demonstration, reported power reduction",
+      "boundaryZh": "和碩 5G PR-1450 現場展示公布的功耗降幅",
+      "field": "PR-1450 power drop",
+      "locator": "18 October 2024 news, first sentence, PR-1450 demonstration"
+    }
+  },
+  "packages": [
+    {
+      "id": "4938-radio-bench",
+      "family": "equipment",
+      "title": [
+        "Reserve a shared test bench for PR2850 qualification?",
+        "將共用測試台排入 PR2850 驗證計畫嗎？"
+      ],
+      "scope": [
+        "Pegatron 5G, one proposed internal test setup for the PR2850 macro radio. Excludes other radios, live transmission, certification and shipment.",
+        "和碩 5G，僅評估 PR2850 宏型基地台無線電單元的一套內部測試配置。排除其他型號、實際發射、認證與出貨。"
+      ],
+      "authority": [
+        "A fictional lab scheduler requires one measurement channel per transmit path. Above the bench’s 20 W standard category the lab must document load compatibility.",
+        "假設實驗室排程人員要求每條發射路徑配有一個量測通道。超過測試台一般 20 瓦級距時，須記錄負載相容性。"
+      ],
+      "interpretation": [
+        "The PR2850 listing specifies eight transmit and eight receive paths. Only transmit paths count for this slot. The 40 W designation gives no per-port distribution or input draw.",
+        "PR2850 介紹列出八條發射與八條接收路徑。本時段僅計發射路徑。40 瓦的標示未說明各埠功率分配或輸入耗電量。"
+      ],
+      "assumptions": [
+        "Assume eight simultaneous channels, no multiplexing and a standard 20 W booking category. Scheduling a different power class needs the exact test configuration.",
+        "假設可同時量測八個通道，不採多工，標準預約級距為 20 瓦。其他功率級距須依確切測試配置審查。"
+      ],
+      "proposal": [
+        "Reserve one internal PR2850 qualification slot",
+        "預留一個 PR2850 內部驗證時段"
+      ],
+      "fallback": [
+        "Defer booking and keep only the channel inventory",
+        "暫不預約，僅保留通道清冊"
+      ],
+      "screens": [
+        {
+          "fact": "tx",
+          "op": "le",
+          "threshold": "8",
+          "scale": "1",
+          "mode": "require",
+          "label": [
+            "Transmit paths fit the bench",
+            "發射路徑數符合測試台容量"
+          ],
+          "reason": [
+            "A larger count requires a different bench or a revised test plan.",
+            "若路徑較多，須改用其他測試台或修訂測試計畫。"
+          ]
+        },
+        {
+          "fact": "radioPower",
+          "op": "gt",
+          "threshold": "20",
+          "scale": "1",
+          "mode": "trigger",
+          "label": [
+            "Power category requires compatibility review",
+            "功率級距須審查相容性"
+          ],
+          "reason": [
+            "Use the rating to request a load review. Never multiply it by the channel count without an engineering basis.",
+            "依額定標示提出負載審查，未具工程依據不得逕乘通道數。"
+          ]
+        }
+      ],
+      "control": [
+        "The lab approves a bench allocation identifying the PR2850 revision and a compatible load rating for every active port.",
+        "實驗室核准測試台配置，標明 PR2850 版本及每個啟用埠的相容負載額定值。"
+      ],
+      "owner": [
+        "Radio test lab manager",
+        "無線電測試實驗室主管"
+      ],
+      "initial": "yes",
+      "changed": "no",
+      "effect": "block",
+      "next": [
+        "Obtain the revision-specific power allocation and an amended bench approval covering all active ports.",
+        "取得該版本的功率分配與涵蓋所有啟用埠的修訂核准紀錄。"
+      ],
+      "limit": [
+        "The public announcement supplies no calibrated measurements, safety clearance or current test capacity.",
+        "公開消息未提供校正後的量測值、安全許可或目前可用的測試容量。"
+      ]
+    },
+    {
+      "id": "4938-demo-claim",
+      "family": "reporting",
+      "title": [
+        "Include a PR-1450 power result in the energy brief?",
+        "在能源摘要列入 PR-1450 的功耗結果嗎？"
+      ],
+      "scope": [
+        "Pegatron internal energy brief, a historical product demonstration beside the 2025 group energy mix. Excludes customer deployments, savings forecasts and formal disclosures.",
+        "和碩內部能源摘要，將歷史產品展示與 2025 年集團能源結構並列。排除客戶部署、節能預測及正式揭露。"
+      ],
+      "authority": [
+        "A fictional editorial panel reserves this spread for groups above 50% renewable energy. Product claims of 25% or more require an independent review of the demonstration baseline.",
+        "假設編輯小組將此跨頁留給再生能源占比超過一半的集團。產品功耗降幅達 25% 時須獨立複核展示基準。"
+      ],
+      "interpretation": [
+        "The 2024 PR-1450 demonstration reports a power reduction. TWSE gives a group share of total energy, with a separate list of certified sites. Neither figure measures an attributable change in the other.",
+        "2024 年 PR-1450 展示公布功耗降幅。證交所資料列出集團再生能源占比及另一份驗證據點清單。兩項指標都無法量化對另一項的貢獻。"
+      ],
+      "assumptions": [
+        "The brief has a majority-renewable section and a separate product sidebar. A reduction of at least one quarter is large enough to require the original comparison conditions.",
+        "假設摘要含再生能源過半專區及獨立的產品側欄。降幅達四分之一時須核對原始比較條件。"
+      ],
+      "proposal": [
+        "Circulate the group mix and a separately qualified demonstration note",
+        "傳閱集團能源結構與另註適用條件的展示結果"
+      ],
+      "fallback": [
+        "Hold the paired spread and retain separate source notes",
+        "暫緩並列刊載，保留各自的來源筆記"
+      ],
+      "screens": [
+        {
+          "fact": "renewables",
+          "op": "gt",
+          "threshold": "50",
+          "scale": "1",
+          "mode": "require",
+          "label": [
+            "Group mix fits the majority-renewable section",
+            "集團能源結構符合再生能源過半專區"
+          ],
+          "reason": [
+            "Use the calculation boundary for the group share. A certificate for one plant cannot establish the share.",
+            "使用集團比率的計算邊界，單一廠區的證書無法證明此占比。"
+          ]
+        },
+        {
+          "fact": "demo",
+          "op": "ge",
+          "threshold": "25",
+          "scale": "1",
+          "mode": "trigger",
+          "label": [
+            "Product claim triggers baseline review",
+            "產品宣稱觸發基準審查"
+          ],
+          "reason": [
+            "Check matched traffic and measurement windows before quoting the reduction.",
+            "引用降幅前須核對流量及量測時段是否可比。"
+          ]
+        }
+      ],
+      "control": [
+        "An independent reviewer signs a matched-load baseline comparison for the PR-1450 note and limits the claim to the 2024 demonstration.",
+        "獨立複核人員簽認 PR-1450 在相同負載下的基準比較，並將宣稱限於 2024 年展示。"
+      ],
+      "owner": [
+        "Product sustainability reporting lead",
+        "產品永續報告主管"
+      ],
+      "initial": "conflict",
+      "changed": "yes",
+      "effect": "condition",
+      "next": [
+        "Reconcile the baseline and test logs, then attach the signed comparison to the exact caption.",
+        "核對基準與測試紀錄，將簽認的比較表附在對應圖說。"
+      ],
+      "limit": [
+        "The demo gives no annual energy savings or emissions impact for a factory or network. No inference extends to PR2850.",
+        "展示未提供工廠或網路的年節能量與排放影響，結果也不能推及 PR2850。"
+      ]
+    }
+  ]
+}

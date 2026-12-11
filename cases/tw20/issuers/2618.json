@@ -1,0 +1,224 @@
+{
+  "version": "1.0",
+  "code": "2618",
+  "name": "EVA Airways",
+  "sector": [
+    "Air transport",
+    "航空運輸"
+  ],
+  "extra": {
+    "freighters": {
+      "source": "eva-2025-sr-en",
+      "url": "https://www.evacsr.com/download/EVA_CSR_EN_2025.pdf",
+      "sha256": "e7a291a65f0bea402c89ae0c24837a85b698f450b6ebc3388b8c3a4bb3fff9c1",
+      "version": "EVA Air 2025 Sustainability Report, English, 2026-10-16 file",
+      "rights": "Copyright retained by the issuer. Public citation and isolated numerical facts only. No redistribution rights assumed.",
+      "asOf": "2026-12-12",
+      "value": "9",
+      "unit": "aircraft",
+      "period": "2025-12-31",
+      "scope": "EVA Air operated freighters",
+      "boundaryZh": "長榮航空營運的貨機",
+      "field": "Freighter count",
+      "locator": "p. 12 §1-3, Fleet, opening breakdown of 89 aircraft"
+    },
+    "cargoLoad": {
+      "source": "eva-2025-sr-en",
+      "url": "https://www.evacsr.com/download/EVA_CSR_EN_2025.pdf",
+      "sha256": "e7a291a65f0bea402c89ae0c24837a85b698f450b6ebc3388b8c3a4bb3fff9c1",
+      "version": "EVA Air 2025 Sustainability Report, English, 2026-10-16 file",
+      "rights": "Copyright retained by the issuer. Public citation and isolated numerical facts only. No redistribution rights assumed.",
+      "asOf": "2026-12-12",
+      "value": "71.46",
+      "unit": "percent",
+      "period": "2025",
+      "scope": "EVA Air average cargo load factor",
+      "boundaryZh": "長榮航空全年平均貨運載運率，非僅貨機",
+      "field": "Average cargo load factor",
+      "locator": "p. 12 §1-3, Improve load factor, final paragraph"
+    },
+    "saf": {
+      "source": "eva-2025-sr-en",
+      "url": "https://www.evacsr.com/download/EVA_CSR_EN_2025.pdf",
+      "sha256": "e7a291a65f0bea402c89ae0c24837a85b698f450b6ebc3388b8c3a4bb3fff9c1",
+      "version": "EVA Air 2025 Sustainability Report, English, 2026-10-16 file",
+      "rights": "Copyright retained by the issuer. Public citation and isolated numerical facts only. No redistribution rights assumed.",
+      "asOf": "2026-12-12",
+      "value": "0.5",
+      "unit": "percent",
+      "period": "2025",
+      "scope": "EVA Air, SAF share of aviation fuel consumption",
+      "boundaryZh": "長榮航空，永續航空燃油占航空燃油消耗量",
+      "field": "SAF share",
+      "locator": "p. 102, Sustainable Products and Services Program, first paragraph"
+    }
+  },
+  "packages": [
+    {
+      "id": "2618-freighter-film",
+      "family": "equipment",
+      "title": [
+        "Expand the 777 film trial to a second freighter?",
+        "將減阻膜試驗擴至第二架 777 貨機嗎？"
+      ],
+      "scope": [
+        "EVA Air, a proposal to assess one additional 777 freighter for riblet film. Excludes installation, airworthiness and flight release.",
+        "長榮航空，評估另一架 777 貨機採用微溝槽減阻膜。範圍不含施工、適航或放行。"
+      ],
+      "authority": [
+        "A fictional fleet engineering panel requires enough comparison aircraft. It also requires matched missions when network cargo loads average at least 70%.",
+        "假設機隊工程小組要求具備足夠的對照機。全航網平均貨運載運率達 70% 時，還須配對飛行任務。"
+      ],
+      "interpretation": [
+        "EVA Air describes an AeroSHARK trial on one 777 freighter on p. 103. The fleet total bounds possible candidates. Annual cargo load includes more than freighters and cannot establish the loading of a particular flight.",
+        "報告第 103 頁記載一架 777 貨機試用 AeroSHARK。貨機總數僅限定候選範圍。全年貨運載運率涵蓋範圍超出貨機，無法證明個別航班的載重。"
+      ],
+      "assumptions": [
+        "Use the 2025 fleet for planning. Allow two trial aircraft, four comparators and two spares. At seven tenths of capacity, the panel treats payload differences as a material source of bias.",
+        "以 2025 年機隊規畫兩架試驗機、四架對照機與兩架備援機。達七成運能利用率時，小組視載重差異為重大偏差來源。"
+      ],
+      "proposal": [
+        "Advance the two-aircraft comparison for engineering review",
+        "將兩機比較方案送交工程審查"
+      ],
+      "fallback": [
+        "Defer expansion and retain only the published one-aircraft reference",
+        "暫緩擴大試驗，僅保留公開的單機試驗資料"
+      ],
+      "screens": [
+        {
+          "fact": "freighters",
+          "op": "ge",
+          "threshold": "8",
+          "scale": "1",
+          "mode": "require",
+          "label": [
+            "Room for eight freighters in the study design",
+            "研究設計需有八架貨機可供規畫"
+          ],
+          "reason": [
+            "A smaller fleet cannot cover the proposed roles. Reduce the number of pairs first.",
+            "若機隊較小，無法涵蓋規畫的角色，須先減少配對數。"
+          ]
+        },
+        {
+          "fact": "cargoLoad",
+          "op": "ge",
+          "threshold": "70",
+          "scale": "1",
+          "mode": "trigger",
+          "label": [
+            "Cargo utilisation triggers mission matching",
+            "貨運載運率觸發任務配對審查"
+          ],
+          "reason": [
+            "Differences in payload or route could obscure drag effects. Match both before comparing fuel burn.",
+            "載重或航線差異可能掩蓋減阻效果，比較耗油量前須核對兩項條件。"
+          ]
+        }
+      ],
+      "control": [
+        "The study roster confirms two eligible 777s and four comparable aircraft, with matched routes and payload bands and two separate spares.",
+        "研究名冊確認兩架合適的 777 與四架對照機具備相符的航線與載重區間，並另列兩架備援機。"
+      ],
+      "owner": [
+        "Freighter performance engineer",
+        "貨機性能工程師"
+      ],
+      "initial": "unknown",
+      "changed": "yes",
+      "effect": "condition",
+      "next": [
+        "Reconcile tail numbers and mission records with fleet planning and submit a dated roster.",
+        "與機隊規畫單位核對機號與飛行任務，提交註明日期的名冊。"
+      ],
+      "limit": [
+        "No trial outcome, current fleet availability, installation cost or fuel benefit is established.",
+        "試驗成效、現有機隊可用性、施工成本及節油效益均未證實。"
+      ]
+    },
+    {
+      "id": "2618-fuel-brief",
+      "family": "reporting",
+      "title": [
+        "Show two 0.5% fuel and energy figures side by side?",
+        "將兩項 0.5% 的燃油與能源指標並列嗎？"
+      ],
+      "scope": [
+        "EVA Air parent, a 2025 comparison in an internal climate brief. Excludes subsidiaries, assurance and eligibility for environmental claims.",
+        "長榮航空母公司，內部氣候摘要的 2025 年指標比較。排除子公司、確信及環境宣稱資格。"
+      ],
+      "authority": [
+        "A fictional reporting editor reserves a comparison box for a 0.5% sustainable aviation fuel (SAF) highlight. If the TWSE renewable share also reads 0.5%, a denominator review is mandatory.",
+        "假設報告編輯為 0.5% 永續航空燃油（SAF）重點數字預留比較欄。若證交所再生能源比率也為 0.5%，必須複核分母。"
+      ],
+      "interpretation": [
+        "The issuer divides SAF by aviation fuel consumed. The exchange field divides renewable energy by total energy. Equal published numbers can hide different populations and precision. Neither share verifies the other.",
+        "公司以航空燃油消耗量為 SAF 占比的分母，證交所欄位則以總能源為再生能源占比的分母。公布數字相等可能掩蓋母體與精度差異，兩者無法互證。"
+      ],
+      "assumptions": [
+        "The mock layout prints the number 0.5% twice. Check exact published percentage points without re-rounding. The box must label each ratio separately.",
+        "假設版面兩度印出 0.5%。按公布的百分比數值直接比對，不再四捨五入，並須分別標示兩項比率。"
+      ],
+      "proposal": [
+        "Circulate the two separately labelled indicators internally",
+        "在內部傳閱分別標明口徑的兩項指標"
+      ],
+      "fallback": [
+        "Hold the comparison box and retain separate source references",
+        "暫不採用比較欄，保留兩筆獨立來源"
+      ],
+      "screens": [
+        {
+          "fact": "saf",
+          "op": "eq",
+          "threshold": "0.5",
+          "scale": "1",
+          "mode": "require",
+          "label": [
+            "SAF share supports the proposed headline",
+            "SAF 占比符合擬用標題"
+          ],
+          "reason": [
+            "A different share requires a new headline and a fresh check.",
+            "若數值不同，須改寫標題並重新檢核。"
+          ]
+        },
+        {
+          "fact": "renewables",
+          "op": "eq",
+          "threshold": "0.5",
+          "scale": "1",
+          "mode": "trigger",
+          "label": [
+            "Matching printed share triggers a denominator check",
+            "相同的表列占比觸發分母檢核"
+          ],
+          "reason": [
+            "The repeated number could be mistaken for a single measure. Review both captions.",
+            "重複的數字容易被誤認為同一指標，須複核兩則圖說。"
+          ]
+        }
+      ],
+      "control": [
+        "A signed caption review keeps both denominators, original precision and reporting boundaries distinct and rejects substitution.",
+        "已簽核的圖說審查分列兩項分母、原始精度與報導邊界，並排除相互替代。"
+      ],
+      "owner": [
+        "Climate reporting editor",
+        "氣候報告編輯"
+      ],
+      "initial": "yes",
+      "changed": "conflict",
+      "effect": "block",
+      "next": [
+        "Resolve conflicting caption drafts against both sources and obtain one signed replacement.",
+        "依兩份來源釐清圖說版本差異，重新簽核單一版本。"
+      ],
+      "limit": [
+        "The quantities behind each percentage and the overlap of fuel and energy inventories are outside this comparison.",
+        "各占比背後的實物量及燃油與能源盤查的重疊情形未納入本次比較。"
+      ]
+    }
+  ]
+}

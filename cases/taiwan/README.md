@@ -26,3 +26,5 @@ python -m operations.taiwan_replay
 ```
 
 The [release contract](../../research/releases/taiwan-v1.json) and [evidence matrix](../../research/releases/taiwan-v1-matrix.md) define scope. The [frozen benchmarks](../../research/benchmark/taiwan-README.md) record independent expectations and preserved scores.
+
+For a durable record, use the [assessment history commands](../../operations/README.md). They store exact inputs and results, select affected issued assessments by provision and recorded scope, preserve prior outputs, and link revised outputs to the incident. Revisions remain held until the release checks are recorded.

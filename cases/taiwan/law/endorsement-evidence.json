@@ -51,7 +51,45 @@
     "publisherResponse": "Explicit security denial in response body; this does not establish a recognized standards list.",
     "observedAt": "2026-12-11T18:19:33Z",
     "responseSha256": "fb29d323d71936810bc509e0e20ab16925e997130c126c9aa0fa62d35abd4efe",
-    "resumption": "Use an authorized FSC copy of the exact period-matched recognized index and any relevant individual edition, record their official provenance and licensing, then verify locally before claiming technical or full conformity."
+    "resumption": "Use an authorized FSC copy of the exact period-matched recognized index and any relevant individual edition, record their official provenance and licensing, then verify locally before claiming technical or full conformity.",
+    "alternateChecks": [
+      {
+        "url": "https://isds.tpex.org.tw/IFRS/front/main.9eb3b128ce6cc03b.js",
+        "observedAt": "2026-12-11T18:24:43Z",
+        "sha256": "5d6477437f47cef3c1b79b35169de2e9936aa9f4dee9c64bcae0a601a098dd88",
+        "observation": "The official TPEx implementation portal links its FSC download action to the previously checked SFB index."
+      },
+      {
+        "url": "https://www.ardf.org.tw/sustainable4.html",
+        "observedAt": "2026-12-11T18:25:12Z",
+        "sha256": "9534ccf7e93e3886206970ffc0b8a69ec931e2b50d26c1f58af8d6d60d7c2a67",
+        "observation": "The contracted translator directs readers to the alternate SFB index."
+      },
+      {
+        "url": "https://www.ardf.org.tw/sustainable1.html",
+        "observedAt": "2026-12-11T18:25:12Z",
+        "sha256": "cd0765bd4e9ece4291d26bc15e307d190024a0fd8bf711cb1acd3c5594e99bda",
+        "observation": "This page identifies S1, S2 and the greenhouse-gas amendment as translation drafts. Use for publication history only."
+      },
+      {
+        "url": "https://ifrs.sfb.gov.tw/ifrs/home.cfm",
+        "observedAt": "2026-12-11T18:25:21Z",
+        "sha256": "2376b50bf40eba843ddc5759de1d0ffc31ae3a801c01ee74c5f7d3b09b5ce737",
+        "observation": "The alternate SFB endpoint returned HTTP 200 with an explicit publisher security denial."
+      },
+      {
+        "url": "https://esg.fsc.gov.tw/News/Detail/為協助企業接軌ifrs永續揭露準則-金管會提供多項資源及舉辦實作工作坊/",
+        "observedAt": "2026-12-11T18:25:10Z",
+        "sha256": "3d5646027d9f38dcebdb386e024fa707f4e48c26ea2399c5b238bf2bdbfd6800",
+        "observation": "The 21 May 2026 FSC communications portal names IFRS S1 and S2 and the first cohort. It supplies no exact edition."
+      },
+      {
+        "url": "https://esg.fsc.gov.tw/News/Detail/-接軌國際-行穩致遠-環境部-金管會共同優化永續揭露接軌路徑-兼顧資訊品質與產業競爭力/",
+        "observedAt": "2026-12-11T18:25:12Z",
+        "sha256": "3ff471217726ff821352a0fec77e98921b982a0f1df7a7a784e02302b1dbecc1",
+        "observation": "The 23 September policy communication describes a proposed change to co-filing and points to future amendment. The operative rule and order remain the source of the modeled filing conditions."
+      }
+    ]
   },
   "rights": "This package retains original paraphrases and public source metadata. The IFRS Foundation pages, standards, and translations are publisher-held. Redistribution and standards integration require their own authorization."
 }

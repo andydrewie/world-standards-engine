@@ -26,4 +26,24 @@ The source drill injects an interpretation that omits the scoped FCC exemption. 
 
 The journal blocks issuance of assessments using an obsolete version within the corrected interval. It holds replacement versions while their checks are pending. An active journal state means the assessment has cleared its incident holds. The assessment still carries its own scope, evaluation, and review state.
 
-This implementation stores events in process. Export and reload via newline-delimited JSON. Use a separately retained expected head to verify the imported chain against a trusted checkpoint. The caller controls durable storage, concurrent writers, admission of review artifacts, and operational authorization. Impact analysis can follow the dependency paths supplied by the assessment and change records.
+The core journal stores events in process. Export and reload via newline-delimited JSON. Use a separately retained expected head to verify the imported chain against a trusted checkpoint. The caller controls durable storage, concurrent writers, admission of review artifacts, and operational authorization. Impact analysis can follow the dependency paths supplied by the assessment and change records.
+
+## Record and replay Taiwan assessments
+
+Use a new journal path on a local Linux filesystem to opt in to persistence. The CLI records the resolved request, exact canonical assessment, evaluator identity, and versioned dependencies. It uses a POSIX advisory lock file and atomic replacement for cooperating writers to the same path. The workbench remains transient unless a caller explicitly records its result.
+
+```sh
+python -m operations.taiwan_history --journal /tmp/wse-taiwan.jsonl issue tsmc regulatory-change --variant next-cycle --knowledge-date 2026-02-05
+python -m operations.taiwan_history --journal /tmp/wse-taiwan.jsonl reproduce "$assessment_hash"
+python -m operations.taiwan_history --journal /tmp/wse-taiwan.jsonl contain fsc-art29 "$assessment_hash" \
+  --reason 'Review the FSC FY2026 electronic filing change' \
+  --artifact 'cases/taiwan/law/changes.json#tw.fsc.electronic-reporting.2026'
+python -m operations.taiwan_history --journal /tmp/wse-taiwan.jsonl replay fsc-art29 "$assessment_hash" --knowledge-date 2026-12-11
+python -m operations.taiwan_history --journal /tmp/wse-taiwan.jsonl inspect "$assessment_hash"
+```
+
+Set `assessment_hash` to the identifier returned by `issue`. The default change targets FSC Article 29 as activated for FY2026 filings in the modeled 2027 cycle. It selects persisted assessments whose required rule was unavailable before publication. A user-provided `--change` can identify exact bound source versions and other known dependencies using the core journal change descriptor.
+
+Replay preserves the recorded company, workflow, action date, and variant. A revised assessment stays held for release checks. The earlier result remains available by hash, and `inspect --as-of` shows the journal state at a recorded instant. `reproduce` compares a rerun on the available build and evidence with the exact stored result. Retain the original build and evidence artifacts when future reruns must reproduce the earlier environment.
+
+After every affected assessment has replayed and the three checks have independently established passing results, call `restore INCIDENT_ID --release-checks FILE` on the same journal. Supply one entry per `reproducer-regression`, `independent-review`, and `replay-execution`, each with its verified `artifact` and `status` of `passed`. The operator is responsible for admitting the actual review artifacts. Journal restoration changes reliance on the records under that incident. Assessments retain their own decision status and scope.

@@ -495,6 +495,42 @@ _STATUS = {
 }
 
 
+def _sustainability_brief(comparison, language):
+    zh = language == "zh-Hant"
+    locale = "zh-TW" if zh else "en"
+    evidenced = comparison.get("commonAssuranceScopeEvidenced") is True
+    if zh:
+        assurance = "共同確信範圍 · 已有證據" if evidenced else "共同確信範圍 · 待補證據"
+        period_label, boundary_label, method_label, evidence_label = "報導期間", "報導邊界", "衡量方法", "證據類型"
+        kinds = {"company-disclosed": "公司揭露", "analyst-derived-from-disclosed-components": "分析者依公司揭露數值計算"}
+        bridge = {"boundary": "邊界變更，須補充可比基礎", "method": "方法變更，須補充可比基礎"}
+    else:
+        assurance = "Common assurance scope · Evidence on file" if evidenced else "Common assurance scope · Evidence required"
+        period_label, boundary_label, method_label, evidence_label = "Reporting period", "Reporting boundary", "Measurement method", "Evidence type"
+        kinds = {"company-disclosed": "Company disclosure",
+                 "analyst-derived-from-disclosed-components": "Analyst calculation from disclosed values"}
+        bridge = {"boundary": "Reporting boundary changed. A comparable bridge is required.",
+                  "method": "Measurement method changed. A comparable bridge is required."}
+    metric = comparison.get("metricLabel", {}).get(locale, comparison["metric"])
+    lines = ["", f"### {metric}", "", bridge[comparison["changedDimension"]], "", assurance]
+    if note := comparison.get("assuranceNote", {}).get(locale):
+        lines.extend(("", note))
+    lines.append("")
+    for fact in comparison["observations"]:
+        period = fact["period"]
+        boundary_id, method_id = fact["boundaryId"], fact["methodId"]
+        boundary = comparison.get("boundaryLabels", {}).get(boundary_id, {}).get(locale, boundary_id)
+        method = comparison.get("methodLabels", {}).get(method_id, {}).get(locale, method_id)
+        lines.extend((
+            f'- {fact["value"]} {fact["unit"]}',
+            f'  - {period_label} · {period["start"]} – {period["end"]}',
+            f"  - {boundary_label} · {boundary}",
+            f"  - {method_label} · {method}",
+            f'  - {evidence_label} · {kinds.get(fact["kind"], fact["kind"])}',
+        ))
+    return lines
+
+
 def decision_brief(result, language="en"):
     if language not in ("en", "zh-Hant"):
         raise ValueError("Unsupported brief language")
@@ -540,9 +576,7 @@ def decision_brief(result, language="en"):
             sections.append(f'- {fact["factId"]} · {fact["concept"]["localName"]} · {fact["value"]} {fact["unit"]["localName"]} · {fact["period"]}')
         sustainability = comparison.get("sustainabilityComparison")
         if sustainability:
-            sections.append(f'- {sustainability["metric"]} · {sustainability["observedResult"]}')
-            for fact in sustainability["observations"]:
-                sections.append(f'  - {fact["period"]["end"]} · {fact["value"]} {fact["unit"]} · {fact["boundaryId"]} · {fact["methodId"]}')
+            sections.extend(_sustainability_brief(sustainability, language))
     if result["changeImpact"]:
         sections.extend(("", "## 法規變動證據" if zh else "## Regulatory change evidence"))
         for change in result["changeImpact"]:

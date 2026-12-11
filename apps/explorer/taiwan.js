@@ -11,6 +11,9 @@ const words = {
     requirements: "Scoped requirements", reporting: "Reporting evidence", sources: "Sources and versions",
     actions: "Preparation actions and evidence gaps", change: "Regulatory change evidence", network: "Business and comparison network",
     pending: "Practitioner review pending", processor: "Processor evidence", finding: "Finding",
+    assurance: "Common assurance scope", assuranceEvidenced: "Evidence on file", assuranceRequired: "Evidence required",
+    period: "Reporting period", boundary: "Reporting boundary", method: "Measurement method", evidenceType: "Evidence type",
+    companyDisclosed: "Company disclosure", analystDerived: "Analyst calculation from disclosed values",
   },
   "zh-Hant": {
     banner: "臺灣企業研究", inputs: "決策輸入", company: "公司", workflow: "工作流程",
@@ -20,6 +23,9 @@ const words = {
     requirements: "範圍內的要求", reporting: "申報證據", sources: "來源與版本",
     actions: "準備工作與證據缺口", change: "法規變動證據", network: "營運與比較法規網絡",
     pending: "待專業審查", processor: "驗證程式證據", finding: "判定",
+    assurance: "共同確信範圍", assuranceEvidenced: "已有證據", assuranceRequired: "待補證據",
+    period: "報導期間", boundary: "報導邊界", method: "衡量方法", evidenceType: "證據類型",
+    companyDisclosed: "公司揭露", analystDerived: "分析者依公司揭露數值計算",
   },
 };
 const statuses = {
@@ -119,6 +125,37 @@ function readingTitle(reading) {
   return (chinese() && (reading.titleZh || jp[reading.ruleId])) || reading.title;
 }
 
+function addSustainabilityComparison(panel, comparison) {
+  const locale = chinese() ? "zh-TW" : "en";
+  const dimension = comparison.changedDimension === "boundary"
+    ? (chinese() ? "邊界變更，須補充可比基礎" : "Reporting boundary changed. A comparable bridge is required.")
+    : (chinese() ? "方法變更，須補充可比基礎" : "Measurement method changed. A comparable bridge is required.");
+  const assurance = comparison.commonAssuranceScopeEvidenced === true ? "assuranceEvidenced" : "assuranceRequired";
+  panel.append(node("h3", comparison.metricLabel?.[locale] ?? comparison.metric), node("p", dimension));
+  panel.append(node("p", `${term("assurance")} · ${term(assurance)}`));
+  if (comparison.assuranceNote?.[locale]) panel.append(node("p", comparison.assuranceNote[locale]));
+
+  const evidenceKinds = {
+    "company-disclosed": term("companyDisclosed"),
+    "analyst-derived-from-disclosed-components": term("analystDerived"),
+  };
+  const observations = node("ul");
+  for (const fact of comparison.observations) {
+    const boundary = comparison.boundaryLabels?.[fact.boundaryId]?.[locale] ?? fact.boundaryId;
+    const method = comparison.methodLabels?.[fact.methodId]?.[locale] ?? fact.methodId;
+    const row = node("li");
+    row.append(node("strong", `${fact.value} ${fact.unit}`));
+    row.append(list([
+      `${term("period")} · ${fact.period.start} – ${fact.period.end}`,
+      `${term("boundary")} · ${boundary}`,
+      `${term("method")} · ${method}`,
+      `${term("evidenceType")} · ${evidenceKinds[fact.kind] ?? fact.kind}`,
+    ]));
+    observations.append(row);
+  }
+  panel.append(observations);
+}
+
 function render() {
   if (!result) return;
   const out = el("tw-result");
@@ -164,16 +201,7 @@ function render() {
     reports.append(list(evidence.reportedFacts.map(fact =>
       `${fact.concept.localName} · ${fact.value} ${fact.unit.localName} · ${fact.period} · ${fact.factId}`
     )));
-    const esg = evidence.sustainabilityComparison;
-    if (esg) {
-      const dimension = esg.changedDimension === "boundary"
-        ? (chinese() ? "邊界變更，須補充可比基礎" : "Reporting boundary changed. A comparable bridge is required.")
-        : (chinese() ? "方法變更，須補充可比基礎" : "Measurement method changed. A comparable bridge is required.");
-      reports.append(node("h3", esg.metric), node("p", dimension));
-      reports.append(list(esg.observations.map(fact =>
-        `${fact.period.end} · ${fact.value} ${fact.unit} · ${fact.boundaryId} · ${fact.methodId}`
-      )));
-    }
+    if (evidence.sustainabilityComparison) addSustainabilityComparison(reports, evidence.sustainabilityComparison);
     out.append(reports);
   }
   const next = section(term("actions"));

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "browser": {
+    "name": "Chromium",
+    "version": "156.0.8078.79"
+  },
+  "command": "WSE_CHROMIUM_BIN=/usr/bin/chromium python -m tests.explorer.check_taiwan",
+  "leanBinarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+  "observations": [
+    {
+      "id": "english-desktop",
+      "viewport": "1440×1000",
+      "status": "passed",
+      "scenarios": [
+        "TSMC public issuer filing review",
+        "UMC issuer switch",
+        "UMC financial evidence and sustainability comparison",
+        "wrong currency change",
+        "decision brief download",
+        "injected outage and exact recovery",
+        "UMC screen and Markdown display the changed boundary, the common assurance gap, and reported evidence type"
+      ]
+    },
+    {
+      "id": "traditional-chinese-mobile",
+      "viewport": "390×844",
+      "status": "passed",
+      "scenarios": [
+        "Traditional Chinese selector and Article 9 title",
+        "hypothetical JASM notice and disputed shortening",
+        "distinct eligible deferral",
+        "button tap and exact replay",
+        "decision brief download",
+        "TSMC screen and Markdown display the AR6 method, common assurance gap, and analyst-derived evidence type"
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "runs/2026-12-11-taiwan/taiwan-cross-border-mobile-zh-Hant.png",
+      "sha256": "ca5978ce1d7c617c10573e2c0abdccc318266648fcf07f5b5a9a06beefbbbfc4",
+      "capturedAt": "2026-12-11T18:27:21Z"
+    },
+    {
+      "path": "runs/2026-12-11-taiwan/taiwan-regulatory-desktop.png",
+      "sha256": "f3259c5f3e545a9610dbbf7cf24d7f33965f788f39db7d0d76bdcf94fde77f3c",
+      "capturedAt": "2026-12-11T18:27:19Z"
+    },
+    {
+      "path": "runs/2026-12-11-taiwan/taiwan-umc-comparability-desktop.png",
+      "sha256": "447ac0fc4a820e3d80af25f132a3f010f9b95ff3ee91631227c8014dee875a3e",
+      "capturedAt": "2026-12-11T18:27:20Z"
+    }
+  ],
+  "recordedAt": "2026-12-11T18:28:28Z"
+}

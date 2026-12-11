@@ -382,6 +382,26 @@
       "en": "Scope 1 greenhouse gas emissions",
       "zh-TW": "範疇一溫室氣體排放量"
     },
+    "boundaryLabels": {
+      "tsmc-scope1-operational-control": {
+        "en": "Operations under TSMC operational control",
+        "zh-TW": "台積電具營運控制權的範圍"
+      }
+    },
+    "methodLabels": {
+      "scope1-operational-control-ar5-gwp100": {
+        "en": "IPCC AR5 GWP100",
+        "zh-TW": "IPCC AR5 百年全球暖化潛勢"
+      },
+      "scope1-operational-control-ar6-gwp100": {
+        "en": "IPCC AR6 GWP100",
+        "zh-TW": "IPCC AR6 百年全球暖化潛勢"
+      }
+    },
+    "assuranceNote": {
+      "en": "DNV’s 2025 assurance statement has a defined scope. Verify the metrics and entities covered in both periods before comparing the series.",
+      "zh-TW": "DNV 的 2025 年確信聲明載有特定範圍。比較兩期數值前，須核對各期確信涵蓋的指標與實體。"
+    },
     "provenanceNote": "The report uses the operational-control boundary and identifies the GWP100 method change. Matching individual facility membership over the full period is a separate evidence question.",
     "exactFacilityPopulationReconciled": false,
     "sameMethodRecalculationEvidenced": false,

@@ -36,6 +36,8 @@ An announcement can identify an investigation; it does not substitute for the op
 
 For Taiwan, find the operative instruments and applicable issuer profiles through the Financial Supervisory Commission, Taiwan Stock Exchange, Taipei Exchange, and official legal publications. A roadmap or explanatory slide is not sufficient evidence for a particular company's legal obligation. Discover other jurisdiction profiles in the same way.
 
+The Taiwan package records [authority, exact acquisition and provision fingerprints](../cases/taiwan/law/README.md), [issuer publications and scoped facts](../cases/taiwan/companies/README.md), and [original-language regulatory relationships](../cases/taiwan/network/README.md). The [endorsement evidence](../cases/taiwan/law/endorsement-evidence.json) records the dated adoption order, local edition acquisition attempts, and resumption path. The [Inline XBRL adapter](../adapters/company_ixbrl/README.md) reproduces processor validation from authorized local publisher bytes. Whole issuer filings and issued taxonomies are fetched into a local cache under the terms applicable to the intended use.
+
 ## Cybersecurity, hardware, software, and evidence
 
 | Primary starting point | Research purpose |

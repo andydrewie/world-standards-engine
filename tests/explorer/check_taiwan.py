@@ -85,6 +85,13 @@ def _outage(route):
     route.fulfill(status=503, json={"error": "Injected Taiwan evaluator outage"})
 
 
+def _reporting_detail(page, brief, details):
+    for text in details:
+        expect(page.get_by_text(text).first).to_be_visible()
+        if text not in brief:
+            raise RuntimeError(f"The brief omits reporting evidence {text!r}.")
+
+
 def desktop(browser, url, images):
     page = browser.new_page(viewport={"width": 1440, "height": 1000}, accept_downloads=True)
     errors = []
@@ -114,10 +121,19 @@ def desktop(browser, url, images):
     expect(page.get_by_text(re.compile(r"82\.3")).first).to_be_visible(timeout=15000)
     expect(page.get_by_text(re.compile(r"85\.6")).first).to_be_visible(timeout=15000)
     no_overflow(page, "Taiwan comparability desktop")
+    page.get_by_text("Common assurance scope · Evidence required").scroll_into_view_if_needed()
     screenshot(page, images, "taiwan-umc-comparability-desktop.png")
     brief = _brief(page, "UMC")
-    if "82.3" not in brief or "85.6" not in brief:
-        raise RuntimeError("The export does not reproduce both disclosed comparison values.")
+    _reporting_detail(page, brief, (
+        "82.3 %", "85.6 %",
+        "Common assurance scope · Evidence required",
+        "SGS covered specified 2025 performance.",
+        "Reporting period · 2024-01-01 – 2024-12-31",
+        "Reporting period · 2025-01-01 – 2025-12-31",
+        "Reporting boundary · UMC issuer only",
+        "Reporting boundary · UMC, HJ, USCXM, Wavetek and USJC",
+        "Evidence type · Company disclosure",
+    ))
     wrong_currency = _select(page, "variant", "wrong-currency", company="umc", workflow="fact-reuse",
                              variant="wrong-currency")
     matches(_finding(wrong_currency, FINANCIAL_SCOPE)["evaluation"], "condition-unmet",
@@ -170,6 +186,22 @@ def mobile(browser, url, images):
     no_overflow(page, "Taiwan Japanese-operation mobile")
     screenshot(page, images, "taiwan-cross-border-mobile-zh-Hant.png")
     _brief(page, "TSMC", mobile=True)
+
+    comparison = _select(page, "workflow", "fact-reuse", company="tsmc", workflow="fact-reuse")
+    matches(_finding(comparison, COMPARABILITY)["evaluation"], "condition-unmet", "TSMC changed GWP method")
+    brief = _brief(page, "TSMC", mobile=True)
+    _reporting_detail(page, brief, (
+        "範疇一溫室氣體排放量",
+        "共同確信範圍 · 待補證據",
+        "DNV 的 2025 年確信聲明載有特定範圍。",
+        "報導期間 · 2024-01-01 – 2024-12-31",
+        "報導邊界 · 台積電具營運控制權的範圍",
+        "衡量方法 · IPCC AR5 百年全球暖化潛勢",
+        "衡量方法 · IPCC AR6 百年全球暖化潛勢",
+        "證據類型 · 分析者依公司揭露數值計算",
+        "證據類型 · 公司揭露",
+    ))
+    no_overflow(page, "Taiwan sustainability facts mobile")
     matches(errors, [], "Taiwan mobile browser errors")
     page.close()
 

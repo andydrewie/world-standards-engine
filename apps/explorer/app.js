@@ -202,6 +202,9 @@ function renderContext(result, changes) {
   const domains = result.questionCoverage?.consideredDomains || [];
   coverage.append(node("h2", "", "Scope of this answer"));
   if (domains.length) coverage.append(node("p", "", domains.map(domainTitle).join(" · ")));
+  for (const note of result.questionCoverage?.editionNotes || []) {
+    coverage.append(node("p", "", note));
+  }
   if (omissions.length) {
     const gaps = disclosure(`Material gaps (${omissions.length})`);
     gaps.open = true;

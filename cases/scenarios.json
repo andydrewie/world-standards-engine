@@ -646,7 +646,15 @@
         "TW": "Does the proposed shipment satisfy the fictional customer release-evidence clause?"
       },
       "supplierId": "fictitious:jade-electronics",
-      "menuLabel": "Inspection device release"
+      "menuLabel": "Inspection device release",
+      "editionCoverage": [
+        {
+          "profile": "US",
+          "actionFrom": "2025-10-01",
+          "gap": "Earlier U.S. FCC editions have not been modeled.",
+          "editionNote": "Future U.S. results are conditional on the pinned CFR requirements remaining applicable."
+        }
+      ]
     },
     {
       "id": "formosa-remote-support",

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "incidentId": "historical-edition-coverage",
+  "recordedAt": "2026-12-11T16:50:36Z",
+  "reproducer": {
+    "scenario": "formosa-taiwan-collection",
+    "profile": "TW",
+    "actionDate": "2016-03-14",
+    "knowledgeDate": "2026-12-11",
+    "includeCoverageGaps": false
+  },
+  "cause": "The narrow-question bridge cleared coverage even when the action predates the modeled edition.",
+  "original": {
+    "status": "ready-within-assessed-scope",
+    "coverageGaps": [],
+    "inputSha256": "30208b90c6c33fc67d3d33bf4b63fdf6f14312e474deaf68d3f47331db9c56ab"
+  },
+  "corrected": {
+    "status": "review-required",
+    "coverageGaps": [
+      "Earlier editions of Taiwan PDPA Article 8 have not been modeled."
+    ],
+    "inputSha256": "c6a2064a5e08ed433c96eec110b20d24fc7ecba88346cc89e8301ba590aada3c"
+  },
+  "modelChange": "Scenario edition coverage remains an explicit material gap in the scoped question.",
+  "unchanged": "Authoritative evaluator definitions, locked proof targets, and original benchmark expectations."
+}

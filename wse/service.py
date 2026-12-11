@@ -277,9 +277,15 @@ def _override(scenario, overrides, profiles):
     if not overrides.get("includeCoverageGaps", True):
         scenario["question"] = scenario.get("profileQuestions", {}).get(scenario["profile"], scenario["limitedQuestion"])
         scenario["coverageGaps"] = []
-    elif scenario["profile"] == "TW":
-        if scenario["id"] == "formosa-inspection-release":
-            scenario["coverageGaps"].append("Taiwan statutory product and shipment requirements are unassessed.")
+    elif scenario["profile"] == "TW" and scenario["id"] == "formosa-inspection-release":
+        scenario["coverageGaps"].append("Taiwan statutory product and shipment requirements are unassessed.")
+    for window in scenario.get("editionCoverage", []):
+        if window["profile"] != scenario["profile"]:
+            continue
+        if scenario["actionDate"] < window["actionFrom"]:
+            scenario["coverageGaps"].append(window["gap"])
+        if "editionNote" in window:
+            scenario.setdefault("editionNotes", []).append(window["editionNote"])
 
 
 def run_scenario(scenario_id, overrides=None):
@@ -364,7 +370,10 @@ def run_scenario(scenario_id, overrides=None):
         "question": scenario["question"], "actionDate": scenario["actionDate"], "knowledgeDate": scenario["knowledgeDate"],
         "profile": scenario["profile"], "profileLabel": profiles[scenario["profile"]]["label"],
         "reportingEntity": scenario["reportingEntity"], "evaluator": evaluator,
-        "questionCoverage": {"consideredDomains": scenario["coveredDomains"], "materialOmissions": scenario["coverageGaps"]},
+        "questionCoverage": {
+            "consideredDomains": scenario["coveredDomains"], "materialOmissions": scenario["coverageGaps"],
+            "editionNotes": scenario.get("editionNotes", []),
+        },
         "scenarioParameters": {key: scenario[key] for key in ("profile", "actionDate", "knowledgeDate", "configuration")},
         "evidence": evidence, "authorizationHistory": [],
         "provenance": {"sources": sources, "interpretations": interpretations, "rules": {rule["id"]: rule for rule in pack["rules"]}},

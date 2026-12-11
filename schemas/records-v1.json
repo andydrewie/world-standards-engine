@@ -776,6 +776,32 @@
               "$ref": "#/$defs/manyIds"
             }
           }
+        },
+        "editionCoverage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "profile",
+              "actionFrom",
+              "gap"
+            ],
+            "properties": {
+              "profile": {
+                "$ref": "#/$defs/id"
+              },
+              "actionFrom": {
+                "$ref": "#/$defs/date"
+              },
+              "gap": {
+                "type": "string",
+                "minLength": 1
+              },
+              "editionNote": {
+                "type": "string"
+              }
+            }
+          }
         }
       }
     }

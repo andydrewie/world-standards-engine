@@ -118,6 +118,22 @@ class AssessmentTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unavailable for this scenario"):
             run_scenario("formosa-taiwan-collection", {"profile": "US"})
 
+    def test_earlier_pinned_editions_remain_unassessed_in_scoped_queries(self):
+        checks = (
+            ("formosa-taiwan-collection", "TW", "2016-03-14", "Taiwan PDPA Article 8"),
+            (RELEASE, "US", "2025-09-30", "U.S. FCC editions"),
+        )
+        for scenario, profile, action_date, edition in checks:
+            with self.subTest(profile=profile):
+                result = run_scenario(scenario, {
+                    "profile": profile, "actionDate": action_date, "includeCoverageGaps": False,
+                })
+                self.assertEqual(result["status"], "review-required")
+                self.assertTrue(any(
+                    edition in gap for gap in result["questionCoverage"]["materialOmissions"]
+                ))
+                self.assertFalse(result["recommendation"]["eligibleIds"])
+
     def test_export_is_a_validator_accepted_report(self):
         with tempfile.TemporaryDirectory() as tmp:
             destination = Path(tmp) / "assessment.json"

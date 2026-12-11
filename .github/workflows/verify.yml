@@ -28,4 +28,5 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m pip install playwright==1.62.0
       - run: python -m playwright install --with-deps chromium
+      - run: python -m adapters.issued_reporting provision
       - run: scripts/verify

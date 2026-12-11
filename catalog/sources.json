@@ -456,6 +456,293 @@
         "redistributed": false,
         "notes": "Reference, provenance metadata and independently written interpretation only. Official source bytes excluded."
       }
+    },
+    {
+      "version": "1.0.0",
+      "issuer": "U.S. Securities and Exchange Commission",
+      "language": "en",
+      "jurisdiction": "US",
+      "rights": {
+        "redistributed": false,
+        "notes": "Citation metadata, original interpretation and limited excerpts of SEC-authored operative text. The government works notice and 17 U.S.C. § 105(a) support U.S. use of these federal government-authored passages. No source PDF, raw HTML, artwork or third-party standards are redistributed. Taxonomy terms are tracked separately.",
+        "authorities": [
+          "https://www.govinfo.gov/about/policies#copyright",
+          "https://www.govinfo.gov/content/pkg/USCODE-2023-title17/html/USCODE-2023-title17-chap1-sec105.htm"
+        ]
+      },
+      "id": "wse.src.us.sec.regsx.balance-sheets",
+      "title": "17 CFR § 210.3-01, Regulation S-X consolidated balance sheets",
+      "sourceType": "federal-regulation",
+      "authority": "SEC financial statement rule invoked by Form 10-K Part II Item 8(a)",
+      "url": "https://www.ecfr.gov/on/2026-03-31/title-17/section-210.3-01",
+      "provisions": [
+        "17 CFR § 210.3-01(a)",
+        "17 CFR § 210.3-01(b)–(c)",
+        "17 CFR § 210.3-01(g)–(h)"
+      ],
+      "dates": {
+        "annualEdition": "2025-04-01",
+        "scenarioTextAsOf": "2026-03-31",
+        "textCrossCheckAsOf": "2026-12-08"
+      },
+      "acquisition": {
+        "status": "acquired",
+        "artifacts": [
+          {
+            "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol3/xml/CFR-2025-title17-vol3-sec210-3-01.xml",
+            "acquiredAt": "2026-12-11T17:19:43Z",
+            "sha256": "4cbb4702a241816575b15443ef1a282386582e2a6e3a0c7abb0e3f45044dc8b6",
+            "sizeBytes": 6052,
+            "mediaType": "application/xml",
+            "role": "Government Publishing Office official annual CFR, 1 April 2025"
+          },
+          {
+            "url": "https://www.ecfr.gov/on/2026-03-31/title-17/section-210.3-01",
+            "acquiredAt": "2026-12-11T17:20:21Z",
+            "sha256": "66c50f08889535238b54818b139831d9bba3c8d63ec90c6e4cfec8cc430e5a06",
+            "sizeBytes": 94775,
+            "mediaType": "text/html",
+            "role": "Point-in-time codification for the scenario. eCFR is an editorial compilation, corroborated against the official annual CFR."
+          },
+          {
+            "url": "https://www.ecfr.gov/on/2026-12-08/title-17/section-210.3-01",
+            "acquiredAt": "2026-12-11T17:19:51Z",
+            "sha256": "eb96e197adb4698ae5659132c059ee2ebd1771f0f49e07d9ee6e656ee99602b0",
+            "sizeBytes": 94769,
+            "mediaType": "text/html",
+            "role": "Later point-in-time wording cross-check. The selected paragraphs reproduce the relevant scope and mandate."
+          },
+          {
+            "url": "https://www.govinfo.gov/about/policies#copyright",
+            "acquiredAt": "2026-12-11T17:20:19Z",
+            "sha256": "d9e3a2f1cb4486ab4ecc4eff640f94f9a9bb8655ca71ff00694b236e7011ad1c",
+            "sizeBytes": 64169,
+            "mediaType": "text/html",
+            "role": "Government Publishing Office public domain and copyright policy"
+          },
+          {
+            "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title17/html/USCODE-2023-title17-chap1-sec105.htm",
+            "acquiredAt": "2026-12-11T17:20:19Z",
+            "sha256": "d6a40d40a34d6fc8409318de58f0aa860fb37e3a9454221b26853c45bea18855",
+            "sizeBytes": 17016,
+            "mediaType": "text/html",
+            "role": "17 U.S.C. § 105(a) government works text"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "issuer": "U.S. Securities and Exchange Commission",
+      "language": "en",
+      "jurisdiction": "US",
+      "rights": {
+        "redistributed": false,
+        "notes": "Citation metadata, original interpretation and limited excerpts of SEC-authored operative text. The government works notice and 17 U.S.C. § 105(a) support U.S. use of these federal government-authored passages. No source PDF, raw HTML, artwork or third-party standards are redistributed. Taxonomy terms are tracked separately.",
+        "authorities": [
+          "https://www.govinfo.gov/about/policies#copyright",
+          "https://www.govinfo.gov/content/pkg/USCODE-2023-title17/html/USCODE-2023-title17-chap1-sec105.htm"
+        ]
+      },
+      "id": "wse.src.us.sec.form10k.item8",
+      "title": "Form 10-K Part II Item 8 and implementing amendments",
+      "sourceType": "federal-reporting-form-and-final-rule",
+      "authority": "SEC-prescribed form and operative amendment texts made under the Exchange Act",
+      "url": "https://www.sec.gov/files/form10-k.pdf",
+      "provisions": [
+        "17 CFR § 249.310(a)",
+        "Form 10-K Part II Item 8(a)–(b)",
+        "SEC Release 33-8876, final rule text for Item 8(b)",
+        "SEC Release 33-10786, amendment 31 for Item 8(a)"
+      ],
+      "dates": {
+        "item8aAmendmentEffective": "2021-01-01",
+        "scenarioEligibilityRuleAsOf": "2026-03-31",
+        "currentPdfMetadataModified": "2026-09-10"
+      },
+      "acquisition": {
+        "status": "acquired",
+        "artifacts": [
+          {
+            "url": "https://www.ecfr.gov/on/2026-03-31/title-17/section-249.310",
+            "acquiredAt": "2026-12-11T17:20:23Z",
+            "sha256": "f46bbae7643dd5d6a811380dd51c035b3a736b50da3446fa0336db8be0949fe8",
+            "sizeBytes": 87664,
+            "mediaType": "text/html",
+            "role": "Point-in-time Form 10-K applicability regulation"
+          },
+          {
+            "url": "https://www.sec.gov/files/rules/final/2007/33-8876.pdf",
+            "acquiredAt": "2026-12-11T17:20:36Z",
+            "sha256": "889ee7398e2652d604414f346164e33ca42aa3014608a2246be305cf822a281f",
+            "sizeBytes": 6802745,
+            "mediaType": "application/pdf",
+            "role": "Historical SEC final rule establishes the Item 8(b) smaller reporting company alternate route"
+          },
+          {
+            "url": "https://www.sec.gov/files/rules/final/2020/33-10786.pdf",
+            "acquiredAt": "2026-12-11T17:20:35Z",
+            "sha256": "3fcdf4a7ae278ee53469e57b015d9d4c73946288205a5af92175f7a93ef2beef",
+            "sizeBytes": 1500015,
+            "mediaType": "application/pdf",
+            "role": "Historical SEC final rule reproduces revised Item 8(a), effective 1 January 2021"
+          },
+          {
+            "url": "https://www.sec.gov/files/form10-k.pdf",
+            "acquiredAt": "2026-12-11T17:19:36Z",
+            "sha256": "65e8ce4f1364c7352124ed948c06826eed1e60520cd537310b2f858421d45307",
+            "sizeBytes": 549322,
+            "mediaType": "application/pdf",
+            "role": "SEC 1673 (02-25), currently served copy. Later PDF metadata modification prevents use as sole evidence of March 2026 wording."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wse.src.us.epa.40cfr98.ry2025-stationary-combustion",
+      "version": "1.0.0",
+      "title": "40 CFR Part 98 Subparts A and C: first-year stationary fuel combustion reporting",
+      "issuer": "United States Environmental Protection Agency",
+      "sourceType": "federal-regulation",
+      "authority": "EPA federal regulation. The eCFR is the regularly updated online editorial compilation maintained by the Office of the Federal Register and the Government Publishing Office. The published Federal Register controls amendments.",
+      "language": "en-US",
+      "jurisdiction": "US",
+      "url": "https://www.ecfr.gov/on/2026-03-31/title-40/chapter-I/subchapter-C/part-98/subpart-A",
+      "provisions": [
+        "40 CFR § 98.2(a)(1)–(3)",
+        "40 CFR § 98.2(b)(2) and (c), Equation A-1",
+        "40 CFR § 98.2(i)",
+        "40 CFR § 98.3(a), (b)(2)–(6), (c)(1)–(4), (c)(9) and (e)",
+        "40 CFR § 98.4(e)",
+        "40 CFR § 98.5(a)–(b)",
+        "40 CFR §§ 98.30, 98.32, 98.33(a) and (c), 98.36(a)"
+      ],
+      "dates": {
+        "pointInTime": "2026-03-31",
+        "reportingYear": 2025
+      },
+      "acquisition": {
+        "status": "acquired",
+        "artifacts": [
+          {
+            "url": "https://www.ecfr.gov/on/2026-03-31/title-40/chapter-I/subchapter-C/part-98/subpart-A",
+            "acquiredAt": "2026-12-11T17:20:55Z",
+            "sha256": "f05ae84b1be5bb7e6887072749a5606b7c2e37125d1f82b7aa554f28204964d2",
+            "sizeBytes": 625124,
+            "mediaType": "text/html",
+            "role": "March 31, 2026 Subpart A, including §§ 98.2, 98.3, 98.4 and 98.5",
+            "redistribution": "References, hashes and original paraphrases are published. The acquired website response is excluded."
+          },
+          {
+            "url": "https://www.ecfr.gov/on/2026-03-31/title-40/section-98.32",
+            "acquiredAt": "2026-12-11T17:20:12Z",
+            "sha256": "f58e9f23b1ee969c9b53075671c29286c088880ebe39e20d6ce47888f8061493",
+            "sizeBytes": 75305,
+            "mediaType": "text/html",
+            "role": "Stationary combustion gases and exclusions",
+            "redistribution": "References, hashes and original paraphrases are published. The acquired website response is excluded."
+          },
+          {
+            "url": "https://www.ecfr.gov/on/2026-03-31/title-40/chapter-I/subchapter-C/part-98/subpart-C/section-98.33",
+            "acquiredAt": "2026-12-11T17:20:41Z",
+            "sha256": "b564adb2bedf758d843a25edcb91b81f051ce8bf80d89f6d781926985be7a7c2",
+            "sizeBytes": 198414,
+            "mediaType": "text/html",
+            "role": "Stationary fuel combustion calculation methods",
+            "redistribution": "References, hashes and original paraphrases are published. The acquired website response is excluded."
+          },
+          {
+            "url": "https://www.ecfr.gov/on/2026-03-31/title-40/section-98.36",
+            "acquiredAt": "2026-12-11T17:20:11Z",
+            "sha256": "7c479835fd6cdf73dfa0b83b8d81c7b9a90fa45404bf0e87967985b9c3fd87fe",
+            "sizeBytes": 147487,
+            "mediaType": "text/html",
+            "role": "Reporting data and alternatives under Subpart C",
+            "redistribution": "References, hashes and original paraphrases are published. The acquired website response is excluded."
+          },
+          {
+            "url": "https://www.govinfo.gov/about/policies",
+            "acquiredAt": "2026-12-11T17:20:39Z",
+            "sha256": "d9e3a2f1cb4486ab4ecc4eff640f94f9a9bb8655ca71ff00694b236e7011ad1c",
+            "sizeBytes": 64169,
+            "mediaType": "text/html",
+            "role": "GPO public-domain copyright notice",
+            "redistribution": "References, hashes and original paraphrases are published. The acquired website response is excluded."
+          },
+          {
+            "url": "https://www.ecfr.gov/on/2026-03-31/title-40/chapter-I/subchapter-C/part-98/subpart-C",
+            "acquiredAt": "2026-12-11T17:21:56Z",
+            "sha256": "f87a58afbd3be59787791f0496d221b2732bdc66b61a571888621cd450498fd7",
+            "sizeBytes": 379881,
+            "mediaType": "text/html",
+            "role": "March 31, 2026 Subpart C including § 98.30 source category and exceptions",
+            "redistribution": "References, hashes and original paraphrases are published. The acquired website response is excluded."
+          }
+        ]
+      },
+      "rights": {
+        "redistributed": false,
+        "basis": "17 U.S.C. § 105 and the Government Publishing Office public-domain copyright notice. This work uses only agency-authored U.S. regulatory provisions and original analysis.",
+        "verifiedAt": "https://www.govinfo.gov/about/policies#copyright",
+        "notes": "Third-party material, website images and incorporated private standards are outside this rights conclusion. The corpus stores references, hashes and original paraphrases."
+      }
+    },
+    {
+      "id": "wse.src.us.epa.fr.2026-03995",
+      "version": "1.0.0",
+      "title": "Extending the Reporting Deadline Under the Greenhouse Gas Reporting Rule for 2025",
+      "issuer": "United States Environmental Protection Agency",
+      "sourceType": "federal-register-final-rule",
+      "authority": "91 FR 9718, document 2026-03995. This final amendment adds § 98.3(b)(6) and changes only the deadline for reporting year 2025.",
+      "language": "en-US",
+      "jurisdiction": "US",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-02-27/html/2026-03995.htm",
+      "provisions": [
+        "91 FR 9718–9722, amendatory instruction 2",
+        "40 CFR § 98.3(b)(6)"
+      ],
+      "dates": {
+        "publishedAt": "2026-02-27",
+        "applicableFrom": "2026-02-27",
+        "reportingYear2025Deadline": "2026-10-30"
+      },
+      "acquisition": {
+        "status": "acquired",
+        "artifacts": [
+          {
+            "url": "https://www.govinfo.gov/content/pkg/FR-2026-02-27/html/2026-03995.htm",
+            "acquiredAt": "2026-12-11T17:20:54Z",
+            "sha256": "75698e29d490ce8ce8b96721b01f053be387fb72a7cbdacdd6fd07202ad6cc25",
+            "sizeBytes": 47535,
+            "mediaType": "text/html",
+            "role": "GovInfo HTML text of the published Federal Register final rule",
+            "redistribution": "References, hashes and original paraphrases are published. The acquired website response is excluded."
+          }
+        ]
+      },
+      "rights": {
+        "redistributed": false,
+        "basis": "17 U.S.C. § 105 and the Government Publishing Office public-domain copyright notice. This work uses only agency-authored U.S. regulatory provisions and original analysis.",
+        "verifiedAt": "https://www.govinfo.gov/about/policies#copyright",
+        "notes": "Third-party material, website images and incorporated private standards are outside this rights conclusion. The corpus stores references, hashes and original paraphrases."
+      }
+    },
+    {
+      "id": "wse.src.fictional.formosa.reporting-lineage",
+      "version": "1.0.0",
+      "title": "Fictional annual reporting lineage control",
+      "issuer": "Fictional Formosa US Holdings board",
+      "sourceType": "internal-policy-fixture",
+      "authority": "Fictional managerial approval condition",
+      "url": "urn:wse:fixture:formosa:annual-report:lineage:1",
+      "provisions": [
+        "Annual close protocol, clause A"
+      ],
+      "rights": {
+        "status": "repository-original-fictional-fixture",
+        "redistributed": true
+      },
+      "repositoryPath": "cases/investigations/annual-reporting-approval/README.md"
     }
   ]
 }

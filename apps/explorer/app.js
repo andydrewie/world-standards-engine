@@ -275,6 +275,11 @@ function renderXbrlEvidence(report) {
     ], "mapped-fields"), node("p", "", approval.reviewLimit));
     evidence.append(supporting);
   }
+  if (report.financialStatementReview) {
+    const record = disclosure("Statement presentation and audit scope");
+    record.append(pretty(report.financialStatementReview));
+    evidence.append(record);
+  }
   if (report.validation) {
     const validation = report.validation;
     const processor = validation.processor || {};
@@ -283,7 +288,7 @@ function renderXbrlEvidence(report) {
     validator.append(recordFields([
       ["Processor", [processor.name, processor.version].filter(Boolean).join(" ")],
       ["Profile", validation.profile],
-      ["Required taxonomy", validation.taxonomy?.entryPoint],
+      ["Required taxonomy", validation.taxonomy?.entryPoints?.join(", ") || validation.taxonomy?.entryPoint],
       ["Taxonomy resolved", validation.taxonomyResolved ? "Yes" : "No"],
       ["Processor completed", validation.processorCompleted ? "Yes" : "No"],
       ["Validation", validation.valid ? "Passed" : "Failed"],
@@ -339,6 +344,23 @@ function renderOption(option, result) {
     evidencePanel.append(mapped);
   }
   if (evidence.xbrl) evidencePanel.append(renderXbrlEvidence(evidence.xbrl));
+  if (evidence.facilityReporting) {
+    const facility = evidence.facilityReporting;
+    const {record} = facility;
+    const detail = renderEvidence("Facility greenhouse-gas reporting", facility, record, facility.limitations);
+    if (record) {
+      const {aggregateMaximumRatedHeatInput: rated, annualStationaryCombustion: measured} = record;
+      detail.append(recordFields([
+        ["Facility", record.facilityId],
+        ["Reporting year", record.reportingYear],
+        ["Maximum rated heat input", rated ? `${rated.value} ${rated.unit}` : undefined],
+        ["Combustion emissions", measured ? `${measured.value} ${measured.unit}` : undefined],
+        ["Measurement interval", measured ? `${measured.lower}–${measured.upper} ${measured.unit}` : undefined],
+        ["Planned submission", record.plannedSubmissionDate],
+      ], "mapped-fields"));
+    }
+    evidencePanel.append(detail);
+  }
   if (evidence.native) evidencePanel.append(renderEvidence("CycloneDX inventory", evidence.native,
     evidence.native.nativeDocument, evidence.native.mappingId));
   if (evidence.scenarioAssertions?.length) {
@@ -368,13 +390,29 @@ function factKeys(expression) {
 
 function renderFinding(finding, result, evidence) {
   const interpretation = result.provenance?.interpretations?.[finding.interpretationId];
+  const review = result.provenance?.interpretationReviews?.[finding.interpretationId];
   const rule = result.provenance?.rules?.[finding.ruleId];
   const details = disclosure(ruleLabel(result, finding), "finding");
   details.querySelector("summary").append(badge(finding.evaluation));
   const body = node("div", "finding-body");
+  const requirementEvidence = finding.reason === "interpretation-unresolved"
+    ? "Evaluation deferred until review is resolved" : statusText(finding.evidence);
   body.append(node("p", "", reasonLabels[finding.reason] || sentenceCase(finding.reason)),
-    recordFields([["Applicability", statusText(finding.applicability)], ["Evidence", statusText(finding.evidence)],
-      ["Review", statusText(finding.interpretationReview)]], "finding-fields"));
+    recordFields([["Applicability", statusText(finding.applicability)],
+      ["Applicability evidence", statusText(finding.applicabilityEvidence)],
+      ["Requirement evidence", requirementEvidence],
+      ["Interpretation review", statusText(finding.interpretationReview)]], "finding-fields"));
+  if (review) {
+    body.append(recordFields([
+      ["Review version", review.version],
+      ["Recorded review status", statusText(review.status)],
+      ["Review recorded", review.recordedAt],
+      ["Effective for actions from", review.effectiveFrom],
+      ["Practitioner review", statusText(review.practitionerStatus)],
+      ["Practitioner", review.practitionerReviewer],
+    ].filter(([, value]) => value), "finding-fields"));
+    if (review.reason) body.append(node("p", "", review.reason));
+  }
   if (interpretation) {
     body.append(node("h4", "", "Source and interpretation"), node("p", "", interpretation.proposition));
     for (const reference of interpretation.sourceRefs || []) {

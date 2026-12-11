@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0.0",
+  "source": {
+    "id": "wse.src.fictional.formosa.reporting-lineage",
+    "version": "1.0.0",
+    "title": "Fictional annual reporting lineage control",
+    "issuer": "Fictional Formosa US Holdings board",
+    "sourceType": "internal-policy-fixture",
+    "authority": "Fictional managerial approval condition",
+    "url": "urn:wse:fixture:formosa:annual-report:lineage:1",
+    "provisions": [
+      "Annual close protocol, clause A"
+    ],
+    "rights": {
+      "status": "repository-original-fictional-fixture",
+      "redistributed": true
+    },
+    "repositoryPath": "cases/investigations/annual-reporting-approval/README.md"
+  },
+  "interpretation": {
+    "id": "wse.int.fictional.formosa.reporting-lineage",
+    "version": "1.0.0",
+    "title": "Plant reporting lineage approval",
+    "ruleId": "internal.formosa.annual-reporting.facility-lineage",
+    "sourceRefs": [
+      {
+        "sourceId": "wse.src.fictional.formosa.reporting-lineage",
+        "sourceVersion": "1.0.0",
+        "provisions": [
+          "Annual close protocol, clause A"
+        ]
+      }
+    ],
+    "proposition": "Approval of the fictional joint annual reporting package requires a facility reporting review linked to the matching telemetry configuration.",
+    "applicability": "Board approval of the annual reporting bundle in the fictional Formosa case.",
+    "evidenceRequirements": [
+      {
+        "key": "reporting.close.internalReviewRequired",
+        "meaning": "The fictional board protocol is in scope."
+      },
+      {
+        "key": "reporting.internal.facilityLineageReviewed",
+        "meaning": "The reviewed facility record links its telemetry inventory digest to the expected configuration."
+      },
+      {
+        "key": "native.bom.matchesArtifactDigest",
+        "meaning": "The validated CycloneDX record contains the expected telemetry firmware digest for the evaluated revision."
+      }
+    ],
+    "review": {
+      "status": "research-modeled",
+      "practitionerStatus": "pending"
+    },
+    "reviewRevisions": [
+      {
+        "version": "1.0.1",
+        "recordedAt": "2026-04-02",
+        "effectiveFrom": "2026-03-29",
+        "status": "unresolved",
+        "practitionerStatus": "pending",
+        "reason": "Fictional review hold. The board is considering whether a telemetry migration requires a revised lineage control for the annual reporting bundle."
+      }
+    ],
+    "unresolvedQuestions": [
+      "The fictional later hold concerns the interpretation of the internal control. EPA and SEC requirements remain independently assessed."
+    ]
+  },
+  "rule": {
+    "id": "internal.formosa.annual-reporting.facility-lineage",
+    "interpretationId": "wse.int.fictional.formosa.reporting-lineage",
+    "profiles": [
+      "US"
+    ],
+    "knownFrom": "2026-03-29",
+    "from": "2026-03-29",
+    "applies": {
+      "op": "fact",
+      "key": "reporting.close.internalReviewRequired"
+    },
+    "requires": {
+      "op": "all",
+      "args": [
+        {
+          "op": "fact",
+          "key": "reporting.internal.facilityLineageReviewed"
+        },
+        {
+          "op": "fact",
+          "key": "native.bom.matchesArtifactDigest"
+        }
+      ]
+    },
+    "effect": "condition",
+    "domains": [
+      "corporate-governance",
+      "software-hardware-supply-chain",
+      "sustainability-environment"
+    ]
+  }
+}

@@ -20,6 +20,10 @@ The expected outcomes and severity labels are in [the scoped benchmark](../../re
 | [Taiwan direct-collection notice](tw-pdpa-collection-notice/) | Whether the direct-collection flow has an applicable express notice or established waiver. |
 | [EU online consumer offer](eu-gpsr-online-offer/) | Whether an EU-directed offer displays the scoped Article 19 manufacturer, responsible-person, product and safety-warning information. |
 | [EU conditional statutory cap](eu-gdpr-cap/) | Exact Article 83(5) conditional ceiling for one qualifying undertaking under supplied premises. |
+| [U.S. annual reporting approval](annual-reporting-approval/) | Approve financial statements and a plant emissions report using independent SEC, EPA and internal evidence requirements. |
+| [SEC comparative balance sheets](financial-reporting-sec-form10k/) | Two consolidated audited years for a scoped domestic Form 10-K. |
+| [EPA annual combustion report](sustainability-ghgrp-ry2025/) | Stationary-combustion-only facility thresholds and the extended RY2025 filing deadline. |
+| [AASB 137 warranty recognition](financial-accounting-aasb137-warranty/) | Independently ready source investigation for Australian warranty provision recognition. Runtime integration and review remain pending. |
 | [GRI 102 and IFRS S2](gri-102-ifrs-s2-directional-reuse/) | Research candidate. Acquire the operative editions under appropriate terms before encoding reuse. |
 
 The package JSON files are portable indexes. Their references are paths from the repository root. [The source registry](../../catalog/sources.json) contains edition and acquisition metadata. [The interpretation registry](../../catalog/interpretations.json) contains evidence meanings, alternatives, scopes, and review. The [interaction ledger](interactions.json) records reuse conditions and rejected hypotheses.

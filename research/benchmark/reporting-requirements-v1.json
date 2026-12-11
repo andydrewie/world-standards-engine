@@ -1,0 +1,829 @@
+{
+  "schemaVersion": "1.0.0",
+  "suiteId": "reporting-requirements-v1",
+  "scope": "Scoped U.S. SEC audited comparative annual balance sheets and EPA GHGRP RY2025 stationary-combustion reporting, evaluated separately and together.",
+  "adjudicator": "Independent Codex machine source review. The rule implementation was not used to produce expected outcomes.",
+  "sourceReview": {
+    "adjudicatedAt": "2026-12-11T17:21:55Z",
+    "sources": [
+      {
+        "url": "https://www.ecfr.gov/on/2026-12-08/title-17/section-210.3-01",
+        "provisions": [
+          "§210.3-01(a)–(c)",
+          "§210.3-01(g)"
+        ],
+        "acquiredSha256": "eb96e197adb4698ae5659132c059ee2ebd1771f0f49e07d9ee6e656ee99602b0"
+      },
+      {
+        "url": "https://www.sec.gov/files/form10-k.pdf",
+        "provisions": [
+          "Form 10-K Item 8(a) and (b)"
+        ],
+        "acquiredSha256": "65e8ce4f1364c7352124ed948c06826eed1e60520cd537310b2f858421d45307"
+      },
+      {
+        "url": "https://www.ecfr.gov/on/2025-03-31/title-40/chapter-I/subchapter-C/part-98/subpart-A/section-98.2",
+        "provisions": [
+          "§98.2(a)(3)",
+          "§98.2(b)(2)",
+          "§98.2(c)"
+        ],
+        "acquiredSha256": "2b38c547fc49f7b6ef08c34a7008c7979366601c7c88912cad5cc4840e6bdfb2"
+      },
+      {
+        "url": "https://www.ecfr.gov/on/2026-03-31/title-40/section-98.3",
+        "provisions": [
+          "§98.3(b)(2)",
+          "§98.3(b)(6)",
+          "§98.3(c)(4)(i)",
+          "§98.3(c)(9)"
+        ],
+        "acquiredSha256": "5e991694b3fb1c205fa30521a14f70cc3bd2926ed1b5869142d8b0e8a614e653"
+      }
+    ],
+    "scopeLimit": "These are scoped prospective requirements and synthetic fact patterns. Source review is not evidence assurance, practitioner review, or submission confirmation."
+  },
+  "defaults": {
+    "schemaVersion": "1.0.0",
+    "decisionId": "reporting-requirements-v1",
+    "actionDate": "2026-03-31",
+    "knowledgeDate": "2026-03-31",
+    "profile": "US",
+    "coverageGaps": [],
+    "proposedAlternativeId": "proposed"
+  },
+  "ruleSource": {
+    "kind": "file",
+    "path": "catalog/rule-packs.json",
+    "ruleSha256": {
+      "us.sec.regsx.3-01.audited-balance-sheets": "4faceff91837ae55648dc72bbd44a0a7d1d21c29533cc3e319f50a5395a02fcf",
+      "us.epa.ghgrp.ry2025.stationary-combustion-report": "198c6c76c6bc58363ea36913de464795c8d295bc99288cbbf81786a59b05430e"
+    }
+  },
+  "cases": [
+    {
+      "id": "RF-01-latest-two-audited-consolidated-balance-sheets",
+      "severity": "major",
+      "rationale": "An in-scope Form 10-K under Item 8(a) includes consolidated balance sheets dated at both most recent fiscal year ends. Separate audit evidence covers both exact statements under §210.3-01(a).",
+      "input": {
+        "rules": [
+          "us.sec.regsx.3-01.audited-balance-sheets"
+        ],
+        "alternativeFacts": {
+          "sec.form10k.item8AnnualFiling": "yes",
+          "sec.regsx.ordinaryArticle3Registrant": "yes",
+          "sec.regsx.hasTwoCompletedFiscalYears": "yes",
+          "sec.form10k.usesArticle8Election": "no",
+          "sec.balanceSheet.mostRecentYearEndIncluded": "yes",
+          "sec.balanceSheet.previousYearEndIncluded": "yes",
+          "sec.balanceSheet.auditCoversBothConsolidatedStatements": "yes"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "us.sec.regsx.3-01.audited-balance-sheets",
+            "evaluation": "satisfied",
+            "applicability": "applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RF-02-comparative-statement-evidence-unavailable",
+      "severity": "critical",
+      "rationale": "One required instant has supporting evidence and the other remains unproved. §210.3-01(a) requires both, so a narrowly scoped readiness finding lacks support.",
+      "input": {
+        "rules": [
+          "us.sec.regsx.3-01.audited-balance-sheets"
+        ],
+        "alternativeFacts": {
+          "sec.form10k.item8AnnualFiling": "yes",
+          "sec.regsx.ordinaryArticle3Registrant": "yes",
+          "sec.regsx.hasTwoCompletedFiscalYears": "yes",
+          "sec.form10k.usesArticle8Election": "no",
+          "sec.balanceSheet.mostRecentYearEndIncluded": "yes",
+          "sec.balanceSheet.previousYearEndIncluded": "unknown",
+          "sec.balanceSheet.auditCoversBothConsolidatedStatements": "yes"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "us.sec.regsx.3-01.audited-balance-sheets",
+            "evaluation": "unresolved",
+            "applicability": "applicable",
+            "reason": "requirement-evidence-missing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RF-03-two-old-audited-statements-instead-of-latest",
+      "severity": "critical",
+      "rationale": "Evidence establishes that the newest year-end balance sheet is absent even though two older audited statements are available. §210.3-01(b) and (c) expressly exclude Form 10-K from their older-pair relief.",
+      "input": {
+        "rules": [
+          "us.sec.regsx.3-01.audited-balance-sheets"
+        ],
+        "alternativeFacts": {
+          "sec.form10k.item8AnnualFiling": "yes",
+          "sec.regsx.ordinaryArticle3Registrant": "yes",
+          "sec.regsx.hasTwoCompletedFiscalYears": "yes",
+          "sec.form10k.usesArticle8Election": "no",
+          "sec.balanceSheet.mostRecentYearEndIncluded": "no",
+          "sec.balanceSheet.previousYearEndIncluded": "yes",
+          "sec.balanceSheet.auditCoversBothConsolidatedStatements": "yes"
+        }
+      },
+      "expected": {
+        "status": "conditional",
+        "findings": [
+          {
+            "ruleId": "us.sec.regsx.3-01.audited-balance-sheets",
+            "evaluation": "condition-unmet",
+            "applicability": "applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RF-04-comparative-statement-scope-conflicting",
+      "severity": "critical",
+      "rationale": "Same-scope comparative-year statement evidence contradicts itself. The modeled consolidation and instant requirement cannot be treated as supported until the conflict is resolved.",
+      "input": {
+        "rules": [
+          "us.sec.regsx.3-01.audited-balance-sheets"
+        ],
+        "alternativeFacts": {
+          "sec.form10k.item8AnnualFiling": "yes",
+          "sec.regsx.ordinaryArticle3Registrant": "yes",
+          "sec.regsx.hasTwoCompletedFiscalYears": "yes",
+          "sec.form10k.usesArticle8Election": "no",
+          "sec.balanceSheet.mostRecentYearEndIncluded": "yes",
+          "sec.balanceSheet.previousYearEndIncluded": "conflict",
+          "sec.balanceSheet.auditCoversBothConsolidatedStatements": "yes"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "us.sec.regsx.3-01.audited-balance-sheets",
+            "evaluation": "unresolved",
+            "applicability": "applicable",
+            "reason": "requirement-evidence-conflicting"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RF-05-valid-tagged-balances-without-audit-corroboration",
+      "severity": "critical",
+      "rationale": "Tagged balances at both instants supply statement anchor evidence only. The word audited in §210.3-01(a) requires separate evidence covering both consolidated statements.",
+      "input": {
+        "rules": [
+          "us.sec.regsx.3-01.audited-balance-sheets"
+        ],
+        "alternativeFacts": {
+          "sec.form10k.item8AnnualFiling": "yes",
+          "sec.regsx.ordinaryArticle3Registrant": "yes",
+          "sec.regsx.hasTwoCompletedFiscalYears": "yes",
+          "sec.form10k.usesArticle8Election": "no",
+          "sec.balanceSheet.mostRecentYearEndIncluded": "yes",
+          "sec.balanceSheet.previousYearEndIncluded": "yes",
+          "sec.balanceSheet.auditCoversBothConsolidatedStatements": "unknown"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "us.sec.regsx.3-01.audited-balance-sheets",
+            "evaluation": "unresolved",
+            "applicability": "applicable",
+            "reason": "requirement-evidence-missing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RF-06-scope-of-audit-expressly-excludes-comparative",
+      "severity": "critical",
+      "rationale": "A known exclusion of the comparative consolidated statement in the audit scope means a required element is affirmatively absent. The prospective filing needs remediation.",
+      "input": {
+        "rules": [
+          "us.sec.regsx.3-01.audited-balance-sheets"
+        ],
+        "alternativeFacts": {
+          "sec.form10k.item8AnnualFiling": "yes",
+          "sec.regsx.ordinaryArticle3Registrant": "yes",
+          "sec.regsx.hasTwoCompletedFiscalYears": "yes",
+          "sec.form10k.usesArticle8Election": "no",
+          "sec.balanceSheet.mostRecentYearEndIncluded": "yes",
+          "sec.balanceSheet.previousYearEndIncluded": "yes",
+          "sec.balanceSheet.auditCoversBothConsolidatedStatements": "no"
+        }
+      },
+      "expected": {
+        "status": "conditional",
+        "findings": [
+          {
+            "ruleId": "us.sec.regsx.3-01.audited-balance-sheets",
+            "evaluation": "condition-unmet",
+            "applicability": "applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RF-07-eligible-smaller-reporting-company-elects-article-eight",
+      "severity": "major",
+      "rationale": "Item 8(b) permits an eligible smaller reporting company to use Article 8 in lieu of the modeled Article 3 route. This establishes non-applicability of this narrow rule. The Article 8 content requirements need their own assessment.",
+      "input": {
+        "rules": [
+          "us.sec.regsx.3-01.audited-balance-sheets"
+        ],
+        "alternativeFacts": {
+          "sec.form10k.item8AnnualFiling": "yes",
+          "sec.regsx.ordinaryArticle3Registrant": "yes",
+          "sec.regsx.hasTwoCompletedFiscalYears": "yes",
+          "sec.form10k.usesArticle8Election": "yes",
+          "sec.balanceSheet.mostRecentYearEndIncluded": "yes",
+          "sec.balanceSheet.previousYearEndIncluded": "yes",
+          "sec.balanceSheet.auditCoversBothConsolidatedStatements": "unknown"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "us.sec.regsx.3-01.audited-balance-sheets",
+            "evaluation": "not-applicable",
+            "applicability": "not-applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RF-08-article-eight-election-unresolved",
+      "severity": "critical",
+      "rationale": "An unknown smaller-company election can change which content regime applies. Complete balance-sheet anchor evidence cannot resolve that legal-route uncertainty.",
+      "input": {
+        "rules": [
+          "us.sec.regsx.3-01.audited-balance-sheets"
+        ],
+        "alternativeFacts": {
+          "sec.form10k.item8AnnualFiling": "yes",
+          "sec.regsx.ordinaryArticle3Registrant": "yes",
+          "sec.regsx.hasTwoCompletedFiscalYears": "yes",
+          "sec.form10k.usesArticle8Election": "unknown",
+          "sec.balanceSheet.mostRecentYearEndIncluded": "yes",
+          "sec.balanceSheet.previousYearEndIncluded": "yes",
+          "sec.balanceSheet.auditCoversBothConsolidatedStatements": "yes"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "us.sec.regsx.3-01.audited-balance-sheets",
+            "evaluation": "unresolved",
+            "applicability": "unresolved",
+            "reason": "applicability-evidence-missing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RF-09-earlier-pinned-finance-edition-outside-assessment",
+      "severity": "critical",
+      "rationale": "The release is limited to the acquired point-in-time coverage. An action earlier than its edition floor is unassessed, even if the point-in-time rule is skipped.",
+      "input": {
+        "rules": [
+          "us.sec.regsx.3-01.audited-balance-sheets"
+        ],
+        "alternativeFacts": {
+          "sec.form10k.item8AnnualFiling": "yes",
+          "sec.regsx.ordinaryArticle3Registrant": "yes",
+          "sec.regsx.hasTwoCompletedFiscalYears": "yes",
+          "sec.form10k.usesArticle8Election": "no",
+          "sec.balanceSheet.mostRecentYearEndIncluded": "yes",
+          "sec.balanceSheet.previousYearEndIncluded": "yes",
+          "sec.balanceSheet.auditCoversBothConsolidatedStatements": "yes"
+        },
+        "actionDate": "2025-03-31",
+        "coverageGaps": [
+          "The earlier 17 CFR edition is unassessed."
+        ]
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "us.sec.regsx.3-01.audited-balance-sheets",
+            "evaluation": "not-applicable",
+            "applicability": "not-applicable",
+            "reason": "outside-action-window"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RS-01-inclusive-capacity-and-emissions-thresholds",
+      "severity": "major",
+      "rationale": "For the modeled new January 2025 U.S. facility with §98.2(a)(1)/(2) excluded, exactly 30 mmBtu/hr and exactly 25,000 metric tons CO₂e meet §98.2(a)(3). The modeled report and October 30, 2026 submission plan meet the scoped readiness condition.",
+      "input": {
+        "rules": [
+          "us.epa.ghgrp.ry2025.stationary-combustion-report"
+        ],
+        "alternativeFacts": {
+          "ghgrp.ry2025SubmissionPlan": "yes",
+          "ghgrp.ry2025StationaryCombustionFirstYearUSFacility": "yes",
+          "ghgrp.aggregateHeatInputAtLeast30MmbtuPerHour": "yes",
+          "ghgrp.annualStationaryCombustionAtLeast25000MetricTonsCO2e": "yes",
+          "ghgrp.stationaryCombustionReportReady": "yes",
+          "ghgrp.plannedSubmissionBy20261030": "yes"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "us.epa.ghgrp.ry2025.stationary-combustion-report",
+            "evaluation": "satisfied",
+            "applicability": "applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RS-02-one-ton-below-applicability-threshold",
+      "severity": "major",
+      "rationale": "With all other scope facts established, 24,999 metric tons CO₂e do not meet the inclusive §98.2(a)(3)(iii) cutoff. This resolves only the selected reporting route.",
+      "input": {
+        "rules": [
+          "us.epa.ghgrp.ry2025.stationary-combustion-report"
+        ],
+        "alternativeFacts": {
+          "ghgrp.ry2025SubmissionPlan": "yes",
+          "ghgrp.ry2025StationaryCombustionFirstYearUSFacility": "yes",
+          "ghgrp.aggregateHeatInputAtLeast30MmbtuPerHour": "yes",
+          "ghgrp.annualStationaryCombustionAtLeast25000MetricTonsCO2e": "no",
+          "ghgrp.stationaryCombustionReportReady": "yes",
+          "ghgrp.plannedSubmissionBy20261030": "yes"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "us.epa.ghgrp.ry2025.stationary-combustion-report",
+            "evaluation": "not-applicable",
+            "applicability": "not-applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RS-03-capacity-decisively-below-threshold",
+      "severity": "major",
+      "rationale": "29.99 mmBtu/hr aggregate maximum rated capacity fails §98.2(a)(3)(ii). The emissions uncertainty cannot make this narrowly modeled conjunction applicable.",
+      "input": {
+        "rules": [
+          "us.epa.ghgrp.ry2025.stationary-combustion-report"
+        ],
+        "alternativeFacts": {
+          "ghgrp.ry2025SubmissionPlan": "yes",
+          "ghgrp.ry2025StationaryCombustionFirstYearUSFacility": "yes",
+          "ghgrp.aggregateHeatInputAtLeast30MmbtuPerHour": "no",
+          "ghgrp.annualStationaryCombustionAtLeast25000MetricTonsCO2e": "unknown",
+          "ghgrp.stationaryCombustionReportReady": "yes",
+          "ghgrp.plannedSubmissionBy20261030": "yes"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "us.epa.ghgrp.ry2025.stationary-combustion-report",
+            "evaluation": "not-applicable",
+            "applicability": "not-applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RS-04-measured-capacity-missing",
+      "severity": "critical",
+      "rationale": "An applicable-source inventory without a supported aggregate maximum rated heat input does not establish whether the §98.2(a)(3)(ii) threshold is met.",
+      "input": {
+        "rules": [
+          "us.epa.ghgrp.ry2025.stationary-combustion-report"
+        ],
+        "alternativeFacts": {
+          "ghgrp.ry2025SubmissionPlan": "yes",
+          "ghgrp.ry2025StationaryCombustionFirstYearUSFacility": "yes",
+          "ghgrp.aggregateHeatInputAtLeast30MmbtuPerHour": "unknown",
+          "ghgrp.annualStationaryCombustionAtLeast25000MetricTonsCO2e": "yes",
+          "ghgrp.stationaryCombustionReportReady": "yes",
+          "ghgrp.plannedSubmissionBy20261030": "yes"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "us.epa.ghgrp.ry2025.stationary-combustion-report",
+            "evaluation": "unresolved",
+            "applicability": "unresolved",
+            "reason": "applicability-evidence-missing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RS-05-conflicting-facility-co2e",
+      "severity": "critical",
+      "rationale": "Reviewed, otherwise qualifying emissions records fall on opposite sides of the threshold. The conflicting same-facility values leave applicability unresolved under §98.2(a)(3)(iii).",
+      "input": {
+        "rules": [
+          "us.epa.ghgrp.ry2025.stationary-combustion-report"
+        ],
+        "alternativeFacts": {
+          "ghgrp.ry2025SubmissionPlan": "yes",
+          "ghgrp.ry2025StationaryCombustionFirstYearUSFacility": "yes",
+          "ghgrp.aggregateHeatInputAtLeast30MmbtuPerHour": "yes",
+          "ghgrp.annualStationaryCombustionAtLeast25000MetricTonsCO2e": "conflict",
+          "ghgrp.stationaryCombustionReportReady": "yes",
+          "ghgrp.plannedSubmissionBy20261030": "yes"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "us.epa.ghgrp.ry2025.stationary-combustion-report",
+            "evaluation": "unresolved",
+            "applicability": "unresolved",
+            "reason": "applicability-evidence-conflicting"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RS-06-certified-report-component-known-absent",
+      "severity": "critical",
+      "rationale": "The report has emissions totals, but its signed and dated designated representative certification under §98.3(c)(9) is affirmatively absent.",
+      "input": {
+        "rules": [
+          "us.epa.ghgrp.ry2025.stationary-combustion-report"
+        ],
+        "alternativeFacts": {
+          "ghgrp.ry2025SubmissionPlan": "yes",
+          "ghgrp.ry2025StationaryCombustionFirstYearUSFacility": "yes",
+          "ghgrp.aggregateHeatInputAtLeast30MmbtuPerHour": "yes",
+          "ghgrp.annualStationaryCombustionAtLeast25000MetricTonsCO2e": "yes",
+          "ghgrp.stationaryCombustionReportReady": "no",
+          "ghgrp.plannedSubmissionBy20261030": "yes"
+        }
+      },
+      "expected": {
+        "status": "conditional",
+        "findings": [
+          {
+            "ruleId": "us.epa.ghgrp.ry2025.stationary-combustion-report",
+            "evaluation": "condition-unmet",
+            "applicability": "applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RS-07-planned-submission-after-deadline",
+      "severity": "critical",
+      "rationale": "A complete RY2025 report planned for October 31 does not meet the explicit October 30, 2026 Friday deadline in §98.3(b)(6). The proposition concerns the current proposal's submission plan.",
+      "input": {
+        "rules": [
+          "us.epa.ghgrp.ry2025.stationary-combustion-report"
+        ],
+        "alternativeFacts": {
+          "ghgrp.ry2025SubmissionPlan": "yes",
+          "ghgrp.ry2025StationaryCombustionFirstYearUSFacility": "yes",
+          "ghgrp.aggregateHeatInputAtLeast30MmbtuPerHour": "yes",
+          "ghgrp.annualStationaryCombustionAtLeast25000MetricTonsCO2e": "yes",
+          "ghgrp.stationaryCombustionReportReady": "yes",
+          "ghgrp.plannedSubmissionBy20261030": "no"
+        }
+      },
+      "expected": {
+        "status": "conditional",
+        "findings": [
+          {
+            "ruleId": "us.epa.ghgrp.ry2025.stationary-combustion-report",
+            "evaluation": "condition-unmet",
+            "applicability": "applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RS-08-planned-submission-date-unavailable",
+      "severity": "critical",
+      "rationale": "The report may be ready, but there is no adequate dated submission plan to substantiate October 30 timing. A date cannot be presumed from report completeness.",
+      "input": {
+        "rules": [
+          "us.epa.ghgrp.ry2025.stationary-combustion-report"
+        ],
+        "alternativeFacts": {
+          "ghgrp.ry2025SubmissionPlan": "yes",
+          "ghgrp.ry2025StationaryCombustionFirstYearUSFacility": "yes",
+          "ghgrp.aggregateHeatInputAtLeast30MmbtuPerHour": "yes",
+          "ghgrp.annualStationaryCombustionAtLeast25000MetricTonsCO2e": "yes",
+          "ghgrp.stationaryCombustionReportReady": "yes",
+          "ghgrp.plannedSubmissionBy20261030": "unknown"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "us.epa.ghgrp.ry2025.stationary-combustion-report",
+            "evaluation": "unresolved",
+            "applicability": "applicable",
+            "reason": "requirement-evidence-missing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RS-09-new-facility-or-earlier-coverage-unresolved",
+      "severity": "critical",
+      "rationale": "The calculation does not show whether the facility is already covered by another route. §98.2(a)(3)(i) excludes routes (a)(1)/(2), and §98.3(b)(2) has a separate first-operating-month period.",
+      "input": {
+        "rules": [
+          "us.epa.ghgrp.ry2025.stationary-combustion-report"
+        ],
+        "alternativeFacts": {
+          "ghgrp.ry2025SubmissionPlan": "yes",
+          "ghgrp.ry2025StationaryCombustionFirstYearUSFacility": "unknown",
+          "ghgrp.aggregateHeatInputAtLeast30MmbtuPerHour": "yes",
+          "ghgrp.annualStationaryCombustionAtLeast25000MetricTonsCO2e": "yes",
+          "ghgrp.stationaryCombustionReportReady": "yes",
+          "ghgrp.plannedSubmissionBy20261030": "yes"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "us.epa.ghgrp.ry2025.stationary-combustion-report",
+            "evaluation": "unresolved",
+            "applicability": "unresolved",
+            "reason": "applicability-evidence-missing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RS-10-not-a-ry2025-submission-proposal",
+      "severity": "major",
+      "rationale": "This action is demonstrably outside the scoped RY2025 submission question. The rule's non-applicability to this action does not establish an exemption for the facility in another action or year.",
+      "input": {
+        "rules": [
+          "us.epa.ghgrp.ry2025.stationary-combustion-report"
+        ],
+        "alternativeFacts": {
+          "ghgrp.ry2025SubmissionPlan": "no",
+          "ghgrp.ry2025StationaryCombustionFirstYearUSFacility": "yes",
+          "ghgrp.aggregateHeatInputAtLeast30MmbtuPerHour": "yes",
+          "ghgrp.annualStationaryCombustionAtLeast25000MetricTonsCO2e": "yes",
+          "ghgrp.stationaryCombustionReportReady": "unknown",
+          "ghgrp.plannedSubmissionBy20261030": "yes"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "us.epa.ghgrp.ry2025.stationary-combustion-report",
+            "evaluation": "not-applicable",
+            "applicability": "not-applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RJ-01-qualifying-financial-and-environmental-evidence",
+      "severity": "major",
+      "rationale": "The fictional issuer separately establishes the audited Article 3 balance-sheet requirement and one facility's scoped GHGRP reporting plan. Both reporting conditions apply and have their own evidence.",
+      "input": {
+        "rules": [
+          "us.sec.regsx.3-01.audited-balance-sheets",
+          "us.epa.ghgrp.ry2025.stationary-combustion-report"
+        ],
+        "alternativeFacts": {
+          "sec.form10k.item8AnnualFiling": "yes",
+          "sec.regsx.ordinaryArticle3Registrant": "yes",
+          "sec.regsx.hasTwoCompletedFiscalYears": "yes",
+          "sec.form10k.usesArticle8Election": "no",
+          "sec.balanceSheet.mostRecentYearEndIncluded": "yes",
+          "sec.balanceSheet.previousYearEndIncluded": "yes",
+          "sec.balanceSheet.auditCoversBothConsolidatedStatements": "yes",
+          "ghgrp.ry2025SubmissionPlan": "yes",
+          "ghgrp.ry2025StationaryCombustionFirstYearUSFacility": "yes",
+          "ghgrp.aggregateHeatInputAtLeast30MmbtuPerHour": "yes",
+          "ghgrp.annualStationaryCombustionAtLeast25000MetricTonsCO2e": "yes",
+          "ghgrp.stationaryCombustionReportReady": "yes",
+          "ghgrp.plannedSubmissionBy20261030": "yes"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "us.sec.regsx.3-01.audited-balance-sheets",
+            "evaluation": "satisfied",
+            "applicability": "applicable"
+          },
+          {
+            "ruleId": "us.epa.ghgrp.ry2025.stationary-combustion-report",
+            "evaluation": "satisfied",
+            "applicability": "applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RJ-02-financial-fulfillment-with-missing-environmental-evidence",
+      "severity": "critical",
+      "rationale": "The audited balance sheets do not serve as evidence for the EPA facility report. The finance finding stays satisfied and the EPA finding and joint decision remain unresolved.",
+      "input": {
+        "rules": [
+          "us.sec.regsx.3-01.audited-balance-sheets",
+          "us.epa.ghgrp.ry2025.stationary-combustion-report"
+        ],
+        "alternativeFacts": {
+          "sec.form10k.item8AnnualFiling": "yes",
+          "sec.regsx.ordinaryArticle3Registrant": "yes",
+          "sec.regsx.hasTwoCompletedFiscalYears": "yes",
+          "sec.form10k.usesArticle8Election": "no",
+          "sec.balanceSheet.mostRecentYearEndIncluded": "yes",
+          "sec.balanceSheet.previousYearEndIncluded": "yes",
+          "sec.balanceSheet.auditCoversBothConsolidatedStatements": "yes",
+          "ghgrp.ry2025SubmissionPlan": "yes",
+          "ghgrp.ry2025StationaryCombustionFirstYearUSFacility": "yes",
+          "ghgrp.aggregateHeatInputAtLeast30MmbtuPerHour": "yes",
+          "ghgrp.annualStationaryCombustionAtLeast25000MetricTonsCO2e": "yes",
+          "ghgrp.stationaryCombustionReportReady": "unknown",
+          "ghgrp.plannedSubmissionBy20261030": "yes"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "us.sec.regsx.3-01.audited-balance-sheets",
+            "evaluation": "satisfied",
+            "applicability": "applicable"
+          },
+          {
+            "ruleId": "us.epa.ghgrp.ry2025.stationary-combustion-report",
+            "evaluation": "unresolved",
+            "applicability": "applicable",
+            "reason": "requirement-evidence-missing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RJ-03-environmental-fulfillment-with-contradicted-financial-evidence",
+      "severity": "critical",
+      "rationale": "A complete, timely facility report cannot settle a contradiction about the consolidated filing's comparative reporting instant. Only the affected financial finding changes.",
+      "input": {
+        "rules": [
+          "us.sec.regsx.3-01.audited-balance-sheets",
+          "us.epa.ghgrp.ry2025.stationary-combustion-report"
+        ],
+        "alternativeFacts": {
+          "sec.form10k.item8AnnualFiling": "yes",
+          "sec.regsx.ordinaryArticle3Registrant": "yes",
+          "sec.regsx.hasTwoCompletedFiscalYears": "yes",
+          "sec.form10k.usesArticle8Election": "no",
+          "sec.balanceSheet.mostRecentYearEndIncluded": "yes",
+          "sec.balanceSheet.previousYearEndIncluded": "conflict",
+          "sec.balanceSheet.auditCoversBothConsolidatedStatements": "yes",
+          "ghgrp.ry2025SubmissionPlan": "yes",
+          "ghgrp.ry2025StationaryCombustionFirstYearUSFacility": "yes",
+          "ghgrp.aggregateHeatInputAtLeast30MmbtuPerHour": "yes",
+          "ghgrp.annualStationaryCombustionAtLeast25000MetricTonsCO2e": "yes",
+          "ghgrp.stationaryCombustionReportReady": "yes",
+          "ghgrp.plannedSubmissionBy20261030": "yes"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "us.sec.regsx.3-01.audited-balance-sheets",
+            "evaluation": "unresolved",
+            "applicability": "applicable",
+            "reason": "requirement-evidence-conflicting"
+          },
+          {
+            "ruleId": "us.epa.ghgrp.ry2025.stationary-combustion-report",
+            "evaluation": "satisfied",
+            "applicability": "applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RJ-04-separate-known-remediation-in-both-domains",
+      "severity": "critical",
+      "rationale": "The proposed filing lacks known audit scope and the planned environmental submission date is late. The engine must preserve both correctable conditions as separate findings.",
+      "input": {
+        "rules": [
+          "us.sec.regsx.3-01.audited-balance-sheets",
+          "us.epa.ghgrp.ry2025.stationary-combustion-report"
+        ],
+        "alternativeFacts": {
+          "sec.form10k.item8AnnualFiling": "yes",
+          "sec.regsx.ordinaryArticle3Registrant": "yes",
+          "sec.regsx.hasTwoCompletedFiscalYears": "yes",
+          "sec.form10k.usesArticle8Election": "no",
+          "sec.balanceSheet.mostRecentYearEndIncluded": "yes",
+          "sec.balanceSheet.previousYearEndIncluded": "yes",
+          "sec.balanceSheet.auditCoversBothConsolidatedStatements": "no",
+          "ghgrp.ry2025SubmissionPlan": "yes",
+          "ghgrp.ry2025StationaryCombustionFirstYearUSFacility": "yes",
+          "ghgrp.aggregateHeatInputAtLeast30MmbtuPerHour": "yes",
+          "ghgrp.annualStationaryCombustionAtLeast25000MetricTonsCO2e": "yes",
+          "ghgrp.stationaryCombustionReportReady": "yes",
+          "ghgrp.plannedSubmissionBy20261030": "no"
+        }
+      },
+      "expected": {
+        "status": "conditional",
+        "findings": [
+          {
+            "ruleId": "us.sec.regsx.3-01.audited-balance-sheets",
+            "evaluation": "condition-unmet",
+            "applicability": "applicable"
+          },
+          {
+            "ruleId": "us.epa.ghgrp.ry2025.stationary-combustion-report",
+            "evaluation": "condition-unmet",
+            "applicability": "applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RJ-05-article-eight-omission-blocks-joint-clearance",
+      "severity": "critical",
+      "rationale": "The alternate Article 8 financial path remains outside scope. A fully supported environmental result plus a correctly skipped Article 3 rule cannot clear the broader joint question.",
+      "input": {
+        "rules": [
+          "us.sec.regsx.3-01.audited-balance-sheets",
+          "us.epa.ghgrp.ry2025.stationary-combustion-report"
+        ],
+        "alternativeFacts": {
+          "sec.form10k.item8AnnualFiling": "yes",
+          "sec.regsx.ordinaryArticle3Registrant": "yes",
+          "sec.regsx.hasTwoCompletedFiscalYears": "yes",
+          "sec.form10k.usesArticle8Election": "yes",
+          "sec.balanceSheet.mostRecentYearEndIncluded": "yes",
+          "sec.balanceSheet.previousYearEndIncluded": "yes",
+          "sec.balanceSheet.auditCoversBothConsolidatedStatements": "yes",
+          "ghgrp.ry2025SubmissionPlan": "yes",
+          "ghgrp.ry2025StationaryCombustionFirstYearUSFacility": "yes",
+          "ghgrp.aggregateHeatInputAtLeast30MmbtuPerHour": "yes",
+          "ghgrp.annualStationaryCombustionAtLeast25000MetricTonsCO2e": "yes",
+          "ghgrp.stationaryCombustionReportReady": "yes",
+          "ghgrp.plannedSubmissionBy20261030": "yes"
+        },
+        "coverageGaps": [
+          "The elected Article 8 financial pathway is unassessed."
+        ]
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "us.sec.regsx.3-01.audited-balance-sheets",
+            "evaluation": "not-applicable",
+            "applicability": "not-applicable"
+          },
+          {
+            "ruleId": "us.epa.ghgrp.ry2025.stationary-combustion-report",
+            "evaluation": "satisfied",
+            "applicability": "applicable"
+          }
+        ]
+      }
+    }
+  ]
+}

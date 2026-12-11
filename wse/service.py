@@ -10,6 +10,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from .records import ROOT, canonical, digest, index_unique, load, validate
+from .review import REVIEW_DEPENDENCY, bind_rule_reviews, relevant_reviews
 
 CASE_PATH = ROOT / "cases/scenarios.json"
 NAMESPACE = "https://github.com/andydrewie/world-standards-engine/taxonomy/1.0.0"
@@ -282,7 +283,8 @@ def _override(scenario, overrides, profiles):
     for window in scenario.get("editionCoverage", []):
         if window["profile"] != scenario["profile"]:
             continue
-        if scenario["actionDate"] < window["actionFrom"]:
+        if (scenario["actionDate"] < window["actionFrom"]
+                or scenario["actionDate"] > window.get("actionThrough", "9999-12-31")):
             scenario["coverageGaps"].append(window["gap"])
         if "editionNote" in window:
             scenario.setdefault("editionNotes", []).append(window["editionNote"])
@@ -338,8 +340,24 @@ def run_scenario(scenario_id, overrides=None):
         if not overrides.get("includeReport", True) and alternative["id"] == scenario["proposedAlternativeId"]:
             alternative.pop("reportPath", None)
         related_approval = approvals.get(alternative.get("approvalEvidenceId"))
-        report = _mapping_for_report(alternative, fact_scope, scenario["knowledgeDate"], related_approval)
         bom = _mapping_for_bom(alternative, fact_scope, scenario["knowledgeDate"])
+        if reporting_scope := scenario.get("reportingScope"):
+            from .reporting import MAPPING as REPORTING_MAPPING, map_annual_reporting
+
+            report, facility = map_annual_reporting(
+                alternative, {**fact_scope, **reporting_scope}, scenario["knowledgeDate"], bom
+            )
+            facts.update(facility["facts"])
+            dependencies.add(("mapping", REPORTING_MAPPING, VERSION))
+            for kind, key, record in (
+                ("facility-reporting", "recordId", facility.get("record")),
+                ("financial-statement-review", "reviewId", report.get("financialStatementReview")),
+            ):
+                if record:
+                    dependencies.add((kind, record[key], digest(canonical(record))))
+        else:
+            report = _mapping_for_report(alternative, fact_scope, scenario["knowledgeDate"], related_approval)
+            facility = None
         facts.update(report["facts"])
         facts.update(bom["facts"])
         costs = _report_costs(alternative["costs"], report, scenario["actionDate"])
@@ -350,22 +368,38 @@ def run_scenario(scenario_id, overrides=None):
             "native": bom,
             "mappedFacts": facts,
         }
+        if facility is not None:
+            evidence[alternative["id"]]["facilityReporting"] = facility
         if support := report.get("approvalEvidence"):
             dependencies.add(("supplier-approval", support["id"], support["version"]))
-        for digest_value in report.get("validation", {}).get("taxonomy", {}).get("sha256", {}).values():
-            dependencies.add(("taxonomy", NAMESPACE, digest_value))
+        taxonomy = report.get("validation", {}).get("taxonomy", {})
+        for digest_value in taxonomy.get("sha256", {}).values():
+            dependencies.add(("taxonomy", taxonomy.get("namespace", report.get("profile", NAMESPACE)), digest_value))
         for item, value in (("xbrl-report", report.get("digest")), ("native-bom", bom.get("sourceSha256"))):
             if value:
                 dependencies.add((item, alternative["id"], value))
         alternatives.append({"id": alternative["id"], "label": alternative["label"], "facts": facts, "costs": costs})
+    evaluator_rules, reviews = bind_rule_reviews(
+        pack["rules"], interpretations, action_date=scenario["actionDate"],
+        knowledge_date=scenario["knowledgeDate"],
+    )
     evaluator_input = {
         "schemaVersion": VERSION, "decisionId": scenario_id, "actionDate": scenario["actionDate"],
         "knowledgeDate": scenario["knowledgeDate"], "profile": scenario["profile"],
         "proposedAlternativeId": scenario["proposedAlternativeId"],
         "coverageGaps": scenario["coverageGaps"], "alternatives": alternatives,
-        "rules": pack["rules"], "policy": scenario["policy"],
+        "rules": evaluator_rules, "policy": scenario["policy"],
     }
     result, evaluator = evaluate(evaluator_input)
+    relied_on_reviews = relevant_reviews(result, reviews)
+    dependencies.update(
+        (REVIEW_DEPENDENCY, identifier, review["version"])
+        for identifier, review in relied_on_reviews.items()
+    )
+    open_reviews = [
+        identifier for identifier, review in relied_on_reviews.items()
+        if review["evaluatorState"] == "unresolved"
+    ]
     result.update({
         "question": scenario["question"], "actionDate": scenario["actionDate"], "knowledgeDate": scenario["knowledgeDate"],
         "profile": scenario["profile"], "profileLabel": profiles[scenario["profile"]]["label"],
@@ -376,11 +410,28 @@ def run_scenario(scenario_id, overrides=None):
         },
         "scenarioParameters": {key: scenario[key] for key in ("profile", "actionDate", "knowledgeDate", "configuration")},
         "evidence": evidence, "authorizationHistory": [],
-        "provenance": {"sources": sources, "interpretations": interpretations, "rules": {rule["id"]: rule for rule in pack["rules"]}},
+        "provenance": {
+            "sources": sources,
+            "interpretations": {
+                identifier: {key: value for key, value in record.items() if key != "reviewRevisions"}
+                for identifier, record in interpretations.items()
+            },
+            "interpretationReviews": reviews,
+            "rules": {rule["id"]: rule for rule in evaluator_rules},
+        },
         "dependencies": [{"kind": kind, "id": ident, "version": version} for kind, ident, version in sorted(dependencies)],
         "verification": {
             "sourceAuthority": {"state": "see-source-records"},
-            "interpretationFidelity": {"state": "see-interpretation-records", "practitionerReview": "pending"},
+            "interpretationFidelity": {
+                "state": "see-interpretation-records",
+                "practitionerReview": (
+                    "recorded" if relied_on_reviews and all(
+                        review["evaluatorState"] == "practitioner-reviewed"
+                        for review in relied_on_reviews.values()
+                    ) else "pending"
+                ),
+                "unresolvedInterpretations": open_reviews,
+            },
             "evidenceQuality": {"state": "schema-and-scope-checked", "authenticity": "synthetic-fixtures"},
             "intendedStatement": {"state": "see-proof-targets", "artifact": "engine"},
             "proofValidity": {"state": "see-proof-checks", "artifact": "engine"},

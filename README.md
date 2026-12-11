@@ -68,6 +68,7 @@ Use Python 3.12 and the Lean version in [lean-toolchain](lean-toolchain). Instal
 python -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
+python -m adapters.issued_reporting provision
 lake build
 python -m wse --list
 python -m wse formosa-inspection-release --scoped-question --xbrl-output /tmp/wse-report.json
@@ -80,6 +81,10 @@ Open `http://127.0.0.1:3000/`. Change the market, action date, knowledge date, c
 For a verification run, install Playwright with `python -m pip install playwright==1.62.0`, then run `python -m playwright install chromium` and `scripts/verify`. Set `WSE_CHROMIUM_BIN` to use an installed Chromium binary. The script checks the evaluator, proofs, frozen benchmark, adapters, corrections, and the working interface.
 
 See the [investigation packages](cases/investigations/README.md), [XBRL profile](adapters/xbrl/README.md), [native evidence profile](adapters/native/README.md), [operations drill](operations/README.md), and [verification record](STATUS.md). The earlier [Lean IFRS Sustainability project](https://github.com/andydrewie/lean-ifrs-sustainability) remains a candidate for a separately reviewed regression.
+
+## Annual reporting
+
+Run `python -m wse formosa-us-annual-reporting --scoped-question` or choose **U.S. annual reporting** in the explorer. The case combines comparative financial statements, a stationary-combustion emissions report, and a reviewed CycloneDX configuration. Change the knowledge date to 2 April 2026 to see the fictional internal interpretation suspended while the SEC and EPA findings stay stable. Provisioning downloads the unmodified, digest-pinned issued taxonomy graphs to a local cache. Evaluation uses that cache offline. [Joint reporting package](cases/investigations/annual-reporting-approval/) · [Issued taxonomy and terms](adapters/issued_reporting/README.md)
 
 ## Rights and source material
 

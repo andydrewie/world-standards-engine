@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0.0",
+  "rules": [
+    {
+      "id": "us.sec.regsx.3-01.audited-balance-sheets",
+      "interpretationId": "wse.int.us.sec.regsx.3-01",
+      "profiles": [
+        "US"
+      ],
+      "from": "2025-04-01",
+      "knownFrom": "2025-04-01",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "sec.form10k.item8AnnualFiling"
+          },
+          {
+            "op": "fact",
+            "key": "sec.regsx.ordinaryArticle3Registrant"
+          },
+          {
+            "op": "fact",
+            "key": "sec.regsx.hasTwoCompletedFiscalYears"
+          },
+          {
+            "op": "not",
+            "arg": {
+              "op": "fact",
+              "key": "sec.form10k.usesArticle8Election"
+            }
+          }
+        ]
+      },
+      "requires": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "sec.balanceSheet.mostRecentYearEndIncluded"
+          },
+          {
+            "op": "fact",
+            "key": "sec.balanceSheet.previousYearEndIncluded"
+          },
+          {
+            "op": "fact",
+            "key": "sec.balanceSheet.auditCoversBothConsolidatedStatements"
+          }
+        ]
+      },
+      "effect": "condition",
+      "domains": [
+        "financial-accounting",
+        "assurance-ethics"
+      ]
+    }
+  ]
+}

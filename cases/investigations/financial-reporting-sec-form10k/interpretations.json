@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "id": "wse.int.us.sec.regsx.3-01",
+      "version": "1.0.0",
+      "title": "Two audited consolidated balance sheets in an ordinary annual Form 10-K",
+      "ruleId": "us.sec.regsx.3-01.audited-balance-sheets",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.us.sec.regsx.balance-sheets",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "17 CFR § 210.3-01(a)",
+            "17 CFR § 210.3-01(b)–(c)",
+            "17 CFR § 210.3-01(g)–(h)"
+          ]
+        },
+        {
+          "sourceId": "wse.src.us.sec.form10k.item8",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "17 CFR § 249.310(a)",
+            "Form 10-K Part II Item 8(a)–(b)"
+          ]
+        }
+      ],
+      "proposition": "For the scoped ordinary annual Form 10-K under Regulation S-X Article 3, include the registrant's audited consolidated balance sheets at the end of each of the two most recent completed fiscal years.",
+      "applicability": "An ordinary domestic operating registrant with at least two completed fiscal years uses annual Form 10-K Item 8(a). A reviewed classification confirms the consolidated scope and that the case does not require separate predecessor statements. An eligible smaller reporting company has not elected the Item 8(b) Article 8 alternative.",
+      "conditions": [
+        "Both required period-end statements are included in the specific proposed filing for the relevant registrant and consolidated subsidiaries.",
+        "The final financial-statement audit report covers those two consolidated balance sheets. An older report, an unrelated audit, or a single tagged total does not establish audit scope."
+      ],
+      "exceptions": [
+        "The Item 8(b) smaller reporting company election routes to Article 8, whose substantive duties remain unassessed.",
+        "The second sentence of § 210.3-01(a) addresses a less-than-one-fiscal-year registrant and the date of a registration statement. New registrants and transition reports are outside this pilot.",
+        "The paragraphs (b) and (c) substitution for older statements exclude Form 10-K and Form 10. The pilot does not treat the unavailability of the latest audit as a waiver.",
+        "Paragraphs (g) and (h) treat registered management investment companies and eligible foreign private issuers separately. Employee plans and other specialized scope routes are not evaluated. Separate predecessor statements, where applicable, require additional analysis."
+      ],
+      "alternatives": [
+        "Hold approval and obtain the same-registrant prior-year statement and audit scope evidence before approving the joint reporting package.",
+        "If an eligible smaller reporting company actually elects Item 8(b), assess Article 8 separately before relying on that route."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "sec.form10k.item8AnnualFiling",
+          "meaning": "The action is a proposed ordinary annual Form 10-K filing with Part II Item 8, as distinct from a transition report, registration statement or another form.",
+          "records": "Identified reporting action and prescribed form reviewed against § 249.310(a). A DEI DocumentType marker is relevant context and cannot determine the legal duty without a filing-scope determination."
+        },
+        {
+          "key": "sec.regsx.ordinaryArticle3Registrant",
+          "meaning": "A reviewed classification places the domestic operating registrant on the ordinary Article 3 route in this scenario. The reviewed reporting perimeter covers its consolidated subsidiaries, and the scope review found no separate predecessor statements for this pilot.",
+          "records": "Dated registrant classification, consolidated reporting group and predecessor analysis. Foreign private issuer, investment company, employee plan and special filing paths require separate treatment."
+        },
+        {
+          "key": "sec.regsx.hasTwoCompletedFiscalYears",
+          "meaning": "At least two fiscal years have ended for the assessed ordinary annual filing.",
+          "records": "Entity and fiscal-year history fixing the most recent and preceding fiscal year-end. Derive the actual dates from the fiscal calendar rather than rounding 365 days."
+        },
+        {
+          "key": "sec.form10k.usesArticle8Election",
+          "meaning": "The eligible smaller reporting company elected the Item 8(b) alternative. A positive assertion makes this specific Article 3 pathway inapplicable. Scope of the Article 8 financial statements remains a separate question.",
+          "records": "Eligibility and an actual recorded election, or independent evidence that the entity follows the Article 3 route."
+        },
+        {
+          "key": "sec.balanceSheet.mostRecentYearEndIncluded",
+          "meaning": "The specific proposed filing includes the consolidated balance sheet for the most recent completed fiscal year-end.",
+          "records": "Reviewed statement inventory and exact fiscal-year-end scope. Relevant XBRL facts can corroborate entity, instant and amount in that version of the report when independently linked to the statement inventory."
+        },
+        {
+          "key": "sec.balanceSheet.previousYearEndIncluded",
+          "meaning": "The specific proposed filing includes a consolidated balance sheet for the immediately preceding fiscal year-end.",
+          "records": "Reviewed statement inventory and exact comparative fiscal-year-end scope. Prior amounts published in an unrelated report do not establish inclusion in this proposed filing."
+        },
+        {
+          "key": "sec.balanceSheet.auditCoversBothConsolidatedStatements",
+          "meaning": "The final audit report in the proposed filing covers both dated consolidated balance sheets of the assessed entity and corresponds to this statement package.",
+          "records": "Separate reviewed evidence of the report, entity, periods and statement-package identity. XBRL facts, a filename, or an unverified auditor signature are insufficient."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex financial reporting source investigation lane",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved",
+        "machineReviewer": "Independent Codex reporting benchmark lane",
+        "machineReview": "Independently read § 210.3-01(a)–(c) and Form 10-K Item 8(a)–(b). Confirmed both latest consolidated fiscal year ends, independent audit support, the separate predecessor path, the Item 8(b) election and Form 10-K exclusion from the older-statement substitution."
+      },
+      "unresolvedQuestions": [
+        "Case facts support a structural and scope check, not independently authenticated financial statements or a verified audit opinion.",
+        "Statement contents, detailed GAAP recognition and measurement, audit sufficiency, other filings and disclosure requirements, statutory filing date, and possible Form 12b-25 relief are outside the modeled requirements.",
+        "Cases outside the expressly scoped annual reporting route require their own coverage assessment before a broader filing decision."
+      ],
+      "sourceChangeNotes": "Earliest modeled date 1 April 2025 denotes the pinned official annual edition, not the rule's legal commencement. The relevant § 210.3-01 text matches the March and December 2026 eCFR snapshots. Historical SEC final rules provide Item 8 wording at the modeled decision date independently of the currently served Form 10-K PDF."
+    }
+  ]
+}

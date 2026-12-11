@@ -7,10 +7,14 @@ from .records import ROOT, index_unique, load, validate
 from .service import list_domains, list_scenarios
 
 OUTPUT = ROOT / "COVERAGE.md"
-MANIFEST = ROOT / "runs/2026-12-11-mission/manifest.json"
+MANIFEST = ROOT / "runs/2026-12-11-reporting/manifest.json"
 DOMAIN_PATH = ROOT / "catalog/domains.json"
 COST_DOMAIN = "financial-accounting"
+REPORTING_CASE = "formosa-us-annual-reporting"
 SCENARIOS_BY_RULE = {
+    "us.sec.regsx.3-01.audited-balance-sheets": [REPORTING_CASE],
+    "us.epa.ghgrp.ry2025.stationary-combustion-report": [REPORTING_CASE],
+    "internal.formosa.annual-reporting.facility-lineage": [REPORTING_CASE],
     "eu.cra.article13.4.risk-assessment": ["formosa-inspection-release"],
     "us.fcc.15.101.class-a-authorization": ["formosa-inspection-release"],
     "contract.customer.release-evidence": ["formosa-inspection-release"],
@@ -80,7 +84,7 @@ def render():
         bool(record.get("review", {}).get("machineReviewer"))
         for record in interpretations.values()
     )
-    profiles_used = {profile for rule in rules.values() for profile in rule["profiles"] if not rule["id"].startswith("contract.")}
+    profiles_used = {profile for rule in rules.values() for profile in rule["profiles"] if not rule["id"].startswith(("contract.", "internal."))}
     proof_observation = next((x for x in manifest["observations"] if x.get("proofCount")), {})
     proof_count = proof_observation.get("proofCount", "Awaiting integrated verification")
     lines = [
@@ -96,8 +100,8 @@ def render():
         f"| Executable rules | {len(rules)} rule declarations in the [active package](catalog/rule-packs.json). |",
         f"| Jurisdiction profiles | {len(profiles)} selectable profiles. {len(profiles_used)} contain at least one scoped statutory or regulatory rule. |",
         f"| Named scenarios | {len(scenarios)} user-facing questions with alternatives and typed evidence. |",
-        f"| Checked declarations | {proof_count} in the current [verification manifest](runs/2026-12-11-mission/manifest.json). General properties apply to the modeled evaluator. |",
-        "| XBRL | Arelle-backed xBRL-JSON input and output using the WSE taxonomy and a documented OIM profile. |",
+        f"| Checked declarations | {proof_count} in the current [verification manifest](runs/2026-12-11-reporting/manifest.json). General properties apply to the modeled evaluator. |",
+        "| XBRL | WSE xBRL-JSON input and output, plus SEC DEI 2025 and FASB US GAAP 2025 issued-taxonomy inputs validated offline after provisioning. |",
         "| Native evidence | CycloneDX 1.6 input with revision, firmware digest and knowledge-date matching. |",
         "| Practitioner review | 0 recorded. |",
         "",

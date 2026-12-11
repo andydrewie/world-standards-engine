@@ -753,6 +753,9 @@
                 "items": {
                   "$ref": "#/$defs/cost"
                 }
+              },
+              "annualReporting": {
+                "$ref": "#/$defs/annualReportingEvidence"
               }
             }
           }
@@ -799,11 +802,311 @@
               },
               "editionNote": {
                 "type": "string"
+              },
+              "actionThrough": {
+                "$ref": "#/$defs/date"
+              }
+            }
+          }
+        },
+        "reportingScope": {
+          "type": "object",
+          "required": [
+            "facilityId",
+            "fiscalYearEnd",
+            "priorYearEnd",
+            "reportingYear"
+          ],
+          "properties": {
+            "facilityId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fiscalYearEnd": {
+              "$ref": "#/$defs/date"
+            },
+            "priorYearEnd": {
+              "$ref": "#/$defs/date"
+            },
+            "reportingYear": {
+              "const": 2025
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "dependentSchemas": {
+        "reportingScope": {
+          "properties": {
+            "alternatives": {
+              "items": {
+                "required": [
+                  "annualReporting"
+                ]
               }
             }
           }
         }
       }
+    },
+    "annualReportingEvidence": {
+      "type": "object",
+      "required": [
+        "financial",
+        "facility"
+      ],
+      "properties": {
+        "financial": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "reviewId",
+                "recordedAt",
+                "entity",
+                "reportSha256",
+                "presentedStatements",
+                "auditScopeState",
+                "reviewBasis"
+              ],
+              "properties": {
+                "reviewId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "recordedAt": {
+                  "$ref": "#/$defs/date"
+                },
+                "entity": {
+                  "type": "object",
+                  "required": [
+                    "scheme",
+                    "identifier"
+                  ],
+                  "properties": {
+                    "scheme": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "identifier": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "reportSha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "presentedStatements": {
+                  "type": "object",
+                  "propertyNames": {
+                    "format": "date"
+                  },
+                  "additionalProperties": {
+                    "enum": [
+                      "yes",
+                      "no",
+                      "unknown",
+                      "conflict"
+                    ]
+                  }
+                },
+                "auditScopeState": {
+                  "enum": [
+                    "yes",
+                    "no",
+                    "unknown",
+                    "conflict"
+                  ]
+                },
+                "reviewBasis": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "facility": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "recordId",
+                "recordedAt",
+                "facilityId",
+                "operator",
+                "reportingYear",
+                "reportReviewState",
+                "lineageReviewState",
+                "scopeBasis"
+              ],
+              "properties": {
+                "recordId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "recordedAt": {
+                  "$ref": "#/$defs/date"
+                },
+                "facilityId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "operator": {
+                  "type": "object",
+                  "required": [
+                    "scheme",
+                    "identifier"
+                  ],
+                  "properties": {
+                    "scheme": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "identifier": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "reportingYear": {
+                  "type": "integer"
+                },
+                "reportReviewState": {
+                  "enum": [
+                    "yes",
+                    "no",
+                    "unknown",
+                    "conflict"
+                  ]
+                },
+                "lineageReviewState": {
+                  "enum": [
+                    "yes",
+                    "no",
+                    "unknown",
+                    "conflict"
+                  ]
+                },
+                "scopeBasis": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "plannedSubmissionDate": {
+                  "$ref": "#/$defs/date"
+                },
+                "inventorySha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "aggregateMaximumRatedHeatInput": {
+                  "type": "object",
+                  "required": [
+                    "value",
+                    "unit",
+                    "lower",
+                    "upper",
+                    "method",
+                    "scopeReviewState"
+                  ],
+                  "properties": {
+                    "value": {
+                      "type": "string",
+                      "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+                      "maxLength": 40
+                    },
+                    "lower": {
+                      "type": "string",
+                      "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+                      "maxLength": 40
+                    },
+                    "upper": {
+                      "type": "string",
+                      "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+                      "maxLength": 40
+                    },
+                    "unit": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "method": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "scopeReviewState": {
+                      "enum": [
+                        "yes",
+                        "no",
+                        "unknown",
+                        "conflict"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "annualStationaryCombustion": {
+                  "type": "object",
+                  "required": [
+                    "value",
+                    "unit",
+                    "lower",
+                    "upper",
+                    "method",
+                    "scopeReviewState"
+                  ],
+                  "properties": {
+                    "value": {
+                      "type": "string",
+                      "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+                      "maxLength": 40
+                    },
+                    "lower": {
+                      "type": "string",
+                      "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+                      "maxLength": 40
+                    },
+                    "upper": {
+                      "type": "string",
+                      "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+                      "maxLength": 40
+                    },
+                    "unit": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "method": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "scopeReviewState": {
+                      "enum": [
+                        "yes",
+                        "no",
+                        "unknown",
+                        "conflict"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
     }
   }
 }

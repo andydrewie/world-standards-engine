@@ -1,0 +1,110 @@
+{
+  "affected": [
+    "335b8cfa6b623cb234f10821e994de1bf62606552cf1b734657a6f10820666a3"
+  ],
+  "buildSha256": "d95b2aace574c05f47f8d0e17a7ca71aa732175378fc85a1d71b70e3481ef741",
+  "classification": "synthetic catalog review change against the production decision service",
+  "earlierSnapshotReproduced": true,
+  "events": [
+    {
+      "hash": "b838dc519f63b1b6e37a9a6b8b91b331ab3646e5856a7dc5ec09433f1b3e68d3",
+      "type": "assessment-issued"
+    },
+    {
+      "hash": "46f81a7fa9db5cdb73a082d0a79bff557f52834a8911368db94688bbb758522c",
+      "type": "assessment-issued"
+    },
+    {
+      "hash": "d93828c8e7438476fbe04878734e1760a224fbd04fc011d4eacdb0a2eed2c5a7",
+      "type": "assessment-issued"
+    },
+    {
+      "hash": "85e69db787e72cd809c8ea0d3fe6eaf7a010b29da3432d5d9ab127e7d89d99e3",
+      "type": "incident-detected"
+    },
+    {
+      "hash": "7e9183f976986052234dbc877031dee6d71f5a062159f91e3e9a4fe4f2d81a30",
+      "type": "incident-contained"
+    },
+    {
+      "hash": "8eb91035416b03d23c626e822b16da941f571fd03e842b88f11d6c8d0f8d444e",
+      "type": "correction-recorded"
+    },
+    {
+      "hash": "b0e8f557fa5a99f10dd1e3dd05890b2eb84073fbbbf7f1f8a8bbfbbac4081625",
+      "type": "assessment-replayed"
+    }
+  ],
+  "fixture": "research/benchmark/reporting-review-flow-v1.json",
+  "fixtureSha256": "21b5a6932f969641e9f5e0784eacea7776b6d9d24dedb20649091fa30639f6d0",
+  "journalHead": "b0e8f557fa5a99f10dd1e3dd05890b2eb84073fbbbf7f1f8a8bbfbbac4081625",
+  "originalAssessmentSha256": "335b8cfa6b623cb234f10821e994de1bf62606552cf1b734657a6f10820666a3",
+  "originalFinding": {
+    "applicability": "applicable",
+    "applicabilityEvidence": "sufficient",
+    "domains": [
+      "contracts-ip-competition",
+      "cybersecurity-ot",
+      "software-hardware-supply-chain"
+    ],
+    "evaluation": "satisfied",
+    "evidence": "sufficient",
+    "interpretationId": "wse.int.contract.release-evidence",
+    "interpretationReview": "research",
+    "reason": "requirement-satisfied",
+    "ruleId": "contract.customer.release-evidence"
+  },
+  "originalInputSha256": "fbf2fb0ae2fcc1e1860347f258e5de017d12d3523fd845e486bb6c889fa57022",
+  "originalReliance": "suspended",
+  "originalReviewDependency": {
+    "id": "wse.int.contract.release-evidence",
+    "kind": "interpretation-review",
+    "version": "1.0.0"
+  },
+  "originalStatus": "conditional",
+  "replayedAssessmentSha256": "246f1218b656447ab09b04e5fac93921dc6ca9a1a970b3de7a4fd856151f2177",
+  "replayedFinding": {
+    "applicability": "applicable",
+    "applicabilityEvidence": "sufficient",
+    "domains": [
+      "contracts-ip-competition",
+      "cybersecurity-ot",
+      "software-hardware-supply-chain"
+    ],
+    "evaluation": "unresolved",
+    "evidence": "not-needed",
+    "interpretationId": "wse.int.contract.release-evidence",
+    "interpretationReview": "unresolved",
+    "reason": "interpretation-unresolved",
+    "ruleId": "contract.customer.release-evidence"
+  },
+  "replayedInputSha256": "d37b8270f4556a223fa1b333c15cb7dd0016a6b27e4bec7ac2afdfb22bdb0e75",
+  "replayedReliance": "held-for-release-checks",
+  "replayedReviewDependency": {
+    "id": "wse.int.contract.release-evidence",
+    "kind": "interpretation-review",
+    "version": "1.0.1"
+  },
+  "replayedStatus": "review-required",
+  "sameDateUnamendedInputSha256": "3f1e1a870cab4c72e252461d9a1ff13d9aebd55b2fff8e0c850ff4f58e890f4b",
+  "sameProfileUnrelatedConclusionsPreserved": true,
+  "schemaVersion": "1.0.0",
+  "unaffected": [
+    "8f2f4de20564995836410a997a26d6201444c5fb565ef1b866e026db813fc14b",
+    "d73dff7efca7b59475f603f5c81861db08678c7ee616b0bfc6daa9342ffc26e3"
+  ],
+  "unchangedFinding": {
+    "applicability": "applicable",
+    "applicabilityEvidence": "sufficient",
+    "domains": [
+      "cybersecurity-ot",
+      "product-safety-quality"
+    ],
+    "evaluation": "condition-unmet",
+    "evidence": "sufficient",
+    "interpretationId": "wse.int.eu.cra.article13.4",
+    "interpretationReview": "research",
+    "reason": "prerequisite-unmet",
+    "ruleId": "eu.cra.article13.4.risk-assessment"
+  }
+}

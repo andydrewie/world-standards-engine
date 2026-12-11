@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0.0",
+  "baselineCommit": "330fdfe77f6ceecd8f079f008aafdfedb2b1a3c9",
+  "classification": "synthetic pre-fix catalog mutation exercised through the production decision service",
+  "scenario": "formosa-inspection-release",
+  "overrides": {
+    "includeCoverageGaps": false
+  },
+  "catalogMutation": {
+    "id": "wse.int.contract.release-evidence",
+    "review.status": "unresolved",
+    "version": "1.0.1"
+  },
+  "original": {
+    "status": "conditional",
+    "inputSha256": "7c6810334446623b055dbd38cd6b217100d4d5f082d8be4a6f522d45762b651c",
+    "binarySha256": "d95b2aace574c05f47f8d0e17a7ca71aa732175378fc85a1d71b70e3481ef741",
+    "catalogVersion": "1.0.0",
+    "catalogStatus": "research-modeled",
+    "findings": [
+      {
+        "ruleId": "contract.customer.release-evidence",
+        "interpretationReview": "research",
+        "applicability": "applicable",
+        "evaluation": "satisfied",
+        "reason": "requirement-satisfied"
+      },
+      {
+        "ruleId": "eu.cra.article13.4.risk-assessment",
+        "interpretationReview": "research",
+        "applicability": "applicable",
+        "evaluation": "condition-unmet",
+        "reason": "prerequisite-unmet"
+      }
+    ]
+  },
+  "mutated": {
+    "status": "conditional",
+    "inputSha256": "7c6810334446623b055dbd38cd6b217100d4d5f082d8be4a6f522d45762b651c",
+    "binarySha256": "d95b2aace574c05f47f8d0e17a7ca71aa732175378fc85a1d71b70e3481ef741",
+    "catalogVersion": "1.0.1",
+    "catalogStatus": "unresolved",
+    "findings": [
+      {
+        "ruleId": "contract.customer.release-evidence",
+        "interpretationReview": "research",
+        "applicability": "applicable",
+        "evaluation": "satisfied",
+        "reason": "requirement-satisfied"
+      },
+      {
+        "ruleId": "eu.cra.article13.4.risk-assessment",
+        "interpretationReview": "research",
+        "applicability": "applicable",
+        "evaluation": "condition-unmet",
+        "reason": "prerequisite-unmet"
+      }
+    ]
+  }
+}

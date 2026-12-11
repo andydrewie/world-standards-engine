@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "2026-12-11-reporting",
+  "release": "reporting-v1",
+  "startedAt": "2026-12-11T17:19:00Z",
+  "recordedAt": "2026-12-11T17:25:24Z",
+  "baseCommit": "330fdfe77f6ceecd8f079f008aafdfedb2b1a3c9",
+  "branch": "codex/world-standards-engine-mission",
+  "pullRequest": "https://github.com/andydrewie/world-standards-engine/pull/1",
+  "activity": "Integrated dated interpretation review, issued financial facts, sustainability evidence, and the joint reporting decision.",
+  "artifacts": {
+    "evaluatorSha256": "d95b2aace574c05f47f8d0e17a7ca71aa732175378fc85a1d71b70e3481ef741",
+    "rulePackageVersion": "1.3.0",
+    "rulePackageSha256": "b3566378ba2f1b449f4cdece5608325221e6ebba303ed259a51bd93edc22bd9d",
+    "issuedTaxonomyManifestSha256": "9de42f61902f358d4d8c921db018fce02ac6fca68eecdc8d82157a81b76e5aa1",
+    "reportingLockSha256": "a52a52329ed542bdec001ebbab170d4f1fa88822fd807a1f2f59bca15b444eb1"
+  },
+  "observations": [
+    {
+      "check": "Frozen expanded raw benchmark",
+      "result": "passed",
+      "passed": 91,
+      "criticalDefects": 0,
+      "artifact": "critical-reporting-score.json"
+    },
+    {
+      "check": "Frozen normal CLI reporting workflows",
+      "result": "passed",
+      "cases": 4,
+      "artifact": "reporting-workflow-score.json"
+    },
+    {
+      "check": "Lean declaration replay and axiom policy",
+      "result": "passed",
+      "proofCount": 12,
+      "artifact": "proof-audit.txt"
+    },
+    {
+      "check": "Dated interpretation review and selective replay",
+      "result": "passed",
+      "affected": 1,
+      "unaffected": 2,
+      "artifact": "interpretation-review-replay.json"
+    },
+    {
+      "check": "Issued-taxonomy provisioning and local Arelle tests",
+      "result": "passed",
+      "testMethods": 6,
+      "evidence": "adapters/issued_reporting/taxonomy-manifest.json"
+    }
+  ],
+  "nextChecks": [
+    "Complete the unified local reporting browser and regression suite.",
+    "Observe CI on the integrated build."
+  ],
+  "scopeLimitations": [
+    "Operational use requires practitioner review and authenticated evidence.",
+    "Reporting approval examines the declared U.S. financial and stationary-combustion requirements under the 31 March 2026 editions.",
+    "GRI access and usage rights remain a separate research dependency."
+  ]
+}

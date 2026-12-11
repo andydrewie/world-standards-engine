@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.0.0",
+  "fixtureId": "reporting-review-flow-v1",
+  "frozenAt": "2026-12-11T17:20:49Z",
+  "severity": "critical",
+  "adjudication": "Independent machine review of the fictional release contract, the previously frozen scoped CRA case, and the declared temporal review contract. The review revision is synthetic.",
+  "sourceBasis": [
+    "cases/investigations/customer-release-evidence/",
+    "cases/investigations/eu-cra-risk-assessment/",
+    "research/benchmark/scoped-investigations-v1.json"
+  ],
+  "scenarioId": "formosa-inspection-release",
+  "ruleId": "contract.customer.release-evidence",
+  "interpretationId": "wse.int.contract.release-evidence",
+  "unrelatedRuleId": "eu.cra.article13.4.risk-assessment",
+  "unrelatedScenarioId": "formosa-remote-support",
+  "baseline": {
+    "includeCoverageGaps": false
+  },
+  "revised": {
+    "includeCoverageGaps": false,
+    "knowledgeDate": "2027-12-12"
+  },
+  "historical": {
+    "includeCoverageGaps": false,
+    "actionDate": "2027-12-10",
+    "knowledgeDate": "2027-12-10"
+  },
+  "reviewRevision": {
+    "version": "1.0.1",
+    "recordedAt": "2027-12-12",
+    "effectiveFrom": "2027-12-11",
+    "status": "unresolved",
+    "practitionerStatus": "pending",
+    "reason": "Synthetic review challenge to the scope of the alternative supplier release evidence."
+  },
+  "expected": {
+    "baselineStatus": "conditional",
+    "revisedStatus": "review-required",
+    "baselineFinding": {
+      "applicability": "applicable",
+      "evaluation": "satisfied",
+      "interpretationReview": "research"
+    },
+    "revisedFinding": {
+      "applicability": "applicable",
+      "evaluation": "unresolved",
+      "interpretationReview": "unresolved",
+      "reason": "interpretation-unresolved"
+    },
+    "unchangedRuleFinding": {
+      "applicability": "applicable",
+      "evaluation": "condition-unmet",
+      "interpretationReview": "research"
+    },
+    "affected": 1,
+    "unaffected": 2
+  },
+  "rationale": [
+    "The applicable fictional contract remains satisfied in the preserved earlier knowledge snapshot because the new interpretation review was recorded on 2027-12-12.",
+    "The same proposed action under the new knowledge date cannot rely on the unsettled contractual interpretation. This changes the scoped decision to review required.",
+    "The CRA finding is a distinct applicable requirement with an unmet condition. It retains that finding, even while the scoped decision becomes unresolved.",
+    "An assessment of an action before the effective review date and a different same-profile decision where the contract is inapplicable are outside the correction impact."
+  ]
+}

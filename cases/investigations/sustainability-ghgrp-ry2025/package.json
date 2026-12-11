@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "1.0.0",
+  "id": "wse.case.us-epa-ghgrp-ry2025",
+  "jurisdiction": "US",
+  "sourceRecordPath": "sources.json",
+  "interpretationRecordPath": "interpretations.json",
+  "ruleRecordPath": "rules.json",
+  "integratedDependencies": [
+    "catalog/sources.json",
+    "catalog/interpretations.json",
+    "catalog/rule-packs.json",
+    "wse/reporting.py"
+  ],
+  "formalSupport": {
+    "runtime": ".lake/build/bin/wse-eval",
+    "semantics": "engine/Wse/Semantics.lean",
+    "properties": [
+      "Wse.Proofs.positiveRequiresSatisfiedExpression",
+      "Wse.Proofs.missingRequiredEvidenceCannotSatisfy",
+      "Wse.Proofs.satisfiedIsWithinScopeAndDate",
+      "Wse.Proofs.materialGapPreventsReadiness"
+    ],
+    "limits": "These properties apply to the Lean evaluator. They do not prove EPA interpretation fidelity, calculation conformity, source authenticity, packet certification, or submission."
+  },
+  "reproduce": [
+    "python -m adapters.issued_reporting provision",
+    "python -m wse formosa-us-annual-reporting",
+    "python -m wse formosa-us-annual-reporting --scoped-question",
+    "python tests/benchmark/run.py --lock research/benchmark/reporting-expansion-lock-v1.json",
+    "scripts/verify"
+  ],
+  "review": {
+    "sourceMachineReview": "independent reporting benchmark lane",
+    "practitioner": "pending",
+    "operationalReliance": "not-approved"
+  },
+  "limits": [
+    "New U.S. facility beginning operations in January 2025 and screened for other applicability and prior coverage",
+    "Stationary combustion route only with a historic March 31, 2026 edition",
+    "Independent review of Subpart C inventory, report content, calculation methods and designation",
+    "Does not evaluate sources under other subparts, permits, verification, actual filing receipt, or later amendments"
+  ],
+  "corrections": [],
+  "scenario": {
+    "path": "cases/scenarios.d/formosa-us-annual-reporting.json",
+    "id": "formosa-us-annual-reporting"
+  },
+  "independentExpectations": {
+    "lock": "research/benchmark/reporting-expansion-lock-v1.json",
+    "path": "research/benchmark/reporting-requirements-v1.json",
+    "caseIds": [
+      "RS-01-inclusive-capacity-and-emissions-thresholds",
+      "RS-02-one-ton-below-applicability-threshold",
+      "RS-03-capacity-decisively-below-threshold",
+      "RS-04-measured-capacity-missing",
+      "RS-05-conflicting-facility-co2e",
+      "RS-06-certified-report-component-known-absent",
+      "RS-07-planned-submission-after-deadline",
+      "RS-08-planned-submission-date-unavailable",
+      "RS-09-new-facility-or-earlier-coverage-unresolved",
+      "RS-10-not-a-ry2025-submission-proposal",
+      "RJ-01-qualifying-financial-and-environmental-evidence",
+      "RJ-02-financial-fulfillment-with-missing-environmental-evidence",
+      "RJ-03-environmental-fulfillment-with-contradicted-financial-evidence",
+      "RJ-04-separate-known-remediation-in-both-domains",
+      "RJ-05-article-eight-omission-blocks-joint-clearance"
+    ]
+  }
+}

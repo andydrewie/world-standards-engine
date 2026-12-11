@@ -1,0 +1,529 @@
+{
+  "id": "formosa-us-annual-reporting",
+  "version": "1.0.0",
+  "label": "U.S. annual financial and greenhouse-gas reporting",
+  "menuLabel": "U.S. annual reporting",
+  "profile": "US",
+  "supportedProfiles": [
+    "US"
+  ],
+  "question": "Can Formosa approve its U.S. annual financial statements and Plant A greenhouse-gas report?",
+  "limitedQuestion": "Can Formosa approve the modeled balance-sheet, greenhouse-gas reporting, and plant lineage requirements?",
+  "actionDate": "2026-03-31",
+  "knowledgeDate": "2026-03-31",
+  "configuration": "plant-a",
+  "configurationEditable": false,
+  "configurations": {
+    "plant-a": {
+      "label": "Plant A reporting evidence",
+      "controlLabel": "Plant A controller",
+      "product": "wse:inspection-device",
+      "revision": "inspection-v2",
+      "bomRevision": "B",
+      "firmwareVersion": "2.0.0",
+      "firmwareSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  "proposedAlternativeId": "approve-draft",
+  "reportingEntity": {
+    "scheme": "http://www.sec.gov/CIK",
+    "identifier": "0000000000"
+  },
+  "policy": {
+    "objective": "lowest-total-cost",
+    "currency": "USD",
+    "categories": [
+      "commercial-cost"
+    ]
+  },
+  "coveredDomains": [
+    "financial-accounting",
+    "sustainability-environment",
+    "assurance-ethics",
+    "corporate-governance",
+    "software-hardware-supply-chain"
+  ],
+  "coverageGaps": [
+    "Other financial statements, disclosures, filing timing and auditor independence",
+    "Other greenhouse-gas reporting applicability routes and submitted-report verification"
+  ],
+  "editionCoverage": [
+    {
+      "profile": "US",
+      "actionFrom": "2026-03-31",
+      "actionThrough": "2026-03-31",
+      "gap": "Earlier or later operative editions have not been assessed for this historical sample.",
+      "editionNote": "Approval is evaluated under the 31 March 2026 snapshot. SEC filing timing and actual EPA submission remain unassessed."
+    }
+  ],
+  "reportingScope": {
+    "facilityId": "formosa-us-plant-a",
+    "fiscalYearEnd": "2025-12-31",
+    "priorYearEnd": "2024-12-31",
+    "reportingYear": 2025
+  },
+  "alternatives": [
+    {
+      "id": "approve-draft",
+      "label": "Approve the current draft",
+      "configuration": "plant-a",
+      "subject": "formosa-us-close-2025",
+      "assertions": [
+        {
+          "key": "sec.form10k.item8AnnualFiling",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "formosa-us-close-2025",
+          "recordedAt": "2026-03-31",
+          "configuration": "plant-a",
+          "origin": "fictional-annual-close-scope-memo-v1"
+        },
+        {
+          "key": "sec.regsx.ordinaryArticle3Registrant",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "formosa-us-close-2025",
+          "recordedAt": "2026-03-31",
+          "configuration": "plant-a",
+          "origin": "fictional-annual-close-scope-memo-v1"
+        },
+        {
+          "key": "sec.regsx.hasTwoCompletedFiscalYears",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "formosa-us-close-2025",
+          "recordedAt": "2026-03-31",
+          "configuration": "plant-a",
+          "origin": "fictional-annual-close-scope-memo-v1"
+        },
+        {
+          "key": "sec.form10k.usesArticle8Election",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "formosa-us-close-2025",
+          "recordedAt": "2026-03-31",
+          "configuration": "plant-a",
+          "origin": "fictional-annual-close-scope-memo-v1"
+        },
+        {
+          "key": "ghgrp.ry2025SubmissionPlan",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "formosa-us-close-2025",
+          "recordedAt": "2026-03-31",
+          "configuration": "plant-a",
+          "origin": "fictional-annual-close-scope-memo-v1"
+        },
+        {
+          "key": "ghgrp.ry2025StationaryCombustionFirstYearUSFacility",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "formosa-us-close-2025",
+          "recordedAt": "2026-03-31",
+          "configuration": "plant-a",
+          "origin": "fictional-annual-close-scope-memo-v1"
+        },
+        {
+          "key": "reporting.close.internalReviewRequired",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "formosa-us-close-2025",
+          "recordedAt": "2026-03-31",
+          "configuration": "plant-a",
+          "origin": "fictional-annual-close-scope-memo-v1"
+        },
+        {
+          "key": "fcc.marketingInitiation",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "formosa-us-close-2025",
+          "recordedAt": "2026-03-31",
+          "configuration": "plant-a",
+          "origin": "fictional-annual-close-scope-memo-v1"
+        },
+        {
+          "key": "contract.requiresReleaseEvidence",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "formosa-us-close-2025",
+          "recordedAt": "2026-03-31",
+          "configuration": "plant-a",
+          "origin": "fictional-annual-close-scope-memo-v1"
+        }
+      ],
+      "costs": [
+        {
+          "id": "verification",
+          "category": "commercial-cost",
+          "currency": "USD",
+          "minorUnits": 200000,
+          "basis": "Fictional additional review and preparation budget.",
+          "priceDate": "2026-03-31",
+          "uncertainty": "Uncalibrated budgeting assumption.",
+          "modelVersion": "reporting-v1",
+          "horizon": "2026-10-30",
+          "calibrationStatus": "unavailable"
+        }
+      ],
+      "reportPath": "tests/issued_reporting/fixtures/valid-missing-prior.json",
+      "bomPath": "cases/evidence/reporting/plant-telemetry-bom.json",
+      "bomRecordedAt": "2026-03-29T16:00:00Z",
+      "annualReporting": {
+        "financial": {
+          "reviewId": "formosa-fy2025-statement-review-approve-draft",
+          "recordedAt": "2026-03-31",
+          "entity": {
+            "scheme": "http://www.sec.gov/CIK",
+            "identifier": "0000000000"
+          },
+          "reportSha256": "3fb6c56b4defc79e0992120bf1a3f005f39cdd19b995469d1a39053b8cafe56b",
+          "presentedStatements": {
+            "2025-12-31": "yes",
+            "2024-12-31": "no"
+          },
+          "auditScopeState": "no",
+          "reviewBasis": "Fictional filed-document inventory and audit scope attestation for this exact report digest."
+        },
+        "facility": {
+          "recordId": "formosa-plant-a-2025-approve-draft",
+          "recordedAt": "2026-03-31",
+          "facilityId": "formosa-us-plant-a",
+          "operator": {
+            "scheme": "http://www.sec.gov/CIK",
+            "identifier": "0000000000"
+          },
+          "reportingYear": 2025,
+          "aggregateMaximumRatedHeatInput": {
+            "value": "75",
+            "lower": "75",
+            "upper": "75",
+            "unit": "MMBtu/h",
+            "method": "Fictional inventory of maximum rated heat input.",
+            "scopeReviewState": "yes"
+          },
+          "annualStationaryCombustion": {
+            "value": "27125",
+            "lower": "26700",
+            "upper": "27550",
+            "unit": "tCO2e",
+            "method": "Fictional reviewed full-year stationary combustion inventory using the stated Subpart C scope.",
+            "scopeReviewState": "yes"
+          },
+          "reportReviewState": "yes",
+          "lineageReviewState": "yes",
+          "plannedSubmissionDate": "2026-09-15",
+          "inventorySha256": "be823253f4214c7c045976ae9f838bb5dd6c85d2f4347f49410a71798589fd80",
+          "scopeBasis": "Fictional owner/operator scope memo. The plant began operation in January 2025, with no prior coverage or alternative reporting route established. Scope and qualifying methods were separately assessed for the demonstration."
+        }
+      }
+    },
+    {
+      "id": "complete",
+      "label": "Complete and audit both statements",
+      "configuration": "plant-a",
+      "subject": "formosa-us-close-2025",
+      "assertions": [
+        {
+          "key": "sec.form10k.item8AnnualFiling",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "formosa-us-close-2025",
+          "recordedAt": "2026-03-31",
+          "configuration": "plant-a",
+          "origin": "fictional-annual-close-scope-memo-v1"
+        },
+        {
+          "key": "sec.regsx.ordinaryArticle3Registrant",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "formosa-us-close-2025",
+          "recordedAt": "2026-03-31",
+          "configuration": "plant-a",
+          "origin": "fictional-annual-close-scope-memo-v1"
+        },
+        {
+          "key": "sec.regsx.hasTwoCompletedFiscalYears",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "formosa-us-close-2025",
+          "recordedAt": "2026-03-31",
+          "configuration": "plant-a",
+          "origin": "fictional-annual-close-scope-memo-v1"
+        },
+        {
+          "key": "sec.form10k.usesArticle8Election",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "formosa-us-close-2025",
+          "recordedAt": "2026-03-31",
+          "configuration": "plant-a",
+          "origin": "fictional-annual-close-scope-memo-v1"
+        },
+        {
+          "key": "ghgrp.ry2025SubmissionPlan",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "formosa-us-close-2025",
+          "recordedAt": "2026-03-31",
+          "configuration": "plant-a",
+          "origin": "fictional-annual-close-scope-memo-v1"
+        },
+        {
+          "key": "ghgrp.ry2025StationaryCombustionFirstYearUSFacility",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "formosa-us-close-2025",
+          "recordedAt": "2026-03-31",
+          "configuration": "plant-a",
+          "origin": "fictional-annual-close-scope-memo-v1"
+        },
+        {
+          "key": "reporting.close.internalReviewRequired",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "formosa-us-close-2025",
+          "recordedAt": "2026-03-31",
+          "configuration": "plant-a",
+          "origin": "fictional-annual-close-scope-memo-v1"
+        },
+        {
+          "key": "fcc.marketingInitiation",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "formosa-us-close-2025",
+          "recordedAt": "2026-03-31",
+          "configuration": "plant-a",
+          "origin": "fictional-annual-close-scope-memo-v1"
+        },
+        {
+          "key": "contract.requiresReleaseEvidence",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "formosa-us-close-2025",
+          "recordedAt": "2026-03-31",
+          "configuration": "plant-a",
+          "origin": "fictional-annual-close-scope-memo-v1"
+        }
+      ],
+      "costs": [
+        {
+          "id": "verification",
+          "category": "commercial-cost",
+          "currency": "USD",
+          "minorUnits": 1250000,
+          "basis": "Fictional additional review and preparation budget.",
+          "priceDate": "2026-03-31",
+          "uncertainty": "Uncalibrated budgeting assumption.",
+          "modelVersion": "reporting-v1",
+          "horizon": "2026-10-30",
+          "calibrationStatus": "unavailable"
+        }
+      ],
+      "reportPath": "tests/issued_reporting/fixtures/valid-two-year.json",
+      "bomPath": "cases/evidence/reporting/plant-telemetry-bom.json",
+      "bomRecordedAt": "2026-03-29T16:00:00Z",
+      "annualReporting": {
+        "financial": {
+          "reviewId": "formosa-fy2025-statement-review-complete",
+          "recordedAt": "2026-03-31",
+          "entity": {
+            "scheme": "http://www.sec.gov/CIK",
+            "identifier": "0000000000"
+          },
+          "reportSha256": "76d9e7f5daa67c5cf1a7278da2fd7bab69f7628000f4ab1c0ed590127b593a21",
+          "presentedStatements": {
+            "2025-12-31": "yes",
+            "2024-12-31": "yes"
+          },
+          "auditScopeState": "yes",
+          "reviewBasis": "Fictional filed-document inventory and audit scope attestation for this exact report digest."
+        },
+        "facility": {
+          "recordId": "formosa-plant-a-2025-complete",
+          "recordedAt": "2026-03-31",
+          "facilityId": "formosa-us-plant-a",
+          "operator": {
+            "scheme": "http://www.sec.gov/CIK",
+            "identifier": "0000000000"
+          },
+          "reportingYear": 2025,
+          "aggregateMaximumRatedHeatInput": {
+            "value": "75",
+            "lower": "75",
+            "upper": "75",
+            "unit": "MMBtu/h",
+            "method": "Fictional inventory of maximum rated heat input.",
+            "scopeReviewState": "yes"
+          },
+          "annualStationaryCombustion": {
+            "value": "27125",
+            "lower": "26700",
+            "upper": "27550",
+            "unit": "tCO2e",
+            "method": "Fictional reviewed full-year stationary combustion inventory using the stated Subpart C scope.",
+            "scopeReviewState": "yes"
+          },
+          "reportReviewState": "yes",
+          "lineageReviewState": "yes",
+          "plannedSubmissionDate": "2026-09-15",
+          "inventorySha256": "be823253f4214c7c045976ae9f838bb5dd6c85d2f4347f49410a71798589fd80",
+          "scopeBasis": "Fictional owner/operator scope memo. The plant began operation in January 2025, with no prior coverage or alternative reporting route established. Scope and qualifying methods were separately assessed for the demonstration."
+        }
+      }
+    },
+    {
+      "id": "recheck-meters",
+      "label": "Reconcile plant measurements",
+      "configuration": "plant-a",
+      "subject": "formosa-us-close-2025",
+      "assertions": [
+        {
+          "key": "sec.form10k.item8AnnualFiling",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "formosa-us-close-2025",
+          "recordedAt": "2026-03-31",
+          "configuration": "plant-a",
+          "origin": "fictional-annual-close-scope-memo-v1"
+        },
+        {
+          "key": "sec.regsx.ordinaryArticle3Registrant",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "formosa-us-close-2025",
+          "recordedAt": "2026-03-31",
+          "configuration": "plant-a",
+          "origin": "fictional-annual-close-scope-memo-v1"
+        },
+        {
+          "key": "sec.regsx.hasTwoCompletedFiscalYears",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "formosa-us-close-2025",
+          "recordedAt": "2026-03-31",
+          "configuration": "plant-a",
+          "origin": "fictional-annual-close-scope-memo-v1"
+        },
+        {
+          "key": "sec.form10k.usesArticle8Election",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "formosa-us-close-2025",
+          "recordedAt": "2026-03-31",
+          "configuration": "plant-a",
+          "origin": "fictional-annual-close-scope-memo-v1"
+        },
+        {
+          "key": "ghgrp.ry2025SubmissionPlan",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "formosa-us-close-2025",
+          "recordedAt": "2026-03-31",
+          "configuration": "plant-a",
+          "origin": "fictional-annual-close-scope-memo-v1"
+        },
+        {
+          "key": "ghgrp.ry2025StationaryCombustionFirstYearUSFacility",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "formosa-us-close-2025",
+          "recordedAt": "2026-03-31",
+          "configuration": "plant-a",
+          "origin": "fictional-annual-close-scope-memo-v1"
+        },
+        {
+          "key": "reporting.close.internalReviewRequired",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "formosa-us-close-2025",
+          "recordedAt": "2026-03-31",
+          "configuration": "plant-a",
+          "origin": "fictional-annual-close-scope-memo-v1"
+        },
+        {
+          "key": "fcc.marketingInitiation",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "formosa-us-close-2025",
+          "recordedAt": "2026-03-31",
+          "configuration": "plant-a",
+          "origin": "fictional-annual-close-scope-memo-v1"
+        },
+        {
+          "key": "contract.requiresReleaseEvidence",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "formosa-us-close-2025",
+          "recordedAt": "2026-03-31",
+          "configuration": "plant-a",
+          "origin": "fictional-annual-close-scope-memo-v1"
+        }
+      ],
+      "costs": [
+        {
+          "id": "verification",
+          "category": "commercial-cost",
+          "currency": "USD",
+          "minorUnits": 1500000,
+          "basis": "Fictional additional review and preparation budget.",
+          "priceDate": "2026-03-31",
+          "uncertainty": "Uncalibrated budgeting assumption.",
+          "modelVersion": "reporting-v1",
+          "horizon": "2026-10-30",
+          "calibrationStatus": "unavailable"
+        }
+      ],
+      "reportPath": "tests/issued_reporting/fixtures/valid-two-year.json",
+      "bomPath": "cases/evidence/reporting/plant-telemetry-bom.json",
+      "bomRecordedAt": "2026-03-29T16:00:00Z",
+      "annualReporting": {
+        "financial": {
+          "reviewId": "formosa-fy2025-statement-review-recheck-meters",
+          "recordedAt": "2026-03-31",
+          "entity": {
+            "scheme": "http://www.sec.gov/CIK",
+            "identifier": "0000000000"
+          },
+          "reportSha256": "76d9e7f5daa67c5cf1a7278da2fd7bab69f7628000f4ab1c0ed590127b593a21",
+          "presentedStatements": {
+            "2025-12-31": "yes",
+            "2024-12-31": "yes"
+          },
+          "auditScopeState": "yes",
+          "reviewBasis": "Fictional filed-document inventory and audit scope attestation for this exact report digest."
+        },
+        "facility": {
+          "recordId": "formosa-plant-a-2025-recheck-meters",
+          "recordedAt": "2026-03-31",
+          "facilityId": "formosa-us-plant-a",
+          "operator": {
+            "scheme": "http://www.sec.gov/CIK",
+            "identifier": "0000000000"
+          },
+          "reportingYear": 2025,
+          "aggregateMaximumRatedHeatInput": {
+            "value": "75",
+            "lower": "75",
+            "upper": "75",
+            "unit": "MMBtu/h",
+            "method": "Fictional inventory of maximum rated heat input.",
+            "scopeReviewState": "yes"
+          },
+          "annualStationaryCombustion": {
+            "value": "25000",
+            "lower": "24375",
+            "upper": "25625",
+            "unit": "tCO2e",
+            "method": "Fictional reviewed full-year stationary combustion inventory using the stated Subpart C scope.",
+            "scopeReviewState": "yes"
+          },
+          "reportReviewState": "yes",
+          "lineageReviewState": "yes",
+          "plannedSubmissionDate": "2026-09-15",
+          "inventorySha256": "be823253f4214c7c045976ae9f838bb5dd6c85d2f4347f49410a71798589fd80",
+          "scopeBasis": "Fictional owner/operator scope memo. The plant began operation in January 2025, with no prior coverage or alternative reporting route established. Scope and qualifying methods were separately assessed for the demonstration."
+        }
+      }
+    }
+  ]
+}

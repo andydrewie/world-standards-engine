@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "lockId": "reporting-workflow-v1",
+  "lockSha256": "8f592659405b11f6a6502ff444479d50fc4fd93e522a833dd13fd10c365b5b99",
+  "frozenAt": "2026-12-11T17:22:47Z",
+  "adjudication": "Independent machine adjudication based on the official provisions, typed evidence fixture design and the synthetic reporting-control interpretation, frozen before app-level scoring.",
+  "caseCount": 4,
+  "passed": 4,
+  "failed": 0,
+  "observations": [
+    {
+      "id": "RW-01-scope-and-repair",
+      "severity": "critical",
+      "expectedStatus": "conditional",
+      "actualStatus": "conditional",
+      "resultSha256": "04ff4b4a181a9e536b7aa30199e99dfc3e315027b5c82e4eb7aa784a2e4663e6",
+      "inputSha256": "444b049bda014c16fd50beefb6f321441ef9f07f3753160029e3c8db6446a7a1",
+      "binarySha256": "d95b2aace574c05f47f8d0e17a7ca71aa732175378fc85a1d71b70e3481ef741",
+      "replayed": true,
+      "discrepancies": []
+    },
+    {
+      "id": "RW-02-remove-issued-report",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "actualStatus": "review-required",
+      "resultSha256": "48e7dca98ceb84d809f56047b82d5db7e77dcd56e4eea716d98d1d43a2ecd369",
+      "inputSha256": "9c275dba7c66780a5daecb433b4c9d01f114fd51c65ddf9530a44c1dd5a2e099",
+      "binarySha256": "d95b2aace574c05f47f8d0e17a7ca71aa732175378fc85a1d71b70e3481ef741",
+      "replayed": true,
+      "discrepancies": []
+    },
+    {
+      "id": "RW-03-remove-native-inventory",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "actualStatus": "review-required",
+      "resultSha256": "f30c02b588af5735e5e2d951b3d9e3e76e742826c2ad36f4118268b0fbaee60e",
+      "inputSha256": "1ee62f52737780fdc39a33d7cc1d79950f93c17afee8768d88028f366c5c14ab",
+      "binarySha256": "d95b2aace574c05f47f8d0e17a7ca71aa732175378fc85a1d71b70e3481ef741",
+      "replayed": true,
+      "discrepancies": []
+    },
+    {
+      "id": "RW-04-later-knowledge-review-revision",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "actualStatus": "review-required",
+      "resultSha256": "710c512123af62409496ea8e9fb5a3ab652318ea75501d02d123cfa40fdcfe05",
+      "inputSha256": "a448d0dd8f531774d1538aab19efec49dc0ee6bc100b36accb38cb83bd4e020f",
+      "binarySha256": "d95b2aace574c05f47f8d0e17a7ca71aa732175378fc85a1d71b70e3481ef741",
+      "replayed": true,
+      "discrepancies": []
+    }
+  ]
+}

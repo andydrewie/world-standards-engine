@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wse.case.us-sec-form10k-audited-consolidated-balance-sheets",
+  "version": "1.0.0",
+  "jurisdiction": "US",
+  "sources": {
+    "path": "cases/investigations/financial-reporting-sec-form10k/source.json",
+    "ids": [
+      "wse.src.us.sec.regsx.balance-sheets",
+      "wse.src.us.sec.form10k.item8"
+    ]
+  },
+  "interpretation": {
+    "path": "cases/investigations/financial-reporting-sec-form10k/interpretations.json",
+    "id": "wse.int.us.sec.regsx.3-01"
+  },
+  "rule": {
+    "path": "cases/investigations/financial-reporting-sec-form10k/rules.json",
+    "id": "us.sec.regsx.3-01.audited-balance-sheets"
+  },
+  "formalSupport": {
+    "runtime": ".lake/build/bin/wse-eval",
+    "semantics": "engine/Wse/Semantics.lean",
+    "targets": "engine/proof-targets.sha256",
+    "properties": [
+      "Wse.Proofs.positiveRequiresSatisfiedExpression",
+      "Wse.Proofs.missingRequiredEvidenceCannotSatisfy",
+      "Wse.Proofs.satisfiedIsWithinScopeAndDate",
+      "Wse.Proofs.eligibilityRequiresReadiness"
+    ],
+    "limits": "These are general properties of the Lean evaluator. The cited legal interpretation, statement identity, audit coverage and truth of fixture assertions are separately reviewed inputs."
+  },
+  "scope": "Ordinary Article 3 annual Form 10-K for a U.S. domestic operating registrant with two completed fiscal years and no separate predecessor-statement scope.",
+  "review": {
+    "machine": "reviewed",
+    "practitioner": "pending",
+    "operationalReliance": "not-approved"
+  },
+  "scenario": {
+    "path": "cases/scenarios.d/formosa-us-annual-reporting.json",
+    "id": "formosa-us-annual-reporting"
+  },
+  "independentExpectations": {
+    "path": "research/benchmark/reporting-requirements-v1.json",
+    "lock": "research/benchmark/reporting-expansion-lock-v1.json",
+    "caseIds": [
+      "RF-01-latest-two-audited-consolidated-balance-sheets",
+      "RF-02-comparative-statement-evidence-unavailable",
+      "RF-03-two-old-audited-statements-instead-of-latest",
+      "RF-04-comparative-statement-scope-conflicting",
+      "RF-05-valid-tagged-balances-without-audit-corroboration",
+      "RF-06-scope-of-audit-expressly-excludes-comparative",
+      "RF-07-eligible-smaller-reporting-company-elects-article-eight",
+      "RF-08-article-eight-election-unresolved",
+      "RF-09-earlier-pinned-finance-edition-outside-assessment",
+      "RJ-01-qualifying-financial-and-environmental-evidence",
+      "RJ-02-financial-fulfillment-with-missing-environmental-evidence",
+      "RJ-03-environmental-fulfillment-with-contradicted-financial-evidence",
+      "RJ-04-separate-known-remediation-in-both-domains",
+      "RJ-05-article-eight-omission-blocks-joint-clearance"
+    ]
+  },
+  "evidenceMapping": "wse/reporting.py",
+  "reproduce": [
+    "python -m wse formosa-us-annual-reporting --scoped-question",
+    "python tests/benchmark/run.py --lock research/benchmark/reporting-expansion-lock-v1.json"
+  ]
+}

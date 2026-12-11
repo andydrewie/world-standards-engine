@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "id": "wse.int.us.epa.ghgrp.ry2025.stationary-combustion-report",
+      "version": "1.0.0",
+      "title": "2025 greenhouse-gas report and deadline at a newly operating U.S. stationary combustion facility",
+      "ruleId": "us.epa.ghgrp.ry2025.stationary-combustion-report",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.us.epa.40cfr98.ry2025-stationary-combustion",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "40 CFR § 98.2(a)(1)–(3)",
+            "40 CFR § 98.2(b)(2) and (c), Equation A-1",
+            "40 CFR § 98.2(i)",
+            "40 CFR § 98.3(a), (b)(2)–(6), (c)(1)–(4), (c)(9) and (e)",
+            "40 CFR § 98.4(e)",
+            "40 CFR § 98.5(a)–(b)",
+            "40 CFR §§ 98.30, 98.32, 98.33(a) and (c), 98.36(a)"
+          ]
+        },
+        {
+          "sourceId": "wse.src.us.epa.fr.2026-03995",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "91 FR 9718–9722, amendatory instruction 2",
+            "40 CFR § 98.3(b)(6)"
+          ]
+        }
+      ],
+      "proposition": "A U.S. owner or operator with a newly operating January 2025 facility meeting the stationary-only route under § 98.2(a)(3) prepares and submits its applicable Part 98 report for January through December 2025 by October 30, 2026. For this research decision, authorization of the filing plan depends on independently supported report readiness and a submission date by the deadline.",
+      "applicability": "Snapshot as of March 31, 2026. Assess the proposed 2025 reporting plan for a U.S. facility whose prior and alternative Part 98 coverage have been reviewed and excluded, whose aggregate rated capacity is at least 30 million Btu per hour, and whose combined stationary combustion emissions reach at least 25,000 metric tons CO2e in calendar 2025. Both thresholds include equality.",
+      "conditions": [
+        "Use the selected owner or operator and the facility boundary. The SEC reporting group and the EPA facility are distinct reporting subjects.",
+        "The date comes from the reporting-year-specific extension in § 98.3(b)(6), effective February 27, 2026. October 30, 2026 is a Friday and the weekend or Federal-holiday adjustment in (b)(4) does not change it.",
+        "The report includes applicable facility-level and Subpart C data and the designated representative's signed certification. Submission must be electronic in the Administrator's specified format.",
+        "A current emissions inventory, XBRL balance sheet, validator pass, or corporate authorization does not establish EPA report contents, representative certification, or EPA receipt on its own."
+      ],
+      "exceptions": [
+        "Table A-3 facilities under § 98.2(a)(1), threshold Table A-4 facilities under § 98.2(a)(2), suppliers under § 98.2(a)(4), and continuation and cessation paths under § 98.2(i) require separate review. A negative for this exclusive route is not overall GHGRP non-applicability.",
+        "The first operating month and physical or operational change rules in § 98.3(b)(2) and (b)(3) can change the initial reporting period. This case fixes first operation in January 2025 and excludes a midyear entry via a physical or operational change.",
+        "Apply the § 98.30 source category before accepting a facility inventory. Portable equipment, defined emergency equipment and generators, agricultural irrigation pumps, most flares, and subpart D electricity generating units are excluded. Hazardous waste combustion and pilot lights have special reporting treatment under § 98.30(c) and (d). Review any organization-specific classification outside this bridge.",
+        "Any relevant source exclusions, alternative calculation methods and alternative unit reporting must be checked by the qualified technical reviewer. Those judgments remain inputs.",
+        "This edition does not support reporting year 2024 deadlines or any later legal amendment. This final rule does not dispose of other provisions of the 2025 proposed reconsideration."
+      ],
+      "alternatives": [
+        "Authorize the ordinary SEC annual filing and a separately evidenced EPA filing scheduled by October 30.",
+        "Prepare the emissions report and certification or move a late EPA submission plan earlier before approving the combined plan.",
+        "Refer any unresolved facility boundary, scope classification, measurement uncertainty, method or report certification to the responsible reviewer."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "ghgrp.ry2025SubmissionPlan",
+          "meaning": "The alternative is a decision on whether to authorize a reporting year 2025 facility submission plan.",
+          "records": "Named decision, reporting year and action record. This scope signal does not establish whether any facility has a legal obligation outside the assessed decision."
+        },
+        {
+          "key": "ghgrp.ry2025StationaryCombustionFirstYearUSFacility",
+          "meaning": "The decision concerns the owner or operator of the identified U.S. facility, which started operating in January 2025. Qualified scope review excludes § 98.2(a)(1), (a)(2), and earlier subject status under § 98.2(i).",
+          "records": "Legal owner or operator and facility records, January commissioning record, history of regulated sites and a dated source-category inventory review."
+        },
+        {
+          "key": "ghgrp.aggregateHeatInputAtLeast30MmbtuPerHour",
+          "meaning": "The supported aggregate maximum rated heat input of the applicable stationary fuel combustion units meets or exceeds 30 million Btu per hour.",
+          "records": "Scope-reconciled stationary unit register and manufacturer nameplates with exact units or explicitly bounded values. Annual energy use is a separate quantity."
+        },
+        {
+          "key": "ghgrp.annualStationaryCombustionAtLeast25000MetricTonsCO2e",
+          "meaning": "The supported calendar 2025 combined emissions of the covered stationary fuel combustion sources meet or exceed 25,000 metric tons CO2e using § 98.2(c).",
+          "records": "Facility and period-scoped gas and unit inputs and an independently established conforming calculation using § 98.33(a), (c) and Equation A-1. The applicability total excludes biomass CO2 and includes biomass CH4 and N2O. A value, provenance or measurement uncertainty that straddles the threshold leaves the corresponding fact unresolved."
+        },
+        {
+          "key": "ghgrp.stationaryCombustionReportReady",
+          "meaning": "A qualified review found that the planned electronic report contains the applicable facility and unit records for January through December 2025 and that the designated-representative certification requirement is met.",
+          "records": "Scoped report packet QA, facility and annual aggregate CO2e data, applicable Subpart C unit-level data or documented election permitted by § 98.36(a) and § 98.5(b), and certification evidence under § 98.4(e). Report readiness does not record a submission or EPA acceptance."
+        },
+        {
+          "key": "ghgrp.plannedSubmissionBy20261030",
+          "meaning": "The plan expressly dates an EPA electronic submission for on or before October 30, 2026.",
+          "records": "Applicable-deadline source and exact calendar date in the selected plan. Actual transmission and acknowledgement are distinct evidence."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex sustainability source lane",
+        "machineReviewer": "Codex independent reporting benchmark lane",
+        "machineReview": "Independent lane acquired the eCFR and confirmed the stationary-only conjunction, inclusive thresholds, biomass accounting boundary, initial January period, 2025 date extension and certification requirements. Frozen adjudication is recorded separately.",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved"
+      },
+      "unresolvedQuestions": [
+        "For an actual facility, confirm the jurisdiction and owner/operator, all available source-category classifications, monitoring and equipment boundaries, and compliance history.",
+        "Technical applicability calculations, gas factors and exact emissions-report quality review remain independent evidence. The reporting bridge compares a supplied value or interval and does not recalculate a facility inventory under every Subpart C method.",
+        "SEC financial consolidation, any SEC climate reporting or materiality duty, EPA verification and later amendments are separate questions."
+      ],
+      "sourceChangeNotes": "The February 27 final rule changes the deadline for reporting year 2025 only. The 2026-03-31 Subpart A compilation has the new paragraph (b)(6)."
+    }
+  ]
+}

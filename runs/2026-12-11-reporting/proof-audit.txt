@@ -1,0 +1,15 @@
+Build completed successfully (7 jobs).
+CHECKED Wse.Proofs.positiveRequiresSatisfiedExpression | axioms: none
+CHECKED Wse.Proofs.missingRequiredEvidenceCannotSatisfy | axioms: none
+CHECKED Wse.Proofs.satisfiedIsWithinScopeAndDate | axioms: propext
+CHECKED Wse.Proofs.materialGapPreventsReadiness | axioms: Quot.sound, propext
+CHECKED Wse.Proofs.eligibilityRequiresReadiness | axioms: propext
+CHECKED Wse.Proofs.witnessIsEligible | axioms: propext
+CHECKED Wse.Proofs.noWitnessInEnumeratedDomain | axioms: Quot.sound, propext
+CHECKED Wse.Proofs.syntheticCompatibleWitness | axioms: none
+CHECKED Wse.Proofs.syntheticBinaryIncompatibility | axioms: none
+CHECKED Wse.CapProofs.ceilingAtLeastEachLeg | axioms: propext
+CHECKED Wse.CapProofs.ceilingNeedsAllModeledInputs | axioms: none
+CHECKED Wse.CapProofs.knownNonQualificationProducesNoCeiling | axioms: propext
+REJECTED WseNegativeChangedTarget | changed theorem target
+REJECTED WseNegativeUnfinishedDependency | disallowed transitive axiom dependencies

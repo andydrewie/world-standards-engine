@@ -7,9 +7,13 @@
       "id": "corporate-governance",
       "name": "Corporate governance and major transactions",
       "scope": "Approvals, authority, conflicts, transactions, and board evidence.",
-      "implementationStatus": "not-implemented",
-      "executableRuleIds": [],
-      "scenarioIds": [],
+      "implementationStatus": "scoped-implementation",
+      "executableRuleIds": [
+        "internal.formosa.annual-reporting.facility-lineage"
+      ],
+      "scenarioIds": [
+        "formosa-us-annual-reporting"
+      ],
       "proofIds": [],
       "practitionerReviewStatus": "not-reviewed",
       "principalInstruments": [
@@ -56,10 +60,12 @@
       "id": "financial-accounting",
       "name": "Financial accounting and corporate reporting",
       "scope": "Recognition, measurement, disclosure, financial effects, and reporting boundaries.",
-      "implementationStatus": "structured-evidence-mapping",
-      "executableRuleIds": [],
+      "implementationStatus": "scoped-implementation",
+      "executableRuleIds": [
+        "us.sec.regsx.3-01.audited-balance-sheets"
+      ],
       "scenarioIds": [
-        "formosa-inspection-release"
+        "formosa-us-annual-reporting"
       ],
       "proofIds": [],
       "practitionerReviewStatus": "not-reviewed",
@@ -121,9 +127,14 @@
       "id": "sustainability-environment",
       "name": "Sustainability and environmental management",
       "scope": "Impacts, risks, opportunities, resources, permissions, and reporting.",
-      "implementationStatus": "not-implemented",
-      "executableRuleIds": [],
-      "scenarioIds": [],
+      "implementationStatus": "scoped-implementation",
+      "executableRuleIds": [
+        "internal.formosa.annual-reporting.facility-lineage",
+        "us.epa.ghgrp.ry2025.stationary-combustion-report"
+      ],
+      "scenarioIds": [
+        "formosa-us-annual-reporting"
+      ],
       "proofIds": [],
       "practitionerReviewStatus": "not-reviewed",
       "principalInstruments": [
@@ -188,9 +199,13 @@
       "id": "assurance-ethics",
       "name": "Audit, assurance, and professional ethics",
       "scope": "Assertions, engagement requirements, evidence, and practitioner responsibilities.",
-      "implementationStatus": "not-implemented",
-      "executableRuleIds": [],
-      "scenarioIds": [],
+      "implementationStatus": "scoped-implementation",
+      "executableRuleIds": [
+        "us.sec.regsx.3-01.audited-balance-sheets"
+      ],
+      "scenarioIds": [
+        "formosa-us-annual-reporting"
+      ],
       "proofIds": [],
       "practitionerReviewStatus": "not-reviewed",
       "principalInstruments": [
@@ -246,9 +261,13 @@
       "id": "tax-regulatory-reporting",
       "name": "Tax and regulatory financial reporting",
       "scope": "Jurisdictional tax consequences, filing obligations, and information exchange.",
-      "implementationStatus": "not-implemented",
-      "executableRuleIds": [],
-      "scenarioIds": [],
+      "implementationStatus": "scoped-implementation",
+      "executableRuleIds": [
+        "us.epa.ghgrp.ry2025.stationary-combustion-report"
+      ],
+      "scenarioIds": [
+        "formosa-us-annual-reporting"
+      ],
       "proofIds": [],
       "practitionerReviewStatus": "not-reviewed",
       "principalInstruments": [
@@ -557,10 +576,12 @@
       "implementationStatus": "scoped-implementation",
       "executableRuleIds": [
         "contract.customer.release-evidence",
+        "internal.formosa.annual-reporting.facility-lineage",
         "us.fcc.15.101.class-a-authorization"
       ],
       "scenarioIds": [
-        "formosa-inspection-release"
+        "formosa-inspection-release",
+        "formosa-us-annual-reporting"
       ],
       "proofIds": [],
       "practitionerReviewStatus": "not-reviewed",
@@ -963,9 +984,13 @@
       "id": "facilities-local-operations",
       "name": "Facilities and local operations",
       "scope": "Land, buildings, fire safety, utilities, permits, and site conditions.",
-      "implementationStatus": "not-implemented",
-      "executableRuleIds": [],
-      "scenarioIds": [],
+      "implementationStatus": "scoped-implementation",
+      "executableRuleIds": [
+        "us.epa.ghgrp.ry2025.stationary-combustion-report"
+      ],
+      "scenarioIds": [
+        "formosa-us-annual-reporting"
+      ],
       "proofIds": [],
       "practitionerReviewStatus": "not-reviewed",
       "principalInstruments": [

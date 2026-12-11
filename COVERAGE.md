@@ -1,6 +1,10 @@
 # Coverage and current capability
 
-Taiwan is the center of the enterprise research workbench. TSMC and UMC use the same registered workflows and Lean evaluator. Each result carries its own scope and evidence limits.
+## Enterprise change review
+
+[ECO-17](cases/change/README.md) runs 12 shared declarations for one proposed pilot and two fallbacks. The two issuer profiles use different public screens. [Source checks](docs/research/customer-change.md) · [Taiwan safety](docs/research/chemical-safety.md) · [Decision benchmark](research/enterprise/critical-v1.json)
+
+The dedicated change explorer and the retained workspaces use the same compiled evaluator. A declared rule can be out of scope for a particular option.
 
 ## Taiwan company workbench
 
@@ -34,19 +38,20 @@ The runtime registry binds each workflow to its executable rule packages. They i
 
 The older standalone scenarios have their own profiles. Review the [company sources](cases/taiwan/companies/README.md), [operative Taiwan sources](cases/taiwan/law/README.md), and [network records](cases/taiwan/network/network-v1.json).
 
-[Active Taiwan campaign](research/releases/taiwan-enterprise-campaign-v1.json) · [Retained Taiwan release](research/releases/taiwan-v1.json) · [Retained acquisition contract](research/releases/taiwan-wse-024-v1.json)
+[Prior Taiwan campaign](research/releases/taiwan-enterprise-campaign-v1.json) · [Retained Taiwan release](research/releases/taiwan-v1.json) · [Retained acquisition contract](research/releases/taiwan-wse-024-v1.json)
 
 ## Registered research capabilities
 
 | Unit | Observed scope |
 | --- | --- |
-| Business domains | 17 registered. 11 have at least one scoped rule. |
-| Executable rule declarations | 47 unique declarations. 35 in the company workbench and 12 in the [standalone package](catalog/rule-packs.json). |
-| Workflow families | 6 shared company workflows with 41 workflow-specific presets. |
+| Business domains | 17 registered. 14 have at least one scoped rule. |
+| Executable rule declarations | 59 unique declarations. 35 in the company workbench and 12 in the [standalone package](catalog/rule-packs.json), plus 12 for ECO-17. |
+| Workflow families | 6 retained company workflows with 41 workflow-specific presets. ECO-17 has its own dated inputs. |
 | Standalone scenarios | 5 named questions across 3 selectable profiles. |
-| Rule source records | 40 unique source versions across the executable packages. 36 identify acquired bytes by SHA-256. |
-| Versioned rule interpretations | 48 unique records. 22 name a machine reviewer and 0 name a practitioner reviewer. |
+| Rule source records | 48 unique source versions across the executable packages. 43 identify acquired bytes by SHA-256. |
+| Versioned rule interpretations | 58 unique records. 28 name a machine reviewer and 0 name a practitioner reviewer. |
 | Checked proof declarations | 12 general evaluator and statutory-cap properties recorded at `cb99994`. [Retained verification manifest](runs/2026-12-11-taiwan-acquisition/manifest.json) |
+| Additional Lean targets | Three [scoped eligibility properties](engine/Wse/ChangeTargets.lean) against the executed definitions. [Kernel replay and limits](engine/README.md#which-changes-can-enter-the-cost-comparison) |
 | XBRL | WSE xBRL-JSON input and output. The workbench replays pinned TSMC and UMC FY2025 Inline XBRL extracts. The issued profiles support provisioned offline Arelle validation. |
 | Native evidence | CycloneDX 1.6 input with revision, firmware digest and knowledge-date matching. |
 
@@ -56,21 +61,21 @@ The older standalone scenarios have their own profiles. Review the [company sour
 | --- | --- |
 | Corporate governance and major transactions | `internal.formosa.annual-reporting.facility-lineage`, `tw.acq.art14.valuation`, `tw.acq.art15.ordinary-approval`, `tw.acq.art15.packet`, `tw.acq.art15.shareholders`, `tw.acq.art16.cost-review`, `tw.acq.art18.shortfall-review`, `tw.acq.art31.disclosure`, `tw.acq.art31.records`, `tw.acq.art9.appraisal`, `tw.acq.art9.second-appraiser`, `tw.fsc.annual-report.issb-chapter`, `tw.fsc.annual-report.issb-scope12-assurance`, `tw.sea.article14-5.annual-financial-approval`, `tw.sea.article36.annual-financial-filing`, `tw.twse.sustainability.annual-filing`, `tw.twse.sustainability.scope12-disclosure` |
 | Financial accounting and corporate reporting | `tw.acq.art16.cost-review`, `tw.acq.art18.shortfall-review`, `tw.fsc.annual-report.issb-chapter`, `tw.fsc.financial-reports.electronic-filing`, `tw.fsc.financial-reports.endorsed-framework`, `tw.fsc.financial-reports.ordinary-comparatives`, `tw.reuse.financial-scope`, `tw.sea.article14-5.annual-financial-approval`, `tw.sea.article36.annual-financial-filing`, `us.sec.regsx.3-01.audited-balance-sheets` |
-| Sustainability and environmental management | `internal.formosa.annual-reporting.facility-lineage`, `jp.wpca.art5.new-installation-notice`, `jp.wpca.art9.installation-wait`, `tw.assurance.boundary`, `tw.assurance.criteria`, `tw.assurance.direct-verification`, `tw.assurance.document-available`, `tw.assurance.level`, `tw.assurance.period`, `tw.assurance.subject`, `tw.fsc.annual-report.issb-chapter`, `tw.fsc.annual-report.issb-scope12-assurance`, `tw.reuse.sustainability-comparability`, `tw.twse.sustainability.annual-filing`, `tw.twse.sustainability.scope12-consolidated-assurance`, `tw.twse.sustainability.scope12-disclosure`, `tw.twse.sustainability.scope12-parent-assurance`, `us.epa.ghgrp.ry2025.stationary-combustion-report` |
+| Sustainability and environmental management | `internal.formosa.annual-reporting.facility-lineage`, `jp.wpca.art5.new-installation-notice`, `jp.wpca.art9.installation-wait`, `tsmc.change.disclosure`, `tsmc.change.pfas`, `tw.assurance.boundary`, `tw.assurance.criteria`, `tw.assurance.direct-verification`, `tw.assurance.document-available`, `tw.assurance.level`, `tw.assurance.period`, `tw.assurance.subject`, `tw.fsc.annual-report.issb-chapter`, `tw.fsc.annual-report.issb-scope12-assurance`, `tw.reuse.sustainability-comparability`, `tw.twse.sustainability.annual-filing`, `tw.twse.sustainability.scope12-consolidated-assurance`, `tw.twse.sustainability.scope12-disclosure`, `tw.twse.sustainability.scope12-parent-assurance`, `umc.change.pfas`, `us.epa.ghgrp.ry2025.stationary-combustion-report` |
 | Audit, assurance, and professional ethics | `tw.assurance.boundary`, `tw.assurance.criteria`, `tw.assurance.direct-verification`, `tw.assurance.document-available`, `tw.assurance.level`, `tw.assurance.period`, `tw.assurance.subject`, `tw.fsc.annual-report.issb-scope12-assurance`, `tw.sea.article14-5.annual-financial-approval`, `tw.sea.article36.annual-financial-filing`, `tw.twse.sustainability.scope12-consolidated-assurance`, `tw.twse.sustainability.scope12-parent-assurance`, `us.sec.regsx.3-01.audited-balance-sheets` |
 | Tax and regulatory financial reporting | `tw.fsc.annual-report.issb-chapter`, `tw.fsc.financial-reports.electronic-filing`, `tw.sea.article36.annual-financial-filing`, `tw.twse.sustainability.annual-filing`, `us.epa.ghgrp.ry2025.stationary-combustion-report` |
 | Payments and financial crime controls | Source discovery |
-| Cybersecurity and operational technology | `contract.customer.release-evidence`, `eu.cra.article13.4.risk-assessment`, `tw.fsc.financial-reports.electronic-filing` |
+| Cybersecurity and operational technology | `contract.customer.release-evidence`, `eu.cra.article13.4.risk-assessment`, `internal.change.controller`, `tw.fsc.financial-reports.electronic-filing` |
 | Privacy and data governance | `eu.gdpr.article28.3.processor-instrument`, `tw.pdpa.article8.collection-notice` |
 | AI systems and automated decisions | Source discovery |
-| Software, hardware, and supplier dependencies | `contract.customer.release-evidence`, `internal.formosa.annual-reporting.facility-lineage`, `us.fcc.15.101.class-a-authorization` |
-| Product safety, quality, and market access | `eu.cra.article13.4.risk-assessment`, `eu.gpsr.article19.manufacturer-contact`, `eu.gpsr.article19.product-identification`, `eu.gpsr.article19.responsible-person-contact`, `eu.gpsr.article19.warnings`, `us.fcc.15.101.class-a-authorization` |
-| Materials, chemicals, and circularity | Source discovery |
-| Labor, human rights, and workplace safety | Source discovery |
+| Software, hardware, and supplier dependencies | `contract.customer.release-evidence`, `internal.change.continuity`, `internal.change.controller`, `internal.change.quality`, `internal.formosa.annual-reporting.facility-lineage`, `umc.change.ack`, `us.fcc.15.101.class-a-authorization` |
+| Product safety, quality, and market access | `contract.change.consent`, `eu.cra.article13.4.risk-assessment`, `eu.gpsr.article19.manufacturer-contact`, `eu.gpsr.article19.product-identification`, `eu.gpsr.article19.responsible-person-contact`, `eu.gpsr.article19.warnings`, `internal.change.quality`, `tsmc.change.lab`, `umc.change.ack`, `us.fcc.15.101.class-a-authorization` |
+| Materials, chemicals, and circularity | `tsmc.change.disclosure`, `tsmc.change.esh`, `tsmc.change.lab`, `tsmc.change.pfas`, `tw.change.sheet`, `umc.change.pfas` |
+| Labor, human rights, and workplace safety | `tsmc.change.esh`, `tw.change.access`, `tw.change.sheet` |
 | Trade, customs, export controls, and sanctions | Source discovery |
-| Contracts, intellectual property, and competition | `contract.customer.release-evidence`, `eu.gdpr.article28.3.processor-instrument`, `eu.gpsr.article19.manufacturer-contact`, `eu.gpsr.article19.product-identification`, `eu.gpsr.article19.responsible-person-contact`, `eu.gpsr.article19.warnings`, `tw.pdpa.article8.collection-notice` |
+| Contracts, intellectual property, and competition | `contract.change.consent`, `contract.customer.release-evidence`, `eu.gdpr.article28.3.processor-instrument`, `eu.gpsr.article19.manufacturer-contact`, `eu.gpsr.article19.product-identification`, `eu.gpsr.article19.responsible-person-contact`, `eu.gpsr.article19.warnings`, `tw.pdpa.article8.collection-notice` |
 | Facilities and local operations | `jp.wpca.art5.new-installation-notice`, `jp.wpca.art9.installation-wait`, `tw.fac.use.enforcement-response`, `tw.fac.use.final-approval`, `tw.fac.use.zoning-and-dossier`, `us.epa.ghgrp.ry2025.stationary-combustion-report` |
-| Continuity, insurance, and commercial viability | Source discovery |
+| Continuity, insurance, and commercial viability | `internal.change.continuity` |
 
 ## Verification and open boundaries
 

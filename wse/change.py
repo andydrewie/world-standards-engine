@@ -45,6 +45,38 @@ COMPOSITION = {
 }
 
 
+PIN_SHA256 = "70fb52addcd32b09cfada6302aa7c9b9ac6a9b8f010329b7aa5a6a88a05baf78"
+
+
+def _pins():
+    manifest = load(BASE / "pins.json")
+    if digest(canonical(manifest)) != PIN_SHA256:
+        raise ValueError("Unreviewed pilot manifest")
+    return manifest
+
+
+def _pinned(path):
+    record = load(path)
+    if digest(canonical(record)) != _pins()["canonical"][path.relative_to(ROOT).as_posix()]:
+        raise ValueError(f"Suspended ECO-17 package. Unreviewed change in {path.name}")
+    return record
+
+
+def _check_used_evidence(records):
+    # A damaged alternative must not silently win or disappear from the comparison.
+    locked = _pins()["bytes"]
+    for row in records:
+        details = row["details"]
+        for item in (row, details.get("reference"), details.get("scope")):
+            if item and item["path"] and locked.get(item["path"]) != item["sha256"]:
+                raise ValueError("Suspended ECO-17 evidence. Digest differs from the reviewed snapshot")
+        validation = details.get("validation")
+        if validation:
+            for name, observed in validation["taxonomy"]["sha256"].items():
+                if locked.get("adapters/xbrl/taxonomy/" + name) != observed:
+                    raise ValueError("Suspended ECO-17 taxonomy")
+
+
 def normalize(request):
     if not isinstance(request, dict) or request.keys() - DEFAULTS.keys():
         raise ValueError("Unsupported ECO-17 request or field")
@@ -65,7 +97,7 @@ def bundle():
     """Resolve pinned interpretations and validate citations, including both issuer languages."""
     sources, readings = [], []
     for name in ("safety", "buyers"):
-        record = load(RESEARCH / f"{name}.json")
+        record = _pinned(RESEARCH / f"{name}.json")
         for source in record["sources"]:
             if "company" in source:
                 company = load(ROOT / "cases/taiwan/companies" / source["company"] / "company.json")
@@ -82,9 +114,9 @@ def bundle():
         for reading in record["interpretations"]:
             if reading.get("kind") != "context-only":
                 readings.append(reading)
-    terms = load(BASE / "terms.json")
+    terms = _pinned(BASE / "terms.json")
     sources.append(terms)
-    rules = load(BASE / "rules.json")
+    rules = _pinned(BASE / "rules.json")
     if set(index_unique(rules, "ECO-17 rule")) != REQUIRED:
         raise ValueError("Incomplete or incompatible ECO-17 rule package")
     for provision in terms["provisions"]:
@@ -92,7 +124,7 @@ def bundle():
         rule = next(r for r in rules if r["interpretationId"] == identifier)
         readings.append({
             "id": identifier, "version": VERSION, "sourceIds": [terms["id"]],
-            "locator": provision["article"], "proposition": provision["text"], "propositionZh": rule["nextZh"],
+            "locator": provision["article"], "proposition": provision["text"], "propositionZh": provision["textZh"],
             "review": {"status": "hypothetical", "practitioner": "pending"},
             "conditions": ["Applies only within the declared simulation."], "exceptions": [],
         })
@@ -143,6 +175,7 @@ def _option(request, option, events):
     inventory_date = history["firmware"][-1]["recorded"] if "firmware" in history else RECORDED
     mapped = read_inputs(request["company"], identity, request["knowledge"], selected["firmware"],
                          selected["approval"], controller_recorded=inventory_date)
+    _check_used_evidence(mapped["evidence"])
     ts, um, short, disclosed = COMPOSITION[selected["composition"]]
     facts = {
         **mapped["facts"], **_sheet(selected["sheet"]),
@@ -173,7 +206,7 @@ def _keys(expr):
 
 def assess(request):
     request = normalize(request)
-    pilot = load(BASE / "pilot.json")
+    pilot = _pinned(BASE / "pilot.json")
     options = index_unique((_option(request, o, pilot["events"]) for o in pilot["options"]), "option")
     if (pilot["action"] != ACTION or options.keys() != REVISIONS.keys()
             or [e["recorded"] for e in pilot["events"]] != sorted({e["recorded"] for e in pilot["events"]})):

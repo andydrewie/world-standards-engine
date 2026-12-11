@@ -169,6 +169,8 @@
         "internal.formosa.annual-reporting.facility-lineage",
         "jp.wpca.art5.new-installation-notice",
         "jp.wpca.art9.installation-wait",
+        "tsmc.change.disclosure",
+        "tsmc.change.pfas",
         "tw.assurance.boundary",
         "tw.assurance.criteria",
         "tw.assurance.direct-verification",
@@ -183,6 +185,7 @@
         "tw.twse.sustainability.scope12-consolidated-assurance",
         "tw.twse.sustainability.scope12-disclosure",
         "tw.twse.sustainability.scope12-parent-assurance",
+        "umc.change.pfas",
         "us.epa.ghgrp.ry2025.stationary-combustion-report"
       ],
       "scenarioIds": [
@@ -251,7 +254,8 @@
         "regulatory-change",
         "fact-reuse",
         "cross-border-operation",
-        "assurance-evidence-fit"
+        "assurance-evidence-fit",
+        "ECO-17"
       ]
     },
     {
@@ -457,6 +461,7 @@
       "executableRuleIds": [
         "contract.customer.release-evidence",
         "eu.cra.article13.4.risk-assessment",
+        "internal.change.controller",
         "tw.fsc.financial-reports.electronic-filing"
       ],
       "scenarioIds": [
@@ -528,7 +533,8 @@
         }
       ],
       "workflowIds": [
-        "regulatory-change"
+        "regulatory-change",
+        "ECO-17"
       ]
     },
     {
@@ -667,7 +673,11 @@
       "implementationStatus": "scoped-implementation",
       "executableRuleIds": [
         "contract.customer.release-evidence",
+        "internal.change.continuity",
+        "internal.change.controller",
+        "internal.change.quality",
         "internal.formosa.annual-reporting.facility-lineage",
+        "umc.change.ack",
         "us.fcc.15.101.class-a-authorization"
       ],
       "scenarioIds": [
@@ -748,7 +758,9 @@
           "state": "investigate"
         }
       ],
-      "workflowIds": []
+      "workflowIds": [
+        "ECO-17"
+      ]
     },
     {
       "id": "product-safety-quality",
@@ -756,11 +768,15 @@
       "scope": "Testing, conformity, quality processes, documentation, and market eligibility.",
       "implementationStatus": "scoped-implementation",
       "executableRuleIds": [
+        "contract.change.consent",
         "eu.cra.article13.4.risk-assessment",
         "eu.gpsr.article19.manufacturer-contact",
         "eu.gpsr.article19.product-identification",
         "eu.gpsr.article19.responsible-person-contact",
         "eu.gpsr.article19.warnings",
+        "internal.change.quality",
+        "tsmc.change.lab",
+        "umc.change.ack",
         "us.fcc.15.101.class-a-authorization"
       ],
       "scenarioIds": [
@@ -822,14 +838,23 @@
           "state": "investigate"
         }
       ],
-      "workflowIds": []
+      "workflowIds": [
+        "ECO-17"
+      ]
     },
     {
       "id": "materials-circularity",
       "name": "Materials, chemicals, and circularity",
       "scope": "Substances, declarations, repairability, reuse, waste, and product information.",
-      "implementationStatus": "not-implemented",
-      "executableRuleIds": [],
+      "implementationStatus": "scoped-implementation",
+      "executableRuleIds": [
+        "tsmc.change.disclosure",
+        "tsmc.change.esh",
+        "tsmc.change.lab",
+        "tsmc.change.pfas",
+        "tw.change.sheet",
+        "umc.change.pfas"
+      ],
       "scenarioIds": [],
       "proofIds": [],
       "practitionerReviewStatus": "not-reviewed",
@@ -881,14 +906,20 @@
           "state": "investigate"
         }
       ],
-      "workflowIds": []
+      "workflowIds": [
+        "ECO-17"
+      ]
     },
     {
       "id": "labor-human-rights",
       "name": "Labor, human rights, and workplace safety",
       "scope": "Worker protection, employment, due diligence, and occupational hazards.",
-      "implementationStatus": "not-implemented",
-      "executableRuleIds": [],
+      "implementationStatus": "scoped-implementation",
+      "executableRuleIds": [
+        "tsmc.change.esh",
+        "tw.change.access",
+        "tw.change.sheet"
+      ],
       "scenarioIds": [],
       "proofIds": [],
       "practitionerReviewStatus": "not-reviewed",
@@ -934,7 +965,9 @@
           "state": "investigate"
         }
       ],
-      "workflowIds": []
+      "workflowIds": [
+        "ECO-17"
+      ]
     },
     {
       "id": "trade-export-sanctions",
@@ -1006,6 +1039,7 @@
       "scope": "Commitments, licensing, warranties, transaction restrictions, and competition.",
       "implementationStatus": "scoped-implementation",
       "executableRuleIds": [
+        "contract.change.consent",
         "contract.customer.release-evidence",
         "eu.gdpr.article28.3.processor-instrument",
         "eu.gpsr.article19.manufacturer-contact",
@@ -1075,7 +1109,9 @@
           "state": "investigate"
         }
       ],
-      "workflowIds": []
+      "workflowIds": [
+        "ECO-17"
+      ]
     },
     {
       "id": "facilities-local-operations",
@@ -1143,8 +1179,10 @@
       "id": "continuity-commercial-viability",
       "name": "Continuity, insurance, and commercial viability",
       "scope": "Interruption, recovery, exposure, insurance, demand, financing, and resilience.",
-      "implementationStatus": "not-implemented",
-      "executableRuleIds": [],
+      "implementationStatus": "scoped-implementation",
+      "executableRuleIds": [
+        "internal.change.continuity"
+      ],
       "scenarioIds": [],
       "proofIds": [],
       "practitionerReviewStatus": "not-reviewed",
@@ -1187,7 +1225,9 @@
           "state": "investigate"
         }
       ],
-      "workflowIds": []
+      "workflowIds": [
+        "ECO-17"
+      ]
     }
   ],
   "sourceDiscoveryPolicy": "Source entry points support research. Applicability, exact editions, acquisition and rights must be established in source and interpretation records before operational reliance."

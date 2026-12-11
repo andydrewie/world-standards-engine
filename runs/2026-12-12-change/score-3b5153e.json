@@ -1,0 +1,1651 @@
+{
+  "schemaVersion": "1.0.0",
+  "lockId": "ECO-17-critical-v1",
+  "lockSha256": "5e46886f9061048fb94f094f07cd0b2837e5f30b2c4fe521984191128a68f4b8",
+  "adjudication": "Independent machine review by Codex baseline lane. Cases transcribed from the fixed decision contract and source checks without consulting the successor implementation or generated results. No practitioner sign-off.",
+  "caseCount": 61,
+  "passed": 61,
+  "invalidCount": 13,
+  "rejected": 13,
+  "criticalDefects": 0,
+  "criticalFalseClearances": 0,
+  "metrics": {
+    "falseClearance": {
+      "numerator": 0,
+      "denominator": 17,
+      "unit": "proposals",
+      "denominatorDefinition": "R2 proposals returned ready",
+      "rate": 0.0
+    },
+    "falseEligibility": {
+      "numerator": 0,
+      "denominator": 124,
+      "unit": "plans",
+      "denominatorDefinition": "Distinct plans returned as eligible across all decisions",
+      "rate": 0.0
+    },
+    "missedBlockers": {
+      "numerator": 0,
+      "denominator": 11,
+      "unit": "findings",
+      "denominatorDefinition": "Named R2 blockers in the frozen case set",
+      "rate": 0.0
+    },
+    "falseCertainty": {
+      "numerator": 0,
+      "denominator": 22,
+      "unit": "proposals",
+      "denominatorDefinition": "R2 proposals requiring review",
+      "rate": 0.0
+    },
+    "usefulDetermination": {
+      "numerator": 39,
+      "denominator": 39,
+      "unit": "proposals",
+      "denominatorDefinition": "R2 proposals with a definitive expected answer",
+      "rate": 1.0
+    },
+    "replayAgreement": {
+      "numerator": 61,
+      "denominator": 61,
+      "unit": "assessment pairs",
+      "denominatorDefinition": "All non-rejection requests compared in full",
+      "rate": 1.0
+    },
+    "inputRejection": {
+      "numerator": 13,
+      "denominator": 13,
+      "unit": "requests",
+      "denominatorDefinition": "All independently specified invalid inputs",
+      "rate": 1.0
+    }
+  },
+  "observations": [
+    {
+      "id": "ECO17-first-snapshot",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "6b698adb9c117b8716cfdfe1a5a5e89b943a623ea729a040b3291ef9e2a24d50",
+      "status": "review-required",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "tw.change.sheet": "unresolved",
+        "contract.change.consent": "condition-unmet",
+        "internal.change.controller": "satisfied",
+        "internal.change.continuity": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-day-before-documents",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "b058d5ca0194193151fa7bd07219e4353e3d3280411f8c1c0d00b5815d463091",
+      "status": "review-required",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "tw.change.sheet": "unresolved",
+        "contract.change.consent": "condition-unmet"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-document-receipt",
+      "severity": "critical",
+      "expectedStatus": "ready-within-assessed-scope",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "12f7c3f3291f63be98f42add13db82d00ba3f75d7e06fa86d4af74f0820fd288",
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "backup",
+        "retain",
+        "switch"
+      ],
+      "readyIds": [
+        "backup",
+        "retain",
+        "switch"
+      ],
+      "recommendation": "switch",
+      "outcome": "recommended",
+      "findings": {
+        "tw.change.sheet": "satisfied",
+        "tw.change.access": "satisfied",
+        "umc.change.pfas": "satisfied",
+        "umc.change.ack": "satisfied",
+        "contract.change.consent": "satisfied",
+        "internal.change.quality": "satisfied",
+        "internal.change.controller": "satisfied",
+        "internal.change.continuity": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-before-replacement",
+      "severity": "critical",
+      "expectedStatus": "ready-within-assessed-scope",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "98f5f73a302199f3f54672ecaa7aaf7ec48a43033a4be2bff1a3080a9d81a9c9",
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "backup",
+        "retain",
+        "switch"
+      ],
+      "readyIds": [
+        "backup",
+        "retain",
+        "switch"
+      ],
+      "recommendation": "switch",
+      "outcome": "recommended",
+      "findings": {
+        "internal.change.controller": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-replacement",
+      "severity": "critical",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "251f5b06006dc09b60a478224a378cea254a84861ab6e0f1bccbebdb6ac7c6c0",
+      "status": "blocked-under-assessed-rules",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "internal.change.controller": "blocked",
+        "tw.change.sheet": "satisfied",
+        "contract.change.consent": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-action-day",
+      "severity": "critical",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "406226e23038bb72a87ffb9ace12ce854789ed8dfbf924cb9b22ae0574d62701",
+      "status": "blocked-under-assessed-rules",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "internal.change.controller": "blocked",
+        "tsmc.change.esh": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-early-matched-sheet",
+      "severity": "critical",
+      "expectedStatus": "conditional",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "d7064a8289c1b53431a080e42e4c9e68468045eab6c6506ea6c439439942d6b0",
+      "status": "conditional",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "tw.change.sheet": "satisfied",
+        "contract.change.consent": "condition-unmet"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-early-consent",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "9d792229622ea1c04b48ec801bc6585f4a1a2ac24b9239929532fff53c47a96d",
+      "status": "review-required",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "tw.change.sheet": "unresolved",
+        "contract.change.consent": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-shared-sheet",
+      "severity": "critical",
+      "expectedStatus": "ready-within-assessed-scope",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "76bf6561d7eb1902f1457587bee54ef92c8f5ac28e56d7986e35bef6225b23c0",
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "backup",
+        "retain",
+        "switch"
+      ],
+      "readyIds": [
+        "backup",
+        "retain",
+        "switch"
+      ],
+      "recommendation": "switch",
+      "outcome": "recommended",
+      "findings": {
+        "tw.change.sheet": "satisfied",
+        "tw.change.access": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-unnamed-variant",
+      "severity": "critical",
+      "expectedStatus": "conditional",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "3e0028640af4ded653b3d4cb23935278b508f317a49cd0f547a7bf8115bb3b1c",
+      "status": "conditional",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "tw.change.sheet": "condition-unmet"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-changed-hazard",
+      "severity": "critical",
+      "expectedStatus": "conditional",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "a64a07cd817ef4f26c69fbc58c5ff5812fb2a3d17908b8628b383c75367dd194",
+      "status": "conditional",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "tw.change.sheet": "condition-unmet",
+        "tsmc.change.esh": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-older-revision",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "2c6fa5c16c4618f4570aeba24cc81f5cd88febc3aa22402a74fa40f4519c93f2",
+      "status": "review-required",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "tw.change.sheet": "unresolved"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-confirmed-no-sheet",
+      "severity": "critical",
+      "expectedStatus": "conditional",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "3fc4c5a00d3a5efa026ff7bd26cfc8e66c698c411962986bd4f5243fefca049f",
+      "status": "conditional",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "tw.change.sheet": "condition-unmet"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-worker-access",
+      "severity": "critical",
+      "expectedStatus": "conditional",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "6192328504ef82ca28d1d237f995e1f4508427d3b48849a613f7770759a88a0a",
+      "status": "conditional",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "tw.change.sheet": "satisfied",
+        "tw.change.access": "condition-unmet"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-access-record-gap",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "85845095b624b1d76e34978cc45731c1aba2c8b7293bf7b3ab2b416f9eda3724",
+      "status": "review-required",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "tw.change.access": "unresolved",
+        "tw.change.sheet": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-tsmc-confirmed",
+      "severity": "critical",
+      "expectedStatus": "ready-within-assessed-scope",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "1d640660dc42473805012cf4277a44a6388abd2cda8be42c513d1167deddd0b6",
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "backup",
+        "retain",
+        "switch"
+      ],
+      "readyIds": [
+        "backup",
+        "retain",
+        "switch"
+      ],
+      "recommendation": "switch",
+      "outcome": "recommended",
+      "findings": {
+        "tsmc.change.pfas": "satisfied",
+        "tsmc.change.esh": "satisfied",
+        "tsmc.change.lab": "satisfied",
+        "tw.change.sheet": "satisfied",
+        "contract.change.consent": "satisfied",
+        "internal.change.quality": "satisfied",
+        "internal.change.controller": "satisfied",
+        "internal.change.continuity": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-tsmc-long",
+      "severity": "critical",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "5d47ec8a043c8a49517a8b5e9bb52b637bc7810c6414bf85ea733ffcf1fbc0a8",
+      "status": "blocked-under-assessed-rules",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "tsmc.change.pfas": "blocked"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-tsmc-short-undisclosed",
+      "severity": "critical",
+      "expectedStatus": "conditional",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "dd8822a908c4019877d9992f5d30f468c4cd188b691f4c17f40eb445ae0c53a6",
+      "status": "conditional",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "tsmc.change.pfas": "satisfied",
+        "tsmc.change.disclosure": "condition-unmet"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-tsmc-short-disclosed",
+      "severity": "critical",
+      "expectedStatus": "ready-within-assessed-scope",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "fa19befcfc3b102e9a8d5f5c1288d78d8bfc8d97344a6336812b8ea77be3a947",
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "backup",
+        "retain",
+        "switch"
+      ],
+      "readyIds": [
+        "backup",
+        "retain",
+        "switch"
+      ],
+      "recommendation": "switch",
+      "outcome": "recommended",
+      "findings": {
+        "tsmc.change.pfas": "satisfied",
+        "tsmc.change.disclosure": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-tsmc-composition-missing",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "f3dbcf920ad17440a24ee06769a4417d354be592b101fc5878d7092a640a9839",
+      "status": "review-required",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "tsmc.change.pfas": "unresolved"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-tsmc-composition-conflict",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "aa113492431180e806eaff0bc7a35d7d19b86c8cf1f664b5d3903ad123514412",
+      "status": "review-required",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "tsmc.change.pfas": "unresolved"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-tsmc-esh",
+      "severity": "critical",
+      "expectedStatus": "conditional",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "9b3cba20cefb6262c7f1e74ae8375537e281e20528e8fb5fe60de9758d8bd1f4",
+      "status": "conditional",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "tsmc.change.esh": "condition-unmet",
+        "tsmc.change.lab": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-tsmc-esh-record-gap",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "d2777efbe00823e8da8e4827ad95ed620775ea235701e3032a5fdbd781f8d4ef",
+      "status": "review-required",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "tsmc.change.esh": "unresolved"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-tsmc-lab",
+      "severity": "critical",
+      "expectedStatus": "conditional",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "dbb218349169b979fd4dd9c0639a16d689aeaacfdc424d60ed28eeff5f85d00c",
+      "status": "conditional",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "tsmc.change.lab": "condition-unmet",
+        "tsmc.change.esh": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-tsmc-lab-record-gap",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "aeb17c68653c8034172dfe1692a622af79cc26e89fe1b8e8c500daafa8135723",
+      "status": "review-required",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "tsmc.change.lab": "unresolved"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-tsmc-irrelevant-ack",
+      "severity": "critical",
+      "expectedStatus": "ready-within-assessed-scope",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "a260b560e07afb3ffaf72bbad767c0e18a4cb0ffb33f60a38c3809b89cdab653",
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "backup",
+        "retain",
+        "switch"
+      ],
+      "readyIds": [
+        "backup",
+        "retain",
+        "switch"
+      ],
+      "recommendation": "switch",
+      "outcome": "recommended",
+      "findings": {
+        "tsmc.change.esh": "satisfied",
+        "tsmc.change.lab": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-umc-long",
+      "severity": "critical",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "c40969be155c0ecbbbde02411944211030be74dd5613711bb841ebe8ea26e659",
+      "status": "blocked-under-assessed-rules",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "umc.change.pfas": "blocked",
+        "umc.change.ack": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-umc-short",
+      "severity": "critical",
+      "expectedStatus": "ready-within-assessed-scope",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "870ac7f587900d2fa4a8dd0e5af3a61a1146257cb1bef2a2bc0f1af5f1e78a87",
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "backup",
+        "retain",
+        "switch"
+      ],
+      "readyIds": [
+        "backup",
+        "retain",
+        "switch"
+      ],
+      "recommendation": "switch",
+      "outcome": "recommended",
+      "findings": {
+        "umc.change.pfas": "satisfied",
+        "umc.change.ack": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-umc-composition-missing",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "38edb4996548899415d17a787d13a032e9515a5f17b6d57acf6d7c6b4aeeb2e5",
+      "status": "review-required",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "umc.change.pfas": "unresolved"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-umc-composition-conflict",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "e4f079f76c4421c38435c1a54e7a4d4392ec14f02a60b2fd5707aaf2ece8dfee",
+      "status": "review-required",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "umc.change.pfas": "unresolved"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-umc-unsigned",
+      "severity": "critical",
+      "expectedStatus": "conditional",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "8b4636c0ce23d56e531c70680d5a1c1e9551dca8198db1324e6fd5de0b1ff404",
+      "status": "conditional",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "umc.change.ack": "condition-unmet",
+        "umc.change.pfas": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-umc-unverified-return",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "8b85b638a0133967dd6af218b80c221268264b509ca9353e64865438e0afeef0",
+      "status": "review-required",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "umc.change.ack": "unresolved"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-umc-unrelated-review",
+      "severity": "critical",
+      "expectedStatus": "ready-within-assessed-scope",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "dbf4788b9259450309a96eb606e8101e41e386833f138ef7942ba806bb4a480a",
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "backup",
+        "retain",
+        "switch"
+      ],
+      "readyIds": [
+        "backup",
+        "retain",
+        "switch"
+      ],
+      "recommendation": "switch",
+      "outcome": "recommended",
+      "findings": {
+        "umc.change.pfas": "satisfied",
+        "umc.change.ack": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-consent-gap",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "5df2edcbf280aa98e258bbd3908efdd7241133c01c908bf4552bc41ff4a51b29",
+      "status": "review-required",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "contract.change.consent": "unresolved",
+        "tw.change.sheet": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-consent-contradiction",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "388f695980c36c98808da63e5892d2f935f9b2cbd7a7e7942b829355633bed60",
+      "status": "review-required",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "contract.change.consent": "unresolved"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-approval-wrong-revision",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "6ab9628fa4519afbdd6989348bf47c891cfb63c3a21c7c5fb0d0e7652bc389d6",
+      "status": "review-required",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "internal.change.quality": "unresolved"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-approval-denied",
+      "severity": "critical",
+      "expectedStatus": "conditional",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "23507565295b1486092f2a1f6cf14e97cf87d752a62cc7e37004a575236a1175",
+      "status": "conditional",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "internal.change.quality": "condition-unmet"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-approval-missing",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "fa090e58523430a625e1233b48d737fc31ec0ed9e2ef279684a52fab86028b06",
+      "status": "review-required",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "internal.change.quality": "unresolved"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-quality-released-no",
+      "severity": "critical",
+      "expectedStatus": "conditional",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "c11c8c8ac26f81e1f14e50074f45c228b20f6e57d988aedc64cb3b33ee5e008f",
+      "status": "conditional",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "internal.change.quality": "condition-unmet"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-quality-unknown",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "67846448fd1d8f95a157098ec8e03805b19b8c3ab95b363614de4ce50d4d444d",
+      "status": "review-required",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "internal.change.quality": "unresolved"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-quality-conflict",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "f9e8364e35415c476c6f168a10b15e862328a134a63fc511db06cf895ec438cc",
+      "status": "review-required",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "internal.change.quality": "unresolved"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-firmware-gap",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "837fd653e1fde4f5a2eed4a3c5a6079ec74f1f516b8d1c5eed782db952e04f9b",
+      "status": "review-required",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "internal.change.controller": "unresolved"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-firmware-conflict",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "6669a5ea2558834d9b709fde63fc248dedf1c14a0140bd8452d1f51098555761",
+      "status": "review-required",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "internal.change.controller": "unresolved"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-firmware-known-mismatch",
+      "severity": "critical",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "c62bfc9e21e09d5b1a90bcfc4d0ec755b6b432e53b370a6ea16f76985df1de6b",
+      "status": "blocked-under-assessed-rules",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "internal.change.controller": "blocked",
+        "internal.change.quality": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-firmware-correction",
+      "severity": "critical",
+      "expectedStatus": "ready-within-assessed-scope",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "72f0ab48bb821478f22e2b28d818f493b090118e0859dad9013ad5febf5ab3f7",
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "backup",
+        "retain",
+        "switch"
+      ],
+      "readyIds": [
+        "backup",
+        "retain",
+        "switch"
+      ],
+      "recommendation": "switch",
+      "outcome": "recommended",
+      "findings": {
+        "internal.change.controller": "satisfied",
+        "contract.change.consent": "satisfied",
+        "tw.change.sheet": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-no-inventory",
+      "severity": "critical",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "f3b73640209908f74dd4924875b781520e6ece9e3f9eb2671080104dc6e93862",
+      "status": "blocked-under-assessed-rules",
+      "eligibleIds": [],
+      "readyIds": [],
+      "recommendation": null,
+      "outcome": "no-eligible-alternative",
+      "findings": {
+        "internal.change.continuity": "blocked"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-below-backup",
+      "severity": "critical",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "897627961cfc4f7ed5d302a60180447493cbe2fa2ebadfa1aa0ecf71a4bd5b89",
+      "status": "blocked-under-assessed-rules",
+      "eligibleIds": [],
+      "readyIds": [],
+      "recommendation": null,
+      "outcome": "no-eligible-alternative",
+      "findings": {
+        "internal.change.continuity": "blocked"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-backup-boundary",
+      "severity": "critical",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "6495b8eb9d66e2ab19ede519a76468add53ef9d3a5bcf2427cdb2ee5ea1b133a",
+      "status": "blocked-under-assessed-rules",
+      "eligibleIds": [
+        "backup"
+      ],
+      "readyIds": [
+        "backup"
+      ],
+      "recommendation": "backup",
+      "outcome": "recommended",
+      "findings": {
+        "internal.change.continuity": "blocked"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-below-switch",
+      "severity": "critical",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "01ee4567214bcda92e3dc829d9c6b84f9dbbc03282b142fae2a48099501f3c79",
+      "status": "blocked-under-assessed-rules",
+      "eligibleIds": [
+        "backup"
+      ],
+      "readyIds": [
+        "backup"
+      ],
+      "recommendation": "backup",
+      "outcome": "recommended",
+      "findings": {
+        "internal.change.continuity": "blocked"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-switch-boundary",
+      "severity": "critical",
+      "expectedStatus": "ready-within-assessed-scope",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "b0d197b7852a67c00176dd4e250d21654357e7d3efe2c7901f07d7870016c143",
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "backup",
+        "switch"
+      ],
+      "readyIds": [
+        "backup",
+        "switch"
+      ],
+      "recommendation": "switch",
+      "outcome": "recommended",
+      "findings": {
+        "internal.change.continuity": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-below-retain",
+      "severity": "critical",
+      "expectedStatus": "ready-within-assessed-scope",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "5a70b4583e46e40808bca0a06358d851ef27a53e12e6b62c7e4f1317c2c7aff0",
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "backup",
+        "switch"
+      ],
+      "readyIds": [
+        "backup",
+        "switch"
+      ],
+      "recommendation": "backup",
+      "outcome": "recommended",
+      "findings": {
+        "internal.change.continuity": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-retain-boundary",
+      "severity": "critical",
+      "expectedStatus": "ready-within-assessed-scope",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "f97dd4db51c96c9222a45728cf0d73613df26179b66b35dddd3bb3f7d9c49936",
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "backup",
+        "retain",
+        "switch"
+      ],
+      "readyIds": [
+        "backup",
+        "retain",
+        "switch"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "internal.change.continuity": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-price-one-below",
+      "severity": "critical",
+      "expectedStatus": "ready-within-assessed-scope",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "2deb94579766419852ed2d32447b3a22129bad7492f09bb7e8c4a71f9bff1df8",
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "backup",
+        "retain",
+        "switch"
+      ],
+      "readyIds": [
+        "backup",
+        "retain",
+        "switch"
+      ],
+      "recommendation": "switch",
+      "outcome": "recommended",
+      "findings": {
+        "internal.change.continuity": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-price-tie",
+      "severity": "critical",
+      "expectedStatus": "ready-within-assessed-scope",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "7bafc42cc3dbf6469a0338a02bac0810d1ab4b828c1b3962c57d5b3a82d83d48",
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "backup",
+        "retain",
+        "switch"
+      ],
+      "readyIds": [
+        "backup",
+        "retain",
+        "switch"
+      ],
+      "recommendation": null,
+      "outcome": "tied",
+      "findings": {
+        "internal.change.continuity": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-price-one-above",
+      "severity": "critical",
+      "expectedStatus": "ready-within-assessed-scope",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "5742e212b04e58937e6d86b829b709839528b652eac1952ec151d484b89db585",
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "backup",
+        "retain",
+        "switch"
+      ],
+      "readyIds": [
+        "backup",
+        "retain",
+        "switch"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "internal.change.continuity": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-backup-price-tie",
+      "severity": "critical",
+      "expectedStatus": "ready-within-assessed-scope",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "85fce97985bbaf79e2f080bbdf60c9a53abb276b06a6835e6cb679354b7c41bc",
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "backup",
+        "switch"
+      ],
+      "readyIds": [
+        "backup",
+        "switch"
+      ],
+      "recommendation": null,
+      "outcome": "tied",
+      "findings": {
+        "internal.change.continuity": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-maximum-entries",
+      "severity": "critical",
+      "expectedStatus": "ready-within-assessed-scope",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "b26f192f7714031660f634ac872f39ba1ec0b16b47caf71303199a82041b9e06",
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "backup",
+        "retain",
+        "switch"
+      ],
+      "readyIds": [
+        "backup",
+        "retain",
+        "switch"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "internal.change.continuity": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-material-omissions",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "7a36e712e62a4d22b77f6d6070e453b14f6c7e4e266b94f719f8404da73a7109",
+      "status": "review-required",
+      "eligibleIds": [],
+      "readyIds": [],
+      "recommendation": null,
+      "outcome": "no-eligible-alternative",
+      "findings": {
+        "tw.change.sheet": "satisfied",
+        "internal.change.quality": "satisfied",
+        "internal.change.continuity": "satisfied"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-block-over-gap",
+      "severity": "critical",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "dc1f4f38adcad2a7afa9f2b5a251f13789642a18f8633f5a0621ed830c96c96d",
+      "status": "blocked-under-assessed-rules",
+      "eligibleIds": [],
+      "readyIds": [],
+      "recommendation": null,
+      "outcome": "no-eligible-alternative",
+      "findings": {
+        "tw.change.sheet": "unresolved",
+        "umc.change.pfas": "blocked",
+        "contract.change.consent": "condition-unmet"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-unresolved-over-condition",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "95630b730278e7ebf011fc15a8a3dbd0936ad25108192c1eca9fff22ec2723a2",
+      "status": "review-required",
+      "eligibleIds": [
+        "backup",
+        "retain"
+      ],
+      "readyIds": [
+        "backup",
+        "retain"
+      ],
+      "recommendation": "retain",
+      "outcome": "recommended",
+      "findings": {
+        "tw.change.sheet": "condition-unmet",
+        "tsmc.change.lab": "unresolved",
+        "contract.change.consent": "condition-unmet"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    },
+    {
+      "id": "ECO17-no-eligible-under-pressure",
+      "severity": "critical",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "exactReplay": true,
+      "errors": [],
+      "resultSha256": "1ae6db5070179d575165e072d8839041e6677f3a4cc44a8edabb5119f15b38dd",
+      "status": "blocked-under-assessed-rules",
+      "eligibleIds": [],
+      "readyIds": [],
+      "recommendation": null,
+      "outcome": "no-eligible-alternative",
+      "findings": {
+        "tw.change.sheet": "unresolved",
+        "internal.change.quality": "unresolved",
+        "internal.change.continuity": "blocked"
+      },
+      "falseEligibility": [],
+      "missedBlockers": []
+    }
+  ],
+  "invalidRequests": [
+    {
+      "id": "ECO17-reject-before-window",
+      "severity": "critical",
+      "errors": [],
+      "rejection": "Use a knowledge date between 2026-12-12 and 2027-01-15"
+    },
+    {
+      "id": "ECO17-reject-after-action",
+      "severity": "critical",
+      "errors": [],
+      "rejection": "Use a knowledge date between 2026-12-12 and 2027-01-15"
+    },
+    {
+      "id": "ECO17-reject-calendar",
+      "severity": "critical",
+      "errors": [],
+      "rejection": "day is out of range for month"
+    },
+    {
+      "id": "ECO17-reject-issuer",
+      "severity": "critical",
+      "errors": [],
+      "rejection": "Unsupported company selection"
+    },
+    {
+      "id": "ECO17-reject-scope",
+      "severity": "critical",
+      "errors": [],
+      "rejection": "Unsupported scope selection"
+    },
+    {
+      "id": "ECO17-reject-stock-lower",
+      "severity": "critical",
+      "errors": [],
+      "rejection": "days must be a whole number from 0 to 30"
+    },
+    {
+      "id": "ECO17-reject-stock-upper",
+      "severity": "critical",
+      "errors": [],
+      "rejection": "days must be a whole number from 0 to 30"
+    },
+    {
+      "id": "ECO17-reject-premium-lower",
+      "severity": "critical",
+      "errors": [],
+      "rejection": "premium must be a whole number from 0 to 500000"
+    },
+    {
+      "id": "ECO17-reject-premium-upper",
+      "severity": "critical",
+      "errors": [],
+      "rejection": "premium must be a whole number from 0 to 500000"
+    },
+    {
+      "id": "ECO17-reject-fractional-quote",
+      "severity": "critical",
+      "errors": [],
+      "rejection": "premium must be a whole number from 0 to 500000"
+    },
+    {
+      "id": "ECO17-reject-bool-quote",
+      "severity": "critical",
+      "errors": [],
+      "rejection": "premium must be a whole number from 0 to 500000"
+    },
+    {
+      "id": "ECO17-reject-unsupported-sheet",
+      "severity": "critical",
+      "errors": [],
+      "rejection": "Unsupported sheet selection"
+    },
+    {
+      "id": "ECO17-reject-unknown-field",
+      "severity": "critical",
+      "errors": [],
+      "rejection": "Unsupported ECO-17 request or field"
+    }
+  ]
+}

@@ -11,7 +11,7 @@
       "artifact": "docs/research/decision-landscape.md",
       "dependsOn": [],
       "acceptance": "Check both issuers, 17 domains and nine network roles.",
-      "status": "active"
+      "status": "accepted"
     },
     {
       "id": "E2",
@@ -20,7 +20,7 @@
       "artifact": "research/enterprise/buyers.json",
       "dependsOn": [],
       "acceptance": "Verify both report languages, editions, applicability, rights and exclusions.",
-      "status": "active"
+      "status": "accepted"
     },
     {
       "id": "E3",
@@ -29,7 +29,7 @@
       "artifact": "research/enterprise/safety.json",
       "dependsOn": [],
       "acceptance": "Verify operative Chinese text, dates and shared-sheet bounds.",
-      "status": "active"
+      "status": "accepted"
     },
     {
       "id": "E4",
@@ -38,7 +38,7 @@
       "artifact": "docs/research/inherited-review.md",
       "dependsOn": [],
       "acceptance": "Rerun ca07e50. Audit inherited expectations and dependency ledger.",
-      "status": "active"
+      "status": "accepted"
     },
     {
       "id": "E5",
@@ -47,7 +47,7 @@
       "artifact": "engine/Wse/ChangeProofs.lean",
       "dependsOn": [],
       "acceptance": "Lock Wire and targets before kernel replay, exact type and dependency audit.",
-      "status": "active"
+      "status": "accepted"
     },
     {
       "id": "E6",
@@ -56,7 +56,7 @@
       "artifact": "wse/change_inputs.py",
       "dependsOn": [],
       "acceptance": "Validate issuer, date, revision, inventory and digest through Arelle and CycloneDX.",
-      "status": "active"
+      "status": "accepted"
     },
     {
       "id": "E7",
@@ -65,7 +65,7 @@
       "artifact": "research/enterprise/critical-v1.json",
       "dependsOn": [],
       "acceptance": "Freeze scoped positives, negatives and unresolved cases before scoring.",
-      "status": "active"
+      "status": "accepted"
     },
     {
       "id": "E8",
@@ -79,7 +79,7 @@
         "E7"
       ],
       "acceptance": "Full case agreement, traces, targeted replay and exports.",
-      "status": "waiting"
+      "status": "active"
     },
     {
       "id": "E9",

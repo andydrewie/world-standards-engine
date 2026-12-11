@@ -1,0 +1,950 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenarios": [
+    {
+      "id": "formosa-inspection-release",
+      "version": "1.0.0",
+      "label": "Industrial inspection device release",
+      "profile": "EU",
+      "question": "Can Formosa Inspection ship the revised industrial inspection device to the selected market?",
+      "limitedQuestion": "Do the modeled release-evidence, documentation, and equipment-authorization requirements permit the proposed configuration?",
+      "actionDate": "2027-12-11",
+      "knowledgeDate": "2027-12-11",
+      "configuration": "revision-b",
+      "configurations": {
+        "revision-b": {
+          "label": "Substitute chip and ship Revision B",
+          "product": "wse:inspection-device",
+          "bomRevision": "B",
+          "revision": "inspection-v2",
+          "firmwareVersion": "2.0.0",
+          "firmwareSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "revision-a": {
+          "label": "Retain Revision A",
+          "product": "wse:inspection-device",
+          "bomRevision": "A",
+          "revision": "inspection-v1",
+          "firmwareVersion": "1.0.0",
+          "firmwareSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "proposedAlternativeId": "substitute",
+      "reportingEntity": {
+        "scheme": "https://example.org/fictitious-enterprise-id",
+        "identifier": "FORMOSA-INSPECTION"
+      },
+      "policy": {
+        "objective": "lowest-total-cost",
+        "currency": "EUR",
+        "categories": [
+          "remediation-cost",
+          "delay-cost"
+        ]
+      },
+      "coveredDomains": [
+        "product-safety-quality",
+        "cybersecurity-ot",
+        "contracts-ip-competition",
+        "software-hardware-supply-chain",
+        "financial-accounting"
+      ],
+      "coverageGaps": [
+        "Export classification and destination controls",
+        "Product conformity requirements beyond modeled rules",
+        "Material declarations and substance restrictions"
+      ],
+      "alternatives": [
+        {
+          "id": "substitute",
+          "label": "Substitute chip and ship Revision B",
+          "configuration": "revision-b",
+          "assertions": [
+            {
+              "key": "cra.manufacturer",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "cra.inScopeProduct",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "cra.placingOnMarket",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "cra.preApplicationPlacement",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "cra.substantiallyModified",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "cra.riskAssessmentInTechnicalDocumentation",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "fcc.marketingInitiation",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "fcc.classADigitalDevice",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "fcc.authorizationExemption",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "fcc.alternateMarketingPermission",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "fcc.scopedSDoC",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "fcc.scopedCertification",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "contract.requiresReleaseEvidence",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "gdpr.inScopeProcessing",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "gdpr.engagesProcessor",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            }
+          ],
+          "costs": [
+            {
+              "id": "remediation",
+              "category": "remediation-cost",
+              "currency": "EUR",
+              "minorUnits": null,
+              "basis": "Await scoped XBRL estimate.",
+              "priceDate": "2026-12-11",
+              "uncertainty": "Illustrative planning estimate. No calibrated range.",
+              "modelVersion": "1.0.0",
+              "horizon": "2028-01-01",
+              "calibrationStatus": "unavailable"
+            },
+            {
+              "id": "delay",
+              "category": "delay-cost",
+              "currency": "EUR",
+              "minorUnits": 2100000,
+              "basis": "Engineering and delivery delay assumption.",
+              "priceDate": "2026-12-11",
+              "uncertainty": "Illustrative planning estimate. No calibrated range.",
+              "modelVersion": "1.0.0",
+              "horizon": "2028-01-01",
+              "calibrationStatus": "unavailable"
+            }
+          ],
+          "bomPath": "tests/native/fixtures/revision-b.json",
+          "bomRecordedAt": "2026-11-16T09:00:00+08:00",
+          "reportPath": "tests/xbrl/fixtures/valid.json",
+          "reportRecordedAt": "2027-12-11",
+          "reportConfiguration": "revision-b"
+        },
+        {
+          "id": "retain",
+          "label": "Retain Revision A",
+          "configuration": "revision-a",
+          "assertions": [
+            {
+              "key": "cra.manufacturer",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-a",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "cra.inScopeProduct",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-a",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "cra.placingOnMarket",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-a",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "cra.preApplicationPlacement",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-a",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "cra.substantiallyModified",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-a",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "cra.riskAssessmentInTechnicalDocumentation",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-a",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "fcc.marketingInitiation",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-a",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "fcc.classADigitalDevice",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-a",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "fcc.authorizationExemption",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-a",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "fcc.alternateMarketingPermission",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-a",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "fcc.scopedSDoC",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-a",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "fcc.scopedCertification",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-a",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "contract.requiresReleaseEvidence",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-a",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "gdpr.inScopeProcessing",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-a",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "gdpr.engagesProcessor",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-a",
+              "origin": "fictional-formosa-board-packet-v1"
+            }
+          ],
+          "costs": [
+            {
+              "id": "remediation",
+              "category": "remediation-cost",
+              "currency": "EUR",
+              "minorUnits": 1000000,
+              "basis": "Existing component review.",
+              "priceDate": "2026-12-11",
+              "uncertainty": "Illustrative planning estimate. No calibrated range.",
+              "modelVersion": "1.0.0",
+              "horizon": "2028-01-01",
+              "calibrationStatus": "unavailable"
+            },
+            {
+              "id": "delay",
+              "category": "delay-cost",
+              "currency": "EUR",
+              "minorUnits": 3300000,
+              "basis": "Current component procurement delay.",
+              "priceDate": "2026-12-11",
+              "uncertainty": "Illustrative planning estimate. No calibrated range.",
+              "modelVersion": "1.0.0",
+              "horizon": "2028-01-01",
+              "calibrationStatus": "unavailable"
+            }
+          ],
+          "bomPath": "tests/native/fixtures/revision-a.json",
+          "bomRecordedAt": "2026-11-15T09:00:00+08:00",
+          "reportPath": "tests/xbrl/fixtures/formosa-current.json",
+          "reportRecordedAt": "2027-12-11",
+          "reportConfiguration": "revision-a"
+        },
+        {
+          "id": "qualify",
+          "label": "Qualify Revision B before shipment",
+          "configuration": "revision-b",
+          "assertions": [
+            {
+              "key": "cra.manufacturer",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "cra.inScopeProduct",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "cra.placingOnMarket",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "cra.preApplicationPlacement",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "cra.substantiallyModified",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "cra.riskAssessmentInTechnicalDocumentation",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "fcc.marketingInitiation",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "fcc.classADigitalDevice",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "fcc.authorizationExemption",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "fcc.alternateMarketingPermission",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "fcc.scopedSDoC",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "fcc.scopedCertification",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "contract.requiresReleaseEvidence",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "gdpr.inScopeProcessing",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "gdpr.engagesProcessor",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            }
+          ],
+          "costs": [
+            {
+              "id": "remediation",
+              "category": "remediation-cost",
+              "currency": "EUR",
+              "minorUnits": null,
+              "basis": "Await scoped XBRL estimate.",
+              "priceDate": "2026-12-11",
+              "uncertainty": "Illustrative planning estimate. No calibrated range.",
+              "modelVersion": "1.0.0",
+              "horizon": "2028-01-01",
+              "calibrationStatus": "unavailable"
+            },
+            {
+              "id": "delay",
+              "category": "delay-cost",
+              "currency": "EUR",
+              "minorUnits": 6000000,
+              "basis": "Allow time for documentation and authorization.",
+              "priceDate": "2026-12-11",
+              "uncertainty": "Illustrative planning estimate. No calibrated range.",
+              "modelVersion": "1.0.0",
+              "horizon": "2028-01-01",
+              "calibrationStatus": "unavailable"
+            }
+          ],
+          "bomPath": "tests/native/fixtures/revision-b.json",
+          "bomRecordedAt": "2026-11-16T09:00:00+08:00",
+          "reportPath": "tests/xbrl/fixtures/valid.json",
+          "reportRecordedAt": "2027-12-11",
+          "reportConfiguration": "revision-b"
+        }
+      ]
+    },
+    {
+      "id": "formosa-remote-support",
+      "version": "1.0.0",
+      "label": "Remote diagnostics subcontract",
+      "profile": "EU",
+      "question": "May Formosa Inspection outsource processing of EU customer diagnostic data?",
+      "limitedQuestion": "Does the proposed processor arrangement satisfy the modeled GDPR Article 28(3) instrument condition?",
+      "actionDate": "2026-12-11",
+      "knowledgeDate": "2026-12-11",
+      "configuration": "revision-b",
+      "configurations": {
+        "revision-b": {
+          "label": "Substitute chip and ship Revision B",
+          "product": "wse:inspection-device",
+          "bomRevision": "B",
+          "revision": "inspection-v2",
+          "firmwareVersion": "2.0.0",
+          "firmwareSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "revision-a": {
+          "label": "Retain Revision A",
+          "product": "wse:inspection-device",
+          "bomRevision": "A",
+          "revision": "inspection-v1",
+          "firmwareVersion": "1.0.0",
+          "firmwareSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "proposedAlternativeId": "outsource",
+      "reportingEntity": {
+        "scheme": "https://example.org/fictitious-enterprise-id",
+        "identifier": "FORMOSA-INSPECTION"
+      },
+      "policy": {
+        "objective": "lowest-total-cost",
+        "currency": "EUR",
+        "categories": [
+          "remediation-cost",
+          "delay-cost"
+        ]
+      },
+      "coveredDomains": [
+        "privacy-data",
+        "contracts-ip-competition"
+      ],
+      "coverageGaps": [
+        "Cross-border transfer mechanism and safeguards",
+        "Lawful basis, security and data-subject rights"
+      ],
+      "alternatives": [
+        {
+          "id": "outsource",
+          "label": "Outsource with the draft unsigned agreement",
+          "configuration": "revision-b",
+          "assertions": [
+            {
+              "key": "gdpr.inScopeProcessing",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "gdpr.engagesProcessor",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "gdpr.bindingArt28Instrument",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "cra.manufacturer",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "cra.inScopeProduct",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "cra.placingOnMarket",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "fcc.marketingInitiation",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "contract.requiresReleaseEvidence",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            }
+          ],
+          "costs": [
+            {
+              "id": "setup",
+              "category": "remediation-cost",
+              "currency": "EUR",
+              "minorUnits": 2500000,
+              "basis": "Synthetic onboarding and control implementation.",
+              "priceDate": "2026-12-11",
+              "uncertainty": "Illustrative planning estimate. No calibrated range.",
+              "modelVersion": "1.0.0",
+              "horizon": "2028-01-01",
+              "calibrationStatus": "unavailable"
+            },
+            {
+              "id": "delay",
+              "category": "delay-cost",
+              "currency": "EUR",
+              "minorUnits": 500000,
+              "basis": "Illustrative implementation delay.",
+              "priceDate": "2026-12-11",
+              "uncertainty": "Illustrative planning estimate. No calibrated range.",
+              "modelVersion": "1.0.0",
+              "horizon": "2028-01-01",
+              "calibrationStatus": "unavailable"
+            }
+          ],
+          "subject": "fictitious:formosa-processor-arrangement"
+        },
+        {
+          "id": "execute",
+          "label": "Execute a binding processor agreement",
+          "configuration": "revision-b",
+          "assertions": [
+            {
+              "key": "gdpr.inScopeProcessing",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "gdpr.engagesProcessor",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "gdpr.bindingArt28Instrument",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "cra.manufacturer",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "cra.inScopeProduct",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "cra.placingOnMarket",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "fcc.marketingInitiation",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "contract.requiresReleaseEvidence",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            }
+          ],
+          "costs": [
+            {
+              "id": "setup",
+              "category": "remediation-cost",
+              "currency": "EUR",
+              "minorUnits": 4100000,
+              "basis": "Synthetic onboarding and control implementation.",
+              "priceDate": "2026-12-11",
+              "uncertainty": "Illustrative planning estimate. No calibrated range.",
+              "modelVersion": "1.0.0",
+              "horizon": "2028-01-01",
+              "calibrationStatus": "unavailable"
+            },
+            {
+              "id": "delay",
+              "category": "delay-cost",
+              "currency": "EUR",
+              "minorUnits": 500000,
+              "basis": "Illustrative implementation delay.",
+              "priceDate": "2026-12-11",
+              "uncertainty": "Illustrative planning estimate. No calibrated range.",
+              "modelVersion": "1.0.0",
+              "horizon": "2028-01-01",
+              "calibrationStatus": "unavailable"
+            }
+          ],
+          "subject": "fictitious:formosa-processor-arrangement"
+        },
+        {
+          "id": "internal",
+          "label": "Keep diagnostic processing in-house",
+          "configuration": "revision-b",
+          "assertions": [
+            {
+              "key": "gdpr.inScopeProcessing",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "gdpr.engagesProcessor",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "gdpr.bindingArt28Instrument",
+              "state": "unknown",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "cra.manufacturer",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "cra.inScopeProduct",
+              "state": "yes",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "cra.placingOnMarket",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "fcc.marketingInitiation",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "contract.requiresReleaseEvidence",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            }
+          ],
+          "costs": [
+            {
+              "id": "setup",
+              "category": "remediation-cost",
+              "currency": "EUR",
+              "minorUnits": 9500000,
+              "basis": "Synthetic onboarding and control implementation.",
+              "priceDate": "2026-12-11",
+              "uncertainty": "Illustrative planning estimate. No calibrated range.",
+              "modelVersion": "1.0.0",
+              "horizon": "2028-01-01",
+              "calibrationStatus": "unavailable"
+            },
+            {
+              "id": "delay",
+              "category": "delay-cost",
+              "currency": "EUR",
+              "minorUnits": 500000,
+              "basis": "Illustrative implementation delay.",
+              "priceDate": "2026-12-11",
+              "uncertainty": "Illustrative planning estimate. No calibrated range.",
+              "modelVersion": "1.0.0",
+              "horizon": "2028-01-01",
+              "calibrationStatus": "unavailable"
+            }
+          ],
+          "subject": "fictitious:formosa-processor-arrangement"
+        }
+      ]
+    }
+  ]
+}

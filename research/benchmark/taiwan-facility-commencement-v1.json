@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "taiwan-facility-commencement-v1",
+  "frozenAt": "2026-12-11T19:40:50Z",
+  "baselineCommit": "1e5dd1d4c1135ffea03e3ef4279d8089fbea863b",
+  "adjudication": "Independent machine reviewer Codex /root/assurance, 2026-12-11. MOJ D0070141 Article 11 and 13 May 2025 order 台內國字第1140805758號 specify commencement on promulgation, without a specific date under Central Regulation Standard Act Article 14. Article 13 counts the third day from promulgation. The older edition has no evaluated scope in this package.",
+  "cases": [
+    {
+      "id": "FAC-regulation-effect-may-13",
+      "severity": "critical",
+      "company": "umc",
+      "workflow": "facility-change-of-use",
+      "overrides": {
+        "variant": "small-scale-exempt",
+        "inputs": {
+          "permitRecord": "not-issued"
+        },
+        "actionDate": "2025-05-13",
+        "knowledgeDate": "2026-12-11"
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": {},
+        "alternativeStatuses": {
+          "proceed-with-change": "review-required",
+          "defer-change": "review-required"
+        }
+      },
+      "basis": "The May 13 amended national edition has legal effect on May 15. The simulated New Taipei 499 m² case is otherwise within the checked municipal exemption."
+    },
+    {
+      "id": "FAC-regulation-effect-may-14",
+      "severity": "critical",
+      "company": "umc",
+      "workflow": "facility-change-of-use",
+      "overrides": {
+        "variant": "small-scale-exempt",
+        "inputs": {
+          "permitRecord": "not-issued"
+        },
+        "actionDate": "2025-05-14",
+        "knowledgeDate": "2026-12-11"
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": {},
+        "alternativeStatuses": {
+          "proceed-with-change": "review-required",
+          "defer-change": "review-required"
+        }
+      },
+      "basis": "The May 13 amended national edition has legal effect on May 15. The simulated New Taipei 499 m² case is otherwise within the checked municipal exemption."
+    },
+    {
+      "id": "FAC-regulation-effect-may-15",
+      "severity": "critical",
+      "company": "umc",
+      "workflow": "facility-change-of-use",
+      "overrides": {
+        "variant": "small-scale-exempt",
+        "inputs": {
+          "permitRecord": "not-issued"
+        },
+        "actionDate": "2025-05-15",
+        "knowledgeDate": "2026-12-11"
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": {
+          "tw.fac.use.final-approval": "not-applicable"
+        },
+        "alternativeStatuses": {
+          "proceed-with-change": "ready-within-assessed-scope",
+          "defer-change": "ready-within-assessed-scope"
+        }
+      },
+      "basis": "The May 13 amended national edition has legal effect on May 15. The simulated New Taipei 499 m² case is otherwise within the checked municipal exemption."
+    }
+  ]
+}

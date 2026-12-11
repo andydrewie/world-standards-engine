@@ -1,0 +1,17 @@
+{
+  "id": "trial.terms",
+  "version": "1.0.0",
+  "issuer": "Pilot line planning team and customer (both fictional)",
+  "title": "ECO-17 trial conditions",
+  "url": "urn:wse:trial:terms:1",
+  "rights": "Original scenario for this investigation. Project license undecided.",
+  "authority": "Synthetic examples only. No issuer approval or actual agreement is represented.",
+  "language": "en",
+  "date": "2026-12-12",
+  "provisions": [
+    {"article":"C1","text":"The fictional customer requires written consent before the trial of a newly introduced formulation. Consent covers the named formulation and line only."},
+    {"article":"Q1","text":"The fictitious plant requires an affirmative supplier-approval report for the exact revision and a quality release against the proposed pilot lot. An approval for another revision does not answer this question."},
+    {"article":"OT1","text":"Use only a dosing controller whose scoped inventory matches the qualified hardware and firmware version and the independently supplied reference digest. A confirmed mismatch stops this plan. Only inventory fit is tested."},
+    {"article":"BC1","text":"Do not schedule a trial with an interruption. The measured days of available stock must cover the assumed delivery lead time, including the last day. No buffer is imposed in this example."}
+  ]
+}

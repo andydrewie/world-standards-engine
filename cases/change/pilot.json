@@ -1,0 +1,90 @@
+{
+  "id": "ECO-17",
+  "version": "1.0.0",
+  "kind": "fictional scenario",
+  "facility": "TW-PILOT-7",
+  "action": "2027-01-15",
+  "assumptions": [
+    "Domestic wholesaler supplies industrial cleaning mixtures with two hazardous constituents to a Taiwanese employing fab. Independent health-hazard classification, no Article 4 exclusion or secrecy claim.",
+    "Workers read Chinese. No supplementary language needed. Timely sheet review and other content fields assumed. The workplace and pre-supply checks are separate.",
+    "Published FY2025 practices are adopted only for the simulated screen. No intervening changes assumed. New introduction and receipt of the change procedure apply to R2 only.",
+    "Evidence on file is assumed valid through trial start unless replaced. Neither public company has represented the pilot, its customer, the terms or any private approval."
+  ],
+  "options": [
+    {
+      "id": "switch",
+      "label": "Switch to R2",
+      "zh": "改用 R2",
+      "supplier": "Fictional North",
+      "lot": "N-204",
+      "revision": "R2",
+      "leadDays": 5,
+      "new": "yes"
+    },
+    {
+      "id": "retain",
+      "label": "Keep R1",
+      "zh": "沿用 R1",
+      "supplier": "Fictional North",
+      "lot": "N-118",
+      "revision": "R1",
+      "leadDays": 7,
+      "new": "no"
+    },
+    {
+      "id": "backup",
+      "label": "Use reserve B1",
+      "zh": "啟用備援 B1",
+      "supplier": "Fictional East",
+      "lot": "E-302",
+      "revision": "B1",
+      "leadDays": 3,
+      "new": "no"
+    }
+  ],
+  "events": [
+    {
+      "id": "intake",
+      "recorded": "2026-12-12",
+      "revision": "R2",
+      "sheet": "old",
+      "consent": "no",
+      "firmware": "current",
+      "label": "Intake",
+      "zh": "初審"
+    },
+    {
+      "id": "release",
+      "recorded": "2026-12-15",
+      "revision": "R2",
+      "sheet": "exact",
+      "consent": "yes",
+      "label": "Sheet & consent",
+      "zh": "文件補齊"
+    },
+    {
+      "id": "replacement",
+      "recorded": "2026-12-18",
+      "revision": "R2",
+      "firmware": "changed",
+      "label": "Controller update",
+      "zh": "控制器異動"
+    }
+  ],
+  "scopeGaps": [
+    "Site permits, engineering controls, training and other worker duties",
+    "Full supplier specifications, signed contracts, actual formulation and plant commissioning",
+    "Environmental releases, market rules, lifecycle footprint and full business costs"
+  ],
+  "assumptionsZh": [
+    "境內批發商提供含兩種危害成分的工業清洗液。假設適用臺灣健康危害分類，無第四條排除或保密例外。",
+    "假設勞工能閱讀中文，不需補充外文。其餘內容及定期檢討已完成。分開檢查供應前提供與現場取用。",
+    "僅為模擬採用兩家公司 2025 年報告所述做法。假設期間內規範未變，只有 R2 為新導入且收到變更程序。",
+    "假設證據在試驗前持續有效，除非有新紀錄取代。兩家公司均未證實此項試驗或相關合約、客戶及核准。"
+  ],
+  "scopeGapsZh": [
+    "廠區許可、工程控制、訓練與其他勞安義務",
+    "完整供應規格、已簽合約、實際配方與設備驗收",
+    "排放、市場規範、生命週期足跡及完整營運成本"
+  ]
+}

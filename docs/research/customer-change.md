@@ -4,6 +4,8 @@ Suppose an engineer wants to introduce cleaning mixture **R2** on a Taiwan pilot
 
 Under the TSMC reference profile the engineer must still obtain disclosure. Under the UMC profile this composition passes the selected new-introduction screen. A supplier that received the UMC change procedure must also sign and return its acknowledgment. Neither result establishes customer consent to the change, safe use, or legal permission to start production.
 
+本例以台灣晶圓廠的假設變更案，比較台積公司及聯電公開說明的做法。若原料含四個碳氟鏈的 PFAS，台積公司要求揭露。聯電對新引進製程原料另有 C5（含）以上的限制。兩種分類須各自確認。供應商簽回變更管理文件，也不代表客戶已同意變更。
+
 The [frozen decision](../../research/enterprise/acceptance.md) uses fictional evidence. The [investigation record](../../research/enterprise/buyers.json) separates issuer statements, interpretations, and synthetic inputs. The two public issuers serve as alternative reference profiles. No real project, customer relationship, approval or breach is alleged.
 
 ## Follow the evidence

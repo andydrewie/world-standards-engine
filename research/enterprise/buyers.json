@@ -1,0 +1,485 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tw-buyer-screening-fy2025",
+  "version": "1.0.0",
+  "recordType": "buyer-practice-investigation",
+  "scope": "ECO-17 compares a hypothetical Taiwan pilot against selected practices described by the issuers for FY2025. No statutory or contractual applicability is inferred.",
+  "reviewedAt": "2026-12-11T20:57:15Z",
+  "sourceCutoff": "2026-12-11",
+  "timePolicy": "The prior company packages supply the acquisition day in UTC. The locally verified editions have no established operational effective date. Use on the pilot date is a scenario assumption.",
+  "editionNotes": "Original-language publication months are August 2026 for TSMC and July 2026 for UMC. The English TSMC report prints August 2025. UMC editions differ on the quarter of board approval. These labels do not change observation dates.",
+  "method": "Compared two cache copies of each PDF against the retained issuer digest and reviewed the cited pages in both languages. pageTextSha256 hashes raw stdout of Poppler 25.03.0 pdftotext -layout -f N -l N FILE - with one-based PDF page N.",
+  "sources": [
+    {
+      "id": "tsmc-sustainability-fy2025-zh",
+      "version": "1.0.0",
+      "title": "台積公司 114 年度永續報告書",
+      "issuer": "Taiwan Semiconductor Manufacturing Company Limited",
+      "company": "tsmc",
+      "language": "zh-TW",
+      "url": "https://esg.tsmc.com/file/public/2025-TSMC-Sustainability-Report-c.pdf",
+      "companyRecord": "cases/taiwan/companies/tsmc/company.json",
+      "kind": "issuer-sustainability-report",
+      "edition": "FY2025",
+      "issuerStatedPublicationMonth": "2026-08",
+      "acquiredAt": "2026-12-11",
+      "knownBy": "2026-12-11",
+      "effectiveFrom": null,
+      "sha256": "25a09c5353af1ca510e8157cc8e6c9372ca371d7457312470c17ccacccbe8018",
+      "sizeBytes": 24885470,
+      "cacheFile": "tsmc-2025-esg-zh.raw",
+      "rights": "Attribution, bibliographic reference and independently stated findings only. The site permits personal non-commercial browsing. Obtain express written consent for broader uses under the terms, including reproduction, integration and commercial reuse.",
+      "provisions": [
+        "pp. 62–64, 73, 75 and 173"
+      ],
+      "pdfPages": 238,
+      "pageTextSha256": {
+        "62": "27625f816f0144e7a5f40ea98d98350e93a920d83632980fe4224da386b9ffbe",
+        "63": "c9072ba672d71b65472cf708033d6806a886f9dc7ab70ebb05ee08688d4358b9",
+        "64": "a1cd1f308816f4aaa54a34f125b1e355a04817d2962728214cf9ac6f931a03b5",
+        "73": "65b76b734c29cb7ea6e931d8013e029cd7750f3b4415116deb47af2d79d12ba6",
+        "75": "62079ea418c5db971657acff2c02d7ef20ea7d2e9a113a2d938c88fe1844804d",
+        "173": "9dda6b571047ec8ebbad0affe946d2255b52a5d056fd5e5876b3394bc580c1e3"
+      },
+      "jurisdiction": "TW",
+      "authority": "Issuer description of its own practices",
+      "role": "public reference for a simulated buyer profile"
+    },
+    {
+      "id": "tsmc-sustainability-fy2025-en",
+      "version": "1.0.0",
+      "title": "TSMC 2025 Sustainability Report",
+      "issuer": "Taiwan Semiconductor Manufacturing Company Limited",
+      "company": "tsmc",
+      "language": "en",
+      "url": "https://esg.tsmc.com/file/public/2025-TSMC-Sustainability-Report-e.pdf",
+      "companyRecord": "cases/taiwan/companies/tsmc/company.json",
+      "kind": "issuer-sustainability-report",
+      "edition": "FY2025",
+      "issuerStatedPublicationMonth": null,
+      "acquiredAt": "2026-12-11",
+      "knownBy": "2026-12-11",
+      "effectiveFrom": null,
+      "sha256": "98a4f939d0a437d4253e81713bd7590f1487b8ce40af4847e0b72bb676716783",
+      "sizeBytes": 21714333,
+      "cacheFile": "tsmc-2025-esg.raw",
+      "rights": "Attribution, bibliographic reference and independently stated findings only. The site permits personal non-commercial browsing. Obtain express written consent for broader uses under the terms, including reproduction, integration and commercial reuse.",
+      "provisions": [
+        "pp. 62–64, 73, 75 and 173"
+      ],
+      "pdfPages": 238,
+      "pageTextSha256": {
+        "62": "2e211b5c9986c926a00f9e417aef61fae4415fc05951b0534e18f9a868a19651",
+        "63": "f2f72e332933812aa8ef6b5725812ff19b6b9a74508c969ed75ec770a59e1c1e",
+        "64": "f11048b5287c83791f419dab62250a979ff79945af046e6897462f1c08bd8567",
+        "73": "fba2f28f5c50d0e40232680633fb79ec15445ccbdedbd034d5e244cce62fd5e5",
+        "75": "4dd5c9ae8c4528e2f1c90bccfa844ae2574a6eb270e8b53ce86a654609395b7b",
+        "173": "95de8aec4c091c00a8dd717f7c15936fdde859e65c80f56e561493b0599a4a63"
+      },
+      "jurisdiction": "TW",
+      "authority": "Issuer description of its own practices",
+      "role": "public reference for a simulated buyer profile"
+    },
+    {
+      "id": "umc-sustainability-fy2025-zh",
+      "version": "1.0.0",
+      "title": "2025 聯華電子永續報告書",
+      "issuer": "United Microelectronics Corporation",
+      "company": "umc",
+      "language": "zh-TW",
+      "url": "https://www.umc.com/upload/media/07_Sustainability/72_Reports_and_Results/1_Corporate_Sustainability_Reports/CSR_Reports/CS_Reort_chinese_pdf/2025_CSR_report_chi/UMC-2025-CH-elink.pdf",
+      "companyRecord": "cases/taiwan/companies/umc/company.json",
+      "kind": "issuer-sustainability-report",
+      "edition": "FY2025",
+      "issuerStatedPublicationMonth": "2026-07",
+      "acquiredAt": "2026-12-11",
+      "knownBy": "2026-12-11",
+      "effectiveFrom": null,
+      "sha256": "bab1f0cc4a03178a31d482de848504e6cfedcaaec5e05c324104153aa71dca43",
+      "sizeBytes": 17488307,
+      "cacheFile": "umc-2025-esg-zh.raw",
+      "rights": "Attribution, bibliographic reference and independently stated findings only. No blanket redistribution grant identified. Written permission is required for promotional use.",
+      "provisions": [
+        "pp. 66, 89, 94 and 168"
+      ],
+      "pdfPages": 220,
+      "pageTextSha256": {
+        "67": "b5557fbe0e87c3897f5bbd3b6efe29641d7b44110ce253b533a55d363f0403c8",
+        "90": "542e03caf9829c2f57275699d25287d3e4c601fb367c997c48f122ef2567e422",
+        "95": "2cecf3c2d9af0030b675b86da5fb6e12cc6aa2ebf7c5b32c5bea465a32c758e4",
+        "169": "434569dae84daa88e85697d7aa545d645b531bc3eee8cb7bf83b2d72c15b5758"
+      },
+      "jurisdiction": "TW",
+      "authority": "Issuer description of its own practices",
+      "role": "public reference for a simulated buyer profile"
+    },
+    {
+      "id": "umc-sustainability-fy2025-en",
+      "version": "1.0.0",
+      "title": "UMC 2025 Sustainability Report",
+      "issuer": "United Microelectronics Corporation",
+      "company": "umc",
+      "language": "en",
+      "url": "https://www.umc.com/upload/media/07_Sustainability/72_Reports_and_Results/1_Corporate_Sustainability_Reports/CSR_Reports/CS_Report_English_pdf/2025_CSR_report_eng/UMC-2025-EN-elink.pdf",
+      "companyRecord": "cases/taiwan/companies/umc/company.json",
+      "kind": "issuer-sustainability-report",
+      "edition": "FY2025",
+      "issuerStatedPublicationMonth": null,
+      "acquiredAt": "2026-12-11",
+      "knownBy": "2026-12-11",
+      "effectiveFrom": null,
+      "sha256": "d791472e31dfa5098bb9457f593073cc8b35b8b4390d933ba4c69b2299f8fc1f",
+      "sizeBytes": 43863676,
+      "cacheFile": "umc-2025-esg.raw",
+      "rights": "Attribution, bibliographic reference and independently stated findings only. No blanket redistribution grant identified. Written permission is required for promotional use.",
+      "provisions": [
+        "pp. 66, 89, 94 and 168"
+      ],
+      "pdfPages": 220,
+      "pageTextSha256": {
+        "67": "d24961c7a6357f16ccd6267f87b755e6fb33d273350afa5760d41c2ef776be0c",
+        "90": "c9da6f80addf00b53b2448bb8188a78ca7d2f999dbb17b307df62b212d6f160e",
+        "95": "76cbdf7012b4b9a4c6a4ec7dc39813df12352f5e73c6ef3c53f70dd9ba900320",
+        "169": "5bf598760be1ea3a701f4520c2d1c741233ecf94a216e45b6b8cc940dfb90c80"
+      },
+      "jurisdiction": "TW",
+      "authority": "Issuer description of its own practices",
+      "role": "public reference for a simulated buyer profile"
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "tsmc.pfas",
+      "version": "1.0.0",
+      "company": "tsmc",
+      "kind": "simulated-profile-input",
+      "sourceIds": [
+        "tsmc-sustainability-fy2025-zh",
+        "tsmc-sustainability-fy2025-en"
+      ],
+      "locator": "pp. 62–63 · Green Procurement Program and PFAS Source Control",
+      "pdfPage": 63,
+      "additionalPdfPages": [
+        62
+      ],
+      "summary": "Suppliers confirm no PFAS with more than four fluorinated carbons and disclose any PFAS with four or fewer.",
+      "summaryZh": "供應商須聲明原料不含碳氟鏈長度大於四的 PFAS，如含四或以下的 PFAS，須揭露。",
+      "proposition": "For a new raw material, an established longer-chain finding defeats the screen. If only shorter PFAS are present, disclosure is a separate prerequisite. Missing or conflicting classification leaves fit unresolved.",
+      "conditions": [
+        "Supplier review at R&D or process change. R2 only. Use a buyer-specific classification and supplier declaration."
+      ],
+      "exceptions": [
+        "The vice-president route on p. 62 concerns the adjacent controlled category. No such override is assumed for banned or restricted PFAS."
+      ],
+      "limits": "English p. 62 describes perfluorinated carbons and p. 63 fluorinated carbons. The Chinese uses a carbon–fluorine chain measure. Do not infer either from total molecular carbon, a generic substance code, or the other buyer’s category.",
+      "missingEvidence": "Current restricted list, buyer-approved classification, revision-specific composition, supplier declaration and any short-chain disclosure.",
+      "review": {
+        "author": "WSE buyer research agent",
+        "status": "research",
+        "method": "Cross-language machine analysis of issuer reports",
+        "practitioner": "pending",
+        "machineReviewer": "WSE Taiwan safety law agent",
+        "machineFinding": "Agreed within the stated scope after comparison with the English and Traditional Chinese report pages.",
+        "reviewedOn": "2026-12-11"
+      },
+      "articles": [
+        "pp. 62–63 · Green Procurement Program and PFAS Source Control"
+      ],
+      "propositionZh": "僅就新引進製程原料判斷。已確認含大於四個碳氟鏈的 PFAS 時，不符合篩選條件。若僅含四個碳氟鏈及以下的 PFAS，仍須揭露。分類不明或證據衝突時需複核。"
+    },
+    {
+      "id": "tsmc.esh",
+      "version": "1.0.0",
+      "company": "tsmc",
+      "kind": "simulated-profile-input",
+      "sourceIds": [
+        "tsmc-sustainability-fy2025-zh",
+        "tsmc-sustainability-fy2025-en"
+      ],
+      "locator": "pp. 62, 64 and 173 · New Material Review and Chemical Management",
+      "pdfPage": 64,
+      "additionalPdfPages": [
+        62,
+        173
+      ],
+      "summary": "Corporate and fab specialists review new or changed chemical materials before further evaluation.",
+      "summaryZh": "新化學原料或既有原料變更，須先經公司環安衛及廠區工安環保單位審核，才能進行後續評估。",
+      "proposition": "Require recorded corporate and fab environmental, safety and health review for the proposed material change. A confirmed pending review prevents progression.",
+      "conditions": [
+        "R2 is a new chemical material. The pilot assumes all additional site and pollution controls are handled separately."
+      ],
+      "exceptions": [
+        "No exception inferred from approval of a different formulation."
+      ],
+      "limits": "English p. 64 specifies R&D evaluation. The Chinese says subsequent evaluation. Page 62 also involves pollution and waste specialists and wider customer and legal requirements. The modeled review is only one checkpoint.",
+      "missingEvidence": "Dated approval for this material, use, process and site, designated reviewers and related pollution, waste and customer evidence.",
+      "review": {
+        "author": "WSE buyer research agent",
+        "status": "research",
+        "method": "Cross-language machine analysis of issuer reports",
+        "practitioner": "pending",
+        "machineReviewer": "WSE Taiwan safety law agent",
+        "machineFinding": "Agreed within the stated scope after comparison with the English and Traditional Chinese report pages.",
+        "reviewedOn": "2026-12-11"
+      },
+      "articles": [
+        "pp. 62, 64 and 173 · New Material Review and Chemical Management"
+      ],
+      "propositionZh": "本案要求取得企業環安衛及廠區工安環保審核的紀錄。已知尚未完成時，後續評估須待審核通過。"
+    },
+    {
+      "id": "tsmc.lab",
+      "version": "1.0.0",
+      "company": "tsmc",
+      "kind": "simulated-profile-input",
+      "sourceIds": [
+        "tsmc-sustainability-fy2025-zh",
+        "tsmc-sustainability-fy2025-en"
+      ],
+      "locator": "p. 64 · Raw Material Hazardous Substance Testing",
+      "pdfPage": 64,
+      "additionalPdfPages": [],
+      "summary": "Suppliers provide hazardous substance test reports from laboratories identified under ISO 17025.",
+      "summaryZh": "原物料供應商須提供具 ISO 17025 驗證之實驗室出具的有害物質檢測報告。",
+      "proposition": "Check for evidence of an applicable laboratory report separately from environmental and safety review and the PFAS declaration.",
+      "conditions": [
+        "R2 is a newly introduced chemical raw material. Report fit is stipulated in the simulated yes input."
+      ],
+      "exceptions": [
+        "No substitution of an organizational certificate for the material test report."
+      ],
+      "limits": "The report also describes internal sampling by risk. No test methods, detection limits, ISO clauses, edition equivalence or actual laboratory competence are established here.",
+      "missingEvidence": "Original test report for this sample and revision, laboratory identity and competence scope, method, limits and reviewer acceptance.",
+      "review": {
+        "author": "WSE buyer research agent",
+        "status": "research",
+        "method": "Cross-language machine analysis of issuer reports",
+        "practitioner": "pending",
+        "machineReviewer": "WSE Taiwan safety law agent",
+        "machineFinding": "Agreed within the stated scope after comparison with the English and Traditional Chinese report pages.",
+        "reviewedOn": "2026-12-11"
+      },
+      "articles": [
+        "p. 64 · Raw Material Hazardous Substance Testing"
+      ],
+      "propositionZh": "檢查這次變更的適用實驗室報告。環安衛審核及 PFAS 聲明須另行確認。"
+    },
+    {
+      "id": "tsmc.supplier",
+      "version": "1.0.0",
+      "company": "tsmc",
+      "kind": "context-only",
+      "sourceIds": [
+        "tsmc-sustainability-fy2025-zh",
+        "tsmc-sustainability-fy2025-en"
+      ],
+      "locator": "pp. 73 and 75 · New Supplier Collaboration Evaluation",
+      "pdfPage": 75,
+      "additionalPdfPages": [
+        73
+      ],
+      "summary": "TSMC describes two signatures for new suppliers, plus quality, resilience and information security checks.",
+      "summaryZh": "台積公司要求新供應商簽署兩份文件，另評估品質、供貨韌性與資安管理。",
+      "proposition": "Distinguish supplier conduct and ethics commitments, site evaluation and information security terms from a specific product approval.",
+      "conditions": [
+        "New supplier engagement. A new material does not by itself establish a new supplier."
+      ],
+      "exceptions": [
+        "No upstream flow-down is assumed without a specific basis."
+      ],
+      "limits": "Equipment entry, account use and file-transfer controls appear as topics. No mandated firmware digest, controller approval or particular notification deadline follows.",
+      "missingEvidence": "Applicable onboarding terms, current signed code and assurance letter, site review and security addenda.",
+      "review": {
+        "author": "WSE buyer research agent",
+        "status": "research",
+        "method": "Cross-language machine analysis of issuer reports",
+        "practitioner": "pending"
+      },
+      "articles": [
+        "pp. 73 and 75 · New Supplier Collaboration Evaluation"
+      ],
+      "propositionZh": "供應商行為與道德承諾、現場評估及資安條款須分別查證。個別產品核准仍需其他證據。"
+    },
+    {
+      "id": "umc.pfas",
+      "version": "1.0.0",
+      "company": "umc",
+      "kind": "simulated-profile-input",
+      "sourceIds": [
+        "umc-sustainability-fy2025-zh",
+        "umc-sustainability-fy2025-en"
+      ],
+      "locator": "p. 94 (PDF 95) · PFAS Management",
+      "pdfPage": 95,
+      "additionalPdfPages": [],
+      "summary": "UMC screens out newly introduced process raw materials containing C5 or higher PFAS.",
+      "summaryZh": "聯電禁止新引進含 C5（含）以上 PFAS 的製程原料。",
+      "proposition": "A confirmed UMC C5 or higher finding defeats new introduction. Below C5 clears only this narrow screen. Missing or conflicting classification requires review.",
+      "conditions": [
+        "R2 is new. The synthetic buyer classification is supplied independently of the TSMC classification."
+      ],
+      "exceptions": [
+        "Existing-material questionnaires, difficulty obtaining substitutes and discussions of ECHA exemptions do not confer a new-introduction waiver."
+      ],
+      "limits": "UMC separately identifies PFOS, PFOA, PFOA-related substances, PFHxS and PFHxA for all materials and discusses an existing USJC photoresist. The C5 screen alone cannot attest to the full list, absence of historical use, or any regulatory threshold.",
+      "missingEvidence": "Current buyer definition and restricted list, qualified composition review, introduction history, signed revision declaration and evidence against independently named restrictions.",
+      "review": {
+        "author": "WSE buyer research agent",
+        "status": "research",
+        "method": "Cross-language machine analysis of issuer reports",
+        "practitioner": "pending",
+        "machineReviewer": "WSE Taiwan safety law agent",
+        "machineFinding": "Agreed within the stated scope after comparison with the English and Traditional Chinese report pages.",
+        "reviewedOn": "2026-12-11"
+      },
+      "articles": [
+        "p. 94 (PDF 95) · PFAS Management"
+      ],
+      "propositionZh": "已確定屬聯電 C5 以上（含 C5）的 PFAS 時，不符合新引進條件。低於 C5 只代表通過這項篩選，分類缺漏或衝突時須複核。"
+    },
+    {
+      "id": "umc.change",
+      "version": "1.0.0",
+      "company": "umc",
+      "kind": "simulated-profile-input",
+      "sourceIds": [
+        "umc-sustainability-fy2025-zh",
+        "umc-sustainability-fy2025-en"
+      ],
+      "locator": "p. 89 (PDF 90) · §2.2.2 Quality Management System",
+      "pdfPage": 90,
+      "additionalPdfPages": [],
+      "summary": "After receiving supplier management documents, including change procedures, suppliers sign and return an acknowledgment.",
+      "summaryZh": "供應商收到聯電的供應商變更管理等文件後，須簽署確認並寄回。",
+      "proposition": "Check signed return for a known distribution and receipt. Treat customer approval of the proposed change as an independent question.",
+      "conditions": [
+        "The R2 simulation stipulates receipt by the supplier. Unknown receipt would leave applicability unresolved."
+      ],
+      "exceptions": [
+        "No duty to acknowledge an unsent document is inferred from this passage."
+      ],
+      "limits": "This receipt does not establish prior notice, notice period, buyer consent, or acceptance of the revised material.",
+      "missingEvidence": "Controlled procedure and version, transmission and receipt record, signed return, and separate change-approval terms.",
+      "review": {
+        "author": "WSE buyer research agent",
+        "status": "research",
+        "method": "Cross-language machine analysis of issuer reports",
+        "practitioner": "pending",
+        "machineReviewer": "WSE Taiwan safety law agent",
+        "machineFinding": "Agreed within the stated scope after comparison with the English and Traditional Chinese report pages.",
+        "reviewedOn": "2026-12-11"
+      },
+      "articles": [
+        "p. 89 (PDF 90) · §2.2.2 Quality Management System"
+      ],
+      "propositionZh": "確認已收件後，檢查供應商是否已簽署並回傳文件。客戶對變更案的同意另行評估。"
+    },
+    {
+      "id": "umc.esh",
+      "version": "1.0.0",
+      "company": "umc",
+      "kind": "context-only",
+      "sourceIds": [
+        "umc-sustainability-fy2025-zh",
+        "umc-sustainability-fy2025-en"
+      ],
+      "locator": "p. 168 (PDF 169) · Procurement Management and Management of Change",
+      "pdfPage": 169,
+      "additionalPdfPages": [],
+      "summary": "UMC describes checking legal and site safety requirements before acceptance and use, with separate controls for changes.",
+      "summaryZh": "聯電說明驗收與使用前應確認法令及廠區安全衛生規範，另有變更管理程序。",
+      "proposition": "Seek evidence that safety assessment, notice or training and technical information for the change were addressed.",
+      "conditions": [
+        "Material procurement and changes affecting occupational safety or the environment."
+      ],
+      "exceptions": [
+        "No automatic release from safety checks upon returning a procedure acknowledgment."
+      ],
+      "limits": "The English description adds formal application and approval detail. The Chinese emphasizes the assessment, personnel and documentation steps. Site-specific procedures remain unverified.",
+      "missingEvidence": "Current fab procedures, legal and site review record, change-control assessment, personnel training and updated technical records.",
+      "review": {
+        "author": "WSE buyer research agent",
+        "status": "research",
+        "method": "Cross-language machine analysis of issuer reports",
+        "practitioner": "pending"
+      },
+      "articles": [
+        "p. 168 (PDF 169) · Procurement Management and Management of Change"
+      ],
+      "propositionZh": "應查核變更所需的安全評估、人員告知或訓練及技術資料更新。"
+    },
+    {
+      "id": "umc.supplier",
+      "version": "1.0.0",
+      "company": "umc",
+      "kind": "context-only",
+      "sourceIds": [
+        "umc-sustainability-fy2025-zh",
+        "umc-sustainability-fy2025-en"
+      ],
+      "locator": "p. 66 (PDF 67) · Suppliers ESG Risk Assessment Criteria",
+      "pdfPage": 67,
+      "additionalPdfPages": [],
+      "summary": "UMC describes signing its supplier code for new and existing suppliers.",
+      "summaryZh": "聯電說明新舊供應商均須簽署供應商行為準則。",
+      "proposition": "Seek evidence of the applicable signed supplier code separately from acknowledgment of the change procedure.",
+      "conditions": [
+        "Supplier qualification, including existing suppliers."
+      ],
+      "exceptions": [
+        "No exemption based solely on an established commercial relationship."
+      ],
+      "limits": "The reports cannot show which agreement a particular supplier signed or establish the contents of a restricted manual.",
+      "missingEvidence": "Authorized operative supplier code, contract incorporation and signature evidence for the correct legal entity.",
+      "review": {
+        "author": "WSE buyer research agent",
+        "status": "research",
+        "method": "Cross-language machine analysis of issuer reports",
+        "practitioner": "pending"
+      },
+      "articles": [
+        "p. 66 (PDF 67) · Suppliers ESG Risk Assessment Criteria"
+      ],
+      "propositionZh": "供應商行為準則簽署紀錄及變更管理文件回執須分別查證。"
+    }
+  ],
+  "acquisitionNotes": [
+    {
+      "url": "https://www.tsmc.com/english/legal_and_trademark",
+      "acquiredAt": "2026-12-11T20:54:29Z",
+      "sha256": "e29457c7e50a360b6c56b2e9f9d97c5fe88cf18d479131aedf265683e9120a07",
+      "sizeBytes": 205600,
+      "assessment": "Attribution, bibliographic reference and independently stated findings only. The site permits personal non-commercial browsing. Obtain express written consent for broader uses under the terms, including reproduction, integration and commercial reuse."
+    },
+    {
+      "url": "https://www.umc.com/upload/media/index/Terms_and_Conditions_2020.pdf",
+      "acquiredAt": "2026-12-11T20:54:49Z",
+      "sha256": "32b09a96b17744e6b91410e45a3ea448a97a9ab05ca6e7b2b5b3ec5690e8de37",
+      "sizeBytes": 14150,
+      "assessment": "Attribution, bibliographic reference and independently stated findings only. No blanket redistribution grant identified. Written permission is required for promotional use."
+    },
+    {
+      "url": "https://www.umc.com/en/Html/supplier_and_contractor_management",
+      "acquiredAt": "2026-12-11T20:54:29Z",
+      "sha256": "419321a8fb10172035d8578443a97930b0fe80f8b4c1a9664b5b7281e4dd1a83",
+      "sizeBytes": 124756,
+      "assessment": "Supplier code link and signature expectation for new and existing suppliers. No proof of receipt or signature by a particular supplier."
+    },
+    {
+      "url": "https://www.umc.com/upload/media/07_Sustainability/73_Operation_and_Commitment/4_Supplier_and_Contractor_Management/UMC_Supplier_Code_of_Conduct_En.pdf",
+      "acquiredAt": "2026-12-11T20:54:57Z",
+      "sha256": "8ef29979fdd70bcab008aea79d30cd584836adede07890a6f7bdab9b51efb3ee",
+      "sizeBytes": 201173,
+      "assessment": "Excluded from the modeled source set. The public link resolves to a PDF with an internal confidentiality marking. Obtain permission and the authorized operative edition from UMC before relying on any provision. No text included."
+    }
+  ],
+  "syntheticBoundary": {
+    "clear": "Supplier confirms no PFAS in the modeled revision.",
+    "long": "An independent finding at each threshold, five fluorinated carbons under the TSMC profile and C5 under the UMC profile.",
+    "short": "Only the shorter class, four fluorinated carbons under the TSMC profile and separately below UMC C5. Confirmation of no longer PFAS is supplied. Short PFAS are undisclosed.",
+    "disclosed": "Same classifications as short, with disclosure supplied.",
+    "unknown": "Insufficient buyer-specific composition evidence.",
+    "conflict": "Incompatible reports for the same scope, with no supersession.",
+    "otherRestrictions": "Assume the separate UMC named substances absent for the clear, short and disclosed challenges. No classification is computed from molecular structure or concentration."
+  }
+}

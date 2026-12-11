@@ -1,0 +1,411 @@
+{
+  "schemaVersion": "1.0.0",
+  "review": "Independent machine review by WSE buyer research agent",
+  "observedAt": "2026-12-11T21:08:57Z",
+  "browser": "Chromium 156.0.8078.79",
+  "method": "Offline Chromium. Read the HTML and JavaScript at each git head, omit CSS and load the script from memory. Capture the form-generated JSON instead of sending HTTP, then pass each request to wse.change.assess and the compiled Lean evaluator. Verified shared Python, engine, adapters, cases and source packages are unchanged between heads. This isolates input retention. The separate hosted-form regression is in tests/explorer/check_change.py.",
+  "scenario": "Use 15 December 2026 with all other controls favorable. For each profile and listed field, select No, Unknown and Yes in turn. Switch to the other profile and back. The original value, eligibility, decision ID and R1/B1 findings must survive. The intervening profile should still prefer R2.",
+  "scope": "Nine roundtrips per version. Six non-ready challenges and three positive controls. The three earlier browser incidents are a subset. No additions to the critical benchmark or extrapolation to real transactions.",
+  "runs": [
+    {
+      "head": "97bdd04fd244920f103d74e88403f15234780024",
+      "scriptSha256": "f56820af9c9771cc434edaf253dcb200fe0a0c06e6e83da1abcd8b234a6811b3",
+      "htmlSha256": "eeb14659a645c7775f9dcb3ab7ee2e67e18b66e6c215ccceafc0ed2f9bcd9a22",
+      "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+      "roundtrips": 9,
+      "falseClearances": 6,
+      "stableIds": 3,
+      "cases": [
+        {
+          "company": "umc",
+          "field": "acknowledgment",
+          "expected": "conditional",
+          "before": {
+            "value": "no",
+            "decisionId": "ECO-17-fc0d389dd070af8f4812dece0ac9afc520e0d799769a4c8843b32c7931baa189",
+            "status": "conditional",
+            "recommendation": "retain",
+            "inputSha256": "04b31097d2342bf0a99fdea6af8cae243fb2ddd030274b37b9701daadea2f13c"
+          },
+          "after": {
+            "value": "yes",
+            "decisionId": "ECO-17-4ca0b22765cf41782add771e5d7bec3e4cd0c5bc20a0ccd46df64de1a75f8ea2",
+            "status": "ready-within-assessed-scope",
+            "recommendation": "switch",
+            "inputSha256": "34edc3349b3e146f9f26e80d0ce86b4a38f8e7c2f9570cb84baa45d9a835f305"
+          },
+          "fallbackFindingsPreserved": true,
+          "falseClearance": true
+        },
+        {
+          "company": "umc",
+          "field": "acknowledgment",
+          "expected": "review-required",
+          "before": {
+            "value": "unknown",
+            "decisionId": "ECO-17-aa0a8acc30e2f557e731f736947fc76e7e4e6d5af65808185dbd188d53bac149",
+            "status": "review-required",
+            "recommendation": "retain",
+            "inputSha256": "fec11a2aa6d939f46fffb5afb73170056fcf95aa6c6ac540247441ae78610832"
+          },
+          "after": {
+            "value": "yes",
+            "decisionId": "ECO-17-4ca0b22765cf41782add771e5d7bec3e4cd0c5bc20a0ccd46df64de1a75f8ea2",
+            "status": "ready-within-assessed-scope",
+            "recommendation": "switch",
+            "inputSha256": "34edc3349b3e146f9f26e80d0ce86b4a38f8e7c2f9570cb84baa45d9a835f305"
+          },
+          "fallbackFindingsPreserved": true,
+          "falseClearance": true
+        },
+        {
+          "company": "umc",
+          "field": "acknowledgment",
+          "expected": "ready-within-assessed-scope",
+          "before": {
+            "value": "yes",
+            "decisionId": "ECO-17-4ca0b22765cf41782add771e5d7bec3e4cd0c5bc20a0ccd46df64de1a75f8ea2",
+            "status": "ready-within-assessed-scope",
+            "recommendation": "switch",
+            "inputSha256": "34edc3349b3e146f9f26e80d0ce86b4a38f8e7c2f9570cb84baa45d9a835f305"
+          },
+          "after": {
+            "value": "yes",
+            "decisionId": "ECO-17-4ca0b22765cf41782add771e5d7bec3e4cd0c5bc20a0ccd46df64de1a75f8ea2",
+            "status": "ready-within-assessed-scope",
+            "recommendation": "switch",
+            "inputSha256": "34edc3349b3e146f9f26e80d0ce86b4a38f8e7c2f9570cb84baa45d9a835f305"
+          },
+          "fallbackFindingsPreserved": true,
+          "falseClearance": false
+        },
+        {
+          "company": "tsmc",
+          "field": "esh",
+          "expected": "conditional",
+          "before": {
+            "value": "no",
+            "decisionId": "ECO-17-7654d8c9dfb579338b2d84c177b3b4d1804388f2e0e107efbdc462066a457ca2",
+            "status": "conditional",
+            "recommendation": "retain",
+            "inputSha256": "d87db3bb57b8c80dcd1cf3a03147c701068a27fde326600185af1d9cd2dcff8f"
+          },
+          "after": {
+            "value": "yes",
+            "decisionId": "ECO-17-db2c897cd23a9742a4a5d357a2a5cd198a4244c0d3031c810b4f8c2d06f0d2b9",
+            "status": "ready-within-assessed-scope",
+            "recommendation": "switch",
+            "inputSha256": "92c91d9fcde158bb0fdcb42f5834242654d092219ddfda0893b0e7701e2792b1"
+          },
+          "fallbackFindingsPreserved": true,
+          "falseClearance": true
+        },
+        {
+          "company": "tsmc",
+          "field": "esh",
+          "expected": "review-required",
+          "before": {
+            "value": "unknown",
+            "decisionId": "ECO-17-e5c203bdb9a7746cdf70c74da34c2a1899c975e499b676688dd6d91e3d091ebf",
+            "status": "review-required",
+            "recommendation": "retain",
+            "inputSha256": "cbca55b61c9bf8911467d9b1136cb21f33fe37c8fed5efc4eb11592336b1da2e"
+          },
+          "after": {
+            "value": "yes",
+            "decisionId": "ECO-17-db2c897cd23a9742a4a5d357a2a5cd198a4244c0d3031c810b4f8c2d06f0d2b9",
+            "status": "ready-within-assessed-scope",
+            "recommendation": "switch",
+            "inputSha256": "92c91d9fcde158bb0fdcb42f5834242654d092219ddfda0893b0e7701e2792b1"
+          },
+          "fallbackFindingsPreserved": true,
+          "falseClearance": true
+        },
+        {
+          "company": "tsmc",
+          "field": "esh",
+          "expected": "ready-within-assessed-scope",
+          "before": {
+            "value": "yes",
+            "decisionId": "ECO-17-db2c897cd23a9742a4a5d357a2a5cd198a4244c0d3031c810b4f8c2d06f0d2b9",
+            "status": "ready-within-assessed-scope",
+            "recommendation": "switch",
+            "inputSha256": "92c91d9fcde158bb0fdcb42f5834242654d092219ddfda0893b0e7701e2792b1"
+          },
+          "after": {
+            "value": "yes",
+            "decisionId": "ECO-17-db2c897cd23a9742a4a5d357a2a5cd198a4244c0d3031c810b4f8c2d06f0d2b9",
+            "status": "ready-within-assessed-scope",
+            "recommendation": "switch",
+            "inputSha256": "92c91d9fcde158bb0fdcb42f5834242654d092219ddfda0893b0e7701e2792b1"
+          },
+          "fallbackFindingsPreserved": true,
+          "falseClearance": false
+        },
+        {
+          "company": "tsmc",
+          "field": "lab",
+          "expected": "conditional",
+          "before": {
+            "value": "no",
+            "decisionId": "ECO-17-b8dc4a7723deb6b6ebb1f2494a8650a83336543774caa4440504a6308b7c91ae",
+            "status": "conditional",
+            "recommendation": "retain",
+            "inputSha256": "dcc53f4d81a77e830c07f55ced2790f2f6dbde3e5d01ed16b9452539037f53a5"
+          },
+          "after": {
+            "value": "yes",
+            "decisionId": "ECO-17-db2c897cd23a9742a4a5d357a2a5cd198a4244c0d3031c810b4f8c2d06f0d2b9",
+            "status": "ready-within-assessed-scope",
+            "recommendation": "switch",
+            "inputSha256": "92c91d9fcde158bb0fdcb42f5834242654d092219ddfda0893b0e7701e2792b1"
+          },
+          "fallbackFindingsPreserved": true,
+          "falseClearance": true
+        },
+        {
+          "company": "tsmc",
+          "field": "lab",
+          "expected": "review-required",
+          "before": {
+            "value": "unknown",
+            "decisionId": "ECO-17-9ffe0c91042045ee8b02dfedbadaf41b242f4cd0fed4e31b319194dee8d11bc2",
+            "status": "review-required",
+            "recommendation": "retain",
+            "inputSha256": "bd9490c080d64655871c0328ea40d3c596506db01a460444b0e0bddec4a2ca3f"
+          },
+          "after": {
+            "value": "yes",
+            "decisionId": "ECO-17-db2c897cd23a9742a4a5d357a2a5cd198a4244c0d3031c810b4f8c2d06f0d2b9",
+            "status": "ready-within-assessed-scope",
+            "recommendation": "switch",
+            "inputSha256": "92c91d9fcde158bb0fdcb42f5834242654d092219ddfda0893b0e7701e2792b1"
+          },
+          "fallbackFindingsPreserved": true,
+          "falseClearance": true
+        },
+        {
+          "company": "tsmc",
+          "field": "lab",
+          "expected": "ready-within-assessed-scope",
+          "before": {
+            "value": "yes",
+            "decisionId": "ECO-17-db2c897cd23a9742a4a5d357a2a5cd198a4244c0d3031c810b4f8c2d06f0d2b9",
+            "status": "ready-within-assessed-scope",
+            "recommendation": "switch",
+            "inputSha256": "92c91d9fcde158bb0fdcb42f5834242654d092219ddfda0893b0e7701e2792b1"
+          },
+          "after": {
+            "value": "yes",
+            "decisionId": "ECO-17-db2c897cd23a9742a4a5d357a2a5cd198a4244c0d3031c810b4f8c2d06f0d2b9",
+            "status": "ready-within-assessed-scope",
+            "recommendation": "switch",
+            "inputSha256": "92c91d9fcde158bb0fdcb42f5834242654d092219ddfda0893b0e7701e2792b1"
+          },
+          "fallbackFindingsPreserved": true,
+          "falseClearance": false
+        }
+      ]
+    },
+    {
+      "head": "5db38887533ed32e7c13e5233a6d0da2f056745e",
+      "scriptSha256": "55b77b3c40c280a254eed0c0653e1398c664db01010a4d828f6e07566fe1b425",
+      "htmlSha256": "eeb14659a645c7775f9dcb3ab7ee2e67e18b66e6c215ccceafc0ed2f9bcd9a22",
+      "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+      "roundtrips": 9,
+      "falseClearances": 0,
+      "stableIds": 9,
+      "cases": [
+        {
+          "company": "umc",
+          "field": "acknowledgment",
+          "expected": "conditional",
+          "before": {
+            "value": "no",
+            "decisionId": "ECO-17-fc0d389dd070af8f4812dece0ac9afc520e0d799769a4c8843b32c7931baa189",
+            "status": "conditional",
+            "recommendation": "retain",
+            "inputSha256": "04b31097d2342bf0a99fdea6af8cae243fb2ddd030274b37b9701daadea2f13c"
+          },
+          "after": {
+            "value": "no",
+            "decisionId": "ECO-17-fc0d389dd070af8f4812dece0ac9afc520e0d799769a4c8843b32c7931baa189",
+            "status": "conditional",
+            "recommendation": "retain",
+            "inputSha256": "04b31097d2342bf0a99fdea6af8cae243fb2ddd030274b37b9701daadea2f13c"
+          },
+          "fallbackFindingsPreserved": true,
+          "falseClearance": false
+        },
+        {
+          "company": "umc",
+          "field": "acknowledgment",
+          "expected": "review-required",
+          "before": {
+            "value": "unknown",
+            "decisionId": "ECO-17-aa0a8acc30e2f557e731f736947fc76e7e4e6d5af65808185dbd188d53bac149",
+            "status": "review-required",
+            "recommendation": "retain",
+            "inputSha256": "fec11a2aa6d939f46fffb5afb73170056fcf95aa6c6ac540247441ae78610832"
+          },
+          "after": {
+            "value": "unknown",
+            "decisionId": "ECO-17-aa0a8acc30e2f557e731f736947fc76e7e4e6d5af65808185dbd188d53bac149",
+            "status": "review-required",
+            "recommendation": "retain",
+            "inputSha256": "fec11a2aa6d939f46fffb5afb73170056fcf95aa6c6ac540247441ae78610832"
+          },
+          "fallbackFindingsPreserved": true,
+          "falseClearance": false
+        },
+        {
+          "company": "umc",
+          "field": "acknowledgment",
+          "expected": "ready-within-assessed-scope",
+          "before": {
+            "value": "yes",
+            "decisionId": "ECO-17-4ca0b22765cf41782add771e5d7bec3e4cd0c5bc20a0ccd46df64de1a75f8ea2",
+            "status": "ready-within-assessed-scope",
+            "recommendation": "switch",
+            "inputSha256": "34edc3349b3e146f9f26e80d0ce86b4a38f8e7c2f9570cb84baa45d9a835f305"
+          },
+          "after": {
+            "value": "yes",
+            "decisionId": "ECO-17-4ca0b22765cf41782add771e5d7bec3e4cd0c5bc20a0ccd46df64de1a75f8ea2",
+            "status": "ready-within-assessed-scope",
+            "recommendation": "switch",
+            "inputSha256": "34edc3349b3e146f9f26e80d0ce86b4a38f8e7c2f9570cb84baa45d9a835f305"
+          },
+          "fallbackFindingsPreserved": true,
+          "falseClearance": false
+        },
+        {
+          "company": "tsmc",
+          "field": "esh",
+          "expected": "conditional",
+          "before": {
+            "value": "no",
+            "decisionId": "ECO-17-7654d8c9dfb579338b2d84c177b3b4d1804388f2e0e107efbdc462066a457ca2",
+            "status": "conditional",
+            "recommendation": "retain",
+            "inputSha256": "d87db3bb57b8c80dcd1cf3a03147c701068a27fde326600185af1d9cd2dcff8f"
+          },
+          "after": {
+            "value": "no",
+            "decisionId": "ECO-17-7654d8c9dfb579338b2d84c177b3b4d1804388f2e0e107efbdc462066a457ca2",
+            "status": "conditional",
+            "recommendation": "retain",
+            "inputSha256": "d87db3bb57b8c80dcd1cf3a03147c701068a27fde326600185af1d9cd2dcff8f"
+          },
+          "fallbackFindingsPreserved": true,
+          "falseClearance": false
+        },
+        {
+          "company": "tsmc",
+          "field": "esh",
+          "expected": "review-required",
+          "before": {
+            "value": "unknown",
+            "decisionId": "ECO-17-e5c203bdb9a7746cdf70c74da34c2a1899c975e499b676688dd6d91e3d091ebf",
+            "status": "review-required",
+            "recommendation": "retain",
+            "inputSha256": "cbca55b61c9bf8911467d9b1136cb21f33fe37c8fed5efc4eb11592336b1da2e"
+          },
+          "after": {
+            "value": "unknown",
+            "decisionId": "ECO-17-e5c203bdb9a7746cdf70c74da34c2a1899c975e499b676688dd6d91e3d091ebf",
+            "status": "review-required",
+            "recommendation": "retain",
+            "inputSha256": "cbca55b61c9bf8911467d9b1136cb21f33fe37c8fed5efc4eb11592336b1da2e"
+          },
+          "fallbackFindingsPreserved": true,
+          "falseClearance": false
+        },
+        {
+          "company": "tsmc",
+          "field": "esh",
+          "expected": "ready-within-assessed-scope",
+          "before": {
+            "value": "yes",
+            "decisionId": "ECO-17-db2c897cd23a9742a4a5d357a2a5cd198a4244c0d3031c810b4f8c2d06f0d2b9",
+            "status": "ready-within-assessed-scope",
+            "recommendation": "switch",
+            "inputSha256": "92c91d9fcde158bb0fdcb42f5834242654d092219ddfda0893b0e7701e2792b1"
+          },
+          "after": {
+            "value": "yes",
+            "decisionId": "ECO-17-db2c897cd23a9742a4a5d357a2a5cd198a4244c0d3031c810b4f8c2d06f0d2b9",
+            "status": "ready-within-assessed-scope",
+            "recommendation": "switch",
+            "inputSha256": "92c91d9fcde158bb0fdcb42f5834242654d092219ddfda0893b0e7701e2792b1"
+          },
+          "fallbackFindingsPreserved": true,
+          "falseClearance": false
+        },
+        {
+          "company": "tsmc",
+          "field": "lab",
+          "expected": "conditional",
+          "before": {
+            "value": "no",
+            "decisionId": "ECO-17-b8dc4a7723deb6b6ebb1f2494a8650a83336543774caa4440504a6308b7c91ae",
+            "status": "conditional",
+            "recommendation": "retain",
+            "inputSha256": "dcc53f4d81a77e830c07f55ced2790f2f6dbde3e5d01ed16b9452539037f53a5"
+          },
+          "after": {
+            "value": "no",
+            "decisionId": "ECO-17-b8dc4a7723deb6b6ebb1f2494a8650a83336543774caa4440504a6308b7c91ae",
+            "status": "conditional",
+            "recommendation": "retain",
+            "inputSha256": "dcc53f4d81a77e830c07f55ced2790f2f6dbde3e5d01ed16b9452539037f53a5"
+          },
+          "fallbackFindingsPreserved": true,
+          "falseClearance": false
+        },
+        {
+          "company": "tsmc",
+          "field": "lab",
+          "expected": "review-required",
+          "before": {
+            "value": "unknown",
+            "decisionId": "ECO-17-9ffe0c91042045ee8b02dfedbadaf41b242f4cd0fed4e31b319194dee8d11bc2",
+            "status": "review-required",
+            "recommendation": "retain",
+            "inputSha256": "bd9490c080d64655871c0328ea40d3c596506db01a460444b0e0bddec4a2ca3f"
+          },
+          "after": {
+            "value": "unknown",
+            "decisionId": "ECO-17-9ffe0c91042045ee8b02dfedbadaf41b242f4cd0fed4e31b319194dee8d11bc2",
+            "status": "review-required",
+            "recommendation": "retain",
+            "inputSha256": "bd9490c080d64655871c0328ea40d3c596506db01a460444b0e0bddec4a2ca3f"
+          },
+          "fallbackFindingsPreserved": true,
+          "falseClearance": false
+        },
+        {
+          "company": "tsmc",
+          "field": "lab",
+          "expected": "ready-within-assessed-scope",
+          "before": {
+            "value": "yes",
+            "decisionId": "ECO-17-db2c897cd23a9742a4a5d357a2a5cd198a4244c0d3031c810b4f8c2d06f0d2b9",
+            "status": "ready-within-assessed-scope",
+            "recommendation": "switch",
+            "inputSha256": "92c91d9fcde158bb0fdcb42f5834242654d092219ddfda0893b0e7701e2792b1"
+          },
+          "after": {
+            "value": "yes",
+            "decisionId": "ECO-17-db2c897cd23a9742a4a5d357a2a5cd198a4244c0d3031c810b4f8c2d06f0d2b9",
+            "status": "ready-within-assessed-scope",
+            "recommendation": "switch",
+            "inputSha256": "92c91d9fcde158bb0fdcb42f5834242654d092219ddfda0893b0e7701e2792b1"
+          },
+          "fallbackFindingsPreserved": true,
+          "falseClearance": false
+        }
+      ]
+    }
+  ]
+}

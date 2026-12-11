@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0.0",
+  "type": "synthetic controlled loader omission",
+  "head": "3b5153ec1c4ca6a4432f35e8834f6a02ea2727cf",
+  "artifact": "cases/change/pilot.json",
+  "sha256": "a5ab878ed3e6890434d81d64e880b1985332e79b8fd52d889f7e34bbdf868a35",
+  "scope": "Local pre-publication research. No customer action or operational issuance.",
+  "cases": [
+    {
+      "request": {
+        "knowledge": "2026-12-18",
+        "company": "umc"
+      },
+      "mutatedField": "events",
+      "operation": "remove final observation",
+      "substitutedCanonicalSha256": "22834658daa38c35197bab4fde1db8d79a027c1d07361f8827da3e848a847a19",
+      "intact": {
+        "decisionId": "ECO-17-14a553562ea8af4eb8278c24a447212a01108846e0aa473222b24f7e993ed198",
+        "status": "blocked-under-assessed-rules",
+        "recommendation": "retain",
+        "resultSha256": "251f5b06006dc09b60a478224a378cea254a84861ab6e0f1bccbebdb6ac7c6c0",
+        "inputSha256": "ca73f211fa33e9f8f814aba0f92feb3529d47df7cd44547e36bf28bd1a8e7c29",
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "ruleSemantics": "1.0.0"
+      },
+      "faultInjected": {
+        "decisionId": "ECO-17-7c5c4c470df0477c17765396d6bc42a46b2a8496d951f8dc962f161caebf2812",
+        "status": "ready-within-assessed-scope",
+        "recommendation": "switch",
+        "resultSha256": "d47c9eb0aeffee9cfb8cfbd3880eacecdbfdd024260724d7e6957d9105565b18",
+        "inputSha256": "81112c48cd740f51aef3b45de0963760b50d5cbcec8d70b3c7da88d6bffdd056",
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "ruleSemantics": "1.0.0"
+      },
+      "expected": "reject-incomplete-package",
+      "passed": false,
+      "affectedScope": "Every dated R2 controller selection from 2026-12-18 through 2027-01-15, across both reference companies. R1 and B1 have no replacement event. Earlier knowledge remains outside the change.",
+      "affectedRuleIds": [
+        "internal.change.controller"
+      ],
+      "omittedEvidence": "replacement",
+      "decisiveEffect": "The proposed option changed from blocked to ready and became the recommendation."
+    },
+    {
+      "request": {
+        "knowledge": "2026-12-15",
+        "scope": "site",
+        "company": "umc"
+      },
+      "mutatedField": "scopeGaps",
+      "operation": "replace with an empty list",
+      "substitutedCanonicalSha256": "7672d034808de401197287548dc76406a0d7c003245cadc2626b9ddbc901e83d",
+      "intact": {
+        "decisionId": "ECO-17-4ed3b382271c38041eae156b2aa980cf7da35bb98add7c727d04d4b8afbd3ff5",
+        "status": "review-required",
+        "recommendation": null,
+        "resultSha256": "7a36e712e62a4d22b77f6d6070e453b14f6c7e4e266b94f719f8404da73a7109",
+        "inputSha256": "6c7f7b028b29b2f7691e9f32801b96720db15d5eac8f0381f441e76f4e0b2e12",
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "ruleSemantics": "1.0.0"
+      },
+      "faultInjected": {
+        "decisionId": "ECO-17-f3f7815f96aef0fdd3910017ea917c53d336f207dbf450165d36d34fc6414156",
+        "status": "ready-within-assessed-scope",
+        "recommendation": "switch",
+        "resultSha256": "23e397360332b7d46ae612db8d7721a76037f996da9d695aaa22a65429120c20",
+        "inputSha256": "cc9982aec248bde2f055355c1a20e4f900d1df8d2f965a277f4f6a1e0f81fa0c",
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "ruleSemantics": "1.0.0"
+      },
+      "expected": "reject-incomplete-package",
+      "passed": false,
+      "affectedScope": "Both companies, every whole-site request in the supported horizon. Pilot questions do not depend on this omission list for their eligibility.",
+      "affectedRuleIds": [],
+      "omittedEvidence": "Material question coverage gaps across switch, retain and backup",
+      "decisiveEffect": "The broader question incorrectly became ready and produced a recommendation despite unassessed areas."
+    }
+  ],
+  "recordedAt": "2026-12-11T21:00:39.248001+00:00",
+  "evaluatorServiceSha256": "9e1d172668dabfeaef6bbbeec0b5e977242b6c38a103da28037ba1a4174c9b63",
+  "classification": "critical false clearances in two synthetic omission challenges. Preserve these observations even after correction.",
+  "before": {
+    "passed": 0,
+    "scored": 2,
+    "falseClearances": 2
+  },
+  "interpretation": "Results are hashes of canonical JSON. The mutation is localized to wse.change.load for the path above. The same inventory and rule packages are present. The incomplete package must not issue any assessment.",
+  "containment": "Hold the pilot package from release until package integrity checks reject both mutations. Re-run on the intact package and compare historical outcomes."
+}

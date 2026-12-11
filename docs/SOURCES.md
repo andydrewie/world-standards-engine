@@ -8,6 +8,10 @@ For each used source, record a stable identifier, publisher, instrument type, ti
 
 An announcement can identify an investigation; it does not substitute for the operative provisions needed to implement that investigation. A taxonomy represents reporting concepts; it does not by itself establish an entity's legal duty. Local adoption, contracts, and voluntary commitments need their own applicability records.
 
+## Evidence used in ECO-17
+
+The [safety package](../research/enterprise/safety.json) separates original Chinese provisions, access metadata and amendment dates from the working interpretation. [Buyer evidence](../research/enterprise/buyers.json) identifies four issuer PDFs by language, page, edition and digest. The [rights review](research/customer-change.md) excludes a document with an internal classification and keeps published practice distinct from signed obligations. [Trial conditions](../cases/change/terms.json) are original fiction. The [evidence mappings](../cases/change/evidence/README.md) identify synthetic reporting and inventory inputs. [What was verified](research/inherited-review.md)
+
 ## XBRL and structured reporting
 
 | Primary starting point | Research purpose |

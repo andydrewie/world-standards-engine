@@ -25,9 +25,21 @@ Optional compatibility checks exhaustively search a bounded Boolean vocabulary o
 
 The trusted hashes in [proof-targets.sha256](proof-targets.sha256) were recorded on 2026-12-11 at 16:44:28 UTC, before proof generation. The cap definitions and propositions were fixed separately in [cap-proof-targets.sha256](cap-proof-targets.sha256) at 16:46:55 UTC. The executable imports the same core definitions named by those propositions.
 
-The audit checks that each compiled proof has exactly its declared target type and audits transitive axioms. Lean 4.24.0's kernel replays the submitted declaration data against the hashed trusted definitions. The two negative controls check rejection of an altered statement and a proof with an indirectly unfinished dependency. The 12 accepted declarations use at most `propext` and `Quot.sound`. Their names and actual dependencies are printed by `engine/check_proofs.py`.
+The audit checks that each compiled proof has exactly its declared target type and audits transitive axioms. Lean 4.24.0's kernel replays the submitted declaration data against the hashed trusted definitions. The two negative controls check rejection of an altered statement and a proof with an indirectly unfinished dependency. The 15 accepted declarations use at most `propext` and `Quot.sound`. Their names and actual dependencies are printed by `engine/check_proofs.py`.
 
-The pins and auditor must come from a trusted checkout. The checking path uses Lean's own kernel and does not implement an independent kernel. The pinned installation did not bundle the Lake comparator. Only the repository's authored proof source and closed synthetic negative controls are elaborated by the script. Arbitrary external proof source requires its own isolated elaboration environment. The proof scope covers the original modeled evaluator definitions. The applicability review wrapper, source interpretation, truth of evidence, JSON boundary, XBRL adapters, cost translation, and presentation rely on separate checks. Bounded searches that activate an applicability review basis publish their finite runtime result without a compatibility theorem identifier.
+The pins and auditor must come from a trusted checkout. The checking path uses Lean's own kernel and does not implement an independent kernel. The pinned installation did not bundle the Lake comparator. Only the repository's authored proof source and closed synthetic negative controls are elaborated by the script. Arbitrary external proof source requires its own isolated elaboration environment. Source interpretation, truth of evidence, JSON boundary, XBRL adapters, cost translation, and presentation rely on separate checks. Bounded searches that activate an applicability review basis publish their finite runtime result without a compatibility theorem identifier.
+
+### Which changes can enter the cost comparison?
+
+[Commit f74e686](https://github.com/andydrewie/world-standards-engine/commit/f74e68611a265afb2f3efe04b1bb4abeb667de0a) fixed [three additional propositions](Wse/ChangeTargets.lean) and [hashes](change-proof-targets.sha256) for the executed [Wire](Wse/Wire.lean) and [Semantics](Wse/Semantics.lean) definitions before proof generation. The [proofs](Wse/ChangeProofs.lean) use both branches of `Wire.assessScopedAlternative`, including the applicability review path.
+
+| Declaration under `Wse.ChangeProofs` | Guarantee |
+| --- | --- |
+| `eligibleRequiresCompleteAssessment` | Membership in the eligible list implies an empty **declared** gap list and only satisfied or inapplicable findings. This cannot detect a gap that nobody declared. |
+| `unsettledRequirementExcludesOption` | For a rule in the input, visible at the cutoff and within profile and action dates, assume the guard is true and no corresponding independent applicability basis is false. A missing or conflicted requirement expression yields an unresolved finding and excludes that option from eligibility. A separate blocking finding can still determine the overall status. |
+| `rankingRequiresReadyId` | Every candidate admitted by the exact filter expression in `Wire.writeRecommendation` has a matching ready assessment ID. The proposition is independent of prices. |
+
+These are general properties. No individual pilot run carries its own proof of the business conclusion. [Wire checks](check_wire.py) exercise the executable with a cheaper conflicted candidate, an independent exclusion, duplicate alternative IDs and a coverage gap. The checks cover the link to the serialized ranking. The proof of ID admission stops before cost arithmetic, selection and serialization.
 
 ## Conditional GDPR Article 83(5) ceiling
 

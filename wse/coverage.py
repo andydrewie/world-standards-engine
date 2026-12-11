@@ -152,7 +152,9 @@ def load_validated():
             if not set(rule["profiles"]) & set(scenarios[scenario_id]["supportedProfiles"]):
                 raise ValueError(f"Legacy scenario {scenario_id} has no profile for {rule_id}")
     workbench = _workbench_inventory(domains)
-    records = [legacy, *workbench["packages"].values()]
+    from .change import bundle as change_bundle
+    change = change_bundle()
+    records = [legacy, *workbench["packages"].values(), change]
     rules = index_unique((row for bundle in records for row in bundle["rules"]), "executable rule")
     _validate_domain_references(domains, rules)
     catalog_records = {}
@@ -166,7 +168,7 @@ def load_validated():
                     raise ValueError(f"Conflicting versioned {name} identity {key}")
         catalog_records[name] = versions
     return {"document": document, "domains": domains, "rules": rules, "legacyRules": legacy_rules,
-            "legacyProfiles": profiles, "scenarios": scenarios, "workbench": workbench,
+            "legacyProfiles": profiles, "scenarios": scenarios, "workbench": workbench, "change": change,
             "proofs": _proof_observation(), **catalog_records}
 
 
@@ -180,6 +182,8 @@ def desired_domains(snapshot=None):
         scenario_ids = {case for rule_id in rule_ids for case in SCENARIOS_BY_RULE.get(rule_id, [])}
         workflow_ids = [workflow for workflow, rules in snapshot["workbench"]["byWorkflow"].items()
                         if set(rule_ids) & set(rules)]
+        if any(r["id"] in rule_ids for r in snapshot["change"]["rules"]):
+            workflow_ids.append("ECO-17")
         status = "scoped-implementation" if rule_ids else "not-implemented"
         if identifier == COST_DOMAIN:
             scenario_ids.add("formosa-inspection-release")
@@ -207,7 +211,11 @@ def render(snapshot=None):
     lines = [
         "# Coverage and current capability",
         "",
-        "Taiwan is the center of the enterprise research workbench. TSMC and UMC use the same registered workflows and Lean evaluator. Each result carries its own scope and evidence limits.",
+        "## Enterprise change review",
+        "",
+        f"[ECO-17](cases/change/README.md) runs {len(snapshot['change']['rules'])} shared declarations for one proposed pilot and two fallbacks. The two issuer profiles use different public screens. [Source checks](docs/research/customer-change.md) · [Taiwan safety](docs/research/chemical-safety.md) · [Decision benchmark](research/enterprise/critical-v1.json)",
+        "",
+        "The dedicated change explorer and the retained workspaces use the same compiled evaluator. A declared rule can be out of scope for a particular option.",
         "",
         "## Taiwan company workbench",
         "",
@@ -235,19 +243,20 @@ def render(snapshot=None):
         "",
         "The older standalone scenarios have their own profiles. Review the [company sources](cases/taiwan/companies/README.md), [operative Taiwan sources](cases/taiwan/law/README.md), and [network records](cases/taiwan/network/network-v1.json).",
         "",
-        "[Active Taiwan campaign](research/releases/taiwan-enterprise-campaign-v1.json) · [Retained Taiwan release](research/releases/taiwan-v1.json) · [Retained acquisition contract](research/releases/taiwan-wse-024-v1.json)",
+        "[Prior Taiwan campaign](research/releases/taiwan-enterprise-campaign-v1.json) · [Retained Taiwan release](research/releases/taiwan-v1.json) · [Retained acquisition contract](research/releases/taiwan-wse-024-v1.json)",
         "",
         "## Registered research capabilities",
         "",
         "| Unit | Observed scope |",
         "| --- | --- |",
         f"| Business domains | {len(domains)} registered. {sum(bool(d['executableRuleIds']) for d in domains)} have at least one scoped rule. |",
-        f"| Executable rule declarations | {len(snapshot['rules'])} unique declarations. {len(workbench['rules'])} in the company workbench and {len(snapshot['legacyRules'])} in the [standalone package](catalog/rule-packs.json). |",
-        f"| Workflow families | {len(workbench['workflows'])} shared company workflows with {sum(len(w['variants']) for w in workbench['workflows'])} workflow-specific presets. |",
+        f"| Executable rule declarations | {len(snapshot['rules'])} unique declarations. {len(workbench['rules'])} in the company workbench and {len(snapshot['legacyRules'])} in the [standalone package](catalog/rule-packs.json), plus {len(snapshot['change']['rules'])} for ECO-17. |",
+        f"| Workflow families | {len(workbench['workflows'])} retained company workflows with {sum(len(w['variants']) for w in workbench['workflows'])} workflow-specific presets. ECO-17 has its own dated inputs. |",
         f"| Standalone scenarios | {len(snapshot['scenarios'])} named questions across {len(snapshot['legacyProfiles'])} selectable profiles. |",
         f"| Rule source records | {len(sources)} unique source versions across the executable packages. {source_acquired} identify acquired bytes by SHA-256. |",
         f"| Versioned rule interpretations | {len(readings)} unique records. {machine_reviewed} name a machine reviewer and {practitioner_reviewed} name a practitioner reviewer. |",
         f"| Checked proof declarations | {proofs['count']} general evaluator and statutory-cap properties recorded at `{proofs['commit'][:7]}`. [Retained verification manifest]({proofs['manifest']}) |",
+        "| Additional Lean targets | Three [scoped eligibility properties](engine/Wse/ChangeTargets.lean) against the executed definitions. [Kernel replay and limits](engine/README.md#which-changes-can-enter-the-cost-comparison) |",
         "| XBRL | WSE xBRL-JSON input and output. The workbench replays pinned TSMC and UMC FY2025 Inline XBRL extracts. The issued profiles support provisioned offline Arelle validation. |",
         "| Native evidence | CycloneDX 1.6 input with revision, firmware digest and knowledge-date matching. |",
         "",

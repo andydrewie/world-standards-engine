@@ -1,6 +1,6 @@
 # Presentation evidence
 
-The [visitor README](../../README.md) shows an acquisition comparison, a live explorer capture, and the prior run’s mobile timing capture. The [status index](../../STATUS.md) identifies published verification builds.
+The [visitor README](../../README.md) now follows ECO-17. Its [timeline generator](../../runs/2026-12-12-change/timeline.py) reads the journal for the three UMC simulation snapshots. Each caption identifies the fixture event and each status, choice and cost comes from an assessment. The [browser checks](../../tests/explorer/check_change.py) capture live data, mobile plan comparison and the source trail. The original vector wafer and mark are inline in [the explorer](../../apps/explorer/change.html). The [prior Taiwan assets](https://github.com/andydrewie/world-standards-engine/tree/ca07e50cc08ae5bdad0f674e2845e5b61b7ff027/docs/media) remain here for historical reproduction. The [status index](../../STATUS.md) identifies published verification builds.
 
 | Asset | Provenance |
 | --- | --- |
@@ -14,9 +14,9 @@ To replay the desktop assessment, follow the [local Quickstart](../../README.md#
 
 ## Source-to-result benchmark
 
-Lean U.S. Law pairs each reported result with an official source locator, interpretive reasoning, and a reproducible derivation. Its result schema distinguishes a kernel proof, a mechanical check, and a reading. The World Standards Engine README adapts this sequence by linking the FSC provision, the scoped interpretation, the invoked rule and brief finding, and the replay and proof boundaries. This comparison concerns how the projects expose evidence and reasoning to a reader. [Lean U.S. Law README](https://github.com/lexifina/lean-us-law/blob/07d1dc154aefdea4e156a0fdb794ed8ac71d43cc/README.md) · [Lean U.S. Law result schema](https://github.com/lexifina/lean-us-law/blob/07d1dc154aefdea4e156a0fdb794ed8ac71d43cc/results/SCHEMA.md)
+Lean U.S. Law pairs each reported result with an official source locator, interpretive reasoning, and a reproducible derivation. Its result schema distinguishes a kernel proof, a mechanical check, and a reading. The World Standards Engine README uses a different starting point. The reader first sees an action, the eligible route and the event that changes it. From there the reader can inspect the original Article 14, the shared-sheet interpretation, the actual expression, the alternative-specific evidence and the proof boundary. The source ID and finding ID connect the browser, brief, and machine record. Licensed text stays outside the repository. This comparison concerns how the projects expose evidence and reasoning to a reader. [Lean U.S. Law README](https://github.com/lexifina/lean-us-law/blob/07d1dc154aefdea4e156a0fdb794ed8ac71d43cc/README.md) · [Lean U.S. Law result schema](https://github.com/lexifina/lean-us-law/blob/07d1dc154aefdea4e156a0fdb794ed8ac71d43cc/results/SCHEMA.md)
 
-## Layout and Quickstart checks
+## Prior Taiwan layout and Quickstart checks
 
 Render `README.md` with `pandoc --from=gfm --to=html5 README.md`. Serve the HTML and repository-relative links over loopback, with the HTML at the repository root. In Chromium, open the Quickstart anchor and the mobile screenshot disclosure at 1440 × 900 and 390 × 844. For a GitHub-like reading area, cap the article at 1012 CSS pixels and let images scale to the content width. The checked layout kept document width equal to viewport width at both sizes. All four embedded images loaded. The mobile command block scrolls inside the page width.
 

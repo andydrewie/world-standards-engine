@@ -11,6 +11,9 @@ from wse.service import EngineUnavailable, list_domains, list_scenarios, run_sce
 
 ASSETS = Path(__file__).parent
 FILES = {
+    "/change": ("change.html", "text/html; charset=utf-8"),
+    "/change.js": ("change.js", "text/javascript; charset=utf-8"),
+    "/change.css": ("change.css", "text/css; charset=utf-8"),
     "/": ("index.html", "text/html; charset=utf-8"),
     "/style.css": ("style.css", "text/css; charset=utf-8"),
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
@@ -61,7 +64,7 @@ class ExplorerHandler(BaseHTTPRequestHandler):
             self.json(404, {"error": "Unknown path"})
 
     def do_POST(self):
-        if self.path not in {"/api/assess", "/api/taiwan/assess"}:
+        if self.path not in {"/api/assess", "/api/taiwan/assess", "/api/change", "/api/change/xbrl"}:
             self.json(404, {"error": "Unknown path"})
             return
         try:
@@ -69,6 +72,21 @@ class ExplorerHandler(BaseHTTPRequestHandler):
             if not 0 < size <= 8192:
                 raise ValueError("Invalid request size")
             body = decode_json(self.rfile.read(size))
+            if self.path in {"/api/change", "/api/change/xbrl"}:
+                from wse.change import assess
+                from wse.change_export import brief, xbrl_zip
+                if self.path.endswith("/xbrl"):
+                    if not isinstance(body, dict) or set(body) != {"decisionId", "request"}:
+                        raise ValueError("Supply a change request and its original decision ID")
+                    result = assess(body["request"])
+                    if body["decisionId"] != result["decisionId"]:
+                        self.json(409, {"error": "The evidence changed. Reassess before exporting."})
+                        return
+                    self.respond(200, "application/zip", xbrl_zip(result))
+                else:
+                    result = assess(body)
+                    self.json(200, {**result, "briefs": {lang: brief(result, lang) for lang in ("en", "zh-Hant")}})
+                return
             if self.path == "/api/taiwan/assess":
                 from wse.taiwan import assess, decision_brief
                 if not isinstance(body, dict):
@@ -89,6 +107,8 @@ class ExplorerHandler(BaseHTTPRequestHandler):
             self.json(200, run_scenario(body["scenarioId"], body.get("overrides")))
         except (KeyError, TypeError, ValueError, ValidationError) as exc:
             self.json(400, {"error": str(exc)})
+        except OSError:
+            self.json(503, {"error": "Evidence package unavailable"})
         except EngineUnavailable as exc:
             self.json(503, {"error": str(exc)})
 

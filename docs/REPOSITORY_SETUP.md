@@ -4,10 +4,10 @@
 
 ## Find the reviewed revision
 
-World Standards Engine uses `main` as its default branch. The Taiwan enterprise research release is under review in draft pull request #1. Use the checkout named by the published run manifest to reproduce that run, then confirm the draft head and check results on GitHub. [Draft pull request](https://github.com/andydrewie/world-standards-engine/pull/1) · [Default branch](https://github.com/andydrewie/world-standards-engine/tree/main) · [Status and recorded builds](../STATUS.md)
+World Standards Engine uses `main` as its default branch. The enterprise change review is [draft PR #2](https://github.com/andydrewie/world-standards-engine/pull/2), stacked on the Taiwan implementation in PR #1. The default branch still contains the foundation at this review. [Migration](MIGRATION.md) Use the checkout named by the published run manifest to reproduce that run, then confirm the draft head and check results on GitHub. [Draft pull request](https://github.com/andydrewie/world-standards-engine/pull/1) · [Default branch](https://github.com/andydrewie/world-standards-engine/tree/main) · [Status and recorded builds](../STATUS.md)
 
 ```sh
-gh pr view 1 --repo andydrewie/world-standards-engine --json headRefOid,baseRefName,isDraft,statusCheckRollup,url
+gh pr view 2 --repo andydrewie/world-standards-engine --json headRefOid,baseRefName,isDraft,statusCheckRollup,url
 ```
 
 ## Run a reviewed checkout
@@ -21,12 +21,13 @@ python -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 lake build Wse wse-eval
+python -m wse.change --request '{"company":"umc","knowledge":"2026-12-15"}'
 python -m wse --list
 python -m wse --company umc --workflow related-party-acquisition --variant baseline \
   --language zh-Hant --brief /tmp/wse-umc-acquisition.md
 ```
 
-Start the local explorer and visit `http://127.0.0.1:3000/taiwan` for the company workspace. The root page opens the generic scenario explorer. [HTTP and CLI contracts](RUNTIME.md#entry-points)
+Start the local explorer. Use [the pilot review](http://127.0.0.1:3000/change) for ECO-17 or visit `http://127.0.0.1:3000/taiwan` for the company workspace. The root page opens the generic scenario explorer. [HTTP and CLI contracts](RUNTIME.md#entry-points)
 
 ```sh
 python -m apps.explorer.server --host 127.0.0.1 --port 3000

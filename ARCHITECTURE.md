@@ -2,6 +2,12 @@
 
 The research implementation evaluates a proposed action against versioned rules and scoped evidence. The Taiwan company workspace brings together issuer, reporting, operations, and acquisition questions for TSMC and UMC. Coverage, verification, and practitioner review each have their own records. [Coverage](COVERAGE.md) · [Status and verification](STATUS.md)
 
+## Pilot change review
+
+[ECO-17](cases/change/README.md) crosses safety, substance restrictions, buyer practices, contracts, quality, equipment and continuity. The [decision bridge](wse/change.py) takes a fixed pilot question or a broader site question, resolves the observation cutoff for each plan and applies [validated mappings](wse/change_inputs.py). It verifies the pinned package before invoking the same evaluator used by earlier decisions. [Replay](operations/change_replay.py) compares fact dependencies with finding changes and persists the dated records in the existing journal.
+
+The wire expressions are authoritative for applicability, alternatives within a rule, consequences, aggregation and price ranking. Classification, revision matching, evidence selection, numeric input construction and the declaration of scope gaps are trusted bridge inputs. [Contract tests](tests/integration/test_change_contract.py) reconstruct the wire request from the exported record. [Frozen properties](engine/Wse/ChangeTargets.lean) cover both paths through the actual scoped assessment. [Migration and tradeoffs](docs/MIGRATION.md)
+
 ## One authoritative path from evidence to a decision
 
 The Python bridge validates records and maps evidence to typed facts. It selects rule packages for the requested workflow and retains source, interpretation, and review references. The compiled Lean 4 evaluator applies the selected rules and returns structured findings. The CLI and HTTP service call this path and expose the same findings. The browser and Markdown brief render those records. [Scenario bridge](wse/service.py) · [Taiwan workbench](wse/taiwan.py) · [Lean entry point](engine/Main.lean) · [HTTP service](apps/explorer/server.py)

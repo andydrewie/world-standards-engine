@@ -1,0 +1,253 @@
+{
+  "schemaVersion": "1.0.0",
+  "decision": "ECO-17",
+  "actionDate": "2027-01-15",
+  "scope": "Synthetic pilot, simulated journal timestamps. No operational approval.",
+  "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+  "timeline": [
+    {
+      "company": "umc",
+      "knowledge": "2026-12-12",
+      "status": "review-required",
+      "recommendation": "retain",
+      "resultSha256": "c96b3ed895fe40327a6b65a7700fd9ef8e92ea46b3b5680b260c5416ef15f652",
+      "inputSha256": "5448c58bd22dc9a92bb209e23238f8c2688d07e091bab3cecab0561e9286d18d",
+      "replaySha256": "c96b3ed895fe40327a6b65a7700fd9ef8e92ea46b3b5680b260c5416ef15f652"
+    },
+    {
+      "company": "tsmc",
+      "knowledge": "2026-12-12",
+      "status": "review-required",
+      "recommendation": "retain",
+      "resultSha256": "0aa36497aa166d44bfaf18e2036c84b9490d6f99016989bdfec716212f9cae00",
+      "inputSha256": "24797f844e8822259f9c5c39b4ca77e4026d062e5f4d769fb5899bc441c0136c",
+      "replaySha256": "0aa36497aa166d44bfaf18e2036c84b9490d6f99016989bdfec716212f9cae00"
+    },
+    {
+      "company": "umc",
+      "knowledge": "2026-12-15",
+      "status": "ready-within-assessed-scope",
+      "recommendation": "switch",
+      "resultSha256": "ee9eeb19811df7bd31db69e250b1350c35ee41058622b5c100fbee790cde29e2",
+      "inputSha256": "34edc3349b3e146f9f26e80d0ce86b4a38f8e7c2f9570cb84baa45d9a835f305",
+      "impact": {
+        "affected": {
+          "switch": {
+            "observations": {
+              "sheet": {
+                "id": "release",
+                "recorded": "2026-12-15",
+                "value": "exact"
+              },
+              "consent": {
+                "id": "release",
+                "recorded": "2026-12-15",
+                "value": "yes"
+              }
+            },
+            "findings": {
+              "contract.change.consent": {
+                "facts": [
+                  "consent"
+                ],
+                "before": "condition-unmet",
+                "after": "satisfied"
+              },
+              "tw.change.sheet": {
+                "facts": [
+                  "exact"
+                ],
+                "before": "unresolved",
+                "after": "satisfied"
+              }
+            }
+          }
+        },
+        "unchangedAlternativeSha256": {
+          "backup": "fa234391a6b793fdf6e713d473a7acd7ae72cf7591d3eb82dbb7e9d9b698cdea",
+          "retain": "efcce33085625da963aff51ff04c9dcc73436c4affdac0c17b2de08cd29b28f9"
+        }
+      },
+      "replaySha256": "ee9eeb19811df7bd31db69e250b1350c35ee41058622b5c100fbee790cde29e2"
+    },
+    {
+      "company": "tsmc",
+      "knowledge": "2026-12-15",
+      "status": "ready-within-assessed-scope",
+      "recommendation": "switch",
+      "resultSha256": "84633d2c8a2677b998dfdd583a59f511ba49c6c507e0e343f0958ef62357ab4d",
+      "inputSha256": "92c91d9fcde158bb0fdcb42f5834242654d092219ddfda0893b0e7701e2792b1",
+      "impact": {
+        "affected": {
+          "switch": {
+            "observations": {
+              "sheet": {
+                "id": "release",
+                "recorded": "2026-12-15",
+                "value": "exact"
+              },
+              "consent": {
+                "id": "release",
+                "recorded": "2026-12-15",
+                "value": "yes"
+              }
+            },
+            "findings": {
+              "contract.change.consent": {
+                "facts": [
+                  "consent"
+                ],
+                "before": "condition-unmet",
+                "after": "satisfied"
+              },
+              "tw.change.sheet": {
+                "facts": [
+                  "exact"
+                ],
+                "before": "unresolved",
+                "after": "satisfied"
+              }
+            }
+          }
+        },
+        "unchangedAlternativeSha256": {
+          "backup": "fa234391a6b793fdf6e713d473a7acd7ae72cf7591d3eb82dbb7e9d9b698cdea",
+          "retain": "efcce33085625da963aff51ff04c9dcc73436c4affdac0c17b2de08cd29b28f9"
+        }
+      },
+      "replaySha256": "84633d2c8a2677b998dfdd583a59f511ba49c6c507e0e343f0958ef62357ab4d"
+    },
+    {
+      "company": "umc",
+      "knowledge": "2026-12-18",
+      "status": "blocked-under-assessed-rules",
+      "recommendation": "retain",
+      "resultSha256": "b4a276f349eac51249287a6c1f0f3ebb5cd77b34197d34c65eb3b74af9b80282",
+      "inputSha256": "53cce8ba3a4fae5e053a845f999596fe62a1e62bf5184b656b29a7e3b3a1333a",
+      "impact": {
+        "affected": {
+          "switch": {
+            "observations": {
+              "firmware": {
+                "id": "replacement",
+                "recorded": "2026-12-18",
+                "value": "changed"
+              }
+            },
+            "findings": {
+              "internal.change.controller": {
+                "facts": [
+                  "digest"
+                ],
+                "before": "satisfied",
+                "after": "blocked"
+              }
+            }
+          }
+        },
+        "unchangedAlternativeSha256": {
+          "backup": "fa234391a6b793fdf6e713d473a7acd7ae72cf7591d3eb82dbb7e9d9b698cdea",
+          "retain": "efcce33085625da963aff51ff04c9dcc73436c4affdac0c17b2de08cd29b28f9"
+        }
+      },
+      "replaySha256": "b4a276f349eac51249287a6c1f0f3ebb5cd77b34197d34c65eb3b74af9b80282"
+    },
+    {
+      "company": "tsmc",
+      "knowledge": "2026-12-18",
+      "status": "blocked-under-assessed-rules",
+      "recommendation": "retain",
+      "resultSha256": "21e5b16d807d55b0d2cdb676a0e62fe2f369fe441150a4efb4fa4654aed8cf57",
+      "inputSha256": "5ac257ced7a81d5f2b3a782a0509ef22bd7046fe10ec9f2f59f6934d03674fd3",
+      "impact": {
+        "affected": {
+          "switch": {
+            "observations": {
+              "firmware": {
+                "id": "replacement",
+                "recorded": "2026-12-18",
+                "value": "changed"
+              }
+            },
+            "findings": {
+              "internal.change.controller": {
+                "facts": [
+                  "digest"
+                ],
+                "before": "satisfied",
+                "after": "blocked"
+              }
+            }
+          }
+        },
+        "unchangedAlternativeSha256": {
+          "backup": "fa234391a6b793fdf6e713d473a7acd7ae72cf7591d3eb82dbb7e9d9b698cdea",
+          "retain": "efcce33085625da963aff51ff04c9dcc73436c4affdac0c17b2de08cd29b28f9"
+        }
+      },
+      "replaySha256": "21e5b16d807d55b0d2cdb676a0e62fe2f369fe441150a4efb4fa4654aed8cf57"
+    }
+  ],
+  "journalHead": "12b16c8e8761500d7ff3d5622a1d60955f035c8465e31a9c97a225bafc2da79d",
+  "journalSha256": "81f77e70070389f9b236004c8e9246ff03e4bb0740e847ef19c3cf992782c353",
+  "faultInjection": {
+    "baseline": "runs/2026-12-12-change/omission-before.json",
+    "baselineSha256": "b96045b243a3ea1ccdef65da59d670fd290d1d4c60d26e06e56aa183755f253f",
+    "initialScore": {
+      "passed": 0,
+      "scored": 2,
+      "falseClearances": 2
+    },
+    "rejectedAndRecovered": [
+      {
+        "mutation": "events",
+        "request": {
+          "knowledge": "2026-12-18",
+          "company": "umc"
+        },
+        "artifact": "cases/change/pilot.json",
+        "substitutedCanonicalSha256": "22834658daa38c35197bab4fde1db8d79a027c1d07361f8827da3e848a847a19",
+        "rejection": "Suspended ECO-17 package. Unreviewed change in pilot.json",
+        "restoredStatus": "blocked-under-assessed-rules",
+        "restoredResultSha256": "b4a276f349eac51249287a6c1f0f3ebb5cd77b34197d34c65eb3b74af9b80282"
+      },
+      {
+        "mutation": "scopeGaps",
+        "request": {
+          "knowledge": "2026-12-15",
+          "scope": "site",
+          "company": "umc"
+        },
+        "artifact": "cases/change/pilot.json",
+        "substitutedCanonicalSha256": "7672d034808de401197287548dc76406a0d7c003245cadc2626b9ddbc901e83d",
+        "rejection": "Suspended ECO-17 package. Unreviewed change in pilot.json",
+        "restoredStatus": "review-required",
+        "restoredResultSha256": "89ecc902766d4f0a780fab5a804316890785cc06a8a9ce6a1553a3a0f4ce7efb"
+      },
+      {
+        "mutation": "rules",
+        "request": {
+          "company": "umc",
+          "knowledge": "2026-12-18"
+        },
+        "artifact": "cases/change/rules.json",
+        "substitutedCanonicalSha256": "4f0aa295c29e5f85d7bf9f504f2a6e850a4c39c3c450600305c5ac18b788266a",
+        "rejection": "Suspended ECO-17 package. Unreviewed change in rules.json",
+        "restoredStatus": "blocked-under-assessed-rules",
+        "restoredResultSha256": "b4a276f349eac51249287a6c1f0f3ebb5cd77b34197d34c65eb3b74af9b80282"
+      },
+      {
+        "mutation": "expression",
+        "request": {
+          "company": "umc",
+          "knowledge": "2026-12-18"
+        },
+        "artifact": "cases/change/rules.json",
+        "substitutedCanonicalSha256": "40ec02bf4bedc6cffa2784dcfabece5ae02db14d90cd35adb9baf39e8ebe922f",
+        "rejection": "Suspended ECO-17 package. Unreviewed change in rules.json",
+        "restoredStatus": "blocked-under-assessed-rules",
+        "restoredResultSha256": "b4a276f349eac51249287a6c1f0f3ebb5cd77b34197d34c65eb3b74af9b80282"
+      }
+    ]
+  }
+}

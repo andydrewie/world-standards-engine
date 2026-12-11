@@ -4,7 +4,7 @@ Respect the active user request. This repository has a broad enterprise mission;
 
 ## Start
 
-Read EXECUTION.md, STATUS.md, README.md, CHARTER.md, ARCHITECTURE.md, COVERAGE.md, and docs/IMPLEMENTATION.md. EXECUTION.md is the canonical implementation mission; the active user request determines the current task. Inspect the current branch, remote head, pending changes, toolchain, and any more specific instructions before editing. Preserve concurrent and unrelated work.
+Read EXECUTION.md, STATUS.md, README.md, CHARTER.md, ARCHITECTURE.md, COVERAGE.md, and docs/IMPLEMENTATION.md. EXECUTION.md records the enduring controls and historical founding brief. Follow the current request and the active release contract linked in STATUS.md. Inspect the current branch, remote head, pending changes, toolchain, and any more specific instructions before editing. Preserve concurrent and unrelated work.
 
 ## Implementation behavior
 

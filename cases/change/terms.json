@@ -1,0 +1,33 @@
+{
+  "id": "trial.terms",
+  "version": "1.0.0",
+  "issuer": "Pilot line planning team and customer (both fictional)",
+  "title": "ECO-17 trial conditions",
+  "url": "urn:wse:trial:terms:1",
+  "rights": "Original scenario for this investigation. Project license undecided.",
+  "authority": "Synthetic examples only. No issuer approval or actual agreement is represented.",
+  "language": "en",
+  "date": "2026-12-12",
+  "provisions": [
+    {
+      "article": "C1",
+      "text": "The fictional customer requires written consent before the trial of a newly introduced formulation. Consent covers the named formulation and line only.",
+      "textZh": "虛構客戶要求在試用新配方前取得書面同意。同意僅涵蓋指定配方及試驗線。"
+    },
+    {
+      "article": "Q1",
+      "text": "The fictitious plant requires an affirmative supplier-approval report for the exact revision and a quality release against the proposed pilot lot. An approval for another revision does not answer this question.",
+      "textZh": "試驗廠要求有相符版本的供應商核准報告，並確認特定批次已通過品質放行。其他版本不能代替。"
+    },
+    {
+      "article": "OT1",
+      "text": "Use only a dosing controller whose scoped inventory matches the qualified hardware and firmware version and the independently supplied reference digest. A confirmed mismatch stops this plan. Only inventory fit is tested.",
+      "textZh": "試驗用加藥控制器清單必須與已驗證的硬體、韌體版本及獨立參照雜湊相符。確認不符即停止該方案。僅查核清單。"
+    },
+    {
+      "article": "BC1",
+      "text": "Do not schedule a trial with an interruption. The measured days of available stock must cover the assumed delivery lead time, including the last day. No buffer is imposed in this example.",
+      "textZh": "試驗不得中斷生產。庫存可用天數必須大於或等於假設的交期天數，無額外緩衝。"
+    }
+  ]
+}

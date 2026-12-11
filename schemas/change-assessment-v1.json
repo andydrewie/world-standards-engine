@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:world-standards-engine:change-assessment:1.0.0",
+  "title": "ECO-17 material change assessment",
+  "description": "Portable assessment returned by wse.change.assess. Additional metadata is permitted. The contract tests check cross-record IDs, digest preimages, source editions and rendered exports.",
+  "type": "object",
+  "required": ["schemaVersion", "mappingVersion", "evaluatorVersion", "decisionId", "request", "profile",
+    "facility", "actionDate", "knowledgeDate", "reportingEntity", "proposedAlternativeId", "status",
+    "coverageGaps", "omissions", "omissionsZh", "assumptions", "assumptionsZh", "options", "alternatives",
+    "recommendation", "provenance", "authorization"],
+  "properties": {
+    "schemaVersion": {"const": "1.0.0"},
+    "mappingVersion": {"$ref": "#/$defs/text"},
+    "evaluatorVersion": {"$ref": "#/$defs/text"},
+    "decisionId": {"type": "string", "pattern": "^ECO-17-[a-f0-9]{64}$"},
+    "request": {
+      "type": "object",
+      "required": ["company", "scope", "knowledge", "days", "premium", "sheet", "access", "consent",
+        "quality", "firmware", "approval", "composition", "acknowledgment", "esh", "lab"],
+      "properties": {
+        "company": {"enum": ["tsmc", "umc"]},
+        "scope": {"enum": ["pilot", "site"]},
+        "knowledge": {"$ref": "#/$defs/date"},
+        "days": {"type": "integer", "minimum": 0, "maximum": 30},
+        "premium": {"type": "integer", "minimum": 0, "maximum": 500000},
+        "sheet": {"enum": ["dated", "exact", "shared", "omitted-name", "different-hazard", "old", "missing"]},
+        "access": {"$ref": "#/$defs/claim"},
+        "consent": {"enum": ["dated", "yes", "no", "unknown", "conflict"]},
+        "quality": {"$ref": "#/$defs/truth"},
+        "firmware": {"enum": ["dated", "current", "changed", "conflict", "missing"]},
+        "approval": {"enum": ["current", "old", "denied", "missing"]},
+        "composition": {"enum": ["clear", "long", "short", "disclosed", "unknown", "conflict"]},
+        "acknowledgment": {"$ref": "#/$defs/claim"},
+        "esh": {"$ref": "#/$defs/claim"},
+        "lab": {"$ref": "#/$defs/claim"}
+      }
+    },
+    "profile": {"const": "TW"},
+    "facility": {"$ref": "#/$defs/text"},
+    "actionDate": {"$ref": "#/$defs/date"},
+    "knowledgeDate": {"$ref": "#/$defs/date"},
+    "reportingEntity": {"$ref": "#/$defs/entity"},
+    "proposedAlternativeId": {"const": "switch"},
+    "status": {"$ref": "#/$defs/status"},
+    "coverageGaps": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+    "omissions": {"$ref": "#/$defs/lines"},
+    "omissionsZh": {"$ref": "#/$defs/lines"},
+    "assumptions": {"$ref": "#/$defs/lines"},
+    "assumptionsZh": {"$ref": "#/$defs/lines"},
+    "options": {
+      "type": "object", "required": ["switch", "retain", "backup"],
+      "additionalProperties": {"$ref": "#/$defs/option"}
+    },
+    "alternatives": {
+      "type": "array", "minItems": 3, "maxItems": 3,
+      "allOf": [
+        {"contains": {"properties": {"id": {"const": "switch"}}}},
+        {"contains": {"properties": {"id": {"const": "retain"}}}},
+        {"contains": {"properties": {"id": {"const": "backup"}}}}
+      ],
+      "items": {
+        "type": "object", "required": ["id", "label", "status", "costs", "findings"],
+        "properties": {
+          "id": {"$ref": "#/$defs/plan"},
+          "label": {"$ref": "#/$defs/text"},
+          "status": {"$ref": "#/$defs/status"},
+          "costs": {"$ref": "#/$defs/costs"},
+          "findings": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/finding"}}
+        }
+      }
+    },
+    "recommendation": {
+      "type": "object", "required": ["status", "eligibleIds", "alternativeId", "scores", "alternatePolicy"],
+      "properties": {
+        "status": {"enum": ["recommended", "tied", "no-eligible-alternative", "insufficient-comparable-costs"]},
+        "eligibleIds": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/plan"}},
+        "scores": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["alternativeId", "currency", "minorUnits"],
+            "properties": {
+              "alternativeId": {"$ref": "#/$defs/plan"},
+              "currency": {"const": "TWD"},
+              "minorUnits": {"type": "integer", "minimum": 0}
+            }
+          }
+        },
+        "alternatePolicy": {
+          "type": "object", "required": ["objective", "currency", "categories"],
+          "properties": {
+            "objective": {"const": "lowest-total-cost"},
+            "currency": {"const": "TWD"},
+            "categories": {"$ref": "#/$defs/lines"}
+          }
+        }
+      },
+      "if": {"properties": {"status": {"const": "recommended"}}},
+      "then": {"properties": {"alternativeId": {"$ref": "#/$defs/plan"}}},
+      "else": {"properties": {"alternativeId": {"type": "null"}}}
+    },
+    "authorization": {"$ref": "#/$defs/text"},
+    "provenance": {
+      "type": "object", "required": ["snapshotSha256", "execution", "proofs", "sources", "rules", "interpretations"],
+      "properties": {
+        "snapshotSha256": {"$ref": "#/$defs/hash"},
+        "execution": {
+          "type": "object", "required": ["inputSha256", "binarySha256", "ruleSemantics"],
+          "properties": {
+            "inputSha256": {"$ref": "#/$defs/hash"},
+            "binarySha256": {"$ref": "#/$defs/hash"},
+            "ruleSemantics": {"$ref": "#/$defs/text"}
+          }
+        },
+        "proofs": {"$ref": "#/$defs/lines", "uniqueItems": true},
+        "rules": {
+          "type": "object", "minProperties": 1,
+          "additionalProperties": {
+            "type": "object", "required": ["id", "interpretationId", "knownFrom", "applies", "requires", "effect", "factKeys"],
+            "properties": {
+              "id": {"$ref": "#/$defs/text"}, "interpretationId": {"$ref": "#/$defs/text"},
+              "knownFrom": {"$ref": "#/$defs/date"}, "effect": {"enum": ["block", "condition"]},
+              "applies": {"type": "object"}, "requires": {"type": "object"},
+              "factKeys": {"$ref": "#/$defs/lines"}
+            }
+          }
+        },
+        "interpretations": {
+          "type": "object", "minProperties": 1,
+          "additionalProperties": {
+            "type": "object", "required": ["id", "version", "sourceRefs", "proposition", "propositionZh", "review"],
+            "properties": {
+              "id": {"$ref": "#/$defs/text"}, "version": {"$ref": "#/$defs/text"},
+              "proposition": {"$ref": "#/$defs/text"}, "propositionZh": {"$ref": "#/$defs/text"},
+              "review": {"type": "object", "required": ["status", "practitioner"]},
+              "sourceRefs": {
+                "type": "array", "minItems": 1, "uniqueItems": true,
+                "items": {
+                  "type": "object", "required": ["sourceId", "sourceVersion"],
+                  "properties": {"sourceId": {"$ref": "#/$defs/text"}, "sourceVersion": {"$ref": "#/$defs/text"}}
+                }
+              }
+            }
+          }
+        },
+        "sources": {
+          "type": "object", "minProperties": 1,
+          "additionalProperties": {
+            "type": "object", "required": ["id", "version", "url", "rights", "authority", "provisions"],
+            "properties": {
+              "id": {"$ref": "#/$defs/text"}, "version": {"$ref": "#/$defs/text"},
+              "url": {"type": "string", "format": "uri"}, "rights": {"$ref": "#/$defs/text"},
+              "authority": {"$ref": "#/$defs/text"}, "provisions": {"type": "array", "minItems": 1},
+              "sha256": {"$ref": "#/$defs/hash"}
+            },
+            "if": {"properties": {"id": {"const": "trial.terms"}}},
+            "then": {"properties": {"url": {"const": "urn:wse:trial:terms:1"}}},
+            "else": {"required": ["sha256"], "properties": {"url": {"pattern": "^https://"}}}
+          }
+        }
+      }
+    }
+  },
+  "if": {"properties": {"request": {"properties": {"scope": {"const": "site"}}}}},
+  "then": {"properties": {"coverageGaps": {"minItems": 1}, "status": {"enum": ["review-required", "blocked-under-assessed-rules"]}}},
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "lines": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}},
+    "hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "date": {"type": "string", "format": "date"},
+    "claim": {"enum": ["yes", "no", "unknown"]},
+    "truth": {"enum": ["yes", "no", "unknown", "conflict"]},
+    "plan": {"enum": ["switch", "retain", "backup"]},
+    "status": {"enum": ["ready-within-assessed-scope", "conditional", "review-required", "blocked-under-assessed-rules"]},
+    "entity": {
+      "type": "object", "required": ["scheme", "identifier"],
+      "properties": {
+        "scheme": {"const": "https://example.org/wse/trial"},
+        "identifier": {"enum": ["umc-trial", "tsmc-trial"]}
+      }
+    },
+    "option": {
+      "type": "object", "required": ["id", "revision", "supplier", "lot", "leadDays", "costTwd", "costs",
+        "facts", "reportingEntity", "selected", "history", "evidence"],
+      "properties": {
+        "id": {"$ref": "#/$defs/plan"}, "revision": {"enum": ["R1", "R2", "B1"]},
+        "supplier": {"$ref": "#/$defs/text"}, "lot": {"$ref": "#/$defs/text"},
+        "leadDays": {"type": "integer", "minimum": 0}, "costTwd": {"type": "integer", "minimum": 0},
+        "costs": {"$ref": "#/$defs/costs"}, "reportingEntity": {"$ref": "#/$defs/entity"},
+        "facts": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/$defs/truth"}},
+        "selected": {"type": "object"}, "history": {"type": "object"},
+        "evidence": {
+          "type": "array", "minItems": 3,
+          "allOf": [
+            {"contains": {"properties": {"id": {"const": "estimate"}, "path": {"type": "string"}}}},
+            {"contains": {"properties": {"id": {"const": "approval"}}}},
+            {"contains": {"properties": {"id": {"const": "controller"}}}}
+          ],
+          "items": {
+            "type": "object", "required": ["id", "synthetic", "mappingId", "path", "sha256", "recordedAt", "reasonCodes", "details"],
+            "properties": {
+              "id": {"$ref": "#/$defs/text"}, "synthetic": {"const": true}, "mappingId": {"$ref": "#/$defs/text"},
+              "reasonCodes": {"type": "array", "items": {"$ref": "#/$defs/text"}}, "details": {"type": "object"}
+            },
+            "if": {"properties": {"path": {"type": "null"}}},
+            "then": {"properties": {"sha256": {"type": "null"}, "recordedAt": {"type": "null"}, "reasonCodes": {"minItems": 1}}},
+            "else": {"properties": {"path": {"$ref": "#/$defs/text"}, "sha256": {"$ref": "#/$defs/hash"}, "recordedAt": {"$ref": "#/$defs/date"}}}
+          }
+        }
+      }
+    },
+    "costs": {
+      "type": "array", "minItems": 2,
+      "items": {
+        "type": "object", "required": ["id", "category", "currency", "minorUnits", "basis", "priceDate", "horizon", "uncertainty"],
+        "properties": {
+          "id": {"enum": ["estimate", "premium"]}, "category": {"enum": ["remediation-cost", "commercial-cost"]},
+          "currency": {"const": "TWD"}, "minorUnits": {"type": "integer", "minimum": 0},
+          "basis": {"$ref": "#/$defs/text"}, "priceDate": {"$ref": "#/$defs/date"},
+          "horizon": {"$ref": "#/$defs/date"}, "uncertainty": {"$ref": "#/$defs/text"}
+        }
+      }
+    },
+    "finding": {
+      "type": "object", "required": ["ruleId", "interpretationId", "interpretationReview", "applicability",
+        "applicabilityEvidence", "evaluation", "evidence", "reason"],
+      "properties": {
+        "ruleId": {"$ref": "#/$defs/text"}, "interpretationId": {"$ref": "#/$defs/text"},
+        "interpretationReview": {"$ref": "#/$defs/text"},
+        "applicability": {"enum": ["applicable", "not-applicable", "unresolved"]},
+        "applicabilityEvidence": {"$ref": "#/$defs/evidenceFit"},
+        "evidence": {"$ref": "#/$defs/evidenceFit"},
+        "evaluation": {"enum": ["satisfied", "not-applicable", "condition-unmet", "unresolved", "blocked"]},
+        "reason": {"$ref": "#/$defs/text"}
+      }
+    },
+    "evidenceFit": {"enum": ["sufficient", "missing", "conflicting", "not-needed"]}
+  }
+}

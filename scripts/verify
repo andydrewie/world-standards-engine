@@ -17,6 +17,8 @@ python tests/benchmark/exception_drill.py
 python -m operations.drill
 python -m operations.source_drill
 python -m operations.review_drill
+python -m tests.benchmark.change
+python -m operations.change_replay
 python -m tests.benchmark.reporting_workflow
 python -m tests.benchmark.taiwan_core
 python -m tests.benchmark.taiwan_workflows --interface
@@ -37,3 +39,4 @@ python -m tests.explorer.check_reporting "$@"
 python -m tests.explorer.check_taiwan "$@"
 python -m tests.explorer.check_taiwan_acquisition "$@"
 python -m tests.explorer.check_taiwan_workspace "$@"
+python -m tests.explorer.check_change "$@"

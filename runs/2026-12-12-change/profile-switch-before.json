@@ -1,0 +1,264 @@
+{
+  "testedHead": "97bdd04fd244920f103d74e88403f15234780024",
+  "browser": "156.0.8078.79",
+  "cases": [
+    {
+      "field": "acknowledgment",
+      "expected": "conditional",
+      "before": {
+        "decisionId": "ECO-17-fc0d389dd070af8f4812dece0ac9afc520e0d799769a4c8843b32c7931baa189",
+        "request": {
+          "access": "yes",
+          "acknowledgment": "no",
+          "approval": "current",
+          "company": "umc",
+          "composition": "clear",
+          "consent": "dated",
+          "days": 10,
+          "esh": "yes",
+          "firmware": "dated",
+          "knowledge": "2026-12-15",
+          "lab": "yes",
+          "premium": 0,
+          "quality": "yes",
+          "scope": "pilot",
+          "sheet": "dated"
+        },
+        "status": "conditional",
+        "execution": {
+          "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+          "inputSha256": "04b31097d2342bf0a99fdea6af8cae243fb2ddd030274b37b9701daadea2f13c",
+          "ruleSemantics": "1.0.0"
+        },
+        "choice": "retain"
+      },
+      "otherProfile": {
+        "decisionId": "ECO-17-db2c897cd23a9742a4a5d357a2a5cd198a4244c0d3031c810b4f8c2d06f0d2b9",
+        "request": {
+          "access": "yes",
+          "acknowledgment": "yes",
+          "approval": "current",
+          "company": "tsmc",
+          "composition": "clear",
+          "consent": "dated",
+          "days": 10,
+          "esh": "yes",
+          "firmware": "dated",
+          "knowledge": "2026-12-15",
+          "lab": "yes",
+          "premium": 0,
+          "quality": "yes",
+          "scope": "pilot",
+          "sheet": "dated"
+        },
+        "status": "ready-within-assessed-scope",
+        "execution": {
+          "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+          "inputSha256": "92c91d9fcde158bb0fdcb42f5834242654d092219ddfda0893b0e7701e2792b1",
+          "ruleSemantics": "1.0.0"
+        },
+        "choice": "switch"
+      },
+      "after": {
+        "decisionId": "ECO-17-4ca0b22765cf41782add771e5d7bec3e4cd0c5bc20a0ccd46df64de1a75f8ea2",
+        "request": {
+          "access": "yes",
+          "acknowledgment": "yes",
+          "approval": "current",
+          "company": "umc",
+          "composition": "clear",
+          "consent": "dated",
+          "days": 10,
+          "esh": "yes",
+          "firmware": "dated",
+          "knowledge": "2026-12-15",
+          "lab": "yes",
+          "premium": 0,
+          "quality": "yes",
+          "scope": "pilot",
+          "sheet": "dated"
+        },
+        "status": "ready-within-assessed-scope",
+        "execution": {
+          "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+          "inputSha256": "34edc3349b3e146f9f26e80d0ce86b4a38f8e7c2f9570cb84baa45d9a835f305",
+          "ruleSemantics": "1.0.0"
+        },
+        "choice": "switch"
+      },
+      "pass": false
+    },
+    {
+      "field": "esh",
+      "expected": "review-required",
+      "before": {
+        "decisionId": "ECO-17-e5c203bdb9a7746cdf70c74da34c2a1899c975e499b676688dd6d91e3d091ebf",
+        "request": {
+          "access": "yes",
+          "acknowledgment": "yes",
+          "approval": "current",
+          "company": "tsmc",
+          "composition": "clear",
+          "consent": "dated",
+          "days": 10,
+          "esh": "unknown",
+          "firmware": "dated",
+          "knowledge": "2026-12-15",
+          "lab": "yes",
+          "premium": 0,
+          "quality": "yes",
+          "scope": "pilot",
+          "sheet": "dated"
+        },
+        "status": "review-required",
+        "execution": {
+          "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+          "inputSha256": "cbca55b61c9bf8911467d9b1136cb21f33fe37c8fed5efc4eb11592336b1da2e",
+          "ruleSemantics": "1.0.0"
+        },
+        "choice": "retain"
+      },
+      "otherProfile": {
+        "decisionId": "ECO-17-4ca0b22765cf41782add771e5d7bec3e4cd0c5bc20a0ccd46df64de1a75f8ea2",
+        "request": {
+          "access": "yes",
+          "acknowledgment": "yes",
+          "approval": "current",
+          "company": "umc",
+          "composition": "clear",
+          "consent": "dated",
+          "days": 10,
+          "esh": "yes",
+          "firmware": "dated",
+          "knowledge": "2026-12-15",
+          "lab": "yes",
+          "premium": 0,
+          "quality": "yes",
+          "scope": "pilot",
+          "sheet": "dated"
+        },
+        "status": "ready-within-assessed-scope",
+        "execution": {
+          "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+          "inputSha256": "34edc3349b3e146f9f26e80d0ce86b4a38f8e7c2f9570cb84baa45d9a835f305",
+          "ruleSemantics": "1.0.0"
+        },
+        "choice": "switch"
+      },
+      "after": {
+        "decisionId": "ECO-17-db2c897cd23a9742a4a5d357a2a5cd198a4244c0d3031c810b4f8c2d06f0d2b9",
+        "request": {
+          "access": "yes",
+          "acknowledgment": "yes",
+          "approval": "current",
+          "company": "tsmc",
+          "composition": "clear",
+          "consent": "dated",
+          "days": 10,
+          "esh": "yes",
+          "firmware": "dated",
+          "knowledge": "2026-12-15",
+          "lab": "yes",
+          "premium": 0,
+          "quality": "yes",
+          "scope": "pilot",
+          "sheet": "dated"
+        },
+        "status": "ready-within-assessed-scope",
+        "execution": {
+          "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+          "inputSha256": "92c91d9fcde158bb0fdcb42f5834242654d092219ddfda0893b0e7701e2792b1",
+          "ruleSemantics": "1.0.0"
+        },
+        "choice": "switch"
+      },
+      "pass": false
+    },
+    {
+      "field": "lab",
+      "expected": "conditional",
+      "before": {
+        "decisionId": "ECO-17-b8dc4a7723deb6b6ebb1f2494a8650a83336543774caa4440504a6308b7c91ae",
+        "request": {
+          "access": "yes",
+          "acknowledgment": "yes",
+          "approval": "current",
+          "company": "tsmc",
+          "composition": "clear",
+          "consent": "dated",
+          "days": 10,
+          "esh": "yes",
+          "firmware": "dated",
+          "knowledge": "2026-12-15",
+          "lab": "no",
+          "premium": 0,
+          "quality": "yes",
+          "scope": "pilot",
+          "sheet": "dated"
+        },
+        "status": "conditional",
+        "execution": {
+          "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+          "inputSha256": "dcc53f4d81a77e830c07f55ced2790f2f6dbde3e5d01ed16b9452539037f53a5",
+          "ruleSemantics": "1.0.0"
+        },
+        "choice": "retain"
+      },
+      "otherProfile": {
+        "decisionId": "ECO-17-4ca0b22765cf41782add771e5d7bec3e4cd0c5bc20a0ccd46df64de1a75f8ea2",
+        "request": {
+          "access": "yes",
+          "acknowledgment": "yes",
+          "approval": "current",
+          "company": "umc",
+          "composition": "clear",
+          "consent": "dated",
+          "days": 10,
+          "esh": "yes",
+          "firmware": "dated",
+          "knowledge": "2026-12-15",
+          "lab": "yes",
+          "premium": 0,
+          "quality": "yes",
+          "scope": "pilot",
+          "sheet": "dated"
+        },
+        "status": "ready-within-assessed-scope",
+        "execution": {
+          "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+          "inputSha256": "34edc3349b3e146f9f26e80d0ce86b4a38f8e7c2f9570cb84baa45d9a835f305",
+          "ruleSemantics": "1.0.0"
+        },
+        "choice": "switch"
+      },
+      "after": {
+        "decisionId": "ECO-17-db2c897cd23a9742a4a5d357a2a5cd198a4244c0d3031c810b4f8c2d06f0d2b9",
+        "request": {
+          "access": "yes",
+          "acknowledgment": "yes",
+          "approval": "current",
+          "company": "tsmc",
+          "composition": "clear",
+          "consent": "dated",
+          "days": 10,
+          "esh": "yes",
+          "firmware": "dated",
+          "knowledge": "2026-12-15",
+          "lab": "yes",
+          "premium": 0,
+          "quality": "yes",
+          "scope": "pilot",
+          "sheet": "dated"
+        },
+        "status": "ready-within-assessed-scope",
+        "execution": {
+          "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+          "inputSha256": "92c91d9fcde158bb0fdcb42f5834242654d092219ddfda0893b0e7701e2792b1",
+          "ruleSemantics": "1.0.0"
+        },
+        "choice": "switch"
+      },
+      "pass": false
+    }
+  ]
+}

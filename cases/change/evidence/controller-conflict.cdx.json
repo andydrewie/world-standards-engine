@@ -1,0 +1,49 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "serialNumber": "urn:uuid:539b3e16-1353-4730-a990-7eac486bba93",
+  "metadata": {
+    "timestamp": "2026-12-11T09:00:00Z",
+    "manufacturer": {
+      "name": "Trial Controls (fictional)"
+    },
+    "component": {
+      "type": "device",
+      "bom-ref": "trial:dc7",
+      "name": "DC-7 dosing controller",
+      "version": "H2"
+    }
+  },
+  "components": [
+    {
+      "type": "firmware",
+      "bom-ref": "trial:dc7:firmware",
+      "name": "DC-7 controller firmware",
+      "version": "3.2.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "900b9497d6c7115143c9fe8a240fe6f100918b2600f2af1cd605c0ea5c765760"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "e1528e7b405ebd6aa05d6a307c0d4c376ad1783dd803da04c5eb44434b8cad05"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "trial:dc7",
+      "dependsOn": [
+        "trial:dc7:firmware"
+      ]
+    },
+    {
+      "ref": "trial:dc7:firmware",
+      "dependsOn": []
+    }
+  ]
+}

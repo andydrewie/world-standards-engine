@@ -1,0 +1,73 @@
+{
+  "documentInfo": {
+    "documentType": "https://xbrl.org/2021/xbrl-json",
+    "namespaces": {
+      "iso4217": "http://www.xbrl.org/2003/iso4217",
+      "trial": "https://example.org/wse/trial",
+      "wse": "https://github.com/andydrewie/world-standards-engine/taxonomy/1.0.0",
+      "xbrl": "https://xbrl.org/2021"
+    },
+    "taxonomy": [
+      "wse-1.0.0.xsd"
+    ],
+    "features": {
+      "xbrl:allowedDuplicates": "consistent"
+    }
+  },
+  "facts": {
+    "tsmc-R1": {
+      "value": "false",
+      "dimensions": {
+        "concept": "wse:SupplierApprovalPresent",
+        "entity": "trial:tsmc-trial",
+        "period": "2026-12-12T00:00:00",
+        "wse:RevisionAxis": "R1"
+      }
+    },
+    "tsmc-R2": {
+      "value": "false",
+      "dimensions": {
+        "concept": "wse:SupplierApprovalPresent",
+        "entity": "trial:tsmc-trial",
+        "period": "2026-12-12T00:00:00",
+        "wse:RevisionAxis": "R2"
+      }
+    },
+    "tsmc-B1": {
+      "value": "false",
+      "dimensions": {
+        "concept": "wse:SupplierApprovalPresent",
+        "entity": "trial:tsmc-trial",
+        "period": "2026-12-12T00:00:00",
+        "wse:RevisionAxis": "B1"
+      }
+    },
+    "umc-R1": {
+      "value": "false",
+      "dimensions": {
+        "concept": "wse:SupplierApprovalPresent",
+        "entity": "trial:umc-trial",
+        "period": "2026-12-12T00:00:00",
+        "wse:RevisionAxis": "R1"
+      }
+    },
+    "umc-R2": {
+      "value": "false",
+      "dimensions": {
+        "concept": "wse:SupplierApprovalPresent",
+        "entity": "trial:umc-trial",
+        "period": "2026-12-12T00:00:00",
+        "wse:RevisionAxis": "R2"
+      }
+    },
+    "umc-B1": {
+      "value": "false",
+      "dimensions": {
+        "concept": "wse:SupplierApprovalPresent",
+        "entity": "trial:umc-trial",
+        "period": "2026-12-12T00:00:00",
+        "wse:RevisionAxis": "B1"
+      }
+    }
+  }
+}

@@ -1,0 +1,462 @@
+[
+  {
+    "id": "tw.change.sheet",
+    "interpretationId": "tw.sds.provision.1",
+    "profiles": [
+      "TW"
+    ],
+    "domains": [
+      "materials-circularity",
+      "labor-human-rights"
+    ],
+    "applies": {
+      "op": "fact",
+      "key": "covered"
+    },
+    "requires": {
+      "op": "all",
+      "args": [
+        {
+          "op": "fact",
+          "key": "provided"
+        },
+        {
+          "op": "fact",
+          "key": "language"
+        },
+        {
+          "op": "any",
+          "args": [
+            {
+              "op": "fact",
+              "key": "exact"
+            },
+            {
+              "op": "all",
+              "args": [
+                {
+                  "op": "fact",
+                  "key": "sameType"
+                },
+                {
+                  "op": "fact",
+                  "key": "differentConcentration"
+                },
+                {
+                  "op": "fact",
+                  "key": "sameConstituents"
+                },
+                {
+                  "op": "fact",
+                  "key": "sameUse"
+                },
+                {
+                  "op": "fact",
+                  "key": "sameHazards"
+                },
+                {
+                  "op": "fact",
+                  "key": "names"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "effect": "condition",
+    "knownFrom": "2026-12-12",
+    "from": "2026-08-28",
+    "until": "2029-01-01",
+    "title": "Supplier safety sheet",
+    "titleZh": "供應商安全資料表",
+    "next": "Obtain the matching safety data sheet before supply or verify every shared-sheet condition in Article 14.",
+    "nextZh": "供應前取得相符的安全資料表，或核實第十四條的全部共用條件。",
+    "owner": "Supplier",
+    "locator": "Articles 12–14"
+  },
+  {
+    "id": "tw.change.access",
+    "interpretationId": "tw.sds.provision.1",
+    "profiles": [
+      "TW"
+    ],
+    "domains": [
+      "labor-human-rights"
+    ],
+    "applies": {
+      "op": "fact",
+      "key": "covered"
+    },
+    "requires": {
+      "op": "all",
+      "args": [
+        {
+          "op": "fact",
+          "key": "workerLanguage"
+        },
+        {
+          "op": "fact",
+          "key": "access"
+        }
+      ]
+    },
+    "effect": "condition",
+    "knownFrom": "2026-12-12",
+    "from": "2026-08-28",
+    "until": "2029-01-01",
+    "title": "Workplace access",
+    "titleZh": "工作場所取用",
+    "next": "Check worker access and language on site. This check alone says nothing about formulation fit.",
+    "nextZh": "查核現場取用及語言。此項無法單獨證明配方相符。",
+    "owner": "Plant EHS",
+    "locator": "Articles 12, 17(1)(3)"
+  },
+  {
+    "id": "umc.change.pfas",
+    "interpretationId": "umc.pfas",
+    "profiles": [
+      "TW"
+    ],
+    "domains": [
+      "materials-circularity",
+      "sustainability-environment"
+    ],
+    "applies": {
+      "op": "all",
+      "args": [
+        {
+          "op": "fact",
+          "key": "umc"
+        },
+        {
+          "op": "fact",
+          "key": "new"
+        }
+      ]
+    },
+    "requires": {
+      "op": "fact",
+      "key": "umcScreen"
+    },
+    "effect": "block",
+    "knownFrom": "2026-12-12",
+    "title": "PFAS declaration",
+    "titleZh": "PFAS 聲明",
+    "next": "Confirm the new input is outside UMC’s C5 and higher screen.",
+    "nextZh": "確認新原料不含聯電所指 C5 以上（含）PFAS。",
+    "owner": "Materials",
+    "locator": null
+  },
+  {
+    "id": "tsmc.change.pfas",
+    "interpretationId": "tsmc.pfas",
+    "profiles": [
+      "TW"
+    ],
+    "domains": [
+      "materials-circularity",
+      "sustainability-environment"
+    ],
+    "applies": {
+      "op": "all",
+      "args": [
+        {
+          "op": "fact",
+          "key": "tsmc"
+        },
+        {
+          "op": "fact",
+          "key": "new"
+        }
+      ]
+    },
+    "requires": {
+      "op": "fact",
+      "key": "tsmcScreen"
+    },
+    "effect": "block",
+    "knownFrom": "2026-12-12",
+    "title": "PFAS declaration",
+    "titleZh": "PFAS 聲明",
+    "next": "Confirm absence of PFAS above four fluorinated carbons under the TSMC description.",
+    "nextZh": "確認原料不含台積電所指碳氟鏈長度大於四的 PFAS。",
+    "owner": "Materials",
+    "locator": null
+  },
+  {
+    "id": "tsmc.change.disclosure",
+    "interpretationId": "tsmc.pfas",
+    "profiles": [
+      "TW"
+    ],
+    "domains": [
+      "materials-circularity",
+      "sustainability-environment"
+    ],
+    "applies": {
+      "op": "all",
+      "args": [
+        {
+          "op": "fact",
+          "key": "tsmc"
+        },
+        {
+          "op": "fact",
+          "key": "new"
+        },
+        {
+          "op": "fact",
+          "key": "short"
+        }
+      ]
+    },
+    "requires": {
+      "op": "fact",
+      "key": "disclosed"
+    },
+    "effect": "condition",
+    "knownFrom": "2026-12-12",
+    "title": "Short-chain disclosure",
+    "titleZh": "短鏈揭露",
+    "next": "Obtain the supplier disclosure for PFAS with four or fewer fluorinated carbons.",
+    "nextZh": "請供應商揭露碳氟鏈長度四以下（含）的 PFAS。",
+    "owner": "Supplier",
+    "locator": null
+  },
+  {
+    "id": "tsmc.change.esh",
+    "interpretationId": "tsmc.esh",
+    "profiles": [
+      "TW"
+    ],
+    "domains": [
+      "materials-circularity",
+      "labor-human-rights"
+    ],
+    "applies": {
+      "op": "all",
+      "args": [
+        {
+          "op": "fact",
+          "key": "tsmc"
+        },
+        {
+          "op": "fact",
+          "key": "new"
+        }
+      ]
+    },
+    "requires": {
+      "op": "fact",
+      "key": "esh"
+    },
+    "effect": "condition",
+    "knownFrom": "2026-12-12",
+    "title": "Corporate and fab review",
+    "titleZh": "公司及廠區審查",
+    "next": "Confirm both ESH approvals before R&D evaluation.",
+    "nextZh": "研發評估前確認公司及廠區環安衛核准。",
+    "owner": "Plant EHS",
+    "locator": null
+  },
+  {
+    "id": "tsmc.change.lab",
+    "interpretationId": "tsmc.lab",
+    "profiles": [
+      "TW"
+    ],
+    "domains": [
+      "materials-circularity",
+      "product-safety-quality"
+    ],
+    "applies": {
+      "op": "all",
+      "args": [
+        {
+          "op": "fact",
+          "key": "tsmc"
+        },
+        {
+          "op": "fact",
+          "key": "new"
+        }
+      ]
+    },
+    "requires": {
+      "op": "fact",
+      "key": "lab"
+    },
+    "effect": "condition",
+    "knownFrom": "2026-12-12",
+    "title": "Laboratory report",
+    "titleZh": "實驗室報告",
+    "next": "Check hazardous-substance test report and laboratory scope for this material.",
+    "nextZh": "確認該原料有害物質檢測報告與實驗室認證範圍。",
+    "owner": "Quality",
+    "locator": null
+  },
+  {
+    "id": "umc.change.ack",
+    "interpretationId": "umc.change",
+    "profiles": [
+      "TW"
+    ],
+    "domains": [
+      "software-hardware-supply-chain",
+      "product-safety-quality"
+    ],
+    "applies": {
+      "op": "all",
+      "args": [
+        {
+          "op": "fact",
+          "key": "umc"
+        },
+        {
+          "op": "fact",
+          "key": "new"
+        },
+        {
+          "op": "fact",
+          "key": "received"
+        }
+      ]
+    },
+    "requires": {
+      "op": "fact",
+      "key": "acknowledgment"
+    },
+    "effect": "condition",
+    "knownFrom": "2026-12-12",
+    "title": "Change acknowledgment",
+    "titleZh": "變更文件簽收",
+    "next": "Obtain the supplier’s signed return of the change procedure. Customer consent is separate.",
+    "nextZh": "取得供應商變更程序簽收回函。客戶同意另行查核。",
+    "owner": "Supplier",
+    "locator": null
+  },
+  {
+    "id": "contract.change.consent",
+    "interpretationId": "trial.C1",
+    "profiles": [
+      "TW"
+    ],
+    "domains": [
+      "contracts-ip-competition",
+      "product-safety-quality"
+    ],
+    "applies": {
+      "op": "fact",
+      "key": "new"
+    },
+    "requires": {
+      "op": "fact",
+      "key": "consent"
+    },
+    "effect": "condition",
+    "knownFrom": "2026-12-12",
+    "title": "Customer consent",
+    "titleZh": "客戶同意",
+    "next": "Request written consent for this formulation and pilot line.",
+    "nextZh": "取得此配方及試驗線的書面同意。",
+    "owner": "Account lead",
+    "locator": "C1"
+  },
+  {
+    "id": "internal.change.quality",
+    "interpretationId": "trial.Q1",
+    "profiles": [
+      "TW"
+    ],
+    "domains": [
+      "software-hardware-supply-chain",
+      "product-safety-quality"
+    ],
+    "applies": {
+      "op": "true"
+    },
+    "requires": {
+      "op": "all",
+      "args": [
+        {
+          "op": "fact",
+          "key": "supplierApproved"
+        },
+        {
+          "op": "fact",
+          "key": "quality"
+        }
+      ]
+    },
+    "effect": "condition",
+    "knownFrom": "2026-12-12",
+    "title": "Supplier & lot release",
+    "titleZh": "供應商及批次放行",
+    "next": "Match the supplier approval report to the revision and the quality release to the lot.",
+    "nextZh": "核對供應商核准版本與品質放行批號。",
+    "owner": "Quality",
+    "locator": "Q1"
+  },
+  {
+    "id": "internal.change.controller",
+    "interpretationId": "trial.OT1",
+    "profiles": [
+      "TW"
+    ],
+    "domains": [
+      "cybersecurity-ot",
+      "software-hardware-supply-chain"
+    ],
+    "applies": {
+      "op": "true"
+    },
+    "requires": {
+      "op": "all",
+      "args": [
+        {
+          "op": "fact",
+          "key": "configuration"
+        },
+        {
+          "op": "fact",
+          "key": "digest"
+        }
+      ]
+    },
+    "effect": "block",
+    "knownFrom": "2026-12-12",
+    "title": "Controller build",
+    "titleZh": "控制器版本",
+    "next": "Reconcile the DC-7 inventory with the qualified firmware digest or requalify.",
+    "nextZh": "核對 DC-7 清單與已驗證的韌體雜湊，或重新驗證。",
+    "owner": "OT security",
+    "locator": "OT1"
+  },
+  {
+    "id": "internal.change.continuity",
+    "interpretationId": "trial.BC1",
+    "profiles": [
+      "TW"
+    ],
+    "domains": [
+      "continuity-commercial-viability",
+      "software-hardware-supply-chain"
+    ],
+    "applies": {
+      "op": "true"
+    },
+    "requires": {
+      "op": "fact",
+      "key": "coversLead"
+    },
+    "effect": "block",
+    "knownFrom": "2026-12-12",
+    "title": "Stock cover",
+    "titleZh": "庫存保障",
+    "next": "Verify inventory covers delivery lead time or secure earlier delivery.",
+    "nextZh": "確認庫存足以銜接到貨，或提前交貨。",
+    "owner": "Procurement",
+    "locator": "BC1"
+  }
+]

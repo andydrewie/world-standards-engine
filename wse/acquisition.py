@@ -237,7 +237,7 @@ def prepare(company, parameters):
     if not reviewed:
         gaps.append("The selected transaction date falls outside the reviewed FSC edition window.")
     return {
-        "bundle": load(DIRECTORY / "bundle.json"), "sources": registry["sources"],
+        "sources": registry["sources"],
         "claims": {"acquire-as-proposed": claims, "defer-acquisition": deferred}, "gaps": gaps,
         "evidence": {"title": _pair("Hypothetical related-party acquisition", "關係人資產取得假設情境"),
                      "termsId": terms_id, "inputs": inputs, "thresholds": comparisons, "timing": _shown_timing(timeline),

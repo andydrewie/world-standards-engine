@@ -1,48 +1,66 @@
 # Coverage and current capability
 
-Taiwan is the center of the current enterprise workbench. TSMC and UMC use the same four research workflows and authoritative Lean evaluator. Review omissions alongside each assessment.
+Taiwan is the center of the enterprise research workbench. TSMC and UMC use the same registered workflows and Lean evaluator. Each result carries its own scope and evidence limits.
 
-## Taiwan enterprise release
+## Taiwan company workbench
 
-| Scope | Executable coverage and evidence |
+The runtime registry binds each workflow to its executable rule packages. They include modeled legal requirements and scoped evidence policies. A rule declared once can be exercised by more than one workflow. [Runtime registry](catalog/workbench-packages.json)
+
+| Package | Legal context | Rule declarations |
+| --- | --- | ---: |
+| Taiwan issuer reporting | TW | 11 |
+| Japan installation | JP | 2 |
+| Reporting fact reuse | TW | 2 |
+| Taiwan related-party acquisition | TW | 10 |
+| Taiwan assurance evidence fit | TW | 7 |
+| Taiwan facility change of use | TW | 3 |
+
+| Workflow family | Registered presets | Bound rule declarations |
+| --- | ---: | ---: |
+| Issuer requirements and change impact | 4 | 11 |
+| Reporting fact reuse and comparability | 7 | 2 |
+| Hypothetical Taiwan–Japan operating decision | 3 | 4 |
+| Related-party asset acquisition | 15 | 10 |
+| Assurance evidence fit | 8 | 7 |
+| Facility change of use | 4 | 3 |
+
+### Network context
+
+| Role in the Taiwan workbench | Jurisdictions |
 | --- | --- |
-| Taiwan | Selected domestic financial filing, audit committee and board approval, comparative presentation, sustainability report and assurance, and phased annual report chapter rules. |
-| Taiwan related-party acquisition | Hypothetical direct real-property and operating-equipment purchases. Uses separate issuer financial-report assets and selected approval, appraisal, cost review and disclosure routes under the 24 July 2025 FSC edition. |
-| Japan | Selected hypothetical Water Pollution Control Act Articles 5 and 9 installation cases for evidenced group locations. |
-| South Korea, China, Vietnam, Australia, Singapore, United States, European Union | Company presence, legal relationship or documentary context as evidenced. The Taiwan workbench introduces no requirements for these comparison jurisdictions. |
-| Actual public reports | Both FY2025 SEC Form 20-F filings validated with Arelle in scoped research. The workbench replays pinned selected facts. Taiwan domestic requirements have separate evidence. |
-| Open boundaries | Practitioner review, matching internal authorizations and receipts, exact designated Chinese ISSB edition download, GRI and broader taxonomy use rights, and national or local requirements outside assessed scope. |
+| Scoped executable legal context | Taiwan, Japan |
+| Issuer filing evidence route | United States |
+| Reference-only context | South Korea, China, Vietnam, Australia, Singapore, European Union |
 
-See the [Taiwan contract](research/releases/taiwan-v1.json), [company sources](cases/taiwan/companies/README.md), [operative Taiwan sources](cases/taiwan/law/README.md) and [network](cases/taiwan/network/network-v1.json).
+The older standalone scenarios have their own profiles. Review the [company sources](cases/taiwan/companies/README.md), [operative Taiwan sources](cases/taiwan/law/README.md), and [network records](cases/taiwan/network/network-v1.json).
 
-[Acquisition scope, sources and reproduction](cases/investigations/corporate-governance-tw-related-party/README.md) · [Frozen WSE-024 contract](research/releases/taiwan-wse-024-v1.json) · [Partial T4 evidence requirements](cases/taiwan/law/edition-verification-requirements.json)
+[Active Taiwan campaign](research/releases/taiwan-enterprise-campaign-v1.json) · [Retained Taiwan release](research/releases/taiwan-v1.json) · [Retained acquisition contract](research/releases/taiwan-wse-024-v1.json)
 
-## Existing scoped profiles
+## Registered research capabilities
 
-| Unit | Observed coverage |
+| Unit | Observed scope |
 | --- | --- |
 | Business domains | 17 registered. 11 have at least one scoped rule. |
-| Source records | 11 recorded. 9 identify an acquired artifact by its SHA-256. |
-| Versioned interpretations | 13 recorded. 12 identify a machine reviewer. |
-| Executable rules | 12 rule declarations in the [active package](catalog/rule-packs.json). |
-| Jurisdiction profiles | 3 selectable profiles. 3 contain at least one scoped statutory or regulatory rule. |
-| Named scenarios | 5 user-facing questions with alternatives and typed evidence. |
-| Checked declarations | 12 in the current [verification manifest](runs/2026-12-11-reporting/manifest.json). General properties apply to the modeled evaluator. |
-| XBRL | WSE xBRL-JSON input and output, plus SEC DEI 2025 and FASB US GAAP 2025 issued-taxonomy inputs validated offline after provisioning. |
+| Executable rule declarations | 47 unique declarations. 35 in the company workbench and 12 in the [standalone package](catalog/rule-packs.json). |
+| Workflow families | 6 shared company workflows with 41 workflow-specific presets. |
+| Standalone scenarios | 5 named questions across 3 selectable profiles. |
+| Rule source records | 38 unique source versions across the executable packages. 34 identify acquired bytes by SHA-256. |
+| Versioned rule interpretations | 48 unique records. 12 name a machine reviewer and 0 name a practitioner reviewer. |
+| Checked proof declarations | 12 general evaluator and statutory-cap properties recorded at `cb99994`. [Retained verification manifest](runs/2026-12-11-taiwan-acquisition/manifest.json) |
+| XBRL | WSE xBRL-JSON input and output. The workbench replays pinned TSMC and UMC FY2025 Inline XBRL extracts. The issued profiles support provisioned offline Arelle validation. |
 | Native evidence | CycloneDX 1.6 input with revision, firmware digest and knowledge-date matching. |
-| Practitioner review | 0 recorded. |
 
 ## Executable scope by domain
 
 | Domain | Active rule IDs or capability |
 | --- | --- |
-| Corporate governance and major transactions | `internal.formosa.annual-reporting.facility-lineage` |
-| Financial accounting and corporate reporting | `us.sec.regsx.3-01.audited-balance-sheets` |
-| Sustainability and environmental management | `internal.formosa.annual-reporting.facility-lineage`, `us.epa.ghgrp.ry2025.stationary-combustion-report` |
-| Audit, assurance, and professional ethics | `us.sec.regsx.3-01.audited-balance-sheets` |
-| Tax and regulatory financial reporting | `us.epa.ghgrp.ry2025.stationary-combustion-report` |
+| Corporate governance and major transactions | `internal.formosa.annual-reporting.facility-lineage`, `tw.acq.art14.valuation`, `tw.acq.art15.ordinary-approval`, `tw.acq.art15.packet`, `tw.acq.art15.shareholders`, `tw.acq.art16.cost-review`, `tw.acq.art18.shortfall-review`, `tw.acq.art31.disclosure`, `tw.acq.art31.records`, `tw.acq.art9.appraisal`, `tw.acq.art9.second-appraiser`, `tw.fsc.annual-report.issb-chapter`, `tw.fsc.annual-report.issb-scope12-assurance`, `tw.sea.article14-5.annual-financial-approval`, `tw.sea.article36.annual-financial-filing`, `tw.twse.sustainability.annual-filing`, `tw.twse.sustainability.scope12-disclosure` |
+| Financial accounting and corporate reporting | `tw.acq.art16.cost-review`, `tw.acq.art18.shortfall-review`, `tw.fsc.annual-report.issb-chapter`, `tw.fsc.financial-reports.electronic-filing`, `tw.fsc.financial-reports.endorsed-framework`, `tw.fsc.financial-reports.ordinary-comparatives`, `tw.reuse.financial-scope`, `tw.sea.article14-5.annual-financial-approval`, `tw.sea.article36.annual-financial-filing`, `us.sec.regsx.3-01.audited-balance-sheets` |
+| Sustainability and environmental management | `internal.formosa.annual-reporting.facility-lineage`, `jp.wpca.art5.new-installation-notice`, `jp.wpca.art9.installation-wait`, `tw.assurance.boundary`, `tw.assurance.criteria`, `tw.assurance.direct-verification`, `tw.assurance.document-available`, `tw.assurance.level`, `tw.assurance.period`, `tw.assurance.subject`, `tw.fsc.annual-report.issb-chapter`, `tw.fsc.annual-report.issb-scope12-assurance`, `tw.reuse.sustainability-comparability`, `tw.twse.sustainability.annual-filing`, `tw.twse.sustainability.scope12-consolidated-assurance`, `tw.twse.sustainability.scope12-disclosure`, `tw.twse.sustainability.scope12-parent-assurance`, `us.epa.ghgrp.ry2025.stationary-combustion-report` |
+| Audit, assurance, and professional ethics | `tw.assurance.boundary`, `tw.assurance.criteria`, `tw.assurance.direct-verification`, `tw.assurance.document-available`, `tw.assurance.level`, `tw.assurance.period`, `tw.assurance.subject`, `tw.fsc.annual-report.issb-scope12-assurance`, `tw.sea.article14-5.annual-financial-approval`, `tw.sea.article36.annual-financial-filing`, `tw.twse.sustainability.scope12-consolidated-assurance`, `tw.twse.sustainability.scope12-parent-assurance`, `us.sec.regsx.3-01.audited-balance-sheets` |
+| Tax and regulatory financial reporting | `tw.fsc.annual-report.issb-chapter`, `tw.fsc.financial-reports.electronic-filing`, `tw.sea.article36.annual-financial-filing`, `tw.twse.sustainability.annual-filing`, `us.epa.ghgrp.ry2025.stationary-combustion-report` |
 | Payments and financial crime controls | Source discovery |
-| Cybersecurity and operational technology | `contract.customer.release-evidence`, `eu.cra.article13.4.risk-assessment` |
+| Cybersecurity and operational technology | `contract.customer.release-evidence`, `eu.cra.article13.4.risk-assessment`, `tw.fsc.financial-reports.electronic-filing` |
 | Privacy and data governance | `eu.gdpr.article28.3.processor-instrument`, `tw.pdpa.article8.collection-notice` |
 | AI systems and automated decisions | Source discovery |
 | Software, hardware, and supplier dependencies | `contract.customer.release-evidence`, `internal.formosa.annual-reporting.facility-lineage`, `us.fcc.15.101.class-a-authorization` |
@@ -51,11 +69,11 @@ See the [Taiwan contract](research/releases/taiwan-v1.json), [company sources](c
 | Labor, human rights, and workplace safety | Source discovery |
 | Trade, customs, export controls, and sanctions | Source discovery |
 | Contracts, intellectual property, and competition | `contract.customer.release-evidence`, `eu.gdpr.article28.3.processor-instrument`, `eu.gpsr.article19.manufacturer-contact`, `eu.gpsr.article19.product-identification`, `eu.gpsr.article19.responsible-person-contact`, `eu.gpsr.article19.warnings`, `tw.pdpa.article8.collection-notice` |
-| Facilities and local operations | `us.epa.ghgrp.ry2025.stationary-combustion-report` |
+| Facilities and local operations | `jp.wpca.art5.new-installation-notice`, `jp.wpca.art9.installation-wait`, `tw.fac.use.enforcement-response`, `tw.fac.use.final-approval`, `tw.fac.use.zoning-and-dossier`, `us.epa.ghgrp.ry2025.stationary-combustion-report` |
 | Continuity, insurance, and commercial viability | Source discovery |
 
-## Verification and scope
+## Verification and open boundaries
 
-Counts refer to records in this repository. A machine review supports research use. Practitioner review, management authorization, evidence authentication, and complete applicable-law coverage each require their own records.
+Taiwan release gate T4 remains partial. Completion requires an authorized, date-matched official designation of the FY2025 and FY2026 domestic financial reporting inventories and the local IFRS S1 and S2 editions applicable to the first FY2026 reporting cohort. Practitioner review, private evidence, GRI and other taxonomy rights, and requirements outside the assessed scope also remain open. [T4 evidence requirements](cases/taiwan/law/edition-verification-requirements.json)
 
-See the [status index](STATUS.md), [benchmark](research/benchmark/README.md), [source packages](cases/investigations/README.md), [XBRL profile](adapters/xbrl/README.md), and [native profile](adapters/native/README.md).
+See the [status index](STATUS.md), [benchmark](research/benchmark/README.md), [source packages](cases/investigations/README.md), [issuer Inline XBRL profile](adapters/company_ixbrl/README.md), and [native profile](adapters/native/README.md).

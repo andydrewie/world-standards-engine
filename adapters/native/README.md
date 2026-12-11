@@ -15,6 +15,8 @@ The mapping returns the native document, its original-byte SHA-256, the selected
 
 An affirmative result represents a scoped inventory claim. Inventory completeness, issuer authenticity, runtime installation, signature validity, and the actual hash of firmware bytes require separate evidence. Additional properties, transitive dependencies, and licenses remain in the native record for inspection. The two evaluator inputs omit those details.
 
+The generic Formosa device-release scenario sends these assertions to Lean alongside its other scoped evidence. Its output retains the mapping outcomes and the native record digest. [Runtime evidence path](../../docs/RUNTIME.md#evaluation-and-evidence)
+
 ## Pinned sources
 
 The adapter vendors the upstream files from CycloneDX release 1.6. They were obtained through GitHub on 2026-12-11 and checked against the Git blob identities below. The accompanying Apache-2.0 license and OWASP attribution apply to those source files. [CycloneDX specification release commit](https://github.com/CycloneDX/specification/tree/55343ba19dee1785acf1ce9191540d5fd7b590db)

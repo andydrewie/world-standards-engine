@@ -1,6 +1,19 @@
 # Runtime contracts
 
-The assessment bridge is in [wse/service.py](../wse/service.py). The shared [record schemas](../schemas/records-v1.json) describe rule, source, interpretation, evidence, cost, scenario, and decision records. A scenario selects the proposed alternative and declares its material omissions, profiles, action date, and knowledge date. A source reference identifies a specific edition. The evaluator input and executable are identified by separate SHA-256 values.
+The Python bridge assembles a scoped assessment and sends it to the pinned Lean executable. The returned record identifies the proposed alternative, source editions, findings, and material omissions. It includes separate SHA-256 digests for the evaluator input and executable. [Scenario bridge](../wse/service.py) · [Record schemas](../schemas/records-v1.json)
+
+## Entry points
+
+| Entry point | Request and result |
+| --- | --- |
+| `python -m wse --list` | Lists the registered generic scenario IDs. |
+| `python -m wse <scenario>` and `POST /api/assess` | Run a named generic scenario with its modeled profile, alternatives, and optional overrides. The CLI can export supported WSE xBRL-JSON assessment facts with `--xbrl-output`. |
+| `python -m wse --company <issuer> --workflow <workflow>` and `POST /api/taiwan/assess` | Assess a Taiwan company workflow. The request identifies TSMC or UMC, a workflow, and any selected preset or dates. Workflows with declared inputs can accept scoped choices. The CLI can export a Markdown brief in English or Traditional Chinese. The HTTP response includes both briefs alongside the assessment. |
+| `GET /api/meta` and `GET /api/taiwan/meta` | Provide the current scenario and workflow choices to the generic explorer and Taiwan workspace. |
+
+The Taiwan workspace is available at `/taiwan` on the local explorer. Its registered workflow families share package bindings with generated coverage. Both explorer views use the structured status, evidence and citations returned by the service. [Local setup](REPOSITORY_SETUP.md#run-a-reviewed-checkout) · [HTTP implementation](../apps/explorer/server.py) · [Taiwan workbench registry](../catalog/workbench-packages.json)
+
+For workflows that declare input fields, pass explicit choices as a JSON object in `--inputs` on the CLI or at `overrides.inputs` in the HTTP request. `GET /api/taiwan/meta` exposes each workflow's accepted fields and options. The server rejects unknown fields and unsupported values. Each accepted request runs a new assessment against the selected scope. [CLI](../wse/__main__.py) · [Input validation](../wse/taiwan.py)
 
 ## Evaluation and evidence
 
@@ -8,9 +21,42 @@ The assessment bridge is in [wse/service.py](../wse/service.py). The shared [rec
 
 For the proposed alternative, an established blocking constraint gives **Blocked under assessed rules**. A material omission or unresolved applicable evaluation gives **Review required**. An unmet condition gives **Conditional**. The remaining modeled case is **Ready within assessed scope**. A separately named narrower question has its own coverage. The caller validates which registered profiles answer each question. The raw executable takes its scope from the supplied question and inputs. A narrower question still carries a coverage gap when its date precedes the pinned edition and an earlier edition remains unassessed.
 
-The release example connects the BOM product, revision, firmware version, and SHA-256 to the exact proposed configuration. The XBRL assertion supplies entity, instant, and revision. A fictional approval sidecar adds the supplier identity, applicability date, review state, digest of the same report, and fact ID. A missing artifact, wrong time, or wrong version leaves the relevant conclusion unresolved. The fixtures are fictional and contain no authenticated company evidence.
+The generic device release example matches the CycloneDX product, revision, firmware version and SHA-256 to the proposed configuration. The XBRL assertion supplies entity, instant and revision. A fictional approval sidecar identifies the supplier, applicability date, review state, report digest and fact ID. A missing artifact, wrong time or wrong version leaves the relevant conclusion unresolved. [Native evidence mapping](../adapters/native/README.md) · [WSE xBRL-JSON profile](../adapters/xbrl/README.md)
 
-The WSE xBRL-JSON profile uses Arelle in offline validation mode. An invalid concept, type, unit, period, typed dimension, unresolved taxonomy, or inconsistent duplicate fails ingestion. The decision report carries a typed decision axis and can be re-imported. Inline XBRL, xBRL-CSV, and executable XBRL Formula are future capabilities.
+The Taiwan workflow record separates observed issuer evidence and hypothetical transaction inputs. Action dates control applicability. Knowledge dates control which editions and facts can contribute. Conflicting and unverified inputs remain visible in the findings. [Issuer evidence](../cases/taiwan/companies/README.md)
+
+T4 remains partial. It requires an authorized, date-matched copy of the FSC-designated SFB inventory or a written FSC designation. The records must identify the locally recognized editions, amendments, effective dates and transition conditions for FY2025 and FY2026 domestic financial reporting and for IFRS S1 and S2 in the first cohort's FY2026 sustainability chapter. [Exact edition evidence requirements](../cases/taiwan/law/edition-verification-requirements.json)
+
+## Taiwan scoped reruns
+
+**Facility change of use** evaluates a hypothetical whole-floor conversion from a C-2 warehouse to a G-2 office in New Taipei. The baseline is **Review required** when the final record is unavailable. In the command below, interim construction consent alone leaves the proposed change **Blocked under assessed rules**. The result and Traditional Chinese brief identify the applicable approval requirement and the simulated evidence. [Source and rule bundle](../cases/investigations/facilities-local-operations-tw-change-use/bundle.json) · [Frozen cases](../cases/investigations/facilities-local-operations-tw-change-use/expected-cases.json)
+
+```sh
+python -m wse --company tsmc --workflow facility-change-of-use --variant baseline \
+  --inputs '{"permitRecord":"construction-consent"}' --language zh-Hant \
+  --brief /tmp/wse-facility-change-zh.md
+```
+
+**Assurance evidence fit** evaluates support for one requested Scope 1 assertion. TSMC's published underlying verification opinion supports its own scoped FY2025 assertion. Its fit becomes **Blocked under assessed rules** when the request changes to FY2024. UMC's underlying-opinion choice gives **Review required** because the exact signed opinion for its assertion was unavailable in the reviewed public material. The investigation and brief retain the engagement scope and rights limits. [Investigation](../cases/investigations/assurance-ethics-tw-evidence-fit/README.md) · [Source and rule bundle](../cases/investigations/assurance-ethics-tw-evidence-fit/bundle.json)
+
+```sh
+python -m wse --company tsmc --workflow assurance-evidence-fit --variant underlying \
+  --brief /tmp/wse-tsmc-assurance.md
+python -m wse --company tsmc --workflow assurance-evidence-fit --variant underlying \
+  --inputs '{"period":"fy2024"}' --brief /tmp/wse-tsmc-assurance-fy2024.md
+```
+
+## Reporting evidence
+
+| Profile | Supported behavior |
+| --- | --- |
+| [WSE xBRL-JSON](../adapters/xbrl/README.md) | Offline Arelle validation of the WSE taxonomy. The generic CLI exports a scoped status and rule count with a typed decision axis. The same profile can read that export. |
+| [U.S. issued-taxonomy xBRL-JSON](../adapters/issued_reporting/README.md) | Local offline Arelle validation of synthetic annual-reporting evidence against pinned SEC DEI and FASB US GAAP 2025 schemas. Provision the original schema dependencies before validation. |
+| [TSMC and UMC Form 20-F Inline XBRL](../adapters/company_ixbrl/README.md) | Taiwan fact reuse verifies and replays selected public facts with `frozen-processor-run`. Explicit offline revalidation uses the original SEC filings, their discoverable taxonomy sets, and the pinned SEC transforms. The Python reader labels extracted evidence from that revalidation `local-processor-run`. |
+
+The company adapter's `provision` command downloads pinned publisher artifacts into a local cache when access and use terms permit. A changed or missing original fails revalidation. The committed extracts retain the evidence from their recorded runs. The `validate` command returns processor diagnostics for a company profile. The `snapshot` command returns its pinned extract. Default company tests exercise replay and negative cases. Set `WSE_COMPANY_IXBRL_CACHE` to also run checks against the cached originals. [Local company validation](../adapters/company_ixbrl/README.md#offline-revalidation)
+
+The profile checks distinguish processor completion, diagnostics, taxonomy resolution, and source identity. Evidence fitting still depends on issuer, reporting boundary, period, currency, version, and knowledge date. The rich JSON assessment and Markdown brief retain the supporting records. The WSE xBRL-JSON export carries its two defined reporting facts. xBRL-CSV, Inline XBRL export, executable XBRL Formula, general calculation-linkbase evaluation, and EDGAR filing compliance are outside the supported profiles. [Reproduction and setup](REPOSITORY_SETUP.md#processor-and-test-modes)
 
 ## Alternatives and costs
 

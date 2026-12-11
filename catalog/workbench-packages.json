@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0.0",
+  "packages": [
+    {
+      "id": "taiwan-issuer",
+      "title": "Taiwan issuer reporting",
+      "jurisdictions": ["TW"],
+      "files": {
+        "rules": "cases/taiwan/law/rules.json",
+        "sources": "cases/taiwan/law/sources.json",
+        "interpretations": "cases/taiwan/law/interpretations.json"
+      }
+    },
+    {
+      "id": "japan-installation",
+      "title": "Japan installation",
+      "jurisdictions": ["JP"],
+      "files": {
+        "rules": "cases/taiwan/network/japan-rules.json",
+        "sources": "cases/taiwan/network/japan-sources.json",
+        "interpretations": "cases/taiwan/network/japan-interpretations.json"
+      }
+    },
+    {
+      "id": "reporting-fact-reuse",
+      "title": "Reporting fact reuse",
+      "jurisdictions": ["TW"],
+      "file": "cases/taiwan/reuse-rules.json"
+    },
+    {
+      "id": "taiwan-acquisition",
+      "title": "Taiwan related-party acquisition",
+      "jurisdictions": ["TW"],
+      "file": "cases/investigations/corporate-governance-tw-related-party/bundle.json"
+    },
+    {
+      "id": "taiwan-assurance-evidence",
+      "title": "Taiwan assurance evidence fit",
+      "jurisdictions": ["TW"],
+      "file": "cases/investigations/assurance-ethics-tw-evidence-fit/bundle.json"
+    },
+    {
+      "id": "taiwan-facility-change",
+      "title": "Taiwan facility change of use",
+      "jurisdictions": ["TW"],
+      "file": "cases/investigations/facilities-local-operations-tw-change-use/bundle.json"
+    }
+  ],
+  "groups": [
+    {"id": "reporting", "label": {"en": "Reporting and evidence", "zh-Hant": "報導與證據"}},
+    {"id": "operations", "label": {"en": "Operations and facilities", "zh-Hant": "營運與設施"}},
+    {"id": "transactions", "label": {"en": "Transactions", "zh-Hant": "交易"}}
+  ],
+  "workflows": [
+    {
+      "id": "regulatory-change",
+      "group": "reporting",
+      "alternatives": ["prepare-current", "collect-and-verify"],
+      "related": ["fact-reuse", "assurance-evidence-fit"],
+      "packages": [{"packageId": "taiwan-issuer"}]
+    },
+    {
+      "id": "fact-reuse",
+      "group": "reporting",
+      "alternatives": ["compare-both", "financial-only"],
+      "related": ["regulatory-change", "assurance-evidence-fit"],
+      "packages": [{"packageId": "reporting-fact-reuse"}]
+    },
+    {
+      "id": "cross-border-operation",
+      "group": "operations",
+      "alternatives": ["install-now", "defer-and-prepare"],
+      "related": ["related-party-acquisition", "facility-change-of-use"],
+      "packages": [
+        {"packageId": "taiwan-issuer", "rulePrefixes": ["tw.sea."]},
+        {"packageId": "japan-installation"}
+      ]
+    },
+    {
+      "id": "related-party-acquisition",
+      "group": "transactions",
+      "alternatives": ["acquire-as-proposed", "defer-acquisition"],
+      "related": ["cross-border-operation", "facility-change-of-use"],
+      "packages": [{"packageId": "taiwan-acquisition"}]
+    },
+    {
+      "id": "assurance-evidence-fit",
+      "group": "reporting",
+      "alternatives": ["reuse-assurance", "collect-scoped-assurance"],
+      "related": ["fact-reuse", "regulatory-change"],
+      "packages": [{"packageId": "taiwan-assurance-evidence"}],
+      "workflowFile": "cases/investigations/assurance-ethics-tw-evidence-fit/workflow.json"
+    },
+    {
+      "id": "facility-change-of-use",
+      "group": "operations",
+      "alternatives": ["proceed-with-change", "defer-change"],
+      "related": ["related-party-acquisition", "cross-border-operation"],
+      "packages": [{"packageId": "taiwan-facility-change"}],
+      "workflowFile": "cases/investigations/facilities-local-operations-tw-change-use/workflow.json"
+    }
+  ]
+}

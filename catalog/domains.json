@@ -9,7 +9,23 @@
       "scope": "Approvals, authority, conflicts, transactions, and board evidence.",
       "implementationStatus": "scoped-implementation",
       "executableRuleIds": [
-        "internal.formosa.annual-reporting.facility-lineage"
+        "internal.formosa.annual-reporting.facility-lineage",
+        "tw.acq.art14.valuation",
+        "tw.acq.art15.ordinary-approval",
+        "tw.acq.art15.packet",
+        "tw.acq.art15.shareholders",
+        "tw.acq.art16.cost-review",
+        "tw.acq.art18.shortfall-review",
+        "tw.acq.art31.disclosure",
+        "tw.acq.art31.records",
+        "tw.acq.art9.appraisal",
+        "tw.acq.art9.second-appraiser",
+        "tw.fsc.annual-report.issb-chapter",
+        "tw.fsc.annual-report.issb-scope12-assurance",
+        "tw.sea.article14-5.annual-financial-approval",
+        "tw.sea.article36.annual-financial-filing",
+        "tw.twse.sustainability.annual-filing",
+        "tw.twse.sustainability.scope12-disclosure"
       ],
       "scenarioIds": [
         "formosa-us-annual-reporting"
@@ -54,6 +70,11 @@
           "decisionConnection": "Check acquisition decision, control date, reporting boundary, and accounting evidence.",
           "state": "investigate"
         }
+      ],
+      "workflowIds": [
+        "regulatory-change",
+        "cross-border-operation",
+        "related-party-acquisition"
       ]
     },
     {
@@ -62,9 +83,19 @@
       "scope": "Recognition, measurement, disclosure, financial effects, and reporting boundaries.",
       "implementationStatus": "scoped-implementation",
       "executableRuleIds": [
+        "tw.acq.art16.cost-review",
+        "tw.acq.art18.shortfall-review",
+        "tw.fsc.annual-report.issb-chapter",
+        "tw.fsc.financial-reports.electronic-filing",
+        "tw.fsc.financial-reports.endorsed-framework",
+        "tw.fsc.financial-reports.ordinary-comparatives",
+        "tw.reuse.financial-scope",
+        "tw.sea.article14-5.annual-financial-approval",
+        "tw.sea.article36.annual-financial-filing",
         "us.sec.regsx.3-01.audited-balance-sheets"
       ],
       "scenarioIds": [
+        "formosa-inspection-release",
         "formosa-us-annual-reporting"
       ],
       "proofIds": [],
@@ -121,6 +152,12 @@
           "decisionConnection": "Trace which financial figures are starting inputs and which tax-specific adjustments and boundaries apply.",
           "state": "investigate"
         }
+      ],
+      "workflowIds": [
+        "regulatory-change",
+        "fact-reuse",
+        "cross-border-operation",
+        "related-party-acquisition"
       ]
     },
     {
@@ -130,6 +167,22 @@
       "implementationStatus": "scoped-implementation",
       "executableRuleIds": [
         "internal.formosa.annual-reporting.facility-lineage",
+        "jp.wpca.art5.new-installation-notice",
+        "jp.wpca.art9.installation-wait",
+        "tw.assurance.boundary",
+        "tw.assurance.criteria",
+        "tw.assurance.direct-verification",
+        "tw.assurance.document-available",
+        "tw.assurance.level",
+        "tw.assurance.period",
+        "tw.assurance.subject",
+        "tw.fsc.annual-report.issb-chapter",
+        "tw.fsc.annual-report.issb-scope12-assurance",
+        "tw.reuse.sustainability-comparability",
+        "tw.twse.sustainability.annual-filing",
+        "tw.twse.sustainability.scope12-consolidated-assurance",
+        "tw.twse.sustainability.scope12-disclosure",
+        "tw.twse.sustainability.scope12-parent-assurance",
         "us.epa.ghgrp.ry2025.stationary-combustion-report"
       ],
       "scenarioIds": [
@@ -193,6 +246,12 @@
           "decisionConnection": "Match product boundaries and measured versus estimated factors before using composition evidence for lifecycle claims.",
           "state": "investigate"
         }
+      ],
+      "workflowIds": [
+        "regulatory-change",
+        "fact-reuse",
+        "cross-border-operation",
+        "assurance-evidence-fit"
       ]
     },
     {
@@ -201,6 +260,18 @@
       "scope": "Assertions, engagement requirements, evidence, and practitioner responsibilities.",
       "implementationStatus": "scoped-implementation",
       "executableRuleIds": [
+        "tw.assurance.boundary",
+        "tw.assurance.criteria",
+        "tw.assurance.direct-verification",
+        "tw.assurance.document-available",
+        "tw.assurance.level",
+        "tw.assurance.period",
+        "tw.assurance.subject",
+        "tw.fsc.annual-report.issb-scope12-assurance",
+        "tw.sea.article14-5.annual-financial-approval",
+        "tw.sea.article36.annual-financial-filing",
+        "tw.twse.sustainability.scope12-consolidated-assurance",
+        "tw.twse.sustainability.scope12-parent-assurance",
         "us.sec.regsx.3-01.audited-balance-sheets"
       ],
       "scenarioIds": [
@@ -255,6 +326,11 @@
           "decisionConnection": "Which safeguards and review approvals address conflicts affecting an engagement?",
           "state": "investigate"
         }
+      ],
+      "workflowIds": [
+        "regulatory-change",
+        "cross-border-operation",
+        "assurance-evidence-fit"
       ]
     },
     {
@@ -263,6 +339,10 @@
       "scope": "Jurisdictional tax consequences, filing obligations, and information exchange.",
       "implementationStatus": "scoped-implementation",
       "executableRuleIds": [
+        "tw.fsc.annual-report.issb-chapter",
+        "tw.fsc.financial-reports.electronic-filing",
+        "tw.sea.article36.annual-financial-filing",
+        "tw.twse.sustainability.annual-filing",
         "us.epa.ghgrp.ry2025.stationary-combustion-report"
       ],
       "scenarioIds": [
@@ -308,6 +388,10 @@
           "decisionConnection": "Check whether origin, classification, transfer values and local tax treatment apply to the same shipment.",
           "state": "investigate"
         }
+      ],
+      "workflowIds": [
+        "regulatory-change",
+        "cross-border-operation"
       ]
     },
     {
@@ -362,7 +446,8 @@
           "decisionConnection": "Determine how payment identity records may be collected, shared, retained and accessed under the applicable regimes.",
           "state": "investigate"
         }
-      ]
+      ],
+      "workflowIds": []
     },
     {
       "id": "cybersecurity-ot",
@@ -371,7 +456,8 @@
       "implementationStatus": "scoped-implementation",
       "executableRuleIds": [
         "contract.customer.release-evidence",
-        "eu.cra.article13.4.risk-assessment"
+        "eu.cra.article13.4.risk-assessment",
+        "tw.fsc.financial-reports.electronic-filing"
       ],
       "scenarioIds": [
         "formosa-inspection-release"
@@ -440,6 +526,9 @@
             "adjudicatedCaseId": "P-19-cross-domain-bom-mismatch"
           }
         }
+      ],
+      "workflowIds": [
+        "regulatory-change"
       ]
     },
     {
@@ -509,7 +598,8 @@
           "decisionConnection": "Check whether training or inference uses personal data and which role, purpose and controls apply.",
           "state": "investigate"
         }
-      ]
+      ],
+      "workflowIds": []
     },
     {
       "id": "ai-systems",
@@ -567,7 +657,8 @@
           "decisionConnection": "Determine whether a changed model, library or inference service invalidates deployment evidence.",
           "state": "investigate"
         }
-      ]
+      ],
+      "workflowIds": []
     },
     {
       "id": "software-hardware-supply-chain",
@@ -656,7 +747,8 @@
           "decisionConnection": "A substitution can invalidate the scope of the supplier material declaration for the outgoing configuration.",
           "state": "investigate"
         }
-      ]
+      ],
+      "workflowIds": []
     },
     {
       "id": "product-safety-quality",
@@ -729,7 +821,8 @@
           "decisionConnection": "Compare the market-access test and the substance declaration against the same model, materials and date.",
           "state": "investigate"
         }
-      ]
+      ],
+      "workflowIds": []
     },
     {
       "id": "materials-circularity",
@@ -787,7 +880,8 @@
           "decisionConnection": "Determine whether declared composition changes origin, classification or market restrictions.",
           "state": "investigate"
         }
-      ]
+      ],
+      "workflowIds": []
     },
     {
       "id": "labor-human-rights",
@@ -839,7 +933,8 @@
           "decisionConnection": "Match hazard assessment, operational change and workplace duties to the permitted physical site.",
           "state": "investigate"
         }
-      ]
+      ],
+      "workflowIds": []
     },
     {
       "id": "trade-export-sanctions",
@@ -902,7 +997,8 @@
           "decisionConnection": "Assess whether counterparties and relevant locations in payment records refer to the trade transaction.",
           "state": "investigate"
         }
-      ]
+      ],
+      "workflowIds": []
     },
     {
       "id": "contracts-ip-competition",
@@ -978,7 +1074,8 @@
           "decisionConnection": "Trace authority, conflict review and transaction conditions for a proposed agreement or acquisition.",
           "state": "investigate"
         }
-      ]
+      ],
+      "workflowIds": []
     },
     {
       "id": "facilities-local-operations",
@@ -986,6 +1083,11 @@
       "scope": "Land, buildings, fire safety, utilities, permits, and site conditions.",
       "implementationStatus": "scoped-implementation",
       "executableRuleIds": [
+        "jp.wpca.art5.new-installation-notice",
+        "jp.wpca.art9.installation-wait",
+        "tw.fac.use.enforcement-response",
+        "tw.fac.use.final-approval",
+        "tw.fac.use.zoning-and-dossier",
         "us.epa.ghgrp.ry2025.stationary-combustion-report"
       ],
       "scenarioIds": [
@@ -1031,6 +1133,10 @@
           "decisionConnection": "Check whether site design or operation changes resource use, pollution controls or permit conditions.",
           "state": "investigate"
         }
+      ],
+      "workflowIds": [
+        "cross-border-operation",
+        "facility-change-of-use"
       ]
     },
     {
@@ -1080,7 +1186,8 @@
           "decisionConnection": "Link scenario inputs and estimates to the reported entity and distinguish forecasts from accounting assertions.",
           "state": "investigate"
         }
-      ]
+      ],
+      "workflowIds": []
     }
   ],
   "sourceDiscoveryPolicy": "Source entry points support research. Applicability, exact editions, acquisition and rights must be established in source and interpretation records before operational reliance."

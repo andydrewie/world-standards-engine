@@ -8,6 +8,7 @@ from .evidence import mapped_claims, resolve_fact_claims
 from .records import ROOT, canonical, digest, index_unique, load, validate
 from .review import bind_rule_reviews, relevant_reviews
 from .service import evaluate, question_rule_coverage
+from .workbench_registry import read_registry, workbench_config, workbench_navigation, workflow_bundles
 
 BASE = ROOT / "cases/taiwan"
 COMPANIES = ("tsmc", "umc")
@@ -36,9 +37,12 @@ def company_package(identifier):
 
 
 def metadata():
-    config = load(BASE / "workbench.json")
+    registry = read_registry()
+    config = workbench_config(registry)
     return {
         **config,
+        "navigation": workbench_navigation(registry),
+        "relatedWorkflows": {binding["id"]: binding.get("related", []) for binding in registry["workflows"]},
         "network": load(BASE / "network/network-v1.json"),
         "companies": [
             {"id": identifier, **company_package(identifier)["display"]}
@@ -53,28 +57,14 @@ def _indexed_bundle(bundle):
     ))
 
 
-def _records(path, key):
-    value = load(path)
-    if isinstance(value, list):
-        return value
-    return value.get(key, value.get("records", []))
-
-
-def _tw_bundle():
-    directory = BASE / "law"
-    return {key: _records(directory / f"{key}.json", key) for key in ("rules", "sources", "interpretations")}
-
-
-def _jp_bundle():
-    return {
-        key: _records(BASE / "network" / f"japan-{key}.json", key)
-        for key in ("rules", "sources", "interpretations")
-    }
-
-
 def _parameters(config, workflow, overrides):
-    overrides = overrides or {}
-    if not isinstance(overrides, dict) or set(overrides) - {"variant", "actionDate", "knowledgeDate"}:
+    if overrides is None:
+        overrides = {}
+    fields = index_unique(workflow.get("inputFields", []), "workflow input field")
+    allowed = {"variant", "actionDate", "knowledgeDate"}
+    if fields:
+        allowed.add("inputs")
+    if not isinstance(overrides, dict) or set(overrides) - allowed:
         raise ValueError("Unsupported Taiwan workbench input")
     action_default = config["nextCycleDate"] if overrides.get("variant") == "next-cycle" else config["baselineDate"]
     result = {"variant": "baseline", "actionDate": action_default, "knowledgeDate": config["baselineDate"], **overrides}
@@ -82,6 +72,13 @@ def _parameters(config, workflow, overrides):
         raise ValueError("Unsupported workflow variant")
     for key in ("actionDate", "knowledgeDate"):
         validate("date", result[key])
+    if fields:
+        values = result.setdefault("inputs", {})
+        if not isinstance(values, dict) or set(values) - fields.keys():
+            raise ValueError("Unsupported Taiwan workflow input field")
+        for identifier, value in values.items():
+            if not isinstance(value, str) or value not in {item["value"] for item in fields[identifier]["options"]}:
+                raise ValueError(f"Unsupported Taiwan workflow choice for {identifier}")
     return result
 
 
@@ -296,50 +293,54 @@ def _modify_review(workflow, interpretations, originals, knowledge):
 
 
 def assess(company_id, workflow_id, overrides=None):
-    config = load(BASE / "workbench.json")
+    registry = read_registry()
+    config = workbench_config(registry)
+    binding = index_unique(registry["workflows"], "registered workflow")[workflow_id]
     company = company_package(company_id)
     workflow = index_unique(config["workflows"], "workflow")[workflow_id]
     parameters = _parameters(config, workflow, overrides)
     knowledge, action = parameters["knowledgeDate"], parameters["actionDate"]
     operating = workflow_id == "cross-border-operation"
     reuse = workflow_id == "fact-reuse"
-    acquisition = None
+    decision_data = None
+    evidence_key = "workspace"
+    activity = "internal reported-fact reuse" if reuse else "annual issuer reporting and related approval"
     if workflow_id == "related-party-acquisition":
         from .acquisition import prepare
 
-        acquisition = prepare(company, parameters)
-    activity = "internal reported-fact reuse" if reuse else "annual issuer reporting and related approval"
-    if acquisition:
+        decision_data = prepare(company, parameters)
+        evidence_key = "acquisition"
         activity = "hypothetical direct asset acquisition"
+    elif workflow_id == "facility-change-of-use":
+        from .facility_change import prepare
+
+        decision_data = prepare(company, parameters)
+        activity = "hypothetical change of building use"
+    elif workflow_id == "assurance-evidence-fit":
+        from .assurance_fit import prepare
+
+        decision_data = prepare(company, parameters)
+        activity = "scope comparison for a climate assurance assertion"
     context = [{"id": "tw-issuer", "jurisdiction": "TW", "actor": company["taiwanIssuer"],
                 "activity": activity}]
-    if acquisition:
-        bundle = acquisition["bundle"]
-    elif reuse:
-        bundle = load(BASE / "reuse-rules.json")
-    else:
-        bundle = _tw_bundle()
-    bundles = [bundle]
+    bundles = workflow_bundles(workflow_id, registry)
     if operating:
         context.append({"id": "jp-installer", "jurisdiction": "JP",
                         "actor": company["japanFacility"]["operator"], "facility": company["japanFacility"],
                         "activity": "hypothetical specified-facility installation"})
-        bundles.append(_jp_bundle())
     originals, sources, interpretations = [], {}, {}
     for bundle in bundles:
         rules, registrations, readings = _indexed_bundle(bundle)
         originals.extend(rules)
         sources.update(registrations)
         interpretations.update(deepcopy(readings))
-    if operating:
-        originals = [rule for rule in originals if "JP" in rule["profiles"] or rule["id"].startswith("tw.sea.")]
     if parameters["variant"] == "uncertain-exemption":
         _modify_review(workflow_id, interpretations, originals, knowledge)
     listing_sources = load(BASE / "law/issuer-listings.json")["sources"]
     for source in [*company["sources"], *listing_sources]:
         sources[source["id"]] = source
-    if acquisition:
-        sources.update({source["id"]: source for source in acquisition["sources"]})
+    if decision_data:
+        sources.update({source["id"]: source for source in decision_data["sources"]})
     localized = {
         "jp.wpca.art5.new-installation-notice": "第5條　特定設施裝設申報",
         "jp.wpca.art9.installation-wait": "第9條　裝設等待期與縮短核准",
@@ -357,11 +358,11 @@ def assess(company_id, workflow_id, overrides=None):
         for entry in context
     }
     gaps = list(dict.fromkeys(gap for coverage in intended.values() for gap in coverage["gaps"]))
-    if acquisition:
-        gaps.extend(acquisition["gaps"])
-    if not acquisition and action < config["fiscalYearEnd"]:
+    if decision_data:
+        gaps.extend(decision_data["gaps"])
+    if not decision_data and action < config["fiscalYearEnd"]:
         gaps.append("The selected action predates this FY2025 reporting scope.")
-    if not acquisition and not reuse and action >= "2028-01-01":
+    if not decision_data and not reuse and action >= "2028-01-01":
         gaps.append("The Taiwan issuer rules are pinned to the FY2025 and FY2026 workflows. The 2028 edition or cycle is unassessed.")
     if workflow_id == "regulatory-change" and action < "2026-05-18":
         gaps.append("The earlier standalone Taiwan sustainability edition is outside this evaluation profile.")
@@ -383,21 +384,17 @@ def assess(company_id, workflow_id, overrides=None):
         comparison, report_claims = _comparability(company, report, parameters)
     else:
         report, comparison, report_claims = None, None, []
-    alternative_ids = {
-        "regulatory-change": ("prepare-current", "collect-and-verify"),
-        "fact-reuse": ("compare-both", "financial-only"),
-        "cross-border-operation": ("install-now", "defer-and-prepare"),
-        "related-party-acquisition": ("acquire-as-proposed", "defer-acquisition"),
-    }[workflow_id]
+    alternative_ids = binding["alternatives"]
+    labels = config.get("workflowLabels", {}).get(workflow_id, config["labels"])
     alternatives, resolutions = [], {}
-    declarations = _scope_claims(company, knowledge)
-    if acquisition:
+    declarations = [] if decision_data and evidence_key == "workspace" else _scope_claims(company, knowledge)
+    if decision_data and evidence_key == "acquisition":
         public_issuer = "tw.issuer.publiclyIssuedSecurities"
         declarations = [{public_issuer: group[public_issuer]} for group in declarations
                         if public_issuer in group and action >= group[public_issuer][0].get("knownBy", "9999-12-31")]
     for identifier in alternative_ids:
-        if acquisition:
-            hypothetical = acquisition["claims"][identifier]
+        if decision_data:
+            hypothetical = decision_data["claims"][identifier]
         else:
             assumptions = _activity_claims(workflow_id, identifier, parameters)
             hypothetical = []
@@ -408,7 +405,7 @@ def assess(company_id, workflow_id, overrides=None):
                     actionDate=action, recordedAt=knowledge, actor=active_context["actor"],
                     facilityId=active_context.get("facility", {}).get("facilityId"), configurationVersion=company["version"]))
         facts, resolution = resolve_fact_claims(*declarations, *report_claims, *hypothetical)
-        alternatives.append({"id": identifier, "label": config["labels"][identifier][0], "facts": facts, "costs": []})
+        alternatives.append({"id": identifier, "label": labels[identifier][0], "facts": facts, "costs": []})
         resolutions[identifier] = resolution
     query = {
         "schemaVersion": "1.0.0", "decisionId": f"{company_id}-{workflow_id}",
@@ -429,8 +426,10 @@ def assess(company_id, workflow_id, overrides=None):
                if outcome["evaluation"] not in ("satisfied", "not-applicable")
                and (pair := config["actions"].get(outcome["ruleId"]))]
     for option in result["alternatives"]:
-        simulated = bool(acquisition) or operating or option["id"] == "collect-and-verify" or parameters["variant"] != "baseline"
-        option["evidenceMode"] = "hypothetical" if simulated else "public-evidence"
+        simulated = (decision_data.get("hypothetical", True) if decision_data else
+                     (operating or option["id"] == "collect-and-verify" or parameters["variant"] != "baseline"))
+        mode = "hypothetical" if simulated else "public-evidence"
+        option["evidenceMode"] = decision_data.get("evidenceModes", {}).get(option["id"], mode) if decision_data else mode
     relevant = relevant_reviews(result, reviews, bound)
     deps = [
         {"kind": "interpretation-review", "id": identifier, "version": revision["version"]}
@@ -466,7 +465,7 @@ def assess(company_id, workflow_id, overrides=None):
         "evidence": {
             "report": report, "comparison": comparison, "factResolution": resolutions,
             "missingInternal": company.get("missingInternalEvidence", []),
-            **({"acquisition": acquisition["evidence"]} if acquisition else {}),
+            **({evidence_key: decision_data["evidence"]} if decision_data else {}),
         },
         "provenance": {
             "sources": {
@@ -482,7 +481,8 @@ def assess(company_id, workflow_id, overrides=None):
             "en": "Project or preparation costs need scoped estimates from the responsible parties.",
             "zh-Hant": "專案或申報準備成本須由各負責單位就適用範圍估算。",
         },
-        "hypothetical": bool(acquisition) or operating or parameters["variant"] not in {"baseline", "financial-only"},
+        "hypothetical": (decision_data.get("hypothetical", True) if decision_data else
+                         (operating or parameters["variant"] not in {"baseline", "financial-only"})),
         "changeImpact": changes,
         "verification": {"proofScope": "One Lean evaluator and the retained scoped proof targets",
                          "evidenceQuality": "Public issuer statements alongside explicit hypothetical and missing evidence",
@@ -580,7 +580,8 @@ def decision_brief(result, language="en"):
     for scope in result["scope"]["legalContexts"]:
         sections.append(f'- {scope["jurisdiction"]} · {scope["actor"]} · {scope.get("facility", {}).get("facilityId", scope["id"])}')
     sections.extend(("", "## 要求與行動" if zh else "## Requirements and actions"))
-    alternatives = load(BASE / "workbench.json")["labels"]
+    config = workbench_config()
+    alternatives = config.get("workflowLabels", {}).get(result["workflowId"], config["labels"])
     interpretations = result["provenance"]["interpretations"]
     for option in result["alternatives"]:
         sections.append(f'\n### {alternatives[option["id"]][i]} · {status(option["status"])}')
@@ -606,12 +607,13 @@ def decision_brief(result, language="en"):
         if sustainability:
             sections.extend(_sustainability_brief(sustainability, language))
     acquisition = result["evidence"].get("acquisition")
+    workspace = result["evidence"].get("workspace")
+    kind_labels = {
+        "public-evidence": ("Public issuer evidence", "公開發行人證據"),
+        "hypothetical": ("Hypothetical", "假設"), "missing": ("Evidence needed", "待補證據"),
+        "derived": ("Calculated from scoped inputs", "依範圍內資料計算"),
+    }
     if acquisition:
-        kind_labels = {
-            "public-evidence": ("Public issuer evidence", "公開發行人證據"),
-            "hypothetical": ("Hypothetical", "假設"), "missing": ("Evidence needed", "待補證據"),
-            "derived": ("Calculated from scoped inputs", "依範圍內資料計算"),
-        }
         sections.extend(("", f'## {acquisition["title"][language]}', "",
                          f'{"交易條件版本" if zh else "Transaction terms"} · {acquisition["termsId"]}'))
         for key, heading in (("inputs", ("Transactional and public evidence", "交易與公開證據")),
@@ -625,6 +627,17 @@ def decision_brief(result, language="en"):
                 if item.get("sourceId"):
                     lines.append(f'  - {item["sourceId"]}')
                 sections.extend(lines)
+    if workspace:
+        sections.extend(("", f'## {workspace["title"][language]}', ""))
+        for section in workspace["sections"]:
+            sections.extend((f'### {section["title"][language]}', ""))
+            for row in section["rows"]:
+                kind = kind_labels.get(row["kind"], (row["kind"], row["kind"]))[i]
+                reference = row.get("sourceId")
+                source = result["provenance"]["sources"].get(reference)
+                link = f' · [{reference}]({source["url"]})' if source else ""
+                sections.append(f'- {row["label"][language]} · {row["value"][language]} · {kind}{link}')
+            sections.append("")
     if result["changeImpact"]:
         sections.extend(("", "## 法規變動證據" if zh else "## Regulatory change evidence"))
         for change in result["changeImpact"]:
@@ -644,6 +657,6 @@ def decision_brief(result, language="en"):
             use = "已連結的證據" if use == "bound-evidence" else "登錄參考"
         sections.append(f'- {source["id"]} · {label} · {source["version"]} · {use} · {source["url"]}')
     sections.extend(("", f'Lean SHA-256 {result["evaluator"]["binarySha256"]}', ""))
-    if acquisition:
+    if acquisition or workspace:
         sections.extend((f'{"評估輸入 SHA-256" if zh else "Evaluator input SHA-256"} {result["evaluator"]["inputSha256"]}', ""))
     return "\n".join(sections)

@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "1.0.0",
+  "investigation": "WSE-027",
+  "fiscalPeriod": {
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+  },
+  "observedOn": "2026-12-11",
+  "companies": [
+    {
+      "companyId": "tsmc",
+      "issuerEntityId": "tsmc-taiwan-issuer",
+      "underlyingSourceId": "wse.src.tw.assurance.tsmc-2025-ghg-statement",
+      "claim": {
+        "sourceId": "tsmc-sustainability-fy2025-en",
+        "locator": "p. 97, Note 1 and p. 102, Scope 1 quantity",
+        "kind": "issuer-report-cross-reference",
+        "factId": "tsmc-scope1-2025",
+        "amount": "2196516",
+        "boundaryId": "tsmc-dnv-2025-annex-a-39-sites-22-subsidiaries",
+        "boundary": {
+          "en": "DNV Annex A · 39 parent operating sites and 22 consolidated subsidiaries",
+          "zh-Hant": "DNV 附錄 A 所列母公司 39 個營運場址及 22 家合併子公司"
+        },
+        "basis": {
+          "en": "DNV listed-site assertion, with the matching reported number cross-referenced",
+          "zh-Hant": "採用 DNV 所列場址的聲明，並交叉核對報告中的相同數值"
+        }
+      },
+      "umbrella": {
+        "sourceId": "tsmc-sustainability-fy2025-en",
+        "entityId": "tsmc-taiwan-issuer",
+        "period": ["2025-01-01", "2025-12-31"],
+        "locator": "printed p. 236, DNV-2026-ASR-850652, “Scope and approach” and date block",
+        "issuedOn": "2026-07-21",
+        "reportId": "DNV-2026-ASR-850652",
+        "provider": "DNV",
+        "procedure": "ISAE 3000 (Revised) / DNV Verisustain",
+        "level": "limited",
+        "subject": "sustainability-report",
+        "direct": false,
+        "limitation": {
+          "en": "The sustainability-report engagement excludes GHG verification. It refers to separate opinions for that work.",
+          "zh-Hant": "永續報告書確信不涵蓋溫室氣體查證。該工作另有查證意見。"
+        }
+      },
+      "underlying": {
+        "sourceId": "wse.src.tw.assurance.tsmc-2025-ghg-statement",
+        "entityId": "tsmc-taiwan-issuer",
+        "period": ["2025-01-01", "2025-12-31"],
+        "boundaryId": "tsmc-dnv-2025-annex-a-39-sites-22-subsidiaries",
+        "unit": "tCO2e",
+        "locator": "PDF pp. 1–2, verification criteria and quantified totals, and Annex A",
+        "issuedOn": "2026-10-01",
+        "reportId": "C882931-2025-AG-TWN-DNV-Rev.1",
+        "provider": "DNV",
+        "procedure": "ISO 14064-3:2019",
+        "criteria": "ISO 14064-1:2018",
+        "level": "reasonable",
+        "subject": "scope1-emissions",
+        "direct": true,
+        "amount": "2196516",
+        "basis": {
+          "en": "The signed opinion specifies reasonable assurance for Scope 1 and 2. Its Scope 3 conclusion uses limited assurance.",
+          "zh-Hant": "簽署的查證意見明列範疇一、二為合理確信。範疇三採有限確信。"
+        }
+      }
+    },
+    {
+      "companyId": "umc",
+      "issuerEntityId": "umc-taiwan-issuer",
+      "claim": {
+        "sourceId": "umc-sustainability-fy2025-en",
+        "locator": "printed p. 104 (PDF p. 105) and Appendix printed p. 213 (PDF p. 214), 2025 inventory",
+        "kind": "issuer-reported-figure",
+        "factId": "umc-scope1-group-2025",
+        "amount": "435398",
+        "boundaryId": "umc-reported-parent-and-fy2025-subsidiaries",
+        "boundary": {
+          "en": "Parent and all consolidated subsidiaries in the FY2025 greenhouse-gas disclosure",
+          "zh-Hant": "2025 年溫室氣體揭露之母公司及全體合併子公司"
+        },
+        "basis": {
+          "en": "The issuer identifies third-party verification for the disclosed group data. The scoped originals have not been acquired.",
+          "zh-Hant": "發布者指出集團揭露資料經第三方查證，目前未取得相應查證意見原件。"
+        }
+      },
+      "umbrella": {
+        "sourceId": "umc-sustainability-assurance-fy2025",
+        "entityId": "umc-taiwan-issuer",
+        "period": ["2025-01-01", "2025-12-31"],
+        "locator": "PDF p. 1, engagement description; p. 2, “Limitations”; p. 4, signature",
+        "issuedOn": "2026-06-02",
+        "reportId": "SGS UMC FY2025 · signed 2026-06-02",
+        "provider": "SGS Taiwan",
+        "procedure": "AA1000AS v3 Type 2",
+        "level": "AA1000AS Type 2 High",
+        "subject": "sustainability-report",
+        "direct": false,
+        "limitation": {
+          "en": "For emissions assured by others, SGS checked transcription from the other source and did not check the underlying data back to source.",
+          "zh-Hant": "對其他機構查證的排放資料，SGS 確認轉載，未回查原始排放資料。"
+        }
+      }
+    }
+  ],
+  "standards": [
+    {
+      "sourceId": "wse.src.tw.assurance.isae3000",
+      "usage": "Public bibliographic record. Its identifier does not establish statutory adoption or equivalence."
+    },
+    {
+      "sourceId": "wse.src.tw.assurance.aa1000as",
+      "usage": "Public bibliographic record. Its identifier does not establish statutory adoption or equivalence."
+    },
+    {
+      "sourceId": "wse.src.tw.assurance.iso14064-3",
+      "usage": "Public bibliographic record. Its identifier does not establish statutory adoption or equivalence."
+    }
+  ],
+  "targetPolicy": {
+    "requiredProcedure": "ISO 14064-3:2019",
+    "requiredInventoryCriteria": "ISO 14064-1:2018",
+    "purpose": "Exact engagement matching policy for the selected research question. No legal adoption or cross-scheme assurance equivalence is inferred."
+  }
+}

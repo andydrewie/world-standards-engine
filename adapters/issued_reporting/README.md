@@ -16,6 +16,8 @@ python -m unittest discover -s tests/issued_reporting -v
 
 Set `WSE_ISSUED_TAXONOMY_CACHE` to a writable cache directory for all three commands when using an isolated environment. `provision` fetches the nine exact issuer documents over HTTPS. An offline environment can use a cache populated separately with those same publisher files. Validation rechecks the pinned bytes and loads them in a fresh processor cache. Any unavailable or changed file yields a structured diagnostic and leaves the report unavailable as evidence.
 
+The hosted job provisions these schema dependencies before running the shared verification script. Each synthetic report in this profile is checked through Arelle. The Taiwan workbench has a separate company Inline XBRL profile with pinned extract replay and optional original-filing revalidation. [Hosted verification](../../.github/workflows/verify.yml) · [Company Inline XBRL](../company_ixbrl/README.md)
+
 ## Evidence and scope
 
 The narrow profile validates xBRL-JSON reports using the two published element schemas and their pinned dependencies. Arelle confirms concept, allowed period, unit, and dimensional-member semantics within this profile. The downstream assessment separately considers evidence of consolidated statements, statement dates, audit coverage, and interpretation scope. EDGAR submission rules, extensions, complete presentation and calculation linkbases, and audit authentication remain outside this profile.

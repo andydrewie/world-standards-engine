@@ -1,5 +1,11 @@
 # Execution status
 
+## Taiwan enterprise research campaign
+
+Work is tracked on `codex/world-standards-engine-mission` in the existing [draft PR #1](https://github.com/andydrewie/world-standards-engine/pull/1). The campaign starts from the verified acquisition publication at `f417173`. It integrates the four existing workflows, verifies two candidate investigations, and aligns the runtime, coverage, documentation and visitor presentation. [Frozen campaign contract](research/releases/taiwan-enterprise-campaign-v1.json) · [Task queue](research/tasks.jsonl)
+
+The official FSC edition evidence needed for T4 stays partial. Source-use permissions, practitioner review and authenticated private transaction records have separate dependencies. [Edition requirements](cases/taiwan/law/edition-verification-requirements.json)
+
 The Taiwan enterprise release is on `codex/world-standards-engine-mission` in [draft PR #1](https://github.com/andydrewie/world-standards-engine/pull/1). The implementation checkpoint is [`ded9172`](https://github.com/andydrewie/world-standards-engine/commit/ded9172b60afb07a0d7384bfb66c9b6936231ccb). It builds on `d41c98a` and retains the prior proof targets and release results. [Capability contract](research/releases/taiwan-v1.json) · [Evidence matrix](research/releases/taiwan-v1-matrix.md)
 
 ## WSE-024 Taiwan related-party asset acquisition

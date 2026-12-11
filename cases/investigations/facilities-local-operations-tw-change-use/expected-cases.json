@@ -1,0 +1,174 @@
+{
+  "schemaVersion": "1.0.0",
+  "taskId": "WSE-039",
+  "frozenAgainst": "08658e0",
+  "actionDate": "2026-12-11",
+  "knowledgeDate": "2026-12-11",
+  "basis": "Independent expectations from Building Act Articles 73 and 91, Regulations Articles 3 and 9 and scoped fictional evidence. An unverified document supports review, while a confirmed lack of final city authorization blocks a covered switch. Historical corrective obligations follow the recorded occurrence across alternatives.",
+  "cases": [
+    {
+      "id": "missing-private-record",
+      "companyId": "tsmc",
+      "variant": "baseline",
+      "inputs": {},
+      "expectedProposed": "review-required",
+      "expectedDeferred": "ready-within-assessed-scope",
+      "ruleId": "tw.fac.use.final-approval",
+      "expectedRule": "unresolved"
+    },
+    {
+      "id": "date-and-building-matched-record",
+      "companyId": "umc",
+      "variant": "baseline",
+      "inputs": {
+        "permitRecord": "issued"
+      },
+      "expectedProposed": "ready-within-assessed-scope",
+      "expectedDeferred": "ready-within-assessed-scope",
+      "ruleId": "tw.fac.use.final-approval",
+      "expectedRule": "satisfied"
+    },
+    {
+      "id": "interim-construction-consent",
+      "companyId": "tsmc",
+      "variant": "baseline",
+      "inputs": {
+        "permitRecord": "construction-consent"
+      },
+      "expectedProposed": "blocked-under-assessed-rules",
+      "expectedDeferred": "ready-within-assessed-scope",
+      "ruleId": "tw.fac.use.final-approval",
+      "expectedRule": "blocked"
+    },
+    {
+      "id": "definitive-absence",
+      "companyId": "umc",
+      "variant": "baseline",
+      "inputs": {
+        "permitRecord": "not-issued"
+      },
+      "expectedProposed": "blocked-under-assessed-rules",
+      "expectedDeferred": "ready-within-assessed-scope",
+      "ruleId": "tw.fac.use.final-approval",
+      "expectedRule": "blocked"
+    },
+    {
+      "id": "wrong-building",
+      "companyId": "umc",
+      "variant": "baseline",
+      "inputs": {
+        "permitRecord": "wrong-building"
+      },
+      "expectedProposed": "review-required",
+      "expectedDeferred": "ready-within-assessed-scope",
+      "ruleId": "tw.fac.use.final-approval",
+      "expectedRule": "unresolved"
+    },
+    {
+      "id": "same-use-no-physical-works",
+      "companyId": "tsmc",
+      "variant": "baseline",
+      "inputs": {
+        "proposedUse": "warehouse"
+      },
+      "expectedProposed": "ready-within-assessed-scope",
+      "expectedDeferred": "ready-within-assessed-scope",
+      "ruleId": "tw.fac.use.final-approval",
+      "expectedRule": "not-applicable"
+    },
+    {
+      "id": "unresolved-city-exception",
+      "companyId": "umc",
+      "variant": "exemption-unresolved",
+      "inputs": {
+        "permitRecord": "issued"
+      },
+      "expectedProposed": "review-required",
+      "expectedDeferred": "ready-within-assessed-scope",
+      "ruleId": "tw.fac.use.final-approval",
+      "expectedRule": "unresolved"
+    },
+    {
+      "id": "unsupported-site-authority",
+      "companyId": "tsmc",
+      "variant": "baseline",
+      "inputs": {
+        "siteJurisdiction": "unsupported"
+      },
+      "expectedProposed": "review-required",
+      "expectedDeferred": "review-required"
+    },
+    {
+      "id": "prior-use-still-enforcement-relevant",
+      "companyId": "umc",
+      "variant": "operation-started",
+      "inputs": {},
+      "expectedProposed": "blocked-under-assessed-rules",
+      "expectedDeferred": "conditional",
+      "ruleId": "tw.fac.use.enforcement-response",
+      "expectedRule": "condition-unmet",
+      "expectedDeferredRule": "condition-unmet"
+    },
+    {
+      "id": "exact-500-square-metres-is-not-exempt",
+      "companyId": "tsmc",
+      "variant": "baseline",
+      "inputs": {
+        "permitRecord": "not-issued"
+      },
+      "expectedProposed": "blocked-under-assessed-rules",
+      "expectedDeferred": "ready-within-assessed-scope",
+      "ruleId": "tw.fac.use.final-approval",
+      "expectedRule": "blocked"
+    },
+    {
+      "id": "499-square-metres-with-planning-confirmation",
+      "companyId": "umc",
+      "variant": "small-scale-exempt",
+      "inputs": {
+        "permitRecord": "not-issued"
+      },
+      "expectedProposed": "ready-within-assessed-scope",
+      "expectedDeferred": "ready-within-assessed-scope",
+      "ruleId": "tw.fac.use.final-approval",
+      "expectedRule": "not-applicable"
+    },
+    {
+      "id": "approval-after-proposed-action",
+      "companyId": "tsmc",
+      "variant": "baseline",
+      "actionDate": "2026-11-30",
+      "inputs": {
+        "permitRecord": "issued"
+      },
+      "expectedProposed": "review-required",
+      "expectedDeferred": "ready-within-assessed-scope",
+      "ruleId": "tw.fac.use.final-approval",
+      "expectedRule": "unresolved"
+    },
+    {
+      "id": "approval-outside-knowledge-window",
+      "companyId": "umc",
+      "variant": "baseline",
+      "knowledgeDate": "2026-11-30",
+      "inputs": {
+        "permitRecord": "issued"
+      },
+      "expectedProposed": "review-required",
+      "expectedDeferred": "ready-within-assessed-scope",
+      "ruleId": "tw.fac.use.final-approval",
+      "expectedRule": "unresolved"
+    },
+    {
+      "id": "unreviewed-future-edition",
+      "companyId": "umc",
+      "variant": "baseline",
+      "actionDate": "2027-01-01",
+      "inputs": {
+        "permitRecord": "issued"
+      },
+      "expectedProposed": "review-required",
+      "expectedDeferred": "review-required"
+    }
+  ]
+}

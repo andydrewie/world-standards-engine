@@ -7,6 +7,12 @@ body { margin: 0; }
 .tw-layout { max-width: 1440px; margin: auto; padding: clamp(1rem, 4vw, 3rem); display: grid; grid-template-columns: minmax(240px, 285px) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.2rem); align-items: start; }
 .controls, .panel, .option { background: white; border: 1px solid #dbe3ef; border-radius: 14px; padding: 1rem; min-width: 0; }
 .controls h2 { margin-top: 0; }
+.controls fieldset { min-width: 0; padding: .65rem .7rem 0; margin: 0 0 .9rem; border: 1px solid #dbe3ef; border-radius: 8px; }
+.controls legend { padding: 0 .18rem; font-size: .84rem; font-weight: 700; }
+.workflow-nav { margin-top: .95rem; padding-top: .8rem; border-top: 1px solid #dbe3ef; }
+.workflow-nav h3 { margin: 0 0 .4rem; font-size: .84rem; }
+#tw-workflow-links { display: flex; align-items: flex-start; flex-direction: column; gap: .3rem; }
+.workflow-nav button { width: 100%; min-height: 2.25rem; padding: .3rem .55rem; border-color: #c8d9ee; color: #174585; background: #edf4fd; text-align: start; font-size: .8rem; line-height: 1.45; }
 label { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; margin: 0 0 .9rem; font-weight: 650; font-size: .9rem; }
 select, input, button { font: inherit; min-width: 0; }
 select, input { width: 100%; min-height: 2.5rem; padding: .4rem; border: 1px solid #aebed1; border-radius: 6px; background: white; color: #16273f; }
@@ -47,7 +53,7 @@ small, .trace { color: #48617e; }
 .acquisition-value { font-size: .92rem; line-height: 1.5; }
 .acquisition-row-context { display: flex; flex-wrap: wrap; gap: .2rem .55rem; align-items: baseline; font-size: .75rem; color: #48617e; }
 .acquisition-kind { font-weight: 700; }
-.acquisition-row[data-acquisition-kind="missing"], .acquisition-row[data-acquisition-state="unknown"] { border-color: #e4cf92; background: #fff9e9; }
+.acquisition-row[data-acquisition-kind="missing"], .acquisition-row[data-acquisition-state="unknown"], .acquisition-row[data-workspace-kind="missing"], .acquisition-row[data-workspace-state="unknown"] { border-color: #e4cf92; background: #fff9e9; }
 .acquisition-comparison { font-size: .78rem; margin-top: .2rem; }
 .acquisition-comparison p { margin: .2rem 0; color: #48617e; }
 .acquisition-trace dd { font: .8rem ui-monospace, monospace; margin-bottom: .8rem; }

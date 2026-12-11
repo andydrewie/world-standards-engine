@@ -25,6 +25,9 @@ python -m tests.benchmark.taiwan_workflows --scope
 python -m tests.benchmark.taiwan_acquisition --numbers
 python -m tests.benchmark.taiwan_acquisition --deferral
 python -m tests.benchmark.taiwan_acquisition
+python -m tests.benchmark.taiwan_enterprise_workspace
+PYTHONPATH=. python cases/investigations/facilities-local-operations-tw-change-use/verify.py
+PYTHONPATH=. python cases/investigations/assurance-ethics-tw-evidence-fit/verify.py
 python tests/benchmark/run.py --lock cases/taiwan/network/japan-benchmark-lock-v1.json
 python -m operations.taiwan_replay
 python -m tests.explorer.check_review
@@ -32,3 +35,4 @@ python -m tests.explorer.check "$@"
 python -m tests.explorer.check_reporting "$@"
 python -m tests.explorer.check_taiwan "$@"
 python -m tests.explorer.check_taiwan_acquisition "$@"
+python -m tests.explorer.check_taiwan_workspace "$@"

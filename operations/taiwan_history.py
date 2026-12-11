@@ -10,7 +10,8 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from operations.journal import Journal
-from wse.records import canonical, load
+from wse.records import canonical, decode_json, load
+from wse.workbench_registry import workbench_ids
 from wse.taiwan import BASE, COMPANIES, assess
 
 
@@ -182,9 +183,10 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     issue = commands.add_parser("issue")
     issue.add_argument("company", choices=COMPANIES)
-    issue.add_argument("workflow", choices=("regulatory-change", "fact-reuse", "cross-border-operation", "related-party-acquisition"))
+    issue.add_argument("workflow", choices=workbench_ids())
     for name in ("variant", "action-date", "knowledge-date"):
         issue.add_argument(f"--{name}")
+    issue.add_argument("--inputs", metavar="JSON", help="Explicit choice fields for the selected workflow.")
     inspect = commands.add_parser("inspect")
     inspect.add_argument("assessment_hash")
     inspect.add_argument("--as-of")
@@ -210,6 +212,11 @@ def main():
             parameters = {key: value for key, value in {
                 "variant": args.variant, "actionDate": args.action_date, "knowledgeDate": args.knowledge_date,
             }.items() if value is not None}
+            if args.inputs is not None:
+                try:
+                    parameters["inputs"] = decode_json(args.inputs)
+                except ValueError as exc:
+                    parser.error(str(exc))
             result = {"assessmentHash": history.issue(args.company, args.workflow, parameters)}
         case "inspect":
             result = history.inspect(args.assessment_hash, as_of=args.as_of)

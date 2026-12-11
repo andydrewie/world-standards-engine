@@ -21,7 +21,7 @@ Arelle runs offline with its bundled base taxonomies and Unit Type Registry enab
 
 `read_report(path)` returns normalized assertions and validation provenance, or raises `XbrlValidationError` with the structured validation record. `validate_report(path)` returns that validation record even when the report is invalid. `write_result(assessment, path)` exports the two assessment facts and returns their validation record. The caller supplies `decisionId`, `reportingEntity` with its `scheme` and `identifier`, `actionDate`, `status`, and alternative findings. The caller retains the assessment record, which carries its legal scope, prerequisites, and support.
 
-The supported format is xBRL-JSON with this WSE taxonomy. Existing official taxonomies, extension fact metadata, footnotes, composite units, xBRL-CSV, Inline XBRL, Formula, and calculation-linkbase processing remain outside this profile. The supported duplicate behavior applies to the chosen OIM feature. It does not combine or correct reported facts.
+This profile covers xBRL-JSON with the WSE taxonomy and single-measure units. Its duplicate handling preserves distinct facts for a caller's explicit resolution policy. Footnotes and extension fact metadata remain outside this profile. Official SEC and FASB xBRL-JSON fixtures and the two pinned company Inline XBRL filings have their own profiles. The shared runtime guide records output limits and unimplemented XBRL formats. [U.S. issued-taxonomy profile](../issued_reporting/README.md) · [Company Inline XBRL profile](../company_ixbrl/README.md) · [Reporting evidence modes](../../docs/RUNTIME.md#reporting-evidence)
 
 ## Verification
 

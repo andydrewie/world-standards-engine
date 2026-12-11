@@ -14,6 +14,15 @@ const words = {
     assurance: "Common assurance scope", assuranceEvidenced: "Evidence on file", assuranceRequired: "Evidence required",
     period: "Reporting period", boundary: "Reporting boundary", method: "Measurement method", evidenceType: "Evidence type",
     companyDisclosed: "Company disclosure", analystDerived: "Analyst calculation from disclosed values",
+    acquisitionHypothetical: "Hypothetical transaction",
+    acquisitionContext: "The selected company supplies issuer context. The proposed transaction and its internal records are fictional.",
+    acquisitionInputs: "Transaction and issuer inputs", acquisitionThresholds: "Thresholds by rule",
+    acquisitionTiming: "Timing and evidence", acquisitionSource: "Source", acquisitionTrace: "Evaluator trace",
+    acquisitionTerms: "Transaction terms", acquisitionInputHash: "Lean input SHA-256", acquisitionBinaryHash: "Lean binary SHA-256",
+    acquisitionPublic: "Public evidence", acquisitionAssumed: "Hypothetical", acquisitionMissing: "Missing evidence",
+    acquisitionDerived: "Derived from recorded inputs", acquisitionYes: "Yes", acquisitionNo: "No", acquisitionUnknown: "Unresolved",
+    acquisitionPeriod: "Period end", acquisitionPrecision: "Reported increment", acquisitionCalculation: "Comparison details",
+    acquisitionArticles: "Articles", acquisitionMinimum: "Minimum-side comparison", acquisitionMaximum: "Maximum-side comparison",
   },
   "zh-Hant": {
     banner: "臺灣企業研究", inputs: "決策輸入", company: "公司", workflow: "工作流程",
@@ -26,6 +35,15 @@ const words = {
     assurance: "共同確信範圍", assuranceEvidenced: "已有證據", assuranceRequired: "待補證據",
     period: "報導期間", boundary: "報導邊界", method: "衡量方法", evidenceType: "證據類型",
     companyDisclosed: "公司揭露", analystDerived: "分析者依公司揭露數值計算",
+    acquisitionHypothetical: "假設交易",
+    acquisitionContext: "所選公司僅提供發行人背景。擬議交易及其內部文件均為假設。",
+    acquisitionInputs: "交易與發行人資料", acquisitionThresholds: "各條文的門檻",
+    acquisitionTiming: "時序與證據", acquisitionSource: "來源", acquisitionTrace: "評估器追溯資料",
+    acquisitionTerms: "交易條件", acquisitionInputHash: "Lean 輸入 SHA-256", acquisitionBinaryHash: "Lean 執行檔 SHA-256",
+    acquisitionPublic: "公開證據", acquisitionAssumed: "假設", acquisitionMissing: "缺少證據",
+    acquisitionDerived: "依已記錄資料推得", acquisitionYes: "是", acquisitionNo: "否", acquisitionUnknown: "待釐清",
+    acquisitionPeriod: "期末日", acquisitionPrecision: "報導精度", acquisitionCalculation: "比較計算明細",
+    acquisitionArticles: "條文", acquisitionMinimum: "下限比較", acquisitionMaximum: "上限比較",
   },
 };
 const statuses = {
@@ -102,11 +120,11 @@ function disclosure(title) {
   return details;
 }
 
-function sourceLink(source) {
+function sourceLink(source, label) {
   const name = (chinese() && source.titleZh) || source.title;
   const use = source.decisionUse === "bound-evidence" ? (chinese() ? "已連結的證據" : "Bound evidence")
     : (chinese() ? "登錄參考" : "Registry reference");
-  const text = `${name} · ${source.version} · ${use}`;
+  const text = label || `${name} · ${source.version} · ${use}`;
   let url;
   try { url = new URL(source.url); } catch { return node("span", text); }
   if (!["http:", "https:"].includes(url.protocol)) return node("span", text);
@@ -114,6 +132,7 @@ function sourceLink(source) {
   link.href = url.href;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
+  if (label) link.title = [name, source.version].filter(Boolean).join(" · ");
   return link;
 }
 
@@ -156,13 +175,111 @@ function addSustainabilityComparison(panel, comparison) {
   panel.append(observations);
 }
 
+const acquisitionKinds = {
+  "public-evidence": "acquisitionPublic",
+  hypothetical: "acquisitionAssumed",
+  missing: "acquisitionMissing",
+  derived: "acquisitionDerived",
+};
+const acquisitionStates = {yes: "acquisitionYes", no: "acquisitionNo", unknown: "acquisitionUnknown"};
+
+function acquisitionComparison(row) {
+  const details = disclosure(term("acquisitionCalculation"));
+  details.className = "acquisition-comparison";
+  for (const [label, comparison] of [
+    ["acquisitionMinimum", row.comparison.minimumTest],
+    ["acquisitionMaximum", row.comparison.maximumTest],
+  ]) {
+    const text = comparison ? `${comparison.left} ≥ ${comparison.right}?` : term("acquisitionUnknown");
+    details.append(node("p", `${term(label)} · ${text}`));
+  }
+  return details;
+}
+
+function acquisitionGroup(name, termKey, rows, sources, open) {
+  const details = disclosure(term(termKey));
+  details.className = "acquisition-group";
+  details.dataset.acquisitionGroup = name;
+  details.open = open;
+  const entries = node("dl", undefined, "acquisition-rows");
+  for (const row of rows) {
+    const entry = node("div", undefined, "acquisition-row");
+    entry.dataset.acquisitionRow = row.id;
+    entry.dataset.acquisitionKind = row.kind;
+    if (row.state) entry.dataset.acquisitionState = row.state;
+    entry.append(node("dt", pick(row.label, language())));
+    const value = node("dd", pick(row.value, language()), "acquisition-value");
+    const context = node("dd", undefined, "acquisition-row-context");
+    context.append(node("span", term(acquisitionKinds[row.kind]), "acquisition-kind"));
+    if (row.state) context.append(node("span", term(acquisitionStates[row.state]), "acquisition-state"));
+    if (row.sourceId && sources[row.sourceId]) {
+      context.append(sourceLink(sources[row.sourceId], term("acquisitionSource")));
+    } else if (row.source?.url && row.source.articles?.length) {
+      const reference = `${term("acquisitionArticles")} ${row.source.articles.join(" · ")}`;
+      context.append(sourceLink({title: reference, url: row.source.url}, reference));
+    }
+    if (row.periodEnd) context.append(node("span", `${term("acquisitionPeriod")} ${row.periodEnd}`));
+    if (row.precisionTwd) context.append(node("span", `${term("acquisitionPrecision")} ${row.precisionTwd} TWD`));
+    if (row.locator) context.append(node("span", row.locator));
+    if (row.comparison) {
+      const comparison = node("dd");
+      comparison.append(acquisitionComparison(row));
+      entry.append(value, context, comparison);
+    } else {
+      entry.append(value, context);
+    }
+    entries.append(entry);
+  }
+  details.append(entries);
+  return details;
+}
+
+function acquisitionEvidence(evidence, sources, evaluator) {
+  const panel = section(pick(evidence.title, language()));
+  panel.id = "tw-acquisition";
+  panel.append(
+    acquisitionGroup("inputs", "acquisitionInputs", evidence.inputs, sources, true),
+    acquisitionGroup("thresholds", "acquisitionThresholds", evidence.thresholds, sources, true),
+    acquisitionGroup("timing", "acquisitionTiming", evidence.timing, sources, true),
+  );
+  const trace = disclosure(term("acquisitionTrace"));
+  trace.id = "tw-evaluator-trace";
+  const records = node("dl", undefined, "acquisition-trace");
+  for (const [key, value] of [
+    ["acquisitionTerms", evidence.termsId],
+    ["acquisitionInputHash", evaluator.inputSha256],
+    ["acquisitionBinaryHash", evaluator.binarySha256],
+  ]) records.append(node("dt", term(key)), node("dd", value));
+  trace.append(records);
+  panel.append(trace);
+  return panel;
+}
+
+function acquisitionCitations(reading, sources) {
+  const citations = node("ul", undefined, "acquisition-citations");
+  for (const reference of reading.sourceRefs || []) {
+    const source = sources[reference.sourceId];
+    if (!source) continue;
+    const item = node("li");
+    item.append(sourceLink(source));
+    if (reference.provisions?.length) item.append(node("small", reference.provisions.join(" · "), "trace"));
+    citations.append(item);
+  }
+  return citations.childElementCount ? citations : null;
+}
+
 function render() {
   if (!result) return;
   const out = el("tw-result");
   out.dataset.status = result.status;
+  const acquisition = result.evidence.acquisition;
   const hero = node("section", undefined, "hero");
   hero.append(node("p", pick(result.company, language())), node("h1", pick(result.workflow, language())));
   hero.append(node("p", `${term("action")} ${result.actionDate} · ${term("knowledge")} ${result.knowledgeDate}`), badge(result.status));
+  if (acquisition && result.hypothetical) {
+    hero.append(node("strong", term("acquisitionHypothetical"), "acquisition-hypothetical"),
+      node("p", term("acquisitionContext"), "acquisition-context"));
+  }
   const contexts = section(term("contexts"));
   contexts.append(node("p", pick(result.workflow.gaps, language())));
   contexts.append(list(result.scope.legalContexts.map(scope =>
@@ -186,6 +303,10 @@ function render() {
       details.append(item);
       if (finding.evaluation !== "not-applicable") {
         details.append(node("small", finding.ruleId, "trace"));
+        if (acquisition) {
+          const citations = acquisitionCitations(reading, result.provenance.sources);
+          if (citations) details.append(citations);
+        }
       }
     }
     card.append(details);
@@ -193,6 +314,7 @@ function render() {
   }
   alternatives.append(rows);
   out.replaceChildren(hero, contexts, alternatives);
+  if (acquisition) out.append(acquisitionEvidence(acquisition, result.provenance.sources, result.evaluator));
   const evidence = result.evidence.comparison;
   if (evidence) {
     const reports = section(term("reporting"));

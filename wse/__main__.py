@@ -15,7 +15,7 @@ def main():
     parser.add_argument("scenario", nargs="?")
     parser.add_argument("--list", action="store_true")
     parser.add_argument("--company", choices=("tsmc", "umc"))
-    parser.add_argument("--workflow", choices=("regulatory-change", "fact-reuse", "cross-border-operation"))
+    parser.add_argument("--workflow", choices=("regulatory-change", "fact-reuse", "cross-border-operation", "related-party-acquisition"))
     parser.add_argument("--variant")
     parser.add_argument("--language", choices=("en", "zh-Hant"), default="en")
     parser.add_argument("--brief", type=Path)

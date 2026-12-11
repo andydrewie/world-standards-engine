@@ -182,7 +182,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     issue = commands.add_parser("issue")
     issue.add_argument("company", choices=COMPANIES)
-    issue.add_argument("workflow", choices=("regulatory-change", "fact-reuse", "cross-border-operation"))
+    issue.add_argument("workflow", choices=("regulatory-change", "fact-reuse", "cross-border-operation", "related-party-acquisition"))
     for name in ("variant", "action-date", "knowledge-date"):
         issue.add_argument(f"--{name}")
     inspect = commands.add_parser("inspect")

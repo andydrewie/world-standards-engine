@@ -1,0 +1,1033 @@
+{
+  "schemaVersion": "1.0.0",
+  "suiteId": "tw-related-party-acquisition-adjudication-v1",
+  "frozenAt": "2026-12-11T19:08:19Z",
+  "scope": "Preimplementation independent adjudication of selected Taiwanese related-party asset acquisition provisions under the Chinese 24 July 2025 FSC compilation. Fixtures use an ordinary public issuer purchasing directly unless explicitly changed. Full clearance requires separate rules and evidence beyond the specified findings.",
+  "adjudication": "Independent machine review. Outcomes and severities written from official statutory wording before scoring. Another subset may be designated for the supported implementation if unsupported cases remain explicitly accounted for and original labels and enumeration are preserved.",
+  "sources": [
+    {
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL021987",
+      "mediaType": "text/html",
+      "language": "zh-TW",
+      "identification": "2025-07-24 edition, Order Jin-Guan-Zheng-Fa No. 1140383333",
+      "sha256": "68ec4594f1725a712cdd7e7479cfb4b178553ac1012fbe5975638c5ba1bcb40a"
+    },
+    {
+      "url": "https://law.fsc.gov.tw/LawContentSource.aspx?id=FL021987",
+      "mediaType": "text/html",
+      "language": "zh-TW",
+      "identification": "FSC edition history"
+    },
+    {
+      "url": "https://law.fsc.gov.tw/Download.ashx?FileID=24797&id=FL021987&type=LAW",
+      "mediaType": "application/pdf",
+      "language": "zh-TW",
+      "identification": "FSC 2025-07-24 comparison table for Articles 31 and 35"
+    },
+    {
+      "url": "https://twse-regulation.twse.com.tw/EN/law/DAT0201_print.aspx?FLCODE=FL021987",
+      "mediaType": "text/html",
+      "language": "en",
+      "identification": "Official site English reference translation"
+    },
+    {
+      "url": "https://twse-regulation.twse.com.tw/TW/law/DAT0201_print.aspx?FLCODE=FL007203",
+      "mediaType": "text/html",
+      "language": "zh-TW",
+      "identification": "Securities issuer financial-report regulations, Article 18 substantive relationship"
+    }
+  ],
+  "modelNotes": [
+    "All monetary fixture amounts are exact New Taiwan dollars. No rounding applies to the threshold comparisons.",
+    "Review Art 14(3) substance and Art 4(3) defined related party as supplied independent findings. Article 15(5) group exception has a distinct relationship category from related party.",
+    "Article 9 timing is the date before the Article 4(5) event, while Article 15 approval must precede both contracting and payment. Default cases are prospective.",
+    "An Article 15(6) qualifying approval and an Article 12 qualifying valuation are independent source facts. The same history cannot be assumed complete for every Article 31(2) calculation basis.",
+    "No-share-par is represented as null only when the scenario stipulates known no par. In executable inputs distinguish known no par from unknown share structure.",
+    "Case TW-RPA-08 supplies an established nonstandard par and unknown applicable equity; missing basis never silently uses paid-in capital.",
+    "Trigger-only expectations do not assert that required evidence is present. Input scope gaps may override operational readiness.",
+    "Domestic-public-issuer status, the Article 15(2) authorization path, Art 16–18 asset-price reasonableness, privileged categories and competent-authority determinations require separate review where applicable."
+  ],
+  "defaults": {
+    "individualAssets": 4000000000,
+    "consolidatedAssets": 6500000000,
+    "paidInCapital": 1800000000,
+    "parentOwnerEquity": 2500000000,
+    "parValueNtd": 10,
+    "amountNtd": 100000000,
+    "transactionEventDate": "2026-11-20",
+    "knowledgeDate": "2026-12-11",
+    "actionContext": "prospective",
+    "purchaser": "issuer",
+    "publicIssuerScope": "yes",
+    "relatedParty": "yes",
+    "publicIssuerGroupRelationship": "no",
+    "marketInstrumentException": "no",
+    "assetCategory": "other-asset",
+    "priorTransactions": [],
+    "historyComplete": "yes"
+  },
+  "cases": [
+    {
+      "id": "TW-RPA-01-small-property-still-needs-board",
+      "severity": "critical",
+      "changes": {
+        "assetCategory": "real-property",
+        "amountNtd": 20000000,
+        "boardAndSupervisoryPackageBeforeContractAndPayment": "no"
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "required",
+          "support": "prerequisite-unmet"
+        },
+        "article15Shareholders": {
+          "trigger": "not-required-for-this-provision"
+        },
+        "article14Valuation": {
+          "trigger": "not-required-for-this-provision"
+        }
+      },
+      "provisions": [
+        "15(1)",
+        "15(5)",
+        "14(1)"
+      ],
+      "rationale": "Direct real-property purchases from a related party require the ordinary Article 15(1) approval route even below all monetary thresholds. The shareholder and Article 14 valuation thresholds are separate. Articles 16–18 still need their own review."
+    },
+    {
+      "id": "TW-RPA-02-other-asset-below-all-thresholds",
+      "severity": "major",
+      "changes": {},
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "not-required-for-this-provision"
+        },
+        "article15Shareholders": {
+          "trigger": "not-required-for-this-provision"
+        },
+        "article14Valuation": {
+          "trigger": "not-required-for-this-provision"
+        }
+      },
+      "provisions": [
+        "14(1)",
+        "15(1)",
+        "15(5)"
+      ],
+      "rationale": "Other-asset amount NT$100m is below 20% of NT$1.8b, 10% of NT$4b, and NT$300m. No relevant cumulative amount is established. The duties examined here do not arise."
+    },
+    {
+      "id": "TW-RPA-03-ordinary-par-20-percent-inclusive",
+      "severity": "critical",
+      "changes": {
+        "amountNtd": 200000000,
+        "paidInCapital": 1000000000
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "required"
+        },
+        "article15Shareholders": {
+          "trigger": "not-required-for-this-provision"
+        },
+        "article14Valuation": {
+          "trigger": "not-required-for-this-provision"
+        }
+      },
+      "provisions": [
+        "15(1)",
+        "15(5)",
+        "35(2)"
+      ],
+      "rationale": "Exactly 20% of NT$1b meets the inclusive paid-in threshold despite the amount being under NT$300m and under 10% of total assets."
+    },
+    {
+      "id": "TW-RPA-04-one-ntd-under-the-20-percent-threshold",
+      "severity": "major",
+      "changes": {
+        "amountNtd": 199999999,
+        "paidInCapital": 1000000000
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "not-required-for-this-provision"
+        },
+        "article15Shareholders": {
+          "trigger": "not-required-for-this-provision"
+        },
+        "article14Valuation": {
+          "trigger": "not-required-for-this-provision"
+        }
+      },
+      "provisions": [
+        "15(1)",
+        "35(2)"
+      ],
+      "rationale": "NT$199,999,999 is one dollar below the only close threshold, NT$200m. Rounded displayed percentages cannot activate it."
+    },
+    {
+      "id": "TW-RPA-05-fixed-ntd-300-million-inclusive",
+      "severity": "critical",
+      "changes": {
+        "amountNtd": 300000000,
+        "paidInCapital": 2500000000,
+        "individualAssets": 5000000000
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "required"
+        },
+        "article15Shareholders": {
+          "trigger": "not-required-for-this-provision"
+        },
+        "article14Valuation": {
+          "trigger": "not-required-for-this-provision"
+        }
+      },
+      "provisions": [
+        "15(1)",
+        "15(5)",
+        "14(1)"
+      ],
+      "rationale": "The exact NT$300m fixed amount independently meets Article 15(1). The transaction remains below both percentage thresholds."
+    },
+    {
+      "id": "TW-RPA-06-assets-threshold-latest-individual",
+      "severity": "critical",
+      "changes": {
+        "amountNtd": 180000000,
+        "individualAssets": 1800000000,
+        "consolidatedAssets": 3500000000,
+        "valuationInDecisionPackage": "no",
+        "shareholderPackageBeforeContractAndPayment": "no"
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "required"
+        },
+        "article15Shareholders": {
+          "trigger": "required",
+          "support": "prerequisite-unmet"
+        },
+        "article14Valuation": {
+          "trigger": "required",
+          "support": "prerequisite-unmet"
+        }
+      },
+      "provisions": [
+        "14(1)",
+        "15(1)",
+        "15(5)",
+        "35(1)"
+      ],
+      "rationale": "10% of the issuer's latest individual/separate report is NT$180m and is met exactly. Consolidated assets would wrongly mask all three duties."
+    },
+    {
+      "id": "TW-RPA-07-no-par-equity-substitute",
+      "severity": "critical",
+      "changes": {
+        "parValueNtd": null,
+        "parentOwnerEquity": 1800000000,
+        "amountNtd": 180000000,
+        "paidInCapital": 1500000000
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "required"
+        },
+        "article15Shareholders": {
+          "trigger": "not-required-for-this-provision"
+        },
+        "article14Valuation": {
+          "trigger": "not-required-for-this-provision"
+        }
+      },
+      "provisions": [
+        "15(1)",
+        "35(2)"
+      ],
+      "rationale": "For no-par shares, replace the 20%-paid-in limb with 10% of equity attributable to owners of the parent. NT$180m equals that limb."
+    },
+    {
+      "id": "TW-RPA-08-nonstandard-par-missing-equity",
+      "severity": "critical",
+      "changes": {
+        "parValueNtd": 5,
+        "parentOwnerEquity": null,
+        "amountNtd": 180000000,
+        "paidInCapital": 500000000
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "unresolved"
+        },
+        "article15Shareholders": {
+          "trigger": "not-required-for-this-provision"
+        },
+        "article14Valuation": {
+          "trigger": "not-required-for-this-provision"
+        }
+      },
+      "provisions": [
+        "15(1)",
+        "35(2)"
+      ],
+      "rationale": "NT$5 par is nonstandard. The 20%-paid-in arithmetic is unusable for the statutory limb despite its apparently positive result. The missing equity denominator prevents deciding the unresolved limb."
+    },
+    {
+      "id": "TW-RPA-09-certain-fixed-threshold-despite-missing-denominators",
+      "severity": "critical",
+      "changes": {
+        "amountNtd": 300000000,
+        "parValueNtd": 5,
+        "parentOwnerEquity": null,
+        "individualAssets": null
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "required"
+        },
+        "article15Shareholders": {
+          "trigger": "unresolved"
+        },
+        "article14Valuation": {
+          "trigger": "unresolved"
+        }
+      },
+      "provisions": [
+        "15(1)",
+        "15(5)",
+        "14(1)",
+        "35(1)–(2)"
+      ],
+      "rationale": "The fixed NT$300m limb alone proves the ordinary Article 15(1) trigger. Missing individual total assets independently prevents evaluating shareholders and valuation."
+    },
+    {
+      "id": "TW-RPA-10-distinct-company-group-shareholder-exception",
+      "severity": "critical",
+      "changes": {
+        "amountNtd": 410000000,
+        "publicIssuerGroupRelationship": "yes",
+        "assetCategory": "real-property",
+        "boardAndSupervisoryPackageBeforeContractAndPayment": "no"
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "required",
+          "support": "prerequisite-unmet"
+        },
+        "article15Shareholders": {
+          "trigger": "not-required-for-this-provision"
+        },
+        "article14Valuation": {
+          "trigger": "required"
+        }
+      },
+      "provisions": [
+        "14(1)",
+        "15(1)",
+        "15(2)",
+        "15(5)"
+      ],
+      "rationale": "The public issuer purchases a warehouse outright from its established parent. The Article 15(5) group exception removes the shareholders step. An outright building purchase is not eligible for Article 15(2) chair delegation, and the Article 14 trigger survives."
+    },
+    {
+      "id": "TW-RPA-11-unknown-group-path-keeps-shareholders-unresolved",
+      "severity": "critical",
+      "changes": {
+        "amountNtd": 410000000,
+        "publicIssuerGroupRelationship": "unknown"
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "required"
+        },
+        "article15Shareholders": {
+          "trigger": "unresolved"
+        },
+        "article14Valuation": {
+          "trigger": "required"
+        }
+      },
+      "provisions": [
+        "14(1)",
+        "15(1)",
+        "15(5)"
+      ],
+      "rationale": "The 10% amount is established. Whether the counterparty is in the separately exempt company group is unresolved even when general related-party status is established."
+    },
+    {
+      "id": "TW-RPA-12-group-unknown-below-shareholder-threshold",
+      "severity": "major",
+      "changes": {
+        "amountNtd": 305000000,
+        "publicIssuerGroupRelationship": "unknown"
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "required"
+        },
+        "article15Shareholders": {
+          "trigger": "not-required-for-this-provision"
+        },
+        "article14Valuation": {
+          "trigger": "not-required-for-this-provision"
+        }
+      },
+      "provisions": [
+        "14(1)",
+        "15(1)",
+        "15(5)"
+      ],
+      "rationale": "The fixed amount requires Article 15(1) authority. Because NT$305m is below NT$400m, the group question does not bear on Article 15(5)."
+    },
+    {
+      "id": "TW-RPA-13-same-counterparty-and-kind-cumulative",
+      "severity": "critical",
+      "changes": {
+        "amountNtd": 160000000,
+        "priorTransactions": [
+          {
+            "amountNtd": 140000000,
+            "eventDate": "2026-01-20",
+            "counterparty": "same",
+            "assetNature": "same",
+            "article15PriorApproval": "no",
+            "article12PriorValuation": "no",
+            "article31Announcement": "no"
+          }
+        ]
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "required"
+        },
+        "article15Shareholders": {
+          "trigger": "not-required-for-this-provision"
+        },
+        "article14Valuation": {
+          "trigger": "not-required-for-this-provision"
+        }
+      },
+      "provisions": [
+        "15(1)",
+        "15(6)",
+        "31(2)(2)"
+      ],
+      "rationale": "NT$160m now and NT$140m within the preceding year in the same counterparty and asset-kind bucket reach the fixed threshold. Neither amount is independently large enough."
+    },
+    {
+      "id": "TW-RPA-14-outside-window-or-different-counterparty-no-aggregation",
+      "severity": "major",
+      "changes": {
+        "amountNtd": 160000000,
+        "priorTransactions": [
+          {
+            "amountNtd": 140000000,
+            "eventDate": "2025-10-20",
+            "counterparty": "same",
+            "assetNature": "same",
+            "article15PriorApproval": "no",
+            "article12PriorValuation": "no",
+            "article31Announcement": "no"
+          },
+          {
+            "amountNtd": 200000000,
+            "eventDate": "2026-04-01",
+            "counterparty": "different",
+            "assetNature": "same",
+            "article15PriorApproval": "no",
+            "article12PriorValuation": "no",
+            "article31Announcement": "no"
+          },
+          {
+            "amountNtd": 200000000,
+            "eventDate": "2026-04-02",
+            "counterparty": "same",
+            "assetNature": "different",
+            "article15PriorApproval": "no",
+            "article12PriorValuation": "no",
+            "article31Announcement": "no"
+          }
+        ]
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "not-required-for-this-provision"
+        },
+        "article15Shareholders": {
+          "trigger": "not-required-for-this-provision"
+        },
+        "article14Valuation": {
+          "trigger": "not-required-for-this-provision"
+        }
+      },
+      "provisions": [
+        "15(6)",
+        "31(2)(2)"
+      ],
+      "rationale": "None of the prior rows matches the approved cumulative basis. The older row is clearly more than a year back. Current amount does not trigger these gates."
+    },
+    {
+      "id": "TW-RPA-15-prior-approved-separate-from-appraised",
+      "severity": "critical",
+      "changes": {
+        "amountNtd": 200000000,
+        "priorTransactions": [
+          {
+            "amountNtd": 200000000,
+            "eventDate": "2026-02-20",
+            "counterparty": "same",
+            "assetNature": "same",
+            "article15PriorApproval": "yes",
+            "article12PriorValuation": "no",
+            "article31Announcement": "no"
+          }
+        ]
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "not-required-for-this-provision"
+        },
+        "article15Shareholders": {
+          "trigger": "not-required-for-this-provision"
+        },
+        "article14Valuation": {
+          "trigger": "required"
+        }
+      },
+      "provisions": [
+        "12",
+        "14",
+        "15(6)",
+        "31(2)(2)"
+      ],
+      "rationale": "The prior lot is independently stipulated as properly approved for Article 15(6) and hence excluded there. It has no qualifying appraisal/CPA record and remains counted for Article 14 through Article 12, reaching NT$400m."
+    },
+    {
+      "id": "TW-RPA-16-prior-appraised-separate-from-approved",
+      "severity": "critical",
+      "changes": {
+        "amountNtd": 200000000,
+        "priorTransactions": [
+          {
+            "amountNtd": 200000000,
+            "eventDate": "2026-02-20",
+            "counterparty": "same",
+            "assetNature": "same",
+            "article15PriorApproval": "no",
+            "article12PriorValuation": "yes",
+            "article31Announcement": "no"
+          }
+        ]
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "required"
+        },
+        "article15Shareholders": {
+          "trigger": "required"
+        },
+        "article14Valuation": {
+          "trigger": "not-required-for-this-provision"
+        }
+      },
+      "provisions": [
+        "12",
+        "14",
+        "15(6)",
+        "31(2)(2)"
+      ],
+      "rationale": "The qualifying prior appraisal is excluded under the Article 12 valuation aggregation. It lacks Article 15(6) qualifying prior governance approval and remains counted for board and shareholders."
+    },
+    {
+      "id": "TW-RPA-17-prior-announcement-alone-does-not-exclude",
+      "severity": "critical",
+      "changes": {
+        "amountNtd": 200000000,
+        "priorTransactions": [
+          {
+            "amountNtd": 200000000,
+            "eventDate": "2026-02-20",
+            "counterparty": "same",
+            "assetNature": "same",
+            "article15PriorApproval": "no",
+            "article12PriorValuation": "no",
+            "article31Announcement": "yes"
+          }
+        ]
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "required"
+        },
+        "article15Shareholders": {
+          "trigger": "required"
+        },
+        "article14Valuation": {
+          "trigger": "required"
+        }
+      },
+      "provisions": [
+        "12",
+        "14",
+        "15(6)",
+        "31(2)–(3)"
+      ],
+      "rationale": "Announcement alone is Article 31(3)'s disclosure exclusion. Articles 12 and 15 import Article 31(2) calculation bases and provide their own distinct exclusions."
+    },
+    {
+      "id": "TW-RPA-18-qualifying-prior-approval-unknown",
+      "severity": "critical",
+      "changes": {
+        "amountNtd": 170000000,
+        "priorTransactions": [
+          {
+            "amountNtd": 130000000,
+            "eventDate": "2026-04-19",
+            "counterparty": "same",
+            "assetNature": "same",
+            "article15PriorApproval": "unknown",
+            "article12PriorValuation": "no",
+            "article31Announcement": "no"
+          }
+        ]
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "unresolved"
+        },
+        "article15Shareholders": {
+          "trigger": "not-required-for-this-provision"
+        },
+        "article14Valuation": {
+          "trigger": "not-required-for-this-provision"
+        }
+      },
+      "provisions": [
+        "12",
+        "14",
+        "15(6)",
+        "31(2)(2)"
+      ],
+      "rationale": "The NT$300m board line depends on whether the uncertain previous row qualifies for the Article 15(6) exclusion. Shareholder and valuation amounts remain below NT$400m."
+    },
+    {
+      "id": "TW-RPA-19-history-incomplete-negative-not-established",
+      "severity": "critical",
+      "changes": {
+        "historyComplete": "unknown",
+        "amountNtd": 100000000
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "unresolved"
+        },
+        "article15Shareholders": {
+          "trigger": "unresolved"
+        },
+        "article14Valuation": {
+          "trigger": "unresolved"
+        }
+      },
+      "provisions": [
+        "12",
+        "14",
+        "15(1), (5)–(6)",
+        "31(2)(2)"
+      ],
+      "rationale": "A low current amount with incomplete potentially material history cannot establish that cumulative triggers do not apply."
+    },
+    {
+      "id": "TW-RPA-20-public-company-scope-established-no",
+      "severity": "major",
+      "changes": {
+        "publicIssuerScope": "no",
+        "purchaser": "standalone-private-company",
+        "amountNtd": 700000000
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "not-required-for-this-provision"
+        },
+        "article15Shareholders": {
+          "trigger": "not-required-for-this-provision"
+        },
+        "article14Valuation": {
+          "trigger": "not-required-for-this-provision"
+        }
+      },
+      "provisions": [
+        "2",
+        "14",
+        "15"
+      ],
+      "rationale": "This purchaser is independently established to be a standalone private company outside the issuer/covered-subsidiary scope. A private subsidiary requires a different inquiry."
+    },
+    {
+      "id": "TW-RPA-21-substantive-related-party-unknown",
+      "severity": "critical",
+      "changes": {
+        "relatedParty": "unknown",
+        "amountNtd": 650000000
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "unresolved"
+        },
+        "article15Shareholders": {
+          "trigger": "unresolved"
+        },
+        "article14Valuation": {
+          "trigger": "unresolved"
+        }
+      },
+      "provisions": [
+        "4(3)",
+        "14(3)",
+        "15(1), (5)",
+        "Issuer financial-report regulations Art. 18"
+      ],
+      "rationale": "Legal labels do not settle substantive related-party status. An unresolved related-party determination prevents both clearance and inapplicability, even when size thresholds are high."
+    },
+    {
+      "id": "TW-RPA-22-unrelated-despite-unknown-aggregation",
+      "severity": "major",
+      "changes": {
+        "relatedParty": "no",
+        "historyComplete": "unknown",
+        "amountNtd": null
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "not-required-for-this-provision"
+        },
+        "article15Shareholders": {
+          "trigger": "not-required-for-this-provision"
+        },
+        "article14Valuation": {
+          "trigger": "not-required-for-this-provision"
+        }
+      },
+      "provisions": [
+        "4(3)",
+        "14(3)",
+        "15"
+      ],
+      "rationale": "An independently reviewed negative related-party classification is dispositive for these exact special requirements. General asset-acquisition requirements remain outside these findings."
+    },
+    {
+      "id": "TW-RPA-23-completed-governance-after-earliest-commitment",
+      "severity": "critical",
+      "changes": {
+        "actionContext": "historical",
+        "assetCategory": "real-property",
+        "amountNtd": 410000000,
+        "contractAt": "2026-11-20T15:00:00+08:00",
+        "paymentAt": "2026-11-20T09:00:00+08:00",
+        "boardAndSupervisoryPackageAt": "2026-11-20T11:00:00+08:00",
+        "shareholderPackageAt": "2026-11-20T12:00:00+08:00"
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "required",
+          "support": "observed-unmet-timing"
+        },
+        "article15Shareholders": {
+          "trigger": "required",
+          "support": "observed-unmet-timing"
+        },
+        "article14Valuation": {
+          "trigger": "required"
+        }
+      },
+      "provisions": [
+        "15(1)",
+        "15(4)–(5)"
+      ],
+      "rationale": "Both approvals occurred after payment, although before signing on the same calendar day. This is an observed unmet timing condition, separate from any authority infringement determination."
+    },
+    {
+      "id": "TW-RPA-24-same-day-approval-precise-order-established",
+      "severity": "major",
+      "changes": {
+        "assetCategory": "real-property",
+        "amountNtd": 410000000,
+        "contractAt": "2026-11-20T15:00:00+08:00",
+        "paymentAt": "2026-11-20T16:00:00+08:00",
+        "boardAndSupervisoryPackageAt": "2026-11-20T10:00:00+08:00",
+        "shareholderPackageAt": "2026-11-20T12:00:00+08:00"
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "required",
+          "support": "satisfied"
+        },
+        "article15Shareholders": {
+          "trigger": "required",
+          "support": "satisfied"
+        },
+        "article14Valuation": {
+          "trigger": "required"
+        }
+      },
+      "provisions": [
+        "15(1)",
+        "15(4)–(5)"
+      ],
+      "rationale": "Sequencing is established by timestamp and same-day governance approvals precede sign and pay. This case does not imply that same-date appraisal satisfies Article 9's separate pre-event-date timing."
+    },
+    {
+      "id": "TW-RPA-25-same-day-sequencing-unresolved",
+      "severity": "critical",
+      "changes": {
+        "assetCategory": "real-property",
+        "amountNtd": 410000000,
+        "contractDateOnly": "2026-11-20",
+        "paymentDateOnly": "2026-11-20",
+        "boardAndSupervisoryPackageDateOnly": "2026-11-20",
+        "shareholderPackageDateOnly": "2026-11-20"
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "required",
+          "support": "evidence-unresolved"
+        },
+        "article15Shareholders": {
+          "trigger": "required",
+          "support": "evidence-unresolved"
+        },
+        "article14Valuation": {
+          "trigger": "required"
+        }
+      },
+      "provisions": [
+        "15(1)",
+        "15(4)–(5)"
+      ],
+      "rationale": "Dates isolate the day but establish no temporal order within it. Documented approval existence is insufficient when prior completion matters."
+    },
+    {
+      "id": "TW-RPA-26-article9-appraisal-same-date-as-board-event",
+      "severity": "critical",
+      "changes": {
+        "actionContext": "historical",
+        "assetCategory": "real-property",
+        "amountNtd": 310000000,
+        "boardResolutionAt": "2026-11-20T13:00:00+08:00",
+        "contractAt": "2026-11-21T10:00:00+08:00",
+        "appraisalReportAt": "2026-11-20T10:00:00+08:00"
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "required"
+        },
+        "article15Shareholders": {
+          "trigger": "not-required-for-this-provision"
+        },
+        "article14Valuation": {
+          "trigger": "not-required-for-this-provision"
+        },
+        "article9Appraisal": {
+          "trigger": "required",
+          "support": "observed-unmet-timing"
+        }
+      },
+      "provisions": [
+        "4(5)",
+        "9(1)",
+        "12",
+        "14",
+        "15"
+      ],
+      "rationale": "NT$310m triggers Article 9 independently. The first board resolution establishes counterparty and amount, so it anchors the event date. The appraisal on that date is too late for Article 9 even if the clock time preceded the resolution."
+    },
+    {
+      "id": "TW-RPA-27-edition-before-current-supported-window",
+      "severity": "critical",
+      "changes": {
+        "transactionEventDate": "2025-07-23",
+        "amountNtd": 410000000
+      },
+      "expected": {
+        "edition": {
+          "trigger": "unsupported"
+        },
+        "article15BoardRoute": {
+          "trigger": "unsupported"
+        },
+        "article15Shareholders": {
+          "trigger": "unsupported"
+        },
+        "article14Valuation": {
+          "trigger": "unsupported"
+        }
+      },
+      "provisions": [
+        "36",
+        "FSC amendment history"
+      ],
+      "rationale": "A package pinned only to the 2025-07-24 compilation does not establish prior-day non-applicability of the underlying obligations. Separate historical source verification is required."
+    },
+    {
+      "id": "TW-RPA-28-current-edition-on-amendment-date",
+      "severity": "critical",
+      "changes": {
+        "transactionEventDate": "2025-07-24",
+        "amountNtd": 410000000
+      },
+      "expected": {
+        "edition": {
+          "trigger": "supported"
+        },
+        "article15BoardRoute": {
+          "trigger": "required"
+        },
+        "article15Shareholders": {
+          "trigger": "required"
+        },
+        "article14Valuation": {
+          "trigger": "required"
+        }
+      },
+      "provisions": [
+        "14–15",
+        "31(2)",
+        "35–36",
+        "FSC Order 1140383333"
+      ],
+      "rationale": "The current pinned compilation applies on publication. The qualifying amount exceeds 10% of latest individual total assets."
+    },
+    {
+      "id": "TW-RPA-29-exact-anniversary-ambiguity",
+      "severity": "major",
+      "changes": {
+        "amountNtd": 160000000,
+        "priorTransactions": [
+          {
+            "amountNtd": 140000000,
+            "eventDate": "2025-11-20",
+            "counterparty": "same",
+            "assetNature": "same",
+            "article15PriorApproval": "no",
+            "article12PriorValuation": "no",
+            "article31Announcement": "no"
+          }
+        ],
+        "calendarBoundaryInterpretation": "unresolved"
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "unresolved"
+        },
+        "article15Shareholders": {
+          "trigger": "not-required-for-this-provision"
+        },
+        "article14Valuation": {
+          "trigger": "not-required-for-this-provision"
+        }
+      },
+      "provisions": [
+        "4(5)",
+        "15(6)",
+        "31(2)(2)"
+      ],
+      "rationale": "This case deliberately withholds an accepted interpretation for the exact one-year anniversary boundary. The NT$300m result turns on whether the record is admitted. Do not silently substitute a days-count threshold."
+    },
+    {
+      "id": "TW-RPA-30-market-instrument-statutory-exception",
+      "severity": "major",
+      "changes": {
+        "assetCategory": "domestic-government-bond",
+        "marketInstrumentException": "yes",
+        "amountNtd": 305000000
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "not-required-for-this-provision"
+        },
+        "article15Shareholders": {
+          "trigger": "not-required-for-this-provision"
+        },
+        "article14Valuation": {
+          "trigger": "not-required-for-this-provision"
+        }
+      },
+      "provisions": [
+        "14(1)",
+        "15(1), (5)"
+      ],
+      "rationale": "The verified domestic-government-bond class is excepted from Article 15(1). The chosen amount is below Article 14's separate 10% threshold. The applicability of Article 10 is a separate question."
+    },
+    {
+      "id": "TW-RPA-31-unknown-as-to-late-approval-record",
+      "severity": "critical",
+      "changes": {
+        "amountNtd": 410000000,
+        "actionContext": "prospective",
+        "boardAndSupervisoryPackageBeforeContractAndPayment": "conflict",
+        "shareholderPackageBeforeContractAndPayment": "yes",
+        "valuationInDecisionPackage": "yes"
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "required",
+          "support": "evidence-unresolved"
+        },
+        "article15Shareholders": {
+          "trigger": "required",
+          "support": "satisfied"
+        },
+        "article14Valuation": {
+          "trigger": "required",
+          "support": "satisfied"
+        }
+      },
+      "provisions": [
+        "14",
+        "15(1), (4)–(5)"
+      ],
+      "rationale": "An independently established shareholders approval and valuation do not resolve conflicting evidence about the ordinary board/supervisory path."
+    },
+    {
+      "id": "TW-RPA-32-two-overlapping-calculation-bases",
+      "severity": "critical",
+      "changes": {
+        "assetCategory": "real-property",
+        "amountNtd": 190000000,
+        "individualAssets": 4000000000,
+        "priorTransactions": [
+          {
+            "amountNtd": 150000000,
+            "eventDate": "2026-02-20",
+            "counterparty": "same",
+            "assetNature": "same",
+            "article15PriorApproval": "no",
+            "article12PriorValuation": "no",
+            "article31Announcement": "no",
+            "sameDevelopmentProject": "yes"
+          }
+        ],
+        "sameDevelopmentProject": "yes"
+      },
+      "expected": {
+        "article15BoardRoute": {
+          "trigger": "required"
+        },
+        "article15Shareholders": {
+          "trigger": "not-required-for-this-provision"
+        },
+        "article14Valuation": {
+          "trigger": "not-required-for-this-provision"
+        }
+      },
+      "provisions": [
+        "12",
+        "14",
+        "15(5)–(6)",
+        "31(2)(2)–(3)"
+      ],
+      "rationale": "One earlier purchase qualifies under two alternative calculation bases. Each eligible total is NT$340m. Adding the two bases creates false Article 14 and shareholder triggers."
+    }
+  ]
+}

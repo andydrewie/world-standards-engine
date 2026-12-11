@@ -1,0 +1,169 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tw.related-party-acquisition.issuer-bases.2026-12-11",
+  "jurisdiction": "TW",
+  "selectionScope": {
+    "status": "bounded-publisher-evidence",
+    "actionDateFrom": "2026-12-11",
+    "actionDateThrough": "2026-12-11",
+    "knowledgeDateFrom": "2026-12-11",
+    "knowledgeDateThrough": "2026-12-11",
+    "knowledgeDateTimeZone": "UTC",
+    "outOfWindow": "unknown",
+    "assetAuthority": {
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL021987",
+      "locator": "Article 35, paragraphs 1–2, edition amended July 24, 2025",
+      "locatorZh": "民國114年7月24日修正版，第35條第1項至第2項"
+    },
+    "reportingAuthority": {
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL007203",
+      "locator": "Articles 7 and 21, edition amended February 6, 2026",
+      "locatorZh": "民國115年2月6日修正版，第7條及第21條"
+    },
+    "selectionRationale": "Article 35 takes total assets from the latest qualifying Taiwan issuer individual or separate financial report. Article 7 requires an annual parent-company-only report for these issuers, which have subsidiaries. The observed issuer indexes link FY2025 parent-company-only reports and FY2026 first-quarter, half-year and nine-month consolidated reports. FY2025 was the latest eligible separate report identified in these issuer indexes on the specified date. The selected capital is the December 10 exchange snapshot, a distinct observation with the same issuer and currency.",
+    "selectionRationaleZh": "依取得或處分資產處理準則第35條，總資產以最近一期符合臺灣規定之個體或個別財務報告計算。依財務報告編製準則第7條，兩家有子公司之發行人編製年度個體財務報告。查核當日的發行人索引列出114年度個體財務報告，115年第一季、上半年度及前三季所列均為合併財務報告。於該日發行人索引內，最近符合資格的個體報告是114年度。實收資本額則另外取自同一發行人、相同幣別之12月10日證交所資料。",
+    "limits": "Publisher availability is verified for the recorded acquisition, with the knowledge date in UTC. The hypothetical action date is a separate input. A contemporaneous Taiwan-local knowledge cutoff requires independent evidence. The board authorization dates are not exchange filing receipts. An exhaustive MOPS history or a later correction has not been established. Use unknown when another decision or knowledge date is supplied, or when newer qualifying statements or a material change to the issuer capital are evidenced.",
+    "limitsZh": "已於所記錄的擷取時間確認發行人資料可取得，知悉日期以 UTC 記錄。假設交易日期為獨立輸入。若以臺灣本地日期還原當時可取得的資料，須另行舉證。董事會通過日期不能替代交易所申報收件證明，亦未確認公開資訊觀測站之全部歷史紀錄或嗣後更正。若決策日或知悉日不同，或有證據顯示較新且符合資格的財務報告或資本額重大變動，應列為未知。"
+  },
+  "records": [
+    {
+      "companyId": "tsmc",
+      "entityId": "tsmc-taiwan-issuer",
+      "listedCode": "2330",
+      "businessIdentifier": "22099131",
+      "periodEnd": "2025-12-31",
+      "knownBy": "2026-12-11",
+      "assetsSourceId": "wse.src.tw.issuer.tsmc.separate.fy2025",
+      "capitalSourceId": "wse.src.tw.twse.listed-company-basic-information",
+      "assetBasis": "individual-or-separate",
+      "currency": "TWD",
+      "parValueTwd": "10",
+      "totalAssets": {
+        "valueTwd": "7276214333000",
+        "precisionTwd": "1000",
+        "statementDate": "2025-12-31",
+        "boardAuthorizedForIssueAt": "2026-02-10",
+        "locator": "Original Chinese PDF p. 7, parent-company-only balance sheet, row 1XXX, December 31, 2025 column, in TWD thousands. Note 2 is on p. 13 and Note 4(1) is on p. 14.",
+        "locatorZh": "中文原本第7頁個體資產負債表，代碼1XXX資產總計，民國114年12月31日欄，新臺幣仟元。附註二見第13頁，附註四（一）見第14頁。",
+        "sourceId": "wse.src.tw.issuer.tsmc.separate.fy2025"
+      },
+      "paidInCapital": {
+        "valueTwd": "259323649700",
+        "precisionTwd": "0",
+        "reportedUnitTwd": "1",
+        "snapshotDate": "2026-12-10",
+        "locator": "Listed company basic information, snapshot 1151210, issuer 2330, fields 實收資本額 and 普通股每股面額.",
+        "locatorZh": "上市公司基本資料，出表日期1151210，公司代號2330，實收資本額及普通股每股面額欄。",
+        "sourceId": "wse.src.tw.twse.listed-company-basic-information"
+      }
+    },
+    {
+      "companyId": "umc",
+      "entityId": "umc-taiwan-issuer",
+      "listedCode": "2303",
+      "businessIdentifier": "47217677",
+      "periodEnd": "2025-12-31",
+      "knownBy": "2026-12-11",
+      "assetsSourceId": "wse.src.tw.issuer.umc.separate.fy2025",
+      "capitalSourceId": "wse.src.tw.twse.listed-company-basic-information",
+      "assetBasis": "individual-or-separate",
+      "currency": "TWD",
+      "parValueTwd": "10",
+      "totalAssets": {
+        "valueTwd": "556654135000",
+        "precisionTwd": "1000",
+        "statementDate": "2025-12-31",
+        "boardAuthorizedForIssueAt": "2026-02-25",
+        "locator": "Original Chinese PDF p. 6, parent-company-only balance sheet, row 1XXX, December 31, 2025 column, in TWD thousands. Note 2 is on p. 12 and Note 4(1) is on p. 15.",
+        "locatorZh": "中文原本第6頁個體資產負債表，代碼1XXX資產總計，民國114年12月31日欄，新臺幣千元。附註二見第12頁，附註四（一）見第15頁。",
+        "sourceId": "wse.src.tw.issuer.umc.separate.fy2025"
+      },
+      "paidInCapital": {
+        "valueTwd": "125695204800",
+        "precisionTwd": "0",
+        "reportedUnitTwd": "1",
+        "snapshotDate": "2026-12-10",
+        "locator": "Listed company basic information, snapshot 1151210, issuer 2303, fields 實收資本額 and 普通股每股面額.",
+        "locatorZh": "上市公司基本資料，出表日期1151210，公司代號2303，實收資本額及普通股每股面額欄。",
+        "sourceId": "wse.src.tw.twse.listed-company-basic-information"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "wse.src.tw.issuer.tsmc.separate.fy2025",
+      "version": "board-date-2026-02-10",
+      "title": "TSMC FY2025 audited parent-company-only financial statements",
+      "titleZh": "台灣積體電路製造股份有限公司民國114及113年度個體財務報告暨會計師查核報告",
+      "issuer": "Taiwan Semiconductor Manufacturing Company Limited",
+      "url": "https://investor.tsmc.com/sites/ir/financial-report/2025/TSMC%202025Q4%20Unconsolidated%20Financial%20Statements_C.pdf",
+      "sourceType": "issuer-audited-parent-company-only-financial-report",
+      "language": "zh-Hant",
+      "acquisition": {
+        "observedAt": "2026-12-11T19:07:41Z",
+        "sha256": "b081405c664f1583ec818c02b0292fde7b6af9d6fd3f05bbfbdb178038c60e2c",
+        "bytes": 9067356,
+        "mediaType": "application/pdf"
+      },
+      "publisherIndex": {
+        "url": "https://investor.tsmc.com/chinese/financial-reports",
+        "observedAt": "2026-12-11T18:35:37Z",
+        "sha256": "5ec984737bc1c72c5b2cc488a1040bc36d54205114a2c7d4b526234756682f6e",
+        "bytes": 232706
+      },
+      "rights": {
+        "redistributed": false,
+        "notes": "Public issuer publication. Repository contains factual balance sheet values, metadata and independently written explanations. The PDF and issuer index stay with the publisher."
+      }
+    },
+    {
+      "id": "wse.src.tw.issuer.umc.separate.fy2025",
+      "version": "board-date-2026-02-25",
+      "title": "UMC FY2025 audited parent-company-only financial statements",
+      "titleZh": "聯華電子股份有限公司民國114及113年度個體財務報告暨會計師查核報告",
+      "issuer": "United Microelectronics Corporation",
+      "url": "https://www.umc.com/upload/media/08_Investors/Financials/Financial_Statements/Financial_Statements_Chinese_pdf/2025/2025_Financial_Statements_c.pdf",
+      "sourceType": "issuer-audited-parent-company-only-financial-report",
+      "language": "zh-Hant",
+      "acquisition": {
+        "observedAt": "2026-12-11T19:07:42Z",
+        "sha256": "a1f2fee1a4198967b5f5ddf1e0ccdbb4f661bc57a9ba08c0df1757c4a2f03a20",
+        "bytes": 5625813,
+        "mediaType": "application/pdf"
+      },
+      "publisherIndex": {
+        "url": "https://www.umc.com/zh-TW/Download/financial_statements",
+        "observedAt": "2026-12-11T18:35:46Z",
+        "sha256": "a2ee730d9b8b3cf54f7a77890dca77f788c991436628614755bb36661c87ae17",
+        "bytes": 158300
+      },
+      "rights": {
+        "redistributed": false,
+        "notes": "Public issuer publication. Repository contains factual balance sheet values, metadata and independently written explanations. The PDF and issuer index stay with the publisher."
+      }
+    },
+    {
+      "id": "wse.src.tw.twse.listed-company-basic-information",
+      "version": "2026-12-10",
+      "title": "TWSE listed company basic information for December 10, 2026",
+      "titleZh": "臺灣證券交易所上市公司基本資料－出表日期1151210",
+      "issuer": "Taiwan Stock Exchange",
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+      "sourceType": "official-exchange-registry",
+      "language": "zh-Hant",
+      "acquisition": {
+        "observedAt": "2026-12-11T18:19:41Z",
+        "sha256": "5ba6b36560b4d16d088a3af94954689fc28076846b4345275ccd4cfb47910e7f",
+        "bytes": 1331174,
+        "mediaType": "application/json"
+      },
+      "rights": {
+        "redistributed": false,
+        "datasetCatalog": "https://data.gov.tw/dataset/18419",
+        "licenseUrl": "https://data.gov.tw/license",
+        "attribution": "上市公司基本資料, 金融監督管理委員會證券期貨局 / 臺灣證券交易所, 出表日期1151210.",
+        "notes": "The official catalog identifies a CSV distribution under the Taiwan Government Open Data License version 1. This record selects issuer identifiers and factual amounts from the dated TWSE JSON observation. The complete response and contact fields are excluded."
+      }
+    }
+  ]
+}

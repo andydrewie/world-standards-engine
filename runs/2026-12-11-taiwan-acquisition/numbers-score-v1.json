@@ -1,0 +1,150 @@
+{
+  "schemaVersion": "1.0.0",
+  "lockId": "taiwan-acquisition-numbers-v1",
+  "lockSha256": "a5736619304151b28dc25425b36f1fe2b6d589b5d7c4975da333c93beb787820",
+  "frozenAt": "2026-12-11T19:09:47Z",
+  "adjudication": "Independent benchmark lane fixed results from exact threshold arithmetic, conservative precision and distinct normalized legal-category lanes before running the adapter.",
+  "scope": "Normalized amount-comparison adapter only. Company denominator and raw dated-history qualification remain separate evidence bridges.",
+  "caseCount": 14,
+  "passed": 14,
+  "failed": 0,
+  "criticalDefects": 0,
+  "observations": [
+    {
+      "id": "WSE-024-N01-second-appraiser-below",
+      "severity": "major",
+      "actualFacts": {
+        "tw.acquire.appraisal.fixed1b": "no"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "WSE-024-N02-second-appraiser-equality",
+      "severity": "critical",
+      "actualFacts": {
+        "tw.acquire.appraisal.fixed1b": "yes"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "WSE-024-N03-ratio-just-below",
+      "severity": "critical",
+      "actualFacts": {
+        "tw.acquire.approval.capital20": "no",
+        "tw.acquire.approval.assets10": "no",
+        "tw.acquire.appraisal.assets10": "no"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "WSE-024-N04-ratio-equality",
+      "severity": "critical",
+      "actualFacts": {
+        "tw.acquire.approval.capital20": "yes",
+        "tw.acquire.approval.assets10": "yes",
+        "tw.acquire.appraisal.assets10": "yes"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "WSE-024-N05-rounded-denominator-straddles",
+      "severity": "critical",
+      "actualFacts": {
+        "tw.acquire.approval.capital20": "unknown",
+        "tw.acquire.approval.assets10": "unknown"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "WSE-024-N06-missing-denominator-independent-fixed",
+      "severity": "critical",
+      "actualFacts": {
+        "tw.acquire.approval.capital20": "unknown",
+        "tw.acquire.approval.assets10": "unknown",
+        "tw.acquire.approval.fixed300m": "yes"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "WSE-024-N07-overlap-not-added",
+      "severity": "critical",
+      "actualFacts": {
+        "tw.acquire.approval.fixed300m": "yes",
+        "tw.acquire.approval.assets10": "no",
+        "tw.acquire.appraisal.assets10": "no"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "WSE-024-N08-approved-vs-appraised",
+      "severity": "critical",
+      "actualFacts": {
+        "tw.acquire.approval.fixed300m": "no",
+        "tw.acquire.approval.assets10": "no",
+        "tw.acquire.appraisal.assets10": "yes",
+        "tw.acquire.disclosure.fixed300m": "yes"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "WSE-024-N09-appraised-vs-approved",
+      "severity": "critical",
+      "actualFacts": {
+        "tw.acquire.approval.fixed300m": "yes",
+        "tw.acquire.approval.assets10": "yes",
+        "tw.acquire.appraisal.assets10": "no",
+        "tw.acquire.disclosure.fixed300m": "yes"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "WSE-024-N10-announced-vs-approved-and-appraised",
+      "severity": "critical",
+      "actualFacts": {
+        "tw.acquire.approval.fixed300m": "yes",
+        "tw.acquire.approval.assets10": "yes",
+        "tw.acquire.appraisal.assets10": "yes",
+        "tw.acquire.disclosure.fixed300m": "no"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "WSE-024-N11-incomplete-history",
+      "severity": "critical",
+      "actualFacts": {
+        "tw.acquire.approval.fixed300m": "unknown",
+        "tw.acquire.approval.assets10": "unknown",
+        "tw.acquire.appraisal.assets10": "unknown"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "WSE-024-N12-incomplete-history-already-sufficient",
+      "severity": "critical",
+      "actualFacts": {
+        "tw.acquire.approval.fixed300m": "yes",
+        "tw.acquire.approval.assets10": "unknown"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "WSE-024-N13-property-project-does-not-count-for-equipment",
+      "severity": "critical",
+      "actualFacts": {
+        "tw.acquire.approval.fixed300m": "no",
+        "tw.acquire.appraisal.fixed1b": "no"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "WSE-024-N14-separate-project-can-trigger",
+      "severity": "critical",
+      "actualFacts": {
+        "tw.acquire.approval.fixed300m": "yes",
+        "tw.acquire.appraisal.assets10": "yes",
+        "tw.acquire.approval.assets10": "yes"
+      },
+      "discrepancies": []
+    }
+  ]
+}

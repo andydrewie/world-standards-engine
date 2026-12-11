@@ -100,6 +100,15 @@ The workbench supports Traditional Chinese and English, action and knowledge dat
 
 The workflow uses pinned, selected public issuer facts from actual Arelle runs. It shows the verification mode and preserves source values, units and dates. Complete official filings and taxonomies stay out of Git. Review the documented rights and cache prerequisites for explicit local revalidation. [Issuer Inline XBRL adapter](adapters/company_ixbrl/README.md)
 
+### Taiwan related-party acquisition
+
+```sh
+python -m wse --company umc --workflow related-party-acquisition --variant baseline --brief /tmp/umc-acquisition.md
+python -m wse --company tsmc --workflow related-party-acquisition --variant baseline
+```
+
+Both commands assess a hypothetical NT$56 billion property purchase. The amount reaches UMC's 10% shareholder-approval threshold and falls below TSMC's. Each threshold uses the issuer's qualifying separate-report assets. Both proposals require review because their appraisal and ordinary approval evidence is unresolved. [Source and scope](cases/investigations/corporate-governance-tw-related-party/README.md)
+
 ## Rights and source material
 
 No project-wide code or documentation license has been selected in this foundation. Public repository access does not grant a license to third-party standards. Record source permissions and preserve attribution. See [source handling](docs/SOURCES.md).

@@ -1,0 +1,258 @@
+{
+  "schemaVersion": "1.0.0",
+  "investigation": "WSE-024",
+  "artifactReceiptStatus": "public-origin bytes acquired over HTTPS; raw portal pages excluded",
+  "sourceArtifacts": [
+    {
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL021987",
+      "acquiredAt": "2026-12-11T19:07:40Z",
+      "sha256": "a637151cc2cd9c1a531481df41050bf83811e7469f08c336cd5fd2b9918af276",
+      "sizeBytes": 114457,
+      "mediaType": "text/html",
+      "role": "Official controlling Chinese text, 24 July 2025 amendment"
+    },
+    {
+      "url": "https://law.fsc.gov.tw/LawContentSource.aspx?id=FL021987",
+      "acquiredAt": "2026-12-11T19:07:41Z",
+      "sha256": "8647644ee486eff8447444bd20c6f159f07b9d83e13a21bc26723248ab8d8694",
+      "sizeBytes": 31249,
+      "mediaType": "text/html",
+      "role": "Official history of promulgation and amendments"
+    },
+    {
+      "url": "https://law.fsc.gov.tw/LawContentHistoryList.aspx?id=FL021987",
+      "acquiredAt": "2026-12-11T19:07:40Z",
+      "sha256": "50c8c306064c071790345bfd9edce3c4ba7e663363307f1edef774ebb3e9b26f",
+      "sizeBytes": 26034,
+      "mediaType": "text/html",
+      "role": "Official index of earlier texts"
+    },
+    {
+      "url": "https://law.fsc.gov.tw/LawContentHistory.aspx?hid=1247&id=FL021987",
+      "acquiredAt": "2026-12-11T19:09:29Z",
+      "sha256": "355114db511deda67892221f18838226d89ede79488e80a1c0b5a07329d9b69d",
+      "sizeBytes": 109590,
+      "mediaType": "text/html",
+      "role": "2022 official archive comparator for the 2025 amendment"
+    },
+    {
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&flno=9",
+      "acquiredAt": "2026-12-11T19:07:43Z",
+      "sha256": "2ae0087ada5fd86657d5849ff61c510ca885f0bd259c36323e63c711c4a93cca",
+      "sizeBytes": 44839,
+      "mediaType": "text/html",
+      "role": "Taiwan Copyright Act Article 9 quotation basis"
+    },
+    {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400001",
+      "acquiredAt": "2026-12-11T19:07:44Z",
+      "sha256": "aa483c8b6fcbb6a2146c524583d074e51a8ef0daef89d73481169f25fd38ce5d",
+      "sizeBytes": 204280,
+      "mediaType": "text/html",
+      "role": "Official Laws & Regulations Database of the Republic of China"
+    },
+    {
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL007203",
+      "acquiredAt": "2026-12-11T18:19:18Z",
+      "sha256": "0e0293af6c568388a12748e65eb875aa69cf0a0967c08c5dbd1b6ebccbdada57",
+      "sizeBytes": 226502,
+      "mediaType": "text/html",
+      "role": "Official FSC Chinese text. Article 18 supplements substantive related-party identification."
+    },
+    {
+      "url": "https://law.fsc.gov.tw/LawContentHistory.aspx?hid=1313&id=FL007203",
+      "acquiredAt": "2026-12-11T19:10:16Z",
+      "sha256": "c0e3c02216f91915d8119ff58b3b4fcc245232fa73c5b777e6846339c55ddca6",
+      "sizeBytes": 221603,
+      "mediaType": "text/html",
+      "role": "19 March 2025 archive of the issuer financial reporting framework. Article 18 text matches the pinned later edition."
+    }
+  ],
+  "normalization": "Parse FSC HTML and select the law-reg-content class, or law-article when absent. Extract text, split on numbered article heading lines, strip all Unicode whitespace from each body, and hash the UTF-8 bytes with SHA-256. The captured body can include a following chapter heading preceding the next article. Whole-page SHA-256 includes the portal wrapper.",
+  "sections": [
+    {
+      "instrument": "FL021987",
+      "article": 1,
+      "currentEdition": "2025-07-24",
+      "priorComparator": "2022-01-28",
+      "currentSha256": "5d35a280975b193d39dcf3f2ff348dba9abf4f6735bb921a00032a02e1f28aae",
+      "priorSha256": "5d35a280975b193d39dcf3f2ff348dba9abf4f6735bb921a00032a02e1f28aae",
+      "sameNormalizedText": true
+    },
+    {
+      "instrument": "FL021987",
+      "article": 4,
+      "currentEdition": "2025-07-24",
+      "priorComparator": "2022-01-28",
+      "currentSha256": "b48d6878fa669936f2bbc08ce64065acfd8c23d14469f22f61d04365f77d86cf",
+      "priorSha256": "b48d6878fa669936f2bbc08ce64065acfd8c23d14469f22f61d04365f77d86cf",
+      "sameNormalizedText": true
+    },
+    {
+      "instrument": "FL021987",
+      "article": 5,
+      "currentEdition": "2025-07-24",
+      "priorComparator": "2022-01-28",
+      "currentSha256": "030442d76a334ec13f2120786e87c5d0a0aa60d2a9b1a79f51a925870735cf5c",
+      "priorSha256": "030442d76a334ec13f2120786e87c5d0a0aa60d2a9b1a79f51a925870735cf5c",
+      "sameNormalizedText": true
+    },
+    {
+      "instrument": "FL021987",
+      "article": 6,
+      "currentEdition": "2025-07-24",
+      "priorComparator": "2022-01-28",
+      "currentSha256": "98b8a4f9e15f0697102b327bdfb31a48fd03333127d42f4da9dd91e5a026dc6f",
+      "priorSha256": "98b8a4f9e15f0697102b327bdfb31a48fd03333127d42f4da9dd91e5a026dc6f",
+      "sameNormalizedText": true
+    },
+    {
+      "instrument": "FL021987",
+      "article": 8,
+      "currentEdition": "2025-07-24",
+      "priorComparator": "2022-01-28",
+      "currentSha256": "3450f9df737356578db77cc775bf535b0c2d5e85903af3b686a2f65c35f3a77a",
+      "priorSha256": "3450f9df737356578db77cc775bf535b0c2d5e85903af3b686a2f65c35f3a77a",
+      "sameNormalizedText": true
+    },
+    {
+      "instrument": "FL021987",
+      "article": 9,
+      "currentEdition": "2025-07-24",
+      "priorComparator": "2022-01-28",
+      "currentSha256": "ad065c0b0250dd01231ef3db38d41d366bf7d717d6b7fe70295e5cecdd3c6c00",
+      "priorSha256": "ad065c0b0250dd01231ef3db38d41d366bf7d717d6b7fe70295e5cecdd3c6c00",
+      "sameNormalizedText": true
+    },
+    {
+      "instrument": "FL021987",
+      "article": 12,
+      "currentEdition": "2025-07-24",
+      "priorComparator": "2022-01-28",
+      "currentSha256": "7327ef697fe0a99a8326dbc7d84328ab95cdd092cdadb9ab796cd1152ae81962",
+      "priorSha256": "7327ef697fe0a99a8326dbc7d84328ab95cdd092cdadb9ab796cd1152ae81962",
+      "sameNormalizedText": true
+    },
+    {
+      "instrument": "FL021987",
+      "article": 13,
+      "currentEdition": "2025-07-24",
+      "priorComparator": "2022-01-28",
+      "currentSha256": "21b274032cfc5ac24764b3de7b53015748c98f041feca824d7460b12c776258b",
+      "priorSha256": "21b274032cfc5ac24764b3de7b53015748c98f041feca824d7460b12c776258b",
+      "sameNormalizedText": true
+    },
+    {
+      "instrument": "FL021987",
+      "article": 14,
+      "currentEdition": "2025-07-24",
+      "priorComparator": "2022-01-28",
+      "currentSha256": "8819bd9de897e4ee182174275389eca7a93243dae2ed32179b39bdbe24516a8d",
+      "priorSha256": "8819bd9de897e4ee182174275389eca7a93243dae2ed32179b39bdbe24516a8d",
+      "sameNormalizedText": true
+    },
+    {
+      "instrument": "FL021987",
+      "article": 15,
+      "currentEdition": "2025-07-24",
+      "priorComparator": "2022-01-28",
+      "currentSha256": "dc1dfe49fb3f99364b3f4663955b3b4ccb96f1b2007917b76627e70979a39092",
+      "priorSha256": "dc1dfe49fb3f99364b3f4663955b3b4ccb96f1b2007917b76627e70979a39092",
+      "sameNormalizedText": true
+    },
+    {
+      "instrument": "FL021987",
+      "article": 16,
+      "currentEdition": "2025-07-24",
+      "priorComparator": "2022-01-28",
+      "currentSha256": "d8f42e7d90840d6f2392d7b513199b9cdc954817810c15a2e641b6442b3679a4",
+      "priorSha256": "d8f42e7d90840d6f2392d7b513199b9cdc954817810c15a2e641b6442b3679a4",
+      "sameNormalizedText": true
+    },
+    {
+      "instrument": "FL021987",
+      "article": 17,
+      "currentEdition": "2025-07-24",
+      "priorComparator": "2022-01-28",
+      "currentSha256": "f944d12d077e1771a67c9c6eb2e22563672b334271b5d54f3108265af6da95f6",
+      "priorSha256": "f944d12d077e1771a67c9c6eb2e22563672b334271b5d54f3108265af6da95f6",
+      "sameNormalizedText": true
+    },
+    {
+      "instrument": "FL021987",
+      "article": 18,
+      "currentEdition": "2025-07-24",
+      "priorComparator": "2022-01-28",
+      "currentSha256": "d7c367b34a13045ebf26d2577eb1e8e1652fcf4c6c22c9d42e2b30aefdbef2a4",
+      "priorSha256": "d7c367b34a13045ebf26d2577eb1e8e1652fcf4c6c22c9d42e2b30aefdbef2a4",
+      "sameNormalizedText": true
+    },
+    {
+      "instrument": "FL021987",
+      "article": 31,
+      "currentEdition": "2025-07-24",
+      "priorComparator": "2022-01-28",
+      "currentSha256": "4fd8c190311b23baf3cfff779b4a8f6cfcd020bcd46cf95fe1453938eac38e73",
+      "priorSha256": "ca6fad09f7bbf46b64cf7ade92516abd410d93006eec56f0c94ac42b7f713771",
+      "sameNormalizedText": false
+    },
+    {
+      "instrument": "FL021987",
+      "article": 33,
+      "currentEdition": "2025-07-24",
+      "priorComparator": "2022-01-28",
+      "currentSha256": "5f086f6278d1768be380ceaf9ff691627570a769715d8a91755a2fc9517e21f7",
+      "priorSha256": "5f086f6278d1768be380ceaf9ff691627570a769715d8a91755a2fc9517e21f7",
+      "sameNormalizedText": true
+    },
+    {
+      "instrument": "FL021987",
+      "article": 34,
+      "currentEdition": "2025-07-24",
+      "priorComparator": "2022-01-28",
+      "currentSha256": "3537fd8a54eb5fa5ef516d7e7206d410e5a0468ad84d7e7abceda18e017a8d83",
+      "priorSha256": "3537fd8a54eb5fa5ef516d7e7206d410e5a0468ad84d7e7abceda18e017a8d83",
+      "sameNormalizedText": true
+    },
+    {
+      "instrument": "FL021987",
+      "article": 35,
+      "currentEdition": "2025-07-24",
+      "priorComparator": "2022-01-28",
+      "currentSha256": "d669367803f0fdb8b4c90104a19fea8b7d7a8aeb91d2589325badc346d6e2ba3",
+      "priorSha256": "781d99ff92831fde24e1c601b312462ef8ca30732276f49f0bb3deaaf0a83e3a",
+      "sameNormalizedText": false
+    },
+    {
+      "instrument": "FL021987",
+      "article": 36,
+      "currentEdition": "2025-07-24",
+      "priorComparator": "2022-01-28",
+      "currentSha256": "ac7e98839a51fe6fbd31c3b90b4f7771e1a1eaa10ebac91f1cc95a89d6b68cd2",
+      "priorSha256": "ac7e98839a51fe6fbd31c3b90b4f7771e1a1eaa10ebac91f1cc95a89d6b68cd2",
+      "sameNormalizedText": true
+    },
+    {
+      "instrument": "FL007203",
+      "article": 18,
+      "currentEdition": "2026-02-06",
+      "priorComparator": "2025-03-19",
+      "currentSha256": "721d80cd868f7170b02bf53dcc4c8ee29c78b35e79046ab812720f693d53ddf2",
+      "priorSha256": "721d80cd868f7170b02bf53dcc4c8ee29c78b35e79046ab812720f693d53ddf2",
+      "sameNormalizedText": true
+    }
+  ],
+  "amendmentImpact": [
+    {
+      "article": 31,
+      "change": "Added large-capital unrelated operating-equipment branch and unrelated securities branch. The related-party real-property and operating-equipment rule in paragraph 1(1), calculation rules, and records requirements used here are unchanged.",
+      "effect": "Related-party operating equipment remains under paragraph 1(1). Unrelated disclosure paths remain out of scope."
+    },
+    {
+      "article": 35,
+      "change": "Added equity equivalents for newly introduced paid-in capital rules. The first-paragraph 10% separate-report total-assets base is unchanged.",
+      "effect": "This scope keeps NT$10-par issuer capital basis. Equity substitution is outside the modeled issuer basis."
+    }
+  ],
+  "comparisonLimits": "Historical comparison establishes textual continuity of specified provisions. Earliest release coverage remains 2025-07-24. Neither the financial-report Article 18 cross-reference to IAS 24 nor the acquisition archive establishes the exact locally endorsed private-standard edition."
+}

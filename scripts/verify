@@ -22,9 +22,12 @@ python -m tests.benchmark.taiwan_core
 python -m tests.benchmark.taiwan_workflows --interface
 python -m tests.benchmark.taiwan_workflows --dates
 python -m tests.benchmark.taiwan_workflows --scope
+python -m tests.benchmark.taiwan_acquisition --numbers
+python -m tests.benchmark.taiwan_acquisition
 python tests/benchmark/run.py --lock cases/taiwan/network/japan-benchmark-lock-v1.json
 python -m operations.taiwan_replay
 python -m tests.explorer.check_review
 python -m tests.explorer.check "$@"
 python -m tests.explorer.check_reporting "$@"
 python -m tests.explorer.check_taiwan "$@"
+python -m tests.explorer.check_taiwan_acquisition "$@"

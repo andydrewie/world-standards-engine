@@ -120,6 +120,30 @@
       "outcome": "The wait or verified shortening governs the modeled installation independently of Taiwan reporting preparation. Deferral leaves the Japanese installation requirement inapplicable to that alternative while preserving future evidence needs.",
       "benchmarkCases": ["TW-TSMC-11-hypothetical-disputed-shortening", "TW-UMC-11-hypothetical-disputed-shortening", "JP-WPCA-02-qualified-shortening", "JP-WPCA-05-substitute-route"],
       "review": "Independent frozen rule and workflow checks. Legal, facility and issuer practitioner review pending."
+    },
+    {
+      "id": "wse.interaction.tw.acquisition-valuation-and-approval",
+      "type": "independent-mandatory-constraints",
+      "question": "Which valuation and approval findings change when the seller's relationship or the shareholder exception changes?",
+      "provisions": ["FSC Regulations Governing the Acquisition and Disposal of Assets by Public Companies Articles 9, 14 and 15"],
+      "hypothesis": "An approval exemption or an unresolved related-party status could clear all valuation checks.",
+      "scope": "Hypothetical direct purchases of existing Taiwan real property or operating equipment by a selected domestic public issuer under the 24 July 2025 edition.",
+      "formalization": "Lean evaluates Article 9 appraisal, Article 14 related-party valuation, and Article 15 approval as separate findings using their own predicates.",
+      "outcome": "Article 9 appraisal can apply to an unrelated seller. Article 14 valuation remains applicable when its own criteria hold and the documented group exception removes only shareholder approval.",
+      "benchmarkCases": ["WSE-024-I08-unresolved-counterparty", "WSE-024-I09-unrelated-property", "WSE-024-I10-documented-group-no-shareholders", "WSE-024-N08-approved-vs-appraised", "WSE-024-N09-appraised-vs-approved"],
+      "review": "Independent frozen workflow and threshold cases. Practitioner review pending."
+    },
+    {
+      "id": "wse.interaction.tw.acquisition-shareholder-reporting-basis",
+      "type": "rejected-apparent-dependency",
+      "question": "Which reported measure supplies the 10% shareholder-approval threshold for the hypothetical acquisition?",
+      "provisions": ["FSC Acquisition and Disposal Regulations Articles 15(5) and 35(1)", "FSC issuer financial reporting regulations Article 7", "FY2025 Taiwan parent-company-only reports and SEC Form 20-F consolidated reports"],
+      "hypothesis": "A verified SEC consolidated Assets fact could supply the Article 35 denominator.",
+      "scope": "A fictional NT$56 billion related-party real-property purchase by the selected Taiwan issuer using its latest qualifying separate-report assets in TWD.",
+      "formalization": "The evidence mapper selects the scoped issuer separate-report amount before the evaluator applies the 10% test and checks the group-exception evidence.",
+      "outcome": "The amount reaches the UMC shareholder threshold and falls below TSMC's. SEC consolidated amounts describe another reporting boundary and fall outside this denominator selection.",
+      "benchmarkCases": ["TW-RPA-06-assets-threshold-latest-individual", "WSE-024-I01-umc-baseline", "WSE-024-I02-tsmc-baseline"],
+      "review": "Independent source adjudication and frozen workflow checks. Practitioner review pending."
     }
   ]
 }

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tw-t4-endorsement-requirements-v1",
+  "gate": "T4",
+  "status": "partial",
+  "task": "WSE-048",
+  "authority": {
+    "issuer": "Taiwan Financial Supervisory Commission",
+    "designation": "金管證審字第11403851755號",
+    "gazetteOrder": "https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg031213/ch04/type2/gov36/num8/Eg.pdf",
+    "designatedInventory": "https://ifrs.sfb.gov.tw/ifrs/index.cfm",
+    "authoritativeInputs": ["An authorized date-matched copy of the FSC-designated SFB inventory", "A written FSC designation that identifies the corresponding standards, versions and applicable dates"]
+  },
+  "requiredCoverage": [
+    {"reportingPeriod": "FY2025", "scope": "Taiwan public-issuer domestic financial reporting", "needed": "The local recognition inventory effective for FY2025, with relevant IFRS Accounting Standards, IAS, interpretations, locally endorsed amendments and any conditional application dates."},
+    {"reportingPeriod": "FY2026", "scope": "Taiwan public-issuer domestic financial reporting", "needed": "The local recognition inventory effective for FY2026, identifying changes since FY2025, applicable amendments and any local or elective application dates."},
+    {"reportingPeriod": "FY2026, first cohort reporting in 2027", "scope": "Taiwan annual report sustainability chapter", "needed": "The locally recognized versions of IFRS S1 and IFRS S2, including any locally recognized greenhouse-gas or other amendments, applicable transition relief, and early-application conditions."}
+  ],
+  "requiredFields": [
+    "Issuing authority and official designation or inventory identifier",
+    "Original source URL or authorized written copy and publication or recognition date",
+    "Exact standard identifier, edition or local version, and amendment identifiers where applicable",
+    "Local effective date, fiscal or filing periods covered, and dates or conditions for transitional or early application",
+    "Authorized acquisition method, acquisition time, original byte fingerprint, and use or licensing terms"
+  ],
+  "acceptance": "Pin the official records by period and authoritative edition, verify each relevant mapping independently, and update the scoped findings and benchmarks when the pinned evidence changes the modeled result.",
+  "access": "The designated endpoints returned publisher security denials. A new check requires a newly authorized access path or a supplied authorized record. Issuer disclosure and global publication history provide context only.",
+  "dependencies": {"sourceRights": "WSE-049", "practitionerReview": "WSE-050"},
+  "priorEvidence": ["endorsement-evidence.json", "endorsement-followup.json"],
+  "separateInvestigation": "WSE-024 uses the operative acquisition regulations with explicitly hypothetical related-party classification. It does not adjudicate local edition designation."
+}

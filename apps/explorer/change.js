@@ -72,13 +72,32 @@ for (const key of Object.keys(numbers)) field(key, "basic");
 for (const key of Object.keys(menus).slice(2)) field(key, "fields");
 field("scope", "scopeField");
 for (const item of document.querySelectorAll("[data-zh]")) item.dataset.en = item.textContent;
+function pfExplanation() {
+  return tr("The examples supply two independent classifications. TSMC counts fluorinated carbons. UMC uses its C5 category. No chemical classification is inferred.",
+            "範例分別提供兩項判定。台積電採碳氟鏈長度，聯電採 C5 分類。系統不自行推定化學分類。");
+}
+const screenHelp = node("p", "", "hint");
+el("composition").parentNode.after(screenHelp);
+function compositionLabels() {
+  const isTsmc = el("company").value === "tsmc";
+  const short = isTsmc ? tr("4 fluorinated carbons","碳氟鏈長度 4") : tr("Below C5","低於 C5");
+  const values = {
+    long: isTsmc ? tr("5 fluorinated carbons","碳氟鏈長度 5") : tr("C5 · confirmed","確認含 C5"),
+    short: short + tr(" · undisclosed"," · 未揭露"),
+    disclosed: short + tr(" · disclosed"," · 已揭露"),
+  };
+  for (const opt of el("composition").options) if (values[opt.value]) opt.textContent = values[opt.value];
+  screenHelp.textContent = pfExplanation();
+}
 function controls() {
+  compositionLabels();
   for (const button of document.querySelectorAll("[data-date]"))
     button.setAttribute("aria-pressed", String(day === button.dataset.date));
   for (const key of ["acknowledgment","esh","lab"]) {
     const hidden = (key === "acknowledgment") !== (el("company").value === "umc");
     el(key).parentNode.hidden = hidden;
-    if (hidden) el(key).selectedIndex = 0;
+    // A hidden field is irrelevant to this profile, but belongs to the other one.
+    // Leave it intact until the user explicitly resets the simulation.
   }
 }
 const active = a => a.findings.filter(f => f.evaluation !== "not-applicable");
@@ -267,7 +286,10 @@ function trace(f, o, p) {
   for (const key of fieldKeys) {
     const sel = o.selected[key], record = o.history[key]?.at(-1);
     const date = record ? " · " + record.recorded : "";
-    body.append(node("p",tr(...titles[key]) + " · " + tr(...menus[key][sel]) + date));
+    const description = key === "composition" && o.id === "switch" ?
+      el("composition").selectedOptions[0].textContent : tr(...menus[key][sel]);
+    body.append(node("p",tr(...titles[key]) + " · " + description + date));
+    if (key === "composition") body.append(node("p",pfExplanation(),"hint"));
   }
   if (rule.id === "internal.change.continuity")
     body.append(node("p",tr("Days of stock / lead days","庫存天數 / 交期天數") + " · " + o.selected.days + " / " + o.leadDays));
@@ -352,6 +374,7 @@ el("lang").onclick = () => {
     el(key).parentNode.firstChild.textContent = tr(...pair);
     for (const opt of el(key).options || []) opt.textContent = tr(...menus[key][opt.value]);
   }
+  compositionLabels();
   if (current) render();
 };
 function save(blob, suffix) {

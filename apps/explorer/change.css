@@ -53,7 +53,7 @@ legend { padding: 0; }
 #basic label { margin-top: 0; }
 #basic input { font-variant-numeric: tabular-nums; }
 #advanced { margin-top: 21px; border-block: 1px solid var(--line); }
-summary { font-weight: 650; font-size: 15px; min-height: 44px; padding: 12px 0; }
+summary { -webkit-tap-highlight-color: rgba(8,120,103,.08); font-weight: 650; font-size: 15px; min-height: 44px; padding: 12px 0; }
 summary:hover, summary::marker { color: var(--teal); }
 #advanced summary { color: var(--teal); }
 #fields { padding-bottom: 20px; }

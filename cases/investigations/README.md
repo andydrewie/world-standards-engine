@@ -1,0 +1,22 @@
+# Reproduce an investigation
+
+These packages describe selected source provisions and their translation into the one Lean evaluator. Company facts are fictional. Review is at the research level, with practitioner review pending. Each package links the operative source and edition, interpretation, typed inputs, executable rule, separately adjudicated examples, and scope.
+
+From the repository root, after installing the pinned dependencies and building the Lean executable, run the locked cases:
+
+```sh
+python tests/benchmark/run.py --lock research/benchmark/critical-lock-v1.json
+```
+
+The expected outcomes and severity labels are in [the scoped benchmark](../../research/benchmark/scoped-investigations-v1.json). The battery compares known eligible, blocked and unresolved outcomes. Each package below identifies its corresponding cases. The example assessment commands additionally exercise the application bridge, source and interpretation provenance, and adapter mappings where supplied.
+
+| Package | Decision scope |
+| --- | --- |
+| [EU technical documentation](eu-cra-risk-assessment/) | Whether the manufacturer's cybersecurity risk assessment is included for the first placement of a covered product and the applicable edition/date. |
+| [U.S. Class A equipment authorization](us-fcc-class-a/) | Whether the evaluated configuration has a supporting authorization route before ordinary initiation of marketing. |
+| [Fictional customer evidence](customer-release-evidence/) | Whether a scoped BOM assertion and XBRL approval indicator jointly satisfy a fictional shipping prerequisite. |
+| [EU remote support processor](eu-gdpr-processor/) | Whether an in-scope processor engagement has a binding Article 28 instrument. |
+| [Taiwan direct-collection notice](tw-pdpa-collection-notice/) | Whether the direct-collection flow has an applicable express notice or established waiver. |
+| [EU conditional statutory cap](eu-gdpr-cap/) | Exact Article 83(5) conditional ceiling for one qualifying undertaking under supplied premises. |
+
+The package JSON files are portable indexes. Their references are paths from the repository root. [The source registry](../../catalog/sources.json) contains edition and acquisition metadata. [The interpretation registry](../../catalog/interpretations.json) contains evidence meanings, alternatives, scopes, and review.

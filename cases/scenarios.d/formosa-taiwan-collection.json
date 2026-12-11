@@ -1,0 +1,220 @@
+{
+  "id": "formosa-taiwan-collection",
+  "version": "1.0.0",
+  "label": "Taiwan customer support enrollment",
+  "menuLabel": "Taiwan enrollment",
+  "profile": "TW",
+  "supportedProfiles": ["TW"],
+  "question": "May Formosa launch its Taiwan support enrollment page and directly collect customers’ optional contact details?",
+  "limitedQuestion": "Does this collection proposal satisfy the modeled PDPA Article 8 notice condition?",
+  "actionDate": "2026-12-11",
+  "knowledgeDate": "2026-12-11",
+  "configuration": "enrollment-v1",
+  "configurationEditable": false,
+  "configurations": {
+    "enrollment-v1": {
+      "label": "Revision B Taiwan service enrollment",
+      "product": "wse:inspection-device",
+      "bomRevision": "B",
+      "revision": "inspection-v2",
+      "firmwareVersion": "2.0.0",
+      "firmwareSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  "proposedAlternativeId": "collect",
+  "reportingEntity": {
+    "scheme": "https://example.org/fictitious-enterprise-id",
+    "identifier": "FORMOSA-INSPECTION"
+  },
+  "policy": {
+    "objective": "lowest-total-cost",
+    "currency": "TWD",
+    "categories": [
+      "commercial-cost"
+    ]
+  },
+  "coveredDomains": [
+    "privacy-data",
+    "contracts-ip-competition"
+  ],
+  "coverageGaps": [
+    "Lawful basis and sector-specific conditions",
+    "Security and retention requirements"
+  ],
+  "alternatives": [
+    {
+      "id": "collect",
+      "label": "Collect optional contact details without full notice",
+      "configuration": "enrollment-v1",
+      "subject": "fictitious:formosa-taiwan-service-enrollment",
+      "assertions": [
+        {
+          "key": "pdpa.inScopeDirectCollection",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "fictitious:formosa-taiwan-service-enrollment",
+          "recordedAt": "2026-12-11",
+          "configuration": "enrollment-v1",
+          "origin": "fictional-formosa-taiwan-enrollment-packet-v1"
+        },
+        {
+          "key": "pdpa.article8WaiverEstablished",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "fictitious:formosa-taiwan-service-enrollment",
+          "recordedAt": "2026-12-11",
+          "configuration": "enrollment-v1",
+          "origin": "fictional-formosa-taiwan-enrollment-packet-v1"
+        },
+        {
+          "key": "pdpa.article8NoticeAtCollection",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "fictitious:formosa-taiwan-service-enrollment",
+          "recordedAt": "2026-12-11",
+          "configuration": "enrollment-v1",
+          "origin": "fictional-formosa-taiwan-enrollment-packet-v1"
+        },
+        {
+          "key": "contract.requiresReleaseEvidence",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "fictitious:formosa-taiwan-service-enrollment",
+          "recordedAt": "2026-12-11",
+          "configuration": "enrollment-v1",
+          "origin": "fictional-formosa-taiwan-enrollment-packet-v1"
+        }
+      ],
+      "costs": [
+        {
+          "id": "implementation",
+          "category": "commercial-cost",
+          "currency": "TWD",
+          "minorUnits": 15000000,
+          "basis": "Fictional engineering and notice rollout estimate",
+          "priceDate": "2026-12-11",
+          "uncertainty": "These are illustrative uncalibrated scenario estimates.",
+          "modelVersion": "1.0.0",
+          "horizon": "2027-01-01",
+          "calibrationStatus": "unavailable"
+        }
+      ]
+    },
+    {
+      "id": "add-notice",
+      "label": "Publish the full notice in the enrollment flow",
+      "configuration": "enrollment-v1",
+      "subject": "fictitious:formosa-taiwan-service-enrollment",
+      "assertions": [
+        {
+          "key": "pdpa.inScopeDirectCollection",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "fictitious:formosa-taiwan-service-enrollment",
+          "recordedAt": "2026-12-11",
+          "configuration": "enrollment-v1",
+          "origin": "fictional-formosa-taiwan-enrollment-packet-v1"
+        },
+        {
+          "key": "pdpa.article8WaiverEstablished",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "fictitious:formosa-taiwan-service-enrollment",
+          "recordedAt": "2026-12-11",
+          "configuration": "enrollment-v1",
+          "origin": "fictional-formosa-taiwan-enrollment-packet-v1"
+        },
+        {
+          "key": "pdpa.article8NoticeAtCollection",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "fictitious:formosa-taiwan-service-enrollment",
+          "recordedAt": "2026-12-11",
+          "configuration": "enrollment-v1",
+          "origin": "fictional-formosa-taiwan-enrollment-packet-v1"
+        },
+        {
+          "key": "contract.requiresReleaseEvidence",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "fictitious:formosa-taiwan-service-enrollment",
+          "recordedAt": "2026-12-11",
+          "configuration": "enrollment-v1",
+          "origin": "fictional-formosa-taiwan-enrollment-packet-v1"
+        }
+      ],
+      "costs": [
+        {
+          "id": "implementation",
+          "category": "commercial-cost",
+          "currency": "TWD",
+          "minorUnits": 27500000,
+          "basis": "Fictional engineering and notice rollout estimate",
+          "priceDate": "2026-12-11",
+          "uncertainty": "These are illustrative uncalibrated scenario estimates.",
+          "modelVersion": "1.0.0",
+          "horizon": "2027-01-01",
+          "calibrationStatus": "unavailable"
+        }
+      ]
+    },
+    {
+      "id": "defer",
+      "label": "Defer enrollment and collect no personal data",
+      "configuration": "enrollment-v1",
+      "subject": "fictitious:formosa-taiwan-service-enrollment",
+      "assertions": [
+        {
+          "key": "pdpa.inScopeDirectCollection",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "fictitious:formosa-taiwan-service-enrollment",
+          "recordedAt": "2026-12-11",
+          "configuration": "enrollment-v1",
+          "origin": "fictional-formosa-taiwan-enrollment-packet-v1"
+        },
+        {
+          "key": "pdpa.article8WaiverEstablished",
+          "state": "unknown",
+          "kind": "scenario-assumption",
+          "subject": "fictitious:formosa-taiwan-service-enrollment",
+          "recordedAt": "2026-12-11",
+          "configuration": "enrollment-v1",
+          "origin": "fictional-formosa-taiwan-enrollment-packet-v1"
+        },
+        {
+          "key": "pdpa.article8NoticeAtCollection",
+          "state": "unknown",
+          "kind": "scenario-assumption",
+          "subject": "fictitious:formosa-taiwan-service-enrollment",
+          "recordedAt": "2026-12-11",
+          "configuration": "enrollment-v1",
+          "origin": "fictional-formosa-taiwan-enrollment-packet-v1"
+        },
+        {
+          "key": "contract.requiresReleaseEvidence",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "fictitious:formosa-taiwan-service-enrollment",
+          "recordedAt": "2026-12-11",
+          "configuration": "enrollment-v1",
+          "origin": "fictional-formosa-taiwan-enrollment-packet-v1"
+        }
+      ],
+      "costs": [
+        {
+          "id": "implementation",
+          "category": "commercial-cost",
+          "currency": "TWD",
+          "minorUnits": 32500000,
+          "basis": "Fictional engineering and notice rollout estimate",
+          "priceDate": "2026-12-11",
+          "uncertainty": "These are illustrative uncalibrated scenario estimates.",
+          "modelVersion": "1.0.0",
+          "horizon": "2027-01-01",
+          "calibrationStatus": "unavailable"
+        }
+      ]
+    }
+  ]
+}

@@ -1,34 +1,44 @@
 # Coverage and current capability
 
-## Current release state
+World Standards Engine runs scoped research assessments in Lean. The explorer and CLI use the same evaluator, evidence mappings, and result records. Read the material omissions alongside each assessment.
 
-**Project foundation; no executable release.** This document describes the contents of the foundation commit, not the project's eventual scope.
-
-| Item | Current status |
+| Unit | Observed coverage |
 | --- | --- |
-| Project charter and architecture | Documented. |
-| Canonical execution mission | Bundled in EXECUTION.md, including verification, failure recovery, and event-driven execution. |
-| Implementation handoff | Ready for the Codex implementation run; status index in STATUS.md. |
-| Implementation task queue and run telemetry | Not implemented; no active implementation run is claimed by this documentation update. |
-| Business domain map | 17 planned domains registered in catalog/domains.json. |
-| Primary-source starting points | Linked in docs/SOURCES.md; not an acquired, versioned source corpus. |
-| Executable rule families | 0. |
-| Implemented jurisdiction modules | 0. |
-| XBRL import/export adapter | Not implemented. |
-| Native cybersecurity or supply-chain adapter | Not implemented. |
-| Executable scenario packs | 0. |
-| Lean-checked project properties | 0. |
-| Interactive application | Not implemented. |
-| Independent practitioner review | None recorded. |
+| Business domains | 17 registered. 5 have at least one scoped rule. |
+| Source records | 6 recorded. 5 identify an acquired artifact by its SHA-256. |
+| Versioned interpretations | 10 recorded. 10 identify a machine reviewer. |
+| Executable rules | 9 rule declarations in the [active package](catalog/rule-packs.json). |
+| Jurisdiction profiles | 3 selectable profiles. 3 contain at least one scoped statutory or regulatory rule. |
+| Named scenarios | 4 user-facing questions with alternatives and typed evidence. |
+| Checked declarations | Awaiting integrated verification in the current [verification manifest](runs/2026-12-11-mission/manifest.json). General properties apply to the modeled evaluator. |
+| XBRL | Arelle-backed xBRL-JSON input and output using the WSE taxonomy and a documented OIM profile. |
+| Native evidence | CycloneDX 1.6 input with revision, firmware digest and knowledge-date matching. |
+| Practitioner review | 0 recorded. |
 
-## Coverage rules for the implementation
+## Executable scope by domain
 
-Track the following separately: source identification, source acquisition and versioning, extracted propositions, interpretation review, executable rules, validated scenarios, checked formal properties, and independent practitioner review.
+| Domain | Active rule IDs or capability |
+| --- | --- |
+| Corporate governance and major transactions | Source discovery |
+| Financial accounting and corporate reporting | Scoped XBRL cost mapping |
+| Sustainability and environmental management | Source discovery |
+| Audit, assurance, and professional ethics | Source discovery |
+| Tax and regulatory financial reporting | Source discovery |
+| Payments and financial crime controls | Source discovery |
+| Cybersecurity and operational technology | `contract.customer.release-evidence`, `eu.cra.article13.4.risk-assessment` |
+| Privacy and data governance | `eu.gdpr.article28.3.processor-instrument`, `tw.pdpa.article8.collection-notice` |
+| AI systems and automated decisions | Source discovery |
+| Software, hardware, and supplier dependencies | `contract.customer.release-evidence`, `us.fcc.15.101.class-a-authorization` |
+| Product safety, quality, and market access | `eu.cra.article13.4.risk-assessment`, `eu.gpsr.article19.manufacturer-contact`, `eu.gpsr.article19.product-identification`, `eu.gpsr.article19.responsible-person-contact`, `eu.gpsr.article19.warnings`, `us.fcc.15.101.class-a-authorization` |
+| Materials, chemicals, and circularity | Source discovery |
+| Labor, human rights, and workplace safety | Source discovery |
+| Trade, customs, export controls, and sanctions | Source discovery |
+| Contracts, intellectual property, and competition | `contract.customer.release-evidence`, `eu.gdpr.article28.3.processor-instrument`, `eu.gpsr.article19.manufacturer-contact`, `eu.gpsr.article19.product-identification`, `eu.gpsr.article19.responsible-person-contact`, `eu.gpsr.article19.warnings`, `tw.pdpa.article8.collection-notice` |
+| Facilities and local operations | Source discovery |
+| Continuity, insurance, and commercial viability | Source discovery |
 
-Each capability must link to its implementation, sources, relevant cases, and verification evidence. Count real records using a declared unit and denominator. Do not infer verification from folder counts, paragraph addresses, imported concepts, or successful builds unrelated to the displayed claim.
+## Verification and scope
 
-Generate or mechanically check this document against the capability registry and verification manifests once those exist. Until then, update this status explicitly whenever implementation is added.
+Counts refer to records in this repository. A machine review supports research use. Practitioner review, management authorization, evidence authentication, and complete applicable-law coverage each require their own records.
 
-## Limits of the current foundation
-
-No company decision, legal applicability, penalty, standards interoperability relationship, or compliance outcome has been evaluated by software in this repository. The linked prior IFRS repository is a separate project whose current implementation must be inspected before reuse.
+See the [status index](STATUS.md), [benchmark](research/benchmark/README.md), [source packages](cases/investigations/README.md), [XBRL profile](adapters/xbrl/README.md), and [native profile](adapters/native/README.md).

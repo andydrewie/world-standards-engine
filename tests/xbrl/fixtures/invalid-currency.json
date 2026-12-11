@@ -1,0 +1,38 @@
+{
+  "documentInfo": {
+    "documentType": "https://xbrl.org/2021/xbrl-json",
+    "namespaces": {
+      "iso4217": "http://www.xbrl.org/2003/iso4217",
+      "sample": "https://example.org/fictitious-enterprise-id",
+      "wse": "https://github.com/andydrewie/world-standards-engine/taxonomy/1.0.0",
+      "xbrl": "https://xbrl.org/2021"
+    },
+    "taxonomy": [
+      "wse-1.0.0.xsd"
+    ],
+    "features": {
+      "xbrl:allowedDuplicates": "consistent"
+    }
+  },
+  "facts": {
+    "fApproval": {
+      "value": "false",
+      "dimensions": {
+        "concept": "wse:SupplierApprovalPresent",
+        "entity": "sample:FORMOSA-INSPECTION",
+        "period": "2027-12-11T00:00:00",
+        "wse:RevisionAxis": "inspection-v2"
+      }
+    },
+    "fCost": {
+      "value": "125000.37",
+      "decimals": 2,
+      "dimensions": {
+        "concept": "wse:RemediationCostEstimate",
+        "entity": "sample:FORMOSA-INSPECTION",
+        "period": "2027-12-11T00:00:00/2028-01-01T00:00:00",
+        "unit": "iso4217:ZZZ"
+      }
+    }
+  }
+}

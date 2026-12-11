@@ -1,0 +1,143 @@
+"""Generate the public coverage snapshot from versioned project records."""
+
+import argparse
+import json
+
+from .records import ROOT, index_unique, load, validate
+from .service import list_domains, list_scenarios
+
+OUTPUT = ROOT / "COVERAGE.md"
+MANIFEST = ROOT / "runs/2026-12-11-mission/manifest.json"
+DOMAIN_PATH = ROOT / "catalog/domains.json"
+COST_DOMAIN = "financial-accounting"
+SCENARIOS_BY_RULE = {
+    "eu.cra.article13.4.risk-assessment": ["formosa-inspection-release"],
+    "us.fcc.15.101.class-a-authorization": ["formosa-inspection-release"],
+    "contract.customer.release-evidence": ["formosa-inspection-release"],
+    "eu.gdpr.article28.3.processor-instrument": ["formosa-remote-support"],
+    "tw.pdpa.article8.collection-notice": ["formosa-taiwan-collection"],
+    **{f"eu.gpsr.article19.{kind}": ["formosa-consumer-online-offer"]
+       for kind in ("manufacturer-contact", "responsible-person-contact", "product-identification", "warnings")},
+}
+
+
+
+def load_validated():
+    pack = load(ROOT / "catalog/rule-packs.json")
+    domains = index_unique(list_domains(), "domain")
+    profiles = index_unique(pack["profiles"], "profile")
+    scenarios = index_unique(list_scenarios(), "scenario")
+    rules = index_unique(pack["rules"], "rule")
+    sources = index_unique(load(ROOT / "catalog/sources.json")["records"], "source")
+    interpretations = index_unique(load(ROOT / "catalog/interpretations.json")["records"], "interpretation")
+    for record_type, records in (
+        ("source", sources), ("interpretation", interpretations), ("rule", rules), ("scenario", scenarios)
+    ):
+        for record in records.values():
+            validate(record_type, record)
+    for interpretation in interpretations.values():
+        for ref in interpretation["sourceRefs"]:
+            if sources[ref["sourceId"]]["version"] != ref["sourceVersion"]:
+                raise ValueError(f"Unresolved pinned source {ref['sourceId']}")
+    for rule in rules.values():
+        interpretations[rule["interpretationId"]]
+        for id_ in rule["profiles"]:
+            profiles[id_]
+        for id_ in rule["domains"]:
+            domains[id_]
+        for id_ in SCENARIOS_BY_RULE.get(rule["id"], []):
+            scenarios[id_]
+    return domains, profiles, rules, scenarios, sources, interpretations
+
+
+def desired_domains():
+    domains, _, rules, _, _, _ = load_validated()
+    for domain in domains.values():
+        domain_rules = sorted(rule["id"] for rule in rules.values() if domain["id"] in rule["domains"])
+        domain["executableRuleIds"] = domain_rules
+        domain["scenarioIds"] = sorted({
+            id_ for rule_id in domain_rules for id_ in SCENARIOS_BY_RULE.get(rule_id, [])
+        })
+        domain["proofIds"] = []
+        if domain_rules:
+            domain["implementationStatus"] = "scoped-implementation"
+        elif domain["id"] == COST_DOMAIN:
+            domain["implementationStatus"] = "structured-evidence-mapping"
+            domain["scenarioIds"] = ["formosa-inspection-release"]
+        else:
+            domain["implementationStatus"] = "not-implemented"
+    return list(domains.values())
+
+
+def render():
+    domains, profiles, rules, scenarios, sources, interpretations = load_validated()
+    manifest = load(MANIFEST)
+    source_acquired = sum(
+        any(artifact.get("sha256") for artifact in record.get("acquisition", {}).get("artifacts", []))
+        for record in sources.values()
+    )
+    machine_reviewed = sum(
+        bool(record.get("review", {}).get("machineReviewer"))
+        for record in interpretations.values()
+    )
+    profiles_used = {profile for rule in rules.values() for profile in rule["profiles"] if not rule["id"].startswith("contract.")}
+    proof_observation = next((x for x in manifest["observations"] if x.get("proofCount")), {})
+    proof_count = proof_observation.get("proofCount", "Awaiting integrated verification")
+    lines = [
+        "# Coverage and current capability",
+        "",
+        "World Standards Engine runs scoped research assessments in Lean. The explorer and CLI use the same evaluator, evidence mappings, and result records. Read the material omissions alongside each assessment.",
+        "",
+        "| Unit | Observed coverage |",
+        "| --- | --- |",
+        f"| Business domains | {len(domains)} registered. {sum(bool(d['executableRuleIds']) for d in domains.values())} have at least one scoped rule. |",
+        f"| Source records | {len(sources)} recorded. {source_acquired} identify an acquired artifact by its SHA-256. |",
+        f"| Versioned interpretations | {len(interpretations)} recorded. {machine_reviewed} identify a machine reviewer. |",
+        f"| Executable rules | {len(rules)} rule declarations in the [active package](catalog/rule-packs.json). |",
+        f"| Jurisdiction profiles | {len(profiles)} selectable profiles. {len(profiles_used)} contain at least one scoped statutory or regulatory rule. |",
+        f"| Named scenarios | {len(scenarios)} user-facing questions with alternatives and typed evidence. |",
+        f"| Checked declarations | {proof_count} in the current [verification manifest](runs/2026-12-11-mission/manifest.json). General properties apply to the modeled evaluator. |",
+        "| XBRL | Arelle-backed xBRL-JSON input and output using the WSE taxonomy and a documented OIM profile. |",
+        "| Native evidence | CycloneDX 1.6 input with revision, firmware digest and knowledge-date matching. |",
+        "| Practitioner review | 0 recorded. |",
+        "",
+        "## Executable scope by domain",
+        "",
+        "| Domain | Active rule IDs or capability |",
+        "| --- | --- |",
+    ]
+    for domain in domains.values():
+        references = ", ".join(f"`{id_}`" for id_ in domain["executableRuleIds"])
+        if not references:
+            references = "Scoped XBRL cost mapping" if domain["id"] == COST_DOMAIN else "Source discovery"
+        lines.append(f"| {domain['name']} | {references} |")
+    lines.extend([
+        "",
+        "## Verification and scope",
+        "",
+        "Counts refer to records in this repository. A machine review supports research use. Practitioner review, management authorization, evidence authentication, and complete applicable-law coverage each require their own records.",
+        "",
+        "See the [status index](STATUS.md), [benchmark](research/benchmark/README.md), [source packages](cases/investigations/README.md), [XBRL profile](adapters/xbrl/README.md), and [native profile](adapters/native/README.md).",
+        "",
+    ])
+    return "\n".join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    expected_domains = desired_domains()
+    if args.check:
+        if expected_domains != list_domains() or OUTPUT.read_text() != render():
+            parser.error("Coverage records differ from the validated registry. Run python -m wse.coverage.")
+    else:
+        document = load(DOMAIN_PATH)
+        document["status"] = "scoped-research-coverage"
+        document["domains"] = expected_domains
+        DOMAIN_PATH.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n")
+        OUTPUT.write_text(render())
+
+
+if __name__ == "__main__":
+    main()

@@ -18,7 +18,8 @@
           "bomRevision": "B",
           "revision": "inspection-v2",
           "firmwareVersion": "2.0.0",
-          "firmwareSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          "firmwareSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "controlLabel": "Revision B"
         },
         "revision-a": {
           "label": "Retain Revision A",
@@ -26,7 +27,8 @@
           "bomRevision": "A",
           "revision": "inspection-v1",
           "firmwareVersion": "1.0.0",
-          "firmwareSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          "firmwareSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "controlLabel": "Revision A"
         }
       },
       "proposedAlternativeId": "substitute",
@@ -194,6 +196,24 @@
               "recordedAt": "2026-12-11",
               "configuration": "revision-b",
               "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "pdpa.inScopeDirectCollection",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "gpsr.offersOnlineToUnion",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
             }
           ],
           "costs": [
@@ -226,7 +246,8 @@
           "bomRecordedAt": "2026-11-16T09:00:00+08:00",
           "reportPath": "tests/xbrl/fixtures/valid.json",
           "reportRecordedAt": "2027-12-11",
-          "reportConfiguration": "revision-b"
+          "reportConfiguration": "revision-b",
+          "approvalEvidenceId": "formosa-approval-revision-b"
         },
         {
           "id": "retain",
@@ -367,6 +388,24 @@
               "recordedAt": "2026-12-11",
               "configuration": "revision-a",
               "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "pdpa.inScopeDirectCollection",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-a",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "gpsr.offersOnlineToUnion",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-a",
+              "origin": "fictional-formosa-board-packet-v1"
             }
           ],
           "costs": [
@@ -399,7 +438,8 @@
           "bomRecordedAt": "2026-11-15T09:00:00+08:00",
           "reportPath": "tests/xbrl/fixtures/formosa-current.json",
           "reportRecordedAt": "2027-12-11",
-          "reportConfiguration": "revision-a"
+          "reportConfiguration": "revision-a",
+          "approvalEvidenceId": "formosa-approval-revision-a"
         },
         {
           "id": "qualify",
@@ -540,6 +580,24 @@
               "recordedAt": "2026-12-11",
               "configuration": "revision-b",
               "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "pdpa.inScopeDirectCollection",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "gpsr.offersOnlineToUnion",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "wse:inspection-device",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
             }
           ],
           "costs": [
@@ -572,9 +630,23 @@
           "bomRecordedAt": "2026-11-16T09:00:00+08:00",
           "reportPath": "tests/xbrl/fixtures/valid.json",
           "reportRecordedAt": "2027-12-11",
-          "reportConfiguration": "revision-b"
+          "reportConfiguration": "revision-b",
+          "approvalEvidenceId": "formosa-approval-revision-b"
         }
-      ]
+      ],
+      "supportedProfiles": [
+        "EU",
+        "US",
+        "TW"
+      ],
+      "configurationEditable": true,
+      "profileQuestions": {
+        "EU": "Do the modeled CRA risk-documentation and customer release-evidence requirements permit the proposed shipment?",
+        "US": "Do the modeled FCC Class A authorization and customer release-evidence requirements permit the proposed marketing?",
+        "TW": "Does the proposed shipment satisfy the fictional customer release-evidence clause?"
+      },
+      "supplierId": "fictitious:jade-electronics",
+      "menuLabel": "Inspection device release"
     },
     {
       "id": "formosa-remote-support",
@@ -593,7 +665,8 @@
           "bomRevision": "B",
           "revision": "inspection-v2",
           "firmwareVersion": "2.0.0",
-          "firmwareSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          "firmwareSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "controlLabel": "Revision B"
         },
         "revision-a": {
           "label": "Retain Revision A",
@@ -601,7 +674,8 @@
           "bomRevision": "A",
           "revision": "inspection-v1",
           "firmwareVersion": "1.0.0",
-          "firmwareSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          "firmwareSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "controlLabel": "Revision A"
         }
       },
       "proposedAlternativeId": "outsource",
@@ -696,6 +770,24 @@
             },
             {
               "key": "contract.requiresReleaseEvidence",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "pdpa.inScopeDirectCollection",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "gpsr.offersOnlineToUnion",
               "state": "no",
               "kind": "scenario-assumption",
               "subject": "fictitious:formosa-processor-arrangement",
@@ -808,6 +900,24 @@
               "recordedAt": "2026-12-11",
               "configuration": "revision-b",
               "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "pdpa.inScopeDirectCollection",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "gpsr.offersOnlineToUnion",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
             }
           ],
           "costs": [
@@ -914,6 +1024,24 @@
               "recordedAt": "2026-12-11",
               "configuration": "revision-b",
               "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "pdpa.inScopeDirectCollection",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
+            },
+            {
+              "key": "gpsr.offersOnlineToUnion",
+              "state": "no",
+              "kind": "scenario-assumption",
+              "subject": "fictitious:formosa-processor-arrangement",
+              "recordedAt": "2026-12-11",
+              "configuration": "revision-b",
+              "origin": "fictional-formosa-board-packet-v1"
             }
           ],
           "costs": [
@@ -944,7 +1072,12 @@
           ],
           "subject": "fictitious:formosa-processor-arrangement"
         }
-      ]
+      ],
+      "supportedProfiles": [
+        "EU"
+      ],
+      "configurationEditable": false,
+      "menuLabel": "Remote diagnostics"
     }
   ]
 }

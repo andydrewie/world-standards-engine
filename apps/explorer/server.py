@@ -1,13 +1,12 @@
 """Local HTTP bridge. The CLI and HTTP handler call the same service."""
 
 import argparse
-import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from jsonschema.exceptions import ValidationError
 
-from wse.records import ROOT, canonical, load
+from wse.records import ROOT, canonical, decode_json, load
 from wse.service import EngineUnavailable, list_domains, list_scenarios, run_scenario
 
 ASSETS = Path(__file__).parent
@@ -60,7 +59,7 @@ class ExplorerHandler(BaseHTTPRequestHandler):
             size = int(self.headers.get("Content-Length", "0"))
             if not 0 < size <= 8192:
                 raise ValueError("Invalid request size")
-            body = json.loads(self.rfile.read(size))
+            body = decode_json(self.rfile.read(size))
             if not isinstance(body, dict) or not isinstance(body.get("scenarioId"), str):
                 raise ValueError("Expected a scenario ID")
             if not isinstance(body.get("overrides", {}), dict):

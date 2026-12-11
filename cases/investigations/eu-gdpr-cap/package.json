@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wse.case.eu-gdpr-cap",
+  "version": "1.0.0",
+  "jurisdiction": "EU",
+  "source": {
+    "catalog": "catalog/sources.json",
+    "id": "wse.src.eu.reg.2016.679",
+    "version": "1.0.0"
+  },
+  "interpretation": {
+    "catalog": "catalog/interpretations.json",
+    "id": "wse.int.eu.gdpr.article83.cap",
+    "version": "1.0.0"
+  },
+  "runtime": {
+    "executable": ".lake/build/bin/wse-eval",
+    "mode": "--gdpr-cap",
+    "wire": "engine/Wse/CapWire.lean"
+  },
+  "formalSupport": {
+    "targets": "engine/cap-proof-targets.sha256",
+    "proofs": "engine/Wse/CapProofs.lean"
+  },
+  "independentExpectations": {
+    "path": "engine/cap-benchmark.json",
+    "lock": "engine/cap-benchmark.sha256"
+  },
+  "reproduce": [
+    "python3 engine/check_cap.py"
+  ],
+  "limits": [
+    "Article 83(5) assumed qualifying infringement for one undertaking only",
+    "No inference of applicability or aggregation from a proposed action",
+    "No enforcement prediction"
+  ],
+  "corrections": []
+}

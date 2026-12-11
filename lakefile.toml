@@ -1,0 +1,13 @@
+name = "wse"
+version = "1.0.0"
+defaultTargets = ["wse-eval", "Wse.Proofs", "Wse.CapProofs"]
+
+[[lean_lib]]
+name = "Wse"
+srcDir = "engine"
+roots = ["Wse.Semantics", "Wse.Wire", "Wse.Targets", "Wse.Proofs", "Wse.StatutoryCap", "Wse.CapTargets", "Wse.CapProofs", "Wse.CapWire", "Wse.StrictJson"]
+
+[[lean_exe]]
+name = "wse-eval"
+srcDir = "engine"
+root = "Main"

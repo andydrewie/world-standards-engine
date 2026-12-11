@@ -1,12 +1,12 @@
 # Architecture
 
-**Status:** design baseline for implementation. No runtime described below is implemented by this foundation commit.
+**Status.** The scoped implementation uses the shared Lean runtime and evidence bridge described below. See [COVERAGE.md](COVERAGE.md) for current scope and [STATUS.md](STATUS.md) for verification evidence.
 
 ## One authoritative path from evidence to a decision
 
 Native evidence is validated, linked to typed business assertions, evaluated against versioned interpretations and applicable rules, and returned as a structured decision record. The CLI, user interface, coverage report, and explanation must consume the same result representation.
 
-The preferred implementation places the deterministic rule semantics and evaluator in Lean 4 and executes that evaluator in the running application. Adapters, persistence, and presentation may use other languages. A separate unchecked rule engine must not inherit claims made about a disconnected Lean demonstration.
+The running application executes the Lean 4 evaluator through the Python decision service. Python validates records, resolves evidence to typed inputs, and renders the returned record. The HTTP handler and CLI call the same service. The browser renders the returned findings without re-evaluating rules.
 
 ## Data and trust boundaries
 

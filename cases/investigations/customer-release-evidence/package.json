@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wse.case.customer-release-evidence",
+  "version": "1.0.0",
+  "jurisdiction": "Fictional commercial conditions across profile markets",
+  "source": {
+    "catalog": "catalog/sources.json",
+    "id": "wse.src.fictional.aurora.customer-release.v1",
+    "version": "1.0.0"
+  },
+  "interpretation": {
+    "catalog": "catalog/interpretations.json",
+    "id": "wse.int.contract.release-evidence",
+    "version": "1.0.0"
+  },
+  "rule": {
+    "catalog": "catalog/rule-packs.json",
+    "id": "contract.customer.release-evidence",
+    "version": "1.0.0"
+  },
+  "scenario": {
+    "path": "cases/scenarios.json",
+    "id": "formosa-inspection-release"
+  },
+  "independentExpectations": {
+    "path": "research/benchmark/scoped-investigations-v1.json",
+    "lock": "research/benchmark/critical-lock-v1.json",
+    "caseIds": [
+      "P-18-cross-domain-release-ready",
+      "P-19-cross-domain-bom-mismatch",
+      "P-20-cross-domain-supplier-approval-unknown",
+      "P-21-regulatory-block-with-contract-conflict",
+      "P-22-contract-satisfied-privacy-prerequisite-open"
+    ]
+  },
+  "formalSupport": {
+    "runtime": ".lake/build/bin/wse-eval",
+    "wire": "engine/Wse/Wire.lean",
+    "semantics": "engine/Wse/Semantics.lean",
+    "targets": "engine/proof-targets.sha256",
+    "properties": [
+      "Wse.positiveRequiresSatisfiedExpression",
+      "Wse.missingRequiredEvidenceCannotSatisfy",
+      "Wse.satisfiedIsWithinScopeAndDate",
+      "Wse.materialGapPreventsReadiness",
+      "Wse.eligibilityRequiresReadiness"
+    ],
+    "limitations": "General rule-semantics properties. Parser, adapters, interpretation fidelity, law coverage and evidence truth rely on separate checks.",
+    "buildIdentity": "See the assessment evaluator field and run manifests for executable SHA-256."
+  },
+  "evidenceMappings": [
+    "adapters/native/README.md",
+    "adapters/xbrl/README.md",
+    "wse/service.py",
+    "schemas/records-v1.json"
+  ],
+  "reproduce": [
+    "python tests/benchmark/run.py --lock research/benchmark/critical-lock-v1.json",
+    "python -m wse formosa-inspection-release --without-bom",
+    "python -m wse formosa-inspection-release --without-report"
+  ],
+  "limits": [
+    "Native inventory authenticity and completeness",
+    "Installed firmware attestation",
+    "Supplier authenticity",
+    "Applicable product law"
+  ],
+  "corrections": []
+}

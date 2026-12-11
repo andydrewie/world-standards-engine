@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "synthetic-proposed-bom-withdrawal",
+  "classification": "synthetic-drill",
+  "description": "Withdraw the proposed alternative's association to its BOM. The fixture withdraws this association only, so other separately assessed alternatives retain their own recorded evidence.",
+  "scenario": "formosa-inspection-release",
+  "question": "limited",
+  "obsoleteDependency": {"kind": "native-bom", "id": "substitute"},
+  "replacementDependency": {"kind": "evidence-correction", "id": "substitute-bom-association", "version": "1.0.0"},
+  "effectiveFrom": "2027-12-11",
+  "knownOn": "2027-12-12",
+  "expected": {
+    "initialStatus": "conditional",
+    "replayedStatus": "review-required",
+    "initialContractFinding": "satisfied",
+    "replayedContractFinding": "unresolved",
+    "craFindingBothRuns": "condition-unmet",
+    "affected": 1,
+    "unaffected": 2
+  },
+  "rationale": "The limited EU decision has a missing CRA Article 13(4) documentation prerequisite. The synthetic customer agreement initially has both required evidence assertions. Removing the proposed option's BOM association leaves artifact identity unsupported under the agreement, so its finding becomes unresolved. The CRA prerequisite stays unmet because it has independent inputs. The change applies at the proposed shipment action date and leaves earlier and unrelated decisions untouched."
+}

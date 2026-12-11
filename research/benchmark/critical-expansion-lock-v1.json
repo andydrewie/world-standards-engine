@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0.0",
+  "lockId": "critical-expansion-v1",
+  "frozenAt": "2026-12-11T16:48:52Z",
+  "supersedesForNewReleaseOnly": "critical-release-v1",
+  "scope": "All unchanged original release cases plus EU GPSR Article 19 and Taiwan PDPA Article 8.",
+  "adjudication": "Independent machine review with source-grounded expected outcomes. Added suites and severities frozen before expansion scoring.",
+  "suites": [
+    {
+      "id": "lean-semantics-v1",
+      "path": "research/benchmark/lean-semantics-v1.json",
+      "sha256": "fea95eec6a112845a661cd83e0c22f457e4c13e4dea1e8a9a5fea6ea2e2c77fd",
+      "caseCount": 26
+    },
+    {
+      "id": "scoped-investigations-v1",
+      "path": "research/benchmark/scoped-investigations-v1.json",
+      "sha256": "f9e2427b5382e08448622cc0ebdde7391462818a905b9d2896d26f24acaed8ff",
+      "caseCount": 22
+    },
+    {
+      "id": "gpsr-online-offer-v1",
+      "path": "research/benchmark/gpsr-online-offer-v1.json",
+      "sha256": "e0c1a38a876bf79c761facc99146d14f34031e4787fcb9ddc917485a7b33614a",
+      "caseCount": 12
+    },
+    {
+      "id": "tw-pdpa-notice-v1",
+      "path": "research/benchmark/tw-pdpa-notice-v1.json",
+      "sha256": "bfe47f479b5e9cbc102e55726bccc55cf21fc977c39098e9bf1371edf41c1314",
+      "caseCount": 7
+    }
+  ]
+}

@@ -1,0 +1,493 @@
+{
+  "id": "formosa-consumer-online-offer",
+  "version": "1.0.0",
+  "label": "Consumer product listing for Ireland",
+  "menuLabel": "Consumer product listing",
+  "configurationEditable": false,
+  "profile": "EU",
+  "question": "Can Formosa publish the proposed online offer for a household bookend directed to Irish consumers?",
+  "limitedQuestion": "Does the proposed online offer meet the four modeled GPSR Article 19 listing checks?",
+  "profileQuestions": {
+    "EU": "Does the proposed online offer meet the four modeled GPSR Article 19 listing checks?"
+  },
+  "supportedProfiles": [
+    "EU"
+  ],
+  "actionDate": "2026-12-11",
+  "knowledgeDate": "2026-12-11",
+  "configuration": "bookend-a",
+  "configurations": {
+    "bookend-a": {
+      "label": "Formosa household bookend",
+      "product": "wse:formosa-bookend",
+      "revision": "bookend-a"
+    }
+  },
+  "proposedAlternativeId": "publish",
+  "reportingEntity": {
+    "scheme": "https://example.org/fictitious-enterprise-id",
+    "identifier": "FORMOSA-INSPECTION"
+  },
+  "policy": {
+    "objective": "lowest-total-cost",
+    "currency": "EUR",
+    "categories": [
+      "remediation-cost"
+    ]
+  },
+  "coveredDomains": [
+    "product-safety-quality",
+    "contracts-ip-competition"
+  ],
+  "coverageGaps": [
+    "General product safety and sector requirements beyond the listing",
+    "Consumer rights, channel terms and physical label obligations",
+    "EU sales and marketing compliance outside the Article 19 check"
+  ],
+  "alternatives": [
+    {
+      "id": "publish",
+      "configuration": "bookend-a",
+      "label": "Publish the draft offer",
+      "subject": "fictional:sales-offer-formosa-bookend-ireland",
+      "assertions": [
+        {
+          "key": "gpsr.economicOperator",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "gpsr.article19ProductScope",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "gpsr.offersOnlineToUnion",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "gpsr.manufacturerEstablishedInUnion",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "gpsr.manufacturerContactVisible",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "gpsr.responsiblePersonContactVisible",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "gpsr.productIdentificationVisible",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "gpsr.requiredWarnings",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "gpsr.warningsVisibleInMemberStateLanguage",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "cra.inScopeProduct",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "gdpr.inScopeProcessing",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "contract.requiresReleaseEvidence",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "pdpa.inScopeDirectCollection",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "fcc.marketingInitiation",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        }
+      ],
+      "costs": [
+        {
+          "id": "publish-cost",
+          "category": "remediation-cost",
+          "currency": "EUR",
+          "minorUnits": 0,
+          "basis": "No change to draft.",
+          "priceDate": "2026-12-11",
+          "uncertainty": "Illustrative uncalibrated planning estimate.",
+          "modelVersion": "1.0.0",
+          "horizon": "2026-12-31",
+          "calibrationStatus": "unavailable"
+        }
+      ]
+    },
+    {
+      "id": "correct",
+      "configuration": "bookend-a",
+      "label": "Add verified responsible-person details",
+      "subject": "fictional:sales-offer-formosa-bookend-ireland",
+      "assertions": [
+        {
+          "key": "gpsr.economicOperator",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "gpsr.article19ProductScope",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "gpsr.offersOnlineToUnion",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "gpsr.manufacturerEstablishedInUnion",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "gpsr.manufacturerContactVisible",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "gpsr.responsiblePersonContactVisible",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "gpsr.productIdentificationVisible",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "gpsr.requiredWarnings",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "gpsr.warningsVisibleInMemberStateLanguage",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "cra.inScopeProduct",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "gdpr.inScopeProcessing",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "contract.requiresReleaseEvidence",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "pdpa.inScopeDirectCollection",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "fcc.marketingInitiation",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        }
+      ],
+      "costs": [
+        {
+          "id": "correct-cost",
+          "category": "remediation-cost",
+          "currency": "EUR",
+          "minorUnits": 8000,
+          "basis": "Illustrative offer change and review cost.",
+          "priceDate": "2026-12-11",
+          "uncertainty": "Illustrative uncalibrated planning estimate.",
+          "modelVersion": "1.0.0",
+          "horizon": "2026-12-31",
+          "calibrationStatus": "unavailable"
+        }
+      ]
+    },
+    {
+      "id": "in-store",
+      "configuration": "bookend-a",
+      "label": "Switch to in-store sales only",
+      "subject": "fictional:sales-offer-formosa-bookend-ireland",
+      "assertions": [
+        {
+          "key": "gpsr.economicOperator",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "gpsr.article19ProductScope",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "gpsr.offersOnlineToUnion",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "gpsr.manufacturerEstablishedInUnion",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "gpsr.manufacturerContactVisible",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "gpsr.responsiblePersonContactVisible",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "gpsr.productIdentificationVisible",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "gpsr.requiredWarnings",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "gpsr.warningsVisibleInMemberStateLanguage",
+          "state": "yes",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "cra.inScopeProduct",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "gdpr.inScopeProcessing",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "contract.requiresReleaseEvidence",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "pdpa.inScopeDirectCollection",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        },
+        {
+          "key": "fcc.marketingInitiation",
+          "state": "no",
+          "kind": "scenario-assumption",
+          "subject": "fictional:sales-offer-formosa-bookend-ireland",
+          "recordedAt": "2026-12-11",
+          "configuration": "bookend-a",
+          "origin": "fictitious:reviewed-gpsr-listing-packet-v1"
+        }
+      ],
+      "costs": [
+        {
+          "id": "in-store-cost",
+          "category": "remediation-cost",
+          "currency": "EUR",
+          "minorUnits": 270000,
+          "basis": "Illustrative channel transition cost.",
+          "priceDate": "2026-12-11",
+          "uncertainty": "Illustrative uncalibrated planning estimate.",
+          "modelVersion": "1.0.0",
+          "horizon": "2026-12-31",
+          "calibrationStatus": "unavailable"
+        }
+      ]
+    }
+  ]
+}

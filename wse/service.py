@@ -5,6 +5,7 @@ import os
 import subprocess
 from copy import deepcopy
 from decimal import Decimal
+from fractions import Fraction
 from functools import lru_cache
 from pathlib import Path
 
@@ -25,7 +26,12 @@ def list_domains():
 
 
 def list_scenarios():
-    return load(CASE_PATH)["scenarios"]
+    scenarios = load(CASE_PATH)["scenarios"]
+    for path in sorted((CASE_PATH.parent / "scenarios.d").glob("*.json")):
+        scenarios.append(load(path))
+    for scenario in scenarios:
+        validate("scenario", scenario)
+    return scenarios
 
 
 def _registry(name, definition):
@@ -75,7 +81,7 @@ def _status_for(values):
     return unique.pop()
 
 
-def _mapping_for_report(alternative, fact, knowledge_date):
+def _mapping_for_report(alternative, fact, knowledge_date, related_approval):
     path = alternative.get("reportPath")
     recorded_at = alternative.get("reportRecordedAt")
     result = {"facts": {"xbrl.supplier.approved": "unknown"}, "assertions": [], "state": "missing"}
@@ -90,15 +96,36 @@ def _mapping_for_report(alternative, fact, knowledge_date):
         report = read_report(ROOT / path)
     except XbrlValidationError as exc:
         return {**result, "state": "rejected", "detail": str(exc), "validation": exc.validation}
+    except OSError:
+        return {**result, "state": "unavailable", "detail": "The report artifact could not be read."}
     assertions = _report_facts(report, fact["entity"], fact["revision"], fact["actionDate"])
     if alternative.get("reportConfiguration") != alternative["configuration"]:
         assertions = [a for a in assertions if a["concept"]["localName"] != "RemediationCostEstimate"]
     approvals = [
-        {"true": "yes", "1": "yes", "false": "no", "0": "no"}.get(str(a["value"]).lower(), "unknown")
-        for a in assertions
-        if a["concept"]["localName"] == "SupplierApprovalPresent"
+        a for a in assertions if a["concept"]["localName"] == "SupplierApprovalPresent"
     ]
-    result["facts"]["xbrl.supplier.approved"] = _status_for(approvals)
+    relevant_approval = (
+        related_approval is not None
+        and related_approval["reviewStatus"] == "reviewed-fixture"
+        and related_approval["supplierId"] == fact.get("supplierId")
+        and related_approval["reportingEntity"] == fact["entity"]
+        and related_approval["product"] == fact["product"]
+        and related_approval["configuration"] == alternative["configuration"]
+        and related_approval["effectiveDate"] == fact["actionDate"]
+        and related_approval["recordedAt"] <= knowledge_date
+        and related_approval["reportSha256"] == report["reportDigest"]
+        and any(a["factId"] == related_approval["factId"] for a in approvals)
+    )
+    approval_reason = "scoped-reviewed-supplier-record-unavailable"
+    if relevant_approval:
+        reported = _status_for(
+            {"true": "yes", "1": "yes", "false": "no", "0": "no"}.get(str(a["value"]).lower(), "unknown")
+            for a in approvals
+        )
+        if reported != "unknown" and reported != related_approval["state"]:
+            reported = "conflict"
+        result["facts"]["xbrl.supplier.approved"] = reported
+        approval_reason = "scoped-reviewed-supplier-record-linked"
     return {
         **result,
         "state": "accepted",
@@ -107,7 +134,10 @@ def _mapping_for_report(alternative, fact, knowledge_date):
         "digest": report["reportDigest"],
         "assertions": report["assertions"],
         "mappedFactIds": [a["factId"] for a in assertions],
-        "limitations": "A validated report assertion and its context do not authenticate supplier approval.",
+        "validation": report["validation"],
+        "approvalEvidence": related_approval if relevant_approval else None,
+        "approvalReason": approval_reason,
+        "limitations": "The taxonomy and fictional supporting record do not authenticate real supplier approval.",
     }
 
 
@@ -135,6 +165,8 @@ def _mapping_for_bom(alternative, fact, knowledge_date):
         )
     except NativeEvidenceError as exc:
         return {**result, "state": "rejected", "code": exc.code, "detail": str(exc)}
+    except OSError:
+        return {**result, "state": "unavailable", "detail": "The BOM artifact could not be read."}
     return {**bom, "state": "accepted", "path": path}
 
 
@@ -153,7 +185,11 @@ def _observations(alternative, knowledge_date, subject):
     return {key: _status_for(states) for key, states in observed.items()}, history
 
 
-def _native_costs(costs, report, action_date):
+def _report_costs(costs, report, action_date):
+    targets = [cost for cost in costs if cost["category"] == "remediation-cost" and cost["currency"] == "EUR"]
+    if len(targets) != 1:
+        return costs
+    target = targets[0]
     estimates = [
         fact
         for fact in report["assertions"]
@@ -161,17 +197,19 @@ def _native_costs(costs, report, action_date):
         and fact["concept"]["localName"] == "RemediationCostEstimate"
         and fact.get("unit") == {"namespace": "http://www.xbrl.org/2003/iso4217", "localName": "EUR"}
         and str(fact.get("decimals")) == "2"
+        and fact["period"].partition("/")[2].split("T")[0] == target.get("horizon")
     ]
     if len(estimates) != 1:
         return costs
     estimate = estimates[0]
-    exact = Decimal(estimate["value"]) * 100
-    if exact < 0 or exact != exact.to_integral_value():
-        raise ValueError("Reported EUR estimate cannot be represented in nonnegative minor units")
-    return [cost for cost in costs if cost["category"] != "remediation-cost"] + [{
+    exact = Fraction(Decimal(estimate["value"])) * 100
+    if exact < 0 or exact.denominator != 1:
+        return costs
+    return [cost for cost in costs if cost["id"] != target["id"]] + [{
         "id": "xbrl-remediation", "category": "remediation-cost", "currency": "EUR",
         "minorUnits": int(exact), "basis": f"Reported estimate in XBRL fact {estimate['factId']}.",
-        "priceDate": action_date, "uncertainty": "Estimation uncertainty is unquantified.",
+        "priceDate": action_date, "horizon": estimate["period"].partition("/")[2].split("T")[0],
+        "uncertainty": "Estimation uncertainty is unquantified. The scenario treats the reporting period start as the price date.",
         "modelVersion": VERSION, "calibrationStatus": "unavailable",
     }]
 
@@ -227,16 +265,21 @@ def _override(scenario, overrides, profiles):
             validate("date", overrides[key])
             scenario[key] = overrides[key]
     if "profile" in overrides:
-        if overrides["profile"] not in profiles:
-            raise ValueError("Unknown jurisdiction profile")
+        if overrides["profile"] not in profiles or overrides["profile"] not in scenario["supportedProfiles"]:
+            raise ValueError("Jurisdiction profile is unavailable for this scenario")
         scenario["profile"] = overrides["profile"]
     if "configuration" in overrides:
-        if overrides["configuration"] not in scenario["configurations"]:
-            raise ValueError("Unknown product configuration")
+        if overrides["configuration"] not in scenario["configurations"] or (
+            not scenario["configurationEditable"] and overrides["configuration"] != scenario["configuration"]
+        ):
+            raise ValueError("Product configuration is unavailable for this scenario")
         scenario["configuration"] = overrides["configuration"]
     if not overrides.get("includeCoverageGaps", True):
-        scenario["question"] = scenario["limitedQuestion"]
+        scenario["question"] = scenario.get("profileQuestions", {}).get(scenario["profile"], scenario["limitedQuestion"])
         scenario["coverageGaps"] = []
+    elif scenario["profile"] == "TW":
+        if scenario["id"] == "formosa-inspection-release":
+            scenario["coverageGaps"].append("Taiwan statutory product and shipment requirements are unassessed.")
 
 
 def run_scenario(scenario_id, overrides=None):
@@ -245,6 +288,9 @@ def run_scenario(scenario_id, overrides=None):
     profiles = index_unique(pack["profiles"], "profile")
     sources = _registry("sources", "source")
     interpretations = _registry("interpretations", "interpretation")
+    approvals = index_unique(load(ROOT / "cases/formosa-approval-evidence-v1.json")["records"], "approval evidence")
+    for approval in approvals.values():
+        validate("approvalEvidence", approval)
     scenario = deepcopy(index_unique(list_scenarios(), "scenario")[scenario_id])
     _override(scenario, overrides, profiles)
     alternatives = []
@@ -260,11 +306,13 @@ def run_scenario(scenario_id, overrides=None):
         if rule.get("knownFrom", "0001-01-01") > scenario["knowledgeDate"]:
             continue
         interpretation = interpretations[rule["interpretationId"]]
-        dependencies.add(("rule", rule["id"], rule.get("version", pack["version"])))
+        dependencies.add(("rule", rule["id"], rule.get("version", digest(canonical(rule)))))
         dependencies.add(("interpretation", interpretation["id"], interpretation["version"]))
         for ref in interpretation.get("sourceRefs", []):
             source_id = ref if isinstance(ref, str) else ref.get("sourceId", ref.get("id"))
             source = sources[source_id]
+            if isinstance(ref, dict) and ref.get("sourceVersion", source["version"]) != source["version"]:
+                raise ValueError(f"Source version mismatch for {source_id}")
             dependencies.add(("source", source["id"], source["version"]))
     for original in scenario["alternatives"]:
         alternative = deepcopy(original)
@@ -273,18 +321,22 @@ def run_scenario(scenario_id, overrides=None):
             alternative["configuration"] = scenario["configuration"]
             alternative["label"] = config["label"]
         configuration = scenario["configurations"][alternative["configuration"]]
-        fact_scope = {**configuration, "entity": scenario["reportingEntity"], "actionDate": scenario["actionDate"]}
+        fact_scope = {
+            **configuration, "entity": scenario["reportingEntity"],
+            "actionDate": scenario["actionDate"], "supplierId": scenario.get("supplierId"),
+        }
         subject = alternative.get("subject", configuration["product"])
         facts, history = _observations(alternative, scenario["knowledgeDate"], subject)
         if not overrides.get("includeBom", True) and alternative["id"] == scenario["proposedAlternativeId"]:
             alternative.pop("bomPath", None)
         if not overrides.get("includeReport", True) and alternative["id"] == scenario["proposedAlternativeId"]:
             alternative.pop("reportPath", None)
-        report = _mapping_for_report(alternative, fact_scope, scenario["knowledgeDate"])
+        related_approval = approvals.get(alternative.get("approvalEvidenceId"))
+        report = _mapping_for_report(alternative, fact_scope, scenario["knowledgeDate"], related_approval)
         bom = _mapping_for_bom(alternative, fact_scope, scenario["knowledgeDate"])
         facts.update(report["facts"])
         facts.update(bom["facts"])
-        costs = _native_costs(alternative["costs"], report, scenario["actionDate"])
+        costs = _report_costs(alternative["costs"], report, scenario["actionDate"])
         evidence[alternative["id"]] = {
             "configuration": configuration,
             "scenarioAssertions": [entry for entry in history if entry["recordedAt"] <= scenario["knowledgeDate"]],
@@ -292,6 +344,10 @@ def run_scenario(scenario_id, overrides=None):
             "native": bom,
             "mappedFacts": facts,
         }
+        if support := report.get("approvalEvidence"):
+            dependencies.add(("supplier-approval", support["id"], support["version"]))
+        for digest_value in report.get("validation", {}).get("taxonomy", {}).get("sha256", {}).values():
+            dependencies.add(("taxonomy", NAMESPACE, digest_value))
         for item, value in (("xbrl-report", report.get("digest")), ("native-bom", bom.get("sourceSha256"))):
             if value:
                 dependencies.add((item, alternative["id"], value))

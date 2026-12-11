@@ -1,0 +1,64 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "serialNumber": "urn:uuid:338fe52a-ed42-4182-a884-000000000001",
+  "metadata": {
+    "timestamp": "2026-11-15T13:30:00+08:00",
+    "manufacturer": {
+      "name": "Fictional Formosa Inspection Systems"
+    },
+    "component": {
+      "type": "device",
+      "bom-ref": "wse:inspection-device",
+      "name": "Field Station Inspection Device",
+      "version": "A"
+    }
+  },
+  "components": [
+    {
+      "type": "firmware",
+      "bom-ref": "wse:inspection-firmware:1.0.0",
+      "name": "Field Station Firmware",
+      "version": "1.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "wse:inspection-support:1.4.0",
+      "name": "Fixture-only support library",
+      "version": "1.4.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "wse:inspection-device",
+      "dependsOn": [
+        "wse:inspection-firmware:1.0.0"
+      ]
+    },
+    {
+      "ref": "wse:inspection-firmware:1.0.0",
+      "dependsOn": [
+        "wse:inspection-support:1.4.0"
+      ]
+    },
+    {
+      "ref": "wse:inspection-support:1.4.0",
+      "dependsOn": []
+    }
+  ]
+}

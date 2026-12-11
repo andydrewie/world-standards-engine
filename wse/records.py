@@ -2,16 +2,47 @@
 
 import hashlib
 import json
+import math
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parents[1]
-SCHEMA = json.loads((ROOT / "schemas/records-v1.json").read_text())
+
+
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"Duplicate JSON member {key!r}")
+        result[key] = value
+    return result
+
+
+def _reject_nonfinite(token):
+    raise ValueError(f"Non-finite JSON number {token!r}")
+
+
+def _finite_float(token):
+    value = float(token)
+    if not math.isfinite(value):
+        _reject_nonfinite(token)
+    return value
+
+
+def decode_json(document):
+    """Decode JSON without silently replacing repeated members or non-finite numbers."""
+    return json.loads(
+        document, object_pairs_hook=_unique_object,
+        parse_constant=_reject_nonfinite, parse_float=_finite_float,
+    )
 
 
 def load(path):
-    return json.loads(Path(path).read_text())
+    return decode_json(Path(path).read_text(encoding="utf-8"))
+
+
+SCHEMA = load(ROOT / "schemas/records-v1.json")
 
 
 def canonical(record):

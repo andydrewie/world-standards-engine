@@ -1,7 +1,7 @@
 {
-  "schemaVersion": "0.1.0",
+  "schemaVersion": "0.2.0",
   "recordType": "research-domain-catalog",
-  "status": "planned-scope",
+  "status": "scoped-research-coverage",
   "domains": [
     {
       "id": "corporate-governance",
@@ -11,17 +11,111 @@
       "executableRuleIds": [],
       "scenarioIds": [],
       "proofIds": [],
-      "practitionerReviewStatus": "not-reviewed"
+      "practitionerReviewStatus": "not-reviewed",
+      "principalInstruments": [
+        {
+          "institution": "Organisation for Economic Co-operation and Development",
+          "institutionRole": "intergovernmental body",
+          "instrument": "G20/OECD Principles of Corporate Governance 2023",
+          "url": "https://doi.org/10.1787/ed750b30-en",
+          "instrumentRole": "governance principles",
+          "jurisdictionalReach": "International policy reference",
+          "applicabilityBasis": "Use as guidance or trace implementation to local law, listing rules, or governing documents."
+        },
+        {
+          "institution": "Taiwan Financial Supervisory Commission",
+          "institutionRole": "financial and securities regulator",
+          "instrument": "FSC laws and regulations",
+          "url": "https://law.fsc.gov.tw/",
+          "instrumentRole": "regulatory discovery portal",
+          "jurisdictionalReach": "Taiwan",
+          "applicabilityBasis": "Identify the entity, listing regime, governing provisions, and effective edition."
+        }
+      ],
+      "nativeFormatCandidates": [
+        {
+          "name": "GLEIF LEI XBRL model",
+          "url": "https://www.gleif.org/en/lei-data/semantic-representation-of-the-lei/lei-model-in-xbrl-extensible-business-reporting-language",
+          "role": "Join legal-entity identifiers to governed roles and approvals."
+        }
+      ],
+      "relationships": [
+        {
+          "domainId": "contracts-ip-competition",
+          "decisionConnection": "Test whether approval authority and transaction conditions cover the same legal entities and action.",
+          "state": "investigate"
+        },
+        {
+          "domainId": "financial-accounting",
+          "decisionConnection": "Check acquisition decision, control date, reporting boundary, and accounting evidence.",
+          "state": "investigate"
+        }
+      ]
     },
     {
       "id": "financial-accounting",
       "name": "Financial accounting and corporate reporting",
       "scope": "Recognition, measurement, disclosure, financial effects, and reporting boundaries.",
-      "implementationStatus": "not-implemented",
+      "implementationStatus": "structured-evidence-mapping",
       "executableRuleIds": [],
-      "scenarioIds": [],
+      "scenarioIds": [
+        "formosa-inspection-release"
+      ],
       "proofIds": [],
-      "practitionerReviewStatus": "not-reviewed"
+      "practitionerReviewStatus": "not-reviewed",
+      "principalInstruments": [
+        {
+          "institution": "International Accounting Standards Board",
+          "institutionRole": "accounting standard setter within the IFRS Foundation",
+          "instrument": "IFRS Accounting Standards",
+          "url": "https://www.ifrs.org/issued-standards/list-of-standards/",
+          "instrumentRole": "accounting standards",
+          "jurisdictionalReach": "Jurisdictions or filers selecting or requiring IFRS",
+          "applicabilityBasis": "Establish the local reporting basis, scope, endorsed edition, and effective dates."
+        },
+        {
+          "institution": "European Banking Authority",
+          "institutionRole": "EU banking authority",
+          "instrument": "Reporting frameworks",
+          "url": "https://www.eba.europa.eu/risk-and-data-analysis/reporting/reporting-frameworks",
+          "instrumentRole": "regulatory reporting framework portal",
+          "jurisdictionalReach": "EU supervised entities within each framework's scope",
+          "applicabilityBasis": "Trace the filing obligation to the relevant implementing instrument and regulated entity."
+        },
+        {
+          "institution": "Australian Accounting Standards Board",
+          "institutionRole": "Australian accounting standard setter",
+          "instrument": "AASB digital standards",
+          "url": "https://standards.aasb.gov.au/",
+          "instrumentRole": "national standard publication",
+          "jurisdictionalReach": "Australia",
+          "applicabilityBasis": "Check entity type, the operative legal reporting requirement, and applicable standard."
+        }
+      ],
+      "nativeFormatCandidates": [
+        {
+          "name": "XBRL Open Information Model and IFRS accounting digital taxonomy",
+          "url": "https://www.xbrl.org/Specification/oim/REC-2021-10-13/oim-REC-2021-10-13.html",
+          "role": "Carry concept, entity, period and dimensions. Establish the reporting obligation separately."
+        },
+        {
+          "name": "EBA Data Point Model, XBRL taxonomies and validation rules",
+          "url": "https://www.eba.europa.eu/risk-and-data-analysis/reporting/reporting-frameworks",
+          "role": "Connect data points and validation to the exact applicable reporting release."
+        }
+      ],
+      "relationships": [
+        {
+          "domainId": "sustainability-environment",
+          "decisionConnection": "Reconcile reporting-entity, time, and measurement differences before reusing an assertion.",
+          "state": "investigate"
+        },
+        {
+          "domainId": "tax-regulatory-reporting",
+          "decisionConnection": "Trace which financial figures are starting inputs and which tax-specific adjustments and boundaries apply.",
+          "state": "investigate"
+        }
+      ]
     },
     {
       "id": "sustainability-environment",
@@ -31,7 +125,64 @@
       "executableRuleIds": [],
       "scenarioIds": [],
       "proofIds": [],
-      "practitionerReviewStatus": "not-reviewed"
+      "practitionerReviewStatus": "not-reviewed",
+      "principalInstruments": [
+        {
+          "institution": "International Sustainability Standards Board",
+          "institutionRole": "sustainability disclosure standard setter within the IFRS Foundation",
+          "instrument": "IFRS S2 implementation materials",
+          "url": "https://www.ifrs.org/supporting-implementation/supporting-materials-for-ifrs-sustainability-disclosure-standards/ifrs-s2/",
+          "instrumentRole": "standards and implementation discovery",
+          "jurisdictionalReach": "Jurisdictions with an adoption instrument and voluntary preparers",
+          "applicabilityBasis": "Check adoption or explicit election and the reporting period, edition, scope and reliefs."
+        },
+        {
+          "institution": "Global Sustainability Standards Board",
+          "institutionRole": "standard setter for the GRI Standards",
+          "instrument": "GRI Standards and global alignment",
+          "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/global-alignment/",
+          "instrumentRole": "voluntary standard and interoperability discovery",
+          "jurisdictionalReach": "International",
+          "applicabilityBasis": "Establish any commitment, adoption, scoped criteria, and permitted directional reuse."
+        },
+        {
+          "institution": "United Nations General Assembly",
+          "institutionRole": "intergovernmental deliberative and policy body",
+          "instrument": "2030 Agenda and Sustainable Development Goals",
+          "url": "https://sdgs.un.org/2030agenda",
+          "instrumentRole": "public policy goals",
+          "jurisdictionalReach": "Global",
+          "applicabilityBasis": "Use goals and indicators for context or an explicit organizational commitment."
+        },
+        {
+          "institution": "Australian Accounting Standards Board",
+          "institutionRole": "Australian sustainability and accounting standard setter",
+          "instrument": "AASB S2 Climate-related Disclosures September 2024 edition",
+          "url": "https://standards.aasb.gov.au/aasb-s2-sep-2024",
+          "instrumentRole": "national standard",
+          "jurisdictionalReach": "Australia",
+          "applicabilityBasis": "Check the reporting obligation, thresholds, year, amendments, and transition settings."
+        }
+      ],
+      "nativeFormatCandidates": [
+        {
+          "name": "IFRS Sustainability Disclosure Taxonomy",
+          "url": "https://www.ifrs.org/issued-standards/ifrs-sustainability-taxonomy/",
+          "role": "Exchange tagged disclosures with precise concept and reporting context."
+        }
+      ],
+      "relationships": [
+        {
+          "domainId": "financial-accounting",
+          "decisionConnection": "Audit whether a sustainability assertion has the same consolidation scope as related financial disclosures.",
+          "state": "investigate"
+        },
+        {
+          "domainId": "materials-circularity",
+          "decisionConnection": "Match product boundaries and measured versus estimated factors before using composition evidence for lifecycle claims.",
+          "state": "investigate"
+        }
+      ]
     },
     {
       "id": "assurance-ethics",
@@ -41,7 +192,55 @@
       "executableRuleIds": [],
       "scenarioIds": [],
       "proofIds": [],
-      "practitionerReviewStatus": "not-reviewed"
+      "practitionerReviewStatus": "not-reviewed",
+      "principalInstruments": [
+        {
+          "institution": "International Auditing and Assurance Standards Board",
+          "institutionRole": "international audit and assurance standard setter",
+          "instrument": "IAASB standards and pronouncements, including ISAE 3000 and ISSA 5000",
+          "url": "https://www.iaasb.org/standards-pronouncements",
+          "instrumentRole": "professional standards index",
+          "jurisdictionalReach": "International model for jurisdictional or professional adoption",
+          "applicabilityBasis": "Identify the assurance engagement, subject matter, governing adoption or terms, and effective edition."
+        },
+        {
+          "institution": "International Ethics Standards Board for Accountants",
+          "institutionRole": "international ethics and independence standard setter",
+          "instrument": "International Code of Ethics for Professional Accountants",
+          "url": "https://www.ethicsboard.org/iesba-code",
+          "instrumentRole": "professional ethics code",
+          "jurisdictionalReach": "International model for applicable professional and jurisdictional regimes",
+          "applicabilityBasis": "Check regulated role, engagement, relevant jurisdiction, profession and adopted provisions."
+        },
+        {
+          "institution": "AccountAbility",
+          "institutionRole": "private standard setter",
+          "instrument": "AA1000 Standards",
+          "url": "https://www.accountability.org/standards",
+          "instrumentRole": "private sustainability standards",
+          "jurisdictionalReach": "International",
+          "applicabilityBasis": "Trace the exact principles, engagement criteria or assurance standard to the selected adoption or terms."
+        }
+      ],
+      "nativeFormatCandidates": [
+        {
+          "name": "W3C PROV",
+          "url": "https://www.w3.org/TR/prov-overview/",
+          "role": "Represent evidence derivation and review lineage. Sufficiency and professional requirements need independent assessment."
+        }
+      ],
+      "relationships": [
+        {
+          "domainId": "sustainability-environment",
+          "decisionConnection": "Which reported sustainability assertions are within the selected assurance engagement and criteria?",
+          "state": "investigate"
+        },
+        {
+          "domainId": "corporate-governance",
+          "decisionConnection": "Which safeguards and review approvals address conflicts affecting an engagement?",
+          "state": "investigate"
+        }
+      ]
     },
     {
       "id": "tax-regulatory-reporting",
@@ -51,7 +250,46 @@
       "executableRuleIds": [],
       "scenarioIds": [],
       "proofIds": [],
-      "practitionerReviewStatus": "not-reviewed"
+      "practitionerReviewStatus": "not-reviewed",
+      "principalInstruments": [
+        {
+          "institution": "Organisation for Economic Co-operation and Development",
+          "institutionRole": "intergovernmental policy body and exchange-specification publisher",
+          "instrument": "GloBE model rules and Information Return",
+          "url": "https://www.oecd.org/en/topics/sub-issues/global-minimum-tax.html",
+          "instrumentRole": "model rules and exchange specification",
+          "jurisdictionalReach": "Participating jurisdictions under local adoption",
+          "applicabilityBasis": "Identify the domestic transposition, group threshold, reporting jurisdiction, fiscal period and related relief."
+        },
+        {
+          "institution": "Taiwan Ministry of Finance",
+          "institutionRole": "tax and finance authority",
+          "instrument": "Laws and Regulations Database",
+          "url": "https://law-out.mof.gov.tw/",
+          "instrumentRole": "regulatory discovery portal",
+          "jurisdictionalReach": "Taiwan",
+          "applicabilityBasis": "Identify the responsible taxpayer, instrument edition, transaction, taxable period and filing event."
+        }
+      ],
+      "nativeFormatCandidates": [
+        {
+          "name": "GloBE Information Return XML Schema",
+          "url": "https://www.oecd.org/en/topics/sub-issues/global-minimum-tax.html",
+          "role": "Exchange filing and jurisdiction information with the schema release required for that exchange."
+        }
+      ],
+      "relationships": [
+        {
+          "domainId": "financial-accounting",
+          "decisionConnection": "Reconcile consolidation, turnover, tax adjustments and reporting periods before evaluating a filing.",
+          "state": "investigate"
+        },
+        {
+          "domainId": "trade-export-sanctions",
+          "decisionConnection": "Check whether origin, classification, transfer values and local tax treatment apply to the same shipment.",
+          "state": "investigate"
+        }
+      ]
     },
     {
       "id": "payments-financial-crime",
@@ -61,27 +299,198 @@
       "executableRuleIds": [],
       "scenarioIds": [],
       "proofIds": [],
-      "practitionerReviewStatus": "not-reviewed"
+      "practitionerReviewStatus": "not-reviewed",
+      "principalInstruments": [
+        {
+          "institution": "Financial Action Task Force",
+          "institutionRole": "intergovernmental standard-setting body",
+          "instrument": "FATF Recommendations",
+          "url": "https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Fatf-recommendations.html",
+          "instrumentRole": "international policy standard",
+          "jurisdictionalReach": "International standard implemented through jurisdiction-specific measures",
+          "applicabilityBasis": "Find the local legal provisions and reporting authority for the service, participant and transaction."
+        },
+        {
+          "institution": "International Organization for Standardization",
+          "institutionRole": "international technical standards organization",
+          "instrument": "ISO 20022 financial message definitions",
+          "url": "https://www.iso20022.org/iso-20022-message-definitions",
+          "instrumentRole": "technical messaging standard",
+          "jurisdictionalReach": "International payment and financial messaging",
+          "applicabilityBasis": "Confirm the edition and message profile required by a payment scheme, contract or regulator."
+        }
+      ],
+      "nativeFormatCandidates": [
+        {
+          "name": "ISO 20022 message definitions and XML schemas",
+          "url": "https://www.iso20022.org/iso-20022-message-definitions",
+          "role": "Preserve message-specific parties, purpose, and transaction data without inferring screening outcomes."
+        },
+        {
+          "name": "GLEIF LEI model",
+          "url": "https://www.gleif.org/en/lei-data/semantic-representation-of-the-lei/lei-model-in-xbrl-extensible-business-reporting-language",
+          "role": "Join verifiable party identifiers to payment and due diligence records with effective dates."
+        }
+      ],
+      "relationships": [
+        {
+          "domainId": "trade-export-sanctions",
+          "decisionConnection": "Align party and destination identity across shipment, payment, and sanctions checks.",
+          "state": "investigate"
+        },
+        {
+          "domainId": "privacy-data",
+          "decisionConnection": "Determine how payment identity records may be collected, shared, retained and accessed under the applicable regimes.",
+          "state": "investigate"
+        }
+      ]
     },
     {
       "id": "cybersecurity-ot",
       "name": "Cybersecurity and operational technology",
       "scope": "Controls, system scope, security evidence, vulnerabilities, and remediation.",
-      "implementationStatus": "not-implemented",
-      "executableRuleIds": [],
-      "scenarioIds": [],
+      "implementationStatus": "scoped-implementation",
+      "executableRuleIds": [
+        "contract.customer.release-evidence",
+        "eu.cra.article13.4.risk-assessment"
+      ],
+      "scenarioIds": [
+        "formosa-inspection-release"
+      ],
       "proofIds": [],
-      "practitionerReviewStatus": "not-reviewed"
+      "practitionerReviewStatus": "not-reviewed",
+      "principalInstruments": [
+        {
+          "institution": "European Parliament and Council of the European Union",
+          "institutionRole": "EU co-legislators",
+          "instrument": "Cyber Resilience Act, Regulation (EU) 2024/2847",
+          "url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng",
+          "instrumentRole": "binding regulation",
+          "jurisdictionalReach": "European Union",
+          "applicabilityBasis": "Evaluate product scope, economic operator, market action, exceptions and dates provision by provision."
+        },
+        {
+          "institution": "US National Institute of Standards and Technology",
+          "institutionRole": "US technical institute and cybersecurity framework publisher",
+          "instrument": "Cybersecurity Framework",
+          "url": "https://www.nist.gov/cyberframework",
+          "instrumentRole": "voluntary guidance",
+          "jurisdictionalReach": "United States and voluntary international use",
+          "applicabilityBasis": "Trace obligations to a cited law, customer agreement or internal policy where relevant."
+        },
+        {
+          "institution": "SEMI",
+          "institutionRole": "industry standards association",
+          "instrument": "SEMI E187, E191 and E191.1",
+          "url": "https://www.semi.org/en/industry-groups/semiconductor-cybersecurity/standards",
+          "instrumentRole": "technical standards",
+          "jurisdictionalReach": "Semiconductor manufacturing equipment",
+          "applicabilityBasis": "Identify the equipment scope, relevant edition, governing contract, policy or adoption."
+        }
+      ],
+      "nativeFormatCandidates": [
+        {
+          "name": "OSCAL catalogs, profiles, assessment and remediation representations",
+          "url": "https://pages.nist.gov/OSCAL/learn/concepts/layer/",
+          "role": "Carry control and assessment scope in XML, JSON or YAML according to the selected OSCAL release."
+        },
+        {
+          "name": "CycloneDX JSON or XML",
+          "url": "https://cyclonedx.org/specification/overview/",
+          "role": "Preserve scoped component evidence and dependency edges before mapping business assertions."
+        }
+      ],
+      "relationships": [
+        {
+          "domainId": "product-safety-quality",
+          "decisionConnection": "A manufacturer risk assessment is part of selected CRA product documentation under a dated placement rule.",
+          "state": "modeled-in-scoped-rule",
+          "evidence": {
+            "ruleId": "eu.cra.article13.4.risk-assessment",
+            "benchmarkPath": "research/benchmark/scoped-investigations-v1.json",
+            "adjudicatedCaseId": "P-02-cra-first-effective-day"
+          }
+        },
+        {
+          "domainId": "software-hardware-supply-chain",
+          "decisionConnection": "Exact linked artifact digest and supplier approval affect a fictional customer release prerequisite.",
+          "state": "modeled-in-scoped-rule",
+          "evidence": {
+            "ruleId": "contract.customer.release-evidence",
+            "benchmarkPath": "research/benchmark/scoped-investigations-v1.json",
+            "adjudicatedCaseId": "P-19-cross-domain-bom-mismatch"
+          }
+        }
+      ]
     },
     {
       "id": "privacy-data",
       "name": "Privacy and data governance",
       "scope": "Collection, use, retention, transfers, disclosure, and data rights.",
-      "implementationStatus": "not-implemented",
-      "executableRuleIds": [],
-      "scenarioIds": [],
+      "implementationStatus": "scoped-implementation",
+      "executableRuleIds": [
+        "eu.gdpr.article28.3.processor-instrument",
+        "tw.pdpa.article8.collection-notice"
+      ],
+      "scenarioIds": [
+        "formosa-remote-support",
+        "formosa-taiwan-collection"
+      ],
       "proofIds": [],
-      "practitionerReviewStatus": "not-reviewed"
+      "practitionerReviewStatus": "not-reviewed",
+      "principalInstruments": [
+        {
+          "institution": "European Parliament and Council of the European Union",
+          "institutionRole": "EU co-legislators",
+          "instrument": "General Data Protection Regulation, Regulation (EU) 2016/679",
+          "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+          "instrumentRole": "binding regulation",
+          "jurisdictionalReach": "European Union with scope under Article 3",
+          "applicabilityBasis": "Determine processing, role, personal data and territorial scope, then pin operative provisions and review status."
+        },
+        {
+          "institution": "European Data Protection Board",
+          "institutionRole": "EU independent body for data protection consistency",
+          "instrument": "Guidelines 04/2022 on the calculation of administrative fines",
+          "url": "https://www.edpb.europa.eu/system/files/documents/2023-06/edpb_guidelines_042022_calculationofadministrativefines_en.pdf",
+          "instrumentRole": "regulatory interpretation guidance",
+          "jurisdictionalReach": "EU GDPR enforcement context",
+          "applicabilityBasis": "Read operative GDPR rules first. Case-specific amounts require authority assessment."
+        },
+        {
+          "institution": "Taiwan Ministry of Justice",
+          "institutionRole": "official legal publication portal operator",
+          "instrument": "Personal Data Protection Act",
+          "url": "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=I0050021",
+          "instrumentRole": "national law publication",
+          "jurisdictionalReach": "Taiwan",
+          "applicabilityBasis": "Check competent authority, entity class, purpose, specified conditions, and effective amendments."
+        }
+      ],
+      "nativeFormatCandidates": [
+        {
+          "name": "Data Privacy Vocabulary 2.0 (W3C Community Group)",
+          "url": "https://w3c-cg.github.io/dpv/2.0/dpv/",
+          "role": "Candidate vocabulary for recording data purposes, legal bases, roles and processing activities."
+        }
+      ],
+      "relationships": [
+        {
+          "domainId": "contracts-ip-competition",
+          "decisionConnection": "A scoped GDPR processor relationship can require a binding processing instrument.",
+          "state": "modeled-in-scoped-rule",
+          "evidence": {
+            "ruleId": "eu.gdpr.article28.3.processor-instrument",
+            "benchmarkPath": "research/benchmark/scoped-investigations-v1.json",
+            "adjudicatedCaseId": "P-13-gdpr-no-processor-terms"
+          }
+        },
+        {
+          "domainId": "ai-systems",
+          "decisionConnection": "Check whether training or inference uses personal data and which role, purpose and controls apply.",
+          "state": "investigate"
+        }
+      ]
     },
     {
       "id": "ai-systems",
@@ -91,27 +500,215 @@
       "executableRuleIds": [],
       "scenarioIds": [],
       "proofIds": [],
-      "practitionerReviewStatus": "not-reviewed"
+      "practitionerReviewStatus": "not-reviewed",
+      "principalInstruments": [
+        {
+          "institution": "European Parliament and Council of the European Union",
+          "institutionRole": "EU co-legislators",
+          "instrument": "Artificial Intelligence Act, Regulation (EU) 2024/1689",
+          "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+          "instrumentRole": "binding regulation",
+          "jurisdictionalReach": "European Union with instrument-specific scope",
+          "applicabilityBasis": "Identify the system, model and actor roles, exemptions and phased application for the provision."
+        },
+        {
+          "institution": "US National Institute of Standards and Technology",
+          "institutionRole": "US technical institute and risk framework publisher",
+          "instrument": "AI Risk Management Framework 1.0",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "instrumentRole": "voluntary guidance",
+          "jurisdictionalReach": "United States and voluntary international use",
+          "applicabilityBasis": "Use through an explicit organization election, policy, contract or adoption basis."
+        },
+        {
+          "institution": "ISO and IEC",
+          "institutionRole": "international technical standards organizations",
+          "instrument": "ISO/IEC 42001:2023 AI management systems",
+          "url": "https://www.iso.org/standard/81230.html",
+          "instrumentRole": "management system standard",
+          "jurisdictionalReach": "International",
+          "applicabilityBasis": "Check adoption, certification scope, contract, organization context and governing edition."
+        }
+      ],
+      "nativeFormatCandidates": [
+        {
+          "name": "SPDX AI and Dataset profiles",
+          "url": "https://spdx.github.io/spdx-spec/v3.0.1/",
+          "role": "Describe models, training datasets, components and versioned provenance within the supported profiles."
+        }
+      ],
+      "relationships": [
+        {
+          "domainId": "privacy-data",
+          "decisionConnection": "Relate model and dataset evidence to processing purpose, instructions, transfer and retention constraints.",
+          "state": "investigate"
+        },
+        {
+          "domainId": "software-hardware-supply-chain",
+          "decisionConnection": "Determine whether a changed model, library or inference service invalidates deployment evidence.",
+          "state": "investigate"
+        }
+      ]
     },
     {
       "id": "software-hardware-supply-chain",
       "name": "Software, hardware, and supplier dependencies",
       "scope": "Components, revisions, firmware, provenance, licenses, and supplier exposure.",
-      "implementationStatus": "not-implemented",
-      "executableRuleIds": [],
-      "scenarioIds": [],
+      "implementationStatus": "scoped-implementation",
+      "executableRuleIds": [
+        "contract.customer.release-evidence",
+        "us.fcc.15.101.class-a-authorization"
+      ],
+      "scenarioIds": [
+        "formosa-inspection-release"
+      ],
       "proofIds": [],
-      "practitionerReviewStatus": "not-reviewed"
+      "practitionerReviewStatus": "not-reviewed",
+      "principalInstruments": [
+        {
+          "institution": "OWASP Foundation CycloneDX project",
+          "institutionRole": "SBOM and supply-chain standard project",
+          "instrument": "CycloneDX 1.6",
+          "url": "https://cyclonedx.org/specification/overview/",
+          "instrumentRole": "technical information standard",
+          "jurisdictionalReach": "International",
+          "applicabilityBasis": "Use the specific native version and schema selected by the evidence exchange policy or requirement."
+        },
+        {
+          "institution": "Linux Foundation SPDX Project",
+          "institutionRole": "package, license and component data specification publisher",
+          "instrument": "SPDX 3.0.1",
+          "url": "https://spdx.github.io/spdx-spec/v3.0.1/",
+          "instrumentRole": "technical information standard",
+          "jurisdictionalReach": "International",
+          "applicabilityBasis": "Pin the document version and profiles and verify evidence scope for the decision."
+        },
+        {
+          "institution": "OpenSSF SLSA project",
+          "institutionRole": "software supply-chain framework publisher",
+          "instrument": "SLSA 1.2",
+          "url": "https://slsa.dev/spec/v1.2/",
+          "instrumentRole": "voluntary assurance framework and attestation specification",
+          "jurisdictionalReach": "International",
+          "applicabilityBasis": "Determine any adopting policy or agreement and verify the required build and attestation chain."
+        },
+        {
+          "institution": "GS1",
+          "institutionRole": "identification and supply-chain data standards organization",
+          "instrument": "EPCIS 2.0.1 artifacts",
+          "url": "https://ref.gs1.org/standards/epcis/2.0.1/artefacts",
+          "instrumentRole": "supply-chain event standard",
+          "jurisdictionalReach": "International",
+          "applicabilityBasis": "Identify trading-partner use, events and vocabularies under the applicable scheme."
+        }
+      ],
+      "nativeFormatCandidates": [
+        {
+          "name": "CycloneDX 1.6 JSON",
+          "url": "https://cyclonedx.org/specification/overview/",
+          "role": "Inventory, exact component hashes and dependencies. Version and installation evidence remain distinct."
+        },
+        {
+          "name": "SLSA provenance attestation",
+          "url": "https://slsa.dev/spec/v1.2/",
+          "role": "Join an artifact digest with build references and provenance claims."
+        },
+        {
+          "name": "EPCIS JSON-LD and XML",
+          "url": "https://ref.gs1.org/standards/epcis/2.0.1/artefacts",
+          "role": "Connect product identity to lots, events, transformations, locations and shipments."
+        }
+      ],
+      "relationships": [
+        {
+          "domainId": "contracts-ip-competition",
+          "decisionConnection": "A matching firmware digest and scoped supplier approval can satisfy a fictional contract prerequisite.",
+          "state": "modeled-in-scoped-rule",
+          "evidence": {
+            "ruleId": "contract.customer.release-evidence",
+            "benchmarkPath": "research/benchmark/scoped-investigations-v1.json",
+            "adjudicatedCaseId": "P-18-cross-domain-release-ready"
+          }
+        },
+        {
+          "domainId": "materials-circularity",
+          "decisionConnection": "A substitution can invalidate the scope of the supplier material declaration for the outgoing configuration.",
+          "state": "investigate"
+        }
+      ]
     },
     {
       "id": "product-safety-quality",
       "name": "Product safety, quality, and market access",
       "scope": "Testing, conformity, quality processes, documentation, and market eligibility.",
-      "implementationStatus": "not-implemented",
-      "executableRuleIds": [],
-      "scenarioIds": [],
+      "implementationStatus": "scoped-implementation",
+      "executableRuleIds": [
+        "eu.cra.article13.4.risk-assessment",
+        "eu.gpsr.article19.manufacturer-contact",
+        "eu.gpsr.article19.product-identification",
+        "eu.gpsr.article19.responsible-person-contact",
+        "eu.gpsr.article19.warnings",
+        "us.fcc.15.101.class-a-authorization"
+      ],
+      "scenarioIds": [
+        "formosa-consumer-online-offer",
+        "formosa-inspection-release"
+      ],
       "proofIds": [],
-      "practitionerReviewStatus": "not-reviewed"
+      "practitionerReviewStatus": "not-reviewed",
+      "principalInstruments": [
+        {
+          "institution": "US Federal Communications Commission",
+          "institutionRole": "US federal communications regulator",
+          "instrument": "47 CFR § 15.101 Class A authorization",
+          "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title47-vol1/xml/CFR-2025-title47-vol1-sec15-101.xml",
+          "instrumentRole": "binding federal rule",
+          "jurisdictionalReach": "United States",
+          "applicabilityBasis": "Check device classification, marketing action, exceptions, alternatives and rule edition."
+        },
+        {
+          "institution": "World Trade Organization members",
+          "institutionRole": "parties to multilateral trade agreements",
+          "instrument": "Agreement on Technical Barriers to Trade",
+          "url": "https://www.wto.org/english/docs_e/legal_e/17-tbt_e.htm",
+          "instrumentRole": "international agreement among members",
+          "jurisdictionalReach": "WTO members",
+          "applicabilityBasis": "Trace market requirements to the operative regulation and distinguish standards and assessment procedures."
+        },
+        {
+          "institution": "International Organization for Standardization",
+          "institutionRole": "international technical standards organization",
+          "instrument": "ISO 9001:2015 quality management systems",
+          "url": "https://www.iso.org/standard/62085.html",
+          "instrumentRole": "management system standard",
+          "jurisdictionalReach": "International",
+          "applicabilityBasis": "Determine adopted edition and whether a certification, contract or policy makes it relevant."
+        }
+      ],
+      "nativeFormatCandidates": [
+        {
+          "name": "GovInfo CFR section XML",
+          "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title47-vol1/xml/CFR-2025-title47-vol1-sec15-101.xml",
+          "role": "Capture official annual-edition text and section boundaries. Evidence of device authorization uses separate records."
+        }
+      ],
+      "relationships": [
+        {
+          "domainId": "software-hardware-supply-chain",
+          "decisionConnection": "Check whether authorization evidence covers the product configuration before U.S. marketing.",
+          "state": "modeled-in-scoped-rule",
+          "evidence": {
+            "ruleId": "us.fcc.15.101.class-a-authorization",
+            "benchmarkPath": "research/benchmark/scoped-investigations-v1.json",
+            "adjudicatedCaseId": "P-08-fcc-scoped-sdoc"
+          }
+        },
+        {
+          "domainId": "materials-circularity",
+          "decisionConnection": "Compare the market-access test and the substance declaration against the same model, materials and date.",
+          "state": "investigate"
+        }
+      ]
     },
     {
       "id": "materials-circularity",
@@ -121,7 +718,55 @@
       "executableRuleIds": [],
       "scenarioIds": [],
       "proofIds": [],
-      "practitionerReviewStatus": "not-reviewed"
+      "practitionerReviewStatus": "not-reviewed",
+      "principalInstruments": [
+        {
+          "institution": "International Electrotechnical Commission",
+          "institutionRole": "international electrotechnical technical standards organization",
+          "instrument": "IEC 82474-1:2025 material declaration",
+          "url": "https://webstore.iec.ch/en/publication/67763",
+          "instrumentRole": "technical information standard",
+          "jurisdictionalReach": "International electrotechnical value chains",
+          "applicabilityBasis": "Identify adopted edition, declarable substance list, product scope and requirement basis."
+        },
+        {
+          "institution": "European Parliament and Council of the European Union",
+          "institutionRole": "EU co-legislators",
+          "instrument": "RoHS Directive 2011/65/EU",
+          "url": "https://eur-lex.europa.eu/eli/dir/2011/65/oj/eng",
+          "instrumentRole": "directive for national transposition",
+          "jurisdictionalReach": "European Union",
+          "applicabilityBasis": "Check national implementing law, scope, annexes, exemptions and amendments."
+        },
+        {
+          "institution": "European Parliament and Council of the European Union",
+          "institutionRole": "EU co-legislators",
+          "instrument": "Ecodesign for Sustainable Products Regulation (EU) 2024/1781",
+          "url": "https://eur-lex.europa.eu/eli/reg/2024/1781/oj/eng",
+          "instrumentRole": "binding framework regulation",
+          "jurisdictionalReach": "European Union",
+          "applicabilityBasis": "Find the product-specific implementing requirement, economic operator, scope and start date."
+        }
+      ],
+      "nativeFormatCandidates": [
+        {
+          "name": "IEC material-declaration exchange structures",
+          "url": "https://webstore.iec.ch/en/publication/67763",
+          "role": "Transfer composition and material information tied to exact products and declaration boundaries."
+        }
+      ],
+      "relationships": [
+        {
+          "domainId": "sustainability-environment",
+          "decisionConnection": "Reuse materials evidence for footprint or circularity assertions only with matching scope, method and units.",
+          "state": "investigate"
+        },
+        {
+          "domainId": "trade-export-sanctions",
+          "decisionConnection": "Determine whether declared composition changes origin, classification or market restrictions.",
+          "state": "investigate"
+        }
+      ]
     },
     {
       "id": "labor-human-rights",
@@ -131,7 +776,49 @@
       "executableRuleIds": [],
       "scenarioIds": [],
       "proofIds": [],
-      "practitionerReviewStatus": "not-reviewed"
+      "practitionerReviewStatus": "not-reviewed",
+      "principalInstruments": [
+        {
+          "institution": "International Labour Organization",
+          "institutionRole": "UN specialized labour agency",
+          "instrument": "Declaration on Fundamental Principles and Rights at Work",
+          "url": "https://www.ilo.org/ilo-declaration-fundamental-principles-and-rights-work",
+          "instrumentRole": "international labour commitments",
+          "jurisdictionalReach": "ILO members",
+          "applicabilityBasis": "Identify the national laws, applicable ratified instruments, actor and enforceable requirements."
+        },
+        {
+          "institution": "Organisation for Economic Co-operation and Development",
+          "institutionRole": "intergovernmental body",
+          "instrument": "OECD Guidelines for Multinational Enterprises on Responsible Business Conduct, 2023",
+          "url": "https://doi.org/10.1787/81f92357-en",
+          "instrumentRole": "government-backed responsible business recommendations",
+          "jurisdictionalReach": "Adhering governments and enterprises in relevant contexts",
+          "applicabilityBasis": "Determine any legal due diligence instrument, contractual adoption, or enterprise commitment separately."
+        },
+        {
+          "institution": "International Organization for Standardization",
+          "institutionRole": "international technical standards organization",
+          "instrument": "ISO 45001:2018 occupational health and safety management systems",
+          "url": "https://www.iso.org/standard/63787.html",
+          "instrumentRole": "management system standard",
+          "jurisdictionalReach": "International",
+          "applicabilityBasis": "Check the adopting framework, applicable facility, certification scope and local workplace law."
+        }
+      ],
+      "nativeFormatCandidates": [],
+      "relationships": [
+        {
+          "domainId": "software-hardware-supply-chain",
+          "decisionConnection": "Trace worker due diligence and remediation evidence to the relevant supplier, facility and tier.",
+          "state": "investigate"
+        },
+        {
+          "domainId": "facilities-local-operations",
+          "decisionConnection": "Match hazard assessment, operational change and workplace duties to the permitted physical site.",
+          "state": "investigate"
+        }
+      ]
     },
     {
       "id": "trade-export-sanctions",
@@ -141,17 +828,136 @@
       "executableRuleIds": [],
       "scenarioIds": [],
       "proofIds": [],
-      "practitionerReviewStatus": "not-reviewed"
+      "practitionerReviewStatus": "not-reviewed",
+      "principalInstruments": [
+        {
+          "institution": "US Bureau of Industry and Security",
+          "institutionRole": "US federal export control agency",
+          "instrument": "Export Administration Regulations",
+          "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C",
+          "instrumentRole": "binding federal regulations",
+          "jurisdictionalReach": "US jurisdiction over items and activities within scope",
+          "applicabilityBasis": "Establish jurisdiction, classification, destination, end user, end use, applicable restrictions and authorizations."
+        },
+        {
+          "institution": "World Customs Organization",
+          "institutionRole": "intergovernmental customs body",
+          "instrument": "Harmonized System 2022",
+          "url": "https://www.wcoomd.org/en/topics/nomenclature/instrument-and-tools/hs-nomenclature-2022-edition.aspx",
+          "instrumentRole": "international classification nomenclature",
+          "jurisdictionalReach": "Contracting parties using national or customs-union tariff schedules",
+          "applicabilityBasis": "Trace binding classification and tariff treatment to the destination's applicable schedule, decisions and law."
+        },
+        {
+          "institution": "US Office of Foreign Assets Control",
+          "institutionRole": "US federal sanctions authority",
+          "instrument": "Sanctions List Service",
+          "url": "https://ofac.treasury.gov/sanctions-list-service",
+          "instrumentRole": "official list service",
+          "jurisdictionalReach": "US sanctions regimes and activities within their scope",
+          "applicabilityBasis": "Identify program authority, parties, applicability, dates and any relevance of ownership interests."
+        }
+      ],
+      "nativeFormatCandidates": [
+        {
+          "name": "OFAC machine-readable sanctions list files",
+          "url": "https://ofac.treasury.gov/sanctions-list-service",
+          "role": "Pin the exact acquired list release and distinguish entity identity from a name match."
+        },
+        {
+          "name": "WCO Data Model",
+          "url": "https://www.wcoomd.org/en/topics/facilitation/instrument-and-tools/tools/data-model.aspx",
+          "role": "Model regulatory cross-border shipment messages under the relevant local data requirements."
+        }
+      ],
+      "relationships": [
+        {
+          "domainId": "software-hardware-supply-chain",
+          "decisionConnection": "Recheck classification and licensing after changes to exact components, firmware or technical parameters.",
+          "state": "investigate"
+        },
+        {
+          "domainId": "payments-financial-crime",
+          "decisionConnection": "Assess whether counterparties and relevant locations in payment records refer to the trade transaction.",
+          "state": "investigate"
+        }
+      ]
     },
     {
       "id": "contracts-ip-competition",
       "name": "Contracts, intellectual property, and competition",
       "scope": "Commitments, licensing, warranties, transaction restrictions, and competition.",
-      "implementationStatus": "not-implemented",
-      "executableRuleIds": [],
-      "scenarioIds": [],
+      "implementationStatus": "scoped-implementation",
+      "executableRuleIds": [
+        "contract.customer.release-evidence",
+        "eu.gdpr.article28.3.processor-instrument",
+        "eu.gpsr.article19.manufacturer-contact",
+        "eu.gpsr.article19.product-identification",
+        "eu.gpsr.article19.responsible-person-contact",
+        "eu.gpsr.article19.warnings",
+        "tw.pdpa.article8.collection-notice"
+      ],
+      "scenarioIds": [
+        "formosa-consumer-online-offer",
+        "formosa-inspection-release",
+        "formosa-remote-support",
+        "formosa-taiwan-collection"
+      ],
       "proofIds": [],
-      "practitionerReviewStatus": "not-reviewed"
+      "practitionerReviewStatus": "not-reviewed",
+      "principalInstruments": [
+        {
+          "institution": "United Nations Commission on International Trade Law",
+          "institutionRole": "international trade-law harmonization body",
+          "instrument": "UN Convention on Contracts for the International Sale of Goods",
+          "url": "https://treaties.un.org/pages/ViewDetails.aspx?src=TREATY&mtdsg_no=X-10&chapter=10",
+          "instrumentRole": "multilateral sales law convention",
+          "jurisdictionalReach": "Contracting states, subject to applicability, exclusions and reservations",
+          "applicabilityBasis": "Check party locations, governing law, transaction scope, election and any exclusion."
+        },
+        {
+          "institution": "World Intellectual Property Organization",
+          "institutionRole": "UN specialized intellectual property agency",
+          "instrument": "WIPO-administered treaties",
+          "url": "https://www.wipo.int/treaties/en/",
+          "instrumentRole": "treaty discovery portal",
+          "jurisdictionalReach": "Parties to the particular IP treaty",
+          "applicabilityBasis": "Identify operative treaty, implementation, jurisdiction, rights, ownership and license terms."
+        },
+        {
+          "institution": "Council of the European Union",
+          "institutionRole": "EU institution and issuing authority for this instrument",
+          "instrument": "EU Merger Regulation (EC) No 139/2004",
+          "url": "https://eur-lex.europa.eu/eli/reg/2004/139/oj/eng",
+          "instrumentRole": "binding merger control regulation",
+          "jurisdictionalReach": "European Union with scope under the regulation",
+          "applicabilityBasis": "Check transaction structure, jurisdictional thresholds, amendments and authority decisions."
+        }
+      ],
+      "nativeFormatCandidates": [
+        {
+          "name": "OASIS LegalRuleML",
+          "url": "https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/legalruleml-core-spec-v1.0-os.html",
+          "role": "Candidate representation for authority, rules and exceptions. It does not authenticate contract text."
+        }
+      ],
+      "relationships": [
+        {
+          "domainId": "software-hardware-supply-chain",
+          "decisionConnection": "Fictional release contract combines exact firmware digest evidence with a scoped supplier approval fact.",
+          "state": "modeled-in-scoped-rule",
+          "evidence": {
+            "ruleId": "contract.customer.release-evidence",
+            "benchmarkPath": "research/benchmark/scoped-investigations-v1.json",
+            "adjudicatedCaseId": "P-20-cross-domain-supplier-approval-unknown"
+          }
+        },
+        {
+          "domainId": "corporate-governance",
+          "decisionConnection": "Trace authority, conflict review and transaction conditions for a proposed agreement or acquisition.",
+          "state": "investigate"
+        }
+      ]
     },
     {
       "id": "facilities-local-operations",
@@ -161,7 +967,46 @@
       "executableRuleIds": [],
       "scenarioIds": [],
       "proofIds": [],
-      "practitionerReviewStatus": "not-reviewed"
+      "practitionerReviewStatus": "not-reviewed",
+      "principalInstruments": [
+        {
+          "institution": "Taiwan Ministry of Justice",
+          "institutionRole": "official legal publication portal operator",
+          "instrument": "Building Act",
+          "url": "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=D0070109",
+          "instrumentRole": "national law discovery",
+          "jurisdictionalReach": "Taiwan",
+          "applicabilityBasis": "Identify local jurisdiction, use, structure, applicable codes, permits and site conditions."
+        },
+        {
+          "institution": "National Fire Protection Association",
+          "institutionRole": "private consensus standards development organization",
+          "instrument": "NFPA codes and standards",
+          "url": "https://www.nfpa.org/codes-and-standards",
+          "instrumentRole": "technical standards",
+          "jurisdictionalReach": "International use where adopted or specified",
+          "applicabilityBasis": "Find the authority's adopted code, edition, amendments and facility category before making a requirement claim."
+        }
+      ],
+      "nativeFormatCandidates": [
+        {
+          "name": "buildingSMART Industry Foundation Classes",
+          "url": "https://technical.buildingsmart.org/standards/ifc/",
+          "role": "Use geometries, facility objects and relationships as evidence scoped to an exact model and version."
+        }
+      ],
+      "relationships": [
+        {
+          "domainId": "labor-human-rights",
+          "decisionConnection": "Join planned physical changes and operating permits to worker safety duties at the affected site.",
+          "state": "investigate"
+        },
+        {
+          "domainId": "sustainability-environment",
+          "decisionConnection": "Check whether site design or operation changes resource use, pollution controls or permit conditions.",
+          "state": "investigate"
+        }
+      ]
     },
     {
       "id": "continuity-commercial-viability",
@@ -171,7 +1016,47 @@
       "executableRuleIds": [],
       "scenarioIds": [],
       "proofIds": [],
-      "practitionerReviewStatus": "not-reviewed"
+      "practitionerReviewStatus": "not-reviewed",
+      "principalInstruments": [
+        {
+          "institution": "International Organization for Standardization",
+          "institutionRole": "international technical standards organization",
+          "instrument": "ISO 22301:2019 business continuity management systems",
+          "url": "https://www.iso.org/standard/75106.html",
+          "instrumentRole": "management system standard",
+          "jurisdictionalReach": "International",
+          "applicabilityBasis": "Identify the applicable contract or policy, certification scope and supported recovery objectives."
+        },
+        {
+          "institution": "International Organization for Standardization",
+          "institutionRole": "international technical standards organization",
+          "instrument": "ISO 31000:2018 risk management",
+          "url": "https://www.iso.org/standard/65694.html",
+          "instrumentRole": "voluntary guidance",
+          "jurisdictionalReach": "International",
+          "applicabilityBasis": "Use for adopted methods and governance. Scenario-specific forecasts require separate evidence and calibration."
+        }
+      ],
+      "nativeFormatCandidates": [
+        {
+          "name": "OMG Decision Model and Notation 1.6",
+          "url": "https://www.omg.org/spec/DMN/1.6",
+          "role": "Candidate exchange format for policy, option scoring criteria and decision dependencies."
+        }
+      ],
+      "relationships": [
+        {
+          "domainId": "software-hardware-supply-chain",
+          "decisionConnection": "Propagate supplier and version changes to interruption scenarios and recovery lead times.",
+          "state": "investigate"
+        },
+        {
+          "domainId": "financial-accounting",
+          "decisionConnection": "Link scenario inputs and estimates to the reported entity and distinguish forecasts from accounting assertions.",
+          "state": "investigate"
+        }
+      ]
     }
-  ]
+  ],
+  "sourceDiscoveryPolicy": "Source entry points support research. Applicability, exact editions, acquisition and rights must be established in source and interpretation records before operational reliance."
 }

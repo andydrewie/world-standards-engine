@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<link:linkbase xmlns:link="http://www.xbrl.org/2003/linkbase"
+               xmlns:xlink="http://www.w3.org/1999/xlink"
+               xmlns:xbrldt="http://xbrl.org/2005/xbrldt">
+  <link:arcroleRef arcroleURI="http://xbrl.org/int/dim/arcrole/all" xlink:type="simple"
+                   xlink:href="http://www.xbrl.org/2005/xbrldt-2005.xsd#all"/>
+  <link:arcroleRef arcroleURI="http://xbrl.org/int/dim/arcrole/hypercube-dimension" xlink:type="simple"
+                   xlink:href="http://www.xbrl.org/2005/xbrldt-2005.xsd#hypercube-dimension"/>
+  <link:definitionLink xlink:type="extended" xlink:role="http://www.xbrl.org/2003/role/link">
+    <link:loc xlink:type="locator" xlink:href="wse-1.0.0.xsd#SupplierApprovalPresent" xlink:label="approval"/>
+    <link:loc xlink:type="locator" xlink:href="wse-1.0.0.xsd#RevisionHypercube" xlink:label="revisionCube"/>
+    <link:loc xlink:type="locator" xlink:href="wse-1.0.0.xsd#RevisionAxis" xlink:label="revision"/>
+    <link:loc xlink:type="locator" xlink:href="wse-1.0.0.xsd#DecisionAssessmentStatus" xlink:label="decisionStatus"/>
+    <link:loc xlink:type="locator" xlink:href="wse-1.0.0.xsd#AssessedRuleCount" xlink:label="ruleCount"/>
+    <link:loc xlink:type="locator" xlink:href="wse-1.0.0.xsd#DecisionHypercube" xlink:label="decisionCube"/>
+    <link:loc xlink:type="locator" xlink:href="wse-1.0.0.xsd#DecisionAxis" xlink:label="decision"/>
+    <link:definitionArc xlink:type="arc" xlink:arcrole="http://xbrl.org/int/dim/arcrole/all"
+                        xlink:from="approval" xlink:to="revisionCube" xbrldt:contextElement="scenario" xbrldt:closed="true"/>
+    <link:definitionArc xlink:type="arc" xlink:arcrole="http://xbrl.org/int/dim/arcrole/all"
+                        xlink:from="decisionStatus" xlink:to="decisionCube" xbrldt:contextElement="scenario" xbrldt:closed="true"/>
+    <link:definitionArc xlink:type="arc" xlink:arcrole="http://xbrl.org/int/dim/arcrole/all"
+                        xlink:from="ruleCount" xlink:to="decisionCube" xbrldt:contextElement="scenario" xbrldt:closed="true"/>
+    <link:definitionArc xlink:type="arc" xlink:arcrole="http://xbrl.org/int/dim/arcrole/hypercube-dimension"
+                        xlink:from="revisionCube" xlink:to="revision"/>
+    <link:definitionArc xlink:type="arc" xlink:arcrole="http://xbrl.org/int/dim/arcrole/hypercube-dimension"
+                        xlink:from="decisionCube" xlink:to="decision"/>
+  </link:definitionLink>
+</link:linkbase>

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wse.case.eu-cra-risk-assessment",
+  "version": "1.0.0",
+  "jurisdiction": "EU",
+  "source": {
+    "catalog": "catalog/sources.json",
+    "id": "wse.src.eu.reg.2024.2847",
+    "version": "1.0.0"
+  },
+  "interpretation": {
+    "catalog": "catalog/interpretations.json",
+    "id": "wse.int.eu.cra.article13.4",
+    "version": "1.0.0"
+  },
+  "rule": {
+    "catalog": "catalog/rule-packs.json",
+    "id": "eu.cra.article13.4.risk-assessment",
+    "version": "1.0.0"
+  },
+  "scenario": {
+    "path": "cases/scenarios.json",
+    "id": "formosa-inspection-release"
+  },
+  "independentExpectations": {
+    "path": "research/benchmark/scoped-investigations-v1.json",
+    "lock": "research/benchmark/critical-lock-v1.json",
+    "caseIds": [
+      "P-01-cra-day-before",
+      "P-02-cra-first-effective-day",
+      "P-03-cra-documentation-present",
+      "P-04-cra-prior-placement-transition",
+      "P-05-cra-substantial-modification-judgment",
+      "P-06-cra-earlier-reporting-coverage-gap"
+    ]
+  },
+  "formalSupport": {
+    "runtime": ".lake/build/bin/wse-eval",
+    "wire": "engine/Wse/Wire.lean",
+    "semantics": "engine/Wse/Semantics.lean",
+    "targets": "engine/proof-targets.sha256",
+    "properties": [
+      "Wse.positiveRequiresSatisfiedExpression",
+      "Wse.missingRequiredEvidenceCannotSatisfy",
+      "Wse.satisfiedIsWithinScopeAndDate",
+      "Wse.materialGapPreventsReadiness",
+      "Wse.eligibilityRequiresReadiness"
+    ],
+    "limitations": "General rule-semantics properties. Parser, adapters, interpretation fidelity, law coverage and evidence truth rely on separate checks.",
+    "buildIdentity": "See the assessment evaluator field and run manifests for executable SHA-256."
+  },
+  "evidenceMappings": [
+    "schemas/records-v1.json",
+    "wse/service.py"
+  ],
+  "reproduce": [
+    "python tests/benchmark/run.py --lock research/benchmark/critical-lock-v1.json",
+    "python -m wse formosa-inspection-release --profile EU --action-date 2027-12-11"
+  ],
+  "limits": [
+    "Article 14 reporting",
+    "Full conformity assessment",
+    "Artifact authenticity",
+    "Prior-placement legal judgment"
+  ],
+  "corrections": []
+}

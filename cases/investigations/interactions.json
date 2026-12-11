@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "id": "wse.interaction.release-artifact-contract",
+      "type": "conditional-compatibility",
+      "question": "Can inventory for the earlier revision support the revised customer's release packet?",
+      "provisions": ["Fictional Aurora Release Schedule § 2.1", "CycloneDX 1.6 root component, dependency and hash fields"],
+      "hypothesis": "An inventory of the product family may be enough after a hardware or firmware substitution.",
+      "scope": "A fictional customer, the same release agreement, and the exact revision and proposed binary digest.",
+      "formalization": "contract.customer.release-evidence evaluates a supported native digest assertion together with the scoped supplier approval input.",
+      "outcome": "Rejected as an unconditional reuse proposition. An exact match supports the native component of the requirement. A different scoped digest defeats it. Out-of-scope inventory leaves it unresolved.",
+      "benchmarkCases": ["P-18-cross-domain-release-ready", "P-19-cross-domain-bom-mismatch"],
+      "review": "Independent machine benchmark. Practitioner review pending."
+    },
+    {
+      "id": "wse.interaction.xbrl-contract",
+      "type": "conditional-compatibility",
+      "question": "Can the approval assertion carried in the internal XBRL report satisfy the customer evidence condition?",
+      "provisions": ["Fictional Aurora Release Schedule § 2.2", "WSE SupplierApprovalPresent taxonomy concept"],
+      "hypothesis": "The structured report permits reuse of a scoped approval assertion during release review.",
+      "scope": "Valid WSE taxonomy, matching reporting entity, product revision and period, and reviewed approval record for the expected supplier linked to the exact report digest and fact ID.",
+      "formalization": "The mapping supplies xbrl.supplier.approved only when the structured assertion is usable and its supporting reference matches.",
+      "outcome": "Evidence supplies an independent component of the fictional contract gate. The BOM alone is insufficient. A missing report or support record leaves the fact unresolved.",
+      "benchmarkCases": ["P-18-cross-domain-release-ready", "P-20-cross-domain-supplier-approval-unknown"],
+      "review": "Independent machine benchmark for rule behavior, with separate application mapping tests. Practitioner review pending."
+    },
+    {
+      "id": "wse.interaction.fcc-contract",
+      "type": "independent-mandatory-constraints",
+      "question": "Does customer readiness remove the need to have in-scope equipment authorization?",
+      "provisions": ["47 CFR § 15.101(a), Class A table row", "47 CFR § 2.803", "Fictional Aurora Release Schedule § 2"],
+      "hypothesis": "Customer acceptance or a conditional offer authorizes ordinary shipment before product authorization.",
+      "scope": "An in-scope Class A product initiating ordinary U.S. marketing with no established exemption or limited permission.",
+      "formalization": "The FCC block and contractual condition evaluate separately. The mandatory block persists if contract evidence is present or conflicting.",
+      "outcome": "Rejected apparent substitution of legal and contractual routes. Retaining an authorized configuration or obtaining scoped authorization affects the FCC finding. A favorable customer record or planning cost cannot cure the regulatory block.",
+      "benchmarkCases": ["P-07-fcc-no-authorization", "P-10-fcc-permitted-prior-authorization-activity", "P-21-regulatory-block-with-contract-conflict"],
+      "review": "Independent machine benchmark. Practitioner review pending."
+    },
+    {
+      "id": "wse.interaction.cra-firmware-date",
+      "type": "dated-conditional-obligation",
+      "question": "Can the project treat every CRA obligation as switching on by the same date?",
+      "provisions": ["Regulation (EU) 2024/2847 Articles 3(30), 13(4), 69(2)–(3), 71(2)"],
+      "hypothesis": "A single activation date and one flag could model the CRA.",
+      "scope": "Article 13(4) inclusion for a covered first placement and separately assessed application or transition facts. Article 14 remains outside the executable rule.",
+      "formalization": "The reporting and transition references appear in the interpretation and decision coverage; only the Art. 13(4) operative date and modeled applicability affect that finding.",
+      "outcome": "Rejected. The ordinary Article 13 date and the earlier Article 14 date differ. Moving the release from 10 to 11 December 2027 changes the required evidence for the scoped Article 13 finding.",
+      "benchmarkCases": ["P-01-cra-day-before", "P-02-cra-first-effective-day", "P-05-cra-substantial-modification-judgment", "P-06-cra-earlier-reporting-coverage-gap"],
+      "review": "Independent machine benchmark. Practitioner review pending."
+    },
+    {
+      "id": "wse.interaction.commercial-privacy",
+      "type": "independent-mandatory-constraints",
+      "question": "Can commercial readiness for a service supply chain resolve processor-contract obligations?",
+      "provisions": ["Regulation (EU) 2016/679 Article 28(3), (9)", "Fictional Aurora Release Schedule § 2"],
+      "hypothesis": "An approved commercial supplier may be authorized to process the buyer's personal data.",
+      "scope": "A fictional combined release and diagnostics scenario with independently established GDPR scope and processor role.",
+      "formalization": "The processor instrument and release-evidence gates evaluate separately.",
+      "outcome": "Rejected. The synthetic release evidence can be satisfied while processing remains conditional. A reviewed electronic Article 28 instrument is a supported alternative.",
+      "benchmarkCases": ["P-14-gdpr-electronic-instrument", "P-22-contract-satisfied-privacy-prerequisite-open"],
+      "review": "Independent machine benchmark. Practitioner review pending."
+    },
+    {
+      "id": "wse.interaction.processor-fine-tier",
+      "type": "rejected-apparent-dependency",
+      "question": "Can a proposed action missing its Article 28 instrument populate a maximum fine under Article 83(5)?",
+      "provisions": ["Regulation (EU) 2016/679 Articles 28(3), 83(3), 83(4)(a), and 83(5)"],
+      "hypothesis": "Every unresolved GDPR requirement triggers the upper-tier formula.",
+      "scope": "A planned processor arrangement and a separate hypothetical Article 83(5) infringement calculation.",
+      "formalization": "The calculator requires explicit qualifying-infringement, undertaking, preceding-year turnover and aggregation facts. It does not consume a prerequisite failure as a qualifying infringement.",
+      "outcome": "Rejected. Article 28 is named in the lower tier. A proposed missing prerequisite is not an infringement decision, and an applicable statutory ceiling would still be distinct from an actual fine.",
+      "benchmarkCases": ["known-outside-article-83-5", "unresolved-current-infringement-tier"],
+      "review": "Independent machine benchmark. Practitioner review pending."
+    }
+  ]
+}

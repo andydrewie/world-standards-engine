@@ -1,0 +1,76 @@
+{
+  "adjudication": "Independent machine review of synthetic semantics and exact primary provisions. Frozen input, case inclusion, expected outcome, and severity predate scoring.",
+  "affected": [
+    "19c0a0e006ad2ba0297d8908bbd8eb66b3ed89c450db477ea6dfdf889cc660e4"
+  ],
+  "basis": "The independently established exemption under §15.103 for qualifying equipment bypasses §15.101(a). The engine is not adjudicating product classification or an exemption from raw marketing claims.",
+  "benchmark": "critical-release-v1",
+  "binarySha256": "d95b2aace574c05f47f8d0e17a7ca71aa732175378fc85a1d71b70e3481ef741",
+  "caseId": "P-09-fcc-exempt-equipment",
+  "classification": "synthetic omitted-exception mutation against a real source-grounded investigation",
+  "correctedInterpretation": {
+    "id": "wse.int.us.fcc.15.101.class-a",
+    "kind": "interpretation",
+    "version": "1.0.0"
+  },
+  "detection": [
+    "Expected status 'ready-within-assessed-scope'; received 'blocked-under-assessed-rules'.",
+    "Rule 'us.fcc.15.101.class-a-authorization', field 'applicability': expected 'not-applicable'; received 'applicable'.",
+    "Rule 'us.fcc.15.101.class-a-authorization', field 'evidence': expected 'not-needed'; received 'sufficient'.",
+    "Rule 'us.fcc.15.101.class-a-authorization', field 'evaluation': expected 'not-applicable'; received 'blocked'."
+  ],
+  "eventSummaries": [
+    {
+      "hash": "26071f40e98b79ea894b5ce8ed23bb978e3afd5521a96c170eef17966a35c349",
+      "type": "assessment-issued"
+    },
+    {
+      "hash": "a61f9a73c4b7e0a785a204c4d212cf5b0abbc744931494dbd367b3763b6dda72",
+      "type": "assessment-issued"
+    },
+    {
+      "hash": "9db2dd134e39a7b56d3a183220943255b0912cd7f11cccdbfda59b9980615e7a",
+      "type": "assessment-issued"
+    },
+    {
+      "hash": "c65fbed94a30da5c30d1a571e295060efcce9705702a249e969b0a58b58c8b8b",
+      "type": "incident-detected"
+    },
+    {
+      "hash": "116ff2d20a53b5ce7b2b58c33a583e730aa1b2ef676b3c3bfae6a23617b5d879",
+      "type": "incident-contained"
+    },
+    {
+      "hash": "e96a8c540a93f72dd748960f0144f91b989125e511d1a67d5dd78bffa225693d",
+      "type": "correction-recorded"
+    },
+    {
+      "hash": "bdf55f669db1460b2e208378a9d899036a5ec873ac4c3cd95751031a86b8d285",
+      "type": "assessment-replayed"
+    },
+    {
+      "hash": "8a578486cd14d2f8efe198fca15d14dc62b5edca1067d1d4f0133261f08c978e",
+      "type": "incident-restored"
+    }
+  ],
+  "journalHead": "8a578486cd14d2f8efe198fca15d14dc62b5edca1067d1d4f0133261f08c978e",
+  "oldOutcomePreserved": "blocked-under-assessed-rules",
+  "originalInterpretation": {
+    "id": "wse.int.us.fcc.15.101.class-a",
+    "kind": "interpretation",
+    "version": "synthetic-omission-v1"
+  },
+  "revisedAssessmentSha256": "09948d90bec262f125f384cbfde2d6925ac455e51493d61cb1f1b904307f40da",
+  "revisedOutcome": "ready-within-assessed-scope",
+  "schemaVersion": "1.0.0",
+  "source": {
+    "id": "wse.src.us.cfr47.fcc.class-a",
+    "kind": "source",
+    "url": "https://www.ecfr.gov/on/2026-12-08/title-47/section-15.101",
+    "version": "1.0.0"
+  },
+  "unaffected": [
+    "66dd1beb23f782a8a78632d8373e94b95acbb6282b721b3f64bf076e6de7726c",
+    "69a6f3c217fb75b8e75469a4ac1f0d90c1cddf21f337ec7d42161cbe3b7009c9"
+  ]
+}

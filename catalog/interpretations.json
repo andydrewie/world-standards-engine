@@ -1,0 +1,708 @@
+{
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "id": "wse.int.eu.cra.article13.4",
+      "version": "1.0.0",
+      "title": "Cybersecurity risk assessment accompanies technical documentation",
+      "ruleId": "eu.cra.article13.4.risk-assessment",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.eu.reg.2024.2847",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Article 2",
+            "Article 3(21), (22), (30)",
+            "Article 12",
+            "Article 13(2)–(4)",
+            "Article 31",
+            "Article 69(2)–(3)",
+            "Article 71(2)",
+            "Annex VII"
+          ]
+        }
+      ],
+      "proposition": "From 11 December 2027, a manufacturer placing a covered product with digital elements on the Union market includes the product-scoped Article 13(3) cybersecurity risk assessment in the required technical documentation.",
+      "applicability": "An independently supplied product classification and manufacturer role, the action date, and an independently determined first Union placement in this product context govern the result.",
+      "conditions": [
+        "The covered instrument is the Article 13(3) documented risk assessment for the evaluated product and intended purpose.",
+        "Article 12 products subject to other Union legal acts may include the CRA assessment within the risk assessment those acts require."
+      ],
+      "exceptions": [
+        "Article 2 exclusions and constraints are considered in the supplied scope determination.",
+        "Article 69(2) protects products placed before 11 December 2027 unless substantially modified from that date. Article 69(3) separately preserves Article 14 duties.",
+        "The application date for this check comes from Article 71(2), rather than enactment, entry into force, the earlier Article 14 reporting date, or Chapter IV timing."
+      ],
+      "alternatives": [
+        "Use a correctly scoped assessment embedded in another Union-law risk assessment where Article 12 permits it.",
+        "An initial placement determination for a modified variant is separate from whether its change is substantial. Escalate either classification if unresolved."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "cra.manufacturer",
+          "meaning": "The actor has the relevant CRA manufacturer role.",
+          "records": "Classified actor/economic-operator role with subject identity."
+        },
+        {
+          "key": "cra.inScopeProduct",
+          "meaning": "The exact product meets the Article 2 scope and is outside applicable exclusions.",
+          "records": "Product classification and Article 2 exclusion review."
+        },
+        {
+          "key": "cra.placingOnMarket",
+          "meaning": "The action has been independently classified as the first making available of the relevant product on the Union market.",
+          "records": "Dated supply records, reviewed first-placement determination for the affected unit/product variant. An ordinary resale or warehouse movement does not establish this fact."
+        },
+        {
+          "key": "cra.preApplicationPlacement",
+          "meaning": "The relevant product for the transition was placed on the Union market before 11 December 2027.",
+          "records": "Dated original Union placement record. A common model identifier alone is insufficient."
+        },
+        {
+          "key": "cra.substantiallyModified",
+          "meaning": "From 11 December 2027, the relevant prior-placed product underwent a change meeting Article 3(30).",
+          "records": "Exact prior and new configuration, change date, and reviewed conclusion about essential-requirement compliance or the assessed intended purpose."
+        },
+        {
+          "key": "cra.riskAssessmentInTechnicalDocumentation",
+          "meaning": "The technical documentation for this product includes its Article 13(3) assessment, including a permissible combined assessment.",
+          "records": "Reviewed documentation package, scope and revision match. No evidence authenticity claim follows from the engine result."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex source investigation lane",
+        "machineReviewer": "Codex independent benchmark lane",
+        "machineReview": "Benchmark reviewer independently flagged first placement, the Article 14 carve-out, and the Article 12 consolidated assessment path.",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved"
+      },
+      "unresolvedQuestions": [
+        "Whether an individual change triggers a new placement and satisfies Article 3(30) is supplied as an independent judgment.",
+        "Article 13(4)'s justification when essential requirements do not apply, Annex I compliance, completeness of technical documentation, Article 14, and broader conformity and sector exceptions are separate coverage."
+      ],
+      "sourceChangeNotes": "Three English corrigenda identified by consolidation 000.003 correct the title, Article 64(10), and Article 67. None changes the operative text used by this rule."
+    },
+    {
+      "id": "wse.int.us.fcc.15.101.class-a",
+      "version": "1.0.0",
+      "title": "Class A equipment authorization before U.S. marketing",
+      "ruleId": "us.fcc.15.101.class-a-authorization",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.us.cfr47.fcc.class-a",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "47 CFR § 15.3(h)",
+            "47 CFR § 15.23",
+            "47 CFR § 15.101(a), Table 1 Class A row",
+            "47 CFR § 15.103(b), (c)",
+            "47 CFR § 15.113",
+            "47 CFR § 2.803(a)–(d)",
+            "47 CFR § 2.1077"
+          ]
+        }
+      ],
+      "proposition": "For ordinary initiation of U.S. marketing of a covered, nonexempt Class A digital device, the actor needs a completed Supplier’s Declaration of Conformity or certification authorization scoped to the evaluated configuration.",
+      "applicability": "The action is initiation of marketing as independently classified under § 2.803(a), the product is an in-scope Class A unintentional radiator, and an applicable equipment exemption or limited marketing permission has not been established.",
+      "conditions": [
+        "Use the Table 1 Class A row and the appropriate § 2.803(b) authorization path.",
+        "Evaluate configuration, applicable procedures and scope before reuse after a component or firmware change.",
+        "The supported historic edition starts on 1 October 2025. That boundary describes the corpus's source support, not the original legal effective date."
+      ],
+      "exceptions": [
+        "Equipment exemptions referenced by § 15.101(a) include §§ 15.23, 15.103 and 15.113. § 15.103(b) and (c) are particularly relevant to factory and test equipment.",
+        "§ 2.803(c) permits limited activities under conditions. A conditional sales contract does not automatically permit ordinary marketing or delivery to the end user.",
+        "The checked Class A path avoids receiver, personal computer and component-specific paths in § 15.101(b)–(e)."
+      ],
+      "alternatives": [
+        "Obtain an appropriate scoped SDoC or certification before ordinary initiation of marketing.",
+        "Use a permitted limited marketing route only if the specific action and its separate preconditions have been independently checked.",
+        "Delay marketing or retain a configuration whose scoped authorization evidence remains valid."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "fcc.marketingInitiation",
+          "meaning": "The action is the initial U.S. marketing of this device under § 2.803(a).",
+          "records": "Planned transaction, audience, purpose and date. Shipment for sale enters the marketing definition."
+        },
+        {
+          "key": "fcc.classADigitalDevice",
+          "meaning": "An independent classification establishes the supported Class A configuration and Table 1 path.",
+          "records": "Device characteristics, marketing context and applicable definition."
+        },
+        {
+          "key": "fcc.authorizationExemption",
+          "meaning": "At least one equipment exemption referenced in § 15.101(a) is established for this device.",
+          "records": "Scoped legal and technical review, including exclusive use if relevant."
+        },
+        {
+          "key": "fcc.alternateMarketingPermission",
+          "meaning": "The precise proposed action meets the conditions of an alternative § 2.803(c) permission.",
+          "records": "Applicable exception clause and evidence of each condition, including scope and any limits on transfer or end-user delivery."
+        },
+        {
+          "key": "fcc.scopedSDoC",
+          "meaning": "The precise marketed configuration satisfies the applicable SDoC authorization path.",
+          "records": "Scoped compliance records and reviewed § 2.803(b)(2) and § 2.1077 evidence. A generic supplier letter is insufficient."
+        },
+        {
+          "key": "fcc.scopedCertification",
+          "meaning": "A completed applicable certification covers the revised marketed configuration under § 2.803(b)(1).",
+          "records": "Grant, applicable identification and labeling, and scope/revision review."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex source investigation lane",
+        "machineReviewer": "Codex independent benchmark lane",
+        "machineReview": "Benchmark reviewer independently identified limited marketing and end-user delivery as distinct under § 2.803(c).",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved"
+      },
+      "unresolvedQuestions": [
+        "Technical engineering, certification change classifications and actual permission predicates are supplied as independently assessed facts.",
+        "Physical importation, conditions of operation, intentional transmitters and Class B devices need additional rules.",
+        "Check regulatory changes after the verified eCFR display date before operational reliance."
+      ],
+      "sourceChangeNotes": "2025 annual CFR text checked against official eCFR historical display for 8 December 2026. The selected § 15.101(a) Class A path and § 2.803(c) distinction were present in both."
+    },
+    {
+      "id": "wse.int.contract.release-evidence",
+      "version": "1.0.0",
+      "title": "Release evidence for fictional Aurora customer shipments",
+      "ruleId": "contract.customer.release-evidence",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.fictional.aurora.customer-release.v1",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Release Schedule § 2.1",
+            "Release Schedule § 2.2"
+          ]
+        }
+      ],
+      "proposition": "The fictional contract conditions a covered ordinary shipment on exact configuration-and-artifact inventory evidence and an approved supplier assertion.",
+      "applicability": "The fictional contract covers this customer and shipment. It can be present in an EU, U.S. or Taiwan commercial scenario. Its terms do not establish local law.",
+      "conditions": [
+        "A validated CycloneDX record is internally consistent and identifies the exact release configuration and firmware digest.",
+        "A validated non-nil WSE XBRL SupplierApprovalPresent assertion with a matching reporting entity, revision and latest supported action-date context reports approval and links to a scoped reviewed supplier approval record."
+      ],
+      "exceptions": [
+        "No exceptions are stipulated in the fictional release schedule."
+      ],
+      "alternatives": [
+        "Obtain a reviewed, matching inventory or retain the SKU and firmware covered by existing evidence.",
+        "Obtain supplier approval before release or choose a contract-permitted approved supplier."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "contract.requiresReleaseEvidence",
+          "meaning": "The synthetic agreement applies to this shipment.",
+          "records": "Contract, customer and release scope."
+        },
+        {
+          "key": "native.bom.matchesArtifactDigest",
+          "meaning": "A validated BOM identifies the requested product, revision and exact firmware artifact digest.",
+          "records": "Native evidence plus a versioned scope mapping. A different digest cannot establish this proposition."
+        },
+        {
+          "key": "xbrl.supplier.approved",
+          "meaning": "A valid, scoped WSE SupplierApprovalPresent assertion reports the relevant approval.",
+          "records": "Taxonomy-backed fact with matching entity, revision and instant, plus a reviewed approval record for the named expected supplier. The approval record references the exact report digest and fact ID."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex source investigation lane",
+        "machineReviewer": "Codex independent benchmark lane",
+        "machineReview": "Synthetic source. Benchmark lane varies native and XBRL evidence independently.",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved"
+      },
+      "unresolvedQuestions": [
+        "Authenticity of an actual supplier approval and completeness of any inventory require independent checks.",
+        "Taiwan statutory product-release requirements are unassessed in the shipment scenario."
+      ],
+      "sourceChangeNotes": "Synthetic agreement v1 is frozen within this package."
+    },
+    {
+      "id": "wse.int.eu.gdpr.article28.3",
+      "version": "1.0.0",
+      "title": "Binding instrument for processing by a processor",
+      "ruleId": "eu.gdpr.article28.3.processor-instrument",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.eu.reg.2016.679",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Articles 2–3",
+            "Article 4(7), (8)",
+            "Article 28(1), (3), (4), (6)–(10)",
+            "Article 99(2)"
+          ]
+        }
+      ],
+      "proposition": "Processing by a processor covered by the GDPR is governed by a binding contract or other legal act under Union or Member State law meeting Article 28(3), in written, including electronic, form.",
+      "applicability": "From 25 May 2018, independently establish GDPR material and territorial scope and that the counterparty acts as a processor for the controller regarding this processing.",
+      "conditions": [
+        "The instrument binds the processor to the controller and applies to the actual processing.",
+        "The instrument includes every required description and stipulation in Article 28(3), including the applicable conditions in points (a)–(h).",
+        "Article 28(9) accepts written or electronic form. Standard clauses may form part or all of a compliant instrument under Article 28(6)–(8)."
+      ],
+      "exceptions": [
+        "A properly reviewed other legal act is an alternative to a private contract. The test is not contract filename presence.",
+        "A supplier processing information only under its own determined purposes is not classified as a processor for that activity without a supporting role analysis."
+      ],
+      "alternatives": [
+        "Obtain a scoped Article 28(3) instrument before enabling the processor, amend an incomplete instrument, or use a supported design without that processor relationship."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "gdpr.inScopeProcessing",
+          "meaning": "A reviewed Article 2 and Article 3 assessment places the activity in scope.",
+          "records": "Dated processing map, data type and territorial-nexus analysis. Destination or market label alone is insufficient."
+        },
+        {
+          "key": "gdpr.engagesProcessor",
+          "meaning": "The proposed service processes the relevant personal data on the controller’s behalf as an Article 4(8) processor.",
+          "records": "Factual control and purposes assessment under Article 4(7)–(8), including distinct activities where roles differ."
+        },
+        {
+          "key": "gdpr.bindingArt28Instrument",
+          "meaning": "A competent review produced a positive determination against the binding effect, form and full Art 28(3) terms for this processing.",
+          "records": "Exact instrument edition, parties, validity, terms checklist and the processing subject."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex source investigation lane",
+        "machineReviewer": "Codex independent benchmark lane",
+        "machineReview": "Benchmark reviewer independently confirmed full Article 28(3) terms and permitted electronic form, and checks the applicability boundary.",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved"
+      },
+      "unresolvedQuestions": [
+        "Guarantees, subprocessors, security, lawful basis, transfer conditions and national specificity require separate assessment.",
+        "A service provider that determines purposes or means may fall under Article 28(10); the system does not infer role from the word supplier."
+      ],
+      "sourceChangeNotes": "The English corrigendum listed by the Official Journal consolidation was acquired. No Article 28 or Article 83 correction was found in it."
+    },
+    {
+      "id": "wse.int.eu.gdpr.article83.cap",
+      "version": "1.0.0",
+      "title": "Conditional statutory cap for specified GDPR infringements",
+      "ruleId": null,
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.eu.reg.2016.679",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Article 83(2)–(7)",
+            "Article 83(4)(a)",
+            "Article 83(5)–(6)"
+          ]
+        }
+      ],
+      "proposition": "When the assumptions of an Article 83 tier and an undertaking are established, the higher of the tier's fixed euro value and the tier percentage of total worldwide annual turnover for the preceding financial year is its conditional maximum.",
+      "applicability": "This calculator models one conditional Article 83(5) ceiling for an ordinary undertaking. It requires independently substantiated infringement classification, relevant undertaking, previous-year worldwide turnover in EUR, and resolved aggregation basis.",
+      "conditions": [
+        "Article 83(4)(a) contains Article 28 obligations in the lower tier, €10 million or 2% where applicable.",
+        "Article 83(5)–(6) set a distinct €20 million or 4% tier. No higher-tier inference follows from the Article 28 rule.",
+        "Article 83(3) constrains aggregation of several provisions for the same or linked processing operations in its stated conditions."
+      ],
+      "exceptions": [
+        "If the relevant legal or quantitative inputs are unresolved, the supported runtime returns an unresolved state with the formula and reasons.",
+        "Article 83(7) permits Member State rules on public authorities and bodies."
+      ],
+      "alternatives": [
+        "Capture a symbolic conditional formula and review the legally relevant undertaking, preceding-year turnover, aggregation and tier before using a number."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "gdpr.conditionalCapInputs",
+          "meaning": "Resolved applicable tier and verified legally relevant annual worldwide turnover for the previous financial year of the undertaking.",
+          "records": "Underlying turnover records and legal analysis. Real enforcement amount remains subject to authority assessment."
+        }
+      ],
+      "review": {
+        "status": "research-only",
+        "author": "Codex source investigation lane",
+        "machineReviewer": "Codex independent benchmark lane",
+        "machineReview": "Independent source and benchmark review checked the fixed leg, rate, threshold, and unresolved cases. See engine/cap-benchmark.json.",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved"
+      },
+      "unresolvedQuestions": [
+        "Article 83(4) and 83(6), separate aggregation determination, non-undertakings, currency conversion, and enforcement forecasting are not modeled by this calculator.",
+        "A planned unmet processor condition is distinct from an infringement and an actual enforcement decision."
+      ],
+      "sourceChangeNotes": "The conditional Article 83(5) ceiling is available through the Lean evaluator cap mode. The optional calculation is separate from eligibility and recommendation."
+    },
+    {
+      "id": "wse.int.tw.pdpa.article8",
+      "version": "1.0.0",
+      "title": "Explicit notice when a Taiwan business collects personal data directly",
+      "ruleId": "tw.pdpa.article8.collection-notice",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.pdpa.article8",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "第 2 條",
+            "第 3 條",
+            "第 8 條第 1 項、第 2 項",
+            "第 19 條",
+            "第 56 條",
+            "行政院院臺法字第 1050154280 號令"
+          ]
+        }
+      ],
+      "proposition": "A nongovernment agency collecting personal data directly from a data subject under Article 19 expressly communicates the applicable Article 8(1) information at collection unless an Article 8(2) waiver is established.",
+      "applicability": "Use the Article 8 wording effective 15 March 2016. An independently reviewed actor, data, origin and Article 19 collection scope classification governs this nongovernment case.",
+      "conditions": [
+        "Identify the collecting agency, purpose and data categories.",
+        "Give the period, territory, recipients and method of use.",
+        "Tell the individual about Article 3 rights and how to exercise them.",
+        "Under Article 8(1)(6), explain the impact of withholding data where the individual may freely choose whether to provide them."
+      ],
+      "exceptions": [
+        "A law waives notice.",
+        "Collection is necessary for a government agency's statutory duty or a nongovernment agency's statutory obligation.",
+        "Notice would impair a government agency's statutory duties.",
+        "Notice would harm the public interest.",
+        "The data subject clearly already knows the required content.",
+        "Nonprofit-purpose collection with clearly no adverse impact on the data subject.",
+        "Only applicable paths may establish waiver in the modeled nongovernment scenario. A conclusory waiver label or a customer's signature does not resolve any path."
+      ],
+      "alternatives": [
+        "Show the complete contextual notice as the customer supplies the data.",
+        "Delay collection until notice is ready or use genuinely non-personal telemetry if this fulfills the business need.",
+        "Escalate uncertainty about permissible collection, lawful waiver or what the data subject already knows."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "pdpa.inScopeDirectCollection",
+          "meaning": "A nongovernment agency collecting personal data directly from the data subject in the scoped Article 19 context.",
+          "records": "Data inventory, origin, agency and territorial analysis; separate applicable Article 19 lawful basis and facts."
+        },
+        {
+          "key": "pdpa.article8WaiverEstablished",
+          "meaning": "An Article 8(2) waiver has been evaluated for this exact collection. Yes establishes one path. No requires excluding all relevant paths.",
+          "records": "Dated waiver review covering the applicable categories and identifying the operative legal rule and supporting facts. Unreviewed or inconsistent evidence remains unresolved."
+        },
+        {
+          "key": "pdpa.article8NoticeAtCollection",
+          "meaning": "All applicable content in Article 8(1), including the conditional item 6, is expressly presented as the individual supplies data.",
+          "records": "Versioned localized notice, collection surface, user path and timing, subject and scope."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex source investigation lane",
+        "machineReviewer": "Codex independent benchmark lane",
+        "machineReview": "Independent supplemental benchmark assigned.",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved"
+      },
+      "unresolvedQuestions": [
+        "Whether a specific collection has a legal basis and whether the supplied notice and waiver are sufficient require qualified review.",
+        "Special categories under Article 6, indirect collection under Article 9, commissioned processing, security and broader 2025 amendments are separate coverage.",
+        "The supported edition begins on 15 March 2016. Earlier wording and any later effective amendments outside the checked Article 8 scope are unassessed."
+      ],
+      "sourceChangeNotes": "The official history records the 2015 amendment to Article 8 and its 2016 application date. The November 2025 amendments with effectiveness assigned to the Executive Yuan do not amend Article 8."
+    },
+    {
+      "id": "wse.int.eu.gpsr.article19.a",
+      "version": "1.0.0",
+      "title": "Online offer manufacturer contact",
+      "ruleId": "eu.gpsr.article19.manufacturer-contact",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.eu.reg.2023.988",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Article 2(1)–(3)",
+            "Article 3(1), (13), (17)",
+            "Article 4",
+            "Article 16(1)",
+            "Article 19(a)",
+            "Articles 51–52"
+          ]
+        }
+      ],
+      "proposition": "The offer clearly and visibly has the manufacturer’s name, registered trade name, or registered trademark, together with postal and electronic contact addresses.",
+      "applicability": "New consumer product within reviewed scope, offered online by a relevant economic operator who directs activity to the Union. A product likely to be used by consumers can be in scope despite industrial marketing.",
+      "conditions": [
+        "The original field is clearly and visibly available in the versioned offer."
+      ],
+      "exceptions": [
+        "Review Article 2(1) specific Union provisions with the same objective, Article 2(2) category exclusions, and Article 2(3) regarding clearly marked products intended for repair before use.",
+        "Article 19 is in Chapter III Section 2. The exclusion of Section 1 for certain harmonised products does not by itself exclude Article 19. Review any specific same-objective provisions.",
+        "Article 51 prevents impeding availability of qualifying compliant products already placed before 13 December 2024. The model treats disputed or potentially protected cases as unresolved scope."
+      ],
+      "alternatives": [
+        "Correct the offer before publication.",
+        "Use a genuinely non-distance channel and evaluate its separate duties."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "gpsr.economicOperator",
+          "meaning": "The actor qualifies as an economic operator for this offered product under Article 3(13).",
+          "records": "An independently reviewed product, operator identity and role."
+        },
+        {
+          "key": "gpsr.article19ProductScope",
+          "meaning": "The exact new product is within Article 19 after reviewed Article 2, consumer-use and transitional analysis.",
+          "records": "Scoped consumer product determination, relevant sector rule inventory and origin of any pre-application placement."
+        },
+        {
+          "key": "gpsr.offersOnlineToUnion",
+          "meaning": "The action is an online sales offer directing activities to consumers in at least one EU Member State.",
+          "records": "Sales capability, dispatch destinations, offer and checkout features. Website accessibility alone is insufficient."
+        },
+        {
+          "key": "gpsr.manufacturerContactVisible",
+          "meaning": "The offer clearly and visibly has the manufacturer’s name, registered trade name, or registered trademark, together with postal and electronic contact addresses.",
+          "records": "Versioned offer capture for this product, field visibility and reviewed manufacturer identity and addresses."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex supplemental benchmark lane",
+        "machineReviewer": "Codex source investigation lane",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved",
+        "machineReview": "Independent machine review confirmed Article 2 scope and distinctions, Article 4 targeting, the distinct Article 19(a)–(d) fields and the need for Article 51 transitional analysis. Reviewed responsible-person paths, required warning language, and product picture, type and identifiers."
+      },
+      "unresolvedQuestions": [
+        "Whether Article 51 protects particular legacy-product offers requires separate legal assessment.",
+        "The supplying assessor determines sector obligations, applicable warnings, the destination language and responsible person validity.",
+        "Marketplace provider duties, physical labelling, general product safety, and Member State remedies are separate coverage."
+      ],
+      "sourceChangeNotes": "Checked the English Official Journal original, the amendment M1, and the English 29 May 2026 consolidation. Article 19 is unchanged. M1 Article 5 adds Chapter IIa emergency procedures and updates Article 2(1)(b), Article 3 and added terms, without moving Article 19 into the excluded Chapter III Section 1. Cellar lists four corrigenda in languages other than English and identifies subsequent proposals separately."
+    },
+    {
+      "id": "wse.int.eu.gpsr.article19.b",
+      "version": "1.0.0",
+      "title": "Online offer responsible person contact",
+      "ruleId": "eu.gpsr.article19.responsible-person-contact",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.eu.reg.2023.988",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Article 2(1)–(3)",
+            "Article 3(1), (13), (17)",
+            "Article 4",
+            "Article 16(1)",
+            "Article 19(b)",
+            "Articles 51–52"
+          ]
+        }
+      ],
+      "proposition": "For a manufacturer established outside the Union, the offer clearly and visibly provides the qualifying responsible person’s name and postal and electronic addresses.",
+      "applicability": "New consumer product within reviewed scope, offered online by a relevant economic operator who directs activity to the Union. A product likely to be used by consumers can be in scope despite industrial marketing.",
+      "conditions": [
+        "The original field is clearly and visibly available in the versioned offer."
+      ],
+      "exceptions": [
+        "Review Article 2(1) specific Union provisions with the same objective, Article 2(2) category exclusions, and Article 2(3) regarding clearly marked products intended for repair before use.",
+        "Article 19 is in Chapter III Section 2. The exclusion of Section 1 for certain harmonised products does not by itself exclude Article 19. Review any specific same-objective provisions.",
+        "Article 51 prevents impeding availability of qualifying compliant products already placed before 13 December 2024. The model treats disputed or potentially protected cases as unresolved scope.",
+        "The Article 19(b) listing block is unnecessary when the manufacturer is established in the Union."
+      ],
+      "alternatives": [
+        "Correct the offer before publication.",
+        "Use a genuinely non-distance channel and evaluate its separate duties."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "gpsr.economicOperator",
+          "meaning": "The actor qualifies as an economic operator for this offered product under Article 3(13).",
+          "records": "An independently reviewed product, operator identity and role."
+        },
+        {
+          "key": "gpsr.article19ProductScope",
+          "meaning": "The exact new product is within Article 19 after reviewed Article 2, consumer-use and transitional analysis.",
+          "records": "Scoped consumer product determination, relevant sector rule inventory and origin of any pre-application placement."
+        },
+        {
+          "key": "gpsr.offersOnlineToUnion",
+          "meaning": "The action is an online sales offer directing activities to consumers in at least one EU Member State.",
+          "records": "Sales capability, dispatch destinations, offer and checkout features. Website accessibility alone is insufficient."
+        },
+        {
+          "key": "gpsr.manufacturerEstablishedInUnion",
+          "meaning": "The manufacturer for this product is established in the Union.",
+          "records": "Reviewed entity identity and establishment evidence."
+        },
+        {
+          "key": "gpsr.responsiblePersonContactVisible",
+          "meaning": "For a manufacturer established outside the Union, the offer clearly and visibly provides the qualifying responsible person’s name and postal and electronic addresses.",
+          "records": "Versioned offer capture and a scoped determination of responsible person under Article 16(1) or Market Surveillance Regulation Article 4(1)."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex supplemental benchmark lane",
+        "machineReviewer": "Codex source investigation lane",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved",
+        "machineReview": "Independent machine review confirmed Article 2 scope and distinctions, Article 4 targeting, the distinct Article 19(a)–(d) fields and the need for Article 51 transitional analysis. Reviewed responsible-person paths, required warning language, and product picture, type and identifiers."
+      },
+      "unresolvedQuestions": [
+        "Whether Article 51 protects particular legacy-product offers requires separate legal assessment.",
+        "The supplying assessor determines sector obligations, applicable warnings, the destination language and responsible person validity.",
+        "Marketplace provider duties, physical labelling, general product safety, and Member State remedies are separate coverage."
+      ],
+      "sourceChangeNotes": "Checked the English Official Journal original, the amendment M1, and the English 29 May 2026 consolidation. Article 19 is unchanged. M1 Article 5 adds Chapter IIa emergency procedures and updates Article 2(1)(b), Article 3 and added terms, without moving Article 19 into the excluded Chapter III Section 1. Cellar lists four corrigenda in languages other than English and identifies subsequent proposals separately."
+    },
+    {
+      "id": "wse.int.eu.gpsr.article19.c",
+      "version": "1.0.0",
+      "title": "Online offer product identification",
+      "ruleId": "eu.gpsr.article19.product-identification",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.eu.reg.2023.988",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Article 2(1)–(3)",
+            "Article 3(1), (13), (17)",
+            "Article 4",
+            "Article 16(1)",
+            "Article 19(c)",
+            "Articles 51–52"
+          ]
+        }
+      ],
+      "proposition": "The offer clearly and visibly provides product identification, including a picture, type and any other product identifier applicable to this product.",
+      "applicability": "New consumer product within reviewed scope, offered online by a relevant economic operator who directs activity to the Union. A product likely to be used by consumers can be in scope despite industrial marketing.",
+      "conditions": [
+        "The original field is clearly and visibly available in the versioned offer."
+      ],
+      "exceptions": [
+        "Review Article 2(1) specific Union provisions with the same objective, Article 2(2) category exclusions, and Article 2(3) regarding clearly marked products intended for repair before use.",
+        "Article 19 is in Chapter III Section 2. The exclusion of Section 1 for certain harmonised products does not by itself exclude Article 19. Review any specific same-objective provisions.",
+        "Article 51 prevents impeding availability of qualifying compliant products already placed before 13 December 2024. The model treats disputed or potentially protected cases as unresolved scope."
+      ],
+      "alternatives": [
+        "Correct the offer before publication.",
+        "Use a genuinely non-distance channel and evaluate its separate duties."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "gpsr.economicOperator",
+          "meaning": "The actor qualifies as an economic operator for this offered product under Article 3(13).",
+          "records": "An independently reviewed product, operator identity and role."
+        },
+        {
+          "key": "gpsr.article19ProductScope",
+          "meaning": "The exact new product is within Article 19 after reviewed Article 2, consumer-use and transitional analysis.",
+          "records": "Scoped consumer product determination, relevant sector rule inventory and origin of any pre-application placement."
+        },
+        {
+          "key": "gpsr.offersOnlineToUnion",
+          "meaning": "The action is an online sales offer directing activities to consumers in at least one EU Member State.",
+          "records": "Sales capability, dispatch destinations, offer and checkout features. Website accessibility alone is insufficient."
+        },
+        {
+          "key": "gpsr.productIdentificationVisible",
+          "meaning": "The offer clearly and visibly provides product identification, including a picture, type and any other product identifier applicable to this product.",
+          "records": "Versioned offer capture and reviewed identity of the offered product, its picture, type and identifiers."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex supplemental benchmark lane",
+        "machineReviewer": "Codex source investigation lane",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved",
+        "machineReview": "Independent machine review confirmed Article 2 scope and distinctions, Article 4 targeting, the distinct Article 19(a)–(d) fields and the need for Article 51 transitional analysis. Reviewed responsible-person paths, required warning language, and product picture, type and identifiers."
+      },
+      "unresolvedQuestions": [
+        "Whether Article 51 protects particular legacy-product offers requires separate legal assessment.",
+        "The supplying assessor determines sector obligations, applicable warnings, the destination language and responsible person validity.",
+        "Marketplace provider duties, physical labelling, general product safety, and Member State remedies are separate coverage."
+      ],
+      "sourceChangeNotes": "Checked the English Official Journal original, the amendment M1, and the English 29 May 2026 consolidation. Article 19 is unchanged. M1 Article 5 adds Chapter IIa emergency procedures and updates Article 2(1)(b), Article 3 and added terms, without moving Article 19 into the excluded Chapter III Section 1. Cellar lists four corrigenda in languages other than English and identifies subsequent proposals separately."
+    },
+    {
+      "id": "wse.int.eu.gpsr.article19.d",
+      "version": "1.0.0",
+      "title": "Online offer warnings",
+      "ruleId": "eu.gpsr.article19.warnings",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.eu.reg.2023.988",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Article 2(1)–(3)",
+            "Article 3(1), (13), (17)",
+            "Article 4",
+            "Article 16(1)",
+            "Article 19(d)",
+            "Articles 51–52"
+          ]
+        }
+      ],
+      "proposition": "The offer clearly and visibly supplies applicable required warnings and safety information in the language determined by the destination Member State.",
+      "applicability": "New consumer product within reviewed scope, offered online by a relevant economic operator who directs activity to the Union. A product likely to be used by consumers can be in scope despite industrial marketing.",
+      "conditions": [
+        "The original field is clearly and visibly available in the versioned offer."
+      ],
+      "exceptions": [
+        "Review Article 2(1) specific Union provisions with the same objective, Article 2(2) category exclusions, and Article 2(3) regarding clearly marked products intended for repair before use.",
+        "Article 19 is in Chapter III Section 2. The exclusion of Section 1 for certain harmonised products does not by itself exclude Article 19. Review any specific same-objective provisions.",
+        "Article 51 prevents impeding availability of qualifying compliant products already placed before 13 December 2024. The model treats disputed or potentially protected cases as unresolved scope.",
+        "No separate warning listing is needed when a scoped review establishes there is no warning or safety information legally required for the product."
+      ],
+      "alternatives": [
+        "Correct the offer before publication.",
+        "Use a genuinely non-distance channel and evaluate its separate duties."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "gpsr.economicOperator",
+          "meaning": "The actor qualifies as an economic operator for this offered product under Article 3(13).",
+          "records": "An independently reviewed product, operator identity and role."
+        },
+        {
+          "key": "gpsr.article19ProductScope",
+          "meaning": "The exact new product is within Article 19 after reviewed Article 2, consumer-use and transitional analysis.",
+          "records": "Scoped consumer product determination, relevant sector rule inventory and origin of any pre-application placement."
+        },
+        {
+          "key": "gpsr.offersOnlineToUnion",
+          "meaning": "The action is an online sales offer directing activities to consumers in at least one EU Member State.",
+          "records": "Sales capability, dispatch destinations, offer and checkout features. Website accessibility alone is insufficient."
+        },
+        {
+          "key": "gpsr.requiredWarnings",
+          "meaning": "Applicable law requires warning or safety information on the specific product, packaging, or accompanying document.",
+          "records": "Reviewed GPSR and applicable harmonising legislation for the specific product and destination."
+        },
+        {
+          "key": "gpsr.warningsVisibleInMemberStateLanguage",
+          "meaning": "The offer clearly and visibly supplies applicable required warnings and safety information in the language determined by the destination Member State.",
+          "records": "Reviewed warning and packaging requirements; destination language determination; versioned offer capture showing complete warnings."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex supplemental benchmark lane",
+        "machineReviewer": "Codex source investigation lane",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved",
+        "machineReview": "Independent machine review confirmed Article 2 scope and distinctions, Article 4 targeting, the distinct Article 19(a)–(d) fields and the need for Article 51 transitional analysis. Reviewed responsible-person paths, required warning language, and product picture, type and identifiers."
+      },
+      "unresolvedQuestions": [
+        "Whether Article 51 protects particular legacy-product offers requires separate legal assessment.",
+        "The supplying assessor determines sector obligations, applicable warnings, the destination language and responsible person validity.",
+        "Marketplace provider duties, physical labelling, general product safety, and Member State remedies are separate coverage."
+      ],
+      "sourceChangeNotes": "Checked the English Official Journal original, the amendment M1, and the English 29 May 2026 consolidation. Article 19 is unchanged. M1 Article 5 adds Chapter IIa emergency procedures and updates Article 2(1)(b), Article 3 and added terms, without moving Article 19 into the excluded Chapter III Section 1. Cellar lists four corrigenda in languages other than English and identifies subsequent proposals separately."
+    }
+  ]
+}

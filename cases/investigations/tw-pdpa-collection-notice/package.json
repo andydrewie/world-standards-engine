@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wse.case.tw-pdpa-collection-notice",
+  "version": "1.0.0",
+  "jurisdiction": "TW",
+  "source": {
+    "catalog": "catalog/sources.json",
+    "id": "wse.src.tw.pdpa.article8",
+    "version": "1.0.0"
+  },
+  "interpretation": {
+    "catalog": "catalog/interpretations.json",
+    "id": "wse.int.tw.pdpa.article8",
+    "version": "1.0.0"
+  },
+  "rule": {
+    "catalog": "catalog/rule-packs.json",
+    "id": "tw.pdpa.article8.collection-notice",
+    "version": "1.1.0"
+  },
+  "scenario": {
+    "path": "cases/scenarios.d/formosa-taiwan-collection.json",
+    "id": "formosa-taiwan-collection"
+  },
+  "formalSupport": {
+    "runtime": ".lake/build/bin/wse-eval",
+    "wire": "engine/Wse/Wire.lean",
+    "semantics": "engine/Wse/Semantics.lean",
+    "targets": "engine/proof-targets.sha256",
+    "properties": [
+      "Wse.positiveRequiresSatisfiedExpression",
+      "Wse.missingRequiredEvidenceCannotSatisfy",
+      "Wse.satisfiedIsWithinScopeAndDate",
+      "Wse.materialGapPreventsReadiness",
+      "Wse.eligibilityRequiresReadiness"
+    ],
+    "limitations": "General rule-semantics properties. Parser, adapters, interpretation fidelity, law coverage and evidence truth rely on separate checks.",
+    "buildIdentity": "See the assessment evaluator field and run manifests for executable SHA-256."
+  },
+  "evidenceMappings": [
+    "schemas/records-v1.json",
+    "wse/service.py"
+  ],
+  "reproduce": [
+    "python -m wse formosa-taiwan-collection --scoped-question"
+  ],
+  "limits": [
+    "Earlier wording",
+    "Article 19 lawful basis",
+    "Article 9 indirect collection",
+    "Article 6 special data",
+    "Security and retention"
+  ],
+  "corrections": []
+}

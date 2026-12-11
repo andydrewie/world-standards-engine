@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+lake build Wse wse-eval
+for suite in native xbrl operations integration; do
+  compgen -G "tests/$suite/test_*.py" > /dev/null
+  python -m unittest discover -s "tests/$suite" -v
+done
+python engine/check_proofs.py
+python engine/check_cap.py
+python engine/check_wire.py
+python -m wse.coverage --check
+python tests/benchmark/run.py --lock research/benchmark/critical-expansion-lock-v1.json
+python tests/benchmark/exception_drill.py
+python -m operations.drill
+python -m operations.source_drill
+python -m tests.explorer.check "$@"

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wse.case.eu-gdpr-processor",
+  "version": "1.0.0",
+  "jurisdiction": "EU",
+  "source": {
+    "catalog": "catalog/sources.json",
+    "id": "wse.src.eu.reg.2016.679",
+    "version": "1.0.0"
+  },
+  "interpretation": {
+    "catalog": "catalog/interpretations.json",
+    "id": "wse.int.eu.gdpr.article28.3",
+    "version": "1.0.0"
+  },
+  "rule": {
+    "catalog": "catalog/rule-packs.json",
+    "id": "eu.gdpr.article28.3.processor-instrument",
+    "version": "1.0.0"
+  },
+  "scenario": {
+    "path": "cases/scenarios.json",
+    "id": "formosa-remote-support"
+  },
+  "independentExpectations": {
+    "path": "research/benchmark/scoped-investigations-v1.json",
+    "lock": "research/benchmark/critical-lock-v1.json",
+    "caseIds": [
+      "P-13-gdpr-no-processor-terms",
+      "P-14-gdpr-electronic-instrument",
+      "P-15-gdpr-interpreted-processor-role",
+      "P-16-gdpr-before-application",
+      "P-17-gdpr-first-application-day",
+      "P-22-contract-satisfied-privacy-prerequisite-open"
+    ]
+  },
+  "formalSupport": {
+    "runtime": ".lake/build/bin/wse-eval",
+    "wire": "engine/Wse/Wire.lean",
+    "semantics": "engine/Wse/Semantics.lean",
+    "targets": "engine/proof-targets.sha256",
+    "properties": [
+      "Wse.positiveRequiresSatisfiedExpression",
+      "Wse.missingRequiredEvidenceCannotSatisfy",
+      "Wse.satisfiedIsWithinScopeAndDate",
+      "Wse.materialGapPreventsReadiness",
+      "Wse.eligibilityRequiresReadiness"
+    ],
+    "limitations": "General rule-semantics properties. Parser, adapters, interpretation fidelity, law coverage and evidence truth rely on separate checks.",
+    "buildIdentity": "See the assessment evaluator field and run manifests for executable SHA-256."
+  },
+  "evidenceMappings": [
+    "schemas/records-v1.json",
+    "wse/service.py"
+  ],
+  "reproduce": [
+    "python tests/benchmark/run.py --lock research/benchmark/critical-lock-v1.json",
+    "python -m wse formosa-remote-support --scoped-question"
+  ],
+  "limits": [
+    "Data transfers",
+    "Lawful basis",
+    "Security and guarantees",
+    "Subprocessors and separate arrangements"
+  ],
+  "corrections": []
+}

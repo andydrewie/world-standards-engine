@@ -2,7 +2,7 @@
 
 Building a business decision engine that connects standards, laws, and evidence across jurisdictions through XBRL, explicit rules, and Lean verification.
 
-**Current stage: project foundation.** This repository contains the charter, architecture, domain map, and canonical execution mission. An executable decision engine, XBRL adapters, public application, and Lean proofs are not implemented in this repository yet.
+**Current stage.** A reviewable research engine runs scoped EU, U.S., and Taiwan questions through a single Lean evaluator. The CLI and explorer use the same record, including evidence, sources, unresolved judgments, costs, and alternatives. [COVERAGE.md](COVERAGE.md) lists the exact implemented scope.
 
 ## The question this project aims to answer
 
@@ -47,7 +47,7 @@ flowchart TB
     C --> D
 ```
 
-This diagram describes the intended system. It is not a claim that the components have been implemented.
+The CLI and application share the Python evidence bridge and the same compiled Lean evaluator. The XBRL report carries selected reportable assertions. The assessment JSON retains the richer decision and verification record.
 
 ## What a result must make explicit
 
@@ -60,11 +60,26 @@ This diagram describes the intended system. It is not a claim that the component
 
 The same frozen inputs, rules, interpretations, and decision policy must reproduce the same substantive assessment. A reproducible assessment can contain unresolved questions.
 
-## Development
+## Run the engine
 
-Start with [EXECUTION.md](EXECUTION.md) and [AGENTS.md](AGENTS.md). Installation and execution commands will be added when the corresponding software exists and has been run successfully.
+Use Python 3.12 and the Lean version in [lean-toolchain](lean-toolchain). Install [Elan](https://lean-lang.org/install/) so `lake` selects the pinned toolchain.
 
-The earlier [Lean IFRS Sustainability project](https://github.com/andydrewie/lean-ifrs-sustainability) is a source of prior work to inspect. Its implementation and review status must be checked before any reuse. Its Scope 3 case is one possible regression case within this broader project.
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+lake build
+python -m wse --list
+python -m wse formosa-inspection-release --scoped-question --xbrl-output /tmp/wse-report.json
+python -m wse --validate-xbrl /tmp/wse-report.json
+python -m apps.explorer.server --port 3000
+```
+
+Open `http://127.0.0.1:3000/`. Change the market, action date, knowledge date, configuration, or evidence availability. The explorer reruns the evaluator and explains what changed. The full proposed question includes material omissions. The narrower question evaluates the named requirements.
+
+For a verification run, install Playwright with `python -m pip install playwright==1.62.0`, then run `python -m playwright install chromium` and `scripts/verify`. Set `WSE_CHROMIUM_BIN` to use an installed Chromium binary. The script checks the evaluator, proofs, frozen benchmark, adapters, corrections, and the working interface.
+
+See the [investigation packages](cases/investigations/README.md), [XBRL profile](adapters/xbrl/README.md), [native evidence profile](adapters/native/README.md), [operations drill](operations/README.md), and [verification record](STATUS.md). The earlier [Lean IFRS Sustainability project](https://github.com/andydrewie/lean-ifrs-sustainability) remains a candidate for a separately reviewed regression.
 
 ## Rights and source material
 

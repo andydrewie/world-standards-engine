@@ -1,0 +1,32 @@
+{
+  "version": "1.0",
+  "code": "2324",
+  "sources": {
+    "2324-esg": {
+      "issuer": "Compal",
+      "type": "PDF",
+      "publisherEntry": "https://www.compal.com/esg/en/supply-chain-management/responsible-supply-chain/",
+      "url": "https://www.compal.com/esg/media/reports/pdf-files/Compal_ESG2025_EN_Web0819.pdf",
+      "version": "Compal ESG Report 2025, English, August 2026",
+      "published": "2026-08",
+      "asOf": "2026-12-12",
+      "retrieved": "2026-12-11T21:50:22.898281+00:00",
+      "bytes": 17051344,
+      "sha256": "f6f4765a246ec04114a5554e9f857020e4cabcdeb1290687e034d1035637be5d",
+      "pages": 237,
+      "selectedTextSHA256": {
+        "3": "3c726dc6ff2932b045f41de970b2a0a30ba3c57bde8e45c19486fba33c8740b6",
+        "22": "72b289fa94191a948dc24fdd3d8a68b19add097da8df6012fb175f57d8ef329f",
+        "29": "6329c6554647dfd1af71b590e08f9f583265ff7f4da66ab1a49fa01f769fa59a",
+        "132": "cdc2290f79fea5df11e8b6fde3f4909044828cf31de3ec8794b05a0000f052df"
+      },
+      "rights": "Issuer material. Cite and verify against the original under publisher terms. No source text, reproduction license or operational endorsement supplied."
+    }
+  },
+  "review": "The August 2026 English report separates non-financial operating sites from the consolidated financial boundary on p. 2. Page 21 gives an explicit under-5% target. Page 131 ties global water-risk analysis to cooling and other facility uses. The as-of date records access.",
+  "rejectedReading": "The 26 suppliers are not necessarily the high-risk suppliers. The 46.8% withdrawal share must not be assigned to Kunshan alone or interpreted as the local water stress percentage.",
+  "acquisitionLimits": [
+    "The TWSE Chinese company summary PDF endpoint returned HTTP 307 with a security notice. Used original issuer publications instead."
+  ],
+  "methods": "HTTPS downloads from issuer links. For each full PDF check SHA-256 and EOF, then use pdftotext -layout on the entire file with Poppler 25.03.0, split UTF-8 output at form feeds retaining line feeds, hash the page selected by 1-based PDF index. For HTML, parse UTF-8 with lxml.html, remove script/style/nav/footer/noscript/header using drop_tree, take text_content, normalize nonempty lines to single spaces and join with LF without terminal LF. Dynamic markup may change independently of article text. Compare the selected passage and publication date before updating. No practitioner sign-off."
+}

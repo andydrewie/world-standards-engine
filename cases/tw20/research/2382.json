@@ -1,0 +1,34 @@
+{
+  "version": "1.0",
+  "code": "2382",
+  "sources": {
+    "2382-esg": {
+      "issuer": "Quanta",
+      "type": "PDF",
+      "publisherEntry": "https://www.quantatw.com/Quanta/chinese/esg/ESG2025/index.html",
+      "url": "https://www.quantatw.com/Quanta/chinese/esg/ESG2025/Quanta_ESG_CN_2025.pdf",
+      "version": "廣達電腦 2025 年永續報告書, Traditional Chinese",
+      "published": "Exact publication day unresolved. FY2025 PDF observed in December 2026.",
+      "asOf": "2026-12-12",
+      "retrieved": "2026-12-11T21:54:47.100112+00:00",
+      "bytes": 25977143,
+      "sha256": "ad66eb53587366a534eb4ac39c91821363658e3899af857998f8916f9ac820e7",
+      "pages": 179,
+      "selectedTextSHA256": {
+        "3": "635b49a2871bb712b50ecbc330423bdba3a338193accfa2f7e4eb7374181c0cb",
+        "11": "c75958dda130d18950ea7aed8ac1f2adbe341e6d7b2364bd6051a8320c341d2c",
+        "71": "dd47823b41595ccb8d01fd725c5d472fe05239cc795a93e347208c9ae59a7f64",
+        "90": "6c158f2066700f126534134e88e78687d5c119a56d2e69ce24d33f9f31082961",
+        "91": "8d616acc37c3ea5293f2a117a00600e20cd1ebb81d5f729b575ca38149a9dfd8"
+      },
+      "rights": "Issuer material. Cite and verify against the original under publisher terms. No source text, reproduction license or operational endorsement supplied."
+    }
+  },
+  "review": "The issuer report index references data/report-data.js and its PDF link. Printed pp. 89–90 define the electricity and all-energy ratios separately. TWSE t187ap46_L_2 confirms 56.1100% for the latter, with its own site description. The PDF date is the acquisition cutoff, not a publication claim. Printed p. 70 provides both supplier counts.",
+  "rejectedReading": "Do not treat 58.43% and 56.11% as a contradiction. Fuel inclusion changes the denominator. Use EMRT counts without silently rewriting the displayed percentages or substituting a CMRT return.",
+  "acquisitionLimits": [
+    "The TWSE Chinese company summary PDF endpoint returned HTTP 307 with a security notice. Used original issuer publications instead.",
+    "First Quanta HTTPS download hit a 55-second client timeout after 13,761,952 of 25,977,143 bytes. Discarded that response and fetched all 25,977,143 bytes with a longer timeout. Checked 179 pages and EOF."
+  ],
+  "methods": "HTTPS downloads from issuer links. For each full PDF check SHA-256 and EOF, then use pdftotext -layout on the entire file with Poppler 25.03.0, split UTF-8 output at form feeds retaining line feeds, hash the page selected by 1-based PDF index. For HTML, parse UTF-8 with lxml.html, remove script/style/nav/footer/noscript/header using drop_tree, take text_content, normalize nonempty lines to single spaces and join with LF without terminal LF. Dynamic markup may change independently of article text. Compare the selected passage and publication date before updating. No practitioner sign-off."
+}

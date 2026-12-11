@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "code": "3231",
+  "sources": {
+    "3231-cosmos": {
+      "issuer": "Wistron",
+      "type": "HTML",
+      "publisherEntry": "https://www.wistron.com/en",
+      "url": "https://www.wistron.com/en/Newsroom/Cosmos-Smart-Manufacturing",
+      "version": "Wistron newsroom, Cosmos and SMT inspection, 2 June 2026",
+      "published": "2026-06-02",
+      "asOf": "2026-06-02",
+      "retrieved": "2026-12-11T21:50:02.406769+00:00",
+      "bytes": 157874,
+      "sha256": "3fb023ad9bcae7745e91ed245addbb43808b3c2246453ab01e13e4a1ba20481d",
+      "pages": null,
+      "selectedTextSHA256": {
+        "article": "8be5ea779629072d747f8bff950eeb709dcce1e78b1f4785b3a8463bef73e5a5"
+      },
+      "rights": "Issuer material. Cite and verify against the original under publisher terms. No source text, reproduction license or operational endorsement supplied."
+    },
+    "3231-fortworth": {
+      "issuer": "Wistron",
+      "type": "HTML",
+      "publisherEntry": "https://www.wistron.com/en",
+      "url": "https://www.wistron.com/en/Newsroom/2026-07-22",
+      "version": "Wistron newsroom, D1 facility opening, 21 July 2026",
+      "published": "2026-07-21",
+      "asOf": "2026-07-21",
+      "retrieved": "2026-12-11T21:50:02.249192+00:00",
+      "bytes": 627041,
+      "sha256": "23aeeca01e7b2644e54222c5d61eb4c0076d108bbf4f690dde938f29c4edbdf2",
+      "pages": null,
+      "selectedTextSHA256": {
+        "article": "ea852294915fbe88617c58ca7258f6966a395864896451954c9bc21891211fd7"
+      },
+      "rights": "Issuer material. Cite and verify against the original under publisher terms. No source text, reproduction license or operational endorsement supplied."
+    }
+  },
+  "review": "The June release reports a percentage range for a surface-defect example. The July release announces D1 in Fort Worth and describes use of digital twin technology. HTML release text hashes refer to the extraction described below.",
+  "rejectedReading": "Neither release proves that the exact June model runs at D1. Avoid linking the performance number to that facility or interpreting the facility amount as a loss forecast.",
+  "acquisitionLimits": [
+    "The TWSE Chinese company summary PDF endpoint returned HTTP 307 with a security notice. Used original issuer publications instead."
+  ],
+  "methods": "HTTPS downloads from issuer links. For each full PDF check SHA-256 and EOF, then use pdftotext -layout on the entire file with Poppler 25.03.0, split UTF-8 output at form feeds retaining line feeds, hash the page selected by 1-based PDF index. For HTML, parse UTF-8 with lxml.html, remove script/style/nav/footer/noscript/header using drop_tree, take text_content, normalize nonempty lines to single spaces and join with LF without terminal LF. Dynamic markup may change independently of article text. Compare the selected passage and publication date before updating. No practitioner sign-off."
+}

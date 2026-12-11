@@ -1,0 +1,181 @@
+{
+  "version": "1.0",
+  "code": "6505",
+  "name": "Formosa Petrochemical",
+  "sector": [
+    "Refining and petrochemicals",
+    "煉油與石化"
+  ],
+  "extra": {
+    "primaryShare": {
+      "value": "90",
+      "unit": "%",
+      "period": "2025",
+      "scope": "FPCC procurement by value excluding the separate subsidiary table",
+      "boundaryZh": "台塑石化公司採購金額，排除另列的子公司表",
+      "field": "主原料（原油、輕油）占總採購比例",
+      "source": "6505-esg",
+      "locator": "Printed p. 57, PDF p. 58, 台塑石化公司當地採購, 2025 column and following supplier evaluation paragraph",
+      "note": "Share of total procurement spend on imported crude and naphtha together, not a single-vendor share.",
+      "url": "https://fpcc-esg.com/upload/files/f_260811122342.pdf",
+      "sha256": "3ec897714f5df15b145683d2c4bb029f93fdc3be51da282a6d072f6157d39538",
+      "version": "台塑石化 2025 永續報告書, 2026-08",
+      "rights": "Issuer material. Cite and verify against the original under publisher terms. No source text, reproduction license or operational endorsement supplied.",
+      "asOf": "2026-12-12"
+    },
+    "usedOil": {
+      "value": "50.91",
+      "unit": "t",
+      "period": "2025-12",
+      "scope": "FPCC used cooking oil treatment trial for sustainable aviation fuel",
+      "boundaryZh": "台塑石化製造永續航空燃油之廢食用油處理試運轉",
+      "field": "廢食用油處理試運轉收受處理量",
+      "source": "6505-esg",
+      "locator": "Printed p. 66, PDF p. 67, 廢棄物循環再利用, 廢食用油處理 row, 2025 performance",
+      "note": "December trial input tonnage. The same row reports treatment permit approval in April 2026 without reproducing its conditions.",
+      "url": "https://fpcc-esg.com/upload/files/f_260811122342.pdf",
+      "sha256": "3ec897714f5df15b145683d2c4bb029f93fdc3be51da282a6d072f6157d39538",
+      "version": "台塑石化 2025 永續報告書, 2026-08",
+      "rights": "Issuer material. Cite and verify against the original under publisher terms. No source text, reproduction license or operational endorsement supplied.",
+      "asOf": "2026-12-12"
+    }
+  },
+  "packages": [
+    {
+      "id": "6505-naphtha",
+      "family": "supplier",
+      "screens": [
+        {
+          "fact": "primaryShare",
+          "op": "ge",
+          "threshold": "80",
+          "label": [
+            "Imported feedstock concentration reaches 80%",
+            "進口主原料集中度達八成"
+          ],
+          "reason": [
+            "The panel requires a site visit at this exposure. The 80% trigger is hypothetical.",
+            "此曝險程度須實地訪查，八成門檻為假設。"
+          ],
+          "mode": "trigger",
+          "scale": "1"
+        }
+      ],
+      "initial": "no",
+      "changed": "yes",
+      "effect": "condition",
+      "title": [
+        "Admit a new naphtha supplier to the bid list?",
+        "新輕油供應商能列入邀標名單嗎？"
+      ],
+      "scope": [
+        "FPCC parent procurement for a hypothetical imported naphtha source. No subsidiary or individual purchase is covered.",
+        "台塑石化母公司擬新增進口輕油來源，排除子公司與個別採購。"
+      ],
+      "authority": [
+        "The report describes written assessment and registration before business, with site evaluation where needed. A fictional sourcing panel adds a concentration trigger for an on-site check.",
+        "報告說明往來前須書面評鑑及合格建檔，必要時實地評鑑。假設採購小組另以採購集中度決定是否實地查核。"
+      ],
+      "interpretation": [
+        "Imported crude and naphtha together account for 90% of spend. This exposes category dependence without identifying supplier concentration or proving a new vendor qualified.",
+        "原油及輕油合計占採購金額 90%。此數據反映品類依賴，無法證明單一供應商占比或新廠商資格。"
+      ],
+      "assumptions": [
+        "Assume written review and registration for the bidder. At 80% or more of annual spend in this category, the panel requires an on-site assessment.",
+        "假設投標商已完成書審及建檔。該品類占全年採購額八成以上時，小組要求實地評鑑。"
+      ],
+      "proposal": [
+        "Add the bidder to the naphtha shortlist",
+        "列入輕油邀標名單"
+      ],
+      "fallback": [
+        "Keep the application at document review",
+        "申請案留在文件審查階段"
+      ],
+      "control": [
+        "On-site assessment cleared this bidder’s loading terminal",
+        "實地評鑑已通過此投標商的裝貨碼頭"
+      ],
+      "owner": [
+        "Feedstock qualification chair",
+        "原料資格審查召集人"
+      ],
+      "next": [
+        "Obtain the terminal-specific assessment and close deficiencies before admission.",
+        "列名之前取得碼頭專屬評鑑並結案改善缺失。"
+      ],
+      "limit": [
+        "Supply contracts, cargo quality, origin checks, price and shipping terms remain unassessed.",
+        "尚未評估供貨合約、貨品品質、原產地、價格及運輸條件。"
+      ]
+    },
+    {
+      "id": "6505-oiltrial",
+      "family": "operations",
+      "screens": [
+        {
+          "fact": "usedOil",
+          "op": "ge",
+          "threshold": "50",
+          "label": [
+            "Trial total covers the proposed mass",
+            "試運轉總量涵蓋擬收重量"
+          ],
+          "reason": [
+            "A larger batch needs a fresh scale review before this route can be used.",
+            "較大批次須先另行審查規模。"
+          ],
+          "mode": "require",
+          "scale": "1"
+        }
+      ],
+      "initial": "conflict",
+      "changed": "yes",
+      "effect": "block",
+      "title": [
+        "Can a 50-tonne used-oil batch enter the trial route?",
+        "50 公噸廢食用油可進入試運轉路徑嗎？"
+      ],
+      "scope": [
+        "FPCC’s reported used cooking oil treatment route for aviation fuel. Excludes waste lubricant reuse and downstream airline claims.",
+        "台塑石化揭露的航空燃油廢食用油處理路徑，排除廢潤滑油再利用及航空公司減量主張。"
+      ],
+      "authority": [
+        "Fictional operations gate. The waste manager may route only a load within the prior trial total and covered by current treatment conditions.",
+        "假設營運關卡要求廢棄物主管僅放行符合現行處理條件且未超過先前試運轉總量的批次。"
+      ],
+      "interpretation": [
+        "The December 2025 trial received 50.91 t. That volume anchors the trial comparison. The April 2026 permit reference gives no conditions for this collector or lot.",
+        "2025 年 12 月試運轉收受 50.91 公噸，作為規模比較。2026 年 4 月核備記載未提供本清運者及批次適用條件。"
+      ],
+      "assumptions": [
+        "Assume one 50 t consignment. The trial total is a voluntary ceiling on this exercise, never a permitted daily throughput.",
+        "假設單批 50 公噸，以試運轉總量為本次自訂上限，不代表每日許可處理量。"
+      ],
+      "proposal": [
+        "Route the load for treatment review",
+        "送交該批次處理審查"
+      ],
+      "fallback": [
+        "Defer receipt and inspect permit terms",
+        "暫緩收受並核對許可條件"
+      ],
+      "control": [
+        "Current permit annex covers this collector, stream and load",
+        "現行許可附件涵蓋該清運者、廢棄物種類及批次"
+      ],
+      "owner": [
+        "Waste manager",
+        "廢棄物管理主管"
+      ],
+      "next": [
+        "Match the permit annex to the waste code, approved collector, manifest and remaining capacity.",
+        "核對許可附件與廢棄物代碼、核准清運者、聯單及剩餘容量。"
+      ],
+      "limit": [
+        "Feedstock traceability, aviation fuel certification, facility safety and actual processing authority remain open.",
+        "原料溯源、航空燃油認證、設施安全及實際處理授權仍待審查。"
+      ]
+    }
+  ]
+}

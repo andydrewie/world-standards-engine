@@ -1,0 +1,196 @@
+{
+  "version": "1.0",
+  "code": "2317",
+  "name": "Hon Hai",
+  "sector": [
+    "Electronics manufacturing and systems integration",
+    "電子製造與系統整合"
+  ],
+  "extra": {
+    "openClasses": {
+      "value": "2",
+      "unit": "named asset classes",
+      "period": "2026-11-17",
+      "scope": "Rayprus Japan transaction announcement, examples of items under discussion",
+      "boundaryZh": "Rayprus Japan 交易公告中仍在討論的資產類別示例",
+      "field": "Count of distinct named asset classes excluded from initial estimate",
+      "source": "2317-hh-camera",
+      "url": "https://www.foxconn.com/en-us/press-center/press-releases/latest-news/2158",
+      "sha256": "caefab99cf56d56947f6a7a3c9b597a3f3905162db7daa420e20321f3b93d8b5",
+      "version": "2026-11-17 automotive camera module announcement",
+      "locator": "Transaction amount paragraph, examples after the exclusion",
+      "asOf": "2026-12-12",
+      "rights": "Issuer material. Attribute the reported figure and locator. No report or page redistribution. Obtain publisher permission for broader reuse.",
+      "note": "WSE count of two named examples, overseas production equipment and inventory. The list is open. No proposed price has been included as a settled amount."
+    },
+    "collaborators": {
+      "value": "5",
+      "unit": "named participants",
+      "period": "2026-10-30",
+      "scope": "Foxconn chemotherapy compounding and delivery demonstration",
+      "boundaryZh": "鴻海化療調劑與配送展示",
+      "field": "Count of separately named development collaborators including Foxconn",
+      "source": "2317-hh-health",
+      "url": "https://www.foxconn.com/en-us/press-center/press-releases/latest-news/2139",
+      "sha256": "fcd32a790ba469a435bccfed1b1998032f39576714a91973a3196d7a8d4d9ab3",
+      "version": "2026-10-30 smart healthcare exhibition announcement",
+      "locator": "Integrated Chemotherapy Compounding and Delivery System, first paragraph",
+      "asOf": "2026-12-12",
+      "rights": "Issuer material. Attribute the reported figure and locator. No report or page redistribution. Obtain publisher permission for broader reuse.",
+      "note": "WSE counts Foxconn, Taipei Veterans General Hospital, Kawasaki Heavy Industries, Yuyama Manufacturing and FARobot once each in the development list. The count concerns named parties, not data recipients."
+    }
+  },
+  "packages": [
+    {
+      "id": "2317-camera",
+      "family": "investment",
+      "title": [
+        "Can the parent reserve funding for camera assets?",
+        "母公司可為車用鏡頭資產預留額度嗎？"
+      ],
+      "scope": [
+        "A fictional Hon Hai parent funding request related to overseas equipment and inventory. The announced camera business acquisition would run through group subsidiary Rayprus Japan.",
+        "假設鴻海母公司擬為海外設備與存貨預留額度。已公告的車用鏡頭事業收購擬由集團子公司 Rayprus Japan 辦理。"
+      ],
+      "authority": [
+        "A hypothetical treasury mandate caps each reservation at 0.5% of parent paid-in capital. Any separately discussed asset class requires its own signed schedule.",
+        "假設財務授權限制單案額度為母公司實收資本額的 0.5%。另議的資產類別均須有簽署明細。"
+      ],
+      "interpretation": [
+        "Hon Hai named two examples outside the initial estimate. The list may be longer. The announcement establishes neither final terms nor the subsidiary’s authority to draw on parent funds.",
+        "鴻海列舉兩類未計入初步估算的項目，清單可能更長。公告無法證明最終條件或子公司動用母公司資金的權限。"
+      ],
+      "assumptions": [
+        "The simulated NT$700 million reservation is independent of the announced estimate. Apply the TWSE parent capital snapshot with no currency conversion.",
+        "假設預留額度為新臺幣 7 億元，與公告估算金額分開。採用證交所母公司資本額快照，不作匯率換算。"
+      ],
+      "proposal": [
+        "Reserve the parent planning allowance",
+        "預留母公司規劃額度"
+      ],
+      "fallback": [
+        "Defer the reservation and reconcile the asset list",
+        "暫緩預留額度，先核對資產清單"
+      ],
+      "control": [
+        "Reviewed equipment and inventory schedules reconcile to the proposed subsidiary mandate",
+        "已覆核設備及存貨明細並與擬議子公司授權範圍核符"
+      ],
+      "owner": [
+        "Group treasury controller",
+        "集團財務覆核主管"
+      ],
+      "next": [
+        "Confirm the full exclusion list, asset owner and entity approvals, then reconcile the schedules without double counting.",
+        "確認完整排除清單、資產所有人及法人核准紀錄，核對明細並防止重複計入。"
+      ],
+      "limit": [
+        "No acquisition closing, valuation, regulatory clearance, exchange rate or actual commitment is inferred.",
+        "不推論交易完成、估值、主管機關准許、匯率或實際承諾。"
+      ],
+      "screens": [
+        {
+          "fact": "capital",
+          "op": "ge",
+          "threshold": "700000000",
+          "scale": "0.005",
+          "mode": "require",
+          "label": [
+            "Half a percent of parent capital covers the request",
+            "母公司資本額的 0.5% 可涵蓋申請額"
+          ],
+          "reason": [
+            "Reduce or escalate the reservation if it exceeds the parent ceiling.",
+            "超過母公司上限時須調降額度或提級審議。"
+          ]
+        },
+        {
+          "fact": "openClasses",
+          "op": "gt",
+          "threshold": "0",
+          "scale": "1",
+          "mode": "trigger",
+          "label": [
+            "Announcement identifies separately discussed asset classes",
+            "公告列出另議資產類別"
+          ],
+          "reason": [
+            "Named exclusions require a supplemental asset schedule before a reservation.",
+            "公告列舉的排除項目須先備妥補充資產明細。"
+          ]
+        }
+      ],
+      "initial": "no",
+      "changed": "yes",
+      "effect": "condition"
+    },
+    {
+      "id": "2317-simulation",
+      "family": "cyber",
+      "title": [
+        "Can partners share a hospital simulation workspace?",
+        "合作方可共用醫院模擬工作區嗎？"
+      ],
+      "scope": [
+        "A fictional test workspace for a digital twin of the chemotherapy delivery workflow exhibited by Foxconn. Only synthetic logistics events are in scope. No patient records or live hospital systems.",
+        "假設為鴻海展示的化療配送流程建立數位分身測試區，僅含合成物流事件，不涉及病歷或醫院正式系統。"
+      ],
+      "authority": [
+        "A fictional platform steward requires a role matrix and isolation test whenever the development roster exceeds a bilateral arrangement.",
+        "假設平台管理人規定，開發名單超過兩方時須備妥角色權限表及隔離測試。"
+      ],
+      "interpretation": [
+        "The release names five development participants. Their appearance in a demonstration gives none of them access rights. The list sizes the review, without identifying data recipients.",
+        "公告列出五個開發參與方。參與展示不構成存取授權。名單僅界定審查規模，無法證明資料接收者。"
+      ],
+      "assumptions": [
+        "For this exercise, each named participant requests an isolated role. A two-party template cannot cover more than two organizations.",
+        "本例假設每個具名參與方均申請獨立角色，雙方合約範本僅涵蓋兩個組織。"
+      ],
+      "proposal": [
+        "Enable the isolated synthetic workspace",
+        "啟用隔離的合成資料工作區"
+      ],
+      "fallback": [
+        "Keep access disabled and review the role design offline",
+        "維持停用，離線審查角色設計"
+      ],
+      "control": [
+        "Security reviewer confirms role separation and synthetic-only data admission",
+        "資安覆核人已確認角色隔離及僅允許合成資料進入"
+      ],
+      "owner": [
+        "Research platform security lead",
+        "研究平台資安主管"
+      ],
+      "next": [
+        "Reconcile the authorized role list and obtain isolation and synthetic-data test results for this workspace.",
+        "核對授權角色名單，取得本工作區隔離與合成資料檢查結果。"
+      ],
+      "limit": [
+        "Clinical use, real personal data, processor contracts and deployment approvals require separate decisions.",
+        "臨床使用、真實個資、委外處理契約及部署核准均須另行評估。"
+      ],
+      "screens": [
+        {
+          "fact": "collaborators",
+          "op": "gt",
+          "threshold": "2",
+          "scale": "1",
+          "mode": "trigger",
+          "label": [
+            "Development roster exceeds two parties",
+            "開發參與方超過兩方"
+          ],
+          "reason": [
+            "Require a multi-party access review beyond bilateral arrangements.",
+            "超出雙方範圍時須進行多方存取審查。"
+          ]
+        }
+      ],
+      "initial": "yes",
+      "changed": "no",
+      "effect": "block"
+    }
+  ]
+}

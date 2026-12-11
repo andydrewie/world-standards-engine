@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "code": "6505",
+  "sources": {
+    "6505-esg": {
+      "issuer": "Formosa Petrochemical",
+      "type": "PDF",
+      "publisherEntry": "https://www.fpcc-esg.com.tw/",
+      "url": "https://fpcc-esg.com/upload/files/f_260811122342.pdf",
+      "version": "台塑石化 2025 永續報告書, 2026-08",
+      "published": "2026-08",
+      "asOf": "2026-12-12",
+      "retrieved": "2026-12-11T21:51:31.649100+00:00",
+      "bytes": 27214189,
+      "sha256": "3ec897714f5df15b145683d2c4bb029f93fdc3be51da282a6d072f6157d39538",
+      "pages": 131,
+      "selectedTextSHA256": {
+        "3": "7fa424de9ecc0b4e1ab27973cb16643d3c37f7dd0499b13c9b8d57d395a07404",
+        "16": "ba487e646b2d7fdc9602b5da2f4a623b46b479105f4ddbac760d6c51eaea40f9",
+        "58": "4456b74f346259022c5d1b42ceec25cbfc41d8784a0d3540ae0bea2dc8604503",
+        "67": "0821854931644cd24ec3abf3c6d53e7bc5588c4096561d97f775a13409bba2b0"
+      },
+      "rights": "Issuer material. Cite and verify against the original under publisher terms. No source text, reproduction license or operational endorsement supplied."
+    }
+  },
+  "review": "The FPCC ESG homepage links the August 2026 report. Page 2 identifies the Taiwan-focused reporting scope. Page 57 separates FPCC procurement from the two subsidiaries listed there. Page 66 records treatment of used cooking oil and an April 2026 permit milestone. The per-fact cutoff is our observation date.",
+  "rejectedReading": "Do not transfer the subsidiary local-purchase rate to the parent, the used lubricant figure to cooking oil, or the treatment volume to certified aviation fuel output.",
+  "acquisitionLimits": [
+    "The TWSE Chinese company summary PDF endpoint returned HTTP 307 with a security notice. Used original issuer publications instead.",
+    "The general FPCC homepage served an interactive verification page. The separate public FPCC ESG publication index linked the complete report without requiring a login."
+  ],
+  "methods": "HTTPS downloads from issuer links. For each full PDF check SHA-256 and EOF, then use pdftotext -layout on the entire file with Poppler 25.03.0, split UTF-8 output at form feeds retaining line feeds, hash the page selected by 1-based PDF index. For HTML, parse UTF-8 with lxml.html, remove script/style/nav/footer/noscript/header using drop_tree, take text_content, normalize nonempty lines to single spaces and join with LF without terminal LF. Dynamic markup may change independently of article text. Compare the selected passage and publication date before updating. No practitioner sign-off."
+}

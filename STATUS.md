@@ -2,7 +2,7 @@
 
 ## Enterprise change review
 
-Branch `codex/enterprise-change` starts at verified PR #1 head `ca07e50`. The [decision contract](research/enterprise/acceptance.md) and [live queue](research/enterprise/queue.json) separate this work from prior acceptance. The new [proof targets](engine/Wse/ChangeTargets.lean) were fixed at `cd9390c` against the existing runtime. This run uses Codex based on GPT-6. The model generates research and code, with decisions evaluated by Lean.
+Branch `codex/enterprise-change` starts at verified PR #1 head `ca07e50`. The [decision contract](research/enterprise/acceptance.md) and [live queue](research/enterprise/queue.json) separate this work from prior acceptance. The new [proof targets](engine/Wse/ChangeTargets.lean) were fixed at `f74e686` against the existing runtime. This run uses Codex based on GPT-6. The model generates research and code, with decisions evaluated by Lean.
 
 ## Prior Taiwan enterprise research campaign
 

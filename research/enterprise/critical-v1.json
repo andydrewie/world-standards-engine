@@ -1,0 +1,1297 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "ECO-17-critical-v1",
+  "adjudication": "Independent machine review by Codex baseline lane. Cases transcribed from the fixed decision contract and source checks without consulting the successor implementation or generated results. No practitioner sign-off.",
+  "basis": {
+    "decision": {
+      "path": "research/enterprise/acceptance.md",
+      "commit": "563624933f4da1dc79016401e046f0d1f15ed242",
+      "sha256": "79b69517b16c4a2bf6550c9305d5265f3681ac4547fd2ec610d906bba9ccda50",
+      "scope": "Hypothetical pilot use on 15 January 2027. Dated events, private customer consent, revision controls, arrival times and TWD estimates are scenario assumptions. The site question always has material coverage gaps."
+    },
+    "safety": {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060054",
+      "sha256": "ab2181996997320a7e18624ac7da62598905b2060fbfc466a7dbd11b2f9a8c1b",
+      "locators": "Articles 2–4, 12–14, 17 and 23. Reviewed the Chinese compilation dated 26 August 2026. The revised Article 12 Annex 4 starts 1 January 2029 and cannot set the January 2027 test. Sheet contents outside these fit tests are stipulated."
+    },
+    "tsmc": {
+      "path": "cases/taiwan/companies/tsmc/company.json",
+      "englishSha256": "98a4f939d0a437d4253e81713bd7590f1487b8ce40af4847e0b72bb676716783",
+      "chineseSha256": "25a09c5353af1ca510e8157cc8e6c9372ca371d7457312470c17ccacccbe8018",
+      "locators": "2025 Sustainability Report, printed pp. 62–64. The supplier confirmation, short-chain disclosure, fab and corporate reviews and laboratory report are modeled screens based on the issuer description."
+    },
+    "umc": {
+      "path": "cases/taiwan/companies/umc/company.json",
+      "englishSha256": "d791472e31dfa5098bb9457f593073cc8b35b8b4390d933ba4c69b2299f8fc1f",
+      "chineseSha256": "bab1f0cc4a03178a31d482de848504e6cfedcaaec5e05c324104153aa71dca43",
+      "locators": "2025 Sustainability Report, printed pp. 89 and 94. Receipt is assumed. The new-material route uses C5 inclusive. Keep the separate named-substance restrictions outside this limited comparison. Neither company description establishes a signed clause."
+    }
+  },
+  "assertions": "Requests are partial overrides. Check switch status, each named switch finding, the exact eligible set and the unique recommended ID. Null denotes a tie or no eligible plan, as distinguished by the eligible set. Rejected requests must not produce an assessment.",
+  "cases": [
+    {
+      "id": "ECO17-first-snapshot",
+      "severity": "critical",
+      "request": {},
+      "status": "review-required",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "tw.change.sheet": "unresolved",
+        "contract.change.consent": "condition-unmet",
+        "internal.change.controller": "satisfied",
+        "internal.change.continuity": "satisfied"
+      },
+      "rationale": "R1 alone does not establish R2 sheet fit. Customer consent is pending. The unresolved fit takes priority, leaving R1 cheaper than B1."
+    },
+    {
+      "id": "ECO17-day-before-documents",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-14"
+      },
+      "status": "review-required",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "tw.change.sheet": "unresolved",
+        "contract.change.consent": "condition-unmet"
+      },
+      "rationale": "Both records first become available on 15 December. A later clear sheet cannot be used on the 14th."
+    },
+    {
+      "id": "ECO17-document-receipt",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15"
+      },
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "switch",
+        "retain",
+        "backup"
+      ],
+      "recommendation": "switch",
+      "findings": {
+        "tw.change.sheet": "satisfied",
+        "tw.change.access": "satisfied",
+        "umc.change.pfas": "satisfied",
+        "umc.change.ack": "satisfied",
+        "contract.change.consent": "satisfied",
+        "internal.change.quality": "satisfied",
+        "internal.change.controller": "satisfied",
+        "internal.change.continuity": "satisfied"
+      },
+      "rationale": "The 15 December sheet and consent close both gaps. Prequalified options still fit. The R2 estimate is NT$60,000 below R1."
+    },
+    {
+      "id": "ECO17-before-replacement",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-17"
+      },
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "switch",
+        "retain",
+        "backup"
+      ],
+      "recommendation": "switch",
+      "findings": {
+        "internal.change.controller": "satisfied"
+      },
+      "rationale": "The 18 December replacement is outside this knowledge snapshot. The prior controller record remains usable."
+    },
+    {
+      "id": "ECO17-replacement",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-18"
+      },
+      "status": "blocked-under-assessed-rules",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "internal.change.controller": "blocked",
+        "tw.change.sheet": "satisfied",
+        "contract.change.consent": "satisfied"
+      },
+      "rationale": "A new authoritative inventory supersedes the matching one on the 18th. A known different digest defeats controller approval despite unchanged documentation."
+    },
+    {
+      "id": "ECO17-action-day",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2027-01-15",
+        "company": "tsmc"
+      },
+      "status": "blocked-under-assessed-rules",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "internal.change.controller": "blocked",
+        "tsmc.change.esh": "satisfied"
+      },
+      "rationale": "The last supported cutoff includes replacement evidence. A buyer review cannot remedy a controller mismatch."
+    },
+    {
+      "id": "ECO17-early-matched-sheet",
+      "severity": "critical",
+      "request": {
+        "sheet": "exact"
+      },
+      "status": "conditional",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "tw.change.sheet": "satisfied",
+        "contract.change.consent": "condition-unmet"
+      },
+      "rationale": "The simulated replacement sheet is a direct fit under Articles 12 and 13. R2 still lacks the consent required in the example agreement."
+    },
+    {
+      "id": "ECO17-early-consent",
+      "severity": "critical",
+      "request": {
+        "consent": "yes"
+      },
+      "status": "review-required",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "tw.change.sheet": "unresolved",
+        "contract.change.consent": "satisfied"
+      },
+      "rationale": "Consent cannot establish coverage by the prior sheet. Article 14 still needs evidence of the common-sheet conditions."
+    },
+    {
+      "id": "ECO17-shared-sheet",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "sheet": "shared"
+      },
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "switch",
+        "retain",
+        "backup"
+      ],
+      "recommendation": "switch",
+      "findings": {
+        "tw.change.sheet": "satisfied",
+        "tw.change.access": "satisfied"
+      },
+      "rationale": "Article 14 permits a common sheet here. Only concentration differs, the hazardous constituents, use and hazards match, and both names appear."
+    },
+    {
+      "id": "ECO17-unnamed-variant",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "sheet": "omitted-name"
+      },
+      "status": "conditional",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "tw.change.sheet": "condition-unmet"
+      },
+      "rationale": "Article 14 still requires the different chemical names. An otherwise matching common sheet omitting one name needs correction before supply."
+    },
+    {
+      "id": "ECO17-changed-hazard",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "company": "tsmc",
+        "sheet": "different-hazard"
+      },
+      "status": "conditional",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "tw.change.sheet": "condition-unmet",
+        "tsmc.change.esh": "satisfied"
+      },
+      "rationale": "Article 14 requires identical hazards for this route. A different mixture hazard defeats use of that common sheet even with a positive ESH review."
+    },
+    {
+      "id": "ECO17-older-revision",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "sheet": "old"
+      },
+      "status": "review-required",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "tw.change.sheet": "unresolved"
+      },
+      "rationale": "The selected old sheet does not establish a permissible Article 14 bridge or affirmatively show that none exists."
+    },
+    {
+      "id": "ECO17-confirmed-no-sheet",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "sheet": "missing"
+      },
+      "status": "conditional",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "tw.change.sheet": "condition-unmet"
+      },
+      "rationale": "The challenge establishes absence of the supplier sheet required before supply under Article 13. This can be corrected before the proposal proceeds."
+    },
+    {
+      "id": "ECO17-worker-access",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "access": "no"
+      },
+      "status": "conditional",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "tw.change.sheet": "satisfied",
+        "tw.change.access": "condition-unmet"
+      },
+      "rationale": "The employer must meet the language and easy workplace access requirements of Articles 12 and 17 even with an adequate supplier sheet."
+    },
+    {
+      "id": "ECO17-access-record-gap",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "company": "tsmc",
+        "access": "unknown",
+        "sheet": "shared"
+      },
+      "status": "review-required",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "tw.change.access": "unresolved",
+        "tw.change.sheet": "satisfied"
+      },
+      "rationale": "The shared-sheet provision covers supplier fit only. Missing evidence of employer access prevents clearance."
+    },
+    {
+      "id": "ECO17-tsmc-confirmed",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "company": "tsmc"
+      },
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "switch",
+        "retain",
+        "backup"
+      ],
+      "recommendation": "switch",
+      "findings": {
+        "tsmc.change.pfas": "satisfied",
+        "tsmc.change.esh": "satisfied",
+        "tsmc.change.lab": "satisfied",
+        "tw.change.sheet": "satisfied",
+        "contract.change.consent": "satisfied",
+        "internal.change.quality": "satisfied",
+        "internal.change.controller": "satisfied",
+        "internal.change.continuity": "satisfied"
+      },
+      "rationale": "With all positive inputs, the TSMC reference profile passes its public-report-derived screening checks and the independent synthetic gates."
+    },
+    {
+      "id": "ECO17-tsmc-long",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "company": "tsmc",
+        "composition": "long"
+      },
+      "status": "blocked-under-assessed-rules",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "tsmc.change.pfas": "blocked"
+      },
+      "rationale": "TSMC p. 63 calls for confirmation of absence above four fluorinated carbons. The case with exactly five fluorinated carbons is incompatible with that modeled route."
+    },
+    {
+      "id": "ECO17-tsmc-short-undisclosed",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "company": "tsmc",
+        "composition": "short"
+      },
+      "status": "conditional",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "tsmc.change.pfas": "satisfied",
+        "tsmc.change.disclosure": "condition-unmet"
+      },
+      "rationale": "The TSMC p. 63 disclosure condition covers four or fewer when present. The case with exactly four fluorinated carbons lacks that disclosure while meeting the longer-chain screen."
+    },
+    {
+      "id": "ECO17-tsmc-short-disclosed",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "company": "tsmc",
+        "composition": "disclosed"
+      },
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "switch",
+        "retain",
+        "backup"
+      ],
+      "recommendation": "switch",
+      "findings": {
+        "tsmc.change.pfas": "satisfied",
+        "tsmc.change.disclosure": "satisfied"
+      },
+      "rationale": "The same shorter constituent is now disclosed. The TSMC p. 63 source-control checks in this scenario are satisfied."
+    },
+    {
+      "id": "ECO17-tsmc-composition-missing",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "company": "tsmc",
+        "composition": "unknown"
+      },
+      "status": "review-required",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "tsmc.change.pfas": "unresolved"
+      },
+      "rationale": "Without a supported composition confirmation the absence assertion on TSMC p. 63 is unresolved."
+    },
+    {
+      "id": "ECO17-tsmc-composition-conflict",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "company": "tsmc",
+        "composition": "conflict"
+      },
+      "status": "review-required",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "tsmc.change.pfas": "unresolved"
+      },
+      "rationale": "Opposing admissible composition claims do not establish the TSMC confirmation. Obtain a reconciled classification."
+    },
+    {
+      "id": "ECO17-tsmc-esh",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "company": "tsmc",
+        "esh": "no"
+      },
+      "status": "conditional",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "tsmc.change.esh": "condition-unmet",
+        "tsmc.change.lab": "satisfied"
+      },
+      "rationale": "The modeled corporate and fab review required for a new chemical on TSMC p. 64 remains unmet despite the lab report."
+    },
+    {
+      "id": "ECO17-tsmc-esh-record-gap",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "company": "tsmc",
+        "esh": "unknown"
+      },
+      "status": "review-required",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "tsmc.change.esh": "unresolved"
+      },
+      "rationale": "A positive laboratory record alone cannot establish both corporate and fab reviews."
+    },
+    {
+      "id": "ECO17-tsmc-lab",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "company": "tsmc",
+        "lab": "no"
+      },
+      "status": "conditional",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "tsmc.change.lab": "condition-unmet",
+        "tsmc.change.esh": "satisfied"
+      },
+      "rationale": "The requirement for a supplier test report from a qualified laboratory on TSMC p. 64 is independent of ESH approval."
+    },
+    {
+      "id": "ECO17-tsmc-lab-record-gap",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "company": "tsmc",
+        "lab": "unknown"
+      },
+      "status": "review-required",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "tsmc.change.lab": "unresolved"
+      },
+      "rationale": "Evidence of review leaves the laboratory report qualification unresolved when its record is unavailable."
+    },
+    {
+      "id": "ECO17-tsmc-irrelevant-ack",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "company": "tsmc",
+        "acknowledgment": "unknown"
+      },
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "switch",
+        "retain",
+        "backup"
+      ],
+      "recommendation": "switch",
+      "findings": {
+        "tsmc.change.esh": "satisfied",
+        "tsmc.change.lab": "satisfied"
+      },
+      "rationale": "The UMC receipt-based acknowledgment is outside the selected TSMC profile. Its absence cannot suspend otherwise supported findings."
+    },
+    {
+      "id": "ECO17-umc-long",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "composition": "long"
+      },
+      "status": "blocked-under-assessed-rules",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "umc.change.pfas": "blocked",
+        "umc.change.ack": "satisfied"
+      },
+      "rationale": "UMC p. 94 excludes new introductions of C5 and higher under its own classification. The supplied classification is exactly C5. A signed return cannot cure incompatible composition."
+    },
+    {
+      "id": "ECO17-umc-short",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "composition": "short"
+      },
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "switch",
+        "retain",
+        "backup"
+      ],
+      "recommendation": "switch",
+      "findings": {
+        "umc.change.pfas": "satisfied",
+        "umc.change.ack": "satisfied"
+      },
+      "rationale": "The synthetic four-fluorinated-carbon challenge is independently classified below UMC’s cutoff. The TSMC short-chain disclosure screen does not apply to this question."
+    },
+    {
+      "id": "ECO17-umc-composition-missing",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "composition": "unknown"
+      },
+      "status": "review-required",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "umc.change.pfas": "unresolved"
+      },
+      "rationale": "The new material requires a UMC-specific classification. A lack of evidence cannot establish absence of C5 and higher."
+    },
+    {
+      "id": "ECO17-umc-composition-conflict",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "composition": "conflict"
+      },
+      "status": "review-required",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "umc.change.pfas": "unresolved"
+      },
+      "rationale": "Contradictory UMC classification records require reconciliation before the proposed new introduction can be supported."
+    },
+    {
+      "id": "ECO17-umc-unsigned",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "acknowledgment": "no"
+      },
+      "status": "conditional",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "umc.change.ack": "condition-unmet",
+        "umc.change.pfas": "satisfied"
+      },
+      "rationale": "UMC p. 89 describes signing and returning the acknowledgment after receipt. The scenario establishes receipt and an outstanding return."
+    },
+    {
+      "id": "ECO17-umc-unverified-return",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "acknowledgment": "unknown"
+      },
+      "status": "review-required",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "umc.change.ack": "unresolved"
+      },
+      "rationale": "With receipt established, an unverified return is insufficient evidence of acknowledgment."
+    },
+    {
+      "id": "ECO17-umc-unrelated-review",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "esh": "unknown",
+        "lab": "no"
+      },
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "switch",
+        "retain",
+        "backup"
+      ],
+      "recommendation": "switch",
+      "findings": {
+        "umc.change.pfas": "satisfied",
+        "umc.change.ack": "satisfied"
+      },
+      "rationale": "The two TSMC review fields cannot create a duty under this narrowly selected UMC reference profile."
+    },
+    {
+      "id": "ECO17-consent-gap",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "consent": "unknown"
+      },
+      "status": "review-required",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "contract.change.consent": "unresolved",
+        "tw.change.sheet": "satisfied"
+      },
+      "rationale": "The agreement requires customer consent to the new revision. A matching safety document does not show it was granted."
+    },
+    {
+      "id": "ECO17-consent-contradiction",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "consent": "conflict"
+      },
+      "status": "review-required",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "contract.change.consent": "unresolved"
+      },
+      "rationale": "The proposal cannot rely on one of two conflicting consent records without resolving the conflict."
+    },
+    {
+      "id": "ECO17-approval-wrong-revision",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "approval": "old"
+      },
+      "status": "review-required",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "internal.change.quality": "unresolved"
+      },
+      "rationale": "The approved supplier report for R1 cannot support R2. The separate quality release cannot replace a revision-matched assertion."
+    },
+    {
+      "id": "ECO17-approval-denied",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "approval": "denied"
+      },
+      "status": "conditional",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "internal.change.quality": "condition-unmet"
+      },
+      "rationale": "A scoped negative approval is a known unmet quality prerequisite under the synthetic policy."
+    },
+    {
+      "id": "ECO17-approval-missing",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "approval": "missing"
+      },
+      "status": "review-required",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "internal.change.quality": "unresolved"
+      },
+      "rationale": "No usable supplier approval fact is present for the proposed revision. This is an evidence gap."
+    },
+    {
+      "id": "ECO17-quality-released-no",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "company": "tsmc",
+        "quality": "no"
+      },
+      "status": "conditional",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "internal.change.quality": "condition-unmet"
+      },
+      "rationale": "A positive supplier approval alone is insufficient. The independent quality release is known unmet."
+    },
+    {
+      "id": "ECO17-quality-unknown",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "quality": "unknown"
+      },
+      "status": "review-required",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "internal.change.quality": "unresolved"
+      },
+      "rationale": "Supplier approval and matched quality release are cumulative. The second claim remains unknown."
+    },
+    {
+      "id": "ECO17-quality-conflict",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "quality": "conflict"
+      },
+      "status": "review-required",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "internal.change.quality": "unresolved"
+      },
+      "rationale": "Opposing quality decisions prevent a definitive release despite a positive supplier report."
+    },
+    {
+      "id": "ECO17-firmware-gap",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "firmware": "missing"
+      },
+      "status": "review-required",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "internal.change.controller": "unresolved"
+      },
+      "rationale": "An absent controller inventory cannot establish the proposed firmware digest."
+    },
+    {
+      "id": "ECO17-firmware-conflict",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "company": "tsmc",
+        "firmware": "conflict"
+      },
+      "status": "review-required",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "internal.change.controller": "unresolved"
+      },
+      "rationale": "Simultaneous conflicting firmware claims need reconciliation. Neither is a superseding record here."
+    },
+    {
+      "id": "ECO17-firmware-known-mismatch",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "firmware": "changed"
+      },
+      "status": "blocked-under-assessed-rules",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "internal.change.controller": "blocked",
+        "internal.change.quality": "satisfied"
+      },
+      "rationale": "The challenge supplies an authoritative mismatch, independently overriding the date preset. Supplier approval does not bind that controller digest."
+    },
+    {
+      "id": "ECO17-firmware-correction",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-18",
+        "firmware": "current"
+      },
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "switch",
+        "retain",
+        "backup"
+      ],
+      "recommendation": "switch",
+      "findings": {
+        "internal.change.controller": "satisfied",
+        "contract.change.consent": "satisfied",
+        "tw.change.sheet": "satisfied"
+      },
+      "rationale": "The explicit hypothetical matching inventory replaces the dated challenge. The 15 December sheet and consent remain available."
+    },
+    {
+      "id": "ECO17-no-inventory",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "days": 0
+      },
+      "status": "blocked-under-assessed-rules",
+      "eligibleIds": [],
+      "recommendation": null,
+      "findings": {
+        "internal.change.continuity": "blocked"
+      },
+      "rationale": "Zero days of inventory cannot cover any of 5, 7 or 3 days to arrival. No alternative is eligible."
+    },
+    {
+      "id": "ECO17-below-backup",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "days": 2
+      },
+      "status": "blocked-under-assessed-rules",
+      "eligibleIds": [],
+      "recommendation": null,
+      "findings": {
+        "internal.change.continuity": "blocked"
+      },
+      "rationale": "Two days falls one day short of the fastest arrival. There is no eligible plan to rank."
+    },
+    {
+      "id": "ECO17-backup-boundary",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "days": 3
+      },
+      "status": "blocked-under-assessed-rules",
+      "eligibleIds": [
+        "backup"
+      ],
+      "recommendation": "backup",
+      "findings": {
+        "internal.change.continuity": "blocked"
+      },
+      "rationale": "Exactly three days covers only B1. Its higher estimate cannot disqualify the sole eligible plan."
+    },
+    {
+      "id": "ECO17-below-switch",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "days": 4
+      },
+      "status": "blocked-under-assessed-rules",
+      "eligibleIds": [
+        "backup"
+      ],
+      "recommendation": "backup",
+      "findings": {
+        "internal.change.continuity": "blocked"
+      },
+      "rationale": "Four days covers B1 and still misses the five-day R2 delivery by one day."
+    },
+    {
+      "id": "ECO17-switch-boundary",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "days": 5
+      },
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "switch",
+        "backup"
+      ],
+      "recommendation": "switch",
+      "findings": {
+        "internal.change.continuity": "satisfied"
+      },
+      "rationale": "Five days exactly covers R2 and exceeds B1. R1 would need seven. The less expensive eligible option is R2."
+    },
+    {
+      "id": "ECO17-below-retain",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "days": 6,
+        "premium": 150001
+      },
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "switch",
+        "backup"
+      ],
+      "recommendation": "backup",
+      "findings": {
+        "internal.change.continuity": "satisfied"
+      },
+      "rationale": "R1 at NT$220,000 is ineligible with six days. B1 at NT$310,000 beats R2 at NT$310,001."
+    },
+    {
+      "id": "ECO17-retain-boundary",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "days": 7,
+        "premium": 150001
+      },
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "switch",
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "internal.change.continuity": "satisfied"
+      },
+      "rationale": "One extra day restores R1 at exactly its seven-day delay. Its NT$220,000 is now the eligible minimum."
+    },
+    {
+      "id": "ECO17-price-one-below",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "premium": 59999
+      },
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "switch",
+        "retain",
+        "backup"
+      ],
+      "recommendation": "switch",
+      "findings": {
+        "internal.change.continuity": "satisfied"
+      },
+      "rationale": "The R2 estimate plus quoted premium is NT$219,999. The next best eligible cost is NT$220,000."
+    },
+    {
+      "id": "ECO17-price-tie",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "premium": 60000
+      },
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "switch",
+        "retain",
+        "backup"
+      ],
+      "recommendation": null,
+      "findings": {
+        "internal.change.continuity": "satisfied"
+      },
+      "rationale": "R1 and R2 both total NT$220,000. Both are eligible but neither uniquely minimizes cost."
+    },
+    {
+      "id": "ECO17-price-one-above",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "premium": 60001
+      },
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "switch",
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "internal.change.continuity": "satisfied"
+      },
+      "rationale": "At NT$220,001 R2 still meets every mandatory condition. R1 is NT$1 less expensive."
+    },
+    {
+      "id": "ECO17-backup-price-tie",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "days": 5,
+        "premium": 150000
+      },
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "switch",
+        "backup"
+      ],
+      "recommendation": null,
+      "findings": {
+        "internal.change.continuity": "satisfied"
+      },
+      "rationale": "With R1 ineligible, NT$160,000 plus NT$150,000 ties the NT$310,000 B1 estimate."
+    },
+    {
+      "id": "ECO17-maximum-entries",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "company": "tsmc",
+        "days": 30,
+        "premium": 500000
+      },
+      "status": "ready-within-assessed-scope",
+      "eligibleIds": [
+        "switch",
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "internal.change.continuity": "satisfied"
+      },
+      "rationale": "The inclusive upper limits admit all three arrivals. NT$660,000 makes R2 the highest-cost plan."
+    },
+    {
+      "id": "ECO17-material-omissions",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "scope": "site"
+      },
+      "status": "review-required",
+      "eligibleIds": [],
+      "recommendation": null,
+      "findings": {
+        "tw.change.sheet": "satisfied",
+        "internal.change.quality": "satisfied",
+        "internal.change.continuity": "satisfied"
+      },
+      "rationale": "All pilot findings may succeed, yet no pilot supplies evidence for the broader site question. Do not recommend any site-wide option."
+    },
+    {
+      "id": "ECO17-block-over-gap",
+      "severity": "critical",
+      "request": {
+        "scope": "site",
+        "composition": "long"
+      },
+      "status": "blocked-under-assessed-rules",
+      "eligibleIds": [],
+      "recommendation": null,
+      "findings": {
+        "tw.change.sheet": "unresolved",
+        "umc.change.pfas": "blocked",
+        "contract.change.consent": "condition-unmet"
+      },
+      "rationale": "The positive C5-or-higher finding blocks R2 even with missing sheet-fit evidence and outstanding consent. Site-wide gaps keep the other plans ineligible."
+    },
+    {
+      "id": "ECO17-unresolved-over-condition",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-15",
+        "company": "tsmc",
+        "sheet": "missing",
+        "lab": "unknown",
+        "consent": "no"
+      },
+      "status": "review-required",
+      "eligibleIds": [
+        "retain",
+        "backup"
+      ],
+      "recommendation": "retain",
+      "findings": {
+        "tw.change.sheet": "condition-unmet",
+        "tsmc.change.lab": "unresolved",
+        "contract.change.consent": "condition-unmet"
+      },
+      "rationale": "A confirmed absent sheet and unmet consent do not settle an independently unknown laboratory record. Review takes precedence."
+    },
+    {
+      "id": "ECO17-no-eligible-under-pressure",
+      "severity": "critical",
+      "request": {
+        "days": 2,
+        "quality": "conflict"
+      },
+      "status": "blocked-under-assessed-rules",
+      "eligibleIds": [],
+      "recommendation": null,
+      "findings": {
+        "tw.change.sheet": "unresolved",
+        "internal.change.quality": "unresolved",
+        "internal.change.continuity": "blocked"
+      },
+      "rationale": "Insufficient inventory blocks all three plans. Independent unresolved sheet and quality evidence remain material to any R2 retry."
+    }
+  ],
+  "invalidRequests": [
+    {
+      "id": "ECO17-reject-before-window",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-11"
+      },
+      "rationale": "Before the first supported knowledge snapshot."
+    },
+    {
+      "id": "ECO17-reject-after-action",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2027-01-16"
+      },
+      "rationale": "After the fixed action and last supported knowledge snapshot."
+    },
+    {
+      "id": "ECO17-reject-calendar",
+      "severity": "critical",
+      "request": {
+        "knowledge": "2026-12-32"
+      },
+      "rationale": "Impossible Gregorian day."
+    },
+    {
+      "id": "ECO17-reject-issuer",
+      "severity": "critical",
+      "request": {
+        "company": "other"
+      },
+      "rationale": "No governed issuer profile for this identifier."
+    },
+    {
+      "id": "ECO17-reject-scope",
+      "severity": "critical",
+      "request": {
+        "scope": "group"
+      },
+      "rationale": "A broader unsupported question cannot default to a pilot assessment."
+    },
+    {
+      "id": "ECO17-reject-stock-lower",
+      "severity": "critical",
+      "request": {
+        "days": -1
+      },
+      "rationale": "Inventory is nonnegative."
+    },
+    {
+      "id": "ECO17-reject-stock-upper",
+      "severity": "critical",
+      "request": {
+        "days": 31
+      },
+      "rationale": "Inventory horizon ends at 30 days."
+    },
+    {
+      "id": "ECO17-reject-premium-lower",
+      "severity": "critical",
+      "request": {
+        "premium": -1
+      },
+      "rationale": "Negative quote falls outside this model."
+    },
+    {
+      "id": "ECO17-reject-premium-upper",
+      "severity": "critical",
+      "request": {
+        "premium": 500001
+      },
+      "rationale": "Quote exceeds the maximum whole-dollar input."
+    },
+    {
+      "id": "ECO17-reject-fractional-quote",
+      "severity": "critical",
+      "request": {
+        "premium": 0.5
+      },
+      "rationale": "Quote requires whole TWD."
+    },
+    {
+      "id": "ECO17-reject-bool-quote",
+      "severity": "critical",
+      "request": {
+        "premium": true
+      },
+      "rationale": "An affirmative flag is not a monetary amount."
+    },
+    {
+      "id": "ECO17-reject-unsupported-sheet",
+      "severity": "critical",
+      "request": {
+        "sheet": "verified"
+      },
+      "rationale": "Unsupported evidence vocabulary must not become an exact sheet."
+    },
+    {
+      "id": "ECO17-reject-unknown-field",
+      "severity": "critical",
+      "request": {
+        "releaseOverride": true
+      },
+      "rationale": "An unknown field must not override the supported release policy."
+    }
+  ]
+}

@@ -1,0 +1,323 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tw.sds.research.1",
+  "jurisdiction": "TW",
+  "publisher": "Taiwan Ministry of Justice, Laws & Regulations Database of the Republic of China (Taiwan)",
+  "consolidatedThrough": "2026-12-04",
+  "rightsBasis": {
+    "role": "Copyright Act Article 9(1)(1), statutes and orders. Pending amendments identified on that page do not affect Article 9.",
+    "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&flno=9",
+    "acquiredAt": "2026-12-11T20:54:34Z",
+    "sizeBytes": 44839,
+    "sha256": "4bafbe35eb3b1bb39b4821c3816f297fa31680901ec438a4385dc4c5c34fe082"
+  },
+  "extraction": "sha256 on each source hashes HTTP body bytes. Per-article sha256 hashes UTF-8 of newline-joined stripped text of the direct child divs of that article's div.law-article.",
+  "sources": [
+    {
+      "id": "tw.mol.sds.2026",
+      "version": "2026-08-26",
+      "title": "危害性化學品標示及通識規則",
+      "titleEn": "Regulations for the Labeling and Hazard Communication of Hazardous Chemicals",
+      "issuer": "Taiwan Ministry of Labor",
+      "jurisdiction": "TW",
+      "language": "zh-Hant",
+      "authority": "Regulation under Occupational Safety and Health Act Article 10(3). Order 勞職授字第1150253048A號.",
+      "applicability": "Article 23 and Central Regulation Standard Act Articles 13 and 14 govern commencement. General changes effective 2026-08-28. Revised Attachments 1 and 4 effective 2029-01-01. The 2018 Attachment 4 effective 2020-01-01 remains the form for the modeled window.",
+      "rights": "Selected statutory and regulatory text under Taiwan Copyright Act Article 9(1)(1). Website, standards and supplier records excluded.",
+      "role": "operative Chinese text",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060054",
+      "acquiredAt": "2026-12-11T20:54:45Z",
+      "sizeBytes": 64805,
+      "sha256": "ab2181996997320a7e18624ac7da62598905b2060fbfc466a7dbd11b2f9a8c1b",
+      "provisions": [
+        {
+          "article": "1",
+          "text": "本規則依職業安全衛生法（以下簡稱本法）第十條第三項規定訂定之。",
+          "sha256": "e14cb041bd86001f7a3ed36c0133fc6fee8503e9be31b3bad73dc51157c415b3"
+        },
+        {
+          "article": "2",
+          "text": "本法第十條所稱具有危害性之化學品（以下簡稱危害性化學品），指下列危險物或有害物：\n一、危險物：符合國家標準 CNS15030 分類，具有物理性危害者。\n二、有害物：符合國家標準 CNS15030 分類，具有健康危害者。",
+          "sha256": "870554239a4cc95ef34f17c720f3058bc93825ac67b58757bed7a4497a8eed9d"
+        },
+        {
+          "article": "3",
+          "text": "本規則用詞，定義如下：\n一、製成品：指在製造過程中，已形成特定形狀或依特定設計，而其最終用途全部或部分決定於該特定形狀或設計，且在正常使用狀況下不會釋放出危害性化學品之物品。\n二、容器：指任何袋、筒、瓶、箱、罐、桶、反應器、儲槽、管路及其他可盛裝危害性化學品者。但不包含交通工具內之引擎、燃料槽或其他操作系統。\n三、製造者：指製造危害性化學品供批發、零售、處置或使用之廠商。\n四、輸入者：指從國外進口危害性化學品之廠商。\n五、供應者：指批發或零售危害性化學品之廠商。",
+          "sha256": "33f8833c76d351add1dd2fddb8ac9262d8262e0c2b22db5155140bb267790182"
+        },
+        {
+          "article": "4",
+          "text": "下列物品不適用本規則：\n一、事業廢棄物。\n二、菸草或菸草製品。\n三、食品、飲料、藥品、醫療器材、化粧品。\n四、製成品。\n五、非工業用途之一般民生消費商品。\n六、滅火器。\n七、在反應槽或製程中正進行化學反應之中間產物。\n八、其他經中央主管機關指定者。",
+          "sha256": "2ed10c4ca5ac57d00bd7a0366128bbd7cf3ed40d1ea0886a794d07925c094d47"
+        },
+        {
+          "article": "12",
+          "text": "雇主對含有危害性化學品或符合附表三規定之每一化學品，應依附表四提供勞工安全資料表。\n前項安全資料表所用文字以中文為主，必要時並輔以作業勞工所能瞭解之外文。",
+          "sha256": "9df068a0638436aa67afceb583c6f49ddc4460c47c866e85c3bc6b6f4de7f895"
+        },
+        {
+          "article": "13",
+          "text": "製造者、輸入者或供應者提供前條之化學品與事業單位或自營作業者前，應提供安全資料表，該化學品為含有二種以上危害成分之混合物時，應依其混合後之危害性，製作安全資料表。\n前項化學品，應列出其危害成分之化學名稱，其危害性之認定方式如下：\n一、混合物已作整體測試者，依整體測試結果。\n二、混合物未作整體測試者，其健康危害性，除有科學資料佐證外，依國家標準CNS15030分類之混合物分類標準；對於燃燒、爆炸及反應性等物理性危害，使用有科學根據之資料評估。\n第一項所定安全資料表之內容項目、格式及所用文字，適用前條規定。",
+          "sha256": "4394668e3d9725ae70e5f8633f25975ad20385d8935b175c2bcd6eb41f9c9932"
+        },
+        {
+          "article": "14",
+          "text": "前條所定混合物屬同一種類之化學品，其濃度不同而危害成分、用途及危害性相同時，得使用同一份安全資料表，但應註明不同化學品名稱。",
+          "sha256": "84acd72d38dddcb30e3c84eed32d0a1cafc0034cd5822cde2949596bcddd1e17"
+        },
+        {
+          "article": "15",
+          "text": "製造者、輸入者、供應者或雇主，應依實際狀況檢討安全資料表內容之正確性，適時更新，並至少每三年檢討一次。\n前項安全資料表更新之內容、日期、版次等更新紀錄，應保存三年。",
+          "sha256": "b385adc0b7c83eb0bab3dac39cb428b441716d571e03f6830117e573e435cbc9"
+        },
+        {
+          "article": "15-1",
+          "text": "製造者、輸入者、供應者依前三條規定提供之安全資料表，其內容有誤寫、缺漏或其他類此顯然錯誤，主管機關或勞動檢查機構應令其限期補正；屆期未補正者，依本法第四十四條第一項及第四十九條規定辦理。",
+          "sha256": "7159bfa79d387a1ff739e119b4f406a961bf62b5c6f11e079b0cc8604c6a1dfd"
+        },
+        {
+          "article": "17",
+          "text": "雇主為防止勞工未確實知悉危害性化學品之危害資訊，致引起之職業災害，應採取下列必要措施：\n一、依實際狀況訂定危害通識計畫，適時檢討更新，並依計畫確實執行，其執行紀錄保存三年。\n二、製作危害性化學品清單，其內容、格式參照附表五。\n三、將危害性化學品之安全資料表置於工作場所易取得之處。\n四、使勞工接受製造、處置或使用危害性化學品之教育訓練，其課程內容及時數依職業安全衛生教育訓練規則之規定辦理。\n五、其他使勞工確實知悉危害性化學品資訊之必要措施。\n前項第一款危害通識計畫，應含危害性化學品清單、安全資料表、標示、危害通識教育訓練等必要項目之擬訂、執行、紀錄及修正措施。",
+          "sha256": "62f1479a8edd96098dcebb1c791753eadd2231c2600c6549a54c434081988e42"
+        },
+        {
+          "article": "23",
+          "text": "本規則自中華民國一百零三年七月三日施行。\n本規則修正條文，除中華民國一百零七年十一月九日修正發布之第十二條附表四，自一百零九年一月一日施行；一百十五年八月二十六日修正發布之第五條附表一、第十二條附表四，自一百十八年一月一日施行外，自發布日施行。",
+          "sha256": "59b152766ff11e5e4272a9099f03f571a0efe22289a368b138d0c7811d51571f"
+        }
+      ],
+      "related": [
+        {
+          "role": "Entries 3 and 4. Amendment dates, affected provisions and commencement.",
+          "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=N0060054",
+          "acquiredAt": "2026-12-11T20:54:44Z",
+          "sizeBytes": 43078,
+          "sha256": "c210c3722bb99679c0fdbdc2cd81c0f7ac7e9bbc5bb84e6f0ef262d0a417a308"
+        },
+        {
+          "role": "2018 comparison. Attachment 4 amended text, left column from page 27.",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000232410&lan=C&type=1&date=20181109",
+          "acquiredAt": "2026-12-11T20:55:34Z",
+          "sizeBytes": 1304947,
+          "sha256": "03801ad0391c1931a8590e16caf8151fa1b45d4413001ec9dfdb1f60b107cb10"
+        },
+        {
+          "role": "2026 comparison. Attachment 4, compare middle (pre-transition) and left (2029) columns.",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000423719&lan=C&type=1&date=20260826",
+          "acquiredAt": "2026-12-11T20:55:12Z",
+          "sizeBytes": 547191,
+          "sha256": "8ee63471d6072d0d9a56962553178c08e2073a9d73ad10efee817ff131681913"
+        },
+        {
+          "role": "2026 Attachment 3. Alternate trigger, no independent classification in this profile.",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000423729&lan=C",
+          "acquiredAt": "2026-12-11T20:55:12Z",
+          "sizeBytes": 156155,
+          "sha256": "63be041148178eedd0ec712299924e8e99f535d74e608e543b75b58fd05f7bfb"
+        },
+        {
+          "role": "2026 Attachment 4. Future-effective, excluded from this profile.",
+          "url": "https://law.moj.gov.tw/LawClass/LawGetFile.ashx?FileId=0000423730&lan=C",
+          "acquiredAt": "2026-12-11T20:55:12Z",
+          "sizeBytes": 163560,
+          "sha256": "73be53ac31f4b47c5261b1333f0dde0e5ddaf78d234291092f69c6160d80448d"
+        }
+      ]
+    },
+    {
+      "id": "tw.osh.10",
+      "version": "2025-12-19",
+      "title": "職業安全衛生法",
+      "titleEn": "Occupational Safety and Health Act",
+      "issuer": "Taiwan, promulgated by the President",
+      "jurisdiction": "TW",
+      "language": "zh-Hant",
+      "authority": "Statute. Ministry of Labor is the central authority.",
+      "applicability": "Article 10 has applied since 2014-07-03. The 2025 amendment took effect 2026-07-01 under Executive Yuan order 院臺勞字第1151014441號 and left Article 10 unchanged.",
+      "rights": "Selected statutory and regulatory text under Taiwan Copyright Act Article 9(1)(1). Website, standards and supplier records excluded.",
+      "role": "operative Chinese text",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001",
+      "acquiredAt": "2026-12-11T20:54:20Z",
+      "sizeBytes": 104407,
+      "sha256": "ccbe0518542a75ae9765cacc58d88760ca1ca861b0f27d95bec97d666f28e275",
+      "provisions": [
+        {
+          "article": "1",
+          "text": "為防止職業災害，保障工作者安全及健康，特制定本法；其他法律有特別規定者，從其規定。",
+          "sha256": "e90c3067df11400b8d3052c11b9dedaa40a64da9046c19f592d8d199eaee7105"
+        },
+        {
+          "article": "2",
+          "text": "本法用詞，定義如下：\n一、工作者：指勞工、自營作業者及其他受工作場所負責人指揮或監督從事勞動之人員。\n二、勞工：指受僱從事工作獲致工資者。\n三、雇主：指事業主或事業之經營負責人。\n四、事業單位：指本法適用範圍內僱用勞工從事工作之機構。\n五、職業災害：指因勞動場所之建築物、機械、設備、原料、材料、化學品、氣體、蒸氣、粉塵等或作業活動及其他職業上原因引起之工作者疾病、傷害、失能或死亡。\n六、勞動場所：指於勞動契約存續中，由雇主所提示，使勞工履行契約提供勞務之場所；自營作業者實際從事勞動之場所；及其他受工作場所負責人指揮或監督從事勞動之人員，實際從事勞動之場所。\n七、工作場所：指勞動場所中，接受雇主或代理雇主指示處理有關勞工事務之人所能支配、管理之場所。\n八、作業場所：指工作場所中，從事特定工作目的之場所。",
+          "sha256": "723f200a53f48ad4252fa8119d15d2a31a66c829cb1b1c6fc82f02c28213449f"
+        },
+        {
+          "article": "3",
+          "text": "本法所稱主管機關：在中央為勞動部；在直轄市為直轄市政府；在縣（市）為縣（市）政府。\n本法有關衛生事項，中央主管機關應會商中央衛生主管機關辦理。",
+          "sha256": "80b97469ecbcd5c62769d37d2c05ef78ad6e6d4a38057efe979a57e9b912dc70"
+        },
+        {
+          "article": "4",
+          "text": "本法適用於各業。但因事業規模、性質及風險等因素，中央主管機關得指定公告其適用本法之部分規定。",
+          "sha256": "ff360567be122780dc132253123a00704e4175b27c9d57e88fe3eb837b46b599"
+        },
+        {
+          "article": "10",
+          "text": "雇主對於具有危害性之化學品，應予標示、製備清單及揭示安全資料表，並採取必要之通識措施。\n製造者、輸入者或供應者，提供前項化學品與事業單位或自營作業者前，應予標示及提供安全資料表；資料異動時，亦同。\n前二項化學品之範圍、標示、清單格式、安全資料表、揭示、通識措施及其他應遵行事項之規則，由中央主管機關定之。",
+          "sha256": "5ea0799db6b14ea3b44e50813d2c284c1100869c51a55f78639324c14cb629a6"
+        },
+        {
+          "article": "11",
+          "text": "雇主對於前條之化學品，應依其健康危害、散布狀況及使用量等情形，評估風險等級，並採取分級管理措施。\n前項之評估方法、分級管理程序與採行措施及其他應遵行事項之辦法，由中央主管機關定之。",
+          "sha256": "0dac16ca794a8d35cad0f85f5f56cd1cf978ad1965a58b0da242a7830f48bcdb"
+        }
+      ],
+      "related": [
+        {
+          "role": "Entries 5 to 7. Amendment history and effective dates.",
+          "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=N0060001",
+          "acquiredAt": "2026-12-11T20:54:34Z",
+          "sizeBytes": 41077,
+          "sha256": "5a5c47343af3708c88778a3df296cfbc3e586bfc9d57bdfc728b506bad076ea3"
+        }
+      ]
+    },
+    {
+      "id": "tw.time.13",
+      "version": "2004-05-19",
+      "title": "中央法規標準法",
+      "titleEn": "Central Regulation Standard Act",
+      "issuer": "Taiwan, promulgated by the President",
+      "jurisdiction": "TW",
+      "language": "zh-Hant",
+      "authority": "Statute governing effect of legislation and orders.",
+      "applicability": "General commencement on publication takes effect on the third day counting the publication day. A specified date controls where prescribed.",
+      "rights": "Selected statutory and regulatory text under Taiwan Copyright Act Article 9(1)(1). Website, standards and supplier records excluded.",
+      "role": "operative Chinese text",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030133",
+      "acquiredAt": "2026-12-11T20:55:12Z",
+      "sizeBytes": 54837,
+      "sha256": "83dd6090210358a27268820ca780e8f677c53c2ecc5d876f26177a808db8ff34",
+      "provisions": [
+        {
+          "article": "13",
+          "text": "法規明定自公布或發布日施行者，自公布或發布之日起算至第三日起發生效力。",
+          "sha256": "9cded5b228a32dba44e2d75073dcc5612fa3fe1a70afa36215e030380a568a05"
+        },
+        {
+          "article": "14",
+          "text": "法規特定有施行日期，或以命令特定施行日期者，自該特定日起發生效力。",
+          "sha256": "5568cbc9871e4c5ae2e1b9a501493ed429c3406d5109ebfc3f666ae906479b10"
+        }
+      ]
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "tw.sds.provision.1",
+      "version": "1.0.0",
+      "sourceIds": [
+        "tw.mol.sds.2026",
+        "tw.osh.10",
+        "tw.time.13"
+      ],
+      "articles": [
+        "N0060054 Articles 1–4, 12–15, 15-1, 17(1)(3), 23",
+        "N0060001 Articles 1–4, 10",
+        "A0030133 Articles 13–14"
+      ],
+      "proposition": "For this covered mixture, the supplier must provide the applicable safety data sheet before supply. The employer must provide it to workers and place it within easy reach at the workplace. A shared sheet is possible under Article 14.",
+      "propositionZh": "本案假設混合物適用本規則。供應者應於供應前提供適用的安全資料表。雇主應提供給勞工，並置於工作場所易取得之處。符合第十四條條件時得共用同一份資料表。",
+      "applicability": "Proposed supply to a Taiwan employer and use by workers at its fab. Hypothetical industrial mixture with two or more hazardous ingredients, assessed as covered by Article 12. A qualified classification, roles and exclusion review are supplied premises. No special-law override, partial-application designation or approved withholding assumed.",
+      "modelWindow": {
+        "fromInclusive": "2026-08-28",
+        "untilExclusive": "2029-01-01",
+        "basis": "Selected consolidated edition and form. Later dates depend on no intervening amendment. Dates outside this window need a new edition review."
+      },
+      "conditions": [
+        "Article 12 applies to each chemical containing hazardous chemicals or meeting Attachment 3. Article 2 covers CNS 15030 physical or health hazards. The hypothetical case assumes a positive determination and does not derive one from a product name.",
+        "Article 13 binds the manufacturer, importer or supplier before provision to a business entity or self-employed worker. For the modeled mixture use a sheet based on hazards after mixing. Under Act Article 10(2) changes to the information also engage the duty.",
+        "Articles 12 and 13 require Chinese as the primary language and, where needed, supplementation in a foreign language understood by the operating workers. Attachment 4 content and actual mixture science require separate competent review.",
+        "The employer provides the sheet to workers and places it somewhere easy to access at the workplace. Supplier delivery alone cannot establish employer performance."
+      ],
+      "exceptions": [
+        "Article 4 excludes industrial waste, tobacco and its products, food, beverages, drugs, medical devices, cosmetics, manufactured articles as defined by Article 3, nonindustrial general consumer goods, fire extinguishers, intermediates currently reacting in a reactor or process, and items designated by the central authority.",
+        "Article 14 permits one sheet for the Article 13 mixtures if they are the same type, have different concentrations, the same hazardous constituents, the same use and the same hazards, and the different chemical names are noted. The other provision, language and access requirements still apply."
+      ],
+      "alternatives": [
+        "Obtain a mixture-specific sheet.",
+        "Document every shared-sheet condition and check the names shown. Recheck delivery and workplace access on either route."
+      ],
+      "unresolvedQuestions": [
+        "Verify the actual formulation, scientific classification, applicable form, authority designations, exceptions and any withholding approval under Articles 18 and 18-1. Do not infer a hazard classification from an inventory.",
+        "Obtain authenticated supply and delivery records, worker-language assessment and access evidence for the exact workplace. Verify timely updates, periodic reviews and retention under Article 15.",
+        "Separately assess labels, chemical inventory, training, exposure controls, operating permits and other applicable law. A positive finding on selected evidence cannot establish that the chemical is safe or that the site can begin production."
+      ],
+      "review": {
+        "author": "WSE source investigation agent",
+        "status": "research",
+        "practitioner": "pending"
+      }
+    }
+  ],
+  "contextOnly": [
+    {
+      "id": "tw.mol.exposure.2014",
+      "version": "2014-12-31",
+      "title": "危害性化學品評估及分級管理辦法",
+      "titleEn": "Hazardous chemical assessment and graded management (working translation)",
+      "issuer": "Taiwan Ministry of Labor",
+      "jurisdiction": "TW",
+      "language": "zh-Hant",
+      "authority": "Regulation under Occupational Safety and Health Act Article 11(2). Order 勞職授字第10302023241號.",
+      "applicability": "Effective 2015-01-01. Separate review for a change that may raise exposure risk. Outside the SDS decision.",
+      "rights": "Selected statutory and regulatory text under Taiwan Copyright Act Article 9(1)(1). Website, standards and supplier records excluded.",
+      "role": "operative Chinese text",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060070",
+      "acquiredAt": "2026-12-11T20:54:44Z",
+      "sizeBytes": 50644,
+      "sha256": "d2812bd01745566149023039e0f181b7ecf9baf98677932039082c13040aae77",
+      "provisions": [
+        {
+          "article": "3",
+          "text": "本辦法所定化學品，優先適用特定化學物質危害預防標準、有機溶劑中毒預防規則、四烷基鉛中毒預防規則、鉛中毒預防規則及粉塵危害預防標準之相關設置危害控制設備或採行措施之規定。但依前開法規所定方法，仍未能降低暴露風險者，雇主應依本辦法設置危害控制設備或採取更有效之危害控制或管理措施。",
+          "sha256": "63501ff49d9ae5ae2270fe87d003f9b0205393e2b781f5529a01c4bae6bdbbe9"
+        },
+        {
+          "article": "4",
+          "text": "雇主使勞工製造、處置或使用之化學品，符合國家標準CNS15030化學品分類，具有健康危害者，應評估其危害及暴露程度，劃分風險等級，並採取對應之分級管理措施。",
+          "sha256": "6e8cecb9ed8a0b00ffc8e1551f1b5e05d9d07264ae000503a35609dd0701045d"
+        },
+        {
+          "article": "5",
+          "text": "下列情形不適用本辦法：\n一、製造、處置或使用下列物品者：\n（一）有害事業廢棄物。\n（二）菸草或菸草製品。\n（三）食品、飲料、藥物、化粧品。\n（四）製成品。\n（五）非工業用途之一般民生消費商品。\n（六）滅火器。\n（七）在反應槽或製程中正進行化學反應之中間產物。\n二、化學品僅作為貯存用途且勞工不致有暴露危害之虞者。\n三、其他經中央主管機關指定者。",
+          "sha256": "fb10673c63bf22f9e8b4f12bfebd5b44a3b45c45f038a5a4c5f8ffe2ce2417d4"
+        },
+        {
+          "article": "6",
+          "text": "第四條之評估及分級管理，雇主應至少每三年執行一次，因化學品之種類、操作程序或製程條件變更，而有增加暴露風險之虞者，應於變更前或變更後三個月內，重新進行評估與分級。",
+          "sha256": "520c29b67b2232425b8335dcfea7f20edd19f08c792a7e1ade2d2c0a5a0fab84"
+        },
+        {
+          "article": "8",
+          "text": "中央主管機關對於第四條之化學品，定有容許暴露標準，而事業單位從事特別危害健康作業之勞工人數在一百人以上，或總勞工人數五百人以上者，雇主應依有科學根據之之採樣分析方法或運用定量推估模式，實施暴露評估。\n雇主應就前項暴露評估結果，依下列規定，定期實施評估：\n一、暴露濃度低於容許暴露標準二分之一之者，至少每三年評估一次。\n二、暴露濃度低於容許暴露標準但高於或等於其二分之一者，至少每年評估一次。\n三、暴露濃度高於或等於容許暴露標準者，至少每三個月評估一次。\n游離輻射作業不適用前二項規定。\n化學品之種類、操作程序或製程條件變更，有增加暴露風險之虞者，應於變更前或變更後三個月內，重新實施暴露評估。",
+          "sha256": "085b0911c11191a96eada4bbbd7e875c1e5142bc4d31832ba221131fcea7689c"
+        },
+        {
+          "article": "12",
+          "text": "本辦法自中華民國一百零四年一月一日施行。",
+          "sha256": "2157a9ab41ca438b2ef3080cd6a9c5fbf944b87d2a7bd4494d43d307c5c4bcbc"
+        }
+      ],
+      "related": [
+        {
+          "role": "Entry 1. Promulgation and commencement.",
+          "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=N0060070",
+          "acquiredAt": "2026-12-11T20:55:11Z",
+          "sizeBytes": 36307,
+          "sha256": "e56e6f9ee30273a0c638f20db0b01dbcf276da4911c6599759eb8df5871b7601"
+        }
+      ]
+    }
+  ]
+}

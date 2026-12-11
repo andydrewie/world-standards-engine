@@ -2,7 +2,7 @@
 
 **Start with a supplier’s proposed change to a process chemical at a Taiwan fab.** Imagine procurement has found an available substitute just as the current supply is running low. Quality has approved the supplier. Can operations introduce this formulation on this line for this customer? What could the team keep running while it waits?
 
-The answer can change even when the supplier stays the same. A new formulation can invalidate the safety data sheet or the production trial. A trial on a modified tool can introduce a firmware question. A customer can accept one revision and decline another. Procurement still needs to know how long the qualified stock will last. These are **hypothetical** events. Neither reference company is alleged to have proposed this change.
+The answer can change even when the supplier stays the same. A new formulation can call for a different safety data sheet or another production trial. A trial on a modified tool can introduce a firmware question. A customer can accept one revision and decline another. Procurement still needs to know how long the qualified stock will last. These are **hypothetical** events. Neither reference company is alleged to have proposed this change.
 
 ## Why this decision
 

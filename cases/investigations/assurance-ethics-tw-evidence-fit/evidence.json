@@ -30,7 +30,10 @@
       "umbrella": {
         "sourceId": "tsmc-sustainability-fy2025-en",
         "entityId": "tsmc-taiwan-issuer",
-        "period": ["2025-01-01", "2025-12-31"],
+        "period": [
+          "2025-01-01",
+          "2025-12-31"
+        ],
         "locator": "printed p. 236, DNV-2026-ASR-850652, “Scope and approach” and date block",
         "issuedOn": "2026-07-21",
         "reportId": "DNV-2026-ASR-850652",
@@ -47,7 +50,10 @@
       "underlying": {
         "sourceId": "wse.src.tw.assurance.tsmc-2025-ghg-statement",
         "entityId": "tsmc-taiwan-issuer",
-        "period": ["2025-01-01", "2025-12-31"],
+        "period": [
+          "2025-01-01",
+          "2025-12-31"
+        ],
         "boundaryId": "tsmc-dnv-2025-annex-a-39-sites-22-subsidiaries",
         "unit": "tCO2e",
         "locator": "PDF pp. 1–2, verification criteria and quantified totals, and Annex A",
@@ -81,14 +87,17 @@
           "zh-Hant": "2025 年溫室氣體揭露之母公司及全體合併子公司"
         },
         "basis": {
-          "en": "The issuer identifies third-party verification for the disclosed group data. The scoped originals have not been acquired.",
-          "zh-Hant": "發布者指出集團揭露資料經第三方查證，目前未取得相應查證意見原件。"
+          "en": "The issuer attributes the disclosed 435,398 tCO2e to GHG Protocol calculations for the parent and consolidated subsidiaries.",
+          "zh-Hant": "發行人說明，母公司及合併子公司所揭露之 435,398 公噸 CO₂e 依 GHG Protocol 計算。"
         }
       },
       "umbrella": {
         "sourceId": "umc-sustainability-assurance-fy2025",
         "entityId": "umc-taiwan-issuer",
-        "period": ["2025-01-01", "2025-12-31"],
+        "period": [
+          "2025-01-01",
+          "2025-12-31"
+        ],
         "locator": "PDF p. 1, engagement description; p. 2, “Limitations”; p. 4, signature",
         "issuedOn": "2026-06-02",
         "reportId": "SGS UMC FY2025 · signed 2026-06-02",
@@ -100,6 +109,43 @@
         "limitation": {
           "en": "For emissions assured by others, SGS checked transcription from the other source and did not check the underlying data back to source.",
           "zh-Hant": "對其他機構查證的排放資料，SGS 確認轉載，未回查原始排放資料。"
+        }
+      },
+      "underlying": {
+        "sourceId": "wse.src.tw.assurance.umc-2025-ghg-protocol-statement",
+        "entityId": "umc-taiwan-issuer",
+        "period": [
+          "2025-01-01",
+          "2025-12-31"
+        ],
+        "unit": "tCO2e",
+        "locator": "PDF pp. 1–2: basis, conclusion, total and terms; pp. 3–4: Appendix A rows 1–37",
+        "issuedOn": "2026-04-10",
+        "reportId": "C859095-2025-AG-TWN-DNV",
+        "provider": "DNV",
+        "procedure": "ISO 14064-3:2019",
+        "criteria": "GHG Protocol",
+        "level": "reasonable",
+        "subject": "scope1-emissions",
+        "direct": true,
+        "amount": "435398",
+        "basis": {
+          "en": "The opinion describes direct Scope 1 and Scope 2 verification at reasonable assurance. Scope 3 assurance is limited.",
+          "zh-Hant": "意見列明範疇一及二採直接查證並提供合理確信；範疇三採有限確信。"
+        },
+        "disclosures": {
+          "population": {
+            "en": "Operational control. Appendix A lists 37 numbered site/entity entries. The 26 named group entities can be reconciled to the FY2025 consolidation list. The exact site-to-inventory bridge for the public assertion remains unresolved.",
+            "zh-Hant": "採營運控制法。附錄 A 共列 37 筆場址或實體；其中 26 家集團實體可與 2025 年合併名單勾稽。公開聲明的場址與盤查範圍如何完全對應，仍待確認。"
+          },
+          "complete": {
+            "en": "The posted PDF has both opinion pages and both Appendix A pages. It refers to Appendices B and C, which are absent. The verification agreement is unavailable. Visible signatures appear on the opinion, with no embedded digital signature.",
+            "zh-Hant": "公開 PDF 含兩頁意見書及兩頁附錄 A；文中另提及附錄 B、C，但公開檔案未附。未取得查證合約。意見書可見簽名，未內嵌數位簽章。"
+          },
+          "terms": {
+            "en": "DNV describes the appendix as integral, ties validity to the engagement conditions and disclaims liability to relying parties. The public file does not establish permission for the proposed reliance.",
+            "zh-Hant": "DNV 指出附錄為不可分割之部分，效力取決於案件條件，並排除對信賴者的責任。公開檔案不足以確認本次擬議的信賴使用權限。"
+          }
         }
       }
     }

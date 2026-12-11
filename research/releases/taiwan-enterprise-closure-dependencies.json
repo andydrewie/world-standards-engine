@@ -1,0 +1,518 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "taiwan-enterprise-closure-dependencies",
+  "campaign": "taiwan-enterprise-campaign-v1",
+  "assessedPriorHead": "2e1dc25885d466223055b7eb8049c9e4cbb7f098",
+  "auditedAt": "2026-12-11",
+  "contract": "research/releases/taiwan-enterprise-campaign-v1.json",
+  "priorReleaseRecord": "research/releases/taiwan-enterprise-campaign-v1-results.json",
+  "taskQueue": "research/tasks.jsonl",
+  "scope": "Recheck the unchanged six-workflow research release, its published evidence, and release decisions. Prior outcomes and accepted task scope remain part of the record.",
+  "items": [
+    {
+      "id": "tw-recognized-editions",
+      "category": "external-authoritative-evidence",
+      "status": "partial",
+      "affectedConclusion": "Taiwan gate T4. Scoped statutory timing and endorsed-basis checks are accepted. The exact locally recognized FY2025 and FY2026 IFRS/IAS editions and first-cohort FY2026 IFRS S1 and S2 basis are unverified.",
+      "attemptedRoutes": [
+        {
+          "reference": "cases/taiwan/law/endorsement-evidence.json",
+          "outcome": "The designated SFB index and alternate home endpoint both returned explicit publisher security denials with HTTP 200. The TPEx and ARDF sources pointed back to those endpoints."
+        },
+        {
+          "reference": "cases/taiwan/law/endorsement-followup.json",
+          "outcome": "The published FSC order and enacted regulation identify the authoritative index but provide no schedule of editions. IFRS jurisdiction and issuer documents corroborate specific reporting bases and dates."
+        }
+      ],
+      "exactMissingInput": "Authorized period-matched official SFB inventories or written FSC designation for FY2025 and FY2026 Taiwan domestic financial reporting and the FY2026 first mandatory sustainability cohort. Require named editions, amendments, applicability dates, relief, early-adoption conditions, acquisition rights and authentic provenance.",
+      "resumptionAction": "Acquire through a newly authorized official path or receive the authority-issued records. Pin editions and review their date applicability before replay. Existing denials supply no basis to repeat the same requests.",
+      "taskIds": [
+        "WSE-048"
+      ],
+      "evidence": "cases/taiwan/law/edition-verification-requirements.json"
+    },
+    {
+      "id": "standards-acquisition-and-use",
+      "category": "rights",
+      "status": "externally-dependent",
+      "affectedConclusion": "Embedding or redistributing normative GRI, IFRS or other publisher-owned standards is outside the permissions verified for this research release. No operative GRI directional-reuse mapping is scored.",
+      "attemptedRoutes": [
+        {
+          "reference": "cases/investigations/gri-102-ifrs-s2-directional-reuse/research.json",
+          "outcome": "Issued GRI 102 and GRI 1 download requested email activation. No activation details were submitted. Research copies of named IFRS S2 and GHG Protocol publications and corroborating reports were pinned."
+        },
+        {
+          "reference": "https://www.ifrs.org/products-and-services/sustainability-products-and-services/ifrs-sustainability-licensing/",
+          "outcome": "Publisher licensing information identifies a licensing route for incorporating standards and taxonomies into third-party products, software or services.",
+          "observedAt": "2026-12-11T19:54:20Z",
+          "status": 200,
+          "sha256": "fa38301518dcf24badf986056706ff400f30ced48c9cc76c155dc3dbf3ac52bc"
+        },
+        {
+          "reference": "https://www.globalreporting.org/copyright/",
+          "outcome": "Publisher policy describes prior written permission and a dedicated software licensing program.",
+          "observedAt": "2026-12-11T19:54:21Z",
+          "status": 200,
+          "sha256": "1311c20c68e53095c9b50ca4f01b1a4f0943a38e91b3e871d4aa02efbb89e823"
+        },
+        {
+          "reference": "https://ghgprotocol.org/terms-use",
+          "outcome": "Publisher terms restrict reproduction, modification and public or commercial redistribution except where specifically licensed.",
+          "observedAt": "2026-12-11T19:54:22Z",
+          "status": 200,
+          "sha256": "f1f5c4493b34959d6f790f9c0c9edeee97afe37ae18678f7ef243e83b483d4cd"
+        }
+      ],
+      "exactMissingInput": "Authorized operative GRI 102 and GRI 1 copies and applicable editions of each relevant standard. Written permissions or explicitly applicable terms for proposed acquisition, software integration, hosting and redistribution. Taiwanese local application requires the separately tracked authority.",
+      "resumptionAction": "A maintainer or rights holder supplies approved copies and intended-use permissions or narrows the proposed use. Keep raw publisher content out of Git and scope any downstream rule work separately.",
+      "taskIds": [
+        "WSE-014",
+        "WSE-049"
+      ],
+      "evidence": "docs/SOURCES.md"
+    },
+    {
+      "id": "issuer-source-and-workspace-rights",
+      "category": "rights",
+      "status": "externally-dependent",
+      "affectedConclusion": "The research release makes original issuer evidence verifiable via citations, digests and scoped derived facts. It does not license republishing original reports, taxonomies, assurance PDFs or third-party reliance.",
+      "attemptedRoutes": [
+        {
+          "reference": "adapters/company_ixbrl/README.md",
+          "outcome": "Exact company Inline XBRL and taxonomy originals are provisioned to a private cache. Parser replay and offline validation are distinct from redistribution permission."
+        },
+        {
+          "reference": "cases/investigations/assurance-ethics-tw-evidence-fit/README.md",
+          "outcome": "Independently authored evidence metadata records the opinions and their described limits. Engagement authors and intended users are considered separately from inventory criteria."
+        }
+      ],
+      "exactMissingInput": "Publisher permission for each proposed redistribution or licensed software use. An applicable private engagement or authorized reliance terms naming the actual intended user and use, with applicable restrictions.",
+      "resumptionAction": "Ask the controlling issuer, verifier or rights holder only under explicit authorization. Preserve exact terms and scope before reuse in a relied-upon decision."
+    },
+    {
+      "id": "qualified-practitioner-reviews",
+      "category": "practitioner-review",
+      "status": "externally-dependent",
+      "affectedConclusion": "Machine-reviewed source fidelity and Lean replay support research. The published Taiwan reporting, acquisitions, facilities, assurance, and Japan local decisions have no named practitioner authorization for operational reliance.",
+      "attemptedRoutes": [
+        {
+          "reference": "runs/2026-12-11-taiwan-enterprise/source-review.json",
+          "outcome": "Independent machine review adjudicated scoped sources and corrected the facility commencement day. No practitioner review was arranged."
+        },
+        {
+          "reference": "research/releases/taiwan-v1-results.json",
+          "outcome": "The earlier reporting release separates software, evidence and practitioner verification."
+        }
+      ],
+      "exactMissingInput": "Identified independent and appropriately qualified Taiwan and Japan legal/reporting/assurance practitioners as applicable. Authorized engagement and source-scoped signed reviews naming accepted claims, applicability assumptions, unresolved questions, rights, dissent and date.",
+      "resumptionAction": "Maintainer or decision owner arranges the relevant review, archives the scope and decisions, then selects affected assessments for replay. Keep operational approval distinct from the research status.",
+      "taskIds": [
+        "WSE-015",
+        "WSE-050"
+      ]
+    },
+    {
+      "id": "issuer-approvals-and-group-filings",
+      "category": "private-company-evidence",
+      "status": "externally-dependent",
+      "affectedConclusion": "Issuer requirements and change impact evaluate the published instruments and selected dates. Actual satisfaction of board, audit-committee, assurance and filing prerequisites requires authenticated controls.",
+      "attemptedRoutes": [
+        {
+          "reference": "cases/taiwan/README.md",
+          "outcome": "Public issuer filings and threshold/cycle inputs were inspected. Selected training fixtures and dated reporting scenarios use explicit assumptions."
+        },
+        {
+          "reference": "cases/taiwan/companies/tsmc/company.json",
+          "outcome": "The company package lists unreviewed internal control and fiscal reporting approvals."
+        },
+        {
+          "reference": "cases/taiwan/companies/umc/company.json",
+          "outcome": "The company package lists analogous unreviewed internal records."
+        }
+      ],
+      "exactMissingInput": "Actual issuer/entity and reporting period, applicable thresholds, signed board and audit-committee approvals, assurance and filing records identifying the same fiscal package and timestamps.",
+      "resumptionAction": "Obtain authenticated records from the responsible company owner and compare them with the scoped statutory prerequisites. Any new official local edition independently follows WSE-048."
+    },
+    {
+      "id": "reporting-fact-scope-bridges",
+      "category": "private-company-evidence",
+      "status": "externally-dependent",
+      "affectedConclusion": "A declared financial-only reuse is supported where issuer, period, currency and boundaries fit. UMC’s sustainable-product revenue time series and TSMC’s Scope 1 GWP method series require evidence of comparable scope or method.",
+      "attemptedRoutes": [
+        {
+          "reference": "cases/taiwan/companies/README.md",
+          "outcome": "Original Form 20-F and issuer sustainability reports establish selected facts and document changed group population or measurement basis. Published facts do not themselves produce comparable prior amounts."
+        },
+        {
+          "reference": "cases/taiwan/reuse-rules.json",
+          "outcome": "Explicit modeled evidence gates reject unsupported reuse and wrong scope."
+        }
+      ],
+      "exactMissingInput": "UMC year-by-year source population and a restated/reconciled common-boundary KPI, or a justified bridge giving which subsidiaries and revenue are included. TSMC year-by-year method and a restated/reconciled Scope 1 series on like GWP factors. Give period, values, units, method, boundary and responsible review.",
+      "resumptionAction": "The issuer supplies or publishes an auditable bridge for the exact facts. Compare values and scope at the same requested knowledge date and replay fact reuse only where affected."
+    },
+    {
+      "id": "japan-site-applicability-and-permits",
+      "category": "private-company-evidence",
+      "status": "externally-dependent",
+      "affectedConclusion": "The Japan operation decision covers a hypothetical installation through selected Article 5 and 9 routes. Uncertain shortening requires review. Sectoral exclusion can settle the scoped question while leaving substitute authority open.",
+      "attemptedRoutes": [
+        {
+          "reference": "cases/taiwan/network/README.md",
+          "outcome": "Public records identify JASM and USJC relationships and selected statutory language. Public company presence does not establish any actual installation or permit."
+        },
+        {
+          "reference": "cases/taiwan/network/japan-change-evidence.json",
+          "outcome": "Dated e-Gov comparison distinguishes the operative edition and selected unchanged clauses."
+        }
+      ],
+      "exactMissingInput": "Actual local operator, exact site and competent authority, equipment classification, discharge destination, filing and formal acceptance timestamps, any signed shortening authority, applicable local ordinance or substitute filing route, approved configuration and private commercial approvals. Actual cross-border export classification and versioned product evidence where relevant.",
+      "resumptionAction": "The site owner and relevant local authority provide tied facts and approvals. Use those with the applicable national and local sources and relevant practitioner decisions."
+    },
+    {
+      "id": "taiwan-acquisition-private-controls",
+      "category": "private-company-evidence",
+      "status": "externally-dependent",
+      "affectedConclusion": "The issuer thresholds and scoped route are executable. The hypothetical acquisition can remain blocked or unresolved for related-party status, appraisal, chronology, corporate approvals, or disclosure evidence.",
+      "attemptedRoutes": [
+        {
+          "reference": "cases/investigations/corporate-governance-tw-related-party/README.md",
+          "outcome": "Tested exact threshold, established and unresolved event timing, documented exceptions, and occurrence effects when signing/payment is deferred."
+        },
+        {
+          "reference": "research/releases/taiwan-wse-024-results.json",
+          "outcome": "Complete raw-ledger screening and actual approvals were not established by the scenario. Other statutory routes were excluded by the frozen scope."
+        }
+      ],
+      "exactMissingInput": "Identified parties and relationship evidence, full qualifying lookback ledger, appraisals and opinion dates, transaction records with decisive time order, authoritative approval evidence and filing receipts. Supply facts selecting any Article 17/18, chair-approval or audit-committee alternative, Article 32 change/cancellation, holiday/extension, or additional disclosure route.",
+      "resumptionAction": "The owner supplies authenticated transaction and filing materials. Assess the scoped route and refer genuinely different requirements for separate authorized scope if the facts select them."
+    },
+    {
+      "id": "new-taipei-facility-site-and-authority",
+      "category": "private-company-evidence",
+      "status": "externally-dependent",
+      "affectedConclusion": "The New Taipei conversion workflow handles the ordinary scoped route, 499 m² and 500 m² exemption evidence, and the period-matched edition. Interim consent does not clear the final approval requirement.",
+      "attemptedRoutes": [
+        {
+          "reference": "cases/investigations/facilities-local-operations-tw-change-use/README.md",
+          "outcome": "Official operative materials and synthetic application statuses were verified."
+        },
+        {
+          "reference": "runs/2026-12-11-taiwan-enterprise/facility-commencement-incident.json",
+          "outcome": "Independent source review corrected the commencement date. Earlier effective periods, other authorities and sites remain outside this pinned route."
+        }
+      ],
+      "exactMissingInput": "Actual full-floor scope, use classification, address and competent authority, dated applicable instruments, exemption evidence, building/use permits, planning, fire and other records as required, plus final approval or official dated confirmation of absence. Supply orders and precise closure evidence where relevant.",
+      "resumptionAction": "Obtain authenticated site and regulator records. Confirm the applicable scope and edition before rerun. Prior and alternate-authority regimes require their own scoped authority research."
+    },
+    {
+      "id": "reference-only-foreign-and-alternative-routes",
+      "category": "scope-exclusion",
+      "status": "deferred",
+      "affectedConclusion": "Reference links for Vietnam, Germany/EU, Korea and other jurisdictions establish selected relationships or textual comparisons, rather than decision coverage. Japan Article 8 orders, groundwater routes and local ordinances and alternate Taiwan facility/acquisition routes stay outside the scoped release.",
+      "attemptedRoutes": [
+        {
+          "reference": "cases/taiwan/network/network-v1.json",
+          "outcome": "Regulatory edges identify sources and preserve reference-only roles and explicit unresolved inputs."
+        },
+        {
+          "reference": "research/releases/taiwan-enterprise-campaign-v1.json",
+          "outcome": "The frozen campaign fixes the six accepted workflow families."
+        }
+      ],
+      "exactMissingInput": "A separate authorized intake naming the exact actor, locality, activity, effective date and decision route. Operative local implementation, source rights and case-specific facts where a decision falls outside current coverage.",
+      "resumptionAction": "Keep reference edges and unresolved or non-applicable outcomes explicit. Open separate scoped work only when authorized and supported by a real intake."
+    },
+    {
+      "id": "supported-negative-outcomes",
+      "category": "legitimate-negative-assessment",
+      "status": "decided-within-scope",
+      "affectedConclusion": "The engine can reject population, period, criteria, currency, scope, unsupported permits or the requested use of a document. A negative outcome within an installed rule is an accepted research result.",
+      "attemptedRoutes": [
+        {
+          "reference": "runs/2026-12-11-taiwan-enterprise/workspace-final-score.json",
+          "outcome": "The frozen integrated cases distinguish adverse outcomes from evidence gaps. Original observations remain inspectable."
+        },
+        {
+          "reference": "runs/2026-12-11-taiwan-enterprise/facility-commencement-after.json",
+          "outcome": "May 13 and 14 require review and May 15 retains its scoped outcome. These cases do not reopen other operative editions."
+        }
+      ],
+      "exactMissingInput": null,
+      "resumptionAction": "Preserve the scored outcomes. Reassess only when the intended decision, source, authority, dated facts or requested evidence actually changes."
+    },
+    {
+      "id": "tw-acquisition-historical-filing-authority",
+      "category": "external-authoritative-evidence",
+      "status": "externally-dependent",
+      "affectedConclusion": "The WSE-024 Article 35 FY2025 parent-only denominators remain supported for the observed UTC snapshot. Exhaustive eligibility and availability at a separate contemporaneous Taiwan-local cutoff require an authoritative filing history.",
+      "attemptedRoutes": [
+        {
+          "reference": "cases/investigations/corporate-governance-tw-related-party/ISSUER_EVIDENCE.md",
+          "outcome": "The issuer report indexes and pinned Chinese balance sheets identify the FY2025 eligible files observed. Board dates and issuer observations are distinct from official filing receipts."
+        },
+        {
+          "reference": "https://mops.twse.com.tw/mops/",
+          "outcome": "HTTP 200 carried a publisher security denial. No repeat request.",
+          "observedAt": "2026-12-11T19:54:16Z",
+          "status": 200,
+          "bytes": 947,
+          "sha256": "b7766e9797d4764240bcb9f07503e2c429633e6c43dc5bce79da65df4827d7b5",
+          "publisherResponseId": "7641438225680381539"
+        },
+        {
+          "reference": "https://mops.twse.com.tw/mops/web/t164sb04",
+          "outcome": "HTTP 200 carried a publisher security denial. No repeat request.",
+          "observedAt": "2026-12-11T19:54:16Z",
+          "status": 200,
+          "bytes": 947,
+          "sha256": "14140e2eba38893765116102ea58dd0a027e9e73119365e3c851cfeb5a0260ae",
+          "publisherResponseId": "7641438225680381413"
+        },
+        {
+          "reference": "https://openapi.twse.com.tw/v1/swagger.json",
+          "outcome": "Publisher API inventory acquired and used to identify alternate public routes.",
+          "observedAt": "2026-12-11T19:54:16Z",
+          "status": 200,
+          "bytes": 309984,
+          "sha256": "6f47523aead8cf9da8bba6e9b511198eb1b491080c6cb2e20dda927cc31d8bac"
+        },
+        {
+          "reference": "https://openapi.twse.com.tw/v1/opendata/t187ap07_L_ci",
+          "outcome": "Only a 2026 Q3 balance-sheet snapshot dated ROC 1151211. It identifies no original filing receipt or full separate-statement history.",
+          "observedAt": "2026-12-11T19:54:28Z",
+          "status": 200,
+          "bytes": 897735,
+          "sha256": "9a4e3ffbbeaaf1192ac7eb0f3ae2689c62993af75404a9d43fc1768f1a0c978e"
+        },
+        {
+          "reference": "https://openapi.twse.com.tw/v1/opendata/t187ap04_L",
+          "outcome": "Material announcements for one day, ROC 1151210. It identifies no official historical filing inventory.",
+          "observedAt": "2026-12-11T19:54:28Z",
+          "status": 200,
+          "bytes": 209163,
+          "sha256": "ff4388304f4e2b6fc8da1d2bb4495cb39303c45adeeb3ce2f31df176ab2e2290"
+        },
+        {
+          "reference": "https://openapi.twse.com.tw/v1/opendata/t187ap31_L",
+          "outcome": "Request ended in HTTP 307 with publisher denial. No repeat request.",
+          "observedAt": "2026-12-11T19:54:28Z",
+          "status": 307,
+          "bytes": 947,
+          "sha256": "0886da9591fab630ef5c49ee095828e1b1481552647d00420120ef29f4abd0a3"
+        }
+      ],
+      "exactMissingInput": "Authorized MOPS or TWSE stamped historical inventory and publication or acceptance receipts for issuer codes 2330 and 2303. Include FY2025 parent-only filings and any competing, superseding or correcting qualifying separate reports through the specified Taiwan-local cutoff, with report type, timestamp and stable document identities.",
+      "resumptionAction": "Acquire the exchange archive or through an authorized official MOPS channel. Pin originals, reconcile eligibility under Article 35 and replay only the newly evidenced dates and scope.",
+      "taskIds": [
+        "WSE-024"
+      ]
+    },
+    {
+      "id": "umc-published-opinion-criteria-fit",
+      "category": "legitimate-negative-assessment",
+      "status": "decided-within-scope",
+      "affectedConclusion": "The UMC DNV C859095 option is blocked for the requested ISO 14064-1:2018 use. Its FY2025 direct reasonable-assurance verification states the same 435,398 tCO₂e Scope 1 amount. Its inventory criterion is the GHG Protocol, while ISO 14064-3:2019 describes verification procedure.",
+      "attemptedRoutes": [
+        {
+          "reference": "https://www.umc.com/en/Download/awards_and_certificates",
+          "outcome": "Official issuer certificate index links the GHG Protocol document. No separate matching ISO 14064-1:2018 inventory opinion was identified in the reviewed index."
+        },
+        {
+          "reference": "https://www.umc.com/upload/media/06_About/6_Certificates/9_Greenhouse_Gases_Emissions_Verification/GHG_Protocol.pdf",
+          "outcome": "Direct issuer download, independently acquired byte-identical. C859095-2025-AG-TWN-DNV is dated April 10, 2026. Visible signatures indicate endorsement. The PDF has no embedded digital signature. The source names GHG Protocol inventory criteria and ISO 14064-3:2019 verification procedure.",
+          "observedAt": "2026-12-11T19:53:48Z",
+          "status": 200,
+          "bytes": 634512,
+          "sha256": "456de428e5098876f1a60fa3e44787a2d945171ed23e3887792b6f91bd485900",
+          "pages": 4,
+          "locator": "Opinion pp. 1–2 and Appendix A rows 1–37"
+        },
+        {
+          "reference": "https://www.umc.com/en/Html/climate-strategy-and-action",
+          "status": 200,
+          "observedAt": "2026-12-11T19:54:51Z",
+          "outcome": "Issuer describes other environmental mechanisms without linking a different verification opinion."
+        }
+      ],
+      "exactMissingInput": null,
+      "resumptionAction": "Keep the criteria mismatch for this opinion and exact request. If another authentic opinion is supplied, verify its criteria and all remaining evidence facets in a separate dated assessment.",
+      "taskIds": [
+        "WSE-027"
+      ],
+      "evidence": "runs/2026-12-11-taiwan-enterprise-closure/umc-source-review.json"
+    },
+    {
+      "id": "umc-opinion-appendix-population",
+      "category": "private-company-evidence",
+      "status": "externally-dependent",
+      "affectedConclusion": "The published Appendix A enumerates 11 parent-site groups and 26 subsidiary rows. All listed subsidiary identities were corroborated by FY2025 consolidated financial Note 4(1)(2). This still leaves an exact emissions-site-to-consolidated-report crosswalk unverified. The independent inventory criteria mismatch is settled.",
+      "attemptedRoutes": [
+        {
+          "reference": "https://www.umc.com/upload/media/06_About/6_Certificates/9_Greenhouse_Gases_Emissions_Verification/GHG_Protocol.pdf",
+          "outcome": "All four public pages are present, with Appendix A rows 1–37. Referenced Appendices B and C and the underlying verification agreement are absent from the public download."
+        },
+        {
+          "reference": "cases/investigations/assurance-ethics-tw-evidence-fit/evidence.json",
+          "outcome": "The selected public assertion states the UMC parent and FY2025 consolidated subsidiaries. The source records distinguish a looser corporate entity alignment from an exact site-inclusion crosswalk."
+        }
+      ],
+      "exactMissingInput": "A period-matched issuer or verifier crosswalk tying the Appendix A sites and facilities to the exact selected consolidation population, emissions ledger, and the amount represented. Referenced annexes and the verification agreement are separate inputs to any broader evidence conclusion.",
+      "resumptionAction": "Request the scoped crosswalk and related documents from the issuer or verifier under explicit authorization. Record boundary support separately from the existing inventory criteria mismatch.",
+      "taskIds": [
+        "WSE-027"
+      ]
+    },
+    {
+      "id": "umc-opinion-intended-reliance",
+      "category": "rights",
+      "status": "externally-dependent",
+      "taskIds": [
+        "WSE-027"
+      ],
+      "affectedConclusion": "The public UMC DNV opinion can be inspected as source evidence. It establishes no affirmative intended-user permission for operational reliance.",
+      "attemptedRoutes": [
+        {
+          "reference": "https://www.umc.com/upload/media/06_About/6_Certificates/9_Greenhouse_Gases_Emissions_Verification/GHG_Protocol.pdf",
+          "outcome": "The opinion ties its scope to supplied information and engagement terms. Its appendix is integral. Nonfulfillment of the verification agreement may invalidate it. DNV disclaims liability to relying or acting parties."
+        }
+      ],
+      "exactMissingInput": "Applicable engagement terms or authenticated written authorization from the appropriate issuer or verifier naming the relying user, decision and permitted use. Confirm applicable publisher rights before sharing any additional raw documents.",
+      "resumptionAction": "Obtain the necessary permissions through an authorized engagement. Keep rights and practitioner review separate from the existing known criteria mismatch."
+    },
+    {
+      "id": "project-code-license",
+      "category": "rights",
+      "status": "maintainer-decision",
+      "affectedConclusion": "The project-wide code license has not been selected. The identified CycloneDX vendor license and separate publisher restrictions continue to govern their respective artifacts.",
+      "attemptedRoutes": [
+        {
+          "reference": "docs/REPOSITORY_SETUP.md#github-metadata-and-licensing",
+          "outcome": "Repository setup documents the undecided project license and acknowledges separately licensed vendor material."
+        }
+      ],
+      "exactMissingInput": "A maintainer decision naming the license for original project code and materials, with the scope and any required inbound attribution reviewed.",
+      "resumptionAction": "Record and publish a license only after the maintainer makes that decision. Preserve third-party terms and use boundaries."
+    },
+    {
+      "id": "assurance-regulatory-adoption-and-eligibility",
+      "category": "external-authoritative-evidence",
+      "status": "externally-dependent",
+      "taskIds": [
+        "WSE-027",
+        "WSE-048",
+        "WSE-050"
+      ],
+      "affectedConclusion": "A verified public opinion supports the precise facts and engagement terms it covers. That source-based result makes no determination of whether Taiwan adopts those terms or accepts the verifier for a specific statutory purpose.",
+      "attemptedRoutes": [
+        {
+          "reference": "cases/investigations/assurance-ethics-tw-evidence-fit/bundle.json",
+          "outcome": "Public opinions and issuer publications were assessed for evidence fit. The scope and rights records keep legal adoption and provider eligibility separate."
+        },
+        {
+          "reference": "cases/taiwan/law/edition-verification-requirements.json",
+          "outcome": "Dated local standards adoption remains a separate authoritative dependency."
+        }
+      ],
+      "exactMissingInput": "The operative Taiwan adoption instrument or written authority designation for the relevant assurance requirement, edition, issuer, reporting dates and disclosure purpose, including applicable provider eligibility criteria and any evidence satisfying them.",
+      "resumptionAction": "Acquire the applicable authority and provider evidence through authorized routes. Have a qualified practitioner review the specific legal and assurance question before making a domestic compliance claim."
+    },
+    {
+      "id": "main-publication-decision",
+      "category": "release-authorization",
+      "status": "maintainer-decision",
+      "taskIds": [
+        "WSE-056"
+      ],
+      "affectedConclusion": "The existing reviewed research release is available in draft PR #1. The public default main branch at 569c2b94c3c0d92df9cdca203e4b6d9828b77d7b displays the earlier README and does not contain the reviewed release.",
+      "attemptedRoutes": [
+        {
+          "reference": "https://github.com/andydrewie/world-standards-engine/pull/1",
+          "outcome": "Observed the existing open draft and its exact branch. The initial closure checkpoint 2e1dc25 passed both its GitHub checks."
+        },
+        {
+          "reference": "https://github.com/andydrewie/world-standards-engine/tree/main",
+          "outcome": "Inspected the actual GitHub rendering of the default-branch README independently of the draft branch."
+        }
+      ],
+      "exactMissingInput": "Explicit maintainer release decision to retain draft or mark the reviewed PR ready and merge its verified head into main under the repository policy.",
+      "resumptionAction": "Use the existing draft as the reviewed branch. If authorized, apply the release decision after verifying the published final-head CI and recheck main and its rendered README."
+    },
+    {
+      "id": "repository-social-preview-setting",
+      "category": "release-authorization",
+      "status": "maintainer-decision",
+      "taskIds": [
+        "WSE-054",
+        "WSE-056"
+      ],
+      "affectedConclusion": "The social-preview PNG is committed and available for the intended repository setting. GitHub reports usesCustomOpenGraphImage=false and uses an automatic preview.",
+      "attemptedRoutes": [
+        {
+          "reference": "docs/media/README.md",
+          "outcome": "The repository asset and rights-aware publication metadata are present."
+        },
+        {
+          "reference": "https://github.com/andydrewie/world-standards-engine",
+          "outcome": "GitHub repository metadata confirmed the automatic image. The supported CLI and connector expose no upload operation for a custom social preview."
+        }
+      ],
+      "exactMissingInput": "A maintainer decision to use docs/media/taiwan-enterprise-social.png as the repository-wide social preview and an authorized administrator GitHub settings session.",
+      "resumptionAction": "If approved, upload that PNG in GitHub repository settings under Social preview. Verify usesCustomOpenGraphImage and the resulting live Open Graph image."
+    }
+  ],
+  "deferredQueue": {
+    "previouslyReady": [
+      "WSE-025",
+      "WSE-026",
+      "WSE-028",
+      "WSE-029",
+      "WSE-030",
+      "WSE-031",
+      "WSE-032",
+      "WSE-033",
+      "WSE-034",
+      "WSE-035",
+      "WSE-036",
+      "WSE-037",
+      "WSE-038",
+      "WSE-040"
+    ],
+    "broaderExternalBlockers": [
+      "WSE-014",
+      "WSE-015"
+    ],
+    "activeCampaignExternalBlockers": [
+      "WSE-048",
+      "WSE-049",
+      "WSE-050"
+    ],
+    "boundary": "The global leads retain their original questions, owners, readiness, and prerequisite graph. They are deferred from this release and require separate prioritization."
+  },
+  "completedIndependentResearch": [
+    {
+      "work": "Acquire, fingerprint and independently compare the public UMC opinion against the frozen assertion.",
+      "outcome": "Public opinion located and adjudicated. The GHG Protocol inventory criterion makes it a known negative for the exact ISO 14064-1:2018 request.",
+      "items": [
+        "umc-published-opinion-criteria-fit",
+        "umc-opinion-appendix-population",
+        "umc-opinion-intended-reliance"
+      ]
+    },
+    {
+      "work": "Check permitted official alternate routes for the existing WSE-024 filing-history limitation.",
+      "outcome": "Current snapshots identified and separated from the unavailable authoritative historic filing receipts.",
+      "items": [
+        "tw-acquisition-historical-filing-authority"
+      ]
+    },
+    {
+      "work": "Recheck publicly readable publisher-use terms and reconcile the existing research queue.",
+      "outcome": "Exact permission requirements recorded, and the 14 unrelated leads explicitly deferred with their original readiness preserved.",
+      "items": [
+        "standards-acquisition-and-use",
+        "reference-only-foreign-and-alternative-routes"
+      ]
+    }
+  ]
+}

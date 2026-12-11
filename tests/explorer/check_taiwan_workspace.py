@@ -21,6 +21,8 @@ REPORTING = "regulatory-change"
 REUSE = "fact-reuse"
 FINAL_APPROVAL = "tw.fac.use.final-approval"
 ASSURANCE_PERIOD = "tw.assurance.period"
+ASSURANCE_CRITERIA = "tw.assurance.criteria"
+UMC_OPINION = "wse.src.tw.assurance.umc-2025-ghg-protocol-statement"
 BLOCKED = "blocked-under-assessed-rules"
 READY = "ready-within-assessed-scope"
 
@@ -161,6 +163,21 @@ def desktop(browser, url, images):
     matches(rejected.status, 400, "The API rejects an unsupported scoped input choice")
     if "permitRecord" not in rejected.json()["error"]:
         raise RuntimeError("The input validation error does not identify the bad field.")
+
+    _select(page, "workflow", ASSURANCE, company="umc", workflow=ASSURANCE)
+    opinion = _select(page, "variant", "underlying", company="umc", workflow=ASSURANCE, variant="underlying")
+    matches(opinion["status"], BLOCKED, "UMC's public opinion uses GHG Protocol inventory criteria")
+    matches(_finding(opinion, ASSURANCE_CRITERIA)["evaluation"], "blocked", "Exact inventory-criteria mismatch")
+    matches(_finding(opinion, "tw.assurance.boundary")["evaluation"], "unresolved", "Exact site coverage remains open")
+    _trace_and_brief(page, opinion, "UMC", "en", group_id="statement", row_id="engagement-criteria")
+    expect(page.get_by_text("Terms for use and reliance", exact=True)).to_be_visible()
+    page.locator('[data-workspace-row="engagement-criteria"]').scroll_into_view_if_needed()
+    screenshot(page, images, "taiwan-umc-ghg-protocol-desktop.png")
+    earlier = _request(page, lambda: page.locator("#tw-knowledge-date").fill("2026-12-10"), company="umc",
+                       workflow=ASSURANCE, variant="underlying")
+    matches(earlier["status"], "review-required", "The UMC opinion had yet to enter the evidence snapshot")
+    if UMC_OPINION in earlier["provenance"]["sources"]:
+        raise RuntimeError("The UMC opinion leaked into an earlier evidence snapshot.")
     matches(errors, [], "Taiwan workspace desktop browser errors")
     page.close()
 

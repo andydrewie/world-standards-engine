@@ -37,7 +37,7 @@ python -m wse --company tsmc --workflow facility-change-of-use --variant baselin
   --brief /tmp/wse-facility-change-zh.md
 ```
 
-**Assurance evidence fit** evaluates support for one requested Scope 1 assertion. TSMC's published underlying verification opinion supports its own scoped FY2025 assertion. Its fit becomes **Blocked under assessed rules** when the request changes to FY2024. UMC's underlying-opinion choice gives **Review required** because the exact signed opinion for its assertion was unavailable in the reviewed public material. The investigation and brief retain the engagement scope and rights limits. [Investigation](../cases/investigations/assurance-ethics-tw-evidence-fit/README.md) · [Source and rule bundle](../cases/investigations/assurance-ethics-tw-evidence-fit/bundle.json)
+**Assurance evidence fit** evaluates support for one requested Scope 1 assertion. TSMC’s published underlying verification opinion supports its own scoped FY2025 assertion. A request for FY2024 is blocked. UMC’s published DNV opinion uses GHG Protocol inventory criteria, which blocks the requested ISO 14064-1:2018 fit even though the FY2025 amount and assurance level match. The exact site-to-inventory bridge and full engagement terms remain open. A knowledge cutoff before the PDF was inspected still requires review. [Investigation](../cases/investigations/assurance-ethics-tw-evidence-fit/README.md) · [Source and rule bundle](../cases/investigations/assurance-ethics-tw-evidence-fit/bundle.json)
 
 ```sh
 python -m wse --company tsmc --workflow assurance-evidence-fit --variant underlying \

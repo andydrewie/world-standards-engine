@@ -27,7 +27,7 @@ Use either issuer configuration to see what changes as you switch the evidence s
 | Cross-border operation | What approvals or evidence are still needed for a hypothetical installation at a disclosed Japanese site? |
 | Related-party acquisition | What valuation, approval, filing, and record duties apply to the hypothetical asset purchase? |
 | Facility change of use | Can a hypothetical 500 m² New Taipei warehouse floor be used as an office? [Local requirements and evidence](cases/investigations/facilities-local-operations-tw-change-use/README.md) |
-| Assurance evidence fit | Does the selected opinion cover the exact FY2025 Scope 1 assertion? [Engagement scope and evidence](cases/investigations/assurance-ethics-tw-evidence-fit/README.md) |
+| Assurance evidence fit | Does the opinion support the exact FY2025 Scope 1 assertion? The UMC opinion uses GHG Protocol inventory criteria, so the modeled ISO 14064-1:2018 request is blocked. [Engagement scope and evidence](cases/investigations/assurance-ethics-tw-evidence-fit/README.md) |
 
 ![Live Taiwan workspace evaluating UMC's hypothetical related-party acquisition](docs/media/taiwan-acquisition-explorer.png)
 

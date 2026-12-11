@@ -69,8 +69,9 @@ def _select(record, criteria, variant, registry):
         original = record.get(key)
         if original is None:
             return None
+        source = registry[original["sourceId"]]
         return {**original, "period": tuple(original["period"]),
-                "knownBy": registry[original["sourceId"]]["knownBy"]}
+                "knownBy": source["knownBy"], "sourceVersion": source["version"]}
     if variant == "missing-evidence":
         return None
     return _example(record, criteria, variant)
@@ -106,7 +107,7 @@ def _claims(states, company_id, known, action, evidence_mode, candidate=None):
     candidate = candidate or {}
     return mapped_claims(evidence_mode, {"state": "available", "facts": facts}, companyId=company_id,
                          actionDate=action, reportedAt=candidate.get("issuedOn"), knownBy=known, sourceId=candidate.get("sourceId"),
-                         sourceVersion="1.0.0" if candidate.get("sourceId") else None,
+                         sourceVersion=candidate.get("sourceVersion"),
                          statementId=candidate.get("reportId"), locator=candidate.get("locator"))
 
 
@@ -145,6 +146,11 @@ def _statement_rows(candidate, variant):
     kind = "public-evidence" if source else "hypothetical"
     description = candidate.get("limitation", candidate.get("basis"))
     level = {"reasonable": _pair("Reasonable", "合理確信"), "limited": _pair("Limited", "有限確信")}
+    disclosure_labels = {
+        "population": ("Opinion population and correspondence", "意見涵蓋母體及對應"),
+        "complete": ("Published document completeness", "公開文件完整性"),
+        "terms": ("Terms for use and reliance", "使用與信賴條款"),
+    }
     return [
         _row("document", "Supporting document", "支持文件", _display(candidate["reportId"]), kind, source),
         _row("issuer", "Verifier", "查證機構", _display(candidate["provider"]), kind, source),
@@ -158,6 +164,8 @@ def _statement_rows(candidate, variant):
                 _display(candidate["criteria"]), kind, source)] if "criteria" in candidate else []),
         *([_row("document-locator", "Document locator", "文件定位", _display(candidate["locator"]), kind, source)]
           if "locator" in candidate else []),
+        *[_row(f"engagement-{key}", *disclosure_labels[key], value, kind, source)
+          for key, value in candidate.get("disclosures", {}).items()],
     ]
 
 

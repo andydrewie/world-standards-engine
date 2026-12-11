@@ -7,7 +7,7 @@ from pathlib import Path
 from wse.records import ROOT, canonical, digest, load
 from wse.taiwan import assess, decision_brief
 
-LOCK = ROOT / "research/benchmark/taiwan-enterprise-workspace-v1.json"
+LOCK = ROOT / "research/benchmark/taiwan-enterprise-workspace-v2.json"
 
 
 def score(lock=LOCK):
@@ -55,12 +55,22 @@ def score(lock=LOCK):
                 errors.append(f'Missing versioned source for {finding["ruleId"]}')
         if not any(row["kind"] == "source" for row in result["dependencies"]):
             errors.append("No source dependencies on a scoped result")
+        bound_sources = {row["id"] for row in result["dependencies"] if row["kind"] == "source"}
+        for identifier in expected.get("boundSourceIds", []):
+            if identifier not in bound_sources or sources[identifier]["decisionUse"] != "bound-evidence":
+                errors.append(f"Expected bound source {identifier}")
+        for identifier in expected.get("unboundSourceIds", []):
+            if identifier in bound_sources or identifier in sources:
+                errors.append(f"Unexpected source at the assessment cutoff {identifier}")
         sem = result["evaluator"]
         for language in ("en", "zh-Hant"):
             brief = decision_brief(result, language)
             heading = result["evidence"]["workspace"]["title"][language]
             if heading not in brief or sem["binarySha256"] not in brief or sem["inputSha256"] not in brief or "https://" not in brief:
                 errors.append(f"Incomplete {language} brief trace")
+            for identifier in expected.get("boundSourceIds", []):
+                if identifier in sources and sources[identifier]["url"] not in brief:
+                    errors.append(f"Missing {language} brief link for {identifier}")
         replay = canonical(result) == canonical(assess(*args))
         if not replay:
             errors.append("Different replay")

@@ -9,8 +9,8 @@ from wse.taiwan import assess, decision_brief
 
 def main():
     folder = Path(__file__).resolve().parent
-    raw = (folder / "expected-cases.json").read_bytes()
-    expected_digest = (folder / "expected-cases.sha256").read_text().strip()
+    raw = (folder / "expected-cases-v2.json").read_bytes()
+    expected_digest = (folder / "expected-cases-v2.sha256").read_text().strip()
     if hashlib.sha256(raw).hexdigest() != expected_digest:
         raise ValueError("WSE-027 frozen expectation digest disagrees with its lock")
     cases = json.loads(raw)["cases"]

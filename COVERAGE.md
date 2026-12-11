@@ -44,7 +44,7 @@ The older standalone scenarios have their own profiles. Review the [company sour
 | Executable rule declarations | 47 unique declarations. 35 in the company workbench and 12 in the [standalone package](catalog/rule-packs.json). |
 | Workflow families | 6 shared company workflows with 41 workflow-specific presets. |
 | Standalone scenarios | 5 named questions across 3 selectable profiles. |
-| Rule source records | 39 unique source versions across the executable packages. 35 identify acquired bytes by SHA-256. |
+| Rule source records | 40 unique source versions across the executable packages. 36 identify acquired bytes by SHA-256. |
 | Versioned rule interpretations | 48 unique records. 22 name a machine reviewer and 0 name a practitioner reviewer. |
 | Checked proof declarations | 12 general evaluator and statutory-cap properties recorded at `cb99994`. [Retained verification manifest](runs/2026-12-11-taiwan-acquisition/manifest.json) |
 | XBRL | WSE xBRL-JSON input and output. The workbench replays pinned TSMC and UMC FY2025 Inline XBRL extracts. The issued profiles support provisioned offline Arelle validation. |

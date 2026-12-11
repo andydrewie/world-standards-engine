@@ -473,6 +473,7 @@ def assess(company_id, workflow_id, overrides=None):
             "sources": {
                 identifier: {**source, "decisionUse": "bound-evidence" if identifier in source_refs else "registry-reference"}
                 for identifier, source in sources.items()
+                if source.get("assessmentVisibility") != "bound-only" or identifier in source_refs
             },
             "interpretations": interpretations, "review": reviews, "rules": by_rule,
         },

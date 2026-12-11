@@ -46,7 +46,7 @@ This hypothetical acquisition evaluates selected Taiwanese gates for existing re
   - Verify the required evidence, the applicable scope, and any open interpretation.
   - wse.src.tw.fsc.acquisition-disposal.20250724 · Article 5 paragraph 1(2)–(3), Article 9 paragraph 1(2), Article 12, Article 31 paragraph 2
 
-### Defer the acquisition and collect evidence · Ready within assessed scope
+### Defer signing and payment while addressing existing duties · Ready within assessed scope
 - TW · Related-party valuation support at 10% of issuer assets — Does not apply
   - wse.src.tw.fsc.acquisition-disposal.20250724 · Article 4(3), Article 5, Article 12, Article 14, Article 31 paragraph 2, Article 35 paragraph 1
   - wse.src.tw.fsc.issuer-financial-reporting.related-party · Article 18
@@ -146,4 +146,4 @@ Transaction terms · 678a8a0e46420a9da05f587b546e7d0850c0c927bca3d319520b9f03fc3
 
 Lean SHA-256 d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e
 
-Evaluator input SHA-256 10bbe6315126b047ea76217de6db03b1b046400755fbaf84159e009ad8d1688c
+Evaluator input SHA-256 3074a54a9e62b77a13cdbe87035bcbed13021fca491ae34d3c23c298d943017e

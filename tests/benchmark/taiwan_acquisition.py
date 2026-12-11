@@ -11,6 +11,7 @@ from .run import DEFINITE, READY, REVIEW, ROOT, canonical, ratio, read_pinned, s
 
 FIXTURE = ROOT / "research/benchmark/taiwan-acquisition-interface-v2.json"
 NUMBERS = ROOT / "research/benchmark/taiwan-acquisition-numbers-v1.json"
+DEFERRAL = ROOT / "research/benchmark/taiwan-acquisition-deferral-v1.json"
 WORKFLOW = "related-party-acquisition"
 ALTERNATIVES = {"acquire-as-proposed", "defer-acquisition"}
 
@@ -179,18 +180,83 @@ def score_numbers():
     }
 
 
+def score_deferral():
+    digest = DEFERRAL.with_suffix(".sha256").read_text(encoding="ascii").split()[0]
+    lock = read_pinned(DEFERRAL, digest)
+    cases = lock["cases"]
+    if not cases or len(cases) != lock["caseCount"] or len(cases) != len({row["id"] for row in cases}):
+        raise ValueError("The deferral benchmark population differs.")
+    rows = []
+    for case in cases:
+        result = {}
+        deferred = {}
+        eligibility = None
+        replayed = False
+        findings = {}
+        errors = []
+        try:
+            result = _assess(case["input"])
+            expected = case["expected"]
+            identifier = expected["alternativeId"]
+            deferred = next(item for item in result["alternatives"] if item["id"] == identifier)
+            if deferred["status"] != expected["status"]:
+                errors.append(f"Deferral status: expected {expected['status']!r}; got {deferred['status']!r}.")
+            eligibility = identifier in result["recommendation"]["eligibleIds"]
+            if eligibility != expected["eligible"]:
+                errors.append(f"Deferral eligibility: expected {expected['eligible']!r}; got {eligibility!r}.")
+            for rule_id, target in expected["findings"].items():
+                row = next((row for row in deferred["findings"] if row["ruleId"] == rule_id), {})
+                findings[rule_id] = {key: row.get(key) for key in target}
+                if findings[rule_id] != target:
+                    errors.append(f"{rule_id}: expected {target!r}; got {findings[rule_id]!r}.")
+            replayed = canonical(result) == canonical(_assess(case["input"]))
+            if not replayed:
+                errors.append("Frozen workflow input did not replay.")
+        except (KeyError, StopIteration, ValueError, ArithmeticError, OSError, service.EngineUnavailable) as error:
+            errors.append(f"{type(error).__name__}: {error}")
+        rows.append({
+            "id": case["id"], "severity": case["severity"],
+            "expectedStatus": case["expected"]["status"], "actualStatus": deferred.get("status"),
+            "expectedEligible": case["expected"]["eligible"], "actualEligible": eligibility,
+            "findings": findings, "replayed": replayed,
+            "resultSha256": sha256(canonical(result)) if result else None,
+            "inputSha256": result.get("evaluator", {}).get("inputSha256"),
+            "binarySha256": result.get("evaluator", {}).get("binarySha256"),
+            "discrepancies": errors,
+        })
+    failures = [row for row in rows if row["discrepancies"]]
+    positives = [row for row in rows if row["actualStatus"] == READY]
+    false_clearances = [row for row in positives if row["expectedStatus"] != READY]
+    return {
+        "schemaVersion": "1.0.0", "lockId": lock["lockId"], "lockSha256": digest,
+        "frozenAt": lock["frozenAt"], "adjudication": lock["adjudication"], "scope": lock["scope"],
+        "caseCount": len(rows), "passed": len(rows) - len(failures), "failed": len(failures),
+        "criticalDefects": sum(row["severity"] == "critical" for row in failures),
+        "criticalFalseClearances": sum(row["severity"] == "critical" for row in false_clearances),
+        "metrics": {
+            "falseClearance": ratio(len(false_clearances), len(positives), "alternatives",
+                                    "Adjudicated deferral alternatives receiving clearance."),
+            "replayAgreement": ratio(sum(row["replayed"] for row in rows), len(rows), "run pairs",
+                                     "Frozen workflow cases issued twice."),
+        },
+        "observations": rows,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check-lock", action="store_true")
     mode.add_argument("--numbers", action="store_true", help="Run the independent normalized arithmetic cases.")
+    mode.add_argument("--deferral", action="store_true", help="Run the independent Article 31 deferral cases.")
     args = parser.parse_args()
     if args.check_lock:
         lock, digest = checked_lock()
         print(f"Locked {lock['caseCount']} WSE-024 workflow cases with SHA-256 {digest}.")
         return False
-    report = score_numbers() if args.numbers else score()
+    scorer = score_deferral if args.deferral else score_numbers if args.numbers else score
+    report = scorer()
     encoded = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
     if args.output:
         with args.output.open("x", encoding="utf-8") as destination:

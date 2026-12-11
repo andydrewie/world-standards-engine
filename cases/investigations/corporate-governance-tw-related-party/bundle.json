@@ -661,8 +661,17 @@
                     "key": "tw.issuer.publiclyIssuedSecurities"
                   },
                   {
-                    "op": "fact",
-                    "key": "tw.acquire.proposed"
+                    "op": "any",
+                    "args": [
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.proposed"
+                      },
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.occurred"
+                      }
+                    ]
                   },
                   {
                     "op": "any",
@@ -777,8 +786,17 @@
             "key": "tw.issuer.publiclyIssuedSecurities"
           },
           {
-            "op": "fact",
-            "key": "tw.acquire.proposed"
+            "op": "any",
+            "args": [
+              {
+                "op": "fact",
+                "key": "tw.acquire.proposed"
+              },
+              {
+                "op": "fact",
+                "key": "tw.acquire.occurred"
+              }
+            ]
           },
           {
             "op": "any",
@@ -1341,7 +1359,7 @@
     },
     {
       "id": "wse.int.tw.acq.art31.disclosure",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "title": "Public announcement and filing on the designated site",
       "titleZh": "事實發生即日起算二日內公告申報",
       "ruleId": "tw.acq.art31.disclosure",
@@ -1357,10 +1375,11 @@
         }
       ],
       "proposition": "Plan, or if the occurrence has happened, verify public announcement and filing on the FSC-designated site within two days counting the occurrence day as day one.",
-      "applicability": "All scoped related real-property purchases and related operating-equipment purchases reaching any Article 31 paragraph 1(1) threshold.",
+      "applicability": "All scoped related real-property purchases and related operating-equipment purchases reaching any Article 31 paragraph 1(1) threshold. An established occurrence remains in scope when the alternative defers the later acquisition.",
       "conditions": [
         "Use the earliest statutory occurrence event, including a matching board resolution or other act fixing the parties and amount, and account for the specific competent-authority approval case where applicable.",
-        "A future plan records its evidence needs and reporting schedule. Once occurrence is established, require the exact filing acknowledgement."
+        "A future plan records its evidence needs and reporting schedule. Once occurrence is established, require the exact filing acknowledgement.",
+        "A deferral preserves the known occurrence and any matching filing receipt. If the prior occurrence is unresolved, the applicable reporting question remains unresolved."
       ],
       "exceptions": [
         "Prior announced portions may be excluded from the Article 31 aggregation where documented. Appraisal and approval exclusions use different legal predicates.",
@@ -1393,7 +1412,7 @@
     },
     {
       "id": "wse.int.tw.acq.art31.records",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "title": "Five-year supporting record retention",
       "titleZh": "交易契約及相關紀錄至少保存五年",
       "ruleId": "tw.acq.art31.records",
@@ -1408,9 +1427,10 @@
         }
       ],
       "proposition": "Maintain the transaction contracts, minutes, registers, appraisal reports and related professional opinions for at least five years unless another law specifies otherwise.",
-      "applicability": "Scoped acquisition evidence for publicly issuing companies outside the Article 33 state enterprise route. The record duty is independent of the related-party filing trigger.",
+      "applicability": "Scoped acquisition evidence for publicly issuing companies outside the Article 33 state enterprise route. The record duty is independent of the related-party filing trigger. An established occurrence remains in scope when the alternative defers the later acquisition.",
       "conditions": [
-        "Capture the planned retention period, covered records, and responsible recordkeeping owner."
+        "Capture the planned retention period, covered records, and responsible recordkeeping owner.",
+        "A deferral preserves the recordkeeping assessment for an established occurrence."
       ],
       "exceptions": [
         "A different retention rule established by other law requires separate assessment."

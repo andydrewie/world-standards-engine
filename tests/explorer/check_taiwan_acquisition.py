@@ -19,6 +19,7 @@ WORKFLOW = "related-party-acquisition"
 INITIAL_WORKFLOW = "regulatory-change"
 ORDINARY_APPROVAL = "tw.acq.art15.ordinary-approval"
 SHAREHOLDER_APPROVAL = "tw.acq.art15.shareholders"
+DISCLOSURE = "tw.acq.art31.disclosure"
 FIXED_APPROVAL_THRESHOLD = '[data-acquisition-row="tw.acquire.approval.fixed300m"]'
 AUTHORITY = re.compile(r"^https://law\.fsc\.gov\.tw/.*FL021987")
 
@@ -139,6 +140,20 @@ def desktop(browser, url, images):
     brief = _brief(page, "UMC")
     if not re.search("hypothetical", brief, re.IGNORECASE) or ORDINARY_APPROVAL not in brief:
         raise RuntimeError("The English brief omits the hypothetical qualifier or the scoped approval trace.")
+
+    late = _select(page, "variant", "late-disclosure", company="umc", workflow=WORKFLOW, variant="late-disclosure")
+    for option in late["alternatives"]:
+        matches(option["status"], "conditional", f"Late disclosure leaves {option['id']} conditional")
+    deferred = next(option for option in late["alternatives"] if option["id"] == "defer-acquisition")
+    disclosure = next(finding for finding in deferred["findings"] if finding["ruleId"] == DISCLOSURE)
+    matches(disclosure["applicability"], "applicable", "Deferral retains the past disclosure trigger")
+    matches(disclosure["evaluation"], "condition-unmet", "Deferral retains the late disclosure condition")
+    expect(page.locator('[data-alternative] > .badge[data-state="ready-within-assessed-scope"]')).to_have_count(0)
+    deferral_card = page.locator('[data-alternative="defer-acquisition"]')
+    expect(deferral_card.locator(":scope > .badge")).to_have_attribute("data-state", "conditional")
+    deferral_card.locator("summary").click()
+    expect(deferral_card.get_by_text(DISCLOSURE, exact=True)).to_be_visible()
+    expect(deferral_card.get_by_text("Prerequisite unmet", exact=True)).to_be_visible()
     matches(errors, [], "Acquisition English desktop browser errors")
     page.close()
 

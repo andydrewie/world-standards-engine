@@ -57,8 +57,10 @@ def _event(day, time=None):
     return {"date": day.isoformat(), "time": time}
 
 
-def _controls(simulation, action, knowledge, terms_id):
+def _controls(simulation, action, knowledge, terms_id, reviewed):
     plan = _event(action, "09:00")
+    if not reviewed:
+        return {"occurred": "unknown"}, {"contract": plan, "submittedTermsId": None}
     payment = _event(action + timedelta(days=2), "11:00")
     mode = simulation["controls"]
     order = None if mode == "same-day-approval" else "15:00"
@@ -160,6 +162,7 @@ def prepare(company, parameters):
     registry = load(DIRECTORY / "issuer-bases.json")
     simulation = {**versioned["default"], **versioned["variants"][parameters["variant"]]}
     action, knowledge = (date.fromisoformat(parameters[key]) for key in ("actionDate", "knowledgeDate"))
+    reviewed = scope["effectiveFrom"] <= parameters["actionDate"] <= scope["reviewedThrough"]
     real_property = simulation["assetKind"] == "real-property"
     amount = simulation["amountTwd"]
     related = simulation["related"]
@@ -167,12 +170,12 @@ def prepare(company, parameters):
                                  "seller": "wse-024-fictional-counterparty", "terms": simulation}))
     basis = _as_of(registry, company, parameters)
     denominator = {} if basis is None else {name: basis[name] for name in ("paidInCapital", "totalAssets")}
-    controls, timeline = _controls(simulation, action, knowledge, terms_id)
+    controls, timeline = _controls(simulation, action, knowledge, terms_id, reviewed)
     occurrence = timeline.get("occurrence", {}).get("date", parameters["actionDate"])
     capital = denominator.get("paidInCapital")
     if capital and occurrence < capital["snapshotDate"]:
         del denominator["paidInCapital"]
-    prior = simulation.get("counterpartyPrior", "0")
+    prior = simulation.get("counterpartyPrior", "0") if reviewed else None
     categories = ("appraisal", "approval", "disclosure")
     lookback_date = date.fromisoformat(occurrence)
     history = {"referenceDate": occurrence, "referenceKind": "simulated-occurrence" if "occurrence" in timeline else "proposed-date",
@@ -184,14 +187,15 @@ def prepare(company, parameters):
     money, comparisons = thresholds({"amountTwd": amount, "assetKind": simulation["assetKind"], "history": {
         "sameCounterpartyTwd": dict.fromkeys(categories, prior), "sameProjectTwd": dict.fromkeys(categories, "0"),
     }}, denominator)
-    seller_contract = _months_before(action, 12 * simulation.get("sellerYearsBefore", 3))
-    cost_exception = "yes" if seller_contract < _months_before(action, 60) else "no"
-    if real_property:
+    cost_exception = "unknown"
+    if real_property and reviewed:
+        seller_contract = _months_before(action, 12 * simulation.get("sellerYearsBefore", 3))
+        cost_exception = "yes" if seller_contract < _months_before(action, 60) else "no"
         timeline["sellerContract"] = _event(seller_contract)
     simulated = {"proposed": "yes", "related": related, "realProperty": "yes" if real_property else "no",
                  "operatingEquipment": "no" if real_property else "yes", "groupException": "yes" if simulation.get("groupException") else "no",
                  "costException": cost_exception,
-                 "costShortfall": "yes" if simulation.get("valuationShortfall") else "no" if controls["costReview"] == "yes" or cost_exception == "yes" else "unknown"}
+                 "costShortfall": "yes" if simulation.get("valuationShortfall") else "no" if controls.get("costReview") == "yes" or cost_exception == "yes" else "unknown"}
     context = {"entityId": company["taiwanIssuer"], "termsId": terms_id, "recordedAt": parameters["knowledgeDate"], "scenarioVersion": versioned["version"]}
     claims = [_assertions("hypothetical", {PREFIX + key: val for key, val in simulated.items()}, **context)]
     for key, value in controls.items():
@@ -202,6 +206,14 @@ def prepare(company, parameters):
         source = denominator.get(denominator_id, {})
         claims.append(_assertions("derived", {key: state}, **context, sourceId=source.get("sourceId"),
                                   thresholdId=key.removeprefix(PREFIX)))
+    # Deferral changes future intent. The same occurrence and its administrative evidence survive.
+    surviving = {PREFIX + name for name in ("related", "realProperty", "operatingEquipment", "occurred",
+                                            "disclosurePlan", "disclosureTimely", "recordsPlan")}
+    deferred = [_assertions("hypothetical", {PREFIX + "proposed": "no"}, **context)]
+    for group in claims:
+        known = {key: items for key, items in group.items() if key in surviving or key.startswith(PREFIX + "disclosure.")}
+        if known:
+            deferred.append(known)
     relation = {"yes": ("Related in the simulation", "假設具有關係人身分"), "no": ("Unrelated in the simulation", "假設不具關係人身分"),
                 "unknown": ("Related-party classification unresolved", "關係人分類待確認")}[related]
     kind = ("Ownership of existing real property", "現有不動產所有權") if real_property else ("Equipment for operating use", "供營業使用之設備")
@@ -222,10 +234,11 @@ def prepare(company, parameters):
         inputs.append(_row("occurrenceAssumption", ("Scenario stage", "情境階段"),
                            ("Assumes no previous statutory event in this proposal", "假設本提案尚無先前的法定事實發生"), "hypothetical"))
     gaps = []
-    if parameters["actionDate"] < scope["effectiveFrom"] or parameters["actionDate"] > scope["reviewedThrough"]:
+    if not reviewed:
         gaps.append("The selected transaction date falls outside the reviewed FSC edition window.")
     return {
-        "bundle": load(DIRECTORY / "bundle.json"), "sources": registry["sources"], "claims": claims, "gaps": gaps,
+        "bundle": load(DIRECTORY / "bundle.json"), "sources": registry["sources"],
+        "claims": {"acquire-as-proposed": claims, "defer-acquisition": deferred}, "gaps": gaps,
         "evidence": {"title": _pair("Hypothetical related-party acquisition", "關係人資產取得假設情境"),
                      "termsId": terms_id, "inputs": inputs, "thresholds": comparisons, "timing": _shown_timing(timeline),
                      "timeline": timeline, "lookback": history, "scenarioVersion": versioned["version"]},

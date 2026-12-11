@@ -37,7 +37,7 @@
 - TW · 達新臺幣十億元應請二家以上專業估價者估價 — 已符合
   - wse.src.tw.fsc.acquisition-disposal.20250724 · Article 5 paragraph 1(2)–(3), Article 9 paragraph 1(2), Article 12, Article 31 paragraph 2
 
-### 暫緩取得並蒐集證據 · 在評估範圍內已就緒
+### 暫緩簽約與付款並處理已發生義務 · 在評估範圍內已就緒
 - TW · 關係人交易達總資產百分之十之估價或會計師意見 — 不適用
   - wse.src.tw.fsc.acquisition-disposal.20250724 · Article 4(3), Article 5, Article 12, Article 14, Article 31 paragraph 2, Article 35 paragraph 1
   - wse.src.tw.fsc.issuer-financial-reporting.related-party · Article 18
@@ -53,9 +53,9 @@
 - TW · 成本評估較交易價格為低之處理審查 — 不適用
   - wse.src.tw.fsc.acquisition-disposal.20250724 · Articles 16–18
   - wse.src.tw.securities-exchange-act.acquisition-authority · Article 41 paragraph 1
-- TW · 事實發生即日起算二日內公告申報 — 不適用
+- TW · 事實發生即日起算二日內公告申報 — 已符合
   - wse.src.tw.fsc.acquisition-disposal.20250724 · Article 4(5), Article 31 paragraph 1(1), Article 31 paragraphs 2–3
-- TW · 交易契約及相關紀錄至少保存五年 — 不適用
+- TW · 交易契約及相關紀錄至少保存五年 — 已符合
   - wse.src.tw.fsc.acquisition-disposal.20250724 · Article 31 paragraph 6, Article 33
 - TW · 事實發生日前取得專業不動產估價報告 — 不適用
   - wse.src.tw.fsc.acquisition-disposal.20250724 · Article 4(4)–(5), Article 5, Article 9 paragraph 1, Article 12, Article 31 paragraphs 2–3, Article 35
@@ -125,4 +125,4 @@
 
 Lean SHA-256 d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e
 
-評估輸入 SHA-256 5be2d86fbe180f0f4799b39aa3629c0445ad69fbe11ab44dc1ebd4f7749d2a1d
+評估輸入 SHA-256 c61f596d6e3bb414630175abadf9c6de966007fc499966e09cc6e6a253653692

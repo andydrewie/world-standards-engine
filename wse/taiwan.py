@@ -397,9 +397,7 @@ def assess(company_id, workflow_id, overrides=None):
                         if public_issuer in group and action >= group[public_issuer][0].get("knownBy", "9999-12-31")]
     for identifier in alternative_ids:
         if acquisition:
-            hypothetical = acquisition["claims"] if identifier == "acquire-as-proposed" else [
-                _claims("hypothetical", {"tw.acquire.proposed": "no"}, companyId=company_id,
-                        actionDate=action, recordedAt=knowledge)]
+            hypothetical = acquisition["claims"][identifier]
         else:
             assumptions = _activity_claims(workflow_id, identifier, parameters)
             hypothetical = []

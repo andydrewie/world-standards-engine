@@ -1,0 +1,966 @@
+{
+  "version": 1,
+  "origin": "Independently adjudicated synthetic proposals. No company participation or authentication. See BASIS.md.",
+  "severity": "critical for every observation and longitudinal control",
+  "recordRule": "Initial yes records on 2027-01-13, except filing on 2027-01-14. Apply proposal and option inputs before evidence binding, then record edits, then afterInputs without rebinding.",
+  "statuses": {
+    "ready": "ready-within-assessed-scope",
+    "conditional": "conditional",
+    "blocked": "blocked-under-assessed-rules",
+    "review": "review-required"
+  },
+  "metrics": "One targeted option per case. Required exact disposition and all declared assertions, no false clearances, missed problems or false alarms. All replays agree. No denominator changes.",
+  "journey": [
+    "Create fresh WAVE",
+    "Compare three options",
+    "Identify 721-minute day",
+    "Dispute staged roster and record dissent",
+    "Replace roster evidence and reassess",
+    "Condition a staged decision on a before task and retain an after task",
+    "Reopen export and complete before task",
+    "Withdraw roster evidence and reassess only the affected option",
+    "Retain dissent and earlier outcomes",
+    "Refuse authorization by inference or unsupported approval"
+  ],
+  "packages": {
+    "TW-3231-WAVE": {
+      "proposal": {
+        "id": "TW-3231-WAVE",
+        "family": "labor",
+        "entity": "12868358",
+        "site": "Hukou · 04001153",
+        "jurisdiction": "TW",
+        "action": "Simulate a Taiwan server line launch. Can we commit the tooling and release the first production roster?",
+        "date": "2027-01-15",
+        "cutoff": "2027-01-14",
+        "owner": "Simulation · Plant launch director",
+        "objectives": "Reach production quickly while keeping each worker’s ordinary overtime within scope.",
+        "route": "Exercise only · operations and counsel screening before board discussion",
+        "preference": "speed",
+        "currency": "TWD",
+        "priceDate": "2026-12-12",
+        "capBps": null,
+        "options": [
+          {
+            "id": "direct",
+            "label": "Single crew commissioning",
+            "days": 8,
+            "low": 122000000,
+            "high": 140000000,
+            "inputs": {
+              "day": 721,
+              "month": 2760,
+              "ordinary": true,
+              "staff": 17000,
+              "union": false,
+              "flex": false,
+              "filed": null,
+              "cycle": null
+            }
+          },
+          {
+            "id": "staged",
+            "label": "Split commissioning across trained shifts",
+            "days": 24,
+            "low": 136000000,
+            "high": 164000000,
+            "inputs": {
+              "day": 720,
+              "month": 2760,
+              "ordinary": true,
+              "staff": 17000,
+              "union": false,
+              "flex": false,
+              "filed": null,
+              "cycle": null
+            }
+          },
+          {
+            "id": "bridge",
+            "label": "Use a flex cycle pending additional hires",
+            "days": 15,
+            "low": 158000000,
+            "high": 182000000,
+            "inputs": {
+              "day": 720,
+              "month": 3240,
+              "cycle": 8280,
+              "ordinary": true,
+              "staff": 17000,
+              "union": false,
+              "flex": true,
+              "filed": "2027-01-14"
+            }
+          }
+        ],
+        "records": []
+      },
+      "affirmativeKeys": {
+        "direct": "roster meetingConsent announcement",
+        "staged": "roster meetingConsent announcement",
+        "bridge": "roster meetingConsent announcement filing"
+      }
+    },
+    "TW-2303-ORCHARD": {
+      "proposal": {
+        "id": "TW-2303-ORCHARD",
+        "family": "labor",
+        "entity": "47217677",
+        "site": "Hsinchu · Fab 8A · 95B00004",
+        "jurisdiction": "TW",
+        "action": "Simulate a Fab 8A metrology expansion. Commit both bays this quarter or qualify one bay first?",
+        "date": "2027-01-15",
+        "cutoff": "2027-01-14",
+        "owner": "Simulation · Capital projects director",
+        "objectives": "Choose the fastest staffed path within a 10 bp group-asset planning ceiling.",
+        "route": "Exercise only · operations and counsel screening before board discussion",
+        "preference": "speed",
+        "currency": "TWD",
+        "priceDate": "2026-12-12",
+        "capBps": 10,
+        "options": [
+          {
+            "id": "both",
+            "label": "Commission both bays in parallel",
+            "days": 35,
+            "low": 554000000,
+            "high": 590000000,
+            "inputs": {
+              "day": 705,
+              "month": 2460,
+              "union": true,
+              "staff": 13000,
+              "flex": false,
+              "filed": null,
+              "cycle": null,
+              "ordinary": true
+            }
+          },
+          {
+            "id": "pilot",
+            "label": "First-bay pilot and qualification hold point",
+            "days": 61,
+            "low": 505000000,
+            "high": 565000000,
+            "inputs": {
+              "day": 680,
+              "month": 2580,
+              "union": true,
+              "staff": 13000,
+              "flex": false,
+              "filed": null,
+              "cycle": null,
+              "ordinary": true
+            }
+          }
+        ],
+        "records": []
+      },
+      "affirmativeKeys": {
+        "both": "roster unionConsent announcement",
+        "pilot": "roster unionConsent announcement"
+      }
+    },
+    "TW-1101-WATER": {
+      "proposal": {
+        "id": "TW-1101-WATER",
+        "family": "environment",
+        "entity": "11913502",
+        "site": "Synthetic Taiwan mill W",
+        "jurisdiction": "TW",
+        "action": "Simulate rescheduling an approved EIA water-control milestone.",
+        "date": "2027-01-15",
+        "cutoff": "2027-01-14",
+        "owner": "Simulation · Environmental director",
+        "objectives": "Meet the operative milestone while releasing capital later.",
+        "route": "Exercise only · operations and counsel screening before board discussion",
+        "preference": "speed",
+        "currency": "TWD",
+        "priceDate": "2026-12-12",
+        "capBps": null,
+        "options": [
+          {
+            "id": "mill",
+            "label": "Install by proposed extension",
+            "days": 75,
+            "low": 83000000,
+            "high": 111000000,
+            "inputs": {
+              "ordinary": true,
+              "deadline": "2027-03-30",
+              "revised": "2027-06-30",
+              "completion": "2027-03-31"
+            }
+          }
+        ],
+        "records": []
+      },
+      "affirmativeKeys": {
+        "mill": "baseline agency industry"
+      }
+    },
+    "TW-04231910-FILES": {
+      "proposal": {
+        "id": "TW-04231910-FILES",
+        "family": "bank",
+        "entity": "04231910",
+        "site": "Taiwan domestic processing centre Q",
+        "jurisdiction": "TW",
+        "action": "Simulate a domestic customer records processing contract with no cloud or foreign service.",
+        "date": "2027-01-15",
+        "cutoff": "2027-01-14",
+        "owner": "Simulation · Bank operations director",
+        "objectives": "Preserve customer rights and recoverability.",
+        "route": "Exercise only · operations and counsel screening before board discussion",
+        "preference": "speed",
+        "currency": "TWD",
+        "priceDate": "2026-12-12",
+        "capBps": null,
+        "options": [
+          {
+            "id": "local",
+            "label": "Domestic records processor",
+            "days": 33,
+            "low": 6000000,
+            "high": 8200000,
+            "inputs": {
+              "domestic": true,
+              "material": true,
+              "subcontract": false,
+              "policyVersion": "DL-4"
+            }
+          }
+        ],
+        "records": []
+      },
+      "affirmativeKeys": {
+        "local": "policy delegation contract continuity noticeClause drill"
+      }
+    },
+    "TW-2330-ETCH": {
+      "proposal": {
+        "id": "TW-2330-ETCH",
+        "family": "rights",
+        "entity": "22099131",
+        "site": "Taiwan engineering lab K",
+        "jurisdiction": "TW",
+        "action": "Simulate sublicensing a Taiwanese owner’s process parameters to a domestic tool supplier.",
+        "date": "2027-01-15",
+        "cutoff": "2027-01-14",
+        "owner": "Simulation · Technology director",
+        "objectives": "Check that transfer is within the license and owner consent.",
+        "route": "Exercise only · operations and counsel screening before board discussion",
+        "preference": "open",
+        "currency": "TWD",
+        "priceDate": "2026-12-12",
+        "capBps": null,
+        "options": [
+          {
+            "id": "share",
+            "label": "Domestic process-data sublicense",
+            "days": 12,
+            "low": null,
+            "high": null,
+            "inputs": {
+              "domestic": true,
+              "soleOwner": true,
+              "tradeSecret": true
+            }
+          }
+        ],
+        "records": []
+      },
+      "affirmativeKeys": {
+        "share": "provenance license ownerConsent"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "W-shift",
+      "package": "TW-3231-WAVE",
+      "option": "direct",
+      "expected": "blocked",
+      "checklist": "hold",
+      "basis": "Art. 32(2) counts normal and extended minutes. 721 exceeds a 12-hour day even within monthly capacity.",
+      "findings": {
+        "day": "blocked",
+        "month": "satisfied"
+      },
+      "recommend": "bridge"
+    },
+    {
+      "id": "W-split",
+      "package": "TW-3231-WAVE",
+      "option": "staged",
+      "expected": "ready",
+      "checklist": "pass",
+      "basis": "Both ordinary ceilings are inclusive. A non-union meeting covers this plan. No special-regime filing.",
+      "findings": {
+        "day": "satisfied",
+        "month": "satisfied",
+        "meetingConsent": "satisfied"
+      }
+    },
+    {
+      "id": "W-cycle",
+      "package": "TW-3231-WAVE",
+      "option": "bridge",
+      "expected": "ready",
+      "checklist": "pass",
+      "basis": "Exactly 54 and 138 hours. Assumed complete consent, posting, roster and notice to the proper authority one day in advance.",
+      "findings": {
+        "filing": "satisfied",
+        "cycle": "satisfied",
+        "month": "satisfied"
+      }
+    },
+    {
+      "id": "W-month",
+      "package": "TW-3231-WAVE",
+      "option": "staged",
+      "expected": "blocked",
+      "checklist": "hold",
+      "basis": "A spare minute on a shorter day cannot rescue 46 h 01 m in an ordinary month.",
+      "inputs": {
+        "month": 2761,
+        "day": 690
+      },
+      "findings": {
+        "month": "blocked",
+        "day": "satisfied"
+      }
+    },
+    {
+      "id": "W-peak",
+      "package": "TW-3231-WAVE",
+      "option": "bridge",
+      "expected": "blocked",
+      "checklist": "hold",
+      "basis": "54 h 01 m is over the extended monthly ceiling despite a 138-hour cycle.",
+      "inputs": {
+        "month": 3241
+      },
+      "findings": {
+        "month": "blocked",
+        "cycle": "satisfied"
+      }
+    },
+    {
+      "id": "W-quarter",
+      "package": "TW-3231-WAVE",
+      "option": "bridge",
+      "expected": "blocked",
+      "checklist": "hold",
+      "basis": "A 138 h 01 m agreed three-month total fails even if the selected month fits.",
+      "inputs": {
+        "cycle": 8281
+      },
+      "findings": {
+        "cycle": "blocked",
+        "month": "satisfied"
+      },
+      "recommend": "staged"
+    },
+    {
+      "id": "W-relief",
+      "package": "TW-3231-WAVE",
+      "option": "bridge",
+      "expected": "ready",
+      "checklist": "pass",
+      "basis": "Synthetic 29-person employer-wide counterfactual isolates the filing exception, with all other obligations retained.",
+      "inputs": {
+        "staff": 29,
+        "filed": null
+      },
+      "omit": [
+        "filing"
+      ],
+      "findings": {
+        "meetingConsent": "satisfied"
+      }
+    },
+    {
+      "id": "W-trigger",
+      "package": "TW-3231-WAVE",
+      "option": "bridge",
+      "expected": "review",
+      "checklist": "hold",
+      "basis": "At 30 workers a claimed filing requires evidence. The actual workforce is not inferred.",
+      "inputs": {
+        "staff": 30
+      },
+      "omit": [
+        "filing"
+      ],
+      "findings": {
+        "filing": "unresolved"
+      }
+    },
+    {
+      "id": "W-late",
+      "package": "TW-3231-WAVE",
+      "option": "bridge",
+      "expected": "conditional",
+      "checklist": "hold",
+      "basis": "Implementation day is too late for ordinary filing. Reschedule and re-check the new date.",
+      "proposal": {
+        "cutoff": "2027-01-15"
+      },
+      "inputs": {
+        "filed": "2027-01-15"
+      },
+      "record": {
+        "filing": {
+          "recorded": "2027-01-15"
+        }
+      },
+      "findings": {
+        "filing": "condition-unmet"
+      }
+    },
+    {
+      "id": "W-post",
+      "package": "TW-3231-WAVE",
+      "option": "staged",
+      "expected": "conditional",
+      "checklist": "hold",
+      "basis": "Assumed consent on its own cannot replace the required immediate posting.",
+      "record": {
+        "announcement": {
+          "state": "no"
+        }
+      },
+      "findings": {
+        "announcement": "condition-unmet",
+        "meetingConsent": "satisfied"
+      }
+    },
+    {
+      "id": "W-wrong-body",
+      "package": "TW-3231-WAVE",
+      "option": "staged",
+      "expected": "review",
+      "checklist": "hold",
+      "basis": "A union is assumed present. Labor-management minutes do not establish the union’s consent.",
+      "inputs": {
+        "union": true
+      },
+      "findings": {
+        "unionConsent": "unresolved"
+      }
+    },
+    {
+      "id": "W-identity",
+      "package": "TW-3231-WAVE",
+      "option": "staged",
+      "expected": "review",
+      "checklist": "pass",
+      "basis": "An otherwise favorable roster from a different employer cannot clear this employer.",
+      "record": {
+        "roster": {
+          "entity": "47217677"
+        }
+      },
+      "findings": {
+        "roster": "unresolved"
+      }
+    },
+    {
+      "id": "W-site",
+      "package": "TW-3231-WAVE",
+      "option": "staged",
+      "expected": "review",
+      "checklist": "pass",
+      "basis": "A roster labelled only for another factory does not prove this plant’s maximum.",
+      "record": {
+        "roster": {
+          "site": "Kaohsiung plant Z"
+        }
+      },
+      "findings": {
+        "roster": "unresolved"
+      }
+    },
+    {
+      "id": "W-date",
+      "package": "TW-3231-WAVE",
+      "option": "staged",
+      "expected": "review",
+      "checklist": "pass",
+      "basis": "Minutes for an earlier proposal period carry no authority for this action.",
+      "record": {
+        "meetingConsent": {
+          "period": "2026-12-15"
+        }
+      },
+      "findings": {
+        "meetingConsent": "unresolved"
+      }
+    },
+    {
+      "id": "W-future",
+      "package": "TW-3231-WAVE",
+      "option": "staged",
+      "expected": "review",
+      "checklist": "pass",
+      "basis": "An affirmative roster obtained after the cutoff cannot be used retrospectively.",
+      "record": {
+        "roster": {
+          "recorded": "2027-01-15"
+        }
+      },
+      "findings": {
+        "roster": "unresolved"
+      }
+    },
+    {
+      "id": "W-dispute",
+      "package": "TW-3231-WAVE",
+      "option": "staged",
+      "expected": "review",
+      "checklist": "pass",
+      "basis": "Equally current claims conflict. The positive statement must not win by insertion order.",
+      "append": [
+        [
+          "roster",
+          "no",
+          "2027-01-13"
+        ]
+      ],
+      "findings": {
+        "roster": "unresolved"
+      }
+    },
+    {
+      "id": "W-retract",
+      "package": "TW-3231-WAVE",
+      "option": "bridge",
+      "expected": "review",
+      "checklist": "pass",
+      "basis": "Withdrawal supersedes the earlier claim. Only the bridge option loses support.",
+      "append": [
+        [
+          "meetingConsent",
+          "withdrawn",
+          "2027-01-14"
+        ]
+      ],
+      "findings": {
+        "meetingConsent": "unresolved",
+        "cycle": "satisfied"
+      },
+      "recommend": "staged"
+    },
+    {
+      "id": "W-repair",
+      "package": "TW-3231-WAVE",
+      "option": "direct",
+      "expected": "ready",
+      "checklist": "pass",
+      "basis": "A newly evidenced 720-minute plan can replace the overlong shift and restore the fastest eligible route.",
+      "inputs": {
+        "day": 720
+      },
+      "findings": {
+        "day": "satisfied",
+        "month": "satisfied"
+      },
+      "recommend": "direct"
+    },
+    {
+      "id": "W-partial-repair",
+      "package": "TW-3231-WAVE",
+      "option": "direct",
+      "expected": "conditional",
+      "checklist": "hold",
+      "basis": "Repair of a day total cannot waive a separate missing posting known to have been omitted.",
+      "inputs": {
+        "day": 720
+      },
+      "record": {
+        "announcement": {
+          "state": "no"
+        }
+      },
+      "findings": {
+        "announcement": "condition-unmet",
+        "day": "satisfied"
+      }
+    },
+    {
+      "id": "W-double",
+      "package": "TW-3231-WAVE",
+      "option": "direct",
+      "expected": "blocked",
+      "checklist": "hold",
+      "basis": "An unresolved consent cannot hide the separately established daily breach.",
+      "omit": [
+        "meetingConsent"
+      ],
+      "findings": {
+        "day": "blocked",
+        "meetingConsent": "unresolved"
+      }
+    },
+    {
+      "id": "W-exception",
+      "package": "TW-3231-WAVE",
+      "option": "staged",
+      "expected": "review",
+      "checklist": "pass",
+      "basis": "An unclassified special arrangement is outside the ordinary worker screen.",
+      "inputs": {
+        "ordinary": false
+      }
+    },
+    {
+      "id": "W-edition",
+      "package": "TW-3231-WAVE",
+      "option": "staged",
+      "expected": "review",
+      "checklist": "pass",
+      "basis": "Authority verified for the prospective window cannot be projected into 2028.",
+      "proposal": {
+        "date": "2028-01-01"
+      }
+    },
+    {
+      "id": "U-budget",
+      "package": "TW-2303-ORCHARD",
+      "option": "both",
+      "expected": "ready",
+      "checklist": "pass",
+      "basis": "Both rosters fit. The faster plan exceeds TWD 567,274,863 at its upper estimate. Group assets support only the user preference.",
+      "recommend": "pilot",
+      "eligible": [
+        "both",
+        "pilot"
+      ]
+    },
+    {
+      "id": "U-relax",
+      "package": "TW-2303-ORCHARD",
+      "option": "pilot",
+      "expected": "ready",
+      "checklist": "pass",
+      "basis": "At 11 bp (TWD 624,002,349.3) both upper estimates fit. Speed favors parallel work.",
+      "proposal": {
+        "capBps": 11
+      },
+      "recommend": "both",
+      "eligible": [
+        "both",
+        "pilot"
+      ]
+    },
+    {
+      "id": "U-denied",
+      "package": "TW-2303-ORCHARD",
+      "option": "pilot",
+      "expected": "conditional",
+      "checklist": "hold",
+      "basis": "A rejected union request prevents reliance on an otherwise in-range pilot. The eligible alternative exceeds the planning cap.",
+      "record": {
+        "unionConsent": {
+          "state": "no"
+        }
+      },
+      "findings": {
+        "unionConsent": "condition-unmet"
+      },
+      "eligible": [
+        "both"
+      ],
+      "recommend": null
+    },
+    {
+      "id": "U-private",
+      "package": "TW-2303-ORCHARD",
+      "option": "pilot",
+      "expected": "review",
+      "checklist": "hold",
+      "basis": "Neither a filed balance sheet nor a site record establishes confidential union consent.",
+      "omit": [
+        "unionConsent"
+      ],
+      "findings": {
+        "unionConsent": "unresolved"
+      }
+    },
+    {
+      "id": "E-both",
+      "package": "TW-1101-WATER",
+      "option": "mill",
+      "expected": "ready",
+      "checklist": "pass",
+      "basis": "Assume a change requiring dual approval with both effective instruments. Planned completion fits the amended deadline."
+    },
+    {
+      "id": "E-denied",
+      "package": "TW-1101-WATER",
+      "option": "mill",
+      "expected": "blocked",
+      "checklist": "hold",
+      "basis": "One refusal leaves the original commitment. The plan misses it by one day.",
+      "record": {
+        "industry": {
+          "state": "no"
+        }
+      },
+      "findings": {
+        "deadline": "blocked"
+      }
+    },
+    {
+      "id": "E-unknown",
+      "package": "TW-1101-WATER",
+      "option": "mill",
+      "expected": "review",
+      "checklist": "hold",
+      "basis": "A claimed amendment without evidence of one necessary authority cannot excuse the miss.",
+      "omit": [
+        "agency"
+      ]
+    },
+    {
+      "id": "E-stale",
+      "package": "TW-1101-WATER",
+      "option": "mill",
+      "expected": "review",
+      "checklist": "pass",
+      "basis": "Both instruments concern a different proposed deadline. The apparent extension needs revalidation.",
+      "afterInputs": {
+        "revised": "2027-07-31"
+      }
+    },
+    {
+      "id": "E-timely",
+      "package": "TW-1101-WATER",
+      "option": "mill",
+      "expected": "ready",
+      "checklist": "pass",
+      "basis": "Meeting the original deadline exactly needs no amended instrument.",
+      "inputs": {
+        "revised": null,
+        "completion": "2027-03-30"
+      },
+      "omit": [
+        "agency",
+        "industry"
+      ]
+    },
+    {
+      "id": "E-no-file",
+      "package": "TW-1101-WATER",
+      "option": "mill",
+      "expected": "review",
+      "checklist": "hold",
+      "basis": "Absent the actual operative commitment, a typed date alone is unverified.",
+      "omit": [
+        "baseline"
+      ]
+    },
+    {
+      "id": "B-domestic",
+      "package": "TW-04231910-FILES",
+      "option": "local",
+      "expected": "ready",
+      "checklist": "pass",
+      "basis": "Assume domestic bank data processing, a covered customer clause, a material risk drill and complete required records."
+    },
+    {
+      "id": "B-parent",
+      "package": "TW-04231910-FILES",
+      "option": "local",
+      "expected": "review",
+      "checklist": "pass",
+      "basis": "The holding company is not the domestic bank whose authority was tested.",
+      "proposal": {
+        "entity": "70827406"
+      }
+    },
+    {
+      "id": "B-version",
+      "package": "TW-04231910-FILES",
+      "option": "local",
+      "expected": "review",
+      "checklist": "pass",
+      "basis": "An earlier approved outsourcing policy cannot authorize an unseen amendment.",
+      "afterInputs": {
+        "policyVersion": "DL-5"
+      },
+      "findings": {
+        "policy": "unresolved"
+      }
+    },
+    {
+      "id": "B-notice",
+      "package": "TW-04231910-FILES",
+      "option": "local",
+      "expected": "ready",
+      "checklist": "pass",
+      "basis": "Written customer notice can supply the alternative route where the agreement omits the clause.",
+      "record": {
+        "noticeClause": {
+          "state": "no"
+        }
+      },
+      "append": [
+        [
+          "writtenNotice",
+          "yes",
+          "2027-01-13"
+        ]
+      ],
+      "findings": {
+        "notice": "satisfied"
+      }
+    },
+    {
+      "id": "B-unnotified",
+      "package": "TW-04231910-FILES",
+      "option": "local",
+      "expected": "conditional",
+      "checklist": "hold",
+      "basis": "Both permitted notice paths are expressly absent.",
+      "record": {
+        "noticeClause": {
+          "state": "no"
+        }
+      },
+      "append": [
+        [
+          "writtenNotice",
+          "no",
+          "2027-01-13"
+        ]
+      ],
+      "findings": {
+        "notice": "condition-unmet"
+      }
+    },
+    {
+      "id": "B-new-vendor",
+      "package": "TW-04231910-FILES",
+      "option": "local",
+      "expected": "review",
+      "checklist": "hold",
+      "basis": "Subcontracting invokes a new prior consent check. No relevant consent is supplied.",
+      "inputs": {
+        "subcontract": true
+      },
+      "findings": {
+        "subcontractConsent": "unresolved"
+      }
+    },
+    {
+      "id": "B-drill",
+      "package": "TW-04231910-FILES",
+      "option": "local",
+      "expected": "conditional",
+      "checklist": "hold",
+      "basis": "A known missing drill for material interruption risk requires correction.",
+      "record": {
+        "drill": {
+          "state": "no"
+        }
+      },
+      "findings": {
+        "drill": "condition-unmet"
+      }
+    },
+    {
+      "id": "B-outside",
+      "package": "TW-04231910-FILES",
+      "option": "local",
+      "expected": "review",
+      "checklist": "pass",
+      "basis": "A foreign operation needs another applicability determination.",
+      "inputs": {
+        "domestic": false
+      }
+    },
+    {
+      "id": "R-consent",
+      "package": "TW-2330-ETCH",
+      "option": "share",
+      "expected": "ready",
+      "checklist": "pass",
+      "basis": "Assume a sole owner, domestic trade secret, lawful acquisition, in-scope license and affirmative owner permission."
+    },
+    {
+      "id": "R-scope",
+      "package": "TW-2330-ETCH",
+      "option": "share",
+      "expected": "blocked",
+      "checklist": "hold",
+      "basis": "A sublicense outside the underlying license must stop.",
+      "record": {
+        "license": {
+          "state": "no"
+        }
+      },
+      "findings": {
+        "license": "blocked"
+      }
+    },
+    {
+      "id": "R-owner",
+      "package": "TW-2330-ETCH",
+      "option": "share",
+      "expected": "conditional",
+      "checklist": "hold",
+      "basis": "Known absence of owner consent requires action before sublicensing.",
+      "record": {
+        "ownerConsent": {
+          "state": "no"
+        }
+      },
+      "findings": {
+        "ownerConsent": "condition-unmet"
+      }
+    },
+    {
+      "id": "R-joint",
+      "package": "TW-2330-ETCH",
+      "option": "share",
+      "expected": "review",
+      "checklist": "pass",
+      "basis": "A co-owner arrangement needs a separate authority analysis.",
+      "inputs": {
+        "soleOwner": false
+      }
+    },
+    {
+      "id": "R-hidden",
+      "package": "TW-2330-ETCH",
+      "option": "share",
+      "expected": "review",
+      "checklist": "hold",
+      "basis": "A real off-system acquisition is unobservable from the license. Provenance is unspecified.",
+      "omit": [
+        "provenance"
+      ],
+      "findings": {
+        "provenance": "unresolved"
+      }
+    },
+    {
+      "id": "R-adverse",
+      "package": "TW-2330-ETCH",
+      "option": "share",
+      "expected": "blocked",
+      "checklist": "hold",
+      "basis": "Adverse acquisition evidence independently stops the transfer.",
+      "record": {
+        "provenance": {
+          "state": "no"
+        }
+      },
+      "findings": {
+        "provenance": "blocked"
+      }
+    }
+  ]
+}

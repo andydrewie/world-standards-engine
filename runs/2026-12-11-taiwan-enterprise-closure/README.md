@@ -16,7 +16,18 @@ python -m wse --company umc --workflow assurance-evidence-fit --variant underlyi
 python -m tests.explorer.check_taiwan_workspace --screenshots /tmp/wse-closure-browser
 ```
 
-Use the original `2e1dc25` worktree to reproduce the original locked results. The [replay driver](replay_umc_assurance.py) compares that original checkout with the current one using the pinned Lean executable from each checkout. Pass `--help` for the expected paths. The current explorer and brief report the actual criteria and scope limitations. [English brief](umc-ghg-protocol-en.md) · [Traditional Chinese brief](umc-ghg-protocol-zh-Hant.md) · [Desktop capture](taiwan-umc-ghg-protocol-desktop.png)
+Use the original `2e1dc25` worktree to reproduce the original locked results. The [replay driver](replay_umc_assurance.py) compares that clean checkout with the current one using the same pinned Lean executable. It checks the reproduced original against the published historical digest. From the current repository root, run the following commands after building Lean.
+
+```sh
+git worktree add --detach /tmp/wse-umc-prior 2e1dc25
+PYTHONPATH=. python runs/2026-12-11-taiwan-enterprise-closure/replay_umc_assurance.py \
+  --baseline /tmp/wse-umc-prior \
+  --regression research/benchmark/taiwan-enterprise-workspace-v2.json \
+  --independent runs/2026-12-11-taiwan-enterprise-closure/umc-source-review.json \
+  --output /tmp/wse-umc-replayed
+```
+
+The current explorer and brief report the actual criteria and scope limitations. [English brief](umc-ghg-protocol-en.md) · [Traditional Chinese brief](umc-ghg-protocol-zh-Hant.md) · [Desktop capture](taiwan-umc-ghg-protocol-desktop.png)
 
 ## Publication boundary
 

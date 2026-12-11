@@ -181,3 +181,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 9px; background: 
   nav a:first-child { display: none; }
   .domain-list { grid-template-columns: 1fr; }
 }
+@media (max-width: 540px) {
+  .topbar-content { flex-wrap: wrap; padding-top: 12px; row-gap: 0; }
+  .topbar-content nav { flex-wrap: wrap; }
+}

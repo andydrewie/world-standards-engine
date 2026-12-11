@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>World Standards Engine · Taiwan</title>
+  <link rel="stylesheet" href="/taiwan.css">
+  <script src="/taiwan.js" defer></script>
+</head>
+<body>
+<header class="mast">
+  <a href="/">World Standards Engine</a>
+  <span id="tw-banner">Taiwan enterprise research</span>
+</header>
+<div class="tw-layout">
+  <aside class="controls">
+    <h2 id="tw-input-heading">Decision inputs</h2>
+    <form id="tw-form">
+      <label><span id="tw-company-label">Company</span><select id="tw-company" required></select></label>
+      <label><span id="tw-workflow-label">Workflow</span><select id="tw-workflow" required></select></label>
+      <label><span id="tw-variant-label">Evidence scenario</span><select id="tw-variant" required></select></label>
+      <div class="dates">
+        <label><span id="tw-action-label">Action date</span><input type="date" id="tw-action-date" required></label>
+        <label><span id="tw-knowledge-label">Knowledge date</span><input type="date" id="tw-knowledge-date" required></label>
+      </div>
+      <label><span id="tw-language-label">Language</span><select id="tw-language"><option value="en">English</option><option value="zh-Hant">繁體中文</option></select></label>
+      <button id="tw-run" type="submit">Assess decision</button>
+    </form>
+  </aside>
+  <main>
+    <div id="tw-error" class="error" role="alert" hidden></div>
+    <div id="tw-progress" role="status" aria-live="polite"></div>
+    <section id="tw-result" aria-live="polite" aria-busy="true"></section>
+    <button id="tw-download" type="button" disabled>Download decision brief</button>
+  </main>
+</div>
+</body>
+</html>

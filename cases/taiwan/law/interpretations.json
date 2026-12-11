@@ -1,0 +1,655 @@
+{
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "id": "wse.int.tw.sea.article36.annual-financial-filing",
+      "version": "1.0.0",
+      "title": "Annual financial report preparation, announcement and filing",
+      "titleZhHant": "年度財務報告編製、公告及申報",
+      "ruleId": "tw.sea.article36.annual-financial-filing",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.sea.2024-08-07",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "第36條第1項第1款",
+            "第36條第2項、第5項及第6項",
+            "第14條之5第4項"
+          ]
+        }
+      ],
+      "proposition": "A company issuing securities under the Act ordinarily announces and files the signed, CPA-audited, board-passed annual financial report within three months after fiscal year-end. The supervisor recognition requirement is displaced for a company with an Audit Committee.",
+      "applicability": "Reviewed ordinary Taiwan domestic-company annual financial reporting route. A specific special regime or reorganization authority route requires separate coverage. The case date identifies declaration coverage rather than historical statutory commencement.",
+      "conditions": [
+        "Issued under the Securities and Exchange Act. International listing alone supplies no Taiwanese issuance classification.",
+        "Domestic annual report uses ordinary approval authorities. Check reorganization, special issuer and applicable regulator orders separately.",
+        "Independently reviewed special FSC exception applies to this filing and period. A missing assessment remains unresolved.",
+        "Chair, managerial officer and chief accounting officer signatures or seals matched to the exact report package.",
+        "CPA audit report covers the same domestic entity, period and statement package.",
+        "Dated board approval covers the same report package.",
+        "Scope-reviewed operation of a legally established Audit Committee for the issuer and period.",
+        "Supervisor recognition covers this package when that route applies.",
+        "Dated announcement and filing confirmations, or explicit timed steps for a proposed plan, including proper recipient and TWSE copy where required."
+      ],
+      "exceptions": [
+        "Article 36(2) authorizes special announcement and filing rules. Article 36(6) substitutes reorganization authorities. Article 14-5(4) removes supervisor recognition where there is an Audit Committee."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "tw.issuer.publiclyIssuedSecurities",
+          "meaning": "Issued under the Securities and Exchange Act. International listing alone supplies no Taiwanese issuance classification."
+        },
+        {
+          "key": "tw.issuer.ordinaryAnnualFinancialAuthorityRoute",
+          "meaning": "Domestic annual report uses ordinary approval authorities. Check reorganization, special issuer and applicable regulator orders separately."
+        },
+        {
+          "key": "tw.sea.article36.exceptionApplies",
+          "meaning": "Independently reviewed special FSC exception applies to this filing and period. A missing assessment remains unresolved."
+        },
+        {
+          "key": "tw.annualFinancial.signedPackage",
+          "meaning": "Chair, managerial officer and chief accounting officer signatures or seals matched to the exact report package."
+        },
+        {
+          "key": "tw.annualFinancial.cpaAuditCoversPackage",
+          "meaning": "CPA audit report covers the same domestic entity, period and statement package."
+        },
+        {
+          "key": "tw.annualFinancial.boardApprovedPackage",
+          "meaning": "Dated board approval covers the same report package."
+        },
+        {
+          "key": "tw.issuer.auditCommitteeEstablished",
+          "meaning": "Scope-reviewed operation of a legally established Audit Committee for the issuer and period."
+        },
+        {
+          "key": "tw.annualFinancial.supervisorRecognizedPackage",
+          "meaning": "Supervisor recognition covers this package when that route applies."
+        },
+        {
+          "key": "tw.annualFinancial.announcedAndFiledWithinThreeMonths",
+          "meaning": "Dated announcement and filing confirmations, or explicit timed steps for a proposed plan, including proper recipient and TWSE copy where required."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex Taiwan operative source lane",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved"
+      },
+      "unresolvedQuestions": [
+        "Actual delivery, holidays, legal deadline changes and exceptional orders require separate evidence. The ordinary three-month condition relies on a qualified calendar assessment."
+      ]
+    },
+    {
+      "id": "wse.int.tw.sea.article14-5.annual-financial-approval",
+      "version": "1.0.0",
+      "title": "Audit Committee and board approval of the annual financial report",
+      "titleZhHant": "年度財務報告之審計委員會與董事會程序",
+      "ruleId": "tw.sea.article14-5.annual-financial-approval",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.sea.2024-08-07",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "第14條之5第1項第10款及第2項至第5項"
+          ]
+        }
+      ],
+      "proposition": "A scoped public share issuer with an Audit Committee needs consent of at least half its incumbent committee members and a board resolution for the annual report. Where justified inability to convene is established the alternative requires two-thirds of incumbent directors and independent directors’ consent opinions for item 10.",
+      "applicability": "The case is a public-share issuer’s annual financial report within the ordinary authority route with an Audit Committee. The evidence must identify the exact report and approval package.",
+      "conditions": [
+        "At least half all incumbent committee members consented to the exact report. The conventional key name includes exactly half.",
+        "Dated board resolution approves this exact report.",
+        "Qualified finding that the committee could not convene for justified reasons. An ordinary vote against the report does not meet this condition.",
+        "At least two-thirds of incumbent directors approved in the qualifying inability-to-convene route.",
+        "Independent directors gave consent opinions for the item 10 package."
+      ],
+      "exceptions": [
+        "Article 14-5(2) expressly excludes item 10 from the ordinary two-thirds override. The separate Article 14-5(3) route applies only to justified inability to convene and retains the independent consent requirement."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "tw.annualFinancial.auditCommitteeMajorityApproved",
+          "meaning": "At least half all incumbent committee members consented to the exact report. The conventional key name includes exactly half."
+        },
+        {
+          "key": "tw.annualFinancial.boardApprovedPackage",
+          "meaning": "Dated board resolution approves this exact report."
+        },
+        {
+          "key": "tw.annualFinancial.justifiedMeetingImpossible",
+          "meaning": "Qualified finding that the committee could not convene for justified reasons. An ordinary vote against the report does not meet this condition."
+        },
+        {
+          "key": "tw.annualFinancial.twoThirdsDirectorsApproved",
+          "meaning": "At least two-thirds of incumbent directors approved in the qualifying inability-to-convene route."
+        },
+        {
+          "key": "tw.annualFinancial.independentDirectorsConsentRecorded",
+          "meaning": "Independent directors gave consent opinions for the item 10 package."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex Taiwan operative source lane",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved"
+      },
+      "unresolvedQuestions": [
+        "Company filings may identify the committee and board process. They do not authenticate the exact vote or fallback minutes for a hypothetical package."
+      ]
+    },
+    {
+      "id": "wse.int.tw.fsc.financial-reports.endorsed-framework",
+      "version": "1.0.0",
+      "title": "Taiwan financial reporting framework and locally endorsed IFRS",
+      "titleZhHant": "臺灣財務報告編製準則與金管會認可之國際財務報導準則",
+      "ruleId": "tw.fsc.financial-reports.endorsed-framework",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.fsc.financial-reports.2025-03-19",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "第3條"
+          ]
+        }
+      ],
+      "proposition": "Prepare the domestic securities issuer financial report under the FSC preparation regulations and applicable law, with GAAP filling gaps. The GAAP reference is to IFRS, IAS, interpretations and interpretation announcements endorsed by the FSC.",
+      "applicability": "Ordinary Taiwan domestic issuer financial report. The Form 20-F IFRS-as-issued basis is a separate reporting context and cannot supply local endorsement.",
+      "conditions": [
+        "Reviewed domestic financial report identifies the applicable Taiwan basis and reports the standards edition and relevant endorsements for the same period. Technical comparability and recognition analysis require separate evidence."
+      ],
+      "exceptions": [],
+      "evidenceRequirements": [
+        {
+          "key": "tw.annualFinancial.fscEndorsedFrameworkForPackage",
+          "meaning": "Reviewed domestic financial report identifies the applicable Taiwan basis and reports the standards edition and relevant endorsements for the same period. Technical comparability and recognition analysis require separate evidence."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex Taiwan operative source lane",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved"
+      },
+      "unresolvedQuestions": [
+        "Inspect actual standards endorsements for any specific accounting proposition. This check is framework-level. An Arelle pass and public Form 20-F do not establish a Taiwan report’s legal basis."
+      ]
+    },
+    {
+      "id": "wse.int.tw.fsc.financial-reports.ordinary-comparatives",
+      "version": "1.0.0",
+      "title": "Two-period primary statements and notes under the Taiwan preparation regulations",
+      "titleZhHant": "臺灣財務報表及附註的兩期對照",
+      "ruleId": "tw.fsc.financial-reports.ordinary-comparatives",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.fsc.financial-reports.2025-03-19",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "第4條第2項至第4項"
+          ]
+        }
+      ],
+      "proposition": "On the ordinary route, the balance sheet, comprehensive income, changes in equity, cash flows and associated notes are prepared in two-period comparison.",
+      "applicability": "The pinned March 2025 Article 4 ordinary pre-2028 presentation route excludes newly established enterprises, special FSC directions and the separate retrospective/change/reclassification presentation under paragraph 4.",
+      "conditions": [
+        "Qualified review identified the ordinary presentation route, including startup, reclassification and retrospective presentation questions.",
+        "Two-period statements and notes in the actual same-entity Taiwan filing package. Period ends and duration start dates are distinct."
+      ],
+      "exceptions": [],
+      "evidenceRequirements": [
+        {
+          "key": "tw.annualFinancial.ordinaryTwoPeriodPresentationApplies",
+          "meaning": "Qualified review identified the ordinary presentation route, including startup, reclassification and retrospective presentation questions."
+        },
+        {
+          "key": "tw.annualFinancial.twoPeriodStatementsAndNotesInDomesticPackage",
+          "meaning": "Two-period statements and notes in the actual same-entity Taiwan filing package. Period ends and duration start dates are distinct."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex Taiwan operative source lane",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved"
+      },
+      "unresolvedQuestions": [
+        "Special routes and the Article 4 text slated from FY2028 require distinct executable coverage."
+      ]
+    },
+    {
+      "id": "wse.int.tw.twse.sustainability.annual-filing",
+      "version": "1.0.0",
+      "title": "Standalone TWSE sustainability report and filing controls",
+      "titleZhHant": "上市公司永續報告書及申報程序",
+      "ruleId": "tw.twse.sustainability.annual-filing",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.twse.sustainability.2026-05-18",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "第2條",
+            "第3條",
+            "第5條"
+          ]
+        }
+      ],
+      "proposition": "TWSE-listed companies prepare the previous year’s Chinese sustainability report, disclose a GRI content index and per-item third-party assurance status, file the report and company-website file link through the designated system by August 31, and maintain preparation and assurance procedures within internal controls.",
+      "applicability": "Only the standalone sustainability-report preparation and filing action of a TWSE-listed issuer under the pinned rules.",
+      "conditions": [
+        "Official TWSE listing record matched to the domestic issuer and assessment date.",
+        "Chinese-language report matched to the previous reporting year and issuer.",
+        "Content index and item-level disclosure of existence or absence of assurance. Does not test substantive GRI provisions.",
+        "Evidence of required report and website-link submission, or explicit plan steps, matched to deadline and report package.",
+        "Approved preparation and assurance procedures are part of internal control. Public narrative does not authenticate these internal holdings."
+      ],
+      "exceptions": [
+        "Article 2 uses 宜 for submission to the board for approval, which is recommendatory in this provision. Article 4-1(6) affects that article only and does not displace this filing duty."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "tw.issuer.twseListed",
+          "meaning": "Official TWSE listing record matched to the domestic issuer and assessment date."
+        },
+        {
+          "key": "tw.sustainability.priorYearChineseReport",
+          "meaning": "Chinese-language report matched to the previous reporting year and issuer."
+        },
+        {
+          "key": "tw.sustainability.griIndexAndAssuranceStatusDisclosed",
+          "meaning": "Content index and item-level disclosure of existence or absence of assurance. Does not test substantive GRI provisions."
+        },
+        {
+          "key": "tw.sustainability.websiteAndTwseFilingByAugust31",
+          "meaning": "Evidence of required report and website-link submission, or explicit plan steps, matched to deadline and report package."
+        },
+        {
+          "key": "tw.sustainability.internalControlProcedures",
+          "meaning": "Approved preparation and assurance procedures are part of internal control. Public narrative does not authenticate these internal holdings."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex Taiwan operative source lane",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved"
+      },
+      "unresolvedQuestions": [
+        "Substantive GRI standard content, rights, sector indicators, and verification of actual filing receipt remain separate."
+      ]
+    },
+    {
+      "id": "wse.int.tw.twse.sustainability.scope12-disclosure",
+      "version": "1.0.0",
+      "title": "Consolidated Scope 1 and Scope 2 disclosures for a large listed issuer",
+      "titleZhHant": "大型上市公司合併範疇一及範疇二揭露",
+      "ruleId": "tw.twse.sustainability.scope12-disclosure",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.twse.sustainability.2026-05-18",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "第4-1條第1項、第2項第1款、第4項第1款、第5項及第6項"
+          ]
+        }
+      ],
+      "proposition": "On the ordinary large-issuer route, disclose climate information in a dedicated chapter, Scope 1 and 2 data on the consolidated financial-statement parent/subsidiary boundary, and group reduction targets, strategies and specific action plans.",
+      "applicability": "TWSE-listed semiconductor issuers with a qualified large-issuer assessment. The 2026 assessment is after the ROC 114 consolidated disclosure and group reduction plan milestones.",
+      "conditions": [
+        "Qualified large issuer at last fiscal year-end. NTD10 billion paid-in capital when par value is NTD10; NTD20 billion net equity is the replacement threshold for no or different par. The tested issuers are semiconductor companies, not the separate cement and steel routes.",
+        "Scoped review established actual application of the sustainability disclosure standards and disclosure of a dedicated sustainability-related financial information chapter in the annual report, with use of the optional exemption. A roadmap or voluntary IFRS reference is insufficient.",
+        "Exact-period Scope 1 and 2 inventory with group inclusion/exclusion reconciliation to the consolidated financial-statement perimeter. A different report boundary cannot establish the condition.",
+        "Dedicated chapter and reduction targets, strategies, specific actions covering the required company and subsidiaries."
+      ],
+      "exceptions": [
+        "The May 2026 addition permits the ordinary Article 4-1 clauses to be displaced only on the independently established alternate annual-chapter path."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "tw.sustainability.largeIssuerScope12Tier",
+          "meaning": "Qualified large issuer at last fiscal year-end. NTD10 billion paid-in capital when par value is NTD10; NTD20 billion net equity is the replacement threshold for no or different par. The tested issuers are semiconductor companies, not the separate cement and steel routes."
+        },
+        {
+          "key": "tw.sustainability.issbAnnualChapterExemptionApplies",
+          "meaning": "Scoped review established actual application of the sustainability disclosure standards and disclosure of a dedicated sustainability-related financial information chapter in the annual report, with use of the optional exemption. A roadmap or voluntary IFRS reference is insufficient."
+        },
+        {
+          "key": "tw.sustainability.consolidatedScope12Inventory",
+          "meaning": "Exact-period Scope 1 and 2 inventory with group inclusion/exclusion reconciliation to the consolidated financial-statement perimeter. A different report boundary cannot establish the condition."
+        },
+        {
+          "key": "tw.sustainability.climateChapterAndReductionPlan",
+          "meaning": "Dedicated chapter and reduction targets, strategies, specific actions covering the required company and subsidiaries."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex Taiwan operative source lane",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved"
+      },
+      "unresolvedQuestions": [
+        "Scope 3, article 4 strengthened semiconductor indicators and full underlying standard compliance are outside this rule."
+      ]
+    },
+    {
+      "id": "wse.int.tw.twse.sustainability.scope12-parent-assurance",
+      "version": "1.0.0",
+      "title": "Scope 1 and Scope 2 assurance for the individual large issuer",
+      "titleZhHant": "大型上市公司個體範疇一及範疇二確信",
+      "ruleId": "tw.twse.sustainability.scope12-parent-assurance",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.twse.sustainability.2026-05-18",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "第4-1條第3項第1款、第5項及第6項",
+            "第5條第1項"
+          ]
+        },
+        {
+          "sourceId": "wse.src.tw.twse.assurance-institutions.2026-05-18",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "第3點",
+            "第5點",
+            "第7點第2款"
+          ]
+        }
+      ],
+      "proposition": "The large-issuer individual company Scope 1 and 2 assurance schedule applies before the consolidated group milestone. Assurance support must identify qualified provider, correct scope, dates and report.",
+      "applicability": "TWSE-listed semiconductor issuer using ordinary Article 4-1; 2026 falls after the parent assurance milestone in ROC 113.",
+      "conditions": [
+        "Qualified large issuer at last fiscal year-end. NTD10 billion paid-in capital when par value is NTD10; NTD20 billion net equity is the replacement threshold for no or different par. The tested issuers are semiconductor companies, not the separate cement and steel routes.",
+        "Scoped review established actual application of the sustainability disclosure standards and disclosure of a dedicated sustainability-related financial information chapter in the annual report, with use of the optional exemption. A roadmap or voluntary IFRS reference is insufficient.",
+        "Parent-company period-specific Scope 1/2 assurance engagement and report with applicable institution/personnel qualifications verified under Article 5. A group-title narrative or an assurance mark without scope is insufficient."
+      ],
+      "exceptions": [
+        "A qualified use of the optional Article 4-1(6) path is separate. Parent assurance does not establish consolidated assurance."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "tw.sustainability.largeIssuerScope12Tier",
+          "meaning": "Qualified large issuer at last fiscal year-end. NTD10 billion paid-in capital when par value is NTD10; NTD20 billion net equity is the replacement threshold for no or different par. The tested issuers are semiconductor companies, not the separate cement and steel routes."
+        },
+        {
+          "key": "tw.sustainability.issbAnnualChapterExemptionApplies",
+          "meaning": "Scoped review established actual application of the sustainability disclosure standards and disclosure of a dedicated sustainability-related financial information chapter in the annual report, with use of the optional exemption. A roadmap or voluntary IFRS reference is insufficient."
+        },
+        {
+          "key": "tw.sustainability.parentScope12Assurance",
+          "meaning": "Parent-company period-specific Scope 1/2 assurance engagement and report with applicable institution/personnel qualifications verified under Article 5. A group-title narrative or an assurance mark without scope is insufficient."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex Taiwan operative source lane",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved"
+      },
+      "unresolvedQuestions": [
+        "Public assurance scope may leave exact provider qualification or engagement crosswalk unresolved."
+      ]
+    },
+    {
+      "id": "wse.int.tw.twse.sustainability.scope12-consolidated-assurance",
+      "version": "1.0.0",
+      "title": "2027 consolidated Scope 1 and Scope 2 assurance milestone",
+      "titleZhHant": "2027 年大型上市公司合併範疇一及範疇二確信時程",
+      "ruleId": "tw.twse.sustainability.scope12-consolidated-assurance",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.twse.sustainability.2026-05-18",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "第4-1條第3項第1款、第5項及第6項",
+            "第5條第1項"
+          ]
+        },
+        {
+          "sourceId": "wse.src.tw.twse.assurance-institutions.2026-05-18",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "第3點",
+            "第5點",
+            "第7點第2款"
+          ]
+        }
+      ],
+      "proposition": "The published ordinary route introduces the consolidated financial-statement parent/subsidiary Scope 1 and 2 assurance milestone from ROC 116 (2027).",
+      "applicability": "The evaluated 2027 filing-cycle action is a prospective preparation decision under the May 2026 rules pinned at the December 2026 research cutoff. No later adoption, exemption or later law may be inferred.",
+      "conditions": [
+        "Qualified large issuer at last fiscal year-end. NTD10 billion paid-in capital when par value is NTD10; NTD20 billion net equity is the replacement threshold for no or different par. The tested issuers are semiconductor companies, not the separate cement and steel routes.",
+        "Scoped review established actual application of the sustainability disclosure standards and disclosure of a dedicated sustainability-related financial information chapter in the annual report, with use of the optional exemption. A roadmap or voluntary IFRS reference is insufficient.",
+        "Qualified period-specific assurance covers the same consolidated financial-reporting group and both scopes. Parent-only or narrower operational perimeter evidence does not establish the condition."
+      ],
+      "exceptions": [
+        "The separately evidenced optional Article 4-1(6) path can displace Article 4-1 for the specific issuer/reporting configuration."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "tw.sustainability.largeIssuerScope12Tier",
+          "meaning": "Qualified large issuer at last fiscal year-end. NTD10 billion paid-in capital when par value is NTD10; NTD20 billion net equity is the replacement threshold for no or different par. The tested issuers are semiconductor companies, not the separate cement and steel routes."
+        },
+        {
+          "key": "tw.sustainability.issbAnnualChapterExemptionApplies",
+          "meaning": "Scoped review established actual application of the sustainability disclosure standards and disclosure of a dedicated sustainability-related financial information chapter in the annual report, with use of the optional exemption. A roadmap or voluntary IFRS reference is insufficient."
+        },
+        {
+          "key": "tw.sustainability.consolidatedScope12Assurance",
+          "meaning": "Qualified period-specific assurance covers the same consolidated financial-reporting group and both scopes. Parent-only or narrower operational perimeter evidence does not establish the condition."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex Taiwan operative source lane",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved"
+      },
+      "unresolvedQuestions": [
+        "The 2027 milestone is published, but the future evidence, changes to the published requirements, and possible annual-chapter exception remain open."
+      ]
+    },
+    {
+      "id": "wse.int.tw.fsc.financial-reports.electronic-filing",
+      "version": "1.0.0",
+      "title": "Electronic delivery of the annual financial report and copies",
+      "titleZhHant": "年度財務報告與抄送文件之電子申報",
+      "ruleId": "tw.fsc.financial-reports.electronic-filing",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.fsc.financial-reports.2026-02-06",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "第29條",
+            "第31條"
+          ]
+        }
+      ],
+      "proposition": "Send Article 36 financial reports and related attachments for filing and copy transmission as electronic files through the FSC-designated filing site from fiscal 2026.",
+      "applicability": "Ordinary domestic-issuer annual filing. Article 31 sets the Article 29 transition by fiscal period rather than upload calendar year. The case targets FY2026 subsequent filing.",
+      "conditions": [
+        "Reviewed financial statement fiscal-year classification. A FY2025 report filed in 2026 does not satisfy this selection.",
+        "The scoped filing action uses the FSC-designated website and includes the required attachments and copy transmission. Confirm recipients and receipt separately for an actual delivery."
+      ],
+      "exceptions": [],
+      "evidenceRequirements": [
+        {
+          "key": "tw.reporting.fiscalYear2026OrLater",
+          "meaning": "Reviewed financial statement fiscal-year classification. A FY2025 report filed in 2026 does not satisfy this selection."
+        },
+        {
+          "key": "tw.annualFinancial.electronicFscFilingAndCopies",
+          "meaning": "The scoped filing action uses the FSC-designated website and includes the required attachments and copy transmission. Confirm recipients and receipt separately for an actual delivery."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex Taiwan operative source lane",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved"
+      },
+      "unresolvedQuestions": [
+        "Technical attachment limits, identity permissions, delivery receipts and earlier physical-filing procedures are outside this gate."
+      ]
+    },
+    {
+      "id": "wse.int.tw.fsc.annual-report.issb-chapter",
+      "version": "1.0.0",
+      "title": "Board-approved sustainability-related financial information in the annual report",
+      "titleZhHant": "年報之董事會通過永續相關財務資訊專章",
+      "ruleId": "tw.fsc.annual-report.issb-chapter",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.fsc.annual-report.2025-12-19",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "第7條第2項",
+            "第10-1條第1款至第7款",
+            "第23條第2項"
+          ]
+        },
+        {
+          "sourceId": "wse.src.tw.fsc.issb-implementation-order.2025-11-12",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "第2點第1款",
+            "第3點",
+            "第7點"
+          ]
+        },
+        {
+          "sourceId": "wse.src.tw.fsc.issb-endorsement-order.2025-11-12",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "第2點"
+          ]
+        }
+      ],
+      "proposition": "For the scoped issuer and fiscal cohort, include the board-approved dedicated chapter using the Taiwan endorsed basis, same reporting entity and period as the financial report, and co-filing or a verified chapter-first route. The date of publication is separate from the fiscal-year adoption schedule.",
+      "applicability": "First-wave TWSE-listed issuer applied from FY2026, filed beginning 2027, or specifically verified valid early application under the order.",
+      "conditions": [
+        "The action covers the separate annual-report sustainability financial-information chapter. It is distinct from standalone sustainability reporting.",
+        "Reviewed FSC implementation cohort and fiscal/reporting year or documented valid early application. For current TSMC/UMC research, first cohort FY2026 reporting from calendar 2027 must be supported by scoped last fiscal year capital and applicable par-value evidence.",
+        "Dedicated same-entity, same-period information with the FSC-endorsed basis statement and checked information boundary. The condition does not authenticate every proprietary standard clause.",
+        "Actual package-specific board resolution or an explicitly hypothetical review gate.",
+        "Required coordinated filing with annual financial statements. If the complete annual report is unavailable, assess chapter-first submission and the later complete annual report deadline separately."
+      ],
+      "exceptions": [
+        "Article 10-1 includes first-application relief for comparative and climate-only reporting subject to its conditions. The implementation order allows voluntary early adoption only with the corresponding regime satisfied."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "tw.reporting.annualReportSustainabilityChapterPlan",
+          "meaning": "The action covers the separate annual-report sustainability financial-information chapter. It is distinct from standalone sustainability reporting."
+        },
+        {
+          "key": "tw.sustainability.fscIssbApplicationApplies",
+          "meaning": "Reviewed FSC implementation cohort and fiscal/reporting year or documented valid early application. For current TSMC/UMC research, first cohort FY2026 reporting from calendar 2027 must be supported by scoped last fiscal year capital and applicable par-value evidence."
+        },
+        {
+          "key": "tw.sustainability.annualChapterEndorsedBasisAndBoundary",
+          "meaning": "Dedicated same-entity, same-period information with the FSC-endorsed basis statement and checked information boundary. The condition does not authenticate every proprietary standard clause."
+        },
+        {
+          "key": "tw.sustainability.annualChapterBoardApproved",
+          "meaning": "Actual package-specific board resolution or an explicitly hypothetical review gate."
+        },
+        {
+          "key": "tw.sustainability.annualChapterCoordinatedFiling",
+          "meaning": "Required coordinated filing with annual financial statements. If the complete annual report is unavailable, assess chapter-first submission and the later complete annual report deadline separately."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex Taiwan operative source lane",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved"
+      },
+      "unresolvedQuestions": [
+        "Full underlying standard compliance and post-cutoff amendments are unassessed. A public report using an IFRS label, an internal plan, or an announced roadmap does not authenticate the board resolution or MOPS receipt."
+      ]
+    },
+    {
+      "id": "wse.int.tw.fsc.annual-report.issb-scope12-assurance",
+      "version": "1.0.0",
+      "title": "Independent assurance of consolidated Scope 1 and Scope 2 for the annual-report chapter",
+      "titleZhHant": "年報專章之合併範疇一與範疇二獨立第三方確信",
+      "ruleId": "tw.fsc.annual-report.issb-scope12-assurance",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.fsc.annual-report.2025-12-19",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "第10-1條第8款"
+          ]
+        },
+        {
+          "sourceId": "wse.src.tw.fsc.issb-implementation-order.2025-11-12",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "第4點、第5點"
+          ]
+        },
+        {
+          "sourceId": "wse.src.tw.twse.assurance-institutions.2026-05-18",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "第3點",
+            "第5點",
+            "第7點第2款"
+          ]
+        }
+      ],
+      "proposition": "Obtain qualified independent third-party assurance of consolidated Scope 1 and 2. Where the assurance is not available at annual filing, disclose that fact there and complete the prescribed MOPS assurance disclosure and upload by the end of October in the same filing year. Correct differences and explain them, with new board approval for material differences.",
+      "applicability": "First-wave TWSE-listed issuer under the ordinary applied FSC annual-chapter path. This assurance requirement differs from the standalone TWSE Article 4-1 sequence and reporting boundary.",
+      "conditions": [
+        "The action covers the separate annual-report sustainability financial-information chapter. It is distinct from standalone sustainability reporting.",
+        "Reviewed FSC implementation cohort and fiscal/reporting year or documented valid early application. For current TSMC/UMC research, first cohort FY2026 reporting from calendar 2027 must be supported by scoped last fiscal year capital and applicable par-value evidence.",
+        "Identity, period and consolidated scope matched to qualified third-party assurance at filing.",
+        "The annual report explicitly discloses that the assurance opinion is unavailable as of filing.",
+        "Assured same-scope emissions information and report uploaded to MOPS by the end of October of that filing year.",
+        "No differences established, or differences corrected and explained with board reapproval if material."
+      ],
+      "exceptions": [],
+      "evidenceRequirements": [
+        {
+          "key": "tw.reporting.annualReportSustainabilityChapterPlan",
+          "meaning": "The action covers the separate annual-report sustainability financial-information chapter. It is distinct from standalone sustainability reporting."
+        },
+        {
+          "key": "tw.sustainability.fscIssbApplicationApplies",
+          "meaning": "Reviewed FSC implementation cohort and fiscal/reporting year or documented valid early application. For current TSMC/UMC research, first cohort FY2026 reporting from calendar 2027 must be supported by scoped last fiscal year capital and applicable par-value evidence."
+        },
+        {
+          "key": "tw.sustainability.fscConsolidatedScope12AssuranceAtFiling",
+          "meaning": "Identity, period and consolidated scope matched to qualified third-party assurance at filing."
+        },
+        {
+          "key": "tw.sustainability.unavailableAssuranceDisclosedAtFiling",
+          "meaning": "The annual report explicitly discloses that the assurance opinion is unavailable as of filing."
+        },
+        {
+          "key": "tw.sustainability.scopedAssuranceMopsByOctober31",
+          "meaning": "Assured same-scope emissions information and report uploaded to MOPS by the end of October of that filing year."
+        },
+        {
+          "key": "tw.sustainability.assuranceDifferencesAddressed",
+          "meaning": "No differences established, or differences corrected and explained with board reapproval if material."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex Taiwan operative source lane",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved"
+      },
+      "unresolvedQuestions": [
+        "Specific assurance opinion scope, qualified provider, delay feasibility, submission, materiality and board reconfirmation require independent evidence."
+      ]
+    }
+  ]
+}

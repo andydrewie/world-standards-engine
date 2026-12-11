@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "overlayId": "taiwan-workflows-interface-v1",
+  "frozenAt": "2026-12-11T18:21:57Z",
+  "baseLockId": "taiwan-workflows-v1",
+  "baseLockSha256": "8afb76a1d4301db4196aae43f67e4fad5e29a09db152abd0efeb7e73ad9ebdc6",
+  "reason": "The dedicated financial-only selector promotes the existing financial-only alternative, whose ID the interface contract had not distinguished from the baseline proposal. The expected statuses, findings, evidence, severity, and case count are unchanged. The original lock and score remain available.",
+  "alternativeIdentities": [
+    {
+      "caseId": "TW-TSMC-04-isolated-financial-reuse",
+      "from": "compare-both",
+      "to": "financial-only"
+    },
+    {
+      "caseId": "TW-UMC-04-isolated-financial-reuse",
+      "from": "compare-both",
+      "to": "financial-only"
+    }
+  ]
+}

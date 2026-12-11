@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "id": "wse.src.jp.egov.wpca-138",
+      "version": "1.0.0",
+      "issuer": "Japan e-Gov / Japanese national legislature",
+      "title": "水質汚濁防止法 (Water Pollution Control Act)",
+      "language": "ja",
+      "jurisdiction": "JP",
+      "rights": {
+        "redistributed": false,
+        "notes": "Identified official Japanese statute and cabinet order text, original short statutory anchors and repository-authored interpretations only. Japan Copyright Act Article 13 items (i) and (iv) exclude official laws and official translations or compilations of them from copyright protection in Japan. No original publisher HTML, data feed or third-party documents are bundled.",
+        "authorities": [
+          "https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048?response_format=json&asof=2026-12-11"
+        ]
+      },
+      "sourceType": "national-act",
+      "authority": "Japan Act No. 138 of 1970, consolidated original legislative text on e-Gov.",
+      "url": "https://laws.e-gov.go.jp/api/2/law_data/345AC0000000138_20260701_508AC0000000022?response_format=json",
+      "provisions": [
+        "第二条第一項・第二項・第六項",
+        "第五条第一項",
+        "第八条",
+        "第九条",
+        "第二十三条第一項",
+        "第二十八条第一項"
+      ],
+      "dates": {
+        "promulgated": "1970-12-25",
+        "editionAsOf": "2026-12-11",
+        "revisionPromulgated": "2026-05-22",
+        "revisionEffective": "2026-07-01",
+        "revisionId": "345AC0000000138_20260701_508AC0000000022"
+      },
+      "acquisition": {
+        "status": "acquired",
+        "artifacts": [
+          {
+            "url": "https://laws.e-gov.go.jp/api/2/law_data/345AC0000000138_20260701_508AC0000000022?response_format=json",
+            "acquiredAt": "2026-12-11T18:17:28+00:00",
+            "sha256": "7c9db646b649eb257ed39e83b4a304e8a441c1fe5499bf4182aab8dda4bcf7ee",
+            "sizeBytes": 210288,
+            "mediaType": "application/json",
+            "role": "Original Japanese e-Gov JSON with exact July 2026 revision ID."
+          },
+          {
+            "url": "https://laws.e-gov.go.jp/api/2/law_data/345AC0000000138?response_format=json&asof=2026-06-30",
+            "acquiredAt": "2026-12-11T18:17:28+00:00",
+            "sha256": "5aec7624b88a0de3679d73f128035cca8562edc743e98bf2c7c5753212620584",
+            "sizeBytes": 209787,
+            "mediaType": "application/json",
+            "role": "Prior June 2026 snapshot used for separate selected-provision fingerprint."
+          },
+          {
+            "url": "https://www.env.go.jp/en/laws/water/wlaw/ch2-1.html",
+            "acquiredAt": "2026-12-11T18:17:28+00:00",
+            "sha256": "e3811d9aa9b7909fe187b3565501aa3630beaed4f1c860c26c819eda1fdf2888",
+            "sizeBytes": 64613,
+            "mediaType": "text/html",
+            "role": "Ministry of the Environment English Chapter II-1. Historic explanatory translation, used for orientation only. The current Japanese Act controls."
+          },
+          {
+            "url": "https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048?response_format=json&asof=2026-12-11",
+            "acquiredAt": "2026-12-11T18:17:28+00:00",
+            "sha256": "55d18c00b4db9c3298504a85d0ac88c4abdc11a933297d5e26717a0a968a84b1",
+            "sizeBytes": 890782,
+            "mediaType": "application/json",
+            "role": "Japan Copyright Act Article 13, rights-basis verification."
+          },
+          {
+            "url": "https://laws.e-gov.go.jp/api/2/law_data/129AC0000000089?response_format=json&asof=2026-12-11",
+            "acquiredAt": "2026-12-11T18:17:28+00:00",
+            "sha256": "04bb2c396669bfc490c488305a85c4c3a79617d0cd83705e6eb024ebbc402309",
+            "sizeBytes": 1618343,
+            "mediaType": "application/json",
+            "role": "Civil Code Articles 140–143, calendar-review lead. This case does not use unreviewed dates as proof of legal expiration."
+          }
+        ]
+      },
+      "selectedOriginalLanguageAnchors": [
+        {
+          "provision": "第五条第一項",
+          "text": "工場又は事業場から公共用水域に水を排出する者は、特定施設を設置しようとするときは",
+          "use": "trigger for scoped notice"
+        },
+        {
+          "provision": "第九条第一項",
+          "text": "その届出が受理された日から六十日を経過した後でなければ",
+          "use": "waiting-period anchor"
+        },
+        {
+          "provision": "第九条第二項",
+          "text": "前項に規定する期間を短縮することができる",
+          "use": "authority shortening is discretionary"
+        },
+        {
+          "provision": "第二十三条第一項",
+          "text": "同表の下欄に定める規定は適用せず",
+          "use": "specified sectors have separate procedural routes"
+        }
+      ]
+    },
+    {
+      "id": "wse.src.jp.egov.wpca-cabinet-order-188",
+      "version": "1.0.0",
+      "issuer": "Japan e-Gov / Japan Cabinet",
+      "title": "水質汚濁防止法施行令 (Water Pollution Control Act Enforcement Order)",
+      "language": "ja",
+      "jurisdiction": "JP",
+      "rights": {
+        "redistributed": false,
+        "notes": "Identified official Japanese statute and cabinet order text, original short statutory anchors and repository-authored interpretations only. Japan Copyright Act Article 13 items (i) and (iv) exclude official laws and official translations or compilations of them from copyright protection in Japan. No original publisher HTML, data feed or third-party documents are bundled.",
+        "authorities": [
+          "https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048?response_format=json&asof=2026-12-11"
+        ]
+      },
+      "sourceType": "cabinet-order",
+      "authority": "Japan Cabinet Order No. 188 of 1971, e-Gov original-language operative consolidation.",
+      "url": "https://laws.e-gov.go.jp/api/2/law_data/346CO0000000188?response_format=json&asof=2026-12-11",
+      "provisions": [
+        "第一条",
+        "別表第一"
+      ],
+      "dates": {
+        "editionAsOf": "2026-12-11",
+        "revisionEffective": "2025-04-01",
+        "revisionId": "346CO0000000188_20250401_506CO0000000001"
+      },
+      "acquisition": {
+        "status": "acquired",
+        "artifacts": [
+          {
+            "url": "https://laws.e-gov.go.jp/api/2/law_data/346CO0000000188?response_format=json&asof=2026-12-11",
+            "acquiredAt": "2026-12-11T18:17:28+00:00",
+            "sha256": "c00a9d119c7328ebedcc11c7774b82ccc7bda7129bb891c604ab1eb955508335",
+            "sizeBytes": 275788,
+            "mediaType": "application/json",
+            "role": "Determination of statutory specified-facility classification requires a qualified comparison with the actual site/process and Appendix I. This package does not assign the classification from issuer disclosures."
+          }
+        ]
+      }
+    }
+  ]
+}

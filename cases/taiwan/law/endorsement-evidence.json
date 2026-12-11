@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tw.fsc.ifrs-endorsement-evidence.2026-12-11",
+  "authoritySources": [
+    "wse.src.tw.fsc.issb-endorsement-order.2025-11-12",
+    "wse.src.tw.fsc.financial-reports.2025-03-19"
+  ],
+  "records": [
+    {
+      "id": "issb-fsc-adoption",
+      "claim": "The IFRS Foundation reports that the FSC endorsed IFRS S1 and IFRS S2 on 12 November 2025. The updated jurisdiction profile also identifies the IFRS S2 greenhouse-gas amendment and indicates that early application is permitted.",
+      "source": "IFRS Foundation jurisdictional profile, Chinese Taipei",
+      "sourceDate": "2026-06-18",
+      "locator": "PDF pages 2–3",
+      "snapshot": "ifrs-jurisdiction.pdf",
+      "authority": "Official standard-setter comparison informed by jurisdictional authority. The operative FSC order and the designated recognition inventory govern local requirements."
+    },
+    {
+      "id": "fsc-2025-annual-reports-announcement",
+      "claim": "The SFB announced phased application of FSC-endorsed standards, matching financial and sustainability reporting boundaries and periods, and omission of Scope 3 for the first three reporting years. Its illustrative first cohort applies in FY2026, then reports FY2029 Scope 3 in 2030. Confirm the actual initial application fiscal year before assigning an issuer-specific date.",
+      "source": "Taiwan SFB press release on annual report regulation",
+      "sourceDate": "2025-10-28",
+      "pageMetadataDate": "2025-11-11",
+      "snapshot": "fsc-news-nov-2025.html",
+      "authority": "Official communications corroboration. Use the dated regulation and order for the operative requirements."
+    },
+    {
+      "id": "issb-publication-lineage",
+      "claim": "The base standards IFRS S1 and S2 were issued in June 2023. The targeted S2 greenhouse-gas amendment was published in December 2025. Its standard-setter effective date is 1 January 2027 for annual periods beginning then or later, with early application permitted.",
+      "source": "IFRS Foundation Issued Standards Navigator and completed amendment project",
+      "snapshots": [
+        "ifrs-s1-publication.html",
+        "ifrs-s2-publication.html",
+        "ifrs-s2-ghg-amendments.html"
+      ],
+      "authority": "Standard-setter publication lineage and standard-setter date. The global edition publication and effectiveness alone cannot determine the Taiwanese recognition version and date for a particular filing."
+    },
+    {
+      "id": "iasb-fsc-endorsement-process",
+      "claim": "The IFRS Foundation describes Taiwan FSC endorsement of accounting standards standard-by-standard; Taiwan-translation endorsement and IASB publication are distinct events.",
+      "source": "IFRS Foundation accounting jurisdiction profile, Chinese Taipei",
+      "sourceDate": "2024-08-16",
+      "snapshot": "ifrs-financial-jurisdiction.html",
+      "authority": "Official standard-setter comparison. The stated overall policy cannot identify each FY2025 or FY2026 accounting standard edition."
+    }
+  ],
+  "exactRecognitionInventory": {
+    "url": "https://ifrs.sfb.gov.tw/ifrs/index.cfm",
+    "status": "access-blocked",
+    "httpStatus": 200,
+    "publisherResponse": "Explicit security denial in response body; this does not establish a recognized standards list.",
+    "observedAt": "2026-12-11T18:19:33Z",
+    "responseSha256": "fb29d323d71936810bc509e0e20ab16925e997130c126c9aa0fa62d35abd4efe",
+    "resumption": "Use an authorized FSC copy of the exact period-matched recognized index and any relevant individual edition, record their official provenance and licensing, then verify locally before claiming technical or full conformity."
+  },
+  "rights": "This package retains original paraphrases and public source metadata. The IFRS Foundation pages, standards, and translations are publisher-held. Redistribution and standards integration require their own authorization."
+}

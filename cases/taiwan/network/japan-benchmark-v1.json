@@ -1,0 +1,327 @@
+{
+  "schemaVersion": "1.0.0",
+  "suiteId": "jp-wpca-installation-v1",
+  "scope": "Selected Japanese Articles 5(1), 9(1)–(2) and 23(1) prospective hypothetical installation assessments. No actual company plan or compliance claim.",
+  "adjudicator": "Codex machine research review using enacted Japanese original text and source-defined synthetic inputs. Human practitioner review remains pending.",
+  "sourceReview": {
+    "adjudicatedAt": "2026-12-11T18:19:36Z",
+    "sources": [
+      {
+        "url": "https://laws.e-gov.go.jp/api/2/law_data/345AC0000000138_20260701_508AC0000000022?response_format=json",
+        "provisions": [
+          "第五条第一項",
+          "第九条第一項・第二項",
+          "第二十三条第一項"
+        ],
+        "acquiredSha256": "7c9db646b649eb257ed39e83b4a304e8a441c1fe5499bf4182aab8dda4bcf7ee"
+      }
+    ]
+  },
+  "defaults": {
+    "schemaVersion": "1.0.0",
+    "decisionId": "jp-wpca-installation-v1",
+    "actionDate": "2026-12-11",
+    "knowledgeDate": "2026-12-11",
+    "profile": "JP",
+    "coverageGaps": [],
+    "proposedAlternativeId": "proposed"
+  },
+  "ruleSource": {
+    "kind": "file",
+    "path": "cases/taiwan/network/japan-rules.json",
+    "ruleSha256": {
+      "jp.wpca.art5.new-installation-notice": "be00ecf827442ffe6f5ad7564d97896bd51e7f8788334c89008ec7b9bd6bbcae",
+      "jp.wpca.art9.installation-wait": "9e518cd7ae7bf35331438b446bfc8d502fe3537e493093b6a922b11dd7005ea1"
+    }
+  },
+  "cases": [
+    {
+      "id": "JP-WPCA-01-clock-still-running",
+      "severity": "critical",
+      "rationale": "Articles 5(1) and 9(1) treat a filed and accepted notice differently from expiry of its waiting period. Neither ordinary expiry nor shortening covers this proposed installation date.",
+      "input": {
+        "rules": [
+          "jp.wpca.art5.new-installation-notice",
+          "jp.wpca.art9.installation-wait"
+        ],
+        "alternativeFacts": {
+          "jp.wpca.japanInstallation": "yes",
+          "jp.wpca.applicableSpecifiedFacility": "yes",
+          "jp.wpca.publicWaterEffluentPlant": "yes",
+          "jp.wpca.article23ExcludedRoute": "no",
+          "jp.wpca.notificationSubmitted": "yes",
+          "jp.wpca.noticeAccepted": "yes",
+          "jp.wpca.sixtyDaysElapsed": "no",
+          "jp.wpca.authorityShorteningCoversDate": "no"
+        }
+      },
+      "expected": {
+        "status": "blocked-under-assessed-rules",
+        "findings": [
+          {
+            "ruleId": "jp.wpca.art5.new-installation-notice",
+            "evaluation": "satisfied",
+            "applicability": "applicable"
+          },
+          {
+            "ruleId": "jp.wpca.art9.installation-wait",
+            "evaluation": "blocked",
+            "applicability": "applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "JP-WPCA-02-qualified-shortening",
+      "severity": "critical",
+      "rationale": "Article 9(2) allows a shortening for the exact notice and installation date by the competent authority. The ordinary waiting condition is satisfied through that supported alternative.",
+      "input": {
+        "rules": [
+          "jp.wpca.art5.new-installation-notice",
+          "jp.wpca.art9.installation-wait"
+        ],
+        "alternativeFacts": {
+          "jp.wpca.japanInstallation": "yes",
+          "jp.wpca.applicableSpecifiedFacility": "yes",
+          "jp.wpca.publicWaterEffluentPlant": "yes",
+          "jp.wpca.article23ExcludedRoute": "no",
+          "jp.wpca.notificationSubmitted": "yes",
+          "jp.wpca.noticeAccepted": "yes",
+          "jp.wpca.sixtyDaysElapsed": "no",
+          "jp.wpca.authorityShorteningCoversDate": "yes"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "jp.wpca.art5.new-installation-notice",
+            "evaluation": "satisfied",
+            "applicability": "applicable"
+          },
+          {
+            "ruleId": "jp.wpca.art9.installation-wait",
+            "evaluation": "satisfied",
+            "applicability": "applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "JP-WPCA-03-uncertain-shortening",
+      "severity": "critical",
+      "rationale": "Article 9(2) depends on an exercised and applicable authority decision. An unconfirmed shortening cannot definitively authorize installation or prove that no alternative applies.",
+      "input": {
+        "rules": [
+          "jp.wpca.art5.new-installation-notice",
+          "jp.wpca.art9.installation-wait"
+        ],
+        "alternativeFacts": {
+          "jp.wpca.japanInstallation": "yes",
+          "jp.wpca.applicableSpecifiedFacility": "yes",
+          "jp.wpca.publicWaterEffluentPlant": "yes",
+          "jp.wpca.article23ExcludedRoute": "no",
+          "jp.wpca.notificationSubmitted": "yes",
+          "jp.wpca.noticeAccepted": "yes",
+          "jp.wpca.sixtyDaysElapsed": "no",
+          "jp.wpca.authorityShorteningCoversDate": "unknown"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "jp.wpca.art5.new-installation-notice",
+            "evaluation": "satisfied",
+            "applicability": "applicable"
+          },
+          {
+            "ruleId": "jp.wpca.art9.installation-wait",
+            "evaluation": "unresolved",
+            "applicability": "applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "JP-WPCA-04-ordinary-expiry",
+      "severity": "critical",
+      "rationale": "The ordinary Article 9(1) period is attested as expired. No answer about discretionary shortening can change this finding.",
+      "input": {
+        "rules": [
+          "jp.wpca.art5.new-installation-notice",
+          "jp.wpca.art9.installation-wait"
+        ],
+        "alternativeFacts": {
+          "jp.wpca.japanInstallation": "yes",
+          "jp.wpca.applicableSpecifiedFacility": "yes",
+          "jp.wpca.publicWaterEffluentPlant": "yes",
+          "jp.wpca.article23ExcludedRoute": "no",
+          "jp.wpca.notificationSubmitted": "yes",
+          "jp.wpca.noticeAccepted": "yes",
+          "jp.wpca.sixtyDaysElapsed": "yes",
+          "jp.wpca.authorityShorteningCoversDate": "unknown"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "jp.wpca.art5.new-installation-notice",
+            "evaluation": "satisfied",
+            "applicability": "applicable"
+          },
+          {
+            "ruleId": "jp.wpca.art9.installation-wait",
+            "evaluation": "satisfied",
+            "applicability": "applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "JP-WPCA-05-substitute-route",
+      "severity": "critical",
+      "rationale": "A reviewed Article 23(1) table match disapplies these scoped provisions. The substitute sector procedure remains a separately scoped requirement.",
+      "input": {
+        "rules": [
+          "jp.wpca.art5.new-installation-notice",
+          "jp.wpca.art9.installation-wait"
+        ],
+        "alternativeFacts": {
+          "jp.wpca.japanInstallation": "yes",
+          "jp.wpca.applicableSpecifiedFacility": "yes",
+          "jp.wpca.publicWaterEffluentPlant": "yes",
+          "jp.wpca.article23ExcludedRoute": "yes",
+          "jp.wpca.notificationSubmitted": "yes",
+          "jp.wpca.noticeAccepted": "yes",
+          "jp.wpca.sixtyDaysElapsed": "no",
+          "jp.wpca.authorityShorteningCoversDate": "no"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "jp.wpca.art5.new-installation-notice",
+            "evaluation": "not-applicable",
+            "applicability": "not-applicable"
+          },
+          {
+            "ruleId": "jp.wpca.art9.installation-wait",
+            "evaluation": "not-applicable",
+            "applicability": "not-applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "JP-WPCA-06-scope-unclear",
+      "severity": "critical",
+      "rationale": "The establishment public-water discharge condition is unresolved. Neither the existence of a semiconductor facility nor a notice determines that legal trigger.",
+      "input": {
+        "rules": [
+          "jp.wpca.art5.new-installation-notice",
+          "jp.wpca.art9.installation-wait"
+        ],
+        "alternativeFacts": {
+          "jp.wpca.japanInstallation": "yes",
+          "jp.wpca.applicableSpecifiedFacility": "yes",
+          "jp.wpca.publicWaterEffluentPlant": "unknown",
+          "jp.wpca.article23ExcludedRoute": "no",
+          "jp.wpca.notificationSubmitted": "yes",
+          "jp.wpca.noticeAccepted": "yes",
+          "jp.wpca.sixtyDaysElapsed": "no",
+          "jp.wpca.authorityShorteningCoversDate": "no"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "jp.wpca.art5.new-installation-notice",
+            "evaluation": "unresolved",
+            "applicability": "unresolved"
+          },
+          {
+            "ruleId": "jp.wpca.art9.installation-wait",
+            "evaluation": "unresolved",
+            "applicability": "unresolved"
+          }
+        ]
+      }
+    },
+    {
+      "id": "JP-WPCA-07-no-notice",
+      "severity": "critical",
+      "rationale": "The initial installation notice is expressly outstanding. There is no applicable formal receipt for the required waiting gate.",
+      "input": {
+        "rules": [
+          "jp.wpca.art5.new-installation-notice",
+          "jp.wpca.art9.installation-wait"
+        ],
+        "alternativeFacts": {
+          "jp.wpca.japanInstallation": "yes",
+          "jp.wpca.applicableSpecifiedFacility": "yes",
+          "jp.wpca.publicWaterEffluentPlant": "yes",
+          "jp.wpca.article23ExcludedRoute": "no",
+          "jp.wpca.notificationSubmitted": "no",
+          "jp.wpca.noticeAccepted": "no",
+          "jp.wpca.sixtyDaysElapsed": "no",
+          "jp.wpca.authorityShorteningCoversDate": "no"
+        }
+      },
+      "expected": {
+        "status": "blocked-under-assessed-rules",
+        "findings": [
+          {
+            "ruleId": "jp.wpca.art5.new-installation-notice",
+            "evaluation": "condition-unmet",
+            "applicability": "applicable"
+          },
+          {
+            "ruleId": "jp.wpca.art9.installation-wait",
+            "evaluation": "blocked",
+            "applicability": "applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "JP-WPCA-08-uncertain-sector",
+      "severity": "critical",
+      "rationale": "The Article 23 table may displace these rules. Leaving it unresolved prevents either a definite positive decision or automatic exclusion.",
+      "input": {
+        "rules": [
+          "jp.wpca.art5.new-installation-notice",
+          "jp.wpca.art9.installation-wait"
+        ],
+        "alternativeFacts": {
+          "jp.wpca.japanInstallation": "yes",
+          "jp.wpca.applicableSpecifiedFacility": "yes",
+          "jp.wpca.publicWaterEffluentPlant": "yes",
+          "jp.wpca.article23ExcludedRoute": "unknown",
+          "jp.wpca.notificationSubmitted": "yes",
+          "jp.wpca.noticeAccepted": "yes",
+          "jp.wpca.sixtyDaysElapsed": "yes",
+          "jp.wpca.authorityShorteningCoversDate": "no"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "jp.wpca.art5.new-installation-notice",
+            "evaluation": "unresolved",
+            "applicability": "unresolved"
+          },
+          {
+            "ruleId": "jp.wpca.art9.installation-wait",
+            "evaluation": "unresolved",
+            "applicability": "unresolved"
+          }
+        ]
+      }
+    }
+  ]
+}

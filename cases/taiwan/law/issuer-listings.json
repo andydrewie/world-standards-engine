@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "2026-12-10",
+  "sources": [
+    {
+      "id": "wse.src.tw.twse.listed-company-basic-information",
+      "version": "2026-12-10",
+      "issuer": "臺灣證券交易所（Taiwan Stock Exchange）",
+      "title": "上市公司基本資料（Listed company basic information）",
+      "sourceType": "official-exchange-registry",
+      "authority": "Official TWSE listed issuer registry for the dated observation.",
+      "jurisdiction": "TW",
+      "language": "zh-Hant",
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+      "provisions": [
+        "上市公司基本資料／出表日期 1151210／公司代號 2330",
+        "上市公司基本資料／出表日期 1151210／公司代號 2303"
+      ],
+      "dates": {
+        "snapshotDate": "2026-12-10"
+      },
+      "rights": {
+        "redistributed": false,
+        "notes": "Taiwan's official catalog attributes the listed-company basic information dataset to the FSC Securities and Futures Bureau and lists its CSV distribution under the Government Open Data License, version 1. The fields used here come from the dated TWSE JSON endpoint of the same dataset family. The catalog's CSV URL returned a non-data HTML response during this acquisition. The complete API response and personal business contact fields are excluded, and this record makes no broader redistribution claim for the JSON feed.",
+        "datasetCatalog": "https://data.gov.tw/dataset/18419",
+        "catalogLicense": "政府資料開放授權條款-第1版",
+        "licenseUrl": "https://data.gov.tw/license",
+        "attribution": "上市公司基本資料, 金融監督管理委員會證券期貨局 / 臺灣證券交易所. Selected corporate facts from the 1151210 TWSE snapshot."
+      },
+      "acquisition": {
+        "status": "acquired",
+        "artifacts": [
+          {
+            "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+            "acquiredAt": "2026-12-11T18:19:41+00:00",
+            "sha256": "5ba6b36560b4d16d088a3af94954689fc28076846b4345275ccd4cfb47910e7f",
+            "sizeBytes": 1331174,
+            "mediaType": "application/json",
+            "role": "Dated official snapshot selected by company code."
+          },
+          {
+            "url": "https://data.gov.tw/dataset/18419",
+            "acquiredAt": "2026-12-11T18:20:12+00:00",
+            "sha256": "691de757411567b24c7e705f27ad00456ab9461b0b5f238876aa3efbae847829",
+            "sizeBytes": 547683,
+            "mediaType": "text/html",
+            "role": "Official dataset title, source and license metadata, including distribution t187ap03_L.csv."
+          },
+          {
+            "url": "https://data.gov.tw/license",
+            "acquiredAt": "2026-12-11T18:20:35+00:00",
+            "sha256": "a4e81db006d8fdcd44e7fca5ef0332bcbf1c6867e1469d34bc2a3c8b4ea2206f",
+            "sizeBytes": 484109,
+            "mediaType": "text/html",
+            "role": "Official Government Open Data License, version 1, and attribution terms."
+          }
+        ]
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "wse.ev.tw.twse.listed-issuer.2330.2026-12-10",
+      "companyId": "tsmc",
+      "entityId": "tsmc-taiwan-issuer",
+      "sourceId": "wse.src.tw.twse.listed-company-basic-information",
+      "sourceVersion": "2026-12-10",
+      "knownBy": "2026-12-10",
+      "listedSince": "1994-09-05",
+      "facts": {
+        "tw.issuer.twseListed": "yes",
+        "tw.issuer.publiclyIssuedSecurities": "yes"
+      },
+      "factKinds": {
+        "tw.issuer.twseListed": "official-exchange-listing-observation",
+        "tw.issuer.publiclyIssuedSecurities": "explicit-scope-inference-from-exchange-facts"
+      },
+      "evidence": {
+        "locator": "上市公司基本資料／出表日期 1151210／公司代號 2330",
+        "officialFields": {
+          "出表日期": "1151210",
+          "公司代號": "2330",
+          "公司名稱": "台灣積體電路製造股份有限公司",
+          "外國企業註冊地國": "－ ",
+          "營利事業統一編號": "22099131",
+          "上市日期": "19940905",
+          "私募股數": "0",
+          "已發行普通股數或TDR原股發行股數": "25932364970"
+        },
+        "selectedFieldsSha256": "84c63ceaf77192061bbc2fc42f98010ed61886cec5b38a16bc531816d3e5c21e",
+        "inference": "The dated domestic issuer listing, positive issued common-share count, and zero private-placement share count support the modeled publicly issued securities scope for this issuer. The reviewed statutory reading remains a separate record.",
+        "dateLimit": "The snapshot supports its dated observation. Earlier cutoff replay requires separate contemporaneous listing evidence."
+      }
+    },
+    {
+      "id": "wse.ev.tw.twse.listed-issuer.2303.2026-12-10",
+      "companyId": "umc",
+      "entityId": "umc-taiwan-issuer",
+      "sourceId": "wse.src.tw.twse.listed-company-basic-information",
+      "sourceVersion": "2026-12-10",
+      "knownBy": "2026-12-10",
+      "listedSince": "1985-07-16",
+      "facts": {
+        "tw.issuer.twseListed": "yes",
+        "tw.issuer.publiclyIssuedSecurities": "yes"
+      },
+      "factKinds": {
+        "tw.issuer.twseListed": "official-exchange-listing-observation",
+        "tw.issuer.publiclyIssuedSecurities": "explicit-scope-inference-from-exchange-facts"
+      },
+      "evidence": {
+        "locator": "上市公司基本資料／出表日期 1151210／公司代號 2303",
+        "officialFields": {
+          "出表日期": "1151210",
+          "公司代號": "2303",
+          "公司名稱": "聯華電子股份有限公司",
+          "外國企業註冊地國": "－ ",
+          "營利事業統一編號": "47217677",
+          "上市日期": "19850716",
+          "私募股數": "0",
+          "已發行普通股數或TDR原股發行股數": "12569520480"
+        },
+        "selectedFieldsSha256": "4bee5b4da852726c9e988c70913567d46918c15aa2623dd07d6d2ecbff95901e",
+        "inference": "The dated domestic issuer listing, positive issued common-share count, and zero private-placement share count support the modeled publicly issued securities scope for this issuer. The reviewed statutory reading remains a separate record.",
+        "dateLimit": "The snapshot supports its dated observation. Earlier cutoff replay requires separate contemporaneous listing evidence."
+      }
+    }
+  ],
+  "reproduction": "Acquire the issuer feed and compare the byte hash. Select exactly one row per company code using the stated snapshot date and hash the listed officialFields with sorted keys, compact JSON and UTF-8. A later feed can change other rows while the selected facts remain stable."
+}

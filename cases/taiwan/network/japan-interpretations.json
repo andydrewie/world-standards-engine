@@ -1,0 +1,174 @@
+{
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "version": "1.0.0",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.jp.egov.wpca-138",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "第二条第一項・第二項・第六項",
+            "第五条第一項",
+            "第八条",
+            "第九条",
+            "第二十三条第一項",
+            "第二十八条第一項"
+          ]
+        },
+        {
+          "sourceId": "wse.src.jp.egov.wpca-cabinet-order-188",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "第一条",
+            "別表第一"
+          ]
+        }
+      ],
+      "applicability": "The hypothetical proposed installation of a classified specified facility in a Japanese establishment that discharges into public waters, after excluding the selected Article 23 sectoral route for that specific actor and design. Article 5(1) only.",
+      "conditions": [
+        "Evidence belongs to the named hypothetical local installer, exact site and proposal version. Public issuer disclosures evidence only a relationship to the site."
+      ],
+      "exceptions": [
+        "Groundwater and hazardous-substance cases under Article 5(2) and (3), existing-facility transitions under Article 6, and modifications under Article 7 require separate review.",
+        "Article 23 applies only to the specified operators and equipment or establishments in its Table. A supported positive finding under that exception excludes these scoped rules while leaving the substitute route to be evaluated.",
+        "Article 28 can delegate prefectural functions to designated municipality authorities. The correct competent office depends on the site and must be checked.",
+        "Article 8 plan change or abandonment orders, substantive technical or effluent limits, ordinance and special-water-area rules, and broader permissions remain out of modeled scope. An elapsed period does not resolve those requirements."
+      ],
+      "review": {
+        "status": "research-modeled",
+        "practitionerStatus": "pending"
+      },
+      "unresolvedQuestions": [
+        "Qualified local review of equipment classification, discharge boundary, competent authority and local procedure.",
+        "Which receipt and calendar calculation applies to the final project dates."
+      ],
+      "id": "wse.int.jp.wpca.art5.1",
+      "title": "Japan public-water establishment specified-facility notice (Article 5(1))",
+      "ruleId": "jp.wpca.art5.new-installation-notice",
+      "proposition": "A person discharging water from a factory or establishment into public waters must use the prescribed statutory notice process before installing a specified facility. For this hypothetical installation the decision requires evidence of submission to the competent authority.",
+      "originalLanguageTitle": "水質汚濁防止法第五条第一項による特定施設等の設置の届出",
+      "alternatives": [
+        "Prepare and submit the notice to the reviewed competent authority before proceeding.",
+        "Pause the project pending review of design classification, discharge route or Article 23 sectoral routing."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "jp.wpca.japanInstallation",
+          "meaning": "The proposed action concerns a local actor installing a new facility at the identified Japanese establishment.",
+          "records": "Applicable local installer, site and installation-version record. Parent's FY2025 filing only links the business network."
+        },
+        {
+          "key": "jp.wpca.applicableSpecifiedFacility",
+          "meaning": "The proposed design was reviewed as a statutory specified facility under Act Article 2(2) and the relevant Cabinet Order Appendix I entry.",
+          "records": "Current technical design, facility schedule and qualified local statutory classification. A semiconductor-plant label cannot establish classification."
+        },
+        {
+          "key": "jp.wpca.publicWaterEffluentPlant",
+          "meaning": "The establishment discharges into a Public Water Area as defined under Article 2(1), with the applicable sewer exclusions resolved.",
+          "records": "Dated drainage pathway, outfall mapping and qualified review of the legal boundary. Presence of a plant is insufficient."
+        },
+        {
+          "key": "jp.wpca.article23ExcludedRoute",
+          "meaning": "A Table in Act Article 23(1) substitutes another sectoral statutory route for these provisions for the proposed installation.",
+          "records": "Documented legal review of the equipment and sector-specific route. Unknown stays unresolved when the other scope facts hold."
+        },
+        {
+          "key": "jp.wpca.notificationSubmitted",
+          "meaning": "Notice for this exact scoped installer, facility and design was submitted to the competent authority.",
+          "records": "Versioned submitted notice and independently reviewed delivery or acceptance evidence. Submission and formal receipt are separate."
+        }
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.jp.egov.wpca-138",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "第二条第一項・第二項・第六項",
+            "第五条第一項",
+            "第八条",
+            "第九条",
+            "第二十三条第一項",
+            "第二十八条第一項"
+          ]
+        },
+        {
+          "sourceId": "wse.src.jp.egov.wpca-cabinet-order-188",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "第一条",
+            "別表第一"
+          ]
+        }
+      ],
+      "applicability": "The hypothetical proposed installation of a classified specified facility in a Japanese establishment that discharges into public waters, after excluding the selected Article 23 sectoral route for that specific actor and design. Article 5(1) only.",
+      "conditions": [
+        "Evidence belongs to the named hypothetical local installer, exact site and proposal version. Public issuer disclosures evidence only a relationship to the site."
+      ],
+      "exceptions": [
+        "Groundwater and hazardous-substance cases under Article 5(2) and (3), existing-facility transitions under Article 6, and modifications under Article 7 require separate review.",
+        "Article 23 applies only to the specified operators and equipment or establishments in its Table. A supported positive finding under that exception excludes these scoped rules while leaving the substitute route to be evaluated.",
+        "Article 28 can delegate prefectural functions to designated municipality authorities. The correct competent office depends on the site and must be checked.",
+        "Article 8 plan change or abandonment orders, substantive technical or effluent limits, ordinance and special-water-area rules, and broader permissions remain out of modeled scope. An elapsed period does not resolve those requirements."
+      ],
+      "review": {
+        "status": "research-modeled",
+        "practitionerStatus": "pending"
+      },
+      "unresolvedQuestions": [
+        "Qualified local review of equipment classification, discharge boundary, competent authority and local procedure.",
+        "Which receipt and calendar calculation applies to the final project dates."
+      ],
+      "id": "wse.int.jp.wpca.art9",
+      "title": "Japan specified-facility installation waiting restriction (Article 9)",
+      "ruleId": "jp.wpca.art9.installation-wait",
+      "proposition": "For a notice within the modeled Article 5(1) route, installation must wait until the 60-day period after acceptance has expired unless the competent authority exercised its power to shorten the period for this notice and proposed date.",
+      "originalLanguageTitle": "水質汚濁防止法第九条による実施の制限",
+      "alternatives": [
+        "Defer installation until the supportable statutory interval has expired.",
+        "Review whether the authority granted a shortening that covers the same notice and proposed start date.",
+        "Pause pending formal receipt, calendar or exemption evidence."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "jp.wpca.japanInstallation",
+          "meaning": "The proposed action concerns a local actor installing a new facility at the identified Japanese establishment.",
+          "records": "Applicable local installer, site and installation-version record. Parent's FY2025 filing only links the business network."
+        },
+        {
+          "key": "jp.wpca.applicableSpecifiedFacility",
+          "meaning": "The proposed design was reviewed as a statutory specified facility under Act Article 2(2) and the relevant Cabinet Order Appendix I entry.",
+          "records": "Current technical design, facility schedule and qualified local statutory classification. A semiconductor-plant label cannot establish classification."
+        },
+        {
+          "key": "jp.wpca.publicWaterEffluentPlant",
+          "meaning": "The establishment discharges into a Public Water Area as defined under Article 2(1), with the applicable sewer exclusions resolved.",
+          "records": "Dated drainage pathway, outfall mapping and qualified review of the legal boundary. Presence of a plant is insufficient."
+        },
+        {
+          "key": "jp.wpca.article23ExcludedRoute",
+          "meaning": "A Table in Act Article 23(1) substitutes another sectoral statutory route for these provisions for the proposed installation.",
+          "records": "Documented legal review of the equipment and sector-specific route. Unknown stays unresolved when the other scope facts hold."
+        },
+        {
+          "key": "jp.wpca.noticeAccepted",
+          "meaning": "The competent authority accepted the Article 5(1) notice for the scoped installer and exact proposed design.",
+          "records": "Dated official acknowledgment, subject and notice version. A submitted request is not a receipt."
+        },
+        {
+          "key": "jp.wpca.sixtyDaysElapsed",
+          "meaning": "The 60-day statutory period from the applicable formal acceptance has expired at the proposed installation date.",
+          "records": "Verified legal calculation tied to acceptance and action dates, competent local calendar and interpretation of applicable time-count rules. Unreviewed date arithmetic alone is not supporting evidence."
+        },
+        {
+          "key": "jp.wpca.authorityShorteningCoversDate",
+          "meaning": "The authority has exercised its Article 9(2) power and its decision covers the proposed date and notice.",
+          "records": "Applicable authority decision and exact shortened period for this site and design. An application, silence, or unsupported claim does not establish exercise."
+        }
+      ]
+    }
+  ]
+}

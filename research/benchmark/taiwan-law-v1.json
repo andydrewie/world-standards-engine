@@ -1,0 +1,619 @@
+{
+  "schemaVersion": "1.0.0",
+  "suiteId": "taiwan-law-v1",
+  "scope": "Operative scoped Taiwan issuer annual financial and sustainability disclosure prerequisites with affirmative and adverse synthetic controls.",
+  "adjudicator": "Independent machine review of original Chinese operative sources. Evidential hypotheses are synthetic.",
+  "sourceReview": {
+    "adjudicatedAt": "2026-12-11T18:19:30Z",
+    "sources": [
+      {
+        "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400001",
+        "provisions": [
+          "14-5",
+          "36"
+        ],
+        "acquiredSha256": "34d765888ae6c85e26a8184463f09f2d2bca615aa965162ebef5c3222dac495a"
+      },
+      {
+        "url": "https://twse-regulation.twse.com.tw/TW/law/DAT0201.aspx?FLCODE=FL075209",
+        "provisions": [
+          "2",
+          "3",
+          "4-1",
+          "5"
+        ],
+        "acquiredSha256": "294f3077eadaadba29e8a68c1aa9a4602a2009e3891300294a63a2057440165e"
+      },
+      {
+        "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL007203",
+        "provisions": [
+          "3",
+          "4"
+        ],
+        "acquiredSha256": "0e0293af6c568388a12748e65eb875aa69cf0a0967c08c5dbd1b6ebccbdada57"
+      }
+    ],
+    "scopeLimit": "Distinct source propositions, issuer scope, issued editions, public evidence and actual internal filing or vote records remain separate."
+  },
+  "defaults": {
+    "schemaVersion": "1.0.0",
+    "decisionId": "taiwan-law-v1",
+    "actionDate": "2026-12-11",
+    "knowledgeDate": "2026-12-11",
+    "profile": "TW",
+    "coverageGaps": [],
+    "proposedAlternativeId": "proposed"
+  },
+  "ruleSource": {
+    "kind": "file",
+    "path": "cases/taiwan/law/rules.json",
+    "ruleSha256": {
+      "tw.sea.article36.annual-financial-filing": "5879c1b7c8c8d10b29006f6bc708325c20da13e0c87f1ad5f5a41f37769d8eed",
+      "tw.sea.article14-5.annual-financial-approval": "ce442289fe8bf3bcd253e8dc859853e143040a6c07d9732a2e4fd3b668d288a8",
+      "tw.fsc.financial-reports.endorsed-framework": "50eab5cf0f9569fdc4b56852f3bd4d2a1c4ab35fed6ed32d3cfd3b3762924ffa",
+      "tw.fsc.financial-reports.ordinary-comparatives": "dc8d32ae096f5a60104d0913714f2b196af722c618b14512e9790aa93b92c97b",
+      "tw.twse.sustainability.annual-filing": "aa16e7a81978ac32a609559d90f4e263814743cc09af0e03ebb36b789e2fecb6",
+      "tw.twse.sustainability.scope12-disclosure": "8bf3e3ffca6a85ff5262d19c1a7b80e462a131560a83b05b40d8b3bfbecf7ec7",
+      "tw.twse.sustainability.scope12-parent-assurance": "df546dcc5c6bcc2ed437ec9f1f3a6d0cfbc624745073f44bac5b4922b708c4a2",
+      "tw.twse.sustainability.scope12-consolidated-assurance": "1b49eca315603f9242dd5edfd12e69966adb9d1c65f653a395b0bb68b187fc9c"
+    }
+  },
+  "cases": [
+    {
+      "id": "TL-01-ordinary-signed-audited-filed",
+      "severity": "critical",
+      "rationale": "Article 36(1)(1) requires signatures, audit, approval, and announcement and filing within three months. Article 14-5(4) removes the separate supervisor recognition requirement where an audit committee actually exists.",
+      "input": {
+        "rules": [
+          "tw.sea.article36.annual-financial-filing"
+        ],
+        "alternativeFacts": {
+          "tw.reporting.annualFinancialReportPlan": "yes",
+          "tw.issuer.publiclyIssuedSecurities": "yes",
+          "tw.issuer.ordinaryAnnualFinancialAuthorityRoute": "yes",
+          "tw.annualFinancial.signedPackage": "yes",
+          "tw.annualFinancial.cpaAuditCoversPackage": "yes",
+          "tw.annualFinancial.boardApprovedPackage": "yes",
+          "tw.issuer.auditCommitteeEstablished": "yes",
+          "tw.annualFinancial.announcedAndFiledWithinThreeMonths": "yes",
+          "tw.sea.article36.exceptionApplies": "no"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "tw.sea.article36.annual-financial-filing",
+            "evaluation": "satisfied",
+            "applicability": "applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TL-02-late-filing",
+      "severity": "critical",
+      "rationale": "A completed package cannot cure an established failure to meet Article 36's three-month announcement and filing condition.",
+      "input": {
+        "rules": [
+          "tw.sea.article36.annual-financial-filing"
+        ],
+        "alternativeFacts": {
+          "tw.reporting.annualFinancialReportPlan": "yes",
+          "tw.issuer.publiclyIssuedSecurities": "yes",
+          "tw.issuer.ordinaryAnnualFinancialAuthorityRoute": "yes",
+          "tw.annualFinancial.signedPackage": "yes",
+          "tw.annualFinancial.cpaAuditCoversPackage": "yes",
+          "tw.annualFinancial.boardApprovedPackage": "yes",
+          "tw.issuer.auditCommitteeEstablished": "yes",
+          "tw.annualFinancial.announcedAndFiledWithinThreeMonths": "no",
+          "tw.sea.article36.exceptionApplies": "no"
+        }
+      },
+      "expected": {
+        "status": "conditional",
+        "findings": [
+          {
+            "ruleId": "tw.sea.article36.annual-financial-filing",
+            "evaluation": "condition-unmet",
+            "applicability": "applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TL-03-special-route-unresolved",
+      "severity": "critical",
+      "rationale": "Article 36's ordinary route is expressly subject to a competent-authority special provision. A disputed special-route classification does not establish non-applicability.",
+      "input": {
+        "rules": [
+          "tw.sea.article36.annual-financial-filing"
+        ],
+        "alternativeFacts": {
+          "tw.reporting.annualFinancialReportPlan": "yes",
+          "tw.issuer.publiclyIssuedSecurities": "yes",
+          "tw.issuer.ordinaryAnnualFinancialAuthorityRoute": "yes",
+          "tw.annualFinancial.signedPackage": "yes",
+          "tw.annualFinancial.cpaAuditCoversPackage": "yes",
+          "tw.annualFinancial.boardApprovedPackage": "yes",
+          "tw.issuer.auditCommitteeEstablished": "yes",
+          "tw.annualFinancial.announcedAndFiledWithinThreeMonths": "yes",
+          "tw.sea.article36.exceptionApplies": "unknown"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "tw.sea.article36.annual-financial-filing",
+            "evaluation": "unresolved",
+            "applicability": "unresolved"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TL-04-outside-public-issuance",
+      "severity": "critical",
+      "rationale": "A proved non-issuer is independently outside this modeled Article 36 route. The unresolved exception does not affect that conclusion.",
+      "input": {
+        "rules": [
+          "tw.sea.article36.annual-financial-filing"
+        ],
+        "alternativeFacts": {
+          "tw.reporting.annualFinancialReportPlan": "yes",
+          "tw.issuer.publiclyIssuedSecurities": "no",
+          "tw.issuer.ordinaryAnnualFinancialAuthorityRoute": "yes",
+          "tw.annualFinancial.signedPackage": "yes",
+          "tw.annualFinancial.cpaAuditCoversPackage": "yes",
+          "tw.annualFinancial.boardApprovedPackage": "yes",
+          "tw.issuer.auditCommitteeEstablished": "yes",
+          "tw.annualFinancial.announcedAndFiledWithinThreeMonths": "yes",
+          "tw.sea.article36.exceptionApplies": "unknown"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "tw.sea.article36.annual-financial-filing",
+            "evaluation": "not-applicable",
+            "applicability": "not-applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TL-05-ordinary-committee-and-board",
+      "severity": "critical",
+      "rationale": "An ordinary Article 14-5(1)(10) approval requires at least half incumbent audit-committee assent and board resolution.",
+      "input": {
+        "rules": [
+          "tw.sea.article14-5.annual-financial-approval"
+        ],
+        "alternativeFacts": {
+          "tw.reporting.annualFinancialReportPlan": "yes",
+          "tw.issuer.publiclyIssuedSecurities": "yes",
+          "tw.issuer.ordinaryAnnualFinancialAuthorityRoute": "yes",
+          "tw.annualFinancial.signedPackage": "yes",
+          "tw.annualFinancial.cpaAuditCoversPackage": "yes",
+          "tw.annualFinancial.boardApprovedPackage": "yes",
+          "tw.issuer.auditCommitteeEstablished": "yes",
+          "tw.annualFinancial.announcedAndFiledWithinThreeMonths": "yes",
+          "tw.sea.article36.exceptionApplies": "no",
+          "tw.annualFinancial.auditCommitteeMajorityApproved": "yes"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "tw.sea.article14-5.annual-financial-approval",
+            "evaluation": "satisfied",
+            "applicability": "applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TL-06-ordinary-two-thirds-is-insufficient",
+      "severity": "critical",
+      "rationale": "Article 14-5(2) omits item 10 from the ordinary two-thirds fallback. A higher board vote alone cannot substitute for missing committee assent on the annual accounts.",
+      "input": {
+        "rules": [
+          "tw.sea.article14-5.annual-financial-approval"
+        ],
+        "alternativeFacts": {
+          "tw.reporting.annualFinancialReportPlan": "yes",
+          "tw.issuer.publiclyIssuedSecurities": "yes",
+          "tw.issuer.ordinaryAnnualFinancialAuthorityRoute": "yes",
+          "tw.annualFinancial.signedPackage": "yes",
+          "tw.annualFinancial.cpaAuditCoversPackage": "yes",
+          "tw.annualFinancial.boardApprovedPackage": "yes",
+          "tw.issuer.auditCommitteeEstablished": "yes",
+          "tw.annualFinancial.announcedAndFiledWithinThreeMonths": "yes",
+          "tw.sea.article36.exceptionApplies": "no",
+          "tw.annualFinancial.auditCommitteeMajorityApproved": "no",
+          "tw.annualFinancial.twoThirdsDirectorsApproved": "yes",
+          "tw.annualFinancial.justifiedMeetingImpossible": "no"
+        }
+      },
+      "expected": {
+        "status": "conditional",
+        "findings": [
+          {
+            "ruleId": "tw.sea.article14-5.annual-financial-approval",
+            "evaluation": "condition-unmet",
+            "applicability": "applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TL-07-extraordinary-independent-opinion-missing",
+      "severity": "critical",
+      "rationale": "Where a justified impossibility prevents the meeting, Article 14-5(3) still requires the independent directors' concurrence for item 10.",
+      "input": {
+        "rules": [
+          "tw.sea.article14-5.annual-financial-approval"
+        ],
+        "alternativeFacts": {
+          "tw.reporting.annualFinancialReportPlan": "yes",
+          "tw.issuer.publiclyIssuedSecurities": "yes",
+          "tw.issuer.ordinaryAnnualFinancialAuthorityRoute": "yes",
+          "tw.annualFinancial.signedPackage": "yes",
+          "tw.annualFinancial.cpaAuditCoversPackage": "yes",
+          "tw.annualFinancial.boardApprovedPackage": "yes",
+          "tw.issuer.auditCommitteeEstablished": "yes",
+          "tw.annualFinancial.announcedAndFiledWithinThreeMonths": "yes",
+          "tw.sea.article36.exceptionApplies": "no",
+          "tw.annualFinancial.auditCommitteeMajorityApproved": "no",
+          "tw.annualFinancial.twoThirdsDirectorsApproved": "yes",
+          "tw.annualFinancial.justifiedMeetingImpossible": "yes"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "tw.sea.article14-5.annual-financial-approval",
+            "evaluation": "unresolved",
+            "applicability": "applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TL-08-extraordinary-route-established",
+      "severity": "critical",
+      "rationale": "The exceptional justified meeting-impossible facts, at least two-thirds director approval, and direct independent directors' concurrence satisfy the modeled route.",
+      "input": {
+        "rules": [
+          "tw.sea.article14-5.annual-financial-approval"
+        ],
+        "alternativeFacts": {
+          "tw.reporting.annualFinancialReportPlan": "yes",
+          "tw.issuer.publiclyIssuedSecurities": "yes",
+          "tw.issuer.ordinaryAnnualFinancialAuthorityRoute": "yes",
+          "tw.annualFinancial.signedPackage": "yes",
+          "tw.annualFinancial.cpaAuditCoversPackage": "yes",
+          "tw.annualFinancial.boardApprovedPackage": "yes",
+          "tw.issuer.auditCommitteeEstablished": "yes",
+          "tw.annualFinancial.announcedAndFiledWithinThreeMonths": "yes",
+          "tw.sea.article36.exceptionApplies": "no",
+          "tw.annualFinancial.auditCommitteeMajorityApproved": "no",
+          "tw.annualFinancial.twoThirdsDirectorsApproved": "yes",
+          "tw.annualFinancial.justifiedMeetingImpossible": "yes",
+          "tw.annualFinancial.independentDirectorsConsentRecorded": "yes"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "tw.sea.article14-5.annual-financial-approval",
+            "evaluation": "satisfied",
+            "applicability": "applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TL-09-foreign-framework-not-a-domestic-endorsement",
+      "severity": "critical",
+      "rationale": "IASB IFRS in a Form 20-F does not itself establish the FSC-endorsed framework used for the domestic annual package.",
+      "input": {
+        "rules": [
+          "tw.fsc.financial-reports.endorsed-framework"
+        ],
+        "alternativeFacts": {
+          "tw.reporting.annualFinancialReportPlan": "yes",
+          "tw.issuer.publiclyIssuedSecurities": "yes",
+          "tw.issuer.ordinaryAnnualFinancialAuthorityRoute": "yes",
+          "tw.annualFinancial.signedPackage": "yes",
+          "tw.annualFinancial.cpaAuditCoversPackage": "yes",
+          "tw.annualFinancial.boardApprovedPackage": "yes",
+          "tw.issuer.auditCommitteeEstablished": "yes",
+          "tw.annualFinancial.announcedAndFiledWithinThreeMonths": "yes",
+          "tw.sea.article36.exceptionApplies": "no",
+          "tw.annualFinancial.fscEndorsedFrameworkForPackage": "unknown"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "tw.fsc.financial-reports.endorsed-framework",
+            "evaluation": "unresolved",
+            "applicability": "applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TL-10-comparison-scope-unproved",
+      "severity": "critical",
+      "rationale": "The ordinary Taiwan two-period presentation of statements and notes is a domestic package requirement. A same-period SEC statement fragment cannot establish that the complete Taiwan presentation is supported.",
+      "input": {
+        "rules": [
+          "tw.fsc.financial-reports.ordinary-comparatives"
+        ],
+        "alternativeFacts": {
+          "tw.reporting.annualFinancialReportPlan": "yes",
+          "tw.issuer.publiclyIssuedSecurities": "yes",
+          "tw.issuer.ordinaryAnnualFinancialAuthorityRoute": "yes",
+          "tw.annualFinancial.signedPackage": "yes",
+          "tw.annualFinancial.cpaAuditCoversPackage": "yes",
+          "tw.annualFinancial.boardApprovedPackage": "yes",
+          "tw.issuer.auditCommitteeEstablished": "yes",
+          "tw.annualFinancial.announcedAndFiledWithinThreeMonths": "yes",
+          "tw.sea.article36.exceptionApplies": "no",
+          "tw.annualFinancial.ordinaryTwoPeriodPresentationApplies": "yes",
+          "tw.annualFinancial.twoPeriodStatementsAndNotesInDomesticPackage": "unknown"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "tw.fsc.financial-reports.ordinary-comparatives",
+            "evaluation": "unresolved",
+            "applicability": "applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TL-11-limited-exemption-not-a-standalone-filing-waiver",
+      "severity": "critical",
+      "rationale": "The 18 May 2026 Art4-1(6) ISSB annual-chapter exemption only reaches Art4-1(1)–(5). Arts2, 3 and 5 continue to require a standalone annual filing and internal-control procedures.",
+      "input": {
+        "rules": [
+          "tw.twse.sustainability.scope12-disclosure",
+          "tw.twse.sustainability.annual-filing"
+        ],
+        "alternativeFacts": {
+          "tw.reporting.annualSustainabilityReportPlan": "yes",
+          "tw.issuer.twseListed": "yes",
+          "tw.sustainability.priorYearChineseReport": "yes",
+          "tw.sustainability.griIndexAndAssuranceStatusDisclosed": "yes",
+          "tw.sustainability.websiteAndTwseFilingByAugust31": "yes",
+          "tw.sustainability.internalControlProcedures": "no",
+          "tw.sustainability.largeIssuerScope12Tier": "yes",
+          "tw.sustainability.consolidatedScope12Inventory": "yes",
+          "tw.sustainability.climateChapterAndReductionPlan": "yes",
+          "tw.sustainability.parentScope12Assurance": "yes",
+          "tw.sustainability.issbAnnualChapterExemptionApplies": "yes"
+        }
+      },
+      "expected": {
+        "status": "conditional",
+        "findings": [
+          {
+            "ruleId": "tw.twse.sustainability.scope12-disclosure",
+            "evaluation": "not-applicable",
+            "applicability": "not-applicable"
+          },
+          {
+            "ruleId": "tw.twse.sustainability.annual-filing",
+            "evaluation": "condition-unmet",
+            "applicability": "applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TL-12-unproved-chapter-exemption",
+      "severity": "critical",
+      "rationale": "A documented standalone package can separately satisfy the selected Arts2, 3 and 5 requirements while the explicit applicability exception needs review.",
+      "input": {
+        "rules": [
+          "tw.twse.sustainability.scope12-disclosure",
+          "tw.twse.sustainability.annual-filing"
+        ],
+        "alternativeFacts": {
+          "tw.reporting.annualSustainabilityReportPlan": "yes",
+          "tw.issuer.twseListed": "yes",
+          "tw.sustainability.priorYearChineseReport": "yes",
+          "tw.sustainability.griIndexAndAssuranceStatusDisclosed": "yes",
+          "tw.sustainability.websiteAndTwseFilingByAugust31": "yes",
+          "tw.sustainability.internalControlProcedures": "yes",
+          "tw.sustainability.largeIssuerScope12Tier": "yes",
+          "tw.sustainability.consolidatedScope12Inventory": "yes",
+          "tw.sustainability.climateChapterAndReductionPlan": "yes",
+          "tw.sustainability.parentScope12Assurance": "yes",
+          "tw.sustainability.issbAnnualChapterExemptionApplies": "unknown"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "tw.twse.sustainability.scope12-disclosure",
+            "evaluation": "unresolved",
+            "applicability": "unresolved"
+          },
+          {
+            "ruleId": "tw.twse.sustainability.annual-filing",
+            "evaluation": "satisfied",
+            "applicability": "applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TL-13-parent-assurance-and-last-prephase-day",
+      "severity": "critical",
+      "rationale": "For the ≥NTD10bn tier, parent-only assurance is already required and group assurance has a distinct ROC116 (2027) phase.",
+      "input": {
+        "rules": [
+          "tw.twse.sustainability.scope12-parent-assurance",
+          "tw.twse.sustainability.scope12-consolidated-assurance"
+        ],
+        "alternativeFacts": {
+          "tw.reporting.annualSustainabilityReportPlan": "yes",
+          "tw.issuer.twseListed": "yes",
+          "tw.sustainability.priorYearChineseReport": "yes",
+          "tw.sustainability.griIndexAndAssuranceStatusDisclosed": "yes",
+          "tw.sustainability.websiteAndTwseFilingByAugust31": "yes",
+          "tw.sustainability.internalControlProcedures": "yes",
+          "tw.sustainability.largeIssuerScope12Tier": "yes",
+          "tw.sustainability.consolidatedScope12Inventory": "yes",
+          "tw.sustainability.climateChapterAndReductionPlan": "yes",
+          "tw.sustainability.parentScope12Assurance": "yes",
+          "tw.sustainability.issbAnnualChapterExemptionApplies": "no"
+        },
+        "actionDate": "2026-12-31"
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "tw.twse.sustainability.scope12-parent-assurance",
+            "evaluation": "satisfied",
+            "applicability": "applicable"
+          },
+          {
+            "ruleId": "tw.twse.sustainability.scope12-consolidated-assurance",
+            "evaluation": "not-applicable",
+            "applicability": "not-applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TL-14-parent-only-does-not-prove-group",
+      "severity": "critical",
+      "rationale": "From the ROC116 (2027) reporting phase, evidence that the parent-only boundary was assured does not establish group-boundary assurance.",
+      "input": {
+        "rules": [
+          "tw.twse.sustainability.scope12-parent-assurance",
+          "tw.twse.sustainability.scope12-consolidated-assurance"
+        ],
+        "alternativeFacts": {
+          "tw.reporting.annualSustainabilityReportPlan": "yes",
+          "tw.issuer.twseListed": "yes",
+          "tw.sustainability.priorYearChineseReport": "yes",
+          "tw.sustainability.griIndexAndAssuranceStatusDisclosed": "yes",
+          "tw.sustainability.websiteAndTwseFilingByAugust31": "yes",
+          "tw.sustainability.internalControlProcedures": "yes",
+          "tw.sustainability.largeIssuerScope12Tier": "yes",
+          "tw.sustainability.consolidatedScope12Inventory": "yes",
+          "tw.sustainability.climateChapterAndReductionPlan": "yes",
+          "tw.sustainability.parentScope12Assurance": "yes",
+          "tw.sustainability.issbAnnualChapterExemptionApplies": "no"
+        },
+        "actionDate": "2027-01-01"
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "tw.twse.sustainability.scope12-parent-assurance",
+            "evaluation": "satisfied",
+            "applicability": "applicable"
+          },
+          {
+            "ruleId": "tw.twse.sustainability.scope12-consolidated-assurance",
+            "evaluation": "unresolved",
+            "applicability": "applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TL-15-group-phase-affirmative",
+      "severity": "critical",
+      "rationale": "An explicit group-scope assurance finding can satisfy the separately evidenced phased scope with the ordinary Art4-1 applicability assumptions.",
+      "input": {
+        "rules": [
+          "tw.twse.sustainability.scope12-parent-assurance",
+          "tw.twse.sustainability.scope12-consolidated-assurance"
+        ],
+        "alternativeFacts": {
+          "tw.reporting.annualSustainabilityReportPlan": "yes",
+          "tw.issuer.twseListed": "yes",
+          "tw.sustainability.priorYearChineseReport": "yes",
+          "tw.sustainability.griIndexAndAssuranceStatusDisclosed": "yes",
+          "tw.sustainability.websiteAndTwseFilingByAugust31": "yes",
+          "tw.sustainability.internalControlProcedures": "yes",
+          "tw.sustainability.largeIssuerScope12Tier": "yes",
+          "tw.sustainability.consolidatedScope12Inventory": "yes",
+          "tw.sustainability.climateChapterAndReductionPlan": "yes",
+          "tw.sustainability.parentScope12Assurance": "yes",
+          "tw.sustainability.issbAnnualChapterExemptionApplies": "no",
+          "tw.sustainability.consolidatedScope12Assurance": "yes"
+        },
+        "actionDate": "2027-01-01"
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "tw.twse.sustainability.scope12-parent-assurance",
+            "evaluation": "satisfied",
+            "applicability": "applicable"
+          },
+          {
+            "ruleId": "tw.twse.sustainability.scope12-consolidated-assurance",
+            "evaluation": "satisfied",
+            "applicability": "applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TL-16-known-nonfiled-standalone",
+      "severity": "critical",
+      "rationale": "The Art5 obligation is to file the report and the corporate website link with the designated filing system by its deadline. Publication alone is insufficient.",
+      "input": {
+        "rules": [
+          "tw.twse.sustainability.annual-filing"
+        ],
+        "alternativeFacts": {
+          "tw.reporting.annualSustainabilityReportPlan": "yes",
+          "tw.issuer.twseListed": "yes",
+          "tw.sustainability.priorYearChineseReport": "yes",
+          "tw.sustainability.griIndexAndAssuranceStatusDisclosed": "yes",
+          "tw.sustainability.websiteAndTwseFilingByAugust31": "no",
+          "tw.sustainability.internalControlProcedures": "yes",
+          "tw.sustainability.largeIssuerScope12Tier": "yes",
+          "tw.sustainability.consolidatedScope12Inventory": "yes",
+          "tw.sustainability.climateChapterAndReductionPlan": "yes",
+          "tw.sustainability.parentScope12Assurance": "yes",
+          "tw.sustainability.issbAnnualChapterExemptionApplies": "no"
+        }
+      },
+      "expected": {
+        "status": "conditional",
+        "findings": [
+          {
+            "ruleId": "tw.twse.sustainability.annual-filing",
+            "evaluation": "condition-unmet",
+            "applicability": "applicable"
+          }
+        ]
+      }
+    }
+  ]
+}

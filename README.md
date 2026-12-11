@@ -86,6 +86,20 @@ See the [investigation packages](cases/investigations/README.md), [XBRL profile]
 
 Run `python -m wse formosa-us-annual-reporting --scoped-question` or choose **U.S. annual reporting** in the explorer. The case combines comparative financial statements, a stationary-combustion emissions report, and a reviewed CycloneDX configuration. Change the knowledge date to 2 April 2026 to see the fictional internal interpretation suspended while the SEC and EPA findings stay stable. Provisioning downloads the unmodified, digest-pinned issued taxonomy graphs to a local cache. Evaluation uses that cache offline. [Joint reporting package](cases/investigations/annual-reporting-approval/) · [Issued taxonomy and terms](adapters/issued_reporting/README.md)
 
+## Taiwan enterprise research
+
+Open `/taiwan` in the explorer or run the company workflow directly.
+
+```sh
+python -m wse --company umc --workflow fact-reuse --brief /tmp/umc-decision.md
+python -m wse --company tsmc --workflow regulatory-change --variant next-cycle
+python -m wse --company umc --workflow cross-border-operation --variant uncertain-exemption --language zh-Hant --brief /tmp/umc-japan.md
+```
+
+The workbench supports Traditional Chinese and English, action and knowledge dates, and downloadable decision briefs. Taiwan issuer filing, approval and sustainability requirements have their own legal scope. The Japanese installation case is hypothetical and uses a separately evidenced local company context. Other jurisdictions remain business or comparison references for this workbench.
+
+The workflow uses pinned, selected public issuer facts from actual Arelle runs. It shows the verification mode and preserves source values, units and dates. Complete official filings and taxonomies stay out of Git. Review the documented rights and cache prerequisites for explicit local revalidation. [Issuer Inline XBRL adapter](adapters/company_ixbrl/README.md)
+
 ## Rights and source material
 
 No project-wide code or documentation license has been selected in this foundation. Public repository access does not grant a license to third-party standards. Record source permissions and preserve attribution. See [source handling](docs/SOURCES.md).

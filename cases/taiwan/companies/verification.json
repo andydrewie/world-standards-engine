@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "company-publisher-source-verification",
+  "observedOn": "2026-12-11",
+  "cleanAcquisition": {
+    "sourceCount": 11,
+    "byteMatchCount": 11,
+    "selectedInlineAssertionsChecked": 11,
+    "selectedInlineAssertionsMatch": true,
+    "issuerResults": {
+      "tsmc": [
+        {
+          "id": "tsmc-20f-fy2025",
+          "version": "1.0.0",
+          "observedSha256": "cd2c71eda6a2ddd129e033860dbfc2f22668208fa5ad632befd63bee526bd908",
+          "byteMatch": true,
+          "assertionsChecked": 5,
+          "selectedAssertionsMatch": true,
+          "errors": []
+        },
+        {
+          "id": "tsmc-taiwan-annual-fy2025-en",
+          "version": "1.0.0",
+          "observedSha256": "3fb7ae4ad972aa2bc6e45bb36635152ad89d52f4a7165f389bcb94eeb54a6abd",
+          "byteMatch": true,
+          "selectedAssertionsMatch": null
+        },
+        {
+          "id": "tsmc-sustainability-fy2025-en",
+          "version": "1.0.0",
+          "observedSha256": "98a4f939d0a437d4253e81713bd7590f1487b8ce40af4847e0b72bb676716783",
+          "byteMatch": true,
+          "selectedAssertionsMatch": null
+        },
+        {
+          "id": "tsmc-taiwan-annual-fy2025-zh",
+          "version": "1.0.0",
+          "observedSha256": "7cbf779114d4825f7f8d260eba3f00dea2390fbb2e9e2abdf58100fc5a4e7504",
+          "byteMatch": true,
+          "selectedAssertionsMatch": null
+        },
+        {
+          "id": "tsmc-sustainability-fy2025-zh",
+          "version": "1.0.0",
+          "observedSha256": "25a09c5353af1ca510e8157cc8e6c9372ca371d7457312470c17ccacccbe8018",
+          "byteMatch": true,
+          "selectedAssertionsMatch": null
+        }
+      ],
+      "umc": [
+        {
+          "id": "umc-20f-fy2025",
+          "version": "1.0.0",
+          "observedSha256": "b2ac7461f51fe0645df4f869614be7c54e6e1b4d7c083d0456da8563a4a14af6",
+          "byteMatch": true,
+          "assertionsChecked": 6,
+          "selectedAssertionsMatch": true,
+          "errors": []
+        },
+        {
+          "id": "umc-taiwan-annual-fy2025-en",
+          "version": "1.0.0",
+          "observedSha256": "54c65ae99654913f2ea263a5ca1be66af85bb8fe851010ce3fd6969006b208d0",
+          "byteMatch": true,
+          "selectedAssertionsMatch": null
+        },
+        {
+          "id": "umc-sustainability-fy2025-en",
+          "version": "1.0.0",
+          "observedSha256": "d791472e31dfa5098bb9457f593073cc8b35b8b4390d933ba4c69b2299f8fc1f",
+          "byteMatch": true,
+          "selectedAssertionsMatch": null
+        },
+        {
+          "id": "umc-sustainability-fy2025-zh",
+          "version": "1.0.0",
+          "observedSha256": "bab1f0cc4a03178a31d482de848504e6cfedcaaec5e05c324104153aa71dca43",
+          "byteMatch": true,
+          "selectedAssertionsMatch": null
+        },
+        {
+          "id": "umc-sustainability-assurance-fy2025",
+          "version": "1.0.0",
+          "observedSha256": "c22c21ce6cbff330b03b4976959e09feafe163130f0462f9d17d1f8a5e9e26ca",
+          "byteMatch": true,
+          "selectedAssertionsMatch": null
+        },
+        {
+          "id": "umc-taiwan-annual-fy2025-zh",
+          "version": "1.0.0",
+          "observedSha256": "8470ff42f928acfafbb7f7c23c932760330fadf2636b5bcdbda4f5d6a92cdec3",
+          "byteMatch": true,
+          "selectedAssertionsMatch": null
+        }
+      ]
+    }
+  },
+  "syntheticByteChange": {
+    "changedSource": {
+      "id": "tsmc-20f-fy2025",
+      "version": "1.0.0",
+      "observedSha256": "fbfe989d5a879033f03dbcec66c8372ee258e0704f5bf584da6e523e8829c152",
+      "byteMatch": false,
+      "assertionsChecked": 5,
+      "selectedAssertionsMatch": true,
+      "errors": []
+    },
+    "fixture": "Appended an XML comment to a private cached copy of the original SEC TSMC XHTML.",
+    "verifierExit": 1,
+    "meaning": "The exact source version requires review. Preserved selected facts do not establish that an entire document or a provision is unchanged."
+  }
+}

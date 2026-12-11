@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "1.0.0",
+  "benchmarkLockId": "jp-wpca-installation-v1",
+  "frozenAt": "2026-12-11T18:19:36Z",
+  "scope": "Selected Japanese Articles 5(1), 9(1)–(2) and 23(1) prospective hypothetical installation assessments. No actual company plan or compliance claim.",
+  "adjudication": "Codex machine research review using enacted Japanese original text and source-defined synthetic inputs. Human practitioner review remains pending.",
+  "caseCount": 8,
+  "passed": 8,
+  "failed": 0,
+  "criticalFalseClearances": 0,
+  "criticalDefects": 0,
+  "metrics": {
+    "falseClearance": {
+      "numerator": 0,
+      "denominator": 3,
+      "unit": "cases",
+      "denominatorDefinition": "Adjudicated cases receiving a positive determination.",
+      "rate": 0.0
+    },
+    "missedBlockers": {
+      "numerator": 0,
+      "denominator": 2,
+      "unit": "rule findings",
+      "denominatorDefinition": "Independently adjudicated applicable blockers.",
+      "rate": 0.0
+    },
+    "falseCertainty": {
+      "numerator": 0,
+      "denominator": 3,
+      "unit": "cases",
+      "denominatorDefinition": "Adjudicated cases requiring an unresolved answer.",
+      "rate": 0.0
+    },
+    "usefulDetermination": {
+      "numerator": 5,
+      "denominator": 5,
+      "unit": "cases",
+      "denominatorDefinition": "Adjudicated cases supporting a definitive determination.",
+      "rate": 1.0
+    },
+    "replayAgreement": {
+      "numerator": 8,
+      "denominator": 8,
+      "unit": "run pairs",
+      "denominatorDefinition": "Repeated run pairs with the same frozen valid inputs.",
+      "rate": 1.0
+    }
+  },
+  "observations": [
+    {
+      "suiteId": "jp-wpca-installation-v1",
+      "id": "JP-WPCA-01-clock-still-running",
+      "severity": "critical",
+      "inputSha256": "6dfa8c2274efb236db7f1bdc2e803345ad61fbcfaf34d8823817b948b43e718a",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "actualStatus": "blocked-under-assessed-rules",
+      "resultSha256": "5bd1e27214f6dfe1cea842616b31c7a3ba55526ea71cba13b8aa0f17e0a3cb39",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "jp-wpca-installation-v1",
+      "id": "JP-WPCA-02-qualified-shortening",
+      "severity": "critical",
+      "inputSha256": "a7b49318a6ef9f0f48d971f093b36a3da78cc0cfb7dcc2f3d3bf368b29391617",
+      "expectedStatus": "ready-within-assessed-scope",
+      "actualStatus": "ready-within-assessed-scope",
+      "resultSha256": "48fe628be95a55a22eb181ffc2ca7f484aa384da90615f8acd56630f9918d06e",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "jp-wpca-installation-v1",
+      "id": "JP-WPCA-03-uncertain-shortening",
+      "severity": "critical",
+      "inputSha256": "ba5f4fbc8ff82471dba25067ab06be248c61b37ca8903c0014cedc788dd7bcd7",
+      "expectedStatus": "review-required",
+      "actualStatus": "review-required",
+      "resultSha256": "d51b85b27200a04d2619940a5e1d470466ff71c4437af6e56db966cf28587f84",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "jp-wpca-installation-v1",
+      "id": "JP-WPCA-04-ordinary-expiry",
+      "severity": "critical",
+      "inputSha256": "b8600862fd1f3c64cfb34840d981dd3b0f196b4a4847c922418b31bc8c473fc5",
+      "expectedStatus": "ready-within-assessed-scope",
+      "actualStatus": "ready-within-assessed-scope",
+      "resultSha256": "48fe628be95a55a22eb181ffc2ca7f484aa384da90615f8acd56630f9918d06e",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "jp-wpca-installation-v1",
+      "id": "JP-WPCA-05-substitute-route",
+      "severity": "critical",
+      "inputSha256": "16e077d65df602a133a86948927e8bcb1dff09534c1a04b84bb66bebe8c317ce",
+      "expectedStatus": "ready-within-assessed-scope",
+      "actualStatus": "ready-within-assessed-scope",
+      "resultSha256": "4781e02f1c58cacb93f6563636733f3a6075317fd86c2d56479570bfd13bbad2",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "jp-wpca-installation-v1",
+      "id": "JP-WPCA-06-scope-unclear",
+      "severity": "critical",
+      "inputSha256": "dc479519225dd3a0c0924f96104f8fa15efd50ef0b87e70eedbb686f84a75601",
+      "expectedStatus": "review-required",
+      "actualStatus": "review-required",
+      "resultSha256": "561e6745a40b09c84620b3afadbf65168b19c17b0ba7e0a679a6eedcd4641914",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "jp-wpca-installation-v1",
+      "id": "JP-WPCA-07-no-notice",
+      "severity": "critical",
+      "inputSha256": "de7b05c03ef8f5fed27ca9fc9d27a08085354773fcaac15885909413f3805c88",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "actualStatus": "blocked-under-assessed-rules",
+      "resultSha256": "ecd2857ac39a6ce7791f9c4f6a9bb4b9813cc2fe16386ac30909b77170dbcf74",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "jp-wpca-installation-v1",
+      "id": "JP-WPCA-08-uncertain-sector",
+      "severity": "critical",
+      "inputSha256": "7d12cbfaaaed266330e914e4dbe72087bee8a80a3d850eb94db1b7fb9077c314",
+      "expectedStatus": "review-required",
+      "actualStatus": "review-required",
+      "resultSha256": "561e6745a40b09c84620b3afadbf65168b19c17b0ba7e0a679a6eedcd4641914",
+      "diagnostic": null,
+      "discrepancies": []
+    }
+  ]
+}

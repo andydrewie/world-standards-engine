@@ -1,0 +1,1084 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "taiwan-enterprise-network-v1",
+  "TaiwanCenter": "TW",
+  "effectiveKnowledgeAsOf": "2026-12-11",
+  "jurisdictions": [
+    {
+      "id": "TW",
+      "label": {
+        "en": "Taiwan",
+        "zh-TW": "臺灣"
+      },
+      "roles": [
+        "issuer-reporting-center",
+        "home-issuer-and-facilities"
+      ],
+      "sourceIds": [
+        "network.tw.fsc.annual-accounts",
+        "network.tw.securities-act",
+        "network.tw.fsc.issb-endorsement",
+        "network.tw.fsc.issb-phase"
+      ],
+      "scopeBoundary": {
+        "en": "Domestic reporting and evidence boundaries are evaluated by the Taiwan rule package.",
+        "zh-TW": "由臺灣規則包評估本地報導義務及證據範圍。"
+      },
+      "releaseCapability": "center-rules-by-taiwan-package"
+    },
+    {
+      "id": "JP",
+      "label": {
+        "en": "Japan",
+        "zh-TW": "日本"
+      },
+      "roles": [
+        "local-installation-context",
+        "manufacturing-subsidiaries"
+      ],
+      "sourceIds": [
+        "network.jp.wpca",
+        "network.tsmc.20f",
+        "network.umc.20f"
+      ],
+      "scopeBoundary": {
+        "en": "Hypothetical specified-facility notification and waiting restriction only.",
+        "zh-TW": "僅限假設性特定設施設置之申報及等候限制。"
+      },
+      "ruleIds": [
+        "jp.wpca.art5.new-installation-notice",
+        "jp.wpca.art9.installation-wait"
+      ],
+      "releaseCapability": "scoped-new-installation-rules"
+    },
+    {
+      "id": "KR",
+      "label": {
+        "en": "South Korea",
+        "zh-TW": "韓國"
+      },
+      "roles": [
+        "disclosed-sales-support",
+        "official-reporting-plan-comparison"
+      ],
+      "sourceIds": [
+        "network.kr.fsc.roadmap",
+        "network.tsmc.20f",
+        "network.umc.20f"
+      ],
+      "scopeBoundary": {
+        "en": "The final policy plan is a comparison source, with operative local issuer coverage left open.",
+        "zh-TW": "最終政策方案為比較資料，尚待查證當地發行人適用範圍。"
+      },
+      "releaseCapability": "reference-only"
+    },
+    {
+      "id": "CN",
+      "label": {
+        "en": "China",
+        "zh-TW": "中國大陸"
+      },
+      "roles": [
+        "disclosed-manufacturing-links",
+        "corporate-reporting-comparison"
+      ],
+      "sourceIds": [
+        "network.cn.company-law",
+        "network.tsmc.20f",
+        "network.umc.20f"
+      ],
+      "scopeBoundary": {
+        "en": "Local company-law scope needs an entity and procedure review.",
+        "zh-TW": "中國大陸公司法範圍仍須查證法人主體及程序。"
+      },
+      "releaseCapability": "reference-only"
+    },
+    {
+      "id": "VN",
+      "label": {
+        "en": "Vietnam",
+        "zh-TW": "越南"
+      },
+      "roles": [
+        "issuer-disclosed-treaty-context",
+        "authority-source-discovery"
+      ],
+      "sourceIds": [
+        "network.vn.government-registry",
+        "network.tsmc.20f",
+        "network.umc.20f"
+      ],
+      "scopeBoundary": {
+        "en": "Company filings name a Taiwan tax treaty context. Local operations and treaty eligibility are unverified.",
+        "zh-TW": "兩家公司申報文件均提及與臺灣相關的稅務協定；當地據點與協定資格尚未確認。"
+      },
+      "releaseCapability": "reference-only"
+    },
+    {
+      "id": "AU",
+      "label": {
+        "en": "Australia",
+        "zh-TW": "澳洲"
+      },
+      "roles": [
+        "issuer-disclosed-treaty-context",
+        "official-accounting-comparison"
+      ],
+      "sourceIds": [
+        "network.au.aasb137",
+        "network.tsmc.20f",
+        "network.umc.20f"
+      ],
+      "scopeBoundary": {
+        "en": "The AASB comparison and public treaty references leave local operational applicability open.",
+        "zh-TW": "AASB 比較及公開協定資料仍未確定當地營運適用性。"
+      },
+      "releaseCapability": "reference-only"
+    },
+    {
+      "id": "SG",
+      "label": {
+        "en": "Singapore",
+        "zh-TW": "新加坡"
+      },
+      "roles": [
+        "umc-fab-link",
+        "exchange-reporting-comparison"
+      ],
+      "sourceIds": [
+        "network.sg.sgx.711a",
+        "network.tsmc.20f",
+        "network.umc.20f"
+      ],
+      "scopeBoundary": {
+        "en": "UMC discloses Fab 12i. SGX reporting scope depends on independent listing evidence.",
+        "zh-TW": "聯電揭露 Fab 12i；SGX 報告義務仍須查證上市身分。"
+      },
+      "releaseCapability": "reference-only"
+    },
+    {
+      "id": "US",
+      "label": {
+        "en": "United States",
+        "zh-TW": "美國"
+      },
+      "roles": [
+        "foreign-issuer-20-f",
+        "tsmc-fabrication",
+        "umc-sales"
+      ],
+      "sourceIds": [
+        "network.us.sec.fpi-ifrs",
+        "network.us.sec.blank20f",
+        "network.tsmc.20f",
+        "network.umc.20f"
+      ],
+      "scopeBoundary": {
+        "en": "20-F filings support issued-tag evidence and the recognized reporting basis. New U.S. compliance decisions remain outside this network.",
+        "zh-TW": "20-F 申報資料用於驗證已發布之 XBRL 標記與編製基礎；本網絡未增設美國法規合規判斷。"
+      },
+      "releaseCapability": "issued-xbrl-data-route"
+    },
+    {
+      "id": "EU",
+      "label": {
+        "en": "European Union",
+        "zh-TW": "歐盟"
+      },
+      "roles": [
+        "reporting-reference",
+        "germany-project-link"
+      ],
+      "sourceIds": [
+        "network.eu.csrd",
+        "network.eu.esrs",
+        "network.eu.omnibus",
+        "network.de.hgb.289b",
+        "network.tsmc.20f"
+      ],
+      "scopeBoundary": {
+        "en": "German entity facts and nationally operative scope are separate dependencies under this EU comparison.",
+        "zh-TW": "在歐盟比較中，德國法人資料與國內法適用範圍須分別確認。"
+      },
+      "nationalContexts": [
+        {
+          "id": "DE",
+          "label": {
+            "en": "Germany",
+            "zh-TW": "德國"
+          },
+          "roles": [
+            "tsmc-esmc-dresden-project",
+            "national-reporting-context"
+          ],
+          "sourceIds": [
+            "network.de.hgb.289b",
+            "network.tsmc.20f"
+          ],
+          "scopeBoundary": {
+            "en": "HGB § 289b, statutory scope conditions and exemptions only as a source reference. Current German transposition, thresholds and ESMC applicability remain open.",
+            "zh-TW": "HGB § 289b 的義務與豁免條件僅供參考；德國轉置、門檻及 ESMC 的適用性尚待查證。"
+          }
+        }
+      ],
+      "releaseCapability": "reference-only"
+    }
+  ],
+  "companyContexts": [
+    {
+      "entityId": "tsmc-taiwan-issuer",
+      "facilityId": "tsmc-fab-12a",
+      "jurisdiction": "TW",
+      "location": "Hsinchu",
+      "relationship": "Issuer headquarters and Fab 12A",
+      "kind": "company-disclosed-relationship",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-12-11",
+      "source": {
+        "sourceId": "tsmc-taiwan-annual-fy2025-en",
+        "sourceVersion": "1.0.0",
+        "locator": "Contact Information"
+      },
+      "id": "tsmc-taiwan-issuer.TW.tsmc-fab-12a",
+      "companyId": "tsmc",
+      "originEvidencePackage": "cases/taiwan/companies/tsmc/company.json",
+      "assertsLocalObligation": false
+    },
+    {
+      "entityId": "tsmc-jasm",
+      "facilityId": "tsmc-kumamoto-fab-1",
+      "jurisdiction": "JP",
+      "location": "Kumamoto",
+      "relationship": "Majority-owned JASM manufacturing first facility; volume production began at end of 2024",
+      "kind": "company-disclosed-relationship",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-16",
+      "source": {
+        "sourceId": "tsmc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 4.B and Exhibit 8.1"
+      },
+      "id": "tsmc-jasm.JP.tsmc-kumamoto-fab-1",
+      "companyId": "tsmc",
+      "originEvidencePackage": "cases/taiwan/companies/tsmc/company.json",
+      "assertsLocalObligation": false
+    },
+    {
+      "entityId": "tsmc-nanjing",
+      "facilityId": "tsmc-nanjing-fab-16",
+      "jurisdiction": "CN",
+      "location": "Nanjing",
+      "relationship": "Subsidiary manufacturing facility",
+      "kind": "company-disclosed-relationship",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-16",
+      "source": {
+        "sourceId": "tsmc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 4.D and Exhibit 8.1"
+      },
+      "id": "tsmc-nanjing.CN.tsmc-nanjing-fab-16",
+      "companyId": "tsmc",
+      "originEvidencePackage": "cases/taiwan/companies/tsmc/company.json",
+      "assertsLocalObligation": false
+    },
+    {
+      "entityId": "tsmc-arizona",
+      "facilityId": "tsmc-arizona-fab-1",
+      "jurisdiction": "US",
+      "location": "Phoenix, Arizona",
+      "relationship": "Subsidiary manufacturing facility",
+      "kind": "company-disclosed-relationship",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-16",
+      "source": {
+        "sourceId": "tsmc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 4.B and Exhibit 8.1"
+      },
+      "id": "tsmc-arizona.US.tsmc-arizona-fab-1",
+      "companyId": "tsmc",
+      "originEvidencePackage": "cases/taiwan/companies/tsmc/company.json",
+      "assertsLocalObligation": false
+    },
+    {
+      "entityId": "tsmc-esmc",
+      "facilityId": "tsmc-dresden-development",
+      "jurisdiction": "DE",
+      "location": "Dresden",
+      "relationship": "German subsidiary project, reported under construction",
+      "kind": "company-disclosed-relationship",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-16",
+      "source": {
+        "sourceId": "tsmc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 4.B and Exhibit 8.1"
+      },
+      "id": "tsmc-esmc.DE.tsmc-dresden-development",
+      "companyId": "tsmc",
+      "originEvidencePackage": "cases/taiwan/companies/tsmc/company.json",
+      "assertsLocalObligation": false
+    },
+    {
+      "entityId": "tsmc-korea",
+      "facilityId": null,
+      "jurisdiction": "KR",
+      "location": "Seoul",
+      "relationship": "Korean subsidiary listed at Seoul address",
+      "kind": "company-disclosed-relationship",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-12-11",
+      "source": {
+        "sourceId": "tsmc-taiwan-annual-fy2025-en",
+        "sourceVersion": "1.0.0",
+        "locator": "Contact Information"
+      },
+      "id": "tsmc-korea.KR.entity",
+      "companyId": "tsmc",
+      "originEvidencePackage": "cases/taiwan/companies/tsmc/company.json",
+      "assertsLocalObligation": false
+    },
+    {
+      "id": "tsmc.us-fpi-fy2025",
+      "companyId": "tsmc",
+      "entityId": "tsmc-taiwan-issuer",
+      "jurisdiction": "US",
+      "facilityId": null,
+      "kind": "company-disclosed-issuer-reporting-relationship",
+      "relation": "FY2025 Form 20-F foreign issuer filing",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-16",
+      "acquisitionSourceId": "network.tsmc.20f",
+      "source": {
+        "sourceId": "tsmc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Form cover and auditor report"
+      },
+      "assertsLocalObligation": false
+    },
+    {
+      "id": "tsmc.vn-treaty-reference-fy2025",
+      "companyId": "tsmc",
+      "entityId": "tsmc-taiwan-issuer",
+      "jurisdiction": "VN",
+      "facilityId": null,
+      "kind": "company-disclosed-jurisdiction-reference",
+      "relation": "Taiwan income-tax treaty list names Vietnam",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-16",
+      "acquisitionSourceId": "network.tsmc.20f",
+      "source": {
+        "sourceId": "tsmc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 10.E Taxation"
+      },
+      "assertsLocalObligation": false
+    },
+    {
+      "id": "tsmc.au-treaty-reference-fy2025",
+      "companyId": "tsmc",
+      "entityId": "tsmc-taiwan-issuer",
+      "jurisdiction": "AU",
+      "facilityId": null,
+      "kind": "company-disclosed-jurisdiction-reference",
+      "relation": "Taiwan income-tax treaty list names Australia",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-16",
+      "acquisitionSourceId": "network.tsmc.20f",
+      "source": {
+        "sourceId": "tsmc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 10.E Taxation"
+      },
+      "assertsLocalObligation": false
+    },
+    {
+      "entityId": "umc-taiwan-issuer",
+      "facilityId": "umc-hsinchu-issuer-office",
+      "jurisdiction": "TW",
+      "location": "Hsinchu",
+      "relationship": "Issuer headquarters",
+      "kind": "company-disclosed-relationship",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-30",
+      "source": {
+        "sourceId": "umc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Cover and Item 4"
+      },
+      "id": "umc-taiwan-issuer.TW.umc-hsinchu-issuer-office",
+      "companyId": "umc",
+      "originEvidencePackage": "cases/taiwan/companies/umc/company.json",
+      "assertsLocalObligation": false
+    },
+    {
+      "entityId": "umc-usjc",
+      "facilityId": "umc-mie-fab-12m",
+      "jurisdiction": "JP",
+      "location": "Mie",
+      "relationship": "Wholly owned United Semiconductor Japan Co., Ltd. semiconductor manufacturing facility",
+      "kind": "company-disclosed-relationship",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-30",
+      "source": {
+        "sourceId": "umc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 4 and Exhibit 8.1"
+      },
+      "id": "umc-usjc.JP.umc-mie-fab-12m",
+      "companyId": "umc",
+      "originEvidencePackage": "cases/taiwan/companies/umc/company.json",
+      "assertsLocalObligation": false
+    },
+    {
+      "entityId": "umc-taiwan-issuer",
+      "facilityId": "umc-singapore-fab-12i",
+      "jurisdiction": "SG",
+      "location": "Singapore",
+      "relationship": "UMC-operated Singapore fab",
+      "kind": "company-disclosed-relationship",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-30",
+      "source": {
+        "sourceId": "umc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 4.D"
+      },
+      "id": "umc-taiwan-issuer.SG.umc-singapore-fab-12i",
+      "companyId": "umc",
+      "originEvidencePackage": "cases/taiwan/companies/umc/company.json",
+      "assertsLocalObligation": false
+    },
+    {
+      "entityId": "umc-hj",
+      "facilityId": "umc-suzhou-fab-8n",
+      "jurisdiction": "CN",
+      "location": "Suzhou",
+      "relationship": "HeJian subsidiary semiconductor manufacturing facility",
+      "kind": "company-disclosed-relationship",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-30",
+      "source": {
+        "sourceId": "umc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 4.D"
+      },
+      "id": "umc-hj.CN.umc-suzhou-fab-8n",
+      "companyId": "umc",
+      "originEvidencePackage": "cases/taiwan/companies/umc/company.json",
+      "assertsLocalObligation": false
+    },
+    {
+      "entityId": "umc-uscxm",
+      "facilityId": "umc-xiamen-fab-12x",
+      "jurisdiction": "CN",
+      "location": "Xiamen",
+      "relationship": "USCXM subsidiary semiconductor manufacturing facility",
+      "kind": "company-disclosed-relationship",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-30",
+      "source": {
+        "sourceId": "umc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 4.D"
+      },
+      "id": "umc-uscxm.CN.umc-xiamen-fab-12x",
+      "companyId": "umc",
+      "originEvidencePackage": "cases/taiwan/companies/umc/company.json",
+      "assertsLocalObligation": false
+    },
+    {
+      "entityId": "umc-group-usa",
+      "facilityId": null,
+      "jurisdiction": "US",
+      "location": "Silicon Valley",
+      "relationship": "U.S. sales subsidiary",
+      "kind": "company-disclosed-relationship",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-30",
+      "source": {
+        "sourceId": "umc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 4.B, marketing"
+      },
+      "id": "umc-group-usa.US.entity",
+      "companyId": "umc",
+      "originEvidencePackage": "cases/taiwan/companies/umc/company.json",
+      "assertsLocalObligation": false
+    },
+    {
+      "entityId": "umc-korea",
+      "facilityId": null,
+      "jurisdiction": "KR",
+      "location": "South Korea",
+      "relationship": "Sales support subsidiary",
+      "kind": "company-disclosed-relationship",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-30",
+      "source": {
+        "sourceId": "umc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 4 and Exhibit 8.1"
+      },
+      "id": "umc-korea.KR.entity",
+      "companyId": "umc",
+      "originEvidencePackage": "cases/taiwan/companies/umc/company.json",
+      "assertsLocalObligation": false
+    },
+    {
+      "id": "umc.us-fpi-fy2025",
+      "companyId": "umc",
+      "entityId": "umc-taiwan-issuer",
+      "jurisdiction": "US",
+      "facilityId": null,
+      "kind": "company-disclosed-issuer-reporting-relationship",
+      "relation": "FY2025 Form 20-F foreign issuer filing",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-30",
+      "acquisitionSourceId": "network.umc.20f",
+      "source": {
+        "sourceId": "umc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Form cover and auditor report"
+      },
+      "assertsLocalObligation": false
+    },
+    {
+      "id": "umc.vn-treaty-reference-fy2025",
+      "companyId": "umc",
+      "entityId": "umc-taiwan-issuer",
+      "jurisdiction": "VN",
+      "facilityId": null,
+      "kind": "company-disclosed-jurisdiction-reference",
+      "relation": "Taiwan income-tax treaty list names Vietnam",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-30",
+      "acquisitionSourceId": "network.umc.20f",
+      "source": {
+        "sourceId": "umc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 10.E Taxation"
+      },
+      "assertsLocalObligation": false
+    },
+    {
+      "id": "umc.au-treaty-reference-fy2025",
+      "companyId": "umc",
+      "entityId": "umc-taiwan-issuer",
+      "jurisdiction": "AU",
+      "facilityId": null,
+      "kind": "company-disclosed-jurisdiction-reference",
+      "relation": "Taiwan income-tax treaty list names Australia",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-30",
+      "acquisitionSourceId": "network.umc.20f",
+      "source": {
+        "sourceId": "umc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 10.E Taxation"
+      },
+      "assertsLocalObligation": false
+    },
+    {
+      "id": "tsmc.cn-forms-shanghai",
+      "companyId": "tsmc",
+      "entityId": "tsmc-china",
+      "jurisdiction": "CN",
+      "facilityId": "tsmc-shanghai-fab-10",
+      "kind": "company-disclosed-relationship",
+      "relation": "Shanghai Fab 10 under TSMC (China) Company Limited",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-16",
+      "acquisitionSourceId": "network.tsmc.20f",
+      "source": {
+        "sourceId": "tsmc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 4.D Property, Plants and Equipment"
+      },
+      "assertsLocalObligation": false
+    }
+  ],
+  "regulatoryReferenceEdges": [
+    {
+      "id": "tw-fsc-endorses-financial-ifrs",
+      "kind": "adoption",
+      "sourceIds": [
+        "network.tw.fsc.annual-accounts"
+      ],
+      "target": "FSC-endorsed IFRS Accounting Standards, IAS and interpretations",
+      "explanation": {
+        "en": "Article 3 expressly defines the relevant reporting basis by the FSC endorsement. Endorsement and domestic issuer scope remain necessary.",
+        "zh-TW": "第三條以金管會認可之準則作為相關編製基礎；仍須查證認可版本與發行人適用性。"
+      },
+      "editionBoundary": "Distinguish the Taiwan-endorsed edition from the IASB-as-issued basis on the SEC filing.",
+      "createsTaiwanObligation": false,
+      "evaluatedAsEligibilityPredicate": false
+    },
+    {
+      "id": "tw-fsc-endorses-sustainability",
+      "kind": "adoption",
+      "sourceIds": [
+        "network.tw.fsc.issb-endorsement",
+        "network.tw.fsc.issb-phase"
+      ],
+      "target": "FSC-endorsed IFRS Sustainability Disclosure Standards within the identified transition",
+      "explanation": {
+        "en": "The order points to the FSC-endorsed source and an independent order specifies phases. This graph supplies no unverified endorsed criteria.",
+        "zh-TW": "命令指向金管會認可準則，另有命令規定接軌階段；本圖不補入未核實的準則內容。"
+      },
+      "editionBoundary": "The endorsed-source edition and reuse terms must be determined separately from the phase order.",
+      "createsTaiwanObligation": false,
+      "evaluatedAsEligibilityPredicate": false
+    },
+    {
+      "id": "sec-recognizes-iasb-as-issued",
+      "kind": "explicit-citation",
+      "sourceIds": [
+        "network.us.sec.fpi-ifrs",
+        "network.tsmc.20f",
+        "network.umc.20f"
+      ],
+      "target": "IASB-as-issued IFRS in the stated FPI filing route",
+      "explanation": {
+        "en": "The U.S. rule and both issuer disclosures identify IASB-issued IFRS for the scoped U.S. filing context.",
+        "zh-TW": "美國規則及兩家申報文件指出，該美國申報情境採用 IASB 發布的 IFRS。"
+      },
+      "editionBoundary": "Published annual CFR text and actual FY2025 filings. Scope here does not decide U.S. filing compliance.",
+      "createsTaiwanObligation": false,
+      "evaluatedAsEligibilityPredicate": false
+    },
+    {
+      "id": "esrs-explicit-parent-directive",
+      "kind": "explicit-citation",
+      "sourceIds": [
+        "network.eu.esrs",
+        "network.eu.csrd",
+        "network.eu.omnibus"
+      ],
+      "target": "Directive 2013/34/EU and its amendment history",
+      "explanation": {
+        "en": "The delegated regulation expressly cites its parent directive. The 2026 amending directive is separate evidence for later scope research.",
+        "zh-TW": "授權規則明示引用其母指令；2026 年修正指令為後續範圍研究之獨立證據。"
+      },
+      "editionBoundary": "Compare exact OJ editions; July 2023 publication is not consolidated post-Omnibus applicability.",
+      "createsTaiwanObligation": false,
+      "evaluatedAsEligibilityPredicate": false
+    },
+    {
+      "id": "aasb-137-compared-by-issuer-to-ias-37",
+      "kind": "official-comparison",
+      "sourceIds": [
+        "network.au.aasb137"
+      ],
+      "target": "IAS 37 Provisions, Contingent Liabilities and Contingent Assets",
+      "explanation": {
+        "en": "AASB's own comparison annex describes the Australian-specific paragraphs and circumscribes equivalence.",
+        "zh-TW": "AASB 自行發布的比較附錄說明澳洲特有規定與等同性的限度。"
+      },
+      "editionBoundary": "AASB 137 January 2026 compiled edition and the issuing body's comparison, leaving third-party text rights separate.",
+      "createsTaiwanObligation": false,
+      "evaluatedAsEligibilityPredicate": false
+    },
+    {
+      "id": "cn-tw-audited-report-similarity",
+      "kind": "analyst-inferred-similarity",
+      "sourceIds": [
+        "network.cn.company-law",
+        "network.tw.securities-act"
+      ],
+      "target": "Limited comparison of annual financial reporting and audit subject matter",
+      "explanation": {
+        "en": "Both selected texts concern annual financial reports and audit in their own scope. The resemblance cannot settle triggers, deadlines or equivalence.",
+        "zh-TW": "兩項所選文本均於各自範圍規定年度財務報告及查核，但相似性不足以決定觸發條件、期限或等效性。"
+      },
+      "editionBoundary": "China 2023 enacted Company Law and retrieved Taiwan Securities and Exchange Act; compare actor and procedural definitions separately.",
+      "createsTaiwanObligation": false,
+      "evaluatedAsEligibilityPredicate": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "network.tw.fsc.annual-accounts",
+      "version": "2025-03-19 / FSC historic record 1313",
+      "title": "證券發行人財務報告編製準則",
+      "authority": "Taiwan Financial Supervisory Commission",
+      "kind": "operative-regulation",
+      "originalLanguage": "zh-Hant",
+      "originalLanguageLocator": "第三條第二項「經本會認可」",
+      "url": "https://law.fsc.gov.tw/LawContentHistory.aspx?hid=1313&id=FL007203",
+      "finalUrl": "https://law.fsc.gov.tw/LawContentHistory.aspx?hid=1313&id=FL007203",
+      "sha256": "a3377dc42fdad49e61256c795e01a3c1a2abdba851265b9d7e33542156e6c161",
+      "acquiredAt": "2026-12-11T18:19:22+00:00",
+      "sizeBytes": 221603,
+      "rights": {
+        "publisherBytesBundled": false,
+        "use": "Short original government wording, institutional metadata and authored summary only."
+      },
+      "catalogSourceId": "wse.src.tw.fsc.financial-reports.2025-03-19"
+    },
+    {
+      "id": "network.tw.securities-act",
+      "version": "2026-12-11 retrieved snapshot",
+      "title": "證券交易法",
+      "authority": "Taiwan Ministry of Justice legislation database",
+      "kind": "published-legislation-snapshot",
+      "originalLanguage": "zh-Hant",
+      "originalLanguageLocator": "第三十六條",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400001",
+      "finalUrl": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400001",
+      "sha256": "ccca7a3636dd755fe1a219b27c7e0b1d1b47cad049e1fec155c13ebe104bbb63",
+      "acquiredAt": "2026-12-11T18:16:37+00:00",
+      "sizeBytes": 204280,
+      "rights": {
+        "publisherBytesBundled": false,
+        "use": "Government provision label and authored comparison only."
+      }
+    },
+    {
+      "id": "network.tw.fsc.issb-endorsement",
+      "version": "2025-11-12 / 11403851755 / GL004195",
+      "title": "有關「公開發行公司年報應行記載事項準則」第10條之1規定之令",
+      "authority": "Taiwan Financial Supervisory Commission",
+      "kind": "operative-order",
+      "originalLanguage": "zh-Hant",
+      "originalLanguageLocator": "第二點「公告認可之 IFRS 永續揭露準則」",
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=GL004195",
+      "finalUrl": "https://law.fsc.gov.tw/LawContent.aspx?id=GL004195",
+      "sha256": "f3c9fa48370b063db4581a5daf276eb1f7b97f7798833dfa0c60c494042f83bf",
+      "acquiredAt": "2026-12-11T18:19:21+00:00",
+      "sizeBytes": 27481,
+      "rights": {
+        "publisherBytesBundled": false,
+        "use": "Official order locator and short original-language anchor. No third-party IFRS criteria or standards files."
+      },
+      "catalogSourceId": "wse.src.tw.fsc.issb-endorsement-order.2025-11-12"
+    },
+    {
+      "id": "network.tw.fsc.issb-phase",
+      "version": "2025-11-12 / 11403851756 / GL004194",
+      "title": "有關「公開發行公司年報應行記載事項準則」第7條第2項及第10條之1第7款、第8款規定之令",
+      "authority": "Taiwan Financial Supervisory Commission",
+      "kind": "operative-order",
+      "originalLanguage": "zh-Hant",
+      "originalLanguageLocator": "第二點，實收資本額分階段申報",
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=GL004194",
+      "finalUrl": "https://law.fsc.gov.tw/LawContent.aspx?id=GL004194",
+      "sha256": "cbe45b9a3ad0435b89f6a1ae96846e1064288376c865b20c1b6a9356ec5b6282",
+      "acquiredAt": "2026-12-11T18:19:22+00:00",
+      "sizeBytes": 36441,
+      "rights": {
+        "publisherBytesBundled": false,
+        "use": "Official order locator and authored role summary."
+      },
+      "catalogSourceId": "wse.src.tw.fsc.issb-implementation-order.2025-11-12"
+    },
+    {
+      "id": "network.jp.wpca",
+      "version": "345AC0000000138_20260701_508AC0000000022",
+      "title": "水質汚濁防止法",
+      "authority": "Japan e-Gov",
+      "kind": "operative-legislation",
+      "originalLanguage": "ja",
+      "originalLanguageLocator": "第五条第一項・第九条・第二十三条第一項",
+      "url": "https://laws.e-gov.go.jp/api/2/law_data/345AC0000000138_20260701_508AC0000000022?response_format=json",
+      "finalUrl": "https://laws.e-gov.go.jp/api/2/law_data/345AC0000000138_20260701_508AC0000000022?response_format=json",
+      "sha256": "7c9db646b649eb257ed39e83b4a304e8a441c1fe5499bf4182aab8dda4bcf7ee",
+      "acquiredAt": "2026-12-11T18:17:28+00:00",
+      "sizeBytes": 210288,
+      "rights": {
+        "publisherBytesBundled": false,
+        "use": "Limited original statute anchors under Japan Copyright Act Article 13. No raw publisher feed."
+      },
+      "catalogSourceId": "wse.src.jp.egov.wpca-138",
+      "effectiveFrom": "2026-07-01"
+    },
+    {
+      "id": "network.kr.fsc.roadmap",
+      "version": "2026-07-08 / FSC item 87280",
+      "title": "지속가능성(ESG) 공시 제도화 방안(최종안)",
+      "authority": "Republic of Korea Financial Services Commission",
+      "kind": "official-roadmap-final-plan",
+      "originalLanguage": "ko",
+      "originalLanguageLocator": "지속가능성(ESG) 공시 제도화 방안(최종안)",
+      "url": "https://www.fsc.go.kr/no010101/87280",
+      "finalUrl": "https://www.fsc.go.kr/no010101/87280",
+      "sha256": "e3c08613d1449f7a4415af4c52f0cf35db5e39931075b54d0e3a99f80aa88b3e",
+      "acquiredAt": "2026-12-11T18:20:58+00:00",
+      "sizeBytes": 125202,
+      "rights": {
+        "publisherBytesBundled": false,
+        "use": "Source title and original project summary. No agency page text or standards PDF redistributed."
+      },
+      "publishedOn": "2026-07-08",
+      "operativeStatus": "Final authority plan. Published text describes statutory implementation via amendment; an operative Korean obligation is outside this package."
+    },
+    {
+      "id": "network.cn.company-law",
+      "version": "2023-12-29 enacted edition",
+      "title": "中华人民共和国公司法",
+      "authority": "National People's Congress source text published on the State Council portal",
+      "kind": "enacted-law-published-edition",
+      "originalLanguage": "zh-Hans",
+      "originalLanguageLocator": "第十章 公司财务、会计；第二百零八条；第二百六十六条",
+      "url": "https://www.gov.cn/yaowen/liebiao/202312/content_6923395.htm",
+      "finalUrl": "https://www.gov.cn/yaowen/liebiao/202312/content_6923395.htm",
+      "sha256": "bfa2bbedf14c123b1128f7e472c993bd2980045fa5ad92b5eee900e63a06b359",
+      "acquiredAt": "2026-12-11T18:16:30+00:00",
+      "sizeBytes": 140580,
+      "rights": {
+        "publisherBytesBundled": false,
+        "use": "Official statutory title, numbered provision locators and independently authored comparison."
+      },
+      "effectiveFrom": "2024-07-01"
+    },
+    {
+      "id": "network.vn.government-registry",
+      "version": "2026-12-11 retrieved landing page",
+      "title": "Cổng Thông tin điện tử Chính phủ",
+      "authority": "Vietnam Government Portal",
+      "kind": "authority-discovery",
+      "originalLanguage": "vi",
+      "originalLanguageLocator": "Cổng Thông tin điện tử Chính phủ",
+      "url": "https://vanban.chinhphu.vn/",
+      "finalUrl": "https://vanban.chinhphu.vn/",
+      "sha256": "782c394eaf0675ba09700fa65beb5c0681b6f105ffe88459f676d272027b4e60",
+      "acquiredAt": "2026-12-11T18:16:35+00:00",
+      "sizeBytes": 270941,
+      "rights": {
+        "publisherBytesBundled": false,
+        "use": "Portal navigation metadata and author comparison only."
+      },
+      "operativeStatus": "Registry landing page only. Current in-scope Vietnam legislation and enterprise nexus remain unresolved."
+    },
+    {
+      "id": "network.au.aasb137",
+      "version": "January 2026 compilation no. 6",
+      "title": "AASB 137 Provisions, Contingent Liabilities and Contingent Assets",
+      "authority": "Australian Accounting Standards Board",
+      "kind": "issued-standard-official-comparison",
+      "originalLanguage": "en",
+      "originalLanguageLocator": "COMPARISON WITH IAS 37",
+      "url": "https://standards.aasb.gov.au/aasb-137-jan-2026",
+      "finalUrl": "https://standards.aasb.gov.au/aasb-137-jan-2026",
+      "sha256": "04b6e0f8810c942f44e2286698411cb6d49d6bcfa159b14dfa0670c12f862d05",
+      "acquiredAt": "2026-12-11T18:16:31+00:00",
+      "sizeBytes": 315957,
+      "rights": {
+        "publisherBytesBundled": false,
+        "use": "Official comparison heading and original summary. The standards text and PDF are not redistributed."
+      }
+    },
+    {
+      "id": "network.sg.sgx.711a",
+      "version": "1 January 2026 onwards version",
+      "title": "SGX Mainboard Rule 711A, Sustainability Report",
+      "authority": "Singapore Exchange",
+      "kind": "exchange-listing-rule",
+      "originalLanguage": "en",
+      "originalLanguageLocator": "Sustainability Report, 711A, 01 Jan 2026 onwards",
+      "url": "https://rulebook.sgx.com/rulebook/711a",
+      "finalUrl": "https://rulebook.sgx.com/rulebook/711a",
+      "sha256": "cffc84a22a8fd0650b551d5a6b31ef4043b114fc3f3cacab2916eaead5d16f57",
+      "acquiredAt": "2026-12-11T18:16:31+00:00",
+      "sizeBytes": 397445,
+      "rights": {
+        "publisherBytesBundled": false,
+        "use": "Exchange number, version and authored comparison only."
+      },
+      "operativeStatus": "Listing rule in the retrieved version. Neither Taiwan filer nor local manufacturing branch is deemed an SGX issuer by this reference."
+    },
+    {
+      "id": "network.us.sec.fpi-ifrs",
+      "version": "2025-04-01 annual CFR, Title 17 volume 3",
+      "title": "17 CFR § 210.4-01, Form, order, and terminology",
+      "authority": "U.S. Government Publishing Office / SEC Regulation S-X",
+      "kind": "codified-federal-regulation",
+      "originalLanguage": "en",
+      "originalLanguageLocator": "§ 210.4-01(a)(2)",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol3/xml/CFR-2025-title17-vol3-sec210-4-01.xml",
+      "finalUrl": "https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol3/xml/CFR-2025-title17-vol3-sec210-4-01.xml",
+      "sha256": "cc455a791672fcf2e20b15d5f5dc191f5d965f2d70c95ef1f75483a9315380ac",
+      "acquiredAt": "2026-12-11T18:19:20+00:00",
+      "sizeBytes": 4035,
+      "rights": {
+        "publisherBytesBundled": false,
+        "use": "Codified government provision reference and original scope summary."
+      }
+    },
+    {
+      "id": "network.us.sec.blank20f",
+      "version": "2026-12-11 retrieved form",
+      "title": "SEC Form 20-F",
+      "authority": "U.S. Securities and Exchange Commission",
+      "kind": "official-filing-form",
+      "originalLanguage": "en",
+      "originalLanguageLocator": "FORM 20-F, annual report route",
+      "url": "https://www.sec.gov/files/form20-f.pdf",
+      "finalUrl": "https://www.sec.gov/files/form20-f.pdf",
+      "sha256": "7eab2264c33bb4b5244a37d3771491f60b0f36922acf51104940c0e4ebea70b5",
+      "acquiredAt": "2026-12-11T18:16:30+00:00",
+      "sizeBytes": 939089,
+      "rights": {
+        "publisherBytesBundled": false,
+        "use": "Federal government form identifier and original case summary."
+      }
+    },
+    {
+      "id": "network.eu.csrd",
+      "version": "2022-12-14 / OJ original",
+      "title": "Directive (EU) 2022/2464",
+      "authority": "European Parliament and Council, Official Journal",
+      "kind": "enacted-directive-oj-edition",
+      "originalLanguage": "en",
+      "originalLanguageLocator": "Directive (EU) 2022/2464, Article 1",
+      "url": "https://publications.europa.eu/resource/celex/32022L2464",
+      "finalUrl": "http://publications.europa.eu/resource/cellar/59e70288-7ce5-11ed-9887-01aa75ed71a1.0006.02/DOC_1",
+      "sha256": "6ad8df8d05b75c4caf19c926db0afc86c725872bb3342c4d7cd2544dd6c29837",
+      "acquiredAt": "2026-12-11T18:20:56+00:00",
+      "sizeBytes": 625257,
+      "rights": {
+        "publisherBytesBundled": false,
+        "use": "Legislation metadata and independently authored comparison."
+      },
+      "requestAccept": "application/xhtml+xml",
+      "requestAcceptLanguage": "en"
+    },
+    {
+      "id": "network.eu.esrs",
+      "version": "2023-07-31 / OJ 2023 original",
+      "title": "Commission Delegated Regulation (EU) 2023/2772",
+      "authority": "European Commission, Official Journal",
+      "kind": "enacted-delegated-regulation-oj-edition",
+      "originalLanguage": "en",
+      "originalLanguageLocator": "Title and Article 1: supplementing Directive 2013/34/EU as regards sustainability reporting standards",
+      "url": "https://publications.europa.eu/resource/celex/32023R2772",
+      "finalUrl": "http://publications.europa.eu/resource/cellar/98029000-a070-11ee-b164-01aa75ed71a1.0006.03/DOC_1",
+      "sha256": "395993c80e6ab3fa89657be32b347b072ef2c0aeee9b18633b3057570454bc5a",
+      "acquiredAt": "2026-12-11T18:20:06+00:00",
+      "sizeBytes": 5389927,
+      "rights": {
+        "publisherBytesBundled": false,
+        "use": "Official legislation title and author comparison. No standards annex is republished."
+      },
+      "requestAccept": "application/xhtml+xml",
+      "requestAcceptLanguage": "en",
+      "operativeStatus": "Original Office Journal edition. No current entity-level ESRS scope or compliance conclusion."
+    },
+    {
+      "id": "network.eu.omnibus",
+      "version": "2026-02-24 / OJ 2026 original",
+      "title": "Directive (EU) 2026/470",
+      "authority": "European Parliament and Council, Official Journal",
+      "kind": "enacted-amending-directive-oj-edition",
+      "originalLanguage": "en",
+      "originalLanguageLocator": "Directive (EU) 2026/470; amendments to Directives 2013/34/EU and (EU) 2022/2464",
+      "url": "https://publications.europa.eu/resource/celex/32026L0470",
+      "finalUrl": "http://publications.europa.eu/resource/cellar/2f337274-12b4-11f1-8870-01aa75ed71a1.0006.03/DOC_1",
+      "sha256": "8eb95f167657537d3a285927bce1f086dba0b1a33426f938da0ef48fe40bb966",
+      "acquiredAt": "2026-12-11T18:20:55+00:00",
+      "sizeBytes": 388853,
+      "rights": {
+        "publisherBytesBundled": false,
+        "use": "Official legislation identifiers and original comparison."
+      },
+      "requestAccept": "application/xhtml+xml",
+      "requestAcceptLanguage": "en",
+      "operativeStatus": "EU amendment. National timing and transposition remain a separate scope dependency."
+    },
+    {
+      "id": "network.de.hgb.289b",
+      "version": "2026-12-11 retrieved consolidation article",
+      "title": "Handelsgesetzbuch § 289b",
+      "authority": "Federal Ministry of Justice and Federal Office of Justice consolidated legal text",
+      "kind": "national-legislation-snapshot",
+      "originalLanguage": "de",
+      "originalLanguageLocator": "§ 289b Pflicht zur nichtfinanziellen Erklärung; Befreiungen",
+      "url": "https://www.gesetze-im-internet.de/hgb/__289b.html",
+      "finalUrl": "https://www.gesetze-im-internet.de/hgb/__289b.html",
+      "sha256": "c12cb85a9428d43b55cd9df5a4c32e5805651b27c4837fbe9948b970430763f6",
+      "acquiredAt": "2026-12-11T18:16:31+00:00",
+      "sizeBytes": 8201,
+      "rights": {
+        "publisherBytesBundled": false,
+        "use": "Official national legal section title and authored summary.",
+        "basis": "https://www.gesetze-im-internet.de/urhg/__5.html"
+      },
+      "operativeStatus": "Selected German national section, with current applicability and transition analysis left open."
+    },
+    {
+      "id": "network.tsmc.20f",
+      "version": "2026-04-16 / 0001628280-26-025362",
+      "title": "TSMC FY2025 Form 20-F",
+      "authority": "TSMC filing submitted to the U.S. Securities and Exchange Commission",
+      "kind": "issuer-public-disclosure",
+      "originalLanguage": "en",
+      "originalLanguageLocator": "Item 4 and consolidated statements subsidiary information; Item 10.E for tax treaty context",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+      "sha256": "cd2c71eda6a2ddd129e033860dbfc2f22668208fa5ad632befd63bee526bd908",
+      "acquiredAt": "2026-12-11T18:16:29+00:00",
+      "sizeBytes": 10355930,
+      "rights": {
+        "publisherBytesBundled": false,
+        "use": "Public issuer filing facts, accession and author paraphrases. No iXBRL bytes, financial report text or graphics redistributed."
+      },
+      "publishedOn": "2026-04-16",
+      "filingIndex": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/0001628280-26-025362-index.htm"
+    },
+    {
+      "id": "network.umc.20f",
+      "version": "2026-04-30 / 0001193125-26-193757",
+      "title": "UMC FY2025 Form 20-F",
+      "authority": "UMC filing submitted to the U.S. Securities and Exchange Commission",
+      "kind": "issuer-public-disclosure",
+      "originalLanguage": "en",
+      "originalLanguageLocator": "Item 4 and Exhibit 8.1 operating relationships; Item 10.E for tax treaty context",
+      "url": "https://www.sec.gov/Archives/edgar/data/1033767/000119312526193757/d91630d20f.htm",
+      "finalUrl": "https://www.sec.gov/Archives/edgar/data/1033767/000119312526193757/d91630d20f.htm",
+      "sha256": "b2ac7461f51fe0645df4f869614be7c54e6e1b4d7c083d0456da8563a4a14af6",
+      "acquiredAt": "2026-12-11T18:16:29+00:00",
+      "sizeBytes": 5417001,
+      "rights": {
+        "publisherBytesBundled": false,
+        "use": "Public issuer filing facts, accession and author paraphrases. No iXBRL bytes, financial report text or graphics redistributed."
+      },
+      "publishedOn": "2026-04-30",
+      "filingIndex": "https://www.sec.gov/Archives/edgar/data/1033767/000119312526193757/0001193125-26-193757-index.htm"
+    }
+  ],
+  "unresolvedInputs": [
+    {
+      "id": "network-vn-operative-scope",
+      "question": {
+        "en": "Which Vietnam operative text applies to an evidenced local actor and activity?",
+        "zh-TW": "何種越南現行規範適用於有證據支持的當地法人與活動？"
+      },
+      "state": "reference-only"
+    },
+    {
+      "id": "network-de-transposition",
+      "question": {
+        "en": "Which national implementing edition and threshold apply to the exact German entity and period?",
+        "zh-TW": "哪一版德國轉置法與門檻適用於該德國法人及期間？"
+      },
+      "state": "reference-only"
+    },
+    {
+      "id": "network-kr-operative-scope",
+      "question": {
+        "en": "Which enacted instrument carries out the July 2026 Korean roadmap and for which actual issuers?",
+        "zh-TW": "哪項已生效規範落實 2026 年 7 月韓國路線圖，及適用何種發行人？"
+      },
+      "state": "reference-only"
+    },
+    {
+      "id": "network-gri-access",
+      "question": {
+        "en": "Can the issued GRI text and product-use terms be obtained through authorized access?",
+        "zh-TW": "能否從授權管道取得正式 GRI 文本及產品使用條件？"
+      },
+      "state": "external-source-rights-dependency"
+    }
+  ]
+}

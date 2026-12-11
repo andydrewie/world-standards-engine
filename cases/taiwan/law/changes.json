@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.0.0",
+  "normalization": "See acquisition.json and verify_sources.py. Raw page changes do not establish legal changes. Identified differences are supported by the official version history and provision comparisons.",
+  "records": [
+    {
+      "id": "tw.twse.sustainability.2026-05-18",
+      "jurisdiction": "TW",
+      "instrument": "TWSE FL075209",
+      "priorSourceId": "wse.src.tw.twse.sustainability.2025-05-05",
+      "newSourceId": "wse.src.tw.twse.sustainability.2026-05-18",
+      "priorPageSha256": "d33351a5ffcc7304811bf8404d9a105d183857ff45f491038a3c0f1c9a4d58a1",
+      "newPageSha256": "1b6bf96e55a2907bc22f0ab154e7d67b7607ee61648916aa5ec3c7f7dfe987e2",
+      "provisions": [
+        {
+          "id": "2",
+          "priorSha256": "855e843d4a34574490869295d5236bfc187f657137e7f775ca993a615c863bc8",
+          "newSha256": "855e843d4a34574490869295d5236bfc187f657137e7f775ca993a615c863bc8",
+          "changed": false
+        },
+        {
+          "id": "3",
+          "priorSha256": "02c2311f34751399670b1d357443f32fdad34520be9fec44e9d7882f91f796cb",
+          "newSha256": "02c2311f34751399670b1d357443f32fdad34520be9fec44e9d7882f91f796cb",
+          "changed": false
+        },
+        {
+          "id": "4",
+          "priorSha256": "a308adab3e89827bf4a318862c2f1367b322b55e58452c3eaa96f42d107ef83a",
+          "newSha256": "61d56845881dabe3e70b0a65ff3e524ac00c798b0c15216eec1d28c6a3722007",
+          "changed": true
+        },
+        {
+          "id": "4-1",
+          "priorSha256": "0c3d67d8270701c66fb413439c717c3bb9740246343dfbd066d391393c17d78b",
+          "newSha256": "879ad601c6df90088ff79eef71ecb439ad484bd5d83704f127078a6ba6f90548",
+          "changed": true
+        },
+        {
+          "id": "5",
+          "priorSha256": "0066cd02298f9cb7b8e374459d7d6b85c2d8241cc6c8bfb639549181dddcbef1",
+          "newSha256": "4fb5a6ee6943b21571dd02be5457dc8d7788a911f78076e750ec5c7d3b5a1270",
+          "changed": true
+        }
+      ],
+      "reviewedChange": {
+        "effectiveFrom": "2026-05-18",
+        "knownFrom": "2026-05-18",
+        "en": "Article 4-1(6) adds a conditional option when the issuer actually applies the sustainability disclosure standards and publishes a dedicated annual report chapter. It affects Article 4-1 clauses (1)–(5). Articles 2 and 3 are unchanged. Article 5 changes the reference to the assurance institution rules. The independent standalone filing remains in scope.",
+        "zhHant": "新增第4-1條第6項：符合永續揭露準則及年報專章條件時，得不適用該條前五項。第2、3條文字未變更，第5條所引確信機構規定修正；永續報告書申報義務仍另行評估。",
+        "officialComparisonUrl": "https://twse-regulation.twse.com.tw/TW/GetFile.ashx?FileID=0000418196"
+      },
+      "affectedRuleIds": [
+        "tw.twse.sustainability.annual-filing",
+        "tw.twse.sustainability.scope12-disclosure",
+        "tw.twse.sustainability.scope12-parent-assurance",
+        "tw.twse.sustainability.scope12-consolidated-assurance"
+      ],
+      "controls": [
+        {
+          "report": "standalone-sustainability-report",
+          "action": "Retain standalone filing, index and assurance-status checks."
+        },
+        {
+          "report": "scope-1-and-2-inventory",
+          "action": "Review evidence for actual use of the eligible annual chapter route and reconcile entity/period boundaries."
+        },
+        {
+          "report": "assurance-engagement",
+          "action": "Schedule independent consolidated assurance in the 2027 reporting cycle if the ordinary route remains in scope."
+        }
+      ]
+    },
+    {
+      "id": "tw.fsc.electronic-reporting.2026",
+      "jurisdiction": "TW",
+      "instrument": "FSC FL007203",
+      "priorSourceId": "wse.src.tw.fsc.financial-reports.2025-03-19",
+      "newSourceId": "wse.src.tw.fsc.financial-reports.2026-02-06",
+      "priorPageSha256": "3cf5e73d9935a562456e19182aed111f35a4f63f83b2b61a6f2556e2922e84e9",
+      "newPageSha256": "441df13a673783e19027578947dec1535f2402ea6e914d53a07db4ec493b7bb8",
+      "provisions": [
+        {
+          "id": "3",
+          "priorSha256": "4380d2c95fe6d491b543dec5c455d2d52b78d01d76d07126cc27c7e921361d6d",
+          "newSha256": "4380d2c95fe6d491b543dec5c455d2d52b78d01d76d07126cc27c7e921361d6d",
+          "changed": false
+        },
+        {
+          "id": "4",
+          "priorSha256": "2a1b630097a05ec39be61b31e05c692bae8650c9b523bc4186a295077731189f",
+          "newSha256": "e4851ceb5c21438330462d8ce9cb98465a0bef434f3c25d4b95cc4ab68b31fa2",
+          "changed": true
+        },
+        {
+          "id": "29",
+          "priorSha256": "dc72cf65ea779be84d23edb1d07e9b75f13101520bde7415cdb18e36d5b4b77d",
+          "newSha256": "9142957c41b283448b0a51a12a633a17a087673c692935df07b3549a69a0d70b",
+          "changed": true
+        },
+        {
+          "id": "31",
+          "priorSha256": "c5aa07490f77cc9ad32be61fc41a81cff9aaa65d7c9ce07ea24079493a3a0cf7",
+          "newSha256": "3b11ec369028163b52622d7b31b4190c656ce7ab9bc02839acefd296144c4456",
+          "changed": true
+        }
+      ],
+      "reviewedChange": {
+        "effectiveFiscalYear": 2026,
+        "knownFrom": "2026-02-06",
+        "en": "Article 29 moves to FSC electronic transmission of report, attachments and copies from fiscal year 2026 under Article 31. Article 3 text stays equal. The separate changed Article 4 text is held until fiscal year 2028.",
+        "zhHant": "第29條改為電子檔傳送，依第31條自2026會計年度施行。第3條文字不變；第4條修正另自2028會計年度施行。"
+      },
+      "affectedRuleIds": [
+        "tw.fsc.financial-reports.electronic-filing",
+        "tw.fsc.financial-reports.ordinary-comparatives"
+      ],
+      "controls": [
+        {
+          "report": "domestic-annual-financial-report",
+          "action": "Test the electronic filing and copy route with attachments for FY2026. Verify filing and receipt evidence separately."
+        },
+        {
+          "report": "domestic-financial-statements",
+          "action": "Keep the existing Article 4 presentation basis for the scoped pre-2028 assessment."
+        }
+      ]
+    },
+    {
+      "id": "tw.fsc.annual-report.sustainability-chapter.2025-11-07",
+      "jurisdiction": "TW",
+      "instrument": "FSC FL007032",
+      "priorSourceId": "wse.src.tw.fsc.annual-report.2024-08-01",
+      "newSourceId": "wse.src.tw.fsc.annual-report.2025-11-07",
+      "currentCodificationSourceId": "wse.src.tw.fsc.annual-report.2025-12-19",
+      "priorPageSha256": "2240a6681294162a0a770aa10afbaba0a28377cb3bc4386f1ed37f24e3b9794e",
+      "newPageSha256": "1f86b412ff24cf83a8bc0f29c4520dbdf990d7a5fd5b45ed60045a3b0a49e7ac",
+      "provisions": [
+        {
+          "id": "7",
+          "priorSha256": "e13051e9ba0377357ffb2ae021cced1f006db896dd3aef1440239663fdf5831d",
+          "newSha256": "3aff9a1e4bf97197885dda92da82b52060ca91012094795e2d542f59687862b6",
+          "changed": true,
+          "currentCodificationSha256": "3aff9a1e4bf97197885dda92da82b52060ca91012094795e2d542f59687862b6",
+          "currentCodificationMatches": true
+        },
+        {
+          "id": "10-1",
+          "priorSha256": null,
+          "newSha256": "6e97277589b942f1e58a292ffdffb5d43a4e504a9f70f8a12b52e0f6342a33ee",
+          "changed": true,
+          "currentCodificationSha256": "6e97277589b942f1e58a292ffdffb5d43a4e504a9f70f8a12b52e0f6342a33ee",
+          "currentCodificationMatches": true
+        },
+        {
+          "id": "23",
+          "priorSha256": "20e0eba5280cbd9e0f7fafb20c272f21b2d821e9e1e39d494016d680b12957d4",
+          "newSha256": "1443f1f628779cdb97bfd6c7db91aba9d0502d0cad577011354f537cece6f48b",
+          "changed": true,
+          "currentCodificationSha256": "6b062e7685b19db1595bc063284409bc62ca5cbcc0fe07cbb940167051ce3f51",
+          "currentCodificationMatches": false,
+          "currentCodificationDifference": "December changes the ordinary pre-shareholder-meeting deadlines and the cross-reference to the agenda supplement rule. Paragraph 2's chapter co-filing or chapter-first submission wording remains unchanged."
+        }
+      ],
+      "reviewedChange": {
+        "knownFrom": "2025-11-07",
+        "effectiveFiscalYear": 2026,
+        "firstFilingCalendarYear": 2027,
+        "en": "The November amendment adds Article 7(2) and Article 10-1, creating the board-approved dedicated sustainability chapter and setting reporting and assurance requirements. Article 23(2) adds co-filing or chapter-first submission. The separate 12 November order supplies the first applicable fiscal and filing years. Articles 7 and 10-1 and the Article 23(2) paragraph are unchanged in the December consolidated edition. The ordinary deadlines elsewhere in Article 23 change in December.",
+        "zhHant": "2025年11月修正新增第7條第2項及第10-1條，規範董事會決議通過之年報永續資訊專章及其編製、申報與確信；第23條第2項增訂同時申報與先行申報專章程序。第一批適用會計年度及申報年度由11月12日另令指定。12月修正第23條的一般期限，但未更動第2項之專章申報文字。",
+        "officialComparisonUrl": "https://law.fsc.gov.tw/LawContentHistoryList.aspx?id=FL007032"
+      },
+      "affectedRuleIds": [
+        "tw.fsc.annual-report.issb-chapter",
+        "tw.fsc.annual-report.issb-scope12-assurance"
+      ],
+      "controls": [
+        {
+          "report": "annual-report-sustainability-financial-information",
+          "action": "Align consolidation entities, periods, assumptions and preparation controls with the domestic financial report. Schedule board review and coordinated or chapter-first filing."
+        },
+        {
+          "report": "scope-1-and-2-inventory",
+          "action": "Schedule qualified third-party assurance for the consolidated reporting boundary. Track filing and end-of-October obligations if the opinion is delayed."
+        }
+      ]
+    }
+  ],
+  "publishedMilestones": [
+    {
+      "id": "tw.issb.first-wave.fy2026-filing2027",
+      "sourceId": "wse.src.tw.fsc.issb-implementation-order.2025-11-12",
+      "provision": "第2點第1款",
+      "knownFrom": "2025-11-12",
+      "firstFiscalYear": 2026,
+      "firstFilingCalendarYear": 2027,
+      "report": "annual-report-sustainability-financial-information",
+      "ruleIds": [
+        "tw.fsc.annual-report.issb-chapter",
+        "tw.fsc.annual-report.issb-scope12-assurance"
+      ]
+    },
+    {
+      "id": "tw.twse.standalone.consolidated-assurance.2027",
+      "sourceId": "wse.src.tw.twse.sustainability.2026-05-18",
+      "provision": "第4-1條第3項第1款",
+      "knownFrom": "2026-05-18",
+      "reportingCalendarYear": 2027,
+      "report": "standalone-sustainability-report",
+      "ruleIds": [
+        "tw.twse.sustainability.scope12-consolidated-assurance"
+      ]
+    }
+  ]
+}

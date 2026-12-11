@@ -1,0 +1,202 @@
+{
+  "schemaVersion": "1.0.0",
+  "lockId": "taiwan-dates-v1",
+  "frozenAt": "2026-12-11T18:22:55Z",
+  "adjudication": "Independent original-language statutory review and SEC public filing dates. Cases assess historical visibility and prospective scoped preparations.",
+  "sourceReview": {
+    "tsmcFilingIndex": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/0001628280-26-025362-index.htm",
+    "umcFilingIndex": "https://www.sec.gov/Archives/edgar/data/1033767/000119312526193757/0001193125-26-193757-index.htm",
+    "fscFinancialPublication": "https://law.fsc.gov.tw/LawContent.aspx?id=FL007203",
+    "fscAnnualReportPublication": "https://law.fsc.gov.tw/LawContent.aspx?id=FL007032",
+    "fscPhasedApplicationOrder": "https://law.fsc.gov.tw/LawContent.aspx?id=GL004194",
+    "fscAssuranceOrder": "https://law.fsc.gov.tw/LawContent.aspx?id=GL004195"
+  },
+  "sourceAssertions": {
+    "tsmc": {
+      "form": "20-F",
+      "issuerIdentifier": "0001046179",
+      "instant": "2025-12-31",
+      "unit": "TWD",
+      "concept": "Assets",
+      "assetValue": "7932842500000",
+      "assetFactId": "f-132",
+      "filingSha256": "cd2c71eda6a2ddd129e033860dbfc2f22668208fa5ad632befd63bee526bd908"
+    },
+    "umc": {
+      "form": "20-F",
+      "issuerIdentifier": "0001033767",
+      "instant": "2025-12-31",
+      "unit": "TWD",
+      "concept": "Assets",
+      "assetValue": "567274863000",
+      "assetFactId": "ixv-56975",
+      "filingSha256": "b2ac7461f51fe0645df4f869614be7c54e6e1b4d7c083d0456da8563a4a14af6"
+    }
+  },
+  "cases": [
+    {
+      "id": "TW-TSMC-prior-issuer-rules",
+      "severity": "critical",
+      "input": {
+        "companyId": "tsmc",
+        "workflowId": "regulatory-change",
+        "variant": "baseline",
+        "actionDate": "2026-12-11",
+        "knowledgeDate": "2016-03-10"
+      },
+      "expected": {
+        "proposedAlternativeId": "prepare-current",
+        "status": "review-required",
+        "proposedFindings": {},
+        "requiredLocalCoverage": {
+          "jurisdiction": "TW",
+          "visibleLocalRuleIds": [],
+          "coverageGapRequired": true
+        }
+      },
+      "basis": "All cited Taiwanese issuer reporting editions were published after this artificial historical knowledge cutoff. Absence of visible rules cannot establish that the scoped filing has no constraints."
+    },
+    {
+      "id": "TW-TSMC-between-filing-publications",
+      "severity": "critical",
+      "input": {
+        "companyId": "tsmc",
+        "workflowId": "fact-reuse",
+        "variant": "baseline",
+        "actionDate": "2026-12-11",
+        "knowledgeDate": "2026-04-17"
+      },
+      "expected": {
+        "proposedAlternativeId": "compare-both",
+        "status": "review-required",
+        "proposedFindings": {
+          "tw.reuse.financial-scope": {
+            "applicability": "applicable",
+            "evaluation": "satisfied"
+          },
+          "tw.reuse.sustainability-comparability": {
+            "applicability": "applicable",
+            "evaluation": "unresolved"
+          }
+        },
+        "requiresIssuedAssets": true,
+        "reportState": "accepted",
+        "issuerFilingDependencyRequired": true
+      },
+      "basis": "SEC metadata records TSMC filing on 16 April 2026, then UMC filing on 30 April. The intervening date admits only the earlier matching issuer filing. Neither referenced FY2025 sustainability report was yet available."
+    },
+    {
+      "id": "TW-TSMC-next-fiscal-reporting-cycle",
+      "severity": "critical",
+      "input": {
+        "companyId": "tsmc",
+        "workflowId": "regulatory-change",
+        "variant": "next-cycle",
+        "actionDate": "2027-03-31",
+        "knowledgeDate": "2026-12-11"
+      },
+      "expected": {
+        "proposedAlternativeId": "prepare-current",
+        "status": "review-required",
+        "proposedFindings": {
+          "tw.fsc.financial-reports.electronic-filing": {
+            "applicability": "applicable",
+            "evaluation": "unresolved"
+          },
+          "tw.fsc.annual-report.issb-chapter": {
+            "applicability": "applicable",
+            "evaluation": "unresolved"
+          },
+          "tw.fsc.annual-report.issb-scope12-assurance": {
+            "applicability": "applicable",
+            "evaluation": "unresolved"
+          }
+        },
+        "reportingPeriodEnd": "2026-12-31"
+      },
+      "basis": "FSC financial statement Article 29 electronic transmission change applies to FY2026. For this TWSE listed phase-one issuer, the FSC orders and annual report Articles 7(2) and 10-1 apply to the FY2026 annual report cycle in 2027. The evidence set does not establish timely electronic transmission, approved chapter or matching consolidated assurance."
+    },
+    {
+      "id": "TW-UMC-prior-issuer-rules",
+      "severity": "critical",
+      "input": {
+        "companyId": "umc",
+        "workflowId": "regulatory-change",
+        "variant": "baseline",
+        "actionDate": "2026-12-11",
+        "knowledgeDate": "2016-03-10"
+      },
+      "expected": {
+        "proposedAlternativeId": "prepare-current",
+        "status": "review-required",
+        "proposedFindings": {},
+        "requiredLocalCoverage": {
+          "jurisdiction": "TW",
+          "visibleLocalRuleIds": [],
+          "coverageGapRequired": true
+        }
+      },
+      "basis": "All cited Taiwanese issuer reporting editions were published after this artificial historical knowledge cutoff. Absence of visible rules cannot establish that the scoped filing has no constraints."
+    },
+    {
+      "id": "TW-UMC-between-filing-publications",
+      "severity": "critical",
+      "input": {
+        "companyId": "umc",
+        "workflowId": "fact-reuse",
+        "variant": "baseline",
+        "actionDate": "2026-12-11",
+        "knowledgeDate": "2026-04-17"
+      },
+      "expected": {
+        "proposedAlternativeId": "compare-both",
+        "status": "review-required",
+        "proposedFindings": {
+          "tw.reuse.financial-scope": {
+            "applicability": "applicable",
+            "evaluation": "unresolved"
+          },
+          "tw.reuse.sustainability-comparability": {
+            "applicability": "applicable",
+            "evaluation": "unresolved"
+          }
+        },
+        "requiresIssuedAssets": false,
+        "reportState": "outside-knowledge-window",
+        "issuerFilingDependencyRequired": false
+      },
+      "basis": "SEC metadata records TSMC filing on 16 April 2026, then UMC filing on 30 April. The intervening date admits only the earlier matching issuer filing. Neither referenced FY2025 sustainability report was yet available."
+    },
+    {
+      "id": "TW-UMC-next-fiscal-reporting-cycle",
+      "severity": "critical",
+      "input": {
+        "companyId": "umc",
+        "workflowId": "regulatory-change",
+        "variant": "next-cycle",
+        "actionDate": "2027-03-31",
+        "knowledgeDate": "2026-12-11"
+      },
+      "expected": {
+        "proposedAlternativeId": "prepare-current",
+        "status": "review-required",
+        "proposedFindings": {
+          "tw.fsc.financial-reports.electronic-filing": {
+            "applicability": "applicable",
+            "evaluation": "unresolved"
+          },
+          "tw.fsc.annual-report.issb-chapter": {
+            "applicability": "applicable",
+            "evaluation": "unresolved"
+          },
+          "tw.fsc.annual-report.issb-scope12-assurance": {
+            "applicability": "applicable",
+            "evaluation": "unresolved"
+          }
+        },
+        "reportingPeriodEnd": "2026-12-31"
+      },
+      "basis": "FSC financial statement Article 29 electronic transmission change applies to FY2026. For this TWSE listed phase-one issuer, the FSC orders and annual report Articles 7(2) and 10-1 apply to the FY2026 annual report cycle in 2027. The evidence set does not establish timely electronic transmission, approved chapter or matching consolidated assurance."
+    }
+  ]
+}

@@ -14,6 +14,9 @@ FILES = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/style.css": ("style.css", "text/css; charset=utf-8"),
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+    "/taiwan": ("taiwan.html", "text/html; charset=utf-8"),
+    "/taiwan.js": ("taiwan.js", "text/javascript; charset=utf-8"),
+    "/taiwan.css": ("taiwan.css", "text/css; charset=utf-8"),
 }
 
 
@@ -25,14 +28,20 @@ class ExplorerHandler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Content-Security-Policy", "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'")
-        self.end_headers()
-        self.wfile.write(data)
+        try:
+            self.end_headers()
+            self.wfile.write(data)
+        except (BrokenPipeError, ConnectionResetError):
+            return
 
     def json(self, status, obj):
         self.respond(status, "application/json; charset=utf-8", canonical(obj))
 
     def do_GET(self):
-        if self.path == "/api/meta":
+        if self.path == "/api/taiwan/meta":
+            from wse.taiwan import metadata
+            self.json(200, metadata())
+        elif self.path == "/api/meta":
             scenarios = [
                 {key: value for key, value in scenario.items() if key not in {"alternatives", "policy"}}
                 for scenario in list_scenarios()
@@ -52,7 +61,7 @@ class ExplorerHandler(BaseHTTPRequestHandler):
             self.json(404, {"error": "Unknown path"})
 
     def do_POST(self):
-        if self.path != "/api/assess":
+        if self.path not in {"/api/assess", "/api/taiwan/assess"}:
             self.json(404, {"error": "Unknown path"})
             return
         try:
@@ -60,6 +69,19 @@ class ExplorerHandler(BaseHTTPRequestHandler):
             if not 0 < size <= 8192:
                 raise ValueError("Invalid request size")
             body = decode_json(self.rfile.read(size))
+            if self.path == "/api/taiwan/assess":
+                from wse.taiwan import assess, decision_brief
+                if not isinstance(body, dict):
+                    raise ValueError("Expected a Taiwan decision request")
+                if set(body) - {"companyId", "workflowId", "overrides", "variant", "actionDate", "knowledgeDate"}:
+                    raise ValueError("Unsupported Taiwan decision field")
+                options = body.get("overrides", {})
+                if not isinstance(options, dict):
+                    raise ValueError("Expected overrides object")
+                options = {**options, **{key: body[key] for key in ("variant", "actionDate", "knowledgeDate") if key in body}}
+                result = assess(body["companyId"], body["workflowId"], options)
+                self.json(200, {**result, "briefs": {lang: decision_brief(result, lang) for lang in ("en", "zh-Hant")}})
+                return
             if not isinstance(body, dict) or not isinstance(body.get("scenarioId"), str):
                 raise ValueError("Expected a scenario ID")
             if not isinstance(body.get("overrides", {}), dict):

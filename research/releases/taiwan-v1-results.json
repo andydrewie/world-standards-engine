@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0.0",
+  "release": "taiwan-v1",
+  "contractCommit": "da941666b46a35d2b70e001121ce4e8ecf3838fe",
+  "verifiedImplementationCommit": "ded9172b60afb07a0d7384bfb66c9b6936231ccb",
+  "checkedAt": "2026-12-11T18:33:44Z",
+  "scope": "Taiwan issuer assessment with scoped Japanese installation and two public issuer evidence packages",
+  "verificationDimensions": {
+    "processorValidity": "Arelle validated both original reports offline with resolved issuer extensions. Selected facts reproduce in the default CI suite.",
+    "formalVerification": "Twelve retained checked declarations concern the Lean model. Company mappings, legal source fidelity and evidence authenticity have their own tests or reviews.",
+    "evidenceQuality": "Issuer publications and authoritative records remain separate from inferences, hypothetical controls and missing company records.",
+    "practitionerReview": "pending"
+  },
+  "gates": [
+    {
+      "id": "T1",
+      "status": "accepted",
+      "detail": "The frozen capability contract precedes implementation. The 17 domains, prior acceptance history and proof targets are preserved.",
+      "artifacts": [
+        "research/releases/taiwan-v1.json",
+        "research/tasks.jsonl"
+      ]
+    },
+    {
+      "id": "T2",
+      "status": "accepted",
+      "detail": "All six independent repair cases pass. Same-scope contradictions, historical coverage and unresolved exemptions carry dependencies. Proven non-applicability remains available.",
+      "artifacts": [
+        "runs/2026-12-11-taiwan/core-defects-before.json",
+        "runs/2026-12-11-taiwan/core-benchmark-score.json"
+      ]
+    },
+    {
+      "id": "T3",
+      "status": "accepted",
+      "detail": "Both original Form 20-F reports validated. Selected company facts are checked by issuer, instant, monetary unit, presentation currency and consolidation scope. Both disclosed USD convenience cases withhold support.",
+      "artifacts": [
+        "adapters/company_ixbrl/README.md",
+        "cases/taiwan/companies/verification.json",
+        "runs/2026-12-11-taiwan/scope-benchmark-score.json"
+      ]
+    },
+    {
+      "id": "T4",
+      "status": "partial",
+      "detail": "Operative issuer statutory rules and adoption periods pass their scoped tests. Exact period-matched Taiwan-recognized technical editions remain open because both designated inventory endpoints denied access. Obtain authorized dated inventory or FSC confirmation and independently verify its edition mapping.",
+      "artifacts": [
+        "cases/taiwan/law/README.md",
+        "cases/taiwan/law/endorsement-evidence.json",
+        "runs/2026-12-11-taiwan/taiwan-provision-verification.json"
+      ]
+    },
+    {
+      "id": "T5",
+      "status": "accepted",
+      "detail": "Both companies run all three workflows. Financial and sustainability reuse use distinct evidence. Japanese notice and wait conditions stay in the local operating context and the installation remains hypothetical.",
+      "artifacts": [
+        "cases/taiwan/README.md",
+        "cases/investigations/interactions.json",
+        "runs/2026-12-11-taiwan/workflows-benchmark-score.json",
+        "runs/2026-12-11-taiwan/persistent-replay.json"
+      ]
+    },
+    {
+      "id": "T6",
+      "status": "accepted",
+      "detail": "Eight comparison jurisdictions have evidenced roles. Dated relationships, source digests and selected provision comparisons remain distinct. Germany is retained for the relevant EU corporate relationship.",
+      "artifacts": [
+        "cases/taiwan/network/network-v1.json",
+        "cases/taiwan/network/japan-change-evidence.json",
+        "runs/2026-12-11-taiwan/source-cycle-replay.json"
+      ]
+    },
+    {
+      "id": "T7",
+      "status": "accepted",
+      "detail": "Traditional Chinese and English browser checks covered live reruns, assurance scope, exported Markdown, and outage recovery. Local tests and remote CI verified the exact implementation.",
+      "artifacts": [
+        "runs/2026-12-11-taiwan/browser-verification.json",
+        "runs/2026-12-11-taiwan/proof-audit.txt",
+        "https://github.com/andydrewie/world-standards-engine/actions/runs/48847674444"
+      ]
+    }
+  ],
+  "openDependencies": [
+    "Authorized official Taiwan recognized-edition evidence per WSE-048.",
+    "Authorized GRI access and broader IFRS product-use permissions per WSE-049.",
+    "Independent qualified practitioner review and authenticated case facts per WSE-050."
+  ]
+}

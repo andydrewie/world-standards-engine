@@ -4,6 +4,12 @@
 
 Branch `codex/enterprise-change` starts at verified PR #1 head `ca07e50`. The [decision contract](research/enterprise/acceptance.md) and [live queue](research/enterprise/queue.json) separate this work from prior acceptance. The new [proof targets](engine/Wse/ChangeTargets.lean) were fixed at `f74e686` against the existing runtime. This run uses Codex based on GPT-6. The model generates research and code, with decisions evaluated by Lean.
 
+[Draft PR #2](https://github.com/andydrewie/world-standards-engine/pull/2) adds a bilingual [change review](cases/change/README.md) to the inherited workflows. For a fictional Taiwan fab pilot, it checks whether to switch to R2, retain R1 or use reserve B1. The two public issuer profiles share one evaluator. The hypothetical sheet and consent change eligibility on 15 December. Three days later a different firmware digest blocks R2. A pilot result cannot establish site readiness.
+
+The clean [executable revision](https://github.com/andydrewie/world-standards-engine/tree/67cd9281c2f2d16fec80b74444185b779241e549) passed 101 unit and integration tests, 15 Lean checks, all 61 frozen decisions, all 13 invalid requests and both hosted workflows. Separate package and profile-switch challenges exposed false clearances. The [release record](runs/2026-12-12-change/README.md) preserves those failures and their successful replay. See the [run manifest](runs/2026-12-12-change/manifest.json), [migration guide](docs/MIGRATION.md) and PR description for the exact final publication checks.
+
+The successor targets the PR #1 implementation branch. The observed default branch still contains the foundation at `569c2b9`. Source rights, private evidence, practitioner review and Taiwan T4 remain separate dependencies. This is a research release.
+
 ## Prior Taiwan enterprise research campaign
 
 The focused closure rechecked the existing release and replaced the unresolved UMC document finding where the newly acquired opinion is available to the assessment. The criteria mismatch is a completed negative assessment. The original benchmark and run remain available. The closure record links the source review, fixed expectations, bilingual briefs, replay and remaining release decisions. Check the draft description for the GitHub render and Actions results on the exact published head. [Closure record](runs/2026-12-11-taiwan-enterprise-closure/README.md) · [Closure manifest](runs/2026-12-11-taiwan-enterprise-closure/manifest.json)

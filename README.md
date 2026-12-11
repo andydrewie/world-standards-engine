@@ -8,7 +8,7 @@
 
 A supplier offers a new formulation, **R2**, for a Taiwan pilot on 15 January 2027. Its estimated first-month cost is NT$60,000 below the current option. The supplier approval report matches the revision. The safety sheet on file covers an earlier mixture, and the customer has yet to consent.
 
-**Keep R1 for now.** Watch the choice change twice as new evidence arrives.
+**Keep R1 for now.** On 15 December, the correct safety sheet and written consent make R2 the preferred option. On 18 December, a controller mismatch rules it out and puts R1 back on top.
 
 ![Three hypothetical December 2026 assessments for the same trial. On the 12th keep R1 at NT$220,000. On the 15th the sheet and consent make R2 eligible at NT$160,000. On the 18th the changed firmware digest blocks R2, so keep R1.](runs/2026-12-12-change/timeline.svg)
 

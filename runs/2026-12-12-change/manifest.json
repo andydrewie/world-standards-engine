@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "2026-12-12-change",
+  "campaign": "enterprise-change-v1",
+  "recordedAt": "2026-12-11T21:14:59Z",
+  "base": "ca07e50cc08ae5bdad0f674e2845e5b61b7ff027",
+  "proofFreeze": "f74e68611a265afb2f3efe04b1bb4abeb667de0a",
+  "contract": "8973fa33db97f9ef7cf59af59db9257a43d390a9",
+  "expectationFreeze": "f3b93e5f8f3c5034332fa4452159ca028b813fb9",
+  "executableRevision": "67cd9281c2f2d16fec80b74444185b779241e549",
+  "inputSha256": {
+    "cases/change/evidence/approval-current.json": "2fe6fcbf80876a0d7d06b36278a8c60af3b2b494375eeb5b35e4d62be1a63dca",
+    "cases/change/evidence/approval-denied.json": "4b9e0692a5266ef52da251ee084919a9781fac6dbc1f19379438e50ae8d66bf6",
+    "cases/change/evidence/approval-old.json": "bcb0c77dad02b68750e53ebd170377a06c13de9bbff8254cef0956fe1c499fa5",
+    "cases/change/evidence/controller-changed.cdx.json": "d28b124aa12102f73ba82b5523a01f063d3adae722a321542d203a67218214a5",
+    "cases/change/evidence/controller-conflict.cdx.json": "60854455369cbbde64f3a736df2ccc88cbcb1cd2e7aae2b24bd5202180ca07d1",
+    "cases/change/evidence/controller-current.cdx.json": "2cf5a1af197d6ae827d4f6e17205b5c578497c980706c48ee8de73852c8cdf76",
+    "cases/change/evidence/estimate-backup.json": "c1a3fb0c726670670a2caa16f959e18ee47c6368485b27aff756ea2a1ebac65d",
+    "cases/change/evidence/estimate-retain.json": "4a6441d59c3c1f4a6cec4af52a3b6df7a0f822e54819a3c480ef85ba395cc386",
+    "cases/change/evidence/estimate-scope.json": "9a047c094eb9e32516b4da77f1a92210985df3e2661bcb00230c52a8bce90848",
+    "cases/change/evidence/estimate-switch.json": "87157f61df99b23e2a2fe7e5356c33ac66f73da72c58f5c5b6a96c91ab4fe81f",
+    "cases/change/evidence/qualified-controller.json": "77c6590d798ff508cbfb3cc809f80577b5b6bb9f368884980c1b1ab210ed990b",
+    "cases/change/pilot.json": "a5ab878ed3e6890434d81d64e880b1985332e79b8fd52d889f7e34bbdf868a35",
+    "cases/change/pins.json": "b4844fe8e7344fd68208173a7283ce6c2cad3b5c2dd2ba740a1a354c50b7baa4",
+    "cases/change/rules.json": "36c049584764e824e186ddb1f686d70433e4228480ed3337f97aa1033c629836",
+    "cases/change/terms.json": "177d0a6a567ab8e85ae88ea6ca43dd4a538635f379c2ccb79f7428067eb461b6",
+    "engine/Wse/ChangeProofs.lean": "77ace8e93620be7b5a132100d043abb619bbc2dd1ad689613c86a457e6dcfbdc",
+    "engine/Wse/ChangeTargets.lean": "865708fdc989dc831ae08003f1ee7bf87e194a09f802623eb2aac60fc52c715f",
+    "engine/Wse/Semantics.lean": "7987712497bca91db7c2636e8766134e4ec7bbeddd4fa9ca990dbc4b261db16a",
+    "engine/Wse/Wire.lean": "75c032d6a535e37632cc376df5e1785d350633fe3f83508b76895f3990b7423c",
+    "operations/change_replay.py": "8f1532776b929898b6f6f9e5c3e17ea84ed5ac8fd3dfd8feac00b8380e0e0825",
+    "research/enterprise/buyers.json": "4aaa86c1f0b96a0eed951f6c36a7e1c528c58fa559282beaea376d3ba6d55c7d",
+    "research/enterprise/critical-v1.json": "5e46886f9061048fb94f094f07cd0b2837e5f30b2c4fe521984191128a68f4b8",
+    "research/enterprise/safety.json": "d94dd1f25992dea54cffe09510c9adc587dd6344d63024f49226fa7818027a3f",
+    "schemas/change-assessment-v1.json": "dc6b7fbbfc4ae364b142928bacb1d01133842785da04049a2b356b78368e4976",
+    "scripts/verify": "0560ce35169067f4f1560d4c8d8243ba845f31202714da36cee7c9450fe834ba",
+    "tests/benchmark/change.py": "6f51e66ffcb21ecbbc50c685855dcb3290586755f32c959390f9ca4aff72e0f0",
+    "tests/explorer/check_change.py": "2f2a7534d544dc9507a61c791a85dc4e0a55f21fed40e535b2be276a553fca0a",
+    "tests/integration/test_change_contract.py": "ece2027b596ce1df7dca6eabb57a0c0032553a597daed2cea35f4b79a6285939",
+    "wse/change.py": "d841f42c258a832f4bfdec7485e87313bec47b58d8e2d7fcb3eaecb5c7b4ac29",
+    "wse/change_export.py": "6045820f2d29be0f5246602364278e011265e70736386b1aea761131c967c5e3",
+    "wse/change_inputs.py": "99d6fe245dbf05be39b6e3a6ac74a56ff871c8b7e9644f677429585aee1bdbdd",
+    "research/enterprise/acceptance.md": "79b69517b16c4a2bf6550c9305d5265f3681ac4547fd2ec610d906bba9ccda50",
+    "research/enterprise/queue.json": "b0bed4d5858ac4c7f1256f029a27c7d6875d5236310dc984ffc665ef8f8e138d"
+  },
+  "artifactSha256": {
+    "README.md": "6caa1dde993666c2dfe475e653fac281f17338ce8e18ca199c5117aba8912854",
+    "assessments.jsonl": "81f77e70070389f9b236004c8e9246ff03e4bb0740e847ef19c3cf992782c353",
+    "change-options-mobile-zh-Hant.png": "1e1e710124cd398368e4e969714711b8387cde7ac0de261918d59159ffefd9cb",
+    "change-overview-desktop.png": "0a69072549215ea6cdcff408848d93ac117a476b0a4326e060ed6d4f8a20d993",
+    "change-overview-mobile-zh-Hant.png": "a4f249980bc79566c6c263a477493c9cb786a40cd964e8d8e9f4b692cf4f1428",
+    "change-reassessment-desktop.png": "fad64226c2c7e0c0d86e59f0eb70e60e333b37fb697c08fb6988bf18036f67e1",
+    "change-source-desktop.png": "fb81833641813db45efdbfbaa43d7496beb539c2fce37091791a7a7f3975949d",
+    "change-source-mobile-zh-Hant.png": "377a23719a086b5af02e18d4be3673216d9db682ce400e688491f7ac82726491",
+    "github-readme-preflight.json": "5de8e93dfaae71db7f05cd46df1697d51a209b31d4c75c5f402118a00b00b191",
+    "omission-before.json": "b96045b243a3ea1ccdef65da59d670fd290d1d4c60d26e06e56aa183755f253f",
+    "profile-review.json": "4d22bbd376d73410d91f58fd205ec5aa5b98eae6ba03f360e13649e3370ad307",
+    "profile-switch-before.json": "0d247fa2e53c386ac6c881f14d54532f98df8c964184d9681ccb2603f04ac4a3",
+    "replay.json": "c54d6ab39c8a64d0a0c28a96c8a1a850352930e00cb11362a5fc55b46af1dc4f",
+    "score-3b5153e.json": "4e394b0396d008ee99df54ee960b0658087061ed064454f7d27793f5a4ce6037",
+    "score.json": "8b2210476af37001f71d829caded1616513563cba62a6457c51946ef8f57e282",
+    "timeline.py": "bf5958e3661d74c7d0c7e2b3a8918952a337846c2844cf29a9049483233f50f7",
+    "timeline.svg": "184e44cbca7c984a530b01b6962e76993059d6c106cc073484a3f5171bc878c6",
+    "tsmc-controller-zh-Hant.md": "1ff069526232274e1fe9ceb34c3155fde08a02532c22d61554342524cb7e4b7e",
+    "umc-intake.md": "a5003223d290fcca591214dfe6b2be0979dd853ef18d3977e5b984ca28a2a259"
+  },
+  "resources": {
+    "startedUtc": "2026-12-11T20:53:10Z",
+    "integrationAndIndependentLanes": 7,
+    "model": "Codex based on GPT-6",
+    "cpuQuotaCores": 4,
+    "billingAndTokens": null,
+    "setupStartedUtc": "2026-12-11T21:08:37Z",
+    "suiteStartedUtc": "2026-12-11T21:08:59Z",
+    "suiteFinishedUtc": "2026-12-11T21:13:23Z",
+    "suiteWallSeconds": 264.546,
+    "suiteUserSeconds": 233.937,
+    "suiteSystemSeconds": 32.392
+  },
+  "environment": {
+    "python": "3.12.14",
+    "lean": "4.24.0",
+    "arelle": "2.48.1",
+    "playwright": "1.62.0",
+    "chromium": "156.0.8078.79",
+    "inputs": "Clean detached checkout and fresh virtual environment. Provisioned issued taxonomy cache and both retained original company filing packages available locally. See docs/REPOSITORY_SETUP.md for hosted versus local scope."
+  },
+  "verifiedLocally": {
+    "command": "scripts/verify --screenshots <new output directory>",
+    "exitCode": 0,
+    "unitAndIntegrationPassed": {
+      "native": 14,
+      "xbrl": 8,
+      "issued_reporting": 6,
+      "company_ixbrl": 6,
+      "operations": 10,
+      "integration": 57
+    },
+    "inheritedBaselineTests": 87,
+    "leanChecks": 15,
+    "newLeanChecks": 3,
+    "leanBinarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+    "decisionsPassed": 61,
+    "invalidRequestsRejected": 13,
+    "metrics": {
+      "falseClearance": {
+        "numerator": 0,
+        "denominator": 17,
+        "unit": "proposals",
+        "denominatorDefinition": "R2 proposals returned ready",
+        "rate": 0.0
+      },
+      "falseEligibility": {
+        "numerator": 0,
+        "denominator": 124,
+        "unit": "plans",
+        "denominatorDefinition": "Distinct plans returned as eligible across all decisions",
+        "rate": 0.0
+      },
+      "missedBlockers": {
+        "numerator": 0,
+        "denominator": 11,
+        "unit": "findings",
+        "denominatorDefinition": "Named R2 blockers in the frozen case set",
+        "rate": 0.0
+      },
+      "falseCertainty": {
+        "numerator": 0,
+        "denominator": 22,
+        "unit": "proposals",
+        "denominatorDefinition": "R2 proposals requiring review",
+        "rate": 0.0
+      },
+      "usefulDetermination": {
+        "numerator": 39,
+        "denominator": 39,
+        "unit": "proposals",
+        "denominatorDefinition": "R2 proposals with a definitive expected answer",
+        "rate": 1.0
+      },
+      "replayAgreement": {
+        "numerator": 61,
+        "denominator": 61,
+        "unit": "assessment pairs",
+        "denominatorDefinition": "All non-rejection requests compared in full",
+        "rate": 1.0
+      },
+      "inputRejection": {
+        "numerator": 13,
+        "denominator": 13,
+        "unit": "requests",
+        "denominatorDefinition": "All independently specified invalid inputs",
+        "rate": 1.0
+      }
+    },
+    "archivedAssessments": 6,
+    "transitions": 4,
+    "changedFindings": 6,
+    "unaffectedOptionPairs": 8,
+    "packageDrillsSuspendedAndRecovered": 4,
+    "profileSwitchRoundTripsPreserved": 9,
+    "byteIdenticalChangeCaptures": 6
+  },
+  "publicationEvidence": {
+    "draft": "https://github.com/andydrewie/world-standards-engine/pull/2",
+    "defaultObserved": "569c2b94c3c0d92df9cdca203e4b6d9828b77d7b",
+    "customSocialPreviewObserved": false,
+    "executableRevisionChecks": [
+      {
+        "event": "push",
+        "runId": 48876127403,
+        "conclusion": "success"
+      },
+      {
+        "event": "pull_request",
+        "runId": 48876137674,
+        "conclusion": "success"
+      }
+    ],
+    "readmePreflight": "40b1162fc39003097fbded7de040b88af84f0a50",
+    "finalObservationLocation": "The draft PR description records hosted checks and rendered README verification after the publication commit exists."
+  },
+  "limits": [
+    "Independent machine adjudication. No practitioner sign-off, live monitoring or authority for site operations.",
+    "Fictional private terms, trial evidence, dates and costs. The frozen challenge set does not estimate production reliability.",
+    "Taiwan T4 remains partial. See cases/taiwan/law/edition-verification-requirements.json and research/releases/taiwan-enterprise-closure-dependencies.json for residual inputs and rights."
+  ]
+}

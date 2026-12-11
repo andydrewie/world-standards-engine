@@ -2,6 +2,8 @@
 
 This record concerns [the executable successor](https://github.com/andydrewie/world-standards-engine/tree/67cd9281c2f2d16fec80b74444185b779241e549) to [PR #1](https://github.com/andydrewie/world-standards-engine/pull/1). See [PR #2](https://github.com/andydrewie/world-standards-engine/pull/2) for the final publication revision and hosted checks. [Contract](../../research/enterprise/acceptance.md) · [Source package and execution guide](../../cases/change/README.md) · [Migration](../../docs/MIGRATION.md) · [Inherited expectations](../../docs/research/inherited-review.md)
 
+[Run manifest](manifest.json) · [GitHub rendering before the mobile text refinement](github-readme-preflight.json) · [Push verification](https://github.com/andydrewie/world-standards-engine/actions/runs/48876127403) · [PR verification](https://github.com/andydrewie/world-standards-engine/actions/runs/48876137674)
+
 ## Result
 
 A fictional trial proposes R2 for 15 January 2027. Each run has one proposal and three assessed options. Select an issuer profile, inspect the mapped evidence and change what the team knows. Cost ranking applies only to eligible choices. At the starting price, the difference between R2 and R1 is NT$60,000. The lower price never cancels a mandatory constraint.

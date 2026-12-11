@@ -44,7 +44,46 @@ def accepted(request: dict) -> dict:
     return json.loads(result.stdout)
 
 
+def check_scoped_ranking() -> None:
+    # Instantiate the ChangeTargets premises and inspect the unproved serialization boundary.
+    def plan(name: str, evidence: str, amount: int) -> dict:
+        return {"id": name, "label": name, "facts": {"p": evidence, "active": "yes"},
+                "costs": [{"id": "price", "category": "price", "currency": "TWD", "minorUnits": amount}]}
+
+    cheap = plan("a", "conflict", 100)
+    ready = plan("b", "yes", 200)
+    request = {
+        **REQUEST,
+        "alternatives": [cheap, ready],
+        "policy": {"objective": "lowest-total-cost", "currency": "TWD", "categories": ["price"]},
+    }
+    rejected(json.dumps({**request, "alternatives": [cheap, {**ready, "id": "a"}]}),
+             "alternative IDs must be unique")
+    reviewed = {**REQUEST["rules"][0], "applicabilityReviewBasis": {"op": "fact", "key": "active"}}
+    scoped = {**request, "rules": [reviewed]}
+    for payload in (request, scoped):
+        result = accepted(payload)
+        finding = result["alternatives"][0]["findings"][0]
+        ranking = result["recommendation"]
+        if (result["status"] != "review-required" or finding["evaluation"] != "unresolved"
+                or finding["evidence"] != "conflicting" or ranking["eligibleIds"] != ["b"]
+                or ranking["alternativeId"] != "b"
+                or ranking["scores"] != [{"alternativeId": "b", "currency": "TWD", "minorUnits": 200}]):
+            raise ValueError(f"conflict lost or cheaper unresolved candidate scored: {result}")
+    exempt = {**cheap, "facts": {"p": "conflict", "active": "no"}}
+    result = accepted({**scoped, "alternatives": [exempt, ready]})
+    if (result["alternatives"][0]["findings"][0]["evaluation"] != "not-applicable"
+            or result["recommendation"]["alternativeId"] != "a"):
+        raise ValueError(f"irrelevant conflict suppressed an eligible option: {result}")
+    result = accepted({**scoped, "coverageGaps": ["unmodeled"], "alternatives": [exempt, ready]})
+    if (any(a["status"] != "review-required" for a in result["alternatives"])
+            or result["recommendation"]["eligibleIds"] or result["recommendation"]["scores"]):
+        raise ValueError(f"cost ranking survived a material scope gap: {result}")
+    print("PASS active conflict, independent exclusion, material gaps and pre-cost ranking")
+
+
 def main() -> None:
+    check_scoped_ranking()
     rendered = json.dumps(REQUEST)
     rejected(rendered.replace('"profile": "synthetic"', '"profile": "other", "profile": "synthetic"'),
              "duplicate JSON object key 'profile'")

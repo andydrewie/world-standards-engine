@@ -2,6 +2,7 @@ import Lean.Replay
 import Lean.Util.CollectAxioms
 import Wse.Targets
 import Wse.CapTargets
+import Wse.ChangeTargets
 
 open Lean
 
@@ -21,15 +22,19 @@ private def capTargets : List String := [
   "ceilingNeedsAllModeledInputs",
   "knownNonQualificationProducesNoCeiling"]
 
+private def changeTargets : List String := [
+  "eligibleRequiresCompleteAssessment",
+  "unsettledRequirementExcludesOption",
+  "rankingRequiresReadyId"]
+
 private def permittedAxioms : List Name :=
   [`propext, `Quot.sound, `Classical.choice]
 
-private def audit (moduleName : Name) (cap : Bool) : IO Unit := do
+private def audit (moduleName trustedModule : Name) (targets : List String)
+    (family : String) : IO Unit := do
   initSearchPath (← findSysroot)
-  let trustedModule := if cap then `Wse.CapTargets else `Wse.Targets
-  let targets := if cap then capTargets else decisionTargets
-  let proofPrefix := if cap then "Wse.CapProofs." else "Wse.Proofs."
-  let targetPrefix := if cap then "Wse.FrozenCap." else "Wse.Frozen."
+  let proofPrefix := s!"Wse.{family}Proofs."
+  let targetPrefix := s!"Wse.Frozen{family}."
   let trusted ← importModules #[{ module := trustedModule }] {} (trustLevel := 0)
   let submitted ← importModules #[{ module := moduleName }] {} (trustLevel := 0)
   let mut extra : Std.HashMap Name ConstantInfo := {}
@@ -62,8 +67,9 @@ private def audit (moduleName : Name) (cap : Bool) : IO Unit := do
 def main (args : List String) : IO UInt32 := do
   try
     match args with
-    | ["--cap"] => audit `Wse.CapProofs true
-    | _ => audit ((args.headD "Wse.Proofs").toName) false
+    | ["--cap"] => audit `Wse.CapProofs `Wse.CapTargets capTargets "Cap"
+    | ["--change"] => audit `Wse.ChangeProofs `Wse.ChangeTargets changeTargets "Change"
+    | _ => audit ((args.headD "Wse.Proofs").toName) `Wse.Targets decisionTargets ""
     pure 0
   catch error =>
     IO.eprintln s!"error: {error}"

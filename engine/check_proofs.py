@@ -13,6 +13,10 @@ LOCK = ROOT / "engine/proof-targets.sha256"
 TRUSTED = ("engine/Wse/Semantics.lean", "engine/Wse/Targets.lean", "lean-toolchain")
 CAP_LOCK = ROOT / "engine/cap-proof-targets.sha256"
 CAP_TRUSTED = ("engine/Wse/StatutoryCap.lean", "engine/Wse/CapTargets.lean", "lean-toolchain")
+CHANGE_LOCK = ROOT / "engine/change-proof-targets.sha256"
+CHANGE_TRUSTED = (
+    "engine/Wse/Semantics.lean", "engine/Wse/Wire.lean", "engine/Wse/ChangeTargets.lean", "lean-toolchain",
+)
 AUDIT = ["lake", "env", "lean", "--trust=0", "--run", "engine/Audit.lean"]
 DECLARATION = "positiveRequiresSatisfiedExpression"
 
@@ -55,9 +59,11 @@ def expect_rejected(module: str, proof: str, diagnostic: str) -> None:
 def main() -> None:
     verify_lock(LOCK, TRUSTED)
     verify_lock(CAP_LOCK, CAP_TRUSTED)
-    subprocess.run(["lake", "build", "Wse.Proofs", "Wse.CapProofs"], cwd=ROOT, check=True)
+    verify_lock(CHANGE_LOCK, CHANGE_TRUSTED)
+    subprocess.run(["lake", "build", "Wse.Proofs", "Wse.CapProofs", "Wse.ChangeProofs"], cwd=ROOT, check=True)
     subprocess.run([*AUDIT, "Wse.Proofs"], cwd=ROOT, check=True)
     subprocess.run([*AUDIT, "--cap"], cwd=ROOT, check=True)
+    subprocess.run([*AUDIT, "--change"], cwd=ROOT, check=True)
     expect_rejected(
         "WseNegativeChangedTarget",
         f"theorem {DECLARATION} : True := True.intro",
@@ -71,6 +77,7 @@ def main() -> None:
     )
     verify_lock(LOCK, TRUSTED)
     verify_lock(CAP_LOCK, CAP_TRUSTED)
+    verify_lock(CHANGE_LOCK, CHANGE_TRUSTED)
 
 
 if __name__ == "__main__":

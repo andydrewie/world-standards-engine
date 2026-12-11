@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0.0",
+  "type": "independent-machine-source-review",
+  "practitionerReview": "pending",
+  "reviews": [
+    {
+      "taskId": "WSE-039",
+      "reviewer": "Codex /root/assurance",
+      "reviewedCommit": "395a184",
+      "startedAt": "2026-12-11T19:39:57Z",
+      "completedAt": "2026-12-11T19:41:02Z",
+      "sourceLocators": [
+        {"url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070109", "locator": "Articles 73–74 and 91"},
+        {"url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070141", "locator": "Articles 8–9 and 11; Annexes 1–2"},
+        {"url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=D0070141", "locator": "May 13 order 台內國字第1140805758號"},
+        {"url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030133", "locator": "Articles 13–14"},
+        {"url": "https://web.law.ntpc.gov.tw/Download.ashx?pfid=0000324600", "locator": "Page 2, 商一/二/三, G-2 general office, floors 1–14. Read with Point 7."}
+      ],
+      "observations": [
+        "The local scale criterion is strictly below 500 m², with City Planning land-use confirmation and any applicable fire-safety document requirement. The fixture fixes ordinary first-floor authority and excludes separate Article 8 physical work.",
+        "Article 91 addresses actual unauthorized changed use. The statutory NT$60,000–300,000 range is distinct from a dated correction order, remediation costs and the outcome of an actual enforcement file. The fictional open order persists on both alternatives.",
+        "The May 13 implementing order amended Annex 2. The warehouse and general office classifications stayed the same. Article 11 and Central Regulation Standard Act Article 13 give legal effect on May 15. The case package has no reviewed earlier edition."
+      ],
+      "correction": "Separate publication from legal effect. Preserve the two early false clearances and replay the affected assessments.",
+      "frozenRegression": "research/benchmark/taiwan-facility-commencement-v1.json",
+      "originalPackageCasesPassed": 14
+    },
+    {
+      "taskId": "WSE-027",
+      "reviewer": "Codex /root/facilities",
+      "reviewedCommit": "1e5dd1d",
+      "completedAt": "2026-12-11T19:40:22Z",
+      "sourceLocators": [
+        {"url": "https://esg.tsmc.com/file/public/ISO14064_TSMC_2025(1).pdf", "locator": "DNV scope and signatures pp. 1–2; Annex A"},
+        {"url": "https://esg.tsmc.com/file/public/2025-TSMC-Sustainability-Report-e.pdf", "locator": "Printed p. 236, whole-report assurance scope and separate opinion identifiers"}
+      ],
+      "observations": [
+        "Visual inspection of the October DNV signatures and the annex supports the modeled exact FY2025 assertion of 2,196,516 tCO₂e, 39 parent sites and 22 consolidated entities with reasonable assurance for Scopes 1 and 2.",
+        "The July TSMC sustainability report engagement excludes direct GHG verification. The June SGS UMC report engagement covers transcription, with the exact underlying signed assertion still unresolved. UMC document locators and all artifact fingerprints are pinned in the bundle.",
+        "DNV limits the public opinion to its engagement terms and disclaims liability to relying parties. Reliance permission and Taiwanese regulatory adoption remain separate inquiries."
+      ],
+      "correction": "Refine the documentation of DNV liability terms. No modeled outcome changed as a result of that wording correction.",
+      "originalPackageCasesPassed": 24
+    }
+  ]
+}

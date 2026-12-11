@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "applicationCommit": "6cfdeed445750cce4c44db7d86e5a37e1f643368",
+  "readmeCommit": "395a184",
+  "readmeSha256": "d6f071df0ea5c1ec366281100de2ede046c42c84b62d67b24a06f5387c802fb1",
+  "chromiumVersion": "156.0.8078.79",
+  "application": {
+    "command": "python -m tests.explorer.check_taiwan_workspace --screenshots /tmp/wse-enterprise-exact-workspace",
+    "observedAt": "2026-12-11T19:43:04Z",
+    "outcome": "passed",
+    "validAssessments": 19,
+    "rejectedInvalidChoice": 1,
+    "route": "/taiwan",
+    "cases": [
+      {"language": "en", "viewport": [1440,1000], "workflow": "facility-change-of-use", "asset": "taiwan-facility-workspace-desktop.png", "checked": ["issuer, date and language follow related navigation", "out-of-edition review", "missing, issued and interim-only records change outcome", "matching rule, source and Lean digests in UI and export", "invalid date withholds stale artifacts; restored inputs replay exactly"]},
+      {"language": "zh-Hant", "viewport": [390,844], "workflow": "assurance-evidence-fit", "asset": "taiwan-assurance-workspace-mobile-zh-Hant.png", "checked": ["TSMC source-matched opinion", "prior-period evidence blocks reuse", "changing language retains scope choices", "changing workflow resets scope choices", "matching rule, source and Lean digests in both exports"]}
+    ]
+  },
+  "readme": {
+    "method": "Pandoc GFM and Chromium on loopback with a constrained article width",
+    "outcome": "passed",
+    "localLinksAndAnchors": 46,
+    "embeddedImagesLoaded": 4,
+    "checked": ["Quickstart anchor works", "mobile disclosure expands", "alt text present", "code scroll stays within the viewport", "no horizontal document overflow"],
+    "captures": [
+      {"viewport": [1440,900], "scrollWidth": 1440, "asset": "readme-desktop.png"},
+      {"viewport": [390,844], "scrollWidth": 390, "asset": "readme-mobile.png"}
+    ]
+  }
+}

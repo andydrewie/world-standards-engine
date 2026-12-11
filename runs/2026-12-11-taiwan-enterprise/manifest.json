@@ -1,0 +1,233 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "2026-12-11-taiwan-enterprise",
+  "campaign": "taiwan-enterprise-campaign-v1",
+  "recordedAt": "2026-12-11T19:45:59Z",
+  "baseCommit": "f41717370d790fb75277a6b0f10a34908f360097",
+  "campaignFreezeCommit": "08658e041fb7c18779553a5fe81d62dad35fc8e1",
+  "integratedBenchmarkFreezeCommit": "3f941fb3bbf2e04dd9540873abe23f1bba207516",
+  "commencementBenchmarkFreezeCommit": "a9aea2f4ac33695916110bf915e85a5f4dc0fa89",
+  "verifiedImplementationCommit": "6cfdeed445750cce4c44db7d86e5a37e1f643368",
+  "publication": {
+    "branch": "codex/world-standards-engine-mission",
+    "draftPullRequest": "https://github.com/andydrewie/world-standards-engine/pull/1",
+    "defaultBranch": "main",
+    "observedDefaultCommit": "569c2b94c3c0d92df9cdca203e4b6d9828b77d7b",
+    "readmeAndMediaCommit": "395a184db156f1a1c50883405be591f72a85ffba",
+    "socialPreviewAsset": "docs/media/taiwan-enterprise-social.png",
+    "socialPreviewAssetConfiguredAsPartOfCampaign": false
+  },
+  "telemetry": {
+    "localVerificationStartedAt": "2026-12-11T19:41:36Z",
+    "localVerificationFinishedAt": "2026-12-11T19:45:25Z",
+    "localVerificationElapsedSeconds": 229,
+    "workspaceLogicalCpus": 5,
+    "pythonVersion": "3.12.14",
+    "leanToolchain": "leanprover/lean4:v4.24.0",
+    "arelleVersion": "2.48.1",
+    "chromiumVersion": "156.0.8078.79",
+    "playwrightVersion": "1.62.0"
+  },
+  "localVerification": {
+    "command": "scripts/verify --screenshots /tmp/wse-enterprise-corrected-browser",
+    "result": "passed",
+    "unitIntegrationCounts": {
+      "native": 14,
+      "xbrl": 8,
+      "issuedReporting": 6,
+      "companyInlineXbrl": 6,
+      "operations": 10,
+      "integration": 43
+    },
+    "count": 87,
+    "fullOfflineOriginalCompanyInlineXbrl": true,
+    "coverageRegenerationChecked": true,
+    "proofs": [
+      {
+        "declaration": "Wse.Proofs.positiveRequiresSatisfiedExpression",
+        "axioms": "none"
+      },
+      {
+        "declaration": "Wse.Proofs.missingRequiredEvidenceCannotSatisfy",
+        "axioms": "none"
+      },
+      {
+        "declaration": "Wse.Proofs.satisfiedIsWithinScopeAndDate",
+        "axioms": "propext"
+      },
+      {
+        "declaration": "Wse.Proofs.materialGapPreventsReadiness",
+        "axioms": "Quot.sound, propext"
+      },
+      {
+        "declaration": "Wse.Proofs.eligibilityRequiresReadiness",
+        "axioms": "propext"
+      },
+      {
+        "declaration": "Wse.Proofs.witnessIsEligible",
+        "axioms": "propext"
+      },
+      {
+        "declaration": "Wse.Proofs.noWitnessInEnumeratedDomain",
+        "axioms": "Quot.sound, propext"
+      },
+      {
+        "declaration": "Wse.Proofs.syntheticCompatibleWitness",
+        "axioms": "none"
+      },
+      {
+        "declaration": "Wse.Proofs.syntheticBinaryIncompatibility",
+        "axioms": "none"
+      },
+      {
+        "declaration": "Wse.CapProofs.ceilingAtLeastEachLeg",
+        "axioms": "propext"
+      },
+      {
+        "declaration": "Wse.CapProofs.ceilingNeedsAllModeledInputs",
+        "axioms": "none"
+      },
+      {
+        "declaration": "Wse.CapProofs.knownNonQualificationProducesNoCeiling",
+        "axioms": "propext"
+      }
+    ],
+    "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+    "historicalAcquisitionAndDeferralScoresByteIdentical": true
+  },
+  "githubActions": [
+    {
+      "conclusion": "success",
+      "databaseId": 48860920443,
+      "event": "pull_request",
+      "headSha": "6cfdeed445750cce4c44db7d86e5a37e1f643368",
+      "startedAt": "2026-12-11T19:41:46Z",
+      "status": "completed",
+      "updatedAt": "2026-12-11T19:45:36Z",
+      "url": "https://github.com/andydrewie/world-standards-engine/actions/runs/48860920443"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 48860913477,
+      "event": "push",
+      "headSha": "6cfdeed445750cce4c44db7d86e5a37e1f643368",
+      "startedAt": "2026-12-11T19:41:43Z",
+      "status": "completed",
+      "updatedAt": "2026-12-11T19:45:53Z",
+      "url": "https://github.com/andydrewie/world-standards-engine/actions/runs/48860913477"
+    }
+  ],
+  "benchmarks": [
+    {
+      "file": "workspace-final-score.json",
+      "caseCount": 17,
+      "passed": 17,
+      "criticalFalseClearances": 0
+    },
+    {
+      "file": "facility-commencement-before.json",
+      "caseCount": 3,
+      "passed": 1,
+      "criticalFalseClearances": 2,
+      "role": "preserved candidate reproducer"
+    },
+    {
+      "file": "facility-commencement-after.json",
+      "caseCount": 3,
+      "passed": 3,
+      "criticalFalseClearances": 0
+    },
+    {
+      "file": "../../cases/investigations/facilities-local-operations-tw-change-use/expected-cases.json",
+      "caseCount": 14,
+      "passed": 14
+    },
+    {
+      "file": "../../cases/investigations/assurance-ethics-tw-evidence-fit/expected-cases.json",
+      "caseCount": 24,
+      "passed": 24
+    }
+  ],
+  "integratedFrozenMetrics": {
+    "falseClearance": {
+      "numerator": 0,
+      "denominator": 6,
+      "unit": "cases",
+      "denominatorDefinition": "Observed positive determinations with independently frozen outcomes across the workspace and commencement locks.",
+      "rate": 0.0
+    },
+    "missedBlockers": {
+      "numerator": 0,
+      "denominator": 7,
+      "unit": "cases",
+      "denominatorDefinition": "Frozen proposed decisions adjudicated blocked.",
+      "rate": 0.0
+    },
+    "falseCertainty": {
+      "numerator": 0,
+      "denominator": 7,
+      "unit": "cases",
+      "denominatorDefinition": "Frozen proposed decisions adjudicated review-required.",
+      "rate": 0.0
+    },
+    "usefulDetermination": {
+      "numerator": 13,
+      "denominator": 13,
+      "unit": "cases",
+      "denominatorDefinition": "Frozen proposed decisions with sufficient modeled evidence to resolve to ready or blocked.",
+      "rate": 1.0
+    },
+    "canonicalReplayAgreement": {
+      "numerator": 20,
+      "denominator": 20,
+      "unit": "cases",
+      "denominatorDefinition": "Repeated identical frozen inputs using the same evaluator.",
+      "rate": 1.0
+    }
+  },
+  "facilityIncident": {
+    "evidence": "facility-commencement-incident.json",
+    "affected": 2,
+    "unaffectedControls": 2,
+    "replays": 2,
+    "journalSha256": "c16d22e5d9bb22a55ae3f8e78107b7115832829d489add33c71f43fc04768f56"
+  },
+  "inputSha256": {
+    "research/releases/taiwan-enterprise-campaign-v1.json": "a1109e9534ca0dfb214ebff1605d6b64401cb6acf896b2b373de80b376121f87",
+    "catalog/workbench-packages.json": "705a16a02325be27536d61e9e412c112e60480c7b285f5fe2bfe3feea21d5b3c",
+    "catalog/domains.json": "c1e3fb888ead2f37c3a7f6d60bae4bfa4e75f6684e45766cc3955a754f025a29",
+    "COVERAGE.md": "93ab4a3c4df20fe9c4fb362820c80ddd746d45e805c8ef646cc7c8ca9cbfed8c",
+    "README.md": "d6f071df0ea5c1ec366281100de2ede046c42c84b62d67b24a06f5387c802fb1",
+    "research/benchmark/taiwan-enterprise-workspace-v1.json": "4be8e667c3aaa23d97cf9b37252e11035e5be0940b243126be163900a3242c98",
+    "research/benchmark/taiwan-facility-commencement-v1.json": "7eefacb34db5b5f412fc56b65f95af45709cbc02e0b65f86f46723361657c6a4",
+    "cases/investigations/facilities-local-operations-tw-change-use/bundle.json": "92a073f246816025704407285c17284a258ba5442dbebf8c0891bd88693b7030",
+    "cases/investigations/facilities-local-operations-tw-change-use/expected-cases.json": "0bfc7e7d313f340376949cd9e940690e78d9d537faed72665a098d97c92b7d33",
+    "cases/investigations/assurance-ethics-tw-evidence-fit/bundle.json": "a41de215c0d724f76b4ee79d9909905d6f2da867b7ee67492549d7604f0a67ba",
+    "cases/investigations/assurance-ethics-tw-evidence-fit/evidence.json": "deb4252b08a7118490a27dd25cb0e7a2f2d98d1e3f616e4e6e6be664466935d1",
+    "cases/investigations/assurance-ethics-tw-evidence-fit/expected-cases.json": "a8499e562e867df1a62fd9160b400288b9a3d3aa782de1a0050893b5123756bd",
+    "cases/taiwan/law/edition-verification-requirements.json": "efbeb8de074a9a200a12dc7187ef45076a2adf763c34e55ee4e753cf91f470ac",
+    "engine/proof-targets.sha256": "1347a33549d0291ac86de2182d6072c10773e97d28ef4dd8f90bc2d755b1fbd9",
+    "engine/cap-proof-targets.sha256": "99f6df9886f75da80981959b0e3cb976df1342a4fe62a9d248e0c5c23932bc6d",
+    "scripts/verify": "5be476949f1b363ab7f1e9e4a81d758d61f510fb077146a8fd54fc5da5b5d874",
+    "requirements.txt": "355855577b8b72124544e8d8f613323b02c8b650ca94ed2c0b0557bffcc9826d",
+    "lean-toolchain": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434"
+  },
+  "artifactSha256": {
+    "README.md": "868f73152af179a7ed755444c1963e6cebb8ee50ccc30158a192d028e3d2de26",
+    "browser-verification.json": "a15ead840b84feae3a6992e5d2641e3f831c5b852cd67631c3b7b642cacaa657",
+    "facility-commencement-after.json": "c0a69e873b2c8c4babf00804368fb426eeeaba553b9e14ae6ea2f6ae8fb4b5b1",
+    "facility-commencement-before.json": "7aa046099e9e3cdc4daaf46e86877a4fc2199b7bfbf65d2fe3eae39b43715d01",
+    "facility-commencement-incident.json": "38b3fac76eee043d2e79b521ddb483f65264482c3f4479671be7899a9c85ece2",
+    "facility-commencement-journal.jsonl": "c16d22e5d9bb22a55ae3f8e78107b7115832829d489add33c71f43fc04768f56",
+    "readme-desktop.png": "86bba8fd2542afe475d9182466ec3bcb548574cbb8ddf61d4b78e57a005798f1",
+    "readme-mobile.png": "4bea196795b2cdfa773cdae4b5ddaf698ae5d09c320f3e4d3fb62fd6166418c0",
+    "source-review.json": "440d478d1a9b2205a447ce18ec531a5f6a989efb54aad9f78860d380dc4fb194",
+    "taiwan-assurance-workspace-mobile-zh-Hant.png": "7e9339c05221a73faf616460b6e2d54967a71a276fb4f576068b1f53b569c80f",
+    "taiwan-facility-workspace-desktop.png": "0e333288a0e34b3a57258250a0560922f3cf9503ed5f6ecab059c653d12f3c75",
+    "tsmc-assurance-opinion-brief-zh-Hant.md": "bd93ea81a7621bf588adef83b616c7ad38392fa5d50f26e0d403a831575b25ae",
+    "umc-facility-consent-brief.md": "e242886448104216567c35f57054efbbbaa564446e1a4a4394feb328db4da022",
+    "workspace-final-score.json": "411b2eb56934546bbf0848aa6fc7d81e77088cee25278e064cf17d5ccf6ec9d0",
+    "workspace-first-score.json": "025e3fc0d4557df3b5e13d148aeef2ae62cd8f15414804bc77828f66ebf4aa98"
+  },
+  "t4Status": "partial"
+}

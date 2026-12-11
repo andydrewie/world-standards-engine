@@ -1,0 +1,115 @@
+{
+  "incidentId": "township-facility-commencement-2025-05-13",
+  "change": {
+    "knownOn": "2026-12-11",
+    "effectiveFrom": "2025-05-13",
+    "effectiveUntil": "2025-05-15",
+    "obsolete": {
+      "kind": "source",
+      "id": "wse.src.tw.building-use-regulations.20250513",
+      "version": "1.0.0"
+    },
+    "replacement": {
+      "kind": "source",
+      "id": "wse.src.tw.building-use-regulations.20250513",
+      "version": "1.1.0"
+    }
+  },
+  "issued": {
+    "FAC-regulation-effect-may-13": "09a03961a77cbd6a115dff26b7ab106950d4169880152c1b830105c6ec6c0124",
+    "FAC-regulation-effect-may-14": "7062e738015bf1c31173ccfa580262d8ba0cce8877e892ac7c3f9146dac759a1",
+    "FAC-regulation-effect-may-15": "e3fadb191e8efbe7629b62e9e0ba983e3dddd021c1ab698c228ccf97bd257cdf",
+    "ASS-unchanged": "8847db59402af3df3bc111cad764469023ac9365e4ce804cbc0016760bcb3030"
+  },
+  "detection": {
+    "affected": [
+      "09a03961a77cbd6a115dff26b7ab106950d4169880152c1b830105c6ec6c0124",
+      "7062e738015bf1c31173ccfa580262d8ba0cce8877e892ac7c3f9146dac759a1"
+    ],
+    "change": {
+      "effectiveFrom": "2025-05-13",
+      "effectiveUntil": "2025-05-15",
+      "knownOn": "2026-12-11",
+      "obsolete": {
+        "id": "wse.src.tw.building-use-regulations.20250513",
+        "kind": "source",
+        "version": "1.0.0"
+      },
+      "replacement": {
+        "id": "wse.src.tw.building-use-regulations.20250513",
+        "kind": "source",
+        "version": "1.1.0"
+      }
+    },
+    "incidentId": "township-facility-commencement-2025-05-13",
+    "reproducer": {
+      "assessmentHash": "09a03961a77cbd6a115dff26b7ab106950d4169880152c1b830105c6ec6c0124",
+      "buildIdentity": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+      "inputs": {
+        "companyId": "umc",
+        "parameters": {
+          "actionDate": "2025-05-13",
+          "inputs": {
+            "permitRecord": "not-issued"
+          },
+          "knowledgeDate": "2026-12-11",
+          "variant": "small-scale-exempt"
+        },
+        "workflowId": "facility-change-of-use"
+      },
+      "inputsHash": "ef241136d703d3c53eb9980332a427b487994f252bc5d217aa338ab80529b3da",
+      "trigger": "The older modeling record used the publication date instead of legal effect under Central Regulation Standard Act Article 13."
+    },
+    "unaffected": [
+      "8847db59402af3df3bc111cad764469023ac9365e4ce804cbc0016760bcb3030",
+      "e3fadb191e8efbe7629b62e9e0ba983e3dddd021c1ab698c228ccf97bd257cdf"
+    ]
+  },
+  "replays": {
+    "09a03961a77cbd6a115dff26b7ab106950d4169880152c1b830105c6ec6c0124": {
+      "revisionHash": "b4f8310b648b953136d0e61cc1ee8d3d296bdbc37b6dbd77c4f1596983cd1934",
+      "status": "review-required",
+      "stateBeforeRelease": "held-for-release-checks",
+      "originalStatusPreserved": "ready-within-assessed-scope",
+      "originalStateAfterRelease": "superseded",
+      "revisionStateAfterRelease": "active"
+    },
+    "7062e738015bf1c31173ccfa580262d8ba0cce8877e892ac7c3f9146dac759a1": {
+      "revisionHash": "66ce3a171a542377ee983623aa28a6555183c98d68e98842192ad2e2043eb04a",
+      "status": "review-required",
+      "stateBeforeRelease": "held-for-release-checks",
+      "originalStatusPreserved": "ready-within-assessed-scope",
+      "originalStateAfterRelease": "superseded",
+      "revisionStateAfterRelease": "active"
+    }
+  },
+  "archiveBeforeRestorationSha256": "eae9da1a0da7e8cdf423fe96d10613be994b2390cace1e1384f93ae74f636ba5",
+  "journalHead": "432127329b7494570639fe31d1e82345f8b0cb0e16c83a9e64b011343abeb3bd",
+  "restoredAt": "2026-12-11T19:43:19.125675+00:00",
+  "releaseChecks": {
+    "reproducer-regression": {
+      "status": "passed",
+      "artifact": "runs/2026-12-11-taiwan-enterprise/facility-commencement-after.json"
+    },
+    "independent-review": {
+      "status": "passed",
+      "artifact": "runs/2026-12-11-taiwan-enterprise/source-review.json"
+    },
+    "replay-execution": {
+      "status": "passed",
+      "artifact": "runs/2026-12-11-taiwan-enterprise/facility-commencement-journal.jsonl"
+    }
+  },
+  "metrics": {
+    "missedAffected": {
+      "numerator": 0,
+      "denominator": 2
+    },
+    "unnecessarilyFlagged": {
+      "numerator": 0,
+      "denominator": 2
+    }
+  },
+  "journalSha256": "c16d22e5d9bb22a55ae3f8e78107b7115832829d489add33c71f43fc04768f56",
+  "scope": "Local archived recovery drill over four explicitly modeled assessment records. No operational assessment was issued."
+}

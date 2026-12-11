@@ -1,40 +1,41 @@
-# First working implementation
+# Implementation overview
 
-## Mission
+[EXECUTION.md](../EXECUTION.md) is the complete canonical implementation mission. Read it in full before the implementation run. This overview is an index; it does not replace or reduce that mission. Current user instructions and applicable higher-priority requirements take precedence.
 
-Build a functioning World Standards Engine foundation. Preserve the broad enterprise ambition and XBRL centrality. Deliver actual data ingestion, deterministic decisions, selected Lean proofs connected to runtime behavior, multiple source-grounded investigations, and a usable review interface.
+## Outcome
 
-The foundation documents are starting instructions. They do not satisfy the implementation mission.
+Build a functioning World Standards Engine with genuine XBRL processing, native evidence integration, one authoritative evaluator, selected Lean properties connected to execution, source-grounded investigations, alternative comparison, a usable interface, and reproducible verification.
 
-## Required results
+Preserve the 17-domain enterprise scope. A source catalog, documentation package, mock interface, or disconnected proof does not complete the implementation mission.
 
-1. Versioned shared schemas for sources, interpretations, requirements, entities, assertions, evidence, scenarios, costs, proofs, and decision records.
-2. A useful source and capability registry covering all 17 domains, with precise implementation and review states.
-3. Real XBRL input and output using a supported OIM profile, a valid taxonomy, and an established processor that accepts valid fixtures and rejects deliberate invalid fixtures.
-4. At least one functioning native cybersecurity or supply-chain adapter, such as OSCAL or CycloneDX, whose evidence changes an actual decision.
-5. One authoritative deterministic evaluator. Prefer a compiled Lean 4 evaluator used by CLI and application; keep any unproved bridges explicit.
-6. Several complete source-grounded investigations: at least three substantively different rule families, two real jurisdiction profiles with executable scoped rules, and three cross-domain interactions. Do not count metadata-only jurisdictions as implemented.
-7. A working explorer for proposals, inputs, alternatives, results, sources, interpretations, checks, proofs, and coverage.
-8. Reproducible validation commands and CI, plus honest run manifests and updated coverage.
+## First integrated baseline
 
-## Investigation candidates
+- Versioned shared schemas and a useful source/capability registry.
+- Processor-validated taxonomy-backed xBRL-JSON input and output, including deliberate invalid fixtures.
+- At least one native cybersecurity or supply-chain adapter whose evidence affects a decision.
+- An authoritative deterministic evaluator, preferably implemented in Lean 4 and executed by the application.
+- At least three distinct source-grounded rule families, two real jurisdiction profiles with executable scoped rules, and three consequential cross-domain interactions.
+- A responsive decision explorer using the same results as the CLI.
+- Reproducible commands, meaningful checks, CI, run manifests, and accurate coverage.
 
-Select precise rules after checking their primary sources and editions. Good starting questions include conditional reuse of IFRS S2 emissions disclosures for GRI 102; a manufacturer changing a component and firmware before shipment; dated local or regional applicability; and a conditional statutory-cap calculation kept separate from actual penalties and forecasts.
+These are integration floors. Continue the active prioritized mission beyond them. No quota of genuine contradictions is required; compatible results and rejected apparent conflicts are valid findings.
 
-Use a fictional Taiwan-based manufacturer as a connected demonstration where useful. Its legal obligations must come from explicit verified profiles and facts, not assumptions based on its name or industry. Preserve the earlier IFRS case as an optional regression case after inspecting its current implementation.
+## Verification and malfunction controls
 
-Include compatibility, unmet requirements, missing evidence, conflicting evidence, date boundaries, alternative interpretations, and explicitly synthetic conflicts. Do not require discovery of a real contradiction.
+Separate source authority, interpretation fidelity, evidence quality, intended formal statement, proof validity, runtime correspondence, presentation fidelity, and decision support. Track question coverage separately from rule results.
 
-## Acceptance
+Lock proof targets before generation. Preserve unknowns, conflicting evidence, unsupported scope, effective time, and knowledge time. Keep statutory caps, actual penalties, forecasts, and commercial estimates distinct.
 
-A clean checkout must support documented commands for dependencies, XBRL validation, Lean build and proof checking, all scenarios, schema validation, and the application. Test the actual UI at desktop and narrow mobile widths.
+A defect must produce a reproducer, impact analysis, containment, correction record, repair, and replay. Preserve historical assessments. Track dangerous errors and useful determinations together, with explicit denominators and review provenance.
 
-Changing a material fact must rerun the evaluator and change only supported consequences. CLI, UI, reports, and coverage must consume consistent results. Expected outcomes must have an independent source-based rationale; do not generate expectations from the same implementation under test.
+## Execution model
 
-Proofs must establish useful properties of the actual evaluator and identify the precise theorem, assumptions, and trust boundary. Missing required evidence cannot yield satisfaction. A proof-search failure cannot be displayed as a logical contradiction. A positive status must identify assessed scope and remaining coverage gaps.
+Use an event-driven queue, actual authorized parallelism, explicit ownership, shared contracts, verification on artifact arrival, and frequent integration. Progress follows accepted outcomes and dependencies. Do not schedule by human-hour phases or stop at a one-day boundary.
 
-Report actual capabilities, source editions, verified commands, proof scope, screenshots, unresolved questions, and next research tasks. Continue unblocked implementation work if a source, dependency, or credential is unavailable; report the concrete blocked item accurately.
+Keep [STATUS.md](../STATUS.md), the active branch or draft PR, task records, and actual verification manifests reviewable on GitHub. Persist resumable checkpoints. Publish portable investigations that other humans and agents can reproduce, challenge, and extend.
 
-## Parallel work
+## Delivery
 
-Establish shared contracts and one integration owner first. Then run independent source research, adapters, core/formalization, product UI, and adversarial verification lanes within available concurrency. Use isolated branches or worktrees where helpful. Do not manufacture concurrency counts or leave unintegrated workers as the final deliverable.
+Report implemented behavior, precise source editions and rule scope, actual XBRL validation, Lean/runtime correspondence, test results, failure drills, real UI screenshots, reliability metrics, unresolved judgments, reproduction paths, and the next ready tasks. Label research review and operational reliance separately.
+
+Follow the complete [execution mission](../EXECUTION.md) for acceptance and handoff requirements.

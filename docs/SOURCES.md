@@ -70,6 +70,19 @@ For Taiwan, find the operative instruments and applicable issuer profiles throug
 
 These projects are precedents and research resources. They are not normative sources for corporate obligations. Do not claim priority or first-of-kind status without a separate, documented prior-art investigation.
 
+## Verification and operational reliability
+
+These sources inform engineering controls. They do not certify this project or replace its own evidence of correct behavior. Pin the tool versions and verify commands before implementation.
+
+| Primary starting point | Research purpose |
+| --- | --- |
+| [Lean: validating a proof](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) | Distinguish intended meaning, dependency axioms, proof rechecking, and stronger checking of untrusted submissions. |
+| [XBRL validation](https://www.xbrl.org/the-standard/what/key-concepts-in-xbrl/validation/) | Distinguish core, calculation, and business-rule validation. |
+| [NIST AI RMF 1.0 core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/) | Investigate monitoring, independent evaluation, incident response, recovery, and change management in the identified version. |
+| [NIST metrological traceability](https://www.nist.gov/calibrations/traceability) | Distinguish traceability from measurement fitness for an intended use. |
+| [NIST Secure Software Development Framework](https://csrc.nist.gov/projects/ssdf) | Investigate release integrity, provenance, and correction of recurring defects. |
+| [OECD: Cracking the Code](https://www.oecd.org/en/publications/cracking-the-code_3afe6ba5-en.html) | Place executable-rule publication in the wider Rules as Code research context. |
+
 ## Rights and unresolved access
 
 Record actual source terms. Keep restricted text out of redistributable fixtures unless permission permits its inclusion. Permitted identifiers, citations, metadata, limited excerpts, and independently written interpretations can still support useful work, subject to the applicable terms. Unavailable source access must remain a visible implementation gap.

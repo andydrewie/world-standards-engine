@@ -2,6 +2,8 @@
 
 ## Mission
 
+**North star: make consequential business decisions traceable, testable, and continuously revisable across the requirements and evidence that affect them.**
+
 World Standards Engine is being developed to evaluate proposed business decisions against versioned requirements, organizational evidence, and explicit objectives.
 
 XBRL is a central foundation for structured business assertions and reporting. Domain-specific evidence retains its native representation and connects through explicit, validated mappings.
@@ -45,8 +47,14 @@ Standard setters and jurisdictions could publish stable identifiers, executable 
 
 A consequence of the system should be less repeated reconstruction of evidence and more reproducible investigation of how requirements interact.
 
+The intended trajectory is a reproducible investigation workbench; a shared enterprise decision workspace; continuous reassessment; executable publication infrastructure; and a federated ecosystem of appropriately authorized evidence and independently reproducible assessments. Each stage requires demonstrated capability.
+
+The corpus should let other humans and their agents reproduce a result, challenge an interpretation, reuse accepted artifacts under their terms, and extend the work without depending on private explanations from its authors. Preserve informative failed hypotheses, corrections, review status, and unresolved questions.
+
 ## Measures of progress
 
 Measure accepted source interpretations, executable requirements, reusable mappings, resolved interactions, reproduced findings, correctly propagated changes, and expert review effort. Record false findings and rejected interpretations.
+
+Execute with 1,000x ambition through an event-driven work system. Accepted outcomes unlock dependent work; available capacity follows the current bottleneck. Elapsed time and resource use are observations, not a human-hour pacing mechanism. [EXECUTION.md](EXECUTION.md) defines the implementation mission, reliability measures, and release gates.
 
 Do not use document counts, theorem counts, agent counts, or the number of registered domains as substitutes for demonstrated capability. The ambition is to expand the useful questions that can be investigated while preserving the meaning of the results.

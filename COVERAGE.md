@@ -7,6 +7,9 @@
 | Item | Current status |
 | --- | --- |
 | Project charter and architecture | Documented. |
+| Canonical execution mission | Bundled in EXECUTION.md, including verification, failure recovery, and event-driven execution. |
+| Implementation handoff | Ready for the Codex implementation run; status index in STATUS.md. |
+| Implementation task queue and run telemetry | Not implemented; no active implementation run is claimed by this documentation update. |
 | Business domain map | 17 planned domains registered in catalog/domains.json. |
 | Primary-source starting points | Linked in docs/SOURCES.md; not an acquired, versioned source corpus. |
 | Executable rule families | 0. |

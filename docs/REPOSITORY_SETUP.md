@@ -18,12 +18,12 @@ Suggested topics: xbrl, lean4, formal-verification, decision-support, standards,
 
 ## Metadata update
 
-At the time this foundation was prepared, the GitHub connector supported repository file writes but exposed no repository-description update operation. The available GitHub CLI was not authenticated, and the browser was signed out. The About description and topics therefore remain a separate setup step.
+When the canonical execution mission was bundled, the live GitHub About description already matched the short description above. The live topics list was empty. The description needs no change unless subsequent metadata differs; suggested topics remain optional setup work for an authenticated implementation environment.
 
 In an authenticated environment, use GitHub's repository settings or the supported GitHub CLI repository-edit command. Change only the description and agreed topics. Preserve visibility, branch protection, access, security, and existing unrelated metadata. Read the resulting metadata back to confirm success.
 
 ## Structure
 
-The current repository contains a concise README, the charter, architecture, coverage status, agent instructions, this setup note, source-discovery notes, an implementation brief, and a populated domain catalog.
+The current repository contains a concise README, the charter, architecture, coverage status, agent instructions, this setup note, source-discovery notes, a canonical EXECUTION.md, its concise implementation overview, a STATUS.md handoff index, and a populated domain catalog.
 
 Implementation directories should appear when they contain real code, fixtures, or data. ARCHITECTURE.md defines their responsibilities. Avoid empty placeholder trees and duplicated rule engines.

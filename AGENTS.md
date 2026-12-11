@@ -4,13 +4,16 @@ Respect the active user request. This repository has a broad enterprise mission;
 
 ## Start
 
-Read README.md, CHARTER.md, ARCHITECTURE.md, COVERAGE.md, and docs/IMPLEMENTATION.md. Inspect the current branch, remote head, pending changes, toolchain, and any more specific instructions before editing. Preserve concurrent and unrelated work.
+Read EXECUTION.md, STATUS.md, README.md, CHARTER.md, ARCHITECTURE.md, COVERAGE.md, and docs/IMPLEMENTATION.md. EXECUTION.md is the canonical implementation mission; the active user request determines the current task. Inspect the current branch, remote head, pending changes, toolchain, and any more specific instructions before editing. Preserve concurrent and unrelated work.
 
 ## Implementation behavior
 
 - Work toward the requested executable outcome. For the engine implementation mission, a charter, catalog, mock interface, or single disconnected proof is not completion.
 - Preserve the full 17-domain research scope while implementing multiple complete rule families through shared contracts.
 - Use available parallel agents for independent work. Assign ownership, keep one integration owner for shared schemas and root configuration, and integrate frequently.
+- Dispatch by ready dependencies and accepted artifacts. Validate on artifact arrival and reassign capacity to the bottleneck. Do not impose human-hour phases or a one-day stopping horizon.
+- The three rule families, two jurisdiction profiles, and three cross-domain interactions are the first integration floor. Continue the active prioritized mission beyond that baseline.
+- Keep a real task queue, run manifests, and a readable status index on the active GitHub branch. Persist resumable checkpoints and report actual runtime or access boundaries; do not claim unsupported background execution.
 - Prefer one authoritative decision evaluator. The current architecture prefers Lean 4 semantics executed by the runtime. Document a justified alternative if necessary; do not duplicate rule logic across languages and claim an unchecked implementation is verified.
 - Use real XBRL validation and taxonomy-backed fixtures. Preserve native evidence and make at least one native adapter affect a decision.
 - Choose routine implementation details autonomously. Record material architecture decisions briefly.
@@ -26,8 +29,10 @@ Read README.md, CHARTER.md, ARCHITECTURE.md, COVERAGE.md, and docs/IMPLEMENTATIO
 ## Deterministic results and formal claims
 
 - Separate applicability, evidence sufficiency, interpretation status, evaluation, proof status, forecast status, and decision recommendation.
-- Missing facts, unsupported scope, conflicting evidence, and a timeout are not satisfaction or non-applicability.
-- Freeze the theorem and premises for proof attempts. Do not weaken a goal, insert the desired result as an assumption, or silently change an interpretation to make a proof pass.
+- A conclusion requires sufficient valid inputs for that conclusion. Missing or conflicting relevant facts remain unresolved; missing unrelated information does not invalidate an otherwise established conclusion. Unsupported scope and timeouts cannot establish satisfaction or non-applicability.
+- Keep question coverage separate from rule results. A narrow pass cannot establish overall readiness when an omitted area could materially change the answer.
+- Freeze the theorem, relevant definitions, and premises for proof attempts. Do not weaken a goal, insert the desired result as an assumption, or silently change an interpretation to make a proof pass.
+- Check untrusted proof submissions against the fixed intended target using a controlled build and the supported rechecking path appropriate to risk. A challenge containing deliberate placeholders is distinct from an accepted proof artifact.
 - Released proof claims must not depend on unfinished proofs or undisclosed project axioms. Report actual theorem dependencies and trust boundaries.
 - Preserve both effective time and knowledge time. Pin inputs, rule packages, taxonomies, numerical policy, and forecast assumptions.
 - Keep statutory caps, actual penalties, enforcement forecasts, remediation costs, and business estimates distinct.
@@ -44,6 +49,8 @@ Do not claim universal compliance, complete standards coverage, guaranteed predi
 
 Use meaningful tests for core semantics, data transformations, source interpretations, and UI behavior. Do not create redundant tests for trivial documentation changes. Once concrete risks and required gates are covered, finish delivery.
 
-For implementation, document reproducible installation, validation, Lean build, scenario, and application commands only after running them. Report passed, failed, and blocked checks accurately. Keep coverage current.
+For implementation, document reproducible installation, validation, Lean build, scenario, and application commands only after running them. Report passed, failed, and blocked checks accurately. Keep coverage current. Track reliability and usefulness with declared denominators. Publish portable investigation packages and permissible verification evidence so others can reproduce the work.
+
+On a material defect, capture a reproducer, suspend affected conclusions, identify dependent assessments, preserve correction history, repair, and replay. A software rollback must not restore obsolete legal applicability. Research publication and operational reliance have distinct review requirements.
 
 Honor access restrictions and source licenses. Do not obtain credentials from unrelated files, bypass approvals, or change repository access and security settings to complete a task. Record the chosen code-license status without inventing a maintainer decision.

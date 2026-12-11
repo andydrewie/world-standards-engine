@@ -4,11 +4,11 @@
 
 ## Find the reviewed revision
 
-World Standards Engine uses `main` as its default branch. The enterprise change review is [draft PR #2](https://github.com/andydrewie/world-standards-engine/pull/2), stacked on the Taiwan implementation in PR #1. The default branch still contains the foundation at this review. [Migration](MIGRATION.md) Use the checkout named by the published run manifest to reproduce that run, then confirm the draft head and check results on GitHub. [Draft pull request](https://github.com/andydrewie/world-standards-engine/pull/1) · [Default branch](https://github.com/andydrewie/world-standards-engine/tree/main) · [Status and recorded builds](../STATUS.md)
+The active release is [Taiwan 20](https://github.com/andydrewie/world-standards-engine/pull/3). The [first](https://github.com/andydrewie/world-standards-engine/pull/1) and [second](https://github.com/andydrewie/world-standards-engine/pull/2) implementation PRs were merged in order. The default branch is main. Verify the commit and CI link in the current PR or [status](../STATUS.md) when reproducing a particular run.
 
-```sh
-gh pr view 2 --repo andydrewie/world-standards-engine --json headRefOid,baseRefName,isDraft,statusCheckRollup,url
-```
+~~~sh
+gh pr view 3 --repo andydrewie/world-standards-engine --json headRefOid,baseRefName,mergeCommit,statusCheckRollup,url
+~~~
 
 ## Run a reviewed checkout
 
@@ -21,13 +21,22 @@ python -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 lake build Wse wse-eval
+python -m wse.portfolio --request '{"id":"2330-tool-review","knowledge":"2026-12-19"}'
 python -m wse.change --request '{"company":"umc","knowledge":"2026-12-15"}'
 python -m wse --list
 python -m wse --company umc --workflow related-party-acquisition --variant baseline \
   --language zh-Hant --brief /tmp/wse-umc-acquisition.md
 ```
 
-Start the local explorer. Use [the pilot review](http://127.0.0.1:3000/change) for ECO-17 or visit `http://127.0.0.1:3000/taiwan` for the company workspace. The root page opens the generic scenario explorer. [HTTP and CLI contracts](RUNTIME.md#entry-points)
+For Taiwan 20, build all hosted choices in a **new directory**. This runs Lean and Arelle, and takes longer than a single decision. Use a modern browser on loopback or HTTPS for digest verification and gzip decompression. The hosted build has no user-data endpoint.
+
+~~~sh
+site=$(mktemp -d)
+python -m operations.portfolio_site --output "$site"
+python -m http.server 3000 --bind 127.0.0.1 --directory "$site"
+~~~
+
+Open [the review example](http://127.0.0.1:3000/#2330-tool-review). Stop the static server before reusing the port. For ECO-17 and the earlier company and scenario services, start the original local explorer. Use [the pilot review](http://127.0.0.1:3000/change) for ECO-17 or visit `http://127.0.0.1:3000/taiwan` for the company workspace. The root page opens the generic scenario explorer. [HTTP and CLI contracts](RUNTIME.md#entry-points)
 
 ```sh
 python -m apps.explorer.server --host 127.0.0.1 --port 3000
@@ -36,6 +45,8 @@ python -m apps.explorer.server --host 127.0.0.1 --port 3000
 Use the scoped rerun commands to see how changed permit evidence or an assurance reporting period changes a Lean finding and its decision brief. [Facility and assurance examples](RUNTIME.md#taiwan-scoped-reruns)
 
 ## Processor and test modes
+
+See the [four-filing guide](../cases/tw20/filings/README.md) for separate permission-dependent original-file validation. Standard CI verifies the pinned extracts, both new revenue uses and all four document bindings. Real issuer originals remain outside the public tree.
 
 The hosted verification job uses pinned Python dependencies and Playwright 1.62.0. It provisions the U.S. issued-taxonomy inputs and runs the shared verification script. The standard company tests verify the frozen Form 20-F extracts. A separately provisioned company cache enables the offline original-filing tests. [GitHub Actions configuration](../.github/workflows/verify.yml) · [Company filing replay and revalidation](../adapters/company_ixbrl/README.md)
 

@@ -1,6 +1,23 @@
 # Coverage and current capability
 
-## Enterprise change review
+## Taiwan 20
+
+20 listed reference issuers, 40 worked decisions, 6 families and 67 uses of published observations. A comparison is a use of evidence, not an additional source or law.
+
+[All decisions and replays](runs/tw20/README.md) · [Full matrix](runs/tw20/matrix.json) · [Exchange evidence](cases/tw20/public/README.md) · [Original filing coverage](cases/tw20/filings/README.md) · [Transfer test](research/tw20/transfer-author.md)
+
+| Family | Decisions | Public comparisons | Relevant domain IDs |
+| --- | ---: | ---: | --- |
+| Cyber | 5 | 8 | cybersecurity-ot, privacy-data |
+| Equipment | 9 | 16 | product-safety-quality, software-hardware-supply-chain |
+| Investment | 5 | 8 | corporate-governance |
+| Operations | 6 | 10 | facilities-local-operations, sustainability-environment |
+| Reporting | 7 | 12 | financial-accounting, assurance-ethics |
+| Supplier | 8 | 13 | software-hardware-supply-chain, product-safety-quality |
+
+This portfolio uses simulated decision policies and selected public facts. It does not establish the companies’ private requirements or general statutory compliance. Four SEC Inline XBRL originals were validated. The WSE decision reports are separate transformations. The sections below retain the previous workspaces and their own catalog counts.
+
+## Earlier enterprise change review
 
 [ECO-17](cases/change/README.md) runs 12 shared declarations for one proposed pilot and two fallbacks. The two issuer profiles use different public screens. [Source checks](docs/research/customer-change.md) · [Taiwan safety](docs/research/chemical-safety.md) · [Decision benchmark](research/enterprise/critical-v1.json)
 
@@ -40,7 +57,7 @@ The older standalone scenarios have their own profiles. Review the [company sour
 
 [Prior Taiwan campaign](research/releases/taiwan-enterprise-campaign-v1.json) · [Retained Taiwan release](research/releases/taiwan-v1.json) · [Retained acquisition contract](research/releases/taiwan-wse-024-v1.json)
 
-## Registered research capabilities
+## Retained research capabilities
 
 | Unit | Observed scope |
 | --- | --- |
@@ -55,7 +72,7 @@ The older standalone scenarios have their own profiles. Review the [company sour
 | XBRL | WSE xBRL-JSON input and output. The workbench replays pinned TSMC and UMC FY2025 Inline XBRL extracts. The issued profiles support provisioned offline Arelle validation. |
 | Native evidence | CycloneDX 1.6 input with revision, firmware digest and knowledge-date matching. |
 
-## Executable scope by domain
+## Retained executable scope by domain
 
 | Domain | Active rule IDs or capability |
 | --- | --- |

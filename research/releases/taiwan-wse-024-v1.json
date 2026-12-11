@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "taiwan-wse-024-v1",
+  "taskId": "WSE-024",
+  "baselineCommit": "c12253bbed71f123a058b3f361ee96e1de8e1652",
+  "workflowId": "related-party-acquisition",
+  "hypothetical": true,
+  "companyIds": ["tsmc", "umc"],
+  "edition": {
+    "instrument": "Taiwan Regulations Governing the Acquisition and Disposal of Assets by Public Companies",
+    "authorityUrl": "https://law.fsc.gov.tw/LawContent.aspx?id=FL021987",
+    "sourceLanguage": "zh-Hant",
+    "effectiveFrom": "2025-07-24",
+    "reviewedThrough": "2026-12-11"
+  },
+  "scope": {
+    "transactions": ["Direct purchase of an existing Taiwan real property interest in full ownership", "Direct purchase of Taiwan equipment for operating use"],
+    "issuer": "The public issuer itself buys for cash in TWD and has NT$10-par common shares and an audit committee. Counterparty, property, transaction documents and dates are hypothetical.",
+    "routes": ["Ordinary audit committee and board approval", "Separate 10% shareholder approval and documented parent/subsidiary exception", "Real-property prior acquisition over five years as an Article 16 cost-method exception"],
+    "outsideModeledRoutes": ["Right-of-use assets, dispositions, construction, special pricing, court auctions and government counterparties", "Article 15 discretionary chair route and audit-committee override", "Article 17 alternative comparables and Article 18 reserve quantification. Indicated shortfall or atypical terms require review.", "Unrelated-party disclosure routes, company internal policy, other laws and complete compliance"],
+    "editionGateT4": "Partial under the existing Taiwan reporting release. Acquisition sources neither depend on nor establish local IFRS or ISSB edition designation. Exact designation needs an authorized date-matched SFB inventory or written FSC order and any listed amendment, publication, application and early-application dates, with source rights recorded."
+  },
+  "contract": {
+    "entry": "wse.taiwan.assess(company_id, 'related-party-acquisition', overrides)",
+    "alternatives": ["acquire-as-proposed", "defer-acquisition"],
+    "inputs": "Existing variant, actionDate and knowledgeDate controls. Presets change actual hypothetical transaction inputs without changing legal rules. Exact amounts use TWD integers. Issuer disclosures keep their measured precision and scope.",
+    "variants": ["baseline", "documented", "equipment-below", "equipment-equal", "equipment-aggregated", "unknown-history", "unresolved-party", "unrelated-property", "group-shareholder-exception", "valuation-exception", "valuation-shortfall", "late-approval", "late-disclosure", "same-day-approval", "stale-evidence"],
+    "evidenceOutput": "evidence.acquisition with inputs, thresholds and timing lists of bilingual labeled value records. Source provenance, Lean build/input digests and findings use the existing Taiwan workbench response.",
+    "time": "Keep statutory date of occurrence separate from planned contract/payment and the date evidence becomes known. Article 9 appraisal precedes the day of occurrence. Article 15 approval precedes contract and payment, with unresolved same-day ordering if time evidence is absent. Article 31 reporting counts the day of occurrence as day one. No occurrence date is invented for a prospective plan.",
+    "arithmetic": "Compare inclusive thresholds with exact cross-products and conservative disclosed-precision intervals. Article 35 uses the latest in-scope issuer separate-report total assets and the issuer capital for NT$10 par shares. Scope or date mismatches and missing aggregation evidence preserve uncertainty. Independently sufficient amount triggers remain decisive.",
+    "aggregation": "Use current transaction and separately qualifying same counterparty/same type and same property project lookbacks. Document legal-category exclusions separately for appraised/opined, approved, and announced prior portions. Unknown history cannot prevent a trigger already reached by the current transaction.",
+    "authority": "Python resolves typed evidence, exact arithmetic and chronology with provenance. One Lean evaluator combines the predicates, rule effects, eligibility and review. Existing Lean definitions, proof targets and benchmark locks are preserved. This release makes no new formal proof claim."
+  },
+  "gates": [
+    {"id": "A1", "acceptance": "Pin the original-language operative authorities, day-stamped access and article locators for related classification, aggregation, approval, appraisal, appraisal timing, cost review and disclosure. Record separate issuer-data rights and practitioner review."},
+    {"id": "A2", "acceptance": "Run both company configurations through the same workflow. Legal denominators require issuer separate-report evidence with matching TWD, entity, period, date and basis. Transaction and approval documents are labeled hypothetical or missing, with no implied company proposal or approval."},
+    {"id": "A3", "acceptance": "Independently fixed cases cover below and inclusive NT$300m thresholds, NT$1bn appraisal escalation, 20% capital and 10% assets branches, arithmetic uncertainty and trailing one-year values. Cases show distinct rule exclusions and that unverified or outside-scope facts cannot become clearance."},
+    {"id": "A4", "acceptance": "Demonstrate a real-property trigger below thresholds, equipment appraisal exclusion under Article 9 without suppressing Article 14, ordinary and separate shareholder approvals, documented group and valuation exceptions, unresolved applicability, missing records, and adverse event order and reporting deadlines. At least one evidence or transaction change alters a real Lean finding."},
+    {"id": "A5", "acceptance": "English desktop and Traditional Chinese mobile exercise the live endpoint, company and variant switches, oriented evidence and source views, and exported Markdown that traces the chosen plan through the evaluator. Publish exact passing CI with the run manifest, reviewed scope, limitations, covered decisions, and partial T4 on draft PR #1."}
+  ]
+}

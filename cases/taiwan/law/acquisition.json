@@ -1,0 +1,371 @@
+{
+  "schemaVersion": "1.0.0",
+  "normalization": "Selected authoritative source text extracted with a source-specific HTML selector, normalized to Unicode NFC, with Unicode whitespace removed, then SHA-256 over UTF-8 bytes. A mismatch requires review. Raw-page digest is separate.",
+  "artifacts": [
+    {
+      "file": "sea36.html",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0400001&flno=36",
+      "acquiredAt": "2026-12-11T18:16:06Z",
+      "parser": "moj-article",
+      "provisions": [
+        "36"
+      ],
+      "rawSha256": "6fb78eac7a28c93ff200375ee1abcbce2159de32d91bad32136e4a3f0790aad2",
+      "bytes": 46354,
+      "provisionSha256": {
+        "36": "246694bc3dd2069fae8230aea27d7faa4d9bb570bb91bd10fd420f35bc222633"
+      }
+    },
+    {
+      "file": "sea14-5.html",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0400001&flno=14-5",
+      "acquiredAt": "2026-12-11T18:16:06Z",
+      "parser": "moj-article",
+      "provisions": [
+        "14-5"
+      ],
+      "rawSha256": "5c91b2394435d51bdcb17da9fe6e81ffb8e74482a423df129b1cdf4a9bdad984",
+      "bytes": 45873,
+      "provisionSha256": {
+        "14-5": "2a55a36ff2373371eefd9ac89b13257c3e4d873073b36d2342b58c8ef3ff8826"
+      }
+    },
+    {
+      "file": "moj-sea-hist.html",
+      "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=G0400001",
+      "acquiredAt": "2026-12-11T18:17:21Z",
+      "rawSha256": "d79fb3af7cadd957dc9b1b11640b419c39766d321dfe649e9737594fe7b9ef2c",
+      "bytes": 56904
+    },
+    {
+      "file": "copyright9.html",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&flno=9",
+      "acquiredAt": "2026-12-11T18:16:54Z",
+      "parser": "moj-article",
+      "provisions": [
+        "9"
+      ],
+      "rawSha256": "716b5bf3046f0ef805e1d9a3dbe2d21a0181094b55050b70447c874baefe324c",
+      "bytes": 44839,
+      "provisionSha256": {
+        "9": "6c5d6e9856e9a6f8e3cd2fdfaa0d21e09d524355bd3b291e6a475677592be091"
+      }
+    },
+    {
+      "file": "fsc-fin-2025.html",
+      "url": "https://law.fsc.gov.tw/LawContentHistory.aspx?hid=1313&id=FL007203",
+      "acquiredAt": "2026-12-11T18:17:47Z",
+      "parser": "fsc",
+      "provisions": [
+        "3",
+        "4",
+        "29",
+        "31"
+      ],
+      "rawSha256": "3cf5e73d9935a562456e19182aed111f35a4f63f83b2b61a6f2556e2922e84e9",
+      "bytes": 221603,
+      "provisionSha256": {
+        "3": "4380d2c95fe6d491b543dec5c455d2d52b78d01d76d07126cc27c7e921361d6d",
+        "4": "2a1b630097a05ec39be61b31e05c692bae8650c9b523bc4186a295077731189f",
+        "29": "dc72cf65ea779be84d23edb1d07e9b75f13101520bde7415cdb18e36d5b4b77d",
+        "31": "c5aa07490f77cc9ad32be61fc41a81cff9aaa65d7c9ce07ea24079493a3a0cf7"
+      }
+    },
+    {
+      "file": "fin-fsc.html",
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL007203",
+      "acquiredAt": "2026-12-11T18:16:08Z",
+      "parser": "fsc",
+      "provisions": [
+        "3",
+        "4",
+        "29",
+        "31"
+      ],
+      "rawSha256": "441df13a673783e19027578947dec1535f2402ea6e914d53a07db4ec493b7bb8",
+      "bytes": 226502,
+      "provisionSha256": {
+        "3": "4380d2c95fe6d491b543dec5c455d2d52b78d01d76d07126cc27c7e921361d6d",
+        "4": "e4851ceb5c21438330462d8ce9cb98465a0bef434f3c25d4b95cc4ab68b31fa2",
+        "29": "9142957c41b283448b0a51a12a633a17a087673c692935df07b3549a69a0d70b",
+        "31": "3b11ec369028163b52622d7b31b4190c656ce7ab9bc02839acefd296144c4456"
+      }
+    },
+    {
+      "file": "fsc-fin-previous-index.html",
+      "url": "https://law.fsc.gov.tw/LawContentHistoryList.aspx?id=FL007203",
+      "acquiredAt": "2026-12-11T18:17:20Z",
+      "rawSha256": "e3cf6967e5ee4ca4b17db58fbea6f6924e29e5c4a6127047b2b8147ea58f3c55",
+      "bytes": 28839
+    },
+    {
+      "file": "fsc-fin-hist.html",
+      "url": "https://law.fsc.gov.tw/LawContentSource.aspx?id=FL007203",
+      "acquiredAt": "2026-12-11T18:16:54Z",
+      "rawSha256": "2409dbc1b458881ab2a66d989e34659a6496f883013eeb5a5a04e3a252eb6107",
+      "bytes": 68619
+    },
+    {
+      "file": "fsc-annual.html",
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL007032",
+      "acquiredAt": "2026-12-11T18:18:37Z",
+      "parser": "fsc",
+      "provisions": [
+        "7",
+        "10-1",
+        "23"
+      ],
+      "rawSha256": "243ee79d8de0cfec4261ef916a57c33393ffb5f227b1c63604ec2593cf0b9dfb",
+      "bytes": 126289,
+      "provisionSha256": {
+        "7": "3aff9a1e4bf97197885dda92da82b52060ca91012094795e2d542f59687862b6",
+        "10-1": "6e97277589b942f1e58a292ffdffb5d43a4e504a9f70f8a12b52e0f6342a33ee",
+        "23": "6b062e7685b19db1595bc063284409bc62ca5cbcc0fe07cbb940167051ce3f51"
+      }
+    },
+    {
+      "file": "fsc-annual-history.html",
+      "url": "https://law.fsc.gov.tw/LawContentSource.aspx?id=FL007032",
+      "acquiredAt": "2026-12-11T18:18:35Z",
+      "rawSha256": "47ebb1b0a3059e3cdf3c489310f52213c06724559a6c6f31deed7dd722e6d038",
+      "bytes": 53573
+    },
+    {
+      "file": "fsc-annual-order-scope.html",
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=GL004195",
+      "acquiredAt": "2026-12-11T18:18:36Z",
+      "parser": "fsc",
+      "provisions": [
+        "order"
+      ],
+      "rawSha256": "f728520b890e01c17af5e4a322423dd9038520bb8c06ba0bd9d1c02ba796cac2",
+      "bytes": 27481,
+      "provisionSha256": {
+        "order": "faa3e34cf451879b85a43a5e28a6845b5367d57c1275ec4ef77511981d178096"
+      }
+    },
+    {
+      "file": "fsc-annual-order-contract.html",
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=GL004194",
+      "acquiredAt": "2026-12-11T18:18:38Z",
+      "parser": "fsc",
+      "provisions": [
+        "order"
+      ],
+      "rawSha256": "cd3363ef2a7fa5509100d0d2f3aea85ecd728a5d915be5355bae36863333dd80",
+      "bytes": 36441,
+      "provisionSha256": {
+        "order": "39be22972ed735bf2cc74f201af864436722818f5a39d0f4a900d3edee586701"
+      }
+    },
+    {
+      "file": "fsc-dec-draft.html",
+      "url": "https://law.fsc.gov.tw/DraftOpinion.aspx?id=10832",
+      "acquiredAt": "2026-12-11T18:17:46Z",
+      "rawSha256": "a4845f7260f8847cbe26c4e7a56910c3366b26c1144dce4bdeae88906a0196ea",
+      "bytes": 29130
+    },
+    {
+      "file": "prior-twse.html",
+      "url": "https://twse-regulation.twse.com.tw/TW/law/DAT06.aspx?FLCODE=FL075209&FLDATE=20250505&LSER=001",
+      "acquiredAt": "2026-12-11T18:17:20Z",
+      "parser": "twse",
+      "provisions": [
+        "2",
+        "3",
+        "4",
+        "4-1",
+        "5"
+      ],
+      "rawSha256": "d33351a5ffcc7304811bf8404d9a105d183857ff45f491038a3c0f1c9a4d58a1",
+      "bytes": 18927,
+      "provisionSha256": {
+        "2": "855e843d4a34574490869295d5236bfc187f657137e7f775ca993a615c863bc8",
+        "3": "02c2311f34751399670b1d357443f32fdad34520be9fec44e9d7882f91f796cb",
+        "4": "a308adab3e89827bf4a318862c2f1367b322b55e58452c3eaa96f42d107ef83a",
+        "4-1": "0c3d67d8270701c66fb413439c717c3bb9740246343dfbd066d391393c17d78b",
+        "5": "0066cd02298f9cb7b8e374459d7d6b85c2d8241cc6c8bfb639549181dddcbef1"
+      }
+    },
+    {
+      "file": "twse-sustain.html",
+      "url": "https://twse-regulation.twse.com.tw/TW/law/DAT0201.aspx?FLCODE=FL075209",
+      "acquiredAt": "2026-12-11T18:16:05Z",
+      "parser": "twse",
+      "provisions": [
+        "2",
+        "3",
+        "4",
+        "4-1",
+        "5"
+      ],
+      "rawSha256": "1b6bf96e55a2907bc22f0ab154e7d67b7607ee61648916aa5ec3c7f7dfe987e2",
+      "bytes": 19164,
+      "provisionSha256": {
+        "2": "855e843d4a34574490869295d5236bfc187f657137e7f775ca993a615c863bc8",
+        "3": "02c2311f34751399670b1d357443f32fdad34520be9fec44e9d7882f91f796cb",
+        "4": "61d56845881dabe3e70b0a65ff3e524ac00c798b0c15216eec1d28c6a3722007",
+        "4-1": "879ad601c6df90088ff79eef71ecb439ad484bd5d83704f127078a6ba6f90548",
+        "5": "4fb5a6ee6943b21571dd02be5457dc8d7788a911f78076e750ec5c7d3b5a1270"
+      }
+    },
+    {
+      "file": "twse-hist.html",
+      "url": "https://twse-regulation.twse.com.tw/TW/law/DAT01.aspx?FLCODE=FL075209",
+      "acquiredAt": "2026-12-11T18:16:53Z",
+      "rawSha256": "8f7bd21aa9d1b242b3fcd1480a9a5b72ddcd2835d8f5e832a636cd723b0d3afc",
+      "bytes": 15080
+    },
+    {
+      "file": "twse-amend.html",
+      "url": "https://twse-regulation.twse.com.tw/TW/law/DAT08.aspx?FLCODE=FL075209",
+      "acquiredAt": "2026-12-11T18:16:53Z",
+      "parser": "twse",
+      "provisions": [
+        "4",
+        "4-1",
+        "5"
+      ],
+      "rawSha256": "58bd92cbc8ac147a98020331e523ad3caf02e002f198f3f260bcf6058c6d62f8",
+      "bytes": 15184,
+      "provisionSha256": {
+        "4": "61d56845881dabe3e70b0a65ff3e524ac00c798b0c15216eec1d28c6a3722007",
+        "4-1": "879ad601c6df90088ff79eef71ecb439ad484bd5d83704f127078a6ba6f90548",
+        "5": "4fb5a6ee6943b21571dd02be5457dc8d7788a911f78076e750ec5c7d3b5a1270"
+      }
+    },
+    {
+      "file": "may-twse-amendment-summary.html",
+      "url": "https://twse-regulation.twse.com.tw/TW/GetFile.ashx?FileID=0000418196",
+      "acquiredAt": "2026-12-11T18:17:20Z",
+      "rawSha256": "5f775387cfaf0c249fba761c1fb88f7ca1ac050c40588bd00cb86f5cbc3f1a06",
+      "bytes": 168951
+    },
+    {
+      "file": "twse-en.html",
+      "url": "https://twse-regulation.twse.com.tw/ENG/EN/law/DAT0201.aspx?FLCODE=FL075209",
+      "acquiredAt": "2026-12-11T18:16:53Z",
+      "rawSha256": "1986a97707969dd08441aa9f937fba2f8d974534ac055e0f61c66142bc56b0c9",
+      "bytes": 22014
+    },
+    {
+      "file": "twse-assurance-law.html",
+      "url": "https://twse-regulation.twse.com.tw/TW/law/DAT0201.aspx?FLCODE=FL100318",
+      "acquiredAt": "2026-12-11T18:17:20Z",
+      "parser": "twse",
+      "provisions": [
+        "3",
+        "5",
+        "7"
+      ],
+      "rawSha256": "6567a814420f4b4204fa2b514a67334785a266ad53d131f5ee278a8880ce0402",
+      "bytes": 18868,
+      "provisionSha256": {
+        "3": "96221272e04fad7ebb793a5d7812a898df55f3a250047c76954bd19ff6b3a53a",
+        "5": "89722e137ed62f0717b2728f62d0845063accccb4de014c9d335ac2c10d64af6",
+        "7": "bf1a0e39944f4ae0df492620f000cec6d1c1a2fc0005036291f2a4c89a54a646"
+      }
+    },
+    {
+      "file": "twse-assurance-history.html",
+      "url": "https://twse-regulation.twse.com.tw/TW/law/DAT01.aspx?FLCODE=FL100318",
+      "acquiredAt": "2026-12-11T18:19:33Z",
+      "rawSha256": "01b26fa658c78dd23544f4cd3be4690b05b335a05e83ec2deb5833b9ab8c889d",
+      "bytes": 12173
+    },
+    {
+      "file": "twse-open-company.html",
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+      "acquiredAt": "2026-12-11T18:16:05Z",
+      "rawSha256": "5ba6b36560b4d16d088a3af94954689fc28076846b4345275ccd4cfb47910e7f",
+      "bytes": 1331174
+    },
+    {
+      "file": "ifrs-jurisdiction.pdf",
+      "url": "https://www.ifrs.org/content/dam/ifrs/publications/sustainability-jurisdictions/pdf-profiles/chinese-taipei-ifrs-profile.pdf",
+      "acquiredAt": "2026-12-11T18:21:39Z",
+      "rawSha256": "9d69c86900cca02fb9af591b086d32b07b62e2f3ac53fca4327ea2056dac4d16",
+      "bytes": 207762
+    },
+    {
+      "file": "fsc-news-nov-2025.html",
+      "url": "https://www.sfb.gov.tw/en/home.jsp?id=78&parentpath=0%2C4&mcustomize=multimessage_view.jsp&dataserno=202511110006&dtable=News",
+      "acquiredAt": "2026-12-11T18:21:56Z",
+      "rawSha256": "829f9c4100d59d3c203968896e9629a3f48c1d920334fba5745f99fec05388c6",
+      "bytes": 123672
+    },
+    {
+      "file": "ifrs-s1-publication.html",
+      "url": "https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s1-general-requirements/",
+      "acquiredAt": "2026-12-11T18:22:09Z",
+      "rawSha256": "29f84dbeb4382808824be319842d828f1eb8d89c81aca0d4070ba156e8cf92da",
+      "bytes": 112063
+    },
+    {
+      "file": "ifrs-s2-publication.html",
+      "url": "https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s2-climate-related-disclosures/",
+      "acquiredAt": "2026-12-11T18:22:09Z",
+      "rawSha256": "c045397e5fe8c5741e39c2eaac1ecfb3dbfef4143acb5e0034e997c44261a1c8",
+      "bytes": 113651
+    },
+    {
+      "file": "ifrs-s2-ghg-amendments.html",
+      "url": "https://www.ifrs.org/projects/completed-projects/2025/amendments-to-disclosure-of-greenhouse-gas-emissions-s2/",
+      "acquiredAt": "2026-12-11T18:22:20Z",
+      "rawSha256": "552d3bd0bd3cebce861662cc7e45746a0b7f45e8f06f51258d071793ddaf215f",
+      "bytes": 106201
+    },
+    {
+      "file": "ifrs-financial-jurisdiction.html",
+      "url": "https://www.ifrs.org/use-around-the-world/use-of-ifrs-standards-by-jurisdiction/view-jurisdiction/chinese-taipei/",
+      "acquiredAt": "2026-12-11T18:21:54Z",
+      "rawSha256": "fad4558fe8adeaf2b1d587ae567a554096a47a96351c338b09e072af0b658c1c",
+      "bytes": 130373
+    },
+    {
+      "file": "fsc-annual-previous-index.html",
+      "url": "https://law.fsc.gov.tw/LawContentHistoryList.aspx?id=FL007032",
+      "acquiredAt": "2026-12-11T18:23:03Z",
+      "rawSha256": "5bae504bf610d3273e60d0c012371e1f58b3b245789e607f6ebbd9e735955d33",
+      "bytes": 31508
+    },
+    {
+      "file": "fsc-annual-2024.html",
+      "url": "https://law.fsc.gov.tw/LawContentHistory.aspx?hid=1278&id=FL007032",
+      "acquiredAt": "2026-12-11T18:23:10Z",
+      "parser": "fsc",
+      "provisions": [
+        "7",
+        "23"
+      ],
+      "absentProvisions": [
+        "10-1"
+      ],
+      "rawSha256": "2240a6681294162a0a770aa10afbaba0a28377cb3bc4386f1ed37f24e3b9794e",
+      "bytes": 114925,
+      "provisionSha256": {
+        "7": "e13051e9ba0377357ffb2ae021cced1f006db896dd3aef1440239663fdf5831d",
+        "23": "20e0eba5280cbd9e0f7fafb20c272f21b2d821e9e1e39d494016d680b12957d4",
+        "10-1": null
+      }
+    },
+    {
+      "file": "fsc-annual-2025-11.html",
+      "url": "https://law.fsc.gov.tw/LawContentHistory.aspx?hid=1299&id=FL007032",
+      "acquiredAt": "2026-12-11T18:23:10Z",
+      "parser": "fsc",
+      "provisions": [
+        "7",
+        "10-1",
+        "23"
+      ],
+      "rawSha256": "1f86b412ff24cf83a8bc0f29c4520dbdf990d7a5fd5b45ed60045a3b0a49e7ac",
+      "bytes": 123703,
+      "provisionSha256": {
+        "7": "3aff9a1e4bf97197885dda92da82b52060ca91012094795e2d542f59687862b6",
+        "10-1": "6e97277589b942f1e58a292ffdffb5d43a4e504a9f70f8a12b52e0f6342a33ee",
+        "23": "1443f1f628779cdb97bfd6c7db91aba9d0502d0cad577011354f537cece6f48b"
+      }
+    }
+  ]
+}

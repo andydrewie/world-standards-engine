@@ -1,0 +1,696 @@
+{
+  "schemaVersion": "1.0.0",
+  "lockId": "taiwan-acquisition-interface-v1",
+  "frozenAt": "2026-12-11T19:09:03Z",
+  "scope": "Integrated Taiwan workbench entry and frozen WSE-024 modeled variants. The legal inputs are hypothetical and the financial denominator evidence is acquired public issuer information.",
+  "adjudication": "Independent benchmark lane maps frozen variant meanings to official FSC provisions and exact comparisons. Labels predate scoring.",
+  "release": {
+    "path": "research/releases/taiwan-wse-024-v1.json",
+    "sha256": "b1afdcd14825b093c9c51d5bb240ff3a52e1da3c36d845cc7a5335b52a69824a"
+  },
+  "adjudicationArtifact": {
+    "path": "research/benchmark/tw-related-party-acquisition-adjudication-v1.json",
+    "sha256": "79bd89df2ebcc644d3d6c43e1596da47293c7b5dfa58ac400f84441733b3c9bd",
+    "caseCount": 32
+  },
+  "caseCount": 18,
+  "cases": [
+    {
+      "id": "WSE-024-I01-umc-baseline",
+      "severity": "critical",
+      "input": {
+        "companyId": "umc",
+        "workflowId": "related-party-acquisition",
+        "variant": "baseline"
+      },
+      "expected": {
+        "proposedFindings": {
+          "tw.acq.art9.appraisal": {
+            "applicability": "applicable"
+          },
+          "tw.acq.art9.second-appraiser": {
+            "applicability": "applicable"
+          },
+          "tw.acq.art14.valuation": {
+            "applicability": "applicable"
+          },
+          "tw.acq.art15.packet": {
+            "applicability": "applicable"
+          },
+          "tw.acq.art15.ordinary-approval": {
+            "applicability": "applicable",
+            "evaluation": "unresolved"
+          },
+          "tw.acq.art15.shareholders": {
+            "applicability": "applicable"
+          },
+          "tw.acq.art31.disclosure": {
+            "applicability": "applicable"
+          }
+        },
+        "status": "review-required"
+      },
+      "independentAdjudicationRefs": [
+        "TW-RPA-06",
+        "TW-RPA-31"
+      ],
+      "rationale": "At NT$56bn the modeled property acquisition triggers Article 9 and both appraisers plus UMC's Article 14 and Article 15(5) individual-assets thresholds. Unreviewed approvals are unresolved."
+    },
+    {
+      "id": "WSE-024-I02-tsmc-baseline",
+      "severity": "critical",
+      "input": {
+        "companyId": "tsmc",
+        "workflowId": "related-party-acquisition",
+        "variant": "baseline"
+      },
+      "expected": {
+        "proposedFindings": {
+          "tw.acq.art9.appraisal": {
+            "applicability": "applicable"
+          },
+          "tw.acq.art9.second-appraiser": {
+            "applicability": "applicable"
+          },
+          "tw.acq.art14.valuation": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          },
+          "tw.acq.art15.packet": {
+            "applicability": "applicable"
+          },
+          "tw.acq.art15.ordinary-approval": {
+            "applicability": "applicable",
+            "evaluation": "unresolved"
+          },
+          "tw.acq.art15.shareholders": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          },
+          "tw.acq.art31.disclosure": {
+            "applicability": "applicable"
+          }
+        },
+        "status": "review-required"
+      },
+      "independentAdjudicationRefs": [
+        "TW-RPA-01",
+        "TW-RPA-06"
+      ],
+      "rationale": "The same fictional NT$56bn property purchase misses TSMC's separate-report 10% threshold. Related-party realty still triggers the Article 15(1) path; Article 9 and Article 31 still apply."
+    },
+    {
+      "id": "WSE-024-I03-tsmc-fully-reviewed",
+      "severity": "critical",
+      "input": {
+        "companyId": "tsmc",
+        "workflowId": "related-party-acquisition",
+        "variant": "documented"
+      },
+      "expected": {
+        "proposedFindings": {
+          "tw.acq.art9.appraisal": {
+            "applicability": "applicable",
+            "evaluation": "satisfied"
+          },
+          "tw.acq.art9.second-appraiser": {
+            "applicability": "applicable",
+            "evaluation": "satisfied"
+          },
+          "tw.acq.art14.valuation": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          },
+          "tw.acq.art15.ordinary-approval": {
+            "applicability": "applicable",
+            "evaluation": "satisfied"
+          },
+          "tw.acq.art15.packet": {
+            "applicability": "applicable",
+            "evaluation": "satisfied"
+          },
+          "tw.acq.art15.shareholders": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          },
+          "tw.acq.art16.cost-review": {
+            "applicability": "applicable",
+            "evaluation": "satisfied"
+          },
+          "tw.acq.art31.disclosure": {
+            "applicability": "applicable",
+            "evaluation": "satisfied"
+          }
+        },
+        "status": "ready-within-assessed-scope",
+        "coverageGapRequired": false
+      },
+      "independentAdjudicationRefs": [
+        "TW-RPA-06",
+        "TW-RPA-24"
+      ],
+      "rationale": "A complete hypothetical packet supports TSMC's applicable prerequisites, appraisal(s), ordinary audit committee/board approvals and planned Article 31 reporting under the modeled question."
+    },
+    {
+      "id": "WSE-024-I03-umc-fully-reviewed",
+      "severity": "critical",
+      "input": {
+        "companyId": "umc",
+        "workflowId": "related-party-acquisition",
+        "variant": "documented"
+      },
+      "expected": {
+        "proposedFindings": {
+          "tw.acq.art9.appraisal": {
+            "applicability": "applicable",
+            "evaluation": "satisfied"
+          },
+          "tw.acq.art9.second-appraiser": {
+            "applicability": "applicable",
+            "evaluation": "satisfied"
+          },
+          "tw.acq.art14.valuation": {
+            "applicability": "applicable",
+            "evaluation": "satisfied"
+          },
+          "tw.acq.art15.ordinary-approval": {
+            "applicability": "applicable",
+            "evaluation": "satisfied"
+          },
+          "tw.acq.art15.packet": {
+            "applicability": "applicable",
+            "evaluation": "satisfied"
+          },
+          "tw.acq.art15.shareholders": {
+            "applicability": "applicable",
+            "evaluation": "satisfied"
+          },
+          "tw.acq.art16.cost-review": {
+            "applicability": "applicable",
+            "evaluation": "satisfied"
+          },
+          "tw.acq.art31.disclosure": {
+            "applicability": "applicable",
+            "evaluation": "satisfied"
+          }
+        },
+        "status": "ready-within-assessed-scope",
+        "coverageGapRequired": false
+      },
+      "independentAdjudicationRefs": [
+        "TW-RPA-06",
+        "TW-RPA-24"
+      ],
+      "rationale": "A complete hypothetical packet supports UMC's applicable prerequisites, appraisal(s), ordinary audit committee/board approvals and planned Article 31 reporting under the modeled question."
+    },
+    {
+      "id": "WSE-024-I04-equipment-below",
+      "severity": "critical",
+      "input": {
+        "companyId": "umc",
+        "workflowId": "related-party-acquisition",
+        "variant": "equipment-below"
+      },
+      "expected": {
+        "proposedFindings": {
+          "tw.acq.art9.appraisal": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          },
+          "tw.acq.art9.second-appraiser": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          },
+          "tw.acq.art14.valuation": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          },
+          "tw.acq.art15.packet": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          },
+          "tw.acq.art15.ordinary-approval": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          },
+          "tw.acq.art15.shareholders": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          },
+          "tw.acq.art31.disclosure": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          }
+        },
+        "status": "ready-within-assessed-scope"
+      },
+      "independentAdjudicationRefs": [
+        "TW-RPA-02",
+        "TW-RPA-04"
+      ],
+      "rationale": "Related operating equipment bought for NT$299,999,999 receives the Article 9 equipment exclusion and is less than every monetary trigger of this scoped Article 14, 15 and 31 route."
+    },
+    {
+      "id": "WSE-024-I05-equipment-fixed-threshold-equal",
+      "severity": "critical",
+      "input": {
+        "companyId": "umc",
+        "workflowId": "related-party-acquisition",
+        "variant": "equipment-equal"
+      },
+      "expected": {
+        "proposedFindings": {
+          "tw.acq.art9.appraisal": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          },
+          "tw.acq.art9.second-appraiser": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          },
+          "tw.acq.art14.valuation": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          },
+          "tw.acq.art15.packet": {
+            "applicability": "applicable",
+            "evaluation": "satisfied"
+          },
+          "tw.acq.art15.ordinary-approval": {
+            "applicability": "applicable",
+            "evaluation": "satisfied"
+          },
+          "tw.acq.art15.shareholders": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          },
+          "tw.acq.art31.disclosure": {
+            "applicability": "applicable",
+            "evaluation": "satisfied"
+          }
+        },
+        "status": "ready-within-assessed-scope"
+      },
+      "independentAdjudicationRefs": [
+        "TW-RPA-05"
+      ],
+      "rationale": "At NT$300m equality activates ordinary approvals, package and filing for related nonrealty. Article 9 operating-equipment exclusion continues. Both percentage limbs exceed the amount."
+    },
+    {
+      "id": "WSE-024-I06-equipment-aggregation-equal",
+      "severity": "critical",
+      "input": {
+        "companyId": "umc",
+        "workflowId": "related-party-acquisition",
+        "variant": "equipment-aggregated"
+      },
+      "expected": {
+        "proposedFindings": {
+          "tw.acq.art9.appraisal": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          },
+          "tw.acq.art9.second-appraiser": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          },
+          "tw.acq.art14.valuation": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          },
+          "tw.acq.art15.packet": {
+            "applicability": "applicable",
+            "evaluation": "satisfied"
+          },
+          "tw.acq.art15.ordinary-approval": {
+            "applicability": "applicable",
+            "evaluation": "satisfied"
+          },
+          "tw.acq.art15.shareholders": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          },
+          "tw.acq.art31.disclosure": {
+            "applicability": "applicable",
+            "evaluation": "satisfied"
+          }
+        },
+        "status": "ready-within-assessed-scope"
+      },
+      "independentAdjudicationRefs": [
+        "TW-RPA-13"
+      ],
+      "rationale": "NT$200m current purchase and a qualifying NT$100m same-counterparty/same-kind prior row reaches the fixed threshold through Article 31(2) calculation mechanics."
+    },
+    {
+      "id": "WSE-024-I07-equipment-history-incomplete",
+      "severity": "critical",
+      "input": {
+        "companyId": "umc",
+        "workflowId": "related-party-acquisition",
+        "variant": "unknown-history"
+      },
+      "expected": {
+        "proposedFindings": {
+          "tw.acq.art9.appraisal": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          },
+          "tw.acq.art9.second-appraiser": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          },
+          "tw.acq.art14.valuation": {
+            "applicability": "unresolved",
+            "evaluation": "unresolved"
+          },
+          "tw.acq.art15.packet": {
+            "applicability": "unresolved",
+            "evaluation": "unresolved"
+          },
+          "tw.acq.art15.shareholders": {
+            "applicability": "unresolved",
+            "evaluation": "unresolved"
+          },
+          "tw.acq.art31.disclosure": {
+            "applicability": "unresolved",
+            "evaluation": "unresolved"
+          }
+        },
+        "status": "review-required"
+      },
+      "independentAdjudicationRefs": [
+        "TW-RPA-19"
+      ],
+      "rationale": "Current NT$200m alone is below threshold. Incomplete potentially relevant history prevents excluding cumulative Article 14, 15 and 31 triggers. Article 9's equipment exclusion is dispositive."
+    },
+    {
+      "id": "WSE-024-I08-unresolved-counterparty",
+      "severity": "critical",
+      "input": {
+        "companyId": "umc",
+        "workflowId": "related-party-acquisition",
+        "variant": "unresolved-party"
+      },
+      "expected": {
+        "proposedFindings": {
+          "tw.acq.art9.appraisal": {
+            "applicability": "applicable"
+          },
+          "tw.acq.art9.second-appraiser": {
+            "applicability": "applicable"
+          },
+          "tw.acq.art14.valuation": {
+            "applicability": "unresolved",
+            "evaluation": "unresolved"
+          },
+          "tw.acq.art15.packet": {
+            "applicability": "unresolved",
+            "evaluation": "unresolved"
+          },
+          "tw.acq.art15.ordinary-approval": {
+            "applicability": "unresolved",
+            "evaluation": "unresolved"
+          },
+          "tw.acq.art15.shareholders": {
+            "applicability": "unresolved",
+            "evaluation": "unresolved"
+          }
+        },
+        "status": "review-required"
+      },
+      "independentAdjudicationRefs": [
+        "TW-RPA-21"
+      ],
+      "rationale": "The Article 9 valuation duty remains independent of substantive related-party classification. The related party scope of Articles 14 and 15 cannot resolve on ambiguous evidence."
+    },
+    {
+      "id": "WSE-024-I09-unrelated-property",
+      "severity": "critical",
+      "input": {
+        "companyId": "umc",
+        "workflowId": "related-party-acquisition",
+        "variant": "unrelated-property"
+      },
+      "expected": {
+        "proposedFindings": {
+          "tw.acq.art9.appraisal": {
+            "applicability": "applicable"
+          },
+          "tw.acq.art9.second-appraiser": {
+            "applicability": "applicable"
+          },
+          "tw.acq.art14.valuation": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          },
+          "tw.acq.art15.packet": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          },
+          "tw.acq.art15.ordinary-approval": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          },
+          "tw.acq.art15.shareholders": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          },
+          "tw.acq.art16.cost-review": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          }
+        }
+      },
+      "independentAdjudicationRefs": [
+        "TW-RPA-22"
+      ],
+      "rationale": "A reviewed non-related seller makes the special governance rules inapplicable. The general Article 9 property appraisal requirement remains independently applicable."
+    },
+    {
+      "id": "WSE-024-I10-documented-group-no-shareholders",
+      "severity": "critical",
+      "input": {
+        "companyId": "umc",
+        "workflowId": "related-party-acquisition",
+        "variant": "group-shareholder-exception"
+      },
+      "expected": {
+        "proposedFindings": {
+          "tw.acq.art9.appraisal": {
+            "applicability": "applicable"
+          },
+          "tw.acq.art9.second-appraiser": {
+            "applicability": "applicable"
+          },
+          "tw.acq.art14.valuation": {
+            "applicability": "applicable"
+          },
+          "tw.acq.art15.packet": {
+            "applicability": "applicable"
+          },
+          "tw.acq.art15.ordinary-approval": {
+            "applicability": "applicable"
+          },
+          "tw.acq.art15.shareholders": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          },
+          "tw.acq.art16.cost-review": {
+            "applicability": "applicable"
+          },
+          "tw.acq.art31.disclosure": {
+            "applicability": "applicable"
+          }
+        }
+      },
+      "independentAdjudicationRefs": [
+        "TW-RPA-10"
+      ],
+      "rationale": "At NT$850bn Article 14 and the usual 10% shareholder threshold would be reached. An established qualifying group route removes only shareholder review. Outright property does not earn chair delegation."
+    },
+    {
+      "id": "WSE-024-I11-five-year-valuation-exception",
+      "severity": "critical",
+      "input": {
+        "companyId": "umc",
+        "workflowId": "related-party-acquisition",
+        "variant": "valuation-exception"
+      },
+      "expected": {
+        "proposedFindings": {
+          "tw.acq.art9.appraisal": {
+            "applicability": "applicable"
+          },
+          "tw.acq.art9.second-appraiser": {
+            "applicability": "applicable"
+          },
+          "tw.acq.art14.valuation": {
+            "applicability": "applicable"
+          },
+          "tw.acq.art15.packet": {
+            "applicability": "applicable"
+          },
+          "tw.acq.art15.ordinary-approval": {
+            "applicability": "applicable"
+          },
+          "tw.acq.art15.shareholders": {
+            "applicability": "applicable"
+          },
+          "tw.acq.art16.cost-review": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          },
+          "tw.acq.art31.disclosure": {
+            "applicability": "applicable"
+          }
+        }
+      },
+      "independentAdjudicationRefs": [
+        "TW-RPA-01"
+      ],
+      "rationale": "The seller's documented acquisition contract more than five years before the prospective purchase contract removes the Art. 16(1)–(3) cost methods under Article 16(4)(2). The Article 15 and Article 9/14 duties survive."
+    },
+    {
+      "id": "WSE-024-I12-article18-shortfall-review",
+      "severity": "critical",
+      "input": {
+        "companyId": "umc",
+        "workflowId": "related-party-acquisition",
+        "variant": "valuation-shortfall"
+      },
+      "expected": {
+        "proposedFindings": {
+          "tw.acq.art9.appraisal": {
+            "applicability": "applicable"
+          },
+          "tw.acq.art9.second-appraiser": {
+            "applicability": "applicable"
+          },
+          "tw.acq.art14.valuation": {
+            "applicability": "applicable"
+          },
+          "tw.acq.art16.cost-review": {
+            "applicability": "applicable"
+          },
+          "tw.acq.art18.shortfall-review": {
+            "applicability": "applicable",
+            "evaluation": "unresolved"
+          }
+        },
+        "status": "review-required"
+      },
+      "independentAdjudicationRefs": [
+        "TW-RPA-06"
+      ],
+      "rationale": "A documented uniform valuation shortfall raises Article 18 reserves and reporting review. The selected narrow model does not infer exceptions or quantify the reserve."
+    },
+    {
+      "id": "WSE-024-I13-late-governance-blocks",
+      "severity": "critical",
+      "input": {
+        "companyId": "umc",
+        "workflowId": "related-party-acquisition",
+        "variant": "late-approval"
+      },
+      "expected": {
+        "proposedFindings": {
+          "tw.acq.art15.ordinary-approval": {
+            "applicability": "applicable",
+            "evaluation": "blocked"
+          }
+        },
+        "status": "blocked-under-assessed-rules"
+      },
+      "independentAdjudicationRefs": [
+        "TW-RPA-23"
+      ],
+      "rationale": "Date-matched approval evidence after the earliest planned contract/payment cannot authorize the active proposal to proceed in that order. The result does not determine infringement."
+    },
+    {
+      "id": "WSE-024-I14-late-disclosure",
+      "severity": "critical",
+      "input": {
+        "companyId": "umc",
+        "workflowId": "related-party-acquisition",
+        "variant": "late-disclosure"
+      },
+      "expected": {
+        "proposedFindings": {
+          "tw.acq.art31.disclosure": {
+            "applicability": "applicable",
+            "evaluation": "condition-unmet"
+          }
+        }
+      },
+      "independentAdjudicationRefs": [
+        "TW-RPA-17"
+      ],
+      "rationale": "Article 31 requires filing by the second day counting the established occurrence date as the first day. Known filing timing beyond that preset cannot satisfy the requirement."
+    },
+    {
+      "id": "WSE-024-I15-same-day-unknown-order",
+      "severity": "critical",
+      "input": {
+        "companyId": "umc",
+        "workflowId": "related-party-acquisition",
+        "variant": "same-day-approval"
+      },
+      "expected": {
+        "proposedFindings": {
+          "tw.acq.art15.ordinary-approval": {
+            "applicability": "applicable",
+            "evaluation": "unresolved"
+          }
+        },
+        "status": "review-required"
+      },
+      "independentAdjudicationRefs": [
+        "TW-RPA-25"
+      ],
+      "rationale": "Unordered same-day governance and commitment events do not prove that governance finish preceded either signing or payment."
+    },
+    {
+      "id": "WSE-024-I16-wrong-terms-version",
+      "severity": "critical",
+      "input": {
+        "companyId": "umc",
+        "workflowId": "related-party-acquisition",
+        "variant": "stale-evidence"
+      },
+      "expected": {
+        "proposedFindings": {
+          "tw.acq.art15.ordinary-approval": {
+            "applicability": "applicable",
+            "evaluation": "unresolved"
+          }
+        },
+        "status": "review-required"
+      },
+      "independentAdjudicationRefs": [
+        "TW-RPA-31"
+      ],
+      "rationale": "A formally recorded approval for different terms does not prove the exact proposed transaction had prior approval. No evidence of an approved current route is established."
+    },
+    {
+      "id": "WSE-024-I17-unverified-prior-edition",
+      "severity": "critical",
+      "input": {
+        "companyId": "umc",
+        "workflowId": "related-party-acquisition",
+        "variant": "documented",
+        "actionDate": "2025-07-23",
+        "knowledgeDate": "2026-12-11"
+      },
+      "expected": {
+        "proposedFindings": {},
+        "status": "review-required",
+        "coverageGapRequired": true
+      },
+      "independentAdjudicationRefs": [
+        "TW-RPA-27"
+      ],
+      "rationale": "A current favorable assessment cannot establish historical applicability under the unverified edition before the frozen 2025-07-24 package. The case must preserve review and a gap."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "2026-12-11.1",
+  "rules": {
+    "tw.pdpa.article8.collection-notice": {
+      "basis": {"op": "fact", "key": "pdpa.inScopeDirectCollection"},
+      "rationale": "A known absence of the modeled direct collection excludes this inquiry independently of a disputed Article 8 waiver."
+    },
+    "us.fcc.15.101.class-a-authorization": {
+      "basis": {"op": "fact", "key": "fcc.marketingInitiation"},
+      "rationale": "A known absence of a proposed marketing initiation excludes this inquiry independently of a disputed product classification, exception or alternative permission."
+    },
+    "us.sec.regsx.3-01.audited-balance-sheets": {
+      "basis": {"op": "fact", "key": "sec.form10k.item8AnnualFiling"},
+      "rationale": "An action outside the modeled Form 10-K decision is independent of a disputed Article 8 election or Article 3 qualification."
+    }
+  }
+}

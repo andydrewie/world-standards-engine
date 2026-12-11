@@ -1,0 +1,293 @@
+"""Generate the public coverage snapshot from registered runtime packages."""
+
+import argparse
+import json
+import re
+
+from engine.check_proofs import CAP_LOCK, CAP_TRUSTED, LOCK, TRUSTED, verify_lock
+
+from .records import ROOT, digest, index_unique, load
+from .service import list_scenarios
+from .workbench_registry import (
+    load_bundle,
+    read_registry,
+    validate_bundle,
+    workbench_config,
+    workbench_navigation,
+    workflow_bundles,
+)
+
+OUTPUT = ROOT / "COVERAGE.md"
+PROOF_MANIFEST = "runs/2026-12-11-taiwan-acquisition/manifest.json"
+NETWORK_PATH = "cases/taiwan/network/network-v1.json"
+DOMAIN_PATH = ROOT / "catalog/domains.json"
+COST_DOMAIN = "financial-accounting"
+REPORTING_CASE = "formosa-us-annual-reporting"
+LEGACY_PACKAGE = {
+    "id": "legacy-decisions",
+    "files": {"rules": "catalog/rule-packs.json", "sources": "catalog/sources.json",
+              "interpretations": "catalog/interpretations.json"},
+}
+SCENARIOS_BY_RULE = {
+    "us.sec.regsx.3-01.audited-balance-sheets": [REPORTING_CASE],
+    "us.epa.ghgrp.ry2025.stationary-combustion-report": [REPORTING_CASE],
+    "internal.formosa.annual-reporting.facility-lineage": [REPORTING_CASE],
+    "eu.cra.article13.4.risk-assessment": ["formosa-inspection-release"],
+    "us.fcc.15.101.class-a-authorization": ["formosa-inspection-release"],
+    "contract.customer.release-evidence": ["formosa-inspection-release"],
+    "eu.gdpr.article28.3.processor-instrument": ["formosa-remote-support"],
+    "tw.pdpa.article8.collection-notice": ["formosa-taiwan-collection"],
+    **{f"eu.gpsr.article19.{kind}": ["formosa-consumer-online-offer"]
+       for kind in ("manufacturer-contact", "responsible-person-contact", "product-identification", "warnings")},
+}
+
+
+def _proof_observation():
+    manifest = load(ROOT / PROOF_MANIFEST)
+    engine = manifest["mapAndEngine"]
+    commit = manifest["verifiedImplementationCommit"]
+    count = engine["proofDeclarationCount"]
+    if not re.fullmatch(r"[0-9a-f]{40}", commit) or not re.fullmatch(r"[0-9a-f]{64}", engine["evaluatorSha256"]):
+        raise ValueError("Malformed verified proof build identifier")
+    if type(count) is not int or count < 1:
+        raise ValueError("Expected observed proof declarations")
+    if (ROOT / "lean-toolchain").read_text().strip() != engine["leanToolchain"]:
+        raise ValueError("The observed proof toolchain differs from the repository pin")
+    for lock, targets in ((LOCK, TRUSTED), (CAP_LOCK, CAP_TRUSTED)):
+        path = lock.relative_to(ROOT).as_posix()
+        if digest(lock.read_bytes()) != manifest["inputSha256"][path]:
+            raise ValueError(f"The retained proof observation no longer matches {path}")
+        verify_lock(lock, targets)
+    checks = manifest["hostedChecks"]
+    if not checks or any(check["headSha"] != commit or check["conclusion"] != "success" for check in checks):
+        raise ValueError("Hosted proof verification does not match the recorded implementation")
+    return {"count": count, "commit": commit, "manifest": PROOF_MANIFEST}
+
+
+def _workbench_inventory(domains):
+    registry = read_registry()
+    config = workbench_config(registry)
+    workbench_navigation(registry)
+    network = load(ROOT / NETWORK_PATH)
+    jurisdictions = index_unique(network["jurisdictions"], "network jurisdiction")
+    sources = index_unique(network["sources"], "network source")
+    edges = index_unique(network["regulatoryReferenceEdges"], "network reference edge")
+    for entry in [*jurisdictions.values(), *edges.values()]:
+        if not set(entry["sourceIds"]) <= set(sources):
+            raise ValueError(f"Unresolved network source for {entry['id']}")
+
+    package_specs = index_unique(registry["packages"], "workbench package")
+    packages = {identifier: load_bundle(record) for identifier, record in package_specs.items()}
+    workbench_rules = index_unique(
+        (rule for bundle in packages.values() for rule in bundle["rules"]), "workbench rule"
+    )
+    for identifier, record in package_specs.items():
+        declared = set(record["jurisdictions"])
+        actual = {profile for rule in packages[identifier]["rules"] for profile in rule["profiles"]}
+        if not declared or declared != actual or not declared <= set(jurisdictions):
+            raise ValueError(f"Declared and executable jurisdictions differ for {identifier}")
+        validate_bundle(packages[identifier], declared, domains)
+    if not set(config["actions"]) <= set(workbench_rules):
+        raise ValueError("Workbench action metadata cites an unregistered rule")
+
+    by_workflow = {}
+    used_packages = set()
+    for workflow in registry["workflows"]:
+        identifier = workflow["id"]
+        ids = [binding["packageId"] for binding in workflow["packages"]]
+        if len(ids) != len(set(ids)):
+            raise ValueError(f"Repeated package for {identifier}")
+        used_packages.update(ids)
+        bundles = workflow_bundles(identifier, registry, packages)
+        chosen = index_unique((r for bundle in bundles for r in bundle["rules"]), "bound workflow rule")
+        for name in ("sources", "interpretations"):
+            combined = {}
+            for bundle in bundles:
+                for record in bundle[name]:
+                    old = combined.setdefault(record["id"], record)
+                    if old != record:
+                        raise ValueError(f"Conflicting {name} identity for {identifier}: {record['id']}")
+        by_workflow[identifier] = chosen
+    if used_packages != set(packages) or set().union(*by_workflow.values()) != set(workbench_rules):
+        raise ValueError("Registered workbench packages contain executable rules with no workflow binding")
+    operative = {profile for rule in workbench_rules.values() for profile in rule["profiles"]}
+    for entry in jurisdictions.values():
+        if entry["releaseCapability"] == "reference-only" and entry["id"] in operative:
+            raise ValueError(f"Reference-only context {entry['id']} has bound rules")
+        cited_ids = entry.get("ruleIds", [])
+        if any(identifier not in workbench_rules or entry["id"] not in workbench_rules[identifier]["profiles"]
+               for identifier in cited_ids):
+            raise ValueError(f"Network rule attribution differs for {entry['id']}")
+    return {"packages": packages, "packageSpecs": package_specs, "rules": workbench_rules,
+            "byWorkflow": by_workflow, "workflows": config["workflows"], "jurisdictions": jurisdictions,
+            "operative": operative}
+
+
+def _validate_domain_references(domains, rules):
+    benchmark_cases = {}
+    for domain in domains.values():
+        for relationship in domain["relationships"]:
+            if relationship["domainId"] not in domains:
+                raise ValueError(f"Unresolved related domain for {domain['id']}")
+            evidence = relationship.get("evidence")
+            if not evidence:
+                continue
+            path = evidence["benchmarkPath"]
+            if path not in benchmark_cases:
+                benchmark_cases[path] = index_unique(load(ROOT / path)["cases"], "adjudicated case")
+            if evidence["ruleId"] not in rules or evidence["adjudicatedCaseId"] not in benchmark_cases[path]:
+                raise ValueError(f"Unresolved rule or adjudicated case for {domain['id']} in {path}")
+
+
+def load_validated():
+    document = load(DOMAIN_PATH)
+    domains = index_unique(document["domains"], "business domain")
+    profiles = index_unique(load(ROOT / "catalog/rule-packs.json")["profiles"], "legacy profile")
+    scenarios = index_unique(list_scenarios(), "legacy scenario")
+    legacy = load_bundle(LEGACY_PACKAGE)
+    legacy_rules = validate_bundle(legacy, profiles, domains)["rules"]
+    for rule_id, scenario_ids in SCENARIOS_BY_RULE.items():
+        rule = legacy_rules[rule_id]
+        for scenario_id in scenario_ids:
+            if not set(rule["profiles"]) & set(scenarios[scenario_id]["supportedProfiles"]):
+                raise ValueError(f"Legacy scenario {scenario_id} has no profile for {rule_id}")
+    workbench = _workbench_inventory(domains)
+    records = [legacy, *workbench["packages"].values()]
+    rules = index_unique((row for bundle in records for row in bundle["rules"]), "executable rule")
+    _validate_domain_references(domains, rules)
+    catalog_records = {}
+    for name in ("sources", "interpretations"):
+        versions = {}
+        for bundle in records:
+            for record in bundle[name]:
+                key = (record["id"], record["version"])
+                old = versions.setdefault(key, record)
+                if old != record:
+                    raise ValueError(f"Conflicting versioned {name} identity {key}")
+        catalog_records[name] = versions
+    return {"document": document, "domains": domains, "rules": rules, "legacyRules": legacy_rules,
+            "legacyProfiles": profiles, "scenarios": scenarios, "workbench": workbench,
+            "proofs": _proof_observation(), **catalog_records}
+
+
+def desired_domains(snapshot=None):
+    if snapshot is None:
+        snapshot = load_validated()
+    entries = []
+    for domain in snapshot["domains"].values():
+        identifier = domain["id"]
+        rule_ids = sorted(rule["id"] for rule in snapshot["rules"].values() if identifier in rule["domains"])
+        scenario_ids = {case for rule_id in rule_ids for case in SCENARIOS_BY_RULE.get(rule_id, [])}
+        workflow_ids = [workflow for workflow, rules in snapshot["workbench"]["byWorkflow"].items()
+                        if set(rule_ids) & set(rules)]
+        status = "scoped-implementation" if rule_ids else "not-implemented"
+        if identifier == COST_DOMAIN:
+            scenario_ids.add("formosa-inspection-release")
+            if not rule_ids:
+                status = "structured-evidence-mapping"
+        entries.append({**domain, "implementationStatus": status, "executableRuleIds": rule_ids,
+                        "scenarioIds": sorted(scenario_ids), "workflowIds": workflow_ids, "proofIds": []})
+    return entries
+
+
+def render(snapshot=None):
+    if snapshot is None:
+        snapshot = load_validated()
+    domains = desired_domains(snapshot)
+    workbench = snapshot["workbench"]
+    sources, readings = snapshot["sources"], snapshot["interpretations"]
+    source_acquired = 0
+    for record in sources.values():
+        artifacts = [record.get("content", {}), *record.get("acquisition", {}).get("artifacts", [])]
+        source_acquired += any(re.fullmatch(r"[0-9a-f]{64}", artifact.get("sha256") or "")
+                               for artifact in artifacts)
+    machine_reviewed = sum(bool(record.get("review", {}).get("machineReviewer")) for record in readings.values())
+    practitioner_reviewed = sum(bool(record.get("review", {}).get("practitionerReviewer")) for record in readings.values())
+    proofs = snapshot["proofs"]
+    lines = [
+        "# Coverage and current capability",
+        "",
+        "Taiwan is the center of the enterprise research workbench. TSMC and UMC use the same registered workflows and Lean evaluator. Each result carries its own scope and evidence limits.",
+        "",
+        "## Taiwan company workbench",
+        "",
+        "The runtime registry binds each workflow to its executable rule packages. They include modeled legal requirements and scoped evidence policies. A rule declared once can be exercised by more than one workflow. [Runtime registry](catalog/workbench-packages.json)",
+        "",
+        "| Package | Legal context | Rule declarations |",
+        "| --- | --- | ---: |",
+    ]
+    for identifier, package in workbench["packageSpecs"].items():
+        lines.append(f"| {package['title']} | {', '.join(package['jurisdictions'])} | {len(workbench['packages'][identifier]['rules'])} |")
+    lines.extend(["", "| Workflow family | Registered presets | Bound rule declarations |", "| --- | ---: | ---: |"])
+    for workflow in workbench["workflows"]:
+        identifier = workflow["id"]
+        lines.append(f"| {workflow['en']} | {len(workflow['variants'])} | {len(workbench['byWorkflow'][identifier])} |")
+    lines.extend(["", "### Network context", "", "| Role in the Taiwan workbench | Jurisdictions |", "| --- | --- |"])
+    network = workbench["jurisdictions"]
+    operative = [row["label"]["en"] for identifier, row in network.items() if identifier in workbench["operative"]]
+    evidence_only = [row["label"]["en"] for row in network.values() if row["releaseCapability"] == "issued-xbrl-data-route"]
+    references = [row["label"]["en"] for row in network.values() if row["releaseCapability"] == "reference-only"]
+    for names, role in ((operative, "Scoped executable legal context"), (evidence_only, "Issuer filing evidence route"),
+                        (references, "Reference-only context")):
+        if names:
+            lines.append(f"| {role} | {', '.join(names)} |")
+    lines.extend([
+        "",
+        "The older standalone scenarios have their own profiles. Review the [company sources](cases/taiwan/companies/README.md), [operative Taiwan sources](cases/taiwan/law/README.md), and [network records](cases/taiwan/network/network-v1.json).",
+        "",
+        "[Active Taiwan campaign](research/releases/taiwan-enterprise-campaign-v1.json) · [Retained Taiwan release](research/releases/taiwan-v1.json) · [Retained acquisition contract](research/releases/taiwan-wse-024-v1.json)",
+        "",
+        "## Registered research capabilities",
+        "",
+        "| Unit | Observed scope |",
+        "| --- | --- |",
+        f"| Business domains | {len(domains)} registered. {sum(bool(d['executableRuleIds']) for d in domains)} have at least one scoped rule. |",
+        f"| Executable rule declarations | {len(snapshot['rules'])} unique declarations. {len(workbench['rules'])} in the company workbench and {len(snapshot['legacyRules'])} in the [standalone package](catalog/rule-packs.json). |",
+        f"| Workflow families | {len(workbench['workflows'])} shared company workflows with {sum(len(w['variants']) for w in workbench['workflows'])} workflow-specific presets. |",
+        f"| Standalone scenarios | {len(snapshot['scenarios'])} named questions across {len(snapshot['legacyProfiles'])} selectable profiles. |",
+        f"| Rule source records | {len(sources)} unique source versions across the executable packages. {source_acquired} identify acquired bytes by SHA-256. |",
+        f"| Versioned rule interpretations | {len(readings)} unique records. {machine_reviewed} name a machine reviewer and {practitioner_reviewed} name a practitioner reviewer. |",
+        f"| Checked proof declarations | {proofs['count']} general evaluator and statutory-cap properties recorded at `{proofs['commit'][:7]}`. [Retained verification manifest]({proofs['manifest']}) |",
+        "| XBRL | WSE xBRL-JSON input and output. The workbench replays pinned TSMC and UMC FY2025 Inline XBRL extracts. The issued profiles support provisioned offline Arelle validation. |",
+        "| Native evidence | CycloneDX 1.6 input with revision, firmware digest and knowledge-date matching. |",
+        "",
+        "## Executable scope by domain",
+        "",
+        "| Domain | Active rule IDs or capability |",
+        "| --- | --- |",
+    ])
+    for domain in domains:
+        reasons = ", ".join(f"`{identifier}`" for identifier in domain["executableRuleIds"])
+        if not reasons:
+            reasons = "Scoped XBRL cost mapping" if domain["id"] == COST_DOMAIN else "Source discovery"
+        lines.append(f"| {domain['name']} | {reasons} |")
+    lines.extend([
+        "",
+        "## Verification and open boundaries",
+        "",
+        "Taiwan release gate T4 remains partial. Completion requires an authorized, date-matched official designation of the FY2025 and FY2026 domestic financial reporting inventories and the local IFRS S1 and S2 editions applicable to the first FY2026 reporting cohort. Practitioner review, private evidence, GRI and other taxonomy rights, and requirements outside the assessed scope also remain open. [T4 evidence requirements](cases/taiwan/law/edition-verification-requirements.json)",
+        "",
+        "See the [status index](STATUS.md), [benchmark](research/benchmark/README.md), [source packages](cases/investigations/README.md), [issuer Inline XBRL profile](adapters/company_ixbrl/README.md), and [native profile](adapters/native/README.md).",
+        "",
+    ])
+    return "\n".join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    snapshot = load_validated()
+    serialized_domains = json.dumps({**snapshot["document"], "status": "scoped-research-coverage",
+                                     "domains": desired_domains(snapshot)}, ensure_ascii=False, indent=2) + "\n"
+    coverage = render(snapshot)
+    if args.check:
+        if DOMAIN_PATH.read_text() != serialized_domains or OUTPUT.read_text() != coverage:
+            parser.error("Coverage records differ from the validated registry. Run python -m wse.coverage.")
+    else:
+        DOMAIN_PATH.write_text(serialized_domains)
+        OUTPUT.write_text(coverage)
+
+
+if __name__ == "__main__":
+    main()

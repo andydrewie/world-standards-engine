@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "release": "taiwan-wse-024-v1",
+  "taskId": "WSE-024",
+  "verifiedImplementationCommit": "cb9999476a377fcde460a82361eba3cdda8567b7",
+  "checkedAt": "2026-12-11T19:20:09Z",
+  "frozenAtCommit": "2563e57ed83adb21055efb6fda605d38aeb0d9c6",
+  "completionScope": "Hypothetical existing real-property and operating-equipment purchases under the frozen routes for TSMC and UMC.",
+  "gates": [
+    {
+      "id": "A1",
+      "status": "accepted",
+      "evidence": [
+        "cases/investigations/corporate-governance-tw-related-party/acquisition.json",
+        "cases/investigations/corporate-governance-tw-related-party/bundle.json"
+      ]
+    },
+    {
+      "id": "A2",
+      "status": "accepted",
+      "evidence": [
+        "cases/investigations/corporate-governance-tw-related-party/issuer-bases.json",
+        "cases/investigations/corporate-governance-tw-related-party/ISSUER_EVIDENCE.md"
+      ]
+    },
+    {
+      "id": "A3",
+      "status": "accepted",
+      "evidence": [
+        "runs/2026-12-11-taiwan-acquisition/numbers-score-v1.json",
+        "runs/2026-12-11-taiwan-acquisition/workflow-score-v1.json"
+      ]
+    },
+    {
+      "id": "A4",
+      "status": "accepted",
+      "evidence": [
+        "runs/2026-12-11-taiwan-acquisition/workflow-score-v1.json",
+        "runs/2026-12-11-taiwan-acquisition/deferral-baseline-fc8c1de-score.json",
+        "runs/2026-12-11-taiwan-acquisition/deferral-score-v1.json",
+        "runs/2026-12-11-taiwan-acquisition/umc-acquisition-brief.md"
+      ]
+    },
+    {
+      "id": "A5",
+      "status": "accepted",
+      "evidence": [
+        "runs/2026-12-11-taiwan-acquisition/browser-verification.json",
+        "runs/2026-12-11-taiwan-acquisition/manifest.json",
+        "https://github.com/andydrewie/world-standards-engine/actions/runs/48856124233",
+        "https://github.com/andydrewie/world-standards-engine/actions/runs/48856133114"
+      ]
+    }
+  ],
+  "partialSeparateGate": {
+    "id": "T4",
+    "status": "partial",
+    "evidenceRequired": "cases/taiwan/law/edition-verification-requirements.json"
+  },
+  "limitations": [
+    "The 32 independent source adjudications are a reference population. The executable workflow and amount comparison populations have separate case counts and uses.",
+    "The FY2025 Taiwan parent-only report is the latest eligible issue identified in the observed issuer indexes at the frozen replay date. Exhaustive MOPS and contemporaneous Taiwan-local publication grounds remain open.",
+    "Article 17 alternatives, Article 18 reserve calculation, exceptional internal approval route, and unrelated reporting require material review where relevant.",
+    "The threshold mapper uses supplied qualifying lookback amounts. Complete raw-ledger screening, holiday or extension adjudication, and authenticated company approvals remain outside the pilot.",
+    "Broader IFRS and GRI integration rights and independent practitioner review remain open. The workflow is research using hypothetical transaction and control inputs."
+  ]
+}

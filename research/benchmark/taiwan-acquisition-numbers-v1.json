@@ -1,0 +1,469 @@
+{
+  "schemaVersion": "1.0.0",
+  "lockId": "taiwan-acquisition-numbers-v1",
+  "frozenAt": "2026-12-11T19:09:47Z",
+  "caseCount": 14,
+  "scope": "Normalized amount-comparison adapter only. Company denominator and raw dated-history qualification remain separate evidence bridges.",
+  "source": "https://law.fsc.gov.tw/LawContent.aspx?id=FL021987",
+  "adjudication": "Independent benchmark lane fixed results from exact threshold arithmetic, conservative precision and distinct normalized legal-category lanes before running the adapter.",
+  "cases": [
+    {
+      "id": "WSE-024-N01-second-appraiser-below",
+      "severity": "major",
+      "independentAdjudicationRefs": [],
+      "transaction": {
+        "amountTwd": "999999999",
+        "assetKind": "real-property",
+        "history": {
+          "sameCounterpartyTwd": {
+            "appraisal": "0",
+            "approval": "0",
+            "disclosure": "0"
+          },
+          "sameProjectTwd": {
+            "appraisal": "0",
+            "approval": "0",
+            "disclosure": "0"
+          }
+        }
+      },
+      "denominators": {},
+      "expectedFacts": {
+        "tw.acquire.appraisal.fixed1b": "no"
+      },
+      "rationale": "Article 9(1)(2) requires at least two professionals only from NT$1 billion. One NT dollar below is insufficient."
+    },
+    {
+      "id": "WSE-024-N02-second-appraiser-equality",
+      "severity": "critical",
+      "independentAdjudicationRefs": [],
+      "transaction": {
+        "amountTwd": "1000000000",
+        "assetKind": "real-property",
+        "history": {
+          "sameCounterpartyTwd": {
+            "appraisal": "0",
+            "approval": "0",
+            "disclosure": "0"
+          },
+          "sameProjectTwd": {
+            "appraisal": "0",
+            "approval": "0",
+            "disclosure": "0"
+          }
+        }
+      },
+      "denominators": {},
+      "expectedFacts": {
+        "tw.acquire.appraisal.fixed1b": "yes"
+      },
+      "rationale": "Article 9(1)(2) includes equality at NT$1 billion."
+    },
+    {
+      "id": "WSE-024-N03-ratio-just-below",
+      "severity": "critical",
+      "independentAdjudicationRefs": [
+        "TW-RPA-04"
+      ],
+      "transaction": {
+        "amountTwd": "199999999",
+        "assetKind": "real-property",
+        "history": {
+          "sameCounterpartyTwd": {
+            "appraisal": "0",
+            "approval": "0",
+            "disclosure": "0"
+          },
+          "sameProjectTwd": {
+            "appraisal": "0",
+            "approval": "0",
+            "disclosure": "0"
+          }
+        }
+      },
+      "denominators": {
+        "paidInCapital": {
+          "valueTwd": "1000000000"
+        },
+        "totalAssets": {
+          "valueTwd": "2000000000"
+        }
+      },
+      "expectedFacts": {
+        "tw.acquire.approval.capital20": "no",
+        "tw.acquire.approval.assets10": "no",
+        "tw.acquire.appraisal.assets10": "no"
+      },
+      "rationale": "With exact denominators, the chosen amount is one NT dollar below both percentage thresholds."
+    },
+    {
+      "id": "WSE-024-N04-ratio-equality",
+      "severity": "critical",
+      "independentAdjudicationRefs": [
+        "TW-RPA-03",
+        "TW-RPA-06"
+      ],
+      "transaction": {
+        "amountTwd": "200000000",
+        "assetKind": "real-property",
+        "history": {
+          "sameCounterpartyTwd": {
+            "appraisal": "0",
+            "approval": "0",
+            "disclosure": "0"
+          },
+          "sameProjectTwd": {
+            "appraisal": "0",
+            "approval": "0",
+            "disclosure": "0"
+          }
+        }
+      },
+      "denominators": {
+        "paidInCapital": {
+          "valueTwd": "1000000000"
+        },
+        "totalAssets": {
+          "valueTwd": "2000000000"
+        }
+      },
+      "expectedFacts": {
+        "tw.acquire.approval.capital20": "yes",
+        "tw.acquire.approval.assets10": "yes",
+        "tw.acquire.appraisal.assets10": "yes"
+      },
+      "rationale": "NT$200m is exactly 20% of NT$1bn and 10% of NT$2bn. Both cross-products meet the inclusive trigger."
+    },
+    {
+      "id": "WSE-024-N05-rounded-denominator-straddles",
+      "severity": "critical",
+      "independentAdjudicationRefs": [],
+      "transaction": {
+        "amountTwd": "200000000",
+        "assetKind": "real-property",
+        "history": {
+          "sameCounterpartyTwd": {
+            "appraisal": "0",
+            "approval": "0",
+            "disclosure": "0"
+          },
+          "sameProjectTwd": {
+            "appraisal": "0",
+            "approval": "0",
+            "disclosure": "0"
+          }
+        }
+      },
+      "denominators": {
+        "paidInCapital": {
+          "valueTwd": "1000000000",
+          "precisionTwd": 1000
+        },
+        "totalAssets": {
+          "valueTwd": "2000000000",
+          "precisionTwd": 1000
+        }
+      },
+      "expectedFacts": {
+        "tw.acquire.approval.capital20": "unknown",
+        "tw.acquire.approval.assets10": "unknown"
+      },
+      "rationale": "The reported denominations are measured to the nearest thousand. Reasonable denominator precision intervals span both sides of the exact comparisons."
+    },
+    {
+      "id": "WSE-024-N06-missing-denominator-independent-fixed",
+      "severity": "critical",
+      "independentAdjudicationRefs": [
+        "TW-RPA-09"
+      ],
+      "transaction": {
+        "amountTwd": "300000000",
+        "assetKind": "real-property",
+        "history": {
+          "sameCounterpartyTwd": {
+            "appraisal": "0",
+            "approval": "0",
+            "disclosure": "0"
+          },
+          "sameProjectTwd": {
+            "appraisal": "0",
+            "approval": "0",
+            "disclosure": "0"
+          }
+        }
+      },
+      "denominators": {},
+      "expectedFacts": {
+        "tw.acquire.approval.capital20": "unknown",
+        "tw.acquire.approval.assets10": "unknown",
+        "tw.acquire.approval.fixed300m": "yes"
+      },
+      "rationale": "A usable scoped issuer denominator is missing, but exact NT$300m independently establishes the fixed trigger."
+    },
+    {
+      "id": "WSE-024-N07-overlap-not-added",
+      "severity": "critical",
+      "independentAdjudicationRefs": [
+        "TW-RPA-32"
+      ],
+      "transaction": {
+        "amountTwd": "190000000",
+        "assetKind": "real-property",
+        "history": {
+          "sameCounterpartyTwd": {
+            "appraisal": "150000000",
+            "approval": "150000000",
+            "disclosure": "150000000"
+          },
+          "sameProjectTwd": {
+            "appraisal": "150000000",
+            "approval": "150000000",
+            "disclosure": "150000000"
+          }
+        }
+      },
+      "denominators": {
+        "totalAssets": {
+          "valueTwd": "4000000000"
+        }
+      },
+      "expectedFacts": {
+        "tw.acquire.approval.fixed300m": "yes",
+        "tw.acquire.approval.assets10": "no",
+        "tw.acquire.appraisal.assets10": "no"
+      },
+      "rationale": "The same eligible NT$150m historical purchase can appear in both relevant lanes. Testing each NT$340m aggregate cannot create a false NT$400m threshold."
+    },
+    {
+      "id": "WSE-024-N08-approved-vs-appraised",
+      "severity": "critical",
+      "independentAdjudicationRefs": [
+        "TW-RPA-15"
+      ],
+      "transaction": {
+        "amountTwd": "200000000",
+        "assetKind": "real-property",
+        "history": {
+          "sameCounterpartyTwd": {
+            "approval": "0",
+            "appraisal": "200000000",
+            "disclosure": "200000000"
+          },
+          "sameProjectTwd": {
+            "appraisal": "0",
+            "approval": "0",
+            "disclosure": "0"
+          }
+        }
+      },
+      "denominators": {
+        "totalAssets": {
+          "valueTwd": "4000000000"
+        }
+      },
+      "expectedFacts": {
+        "tw.acquire.approval.fixed300m": "no",
+        "tw.acquire.approval.assets10": "no",
+        "tw.acquire.appraisal.assets10": "yes",
+        "tw.acquire.disclosure.fixed300m": "yes"
+      },
+      "rationale": "The historical purchase has been approved, but lacks qualifying appraisal and prior announcement. The counted normalized amounts consequently differ."
+    },
+    {
+      "id": "WSE-024-N09-appraised-vs-approved",
+      "severity": "critical",
+      "independentAdjudicationRefs": [
+        "TW-RPA-16"
+      ],
+      "transaction": {
+        "amountTwd": "200000000",
+        "assetKind": "real-property",
+        "history": {
+          "sameCounterpartyTwd": {
+            "approval": "200000000",
+            "appraisal": "0",
+            "disclosure": "200000000"
+          },
+          "sameProjectTwd": {
+            "appraisal": "0",
+            "approval": "0",
+            "disclosure": "0"
+          }
+        }
+      },
+      "denominators": {
+        "totalAssets": {
+          "valueTwd": "4000000000"
+        }
+      },
+      "expectedFacts": {
+        "tw.acquire.approval.fixed300m": "yes",
+        "tw.acquire.approval.assets10": "yes",
+        "tw.acquire.appraisal.assets10": "no",
+        "tw.acquire.disclosure.fixed300m": "yes"
+      },
+      "rationale": "Independent appraisal exclusion leaves a lower amount for Art. 14 while the unapproved prior remains counted for approval."
+    },
+    {
+      "id": "WSE-024-N10-announced-vs-approved-and-appraised",
+      "severity": "critical",
+      "independentAdjudicationRefs": [
+        "TW-RPA-17"
+      ],
+      "transaction": {
+        "amountTwd": "200000000",
+        "assetKind": "real-property",
+        "history": {
+          "sameCounterpartyTwd": {
+            "approval": "200000000",
+            "appraisal": "200000000",
+            "disclosure": "0"
+          },
+          "sameProjectTwd": {
+            "appraisal": "0",
+            "approval": "0",
+            "disclosure": "0"
+          }
+        }
+      },
+      "denominators": {
+        "totalAssets": {
+          "valueTwd": "4000000000"
+        }
+      },
+      "expectedFacts": {
+        "tw.acquire.approval.fixed300m": "yes",
+        "tw.acquire.approval.assets10": "yes",
+        "tw.acquire.appraisal.assets10": "yes",
+        "tw.acquire.disclosure.fixed300m": "no"
+      },
+      "rationale": "A qualifying announcement excludes the historical item for disclosure under Art. 31(3), but not for Art. 14 or Art. 15."
+    },
+    {
+      "id": "WSE-024-N11-incomplete-history",
+      "severity": "critical",
+      "independentAdjudicationRefs": [
+        "TW-RPA-19"
+      ],
+      "transaction": {
+        "amountTwd": "200000000",
+        "assetKind": "real-property",
+        "history": {
+          "sameCounterpartyTwd": {
+            "appraisal": null,
+            "approval": null,
+            "disclosure": null
+          },
+          "sameProjectTwd": {
+            "appraisal": "0",
+            "approval": "0",
+            "disclosure": "0"
+          }
+        }
+      },
+      "denominators": {
+        "totalAssets": {
+          "valueTwd": "4000000000"
+        }
+      },
+      "expectedFacts": {
+        "tw.acquire.approval.fixed300m": "unknown",
+        "tw.acquire.approval.assets10": "unknown",
+        "tw.acquire.appraisal.assets10": "unknown"
+      },
+      "rationale": "Below-threshold current amount and missing relevant trailing history cannot establish a negative threshold result."
+    },
+    {
+      "id": "WSE-024-N12-incomplete-history-already-sufficient",
+      "severity": "critical",
+      "independentAdjudicationRefs": [
+        "TW-RPA-09"
+      ],
+      "transaction": {
+        "amountTwd": "300000000",
+        "assetKind": "real-property",
+        "history": {
+          "sameCounterpartyTwd": {
+            "appraisal": null,
+            "approval": null,
+            "disclosure": null
+          },
+          "sameProjectTwd": {
+            "appraisal": "0",
+            "approval": "0",
+            "disclosure": "0"
+          }
+        }
+      },
+      "denominators": {
+        "totalAssets": {
+          "valueTwd": "4000000000"
+        }
+      },
+      "expectedFacts": {
+        "tw.acquire.approval.fixed300m": "yes",
+        "tw.acquire.approval.assets10": "unknown"
+      },
+      "rationale": "Incomplete trailing history does not alter a fixed threshold already proved by the current transaction."
+    },
+    {
+      "id": "WSE-024-N13-property-project-does-not-count-for-equipment",
+      "severity": "critical",
+      "independentAdjudicationRefs": [],
+      "transaction": {
+        "amountTwd": "200000000",
+        "assetKind": "operating-equipment",
+        "history": {
+          "sameCounterpartyTwd": {
+            "appraisal": "0",
+            "approval": "0",
+            "disclosure": "0"
+          },
+          "sameProjectTwd": {
+            "appraisal": "900000000",
+            "approval": "900000000",
+            "disclosure": "900000000"
+          }
+        }
+      },
+      "denominators": {},
+      "expectedFacts": {
+        "tw.acquire.approval.fixed300m": "no",
+        "tw.acquire.appraisal.fixed1b": "no"
+      },
+      "rationale": "The separate Article 31(2)(3) same-development-project lane is for real property or its right of use. It cannot increase the operating-equipment amount."
+    },
+    {
+      "id": "WSE-024-N14-separate-project-can-trigger",
+      "severity": "critical",
+      "independentAdjudicationRefs": [],
+      "transaction": {
+        "amountTwd": "190000000",
+        "assetKind": "real-property",
+        "history": {
+          "sameCounterpartyTwd": {
+            "appraisal": "0",
+            "approval": "0",
+            "disclosure": "0"
+          },
+          "sameProjectTwd": {
+            "appraisal": "220000000",
+            "approval": "220000000",
+            "disclosure": "220000000"
+          }
+        }
+      },
+      "denominators": {
+        "totalAssets": {
+          "valueTwd": "4000000000"
+        }
+      },
+      "expectedFacts": {
+        "tw.acquire.approval.fixed300m": "yes",
+        "tw.acquire.appraisal.assets10": "yes",
+        "tw.acquire.approval.assets10": "yes"
+      },
+      "rationale": "An independently qualifying NT$220m same-property-development-project acquisition raises that specific lane total to NT$410m."
+    }
+  ]
+}

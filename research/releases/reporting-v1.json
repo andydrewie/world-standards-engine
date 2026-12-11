@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "reporting-v1",
+  "baseline": "330fdfe77f6ceecd8f079f008aafdfedb2b1a3c9",
+  "branch": "codex/world-standards-engine-mission",
+  "integrationOwner": "root",
+  "mission": "EXECUTION.md",
+  "gates": [
+    {"id":"R1","task":"WSE-017","requires":[],"acceptance":"Record baseline requirement-to-evidence and a status for every numbered mission section; keep the scope of each observed artifact explicit."},
+    {"id":"R2","task":"domain intake","requires":["R1"],"acceptance":"All 17 existing domain IDs have a question, evidence need, dependency or specific blocker, and an actionable intake record. Prior queue and benchmark history remain accessible."},
+    {"id":"R3","task":"WSE-018","requires":["R1"],"acceptance":"Record old runtime behavior, then bind relevant catalog review state to evaluator input, findings and UI. Transition to unresolved suspends only dependent conclusions, prior knowledge-time results replay, and unrelated findings or assessments stay stable."},
+    {"id":"R4","task":"WSE-019","requires":["R1"],"acceptance":"Execute a substantive scoped financial reporting duty backed by authoritative source identity, operative edition, exception limits, verified use terms, and independently derived outcomes."},
+    {"id":"R5","task":"WSE-020","requires":["R1"],"acceptance":"Execute a substantive scoped sustainability reporting duty with authoritative source, operative edition and use terms. Record remaining judgments. Resolve the independent path without relying on access to GRI 102 or GRI 1."},
+    {"id":"R6","task":"WSE-021","requires":["R1"],"acceptance":"Arelle genuinely accepts and rejects issued-taxonomy fixtures. Record publisher, version, acquisition integrity and permitted use; retain facts, concepts, identity, dimensions, units, periods and diagnostics without weakening original profiles."},
+    {"id":"R7","task":"WSE-022","requires":["R3","R4","R5","R6"],"acceptance":"A new normal CLI and explorer decision uses both reporting families and appropriately scoped business evidence, showing altered facts, unresolved interpretations, alternatives, and inspectable sources."},
+    {"id":"R8","task":"WSE-023","requires":["R4","R5"],"acceptance":"Freeze independently justified new expectations before candidate scoring; preserve all prior frozen cases. Run focused and full verification including actual desktop and mobile, and publish screenshots, exact tested commit, durable evidence links, and observed CI result."}
+  ],
+  "scopePolicy": "An unresolved interpretation, edition, rights gap or unverified evidence cannot establish clearance. Scope omissions are explicit. The eight release gates do not certify completion of the broader mission."
+}

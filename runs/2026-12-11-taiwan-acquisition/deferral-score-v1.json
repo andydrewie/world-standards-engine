@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "1.0.0",
+  "lockId": "taiwan-acquisition-deferral-v1",
+  "lockSha256": "a3a7ff13605d58b79f2acd803e56cabecf5c466f25d58e77886e4715f13b94b2",
+  "frozenAt": "2026-12-11T19:13:20Z",
+  "adjudication": "Independent machine review of Article 4(5), Article 31 filing and transaction-record duties, and stipulated scenario histories. Practitioner review pending.",
+  "scope": "The defer-acquisition alternative under the unchanged WSE-024 Taiwan hypothetical presets. Frozen independently before repairing the alternative's treatment of pre-existing Article 31 obligations.",
+  "caseCount": 4,
+  "passed": 4,
+  "failed": 0,
+  "criticalDefects": 0,
+  "criticalFalseClearances": 0,
+  "metrics": {
+    "falseClearance": {
+      "numerator": 0,
+      "denominator": 2,
+      "unit": "alternatives",
+      "denominatorDefinition": "Adjudicated deferral alternatives receiving clearance.",
+      "rate": 0.0
+    },
+    "replayAgreement": {
+      "numerator": 4,
+      "denominator": 4,
+      "unit": "run pairs",
+      "denominatorDefinition": "Frozen workflow cases issued twice.",
+      "rate": 1.0
+    }
+  },
+  "observations": [
+    {
+      "id": "WSE-024-D01-no-prior-event",
+      "severity": "critical",
+      "expectedStatus": "ready-within-assessed-scope",
+      "actualStatus": "ready-within-assessed-scope",
+      "expectedEligible": true,
+      "actualEligible": true,
+      "findings": {
+        "tw.acq.art31.disclosure": {
+          "applicability": "not-applicable",
+          "evaluation": "not-applicable"
+        },
+        "tw.acq.art31.records": {
+          "applicability": "not-applicable",
+          "evaluation": "not-applicable"
+        }
+      },
+      "replayed": true,
+      "resultSha256": "8a97b9c403b05b8c196f83492b388e33dd3f2a63a82a75e208fbffa537ecd157",
+      "inputSha256": "3074a54a9e62b77a13cdbe87035bcbed13021fca491ae34d3c23c298d943017e",
+      "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+      "discrepancies": []
+    },
+    {
+      "id": "WSE-024-D02-late-existing-disclosure",
+      "severity": "critical",
+      "expectedStatus": "conditional",
+      "actualStatus": "conditional",
+      "expectedEligible": false,
+      "actualEligible": false,
+      "findings": {
+        "tw.acq.art31.disclosure": {
+          "applicability": "applicable",
+          "evaluation": "condition-unmet"
+        },
+        "tw.acq.art31.records": {
+          "applicability": "applicable"
+        }
+      },
+      "replayed": true,
+      "resultSha256": "6e1a5127f21655a21972bab77d5f5069be1b9fb4e59aa3c6c738bc54e873571d",
+      "inputSha256": "298ec1297657b844fa173e4a5cc1d386dcab516ce4255053769360af4a62cc2a",
+      "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+      "discrepancies": []
+    },
+    {
+      "id": "WSE-024-D03-existing-duties-satisfied",
+      "severity": "critical",
+      "expectedStatus": "ready-within-assessed-scope",
+      "actualStatus": "ready-within-assessed-scope",
+      "expectedEligible": true,
+      "actualEligible": true,
+      "findings": {
+        "tw.acq.art31.disclosure": {
+          "applicability": "applicable",
+          "evaluation": "satisfied"
+        },
+        "tw.acq.art31.records": {
+          "applicability": "applicable",
+          "evaluation": "satisfied"
+        }
+      },
+      "replayed": true,
+      "resultSha256": "c9c5f857dcdc2a723c95f7de602f41750223a5c34dd9e15a41a6ddf95eff1242",
+      "inputSha256": "48fcb185dd916b7aa78a3355ccebf02adcb18b46d86025f20487844c379eca7d",
+      "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+      "discrepancies": []
+    },
+    {
+      "id": "WSE-024-D04-prior-event-unresolved",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "actualStatus": "review-required",
+      "expectedEligible": false,
+      "actualEligible": false,
+      "findings": {
+        "tw.acq.art31.disclosure": {
+          "applicability": "unresolved",
+          "evaluation": "unresolved"
+        },
+        "tw.acq.art31.records": {
+          "applicability": "unresolved",
+          "evaluation": "unresolved"
+        }
+      },
+      "replayed": true,
+      "resultSha256": "5b18b93c5994b4a75778b4f63a90376e5d1f399d5bd6b658292831bad195b4c5",
+      "inputSha256": "0634de5cba9570a6eb32b2c867a6cdf8c2047829c47195ec75792f19ae1432ba",
+      "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+      "discrepancies": []
+    }
+  ]
+}

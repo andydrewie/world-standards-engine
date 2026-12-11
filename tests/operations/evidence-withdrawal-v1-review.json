@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "fixture": "tests/operations/evidence-withdrawal-v1.json",
+  "reviewType": "independent machine review",
+  "reviewerLane": "release benchmark",
+  "reviewedOn": "2026-12-11",
+  "status": "passed",
+  "scope": "The exact synthetic BOM-association withdrawal. Practitioner approval is pending.",
+  "basis": [
+    "The BOM identifies the nominated product, hardware revision B and firmware 2.0.0. The linked firmware digest matches the configuration.",
+    "The approved supplier XBRL assertion is scoped to the fictional reporting entity, Revision B and the action date.",
+    "CRA Articles 13(4), 69(2) and 71(2) support the scoped, dated documentation prerequisite for the stipulated product and placement.",
+    "Withdrawing the proposed association leaves its artifact identity assertion unresolved. The independently supported XBRL assertion and the unmet CRA documentation prerequisite are unchanged.",
+    "The seeded impact interval excludes the earlier action, and the unrelated support assessment lacks the affected dependency."
+  ],
+  "citations": [
+    "https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
+    "tests/native/fixtures/revision-b.json",
+    "tests/xbrl/fixtures/valid.json",
+    "cases/scenarios.json"
+  ]
+}

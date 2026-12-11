@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.0.0",
+  "rules": [
+    {
+      "id": "jp.wpca.art5.new-installation-notice",
+      "interpretationId": "wse.int.jp.wpca.art5.1",
+      "profiles": [
+        "JP"
+      ],
+      "from": "2026-07-01",
+      "knownFrom": "2026-05-22",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "jp.wpca.japanInstallation"
+          },
+          {
+            "op": "fact",
+            "key": "jp.wpca.applicableSpecifiedFacility"
+          },
+          {
+            "op": "fact",
+            "key": "jp.wpca.publicWaterEffluentPlant"
+          },
+          {
+            "op": "not",
+            "arg": {
+              "op": "fact",
+              "key": "jp.wpca.article23ExcludedRoute"
+            }
+          }
+        ]
+      },
+      "requires": {
+        "op": "fact",
+        "key": "jp.wpca.notificationSubmitted"
+      },
+      "effect": "condition",
+      "domains": [
+        "facilities-local-operations",
+        "sustainability-environment"
+      ]
+    },
+    {
+      "id": "jp.wpca.art9.installation-wait",
+      "interpretationId": "wse.int.jp.wpca.art9",
+      "profiles": [
+        "JP"
+      ],
+      "from": "2026-07-01",
+      "knownFrom": "2026-05-22",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "jp.wpca.japanInstallation"
+          },
+          {
+            "op": "fact",
+            "key": "jp.wpca.applicableSpecifiedFacility"
+          },
+          {
+            "op": "fact",
+            "key": "jp.wpca.publicWaterEffluentPlant"
+          },
+          {
+            "op": "not",
+            "arg": {
+              "op": "fact",
+              "key": "jp.wpca.article23ExcludedRoute"
+            }
+          }
+        ]
+      },
+      "requires": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "jp.wpca.noticeAccepted"
+          },
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "fact",
+                "key": "jp.wpca.sixtyDaysElapsed"
+              },
+              {
+                "op": "fact",
+                "key": "jp.wpca.authorityShorteningCoversDate"
+              }
+            ]
+          }
+        ]
+      },
+      "effect": "block",
+      "domains": [
+        "facilities-local-operations",
+        "sustainability-environment"
+      ]
+    }
+  ]
+}

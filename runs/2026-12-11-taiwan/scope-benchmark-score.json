@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "lockId": "taiwan-scope-v1",
+  "lockSha256": "9838a4b5bd44d5422d037735ebe7e8df40f394e8dd8d61ab7773b6bc0232e50f",
+  "frozenAt": "2026-12-11T18:24:11Z",
+  "adjudication": "Independent review of both acquired SEC Form 20-F reports and the original issuer presentation-currency policy.",
+  "interfaceOverlaySha256": null,
+  "caseCount": 2,
+  "passed": 2,
+  "failed": 0,
+  "criticalDefects": 0,
+  "criticalFalseClearances": 0,
+  "replayCount": 2,
+  "observations": [
+    {
+      "id": "TW-TSMC-convenience-asset-role",
+      "severity": "critical",
+      "expectedStatus": "conditional",
+      "actualStatus": "conditional",
+      "resultSha256": "8bce90eddd9e5fadb267cf52c1f195c96d47074fd207db74ad2b663885349676",
+      "inputSha256": "db7317252c3bf6da26188d45ed6b4b639d76fc14ba905d0718864b4153fd2a20",
+      "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+      "replayed": true,
+      "discrepancies": []
+    },
+    {
+      "id": "TW-UMC-convenience-asset-role",
+      "severity": "critical",
+      "expectedStatus": "conditional",
+      "actualStatus": "conditional",
+      "resultSha256": "bdea5a05ca4a70ddebc80ae50f726053e6b8a820cc32b8a980b0c72c081eb6a9",
+      "inputSha256": "25cd12dcf8d903190311eba499d4079092be55bfb614f781c8533d1a296c6f70",
+      "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+      "replayed": true,
+      "discrepancies": []
+    }
+  ]
+}

@@ -1,29 +1,61 @@
-# Repository presentation and setup
+# Repository and local setup
 
-## Identity
+<a name="identity"></a>
 
-- Display name: World Standards Engine
-- Repository: andydrewie/world-standards-engine
-- Primary branch: main
+## Find the reviewed revision
 
-## GitHub About description
+World Standards Engine uses `main` as its default branch. The Taiwan enterprise research release is under review in draft pull request #1. Use the checkout named by the published run manifest to reproduce that run, then confirm the draft head and check results on GitHub. [Draft pull request](https://github.com/andydrewie/world-standards-engine/pull/1) · [Default branch](https://github.com/andydrewie/world-standards-engine/tree/main) · [Status and recorded builds](../STATUS.md)
 
-Use this short description:
+```sh
+gh pr view 1 --repo andydrewie/world-standards-engine --json headRefOid,baseRefName,isDraft,statusCheckRollup,url
+```
+
+## Run a reviewed checkout
+
+Use Python 3.12 and the Lean version in `lean-toolchain`. Install Elan so `lake` selects the pinned Lean release. Run the commands at the repository root. [Elan setup](https://lean-lang.org/install/) · [Pinned toolchain](../lean-toolchain) · [Python requirements](../requirements.txt) · [Repository layout](../ARCHITECTURE.md#repository-locations)
+
+<a name="structure"></a>
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+lake build Wse wse-eval
+python -m wse --list
+python -m wse --company umc --workflow related-party-acquisition --variant baseline \
+  --language zh-Hant --brief /tmp/wse-umc-acquisition.md
+```
+
+Start the local explorer and visit `http://127.0.0.1:3000/taiwan` for the company workspace. The root page opens the generic scenario explorer. [HTTP and CLI contracts](RUNTIME.md#entry-points)
+
+```sh
+python -m apps.explorer.server --host 127.0.0.1 --port 3000
+```
+
+Use the scoped rerun commands to see how changed permit evidence or an assurance reporting period changes a Lean finding and its decision brief. [Facility and assurance examples](RUNTIME.md#taiwan-scoped-reruns)
+
+## Processor and test modes
+
+The hosted verification job uses pinned Python dependencies and Playwright 1.62.0. It provisions the U.S. issued-taxonomy inputs and runs the shared verification script. The standard company tests verify the frozen Form 20-F extracts. A separately provisioned company cache enables the offline original-filing tests. [GitHub Actions configuration](../.github/workflows/verify.yml) · [Company filing replay and revalidation](../adapters/company_ixbrl/README.md)
+
+```sh
+python -m pip install playwright==1.62.0
+python -m playwright install --with-deps chromium
+python -m adapters.issued_reporting provision
+scripts/verify
+```
+
+Set `WSE_CHROMIUM_BIN` to a suitable installed Chromium executable to use it locally. Use `WSE_ISSUED_TAXONOMY_CACHE` for a caller-controlled U.S. issued-taxonomy cache and `WSE_COMPANY_IXBRL_CACHE` for authorized full company originals. Each profile checks pinned publisher bytes before offline validation. [Issued-taxonomy provisioning](../adapters/issued_reporting/README.md) · [Original company filing cache](../adapters/company_ixbrl/README.md#offline-revalidation)
+
+<a name="github-about-description"></a>
+<a name="metadata-update"></a>
+
+## GitHub metadata and licensing
+
+The About description verified on 11 December 2026 UTC reads as follows. [Repository](https://github.com/andydrewie/world-standards-engine)
 
 > Building a business decision engine that connects standards, laws, and evidence across jurisdictions through XBRL, explicit rules, and Lean verification.
 
-The full charter belongs in [CHARTER.md](../CHARTER.md). The README introduces the project and its current capabilities. Keep the website field empty until a real reviewable application is available.
+GitHub displayed an empty website field and topics list at that check. Review a public deployment separately from the local research server. Preserve repository access, visibility, protection rules, and unrelated settings when editing metadata.
 
-Suggested topics: xbrl, lean4, formal-verification, decision-support, standards, regtech, sustainability, accounting, cybersecurity, supply-chain.
-
-## Metadata update
-
-When the canonical execution mission was bundled, the live GitHub About description already matched the short description above. The live topics list was empty. The description needs no change unless subsequent metadata differs; suggested topics remain optional setup work for an authenticated implementation environment.
-
-In an authenticated environment, use GitHub's repository settings or the supported GitHub CLI repository-edit command. Change only the description and agreed topics. Preserve visibility, branch protection, access, security, and existing unrelated metadata. Read the resulting metadata back to confirm success.
-
-## Structure
-
-The current repository contains a concise README, the charter, architecture, coverage status, agent instructions, this setup note, source-discovery notes, a canonical EXECUTION.md, its concise implementation overview, a STATUS.md handoff index, and a populated domain catalog.
-
-Implementation directories should appear when they contain real code, fixtures, or data. ARCHITECTURE.md defines their responsibilities. Avoid empty placeholder trees and duplicated rule engines.
+Project-wide code licensing remains undecided. The tracked CycloneDX vendor license covers the identified schema files. Source packages record separate publisher rights, including restrictions on full company filings, taxonomy resources and assurance materials. [CycloneDX license](../adapters/native/vendor/cyclonedx-1.6/LICENSE) · [Source rights](SOURCES.md)

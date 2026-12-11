@@ -1,0 +1,666 @@
+{
+  "document": {
+    "companyId": "tsmc",
+    "issuer": "Taiwan Semiconductor Manufacturing Company Limited",
+    "entity": {
+      "scheme": "http://www.sec.gov/CIK",
+      "identifier": "0001046179"
+    },
+    "cik": "0001046179",
+    "accession": "0001628280-26-025362",
+    "form": "20-F",
+    "filedOn": "2026-04-16",
+    "fiscalYearEnd": "2025-12-31",
+    "reportingPeriod": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+    "entryPoint": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm"
+  },
+  "reportDigest": "cd2c71eda6a2ddd129e033860dbfc2f22668208fa5ad632befd63bee526bd908",
+  "validation": {
+    "profile": "company-sec-ifrs-inline@1.0.0",
+    "processor": {
+      "name": "Arelle",
+      "version": "2.48.1",
+      "offline": true,
+      "unitTypeRegistry": true,
+      "duplicateValidation": "inconsistent",
+      "secTransformCommit": "99e94b6c6f5ca2ef06a9c2f29b0a4290a7f959db"
+    },
+    "processorCompleted": true,
+    "taxonomyResolved": true,
+    "identityVerified": true,
+    "diagnostics": [],
+    "taxonomy": {
+      "namespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+      "entryPoint": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+      "sha256": {
+        "http://www.xbrl.org/2003/xbrl-instance-2003-12-31.xsd": "5dbad94cecf42918b976449a8e1cb800d57e96442a9d0f5c00ca77e4da831827",
+        "http://www.xbrl.org/2003/xbrl-linkbase-2003-12-31.xsd": "f906cd30bc47a81bd1c97e24447f4917b21eb3d8a8b4fc520129ce2534ac5bca",
+        "http://www.xbrl.org/2003/xl-2003-12-31.xsd": "e28b0965d34f4879833b433a62d0d1e86e8b1f22e6b7642bab861983f5bb5818",
+        "http://www.xbrl.org/2003/xlink-2003-12-31.xsd": "5ffa8cb747ccd11e0d6420cf5668b60e3b7a64e20915d0e1774e5559d3343971",
+        "http://www.xbrl.org/2005/xbrldt-2005.xsd": "caf850f08d74c087c7946e6ea6d9fb5c0e9f8edf63bf639ccb9143e77e3390c7",
+        "http://www.xbrl.org/2006/ref-2006-02-27.xsd": "fae0144a41edf741c3b74c866988f64d24714dba4ca822258dea8b490b7904b7",
+        "http://www.xbrl.org/lrr/role/negated-2009-12-16.xsd": "b6b3fdd3bb93dad157f13586b5b9f14998b4940875c78af3f29d28116cc0092a",
+        "http://www.xbrl.org/lrr/role/net-2009-12-16.xsd": "de7db88c29983dab5668dd437fdf659f9b66c1235e1e0240b79573305982a446",
+        "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm": "cd2c71eda6a2ddd129e033860dbfc2f22668208fa5ad632befd63bee526bd908",
+        "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.xsd": "224f0d1d3621a2ddba8bf2a28cf8700547f8559e5e76f025058bf4ae66672b61",
+        "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231_cal.xml": "0ccfc9963ec73c7443949eea0d140f227d4eea00686e90d4a1d950bc846a9dd4",
+        "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231_def.xml": "b528e26af34fe143eae816a3bc5823859b7c0db1169d72103eae3e87ea9df78b",
+        "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231_lab.xml": "e6b91f8085eed410f9db49ca75bf3b947d4e8049333cffff7a313ab404f20ec7",
+        "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231_pre.xml": "44870d745a4826d48fc9a58991a82df7b6e01211c61deb56c5cbfb3f68c53fa4",
+        "https://www.xbrl.org/2020/extensible-enumerations-2.0.xsd": "17a021e3e3fd5ca2ff0cde05988c78f12a6cadd71077347e0ae4376a78b586e8",
+        "https://www.xbrl.org/2023/calculation-1.1.xsd": "a41557cdbf0d05f8b726ebe07865042696ae590477bfb80fb4ffac9c22d3cfe8",
+        "https://www.xbrl.org/dtr/type/2020-01-21/types.xsd": "a62f1f3635bc6b6cddd1422ab2c9ba00ebbe73cefc3500e207fa0e9c12ee0293",
+        "https://www.xbrl.org/dtr/type/2022-03-31/types.xsd": "e7eb1bef6a68845cc0dd5d370d18ceda92978dd54a6809a22286d4e6af87ca4b",
+        "https://www.xbrl.org/dtr/type/2024-01-31/types.xsd": "1fdffdb8629c8de20e33d47a0ff1fbdd84abea44f9e8c36e57a3c9e132c9ca35",
+        "https://xbrl.fasb.org/srt/2025/elts/srt-2025.xsd": "ac913af701a6cb5b15c6fff85383270d6ab65c86b3da0f6bcef389cd9a23235a",
+        "https://xbrl.fasb.org/srt/2025/elts/srt-roles-2025.xsd": "db485cc9353e3bbb11db16f3cd95f5906c5cbeecfa328c2be06040314c556a4e",
+        "https://xbrl.fasb.org/srt/2025/elts/srt-types-2025.xsd": "7c1d7b6e0c7595c3c3fba42d327be55acaf3ba0c4df9ebcd1a132ab601dfb144",
+        "https://xbrl.fasb.org/us-gaap/2025/elts/us-gaap-2025.xsd": "4639263ec38aaa5d531cb7d0afb33f9582c2d602fb4623d4921e47e365b6ac9f",
+        "https://xbrl.fasb.org/us-gaap/2025/elts/us-roles-2025.xsd": "5d3c7df850d5b5b753f99007b3326f2273ae556080a8831f5ac113ee031110f2",
+        "https://xbrl.fasb.org/us-gaap/2025/elts/us-types-2025.xsd": "fd4fe8b98867fce2c54735b9f9fe71275f491aeee4bd01e506cb194775a2673b",
+        "https://xbrl.ifrs.org/taxonomy/2025-03-27/full_ifrs/dimensions-ea/dim_ifrs_ea_2025-03-27_role-995000.xml": "15c45f8cd37b52ec30c40cea9d564abfd94289ca2c8b898e5c6d05073021d66a",
+        "https://xbrl.ifrs.org/taxonomy/2025-03-27/full_ifrs/dimensions-ea/rol_ifrs_ea-dim_2025-03-27.xsd": "f765e2ef7ae00c31c1b13fe6e0ec3565632a6f1dba77f87bdde2defa416a9c5b",
+        "https://xbrl.ifrs.org/taxonomy/2025-03-27/full_ifrs/dimensions/dim_full_ifrs_2025-03-27_role-995000.xml": "ec57cd8f88089210ffd1707d73f6cf0d22f86742da7cdb71c4476558d4f10bdc",
+        "https://xbrl.ifrs.org/taxonomy/2025-03-27/full_ifrs/dimensions/rol_full_ifrs-dim_2025-03-27.xsd": "3f0b8f33173f722ba840e617d483c28313a49b5202f9c75ea51a5fa021551345",
+        "https://xbrl.ifrs.org/taxonomy/2025-03-27/full_ifrs/full_ifrs-cor_2025-03-27.xsd": "60d4e6852e2d7c15da1516d1317648a64ffd9db850ca4e28a302ffbc50eeac19",
+        "https://xbrl.sec.gov/country/2025/country-2025.xsd": "dad858d60293b4a7d89934a33a3950950a3b0066af7998c3ad6570399cc80599",
+        "https://xbrl.sec.gov/currency/2025/currency-2025.xsd": "f9c8785bd27f25426967492d85c1b61b75426e80f894a733bf83ca70b8003445",
+        "https://xbrl.sec.gov/cyd/2025/cyd-2025.xsd": "da7e6f4447191c4e62f07ffef156348bf7683fb717743b29316ef2f09688e57e",
+        "https://xbrl.sec.gov/cyd/2025/cyd-af-2025.xsd": "456e41cd3e86fb8a9f497f9175945c2260a52c5bc2829d8c4eeda95673c85ff4",
+        "https://xbrl.sec.gov/cyd/2025/cyd-af-sub-2025.xsd": "b8255b4f6224dc9c523908ca014c4839b5c633a5478132cb7d81474d7113a0db",
+        "https://xbrl.sec.gov/dei/2025/dei-2025.xsd": "d6f84278744794000dea74d93eb49bf19483271d037a6b65c53697bc0caa18fe",
+        "https://xbrl.sec.gov/ecd/2025/ecd-2025.xsd": "730691096fe90e516b6434594e7c050bcd71458b0823be01e4f121267f2bfe1d",
+        "https://xbrl.sec.gov/ecd/2025/ecd-sub-2025.xsd": "c1bf4bda50c4ec7b6e9973880245309f3c5366e6bea604e534c82d1aecfac88c",
+        "https://xbrl.sec.gov/stpr/2025/stpr-2025.xsd": "f72b24f3a5003087e8692545ffbf92545e84bf26acb160fcb5f1b5e9a59a5461"
+      },
+      "graphSha256": "c1e7aa84803bf1606d30b6212db24f37981ff95d6dfead21b3111cc77303566d"
+    },
+    "reportDigest": "cd2c71eda6a2ddd129e033860dbfc2f22668208fa5ad632befd63bee526bd908",
+    "processedFactCount": 3565,
+    "valid": true,
+    "evidenceMode": "local-processor-run"
+  },
+  "assertions": [
+    {
+      "factId": "f-1",
+      "concept": {
+        "namespace": "http://xbrl.sec.gov/dei/2025",
+        "localName": "DocumentType"
+      },
+      "datatype": {
+        "namespace": "http://xbrl.sec.gov/dei/2025",
+        "localName": "submissionTypeItemType"
+      },
+      "entity": {
+        "scheme": "http://www.sec.gov/CIK",
+        "identifier": "0001046179"
+      },
+      "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+      "contextId": "c-1",
+      "dimensions": [],
+      "unit": null,
+      "decimals": null,
+      "scale": null,
+      "value": "20-F",
+      "valueState": "reported-value",
+      "provenance": {
+        "category": "issuer-public-disclosure",
+        "entryPoint": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+        "accession": "0001628280-26-025362",
+        "sourceFactId": "f-1",
+        "documentSha256": "cd2c71eda6a2ddd129e033860dbfc2f22668208fa5ad632befd63bee526bd908",
+        "knownFrom": "2026-04-16"
+      }
+    },
+    {
+      "factId": "f-4",
+      "concept": {
+        "namespace": "http://xbrl.sec.gov/dei/2025",
+        "localName": "DocumentPeriodEndDate"
+      },
+      "datatype": {
+        "namespace": "http://www.xbrl.org/2003/instance",
+        "localName": "dateItemType"
+      },
+      "entity": {
+        "scheme": "http://www.sec.gov/CIK",
+        "identifier": "0001046179"
+      },
+      "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+      "contextId": "c-1",
+      "dimensions": [],
+      "unit": null,
+      "decimals": null,
+      "scale": null,
+      "value": "2025-12-31",
+      "valueState": "reported-value",
+      "provenance": {
+        "category": "issuer-public-disclosure",
+        "entryPoint": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+        "accession": "0001628280-26-025362",
+        "sourceFactId": "f-4",
+        "documentSha256": "cd2c71eda6a2ddd129e033860dbfc2f22668208fa5ad632befd63bee526bd908",
+        "knownFrom": "2026-04-16"
+      }
+    },
+    {
+      "factId": "f-41",
+      "concept": {
+        "namespace": "http://xbrl.sec.gov/dei/2025",
+        "localName": "EntityCentralIndexKey"
+      },
+      "datatype": {
+        "namespace": "http://xbrl.sec.gov/dei/2025",
+        "localName": "centralIndexKeyItemType"
+      },
+      "entity": {
+        "scheme": "http://www.sec.gov/CIK",
+        "identifier": "0001046179"
+      },
+      "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+      "contextId": "c-1",
+      "dimensions": [],
+      "unit": null,
+      "decimals": null,
+      "scale": null,
+      "value": "0001046179",
+      "valueState": "reported-value",
+      "provenance": {
+        "category": "issuer-public-disclosure",
+        "entryPoint": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+        "accession": "0001628280-26-025362",
+        "sourceFactId": "f-41",
+        "documentSha256": "cd2c71eda6a2ddd129e033860dbfc2f22668208fa5ad632befd63bee526bd908",
+        "knownFrom": "2026-04-16"
+      }
+    },
+    {
+      "factId": "f-131",
+      "concept": {
+        "namespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+        "localName": "Assets"
+      },
+      "datatype": {
+        "namespace": "http://www.xbrl.org/2003/instance",
+        "localName": "monetaryItemType"
+      },
+      "entity": {
+        "scheme": "http://www.sec.gov/CIK",
+        "identifier": "0001046179"
+      },
+      "period": "2025-01-01T00:00:00",
+      "contextId": "c-4",
+      "dimensions": [],
+      "unit": {
+        "namespace": "http://www.xbrl.org/2003/iso4217",
+        "localName": "TWD"
+      },
+      "decimals": "-5",
+      "scale": "6",
+      "value": "6691764700000",
+      "valueState": "reported-value",
+      "provenance": {
+        "category": "issuer-public-disclosure",
+        "entryPoint": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+        "accession": "0001628280-26-025362",
+        "sourceFactId": "f-131",
+        "documentSha256": "cd2c71eda6a2ddd129e033860dbfc2f22668208fa5ad632befd63bee526bd908",
+        "knownFrom": "2026-04-16"
+      }
+    },
+    {
+      "factId": "f-132",
+      "concept": {
+        "namespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+        "localName": "Assets"
+      },
+      "datatype": {
+        "namespace": "http://www.xbrl.org/2003/instance",
+        "localName": "monetaryItemType"
+      },
+      "entity": {
+        "scheme": "http://www.sec.gov/CIK",
+        "identifier": "0001046179"
+      },
+      "period": "2026-01-01T00:00:00",
+      "contextId": "c-3",
+      "dimensions": [],
+      "unit": {
+        "namespace": "http://www.xbrl.org/2003/iso4217",
+        "localName": "TWD"
+      },
+      "decimals": "-5",
+      "scale": "6",
+      "value": "7932842500000",
+      "valueState": "reported-value",
+      "provenance": {
+        "category": "issuer-public-disclosure",
+        "entryPoint": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+        "accession": "0001628280-26-025362",
+        "sourceFactId": "f-132",
+        "documentSha256": "cd2c71eda6a2ddd129e033860dbfc2f22668208fa5ad632befd63bee526bd908",
+        "knownFrom": "2026-04-16"
+      }
+    },
+    {
+      "factId": "f-133",
+      "concept": {
+        "namespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+        "localName": "Assets"
+      },
+      "datatype": {
+        "namespace": "http://www.xbrl.org/2003/instance",
+        "localName": "monetaryItemType"
+      },
+      "entity": {
+        "scheme": "http://www.sec.gov/CIK",
+        "identifier": "0001046179"
+      },
+      "period": "2026-01-01T00:00:00",
+      "contextId": "c-3",
+      "dimensions": [],
+      "unit": {
+        "namespace": "http://www.xbrl.org/2003/iso4217",
+        "localName": "USD"
+      },
+      "decimals": "-5",
+      "scale": "6",
+      "value": "252879900000",
+      "valueState": "reported-value",
+      "provenance": {
+        "category": "issuer-public-disclosure",
+        "entryPoint": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+        "accession": "0001628280-26-025362",
+        "sourceFactId": "f-133",
+        "documentSha256": "cd2c71eda6a2ddd129e033860dbfc2f22668208fa5ad632befd63bee526bd908",
+        "knownFrom": "2026-04-16"
+      }
+    },
+    {
+      "factId": "f-150",
+      "concept": {
+        "namespace": "http://www.tsmc.com/20251231",
+        "localName": "AccruedProfitSharingBonusToEmployeesAndCompensationToDirectors"
+      },
+      "datatype": {
+        "namespace": "http://www.xbrl.org/2003/instance",
+        "localName": "monetaryItemType"
+      },
+      "entity": {
+        "scheme": "http://www.sec.gov/CIK",
+        "identifier": "0001046179"
+      },
+      "period": "2026-01-01T00:00:00",
+      "contextId": "c-3",
+      "dimensions": [],
+      "unit": {
+        "namespace": "http://www.xbrl.org/2003/iso4217",
+        "localName": "TWD"
+      },
+      "decimals": "-5",
+      "scale": "6",
+      "value": "103355300000",
+      "valueState": "reported-value",
+      "provenance": {
+        "category": "issuer-public-disclosure",
+        "entryPoint": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+        "accession": "0001628280-26-025362",
+        "sourceFactId": "f-150",
+        "documentSha256": "cd2c71eda6a2ddd129e033860dbfc2f22668208fa5ad632befd63bee526bd908",
+        "knownFrom": "2026-04-16"
+      }
+    },
+    {
+      "factId": "f-194",
+      "concept": {
+        "namespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+        "localName": "Liabilities"
+      },
+      "datatype": {
+        "namespace": "http://www.xbrl.org/2003/instance",
+        "localName": "monetaryItemType"
+      },
+      "entity": {
+        "scheme": "http://www.sec.gov/CIK",
+        "identifier": "0001046179"
+      },
+      "period": "2025-01-01T00:00:00",
+      "contextId": "c-4",
+      "dimensions": [],
+      "unit": {
+        "namespace": "http://www.xbrl.org/2003/iso4217",
+        "localName": "TWD"
+      },
+      "decimals": "-5",
+      "scale": "6",
+      "value": "2412493100000",
+      "valueState": "reported-value",
+      "provenance": {
+        "category": "issuer-public-disclosure",
+        "entryPoint": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+        "accession": "0001628280-26-025362",
+        "sourceFactId": "f-194",
+        "documentSha256": "cd2c71eda6a2ddd129e033860dbfc2f22668208fa5ad632befd63bee526bd908",
+        "knownFrom": "2026-04-16"
+      }
+    },
+    {
+      "factId": "f-195",
+      "concept": {
+        "namespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+        "localName": "Liabilities"
+      },
+      "datatype": {
+        "namespace": "http://www.xbrl.org/2003/instance",
+        "localName": "monetaryItemType"
+      },
+      "entity": {
+        "scheme": "http://www.sec.gov/CIK",
+        "identifier": "0001046179"
+      },
+      "period": "2026-01-01T00:00:00",
+      "contextId": "c-3",
+      "dimensions": [],
+      "unit": {
+        "namespace": "http://www.xbrl.org/2003/iso4217",
+        "localName": "TWD"
+      },
+      "decimals": "-5",
+      "scale": "6",
+      "value": "2536623300000",
+      "valueState": "reported-value",
+      "provenance": {
+        "category": "issuer-public-disclosure",
+        "entryPoint": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+        "accession": "0001628280-26-025362",
+        "sourceFactId": "f-195",
+        "documentSha256": "cd2c71eda6a2ddd129e033860dbfc2f22668208fa5ad632befd63bee526bd908",
+        "knownFrom": "2026-04-16"
+      }
+    },
+    {
+      "factId": "f-198",
+      "concept": {
+        "namespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+        "localName": "IssuedCapital"
+      },
+      "datatype": {
+        "namespace": "http://www.xbrl.org/2003/instance",
+        "localName": "monetaryItemType"
+      },
+      "entity": {
+        "scheme": "http://www.sec.gov/CIK",
+        "identifier": "0001046179"
+      },
+      "period": "2026-01-01T00:00:00",
+      "contextId": "c-3",
+      "dimensions": [],
+      "unit": {
+        "namespace": "http://www.xbrl.org/2003/iso4217",
+        "localName": "TWD"
+      },
+      "decimals": "-5",
+      "scale": "6",
+      "value": "259325300000",
+      "valueState": "reported-value",
+      "provenance": {
+        "category": "issuer-public-disclosure",
+        "entryPoint": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+        "accession": "0001628280-26-025362",
+        "sourceFactId": "f-198",
+        "documentSha256": "cd2c71eda6a2ddd129e033860dbfc2f22668208fa5ad632befd63bee526bd908",
+        "knownFrom": "2026-04-16"
+      }
+    },
+    {
+      "factId": "f-224",
+      "concept": {
+        "namespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+        "localName": "Equity"
+      },
+      "datatype": {
+        "namespace": "http://www.xbrl.org/2003/instance",
+        "localName": "monetaryItemType"
+      },
+      "entity": {
+        "scheme": "http://www.sec.gov/CIK",
+        "identifier": "0001046179"
+      },
+      "period": "2025-01-01T00:00:00",
+      "contextId": "c-4",
+      "dimensions": [],
+      "unit": {
+        "namespace": "http://www.xbrl.org/2003/iso4217",
+        "localName": "TWD"
+      },
+      "decimals": "-5",
+      "scale": "6",
+      "value": "4279271600000",
+      "valueState": "reported-value",
+      "provenance": {
+        "category": "issuer-public-disclosure",
+        "entryPoint": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+        "accession": "0001628280-26-025362",
+        "sourceFactId": "f-224",
+        "documentSha256": "cd2c71eda6a2ddd129e033860dbfc2f22668208fa5ad632befd63bee526bd908",
+        "knownFrom": "2026-04-16"
+      }
+    },
+    {
+      "factId": "f-225",
+      "concept": {
+        "namespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+        "localName": "Equity"
+      },
+      "datatype": {
+        "namespace": "http://www.xbrl.org/2003/instance",
+        "localName": "monetaryItemType"
+      },
+      "entity": {
+        "scheme": "http://www.sec.gov/CIK",
+        "identifier": "0001046179"
+      },
+      "period": "2026-01-01T00:00:00",
+      "contextId": "c-3",
+      "dimensions": [],
+      "unit": {
+        "namespace": "http://www.xbrl.org/2003/iso4217",
+        "localName": "TWD"
+      },
+      "decimals": "-5",
+      "scale": "6",
+      "value": "5396219200000",
+      "valueState": "reported-value",
+      "provenance": {
+        "category": "issuer-public-disclosure",
+        "entryPoint": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+        "accession": "0001628280-26-025362",
+        "sourceFactId": "f-225",
+        "documentSha256": "cd2c71eda6a2ddd129e033860dbfc2f22668208fa5ad632befd63bee526bd908",
+        "knownFrom": "2026-04-16"
+      }
+    },
+    {
+      "factId": "f-231",
+      "concept": {
+        "namespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+        "localName": "RevenueFromContractsWithCustomers"
+      },
+      "datatype": {
+        "namespace": "http://www.xbrl.org/2003/instance",
+        "localName": "monetaryItemType"
+      },
+      "entity": {
+        "scheme": "http://www.sec.gov/CIK",
+        "identifier": "0001046179"
+      },
+      "period": "2024-01-01T00:00:00/2025-01-01T00:00:00",
+      "contextId": "c-6",
+      "dimensions": [],
+      "unit": {
+        "namespace": "http://www.xbrl.org/2003/iso4217",
+        "localName": "TWD"
+      },
+      "decimals": "-5",
+      "scale": "6",
+      "value": "2894307700000",
+      "valueState": "reported-value",
+      "provenance": {
+        "category": "issuer-public-disclosure",
+        "entryPoint": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+        "accession": "0001628280-26-025362",
+        "sourceFactId": "f-231",
+        "documentSha256": "cd2c71eda6a2ddd129e033860dbfc2f22668208fa5ad632befd63bee526bd908",
+        "knownFrom": "2026-04-16"
+      }
+    },
+    {
+      "factId": "f-232",
+      "concept": {
+        "namespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+        "localName": "RevenueFromContractsWithCustomers"
+      },
+      "datatype": {
+        "namespace": "http://www.xbrl.org/2003/instance",
+        "localName": "monetaryItemType"
+      },
+      "entity": {
+        "scheme": "http://www.sec.gov/CIK",
+        "identifier": "0001046179"
+      },
+      "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+      "contextId": "c-1",
+      "dimensions": [],
+      "unit": {
+        "namespace": "http://www.xbrl.org/2003/iso4217",
+        "localName": "TWD"
+      },
+      "decimals": "-5",
+      "scale": "6",
+      "value": "3809054300000",
+      "valueState": "reported-value",
+      "provenance": {
+        "category": "issuer-public-disclosure",
+        "entryPoint": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+        "accession": "0001628280-26-025362",
+        "sourceFactId": "f-232",
+        "documentSha256": "cd2c71eda6a2ddd129e033860dbfc2f22668208fa5ad632befd63bee526bd908",
+        "knownFrom": "2026-04-16"
+      }
+    },
+    {
+      "factId": "f-233",
+      "concept": {
+        "namespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+        "localName": "RevenueFromContractsWithCustomers"
+      },
+      "datatype": {
+        "namespace": "http://www.xbrl.org/2003/instance",
+        "localName": "monetaryItemType"
+      },
+      "entity": {
+        "scheme": "http://www.sec.gov/CIK",
+        "identifier": "0001046179"
+      },
+      "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+      "contextId": "c-1",
+      "dimensions": [],
+      "unit": {
+        "namespace": "http://www.xbrl.org/2003/iso4217",
+        "localName": "USD"
+      },
+      "decimals": "-5",
+      "scale": "6",
+      "value": "121423500000",
+      "valueState": "reported-value",
+      "provenance": {
+        "category": "issuer-public-disclosure",
+        "entryPoint": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+        "accession": "0001628280-26-025362",
+        "sourceFactId": "f-233",
+        "documentSha256": "cd2c71eda6a2ddd129e033860dbfc2f22668208fa5ad632befd63bee526bd908",
+        "knownFrom": "2026-04-16"
+      }
+    },
+    {
+      "factId": "f-304",
+      "concept": {
+        "namespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+        "localName": "ProfitLoss"
+      },
+      "datatype": {
+        "namespace": "http://www.xbrl.org/2003/instance",
+        "localName": "monetaryItemType"
+      },
+      "entity": {
+        "scheme": "http://www.sec.gov/CIK",
+        "identifier": "0001046179"
+      },
+      "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+      "contextId": "c-1",
+      "dimensions": [],
+      "unit": {
+        "namespace": "http://www.xbrl.org/2003/iso4217",
+        "localName": "TWD"
+      },
+      "decimals": "-5",
+      "scale": "6",
+      "value": "1695124900000",
+      "valueState": "reported-value",
+      "provenance": {
+        "category": "issuer-public-disclosure",
+        "entryPoint": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+        "accession": "0001628280-26-025362",
+        "sourceFactId": "f-304",
+        "documentSha256": "cd2c71eda6a2ddd129e033860dbfc2f22668208fa5ad632befd63bee526bd908",
+        "knownFrom": "2026-04-16"
+      }
+    },
+    {
+      "factId": "f-3556",
+      "concept": {
+        "namespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+        "localName": "Revenue"
+      },
+      "datatype": {
+        "namespace": "http://www.xbrl.org/2003/instance",
+        "localName": "monetaryItemType"
+      },
+      "entity": {
+        "scheme": "http://www.sec.gov/CIK",
+        "identifier": "0001046179"
+      },
+      "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+      "contextId": "c-1140",
+      "dimensions": [
+        {
+          "axis": {
+            "namespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+            "localName": "MajorCustomersAxis"
+          },
+          "kind": "explicit",
+          "member": {
+            "namespace": "http://www.tsmc.com/20251231",
+            "localName": "CustomerAMember"
+          }
+        }
+      ],
+      "unit": {
+        "namespace": "http://www.xbrl.org/2003/iso4217",
+        "localName": "TWD"
+      },
+      "decimals": "-5",
+      "scale": "6",
+      "value": "726974300000",
+      "valueState": "reported-value",
+      "provenance": {
+        "category": "issuer-public-disclosure",
+        "entryPoint": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+        "accession": "0001628280-26-025362",
+        "sourceFactId": "f-3556",
+        "documentSha256": "cd2c71eda6a2ddd129e033860dbfc2f22668208fa5ad632befd63bee526bd908",
+        "knownFrom": "2026-04-16"
+      }
+    }
+  ]
+}

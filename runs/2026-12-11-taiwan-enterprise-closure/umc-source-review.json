@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "1.0.0",
+  "type": "independent-machine-source-review",
+  "taskId": "WSE-027",
+  "reviewer": "Codex /root/adjudicator",
+  "reviewedCommit": "2e1dc25885d466223055b7eb8049c9e4cbb7f098",
+  "startedAt": "2026-12-11T19:53:47Z",
+  "completedAt": "2026-12-11T19:55:25Z",
+  "practitionerReview": "pending",
+  "sources": [
+    {
+      "id": "umc-dnv-ghg-protocol-fy2025",
+      "url": "https://www.umc.com/upload/media/06_About/6_Certificates/9_Greenhouse_Gases_Emissions_Verification/GHG_Protocol.pdf",
+      "publisher": "Statement issued by DNV Business Assurance Co., Ltd.; PDF served by UMC",
+      "route": "Direct public HTTPS, independently fetched twice without credentials. The copies matched byte for byte.",
+      "httpStatus": 200,
+      "responseAt": "2026-12-11T19:53:48Z",
+      "lastModifiedHeader": "2026-08-11T07:38:57Z",
+      "lastModifiedLimit": "Server metadata does not establish first publication or an earlier knowledge date.",
+      "mediaType": "application/pdf",
+      "sha256": "456de428e5098876f1a60fa3e44787a2d945171ed23e3887792b6f91bd485900",
+      "bytes": 634512,
+      "locations": "PDF page 1 for engagement, criteria, level and visible signatures; page 2 for period, aggregate, control basis and opinion type; pages 3 and 4 for Appendix A rows 1–37; footer on all four pages for engagement terms."
+    },
+    {
+      "id": "umc-certificate-index-en",
+      "url": "https://www.umc.com/en/Download/awards_and_certificates",
+      "httpStatus": 200,
+      "responseAt": "2026-12-11T19:53:51Z",
+      "sha256": "f5fd23b9135ce81398495cd0c5b298e266eb3de14ac68342aa95971a8457ab51",
+      "bytes": 118565,
+      "observation": "The only document linked under Greenhouse Gases Emissions Verification is the identified GHG Protocol PDF. The former investigation's saved index also contains that exact href and display label. Its local acquisition was 2026-12-11T19:35:45Z and SHA-256 is bea61620c9ceb0df2af2d4366bd5d8af681bbebf34aad27b712f5dd12b717060. That earlier source discovery did not establish review of the PDF."
+    },
+    {
+      "id": "umc-certificate-index-zh",
+      "url": "https://www.umc.com/zh-TW/Download/awards_and_certificates",
+      "httpStatus": 200,
+      "responseAt": "2026-12-11T19:54:58Z",
+      "sha256": "447c20bb0f9cfd539b9905f6a589980ea943e2fa8d4c6f7e62d773ed4c51e088",
+      "bytes": 121275,
+      "observation": "The Traditional Chinese official index links the same single PDF in its greenhouse-gas verification section."
+    },
+    {
+      "id": "umc-climate-strategy-en",
+      "url": "https://www.umc.com/en/Html/climate-strategy-and-action",
+      "httpStatus": 200,
+      "responseAt": "2026-12-11T19:54:51Z",
+      "sha256": "c41655e5b03d99a2bf192497377d31fb55564cdfabe903a153c7e51f274d3fb5",
+      "bytes": 119404,
+      "observation": "The FY2025 sustainability report links this official page on PDF page 102. It describes broader inventory mechanisms, including ISO 14064-1:2018, and supplies no link to a distinct ISO 14064-1:2018 opinion for the requested assertion. The separate fluorinated-gas industry declaration concerns a different subject."
+    },
+    {
+      "id": "umc-sustainability-fy2025-en",
+      "url": "https://www.umc.com/upload/media/07_Sustainability/72_Reports_and_Results/1_Corporate_Sustainability_Reports/CSR_Reports/CS_Report_English_pdf/2025_CSR_report_eng/UMC-2025-EN-elink.pdf",
+      "sha256": "d791472e31dfa5098bb9457f593073cc8b35b8b4390d933ba4c69b2299f8fc1f",
+      "bytes": 43863676,
+      "route": "Read the previously acquired and fingerprinted report.",
+      "locations": "Printed p. 3 identifies DNV and GHG Protocol and refers readers to the MOPS financial reporting population. Printed p. 104 (PDF p. 105) explicitly identifies GHG Protocol for the exact amount, operational control and UMC plus all subsidiaries. Printed p. 213 (PDF p. 214) breaks out 256,900 tCO₂e parent and 178,498 tCO₂e subsidiaries and describes the respective verifier roles. These report pages establish the amount and attribution, with no explicit linkage by DNV opinion number located there."
+    },
+    {
+      "id": "wse.src.tw.issuer.umc.domestic.fy2025",
+      "url": "https://www.umc.com/upload/media/08_Investors/Financials/Financial_Statements/Financial_Statements_Chinese_pdf/2025/2025Q4_Consolidated_Financial_Statements_c.pdf",
+      "sha256": "0c07db2df7a4a5d94e0d2d2cd7407697b1066f3606aeebf0f5b322d687e20bbb",
+      "bytes": 8539594,
+      "acquiredAt": "2026-12-11T18:35:57Z",
+      "locations": "Audited consolidated statements, Note 4(3)(2), printed pp. 18–19, FY2025 year-end company list and renamed entity. Read the retained issuer file for bilingual name matching."
+    },
+    {
+      "id": "umc-domestic-fy2025-en-companion",
+      "url": "https://www.umc.com/upload/media/08_Investors/Financials/Financial_Statements/Financial_Statements_English_pdf/2025/2025Q4_Consolidated_Financial_Statements_e.pdf",
+      "sha256": "7466add82ba6bd30f4c0e54fa9a074f2c249fd6375c744b8d5cb7633094ef61f",
+      "bytes": 5863736,
+      "locations": "Companion English statements, Note 4(3)(b), printed pp. 19–20, year-end list. Read the retained issuer file to disambiguate English name variants."
+    }
+  ],
+  "documentInspection": {
+    "reportId": "C859095-2025-AG-TWN-DNV",
+    "issueDate": "2026-04-10",
+    "issueLocation": "Taipei",
+    "physicalPages": 4,
+    "includedSections": ["Numbered opinion pages 1 of 2 and 2 of 2", "Appendix A and continuation, containing rows 1 through 37"],
+    "referencedSectionsNotPresent": ["Appendix B", "Appendix C"],
+    "completeness": "The received byte count equals HTTP Content-Length, both copies match and all four pages parsed. Both numbered opinion pages and the full numbered Appendix A are present. Page 1 refers to information in Appendices B and C. Neither is in the public file and their contents are not independently established. The published pages support the stated opinion, signed scope, aggregate and criteria comparison. They do not establish completeness of the engagement packet.",
+    "signature": "A raster render of page 1 shows two apparent handwritten marks, one for the named GHG verifier and one for the issuing office management representative. Poppler pdfsig reported no embedded digital signatures. The visible marks were not authenticated independently by DNV.",
+    "intendedUseTerms": "The footer treats the appendix as integral and states that the certificate is invalid without it. Failure to fulfill conditions in the Verification Agreement can render the verification invalid. DNV describes use of the supplied information and engagement conditions and disclaims liability to parties relying or acting on the opinion. The PDF does not provide an independent grant of third-party reliance, redistribution or statutory use, and the agreement was not available.",
+    "methods": ["Direct public HTTPS with status and content-length inspection", "Byte comparison of independent requests and SHA-256", "Poppler pdfinfo, pdftotext, pdfsig and PDF page 1 raster inspection", "PDF link annotation and source HTML link inspection", "Manual Appendix A and audited entity list crosswalk, retaining source-specific boundaries"]
+  },
+  "comparison": {
+    "issuer": "Match for UMC Group.",
+    "assertion": "Match for direct Scope 1 and 435,398 tCO₂e in the public issuer disclosure. DNV issued an unmodified opinion for its stated inventory and conditions.",
+    "period": "Match from 2025-01-01 through 2025-12-31. Issuance and source observation are separate dates.",
+    "boundary": "DNV and issuer disclosure both name operational control. Appendix A rows 1–11 group parent facilities, offices and dormitories, and rows 12–37 identify 26 group entities. Those 26 can be matched to the FY2025 year-end consolidated names in Note 4. Shared addresses and grouped locations preclude equating numbered rows with unique sites. A year-end entity match and equal aggregate do not establish complete site-and-inventory membership for the exact reported emissions throughout FY2025.",
+    "crosswalkExamples": {
+      "12–19": "Wavetek Taiwan, HeJian, United Semiconductor (Xiamen), USJC, UMC Group (USA), UMC (Europe), UMC Capital and UMC Korea appear in Note 4.",
+      "20–21": "Hongding and Hongcheng are the Chinese names for TLC Capital and Fortune Venture Capital in the companion table.",
+      "26–29": "Chinese names resolve Zhenhong to UNITRUTH, Lianxu to TERA Energy, and Yongsheng entities to the Everrich English names. Note 4 expressly records the former Shandong name for the renamed Jining entity.",
+      "30–37": "Wavetek (USA), Best Elite, Infoshine, Oakwood, Omni Global, United Microtechnology (California), United Microchip and Sino Paragon appear in Note 4."
+    },
+    "procedure": "Match for ISO 14064-3:2019. Page 1 also cites ISO 14066:2023 and ISO 14065:2020.",
+    "inventoryCriteria": "Mismatch. This DNV opinion names GHG Protocol and no ISO 14064-1:2018 inventory basis. A general inventory mechanism that lists ISO 14064-1:2018 does not transfer that basis to this opinion or exact disclosed figure.",
+    "level": "Match for direct Scope 1 reasonable assurance. The limited assurance conclusion applies to Scope 3.",
+    "intendedUse": "Read and record the public terms. Third-party reliance, statutory adequacy and publisher rights require independent inputs."
+  },
+  "independentExpectedOutcomes": {
+    "currentUmcUnderlying": {
+      "company": "umc",
+      "variant": "underlying",
+      "actionDate": "2026-12-11",
+      "knowledgeDate": "2026-12-11",
+      "status": "blocked-under-assessed-rules",
+      "findings": {
+        "tw.assurance.document-available": "satisfied",
+        "tw.assurance.direct-verification": "satisfied",
+        "tw.assurance.subject": "satisfied",
+        "tw.assurance.period": "satisfied",
+        "tw.assurance.boundary": "unresolved",
+        "tw.assurance.criteria": "blocked",
+        "tw.assurance.level": "satisfied"
+      },
+      "collectionAlternativeStatus": "review-required"
+    },
+    "dateControls": [
+      {"actionDate": "2026-12-11", "knowledgeDate": "2026-12-10", "status": "review-required", "documentAndCriteria": "unresolved"},
+      {"actionDate": "2026-04-09", "knowledgeDate": "2026-12-11", "status": "review-required", "documentAndCriteria": "unresolved"}
+    ],
+    "unaffectedControls": ["The TSMC underlying opinion remains ready within assessed scope for its own selected assertion.", "UMC's SGS sustainability-report opinion still does not support direct verification for the selected claim."]
+  },
+  "remainingInputs": [
+    "For a different ISO 14064-1:2018 result, obtain an authenticated signed opinion expressly applying that inventory basis to this exact FY2025 UMC Scope 1 assertion and defined level, with the relevant appendices, issuer verification and observation date.",
+    "For exact company-site identity, obtain the authorized mapping from the dated operational entity and site inventory underlying the disclosed total to Appendix A, and reconcile any changed entity, group labels or shared and grouped sites.",
+    "For engagement completeness or actual reliance, obtain the missing cited appendices and authoritative intended-use and engagement terms from UMC or DNV, with separately recorded permissions and practitioner review."
+  ]
+}

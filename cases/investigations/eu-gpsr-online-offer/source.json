@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "id": "wse.src.eu.reg.2023.988",
+      "version": "1.0.0",
+      "title": "Regulation (EU) 2023/988 on general product safety",
+      "issuer": "European Parliament and Council of the European Union",
+      "sourceType": "regulation",
+      "authority": "Binding EU regulation directly applicable in all Member States",
+      "language": "en",
+      "jurisdiction": "EU",
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/988/oj/eng",
+      "provisions": [
+        "Article 2(1)–(3)",
+        "Article 3(1), (6), (13), (17)",
+        "Article 4",
+        "Article 16(1)",
+        "Article 19(a)–(d)",
+        "Articles 51–52",
+        "Regulation (EU) 2024/2748 Article 5 and Article 9"
+      ],
+      "dates": {
+        "enacted": "2023-05-10",
+        "published": "2023-05-23",
+        "entersIntoForce": "2023-06-12",
+        "applicableFrom": "2024-12-13"
+      },
+      "acquisition": {
+        "status": "acquired",
+        "artifacts": [
+          {
+            "url": "https://publications.europa.eu/resource/celex/32023R0988",
+            "acquiredAt": "2026-12-11T16:46:57Z",
+            "sha256": "ed8aebab3c8289c81268a1f21d12fcf38f7487072e908f6b16566fa6cd4f1735",
+            "sizeBytes": 454130,
+            "mediaType": "application/xhtml+xml",
+            "role": "Official Journal original, English"
+          },
+          {
+            "url": "https://publications.europa.eu/resource/oj/L_202402748",
+            "acquiredAt": "2026-12-11T16:47:53Z",
+            "sha256": "849f19b908dcc6a94dc1335b15f2ac45e605b9ef7ea7176aff1654ef4d543cda",
+            "sizeBytes": 209507,
+            "mediaType": "application/xhtml+xml",
+            "role": "Official Journal amending act 2024/2748, English"
+          },
+          {
+            "url": "https://publications.europa.eu/resource/consolidation/2023R0988%2F20260529_0010010",
+            "acquiredAt": "2026-12-11T16:47:53Z",
+            "sha256": "e780aaafb7e5da0b0d7db3928a949e1e4e6706816d760a2ec952710ec7fe986e",
+            "sizeBytes": 264956,
+            "mediaType": "application/xhtml+xml",
+            "role": "English documentation consolidation as of 29 May 2026"
+          },
+          {
+            "url": "https://publications.europa.eu/resource/celex/32023R0988",
+            "acquiredAt": "2026-12-11T16:47:39Z",
+            "sha256": "8d4299d74c621a116ca97f8a79f061c1764bc97052aa1ee232f3d445646b63d1",
+            "sizeBytes": 2788137,
+            "mediaType": "application/rdf+xml",
+            "role": "Official Cellar relations listing language-specific corrigenda and proposals"
+          }
+        ]
+      },
+      "rights": {
+        "redistributed": false,
+        "notes": "Reference, provenance metadata and independently written interpretation only. Official source bytes excluded."
+      }
+    }
+  ]
+}

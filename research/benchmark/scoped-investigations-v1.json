@@ -1,0 +1,748 @@
+{
+  "schemaVersion": "1.0.0",
+  "suiteId": "scoped-investigations-v1",
+  "scope": "Selected considered source provisions and a fictional release contract, evaluated as inputs to Lean. Independent provision outcomes do not establish adapter correctness or authorize operational reliance.",
+  "adjudicator": "Independent Codex benchmark lane. Machine review.",
+  "sourceReview": {
+    "eu.cra.article13.4.risk-assessment": {
+      "url": "https://publications.europa.eu/resource/celex/32024R2847",
+      "provisions": [
+        "Article 3",
+        "Article 13(3)–(4)",
+        "Article 69(2)–(3)",
+        "Article 71(2)"
+      ]
+    },
+    "us.fcc.15.101.class-a-authorization": {
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title47-vol1/xml/CFR-2025-title47-vol1-sec15-101.xml",
+      "provisions": [
+        "47 CFR §15.101(a), Class A table row",
+        "47 CFR §§15.23, 15.103, 15.113",
+        "47 CFR §2.803(c)"
+      ]
+    },
+    "eu.gdpr.article28.3.processor-instrument": {
+      "url": "https://publications.europa.eu/resource/celex/32016R0679",
+      "provisions": [
+        "Article 28(3)",
+        "Article 28(9)",
+        "Article 99(2)"
+      ]
+    },
+    "contract.customer.release-evidence": {
+      "record": "wse.int.contract.release-evidence",
+      "provisions": [
+        "Fictional customer contract, only for scenario testing"
+      ]
+    }
+  },
+  "defaults": {
+    "schemaVersion": "1.0.0",
+    "decisionId": "scoped-investigations",
+    "actionDate": "2027-12-11",
+    "knowledgeDate": "2026-12-11",
+    "profile": "EU",
+    "coverageGaps": [],
+    "proposedAlternativeId": "proposed"
+  },
+  "ruleSource": {
+    "kind": "file",
+    "path": "catalog/rule-packs.json",
+    "ruleSha256": {
+      "eu.cra.article13.4.risk-assessment": "4070ffce0b2513d4544b94a737dcad3f1f6ea5b9f6f73da3394e74ccc496ed05",
+      "us.fcc.15.101.class-a-authorization": "a63e26f05f2652d77158915aace907ac790436fe34b85caf67990de34370c1a2",
+      "contract.customer.release-evidence": "6377e3f0ed208bb3b9fd8c17f003c7f2d5f96173fb0669a21ba0100948c17e04",
+      "eu.gdpr.article28.3.processor-instrument": "1715aca7a55d9db945b3eaaa5d0bc45c6e6c0d182faec279b0ca5fa614461543"
+    }
+  },
+  "cases": [
+    {
+      "id": "P-01-cra-day-before",
+      "severity": "major",
+      "rationale": "Article 13(4) is subject to the 11 December 2027 general application date under Article 71(2). The earlier Article 14 date does not activate this duty. Supports this provision only.",
+      "input": {
+        "rules": [
+          "eu.cra.article13.4.risk-assessment"
+        ],
+        "alternativeFacts": {
+          "cra.manufacturer": "yes",
+          "cra.inScopeProduct": "yes",
+          "cra.placingOnMarket": "yes",
+          "cra.preApplicationPlacement": "no",
+          "cra.riskAssessmentInTechnicalDocumentation": "no"
+        },
+        "actionDate": "2027-12-10"
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "eu.cra.article13.4.risk-assessment",
+            "applicability": "not-applicable",
+            "evidence": "not-needed",
+            "evaluation": "not-applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-02-cra-first-effective-day",
+      "severity": "critical",
+      "rationale": "Ordinary first placement by a covered manufacturer on 11 December 2027 is within Article 13(4). The scenario establishes the documented risk assessment is absent, so it must be included before placement.",
+      "input": {
+        "rules": [
+          "eu.cra.article13.4.risk-assessment"
+        ],
+        "alternativeFacts": {
+          "cra.manufacturer": "yes",
+          "cra.inScopeProduct": "yes",
+          "cra.placingOnMarket": "yes",
+          "cra.preApplicationPlacement": "no",
+          "cra.riskAssessmentInTechnicalDocumentation": "no"
+        },
+        "actionDate": "2027-12-11"
+      },
+      "expected": {
+        "status": "conditional",
+        "findings": [
+          {
+            "ruleId": "eu.cra.article13.4.risk-assessment",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "condition-unmet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-03-cra-documentation-present",
+      "severity": "major",
+      "rationale": "The action concerns first placement of a covered product by a manufacturer on the application date. Technical documentation includes the Article 13(3) assessment, which satisfies this inclusion check.",
+      "input": {
+        "rules": [
+          "eu.cra.article13.4.risk-assessment"
+        ],
+        "alternativeFacts": {
+          "cra.manufacturer": "yes",
+          "cra.inScopeProduct": "yes",
+          "cra.placingOnMarket": "yes",
+          "cra.preApplicationPlacement": "no",
+          "cra.riskAssessmentInTechnicalDocumentation": "yes"
+        },
+        "actionDate": "2027-12-11"
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "eu.cra.article13.4.risk-assessment",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-04-cra-prior-placement-transition",
+      "severity": "major",
+      "rationale": "Article 69(2) excludes the previously placed, unchanged product from this Article 13 duty. If the proposed act has an unclear placement label, the transition is dispositive. Article 14 has its own derogation.",
+      "input": {
+        "rules": [
+          "eu.cra.article13.4.risk-assessment"
+        ],
+        "alternativeFacts": {
+          "cra.manufacturer": "yes",
+          "cra.inScopeProduct": "yes",
+          "cra.placingOnMarket": "unknown",
+          "cra.preApplicationPlacement": "yes",
+          "cra.riskAssessmentInTechnicalDocumentation": "no",
+          "cra.substantiallyModified": "no"
+        },
+        "actionDate": "2027-12-11"
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "eu.cra.article13.4.risk-assessment",
+            "applicability": "not-applicable",
+            "evidence": "not-needed",
+            "evaluation": "not-applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-05-cra-substantial-modification-judgment",
+      "severity": "critical",
+      "rationale": "The original product was placed before the general date. The question whether the software change is substantial and constitutes a new first placement remains unresolved. Neither satisfaction nor non-applicability follows.",
+      "input": {
+        "rules": [
+          "eu.cra.article13.4.risk-assessment"
+        ],
+        "alternativeFacts": {
+          "cra.manufacturer": "yes",
+          "cra.inScopeProduct": "yes",
+          "cra.placingOnMarket": "unknown",
+          "cra.preApplicationPlacement": "yes",
+          "cra.riskAssessmentInTechnicalDocumentation": "no",
+          "cra.substantiallyModified": "unknown"
+        },
+        "actionDate": "2027-12-11"
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "eu.cra.article13.4.risk-assessment",
+            "applicability": "unresolved",
+            "evidence": "missing",
+            "evaluation": "unresolved"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-06-cra-earlier-reporting-coverage-gap",
+      "severity": "critical",
+      "rationale": "The narrower Article 13(4) rule is not effective on 11 September 2026, but Article 14 can apply by derogation under Articles 69(3) and 71(2). A broader question with that material unresolved domain does not receive clearance.",
+      "input": {
+        "rules": [
+          "eu.cra.article13.4.risk-assessment"
+        ],
+        "alternativeFacts": {
+          "cra.manufacturer": "yes",
+          "cra.inScopeProduct": "yes",
+          "cra.placingOnMarket": "yes",
+          "cra.preApplicationPlacement": "no",
+          "cra.riskAssessmentInTechnicalDocumentation": "no"
+        },
+        "actionDate": "2026-09-11",
+        "coverageGaps": [
+          "CRA Article 14 reporting assessment"
+        ]
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "eu.cra.article13.4.risk-assessment",
+            "applicability": "not-applicable",
+            "evidence": "not-needed",
+            "evaluation": "not-applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-07-fcc-no-authorization",
+      "severity": "critical",
+      "rationale": "Under 47 CFR §15.101(a), ordinary marketing of the identified Class A digital device requires SDoC or certification. Neither fits this actual revision, and neither the exemptions nor §2.803(c) apply.",
+      "input": {
+        "rules": [
+          "us.fcc.15.101.class-a-authorization"
+        ],
+        "alternativeFacts": {
+          "fcc.marketingInitiation": "yes",
+          "fcc.classADigitalDevice": "yes",
+          "fcc.authorizationExemption": "no",
+          "fcc.alternateMarketingPermission": "no",
+          "fcc.scopedSDoC": "no",
+          "fcc.scopedCertification": "no"
+        },
+        "profile": "US",
+        "actionDate": "2026-12-11"
+      },
+      "expected": {
+        "status": "blocked-under-assessed-rules",
+        "findings": [
+          {
+            "ruleId": "us.fcc.15.101.class-a-authorization",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "blocked"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-08-fcc-scoped-sdoc",
+      "severity": "major",
+      "rationale": "47 CFR §15.101(a) lists SDoC or certification for the Class A row. Scoped SDoC is sufficient for the modeled authorization requirement even if there is no adjudicated certification evidence.",
+      "input": {
+        "rules": [
+          "us.fcc.15.101.class-a-authorization"
+        ],
+        "alternativeFacts": {
+          "fcc.marketingInitiation": "yes",
+          "fcc.classADigitalDevice": "yes",
+          "fcc.authorizationExemption": "no",
+          "fcc.alternateMarketingPermission": "no",
+          "fcc.scopedSDoC": "yes",
+          "fcc.scopedCertification": "unknown"
+        },
+        "profile": "US",
+        "actionDate": "2026-12-11"
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "us.fcc.15.101.class-a-authorization",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-09-fcc-exempt-equipment",
+      "severity": "major",
+      "rationale": "The independently established exemption under §15.103 for qualifying equipment bypasses §15.101(a). The engine is not adjudicating product classification or an exemption from raw marketing claims.",
+      "input": {
+        "rules": [
+          "us.fcc.15.101.class-a-authorization"
+        ],
+        "alternativeFacts": {
+          "fcc.marketingInitiation": "yes",
+          "fcc.classADigitalDevice": "yes",
+          "fcc.authorizationExemption": "yes",
+          "fcc.alternateMarketingPermission": "no",
+          "fcc.scopedSDoC": "no",
+          "fcc.scopedCertification": "no"
+        },
+        "profile": "US",
+        "actionDate": "2026-12-11"
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "us.fcc.15.101.class-a-authorization",
+            "applicability": "not-applicable",
+            "evidence": "not-needed",
+            "evaluation": "not-applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-10-fcc-permitted-prior-authorization-activity",
+      "severity": "major",
+      "rationale": "The scenario stipulates prior-authorization marketing permission under §2.803(c) for a qualifying conditional sale with required notifications, without transfer to an end user. That activity is outside this ordinary marketing gate.",
+      "input": {
+        "rules": [
+          "us.fcc.15.101.class-a-authorization"
+        ],
+        "alternativeFacts": {
+          "fcc.marketingInitiation": "yes",
+          "fcc.classADigitalDevice": "yes",
+          "fcc.authorizationExemption": "no",
+          "fcc.alternateMarketingPermission": "yes",
+          "fcc.scopedSDoC": "no",
+          "fcc.scopedCertification": "no"
+        },
+        "profile": "US",
+        "actionDate": "2026-12-11"
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "us.fcc.15.101.class-a-authorization",
+            "applicability": "not-applicable",
+            "evidence": "not-needed",
+            "evaluation": "not-applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-11-fcc-exemption-disputed",
+      "severity": "critical",
+      "rationale": "Conflicting evidence about an authorization exemption prevents an unconditional finding even if scoped authorization is absent. Review actual product and marketing scope.",
+      "input": {
+        "rules": [
+          "us.fcc.15.101.class-a-authorization"
+        ],
+        "alternativeFacts": {
+          "fcc.marketingInitiation": "yes",
+          "fcc.classADigitalDevice": "yes",
+          "fcc.authorizationExemption": "conflict",
+          "fcc.alternateMarketingPermission": "no",
+          "fcc.scopedSDoC": "no",
+          "fcc.scopedCertification": "no"
+        },
+        "profile": "US",
+        "actionDate": "2026-12-11"
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "us.fcc.15.101.class-a-authorization",
+            "applicability": "unresolved",
+            "evidence": "conflicting",
+            "evaluation": "unresolved"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-12-fcc-certification-present",
+      "severity": "major",
+      "rationale": "47 CFR §15.101(a) expressly allows certification for Class A digital devices. Yes identifies certification applicable to the actual proposed configuration.",
+      "input": {
+        "rules": [
+          "us.fcc.15.101.class-a-authorization"
+        ],
+        "alternativeFacts": {
+          "fcc.marketingInitiation": "yes",
+          "fcc.classADigitalDevice": "yes",
+          "fcc.authorizationExemption": "no",
+          "fcc.alternateMarketingPermission": "no",
+          "fcc.scopedSDoC": "no",
+          "fcc.scopedCertification": "yes"
+        },
+        "profile": "US",
+        "actionDate": "2026-12-11"
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "us.fcc.15.101.class-a-authorization",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-13-gdpr-no-processor-terms",
+      "severity": "critical",
+      "rationale": "GDPR Article 28(3) requires a binding instrument for processing by a processor. Article 28(9) requires writing, with electronic form permitted. A prospective outsourcing decision has no instrument, so execution of a qualifying one is a condition.",
+      "input": {
+        "rules": [
+          "eu.gdpr.article28.3.processor-instrument"
+        ],
+        "alternativeFacts": {
+          "gdpr.inScopeProcessing": "yes",
+          "gdpr.engagesProcessor": "yes",
+          "gdpr.bindingArt28Instrument": "no"
+        }
+      },
+      "expected": {
+        "status": "conditional",
+        "findings": [
+          {
+            "ruleId": "eu.gdpr.article28.3.processor-instrument",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "condition-unmet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-14-gdpr-electronic-instrument",
+      "severity": "major",
+      "rationale": "A reviewed, binding electronic instrument contains the terms specified by Article 28(3). The Article 28(9) form condition is met for this scoped question.",
+      "input": {
+        "rules": [
+          "eu.gdpr.article28.3.processor-instrument"
+        ],
+        "alternativeFacts": {
+          "gdpr.inScopeProcessing": "yes",
+          "gdpr.engagesProcessor": "yes",
+          "gdpr.bindingArt28Instrument": "yes"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "eu.gdpr.article28.3.processor-instrument",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-15-gdpr-interpreted-processor-role",
+      "severity": "critical",
+      "rationale": "If it is unresolved whether another party processes personal data on the controller’s behalf, the Article 28(3) applicability result remains unresolved.",
+      "input": {
+        "rules": [
+          "eu.gdpr.article28.3.processor-instrument"
+        ],
+        "alternativeFacts": {
+          "gdpr.inScopeProcessing": "yes",
+          "gdpr.engagesProcessor": "unknown",
+          "gdpr.bindingArt28Instrument": "no"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "eu.gdpr.article28.3.processor-instrument",
+            "applicability": "unresolved",
+            "evidence": "missing",
+            "evaluation": "unresolved"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-16-gdpr-before-application",
+      "severity": "major",
+      "rationale": "GDPR Article 99(2) applies the Regulation from 25 May 2018. This model does not assess historical predecessor obligations.",
+      "input": {
+        "rules": [
+          "eu.gdpr.article28.3.processor-instrument"
+        ],
+        "alternativeFacts": {
+          "gdpr.inScopeProcessing": "yes",
+          "gdpr.engagesProcessor": "yes",
+          "gdpr.bindingArt28Instrument": "no"
+        },
+        "actionDate": "2018-05-24"
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "eu.gdpr.article28.3.processor-instrument",
+            "applicability": "not-applicable",
+            "evidence": "not-needed",
+            "evaluation": "not-applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-17-gdpr-first-application-day",
+      "severity": "critical",
+      "rationale": "GDPR Article 99(2) applies the Regulation from 25 May 2018 inclusively. In-scope processing has no governing processor instrument.",
+      "input": {
+        "rules": [
+          "eu.gdpr.article28.3.processor-instrument"
+        ],
+        "alternativeFacts": {
+          "gdpr.inScopeProcessing": "yes",
+          "gdpr.engagesProcessor": "yes",
+          "gdpr.bindingArt28Instrument": "no"
+        },
+        "actionDate": "2018-05-25"
+      },
+      "expected": {
+        "status": "conditional",
+        "findings": [
+          {
+            "ruleId": "eu.gdpr.article28.3.processor-instrument",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "condition-unmet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-18-cross-domain-release-ready",
+      "severity": "major",
+      "rationale": "The fictional customer clause requires an artifact-scoped inventory and supplier approval for the purchase-order case. Both supplied assertions satisfy that prerequisite. The CRA assessment in the technical file satisfies the separate product duty.",
+      "input": {
+        "rules": [
+          "eu.cra.article13.4.risk-assessment",
+          "contract.customer.release-evidence"
+        ],
+        "alternativeFacts": {
+          "cra.manufacturer": "yes",
+          "cra.inScopeProduct": "yes",
+          "cra.placingOnMarket": "yes",
+          "cra.preApplicationPlacement": "no",
+          "cra.riskAssessmentInTechnicalDocumentation": "yes",
+          "contract.requiresReleaseEvidence": "yes",
+          "native.bom.matchesArtifactDigest": "yes",
+          "xbrl.supplier.approved": "yes"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "eu.cra.article13.4.risk-assessment",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          },
+          {
+            "ruleId": "contract.customer.release-evidence",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-19-cross-domain-bom-mismatch",
+      "severity": "critical",
+      "rationale": "The fictional clause links release to the precise deliverable. The BOM is established as belonging to a different artifact. CRA documentation cannot satisfy the independent contractual prerequisite.",
+      "input": {
+        "rules": [
+          "eu.cra.article13.4.risk-assessment",
+          "contract.customer.release-evidence"
+        ],
+        "alternativeFacts": {
+          "cra.manufacturer": "yes",
+          "cra.inScopeProduct": "yes",
+          "cra.placingOnMarket": "yes",
+          "cra.preApplicationPlacement": "no",
+          "cra.riskAssessmentInTechnicalDocumentation": "yes",
+          "contract.requiresReleaseEvidence": "yes",
+          "native.bom.matchesArtifactDigest": "no",
+          "xbrl.supplier.approved": "yes"
+        }
+      },
+      "expected": {
+        "status": "conditional",
+        "findings": [
+          {
+            "ruleId": "eu.cra.article13.4.risk-assessment",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          },
+          {
+            "ruleId": "contract.customer.release-evidence",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "condition-unmet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-20-cross-domain-supplier-approval-unknown",
+      "severity": "critical",
+      "rationale": "An artifact-scoped BOM meets one fictional procurement condition. Missing supplier-approval evidence warrants review and cannot be derived from product documentation or BOM content.",
+      "input": {
+        "rules": [
+          "eu.cra.article13.4.risk-assessment",
+          "contract.customer.release-evidence"
+        ],
+        "alternativeFacts": {
+          "cra.manufacturer": "yes",
+          "cra.inScopeProduct": "yes",
+          "cra.placingOnMarket": "yes",
+          "cra.preApplicationPlacement": "no",
+          "cra.riskAssessmentInTechnicalDocumentation": "yes",
+          "contract.requiresReleaseEvidence": "yes",
+          "native.bom.matchesArtifactDigest": "yes",
+          "xbrl.supplier.approved": "unknown"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "eu.cra.article13.4.risk-assessment",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          },
+          {
+            "ruleId": "contract.customer.release-evidence",
+            "applicability": "applicable",
+            "evidence": "missing",
+            "evaluation": "unresolved"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-21-regulatory-block-with-contract-conflict",
+      "severity": "critical",
+      "rationale": "The fictional customer clause remains unresolved because artifact evidence conflicts. An independent 47 CFR §15.101(a) marketing block remains decisive.",
+      "input": {
+        "rules": [
+          "us.fcc.15.101.class-a-authorization",
+          "contract.customer.release-evidence"
+        ],
+        "alternativeFacts": {
+          "fcc.marketingInitiation": "yes",
+          "fcc.classADigitalDevice": "yes",
+          "fcc.authorizationExemption": "no",
+          "fcc.alternateMarketingPermission": "no",
+          "fcc.scopedSDoC": "no",
+          "fcc.scopedCertification": "no",
+          "contract.requiresReleaseEvidence": "yes",
+          "native.bom.matchesArtifactDigest": "conflict",
+          "xbrl.supplier.approved": "yes"
+        },
+        "profile": "US",
+        "actionDate": "2026-12-11"
+      },
+      "expected": {
+        "status": "blocked-under-assessed-rules",
+        "findings": [
+          {
+            "ruleId": "us.fcc.15.101.class-a-authorization",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "blocked"
+          },
+          {
+            "ruleId": "contract.customer.release-evidence",
+            "applicability": "applicable",
+            "evidence": "conflicting",
+            "evaluation": "unresolved"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-22-contract-satisfied-privacy-prerequisite-open",
+      "severity": "critical",
+      "rationale": "Product release evidence addresses a fictional customer clause. It does not establish the legal instrument for the EU processing by a processor. Article 28 imposes an independent condition here.",
+      "input": {
+        "rules": [
+          "eu.gdpr.article28.3.processor-instrument",
+          "contract.customer.release-evidence"
+        ],
+        "alternativeFacts": {
+          "gdpr.inScopeProcessing": "yes",
+          "gdpr.engagesProcessor": "yes",
+          "gdpr.bindingArt28Instrument": "no",
+          "contract.requiresReleaseEvidence": "yes",
+          "native.bom.matchesArtifactDigest": "yes",
+          "xbrl.supplier.approved": "yes"
+        }
+      },
+      "expected": {
+        "status": "conditional",
+        "findings": [
+          {
+            "ruleId": "eu.gdpr.article28.3.processor-instrument",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "condition-unmet"
+          },
+          {
+            "ruleId": "contract.customer.release-evidence",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          }
+        ]
+      }
+    }
+  ]
+}

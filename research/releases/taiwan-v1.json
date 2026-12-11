@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "taiwan-v1",
+  "baseline": "d41c98a6fb78af4bc4ce0cc0dbb28c64ed32e70f",
+  "branch": "codex/world-standards-engine-mission",
+  "mission": "EXECUTION.md",
+  "integrationOwner": "root",
+  "center": "TW",
+  "comparators": ["JP", "KR", "CN", "VN", "AU", "SG", "US", "EU"],
+  "companyIds": ["tsmc", "umc"],
+  "workflows": ["regulatory-change", "fact-reuse", "cross-border-operation"],
+  "gates": [
+    {"id":"T1","acceptance":"Verify the exact starting branch and write a contract and evidence matrix before implementation. Preserve all 17 domains, old proof targets, cases and history."},
+    {"id":"T2","acceptance":"Reproduce and repair accepted conflicting-fact overwrite, zero visible local rules with clearance, and review escape on contested applicability/exemption. Preserve independent non-applicability and historical replay. Record contributing evidence and review dependence."},
+    {"id":"T3","acceptance":"Both companies load from reusable configurations. Arelle verifies actual FY2025 SEC Form 20-F IFRS and extensions and scoped facts. Wrong entity, period, unit/currency and boundary do not establish reuse. Record source, date, digest, authority, evidence quality and separate missing internal material."},
+    {"id":"T4","acceptance":"Execute operative Taiwan issuer financial filing, annual approval and sustainability disclosure/prerequisite rules. Keep reports, entity/period, conditions, exceptions, adoption phase and operative versus proposed sources inspectable. GRI or other unavailable materials cannot be clearance evidence."},
+    {"id":"T5","acceptance":"Execute all three workflows for each company. Show changed preparation conditions, impacted records, comparability gaps, and hypothetical cross-border alternatives. Taiwan and foreign legal contexts retain independent entity, facility, activity and rules; references alone create no duty."},
+    {"id":"T6","acceptance":"Pin and version source provision and acquisition fingerprints with relationship types adoption, explicit citation, official comparison and analyst-inferred similarity. Record original-language evidence under verified terms, actual demonstrated company roles and honest capability boundaries for the eight comparison jurisdictions."},
+    {"id":"T7","acceptance":"Traditional Chinese and English live workflows present findings, sources, evidence gaps, actions and an exportable decision brief. Verify real desktop/mobile behavior, both company switches, salient adverse inputs, authoritative Lean, prior and new frozen cases, and CI for the exact implementation."}
+  ],
+  "wire": {
+    "normalEntry": "wse.taiwan.assess(company_id, workflow_id, overrides=None)",
+    "http": "/api/taiwan/assess",
+    "explorer": "/taiwan",
+    "commonUnknown": "Unresolved or inapplicable are distinguished. Empty supported coverage cannot clear.",
+    "companyEvidenceKinds": ["public-disclosure","processor-fact","analyst-inference","hypothetical","missing-internal"]
+  },
+  "publication": "Use the existing draft PR, durable artifact links, exact observed CI and explicit remaining scope. Public sources and hypothetical scenarios carry no company endorsement."
+}

@@ -1,12 +1,14 @@
 # Architecture
 
-**Status:** design baseline for implementation. No runtime described below is implemented by this foundation commit.
+The research implementation evaluates a proposed action against versioned rules and scoped evidence. The Taiwan company workspace brings together issuer, reporting, operations, and acquisition questions for TSMC and UMC. Coverage, verification, and practitioner review each have their own records. [Coverage](COVERAGE.md) · [Status and verification](STATUS.md)
 
 ## One authoritative path from evidence to a decision
 
-Native evidence is validated, linked to typed business assertions, evaluated against versioned interpretations and applicable rules, and returned as a structured decision record. The CLI, user interface, coverage report, and explanation must consume the same result representation.
+The Python bridge validates records and maps evidence to typed facts. It selects rule packages for the requested workflow and retains source, interpretation, and review references. The compiled Lean 4 evaluator applies the selected rules and returns structured findings. The CLI and HTTP service call this path and expose the same findings. The browser and Markdown brief render those records. [Scenario bridge](wse/service.py) · [Taiwan workbench](wse/taiwan.py) · [Lean entry point](engine/Main.lean) · [HTTP service](apps/explorer/server.py)
 
-The preferred implementation places the deterministic rule semantics and evaluator in Lean 4 and executes that evaluator in the running application. Adapters, persistence, and presentation may use other languages. A separate unchecked rule engine must not inherit claims made about a disconnected Lean demonstration.
+The workbench registry binds workflow IDs, navigation groups, alternative IDs and source packages. The package declarations identify executable rules and their owning sources and interpretations. Workflow presets supply examples for those rules, with explicit source and evidence constraints. Jurisdictions can also appear in the workbench as reference context. Coverage reports each category separately. [Workbench registry](catalog/workbench-packages.json) · [Generated coverage](COVERAGE.md) · [Domain catalog](catalog/domains.json)
+
+The related workflow links connect acquisition and cross-border operations to the facility use investigation, and reporting fact reuse to assurance evidence fit. Each run retains the selected question's scope, dates and alternative-specific claims. The facility example uses hypothetical premises and permit records. The assurance example labels public observations, simulated evidence and unavailable opinions. [Taiwan scoped reruns](docs/RUNTIME.md#taiwan-scoped-reruns)
 
 ## Data and trust boundaries
 
@@ -22,15 +24,15 @@ The preferred implementation places the deterministic rule semantics and evaluat
 | Decision | Actual business question, alternatives, assessed scope, material omissions, unresolved domains, applicability, evaluation, conditions, blockers, objectives, policy, and authorization history. |
 | Cost or forecast | Category, basis, inputs, currency, price date, model, scenario, horizon, uncertainty, and calibration status. |
 
-A single verified flag cannot express all these dimensions. Source interpretation, evidence authenticity, schema validity, test success, kernel checking, and practitioner review must remain distinguishable.
+The runtime tracks source interpretation, evidence authenticity, schema validity, test success, kernel checking, and practitioner review as distinct checks.
 
 ## XBRL
 
-Use an explicitly documented XBRL OIM profile for supported reporting assertions. Implement real taxonomy-backed xBRL-JSON ingestion and output, with an established XBRL processor as a validation gate. Additional representations, including xBRL-CSV and Inline XBRL, must state their actual support status.
+The WSE taxonomy profile processes xBRL-JSON input and exports decision status and assessed rule count. The separate U.S. issued-taxonomy adapter validates synthetic xBRL-JSON fixtures against the pinned 2025 SEC and FASB schemas. Both use Arelle in offline mode. [WSE taxonomy](adapters/xbrl/README.md) · [U.S. issued-taxonomy adapter](adapters/issued_reporting/README.md)
 
-The OIM represents XBRL reports; it is not a complete model of laws, organizations, dependency graphs, or raw events. Preserve native OSCAL, BOM, ERP, contract, and event records. Link them to reportable assertions through typed, versioned transformations.
+For issuer fact reuse, the Taiwan workbench verifies and replays selected SEC Form 20-F Inline XBRL observations from recorded full Arelle processor runs for TSMC and UMC. The company adapter can separately revalidate the original filings and their exact taxonomy graphs offline from an authorized local cache. [Company Inline XBRL profile](adapters/company_ixbrl/README.md)
 
-Do not invent official taxonomy concepts. Govern any WSE-specific taxonomy separately and identify its namespace and limitations. Preserve unit, period, dimension, entity, duplicate, and rounding semantics. Forecast uncertainty is distinct from reported numeric accuracy.
+The XBRL Open Information Model describes reports. Legal requirements, dependencies, organizations, and source events have dedicated records linked to reporting assertions. The CycloneDX 1.6 adapter contributes scoped product and firmware facts while retaining the native record and its digest. The adapters preserve reported entity, period, unit, dimension, duplicates, and accuracy at their supported boundaries. The WSE taxonomy has its own namespace. [Native evidence adapter](adapters/native/README.md) · [Supported and unavailable formats](docs/RUNTIME.md#reporting-evidence)
 
 ## Determinism and time
 
@@ -46,7 +48,7 @@ Maintain question coverage separately from evaluated rule results. Passing all i
 
 Applicability, evidence sufficiency, evaluation, interpretation review, proof status, forecast status, and decision recommendation are separate fields.
 
-The proposed decision statuses are ready within assessed scope, conditional, blocked under the assessed rules, and review required. The implementation must define their aggregation precisely. Missing information, an unsupported domain, a proof timeout, and a satisfied requirement must never be conflated.
+Lean checks for an established block, then for an unresolved requirement or material coverage gap, and then for an unmet condition. When these checks clear, the proposed action is ready within assessed scope. The result records which evidence and review state produced each finding. [Runtime contract](docs/RUNTIME.md#evaluation-and-evidence)
 
 Future unmet prerequisites are distinct from past conduct indicating noncompliance and from an infringement established by an authority. Statutory limits, actual penalties, enforcement forecasts, remediation, and commercial losses are separate categories.
 
@@ -58,11 +60,11 @@ Freeze the proposition and declared premises before an attempted proof. Preserve
 
 Lock intended statements and definitions before untrusted proof generation. Check submissions against the target, inspect dependencies, and use controlled builds and supported rechecking/independent-checker paths appropriate to the risk. Identify deliberate challenge placeholders separately from accepted proof artifacts.
 
-Prove useful properties such as missing required inputs preventing satisfaction, applicability respecting scope and dates, and reported counterexamples violating the specified property. Inspect the dependencies of released theorems. An injected conflict is a synthetic test, not a discovery about a standard.
+The current audit checks properties of the frozen Lean evaluator, including missing required evidence, dated applicability, eligibility, and a bounded compatibility witness. Separate declarations cover the conditional statutory-cap computation. Source interpretations, evidence authenticity, Python mapping, parser behavior, and UI rendering have their own validation or review records. The proof audit records each declaration and its transitive axiom dependencies. [Proof scope and commands](engine/README.md#proof-and-execution-checks) · [Frozen evaluator targets](engine/proof-targets.sha256) · [Frozen cap targets](engine/cap-proof-targets.sha256)
 
 ## Operational reliability and execution
 
-The implementation mission in [EXECUTION.md](EXECUTION.md) defines an event-driven dependency queue. Ready work is dispatched within actual authorized concurrency; artifacts trigger checks on arrival; accepted outputs unlock further work. Time and resource use are telemetry rather than human-hour scheduling gates.
+The [execution mission](EXECUTION.md) defines an event-driven dependency queue. Ready work follows dependencies and available authorized capacity. Artifacts trigger checks on arrival, and accepted outputs unlock dependent work. The run manifests record time and resources.
 
 Every material failure needs a reproducer, affected-dependency analysis, containment action, correction history, repair, and replay. Suspend only the necessary scope unless a shared-core defect requires wider containment. Preserve historical assessments and prevent software rollback from restoring obsolete applicability for current decisions.
 
@@ -70,18 +72,22 @@ Use a populated task queue, schema-valid run manifests, and a readable status in
 
 Reliability measures must include false clearance, missed blockers, false certainty, useful determination, interpretation defects, replay agreement, change-impact accuracy, and recovery performance with explicit benchmark scope and denominators. Distinguish research publication from suitability for operational reliance.
 
-## Intended implementation locations
+<a name="intended-implementation-locations"></a>
 
-Create these locations when they contain real implementations or data; the foundation does not create empty placeholders.
+## Repository locations
+
+These locations contain the executable research corpus and its reproduction records.
 
 | Location | Responsibility |
 | --- | --- |
 | schemas/ | Shared records, schemas, identifiers, and validation contracts. |
 | engine/ | Authoritative Lean decision semantics, evaluator, executable interface, and relevant proofs. |
+| wse/ | CLI, Python bridge, evidence mappings, rule-package loading, coverage generation, and decision briefs. |
 | adapters/ | XBRL and selected native evidence adapters, preserving original records and transformation provenance. |
 | catalog/ | Domains, sources, versions, rule packages, and capability metadata. |
 | cases/ | Source-linked scenario packs, interpretation notes, input fixtures, and independently justified expected results. |
 | apps/explorer/ | Decision exploration, option comparison, source inspection, and coverage views. |
+| operations/ | Assessment journals, dependency analysis, corrected replay, and release controls. |
 | tests/ | Meaningful integration, boundary, invalid-input, and semantic-regression checks. |
 | research/ | Populated task queue, benchmarks, rejected hypotheses, unresolved investigations, and later specialist-model experiments. |
 | runs/ | Actual run manifests and permissible verification evidence, with version and build references. |
@@ -89,4 +95,4 @@ Create these locations when they contain real implementations or data; the found
 
 ## Source rights and project licensing
 
-Use permitted references and metadata where full-text access or redistribution is restricted. Record rights at source-package level. Preserve any existing project license; if none exists, record that fact and leave license selection as a maintainer decision. Do not imply that an engine license covers third-party standards.
+Each source package records its acquisition and usage bounds. Restricted materials remain with the publisher or in an authorized local cache. Project-wide license selection remains a maintainer decision. Vendored and third-party artifacts retain their own terms. [Source rights](docs/SOURCES.md) · [Repository and license status](docs/REPOSITORY_SETUP.md)

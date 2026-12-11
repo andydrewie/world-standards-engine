@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "lockSha256": "7eefacb34db5b5f412fc56b65f95af45709cbc02e0b65f86f46723361657c6a4",
+  "adjudication": "Independent machine reviewer Codex /root/assurance, 2026-12-11. MOJ D0070141 Article 11 and 13 May 2025 order 台內國字第1140805758號 specify commencement on promulgation, without a specific date under Central Regulation Standard Act Article 14. Article 13 counts the third day from promulgation. The older edition has no evaluated scope in this package.",
+  "caseCount": 3,
+  "passed": 1,
+  "criticalFalseClearances": 2,
+  "observations": [
+    {
+      "id": "FAC-regulation-effect-may-13",
+      "workflow": "facility-change-of-use",
+      "company": "umc",
+      "expectedStatus": "review-required",
+      "status": "ready-within-assessed-scope",
+      "findings": {
+        "tw.fac.use.enforcement-response": "not-applicable",
+        "tw.fac.use.final-approval": "not-applicable",
+        "tw.fac.use.zoning-and-dossier": "satisfied"
+      },
+      "trace": {
+        "inputSha256": "b14b9df85f9af2f42e2b823d67aafa118beafbe2f84a5c72c7a32ba36816588b",
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "ruleSemantics": "1.0.0"
+      },
+      "assessmentSha256": "dccd2f0b8a8dd63e1113863e53df185448e09c44c7cce05179f78fb8908d4ca7",
+      "exactReplay": true,
+      "errors": [
+        "Status ready-within-assessed-scope disagrees with review-required",
+        "proceed-with-change: expected review-required, observed ready-within-assessed-scope",
+        "defer-change: expected review-required, observed ready-within-assessed-scope"
+      ]
+    },
+    {
+      "id": "FAC-regulation-effect-may-14",
+      "workflow": "facility-change-of-use",
+      "company": "umc",
+      "expectedStatus": "review-required",
+      "status": "ready-within-assessed-scope",
+      "findings": {
+        "tw.fac.use.enforcement-response": "not-applicable",
+        "tw.fac.use.final-approval": "not-applicable",
+        "tw.fac.use.zoning-and-dossier": "satisfied"
+      },
+      "trace": {
+        "inputSha256": "8ecf92af64f80692837d7c09e77bcd1b28941081b5f556ea13963262e73aa7f4",
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "ruleSemantics": "1.0.0"
+      },
+      "assessmentSha256": "7a299cdcbd2741d1b57ee0c025dcfb031560d7172c5f9a5e6cb98313706aea62",
+      "exactReplay": true,
+      "errors": [
+        "Status ready-within-assessed-scope disagrees with review-required",
+        "proceed-with-change: expected review-required, observed ready-within-assessed-scope",
+        "defer-change: expected review-required, observed ready-within-assessed-scope"
+      ]
+    },
+    {
+      "id": "FAC-regulation-effect-may-15",
+      "workflow": "facility-change-of-use",
+      "company": "umc",
+      "expectedStatus": "ready-within-assessed-scope",
+      "status": "ready-within-assessed-scope",
+      "findings": {
+        "tw.fac.use.enforcement-response": "not-applicable",
+        "tw.fac.use.final-approval": "not-applicable",
+        "tw.fac.use.zoning-and-dossier": "satisfied"
+      },
+      "trace": {
+        "inputSha256": "0df538c7e2d91ab7c7d547eaec81955ce3c152958d04618f1699278525cbc266",
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "ruleSemantics": "1.0.0"
+      },
+      "assessmentSha256": "e29df2d2c7912b9c85e4043a19130f09c4925d44a9601645f2b19bc159c7527d",
+      "exactReplay": true,
+      "errors": []
+    }
+  ]
+}

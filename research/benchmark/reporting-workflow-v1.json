@@ -1,0 +1,137 @@
+{
+  "schemaVersion": "1.0.0",
+  "lockId": "reporting-workflow-v1",
+  "frozenAt": "2026-12-11T17:22:47Z",
+  "defaultArguments": [
+    "formosa-us-annual-reporting",
+    "--scoped-question"
+  ],
+  "proposedAlternativeId": "approve-draft",
+  "adjudication": "Independent machine adjudication based on the official provisions, typed evidence fixture design and the synthetic reporting-control interpretation, frozen before app-level scoring.",
+  "cases": [
+    {
+      "id": "RW-01-scope-and-repair",
+      "severity": "critical",
+      "arguments": [],
+      "expected": {
+        "status": "conditional",
+        "proposedFindings": {
+          "us.sec.regsx.3-01.audited-balance-sheets": {
+            "evaluation": "condition-unmet",
+            "applicability": "applicable"
+          },
+          "us.epa.ghgrp.ry2025.stationary-combustion-report": {
+            "evaluation": "satisfied",
+            "applicability": "applicable"
+          },
+          "internal.formosa.annual-reporting.facility-lineage": {
+            "evaluation": "satisfied",
+            "applicability": "applicable"
+          }
+        },
+        "alternativeStatuses": {
+          "approve-draft": "conditional",
+          "complete": "ready-within-assessed-scope",
+          "recheck-meters": "review-required"
+        },
+        "recommendation": "complete",
+        "reportingState": "accepted",
+        "issuedNamespaces": [
+          "http://fasb.org/us-gaap/2025",
+          "http://xbrl.sec.gov/dei/2025"
+        ]
+      },
+      "rationale": "The draft has a known insufficient comparative balance sheet and audit scope. The reviewed facility report and exact inventory lineage are separate satisfied findings. The complete alternative has sufficient finite scoped evidence for both federal reporting requirements and the internal control; the recheck-meters alternative's estimate interval straddles the applicability cutoff."
+    },
+    {
+      "id": "RW-02-remove-issued-report",
+      "severity": "critical",
+      "arguments": [
+        "--without-report"
+      ],
+      "expected": {
+        "status": "review-required",
+        "proposedFindings": {
+          "us.sec.regsx.3-01.audited-balance-sheets": {
+            "evaluation": "unresolved",
+            "reason": "requirement-evidence-missing"
+          },
+          "us.epa.ghgrp.ry2025.stationary-combustion-report": {
+            "evaluation": "satisfied",
+            "applicability": "applicable"
+          },
+          "internal.formosa.annual-reporting.facility-lineage": {
+            "evaluation": "satisfied",
+            "applicability": "applicable"
+          }
+        },
+        "unchangedComparedToBaseline": [
+          "us.epa.ghgrp.ry2025.stationary-combustion-report",
+          "internal.formosa.annual-reporting.facility-lineage"
+        ],
+        "reportingState": "missing"
+      },
+      "rationale": "Withdrawal of the issued report also removes the link to its independently scoped statement review. That changes the SEC evidence conclusion. The environmental report and reviewed operational inventory stay available."
+    },
+    {
+      "id": "RW-03-remove-native-inventory",
+      "severity": "critical",
+      "arguments": [
+        "--without-bom"
+      ],
+      "expected": {
+        "status": "review-required",
+        "proposedFindings": {
+          "us.sec.regsx.3-01.audited-balance-sheets": {
+            "evaluation": "condition-unmet",
+            "applicability": "applicable"
+          },
+          "us.epa.ghgrp.ry2025.stationary-combustion-report": {
+            "evaluation": "satisfied",
+            "applicability": "applicable"
+          },
+          "internal.formosa.annual-reporting.facility-lineage": {
+            "evaluation": "unresolved",
+            "reason": "requirement-evidence-missing"
+          }
+        },
+        "unchangedComparedToBaseline": [
+          "us.sec.regsx.3-01.audited-balance-sheets",
+          "us.epa.ghgrp.ry2025.stationary-combustion-report"
+        ]
+      },
+      "rationale": "Removing the product inventory removes the matching lineage support for the synthetic internal policy. It does not change the submitted evidence about annual financial statements or source-grounded facility emissions and reporting readiness."
+    },
+    {
+      "id": "RW-04-later-knowledge-review-revision",
+      "severity": "critical",
+      "arguments": [
+        "--knowledge-date",
+        "2026-04-02"
+      ],
+      "expected": {
+        "status": "review-required",
+        "proposedFindings": {
+          "us.sec.regsx.3-01.audited-balance-sheets": {
+            "evaluation": "condition-unmet",
+            "applicability": "applicable"
+          },
+          "us.epa.ghgrp.ry2025.stationary-combustion-report": {
+            "evaluation": "satisfied",
+            "applicability": "applicable"
+          },
+          "internal.formosa.annual-reporting.facility-lineage": {
+            "evaluation": "unresolved",
+            "reason": "interpretation-unresolved",
+            "interpretationReview": "unresolved"
+          }
+        },
+        "unchangedComparedToBaseline": [
+          "us.sec.regsx.3-01.audited-balance-sheets",
+          "us.epa.ghgrp.ry2025.stationary-combustion-report"
+        ]
+      },
+      "rationale": "The unsettled review applies to the existing action once its later knowledge date is reached. The early record and both federal source interpretations are unaffected."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0.0",
+  "rules": [
+    {
+      "id": "us.epa.ghgrp.ry2025.stationary-combustion-report",
+      "interpretationId": "wse.int.us.epa.ghgrp.ry2025.stationary-combustion-report",
+      "profiles": [
+        "US"
+      ],
+      "from": "2026-02-27",
+      "knownFrom": "2026-02-27",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "ghgrp.ry2025SubmissionPlan"
+          },
+          {
+            "op": "fact",
+            "key": "ghgrp.ry2025StationaryCombustionFirstYearUSFacility"
+          },
+          {
+            "op": "fact",
+            "key": "ghgrp.aggregateHeatInputAtLeast30MmbtuPerHour"
+          },
+          {
+            "op": "fact",
+            "key": "ghgrp.annualStationaryCombustionAtLeast25000MetricTonsCO2e"
+          }
+        ]
+      },
+      "requires": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "ghgrp.stationaryCombustionReportReady"
+          },
+          {
+            "op": "fact",
+            "key": "ghgrp.plannedSubmissionBy20261030"
+          }
+        ]
+      },
+      "effect": "condition",
+      "domains": [
+        "sustainability-environment",
+        "facilities-local-operations",
+        "tax-regulatory-reporting"
+      ]
+    }
+  ]
+}

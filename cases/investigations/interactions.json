@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "id": "wse.interaction.release-artifact-contract",
+      "type": "conditional-compatibility",
+      "question": "Can inventory for the earlier revision support the revised customer's release packet?",
+      "provisions": ["Fictional Aurora Release Schedule § 2.1", "CycloneDX 1.6 root component, dependency and hash fields"],
+      "hypothesis": "An inventory of the product family may be enough after a hardware or firmware substitution.",
+      "scope": "A fictional customer, the same release agreement, and the exact revision and proposed binary digest.",
+      "formalization": "contract.customer.release-evidence evaluates a supported native digest assertion together with the scoped supplier approval input.",
+      "outcome": "Rejected as an unconditional reuse proposition. An exact match supports the native component of the requirement. A different scoped digest defeats it. Out-of-scope inventory leaves it unresolved.",
+      "benchmarkCases": ["P-18-cross-domain-release-ready", "P-19-cross-domain-bom-mismatch"],
+      "review": "Independent machine benchmark. Practitioner review pending."
+    },
+    {
+      "id": "wse.interaction.xbrl-contract",
+      "type": "conditional-compatibility",
+      "question": "Can the approval assertion carried in the internal XBRL report satisfy the customer evidence condition?",
+      "provisions": ["Fictional Aurora Release Schedule § 2.2", "WSE SupplierApprovalPresent taxonomy concept"],
+      "hypothesis": "The structured report permits reuse of a scoped approval assertion during release review.",
+      "scope": "Valid WSE taxonomy, matching reporting entity, product revision and period, and reviewed approval record for the expected supplier linked to the exact report digest and fact ID.",
+      "formalization": "The mapping supplies xbrl.supplier.approved only when the structured assertion is usable and its supporting reference matches.",
+      "outcome": "Evidence supplies an independent component of the fictional contract gate. The BOM alone is insufficient. A missing report or support record leaves the fact unresolved.",
+      "benchmarkCases": ["P-18-cross-domain-release-ready", "P-20-cross-domain-supplier-approval-unknown"],
+      "review": "Independent machine benchmark for rule behavior, with separate application mapping tests. Practitioner review pending."
+    },
+    {
+      "id": "wse.interaction.fcc-contract",
+      "type": "independent-mandatory-constraints",
+      "question": "Does customer readiness remove the need to have in-scope equipment authorization?",
+      "provisions": ["47 CFR § 15.101(a), Class A table row", "47 CFR § 2.803", "Fictional Aurora Release Schedule § 2"],
+      "hypothesis": "Customer acceptance or a conditional offer authorizes ordinary shipment before product authorization.",
+      "scope": "An in-scope Class A product initiating ordinary U.S. marketing with no established exemption or limited permission.",
+      "formalization": "The FCC block and contractual condition evaluate separately. The mandatory block persists if contract evidence is present or conflicting.",
+      "outcome": "Rejected apparent substitution of legal and contractual routes. Retaining an authorized configuration or obtaining scoped authorization affects the FCC finding. A favorable customer record or planning cost cannot cure the regulatory block.",
+      "benchmarkCases": ["P-07-fcc-no-authorization", "P-10-fcc-permitted-prior-authorization-activity", "P-21-regulatory-block-with-contract-conflict"],
+      "review": "Independent machine benchmark. Practitioner review pending."
+    },
+    {
+      "id": "wse.interaction.cra-firmware-date",
+      "type": "dated-conditional-obligation",
+      "question": "Can the project treat every CRA obligation as switching on by the same date?",
+      "provisions": ["Regulation (EU) 2024/2847 Articles 3(30), 13(4), 69(2)–(3), 71(2)"],
+      "hypothesis": "A single activation date and one flag could model the CRA.",
+      "scope": "Article 13(4) inclusion for a covered first placement and separately assessed application or transition facts. Article 14 remains outside the executable rule.",
+      "formalization": "The reporting and transition references appear in the interpretation and decision coverage; only the Art. 13(4) operative date and modeled applicability affect that finding.",
+      "outcome": "Rejected. The ordinary Article 13 date and the earlier Article 14 date differ. Moving the release from 10 to 11 December 2027 changes the required evidence for the scoped Article 13 finding.",
+      "benchmarkCases": ["P-01-cra-day-before", "P-02-cra-first-effective-day", "P-05-cra-substantial-modification-judgment", "P-06-cra-earlier-reporting-coverage-gap"],
+      "review": "Independent machine benchmark. Practitioner review pending."
+    },
+    {
+      "id": "wse.interaction.commercial-privacy",
+      "type": "independent-mandatory-constraints",
+      "question": "Can commercial readiness for a service supply chain resolve processor-contract obligations?",
+      "provisions": ["Regulation (EU) 2016/679 Article 28(3), (9)", "Fictional Aurora Release Schedule § 2"],
+      "hypothesis": "An approved commercial supplier may be authorized to process the buyer's personal data.",
+      "scope": "A fictional combined release and diagnostics scenario with independently established GDPR scope and processor role.",
+      "formalization": "The processor instrument and release-evidence gates evaluate separately.",
+      "outcome": "Rejected. The synthetic release evidence can be satisfied while processing remains conditional. A reviewed electronic Article 28 instrument is a supported alternative.",
+      "benchmarkCases": ["P-14-gdpr-electronic-instrument", "P-22-contract-satisfied-privacy-prerequisite-open"],
+      "review": "Independent machine benchmark. Practitioner review pending."
+    },
+    {
+      "id": "wse.interaction.processor-fine-tier",
+      "type": "rejected-apparent-dependency",
+      "question": "Can a proposed action missing its Article 28 instrument populate a maximum fine under Article 83(5)?",
+      "provisions": ["Regulation (EU) 2016/679 Articles 28(3), 83(3), 83(4)(a), and 83(5)"],
+      "hypothesis": "Every unresolved GDPR requirement triggers the upper-tier formula.",
+      "scope": "A planned processor arrangement and a separate hypothetical Article 83(5) infringement calculation.",
+      "formalization": "The calculator requires explicit qualifying-infringement, undertaking, preceding-year turnover and aggregation facts. It does not consume a prerequisite failure as a qualifying infringement.",
+      "outcome": "Rejected. Article 28 is named in the lower tier. A proposed missing prerequisite is not an infringement decision, and an applicable statutory ceiling would still be distinct from an actual fine.",
+      "benchmarkCases": ["known-outside-article-83-5", "unresolved-current-infringement-tier"],
+      "review": "Independent machine benchmark. Practitioner review pending."
+    },
+    {
+      "id": "wse.interaction.tw.issuer-reporting-cycle",
+      "type": "dated-conditional-obligation",
+      "question": "Which report and approval controls change when a phase-one Taiwan issuer prepares its FY2026 filings?",
+      "provisions": ["FSC Securities Issuer Financial Report Regulations Articles 29 and 31", "FSC Public Company Annual Report Regulations Articles 7(2), 10-1 and 23(2)", "FSC 12 November 2025 applicability order"],
+      "hypothesis": "The prior-year financial filing controls and standalone sustainability report could serve as evidence for every later preparation decision.",
+      "scope": "The two documented Taiwan issuers, a FY2026 preparation cycle and separate action and knowledge dates. The December 2026 consultation is recorded as a draft.",
+      "formalization": "The dated application selects the locally operative rules and passes the proposed filing scope, fiscal-period assertions and missing controls to Lean. It preserves distinct dependencies for affected provisions.",
+      "outcome": "The next cycle adds electronic filing and an ISSB chapter with matched scope, board and assurance controls. An earlier knowledge date retains a historical evidence gap. The earlier evaluation replays and financial fact reuse remains independently assessable.",
+      "benchmarkCases": ["TW-TSMC-next-fiscal-reporting-cycle", "TW-UMC-next-fiscal-reporting-cycle", "TW-TSMC-prior-issuer-rules", "TW-UMC-prior-issuer-rules"],
+      "review": "Independent frozen workflow and replay checks. Exact local technical editions and practitioner review remain open."
+    },
+    {
+      "id": "wse.interaction.tw.issuer-financial-fact-reuse",
+      "type": "conditional-compatibility",
+      "question": "Can a verified FY2025 SEC Inline XBRL Assets fact support the issuer's scoped own-series analysis?",
+      "provisions": ["Issuer FY2025 Form 20-F consolidated statements and SEC Inline XBRL context records", "IFRS Accounting Taxonomy 2025 Assets concept", "SEC Inline XBRL currency units"],
+      "hypothesis": "An exact scoped accounting fact can be reused, and the currency role needs its own evidence because issuers also publish USD convenience amounts.",
+      "scope": "Selected consolidated balance-sheet instant, exact issuer CIK and TWD presentation currency. The decision concerns analytical reuse.",
+      "formalization": "Arelle verifies both original filings. The evidence mapper supplies a scoped claim only for the exact context and presentation currency. Lean evaluates that claim and retains contradictory evidence for review.",
+      "outcome": "The original TWD fact can support financial-only reuse. Different entities, periods, currencies or boundaries withhold support. Visible USD convenience amounts retain their separate disclosed role.",
+      "benchmarkCases": ["TW-TSMC-04-isolated-financial-reuse", "TW-UMC-04-isolated-financial-reuse", "TW-TSMC-convenience-asset-role", "TW-UMC-convenience-asset-role"],
+      "review": "Independent frozen workflow checks and Arelle original-document validation. Practitioner review pending."
+    },
+    {
+      "id": "wse.interaction.tw.issuer-sustainability-comparability",
+      "type": "rejected-apparent-dependency",
+      "question": "Can the published sustainability values form a like-for-like series alongside a reusable financial fact?",
+      "provisions": ["UMC 2025 Sustainability Report p. 214, sustainable-product revenue boundary note", "TSMC 2025 Sustainability Report, Scope 1 warming-potential methodology", "Issuer assurance statements and disclosed scope"],
+      "hypothesis": "The reported KPI name or emissions scope alone might be sufficient to align periods.",
+      "scope": "UMC FY2024 and FY2025 sustainable-product revenue and TSMC's disclosed change in Scope 1 warming-potential method. Actual published values remain evidence as reported.",
+      "formalization": "Versioned evidence records identify the disclosed entity boundary or method break. Lean evaluates financial reuse independently from the sustainability bridge prerequisite.",
+      "outcome": "A same-boundary or same-method bridge with suitable assurance scope is required for the wider comparison. The financial-only option remains available on matching evidence. The comparison carries no finding of infringement.",
+      "benchmarkCases": ["TW-TSMC-03-issued-financial-and-sustainability", "TW-UMC-03-issued-financial-and-sustainability", "TW-TSMC-08-changed-boundary", "TW-UMC-08-changed-boundary"],
+      "review": "Issuer disclosures checked against publisher originals. Independent frozen workflow checks passed. Practitioner review pending."
+    },
+    {
+      "id": "wse.interaction.tw.jp.installation-and-issuer-preparation",
+      "type": "independent-mandatory-constraints",
+      "question": "Does progress on Taiwan issuer preparation clear the scoped notice and waiting requirements for a hypothetical Japanese installation?",
+      "provisions": ["Japan Water Pollution Control Act Articles 5, 9 and 23", "Taiwan Securities and Exchange Act Articles 14-5 and 36", "Issuer evidence of JASM and USJC operations"],
+      "hypothesis": "One board proposal can require both domestic reporting preparation and separately scoped Japanese installation evidence.",
+      "scope": "A hypothetical installation by the identified local operator at JASM or USJC. Applicable facility route and competent authority remain explicit assumptions or evidence questions.",
+      "formalization": "The Lean run receives each alternative's Taiwan issuer and Japanese operator contexts and activity claims. A disputed shortening goes to review. The deferral removes the immediate installation activity.",
+      "outcome": "The wait or verified shortening governs the modeled installation independently of Taiwan reporting preparation. Deferral leaves the Japanese installation requirement inapplicable to that alternative while preserving future evidence needs.",
+      "benchmarkCases": ["TW-TSMC-11-hypothetical-disputed-shortening", "TW-UMC-11-hypothetical-disputed-shortening", "JP-WPCA-02-qualified-shortening", "JP-WPCA-05-substitute-route"],
+      "review": "Independent frozen rule and workflow checks. Legal, facility and issuer practitioner review pending."
+    },
+    {
+      "id": "wse.interaction.tw.acquisition-valuation-and-approval",
+      "type": "independent-mandatory-constraints",
+      "question": "Which valuation and approval findings change when the seller's relationship or the shareholder exception changes?",
+      "provisions": ["FSC Regulations Governing the Acquisition and Disposal of Assets by Public Companies Articles 9, 14 and 15"],
+      "hypothesis": "An approval exemption or an unresolved related-party status could clear all valuation checks.",
+      "scope": "Hypothetical direct purchases of existing Taiwan real property or operating equipment by a selected domestic public issuer under the 24 July 2025 edition.",
+      "formalization": "Lean evaluates Article 9 appraisal, Article 14 related-party valuation, and Article 15 approval as separate findings using their own predicates.",
+      "outcome": "Article 9 appraisal can apply to an unrelated seller. Article 14 valuation remains applicable when its own criteria hold and the documented group exception removes only shareholder approval.",
+      "benchmarkCases": ["WSE-024-I08-unresolved-counterparty", "WSE-024-I09-unrelated-property", "WSE-024-I10-documented-group-no-shareholders", "WSE-024-N08-approved-vs-appraised", "WSE-024-N09-appraised-vs-approved"],
+      "review": "Independent frozen workflow and threshold cases. Practitioner review pending."
+    },
+    {
+      "id": "wse.interaction.tw.acquisition-shareholder-reporting-basis",
+      "type": "rejected-apparent-dependency",
+      "question": "Which reported measure supplies the 10% shareholder-approval threshold for the hypothetical acquisition?",
+      "provisions": ["FSC Acquisition and Disposal Regulations Articles 15(5) and 35(1)", "FSC issuer financial reporting regulations Article 7", "FY2025 Taiwan parent-company-only reports and SEC Form 20-F consolidated reports"],
+      "hypothesis": "A verified SEC consolidated Assets fact could supply the Article 35 denominator.",
+      "scope": "A fictional NT$56 billion related-party real-property purchase by the selected Taiwan issuer using its latest qualifying separate-report assets in TWD.",
+      "formalization": "The evidence mapper selects the scoped issuer separate-report amount before the evaluator applies the 10% test and checks the group-exception evidence.",
+      "outcome": "The amount reaches the UMC shareholder threshold and falls below TSMC's. SEC consolidated amounts describe another reporting boundary and fall outside this denominator selection.",
+      "benchmarkCases": ["TW-RPA-06-assets-threshold-latest-individual", "WSE-024-I01-umc-baseline", "WSE-024-I02-tsmc-baseline"],
+      "review": "Independent source adjudication and frozen workflow checks. Practitioner review pending."
+    }
+  ]
+}

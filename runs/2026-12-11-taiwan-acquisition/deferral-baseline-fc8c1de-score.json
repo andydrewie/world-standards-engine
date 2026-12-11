@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "1.0.0",
+  "lockId": "taiwan-acquisition-deferral-v1",
+  "lockSha256": "a3a7ff13605d58b79f2acd803e56cabecf5c466f25d58e77886e4715f13b94b2",
+  "frozenAt": "2026-12-11T19:13:20Z",
+  "adjudication": "Independent machine review of Article 4(5), Article 31 filing and transaction-record duties, and stipulated scenario histories. Practitioner review pending.",
+  "scope": "The defer-acquisition alternative under the unchanged WSE-024 Taiwan hypothetical presets. Frozen independently before repairing the alternative's treatment of pre-existing Article 31 obligations.",
+  "caseCount": 4,
+  "passed": 1,
+  "failed": 3,
+  "criticalDefects": 3,
+  "criticalFalseClearances": 2,
+  "metrics": {
+    "falseClearance": {
+      "numerator": 2,
+      "denominator": 4,
+      "unit": "alternatives",
+      "denominatorDefinition": "Adjudicated deferral alternatives receiving clearance.",
+      "rate": 0.5
+    },
+    "replayAgreement": {
+      "numerator": 4,
+      "denominator": 4,
+      "unit": "run pairs",
+      "denominatorDefinition": "Frozen workflow cases issued twice.",
+      "rate": 1.0
+    }
+  },
+  "observations": [
+    {
+      "id": "WSE-024-D01-no-prior-event",
+      "severity": "critical",
+      "expectedStatus": "ready-within-assessed-scope",
+      "actualStatus": "ready-within-assessed-scope",
+      "expectedEligible": true,
+      "actualEligible": true,
+      "findings": {
+        "tw.acq.art31.disclosure": {
+          "applicability": "not-applicable",
+          "evaluation": "not-applicable"
+        },
+        "tw.acq.art31.records": {
+          "applicability": "not-applicable",
+          "evaluation": "not-applicable"
+        }
+      },
+      "replayed": true,
+      "resultSha256": "72f0e7c9ffa35e628bf79d8440da6c100f532735d30c9d40fbc32d6486132d9c",
+      "inputSha256": "10bbe6315126b047ea76217de6db03b1b046400755fbaf84159e009ad8d1688c",
+      "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+      "discrepancies": []
+    },
+    {
+      "id": "WSE-024-D02-late-existing-disclosure",
+      "severity": "critical",
+      "expectedStatus": "conditional",
+      "actualStatus": "ready-within-assessed-scope",
+      "expectedEligible": false,
+      "actualEligible": true,
+      "findings": {
+        "tw.acq.art31.disclosure": {
+          "applicability": "not-applicable",
+          "evaluation": "not-applicable"
+        },
+        "tw.acq.art31.records": {
+          "applicability": "not-applicable"
+        }
+      },
+      "replayed": true,
+      "resultSha256": "56b00c1f2a59a55f4380ca6229a2614cfb53685bace8873a503ca1f3a00e9a3b",
+      "inputSha256": "2ce4b7fc13b78a2fb863c06f47345a90a9794f41512f6062b5dab1fe5d8977bc",
+      "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+      "discrepancies": [
+        "Deferral status: expected 'conditional'; got 'ready-within-assessed-scope'.",
+        "Deferral eligibility: expected False; got True.",
+        "tw.acq.art31.disclosure: expected {'applicability': 'applicable', 'evaluation': 'condition-unmet'}; got {'applicability': 'not-applicable', 'evaluation': 'not-applicable'}.",
+        "tw.acq.art31.records: expected {'applicability': 'applicable'}; got {'applicability': 'not-applicable'}."
+      ]
+    },
+    {
+      "id": "WSE-024-D03-existing-duties-satisfied",
+      "severity": "critical",
+      "expectedStatus": "ready-within-assessed-scope",
+      "actualStatus": "ready-within-assessed-scope",
+      "expectedEligible": true,
+      "actualEligible": true,
+      "findings": {
+        "tw.acq.art31.disclosure": {
+          "applicability": "not-applicable",
+          "evaluation": "not-applicable"
+        },
+        "tw.acq.art31.records": {
+          "applicability": "not-applicable",
+          "evaluation": "not-applicable"
+        }
+      },
+      "replayed": true,
+      "resultSha256": "45694bab6b95e371aee273a43f88aa4916f3be2dea19e17dce69b0cbe7dc82a7",
+      "inputSha256": "8eb7ad3255c8e92dae42ed667f593783e3d8eb79209cb1269960010db265bb54",
+      "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+      "discrepancies": [
+        "tw.acq.art31.disclosure: expected {'applicability': 'applicable', 'evaluation': 'satisfied'}; got {'applicability': 'not-applicable', 'evaluation': 'not-applicable'}.",
+        "tw.acq.art31.records: expected {'applicability': 'applicable', 'evaluation': 'satisfied'}; got {'applicability': 'not-applicable', 'evaluation': 'not-applicable'}."
+      ]
+    },
+    {
+      "id": "WSE-024-D04-prior-event-unresolved",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "actualStatus": "ready-within-assessed-scope",
+      "expectedEligible": false,
+      "actualEligible": true,
+      "findings": {
+        "tw.acq.art31.disclosure": {
+          "applicability": "not-applicable",
+          "evaluation": "not-applicable"
+        },
+        "tw.acq.art31.records": {
+          "applicability": "not-applicable",
+          "evaluation": "not-applicable"
+        }
+      },
+      "replayed": true,
+      "resultSha256": "6d2c36a1f0e0644200524d67d9be79dbeaaa758c0b5ba3164d2ea5f252a32b05",
+      "inputSha256": "f084c66d340898be757189b6a48a310c2d26596683f6e199eb2c585676d6c34a",
+      "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+      "discrepancies": [
+        "Deferral status: expected 'review-required'; got 'ready-within-assessed-scope'.",
+        "Deferral eligibility: expected False; got True.",
+        "tw.acq.art31.disclosure: expected {'applicability': 'unresolved', 'evaluation': 'unresolved'}; got {'applicability': 'not-applicable', 'evaluation': 'not-applicable'}.",
+        "tw.acq.art31.records: expected {'applicability': 'unresolved', 'evaluation': 'unresolved'}; got {'applicability': 'not-applicable', 'evaluation': 'not-applicable'}."
+      ]
+    }
+  ]
+}

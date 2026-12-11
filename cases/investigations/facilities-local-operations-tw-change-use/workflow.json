@@ -1,0 +1,150 @@
+{
+  "workflow": {
+    "id": "facility-change-of-use",
+    "en": "Facility change of use",
+    "zh-Hant": "建築物變更使用",
+    "proposed": "proceed-with-change",
+    "variants": [
+      "baseline",
+      "small-scale-exempt",
+      "exemption-unresolved",
+      "operation-started"
+    ],
+    "gaps": {
+      "en": "This hypothetical New Taipei case covers a single whole-floor C-2 to G-2 use change in a specified commercial zone. Other districts, authorities, physical works, permits, site-specific review and actual private records require separate evidence. Practitioner review is pending.",
+      "zh-Hant": "本新北市假設案例涵蓋指定商業區內整層 C-2 變更為 G-2；其他分區、主管機關、工程、許可、個案檢討與實際內部文件仍須另行取證。專業審查待完成。"
+    },
+    "inputFields": [
+      {
+        "id": "proposedUse",
+        "label": {
+          "en": "Proposed use",
+          "zh-Hant": "預計用途"
+        },
+        "options": [
+          {
+            "value": "office",
+            "label": {
+              "en": "General office (G-2)",
+              "zh-Hant": "一般辦公室（G-2）"
+            }
+          },
+          {
+            "value": "warehouse",
+            "label": {
+              "en": "Retain warehouse (C-2)",
+              "zh-Hant": "維持倉庫（C-2）"
+            }
+          }
+        ]
+      },
+      {
+        "id": "permitRecord",
+        "label": {
+          "en": "Simulated permit evidence",
+          "zh-Hant": "許可證據（假設）"
+        },
+        "options": [
+          {
+            "value": "missing",
+            "label": {
+              "en": "Final approval record unavailable",
+              "zh-Hant": "未取得最終核准文件"
+            }
+          },
+          {
+            "value": "issued",
+            "label": {
+              "en": "Matched final approval issued",
+              "zh-Hant": "已核發同址最終核准"
+            }
+          },
+          {
+            "value": "construction-consent",
+            "label": {
+              "en": "Interim construction consent only",
+              "zh-Hant": "僅有施工同意文件"
+            }
+          },
+          {
+            "value": "wrong-building",
+            "label": {
+              "en": "Final approval for another building",
+              "zh-Hant": "其他建築物的最終核准"
+            }
+          },
+          {
+            "value": "not-issued",
+            "label": {
+              "en": "Confirmed no final approval issued",
+              "zh-Hant": "確認尚未核發最終核准"
+            }
+          }
+        ]
+      },
+      {
+        "id": "siteJurisdiction",
+        "label": {
+          "en": "Site authority",
+          "zh-Hant": "場址主管機關"
+        },
+        "options": [
+          {
+            "value": "new-taipei",
+            "label": {
+              "en": "Ordinary New Taipei City authority",
+              "zh-Hant": "新北市一般主管機關"
+            }
+          },
+          {
+            "value": "unsupported",
+            "label": {
+              "en": "Outside the reviewed authority",
+              "zh-Hant": "超出已檢視主管機關範圍"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "labels": {
+    "baseline": [
+      "500 m² floor, final approval missing",
+      "500 平方公尺，最終核准未提供"
+    ],
+    "small-scale-exempt": [
+      "499 m² floor with planning confirmation",
+      "499 平方公尺，已確認土地容許使用"
+    ],
+    "exemption-unresolved": [
+      "Floor area unverified",
+      "樓地板面積待確認"
+    ],
+    "operation-started": [
+      "Prior operation and corrective order",
+      "已變更使用並收到改正命令"
+    ],
+    "proceed-with-change": [
+      "Proceed with selected building use",
+      "依選定類組使用"
+    ],
+    "defer-change": [
+      "Defer the proposed use change",
+      "暫緩變更用途"
+    ]
+  },
+  "actions": {
+    "tw.fac.use.zoning-and-dossier": [
+      "Confirm permitted land use and the applicable building review with the responsible City offices.",
+      "向主管機關確認土地容許使用及適用的建築檢討項目。"
+    ],
+    "tw.fac.use.final-approval": [
+      "Confirm exemption evidence or obtain a final City changed-use approval for this floor and use before operating.",
+      "確認免辦依據，或於變更使用前取得適用於該樓層及用途的市府最終核准。"
+    ],
+    "tw.fac.use.enforcement-response": [
+      "Obtain closure evidence for the dated corrective order and follow the authority’s deadline.",
+      "依主管機關指定期限辦理並取得該改正命令的結案證明。"
+    ]
+  }
+}

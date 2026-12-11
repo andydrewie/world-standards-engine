@@ -1,0 +1,570 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tsmc",
+  "ticker": "2330",
+  "issuerJurisdiction": "TW",
+  "label": {
+    "en": "Taiwan Semiconductor Manufacturing Company Limited",
+    "zh-TW": "台灣積體電路製造股份有限公司"
+  },
+  "cik": "0001046179",
+  "homeEntityId": "tsmc-taiwan-issuer",
+  "fiscalYear": 2025,
+  "reportingCurrency": "TWD",
+  "consolidatedFinancialBoundaryId": "tsmc-financial-consolidated",
+  "issuerIdentity": {
+    "kind": "company-disclosed",
+    "listedCode": "2330",
+    "seat": "Hsinchu, Taiwan",
+    "secSource": {
+      "sourceId": "tsmc-20f-fy2025",
+      "sourceVersion": "1.0.0",
+      "locator": "Cover and Item 9.A"
+    },
+    "taiwanSource": {
+      "sourceId": "tsmc-taiwan-annual-fy2025-en",
+      "sourceVersion": "1.0.0",
+      "locator": "Contact information and 4.1 Capital and Shares"
+    }
+  },
+  "filing": {
+    "cik": "0001046179",
+    "form": "20-F",
+    "accession": "0001628280-26-025362",
+    "filedAt": "2026-04-16",
+    "fiscalPeriod": {
+      "start": "2025-01-01",
+      "end": "2025-12-31"
+    },
+    "accountingBasis": "IFRS Accounting Standards as issued by the IASB",
+    "sourceId": "tsmc-20f-fy2025",
+    "sourceVersion": "1.0.0",
+    "entrypoint": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+    "extensionNamespace": "http://www.tsmc.com/20251231",
+    "ifrsTaxonomyNamespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+    "presentationCurrency": "TWD",
+    "secSubmissionsUrl": "https://data.sec.gov/submissions/CIK0001046179.json",
+    "issuerCikScheme": "http://www.sec.gov/CIK",
+    "defaultFiscalRevenueFactId": "f-232"
+  },
+  "paidInCapital": {
+    "kind": "company-disclosed",
+    "value": "259325245000",
+    "unit": "TWD",
+    "date": "2025-12-31",
+    "precisionTwd": 1000,
+    "source": {
+      "sourceId": "tsmc-taiwan-annual-fy2025-zh",
+      "sourceVersion": "1.0.0",
+      "locator": "財務狀況與經營結果之檢討分析：民國 114 年底股本 259,325,245 千元。資本及股份表另列 114/11 股本 259,325,245,210 元。"
+    }
+  },
+  "sources": [
+    {
+      "id": "tsmc-20f-fy2025",
+      "version": "1.0.0",
+      "title": "TSMC 2025 Form 20-F",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+      "kind": "sec-filing",
+      "language": "en",
+      "content": {
+        "sha256": "cd2c71eda6a2ddd129e033860dbfc2f22668208fa5ad632befd63bee526bd908",
+        "sizeBytes": 10355930
+      },
+      "acquiredOn": "2026-12-11",
+      "cacheFile": "tsmc-20f.raw",
+      "knownBy": "2026-04-16",
+      "rights": "Public SEC issuer filing. Record identifiers and selected factual XBRL assertions. Public access does not license the issuer document, images or third-party taxonomy bytes for redistribution.",
+      "publicationDate": "2026-04-16",
+      "publicationDateBasis": "SEC data API filingDate",
+      "publisher": "SEC EDGAR; issuer submission"
+    },
+    {
+      "id": "tsmc-taiwan-annual-fy2025-en",
+      "version": "1.0.0",
+      "title": "TSMC 2025 Annual Report",
+      "url": "https://investor.tsmc.com/sites/ir/annual-report/2025/2025%20TSMC%20Annual%20Report.E.pdf",
+      "kind": "issuer-annual-report",
+      "language": "en",
+      "content": {
+        "sha256": "3fb7ae4ad972aa2bc6e45bb36635152ad89d52f4a7165f389bcb94eeb54a6abd",
+        "sizeBytes": 6888808
+      },
+      "acquiredOn": "2026-12-11",
+      "cacheFile": "tsmc-annualpdf.raw",
+      "knownBy": "2026-12-11",
+      "rights": "Public issuer publication. Record identifiers, independently written summaries, and selected factual values with attribution. Publisher report bytes are not redistributed.",
+      "publisher": "Taiwan Semiconductor Manufacturing Company Limited"
+    },
+    {
+      "id": "tsmc-sustainability-fy2025-en",
+      "version": "1.0.0",
+      "title": "TSMC 2025 Sustainability Report",
+      "url": "https://esg.tsmc.com/file/public/2025-TSMC-Sustainability-Report-e.pdf",
+      "kind": "issuer-sustainability-report",
+      "language": "en",
+      "content": {
+        "sha256": "98a4f939d0a437d4253e81713bd7590f1487b8ce40af4847e0b72bb676716783",
+        "sizeBytes": 21714333
+      },
+      "acquiredOn": "2026-12-11",
+      "cacheFile": "tsmc-2025-esg.raw",
+      "knownBy": "2026-12-11",
+      "rights": "Public issuer publication. Record identifiers, independently written summaries, and selected factual values with attribution. Publisher report bytes are not redistributed.",
+      "publisher": "Taiwan Semiconductor Manufacturing Company Limited"
+    },
+    {
+      "id": "tsmc-taiwan-annual-fy2025-zh",
+      "version": "1.0.0",
+      "title": "台積公司 114 年度年報",
+      "url": "https://investor.tsmc.com/sites/ir/annual-report/2025/2025%20TSMC%20Annual%20Report.C.pdf",
+      "kind": "issuer-annual-report",
+      "language": "zh-TW",
+      "content": {
+        "sha256": "7cbf779114d4825f7f8d260eba3f00dea2390fbb2e9e2abdf58100fc5a4e7504",
+        "sizeBytes": 7006132
+      },
+      "acquiredOn": "2026-12-11",
+      "cacheFile": "tsmc-annual-zh-pdf.raw",
+      "knownBy": "2026-12-11",
+      "rights": "Public issuer publication. Record identifiers, independently written summaries, and selected factual values with attribution. Publisher report bytes are not redistributed.",
+      "publisher": "Taiwan Semiconductor Manufacturing Company Limited"
+    },
+    {
+      "id": "tsmc-sustainability-fy2025-zh",
+      "version": "1.0.0",
+      "title": "台積公司 114 年度永續報告書",
+      "url": "https://esg.tsmc.com/file/public/2025-TSMC-Sustainability-Report-c.pdf",
+      "kind": "issuer-sustainability-report",
+      "language": "zh-TW",
+      "content": {
+        "sha256": "25a09c5353af1ca510e8157cc8e6c9372ca371d7457312470c17ccacccbe8018",
+        "sizeBytes": 24885470
+      },
+      "acquiredOn": "2026-12-11",
+      "cacheFile": "tsmc-2025-esg-zh.raw",
+      "knownBy": "2026-12-11",
+      "rights": "Public issuer publication. Record identifiers, independently written summaries, and selected factual values with attribution. Publisher report bytes are not redistributed.",
+      "publisher": "Taiwan Semiconductor Manufacturing Company Limited",
+      "issuerStatedPublicationMonth": "2026-08",
+      "publicationDateBasis": "Issuer original-language report states the month. Exact PDF version is pinned by actual observation date."
+    }
+  ],
+  "financialFacts": [
+    {
+      "role": "comparable-prior-revenue",
+      "kind": "company-disclosed-inline-xbrl",
+      "entity": {
+        "scheme": "http://www.sec.gov/CIK",
+        "identifier": "0001046179"
+      },
+      "concept": {
+        "namespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+        "localName": "RevenueFromContractsWithCustomers"
+      },
+      "factId": "f-231",
+      "contextRef": "c-6",
+      "measure": {
+        "namespace": "http://www.xbrl.org/2003/iso4217",
+        "localName": "TWD"
+      },
+      "value": "2894307700000",
+      "sourceLexicalValue": "2,894,307.7",
+      "scale": 6,
+      "decimals": -5,
+      "period": {
+        "start": "2024-01-01",
+        "end": "2024-12-31"
+      },
+      "dimensions": [],
+      "boundaryId": "tsmc-financial-consolidated",
+      "source": {
+        "sourceId": "tsmc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Inline fact f-231 / context c-6"
+      },
+      "knownBy": "2026-04-16"
+    },
+    {
+      "role": "presentation-revenue",
+      "kind": "company-disclosed-inline-xbrl",
+      "entity": {
+        "scheme": "http://www.sec.gov/CIK",
+        "identifier": "0001046179"
+      },
+      "concept": {
+        "namespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+        "localName": "RevenueFromContractsWithCustomers"
+      },
+      "factId": "f-232",
+      "contextRef": "c-1",
+      "measure": {
+        "namespace": "http://www.xbrl.org/2003/iso4217",
+        "localName": "TWD"
+      },
+      "value": "3809054300000",
+      "sourceLexicalValue": "3,809,054.3",
+      "scale": 6,
+      "decimals": -5,
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "dimensions": [],
+      "boundaryId": "tsmc-financial-consolidated",
+      "source": {
+        "sourceId": "tsmc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Inline fact f-232 / context c-1"
+      },
+      "knownBy": "2026-04-16"
+    },
+    {
+      "role": "convenience-translation-revenue",
+      "kind": "company-disclosed-inline-xbrl",
+      "entity": {
+        "scheme": "http://www.sec.gov/CIK",
+        "identifier": "0001046179"
+      },
+      "concept": {
+        "namespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+        "localName": "RevenueFromContractsWithCustomers"
+      },
+      "factId": "f-233",
+      "contextRef": "c-1",
+      "measure": {
+        "namespace": "http://www.xbrl.org/2003/iso4217",
+        "localName": "USD"
+      },
+      "value": "121423500000",
+      "sourceLexicalValue": "121,423.5",
+      "scale": 6,
+      "decimals": -5,
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "dimensions": [],
+      "boundaryId": "tsmc-financial-consolidated",
+      "source": {
+        "sourceId": "tsmc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Inline fact f-233 / context c-1"
+      },
+      "knownBy": "2026-04-16"
+    },
+    {
+      "role": "issued-capital",
+      "kind": "company-disclosed-inline-xbrl",
+      "entity": {
+        "scheme": "http://www.sec.gov/CIK",
+        "identifier": "0001046179"
+      },
+      "concept": {
+        "namespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+        "localName": "IssuedCapital"
+      },
+      "factId": "f-198",
+      "contextRef": "c-3",
+      "measure": {
+        "namespace": "http://www.xbrl.org/2003/iso4217",
+        "localName": "TWD"
+      },
+      "value": "259325300000",
+      "sourceLexicalValue": "259,325.3",
+      "scale": 6,
+      "decimals": -5,
+      "period": {
+        "instant": "2025-12-31"
+      },
+      "dimensions": [],
+      "boundaryId": "tsmc-financial-consolidated",
+      "source": {
+        "sourceId": "tsmc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Inline fact f-198 / context c-3"
+      },
+      "knownBy": "2026-04-16"
+    },
+    {
+      "role": "presentation-assets",
+      "kind": "company-disclosed-inline-xbrl",
+      "entity": {
+        "scheme": "http://www.sec.gov/CIK",
+        "identifier": "0001046179"
+      },
+      "concept": {
+        "namespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+        "localName": "Assets"
+      },
+      "factId": "f-132",
+      "contextRef": "c-3",
+      "measure": {
+        "namespace": "http://www.xbrl.org/2003/iso4217",
+        "localName": "TWD"
+      },
+      "value": "7932842500000",
+      "sourceLexicalValue": "7,932,842.5",
+      "scale": 6,
+      "decimals": -5,
+      "period": {
+        "instant": "2025-12-31"
+      },
+      "dimensions": [],
+      "boundaryId": "tsmc-financial-consolidated",
+      "source": {
+        "sourceId": "tsmc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Inline fact f-132 / context c-3"
+      },
+      "knownBy": "2026-04-16"
+    }
+  ],
+  "sustainabilityFacts": [
+    {
+      "id": "tsmc-scope1-2024",
+      "kind": "analyst-derived-from-disclosed-components",
+      "value": "1825872",
+      "unit": "tCO2e",
+      "period": {
+        "start": "2024-01-01",
+        "end": "2024-12-31"
+      },
+      "boundaryId": "tsmc-scope1-operational-control",
+      "methodId": "scope1-operational-control-ar5-gwp100",
+      "assuranceNote": "2025 DNV statement has a specified scope. This record does not extend that scope to a 2024 same-method bridge.",
+      "scopeNote": "Operational control inventory, sum of Taiwan fab and subsidiaries series.",
+      "source": {
+        "sourceId": "tsmc-sustainability-fy2025-en",
+        "sourceVersion": "1.0.0",
+        "locator": "p. 97, chart 'Scope 1 GHG Emissions' and Note 1"
+      },
+      "sourceComponents": [
+        244560,
+        1581312
+      ],
+      "knownBy": "2026-12-11"
+    },
+    {
+      "id": "tsmc-scope1-2025",
+      "kind": "company-disclosed",
+      "value": "2196516",
+      "unit": "tCO2e",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "boundaryId": "tsmc-scope1-operational-control",
+      "methodId": "scope1-operational-control-ar6-gwp100",
+      "assuranceNote": "See the actual 2025 sustainability report DNV statement and exact covered metrics before reuse. No same-method bridge evidenced.",
+      "scopeNote": "Operational control inventory. 2025 uses AR6 GWP100; earlier years used AR5 GWP100.",
+      "source": {
+        "sourceId": "tsmc-sustainability-fy2025-en",
+        "sourceVersion": "1.0.0",
+        "locator": "p. 97, Note 1; p. 102, Scope 1 quantity in product footprint chart"
+      },
+      "knownBy": "2026-12-11"
+    }
+  ],
+  "comparability": {
+    "metric": "Scope 1 greenhouse gas emissions",
+    "leftFactId": "tsmc-scope1-2024",
+    "rightFactId": "tsmc-scope1-2025",
+    "changedDimension": "method",
+    "observedResult": "bridge-required",
+    "source": {
+      "sourceId": "tsmc-sustainability-fy2025-zh",
+      "sourceVersion": "1.0.0",
+      "locator": "印刷頁 97，範疇一溫室氣體排放、註 1"
+    },
+    "publicBridgeEvidenced": false,
+    "metricLabel": {
+      "en": "Scope 1 greenhouse gas emissions",
+      "zh-TW": "範疇一溫室氣體排放量"
+    },
+    "boundaryLabels": {
+      "tsmc-scope1-operational-control": {
+        "en": "Operations under TSMC operational control",
+        "zh-TW": "台積電具營運控制權的範圍"
+      }
+    },
+    "methodLabels": {
+      "scope1-operational-control-ar5-gwp100": {
+        "en": "IPCC AR5 GWP100",
+        "zh-TW": "IPCC AR5 百年全球暖化潛勢"
+      },
+      "scope1-operational-control-ar6-gwp100": {
+        "en": "IPCC AR6 GWP100",
+        "zh-TW": "IPCC AR6 百年全球暖化潛勢"
+      }
+    },
+    "assuranceNote": {
+      "en": "DNV’s 2025 assurance statement has a defined scope. Verify the metrics and entities covered in both periods before comparing the series.",
+      "zh-TW": "DNV 的 2025 年確信聲明載有特定範圍。比較兩期數值前，須核對各期確信涵蓋的指標與實體。"
+    },
+    "provenanceNote": "The report uses the operational-control boundary and identifies the GWP100 method change. Matching individual facility membership over the full period is a separate evidence question.",
+    "exactFacilityPopulationReconciled": false,
+    "sameMethodRecalculationEvidenced": false,
+    "commonAssuranceScopeEvidenced": false
+  },
+  "operations": [
+    {
+      "entityId": "tsmc-taiwan-issuer",
+      "facilityId": "tsmc-fab-12a",
+      "jurisdiction": "TW",
+      "location": "Hsinchu",
+      "relationship": "Issuer headquarters and Fab 12A",
+      "kind": "company-disclosed",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-12-11",
+      "source": {
+        "sourceId": "tsmc-taiwan-annual-fy2025-en",
+        "sourceVersion": "1.0.0",
+        "locator": "Contact Information"
+      }
+    },
+    {
+      "entityId": "tsmc-jasm",
+      "facilityId": "tsmc-kumamoto-fab-1",
+      "jurisdiction": "JP",
+      "location": "Kumamoto",
+      "relationship": "Majority-owned JASM manufacturing first facility; volume production began at end of 2024",
+      "kind": "company-disclosed",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-16",
+      "source": {
+        "sourceId": "tsmc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 4.B and Exhibit 8.1"
+      }
+    },
+    {
+      "entityId": "tsmc-nanjing",
+      "facilityId": "tsmc-nanjing-fab-16",
+      "jurisdiction": "CN",
+      "location": "Nanjing",
+      "relationship": "Subsidiary manufacturing facility",
+      "kind": "company-disclosed",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-16",
+      "source": {
+        "sourceId": "tsmc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 4.D and Exhibit 8.1"
+      }
+    },
+    {
+      "entityId": "tsmc-arizona",
+      "facilityId": "tsmc-arizona-fab-1",
+      "jurisdiction": "US",
+      "location": "Phoenix, Arizona",
+      "relationship": "Subsidiary manufacturing facility",
+      "kind": "company-disclosed",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-16",
+      "source": {
+        "sourceId": "tsmc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 4.B and Exhibit 8.1"
+      }
+    },
+    {
+      "entityId": "tsmc-esmc",
+      "facilityId": "tsmc-dresden-development",
+      "jurisdiction": "DE",
+      "location": "Dresden",
+      "relationship": "German subsidiary project, reported under construction",
+      "kind": "company-disclosed",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-16",
+      "source": {
+        "sourceId": "tsmc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 4.B and Exhibit 8.1"
+      }
+    },
+    {
+      "entityId": "tsmc-korea",
+      "facilityId": null,
+      "jurisdiction": "KR",
+      "location": "Seoul",
+      "relationship": "Korean subsidiary listed at Seoul address",
+      "kind": "company-disclosed",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-12-11",
+      "source": {
+        "sourceId": "tsmc-taiwan-annual-fy2025-en",
+        "sourceVersion": "1.0.0",
+        "locator": "Contact Information"
+      }
+    }
+  ],
+  "japanOperatingEntityId": "tsmc-jasm",
+  "japanFacilityId": "tsmc-kumamoto-fab-1",
+  "evidenceLimits": [
+    "The same CIK and base currency do not establish another fiscal period, site or standard.",
+    "SEC USD convenience figures are different presentations of the same FY2025 company performance.",
+    "Taiwan annual report and SEC issued-capital figures differ at published precision; the Taiwan paid-in-capital evidence is tracked separately.",
+    "The original-language sustainability report p. 230 identifies August 2026. The English report instead prints August 2025 for the full FY2025 report. The exact acquired versions use their observed date in the demo."
+  ],
+  "missingInternalEvidence": [
+    {
+      "kind": "missing-internal-evidence",
+      "key": "site-approved-configuration"
+    },
+    {
+      "kind": "missing-internal-evidence",
+      "key": "firmware-digest-and-revision"
+    },
+    {
+      "kind": "missing-internal-evidence",
+      "key": "commercial-and-board-authorization"
+    },
+    {
+      "kind": "missing-internal-evidence",
+      "key": "fiscal-year-reporting-approvals-beyond-pinned-reports"
+    },
+    {
+      "kind": "missing-internal-evidence",
+      "key": "actual-cross-border-export-classification"
+    },
+    {
+      "kind": "missing-internal-evidence",
+      "key": "assurance-statement-for-user-proposed-claim"
+    }
+  ],
+  "reportBoundaries": [
+    {
+      "id": "tsmc-financial-consolidated",
+      "basis": "SEC consolidated IFRS financial statements",
+      "source": {
+        "sourceId": "tsmc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 18, consolidated financial statements"
+      }
+    },
+    {
+      "id": "tsmc-scope1-operational-control",
+      "basis": "Scope 1 operational control, with methodology change between FY2024 and FY2025",
+      "exactFacilityPopulationReconciled": false,
+      "source": {
+        "sourceId": "tsmc-sustainability-fy2025-zh",
+        "sourceVersion": "1.0.0",
+        "locator": "印刷頁 97，註 1"
+      }
+    }
+  ],
+  "publicAuditEvidence": [
+    {
+      "kind": "issuer-disclosed-independent-auditor-report",
+      "provider": "Deloitte & Touche",
+      "periodEnd": "2025-12-31",
+      "source": {
+        "sourceId": "tsmc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 18, report of independent registered public accounting firm"
+      },
+      "scopeNote": "Consolidated financial statements. Engagement scope does not cover all sustainability metrics, operational approvals or this tool."
+    }
+  ]
+}

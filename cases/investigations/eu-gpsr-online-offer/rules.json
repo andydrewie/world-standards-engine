@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "1.0.0",
+  "rules": [
+    {
+      "id": "eu.gpsr.article19.manufacturer-contact",
+      "interpretationId": "wse.int.eu.gpsr.article19.a",
+      "profiles": [
+        "EU"
+      ],
+      "from": "2024-12-13",
+      "knownFrom": "2023-05-23",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "gpsr.economicOperator"
+          },
+          {
+            "op": "fact",
+            "key": "gpsr.article19ProductScope"
+          },
+          {
+            "op": "fact",
+            "key": "gpsr.offersOnlineToUnion"
+          }
+        ]
+      },
+      "requires": {
+        "op": "fact",
+        "key": "gpsr.manufacturerContactVisible"
+      },
+      "effect": "condition",
+      "domains": [
+        "product-safety-quality",
+        "contracts-ip-competition"
+      ]
+    },
+    {
+      "id": "eu.gpsr.article19.responsible-person-contact",
+      "interpretationId": "wse.int.eu.gpsr.article19.b",
+      "profiles": [
+        "EU"
+      ],
+      "from": "2024-12-13",
+      "knownFrom": "2023-05-23",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "gpsr.economicOperator"
+          },
+          {
+            "op": "fact",
+            "key": "gpsr.article19ProductScope"
+          },
+          {
+            "op": "fact",
+            "key": "gpsr.offersOnlineToUnion"
+          }
+        ]
+      },
+      "requires": {
+        "op": "any",
+        "args": [
+          {
+            "op": "fact",
+            "key": "gpsr.manufacturerEstablishedInUnion"
+          },
+          {
+            "op": "fact",
+            "key": "gpsr.responsiblePersonContactVisible"
+          }
+        ]
+      },
+      "effect": "condition",
+      "domains": [
+        "product-safety-quality",
+        "contracts-ip-competition"
+      ]
+    },
+    {
+      "id": "eu.gpsr.article19.product-identification",
+      "interpretationId": "wse.int.eu.gpsr.article19.c",
+      "profiles": [
+        "EU"
+      ],
+      "from": "2024-12-13",
+      "knownFrom": "2023-05-23",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "gpsr.economicOperator"
+          },
+          {
+            "op": "fact",
+            "key": "gpsr.article19ProductScope"
+          },
+          {
+            "op": "fact",
+            "key": "gpsr.offersOnlineToUnion"
+          }
+        ]
+      },
+      "requires": {
+        "op": "fact",
+        "key": "gpsr.productIdentificationVisible"
+      },
+      "effect": "condition",
+      "domains": [
+        "product-safety-quality",
+        "contracts-ip-competition"
+      ]
+    },
+    {
+      "id": "eu.gpsr.article19.warnings",
+      "interpretationId": "wse.int.eu.gpsr.article19.d",
+      "profiles": [
+        "EU"
+      ],
+      "from": "2024-12-13",
+      "knownFrom": "2023-05-23",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "gpsr.economicOperator"
+          },
+          {
+            "op": "fact",
+            "key": "gpsr.article19ProductScope"
+          },
+          {
+            "op": "fact",
+            "key": "gpsr.offersOnlineToUnion"
+          }
+        ]
+      },
+      "requires": {
+        "op": "any",
+        "args": [
+          {
+            "op": "not",
+            "arg": {
+              "op": "fact",
+              "key": "gpsr.requiredWarnings"
+            }
+          },
+          {
+            "op": "fact",
+            "key": "gpsr.warningsVisibleInMemberStateLanguage"
+          }
+        ]
+      },
+      "effect": "condition",
+      "domains": [
+        "product-safety-quality",
+        "contracts-ip-competition"
+      ]
+    }
+  ]
+}

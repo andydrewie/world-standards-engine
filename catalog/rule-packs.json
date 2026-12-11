@@ -1,0 +1,523 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "1.3.0",
+  "profiles": [
+    {
+      "id": "EU",
+      "label": "European Union",
+      "scope": "CRA Article 13(4) risk assessment inclusion and GDPR Article 28(3) processor instruments"
+    },
+    {
+      "id": "US",
+      "label": "United States",
+      "scope": "FCC Class A digital device authorization before ordinary initiation of marketing, under the pinned CFR text"
+    },
+    {
+      "id": "TW",
+      "label": "Taiwan",
+      "scope": "Scoped PDPA Article 8 direct-collection notice and fictional customer release evidence"
+    }
+  ],
+  "rules": [
+    {
+      "id": "eu.cra.article13.4.risk-assessment",
+      "interpretationId": "wse.int.eu.cra.article13.4",
+      "profiles": [
+        "EU"
+      ],
+      "from": "2027-12-11",
+      "knownFrom": "2024-11-20",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "cra.manufacturer"
+          },
+          {
+            "op": "fact",
+            "key": "cra.inScopeProduct"
+          },
+          {
+            "op": "fact",
+            "key": "cra.placingOnMarket"
+          },
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "not",
+                "arg": {
+                  "op": "fact",
+                  "key": "cra.preApplicationPlacement"
+                }
+              },
+              {
+                "op": "fact",
+                "key": "cra.substantiallyModified"
+              }
+            ]
+          }
+        ]
+      },
+      "requires": {
+        "op": "fact",
+        "key": "cra.riskAssessmentInTechnicalDocumentation"
+      },
+      "effect": "condition",
+      "domains": [
+        "cybersecurity-ot",
+        "product-safety-quality"
+      ]
+    },
+    {
+      "id": "us.fcc.15.101.class-a-authorization",
+      "interpretationId": "wse.int.us.fcc.15.101.class-a",
+      "profiles": [
+        "US"
+      ],
+      "from": "2025-10-01",
+      "knownFrom": "2025-10-01",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "fcc.marketingInitiation"
+          },
+          {
+            "op": "fact",
+            "key": "fcc.classADigitalDevice"
+          },
+          {
+            "op": "not",
+            "arg": {
+              "op": "fact",
+              "key": "fcc.authorizationExemption"
+            }
+          },
+          {
+            "op": "not",
+            "arg": {
+              "op": "fact",
+              "key": "fcc.alternateMarketingPermission"
+            }
+          }
+        ]
+      },
+      "requires": {
+        "op": "any",
+        "args": [
+          {
+            "op": "fact",
+            "key": "fcc.scopedSDoC"
+          },
+          {
+            "op": "fact",
+            "key": "fcc.scopedCertification"
+          }
+        ]
+      },
+      "effect": "block",
+      "domains": [
+        "product-safety-quality",
+        "software-hardware-supply-chain"
+      ]
+    },
+    {
+      "id": "contract.customer.release-evidence",
+      "interpretationId": "wse.int.contract.release-evidence",
+      "profiles": [
+        "EU",
+        "TW",
+        "US"
+      ],
+      "knownFrom": "2026-12-11",
+      "applies": {
+        "op": "fact",
+        "key": "contract.requiresReleaseEvidence"
+      },
+      "requires": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "native.bom.matchesArtifactDigest"
+          },
+          {
+            "op": "fact",
+            "key": "xbrl.supplier.approved"
+          }
+        ]
+      },
+      "effect": "condition",
+      "domains": [
+        "contracts-ip-competition",
+        "cybersecurity-ot",
+        "software-hardware-supply-chain"
+      ]
+    },
+    {
+      "id": "eu.gdpr.article28.3.processor-instrument",
+      "interpretationId": "wse.int.eu.gdpr.article28.3",
+      "profiles": [
+        "EU"
+      ],
+      "from": "2018-05-25",
+      "knownFrom": "2016-05-04",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "gdpr.inScopeProcessing"
+          },
+          {
+            "op": "fact",
+            "key": "gdpr.engagesProcessor"
+          }
+        ]
+      },
+      "requires": {
+        "op": "fact",
+        "key": "gdpr.bindingArt28Instrument"
+      },
+      "effect": "condition",
+      "domains": [
+        "privacy-data",
+        "contracts-ip-competition"
+      ]
+    },
+    {
+      "id": "tw.pdpa.article8.collection-notice",
+      "interpretationId": "wse.int.tw.pdpa.article8",
+      "profiles": [
+        "TW"
+      ],
+      "from": "2016-03-15",
+      "knownFrom": "2016-02-25",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "pdpa.inScopeDirectCollection"
+          },
+          {
+            "op": "not",
+            "arg": {
+              "op": "fact",
+              "key": "pdpa.article8WaiverEstablished"
+            }
+          }
+        ]
+      },
+      "requires": {
+        "op": "fact",
+        "key": "pdpa.article8NoticeAtCollection"
+      },
+      "effect": "condition",
+      "domains": [
+        "privacy-data",
+        "contracts-ip-competition"
+      ]
+    },
+    {
+      "id": "eu.gpsr.article19.manufacturer-contact",
+      "interpretationId": "wse.int.eu.gpsr.article19.a",
+      "profiles": [
+        "EU"
+      ],
+      "from": "2024-12-13",
+      "knownFrom": "2023-05-23",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "gpsr.economicOperator"
+          },
+          {
+            "op": "fact",
+            "key": "gpsr.article19ProductScope"
+          },
+          {
+            "op": "fact",
+            "key": "gpsr.offersOnlineToUnion"
+          }
+        ]
+      },
+      "requires": {
+        "op": "fact",
+        "key": "gpsr.manufacturerContactVisible"
+      },
+      "effect": "condition",
+      "domains": [
+        "product-safety-quality",
+        "contracts-ip-competition"
+      ]
+    },
+    {
+      "id": "eu.gpsr.article19.responsible-person-contact",
+      "interpretationId": "wse.int.eu.gpsr.article19.b",
+      "profiles": [
+        "EU"
+      ],
+      "from": "2024-12-13",
+      "knownFrom": "2023-05-23",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "gpsr.economicOperator"
+          },
+          {
+            "op": "fact",
+            "key": "gpsr.article19ProductScope"
+          },
+          {
+            "op": "fact",
+            "key": "gpsr.offersOnlineToUnion"
+          }
+        ]
+      },
+      "requires": {
+        "op": "any",
+        "args": [
+          {
+            "op": "fact",
+            "key": "gpsr.manufacturerEstablishedInUnion"
+          },
+          {
+            "op": "fact",
+            "key": "gpsr.responsiblePersonContactVisible"
+          }
+        ]
+      },
+      "effect": "condition",
+      "domains": [
+        "product-safety-quality",
+        "contracts-ip-competition"
+      ]
+    },
+    {
+      "id": "eu.gpsr.article19.product-identification",
+      "interpretationId": "wse.int.eu.gpsr.article19.c",
+      "profiles": [
+        "EU"
+      ],
+      "from": "2024-12-13",
+      "knownFrom": "2023-05-23",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "gpsr.economicOperator"
+          },
+          {
+            "op": "fact",
+            "key": "gpsr.article19ProductScope"
+          },
+          {
+            "op": "fact",
+            "key": "gpsr.offersOnlineToUnion"
+          }
+        ]
+      },
+      "requires": {
+        "op": "fact",
+        "key": "gpsr.productIdentificationVisible"
+      },
+      "effect": "condition",
+      "domains": [
+        "product-safety-quality",
+        "contracts-ip-competition"
+      ]
+    },
+    {
+      "id": "eu.gpsr.article19.warnings",
+      "interpretationId": "wse.int.eu.gpsr.article19.d",
+      "profiles": [
+        "EU"
+      ],
+      "from": "2024-12-13",
+      "knownFrom": "2023-05-23",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "gpsr.economicOperator"
+          },
+          {
+            "op": "fact",
+            "key": "gpsr.article19ProductScope"
+          },
+          {
+            "op": "fact",
+            "key": "gpsr.offersOnlineToUnion"
+          }
+        ]
+      },
+      "requires": {
+        "op": "any",
+        "args": [
+          {
+            "op": "not",
+            "arg": {
+              "op": "fact",
+              "key": "gpsr.requiredWarnings"
+            }
+          },
+          {
+            "op": "fact",
+            "key": "gpsr.warningsVisibleInMemberStateLanguage"
+          }
+        ]
+      },
+      "effect": "condition",
+      "domains": [
+        "product-safety-quality",
+        "contracts-ip-competition"
+      ]
+    },
+    {
+      "id": "us.sec.regsx.3-01.audited-balance-sheets",
+      "interpretationId": "wse.int.us.sec.regsx.3-01",
+      "profiles": [
+        "US"
+      ],
+      "from": "2025-04-01",
+      "knownFrom": "2025-04-01",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "sec.form10k.item8AnnualFiling"
+          },
+          {
+            "op": "fact",
+            "key": "sec.regsx.ordinaryArticle3Registrant"
+          },
+          {
+            "op": "fact",
+            "key": "sec.regsx.hasTwoCompletedFiscalYears"
+          },
+          {
+            "op": "not",
+            "arg": {
+              "op": "fact",
+              "key": "sec.form10k.usesArticle8Election"
+            }
+          }
+        ]
+      },
+      "requires": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "sec.balanceSheet.mostRecentYearEndIncluded"
+          },
+          {
+            "op": "fact",
+            "key": "sec.balanceSheet.previousYearEndIncluded"
+          },
+          {
+            "op": "fact",
+            "key": "sec.balanceSheet.auditCoversBothConsolidatedStatements"
+          }
+        ]
+      },
+      "effect": "condition",
+      "domains": [
+        "financial-accounting",
+        "assurance-ethics"
+      ]
+    },
+    {
+      "id": "us.epa.ghgrp.ry2025.stationary-combustion-report",
+      "interpretationId": "wse.int.us.epa.ghgrp.ry2025.stationary-combustion-report",
+      "profiles": [
+        "US"
+      ],
+      "from": "2026-02-27",
+      "knownFrom": "2026-02-27",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "ghgrp.ry2025SubmissionPlan"
+          },
+          {
+            "op": "fact",
+            "key": "ghgrp.ry2025StationaryCombustionFirstYearUSFacility"
+          },
+          {
+            "op": "fact",
+            "key": "ghgrp.aggregateHeatInputAtLeast30MmbtuPerHour"
+          },
+          {
+            "op": "fact",
+            "key": "ghgrp.annualStationaryCombustionAtLeast25000MetricTonsCO2e"
+          }
+        ]
+      },
+      "requires": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "ghgrp.stationaryCombustionReportReady"
+          },
+          {
+            "op": "fact",
+            "key": "ghgrp.plannedSubmissionBy20261030"
+          }
+        ]
+      },
+      "effect": "condition",
+      "domains": [
+        "sustainability-environment",
+        "facilities-local-operations",
+        "tax-regulatory-reporting"
+      ]
+    },
+    {
+      "id": "internal.formosa.annual-reporting.facility-lineage",
+      "interpretationId": "wse.int.fictional.formosa.reporting-lineage",
+      "profiles": [
+        "US"
+      ],
+      "knownFrom": "2026-03-29",
+      "from": "2026-03-29",
+      "applies": {
+        "op": "fact",
+        "key": "reporting.close.internalReviewRequired"
+      },
+      "requires": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "reporting.internal.facilityLineageReviewed"
+          },
+          {
+            "op": "fact",
+            "key": "native.bom.matchesArtifactDigest"
+          }
+        ]
+      },
+      "effect": "condition",
+      "domains": [
+        "corporate-governance",
+        "software-hardware-supply-chain",
+        "sustainability-environment"
+      ]
+    }
+  ]
+}

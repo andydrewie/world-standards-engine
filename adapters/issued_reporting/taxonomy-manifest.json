@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "1.0.0",
+  "profile": "sec-dei-fasb-us-gaap-2025-xbrl-json@1.0.0",
+  "acquiredOn": "2026-12-11",
+  "entryPoints": [
+    "https://xbrl.sec.gov/dei/2025/dei-2025.xsd",
+    "https://xbrl.fasb.org/us-gaap/2025/elts/us-gaap-2025.xsd"
+  ],
+  "sourcePolicy": "Exact unmodified publisher documents provisioned to a private cache. Built-in XBRL standard dependencies supplied by Arelle 2.48.1 and checked against the documented pins.",
+  "rightsEvidence": [
+    {
+      "id": "secGovernmentWorks",
+      "url": "https://xbrl.sec.gov/dei/2025/dei-2025.xsd",
+      "sha256": "d6f84278744794000dea74d93eb49bf19483271d037a6b65c53697bc0caa18fe"
+    },
+    {
+      "id": "fasbGaapAuthorizedUses",
+      "url": "https://xbrl.fasb.org/terms/TaxonomiesTermsConditions.html",
+      "sha256": "5b4bfbe740dc9e447ed9a1d1d51e387141586846815854180fb5bb13804a68b9"
+    },
+    {
+      "id": "fasbSrtAuthorizedUses",
+      "url": "https://xbrl.fasb.org/terms/SRT_TermsConditions.html",
+      "sha256": "6cdb4e29248c0322c37099f5845367f9ea4364b388135e6b4705d9ebeaf288f3"
+    },
+    {
+      "id": "xbrlInternationalIpPolicy",
+      "url": "https://www.xbrl.org/Legal2/XBRL-IP-Policy-2007-02-20.pdf",
+      "sha256": "7aebcb1bf56d234ef3777d87697c4606d0b9b0e3402378b890d55e4b208981e4"
+    },
+    {
+      "id": "xbrlUsIpPolicy",
+      "url": "https://xbrl.us/wp-content/uploads/2007/09/ip-policy.pdf",
+      "sha256": "5a184c2c816d86cb74b14dda77675e1b67c282ab9912542bccf073d74555aa7f"
+    },
+    {
+      "id": "secStandardTaxonomies",
+      "url": "https://www.sec.gov/data-research/structured-data/taxonomies-schemas/standard-taxonomies/operating-companies",
+      "sha256": "9d715b99610adec3d0b87d80e3e3a0c39f9bae583a62c6356235496bccfecd1a"
+    },
+    {
+      "id": "fasb2025Issuance",
+      "url": "https://www.fasb.org/projects/fasb-taxonomies/2025-gaap-financial-reporting-taxonomy",
+      "sha256": "14b9621ce476cd75449c5398b30f8f5e679dc3c95d73898d74ada5c3969d11c1"
+    }
+  ],
+  "artifacts": [
+    {
+      "url": "http://www.xbrl.org/2003/xbrl-instance-2003-12-31.xsd",
+      "acquisition": "arelle-2.48.1-builtin-cache",
+      "sha256": "5dbad94cecf42918b976449a8e1cb800d57e96442a9d0f5c00ca77e4da831827",
+      "size": 23637
+    },
+    {
+      "url": "http://www.xbrl.org/2003/xbrl-linkbase-2003-12-31.xsd",
+      "acquisition": "arelle-2.48.1-builtin-cache",
+      "sha256": "f906cd30bc47a81bd1c97e24447f4917b21eb3d8a8b4fc520129ce2534ac5bca",
+      "size": 16088
+    },
+    {
+      "url": "http://www.xbrl.org/2003/xl-2003-12-31.xsd",
+      "acquisition": "arelle-2.48.1-builtin-cache",
+      "sha256": "e28b0965d34f4879833b433a62d0d1e86e8b1f22e6b7642bab861983f5bb5818",
+      "size": 8734
+    },
+    {
+      "url": "http://www.xbrl.org/2003/xlink-2003-12-31.xsd",
+      "acquisition": "arelle-2.48.1-builtin-cache",
+      "sha256": "5ffa8cb747ccd11e0d6420cf5668b60e3b7a64e20915d0e1774e5559d3343971",
+      "size": 3350
+    },
+    {
+      "url": "http://www.xbrl.org/2005/xbrldt-2005.xsd",
+      "acquisition": "arelle-2.48.1-builtin-cache",
+      "sha256": "caf850f08d74c087c7946e6ea6d9fb5c0e9f8edf63bf639ccb9143e77e3390c7",
+      "size": 3929
+    },
+    {
+      "url": "http://www.xbrl.org/2006/ref-2006-02-27.xsd",
+      "acquisition": "arelle-2.48.1-builtin-cache",
+      "sha256": "fae0144a41edf741c3b74c866988f64d24714dba4ca822258dea8b490b7904b7",
+      "size": 6544
+    },
+    {
+      "url": "https://www.xbrl.org/2020/extensible-enumerations-2.0.xsd",
+      "acquisition": "arelle-2.48.1-builtin-cache",
+      "sha256": "17a021e3e3fd5ca2ff0cde05988c78f12a6cadd71077347e0ae4376a78b586e8",
+      "size": 2198
+    },
+    {
+      "url": "https://www.xbrl.org/dtr/type/2020-01-21/types.xsd",
+      "acquisition": "arelle-2.48.1-builtin-cache",
+      "sha256": "a62f1f3635bc6b6cddd1422ab2c9ba00ebbe73cefc3500e207fa0e9c12ee0293",
+      "size": 43431
+    },
+    {
+      "url": "https://www.xbrl.org/dtr/type/2024-01-31/types.xsd",
+      "acquisition": "arelle-2.48.1-builtin-cache",
+      "sha256": "1fdffdb8629c8de20e33d47a0ff1fbdd84abea44f9e8c36e57a3c9e132c9ca35",
+      "size": 48107
+    },
+    {
+      "url": "https://xbrl.fasb.org/srt/2025/elts/srt-2025.xsd",
+      "acquisition": "issuer",
+      "sha256": "ac913af701a6cb5b15c6fff85383270d6ab65c86b3da0f6bcef389cd9a23235a",
+      "size": 159426
+    },
+    {
+      "url": "https://xbrl.fasb.org/srt/2025/elts/srt-roles-2025.xsd",
+      "acquisition": "issuer",
+      "sha256": "db485cc9353e3bbb11db16f3cd95f5906c5cbeecfa328c2be06040314c556a4e",
+      "size": 22636
+    },
+    {
+      "url": "https://xbrl.fasb.org/srt/2025/elts/srt-types-2025.xsd",
+      "acquisition": "issuer",
+      "sha256": "7c1d7b6e0c7595c3c3fba42d327be55acaf3ba0c4df9ebcd1a132ab601dfb144",
+      "size": 1653
+    },
+    {
+      "url": "https://xbrl.fasb.org/us-gaap/2025/elts/us-gaap-2025.xsd",
+      "acquisition": "issuer",
+      "sha256": "4639263ec38aaa5d531cb7d0afb33f9582c2d602fb4623d4921e47e365b6ac9f",
+      "size": 5002637
+    },
+    {
+      "url": "https://xbrl.fasb.org/us-gaap/2025/elts/us-roles-2025.xsd",
+      "acquisition": "issuer",
+      "sha256": "5d3c7df850d5b5b753f99007b3326f2273ae556080a8831f5ac113ee031110f2",
+      "size": 255169
+    },
+    {
+      "url": "https://xbrl.fasb.org/us-gaap/2025/elts/us-types-2025.xsd",
+      "acquisition": "issuer",
+      "sha256": "fd4fe8b98867fce2c54735b9f9fe71275f491aeee4bd01e506cb194775a2673b",
+      "size": 11000
+    },
+    {
+      "url": "https://xbrl.sec.gov/country/2025/country-2025.xsd",
+      "acquisition": "issuer",
+      "sha256": "dad858d60293b4a7d89934a33a3950950a3b0066af7998c3ad6570399cc80599",
+      "size": 42318
+    },
+    {
+      "url": "https://xbrl.sec.gov/dei/2025/dei-2025.xsd",
+      "acquisition": "issuer",
+      "sha256": "d6f84278744794000dea74d93eb49bf19483271d037a6b65c53697bc0caa18fe",
+      "size": 74204
+    },
+    {
+      "url": "https://xbrl.sec.gov/stpr/2025/stpr-2025.xsd",
+      "acquisition": "issuer",
+      "sha256": "f72b24f3a5003087e8692545ffbf92545e84bf26acb160fcb5f1b5e9a59a5461",
+      "size": 11955
+    }
+  ]
+}

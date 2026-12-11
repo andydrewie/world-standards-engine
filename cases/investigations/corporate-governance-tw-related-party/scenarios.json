@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "wse-024-v1",
+  "default": {"assetKind": "real-property", "amountTwd": "56000000000", "related": "yes", "controls": "documented"},
+  "variants": {
+    "baseline": {"controls": "missing", "occurrenceAssumption": "no-prior-trigger-in-simulation"},
+    "documented": {},
+    "equipment-below": {"assetKind": "operating-equipment", "amountTwd": "299999999"},
+    "equipment-equal": {"assetKind": "operating-equipment", "amountTwd": "300000000"},
+    "equipment-aggregated": {"assetKind": "operating-equipment", "amountTwd": "200000000", "counterpartyPrior": "100000000"},
+    "unknown-history": {"assetKind": "operating-equipment", "amountTwd": "200000000", "counterpartyPrior": null},
+    "unresolved-party": {"related": "unknown"},
+    "unrelated-property": {"related": "no"},
+    "group-shareholder-exception": {"amountTwd": "850000000000", "groupException": true},
+    "valuation-exception": {"amountTwd": "200000000", "sellerYearsBefore": 6},
+    "valuation-shortfall": {"valuationShortfall": true},
+    "late-approval": {"controls": "late-approval"},
+    "late-disclosure": {"controls": "late-disclosure"},
+    "same-day-approval": {"controls": "same-day-approval"},
+    "stale-evidence": {"controls": "stale"}
+  }
+}

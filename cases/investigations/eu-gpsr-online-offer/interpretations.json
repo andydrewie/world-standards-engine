@@ -1,0 +1,297 @@
+{
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "id": "wse.int.eu.gpsr.article19.a",
+      "version": "1.0.0",
+      "title": "Online offer manufacturer contact",
+      "ruleId": "eu.gpsr.article19.manufacturer-contact",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.eu.reg.2023.988",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Article 2(1)–(3)",
+            "Article 3(1), (13), (17)",
+            "Article 4",
+            "Article 16(1)",
+            "Article 19(a)",
+            "Articles 51–52"
+          ]
+        }
+      ],
+      "proposition": "The offer clearly and visibly has the manufacturer’s name, registered trade name, or registered trademark, together with postal and electronic contact addresses.",
+      "applicability": "New consumer product within reviewed scope, offered online by a relevant economic operator who directs activity to the Union. A product likely to be used by consumers can be in scope despite industrial marketing.",
+      "conditions": [
+        "The original field is clearly and visibly available in the versioned offer."
+      ],
+      "exceptions": [
+        "Review Article 2(1) specific Union provisions with the same objective, Article 2(2) category exclusions, and Article 2(3) regarding clearly marked products intended for repair before use.",
+        "Article 19 is in Chapter III Section 2. The exclusion of Section 1 for certain harmonised products does not by itself exclude Article 19. Review any specific same-objective provisions.",
+        "Article 51 prevents impeding availability of qualifying compliant products already placed before 13 December 2024. The model treats disputed or potentially protected cases as unresolved scope."
+      ],
+      "alternatives": [
+        "Correct the offer before publication.",
+        "Use a genuinely non-distance channel and evaluate its separate duties."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "gpsr.economicOperator",
+          "meaning": "The actor qualifies as an economic operator for this offered product under Article 3(13).",
+          "records": "An independently reviewed product, operator identity and role."
+        },
+        {
+          "key": "gpsr.article19ProductScope",
+          "meaning": "The exact new product is within Article 19 after reviewed Article 2, consumer-use and transitional analysis.",
+          "records": "Scoped consumer product determination, relevant sector rule inventory and origin of any pre-application placement."
+        },
+        {
+          "key": "gpsr.offersOnlineToUnion",
+          "meaning": "The action is an online sales offer directing activities to consumers in at least one EU Member State.",
+          "records": "Sales capability, dispatch destinations, offer and checkout features. Website accessibility alone is insufficient."
+        },
+        {
+          "key": "gpsr.manufacturerContactVisible",
+          "meaning": "The offer clearly and visibly has the manufacturer’s name, registered trade name, or registered trademark, together with postal and electronic contact addresses.",
+          "records": "Versioned offer capture for this product, field visibility and reviewed manufacturer identity and addresses."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex supplemental benchmark lane",
+        "machineReviewer": "Codex source investigation lane",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved",
+        "machineReview": "Independent machine review confirmed Article 2 scope and distinctions, Article 4 targeting, the distinct Article 19(a)–(d) fields and the need for Article 51 transitional analysis. Reviewed responsible-person paths, required warning language, and product picture, type and identifiers."
+      },
+      "unresolvedQuestions": [
+        "Whether Article 51 protects particular legacy-product offers requires separate legal assessment.",
+        "The supplying assessor determines sector obligations, applicable warnings, the destination language and responsible person validity.",
+        "Marketplace provider duties, physical labelling, general product safety, and Member State remedies are separate coverage."
+      ],
+      "sourceChangeNotes": "Checked the English Official Journal original, the amendment M1, and the English 29 May 2026 consolidation. Article 19 is unchanged. M1 Article 5 adds Chapter IIa emergency procedures and updates Article 2(1)(b), Article 3 and added terms, without moving Article 19 into the excluded Chapter III Section 1. Cellar lists four corrigenda in languages other than English and identifies subsequent proposals separately."
+    },
+    {
+      "id": "wse.int.eu.gpsr.article19.b",
+      "version": "1.0.0",
+      "title": "Online offer responsible person contact",
+      "ruleId": "eu.gpsr.article19.responsible-person-contact",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.eu.reg.2023.988",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Article 2(1)–(3)",
+            "Article 3(1), (13), (17)",
+            "Article 4",
+            "Article 16(1)",
+            "Article 19(b)",
+            "Articles 51–52"
+          ]
+        }
+      ],
+      "proposition": "For a manufacturer established outside the Union, the offer clearly and visibly provides the qualifying responsible person’s name and postal and electronic addresses.",
+      "applicability": "New consumer product within reviewed scope, offered online by a relevant economic operator who directs activity to the Union. A product likely to be used by consumers can be in scope despite industrial marketing.",
+      "conditions": [
+        "The original field is clearly and visibly available in the versioned offer."
+      ],
+      "exceptions": [
+        "Review Article 2(1) specific Union provisions with the same objective, Article 2(2) category exclusions, and Article 2(3) regarding clearly marked products intended for repair before use.",
+        "Article 19 is in Chapter III Section 2. The exclusion of Section 1 for certain harmonised products does not by itself exclude Article 19. Review any specific same-objective provisions.",
+        "Article 51 prevents impeding availability of qualifying compliant products already placed before 13 December 2024. The model treats disputed or potentially protected cases as unresolved scope.",
+        "The Article 19(b) listing block is unnecessary when the manufacturer is established in the Union."
+      ],
+      "alternatives": [
+        "Correct the offer before publication.",
+        "Use a genuinely non-distance channel and evaluate its separate duties."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "gpsr.economicOperator",
+          "meaning": "The actor qualifies as an economic operator for this offered product under Article 3(13).",
+          "records": "An independently reviewed product, operator identity and role."
+        },
+        {
+          "key": "gpsr.article19ProductScope",
+          "meaning": "The exact new product is within Article 19 after reviewed Article 2, consumer-use and transitional analysis.",
+          "records": "Scoped consumer product determination, relevant sector rule inventory and origin of any pre-application placement."
+        },
+        {
+          "key": "gpsr.offersOnlineToUnion",
+          "meaning": "The action is an online sales offer directing activities to consumers in at least one EU Member State.",
+          "records": "Sales capability, dispatch destinations, offer and checkout features. Website accessibility alone is insufficient."
+        },
+        {
+          "key": "gpsr.manufacturerEstablishedInUnion",
+          "meaning": "The manufacturer for this product is established in the Union.",
+          "records": "Reviewed entity identity and establishment evidence."
+        },
+        {
+          "key": "gpsr.responsiblePersonContactVisible",
+          "meaning": "For a manufacturer established outside the Union, the offer clearly and visibly provides the qualifying responsible person’s name and postal and electronic addresses.",
+          "records": "Versioned offer capture and a scoped determination of responsible person under Article 16(1) or Market Surveillance Regulation Article 4(1)."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex supplemental benchmark lane",
+        "machineReviewer": "Codex source investigation lane",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved",
+        "machineReview": "Independent machine review confirmed Article 2 scope and distinctions, Article 4 targeting, the distinct Article 19(a)–(d) fields and the need for Article 51 transitional analysis. Reviewed responsible-person paths, required warning language, and product picture, type and identifiers."
+      },
+      "unresolvedQuestions": [
+        "Whether Article 51 protects particular legacy-product offers requires separate legal assessment.",
+        "The supplying assessor determines sector obligations, applicable warnings, the destination language and responsible person validity.",
+        "Marketplace provider duties, physical labelling, general product safety, and Member State remedies are separate coverage."
+      ],
+      "sourceChangeNotes": "Checked the English Official Journal original, the amendment M1, and the English 29 May 2026 consolidation. Article 19 is unchanged. M1 Article 5 adds Chapter IIa emergency procedures and updates Article 2(1)(b), Article 3 and added terms, without moving Article 19 into the excluded Chapter III Section 1. Cellar lists four corrigenda in languages other than English and identifies subsequent proposals separately."
+    },
+    {
+      "id": "wse.int.eu.gpsr.article19.c",
+      "version": "1.0.0",
+      "title": "Online offer product identification",
+      "ruleId": "eu.gpsr.article19.product-identification",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.eu.reg.2023.988",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Article 2(1)–(3)",
+            "Article 3(1), (13), (17)",
+            "Article 4",
+            "Article 16(1)",
+            "Article 19(c)",
+            "Articles 51–52"
+          ]
+        }
+      ],
+      "proposition": "The offer clearly and visibly provides product identification, including a picture, type and any other product identifier applicable to this product.",
+      "applicability": "New consumer product within reviewed scope, offered online by a relevant economic operator who directs activity to the Union. A product likely to be used by consumers can be in scope despite industrial marketing.",
+      "conditions": [
+        "The original field is clearly and visibly available in the versioned offer."
+      ],
+      "exceptions": [
+        "Review Article 2(1) specific Union provisions with the same objective, Article 2(2) category exclusions, and Article 2(3) regarding clearly marked products intended for repair before use.",
+        "Article 19 is in Chapter III Section 2. The exclusion of Section 1 for certain harmonised products does not by itself exclude Article 19. Review any specific same-objective provisions.",
+        "Article 51 prevents impeding availability of qualifying compliant products already placed before 13 December 2024. The model treats disputed or potentially protected cases as unresolved scope."
+      ],
+      "alternatives": [
+        "Correct the offer before publication.",
+        "Use a genuinely non-distance channel and evaluate its separate duties."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "gpsr.economicOperator",
+          "meaning": "The actor qualifies as an economic operator for this offered product under Article 3(13).",
+          "records": "An independently reviewed product, operator identity and role."
+        },
+        {
+          "key": "gpsr.article19ProductScope",
+          "meaning": "The exact new product is within Article 19 after reviewed Article 2, consumer-use and transitional analysis.",
+          "records": "Scoped consumer product determination, relevant sector rule inventory and origin of any pre-application placement."
+        },
+        {
+          "key": "gpsr.offersOnlineToUnion",
+          "meaning": "The action is an online sales offer directing activities to consumers in at least one EU Member State.",
+          "records": "Sales capability, dispatch destinations, offer and checkout features. Website accessibility alone is insufficient."
+        },
+        {
+          "key": "gpsr.productIdentificationVisible",
+          "meaning": "The offer clearly and visibly provides product identification, including a picture, type and any other product identifier applicable to this product.",
+          "records": "Versioned offer capture and reviewed identity of the offered product, its picture, type and identifiers."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex supplemental benchmark lane",
+        "machineReviewer": "Codex source investigation lane",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved",
+        "machineReview": "Independent machine review confirmed Article 2 scope and distinctions, Article 4 targeting, the distinct Article 19(a)–(d) fields and the need for Article 51 transitional analysis. Reviewed responsible-person paths, required warning language, and product picture, type and identifiers."
+      },
+      "unresolvedQuestions": [
+        "Whether Article 51 protects particular legacy-product offers requires separate legal assessment.",
+        "The supplying assessor determines sector obligations, applicable warnings, the destination language and responsible person validity.",
+        "Marketplace provider duties, physical labelling, general product safety, and Member State remedies are separate coverage."
+      ],
+      "sourceChangeNotes": "Checked the English Official Journal original, the amendment M1, and the English 29 May 2026 consolidation. Article 19 is unchanged. M1 Article 5 adds Chapter IIa emergency procedures and updates Article 2(1)(b), Article 3 and added terms, without moving Article 19 into the excluded Chapter III Section 1. Cellar lists four corrigenda in languages other than English and identifies subsequent proposals separately."
+    },
+    {
+      "id": "wse.int.eu.gpsr.article19.d",
+      "version": "1.0.0",
+      "title": "Online offer warnings",
+      "ruleId": "eu.gpsr.article19.warnings",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.eu.reg.2023.988",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Article 2(1)–(3)",
+            "Article 3(1), (13), (17)",
+            "Article 4",
+            "Article 16(1)",
+            "Article 19(d)",
+            "Articles 51–52"
+          ]
+        }
+      ],
+      "proposition": "The offer clearly and visibly supplies applicable required warnings and safety information in the language determined by the destination Member State.",
+      "applicability": "New consumer product within reviewed scope, offered online by a relevant economic operator who directs activity to the Union. A product likely to be used by consumers can be in scope despite industrial marketing.",
+      "conditions": [
+        "The original field is clearly and visibly available in the versioned offer."
+      ],
+      "exceptions": [
+        "Review Article 2(1) specific Union provisions with the same objective, Article 2(2) category exclusions, and Article 2(3) regarding clearly marked products intended for repair before use.",
+        "Article 19 is in Chapter III Section 2. The exclusion of Section 1 for certain harmonised products does not by itself exclude Article 19. Review any specific same-objective provisions.",
+        "Article 51 prevents impeding availability of qualifying compliant products already placed before 13 December 2024. The model treats disputed or potentially protected cases as unresolved scope.",
+        "No separate warning listing is needed when a scoped review establishes there is no warning or safety information legally required for the product."
+      ],
+      "alternatives": [
+        "Correct the offer before publication.",
+        "Use a genuinely non-distance channel and evaluate its separate duties."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "gpsr.economicOperator",
+          "meaning": "The actor qualifies as an economic operator for this offered product under Article 3(13).",
+          "records": "An independently reviewed product, operator identity and role."
+        },
+        {
+          "key": "gpsr.article19ProductScope",
+          "meaning": "The exact new product is within Article 19 after reviewed Article 2, consumer-use and transitional analysis.",
+          "records": "Scoped consumer product determination, relevant sector rule inventory and origin of any pre-application placement."
+        },
+        {
+          "key": "gpsr.offersOnlineToUnion",
+          "meaning": "The action is an online sales offer directing activities to consumers in at least one EU Member State.",
+          "records": "Sales capability, dispatch destinations, offer and checkout features. Website accessibility alone is insufficient."
+        },
+        {
+          "key": "gpsr.requiredWarnings",
+          "meaning": "Applicable law requires warning or safety information on the specific product, packaging, or accompanying document.",
+          "records": "Reviewed GPSR and applicable harmonising legislation for the specific product and destination."
+        },
+        {
+          "key": "gpsr.warningsVisibleInMemberStateLanguage",
+          "meaning": "The offer clearly and visibly supplies applicable required warnings and safety information in the language determined by the destination Member State.",
+          "records": "Reviewed warning and packaging requirements; destination language determination; versioned offer capture showing complete warnings."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex supplemental benchmark lane",
+        "machineReviewer": "Codex source investigation lane",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved",
+        "machineReview": "Independent machine review confirmed Article 2 scope and distinctions, Article 4 targeting, the distinct Article 19(a)–(d) fields and the need for Article 51 transitional analysis. Reviewed responsible-person paths, required warning language, and product picture, type and identifiers."
+      },
+      "unresolvedQuestions": [
+        "Whether Article 51 protects particular legacy-product offers requires separate legal assessment.",
+        "The supplying assessor determines sector obligations, applicable warnings, the destination language and responsible person validity.",
+        "Marketplace provider duties, physical labelling, general product safety, and Member State remedies are separate coverage."
+      ],
+      "sourceChangeNotes": "Checked the English Official Journal original, the amendment M1, and the English 29 May 2026 consolidation. Article 19 is unchanged. M1 Article 5 adds Chapter IIa emergency procedures and updates Article 2(1)(b), Article 3 and added terms, without moving Article 19 into the excluded Chapter III Section 1. Cellar lists four corrigenda in languages other than English and identifies subsequent proposals separately."
+    }
+  ]
+}

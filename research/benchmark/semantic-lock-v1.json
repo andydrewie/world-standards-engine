@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0.0",
+  "lockId": "critical-semantic-v1",
+  "frozenAt": "2026-12-11T16:44:21Z",
+  "scope": "Critical authoritative evaluator semantics. A separate lock covers source interpretations and end-to-end gates.",
+  "adjudication": "Independent machine review. Expectations authored from the documented semantics without running an evaluator.",
+  "suites": [
+    {
+      "id": "lean-semantics-v1",
+      "path": "research/benchmark/lean-semantics-v1.json",
+      "sha256": "fea95eec6a112845a661cd83e0c22f457e4c13e4dea1e8a9a5fea6ea2e2c77fd",
+      "caseCount": 26
+    }
+  ]
+}

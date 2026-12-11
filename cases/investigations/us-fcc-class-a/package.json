@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wse.case.us-fcc-class-a",
+  "version": "1.0.0",
+  "jurisdiction": "US",
+  "source": {
+    "catalog": "catalog/sources.json",
+    "id": "wse.src.us.cfr47.fcc.class-a",
+    "version": "1.0.0"
+  },
+  "interpretation": {
+    "catalog": "catalog/interpretations.json",
+    "id": "wse.int.us.fcc.15.101.class-a",
+    "version": "1.0.0"
+  },
+  "rule": {
+    "catalog": "catalog/rule-packs.json",
+    "id": "us.fcc.15.101.class-a-authorization",
+    "version": "1.0.0"
+  },
+  "scenario": {
+    "path": "cases/scenarios.json",
+    "id": "formosa-inspection-release"
+  },
+  "independentExpectations": {
+    "path": "research/benchmark/scoped-investigations-v1.json",
+    "lock": "research/benchmark/critical-lock-v1.json",
+    "caseIds": [
+      "P-07-fcc-no-authorization",
+      "P-08-fcc-scoped-sdoc",
+      "P-09-fcc-exempt-equipment",
+      "P-10-fcc-permitted-prior-authorization-activity",
+      "P-11-fcc-exemption-disputed",
+      "P-12-fcc-certification-present"
+    ]
+  },
+  "formalSupport": {
+    "runtime": ".lake/build/bin/wse-eval",
+    "wire": "engine/Wse/Wire.lean",
+    "semantics": "engine/Wse/Semantics.lean",
+    "targets": "engine/proof-targets.sha256",
+    "properties": [
+      "Wse.Proofs.positiveRequiresSatisfiedExpression",
+      "Wse.Proofs.missingRequiredEvidenceCannotSatisfy",
+      "Wse.Proofs.satisfiedIsWithinScopeAndDate",
+      "Wse.Proofs.materialGapPreventsReadiness",
+      "Wse.Proofs.eligibilityRequiresReadiness"
+    ],
+    "limitations": "General rule-semantics properties. Parser, adapters, interpretation fidelity, law coverage and evidence truth rely on separate checks.",
+    "buildIdentity": "See the assessment evaluator field and run manifests for executable SHA-256."
+  },
+  "evidenceMappings": [
+    "schemas/records-v1.json",
+    "wse/service.py"
+  ],
+  "reproduce": [
+    "python tests/benchmark/run.py --lock research/benchmark/critical-lock-v1.json",
+    "python -m wse formosa-inspection-release --profile US --action-date 2026-12-08"
+  ],
+  "limits": [
+    "Technical qualification",
+    "Non-Class A devices",
+    "Importation and operation",
+    "Primary changes after the pinned edition"
+  ],
+  "corrections": []
+}

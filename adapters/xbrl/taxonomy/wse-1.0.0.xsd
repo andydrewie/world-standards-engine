@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:xbrli="http://www.xbrl.org/2003/instance"
+           xmlns:xbrldt="http://xbrl.org/2005/xbrldt"
+           xmlns:link="http://www.xbrl.org/2003/linkbase"
+           xmlns:xlink="http://www.w3.org/1999/xlink"
+           xmlns:wse="https://github.com/andydrewie/world-standards-engine/taxonomy/1.0.0"
+           targetNamespace="https://github.com/andydrewie/world-standards-engine/taxonomy/1.0.0"
+           elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo>
+      <link:linkbaseRef xlink:type="simple" xlink:href="wse-1.0.0-definition.xml"
+                        xlink:role="http://www.xbrl.org/2003/role/definitionLinkbaseRef"
+                        xlink:arcrole="http://www.w3.org/1999/xlink/properties/linkbase"/>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:import namespace="http://www.xbrl.org/2003/instance"
+             schemaLocation="http://www.xbrl.org/2003/xbrl-instance-2003-12-31.xsd"/>
+  <xs:import namespace="http://xbrl.org/2005/xbrldt"
+             schemaLocation="http://www.xbrl.org/2005/xbrldt-2005.xsd"/>
+  <xs:element name="SupplierApprovalPresent" id="SupplierApprovalPresent" type="xbrli:booleanItemType"
+              substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true">
+    <xs:annotation><xs:documentation>Whether the reporting entity states that supplier approval is present for the identified product revision at the fact instant. This assertion does not establish the contents, authenticity, or sufficiency of the underlying approval.</xs:documentation></xs:annotation>
+  </xs:element>
+  <xs:element name="RemediationCostEstimate" id="RemediationCostEstimate" type="xbrli:monetaryItemType"
+              substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true">
+    <xs:annotation><xs:documentation>The reporting entity's estimated remediation expenditure over the fact period in the fact currency.</xs:documentation></xs:annotation>
+  </xs:element>
+  <xs:element name="DecisionAssessmentStatus" id="DecisionAssessmentStatus" type="xbrli:stringItemType"
+              substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true">
+    <xs:annotation><xs:documentation>The board-facing status from the scoped WSE assessment for the action date. Refer to the associated decision record for decisions, findings, and scope.</xs:documentation></xs:annotation>
+  </xs:element>
+  <xs:element name="AssessedRuleCount" id="AssessedRuleCount" type="xbrli:nonNegativeIntegerItemType"
+              substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true">
+    <xs:annotation><xs:documentation>The number of distinct rule identifiers represented among findings for the assessed alternatives. This count does not measure comprehensive regulatory coverage.</xs:documentation></xs:annotation>
+  </xs:element>
+  <xs:element name="RevisionAxis" id="RevisionAxis" type="xbrli:stringItemType"
+              substitutionGroup="xbrldt:dimensionItem" xbrli:periodType="duration" abstract="true"
+              xbrldt:typedDomainRef="#RevisionCode" nillable="true"/>
+  <xs:element name="RevisionCode" id="RevisionCode" type="xs:token"/>
+  <xs:element name="RevisionHypercube" id="RevisionHypercube" type="xbrli:stringItemType"
+              substitutionGroup="xbrldt:hypercubeItem" xbrli:periodType="duration" abstract="true" nillable="true"/>
+  <xs:element name="DecisionAxis" id="DecisionAxis" type="xbrli:stringItemType"
+              substitutionGroup="xbrldt:dimensionItem" xbrli:periodType="duration" abstract="true"
+              xbrldt:typedDomainRef="#DecisionId" nillable="true"/>
+  <xs:element name="DecisionId" id="DecisionId" type="xs:token"/>
+  <xs:element name="DecisionHypercube" id="DecisionHypercube" type="xbrli:stringItemType"
+              substitutionGroup="xbrldt:hypercubeItem" xbrli:periodType="duration" abstract="true" nillable="true"/>
+</xs:schema>

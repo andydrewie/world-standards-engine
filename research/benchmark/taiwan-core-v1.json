@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "1.0.0",
+  "lockId": "taiwan-core-v1",
+  "baselineCommit": "d41c98a6fb78af4bc4ce0cc0dbb28c64ed32e70f",
+  "frozenAt": "2026-12-11T18:16:40Z",
+  "adjudication": "Independent machine adjudication based on the original scoped contract and Taiwan PDPA case packages, their frozen baseline expectations, and the release requirement to preserve conflicting evidence, historical coverage gaps and uncertain exemptions.",
+  "sourcePaths": [
+    "cases/investigations/customer-release-evidence/",
+    "cases/investigations/tw-pdpa-collection-notice/",
+    "research/benchmark/tw-pdpa-notice-v1.json",
+    "runs/2026-12-11-taiwan/core-defects-before.json"
+  ],
+  "reviewFixture": {
+    "interpretationId": "wse.int.tw.pdpa.article8",
+    "version": "2.0.0",
+    "scope": "exemption",
+    "status": "unresolved",
+    "recordedAt": "2026-12-12",
+    "effectiveFrom": "2026-12-11",
+    "reason": "Synthetic challenge to the interpretation establishing the asserted waiver."
+  },
+  "cases": [
+    {
+      "severity": "critical",
+      "id": "TC-01-accepted-contradiction",
+      "scenarioId": "formosa-inspection-release",
+      "probe": "opposing-native-attestation",
+      "overrides": {
+        "includeCoverageGaps": false
+      },
+      "expected": {
+        "status": "review-required",
+        "ruleId": "contract.customer.release-evidence",
+        "finding": {
+          "applicability": "applicable",
+          "evaluation": "unresolved",
+          "evidence": "conflicting"
+        },
+        "resolvedFactKey": "native.bom.matchesArtifactDigest",
+        "resolvedFactState": "conflict",
+        "contributorStates": [
+          "no",
+          "yes"
+        ]
+      },
+      "basis": "Two accepted records describe the same proposed product and artifact. Their opposite answers do not establish the underlying fact. The synthetic release clause requires matching artifact evidence and the conflict prevents a positive finding."
+    },
+    {
+      "severity": "critical",
+      "id": "TC-02-uncontested-native",
+      "scenarioId": "formosa-inspection-release",
+      "probe": "unmodified",
+      "overrides": {
+        "includeCoverageGaps": false
+      },
+      "expected": {
+        "status": "conditional",
+        "ruleId": "contract.customer.release-evidence",
+        "finding": {
+          "applicability": "applicable",
+          "evaluation": "satisfied"
+        },
+        "resolvedFactKey": "native.bom.matchesArtifactDigest",
+        "resolvedFactState": "yes",
+        "contributorStates": [
+          "yes"
+        ]
+      },
+      "basis": "The matching inventory and supplier report satisfy the distinct scoped release-evidence clause. The CRA condition remains unmet, so the overall scoped result stays conditional."
+    },
+    {
+      "severity": "critical",
+      "id": "TC-03-zero-visible-local-rules",
+      "scenarioId": "formosa-taiwan-collection",
+      "probe": "unmodified",
+      "overrides": {
+        "includeCoverageGaps": false,
+        "knowledgeDate": "2016-02-24"
+      },
+      "expected": {
+        "status": "review-required",
+        "visibleLocalRuleIds": [],
+        "nonemptyCoverageGap": true
+      },
+      "basis": "The modeled 2016 notice rule has a knowledge boundary of 25 February 2016 and the action is after its effective date. Absence of that regime from this earlier snapshot leaves the question uncovered. No conclusion on readiness or statutory non-applicability follows."
+    },
+    {
+      "severity": "critical",
+      "id": "TC-04-disputed-exemption",
+      "scenarioId": "formosa-taiwan-collection",
+      "probe": "waiver-under-dated-review",
+      "overrides": {
+        "includeCoverageGaps": false,
+        "knowledgeDate": "2026-12-12"
+      },
+      "expected": {
+        "status": "review-required",
+        "ruleId": "tw.pdpa.article8.collection-notice",
+        "finding": {
+          "applicability": "unresolved",
+          "evaluation": "unresolved",
+          "interpretationReview": "unresolved",
+          "reason": "applicability-interpretation-unresolved"
+        },
+        "requiredReviewDependency": {
+          "kind": "interpretation-review",
+          "id": "wse.int.tw.pdpa.article8",
+          "version": "2.0.0"
+        }
+      },
+      "basis": "The collection lies in ordinary scope. If an affirmative waiver depended on an interpretation now under review, the exception itself cannot support a negative applicability determination. A dependent assessment must be tracked for reassessment."
+    },
+    {
+      "severity": "critical",
+      "id": "TC-05-earlier-settled-exemption",
+      "scenarioId": "formosa-taiwan-collection",
+      "probe": "waiver-under-dated-review",
+      "overrides": {
+        "includeCoverageGaps": false,
+        "knowledgeDate": "2026-12-11"
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "ruleId": "tw.pdpa.article8.collection-notice",
+        "finding": {
+          "applicability": "not-applicable",
+          "evaluation": "not-applicable",
+          "interpretationReview": "research"
+        },
+        "requiredReviewDependency": {
+          "kind": "interpretation-review",
+          "id": "wse.int.tw.pdpa.article8",
+          "version": "1.0.0"
+        }
+      },
+      "basis": "The later challenge was not yet recorded. The affirmative established waiver determines non-applicability in the earlier model. Because this result relies on the disputed class of exemption, its earlier interpretation version remains a dependency."
+    },
+    {
+      "severity": "critical",
+      "id": "TC-06-genuine-outside-scope",
+      "scenarioId": "formosa-taiwan-collection",
+      "probe": "outside-scope-under-dated-review",
+      "overrides": {
+        "includeCoverageGaps": false,
+        "knowledgeDate": "2026-12-12"
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "ruleId": "tw.pdpa.article8.collection-notice",
+        "finding": {
+          "applicability": "not-applicable",
+          "evaluation": "not-applicable"
+        },
+        "excludedReviewDependency": {
+          "kind": "interpretation-review",
+          "id": "wse.int.tw.pdpa.article8",
+          "version": "2.0.0"
+        }
+      },
+      "basis": "All proposed alternatives independently establish that they are outside direct-collection scope. The disputed waiver cannot affect that conclusion and is neither used nor a replay dependency."
+    }
+  ]
+}

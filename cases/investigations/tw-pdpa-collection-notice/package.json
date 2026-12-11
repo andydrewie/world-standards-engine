@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wse.case.tw-pdpa-collection-notice",
+  "version": "1.0.0",
+  "jurisdiction": "TW",
+  "source": {
+    "catalog": "catalog/sources.json",
+    "id": "wse.src.tw.pdpa.article8",
+    "version": "1.0.0"
+  },
+  "interpretation": {
+    "catalog": "catalog/interpretations.json",
+    "id": "wse.int.tw.pdpa.article8",
+    "version": "1.0.0"
+  },
+  "rule": {
+    "catalog": "catalog/rule-packs.json",
+    "id": "tw.pdpa.article8.collection-notice",
+    "version": "1.1.0"
+  },
+  "scenario": {
+    "path": "cases/scenarios.d/formosa-taiwan-collection.json",
+    "id": "formosa-taiwan-collection"
+  },
+  "formalSupport": {
+    "runtime": ".lake/build/bin/wse-eval",
+    "wire": "engine/Wse/Wire.lean",
+    "semantics": "engine/Wse/Semantics.lean",
+    "targets": "engine/proof-targets.sha256",
+    "properties": [
+      "Wse.Proofs.positiveRequiresSatisfiedExpression",
+      "Wse.Proofs.missingRequiredEvidenceCannotSatisfy",
+      "Wse.Proofs.satisfiedIsWithinScopeAndDate",
+      "Wse.Proofs.materialGapPreventsReadiness",
+      "Wse.Proofs.eligibilityRequiresReadiness"
+    ],
+    "limitations": "General rule-semantics properties. Parser, adapters, interpretation fidelity, law coverage and evidence truth rely on separate checks.",
+    "buildIdentity": "See the assessment evaluator field and run manifests for executable SHA-256."
+  },
+  "evidenceMappings": [
+    "schemas/records-v1.json",
+    "wse/service.py"
+  ],
+  "reproduce": [
+    "python tests/benchmark/run.py --lock research/benchmark/critical-expansion-lock-v1.json",
+    "python -m wse formosa-taiwan-collection --scoped-question"
+  ],
+  "limits": [
+    "Earlier wording",
+    "Article 19 lawful basis",
+    "Article 9 indirect collection",
+    "Article 6 special data",
+    "Security and retention"
+  ],
+  "corrections": [],
+  "independentExpectations": {
+    "path": "research/benchmark/tw-pdpa-notice-v1.json",
+    "lock": "research/benchmark/critical-expansion-lock-v1.json",
+    "caseIds": [
+      "T-01-collected-with-notice",
+      "T-02-omitted-notice",
+      "T-03-actual-knowledge-waiver",
+      "T-04-waiver-asserted-no-support",
+      "T-05-indirect-collection-article-9-unassessed",
+      "T-06-operative-edition-day",
+      "T-07-previous-edition-unassessed"
+    ]
+  }
+}

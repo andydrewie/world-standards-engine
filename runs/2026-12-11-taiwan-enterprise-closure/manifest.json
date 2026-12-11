@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "2026-12-11-taiwan-enterprise-closure",
+  "campaign": "taiwan-enterprise-campaign-v1",
+  "recordedAt": "2026-12-11T19:56:19Z",
+  "originalReleaseHead": "2e1dc25885d466223055b7eb8049c9e4cbb7f098",
+  "currentExpectationFreeze": "cf8e190ff4e4dff03ed47d5b66b43b7699a8e363",
+  "contactedSource": "UMC issuer-hosted DNV C859095-2025-AG-TWN-DNV; authorized direct HTTPS",
+  "inputSha256": {
+    "COVERAGE.md": "41b5a47e6cbccb2e7d0e78608ba1cf28eab10824ad6b87b02196603f8467255c",
+    "README.md": "3a92a4fd3a67674f10b1ee93f7df3c81a97ebd6d8eec93ea4e5aa4ff960a5738",
+    "research/benchmark/taiwan-enterprise-workspace-v1.json": "4be8e667c3aaa23d97cf9b37252e11035e5be0940b243126be163900a3242c98",
+    "research/benchmark/taiwan-enterprise-workspace-v2.json": "8f6daa783585c5c0f8174951b4a3ef950bd65bf8933301eadce25084d0b361fe",
+    "cases/investigations/assurance-ethics-tw-evidence-fit/expected-cases.json": "a8499e562e867df1a62fd9160b400288b9a3d3aa782de1a0050893b5123756bd",
+    "cases/investigations/assurance-ethics-tw-evidence-fit/expected-cases-v2.json": "dfaaa09e640b7d64db75f8233f9013e158287bf7788898352938b7acad8b9e33",
+    "cases/investigations/assurance-ethics-tw-evidence-fit/bundle.json": "805ec0eba8dbb41e410e2bbabf40b07bbcfe4cc174f56a566cf23216e0808403",
+    "cases/investigations/assurance-ethics-tw-evidence-fit/evidence.json": "4e59a883fe5a00d499d011b3a2aea8a8735bcac29ff988316444b0ba95c4aa3a",
+    "cases/taiwan/law/edition-verification-requirements.json": "efbeb8de074a9a200a12dc7187ef45076a2adf763c34e55ee4e753cf91f470ac",
+    "research/releases/taiwan-enterprise-closure-dependencies.json": "ca0376320d67713f36fadd0e310cda8e783a74e2e48d3f3ec18c7b468bec9e8f"
+  },
+  "artifactSha256": {
+    "README.md": "e8c8b1c04e4d02951fb1927d16966c01f64a4b1e7ec4406ef029b120482f7586",
+    "replay_umc_assurance.py": "a3f7d0763b33b5df7f3a8e5795195e435ad762e230e9a64f0f9589ab4ce413bc",
+    "taiwan-umc-ghg-protocol-desktop.png": "8e2874f5aaeeb41eec1989055183f9f075ea88e97c8fea274a52c836070a27ba",
+    "umc-assurance-journal.jsonl": "3714b1e039f7c09c536e096f48950cc71c982f71ba772caa3600a3781df8cb33",
+    "umc-assurance-replay.json": "3f9a54399aac81b220e3488bf183218487a8db0215d3147b40bfbccef230d4bd",
+    "umc-ghg-protocol-en.md": "803c9b2b045efcf0dd0e6ed09308f21683f1ac1288aa2e46bb225f79b0e8adfb",
+    "umc-ghg-protocol-zh-Hant.md": "94556669ef8644c8cea808df7506549bc24accfbb8769a94f7b6d1bb850ebd99",
+    "umc-source-review.json": "1dac996deff6673dad3ff43c1a0b9bba579a623cc172369b7fab0c861c00cef9",
+    "workspace-after.json": "859cc040167b0e0d7f135d7035db55576b8fc8d5e89e292927491a8997a608fe",
+    "workspace-before.json": "43d670340fcd98ec717848b8ace8d2c6aa790f8e961f804abc3ad6489e798a20"
+  },
+  "verifiedLocally": {
+    "integratedCaseCount": 22,
+    "integratedPassed": 22,
+    "criticalFalseClearances": 0,
+    "additionalCaseCount": 5,
+    "standaloneCasesPassed": 24,
+    "browser": "Chromium 156.0.8078.79, 1440x1000 English and 390x844 Traditional Chinese",
+    "workbenchRoute": "/taiwan",
+    "affectedAssessmentsReplayed": 4,
+    "unaffectedControls": 4,
+    "leanBinarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e"
+  },
+  "publicationEvidence": {
+    "draft": "https://github.com/andydrewie/world-standards-engine/pull/1",
+    "checkLocation": "Final-head CI and GitHub-rendered README observations are recorded in the draft PR description after verifying the immutable published head.",
+    "defaultObserved": "569c2b94c3c0d92df9cdca203e4b6d9828b77d7b",
+    "customSocialPreviewObserved": false
+  },
+  "t4Status": "partial"
+}

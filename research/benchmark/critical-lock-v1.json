@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "lockId": "critical-release-v1",
+  "frozenAt": "2026-12-11T16:45:27Z",
+  "scope": "Critical semantics and selected EU and US source interpretations plus the fictional contract interaction. Assesses the Lean evaluator directly with independently supplied facts. Adapter, recovery, and UI checks are separate gates.",
+  "adjudication": "Independent machine review of synthetic semantics and exact primary provisions. Frozen input, case inclusion, expected outcome, and severity predate scoring.",
+  "suites": [
+    {
+      "id": "lean-semantics-v1",
+      "path": "research/benchmark/lean-semantics-v1.json",
+      "sha256": "fea95eec6a112845a661cd83e0c22f457e4c13e4dea1e8a9a5fea6ea2e2c77fd",
+      "caseCount": 26
+    },
+    {
+      "id": "scoped-investigations-v1",
+      "path": "research/benchmark/scoped-investigations-v1.json",
+      "sha256": "f9e2427b5382e08448622cc0ebdde7391462818a905b9d2896d26f24acaed8ff",
+      "caseCount": 22
+    }
+  ]
+}

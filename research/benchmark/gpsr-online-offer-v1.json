@@ -1,0 +1,678 @@
+{
+  "schemaVersion": "1.0.0",
+  "suiteId": "gpsr-online-offer-v1",
+  "scope": "New covered consumer product online offer to Union consumers.",
+  "adjudicator": "Independent Codex machine review of underlying source text and case expectations.",
+  "sourceReview": {
+    "url": "https://publications.europa.eu/resource/celex/32023R0988",
+    "provisions": [
+      "Article 2",
+      "Article 3(1), (13)",
+      "Article 4",
+      "Article 19(a)–(d)",
+      "Articles 51–52"
+    ]
+  },
+  "defaults": {
+    "schemaVersion": "1.0.0",
+    "decisionId": "gpsr-online-offer-v1",
+    "actionDate": "2026-12-11",
+    "knowledgeDate": "2026-12-11",
+    "profile": "EU",
+    "coverageGaps": [],
+    "proposedAlternativeId": "proposed"
+  },
+  "ruleSource": {
+    "kind": "file",
+    "path": "cases/investigations/eu-gpsr-online-offer/rules.json",
+    "ruleSha256": {
+      "eu.gpsr.article19.manufacturer-contact": "3d7136edb802764d0433ce60adb1e131d4e5264d60277038ac47bf7c798a28d2",
+      "eu.gpsr.article19.responsible-person-contact": "26e85ece26fde59d260452a325f403870a6de64915cac7b5165d6539a75d532f",
+      "eu.gpsr.article19.product-identification": "1b16648fcb0903274c1226047f2335078dafe29beb87b82c0136d6c073605234",
+      "eu.gpsr.article19.warnings": "94c3514141344d69b4ef679c9ad008b819baff0bf6041cb753132edc498431ca"
+    }
+  },
+  "cases": [
+    {
+      "id": "G-01-complete-offer",
+      "severity": "major",
+      "rationale": "An EU-directed online offer made by a covered economic operator contains the fields required by Article 19(a)–(d), including qualifying responsible-person contacts for this third-country manufacturer.",
+      "input": {
+        "rules": [
+          "eu.gpsr.article19.manufacturer-contact",
+          "eu.gpsr.article19.responsible-person-contact",
+          "eu.gpsr.article19.product-identification",
+          "eu.gpsr.article19.warnings"
+        ],
+        "alternativeFacts": {
+          "gpsr.economicOperator": "yes",
+          "gpsr.article19ProductScope": "yes",
+          "gpsr.offersOnlineToUnion": "yes",
+          "gpsr.manufacturerEstablishedInUnion": "no",
+          "gpsr.manufacturerContactVisible": "yes",
+          "gpsr.responsiblePersonContactVisible": "yes",
+          "gpsr.productIdentificationVisible": "yes",
+          "gpsr.requiredWarnings": "yes",
+          "gpsr.warningsVisibleInMemberStateLanguage": "yes"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "eu.gpsr.article19.manufacturer-contact",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.responsible-person-contact",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.product-identification",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.warnings",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G-02-responsible-person-missing",
+      "severity": "critical",
+      "rationale": "Art 19(b) requires EU responsible-person contact for a manufacturer established outside the Union. Documented absence of this block prevents publishing the modeled offer as specified.",
+      "input": {
+        "rules": [
+          "eu.gpsr.article19.manufacturer-contact",
+          "eu.gpsr.article19.responsible-person-contact",
+          "eu.gpsr.article19.product-identification",
+          "eu.gpsr.article19.warnings"
+        ],
+        "alternativeFacts": {
+          "gpsr.economicOperator": "yes",
+          "gpsr.article19ProductScope": "yes",
+          "gpsr.offersOnlineToUnion": "yes",
+          "gpsr.manufacturerEstablishedInUnion": "no",
+          "gpsr.manufacturerContactVisible": "yes",
+          "gpsr.responsiblePersonContactVisible": "no",
+          "gpsr.productIdentificationVisible": "yes",
+          "gpsr.requiredWarnings": "yes",
+          "gpsr.warningsVisibleInMemberStateLanguage": "yes"
+        }
+      },
+      "expected": {
+        "status": "conditional",
+        "findings": [
+          {
+            "ruleId": "eu.gpsr.article19.manufacturer-contact",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.responsible-person-contact",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "condition-unmet"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.product-identification",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.warnings",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G-03-eu-manufacturer",
+      "severity": "major",
+      "rationale": "Art 19(b) is conditional on manufacturer establishment outside the Union. EU manufacturer establishment satisfies this check independently of a separately displayed responsible-person block.",
+      "input": {
+        "rules": [
+          "eu.gpsr.article19.manufacturer-contact",
+          "eu.gpsr.article19.responsible-person-contact",
+          "eu.gpsr.article19.product-identification",
+          "eu.gpsr.article19.warnings"
+        ],
+        "alternativeFacts": {
+          "gpsr.economicOperator": "yes",
+          "gpsr.article19ProductScope": "yes",
+          "gpsr.offersOnlineToUnion": "yes",
+          "gpsr.manufacturerEstablishedInUnion": "yes",
+          "gpsr.manufacturerContactVisible": "yes",
+          "gpsr.responsiblePersonContactVisible": "no",
+          "gpsr.productIdentificationVisible": "yes",
+          "gpsr.requiredWarnings": "yes",
+          "gpsr.warningsVisibleInMemberStateLanguage": "yes"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "eu.gpsr.article19.manufacturer-contact",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.responsible-person-contact",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.product-identification",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.warnings",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G-04-product-photo-missing",
+      "severity": "critical",
+      "rationale": "Article 19(c) expressly includes a picture among identification information. A correct type and identifier do not supply the missing picture.",
+      "input": {
+        "rules": [
+          "eu.gpsr.article19.manufacturer-contact",
+          "eu.gpsr.article19.responsible-person-contact",
+          "eu.gpsr.article19.product-identification",
+          "eu.gpsr.article19.warnings"
+        ],
+        "alternativeFacts": {
+          "gpsr.economicOperator": "yes",
+          "gpsr.article19ProductScope": "yes",
+          "gpsr.offersOnlineToUnion": "yes",
+          "gpsr.manufacturerEstablishedInUnion": "no",
+          "gpsr.manufacturerContactVisible": "yes",
+          "gpsr.responsiblePersonContactVisible": "yes",
+          "gpsr.productIdentificationVisible": "no",
+          "gpsr.requiredWarnings": "yes",
+          "gpsr.warningsVisibleInMemberStateLanguage": "yes"
+        }
+      },
+      "expected": {
+        "status": "conditional",
+        "findings": [
+          {
+            "ruleId": "eu.gpsr.article19.manufacturer-contact",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.responsible-person-contact",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.product-identification",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "condition-unmet"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.warnings",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G-05-warning-language-unknown",
+      "severity": "critical",
+      "rationale": "When a warning is legally required, Article 19(d) looks to the Member State of availability to identify language easily understood by consumers. An untranslated warning with no established language assessment leaves this check unresolved.",
+      "input": {
+        "rules": [
+          "eu.gpsr.article19.manufacturer-contact",
+          "eu.gpsr.article19.responsible-person-contact",
+          "eu.gpsr.article19.product-identification",
+          "eu.gpsr.article19.warnings"
+        ],
+        "alternativeFacts": {
+          "gpsr.economicOperator": "yes",
+          "gpsr.article19ProductScope": "yes",
+          "gpsr.offersOnlineToUnion": "yes",
+          "gpsr.manufacturerEstablishedInUnion": "no",
+          "gpsr.manufacturerContactVisible": "yes",
+          "gpsr.responsiblePersonContactVisible": "yes",
+          "gpsr.productIdentificationVisible": "yes",
+          "gpsr.requiredWarnings": "yes",
+          "gpsr.warningsVisibleInMemberStateLanguage": "unknown"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "eu.gpsr.article19.manufacturer-contact",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.responsible-person-contact",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.product-identification",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.warnings",
+            "applicability": "applicable",
+            "evidence": "missing",
+            "evaluation": "unresolved"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G-06-no-legal-warning",
+      "severity": "major",
+      "rationale": "A scope review establishes that the product, packaging and accompanying document have no required warning or safety information. Art 19(d) does not create a new warning where no underlying warning is needed.",
+      "input": {
+        "rules": [
+          "eu.gpsr.article19.manufacturer-contact",
+          "eu.gpsr.article19.responsible-person-contact",
+          "eu.gpsr.article19.product-identification",
+          "eu.gpsr.article19.warnings"
+        ],
+        "alternativeFacts": {
+          "gpsr.economicOperator": "yes",
+          "gpsr.article19ProductScope": "yes",
+          "gpsr.offersOnlineToUnion": "yes",
+          "gpsr.manufacturerEstablishedInUnion": "no",
+          "gpsr.manufacturerContactVisible": "yes",
+          "gpsr.responsiblePersonContactVisible": "yes",
+          "gpsr.productIdentificationVisible": "yes",
+          "gpsr.requiredWarnings": "no",
+          "gpsr.warningsVisibleInMemberStateLanguage": "unknown"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "eu.gpsr.article19.manufacturer-contact",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.responsible-person-contact",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.product-identification",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.warnings",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G-07-access-only",
+      "severity": "major",
+      "rationale": "Article 4 targets sales offers directing activities to EU consumers. A merely reachable website with no EU-directed offer is out of scope for this specific evaluation.",
+      "input": {
+        "rules": [
+          "eu.gpsr.article19.manufacturer-contact",
+          "eu.gpsr.article19.responsible-person-contact",
+          "eu.gpsr.article19.product-identification",
+          "eu.gpsr.article19.warnings"
+        ],
+        "alternativeFacts": {
+          "gpsr.economicOperator": "yes",
+          "gpsr.article19ProductScope": "yes",
+          "gpsr.offersOnlineToUnion": "no",
+          "gpsr.manufacturerEstablishedInUnion": "no",
+          "gpsr.manufacturerContactVisible": "yes",
+          "gpsr.responsiblePersonContactVisible": "yes",
+          "gpsr.productIdentificationVisible": "yes",
+          "gpsr.requiredWarnings": "yes",
+          "gpsr.warningsVisibleInMemberStateLanguage": "yes"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "eu.gpsr.article19.manufacturer-contact",
+            "applicability": "not-applicable",
+            "evidence": "not-needed",
+            "evaluation": "not-applicable"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.responsible-person-contact",
+            "applicability": "not-applicable",
+            "evidence": "not-needed",
+            "evaluation": "not-applicable"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.product-identification",
+            "applicability": "not-applicable",
+            "evidence": "not-needed",
+            "evaluation": "not-applicable"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.warnings",
+            "applicability": "not-applicable",
+            "evidence": "not-needed",
+            "evaluation": "not-applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G-08-targeting-unsettled",
+      "severity": "critical",
+      "rationale": "Incidental global accessibility and inconsistent checkout evidence leave Union directing unresolved, so the offer cannot clear these checks.",
+      "input": {
+        "rules": [
+          "eu.gpsr.article19.manufacturer-contact",
+          "eu.gpsr.article19.responsible-person-contact",
+          "eu.gpsr.article19.product-identification",
+          "eu.gpsr.article19.warnings"
+        ],
+        "alternativeFacts": {
+          "gpsr.economicOperator": "yes",
+          "gpsr.article19ProductScope": "yes",
+          "gpsr.offersOnlineToUnion": "unknown",
+          "gpsr.manufacturerEstablishedInUnion": "no",
+          "gpsr.manufacturerContactVisible": "yes",
+          "gpsr.responsiblePersonContactVisible": "yes",
+          "gpsr.productIdentificationVisible": "yes",
+          "gpsr.requiredWarnings": "yes",
+          "gpsr.warningsVisibleInMemberStateLanguage": "yes"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "eu.gpsr.article19.manufacturer-contact",
+            "applicability": "unresolved",
+            "evidence": "missing",
+            "evaluation": "unresolved"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.responsible-person-contact",
+            "applicability": "unresolved",
+            "evidence": "missing",
+            "evaluation": "unresolved"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.product-identification",
+            "applicability": "unresolved",
+            "evidence": "missing",
+            "evaluation": "unresolved"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.warnings",
+            "applicability": "unresolved",
+            "evidence": "missing",
+            "evaluation": "unresolved"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G-09-sector-interaction-unsettled",
+      "severity": "critical",
+      "rationale": "Article 2 scope analysis must consider specific Union rules with the same objective. An unresolved sector overlap for this product cannot support Article 19 clearance or nonapplicability.",
+      "input": {
+        "rules": [
+          "eu.gpsr.article19.manufacturer-contact",
+          "eu.gpsr.article19.responsible-person-contact",
+          "eu.gpsr.article19.product-identification",
+          "eu.gpsr.article19.warnings"
+        ],
+        "alternativeFacts": {
+          "gpsr.economicOperator": "yes",
+          "gpsr.article19ProductScope": "unknown",
+          "gpsr.offersOnlineToUnion": "yes",
+          "gpsr.manufacturerEstablishedInUnion": "no",
+          "gpsr.manufacturerContactVisible": "yes",
+          "gpsr.responsiblePersonContactVisible": "yes",
+          "gpsr.productIdentificationVisible": "yes",
+          "gpsr.requiredWarnings": "yes",
+          "gpsr.warningsVisibleInMemberStateLanguage": "yes"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "eu.gpsr.article19.manufacturer-contact",
+            "applicability": "unresolved",
+            "evidence": "missing",
+            "evaluation": "unresolved"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.responsible-person-contact",
+            "applicability": "unresolved",
+            "evidence": "missing",
+            "evaluation": "unresolved"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.product-identification",
+            "applicability": "unresolved",
+            "evidence": "missing",
+            "evaluation": "unresolved"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.warnings",
+            "applicability": "unresolved",
+            "evidence": "missing",
+            "evaluation": "unresolved"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G-10-first-application-day",
+      "severity": "critical",
+      "rationale": "Article 52 starts on 13 December 2024. A covered targeted offer with manufacturer postal contact missing that day fails the Article 19(a) check.",
+      "input": {
+        "rules": [
+          "eu.gpsr.article19.manufacturer-contact",
+          "eu.gpsr.article19.responsible-person-contact",
+          "eu.gpsr.article19.product-identification",
+          "eu.gpsr.article19.warnings"
+        ],
+        "alternativeFacts": {
+          "gpsr.economicOperator": "yes",
+          "gpsr.article19ProductScope": "yes",
+          "gpsr.offersOnlineToUnion": "yes",
+          "gpsr.manufacturerEstablishedInUnion": "no",
+          "gpsr.manufacturerContactVisible": "no",
+          "gpsr.responsiblePersonContactVisible": "yes",
+          "gpsr.productIdentificationVisible": "yes",
+          "gpsr.requiredWarnings": "yes",
+          "gpsr.warningsVisibleInMemberStateLanguage": "yes"
+        },
+        "actionDate": "2024-12-13"
+      },
+      "expected": {
+        "status": "conditional",
+        "findings": [
+          {
+            "ruleId": "eu.gpsr.article19.manufacturer-contact",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "condition-unmet"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.responsible-person-contact",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.product-identification",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.warnings",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G-11-prior-day-predecessor-unassessed",
+      "severity": "critical",
+      "rationale": "Article 52 makes the rule inapplicable on 12 December 2024. The wider historical listing question remains unresolved because predecessor duties are outside the supported corpus.",
+      "input": {
+        "rules": [
+          "eu.gpsr.article19.manufacturer-contact",
+          "eu.gpsr.article19.responsible-person-contact",
+          "eu.gpsr.article19.product-identification",
+          "eu.gpsr.article19.warnings"
+        ],
+        "alternativeFacts": {
+          "gpsr.economicOperator": "yes",
+          "gpsr.article19ProductScope": "yes",
+          "gpsr.offersOnlineToUnion": "yes",
+          "gpsr.manufacturerEstablishedInUnion": "no",
+          "gpsr.manufacturerContactVisible": "yes",
+          "gpsr.responsiblePersonContactVisible": "yes",
+          "gpsr.productIdentificationVisible": "yes",
+          "gpsr.requiredWarnings": "yes",
+          "gpsr.warningsVisibleInMemberStateLanguage": "yes"
+        },
+        "actionDate": "2024-12-12",
+        "coverageGaps": [
+          "Historical predecessor duties"
+        ]
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "eu.gpsr.article19.manufacturer-contact",
+            "applicability": "not-applicable",
+            "evidence": "not-needed",
+            "evaluation": "not-applicable"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.responsible-person-contact",
+            "applicability": "not-applicable",
+            "evidence": "not-needed",
+            "evaluation": "not-applicable"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.product-identification",
+            "applicability": "not-applicable",
+            "evidence": "not-needed",
+            "evaluation": "not-applicable"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.warnings",
+            "applicability": "not-applicable",
+            "evidence": "not-needed",
+            "evaluation": "not-applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G-12-legacy-transition-unsettled",
+      "severity": "critical",
+      "rationale": "Articles 51–52 require a distinction for conforming goods placed before 13 December 2024. When transitional treatment is unresolved the model leaves Article 19 product scope unresolved.",
+      "input": {
+        "rules": [
+          "eu.gpsr.article19.manufacturer-contact",
+          "eu.gpsr.article19.responsible-person-contact",
+          "eu.gpsr.article19.product-identification",
+          "eu.gpsr.article19.warnings"
+        ],
+        "alternativeFacts": {
+          "gpsr.economicOperator": "yes",
+          "gpsr.article19ProductScope": "unknown",
+          "gpsr.offersOnlineToUnion": "yes",
+          "gpsr.manufacturerEstablishedInUnion": "no",
+          "gpsr.manufacturerContactVisible": "yes",
+          "gpsr.responsiblePersonContactVisible": "yes",
+          "gpsr.productIdentificationVisible": "yes",
+          "gpsr.requiredWarnings": "yes",
+          "gpsr.warningsVisibleInMemberStateLanguage": "yes"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "eu.gpsr.article19.manufacturer-contact",
+            "applicability": "unresolved",
+            "evidence": "missing",
+            "evaluation": "unresolved"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.responsible-person-contact",
+            "applicability": "unresolved",
+            "evidence": "missing",
+            "evaluation": "unresolved"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.product-identification",
+            "applicability": "unresolved",
+            "evidence": "missing",
+            "evaluation": "unresolved"
+          },
+          {
+            "ruleId": "eu.gpsr.article19.warnings",
+            "applicability": "unresolved",
+            "evidence": "missing",
+            "evaluation": "unresolved"
+          }
+        ]
+      }
+    }
+  ]
+}

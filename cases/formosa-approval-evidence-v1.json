@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "id": "formosa-approval-revision-b",
+      "version": "1.0.0",
+      "kind": "third-party-assertion",
+      "reviewStatus": "reviewed-fixture",
+      "state": "yes",
+      "supplierId": "fictitious:jade-electronics",
+      "reportingEntity": {
+        "scheme": "https://example.org/fictitious-enterprise-id",
+        "identifier": "FORMOSA-INSPECTION"
+      },
+      "product": "wse:inspection-device",
+      "configuration": "revision-b",
+      "effectiveDate": "2027-12-11",
+      "recordedAt": "2027-12-11",
+      "reportSha256": "46bce02133ea825e3e40677fa180b08f9d6072bc91e19b8eb5df3a74fde3d77d",
+      "factId": "fApproval",
+      "origin": "Fictional Aurora release evidence file",
+      "reviewLimit": "Corroborating fictional sidecar only. No real supplier approval was authenticated."
+    },
+    {
+      "id": "formosa-approval-revision-a",
+      "version": "1.0.0",
+      "kind": "third-party-assertion",
+      "reviewStatus": "reviewed-fixture",
+      "state": "yes",
+      "supplierId": "fictitious:jade-electronics",
+      "reportingEntity": {
+        "scheme": "https://example.org/fictitious-enterprise-id",
+        "identifier": "FORMOSA-INSPECTION"
+      },
+      "product": "wse:inspection-device",
+      "configuration": "revision-a",
+      "effectiveDate": "2027-12-11",
+      "recordedAt": "2027-12-11",
+      "reportSha256": "bd8d74e28159daeb5d57c3364652e0695453fe49a17fc89e84375cd9cd0a4981",
+      "factId": "fApproval",
+      "origin": "Fictional Aurora release evidence file",
+      "reviewLimit": "Corroborating fictional sidecar only. No real supplier approval was authenticated."
+    }
+  ]
+}

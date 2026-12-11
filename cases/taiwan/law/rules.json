@@ -1,0 +1,556 @@
+{
+  "schemaVersion": "1.0.0",
+  "rules": [
+    {
+      "id": "tw.sea.article36.annual-financial-filing",
+      "interpretationId": "wse.int.tw.sea.article36.annual-financial-filing",
+      "profiles": [
+        "TW"
+      ],
+      "from": "2024-08-07",
+      "knownFrom": "2024-08-07",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "tw.reporting.annualFinancialReportPlan"
+          },
+          {
+            "op": "fact",
+            "key": "tw.issuer.publiclyIssuedSecurities"
+          },
+          {
+            "op": "fact",
+            "key": "tw.issuer.ordinaryAnnualFinancialAuthorityRoute"
+          },
+          {
+            "op": "not",
+            "arg": {
+              "op": "fact",
+              "key": "tw.sea.article36.exceptionApplies"
+            }
+          }
+        ]
+      },
+      "requires": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "tw.annualFinancial.signedPackage"
+          },
+          {
+            "op": "fact",
+            "key": "tw.annualFinancial.cpaAuditCoversPackage"
+          },
+          {
+            "op": "fact",
+            "key": "tw.annualFinancial.boardApprovedPackage"
+          },
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "fact",
+                "key": "tw.issuer.auditCommitteeEstablished"
+              },
+              {
+                "op": "fact",
+                "key": "tw.annualFinancial.supervisorRecognizedPackage"
+              }
+            ]
+          },
+          {
+            "op": "fact",
+            "key": "tw.annualFinancial.announcedAndFiledWithinThreeMonths"
+          }
+        ]
+      },
+      "effect": "condition",
+      "domains": [
+        "financial-accounting",
+        "corporate-governance",
+        "assurance-ethics",
+        "tax-regulatory-reporting"
+      ]
+    },
+    {
+      "id": "tw.sea.article14-5.annual-financial-approval",
+      "interpretationId": "wse.int.tw.sea.article14-5.annual-financial-approval",
+      "profiles": [
+        "TW"
+      ],
+      "from": "2024-08-07",
+      "knownFrom": "2024-08-07",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "tw.reporting.annualFinancialReportPlan"
+          },
+          {
+            "op": "fact",
+            "key": "tw.issuer.publiclyIssuedSecurities"
+          },
+          {
+            "op": "fact",
+            "key": "tw.issuer.ordinaryAnnualFinancialAuthorityRoute"
+          },
+          {
+            "op": "fact",
+            "key": "tw.issuer.auditCommitteeEstablished"
+          }
+        ]
+      },
+      "requires": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "tw.annualFinancial.boardApprovedPackage"
+          },
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "fact",
+                "key": "tw.annualFinancial.auditCommitteeMajorityApproved"
+              },
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "fact",
+                    "key": "tw.annualFinancial.justifiedMeetingImpossible"
+                  },
+                  {
+                    "op": "fact",
+                    "key": "tw.annualFinancial.twoThirdsDirectorsApproved"
+                  },
+                  {
+                    "op": "fact",
+                    "key": "tw.annualFinancial.independentDirectorsConsentRecorded"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "effect": "condition",
+      "domains": [
+        "corporate-governance",
+        "financial-accounting",
+        "assurance-ethics"
+      ]
+    },
+    {
+      "id": "tw.fsc.financial-reports.endorsed-framework",
+      "interpretationId": "wse.int.tw.fsc.financial-reports.endorsed-framework",
+      "profiles": [
+        "TW"
+      ],
+      "from": "2025-03-19",
+      "knownFrom": "2025-03-19",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "tw.reporting.annualFinancialReportPlan"
+          },
+          {
+            "op": "fact",
+            "key": "tw.issuer.publiclyIssuedSecurities"
+          },
+          {
+            "op": "fact",
+            "key": "tw.issuer.ordinaryAnnualFinancialAuthorityRoute"
+          }
+        ]
+      },
+      "requires": {
+        "op": "fact",
+        "key": "tw.annualFinancial.fscEndorsedFrameworkForPackage"
+      },
+      "effect": "condition",
+      "domains": [
+        "financial-accounting"
+      ]
+    },
+    {
+      "id": "tw.fsc.financial-reports.ordinary-comparatives",
+      "interpretationId": "wse.int.tw.fsc.financial-reports.ordinary-comparatives",
+      "profiles": [
+        "TW"
+      ],
+      "from": "2025-03-19",
+      "knownFrom": "2025-03-19",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "tw.reporting.annualFinancialReportPlan"
+          },
+          {
+            "op": "fact",
+            "key": "tw.issuer.publiclyIssuedSecurities"
+          },
+          {
+            "op": "fact",
+            "key": "tw.issuer.ordinaryAnnualFinancialAuthorityRoute"
+          },
+          {
+            "op": "fact",
+            "key": "tw.annualFinancial.ordinaryTwoPeriodPresentationApplies"
+          }
+        ]
+      },
+      "requires": {
+        "op": "fact",
+        "key": "tw.annualFinancial.twoPeriodStatementsAndNotesInDomesticPackage"
+      },
+      "effect": "condition",
+      "domains": [
+        "financial-accounting"
+      ],
+      "until": "2028-01-01"
+    },
+    {
+      "id": "tw.twse.sustainability.annual-filing",
+      "interpretationId": "wse.int.tw.twse.sustainability.annual-filing",
+      "profiles": [
+        "TW"
+      ],
+      "from": "2026-05-18",
+      "knownFrom": "2026-05-18",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "tw.reporting.annualSustainabilityReportPlan"
+          },
+          {
+            "op": "fact",
+            "key": "tw.issuer.twseListed"
+          }
+        ]
+      },
+      "requires": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "tw.sustainability.priorYearChineseReport"
+          },
+          {
+            "op": "fact",
+            "key": "tw.sustainability.griIndexAndAssuranceStatusDisclosed"
+          },
+          {
+            "op": "fact",
+            "key": "tw.sustainability.websiteAndTwseFilingByAugust31"
+          },
+          {
+            "op": "fact",
+            "key": "tw.sustainability.internalControlProcedures"
+          }
+        ]
+      },
+      "effect": "condition",
+      "domains": [
+        "sustainability-environment",
+        "corporate-governance",
+        "tax-regulatory-reporting"
+      ]
+    },
+    {
+      "id": "tw.twse.sustainability.scope12-disclosure",
+      "interpretationId": "wse.int.tw.twse.sustainability.scope12-disclosure",
+      "profiles": [
+        "TW"
+      ],
+      "from": "2026-05-18",
+      "knownFrom": "2026-05-18",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "tw.reporting.annualSustainabilityReportPlan"
+          },
+          {
+            "op": "fact",
+            "key": "tw.issuer.twseListed"
+          },
+          {
+            "op": "fact",
+            "key": "tw.sustainability.largeIssuerScope12Tier"
+          },
+          {
+            "op": "not",
+            "arg": {
+              "op": "fact",
+              "key": "tw.sustainability.issbAnnualChapterExemptionApplies"
+            }
+          }
+        ]
+      },
+      "requires": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "tw.sustainability.consolidatedScope12Inventory"
+          },
+          {
+            "op": "fact",
+            "key": "tw.sustainability.climateChapterAndReductionPlan"
+          }
+        ]
+      },
+      "effect": "condition",
+      "domains": [
+        "sustainability-environment",
+        "corporate-governance"
+      ]
+    },
+    {
+      "id": "tw.twse.sustainability.scope12-parent-assurance",
+      "interpretationId": "wse.int.tw.twse.sustainability.scope12-parent-assurance",
+      "profiles": [
+        "TW"
+      ],
+      "from": "2026-05-18",
+      "knownFrom": "2026-05-18",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "tw.reporting.annualSustainabilityReportPlan"
+          },
+          {
+            "op": "fact",
+            "key": "tw.issuer.twseListed"
+          },
+          {
+            "op": "fact",
+            "key": "tw.sustainability.largeIssuerScope12Tier"
+          },
+          {
+            "op": "not",
+            "arg": {
+              "op": "fact",
+              "key": "tw.sustainability.issbAnnualChapterExemptionApplies"
+            }
+          }
+        ]
+      },
+      "requires": {
+        "op": "fact",
+        "key": "tw.sustainability.parentScope12Assurance"
+      },
+      "effect": "condition",
+      "domains": [
+        "sustainability-environment",
+        "assurance-ethics"
+      ]
+    },
+    {
+      "id": "tw.twse.sustainability.scope12-consolidated-assurance",
+      "interpretationId": "wse.int.tw.twse.sustainability.scope12-consolidated-assurance",
+      "profiles": [
+        "TW"
+      ],
+      "from": "2027-01-01",
+      "knownFrom": "2026-05-18",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "tw.reporting.annualSustainabilityReportPlan"
+          },
+          {
+            "op": "fact",
+            "key": "tw.issuer.twseListed"
+          },
+          {
+            "op": "fact",
+            "key": "tw.sustainability.largeIssuerScope12Tier"
+          },
+          {
+            "op": "not",
+            "arg": {
+              "op": "fact",
+              "key": "tw.sustainability.issbAnnualChapterExemptionApplies"
+            }
+          }
+        ]
+      },
+      "requires": {
+        "op": "fact",
+        "key": "tw.sustainability.consolidatedScope12Assurance"
+      },
+      "effect": "condition",
+      "domains": [
+        "sustainability-environment",
+        "assurance-ethics"
+      ],
+      "until": "2028-01-01"
+    },
+    {
+      "id": "tw.fsc.financial-reports.electronic-filing",
+      "interpretationId": "wse.int.tw.fsc.financial-reports.electronic-filing",
+      "profiles": [
+        "TW"
+      ],
+      "from": "2026-02-06",
+      "knownFrom": "2026-02-06",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "tw.reporting.annualFinancialReportPlan"
+          },
+          {
+            "op": "fact",
+            "key": "tw.issuer.publiclyIssuedSecurities"
+          },
+          {
+            "op": "fact",
+            "key": "tw.issuer.ordinaryAnnualFinancialAuthorityRoute"
+          },
+          {
+            "op": "fact",
+            "key": "tw.reporting.fiscalYear2026OrLater"
+          }
+        ]
+      },
+      "requires": {
+        "op": "fact",
+        "key": "tw.annualFinancial.electronicFscFilingAndCopies"
+      },
+      "effect": "condition",
+      "domains": [
+        "financial-accounting",
+        "tax-regulatory-reporting",
+        "cybersecurity-ot"
+      ]
+    },
+    {
+      "id": "tw.fsc.annual-report.issb-chapter",
+      "interpretationId": "wse.int.tw.fsc.annual-report.issb-chapter",
+      "profiles": [
+        "TW"
+      ],
+      "from": "2025-12-19",
+      "knownFrom": "2025-12-19",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "tw.reporting.annualReportSustainabilityChapterPlan"
+          },
+          {
+            "op": "fact",
+            "key": "tw.issuer.twseListed"
+          },
+          {
+            "op": "fact",
+            "key": "tw.sustainability.fscIssbApplicationApplies"
+          }
+        ]
+      },
+      "requires": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "tw.sustainability.annualChapterEndorsedBasisAndBoundary"
+          },
+          {
+            "op": "fact",
+            "key": "tw.sustainability.annualChapterBoardApproved"
+          },
+          {
+            "op": "fact",
+            "key": "tw.sustainability.annualChapterCoordinatedFiling"
+          }
+        ]
+      },
+      "effect": "condition",
+      "domains": [
+        "financial-accounting",
+        "sustainability-environment",
+        "corporate-governance",
+        "tax-regulatory-reporting"
+      ]
+    },
+    {
+      "id": "tw.fsc.annual-report.issb-scope12-assurance",
+      "interpretationId": "wse.int.tw.fsc.annual-report.issb-scope12-assurance",
+      "profiles": [
+        "TW"
+      ],
+      "from": "2025-12-19",
+      "knownFrom": "2025-12-19",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "tw.reporting.annualReportSustainabilityChapterPlan"
+          },
+          {
+            "op": "fact",
+            "key": "tw.issuer.twseListed"
+          },
+          {
+            "op": "fact",
+            "key": "tw.sustainability.fscIssbApplicationApplies"
+          }
+        ]
+      },
+      "requires": {
+        "op": "any",
+        "args": [
+          {
+            "op": "fact",
+            "key": "tw.sustainability.fscConsolidatedScope12AssuranceAtFiling"
+          },
+          {
+            "op": "all",
+            "args": [
+              {
+                "op": "fact",
+                "key": "tw.sustainability.unavailableAssuranceDisclosedAtFiling"
+              },
+              {
+                "op": "fact",
+                "key": "tw.sustainability.scopedAssuranceMopsByOctober31"
+              },
+              {
+                "op": "fact",
+                "key": "tw.sustainability.assuranceDifferencesAddressed"
+              }
+            ]
+          }
+        ]
+      },
+      "effect": "condition",
+      "domains": [
+        "sustainability-environment",
+        "assurance-ethics",
+        "corporate-governance"
+      ]
+    }
+  ]
+}

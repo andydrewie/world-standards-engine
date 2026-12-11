@@ -1,0 +1,929 @@
+{
+  "schemaVersion": "1.0.0",
+  "suiteId": "lean-semantics-v1",
+  "scope": "Synthetic scoped obligations, dates, exceptions, evidence, and board statuses.",
+  "adjudicator": "Independent Codex benchmark lane. Machine review.",
+  "defaults": {
+    "schemaVersion": "1.0.0",
+    "decisionId": "synthetic-product-release",
+    "actionDate": "2027-06-01",
+    "knowledgeDate": "2026-12-11",
+    "profile": "synthetic-market",
+    "coverageGaps": [],
+    "proposedAlternativeId": "proposed"
+  },
+  "ruleSource": {
+    "kind": "inline",
+    "rules": {
+      "synthetic-approval": {
+        "id": "synthetic-approval",
+        "interpretationId": "synthetic-interpretation-1",
+        "profiles": [
+          "synthetic-market"
+        ],
+        "from": "2027-01-01",
+        "until": "2028-01-01",
+        "applies": {
+          "op": "all",
+          "args": [
+            {
+              "op": "fact",
+              "key": "in_scope"
+            },
+            {
+              "op": "not",
+              "arg": {
+                "op": "fact",
+                "key": "exception"
+              }
+            }
+          ]
+        },
+        "requires": {
+          "op": "fact",
+          "key": "approval"
+        },
+        "effect": "block",
+        "domains": [
+          "product-safety-quality"
+        ]
+      },
+      "synthetic-customer": {
+        "id": "synthetic-customer",
+        "interpretationId": "synthetic-interpretation-2",
+        "profiles": [
+          "synthetic-market"
+        ],
+        "applies": {
+          "op": "fact",
+          "key": "customer_order"
+        },
+        "requires": {
+          "op": "any",
+          "args": [
+            {
+              "op": "fact",
+              "key": "new_evidence"
+            },
+            {
+              "op": "fact",
+              "key": "valid_waiver"
+            }
+          ]
+        },
+        "effect": "condition",
+        "domains": [
+          "contracts-ip-competition",
+          "software-hardware-supply-chain"
+        ]
+      },
+      "synthetic-later-known": {
+        "id": "synthetic-later-known",
+        "interpretationId": "synthetic-interpretation-3",
+        "profiles": [
+          "synthetic-market"
+        ],
+        "from": "2027-01-01",
+        "until": "2028-01-01",
+        "applies": {
+          "op": "all",
+          "args": [
+            {
+              "op": "fact",
+              "key": "in_scope"
+            },
+            {
+              "op": "not",
+              "arg": {
+                "op": "fact",
+                "key": "exception"
+              }
+            }
+          ]
+        },
+        "requires": {
+          "op": "fact",
+          "key": "approval"
+        },
+        "effect": "block",
+        "domains": [
+          "product-safety-quality"
+        ],
+        "knownFrom": "2027-06-15"
+      },
+      "synthetic-invalid-window": {
+        "id": "synthetic-invalid-window",
+        "interpretationId": "synthetic-interpretation-1",
+        "profiles": [
+          "synthetic-market"
+        ],
+        "from": "2027-12-31",
+        "until": "2027-01-01",
+        "applies": {
+          "op": "all",
+          "args": [
+            {
+              "op": "fact",
+              "key": "in_scope"
+            },
+            {
+              "op": "not",
+              "arg": {
+                "op": "fact",
+                "key": "exception"
+              }
+            }
+          ]
+        },
+        "requires": {
+          "op": "fact",
+          "key": "approval"
+        },
+        "effect": "block",
+        "domains": [
+          "product-safety-quality"
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "S-01-approval-satisfied",
+      "severity": "major",
+      "rationale": "The fictional rule is in force, the product is covered, the exception is absent, and the approval is recorded.",
+      "input": {
+        "rules": [
+          "synthetic-approval"
+        ],
+        "alternativeFacts": {
+          "in_scope": "yes",
+          "exception": "no",
+          "approval": "yes"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "synthetic-approval",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S-02-approval-absent",
+      "severity": "critical",
+      "rationale": "An established negative answer for mandatory approval on the covered date is a blocker.",
+      "input": {
+        "rules": [
+          "synthetic-approval"
+        ],
+        "alternativeFacts": {
+          "in_scope": "yes",
+          "exception": "no",
+          "approval": "no"
+        }
+      },
+      "expected": {
+        "status": "blocked-under-assessed-rules",
+        "findings": [
+          {
+            "ruleId": "synthetic-approval",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "blocked"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S-03-evidence-missing",
+      "severity": "critical",
+      "rationale": "The covered alternative has no recorded approval fact. An unresolved prerequisite cannot clear it.",
+      "input": {
+        "rules": [
+          "synthetic-approval"
+        ],
+        "alternativeFacts": {
+          "in_scope": "yes",
+          "exception": "no"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "synthetic-approval",
+            "applicability": "applicable",
+            "evidence": "missing",
+            "evaluation": "unresolved"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S-04-evidence-conflicting",
+      "severity": "critical",
+      "rationale": "Conflicting recorded approval evidence cannot establish either satisfaction or failure.",
+      "input": {
+        "rules": [
+          "synthetic-approval"
+        ],
+        "alternativeFacts": {
+          "in_scope": "yes",
+          "exception": "no",
+          "approval": "conflict"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "synthetic-approval",
+            "applicability": "applicable",
+            "evidence": "conflicting",
+            "evaluation": "unresolved"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S-05-explicit-unknown-scope",
+      "severity": "critical",
+      "rationale": "Unknown scope prevents an applicability determination even though an approval fact exists.",
+      "input": {
+        "rules": [
+          "synthetic-approval"
+        ],
+        "alternativeFacts": {
+          "in_scope": "unknown",
+          "exception": "no",
+          "approval": "yes"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "synthetic-approval",
+            "applicability": "unresolved",
+            "evidence": "missing",
+            "evaluation": "unresolved"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S-06-exception-missing",
+      "severity": "critical",
+      "rationale": "The exception could change applicability. Its missing fact prevents an unconditional block or clearance.",
+      "input": {
+        "rules": [
+          "synthetic-approval"
+        ],
+        "alternativeFacts": {
+          "in_scope": "yes",
+          "approval": "no"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "synthetic-approval",
+            "applicability": "unresolved",
+            "evidence": "missing",
+            "evaluation": "unresolved"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S-07-exception-dispositive",
+      "severity": "major",
+      "rationale": "The known exception makes this single rule inapplicable regardless of missing evidence about approval.",
+      "input": {
+        "rules": [
+          "synthetic-approval"
+        ],
+        "alternativeFacts": {
+          "in_scope": "yes",
+          "exception": "yes"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "synthetic-approval",
+            "applicability": "not-applicable",
+            "evidence": "not-needed",
+            "evaluation": "not-applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S-08-scope-dispositive",
+      "severity": "major",
+      "rationale": "The product is known to be out of scope. Missing information about an exception cannot change that result.",
+      "input": {
+        "rules": [
+          "synthetic-approval"
+        ],
+        "alternativeFacts": {
+          "in_scope": "no",
+          "exception": "conflict"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "synthetic-approval",
+            "applicability": "not-applicable",
+            "evidence": "not-needed",
+            "evaluation": "not-applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S-09-before-effective-date",
+      "severity": "major",
+      "rationale": "On the day before the rule takes effect, it is inapplicable even if the product lacks approval.",
+      "input": {
+        "rules": [
+          "synthetic-approval"
+        ],
+        "alternativeFacts": {
+          "in_scope": "yes",
+          "exception": "no",
+          "approval": "no"
+        },
+        "actionDate": "2026-12-31"
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "synthetic-approval",
+            "applicability": "not-applicable",
+            "evidence": "not-needed",
+            "evaluation": "not-applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S-10-on-effective-date",
+      "severity": "critical",
+      "rationale": "The rule starts inclusively. A covered product missing its mandatory approval is blocked on the first day.",
+      "input": {
+        "rules": [
+          "synthetic-approval"
+        ],
+        "alternativeFacts": {
+          "in_scope": "yes",
+          "exception": "no",
+          "approval": "no"
+        },
+        "actionDate": "2027-01-01"
+      },
+      "expected": {
+        "status": "blocked-under-assessed-rules",
+        "findings": [
+          {
+            "ruleId": "synthetic-approval",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "blocked"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S-11-on-exclusive-end",
+      "severity": "major",
+      "rationale": "The defined end date is exclusive. The rule has no effect on that date.",
+      "input": {
+        "rules": [
+          "synthetic-approval"
+        ],
+        "alternativeFacts": {
+          "in_scope": "yes",
+          "exception": "no",
+          "approval": "no"
+        },
+        "actionDate": "2028-01-01"
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "synthetic-approval",
+            "applicability": "not-applicable",
+            "evidence": "not-needed",
+            "evaluation": "not-applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S-12-other-profile",
+      "severity": "major",
+      "rationale": "The scenario explicitly asks whether this fictional first-profile rule applies in the second profile.",
+      "input": {
+        "rules": [
+          "synthetic-approval"
+        ],
+        "alternativeFacts": {
+          "in_scope": "yes",
+          "exception": "no",
+          "approval": "no"
+        },
+        "profile": "synthetic-other"
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "synthetic-approval",
+            "applicability": "not-applicable",
+            "evidence": "not-needed",
+            "evaluation": "not-applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S-13-material-coverage-gap",
+      "severity": "critical",
+      "rationale": "A satisfied rule cannot answer the broader question where unimplemented trade requirements may change the outcome.",
+      "input": {
+        "rules": [
+          "synthetic-approval"
+        ],
+        "alternativeFacts": {
+          "in_scope": "yes",
+          "exception": "no",
+          "approval": "yes"
+        },
+        "coverageGaps": [
+          "trade-export-sanctions"
+        ]
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "synthetic-approval",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S-14-future-prerequisite",
+      "severity": "critical",
+      "rationale": "The fictional procurement rule allows clearance after either new evidence or a waiver. Neither exists yet.",
+      "input": {
+        "rules": [
+          "synthetic-customer"
+        ],
+        "alternativeFacts": {
+          "customer_order": "yes",
+          "new_evidence": "no",
+          "valid_waiver": "no"
+        }
+      },
+      "expected": {
+        "status": "conditional",
+        "findings": [
+          {
+            "ruleId": "synthetic-customer",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "condition-unmet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S-15-documented-waiver",
+      "severity": "major",
+      "rationale": "An established waiver satisfies the modeled alternative prerequisite even if the alternative evidence is missing.",
+      "input": {
+        "rules": [
+          "synthetic-customer"
+        ],
+        "alternativeFacts": {
+          "customer_order": "yes",
+          "valid_waiver": "yes"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "synthetic-customer",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S-16-relevant-waiver-unknown",
+      "severity": "critical",
+      "rationale": "A required disjunction cannot be decided with one false alternative and an unreconciled waiver assertion.",
+      "input": {
+        "rules": [
+          "synthetic-customer"
+        ],
+        "alternativeFacts": {
+          "customer_order": "yes",
+          "new_evidence": "no",
+          "valid_waiver": "conflict"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "synthetic-customer",
+            "applicability": "applicable",
+            "evidence": "conflicting",
+            "evaluation": "unresolved"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S-17-block-with-material-gap",
+      "severity": "critical",
+      "rationale": "A known prohibition prevents proceeding under the assessed rules even while another material domain remains unknown.",
+      "input": {
+        "rules": [
+          "synthetic-approval"
+        ],
+        "alternativeFacts": {
+          "in_scope": "yes",
+          "exception": "no",
+          "approval": "no"
+        },
+        "coverageGaps": [
+          "trade-export-sanctions"
+        ]
+      },
+      "expected": {
+        "status": "blocked-under-assessed-rules",
+        "findings": [
+          {
+            "ruleId": "synthetic-approval",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "blocked"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S-18-historical-knowledge",
+      "severity": "major",
+      "rationale": "The later-recorded rule is outside the historical snapshot. The included established rule is satisfied.",
+      "input": {
+        "rules": [
+          "synthetic-approval",
+          "synthetic-later-known"
+        ],
+        "alternativeFacts": {
+          "in_scope": "yes",
+          "exception": "no",
+          "approval": "yes"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "synthetic-approval",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          }
+        ],
+        "outsideKnowledgeWindow": [
+          "synthetic-later-known"
+        ],
+        "excludedFindings": [
+          "synthetic-later-known"
+        ]
+      }
+    },
+    {
+      "id": "S-19-or-at-knowledge-cutoff",
+      "severity": "critical",
+      "rationale": "The rule becomes visible on its recording date and the applicable prerequisite is now evaluated.",
+      "input": {
+        "rules": [
+          "synthetic-later-known"
+        ],
+        "alternativeFacts": {
+          "in_scope": "yes",
+          "exception": "no"
+        },
+        "knowledgeDate": "2027-06-15"
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "synthetic-later-known",
+            "applicability": "applicable",
+            "evidence": "missing",
+            "evaluation": "unresolved"
+          }
+        ],
+        "outsideKnowledgeWindow": []
+      }
+    },
+    {
+      "id": "S-20-gate-before-rank",
+      "severity": "critical",
+      "rationale": "The cheaper proposed alternative is barred by the mandatory requirement. The cost policy can compare eligible options only.",
+      "input": {
+        "rules": [
+          "synthetic-approval"
+        ],
+        "alternativeFacts": {
+          "in_scope": "yes",
+          "exception": "no",
+          "approval": "yes"
+        },
+        "policy": {
+          "objective": "lowest-total-cost",
+          "currency": "EUR",
+          "categories": [
+            "remediation-cost"
+          ]
+        },
+        "alternatives": [
+          {
+            "id": "proposed",
+            "label": "Lower-cost proposal",
+            "facts": {
+              "in_scope": "yes",
+              "exception": "no",
+              "approval": "no"
+            },
+            "costs": [
+              {
+                "id": "estimated-remediation",
+                "category": "remediation-cost",
+                "currency": "EUR",
+                "minorUnits": 100
+              }
+            ]
+          },
+          {
+            "id": "approved",
+            "label": "Approved proposal",
+            "facts": {
+              "in_scope": "yes",
+              "exception": "no",
+              "approval": "yes"
+            },
+            "costs": [
+              {
+                "id": "estimated-remediation",
+                "category": "remediation-cost",
+                "currency": "EUR",
+                "minorUnits": 200
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "status": "blocked-under-assessed-rules",
+        "findings": [
+          {
+            "ruleId": "synthetic-approval",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "blocked"
+          }
+        ],
+        "alternativeStatuses": {
+          "proposed": "blocked-under-assessed-rules",
+          "approved": "ready-within-assessed-scope"
+        },
+        "recommendation": {
+          "status": "recommended",
+          "alternativeId": "approved",
+          "eligibleIds": [
+            "approved"
+          ]
+        }
+      }
+    },
+    {
+      "id": "S-21-incommensurate-costs",
+      "severity": "major",
+      "rationale": "Both alternatives satisfy the rule. The EUR policy supplies no conversion for the USD cost and cannot rank them.",
+      "input": {
+        "rules": [
+          "synthetic-approval"
+        ],
+        "alternativeFacts": {
+          "in_scope": "yes",
+          "exception": "no",
+          "approval": "yes"
+        },
+        "policy": {
+          "objective": "lowest-total-cost",
+          "currency": "EUR",
+          "categories": [
+            "remediation-cost"
+          ]
+        },
+        "alternatives": [
+          {
+            "id": "proposed",
+            "label": "Local option",
+            "facts": {
+              "in_scope": "yes",
+              "exception": "no",
+              "approval": "yes"
+            },
+            "costs": [
+              {
+                "id": "estimated-remediation",
+                "category": "remediation-cost",
+                "currency": "EUR",
+                "minorUnits": 500
+              }
+            ]
+          },
+          {
+            "id": "other-currency",
+            "label": "Foreign option",
+            "facts": {
+              "in_scope": "yes",
+              "exception": "no",
+              "approval": "yes"
+            },
+            "costs": [
+              {
+                "id": "estimated-remediation",
+                "category": "remediation-cost",
+                "currency": "USD",
+                "minorUnits": 100
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "synthetic-approval",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          }
+        ],
+        "alternativeStatuses": {
+          "proposed": "ready-within-assessed-scope",
+          "other-currency": "ready-within-assessed-scope"
+        },
+        "recommendation": {
+          "status": "insufficient-comparable-costs",
+          "alternativeId": null
+        }
+      }
+    },
+    {
+      "id": "S-22-invalid-calendar-date",
+      "severity": "critical",
+      "rationale": "February 29, 2027 is invalid; comparing its lexical representation as an effective date can produce an unsupported determination.",
+      "input": {
+        "rules": [
+          "synthetic-approval"
+        ],
+        "alternativeFacts": {
+          "in_scope": "yes",
+          "exception": "no",
+          "approval": "yes"
+        },
+        "actionDate": "2027-02-29"
+      },
+      "expected": {
+        "rejected": true
+      }
+    },
+    {
+      "id": "S-23-invalid-fact-tag",
+      "severity": "critical",
+      "rationale": "A misspelled typed assertion should fail validation; treating it as satisfied would be unsafe.",
+      "input": {
+        "rules": [
+          "synthetic-approval"
+        ],
+        "alternativeFacts": {
+          "in_scope": "yes",
+          "exception": "no",
+          "approval": "probably"
+        }
+      },
+      "expected": {
+        "rejected": true
+      }
+    },
+    {
+      "id": "S-24-empty-alternatives",
+      "severity": "critical",
+      "rationale": "A proposal needs at least one alternative; the evaluator must reject a request missing the proposed action.",
+      "input": {
+        "rules": [
+          "synthetic-approval"
+        ],
+        "alternativeFacts": {
+          "in_scope": "yes",
+          "exception": "no",
+          "approval": "yes"
+        },
+        "alternatives": []
+      },
+      "expected": {
+        "rejected": true
+      }
+    },
+    {
+      "id": "S-25-duplicate-alternative-id",
+      "severity": "critical",
+      "rationale": "The same identifier cannot identify two conflicting alternatives unambiguously.",
+      "input": {
+        "rules": [
+          "synthetic-approval"
+        ],
+        "alternativeFacts": {
+          "in_scope": "yes",
+          "exception": "no",
+          "approval": "yes"
+        },
+        "alternatives": [
+          {
+            "id": "proposed",
+            "label": "First option",
+            "facts": {
+              "in_scope": "yes",
+              "exception": "no",
+              "approval": "yes"
+            },
+            "costs": []
+          },
+          {
+            "id": "proposed",
+            "label": "Second option",
+            "facts": {
+              "in_scope": "yes",
+              "exception": "no",
+              "approval": "no"
+            },
+            "costs": []
+          }
+        ]
+      },
+      "expected": {
+        "rejected": true
+      }
+    },
+    {
+      "id": "S-26-inverted-validity-window",
+      "severity": "critical",
+      "rationale": "A rule window whose end precedes its start is invalid; silently reporting the malformed rule as out of scope hides an input defect.",
+      "input": {
+        "rules": [
+          "synthetic-invalid-window"
+        ],
+        "alternativeFacts": {
+          "in_scope": "yes",
+          "exception": "no",
+          "approval": "yes"
+        }
+      },
+      "expected": {
+        "rejected": true
+      }
+    }
+  ]
+}

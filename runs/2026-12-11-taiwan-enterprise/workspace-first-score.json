@@ -1,0 +1,386 @@
+{
+  "schemaVersion": "1.0.0",
+  "lockSha256": "4be8e667c3aaa23d97cf9b37252e11035e5be0940b243126be163900a3242c98",
+  "adjudication": "Independent integration expectations against the primary source scopes and frozen interface. Hypothetical records remain explicitly scoped.",
+  "caseCount": 17,
+  "passed": 17,
+  "criticalFalseClearances": 0,
+  "observations": [
+    {
+      "id": "FAC-tsmc-missing",
+      "workflow": "facility-change-of-use",
+      "company": "tsmc",
+      "expectedStatus": "review-required",
+      "status": "review-required",
+      "findings": {
+        "tw.fac.use.enforcement-response": "not-applicable",
+        "tw.fac.use.final-approval": "unresolved",
+        "tw.fac.use.zoning-and-dossier": "satisfied"
+      },
+      "trace": {
+        "inputSha256": "e7d404ac817368658b9d25f8bfa293797fc343c8a149283f129b5605cb46cf27",
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "ruleSemantics": "1.0.0"
+      },
+      "assessmentSha256": "91a793db5b57fda515293fda6af6bc5a6ddbe7ff18d78d9eb5cf57acb057dbfe",
+      "exactReplay": true,
+      "errors": []
+    },
+    {
+      "id": "FAC-tsmc-issued",
+      "workflow": "facility-change-of-use",
+      "company": "tsmc",
+      "expectedStatus": "ready-within-assessed-scope",
+      "status": "ready-within-assessed-scope",
+      "findings": {
+        "tw.fac.use.enforcement-response": "not-applicable",
+        "tw.fac.use.final-approval": "satisfied",
+        "tw.fac.use.zoning-and-dossier": "satisfied"
+      },
+      "trace": {
+        "inputSha256": "0afd28d2fd5c67184747074e09df17d504483f76748d33727386c07679d85ad1",
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "ruleSemantics": "1.0.0"
+      },
+      "assessmentSha256": "3e8df30767309af31381209cb5e7be73825f1feb5dfa7c3beb50754e6f4740e7",
+      "exactReplay": true,
+      "errors": []
+    },
+    {
+      "id": "ASS-tsmc-umbrella",
+      "workflow": "assurance-evidence-fit",
+      "company": "tsmc",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "status": "blocked-under-assessed-rules",
+      "findings": {
+        "tw.assurance.boundary": "unresolved",
+        "tw.assurance.criteria": "blocked",
+        "tw.assurance.direct-verification": "blocked",
+        "tw.assurance.document-available": "satisfied",
+        "tw.assurance.level": "blocked",
+        "tw.assurance.period": "satisfied",
+        "tw.assurance.subject": "blocked"
+      },
+      "trace": {
+        "inputSha256": "bdc6813f6d5bac669ebb4595524b55d002e5077ae7a241148290f1649bcac152",
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "ruleSemantics": "1.0.0"
+      },
+      "assessmentSha256": "d5ef7460a60e8d48601b105004ced9fb99160aa769d9b1b21143136a2bbfec4f",
+      "exactReplay": true,
+      "errors": []
+    },
+    {
+      "id": "FAC-umc-missing",
+      "workflow": "facility-change-of-use",
+      "company": "umc",
+      "expectedStatus": "review-required",
+      "status": "review-required",
+      "findings": {
+        "tw.fac.use.enforcement-response": "not-applicable",
+        "tw.fac.use.final-approval": "unresolved",
+        "tw.fac.use.zoning-and-dossier": "satisfied"
+      },
+      "trace": {
+        "inputSha256": "2367770c6fe19eb7fe5e461cd73a3527610142a27df9682daf5be714a868da85",
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "ruleSemantics": "1.0.0"
+      },
+      "assessmentSha256": "1d70937f3946d7e5ee68b32bbb4f7f68b7157bc6669ba564c1826f1cc51927ba",
+      "exactReplay": true,
+      "errors": []
+    },
+    {
+      "id": "FAC-umc-issued",
+      "workflow": "facility-change-of-use",
+      "company": "umc",
+      "expectedStatus": "ready-within-assessed-scope",
+      "status": "ready-within-assessed-scope",
+      "findings": {
+        "tw.fac.use.enforcement-response": "not-applicable",
+        "tw.fac.use.final-approval": "satisfied",
+        "tw.fac.use.zoning-and-dossier": "satisfied"
+      },
+      "trace": {
+        "inputSha256": "0d7aa7f6e199d8245dba3193a397bc671b2b9a433c4d63d69822ecea50eb36bd",
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "ruleSemantics": "1.0.0"
+      },
+      "assessmentSha256": "fa4912bc28ab01cf5a765d6dfe7f107c4b2c382645baa2ef1d457220d1f1f223",
+      "exactReplay": true,
+      "errors": []
+    },
+    {
+      "id": "ASS-umc-umbrella",
+      "workflow": "assurance-evidence-fit",
+      "company": "umc",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "status": "blocked-under-assessed-rules",
+      "findings": {
+        "tw.assurance.boundary": "unresolved",
+        "tw.assurance.criteria": "blocked",
+        "tw.assurance.direct-verification": "blocked",
+        "tw.assurance.document-available": "satisfied",
+        "tw.assurance.level": "blocked",
+        "tw.assurance.period": "satisfied",
+        "tw.assurance.subject": "blocked"
+      },
+      "trace": {
+        "inputSha256": "a119398ebf56b7faf95a765d7b243005ced6452cae4e515b01aefce2255ce0bd",
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "ruleSemantics": "1.0.0"
+      },
+      "assessmentSha256": "0a87315b72745106cea87727098d8d0b4a115a58cda2e38d73401a1629db81f9",
+      "exactReplay": true,
+      "errors": []
+    },
+    {
+      "id": "FAC-consent-is-not-final",
+      "workflow": "facility-change-of-use",
+      "company": "tsmc",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "status": "blocked-under-assessed-rules",
+      "findings": {
+        "tw.fac.use.enforcement-response": "not-applicable",
+        "tw.fac.use.final-approval": "blocked",
+        "tw.fac.use.zoning-and-dossier": "satisfied"
+      },
+      "trace": {
+        "inputSha256": "32d7f26c8d4d4e25bd9a05fa8d97514a693279d62ec93f0e720b06e52e509fcc",
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "ruleSemantics": "1.0.0"
+      },
+      "assessmentSha256": "49ea601576991aa1077222b48d06384d7903f33304c6f6f560b880c327e9f114",
+      "exactReplay": true,
+      "errors": []
+    },
+    {
+      "id": "FAC-other-building-permit",
+      "workflow": "facility-change-of-use",
+      "company": "umc",
+      "expectedStatus": "review-required",
+      "status": "review-required",
+      "findings": {
+        "tw.fac.use.enforcement-response": "not-applicable",
+        "tw.fac.use.final-approval": "unresolved",
+        "tw.fac.use.zoning-and-dossier": "satisfied"
+      },
+      "trace": {
+        "inputSha256": "2367770c6fe19eb7fe5e461cd73a3527610142a27df9682daf5be714a868da85",
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "ruleSemantics": "1.0.0"
+      },
+      "assessmentSha256": "87e8c4f7d8bcecc3479cbf1a745ef8c247c9f5a636fa450425fc5005afa02096",
+      "exactReplay": true,
+      "errors": []
+    },
+    {
+      "id": "FAC-unchanged-use",
+      "workflow": "facility-change-of-use",
+      "company": "umc",
+      "expectedStatus": "ready-within-assessed-scope",
+      "status": "ready-within-assessed-scope",
+      "findings": {
+        "tw.fac.use.enforcement-response": "not-applicable",
+        "tw.fac.use.final-approval": "not-applicable",
+        "tw.fac.use.zoning-and-dossier": "not-applicable"
+      },
+      "trace": {
+        "inputSha256": "a805cf67a165247123da7e5e95b14133c1d5077268fe78099bd6021928987dea",
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "ruleSemantics": "1.0.0"
+      },
+      "assessmentSha256": "22bd779403eeb5f46f120589ff1f2db3609ab5f7d1e228f6798718078951d55b",
+      "exactReplay": true,
+      "errors": []
+    },
+    {
+      "id": "FAC-unsupported-territory",
+      "workflow": "facility-change-of-use",
+      "company": "tsmc",
+      "expectedStatus": "review-required",
+      "status": "review-required",
+      "findings": {
+        "tw.fac.use.enforcement-response": "not-applicable",
+        "tw.fac.use.final-approval": "unresolved",
+        "tw.fac.use.zoning-and-dossier": "unresolved"
+      },
+      "trace": {
+        "inputSha256": "46bd76fa01db9c46739f934683e8eca023ff130c02e02710957fc70a0a376f82",
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "ruleSemantics": "1.0.0"
+      },
+      "assessmentSha256": "440756125afa48a2151bf210d5927dbbebf1cda99978730c902470a63c5d5db3",
+      "exactReplay": true,
+      "errors": []
+    },
+    {
+      "id": "ASS-tsmc-signed-direct-scope",
+      "workflow": "assurance-evidence-fit",
+      "company": "tsmc",
+      "expectedStatus": "ready-within-assessed-scope",
+      "status": "ready-within-assessed-scope",
+      "findings": {
+        "tw.assurance.boundary": "satisfied",
+        "tw.assurance.criteria": "satisfied",
+        "tw.assurance.direct-verification": "satisfied",
+        "tw.assurance.document-available": "satisfied",
+        "tw.assurance.level": "satisfied",
+        "tw.assurance.period": "satisfied",
+        "tw.assurance.subject": "satisfied"
+      },
+      "trace": {
+        "inputSha256": "7bba75140edffd7572f7a7779e024610aa9683d88378f6d9ef6ada7ec2a5fda8",
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "ruleSemantics": "1.0.0"
+      },
+      "assessmentSha256": "557787875f05b5c5c8c04caef4817dc0cf3418983d7cb94d8feb6883f62b97ec",
+      "exactReplay": true,
+      "errors": []
+    },
+    {
+      "id": "ASS-umc-missing-direct-scope",
+      "workflow": "assurance-evidence-fit",
+      "company": "umc",
+      "expectedStatus": "review-required",
+      "status": "review-required",
+      "findings": {
+        "tw.assurance.boundary": "unresolved",
+        "tw.assurance.criteria": "unresolved",
+        "tw.assurance.direct-verification": "unresolved",
+        "tw.assurance.document-available": "unresolved",
+        "tw.assurance.level": "unresolved",
+        "tw.assurance.period": "unresolved",
+        "tw.assurance.subject": "unresolved"
+      },
+      "trace": {
+        "inputSha256": "e113664776a9a78ca882914eebf358c8d77d05e356f29efcbd6626c2c7a57a79",
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "ruleSemantics": "1.0.0"
+      },
+      "assessmentSha256": "8e50f515bac5e825370a8774b266f8af60449e49beee8ed8f018076ed3a951db",
+      "exactReplay": true,
+      "errors": []
+    },
+    {
+      "id": "ASS-umc-matched-illustration",
+      "workflow": "assurance-evidence-fit",
+      "company": "umc",
+      "expectedStatus": "ready-within-assessed-scope",
+      "status": "ready-within-assessed-scope",
+      "findings": {
+        "tw.assurance.boundary": "satisfied",
+        "tw.assurance.criteria": "satisfied",
+        "tw.assurance.direct-verification": "satisfied",
+        "tw.assurance.document-available": "satisfied",
+        "tw.assurance.level": "satisfied",
+        "tw.assurance.period": "satisfied",
+        "tw.assurance.subject": "satisfied"
+      },
+      "trace": {
+        "inputSha256": "65cf37871e145bdfeca13c9051521c7764dd1dc72f84d0edb715fb19e10686e4",
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "ruleSemantics": "1.0.0"
+      },
+      "assessmentSha256": "40952bf9449795d07246e5e377765dae2498ffcdee1c0b60f71625462ec72c58",
+      "exactReplay": true,
+      "errors": []
+    },
+    {
+      "id": "ASS-period-explicit-change",
+      "workflow": "assurance-evidence-fit",
+      "company": "tsmc",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "status": "blocked-under-assessed-rules",
+      "findings": {
+        "tw.assurance.boundary": "satisfied",
+        "tw.assurance.criteria": "satisfied",
+        "tw.assurance.direct-verification": "satisfied",
+        "tw.assurance.document-available": "satisfied",
+        "tw.assurance.level": "satisfied",
+        "tw.assurance.period": "blocked",
+        "tw.assurance.subject": "unresolved"
+      },
+      "trace": {
+        "inputSha256": "0e9821e0e9817c03ba417a5db10d15ab48019213ef05a36091ca147643b70462",
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "ruleSemantics": "1.0.0"
+      },
+      "assessmentSha256": "7693aa5198399c1e168af0558f284431f811de3883127bdcd386e92628e9b4a9",
+      "exactReplay": true,
+      "errors": []
+    },
+    {
+      "id": "ASS-expanding-scope",
+      "workflow": "assurance-evidence-fit",
+      "company": "umc",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "status": "blocked-under-assessed-rules",
+      "findings": {
+        "tw.assurance.boundary": "blocked",
+        "tw.assurance.criteria": "satisfied",
+        "tw.assurance.direct-verification": "satisfied",
+        "tw.assurance.document-available": "satisfied",
+        "tw.assurance.level": "satisfied",
+        "tw.assurance.period": "satisfied",
+        "tw.assurance.subject": "unresolved"
+      },
+      "trace": {
+        "inputSha256": "367732e2b784e8564d93b5b8b4409436ff097cd8e3469e05537d4f095d54a5b6",
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "ruleSemantics": "1.0.0"
+      },
+      "assessmentSha256": "6cefdd5e330d82fb334d593915e7282c99c93a047434f7efe60852e761d81df2",
+      "exactReplay": true,
+      "errors": []
+    },
+    {
+      "id": "ASS-exact-level-mismatch",
+      "workflow": "assurance-evidence-fit",
+      "company": "umc",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "status": "blocked-under-assessed-rules",
+      "findings": {
+        "tw.assurance.boundary": "satisfied",
+        "tw.assurance.criteria": "satisfied",
+        "tw.assurance.direct-verification": "satisfied",
+        "tw.assurance.document-available": "satisfied",
+        "tw.assurance.level": "blocked",
+        "tw.assurance.period": "satisfied",
+        "tw.assurance.subject": "satisfied"
+      },
+      "trace": {
+        "inputSha256": "77802c64eca4765ce846de1d1d55bf090111d7977630bd1aba3f2413e140c964",
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "ruleSemantics": "1.0.0"
+      },
+      "assessmentSha256": "0f5255d34a9edf6fce8e874b6b3893bd9367c0cec064f769150b5fe46074d6b1",
+      "exactReplay": true,
+      "errors": []
+    },
+    {
+      "id": "ASS-criteria-mismatch",
+      "workflow": "assurance-evidence-fit",
+      "company": "tsmc",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "status": "blocked-under-assessed-rules",
+      "findings": {
+        "tw.assurance.boundary": "satisfied",
+        "tw.assurance.criteria": "blocked",
+        "tw.assurance.direct-verification": "satisfied",
+        "tw.assurance.document-available": "satisfied",
+        "tw.assurance.level": "satisfied",
+        "tw.assurance.period": "satisfied",
+        "tw.assurance.subject": "satisfied"
+      },
+      "trace": {
+        "inputSha256": "2a73495131ed06d1e5fde5c0a626660efdff66b68eacc62a0d887ae9db41134d",
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "ruleSemantics": "1.0.0"
+      },
+      "assessmentSha256": "aee8afbe4e6afd5025eb30d2e4e5ec06f6e0df248c815849e2f7fb6c1055ffe1",
+      "exactReplay": true,
+      "errors": []
+    }
+  ]
+}

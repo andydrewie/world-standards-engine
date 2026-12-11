@@ -1,0 +1,1454 @@
+{
+  "schemaVersion": "1.0.0",
+  "rules": [
+    {
+      "id": "tw.acq.art9.appraisal",
+      "interpretationId": "wse.int.tw.acq.art9.appraisal",
+      "profiles": [
+        "TW"
+      ],
+      "from": "2025-07-24",
+      "knownFrom": "2025-07-24",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "all",
+            "args": [
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "fact",
+                    "key": "tw.issuer.publiclyIssuedSecurities"
+                  },
+                  {
+                    "op": "fact",
+                    "key": "tw.acquire.proposed"
+                  },
+                  {
+                    "op": "any",
+                    "args": [
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.realProperty"
+                      },
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.operatingEquipment"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "fact",
+                "key": "tw.acquire.realProperty"
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "fact",
+                "key": "tw.acquire.appraisal.capital20"
+              },
+              {
+                "op": "fact",
+                "key": "tw.acquire.appraisal.fixed300m"
+              }
+            ]
+          }
+        ]
+      },
+      "requires": {
+        "op": "fact",
+        "key": "tw.acquire.reportQualified"
+      },
+      "effect": "condition",
+      "domains": [
+        "corporate-governance"
+      ]
+    },
+    {
+      "id": "tw.acq.art9.second-appraiser",
+      "interpretationId": "wse.int.tw.acq.art9.second-appraiser",
+      "profiles": [
+        "TW"
+      ],
+      "from": "2025-07-24",
+      "knownFrom": "2025-07-24",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "all",
+            "args": [
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "fact",
+                    "key": "tw.issuer.publiclyIssuedSecurities"
+                  },
+                  {
+                    "op": "fact",
+                    "key": "tw.acquire.proposed"
+                  },
+                  {
+                    "op": "any",
+                    "args": [
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.realProperty"
+                      },
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.operatingEquipment"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "fact",
+                "key": "tw.acquire.realProperty"
+              }
+            ]
+          },
+          {
+            "op": "fact",
+            "key": "tw.acquire.appraisal.fixed1b"
+          }
+        ]
+      },
+      "requires": {
+        "op": "fact",
+        "key": "tw.acquire.twoReportsQualified"
+      },
+      "effect": "condition",
+      "domains": [
+        "corporate-governance"
+      ]
+    },
+    {
+      "id": "tw.acq.art14.valuation",
+      "interpretationId": "wse.int.tw.acq.art14.valuation",
+      "profiles": [
+        "TW"
+      ],
+      "from": "2025-07-24",
+      "knownFrom": "2025-07-24",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "all",
+            "args": [
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "fact",
+                    "key": "tw.issuer.publiclyIssuedSecurities"
+                  },
+                  {
+                    "op": "fact",
+                    "key": "tw.acquire.proposed"
+                  },
+                  {
+                    "op": "any",
+                    "args": [
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.realProperty"
+                      },
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.operatingEquipment"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "fact",
+                "key": "tw.acquire.related"
+              }
+            ]
+          },
+          {
+            "op": "fact",
+            "key": "tw.acquire.appraisal.assets10"
+          }
+        ]
+      },
+      "requires": {
+        "op": "fact",
+        "key": "tw.acquire.appraisalOrOpinion"
+      },
+      "effect": "condition",
+      "domains": [
+        "corporate-governance"
+      ]
+    },
+    {
+      "id": "tw.acq.art15.packet",
+      "interpretationId": "wse.int.tw.acq.art15.packet",
+      "profiles": [
+        "TW"
+      ],
+      "from": "2025-07-24",
+      "knownFrom": "2025-07-24",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "all",
+            "args": [
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "fact",
+                    "key": "tw.issuer.publiclyIssuedSecurities"
+                  },
+                  {
+                    "op": "fact",
+                    "key": "tw.acquire.proposed"
+                  },
+                  {
+                    "op": "any",
+                    "args": [
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.realProperty"
+                      },
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.operatingEquipment"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "fact",
+                "key": "tw.acquire.related"
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "fact",
+                "key": "tw.acquire.realProperty"
+              },
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "fact",
+                    "key": "tw.acquire.operatingEquipment"
+                  },
+                  {
+                    "op": "any",
+                    "args": [
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.approval.capital20"
+                      },
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.approval.fixed300m"
+                      },
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.approval.assets10"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "requires": {
+        "op": "fact",
+        "key": "tw.acquire.packet"
+      },
+      "effect": "condition",
+      "domains": [
+        "corporate-governance"
+      ]
+    },
+    {
+      "id": "tw.acq.art15.ordinary-approval",
+      "interpretationId": "wse.int.tw.acq.art15.ordinary-approval",
+      "profiles": [
+        "TW"
+      ],
+      "from": "2025-07-24",
+      "knownFrom": "2025-07-24",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "all",
+            "args": [
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "fact",
+                    "key": "tw.issuer.publiclyIssuedSecurities"
+                  },
+                  {
+                    "op": "fact",
+                    "key": "tw.acquire.proposed"
+                  },
+                  {
+                    "op": "any",
+                    "args": [
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.realProperty"
+                      },
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.operatingEquipment"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "fact",
+                "key": "tw.acquire.related"
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "fact",
+                "key": "tw.acquire.realProperty"
+              },
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "fact",
+                    "key": "tw.acquire.operatingEquipment"
+                  },
+                  {
+                    "op": "any",
+                    "args": [
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.approval.capital20"
+                      },
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.approval.fixed300m"
+                      },
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.approval.assets10"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "requires": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "tw.acquire.auditCommitteeBeforeBoard"
+          },
+          {
+            "op": "fact",
+            "key": "tw.acquire.boardBeforeAction"
+          }
+        ]
+      },
+      "effect": "block",
+      "domains": [
+        "corporate-governance"
+      ]
+    },
+    {
+      "id": "tw.acq.art15.shareholders",
+      "interpretationId": "wse.int.tw.acq.art15.shareholders",
+      "profiles": [
+        "TW"
+      ],
+      "from": "2025-07-24",
+      "knownFrom": "2025-07-24",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "all",
+            "args": [
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "all",
+                    "args": [
+                      {
+                        "op": "fact",
+                        "key": "tw.issuer.publiclyIssuedSecurities"
+                      },
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.proposed"
+                      },
+                      {
+                        "op": "any",
+                        "args": [
+                          {
+                            "op": "fact",
+                            "key": "tw.acquire.realProperty"
+                          },
+                          {
+                            "op": "fact",
+                            "key": "tw.acquire.operatingEquipment"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "fact",
+                    "key": "tw.acquire.related"
+                  }
+                ]
+              },
+              {
+                "op": "any",
+                "args": [
+                  {
+                    "op": "fact",
+                    "key": "tw.acquire.realProperty"
+                  },
+                  {
+                    "op": "all",
+                    "args": [
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.operatingEquipment"
+                      },
+                      {
+                        "op": "any",
+                        "args": [
+                          {
+                            "op": "fact",
+                            "key": "tw.acquire.approval.capital20"
+                          },
+                          {
+                            "op": "fact",
+                            "key": "tw.acquire.approval.fixed300m"
+                          },
+                          {
+                            "op": "fact",
+                            "key": "tw.acquire.approval.assets10"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "fact",
+            "key": "tw.acquire.approval.assets10"
+          },
+          {
+            "op": "not",
+            "arg": {
+              "op": "fact",
+              "key": "tw.acquire.groupException"
+            }
+          }
+        ]
+      },
+      "requires": {
+        "op": "fact",
+        "key": "tw.acquire.shareholdersBeforeAction"
+      },
+      "effect": "block",
+      "domains": [
+        "corporate-governance"
+      ]
+    },
+    {
+      "id": "tw.acq.art16.cost-review",
+      "interpretationId": "wse.int.tw.acq.art16.cost-review",
+      "profiles": [
+        "TW"
+      ],
+      "from": "2025-07-24",
+      "knownFrom": "2025-07-24",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "all",
+            "args": [
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "all",
+                    "args": [
+                      {
+                        "op": "fact",
+                        "key": "tw.issuer.publiclyIssuedSecurities"
+                      },
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.proposed"
+                      },
+                      {
+                        "op": "any",
+                        "args": [
+                          {
+                            "op": "fact",
+                            "key": "tw.acquire.realProperty"
+                          },
+                          {
+                            "op": "fact",
+                            "key": "tw.acquire.operatingEquipment"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "fact",
+                    "key": "tw.acquire.related"
+                  }
+                ]
+              },
+              {
+                "op": "fact",
+                "key": "tw.acquire.realProperty"
+              }
+            ]
+          },
+          {
+            "op": "not",
+            "arg": {
+              "op": "fact",
+              "key": "tw.acquire.costException"
+            }
+          }
+        ]
+      },
+      "requires": {
+        "op": "fact",
+        "key": "tw.acquire.costReview"
+      },
+      "effect": "condition",
+      "domains": [
+        "corporate-governance",
+        "financial-accounting"
+      ]
+    },
+    {
+      "id": "tw.acq.art18.shortfall-review",
+      "interpretationId": "wse.int.tw.acq.art18.shortfall-review",
+      "profiles": [
+        "TW"
+      ],
+      "from": "2025-07-24",
+      "knownFrom": "2025-07-24",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "all",
+            "args": [
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "all",
+                    "args": [
+                      {
+                        "op": "fact",
+                        "key": "tw.issuer.publiclyIssuedSecurities"
+                      },
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.proposed"
+                      },
+                      {
+                        "op": "any",
+                        "args": [
+                          {
+                            "op": "fact",
+                            "key": "tw.acquire.realProperty"
+                          },
+                          {
+                            "op": "fact",
+                            "key": "tw.acquire.operatingEquipment"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "fact",
+                    "key": "tw.acquire.related"
+                  }
+                ]
+              },
+              {
+                "op": "fact",
+                "key": "tw.acquire.realProperty"
+              }
+            ]
+          },
+          {
+            "op": "fact",
+            "key": "tw.acquire.costShortfall"
+          }
+        ]
+      },
+      "requires": {
+        "op": "fact",
+        "key": "tw.acquire.costResponse"
+      },
+      "effect": "condition",
+      "domains": [
+        "corporate-governance",
+        "financial-accounting"
+      ]
+    },
+    {
+      "id": "tw.acq.art31.disclosure",
+      "interpretationId": "wse.int.tw.acq.art31.disclosure",
+      "profiles": [
+        "TW"
+      ],
+      "from": "2025-07-24",
+      "knownFrom": "2025-07-24",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "all",
+            "args": [
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "fact",
+                    "key": "tw.issuer.publiclyIssuedSecurities"
+                  },
+                  {
+                    "op": "any",
+                    "args": [
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.proposed"
+                      },
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.occurred"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "any",
+                    "args": [
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.realProperty"
+                      },
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.operatingEquipment"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "fact",
+                "key": "tw.acquire.related"
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "fact",
+                "key": "tw.acquire.realProperty"
+              },
+              {
+                "op": "all",
+                "args": [
+                  {
+                    "op": "fact",
+                    "key": "tw.acquire.operatingEquipment"
+                  },
+                  {
+                    "op": "any",
+                    "args": [
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.disclosure.capital20"
+                      },
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.disclosure.fixed300m"
+                      },
+                      {
+                        "op": "fact",
+                        "key": "tw.acquire.disclosure.assets10"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "requires": {
+        "op": "any",
+        "args": [
+          {
+            "op": "all",
+            "args": [
+              {
+                "op": "fact",
+                "key": "tw.acquire.occurred"
+              },
+              {
+                "op": "fact",
+                "key": "tw.acquire.disclosureTimely"
+              }
+            ]
+          },
+          {
+            "op": "all",
+            "args": [
+              {
+                "op": "not",
+                "arg": {
+                  "op": "fact",
+                  "key": "tw.acquire.occurred"
+                }
+              },
+              {
+                "op": "fact",
+                "key": "tw.acquire.disclosurePlan"
+              }
+            ]
+          }
+        ]
+      },
+      "effect": "condition",
+      "domains": [
+        "corporate-governance"
+      ]
+    },
+    {
+      "id": "tw.acq.art31.records",
+      "interpretationId": "wse.int.tw.acq.art31.records",
+      "profiles": [
+        "TW"
+      ],
+      "from": "2025-07-24",
+      "knownFrom": "2025-07-24",
+      "applies": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "tw.issuer.publiclyIssuedSecurities"
+          },
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "fact",
+                "key": "tw.acquire.proposed"
+              },
+              {
+                "op": "fact",
+                "key": "tw.acquire.occurred"
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "fact",
+                "key": "tw.acquire.realProperty"
+              },
+              {
+                "op": "fact",
+                "key": "tw.acquire.operatingEquipment"
+              }
+            ]
+          }
+        ]
+      },
+      "requires": {
+        "op": "fact",
+        "key": "tw.acquire.recordsPlan"
+      },
+      "effect": "condition",
+      "domains": [
+        "corporate-governance"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "wse.src.tw.fsc.acquisition-disposal.20250724",
+      "version": "1.0.0",
+      "title": "Regulations Governing the Acquisition and Disposal of Assets by Public Companies",
+      "titleZh": "公開發行公司取得或處分資產處理準則",
+      "issuer": "Taiwan Financial Supervisory Commission",
+      "sourceType": "regulation",
+      "authority": "Regulation made under Securities and Exchange Act Article 36-1.",
+      "jurisdiction": "TW",
+      "language": "zh-Hant",
+      "provisions": [
+        "Articles 1–6",
+        "Article 8",
+        "Article 9",
+        "Article 12",
+        "Article 13",
+        "Articles 14–18",
+        "Article 31",
+        "Articles 33–36"
+      ],
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL021987",
+      "dates": {
+        "amendedAndEffective": "2025-07-24",
+        "reviewedThrough": "2026-12-11",
+        "order": "金管證發字第1140383333號"
+      },
+      "acquisition": {
+        "status": "acquired",
+        "artifacts": [
+          {
+            "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL021987",
+            "acquiredAt": "2026-12-11T19:07:40Z",
+            "sha256": "a637151cc2cd9c1a531481df41050bf83811e7469f08c336cd5fd2b9918af276",
+            "sizeBytes": 114457,
+            "mediaType": "text/html",
+            "role": "Official controlling Chinese text, 24 July 2025 amendment"
+          },
+          {
+            "url": "https://law.fsc.gov.tw/LawContentSource.aspx?id=FL021987",
+            "acquiredAt": "2026-12-11T19:07:41Z",
+            "sha256": "8647644ee486eff8447444bd20c6f159f07b9d83e13a21bc26723248ab8d8694",
+            "sizeBytes": 31249,
+            "mediaType": "text/html",
+            "role": "Official history of promulgation and amendments"
+          },
+          {
+            "url": "https://law.fsc.gov.tw/LawContentHistoryList.aspx?id=FL021987",
+            "acquiredAt": "2026-12-11T19:07:40Z",
+            "sha256": "50c8c306064c071790345bfd9edce3c4ba7e663363307f1edef774ebb3e9b26f",
+            "sizeBytes": 26034,
+            "mediaType": "text/html",
+            "role": "Official index of earlier texts"
+          },
+          {
+            "url": "https://law.fsc.gov.tw/LawContentHistory.aspx?hid=1247&id=FL021987",
+            "acquiredAt": "2026-12-11T19:09:29Z",
+            "sha256": "355114db511deda67892221f18838226d89ede79488e80a1c0b5a07329d9b69d",
+            "sizeBytes": 109590,
+            "mediaType": "text/html",
+            "role": "2022 official archive comparator for the 2025 amendment"
+          },
+          {
+            "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&flno=9",
+            "acquiredAt": "2026-12-11T19:07:43Z",
+            "sha256": "2ae0087ada5fd86657d5849ff61c510ca885f0bd259c36323e63c711c4a93cca",
+            "sizeBytes": 44839,
+            "mediaType": "text/html",
+            "role": "Taiwan Copyright Act Article 9 quotation basis"
+          }
+        ]
+      },
+      "rights": {
+        "status": "government-legal-text-under-taiwan-copyright-act-article-9",
+        "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&flno=9",
+        "notes": "Selected enacted legal provisions, locators, provenance and independently authored interpretations. Portal materials and incorporated private standards are outside the quotation basis."
+      }
+    },
+    {
+      "id": "wse.src.tw.securities-exchange-act.acquisition-authority",
+      "version": "1.0.0",
+      "title": "Securities and Exchange Act",
+      "titleZh": "證券交易法",
+      "issuer": "Taiwan",
+      "sourceType": "statute",
+      "authority": "Authority for FSC asset acquisition and disposal controls and audit committee governance.",
+      "jurisdiction": "TW",
+      "language": "zh-Hant",
+      "provisions": [
+        "Article 14-4",
+        "Article 14-5 paragraphs 1, 2, 3 and 5",
+        "Article 36-1",
+        "Article 41 paragraph 1"
+      ],
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400001",
+      "dates": {
+        "lastAmendmentShown": "2024-08-07"
+      },
+      "acquisition": {
+        "status": "acquired",
+        "artifacts": [
+          {
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400001",
+            "acquiredAt": "2026-12-11T19:07:44Z",
+            "sha256": "aa483c8b6fcbb6a2146c524583d074e51a8ef0daef89d73481169f25fd38ce5d",
+            "sizeBytes": 204280,
+            "mediaType": "text/html",
+            "role": "Official Laws & Regulations Database of the Republic of China"
+          }
+        ]
+      },
+      "rights": {
+        "status": "government-legal-text-under-taiwan-copyright-act-article-9",
+        "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&flno=9",
+        "notes": "Selected enacted legal provisions, locators, provenance and independently authored interpretations. Portal materials and incorporated private standards are outside the quotation basis."
+      }
+    },
+    {
+      "id": "wse.src.tw.fsc.issuer-financial-reporting.related-party",
+      "version": "1.0.0",
+      "title": "Regulations Governing the Preparation of Financial Reports by Securities Issuers",
+      "titleZh": "證券發行人財務報告編製準則",
+      "issuer": "Taiwan Financial Supervisory Commission",
+      "sourceType": "regulation",
+      "authority": "Domestic related-party classification and financial-reporting framework referred to by asset Regulations Articles 4(3) and 35.",
+      "jurisdiction": "TW",
+      "language": "zh-Hant",
+      "provisions": [
+        "Article 18"
+      ],
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL007203",
+      "dates": {},
+      "acquisition": {
+        "status": "acquired",
+        "artifacts": [
+          {
+            "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL007203",
+            "acquiredAt": "2026-12-11T18:19:18Z",
+            "sha256": "0e0293af6c568388a12748e65eb875aa69cf0a0967c08c5dbd1b6ebccbdada57",
+            "sizeBytes": 226502,
+            "mediaType": "text/html",
+            "role": "Official FSC Chinese text. Article 18 supplements substantive related-party identification."
+          },
+          {
+            "url": "https://law.fsc.gov.tw/LawContentHistory.aspx?hid=1313&id=FL007203",
+            "acquiredAt": "2026-12-11T19:10:16Z",
+            "sha256": "c0e3c02216f91915d8119ff58b3b4fcc245232fa73c5b777e6846339c55ddca6",
+            "sizeBytes": 221603,
+            "mediaType": "text/html",
+            "role": "19 March 2025 archive of the issuer financial reporting framework. Article 18 text matches the pinned later edition."
+          }
+        ]
+      },
+      "rights": {
+        "status": "government-legal-text-under-taiwan-copyright-act-article-9",
+        "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&flno=9",
+        "notes": "Selected enacted legal provisions, locators, provenance and independently authored interpretations. Portal materials and incorporated private standards are outside the quotation basis."
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "wse.int.tw.acq.art9.appraisal",
+      "version": "1.0.0",
+      "title": "Professional property appraisal before occurrence",
+      "titleZh": "事實發生日前取得專業不動產估價報告",
+      "ruleId": "tw.acq.art9.appraisal",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.fsc.acquisition-disposal.20250724",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Article 4(4)–(5)",
+            "Article 5",
+            "Article 9 paragraph 1",
+            "Article 12",
+            "Article 31 paragraphs 2–3",
+            "Article 35"
+          ]
+        }
+      ],
+      "proposition": "A covered real-property purchase requires a qualified professional appraisal report before the occurrence day when the appraisal-adjusted amount reaches 20% of eligible paid-in capital or NT$300 million.",
+      "applicability": "Hypothetical purchase of existing real property by a domestic publicly issuing company, regardless of related-party classification. The pilot assumes ordinary pricing and an NT$10 par-value issuer.",
+      "conditions": [
+        "Appraisal report dates and valuation credentials match the actual property, version, amount, and occurrence day.",
+        "The report-to-contract interval cannot exceed three calendar months under the ordinary route."
+      ],
+      "exceptions": [
+        "Operating-use equipment is excluded by Article 9, while Article 14 may independently require valuation support.",
+        "Government counterparty, building arrangements, court substitution, special prices, and the six-month same announced current land value opinion route are outside this pilot. A generic CPA opinion cannot replace an applicable Article 9 appraisal."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "tw.acquire.reportQualified",
+          "meaning": "A qualified report for the relevant, independently classified property was obtained before the Article 4(5) occurrence day and meets Article 9 scope.",
+          "records": "Appraiser identity and independence, report version and date, property identity, occurrence chronology, contract and the required appraisal/valuation opinion scope."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex Traditional Chinese source investigation",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved"
+      },
+      "unresolvedQuestions": [
+        "Article 9 paragraph 1(3) can additionally require a concrete CPA opinion for specified price or appraisal divergence. This pilot treats its satisfaction as relevant to report qualification only when reviewed. Construction-industry timing relief is outside scope."
+      ]
+    },
+    {
+      "id": "wse.int.tw.acq.art9.second-appraiser",
+      "version": "1.0.0",
+      "title": "Two qualified appraisers at NT$1 billion",
+      "titleZh": "達新臺幣十億元應請二家以上專業估價者估價",
+      "ruleId": "tw.acq.art9.second-appraiser",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.fsc.acquisition-disposal.20250724",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Article 5 paragraph 1(2)–(3)",
+            "Article 9 paragraph 1(2)",
+            "Article 12",
+            "Article 31 paragraph 2"
+          ]
+        }
+      ],
+      "proposition": "For the covered real-property purchase, the appraisal amount reaching NT$1 billion requires two or more qualified professional appraisers.",
+      "applicability": "Covered real-property purchase. The amount is calculated on the valuation-evidence lookback basis.",
+      "conditions": [
+        "Exactly NT$1 billion is within the requirement. The appraisers and personnel may not be related to each other in form or substance."
+      ],
+      "exceptions": [],
+      "evidenceRequirements": [
+        {
+          "key": "tw.acquire.twoReportsQualified",
+          "meaning": "Two distinct, qualified and appropriately independent appraisers for this transaction.",
+          "records": "Two scoped reports and source records for date, identity, qualifications and independence."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex Traditional Chinese source investigation",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved"
+      },
+      "unresolvedQuestions": []
+    },
+    {
+      "id": "wse.int.tw.acq.art14.valuation",
+      "version": "1.0.0",
+      "title": "Related-party valuation support at 10% of issuer assets",
+      "titleZh": "關係人交易達總資產百分之十之估價或會計師意見",
+      "ruleId": "tw.acq.art14.valuation",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.fsc.acquisition-disposal.20250724",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Article 4(3)",
+            "Article 5",
+            "Article 12",
+            "Article 14",
+            "Article 31 paragraph 2",
+            "Article 35 paragraph 1"
+          ]
+        },
+        {
+          "sourceId": "wse.src.tw.fsc.issuer-financial-reporting.related-party",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Article 18"
+          ]
+        }
+      ],
+      "proposition": "At 10% or more of the issuer’s total assets, a covered related-party acquisition additionally requires a professional appraisal or CPA opinion in accordance with the preceding section.",
+      "applicability": "Independently classified related party in substance. Article 35 calls for the issuer’s latest individual or separate financial-report total assets.",
+      "conditions": [
+        "Ten percent is inclusive. A qualifying opinion can support Article 14 in its applicable context. An Article 9 appraisal continues to be required when independently triggered."
+      ],
+      "exceptions": [
+        "Article 9 operating-equipment exclusion does not turn off Article 14."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "tw.acquire.appraisalOrOpinion",
+          "meaning": "Valuation report or scoped CPA opinion reviewed against Article 14 and preceding applicable provisions.",
+          "records": "Dated report or opinion, qualified practitioner, subject identity, transaction version and interpretation of the proper evidence route."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex Traditional Chinese source investigation",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved"
+      },
+      "unresolvedQuestions": []
+    },
+    {
+      "id": "wse.int.tw.acq.art15.packet",
+      "version": "1.0.0",
+      "title": "Seven-part board transaction dossier",
+      "titleZh": "董事會交易議案應備七項資料",
+      "ruleId": "tw.acq.art15.packet",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.fsc.acquisition-disposal.20250724",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Article 4(3)",
+            "Article 14",
+            "Article 15 paragraph 1(1)–(7)",
+            "Article 15 paragraphs 3–6",
+            "Articles 16–17"
+          ]
+        }
+      ],
+      "proposition": "Submit the applicable Article 15 paragraph 1 dossier for the ordinary approvals before signing or paying.",
+      "applicability": "All related real-property purchases within scope. Related purchases of operating equipment trigger this pathway at 20% of eligible capital, 10% of total assets, or NT$300 million.",
+      "conditions": [
+        "Supply purpose, necessity, expected benefit, choice of related counterparty, prior acquisition details, the following 12 months of monthly cash forecasts from the intended contract month, terms, and the required valuation or CPA opinion.",
+        "Supply real-property reasonableness evidence under Articles 16 and 17 when applicable. Record independent directors’ objections or reservations in the board minutes."
+      ],
+      "exceptions": [
+        "Excluded financial instruments are outside the modeled purchase types. The board-authorized chair route is outside the ordinary-approval pilot."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "tw.acquire.packet",
+          "meaning": "Applicable seven-part dossier for the exact transaction is prepared for the relevant approval route.",
+          "records": "Versioned agenda and attachments, transaction and counterparty IDs, relevant professional opinions, cash plan and contract conditions."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex Traditional Chinese source investigation",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved"
+      },
+      "unresolvedQuestions": []
+    },
+    {
+      "id": "wse.int.tw.acq.art15.ordinary-approval",
+      "version": "1.0.0",
+      "title": "Audit committee and board preapproval",
+      "titleZh": "審計委員會及董事會須先行通過",
+      "ruleId": "tw.acq.art15.ordinary-approval",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.fsc.acquisition-disposal.20250724",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Article 6 paragraphs 4–5",
+            "Article 8 paragraph 3",
+            "Article 15 paragraphs 1, 3–4 and 6"
+          ]
+        },
+        {
+          "sourceId": "wse.src.tw.securities-exchange-act.acquisition-authority",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Article 14-4",
+            "Article 14-5 paragraphs 1–3 and 5"
+          ]
+        }
+      ],
+      "proposition": "On the ordinary audit-committee route, obtain agreement from at least half of actually serving audit committee members and the board resolution before signing or payment.",
+      "applicability": "Ordinary audit committee and board route for the specified public issuer. Related real property triggers irrespective of size. Related operating equipment follows the Article 15 paragraph 1 threshold.",
+      "conditions": [
+        "Record actual serving member count and assent. Prove the committee-to-board order and that the board approval precedes the earlier of signing and payment."
+      ],
+      "exceptions": [
+        "Alternative two-thirds board approval, justified absence of an audit committee meeting, and the intra-group chair route require their own legal and evidence assessment. They are outside the frozen ordinary-approval pilot."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "tw.acquire.auditCommitteeBeforeBoard",
+          "meaning": "At least half of actual serving audit committee members approved before the relevant board resolution.",
+          "records": "Dated/timed committee minutes and membership/attendance record, scoped approval and sequence."
+        },
+        {
+          "key": "tw.acquire.boardBeforeAction",
+          "meaning": "The matching board resolution precedes signing and payment.",
+          "records": "Board resolution, contract execution record and payment chronology. Date-only same-day events cannot establish strict order."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex Traditional Chinese source investigation",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved"
+      },
+      "unresolvedQuestions": []
+    },
+    {
+      "id": "wse.int.tw.acq.art15.shareholders",
+      "version": "1.0.0",
+      "title": "Separate shareholder preapproval at 10% of issuer assets",
+      "titleZh": "總資產百分之十之股東會先行同意",
+      "ruleId": "tw.acq.art15.shareholders",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.fsc.acquisition-disposal.20250724",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Article 15 paragraphs 1, 5–6",
+            "Article 31 paragraph 2",
+            "Article 35 paragraph 1"
+          ]
+        }
+      ],
+      "proposition": "When the covered Article 15 transaction reaches 10% of the public issuer’s total assets, shareholder approval of the dossier is required before signing or paying unless the documented group exception applies.",
+      "applicability": "The public issuer itself acquires. Amounts at 10% are within scope. Apply the separate-report asset base, not the consolidated total.",
+      "conditions": [
+        "Confirm the shareholder approval covers the same transaction terms and occurs before both signing and payment."
+      ],
+      "exceptions": [
+        "The statutory exception covers the public issuer with its parent company or subsidiaries, or transactions among its subsidiaries. It addresses the shareholder requirement only. Other approval and evidence duties remain in scope."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "tw.acquire.groupException",
+          "meaning": "The relationship is within Article 15 paragraph 5’s group exception.",
+          "records": "Dated ownership and control evidence for the legal entities and the exception, not a generic affiliate description."
+        },
+        {
+          "key": "tw.acquire.shareholdersBeforeAction",
+          "meaning": "A matching shareholder resolution precedes signing and payment.",
+          "records": "Shareholder meeting minutes, transaction packet, exact signing and funding chronology."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex Traditional Chinese source investigation",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved"
+      },
+      "unresolvedQuestions": []
+    },
+    {
+      "id": "wse.int.tw.acq.art16.cost-review",
+      "version": "1.0.0",
+      "title": "Related-party property cost reasonableness review",
+      "titleZh": "關係人不動產取得成本合理性及會計師複核",
+      "ruleId": "tw.acq.art16.cost-review",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.fsc.acquisition-disposal.20250724",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Article 15 paragraph 1(3)",
+            "Article 16 paragraphs 1–4",
+            "Article 17"
+          ]
+        }
+      ],
+      "proposition": "For the covered related-party real-property purchase, apply the specified Article 16 cost methods as applicable and obtain CPA review and concrete opinion unless a documented Article 16 paragraph 4 exception applies.",
+      "applicability": "Direct acquisition of existing property in full ownership.",
+      "conditions": [
+        "Use the seller transaction price plus specified borrowing interest and buyer costs, or the supported mortgage loan valuation route if its conditions hold. The engine relies on reviewed input evidence for such calculations and CPA scope."
+      ],
+      "exceptions": [
+        "The modeled exception is a seller acquisition contract more than five years before the proposed contract. Exactly five years is insufficient. Only paragraphs 1–3 of Article 16 are excepted. Article 15 continues to apply.",
+        "Inheritance/gift, joint construction, and operating-use right-of-use group exceptions require separate assessment."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "tw.acquire.costException",
+          "meaning": "Verified seller acquisition contract was executed more than five years before the planned acquisition contract.",
+          "records": "Seller acquisition contract date, proposed contract date and exact calendar comparison."
+        },
+        {
+          "key": "tw.acquire.costReview",
+          "meaning": "The scoped cost assessment and concrete CPA review are available for this exact property and agreement.",
+          "records": "Reviewed method inputs, applicable interest and ownership basis, exact transaction package and CPA scope."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex Traditional Chinese source investigation",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved"
+      },
+      "unresolvedQuestions": []
+    },
+    {
+      "id": "wse.int.tw.acq.art18.shortfall-review",
+      "version": "1.0.0",
+      "title": "Review the indicated cost shortfall",
+      "titleZh": "成本評估較交易價格為低之處理審查",
+      "ruleId": "tw.acq.art18.shortfall-review",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.fsc.acquisition-disposal.20250724",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Articles 16–18"
+          ]
+        },
+        {
+          "sourceId": "wse.src.tw.securities-exchange-act.acquisition-authority",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Article 41 paragraph 1"
+          ]
+        }
+      ],
+      "proposition": "If reviewed evidence indicates all applicable cost results are below the price or otherwise indicates non-arm’s-length circumstances, review the Article 17 and 18 response before relying on the planned acquisition.",
+      "applicability": "Research decision gate for the indicated shortfall or atypical terms. It does not calculate or bypass an accounting adjustment.",
+      "conditions": [
+        "The reviewed response addresses any necessary reserve, independent director/supervisor actions, shareholder reporting and detailed annual-report/prospectus disclosures. Article 18 also addresses other evidence of non-arm’s-length conditions."
+      ],
+      "exceptions": [
+        "Article 17 can permit specified comparables where objective evidence and concrete opinions of both a professional property appraiser and a CPA support the route. The pilot preserves that branch for separate review."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "tw.acquire.costShortfall",
+          "meaning": "Reviewed Article 16/17 assessments indicate all relevant costs are below the proposed price or other evidence indicates non-arm’s-length conditions.",
+          "records": "Dated method results or atypical terms findings for the exact property and scope."
+        },
+        {
+          "key": "tw.acquire.costResponse",
+          "meaning": "A reviewed response resolves the indicated legal and accounting treatment for the precise terms.",
+          "records": "Explicit documented determination, accounting/legal authority, and follow-up evidence. Reserve quantification and alternative comparable routes are outside this pilot."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex Traditional Chinese source investigation",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved"
+      },
+      "unresolvedQuestions": []
+    },
+    {
+      "id": "wse.int.tw.acq.art31.disclosure",
+      "version": "1.0.1",
+      "title": "Public announcement and filing on the designated site",
+      "titleZh": "事實發生即日起算二日內公告申報",
+      "ruleId": "tw.acq.art31.disclosure",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.fsc.acquisition-disposal.20250724",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Article 4(5)",
+            "Article 31 paragraph 1(1)",
+            "Article 31 paragraphs 2–3"
+          ]
+        }
+      ],
+      "proposition": "Plan, or if the occurrence has happened, verify public announcement and filing on the FSC-designated site within two days counting the occurrence day as day one.",
+      "applicability": "All scoped related real-property purchases and related operating-equipment purchases reaching any Article 31 paragraph 1(1) threshold. An established occurrence remains in scope when the alternative defers the later acquisition.",
+      "conditions": [
+        "Use the earliest statutory occurrence event, including a matching board resolution or other act fixing the parties and amount, and account for the specific competent-authority approval case where applicable.",
+        "A future plan records its evidence needs and reporting schedule. Once occurrence is established, require the exact filing acknowledgement.",
+        "A deferral preserves the known occurrence and any matching filing receipt. If the prior occurrence is unresolved, the applicable reporting question remains unresolved."
+      ],
+      "exceptions": [
+        "Prior announced portions may be excluded from the Article 31 aggregation where documented. Appraisal and approval exclusions use different legal predicates.",
+        "Holiday/calendar adjustments, correction filings and other material-information rules are outside the modeled scope. A missed date triggers a research finding without establishing a violation."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "tw.acquire.occurred",
+          "meaning": "Occurrence in the statutory sense has been established in the evidence known to the reviewer.",
+          "records": "Execution, funding, transfer, resolutions or other qualifying records supporting the earliest date."
+        },
+        {
+          "key": "tw.acquire.disclosurePlan",
+          "meaning": "The proposed acquisition has a reviewed filing plan for the Article 31 event.",
+          "records": "MOPS filing responsibility, prescribed format, occurrence monitoring and timely schedule."
+        },
+        {
+          "key": "tw.acquire.disclosureTimely",
+          "meaning": "The precise transaction was announced and filed within the modeled statutory window.",
+          "records": "Filing receipt linked to issuer, transaction, occurrence, date and report contents."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex Traditional Chinese source investigation",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved"
+      },
+      "unresolvedQuestions": []
+    },
+    {
+      "id": "wse.int.tw.acq.art31.records",
+      "version": "1.0.1",
+      "title": "Five-year supporting record retention",
+      "titleZh": "交易契約及相關紀錄至少保存五年",
+      "ruleId": "tw.acq.art31.records",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.fsc.acquisition-disposal.20250724",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Article 31 paragraph 6",
+            "Article 33"
+          ]
+        }
+      ],
+      "proposition": "Maintain the transaction contracts, minutes, registers, appraisal reports and related professional opinions for at least five years unless another law specifies otherwise.",
+      "applicability": "Scoped acquisition evidence for publicly issuing companies outside the Article 33 state enterprise route. The record duty is independent of the related-party filing trigger. An established occurrence remains in scope when the alternative defers the later acquisition.",
+      "conditions": [
+        "Capture the planned retention period, covered records, and responsible recordkeeping owner.",
+        "A deferral preserves the recordkeeping assessment for an established occurrence."
+      ],
+      "exceptions": [
+        "A different retention rule established by other law requires separate assessment."
+      ],
+      "evidenceRequirements": [
+        {
+          "key": "tw.acquire.recordsPlan",
+          "meaning": "The transaction file has an accountable, evidence-linked retention plan.",
+          "records": "Records inventory with source IDs, access controls and retention period covering the exact transaction."
+        }
+      ],
+      "review": {
+        "status": "research-modeled",
+        "author": "Codex Traditional Chinese source investigation",
+        "practitionerStatus": "pending",
+        "operationalReliance": "not-approved"
+      },
+      "unresolvedQuestions": []
+    }
+  ]
+}

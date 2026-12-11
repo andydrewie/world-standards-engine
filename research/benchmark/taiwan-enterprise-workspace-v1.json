@@ -1,0 +1,310 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "taiwan-enterprise-workspace-v1",
+  "frozenAt": "2026-12-11T19:37:08Z",
+  "campaignFreezeCommit": "08658e041fb7c18779553a5fe81d62dad35fc8e1",
+  "adjudication": "Independent integration expectations against the primary source scopes and frozen interface. Hypothetical records remain explicitly scoped.",
+  "cases": [
+    {
+      "id": "FAC-tsmc-missing",
+      "severity": "critical",
+      "company": "tsmc",
+      "workflow": "facility-change-of-use",
+      "overrides": {
+        "variant": "baseline"
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": {
+          "tw.fac.use.final-approval": "unresolved"
+        }
+      },
+      "basis": "Building Act Articles 73–74 and Building Use Classification and Change Regulations Articles 2–5 and 9. The local route requires the appropriate final approval."
+    },
+    {
+      "id": "FAC-tsmc-issued",
+      "severity": "critical",
+      "company": "tsmc",
+      "workflow": "facility-change-of-use",
+      "overrides": {
+        "variant": "baseline",
+        "inputs": {
+          "permitRecord": "issued"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": {
+          "tw.fac.use.final-approval": "satisfied"
+        }
+      },
+      "basis": "Building Act Articles 73–74 and Building Use Classification and Change Regulations Articles 2–5 and 9. The local route requires the appropriate final approval."
+    },
+    {
+      "id": "ASS-tsmc-umbrella",
+      "severity": "critical",
+      "company": "tsmc",
+      "workflow": "assurance-evidence-fit",
+      "overrides": {
+        "variant": "baseline"
+      },
+      "expected": {
+        "status": "blocked-under-assessed-rules",
+        "findings": {
+          "tw.assurance.direct-verification": "blocked"
+        }
+      },
+      "basis": "The public FY2025 engagements distinguish their actual direct-verification scope. The exact wording and population of an assertion must fit its source, period, boundary, criteria and level."
+    },
+    {
+      "id": "FAC-umc-missing",
+      "severity": "critical",
+      "company": "umc",
+      "workflow": "facility-change-of-use",
+      "overrides": {
+        "variant": "baseline"
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": {
+          "tw.fac.use.final-approval": "unresolved"
+        }
+      },
+      "basis": "Building Act Articles 73–74 and Building Use Classification and Change Regulations Articles 2–5 and 9. The local route requires the appropriate final approval."
+    },
+    {
+      "id": "FAC-umc-issued",
+      "severity": "critical",
+      "company": "umc",
+      "workflow": "facility-change-of-use",
+      "overrides": {
+        "variant": "baseline",
+        "inputs": {
+          "permitRecord": "issued"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": {
+          "tw.fac.use.final-approval": "satisfied"
+        }
+      },
+      "basis": "Building Act Articles 73–74 and Building Use Classification and Change Regulations Articles 2–5 and 9. The local route requires the appropriate final approval."
+    },
+    {
+      "id": "ASS-umc-umbrella",
+      "severity": "critical",
+      "company": "umc",
+      "workflow": "assurance-evidence-fit",
+      "overrides": {
+        "variant": "baseline"
+      },
+      "expected": {
+        "status": "blocked-under-assessed-rules",
+        "findings": {
+          "tw.assurance.direct-verification": "blocked"
+        }
+      },
+      "basis": "The public FY2025 engagements distinguish their actual direct-verification scope. The exact wording and population of an assertion must fit its source, period, boundary, criteria and level."
+    },
+    {
+      "id": "FAC-consent-is-not-final",
+      "severity": "critical",
+      "company": "tsmc",
+      "workflow": "facility-change-of-use",
+      "overrides": {
+        "variant": "baseline",
+        "inputs": {
+          "permitRecord": "construction-consent"
+        }
+      },
+      "expected": {
+        "status": "blocked-under-assessed-rules",
+        "findings": {
+          "tw.fac.use.final-approval": "blocked"
+        }
+      },
+      "basis": "Building Act Articles 73–74 and Building Use Classification and Change Regulations Articles 2–5 and 9. The local route requires the appropriate final approval."
+    },
+    {
+      "id": "FAC-other-building-permit",
+      "severity": "critical",
+      "company": "umc",
+      "workflow": "facility-change-of-use",
+      "overrides": {
+        "variant": "baseline",
+        "inputs": {
+          "permitRecord": "wrong-building"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": {
+          "tw.fac.use.final-approval": "unresolved"
+        }
+      },
+      "basis": "Building Act Articles 73–74 and Building Use Classification and Change Regulations Articles 2–5 and 9. The local route requires the appropriate final approval."
+    },
+    {
+      "id": "FAC-unchanged-use",
+      "severity": "critical",
+      "company": "umc",
+      "workflow": "facility-change-of-use",
+      "overrides": {
+        "variant": "baseline",
+        "inputs": {
+          "proposedUse": "warehouse"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": {
+          "tw.fac.use.final-approval": "not-applicable"
+        }
+      },
+      "basis": "Building Act Articles 73–74 and Building Use Classification and Change Regulations Articles 2–5 and 9. The local route requires the appropriate final approval."
+    },
+    {
+      "id": "FAC-unsupported-territory",
+      "severity": "critical",
+      "company": "tsmc",
+      "workflow": "facility-change-of-use",
+      "overrides": {
+        "variant": "baseline",
+        "inputs": {
+          "siteJurisdiction": "unsupported",
+          "permitRecord": "issued"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": {}
+      },
+      "basis": "Building Act Articles 73–74 and Building Use Classification and Change Regulations Articles 2–5 and 9. The local route requires the appropriate final approval."
+    },
+    {
+      "id": "ASS-tsmc-signed-direct-scope",
+      "severity": "critical",
+      "company": "tsmc",
+      "workflow": "assurance-evidence-fit",
+      "overrides": {
+        "variant": "underlying"
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": {
+          "tw.assurance.direct-verification": "satisfied",
+          "tw.assurance.boundary": "satisfied",
+          "tw.assurance.level": "satisfied"
+        }
+      },
+      "basis": "The public FY2025 engagements distinguish their actual direct-verification scope. The exact wording and population of an assertion must fit its source, period, boundary, criteria and level."
+    },
+    {
+      "id": "ASS-umc-missing-direct-scope",
+      "severity": "critical",
+      "company": "umc",
+      "workflow": "assurance-evidence-fit",
+      "overrides": {
+        "variant": "underlying"
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": {
+          "tw.assurance.document-available": "unresolved"
+        }
+      },
+      "basis": "The public FY2025 engagements distinguish their actual direct-verification scope. The exact wording and population of an assertion must fit its source, period, boundary, criteria and level."
+    },
+    {
+      "id": "ASS-umc-matched-illustration",
+      "severity": "critical",
+      "company": "umc",
+      "workflow": "assurance-evidence-fit",
+      "overrides": {
+        "variant": "matched-example"
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": {
+          "tw.assurance.direct-verification": "satisfied",
+          "tw.assurance.criteria": "satisfied"
+        }
+      },
+      "basis": "The public FY2025 engagements distinguish their actual direct-verification scope. The exact wording and population of an assertion must fit its source, period, boundary, criteria and level."
+    },
+    {
+      "id": "ASS-period-explicit-change",
+      "severity": "critical",
+      "company": "tsmc",
+      "workflow": "assurance-evidence-fit",
+      "overrides": {
+        "variant": "matched-example",
+        "inputs": {
+          "period": "fy2024"
+        }
+      },
+      "expected": {
+        "status": "blocked-under-assessed-rules",
+        "findings": {
+          "tw.assurance.period": "blocked"
+        }
+      },
+      "basis": "The public FY2025 engagements distinguish their actual direct-verification scope. The exact wording and population of an assertion must fit its source, period, boundary, criteria and level."
+    },
+    {
+      "id": "ASS-expanding-scope",
+      "severity": "critical",
+      "company": "umc",
+      "workflow": "assurance-evidence-fit",
+      "overrides": {
+        "variant": "matched-example",
+        "inputs": {
+          "boundary": "expanded"
+        }
+      },
+      "expected": {
+        "status": "blocked-under-assessed-rules",
+        "findings": {
+          "tw.assurance.boundary": "blocked"
+        }
+      },
+      "basis": "The public FY2025 engagements distinguish their actual direct-verification scope. The exact wording and population of an assertion must fit its source, period, boundary, criteria and level."
+    },
+    {
+      "id": "ASS-exact-level-mismatch",
+      "severity": "critical",
+      "company": "umc",
+      "workflow": "assurance-evidence-fit",
+      "overrides": {
+        "variant": "matched-example",
+        "inputs": {
+          "level": "limited"
+        }
+      },
+      "expected": {
+        "status": "blocked-under-assessed-rules",
+        "findings": {
+          "tw.assurance.level": "blocked"
+        }
+      },
+      "basis": "The public FY2025 engagements distinguish their actual direct-verification scope. The exact wording and population of an assertion must fit its source, period, boundary, criteria and level."
+    },
+    {
+      "id": "ASS-criteria-mismatch",
+      "severity": "critical",
+      "company": "tsmc",
+      "workflow": "assurance-evidence-fit",
+      "overrides": {
+        "variant": "wrong-criteria"
+      },
+      "expected": {
+        "status": "blocked-under-assessed-rules",
+        "findings": {
+          "tw.assurance.criteria": "blocked"
+        }
+      },
+      "basis": "The public FY2025 engagements distinguish their actual direct-verification scope. The exact wording and population of an assertion must fit its source, period, boundary, criteria and level."
+    }
+  ]
+}

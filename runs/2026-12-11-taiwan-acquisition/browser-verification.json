@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0.0",
+  "implementationCommit": "cb9999476a377fcde460a82361eba3cdda8567b7",
+  "engine": "Chromium 156.0.8078.79",
+  "executedBy": "scripts/verify from the repository root",
+  "result": "passed",
+  "finishedAt": "2026-12-11T19:18:00Z",
+  "desktop": {
+    "width": 1440,
+    "height": 1000,
+    "language": "en",
+    "observations": [
+      "Operating equipment NT$299,999,999 and NT$300,000,000 produce distinct Article 15 findings.",
+      "Switching issuers changes Article 35 evidence and the shareholder threshold outcome.",
+      "The FSC citations, calculation details and evaluator digests are inspectable.",
+      "Late filing remains an unmet condition under both proceeding and deferring.",
+      "The downloaded brief carries source and evaluator trace."
+    ]
+  },
+  "mobile": {
+    "width": 390,
+    "height": 844,
+    "language": "zh-Hant",
+    "observations": [
+      "Same-day board order and missing facts remain visible in Traditional Chinese.",
+      "No layout overflow, and the Traditional Chinese Markdown download carries timing and source evidence."
+    ]
+  },
+  "screenshots": [
+    {
+      "path": "runs/2026-12-11-taiwan-acquisition/taiwan-acquisition-thresholds-desktop.png",
+      "sha256": "135371b72f0c217687610a2bd4ab0d00c3b67abd534fb9ebe29c9a2769fbc9f5",
+      "capturedAt": "2026-12-11T19:17:57Z"
+    },
+    {
+      "path": "runs/2026-12-11-taiwan-acquisition/taiwan-acquisition-timing-mobile-zh-Hant.png",
+      "sha256": "e0cfa57554b23b57513ce9be8ec119a08dec34ed75b354db0cac21802346c6d2",
+      "capturedAt": "2026-12-11T19:17:59Z"
+    }
+  ]
+}

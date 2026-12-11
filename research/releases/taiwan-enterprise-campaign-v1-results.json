@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0.0",
+  "campaign": "taiwan-enterprise-campaign-v1",
+  "verifiedImplementationCommit": "6cfdeed445750cce4c44db7d86e5a37e1f643368",
+  "recordedAt": "2026-12-11T19:45:59Z",
+  "result": "research-campaign-accepted",
+  "runManifest": "runs/2026-12-11-taiwan-enterprise/manifest.json",
+  "taskGates": [
+    {
+      "id": "WSE-051",
+      "result": "passed",
+      "evidence": "research/releases/taiwan-enterprise-campaign-v1.json"
+    },
+    {
+      "id": "WSE-052",
+      "result": "passed",
+      "evidence": "COVERAGE.md"
+    },
+    {
+      "id": "WSE-053",
+      "result": "passed",
+      "evidence": "docs/RUNTIME.md"
+    },
+    {
+      "id": "WSE-054",
+      "result": "passed",
+      "evidence": "runs/2026-12-11-taiwan-enterprise/browser-verification.json"
+    },
+    {
+      "id": "WSE-039",
+      "result": "passed",
+      "scope": "Fictional New Taipei change of use under the identified ordinary route. Private and alternative-authority cases remain unresolved.",
+      "evidence": "cases/investigations/facilities-local-operations-tw-change-use/README.md"
+    },
+    {
+      "id": "WSE-027",
+      "result": "passed",
+      "scope": "Exact published assurance fit for the scoped assertion. UMC underlying signed evidence, reliance and adoption remain unresolved.",
+      "evidence": "cases/investigations/assurance-ethics-tw-evidence-fit/README.md"
+    },
+    {
+      "id": "WSE-055",
+      "result": "passed",
+      "evidence": "runs/2026-12-11-taiwan-enterprise/browser-verification.json"
+    },
+    {
+      "id": "WSE-056",
+      "result": "passed",
+      "evidence": [
+        "https://github.com/andydrewie/world-standards-engine/actions/runs/48860920443",
+        "https://github.com/andydrewie/world-standards-engine/actions/runs/48860913477"
+      ]
+    }
+  ],
+  "publication": {
+    "branch": "codex/world-standards-engine-mission",
+    "draftPullRequest": "https://github.com/andydrewie/world-standards-engine/pull/1",
+    "defaultBranch": "main",
+    "observedDefaultCommit": "569c2b94c3c0d92df9cdca203e4b6d9828b77d7b",
+    "readmeAndMediaCommit": "395a184db156f1a1c50883405be591f72a85ffba",
+    "socialPreviewAsset": "docs/media/taiwan-enterprise-social.png",
+    "socialPreviewAssetConfiguredAsPartOfCampaign": false
+  },
+  "remainingDependencies": [
+    {
+      "task": "WSE-048",
+      "gate": "T4",
+      "status": "partial",
+      "resumeWith": "Authorized period-matched SFB inventory or written FSC designation",
+      "reference": "cases/taiwan/law/edition-verification-requirements.json"
+    },
+    {
+      "task": "WSE-049",
+      "status": "external-source-rights",
+      "resumeWith": "Documented permissions for the intended IFRS and GRI acquisition, use, integration and redistribution"
+    },
+    {
+      "task": "WSE-050",
+      "status": "external-practitioner-review",
+      "resumeWith": "Identified qualified practitioners and independently verifiable review records for scoped Taiwan and Japan interpretations"
+    },
+    {
+      "status": "external-private-evidence",
+      "resumeWith": "Scoped authenticated company documents and authorized use before any real operational determination"
+    }
+  ],
+  "stopCondition": "All accepted campaign tasks passed their capability, documentation, visual and publication checks. Declared source, rights, practitioner and private evidence dependencies remain open."
+}

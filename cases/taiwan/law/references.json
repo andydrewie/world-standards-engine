@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "id": "tw.fsc.issuer-financial.ifrs-endorsement",
+      "kind": "adoption",
+      "sourceId": "wse.src.tw.fsc.financial-reports.2025-03-19",
+      "sourceVersion": "1.0.0",
+      "provisionZhHant": "第3條第2項",
+      "target": "FSC-endorsed IFRS Accounting Standards, IAS and interpretations",
+      "qualifiedEffect": "Taiwan adoption by the FSC of recognized standards as a fallback; current underlying standard edition and local exceptions require their own recognition evidence.",
+      "originalLanguageEvidence": "前項所稱一般公認會計原則，係指經本會認可之國際財務報導準則、國際會計準則、解釋及解釋公告。"
+    },
+    {
+      "id": "tw.issuer-annual.issb-endorsement",
+      "kind": "adoption",
+      "sourceId": "wse.src.tw.fsc.annual-report.2025-12-19",
+      "sourceVersion": "1.0.0",
+      "provisionZhHant": "第10-1條；金管證審字第11403851755號令第2點",
+      "target": "FSC-recognized IFRS Sustainability Disclosure Standards inventory",
+      "targetAuthoritySourceId": "wse.src.tw.fsc.issb-endorsement-order.2025-11-12",
+      "originalLanguageEvidence": "本會認可之國際財務報導準則永續揭露準則係指本會證券期貨局網站「國際財務報導準則（IFRS）下載專區」公告認可之 IFRS 永續揭露準則。",
+      "originalLanguageEvidenceKind": "Selected government order wording, with the parenthetical URL omitted from the quotation",
+      "qualifiedEffect": "The domestic regulation and implementing order determine applicable routes. Technical edition-by-edition assessment awaits the legally designated endorsed inventory."
+    },
+    {
+      "id": "tw.twse.report.gri-citation",
+      "kind": "explicit-citation",
+      "sourceId": "wse.src.tw.twse.sustainability.2026-05-18",
+      "sourceVersion": "1.0.0",
+      "provisionZhHant": "第3條第1項及第3項",
+      "target": "Global Reporting Initiative standards and content index",
+      "originalLanguageLocator": "第3條所列全球永續性報告協會準則及內容索引",
+      "qualifiedEffect": "The exchange rule supplies the reporting obligation for the scoped listed issuer. Detailed GRI content and product-use rights need their own evidence."
+    },
+    {
+      "id": "tw.twse.2026.official-amendment-comparison",
+      "kind": "official-comparison",
+      "sourceId": "wse.src.tw.twse.sustainability.2026-05-18",
+      "sourceVersion": "1.0.0",
+      "provisionZhHant": "第四條、第四條之一、第五條修正條文對照表",
+      "targetAuthoritySourceId": "wse.src.tw.twse.sustainability.2025-05-05",
+      "targetAuthoritySourceVersion": "1.0.0",
+      "url": "https://twse-regulation.twse.com.tw/TW/GetFile.ashx?FileID=0000418196",
+      "qualifiedEffect": "Official table explains changes and explicitly cites the local FSC annual report regulation. Does not certify entity-specific adoption or equivalence."
+    },
+    {
+      "id": "tw.ifrs-form20f.domestic-inference",
+      "kind": "analyst-inferred-similarity",
+      "sourceId": "wse.src.tw.fsc.financial-reports.2025-03-19",
+      "sourceVersion": "1.0.0",
+      "provisionZhHant": "第3條",
+      "target": "IFRS as issued by IASB reference in a foreign Form 20-F",
+      "qualifiedEffect": "Common financial vocabulary suggests a reuse question. An SEC filing cannot establish Taiwan issuer obligations, endorsement conformity, or the domestic filing path."
+    }
+  ]
+}

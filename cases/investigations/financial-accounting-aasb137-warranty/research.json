@@ -1,0 +1,213 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wse.research.au.aasb137.warranty-recognition",
+  "queueTaskId": "WSE-025",
+  "recordedAt": "2026-12-11T17:22:38+00:00",
+  "status": "source-reviewed-candidate",
+  "review": {
+    "primarySourceInspection": "one research lane",
+    "independentReview": "pending",
+    "practitionerReview": "pending",
+    "runtimeIntegration": "pending"
+  },
+  "sources": [
+    {
+      "id": "au.corporations.act.volume2.2026-12-01",
+      "edition": "Corporations Act 2001, 1 December 2026 register compilation, Volume 2",
+      "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub/OEBPS/document_2/document_2.html",
+      "provisions": [
+        "292(1)(b)",
+        "296(1)",
+        "334(1)"
+      ],
+      "acquiredSha256": "08531253667e9c9e9fa249a1aa652285c1ddcd71c12d7d4a1f671e78b2a0f766",
+      "contentRetainedInRepository": false,
+      "rights": "Public Federal Register text. This record cites sections and retains no copy."
+    },
+    {
+      "id": "au.aasb.137.compilation6",
+      "edition": "AASB 137 compilation no. 6, compilation date 27 February 2026, F2026C00199",
+      "url": "https://standards.aasb.gov.au/sites/default/files/2026-03/AASB137_08-15_COMPjan26_02-26.pdf",
+      "provisions": [
+        "5",
+        "14–26",
+        "27–28",
+        "36",
+        "Illustrative Example 1"
+      ],
+      "acquiredSha256": "d99ee48adf551ac2f13d47ef0215fa9b27246fb1f397fea6f1dbc67ad7a9e506",
+      "contentRetainedInRepository": false,
+      "rights": "Copyright notice on PDF page 2 covers IFRS Foundation material. Unaltered personal and noncommercial reproduction under stated conditions. Commercial reproduction is subject to the appropriate permission route. No bytes redistributed."
+    },
+    {
+      "id": "au.aasb.137.compilation5",
+      "edition": "AASB 137 compilation no. 5, compilation date 31 December 2022, F2023C00419",
+      "url": "https://www.aasb.gov.au/admin/file/content105/c9/AASB137_08-15_COMPdec22_01-23.pdf",
+      "provisions": [
+        "cover",
+        "14–26",
+        "Illustrative Example 1"
+      ],
+      "acquiredSha256": "c27465efda3d405e80e47d467618668bc0b35aae994288fe6fb25070dbd477f1",
+      "contentRetainedInRepository": false,
+      "rights": "Copyright notice on PDF page 2 covers IFRS Foundation material and identifies restrictions on commercial reproduction. No bytes redistributed."
+    },
+    {
+      "id": "au.aasb.137.dec-2022.portal",
+      "edition": "AASB 137 December 2022 Digital Standards Portal edition",
+      "url": "https://standards.aasb.gov.au/aasb-137-dec-2022",
+      "provisions": [
+        "Operative Date",
+        "Pronouncement",
+        "Copyright"
+      ],
+      "acquiredSha256": "555e4477681d973a278e736f41388f842d71dfc5eb88642192e1cef01bdfe96d",
+      "contentRetainedInRepository": false,
+      "rights": "Portal copy includes IFRS Foundation material and a specific printed notice. No bytes redistributed."
+    },
+    {
+      "id": "au.aasb.2026-1",
+      "edition": "AASB 2026-1, Amendments to Australian Accounting Standards – Disclosures about Uncertainties in the Financial Statements",
+      "url": "https://standards.aasb.gov.au/sites/default/files/2026-01/AASB2026-1_01-26_0.pdf",
+      "provisions": [
+        "Application",
+        "Amendments to AASB 137"
+      ],
+      "acquiredSha256": "1c010c58f330c4445c919d4b38d59ed7bd6e68992722a325c664708bf55dd300",
+      "contentRetainedInRepository": false,
+      "rights": "Publicly readable amending standard with copyright. No bytes redistributed."
+    },
+    {
+      "id": "au.aasb.1057.dec-2022",
+      "edition": "AASB 1057 Application of Australian Accounting Standards, December 2022 compilation",
+      "url": "https://standards.aasb.gov.au/aasb-1057-dec-2022",
+      "provisions": [
+        "2(a)",
+        "5(d)",
+        "Copyright"
+      ],
+      "acquiredSha256": "3853ef841ae3a46285538040396f1ce19273f15943457cfcc0dc1983ae069736",
+      "contentRetainedInRepository": false,
+      "rights": "Commonwealth copyright notice on the page records permitted personal and noncommercial unaltered reproduction under stated conditions. No bytes redistributed."
+    }
+  ],
+  "editionResolution": {
+    "chosen": "au.aasb.137.compilation6",
+    "periodStartInclusive": "2025-07-01",
+    "periodStartExclusive": "2026-07-01",
+    "periodEndInclusive": "2026-02-28",
+    "authority": "AASB compilation no. 6 cover and AASB 2026-1 application section",
+    "historicalBoundary": "The no. 5 PDF gives its original start-date range. The corresponding Digital Standards Portal lists a period-end cutoff before 28 February 2026. Use the successor and amending instrument for the selected year.",
+    "limits": [
+      "Earlier application and annual periods starting on or after 1 July 2026 are outside the candidate."
+    ]
+  },
+  "scenario": {
+    "fictional": true,
+    "jurisdiction": "AU",
+    "entity": "fictional Australian public electronics manufacturer",
+    "periodStart": "2026-01-01",
+    "periodEnd": "2026-12-31",
+    "subject": "class of similar defect-assurance warranty contracts for products already sold",
+    "assumptions": {
+      "publicCompanyAnnualReportingScope": true,
+      "warrantyInScopeOfAasb137": true,
+      "obligationAtClose": true,
+      "classSettlementOutflowProbable": true,
+      "estimateReliable": true,
+      "reportRecognizesProvision": true
+    },
+    "evidence": {
+      "publicCompanyAnnualReportingScope": "Dated legal entity and reporting classification, applicable overrides and edition review.",
+      "warrantyInScopeOfAasb137": "Warranty terms, sale or service classification and documented assessment of the relevant accounting standard.",
+      "obligationAtClose": "Dated sales documentation and the terms creating an obligation for the reporting entity.",
+      "classSettlementOutflowProbable": "Evidence and accounting judgment scoped to the class of similar obligations.",
+      "estimateReliable": "Estimation evidence, method, data quality, independent review status and entity/period identity.",
+      "reportRecognizesProvision": "A proposed annual report or traceable closing record. Reconcile the provision to the same group, period and warranty population."
+    }
+  },
+  "candidateExpectations": [
+    {
+      "id": "AU-WARRANTY-01",
+      "description": "Recognized for the class of similar warranty contracts.",
+      "changes": {
+        "reportRecognizesProvision": true
+      },
+      "expected": "satisfied",
+      "basis": "Paragraphs 14 and 24. A probable class outflow and the other supplied criteria support recognition."
+    },
+    {
+      "id": "AU-WARRANTY-02",
+      "description": "The same scoped class is omitted from the proposed report.",
+      "changes": {
+        "reportRecognizesProvision": false
+      },
+      "expected": "unmet",
+      "basis": "Paragraph 14. The recognition criteria remain met and the proposed report does not recognize the provision."
+    },
+    {
+      "id": "AU-WARRANTY-03",
+      "description": "An individual warranty has a low expected claim rate. The reviewed class-level settlement assessment remains probable.",
+      "changes": {
+        "singleWarrantySettlementProbable": false,
+        "reportRecognizesProvision": true
+      },
+      "expected": "satisfied",
+      "basis": "Paragraph 24 sets the test at class level for similar obligations."
+    },
+    {
+      "id": "AU-WARRANTY-04",
+      "description": "The proposed posting exists, but availability of a reliable estimate is unsettled.",
+      "changes": {
+        "estimateReliable": "unknown",
+        "reportRecognizesProvision": true
+      },
+      "expected": "unresolved",
+      "basis": "Paragraphs 14(c) and 25–26. A proposed journal entry supplies no independent judgment about estimation reliability."
+    },
+    {
+      "id": "AU-WARRANTY-05",
+      "description": "Evidence supports conflicting classifications under the selected standard.",
+      "changes": {
+        "warrantyInScopeOfAasb137": "conflicting"
+      },
+      "expected": "unresolved",
+      "basis": "Paragraph 5. The unresolved classification determines which standard supplies the test."
+    },
+    {
+      "id": "AU-WARRANTY-06",
+      "description": "A separate assessment establishes that the class-level settlement outflow is not probable.",
+      "changes": {
+        "classSettlementOutflowProbable": false
+      },
+      "expected": "proposed-recognition-prohibited",
+      "basis": "The final sentence of paragraph 14 prevents recognition when the criteria are unmet. Consider the separate contingent-liability question under paragraphs 27–28."
+    },
+    {
+      "id": "AU-WARRANTY-07",
+      "description": "The proposed period begins 1 July 2026.",
+      "changes": {
+        "periodStart": "2026-07-01",
+        "periodEnd": "2027-06-30"
+      },
+      "expected": "edition-gap",
+      "basis": "The cover of compilation no. 6 excludes financial periods beginning on or after 1 July 2026. Select the correct edition before judging the proposal."
+    },
+    {
+      "id": "AU-WARRANTY-08",
+      "description": "The proposal omits provision recognition after a separately established class-level outflow judgement.",
+      "changes": {
+        "classSettlementOutflowProbable": false,
+        "reportRecognizesProvision": false
+      },
+      "expected": "satisfied-within-recognition-scope",
+      "basis": "The recognition treatment follows paragraph 14. Contingent-liability disclosure still depends on its own criteria."
+    }
+  ],
+  "measurementBoundary": "Paragraph 36 begins the distinct measurement decision. No forecast, numerical provision or valuation threshold has been derived.",
+  "releaseDependencies": [
+    "Independently review applicability, classification, exceptions and candidate expected outcomes.",
+    "Freeze benchmark cases before execution and preserve unresolved contingent liability and measurement judgments.",
+    "Confirm permission for any protected source or issued taxonomy assets the proposed release would actually use or distribute."
+  ]
+}

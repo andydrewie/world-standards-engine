@@ -1,0 +1,60 @@
+{
+  "affected": 1,
+  "affectedAssessmentSha256": "7198afbe6d2174e87685c2007c72d0d7beeefedf9eddb57a3f50547abcff22a3",
+  "buildSha256": "d95b2aace574c05f47f8d0e17a7ca71aa732175378fc85a1d71b70e3481ef741",
+  "classification": "synthetic-drill",
+  "events": [
+    {
+      "hash": "42ae2ee97eadddc40680c7eefe06c8d3fd70d0c198a887176f2f7e4b25db07bf",
+      "recordedAt": "2026-12-11T12:00:00Z",
+      "type": "assessment-issued"
+    },
+    {
+      "hash": "06c44400f7c1ea75769ceae6903145626a2bd26c94234ec1b50fa0e245cbf26b",
+      "recordedAt": "2027-12-10T12:00:00Z",
+      "type": "assessment-issued"
+    },
+    {
+      "hash": "722e493c22fb9fc78e879db212325392a44e8757b9b6259abb35607d6e6f81f7",
+      "recordedAt": "2027-12-11T12:00:00Z",
+      "type": "assessment-issued"
+    },
+    {
+      "hash": "f592900803e0dbb047fea08c6e6bcb883e76488220557253107522cd74e5ed3b",
+      "recordedAt": "2027-12-12T09:00:00Z",
+      "type": "incident-detected"
+    },
+    {
+      "hash": "a7fb90e742d6a63ad160c17ca9ae9e6a0de09ab11cb101beda833d13e5c30309",
+      "recordedAt": "2027-12-12T09:01:00Z",
+      "type": "incident-contained"
+    },
+    {
+      "hash": "ab97d9922a7a0b444e45b2590332d912a4da7d5d4589abb0bd7e71cbe1509dad",
+      "recordedAt": "2027-12-12T09:02:00Z",
+      "type": "correction-recorded"
+    },
+    {
+      "hash": "85b2a565a1ee2fac986211c02740e49f6a55469a916f53f60d6f646c3c1ac4ee",
+      "recordedAt": "2027-12-12T09:03:00Z",
+      "type": "assessment-replayed"
+    },
+    {
+      "hash": "dee06c4887fdfaee0b6ec0986cbaf4c9da07e86e71b9fe978a32e635de9be9a0",
+      "recordedAt": "2027-12-12T09:04:00Z",
+      "type": "incident-restored"
+    }
+  ],
+  "fixture": "tests/operations/evidence-withdrawal-v1.json",
+  "fixtureSha256": "e42661ddcd603616e02258a837e11705e479947df405b53685a5926c51a36c7c",
+  "historicalAssessmentSha256": "f27d876af4d3e8fb4ad9b85ad254dbf9bd7fc06b7d5c9ac99c8ff674bff73965",
+  "initialStatus": "conditional",
+  "journalHead": "dee06c4887fdfaee0b6ec0986cbaf4c9da07e86e71b9fe978a32e635de9be9a0",
+  "machineReview": "tests/operations/evidence-withdrawal-v1-review.json",
+  "replayedAssessmentSha256": "6a724950824893182fbb3177596cbdf4bdfac26a3f97dddf9375349f4bf1f972",
+  "replayedReliance": "active",
+  "replayedStatus": "review-required",
+  "schemaVersion": "1.0.0",
+  "unaffected": 2,
+  "unrelatedAssessmentSha256": "66b8ca01b1ed2dbc1b54b49d9ce098921ac1e46cb0c54e041757bc5160ad70dc"
+}

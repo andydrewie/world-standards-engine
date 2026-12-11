@@ -1,0 +1,714 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "umc",
+  "ticker": "2303",
+  "issuerJurisdiction": "TW",
+  "label": {
+    "en": "United Microelectronics Corporation",
+    "zh-TW": "聯華電子股份有限公司"
+  },
+  "cik": "0001033767",
+  "homeEntityId": "umc-taiwan-issuer",
+  "fiscalYear": 2025,
+  "reportingCurrency": "TWD",
+  "consolidatedFinancialBoundaryId": "umc-financial-consolidated",
+  "issuerIdentity": {
+    "kind": "company-disclosed",
+    "listedCode": "2303",
+    "seat": "Hsinchu, Taiwan",
+    "secSource": {
+      "sourceId": "umc-20f-fy2025",
+      "sourceVersion": "1.0.0",
+      "locator": "Cover and Item 9"
+    },
+    "taiwanSource": {
+      "sourceId": "umc-taiwan-annual-fy2025-en",
+      "sourceVersion": "1.0.0",
+      "locator": "Contact information and Capital Overview, pp. 76–77"
+    }
+  },
+  "filing": {
+    "cik": "0001033767",
+    "form": "20-F",
+    "accession": "0001193125-26-193757",
+    "filedAt": "2026-04-30",
+    "fiscalPeriod": {
+      "start": "2025-01-01",
+      "end": "2025-12-31"
+    },
+    "accountingBasis": "IFRS Accounting Standards as issued by the IASB",
+    "sourceId": "umc-20f-fy2025",
+    "sourceVersion": "1.0.0",
+    "entrypoint": "https://www.sec.gov/Archives/edgar/data/1033767/000119312526193757/d91630d20f.htm",
+    "extensionNamespace": "http://www.umc.com/20251231",
+    "ifrsTaxonomyNamespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+    "presentationCurrency": "TWD",
+    "secSubmissionsUrl": "https://data.sec.gov/submissions/CIK0001033767.json",
+    "issuerCikScheme": "http://www.sec.gov/CIK",
+    "defaultFiscalRevenueFactId": "ixv-59004"
+  },
+  "paidInCapital": {
+    "kind": "company-disclosed",
+    "value": "125881563000",
+    "unit": "TWD",
+    "date": "2025-12-31",
+    "precisionTwd": 1000,
+    "source": {
+      "sourceId": "umc-taiwan-annual-fy2025-zh",
+      "sourceVersion": "1.0.0",
+      "locator": "募資情形、股本來源：114 年 12 月實收股本 125,881,563 千元。"
+    }
+  },
+  "sources": [
+    {
+      "id": "umc-20f-fy2025",
+      "version": "1.0.0",
+      "title": "UMC 2025 Form 20-F",
+      "url": "https://www.sec.gov/Archives/edgar/data/1033767/000119312526193757/d91630d20f.htm",
+      "kind": "sec-filing",
+      "language": "en",
+      "content": {
+        "sha256": "b2ac7461f51fe0645df4f869614be7c54e6e1b4d7c083d0456da8563a4a14af6",
+        "sizeBytes": 5417001
+      },
+      "acquiredOn": "2026-12-11",
+      "cacheFile": "umc-20f.raw",
+      "knownBy": "2026-04-30",
+      "rights": "Public SEC issuer filing. Record identifiers and selected factual XBRL assertions. Public access does not license the issuer document, images or third-party taxonomy bytes for redistribution.",
+      "publicationDate": "2026-04-30",
+      "publicationDateBasis": "SEC data API filingDate",
+      "publisher": "SEC EDGAR; issuer submission"
+    },
+    {
+      "id": "umc-taiwan-annual-fy2025-en",
+      "version": "1.0.0",
+      "title": "UMC 2025 Annual Report",
+      "url": "https://www.umc.com/upload/media/08_Investors/Annual_Reports/annual_report_english_pdf/2025/2025AR_ENG_all.pdf",
+      "kind": "issuer-annual-report",
+      "language": "en",
+      "content": {
+        "sha256": "54c65ae99654913f2ea263a5ca1be66af85bb8fe851010ce3fd6969006b208d0",
+        "sizeBytes": 6441766
+      },
+      "acquiredOn": "2026-12-11",
+      "cacheFile": "umc-2025-annual.raw",
+      "knownBy": "2026-12-11",
+      "rights": "Public issuer publication. Record identifiers, independently written summaries, and selected factual values with attribution. Publisher report bytes are not redistributed.",
+      "publisher": "United Microelectronics Corporation"
+    },
+    {
+      "id": "umc-sustainability-fy2025-en",
+      "version": "1.0.0",
+      "title": "UMC 2025 Sustainability Report",
+      "url": "https://www.umc.com/upload/media/07_Sustainability/72_Reports_and_Results/1_Corporate_Sustainability_Reports/CSR_Reports/CS_Report_English_pdf/2025_CSR_report_eng/UMC-2025-EN-elink.pdf",
+      "kind": "issuer-sustainability-report",
+      "language": "en",
+      "content": {
+        "sha256": "d791472e31dfa5098bb9457f593073cc8b35b8b4390d933ba4c69b2299f8fc1f",
+        "sizeBytes": 43863676
+      },
+      "acquiredOn": "2026-12-11",
+      "cacheFile": "umc-2025-esg.raw",
+      "knownBy": "2026-12-11",
+      "rights": "Public issuer publication. Record identifiers, independently written summaries, and selected factual values with attribution. Publisher report bytes are not redistributed.",
+      "publisher": "United Microelectronics Corporation"
+    },
+    {
+      "id": "umc-sustainability-fy2025-zh",
+      "version": "1.0.0",
+      "title": "2025 聯華電子永續報告書",
+      "url": "https://www.umc.com/upload/media/07_Sustainability/72_Reports_and_Results/1_Corporate_Sustainability_Reports/CSR_Reports/CS_Reort_chinese_pdf/2025_CSR_report_chi/UMC-2025-CH-elink.pdf",
+      "kind": "issuer-sustainability-report",
+      "language": "zh-TW",
+      "content": {
+        "sha256": "bab1f0cc4a03178a31d482de848504e6cfedcaaec5e05c324104153aa71dca43",
+        "sizeBytes": 17488307
+      },
+      "acquiredOn": "2026-12-11",
+      "cacheFile": "umc-2025-esg-zh.raw",
+      "knownBy": "2026-12-11",
+      "rights": "Public issuer publication. Record identifiers, independently written summaries, and selected factual values with attribution. Publisher report bytes are not redistributed.",
+      "publisher": "United Microelectronics Corporation",
+      "issuerStatedPublicationMonth": "2026-07",
+      "publicationDateBasis": "Issuer original-language report states the month. Exact PDF version is pinned by actual observation date."
+    },
+    {
+      "id": "umc-sustainability-assurance-fy2025",
+      "version": "1.0.0",
+      "title": "SGS assurance statement for UMC's 2025 sustainability report",
+      "url": "https://www.umc.com/upload/media/07_Sustainability/72_Reports_and_Results/1_Corporate_Sustainability_Reports/CSR_Chapters/2025/UMC_UMC%20report%20assurance_2025.pdf",
+      "kind": "issuer-hosted-assurance-statement",
+      "language": "en",
+      "content": {
+        "sha256": "c22c21ce6cbff330b03b4976959e09feafe163130f0462f9d17d1f8a5e9e26ca",
+        "sizeBytes": 220051
+      },
+      "acquiredOn": "2026-12-11",
+      "cacheFile": "umc-2025-assurance.raw",
+      "knownBy": "2026-12-11",
+      "rights": "Public issuer publication. Record identifiers, independently written summaries, and selected factual values with attribution. Publisher report bytes are not redistributed.",
+      "publisher": "United Microelectronics Corporation"
+    },
+    {
+      "id": "umc-taiwan-annual-fy2025-zh",
+      "version": "1.0.0",
+      "title": "聯華電子 114 年度年報",
+      "url": "https://www.umc.com/upload/media/08_Investors/Annual_Reports/annual_report_chinese_pdf/2025/2025AR_CHI_all.pdf",
+      "kind": "issuer-annual-report",
+      "language": "zh-TW",
+      "content": {
+        "sha256": "8470ff42f928acfafbb7f7c23c932760330fadf2636b5bcdbda4f5d6a92cdec3",
+        "sizeBytes": 6926229
+      },
+      "acquiredOn": "2026-12-11",
+      "cacheFile": "umc-annual-zh-pdf.raw",
+      "knownBy": "2026-12-11",
+      "rights": "Public issuer publication. Record identifiers, independently written summaries, and selected factual values with attribution. Publisher report bytes are not redistributed.",
+      "publisher": "United Microelectronics Corporation"
+    }
+  ],
+  "financialFacts": [
+    {
+      "role": "comparable-prior-revenue",
+      "kind": "company-disclosed-inline-xbrl",
+      "entity": {
+        "scheme": "http://www.sec.gov/CIK",
+        "identifier": "0001033767"
+      },
+      "concept": {
+        "namespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+        "localName": "RevenueFromContractsWithCustomers"
+      },
+      "factId": "ixv-59003",
+      "contextRef": "P01_01_2024To12_31_2024",
+      "measure": {
+        "namespace": "http://www.xbrl.org/2003/iso4217",
+        "localName": "TWD"
+      },
+      "value": "232302584000",
+      "sourceLexicalValue": "232,302,584",
+      "scale": 3,
+      "decimals": -3,
+      "period": {
+        "start": "2024-01-01",
+        "end": "2024-12-31"
+      },
+      "dimensions": [],
+      "boundaryId": "umc-financial-consolidated",
+      "source": {
+        "sourceId": "umc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Inline fact ixv-59003 / context P01_01_2024To12_31_2024"
+      },
+      "knownBy": "2026-04-30"
+    },
+    {
+      "role": "presentation-revenue",
+      "kind": "company-disclosed-inline-xbrl",
+      "entity": {
+        "scheme": "http://www.sec.gov/CIK",
+        "identifier": "0001033767"
+      },
+      "concept": {
+        "namespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+        "localName": "RevenueFromContractsWithCustomers"
+      },
+      "factId": "ixv-59004",
+      "contextRef": "P01_01_2025To12_31_2025",
+      "measure": {
+        "namespace": "http://www.xbrl.org/2003/iso4217",
+        "localName": "TWD"
+      },
+      "value": "237553199000",
+      "sourceLexicalValue": "237,553,199",
+      "scale": 3,
+      "decimals": -3,
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "dimensions": [],
+      "boundaryId": "umc-financial-consolidated",
+      "source": {
+        "sourceId": "umc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Inline fact ixv-59004 / context P01_01_2025To12_31_2025"
+      },
+      "knownBy": "2026-04-30"
+    },
+    {
+      "role": "presentation-revenue-alternate-concept",
+      "kind": "company-disclosed-inline-xbrl",
+      "entity": {
+        "scheme": "http://www.sec.gov/CIK",
+        "identifier": "0001033767"
+      },
+      "concept": {
+        "namespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+        "localName": "Revenue"
+      },
+      "factId": "ixv-57099",
+      "contextRef": "P01_01_2025To12_31_2025",
+      "measure": {
+        "namespace": "http://www.xbrl.org/2003/iso4217",
+        "localName": "TWD"
+      },
+      "value": "237553199000",
+      "sourceLexicalValue": "237,553,199",
+      "scale": 3,
+      "decimals": -3,
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "dimensions": [],
+      "boundaryId": "umc-financial-consolidated",
+      "source": {
+        "sourceId": "umc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Inline fact ixv-57099 / context P01_01_2025To12_31_2025"
+      },
+      "knownBy": "2026-04-30"
+    },
+    {
+      "role": "convenience-translation-revenue",
+      "kind": "company-disclosed-inline-xbrl",
+      "entity": {
+        "scheme": "http://www.sec.gov/CIK",
+        "identifier": "0001033767"
+      },
+      "concept": {
+        "namespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+        "localName": "Revenue"
+      },
+      "factId": "ixv-57100",
+      "contextRef": "P01_01_2025To12_31_2025",
+      "measure": {
+        "namespace": "http://www.xbrl.org/2003/iso4217",
+        "localName": "USD"
+      },
+      "value": "7572623000",
+      "sourceLexicalValue": "7,572,623",
+      "scale": 3,
+      "decimals": -3,
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "dimensions": [],
+      "boundaryId": "umc-financial-consolidated",
+      "source": {
+        "sourceId": "umc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Inline fact ixv-57100 / context P01_01_2025To12_31_2025"
+      },
+      "knownBy": "2026-04-30"
+    },
+    {
+      "role": "issued-capital",
+      "kind": "company-disclosed-inline-xbrl",
+      "entity": {
+        "scheme": "http://www.sec.gov/CIK",
+        "identifier": "0001033767"
+      },
+      "concept": {
+        "namespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+        "localName": "IssuedCapital"
+      },
+      "factId": "ixv-57046",
+      "contextRef": "PAsOn12_31_2025",
+      "measure": {
+        "namespace": "http://www.xbrl.org/2003/iso4217",
+        "localName": "TWD"
+      },
+      "value": "125881563000",
+      "sourceLexicalValue": "125,881,563",
+      "scale": 3,
+      "decimals": -3,
+      "period": {
+        "instant": "2025-12-31"
+      },
+      "dimensions": [],
+      "boundaryId": "umc-financial-consolidated",
+      "source": {
+        "sourceId": "umc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Inline fact ixv-57046 / context PAsOn12_31_2025"
+      },
+      "knownBy": "2026-04-30"
+    },
+    {
+      "role": "presentation-assets",
+      "kind": "company-disclosed-inline-xbrl",
+      "entity": {
+        "scheme": "http://www.sec.gov/CIK",
+        "identifier": "0001033767"
+      },
+      "concept": {
+        "namespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+        "localName": "Assets"
+      },
+      "factId": "ixv-56975",
+      "contextRef": "PAsOn12_31_2025",
+      "measure": {
+        "namespace": "http://www.xbrl.org/2003/iso4217",
+        "localName": "TWD"
+      },
+      "value": "567274863000",
+      "sourceLexicalValue": "567,274,863",
+      "scale": 3,
+      "decimals": -3,
+      "period": {
+        "instant": "2025-12-31"
+      },
+      "dimensions": [],
+      "boundaryId": "umc-financial-consolidated",
+      "source": {
+        "sourceId": "umc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Inline fact ixv-56975 / context PAsOn12_31_2025"
+      },
+      "knownBy": "2026-04-30"
+    }
+  ],
+  "sustainabilityFacts": [
+    {
+      "id": "umc-sustainable-product-revenue-2022",
+      "kind": "company-disclosed",
+      "value": "74.9",
+      "unit": "%",
+      "period": {
+        "start": "2022-01-01",
+        "end": "2022-12-31"
+      },
+      "boundaryId": "umc-issuer-only",
+      "methodId": "umc-sustainable-product-classification",
+      "assuranceNote": "Report p. 76 and GRI Content Index identify the KPI. SGS scope is specified 2025 performance; previous years are not assumed to be restated or comparable.",
+      "scopeNote": "UMC-only historical reporting scope.",
+      "source": {
+        "sourceId": "umc-sustainability-fy2025-zh",
+        "sourceVersion": "1.0.0",
+        "locator": "印刷頁 214（PDF 第 215 頁），ESG 資訊、永續性產品營收占比與星號註記"
+      },
+      "knownBy": "2026-12-11"
+    },
+    {
+      "id": "umc-sustainable-product-revenue-2023",
+      "kind": "company-disclosed",
+      "value": "82.2",
+      "unit": "%",
+      "period": {
+        "start": "2023-01-01",
+        "end": "2023-12-31"
+      },
+      "boundaryId": "umc-issuer-only",
+      "methodId": "umc-sustainable-product-classification",
+      "assuranceNote": "Report p. 76 and GRI Content Index identify the KPI. SGS scope is specified 2025 performance; previous years are not assumed to be restated or comparable.",
+      "scopeNote": "UMC-only historical reporting scope.",
+      "source": {
+        "sourceId": "umc-sustainability-fy2025-zh",
+        "sourceVersion": "1.0.0",
+        "locator": "印刷頁 214（PDF 第 215 頁），ESG 資訊、永續性產品營收占比與星號註記"
+      },
+      "knownBy": "2026-12-11"
+    },
+    {
+      "id": "umc-sustainable-product-revenue-2024",
+      "kind": "company-disclosed",
+      "value": "82.3",
+      "unit": "%",
+      "period": {
+        "start": "2024-01-01",
+        "end": "2024-12-31"
+      },
+      "boundaryId": "umc-issuer-only",
+      "methodId": "umc-sustainable-product-classification",
+      "assuranceNote": "Report p. 76 and GRI Content Index identify the KPI. SGS scope is specified 2025 performance; previous years are not assumed to be restated or comparable.",
+      "scopeNote": "UMC-only historical reporting scope.",
+      "source": {
+        "sourceId": "umc-sustainability-fy2025-zh",
+        "sourceVersion": "1.0.0",
+        "locator": "印刷頁 214（PDF 第 215 頁），ESG 資訊、永續性產品營收占比與星號註記"
+      },
+      "knownBy": "2026-12-11"
+    },
+    {
+      "id": "umc-sustainable-product-revenue-2025",
+      "kind": "company-disclosed",
+      "value": "85.6",
+      "unit": "%",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "boundaryId": "umc-defined-esg-group",
+      "methodId": "umc-sustainable-product-classification",
+      "assuranceNote": "Report p. 76 and GRI Content Index identify the KPI. SGS scope is specified 2025 performance; previous years are not assumed to be restated or comparable.",
+      "scopeNote": "UMC, HJ, USCXM, Wavetek and USJC per the issuer's footnote.",
+      "source": {
+        "sourceId": "umc-sustainability-fy2025-zh",
+        "sourceVersion": "1.0.0",
+        "locator": "印刷頁 214（PDF 第 215 頁），ESG 資訊、永續性產品營收占比與星號註記"
+      },
+      "knownBy": "2026-12-11"
+    }
+  ],
+  "comparability": {
+    "metric": "Sustainable products as percentage of total revenue",
+    "leftFactId": "umc-sustainable-product-revenue-2024",
+    "rightFactId": "umc-sustainable-product-revenue-2025",
+    "changedDimension": "boundary",
+    "observedResult": "bridge-required",
+    "source": {
+      "sourceId": "umc-sustainability-fy2025-zh",
+      "sourceVersion": "1.0.0",
+      "locator": "印刷頁 214（PDF 第 215 頁），星號註記"
+    },
+    "publicBridgeEvidenced": false,
+    "metricLabel": {
+      "en": "Sustainable products as a percentage of total revenue",
+      "zh-TW": "永續性產品營收占比"
+    },
+    "boundaryLabels": {
+      "umc-issuer-only": {
+        "en": "UMC issuer only",
+        "zh-TW": "僅聯電母公司"
+      },
+      "umc-defined-esg-group": {
+        "en": "UMC, HJ, USCXM, Wavetek and USJC",
+        "zh-TW": "聯電、HJ、USCXM、Wavetek 及 USJC"
+      }
+    },
+    "methodLabels": {
+      "umc-sustainable-product-classification": {
+        "en": "UMC sustainable product classification",
+        "zh-TW": "聯電永續性產品分類"
+      }
+    },
+    "assuranceNote": {
+      "en": "The report identifies this KPI on page 76 and in the GRI Content Index. SGS covered specified 2025 performance. Comparable assurance for 2024 still requires evidence.",
+      "zh-TW": "報告第 76 頁與 GRI 內容索引載明此指標。SGS 確信涵蓋指定的 2025 年績效，2024 年同等範圍的確信仍待補證據。"
+    },
+    "populationBridgeEvidenced": false,
+    "classificationMethodContinuityVerified": false,
+    "commonAssuranceScopeEvidenced": false,
+    "provenanceNote": "A single metric label is present in the published four-year table. The package leaves continuity of the underlying product-classification procedure and cross-year assurance open."
+  },
+  "operations": [
+    {
+      "entityId": "umc-taiwan-issuer",
+      "facilityId": "umc-hsinchu-issuer-office",
+      "jurisdiction": "TW",
+      "location": "Hsinchu",
+      "relationship": "Issuer headquarters",
+      "kind": "company-disclosed",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-30",
+      "source": {
+        "sourceId": "umc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Cover and Item 4"
+      }
+    },
+    {
+      "entityId": "umc-usjc",
+      "facilityId": "umc-mie-fab-12m",
+      "jurisdiction": "JP",
+      "location": "Mie",
+      "relationship": "Wholly owned United Semiconductor Japan Co., Ltd. semiconductor manufacturing facility",
+      "kind": "company-disclosed",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-30",
+      "source": {
+        "sourceId": "umc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 4 and Exhibit 8.1"
+      }
+    },
+    {
+      "entityId": "umc-taiwan-issuer",
+      "facilityId": "umc-singapore-fab-12i",
+      "jurisdiction": "SG",
+      "location": "Singapore",
+      "relationship": "UMC-operated Singapore fab",
+      "kind": "company-disclosed",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-30",
+      "source": {
+        "sourceId": "umc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 4.D"
+      }
+    },
+    {
+      "entityId": "umc-hj",
+      "facilityId": "umc-suzhou-fab-8n",
+      "jurisdiction": "CN",
+      "location": "Suzhou",
+      "relationship": "HeJian subsidiary semiconductor manufacturing facility",
+      "kind": "company-disclosed",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-30",
+      "source": {
+        "sourceId": "umc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 4.D"
+      }
+    },
+    {
+      "entityId": "umc-uscxm",
+      "facilityId": "umc-xiamen-fab-12x",
+      "jurisdiction": "CN",
+      "location": "Xiamen",
+      "relationship": "USCXM subsidiary semiconductor manufacturing facility",
+      "kind": "company-disclosed",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-30",
+      "source": {
+        "sourceId": "umc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 4.D"
+      }
+    },
+    {
+      "entityId": "umc-group-usa",
+      "facilityId": null,
+      "jurisdiction": "US",
+      "location": "Silicon Valley",
+      "relationship": "U.S. sales subsidiary",
+      "kind": "company-disclosed",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-30",
+      "source": {
+        "sourceId": "umc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 4.B, marketing"
+      }
+    },
+    {
+      "entityId": "umc-korea",
+      "facilityId": null,
+      "jurisdiction": "KR",
+      "location": "South Korea",
+      "relationship": "Sales support subsidiary",
+      "kind": "company-disclosed",
+      "reportingPeriodEnd": "2025-12-31",
+      "knownBy": "2026-04-30",
+      "source": {
+        "sourceId": "umc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 4 and Exhibit 8.1"
+      }
+    }
+  ],
+  "japanOperatingEntityId": "umc-usjc",
+  "japanFacilityId": "umc-mie-fab-12m",
+  "evidenceLimits": [
+    "The public release describes the 2025 reporting-boundary expansion. The record makes no allegation of a violation.",
+    "Issuer states a July 2026 issue month. These exact English PDF bytes carry August production metadata, so the demo uses actual acquisition date.",
+    "UMC original-language report p. 3 states Board approval on July 29, 2026, in the third quarter. The English edition incorrectly describes the date as second quarter.",
+    "Scope of this KPI, independent third-party sustainability assurance, external audit, and all consolidated financial entities are independent fields."
+  ],
+  "missingInternalEvidence": [
+    {
+      "kind": "missing-internal-evidence",
+      "key": "site-approved-configuration"
+    },
+    {
+      "kind": "missing-internal-evidence",
+      "key": "firmware-digest-and-revision"
+    },
+    {
+      "kind": "missing-internal-evidence",
+      "key": "commercial-and-board-authorization"
+    },
+    {
+      "kind": "missing-internal-evidence",
+      "key": "fiscal-year-reporting-approvals-beyond-pinned-reports"
+    },
+    {
+      "kind": "missing-internal-evidence",
+      "key": "actual-cross-border-export-classification"
+    },
+    {
+      "kind": "missing-internal-evidence",
+      "key": "assurance-statement-for-user-proposed-claim"
+    }
+  ],
+  "reportBoundaries": [
+    {
+      "id": "umc-financial-consolidated",
+      "basis": "SEC consolidated IFRS financial statements",
+      "source": {
+        "sourceId": "umc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 18, consolidated financial statements"
+      }
+    },
+    {
+      "id": "umc-issuer-only",
+      "basis": "UMC-only sustainable product revenue series FY2022–FY2024",
+      "entityIds": [
+        "umc-taiwan-issuer"
+      ],
+      "source": {
+        "sourceId": "umc-sustainability-fy2025-zh",
+        "sourceVersion": "1.0.0",
+        "locator": "印刷頁 214（PDF 第 215 頁），星號註記"
+      }
+    },
+    {
+      "id": "umc-defined-esg-group",
+      "basis": "Disclosed FY2025 ESG KPI population",
+      "entityIds": [
+        "umc-taiwan-issuer",
+        "umc-hj",
+        "umc-uscxm",
+        "umc-wavetek",
+        "umc-usjc"
+      ],
+      "source": {
+        "sourceId": "umc-sustainability-fy2025-zh",
+        "sourceVersion": "1.0.0",
+        "locator": "印刷頁 214（PDF 第 215 頁），星號註記"
+      }
+    }
+  ],
+  "publicBoardStatements": [
+    {
+      "kind": "company-disclosed",
+      "documentId": "umc-sustainability-fy2025-zh",
+      "statedApprovalDate": "2026-07-29",
+      "source": {
+        "sourceId": "umc-sustainability-fy2025-zh",
+        "sourceVersion": "1.0.0",
+        "locator": "印刷頁 3，管理流程"
+      },
+      "qualification": "The original-language report states third quarter and July 29, 2026. The English edition prints second quarter beside the same date. Original board minutes and MOPS filing receipt remain unacquired."
+    }
+  ],
+  "publicAuditEvidence": [
+    {
+      "kind": "issuer-disclosed-independent-auditor-report",
+      "provider": "Ernst & Young",
+      "periodEnd": "2025-12-31",
+      "source": {
+        "sourceId": "umc-20f-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Item 18, report of independent registered public accounting firm"
+      },
+      "scopeNote": "Consolidated financial statements. Engagement scope does not cover all sustainability metrics, operational approvals or this tool."
+    },
+    {
+      "kind": "issuer-hosted-independent-assurance-statement",
+      "provider": "SGS Taiwan Ltd.",
+      "periodEnd": "2025-12-31",
+      "source": {
+        "sourceId": "umc-sustainability-assurance-fy2025",
+        "sourceVersion": "1.0.0",
+        "locator": "Nature and scope, specified performance information, and limitations"
+      },
+      "scopeNote": "AA1000AS v3 Type 2 high-level assurance for specified information within the defined 2025 report boundary. Directly audited financial information and other assured emissions data were checked for transcription only."
+    }
+  ]
+}

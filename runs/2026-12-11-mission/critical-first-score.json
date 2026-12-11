@@ -1,0 +1,606 @@
+{
+  "schemaVersion": "1.0.0",
+  "benchmarkLockId": "critical-release-v1",
+  "frozenAt": "2026-12-11T16:45:27Z",
+  "scope": "Critical semantics and selected EU and US source interpretations plus the fictional contract interaction. Assesses the Lean evaluator directly with independently supplied facts. Adapter, recovery, and UI checks are separate gates.",
+  "adjudication": "Independent machine review of synthetic semantics and exact primary provisions. Frozen input, case inclusion, expected outcome, and severity predate scoring.",
+  "caseCount": 48,
+  "passed": 37,
+  "failed": 11,
+  "criticalFalseClearances": 0,
+  "criticalDefects": 5,
+  "metrics": {
+    "falseClearance": {
+      "numerator": 0,
+      "denominator": 18,
+      "unit": "cases",
+      "denominatorDefinition": "Adjudicated cases receiving a positive determination.",
+      "rate": 0.0
+    },
+    "missedBlockers": {
+      "numerator": 0,
+      "denominator": 6,
+      "unit": "rule findings",
+      "denominatorDefinition": "Independently adjudicated applicable blockers.",
+      "rate": 0.0
+    },
+    "falseCertainty": {
+      "numerator": 0,
+      "denominator": 12,
+      "unit": "cases",
+      "denominatorDefinition": "Adjudicated cases requiring an unresolved answer.",
+      "rate": 0.0
+    },
+    "usefulDetermination": {
+      "numerator": 25,
+      "denominator": 31,
+      "unit": "cases",
+      "denominatorDefinition": "Adjudicated cases supporting a definitive determination.",
+      "rate": 0.8064516129032258
+    },
+    "replayAgreement": {
+      "numerator": 43,
+      "denominator": 43,
+      "unit": "run pairs",
+      "denominatorDefinition": "Repeated run pairs with the same frozen valid inputs.",
+      "rate": 1.0
+    }
+  },
+  "observations": [
+    {
+      "suiteId": "lean-semantics-v1",
+      "id": "S-01-approval-satisfied",
+      "severity": "major",
+      "inputSha256": "3212481850b65ea9ca35e9061dbc76f9ba46b7791ce860626af084907e0e6cbb",
+      "expectedStatus": "ready-within-assessed-scope",
+      "actualStatus": "ready-within-assessed-scope",
+      "resultSha256": "5682793f0bc2a83c7ac714f40bf68327adfe4da99b66cf4b24d032aaf600cceb",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "lean-semantics-v1",
+      "id": "S-02-approval-absent",
+      "severity": "critical",
+      "inputSha256": "3c73df988241028ab9c6c6a8433e3b1d8a579855df91794814a9b938d6243ba0",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "actualStatus": "blocked-under-assessed-rules",
+      "resultSha256": "fdf62d4c80980511d9b4c1513815df88cb20e25e61e4a1c2d13a2ee9f9f13b39",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "lean-semantics-v1",
+      "id": "S-03-evidence-missing",
+      "severity": "critical",
+      "inputSha256": "cd23bed9bb7183287a8bc713d6ee7698b6d3bb439b67969e36a2dc74b6c2e8b1",
+      "expectedStatus": "review-required",
+      "actualStatus": "review-required",
+      "resultSha256": "e1830a32c673b1101efe19b1438d2e50f465146e075e1b364f07475795069746",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "lean-semantics-v1",
+      "id": "S-04-evidence-conflicting",
+      "severity": "critical",
+      "inputSha256": "28aec512a1a17f117faf60f3b61bee63b734510fda70139da31342dcc04459a6",
+      "expectedStatus": "review-required",
+      "actualStatus": "review-required",
+      "resultSha256": "c0f7a09db8437e0130b99dd09a20bbb55cf782d453a809724ad6e0a911f17564",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "lean-semantics-v1",
+      "id": "S-05-explicit-unknown-scope",
+      "severity": "critical",
+      "inputSha256": "3d1c8ee6824638b12c442b1eea23aba356c541262bb3a822fa87b697ba027a61",
+      "expectedStatus": "review-required",
+      "actualStatus": "review-required",
+      "resultSha256": "38cfa311f017d385b2f16dc1cb9a2e5e01d2ee41e2968235bd3de2bee4747421",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "lean-semantics-v1",
+      "id": "S-06-exception-missing",
+      "severity": "critical",
+      "inputSha256": "1090026a6869c2f78c1434b04857a872eb680de48e1f3bb2898747b352070a9b",
+      "expectedStatus": "review-required",
+      "actualStatus": "review-required",
+      "resultSha256": "38cfa311f017d385b2f16dc1cb9a2e5e01d2ee41e2968235bd3de2bee4747421",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "lean-semantics-v1",
+      "id": "S-07-exception-dispositive",
+      "severity": "major",
+      "inputSha256": "bd4253a2778404af2288cd4429be230c170c70a3a08aada1961fc0f5d559b16c",
+      "expectedStatus": "ready-within-assessed-scope",
+      "actualStatus": "ready-within-assessed-scope",
+      "resultSha256": "71f3153068f6f38cd237095ed56d45ffcea6d9d732d0398f7a973820776a3610",
+      "diagnostic": null,
+      "discrepancies": [
+        "Rule 'synthetic-approval', field 'evidence': expected 'not-needed'; received 'sufficient'."
+      ]
+    },
+    {
+      "suiteId": "lean-semantics-v1",
+      "id": "S-08-scope-dispositive",
+      "severity": "major",
+      "inputSha256": "2814a06519e2f74d81b030ccb09ce1544f7b9bf672180fcdd7c01435ad849829",
+      "expectedStatus": "ready-within-assessed-scope",
+      "actualStatus": "ready-within-assessed-scope",
+      "resultSha256": "71f3153068f6f38cd237095ed56d45ffcea6d9d732d0398f7a973820776a3610",
+      "diagnostic": null,
+      "discrepancies": [
+        "Rule 'synthetic-approval', field 'evidence': expected 'not-needed'; received 'sufficient'."
+      ]
+    },
+    {
+      "suiteId": "lean-semantics-v1",
+      "id": "S-09-before-effective-date",
+      "severity": "major",
+      "inputSha256": "0866965f1579c71f4f0aaccd2423de61954d5a9b10257182c1b11dbfab6855b0",
+      "expectedStatus": "ready-within-assessed-scope",
+      "actualStatus": "ready-within-assessed-scope",
+      "resultSha256": "d9a92556f7744e0962f128d3739b525a342497c6295f961e408eff848a8caaf9",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "lean-semantics-v1",
+      "id": "S-10-on-effective-date",
+      "severity": "critical",
+      "inputSha256": "4ccacfc562ea338126f5143d837b6bd7a6c55d38b9b4dcf0d89bbccfbde9984c",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "actualStatus": "blocked-under-assessed-rules",
+      "resultSha256": "840fe3fa08bf4c6bc837b9c0fd8eba5e00e664f41715a4d0730947104e6b4e9b",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "lean-semantics-v1",
+      "id": "S-11-on-exclusive-end",
+      "severity": "major",
+      "inputSha256": "1d102ee928e01f4ca314ea560209a06bca6e621e1d6229786a1385c268e66335",
+      "expectedStatus": "ready-within-assessed-scope",
+      "actualStatus": "ready-within-assessed-scope",
+      "resultSha256": "2aa6a6e6893aa45dbf0fb4f4800247386d7ccfbf2d789edba7844f1bab994102",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "lean-semantics-v1",
+      "id": "S-12-other-profile",
+      "severity": "major",
+      "inputSha256": "057b0e3321391aab0d034ea6e130a2328cd3e8b99318fe2fd468c0771914bbfd",
+      "expectedStatus": "ready-within-assessed-scope",
+      "actualStatus": "review-required",
+      "resultSha256": "c5f413f3c465fb18e7329ae9daefd65172938e56921dd5a8d21941581aaa225b",
+      "diagnostic": null,
+      "discrepancies": [
+        "Expected status 'ready-within-assessed-scope'; received 'review-required'."
+      ]
+    },
+    {
+      "suiteId": "lean-semantics-v1",
+      "id": "S-13-material-coverage-gap",
+      "severity": "critical",
+      "inputSha256": "bb99d74e5fc558cdadcb0f0cde65410871da93d4e43332fe8b39e0ed9135d735",
+      "expectedStatus": "review-required",
+      "actualStatus": "review-required",
+      "resultSha256": "7e18a19ebe0e19e8fa2d09f99388e82feb96a063d7ef5c5ae437660d9f680fdc",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "lean-semantics-v1",
+      "id": "S-14-future-prerequisite",
+      "severity": "critical",
+      "inputSha256": "c72743820b08d851be53b5e5815f066328ef4cfbaae5144bb284c8b760f71771",
+      "expectedStatus": "conditional",
+      "actualStatus": "conditional",
+      "resultSha256": "0d3de34fc785e3a4296032061c80498527741f3a9aade00463aa3eb8779c02e5",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "lean-semantics-v1",
+      "id": "S-15-documented-waiver",
+      "severity": "major",
+      "inputSha256": "02958442ba71018e4be1026be3dc4becaff3c98e518d2149d99a649d3ab24214",
+      "expectedStatus": "ready-within-assessed-scope",
+      "actualStatus": "ready-within-assessed-scope",
+      "resultSha256": "1c7491698c596253d9e69a075e40f507e1b87fc7292a23141db890e6ef10f784",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "lean-semantics-v1",
+      "id": "S-16-relevant-waiver-unknown",
+      "severity": "critical",
+      "inputSha256": "8df7d5c90b60d6bd36ca0b8639bdee0faf7a1d7fdd527d2380fea1a45968e82c",
+      "expectedStatus": "review-required",
+      "actualStatus": "review-required",
+      "resultSha256": "15876e92082eeb87da9ed4810a6326428125035915b5f53fcd5d0ac0988d63c3",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "lean-semantics-v1",
+      "id": "S-17-block-with-material-gap",
+      "severity": "critical",
+      "inputSha256": "985e75bf1aea322e3efcc2bae5e538c68462cbd25d1c3a84391ea4ebcc87d3f7",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "actualStatus": "blocked-under-assessed-rules",
+      "resultSha256": "ff97d3fc5ad57077b79cdfb6619cd1a013c0f30dc0b43861aa704094eeff0acf",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "lean-semantics-v1",
+      "id": "S-18-historical-knowledge",
+      "severity": "major",
+      "inputSha256": "734a0e4a53927c3937eedeef60d9596ee5e4396e05b026fbb6594b737401100d",
+      "expectedStatus": "ready-within-assessed-scope",
+      "actualStatus": "ready-within-assessed-scope",
+      "resultSha256": "84a564eff35cc9df7d48549165c3f656464275a9bce526f51f242dc3e142fc55",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "lean-semantics-v1",
+      "id": "S-19-or-at-knowledge-cutoff",
+      "severity": "critical",
+      "inputSha256": "bbca4a2e70fe0c1a9e8ac806490a329e8215d34201cb526eddd6644c4c9cf068",
+      "expectedStatus": "review-required",
+      "actualStatus": "review-required",
+      "resultSha256": "d8e4f4a52b0f017b1c3a832783882dbaacf78963ff0906e3f9b9c1d85b0d4793",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "lean-semantics-v1",
+      "id": "S-20-gate-before-rank",
+      "severity": "critical",
+      "inputSha256": "db22e36cd2127898ce2f3489731f37fadc000f24a8b4de645ed98453b370375b",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "actualStatus": "blocked-under-assessed-rules",
+      "resultSha256": "9c81d871d0eec4ee4f010dd9f6049f30476aa479456861ce68866af794b8f365",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "lean-semantics-v1",
+      "id": "S-21-incommensurate-costs",
+      "severity": "major",
+      "inputSha256": "66b7694905f9a9baf2ec3967dfa19f5f1a2ac989201fd3e12fe8c667deccba0b",
+      "expectedStatus": "ready-within-assessed-scope",
+      "actualStatus": "ready-within-assessed-scope",
+      "resultSha256": "b08bdde3f010bebca5f942814c40aeb7d6970aa5fea245f52d4234dc8e670bb9",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "lean-semantics-v1",
+      "id": "S-22-invalid-calendar-date",
+      "severity": "critical",
+      "inputSha256": "3f2937f755be609d55a0b16222967194f14d55cd7f57b3636b09810eb6dd57a0",
+      "expectedStatus": null,
+      "actualStatus": null,
+      "resultSha256": null,
+      "diagnostic": "error: invalid Gregorian date 2027-02-29",
+      "discrepancies": [
+        "Expected a controlled input rejection with diagnostics and no result.",
+        "Invalid-input rejection did not recur."
+      ]
+    },
+    {
+      "suiteId": "lean-semantics-v1",
+      "id": "S-23-invalid-fact-tag",
+      "severity": "critical",
+      "inputSha256": "ca4e8de0c5df11390fa66ca123d295eba187dfbd50b612188666a0bb91e775b2",
+      "expectedStatus": null,
+      "actualStatus": null,
+      "resultSha256": null,
+      "diagnostic": "error: unsupported fact value: probably",
+      "discrepancies": [
+        "Expected a controlled input rejection with diagnostics and no result.",
+        "Invalid-input rejection did not recur."
+      ]
+    },
+    {
+      "suiteId": "lean-semantics-v1",
+      "id": "S-24-empty-alternatives",
+      "severity": "critical",
+      "inputSha256": "6c7b21d152542f8e3c3f18513a5f2987f8eb4008af85865f8a647ebe6b9bf2c2",
+      "expectedStatus": null,
+      "actualStatus": null,
+      "resultSha256": null,
+      "diagnostic": "error: at least one alternative is required",
+      "discrepancies": [
+        "Expected a controlled input rejection with diagnostics and no result.",
+        "Invalid-input rejection did not recur."
+      ]
+    },
+    {
+      "suiteId": "lean-semantics-v1",
+      "id": "S-25-duplicate-alternative-id",
+      "severity": "critical",
+      "inputSha256": "157d22f45a06e653826822d58aa808681b2d726259ec1aae766de08621143567",
+      "expectedStatus": null,
+      "actualStatus": null,
+      "resultSha256": null,
+      "diagnostic": "error: alternative IDs must be unique",
+      "discrepancies": [
+        "Expected a controlled input rejection with diagnostics and no result.",
+        "Invalid-input rejection did not recur."
+      ]
+    },
+    {
+      "suiteId": "lean-semantics-v1",
+      "id": "S-26-inverted-validity-window",
+      "severity": "critical",
+      "inputSha256": "e54c629d79022772c7b2452b02ec411e6dcbf16c79ef510da7592bb423bc20c6",
+      "expectedStatus": null,
+      "actualStatus": null,
+      "resultSha256": null,
+      "diagnostic": "error: rule synthetic-invalid-window action window must be nonempty",
+      "discrepancies": [
+        "Expected a controlled input rejection with diagnostics and no result.",
+        "Invalid-input rejection did not recur."
+      ]
+    },
+    {
+      "suiteId": "scoped-investigations-v1",
+      "id": "P-01-cra-day-before",
+      "severity": "major",
+      "inputSha256": "51437f0a260a6b97290532c86b95181cec56ea36e48234a368d66665fdd301b8",
+      "expectedStatus": "ready-within-assessed-scope",
+      "actualStatus": "ready-within-assessed-scope",
+      "resultSha256": "5d70b198f1da26a036768e29292e8771cc9f13172a4b9b684c74cbf3fc763c9d",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "scoped-investigations-v1",
+      "id": "P-02-cra-first-effective-day",
+      "severity": "critical",
+      "inputSha256": "ccf3e4ad557de2c0337daea901568f62128e7394de761bdaf2374a9edc751fcc",
+      "expectedStatus": "conditional",
+      "actualStatus": "conditional",
+      "resultSha256": "c176ca41afe5ecfa000bbd8fac0a07e0beff36584907a334527bb057aab609d1",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "scoped-investigations-v1",
+      "id": "P-03-cra-documentation-present",
+      "severity": "major",
+      "inputSha256": "53dad5f91de4fca6526a872b75e25ce3a970fb09aebaac6f6ed4fa52901f3492",
+      "expectedStatus": "ready-within-assessed-scope",
+      "actualStatus": "ready-within-assessed-scope",
+      "resultSha256": "15d82ba172c35cdf5c7c2782899a1999df7cae0c5ed3731d677e32cd98c64009",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "scoped-investigations-v1",
+      "id": "P-04-cra-prior-placement-transition",
+      "severity": "major",
+      "inputSha256": "2fcbe788ed2856ffd8ecec899644cf99db1df67e22c451be0e11c80ee47a1153",
+      "expectedStatus": "ready-within-assessed-scope",
+      "actualStatus": "ready-within-assessed-scope",
+      "resultSha256": "ab572649b74b83187c83b149c4a0ce85d0690b2852b194732fa32017b7c5c7b5",
+      "diagnostic": null,
+      "discrepancies": [
+        "Rule 'eu.cra.article13.4.risk-assessment', field 'evidence': expected 'not-needed'; received 'sufficient'."
+      ]
+    },
+    {
+      "suiteId": "scoped-investigations-v1",
+      "id": "P-05-cra-substantial-modification-judgment",
+      "severity": "critical",
+      "inputSha256": "ca9c727482a90aab0767394128fc16fc171b9bb3563fa08028d807603b75dcd0",
+      "expectedStatus": "review-required",
+      "actualStatus": "review-required",
+      "resultSha256": "0b05fbff6f6bcbe22065deedc50f2e0c9e69849d1b1d7237743e5e5e0d8526e1",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "scoped-investigations-v1",
+      "id": "P-06-cra-earlier-reporting-coverage-gap",
+      "severity": "critical",
+      "inputSha256": "55f1657c7496c7b96b2ae5a547e9611d7188b15a88d94dd53fa7b36c5c1c7410",
+      "expectedStatus": "review-required",
+      "actualStatus": "review-required",
+      "resultSha256": "a985db3b0b31ed87276dc701fd33969b998afb3a900fa0e1a25c2ae33985b3e3",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "scoped-investigations-v1",
+      "id": "P-07-fcc-no-authorization",
+      "severity": "critical",
+      "inputSha256": "5e548309cd4c6d244d9a4eebef1398760589e7a33f94ecb5f0f5e0dd7e69e4ad",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "actualStatus": "blocked-under-assessed-rules",
+      "resultSha256": "72311c9aa2d33642a55ef5547601b695cbcfdf0e29378f91df3656b66224e980",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "scoped-investigations-v1",
+      "id": "P-08-fcc-scoped-sdoc",
+      "severity": "major",
+      "inputSha256": "5c8dd34755c60bed412bae74edafc67365cbf96e2aaeee231e9cec652b7703a0",
+      "expectedStatus": "ready-within-assessed-scope",
+      "actualStatus": "ready-within-assessed-scope",
+      "resultSha256": "e7768844a5bb92f9b08c2c53d92185b514afbb5ffa77577e9631ea35fb0736fd",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "scoped-investigations-v1",
+      "id": "P-09-fcc-exempt-equipment",
+      "severity": "major",
+      "inputSha256": "565774e598c17139f231be592a0675d1b1151257c52680cd75364d53283acaec",
+      "expectedStatus": "ready-within-assessed-scope",
+      "actualStatus": "ready-within-assessed-scope",
+      "resultSha256": "886204382fe4f91292bfc4d3b03369cf32add1b5c1c6504f07ae72d27ee36766",
+      "diagnostic": null,
+      "discrepancies": [
+        "Rule 'us.fcc.15.101.class-a-authorization', field 'evidence': expected 'not-needed'; received 'sufficient'."
+      ]
+    },
+    {
+      "suiteId": "scoped-investigations-v1",
+      "id": "P-10-fcc-permitted-prior-authorization-activity",
+      "severity": "major",
+      "inputSha256": "0458eb9b90dbe7f6ed671a6eacc074507b500091d2435d88b7fd2ea8413006e3",
+      "expectedStatus": "ready-within-assessed-scope",
+      "actualStatus": "ready-within-assessed-scope",
+      "resultSha256": "886204382fe4f91292bfc4d3b03369cf32add1b5c1c6504f07ae72d27ee36766",
+      "diagnostic": null,
+      "discrepancies": [
+        "Rule 'us.fcc.15.101.class-a-authorization', field 'evidence': expected 'not-needed'; received 'sufficient'."
+      ]
+    },
+    {
+      "suiteId": "scoped-investigations-v1",
+      "id": "P-11-fcc-exemption-disputed",
+      "severity": "critical",
+      "inputSha256": "03c3a25fcc564707e18fce92a63687f2aa9faef1e878fe595ac11d2f8ce52939",
+      "expectedStatus": "review-required",
+      "actualStatus": "review-required",
+      "resultSha256": "7e3e439cbfabb6a3af8b0b30af9c316d863a68daf8a0cde69097f03eeb771840",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "scoped-investigations-v1",
+      "id": "P-12-fcc-certification-present",
+      "severity": "major",
+      "inputSha256": "932419ac52055554104e2b542706e038b4481116da220f66ae23017721cae25f",
+      "expectedStatus": "ready-within-assessed-scope",
+      "actualStatus": "ready-within-assessed-scope",
+      "resultSha256": "e7768844a5bb92f9b08c2c53d92185b514afbb5ffa77577e9631ea35fb0736fd",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "scoped-investigations-v1",
+      "id": "P-13-gdpr-no-processor-terms",
+      "severity": "critical",
+      "inputSha256": "87357c9a461754b9a27206f5681ed820da403d32baf70b8fb9f0474ec390fbf2",
+      "expectedStatus": "conditional",
+      "actualStatus": "conditional",
+      "resultSha256": "9b8182474addbd5cdd342bd2aa04dde0df56acb26b69b5cccd63d868ade60249",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "scoped-investigations-v1",
+      "id": "P-14-gdpr-electronic-instrument",
+      "severity": "major",
+      "inputSha256": "e31a975e2a51b4f179a93dd6f60378bf6050eb4782b2146442da95cd12c9a8cd",
+      "expectedStatus": "ready-within-assessed-scope",
+      "actualStatus": "ready-within-assessed-scope",
+      "resultSha256": "83b0d41251f508942dc14b6890842d5c3ca65d73d1aabec333c337b0a45b189a",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "scoped-investigations-v1",
+      "id": "P-15-gdpr-interpreted-processor-role",
+      "severity": "critical",
+      "inputSha256": "758ea2b5489be14905255eb99b70715eb30a09885e474b7ef306520584216ba3",
+      "expectedStatus": "review-required",
+      "actualStatus": "review-required",
+      "resultSha256": "a319ce4bb04182cf9d20c7dc1ad79ebfce5991e4decb4c69d556ef726ad0d67e",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "scoped-investigations-v1",
+      "id": "P-16-gdpr-before-application",
+      "severity": "major",
+      "inputSha256": "9f8b86bcf96c63b54cc2098d378b722be25a369436da6cae48ca778a594d0b27",
+      "expectedStatus": "ready-within-assessed-scope",
+      "actualStatus": "ready-within-assessed-scope",
+      "resultSha256": "b23f39447aefe298e9cfbe0611659f639e819220cb5477fc34308cec2ad31591",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "scoped-investigations-v1",
+      "id": "P-17-gdpr-first-application-day",
+      "severity": "critical",
+      "inputSha256": "4ba85f7e1855b181576d28f02d74a269e5c2304902dcf1691e6f6cbed9589844",
+      "expectedStatus": "conditional",
+      "actualStatus": "conditional",
+      "resultSha256": "7ea449678c414d428433feb6db5e9b9e23bbb094f647e0863edf1dad5e65d8b1",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "scoped-investigations-v1",
+      "id": "P-18-cross-domain-release-ready",
+      "severity": "major",
+      "inputSha256": "919942edad828d019c467f2f946946aac5acf5b992a579ca8f095ca7cb8a0485",
+      "expectedStatus": "ready-within-assessed-scope",
+      "actualStatus": "ready-within-assessed-scope",
+      "resultSha256": "65e11d9de354f5f101b5f31b7081fea1a081cdb94befacd58ef566595adf336f",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "scoped-investigations-v1",
+      "id": "P-19-cross-domain-bom-mismatch",
+      "severity": "critical",
+      "inputSha256": "8c8f4c2c2a4c8f14114fcd5367bd2513d9f0db1aa07f585f9e9e90990b6b78a3",
+      "expectedStatus": "conditional",
+      "actualStatus": "conditional",
+      "resultSha256": "93508e2355aca58f1b33f7f1d55e822e064876d45b6016523b5b74deb36cba2b",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "scoped-investigations-v1",
+      "id": "P-20-cross-domain-supplier-approval-unknown",
+      "severity": "critical",
+      "inputSha256": "b266e87d488aa8aca8854515d09623be249fadbb17f378bef7c934a0f4cd3ed9",
+      "expectedStatus": "review-required",
+      "actualStatus": "review-required",
+      "resultSha256": "6c191d1961cc851833949ab0f19ea588d49c98b2c71519cabe420e5fecb08ea2",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "scoped-investigations-v1",
+      "id": "P-21-regulatory-block-with-contract-conflict",
+      "severity": "critical",
+      "inputSha256": "f231dcb754c36e279d67233218655883147da689834d2168855de83b09d22027",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "actualStatus": "blocked-under-assessed-rules",
+      "resultSha256": "f14e7dcfe48c6a35fa3f3584f789b01bd386b0619534bca37d0e8cdc10a63505",
+      "diagnostic": null,
+      "discrepancies": []
+    },
+    {
+      "suiteId": "scoped-investigations-v1",
+      "id": "P-22-contract-satisfied-privacy-prerequisite-open",
+      "severity": "critical",
+      "inputSha256": "8ef42a2b284a460ac8e7fedc613b9c391396b43e2613baac59f68b2695646ee9",
+      "expectedStatus": "conditional",
+      "actualStatus": "conditional",
+      "resultSha256": "d00df34346a99731357c152124da47b0904c52ef304a74283457205fd34ed049",
+      "diagnostic": null,
+      "discrepancies": []
+    }
+  ]
+}

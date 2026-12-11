@@ -1,0 +1,473 @@
+{
+  "schemaVersion": "1.0.0",
+  "rules": [
+    {
+      "id": "tw.assurance.document-available",
+      "interpretationId": "wse.int.tw.assurance.document-available",
+      "profiles": [
+        "TW"
+      ],
+      "applies": {
+        "op": "fact",
+        "key": "tw.assurance.requested"
+      },
+      "requires": {
+        "op": "fact",
+        "key": "tw.assurance.fit.document-available"
+      },
+      "effect": "condition",
+      "domains": [
+        "assurance-ethics",
+        "sustainability-environment"
+      ]
+    },
+    {
+      "id": "tw.assurance.direct-verification",
+      "interpretationId": "wse.int.tw.assurance.direct-verification",
+      "profiles": [
+        "TW"
+      ],
+      "applies": {
+        "op": "fact",
+        "key": "tw.assurance.requested"
+      },
+      "requires": {
+        "op": "fact",
+        "key": "tw.assurance.fit.direct-verification"
+      },
+      "effect": "block",
+      "domains": [
+        "assurance-ethics",
+        "sustainability-environment"
+      ]
+    },
+    {
+      "id": "tw.assurance.subject",
+      "interpretationId": "wse.int.tw.assurance.subject",
+      "profiles": [
+        "TW"
+      ],
+      "applies": {
+        "op": "fact",
+        "key": "tw.assurance.requested"
+      },
+      "requires": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "tw.assurance.fit.issuer"
+          },
+          {
+            "op": "fact",
+            "key": "tw.assurance.fit.metric"
+          },
+          {
+            "op": "fact",
+            "key": "tw.assurance.fit.unit"
+          },
+          {
+            "op": "fact",
+            "key": "tw.assurance.fit.amount"
+          }
+        ]
+      },
+      "effect": "block",
+      "domains": [
+        "assurance-ethics",
+        "sustainability-environment"
+      ]
+    },
+    {
+      "id": "tw.assurance.period",
+      "interpretationId": "wse.int.tw.assurance.period",
+      "profiles": [
+        "TW"
+      ],
+      "applies": {
+        "op": "fact",
+        "key": "tw.assurance.requested"
+      },
+      "requires": {
+        "op": "fact",
+        "key": "tw.assurance.fit.period"
+      },
+      "effect": "block",
+      "domains": [
+        "assurance-ethics",
+        "sustainability-environment"
+      ]
+    },
+    {
+      "id": "tw.assurance.boundary",
+      "interpretationId": "wse.int.tw.assurance.boundary",
+      "profiles": [
+        "TW"
+      ],
+      "applies": {
+        "op": "fact",
+        "key": "tw.assurance.requested"
+      },
+      "requires": {
+        "op": "fact",
+        "key": "tw.assurance.fit.boundary"
+      },
+      "effect": "block",
+      "domains": [
+        "assurance-ethics",
+        "sustainability-environment"
+      ]
+    },
+    {
+      "id": "tw.assurance.criteria",
+      "interpretationId": "wse.int.tw.assurance.criteria",
+      "profiles": [
+        "TW"
+      ],
+      "applies": {
+        "op": "fact",
+        "key": "tw.assurance.requested"
+      },
+      "requires": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "tw.assurance.fit.procedure"
+          },
+          {
+            "op": "fact",
+            "key": "tw.assurance.fit.inventory-criteria"
+          }
+        ]
+      },
+      "effect": "block",
+      "domains": [
+        "assurance-ethics",
+        "sustainability-environment"
+      ]
+    },
+    {
+      "id": "tw.assurance.level",
+      "interpretationId": "wse.int.tw.assurance.level",
+      "profiles": [
+        "TW"
+      ],
+      "applies": {
+        "op": "fact",
+        "key": "tw.assurance.requested"
+      },
+      "requires": {
+        "op": "fact",
+        "key": "tw.assurance.fit.level"
+      },
+      "effect": "block",
+      "domains": [
+        "assurance-ethics",
+        "sustainability-environment"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "wse.src.tw.research.assurance-fit-v1",
+      "version": "1.0.0",
+      "title": "WSE-027 scoped assurance evidence policy",
+      "titleZh": "WSE-027 確信證據適用範圍政策",
+      "issuer": "World Standards Engine research model",
+      "sourceType": "project-evidence-policy",
+      "authority": "Research evidence admission policy for the selected issuer-metric decision",
+      "url": "https://github.com/andydrewie/world-standards-engine/tree/codex/world-standards-engine-mission/cases/investigations/assurance-ethics-tw-evidence-fit",
+      "rights": {
+        "status": "project-original"
+      },
+      "provisions": [
+        "document-available",
+        "direct-verification",
+        "subject",
+        "period",
+        "boundary",
+        "criteria",
+        "level"
+      ]
+    },
+    {
+      "id": "wse.src.tw.assurance.tsmc-2025-ghg-statement",
+      "version": "1.0.0",
+      "title": "DNV 2025 TSMC greenhouse gas verification opinion",
+      "titleZh": "DNV 台積公司 2025 年溫室氣體查證意見",
+      "url": "https://esg.tsmc.com/file/public/ISO14064_TSMC_2025(1).pdf",
+      "issuer": "DNV Business Assurance Co., Ltd.",
+      "sourceType": "issuer-hosted-verification-opinion",
+      "authority": "Issued verification opinion C882931-2025-AG-TWN-DNV-Rev.1, pages 1–2 and Annex A",
+      "knownBy": "2026-12-11",
+      "content": {
+        "sha256": "a376f847467386da9681a27b6d378deb368a21355c6fe7db4f28ef152d4b7072",
+        "sizeBytes": 555339,
+        "observedAt": "2026-12-11T19:35:05Z"
+      },
+      "rights": {
+        "status": "metadata-and-independent-paraphrase-only",
+        "scope": "Publisher bytes stay with the publisher. The project records source-identifying facts and its own interpretation."
+      },
+      "provisions": [
+        "PDF pages 1–2: opinion, criteria, level and quantified Scope 1 results",
+        "Annex A: covered locations and consolidated entities"
+      ]
+    },
+    {
+      "id": "wse.src.tw.assurance.isae3000",
+      "version": "1.0.0",
+      "title": "ISAE 3000 (Revised) publication",
+      "titleZh": "ISAE 3000（修訂版）出版資訊",
+      "url": "https://www.iaasb.org/publications/international-standard-assurance-engagements-isae-3000-revised-assurance-engagements-other-audits-or",
+      "issuer": "IAASB",
+      "sourceType": "standards-publication-metadata",
+      "authority": "Publisher metadata for the engagement standard named by DNV",
+      "knownBy": "2026-12-11",
+      "content": {
+        "sha256": "105dc4bc63330fdbd47c0fdc070b062c844ca0aa0731be8de3bc50dc47f7dee5",
+        "sizeBytes": 38106,
+        "observedAt": "2026-12-11T19:35:44Z"
+      },
+      "rights": {
+        "status": "metadata-and-independent-paraphrase-only",
+        "scope": "Publisher bytes stay with the publisher. The project records source-identifying facts and its own interpretation."
+      },
+      "provisions": [
+        "Publication identity for ISAE 3000 (Revised)"
+      ]
+    },
+    {
+      "id": "wse.src.tw.assurance.aa1000as",
+      "version": "1.0.0",
+      "title": "AA1000 Assurance Standard v3 publication",
+      "titleZh": "AA1000 確信標準 v3 出版資訊",
+      "url": "https://www.accountability.org/standards/aa1000-assurance-standard/",
+      "issuer": "AccountAbility",
+      "sourceType": "standards-publication-metadata",
+      "authority": "Publisher metadata for the engagement standard named by SGS",
+      "knownBy": "2026-12-11",
+      "content": {
+        "sha256": "6c2ce2dc71474d3b30ce40b48af535c8536bfb7b4e6ab46ff78fa57c8c82ca07",
+        "sizeBytes": 109540,
+        "observedAt": "2026-12-11T19:35:06Z"
+      },
+      "rights": {
+        "status": "metadata-and-independent-paraphrase-only",
+        "scope": "Publisher bytes stay with the publisher. The project records source-identifying facts and its own interpretation."
+      },
+      "provisions": [
+        "Publication identity for AA1000 Assurance Standard v3"
+      ]
+    },
+    {
+      "id": "wse.src.tw.assurance.iso14064-3",
+      "version": "1.0.0",
+      "title": "ISO 14064-3:2019 publication",
+      "titleZh": "ISO 14064-3:2019 出版資訊",
+      "url": "https://www.iso.org/standard/66455.html",
+      "issuer": "ISO",
+      "sourceType": "standards-publication-metadata",
+      "authority": "Publisher metadata for the verification procedure named by the DNV opinion",
+      "knownBy": "2026-12-11",
+      "content": {
+        "sha256": "d2b0e5dfa67edaeb3f0e881d75eff2261fefc77ed009121ae86c42fc03af3b45",
+        "sizeBytes": 96771,
+        "observedAt": "2026-12-11T19:35:06Z"
+      },
+      "rights": {
+        "status": "metadata-and-independent-paraphrase-only",
+        "scope": "Publisher bytes stay with the publisher. The project records source-identifying facts and its own interpretation."
+      },
+      "provisions": [
+        "Publication identity for ISO 14064-3:2019"
+      ]
+    },
+    {
+      "id": "wse.src.tw.assurance.umc-2025-ghg-protocol-statement",
+      "version": "1.0.0",
+      "title": "DNV FY2025 UMC greenhouse-gas verification opinion under GHG Protocol",
+      "titleZh": "DNV 聯電 2025 年度 GHG Protocol 溫室氣體查證意見",
+      "url": "https://www.umc.com/upload/media/06_About/6_Certificates/9_Greenhouse_Gases_Emissions_Verification/GHG_Protocol.pdf",
+      "issuer": "DNV Business Assurance Co., Ltd.",
+      "sourceType": "issuer-hosted-verification-opinion",
+      "authority": "Issued DNV opinion C859095-2025-AG-TWN-DNV, pages 1–2 and Appendix A, published through the issuer certificate index",
+      "knownBy": "2026-12-11",
+      "assessmentVisibility": "bound-only",
+      "content": {
+        "sha256": "456de428e5098876f1a60fa3e44787a2d945171ed23e3887792b6f91bd485900",
+        "sizeBytes": 634512,
+        "observedAt": "2026-12-11T19:53:48Z",
+        "mediaType": "application/pdf",
+        "pageCount": 4,
+        "issuedOn": "2026-04-10"
+      },
+      "rights": {
+        "status": "metadata-and-independent-paraphrase-only",
+        "scope": "Public retrieval does not establish permission for redistribution, reliance or reuse. Issuer-hosted bytes stay outside the repository. The verification agreement and referenced Appendices B and C were not provided."
+      },
+      "provisions": [
+        "PDF page 1: scope, GHG Protocol inventory criteria, ISO 14064-3:2019 procedure, assurance levels, and engagement terms",
+        "PDF page 2: FY2025, operational management control, 435,398 tCO2e, unmodified opinion",
+        "PDF pages 3–4: Appendix A, numbered rows 1–37; scope correspondence remains unconfirmed at site level"
+      ]
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "wse.int.tw.assurance.document-available",
+      "version": "1.1.0",
+      "title": "Scoped signed assurance document",
+      "titleZhHant": "範圍明確的已簽署確信意見",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.research.assurance-fit-v1",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "document-available"
+          ]
+        }
+      ],
+      "proposition": "The dated original must be inspectable, known by the cutoff and issued by the assessment action. Other reports referring to the engagement leave absence of the selected document unresolved.",
+      "review": {
+        "status": "research",
+        "practitionerStatus": "pending",
+        "machineReviewer": "Codex /root/facilities",
+        "machineReviewedAt": "2026-12-11T19:40:22Z"
+      }
+    },
+    {
+      "id": "wse.int.tw.assurance.direct-verification",
+      "version": "1.1.0",
+      "title": "Direct greenhouse-gas verification",
+      "titleZhHant": "溫室氣體原始資料查證",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.research.assurance-fit-v1",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "direct-verification"
+          ]
+        }
+      ],
+      "proposition": "A known exclusion of underlying verification makes an umbrella report ineligible as direct verification evidence. Check the scoped verification opinion rather than treating transcription or a pointer as direct verification.",
+      "review": {
+        "status": "research",
+        "practitionerStatus": "pending",
+        "machineReviewer": "Codex /root/facilities",
+        "machineReviewedAt": "2026-12-11T19:40:22Z"
+      }
+    },
+    {
+      "id": "wse.int.tw.assurance.subject",
+      "version": "1.1.0",
+      "title": "Issuer, metric and measured amount",
+      "titleZhHant": "發行人、指標及衡量值",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.research.assurance-fit-v1",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "subject"
+          ]
+        }
+      ],
+      "proposition": "A selected claim must identify the issuer and Scope 1 and, where measured, the exact amount and unit. A report-level subject does not supply these direct scope elements.",
+      "review": {
+        "status": "research",
+        "practitionerStatus": "pending",
+        "machineReviewer": "Codex /root/facilities",
+        "machineReviewedAt": "2026-12-11T19:40:22Z"
+      }
+    },
+    {
+      "id": "wse.int.tw.assurance.period",
+      "version": "1.1.0",
+      "title": "Reporting period",
+      "titleZhHant": "報告期間",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.research.assurance-fit-v1",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "period"
+          ]
+        }
+      ],
+      "proposition": "The subject period is compared independently of signing and observation dates. Earlier or later assurance cannot be transferred into this claim.",
+      "review": {
+        "status": "research",
+        "practitionerStatus": "pending",
+        "machineReviewer": "Codex /root/facilities",
+        "machineReviewedAt": "2026-12-11T19:40:22Z"
+      }
+    },
+    {
+      "id": "wse.int.tw.assurance.boundary",
+      "version": "1.1.0",
+      "title": "Verified sites and entities",
+      "titleZhHant": "查證場址及實體",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.research.assurance-fit-v1",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "boundary"
+          ]
+        }
+      ],
+      "proposition": "The entity and site boundary must agree with the selected scoped claim. Group descriptions and unchanged numerical values do not by themselves support a different population.",
+      "review": {
+        "status": "research",
+        "practitionerStatus": "pending",
+        "machineReviewer": "Codex /root/facilities",
+        "machineReviewedAt": "2026-12-11T19:40:22Z"
+      }
+    },
+    {
+      "id": "wse.int.tw.assurance.criteria",
+      "version": "1.1.0",
+      "title": "Declared procedure and inventory criteria",
+      "titleZhHant": "聲明的查證程序與盤查準則",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.research.assurance-fit-v1",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "criteria"
+          ]
+        }
+      ],
+      "proposition": "Compare the specific engagement procedure and inventory criteria stated on the signed evidence, separately from presentation and issuer reporting standards. This is a research evidence-fit rule and does not implement, adopt or assess conformance with the third-party standards.",
+      "review": {
+        "status": "research",
+        "practitionerStatus": "pending",
+        "machineReviewer": "Codex /root/facilities",
+        "machineReviewedAt": "2026-12-11T19:40:22Z"
+      }
+    },
+    {
+      "id": "wse.int.tw.assurance.level",
+      "version": "1.1.0",
+      "title": "Exact requested assurance level",
+      "titleZhHant": "指定的確信程度",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.research.assurance-fit-v1",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "level"
+          ]
+        }
+      ],
+      "proposition": "This scoped evidence check requires the exact requested level as stated for Scope 1 under the selected engagement evidence. Other schemes and Scope 3 levels do not establish an equivalent label.",
+      "review": {
+        "status": "research",
+        "practitionerStatus": "pending",
+        "machineReviewer": "Codex /root/facilities",
+        "machineReviewedAt": "2026-12-11T19:40:22Z"
+      }
+    }
+  ]
+}

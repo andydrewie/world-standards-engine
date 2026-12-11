@@ -1,0 +1,169 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "2026-12-11-taiwan",
+  "release": "taiwan-v1",
+  "startedAt": "2026-12-11T18:16:58Z",
+  "startBasis": "First durable campaign checkpoint after branch and source inspection.",
+  "recordedAt": "2026-12-11T18:33:44Z",
+  "telemetry": {
+    "elapsedSinceContractCheckpointSeconds": 1006,
+    "workspaceLogicalCpus": 5,
+    "localSuiteStartedAt": "2026-12-11T18:28:01Z",
+    "localSuiteFinishedAt": "2026-12-11T18:31:29Z",
+    "localSuiteElapsedSeconds": 208,
+    "localSuiteEnvironment": {
+      "publisherOriginalsOptIn": true,
+      "commercialRedistribution": "not authorized or tested",
+      "chromium": "156.0.8078.79"
+    }
+  },
+  "branch": "codex/world-standards-engine-mission",
+  "baseCommit": "d41c98a6fb78af4bc4ce0cc0dbb28c64ed32e70f",
+  "contractCommit": "da941666b46a35d2b70e001121ce4e8ecf3838fe",
+  "initialIntegratedCheckpoint": "bf14902f8f13e77e3eb33198f3da0c60aa390237",
+  "verifiedImplementationCommit": "ded9172b60afb07a0d7384bfb66c9b6936231ccb",
+  "pullRequest": "https://github.com/andydrewie/world-standards-engine/pull/1",
+  "versions": {
+    "lean": "leanprover/lean4:v4.24.0",
+    "evaluatorSha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+    "workbench": "1.0.0"
+  },
+  "inputsSha256": {
+    "research/releases/taiwan-v1.json": "e130f52e41a37b53323cfcd2f9bc399865de04f464a23eddb89e71bf8bf5dd4c",
+    "research/releases/taiwan-v1-matrix.md": "36097517003f499b937c6b037a46f8eaee3aa44f777b4e645f093ef198e5dee6",
+    "research/benchmark/taiwan-expansion-lock-v1.json": "a9cd569f56a3293afc1fe4d26c0285c6fdfea5fb300e323e2ecb44f584cb693b",
+    "research/benchmark/taiwan-workflows-v1.json": "8afb76a1d4301db4196aae43f67e4fad5e29a09db152abd0efeb7e73ad9ebdc6",
+    "research/benchmark/taiwan-workflows-interface-v1.json": "f83c3fb85b3af3339e1bd45ba8ec2de44d9675fadb34191af96f7d62fdf0c398",
+    "research/benchmark/taiwan-dates-v1.json": "df9bb74ee3952274e4726c792dcced1f333f4d201b9820c4f80cdd9cd70780e7",
+    "research/benchmark/taiwan-scope-v1.json": "9838a4b5bd44d5422d037735ebe7e8df40f394e8dd8d61ab7773b6bc0232e50f",
+    "engine/proof-targets.sha256": "1347a33549d0291ac86de2182d6072c10773e97d28ef4dd8f90bc2d755b1fbd9",
+    "engine/cap-proof-targets.sha256": "99f6df9886f75da80981959b0e3cb976df1342a4fe62a9d248e0c5c23932bc6d",
+    "adapters/company_ixbrl/manifest.json": "74b67b64e8e7151032b7ed223b9f2dfd0af64b35b3e7c61402f3a9fca8a35933",
+    "cases/taiwan/law/sources.json": "d100d751b366c1de0554a6c3a7cbe678f6a7ee2a8b11bc282cd3e009e432f31b",
+    "cases/taiwan/law/acquisition.json": "3b28e78783412b416f37a5dfa770a55c7d12c79db7f10ceb9fdcb88ac5c08e13",
+    "cases/taiwan/law/interpretations.json": "4be3d624d0463e9250306fc47ac99438f97be82e160a7e2285c0d65c16de4f99",
+    "cases/taiwan/law/rules.json": "79d08331398fadd8da4c2f95a0eec825d40e142c448c3a0dda5e82a5352415cd",
+    "cases/taiwan/law/endorsement-evidence.json": "d02445e6570ebb6ed6dc12be7b7421edfdd1ae3c3c42d73f98fe81ed35aca218",
+    "cases/taiwan/network/network-v1.json": "823cdc3028f2a8e5bc0c7191ed76be49eb204443a1003d3ff4ffd55a70cb817d",
+    "cases/taiwan/companies/tsmc/company.json": "edaf2ae12798d42938646fd4241b311095c85a58cf6e83267efbb9ae496216e5",
+    "cases/taiwan/companies/umc/company.json": "0a545c4d61b9f781e17bff4db15d1989547ec236c03fdd5dcd7d0ffcd5127abd",
+    "cases/taiwan/workbench.json": "c11fdcd143d4753cd27f963041f410b276a5647bb7df9323b0dbebc75a8c0b3d"
+  },
+  "artifactSha256": {
+    "source-cycle-replay.json": "ae40e1185c9cca885105eeb542a0a06d62e8a4cab98458d91d6121cf3cf94c27",
+    "persistent-replay.json": "ea7d14afe547b6b0ab84b1d7b5252eb8210166375256b6391116bdab69da34f4",
+    "browser-verification.json": "e29f9ead17a0479c0602a0e282ff2d5d5b8740992fdedc7c75f0484422fe4055",
+    "proof-audit.txt": "b16c2f38cb6c3280708d56a20fa0818d6df1e66dabd302b5d48451d78b13035e",
+    "taiwan-provision-verification.json": "b12cd500658eb1283a1885fe6fedc76837c80a63f46c55a2dd56daaefea55766",
+    "umc-fact-reuse-brief.md": "760fbe3e3261045eadcacda30d4e158d6ab5cfc44cb48795bd7fb09f0e1bf366",
+    "tsmc-operating-brief-zh-Hant.md": "806ee0ac770b5eff9a91bfe5bed3695550d61f5243461dc0dd4c9ae2f3cd4724",
+    "critical-taiwan-score.json": "e0559dcab94d6f1b5bff9db75baa9fa5d6d2cac68dbf8bb645f7c2849b0f671d",
+    "japan-benchmark-score.json": "80acf1cd4ddf4cbb4420d9988f5f9c178ef9ff9b273f995e669f8beb3a301388",
+    "core-benchmark-score.json": "4b2e01816370db3248a905ce766e9db19a3ca8777ee024ca44e6a6258880f89a",
+    "workflows-benchmark-score.json": "572ebf982570babe7042ff5b8035c4129c70f65f979c4ed4cefaad0af386e90a",
+    "dates-benchmark-score.json": "e84a4d23a428d436e4ff39480eb547ef93af461c57e9bc0cb1db46d4485f7f8d",
+    "scope-benchmark-score.json": "0041460884d73972951b067537ff84da7b9c5a1c92d6708e931ce53cac6aaa24",
+    "core-defects-before.json": "cf98b8a8ff43d0d54bbbbf899601207e08783e327927a806f0aebec9a25d3b99",
+    "core-benchmark-baseline-score.json": "83f2886981b6da145661492624cbca3152ba3e6b56c1915eb802a742f1ce28ea",
+    "workflows-benchmark-first-score.json": "a6d6552a0db6717ea5da8f41428c6a753de7bd5e90ff8610cfb37b11884288d0",
+    "scope-benchmark-first-score.json": "a2d440b4e35755309f2ce04b137c5e561eb525aacfed2017f6abfb49c0df11a5"
+  },
+  "localTestMethods": {
+    "native": 14,
+    "wseXbrl": 8,
+    "issuedXbrl": 6,
+    "companyInlineXbrl": 6,
+    "operations": 10,
+    "integration": 31
+  },
+  "proofDeclarationsChecked": 12,
+  "benchmarks": [
+    {
+      "artifact": "critical-taiwan-score.json",
+      "caseCount": 107,
+      "passed": 107,
+      "criticalDefects": 0,
+      "criticalFalseClearances": 0
+    },
+    {
+      "artifact": "japan-benchmark-score.json",
+      "caseCount": 8,
+      "passed": 8,
+      "criticalDefects": 0,
+      "criticalFalseClearances": 0
+    },
+    {
+      "artifact": "core-benchmark-score.json",
+      "caseCount": 6,
+      "passed": 6
+    },
+    {
+      "artifact": "workflows-benchmark-score.json",
+      "caseCount": 22,
+      "passed": 22,
+      "criticalDefects": 0,
+      "criticalFalseClearances": 0,
+      "replayCount": 22
+    },
+    {
+      "artifact": "dates-benchmark-score.json",
+      "caseCount": 6,
+      "passed": 6,
+      "criticalDefects": 0,
+      "criticalFalseClearances": 0,
+      "replayCount": 6
+    },
+    {
+      "artifact": "scope-benchmark-score.json",
+      "caseCount": 2,
+      "passed": 2,
+      "criticalDefects": 0,
+      "criticalFalseClearances": 0,
+      "replayCount": 2
+    }
+  ],
+  "actualOriginalProcessorValidation": {
+    "tsmc": {
+      "reportSha256": "cd2c71eda6a2ddd129e033860dbfc2f22668208fa5ad632befd63bee526bd908",
+      "processor": "2.48.1",
+      "factCount": 3565,
+      "taxonomyNamespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+      "graphSha256": "c1e7aa84803bf1606d30b6212db24f37981ff95d6dfead21b3111cc77303566d",
+      "taxonomyDocuments": 39,
+      "diagnostics": 0
+    },
+    "umc": {
+      "reportSha256": "b2ac7461f51fe0645df4f869614be7c54e6e1b4d7c083d0456da8563a4a14af6",
+      "processor": "2.48.1",
+      "factCount": 3440,
+      "taxonomyNamespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+      "graphSha256": "0ee842a52602247fe2d76fa68c7af6ae052886f721b50823250c2ae7730aa6e9",
+      "taxonomyDocuments": 38,
+      "diagnostics": 0
+    }
+  },
+  "githubActions": {
+    "databaseId": 48847674444,
+    "event": "push",
+    "headSha": "ded9172b60afb07a0d7384bfb66c9b6936231ccb",
+    "startedAt": "2026-12-11T18:28:37Z",
+    "updatedAt": "2026-12-11T18:33:28Z",
+    "conclusion": "success",
+    "url": "https://github.com/andydrewie/world-standards-engine/actions/runs/48847674444",
+    "observedAt": "2026-12-11T18:33:44Z",
+    "originalTaiwanFilingMode": "Pinned selected-fact replay. Whole-file publisher-cache validation ran in the opt-in local suite."
+  },
+  "sourceReproduction": {
+    "companyPublisherDigestsMatched": 11,
+    "companySelectedFactsMatched": 11,
+    "taiwanPagesMatched": 31,
+    "taiwanProvisionSetsMatched": 14
+  },
+  "acceptanceStates": {
+    "scopedWorkflows": "passed",
+    "exactPeriodMatchedTaiwanTechnicalEditions": "open",
+    "integrationAndRedistributionRights": "open",
+    "practitionerReview": "pending",
+    "operationalAuthorization": "outside research release"
+  }
+}

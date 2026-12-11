@@ -1,0 +1,238 @@
+{
+  "schemaVersion": "1.0.0",
+  "result": "passed",
+  "cases": [
+    {
+      "companyId": "tsmc",
+      "historicalInputs": {
+        "variant": "next-cycle",
+        "knowledgeDate": "2026-02-05"
+      },
+      "historicalAssessmentSha256": "424c67ebcf15529cf3872f256c7ab09cfbdd072e4f876204e453a8b35bfbc134",
+      "replayedHistoricalAssessmentSha256": "424c67ebcf15529cf3872f256c7ab09cfbdd072e4f876204e453a8b35bfbc134",
+      "currentPreparationSha256": "0d735312f0fad29a1e9556fb4a19d1849e33924511fcaff17b538cf462766a37",
+      "independentFactReuseSha256": "c40ff0da04d41ccab567cf36afb0c6f0652976a92173f2652931b02404033c96",
+      "newlyVisible": "tw.fsc.financial-reports.electronic-filing",
+      "newCycleRules": [
+        "tw.fsc.financial-reports.electronic-filing",
+        "tw.fsc.annual-report.issb-chapter"
+      ],
+      "currentActions": [
+        {
+          "ruleId": "tw.fsc.annual-report.issb-chapter",
+          "en": "Prepare the separate chapter, matching boundary, board resolution and coordinated filing.",
+          "zh-Hant": "準備永續專章、相符的報導邊界、董事會決議與併同申報。"
+        },
+        {
+          "ruleId": "tw.fsc.annual-report.issb-scope12-assurance",
+          "en": "Verify Scope 1 and 2 assurance coverage or the documented deferral route and October deadline.",
+          "zh-Hant": "查核範疇一及二的確信範圍，或延後確信程序及十月底期限。"
+        },
+        {
+          "ruleId": "tw.fsc.financial-reports.electronic-filing",
+          "en": "Prepare and verify the electronic FSC filing and required copies for the new period.",
+          "zh-Hant": "準備及查核新期間的金管會電子申報與應備副本。"
+        },
+        {
+          "ruleId": "tw.fsc.financial-reports.endorsed-framework",
+          "en": "Confirm the FSC-endorsed framework and exceptions in the domestic report.",
+          "zh-Hant": "確認國內報告使用金管會認可的編製基礎及其例外。"
+        },
+        {
+          "ruleId": "tw.fsc.financial-reports.ordinary-comparatives",
+          "en": "Check the Taiwan comparative statements and notes for the correct reporting periods.",
+          "zh-Hant": "查核臺灣比較報表及附註是否涵蓋正確報導期間。"
+        },
+        {
+          "ruleId": "tw.sea.article14-5.annual-financial-approval",
+          "en": "Verify the audit committee and board records against the same reporting package.",
+          "zh-Hant": "依同一申報資料核對審計委員會及董事會紀錄。"
+        },
+        {
+          "ruleId": "tw.sea.article36.annual-financial-filing",
+          "en": "Obtain the signed Taiwan package, the scoped CPA report, and the dated filing receipt.",
+          "zh-Hant": "取得臺灣簽章申報資料、適用的會計師報告及申報日期證明。"
+        },
+        {
+          "ruleId": "tw.twse.sustainability.annual-filing",
+          "en": "Verify the Chinese report, index and assurance disclosure, filing date, and internal-control record.",
+          "zh-Hant": "查核中文永續報告、索引和確信揭露、申報日期及內部控制紀錄。"
+        },
+        {
+          "ruleId": "tw.twse.sustainability.scope12-consolidated-assurance",
+          "en": "Confirm consolidated assurance for the applicable reporting cycle and scope.",
+          "zh-Hant": "確認適用申報週期與範圍內的合併確信證據。"
+        },
+        {
+          "ruleId": "tw.twse.sustainability.scope12-disclosure",
+          "en": "Confirm the statutory disclosure route, consolidated inventory, climate chapter, and reduction plan.",
+          "zh-Hant": "確認適用的揭露路徑、合併盤查、氣候專章及減量計畫。"
+        },
+        {
+          "ruleId": "tw.twse.sustainability.scope12-parent-assurance",
+          "en": "Obtain assurance evidence for the parent footprint before relying on it.",
+          "zh-Hant": "使用母公司盤查資料前，取得其確信證據。"
+        }
+      ],
+      "impacts": [
+        {
+          "id": "tw.twse.sustainability.2026-05-18",
+          "actor": "tsmc-taiwan-issuer",
+          "rules": [
+            "tw.twse.sustainability.annual-filing",
+            "tw.twse.sustainability.scope12-consolidated-assurance",
+            "tw.twse.sustainability.scope12-disclosure",
+            "tw.twse.sustainability.scope12-parent-assurance"
+          ],
+          "changedProvisions": [
+            "4",
+            "4-1",
+            "5"
+          ]
+        },
+        {
+          "id": "tw.fsc.electronic-reporting.2026",
+          "actor": "tsmc-taiwan-issuer",
+          "rules": [
+            "tw.fsc.financial-reports.electronic-filing",
+            "tw.fsc.financial-reports.ordinary-comparatives"
+          ],
+          "changedProvisions": [
+            "4",
+            "29",
+            "31"
+          ]
+        },
+        {
+          "id": "tw.fsc.annual-report.sustainability-chapter.2025-11-07",
+          "actor": "tsmc-taiwan-issuer",
+          "rules": [
+            "tw.fsc.annual-report.issb-chapter",
+            "tw.fsc.annual-report.issb-scope12-assurance"
+          ],
+          "changedProvisions": [
+            "7",
+            "10-1",
+            "23"
+          ]
+        }
+      ]
+    },
+    {
+      "companyId": "umc",
+      "historicalInputs": {
+        "variant": "next-cycle",
+        "knowledgeDate": "2026-02-05"
+      },
+      "historicalAssessmentSha256": "4ee88d620e9c4e22c22490005d0feb4cf215138b11fac936ce5760104ed90bd1",
+      "replayedHistoricalAssessmentSha256": "4ee88d620e9c4e22c22490005d0feb4cf215138b11fac936ce5760104ed90bd1",
+      "currentPreparationSha256": "2e3a7b3b6a4afd802c499442ca22288b0fb257bcbf14513df7d9474b3c0564d4",
+      "independentFactReuseSha256": "4712b9867bdc40ca7daeeb74f8d8035750629cc48bc1d1ada6caf0c642772234",
+      "newlyVisible": "tw.fsc.financial-reports.electronic-filing",
+      "newCycleRules": [
+        "tw.fsc.financial-reports.electronic-filing",
+        "tw.fsc.annual-report.issb-chapter"
+      ],
+      "currentActions": [
+        {
+          "ruleId": "tw.fsc.annual-report.issb-chapter",
+          "en": "Prepare the separate chapter, matching boundary, board resolution and coordinated filing.",
+          "zh-Hant": "準備永續專章、相符的報導邊界、董事會決議與併同申報。"
+        },
+        {
+          "ruleId": "tw.fsc.annual-report.issb-scope12-assurance",
+          "en": "Verify Scope 1 and 2 assurance coverage or the documented deferral route and October deadline.",
+          "zh-Hant": "查核範疇一及二的確信範圍，或延後確信程序及十月底期限。"
+        },
+        {
+          "ruleId": "tw.fsc.financial-reports.electronic-filing",
+          "en": "Prepare and verify the electronic FSC filing and required copies for the new period.",
+          "zh-Hant": "準備及查核新期間的金管會電子申報與應備副本。"
+        },
+        {
+          "ruleId": "tw.fsc.financial-reports.endorsed-framework",
+          "en": "Confirm the FSC-endorsed framework and exceptions in the domestic report.",
+          "zh-Hant": "確認國內報告使用金管會認可的編製基礎及其例外。"
+        },
+        {
+          "ruleId": "tw.fsc.financial-reports.ordinary-comparatives",
+          "en": "Check the Taiwan comparative statements and notes for the correct reporting periods.",
+          "zh-Hant": "查核臺灣比較報表及附註是否涵蓋正確報導期間。"
+        },
+        {
+          "ruleId": "tw.sea.article14-5.annual-financial-approval",
+          "en": "Verify the audit committee and board records against the same reporting package.",
+          "zh-Hant": "依同一申報資料核對審計委員會及董事會紀錄。"
+        },
+        {
+          "ruleId": "tw.sea.article36.annual-financial-filing",
+          "en": "Obtain the signed Taiwan package, the scoped CPA report, and the dated filing receipt.",
+          "zh-Hant": "取得臺灣簽章申報資料、適用的會計師報告及申報日期證明。"
+        },
+        {
+          "ruleId": "tw.twse.sustainability.annual-filing",
+          "en": "Verify the Chinese report, index and assurance disclosure, filing date, and internal-control record.",
+          "zh-Hant": "查核中文永續報告、索引和確信揭露、申報日期及內部控制紀錄。"
+        },
+        {
+          "ruleId": "tw.twse.sustainability.scope12-consolidated-assurance",
+          "en": "Confirm consolidated assurance for the applicable reporting cycle and scope.",
+          "zh-Hant": "確認適用申報週期與範圍內的合併確信證據。"
+        },
+        {
+          "ruleId": "tw.twse.sustainability.scope12-disclosure",
+          "en": "Confirm the statutory disclosure route, consolidated inventory, climate chapter, and reduction plan.",
+          "zh-Hant": "確認適用的揭露路徑、合併盤查、氣候專章及減量計畫。"
+        },
+        {
+          "ruleId": "tw.twse.sustainability.scope12-parent-assurance",
+          "en": "Obtain assurance evidence for the parent footprint before relying on it.",
+          "zh-Hant": "使用母公司盤查資料前，取得其確信證據。"
+        }
+      ],
+      "impacts": [
+        {
+          "id": "tw.twse.sustainability.2026-05-18",
+          "actor": "umc-taiwan-issuer",
+          "rules": [
+            "tw.twse.sustainability.annual-filing",
+            "tw.twse.sustainability.scope12-consolidated-assurance",
+            "tw.twse.sustainability.scope12-disclosure",
+            "tw.twse.sustainability.scope12-parent-assurance"
+          ],
+          "changedProvisions": [
+            "4",
+            "4-1",
+            "5"
+          ]
+        },
+        {
+          "id": "tw.fsc.electronic-reporting.2026",
+          "actor": "umc-taiwan-issuer",
+          "rules": [
+            "tw.fsc.financial-reports.electronic-filing",
+            "tw.fsc.financial-reports.ordinary-comparatives"
+          ],
+          "changedProvisions": [
+            "4",
+            "29",
+            "31"
+          ]
+        },
+        {
+          "id": "tw.fsc.annual-report.sustainability-chapter.2025-11-07",
+          "actor": "umc-taiwan-issuer",
+          "rules": [
+            "tw.fsc.annual-report.issb-chapter",
+            "tw.fsc.annual-report.issb-scope12-assurance"
+          ],
+          "changedProvisions": [
+            "7",
+            "10-1",
+            "23"
+          ]
+        }
+      ]
+    }
+  ]
+}

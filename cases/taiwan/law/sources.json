@@ -1,0 +1,665 @@
+{
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "id": "wse.src.tw.sea.2024-08-07",
+      "version": "1.0.0",
+      "title": "Taiwan Securities and Exchange Act",
+      "titleZhHant": "證券交易法",
+      "issuer": "Taiwan President and Ministry of Justice",
+      "authority": "National statute",
+      "sourceType": "statute",
+      "language": "zh-Hant",
+      "jurisdiction": "TW",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0400001&flno=36",
+      "provisions": [
+        "第36條第1項第1款、第2項、第5項及第6項",
+        "第14條之5第1項第10款及第2項至第5項"
+      ],
+      "rights": {
+        "status": "government-legal-text",
+        "basis": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&flno=9",
+        "scope": "Taiwan Copyright Act Article 9 excludes law, orders and official documents. Only selected operative legal quotations are carried here. No source website chrome, attachments, or third-party standards are republished.",
+        "redistributed": true
+      },
+      "acquisition": {
+        "status": "acquired",
+        "artifacts": [
+          {
+            "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0400001&flno=36",
+            "sha256": "6fb78eac7a28c93ff200375ee1abcbce2159de32d91bad32136e4a3f0790aad2",
+            "bytes": 46354,
+            "acquiredAt": "2026-12-11T18:16:06Z",
+            "provisionSha256": {
+              "36": "246694bc3dd2069fae8230aea27d7faa4d9bb570bb91bd10fd420f35bc222633"
+            }
+          },
+          {
+            "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0400001&flno=14-5",
+            "sha256": "5c91b2394435d51bdcb17da9fe6e81ffb8e74482a423df129b1cdf4a9bdad984",
+            "bytes": 45873,
+            "acquiredAt": "2026-12-11T18:16:06Z",
+            "provisionSha256": {
+              "14-5": "2a55a36ff2373371eefd9ac89b13257c3e4d873073b36d2342b58c8ef3ff8826"
+            }
+          },
+          {
+            "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=G0400001",
+            "sha256": "d79fb3af7cadd957dc9b1b11640b419c39766d321dfe649e9737594fe7b9ef2c",
+            "bytes": 56904,
+            "acquiredAt": "2026-12-11T18:17:21Z"
+          }
+        ]
+      },
+      "edition": "Official consolidated 2024-08-07 edition",
+      "operativeFrom": "2024-08-07",
+      "temporalBasis": "Consolidated edition date used for the assessment window. Official history records the prior Article 14-5 amendment on 2023-06-28. The 2024 order amended Article 14, not the Article 36 and 14-5 text used here.",
+      "originalLanguageExcerpts": [
+        {
+          "provision": "第36條第1項第1款",
+          "text": "一、於每會計年度終了後三個月內，公告並申報由董事長、經理人及會計主管簽名或蓋章，並經會計師查核簽證、董事會通過及監察人承認之年度財務報告。"
+        },
+        {
+          "provision": "第14條之5第3項",
+          "text": "如有正當理由致審計委員會無法召開時，第一項各款事項應以全體董事三分之二以上同意行之。但第一項第十款之事項仍應由獨立董事成員出具同意意見。"
+        },
+        {
+          "provision": "第14條之5第4項",
+          "text": "公司設置審計委員會者，不適用第三十六條第一項財務報告應經監察人承認之規定。"
+        }
+      ]
+    },
+    {
+      "id": "wse.src.tw.fsc.financial-reports.2025-03-19",
+      "version": "1.0.0",
+      "title": "Regulations Governing the Preparation of Financial Reports by Securities Issuers",
+      "titleZhHant": "證券發行人財務報告編製準則",
+      "issuer": "Financial Supervisory Commission",
+      "authority": "Domestic financial-report preparation regulation",
+      "sourceType": "regulation",
+      "language": "zh-Hant",
+      "jurisdiction": "TW",
+      "url": "https://law.fsc.gov.tw/LawContentHistory.aspx?hid=1313&id=FL007203",
+      "provisions": [
+        "第3條",
+        "第4條",
+        "第29條",
+        "第31條"
+      ],
+      "rights": {
+        "status": "government-legal-text",
+        "basis": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&flno=9",
+        "scope": "Taiwan Copyright Act Article 9 excludes law, orders and official documents. Only selected operative legal quotations are carried here. No source website chrome, attachments, or third-party standards are republished.",
+        "redistributed": true
+      },
+      "acquisition": {
+        "status": "acquired",
+        "artifacts": [
+          {
+            "url": "https://law.fsc.gov.tw/LawContentHistory.aspx?hid=1313&id=FL007203",
+            "sha256": "3cf5e73d9935a562456e19182aed111f35a4f63f83b2b61a6f2556e2922e84e9",
+            "bytes": 221603,
+            "acquiredAt": "2026-12-11T18:17:47Z",
+            "provisionSha256": {
+              "3": "4380d2c95fe6d491b543dec5c455d2d52b78d01d76d07126cc27c7e921361d6d",
+              "4": "2a1b630097a05ec39be61b31e05c692bae8650c9b523bc4186a295077731189f",
+              "29": "dc72cf65ea779be84d23edb1d07e9b75f13101520bde7415cdb18e36d5b4b77d",
+              "31": "c5aa07490f77cc9ad32be61fc41a81cff9aaa65d7c9ce07ea24079493a3a0cf7"
+            }
+          },
+          {
+            "url": "https://law.fsc.gov.tw/LawContentHistoryList.aspx?id=FL007203",
+            "sha256": "e3cf6967e5ee4ca4b17db58fbea6f6924e29e5c4a6127047b2b8147ea58f3c55",
+            "bytes": 28839,
+            "acquiredAt": "2026-12-11T18:17:20Z"
+          }
+        ]
+      },
+      "edition": "2025-03-19 historical version, No. 1313",
+      "operativeFrom": "2025-03-19",
+      "temporalBasis": "Article 31 specifies 2025 fiscal-year application of the March 2025 amendments. The March 2025 Article 4 treatment remains operative before the 2028 commencement of the February 2026 Article 4 text. Article 3 wording matches across the acquired editions.",
+      "originalLanguageExcerpts": [
+        {
+          "provision": "第3條第2項",
+          "text": "前項所稱一般公認會計原則，係指經本會認可之國際財務報導準則、國際會計準則、解釋及解釋公告。"
+        }
+      ]
+    },
+    {
+      "id": "wse.src.tw.fsc.financial-reports.2026-02-06",
+      "version": "1.0.0",
+      "title": "FSC 2026 amendment to the securities issuer preparation regulation",
+      "titleZhHant": "證券發行人財務報告編製準則",
+      "issuer": "Financial Supervisory Commission",
+      "authority": "Domestic financial-report preparation regulation",
+      "sourceType": "regulation",
+      "language": "zh-Hant",
+      "jurisdiction": "TW",
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL007203",
+      "provisions": [
+        "第3條",
+        "第4條",
+        "第29條",
+        "第31條"
+      ],
+      "rights": {
+        "status": "government-legal-text",
+        "basis": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&flno=9",
+        "scope": "Taiwan Copyright Act Article 9 excludes law, orders and official documents. Only selected operative legal quotations are carried here. No source website chrome, attachments, or third-party standards are republished.",
+        "redistributed": true
+      },
+      "acquisition": {
+        "status": "acquired",
+        "artifacts": [
+          {
+            "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL007203",
+            "sha256": "441df13a673783e19027578947dec1535f2402ea6e914d53a07db4ec493b7bb8",
+            "bytes": 226502,
+            "acquiredAt": "2026-12-11T18:16:08Z",
+            "provisionSha256": {
+              "3": "4380d2c95fe6d491b543dec5c455d2d52b78d01d76d07126cc27c7e921361d6d",
+              "4": "e4851ceb5c21438330462d8ce9cb98465a0bef434f3c25d4b95cc4ab68b31fa2",
+              "29": "9142957c41b283448b0a51a12a633a17a087673c692935df07b3549a69a0d70b",
+              "31": "3b11ec369028163b52622d7b31b4190c656ce7ab9bc02839acefd296144c4456"
+            }
+          },
+          {
+            "url": "https://law.fsc.gov.tw/LawContentSource.aspx?id=FL007203",
+            "sha256": "2409dbc1b458881ab2a66d989e34659a6496f883013eeb5a5a04e3a252eb6107",
+            "bytes": 68619,
+            "acquiredAt": "2026-12-11T18:16:54Z"
+          }
+        ]
+      },
+      "edition": "2026-02-06 order 1150380228",
+      "operativeFrom": "2026-02-06",
+      "temporalBasis": "Article 29 takes effect from fiscal year 2026. Article 4 and other specified clauses take effect from fiscal year 2028. Do not treat a calendar upload year as a fiscal year.",
+      "originalLanguageExcerpts": [
+        {
+          "provision": "第29條",
+          "text": "發行人依本法第三十六條規定申報與抄送之財務報告及相關附件，應以電子檔傳至本會指定之資訊申報網站。"
+        }
+      ]
+    },
+    {
+      "id": "wse.src.tw.twse.sustainability.2025-05-05",
+      "version": "1.0.0",
+      "title": "Prior Taiwan Stock Exchange sustainability report rules",
+      "titleZhHant": "臺灣證券交易所上市公司編製與申報永續報告書作業辦法",
+      "issuer": "Taiwan Stock Exchange",
+      "authority": "FSC acknowledged listed-company exchange rule",
+      "sourceType": "exchange-rule",
+      "language": "zh-Hant",
+      "jurisdiction": "TW",
+      "url": "https://twse-regulation.twse.com.tw/TW/law/DAT06.aspx?FLCODE=FL075209&FLDATE=20250505&LSER=001",
+      "provisions": [
+        "第2條、第3條、第4條、第4-1條、第5條"
+      ],
+      "rights": {
+        "status": "public-source-cited",
+        "scope": "TWSE corporate rule website is publicly readable. This package retains short source identifiers, independently authored summaries, digests and links. It does not redistribute the exchange text or assume that public availability constitutes a reuse license.",
+        "redistributed": false
+      },
+      "acquisition": {
+        "status": "acquired",
+        "artifacts": [
+          {
+            "url": "https://twse-regulation.twse.com.tw/TW/law/DAT06.aspx?FLCODE=FL075209&FLDATE=20250505&LSER=001",
+            "sha256": "d33351a5ffcc7304811bf8404d9a105d183857ff45f491038a3c0f1c9a4d58a1",
+            "bytes": 18927,
+            "acquiredAt": "2026-12-11T18:17:20Z",
+            "provisionSha256": {
+              "2": "855e843d4a34574490869295d5236bfc187f657137e7f775ca993a615c863bc8",
+              "3": "02c2311f34751399670b1d357443f32fdad34520be9fec44e9d7882f91f796cb",
+              "4": "a308adab3e89827bf4a318862c2f1367b322b55e58452c3eaa96f42d107ef83a",
+              "4-1": "0c3d67d8270701c66fb413439c717c3bb9740246343dfbd066d391393c17d78b",
+              "5": "0066cd02298f9cb7b8e374459d7d6b85c2d8241cc6c8bfb639549181dddcbef1"
+            }
+          },
+          {
+            "url": "https://twse-regulation.twse.com.tw/TW/law/DAT01.aspx?FLCODE=FL075209",
+            "sha256": "8f7bd21aa9d1b242b3fcd1480a9a5b72ddcd2835d8f5e832a636cd723b0d3afc",
+            "bytes": 15080,
+            "acquiredAt": "2026-12-11T18:16:53Z"
+          }
+        ]
+      },
+      "edition": "2025-05-05 TWSE 1140007574",
+      "operativeFrom": "2025-05-05",
+      "supersededFrom": "2026-05-18",
+      "scopeNote": "Original Chinese historical version. Retained for change comparison. The release does not execute this older standalone reporting rule version."
+    },
+    {
+      "id": "wse.src.tw.twse.sustainability.2026-05-18",
+      "version": "1.0.0",
+      "title": "Taiwan Stock Exchange rules for preparation and filing of sustainability reports",
+      "titleZhHant": "臺灣證券交易所上市公司編製與申報永續報告書作業辦法",
+      "issuer": "Taiwan Stock Exchange",
+      "authority": "FSC acknowledged listed-company exchange rule",
+      "sourceType": "exchange-rule",
+      "language": "zh-Hant",
+      "jurisdiction": "TW",
+      "url": "https://twse-regulation.twse.com.tw/TW/law/DAT0201.aspx?FLCODE=FL075209",
+      "provisions": [
+        "第2條、第3條、第4條、第4-1條、第5條、第6條"
+      ],
+      "rights": {
+        "status": "public-source-cited",
+        "scope": "TWSE corporate rule website is publicly readable. This package retains short source identifiers, independently authored summaries, digests and links. It does not redistribute the exchange text or assume that public availability constitutes a reuse license.",
+        "redistributed": false
+      },
+      "acquisition": {
+        "status": "acquired",
+        "artifacts": [
+          {
+            "url": "https://twse-regulation.twse.com.tw/TW/law/DAT0201.aspx?FLCODE=FL075209",
+            "sha256": "1b6bf96e55a2907bc22f0ab154e7d67b7607ee61648916aa5ec3c7f7dfe987e2",
+            "bytes": 19164,
+            "acquiredAt": "2026-12-11T18:16:05Z",
+            "provisionSha256": {
+              "2": "855e843d4a34574490869295d5236bfc187f657137e7f775ca993a615c863bc8",
+              "3": "02c2311f34751399670b1d357443f32fdad34520be9fec44e9d7882f91f796cb",
+              "4": "61d56845881dabe3e70b0a65ff3e524ac00c798b0c15216eec1d28c6a3722007",
+              "4-1": "879ad601c6df90088ff79eef71ecb439ad484bd5d83704f127078a6ba6f90548",
+              "5": "4fb5a6ee6943b21571dd02be5457dc8d7788a911f78076e750ec5c7d3b5a1270"
+            }
+          },
+          {
+            "url": "https://twse-regulation.twse.com.tw/TW/law/DAT01.aspx?FLCODE=FL075209",
+            "sha256": "8f7bd21aa9d1b242b3fcd1480a9a5b72ddcd2835d8f5e832a636cd723b0d3afc",
+            "bytes": 15080,
+            "acquiredAt": "2026-12-11T18:16:53Z"
+          },
+          {
+            "url": "https://twse-regulation.twse.com.tw/TW/law/DAT08.aspx?FLCODE=FL075209",
+            "sha256": "58bd92cbc8ac147a98020331e523ad3caf02e002f198f3f260bcf6058c6d62f8",
+            "bytes": 15184,
+            "acquiredAt": "2026-12-11T18:16:53Z",
+            "provisionSha256": {
+              "4": "61d56845881dabe3e70b0a65ff3e524ac00c798b0c15216eec1d28c6a3722007",
+              "4-1": "879ad601c6df90088ff79eef71ecb439ad484bd5d83704f127078a6ba6f90548",
+              "5": "4fb5a6ee6943b21571dd02be5457dc8d7788a911f78076e750ec5c7d3b5a1270"
+            }
+          },
+          {
+            "url": "https://twse-regulation.twse.com.tw/TW/GetFile.ashx?FileID=0000418196",
+            "sha256": "5f775387cfaf0c249fba761c1fb88f7ca1ac050c40588bd00cb86f5cbc3f1a06",
+            "bytes": 168951,
+            "acquiredAt": "2026-12-11T18:17:20Z"
+          },
+          {
+            "url": "https://twse-regulation.twse.com.tw/ENG/EN/law/DAT0201.aspx?FLCODE=FL075209",
+            "sha256": "1986a97707969dd08441aa9f937fba2f8d974534ac055e0f61c66142bc56b0c9",
+            "bytes": 22014,
+            "acquiredAt": "2026-12-11T18:16:53Z"
+          }
+        ]
+      },
+      "edition": "2026-05-18 TWSE 1150008873, FSC acknowledgment 1150341290 on 2026-05-14",
+      "operativeFrom": "2026-05-18",
+      "scopeNote": "Chinese controls the interpretation. The English index indicated that the latest changed articles were not yet translated, and displayed the 2025-05-05 English version."
+    },
+    {
+      "id": "wse.src.tw.twse.assurance-institutions.2026-05-18",
+      "version": "1.0.0",
+      "title": "TWSE and TPEx requirements for sustainability assurance institutions",
+      "titleZhHant": "上市上櫃公司永續資訊確信機構管理要點",
+      "issuer": "Taiwan Stock Exchange and Taipei Exchange",
+      "authority": "Exchange assurance recognition rules, acknowledged by FSC",
+      "sourceType": "exchange-rule",
+      "language": "zh-Hant",
+      "jurisdiction": "TW",
+      "url": "https://twse-regulation.twse.com.tw/TW/law/DAT0201.aspx?FLCODE=FL100318",
+      "provisions": [
+        "第3點",
+        "第5點",
+        "第7點第2款"
+      ],
+      "rights": {
+        "status": "public-source-cited",
+        "scope": "TWSE corporate rule website is publicly readable. This package retains short source identifiers, independently authored summaries, digests and links. It does not redistribute the exchange text or assume that public availability constitutes a reuse license.",
+        "redistributed": false
+      },
+      "acquisition": {
+        "status": "acquired",
+        "artifacts": [
+          {
+            "url": "https://twse-regulation.twse.com.tw/TW/law/DAT0201.aspx?FLCODE=FL100318",
+            "sha256": "6567a814420f4b4204fa2b514a67334785a266ad53d131f5ee278a8880ce0402",
+            "bytes": 18868,
+            "acquiredAt": "2026-12-11T18:17:20Z",
+            "provisionSha256": {
+              "3": "96221272e04fad7ebb793a5d7812a898df55f3a250047c76954bd19ff6b3a53a",
+              "5": "89722e137ed62f0717b2728f62d0845063accccb4de014c9d335ac2c10d64af6",
+              "7": "bf1a0e39944f4ae0df492620f000cec6d1c1a2fc0005036291f2a4c89a54a646"
+            }
+          },
+          {
+            "url": "https://twse-regulation.twse.com.tw/TW/law/DAT01.aspx?FLCODE=FL100318",
+            "sha256": "01b26fa658c78dd23544f4cd3be4690b05b335a05e83ec2deb5833b9ab8c889d",
+            "bytes": 12173,
+            "acquiredAt": "2026-12-11T18:19:33Z"
+          }
+        ]
+      },
+      "edition": "2026-05-18 TWSE 1150008873, TPEx amendment 2026-05-19",
+      "operativeFrom": "2026-05-18",
+      "scopeNote": "Qualification, recognition and assurance-standard pathways are not inferred from a corporate report saying “assured”. Third-party assurance standards referenced in the operative rules are cited but not republished."
+    },
+    {
+      "id": "wse.src.tw.fsc.annual-report.2025-12-19",
+      "version": "1.0.0",
+      "title": "Regulations Governing Information to be Published in Annual Reports of Public Companies",
+      "titleZhHant": "公開發行公司年報應行記載事項準則",
+      "issuer": "Financial Supervisory Commission",
+      "authority": "Binding FSC annual-report regulation",
+      "sourceType": "regulation",
+      "language": "zh-Hant",
+      "jurisdiction": "TW",
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL007032",
+      "provisions": [
+        "第7條第2項",
+        "第10-1條",
+        "第23條第2項"
+      ],
+      "rights": {
+        "status": "government-legal-text",
+        "basis": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&flno=9",
+        "scope": "Taiwan Copyright Act Article 9 excludes law, orders and official documents. Only selected operative legal quotations are carried here. No source website chrome, attachments, or third-party standards are republished.",
+        "redistributed": true
+      },
+      "acquisition": {
+        "status": "acquired",
+        "artifacts": [
+          {
+            "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL007032",
+            "sha256": "243ee79d8de0cfec4261ef916a57c33393ffb5f227b1c63604ec2593cf0b9dfb",
+            "bytes": 126289,
+            "acquiredAt": "2026-12-11T18:18:37Z",
+            "provisionSha256": {
+              "7": "3aff9a1e4bf97197885dda92da82b52060ca91012094795e2d542f59687862b6",
+              "10-1": "6e97277589b942f1e58a292ffdffb5d43a4e504a9f70f8a12b52e0f6342a33ee",
+              "23": "6b062e7685b19db1595bc063284409bc62ca5cbcc0fe07cbb940167051ce3f51"
+            }
+          },
+          {
+            "url": "https://law.fsc.gov.tw/LawContentSource.aspx?id=FL007032",
+            "sha256": "47ebb1b0a3059e3cdf3c489310f52213c06724559a6c6f31deed7dd722e6d038",
+            "bytes": 53573,
+            "acquiredAt": "2026-12-11T18:18:35Z"
+          }
+        ]
+      },
+      "edition": "2025-12-19 official consolidated edition",
+      "operativeFrom": "2025-12-19",
+      "temporalBasis": "The November 2025 adoption amendments survive the December consolidated edition. The implementation order determines fiscal-year and filing cohorts.",
+      "originalLanguageExcerpts": [
+        {
+          "provision": "第7條第2項",
+          "text": "符合一定條件之公司，其年報除前項應記載事項外，並應以專章方式記載經董事會決議通過之永續相關財務資訊；所稱一定條件，由本會另定之。"
+        },
+        {
+          "provision": "第10-1條第2款",
+          "text": "公司編製永續相關財務資訊之報導個體及所涵蓋之報導期間應與相關期間財務報告一致。除首次適用永續揭露準則之年度報導期間外，公司應同時揭露前一期之比較資訊。"
+        }
+      ]
+    },
+    {
+      "id": "wse.src.tw.fsc.issb-implementation-order.2025-11-12",
+      "version": "1.0.0",
+      "title": "FSC order on sustainability financial-information adoption and assurance",
+      "titleZhHant": "有關公開發行公司年報應行記載事項準則第7條第2項及第10條之1第7款、第8款規定之令",
+      "issuer": "Financial Supervisory Commission",
+      "authority": "Binding implementation order",
+      "sourceType": "regulatory-order",
+      "language": "zh-Hant",
+      "jurisdiction": "TW",
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=GL004194",
+      "provisions": [
+        "第2點第1款",
+        "第3點、第4點、第5點、第6點、第7點、第8點"
+      ],
+      "rights": {
+        "status": "government-legal-text",
+        "basis": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&flno=9",
+        "scope": "Taiwan Copyright Act Article 9 excludes law, orders and official documents. Only selected operative legal quotations are carried here. No source website chrome, attachments, or third-party standards are republished.",
+        "redistributed": true
+      },
+      "acquisition": {
+        "status": "acquired",
+        "artifacts": [
+          {
+            "url": "https://law.fsc.gov.tw/LawContent.aspx?id=GL004194",
+            "sha256": "cd3363ef2a7fa5509100d0d2f3aea85ecd728a5d915be5355bae36863333dd80",
+            "bytes": 36441,
+            "acquiredAt": "2026-12-11T18:18:38Z",
+            "provisionSha256": {
+              "order": "39be22972ed735bf2cc74f201af864436722818f5a39d0f4a900d3edee586701"
+            }
+          }
+        ]
+      },
+      "edition": "2025-11-12 order 11403851756 (GL004194)",
+      "operativeFrom": "2025-11-12",
+      "originalLanguageExcerpts": [
+        {
+          "provision": "第2點第1款",
+          "text": "（一）實收資本額達新臺幣（以下同）一百億元以上之上市上櫃公司，應自一百十五會計年度起適用永續揭露準則編製永續相關財務資訊，並自一百十六年起申報。"
+        },
+        {
+          "provision": "第6點",
+          "text": "六、第二點及第三點之上市上櫃公司應自首次適用永續揭露準則後第四個會計年度起適用永續揭露準則有關範疇三溫室氣體排放資訊之規定。"
+        }
+      ],
+      "temporalBasis": "2026 fiscal-year adoption and filing beginning in calendar 2027 are separate for the first cohort. Point 6 uses the fourth fiscal year after first application, with first application requiring evidence. This release does not compute an issuer-specific Scope 3 date."
+    },
+    {
+      "id": "wse.src.tw.fsc.issb-endorsement-order.2025-11-12",
+      "version": "1.0.0",
+      "title": "FSC order identifying recognized IFRS Sustainability Disclosure Standards",
+      "titleZhHant": "有關公開發行公司年報應行記載事項準則第10條之1規定之令",
+      "issuer": "Financial Supervisory Commission",
+      "authority": "Binding definition of recognized standards inventory",
+      "sourceType": "regulatory-order",
+      "language": "zh-Hant",
+      "jurisdiction": "TW",
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=GL004195",
+      "provisions": [
+        "第2點、第3點"
+      ],
+      "rights": {
+        "status": "government-legal-text",
+        "basis": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&flno=9",
+        "scope": "Taiwan Copyright Act Article 9 excludes law, orders and official documents. Only selected operative legal quotations are carried here. No source website chrome, attachments, or third-party standards are republished.",
+        "redistributed": true
+      },
+      "acquisition": {
+        "status": "acquired",
+        "artifacts": [
+          {
+            "url": "https://law.fsc.gov.tw/LawContent.aspx?id=GL004195",
+            "sha256": "f728520b890e01c17af5e4a322423dd9038520bb8c06ba0bd9d1c02ba796cac2",
+            "bytes": 27481,
+            "acquiredAt": "2026-12-11T18:18:36Z",
+            "provisionSha256": {
+              "order": "faa3e34cf451879b85a43a5e28a6845b5367d57c1275ec4ef77511981d178096"
+            }
+          }
+        ]
+      },
+      "edition": "2025-11-12 order 11403851755 (GL004195)",
+      "operativeFrom": "2025-11-12",
+      "exactEndorsementIndex": {
+        "url": "https://ifrs.sfb.gov.tw/ifrs/index.cfm",
+        "status": "access-blocked",
+        "observed": "The publisher returned a security-denial page. No individual recognized-standard text or edition list was acquired from this endpoint.",
+        "effect": "Order-level conditional domestic reporting and assurance can be assessed. Edition-level checking or confirming full endorsed content requires appropriately authorized access to the exact announced edition."
+      }
+    },
+    {
+      "id": "wse.src.tw.fsc.annual-report-draft.2026-12-04",
+      "version": "1.0.0",
+      "title": "FSC annual-report amendments consultation",
+      "titleZhHant": "公開發行公司年報應行記載事項準則部分條文修正草案",
+      "issuer": "Financial Supervisory Commission",
+      "authority": "Public consultation, no operative legal status established",
+      "sourceType": "draft",
+      "language": "zh-Hant",
+      "jurisdiction": "TW",
+      "url": "https://law.fsc.gov.tw/DraftOpinion.aspx?id=10832",
+      "provisions": [
+        "修正草案預告"
+      ],
+      "rights": {
+        "status": "government-legal-text",
+        "basis": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&flno=9",
+        "scope": "Taiwan Copyright Act Article 9 excludes law, orders and official documents. Only selected operative legal quotations are carried here. No source website chrome, attachments, or third-party standards are republished.",
+        "redistributed": true
+      },
+      "acquisition": {
+        "status": "acquired",
+        "artifacts": [
+          {
+            "url": "https://law.fsc.gov.tw/DraftOpinion.aspx?id=10832",
+            "sha256": "a4845f7260f8847cbe26c4e7a56910c3366b26c1144dce4bdeae88906a0196ea",
+            "bytes": 29130,
+            "acquiredAt": "2026-12-11T18:17:46Z"
+          }
+        ]
+      },
+      "edition": "2026-12-04 consultation notice, id 10832",
+      "disposition": "Discovery only. No draft clause enters executable applicability or duties."
+    },
+    {
+      "id": "wse.src.tw.copyright.articles9",
+      "version": "1.0.0",
+      "title": "Copyright Act exclusions for laws and official documents",
+      "titleZhHant": "著作權法第九條",
+      "issuer": "Taiwan Ministry of Justice law database",
+      "authority": "National statute",
+      "sourceType": "statute",
+      "language": "zh-Hant",
+      "jurisdiction": "TW",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&flno=9",
+      "provisions": [
+        "第9條第1項第1款"
+      ],
+      "rights": {
+        "status": "government-legal-text",
+        "basis": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&flno=9",
+        "scope": "Taiwan Copyright Act Article 9 excludes law, orders and official documents. Only selected operative legal quotations are carried here. No source website chrome, attachments, or third-party standards are republished.",
+        "redistributed": true
+      },
+      "acquisition": {
+        "status": "acquired",
+        "artifacts": [
+          {
+            "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&flno=9",
+            "sha256": "716b5bf3046f0ef805e1d9a3dbe2d21a0181094b55050b70447c874baefe324c",
+            "bytes": 44839,
+            "acquiredAt": "2026-12-11T18:16:54Z",
+            "provisionSha256": {
+              "9": "6c5d6e9856e9a6f8e3cd2fdfaa0d21e09d524355bd3b291e6a475677592be091"
+            }
+          }
+        ]
+      },
+      "edition": "Official article acquired 2026-12-11"
+    },
+    {
+      "version": "1.0.0",
+      "title": "Regulations Governing Information to be Published in Annual Reports of Public Companies",
+      "titleZhHant": "公開發行公司年報應行記載事項準則",
+      "issuer": "Financial Supervisory Commission",
+      "authority": "Binding FSC annual-report regulation",
+      "sourceType": "regulation",
+      "language": "zh-Hant",
+      "jurisdiction": "TW",
+      "rights": {
+        "status": "government-legal-text",
+        "basis": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&flno=9",
+        "scope": "Taiwan Copyright Act Article 9 excludes law, orders and official documents. Only selected operative legal quotations are carried here. No source website chrome, attachments, or third-party standards are republished.",
+        "redistributed": true
+      },
+      "id": "wse.src.tw.fsc.annual-report.2024-08-01",
+      "edition": "Official 2024-08-01 historical edition, No. 1278",
+      "operativeFrom": "2024-08-01",
+      "url": "https://law.fsc.gov.tw/LawContentHistory.aspx?hid=1278&id=FL007032",
+      "provisions": [
+        "第7條",
+        "第23條"
+      ],
+      "acquisition": {
+        "status": "acquired",
+        "artifacts": [
+          {
+            "url": "https://law.fsc.gov.tw/LawContentHistory.aspx?hid=1278&id=FL007032",
+            "bytes": 114925,
+            "acquiredAt": "2026-12-11T18:23:10Z",
+            "provisionSha256": {
+              "7": "e13051e9ba0377357ffb2ae021cced1f006db896dd3aef1440239663fdf5831d",
+              "23": "20e0eba5280cbd9e0f7fafb20c272f21b2d821e9e1e39d494016d680b12957d4",
+              "10-1": null
+            },
+            "sha256": "2240a6681294162a0a770aa10afbaba0a28377cb3bc4386f1ed37f24e3b9794e"
+          },
+          {
+            "url": "https://law.fsc.gov.tw/LawContentHistoryList.aspx?id=FL007032",
+            "bytes": 31508,
+            "acquiredAt": "2026-12-11T18:23:03Z",
+            "sha256": "5bae504bf610d3273e60d0c012371e1f58b3b245789e607f6ebbd9e735955d33"
+          }
+        ]
+      },
+      "temporalBasis": "Historical baseline for the provision-level change, with no Article 10-1 in this edition."
+    },
+    {
+      "version": "1.0.0",
+      "title": "Regulations Governing Information to be Published in Annual Reports of Public Companies",
+      "titleZhHant": "公開發行公司年報應行記載事項準則",
+      "issuer": "Financial Supervisory Commission",
+      "authority": "Binding FSC annual-report regulation",
+      "sourceType": "regulation",
+      "language": "zh-Hant",
+      "jurisdiction": "TW",
+      "rights": {
+        "status": "government-legal-text",
+        "basis": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&flno=9",
+        "scope": "Taiwan Copyright Act Article 9 excludes law, orders and official documents. Only selected operative legal quotations are carried here. No source website chrome, attachments, or third-party standards are republished.",
+        "redistributed": true
+      },
+      "id": "wse.src.tw.fsc.annual-report.2025-11-07",
+      "edition": "Official 2025-11-07 historical edition, No. 1299",
+      "operativeFrom": "2025-11-07",
+      "url": "https://law.fsc.gov.tw/LawContentHistory.aspx?hid=1299&id=FL007032",
+      "provisions": [
+        "第7條",
+        "第10-1條",
+        "第23條"
+      ],
+      "acquisition": {
+        "status": "acquired",
+        "artifacts": [
+          {
+            "url": "https://law.fsc.gov.tw/LawContentHistory.aspx?hid=1299&id=FL007032",
+            "bytes": 123703,
+            "acquiredAt": "2026-12-11T18:23:10Z",
+            "provisionSha256": {
+              "7": "3aff9a1e4bf97197885dda92da82b52060ca91012094795e2d542f59687862b6",
+              "10-1": "6e97277589b942f1e58a292ffdffb5d43a4e504a9f70f8a12b52e0f6342a33ee",
+              "23": "1443f1f628779cdb97bfd6c7db91aba9d0502d0cad577011354f537cece6f48b"
+            },
+            "sha256": "1f86b412ff24cf83a8bc0f29c4520dbdf990d7a5fd5b45ed60045a3b0a49e7ac"
+          },
+          {
+            "url": "https://law.fsc.gov.tw/LawContentHistoryList.aspx?id=FL007032",
+            "bytes": 31508,
+            "acquiredAt": "2026-12-11T18:23:03Z",
+            "sha256": "5bae504bf610d3273e60d0c012371e1f58b3b245789e607f6ebbd9e735955d33"
+          }
+        ]
+      },
+      "temporalBasis": "Amendment adds the annual-report sustainability chapter. Issuer application and filing dates depend on the separate implementation order. Applicable in this release through the December consolidated pin."
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 [EXECUTION.md](../EXECUTION.md) is the complete canonical implementation mission. Read it in full before the implementation run. This overview is an index; it does not replace or reduce that mission. Current user instructions and applicable higher-priority requirements take precedence.
 
+The active Taiwan enterprise release uses the [campaign contract](../research/releases/taiwan-enterprise-campaign-v1.json), [task queue](../research/tasks.jsonl) and [status index](../STATUS.md). The contract records scope, dependencies, ownership and acceptance evidence.
+
 ## Outcome
 
 Build a functioning World Standards Engine with genuine XBRL processing, native evidence integration, one authoritative evaluator, selected Lean properties connected to execution, source-grounded investigations, alternative comparison, a usable interface, and reproducible verification.

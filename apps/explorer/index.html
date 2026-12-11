@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#132443">
+  <title>Decision explorer | World Standards Engine</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#decision">Skip to decision</a>
+  <header class="topbar">
+    <div class="shell topbar-content">
+      <a class="brand" href="/" aria-label="World Standards Engine home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>World Standards Engine</span>
+      </a>
+      <nav aria-label="Explorer sections">
+        <a href="#decision">Assessment</a>
+        <a href="#coverage">Coverage</a>
+        <a href="/taiwan">Taiwan</a>
+      </nav>
+    </div>
+  </header>
+  <div class="shell workspace">
+    <aside aria-labelledby="input-title" class="panel input-panel">
+      <div class="input-heading">
+        <div><h2 id="input-title">Decision inputs</h2>
+          <p>Change any input to rerun the assessment.</p></div>
+        <button type="button" id="toggle-inputs" aria-controls="assessment-form" aria-expanded="false">Edit inputs</button>
+      </div>
+      <form id="assessment-form">
+        <fieldset id="input-fields" disabled>
+          <div class="field">
+            <label for="scenario">Scenario</label>
+            <select id="scenario" name="scenario"></select>
+          </div>
+          <div class="field">
+            <label for="profile">Jurisdiction profile</label>
+            <select id="profile" name="profile"></select>
+          </div>
+          <div class="field">
+            <label for="configuration">Proposed configuration</label>
+            <select id="configuration" name="configuration"></select>
+          </div>
+          <div class="date-fields">
+            <div class="field">
+              <label for="action-date">Action date</label>
+              <input id="action-date" name="actionDate" type="date" required>
+            </div>
+            <div class="field">
+              <label for="knowledge-date">Knowledge date</label>
+              <input id="knowledge-date" name="knowledgeDate" type="date" required>
+            </div>
+          </div>
+          <fieldset class="evidence-fields">
+            <legend>Proposed option evidence</legend>
+            <label class="check"><input id="include-bom" name="includeBom" type="checkbox" checked><span>CycloneDX inventory</span></label>
+            <label class="check"><input id="include-report" name="includeReport" type="checkbox" checked><span>XBRL report</span></label>
+          </fieldset>
+          <div class="field scope-field">
+            <label for="question-scope">Question scope</label>
+            <select id="question-scope" name="questionScope" aria-describedby="scope-note">
+              <option value="full">Full proposed decision</option>
+              <option value="limited">Narrower implemented question</option>
+            </select>
+            <p id="scope-note" class="field-note" hidden>The narrow question covers implemented requirements only.</p>
+          </div>
+          <button type="submit" id="run-assessment">Run assessment <span aria-hidden="true">→</span></button>
+        </fieldset>
+      </form>
+    </aside>
+    <main id="decision" tabindex="-1">
+      <div id="activity" class="activity" role="status" aria-live="polite" aria-atomic="true">Loading scenarios…</div>
+      <div id="failure" class="failure" role="alert" hidden></div>
+      <section id="assessment" aria-label="Current assessment" aria-busy="true"></section>
+      <section id="coverage" class="section coverage-section" aria-labelledby="coverage-title" hidden>
+        <div class="section-heading"><h2 id="coverage-title">Domain coverage</h2></div>
+        <div id="domain-list" class="domain-list"></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

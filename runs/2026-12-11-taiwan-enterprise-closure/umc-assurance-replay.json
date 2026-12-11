@@ -1,0 +1,588 @@
+{
+  "schemaVersion": "1.0.0",
+  "incidentId": "wse-027-umc-ghg-protocol-source-discovery",
+  "baselineCommit": "2e1dc25885d466223055b7eb8049c9e4cbb7f098",
+  "scope": "Eight locally reproduced research assessments in an opt-in isolated journal.",
+  "impactBasis": "The old workbench had no distinct dependency for a missing certificate. The audit-only journal envelope adds an explicit UMC underlying selection for requests whose action and knowledge dates admit the new opinion. Complete original evaluator outputs are preserved inside the envelope. The revised result must bind the official source as an ordinary runtime dependency.",
+  "priorBenchmark": {
+    "id": "ASS-umc-missing-direct-scope",
+    "assessmentSha256": "8fcfce2f1420a6e919db73c0be6c0f678e9629f740bb641f20f06a19d1ad90fe"
+  },
+  "detection": {
+    "affected": [
+      "6c4200eb55e569b288e7a49308704ebb2af7c650d7b7f7c998fdd8776decc065",
+      "98d0b2a18fdad9bdde394fd3dbf67325fa0ac37abe2156bec0f8c57d2998bf85",
+      "b435a20be1377ceffeae36ebbb005f54871f142868b6f28807a000c7564ab7a7",
+      "b768b82041502c1915d79b30e85664f224e64e404eaf0074f70ba5570939f2eb"
+    ],
+    "change": {
+      "effectiveFrom": "2026-04-10",
+      "knownOn": "2026-12-11",
+      "obsolete": {
+        "id": "umc-assurance-evidence-fit-underlying",
+        "kind": "audit-evidence-selection",
+        "version": "prior-release-missing-document"
+      },
+      "replacement": {
+        "id": "wse.src.tw.assurance.umc-2025-ghg-protocol-statement",
+        "kind": "source",
+        "version": "1.0.0"
+      }
+    },
+    "incidentId": "wse-027-umc-ghg-protocol-source-discovery",
+    "reproducer": {
+      "assessmentHash": "6c4200eb55e569b288e7a49308704ebb2af7c650d7b7f7c998fdd8776decc065",
+      "buildIdentity": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+      "inputs": {
+        "companyId": "umc",
+        "parameters": {
+          "actionDate": "2026-12-11",
+          "inputs": {},
+          "knowledgeDate": "2026-12-11",
+          "variant": "underlying"
+        },
+        "workflowId": "assurance-evidence-fit"
+      },
+      "inputsHash": "85c9c2ed50f19ceaddc7113b9a0fc0596ba28c129978f345b0ddca34d2b788d6",
+      "trigger": "The official UMC certificate is newly acquired. Re-evaluate direct evidence fit and preserve the prior assessment."
+    },
+    "unaffected": [
+      "3618d04b5e4aff8df42eaa2fad1c804ebca6d8ed188dd3b8256657d3ada85075",
+      "4133c411014c66712426712feca3ab90d52e86c4230292993fb42e89052fe9d8",
+      "45bccbb54587a57e45d530adf437bc8a752d7e0490ae88b8cdeb5aeaa7b7e6cc",
+      "ac686b2bfd1356438331280f3047d5c7be470ea890020b60c5d1b6a1bb292800"
+    ]
+  },
+  "assessments": {
+    "ASS-umc-underlying-ghg-protocol": {
+      "originalHash": "6c4200eb55e569b288e7a49308704ebb2af7c650d7b7f7c998fdd8776decc065",
+      "originalResultSha256": "8fcfce2f1420a6e919db73c0be6c0f678e9629f740bb641f20f06a19d1ad90fe",
+      "originalStatus": "review-required",
+      "originalFindings": {
+        "collect-scoped-assurance": {
+          "status": "review-required",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "unresolved",
+            "tw.assurance.direct-verification": "unresolved",
+            "tw.assurance.document-available": "unresolved",
+            "tw.assurance.level": "unresolved",
+            "tw.assurance.period": "unresolved",
+            "tw.assurance.subject": "unresolved"
+          }
+        },
+        "reuse-assurance": {
+          "status": "review-required",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "unresolved",
+            "tw.assurance.direct-verification": "unresolved",
+            "tw.assurance.document-available": "unresolved",
+            "tw.assurance.level": "unresolved",
+            "tw.assurance.period": "unresolved",
+            "tw.assurance.subject": "unresolved"
+          }
+        }
+      },
+      "currentResultSha256": "0e84ee1aeac205899051fd1ca9b3ab26ad15e3b5ee2b3d2a4ebe1605b91cbc36",
+      "currentStatus": "blocked-under-assessed-rules",
+      "currentFindings": {
+        "collect-scoped-assurance": {
+          "status": "review-required",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "unresolved",
+            "tw.assurance.direct-verification": "unresolved",
+            "tw.assurance.document-available": "unresolved",
+            "tw.assurance.level": "unresolved",
+            "tw.assurance.period": "unresolved",
+            "tw.assurance.subject": "unresolved"
+          }
+        },
+        "reuse-assurance": {
+          "status": "blocked-under-assessed-rules",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "blocked",
+            "tw.assurance.direct-verification": "satisfied",
+            "tw.assurance.document-available": "satisfied",
+            "tw.assurance.level": "satisfied",
+            "tw.assurance.period": "satisfied",
+            "tw.assurance.subject": "satisfied"
+          }
+        }
+      },
+      "affected": true,
+      "revisionHash": "5bce0dd24310490fb6f19cbb0b6fd1667324509d3a08c7cf0fa6ca866b71d359",
+      "stateBeforeRelease": "held-for-release-checks",
+      "originalStateAfterRelease": "superseded",
+      "revisionStateAfterRelease": "active"
+    },
+    "ASS-umc-ghg-protocol-expanded-boundary": {
+      "originalHash": "b435a20be1377ceffeae36ebbb005f54871f142868b6f28807a000c7564ab7a7",
+      "originalResultSha256": "93c383b407653a8bb094612da12d953601ce97ad5656e794fffcaceda97b4816",
+      "originalStatus": "review-required",
+      "originalFindings": {
+        "collect-scoped-assurance": {
+          "status": "review-required",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "unresolved",
+            "tw.assurance.direct-verification": "unresolved",
+            "tw.assurance.document-available": "unresolved",
+            "tw.assurance.level": "unresolved",
+            "tw.assurance.period": "unresolved",
+            "tw.assurance.subject": "unresolved"
+          }
+        },
+        "reuse-assurance": {
+          "status": "review-required",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "unresolved",
+            "tw.assurance.direct-verification": "unresolved",
+            "tw.assurance.document-available": "unresolved",
+            "tw.assurance.level": "unresolved",
+            "tw.assurance.period": "unresolved",
+            "tw.assurance.subject": "unresolved"
+          }
+        }
+      },
+      "currentResultSha256": "d5eed2e05ad63494c3aaf3a705965ba9b125bc1b1b6311b355d115d1e02d511c",
+      "currentStatus": "blocked-under-assessed-rules",
+      "currentFindings": {
+        "collect-scoped-assurance": {
+          "status": "review-required",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "unresolved",
+            "tw.assurance.direct-verification": "unresolved",
+            "tw.assurance.document-available": "unresolved",
+            "tw.assurance.level": "unresolved",
+            "tw.assurance.period": "unresolved",
+            "tw.assurance.subject": "unresolved"
+          }
+        },
+        "reuse-assurance": {
+          "status": "blocked-under-assessed-rules",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "blocked",
+            "tw.assurance.direct-verification": "satisfied",
+            "tw.assurance.document-available": "satisfied",
+            "tw.assurance.level": "satisfied",
+            "tw.assurance.period": "satisfied",
+            "tw.assurance.subject": "unresolved"
+          }
+        }
+      },
+      "affected": true,
+      "revisionHash": "a90dda906f826c59f854d61367d0ec852d38c3a2ff0f65315b6e4ba3ee6386b1",
+      "stateBeforeRelease": "held-for-release-checks",
+      "originalStateAfterRelease": "superseded",
+      "revisionStateAfterRelease": "active"
+    },
+    "ASS-umc-ghg-protocol-changed-period": {
+      "originalHash": "98d0b2a18fdad9bdde394fd3dbf67325fa0ac37abe2156bec0f8c57d2998bf85",
+      "originalResultSha256": "d8638c7dfbaff1e0f6f7fdb6c630dc4dbc4bd5620cd132c96e7134b54495212d",
+      "originalStatus": "review-required",
+      "originalFindings": {
+        "collect-scoped-assurance": {
+          "status": "review-required",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "unresolved",
+            "tw.assurance.direct-verification": "unresolved",
+            "tw.assurance.document-available": "unresolved",
+            "tw.assurance.level": "unresolved",
+            "tw.assurance.period": "unresolved",
+            "tw.assurance.subject": "unresolved"
+          }
+        },
+        "reuse-assurance": {
+          "status": "review-required",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "unresolved",
+            "tw.assurance.direct-verification": "unresolved",
+            "tw.assurance.document-available": "unresolved",
+            "tw.assurance.level": "unresolved",
+            "tw.assurance.period": "unresolved",
+            "tw.assurance.subject": "unresolved"
+          }
+        }
+      },
+      "currentResultSha256": "7d351116b39806c71538d2dfc591d880029595a78057fa0dc8bb7d47e3f9884a",
+      "currentStatus": "blocked-under-assessed-rules",
+      "currentFindings": {
+        "collect-scoped-assurance": {
+          "status": "review-required",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "unresolved",
+            "tw.assurance.direct-verification": "unresolved",
+            "tw.assurance.document-available": "unresolved",
+            "tw.assurance.level": "unresolved",
+            "tw.assurance.period": "unresolved",
+            "tw.assurance.subject": "unresolved"
+          }
+        },
+        "reuse-assurance": {
+          "status": "blocked-under-assessed-rules",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "blocked",
+            "tw.assurance.direct-verification": "satisfied",
+            "tw.assurance.document-available": "satisfied",
+            "tw.assurance.level": "satisfied",
+            "tw.assurance.period": "blocked",
+            "tw.assurance.subject": "unresolved"
+          }
+        }
+      },
+      "affected": true,
+      "revisionHash": "71e7cdd3da1bf8a4adccd44eb24233f62c683ecf91ea063b4faa785929b9587c",
+      "stateBeforeRelease": "held-for-release-checks",
+      "originalStateAfterRelease": "superseded",
+      "revisionStateAfterRelease": "active"
+    },
+    "ASS-umc-ghg-protocol-changed-level": {
+      "originalHash": "b768b82041502c1915d79b30e85664f224e64e404eaf0074f70ba5570939f2eb",
+      "originalResultSha256": "9e8e1373ceab8d3ae67868a1f921d714a9ab3a8462a8b35fd359969782abe616",
+      "originalStatus": "review-required",
+      "originalFindings": {
+        "collect-scoped-assurance": {
+          "status": "review-required",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "unresolved",
+            "tw.assurance.direct-verification": "unresolved",
+            "tw.assurance.document-available": "unresolved",
+            "tw.assurance.level": "unresolved",
+            "tw.assurance.period": "unresolved",
+            "tw.assurance.subject": "unresolved"
+          }
+        },
+        "reuse-assurance": {
+          "status": "review-required",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "unresolved",
+            "tw.assurance.direct-verification": "unresolved",
+            "tw.assurance.document-available": "unresolved",
+            "tw.assurance.level": "unresolved",
+            "tw.assurance.period": "unresolved",
+            "tw.assurance.subject": "unresolved"
+          }
+        }
+      },
+      "currentResultSha256": "0b6477523b336f3ee915ba6c91548a4bc8863e8e4f23acfc118dd00abade4843",
+      "currentStatus": "blocked-under-assessed-rules",
+      "currentFindings": {
+        "collect-scoped-assurance": {
+          "status": "review-required",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "unresolved",
+            "tw.assurance.direct-verification": "unresolved",
+            "tw.assurance.document-available": "unresolved",
+            "tw.assurance.level": "unresolved",
+            "tw.assurance.period": "unresolved",
+            "tw.assurance.subject": "unresolved"
+          }
+        },
+        "reuse-assurance": {
+          "status": "blocked-under-assessed-rules",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "blocked",
+            "tw.assurance.direct-verification": "satisfied",
+            "tw.assurance.document-available": "satisfied",
+            "tw.assurance.level": "blocked",
+            "tw.assurance.period": "satisfied",
+            "tw.assurance.subject": "satisfied"
+          }
+        }
+      },
+      "affected": true,
+      "revisionHash": "a32c6a286f8424b0377840da03b4fc7f601c3b211d12a7a3a0da36566dbd54e7",
+      "stateBeforeRelease": "held-for-release-checks",
+      "originalStateAfterRelease": "superseded",
+      "revisionStateAfterRelease": "active"
+    },
+    "ASS-umc-umbrella": {
+      "originalHash": "ac686b2bfd1356438331280f3047d5c7be470ea890020b60c5d1b6a1bb292800",
+      "originalResultSha256": "2f761231a82d5654843633a7667b2d88c362e3433fd6da9c7d7f3863316f6a05",
+      "originalStatus": "blocked-under-assessed-rules",
+      "originalFindings": {
+        "collect-scoped-assurance": {
+          "status": "review-required",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "unresolved",
+            "tw.assurance.direct-verification": "unresolved",
+            "tw.assurance.document-available": "unresolved",
+            "tw.assurance.level": "unresolved",
+            "tw.assurance.period": "unresolved",
+            "tw.assurance.subject": "unresolved"
+          }
+        },
+        "reuse-assurance": {
+          "status": "blocked-under-assessed-rules",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "blocked",
+            "tw.assurance.direct-verification": "blocked",
+            "tw.assurance.document-available": "satisfied",
+            "tw.assurance.level": "blocked",
+            "tw.assurance.period": "satisfied",
+            "tw.assurance.subject": "blocked"
+          }
+        }
+      },
+      "currentResultSha256": "bcd75deaa8baf07525c76e470de9d7a2cd67ab98a26d51c3cc4c5780eba02b1c",
+      "currentStatus": "blocked-under-assessed-rules",
+      "currentFindings": {
+        "collect-scoped-assurance": {
+          "status": "review-required",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "unresolved",
+            "tw.assurance.direct-verification": "unresolved",
+            "tw.assurance.document-available": "unresolved",
+            "tw.assurance.level": "unresolved",
+            "tw.assurance.period": "unresolved",
+            "tw.assurance.subject": "unresolved"
+          }
+        },
+        "reuse-assurance": {
+          "status": "blocked-under-assessed-rules",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "blocked",
+            "tw.assurance.direct-verification": "blocked",
+            "tw.assurance.document-available": "satisfied",
+            "tw.assurance.level": "blocked",
+            "tw.assurance.period": "satisfied",
+            "tw.assurance.subject": "blocked"
+          }
+        }
+      },
+      "affected": false,
+      "semanticOutcomesUnchanged": true,
+      "canonicalOutputUnchanged": false,
+      "originalStateAfterRelease": "active"
+    },
+    "ASS-tsmc-signed-direct-scope": {
+      "originalHash": "4133c411014c66712426712feca3ab90d52e86c4230292993fb42e89052fe9d8",
+      "originalResultSha256": "591e72fe63a6ac3d5e554008f1aa17502f8eb2784faa0e45c9969e8a61beaaf1",
+      "originalStatus": "ready-within-assessed-scope",
+      "originalFindings": {
+        "collect-scoped-assurance": {
+          "status": "review-required",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "unresolved",
+            "tw.assurance.direct-verification": "unresolved",
+            "tw.assurance.document-available": "unresolved",
+            "tw.assurance.level": "unresolved",
+            "tw.assurance.period": "unresolved",
+            "tw.assurance.subject": "unresolved"
+          }
+        },
+        "reuse-assurance": {
+          "status": "ready-within-assessed-scope",
+          "rules": {
+            "tw.assurance.boundary": "satisfied",
+            "tw.assurance.criteria": "satisfied",
+            "tw.assurance.direct-verification": "satisfied",
+            "tw.assurance.document-available": "satisfied",
+            "tw.assurance.level": "satisfied",
+            "tw.assurance.period": "satisfied",
+            "tw.assurance.subject": "satisfied"
+          }
+        }
+      },
+      "currentResultSha256": "591e72fe63a6ac3d5e554008f1aa17502f8eb2784faa0e45c9969e8a61beaaf1",
+      "currentStatus": "ready-within-assessed-scope",
+      "currentFindings": {
+        "collect-scoped-assurance": {
+          "status": "review-required",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "unresolved",
+            "tw.assurance.direct-verification": "unresolved",
+            "tw.assurance.document-available": "unresolved",
+            "tw.assurance.level": "unresolved",
+            "tw.assurance.period": "unresolved",
+            "tw.assurance.subject": "unresolved"
+          }
+        },
+        "reuse-assurance": {
+          "status": "ready-within-assessed-scope",
+          "rules": {
+            "tw.assurance.boundary": "satisfied",
+            "tw.assurance.criteria": "satisfied",
+            "tw.assurance.direct-verification": "satisfied",
+            "tw.assurance.document-available": "satisfied",
+            "tw.assurance.level": "satisfied",
+            "tw.assurance.period": "satisfied",
+            "tw.assurance.subject": "satisfied"
+          }
+        }
+      },
+      "affected": false,
+      "semanticOutcomesUnchanged": true,
+      "canonicalOutputUnchanged": true,
+      "originalStateAfterRelease": "active"
+    },
+    "ASS-umc-ghg-protocol-before-observation": {
+      "originalHash": "45bccbb54587a57e45d530adf437bc8a752d7e0490ae88b8cdeb5aeaa7b7e6cc",
+      "originalResultSha256": "b7462e3dbc6e454fccf4dba6c33538d8d319b2568f35fa979201c648c48ea70f",
+      "originalStatus": "review-required",
+      "originalFindings": {
+        "collect-scoped-assurance": {
+          "status": "review-required",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "unresolved",
+            "tw.assurance.direct-verification": "unresolved",
+            "tw.assurance.document-available": "unresolved",
+            "tw.assurance.level": "unresolved",
+            "tw.assurance.period": "unresolved",
+            "tw.assurance.subject": "unresolved"
+          }
+        },
+        "reuse-assurance": {
+          "status": "review-required",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "unresolved",
+            "tw.assurance.direct-verification": "unresolved",
+            "tw.assurance.document-available": "unresolved",
+            "tw.assurance.level": "unresolved",
+            "tw.assurance.period": "unresolved",
+            "tw.assurance.subject": "unresolved"
+          }
+        }
+      },
+      "currentResultSha256": "b7462e3dbc6e454fccf4dba6c33538d8d319b2568f35fa979201c648c48ea70f",
+      "currentStatus": "review-required",
+      "currentFindings": {
+        "collect-scoped-assurance": {
+          "status": "review-required",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "unresolved",
+            "tw.assurance.direct-verification": "unresolved",
+            "tw.assurance.document-available": "unresolved",
+            "tw.assurance.level": "unresolved",
+            "tw.assurance.period": "unresolved",
+            "tw.assurance.subject": "unresolved"
+          }
+        },
+        "reuse-assurance": {
+          "status": "review-required",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "unresolved",
+            "tw.assurance.direct-verification": "unresolved",
+            "tw.assurance.document-available": "unresolved",
+            "tw.assurance.level": "unresolved",
+            "tw.assurance.period": "unresolved",
+            "tw.assurance.subject": "unresolved"
+          }
+        }
+      },
+      "affected": false,
+      "semanticOutcomesUnchanged": true,
+      "canonicalOutputUnchanged": true,
+      "originalStateAfterRelease": "active"
+    },
+    "ASS-umc-ghg-protocol-before-issue": {
+      "originalHash": "3618d04b5e4aff8df42eaa2fad1c804ebca6d8ed188dd3b8256657d3ada85075",
+      "originalResultSha256": "44ad23d80a6ffeaa8552b84e0fff1a3067c5a39c490564ac5181177cdd0b58d9",
+      "originalStatus": "review-required",
+      "originalFindings": {
+        "collect-scoped-assurance": {
+          "status": "review-required",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "unresolved",
+            "tw.assurance.direct-verification": "unresolved",
+            "tw.assurance.document-available": "unresolved",
+            "tw.assurance.level": "unresolved",
+            "tw.assurance.period": "unresolved",
+            "tw.assurance.subject": "unresolved"
+          }
+        },
+        "reuse-assurance": {
+          "status": "review-required",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "unresolved",
+            "tw.assurance.direct-verification": "unresolved",
+            "tw.assurance.document-available": "unresolved",
+            "tw.assurance.level": "unresolved",
+            "tw.assurance.period": "unresolved",
+            "tw.assurance.subject": "unresolved"
+          }
+        }
+      },
+      "currentResultSha256": "440ae374f3e4d40494dc25c02ef9f8b608d07181c8a9c84cce4ba2bf9ddfcb11",
+      "currentStatus": "review-required",
+      "currentFindings": {
+        "collect-scoped-assurance": {
+          "status": "review-required",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "unresolved",
+            "tw.assurance.direct-verification": "unresolved",
+            "tw.assurance.document-available": "unresolved",
+            "tw.assurance.level": "unresolved",
+            "tw.assurance.period": "unresolved",
+            "tw.assurance.subject": "unresolved"
+          }
+        },
+        "reuse-assurance": {
+          "status": "review-required",
+          "rules": {
+            "tw.assurance.boundary": "unresolved",
+            "tw.assurance.criteria": "unresolved",
+            "tw.assurance.direct-verification": "unresolved",
+            "tw.assurance.document-available": "unresolved",
+            "tw.assurance.level": "unresolved",
+            "tw.assurance.period": "unresolved",
+            "tw.assurance.subject": "unresolved"
+          }
+        }
+      },
+      "affected": false,
+      "semanticOutcomesUnchanged": true,
+      "canonicalOutputUnchanged": false,
+      "originalStateAfterRelease": "active"
+    }
+  },
+  "releaseChecks": {
+    "reproducer-regression": {
+      "status": "passed",
+      "artifact": "research/benchmark/taiwan-enterprise-workspace-v2.json",
+      "sha256": "8f6daa783585c5c0f8174951b4a3ef950bd65bf8933301eadce25084d0b361fe"
+    },
+    "independent-review": {
+      "status": "passed",
+      "artifact": "runs/2026-12-11-taiwan-enterprise-closure/umc-source-review.json",
+      "sha256": "1dac996deff6673dad3ff43c1a0b9bba579a623cc172369b7fab0c861c00cef9"
+    },
+    "replay-execution": {
+      "status": "passed",
+      "artifact": "umc-assurance-journal.jsonl"
+    }
+  },
+  "restoredAt": "2026-12-11T19:55:46.152756+00:00",
+  "archiveBeforeRestorationSha256": "6712bbeb54c58dbdbf50b72aa0eef4a1e1fe5a690e72f9b97e9df64fa48e7f0a",
+  "journalHead": "b0d510b2d8b09cc46a3eb1f011aa4a5f8fa6c6033317ead17c723e6e81869682",
+  "journalSha256": "3714b1e039f7c09c536e096f48950cc71c982f71ba772caa3600a3781df8cb33",
+  "affected": 4,
+  "unaffected": 4
+}

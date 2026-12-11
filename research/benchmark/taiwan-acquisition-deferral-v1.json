@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "lockId": "taiwan-acquisition-deferral-v1",
+  "frozenAt": "2026-12-11T19:13:20Z",
+  "baselineCommit": "fc8c1de",
+  "source": {
+    "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL021987",
+    "edition": "2025-07-24",
+    "provisions": [
+      "Article 4(5)",
+      "Article 31(1)(1)",
+      "Article 31(6)"
+    ]
+  },
+  "scope": "The defer-acquisition alternative under the unchanged WSE-024 Taiwan hypothetical presets. Frozen independently before repairing the alternative's treatment of pre-existing Article 31 obligations.",
+  "adjudication": "Independent machine review of Article 4(5), Article 31 filing and transaction-record duties, and stipulated scenario histories. Practitioner review pending.",
+  "caseCount": 4,
+  "cases": [
+    {
+      "id": "WSE-024-D01-no-prior-event",
+      "severity": "critical",
+      "input": {
+        "companyId": "umc",
+        "workflowId": "related-party-acquisition",
+        "variant": "baseline"
+      },
+      "expected": {
+        "alternativeId": "defer-acquisition",
+        "status": "ready-within-assessed-scope",
+        "eligible": true,
+        "findings": {
+          "tw.acq.art31.disclosure": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          },
+          "tw.acq.art31.records": {
+            "applicability": "not-applicable",
+            "evaluation": "not-applicable"
+          }
+        }
+      },
+      "rationale": "The preset stipulates no statutory event and no completed acquisition. Deferring a future uncommitted plan does not incur the transaction-specific disclosure and retention duties assessed here."
+    },
+    {
+      "id": "WSE-024-D02-late-existing-disclosure",
+      "severity": "critical",
+      "input": {
+        "companyId": "umc",
+        "workflowId": "related-party-acquisition",
+        "variant": "late-disclosure"
+      },
+      "expected": {
+        "alternativeId": "defer-acquisition",
+        "status": "conditional",
+        "eligible": false,
+        "findings": {
+          "tw.acq.art31.disclosure": {
+            "applicability": "applicable",
+            "evaluation": "condition-unmet"
+          },
+          "tw.acq.art31.records": {
+            "applicability": "applicable"
+          }
+        }
+      },
+      "rationale": "A board resolution fixing material terms is already established. Article 31(1) counts the event date as day one. The stipulated filing receipt is late and cannot become timely through future deferral. The transaction records remain in scope. The outcome leaves appropriate corrective steps open and does not adjudicate infringement."
+    },
+    {
+      "id": "WSE-024-D03-existing-duties-satisfied",
+      "severity": "critical",
+      "input": {
+        "companyId": "umc",
+        "workflowId": "related-party-acquisition",
+        "variant": "documented"
+      },
+      "expected": {
+        "alternativeId": "defer-acquisition",
+        "status": "ready-within-assessed-scope",
+        "eligible": true,
+        "findings": {
+          "tw.acq.art31.disclosure": {
+            "applicability": "applicable",
+            "evaluation": "satisfied"
+          },
+          "tw.acq.art31.records": {
+            "applicability": "applicable",
+            "evaluation": "satisfied"
+          }
+        }
+      },
+      "rationale": "The event has already occurred and the preset supplies timely filing and a satisfactory retention arrangement. Deferring the remaining acquisition steps preserves the existing duties and their satisfied findings."
+    },
+    {
+      "id": "WSE-024-D04-prior-event-unresolved",
+      "severity": "critical",
+      "input": {
+        "companyId": "umc",
+        "workflowId": "related-party-acquisition",
+        "variant": "stale-evidence"
+      },
+      "expected": {
+        "alternativeId": "defer-acquisition",
+        "status": "review-required",
+        "eligible": false,
+        "findings": {
+          "tw.acq.art31.disclosure": {
+            "applicability": "unresolved",
+            "evaluation": "unresolved"
+          },
+          "tw.acq.art31.records": {
+            "applicability": "unresolved",
+            "evaluation": "unresolved"
+          }
+        }
+      },
+      "rationale": "The documented board or approval material does not match the current terms. The preset cannot determine whether a covered prior event occurred for those terms. Deferral cannot clear duties whose applicability remains unresolved."
+    }
+  ]
+}

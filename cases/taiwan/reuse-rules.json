@@ -1,0 +1,113 @@
+{
+  "rules": [
+    {
+      "id": "tw.reuse.financial-scope",
+      "interpretationId": "wse.int.tw.reuse.financial-scope",
+      "profiles": [
+        "TW"
+      ],
+      "applies": {
+        "op": "fact",
+        "key": "tw.reuse.financialRequested"
+      },
+      "requires": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "tw.reuse.financial-scope"
+          }
+        ]
+      },
+      "effect": "condition",
+      "domains": [
+        "financial-accounting"
+      ]
+    },
+    {
+      "id": "tw.reuse.sustainability-comparability",
+      "interpretationId": "wse.int.tw.reuse.sustainability-comparability",
+      "profiles": [
+        "TW"
+      ],
+      "applies": {
+        "op": "fact",
+        "key": "tw.reuse.sustainabilityRequested"
+      },
+      "requires": {
+        "op": "all",
+        "args": [
+          {
+            "op": "fact",
+            "key": "tw.reuse.sustainability-series"
+          }
+        ]
+      },
+      "effect": "condition",
+      "domains": [
+        "sustainability-environment"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "wse.src.tw.research.evidence-reuse",
+      "version": "1.0.0",
+      "title": "Taiwan workbench evidence reuse policy",
+      "titleZh": "臺灣工作臺證據重用原則",
+      "issuer": "World Standards Engine research model",
+      "sourceType": "hypothetical-analysis-policy",
+      "authority": "Synthetic decision criteria",
+      "url": "urn:wse:taiwan:reuse-policy:v1",
+      "provisions": [
+        "Financial context",
+        "Sustainability continuity"
+      ],
+      "rights": {
+        "status": "project-original"
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "id": "wse.int.tw.reuse.financial-scope",
+      "version": "1.0.0",
+      "title": "Matching financial reporting context",
+      "titleZh": "相符的財務報導範圍",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.research.evidence-reuse",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Financial context"
+          ]
+        }
+      ],
+      "proposition": "Use the reported assertion only under the selected evidence policy scope.",
+      "review": {
+        "status": "research",
+        "practitionerStatus": "pending"
+      }
+    },
+    {
+      "id": "wse.int.tw.reuse.sustainability-comparability",
+      "version": "1.0.0",
+      "title": "Sustainability series has a comparable boundary and method",
+      "titleZh": "永續序列具相同邊界與方法",
+      "sourceRefs": [
+        {
+          "sourceId": "wse.src.tw.research.evidence-reuse",
+          "sourceVersion": "1.0.0",
+          "provisions": [
+            "Sustainability continuity"
+          ]
+        }
+      ],
+      "proposition": "Use the reported assertion only under the selected evidence policy scope.",
+      "review": {
+        "status": "research",
+        "practitionerStatus": "pending"
+      }
+    }
+  ]
+}

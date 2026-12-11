@@ -1,0 +1,318 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "1.0.0",
+  "baselineDate": "2026-12-11",
+  "fiscalYearEnd": "2025-12-31",
+  "languages": [
+    "en",
+    "zh-Hant"
+  ],
+  "workflows": [
+    {
+      "id": "regulatory-change",
+      "en": "Issuer requirements and change impact",
+      "zh-Hant": "上市公司申報義務與變動影響",
+      "proposed": "prepare-current",
+      "variants": [
+        "baseline",
+        "ready-controls",
+        "uncertain-exemption",
+        "next-cycle"
+      ],
+      "gaps": {
+        "en": "This review concerns selected Taiwan FY2025 financial and sustainability requirements. Future filings, complete disclosure and independent practitioner sign-off remain separate.",
+        "zh-Hant": "本次檢視涵蓋部分臺灣 2025 年度財務及永續申報義務。後續申報、完整揭露及獨立專業審查須另行確認。"
+      }
+    },
+    {
+      "id": "fact-reuse",
+      "en": "Reporting fact reuse and comparability",
+      "zh-Hant": "申報資料重用與可比較性",
+      "proposed": "compare-both",
+      "variants": [
+        "baseline",
+        "financial-only",
+        "wrong-entity",
+        "wrong-period",
+        "wrong-currency",
+        "changed-boundary",
+        "conflict"
+      ],
+      "gaps": {
+        "en": "The decision concerns reuse of identified reporting facts for the issuer's own analytical series. A foreign filing does not substitute for a Taiwan filing or another issuer's facts.",
+        "zh-Hant": "本次決策限於同一發行人的指定申報資料分析。外國申報不能取代臺灣申報或其他發行人的資料。"
+      }
+    },
+    {
+      "id": "cross-border-operation",
+      "en": "Hypothetical Taiwan–Japan operating decision",
+      "zh-Hant": "臺日營運決策假設情境",
+      "proposed": "install-now",
+      "variants": [
+        "baseline",
+        "ready-controls",
+        "uncertain-exemption"
+      ],
+      "gaps": {
+        "en": "The operating change is hypothetical. Other environmental routes, local delegation, investment controls, technology transfer, and actual company approval remain open.",
+        "zh-Hant": "營運變更屬假設情境。其他環境法規、地方權限、投資管制、技術移轉及實際公司核准情況須另行確認。"
+      }
+    },
+    {
+      "id": "related-party-acquisition",
+      "en": "Related-party asset acquisition",
+      "zh-Hant": "關係人資產取得",
+      "proposed": "acquire-as-proposed",
+      "variants": [
+        "baseline",
+        "documented",
+        "equipment-below",
+        "equipment-equal",
+        "equipment-aggregated",
+        "unknown-history",
+        "unresolved-party",
+        "unrelated-property",
+        "group-shareholder-exception",
+        "valuation-exception",
+        "valuation-shortfall",
+        "late-approval",
+        "late-disclosure",
+        "same-day-approval",
+        "stale-evidence"
+      ],
+      "gaps": {
+        "en": "This hypothetical acquisition evaluates selected Taiwanese gates for existing real property and operating equipment. Chair delegation, override votes, unusual pricing, unrelated-party reporting and company procedures require separate review.",
+        "zh-Hant": "本假設交易檢視臺灣現有不動產及營業設備取得的部分要求。董事長授權、替代決議、特殊價格、非關係人申報及公司內部程序須另行審查。"
+      }
+    }
+  ],
+  "labels": {
+    "baseline": [
+      "Public evidence only",
+      "僅使用公開證據"
+    ],
+    "ready-controls": [
+      "Hypothetical documented controls",
+      "假設控制文件齊備"
+    ],
+    "uncertain-exemption": [
+      "Uncertain exemption",
+      "例外適用待確認"
+    ],
+    "wrong-entity": [
+      "Different reporting entity",
+      "不同的報導主體"
+    ],
+    "wrong-period": [
+      "Different reporting period",
+      "不同的報導期間"
+    ],
+    "wrong-currency": [
+      "Different monetary unit",
+      "不同的貨幣單位"
+    ],
+    "changed-boundary": [
+      "Changed reporting boundary",
+      "報導邊界變更"
+    ],
+    "conflict": [
+      "Conflicting scoped evidence",
+      "範圍內證據互相矛盾"
+    ],
+    "prepare-current": [
+      "Assess the currently available package",
+      "檢視目前可得申報資料"
+    ],
+    "collect-and-verify": [
+      "Assume verified preparation evidence",
+      "假設準備證據已查核"
+    ],
+    "compare-both": [
+      "Reuse financial and sustainability facts",
+      "重用財務及永續資料"
+    ],
+    "financial-only": [
+      "Reuse only the matched financial facts",
+      "僅重用範圍吻合的財務資料"
+    ],
+    "install-now": [
+      "Proceed with the hypothetical installation and Taiwan reporting review",
+      "進行假設設備安裝及臺灣申報審查"
+    ],
+    "defer-and-prepare": [
+      "Defer installation and prepare evidence",
+      "暫緩安裝並準備證據"
+    ],
+    "next-cycle": [
+      "FY2026 preparation under known changes",
+      "已知變動下的 2026 年度申報準備"
+    ],
+    "acquire-as-proposed": [
+      "Proceed with the hypothetical acquisition",
+      "進行假設資產取得"
+    ],
+    "defer-acquisition": [
+      "Defer signing and payment while addressing existing duties",
+      "暫緩簽約與付款並處理已發生義務"
+    ],
+    "documented": [
+      "Simulated complete evidence",
+      "假設證據齊備"
+    ],
+    "equipment-below": [
+      "Operating equipment below NT$300m",
+      "營業設備未達新臺幣三億元"
+    ],
+    "equipment-equal": [
+      "Operating equipment at NT$300m",
+      "營業設備恰達新臺幣三億元"
+    ],
+    "equipment-aggregated": [
+      "Operating equipment crossing threshold after aggregation",
+      "營業設備按累計金額達門檻"
+    ],
+    "unknown-history": [
+      "Operating equipment with unresolved history",
+      "營業設備的交易紀錄待確認"
+    ],
+    "unresolved-party": [
+      "Counterparty classification unresolved",
+      "交易相對人分類待確認"
+    ],
+    "unrelated-property": [
+      "Hypothetical unrelated real property seller",
+      "假設非關係人出售不動產"
+    ],
+    "group-shareholder-exception": [
+      "Documented group shareholder exception",
+      "已備文件的集團股東會例外"
+    ],
+    "valuation-exception": [
+      "Seller acquired property over five years earlier",
+      "關係人取得不動產已逾五年"
+    ],
+    "valuation-shortfall": [
+      "Valuation shortfall requires review",
+      "估值不足須另行審查"
+    ],
+    "late-approval": [
+      "Board approval follows the planned signature",
+      "董事會核准晚於預計簽約"
+    ],
+    "late-disclosure": [
+      "Submission receipt after day two",
+      "公告申報收件超過第二日"
+    ],
+    "same-day-approval": [
+      "Same-day approval with unknown order",
+      "同日核准但順序待確認"
+    ],
+    "stale-evidence": [
+      "Evidence pertains to earlier transaction terms",
+      "證據屬於前一版本交易條件"
+    ]
+  },
+  "nextCycleDate": "2027-03-31",
+  "actions": {
+    "tw.sea.article36.annual-financial-filing": [
+      "Obtain the signed Taiwan package, the scoped CPA report, and the dated filing receipt.",
+      "取得臺灣簽章申報資料、適用的會計師報告及申報日期證明。"
+    ],
+    "tw.sea.article14-5.annual-financial-approval": [
+      "Verify the audit committee and board records against the same reporting package.",
+      "依同一申報資料核對審計委員會及董事會紀錄。"
+    ],
+    "tw.fsc.financial-reports.endorsed-framework": [
+      "Confirm the FSC-endorsed framework and exceptions in the domestic report.",
+      "確認國內報告使用金管會認可的編製基礎及其例外。"
+    ],
+    "tw.fsc.financial-reports.ordinary-comparatives": [
+      "Check the Taiwan comparative statements and notes for the correct reporting periods.",
+      "查核臺灣比較報表及附註是否涵蓋正確報導期間。"
+    ],
+    "tw.fsc.financial-reports.electronic-filing": [
+      "Prepare and verify the electronic FSC filing and required copies for the new period.",
+      "準備及查核新期間的金管會電子申報與應備副本。"
+    ],
+    "tw.twse.sustainability.annual-filing": [
+      "Verify the Chinese report, index and assurance disclosure, filing date, and internal-control record.",
+      "查核中文永續報告、索引和確信揭露、申報日期及內部控制紀錄。"
+    ],
+    "tw.twse.sustainability.scope12-disclosure": [
+      "Confirm the statutory disclosure route, consolidated inventory, climate chapter, and reduction plan.",
+      "確認適用的揭露路徑、合併盤查、氣候專章及減量計畫。"
+    ],
+    "tw.twse.sustainability.scope12-parent-assurance": [
+      "Obtain assurance evidence for the parent footprint before relying on it.",
+      "使用母公司盤查資料前，取得其確信證據。"
+    ],
+    "tw.twse.sustainability.scope12-consolidated-assurance": [
+      "Confirm consolidated assurance for the applicable reporting cycle and scope.",
+      "確認適用申報週期與範圍內的合併確信證據。"
+    ],
+    "tw.fsc.annual-report.issb-chapter": [
+      "Prepare the separate chapter, matching boundary, board resolution and coordinated filing.",
+      "準備永續專章、相符的報導邊界、董事會決議與併同申報。"
+    ],
+    "tw.fsc.annual-report.issb-scope12-assurance": [
+      "Verify Scope 1 and 2 assurance coverage or the documented deferral route and October deadline.",
+      "查核範疇一及二的確信範圍，或延後確信程序及十月底期限。"
+    ],
+    "tw.reuse.financial-scope": [
+      "Match issuer, period, currency and consolidation dimension to the requested financial context.",
+      "核對目標財務範圍的發行人、期間、幣別和合併維度。"
+    ],
+    "tw.reuse.sustainability-comparability": [
+      "Obtain a restated series or a quantified bridge for the changed boundary or method, with matching assurance scope.",
+      "取得重編序列或邊界／方法變更的量化銜接，並核對確信範圍。"
+    ],
+    "jp.wpca.art5.new-installation-notice": [
+      "Confirm the installation classification and obtain the competent authority's notification record.",
+      "確認設備安裝分類，並取得主管機關收受申報的紀錄。"
+    ],
+    "jp.wpca.art9.installation-wait": [
+      "Verify acceptance date, actual elapsed days, and any authorized shortening for the same installation.",
+      "就同一安裝案核對收受日期、經過日數及有效的期間縮短核准。"
+    ],
+    "tw.acq.art9.appraisal": [
+      "Get an independent appraisal for the same property and terms before the statutory event, and check its age and any price deviation.",
+      "於法定事實發生日前取得適用同一標的與條件之獨立估價，並查核報告效期及價格差異。"
+    ],
+    "tw.acq.art9.second-appraiser": [
+      "Verify two independent appraisers and any required CPA opinion on differences.",
+      "確認兩家估價者各自獨立，並取得所需的會計師價差意見。"
+    ],
+    "tw.acq.art14.valuation": [
+      "Obtain the applicable appraiser report or CPA opinion for the same terms.",
+      "取得適用同一交易條件的估價報告或會計師意見。"
+    ],
+    "tw.acq.art15.packet": [
+      "Prepare the purpose and benefit, seller rationale, required cost review, seller's acquisition history, 12 monthly cash-flow projections, applicable valuation evidence, and material terms and restrictions.",
+      "備妥交易目的及效益、選任相對人理由、應作之成本評估、關係人原取得資料、未來12個月各月現金收支預測、適用的評價證據及重要條件與限制。"
+    ],
+    "tw.acq.art15.ordinary-approval": [
+      "Verify audit committee agreement and the board resolution on the same terms before signing or payment.",
+      "簽約或付款前，核對同一條件的審計委員會同意及董事會決議。"
+    ],
+    "tw.acq.art15.shareholders": [
+      "Obtain shareholder approval before signing or payment, or verify the documented group exception.",
+      "簽約或付款前取得股東會同意，或查核集團例外文件。"
+    ],
+    "tw.acq.art16.cost-review": [
+      "Document the applicable property cost evaluation, CPA review, and any statutory exception.",
+      "備妥適用的不動產成本評估、會計師複核及法定例外文件。"
+    ],
+    "tw.acq.art18.shortfall-review": [
+      "Refer the valuation shortfall and Article 17 or 18 response to a qualified reviewer.",
+      "將估值不足及第17條或第18條後續處理交由專業人員審查。"
+    ],
+    "tw.acq.art31.disclosure": [
+      "Identify the earliest statutory event and prepare or verify the designated-site submission by day two.",
+      "確認最早法定事實發生日，並於第二日內準備或查核指定網站公告申報。"
+    ],
+    "tw.acq.art31.records": [
+      "Prepare the applicable contracts, minutes, registers and professional opinions for retention.",
+      "備妥應保存之契約、議事錄、備查簿及專業意見書。"
+    ]
+  }
+}

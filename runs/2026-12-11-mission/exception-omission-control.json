@@ -1,0 +1,26 @@
+{
+  "benchmarkLockId": "critical-release-v1",
+  "caseId": "P-09-fcc-exempt-equipment",
+  "defect": "Omitted independently established authorization exemption in pinned FCC gate.",
+  "source": "The independently established exemption under \u00a715.103 for qualifying equipment bypasses \u00a715.101(a). The engine is not adjudicating product classification or an exemption from raw marketing claims.",
+  "detected": true,
+  "observations": [
+    {
+      "name": "baseline",
+      "inputSha256": "565774e598c17139f231be592a0675d1b1151257c52680cd75364d53283acaec",
+      "status": "ready-within-assessed-scope",
+      "discrepancies": []
+    },
+    {
+      "name": "exception-omitted",
+      "inputSha256": "bc31946ae0784c3078ac949237ef8ee1d2e85d311f59de943df095cae478976a",
+      "status": "blocked-under-assessed-rules",
+      "discrepancies": [
+        "Expected status 'ready-within-assessed-scope'; received 'blocked-under-assessed-rules'.",
+        "Rule 'us.fcc.15.101.class-a-authorization', field 'applicability': expected 'not-applicable'; received 'applicable'.",
+        "Rule 'us.fcc.15.101.class-a-authorization', field 'evidence': expected 'not-needed'; received 'sufficient'.",
+        "Rule 'us.fcc.15.101.class-a-authorization', field 'evaluation': expected 'not-applicable'; received 'blocked'."
+      ]
+    }
+  ]
+}

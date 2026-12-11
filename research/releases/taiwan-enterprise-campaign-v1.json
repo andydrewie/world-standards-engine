@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "taiwan-enterprise-campaign-v1",
+  "baseCommit": "f41717370d790fb75277a6b0f10a34908f360097",
+  "branch": "codex/world-standards-engine-mission",
+  "pullRequest": "https://github.com/andydrewie/world-standards-engine/pull/1",
+  "mission": "EXECUTION.md",
+  "statusIndex": "STATUS.md",
+  "taskQueue": "research/tasks.jsonl",
+  "integrationOwner": "root",
+  "scope": {
+    "companies": ["tsmc", "umc"],
+    "existingWorkflows": ["regulatory-change", "fact-reuse", "cross-border-operation", "related-party-acquisition"],
+    "candidateWorkflows": ["facility-change-of-use", "assurance-evidence-fit"],
+    "releaseAudience": "Researchers and enterprise teams reviewing scoped decisions and evidence",
+    "acceptanceBoundary": "The campaign publishes an inspectable research release. Full operational clearance and broader mission completion have their own evidence and authorization requirements.",
+    "deferred": "Unrelated domain leads remain in research/tasks.jsonl and receive no work in this release."
+  },
+  "sharedContracts": {
+    "discovery": "One registry identifies executable Taiwan-workbench packages and workflow bindings. Runtime metadata, navigation, result assembly and generated coverage follow those bindings. Domain counts reconcile with loaded rules. Presets, workflow families, reference jurisdictions and checked proof declarations have separate denominators.",
+    "investigation": "Each new case package supplies bundle.json with rules, interpretations and sources, and workflow.json with workflow, labels, and actions. The adapter accepts company scope, dates, preset and validated small explicit choice inputs. It supplies separate alternative claims and structured evidence to the common evaluator pipeline. Originals or permitted excerpts, digests, rights, scope and review status are recorded.",
+    "wire": "Existing CLI and POST /api/taiwan/assess use companyId, workflowId and overrides. New overrides.inputs accepts only documented choice values for the selected workflow. Existing result contracts and earlier frozen evidence remain valid.",
+    "ui": "Use one company selector, grouped workflow navigation, appropriate hypothetical labels, source and timing detail, and the shared bilingual Markdown decision brief. Inputs express company scope or evidence assumptions without claiming company approval. Existing and added workflows use the same Lean executable.",
+    "proof": "The retained Lean targets and semantics stay frozen. Changes in the case corpus or evidence adapters receive their own executable checks and cannot establish new formal theorems or source correctness.",
+    "benchmark": "Freeze the expected outcomes and materiality for new capabilities before scoring integrated candidates. Include both companies, a meaningful changed input, and an independently adjudicated adverse or unresolved case per new workflow. Preserve discovery failures, corrections and the original denominators."
+  },
+  "tasks": [
+    {"id":"WSE-051","priority":0,"dependsOn":["WSE-024","WSE-047"],"owner":"integration","acceptance":"Freeze this contract against the exact draft head, keep the one status index and current task queue with external blockers, and point the implementation index to the contract."},
+    {"id":"WSE-052","priority":1,"dependsOn":["WSE-051"],"owner":"registry and integration","acceptance":"Runtime package and workflow discovery agrees with generated coverage and domains. Tests validate IDs, source references, version ties, rendered coverage, and meaningful distinct counts."},
+    {"id":"WSE-053","priority":2,"dependsOn":["WSE-052"],"owner":"runtime documentation","acceptance":"Current supported and unsupported formats, actual replay and full processor paths, Quickstart, architecture, rights and proof limits are reproducible at the reviewed commit."},
+    {"id":"WSE-054","priority":2,"dependsOn":["WSE-052"],"owner":"presentation","acceptance":"Visitor README gives a verified Quickstart, authentic screenshots, rights-aware banner and social card, one explanatory acquisition result and deferral evidence, plus a sourced Lean U.S. Law comparison. Desktop/mobile render and link checks pass."},
+    {"id":"WSE-039","priority":2,"dependsOn":["WSE-051"],"owner":"Taiwan facilities research","acceptance":"Pin and explain an operative local change-of-use route with an explicit hypothetical site, typed inputs and both issuers. Trace source, rules, Lean outcome and brief. Preserve out-of-locality and missing private facts."},
+    {"id":"WSE-027","priority":2,"dependsOn":["WSE-051"],"owner":"assurance evidence research","acceptance":"Pin the authorized report and engagement scope for each issuer and evaluate evidence fit for a named assertion. Distinguish read public statements, synthetic inputs, missing engagement files, and rights or adoption. Trace changed scope through Lean and the brief."},
+    {"id":"WSE-055","priority":3,"dependsOn":["WSE-052","WSE-039","WSE-027"],"owner":"company workspace and integration","acceptance":"Live bilingual workspace presents all accepted workflows, company and preset switches, validated new scoped inputs, source links, Lean trace, and export. Test existing navigation and both new adverse cases on desktop and mobile."},
+    {"id":"WSE-056","priority":4,"dependsOn":["WSE-053","WSE-054","WSE-055"],"owner":"integration and independent verification","acceptance":"Publish PR checkpoints and observe exact runtime/build CI, retained proof and replay, registry regeneration, frozen case scores, bilingual UI and README render. Inspect public branch and default main visibility and preserve draft status under existing authorization."}
+  ],
+  "externalDependencies": [
+    {"task":"WSE-048","gate":"T4","status":"partial","resumeWith":"Authorized period-matched SFB inventory or written FSC designation", "reference":"cases/taiwan/law/edition-verification-requirements.json"},
+    {"task":"WSE-049","status":"external-source-rights","resumeWith":"Documented permissions for the intended IFRS and GRI acquisition, use, integration and redistribution"},
+    {"task":"WSE-050","status":"external-practitioner-review","resumeWith":"Identified qualified practitioners and independently verifiable review records for scoped Taiwan and Japan interpretations"},
+    {"status":"external-private-evidence","resumeWith":"Scoped authenticated company documents and authorized use before any real operational determination"}
+  ],
+  "stopConditions": [
+    "Campaign execution, presentation, documentation and publication gates are evidenced. Declared external qualifications remain visible.",
+    "Every remaining active task has a specific external dependency and all independent work is complete.",
+    "An observed runtime or resource boundary prevents further authorized work, or the user stops the campaign. Preserve the exact checkpoint, remaining gates and resumption inputs."
+  ]
+}

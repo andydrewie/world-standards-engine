@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tw.fsc.ifrs-endorsement-followup.2026-12-11",
+  "scope": "Primary Gazette authority and issuer corroboration acquired after the Taiwan workflow acceptance run.",
+  "priorCheckpoint": "f9f50463479b6653d10336871d107fa9568170df",
+  "priorEvidence": "endorsement-evidence.json",
+  "records": [
+    {
+      "id": "wse.src.tw.gazette.fsc.11403851755",
+      "version": "2025-11-12",
+      "kind": "operative-order",
+      "publisher": "Executive Yuan Gazette",
+      "instrumentId": "金管證審字第11403851755號",
+      "locator": "Volume 31, issue 213, p. 1, paragraphs 1–3",
+      "registerPage": "https://gazette.nat.gov.tw/egFront/detail.do?metaid=161418&log=detailLog",
+      "publisherUrl": "https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg031213/ch04/type2/gov36/num8/Eg.pdf",
+      "sha256": "995395dd4d81b276b319c5b7b459fd0460334868556ba5823e5cd5e4e08ebbfb",
+      "bytes": 109117,
+      "language": "zh-Hant",
+      "observedAt": "2026-12-11T18:35:26Z",
+      "originalLanguageAnchor": "本會認可之國際財務報導準則永續揭露準則係指本會證券期貨局網站「國際財務報導準則（IFRS）下載專區」（網址：https://ifrs.sfb.gov.tw/ifrs/index.cfm）公告認可之IFRS永續揭露準則。",
+      "finding": "The original one-page order takes effect on publication and delegates the identification of recognized standards to the separately published SFB inventory. The Gazette original carries no edition schedule or attachment.",
+      "authorityLimit": "The order identifies where the FSC publishes its recognized sustainability standards."
+    },
+    {
+      "id": "wse.src.tw.gazette.fsc.annual-report.2025-11-07",
+      "version": "2025-11-07",
+      "kind": "enacted-regulation",
+      "publisher": "Executive Yuan Gazette",
+      "locator": "Volume 31, issue 210, p. 2, Article 10-1, item 7",
+      "publisherUrl": "https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg031210/ch04/type1/gov36/num2/Eg.pdf",
+      "sha256": "fcde901017cf9144cf7bf2ba4774c953c8b1550d4fa88abf8411b68a1fb0cc5c",
+      "bytes": 207473,
+      "language": "zh-Hant",
+      "observedAt": "2026-12-11T18:36:00Z",
+      "originalLanguageAnchor": "並應依國際財務報導準則第S2號氣候相關揭露規定揭露所適用之方法及衡量作法、輸入值及假設等資訊",
+      "finding": "The enacted provision explicitly names IFRS S2 for disclosures of greenhouse-gas measurement approaches, inputs and assumptions.",
+      "authorityLimit": "The provision identifies IFRS S2 by name. Identification of the recognized edition follows the separately designated inventory."
+    },
+    {
+      "id": "wse.src.tw.gazette.fsc.annual-report.draft.2026-12-04",
+      "version": "2026-12-04",
+      "kind": "consultation",
+      "publisher": "Executive Yuan Gazette",
+      "locator": "Volume 32, issue 225, PDF p. 2 (proposed relief), p. 15 (existing transition rule), and p. 17 (text comparison)",
+      "publisherUrl": "https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032225/ch04/type3/gov36/num5/Eg.pdf",
+      "sha256": "167ce99f54e5d352a26a5c4cbcf5d65480cbad0ac9ed3222ef3e852c9394790e",
+      "bytes": 875078,
+      "language": "zh-Hant",
+      "observedAt": "2026-12-11T18:35:58Z",
+      "finding": "The explanation credits IFRS S1 Appendix E5 as a basis for existing first-application relief. The draft names IFRS S2 in a proposal to avoid duplicate climate disclosures.",
+      "authorityLimit": "The source is consultation commentary. Use enacted instruments to evaluate duties."
+    },
+    {
+      "id": "wse.src.tw.issuer.tsmc.domestic.fy2025",
+      "version": "board-date-2026-02-10",
+      "kind": "issuer-audited-consolidated-annual-report",
+      "publisher": "Taiwan Semiconductor Manufacturing Company Limited",
+      "companyId": "tsmc",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "financialBoundary": "TSMC and consolidated subsidiaries",
+      "locator": "Printed pp. 15–16, Notes 2, 3 and 4(1)",
+      "publisherUrl": "https://investor.tsmc.com/sites/ir/financial-report/2025/TSMC%202025Q4%20Consolidated%20Financial%20Statements_C.pdf",
+      "sha256": "68daa6d9ba02d71efe0838f2a9b0e135af26a2d1bddbaa62a06d3eb3501dacb2",
+      "bytes": 10175740,
+      "language": "zh-Hant",
+      "observedAt": "2026-12-11T18:35:51Z",
+      "finding": "The issuer reports the Taiwan securities-issuer financial report regulations and FSC-endorsed and effective IFRS Accounting Standards as its annual basis. Its note identifies three recognized revision groups for 2026 and lists IFRS 18 as pending local endorsement at the report date.",
+      "named2026RevisionGroups": [
+        "IFRS 9 / IFRS 7 classification and measurement (the application guidance for financial asset classification is specified in this report)",
+        "Annual Improvements to IFRS Accounting Standards, Volume 11",
+        "IFRS 9 / IFRS 7 contracts referencing nature-dependent electricity"
+      ],
+      "authorityLimit": "Issuer statement on its own versioned reporting basis and the new standards discussed in the notes."
+    },
+    {
+      "id": "wse.src.tw.issuer.tsmc.domestic.2026q3",
+      "version": "board-date-2026-11-10",
+      "kind": "issuer-reviewed-consolidated-interim-report",
+      "publisher": "Taiwan Semiconductor Manufacturing Company Limited",
+      "companyId": "tsmc",
+      "period": {
+        "start": "2026-01-01",
+        "end": "2026-09-30"
+      },
+      "financialBoundary": "TSMC and consolidated subsidiaries",
+      "locator": "Printed pp. 11–12, Notes 2, 3 and 4(1)",
+      "publisherUrl": "https://investor.tsmc.com/sites/ir/financial-report/2026/TSMC%202026Q3%20Consolidated%20Financial%20Statements_C.pdf",
+      "sha256": "b5ffa98f9cd67cd190315289db62ebabbdb72858c9e9d7afca9c2dc510b6cc01",
+      "bytes": 6393437,
+      "language": "zh-Hant",
+      "observedAt": "2026-12-11T18:35:51Z",
+      "finding": "The issuer lists IFRS 18 as FSC-endorsed. The table gives the IASB effective date of 1 January 2027. Its footnote gives Taiwan application from 1 January 2028 and an early-application election.",
+      "authorityLimit": "An issuer’s dated description of endorsement and future application. A review of interim statements has its own scope."
+    },
+    {
+      "id": "wse.src.tw.issuer.umc.domestic.fy2025",
+      "version": "board-date-2026-02-25",
+      "kind": "issuer-audited-consolidated-annual-report",
+      "publisher": "United Microelectronics Corporation",
+      "companyId": "umc",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "financialBoundary": "UMC and consolidated subsidiaries",
+      "locator": "Printed pp. 14–17, Notes 2, 3 and 4(1)",
+      "publisherUrl": "https://www.umc.com/upload/media/08_Investors/Financials/Financial_Statements/Financial_Statements_Chinese_pdf/2025/2025Q4_Consolidated_Financial_Statements_c.pdf",
+      "sha256": "0c07db2df7a4a5d94e0d2d2cd7407697b1066f3606aeebf0f5b322d687e20bbb",
+      "bytes": 8539594,
+      "language": "zh-Hant",
+      "observedAt": "2026-12-11T18:35:57Z",
+      "finding": "The issuer reports the Taiwan securities-issuer regulations and FSC-endorsed and effective IFRS, IAS and related interpretations as its annual basis. It reports applying changes effective for FY2025 with no material effect and lists IFRS 18 among IASB-issued standards awaiting local endorsement at the report date.",
+      "authorityLimit": "The issuer describes its own adopted framework. The FY2025 technical revisions are not enumerated in the first-application statement."
+    },
+    {
+      "id": "wse.src.tw.issuer.umc.domestic.2026q3",
+      "version": "board-date-2026-10-28",
+      "kind": "issuer-reviewed-consolidated-interim-report",
+      "publisher": "United Microelectronics Corporation",
+      "companyId": "umc",
+      "period": {
+        "start": "2026-01-01",
+        "end": "2026-09-30"
+      },
+      "financialBoundary": "UMC and consolidated subsidiaries",
+      "locator": "Printed pp. 11–13, Notes 2, 3 and 4(1)",
+      "publisherUrl": "https://www.umc.com/upload/media/08_Investors/Financials/Financial_Statements/Financial_Statements_Chinese_pdf/2026/2026Q3_Consolidated_Financial_Statements_c.pdf",
+      "sha256": "8ea9b1bf6a1423947c7fdc4e3454d48709c1eb8c45922e6b25a85c4a008de1d3",
+      "bytes": 3170817,
+      "language": "zh-Hant",
+      "observedAt": "2026-12-11T18:35:56Z",
+      "finding": "The issuer identifies FSC-endorsed and effective IAS 34 as its interim basis. It reports IFRS 18 as endorsed and distinguishes the 1 January 2027 IASB date from Taiwan public-issuer application from FY2028, with early application electable.",
+      "authorityLimit": "An issuer’s dated description of endorsement and future application. A review of interim statements has its own scope."
+    }
+  ],
+  "findings": {
+    "gazetteAuthority": "Verified original publication of the operative order and the IFRS S2 reference. Both lead back to the designated SFB inventory for exact editions.",
+    "issuerCorroboration": "Both FY2025 annual statements state their FSC-endorsed basis. Both interim reports show an updated IFRS 18 status and the distinction between IASB and Taiwan timing.",
+    "exactRecognitionInventory": "open",
+    "resumption": "Acquire an authorized date-matched inventory or written FSC designation. Match each relevant edition and amendment to its jurisdictional effective date, then rerun the adjudicated issuer scope or add a dated profile before promoting new evidence."
+  },
+  "verification": {
+    "byteChecksPassed": 7,
+    "localMethod": "SHA-256 over original PDFs. Printed pages and Traditional Chinese text checked with a layout-preserving PDF extract.",
+    "reviewStatus": "Independent machine research. Qualified practitioner review pending."
+  },
+  "rights": "The annex republishes records, original paraphrases and selected excerpts of official acts. Whole issuer PDFs, translated standards and taxonomies remain at their publishers."
+}

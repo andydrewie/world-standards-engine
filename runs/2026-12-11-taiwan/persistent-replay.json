@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.0.0",
+  "result": "passed",
+  "verifiedAt": "2026-12-11T18:28:28.481596+00:00",
+  "elapsedSeconds": 4.21,
+  "interface": "python -m operations.taiwan_history --journal PATH",
+  "invocationCount": 19,
+  "changeId": "tw.fsc.electronic-reporting.2026",
+  "changedProvision": {
+    "id": "TW:FSC:FL007203:29",
+    "kind": "provision",
+    "version": "9142957c41b283448b0a51a12a633a17a087673c692935df07b3549a69a0d70b"
+  },
+  "knownOn": "2026-02-06",
+  "history": {
+    "initialRecords": 4,
+    "totalEvents": 9,
+    "head": "fad6bfcebed72e728edd328a1eff335835d825a0f086be1dcec0889878b361db",
+    "priorBytesPreserved": true,
+    "replaysLinkedToOriginals": true,
+    "concurrentWritersPreserved": 2,
+    "heldLockPreventedBothWritersBeforeRelease": true,
+    "restoreWithoutIndependentChecksRejected": true
+  },
+  "selection": {
+    "affected": [
+      "37bd8d187b036a9170dc0ab94d83a118dfe4683239edafe968fc986f963f8f1b",
+      "e01a0888ba10536a49711cf445058839a7f8d86c2e35c9b7c8b444b0678d24d1"
+    ],
+    "unaffected": [
+      "5f6aaae758b7a885d5b65c6401fa1d0d7a7f3fd0af26e4a279af357a93fa96f6",
+      "774bd948cd12fce6b46a57f777a785e2fd0ab59b770fe41d06dea44634e9753a"
+    ],
+    "independentWorkflow": {
+      "hash": "774bd948cd12fce6b46a57f777a785e2fd0ab59b770fe41d06dea44634e9753a",
+      "state": "active",
+      "exactRecordPreserved": true
+    },
+    "priorReportingPeriod": {
+      "hash": "5f6aaae758b7a885d5b65c6401fa1d0d7a7f3fd0af26e4a279af357a93fa96f6",
+      "state": "active"
+    }
+  },
+  "assessments": [
+    {
+      "companyId": "tsmc",
+      "originalHash": "e01a0888ba10536a49711cf445058839a7f8d86c2e35c9b7c8b444b0678d24d1",
+      "revisedHash": "4edc2b9c2ba43482bd37e43e6db01b7ac589440f83643f873eb583c4193971c9",
+      "actionDate": "2027-03-31",
+      "priorKnowledgeDate": "2026-02-05",
+      "revisedKnowledgeDate": "2026-12-11",
+      "originalAssessmentStatus": "review-required",
+      "revisedAssessmentStatus": "review-required",
+      "originalRelianceAfterContainment": "suspended",
+      "revisedReliance": "held-for-release-checks",
+      "originalExactReproduction": true,
+      "revisedExactReproduction": true,
+      "electronicFilingOnReplay": "unresolved",
+      "evaluatorSha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e"
+    },
+    {
+      "companyId": "umc",
+      "originalHash": "37bd8d187b036a9170dc0ab94d83a118dfe4683239edafe968fc986f963f8f1b",
+      "revisedHash": "a33620b63efdb7590c2b2a009ac39d45320fada2df6dd5fd1a4d01fcfaaa5e41",
+      "actionDate": "2027-03-31",
+      "priorKnowledgeDate": "2026-02-05",
+      "revisedKnowledgeDate": "2026-12-11",
+      "originalAssessmentStatus": "review-required",
+      "revisedAssessmentStatus": "review-required",
+      "originalRelianceAfterContainment": "suspended",
+      "revisedReliance": "held-for-release-checks",
+      "originalExactReproduction": true,
+      "revisedExactReproduction": true,
+      "electronicFilingOnReplay": "unresolved",
+      "evaluatorSha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e"
+    }
+  ],
+  "verifiedFileSha256": {
+    "operations/taiwan_history.py": "a47fa4b2cd0ccbb3b7f8db383df0d7b2323beaeaa83a0359cfb63d2084c60202",
+    "operations/journal.py": "4db072a7ac5acdccbe38515a31a3faf024994c6ebe9fe128ff2db73af639be00",
+    "wse/taiwan.py": "b4bbfdb050cff92ca07e437411cb68f6ef72f147d9aec12e52c1b434ecbccc65",
+    "cases/taiwan/law/changes.json": "339ce25b3b5013f8ea26f880cf50203a7956840f64ebe5fa6bdff1649504cc7e"
+  }
+}

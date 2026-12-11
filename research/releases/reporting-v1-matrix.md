@@ -1,0 +1,26 @@
+# Reporting expansion baseline
+
+This matrix evaluates the evidence at `330fdfe77f6ceecd8f079f008aafdfedb2b1a3c9` for each section of [EXECUTION.md](../../EXECUTION.md). **Complete** describes a demonstrated requirement inside the stated scope. **Partial**, **Unimplemented**, and **Narrowly blocked** identify remaining work or a specific access boundary. The [versioned acceptance plan](reporting-v1.json) governs the next release.
+
+| Mission section | Baseline state | Existing evidence | Gap or next acceptance gate |
+| --- | --- | --- | --- |
+| 1. Mission and ambition | Partial | Four decisions, three profiles and nine executed rules in [coverage](../../COVERAGE.md) | Expand the decision and domain corpus. R2, R4, R5 and R7 |
+| 2. Inspect and preserve work | Complete for this start | Local and remote PR branch agreed at the baseline and working tree was clean before dispatch | Preserve intervening commits and prior release evidence |
+| 3. GitHub presentation | Complete for scoped research | [Existing draft PR](https://github.com/andydrewie/world-standards-engine/pull/1), source packages and coverage | Update same PR with permanent verification links |
+| 4. Shared model | Partial | [Versioned record schema](../../schemas/records-v1.json), shared service and Lean runtime | Propagate catalog review and reporting fact scope. R3 and R7 |
+| 5. Source and capability registry | Partial | [Domain catalog](../../catalog/domains.json) with 17 domains, five with an executable rule | Replenish every domain from evidence needs, acquire narrower operative sources. R2, R4 and R5 |
+| 6. XBRL | Partial | [WSE profile](../../adapters/xbrl/README.md) uses Arelle and real taxonomy-based validation | Connect an issued reporting taxonomy under verified terms. R6 and R7 |
+| 7. Native evidence | Complete for scoped CycloneDX | [Native adapter](../../adapters/native/README.md) validates a revision and firmware digest that affects a decision | Test any new mapping at its own scope |
+| 8. Deterministic evaluation and states | Partial | Lean wire, scoped assessments and [62 repeated valid cases](../../runs/2026-12-11-mission/critical-expanded-release-score.json) | Catalog review changes currently bypass input semantics. R3 |
+| 9. Lean correspondence | Complete for modeled declarations | [Frozen target audit and runtime relationship](../../engine/README.md), two rejected submissions | Preserve target digests. Recheck new rule instantiations and mappings. R8 |
+| 10. Grounded investigations | Partial | [Seven executable or calculated investigations](../../cases/investigations/README.md) | Financial accounting beyond cost estimates and substantive sustainability missing. R4 and R5 |
+| 11. Alternatives and money | Partial | Scoped costs, ranked alternatives, separately calculated statutory ceiling | Broader forecasts and calibration remain open. New reporting scenario ranks only eligible alternatives. R7 |
+| 12. Working interface | Partial | [Desktop](../../runs/2026-12-11-mission/explorer-desktop.png) and [mobile](../../runs/2026-12-11-mission/explorer-mobile.png) with live reevaluation | Surface issued facts, relevant interpretation status and reporting traces. R3, R7 and R8 |
+| 13. Verify risks | Partial | [67 frozen cases and validator/proof/UI gates](../../runs/2026-12-11-mission/manifest.json) | Independently lock new cases and test review change plus issued validation. Broader professional assessment still open. R3 and R8 |
+| 14. Recovery and replay | Partial | [Evidence withdrawal](../../runs/2026-12-11-mission/operations-evidence-withdrawal.json) and [source correction](../../runs/2026-12-11-mission/operations-exception-correction.json) | Apply a versioned catalog review change to selective impact and historical replay. R3 |
+| 15. Reliability | Partial | [Frozen score and denominators](../../runs/2026-12-11-mission/critical-expanded-release-score.json) and preserved old scores | Report new sample counts and unavailable professional/calibration measures. R8 |
+| 16. Event-driven work | Partial | Prior [task queue](../tasks.jsonl), run manifests, commits and review branch | Replenish by consequence, prerequisites and independent ready work. R2 |
+| 17. Operating heuristics | Partial | Source-relative exceptions, scoped evidence, frozen cases and append-only correction | Apply to financial holdings, facility boundaries, and reporting rights. R4–R8 |
+| 18. Reusable corpus | Partial | Portable source, rule and verification packages. [GRI candidate](../../cases/investigations/gri-102-ifrs-s2-directional-reuse/README.md) is separately documented | GRI issued text and use remain narrowly blocked. Add permitted independent reporting packages. R4–R8 |
+| 19. Completion and handoff | Complete for baseline verification | [Prior complete CI run](https://github.com/andydrewie/world-standards-engine/actions/runs/48829939256) and [status](../../STATUS.md) | Publish exact next verified build and CI; wider mission remains open. R8 |
+| 20. Larger trajectory | Unimplemented beyond scoped workbench and local replay | Published research engine and a loop for revising assessments | Long-running reassessment, issuer contribution workflows and federation remain open. Keep them in domain intake and review planning |

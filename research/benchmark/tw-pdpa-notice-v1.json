@@ -1,0 +1,221 @@
+{
+  "schemaVersion": "1.0.0",
+  "suiteId": "tw-pdpa-notice-v1",
+  "scope": "Taiwan PDPA Article 8 direct collection, waivers and the declared edition.",
+  "adjudicator": "Independent Codex machine review of underlying source text and case expectations.",
+  "sourceReview": {
+    "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=I0050021&flno=8",
+    "provisions": [
+      "Articles 8 and 9",
+      "Order 1050154280"
+    ]
+  },
+  "defaults": {
+    "schemaVersion": "1.0.0",
+    "decisionId": "tw-pdpa-notice-v1",
+    "actionDate": "2026-12-11",
+    "knowledgeDate": "2026-12-11",
+    "profile": "TW",
+    "coverageGaps": [],
+    "proposedAlternativeId": "proposed"
+  },
+  "ruleSource": {
+    "kind": "file",
+    "path": "catalog/rule-packs.json",
+    "ruleSha256": {
+      "tw.pdpa.article8.collection-notice": "02ffa6108862710c216275aff17636bac934835ecdf269ba11d812d7d635a62e"
+    }
+  },
+  "cases": [
+    {
+      "id": "T-01-collected-with-notice",
+      "severity": "major",
+      "rationale": "Article 8(1) covers covered direct collection from the individual by the regulated entity, with no waiver established. Notice supplies the specific required content. Non-provision consequences are required when the person may choose not to provide the data.",
+      "input": {
+        "rules": [
+          "tw.pdpa.article8.collection-notice"
+        ],
+        "alternativeFacts": {
+          "pdpa.inScopeDirectCollection": "yes",
+          "pdpa.article8WaiverEstablished": "no",
+          "pdpa.article8NoticeAtCollection": "yes"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "tw.pdpa.article8.collection-notice",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "satisfied"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T-02-omitted-notice",
+      "severity": "critical",
+      "rationale": "Covered future direct collection has no Article 8(2) waiver. The reviewed notice was absent or incomplete at collection and must be supplied in the proposed flow.",
+      "input": {
+        "rules": [
+          "tw.pdpa.article8.collection-notice"
+        ],
+        "alternativeFacts": {
+          "pdpa.inScopeDirectCollection": "yes",
+          "pdpa.article8WaiverEstablished": "no",
+          "pdpa.article8NoticeAtCollection": "no"
+        }
+      },
+      "expected": {
+        "status": "conditional",
+        "findings": [
+          {
+            "ruleId": "tw.pdpa.article8.collection-notice",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "condition-unmet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T-03-actual-knowledge-waiver",
+      "severity": "major",
+      "rationale": "Article 8(2)(5) permits omission where the individual already knows the required content. Independent confirmation of this complete prior knowledge resolves the modeled notice duty.",
+      "input": {
+        "rules": [
+          "tw.pdpa.article8.collection-notice"
+        ],
+        "alternativeFacts": {
+          "pdpa.inScopeDirectCollection": "yes",
+          "pdpa.article8WaiverEstablished": "yes",
+          "pdpa.article8NoticeAtCollection": "unknown"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": [
+          {
+            "ruleId": "tw.pdpa.article8.collection-notice",
+            "applicability": "not-applicable",
+            "evidence": "not-needed",
+            "evaluation": "not-applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T-04-waiver-asserted-no-support",
+      "severity": "critical",
+      "rationale": "A non-profit purpose by itself does not establish the Article 8(2)(6) ground, which also requires that the individual is clearly not adversely affected. Unresolved waiver status keeps applicability unresolved.",
+      "input": {
+        "rules": [
+          "tw.pdpa.article8.collection-notice"
+        ],
+        "alternativeFacts": {
+          "pdpa.inScopeDirectCollection": "yes",
+          "pdpa.article8WaiverEstablished": "unknown",
+          "pdpa.article8NoticeAtCollection": "yes"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "tw.pdpa.article8.collection-notice",
+            "applicability": "unresolved",
+            "evidence": "missing",
+            "evaluation": "unresolved"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T-05-indirect-collection-article-9-unassessed",
+      "severity": "critical",
+      "rationale": "Article 8(1) applies to collection from the individual. An indirect collection is not classifiable under that notice duty. The larger indirect-notice question needs Article 9 assessment.",
+      "input": {
+        "rules": [
+          "tw.pdpa.article8.collection-notice"
+        ],
+        "alternativeFacts": {
+          "pdpa.inScopeDirectCollection": "no",
+          "pdpa.article8WaiverEstablished": "no",
+          "pdpa.article8NoticeAtCollection": "yes"
+        },
+        "coverageGaps": [
+          "Article 9 indirect collection"
+        ]
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "tw.pdpa.article8.collection-notice",
+            "applicability": "not-applicable",
+            "evidence": "not-needed",
+            "evaluation": "not-applicable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T-06-operative-edition-day",
+      "severity": "critical",
+      "rationale": "Order 1050154280 set 15 March 2016 as the effective date for the 30 December 2015 Article 8 amendment. A covered collection on that day with no established waiver and a known missing notice is conditional.",
+      "input": {
+        "rules": [
+          "tw.pdpa.article8.collection-notice"
+        ],
+        "alternativeFacts": {
+          "pdpa.inScopeDirectCollection": "yes",
+          "pdpa.article8WaiverEstablished": "no",
+          "pdpa.article8NoticeAtCollection": "no"
+        },
+        "actionDate": "2016-03-15"
+      },
+      "expected": {
+        "status": "conditional",
+        "findings": [
+          {
+            "ruleId": "tw.pdpa.article8.collection-notice",
+            "applicability": "applicable",
+            "evidence": "sufficient",
+            "evaluation": "condition-unmet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T-07-previous-edition-unassessed",
+      "severity": "critical",
+      "rationale": "This artifact uses the wording effective 15 March 2016. Its failure to apply on the prior day does not determine notice obligations under the earlier edition.",
+      "input": {
+        "rules": [
+          "tw.pdpa.article8.collection-notice"
+        ],
+        "alternativeFacts": {
+          "pdpa.inScopeDirectCollection": "yes",
+          "pdpa.article8WaiverEstablished": "no",
+          "pdpa.article8NoticeAtCollection": "yes"
+        },
+        "actionDate": "2016-03-14",
+        "coverageGaps": [
+          "Earlier PDPA Article 8 text"
+        ]
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": [
+          {
+            "ruleId": "tw.pdpa.article8.collection-notice",
+            "applicability": "not-applicable",
+            "evidence": "not-needed",
+            "evaluation": "not-applicable"
+          }
+        ]
+      }
+    }
+  ]
+}

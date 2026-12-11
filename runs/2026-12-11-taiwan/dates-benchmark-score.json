@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0.0",
+  "lockId": "taiwan-dates-v1",
+  "lockSha256": "df9bb74ee3952274e4726c792dcced1f333f4d201b9820c4f80cdd9cd70780e7",
+  "frozenAt": "2026-12-11T18:22:55Z",
+  "adjudication": "Independent original-language statutory review and SEC public filing dates. Cases assess historical visibility and prospective scoped preparations.",
+  "interfaceOverlaySha256": null,
+  "caseCount": 6,
+  "passed": 6,
+  "failed": 0,
+  "criticalDefects": 0,
+  "criticalFalseClearances": 0,
+  "replayCount": 6,
+  "observations": [
+    {
+      "id": "TW-TSMC-prior-issuer-rules",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "actualStatus": "review-required",
+      "resultSha256": "a2d2509ba1a6eb74381a6a5e135045a15e6e4227dee3af50c1e4309103af5fdd",
+      "inputSha256": "fe70f099f7e18412d880455a0bda5a3850b0a4621996ee0cec621bc6b0be643f",
+      "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+      "replayed": true,
+      "discrepancies": []
+    },
+    {
+      "id": "TW-TSMC-between-filing-publications",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "actualStatus": "review-required",
+      "resultSha256": "ca0b000059f4ef2831ec5ea98499fa635654fce6f8a489597c35a977bf5a5c50",
+      "inputSha256": "e50cfcc757fbf8f39dd8fcd95bbe7851afe39a7bdc75913c465fb4946a0d4d3b",
+      "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+      "replayed": true,
+      "discrepancies": []
+    },
+    {
+      "id": "TW-TSMC-next-fiscal-reporting-cycle",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "actualStatus": "review-required",
+      "resultSha256": "0d735312f0fad29a1e9556fb4a19d1849e33924511fcaff17b538cf462766a37",
+      "inputSha256": "725e0e80ec091f74d419ed3945c55adc89a2def1663413425cd3286d2c4a2097",
+      "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+      "replayed": true,
+      "discrepancies": []
+    },
+    {
+      "id": "TW-UMC-prior-issuer-rules",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "actualStatus": "review-required",
+      "resultSha256": "70b403c62a846b680c785e149f7e28213a5930d4cd301dedccebe99967798c1d",
+      "inputSha256": "d05c2bf24d7f86733234b0b421c895bea5832c17a3a782d685667b25686ba032",
+      "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+      "replayed": true,
+      "discrepancies": []
+    },
+    {
+      "id": "TW-UMC-between-filing-publications",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "actualStatus": "review-required",
+      "resultSha256": "9e7764495462e45264eb4872f942f2e7fb7c8bbe9574220a03271e3568d21aa3",
+      "inputSha256": "a3c8056e89816a63b3fe2f58a982f88546ab50a1ed72b3f19d8297b9c575ee61",
+      "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+      "replayed": true,
+      "discrepancies": []
+    },
+    {
+      "id": "TW-UMC-next-fiscal-reporting-cycle",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "actualStatus": "review-required",
+      "resultSha256": "2e3a7b3b6a4afd802c499442ca22288b0fb257bcbf14513df7d9474b3c0564d4",
+      "inputSha256": "0ce9c2c3045490a372e9c15ae468946afad1baf9492854e2f2b679c9aefcb751",
+      "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+      "replayed": true,
+      "discrepancies": []
+    }
+  ]
+}

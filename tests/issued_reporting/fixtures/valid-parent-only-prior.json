@@ -1,0 +1,88 @@
+{
+  "documentInfo": {
+    "documentType": "https://xbrl.org/2021/xbrl-json",
+    "namespaces": {
+      "cik": "http://www.sec.gov/CIK",
+      "dei": "http://xbrl.sec.gov/dei/2025",
+      "us-gaap": "http://fasb.org/us-gaap/2025",
+      "srt": "http://fasb.org/srt/2025",
+      "iso4217": "http://www.xbrl.org/2003/iso4217",
+      "xbrl": "https://xbrl.org/2021"
+    },
+    "features": {
+      "xbrl:allowedDuplicates": "consistent"
+    },
+    "taxonomy": [
+      "https://xbrl.sec.gov/dei/2025/dei-2025.xsd",
+      "https://xbrl.fasb.org/us-gaap/2025/elts/us-gaap-2025.xsd"
+    ]
+  },
+  "facts": {
+    "filingForm": {
+      "dimensions": {
+        "entity": "cik:0000000000",
+        "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+        "concept": "dei:DocumentType"
+      },
+      "value": "10-K"
+    },
+    "fiscalYearClose": {
+      "dimensions": {
+        "entity": "cik:0000000000",
+        "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+        "concept": "dei:DocumentPeriodEndDate"
+      },
+      "value": "2025-12-31"
+    },
+    "registrantCik": {
+      "dimensions": {
+        "entity": "cik:0000000000",
+        "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+        "concept": "dei:EntityCentralIndexKey"
+      },
+      "value": "0000000000"
+    },
+    "assets2024": {
+      "dimensions": {
+        "entity": "cik:0000000000",
+        "period": "2025-01-01T00:00:00",
+        "concept": "us-gaap:Assets",
+        "unit": "iso4217:USD",
+        "srt:ConsolidationItemsAxis": "srt:ParentCompanyMember"
+      },
+      "value": "15100000",
+      "decimals": 0
+    },
+    "liabilitiesAndEquity2024": {
+      "dimensions": {
+        "entity": "cik:0000000000",
+        "period": "2025-01-01T00:00:00",
+        "concept": "us-gaap:LiabilitiesAndStockholdersEquity",
+        "unit": "iso4217:USD",
+        "srt:ConsolidationItemsAxis": "srt:ParentCompanyMember"
+      },
+      "value": "15100000",
+      "decimals": 0
+    },
+    "assets2025": {
+      "dimensions": {
+        "entity": "cik:0000000000",
+        "period": "2026-01-01T00:00:00",
+        "concept": "us-gaap:Assets",
+        "unit": "iso4217:USD"
+      },
+      "value": "17400000",
+      "decimals": 0
+    },
+    "liabilitiesAndEquity2025": {
+      "dimensions": {
+        "entity": "cik:0000000000",
+        "period": "2026-01-01T00:00:00",
+        "concept": "us-gaap:LiabilitiesAndStockholdersEquity",
+        "unit": "iso4217:USD"
+      },
+      "value": "17400000",
+      "decimals": 0
+    }
+  }
+}

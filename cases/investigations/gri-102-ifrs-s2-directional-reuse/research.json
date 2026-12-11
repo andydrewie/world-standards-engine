@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wse.research.gri102-ifrss2-ghg-directional-reuse",
+  "status": "source-candidate-unimplemented",
+  "question": "Which IFRS S2 greenhouse gas emissions disclosures can be reused directionally for which GRI 102 obligations, with which independent conditions?",
+  "discoveryFindings": [
+    "The joint issuer statement addresses direction from IFRS S2 emissions disclosures to corresponding GRI 102 requirements in reporting under both standards.",
+    "It points to using the 2004 GHG Protocol Corporate Accounting and Reporting Standard and to referencing each disclosure's location under the GRI 1 content-index provision.",
+    "Principles, completeness, reporting boundary, interpretation, effective dates, and individual scope-specific disclosure mappings need the operative standards and edition checks.",
+    "Reject unqualified whole-standard equivalence and inverse reuse from GRI 102 to IFRS S2.",
+    "The GRI publisher FAQ ties its 2027 transition to publication of climate reporting, with early adoption encouraged. IFRS S2 amendment paragraph C1B ties its 2027 transition to the start of an annual reporting period and permits early application subject to disclosure.",
+    "IFRS S2 can allow jurisdiction-required alternatives to the GHG Protocol method within the applicable conditions. The joint statement requires the Corporate Standard for this GRI reuse path. IFRS S2 compliance alone is insufficient.",
+    "A scope-specific mapping needs to preserve location-based versus market-based Scope 2, reporting group and organizational boundaries, and relevant Scope 3 categories. Keep an absent content-index link and partial jurisdictional method as separate negative controls."
+  ],
+  "unresolved": [
+    {
+      "artifact": "GRI 102: Climate Change 2025 and GRI 1: Foundation 2021 operative text with applicable usage terms",
+      "reason": "The official downloads are discoverable. GRI's standards-download flow requested email activation; no activation or details were submitted. The joint statement, FAQ and basis of conclusions do not replace the exact GRI 102 and GRI 1 clauses."
+    },
+    {
+      "artifact": "IFRS S2 edition selection and product-use rights",
+      "reason": "Official issued and required materials and the December 2025 amendment were acquired for research. Identify the operative edition and applicable local adoption or election in each case. The project has not established rights for integrating the licensed materials into the engine or redistributing source text."
+    },
+    {
+      "artifact": "Implementation and independent practitioner review",
+      "reason": "No operative mapping is asserted or scored while clause and edition verification remain open."
+    }
+  ],
+  "nextCheck": "With authorized editions, compare each corresponding fact's surface, jurisdictional measurement substitution, boundary, period and content-index evidence. Freeze scope-by-scope independent expected outcomes before encoding.",
+  "review": {
+    "machine": "discovery",
+    "practitioner": "pending"
+  },
+  "acquired": [
+    {
+      "title": "GRI 102 and IFRS S2: Statement on reporting on both standards and equivalence for IFRS S2 on GHG Emissions Disclosures",
+      "issuer": [
+        "IFRS Foundation",
+        "GRI"
+      ],
+      "sourceType": "joint-issuer-explanatory-statement",
+      "published": "2025-06-26",
+      "provision": "Section 4, using IFRS S2 emission disclosures",
+      "url": "https://www.globalreporting.org/media/skah10bp/gri-102-and-ifrs-s2-statement-on-reporting-on-both-standards-and-equivalence.pdf",
+      "sha256": "2d7cbdb454773268b04ccd94afbe2c714e106daa6ae8e6909e6090121cef25cf",
+      "sizeBytes": 253557,
+      "acquiredAt": "2026-12-11T16:49:07Z",
+      "redistributed": false
+    },
+    {
+      "title": "GRI 102: Climate Change 2025 Frequently Asked Questions",
+      "url": "https://globalreporting.org/media/qadh4mpf/gri-102-climate-change-2025-frequently-asked-questions-faqs.pdf",
+      "role": "GRI explanatory material",
+      "sha256": "efa7a9854d36aba1b7865de7bd6bb657431fce8190989782daab44424c61f6b2",
+      "sizeBytes": 280981,
+      "acquiredAt": "2026-12-11T16:50:34Z",
+      "redistributed": false
+    },
+    {
+      "title": "GSSB basis for conclusions, March 2025",
+      "url": "https://www.globalreporting.org/media/ptrf3nuv/item-06-gri-topic-standard-for-climate-change-basis-for-conclusions.pdf",
+      "role": "GSSB project document. Scope discovery, not operative text.",
+      "sha256": "cc613db8c736624d0f90dafa2b1dd3eee5ddcae7903cc5b4cb9c69bb6c80b601",
+      "sizeBytes": 517933,
+      "acquiredAt": "2026-12-11T16:50:12Z",
+      "redistributed": false
+    },
+    {
+      "title": "IFRS S2 Climate-related Disclosures as issued in 2023",
+      "url": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2023/issued/issbs2.html",
+      "role": "Official IFRS S2 original publication. Relevant normative references include paragraph 29(a), B19–B29, Appendix C and related Scope 3 application guidance.",
+      "sha256": "5b54d3dd7a7ed88299f8f05a23d869452cf9830e39afac33d6afb595eceadfe5",
+      "sizeBytes": 473764,
+      "acquiredAt": "2026-12-11T16:49:50Z",
+      "redistributed": false
+    },
+    {
+      "title": "Amendments to Greenhouse Gas Emissions Disclosures, December 2025",
+      "url": "https://www.ifrs.org/content/dam/ifrs/publications/amendments/english/2025/issb-2025-1-amendments-ifrs-s2.pdf",
+      "role": "Official IFRS S2 amendment with paragraph C1B and related emissions measurement provisions.",
+      "sha256": "09e53db1e1e7a6e009542883b0001647408c13d8556cf599bfa8eecf0a312a86",
+      "sizeBytes": 316126,
+      "acquiredAt": "2026-12-11T16:49:10Z",
+      "redistributed": false
+    },
+    {
+      "title": "IFRS S2, 2026 issued compilation",
+      "url": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2026/issued/issbs2.html",
+      "role": "Official compilation. Check each provision's operative date.",
+      "sha256": "d5c9181e43b27a2b01d71a71ba51b4028e6e13029f6283b3681b30d7fcfd6e74",
+      "sizeBytes": 214691,
+      "acquiredAt": "2026-12-11T16:48:58Z",
+      "redistributed": false
+    },
+    {
+      "title": "IFRS S2, 2026 required compilation",
+      "url": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2026/required/issbs2.html",
+      "role": "Official required compilation for the edition. Early application and future amendments need separate checks.",
+      "sha256": "cfa1014590e4f6f4b82f82dc5fec9af164f8a8035ad67ef4438bfdeed383b042",
+      "sizeBytes": 195837,
+      "acquiredAt": "2026-12-11T16:49:59Z",
+      "redistributed": false
+    },
+    {
+      "title": "The Greenhouse Gas Protocol: A Corporate Accounting and Reporting Standard, revised edition 2004",
+      "url": "https://ghgprotocol.org/sites/default/files/standards/ghg-protocol-revised.pdf",
+      "role": "Official methodology reference used by the joint statement.",
+      "sha256": "cfcda4dd20a0b0936b30e5e5c7c635c26efdfa770d29c1004f549bf082c0fe3c",
+      "sizeBytes": 3680902,
+      "acquiredAt": "2026-12-11T16:49:22Z",
+      "redistributed": false
+    }
+  ],
+  "rightsReferences": {
+    "GRI": "https://www.globalreporting.org/copyright/",
+    "IFRSFoundation": "https://www.ifrs.org/products-and-services/sustainability-products-and-services/ifrs-sustainability-licensing/",
+    "GHGProtocol": "https://ghgprotocol.org/terms-use"
+  },
+  "priorProject": {
+    "repository": "https://github.com/andydrewie/lean-ifrs-sustainability",
+    "commit": "c7a3bf80e06324f8a6cff697fd31cea71425db69",
+    "inspection": "prior-project.md",
+    "runtimeReuse": "No files copied. Investigative cases reproduced separately; older propositions are not promoted into this release."
+  }
+}

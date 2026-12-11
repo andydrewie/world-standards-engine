@@ -1,0 +1,165 @@
+{
+  "workflow": {
+    "id": "assurance-evidence-fit",
+    "en": "Assurance evidence fit",
+    "zh-Hant": "確信證據適用範圍",
+    "proposed": "reuse-assurance",
+    "variants": [
+      "baseline",
+      "underlying",
+      "matched-example",
+      "wrong-period",
+      "wrong-boundary",
+      "wrong-criteria",
+      "wrong-level",
+      "missing-evidence"
+    ],
+    "inputFields": [
+      {
+        "id": "period",
+        "label": {
+          "en": "Requested period",
+          "zh-Hant": "指定報告期間"
+        },
+        "options": [
+          {
+            "value": "fy2025",
+            "label": {
+              "en": "FY2025",
+              "zh-Hant": "2025 會計年度"
+            }
+          },
+          {
+            "value": "fy2024",
+            "label": {
+              "en": "FY2024",
+              "zh-Hant": "2024 會計年度"
+            }
+          }
+        ]
+      },
+      {
+        "id": "boundary",
+        "label": {
+          "en": "Requested population",
+          "zh-Hant": "指定報告母體"
+        },
+        "options": [
+          {
+            "value": "stated",
+            "label": {
+              "en": "Documented population",
+              "zh-Hant": "文件所載母體"
+            }
+          },
+          {
+            "value": "expanded",
+            "label": {
+              "en": "Additional facilities beyond documented scope",
+              "zh-Hant": "超出文件範圍的其他設施"
+            }
+          }
+        ]
+      },
+      {
+        "id": "level",
+        "label": {
+          "en": "Exact assurance level for the request",
+          "zh-Hant": "指定確信程度"
+        },
+        "options": [
+          {
+            "value": "reasonable",
+            "label": {
+              "en": "Reasonable",
+              "zh-Hant": "合理確信"
+            }
+          },
+          {
+            "value": "limited",
+            "label": {
+              "en": "Limited",
+              "zh-Hant": "有限確信"
+            }
+          }
+        ]
+      }
+    ],
+    "gaps": {
+      "en": "This research check evaluates support for the selected Scope 1 assertion and exact engagement. Issuer-wide coverage, cross-year comparability and legal sufficiency require separate evidence. Practitioner review and evidence permissions remain open.",
+      "zh-Hant": "本研究檢視特定範疇一聲明與確信案件的證據適用性。發行人整體涵蓋範圍、跨年度可比性及法定要件各有獨立證據。專業審查與證據使用權限仍待確認。"
+    }
+  },
+  "labels": {
+    "baseline": [
+      "Published sustainability assurance",
+      "已公開永續報告確信"
+    ],
+    "underlying": [
+      "Published scoped verification opinion",
+      "已公開範圍明確的查證意見"
+    ],
+    "matched-example": [
+      "Illustrative matched opinion",
+      "同範圍意見假設範例"
+    ],
+    "wrong-period": [
+      "Illustrative prior period",
+      "不同期間假設範例"
+    ],
+    "wrong-boundary": [
+      "Illustrative smaller population",
+      "較小場址母體假設範例"
+    ],
+    "wrong-criteria": [
+      "Illustrative different criteria",
+      "不同準則假設範例"
+    ],
+    "wrong-level": [
+      "Illustrative different level",
+      "不同確信程度假設範例"
+    ],
+    "missing-evidence": [
+      "Illustrative missing document",
+      "欠缺文件假設範例"
+    ],
+    "reuse-assurance": [
+      "Use evidence for the selected assertion",
+      "將證據用於所選聲明"
+    ],
+    "collect-scoped-assurance": [
+      "Collect the missing scoped assurance",
+      "取得缺少的適用確信文件"
+    ]
+  },
+  "actions": {
+    "tw.assurance.document-available": [
+      "Obtain the exact signed original and record its issue date, publication evidence and edition.",
+      "取得並核對原始簽署文件、出具日、資料知悉日與版本。"
+    ],
+    "tw.assurance.direct-verification": [
+      "Check the scope of direct greenhouse-gas verification and any exclusion.",
+      "核對驗證是否直接涵蓋溫室氣體原始資料。"
+    ],
+    "tw.assurance.subject": [
+      "Match the issuer, Scope 1 metric, measured amount and unit.",
+      "核對發行人、範疇一指標、金額或數量及單位。"
+    ],
+    "tw.assurance.period": [
+      "Match the requested reporting period against the exact signed scope.",
+      "核對確信意見涵蓋的報告起訖日。"
+    ],
+    "tw.assurance.boundary": [
+      "Match the boundary and assess changes to sites, entities or reporting population.",
+      "核對確信意見與目標聲明所涵蓋的場址及實體。"
+    ],
+    "tw.assurance.criteria": [
+      "Confirm the stated verification procedure and inventory criteria against the selected request.",
+      "確認原始意見明列的查證程序與盤查準則及版本。"
+    ],
+    "tw.assurance.level": [
+      "Check the assurance level stated for this metric under the selected engagement procedure.",
+      "核對同一範疇與查證程序的確信程度。"
+    ]
+  }
+}

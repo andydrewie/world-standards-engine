@@ -78,15 +78,18 @@ function pfExplanation() {
 }
 const screenHelp = node("p", "", "hint");
 el("composition").parentNode.after(screenHelp);
-function compositionLabels() {
-  const isTsmc = el("company").value === "tsmc";
+function classification(company, value) {
+  const isTsmc = company === "tsmc";
   const short = isTsmc ? tr("4 fluorinated carbons","碳氟鏈長度 4") : tr("Below C5","低於 C5");
   const values = {
     long: isTsmc ? tr("5 fluorinated carbons","碳氟鏈長度 5") : tr("C5 · confirmed","確認含 C5"),
     short: short + tr(" · undisclosed"," · 未揭露"),
     disclosed: short + tr(" · disclosed"," · 已揭露"),
   };
-  for (const opt of el("composition").options) if (values[opt.value]) opt.textContent = values[opt.value];
+  return values[value] || tr(...menus.composition[value]);
+}
+function compositionLabels() {
+  for (const opt of el("composition").options) opt.textContent = classification(el("company").value, opt.value);
   screenHelp.textContent = pfExplanation();
 }
 function controls() {
@@ -286,8 +289,8 @@ function trace(f, o, p) {
   for (const key of fieldKeys) {
     const sel = o.selected[key], record = o.history[key]?.at(-1);
     const date = record ? " · " + record.recorded : "";
-    const description = key === "composition" && o.id === "switch" ?
-      el("composition").selectedOptions[0].textContent : tr(...menus[key][sel]);
+    const description = key === "composition" ?
+      classification(o.selected.company, sel) : tr(...menus[key][sel]);
     body.append(node("p",tr(...titles[key]) + " · " + description + date));
     if (key === "composition") body.append(node("p",pfExplanation(),"hint"));
   }

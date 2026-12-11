@@ -174,21 +174,19 @@ def outage(page):
 
 def profile_roundtrips(page):
     """Switching profiles cannot silently promote a pending R2 plan to ready."""
-    for company, field, value, status in (
-        ("umc", "acknowledgment", "no", "conditional"),
-        ("tsmc", "esh", "unknown", REVIEW),
-        ("tsmc", "lab", "no", "conditional"),
-    ):
-        assess(page, page.locator("#reset").click, REVIEW, "retain")
-        if company == "tsmc":
-            select(page, "company", company, REVIEW, "retain")
-        snapshot(page, "2026-12-15", READY, "switch")
-        first = select(page, field, value, status, "retain")
-        other = "tsmc" if company == "umc" else "umc"
-        select(page, "company", other, READY, "switch")
-        restored = select(page, "company", company, status, "retain")
-        matches(restored["decisionId"], first["decisionId"], f"Restored {field} evidence")
-        expect(page.locator("#" + field)).to_have_value(value)
+    for company, field in (("umc", "acknowledgment"), ("tsmc", "esh"), ("tsmc", "lab")):
+        for value, status in (("yes", READY), ("no", "conditional"), ("unknown", REVIEW)):
+            assess(page, page.locator("#reset").click, REVIEW, "retain")
+            if company == "tsmc":
+                select(page, "company", company, REVIEW, "retain")
+            initial = snapshot(page, "2026-12-15", READY, "switch")
+            choice = "switch" if status == READY else "retain"
+            first = initial if value == "yes" else select(page, field, value, status, choice)
+            other = "tsmc" if company == "umc" else "umc"
+            select(page, "company", other, READY, "switch")
+            restored = select(page, "company", company, status, choice)
+            matches(restored["decisionId"], first["decisionId"], f"Restored {field} evidence")
+            expect(page.locator("#" + field)).to_have_value(value)
 
 
 def desktop(page, url, images):

@@ -3,12 +3,13 @@ set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-lake build Wse wse-eval
+lake build Wse wse-eval wse-evidence
 for suite in native xbrl issued_reporting company_ixbrl operations integration; do
   compgen -G "tests/$suite/test_*.py" > /dev/null
   python -m unittest discover -s "tests/$suite" -v
 done
 python engine/check_proofs.py
+python engine/check_board.py
 python engine/check_cap.py
 python engine/check_wire.py
 python -m wse.coverage --check

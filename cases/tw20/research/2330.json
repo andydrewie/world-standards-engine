@@ -1,0 +1,28 @@
+{
+  "version": "1.0",
+  "code": "2330",
+  "sources": {
+    "tsmc-sustainability-fy2025-en": {
+      "version": "FY2025 English sustainability report",
+      "url": "https://esg.tsmc.com/file/public/2025-TSMC-Sustainability-Report-e.pdf",
+      "asOf": "2026-12-11",
+      "rights": "Attribution, bibliographic reference and independently stated findings only. The site permits personal non-commercial browsing. Obtain express written consent for broader uses under the terms, including reproduction, integration and commercial reuse.",
+      "sha256": "98a4f939d0a437d4253e81713bd7590f1487b8ce40af4847e0b72bb676716783",
+      "issuer": "TSMC",
+      "published": null,
+      "bytes": 21714333,
+      "retrieved": "2026-12-11",
+      "publisherEntry": "research/enterprise/buyers.json",
+      "type": "PDF",
+      "pages": 238,
+      "selectedTextSHA256": {
+        "71": "f41c6ec23e6d83819f3f1f988b739c9f533ea500b9483ea84f46477188622862",
+        "173": "95de8aec4c091c00a8dd717f7c15936fdde859e65c80f56e561493b0599a4a63"
+      }
+    }
+  },
+  "review": "The Taiwan spare parts row separates 45.3% achieved from the target of 45.0%. New tool reviews and clearances are separately listed in the occupational safety table. The two scenarios deliberately query different roles, material origin and tool safety sign-off.",
+  "rejectedReading": "The difference between reviews and clearances is neither a backlog nor an accident count. No Taiwan percentage proves a lot’s origin.",
+  "acquisitionLimits": [],
+  "methods": "Use copies obtained under applicable publisher terms. Check the raw SHA-256 at the recorded URL. For PDFs, verify the EOF marker and page count, then hash stdout from pdftotext -layout -f N -l N FILE - with Poppler 25.03.0, where N is the one-based PDF page. For HTML articles, parse UTF-8 using lxml.html, select //p|//li[not(.//p)] in document order, normalize each text_content() by splitting on whitespace and joining with a single space, and hash the UTF-8 result for each unique marker below. Markup can drift. Review substantive changes and preserve old snapshots. For SEC Inline XBRL use the filed accession and the validated context receipt. TWSE snapshot facts are separately mapped in public/{code}.json. All thresholds and private evidence changes are research scenarios."
+}

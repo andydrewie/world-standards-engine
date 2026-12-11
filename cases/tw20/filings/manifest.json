@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tw20-sec-ifrs-inline@1.0.0",
+  "extends": "company-sec-ifrs-inline@1.0.0",
+  "baseline": {
+    "2330": "tsmc",
+    "2303": "umc"
+  },
+  "companies": {
+    "3711": {
+      "name": "ASE Technology Holding Co., Ltd.",
+      "cik": "0001122411",
+      "accession": "0001193125-26-135585",
+      "filedOn": "2026-04-01",
+      "coverFactIds": {
+        "DocumentType": "ixv-115754",
+        "DocumentPeriodEndDate": "ixv-115757",
+        "EntityCentralIndexKey": "ixv-101891"
+      },
+      "factIds": [
+        "ixv-115754",
+        "ixv-115757",
+        "ixv-101891",
+        "ixv-115941",
+        "ixv-116053"
+      ],
+      "form": "20-F",
+      "fiscalYearEnd": "2025-12-31",
+      "reportingPeriod": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+      "entryPoint": "https://www.sec.gov/Archives/edgar/data/1122411/000119312526135585/d50802d20f.htm",
+      "taxonomyDocuments": [
+        "http://www.xbrl.org/2003/xbrl-instance-2003-12-31.xsd",
+        "http://www.xbrl.org/2003/xbrl-linkbase-2003-12-31.xsd",
+        "http://www.xbrl.org/2003/xl-2003-12-31.xsd",
+        "http://www.xbrl.org/2003/xlink-2003-12-31.xsd",
+        "http://www.xbrl.org/2005/xbrldt-2005.xsd",
+        "http://www.xbrl.org/2006/ref-2006-02-27.xsd",
+        "http://www.xbrl.org/lrr/role/negated-2009-12-16.xsd",
+        "http://www.xbrl.org/lrr/role/net-2009-12-16.xsd",
+        "https://www.sec.gov/Archives/edgar/data/1122411/000119312526135585/asx-20251231.xsd",
+        "https://www.sec.gov/Archives/edgar/data/1122411/000119312526135585/d50802d20f.htm",
+        "https://www.xbrl.org/2020/extensible-enumerations-2.0.xsd",
+        "https://www.xbrl.org/2023/calculation-1.1.xsd",
+        "https://www.xbrl.org/dtr/type/2020-01-21/types.xsd",
+        "https://www.xbrl.org/dtr/type/2022-03-31/types.xsd",
+        "https://www.xbrl.org/dtr/type/2024-01-31/types.xsd",
+        "https://xbrl.fasb.org/srt/2025/elts/srt-2025.xsd",
+        "https://xbrl.fasb.org/srt/2025/elts/srt-roles-2025.xsd",
+        "https://xbrl.fasb.org/srt/2025/elts/srt-types-2025.xsd",
+        "https://xbrl.fasb.org/us-gaap/2025/elts/us-gaap-2025.xsd",
+        "https://xbrl.fasb.org/us-gaap/2025/elts/us-roles-2025.xsd",
+        "https://xbrl.fasb.org/us-gaap/2025/elts/us-types-2025.xsd",
+        "https://xbrl.ifrs.org/taxonomy/2025-03-27/full_ifrs/dimensions-ea/dim_ifrs_ea_2025-03-27_role-995000.xml",
+        "https://xbrl.ifrs.org/taxonomy/2025-03-27/full_ifrs/dimensions-ea/rol_ifrs_ea-dim_2025-03-27.xsd",
+        "https://xbrl.ifrs.org/taxonomy/2025-03-27/full_ifrs/dimensions/dim_full_ifrs_2025-03-27_role-995000.xml",
+        "https://xbrl.ifrs.org/taxonomy/2025-03-27/full_ifrs/dimensions/rol_full_ifrs-dim_2025-03-27.xsd",
+        "https://xbrl.ifrs.org/taxonomy/2025-03-27/full_ifrs/full_ifrs-cor_2025-03-27.xsd",
+        "https://xbrl.sec.gov/country/2025/country-2025.xsd",
+        "https://xbrl.sec.gov/currency/2025/currency-2025.xsd",
+        "https://xbrl.sec.gov/cyd/2025/cyd-2025.xsd",
+        "https://xbrl.sec.gov/cyd/2025/cyd-af-2025.xsd",
+        "https://xbrl.sec.gov/cyd/2025/cyd-af-sub-2025.xsd",
+        "https://xbrl.sec.gov/dei/2025/dei-2025.xsd",
+        "https://xbrl.sec.gov/ecd/2025/ecd-2025.xsd",
+        "https://xbrl.sec.gov/ecd/2025/ecd-sub-2025.xsd",
+        "https://xbrl.sec.gov/exch/2025/exch-2025.xsd",
+        "https://xbrl.sec.gov/naics/2025/naics-2025.xsd",
+        "https://xbrl.sec.gov/sic/2025/sic-2025.xsd",
+        "https://xbrl.sec.gov/stpr/2025/stpr-2025.xsd"
+      ],
+      "snapshot": {
+        "sha256": "dd66fcb54b49aa1f62b1e9ec74aa69384826bc1c052e232f8ea8da973cc5d3e3",
+        "validatedOn": "2026-12-11T21:53:55Z"
+      }
+    },
+    "2412": {
+      "name": "Chunghwa Telecom Co., Ltd.",
+      "cik": "0001132924",
+      "accession": "0001193125-26-155848",
+      "filedOn": "2026-04-15",
+      "coverFactIds": {
+        "DocumentType": "F_9398cb01-d4ef-41ed-86df-593215316ff8",
+        "DocumentPeriodEndDate": "F_4850f8f4-1b40-43f9-b50e-27304c552b37",
+        "EntityCentralIndexKey": "F_2ef2042f-c1da-4c6c-9df2-aaa0732304a5"
+      },
+      "factIds": [
+        "F_9398cb01-d4ef-41ed-86df-593215316ff8",
+        "F_4850f8f4-1b40-43f9-b50e-27304c552b37",
+        "F_2ef2042f-c1da-4c6c-9df2-aaa0732304a5",
+        "F_f22f11b0-1b47-48c5-8b9e-ec186635cbd5",
+        "F_dcfa3210-27a1-45ad-ad5a-97b2387fe0ac"
+      ],
+      "form": "20-F",
+      "fiscalYearEnd": "2025-12-31",
+      "reportingPeriod": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+      "entryPoint": "https://www.sec.gov/Archives/edgar/data/1132924/000119312526155848/cht-20251231.htm",
+      "taxonomyDocuments": [
+        "http://www.xbrl.org/2003/xbrl-instance-2003-12-31.xsd",
+        "http://www.xbrl.org/2003/xbrl-linkbase-2003-12-31.xsd",
+        "http://www.xbrl.org/2003/xl-2003-12-31.xsd",
+        "http://www.xbrl.org/2003/xlink-2003-12-31.xsd",
+        "http://www.xbrl.org/2005/xbrldt-2005.xsd",
+        "http://www.xbrl.org/2006/ref-2006-02-27.xsd",
+        "http://www.xbrl.org/lrr/arcrole/esma-arcrole-2018-11-21.xsd",
+        "http://www.xbrl.org/lrr/role/negated-2009-12-16.xsd",
+        "http://www.xbrl.org/lrr/role/net-2009-12-16.xsd",
+        "https://www.sec.gov/Archives/edgar/data/1132924/000119312526155848/cht-20251231.htm",
+        "https://www.sec.gov/Archives/edgar/data/1132924/000119312526155848/cht-20251231.xsd",
+        "https://www.xbrl.org/2020/extensible-enumerations-2.0.xsd",
+        "https://www.xbrl.org/2023/calculation-1.1.xsd",
+        "https://www.xbrl.org/dtr/type/2020-01-21/types.xsd",
+        "https://www.xbrl.org/dtr/type/2022-03-31/types.xsd",
+        "https://www.xbrl.org/dtr/type/2024-01-31/types.xsd",
+        "https://xbrl.fasb.org/srt/2025/elts/srt-2025.xsd",
+        "https://xbrl.fasb.org/srt/2025/elts/srt-roles-2025.xsd",
+        "https://xbrl.fasb.org/srt/2025/elts/srt-types-2025.xsd",
+        "https://xbrl.fasb.org/us-gaap/2025/elts/us-gaap-2025.xsd",
+        "https://xbrl.fasb.org/us-gaap/2025/elts/us-roles-2025.xsd",
+        "https://xbrl.fasb.org/us-gaap/2025/elts/us-types-2025.xsd",
+        "https://xbrl.ifrs.org/taxonomy/2025-03-27/full_ifrs/dimensions-ea/dim_ifrs_ea_2025-03-27_role-995000.xml",
+        "https://xbrl.ifrs.org/taxonomy/2025-03-27/full_ifrs/dimensions-ea/rol_ifrs_ea-dim_2025-03-27.xsd",
+        "https://xbrl.ifrs.org/taxonomy/2025-03-27/full_ifrs/dimensions/dim_full_ifrs_2025-03-27_role-995000.xml",
+        "https://xbrl.ifrs.org/taxonomy/2025-03-27/full_ifrs/dimensions/rol_full_ifrs-dim_2025-03-27.xsd",
+        "https://xbrl.ifrs.org/taxonomy/2025-03-27/full_ifrs/full_ifrs-cor_2025-03-27.xsd",
+        "https://xbrl.sec.gov/country/2025/country-2025.xsd",
+        "https://xbrl.sec.gov/currency/2025/currency-2025.xsd",
+        "https://xbrl.sec.gov/cyd/2025/cyd-2025.xsd",
+        "https://xbrl.sec.gov/dei/2025/dei-2025.xsd",
+        "https://xbrl.sec.gov/ecd/2025/ecd-2025.xsd",
+        "https://xbrl.sec.gov/ecd/2025/ecd-sub-2025.xsd",
+        "https://xbrl.sec.gov/stpr/2025/stpr-2025.xsd"
+      ],
+      "snapshot": {
+        "sha256": "10c735ca6476e49c558717197c4ba81316c45fbee2d9c0123db6b23e63c6cf6a",
+        "validatedOn": "2026-12-11T21:54:07Z"
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "url": "http://www.xbrl.org/lrr/arcrole/esma-arcrole-2018-11-21.xsd",
+      "sha256": "52640b1d3568f6fd497e9037abc1734612a30037e1c38fa89447a8878632aceb",
+      "size": 1023,
+      "acquisition": "arelle"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1122411/000119312526135585/asx-20251231.xsd",
+      "sha256": "6e1d46711c5526c676933161e6d2042637684342f4df0ee956d835f340adefdf",
+      "size": 5040414,
+      "acquisition": "publisher",
+      "downloadUrl": "https://www.sec.gov/Archives/edgar/data/1122411/000119312526135585/asx-20251231.xsd"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1122411/000119312526135585/d50802d20f.htm",
+      "sha256": "310e0b7226eec9701ebccfe7908c619693169e75a9683629735e88e29c078372",
+      "size": 10672452,
+      "acquisition": "publisher",
+      "downloadUrl": "https://www.sec.gov/Archives/edgar/data/1122411/000119312526135585/d50802d20f.htm"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1132924/000119312526155848/cht-20251231.htm",
+      "sha256": "a776052e0bfa073139c62d20c3e086f65bfd133f32fd7c3d7eca36c2cd86a7b7",
+      "size": 16296393,
+      "acquisition": "publisher",
+      "downloadUrl": "https://www.sec.gov/Archives/edgar/data/1132924/000119312526155848/cht-20251231.htm"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1132924/000119312526155848/cht-20251231.xsd",
+      "sha256": "ccd04b7a45097516a95c13a41a6f793eb097562f5d01ad2a20c6540ca6645844",
+      "size": 5180991,
+      "acquisition": "publisher",
+      "downloadUrl": "https://www.sec.gov/Archives/edgar/data/1132924/000119312526155848/cht-20251231.xsd"
+    }
+  ]
+}

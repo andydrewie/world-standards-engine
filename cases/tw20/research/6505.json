@@ -20,14 +20,15 @@
         "58": "4456b74f346259022c5d1b42ceec25cbfc41d8784a0d3540ae0bea2dc8604503",
         "67": "0821854931644cd24ec3abf3c6d53e7bc5588c4096561d97f775a13409bba2b0"
       },
-      "rights": "Issuer material. Cite and verify against the original under publisher terms. No source text, reproduction license or operational endorsement supplied."
+      "rights": "Issuer material. Cite and verify against the original under publisher terms. No source text, reproduction license or operational endorsement supplied.",
+      "completeDownload": "HTTP 200. Content-Length matched the received byte count, with PDF EOF marker and all pages readable by Poppler."
     }
   },
   "review": "The FPCC ESG homepage links the August 2026 report. Page 2 identifies the Taiwan-focused reporting scope. Page 57 separates FPCC procurement from the two subsidiaries listed there. Page 66 records treatment of used cooking oil and an April 2026 permit milestone. The per-fact cutoff is our observation date.",
   "rejectedReading": "Do not transfer the subsidiary local-purchase rate to the parent, the used lubricant figure to cooking oil, or the treatment volume to certified aviation fuel output.",
   "acquisitionLimits": [
-    "The TWSE Chinese company summary PDF endpoint returned HTTP 307 with a security notice. Used original issuer publications instead.",
-    "The general FPCC homepage served an interactive verification page. The separate public FPCC ESG publication index linked the complete report without requiring a login."
+    "https://www.twse.com.tw/pdf/6505_ch.pdf returned HTTP 307 and 947 bytes of HTML carrying a security notice. No PDF was used from this endpoint. The issuer’s own publications supply the sector facts.",
+    "https://www.fpcc.com.tw/ served an interactive verification page. The separate public FPCC ESG publication index linked the complete report without requiring a login."
   ],
   "methods": "HTTPS downloads from issuer links. For each full PDF check SHA-256 and EOF, then use pdftotext -layout on the entire file with Poppler 25.03.0, split UTF-8 output at form feeds retaining line feeds, hash the page selected by 1-based PDF index. For HTML, parse UTF-8 with lxml.html, remove script/style/nav/footer/noscript/header using drop_tree, take text_content, normalize nonempty lines to single spaces and join with LF without terminal LF. Dynamic markup may change independently of article text. Compare the selected passage and publication date before updating. No practitioner sign-off."
 }

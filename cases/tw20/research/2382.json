@@ -21,13 +21,14 @@
         "90": "6c158f2066700f126534134e88e78687d5c119a56d2e69ce24d33f9f31082961",
         "91": "8d616acc37c3ea5293f2a117a00600e20cd1ebb81d5f729b575ca38149a9dfd8"
       },
-      "rights": "Issuer material. Cite and verify against the original under publisher terms. No source text, reproduction license or operational endorsement supplied."
+      "rights": "Issuer material. Cite and verify against the original under publisher terms. No source text, reproduction license or operational endorsement supplied.",
+      "completeDownload": "HTTP 200. Content-Length matched the received byte count, with PDF EOF marker and all pages readable by Poppler."
     }
   },
-  "review": "The issuer report index references data/report-data.js and its PDF link. Printed pp. 89–90 define the electricity and all-energy ratios separately. TWSE t187ap46_L_2 confirms 56.1100% for the latter, with its own site description. The PDF date is the acquisition cutoff, not a publication claim. Printed p. 70 provides both supplier counts.",
+  "review": "The issuer report index references data/report-data.js and its PDF link. Printed pp. 89–90 define the electricity and all-energy ratios separately. TWSE t187ap46_L_2 confirms 56.1100% for the latter, with its own site description. The as-of date records the acquisition cutoff. PDF metadata and the general reporting schedule do not establish an exact publication date. Printed p. 70 provides both supplier counts.",
   "rejectedReading": "Do not treat 58.43% and 56.11% as a contradiction. Fuel inclusion changes the denominator. Use EMRT counts without silently rewriting the displayed percentages or substituting a CMRT return.",
   "acquisitionLimits": [
-    "The TWSE Chinese company summary PDF endpoint returned HTTP 307 with a security notice. Used original issuer publications instead.",
+    "https://www.twse.com.tw/pdf/2382_ch.pdf returned HTTP 307 and 947 bytes of HTML carrying a security notice. No PDF was used from this endpoint. The issuer’s own publications supply the sector facts.",
     "First Quanta HTTPS download hit a 55-second client timeout after 13,761,952 of 25,977,143 bytes. Discarded that response and fetched all 25,977,143 bytes with a longer timeout. Checked 179 pages and EOF."
   ],
   "methods": "HTTPS downloads from issuer links. For each full PDF check SHA-256 and EOF, then use pdftotext -layout on the entire file with Poppler 25.03.0, split UTF-8 output at form feeds retaining line feeds, hash the page selected by 1-based PDF index. For HTML, parse UTF-8 with lxml.html, remove script/style/nav/footer/noscript/header using drop_tree, take text_content, normalize nonempty lines to single spaces and join with LF without terminal LF. Dynamic markup may change independently of article text. Compare the selected passage and publication date before updating. No practitioner sign-off."

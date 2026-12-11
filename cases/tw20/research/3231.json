@@ -40,7 +40,7 @@
   "review": "The June release reports a percentage range for a surface-defect example. The July release announces D1 in Fort Worth and describes use of digital twin technology. HTML release text hashes refer to the extraction described below.",
   "rejectedReading": "Neither release proves that the exact June model runs at D1. Avoid linking the performance number to that facility or interpreting the facility amount as a loss forecast.",
   "acquisitionLimits": [
-    "The TWSE Chinese company summary PDF endpoint returned HTTP 307 with a security notice. Used original issuer publications instead."
+    "https://www.twse.com.tw/pdf/3231_ch.pdf returned HTTP 307 and 947 bytes of HTML carrying a security notice. No PDF was used from this endpoint. The issuer’s own publications supply the sector facts."
   ],
   "methods": "HTTPS downloads from issuer links. For each full PDF check SHA-256 and EOF, then use pdftotext -layout on the entire file with Poppler 25.03.0, split UTF-8 output at form feeds retaining line feeds, hash the page selected by 1-based PDF index. For HTML, parse UTF-8 with lxml.html, remove script/style/nav/footer/noscript/header using drop_tree, take text_content, normalize nonempty lines to single spaces and join with LF without terminal LF. Dynamic markup may change independently of article text. Compare the selected passage and publication date before updating. No practitioner sign-off."
 }

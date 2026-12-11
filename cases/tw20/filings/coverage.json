@@ -1,0 +1,749 @@
+{
+  "version": "1.0",
+  "reviewDateTaipei": "2026-12-12",
+  "objective": "Locate and validate original FY2025 consolidated filings with their issuer and taxonomy graph. Check the Taiwan filing separately from any SEC filing.",
+  "register": {
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "sha256": "d32a0bdcf3627b78ad54445932ff5a2c8b680877a2414e3cf34dae57a2f357f1",
+    "localReceiptUtc": "2026-12-11T21:51:50Z",
+    "rows": 10338,
+    "method": "Case-insensitive issuer-name substring search. Deduplicate cross-listed symbols by CIK. An empty result describes this snapshot and these terms only."
+  },
+  "openData": {
+    "url": "https://openapi.twse.com.tw/v1/swagger.json",
+    "sha256": "6f47523aead8cf9da8bba6e9b511198eb1b491080c6cb2e20dda927cc31d8bac",
+    "localReceiptUtc": "2026-12-11T21:48:58Z",
+    "paths": 143,
+    "xbrlStringOccurrences": 0
+  },
+  "dataCatalog": {
+    "url": "https://data.gov.tw/datasets/export/csv?type=dataset",
+    "sha256": "50f17c1888b335727c272555a4be4a1975b6538fb5480c4d96ed5616310d0263",
+    "localReceiptUtc": "2026-12-11T21:50:55Z",
+    "rows": 53612,
+    "xbrlStringOccurrences": 0
+  },
+  "domesticAccess": {
+    "url": "https://mops.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2454&SYEAR=2025&SSEASON=4&REPORT_ID=C",
+    "sha256": "53f23ecf88198a3061455374cbb07c059594905ed2f8a83a4f5dfde85ee9ccd2",
+    "localReceiptUtc": "2026-12-11T21:52:29Z",
+    "sample": "2454",
+    "status": 200,
+    "outcome": "HTML access denial, error 7641438225682836392. No filing received. Stopped on denial. Not extrapolated as evidence of 19 further access attempts.",
+    "appliesTo": "Domestic original filing replay remains unresolved across the 20. This does not invalidate the separately attributed TWSE exchange disclosures.",
+    "required": "An authorized original TWSE/MOPS FY2025 consolidated XBRL filing with entity and report identifiers, filing and amendment dates, exact extension and taxonomy files, access and use terms.",
+    "resume": "Verify the authorized archive digest and authority. Resolve and pin the local graph, validate it offline, compare fiscal periods, units and consolidation boundaries with each selected metric, and append a separate receipt. Do not substitute an SEC profile for Taiwan requirements."
+  },
+  "issuerIndexMethod": "Searched returned static HTML from TWSE-listed websites and visible linked investor pages for XBRL text or direct XML filing links. Redirects, dynamically generated content, unpublished pages or files with opaque links can limit discovery. URLs of search pages and body hashes are provenance only.",
+  "issuers": {
+    "2330": {
+      "issuer": "台灣積體電路製造股份有限公司",
+      "terms": [
+        "Taiwan Semiconductor"
+      ],
+      "matchedCik": [
+        "0001046179"
+      ],
+      "domesticStatus": "domestic-original-unverified",
+      "secStatus": "offline-original-validated",
+      "receipt": "adapters/company_ixbrl/snapshots/tsmc.json",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+      "entryPointSha256": "cd2c71eda6a2ddd129e033860dbfc2f22668208fa5ad632befd63bee526bd908",
+      "filed": "2026-04-16",
+      "accession": "0001628280-26-025362",
+      "processedFacts": 3565,
+      "documents": 39,
+      "graphSha256": "c1e7aa84803bf1606d30b6212db24f37981ff95d6dfead21b3111cc77303566d",
+      "diagnostics": []
+    },
+    "2303": {
+      "issuer": "聯華電子股份有限公司",
+      "terms": [
+        "United Microelectronics"
+      ],
+      "matchedCik": [
+        "0001033767"
+      ],
+      "domesticStatus": "domestic-original-unverified",
+      "secStatus": "offline-original-validated",
+      "receipt": "adapters/company_ixbrl/snapshots/umc.json",
+      "url": "https://www.sec.gov/Archives/edgar/data/1033767/000119312526193757/d91630d20f.htm",
+      "entryPointSha256": "b2ac7461f51fe0645df4f869614be7c54e6e1b4d7c083d0456da8563a4a14af6",
+      "filed": "2026-04-30",
+      "accession": "0001193125-26-193757",
+      "processedFacts": 3440,
+      "documents": 38,
+      "graphSha256": "0ee842a52602247fe2d76fa68c7af6ae052886f721b50823250c2ae7730aa6e9",
+      "diagnostics": []
+    },
+    "2454": {
+      "issuer": "聯發科技股份有限公司",
+      "terms": [
+        "MediaTek",
+        "Media Tek"
+      ],
+      "matchedCik": [],
+      "domesticStatus": "domestic-original-unverified",
+      "secStatus": "no-match-on-register-screen",
+      "issuerPages": [
+        {
+          "url": "https://www.mediatek.com",
+          "finalUrl": "https://www.mediatek.com",
+          "status": 200,
+          "sha256": "83dee41c51bfad3c7989ae7614764a6ce5759e7bcedb3b5a10ea5c580e7e808f",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:08Z"
+        },
+        {
+          "url": "https://www.mediatek.com/investor-relations",
+          "finalUrl": "https://www.mediatek.com/investor-relations",
+          "status": 200,
+          "sha256": "56122e8f177b799508f6c03b9277974546256ea89f12e67786851f8980411172",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:09Z"
+        },
+        {
+          "url": "https://www.mediatek.com/investor-relations/financial-information",
+          "finalUrl": "https://www.mediatek.com/investor-relations/financial-information",
+          "status": 200,
+          "sha256": "383305bcbba2e3a406140fdad99943cd940cdc499ae04a22d17da26069792bbd",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:11Z"
+        }
+      ],
+      "publicIndexResult": "No original identified in the inspected HTML. Resume through the domestic source or an authorized issuer-supplied copy."
+    },
+    "3711": {
+      "issuer": "日月光投資控股股份有限公司",
+      "terms": [
+        "ASE Technology Holding"
+      ],
+      "matchedCik": [
+        "0001122411"
+      ],
+      "domesticStatus": "domestic-original-unverified",
+      "secStatus": "offline-original-validated",
+      "receipt": "cases/tw20/filings/3711.json",
+      "url": "https://www.sec.gov/Archives/edgar/data/1122411/000119312526135585/d50802d20f.htm",
+      "entryPointSha256": "310e0b7226eec9701ebccfe7908c619693169e75a9683629735e88e29c078372",
+      "filed": "2026-04-01",
+      "accession": "0001193125-26-135585",
+      "processedFacts": 6272,
+      "documents": 38,
+      "graphSha256": "ae4b3ed5d6624c3130346207709a60c9b559a114e0e04a0a66ea2e95d62e7cb4",
+      "diagnostics": [],
+      "index": {
+        "url": "https://data.sec.gov/submissions/CIK0001122411.json",
+        "sha256": "4deab146e36033381b583dfbebe859ce474b6d3957333163cc41729b2fd06b7b",
+        "localReceiptUtc": "2026-12-11T21:52:03Z"
+      }
+    },
+    "2317": {
+      "issuer": "鴻海精密工業股份有限公司",
+      "terms": [
+        "Hon Hai",
+        "Foxconn"
+      ],
+      "matchedCik": [],
+      "domesticStatus": "domestic-original-unverified",
+      "secStatus": "no-match-on-register-screen",
+      "issuerPages": [
+        {
+          "url": "https://www.honhai.com/zh-tw",
+          "finalUrl": "https://www.honhai.com/zh-tw",
+          "status": 200,
+          "sha256": "75664179ce31584a8267fe94b0f6cd6b150f1b0614f676dd6935b501896ffc6f",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:03Z"
+        },
+        {
+          "url": "https://www.honhai.com/zh-tw/investor-relations/financial-information/financial-hightlights",
+          "finalUrl": "https://www.honhai.com/zh-tw/investor-relations/financial-information/financial-hightlights",
+          "status": 200,
+          "sha256": "a08cad75ee5b24244974d313c1604d1313e64617b756fd4f649783a8fb24a8f2",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:04Z"
+        },
+        {
+          "url": "https://www.honhai.com/zh-tw/investor-relations/financial-information/reports?category=quarterly",
+          "finalUrl": "https://www.honhai.com/zh-tw/investor-relations/financial-information/reports?category=quarterly",
+          "status": 200,
+          "sha256": "5813514b3b8e82bc9c762f689f4f332dde62c7b03a4d8e6302b96c1580c30f97",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:05Z"
+        }
+      ],
+      "publicIndexResult": "No original identified in the inspected HTML. Resume through the domestic source or an authorized issuer-supplied copy."
+    },
+    "2382": {
+      "issuer": "廣達電腦股份有限公司",
+      "terms": [
+        "Quanta Computer"
+      ],
+      "matchedCik": [],
+      "domesticStatus": "domestic-original-unverified",
+      "secStatus": "no-match-on-register-screen",
+      "issuerPages": [
+        {
+          "url": "https://www.quantatw.com",
+          "finalUrl": "https://www.quantatw.com",
+          "status": 200,
+          "sha256": "99be6ff4a43eee67939c9b5d3c3c1126ae0d47dbf84ce7f8d329d6ec3d6b433d",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:07Z"
+        },
+        {
+          "url": "https://www.quantatw.com/Quanta/chinese/investment/financials_ms.aspx",
+          "finalUrl": "https://www.quantatw.com/Quanta/chinese/investment/financials_ms.aspx",
+          "status": 200,
+          "sha256": "075640901d1e2c5eb88951bfb3ecec665b26fd34c6fb8d3001563b30bb020352",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:57:06Z"
+        },
+        {
+          "url": "https://www.quantatw.com/Quanta/chinese/investment/annualreports.aspx",
+          "finalUrl": "https://www.quantatw.com/Quanta/chinese/investment/annualreports.aspx",
+          "status": 200,
+          "sha256": "ae2580af1435e474fb8f7f0faacb9f54008df87a04e53de43f0c21c1d870113f",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:57:08Z"
+        }
+      ],
+      "publicIndexResult": "No original identified in the inspected HTML. Resume through the domestic source or an authorized issuer-supplied copy."
+    },
+    "3231": {
+      "issuer": "緯創資通股份有限公司",
+      "terms": [
+        "Wistron"
+      ],
+      "matchedCik": [],
+      "domesticStatus": "domestic-original-unverified",
+      "secStatus": "no-match-on-register-screen",
+      "issuerPages": [
+        {
+          "url": "https://www.wistron.com",
+          "finalUrl": "https://www.wistron.com/en",
+          "status": 200,
+          "sha256": "c0dbfaf8ac79ec8f2e300eff46cd1b73c6368590e0748a1572c73cfaea67ca85",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:16Z"
+        },
+        {
+          "url": "https://www.wistron.com/en/Newsroom/2026-11-11",
+          "finalUrl": "https://www.wistron.com/en/Newsroom/2026-11-11",
+          "status": 200,
+          "sha256": "24567e50649bf23293df7eaa65ebbdd0d566e000cdfc35aea335d6eb28c156c3",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:20Z"
+        },
+        {
+          "url": "https://www.wistron.com/en/Newsroom/2026-08-04",
+          "finalUrl": "https://www.wistron.com/en/Newsroom/2026-08-04",
+          "status": 200,
+          "sha256": "60a83518535e30a2626f2c6c79fc919577f5df9fbd80f2673c43aafb3a3e78e0",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:22Z"
+        },
+        {
+          "url": "https://www.wistron.com/en/Financials/AnnualReports",
+          "finalUrl": "https://www.wistron.com/en/Financials/AnnualReports",
+          "status": 200,
+          "sha256": "0c829bd3a8e0d88ebde7edeccc046bbf1772f670c5b73c4b20bfcfca8bf8ba83",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:57:09Z"
+        }
+      ],
+      "publicIndexResult": "No original identified in the inspected HTML. Resume through the domestic source or an authorized issuer-supplied copy."
+    },
+    "4938": {
+      "issuer": "和碩聯合科技股份有限公司",
+      "terms": [
+        "Pegatron"
+      ],
+      "matchedCik": [],
+      "domesticStatus": "domestic-original-unverified",
+      "secStatus": "no-match-on-register-screen",
+      "issuerPages": [
+        {
+          "url": "https://www.pegatroncorp.com",
+          "finalUrl": "https://www.pegatroncorp.com",
+          "status": 200,
+          "sha256": "25e97bf37f9749fd26aa37cc7bf924ce9d1c0655998c86926a980b0c3e082359",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:18Z"
+        }
+      ],
+      "publicIndexResult": "No original identified in the inspected HTML. Resume through the domestic source or an authorized issuer-supplied copy."
+    },
+    "2324": {
+      "issuer": "仁寶電腦工業股份有限公司",
+      "terms": [
+        "Compal"
+      ],
+      "matchedCik": [],
+      "domesticStatus": "domestic-original-unverified",
+      "secStatus": "no-match-on-register-screen",
+      "issuerPages": [
+        {
+          "url": "https://www.compal.com",
+          "finalUrl": "https://www.compal.com/en-us/",
+          "status": 200,
+          "sha256": "7a229d939bdb9ae28d3072b745323833cfaccde0466351670028cae43e07b941",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:04Z"
+        },
+        {
+          "url": "https://www.compal.com/en-us/investor-relations/",
+          "finalUrl": "https://www.compal.com/en-us/investor-relations/company-info/",
+          "status": 200,
+          "sha256": "97e6ab8fa5c7750f49b860586f58e97a50d8920584ddfc4acd94ac521e35c1c2",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:07Z"
+        },
+        {
+          "url": "https://www.compal.com/en-us/investor-relations/company-info/",
+          "finalUrl": "https://www.compal.com/en-us/investor-relations/company-info/",
+          "status": 200,
+          "sha256": "97e6ab8fa5c7750f49b860586f58e97a50d8920584ddfc4acd94ac521e35c1c2",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:10Z"
+        },
+        {
+          "url": "https://www.compal.com/en-us/investor-relations/financial-release/",
+          "finalUrl": "https://www.compal.com/en-us/investor-relations/financial-release/",
+          "status": 200,
+          "sha256": "040ba196b8bd6ba3ed5b7eb65be7f93e44a5391b6a6473ef3fe7c3e082e8a061",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:57:06Z"
+        },
+        {
+          "url": "https://www.compal.com/en-us/investor-relations/shareholders-meeting/",
+          "finalUrl": "https://www.compal.com/en-us/investor-relations/shareholders-meeting/",
+          "status": 200,
+          "sha256": "2fea8f2d3e940719ee26551aba1e24ff15005aa12ad6fb4305e3f318cf1a78a6",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:57:08Z"
+        }
+      ],
+      "publicIndexResult": "No original identified in the inspected HTML. Resume through the domestic source or an authorized issuer-supplied copy."
+    },
+    "2308": {
+      "issuer": "台達電子工業股份有限公司",
+      "terms": [
+        "Delta Electronics"
+      ],
+      "matchedCik": [],
+      "domesticStatus": "domestic-original-unverified",
+      "secStatus": "no-match-on-register-screen",
+      "issuerPages": [
+        {
+          "url": "https://www.deltaww.com/zh-TW/index",
+          "finalUrl": "https://www.deltaww.com/zh-TW/index",
+          "status": 200,
+          "sha256": "0ed6a7b1a0f73b77cbfaf33853630a74abc46c4101bcef1917a8cd650fa3df61",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:01Z"
+        },
+        {
+          "url": "https://www.deltaww.com/zh-TW/investors/financials",
+          "finalUrl": "https://www.deltaww.com/zh-TW/investors/financials",
+          "status": 200,
+          "sha256": "88e7318a88689fa139a4090e887f12d82220d950f3741a4a872e56d5049a0f51",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:03Z"
+        },
+        {
+          "url": "https://www.deltaww.com/zh-TW/investors",
+          "finalUrl": "https://www.deltaww.com/zh-TW/investors",
+          "status": 200,
+          "sha256": "186d7811aa2a82b32be9f76906eb420e7755a8c7089b2fcd879f9a56f3608245",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:06Z"
+        }
+      ],
+      "publicIndexResult": "No original identified in the inspected HTML. Resume through the domestic source or an authorized issuer-supplied copy."
+    },
+    "6505": {
+      "issuer": "台塑石化股份有限公司",
+      "terms": [
+        "Formosa Petrochemical"
+      ],
+      "matchedCik": [],
+      "domesticStatus": "domestic-original-unverified",
+      "secStatus": "no-match-on-register-screen",
+      "issuerPages": [
+        {
+          "url": "https://WWW.FPCC.COM.TW",
+          "finalUrl": "https://www.fpcc.com.tw/_defcc",
+          "status": 200,
+          "sha256": "3af79868118769e9bfd93e3e5c944eca8c693b95f0845c5113f2db7987f1173b",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "state": "Verification challenge. Redirect query omitted. Stopped here.",
+          "requestedUtc": "2026-12-11T21:56:19Z"
+        }
+      ],
+      "publicIndexResult": "No original identified in the inspected HTML. Resume through the domestic source or an authorized issuer-supplied copy."
+    },
+    "2002": {
+      "issuer": "中國鋼鐵股份有限公司",
+      "terms": [
+        "China Steel"
+      ],
+      "matchedCik": [],
+      "domesticStatus": "domestic-original-unverified",
+      "secStatus": "no-match-on-register-screen",
+      "issuerPages": [
+        {
+          "url": "https://www.csc.com.tw",
+          "finalUrl": "https://www.csc.com.tw",
+          "status": 200,
+          "sha256": "7a16b480cdc9fb7cccb91f7ecd84ee40631139a31c84142d28797baf77844e9e",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:01Z"
+        },
+        {
+          "url": "https://www.csc.com.tw/csc_e/ss/fin/fin_p3.html",
+          "finalUrl": "https://www.csc.com.tw/csc_e/ss/fin/fin_p3.html",
+          "status": 200,
+          "sha256": "0b27bebb7e086aa7a0623d5716a219a263baf75df48be66080e29274611a4493",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:57:06Z"
+        }
+      ],
+      "publicIndexResult": "No original identified in the inspected HTML. Resume through the domestic source or an authorized issuer-supplied copy."
+    },
+    "1101": {
+      "issuer": "臺灣水泥股份有限公司",
+      "terms": [
+        "Taiwan Cement",
+        "TCC Group"
+      ],
+      "matchedCik": [],
+      "domesticStatus": "domestic-original-unverified",
+      "secStatus": "no-match-on-register-screen",
+      "issuerPages": [
+        {
+          "url": "https://www.tccgroupholdings.com/tw/",
+          "finalUrl": "https://www.tccgroupholdings.com/index.php",
+          "status": 200,
+          "sha256": "cf8239e4866d16c8f1908d0c7723be6d15e2d852847b4044480f286a3da57673",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:01Z"
+        },
+        {
+          "url": "https://www.tccgroupholdings.com/index.php/reports",
+          "finalUrl": "https://www.tccgroupholdings.com/reports",
+          "status": 200,
+          "sha256": "3df244a0d264e0f0e1008eb1610080e1837566d87b3ac4a0e4612dde46f7db2b",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:07Z"
+        },
+        {
+          "url": "https://www.tccgroupholdings.com/index.php/annual-report",
+          "finalUrl": "https://www.tccgroupholdings.com/annual-report",
+          "status": 200,
+          "sha256": "c5cb3b87284131066434d0950b2126c7689f1a383340eecf0244e58a79fd9bf1",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:12Z"
+        }
+      ],
+      "publicIndexResult": "No original identified in the inspected HTML. Resume through the domestic source or an authorized issuer-supplied copy."
+    },
+    "2603": {
+      "issuer": "長榮海運股份有限公司",
+      "terms": [
+        "Evergreen Marine"
+      ],
+      "matchedCik": [],
+      "domesticStatus": "domestic-original-unverified",
+      "secStatus": "no-match-on-register-screen",
+      "issuerPages": [
+        {
+          "url": "https://www.evergreen-marine.com",
+          "finalUrl": "https://www.evergreen-marine.com",
+          "status": 200,
+          "sha256": "b0881b9e72e74d9e9a14a7170e3340b54fa6769883b26215aa78dfb0fc569a16",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:09Z"
+        },
+        {
+          "url": "https://www.evergreen-marine.com/emc/financial/jsp/EMC_FinancialInformation.jsp?lang=en&p=annualReports",
+          "finalUrl": "https://www.evergreen-marine.com/emc/financial/jsp/EMC_FinancialInformation.jsp?lang=en&p=annualReports",
+          "status": 200,
+          "sha256": "e6e8c770d400873d0aecb89fceaa701a2d3fddb86994a39abe2d48c8539d719b",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:11Z"
+        },
+        {
+          "url": "https://www.evergreen-marine.com/emc/financial/jsp/EMC_FinancialInformation.jsp?lang=en&p=financialReports",
+          "finalUrl": "https://www.evergreen-marine.com/emc/financial/jsp/EMC_FinancialInformation.jsp?lang=en&p=financialReports",
+          "status": 200,
+          "sha256": "e6e8c770d400873d0aecb89fceaa701a2d3fddb86994a39abe2d48c8539d719b",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:12Z"
+        }
+      ],
+      "publicIndexResult": "No original identified in the inspected HTML. Resume through the domestic source or an authorized issuer-supplied copy."
+    },
+    "2618": {
+      "issuer": "長榮航空股份有限公司",
+      "terms": [
+        "EVA Air"
+      ],
+      "matchedCik": [],
+      "domesticStatus": "domestic-original-unverified",
+      "secStatus": "no-match-on-register-screen",
+      "issuerPages": [
+        {
+          "url": "https://www.evaair.com",
+          "finalUrl": "https://www.evaair.com/en-tw/index.html",
+          "status": 200,
+          "sha256": "5b130fa4937526c80ae6b6f5743f7ad03a680a2cffbd9468e7ace23de430f3cc",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:11Z"
+        },
+        {
+          "url": "https://www.evaair.com/en-tw/about-eva-air/investor-relations/",
+          "finalUrl": "https://www.evaair.com/en-tw/about-eva-air/investor-relations/",
+          "status": 200,
+          "sha256": "44224e6212ab19bbde2f281f6bd3f18a12bafad47c0e1a4d9bc4294c01acc9d0",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:13Z"
+        },
+        {
+          "url": "https://www.evaair.com/en-tw/about-eva-air/investor-relations/financial-reports/",
+          "finalUrl": "https://www.evaair.com/en-tw/about-eva-air/investor-relations/financial-reports/",
+          "status": 200,
+          "sha256": "3f9facea8eaf0c9e763d384ab2636f9e2a1964fe49173d58047c336f6f45666a",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:15Z"
+        }
+      ],
+      "publicIndexResult": "No original identified in the inspected HTML. Resume through the domestic source or an authorized issuer-supplied copy."
+    },
+    "2412": {
+      "issuer": "中華電信股份有限公司",
+      "terms": [
+        "Chunghwa Telecom"
+      ],
+      "matchedCik": [
+        "0001132924"
+      ],
+      "domesticStatus": "domestic-original-unverified",
+      "secStatus": "offline-original-validated",
+      "receipt": "cases/tw20/filings/2412.json",
+      "url": "https://www.sec.gov/Archives/edgar/data/1132924/000119312526155848/cht-20251231.htm",
+      "entryPointSha256": "a776052e0bfa073139c62d20c3e086f65bfd133f32fd7c3d7eca36c2cd86a7b7",
+      "filed": "2026-04-15",
+      "accession": "0001193125-26-155848",
+      "processedFacts": 5650,
+      "documents": 34,
+      "graphSha256": "afb61659f9fe9e069bbca8802e2c104f30899da378a49e6dd37266cd91f45083",
+      "diagnostics": [],
+      "index": {
+        "url": "https://data.sec.gov/submissions/CIK0001132924.json",
+        "sha256": "75e948942a5ce31f87ad6cca9745949d3dcb60fc7a1f65d5b936131f34ea9423",
+        "localReceiptUtc": "2026-12-11T21:52:03Z"
+      }
+    },
+    "2881": {
+      "issuer": "富邦金融控股股份有限公司",
+      "terms": [
+        "Fubon"
+      ],
+      "matchedCik": [],
+      "domesticStatus": "domestic-original-unverified",
+      "secStatus": "no-match-on-register-screen",
+      "issuerPages": [
+        {
+          "url": "https://www.fubon.com",
+          "finalUrl": "https://www.fubon.com/financialholdings/home/index.html",
+          "status": 200,
+          "sha256": "9fb876ec32a536476b79abd786f3d916af00b55aa4984ca357aa85ccb234a136",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:12Z"
+        },
+        {
+          "url": "https://www.fubon.com/financialholdings/citizenship/downloadlist/downloadlist_report.html",
+          "finalUrl": "https://www.fubon.com/financialholdings/citizenship/downloadlist/downloadlist_report.html",
+          "status": 200,
+          "sha256": "fd0b48247414dc012c5461769d4dd1263925545f9d9c6b2bc2275a270e0e9848",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:16Z"
+        },
+        {
+          "url": "https://fubon.irpro.co/tw/",
+          "finalUrl": "https://fubon.irpro.co/tw/",
+          "status": 200,
+          "sha256": "4cf2b3b9a11933c076531d140ca03b9825df6b711ae2d5d47d2baba2c4e9b26a",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:57:08Z"
+        },
+        {
+          "url": "https://fubon.irpro.co/tw/financial.php",
+          "finalUrl": "https://fubon.irpro.co/tw/financial.php",
+          "status": 200,
+          "sha256": "a4eeedcc1009ee47a452a1d20c8d916ff0eb356e419b406d916fefc8a3d731f7",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:57:13Z"
+        }
+      ],
+      "publicIndexResult": "No original identified in the inspected HTML. Resume through the domestic source or an authorized issuer-supplied copy."
+    },
+    "2882": {
+      "issuer": "國泰金融控股股份有限公司",
+      "terms": [
+        "Cathay Financial"
+      ],
+      "matchedCik": [],
+      "domesticStatus": "domestic-original-unverified",
+      "secStatus": "no-match-on-register-screen",
+      "issuerPages": [
+        {
+          "url": "https://www.cathayholdings.com",
+          "finalUrl": "https://www.cathayholdings.com/holdings/",
+          "status": 200,
+          "sha256": "1a4d4d8d2e1c3a930e000c9b24f9c9f3da55b506f1503f6ca3eac4025d7b5cc7",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:13Z"
+        },
+        {
+          "url": "https://www.cathayholdings.com/holdings/ir/financial_information/quarterly_reports",
+          "finalUrl": "https://www.cathayholdings.com/holdings/ir/financial_information/quarterly_reports",
+          "status": 200,
+          "sha256": "af0a5e2064e9b7679a8c978f2e2608f2fdbcc02d05f1b88c01fdd62edc3e0d74",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:17Z"
+        },
+        {
+          "url": "https://www.cathayholdings.com/holdings/ir/financial_information/annual_reports",
+          "finalUrl": "https://www.cathayholdings.com/holdings/ir/financial_information/annual_reports",
+          "status": 200,
+          "sha256": "f9663c84f48437d894fe775e2bc6c00c6cf571012d620d85937eb0bd97de1f82",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:21Z"
+        }
+      ],
+      "publicIndexResult": "No original identified in the inspected HTML. Resume through the domestic source or an authorized issuer-supplied copy."
+    },
+    "2891": {
+      "issuer": "中國信託金融控股股份有限公司",
+      "terms": [
+        "CTBC Financial",
+        "Chinatrust",
+        "China Trust"
+      ],
+      "matchedCik": [],
+      "domesticStatus": "domestic-original-unverified",
+      "secStatus": "no-match-on-register-screen",
+      "issuerPages": [
+        {
+          "url": "https://www.ctbcholding.com",
+          "finalUrl": "https://www.ctbcholding.com/content/twhoo/zh_tw/index.html",
+          "status": 200,
+          "sha256": "58cd952b83b11b53becbfdc216511a430ca2be7f7b223f64d2933ebf4eda3209",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:16Z"
+        },
+        {
+          "url": "https://ir.ctbcholding.com/c/financial.php",
+          "status": 403,
+          "requestedUtc": "2026-12-11T21:56:18Z"
+        }
+      ],
+      "publicIndexResult": "No original identified in the inspected HTML. Resume through the domestic source or an authorized issuer-supplied copy."
+    },
+    "1216": {
+      "issuer": "統一企業股份有限公司",
+      "terms": [
+        "Uni-President",
+        "Uni President",
+        "President Enterprises"
+      ],
+      "matchedCik": [],
+      "domesticStatus": "domestic-original-unverified",
+      "secStatus": "no-match-on-register-screen",
+      "issuerPages": [
+        {
+          "url": "https://www.uni-president.com.tw",
+          "finalUrl": "https://www.uni-president.com.tw",
+          "status": 200,
+          "sha256": "7b43c436399e6f60869faaa8c8f51af39d24e0d2fa97637f0a05c3ad2d2d45f9",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:01Z"
+        },
+        {
+          "url": "https://www.uni-president.com.tw/invest/index.html",
+          "finalUrl": "https://www.uni-president.com.tw/invest/index.html",
+          "status": 200,
+          "sha256": "7da3275feea308ce125a7beb303c6aec303aabfe0a611af8c00b7ac98508364f",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:56:02Z"
+        },
+        {
+          "url": "https://ir.sp88.tw/",
+          "finalUrl": "https://ir.sp88.tw/",
+          "status": 200,
+          "sha256": "c0e8513221c850a4510d2d176fd8a777e31eae4ddcf8ea6c0ded94b069c0df11",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:57:06Z"
+        },
+        {
+          "url": "https://ir.sp88.tw/finance.php",
+          "finalUrl": "https://ir.sp88.tw/finance.php",
+          "status": 200,
+          "sha256": "2f8b93078c2544bb033f78225364bac7b6dcff6f2308cf575d9343890d5a722d",
+          "mime": "text/html",
+          "xbrlMention": false,
+          "requestedUtc": "2026-12-11T21:57:08Z"
+        }
+      ],
+      "publicIndexResult": "No original identified in the inspected HTML. Resume through the domestic source or an authorized issuer-supplied copy."
+    }
+  }
+}

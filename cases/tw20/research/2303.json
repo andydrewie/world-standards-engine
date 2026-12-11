@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "code": "2303",
+  "sources": {
+    "umc-sustainability-fy2025-en": {
+      "version": "FY2025 English sustainability report",
+      "url": "https://www.umc.com/upload/media/07_Sustainability/72_Reports_and_Results/1_Corporate_Sustainability_Reports/CSR_Reports/CS_Report_English_pdf/2025_CSR_report_eng/UMC-2025-EN-elink.pdf",
+      "asOf": "2026-12-11",
+      "rights": "Attribution, bibliographic reference and independently stated findings only. No blanket redistribution grant identified. Written permission is required for promotional use.",
+      "sha256": "d791472e31dfa5098bb9457f593073cc8b35b8b4390d933ba4c69b2299f8fc1f",
+      "issuer": "UMC",
+      "published": null,
+      "bytes": 43863676,
+      "retrieved": "2026-12-11",
+      "publisherEntry": "research/enterprise/buyers.json",
+      "type": "PDF",
+      "pages": 220,
+      "selectedTextSHA256": {
+        "95": "76cbdf7012b4b9a4c6a4ec7dc39813df12352f5e73c6ef3c53f70dd9ba900320"
+      }
+    }
+  },
+  "review": "The NMP 83.4% use reduction refers to 2025 relative to 2022 across eight-inch fabs. The text discusses performance, yield and reliability. The energy tender uses a different publication, TWSE t187ap46_L_2 for code 2303. Its boundary note distinguishes two denominators.",
+  "rejectedReading": "Do not generalize eight-inch solvent use to Fab 12A. The 25.1% electricity ratio in the native TWSE note cannot establish a 25% total-energy claim.",
+  "acquisitionLimits": [],
+  "methods": "Use copies obtained under applicable publisher terms. Check the raw SHA-256 at the recorded URL. For PDFs, verify the EOF marker and page count, then hash stdout from pdftotext -layout -f N -l N FILE - with Poppler 25.03.0, where N is the one-based PDF page. For HTML articles, parse UTF-8 using lxml.html, select //p|//li[not(.//p)] in document order, normalize each text_content() by splitting on whitespace and joining with a single space, and hash the UTF-8 result for each unique marker below. Markup can drift. Review substantive changes and preserve old snapshots. For SEC Inline XBRL use the filed accession and the validated context receipt. TWSE snapshot facts are separately mapped in public/{code}.json. All thresholds and private evidence changes are research scenarios."
+}

@@ -20,13 +20,14 @@
         "29": "6329c6554647dfd1af71b590e08f9f583265ff7f4da66ab1a49fa01f769fa59a",
         "132": "cdc2290f79fea5df11e8b6fde3f4909044828cf31de3ec8794b05a0000f052df"
       },
-      "rights": "Issuer material. Cite and verify against the original under publisher terms. No source text, reproduction license or operational endorsement supplied."
+      "rights": "Issuer material. Cite and verify against the original under publisher terms. No source text, reproduction license or operational endorsement supplied.",
+      "completeDownload": "HTTP 200. Content-Length matched the received byte count, with PDF EOF marker and all pages readable by Poppler."
     }
   },
   "review": "The August 2026 English report separates non-financial operating sites from the consolidated financial boundary on p. 2. Page 21 gives an explicit under-5% target. Page 131 ties global water-risk analysis to cooling and other facility uses. The as-of date records access.",
   "rejectedReading": "The 26 suppliers are not necessarily the high-risk suppliers. The 46.8% withdrawal share must not be assigned to Kunshan alone or interpreted as the local water stress percentage.",
   "acquisitionLimits": [
-    "The TWSE Chinese company summary PDF endpoint returned HTTP 307 with a security notice. Used original issuer publications instead."
+    "https://www.twse.com.tw/pdf/2324_ch.pdf returned HTTP 307 and 947 bytes of HTML carrying a security notice. No PDF was used from this endpoint. The issuer’s own publications supply the sector facts."
   ],
   "methods": "HTTPS downloads from issuer links. For each full PDF check SHA-256 and EOF, then use pdftotext -layout on the entire file with Poppler 25.03.0, split UTF-8 output at form feeds retaining line feeds, hash the page selected by 1-based PDF index. For HTML, parse UTF-8 with lxml.html, remove script/style/nav/footer/noscript/header using drop_tree, take text_content, normalize nonempty lines to single spaces and join with LF without terminal LF. Dynamic markup may change independently of article text. Compare the selected passage and publication date before updating. No practitioner sign-off."
 }

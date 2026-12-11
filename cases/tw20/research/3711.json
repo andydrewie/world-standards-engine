@@ -1,0 +1,62 @@
+{
+  "version": "1.0",
+  "code": "3711",
+  "sources": {
+    "3711-ase-green": {
+      "version": "FY2025 English sustainability report",
+      "url": "https://www.aseglobal.com/en/pdf/2025-aseh-csr-green-manufacturing-low-carbon-transformation.pdf",
+      "asOf": "2026-12-12",
+      "rights": "Issuer material. Attribute the reported figure and locator. No report or page redistribution. Obtain publisher permission for broader reuse.",
+      "sha256": "676ff11da3333e608b34cd00d97dfd8a8dd2bdd209fc933d8a26c3261b451e8e",
+      "issuer": "ASE Technology Holding",
+      "published": null,
+      "bytes": 6183075,
+      "publisherEntry": "https://www.aseglobal.com/csr/csr-download",
+      "httpDate": "Fri, 11 Dec 2026 21:50:10 GMT",
+      "type": "PDF",
+      "pages": 38,
+      "selectedTextSHA256": {
+        "24": "c4fd3bf39a1c260cf33783ad8c188f99083cafd06b017ca80ccda2b9f4d0644b",
+        "25": "caaa0f67d1813dbf46eba1fca383da78e81fad14105f1fe13b0a2efeda9113af"
+      }
+    },
+    "3711-ase-supply": {
+      "version": "FY2025 English sustainability report",
+      "url": "https://www.aseglobal.com/en/pdf/2025-aseh-csr-responsible-procurement.pdf",
+      "asOf": "2026-12-12",
+      "rights": "Issuer material. Attribute the reported figure and locator. No report or page redistribution. Obtain publisher permission for broader reuse.",
+      "sha256": "ac6281be4ebee6e9727ff8793a171cedf0c624e7354818df8e664e29443ef058",
+      "issuer": "ASE Technology Holding",
+      "published": null,
+      "bytes": 3688511,
+      "publisherEntry": "https://www.aseglobal.com/csr/csr-download",
+      "httpDate": "Fri, 11 Dec 2026 21:51:13 GMT",
+      "type": "PDF",
+      "pages": 22,
+      "selectedTextSHA256": {
+        "21": "50945f227f510db4b4380806c56306c0a8ebf555337e5556bd30effd21aa580e"
+      }
+    },
+    "3711-20f-fy2025": {
+      "version": "FY2025 Form 20-F, 0001193125-26-135585",
+      "url": "https://www.sec.gov/Archives/edgar/data/1122411/000119312526135585/d50802d20f.htm",
+      "asOf": "2026-04-01",
+      "rights": "SEC-hosted issuer filing. Identify the reported fact and unit. Obtain applicable issuer and taxonomy rights for broader reuse.",
+      "sha256": "310e0b7226eec9701ebccfe7908c619693169e75a9683629735e88e29c078372",
+      "issuer": "ASE Technology Holding",
+      "published": "2026-04-01",
+      "bytes": 10672452,
+      "type": "Inline XBRL",
+      "publisherEntry": "cases/tw20/filings/3711.json",
+      "accession": "0001193125-26-135585",
+      "factId": "ixv-116053",
+      "context": "P01_01_2025To12_31_2025"
+    }
+  },
+  "review": "The green manufacturing excerpt reports a process water recycling rate. A hypothetical portfolio spending ceiling reads the consolidated IFRS Revenue fact independently. The procurement excerpt identifies the facility population among reviewed suppliers.",
+  "rejectedReading": "The water percentage does not identify a site. The revenue field has scale three in the original filing and must not be rescaled a second time. Counting 467 suppliers as 467 smelters or refiners would substitute the wrong population.",
+  "acquisitionLimits": [
+    "ASE annual reports index https://ir.aseglobal.com/html/ir_reports.php returned HTTP 403. Used the SEC original and public issuer report sections."
+  ],
+  "methods": "Use copies obtained under applicable publisher terms. Check the raw SHA-256 at the recorded URL. For PDFs, verify the EOF marker and page count, then hash stdout from pdftotext -layout -f N -l N FILE - with Poppler 25.03.0, where N is the one-based PDF page. For HTML articles, parse UTF-8 using lxml.html, select //p|//li[not(.//p)] in document order, normalize each text_content() by splitting on whitespace and joining with a single space, and hash the UTF-8 result for each unique marker below. Markup can drift. Review substantive changes and preserve old snapshots. For SEC Inline XBRL use the filed accession and the validated context receipt. TWSE snapshot facts are separately mapped in public/{code}.json. All thresholds and private evidence changes are research scenarios."
+}

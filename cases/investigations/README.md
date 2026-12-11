@@ -13,6 +13,7 @@ The expected outcomes and severity labels are in [the scoped benchmark](../../re
 
 | Package | Decision scope |
 | --- | --- |
+| [Taiwan pilot change](../change/README.md) | ECO-17 combines supplier and workplace safety sheets, buyer practice, contract, lot release, controller evidence and continuity in one decision. |
 | [EU technical documentation](eu-cra-risk-assessment/) | Whether the manufacturer's cybersecurity risk assessment is included for the first placement of a covered product and the applicable edition/date. |
 | [U.S. Class A equipment authorization](us-fcc-class-a/) | Whether the evaluated configuration has a supporting authorization route before ordinary initiation of marketing. |
 | [Fictional customer evidence](customer-release-evidence/) | Whether a scoped BOM assertion and XBRL approval indicator jointly satisfy a fictional shipping prerequisite. |

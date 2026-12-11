@@ -6,12 +6,14 @@ The Python bridge assembles a scoped assessment and sends it to the pinned Lean 
 
 | Entry point | Request and result |
 | --- | --- |
+| `python -m wse.change --request '<JSON>'` and `POST /api/change` | Run a [bounded pilot](../cases/change/README.md) from a partial [request](../research/enterprise/acceptance.md) such as `{"company":"tsmc","knowledge":"2026-12-18"}`. Omitted fields take the documented defaults. The API adds English and Traditional Chinese briefs to the [same assessment](../schemas/change-assessment-v1.json). |
+| `POST /api/change/xbrl` | Supply `request` and the original `decisionId`. The server re-evaluates the request, rejects snapshot drift with HTTP 409, and returns a ZIP with validated report, taxonomy files and receipt. The CLI uses `--xbrl <report.json>` for a directory export. |
 | `python -m wse --list` | Lists the registered generic scenario IDs. |
 | `python -m wse <scenario>` and `POST /api/assess` | Run a named generic scenario with its modeled profile, alternatives, and optional overrides. The CLI can export supported WSE xBRL-JSON assessment facts with `--xbrl-output`. |
 | `python -m wse --company <issuer> --workflow <workflow>` and `POST /api/taiwan/assess` | Assess a Taiwan company workflow. The request identifies TSMC or UMC, a workflow, and any selected preset or dates. Workflows with declared inputs can accept scoped choices. The CLI can export a Markdown brief in English or Traditional Chinese. The HTTP response includes both briefs alongside the assessment. |
 | `GET /api/meta` and `GET /api/taiwan/meta` | Provide the current scenario and workflow choices to the generic explorer and Taiwan workspace. |
 
-The Taiwan workspace is available at `/taiwan` on the local explorer. Its registered workflow families share package bindings with generated coverage. Both explorer views use the structured status, evidence and citations returned by the service. [Local setup](REPOSITORY_SETUP.md#run-a-reviewed-checkout) · [HTTP implementation](../apps/explorer/server.py) · [Taiwan workbench registry](../catalog/workbench-packages.json)
+The change review is at `/change`. The Taiwan workspace is available at `/taiwan` on the local explorer. Its registered workflow families share package bindings with generated coverage. All explorer views use the structured status, evidence and citations returned by the service. [Local setup](REPOSITORY_SETUP.md#run-a-reviewed-checkout) · [HTTP implementation](../apps/explorer/server.py) · [Taiwan workbench registry](../catalog/workbench-packages.json)
 
 For workflows that declare input fields, pass explicit choices as a JSON object in `--inputs` on the CLI or at `overrides.inputs` in the HTTP request. `GET /api/taiwan/meta` exposes each workflow's accepted fields and options. The server rejects unknown fields and unsupported values. Each accepted request runs a new assessment against the selected scope. [CLI](../wse/__main__.py) · [Input validation](../wse/taiwan.py)
 

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="312" viewBox="0 0 1200 312"
+  role="img" aria-label="ECO-17 simulation. R2 under review, then ready in scope, then blocked.">
+<rect width="1200" height="312" rx="18" fill="#f2f6f1"/>
+<g font-family="Arial, sans-serif" fill="#123c39">
+<path stroke="#90b0a6" stroke-width="2" d="M56 66H1150"/>
+<path stroke="#cad9d0" d="M400 90v192M800 90v192"/>
+
+<g transform="translate(34 0)">
+  <text y="38" font-size="20" letter-spacing="2" font-weight="bold">12 DEC 2026</text>
+  <circle cx="12" cy="66" r="12" fill="#914908"/><circle cx="12" cy="66" r="5" fill="white"/>
+  <text y="117" font-size="29" font-weight="bold">Initial review</text>
+  <text y="153" font-size="21" fill="#385750">Old sheet, consent pending</text>
+  <rect y="178" width="296" height="43" rx="9" fill="#ffebc5"/>
+  <text x="14" y="207" font-size="22" fill="#914908" font-weight="bold">?  R2 · Review required</text>
+  <text y="267" font-size="24" font-weight="bold">Keep R1 · NT$220,000</text>
+</g>
+<g transform="translate(434 0)">
+  <text y="38" font-size="20" letter-spacing="2" font-weight="bold">15 DEC 2026</text>
+  <circle cx="12" cy="66" r="12" fill="#075a48"/><circle cx="12" cy="66" r="5" fill="white"/>
+  <text y="117" font-size="29" font-weight="bold">Documents arrive</text>
+  <text y="153" font-size="21" fill="#385750">R2 sheet and consent on file</text>
+  <rect y="178" width="296" height="43" rx="9" fill="#d8f2e6"/>
+  <text x="14" y="207" font-size="22" fill="#075a48" font-weight="bold">✓  R2 · Ready in scope</text>
+  <text y="267" font-size="24" font-weight="bold">Switch to R2 · NT$160,000</text>
+</g>
+<g transform="translate(834 0)">
+  <text y="38" font-size="20" letter-spacing="2" font-weight="bold">18 DEC 2026</text>
+  <circle cx="12" cy="66" r="12" fill="#8b291c"/><circle cx="12" cy="66" r="5" fill="white"/>
+  <text y="117" font-size="29" font-weight="bold">Controller update</text>
+  <text y="153" font-size="21" fill="#385750">Firmware digest differs</text>
+  <rect y="178" width="296" height="43" rx="9" fill="#ffe0db"/>
+  <text x="14" y="207" font-size="22" fill="#8b291c" font-weight="bold">×  R2 · Blocked</text>
+  <text y="267" font-size="24" font-weight="bold">Keep R1 · NT$220,000</text>
+</g>
+</g></svg>

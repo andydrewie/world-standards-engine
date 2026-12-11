@@ -2,7 +2,7 @@
 
 ## Taiwan 20 research release
 
-The active [contract](research/tw20/contract.md) reserves five independent transfer companies. [Intake format](research/tw20/format.md) · [Dependency queue](research/tw20/queue.json) · [Independent checks](research/tw20/benchmark-design-v1.json). The 40 packages are in development. This run uses Codex based on GPT-6.
+The active [contract](research/tw20/contract.md) reserves five independent transfer companies. [Intake format](research/tw20/format.md) · [Dependency queue](research/tw20/queue.json) · [Independent checks](research/tw20/benchmark-design-v1.json). The [initial registry](research/tw20/first-15.json) contains 30 authored cases. The ten independent transfer cases and [matrix](research/tw20/matrix.json) are in development. Both inherited PRs reached main with successful CI ([first](https://github.com/andydrewie/world-standards-engine/actions/runs/48883298244) and [second](https://github.com/andydrewie/world-standards-engine/actions/runs/48883552319)). [PR #3](https://github.com/andydrewie/world-standards-engine/pull/3) tracks Taiwan 20. This run uses Codex based on GPT-6.
 
 ## Prior enterprise change review
 

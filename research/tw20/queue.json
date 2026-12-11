@@ -1,10 +1,83 @@
-{"version":"1.0","base":"65d8a00","reservation":"802fca0","lanes":[
-{"id":"inheritance","owner":"judge20","state":"reviewed","artifact":"review.md"},
-{"id":"sources","owner":"sources20","state":"active"},
-{"id":"issued","owner":"filings20","state":"active"},
-{"id":"base","owner":"chips20,industry20,services20","state":"active","count":30},
-{"id":"interface","owner":"integration","state":"active"},
-{"id":"transfer","owner":"independent","after":["interface"],"state":"reserved","count":10},
-{"id":"freeze","owner":"judge20","after":["base","transfer","sources"],"state":"active"},
-{"id":"score","owner":"integration","after":["freeze"],"state":"waiting"},
-{"id":"publish","owner":"integration","after":["score","issued"],"state":"waiting"}]}
+{
+  "version": "1.0",
+  "base": "65d8a00",
+  "reservation": "802fca0",
+  "lanes": [
+    {
+      "id": "inheritance",
+      "owner": "judge20",
+      "state": "reviewed",
+      "artifact": "review.md"
+    },
+    {
+      "id": "sources",
+      "owner": "sources20",
+      "state": "verified-inputs"
+    },
+    {
+      "id": "issued",
+      "owner": "filings20",
+      "state": "verified-inputs"
+    },
+    {
+      "id": "base",
+      "owner": "chips20,industry20,services20",
+      "state": "verified-inputs",
+      "count": 30
+    },
+    {
+      "id": "interface",
+      "owner": "integration",
+      "state": "verified-inputs"
+    },
+    {
+      "id": "transfer",
+      "owner": "transfer20",
+      "after": [
+        "interface"
+      ],
+      "state": "active",
+      "count": 10
+    },
+    {
+      "id": "freeze",
+      "owner": "judge20",
+      "after": [
+        "base",
+        "transfer",
+        "sources"
+      ],
+      "state": "active"
+    },
+    {
+      "id": "score",
+      "owner": "checks20",
+      "after": [
+        "freeze"
+      ],
+      "state": "waiting"
+    },
+    {
+      "id": "publish",
+      "owner": "integration",
+      "after": [
+        "score",
+        "issued"
+      ],
+      "state": "waiting"
+    },
+    {
+      "id": "browser",
+      "owner": "industry20",
+      "after": [
+        "freeze"
+      ],
+      "state": "active"
+    },
+    {
+      "id": "media",
+      "owner": "media20",
+      "state": "active"
+    }
+  ]
+}

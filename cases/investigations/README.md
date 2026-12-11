@@ -1,6 +1,6 @@
 # Reproduce an investigation
 
-These packages describe selected source provisions and their translation into the one Lean evaluator. Company facts are fictional. Review is at the research level, with practitioner review pending. Each package links the operative source and edition, interpretation, typed inputs, executable rule, separately adjudicated examples, and scope.
+These packages describe selected source provisions and their translation into the shared Lean evaluator. Each package distinguishes its public evidence, hypothetical inputs and missing records. Review is at the research level, with practitioner review pending. Each package links the operative source and edition, interpretation, typed inputs, executable rule, separately adjudicated examples, and scope.
 
 From the repository root, after installing the pinned dependencies and building the Lean executable, run the locked cases:
 
@@ -23,7 +23,10 @@ The expected outcomes and severity labels are in [the scoped benchmark](../../re
 | [U.S. annual reporting approval](annual-reporting-approval/) | Approve financial statements and a plant emissions report using independent SEC, EPA and internal evidence requirements. |
 | [SEC comparative balance sheets](financial-reporting-sec-form10k/) | Two consolidated audited years for a scoped domestic Form 10-K. |
 | [EPA annual combustion report](sustainability-ghgrp-ry2025/) | Stationary-combustion-only facility thresholds and the extended RY2025 filing deadline. |
+| [Taiwan related-party acquisition](corporate-governance-tw-related-party/) | Approval, appraisal, disclosure and retention for a hypothetical acquisition by a Taiwanese public issuer. |
+| [Taiwan facility change of use](facilities-local-operations-tw-change-use/) | The New Taipei approval and exemption route for a fictional whole-floor change from warehouse to office. |
+| [Taiwan assurance evidence fit](assurance-ethics-tw-evidence-fit/) | Whether selected public or simulated assurance evidence covers the exact FY2025 Scope 1 assertion requested. |
 | [AASB 137 warranty recognition](financial-accounting-aasb137-warranty/) | Independently ready source investigation for Australian warranty provision recognition. Runtime integration and review remain pending. |
 | [GRI 102 and IFRS S2](gri-102-ifrs-s2-directional-reuse/) | Research candidate. Acquire the operative editions under appropriate terms before encoding reuse. |
 
-The package JSON files are portable indexes. Their references are paths from the repository root. [The source registry](../../catalog/sources.json) contains edition and acquisition metadata. [The interpretation registry](../../catalog/interpretations.json) contains evidence meanings, alternatives, scopes, and review. The [interaction ledger](interactions.json) records reuse conditions and rejected hypotheses.
+The package JSON files are portable indexes. Their references are paths from the repository root. Standalone source and interpretation records live in [the source registry](../../catalog/sources.json) and [the interpretation registry](../../catalog/interpretations.json). Taiwan packages registered in the [workbench inventory](../../catalog/workbench-packages.json) carry their corresponding records. The [interaction ledger](interactions.json) records reuse conditions and rejected hypotheses.

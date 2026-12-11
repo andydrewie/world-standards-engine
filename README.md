@@ -1,114 +1,72 @@
 # World Standards Engine
 
-Building a business decision engine that connects standards, laws, and evidence across jurisdictions through XBRL, explicit rules, and Lean verification.
+![Taiwan enterprise research illustrated by a semiconductor wafer and a tracing-paper map of Taiwan](docs/media/taiwan-enterprise-banner.webp)
 
-**Current stage.** A reviewable research engine runs scoped EU, U.S., and Taiwan questions through a single Lean evaluator. The CLI and explorer use the same record, including evidence, sources, unresolved judgments, costs, and alternatives. [COVERAGE.md](COVERAGE.md) lists the exact implemented scope.
+World Standards Engine helps boards, engineers, finance teams, and assurance reviewers evaluate a proposed business decision before committing to it. It shows which requirements apply, what evidence is missing, and which alternatives remain available. XBRL is central to the reporting and reuse of business assertions. Detailed evidence stays linked to its sources and native formats. [Project charter](CHARTER.md) · [Architecture](ARCHITECTURE.md)
 
-## The question this project aims to answer
+**Research release.** The English and Traditional Chinese Taiwan workspace combines public evidence for TSMC and UMC with hypothetical decisions. The explorer and CLI run the same Lean evaluator. [Quickstart](#run-the-engine) · [Draft PR #1](https://github.com/andydrewie/world-standards-engine/pull/1) · [Release status and exact-build checks](STATUS.md) · [Executable coverage](COVERAGE.md)
 
-> Given this organization, proposed action, evidence, markets, and date: what applies, what prevents the action, what must change, what could it cost, and which alternative best meets the stated objectives?
+## Taiwan related-party acquisition
 
-World Standards Engine is intended to connect financial reporting, sustainability, assurance, cybersecurity, product and supply-chain requirements, and other business domains. XBRL is a central foundation for structured business assertions and reporting. Native evidence formats retain their detail and connect through explicit mappings.
+Can a public issuer sign and pay for a hypothetical NT$56 billion related-party property purchase? For the modeled ordinary route, the same amount reaches UMC’s 10% shareholder-approval threshold and falls below TSMC’s. Both assessments require review for unresolved appraisal and ordinary approval evidence. The Taiwan FSC regulation uses total assets from the qualifying separate financial report. The transaction, counterparty relationship, and private approval records are scenario inputs. [FSC regulation, Articles 15 and 35](https://law.fsc.gov.tw/LawContent.aspx?id=FL021987) · [Interpretation and scope](cases/investigations/corporate-governance-tw-related-party/README.md) · [Issuer evidence](cases/investigations/corporate-governance-tw-related-party/ISSUER_EVIDENCE.md)
 
-## Execute the mission
+![For the same hypothetical NT$56 billion purchase, UMC's NT$55.665 billion shareholder threshold is reached and the purchase falls below TSMC's NT$727.621 billion threshold. Both proposals require review.](docs/media/taiwan-acquisition-result.webp)
 
-[EXECUTION.md](EXECUTION.md) is the complete Codex implementation mission. It combines the 1,000x ambition, executable architecture, source investigation, verification, failure recovery, event-driven parallel execution, and reusable public corpus requirements. Progress advances through dependencies and accepted outcomes.
+Follow `tw.acq.art15.shareholders` from the versioned interpretation and rule in the investigation bundle to the finding in the exported brief. The brief identifies the public issuer denominators, hypothetical inputs, open evidence, alternatives, and evaluator input and binary hashes. The hashes identify the run. Lean proofs establish selected properties of the modeled evaluator within their stated assumptions. [Rule bundle](cases/investigations/corporate-governance-tw-related-party/bundle.json) · [Lean evaluator](engine/Wse/Wire.lean#L321) · [UMC brief](runs/2026-12-11-taiwan-acquisition/umc-acquisition-brief.md) · [TSMC brief · 繁體中文](runs/2026-12-11-taiwan-acquisition/tsmc-acquisition-brief-zh-Hant.md) · [Proof boundaries](engine/README.md)
 
-[STATUS.md](STATUS.md) records the current handoff and, once implementation begins, the active branch and evidence of progress. [COVERAGE.md](COVERAGE.md) records actual capabilities.
+The recorded deferral correction shows why alternatives also need reevaluation. An earlier build cleared two of four frozen alternatives that required a condition or review. The corrected build preserved the Article 31 filing and record duties for a known prior occurrence and surfaced review when the occurrence was unresolved. All four cases passed the unchanged benchmark. [Before correction](runs/2026-12-11-taiwan-acquisition/deferral-baseline-fc8c1de-score.json) · [After correction](runs/2026-12-11-taiwan-acquisition/deferral-score-v1.json) · [Frozen cases](research/benchmark/taiwan-acquisition-README.md)
 
-## Read the project
+## Taiwan enterprise research
 
-| Document | Purpose |
+Use either issuer configuration to see what changes as you switch the evidence scenario, action date, or knowledge date. Findings include sources, missing evidence, alternative plans, and costs or uncertainty where supported. Download the decision brief in either language. [Taiwan investigation index](cases/taiwan/README.md) · [Public company evidence](cases/taiwan/companies/README.md)
+
+| Workflow | Scoped decision |
 | --- | --- |
-| [Execution mission](EXECUTION.md) | Complete implementation instructions, operating doctrine, and acceptance gates. |
-| [Status](STATUS.md) | Current handoff, active implementation location, and verification evidence. |
-| [Charter](CHARTER.md) | Mission, full scope, users, and intended outcomes. |
-| [Architecture](ARCHITECTURE.md) | Facts, evidence, rules, deterministic evaluation, formal verification, and decision outputs. |
-| [Coverage](COVERAGE.md) | What exists, what is planned, and what has actually been checked. |
-| [Implementation overview](docs/IMPLEMENTATION.md) | Concise index to the canonical execution mission. |
-| [Source discovery](docs/SOURCES.md) | Primary-source starting points; each implementation must verify its sources and editions. |
-| [Repository setup](docs/REPOSITORY_SETUP.md) | Concise GitHub description, topics, and the intended file structure. |
-| [Agent instructions](AGENTS.md) | Instructions for implementation, verification, and truthful capability claims. |
-| [Domain catalog](catalog/domains.json) | Machine-readable research scope across 17 business domains. |
+| Regulatory change | Which Taiwan reporting and sustainability obligations apply at the selected date? |
+| Fact reuse | Can a reported financial or sustainability assertion support a different reporting purpose? |
+| Cross-border operation | What approvals or evidence are still needed for a hypothetical installation at a disclosed Japanese site? |
+| Related-party acquisition | What valuation, approval, filing, and record duties apply to the hypothetical asset purchase? |
+| Facility change of use | Can a hypothetical 500 m² New Taipei warehouse floor be used as an office? [Local requirements and evidence](cases/investigations/facilities-local-operations-tw-change-use/README.md) |
+| Assurance evidence fit | Does the selected opinion cover the exact FY2025 Scope 1 assertion? [Engagement scope and evidence](cases/investigations/assurance-ethics-tw-evidence-fit/README.md) |
 
-## Intended decision flow
+![Live Taiwan workspace evaluating UMC's hypothetical related-party acquisition](docs/media/taiwan-acquisition-explorer.png)
 
-```mermaid
-flowchart TB
-    D["Proposed decision"] --> E["Evaluate explicit requirements"]
-    R["Dated rules and interpretations"] --> E
-    F["XBRL facts and linked evidence"] --> E
-    F --> S["Cost and outcome scenarios"]
-    E --> V["Validation and selected Lean proofs"]
-    V --> A["Versioned decision assessment"]
-    S --> A
-    A --> B["Board view and structured outputs"]
-    A --> C["Conditions and alternative plans"]
-    C --> D
-```
+The desktop capture shows the UMC public-evidence preset. The recorded equipment variant shows the independent NT$300 million threshold. [Equipment threshold screenshot](runs/2026-12-11-taiwan-acquisition/taiwan-acquisition-thresholds-desktop.png)
 
-The CLI and application share the Python evidence bridge and the same compiled Lean evaluator. The XBRL report carries selected reportable assertions. The assessment JSON retains the richer decision and verification record.
+<details>
+<summary>Mobile filing and approval timing · 繁體中文</summary>
 
-## What a result must make explicit
+![Actual mobile Taiwan explorer in Traditional Chinese showing acquisition occurrence, disclosure, and approval timing](runs/2026-12-11-taiwan-acquisition/taiwan-acquisition-timing-mobile-zh-Hant.png)
 
-- The action, entity, configuration, jurisdictions, dates, and requirements assessed.
-- The source editions, interpretations, facts, and evidence used.
-- Applicability, satisfaction, missing evidence, conflicting evidence, and unsupported scope as distinct states.
-- The exact calculation or formal proposition checked, including its assumptions.
-- Statutory limits, actual penalties, forecasts, remediation costs, and business estimates as distinct outputs.
-- The conditions and alternatives available to the decision maker.
-
-The same frozen inputs, rules, interpretations, and decision policy must reproduce the same substantive assessment. A reproducible assessment can contain unresolved questions.
+</details>
 
 ## Run the engine
 
-Use Python 3.12 and the Lean version in [lean-toolchain](lean-toolchain). Install [Elan](https://lean-lang.org/install/) so `lake` selects the pinned toolchain.
+Use Python 3.12 and install Elan for the pinned Lean release. Run these commands from the reviewed checkout. [Elan installation](https://lean-lang.org/install/) · [Pinned Lean version](lean-toolchain) · [Find a reviewed checkout](docs/REPOSITORY_SETUP.md)
 
 ```sh
 python -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m adapters.issued_reporting provision
-lake build
-python -m wse --list
-python -m wse formosa-inspection-release --scoped-question --xbrl-output /tmp/wse-report.json
-python -m wse --validate-xbrl /tmp/wse-report.json
+lake build Wse wse-eval
+python -m wse --company umc --workflow related-party-acquisition --variant baseline \
+  --brief /tmp/wse-umc-acquisition.md
+python -m wse --company tsmc --workflow related-party-acquisition --variant baseline \
+  --language zh-Hant --brief /tmp/wse-tsmc-acquisition.md
+python -m wse --company umc --workflow fact-reuse
 python -m apps.explorer.server --port 3000
 ```
 
-Open `http://127.0.0.1:3000/`. Change the market, action date, knowledge date, configuration, or evidence availability. The explorer reruns the evaluator and explains what changed. The full proposed question includes material omissions. The narrower question evaluates the named requirements.
-
-For a verification run, install Playwright with `python -m pip install playwright==1.62.0`, then run `python -m playwright install chromium` and `scripts/verify`. Set `WSE_CHROMIUM_BIN` to use an installed Chromium binary. The script checks the evaluator, proofs, frozen benchmark, adapters, corrections, and the working interface.
-
-See the [investigation packages](cases/investigations/README.md), [XBRL profile](adapters/xbrl/README.md), [native evidence profile](adapters/native/README.md), [operations drill](operations/README.md), and [verification record](STATUS.md). The earlier [Lean IFRS Sustainability project](https://github.com/andydrewie/lean-ifrs-sustainability) remains a candidate for a separately reviewed regression.
+Open [the local Taiwan workspace](http://127.0.0.1:3000/taiwan). These commands replay the selected issuer facts from frozen Arelle processor runs. Full offline validation of the original SEC Inline XBRL filings and taxonomy graphs is a separate supported operation with its own cache and rights requirements. The broader verification suite also provisions issued U.S. reporting taxonomies. [Company Inline XBRL profile](adapters/company_ixbrl/README.md) · [Runtime and verification setup](docs/RUNTIME.md) · [Repository setup](docs/REPOSITORY_SETUP.md)
 
 ## Annual reporting
 
-Run `python -m wse formosa-us-annual-reporting --scoped-question` or choose **U.S. annual reporting** in the explorer. The case combines comparative financial statements, a stationary-combustion emissions report, and a reviewed CycloneDX configuration. Change the knowledge date to 2 April 2026 to see the fictional internal interpretation suspended while the SEC and EPA findings stay stable. Provisioning downloads the unmodified, digest-pinned issued taxonomy graphs to a local cache. Evaluation uses that cache offline. [Joint reporting package](cases/investigations/annual-reporting-approval/) · [Issued taxonomy and terms](adapters/issued_reporting/README.md)
-
-## Taiwan enterprise research
-
-Open `/taiwan` in the explorer or run the company workflow directly.
-
-```sh
-python -m wse --company umc --workflow fact-reuse --brief /tmp/umc-decision.md
-python -m wse --company tsmc --workflow regulatory-change --variant next-cycle
-python -m wse --company umc --workflow cross-border-operation --variant uncertain-exemption --language zh-Hant --brief /tmp/umc-japan.md
-```
-
-The workbench supports Traditional Chinese and English, action and knowledge dates, and downloadable decision briefs. Taiwan issuer filing, approval and sustainability requirements have their own legal scope. The Japanese installation case is hypothetical and uses a separately evidenced local company context. Other jurisdictions remain business or comparison references for this workbench.
-
-The workflow uses pinned, selected public issuer facts from actual Arelle runs. It shows the verification mode and preserves source values, units and dates. Complete official filings and taxonomies stay out of Git. Review the documented rights and cache prerequisites for explicit local revalidation. [Issuer Inline XBRL adapter](adapters/company_ixbrl/README.md)
-
-### Taiwan related-party acquisition
-
-```sh
-python -m wse --company umc --workflow related-party-acquisition --variant baseline --brief /tmp/umc-acquisition.md
-python -m wse --company tsmc --workflow related-party-acquisition --variant baseline
-```
-
-Both commands assess a hypothetical NT$56 billion property purchase. The amount reaches UMC's 10% shareholder-approval threshold and falls below TSMC's. Each threshold uses the issuer's qualifying separate-report assets. Both proposals require review because their appraisal and ordinary approval evidence is unresolved. [Source and scope](cases/investigations/corporate-governance-tw-related-party/README.md)
+The U.S. annual-reporting investigation joins financial statements, a scoped greenhouse-gas report, and CycloneDX configuration evidence for a fictional issuer. It uses the generic scenario explorer at `/` and requires provisioned U.S. issued taxonomies. [Annual-reporting package](cases/investigations/annual-reporting-approval/README.md) · [Issued taxonomy setup](adapters/issued_reporting/README.md)
 
 ## Rights and source material
 
-No project-wide code or documentation license has been selected in this foundation. Public repository access does not grant a license to third-party standards. Record source permissions and preserve attribution. See [source handling](docs/SOURCES.md).
+Taiwan’s **T4 edition verification remains partial**. Completion requires an authorized, date-matched copy of the FSC-designated SFB inventory or written FSC designation with the relevant local editions, amendments, and applicable dates for FY2025 and FY2026 financial reporting and FY2026 first-cohort sustainability reporting. Issuer filings supply context. Private approvals and filing receipts require company evidence. External practitioner review is pending. [Exact T4 evidence requirements](cases/taiwan/law/edition-verification-requirements.json) · [Independent benchmark scope](research/benchmark/taiwan-acquisition-README.md)
+
+Project-wide licensing is undecided. Source and third-party terms apply to the relevant materials. [Source rights and acquisition](docs/SOURCES.md)
+
+[Investigations](cases/investigations/README.md) · [Implementation and contribution](docs/IMPLEMENTATION.md) · [Canonical mission](EXECUTION.md) · [Media provenance](docs/media/README.md)

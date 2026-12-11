@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "runId": "2026-12-11-reporting",
   "release": "reporting-v1",
-  "startedAt": "2026-12-11T17:19:00Z",
-  "recordedAt": "2026-12-11T17:25:24Z",
+  "startedAt": "2026-12-11T17:20:16Z",
+  "recordedAt": "2026-12-11T17:32:48Z",
   "baseCommit": "330fdfe77f6ceecd8f079f008aafdfedb2b1a3c9",
   "branch": "codex/world-standards-engine-mission",
   "pullRequest": "https://github.com/andydrewie/world-standards-engine/pull/1",
@@ -13,7 +13,12 @@
     "rulePackageVersion": "1.3.0",
     "rulePackageSha256": "b3566378ba2f1b449f4cdece5608325221e6ebba303ed259a51bd93edc22bd9d",
     "issuedTaxonomyManifestSha256": "9de42f61902f358d4d8c921db018fce02ac6fca68eecdc8d82157a81b76e5aa1",
-    "reportingLockSha256": "a52a52329ed542bdec001ebbab170d4f1fa88822fd807a1f2f59bca15b444eb1"
+    "reportingLockSha256": "a52a52329ed542bdec001ebbab170d4f1fa88822fd807a1f2f59bca15b444eb1",
+    "verifiedImplementationCommit": "86c39c991d87c33a53e194ba9997d963eede50b7",
+    "sourceRegistrySha256": "ebb486d226133e7bd6e0b736bc46aa73e1bf710a35d7b152f329e06f0d2dc34e",
+    "interpretationRegistrySha256": "66f0d1fc0061cf9315c19eb44a3d88b57c7a5d0c3714d73cf5cff8c654ba89eb",
+    "jointScenarioSha256": "beaf42f921c11340cc5fa15713117876f4a1e7e93b8d8e3c521c5e73f384ded9",
+    "requirementsSha256": "355855577b8b72124544e8d8f613323b02c8b650ca94ed2c0b0557bffcc9826d"
   },
   "observations": [
     {
@@ -47,15 +52,119 @@
       "result": "passed",
       "testMethods": 6,
       "evidence": "adapters/issued_reporting/taxonomy-manifest.json"
+    },
+    {
+      "check": "Unified local scripts/verify",
+      "result": "passed",
+      "testMethods": {
+        "native": 14,
+        "wseXbrl": 8,
+        "issuedXbrl": 6,
+        "operations": 7,
+        "integration": 27
+      },
+      "verifiedImplementationCommit": "86c39c991d87c33a53e194ba9997d963eede50b7",
+      "startedAt": "2026-12-11T17:28:01Z",
+      "endedAt": "2026-12-11T17:30:47Z",
+      "elapsedSeconds": 166
+    },
+    {
+      "check": "Arelle-issued input and WSE assessment export",
+      "result": "passed",
+      "artifacts": [
+        "issued-input-validation.json",
+        "assessment-export-validation.json"
+      ]
+    },
+    {
+      "check": "An unprovisioned issued cache suspends financial evidence and leaves EPA unchanged",
+      "result": "passed",
+      "observed": {
+        "status": "review-required",
+        "financialFinding": "unresolved",
+        "epaFinding": "satisfied",
+        "diagnostics": [
+          {
+            "code": "wse:issuedTaxonomyUnavailable",
+            "message": "Pinned taxonomy dependency https://xbrl.fasb.org/srt/2025/elts/srt-2025.xsd is unavailable. Provision the taxonomy cache.",
+            "severity": "error"
+          }
+        ]
+      }
+    },
+    {
+      "check": "Registry, prior locks, queue and sample evidence integrity",
+      "result": "passed",
+      "observed": {
+        "preservedBaseline": "330fdfe77f6ceecd8f079f008aafdfedb2b1a3c9",
+        "unchangedMissionEngineAndOriginalLocks": true,
+        "queuePriorPrefixPreserved": true,
+        "domainRecords": 17,
+        "acyclicTasks": 40,
+        "matchingPromotedSourceInterpretationRuleRecords": 8,
+        "linkedAlternatives": 3,
+        "bundledThirdPartyIssuedTaxonomyBytes": false
+      }
+    },
+    {
+      "check": "Browser reporting workflow and unaffected legacy workflows",
+      "result": "passed",
+      "viewports": [
+        [
+          1440,
+          1000
+        ],
+        [
+          390,
+          844
+        ]
+      ],
+      "artifacts": [
+        "explorer-reporting-desktop.png",
+        "explorer-reporting-mobile.png",
+        "explorer-reporting-review-hold.png",
+        "explorer-reporting-facility.png"
+      ]
+    },
+    {
+      "check": "GitHub Actions clean checkout, publisher provisioning and verification",
+      "result": "passed",
+      "headCommit": "86c39c991d87c33a53e194ba9997d963eede50b7",
+      "url": "https://github.com/andydrewie/world-standards-engine/actions/runs/48836573840",
+      "runId": 48836573840,
+      "observedAt": "2026-12-11T17:32:48Z"
     }
-  ],
-  "nextChecks": [
-    "Complete the unified local reporting browser and regression suite.",
-    "Observe CI on the integrated build."
   ],
   "scopeLimitations": [
     "Operational use requires practitioner review and authenticated evidence.",
     "Reporting approval examines the declared U.S. financial and stationary-combustion requirements under the 31 March 2026 editions.",
     "GRI access and usage rights remain a separate research dependency."
-  ]
+  ],
+  "startBasis": "Timestamp of the acceptance-plan checkpoint after the branch inspection.",
+  "verificationStatus": "passed",
+  "preservedVerificationIssue": {
+    "checkpoint": "b7bcca8e1f3a79d96e89cecff28b0d81165237e1",
+    "observed": "Initial mobile test waited for the prior Edit inputs label after the control changed to Hide inputs.",
+    "correction": "Use the same control ID and assert both accessible names. The application and expected decision outcomes were preserved.",
+    "firstCiRun": "https://github.com/andydrewie/world-standards-engine/actions/runs/48836122240",
+    "firstCiConclusion": "failure"
+  },
+  "screenshotSha256": {
+    "explorer-reporting-desktop.png": "54de5deec23a6962fdaef973b5ce7d258060895e6848155f1eb774fc08140f75",
+    "explorer-reporting-facility.png": "4b01f9269b38e777d827e9bb3c4b5d9592557cde1dbfab586eeaefb8343d42ae",
+    "explorer-reporting-mobile.png": "0383cb897276af93ffa480e247afeb3cb4940e9fe17992261ea52ecbdd1d5d35",
+    "explorer-reporting-review-hold.png": "2e62418da05011cc0665ee634dc6701462775dbb7b9a83603f73a580d5f61eab"
+  },
+  "versions": {
+    "python": "3.12.14",
+    "lean": "4.24.0",
+    "arelle": "2.48.1",
+    "cyclonedx": "1.6",
+    "issuedTitles": [
+      "SEC DEI 2025",
+      "FASB US GAAP 2025",
+      "SEC Reporting Taxonomy 2025 imports"
+    ],
+    "chromium": "156.0.8078.79"
+  }
 }

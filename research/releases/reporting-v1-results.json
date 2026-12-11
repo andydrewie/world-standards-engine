@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "release": "reporting-v1",
+  "verifiedImplementationCommit": "86c39c991d87c33a53e194ba9997d963eede50b7",
+  "observedCi": "https://github.com/andydrewie/world-standards-engine/actions/runs/48836573840",
+  "recordedAt": "2026-12-11T17:32:48Z",
+  "gates": [
+    {
+      "id": "R1",
+      "state": "passed",
+      "evidence": [
+        "research/releases/reporting-v1-matrix.md",
+        "research/releases/reporting-v1.json"
+      ]
+    },
+    {
+      "id": "R2",
+      "state": "passed",
+      "evidence": [
+        "research/domain-intake.json",
+        "research/tasks.jsonl"
+      ]
+    },
+    {
+      "id": "R3",
+      "state": "passed",
+      "evidence": [
+        "runs/2026-12-11-reporting/interpretation-review-before.json",
+        "runs/2026-12-11-reporting/interpretation-review-replay.json"
+      ]
+    },
+    {
+      "id": "R4",
+      "state": "passed",
+      "evidence": [
+        "cases/investigations/financial-reporting-sec-form10k/package.json"
+      ]
+    },
+    {
+      "id": "R5",
+      "state": "passed",
+      "evidence": [
+        "cases/investigations/sustainability-ghgrp-ry2025/package.json"
+      ]
+    },
+    {
+      "id": "R6",
+      "state": "passed",
+      "evidence": [
+        "adapters/issued_reporting/taxonomy-manifest.json",
+        "runs/2026-12-11-reporting/issued-input-validation.json"
+      ]
+    },
+    {
+      "id": "R7",
+      "state": "passed",
+      "evidence": [
+        "cases/investigations/annual-reporting-approval/README.md",
+        "runs/2026-12-11-reporting/reporting-workflow-score.json"
+      ]
+    },
+    {
+      "id": "R8",
+      "state": "passed",
+      "evidence": [
+        "runs/2026-12-11-reporting/manifest.json",
+        "runs/2026-12-11-reporting/critical-reporting-score.json",
+        "https://github.com/andydrewie/world-standards-engine/actions/runs/48836573840"
+      ]
+    }
+  ],
+  "broaderMission": "Open. See the independently ready domain intake and the separate GRI rights and practitioner review tasks."
+}

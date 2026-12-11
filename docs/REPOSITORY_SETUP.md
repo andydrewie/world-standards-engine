@@ -71,3 +71,18 @@ The About description verified on 11 December 2026 UTC reads as follows. [Reposi
 GitHub displayed an empty website field and topics list at that check. Review a public deployment separately from the local research server. Preserve repository access, visibility, protection rules, and unrelated settings when editing metadata.
 
 Project-wide code licensing remains undecided. The tracked CycloneDX vendor license covers the identified schema files. Source packages record separate publisher rights, including restrictions on full company filings, taxonomy resources and assurance materials. [CycloneDX license](../adapters/native/vendor/cyclonedx-1.6/LICENSE) · [Source rights](SOURCES.md)
+
+## Reproduce the Taiwan 20 release
+
+For an independent check of the full hosted selection, use the output path from the build above and the same executable. Use a new output directory for each archive. The hosted check requires network access. It verifies downloads against the published Lean digest and the locally computed semantics.
+
+~~~sh
+python -m tests.explorer.check_portfolio --site "$site" --all-records
+python -m tests.explorer.check_portfolio --url https://andydrewie.github.io/world-standards-engine/
+work=$(mktemp -d)
+python -m tests.benchmark.portfolio --output "$work/score.json"
+python -m operations.portfolio_replay --archive "$work/replay"
+python -m operations.portfolio_receipts "$work"
+~~~
+
+The receipt check measures the local binary independently, reruns each valid request and compares its full digest to the new score. In memory it then substitutes only the published binary digest to reconstruct every original result digest, chained record and bilingual brief. It leaves both sets of artifacts intact. An exact replay on one build includes that build's identity. Binary bytes, gzip compression and asset rendering can vary between hosts. The [release manifest](../runs/tw20/manifest.json) identifies the deployed build and the original review inputs.

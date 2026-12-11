@@ -4,279 +4,1199 @@
     "slot": 1,
     "package": "2330-spares",
     "family": "supplier",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "review-required",
+      "ready-within-assessed-scope",
+      "review-required"
+    ],
+    "control": [
+      "unresolved",
+      "satisfied",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 1,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/2330-spares/README.md",
+    "journalHead": "388c47f142756c4230182ea7cd0aed5733987c97a7dac5456d23bf53217809b2"
   },
   {
     "code": "2330",
     "slot": 2,
     "package": "2330-tool-review",
     "family": "equipment",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "review-required",
+      "ready-within-assessed-scope",
+      "review-required"
+    ],
+    "control": [
+      "unresolved",
+      "satisfied",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 2,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/2330-tool-review/README.md",
+    "journalHead": "0d1c984ffff399c8ba52016151c313f81948206ad974d3d91bfb75776cd73136"
   },
   {
     "code": "2303",
     "slot": 1,
     "package": "2303-solvent",
     "family": "supplier",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "conditional",
+      "ready-within-assessed-scope",
+      "review-required"
+    ],
+    "control": [
+      "condition-unmet",
+      "satisfied",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 1,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/2303-solvent/README.md",
+    "journalHead": "170183ecc9d363345df54c9e425b5e83376b0f0ec747e534291225d68ccc73d2"
   },
   {
     "code": "2303",
     "slot": 2,
     "package": "2303-energy-claim",
     "family": "reporting",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "review-required",
+      "conditional",
+      "review-required"
+    ],
+    "control": [
+      "unresolved",
+      "satisfied",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 1,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/2303-energy-claim/README.md",
+    "journalHead": "8e01f5e67f5d126362d74d346341ae67b46c26b7bcbfbfa86da28c93317ba42a"
   },
   {
     "code": "2454",
     "slot": 1,
     "package": "2454-scheduler",
     "family": "equipment",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "ready-within-assessed-scope",
+      "blocked-under-assessed-rules",
+      "review-required"
+    ],
+    "control": [
+      "satisfied",
+      "blocked",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 1,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/2454-scheduler/README.md",
+    "journalHead": "95aa01fb93c7a3d173c9618019b7b64ad9f98dd4ae523ea31024e9142b42c225"
   },
   {
     "code": "2454",
     "slot": 2,
     "package": "2454-modem-claim",
     "family": "reporting",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "review-required",
+      "ready-within-assessed-scope",
+      "review-required"
+    ],
+    "control": [
+      "unresolved",
+      "satisfied",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 1,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/2454-modem-claim/README.md",
+    "journalHead": "e257f0255a0c379f440bae717e15fb7699cf0d8593abe88ca47ff1c30f5a87b5"
   },
   {
     "code": "3711",
     "slot": 1,
     "package": "3711-reclaim",
     "family": "operations",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "review-required",
+      "ready-within-assessed-scope",
+      "review-required"
+    ],
+    "control": [
+      "unresolved",
+      "satisfied",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 2,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/3711-reclaim/README.md",
+    "journalHead": "567b55408965b6489755fdea92a7d22174363b573eb47ded7a9d7c972437a312"
   },
   {
     "code": "3711",
     "slot": 2,
     "package": "3711-refiners",
     "family": "supplier",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "ready-within-assessed-scope",
+      "review-required",
+      "review-required"
+    ],
+    "control": [
+      "satisfied",
+      "unresolved",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 1,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/3711-refiners/README.md",
+    "journalHead": "0ec629e012fbbfbf778f050e88abba04f75943aa8031f46c2f14fa7ab5b8956b"
   },
   {
     "code": "2317",
     "slot": 1,
     "package": "2317-camera",
     "family": "investment",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "conditional",
+      "ready-within-assessed-scope",
+      "review-required"
+    ],
+    "control": [
+      "condition-unmet",
+      "satisfied",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 2,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/2317-camera/README.md",
+    "journalHead": "173defb0f3ec5d790d86accd4ddf9d43dd2ce97ed864af9beab65bd2fd517f76"
   },
   {
     "code": "2317",
     "slot": 2,
     "package": "2317-simulation",
     "family": "cyber",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "ready-within-assessed-scope",
+      "blocked-under-assessed-rules",
+      "review-required"
+    ],
+    "control": [
+      "satisfied",
+      "blocked",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 1,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/2317-simulation/README.md",
+    "journalHead": "2666a7ba55dbe58e23e569dce31949bae6814e136fceff9e67ecd94696d60a57"
   },
   {
     "code": "2382",
     "slot": 1,
     "package": "2382-energy",
     "family": "reporting",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "review-required",
+      "conditional",
+      "review-required"
+    ],
+    "control": [
+      "unresolved",
+      "satisfied",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 2,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/2382-energy/README.md",
+    "journalHead": "a88921294232ed0e22314b4f8b8bb0c61d65281da2aa056d694c53a40dc8a8f5"
   },
   {
     "code": "2382",
     "slot": 2,
     "package": "2382-minerals",
     "family": "supplier",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "ready-within-assessed-scope",
+      "review-required",
+      "review-required"
+    ],
+    "control": [
+      "satisfied",
+      "unresolved",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 2,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/2382-minerals/README.md",
+    "journalHead": "325131c356cefdf44bb2355998585b63df644f234a46ffbf4b69139daab45a7f"
   },
   {
     "code": "3231",
     "slot": 1,
     "package": "3231-inspection",
     "family": "equipment",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "review-required",
+      "ready-within-assessed-scope",
+      "review-required"
+    ],
+    "control": [
+      "unresolved",
+      "satisfied",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 1,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/3231-inspection/README.md",
+    "journalHead": "75de6c963d3068af95f38e0c3e81cd5caaa1dac902f003ebb50c885fc51ee914"
   },
   {
     "code": "3231",
     "slot": 2,
     "package": "3231-twin",
     "family": "cyber",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "ready-within-assessed-scope",
+      "blocked-under-assessed-rules",
+      "review-required"
+    ],
+    "control": [
+      "satisfied",
+      "blocked",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 1,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/3231-twin/README.md",
+    "journalHead": "eb2532c79a557af90aae84f91e6eb339fe8adbf5a37be86fdf7377f33fd134a8"
   },
   {
     "code": "4938",
     "slot": 1,
     "package": "4938-radio-bench",
     "family": "equipment",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": true,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "ready-within-assessed-scope",
+      "blocked-under-assessed-rules",
+      "review-required"
+    ],
+    "control": [
+      "satisfied",
+      "blocked",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 2,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/4938-radio-bench/README.md",
+    "journalHead": "5bcaa31906274f7a9fa065fbc98708a12a436ee14664abf39ce275ac037f0b51"
   },
   {
     "code": "4938",
     "slot": 2,
     "package": "4938-demo-claim",
     "family": "reporting",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": true,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "review-required",
+      "ready-within-assessed-scope",
+      "review-required"
+    ],
+    "control": [
+      "unresolved",
+      "satisfied",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 2,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/4938-demo-claim/README.md",
+    "journalHead": "9ebc4d644de834a504fb9839c6a6ef8650056d022aedec8b127f3fc300498623"
   },
   {
     "code": "2324",
     "slot": 1,
     "package": "2324-audits",
     "family": "supplier",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "conditional",
+      "ready-within-assessed-scope",
+      "review-required"
+    ],
+    "control": [
+      "condition-unmet",
+      "satisfied",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 2,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/2324-audits/README.md",
+    "journalHead": "cdd354bfce323ee68cf1c6e046e4ac371a7698c068bf7e96ca7254142deb273e"
   },
   {
     "code": "2324",
     "slot": 2,
     "package": "2324-water",
     "family": "operations",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "review-required",
+      "blocked-under-assessed-rules",
+      "review-required"
+    ],
+    "control": [
+      "unresolved",
+      "blocked",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 1,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/2324-water/README.md",
+    "journalHead": "bb16bc7d815e285f027c7542a4644ed7ab8503d43ea4086f4c82075c7e818c76"
   },
   {
     "code": "2308",
     "slot": 1,
     "package": "2308-cooling",
     "family": "equipment",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "ready-within-assessed-scope",
+      "review-required",
+      "review-required"
+    ],
+    "control": [
+      "satisfied",
+      "unresolved",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 2,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/2308-cooling/README.md",
+    "journalHead": "0022e928cd7908ef82ec70471892066da8fffb757ee4db7d7131c1ef97129125"
   },
   {
     "code": "2308",
     "slot": 2,
     "package": "2308-renewable-bid",
     "family": "reporting",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "conditional",
+      "ready-within-assessed-scope",
+      "review-required"
+    ],
+    "control": [
+      "condition-unmet",
+      "satisfied",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 1,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/2308-renewable-bid/README.md",
+    "journalHead": "12687e8961d64dc137de165daae54a9bf307c6bb4b9e913600b710a1186c6f9e"
   },
   {
     "code": "6505",
     "slot": 1,
     "package": "6505-naphtha",
     "family": "supplier",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "conditional",
+      "ready-within-assessed-scope",
+      "review-required"
+    ],
+    "control": [
+      "condition-unmet",
+      "satisfied",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 1,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/6505-naphtha/README.md",
+    "journalHead": "5ec8d6ef31507f7cdd904960ae36f67e7a5036f95bde34fa2cfa127d7d2ccc4c"
   },
   {
     "code": "6505",
     "slot": 2,
     "package": "6505-oiltrial",
     "family": "operations",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "review-required",
+      "ready-within-assessed-scope",
+      "review-required"
+    ],
+    "control": [
+      "unresolved",
+      "satisfied",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 1,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/6505-oiltrial/README.md",
+    "journalHead": "0029cdc806a05f07addb34e6c34b9ea1b90535b2e91e9c34d1cca024fdd9162c"
   },
   {
     "code": "2002",
     "slot": 1,
     "package": "2002-stockyard",
     "family": "equipment",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "review-required",
+      "ready-within-assessed-scope",
+      "review-required"
+    ],
+    "control": [
+      "unresolved",
+      "satisfied",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 1,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/2002-stockyard/README.md",
+    "journalHead": "73527a7a19dc05cfad72c703841ba0c624c631ebfaa3e24527a78219a1cf0c9f"
   },
   {
     "code": "2002",
     "slot": 2,
     "package": "2002-capture",
     "family": "investment",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "ready-within-assessed-scope",
+      "review-required",
+      "review-required"
+    ],
+    "control": [
+      "satisfied",
+      "unresolved",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 1,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/2002-capture/README.md",
+    "journalHead": "2b2fa0d6888bc6f8c26e10897ec916beda89b54791afb94eae515d9b1a0942c7"
   },
   {
     "code": "1101",
     "slot": 1,
     "package": "1101-daka-window",
     "family": "operations",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": true,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "review-required",
+      "ready-within-assessed-scope",
+      "review-required"
+    ],
+    "control": [
+      "unresolved",
+      "satisfied",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 2,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/1101-daka-window/README.md",
+    "journalHead": "b677b6d00bc163cf2d4d7c1cd951d63924a9e1892bdf8e5d587d747622e15e62"
   },
   {
     "code": "1101",
     "slot": 2,
     "package": "1101-storage-dispatch",
     "family": "equipment",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": true,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "blocked-under-assessed-rules",
+      "conditional",
+      "review-required"
+    ],
+    "control": [
+      "blocked",
+      "satisfied",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 2,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/1101-storage-dispatch/README.md",
+    "journalHead": "f0485bbb989a5a4113face4b0e06eba56f1ac9a0e3cb0850b61b656cfad51b73"
   },
   {
     "code": "2603",
     "slot": 1,
     "package": "2603-biofuel",
     "family": "operations",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "review-required",
+      "ready-within-assessed-scope",
+      "review-required"
+    ],
+    "control": [
+      "unresolved",
+      "satisfied",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 2,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/2603-biofuel/README.md",
+    "journalHead": "74d26d995e60504f41f0c4f7263fe0fec917160eb1752d13a08f54d494945172"
   },
   {
     "code": "2603",
     "slot": 2,
     "package": "2603-training",
     "family": "cyber",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "ready-within-assessed-scope",
+      "blocked-under-assessed-rules",
+      "review-required"
+    ],
+    "control": [
+      "satisfied",
+      "blocked",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 2,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/2603-training/README.md",
+    "journalHead": "ca38b70ea3042cce16789e84e11d77bc8c7dbf75353f4ddd5a922affab63a717"
   },
   {
     "code": "2618",
     "slot": 1,
     "package": "2618-freighter-film",
     "family": "equipment",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": true,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "review-required",
+      "ready-within-assessed-scope",
+      "review-required"
+    ],
+    "control": [
+      "unresolved",
+      "satisfied",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 2,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/2618-freighter-film/README.md",
+    "journalHead": "9938948b42e31dd57b766a24c63a5bfd4a74b3a88ff7784f36009d210dbdcf06"
   },
   {
     "code": "2618",
     "slot": 2,
     "package": "2618-fuel-brief",
     "family": "reporting",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": true,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "ready-within-assessed-scope",
+      "review-required",
+      "review-required"
+    ],
+    "control": [
+      "satisfied",
+      "unresolved",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 2,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/2618-fuel-brief/README.md",
+    "journalHead": "5e1ba2596075724b5a504b59ee3e34164a7ff70f6ccf49bcaec924729cbda0c3"
   },
   {
     "code": "2412",
     "slot": 1,
     "package": "2412-callreview",
     "family": "cyber",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "blocked-under-assessed-rules",
+      "ready-within-assessed-scope",
+      "review-required"
+    ],
+    "control": [
+      "blocked",
+      "satisfied",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 2,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/2412-callreview/README.md",
+    "journalHead": "7813d6eed033e2185dba83f07559495aada303274a0015fe383fcc6f0890e08d"
   },
   {
     "code": "2412",
     "slot": 2,
     "package": "2412-failover",
     "family": "equipment",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "review-required",
+      "ready-within-assessed-scope",
+      "review-required"
+    ],
+    "control": [
+      "unresolved",
+      "satisfied",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 3,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/2412-failover/README.md",
+    "journalHead": "5e3370e2f61c697b6b68e48ea6000695c9f97903a5fd547108071036d890223c"
   },
   {
     "code": "2881",
     "slot": 1,
     "package": "2881-refit",
     "family": "supplier",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "conditional",
+      "ready-within-assessed-scope",
+      "review-required"
+    ],
+    "control": [
+      "condition-unmet",
+      "satisfied",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 3,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/2881-refit/README.md",
+    "journalHead": "4fb18339107e789b3e7e8262eb29e911e735bb0958c969df1a3f26638401cdca"
   },
   {
     "code": "2881",
     "slot": 2,
     "package": "2881-underwrite",
     "family": "investment",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "review-required",
+      "ready-within-assessed-scope",
+      "review-required"
+    ],
+    "control": [
+      "unresolved",
+      "satisfied",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 2,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/2881-underwrite/README.md",
+    "journalHead": "68a8ca09f7fc7bd1dc5983c074f54e49457896554db70f5d56bd7df77ef589f0"
   },
   {
     "code": "2882",
     "slot": 1,
     "package": "2882-inclusion",
     "family": "reporting",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "ready-within-assessed-scope",
+      "review-required",
+      "review-required"
+    ],
+    "control": [
+      "satisfied",
+      "unresolved",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 3,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/2882-inclusion/README.md",
+    "journalHead": "dd1008341b9a66223635cb03f68ba376343153863fb0899e2e0c016d76fc9da3"
   },
   {
     "code": "2882",
     "slot": 2,
     "package": "2882-solar",
     "family": "investment",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": false,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "blocked-under-assessed-rules",
+      "ready-within-assessed-scope",
+      "review-required"
+    ],
+    "control": [
+      "blocked",
+      "satisfied",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 2,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/2882-solar/README.md",
+    "journalHead": "9c83fdfa327758a2b60e9c1accb22483dbdab833d99e760c07076a0194791bc3"
   },
   {
     "code": "2891",
     "slot": 1,
     "package": "2891-outsourcing-drill",
     "family": "cyber",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": true,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "review-required",
+      "blocked-under-assessed-rules",
+      "review-required"
+    ],
+    "control": [
+      "unresolved",
+      "blocked",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 2,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/2891-outsourcing-drill/README.md",
+    "journalHead": "fca911310bb9c40ca0dec80c8ced9434f2c2c8b530333c992cc4f6bcfae2da93"
   },
   {
     "code": "2891",
     "slot": 2,
     "package": "2891-wind-credit",
     "family": "investment",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": true,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "conditional",
+      "ready-within-assessed-scope",
+      "review-required"
+    ],
+    "control": [
+      "condition-unmet",
+      "satisfied",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 1,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/2891-wind-credit/README.md",
+    "journalHead": "266350674f797e5c75ff0fa39bf5dded72033dd425366c82445bbb85daf3673a"
   },
   {
     "code": "1216",
     "slot": 1,
     "package": "1216-ingredient-audit",
     "family": "supplier",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": true,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "conditional",
+      "ready-within-assessed-scope",
+      "review-required"
+    ],
+    "control": [
+      "condition-unmet",
+      "satisfied",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 2,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/1216-ingredient-audit/README.md",
+    "journalHead": "d3012c6a8cb62cc58a7789207aa184fcd13c295ea35207d9f40d0c8c50f5cf88"
   },
   {
     "code": "1216",
     "slot": 2,
     "package": "1216-tray-water",
     "family": "operations",
-    "stage": "authored"
+    "stage": "verified-research",
+    "transfer": true,
+    "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-23"
+    ],
+    "proposal": [
+      "review-required",
+      "blocked-under-assessed-rules",
+      "review-required"
+    ],
+    "control": [
+      "unresolved",
+      "blocked",
+      "unresolved"
+    ],
+    "distinctAssessments": 3,
+    "unchangedFallback": true,
+    "publicScreens": 2,
+    "replays": 20,
+    "rejections": 6,
+    "record": "runs/tw20/1216-tray-water/README.md",
+    "journalHead": "84281c65466ce0e0824fc6796c69ce07d9c7760d7ddcf65adea295b2aa78123c"
   }
 ]

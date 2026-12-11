@@ -76,7 +76,11 @@ def compile_site(directory, jobs):
     require(len(ids) == len(set(ids)) == 40, "Expected all 40 distinct decisions")
     with ProcessPoolExecutor(max_workers=jobs) as pool:
         items = list(pool.map(partial(build_case, directory=directory), ids))
-    index = {"version": "1.0", "dates": DATES, "challenges": CHALLENGES, "items": items}
+    notes = load(BASE / "review-notes.json")
+    require(notes.keys() <= set(ids) and all(isinstance(pair, list) and len(pair) == 2 and
+            all(isinstance(v, str) and v.strip() for v in pair) for pair in notes.values()),
+            "Unmatched or incomplete review note")
+    index = {"version": "1.1", "dates": DATES, "challenges": CHALLENGES, "items": items, "reviewNotes": notes}
     (directory / "index.json").write_bytes(canonical(index))
     copy_assets(directory)
     print(f'{len(items)} cases, {len(items)*len(DATES)*len(CHALLENGES)} rendered Lean decisions and Arelle packages')

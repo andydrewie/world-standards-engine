@@ -102,6 +102,10 @@ function render(){
   const findings = new Map(alts.get("proposal").findings.map(f=>[f.ruleId,f]));
   const control = findings.get("control");
   const proof = r.execution;
+  const note = catalog.reviewNotes?.[d.id];
+  const advisory = note ? '<div role="note" class="take review-note"><b>'+t("Source clarification","來源補充說明")+'</b><p>'+
+    txt(note)+'</p><a href="'+repo+'/blob/main/cases/tw20/research/'+esc(org.code)+'.md">'+
+    t("Review the source note","查看研究紀錄")+'</a></div>' : "";
   const steps = [["Initial review","初次評估"],["New evidence","更新證據"],["Withdrawal","撤回證據"]];
   const titles = catalog.dates.map((date,i)=>{
     const view=archive[date][override].result;
@@ -134,7 +138,7 @@ function render(){
    '<p class="scope">'+esc(org.nameZh)+' · '+esc(org.businessId)+'</p><p>'+txt(d.scope)+'</p>'+
    '<p class="minor">'+t("The figures are public. The comparisons are research assumptions.","數據取自公開資料，比較條件為研究假設。")+'</p>'+
    d.screens.map((s,n)=>trace(s,r.case.observations[n],r.tests[n],n+1,findings)).join("")+'</section>'+
-   '<section class="box record"><h2>'+t("Decision basis","判斷依據")+'</h2><p>'+txt(d.authority)+'</p><p>'+txt(d.interpretation)+'</p>'+
+   '<section class="box record"><h2>'+t("Decision basis","判斷依據")+'</h2><p>'+txt(d.authority)+'</p><p>'+txt(d.interpretation)+'</p>'+advisory+
    '<div class="take"><p><b>'+txt(d.owner)+'</b> · '+t("If evidence needs resolution","如須補正證據")+'</p><p>'+txt(d.next)+'</p></div>'+
    '<p><b>'+t("Assumptions","假設")+'</b> · '+txt(d.assumptions)+'</p><p><b>'+t("Outside this review","評估範圍外")+'</b> · '+txt(d.limit)+'</p>'+
    '<details class="basis"><summary>'+t("Rule, evaluator and verification","規則、判定與驗證")+'</summary>'+

@@ -19,6 +19,7 @@ from zipfile import ZipFile
 from playwright.sync_api import expect, sync_playwright
 
 from adapters import xbrl
+from operations.portfolio_receipts import RELEASE_BINARY
 from tests.benchmark.portfolio import checked_lock
 from tests.explorer.check import ROOT, matches, no_overflow, screenshot
 from wse.portfolio import BASE, CHANGE, CHALLENGES, OPEN, WITHDRAW, assess
@@ -26,6 +27,7 @@ from wse.portfolio_brief import brief
 from wse.records import decode_json, digest
 
 DAYS = (OPEN, CHANGE, WITHDRAW)
+NOTES = decode_json((BASE / "review-notes.json").read_bytes())
 EXAMPLE = "2330-tool-review"
 LABELS = {
     "blocked-under-assessed-rules": ("Blocked", "受阻"),
@@ -131,6 +133,12 @@ def displayed(page, result, lang):
     i = int(lang == "zh-Hant")
     decision = result["case"]["decision"]
     expect(app.locator("h1")).to_have_text(decision["title"][i])
+    note = app.locator(".review-note")
+    if decision["id"] in NOTES:
+        expect(note).to_be_visible()
+        expect(note).to_contain_text(NOTES[decision["id"]][i])
+    else:
+        expect(note).to_have_count(0)
     label = LABELS[result["status"]][i]
     expect(app.locator(".hero .badge")).to_have_text(label)
     selected = app.locator(".step[aria-pressed=true]")
@@ -194,8 +202,7 @@ def exports(page, expected, lang, hosted, *, report=False):
     if hosted:
         # A published build may run a different Lean binary. Check every other field.
         binary = record["execution"]["binarySha256"]
-        if not re.fullmatch(r"[0-9a-f]{64}", binary):
-            raise RuntimeError("Missing hosted execution digest")
+        matches(binary, RELEASE_BINARY, "Published Lean build")
         expected = {**expected, "execution": {**expected["execution"], "binarySha256": binary}}
     if record != expected:
         changed = sorted(k for k in set(record) | set(expected) if record.get(k) != expected.get(k))

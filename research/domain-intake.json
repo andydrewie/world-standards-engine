@@ -1,0 +1,313 @@
+{
+  "schemaVersion": "1.0.0",
+  "recordType": "domain-investigation-intake",
+  "recordedAt": "2026-12-11T17:20:30+00:00",
+  "baselineCommit": "330fdfe77f6ceecd8f079f008aafdfedb2b1a3c9",
+  "catalogPath": "catalog/domains.json",
+  "queuePath": "research/tasks.jsonl",
+  "scope": "The baseline capability fields record the published review commit. Discovery leads and ready investigations leave operative editions, source access, use rights and substantive qualifications for the investigators.",
+  "domains": [
+    {
+      "domainId": "corporate-governance",
+      "baselineCapability": "not-implemented",
+      "baselineRuleIds": [],
+      "materialGap": "No executable test covers authority, conflict review or related-party acquisition approval.",
+      "nextInvestigationId": "WSE-024",
+      "releaseInvestigationIds": [],
+      "discoveryLeads": [
+        {
+          "instrument": "FSC laws and regulations",
+          "url": "https://law.fsc.gov.tw/"
+        }
+      ]
+    },
+    {
+      "domainId": "financial-accounting",
+      "baselineCapability": "structured-evidence-mapping",
+      "baselineRuleIds": [],
+      "materialGap": "The baseline cost mapping does not implement recognition, measurement or filing obligations.",
+      "nextInvestigationId": "WSE-025",
+      "releaseInvestigationIds": [
+        "WSE-019",
+        "WSE-021",
+        "WSE-022",
+        "WSE-023"
+      ],
+      "discoveryLeads": [
+        {
+          "instrument": "AASB digital standards",
+          "url": "https://standards.aasb.gov.au/"
+        }
+      ]
+    },
+    {
+      "domainId": "sustainability-environment",
+      "baselineCapability": "not-implemented",
+      "baselineRuleIds": [],
+      "materialGap": "No baseline rule evaluates a sustainability reporting duty or an emissions measurement boundary.",
+      "nextInvestigationId": "WSE-026",
+      "releaseInvestigationIds": [
+        "WSE-020",
+        "WSE-022",
+        "WSE-023"
+      ],
+      "discoveryLeads": [
+        {
+          "instrument": "AASB S2 Climate-related Disclosures September 2024 edition",
+          "url": "https://standards.aasb.gov.au/aasb-s2-sep-2024"
+        }
+      ],
+      "independentBlockedInvestigationIds": [
+        "WSE-014"
+      ]
+    },
+    {
+      "domainId": "assurance-ethics",
+      "baselineCapability": "not-implemented",
+      "baselineRuleIds": [],
+      "materialGap": "No evidence model checks the scope of an assurance conclusion or the applicable independence basis.",
+      "nextInvestigationId": "WSE-027",
+      "releaseInvestigationIds": [],
+      "discoveryLeads": [
+        {
+          "instrument": "IAASB standards and pronouncements, including ISAE 3000 and ISSA 5000",
+          "url": "https://www.iaasb.org/standards-pronouncements"
+        },
+        {
+          "instrument": "International Code of Ethics for Professional Accountants",
+          "url": "https://www.ethicsboard.org/iesba-code"
+        }
+      ]
+    },
+    {
+      "domainId": "tax-regulatory-reporting",
+      "baselineCapability": "not-implemented",
+      "baselineRuleIds": [],
+      "materialGap": "No rule identifies a taxpayer, fiscal period or adoption requirement for a cross-border group filing.",
+      "nextInvestigationId": "WSE-028",
+      "releaseInvestigationIds": [],
+      "discoveryLeads": [
+        {
+          "instrument": "GloBE model rules and Information Return",
+          "url": "https://www.oecd.org/en/topics/sub-issues/global-minimum-tax.html"
+        }
+      ]
+    },
+    {
+      "domainId": "payments-financial-crime",
+      "baselineCapability": "not-implemented",
+      "baselineRuleIds": [],
+      "materialGap": "Payment and sanctions discovery leads have not been converted into a scoped party-identification or verification rule.",
+      "nextInvestigationId": "WSE-029",
+      "releaseInvestigationIds": [],
+      "discoveryLeads": [
+        {
+          "instrument": "FATF Recommendations",
+          "url": "https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Fatf-recommendations.html"
+        },
+        {
+          "instrument": "ISO 20022 financial message definitions",
+          "url": "https://www.iso20022.org/iso-20022-message-definitions"
+        }
+      ]
+    },
+    {
+      "domainId": "cybersecurity-ot",
+      "baselineCapability": "scoped-implementation",
+      "baselineRuleIds": [
+        "contract.customer.release-evidence",
+        "eu.cra.article13.4.risk-assessment"
+      ],
+      "materialGap": "The current CRA rule covers scoped risk assessment documentation. Incident reporting and manufacturer reporting clocks are unmodeled.",
+      "nextInvestigationId": "WSE-030",
+      "releaseInvestigationIds": [],
+      "discoveryLeads": [
+        {
+          "instrument": "Cyber Resilience Act, Regulation (EU) 2024/2847",
+          "url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng"
+        }
+      ]
+    },
+    {
+      "domainId": "privacy-data",
+      "baselineCapability": "scoped-implementation",
+      "baselineRuleIds": [
+        "eu.gdpr.article28.3.processor-instrument",
+        "tw.pdpa.article8.collection-notice"
+      ],
+      "materialGap": "Processor agreements and direct collection notices are modeled. Breach notification and incident coordination are unassessed.",
+      "nextInvestigationId": "WSE-031",
+      "releaseInvestigationIds": [],
+      "discoveryLeads": [
+        {
+          "instrument": "General Data Protection Regulation, Regulation (EU) 2016/679",
+          "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng"
+        }
+      ]
+    },
+    {
+      "domainId": "ai-systems",
+      "baselineCapability": "not-implemented",
+      "baselineRuleIds": [],
+      "materialGap": "No automated-decision or AI deployment requirement is executable.",
+      "nextInvestigationId": "WSE-032",
+      "releaseInvestigationIds": [],
+      "discoveryLeads": [
+        {
+          "instrument": "Artificial Intelligence Act, Regulation (EU) 2024/1689",
+          "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng"
+        }
+      ]
+    },
+    {
+      "domainId": "software-hardware-supply-chain",
+      "baselineCapability": "scoped-implementation",
+      "baselineRuleIds": [
+        "contract.customer.release-evidence",
+        "us.fcc.15.101.class-a-authorization"
+      ],
+      "materialGap": "CycloneDX supports the current exact-artifact gate. Reuse across SPDX package identities and provenance is unassessed.",
+      "nextInvestigationId": "WSE-033",
+      "releaseInvestigationIds": [],
+      "discoveryLeads": [
+        {
+          "instrument": "CycloneDX 1.6",
+          "url": "https://cyclonedx.org/specification/overview/"
+        },
+        {
+          "instrument": "SPDX 3.0.1",
+          "url": "https://spdx.github.io/spdx-spec/v3.0.1/"
+        }
+      ]
+    },
+    {
+      "domainId": "product-safety-quality",
+      "baselineCapability": "scoped-implementation",
+      "baselineRuleIds": [
+        "eu.cra.article13.4.risk-assessment",
+        "eu.gpsr.article19.manufacturer-contact",
+        "eu.gpsr.article19.product-identification",
+        "eu.gpsr.article19.responsible-person-contact",
+        "eu.gpsr.article19.warnings",
+        "us.fcc.15.101.class-a-authorization"
+      ],
+      "materialGap": "GPSR offer information and FCC/CRA product checks operate in scoped cases. Online marketplace operator duties are unassessed.",
+      "nextInvestigationId": "WSE-034",
+      "releaseInvestigationIds": [],
+      "discoveryLeads": [
+        {
+          "instrument": "Agreement on Technical Barriers to Trade",
+          "url": "https://www.wto.org/english/docs_e/legal_e/17-tbt_e.htm"
+        }
+      ]
+    },
+    {
+      "domainId": "materials-circularity",
+      "baselineCapability": "not-implemented",
+      "baselineRuleIds": [],
+      "materialGap": "A revised component may invalidate the product’s declaration. No national RoHS scope or substance requirement is executable.",
+      "nextInvestigationId": "WSE-035",
+      "releaseInvestigationIds": [],
+      "discoveryLeads": [
+        {
+          "instrument": "IEC 82474-1:2025 material declaration",
+          "url": "https://webstore.iec.ch/en/publication/67763"
+        },
+        {
+          "instrument": "RoHS Directive 2011/65/EU",
+          "url": "https://eur-lex.europa.eu/eli/dir/2011/65/oj/eng"
+        }
+      ]
+    },
+    {
+      "domainId": "labor-human-rights",
+      "baselineCapability": "not-implemented",
+      "baselineRuleIds": [],
+      "materialGap": "The catalog provides discovery leads. Supplier human-rights and site labor obligations are unmodeled.",
+      "nextInvestigationId": "WSE-036",
+      "releaseInvestigationIds": [],
+      "discoveryLeads": [
+        {
+          "instrument": "Declaration on Fundamental Principles and Rights at Work",
+          "url": "https://www.ilo.org/ilo-declaration-fundamental-principles-and-rights-work"
+        },
+        {
+          "instrument": "OECD Guidelines for Multinational Enterprises on Responsible Business Conduct, 2023",
+          "url": "https://doi.org/10.1787/81f92357-en"
+        }
+      ]
+    },
+    {
+      "domainId": "trade-export-sanctions",
+      "baselineCapability": "not-implemented",
+      "baselineRuleIds": [],
+      "materialGap": "No rule connects a scoped shipment to the dated export clearance or filing duties.",
+      "nextInvestigationId": "WSE-037",
+      "releaseInvestigationIds": [],
+      "discoveryLeads": [
+        {
+          "instrument": "Export Administration Regulations",
+          "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C"
+        },
+        {
+          "instrument": "Sanctions List Service",
+          "url": "https://ofac.treasury.gov/sanctions-list-service"
+        }
+      ]
+    },
+    {
+      "domainId": "contracts-ip-competition",
+      "baselineCapability": "scoped-implementation",
+      "baselineRuleIds": [
+        "contract.customer.release-evidence",
+        "eu.gdpr.article28.3.processor-instrument",
+        "eu.gpsr.article19.manufacturer-contact",
+        "eu.gpsr.article19.product-identification",
+        "eu.gpsr.article19.responsible-person-contact",
+        "eu.gpsr.article19.warnings",
+        "tw.pdpa.article8.collection-notice"
+      ],
+      "materialGap": "The release clause and linked product/privacy duties are scoped. Governing sales law and express exclusions are unmodeled.",
+      "nextInvestigationId": "WSE-038",
+      "releaseInvestigationIds": [],
+      "discoveryLeads": [
+        {
+          "instrument": "UN Convention on Contracts for the International Sale of Goods",
+          "url": "https://treaties.un.org/pages/ViewDetails.aspx?src=TREATY&mtdsg_no=X-10&chapter=10"
+        }
+      ]
+    },
+    {
+      "domainId": "facilities-local-operations",
+      "baselineCapability": "not-implemented",
+      "baselineRuleIds": [],
+      "materialGap": "Facility permissions and the connection between site change and reporting boundary are unmodeled.",
+      "nextInvestigationId": "WSE-039",
+      "releaseInvestigationIds": [],
+      "discoveryLeads": [
+        {
+          "instrument": "Building Act",
+          "url": "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=D0070109"
+        }
+      ]
+    },
+    {
+      "domainId": "continuity-commercial-viability",
+      "baselineCapability": "not-implemented",
+      "baselineRuleIds": [],
+      "materialGap": "A cost estimate informs a release scenario. A disruption, recovery requirement and validated lead time are unmodeled.",
+      "nextInvestigationId": "WSE-040",
+      "releaseInvestigationIds": [],
+      "discoveryLeads": [
+        {
+          "instrument": "ISO 22301:2019 business continuity management systems",
+          "url": "https://www.iso.org/standard/75106.html"
+        },
+        {
+          "instrument": "ISO 31000:2018 risk management",
+          "url": "https://www.iso.org/standard/65694.html"
+        }
+      ]
+    }
+  ]
+}

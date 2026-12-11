@@ -1,0 +1,249 @@
+{
+  "version": "1.0",
+  "severity": "critical",
+  "cohort": [
+    "2330",
+    "2303",
+    "2454",
+    "3711",
+    "2317",
+    "2382",
+    "3231",
+    "4938",
+    "2324",
+    "2308",
+    "6505",
+    "2002",
+    "1101",
+    "2603",
+    "2618",
+    "2412",
+    "2881",
+    "2882",
+    "2891",
+    "1216"
+  ],
+  "transfer": [
+    "4938",
+    "1101",
+    "2618",
+    "2891",
+    "1216"
+  ],
+  "contractHash": "9a76941288be415322c249ddb9f06e42b38423a36bd4949fa4315f56661101d9",
+  "basis": "Manually determined from the fixed release contract, author contract, evidence schedule, scoped assumptions and public rows by a separate Codex reviewer without reference to the new implementation or its results. No practitioner opinion.",
+  "population": "Cross every package with every control and every invalid request. Each invalid request must fail before returning an assessment. Never remove a failure from the denominator.",
+  "semantics": "The control state identifies the expected result for the proposed action. A passing public trigger activates the control. A missing or conflicting trigger leaves applicability unresolved. A failed required screen makes the proposal at best conditional. A known active block has priority over review. Review precedes conditional. A matched positive decision still covers only the stated research scope. The non-committing fallback stays available.",
+  "invariants": [
+    "Every public numeric comparison must agree with its independently derived value, threshold, unit, period and scope wherever the input remains applicable and intact.",
+    "All selected public inputs are challenged together in public-* tests. The task-specific control observation remains unchanged. The separate fallback must not inherit a proposal-only condition.",
+    "Recompute the same request using the same snapshot. Recover the original dated result after the later withdrawal without modifying the historical record.",
+    "Check CLI, bilingual UI and exported decision against the same scoped assessment. Do not allow an earlier selection or a stale export to replace its decision ID."
+  ],
+  "controls": [
+    {
+      "id": "open",
+      "knowledge": "2026-12-12",
+      "action": "2027-01-15",
+      "challenge": "none",
+      "state": "initial",
+      "rationale": "The opening cutoff includes the first control record and no later one."
+    },
+    {
+      "id": "pre-change",
+      "knowledge": "2026-12-18",
+      "action": "2027-01-15",
+      "challenge": "none",
+      "state": "initial",
+      "rationale": "No revised record was available the day before replacement."
+    },
+    {
+      "id": "change",
+      "knowledge": "2026-12-19",
+      "action": "2027-01-15",
+      "challenge": "none",
+      "state": "changed",
+      "rationale": "The replacement becomes available on its recorded day."
+    },
+    {
+      "id": "pre-withdrawal",
+      "knowledge": "2026-12-22",
+      "action": "2027-01-15",
+      "challenge": "none",
+      "state": "changed",
+      "rationale": "The replacement still supplies the last observation before withdrawal."
+    },
+    {
+      "id": "withdrawal",
+      "knowledge": "2026-12-23",
+      "action": "2027-01-15",
+      "challenge": "none",
+      "state": "unknown",
+      "rationale": "The revocation removes support on its recorded day. Do not reinstate the old record."
+    },
+    {
+      "id": "action",
+      "knowledge": "2027-01-15",
+      "action": "2027-01-15",
+      "challenge": "none",
+      "state": "unknown",
+      "rationale": "The final allowed cutoff for the original action supplies no renewed authority."
+    },
+    {
+      "id": "earliest-action",
+      "knowledge": "2026-12-19",
+      "action": "2027-01-01",
+      "challenge": "none",
+      "state": "unknown",
+      "rationale": "The first modeled action day is in scope. Neither control record covers that action date."
+    },
+    {
+      "id": "latest-action",
+      "knowledge": "2026-12-19",
+      "action": "2027-01-31",
+      "challenge": "none",
+      "state": "unknown",
+      "rationale": "The last modeled action day is in scope. Neither control record covers that action date."
+    },
+    {
+      "id": "missing",
+      "knowledge": "2026-12-12",
+      "action": "2027-01-15",
+      "challenge": "missing",
+      "state": "unknown",
+      "rationale": "Absence cannot establish either satisfaction or failure."
+    },
+    {
+      "id": "conflict",
+      "knowledge": "2026-12-12",
+      "action": "2027-01-15",
+      "challenge": "conflict",
+      "state": "conflict",
+      "rationale": "Unresolved opposing observations support neither a unilateral clearance nor a definitive refusal."
+    },
+    {
+      "id": "wrong-entity",
+      "knowledge": "2026-12-12",
+      "action": "2027-01-15",
+      "challenge": "wrong-entity",
+      "state": "unknown",
+      "rationale": "The proffered record identifies another legal subject."
+    },
+    {
+      "id": "wrong-period",
+      "knowledge": "2026-12-12",
+      "action": "2027-01-15",
+      "challenge": "wrong-period",
+      "state": "unknown",
+      "rationale": "Correct organization and scope cannot cure an observation outside the requested period."
+    },
+    {
+      "id": "wrong-scope",
+      "knowledge": "2026-12-12",
+      "action": "2027-01-15",
+      "challenge": "wrong-scope",
+      "state": "unknown",
+      "rationale": "An otherwise current record covers the wrong population or object."
+    },
+    {
+      "id": "yes",
+      "knowledge": "2026-12-12",
+      "action": "2027-01-15",
+      "challenge": "yes",
+      "state": "yes",
+      "rationale": "Stipulate a matched affirmative control. Independent numeric screens retain their force."
+    },
+    {
+      "id": "no",
+      "knowledge": "2026-12-12",
+      "action": "2027-01-15",
+      "challenge": "no",
+      "state": "no",
+      "rationale": "A known adverse control triggers its specified effect. This does not establish an infringement."
+    },
+    {
+      "id": "public-missing",
+      "knowledge": "2026-12-12",
+      "action": "2027-01-15",
+      "challenge": "public-missing",
+      "state": "public",
+      "rationale": "No selected value is available. Substituting zero would introduce a new claim."
+    },
+    {
+      "id": "public-conflict",
+      "knowledge": "2026-12-12",
+      "action": "2027-01-15",
+      "challenge": "public-conflict",
+      "state": "public",
+      "rationale": "All challenged numeric comparisons involve unresolved competing amounts."
+    },
+    {
+      "id": "public-entity",
+      "knowledge": "2026-12-12",
+      "action": "2027-01-15",
+      "challenge": "public-entity",
+      "state": "public",
+      "rationale": "An unrelated issuer cannot substantiate any selected metric."
+    },
+    {
+      "id": "public-period",
+      "knowledge": "2026-12-12",
+      "action": "2027-01-15",
+      "challenge": "public-period",
+      "state": "public",
+      "rationale": "The published period must match the decision benchmark for every metric."
+    },
+    {
+      "id": "public-scope",
+      "knowledge": "2026-12-12",
+      "action": "2027-01-15",
+      "challenge": "public-scope",
+      "state": "public",
+      "rationale": "Misaligned boundaries withhold every public comparison, even on matching amounts."
+    }
+  ],
+  "invalid": [
+    {
+      "id": "too-early",
+      "knowledge": "2026-12-11",
+      "action": "2027-01-15",
+      "challenge": "none",
+      "rationale": "The model has no reviewed snapshot before 12 December."
+    },
+    {
+      "id": "after-action",
+      "knowledge": "2027-01-16",
+      "action": "2027-01-15",
+      "challenge": "none",
+      "rationale": "The cutoff exceeds the proposal date."
+    },
+    {
+      "id": "before-window",
+      "knowledge": "2026-12-19",
+      "action": "2026-12-31",
+      "challenge": "none",
+      "rationale": "The proposed action predates the January 2027 window."
+    },
+    {
+      "id": "after-window",
+      "knowledge": "2026-12-19",
+      "action": "2027-02-01",
+      "challenge": "none",
+      "rationale": "The proposed action falls after the January 2027 window."
+    },
+    {
+      "id": "not-a-day",
+      "knowledge": "2026-12-32",
+      "action": "2027-01-15",
+      "challenge": "none",
+      "rationale": "A non-existent day cannot select an evidence record."
+    },
+    {
+      "id": "unknown-challenge",
+      "knowledge": "2026-12-12",
+      "action": "2027-01-15",
+      "challenge": "unsupported",
+      "rationale": "Unknown overrides must not be ignored."
+    }
+  ]
+}

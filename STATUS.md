@@ -1,6 +1,10 @@
 # Execution status
 
-## Enterprise change review
+## Taiwan 20 research release
+
+The active [contract](research/tw20/contract.md) reserves five independent transfer companies. [Intake format](research/tw20/format.md) · [Dependency queue](research/tw20/queue.json) · [Independent checks](research/tw20/benchmark-design-v1.json). The 40 packages are in development. This run uses Codex based on GPT-6.
+
+## Prior enterprise change review
 
 Branch `codex/enterprise-change` starts at verified PR #1 head `ca07e50`. The [decision contract](research/enterprise/acceptance.md) and [live queue](research/enterprise/queue.json) separate this work from prior acceptance. The new [proof targets](engine/Wse/ChangeTargets.lean) were fixed at `f74e686` against the existing runtime. This run uses Codex based on GPT-6. The model generates research and code, with decisions evaluated by Lean.
 

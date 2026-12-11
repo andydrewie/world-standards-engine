@@ -1,6 +1,10 @@
 # Execution status
 
-## Taiwan enterprise research campaign
+## Enterprise change review
+
+Branch `codex/enterprise-change` starts at verified PR #1 head `ca07e50`. The [decision contract](research/enterprise/acceptance.md) and [live queue](research/enterprise/queue.json) separate this work from prior acceptance. The new [proof targets](engine/Wse/ChangeTargets.lean) were fixed at `cd9390c` against the existing runtime. This run uses Codex based on GPT-6. The model generates research and code, with decisions evaluated by Lean.
+
+## Prior Taiwan enterprise research campaign
 
 The focused closure rechecked the existing release and replaced the unresolved UMC document finding where the newly acquired opinion is available to the assessment. The criteria mismatch is a completed negative assessment. The original benchmark and run remain available. The closure record links the source review, fixed expectations, bilingual briefs, replay and remaining release decisions. Check the draft description for the GitHub render and Actions results on the exact published head. [Closure record](runs/2026-12-11-taiwan-enterprise-closure/README.md) · [Closure manifest](runs/2026-12-11-taiwan-enterprise-closure/manifest.json)
 

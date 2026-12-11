@@ -1,8 +1,6 @@
 # Implementation overview
 
-[EXECUTION.md](../EXECUTION.md) is the complete canonical implementation mission. Read it in full before the implementation run. This overview is an index; it does not replace or reduce that mission. Current user instructions and applicable higher-priority requirements take precedence.
-
-The active Taiwan enterprise release uses the [campaign contract](../research/releases/taiwan-enterprise-campaign-v1.json), [task queue](../research/tasks.jsonl) and [status index](../STATUS.md). The contract records scope, dependencies, ownership and acceptance evidence.
+[EXECUTION.md](../EXECUTION.md) records the enduring controls and original campaign. The [successor criteria](../research/enterprise/acceptance.md) and [queue](../research/enterprise/queue.json) govern ECO-17. Preserve the [Taiwan campaign contract](../research/releases/taiwan-enterprise-campaign-v1.json) and [closure](../runs/2026-12-11-taiwan-enterprise-closure/README.md) as historical records. See [status](../STATUS.md).
 
 ## Outcome
 

@@ -1,14 +1,8 @@
-# World Standards Engine — canonical execution mission
+# World Standards Engine — enterprise execution principles
 
-**Status:** implementation mission; implemented capabilities remain recorded in [COVERAGE.md](COVERAGE.md).
+The [charter](CHARTER.md) and the integrity, execution and delivery controls below apply across releases. The [active contract](research/enterprise/acceptance.md) and [dependency queue](research/enterprise/queue.json) define the current deliverable. See [status](STATUS.md) and [generated coverage](COVERAGE.md). Follow the current assignment for scope and authorization.
 
-**Repository:** [andydrewie/world-standards-engine](https://github.com/andydrewie/world-standards-engine).
-
-This is the complete canonical mission for the Codex implementation run. It combines the implementation requirements, anchoring vision, verification controls, malfunction response, event-driven execution model, and public-contribution objectives. [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md) is a concise index to this mission. Current user instructions and applicable higher-priority requirements take precedence. Preserve later work and inspect the current repository before acting.
-
-You are the implementation lead. Execute the mission autonomously through research, implementation, integration, verification, and reviewable delivery. Publishing this brief is preparation; it does not mean the engine or a background campaign has started.
-
-The operator selected Sol 6.2 Ultrafast and expects 1,000x ambition. Exploit actual available capabilities aggressively. Advance by dependencies and accepted outcomes; do not pace execution by human-hour schedules. Record resource and time observations honestly.
+The bootstrap, first integration floor, original GitHub setup and suggested initial investigations below describe the founding campaign. Keep those results and the [Taiwan closure](runs/2026-12-11-taiwan-enterprise-closure/README.md) as prior evidence. They do not direct a fresh bootstrap, new repository settings or a rerun of exhausted access attempts. Report only observed capabilities and resource use.
 
 ## 1. Mission and ambition
 
@@ -24,7 +18,7 @@ XBRL is central to structured business assertions and reporting. Explicit, repro
 
 Execute with 1,000x ambition. Organize work as an event-driven system that continuously discovers, implements, challenges, verifies, integrates, and unlocks further work. Use the available authorized concurrency, reusable models, existing machine-readable standards, and automated checks. Preserve source fidelity, uncertainty, and the limits of implemented coverage as the system grows.
 
-The operator selected Sol 6.2 Ultrafast for the Codex run. Use the actual configured capabilities; do not invent a model switch, resource availability, or measured performance. Elapsed time and resource use are telemetry. Do not pace work using human workdays, hourly schedules, or a one-day stopping horizon. Capability gates and task dependencies govern progress.
+Use the actual configured capabilities; do not invent a model switch, resource availability, or measured performance. Elapsed time and resource use are telemetry. Do not pace work using human workdays, hourly schedules, or a one-day stopping horizon. Capability gates and task dependencies govern progress.
 
 The contribution must be useful to other humans and their agents: they should be able to reproduce a result, challenge an interpretation, reuse accepted artifacts under their terms, and extend the work without relying on private explanations from its authors.
 
@@ -40,7 +34,7 @@ The bootstrap originally contained only a one-line README. The foundation adds t
 
 State a short implementation plan, establish shared contracts, and start building. Resolve ordinary technical choices autonomously. Ask only when a material decision or unavailable access genuinely blocks necessary work; continue independent work meanwhile.
 
-## 3. Finish the GitHub presentation
+## 3. Founding campaign repository setup (historical)
 
 The full charter belongs in CHARTER.md. The short About description was verified as correct when this mission was bundled. Check its live value and, if correction is needed and settings access is available, use:
 
@@ -392,6 +386,6 @@ Institutions retain their actual authority. Preserve who issued a requirement, w
 
 The corpus should let the next person and their agents start from stronger evidence and reusable reasoning than we had. Broad ambition is expressed through expanding accepted capability and useful contributions.
 
-## Begin execution
+## Continuing a release
 
 Inspect and preserve the current work, establish the shared contracts and live queue, and dispatch the highest-value ready tasks. Build and verify the integrated engine while expanding the reusable corpus. Keep the repository reviewable, make every material claim inspectable, and continue through the active mission rather than stopping at a plan, scaffold, or minimum demonstration.

@@ -1,0 +1,110 @@
+{
+  "release": "enterprise-change-v1",
+  "base": "ca07e50cc08ae5bdad0f674e2845e5b61b7ff027",
+  "contract": "research/enterprise/acceptance.md",
+  "externalDependencies": "research/releases/taiwan-enterprise-closure-dependencies.json",
+  "tasks": [
+    {
+      "id": "E1",
+      "question": "Which decision recurs with consequential tradeoffs?",
+      "owner": "landscape",
+      "artifact": "docs/research/decision-landscape.md",
+      "dependsOn": [],
+      "acceptance": "Check both issuers, 17 domains and nine network roles.",
+      "status": "active"
+    },
+    {
+      "id": "E2",
+      "question": "What can we infer from published buyer practice?",
+      "owner": "buyer",
+      "artifact": "research/enterprise/buyers.json",
+      "dependsOn": [],
+      "acceptance": "Verify both report languages, editions, applicability, rights and exclusions.",
+      "status": "active"
+    },
+    {
+      "id": "E3",
+      "question": "Which sheet duties apply and when?",
+      "owner": "law",
+      "artifact": "research/enterprise/safety.json",
+      "dependsOn": [],
+      "acceptance": "Verify operative Chinese text, dates and shared-sheet bounds.",
+      "status": "active"
+    },
+    {
+      "id": "E4",
+      "question": "What must survive migration?",
+      "owner": "baseline",
+      "artifact": "docs/research/inherited-review.md",
+      "dependsOn": [],
+      "acceptance": "Rerun ca07e50. Audit inherited expectations and dependency ledger.",
+      "status": "active"
+    },
+    {
+      "id": "E5",
+      "question": "Can missing or conflicting evidence reach cost ranking?",
+      "owner": "formal",
+      "artifact": "engine/Wse/ChangeProofs.lean",
+      "dependsOn": [],
+      "acceptance": "Lock Wire and targets before kernel replay, exact type and dependency audit.",
+      "status": "active"
+    },
+    {
+      "id": "E6",
+      "question": "Which approval, cost and controller records fit?",
+      "owner": "adapters",
+      "artifact": "wse/change_inputs.py",
+      "dependsOn": [],
+      "acceptance": "Validate issuer, date, revision, inventory and digest through Arelle and CycloneDX.",
+      "status": "active"
+    },
+    {
+      "id": "E7",
+      "question": "What outcomes do independent readings imply?",
+      "owner": "baseline",
+      "artifact": "research/enterprise/critical-v1.json",
+      "dependsOn": [],
+      "acceptance": "Freeze scoped positives, negatives and unresolved cases before scoring.",
+      "status": "active"
+    },
+    {
+      "id": "E8",
+      "question": "Which option can we take as support changes?",
+      "owner": "integration",
+      "artifact": "wse/change.py",
+      "dependsOn": [
+        "E2",
+        "E3",
+        "E6",
+        "E7"
+      ],
+      "acceptance": "Full case agreement, traces, targeted replay and exports.",
+      "status": "waiting"
+    },
+    {
+      "id": "E9",
+      "question": "Can the reader inspect and challenge a finding?",
+      "owner": "integration + landscape",
+      "artifact": "apps/explorer/change.html",
+      "dependsOn": [
+        "E8"
+      ],
+      "acceptance": "Bilingual reruns, evidence controls, browser recovery and desktop/mobile captures.",
+      "status": "waiting"
+    },
+    {
+      "id": "E10",
+      "question": "Can a reviewer reproduce the candidate?",
+      "owner": "integration",
+      "artifact": "runs/2026-12-12-change/manifest.json",
+      "dependsOn": [
+        "E1",
+        "E4",
+        "E5",
+        "E9"
+      ],
+      "acceptance": "Fresh checkout verification, rendered README, successor PR and observed hosted CI.",
+      "status": "waiting"
+    }
+  ]
+}

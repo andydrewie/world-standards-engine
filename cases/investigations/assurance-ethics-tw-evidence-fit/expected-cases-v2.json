@@ -1,0 +1,270 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "preimplementation-expected-case-matrix",
+  "frozenAt": "2026-12-11T19:54:42Z",
+  "task": "WSE-027",
+  "notes": "The 24 original cases remain. One UMC expected outcome is revised from independently verified public evidence. See the unchanged V1 lock for the original unavailable-document scenario and workspace V2 for five additional follow-up checks.",
+  "cases": [
+    {
+      "companyId": "tsmc",
+      "variant": "baseline",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "finding": {
+        "ruleId": "tw.assurance.direct-verification",
+        "evaluation": "blocked"
+      },
+      "collectionStatus": "review-required"
+    },
+    {
+      "companyId": "tsmc",
+      "variant": "underlying",
+      "expectedStatus": "ready-within-assessed-scope",
+      "finding": {
+        "ruleId": "tw.assurance.document-available",
+        "evaluation": "satisfied"
+      },
+      "collectionStatus": "review-required"
+    },
+    {
+      "companyId": "tsmc",
+      "variant": "matched-example",
+      "expectedStatus": "ready-within-assessed-scope",
+      "finding": {
+        "ruleId": "tw.assurance.boundary",
+        "evaluation": "satisfied"
+      },
+      "collectionStatus": "review-required"
+    },
+    {
+      "companyId": "tsmc",
+      "variant": "wrong-period",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "finding": {
+        "ruleId": "tw.assurance.period",
+        "evaluation": "blocked"
+      },
+      "collectionStatus": "review-required"
+    },
+    {
+      "companyId": "tsmc",
+      "variant": "wrong-boundary",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "finding": {
+        "ruleId": "tw.assurance.boundary",
+        "evaluation": "blocked"
+      },
+      "collectionStatus": "review-required"
+    },
+    {
+      "companyId": "tsmc",
+      "variant": "wrong-criteria",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "finding": {
+        "ruleId": "tw.assurance.criteria",
+        "evaluation": "blocked"
+      },
+      "collectionStatus": "review-required"
+    },
+    {
+      "companyId": "tsmc",
+      "variant": "wrong-level",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "finding": {
+        "ruleId": "tw.assurance.level",
+        "evaluation": "blocked"
+      },
+      "collectionStatus": "review-required"
+    },
+    {
+      "companyId": "tsmc",
+      "variant": "missing-evidence",
+      "expectedStatus": "review-required",
+      "finding": {
+        "ruleId": "tw.assurance.document-available",
+        "evaluation": "unresolved"
+      },
+      "collectionStatus": "review-required"
+    },
+    {
+      "companyId": "tsmc",
+      "variant": "matched-example",
+      "inputs": {
+        "period": "fy2024"
+      },
+      "expectedStatus": "blocked-under-assessed-rules",
+      "finding": {
+        "ruleId": "tw.assurance.period",
+        "evaluation": "blocked"
+      },
+      "collectionStatus": "review-required"
+    },
+    {
+      "companyId": "tsmc",
+      "variant": "matched-example",
+      "inputs": {
+        "boundary": "expanded"
+      },
+      "expectedStatus": "blocked-under-assessed-rules",
+      "finding": {
+        "ruleId": "tw.assurance.boundary",
+        "evaluation": "blocked"
+      },
+      "collectionStatus": "review-required"
+    },
+    {
+      "companyId": "tsmc",
+      "variant": "matched-example",
+      "inputs": {
+        "level": "limited"
+      },
+      "expectedStatus": "blocked-under-assessed-rules",
+      "finding": {
+        "ruleId": "tw.assurance.level",
+        "evaluation": "blocked"
+      },
+      "collectionStatus": "review-required"
+    },
+    {
+      "companyId": "umc",
+      "variant": "baseline",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "finding": {
+        "ruleId": "tw.assurance.direct-verification",
+        "evaluation": "blocked"
+      },
+      "collectionStatus": "review-required"
+    },
+    {
+      "companyId": "umc",
+      "variant": "underlying",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "finding": {
+        "ruleId": "tw.assurance.criteria",
+        "evaluation": "blocked"
+      },
+      "collectionStatus": "review-required"
+    },
+    {
+      "companyId": "umc",
+      "variant": "matched-example",
+      "expectedStatus": "ready-within-assessed-scope",
+      "finding": {
+        "ruleId": "tw.assurance.boundary",
+        "evaluation": "satisfied"
+      },
+      "collectionStatus": "review-required"
+    },
+    {
+      "companyId": "umc",
+      "variant": "wrong-period",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "finding": {
+        "ruleId": "tw.assurance.period",
+        "evaluation": "blocked"
+      },
+      "collectionStatus": "review-required"
+    },
+    {
+      "companyId": "umc",
+      "variant": "wrong-boundary",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "finding": {
+        "ruleId": "tw.assurance.boundary",
+        "evaluation": "blocked"
+      },
+      "collectionStatus": "review-required"
+    },
+    {
+      "companyId": "umc",
+      "variant": "wrong-criteria",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "finding": {
+        "ruleId": "tw.assurance.criteria",
+        "evaluation": "blocked"
+      },
+      "collectionStatus": "review-required"
+    },
+    {
+      "companyId": "umc",
+      "variant": "wrong-level",
+      "expectedStatus": "blocked-under-assessed-rules",
+      "finding": {
+        "ruleId": "tw.assurance.level",
+        "evaluation": "blocked"
+      },
+      "collectionStatus": "review-required"
+    },
+    {
+      "companyId": "umc",
+      "variant": "missing-evidence",
+      "expectedStatus": "review-required",
+      "finding": {
+        "ruleId": "tw.assurance.document-available",
+        "evaluation": "unresolved"
+      },
+      "collectionStatus": "review-required"
+    },
+    {
+      "companyId": "umc",
+      "variant": "matched-example",
+      "inputs": {
+        "period": "fy2024"
+      },
+      "expectedStatus": "blocked-under-assessed-rules",
+      "finding": {
+        "ruleId": "tw.assurance.period",
+        "evaluation": "blocked"
+      },
+      "collectionStatus": "review-required"
+    },
+    {
+      "companyId": "umc",
+      "variant": "matched-example",
+      "inputs": {
+        "boundary": "expanded"
+      },
+      "expectedStatus": "blocked-under-assessed-rules",
+      "finding": {
+        "ruleId": "tw.assurance.boundary",
+        "evaluation": "blocked"
+      },
+      "collectionStatus": "review-required"
+    },
+    {
+      "companyId": "umc",
+      "variant": "matched-example",
+      "inputs": {
+        "level": "limited"
+      },
+      "expectedStatus": "blocked-under-assessed-rules",
+      "finding": {
+        "ruleId": "tw.assurance.level",
+        "evaluation": "blocked"
+      },
+      "collectionStatus": "review-required"
+    },
+    {
+      "companyId": "tsmc",
+      "variant": "underlying",
+      "knowledgeDate": "2026-10-01",
+      "expectedStatus": "review-required",
+      "finding": {
+        "ruleId": "tw.assurance.document-available",
+        "evaluation": "unresolved"
+      },
+      "collectionStatus": "review-required"
+    },
+    {
+      "companyId": "tsmc",
+      "variant": "underlying",
+      "actionDate": "2026-09-30",
+      "expectedStatus": "review-required",
+      "finding": {
+        "ruleId": "tw.assurance.document-available",
+        "evaluation": "unresolved"
+      },
+      "collectionStatus": "review-required"
+    }
+  ],
+  "priorLockSha256": "a8499e562e867df1a62fd9160b400288b9a3d3aa782de1a0050893b5123756bd"
+}

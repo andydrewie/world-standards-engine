@@ -1,0 +1,449 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "taiwan-enterprise-workspace-v2",
+  "frozenAt": "2026-12-11T19:54:42Z",
+  "campaignFreezeCommit": "08658e041fb7c18779553a5fe81d62dad35fc8e1",
+  "adjudication": "Independent Codex /root/adjudicator review of issuer-hosted DNV Opinion C859095-2025-AG-TWN-DNV, its Appendix A, and official index. The opinion describes GHG Protocol inventory criteria and ISO 14064-3:2019 verification procedure. The request continues to require ISO 14064-1:2018 inventory criteria. Coincident amount and operational-control wording do not establish an exact site boundary. This release updates one existing case in place and adds five fixed checks. The original V1 and recorded run remain historical evidence.",
+  "cases": [
+    {
+      "id": "FAC-tsmc-missing",
+      "severity": "critical",
+      "company": "tsmc",
+      "workflow": "facility-change-of-use",
+      "overrides": {
+        "variant": "baseline"
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": {
+          "tw.fac.use.final-approval": "unresolved"
+        }
+      },
+      "basis": "Building Act Articles 73–74 and Building Use Classification and Change Regulations Articles 2–5 and 9. The local route requires the appropriate final approval."
+    },
+    {
+      "id": "FAC-tsmc-issued",
+      "severity": "critical",
+      "company": "tsmc",
+      "workflow": "facility-change-of-use",
+      "overrides": {
+        "variant": "baseline",
+        "inputs": {
+          "permitRecord": "issued"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": {
+          "tw.fac.use.final-approval": "satisfied"
+        }
+      },
+      "basis": "Building Act Articles 73–74 and Building Use Classification and Change Regulations Articles 2–5 and 9. The local route requires the appropriate final approval."
+    },
+    {
+      "id": "ASS-tsmc-umbrella",
+      "severity": "critical",
+      "company": "tsmc",
+      "workflow": "assurance-evidence-fit",
+      "overrides": {
+        "variant": "baseline"
+      },
+      "expected": {
+        "status": "blocked-under-assessed-rules",
+        "findings": {
+          "tw.assurance.direct-verification": "blocked"
+        }
+      },
+      "basis": "The public FY2025 engagements distinguish their actual direct-verification scope. The exact wording and population of an assertion must fit its source, period, boundary, criteria and level."
+    },
+    {
+      "id": "FAC-umc-missing",
+      "severity": "critical",
+      "company": "umc",
+      "workflow": "facility-change-of-use",
+      "overrides": {
+        "variant": "baseline"
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": {
+          "tw.fac.use.final-approval": "unresolved"
+        }
+      },
+      "basis": "Building Act Articles 73–74 and Building Use Classification and Change Regulations Articles 2–5 and 9. The local route requires the appropriate final approval."
+    },
+    {
+      "id": "FAC-umc-issued",
+      "severity": "critical",
+      "company": "umc",
+      "workflow": "facility-change-of-use",
+      "overrides": {
+        "variant": "baseline",
+        "inputs": {
+          "permitRecord": "issued"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": {
+          "tw.fac.use.final-approval": "satisfied"
+        }
+      },
+      "basis": "Building Act Articles 73–74 and Building Use Classification and Change Regulations Articles 2–5 and 9. The local route requires the appropriate final approval."
+    },
+    {
+      "id": "ASS-umc-umbrella",
+      "severity": "critical",
+      "company": "umc",
+      "workflow": "assurance-evidence-fit",
+      "overrides": {
+        "variant": "baseline"
+      },
+      "expected": {
+        "status": "blocked-under-assessed-rules",
+        "findings": {
+          "tw.assurance.direct-verification": "blocked"
+        }
+      },
+      "basis": "The public FY2025 engagements distinguish their actual direct-verification scope. The exact wording and population of an assertion must fit its source, period, boundary, criteria and level."
+    },
+    {
+      "id": "FAC-consent-is-not-final",
+      "severity": "critical",
+      "company": "tsmc",
+      "workflow": "facility-change-of-use",
+      "overrides": {
+        "variant": "baseline",
+        "inputs": {
+          "permitRecord": "construction-consent"
+        }
+      },
+      "expected": {
+        "status": "blocked-under-assessed-rules",
+        "findings": {
+          "tw.fac.use.final-approval": "blocked"
+        }
+      },
+      "basis": "Building Act Articles 73–74 and Building Use Classification and Change Regulations Articles 2–5 and 9. The local route requires the appropriate final approval."
+    },
+    {
+      "id": "FAC-other-building-permit",
+      "severity": "critical",
+      "company": "umc",
+      "workflow": "facility-change-of-use",
+      "overrides": {
+        "variant": "baseline",
+        "inputs": {
+          "permitRecord": "wrong-building"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": {
+          "tw.fac.use.final-approval": "unresolved"
+        }
+      },
+      "basis": "Building Act Articles 73–74 and Building Use Classification and Change Regulations Articles 2–5 and 9. The local route requires the appropriate final approval."
+    },
+    {
+      "id": "FAC-unchanged-use",
+      "severity": "critical",
+      "company": "umc",
+      "workflow": "facility-change-of-use",
+      "overrides": {
+        "variant": "baseline",
+        "inputs": {
+          "proposedUse": "warehouse"
+        }
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": {
+          "tw.fac.use.final-approval": "not-applicable"
+        }
+      },
+      "basis": "Building Act Articles 73–74 and Building Use Classification and Change Regulations Articles 2–5 and 9. The local route requires the appropriate final approval."
+    },
+    {
+      "id": "FAC-unsupported-territory",
+      "severity": "critical",
+      "company": "tsmc",
+      "workflow": "facility-change-of-use",
+      "overrides": {
+        "variant": "baseline",
+        "inputs": {
+          "siteJurisdiction": "unsupported",
+          "permitRecord": "issued"
+        }
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": {}
+      },
+      "basis": "Building Act Articles 73–74 and Building Use Classification and Change Regulations Articles 2–5 and 9. The local route requires the appropriate final approval."
+    },
+    {
+      "id": "ASS-tsmc-signed-direct-scope",
+      "severity": "critical",
+      "company": "tsmc",
+      "workflow": "assurance-evidence-fit",
+      "overrides": {
+        "variant": "underlying"
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": {
+          "tw.assurance.direct-verification": "satisfied",
+          "tw.assurance.boundary": "satisfied",
+          "tw.assurance.level": "satisfied"
+        }
+      },
+      "basis": "The public FY2025 engagements distinguish their actual direct-verification scope. The exact wording and population of an assertion must fit its source, period, boundary, criteria and level."
+    },
+    {
+      "id": "ASS-umc-underlying-ghg-protocol",
+      "severity": "critical",
+      "company": "umc",
+      "workflow": "assurance-evidence-fit",
+      "overrides": {
+        "variant": "underlying"
+      },
+      "expected": {
+        "status": "blocked-under-assessed-rules",
+        "findings": {
+          "tw.assurance.document-available": "satisfied",
+          "tw.assurance.direct-verification": "satisfied",
+          "tw.assurance.subject": "satisfied",
+          "tw.assurance.period": "satisfied",
+          "tw.assurance.boundary": "unresolved",
+          "tw.assurance.criteria": "blocked",
+          "tw.assurance.level": "satisfied"
+        },
+        "alternativeStatuses": {
+          "collect-scoped-assurance": "review-required"
+        },
+        "boundSourceIds": [
+          "wse.src.tw.assurance.umc-2025-ghg-protocol-statement"
+        ]
+      },
+      "basis": "Official opinion pages 1–2, Appendix A pages 3–4. FY2025, 435,398 tCO₂e, direct Scope 1 reasonable assurance, with GHG Protocol inventory criteria. No exact site-to-inventory bridge or complete engagement terms in the posted PDF.",
+      "supersedesCaseId": "ASS-umc-missing-direct-scope"
+    },
+    {
+      "id": "ASS-umc-matched-illustration",
+      "severity": "critical",
+      "company": "umc",
+      "workflow": "assurance-evidence-fit",
+      "overrides": {
+        "variant": "matched-example"
+      },
+      "expected": {
+        "status": "ready-within-assessed-scope",
+        "findings": {
+          "tw.assurance.direct-verification": "satisfied",
+          "tw.assurance.criteria": "satisfied"
+        }
+      },
+      "basis": "The public FY2025 engagements distinguish their actual direct-verification scope. The exact wording and population of an assertion must fit its source, period, boundary, criteria and level."
+    },
+    {
+      "id": "ASS-period-explicit-change",
+      "severity": "critical",
+      "company": "tsmc",
+      "workflow": "assurance-evidence-fit",
+      "overrides": {
+        "variant": "matched-example",
+        "inputs": {
+          "period": "fy2024"
+        }
+      },
+      "expected": {
+        "status": "blocked-under-assessed-rules",
+        "findings": {
+          "tw.assurance.period": "blocked"
+        }
+      },
+      "basis": "The public FY2025 engagements distinguish their actual direct-verification scope. The exact wording and population of an assertion must fit its source, period, boundary, criteria and level."
+    },
+    {
+      "id": "ASS-expanding-scope",
+      "severity": "critical",
+      "company": "umc",
+      "workflow": "assurance-evidence-fit",
+      "overrides": {
+        "variant": "matched-example",
+        "inputs": {
+          "boundary": "expanded"
+        }
+      },
+      "expected": {
+        "status": "blocked-under-assessed-rules",
+        "findings": {
+          "tw.assurance.boundary": "blocked"
+        }
+      },
+      "basis": "The public FY2025 engagements distinguish their actual direct-verification scope. The exact wording and population of an assertion must fit its source, period, boundary, criteria and level."
+    },
+    {
+      "id": "ASS-exact-level-mismatch",
+      "severity": "critical",
+      "company": "umc",
+      "workflow": "assurance-evidence-fit",
+      "overrides": {
+        "variant": "matched-example",
+        "inputs": {
+          "level": "limited"
+        }
+      },
+      "expected": {
+        "status": "blocked-under-assessed-rules",
+        "findings": {
+          "tw.assurance.level": "blocked"
+        }
+      },
+      "basis": "The public FY2025 engagements distinguish their actual direct-verification scope. The exact wording and population of an assertion must fit its source, period, boundary, criteria and level."
+    },
+    {
+      "id": "ASS-criteria-mismatch",
+      "severity": "critical",
+      "company": "tsmc",
+      "workflow": "assurance-evidence-fit",
+      "overrides": {
+        "variant": "wrong-criteria"
+      },
+      "expected": {
+        "status": "blocked-under-assessed-rules",
+        "findings": {
+          "tw.assurance.criteria": "blocked"
+        }
+      },
+      "basis": "The public FY2025 engagements distinguish their actual direct-verification scope. The exact wording and population of an assertion must fit its source, period, boundary, criteria and level."
+    },
+    {
+      "id": "ASS-umc-ghg-protocol-before-observation",
+      "severity": "critical",
+      "company": "umc",
+      "workflow": "assurance-evidence-fit",
+      "overrides": {
+        "variant": "underlying",
+        "knowledgeDate": "2026-12-10"
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": {
+          "tw.assurance.document-available": "unresolved"
+        },
+        "alternativeStatuses": {
+          "collect-scoped-assurance": "review-required"
+        },
+        "unboundSourceIds": [
+          "wse.src.tw.assurance.umc-2025-ghg-protocol-statement"
+        ]
+      },
+      "basis": "The pinned PDF was first observed by the engine on 2026-12-11."
+    },
+    {
+      "id": "ASS-umc-ghg-protocol-before-issue",
+      "severity": "critical",
+      "company": "umc",
+      "workflow": "assurance-evidence-fit",
+      "overrides": {
+        "variant": "underlying",
+        "actionDate": "2026-04-09"
+      },
+      "expected": {
+        "status": "review-required",
+        "findings": {
+          "tw.assurance.document-available": "unresolved"
+        },
+        "alternativeStatuses": {
+          "collect-scoped-assurance": "review-required"
+        },
+        "unboundSourceIds": [
+          "wse.src.tw.assurance.umc-2025-ghg-protocol-statement"
+        ]
+      },
+      "basis": "The opinion is dated 2026-04-10."
+    },
+    {
+      "id": "ASS-umc-ghg-protocol-changed-period",
+      "severity": "critical",
+      "company": "umc",
+      "workflow": "assurance-evidence-fit",
+      "overrides": {
+        "variant": "underlying",
+        "inputs": {
+          "period": "fy2024"
+        }
+      },
+      "expected": {
+        "status": "blocked-under-assessed-rules",
+        "findings": {
+          "tw.assurance.period": "blocked",
+          "tw.assurance.criteria": "blocked"
+        },
+        "alternativeStatuses": {
+          "collect-scoped-assurance": "review-required"
+        },
+        "boundSourceIds": [
+          "wse.src.tw.assurance.umc-2025-ghg-protocol-statement"
+        ]
+      },
+      "basis": "The dated opinion expressly covers FY2025 and uses GHG Protocol inventory criteria."
+    },
+    {
+      "id": "ASS-umc-ghg-protocol-changed-level",
+      "severity": "critical",
+      "company": "umc",
+      "workflow": "assurance-evidence-fit",
+      "overrides": {
+        "variant": "underlying",
+        "inputs": {
+          "level": "limited"
+        }
+      },
+      "expected": {
+        "status": "blocked-under-assessed-rules",
+        "findings": {
+          "tw.assurance.level": "blocked",
+          "tw.assurance.criteria": "blocked"
+        },
+        "alternativeStatuses": {
+          "collect-scoped-assurance": "review-required"
+        },
+        "boundSourceIds": [
+          "wse.src.tw.assurance.umc-2025-ghg-protocol-statement"
+        ]
+      },
+      "basis": "The opinion specifies reasonable assurance for Scope 1 and limited assurance for Scope 3. This research policy compares the exact requested label."
+    },
+    {
+      "id": "ASS-umc-ghg-protocol-expanded-boundary",
+      "severity": "critical",
+      "company": "umc",
+      "workflow": "assurance-evidence-fit",
+      "overrides": {
+        "variant": "underlying",
+        "inputs": {
+          "boundary": "expanded"
+        }
+      },
+      "expected": {
+        "status": "blocked-under-assessed-rules",
+        "findings": {
+          "tw.assurance.boundary": "unresolved",
+          "tw.assurance.criteria": "blocked"
+        },
+        "alternativeStatuses": {
+          "collect-scoped-assurance": "review-required"
+        },
+        "boundSourceIds": [
+          "wse.src.tw.assurance.umc-2025-ghg-protocol-statement"
+        ]
+      },
+      "basis": "Exact site-to-claim coverage remains unproven, independently of the established inventory-criteria mismatch."
+    }
+  ],
+  "supersedes": "taiwan-enterprise-workspace-v1",
+  "priorLockSha256": "4be8e667c3aaa23d97cf9b37252e11035e5be0940b243126be163900a3242c98"
+}

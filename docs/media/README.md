@@ -1,6 +1,10 @@
 # Presentation evidence
 
-The [visitor README](../../README.md) now follows ECO-17. Its [timeline generator](../../runs/2026-12-12-change/timeline.py) reads the journal for the three UMC simulation snapshots. Each caption identifies the fixture event and each status, choice and cost comes from an assessment. The [browser checks](../../tests/explorer/check_change.py) capture live data, mobile plan comparison and the source trail. The original vector wafer and mark are inline in [the explorer](../../apps/explorer/change.html). The [prior Taiwan assets](https://github.com/andydrewie/world-standards-engine/tree/ca07e50cc08ae5bdad0f674e2845e5b61b7ff027/docs/media) remain here for historical reproduction. The [status index](../../STATUS.md) identifies published verification builds.
+The [visitor README](../../README.md) uses [original Taiwan 20 artwork](tw20/README.md) and [captures from the hosted explorer](../../runs/tw20/visuals/). The Open Graph image is served by GitHub Pages. The repository's social preview is a separate setting.
+
+## Earlier enterprise change review
+
+The earlier README followed ECO-17. Its [timeline generator](../../runs/2026-12-12-change/timeline.py) reads the journal for the three UMC simulation snapshots. Each caption identifies the fixture event and each status, choice and cost comes from an assessment. The [browser checks](../../tests/explorer/check_change.py) capture live data, mobile plan comparison and the source trail. The original vector wafer and mark are inline in [the explorer](../../apps/explorer/change.html). The [prior Taiwan assets](https://github.com/andydrewie/world-standards-engine/tree/ca07e50cc08ae5bdad0f674e2845e5b61b7ff027/docs/media) remain here for historical reproduction. The [status index](../../STATUS.md) identifies published verification builds.
 
 | Asset | Provenance |
 | --- | --- |

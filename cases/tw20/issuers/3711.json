@@ -1,0 +1,210 @@
+{
+  "version": "1.0",
+  "code": "3711",
+  "name": "ASE Technology Holding",
+  "sector": [
+    "Packaging, test and electronics manufacturing",
+    "半導體封測與電子製造"
+  ],
+  "extra": {
+    "recycling": {
+      "value": "79",
+      "unit": "percent",
+      "period": "2025",
+      "scope": "ASEH process water as reported, no individual site attribution",
+      "boundaryZh": "日月光投控所揭露的製程用水，未分配至個別廠區",
+      "field": "Process water recycling rate",
+      "source": "3711-ase-green",
+      "url": "https://www.aseglobal.com/en/pdf/2025-aseh-csr-green-manufacturing-low-carbon-transformation.pdf",
+      "sha256": "676ff11da3333e608b34cd00d97dfd8a8dd2bdd209fc933d8a26c3261b451e8e",
+      "version": "FY2025 English sustainability report",
+      "locator": "Green Manufacturing and Low-Carbon Transformation, PDF p. 25, printed p. 132, Water Saving Projects",
+      "asOf": "2026-12-12",
+      "rights": "Issuer material. Attribute the reported figure and locator. No report or page redistribution. Obtain publisher permission for broader reuse."
+    },
+    "smelters": {
+      "value": "233",
+      "unit": "smelters or refiners",
+      "period": "2025",
+      "scope": "ASEH due diligence covering 467 suppliers",
+      "boundaryZh": "日月光投控對 467 家供應商的盡職調查",
+      "field": "Smelters or refiners identified",
+      "source": "3711-ase-supply",
+      "url": "https://www.aseglobal.com/en/pdf/2025-aseh-csr-responsible-procurement.pdf",
+      "sha256": "ac6281be4ebee6e9727ff8793a171cedf0c624e7354818df8e664e29443ef058",
+      "version": "FY2025 English sustainability report",
+      "locator": "Responsible Procurement, PDF p. 21, printed p. 198, 2025 Due Diligence Results",
+      "asOf": "2026-12-12",
+      "rights": "Issuer material. Attribute the reported figure and locator. No report or page redistribution. Obtain publisher permission for broader reuse."
+    },
+    "issuedRevenue": {
+      "value": "645387710000",
+      "unit": "TWD",
+      "period": "2025",
+      "scope": "group",
+      "boundaryZh": "日月光投控及合併子公司",
+      "field": "ifrs-full:Revenue",
+      "source": "3711-20f-fy2025",
+      "url": "https://www.sec.gov/Archives/edgar/data/1122411/000119312526135585/d50802d20f.htm",
+      "sha256": "310e0b7226eec9701ebccfe7908c619693169e75a9683629735e88e29c078372",
+      "version": "FY2025 Form 20-F, 0001193125-26-135585",
+      "locator": "ixv-116053",
+      "asOf": "2026-04-01",
+      "rights": "SEC-hosted issuer filing. Identify the reported fact and unit. Obtain applicable issuer and taxonomy rights for broader reuse.",
+      "note": "CIK 0001122411. Context P01_01_2025To12_31_2025, no segment. Unit_TWD. Inline 645,387,710 at scale 3, decimals -3."
+    }
+  },
+  "packages": [
+    {
+      "id": "3711-reclaim",
+      "family": "operations",
+      "title": [
+        "Can a process-water pilot enter the capital plan?",
+        "製程用水回收試辦案可列入資本計畫嗎？"
+      ],
+      "scope": [
+        "ASE Technology Holding portfolio planning. A hypothetical packaging plant requests a reclaim loop. The utility metric and consolidated financial denominator have separate boundaries.",
+        "日月光投控整體規劃，假設封裝廠申請設置回收迴路。用水指標及合併財務分母各有範圍。"
+      ],
+      "authority": [
+        "A simulated facilities committee limits one pilot to one basis point of prior annual consolidated revenue. Below 80% process water recycling, it requires a local water balance before prioritizing a plant.",
+        "假設廠務委員會將單案上限訂為前一年度合併營收的萬分之一。製程用水回收率低於 80% 時，排定廠區優先順序前須取得當地水平衡表。"
+      ],
+      "interpretation": [
+        "The reported 79% rate flags a portfolio gap. It says nothing about the candidate plant’s recovery potential. Only the monetary ceiling uses the issued Form 20-F amount.",
+        "公開的 79% 顯示整體與假設目標有差距，無法判定候選廠的回收潛力。僅金額上限使用已申報的 20-F 數據。"
+      ],
+      "assumptions": [
+        "The exercise tests a NT$60 million planning request against FY2025 revenue. The committee uses a four-fifths recovery benchmark. Neither figure is a vendor quote or an issuer commitment.",
+        "假設規劃申請額為新臺幣 6,000 萬元，以 2025 年營收為基礎。委員會採五分之四為回收基準。兩者均非報價或公司承諾。"
+      ],
+      "proposal": [
+        "Nominate the reclaim pilot for capital planning",
+        "將回收試辦案提報資本規劃"
+      ],
+      "fallback": [
+        "Defer nomination and inspect existing meter records",
+        "暫緩提報，僅檢視既有水表紀錄"
+      ],
+      "control": [
+        "Plant engineer validates the flow balance and eligible reuse points",
+        "廠務工程師已核實流量平衡及可回用點位"
+      ],
+      "owner": [
+        "Water systems lead",
+        "水務系統主管"
+      ],
+      "next": [
+        "Reconcile site inflows, losses and reuse loops without counting recirculation twice, then obtain sign-off.",
+        "核對廠區進水、損失與回用迴路，避免循環水重複計算，並辦理簽核。"
+      ],
+      "limit": [
+        "Water quality, discharge permissions, capital approval and realized savings are unresolved.",
+        "水質、排放許可、資本支出核准及實際節省量尚待確認。"
+      ],
+      "screens": [
+        {
+          "fact": "recycling",
+          "op": "lt",
+          "threshold": "80",
+          "scale": "1",
+          "mode": "trigger",
+          "label": [
+            "Process water recycling is below 80%",
+            "製程用水回收率低於 80%"
+          ],
+          "reason": [
+            "Below the planning target, require a plant-specific water balance.",
+            "低於規劃目標時須取得該廠水平衡表。"
+          ]
+        },
+        {
+          "fact": "issuedRevenue",
+          "op": "ge",
+          "threshold": "60000000",
+          "scale": "0.0001",
+          "mode": "require",
+          "label": [
+            "One basis point of revenue covers NT$60m",
+            "營收萬分之一可涵蓋新臺幣 6,000 萬元"
+          ],
+          "reason": [
+            "If the request exceeds the planning cap, narrow the work before resubmission.",
+            "申請超過規劃上限時，先縮減範圍再送審。"
+          ]
+        }
+      ],
+      "initial": "unknown",
+      "changed": "yes",
+      "effect": "condition"
+    },
+    {
+      "id": "3711-refiners",
+      "family": "supplier",
+      "title": [
+        "Can the sourcing team send one refinery register?",
+        "採購團隊可提交整合冶煉廠名冊嗎？"
+      ],
+      "scope": [
+        "ASEH FY2025 minerals review covering 467 suppliers. Only the reported smelter and refiner population is in scope. This is no product-origin certification.",
+        "日月光投控 2025 年涵蓋 467 家供應商的礦產審查。僅處理已辨識冶煉廠及精煉廠母體，不作產品產地認證。"
+      ],
+      "authority": [
+        "A fictional packaging customer accepts at most 200 facility identifiers per file. A larger annual register requires a reconciled index across files before delivery.",
+        "假設封裝客戶每檔最多接受 200 個設施代碼。年度名冊超限時，交付前須完成跨檔索引核對。"
+      ],
+      "interpretation": [
+        "ASEH identified 233 smelters or refiners. The submission count follows facilities, not upstream suppliers. The historic due diligence summary cannot confirm the entries in a new file.",
+        "日月光投控辨識 233 家冶煉廠或精煉廠。申報以設施而非上游供應商計數，過往盡職調查摘要無法驗證新檔案的各筆資料。"
+      ],
+      "assumptions": [
+        "The exercise assigns one row per facility, covers the same investigation year and permits a single indexed register split into parts. No live supplier list is included.",
+        "本例每家設施一列，沿用同一調查年度，允許一份附索引的名冊分檔送交。未附真實供應商名單。"
+      ],
+      "proposal": [
+        "Submit the indexed register in two parts",
+        "分兩檔提交附索引名冊"
+      ],
+      "fallback": [
+        "Withhold the register and check file structure only",
+        "保留名冊，僅檢查檔案格式"
+      ],
+      "control": [
+        "Reconciled identifier manifest accounts for every facility exactly once",
+        "經核對的識別碼清單顯示每家設施恰好出現一次"
+      ],
+      "owner": [
+        "Responsible minerals manager",
+        "責任礦產管理主管"
+      ],
+      "next": [
+        "Remove duplicate identifiers, locate omissions and reconcile both parts back to the source list before review.",
+        "去除重複代碼、查明漏項，將兩檔逐一核回原始名單後送審。"
+      ],
+      "limit": [
+        "Facility identity, actual disclosure permissions and mineral origin still need independent evidence.",
+        "設施身分、實際揭露權限及礦產來源仍須獨立證據。"
+      ],
+      "screens": [
+        {
+          "fact": "smelters",
+          "op": "gt",
+          "threshold": "200",
+          "scale": "1",
+          "mode": "trigger",
+          "label": [
+            "Facility population exceeds one file",
+            "設施數超過單檔容量"
+          ],
+          "reason": [
+            "Split the register and require a completeness check across files above 200 entries.",
+            "超過 200 筆須分檔並核對跨檔完整性。"
+          ]
+        }
+      ],
+      "initial": "yes",
+      "changed": "conflict",
+      "effect": "block"
+    }
+  ]
+}

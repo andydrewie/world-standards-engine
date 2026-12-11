@@ -1,6 +1,18 @@
 # Execution status
 
-## Enterprise change review
+## Taiwan 20 research release · 12 December 2026
+
+[Live explorer](https://andydrewie.github.io/world-standards-engine/#2330-tool-review) · [Forty decisions](runs/tw20/README.md) · [Acceptance matrix](research/tw20/matrix.json) · [Run manifest](runs/tw20/manifest.json) · [Queue](research/tw20/queue.json) · [PR #3 and final CI](https://github.com/andydrewie/world-standards-engine/pull/3)
+
+The [contract](research/tw20/contract.md) fixed the cohort and reserved five companies before interface design. The [data-only transfer](research/tw20/transfer-author.md) added ten packages after the freeze. A separate contributor reproduced all 600 original outcomes and checked the 200 new cases. The [independent reading](research/tw20/review.md) and [critical lock](research/tw20/benchmark-v1.json) precede the [first score](runs/tw20/score.json). All 800 judgments matched and replayed, including 603 that require review. All 240 invalid requests were rejected. The 40 [journals](runs/tw20/matrix.json) retain 120 observations of decisions and 240 bilingual briefs. The public comparison and fallback stayed fixed when a new observation changed the control finding in every package.
+
+The hosted reader serves a bounded selection of actual Lean results with source traces and WSE xBRL-JSON downloads. [Setup and verification](docs/REPOSITORY_SETUP.md) explain how to evaluate other inputs locally. The [EVA source clarification](cases/tw20/research/2618.md) accompanies unchanged historical exports. The 71.46% average cannot establish a split by aircraft class. The release used Codex based on GPT-6 and independent machine review. Only the compiled evaluator determines eligibility.
+
+Four issued SEC filings passed offline processor checks. [Access and resumption](cases/tw20/filings/coverage.json) distinguish the remaining 16 issuers and the unresolved domestic archive path. [T4 remains partial](cases/taiwan/law/edition-verification-requirements.json). The earlier UMC criteria mismatch stands. Real use still requires verified action-specific records, rights, effective requirements and qualified review. No project license was selected.
+
+The [first](https://github.com/andydrewie/world-standards-engine/actions/runs/48883298244) and [second](https://github.com/andydrewie/world-standards-engine/actions/runs/48883552319) inherited PRs reached main in order and passed on their merge commits. The following sections preserve their original status at review time. References to earlier draft PRs and the foundation branch are historical. The [Taiwan 20 PR](https://github.com/andydrewie/world-standards-engine/pull/3) records the publication and exact-head verification separately to avoid a self-referencing commit.
+
+## Prior enterprise change review
 
 Branch `codex/enterprise-change` starts at verified PR #1 head `ca07e50`. The [decision contract](research/enterprise/acceptance.md) and [live queue](research/enterprise/queue.json) separate this work from prior acceptance. The new [proof targets](engine/Wse/ChangeTargets.lean) were fixed at `f74e686` against the existing runtime. This run uses Codex based on GPT-6. The model generates research and code, with decisions evaluated by Lean.
 

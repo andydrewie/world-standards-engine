@@ -1,0 +1,274 @@
+{
+  "version": "1.0",
+  "code": "2412",
+  "name": "Chunghwa Telecom",
+  "sector": [
+    "Telecommunications",
+    "電信服務"
+  ],
+  "extra": {
+    "ownIT": {
+      "value": "100",
+      "unit": "%",
+      "period": "2026-12-12",
+      "scope": "Chunghwa Telecom own IT infrastructure",
+      "boundaryZh": "中華電信自有資訊基礎設施",
+      "asOf": "2026-12-12",
+      "field": "Issuer-reported IT infrastructure coverage of ISMS and PIMS",
+      "source": "cht-privacy",
+      "url": "https://www.cht.com.tw/en/home/cht/esg/customer-care/privacy-protection/privacy-policy",
+      "sha256": "ca95bd78f3ff904e0a5c8d1af4487ed2d32e84c049a31bafa176b869b68b8082",
+      "version": "English privacy page, December 2026 snapshot",
+      "locator": "Privacy Policy, paragraph on ISMS and PIMS immediately before Enhance Supplier Security",
+      "rights": "Issuer material. Only factual values, references and original analysis included. Confirm permission before wider reuse.",
+      "note": "Snapshot of the English issuer page on 2026-12-12 Taipei time. No separate policy effective date inferred."
+    },
+    "purposeRestriction": {
+      "value": "1",
+      "unit": "documented restriction",
+      "period": "2026-12-12",
+      "scope": "Chunghwa Telecom suppliers handling customer data",
+      "boundaryZh": "中華電信處理客戶資料的供應商",
+      "asOf": "2026-12-12",
+      "field": "Prohibition on suppliers using customer information for their own purposes",
+      "source": "cht-privacy",
+      "url": "https://www.cht.com.tw/en/home/cht/esg/customer-care/privacy-protection/privacy-policy",
+      "sha256": "ca95bd78f3ff904e0a5c8d1af4487ed2d32e84c049a31bafa176b869b68b8082",
+      "version": "English privacy page, December 2026 snapshot",
+      "locator": "Privacy Policy, Enhance Supplier Security, first two paragraphs",
+      "rights": "Issuer material. Only factual values, references and original analysis included. Confirm permission before wider reuse.",
+      "note": "Snapshot of the English issuer page on 2026-12-12 Taipei time. No separate policy effective date inferred. One denotes a restriction explicitly described, without inferring contract terms."
+    },
+    "mobileSystem": {
+      "value": "8.19",
+      "unit": "min",
+      "period": "2025",
+      "scope": "Chunghwa Telecom mobile network, system",
+      "boundaryZh": "中華電信行動網路系統端",
+      "asOf": "2026-12-12",
+      "field": "Mean time to recovery for system",
+      "source": "cht-stable",
+      "url": "https://www.cht.com.tw/en/home/cht/esg/customer-care/stable-network-services",
+      "sha256": "ebf73495ed93a539db6a9b4cfa78813db3800c3d17a5531492b8406785b0fdab",
+      "version": "FY2025 mobile performance table",
+      "locator": "Stable Network Services, 2025 Mobile Network column, Mean Time to Recovery for System",
+      "rights": "Issuer material. Only factual values, references and original analysis included. Confirm permission before wider reuse.",
+      "note": "Snapshot of the English issuer page on 2026-12-12 Taipei time. No separate policy effective date inferred."
+    },
+    "mobileCustomer": {
+      "value": "270.39",
+      "unit": "min",
+      "period": "2025",
+      "scope": "Chunghwa Telecom mobile network, customer",
+      "boundaryZh": "中華電信行動網路客戶端",
+      "asOf": "2026-12-12",
+      "field": "Mean time to recovery for customer",
+      "source": "cht-stable",
+      "url": "https://www.cht.com.tw/en/home/cht/esg/customer-care/stable-network-services",
+      "sha256": "ebf73495ed93a539db6a9b4cfa78813db3800c3d17a5531492b8406785b0fdab",
+      "version": "FY2025 mobile performance table",
+      "locator": "Stable Network Services, 2025 Mobile Network column, Mean Time to Recovery for Customer",
+      "rights": "Issuer material. Only factual values, references and original analysis included. Confirm permission before wider reuse.",
+      "note": "Snapshot of the English issuer page on 2026-12-12 Taipei time. No separate policy effective date inferred."
+    },
+    "issuedRevenue": {
+      "value": "236114000000",
+      "unit": "TWD",
+      "period": "2025",
+      "scope": "group",
+      "boundaryZh": "中華電信及子公司合併財務報表",
+      "asOf": "2026-04-15",
+      "field": "ifrs-full:Revenue",
+      "source": "2412-20f-fy2025",
+      "url": "https://www.sec.gov/Archives/edgar/data/1132924/000119312526155848/cht-20251231.htm",
+      "sha256": "a776052e0bfa073139c62d20c3e086f65bfd133f32fd7c3d7eca36c2cd86a7b7",
+      "version": "FY2025 Form 20-F, accession 0001193125-26-155848",
+      "locator": "F_dcfa3210-27a1-45ad-ad5a-97b2387fe0ac",
+      "rights": "Issuer filing and applicable taxonomy rights retained. Factual extract only.",
+      "note": "SEC CIK 0001132924. Annual consolidated revenue in TWD, displayed 236,114 with iXBRL scale 6 and decimals −6."
+    }
+  },
+  "packages": [
+    {
+      "id": "2412-callreview",
+      "family": "cyber",
+      "title": [
+        "Outsource call transcript tagging?",
+        "可委外標註客服逐字稿嗎？"
+      ],
+      "scope": [
+        "Chunghwa Telecom customer service pilot with an external processor. No subsidiary or live transfer.",
+        "中華電信客服委外試辦，範圍限外部受託商，不涵蓋子公司或實際移轉。"
+      ],
+      "authority": [
+        "A fictional privacy committee screens a contract using the published supplier safeguards before letting a processor see customer records.",
+        "假設的隱私委員會依公開供應商保障措施審查合約，通過後才考慮讓受託商接觸客戶紀錄。"
+      ],
+      "interpretation": [
+        "The issuer describes broad internal coverage and prohibits supplier reuse for its own purposes. Internal coverage cannot certify the processor. A vendor training its own model needs a different arrangement.",
+        "公司揭露內部管理涵蓋範圍，且不允許供應商為自身目的使用客戶個資。內部涵蓋率無法證明受託商合格。廠商若要自行訓練模型，必須改變安排。"
+      ],
+      "assumptions": [
+        "The proposed service tags support calls solely for the issuer. A standard procurement route assumes full internal IT coverage and requires a matching signed supplier addendum when independent reuse is prohibited.",
+        "假設本案僅為公司標註客服通話。標準採購流程以自有資訊設施全面納管為前提，若禁止供應商自行利用，合約須另附相符的已簽補充條款。"
+      ],
+      "proposal": [
+        "Advance the restricted processing contract",
+        "推進限目的委外合約"
+      ],
+      "fallback": [
+        "Keep only the draft and synthetic examples",
+        "僅保留合約草案及模擬範例"
+      ],
+      "screens": [
+        {
+          "fact": "ownIT",
+          "op": "eq",
+          "threshold": "100",
+          "scale": "1",
+          "mode": "require",
+          "label": [
+            "Internal coverage matches the template",
+            "內部涵蓋率符合範本"
+          ],
+          "reason": [
+            "For any uncovered internal systems, obtain a separate scope review before reusing the template.",
+            "若有內部系統未納管，套用範本前先另行審查範圍。"
+          ]
+        },
+        {
+          "fact": "purposeRestriction",
+          "op": "eq",
+          "threshold": "1",
+          "scale": "1",
+          "mode": "trigger",
+          "label": [
+            "Supplier purpose restriction is explicit",
+            "已明訂供應商用途限制"
+          ],
+          "reason": [
+            "Check both the permitted purpose and exclusion of the vendor’s own training use in the signed terms.",
+            "核對簽署條款的授權用途及禁止廠商自行訓練模型的規定。"
+          ]
+        }
+      ],
+      "control": [
+        "Signed restriction on reuse and a right to inspect this vendor’s handling of transcripts",
+        "已簽用途限制及逐字稿處理查核權條款"
+      ],
+      "owner": [
+        "Privacy procurement lead",
+        "個資採購主管"
+      ],
+      "initial": "no",
+      "changed": "yes",
+      "effect": "block",
+      "next": [
+        "Obtain the processor’s signed schedule prohibiting independent training and permitting supervision. Recheck its identity and scope.",
+        "取得受託商簽署的附件，禁止自行訓練並允許監督，複核身分與適用範圍。"
+      ],
+      "limit": [
+        "The lawful basis, retention, downstream processors and international transfers still require review.",
+        "合法事由、保存期間、轉委託與跨境傳輸仍須審查。"
+      ]
+    },
+    {
+      "id": "2412-failover",
+      "family": "equipment",
+      "title": [
+        "Test the backup mobile controller?",
+        "可測試備援行動網路控制器嗎？"
+      ],
+      "scope": [
+        "One isolated Chunghwa Telecom mobile controller trial. Fixed-line performance and production deployment are outside scope.",
+        "中華電信單一行動網路控制器隔離試驗，排除固網及正式部署。"
+      ],
+      "authority": [
+        "A simulated reliability panel uses two separate recovery measures to decide whether to admit a new controller to a continuity trial.",
+        "假設的可靠度小組依兩項復原指標決定新控制器能否進入持續營運試驗。"
+      ],
+      "interpretation": [
+        "The 2025 system mean screens the proposed recovery target. The customer mean determines whether a second, end-to-end recovery test is necessary. Neither is a service guarantee.",
+        "依二〇二五年系統平均值篩選擬議復原目標，另依客戶端平均值判斷是否需端到端復原試驗。兩者均非服務保證。"
+      ],
+      "assumptions": [
+        "The fictional trial targets seven minutes, strictly below the historical system mean. Customer recovery above four hours requires a witnessed restoration and rollback test for the build. A simulated NT$20m authorization request must fit within 0.01% of consolidated FY2025 revenue. This is a ceiling, with no cost inferred.",
+        "假設試驗以七分鐘為目標，須嚴格低於歷史系統平均值。客戶復原平均超過四小時，該版本即需見證復原與回復原版測試。 假設申請授權額度為新台幣兩千萬元，上限為二〇二五年度合併營收的 0.01%。授權額度不代表實際成本。"
+      ],
+      "proposal": [
+        "Admit the candidate build to the continuity trial",
+        "准許候選版本進入持續營運試驗"
+      ],
+      "fallback": [
+        "Review the test protocol offline",
+        "僅離線審查測試計畫"
+      ],
+      "screens": [
+        {
+          "fact": "mobileSystem",
+          "op": "gt",
+          "threshold": "7",
+          "scale": "1",
+          "mode": "require",
+          "label": [
+            "Seven-minute target improves on system mean",
+            "七分鐘目標優於系統平均值"
+          ],
+          "reason": [
+            "If the proposed target is no faster, revise the test objective before trial admission.",
+            "若擬議目標沒有加快復原，進入試驗前先修訂目標。"
+          ]
+        },
+        {
+          "fact": "mobileCustomer",
+          "op": "gt",
+          "threshold": "240",
+          "scale": "1",
+          "mode": "trigger",
+          "label": [
+            "Customer mean exceeds four hours",
+            "客戶端平均復原超過四小時"
+          ],
+          "reason": [
+            "A system-only test would miss restoration at the subscriber end. Obtain witness evidence.",
+            "僅測試系統會漏掉用戶端復原，須取得見證紀錄。"
+          ]
+        },
+        {
+          "fact": "issuedRevenue",
+          "op": "ge",
+          "threshold": "20000000",
+          "scale": "0.0001",
+          "mode": "require",
+          "label": [
+            "Trial request fits the group revenue cap",
+            "試驗申請額度符合集團營收上限"
+          ],
+          "reason": [
+            "Escalate larger requests. Consolidated revenue sizes the delegation only and cannot demonstrate available cash.",
+            "較大申請須提級審查。合併營收僅用於界定授權額度，無法證明可用現金。"
+          ]
+        }
+      ],
+      "control": [
+        "Witnessed end-to-end restoration and rollback on the candidate build",
+        "候選版本端到端復原及回復原版的見證紀錄"
+      ],
+      "owner": [
+        "Mobile resilience engineer",
+        "行動網路韌性工程師"
+      ],
+      "initial": "conflict",
+      "changed": "yes",
+      "effect": "condition",
+      "next": [
+        "Resolve inconsistent build references with a signed test log linking controller, version and subscriber checks.",
+        "以簽署測試紀錄核對控制器、版本及用戶端結果，釐清不一致的版本資訊。"
+      ],
+      "limit": [
+        "No proof of field performance, outage reduction, procurement value or rollout safety.",
+        "尚無現場成效、中斷減少、採購價值或上線安全的證明。"
+      ]
+    }
+  ]
+}

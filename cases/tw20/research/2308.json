@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "code": "2308",
+  "sources": {
+    "2308-delta-liq": {
+      "version": "2026-11-05 liquid cooling guidance, part 2",
+      "url": "https://www.deltaww.com/en-US/company/insights-stories/insights/41217",
+      "asOf": "2026-12-12",
+      "rights": "Issuer material. Attribute the reported figure and locator. No report or page redistribution. Obtain publisher permission for broader reuse.",
+      "sha256": "66cdc73b2f83264699ddf2d176c8c0dc2a5c5cb108d7335b1e9c70ca06e593da",
+      "issuer": "Delta",
+      "published": "2026-11-05",
+      "bytes": 308551,
+      "publisherEntry": "https://www.deltaww.com/en-US/index",
+      "httpDate": "Fri, 11 Dec 2026 21:49:38 GMT",
+      "type": "HTML",
+      "paragraphSHA256": {
+        "When planning a data center cooling system": "e65185b31acd1ea4a94ec6962b7969e2cc682e19ce2106973f7036cc637d55e7",
+        "Start by inventorying existing IT equipment": "67ef2e2981b79e2e7743f25cb78f17d19ce19c529fc3741db070ff9da8f8cf35"
+      }
+    }
+  },
+  "review": "Delta’s English cooling guidance states a three-to-five-year planning horizon. The two endpoints remain separate. The en-US article displays 11/05/2026, read as November 5. The same site shows its companion microgrid article at /en-US/company/insights-stories/insights/41101 as 09/18/2026. The bid separately uses TWSE t187ap46_L_2 for code 2308.",
+  "rejectedReading": "A planning horizon cannot establish rack cooling capacity. A consolidated group ratio supplies no allocation to one manufactured power unit.",
+  "acquisitionLimits": [],
+  "methods": "Use copies obtained under applicable publisher terms. Check the raw SHA-256 at the recorded URL. For PDFs, verify the EOF marker and page count, then hash stdout from pdftotext -layout -f N -l N FILE - with Poppler 25.03.0, where N is the one-based PDF page. For HTML articles, parse UTF-8 using lxml.html, select //p|//li[not(.//p)] in document order, normalize each text_content() by splitting on whitespace and joining with a single space, and hash the UTF-8 result for each unique marker below. Markup can drift. Review substantive changes and preserve old snapshots. For SEC Inline XBRL use the filed accession and the validated context receipt. TWSE snapshot facts are separately mapped in public/{code}.json. All thresholds and private evidence changes are research scenarios."
+}

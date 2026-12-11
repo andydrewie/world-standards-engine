@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "code": "2317",
+  "sources": {
+    "2317-hh-camera": {
+      "version": "2026-11-17 automotive camera module announcement",
+      "url": "https://www.foxconn.com/en-us/press-center/press-releases/latest-news/2158",
+      "asOf": "2026-12-12",
+      "rights": "Issuer material. Attribute the reported figure and locator. No report or page redistribution. Obtain publisher permission for broader reuse.",
+      "sha256": "caefab99cf56d56947f6a7a3c9b597a3f3905162db7daa420e20321f3b93d8b5",
+      "issuer": "Hon Hai",
+      "published": "2026-11-17",
+      "bytes": 984871,
+      "publisherEntry": "https://www.foxconn.com/en-us/press-center/press-releases/latest-news",
+      "httpDate": "Fri, 11 Dec 2026 21:50:11 GMT",
+      "type": "HTML",
+      "paragraphSHA256": {
+        "Rayprus Japan": "53d434347954d94d65201c58e9baea49b921acf006d29edd58885aeb8c2f1fc6",
+        "initial transaction": "d321fdea1e69c3f62c9f1d7608bd90d8866a04026ea92be9d1d6be094a8e28b8"
+      }
+    },
+    "2317-hh-health": {
+      "version": "2026-10-30 smart healthcare exhibition announcement",
+      "url": "https://www.foxconn.com/en-us/press-center/press-releases/latest-news/2139",
+      "asOf": "2026-12-12",
+      "rights": "Issuer material. Attribute the reported figure and locator. No report or page redistribution. Obtain publisher permission for broader reuse.",
+      "sha256": "fcd32a790ba469a435bccfed1b1998032f39576714a91973a3196d7a8d4d9ab3",
+      "issuer": "Hon Hai",
+      "published": "2026-10-30",
+      "bytes": 998318,
+      "publisherEntry": "https://www.foxconn.com/en-us/press-center/press-releases/latest-news",
+      "httpDate": "Fri, 11 Dec 2026 21:50:11 GMT",
+      "type": "HTML",
+      "paragraphSHA256": {
+        "Kawasaki Heavy Industries": "ab7ba318915076ec94df5c6f6cbdb0ecb4871c2aa8a31d5de0b467faaf184eb5",
+        "digital twins to simulate": "967a56c0c7f3f889d2ccd4ed3b7c36959d3f1eca3be49648a72295a18b7af11c"
+      }
+    }
+  },
+  "review": "Rayprus Japan is the announced acquisition vehicle. The initial estimate excludes separately discussed items. WSE counts the two named asset examples, production equipment overseas and inventory. A separate commercial event described five collaborators in a hospital delivery demonstration, including Foxconn. The decision models access to synthetic logistics events only.",
+  "rejectedReading": "The two examples do not exhaust the transaction perimeter. The estimate is subject to adjustment and supplies no recognized purchase price. An exhibition participant is not an authorized data recipient.",
+  "acquisitionLimits": [
+    "The issuer annual reports route https://www.foxconn.com/en-us/investor-relations/financial-information/reports?category=annual redirected by HTTP 302 to the homepage. Used dated issuer releases and the TWSE paid-in capital row."
+  ],
+  "methods": "Use copies obtained under applicable publisher terms. Check the raw SHA-256 at the recorded URL. For PDFs, verify the EOF marker and page count, then hash stdout from pdftotext -layout -f N -l N FILE - with Poppler 25.03.0, where N is the one-based PDF page. For HTML articles, parse UTF-8 using lxml.html, select //p|//li[not(.//p)] in document order, normalize each text_content() by splitting on whitespace and joining with a single space, and hash the UTF-8 result for each unique marker below. Markup can drift. Review substantive changes and preserve old snapshots. For SEC Inline XBRL use the filed accession and the validated context receipt. TWSE snapshot facts are separately mapped in public/{code}.json. All thresholds and private evidence changes are research scenarios."
+}

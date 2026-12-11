@@ -1,0 +1,209 @@
+{
+  "version": "1.0",
+  "code": "2330",
+  "name": "TSMC",
+  "sector": [
+    "Semiconductor foundry",
+    "晶圓代工"
+  ],
+  "extra": {
+    "localSpares": {
+      "value": "45.3",
+      "unit": "%",
+      "period": "2025",
+      "scope": "TSMC Taiwan spare parts sourcing",
+      "boundaryZh": "台積公司臺灣備品在地採購",
+      "field": "Taiwan local sourcing of spare parts",
+      "source": "tsmc-sustainability-fy2025-en",
+      "url": "https://esg.tsmc.com/file/public/2025-TSMC-Sustainability-Report-e.pdf",
+      "sha256": "98a4f939d0a437d4253e81713bd7590f1487b8ce40af4847e0b72bb676716783",
+      "version": "FY2025 English sustainability report",
+      "locator": "p. 71, Responsible Purchaser, Taiwan spare parts row, 2025 achievement",
+      "asOf": "2026-12-11",
+      "rights": "Issuer material. Attribute the reported figure and locator. No report or page redistribution. Obtain publisher permission for broader reuse."
+    },
+    "toolsReviewed": {
+      "value": "175",
+      "unit": "tools",
+      "period": "2025",
+      "scope": "TSMC annual new-tool adoption review population",
+      "boundaryZh": "台積公司年度新機台導入評估母體",
+      "field": "New tools evaluated for adoption",
+      "source": "tsmc-sustainability-fy2025-en",
+      "url": "https://esg.tsmc.com/file/public/2025-TSMC-Sustainability-Report-e.pdf",
+      "sha256": "98a4f939d0a437d4253e81713bd7590f1487b8ce40af4847e0b72bb676716783",
+      "version": "FY2025 English sustainability report",
+      "locator": "p. 173, occupational safety and health, Tool Management, first entry",
+      "asOf": "2026-12-11",
+      "rights": "Issuer material. Attribute the reported figure and locator. No report or page redistribution. Obtain publisher permission for broader reuse."
+    },
+    "toolsCleared": {
+      "value": "136",
+      "unit": "tools",
+      "period": "2025",
+      "scope": "TSMC new tools that cleared review",
+      "boundaryZh": "台積公司通過審查的新機台",
+      "field": "New tools clearing review",
+      "source": "tsmc-sustainability-fy2025-en",
+      "url": "https://esg.tsmc.com/file/public/2025-TSMC-Sustainability-Report-e.pdf",
+      "sha256": "98a4f939d0a437d4253e81713bd7590f1487b8ce40af4847e0b72bb676716783",
+      "version": "FY2025 English sustainability report",
+      "locator": "p. 173, Tool Management, first entry, cleared subset",
+      "asOf": "2026-12-11",
+      "rights": "Issuer material. Attribute the reported figure and locator. No report or page redistribution. Obtain publisher permission for broader reuse."
+    }
+  },
+  "packages": [
+    {
+      "id": "2330-spares",
+      "family": "supplier",
+      "title": [
+        "Can a local spare enter the second-source shortlist?",
+        "在地備品可列入第二供應商候選名單嗎？"
+      ],
+      "scope": [
+        "TSMC Taiwan procurement, a simulated replacement pump seal. Excludes overseas subsidiaries and indirect raw materials.",
+        "台積公司臺灣採購的假設替換泵浦密封件，不含海外子公司或間接原料。"
+      ],
+      "authority": [
+        "A fictional sourcing committee opens its local spares lane only after the prior annual mix meets its reference floor. The buyer must also substantiate origin.",
+        "假設採購委員會在上期在地採購比率達基準後才開放在地備品管道，採購人員另須證明產地。"
+      ],
+      "interpretation": [
+        "The report separates spare parts from indirect materials. The published share describes the Taiwan portfolio. It cannot establish where a replacement seal was made.",
+        "報告分列備品與間接原料。臺灣整體占比無法證明個別密封件的製造地。"
+      ],
+      "assumptions": [
+        "The committee borrows the reported FY2025 target of 45% as its own minimum for a new shortlist. No quota or purchase order is assumed.",
+        "委員會假設採用報告中的 2025 年目標 45% 作為新一輪初選下限，未假設採購配額或訂單。"
+      ],
+      "proposal": [
+        "Shortlist the proposed domestic seal",
+        "將擬採用的國產密封件列入初選"
+      ],
+      "fallback": [
+        "Defer nomination and compare existing seal drawings only",
+        "暫緩提名，僅比對現有密封件圖面"
+      ],
+      "control": [
+        "Reviewed lot-to-plant origin declaration for seal S7",
+        "密封件 S7 批號與工廠對照的產地聲明已審核"
+      ],
+      "owner": [
+        "Taiwan category buyer",
+        "臺灣備品採購主管"
+      ],
+      "next": [
+        "Obtain the maker’s lot declaration and reconcile its factory address to the proposed source.",
+        "索取製造商批次聲明，核對工廠地址與候選供應地。"
+      ],
+      "limit": [
+        "Tool compatibility, service life and commercial terms still need separate qualification.",
+        "機台相容性、使用壽命及商務條件仍須另行確認。"
+      ],
+      "screens": [
+        {
+          "fact": "localSpares",
+          "op": "ge",
+          "threshold": "45",
+          "scale": "1",
+          "mode": "require",
+          "label": [
+            "Taiwan spare parts sourcing reaches 45%",
+            "臺灣備品在地採購率達 45%"
+          ],
+          "reason": [
+            "If the mix falls short, reopen the sourcing plan before adding a local candidate.",
+            "占比不足時，先重審採購計畫再增列在地候選者。"
+          ]
+        }
+      ],
+      "initial": "unknown",
+      "changed": "yes",
+      "effect": "condition"
+    },
+    {
+      "id": "2330-tool-review",
+      "family": "equipment",
+      "title": [
+        "Can an inspection tool leave the safety review queue?",
+        "檢測機台可結束安全審查嗎？"
+      ],
+      "scope": [
+        "TSMC equipment review program and a hypothetical inspection tool T9 in Taiwan. The historic counts are program totals, with no site allocation.",
+        "台積公司機台審查計畫與假設的臺灣檢測機 T9。過往數量為計畫統計，未分攤至單一廠區。"
+      ],
+      "authority": [
+        "A simulated tool office requires independent safety countersignature when annual reviews exceed its single-team capacity. Only a workload release is in scope.",
+        "假設機台管理單位在年度評估量超過單一小組負荷時須取得獨立安全會簽。本案僅判斷能否結束審查。"
+      ],
+      "interpretation": [
+        "The report counts 175 evaluations and 136 clearances. Evaluations drive review capacity. The difference gives neither a rejection count nor evidence about T9.",
+        "報告記載評估 175 台、通過 136 台。負荷依評估量計算，差額不能視為退件數，也無法證明 T9 通過審查。"
+      ],
+      "assumptions": [
+        "One team can review 150 tools in this exercise. A 140-place transfer register must accommodate the prior cleared population before the next intake.",
+        "本例假設一組可審 150 台。新案受理前，140 個名額的移交登錄表須能容納上期通過的機台。"
+      ],
+      "proposal": [
+        "Close T9 safety review for handover",
+        "完成 T9 安全審查並移交"
+      ],
+      "fallback": [
+        "Keep T9 in document review with no handover",
+        "保留 T9 文件審查狀態，暫不移交"
+      ],
+      "control": [
+        "Independent reviewer signs T9’s safety assessment for the submitted configuration",
+        "獨立審查人已就送審組態簽署 T9 安全評估"
+      ],
+      "owner": [
+        "Tool safety lead",
+        "機台安全主管"
+      ],
+      "next": [
+        "Resolve any discrepant sign-offs against one configuration and obtain an independent countersignature.",
+        "按同一組態釐清簽核差異並取得獨立會簽。"
+      ],
+      "limit": [
+        "Installation, cybersecurity certification and permission to energize remain outside this decision.",
+        "安裝、資安認證及送電許可不在本案範圍。"
+      ],
+      "screens": [
+        {
+          "fact": "toolsReviewed",
+          "op": "gt",
+          "threshold": "150",
+          "scale": "1",
+          "mode": "trigger",
+          "label": [
+            "Annual evaluations exceed team capacity",
+            "年度評估量超過小組負荷"
+          ],
+          "reason": [
+            "Escalate for independent countersignature when intake exceeds 150 tools.",
+            "評估超過 150 台須另送獨立會簽。"
+          ]
+        },
+        {
+          "fact": "toolsCleared",
+          "op": "le",
+          "threshold": "140",
+          "scale": "1",
+          "mode": "require",
+          "label": [
+            "Prior clearances fit the transfer register",
+            "移交登錄表可容納上期通過量"
+          ],
+          "reason": [
+            "Expand the register before release if 140 places do not suffice.",
+            "140 個名額不足時，先擴充登錄表。"
+          ]
+        }
+      ],
+      "initial": "conflict",
+      "changed": "yes",
+      "effect": "block"
+    }
+  ]
+}

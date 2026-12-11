@@ -1,0 +1,227 @@
+{
+  "version": "1.0",
+  "code": "2382",
+  "name": "Quanta",
+  "sector": [
+    "Computers and AI servers",
+    "電腦與人工智慧伺服器"
+  ],
+  "extra": {
+    "electricity": {
+      "value": "58.43",
+      "unit": "percent",
+      "period": "2025",
+      "scope": "Quanta main manufacturing sites, electricity denominator",
+      "boundaryZh": "廣達主要製造廠區，以總用電量為分母",
+      "field": "再生能源使用率（電力）",
+      "source": "2382-esg",
+      "locator": "Printed pp. 89–90, PDF pp. 90–91, energy table, 2025 percentage and notes 1 and 4",
+      "note": "The all-energy denominator includes fuels. The TWSE total energy percentage matches the issuer’s printed p. 90.",
+      "url": "https://www.quantatw.com/Quanta/chinese/esg/ESG2025/Quanta_ESG_CN_2025.pdf",
+      "sha256": "ad66eb53587366a534eb4ac39c91821363658e3899af857998f8916f9ac820e7",
+      "version": "廣達電腦 2025 年永續報告書, Traditional Chinese",
+      "rights": "Issuer material. Cite and verify against the original under publisher terms. No source text, reproduction license or operational endorsement supplied.",
+      "asOf": "2026-12-12"
+    },
+    "emrtDue": {
+      "value": "1313",
+      "unit": "suppliers",
+      "period": "2025",
+      "scope": "Quanta suppliers asked for an EMRT submission or update",
+      "boundaryZh": "廣達應提交或更新 EMRT 的供應商",
+      "field": "EMRT 應進行供應商家數",
+      "source": "2382-esg",
+      "locator": "Printed p. 70, PDF p. 71, 廣達 2025 負責任礦物採購年度成果, EMRT row, required count",
+      "note": "Use the integer count for the extended minerals reporting template cohort.",
+      "url": "https://www.quantatw.com/Quanta/chinese/esg/ESG2025/Quanta_ESG_CN_2025.pdf",
+      "sha256": "ad66eb53587366a534eb4ac39c91821363658e3899af857998f8916f9ac820e7",
+      "version": "廣達電腦 2025 年永續報告書, Traditional Chinese",
+      "rights": "Issuer material. Cite and verify against the original under publisher terms. No source text, reproduction license or operational endorsement supplied.",
+      "asOf": "2026-12-12"
+    },
+    "emrtReturned": {
+      "value": "1154",
+      "unit": "suppliers",
+      "period": "2025",
+      "scope": "Quanta suppliers completing an EMRT submission or update",
+      "boundaryZh": "廣達已提交或更新 EMRT 的供應商",
+      "field": "EMRT 執行供應商家數",
+      "source": "2382-esg",
+      "locator": "Printed p. 70, PDF p. 71, 廣達 2025 負責任礦物採購年度成果, EMRT row, completed count",
+      "note": "Use counts instead of reconciling the narrative 87.8% with the tabulated 87.89%. CMRT is a different survey.",
+      "url": "https://www.quantatw.com/Quanta/chinese/esg/ESG2025/Quanta_ESG_CN_2025.pdf",
+      "sha256": "ad66eb53587366a534eb4ac39c91821363658e3899af857998f8916f9ac820e7",
+      "version": "廣達電腦 2025 年永續報告書, Traditional Chinese",
+      "rights": "Issuer material. Cite and verify against the original under publisher terms. No source text, reproduction license or operational endorsement supplied.",
+      "asOf": "2026-12-12"
+    }
+  },
+  "packages": [
+    {
+      "id": "2382-energy",
+      "family": "reporting",
+      "screens": [
+        {
+          "fact": "electricity",
+          "op": "ge",
+          "threshold": "58",
+          "label": [
+            "Electricity clears the 58% floor",
+            "再生電力占比達 58%"
+          ],
+          "reason": [
+            "Check the electricity premise first. It cannot settle the all-energy question.",
+            "先檢查用電前提，仍須另核所有能源占比。"
+          ],
+          "mode": "require",
+          "scale": "1"
+        },
+        {
+          "fact": "renewables",
+          "op": "ge",
+          "threshold": "58",
+          "label": [
+            "All energy reaches 58%",
+            "所有能源口徑達 58%"
+          ],
+          "reason": [
+            "If the total energy share is short, keep the two statements separate even with a signed reconciliation.",
+            "若整體能源比率不足，即使核對已簽署也須分列。"
+          ],
+          "mode": "require",
+          "scale": "1"
+        }
+      ],
+      "initial": "unknown",
+      "changed": "yes",
+      "effect": "condition",
+      "title": [
+        "Can a 58% renewables claim cover all energy?",
+        "58% 再生能源主張能涵蓋所有能源嗎？"
+      ],
+      "scope": [
+        "A hypothetical buyer questionnaire for Quanta’s reported main manufacturing sites in 2025. Excludes a single server, plant and the full consolidation perimeter.",
+        "假設客戶問卷涵蓋廣達 2025 年揭露的主要製造廠區，排除單台伺服器、單一廠區與完整合併範圍。"
+      ],
+      "authority": [
+        "Fictional disclosure policy. The reporting lead may extend an electricity claim only when both published denominators meet the buyer’s floor and the site lists reconcile.",
+        "假設揭露政策要求兩種分母各自達到客戶門檻，且廠區清冊相符，申報主管才能擴大用電主張。"
+      ],
+      "interpretation": [
+        "The issuer reports 58.43% for electricity. TWSE shows 56.11% for all energy including fuels. Matching site lists cannot fix the lower all-energy share.",
+        "公司揭露再生電力占 58.43%，證交所資料顯示含燃料的全部能源占比為 56.11%。即使廠區清冊吻合也不能補足差距。"
+      ],
+      "assumptions": [
+        "Assume a buyer asks for at least 58% under both definitions without rounding up. This is a simulated condition, separate from company targets.",
+        "假設客戶要求兩項比率皆達 58%，不得進位。此為模擬條件，與公司目標分開。"
+      ],
+      "proposal": [
+        "Extend the claim to all energy",
+        "主張擴至所有能源"
+      ],
+      "fallback": [
+        "Withhold the claim and draft separate percentages",
+        "暫不主張，分列兩種比率供審"
+      ],
+      "control": [
+        "Signed mapping aligns both disclosed site lists with the customer’s requested facilities",
+        "已簽署對照表確認兩份廠區清冊皆與客戶指定範圍一致"
+      ],
+      "owner": [
+        "Sustainability reporting lead",
+        "永續申報主管"
+      ],
+      "next": [
+        "Resolve site naming differences and obtain a signed crosswalk. Revise any unsupported all-energy wording separately.",
+        "釐清廠區名稱差異並取得簽署的對照表。另行修正依據不足的整體能源敘述。"
+      ],
+      "limit": [
+        "No assurance opinion, certificate allocation to individual servers or environmental marketing clearance is assessed.",
+        "未評估確信意見、個別伺服器憑證分攤或環境行銷核准。"
+      ]
+    },
+    {
+      "id": "2382-minerals",
+      "family": "supplier",
+      "screens": [
+        {
+          "fact": "emrtDue",
+          "op": "eq",
+          "threshold": "1313",
+          "label": [
+            "Annual cohort matches the fixed roster",
+            "年度母體與固定名冊一致"
+          ],
+          "reason": [
+            "A changed denominator requires a fresh capacity calculation.",
+            "母體改變須重新計算追蹤量能。"
+          ],
+          "mode": "require",
+          "scale": "1"
+        },
+        {
+          "fact": "emrtReturned",
+          "op": "ge",
+          "threshold": "1153",
+          "label": [
+            "At least 1,153 EMRT submissions or updates",
+            "至少 1,153 家提交或更新 EMRT"
+          ],
+          "reason": [
+            "The count must leave at most 160 cases. Split the work if the difference is larger.",
+            "未結件數至多 160 件，超過就須分批。"
+          ],
+          "mode": "require",
+          "scale": "1"
+        }
+      ],
+      "initial": "yes",
+      "changed": "conflict",
+      "effect": "condition",
+      "title": [
+        "Will a 160-case follow-up cover outstanding mineral forms?",
+        "160 件追蹤額度能涵蓋未回覆的礦物表單嗎？"
+      ],
+      "scope": [
+        "Quanta’s 2025 extended minerals reporting template (EMRT) cohort. Excludes the separate conflict minerals template (CMRT) and new suppliers.",
+        "廣達 2025 年延伸礦物報告範本（EMRT）名單，不含另一份衝突礦物報告範本（CMRT）及新增供應商。"
+      ],
+      "authority": [
+        "Fictional procurement procedure. Assign one case per outstanding EMRT supplier only if the annual denominator matches and the identified roster fits capacity.",
+        "假設採購程序要求年度母體相符且未回覆名冊未超量，才能按每家一件分派追蹤。"
+      ],
+      "interpretation": [
+        "The table shows 1,154 completions among 1,313 due, leaving 159. Use counts because the prose and table display 87.8% and 87.89% respectively. A CMRT response cannot fill an EMRT gap.",
+        "表列 1,313 家中 1,154 家完成，尚餘 159 家。因內文與表格分列 87.8% 及 87.89%，本案採家數。CMRT 回覆不能替代 EMRT。"
+      ],
+      "assumptions": [
+        "Assume the roster is fixed at 1,313 and the desk can handle 160 cases. At least 1,153 valid submissions or updates are needed.",
+        "假設固定名單為 1,313 家，追蹤量能為 160 件，因此至少須有 1,153 家有效提交或更新。"
+      ],
+      "proposal": [
+        "Assign a single follow-up round",
+        "安排單輪追蹤"
+      ],
+      "fallback": [
+        "Defer assignment and rebuild the roster",
+        "暫緩分派並重整名單"
+      ],
+      "control": [
+        "Procurement reconciled the unresolved vendor IDs to the EMRT register without duplicates",
+        "採購已核對 EMRT 清冊中待追蹤廠商代號且無重複"
+      ],
+      "owner": [
+        "Responsible minerals coordinator",
+        "責任礦物管理專員"
+      ],
+      "next": [
+        "Reconcile supplier IDs, duplicate submissions and the reporting cutoff before dispatching follow-ups.",
+        "追蹤前核對廠商代號、重複提交紀錄及回覆截止日。"
+      ],
+      "limit": [
+        "A completed survey cannot establish individual smelter status, mineral origin or customer acceptance.",
+        "表單完成不表示已確認個別冶煉廠狀態、礦物來源或客戶認可。"
+      ]
+    }
+  ]
+}

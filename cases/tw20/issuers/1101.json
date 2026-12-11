@@ -1,0 +1,239 @@
+{
+  "version": "1.0",
+  "code": "1101",
+  "name": "TCC Group Holdings",
+  "sector": [
+    "Cement and energy",
+    "水泥與能源"
+  ],
+  "extra": {
+    "daily": {
+      "source": "tcc-2025-sr-en",
+      "url": "https://media.taiwancement.com/web_tcc/comm/pdf/Sustainability_Report/2025/EN/TCC%202025%20Sustainability%20Report.pdf",
+      "sha256": "d7d38d9f6fedb3624e431ab61bcb575fd32773d4f0a0d89a6e876a39f2462b42",
+      "version": "TCC Group Holdings 2025 Sustainability Report, English, August 2026 edition, 2 November file",
+      "rights": "Copyright retained by the issuer. Public citation and isolated numerical facts only. No redistribution rights assumed.",
+      "asOf": "2026-12-12",
+      "value": "200",
+      "unit": "tons/day",
+      "period": "2025 report",
+      "scope": "DAKA Renewable Resource Recycling Center, Hualien household waste treatment ceiling",
+      "boundaryZh": "花蓮台泥 DAKA 再生資源利用中心，家戶廢棄物日處理量上限",
+      "field": "Daily maximum",
+      "locator": "p. 107, Household Waste Treatment, text spanning first and second columns, up to daily amount"
+    },
+    "waste": {
+      "source": "tcc-2025-sr-en",
+      "url": "https://media.taiwancement.com/web_tcc/comm/pdf/Sustainability_Report/2025/EN/TCC%202025%20Sustainability%20Report.pdf",
+      "sha256": "d7d38d9f6fedb3624e431ab61bcb575fd32773d4f0a0d89a6e876a39f2462b42",
+      "version": "TCC Group Holdings 2025 Sustainability Report, English, August 2026 edition, 2 November file",
+      "rights": "Copyright retained by the issuer. Public citation and isolated numerical facts only. No redistribution rights assumed.",
+      "asOf": "2026-12-12",
+      "value": "42117",
+      "unit": "tons",
+      "period": "2025",
+      "scope": "DAKA Renewable Resource Recycling Center, domestic waste treated",
+      "boundaryZh": "台泥 DAKA 再生資源利用中心，家戶廢棄物處理量",
+      "field": "Domestic Waste Treatment Volume",
+      "locator": "p. 107, 2025 Cement Kiln Co-processing Household Waste Status, TCC DAKA RRRC row"
+    },
+    "hoping": {
+      "source": "tcc-2025-sr-en",
+      "url": "https://media.taiwancement.com/web_tcc/comm/pdf/Sustainability_Report/2025/EN/TCC%202025%20Sustainability%20Report.pdf",
+      "sha256": "d7d38d9f6fedb3624e431ab61bcb575fd32773d4f0a0d89a6e876a39f2462b42",
+      "version": "TCC Group Holdings 2025 Sustainability Report, English, August 2026 edition, 2 November file",
+      "rights": "Copyright retained by the issuer. Public citation and isolated numerical facts only. No redistribution rights assumed.",
+      "asOf": "2026-12-12",
+      "value": "28.62",
+      "unit": "MWh",
+      "period": "2026 commissioning",
+      "scope": "TCC Hoping plant, behind-the-meter storage commissioned",
+      "boundaryZh": "台泥和平廠，2026 年啟用的表後儲能系統",
+      "field": "Hoping storage capacity",
+      "locator": "p. 112, Integrating Solar and Energy Storage, first column, first of two capacities respectively"
+    },
+    "suao": {
+      "source": "tcc-2025-sr-en",
+      "url": "https://media.taiwancement.com/web_tcc/comm/pdf/Sustainability_Report/2025/EN/TCC%202025%20Sustainability%20Report.pdf",
+      "sha256": "d7d38d9f6fedb3624e431ab61bcb575fd32773d4f0a0d89a6e876a39f2462b42",
+      "version": "TCC Group Holdings 2025 Sustainability Report, English, August 2026 edition, 2 November file",
+      "rights": "Copyright retained by the issuer. Public citation and isolated numerical facts only. No redistribution rights assumed.",
+      "asOf": "2026-12-12",
+      "value": "12.876",
+      "unit": "MWh",
+      "period": "2026 commissioning",
+      "scope": "TCC Suao plant, behind-the-meter storage commissioned",
+      "boundaryZh": "台泥蘇澳廠，2026 年啟用的表後儲能系統",
+      "field": "Suao storage capacity",
+      "locator": "p. 112, Integrating Solar and Energy Storage, first column, second of two capacities respectively"
+    }
+  },
+  "packages": [
+    {
+      "id": "1101-daka-window",
+      "family": "operations",
+      "title": [
+        "Plan a ten-day Hualien waste window at DAKA?",
+        "在 DAKA 規畫十天花蓮家戶廢棄物處理時段嗎？"
+      ],
+      "scope": [
+        "TCC’s DAKA center, a hypothetical ten-day allocation for local household waste. No new waste class, hauling contract, delivery or operating permit is approved.",
+        "台泥 DAKA 中心，假設為當地家戶廢棄物安排十天處理時段。排除核准新廢棄物類別、清運合約、進場或營運許可。"
+      ],
+      "authority": [
+        "A fictional intake planner reserves 10% of maximum daily capacity and limits any single window to 5% of the historical annual volume. A local allocation record is mandatory.",
+        "假設進料規畫人員保留每日最大處理量的 10%，單次時段上限為歷史年處理量的 5%。另須有地方調度紀錄。"
+      ],
+      "interpretation": [
+        "The published maximum limits daily planning. The DAKA row gives annual throughput. The four-plant total includes mainland plants and cannot establish capacity in Hualien.",
+        "公布的日上限用於每日規畫。DAKA 該列為年度實際處理量。四廠總量包含中國大陸廠區，無法證明花蓮處理能力。"
+      ],
+      "assumptions": [
+        "Plan 180 tons per day for ten days within existing intake. Reserve daily headroom for fluctuations and limit one window to one twentieth of annual activity to spread allocations.",
+        "假設於既有進料安排內連續十天每天處理 180 噸。每日預留應變空間，單次時段不超過年處理量的二十分之一，以分散調度。"
+      ],
+      "proposal": [
+        "Enter the ten-day allocation in the draft DAKA schedule",
+        "將十天調度案列入 DAKA 排程草案"
+      ],
+      "fallback": [
+        "Leave the dates unallocated pending a smaller plan",
+        "暫不安排日期，等待縮小規模的方案"
+      ],
+      "screens": [
+        {
+          "fact": "daily",
+          "op": "ge",
+          "threshold": "180",
+          "scale": "0.9",
+          "mode": "require",
+          "label": [
+            "Daily limit after the reserve covers 180 tons",
+            "扣除預留量後每日仍可涵蓋 180 噸"
+          ],
+          "reason": [
+            "A lower ceiling requires smaller daily loads even if the annual figure is large.",
+            "即使年處理量很大，若日上限較低仍須縮小每日進料量。"
+          ]
+        },
+        {
+          "fact": "waste",
+          "op": "ge",
+          "threshold": "1800",
+          "scale": "0.05",
+          "mode": "require",
+          "label": [
+            "Five percent of annual throughput covers 1,800 tons",
+            "年處理量的 5% 足以涵蓋 1,800 噸"
+          ],
+          "reason": [
+            "If the window is too large, shorten it or reduce daily loads. Past throughput gives no assurance of free slots.",
+            "若本次時段占比過大，須縮短天數或減少每日進料量。歷史處理量無法保證目前有空檔。"
+          ]
+        }
+      ],
+      "control": [
+        "A reconciled county and plant schedule identifies ten receiving days, 180 tons each, within existing allocations and outside planned outages.",
+        "縣府與廠方已核對調度表，確認十天各收 180 噸，均在既有配額內且避開計畫停機。"
+      ],
+      "owner": [
+        "DAKA intake coordinator",
+        "DAKA 進料調度主管"
+      ],
+      "initial": "unknown",
+      "changed": "yes",
+      "effect": "condition",
+      "next": [
+        "Match the dated county dispatch list to the plant outage calendar and existing bookings.",
+        "核對縣府派運日期、廠方停機日曆與既有預約。"
+      ],
+      "limit": [
+        "Waste composition, actual downtime, permit conditions and emissions effects remain outside this exercise.",
+        "本次未評估廢棄物成分、實際停機、許可條件與排放影響。"
+      ]
+    },
+    {
+      "id": "1101-storage-dispatch",
+      "family": "equipment",
+      "title": [
+        "Test a common 6 MWh dispatch profile at two plants?",
+        "兩廠可測試同一套 6 MWh 調度方案嗎？"
+      ],
+      "scope": [
+        "TCC Hoping and Suao plants, offline test of storage scheduling software. No connection to live controls, market bids or physical dispatch.",
+        "台泥和平與蘇澳廠，離線測試儲能排程軟體。排除連接現場控制系統、市場競價與實際調度。"
+      ],
+      "authority": [
+        "A fictional energy systems board requires each plant to support the full test independently and reserves 60% for emergency use. It also requires an approved offline test configuration.",
+        "假設能源系統小組要求各廠獨立支應完整測試，並預留 60% 作緊急使用。另須核准離線測試配置。"
+      ],
+      "interpretation": [
+        "The 2025 report explicitly dates both commissions to 2026 and describes backup power for kiln operations. MWh measures energy. Combining capacities or using an MW power rating would mask a local shortfall.",
+        "2025 年報告明載兩廠於 2026 年啟用系統，並說明水泥窯備援供電用途。MWh 是能量單位。合併兩廠容量或套用 MW 功率會掩蓋個別廠區的缺口。"
+      ],
+      "assumptions": [
+        "Each simulation requires three 2 MWh intervals. The 40% planning allowance is a hypothetical cap on nameplate energy before losses. Neither plant may borrow the other’s allocation.",
+        "每廠模擬三個時段，各需 2 MWh。假設可用上限為未扣損耗的標稱儲能量之 40%，兩廠不得互相挪用。"
+      ],
+      "proposal": [
+        "Admit the shared 6 MWh profile to the offline test plan",
+        "將共用 6 MWh 方案納入離線測試計畫"
+      ],
+      "fallback": [
+        "Hold the shared profile and retain separate capacity worksheets",
+        "暫緩共用方案，保留各廠容量試算表"
+      ],
+      "screens": [
+        {
+          "fact": "hoping",
+          "op": "ge",
+          "threshold": "6",
+          "scale": "0.4",
+          "mode": "require",
+          "label": [
+            "Hoping retains 6 MWh after reserve",
+            "和平廠預留後仍有 6 MWh"
+          ],
+          "reason": [
+            "If Hoping falls short, rescope its test. The national total cannot close a plant gap.",
+            "若和平廠不足，須調整其測試規模。全台合計容量無法補足單廠缺口。"
+          ]
+        },
+        {
+          "fact": "suao",
+          "op": "ge",
+          "threshold": "6",
+          "scale": "0.4",
+          "mode": "require",
+          "label": [
+            "Suao retains 6 MWh after reserve",
+            "蘇澳廠預留後仍有 6 MWh"
+          ],
+          "reason": [
+            "If Suao falls short, reduce the common profile or evaluate separate profiles before testing.",
+            "若蘇澳廠不足，須縮小共用調度量或先分廠評估。"
+          ]
+        }
+      ],
+      "control": [
+        "The software release owner approves an isolated simulator configuration with separate plant identifiers and enforced reserve settings.",
+        "軟體版本負責人核准隔離的模擬器配置，分列兩廠識別碼並強制套用預留設定。"
+      ],
+      "owner": [
+        "Storage software release owner",
+        "儲能軟體版本負責人"
+      ],
+      "initial": "no",
+      "changed": "yes",
+      "effect": "block",
+      "next": [
+        "Record the simulator build and plant-specific reserve settings for review. Approval cannot enlarge either plant’s allowance.",
+        "記錄模擬器版本及各廠預留設定並送審。核准無法提高任一廠的額度。"
+      ],
+      "limit": [
+        "Usable energy, degradation, conversion losses, power limits and actual emergency requirements are unverified.",
+        "可用能量、衰減、轉換損耗、功率限制與實際緊急需求均未驗證。"
+      ]
+    }
+  ]
+}

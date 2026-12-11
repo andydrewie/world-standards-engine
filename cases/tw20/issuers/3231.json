@@ -1,0 +1,181 @@
+{
+  "version": "1.0",
+  "code": "3231",
+  "name": "Wistron",
+  "sector": [
+    "Electronics manufacturing",
+    "電子製造"
+  ],
+  "extra": {
+    "gainFloor": {
+      "value": "5",
+      "unit": "%",
+      "period": "2026-06-02",
+      "scope": "Wistron surface defect detection example, no site or model revision specified",
+      "boundaryZh": "緯創表面缺陷偵測案例，未指明據點或模型版本",
+      "field": "Lower end of the stated detection accuracy improvement range",
+      "source": "3231-cosmos",
+      "locator": "Generative AI Slashes Sample Preparation from Days to Seconds, final paragraph",
+      "note": "Reported gain range 5–20%. The lower endpoint is a statement of prior results, neither a promised rate nor a percentage-point conversion.",
+      "url": "https://www.wistron.com/en/Newsroom/Cosmos-Smart-Manufacturing",
+      "sha256": "3fb023ad9bcae7745e91ed245addbb43808b3c2246453ab01e13e4a1ba20481d",
+      "version": "Wistron newsroom, Cosmos and SMT inspection, 2 June 2026",
+      "rights": "Issuer material. Cite and verify against the original under publisher terms. No source text, reproduction license or operational endorsement supplied.",
+      "asOf": "2026-06-02"
+    },
+    "facility": {
+      "value": "700000000",
+      "unit": "USD",
+      "period": "2026-07-21",
+      "scope": "D1 smart manufacturing facility in Fort Worth, Texas",
+      "boundaryZh": "美國德州沃斯堡 D1 智慧製造廠",
+      "field": "Facility amount stated at opening",
+      "source": "3231-fortworth",
+      "locator": "Opening two paragraphs, Fort Worth, July 21, 2026",
+      "note": "The URL ends in 2026-07-22. Use the displayed publication date 2026/07/21 and dateline. The stated US$700 million is a scale indicator, not a loss estimate.",
+      "url": "https://www.wistron.com/en/Newsroom/2026-07-22",
+      "sha256": "23aeeca01e7b2644e54222c5d61eb4c0076d108bbf4f690dde938f29c4edbdf2",
+      "version": "Wistron newsroom, D1 facility opening, 21 July 2026",
+      "rights": "Issuer material. Cite and verify against the original under publisher terms. No source text, reproduction license or operational endorsement supplied.",
+      "asOf": "2026-07-21"
+    }
+  },
+  "packages": [
+    {
+      "id": "3231-inspection",
+      "family": "equipment",
+      "screens": [
+        {
+          "fact": "gainFloor",
+          "op": "ge",
+          "threshold": "5",
+          "label": [
+            "Reported gain starts at 5% or more",
+            "公開改善幅度下限達 5%"
+          ],
+          "reason": [
+            "Use the lower endpoint. A higher best case cannot rescue an insufficient lower bound.",
+            "採區間下限判斷，最佳表現不能彌補下限不足。"
+          ],
+          "mode": "require",
+          "scale": "1"
+        }
+      ],
+      "initial": "conflict",
+      "changed": "yes",
+      "effect": "condition",
+      "title": [
+        "Advance a defect model to shadow inspection?",
+        "缺陷模型能進入平行檢測嗎？"
+      ],
+      "scope": [
+        "One hypothetical model revision for surface-mount optical inspection. The June example names no specific line. A shadow run cannot release product.",
+        "假設表面黏著光學檢測模型改版。六月案例未指定產線，平行測試不具產品放行效力。"
+      ],
+      "authority": [
+        "Fictional quality lab protocol. Screen the entire reported improvement range before requiring an independent check with real defects.",
+        "假設品保實驗室流程先檢查揭露的改善幅度區間，再要求以真實缺陷獨立驗證。"
+      ],
+      "interpretation": [
+        "Wistron reports a 5–20% accuracy gain from a synthetic defect pipeline. Its lower end screens precedent only. Baseline definition and generalization to another line remain unknown.",
+        "緯創表示合成缺陷流程使準確度提升 5% 至 20%。僅以區間下限篩選先例，基準定義及移轉至別條產線的效果仍未知。"
+      ],
+      "assumptions": [
+        "Assume the lab shortlists approaches whose reported minimum gain reaches 5% on the reported scale. No conversion to percentage points.",
+        "假設實驗室僅將揭露增幅下限達 5% 的方法列入候選，沿用原尺度，不換算百分點。"
+      ],
+      "proposal": [
+        "Admit this build to shadow inspection",
+        "此版本進入平行檢測"
+      ],
+      "fallback": [
+        "Keep the model in offline comparison",
+        "僅保留離線模型比對"
+      ],
+      "control": [
+        "Independent validation on held-out real defects for the exact model build",
+        "本版模型已用保留的真實缺陷完成獨立驗證"
+      ],
+      "owner": [
+        "Inspection quality lead",
+        "檢測品保主管"
+      ],
+      "next": [
+        "Resolve conflicting test logs against model hashes and a segregated set of actual defect images.",
+        "以模型雜湊值及隔離的真實缺陷影像集釐清測試紀錄差異。"
+      ],
+      "limit": [
+        "The public percentage cannot establish false-negative risk, image rights or production release fitness.",
+        "公開百分比無法證明漏檢風險、影像使用權或量產放行資格。"
+      ]
+    },
+    {
+      "id": "3231-twin",
+      "family": "cyber",
+      "screens": [
+        {
+          "fact": "facility",
+          "op": "gt",
+          "threshold": "500000000",
+          "label": [
+            "Site amount exceeds US$500 million",
+            "廠房金額逾五億美元"
+          ],
+          "reason": [
+            "Require the elevated review for this site. The threshold does not quantify possible disruption loss.",
+            "此廠須加強審查，門檻無法量化可能的中斷損失。"
+          ],
+          "mode": "trigger",
+          "scale": "1"
+        }
+      ],
+      "initial": "yes",
+      "changed": "no",
+      "effect": "block",
+      "title": [
+        "Outsource support for the Fort Worth digital twin?",
+        "沃斯堡數位分身可委外維護嗎？"
+      ],
+      "scope": [
+        "D1 in Fort Worth only. A proposed outside support team would access a read-only twin. Site ownership and the contracting entity need separate confirmation.",
+        "僅限沃斯堡 D1 廠。擬由外部支援團隊唯讀存取數位分身，廠房所有權及簽約主體須另核實。"
+      ],
+      "authority": [
+        "Fictional technology risk policy. Above the facility exposure threshold, the service owner must secure an independent access review before outsourcing.",
+        "假設科技風險政策要求設施規模超過門檻時，服務負責人須於委外前取得獨立存取權審查。"
+      ],
+      "interpretation": [
+        "Wistron reports digital twin use at the US$700 million facility. The published amount determines the review tier only. Access by any vendor is hypothetical.",
+        "緯創揭露這座七億美元的廠房使用數位分身。公告金額僅供決定審查層級，廠商存取為假設。"
+      ],
+      "assumptions": [
+        "Assume an enhanced review tier above US$500 million in announced site value and no production write access.",
+        "假設公告廠房金額逾五億美元即加強審查，且無生產環境寫入權限。"
+      ],
+      "proposal": [
+        "Approve the support access design",
+        "核准支援存取設計"
+      ],
+      "fallback": [
+        "Restrict review to an offline mock-up",
+        "僅審查離線模擬系統"
+      ],
+      "control": [
+        "D1 access review confirms a read-only role and tested revocation",
+        "D1 存取審查確認唯讀角色及撤權測試"
+      ],
+      "owner": [
+        "Digital twin service owner",
+        "數位分身服務負責人"
+      ],
+      "next": [
+        "Remove excess permissions and obtain independent confirmation of access limits and revocation before reopening.",
+        "移除多餘權限並取得存取限制及撤權的獨立確認後再重審。"
+      ],
+      "limit": [
+        "The screen excludes contractual authorization, data transfer law, export controls and actual vendor performance.",
+        "尚未評估合約授權、資料移轉法規、出口管制及廠商實績。"
+      ]
+    }
+  ]
+}

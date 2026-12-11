@@ -1,0 +1,227 @@
+{
+  "version": "1.0",
+  "code": "2603",
+  "name": "Evergreen Marine",
+  "sector": [
+    "Container shipping",
+    "貨櫃航運"
+  ],
+  "extra": {
+    "routeAsiaEurope": {
+      "value": "1",
+      "unit": "documented route pair",
+      "period": "2025",
+      "scope": "Evergreen green fuel project, Asia–Europe",
+      "boundaryZh": "長榮海運綠色燃料專案亞洲至歐洲航線",
+      "asOf": "2026-12-12",
+      "field": "Asia–Europe named for the project starting in 2025",
+      "source": "evergreen-fuel",
+      "url": "https://www.evergreen-marine.com/emc/aboutevergreen/jsp/EMC_GreenFuelProject.jsp?lang=en",
+      "sha256": "2c0997baeaa6d5877950319e6c45750451485cba5b5f54af96a473336d5261d5",
+      "version": "Issuer program from 2025, December 2026 snapshot",
+      "locator": "Green Fuel Project, Routes between Asia and Europe and Green fuels used will undergo professional verification",
+      "rights": "Issuer material. Only factual values, references and original analysis included. Confirm permission before wider reuse.",
+      "note": "Snapshot of the English issuer page on 2026-12-12 Taipei time. Program or reporting year per issuer. Obtain current signed terms. One denotes an expressly named route pair. No voyage inferred."
+    },
+    "training": {
+      "value": "2532",
+      "unit": "employees",
+      "period": "2025",
+      "scope": "Evergreen Marine company training completions",
+      "boundaryZh": "長榮海運公司資安訓練完訓員工",
+      "asOf": "2026-12-12",
+      "field": "Employees completing information security training",
+      "source": "evergreen-security",
+      "url": "https://www.evergreen-marine.com/emc/policy/jsp/EMC_InformationSecurity.jsp?lang=en",
+      "sha256": "975bbffe30637936c72960e0c3d99a5863a9c2436790a1a8ae7dc57123bc0ab8",
+      "version": "FY2025 training disclosure",
+      "locator": "Information Security, Education and training, first paragraph",
+      "rights": "Issuer material. Only factual values, references and original analysis included. Confirm permission before wider reuse.",
+      "note": "Snapshot of the English issuer page on 2026-12-12 Taipei time. Program or reporting year per issuer. Obtain current signed terms."
+    },
+    "certificateEnd": {
+      "value": "20281208",
+      "unit": "YYYYMMDD",
+      "period": "2026-12-12",
+      "scope": "Evergreen Marine issuer ISMS statement",
+      "boundaryZh": "長榮海運就自身資訊安全管理制度之聲明",
+      "asOf": "2026-12-12",
+      "field": "Last stated date of ISO 27001 validity",
+      "source": "evergreen-security",
+      "url": "https://www.evergreen-marine.com/emc/policy/jsp/EMC_InformationSecurity.jsp?lang=en",
+      "sha256": "975bbffe30637936c72960e0c3d99a5863a9c2436790a1a8ae7dc57123bc0ab8",
+      "version": "2022–2028 stated certificate interval",
+      "locator": "Information Security, Obtained ISO27001 certificate",
+      "rights": "Issuer material. Only factual values, references and original analysis included. Confirm permission before wider reuse.",
+      "note": "Snapshot of the English issuer page on 2026-12-12 Taipei time. Program or reporting year per issuer. Obtain current signed terms. Calendar date encoded as YYYYMMDD. No assessment of the underlying certificate or product implied."
+    }
+  },
+  "packages": [
+    {
+      "id": "2603-biofuel",
+      "family": "operations",
+      "title": [
+        "Include an Asia–Europe green fuel allocation?",
+        "可納入亞歐航線綠色燃料配額嗎？"
+      ],
+      "scope": [
+        "Evergreen Marine trial customer allocation for an Asia–Europe voyage. The benchmark uses consolidated Scope 1, separate from vessel emissions.",
+        "長榮海運亞歐航次客戶配額試案。採合併範疇一作規模基準，另行辨識單船排放。"
+      ],
+      "authority": [
+        "A fictional shipping desk checks the issuer’s stated green fuel project routes and verification process before allocating a trial consignment.",
+        "假設的航運專案小組在分配試辦貨載前核對公司揭露的綠色燃料航線與查證流程。"
+      ],
+      "interpretation": [
+        "The project describes ISCC biofuel, ClassNK fuel verification and customer certificates verified by PwC. Group emissions size the trial only. They cannot establish fuel use or a customer reduction.",
+        "專案提到 ISCC 生質燃料、ClassNK 燃料查證及經 PwC 查證的客戶憑證。集團排放僅用於界定試案規模，無法證明用油或客戶減量。"
+      ],
+      "assumptions": [
+        "To limit trial size, the desk caps the hypothetical 1,200 tCO₂e allocation at 0.01% of FY2025 consolidated Scope 1. A listed route requires a voyage-specific verification bundle.",
+        "假設試案配額為 1,200 噸 CO₂e，上限為二〇二五年度合併範疇一的 0.01%。列名航線須另備該航次查證文件。"
+      ],
+      "proposal": [
+        "Include the pilot allocation in the customer file",
+        "將試案配額納入客戶檔案"
+      ],
+      "fallback": [
+        "Leave the shipment unallocated for review",
+        "暫不分配，留待複核"
+      ],
+      "screens": [
+        {
+          "fact": "scope1",
+          "op": "ge",
+          "threshold": "1200",
+          "scale": "0.0001",
+          "mode": "require",
+          "label": [
+            "Pilot fits the scale cap",
+            "試案未超規模上限"
+          ],
+          "reason": [
+            "Reduce the proposed allocation if one ten-thousandth of the group benchmark is smaller.",
+            "若集團基準的萬分之一較小，須下修擬議配額。"
+          ]
+        },
+        {
+          "fact": "routeAsiaEurope",
+          "op": "eq",
+          "threshold": "1",
+          "scale": "1",
+          "mode": "require",
+          "label": [
+            "Program names Asia–Europe",
+            "專案列出亞歐航線"
+          ],
+          "reason": [
+            "Require matching fuel verification and an allocation certificate before attributing any reduction.",
+            "歸屬減量前須核對燃料查證及配額憑證。"
+          ]
+        }
+      ],
+      "control": [
+        "Voyage, fuel and customer certificate refer to the same allocation",
+        "航次、燃料及客戶憑證對應同一配額"
+      ],
+      "owner": [
+        "Green fuel allocation manager",
+        "綠色燃料配額經理"
+      ],
+      "initial": "unknown",
+      "changed": "yes",
+      "effect": "condition",
+      "next": [
+        "Match the booking to the ISCC lot, ClassNK verification and PwC-verified customer certificate. Check for prior allocations.",
+        "核對訂艙、生質燃料批次、ISCC 與 ClassNK 文件及經 PwC 查證的客戶憑證，並檢查是否曾分配。"
+      ],
+      "limit": [
+        "No emissions reduction, accounting treatment or regulatory credit is established here.",
+        "本案未認定減量成效、會計處理或法規抵減資格。"
+      ]
+    },
+    {
+      "id": "2603-training",
+      "family": "cyber",
+      "title": [
+        "Move security testing to a training vendor?",
+        "可委外辦理資安測驗嗎？"
+      ],
+      "scope": [
+        "Evergreen Marine employee security training platform. The exercise excludes crew rosters, affiliates and live account transfers.",
+        "長榮海運員工資安訓練平台。排除船員名冊、關係企業及實際帳號移交。"
+      ],
+      "authority": [
+        "A hypothetical security owner evaluates vendor capacity and retention of test records under the issuer’s stated annual course and test practice.",
+        "假設資安負責人依公開年度課程與測驗做法，審查廠商容量和測驗紀錄保存方式。"
+      ],
+      "interpretation": [
+        "Prior completions size a historical replay. The issuer’s reported certification date only screens the planned review window. The provider needs its own evidence.",
+        "歷史完訓數用來估算重播規模。公司揭露的認證日期僅供核對審查時程，廠商仍須獨立舉證。"
+      ],
+      "assumptions": [
+        "Replay the 2025 cohort on 2,600 seats, with an issuer management review on 31 December 2027 within its stated certificate term. Each completion needs a linked pass record.",
+        "假設以 2,600 席重播二〇二五年完訓群組。公司預計於二〇二七年十二月三十一日管理審查，須在其聲明的憑證效期內。每筆完訓須能連結及格紀錄。"
+      ],
+      "proposal": [
+        "Accept the vendor trial design",
+        "接受委外測試設計"
+      ],
+      "fallback": [
+        "Retain the draft in internal review",
+        "草案留在內部審查"
+      ],
+      "screens": [
+        {
+          "fact": "training",
+          "op": "le",
+          "threshold": "2600",
+          "scale": "1",
+          "mode": "require",
+          "label": [
+            "Seats cover historical completions",
+            "席次可容納歷史完訓人數"
+          ],
+          "reason": [
+            "Resize before procurement if the cohort exceeds capacity. Participation cannot prove an individual pass.",
+            "若人數超過容量，採購前調整席次。參與不代表測驗及格。"
+          ]
+        },
+        {
+          "fact": "certificateEnd",
+          "op": "ge",
+          "threshold": "20271231",
+          "scale": "1",
+          "mode": "require",
+          "label": [
+            "Issuer term covers planned review",
+            "公司聲明的效期涵蓋預定審查日"
+          ],
+          "reason": [
+            "Obtain current issuer evidence if the review falls after stated expiry. It never extends to the supplier.",
+            "若審查日晚於聲明效期，補取最新公司證明。效期不延伸至供應商。"
+          ]
+        }
+      ],
+      "control": [
+        "Vendor replay exports each test outcome with its learner and course version",
+        "廠商重播能匯出對應學員及課程版本的逐筆成績"
+      ],
+      "owner": [
+        "Information security training owner",
+        "資安訓練主管"
+      ],
+      "initial": "yes",
+      "changed": "no",
+      "effect": "block",
+      "next": [
+        "Require an export from the proposed platform and reconcile every pass with the correct simulated learner.",
+        "向候選平台索取匯出檔，逐筆核對及格紀錄與模擬學員。"
+      ],
+      "limit": [
+        "Current headcount, actual certification scope, data processing terms and migration cost remain open.",
+        "現有人數、實際認證範圍、資料處理條款及移轉成本待查。"
+      ]
+    }
+  ]
+}

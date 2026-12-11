@@ -1,6 +1,7 @@
 """Generate the public coverage snapshot from registered runtime packages."""
 
 import argparse
+from collections import Counter
 import json
 import re
 
@@ -194,6 +195,39 @@ def desired_domains(snapshot=None):
     return entries
 
 
+def portfolio_lines():
+    """Keep decision counts distinct from the inherited catalog's declaration count."""
+    from .portfolio import BASE, DOMAINS, intake
+    counts, observations = Counter(), Counter()
+    registry = load(BASE / "pins.json")["records"]
+    for code in registry:
+        questions = load(BASE / "issuers" / (code + ".json"))["packages"]
+        if len(questions) != 2 or len({q["family"] for q in questions}) != 2:
+            raise ValueError(f"Two distinct decision families required for {code}")
+        for q in questions:
+            case = intake(q["id"])
+            counts[q["family"]] += 1
+            observations[q["family"]] += len(case["observations"])
+    if len(registry) != 20 or set(counts) != set(DOMAINS):
+        raise ValueError("Incomplete Taiwan 20 release population")
+    return [
+        "## Taiwan 20", "",
+        f"{len(registry)} listed reference issuers, {sum(counts.values())} worked decisions, "
+        f"{len(counts)} families and {sum(observations.values())} uses of published observations. "
+        "A comparison is a use of evidence, not an additional source or law.", "",
+        "[All decisions and replays](runs/tw20/README.md) · [Full matrix](runs/tw20/matrix.json) · "
+        "[Exchange evidence](cases/tw20/public/README.md) · [Original filing coverage](cases/tw20/filings/README.md) · "
+        "[Transfer test](research/tw20/transfer-author.md)", "",
+        "| Family | Decisions | Public comparisons | Relevant domain IDs |",
+        "| --- | ---: | ---: | --- |",
+        *[f"| {k.title()} | {counts[k]} | {observations[k]} | {', '.join(DOMAINS[k])} |" for k in sorted(counts)],
+        "", "This portfolio uses simulated decision policies and selected public facts. "
+        "It does not establish the companies’ private requirements or general statutory compliance. "
+        "Four SEC Inline XBRL originals were validated. The WSE decision reports are separate transformations. "
+        "The sections below retain the previous workspaces and their own catalog counts.", "",
+    ]
+
+
 def render(snapshot=None):
     if snapshot is None:
         snapshot = load_validated()
@@ -211,7 +245,8 @@ def render(snapshot=None):
     lines = [
         "# Coverage and current capability",
         "",
-        "## Enterprise change review",
+        *portfolio_lines(),
+        "## Earlier enterprise change review",
         "",
         f"[ECO-17](cases/change/README.md) runs {len(snapshot['change']['rules'])} shared declarations for one proposed pilot and two fallbacks. The two issuer profiles use different public screens. [Source checks](docs/research/customer-change.md) · [Taiwan safety](docs/research/chemical-safety.md) · [Decision benchmark](research/enterprise/critical-v1.json)",
         "",
@@ -245,7 +280,7 @@ def render(snapshot=None):
         "",
         "[Prior Taiwan campaign](research/releases/taiwan-enterprise-campaign-v1.json) · [Retained Taiwan release](research/releases/taiwan-v1.json) · [Retained acquisition contract](research/releases/taiwan-wse-024-v1.json)",
         "",
-        "## Registered research capabilities",
+        "## Retained research capabilities",
         "",
         "| Unit | Observed scope |",
         "| --- | --- |",
@@ -260,7 +295,7 @@ def render(snapshot=None):
         "| XBRL | WSE xBRL-JSON input and output. The workbench replays pinned TSMC and UMC FY2025 Inline XBRL extracts. The issued profiles support provisioned offline Arelle validation. |",
         "| Native evidence | CycloneDX 1.6 input with revision, firmware digest and knowledge-date matching. |",
         "",
-        "## Executable scope by domain",
+        "## Retained executable scope by domain",
         "",
         "| Domain | Active rule IDs or capability |",
         "| --- | --- |",

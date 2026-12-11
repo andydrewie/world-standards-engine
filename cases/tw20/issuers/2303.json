@@ -1,0 +1,164 @@
+{
+  "version": "1.0",
+  "code": "2303",
+  "name": "UMC",
+  "sector": [
+    "Wafer fabrication",
+    "晶圓製造"
+  ],
+  "extra": {
+    "nmpReduction": {
+      "value": "83.4",
+      "unit": "%",
+      "period": "2025",
+      "scope": "UMC Group eight-inch fabs, NMP use reduction versus 2022",
+      "boundaryZh": "聯電集團全體八吋廠相較 2022 年的 NMP 用量降幅",
+      "field": "Reduction in NMP use against 2022",
+      "source": "umc-sustainability-fy2025-en",
+      "url": "https://www.umc.com/upload/media/07_Sustainability/72_Reports_and_Results/1_Corporate_Sustainability_Reports/CSR_Reports/CS_Report_English_pdf/2025_CSR_report_eng/UMC-2025-EN-elink.pdf",
+      "sha256": "d791472e31dfa5098bb9457f593073cc8b35b8b4390d933ba4c69b2299f8fc1f",
+      "version": "FY2025 English sustainability report",
+      "locator": "PDF p. 95, printed p. 94, NMP Replacement Plan",
+      "asOf": "2026-12-11",
+      "rights": "Issuer material. Attribute the reported figure and locator. No report or page redistribution. Obtain publisher permission for broader reuse."
+    }
+  },
+  "packages": [
+    {
+      "id": "2303-solvent",
+      "family": "supplier",
+      "title": [
+        "Can an eight-inch product advance to solvent substitution?",
+        "八吋產品可進入溶劑替代階段嗎？"
+      ],
+      "scope": [
+        "UMC Group eight-inch fabs, fictional recipe L3 for an existing eight-inch product. No inference about Fab 12A or a twelve-inch process.",
+        "聯電集團八吋廠的既有產品與假設配方 L3，不推論十二吋廠或 Fab 12A 的進度。"
+      ],
+      "authority": [
+        "A hypothetical process board requires evidence of sustained NMP substitution at portfolio level and separate qualification for each recipe.",
+        "假設製程委員會要求整體 NMP 替代進度達標，並逐一驗證配方。"
+      ],
+      "interpretation": [
+        "The 83.4% figure measures reduced N-methylpyrrolidone use in 2025 against 2022. Lower use can also reflect process simplification. Recipe performance needs its own evidence.",
+        "83.4% 是 2025 年較 2022 年的 N-甲基吡咯烷酮用量降幅。製程簡化也可能降低用量，配方性能須另行驗證。"
+      ],
+      "assumptions": [
+        "The fictional board calls for four fifths less NMP use than in the baseline year before it will consider the next recipe. It gives no credit for goals.",
+        "假設委員會僅在用量較基準年降低五分之四後，才審議下一配方，未實現的目標不列入。"
+      ],
+      "proposal": [
+        "Advance L3 for product substitution review",
+        "將 L3 送產品替代審議"
+      ],
+      "fallback": [
+        "Leave L3 off the release list and review prior trial summaries",
+        "暫不將 L3 納入放行清單，僅檢視既有試驗摘要"
+      ],
+      "control": [
+        "Electrical performance, yield and reliability qualification signed for L3 on the intended product",
+        "L3 在指定產品的電性、良率與可靠度驗證已簽核"
+      ],
+      "owner": [
+        "Process integration engineer",
+        "製程整合工程師"
+      ],
+      "next": [
+        "Reconcile trial lots with the product and submit the three qualification results for sign-off.",
+        "核對試驗批次與產品，提交三項驗證結果辦理簽核。"
+      ],
+      "limit": [
+        "Exposure limits, chemical handling and actual production authorization require separate review.",
+        "暴露限值、化學品管理與量產授權仍須另行審查。"
+      ],
+      "screens": [
+        {
+          "fact": "nmpReduction",
+          "op": "ge",
+          "threshold": "80",
+          "scale": "1",
+          "mode": "require",
+          "label": [
+            "Eight-inch NMP use fell at least 80%",
+            "八吋廠 NMP 用量降低至少 80%"
+          ],
+          "reason": [
+            "Below the milestone, defer the next recipe and review substitution progress.",
+            "未達里程碑時暫緩新配方，檢討替代進度。"
+          ]
+        }
+      ],
+      "initial": "no",
+      "changed": "yes",
+      "effect": "condition"
+    },
+    {
+      "id": "2303-energy-claim",
+      "family": "reporting",
+      "title": [
+        "Can the tender state 25% renewable energy?",
+        "標案可宣稱再生能源占比達 25% 嗎？"
+      ],
+      "scope": [
+        "UMC FY2025 energy disclosure for the parent and the four subsidiaries named in the TWSE row. The tender asks about total energy across that boundary.",
+        "聯電 2025 年能源揭露，範圍為母公司及證交所資料列所列四家子公司。標案分母為此範圍的能源總量。"
+      ],
+      "authority": [
+        "A fictional customer accepts the tender statement only at a quarter of total energy or more. The reporting team must confirm that the same entities are included.",
+        "假設客戶要求再生能源占總能源至少四分之一。報告團隊須確認涵蓋相同法人。"
+      ],
+      "interpretation": [
+        "TWSE reports 23.7% on total energy. Its boundary note separately gives 25.1% on electricity. Switching the denominator would change the claim.",
+        "證交所揭露以總能源為分母的占比為 23.7%。資料範圍附註另列以總用電計算為 25.1%，變更分母即改變聲明內容。"
+      ],
+      "assumptions": [
+        "The buyer requires FY2025 total energy and accepts no substitute period or electricity-only percentage. The fictional reconciliation changes no historical value.",
+        "買方限定 2025 年總能源，不接受其他期間或僅計用電的比率。假設的範圍核對不會改變歷史數據。"
+      ],
+      "proposal": [
+        "Include the 25% total-energy statement",
+        "列入總能源占比達 25% 的聲明"
+      ],
+      "fallback": [
+        "Withhold the claim and draft a denominator reconciliation",
+        "保留聲明，先擬定分母調節表"
+      ],
+      "control": [
+        "Reviewed match of tender entities to the named energy reporters",
+        "已核對標案法人與能源資料所列申報範圍"
+      ],
+      "owner": [
+        "Sustainability reporting controller",
+        "永續報告覆核主管"
+      ],
+      "next": [
+        "Obtain a signed entity reconciliation. If the percentage is short, remove the claim or seek a different tender criterion.",
+        "取得簽署的法人範圍核對表。比率不足時刪除聲明或洽請調整投標條件。"
+      ],
+      "limit": [
+        "No supplier-specific electricity allocation or third-party assurance conclusion follows.",
+        "無法推論特定供應商用電分配或第三方確信結論。"
+      ],
+      "screens": [
+        {
+          "fact": "renewables",
+          "op": "ge",
+          "threshold": "25",
+          "scale": "1",
+          "mode": "require",
+          "label": [
+            "Renewables cover at least one quarter of total energy",
+            "再生能源占總能源至少四分之一"
+          ],
+          "reason": [
+            "The electricity ratio cannot cure a shortfall on total energy. Keep the two bases separate.",
+            "用電占比不能彌補總能源占比不足，兩者須分列。"
+          ]
+        }
+      ],
+      "initial": "unknown",
+      "changed": "yes",
+      "effect": "condition"
+    }
+  ]
+}

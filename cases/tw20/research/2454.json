@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "code": "2454",
+  "sources": {
+    "2454-mt-dim": {
+      "version": "2026-01-15 product announcement",
+      "url": "https://www.mediatek.com/press-room/mediatek-unveils-dimensity-9500s-and-dimensity-8500-to-propel-performance-gaming-and-efficiency-in-flagship-and-premium-smartphones",
+      "asOf": "2026-01-15",
+      "rights": "Issuer material. Attribute the reported figure and locator. No report or page redistribution. Obtain publisher permission for broader reuse.",
+      "sha256": "90596196e2155876167b00263374f917e5515662d3bf2c23db5bae21f5e0c29f",
+      "issuer": "MediaTek",
+      "published": "2026-01-15",
+      "bytes": 103645,
+      "publisherEntry": "https://www.mediatek.com/sitemap.xml",
+      "httpDate": "Fri, 11 Dec 2026 21:49:36 GMT",
+      "type": "HTML",
+      "paragraphSHA256": {
+        "4CC-CA": "cab43caec833e39cfa8e1a9fecc9259b86ac883f282f191a7a0e5140d9754974",
+        "eight Cortex-A725": "c7e2847e2d322bd47ce6031c192ebfcfd6f433429d2f9344bf7ea9d2f2d97131"
+      }
+    }
+  },
+  "review": "The MediaTek release distinguishes the eight Cortex-A725 cores in Dimensity 8500 from a 7 Gbps downlink ceiling for Dimensity 9500s. One question concerns software suitability and the other a permitted feature description.",
+  "rejectedReading": "The specifications cannot be combined across chip models. A peak downlink rating does not establish sustained performance.",
+  "acquisitionLimits": [],
+  "methods": "Use copies obtained under applicable publisher terms. Check the raw SHA-256 at the recorded URL. For PDFs, verify the EOF marker and page count, then hash stdout from pdftotext -layout -f N -l N FILE - with Poppler 25.03.0, where N is the one-based PDF page. For HTML articles, parse UTF-8 using lxml.html, select //p|//li[not(.//p)] in document order, normalize each text_content() by splitting on whitespace and joining with a single space, and hash the UTF-8 result for each unique marker below. Markup can drift. Review substantive changes and preserve old snapshots. For SEC Inline XBRL use the filed accession and the validated context receipt. TWSE snapshot facts are separately mapped in public/{code}.json. All thresholds and private evidence changes are research scenarios."
+}

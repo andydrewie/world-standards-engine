@@ -1,0 +1,194 @@
+{
+  "version": "1.0",
+  "code": "2308",
+  "name": "Delta",
+  "sector": [
+    "Power electronics and cooling",
+    "電源電子與散熱"
+  ],
+  "extra": {
+    "planningMin": {
+      "value": "3",
+      "unit": "years",
+      "period": "2026-11-05",
+      "scope": "Delta data center cooling guidance, lower end of planning horizon",
+      "boundaryZh": "台達資料中心散熱指引的規劃年限下界",
+      "field": "Suggested planning interval, lower endpoint",
+      "source": "2308-delta-liq",
+      "url": "https://www.deltaww.com/en-US/company/insights-stories/insights/41217",
+      "sha256": "66cdc73b2f83264699ddf2d176c8c0dc2a5c5cb108d7335b1e9c70ca06e593da",
+      "version": "2026-11-05 liquid cooling guidance, part 2",
+      "locator": "How to choose a cooling architecture for AI data centers, opening paragraph",
+      "asOf": "2026-12-12",
+      "rights": "Issuer material. Attribute the reported figure and locator. No report or page redistribution. Obtain publisher permission for broader reuse."
+    },
+    "planningMax": {
+      "value": "5",
+      "unit": "years",
+      "period": "2026-11-05",
+      "scope": "Delta data center cooling guidance, upper end of planning horizon",
+      "boundaryZh": "台達資料中心散熱指引的規劃年限上界",
+      "field": "Suggested planning interval, upper endpoint",
+      "source": "2308-delta-liq",
+      "url": "https://www.deltaww.com/en-US/company/insights-stories/insights/41217",
+      "sha256": "66cdc73b2f83264699ddf2d176c8c0dc2a5c5cb108d7335b1e9c70ca06e593da",
+      "version": "2026-11-05 liquid cooling guidance, part 2",
+      "locator": "Liquid cooling deployment starts with a heat load assessment, first paragraph",
+      "asOf": "2026-12-12",
+      "rights": "Issuer material. Attribute the reported figure and locator. No report or page redistribution. Obtain publisher permission for broader reuse."
+    }
+  },
+  "packages": [
+    {
+      "id": "2308-cooling",
+      "family": "equipment",
+      "title": [
+        "Can a retrofit use liquid-to-air cooling?",
+        "改裝案可採用液對氣冷卻嗎？"
+      ],
+      "scope": [
+        "Delta solution design for a hypothetical data hall without a facility water loop. This is a design review of liquid-to-air cooling for a few racks.",
+        "假設既有機房無設施冷卻水迴路，評估台達液對氣冷卻方案，限少數機櫃的設計審查。"
+      ],
+      "authority": [
+        "A simulated design team adopts Delta’s published planning interval for this bid. The facility engineer must also confirm that room air can carry the rejected heat.",
+        "假設設計團隊在本案採用台達公布的規劃期間。機房工程師另須確認室內空氣能帶走排熱。"
+      ],
+      "interpretation": [
+        "The three-to-five-year interval concerns capacity planning. It gives no cooling rating. An air-cooled retrofit still depends on room airflow and total air-conditioning capacity.",
+        "三至五年是容量規劃期間，並非散熱額定值。液對氣改裝仍取決於機房氣流及總空調容量。"
+      ],
+      "assumptions": [
+        "The buyer supplies a fictional four-year rack plan and requests a proposal within the published planning interval. Treat both endpoints as inclusive for this review.",
+        "假設買方提供四年機櫃計畫，要求提案符合公開規劃區間。本例包含上下界。"
+      ],
+      "proposal": [
+        "Advance the liquid-to-air retrofit design",
+        "續審液對氣改裝設計"
+      ],
+      "fallback": [
+        "Hold the design and compare existing site drawings",
+        "暫緩設計，僅比對既有機房圖面"
+      ],
+      "control": [
+        "Signed heat balance confirms airflow and cooling margin across the four-year rack plan",
+        "簽署的熱平衡表已確認四年機櫃計畫的氣流及冷卻餘裕"
+      ],
+      "owner": [
+        "Data hall facilities engineer",
+        "機房設施工程師"
+      ],
+      "next": [
+        "Match projected rack loads to the room cooling envelope and resolve conflicting measurements before approval.",
+        "將預估機櫃負載與機房冷卻能力核對，核准前釐清量測衝突。"
+      ],
+      "limit": [
+        "Leak testing, installation constraints, energy cost and commissioning are outside the design decision.",
+        "洩漏測試、安裝限制、能源費用及試運轉不在本次設計決策範圍。"
+      ],
+      "screens": [
+        {
+          "fact": "planningMin",
+          "op": "le",
+          "threshold": "4",
+          "scale": "1",
+          "mode": "require",
+          "label": [
+            "Four years meets the lower horizon",
+            "四年達到規劃年限下界"
+          ],
+          "reason": [
+            "Extend the demand plan if it stops before the lower endpoint.",
+            "計畫短於下界時應延長需求規劃。"
+          ]
+        },
+        {
+          "fact": "planningMax",
+          "op": "ge",
+          "threshold": "4",
+          "scale": "1",
+          "mode": "require",
+          "label": [
+            "Four years stays within the upper horizon",
+            "四年未超出規劃年限上界"
+          ],
+          "reason": [
+            "Split a longer program into reviewable phases.",
+            "超出上界時應分階段審查。"
+          ]
+        }
+      ],
+      "initial": "yes",
+      "changed": "conflict",
+      "effect": "condition"
+    },
+    {
+      "id": "2308-renewable-bid",
+      "family": "reporting",
+      "title": [
+        "Can the bid cite the group’s 90% energy benchmark?",
+        "投標書可引用集團達到九成再生能源門檻嗎？"
+      ],
+      "scope": [
+        "Delta Electronics and consolidated subsidiaries, FY2025 renewable energy share for a hypothetical power supply bid. No plant or product allocation.",
+        "台達電子及合併子公司 2025 年再生能源比率，用於假設的電源供應器標案，未分配至廠區或產品。"
+      ],
+      "authority": [
+        "A fictional buyer’s corporate qualification screen requires at least 90% renewable energy and review of the tender wording to prevent attribution to a specific power supply.",
+        "假設買方要求企業再生能源占比至少九成，並審閱投標用語以避免歸屬至特定電源產品。"
+      ],
+      "interpretation": [
+        "The 91% TWSE figure covers the reported group and total energy. It cannot establish what fraction of the energy used for a given order was renewable.",
+        "證交所的 91% 以申報集團的總能源為基礎，不能證明個別訂單耗能的再生能源占比。"
+      ],
+      "assumptions": [
+        "The simulated qualification accepts the latest full-year disclosure available at review and treats 90% as an inclusive procurement floor.",
+        "假設資格審查採覆核時可得的最近完整年度揭露，採購下限為含本數的 90%。"
+      ],
+      "proposal": [
+        "Use the qualified group statement",
+        "採用附範圍說明的集團聲明"
+      ],
+      "fallback": [
+        "Omit the energy statement pending scope review",
+        "暫不列能源聲明，等待範圍審查"
+      ],
+      "control": [
+        "Bid reviewer confirms the corporate boundary is explicit and removes unit-level claims",
+        "標案覆核人已確認集團邊界標示清楚，且移除單品宣稱"
+      ],
+      "owner": [
+        "Power systems bid manager",
+        "電源系統投標主管"
+      ],
+      "next": [
+        "Submit the exact tender text and the group disclosure together for a boundary review.",
+        "將投標原稿與集團揭露一併送交範圍覆核。"
+      ],
+      "limit": [
+        "No embedded emissions result, renewable certificate allocation or product assurance is established.",
+        "無法據此確立產品隱含排放、再生能源憑證分配或產品確信。"
+      ],
+      "screens": [
+        {
+          "fact": "renewables",
+          "op": "ge",
+          "threshold": "90",
+          "scale": "1",
+          "mode": "require",
+          "label": [
+            "Group renewable share reaches 90%",
+            "集團再生能源占比達 90%"
+          ],
+          "reason": [
+            "If the corporate figure misses the bid floor, omit the qualification statement.",
+            "集團比率未達標案門檻時應刪除資格聲明。"
+          ]
+        }
+      ],
+      "initial": "no",
+      "changed": "yes",
+      "effect": "condition"
+    }
+  ]
+}

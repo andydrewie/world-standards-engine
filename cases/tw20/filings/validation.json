@@ -1,0 +1,60 @@
+{
+  "version": "1.0",
+  "mode": "offline-original-validation",
+  "startedUtc": "2026-12-11T21:57:52Z",
+  "finishedUtc": "2026-12-11T21:58:37Z",
+  "clockScope": "Shell markers enclosing the final validate command",
+  "command": "python -m adapters.tw_filings validate --cache-dir /tmp/tw20-filings/recheck",
+  "processor": {
+    "name": "Arelle",
+    "version": "2.48.1",
+    "offline": true,
+    "unitTypeRegistry": true,
+    "duplicateValidation": "inconsistent",
+    "secTransformCommit": "99e94b6c6f5ca2ef06a9c2f29b0a4290a7f959db"
+  },
+  "exitCode": 0,
+  "cache": "Published IFRS taxonomy and SEC transformations in an authorized local cache. Original issuer reports and extensions pinned by both catalogs. Four new files provisioned over HTTPS and checked against the first acquisition.",
+  "inputSha256": {
+    "adapters/company_ixbrl/__init__.py": "1884238ac51af16f2005bc0e74087659c4d9447e89c45989beb5dfbcc0515aca",
+    "adapters/company_ixbrl/__main__.py": "b8d405cf14557511807d5986c65a06e44a8b92af82c521b1919f32868fb220f4",
+    "adapters/company_ixbrl/manifest.json": "74b67b64e8e7151032b7ed223b9f2dfd0af64b35b3e7c61402f3a9fca8a35933",
+    "adapters/company_ixbrl/snapshots/tsmc.json": "1dee1b1820279b58351bebb9fa8a987b3e28266b6830f2b6551fa966a767fed9",
+    "adapters/company_ixbrl/snapshots/umc.json": "ace2328187bd99a9c0015c6a27391485c86ee2018fa2abbfefea022310fdc731",
+    "adapters/tw_filings/__main__.py": "39ad4329300915f46bb8a99a8cdf98278968623aae8a54329fe9cecbbf466ecf",
+    "cases/tw20/filings/2412.json": "10c735ca6476e49c558717197c4ba81316c45fbee2d9c0123db6b23e63c6cf6a",
+    "cases/tw20/filings/3711.json": "dd66fcb54b49aa1f62b1e9ec74aa69384826bc1c052e232f8ea8da973cc5d3e3",
+    "cases/tw20/filings/coverage.json": "055a2ae942c998a2a3d10a36121f2bb4ffc4a9b319188fc6d7a5e0b1eca10082",
+    "cases/tw20/filings/manifest.json": "0a83bb92dc7678bcf6e1e305612057887d2995b60834ddbd244443f3596acc03"
+  },
+  "results": {
+    "2330": {
+      "processedFacts": 3565,
+      "reportDigest": "cd2c71eda6a2ddd129e033860dbfc2f22668208fa5ad632befd63bee526bd908",
+      "diagnostics": [],
+      "receipt": "adapters/company_ixbrl/snapshots/tsmc.json",
+      "matchedExtract": true
+    },
+    "2303": {
+      "processedFacts": 3440,
+      "reportDigest": "b2ac7461f51fe0645df4f869614be7c54e6e1b4d7c083d0456da8563a4a14af6",
+      "diagnostics": [],
+      "receipt": "adapters/company_ixbrl/snapshots/umc.json",
+      "matchedExtract": true
+    },
+    "3711": {
+      "processedFacts": 6272,
+      "reportDigest": "310e0b7226eec9701ebccfe7908c619693169e75a9683629735e88e29c078372",
+      "diagnostics": [],
+      "receipt": "cases/tw20/filings/3711.json",
+      "matchedExtract": true
+    },
+    "2412": {
+      "processedFacts": 5650,
+      "reportDigest": "a776052e0bfa073139c62d20c3e086f65bfd133f32fd7c3d7eca36c2cd86a7b7",
+      "diagnostics": [],
+      "receipt": "cases/tw20/filings/2412.json",
+      "matchedExtract": true
+    }
+  }
+}

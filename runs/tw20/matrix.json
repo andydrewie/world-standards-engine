@@ -1,0 +1,1595 @@
+{
+  "interface": {
+    "research/tw20/format.md": "c5d303a82aada90f00d5668a6b7cb8670bab48c17b27cf22d947ba07c239a549",
+    "research/tw20/interface.md": "af7a8db6129bd71ac48b131d3bfdab1fef247488bf0e44b343575f096c1ffa25",
+    "wse/portfolio.py": "a96375cde46411bab829fb62cfc5c34cdd18f5edc2daceda3997691080600572",
+    "wse/portfolio_brief.py": "7d6200f67ab0ec9e22629af7b78a9e1b10cfa5d740d00490cf8fd74e238b9ed5",
+    "wse/records.py": "24c945314d1df5923de27688128d141fe4e92fb97309d159c5cd0b2c03357e6e",
+    "wse/service.py": "db0271e50e42f2a77376b7b8ef1d36f2f1be6de350f9b9d38a25849f1fccefda",
+    "engine/Wse/Wire.lean": "75c032d6a535e37632cc376df5e1785d350633fe3f83508b76895f3990b7423c",
+    "engine/Wse/Semantics.lean": "7987712497bca91db7c2636e8766134e4ec7bbeddd4fa9ca990dbc4b261db16a",
+    "engine/Wse/ChangeProofs.lean": "77ace8e93620be7b5a132100d043abb619bbc2dd1ad689613c86a457e6dcfbdc",
+    "engine/Wse/ChangeTargets.lean": "865708fdc989dc831ae08003f1ee7bf87e194a09f802623eb2aac60fc52c715f",
+    "schemas/records-v1.json": "bb1ad2080da04609195ab5e513c5d3388d9773e0f8e01c339dcf1de0b1c85b23",
+    "adapters/xbrl/__init__.py": "bcaf54ce46376d89eba4cee557ed42237fdebf2a7b894f88871abc6ce86b6382"
+  },
+  "dates": [
+    "2026-12-12",
+    "2026-12-19",
+    "2026-12-23"
+  ],
+  "families": {
+    "supplier": 8,
+    "equipment": 9,
+    "reporting": 7,
+    "operations": 6,
+    "investment": 5,
+    "cyber": 5
+  },
+  "companies": 20,
+  "packages": 40,
+  "unchangedPriorAssessments": 90,
+  "transferAssessments": 30,
+  "matrix": [
+    {
+      "code": "2330",
+      "name": "TSMC",
+      "package": "2330-spares",
+      "family": "supplier",
+      "title": [
+        "Can a local spare enter the second-source shortlist?",
+        "在地備品可列入第二供應商候選名單嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "unresolved",
+        "satisfied",
+        "unresolved"
+      ],
+      "status": [
+        "review-required",
+        "ready-within-assessed-scope",
+        "review-required"
+      ],
+      "comparisonCount": 1,
+      "decisionIds": [
+        "TW-8ad32d8b2051a7282ec0b6293b5eee3b2181ae023a63eef8331294926ace716a",
+        "TW-5531381b42432265801022d61fd9ff5f9db85378379ede43d5c0ee14048e6bde",
+        "TW-485c433bd09594e1480419b292c136f0263125820c180b7c06e93306381904b5"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "a3c5405273e9f7ebfa57a483d14d2b16d2665a43d63923eca5fbdfb3fbac446a",
+        "7e8d39202cc848f6fb5e2311281eb7202e36df87029dd732be695c307024b71f",
+        "06509cb11ef059111091bac57b75de9111323d3b9417dfb71457f663613a7da6",
+        "1494ab370e17a2f78009cc38c5889b64f35eeb1e6eb1ea0e301aa261bb11984d",
+        "6499dba6405fdbf42a8cf26397fb7787b16e1899155dc8982731405697fea8db",
+        "8e7ba0fb39cd7c892f9e8785928abc4c5d4d17bf3e2940f78aca02262459a89c"
+      ],
+      "journalHead": "388c47f142756c4230182ea7cd0aed5733987c97a7dac5456d23bf53217809b2"
+    },
+    {
+      "code": "2330",
+      "name": "TSMC",
+      "package": "2330-tool-review",
+      "family": "equipment",
+      "title": [
+        "Can an inspection tool leave the safety review queue?",
+        "檢測機台可結束安全審查嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "unresolved",
+        "satisfied",
+        "unresolved"
+      ],
+      "status": [
+        "review-required",
+        "ready-within-assessed-scope",
+        "review-required"
+      ],
+      "comparisonCount": 2,
+      "decisionIds": [
+        "TW-44f792ef1b27323c5214746159ce40759a5ac2a7f2dafe167819608460f3e15d",
+        "TW-5f884eb5036166da3fbbe87dcc642d16ae332228df9e507c59917aeeb09cf8d6",
+        "TW-b2b734faaaff40ef3e8dd78e903fd089a6725c981585ecf3d4be741f01e7470b"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "63d0b9340f3c25f6afc9540001cdbdeb13828305e571871f5996bbc706f66a22",
+        "16200a02f5f4723b8520da021a99a1708590fc2d16e29c243fe50258e10269da",
+        "2db301e7851f5e5ee6c0462c42fcda96190641f565733bcb4eef471f4924f0dc",
+        "3c57ad5709ffd00abcb1a4dcdef170f2c075d513f0ab105e0ad8af04518ef98b",
+        "1e81f72a4d8f48e2ec5f42e5cf70d143f3c464e2497b672c4f65c915d446b6b1",
+        "e50ffc8799430eaf0931c18f83897f714d1af509846f1d9fed934923310f6572"
+      ],
+      "journalHead": "0d1c984ffff399c8ba52016151c313f81948206ad974d3d91bfb75776cd73136"
+    },
+    {
+      "code": "2303",
+      "name": "UMC",
+      "package": "2303-solvent",
+      "family": "supplier",
+      "title": [
+        "Can an eight-inch product advance to solvent substitution?",
+        "八吋產品可進入溶劑替代階段嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "condition-unmet",
+        "satisfied",
+        "unresolved"
+      ],
+      "status": [
+        "conditional",
+        "ready-within-assessed-scope",
+        "review-required"
+      ],
+      "comparisonCount": 1,
+      "decisionIds": [
+        "TW-011e8ac0bae28cbb8fdfbcba660b9683a92a2893bf12a60da49e4c64ba64cf2b",
+        "TW-2818ac0316d4a0e640cb1b40c859897ad1968e589400eff6559106540dd46d7c",
+        "TW-f945c6e0823d90135042bc8197930ed11a92ba53ffefbc1578262ccba704dd6d"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "acf98c9a5378eb3bab323a0e9a9f5c54591e65f2371374357c3fe4601fa77ae3",
+        "fe141976570fc5fc8ca0e8884acf6a46c3ec734478df255b64e3586da5b71b4c",
+        "710c2a98374ca915daa403c2cba42c2f367292b2d0dac9f49436edf3bbad825c",
+        "7ad95d83441764e38f9752c16b8ef45dd1132c26132e92456b593ca289569b55",
+        "8123c5389a848b89064197359d0d2e6ee7323b6fa32cbbdb424b5fa1afe25ccb",
+        "3056364a1af6c0d35b272f362f067e9a2da07d906aae11ed32f0f3327f903c79"
+      ],
+      "journalHead": "170183ecc9d363345df54c9e425b5e83376b0f0ec747e534291225d68ccc73d2"
+    },
+    {
+      "code": "2303",
+      "name": "UMC",
+      "package": "2303-energy-claim",
+      "family": "reporting",
+      "title": [
+        "Can the tender state 25% renewable energy?",
+        "標案可宣稱再生能源占比達 25% 嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "unresolved",
+        "satisfied",
+        "unresolved"
+      ],
+      "status": [
+        "review-required",
+        "conditional",
+        "review-required"
+      ],
+      "comparisonCount": 1,
+      "decisionIds": [
+        "TW-ef17f3cf4c0142e6d18af1e89191b8c5bc402a282b887d8aaa3c5c7322ea732b",
+        "TW-a3777b1f1e53d06d06a76c0d939939a013cf4cdfff00e5a5ec8abd32eb3aa228",
+        "TW-6ff7273594ab177417f3483c2c86d2c41a539a19f288dbf6a834aafacf73ff5e"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "10729e16e37259b41e9682acfdf56d410f462c6471b6d1d0aa8b674142a093a2",
+        "3fd2e9e3f1f4128dcb364b129ebaab1963cee475778eb2f72cd05217b275c87d",
+        "615619de9cb092ef175daa67fb5712cf1e3d9dbcbdb2955b2cace9ced193f35b",
+        "4cca36604e27f2b23ee7e49c481a73fe516e00a5ac2104e62939224a128a5175",
+        "1eeb33b9fea4c15187c16d2fd4501ec4c0ba1e69cc7eb3b4752080c18192ba15",
+        "6af47217c48a8944feaa528b9929cfbfb0fb6c87f8c29d575ca7ea0ec32b3630"
+      ],
+      "journalHead": "8e01f5e67f5d126362d74d346341ae67b46c26b7bcbfbfa86da28c93317ba42a"
+    },
+    {
+      "code": "2454",
+      "name": "MediaTek",
+      "package": "2454-scheduler",
+      "family": "equipment",
+      "title": [
+        "Can the eight-core scheduler image enter integration?",
+        "八核心排程映像檔可送交整合嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "satisfied",
+        "blocked",
+        "unresolved"
+      ],
+      "status": [
+        "ready-within-assessed-scope",
+        "blocked-under-assessed-rules",
+        "review-required"
+      ],
+      "comparisonCount": 1,
+      "decisionIds": [
+        "TW-95e9bf75e6d34f7b3d08fdbde9dc0b405445d039fe0833804fe992da47b7169b",
+        "TW-1d2ef1a193d3b3cb012a31cc19aca49e7a394855159a07337bb99fcdf53d76cd",
+        "TW-5c973e96aa7a67132a8909291b0f954e2e14e47ada77af0592c1529fefc73a57"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "8def6e0e0dfa693b13a050c54cf8c839253ff49c20e4bb29ac3516039a446978",
+        "d5adbf87095cb4d845943375300691413d234bad9e111d731f4c131da60b40c6",
+        "3a2446aa3ec42e735cccc6fd77649d1dfdb8b042b2b91b01baeb9d24e5896649",
+        "5dd15e0d99ed963f61d16b4a2f2ce17ba76cfd975ac5d6df8b27e5dc2b1d6bfb",
+        "5d6cf858b56cc8f7a2385b70aeda648ef45aec1f1f7205435cf115d03b8e2921",
+        "9dd6ef9c98161def0ed54911c621c7adf26b2516af1fb1f0763bc511627815c2"
+      ],
+      "journalHead": "95aa01fb93c7a3d173c9618019b7b64ad9f98dd4ae523ea31024e9142b42c225"
+    },
+    {
+      "code": "2454",
+      "name": "MediaTek",
+      "package": "2454-modem-claim",
+      "family": "reporting",
+      "title": [
+        "Can the brief quote a 7 Gbps downlink ceiling?",
+        "簡報可引用 7 Gbps 下行速率上限嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "unresolved",
+        "satisfied",
+        "unresolved"
+      ],
+      "status": [
+        "review-required",
+        "ready-within-assessed-scope",
+        "review-required"
+      ],
+      "comparisonCount": 1,
+      "decisionIds": [
+        "TW-5035f7e222564dd97feaf2e9c0d3cbfda883a5badb148c483977f30f7473ac4a",
+        "TW-5790c5e165f8e8164a8438d16b474da3be16609f411a6ae1dc23758e55318f67",
+        "TW-0933b24f9cebfb663fd96ba2f431151a229449c9f02ca44af16bac4bccb6ca8d"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "33fd3219bf408cbe0dfc119ed98127cf58aa05a01f9807f681ced10792892a7b",
+        "1b134246e6f3753dc5f740a059882757c4c005dd20291c5d67d456e7a0f6620f",
+        "e36f189b0ce285094bd6940d4c5f40d5e198be40d7f9aa9c068813349c8d4051",
+        "64f446802c3293d12dc468bc3fd93ca53caf730ccb8424a1c23970a8a7c83e41",
+        "41bf8e22523ea285e28676b8e2b0cf7ab35c09c2031d72ce1b9212d56bc1c9be",
+        "92440201d3456e02c4d4f1ea544ef8850013fe5bfa4ac732c8220e7a117b5ac0"
+      ],
+      "journalHead": "e257f0255a0c379f440bae717e15fb7699cf0d8593abe88ca47ff1c30f5a87b5"
+    },
+    {
+      "code": "3711",
+      "name": "ASE Technology Holding",
+      "package": "3711-reclaim",
+      "family": "operations",
+      "title": [
+        "Can a process-water pilot enter the capital plan?",
+        "製程用水回收試辦案可列入資本計畫嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "unresolved",
+        "satisfied",
+        "unresolved"
+      ],
+      "status": [
+        "review-required",
+        "ready-within-assessed-scope",
+        "review-required"
+      ],
+      "comparisonCount": 2,
+      "decisionIds": [
+        "TW-2a1dffbf87a47110474d54ead0268536724289a34e4d7291ac55e2d2386e89b4",
+        "TW-d997ddccc4fde8f14cc0b960e72e43aa0228cadf0851604ccbc104f1264927da",
+        "TW-35641eee8869bb308516af9c3182aa50165e16145855708ea163041b973734c8"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "7f98d317a54e2015b0deca20532169d9ad47ae487ae038415c76113c992d4aaf",
+        "53dc93d25aa9c584ed882cd94ed70dcc8a0083055d1f77c38d6e9bbdd95367f2",
+        "86fa0a01b28bf144314835f6668af780de762f5145cd9c9752cd812ce11320c8",
+        "2af68e8640844c75c40dad6ade2c60738e70b109b50ed8698407d19eb0973775",
+        "84318bc5ecd5ad51dd221fbd33427168127a8d4706c3ae9d68841227e05590ad",
+        "331753d6feb589cd006b7ee1237a07cbfc38b32af8b3fc081fb17e542df9245f"
+      ],
+      "journalHead": "567b55408965b6489755fdea92a7d22174363b573eb47ded7a9d7c972437a312"
+    },
+    {
+      "code": "3711",
+      "name": "ASE Technology Holding",
+      "package": "3711-refiners",
+      "family": "supplier",
+      "title": [
+        "Can the sourcing team send one refinery register?",
+        "採購團隊可提交整合冶煉廠名冊嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "satisfied",
+        "unresolved",
+        "unresolved"
+      ],
+      "status": [
+        "ready-within-assessed-scope",
+        "review-required",
+        "review-required"
+      ],
+      "comparisonCount": 1,
+      "decisionIds": [
+        "TW-725c2a373494de8649fbc335eae131ea10ce39ce21f29c2de1db2c21d87fd4b4",
+        "TW-79a97e62297dbf70728a0ea2a8b91f2d8bc9268b6ac89793dc3352edfc26a88f",
+        "TW-91aeba3fab7ea2fa56a3989415598b40072f0b60cee25ceaf53adc0428361fe2"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "f27fb3ee039bc93222330816dbf86b7e451ed450dd3539467cf2187af23f6e9b",
+        "8e0e08c614c5ad9044de80f4039d1e85ef2c933a8ae8adf86b4ca56cfd60d022",
+        "1f662d189751df30f8f8b6c8eb20d0a2495ad7ec84b4b1412f1698f2f98c696b",
+        "919c28e10d8dc0d7a7a144e88c922c960fd59095c49c7b8ee079b9b762f32a98",
+        "550df83488156f47bbdfceaf0a552bbe3d0bde41d68075f3b6fc925d1244332e",
+        "b9887ccdbdaf36bf6c5e510b5a1a94473e26c1af31acbb0392409a3d855816b3"
+      ],
+      "journalHead": "0ec629e012fbbfbf778f050e88abba04f75943aa8031f46c2f14fa7ab5b8956b"
+    },
+    {
+      "code": "2317",
+      "name": "Hon Hai",
+      "package": "2317-camera",
+      "family": "investment",
+      "title": [
+        "Can the parent reserve funding for camera assets?",
+        "母公司可為車用鏡頭資產預留額度嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "condition-unmet",
+        "satisfied",
+        "unresolved"
+      ],
+      "status": [
+        "conditional",
+        "ready-within-assessed-scope",
+        "review-required"
+      ],
+      "comparisonCount": 2,
+      "decisionIds": [
+        "TW-bf29db10d6a896ef07a0eae9634f74b35143719aa6b5867446c8b2d98e7a124a",
+        "TW-b9728ea04f5fe144150e5f882a16ec688f5b4dc097996b1ff71085da591bff45",
+        "TW-7780493d7a29bc8db5383f4acc0118c36a21bbd645084552648cab0231c8838c"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "01fd443f20024b6217f30918874ad1ca7782b5281198be380a85b003e06ab6fb",
+        "5fe9c9c4eabebd0cd91e43db235f2a1ae841842c7d72b98fef8e9c27460506d8",
+        "d1fafb6170b069de7d8416575f85f7d9105eaf1a448e5c9bdcc25ed59db056bf",
+        "d74cba485496ee72feab19d8086c1fa2c7c3d38fbc4aa4d60a57511edcf8b886",
+        "375c4382d9813c4e6d657b21466baa27ab760282615c1a6674e21302f41f74cf",
+        "36fff86dd6b3f34f2e49c4e1cc8fd3cac137e0eb1ec6240a54993d629553540e"
+      ],
+      "journalHead": "173defb0f3ec5d790d86accd4ddf9d43dd2ce97ed864af9beab65bd2fd517f76"
+    },
+    {
+      "code": "2317",
+      "name": "Hon Hai",
+      "package": "2317-simulation",
+      "family": "cyber",
+      "title": [
+        "Can partners share a hospital simulation workspace?",
+        "合作方可共用醫院模擬工作區嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "satisfied",
+        "blocked",
+        "unresolved"
+      ],
+      "status": [
+        "ready-within-assessed-scope",
+        "blocked-under-assessed-rules",
+        "review-required"
+      ],
+      "comparisonCount": 1,
+      "decisionIds": [
+        "TW-6109dcd4f5c8e837f6e68097db509302698ddc773b3139a2cf87373f532cb140",
+        "TW-7cca152712408e7607fe1228663d2413c8e9f113df3537f7cca5ce0c23f255fd",
+        "TW-f1102a0b985e7d4c25b4c8029e3539ce8debaf81f035ea354592838a9c094a0f"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "a8f66382c94e27db8b69a889459ccf59b36a13dec66c0115aeff90f2e453a395",
+        "dd0060f354b1622df4643ce8bfa29780c73ef9cdff8f5d91f382e9b39774c563",
+        "4d6aa33c8a5f6582508d6bd3dbaa37f18b0732fcb104d6edf5860028a031d5b7",
+        "cc904c3cb8dbdbe639d9098b3342d0b8254557d5d44e0c66551fd2dfb5bd853b",
+        "3f1e18a58095ecef8a40d8365b744b0a9468b777c48196157feb456fd91470d9",
+        "fab8e6b3833aa0e7c052896140ac04b9083ca486e8ee9ff7a83c6af600ba9b1b"
+      ],
+      "journalHead": "2666a7ba55dbe58e23e569dce31949bae6814e136fceff9e67ecd94696d60a57"
+    },
+    {
+      "code": "2382",
+      "name": "Quanta",
+      "package": "2382-energy",
+      "family": "reporting",
+      "title": [
+        "Can a 58% renewables claim cover all energy?",
+        "58% 再生能源主張能涵蓋所有能源嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "unresolved",
+        "satisfied",
+        "unresolved"
+      ],
+      "status": [
+        "review-required",
+        "conditional",
+        "review-required"
+      ],
+      "comparisonCount": 2,
+      "decisionIds": [
+        "TW-ed7b856c8210c3bf586e65a3d32643c633874a8c3ec4bc5e2f45a8510bffa099",
+        "TW-1b3293a1466c7351cc567f5792335a44fce86629be193967ea6df9f4f66d6ca2",
+        "TW-63cc452953b169fb901af23297240b87992cef8e6e53f2257ed0467d3eb1332b"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "03056ca6c36a65bd4fb4f36122b42f74ca273a4663f84e2653a7d7efb0008822",
+        "812378d8ade4e49b6680b0e8d7f8ff227f952dfa08a01b8a2727e003e2d80c1d",
+        "69120f95262a4fa3c0928f3ab5945562f4439c687e4e28311df67107590599d3",
+        "39fdc97444456ce25a5f94cf087028137c4f0ba6d0502cbb02e0691c846971ae",
+        "1bd882fb81005df1ef9d3a8c617800a10e17878d22160235c26188a99f5ec2df",
+        "e1f56cf92d4a1be9691fc798e6e98b6f88789b335a31aa4be02932fa9d61b9b2"
+      ],
+      "journalHead": "a88921294232ed0e22314b4f8b8bb0c61d65281da2aa056d694c53a40dc8a8f5"
+    },
+    {
+      "code": "2382",
+      "name": "Quanta",
+      "package": "2382-minerals",
+      "family": "supplier",
+      "title": [
+        "Will a 160-case follow-up cover outstanding mineral forms?",
+        "160 件追蹤額度能涵蓋未回覆的礦物表單嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "satisfied",
+        "unresolved",
+        "unresolved"
+      ],
+      "status": [
+        "ready-within-assessed-scope",
+        "review-required",
+        "review-required"
+      ],
+      "comparisonCount": 2,
+      "decisionIds": [
+        "TW-4ff25148be2701cb875e74d37249457edf5f5cc4792fdc3e86d8f4eed46d2764",
+        "TW-7e0949a42f67c848a8a7ae6841f72376ce04ad82e517ecec448f535fef228b8d",
+        "TW-ddcddc5f62390f97ff1abc06284726e8e708033240d4955d9fd9e40c7afce690"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "9b346954bc768a256574098e149aa521ff3c09a920e9b497f2697755ff5859ae",
+        "2f7ca370971d83f8db63a83954ce63a5b928111dc6beaf729f467878264a4bdd",
+        "cc34717117f191019f4c96114f9655c489d8f947a46cd8545da80ec0f4700193",
+        "72985b277ec43305f7dbd164d5349758234d73acdb4d084f2f3c51fce2131e06",
+        "dde58b5b8263b115bf5dd75379adaace3e397312d3a01ff5473408067310ce59",
+        "9bd795640962567712fecf1d571981133b611741f0132cf42de0e8a7660c4697"
+      ],
+      "journalHead": "325131c356cefdf44bb2355998585b63df644f234a46ffbf4b69139daab45a7f"
+    },
+    {
+      "code": "3231",
+      "name": "Wistron",
+      "package": "3231-inspection",
+      "family": "equipment",
+      "title": [
+        "Advance a defect model to shadow inspection?",
+        "缺陷模型能進入平行檢測嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "unresolved",
+        "satisfied",
+        "unresolved"
+      ],
+      "status": [
+        "review-required",
+        "ready-within-assessed-scope",
+        "review-required"
+      ],
+      "comparisonCount": 1,
+      "decisionIds": [
+        "TW-16467d3f90d6aef0c8b2409a1ff75cbacc867845ebfa28e7f337de863ff996a5",
+        "TW-96032eef3839bf57c138d334f1cfce250ec645491a266e1c3614e8c9dcf7baf0",
+        "TW-0494c9f14a9e006e8173d9cbbcdf3bcab6b5ea8ac095b9325065eef2631e17ee"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "91f631144367e962b4cf30cdacd920cbb532f1be51e6b25db970aacf709787cc",
+        "9479850655c07eea81990eb7406fc1cd176d909781553958306cf7cfb2b8717a",
+        "5c86bfaada02e4a19c8ae9eb5d9a061129d57869cd15851df2b5277e06db47a6",
+        "bcd2b3568baa5ba346ab60791fc40e4cfa40cd0d989a586782ae80d5eceec75c",
+        "b3cf8c404a2bbc74e6630ab12be3d7959e39113be4c480fc6da29b9c022878ca",
+        "96a0049156384ce305e4784d0aed574fc486425c8136fe04d9c6ab5361a62998"
+      ],
+      "journalHead": "75de6c963d3068af95f38e0c3e81cd5caaa1dac902f003ebb50c885fc51ee914"
+    },
+    {
+      "code": "3231",
+      "name": "Wistron",
+      "package": "3231-twin",
+      "family": "cyber",
+      "title": [
+        "Outsource support for the Fort Worth digital twin?",
+        "沃斯堡數位分身可委外維護嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "satisfied",
+        "blocked",
+        "unresolved"
+      ],
+      "status": [
+        "ready-within-assessed-scope",
+        "blocked-under-assessed-rules",
+        "review-required"
+      ],
+      "comparisonCount": 1,
+      "decisionIds": [
+        "TW-05319f316a599e938a1a6f339c82f854a87a023f7b83f8eba5c572fc8fa38049",
+        "TW-f4f9d1236e0395f50a3c3511428c63a786e2420bf2b0d53378c55156c9a51292",
+        "TW-dbd280436da6dc3b9a795bc1a63a453b5d7ea13c78215a5e664e9c7fc2f400cd"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "b00eb71b28236a70700209681c796bc135d52018eb89a3ccbd6795e57cfff936",
+        "1300aa6f2de4461338e7e72227151052005acd62ed3cbe19cfa48ea44140a1a9",
+        "28ba4e0dc80eaf9b70d0d85842c1398c9a37a9f6513cac4a857dafc9aa808edc",
+        "1f04ca820317f916f82caf55981e311d56998bf6eb339d4fa36068edc5063b08",
+        "5a28f6da21add7791bea4ab00b3890799f9396e0cc048824d91afabd4d9bdc6b",
+        "20714d6cdc346c2f9a5ed7cd10a0589cd357d3c58988f6079422bdc5468318fa"
+      ],
+      "journalHead": "eb2532c79a557af90aae84f91e6eb339fe8adbf5a37be86fdf7377f33fd134a8"
+    },
+    {
+      "code": "4938",
+      "name": "Pegatron",
+      "package": "4938-radio-bench",
+      "family": "equipment",
+      "title": [
+        "Reserve a shared test bench for PR2850 qualification?",
+        "將共用測試台排入 PR2850 驗證計畫嗎？"
+      ],
+      "transfer": true,
+      "control": [
+        "satisfied",
+        "blocked",
+        "unresolved"
+      ],
+      "status": [
+        "ready-within-assessed-scope",
+        "blocked-under-assessed-rules",
+        "review-required"
+      ],
+      "comparisonCount": 2,
+      "decisionIds": [
+        "TW-b2bb59b32c93afb0b1e22ba1bd97d70872b3356d95a74cc2befccd1677be040e",
+        "TW-bb39a6dbe531a2ef1a3a04c301061c87a229a47524c11de7df12c100c90fb31c",
+        "TW-b7141eb452f44c5e48bca3d9250ccc477aac9257f2968675ccab48d88a9c239a"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "d6e2964846706a7e8c36717c6e6f91d013e5ae18797fd4a2bd21bfb9225b56cb",
+        "9f21c728766465d01cc93ac7ff77ceca4a325552d84df5d3d8f51f22e953338a",
+        "c51d5ddae08846c199d5819ea7f32fd591f62f05ac4a78c2d01e2948005abf77",
+        "b10e3bff2a8e9274c9ca08c795866ef4f7871711e48858e7e65c4a0cb7aac543",
+        "1f2aab5e1588f7977ca84bc81b8eb1359c5f063a85fd3f32ecfe3d0e51eba12c",
+        "03c80f83383fd0e1297338147cd4c908bf9a078c04ef6575f60e09c19a740445"
+      ],
+      "journalHead": "5bcaa31906274f7a9fa065fbc98708a12a436ee14664abf39ce275ac037f0b51"
+    },
+    {
+      "code": "4938",
+      "name": "Pegatron",
+      "package": "4938-demo-claim",
+      "family": "reporting",
+      "title": [
+        "Include a PR-1450 power result in the energy brief?",
+        "在能源摘要列入 PR-1450 的功耗結果嗎？"
+      ],
+      "transfer": true,
+      "control": [
+        "unresolved",
+        "satisfied",
+        "unresolved"
+      ],
+      "status": [
+        "review-required",
+        "ready-within-assessed-scope",
+        "review-required"
+      ],
+      "comparisonCount": 2,
+      "decisionIds": [
+        "TW-724f32af7a8d1396b50b8d810d4f626f9e05a07c1c809bfda921c4cab5aa7bd1",
+        "TW-34372ffa6adbaf5dc4dd5d2cbe0ce02ddee7f0bb0bcce6b8e73bb305169f5ad7",
+        "TW-cc3606d65bb27520e450cf71647fa9671e57159bc26f37b7ca62a9cf38084ab4"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "8323f9ea9af703388a4da083d7d1e0920c6a13708ee07d37cf69115687222f35",
+        "a6178991795f623ed384b3e5d3ab660ce4e104be9bef0219c23e02acbfa733da",
+        "c76140611e78c217cc605f0dd3b7aa11f0dff5c96aaf0d9939af2989ac2aafce",
+        "55a05189d986fef9642759c80d03256d25910d9cdd6f13fca5eff706bd147d34",
+        "02af3d6cedeef1d5f1220bbe66bfe18fa1a9d8b3fce26ab3cf1358b5ad59c7be",
+        "d2bc43ac75ae0e041bc0816d3800d260fcb169c1310d7ef8ad43f05ba163081e"
+      ],
+      "journalHead": "9ebc4d644de834a504fb9839c6a6ef8650056d022aedec8b127f3fc300498623"
+    },
+    {
+      "code": "2324",
+      "name": "Compal",
+      "package": "2324-audits",
+      "family": "supplier",
+      "title": [
+        "Keep the supplier follow-up sample at 25?",
+        "供應商追蹤樣本可維持 25 家嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "condition-unmet",
+        "satisfied",
+        "unresolved"
+      ],
+      "status": [
+        "conditional",
+        "ready-within-assessed-scope",
+        "review-required"
+      ],
+      "comparisonCount": 2,
+      "decisionIds": [
+        "TW-61069d2a1f122bfb8f0d8fe972072a19e13107fbb81b6e708fbfe88e6ebc6955",
+        "TW-f4b635bd4b50a45a835823e663c6daf7a45c1530aa45b71496f1f3503a684199",
+        "TW-0823d22a118089198524a9257671a9d3c81f9a1980c5c4a556a4094809d7e9d3"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "9cbab2034bad4d89a45a7707be5101ebcbbae46a0800b3fbd3b043ee7b2327bd",
+        "2dde4ee0658fb1730333ae475473c67e1ddc106d953482c60b04b1cd6b614d0e",
+        "f6f7100ed315152206dd0741e14f1dea1577385e463ea442c948eca48e5c85bd",
+        "7db39d89b93545fe483b3681c5dedbec7a0f301e80525c077bb5a916dc17a838",
+        "9ac8c12552ec06444f9744412b07d4618b2657fa6cf2a07576868a93b6f35679",
+        "66362c8b9947eadcca8943507b94aad4d74179c5194a75e7f5b461e26cbbc735"
+      ],
+      "journalHead": "cdd354bfce323ee68cf1c6e046e4ac371a7698c068bf7e96ca7254142deb273e"
+    },
+    {
+      "code": "2324",
+      "name": "Compal",
+      "package": "2324-water",
+      "family": "operations",
+      "title": [
+        "Add a cooling shift at a Kunshan assembly site?",
+        "崑山組裝據點可增加冷卻設備運轉班次嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "unresolved",
+        "blocked",
+        "unresolved"
+      ],
+      "status": [
+        "review-required",
+        "blocked-under-assessed-rules",
+        "review-required"
+      ],
+      "comparisonCount": 1,
+      "decisionIds": [
+        "TW-934365472a1a4baeb8d117ec3d3b4a65bebdf5c41a267f2bc72e2ef3eb0d77e8",
+        "TW-16eb6bda969c3a83a09ec310f3caa318e834e3b050ee2fd2e2fda34d93fa69ca",
+        "TW-cb93614a224d892409a6145dc78ce6fa7d1af3180b7f852b9d5ac968e9ae4973"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "4a86e46d3bd383d018286c89bc3e9d9397853220954b33c5534e36ddcc63cd39",
+        "f9914319086628665171eb09611c5784154256d33ef8a0b27b46763d8a86da6b",
+        "9ffd64086840a1037487d50bfd2e6fa1a02512c649c8164fef726ef3d781c3b1",
+        "ee25bda675c91d2a68fd5c102d4842ff8e1b7ab779c036d30c61799316cdcab3",
+        "e16d0e5232755c5358a6ce578cfb1741bfc6efa995b046396d5f6cf1b08a93ec",
+        "c58dcbd3f99d086d54c1f9ff1da6f189bae3d5cb72d56a61dbc50cfaed104e42"
+      ],
+      "journalHead": "bb16bc7d815e285f027c7542a4644ed7ab8503d43ea4086f4c82075c7e818c76"
+    },
+    {
+      "code": "2308",
+      "name": "Delta",
+      "package": "2308-cooling",
+      "family": "equipment",
+      "title": [
+        "Can a retrofit use liquid-to-air cooling?",
+        "改裝案可採用液對氣冷卻嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "satisfied",
+        "unresolved",
+        "unresolved"
+      ],
+      "status": [
+        "ready-within-assessed-scope",
+        "review-required",
+        "review-required"
+      ],
+      "comparisonCount": 2,
+      "decisionIds": [
+        "TW-a526c218847f1fb05f19cfed2dc5e1ce4c438d6b15fae3a5e76bb1744cf912bc",
+        "TW-421fe1056000c3532c22630d2500acd1f87deaa7c3fc30956bb6c3fea8bc46dc",
+        "TW-5aa2bccd59e5f6ac75dac48590ecdf6aa1f35b8dbb4ecc75fc71edf40b134a15"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "7efe2c348e6cfb71b5099bc9d01383e1a9eff76be85da5f6fc3bf2325ac466aa",
+        "930ac11c4a76598d3c493e2190aa1315905adb55b964d8d423864e353137bbda",
+        "6421c21c4479538da6bde4e306fb1f7356482d2b3757bcf1c98396afaef936c0",
+        "0b7a5a429079891c7f27c4bf3cbd0a61192bfeb774e3ec16ef64a3c518a2765d",
+        "62ac5af38bff2d4764f3bdfaa995495a235b15a745be8de682d270d085653486",
+        "33a8d7668bc0b305471c144418617ba6c60334be548048caf357ba11afe8e82e"
+      ],
+      "journalHead": "0022e928cd7908ef82ec70471892066da8fffb757ee4db7d7131c1ef97129125"
+    },
+    {
+      "code": "2308",
+      "name": "Delta",
+      "package": "2308-renewable-bid",
+      "family": "reporting",
+      "title": [
+        "Can the bid cite the group’s 90% energy benchmark?",
+        "投標書可引用集團達到九成再生能源門檻嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "condition-unmet",
+        "satisfied",
+        "unresolved"
+      ],
+      "status": [
+        "conditional",
+        "ready-within-assessed-scope",
+        "review-required"
+      ],
+      "comparisonCount": 1,
+      "decisionIds": [
+        "TW-a9334b4d05bf491483a35b11b4aa52b7ef859ad81b6f82e8b65fb4fb16c63606",
+        "TW-bfe48a5590717ab6311f9430c357d4dc949304560064f84f5ae41776ee2d126b",
+        "TW-f5aedc225725ba4587bae5ce982b7cebb171bb6956a2b48b679f9840cccd4d31"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "71dcf634e026d322bc98634c84a5c8461f49c33cd9be61c6e737eec03201cecb",
+        "9e2c8a201f733b0edf3124ea85d9016e1b847d470aae3936669d7160ad9a97dd",
+        "4811dbfb6acc93a02bf9731a2c87e0125bf996c1cf87564d990568c08c5715ef",
+        "6932130989c42087c03ab9c53aad0537d3a58f76e643dad4d1c07734ec3051bb",
+        "093e7b7b50e3685a201e52b9888913f9a3cf6eb6aeda2b5d195035eac7c1e9f0",
+        "9697b10bb27a51f22154a6393dbc85b7bf6782a8671f7b5f0709f282b332d233"
+      ],
+      "journalHead": "12687e8961d64dc137de165daae54a9bf307c6bb4b9e913600b710a1186c6f9e"
+    },
+    {
+      "code": "6505",
+      "name": "Formosa Petrochemical",
+      "package": "6505-naphtha",
+      "family": "supplier",
+      "title": [
+        "Admit a new naphtha supplier to the bid list?",
+        "新輕油供應商能列入邀標名單嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "condition-unmet",
+        "satisfied",
+        "unresolved"
+      ],
+      "status": [
+        "conditional",
+        "ready-within-assessed-scope",
+        "review-required"
+      ],
+      "comparisonCount": 1,
+      "decisionIds": [
+        "TW-b0b54880830ca3de4890af95d0832118104dc81de8d37d979d581e6f335d680e",
+        "TW-c41b4dd97b7ecf773d3205e826c3294abcf628b27644cc7c0eb9bd489ade8f37",
+        "TW-c616995f9203c1f260b0058d8d80ae904ed0096849429b742ce88fcf0be92fd8"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "3108d2e71473c83892d81bb79a75e3c396cdc2ec2f7b688176863858c308bf82",
+        "230275e3ece3d596cc755587e0e8b94ce6f8221456e7973e5db31d4e61f3ef5e",
+        "886ab20bcef432749db05ac4b6b4f4fdeedc12feb041b8eaba8c1d29187794db",
+        "dd169890eaa2bce1c2b43d47ae64ab36efbc0601d00c6870f8c2a050e44289f1",
+        "2dad187f0007ab5a39929760c8b4f64da6e49cd633dccd681c8e14b7dcc8c2f1",
+        "14a7d0a368d93dc327b0cf8aca02336d35e4dad8bd57d5561789aa79ec3d553e"
+      ],
+      "journalHead": "5ec8d6ef31507f7cdd904960ae36f67e7a5036f95bde34fa2cfa127d7d2ccc4c"
+    },
+    {
+      "code": "6505",
+      "name": "Formosa Petrochemical",
+      "package": "6505-oiltrial",
+      "family": "operations",
+      "title": [
+        "Can a 50-tonne used-oil batch enter the trial route?",
+        "50 公噸廢食用油可進入試運轉路徑嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "unresolved",
+        "satisfied",
+        "unresolved"
+      ],
+      "status": [
+        "review-required",
+        "ready-within-assessed-scope",
+        "review-required"
+      ],
+      "comparisonCount": 1,
+      "decisionIds": [
+        "TW-74447a6f6be20609fa9c474cd5cc8c639a3d8d80749e9688d43c747933b8d60d",
+        "TW-abfa110ca51f2aba58c44ee17c59a4a6a3cd6ed670b96aa60abadf437f5c1d6e",
+        "TW-6227b3cfec2da97f9978b4bf7c239fb7a16562b05bc80ad0a9b159a617b5414d"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "7556844e7a0e21efb7b3c842239d7fdeb4b94e45f51b4667046afcd9d4a76b95",
+        "3cc995a487dec4aaaa55798e1518f627bd70e948190c537cbe90e4595ec22651",
+        "ecc1b20888450eab75b587f36fd61e2a0b465b378925d0180f130a04d4b6270b",
+        "1a953b587890d977d8731f3f6e647fd7a21cae6e23ae43e2958392fb1b25be4d",
+        "9b1fd2593d5c2c850d8691620c2c020dc66a478ce427654b389c11869cbf9ac1",
+        "79aef7e0c20f6309428e6dd544e3ce7a7552acdfd663c2999c82354202d32925"
+      ],
+      "journalHead": "0029cdc806a05f07addb34e6c34b9ea1b90535b2e91e9c34d1cca024fdd9162c"
+    },
+    {
+      "code": "2002",
+      "name": "China Steel",
+      "package": "2002-stockyard",
+      "family": "equipment",
+      "title": [
+        "Can a new inspection unit cover the indoor stockyard?",
+        "新巡檢設備能涵蓋整座室內料場嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "unresolved",
+        "satisfied",
+        "unresolved"
+      ],
+      "status": [
+        "review-required",
+        "ready-within-assessed-scope",
+        "review-required"
+      ],
+      "comparisonCount": 1,
+      "decisionIds": [
+        "TW-00417fb78d7be2bb862e813ba93a232298bbf13d313525b84bfabe58502db47d",
+        "TW-e7d57ba3eb2beddcc37aa5e1da673d4f497e0da470666f64d5058179e2b32160",
+        "TW-aca6e5bf8fe3cd00590cd0a6fcf9a15204f4e1bbd140dc81427020566d42cfff"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "b9fc997b9ecf9a37f66daf508b3994bd00a78e1c2e6115f8e91d0a306109ef58",
+        "07d8f9c3c65a9c6bc514854d05caf3a35421522635e041e5a44ba19705a58695",
+        "7cf638790a98a9bc8c90dc1e158eed45ce99538d27adadaf11073300392084f7",
+        "930e920ee150a028041ee666159facf17e7a4cf1dc92b139bdc55ba01dea9008",
+        "31f96ec72cbf4d41248c92d88c8aa2784176e25e69e0f0cac2a0a91878a0b89e",
+        "8ba28b4a14b0f37e34ebe9e9d0a0d2d2f719e789f4e4ffe1f2b5f561bc4f9521"
+      ],
+      "journalHead": "73527a7a19dc05cfad72c703841ba0c624c631ebfaa3e24527a78219a1cf0c9f"
+    },
+    {
+      "code": "2002",
+      "name": "China Steel",
+      "package": "2002-capture",
+      "family": "investment",
+      "title": [
+        "Can the fuel-cell package use delegated approval?",
+        "燃料電池分包能採授權核決嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "satisfied",
+        "unresolved",
+        "unresolved"
+      ],
+      "status": [
+        "ready-within-assessed-scope",
+        "review-required",
+        "review-required"
+      ],
+      "comparisonCount": 1,
+      "decisionIds": [
+        "TW-50257b85f02c673ed6893a0128c690907a1dfeb349e6b2fff280bd1fe2bd2e82",
+        "TW-51e68f9ce332ad554b8fc4fca49b2939ecdc443608c43a51073de9348243c553",
+        "TW-0fc2cb7bc270c8f0fdafe64f6f995812e8a76290edd542c824722223856e941a"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "fee2db2f623eed5a676f60e2acea56bdb06a4b262e3e8dffc532bf46033046b0",
+        "27213506e56452ece36fff0fc2c300163bf1848a41f429796c684f199b52e3cf",
+        "0eca7de19b0817d8f43e47bd65e35a6728dc7a30ce0c52ff5562105a506c3eb2",
+        "991d1f2bae7990006e2bb8c9f36e44530ef3093783487ca1a95256236b8eaa5c",
+        "0e466058889078253c7ee193e00aed61b3f20a622b37d21eaf5ab0559c5b9198",
+        "3fbf192c75aa0c62ff0ccc20a6ee5c614d2bdd2684f23c96b3d7fc2e12757fb5"
+      ],
+      "journalHead": "2b2fa0d6888bc6f8c26e10897ec916beda89b54791afb94eae515d9b1a0942c7"
+    },
+    {
+      "code": "1101",
+      "name": "TCC Group Holdings",
+      "package": "1101-daka-window",
+      "family": "operations",
+      "title": [
+        "Plan a ten-day Hualien waste window at DAKA?",
+        "在 DAKA 規畫十天花蓮家戶廢棄物處理時段嗎？"
+      ],
+      "transfer": true,
+      "control": [
+        "unresolved",
+        "satisfied",
+        "unresolved"
+      ],
+      "status": [
+        "review-required",
+        "ready-within-assessed-scope",
+        "review-required"
+      ],
+      "comparisonCount": 2,
+      "decisionIds": [
+        "TW-aa95c8f9973be9caaa96d4df6f846b44b61f5e1e09d8922c8b8ab43b79e52221",
+        "TW-786adb4664bc3d0640a979768d7d60b63a32151bd2dcc7d03d42d8429df51392",
+        "TW-430b8acc52535b62471fd4a87afbd9e4f97f007262470a1eb909d29075175505"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "63ea616ff5de32e95510ed574b4e386db2f06464791a9569ef65133c33db19b0",
+        "5406513312cb2c0852e6ac64af1f036bcc0e63d11bbf7c9ad978e9b903c2bfc7",
+        "1af4aa5ed2487b22b8369766ecddbe52a46073d30aa74174081b6260365b5b2e",
+        "3cb2cf2f82df1793ee361427f185b636cdf5c96e52535ea0b5c0740b5676c494",
+        "821c4f70fb83f6c0a622909b7c1f7ce3d5d77a5f0fee6d21e361311d96b9a6d2",
+        "b6407f8b625d327b774283bd3f8ec4d4ca6d5233664d46e6d4cac66ad45f5a83"
+      ],
+      "journalHead": "b677b6d00bc163cf2d4d7c1cd951d63924a9e1892bdf8e5d587d747622e15e62"
+    },
+    {
+      "code": "1101",
+      "name": "TCC Group Holdings",
+      "package": "1101-storage-dispatch",
+      "family": "equipment",
+      "title": [
+        "Test a common 6 MWh dispatch profile at two plants?",
+        "兩廠可測試同一套 6 MWh 調度方案嗎？"
+      ],
+      "transfer": true,
+      "control": [
+        "blocked",
+        "satisfied",
+        "unresolved"
+      ],
+      "status": [
+        "blocked-under-assessed-rules",
+        "conditional",
+        "review-required"
+      ],
+      "comparisonCount": 2,
+      "decisionIds": [
+        "TW-ed61ee1d77896be55f2f6045d2e50cf676417c1fb12aad6d242aa00e4b0f46e0",
+        "TW-900ce96a8b0736ab4c43ff212c8672ef0cbfa3126cf1f65c1dbe73cf5e15b31b",
+        "TW-2606443b2431f1fddfea0113c5033648a7fe910099a4ac4cf8052ce9ae6bc87b"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "fb09d0159941be99dde7be2eaa73225ec68953de82e550bc75713399915e1051",
+        "63f5962fc9613dc44f5c77a8af71396c2156c57de9f31cd98fd8cafbd03d9a6b",
+        "3697509cde935b61ed43782a8d4846353e512015fa5dab2d117c6a60ddcbc7fd",
+        "afe5492ced9a92dfe3eca5059f9cd464559d2b94968dabf750f26d92db9c1fa7",
+        "7ef94624daa39ecba888d2d5273cb409ee588c04dae0707d548e0ddf9b30edcc",
+        "d09ea13c51629638e0f3a4e7f0179152f0df6040935bfbfcdaab95e7109ceeaf"
+      ],
+      "journalHead": "f0485bbb989a5a4113face4b0e06eba56f1ac9a0e3cb0850b61b656cfad51b73"
+    },
+    {
+      "code": "2603",
+      "name": "Evergreen Marine",
+      "package": "2603-biofuel",
+      "family": "operations",
+      "title": [
+        "Include an Asia–Europe green fuel allocation?",
+        "可納入亞歐航線綠色燃料配額嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "unresolved",
+        "satisfied",
+        "unresolved"
+      ],
+      "status": [
+        "review-required",
+        "ready-within-assessed-scope",
+        "review-required"
+      ],
+      "comparisonCount": 2,
+      "decisionIds": [
+        "TW-2528c52ab9a203cf09272bd1bcce5df975fc1357db64756283736c614545265c",
+        "TW-baa882937a7f82ccc9041cbb44ceef2dbbc211efbed9b1c3f3647782ed672889",
+        "TW-2d8812104177ad27ad955256755b1526302bc2c8a3f93720039de373f1581761"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "7d7a025dc0d4f2710d99dae8a448aff84e07db8667ce012c8a457cec47aaa3a7",
+        "64d0b784b12c646b463b2052f965ddc34a0a8aed80702ede39a60fc8b0c859ae",
+        "793813708f88eeead1ae0ea521f6d7dda0413885497e995df9ceb0c72de39f18",
+        "140008ff6007ea5e01b1163510b96c8527d0a65caad9953130b141c07b255397",
+        "fbc5bec4b84703b1de78e04e2d0814505f1ee0be87256aa840d870e2b09af88a",
+        "057bb125d70fbbebd41d0fdd8b493d017b8ffa4d12a49049660cf88e31ead8b1"
+      ],
+      "journalHead": "74d26d995e60504f41f0c4f7263fe0fec917160eb1752d13a08f54d494945172"
+    },
+    {
+      "code": "2603",
+      "name": "Evergreen Marine",
+      "package": "2603-training",
+      "family": "cyber",
+      "title": [
+        "Move security testing to a training vendor?",
+        "可委外辦理資安測驗嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "satisfied",
+        "blocked",
+        "unresolved"
+      ],
+      "status": [
+        "ready-within-assessed-scope",
+        "blocked-under-assessed-rules",
+        "review-required"
+      ],
+      "comparisonCount": 2,
+      "decisionIds": [
+        "TW-50e89df5f20266ba6dcda2581afbc520353e60c5dfcfcae13a9132774090acbf",
+        "TW-690c8b7f6967370d67c0dde86dd3a5b20644246cf71835fa1342664819edbe12",
+        "TW-cbf3d6f1033c5f448c2c49dd8c82f9b0848af765a7c00bf0b05ad7e641ef7494"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "dc65330b38237b2a6b7bee91585b41e3cb91624defb674d4685b4d88031a6ca7",
+        "314e097bf36750e09f024fa2400074f763706c2589683508aada1c9ee407658b",
+        "ba52586f48b5272f3d400bc7fc0bec197788b647f2490a9118d4d61de1c232ba",
+        "d60566295f2020f61ac3c7a3ba7a12190f2e3e6c512a8ced13c76afdf3f5ed24",
+        "a5b493b7d54978b7e3df7f6f316abcbc716bdda071e74c470de1dfb28817cb0b",
+        "a99a05f164a7cd1b39a99ebbc60fb5b3a1be5968984b53ef1372de76a05dac28"
+      ],
+      "journalHead": "ca38b70ea3042cce16789e84e11d77bc8c7dbf75353f4ddd5a922affab63a717"
+    },
+    {
+      "code": "2618",
+      "name": "EVA Airways",
+      "package": "2618-freighter-film",
+      "family": "equipment",
+      "title": [
+        "Expand the 777 film trial to a second freighter?",
+        "將減阻膜試驗擴至第二架 777 貨機嗎？"
+      ],
+      "transfer": true,
+      "control": [
+        "unresolved",
+        "satisfied",
+        "unresolved"
+      ],
+      "status": [
+        "review-required",
+        "ready-within-assessed-scope",
+        "review-required"
+      ],
+      "comparisonCount": 2,
+      "decisionIds": [
+        "TW-08f09f9281ad01345e4254ca040e6bc0ae78f3b31142db5f23930a4a645c8260",
+        "TW-2a6db95fa2f59f317dbf3b72c00ad7c96782fca3c328415a5234f6d847dbcc95",
+        "TW-5c01dc674de810b26c52471b1b012c94dbc937588004c7d4a1b0129b982d3d43"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "c4b58d593f7a39cf063b685c3e86e5070e0aa3848ee2ce9c537be2b51b77774e",
+        "9946a9065024afa6e2ab8118958ee8b7d20e4d1642aecd644c2c0736f4292341",
+        "75285a723013ffde9a680aa0b92760250629eca992a06f7714c3cfc341b69b3b",
+        "a0bf41667d0846917df6768d57f25a2c4542e9ba80210c18422ece0472db9c86",
+        "5a58a116b158f1c8fa75c4d8eefc79b87c36720ed0cb92920d189f58e53f381e",
+        "bb98489565840807a7e0054a7d587f46d80e41b8cb39d950674957851f31dcfb"
+      ],
+      "journalHead": "9938948b42e31dd57b766a24c63a5bfd4a74b3a88ff7784f36009d210dbdcf06"
+    },
+    {
+      "code": "2618",
+      "name": "EVA Airways",
+      "package": "2618-fuel-brief",
+      "family": "reporting",
+      "title": [
+        "Show two 0.5% fuel and energy figures side by side?",
+        "將兩項 0.5% 的燃油與能源指標並列嗎？"
+      ],
+      "transfer": true,
+      "control": [
+        "satisfied",
+        "unresolved",
+        "unresolved"
+      ],
+      "status": [
+        "ready-within-assessed-scope",
+        "review-required",
+        "review-required"
+      ],
+      "comparisonCount": 2,
+      "decisionIds": [
+        "TW-7987503ff17466db456adf7d6656e1693352db5fe6802f093bb02f74c4fcad5f",
+        "TW-8185767c2394f59822926bff6767413177316e5e300042c2aff24853f50715b9",
+        "TW-e33bfd88a040eed873259203cf76c2013796584e5f14a01cf0face35226ed712"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "1ed6e6ac163d9c05a00605a4d87b6532da98e30f53f1667914575cca664fb14d",
+        "9620cdf106876ada7868da357512cdd8e10967186f3d677f18ab32967d6c4eb5",
+        "a4d77bed91cff4953aba522341664938595469b1378c5723f30491f898b31713",
+        "523a8abdfe0638651839223a3a28edd68035b056e888ac50180e8967717391b0",
+        "03154a81353dd9b7c8250dcbc57e2d2c6707dd46301094a618edf480d786a167",
+        "9ec3666874d189400a66925a1e50668200cac886acc2c04968ae77e3a50dfcd5"
+      ],
+      "journalHead": "5e1ba2596075724b5a504b59ee3e34164a7ff70f6ccf49bcaec924729cbda0c3"
+    },
+    {
+      "code": "2412",
+      "name": "Chunghwa Telecom",
+      "package": "2412-callreview",
+      "family": "cyber",
+      "title": [
+        "Outsource call transcript tagging?",
+        "可委外標註客服逐字稿嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "blocked",
+        "satisfied",
+        "unresolved"
+      ],
+      "status": [
+        "blocked-under-assessed-rules",
+        "ready-within-assessed-scope",
+        "review-required"
+      ],
+      "comparisonCount": 2,
+      "decisionIds": [
+        "TW-1b6b5c7b704e1c6b765db0c507dffd109fbcd391781b85a6913673f48247729d",
+        "TW-5207e221267b70621f5b3304c44d19836d6faeeefb4e73ba8cdef8bff170be16",
+        "TW-696c25a128fde43303e1a7cb96fb113333668d89fd68fd70bd34b18090739618"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "9bae5f242c7e71afa47c7d2803d5719fdbc0fab11f80681dfbdf305443b89580",
+        "2a0a604422d466d815e3633fe1931f5784a09de390ff908b8aeb41746fc59cfa",
+        "52ffa79fcc5c417e3ec39b6e49d427b152e12b4c3f07deb6c09379dd2ba8d63f",
+        "918d9bed2cf0e456da4ea09faf95094fe2f782a09f79de6566e93334e49153be",
+        "0d0dbd4e004ba1ea6b65a93e576ce8d4733a3e52d532bea803b4087b50cda918",
+        "f300d2e40271ab023021bf105b3ee981834c3286a804a63773773f9cf0aa10aa"
+      ],
+      "journalHead": "7813d6eed033e2185dba83f07559495aada303274a0015fe383fcc6f0890e08d"
+    },
+    {
+      "code": "2412",
+      "name": "Chunghwa Telecom",
+      "package": "2412-failover",
+      "family": "equipment",
+      "title": [
+        "Test the backup mobile controller?",
+        "可測試備援行動網路控制器嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "unresolved",
+        "satisfied",
+        "unresolved"
+      ],
+      "status": [
+        "review-required",
+        "ready-within-assessed-scope",
+        "review-required"
+      ],
+      "comparisonCount": 3,
+      "decisionIds": [
+        "TW-4e7556d2d4f994897e7983605cfdb673cfd20af8d71dcdbd5a59333e5d1ff286",
+        "TW-fe66c72b2d81756a0bd2518be4da3175288d370678c929b19f1156830dbfc2b7",
+        "TW-d3fb37f9f51ecfb4095afbe94a5ad8579da8ca1476339fea4aa6f0585dcc91d9"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "d1124a4c8b67768663f25f244e12a4e114303c21c54cc2f55548c2752241560c",
+        "5d06faf9b298c6a32a603faf1f5fffdbf129c45a7093862a52883af49dfbdcbd",
+        "66d3d6c15aefafa5b5735b17f7ae257938b6e8261d18c6ec1220fd77ff0e4b61",
+        "0cde0fd41517f5f3fa124d770fa43132befe685f133216ab2be41ac29705db49",
+        "96c97dba6045e6c30fc6efc38b49f9a97f762d96787535122702f88e1a659f80",
+        "5bb1c44175252cd13346050a64acfb4a91d81f76794a123f8edd4776a9063ac4"
+      ],
+      "journalHead": "5e3370e2f61c697b6b68e48ea6000695c9f97903a5fd547108071036d890223c"
+    },
+    {
+      "code": "2881",
+      "name": "Fubon Financial Holding",
+      "package": "2881-refit",
+      "family": "supplier",
+      "title": [
+        "Admit a branch renovation bidder?",
+        "可讓分行裝修廠商參與投標嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "condition-unmet",
+        "satisfied",
+        "unresolved"
+      ],
+      "status": [
+        "conditional",
+        "ready-within-assessed-scope",
+        "review-required"
+      ],
+      "comparisonCount": 3,
+      "decisionIds": [
+        "TW-cc31d614a0e9f7c357db81721febeed66d00499903bbad0169300e483ebc3d4c",
+        "TW-a013c872c31a84055f7293cfea696b5918a359990748eecffca2eb403df88678",
+        "TW-fbc3106bc685f63ddcaa506e47b1acf9be5a682d1ba05cd726e4f9744fe3bd90"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "7a41695e8d32fbb0ea137189e1d325e6e7e5a261125dd8134780aeebba3c63b0",
+        "15bf41d34869e48701fe12c830d90063e3c96c407bff7e3a043f0ddce1b365d0",
+        "f78d6f408b7d252a53a21bf34779a9af999656795acf811b9968e7051d394820",
+        "1061321aef208ea22c3e190f4c3efa22610cf4a2a164d8f448daeaee690a604c",
+        "4de8514e3a0557c0b73f164fe65ea88a3fbde25f10c973ce7a576291b1521071",
+        "5c5d07055133346e9b10bc2b4e872c44e2b3e7a15787b6cc97e207b8472be871"
+      ],
+      "journalHead": "4fb18339107e789b3e7e8262eb29e911e735bb0958c969df1a3f26638401cdca"
+    },
+    {
+      "code": "2881",
+      "name": "Fubon Financial Holding",
+      "package": "2881-underwrite",
+      "family": "investment",
+      "title": [
+        "Submit four green bond mandates together?",
+        "四件綠債承銷案可合併送審嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "unresolved",
+        "satisfied",
+        "unresolved"
+      ],
+      "status": [
+        "review-required",
+        "ready-within-assessed-scope",
+        "review-required"
+      ],
+      "comparisonCount": 2,
+      "decisionIds": [
+        "TW-37363b44b2bb6aed70299f3683399e351dbc0980c46c89ebdb50870742185def",
+        "TW-b12f746a711cf2529504cd4d50d632b7ebc291174a7f1134f56e7f8d5f2f661d",
+        "TW-c882a7f709171a25cf073bf59b94347753d9142f42c6f229fbf144af232754bb"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "b60c8797c78fe167e2fbcf00f3c00a8717ed8f48b8ff97ca76c5571e459a6323",
+        "efff8ce4bc785a596d55005f0dc493cd78c08e79ff677326ddda35d6400708e2",
+        "de5a2ed7f8a88e5f4739fbfc09fef340f87f96f015c25d7359c5a58cd25b20e0",
+        "006788ee5f38a0a904c5123e7af620b27d50bae2abafc8ab77527065d42ae580",
+        "bd9055c11db14c240a3b9a0d16adbe7a3bc79c52af4b1d4a28123c690eaa3c7b",
+        "8735358001412ed56a0836b35d0bc238a9efdd26022bfd9c67972c8bdb6cbc11"
+      ],
+      "journalHead": "68a8ca09f7fc7bd1dc5983c074f54e49457896554db70f5d56bd7df77ef589f0"
+    },
+    {
+      "code": "2882",
+      "name": "Cathay Financial Holding",
+      "package": "2882-inclusion",
+      "family": "reporting",
+      "title": [
+        "Reuse the small business lending figures?",
+        "可沿用小型企業放貸數據嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "satisfied",
+        "unresolved",
+        "unresolved"
+      ],
+      "status": [
+        "ready-within-assessed-scope",
+        "review-required",
+        "review-required"
+      ],
+      "comparisonCount": 3,
+      "decisionIds": [
+        "TW-8b9ff88b8f623604a0ee31e737ba85c4349da69354300ad4d0cb5f2debc7afdf",
+        "TW-3d712e37b1b7c0f3ae81c390ed2fe1086382dd1e095b778087731d3bb8789d76",
+        "TW-7df136a770f6c241da1954edcca26943855ca938a88ca35cd773da946e48588c"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "a88dc232117530e51de8ae8565b7c385ba21484859dd2c2e35dc0d02cb360465",
+        "2ec864603d8491edfe9f953f6a8705b1b9ca2f88c8def4700b46e8add1624790",
+        "03dacfeaad8f39ed4481b7fa2891699d71616bf57e9b1232362e9bb147792ed5",
+        "d2cd9b87613680c7edcee32dd2b604a7dd1f69853a7b050866c256325743ca55",
+        "2dccd5b8ddc3853ce898c4468463fa7125cbc5bd3bfe8cf18d13bd1adf616ec3",
+        "f2128321b3b20ea645dbf9d4cd3178839fe890a625f5829ca1a96532e977bd0c"
+      ],
+      "journalHead": "dd1008341b9a66223635cb03f68ba376343153863fb0899e2e0c016d76fc9da3"
+    },
+    {
+      "code": "2882",
+      "name": "Cathay Financial Holding",
+      "package": "2882-solar",
+      "family": "investment",
+      "title": [
+        "Escalate a five-megawatt solar loan?",
+        "五百萬瓦太陽能融資案須提級嗎？"
+      ],
+      "transfer": false,
+      "control": [
+        "blocked",
+        "satisfied",
+        "unresolved"
+      ],
+      "status": [
+        "blocked-under-assessed-rules",
+        "ready-within-assessed-scope",
+        "review-required"
+      ],
+      "comparisonCount": 2,
+      "decisionIds": [
+        "TW-3012036d1b3e212bc4070101529179833902714357eb68bdf29f07f147d741ec",
+        "TW-b89ca295bde1a7d1fd9ca8e80d5182028c32143a5c942a377b206a441e093be9",
+        "TW-041dfb234beeed7699ea6dd360ccab1dc9fe380fc602f40e68b19757a845e56d"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "8e6f9d2a1c5144a94676d06f44926e36ea60a43f8d0923129779f59c4da6ea27",
+        "a46889d68bfb39af7d1c2bb90aa3adfc02047c7e991de85bd373bdcb3d3fe9b7",
+        "a38bcde0794f610bba403e512d16bd3c7b29a6d15f023231ee238e13b7ad1a19",
+        "bd6e3a8f8881c80aa9efb5472ce72a09bcfa0e581ba0a4a88c208e9d90d3238a",
+        "bd2d04649d0dea99209ecb8d83f8c39932b8d2bc0b09933782c9054354c1ed5d",
+        "3478f83943b76cb05e45bb6bc6d8869d12d703609e80c1e7d074e30fb0d11772"
+      ],
+      "journalHead": "9c83fdfa327758a2b60e9c1accb22483dbdab833d99e760c07076a0194791bc3"
+    },
+    {
+      "code": "2891",
+      "name": "CTBC Financial Holding",
+      "package": "2891-outsourcing-drill",
+      "family": "cyber",
+      "title": [
+        "Use one vendor sandbox for a group recovery exercise?",
+        "集團復原演練可共用一家廠商的測試環境嗎？"
+      ],
+      "transfer": true,
+      "control": [
+        "unresolved",
+        "blocked",
+        "unresolved"
+      ],
+      "status": [
+        "review-required",
+        "blocked-under-assessed-rules",
+        "review-required"
+      ],
+      "comparisonCount": 2,
+      "decisionIds": [
+        "TW-42ff886dc4a3fb20735b24648bf556ad6be0e201439aa1dbebe6c866f0424b46",
+        "TW-76538eee60a2f144996ad0052f8c73fd9a488dcb94dc553e4f04a5e75f34c8eb",
+        "TW-d71e8f5c30f41533b16b3d7e83b55d184347adf5accfcf2c4247441452ad47fd"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "e10f610792a5de72690a5e0387c3d1b050be6fd5085400d396331f34f95e8918",
+        "ce3e736f31ba71ce20a10bea842e5dde7b1fbce7e54aae56d8353cadeb09efd4",
+        "c690fffec9d348135fb1cde3b3fee5a37dbeb029e4122e5982e428a969d7b7ae",
+        "ae6e2e4b2feca1a3970b48f6cd543ed61d351b442c8322a7beee8919bab2f292",
+        "ba7ab83f61a962cea75b1b883f666228239908f9c25b09cafb460dc7f698d8a7",
+        "d7ced56d64c3e7b3ac0f0fc83099dbe891f04e424821b997a2314220254e3be6"
+      ],
+      "journalHead": "fca911310bb9c40ca0dec80c8ced9434f2c2c8b530333c992cc4f6bcfae2da93"
+    },
+    {
+      "code": "2891",
+      "name": "CTBC Financial Holding",
+      "package": "2891-wind-credit",
+      "family": "investment",
+      "title": [
+        "Advance a Taiwan Life offshore wind loan proposal?",
+        "將台灣人壽離岸風電聯貸提案送交審議嗎？"
+      ],
+      "transfer": true,
+      "control": [
+        "condition-unmet",
+        "satisfied",
+        "unresolved"
+      ],
+      "status": [
+        "conditional",
+        "ready-within-assessed-scope",
+        "review-required"
+      ],
+      "comparisonCount": 1,
+      "decisionIds": [
+        "TW-26d682d80c7b4c56e9f39732417984918567d43f4e2e0661d7468e41a1217560",
+        "TW-4bde35ef26e26a47e8fbb79e7c9233fa4867b13b161e47815111e610ec651b61",
+        "TW-f4e1126258b68f11473c5a57139ce2fae7c6ae7166e3f59f7040dbeaaed0659b"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "2baf9396ff8111530390fcdaead3386f2a3eb3325913ddc93acc4d9a60e85801",
+        "dcf946f1c90957d93555f29454c12313d32cbe6f6c2e07e933bac02ef6ee84d8",
+        "aff3e2035fec13898ccab8b72d62df2001778cdab2097c69ebf3ca43d0b1f86c",
+        "e2cf4a311dd73673cc1805c3fc4885c2fd4ab61915b29fe6b5264e66cf2add25",
+        "041ad4625c18affa39c10b72bd5265b83302d310e9436c83bd73059fc24ab232",
+        "0ace2949eeedb71ff179d502600a584f39f8f11cdf0c06e993c530c969f2ab3d"
+      ],
+      "journalHead": "266350674f797e5c75ff0fa39bf5dded72033dd425366c82445bbb85daf3673a"
+    },
+    {
+      "code": "1216",
+      "name": "Uni-President",
+      "package": "1216-ingredient-audit",
+      "family": "supplier",
+      "title": [
+        "Open a three-site review for a new bakery filling?",
+        "啟動新烘焙餡料的三廠評鑑嗎？"
+      ],
+      "transfer": true,
+      "control": [
+        "condition-unmet",
+        "satisfied",
+        "unresolved"
+      ],
+      "status": [
+        "conditional",
+        "ready-within-assessed-scope",
+        "review-required"
+      ],
+      "comparisonCount": 2,
+      "decisionIds": [
+        "TW-cbb89aab6cc86c8f229953ec2910226466f3b77f5c13f7425da4c5b79dd433ae",
+        "TW-92f0a3bf0254688800d45f9b12d8c80b968a12b3514547abe7b45377e500f1b9",
+        "TW-b7ffbf3c4e85d066211ed1fe538a49b1286046ceb3d923cfde380b0c9f198324"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "51717da696cf670b7ceda40506bfeb3f8d1fb7b507591d9967bf94f67c4ac601",
+        "f10e54d7d5c56d0b93e16e17a8020743ce78e8d8399bc7bad96da560e9de5c24",
+        "ca56258f23dacad0e7dac92a6abec8dd4b6b733f938acd221af56c5848d606fc",
+        "9cd3a4eb51a02e79f8515e07c150e24b88f506ea481bc1b17062b198ee4e9e52",
+        "ca1f50eeb66c5840fc107d840c7ccc17fcf0a0aeb61fe952c05b4d942b0dcf22",
+        "d133f465fc181e3c3d96ce24a474c8edf0f041c8b7330f6928746d8d8141d6ec"
+      ],
+      "journalHead": "d3012c6a8cb62cc58a7789207aa184fcd13c295ea35207d9f40d0c8c50f5cf88"
+    },
+    {
+      "code": "1216",
+      "name": "Uni-President",
+      "package": "1216-tray-water",
+      "family": "operations",
+      "title": [
+        "Study the Madou tray washer change on a second line?",
+        "評估將麻豆洗盤機改善方案用於另一條產線嗎？"
+      ],
+      "transfer": true,
+      "control": [
+        "unresolved",
+        "blocked",
+        "unresolved"
+      ],
+      "status": [
+        "review-required",
+        "blocked-under-assessed-rules",
+        "review-required"
+      ],
+      "comparisonCount": 2,
+      "decisionIds": [
+        "TW-5b6b68fa91fe09a2df45b82f30ec6d251676bd6380d8bb5d5ca00edd040441d5",
+        "TW-368fe3533c66151947b2d1dd829b97d02b1beb222decd3d6bac190ac348617a7",
+        "TW-038a13cf7d903224b442d249261f6ee1db6f4eee1b56dcedf249a148453f12b5"
+      ],
+      "unchangedFallback": true,
+      "unchangedPublicEvidence": true,
+      "priorReplay": true,
+      "bilingualBriefs": [
+        "44af159f49e3a18f58f3427a38743ef091d8b6736dbbefc15aceb19324df817f",
+        "3b53c77d2d00b5fec868baef6ebc1a95845de716f11fe91919e824bd39b6f237",
+        "b5fc59b4a294c5b4cfcae5448f2c771d307c499fb603bcf6f0adde7cc7348978",
+        "5a474f3ccac122148906b195906c0a57a7a0371974808b1dbd69c3e83f797c2d",
+        "761ab0a8fd81afcdf2e6b3313a7326da4aa96a9b489a54ee3fc5b2c6a1f569a9",
+        "87abdbc72434ddedc769b2043805021a7e42cae63d414590c6459f085a750e6c"
+      ],
+      "journalHead": "84281c65466ce0e0824fc6796c69ce07d9c7760d7ddcf65adea295b2aa78123c"
+    }
+  ]
+}

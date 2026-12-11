@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "code": "2002",
+  "sources": {
+    "2002-joint": {
+      "issuer": "China Steel",
+      "type": "PDF",
+      "publisherEntry": "https://www.csc.com.tw/csc_e/ss/pst/pst_index.html",
+      "url": "https://www.csc.com.tw/csc_e/ss/pst/pdf/2026Dec10.pdf",
+      "version": "CSC Group Joint Conference, 10 December 2026",
+      "published": "2026-12-10",
+      "asOf": "2026-12-10",
+      "retrieved": "2026-12-11T21:50:38.312702+00:00",
+      "bytes": 4803105,
+      "sha256": "dd2a4c9717379df31c003003fb18a2e5c86dcc8d95d528c8c0a405a2e9608d6e",
+      "pages": 44,
+      "selectedTextSHA256": {
+        "1": "7981907f55bb2a2a8cdec25fa03853a49a76f439ee299c9862b2c518817e728a",
+        "3": "8b18e9b7a032afd6e0f223c92f112f8b5f2a9e7dc5568a5b2cc33489408da776",
+        "18": "5ef5f3ced05ba1b345fa838a30526c9916896f0a62126ab006ceb2b50c68011f",
+        "30": "945f3c4673c315d9951a6ef10098188d560db46937cd6adbc1d9a66fca1f2f74"
+      },
+      "rights": "Issuer material. Cite and verify against the original under publisher terms. No source text, reproduction license or operational endorsement supplied.",
+      "completeDownload": "HTTP 200. Content-Length matched the received byte count, with PDF EOF marker and all pages readable by Poppler."
+    }
+  },
+  "review": "Read the December presentation in full at the cited slides. Slide 17 identifies a 735 m indoor stockyard and LiDAR inspection. Slide 29 attributes approval of the NT$1.079 billion combined plan to CSC’s board in November 2026. The proposed delegation rule is synthetic.",
+  "rejectedReading": "Slide 29 also lists approximate future electricity output and captured emissions. No guarantee of generation, reduction, appropriation or future completion is inferred from the plan.",
+  "acquisitionLimits": [
+    "https://www.twse.com.tw/pdf/2002_ch.pdf returned HTTP 307 and 947 bytes of HTML carrying a security notice. No PDF was used from this endpoint. The issuer’s own publications supply the sector facts."
+  ],
+  "methods": "HTTPS downloads from issuer links. For each full PDF check SHA-256 and EOF, then use pdftotext -layout on the entire file with Poppler 25.03.0, split UTF-8 output at form feeds retaining line feeds, hash the page selected by 1-based PDF index. For HTML, parse UTF-8 with lxml.html, remove script/style/nav/footer/noscript/header using drop_tree, take text_content, normalize nonempty lines to single spaces and join with LF without terminal LF. Dynamic markup may change independently of article text. Compare the selected passage and publication date before updating. No practitioner sign-off."
+}

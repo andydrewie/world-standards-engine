@@ -1,0 +1,179 @@
+{
+  "version": "1.0",
+  "code": "2454",
+  "name": "MediaTek",
+  "sector": [
+    "Fabless semiconductor design",
+    "無晶圓廠半導體設計"
+  ],
+  "extra": {
+    "cpuCores": {
+      "value": "8",
+      "unit": "cores",
+      "period": "2026-01-15",
+      "scope": "MediaTek Dimensity 8500 CPU",
+      "boundaryZh": "聯發科天璣 8500 處理器",
+      "field": "Cortex-A725 core count",
+      "source": "2454-mt-dim",
+      "url": "https://www.mediatek.com/press-room/mediatek-unveils-dimensity-9500s-and-dimensity-8500-to-propel-performance-gaming-and-efficiency-in-flagship-and-premium-smartphones",
+      "sha256": "90596196e2155876167b00263374f917e5515662d3bf2c23db5bae21f5e0c29f",
+      "version": "2026-01-15 product announcement",
+      "locator": "Dimensity 8500 section, first paragraph",
+      "asOf": "2026-01-15",
+      "rights": "Issuer material. Attribute the reported figure and locator. No report or page redistribution. Obtain publisher permission for broader reuse."
+    },
+    "downlinkCeiling": {
+      "value": "7",
+      "unit": "Gbps",
+      "period": "2026-01-15",
+      "scope": "MediaTek Dimensity 9500s Release-17 modem, advertised ceiling",
+      "boundaryZh": "聯發科天璣 9500s Release-17 數據機標示上限",
+      "field": "Advertised downlink upper bound",
+      "source": "2454-mt-dim",
+      "url": "https://www.mediatek.com/press-room/mediatek-unveils-dimensity-9500s-and-dimensity-8500-to-propel-performance-gaming-and-efficiency-in-flagship-and-premium-smartphones",
+      "sha256": "90596196e2155876167b00263374f917e5515662d3bf2c23db5bae21f5e0c29f",
+      "version": "2026-01-15 product announcement",
+      "locator": "Dimensity 9500s features, Release-17 modem bullet",
+      "asOf": "2026-01-15",
+      "rights": "Issuer material. Attribute the reported figure and locator. No report or page redistribution. Obtain publisher permission for broader reuse."
+    }
+  },
+  "packages": [
+    {
+      "id": "2454-scheduler",
+      "family": "equipment",
+      "title": [
+        "Can the eight-core scheduler image enter integration?",
+        "八核心排程映像檔可送交整合嗎？"
+      ],
+      "scope": [
+        "MediaTek Dimensity 8500 in a fictional smartphone reference board. Only the CPU topology and board image handover are assessed.",
+        "聯發科天璣 8500 搭配假設的手機參考板。僅評估 CPU 拓撲與板端映像檔移交。"
+      ],
+      "authority": [
+        "A simulated integration lab admits a pinned build only when the published CPU topology matches its fixed core map and the submitted image passes board checks.",
+        "假設整合實驗室要求公開 CPU 拓撲符合固定核心配置，且指定映像檔通過板端檢查。"
+      ],
+      "interpretation": [
+        "The 8500 disclosure lists eight Cortex-A725 cores. The adjacent 9500s description uses a different mix. Device identity must match before comparing counts.",
+        "8500 資料列出八顆 Cortex-A725 核心。相鄰的 9500s 採不同組合，須先確認型號才能比對核心數。"
+      ],
+      "assumptions": [
+        "Build B8 has eight fixed A725 worker slots and no dynamic remapping. The board and build are hypothetical.",
+        "假設 B8 版本固定配置八個 A725 工作槽且不支援動態重配。參考板與版本均為假設。"
+      ],
+      "proposal": [
+        "Accept B8 for integration testing",
+        "接受 B8 進入整合測試"
+      ],
+      "fallback": [
+        "Hold B8 and review its CPU map offline",
+        "暫停 B8 移交，離線審閱核心配置"
+      ],
+      "control": [
+        "Board bring-up log and image digest agree with the signed B8 manifest",
+        "板端啟動紀錄與映像檔摘要均符合 B8 簽署清單"
+      ],
+      "owner": [
+        "Platform release engineer",
+        "平台版本工程師"
+      ],
+      "next": [
+        "Match the build digest and observed core enumeration to the signed manifest for this board revision.",
+        "以本版參考板的簽署清單核對映像檔摘要及實測核心枚舉。"
+      ],
+      "limit": [
+        "Thermal behavior, modem operation and field reliability remain untested.",
+        "尚未驗證溫升、數據機運作與現場可靠度。"
+      ],
+      "screens": [
+        {
+          "fact": "cpuCores",
+          "op": "eq",
+          "threshold": "8",
+          "scale": "1",
+          "mode": "require",
+          "label": [
+            "Exactly eight Cortex-A725 cores",
+            "恰有八顆 Cortex-A725 核心"
+          ],
+          "reason": [
+            "A different count requires a new scheduler map before integration.",
+            "核心數不同時須先重製排程配置。"
+          ]
+        }
+      ],
+      "initial": "yes",
+      "changed": "no",
+      "effect": "block"
+    },
+    {
+      "id": "2454-modem-claim",
+      "family": "reporting",
+      "title": [
+        "Can the brief quote a 7 Gbps downlink ceiling?",
+        "簡報可引用 7 Gbps 下行速率上限嗎？"
+      ],
+      "scope": [
+        "MediaTek Dimensity 9500s modem feature sheet for a hypothetical handset bid. No carrier or end-device measurement is asserted.",
+        "假設手機標案所用的聯發科天璣 9500s 數據機規格，不宣稱電信網路或終端實測值。"
+      ],
+      "authority": [
+        "A simulated sales review permits an attributed maximum only if it exactly matches the published ceiling and the bid retains the limiting language.",
+        "假設銷售審核規則只允許引用與公布上限完全相符、且保留限制用語的規格。"
+      ],
+      "interpretation": [
+        "The Release-17 feature list states an upper bound of 7 Gbps with 4CC-CA support. That bound cannot support a guaranteed rate or an 8500 claim.",
+        "Release-17 功能表列出支援 4CC-CA 與 7 Gbps 上限，不支持保證速率或套用至 8500。"
+      ],
+      "assumptions": [
+        "The draft bid field is the exact advertised maximum, 7 Gbps. A separate wording review covers both languages.",
+        "假設投標欄位須填寫公告的確切最高值 7 Gbps，另需雙語文字審查。"
+      ],
+      "proposal": [
+        "Quote the attributed modem maximum",
+        "引述註明出處的數據機速率上限"
+      ],
+      "fallback": [
+        "Leave the throughput field blank pending review",
+        "暫留速率欄位空白，等待覆核"
+      ],
+      "control": [
+        "Approved bilingual copy identifies 9500s and preserves the maximum qualifier",
+        "核准的雙語稿已指明 9500s 並保留最高速率限定語"
+      ],
+      "owner": [
+        "Product communications reviewer",
+        "產品資訊覆核人"
+      ],
+      "next": [
+        "Reconcile the bid and specification, remove any minimum-rate wording and obtain a fresh translation review.",
+        "核對投標稿及規格，移除最低保證速率字樣並重新審核譯文。"
+      ],
+      "limit": [
+        "Network availability, actual throughput and rights to use third-party marks are separate issues.",
+        "網路可用性、實際吞吐量與第三方商標使用權須另議。"
+      ],
+      "screens": [
+        {
+          "fact": "downlinkCeiling",
+          "op": "eq",
+          "threshold": "7",
+          "scale": "1",
+          "mode": "require",
+          "label": [
+            "Published maximum matches 7 Gbps",
+            "公開上限符合 7 Gbps"
+          ],
+          "reason": [
+            "Correct the cited maximum if it differs. Never treat the bound as a measurement.",
+            "引用值不同時須更正，不可把上限當成實測值。"
+          ]
+        }
+      ],
+      "initial": "conflict",
+      "changed": "yes",
+      "effect": "condition"
+    }
+  ]
+}

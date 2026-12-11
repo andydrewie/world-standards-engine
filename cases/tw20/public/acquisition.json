@@ -1,0 +1,275 @@
+{
+  "version": "1.0",
+  "observedDateTaipei": "2026-12-12",
+  "credit": "FSC Securities and Futures Bureau via TWSE OpenAPI. Open Government Data License Taiwan 1.0. Selected fields and WSE mappings.",
+  "references": {
+    "catalog": {
+      "url": "https://data.gov.tw/datasets/export/csv?type=dataset",
+      "sha256": "50f17c1888b335727c272555a4be4a1975b6538fb5480c4d96ed5616310d0263"
+    },
+    "swagger": {
+      "url": "https://openapi.twse.com.tw/v1/swagger.json",
+      "sha256": "6f47523aead8cf9da8bba6e9b511198eb1b491080c6cb2e20dda927cc31d8bac"
+    },
+    "terms": {
+      "url": "https://www.twse.com.tw/zh/page/terms/use.html",
+      "sha256": "f5623e2c4dfb8302ce96f87f11ca5b069981158225750d45e7f56f4b10fcf42e"
+    },
+    "license": {
+      "url": "https://data.gov.tw/license",
+      "sha256": "ea8e309d0db7d936d72dd88eac94dccbebe43cefb0ccedb66d5eba06a16050af"
+    }
+  },
+  "catalog": {
+    "t187ap46_L_2": {
+      "資料集識別碼": "155866",
+      "資料集名稱": "上市公司企業ESG資訊揭露彙總資料-能源管理",
+      "資料集描述": "上市公司企業ESG資訊揭露彙總資料-能源管理(臺灣證券交易所)",
+      "資料下載網址": "https://mopsfin.twse.com.tw/opendata/t187ap46_L_2.csv",
+      "提供機關": "金融監督管理委員會證券期貨局",
+      "授權方式": "政府資料開放授權條款-第1版",
+      "計費方式": "免費",
+      "備註": "授權說明網址: http://data.gov.tw/license\nOAS標準之API說明文件網址 https://openapi.twse.com.tw/v1/swagger.json"
+    },
+    "t187ap07_L_ci": {
+      "資料集識別碼": "94831",
+      "資料集名稱": "上市公司資產負債表(一般業)",
+      "資料集描述": "上市公司資產負債表(一般業)(證交所)",
+      "資料下載網址": "https://mopsfin.twse.com.tw/opendata/t187ap07_L_ci.csv",
+      "提供機關": "金融監督管理委員會證券期貨局",
+      "授權方式": "政府資料開放授權條款-第1版",
+      "計費方式": "免費",
+      "備註": "授權說明網址: http://data.gov.tw/license\nOAS標準之API說明文件網址 https://openapi.twse.com.tw/v1/swagger.json"
+    },
+    "t187ap03_L": {
+      "資料集識別碼": "18419",
+      "資料集名稱": "上市公司基本資料",
+      "資料集描述": "上市公司基本資料彙總報表 (證交所)",
+      "資料下載網址": "https://mopsfin.twse.com.tw/opendata/t187ap03_L.csv",
+      "提供機關": "金融監督管理委員會證券期貨局",
+      "授權方式": "政府資料開放授權條款-第1版",
+      "計費方式": "免費",
+      "備註": "授權說明網址: http://data.gov.tw/license\nOAS標準之API說明文件網址 https://openapi.twse.com.tw/v1/swagger.json"
+    },
+    "t187ap46_L_5": {
+      "資料集識別碼": "155869",
+      "資料集名稱": "上市公司企業ESG資訊揭露彙總資料-人力發展",
+      "資料集描述": "上市公司企業ESG資訊揭露彙總資料-人力發展(臺灣證券交易所)",
+      "資料下載網址": "https://mopsfin.twse.com.tw/opendata/t187ap46_L_5.csv",
+      "提供機關": "金融監督管理委員會證券期貨局",
+      "授權方式": "政府資料開放授權條款-第1版",
+      "計費方式": "免費",
+      "備註": "授權說明網址: http://data.gov.tw/license\nOAS標準之API說明文件網址 https://openapi.twse.com.tw/v1/swagger.json"
+    },
+    "t187ap46_L_1": {
+      "資料集識別碼": "155865",
+      "資料集名稱": "上市公司企業ESG資訊揭露彙總資料-溫室氣體排放",
+      "資料集描述": "上市公司企業ESG資訊揭露彙總資料-溫室氣體排放(臺灣證券交易所)",
+      "資料下載網址": "https://mopsfin.twse.com.tw/opendata/t187ap46_L_1.csv",
+      "提供機關": "金融監督管理委員會證券期貨局",
+      "授權方式": "政府資料開放授權條款-第1版",
+      "計費方式": "免費",
+      "備註": "授權說明網址: http://data.gov.tw/license\nOAS標準之API說明文件網址 https://openapi.twse.com.tw/v1/swagger.json"
+    },
+    "t187ap05_L": {
+      "資料集識別碼": "18420",
+      "資料集名稱": "上市公司每月營業收入彙總表",
+      "資料集描述": "上市公司每月營業收入彙總表 (證交所)",
+      "資料下載網址": "https://mopsfin.twse.com.tw/opendata/t187ap05_L.csv",
+      "提供機關": "金融監督管理委員會證券期貨局",
+      "授權方式": "政府資料開放授權條款-第1版",
+      "計費方式": "免費",
+      "備註": "授權說明網址: http://data.gov.tw/license\nOAS標準之API說明文件網址 https://openapi.twse.com.tw/v1/swagger.json"
+    },
+    "t187ap07_L_fh": {
+      "資料集識別碼": "94832",
+      "資料集名稱": "上市公司資產負債表(金控業)",
+      "資料集描述": "上市公司資產負債表(金控業)(證交所)",
+      "資料下載網址": "https://mopsfin.twse.com.tw/opendata/t187ap07_L_fh.csv",
+      "提供機關": "金融監督管理委員會證券期貨局",
+      "授權方式": "政府資料開放授權條款-第1版",
+      "計費方式": "免費",
+      "備註": "授權說明網址: http://data.gov.tw/license\nOAS標準之API說明文件網址 https://openapi.twse.com.tw/v1/swagger.json"
+    }
+  },
+  "excluded": [
+    {
+      "url": "https://mopsfin.twse.com.tw/opendata/t187ap46_L_10.csv",
+      "httpStatus": 403,
+      "expected": "csv",
+      "result": "Forbidden"
+    },
+    {
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap46_L_10",
+      "httpStatus": 307,
+      "expected": "json",
+      "result": "access denial HTML",
+      "publisherCode": "7641438225682771426",
+      "sha256": "4e0ab0b6043283a634104d29ab9261b5f0d1e3b3df3c73b3b16c71ed3c1fce80"
+    },
+    {
+      "url": "https://mopsfin.twse.com.tw/opendata/t187ap46_L_11.csv",
+      "httpStatus": 200,
+      "expected": "csv",
+      "result": "access denial HTML",
+      "publisherCode": "7641438225682818906",
+      "sha256": "9bcd255ed0246158937b85d335c87efa8cb8a69e48d377057e53cec1c64cb324"
+    },
+    {
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap46_L_11",
+      "httpStatus": 307,
+      "expected": "json",
+      "result": "access denial HTML",
+      "publisherCode": "7641438225682771614",
+      "sha256": "3e66e9bdb44e07ec3af2211d1585750ffd6b6eddd1722f6ce9330c4fef2276db"
+    },
+    {
+      "url": "https://mopsfin.twse.com.tw/opendata/t187ap46_L_12.csv",
+      "httpStatus": 200,
+      "expected": "csv",
+      "result": "access denial HTML",
+      "publisherCode": "7641438225682819085",
+      "sha256": "de2aedc962d17a3691dcdd7e297f8599dd5504191df6e898fc6d3126dc0b17ab"
+    },
+    {
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap46_L_12",
+      "httpStatus": 307,
+      "expected": "json",
+      "result": "access denial HTML",
+      "publisherCode": "7641438225682771809",
+      "sha256": "97f87c55dba71b263b6d08932a3e52fcadd6276d19ebc1e9eedff0c332e3d550"
+    },
+    {
+      "url": "https://mopsfin.twse.com.tw/opendata/t187ap46_L_13.csv",
+      "httpStatus": 200,
+      "expected": "csv",
+      "result": "access denial HTML",
+      "publisherCode": "7641438225682819143",
+      "sha256": "2fc31c7bde36c89b542ed7f4c585fe0dfb634821b144519860737e9913c88103"
+    },
+    {
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap46_L_13",
+      "httpStatus": 307,
+      "expected": "json",
+      "result": "access denial HTML",
+      "publisherCode": "7641438225682772031",
+      "sha256": "d17c1bcf95fdf391c630c8b1b91abcca5ec9adaaf38d171a71a1069ad7abdda0"
+    },
+    {
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap46_L_14",
+      "httpStatus": 307,
+      "expected": "json",
+      "result": "access denial HTML",
+      "publisherCode": "7641438225682772030",
+      "sha256": "8eef54e46a88acb85454cecf4284c50e6e96a51ee765fc485df7ba762444b5fd"
+    },
+    {
+      "url": "https://mopsfin.twse.com.tw/opendata/t187ap46_L_16.csv",
+      "httpStatus": 403,
+      "expected": "csv",
+      "result": "Forbidden"
+    },
+    {
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap46_L_16",
+      "httpStatus": 307,
+      "expected": "json",
+      "result": "access denial HTML",
+      "publisherCode": "7641438225682771987",
+      "sha256": "7a75a462cc5e1fd80e559f52d4ee92efb54e09693c301c391b920dd1bc37a6c0"
+    },
+    {
+      "url": "https://mopsfin.twse.com.tw/opendata/t187ap46_L_17.csv",
+      "httpStatus": 200,
+      "expected": "csv",
+      "result": "access denial HTML",
+      "publisherCode": "7641438225682819261",
+      "sha256": "a8e1e391c9ac15ca9726a974c19fd2821b2f8deaa48d4da60eff172771ba511f"
+    },
+    {
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap46_L_17",
+      "httpStatus": 307,
+      "expected": "json",
+      "result": "access denial HTML",
+      "publisherCode": "7641438225682771887",
+      "sha256": "b85490ffec5d60136765577390457cda69ec61e2a259efff005e4dc42e84c003"
+    },
+    {
+      "url": "https://mopsfin.twse.com.tw/opendata/t187ap46_L_21.csv",
+      "httpStatus": 200,
+      "expected": "csv",
+      "result": "access denial HTML",
+      "publisherCode": "7641438225682819533",
+      "sha256": "3c25c630960af858981072b3de79f76bcd35c77422af9dd1ad57e4200dfb128a"
+    },
+    {
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap46_L_21",
+      "httpStatus": 307,
+      "expected": "json",
+      "result": "access denial HTML",
+      "publisherCode": "7641438225682772147",
+      "sha256": "0133d354ce2a1199a57cd4b6f98111d76dfe5c36e373761a606849bd375faae6"
+    },
+    {
+      "url": "https://mopsfin.twse.com.tw/opendata/t187ap46_L_3.csv",
+      "httpStatus": 200,
+      "expected": "csv",
+      "result": "access denial HTML",
+      "publisherCode": "7641438225682818776",
+      "sha256": "ec448b63eb08838dde237be642d0123668049b2d92b3dc8f8714d36fcc3fb0d6"
+    },
+    {
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap46_L_3",
+      "httpStatus": 307,
+      "expected": "json",
+      "result": "access denial HTML",
+      "publisherCode": "7641438225682771173",
+      "sha256": "30d050ce7e35695e157ed0003f79e94b0ad2395ba224f71b9b61eae2ba2549b6"
+    },
+    {
+      "url": "https://mopsfin.twse.com.tw/opendata/t187ap46_L_4.csv",
+      "httpStatus": 200,
+      "expected": "csv",
+      "result": "access denial HTML",
+      "publisherCode": "7641438225682818772",
+      "sha256": "a529b23755ee56a1e121be814db0fba2b0389bd31e8c86ad9da0ab230a1357c8"
+    },
+    {
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap46_L_4",
+      "httpStatus": 307,
+      "expected": "json",
+      "result": "access denial HTML",
+      "publisherCode": "7641438225682771125",
+      "sha256": "aab5d25713de401fb38734d51ea6f210bf1f0b8f162dab93b27c1278aa3f40d3"
+    },
+    {
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap46_L_6",
+      "httpStatus": 307,
+      "expected": "json",
+      "result": "access denial HTML",
+      "publisherCode": "7641438225682771586",
+      "sha256": "8baa2d1455c2242ffa62ea9e2307dfdff42429bb4382a52eae9cd45fac21e180"
+    }
+  ],
+  "issuerSha256": {
+    "1101": "f8b24bc62e641ac6ec04a3765f381b404f21189f8e04ef9fbea27ac114b3749f",
+    "1216": "d28162ec68497882a1b8596378180dd137e6f5688012dcc75f0691b1acc4e226",
+    "2002": "9c1181143f851fd187adec9ad87a4ed3b8da70c8159fae8bf62945b5e4d6eb68",
+    "2303": "6fde653e20f07ad633abd4d4ebf20240f02cf69ecec5d37135251fc95888183b",
+    "2308": "b4a243106d3595148feced0fa2737ca6f057f4712afc7dee9c70c254ef741331",
+    "2317": "6f0b9676d4b289d535a6d61eba7e4df9e3f84297849530bb3d23ef60ca835d5a",
+    "2324": "a26e2929d262a1686307bd5bd21b83515933c56600086c39cebac7fe12ec863b",
+    "2330": "cc9e28858d72a11ae38a40d3834afbdfe24b23fcd627d3c2bbacfb3dd0d1f049",
+    "2382": "8ed643a99adb2d2516afd34ab3f58416616b7a2fcd8582be77ac8afcf49095e7",
+    "2412": "24124e1ed8dfe7baff356d3b7b583fc11f590a4e0359522f79c1035b9cafd21e",
+    "2454": "45290e94b156775150a763a05a77a0b87ac7020360ba03cde6a8ba3a0a02d701",
+    "2603": "a1883e1d4b37faf7e3d9d3c58f407a4e2506daaa417a9f6fef3afca22806fe48",
+    "2618": "bc2e9985b94f576b4c43ef380659f8d147c235dfe94510c02852035a5286c6fa",
+    "2881": "77c126781c5f01762bb980ac480c6064a109999064ab022b743c3249c1d46d83",
+    "2882": "8b0870dd021fd17fd2085641d9b64f3639ff89a37840cc4e654c6e13f2e58d99",
+    "2891": "bc25e8c85195a545d14d89053876b9f71fd6f2d5a1e0d088d30e1bb693453e4b",
+    "3231": "14e8764f3b34b4a0aa2c9237f54046a180275baf10f79ca360e4ec6df8d58365",
+    "3711": "159cfc678a3bf9100143d9f0b42fa3628459e040ffe122c107950115889bba33",
+    "4938": "636c29c5c607b53359754c421ef4d54376a6c1d02d0d5dd98d4adaccf3799e73",
+    "6505": "1e5fb7459b3915dbe207722247c5b26e58d3d82cc99fc91e7732062e1f0a5b05"
+  }
+}

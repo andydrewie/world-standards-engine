@@ -2,6 +2,12 @@
 
 The research implementation evaluates a proposed action against versioned rules and scoped evidence. The Taiwan company workspace brings together issuer, reporting, operations, and acquisition questions for TSMC and UMC. Coverage, verification, and practitioner review each have their own records. [Coverage](COVERAGE.md) · [Status and verification](STATUS.md)
 
+## Taiwan 20
+
+The [portfolio](cases/tw20/README.md) adds one shared [intake](wse/portfolio.py) for 20 issuer configurations. The original company workbench, ECO-17 and generic scenarios remain available. The [typed inputs](research/tw20/format.md) describe proposals and observed data. The dated rule expressions go to the unchanged Lean executable. The browser selects a versioned, precomputed result and checks the packet digest. No policy code is duplicated in JavaScript. The CLI also accepts new local control histories. A separate validated WSE xBRL-JSON report carries the resulting status and number of evaluated rules.
+
+[Transfer boundary](research/tw20/interface.sha256) · [Evidence to assessment](cases/tw20/README.md#reconstruct-a-case) · [Hosted compiler](operations/portfolio_site.py) · [Migration](docs/MIGRATION.md)
+
 ## Pilot change review
 
 [ECO-17](cases/change/README.md) crosses safety, substance restrictions, buyer practices, contracts, quality, equipment and continuity. The [decision bridge](wse/change.py) takes a fixed pilot question or a broader site question, resolves the observation cutoff for each plan and applies [validated mappings](wse/change_inputs.py). It verifies the pinned package before invoking the same evaluator used by earlier decisions. [Replay](operations/change_replay.py) compares fact dependencies with finding changes and persists the dated records in the existing journal.

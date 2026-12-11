@@ -40,3 +40,16 @@ python -m tests.explorer.check_taiwan "$@"
 python -m tests.explorer.check_taiwan_acquisition "$@"
 python -m tests.explorer.check_taiwan_workspace "$@"
 python -m tests.explorer.check_change "$@"
+
+# Taiwan 20. Rebuild all packets and compare the three dated records per proposal
+# plus the complete independent score with the original retained run.
+portfolio_dir=$(mktemp -d)
+trap 'rm -rf -- "$portfolio_dir"' EXIT
+python cases/tw20/public/verify.py
+python -m adapters.tw_filings check
+python -m unittest adapters.tw_filings.test_mapping -v
+python -m tests.benchmark.portfolio --output "$portfolio_dir/score.json"
+python -m operations.portfolio_replay --archive "$portfolio_dir/replay"
+python -m operations.portfolio_receipts "$portfolio_dir"
+python -m operations.portfolio_site --output "$portfolio_dir/site"
+python -m tests.explorer.check_portfolio --site "$portfolio_dir/site" "$@"

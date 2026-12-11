@@ -1,0 +1,113 @@
+{
+  "version": "1.0",
+  "base": "65d8a00",
+  "reservation": "802fca0",
+  "lanes": [
+    {
+      "id": "inheritance",
+      "owner": "judge20",
+      "state": "merged-ci-passed",
+      "artifact": "research/tw20/review.md"
+    },
+    {
+      "id": "sources",
+      "owner": "sources20",
+      "state": "verified",
+      "artifact": "cases/tw20/public/README.md"
+    },
+    {
+      "id": "issued",
+      "owner": "filings20",
+      "state": "four-validated",
+      "artifact": "cases/tw20/filings/validation.json"
+    },
+    {
+      "id": "base",
+      "owner": "chips20,industry20,services20",
+      "state": "verified",
+      "count": 30,
+      "artifact": "research/tw20/first-15.json"
+    },
+    {
+      "id": "interface",
+      "owner": "integration",
+      "state": "verified",
+      "artifact": "research/tw20/interface.sha256"
+    },
+    {
+      "id": "transfer",
+      "owner": "transfer20",
+      "after": [
+        "interface"
+      ],
+      "state": "verified",
+      "count": 10,
+      "artifact": "research/tw20/transfer-author.md"
+    },
+    {
+      "id": "freeze",
+      "owner": "judge20",
+      "after": [
+        "base",
+        "transfer",
+        "sources"
+      ],
+      "state": "frozen-before-score",
+      "artifact": "research/tw20/benchmark-v1.json"
+    },
+    {
+      "id": "score",
+      "owner": "checks20",
+      "after": [
+        "freeze"
+      ],
+      "state": "verified",
+      "artifact": "runs/tw20/score.json"
+    },
+    {
+      "id": "publish",
+      "owner": "integration",
+      "after": [
+        "score",
+        "issued",
+        "browser",
+        "media"
+      ],
+      "state": "published",
+      "artifact": "https://andydrewie.github.io/world-standards-engine/"
+    },
+    {
+      "id": "browser",
+      "owner": "industry20",
+      "after": [
+        "freeze"
+      ],
+      "state": "verified",
+      "artifact": "tests/explorer/check_portfolio.py"
+    },
+    {
+      "id": "media",
+      "owner": "media20",
+      "state": "verified",
+      "artifact": "docs/media/tw20/README.md"
+    },
+    {
+      "id": "main",
+      "owner": "integration",
+      "state": "tracked-on-pr",
+      "after": [
+        "publish",
+        "inheritance"
+      ],
+      "artifact": "https://github.com/andydrewie/world-standards-engine/pull/3",
+      "gate": "Observe both exact-head workflows before merge and the final push workflow afterwards. See PR for immutable links."
+    }
+  ],
+  "external": {
+    "practitioner": "No professional acceptance or operational authorization",
+    "licensing": "docs/SOURCES.md",
+    "issuerOriginals": "cases/tw20/filings/coverage.json",
+    "T4": "cases/taiwan/law/edition-verification-requirements.json",
+    "private": "Authentic action-specific approvals and evidence remain outside the public research corpus."
+  }
+}

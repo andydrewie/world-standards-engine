@@ -1,6 +1,6 @@
 # Implementation overview
 
-[EXECUTION.md](../EXECUTION.md) records the enduring controls and original campaign. The [successor criteria](../research/enterprise/acceptance.md) and [queue](../research/enterprise/queue.json) govern ECO-17. Preserve the [Taiwan campaign contract](../research/releases/taiwan-enterprise-campaign-v1.json) and [closure](../runs/2026-12-11-taiwan-enterprise-closure/README.md) as historical records. See [status](../STATUS.md).
+[EXECUTION.md](../EXECUTION.md) records the enduring controls and original campaign. The [successor criteria](../research/tw20/contract.md) and [queue](../research/tw20/queue.json) govern Taiwan 20. Preserve the [Taiwan campaign contract](../research/releases/taiwan-enterprise-campaign-v1.json) and [closure](../runs/2026-12-11-taiwan-enterprise-closure/README.md) as historical records. See [status](../STATUS.md).
 
 ## Outcome
 

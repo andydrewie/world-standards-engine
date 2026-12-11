@@ -40,11 +40,11 @@
     "semantics": "engine/Wse/Semantics.lean",
     "targets": "engine/proof-targets.sha256",
     "properties": [
-      "Wse.positiveRequiresSatisfiedExpression",
-      "Wse.missingRequiredEvidenceCannotSatisfy",
-      "Wse.satisfiedIsWithinScopeAndDate",
-      "Wse.materialGapPreventsReadiness",
-      "Wse.eligibilityRequiresReadiness"
+      "Wse.Proofs.positiveRequiresSatisfiedExpression",
+      "Wse.Proofs.missingRequiredEvidenceCannotSatisfy",
+      "Wse.Proofs.satisfiedIsWithinScopeAndDate",
+      "Wse.Proofs.materialGapPreventsReadiness",
+      "Wse.Proofs.eligibilityRequiresReadiness"
     ],
     "limitations": "General rule-semantics properties. Parser, adapters, interpretation fidelity, law coverage and evidence truth rely on separate checks.",
     "buildIdentity": "See the assessment evaluator field and run manifests for executable SHA-256."

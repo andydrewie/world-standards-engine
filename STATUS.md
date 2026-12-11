@@ -1,18 +1,22 @@
 # Execution status
 
-The review branch is `codex/world-standards-engine-mission`, based on `569c2b94c3c0d92df9cdca203e4b6d9828b77d7b`. Implementation began 11 December 2026 UTC. The branch contains a running Lean evaluator, Python evidence bridge, CLI and browser explorer. [Draft pull request #1](https://github.com/andydrewie/world-standards-engine/pull/1) is open for review.
+World Standards Engine runs a scoped research evaluator, CLI, and interactive explorer. The active branch is `codex/world-standards-engine-mission`, based on `569c2b94c3c0d92df9cdca203e4b6d9828b77d7b`. Implementation began 11 December 2026 UTC. [Draft pull request #1](https://github.com/andydrewie/world-standards-engine/pull/1) contains the implementation and evidence.
 
-## Accepted integration
+## Verified scope
 
-- The industrial-device case evaluates the EU CRA, U.S. FCC authorization, and a fictional contractual release gate. CycloneDX and XBRL evidence both change findings. A scoped XBRL cost estimate participates in ranking eligible options.
-- Additional cases cover GDPR processor contracts, Taiwan's direct-collection notice, and EU GPSR online listing information. A separate Lean command computes a conditional GDPR statutory ceiling with exact arithmetic.
-- The expanded critical benchmark includes the original 48 cases plus 19 added cases. All 67 passed on the recorded expansion build. The first 48-case score and repairs remain inspectable.
-- Current verification covers research use. See the unresolved questions, source rights, and pending practitioner reviews in each investigation.
+- The industrial-device case evaluates EU CRA risk documentation, U.S. FCC authorization, and a fictional customer release gate. An exact CycloneDX configuration check and taxonomy-backed XBRL approval with corroborating evidence change the release finding. A scoped XBRL estimate changes the cost comparison.
+- Separate proposed actions evaluate a GDPR processor arrangement, Taiwan's collection-notice requirement, and EU GPSR online-offer information. The Lean executable also computes a conditional Article 83(5) ceiling.
+- The final local gate passed 48 unit and integration tests, 12 Lean declaration checks, 11 cap cases, 7 wire and compatibility checks, and 67 frozen critical cases. Desktop and mobile Chromium runs verified actual reassessment and stale-result handling. [Run manifest](runs/2026-12-11-mission/manifest.json)
+- A fresh checkout passed the unified suite. GitHub Actions passed at the integrated checkpoint `66f42c50`. [Clean-checkout record](runs/2026-12-11-mission/manifest.json) · [GitHub Actions](https://github.com/andydrewie/world-standards-engine/actions/runs/48829403287)
 
-## Reproduce and review
+## Corrections and replay
 
-- [Quick start](README.md#run-the-engine) and [runtime contracts](docs/RUNTIME.md)
-- [Coverage](COVERAGE.md), [source investigations](cases/investigations/README.md) and [active task queue](research/tasks.jsonl)
-- [Run manifest](runs/2026-12-11-mission/manifest.json), [expanded score](runs/2026-12-11-mission/critical-expansion-first-score.json), and [first score](runs/2026-12-11-mission/critical-first-score.json)
+The first benchmark score and its repaired rerun are preserved. The expanded benchmark retains the original 48 cases and adds 19. The latest score observed no false clearance in 25 positive determinations, no missed blocker in 6 applicable blockers, and no false certainty in 20 unresolved cases. All 42 adjudicated definitive cases produced a useful determination. All 62 valid replay pairs agreed. [First score](runs/2026-12-11-mission/critical-first-score.json) · [Release score](runs/2026-12-11-mission/critical-expanded-release-score.json)
 
-The core integration passed a clean-checkout run. The historical-edition correction preserves the original result and surfaces earlier U.S. and Taiwan editions as coverage gaps. The source queue continues with the IFRS S2 and GRI 102 investigation.
+The evidence-withdrawal and omitted-exception drills each identified one affected assessment and two unaffected assessments. The edition-gap correction preserves the original scoped result and its corrected replay. [Evidence withdrawal](runs/2026-12-11-mission/operations-evidence-withdrawal.json) · [Exception correction](runs/2026-12-11-mission/operations-exception-correction.json) · [Historical edition replay](runs/2026-12-11-mission/historical-edition-coverage-replay.json)
+
+## Reproduce and resume
+
+Run `scripts/verify` using the [installation and launch commands](README.md#run-the-engine). Follow the [source investigation packages](cases/investigations/README.md) to inspect specific interpretations, inputs, checks, and exceptions. [Desktop](runs/2026-12-11-mission/explorer-desktop.png) · [Mobile](runs/2026-12-11-mission/explorer-mobile.png) · [Evidence detail](runs/2026-12-11-mission/explorer-evidence.png)
+
+Read [COVERAGE.md](COVERAGE.md) and the [task queue](research/tasks.jsonl) for current limits. Operational use requires review of the specific interpretations and factual evidence. For the next reporting investigation, obtain the issued GRI 102 and GRI 1 texts through authorized access, confirm software-use rights, and test each directional disclosure mapping with independent expected outcomes. [Resumption record](cases/investigations/gri-102-ifrs-s2-directional-reuse/research.json)

@@ -1,60 +1,60 @@
 {
   "affected": 1,
-  "affectedAssessmentSha256": "95f21f64b0595f111dceec3528d50bca2631c057d991095f5d9f2f86115539ec",
-  "buildSha256": "c13d43f96ceb0e10c10899787741081a1e1bc693514d0ab2ab003d9cb8a5d239",
+  "affectedAssessmentSha256": "7198afbe6d2174e87685c2007c72d0d7beeefedf9eddb57a3f50547abcff22a3",
+  "buildSha256": "d95b2aace574c05f47f8d0e17a7ca71aa732175378fc85a1d71b70e3481ef741",
   "classification": "synthetic-drill",
   "events": [
     {
-      "hash": "59743171590f0f266e7b6378a312da0e2ee5550a5c5855c587e019c72566a8a1",
+      "hash": "42ae2ee97eadddc40680c7eefe06c8d3fd70d0c198a887176f2f7e4b25db07bf",
       "recordedAt": "2026-12-11T12:00:00Z",
       "type": "assessment-issued"
     },
     {
-      "hash": "a572909d1e31fd1164243c848304b9c8b5545ea45c91657419ba713d7ba78f20",
+      "hash": "06c44400f7c1ea75769ceae6903145626a2bd26c94234ec1b50fa0e245cbf26b",
       "recordedAt": "2027-12-10T12:00:00Z",
       "type": "assessment-issued"
     },
     {
-      "hash": "0da8acf71d1be1e81323b1bfbc80146e45cc0a61fafce2062a4a023af55beb0a",
+      "hash": "722e493c22fb9fc78e879db212325392a44e8757b9b6259abb35607d6e6f81f7",
       "recordedAt": "2027-12-11T12:00:00Z",
       "type": "assessment-issued"
     },
     {
-      "hash": "2347786df49dff9c06da5aba64798d791ba730dec8584e754fd87b7b67f730a7",
+      "hash": "f592900803e0dbb047fea08c6e6bcb883e76488220557253107522cd74e5ed3b",
       "recordedAt": "2027-12-12T09:00:00Z",
       "type": "incident-detected"
     },
     {
-      "hash": "2a704780982c2115f34ba4662719de244e2bdf298b30b1897a1b287e0eecee07",
+      "hash": "a7fb90e742d6a63ad160c17ca9ae9e6a0de09ab11cb101beda833d13e5c30309",
       "recordedAt": "2027-12-12T09:01:00Z",
       "type": "incident-contained"
     },
     {
-      "hash": "43de41f3d105b6802e22d1616e432239c2b42953ef62b5c20d9d8e19ac9ff1e2",
+      "hash": "ab97d9922a7a0b444e45b2590332d912a4da7d5d4589abb0bd7e71cbe1509dad",
       "recordedAt": "2027-12-12T09:02:00Z",
       "type": "correction-recorded"
     },
     {
-      "hash": "4f3ad0cf4f2966346cdf991841a8843e0f1eb716f105542cd53c33a1107fbbde",
+      "hash": "85b2a565a1ee2fac986211c02740e49f6a55469a916f53f60d6f646c3c1ac4ee",
       "recordedAt": "2027-12-12T09:03:00Z",
       "type": "assessment-replayed"
     },
     {
-      "hash": "782da772cf3de0e504f269aae6e2a308ce3d286198cfa477f5f76f53c8e6496d",
+      "hash": "dee06c4887fdfaee0b6ec0986cbaf4c9da07e86e71b9fe978a32e635de9be9a0",
       "recordedAt": "2027-12-12T09:04:00Z",
       "type": "incident-restored"
     }
   ],
   "fixture": "tests/operations/evidence-withdrawal-v1.json",
   "fixtureSha256": "e42661ddcd603616e02258a837e11705e479947df405b53685a5926c51a36c7c",
-  "historicalAssessmentSha256": "e936fbf0ba457ce48b3401434789df1f89cd80c7b73735fe0dd9ff753c3bd13c",
+  "historicalAssessmentSha256": "f27d876af4d3e8fb4ad9b85ad254dbf9bd7fc06b7d5c9ac99c8ff674bff73965",
   "initialStatus": "conditional",
-  "journalHead": "782da772cf3de0e504f269aae6e2a308ce3d286198cfa477f5f76f53c8e6496d",
+  "journalHead": "dee06c4887fdfaee0b6ec0986cbaf4c9da07e86e71b9fe978a32e635de9be9a0",
   "machineReview": "tests/operations/evidence-withdrawal-v1-review.json",
-  "replayedAssessmentSha256": "966dbd10ba6cb003fe1e548144dad92a54fd2f642405fdf622fe109ec76d9c2e",
+  "replayedAssessmentSha256": "6a724950824893182fbb3177596cbdf4bdfac26a3f97dddf9375349f4bf1f972",
   "replayedReliance": "active",
   "replayedStatus": "review-required",
   "schemaVersion": "1.0.0",
   "unaffected": 2,
-  "unrelatedAssessmentSha256": "6fdf77b2e75d03d737b5061d27dce21a4f610854fc6baeceb9c031d804007ceb"
+  "unrelatedAssessmentSha256": "66b8ca01b1ed2dbc1b54b49d9ce098921ac1e46cb0c54e041757bc5160ad70dc"
 }

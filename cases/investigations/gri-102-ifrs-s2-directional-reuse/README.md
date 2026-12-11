@@ -1,0 +1,7 @@
+# Directional reuse of greenhouse gas disclosure
+
+The IFRS Foundation and GRI joint statement describes reusing particular IFRS S2 emissions disclosures toward corresponding GRI 102 obligations. It identifies the 2004 GHG Protocol accounting standard and location references in the GRI 1 content index as conditions. This is a candidate for directional reuse of facts under a stated scope, with measurement basis, entity/reporting group, period and source references retained. [Joint statement, section 4](https://www.globalreporting.org/media/skah10bp/gri-102-and-ifrs-s2-statement-on-reporting-on-both-standards-and-equivalence.pdf)
+
+[Research record](research.json) preserves eight official artifact identities, the acquisition digests, the scope limits and exact resumption criteria. The GRI publisher FAQ uses publication on or after 1 January 2027 for the GRI 102 transition. IFRS S2 amendments under paragraph C1B use annual periods beginning on or after that date. The corresponding clauses, local adoption, actual reporting election and product-use rights still need scoped review. The joint statement does not establish whole-standard equivalence, reverse direction, or a legal obligation for a particular organization.
+
+The [prior project inspection](prior-project.md) records the exact commit and reproduced Scope 3 regression results. This investigation imports no earlier executable rule into World Standards Engine.

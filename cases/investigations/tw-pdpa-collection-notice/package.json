@@ -28,11 +28,11 @@
     "semantics": "engine/Wse/Semantics.lean",
     "targets": "engine/proof-targets.sha256",
     "properties": [
-      "Wse.positiveRequiresSatisfiedExpression",
-      "Wse.missingRequiredEvidenceCannotSatisfy",
-      "Wse.satisfiedIsWithinScopeAndDate",
-      "Wse.materialGapPreventsReadiness",
-      "Wse.eligibilityRequiresReadiness"
+      "Wse.Proofs.positiveRequiresSatisfiedExpression",
+      "Wse.Proofs.missingRequiredEvidenceCannotSatisfy",
+      "Wse.Proofs.satisfiedIsWithinScopeAndDate",
+      "Wse.Proofs.materialGapPreventsReadiness",
+      "Wse.Proofs.eligibilityRequiresReadiness"
     ],
     "limitations": "General rule-semantics properties. Parser, adapters, interpretation fidelity, law coverage and evidence truth rely on separate checks.",
     "buildIdentity": "See the assessment evaluator field and run manifests for executable SHA-256."
@@ -42,6 +42,7 @@
     "wse/service.py"
   ],
   "reproduce": [
+    "python tests/benchmark/run.py --lock research/benchmark/critical-expansion-lock-v1.json",
     "python -m wse formosa-taiwan-collection --scoped-question"
   ],
   "limits": [
@@ -51,5 +52,18 @@
     "Article 6 special data",
     "Security and retention"
   ],
-  "corrections": []
+  "corrections": [],
+  "independentExpectations": {
+    "path": "research/benchmark/tw-pdpa-notice-v1.json",
+    "lock": "research/benchmark/critical-expansion-lock-v1.json",
+    "caseIds": [
+      "T-01-collected-with-notice",
+      "T-02-omitted-notice",
+      "T-03-actual-knowledge-waiver",
+      "T-04-waiver-asserted-no-support",
+      "T-05-indirect-collection-article-9-unassessed",
+      "T-06-operative-edition-day",
+      "T-07-previous-edition-unassessed"
+    ]
+  }
 }

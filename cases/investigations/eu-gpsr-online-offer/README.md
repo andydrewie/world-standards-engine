@@ -26,6 +26,8 @@ The authentic English Official Journal text and the Official Journal amending ac
 ```sh
 lake build
 python tests/benchmark/run.py --lock research/benchmark/critical-expansion-lock-v1.json
+python -m wse formosa-consumer-online-offer --scoped-question
+python -m wse formosa-consumer-online-offer
 ```
 
 The [observed expansion score](../../../runs/2026-12-11-mission/critical-expansion-first-score.json) includes the 12 pre-frozen GPSR cases. The direct Lean command uses stipulated findings about the parties and offer. The scenario's own broader question includes general safety, sector duties, consumer rights and physical labels. Other distance-sale channels, marketplace provider duties and evidence extraction are outside this investigation. Machine review is recorded. Practitioner review and authorization for reliance are pending.

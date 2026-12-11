@@ -2,15 +2,139 @@
   "schemaVersion": "1.0.0",
   "runId": "2026-12-11-mission",
   "startedAt": "2026-12-11T16:43:45Z",
-  "recordedAt": "2026-12-11T16:43:45Z",
+  "recordedAt": "2026-12-11T16:52:19Z",
   "baseCommit": "569c2b94c3c0d92df9cdca203e4b6d9828b77d7b",
   "branch": "codex/world-standards-engine-mission",
-  "activity": "Inspected current remote and local state, cloned exact main and began implementation.",
-  "telemetry": { "logicalCpus": 5, "toolTokenUsage": null, "expertReviewMinutes": null, "concurrentWorkerSlotsUsed": 6 },
+  "activity": "Built, exercised and verified the scoped engine, evidence adapters, source investigations and working UI.",
+  "telemetry": {
+    "logicalCpus": 5,
+    "toolTokenUsage": null,
+    "expertReviewMinutes": null,
+    "concurrentWorkerSlotsUsed": 6,
+    "finalVerificationStartedAt": "2026-12-11T16:51:25Z",
+    "finalVerificationEndedAt": "2026-12-11T16:51:58Z",
+    "elapsedVerificationSeconds": 33,
+    "computeUsage": null
+  },
   "observations": [
-    {"check": "Remote and local main agree", "result": "passed"},
-    {"check": "Live GitHub About description matches canonical mission", "result": "passed"},
-    {"check": "Initial default sandbox clone", "result": "blocked", "detail": "Configured proxy unreachable in default sandbox. Authorized reviewed git clone succeeded."}
+    {
+      "check": "Remote and local main agree",
+      "result": "passed"
+    },
+    {
+      "check": "Live GitHub About description matches canonical mission",
+      "result": "passed"
+    },
+    {
+      "check": "Initial default sandbox clone",
+      "result": "blocked",
+      "detail": "Configured proxy unreachable in default sandbox. Authorized reviewed git clone succeeded."
+    },
+    {
+      "check": "Independent clean-checkout verification",
+      "commit": "66f42c50b8a34aacff1dbcbf7806c3ca452e15d5",
+      "command": "scripts/verify",
+      "result": "passed",
+      "startedAt": "2026-12-11T16:50:15Z",
+      "endedAt": "2026-12-11T16:50:54Z"
+    },
+    {
+      "check": "Final local scripts/verify, including updated browser evidence capture",
+      "result": "passed",
+      "testCounts": {
+        "native": 14,
+        "xbrl": 8,
+        "operations": 7,
+        "integration": 19
+      }
+    },
+    {
+      "check": "Lean declaration replay and axiom policy",
+      "result": "passed",
+      "proofCount": 12,
+      "negativeControlsRejected": 2,
+      "artifact": "proof-audit.txt"
+    },
+    {
+      "check": "GDPR cap and strict evaluator ingress",
+      "result": "passed",
+      "capCases": 11,
+      "wireAndCompatibilityChecks": 7
+    },
+    {
+      "check": "Expanded frozen benchmark",
+      "result": "passed",
+      "scored": 67,
+      "criticalDefects": 0,
+      "criticalFalseClearances": 0,
+      "artifact": "critical-expanded-release-score.json"
+    },
+    {
+      "check": "Arelle XBRL export and re-import",
+      "result": "passed",
+      "artifact": "xbrl-export-validation.json"
+    },
+    {
+      "check": "Operational containment, correction and replay",
+      "result": "passed",
+      "artifacts": [
+        "operations-evidence-withdrawal.json",
+        "operations-exception-correction.json",
+        "historical-edition-coverage-replay.json"
+      ]
+    },
+    {
+      "check": "Desktop and mobile explorer with structured evidence and stale-result guard",
+      "result": "passed",
+      "viewports": [
+        [
+          1440,
+          1000
+        ],
+        [
+          390,
+          844
+        ]
+      ],
+      "artifacts": [
+        "explorer-desktop.png",
+        "explorer-mobile.png",
+        "explorer-evidence.png"
+      ]
+    },
+    {
+      "check": "GitHub pull request Actions",
+      "result": "passed",
+      "commit": "66f42c50b8a34aacff1dbcbf7806c3ca452e15d5",
+      "url": "https://github.com/andydrewie/world-standards-engine/actions/runs/48829403287"
+    }
   ],
-  "taskQueue": "research/tasks.jsonl"
+  "taskQueue": "research/tasks.jsonl",
+  "artifacts": {
+    "verifiedImplementationCommit": "2a9c23fb4ec6b0dc74ee93d4f99cbf385e44dcd9",
+    "buildSha256": "d95b2aace574c05f47f8d0e17a7ca71aa732175378fc85a1d71b70e3481ef741",
+    "sourcesSha256": "0a9ebfc2af8f165a7c8a472b2c99de9f9cc6ad301c6324972550df4b1ed624b3",
+    "interpretationsSha256": "b27d5535b98505cc1b1a7b309100ad2a2bb06ea3182ea181ec8e7c8f9cc1dfe0",
+    "rulePackageVersion": "1.2.0",
+    "rulePackageSha256": "599c8329abb2f5620864992b02a3d27b8d81878c9bbb8495cb3104dc88735517",
+    "criticalLockSha256": "d248d402bc3b6e77022225e54410128646785d3534eeb0b80c296ebe52d610af",
+    "semanticsSha256": "7987712497bca91db7c2636e8766134e4ec7bbeddd4fa9ca990dbc4b261db16a",
+    "taxonomySha256": "d6b662c03b56732283fb06efd5926c32fcf4bf45df0970611e085d0709a9e2c9",
+    "nativeSchemaSha256": "3e92dddbc30cf7f6a02b80f0942b1a4cfd4fb1c26f1dfc4310afa9d613cafb93",
+    "requirementsSha256": "355855577b8b72124544e8d8f613323b02c8b650ca94ed2c0b0557bffcc9826d"
+  },
+  "toolchain": {
+    "python": "3.12",
+    "lean": "4.24.0",
+    "arelle": "2.48.1",
+    "jsonschema": "4.26.0",
+    "referencing": "0.37.0",
+    "playwright": "1.62.0",
+    "chromium": "156.0.8078.79"
+  },
+  "pullRequest": "https://github.com/andydrewie/world-standards-engine/pull/1",
+  "scopeLimitations": [
+    "Practitioner review and operational authorization remain pending.",
+    "Directional reuse investigation is pending authorized operative GRI access and software usage-right confirmation."
+  ]
 }

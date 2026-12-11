@@ -91,8 +91,10 @@ def check_desktop(browser, url, screenshot_dir):
     expect(proposed.get_by_text("Arelle 2.48.1", exact=True)).to_be_visible()
     expect(proposed.get_by_text("Passed", exact=True)).to_be_visible()
     no_overflow(page, "Desktop evidence details")
-    validator.scroll_into_view_if_needed()
-    screenshot(page, screenshot_dir, "explorer-evidence.png")
+    if screenshot_dir is not None:
+        proposed.locator(".evidence-block").first.screenshot(
+            path=screenshot_dir / "explorer-evidence.png", animations="disabled",
+        )
 
     limited = request(page, lambda: page.locator("#question-scope").select_option("limited"))
     matches(limited, cli("--scoped-question"), "CLI and HTTP limited assessment")

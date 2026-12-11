@@ -10,7 +10,7 @@ World Standards Engine runs scoped research assessments in Lean. The explorer an
 | Executable rules | 9 rule declarations in the [active package](catalog/rule-packs.json). |
 | Jurisdiction profiles | 3 selectable profiles. 3 contain at least one scoped statutory or regulatory rule. |
 | Named scenarios | 4 user-facing questions with alternatives and typed evidence. |
-| Checked declarations | Awaiting integrated verification in the current [verification manifest](runs/2026-12-11-mission/manifest.json). General properties apply to the modeled evaluator. |
+| Checked declarations | 12 in the current [verification manifest](runs/2026-12-11-mission/manifest.json). General properties apply to the modeled evaluator. |
 | XBRL | Arelle-backed xBRL-JSON input and output using the WSE taxonomy and a documented OIM profile. |
 | Native evidence | CycloneDX 1.6 input with revision, firmware digest and knowledge-date matching. |
 | Practitioner review | 0 recorded. |

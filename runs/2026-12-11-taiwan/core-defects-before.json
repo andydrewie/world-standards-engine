@@ -1,0 +1,77 @@
+{
+  "baselineCommit": "d41c98a6fb78af4bc4ce0cc0dbb28c64ed32e70f",
+  "conflictingAcceptedClaims": {
+    "status": "conditional",
+    "finding": {
+      "applicability": "applicable",
+      "applicabilityEvidence": "sufficient",
+      "domains": [
+        "contracts-ip-competition",
+        "cybersecurity-ot",
+        "software-hardware-supply-chain"
+      ],
+      "evaluation": "satisfied",
+      "evidence": "sufficient",
+      "interpretationId": "wse.int.contract.release-evidence",
+      "interpretationReview": "research",
+      "reason": "requirement-satisfied",
+      "ruleId": "contract.customer.release-evidence"
+    },
+    "reviewDependencies": [
+      {
+        "kind": "interpretation-review",
+        "id": "wse.int.contract.release-evidence",
+        "version": "1.0.0"
+      },
+      {
+        "kind": "interpretation-review",
+        "id": "wse.int.eu.cra.article13.4",
+        "version": "1.0.0"
+      }
+    ],
+    "inputSha256": "fbf2fb0ae2fcc1e1860347f258e5de017d12d3523fd845e486bb6c889fa57022",
+    "acceptedScenarioState": "no",
+    "acceptedNativeState": "yes",
+    "mappedValue": "yes"
+  },
+  "knowledgeBeforeLocalRules": {
+    "status": "ready-within-assessed-scope",
+    "coverageGaps": [],
+    "inputSha256": "76f470f91873253b9a69639cf151ec21e720bfa5055be55567d92a9fd2b70650",
+    "outsideKnowledgeWindow": [
+      "contract.customer.release-evidence",
+      "eu.cra.article13.4.risk-assessment",
+      "eu.gdpr.article28.3.processor-instrument",
+      "eu.gpsr.article19.manufacturer-contact",
+      "eu.gpsr.article19.product-identification",
+      "eu.gpsr.article19.responsible-person-contact",
+      "eu.gpsr.article19.warnings",
+      "internal.formosa.annual-reporting.facility-lineage",
+      "tw.pdpa.article8.collection-notice",
+      "us.epa.ghgrp.ry2025.stationary-combustion-report",
+      "us.fcc.15.101.class-a-authorization",
+      "us.sec.regsx.3-01.audited-balance-sheets"
+    ],
+    "visibleRuleIds": []
+  },
+  "disputedExemption": {
+    "status": "ready-within-assessed-scope",
+    "finding": {
+      "applicability": "not-applicable",
+      "applicabilityEvidence": "sufficient",
+      "domains": [
+        "contracts-ip-competition",
+        "privacy-data"
+      ],
+      "evaluation": "not-applicable",
+      "evidence": "not-needed",
+      "interpretationId": "wse.int.tw.pdpa.article8",
+      "interpretationReview": "unresolved",
+      "reason": "applicability-condition-false",
+      "ruleId": "tw.pdpa.article8.collection-notice"
+    },
+    "reviewDependencies": [],
+    "inputSha256": "efa77bb565ae673d6608375ff9b4cb846cff0f321af3ab9d0d7d33c1606c8f26",
+    "selectedReviewState": "unresolved exemption"
+  }
+}

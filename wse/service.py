@@ -9,6 +9,7 @@ from fractions import Fraction
 from functools import lru_cache
 from pathlib import Path
 
+from .evidence import mapped_claims, resolve_fact_claims, resolve_states
 from .records import ROOT, canonical, digest, index_unique, load, validate
 from .review import REVIEW_DEPENDENCY, bind_rule_reviews, relevant_reviews
 
@@ -73,15 +74,6 @@ def _revision_dimension(dimensions):
     return None
 
 
-def _status_for(values):
-    unique = set(values) - {"unknown"}
-    if not unique:
-        return "unknown"
-    if len(unique) > 1:
-        return "conflict"
-    return unique.pop()
-
-
 def _mapping_for_report(alternative, fact, knowledge_date, related_approval):
     path = alternative.get("reportPath")
     recorded_at = alternative.get("reportRecordedAt")
@@ -119,7 +111,7 @@ def _mapping_for_report(alternative, fact, knowledge_date, related_approval):
     )
     approval_reason = "scoped-reviewed-supplier-record-unavailable"
     if relevant_approval:
-        reported = _status_for(
+        reported = resolve_states(
             {"true": "yes", "1": "yes", "false": "no", "0": "no"}.get(str(a["value"]).lower(), "unknown")
             for a in approvals
         )
@@ -171,19 +163,61 @@ def _mapping_for_bom(alternative, fact, knowledge_date):
     return {**bom, "state": "accepted", "path": path}
 
 
-def _observations(alternative, knowledge_date, subject):
+def _observations(alternative, knowledge_date, subject, scope):
     history = alternative.get("assertions", [])
-    for entry in history:
-        validate("assertion", entry)
     observed = {}
     for entry in history:
+        validate("assertion", entry)
+        action_from = entry.get("effectiveFrom", "0001-01-01")
+        action_through = entry.get("effectiveThrough", "9999-12-31")
+        for date_key in ("effectiveFrom", "effectiveThrough"):
+            if date_key in entry:
+                validate("date", entry[date_key])
+        if action_from > action_through:
+            raise ValueError("Assertion effective interval is invalid")
         if (
             entry["subject"] == subject
             and entry.get("configuration", alternative["configuration"]) == alternative["configuration"]
+            and entry.get("entity", scope["entity"]) == scope["entity"]
+            and entry.get("facilityId", scope.get("facilityId")) == scope.get("facilityId")
             and entry["recordedAt"] <= knowledge_date
+            and action_from <= scope["actionDate"] <= action_through
         ):
-            observed.setdefault(entry["key"], []).append(entry["state"])
-    return {key: _status_for(states) for key, states in observed.items()}, history
+            observed.setdefault(entry["key"], []).append({
+                "source": "scenario-assertion",
+                "state": entry["state"],
+                "recordSha256": digest(canonical(entry)),
+                **{key: entry[key] for key in (
+                    "origin", "kind", "subject", "configuration", "entity",
+                    "facilityId", "recordedAt", "effectiveFrom", "effectiveThrough",
+                ) if key in entry},
+            })
+    return observed, history
+
+
+def question_rule_coverage(profile, knowledge_date, rules, required_rule_ids=()):
+    """Identify the rules a scoped decision can see at the selected knowledge date."""
+    local = {
+        rule["id"]: rule for rule in rules
+        if profile in rule["profiles"]
+    }
+    required = set(required_rule_ids)
+    in_question = required if required else set(local)
+    visible = {
+        identifier for identifier in in_question & local.keys()
+        if local[identifier].get("knownFrom", "0001-01-01") <= knowledge_date
+    }
+    gaps = []
+    if not visible:
+        gaps.append("No rule for this question is available in the selected jurisdiction and knowledge window.")
+    elif required - visible:
+        gaps.append("Some rules required by this question are unavailable in the selected jurisdiction and knowledge window.")
+    return {
+        "profile": profile,
+        "visibleLocalRuleIds": sorted(visible),
+        "unavailableLocalRuleIds": sorted(in_question - visible),
+        "gaps": gaps,
+    }
 
 
 def _report_costs(costs, report, action_date):
@@ -301,6 +335,10 @@ def run_scenario(scenario_id, overrides=None):
         validate("approvalEvidence", approval)
     scenario = deepcopy(index_unique(list_scenarios(), "scenario")[scenario_id])
     _override(scenario, overrides, profiles)
+    rule_coverage = question_rule_coverage(
+        scenario["profile"], scenario["knowledgeDate"], pack["rules"], scenario.get("coverageRuleIds", ()),
+    )
+    scenario["coverageGaps"] = list(dict.fromkeys([*scenario["coverageGaps"], *rule_coverage["gaps"]]))
     alternatives = []
     evidence = {}
     dependencies = {
@@ -322,6 +360,7 @@ def run_scenario(scenario_id, overrides=None):
             if isinstance(ref, dict) and ref.get("sourceVersion", source["version"]) != source["version"]:
                 raise ValueError(f"Source version mismatch for {source_id}")
             dependencies.add(("source", source["id"], source["version"]))
+    applicability_bases = load(ROOT / "catalog/applicability-review-bases.json")
     for original in scenario["alternatives"]:
         alternative = deepcopy(original)
         if original["id"] == scenario["proposedAlternativeId"] and scenario["configuration"] != original["configuration"]:
@@ -334,20 +373,20 @@ def run_scenario(scenario_id, overrides=None):
             "actionDate": scenario["actionDate"], "supplierId": scenario.get("supplierId"),
         }
         subject = alternative.get("subject", configuration["product"])
-        facts, history = _observations(alternative, scenario["knowledgeDate"], subject)
+        fact_scope.update(scenario.get("reportingScope", {}))
+        observations, history = _observations(alternative, scenario["knowledgeDate"], subject, fact_scope)
         if not overrides.get("includeBom", True) and alternative["id"] == scenario["proposedAlternativeId"]:
             alternative.pop("bomPath", None)
         if not overrides.get("includeReport", True) and alternative["id"] == scenario["proposedAlternativeId"]:
             alternative.pop("reportPath", None)
         related_approval = approvals.get(alternative.get("approvalEvidenceId"))
         bom = _mapping_for_bom(alternative, fact_scope, scenario["knowledgeDate"])
-        if reporting_scope := scenario.get("reportingScope"):
+        if scenario.get("reportingScope"):
             from .reporting import MAPPING as REPORTING_MAPPING, map_annual_reporting
 
             report, facility = map_annual_reporting(
-                alternative, {**fact_scope, **reporting_scope}, scenario["knowledgeDate"], bom
+                alternative, fact_scope, scenario["knowledgeDate"], bom
             )
-            facts.update(facility["facts"])
             dependencies.add(("mapping", REPORTING_MAPPING, VERSION))
             for kind, key, record in (
                 ("facility-reporting", "recordId", facility.get("record")),
@@ -358,8 +397,13 @@ def run_scenario(scenario_id, overrides=None):
         else:
             report = _mapping_for_report(alternative, fact_scope, scenario["knowledgeDate"], related_approval)
             facility = None
-        facts.update(report["facts"])
-        facts.update(bom["facts"])
+        facts, fact_resolution = resolve_fact_claims(
+            observations,
+            mapped_claims("xbrl-report", report, path=report.get("path"), reportSha256=report.get("digest")),
+            mapped_claims("native-bom", bom, path=bom.get("path"), documentSha256=bom.get("sourceSha256")),
+            mapped_claims("facility-report", facility, recordId=(facility.get("record") or {}).get("recordId"))
+            if facility is not None else {},
+        )
         costs = _report_costs(alternative["costs"], report, scenario["actionDate"])
         evidence[alternative["id"]] = {
             "configuration": configuration,
@@ -367,6 +411,7 @@ def run_scenario(scenario_id, overrides=None):
             "xbrl": report,
             "native": bom,
             "mappedFacts": facts,
+            "factResolution": fact_resolution,
         }
         if facility is not None:
             evidence[alternative["id"]]["facilityReporting"] = facility
@@ -381,7 +426,7 @@ def run_scenario(scenario_id, overrides=None):
         alternatives.append({"id": alternative["id"], "label": alternative["label"], "facts": facts, "costs": costs})
     evaluator_rules, reviews = bind_rule_reviews(
         pack["rules"], interpretations, action_date=scenario["actionDate"],
-        knowledge_date=scenario["knowledgeDate"],
+        knowledge_date=scenario["knowledgeDate"], applicability_bases=applicability_bases["rules"],
     )
     evaluator_input = {
         "schemaVersion": VERSION, "decisionId": scenario_id, "actionDate": scenario["actionDate"],
@@ -391,7 +436,9 @@ def run_scenario(scenario_id, overrides=None):
         "rules": evaluator_rules, "policy": scenario["policy"],
     }
     result, evaluator = evaluate(evaluator_input)
-    relied_on_reviews = relevant_reviews(result, reviews)
+    relied_on_reviews = relevant_reviews(result, reviews, evaluator_rules)
+    if any(rule.get("applicabilityReviewBasis") for rule in evaluator_rules if rule["id"] in rule_coverage["visibleLocalRuleIds"]):
+        dependencies.add(("mapping", "applicability-review-bases", applicability_bases["version"]))
     dependencies.update(
         (REVIEW_DEPENDENCY, identifier, review["version"])
         for identifier, review in relied_on_reviews.items()
@@ -407,6 +454,7 @@ def run_scenario(scenario_id, overrides=None):
         "questionCoverage": {
             "consideredDomains": scenario["coveredDomains"], "materialOmissions": scenario["coverageGaps"],
             "editionNotes": scenario.get("editionNotes", []),
+            "ruleCoverage": rule_coverage,
         },
         "scenarioParameters": {key: scenario[key] for key in ("profile", "actionDate", "knowledgeDate", "configuration")},
         "evidence": evidence, "authorizationHistory": [],

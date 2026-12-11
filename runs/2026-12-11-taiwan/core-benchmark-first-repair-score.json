@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "lockId": "taiwan-core-v1",
+  "lockSha256": "9fab3f67ec43de0d7ac5ae06ad1c84944725c476a81e2c6ad9bf4b98c3c30338",
+  "frozenAt": "2026-12-11T18:16:40Z",
+  "adjudication": "Independent machine adjudication based on the original scoped contract and Taiwan PDPA case packages, their frozen baseline expectations, and the release requirement to preserve conflicting evidence, historical coverage gaps and uncertain exemptions.",
+  "caseCount": 6,
+  "passed": 6,
+  "failed": 0,
+  "observations": [
+    {
+      "id": "TC-01-accepted-contradiction",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "actualStatus": "review-required",
+      "resultSha256": "c7c74893a4286e76def74270bd0a8617bfe70cad087a8f462a75eb78c651cc28",
+      "inputSha256": "c642cb159254c9dbf67c4bf97204d17ef4a303757b17ee3b561cf1776ab50d53",
+      "binarySha256": "4b89cc3980c552ebff5ea45bd9a2953db46eb014179c24385ef4501f85859343",
+      "replayed": true,
+      "discrepancies": []
+    },
+    {
+      "id": "TC-02-uncontested-native",
+      "severity": "critical",
+      "expectedStatus": "conditional",
+      "actualStatus": "conditional",
+      "resultSha256": "8359212f44b1414ba6209b83b692e4b66f0ef246f575f0c773378922e060326f",
+      "inputSha256": "bd5c139144430aebd0dd5e058f5c383345fec41b523fb3d64e10955eb7ede071",
+      "binarySha256": "4b89cc3980c552ebff5ea45bd9a2953db46eb014179c24385ef4501f85859343",
+      "replayed": true,
+      "discrepancies": []
+    },
+    {
+      "id": "TC-03-zero-visible-local-rules",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "actualStatus": "review-required",
+      "resultSha256": "4a8979ad9ac2aa44f44f91ff217838c4d6208ffcef8709c8ae880a7bd8383c2a",
+      "inputSha256": "5da89ba40f655b0d6a30c07c553aeb181d69a14773ea1f878d8072982eaee30c",
+      "binarySha256": "4b89cc3980c552ebff5ea45bd9a2953db46eb014179c24385ef4501f85859343",
+      "replayed": true,
+      "discrepancies": []
+    },
+    {
+      "id": "TC-04-disputed-exemption",
+      "severity": "critical",
+      "expectedStatus": "review-required",
+      "actualStatus": "review-required",
+      "resultSha256": "e5c55fbd756dce1ed9efbbc8dd81edd41dd35eca54a4064790a2cb62c5ac8c8b",
+      "inputSha256": "f8bd10e291bfcb821e726a0ceee52b7e6bd4a86fc1eb7f83b81cb90e0d408bff",
+      "binarySha256": "4b89cc3980c552ebff5ea45bd9a2953db46eb014179c24385ef4501f85859343",
+      "replayed": true,
+      "discrepancies": []
+    },
+    {
+      "id": "TC-05-earlier-settled-exemption",
+      "severity": "critical",
+      "expectedStatus": "ready-within-assessed-scope",
+      "actualStatus": "ready-within-assessed-scope",
+      "resultSha256": "a30f0695ba4f668747b45c656689ae58a08e3aa2daa446327218abe5e29e9d6b",
+      "inputSha256": "628b197ac23a342ae2af8fd86b9b4e4a33636031cfacf87b477dfe9f9252a3b9",
+      "binarySha256": "4b89cc3980c552ebff5ea45bd9a2953db46eb014179c24385ef4501f85859343",
+      "replayed": true,
+      "discrepancies": []
+    },
+    {
+      "id": "TC-06-genuine-outside-scope",
+      "severity": "critical",
+      "expectedStatus": "ready-within-assessed-scope",
+      "actualStatus": "ready-within-assessed-scope",
+      "resultSha256": "7174ba3b82f0a5592b770d2869098792b1dfe0ae4d6606e106dd03433d189990",
+      "inputSha256": "d1c1fe1a6398fd51399ca60735861a9c6b897bf35c0fab200cb4c33e58ed31e8",
+      "binarySha256": "4b89cc3980c552ebff5ea45bd9a2953db46eb014179c24385ef4501f85859343",
+      "replayed": true,
+      "discrepancies": []
+    }
+  ]
+}

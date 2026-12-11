@@ -21,6 +21,11 @@ structure Policy where
   currency : String
   categories : List String
 
+structure ApplicabilityReview where
+  ruleId : String
+  basis : Expr
+  disputed : Bool
+
 structure Input where
   decisionId : String
   query : Query
@@ -28,6 +33,7 @@ structure Input where
   alternatives : List Alternative
   proposedAlternativeId : String
   rules : List Rule
+  applicabilityReviews : List ApplicabilityReview
   policy : Option Policy
   compatibilityKeys : Option (List String)
 
@@ -126,6 +132,21 @@ def parseRule (object : Json) : Except String Rule := do
   pure { id, interpretationId, interpretationReview, profiles, domains, actionFrom,
          actionUntil, knownFrom, applies, requires, effect }
 
+def parseApplicabilityReview (object : Json) (rule : Rule) :
+    Except String (Option ApplicabilityReview) := do
+  let topic := (← optionalText object "interpretationReviewScope").getD "requirement"
+  if !["requirement", "applicability", "exemption"].contains topic then
+    throw s!"rule {rule.id} has invalid interpretation review scope"
+  let basis ← (← optionalField object "applicabilityReviewBasis").mapM parseExpr
+  if basis.isNone && topic == "requirement" then
+    pure none
+  else
+    pure (some {
+      ruleId := rule.id
+      basis := basis.getD (.constant true)
+      disputed := topic != "requirement" && rule.interpretationReview == .unresolved
+    })
+
 def validCurrency (value : String) : Bool :=
   value.length == 3 && value.toList.all Char.isUpper
 
@@ -174,8 +195,12 @@ def readInput (object : Json) : Except String Input := do
   let proposedAlternativeId := (← optionalText object "proposedAlternativeId").getD first.id
   if !alternativeIds.contains proposedAlternativeId then
     throw "proposedAlternativeId must identify an available alternative"
-  let rules ← (← listField object "rules").mapM parseRule
+  let ruleRecords ← listField object "rules"
+  let rules ← ruleRecords.mapM parseRule
   let _ ← unique "rule IDs" (rules.map (·.id))
+  let reviewOptions ← (ruleRecords.zip rules).mapM fun (record, rule) =>
+    parseApplicabilityReview record rule
+  let applicabilityReviews := reviewOptions.filterMap id
   let policy ← (← optionalField object "policy").mapM parsePolicy
   let compatibilityKeys ← (← optionalField object "compatibility").mapM (textList · "factKeys")
   let query := { profile, actionDate, knowledgeDate }
@@ -184,10 +209,12 @@ def readInput (object : Json) : Except String Input := do
     for rule in rules do
       if rule.visibleAt query.knowledgeDate && rule.profiles.contains query.profile &&
           rule.actionWithin query.actionDate then
-        let used := exprKeys rule.applies ++ exprKeys rule.requires
+        let basis := applicabilityReviews.find? (·.ruleId == rule.id)
+        let used := exprKeys rule.applies ++ exprKeys rule.requires ++
+          (basis.map (exprKeys ·.basis)).getD []
         if !used.all keys.contains then
           throw s!"compatibility fact keys omit variables in rule {rule.id}"
-  pure { decisionId, query, coverageGaps, proposedAlternativeId, policy, compatibilityKeys,
+  pure { decisionId, query, coverageGaps, proposedAlternativeId, applicabilityReviews, policy, compatibilityKeys,
          alternatives := alternatives.mergeSort (fun a b => a.id ≤ b.id),
          rules := rules.mergeSort (fun a b => a.id ≤ b.id) }
 
@@ -291,11 +318,44 @@ def semanticDeclarations : List String := [
   "Wse.Proofs.materialGapPreventsReadiness",
   "Wse.Proofs.eligibilityRequiresReadiness"]
 
+def evaluateScopedRule (input : Input) (facts : Facts) (rule : Rule) : Finding :=
+  match input.applicabilityReviews.find? (·.ruleId == rule.id) with
+  | none => evaluateRule input.query facts rule
+  | some review =>
+    let result := evaluateRule input.query facts { rule with applies := .and review.basis rule.applies }
+    if result.reason == "outside-profile" || result.reason == "outside-action-window" then result
+    else match evaluateExpr facts review.basis with
+      | .no => { result with reason := "independent-applicability-condition-false" }
+      | basis =>
+        if review.disputed then
+          let evidence := match basis with
+            | .unknown => Evidence.missing
+            | .conflict => Evidence.conflicting
+            | _ => Evidence.notNeeded
+          { result with
+            applicability := .unresolved
+            evidence
+            evaluation := .unresolved
+            reason := "applicability-interpretation-unresolved" }
+        else result
+
+def assessScopedAlternative (input : Input) (id : String) (facts : Facts) : EvaluatedAlternative :=
+  if input.applicabilityReviews.isEmpty then
+    assessAlternative input.query input.rules input.coverageGaps id facts
+  else
+    let findings := (input.rules.filter (·.visibleAt input.query.knowledgeDate)).map
+      (evaluateScopedRule input facts)
+    { id, status := aggregate findings input.coverageGaps, findings }
+
 def writeCompatibility (input : Input) (keys : List String) : Json :=
   let activeRules := input.rules.filter fun rule =>
     rule.visibleAt input.query.knowledgeDate &&
     rule.profiles.contains input.query.profile && rule.actionWithin input.query.actionDate
-  let witness := compatibilityWitness input.query input.rules keys
+  let witness :=
+    if input.applicabilityReviews.isEmpty then compatibilityWitness input.query input.rules keys
+    else (valuations keys).find? fun values =>
+      (assessScopedAlternative { input with coverageGaps := [] } "compatibility"
+        (valuationFacts values)).status == .ready
   let (status, values) := match witness with
     | some values => ("compatible", Json.mkObj (values.map (fun (key, value) => (key, toJson value))))
     | none =>
@@ -308,14 +368,15 @@ def writeCompatibility (input : Input) (keys : List String) : Json :=
     ("valuationCount", toJson (2 ^ keys.length : Nat)),
     ("witness", values),
     ("method", str "exhaustive-finite-boolean-search"),
-    ("theorems", strings ["Wse.Proofs.witnessIsEligible", "Wse.Proofs.noWitnessInEnumeratedDomain"])]
+    ("theorems", strings (if input.applicabilityReviews.isEmpty then
+      ["Wse.Proofs.witnessIsEligible", "Wse.Proofs.noWitnessInEnumeratedDomain"] else []))]
 
 def run (input : Input) : Json :=
   let coverageGaps := input.coverageGaps
   let assessed := input.alternatives.map fun alternative =>
     let facts := fun key =>
       (alternative.facts.find? (·.1 == key)).map Prod.snd |>.getD .unknown
-    assessAlternative input.query input.rules coverageGaps alternative.id facts
+    assessScopedAlternative input alternative.id facts
   let proposed := assessed.find? (·.id == input.proposedAlternativeId)
   let status := proposed.map (·.status) |>.getD .reviewRequired
   let outsideKnowledge := input.rules.filter (fun rule => !rule.visibleAt input.query.knowledgeDate)

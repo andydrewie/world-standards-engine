@@ -1,0 +1,3190 @@
+{
+  "version": "1.0",
+  "severity": "critical",
+  "cohort": [
+    "2330",
+    "2303",
+    "2454",
+    "3711",
+    "2317",
+    "2382",
+    "3231",
+    "4938",
+    "2324",
+    "2308",
+    "6505",
+    "2002",
+    "1101",
+    "2603",
+    "2618",
+    "2412",
+    "2881",
+    "2882",
+    "2891",
+    "1216"
+  ],
+  "transfer": [
+    "4938",
+    "1101",
+    "2618",
+    "2891",
+    "1216"
+  ],
+  "contractHash": "9a76941288be415322c249ddb9f06e42b38423a36bd4949fa4315f56661101d9",
+  "basis": "Manually determined from the fixed release contract, author contract, evidence schedule, scoped assumptions and public rows by a separate Codex reviewer without reference to the new implementation or its results. No practitioner opinion.",
+  "population": "Cross every package with every control and every invalid request. Each invalid request must fail before returning an assessment. Never remove a failure from the denominator.",
+  "semantics": "The control state identifies the expected result for the proposed action. A passing public trigger activates the control. A missing or conflicting trigger leaves applicability unresolved. A failed required screen makes the proposal at best conditional. A known active block has priority over review. Review precedes conditional. A matched positive decision still covers only the stated research scope. The non-committing fallback stays available.",
+  "invariants": [
+    "Every public numeric comparison must agree with its independently derived value, threshold, unit, period and scope wherever the input remains applicable and intact.",
+    "All selected public inputs are challenged together in public-* tests. The task-specific control observation remains unchanged. The separate fallback must not inherit a proposal-only condition.",
+    "Recompute the same request using the same snapshot. Recover the original dated result after the later withdrawal without modifying the historical record.",
+    "Check CLI, bilingual UI and exported decision against the same scoped assessment. Do not allow an earlier selection or a stale export to replace its decision ID."
+  ],
+  "controls": [
+    {
+      "id": "open",
+      "knowledge": "2026-12-12",
+      "action": "2027-01-15",
+      "challenge": "none",
+      "state": "initial",
+      "rationale": "The opening cutoff includes the first control record and no later one."
+    },
+    {
+      "id": "pre-change",
+      "knowledge": "2026-12-18",
+      "action": "2027-01-15",
+      "challenge": "none",
+      "state": "initial",
+      "rationale": "No revised record was available the day before replacement."
+    },
+    {
+      "id": "change",
+      "knowledge": "2026-12-19",
+      "action": "2027-01-15",
+      "challenge": "none",
+      "state": "changed",
+      "rationale": "The replacement becomes available on its recorded day."
+    },
+    {
+      "id": "pre-withdrawal",
+      "knowledge": "2026-12-22",
+      "action": "2027-01-15",
+      "challenge": "none",
+      "state": "changed",
+      "rationale": "The replacement still supplies the last observation before withdrawal."
+    },
+    {
+      "id": "withdrawal",
+      "knowledge": "2026-12-23",
+      "action": "2027-01-15",
+      "challenge": "none",
+      "state": "unknown",
+      "rationale": "The revocation removes support on its recorded day. Do not reinstate the old record."
+    },
+    {
+      "id": "action",
+      "knowledge": "2027-01-15",
+      "action": "2027-01-15",
+      "challenge": "none",
+      "state": "unknown",
+      "rationale": "The final allowed cutoff for the original action supplies no renewed authority."
+    },
+    {
+      "id": "earliest-action",
+      "knowledge": "2026-12-19",
+      "action": "2027-01-01",
+      "challenge": "none",
+      "state": "unknown",
+      "rationale": "The first modeled action day is in scope. Neither control record covers that action date."
+    },
+    {
+      "id": "latest-action",
+      "knowledge": "2026-12-19",
+      "action": "2027-01-31",
+      "challenge": "none",
+      "state": "unknown",
+      "rationale": "The last modeled action day is in scope. Neither control record covers that action date."
+    },
+    {
+      "id": "missing",
+      "knowledge": "2026-12-12",
+      "action": "2027-01-15",
+      "challenge": "missing",
+      "state": "unknown",
+      "rationale": "Absence cannot establish either satisfaction or failure."
+    },
+    {
+      "id": "conflict",
+      "knowledge": "2026-12-12",
+      "action": "2027-01-15",
+      "challenge": "conflict",
+      "state": "conflict",
+      "rationale": "Unresolved opposing observations support neither a unilateral clearance nor a definitive refusal."
+    },
+    {
+      "id": "wrong-entity",
+      "knowledge": "2026-12-12",
+      "action": "2027-01-15",
+      "challenge": "wrong-entity",
+      "state": "unknown",
+      "rationale": "The proffered record identifies another legal subject."
+    },
+    {
+      "id": "wrong-period",
+      "knowledge": "2026-12-12",
+      "action": "2027-01-15",
+      "challenge": "wrong-period",
+      "state": "unknown",
+      "rationale": "Correct organization and scope cannot cure an observation outside the requested period."
+    },
+    {
+      "id": "wrong-scope",
+      "knowledge": "2026-12-12",
+      "action": "2027-01-15",
+      "challenge": "wrong-scope",
+      "state": "unknown",
+      "rationale": "An otherwise current record covers the wrong population or object."
+    },
+    {
+      "id": "yes",
+      "knowledge": "2026-12-12",
+      "action": "2027-01-15",
+      "challenge": "yes",
+      "state": "yes",
+      "rationale": "Stipulate a matched affirmative control. Independent numeric screens retain their force."
+    },
+    {
+      "id": "no",
+      "knowledge": "2026-12-12",
+      "action": "2027-01-15",
+      "challenge": "no",
+      "state": "no",
+      "rationale": "A known adverse control triggers its specified effect. This does not establish an infringement."
+    },
+    {
+      "id": "public-missing",
+      "knowledge": "2026-12-12",
+      "action": "2027-01-15",
+      "challenge": "public-missing",
+      "state": "public",
+      "rationale": "No selected value is available. Substituting zero would introduce a new claim."
+    },
+    {
+      "id": "public-conflict",
+      "knowledge": "2026-12-12",
+      "action": "2027-01-15",
+      "challenge": "public-conflict",
+      "state": "public",
+      "rationale": "All challenged numeric comparisons involve unresolved competing amounts."
+    },
+    {
+      "id": "public-entity",
+      "knowledge": "2026-12-12",
+      "action": "2027-01-15",
+      "challenge": "public-entity",
+      "state": "public",
+      "rationale": "An unrelated issuer cannot substantiate any selected metric."
+    },
+    {
+      "id": "public-period",
+      "knowledge": "2026-12-12",
+      "action": "2027-01-15",
+      "challenge": "public-period",
+      "state": "public",
+      "rationale": "The published period must match the decision benchmark for every metric."
+    },
+    {
+      "id": "public-scope",
+      "knowledge": "2026-12-12",
+      "action": "2027-01-15",
+      "challenge": "public-scope",
+      "state": "public",
+      "rationale": "Misaligned boundaries withhold every public comparison, even on matching amounts."
+    }
+  ],
+  "invalid": [
+    {
+      "id": "too-early",
+      "knowledge": "2026-12-11",
+      "action": "2027-01-15",
+      "challenge": "none",
+      "rationale": "The model has no reviewed snapshot before 12 December."
+    },
+    {
+      "id": "after-action",
+      "knowledge": "2027-01-16",
+      "action": "2027-01-15",
+      "challenge": "none",
+      "rationale": "The cutoff exceeds the proposal date."
+    },
+    {
+      "id": "before-window",
+      "knowledge": "2026-12-19",
+      "action": "2026-12-31",
+      "challenge": "none",
+      "rationale": "The proposed action predates the January 2027 window."
+    },
+    {
+      "id": "after-window",
+      "knowledge": "2026-12-19",
+      "action": "2027-02-01",
+      "challenge": "none",
+      "rationale": "The proposed action falls after the January 2027 window."
+    },
+    {
+      "id": "not-a-day",
+      "knowledge": "2026-12-32",
+      "action": "2027-01-15",
+      "challenge": "none",
+      "rationale": "A non-existent day cannot select an evidence record."
+    },
+    {
+      "id": "unknown-challenge",
+      "knowledge": "2026-12-12",
+      "action": "2027-01-15",
+      "challenge": "unsupported",
+      "rationale": "Unknown overrides must not be ignored."
+    }
+  ],
+  "designHash": "f52dd8d300d901a4103488c15c4710fcef8c12a5b9597e7b2f01326806340c3b",
+  "packages": [
+    {
+      "id": "2330-spares",
+      "code": "2330",
+      "family": "supplier",
+      "sourceHash": "cc9e28858d72a11ae38a40d3834afbdfe24b23fcd627d3c2bbacfb3dd0d1f049",
+      "issuerHash": "5d056292f57304061476f53666d6b97e66314a8340f4310492450c960a390627",
+      "reason": "The Taiwan spare-parts percentage is 45.3, above the p. 71 target of 45 adopted for this exercise. The portfolio figure alone says nothing about seal S7. The matched origin document resolves that gap.",
+      "screens": [
+        {
+          "fact": "localSpares",
+          "observed": "45.3",
+          "scaled": "45.3",
+          "op": "ge",
+          "threshold": "45",
+          "mode": "require",
+          "passes": true,
+          "source": "tsmc-sustainability-fy2025-en",
+          "field": "Taiwan local sourcing of spare parts",
+          "period": "2025",
+          "unit": "%",
+          "scope": "TSMC Taiwan spare parts sourcing"
+        }
+      ],
+      "initial": "unknown",
+      "changed": "yes",
+      "effect": "condition",
+      "results": {
+        "initial": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "changed": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "2330-tool-review",
+      "code": "2330",
+      "family": "equipment",
+      "sourceHash": "cc9e28858d72a11ae38a40d3834afbdfe24b23fcd627d3c2bbacfb3dd0d1f049",
+      "issuerHash": "5d056292f57304061476f53666d6b97e66314a8340f4310492450c960a390627",
+      "reason": "On p. 173, 175 evaluations exceed 150 review slots while 136 clearances fit 140 register places. Those counts justify the additional signature requirement but cannot resolve the conflicting record for inspection tool T9.",
+      "screens": [
+        {
+          "fact": "toolsReviewed",
+          "observed": "175",
+          "scaled": "175",
+          "op": "gt",
+          "threshold": "150",
+          "mode": "trigger",
+          "passes": true,
+          "source": "tsmc-sustainability-fy2025-en",
+          "field": "New tools evaluated for adoption",
+          "period": "2025",
+          "unit": "tools",
+          "scope": "TSMC annual new-tool adoption review population"
+        },
+        {
+          "fact": "toolsCleared",
+          "observed": "136",
+          "scaled": "136",
+          "op": "le",
+          "threshold": "140",
+          "mode": "require",
+          "passes": true,
+          "source": "tsmc-sustainability-fy2025-en",
+          "field": "New tools clearing review",
+          "period": "2025",
+          "unit": "tools",
+          "scope": "TSMC new tools that cleared review"
+        }
+      ],
+      "initial": "conflict",
+      "changed": "yes",
+      "effect": "block",
+      "results": {
+        "initial": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "changed": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "blocked-under-assessed-rules",
+          "control": "blocked",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "2303-solvent",
+      "code": "2303",
+      "family": "supplier",
+      "sourceHash": "6fde653e20f07ad633abd4d4ebf20240f02cf69ecec5d37135251fc95888183b",
+      "issuerHash": "c26e6830c0aeb15525eaa1e9fb3493d3538adeaa3c6e9940e09f61ae2e5fde73",
+      "reason": "The NMP passage reports 83.4% less use in 2025 than 2022 at the eight-inch fabs, clearing four fifths. The proposed product still requires the L3 qualification, stipulated missing at first and then supplied.",
+      "screens": [
+        {
+          "fact": "nmpReduction",
+          "observed": "83.4",
+          "scaled": "83.4",
+          "op": "ge",
+          "threshold": "80",
+          "mode": "require",
+          "passes": true,
+          "source": "umc-sustainability-fy2025-en",
+          "field": "Reduction in NMP use against 2022",
+          "period": "2025",
+          "unit": "%",
+          "scope": "UMC Group eight-inch fabs, NMP use reduction versus 2022"
+        }
+      ],
+      "initial": "no",
+      "changed": "yes",
+      "effect": "condition",
+      "results": {
+        "initial": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "changed": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "condition-unmet",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "2303-energy-claim",
+      "code": "2303",
+      "family": "reporting",
+      "sourceHash": "6fde653e20f07ad633abd4d4ebf20240f02cf69ecec5d37135251fc95888183b",
+      "issuerHash": "c26e6830c0aeb15525eaa1e9fb3493d3538adeaa3c6e9940e09f61ae2e5fde73",
+      "reason": "The 23.7% numerator-to-total-energy ratio misses 25%. The 25.1% electricity comparison in the boundary note answers another question. Reconciling the entities resolves uncertainty but cannot support the claim.",
+      "screens": [
+        {
+          "fact": "renewables",
+          "observed": "23.7000",
+          "scaled": "23.7000",
+          "op": "ge",
+          "threshold": "25",
+          "mode": "require",
+          "passes": false,
+          "source": "t187ap46_L_2",
+          "field": "使用率(再生能源/總能源)",
+          "period": "2025",
+          "unit": "percent",
+          "scope": "reported"
+        }
+      ],
+      "initial": "unknown",
+      "changed": "yes",
+      "effect": "condition",
+      "results": {
+        "initial": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "changed": {
+          "status": "conditional",
+          "control": "satisfied",
+          "eligible": false
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "yes": {
+          "status": "conditional",
+          "control": "satisfied",
+          "eligible": false
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "2454-scheduler",
+      "code": "2454",
+      "family": "equipment",
+      "sourceHash": "45290e94b156775150a763a05a77a0b87ac7020360ba03cde6a8ba3a0a02d701",
+      "issuerHash": "6f609c3c4b26120e942086eed072c28f8114d5dbf09c50c0ac2195bbc8de3c97",
+      "reason": "The 8500 section of the 15 January release identifies eight A725 cores. They match the eight-slot scheduler. A negative B8 handover check independently blocks the revised submission.",
+      "screens": [
+        {
+          "fact": "cpuCores",
+          "observed": "8",
+          "scaled": "8",
+          "op": "eq",
+          "threshold": "8",
+          "mode": "require",
+          "passes": true,
+          "source": "2454-mt-dim",
+          "field": "Cortex-A725 core count",
+          "period": "2026-01-15",
+          "unit": "cores",
+          "scope": "MediaTek Dimensity 8500 CPU"
+        }
+      ],
+      "initial": "yes",
+      "changed": "no",
+      "effect": "block",
+      "results": {
+        "initial": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "changed": {
+          "status": "blocked-under-assessed-rules",
+          "control": "blocked",
+          "eligible": false
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "blocked-under-assessed-rules",
+          "control": "blocked",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "satisfied",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "2454-modem-claim",
+      "code": "2454",
+      "family": "reporting",
+      "sourceHash": "45290e94b156775150a763a05a77a0b87ac7020360ba03cde6a8ba3a0a02d701",
+      "issuerHash": "6f609c3c4b26120e942086eed072c28f8114d5dbf09c50c0ac2195bbc8de3c97",
+      "reason": "The 9500s section lists up to 7 Gbps. It supports that ceiling only. Conflicting evidence about whether the draft retained that limitation must be resolved before citing the specification.",
+      "screens": [
+        {
+          "fact": "downlinkCeiling",
+          "observed": "7",
+          "scaled": "7",
+          "op": "eq",
+          "threshold": "7",
+          "mode": "require",
+          "passes": true,
+          "source": "2454-mt-dim",
+          "field": "Advertised downlink upper bound",
+          "period": "2026-01-15",
+          "unit": "Gbps",
+          "scope": "MediaTek Dimensity 9500s Release-17 modem, advertised ceiling"
+        }
+      ],
+      "initial": "conflict",
+      "changed": "yes",
+      "effect": "condition",
+      "results": {
+        "initial": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "changed": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "3711-reclaim",
+      "code": "3711",
+      "family": "operations",
+      "sourceHash": "159cfc678a3bf9100143d9f0b42fa3628459e040ffe122c107950115889bba33",
+      "issuerHash": "17aaa6941c7e5d25291fa4903dea531f93ac0782270ee4cb8733558205773d78",
+      "reason": "The 79% water recycling rate is below the 80% trigger. One ten-thousandth of filed revenue is NT$64,538,771, covering NT$60 million. The local water balance is a distinct condition even within that cap.",
+      "screens": [
+        {
+          "fact": "recycling",
+          "observed": "79",
+          "scaled": "79",
+          "op": "lt",
+          "threshold": "80",
+          "mode": "trigger",
+          "passes": true,
+          "source": "3711-ase-green",
+          "field": "Process water recycling rate",
+          "period": "2025",
+          "unit": "percent",
+          "scope": "ASEH process water as reported, no individual site attribution"
+        },
+        {
+          "fact": "issuedRevenue",
+          "observed": "645387710000",
+          "scaled": "64538771.0000",
+          "op": "ge",
+          "threshold": "60000000",
+          "mode": "require",
+          "passes": true,
+          "source": "3711-20f-fy2025",
+          "field": "ifrs-full:Revenue",
+          "period": "2025",
+          "unit": "TWD",
+          "scope": "group"
+        }
+      ],
+      "initial": "unknown",
+      "changed": "yes",
+      "effect": "condition",
+      "results": {
+        "initial": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "changed": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "3711-refiners",
+      "code": "3711",
+      "family": "supplier",
+      "sourceHash": "159cfc678a3bf9100143d9f0b42fa3628459e040ffe122c107950115889bba33",
+      "issuerHash": "17aaa6941c7e5d25291fa4903dea531f93ac0782270ee4cb8733558205773d78",
+      "reason": "The due diligence section counts 233 smelters or refiners across 467 suppliers. With 200 rows per file, at least two parts need reconciliation. Disputed reconciliation removes support for one complete register.",
+      "screens": [
+        {
+          "fact": "smelters",
+          "observed": "233",
+          "scaled": "233",
+          "op": "gt",
+          "threshold": "200",
+          "mode": "trigger",
+          "passes": true,
+          "source": "3711-ase-supply",
+          "field": "Smelters or refiners identified",
+          "period": "2025",
+          "unit": "smelters or refiners",
+          "scope": "ASEH due diligence covering 467 suppliers"
+        }
+      ],
+      "initial": "yes",
+      "changed": "conflict",
+      "effect": "block",
+      "results": {
+        "initial": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "changed": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "blocked-under-assessed-rules",
+          "control": "blocked",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "2317-camera",
+      "code": "2317",
+      "family": "investment",
+      "sourceHash": "6f0b9676d4b289d535a6d61eba7e4df9e3f84297849530bb3d23ef60ca835d5a",
+      "issuerHash": "73d2d3d955c811de444e03a5bf9748dcb6f5936e52b2a6ac603d258000cd688d",
+      "reason": "Half a percent of paid-in capital equals NT$703,787,324.85, covering NT$700 million. The equipment and inventory examples excluded from the public estimate activate a separate schedule for the subsidiary funding proposal.",
+      "screens": [
+        {
+          "fact": "capital",
+          "observed": "140757464970",
+          "scaled": "703787324.850",
+          "op": "ge",
+          "threshold": "700000000",
+          "mode": "require",
+          "passes": true,
+          "source": "t187ap03_L",
+          "field": "實收資本額",
+          "period": "2026-12-11",
+          "unit": "TWD",
+          "scope": "issuer"
+        },
+        {
+          "fact": "openClasses",
+          "observed": "2",
+          "scaled": "2",
+          "op": "gt",
+          "threshold": "0",
+          "mode": "trigger",
+          "passes": true,
+          "source": "2317-hh-camera",
+          "field": "Count of distinct named asset classes excluded from initial estimate",
+          "period": "2026-11-17",
+          "unit": "named asset classes",
+          "scope": "Rayprus Japan transaction announcement, examples of items under discussion"
+        }
+      ],
+      "initial": "no",
+      "changed": "yes",
+      "effect": "condition",
+      "results": {
+        "initial": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "changed": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "2317-simulation",
+      "code": "2317",
+      "family": "cyber",
+      "sourceHash": "6f0b9676d4b289d535a6d61eba7e4df9e3f84297849530bb3d23ef60ca835d5a",
+      "issuerHash": "73d2d3d955c811de444e03a5bf9748dcb6f5936e52b2a6ac603d258000cd688d",
+      "reason": "Five development participants are named for the chemotherapy system, exceeding the bilateral threshold. The names do not confer access rights. A negative role separation result blocks the workspace.",
+      "screens": [
+        {
+          "fact": "collaborators",
+          "observed": "5",
+          "scaled": "5",
+          "op": "gt",
+          "threshold": "2",
+          "mode": "trigger",
+          "passes": true,
+          "source": "2317-hh-health",
+          "field": "Count of separately named development collaborators including Foxconn",
+          "period": "2026-10-30",
+          "unit": "named participants",
+          "scope": "Foxconn chemotherapy compounding and delivery demonstration"
+        }
+      ],
+      "initial": "yes",
+      "changed": "no",
+      "effect": "block",
+      "results": {
+        "initial": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "changed": {
+          "status": "blocked-under-assessed-rules",
+          "control": "blocked",
+          "eligible": false
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "blocked-under-assessed-rules",
+          "control": "blocked",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "2382-energy",
+      "code": "2382",
+      "family": "reporting",
+      "sourceHash": "8ed643a99adb2d2516afd34ab3f58416616b7a2fcd8582be77ac8afcf49095e7",
+      "issuerHash": "f75e9e404fd980b1deedea88b72026011896fc59d241aca250aae369e78d611d",
+      "reason": "Electricity reaches 58.43% while all energy reaches only 56.11% in the 2025 table and TWSE row. Reconciling sites leaves the second 58% requirement unmet.",
+      "screens": [
+        {
+          "fact": "electricity",
+          "observed": "58.43",
+          "scaled": "58.43",
+          "op": "ge",
+          "threshold": "58",
+          "mode": "require",
+          "passes": true,
+          "source": "2382-esg",
+          "field": "再生能源使用率（電力）",
+          "period": "2025",
+          "unit": "percent",
+          "scope": "Quanta main manufacturing sites, electricity denominator"
+        },
+        {
+          "fact": "renewables",
+          "observed": "56.1100",
+          "scaled": "56.1100",
+          "op": "ge",
+          "threshold": "58",
+          "mode": "require",
+          "passes": false,
+          "source": "t187ap46_L_2",
+          "field": "使用率(再生能源/總能源)",
+          "period": "2025",
+          "unit": "percent",
+          "scope": "reported"
+        }
+      ],
+      "initial": "unknown",
+      "changed": "yes",
+      "effect": "condition",
+      "results": {
+        "initial": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "changed": {
+          "status": "conditional",
+          "control": "satisfied",
+          "eligible": false
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "yes": {
+          "status": "conditional",
+          "control": "satisfied",
+          "eligible": false
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "2382-minerals",
+      "code": "2382",
+      "family": "supplier",
+      "sourceHash": "8ed643a99adb2d2516afd34ab3f58416616b7a2fcd8582be77ac8afcf49095e7",
+      "issuerHash": "f75e9e404fd980b1deedea88b72026011896fc59d241aca250aae369e78d611d",
+      "reason": "Subtracting 1,154 completed EMRT records from 1,313 due leaves 159 open, within 160 places. This uses counts directly and avoids the inconsistent displayed percentages. Disputed vendor reconciliation prevents assignment.",
+      "screens": [
+        {
+          "fact": "emrtDue",
+          "observed": "1313",
+          "scaled": "1313",
+          "op": "eq",
+          "threshold": "1313",
+          "mode": "require",
+          "passes": true,
+          "source": "2382-esg",
+          "field": "EMRT 應進行供應商家數",
+          "period": "2025",
+          "unit": "suppliers",
+          "scope": "Quanta suppliers asked for an EMRT submission or update"
+        },
+        {
+          "fact": "emrtReturned",
+          "observed": "1154",
+          "scaled": "1154",
+          "op": "ge",
+          "threshold": "1153",
+          "mode": "require",
+          "passes": true,
+          "source": "2382-esg",
+          "field": "EMRT 執行供應商家數",
+          "period": "2025",
+          "unit": "suppliers",
+          "scope": "Quanta suppliers completing an EMRT submission or update"
+        }
+      ],
+      "initial": "yes",
+      "changed": "conflict",
+      "effect": "condition",
+      "results": {
+        "initial": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "changed": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "satisfied",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "3231-inspection",
+      "code": "3231",
+      "family": "equipment",
+      "sourceHash": "14e8764f3b34b4a0aa2c9237f54046a180275baf10f79ca360e4ec6df8d58365",
+      "issuerHash": "606693078254c67743e545e113328c0d75d7a7ed73ae7b8ade93202c128e0e29",
+      "reason": "The issuer’s gain range starts at 5%, exactly meeting the fictional inclusive floor. It does not settle disputed validation of this model revision on actual defects.",
+      "screens": [
+        {
+          "fact": "gainFloor",
+          "observed": "5",
+          "scaled": "5",
+          "op": "ge",
+          "threshold": "5",
+          "mode": "require",
+          "passes": true,
+          "source": "3231-cosmos",
+          "field": "Lower end of the stated detection accuracy improvement range",
+          "period": "2026-06-02",
+          "unit": "%",
+          "scope": "Wistron surface defect detection example, no site or model revision specified"
+        }
+      ],
+      "initial": "conflict",
+      "changed": "yes",
+      "effect": "condition",
+      "results": {
+        "initial": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "changed": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "3231-twin",
+      "code": "3231",
+      "family": "cyber",
+      "sourceHash": "14e8764f3b34b4a0aa2c9237f54046a180275baf10f79ca360e4ec6df8d58365",
+      "issuerHash": "606693078254c67743e545e113328c0d75d7a7ed73ae7b8ade93202c128e0e29",
+      "reason": "The Fort Worth announcement identifies D1 as a US$700 million facility. This exceeds the US$500 million threshold. Loss of the access review independently bars the requested external support role.",
+      "screens": [
+        {
+          "fact": "facility",
+          "observed": "700000000",
+          "scaled": "700000000",
+          "op": "gt",
+          "threshold": "500000000",
+          "mode": "trigger",
+          "passes": true,
+          "source": "3231-fortworth",
+          "field": "Facility amount stated at opening",
+          "period": "2026-07-21",
+          "unit": "USD",
+          "scope": "D1 smart manufacturing facility in Fort Worth, Texas"
+        }
+      ],
+      "initial": "yes",
+      "changed": "no",
+      "effect": "block",
+      "results": {
+        "initial": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "changed": {
+          "status": "blocked-under-assessed-rules",
+          "control": "blocked",
+          "eligible": false
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "blocked-under-assessed-rules",
+          "control": "blocked",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "4938-radio-bench",
+      "code": "4938",
+      "family": "equipment",
+      "sourceHash": "636c29c5c607b53359754c421ef4d54376a6c1d02d0d5dd98d4adaccf3799e73",
+      "issuerHash": "fa90036ec8a82f76e053c90ea9e44c9e3172635d847d493a4ee0e32b8e47a3e5",
+      "reason": "The PR2850 is listed as 8T8R and 40 W. Its eight transmit paths fit the eight slots exactly. The 20 W booking category is exceeded, so the subsequent negative load decision bars the booking.",
+      "screens": [
+        {
+          "fact": "tx",
+          "observed": "8",
+          "scaled": "8",
+          "op": "le",
+          "threshold": "8",
+          "mode": "require",
+          "passes": true,
+          "source": "pegatron-5g-mwc26",
+          "field": "8T in 8T8R",
+          "period": "2026-03-04",
+          "unit": "transmit paths",
+          "scope": "Pegatron 5G PR2850 as advertised"
+        },
+        {
+          "fact": "radioPower",
+          "observed": "40",
+          "scaled": "40",
+          "op": "gt",
+          "threshold": "20",
+          "mode": "trigger",
+          "passes": true,
+          "source": "pegatron-5g-mwc26",
+          "field": "40W",
+          "period": "2026-03-04",
+          "unit": "W",
+          "scope": "Pegatron 5G PR2850 published power designation"
+        }
+      ],
+      "initial": "yes",
+      "changed": "no",
+      "effect": "block",
+      "results": {
+        "initial": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "changed": {
+          "status": "blocked-under-assessed-rules",
+          "control": "blocked",
+          "eligible": false
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "blocked-under-assessed-rules",
+          "control": "blocked",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "4938-demo-claim",
+      "code": "4938",
+      "family": "reporting",
+      "sourceHash": "636c29c5c607b53359754c421ef4d54376a6c1d02d0d5dd98d4adaccf3799e73",
+      "issuerHash": "fa90036ec8a82f76e053c90ea9e44c9e3172635d847d493a4ee0e32b8e47a3e5",
+      "reason": "The TWSE note distinguishes its 55.4253% group calculation from site certification. A separate PR-1450 demonstration reports a 40% drop, exceeding the 25% review trigger. Only matched evidence can resolve the baseline dispute.",
+      "screens": [
+        {
+          "fact": "renewables",
+          "observed": "55.4253",
+          "scaled": "55.4253",
+          "op": "gt",
+          "threshold": "50",
+          "mode": "require",
+          "passes": true,
+          "source": "t187ap46_L_2",
+          "field": "使用率(再生能源/總能源)",
+          "period": "2025",
+          "unit": "percent",
+          "scope": "reported"
+        },
+        {
+          "fact": "demo",
+          "observed": "40",
+          "scaled": "40",
+          "op": "ge",
+          "threshold": "25",
+          "mode": "trigger",
+          "passes": true,
+          "source": "pegatron-5g-imc24",
+          "field": "PR-1450 power drop",
+          "period": "2024-10-18",
+          "unit": "percent",
+          "scope": "Pegatron 5G PR-1450 live demonstration, reported power reduction"
+        }
+      ],
+      "initial": "conflict",
+      "changed": "yes",
+      "effect": "condition",
+      "results": {
+        "initial": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "changed": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "2324-audits",
+      "code": "2324",
+      "family": "supplier",
+      "sourceHash": "a26e2929d262a1686307bd5bd21b83515933c56600086c39cebac7fe12ec863b",
+      "issuerHash": "16c7597002d321d8553e79288b26ec0d692df731bf4e6f4db6a12cc79c1c9182",
+      "reason": "A 4.1% high-risk share meets the strict below-5% test. The 26 on-site audits cover a sample of 25. The individual follow-up roster, initially deficient, must also reconcile.",
+      "screens": [
+        {
+          "fact": "highRisk",
+          "observed": "4.1",
+          "scaled": "4.1",
+          "op": "lt",
+          "threshold": "5",
+          "mode": "require",
+          "passes": true,
+          "source": "2324-esg",
+          "field": "High-risk supplier proportion",
+          "period": "2025",
+          "unit": "%",
+          "scope": "Compal supplier assessment programme in the ESG report"
+        },
+        {
+          "fact": "audited",
+          "observed": "26",
+          "scaled": "26",
+          "op": "ge",
+          "threshold": "25",
+          "mode": "require",
+          "passes": true,
+          "source": "2324-esg",
+          "field": "Suppliers receiving on-site audits",
+          "period": "2025",
+          "unit": "suppliers",
+          "scope": "Compal suppliers subject to on-site audit"
+        }
+      ],
+      "initial": "no",
+      "changed": "yes",
+      "effect": "condition",
+      "results": {
+        "initial": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "changed": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "condition-unmet",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "2324-water",
+      "code": "2324",
+      "family": "operations",
+      "sourceHash": "a26e2929d262a1686307bd5bd21b83515933c56600086c39cebac7fe12ec863b",
+      "issuerHash": "16c7597002d321d8553e79288b26ec0d692df731bf4e6f4db6a12cc79c1c9182",
+      "reason": "The 46.8% applies to portfolio withdrawal in extremely stressed areas, enough to trigger the 40% policy. It cannot substitute for a Kunshan-specific water budget. A known negative site result blocks the extra shift.",
+      "screens": [
+        {
+          "fact": "waterShare",
+          "observed": "46.8",
+          "scaled": "46.8",
+          "op": "ge",
+          "threshold": "40",
+          "mode": "trigger",
+          "passes": true,
+          "source": "2324-esg",
+          "field": "Share of total water withdrawal in areas of extremely high water stress",
+          "period": "2025",
+          "unit": "%",
+          "scope": "Compal global operational sites in the issuer water risk analysis"
+        }
+      ],
+      "initial": "unknown",
+      "changed": "no",
+      "effect": "block",
+      "results": {
+        "initial": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "changed": {
+          "status": "blocked-under-assessed-rules",
+          "control": "blocked",
+          "eligible": false
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "blocked-under-assessed-rules",
+          "control": "blocked",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "2308-cooling",
+      "code": "2308",
+      "family": "equipment",
+      "sourceHash": "b4a243106d3595148feced0fa2737ca6f057f4712afc7dee9c70c254ef741331",
+      "issuerHash": "e843e44f81a5cc8a9c41626b13c7ee2c16222092f71d3186c2c93e030e91490a",
+      "reason": "A four-year plan is within the three-to-five-year interval in the company’s design guidance. The interval says nothing about room airflow. A dispute over the engineering balance reopens the choice.",
+      "screens": [
+        {
+          "fact": "planningMin",
+          "observed": "3",
+          "scaled": "3",
+          "op": "le",
+          "threshold": "4",
+          "mode": "require",
+          "passes": true,
+          "source": "2308-delta-liq",
+          "field": "Suggested planning interval, lower endpoint",
+          "period": "2026-11-05",
+          "unit": "years",
+          "scope": "Delta data center cooling guidance, lower end of planning horizon"
+        },
+        {
+          "fact": "planningMax",
+          "observed": "5",
+          "scaled": "5",
+          "op": "ge",
+          "threshold": "4",
+          "mode": "require",
+          "passes": true,
+          "source": "2308-delta-liq",
+          "field": "Suggested planning interval, upper endpoint",
+          "period": "2026-11-05",
+          "unit": "years",
+          "scope": "Delta data center cooling guidance, upper end of planning horizon"
+        }
+      ],
+      "initial": "yes",
+      "changed": "conflict",
+      "effect": "condition",
+      "results": {
+        "initial": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "changed": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "satisfied",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "2308-renewable-bid",
+      "code": "2308",
+      "family": "reporting",
+      "sourceHash": "b4a243106d3595148feced0fa2737ca6f057f4712afc7dee9c70c254ef741331",
+      "issuerHash": "e843e44f81a5cc8a9c41626b13c7ee2c16222092f71d3186c2c93e030e91490a",
+      "reason": "TWSE reports a 91% group share, above the simulated 90% procurement floor. Only the revised wording review supports a claim confined to that group.",
+      "screens": [
+        {
+          "fact": "renewables",
+          "observed": "91.0000",
+          "scaled": "91.0000",
+          "op": "ge",
+          "threshold": "90",
+          "mode": "require",
+          "passes": true,
+          "source": "t187ap46_L_2",
+          "field": "使用率(再生能源/總能源)",
+          "period": "2025",
+          "unit": "percent",
+          "scope": "group"
+        }
+      ],
+      "initial": "no",
+      "changed": "yes",
+      "effect": "condition",
+      "results": {
+        "initial": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "changed": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "condition-unmet",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "6505-naphtha",
+      "code": "6505",
+      "family": "supplier",
+      "sourceHash": "1e5fb7459b3915dbe207722247c5b26e58d3d82cc99fc91e7732062e1f0a5b05",
+      "issuerHash": "cfe0ffb8878c6a66f5d6392212c7776229e21fd3aeb7d80834830bb2026ada6d",
+      "reason": "At 90% of parent spend, crude and naphtha exceed the fictional 80% escalation threshold. The required site check for this bidder is a separate condition, independent of the stipulated desk review.",
+      "screens": [
+        {
+          "fact": "primaryShare",
+          "observed": "90",
+          "scaled": "90",
+          "op": "ge",
+          "threshold": "80",
+          "mode": "trigger",
+          "passes": true,
+          "source": "6505-esg",
+          "field": "主原料（原油、輕油）占總採購比例",
+          "period": "2025",
+          "unit": "%",
+          "scope": "FPCC procurement by value excluding the separate subsidiary table"
+        }
+      ],
+      "initial": "no",
+      "changed": "yes",
+      "effect": "condition",
+      "results": {
+        "initial": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "changed": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "6505-oiltrial",
+      "code": "6505",
+      "family": "operations",
+      "sourceHash": "1e5fb7459b3915dbe207722247c5b26e58d3d82cc99fc91e7732062e1f0a5b05",
+      "issuerHash": "cfe0ffb8878c6a66f5d6392212c7776229e21fd3aeb7d80834830bb2026ada6d",
+      "reason": "The 50.91 tonne trial total exceeds the proposed 50 tonnes. An earlier permit reference cannot settle the disputed annex for this collector and stream. A matched annex resolves the specific evidence test.",
+      "screens": [
+        {
+          "fact": "usedOil",
+          "observed": "50.91",
+          "scaled": "50.91",
+          "op": "ge",
+          "threshold": "50",
+          "mode": "require",
+          "passes": true,
+          "source": "6505-esg",
+          "field": "廢食用油處理試運轉收受處理量",
+          "period": "2025-12",
+          "unit": "t",
+          "scope": "FPCC used cooking oil treatment trial for sustainable aviation fuel"
+        }
+      ],
+      "initial": "conflict",
+      "changed": "yes",
+      "effect": "block",
+      "results": {
+        "initial": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "changed": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "blocked-under-assessed-rules",
+          "control": "blocked",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "2002-stockyard",
+      "code": "2002",
+      "family": "equipment",
+      "sourceHash": "9c1181143f851fd187adec9ad87a4ed3b8da70c8159fae8bf62945b5e4d6eb68",
+      "issuerHash": "3b40ad2aa6120d76bd22bc7c37ea8605b84551593ff564f88b039654f12b773f",
+      "reason": "The industrial presentation identifies a 735 m yard. A straight 1,470 m return fits the assumed 1,500 m usable range, but without the witnessed indoor run it cannot establish localization.",
+      "screens": [
+        {
+          "fact": "stockyard",
+          "observed": "735",
+          "scaled": "1470",
+          "op": "le",
+          "threshold": "1500",
+          "mode": "require",
+          "passes": true,
+          "source": "2002-joint",
+          "field": "Reported stockyard length",
+          "period": "2026-12-10",
+          "unit": "m",
+          "scope": "CSC indoor stockyard in digital transformation case"
+        }
+      ],
+      "initial": "unknown",
+      "changed": "yes",
+      "effect": "block",
+      "results": {
+        "initial": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "changed": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "blocked-under-assessed-rules",
+          "control": "blocked",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "2002-capture",
+      "code": "2002",
+      "family": "investment",
+      "sourceHash": "9c1181143f851fd187adec9ad87a4ed3b8da70c8159fae8bf62945b5e4d6eb68",
+      "issuerHash": "3b40ad2aa6120d76bd22bc7c37ea8605b84551593ff564f88b039654f12b773f",
+      "reason": "Five percent of the NT$1.079 billion combined plan is NT$53.95 million. This covers the NT$53 million request. An unresolved disagreement about the commitment register prevents reliance on the remaining balance.",
+      "screens": [
+        {
+          "fact": "fuelcells",
+          "observed": "1079000000",
+          "scaled": "53950000.00",
+          "op": "ge",
+          "threshold": "53000000",
+          "mode": "require",
+          "passes": true,
+          "source": "2002-joint",
+          "field": "Board-approved planned investment",
+          "period": "2026-11",
+          "unit": "TWD",
+          "scope": "CSC board decision, combined SOFC and carbon capture project"
+        }
+      ],
+      "initial": "yes",
+      "changed": "conflict",
+      "effect": "condition",
+      "results": {
+        "initial": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "changed": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "satisfied",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "1101-daka-window",
+      "code": "1101",
+      "family": "operations",
+      "sourceHash": "f8b24bc62e641ac6ec04a3765f381b404f21189f8e04ef9fbea27ac114b3749f",
+      "issuerHash": "e8552e59049bada8d8db594953268957fc13858042e72807a314e5508f02d39f",
+      "reason": "Ninety percent of 200 tonnes per day equals the 180-tonne request. Five percent of DAKA’s 42,117 tonnes gives 2,105.85 tonnes, above the ten-day total of 1,800. Neither comparison can allocate the actual dates.",
+      "screens": [
+        {
+          "fact": "daily",
+          "observed": "200",
+          "scaled": "180.0",
+          "op": "ge",
+          "threshold": "180",
+          "mode": "require",
+          "passes": true,
+          "source": "tcc-2025-sr-en",
+          "field": "Daily maximum",
+          "period": "2025 report",
+          "unit": "tons/day",
+          "scope": "DAKA Renewable Resource Recycling Center, Hualien household waste treatment ceiling"
+        },
+        {
+          "fact": "waste",
+          "observed": "42117",
+          "scaled": "2105.85",
+          "op": "ge",
+          "threshold": "1800",
+          "mode": "require",
+          "passes": true,
+          "source": "tcc-2025-sr-en",
+          "field": "Domestic Waste Treatment Volume",
+          "period": "2025",
+          "unit": "tons",
+          "scope": "DAKA Renewable Resource Recycling Center, domestic waste treated"
+        }
+      ],
+      "initial": "unknown",
+      "changed": "yes",
+      "effect": "condition",
+      "results": {
+        "initial": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "changed": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "1101-storage-dispatch",
+      "code": "1101",
+      "family": "equipment",
+      "sourceHash": "f8b24bc62e641ac6ec04a3765f381b404f21189f8e04ef9fbea27ac114b3749f",
+      "issuerHash": "e8552e59049bada8d8db594953268957fc13858042e72807a314e5508f02d39f",
+      "reason": "Applying 40% to each reported 2026 commissioning separately gives 11.448 MWh at Hoping and 5.1504 MWh at Suao. Six MWh cannot fit at the second plant, even after a positive simulator decision removes the independent block.",
+      "screens": [
+        {
+          "fact": "hoping",
+          "observed": "28.62",
+          "scaled": "11.448",
+          "op": "ge",
+          "threshold": "6",
+          "mode": "require",
+          "passes": true,
+          "source": "tcc-2025-sr-en",
+          "field": "Hoping storage capacity",
+          "period": "2026 commissioning",
+          "unit": "MWh",
+          "scope": "TCC Hoping plant, behind-the-meter storage commissioned"
+        },
+        {
+          "fact": "suao",
+          "observed": "12.876",
+          "scaled": "5.1504",
+          "op": "ge",
+          "threshold": "6",
+          "mode": "require",
+          "passes": false,
+          "source": "tcc-2025-sr-en",
+          "field": "Suao storage capacity",
+          "period": "2026 commissioning",
+          "unit": "MWh",
+          "scope": "TCC Suao plant, behind-the-meter storage commissioned"
+        }
+      ],
+      "initial": "no",
+      "changed": "yes",
+      "effect": "block",
+      "results": {
+        "initial": {
+          "status": "blocked-under-assessed-rules",
+          "control": "blocked",
+          "eligible": false
+        },
+        "changed": {
+          "status": "conditional",
+          "control": "satisfied",
+          "eligible": false
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "blocked-under-assessed-rules",
+          "control": "blocked",
+          "eligible": false
+        },
+        "yes": {
+          "status": "conditional",
+          "control": "satisfied",
+          "eligible": false
+        },
+        "public": {
+          "status": "blocked-under-assessed-rules",
+          "control": "blocked",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "2603-biofuel",
+      "code": "2603",
+      "family": "operations",
+      "sourceHash": "a1883e1d4b37faf7e3d9d3c58f407a4e2506daaa417a9f6fef3afca22806fe48",
+      "issuerHash": "b128675dd50c63d5798321c3e0f2fb486111ca3248d7eece8f3cf6aa9f5de197",
+      "reason": "The project names the Asia–Europe lane. One ten-thousandth of the FY2025 group Scope 1 figure is 1,236.54114391 tonnes, sufficient for the proposed 1,200. Only the matched voyage bundle supports this allocation.",
+      "screens": [
+        {
+          "fact": "scope1",
+          "observed": "12365411.4391",
+          "scaled": "1236.54114391",
+          "op": "ge",
+          "threshold": "1200",
+          "mode": "require",
+          "passes": true,
+          "source": "t187ap46_L_1",
+          "field": "範疇一排放量(噸CO2e)",
+          "period": "2025",
+          "unit": "tCO2e",
+          "scope": "group"
+        },
+        {
+          "fact": "routeAsiaEurope",
+          "observed": "1",
+          "scaled": "1",
+          "op": "eq",
+          "threshold": "1",
+          "mode": "require",
+          "passes": true,
+          "source": "evergreen-fuel",
+          "field": "Asia–Europe named for the project starting in 2025",
+          "period": "2025",
+          "unit": "documented route pair",
+          "scope": "Evergreen green fuel project, Asia–Europe"
+        }
+      ],
+      "initial": "unknown",
+      "changed": "yes",
+      "effect": "condition",
+      "results": {
+        "initial": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "changed": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "2603-training",
+      "code": "2603",
+      "family": "cyber",
+      "sourceHash": "a1883e1d4b37faf7e3d9d3c58f407a4e2506daaa417a9f6fef3afca22806fe48",
+      "issuerHash": "b128675dd50c63d5798321c3e0f2fb486111ca3248d7eece8f3cf6aa9f5de197",
+      "reason": "The issuer describes 2,532 employees trained in 2025 and expiry on 8 December 2028. The 2,600 places suffice and the review precedes expiry. Losing the learner-to-test link independently blocks the vendor trial.",
+      "screens": [
+        {
+          "fact": "training",
+          "observed": "2532",
+          "scaled": "2532",
+          "op": "le",
+          "threshold": "2600",
+          "mode": "require",
+          "passes": true,
+          "source": "evergreen-security",
+          "field": "Employees completing information security training",
+          "period": "2025",
+          "unit": "employees",
+          "scope": "Evergreen Marine company training completions"
+        },
+        {
+          "fact": "certificateEnd",
+          "observed": "20281208",
+          "scaled": "20281208",
+          "op": "ge",
+          "threshold": "20271231",
+          "mode": "require",
+          "passes": true,
+          "source": "evergreen-security",
+          "field": "Last stated date of ISO 27001 validity",
+          "period": "2026-12-12",
+          "unit": "YYYYMMDD",
+          "scope": "Evergreen Marine issuer ISMS statement"
+        }
+      ],
+      "initial": "yes",
+      "changed": "no",
+      "effect": "block",
+      "results": {
+        "initial": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "changed": {
+          "status": "blocked-under-assessed-rules",
+          "control": "blocked",
+          "eligible": false
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "blocked-under-assessed-rules",
+          "control": "blocked",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "satisfied",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "2618-freighter-film",
+      "code": "2618",
+      "family": "equipment",
+      "sourceHash": "bc2e9985b94f576b4c43ef380659f8d147c235dfe94510c02852035a5286c6fa",
+      "issuerHash": "269edf6bbec4295178bf1664e85eb41c5cd47e4734c7493e38bb76692ad4f290",
+      "reason": "Nine freighters cover a planning minimum of two plus four plus two. The 71.46% network cargo load exceeds 70%. Only a matched roster can establish suitable comparison missions.",
+      "screens": [
+        {
+          "fact": "freighters",
+          "observed": "9",
+          "scaled": "9",
+          "op": "ge",
+          "threshold": "8",
+          "mode": "require",
+          "passes": true,
+          "source": "eva-2025-sr-en",
+          "field": "Freighter count",
+          "period": "2025-12-31",
+          "unit": "aircraft",
+          "scope": "EVA Air operated freighters"
+        },
+        {
+          "fact": "cargoLoad",
+          "observed": "71.46",
+          "scaled": "71.46",
+          "op": "ge",
+          "threshold": "70",
+          "mode": "trigger",
+          "passes": true,
+          "source": "eva-2025-sr-en",
+          "field": "Average cargo load factor",
+          "period": "2025",
+          "unit": "percent",
+          "scope": "EVA Air average cargo load factor"
+        }
+      ],
+      "initial": "unknown",
+      "changed": "yes",
+      "effect": "condition",
+      "results": {
+        "initial": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "changed": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "2618-fuel-brief",
+      "code": "2618",
+      "family": "reporting",
+      "sourceHash": "bc2e9985b94f576b4c43ef380659f8d147c235dfe94510c02852035a5286c6fa",
+      "issuerHash": "269edf6bbec4295178bf1664e85eb41c5cd47e4734c7493e38bb76692ad4f290",
+      "reason": "EVA’s 0.5% of aviation fuel and TWSE’s 0.5000% of all energy are numerically equal. The separate denominators make a disputed caption review decisive despite the coincidence.",
+      "screens": [
+        {
+          "fact": "saf",
+          "observed": "0.5",
+          "scaled": "0.5",
+          "op": "eq",
+          "threshold": "0.5",
+          "mode": "require",
+          "passes": true,
+          "source": "eva-2025-sr-en",
+          "field": "SAF share",
+          "period": "2025",
+          "unit": "percent",
+          "scope": "EVA Air, SAF share of aviation fuel consumption"
+        },
+        {
+          "fact": "renewables",
+          "observed": "0.5000",
+          "scaled": "0.5000",
+          "op": "eq",
+          "threshold": "0.5",
+          "mode": "trigger",
+          "passes": true,
+          "source": "t187ap46_L_2",
+          "field": "使用率(再生能源/總能源)",
+          "period": "2025",
+          "unit": "percent",
+          "scope": "parent"
+        }
+      ],
+      "initial": "yes",
+      "changed": "conflict",
+      "effect": "block",
+      "results": {
+        "initial": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "changed": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "blocked-under-assessed-rules",
+          "control": "blocked",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "2412-callreview",
+      "code": "2412",
+      "family": "cyber",
+      "sourceHash": "24124e1ed8dfe7baff356d3b7b583fc11f590a4e0359522f79c1035b9cafd21e",
+      "issuerHash": "c2aa28f97563064326f7f100c3220165c5da7e68ce5e56fde3dae36c858f49d3",
+      "reason": "The privacy page covers all in-house IT and explicitly bars vendor use for its own purposes. This activates the hypothetical supplier schedule. Its stipulated absence blocks the contract until the matching restriction and inspection right arrive.",
+      "screens": [
+        {
+          "fact": "ownIT",
+          "observed": "100",
+          "scaled": "100",
+          "op": "eq",
+          "threshold": "100",
+          "mode": "require",
+          "passes": true,
+          "source": "cht-privacy",
+          "field": "Issuer-reported IT infrastructure coverage of ISMS and PIMS",
+          "period": "2026-12-12",
+          "unit": "%",
+          "scope": "Chunghwa Telecom own IT infrastructure"
+        },
+        {
+          "fact": "purposeRestriction",
+          "observed": "1",
+          "scaled": "1",
+          "op": "eq",
+          "threshold": "1",
+          "mode": "trigger",
+          "passes": true,
+          "source": "cht-privacy",
+          "field": "Prohibition on suppliers using customer information for their own purposes",
+          "period": "2026-12-12",
+          "unit": "documented restriction",
+          "scope": "Chunghwa Telecom suppliers handling customer data"
+        }
+      ],
+      "initial": "no",
+      "changed": "yes",
+      "effect": "block",
+      "results": {
+        "initial": {
+          "status": "blocked-under-assessed-rules",
+          "control": "blocked",
+          "eligible": false
+        },
+        "changed": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "blocked-under-assessed-rules",
+          "control": "blocked",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "2412-failover",
+      "code": "2412",
+      "family": "equipment",
+      "sourceHash": "24124e1ed8dfe7baff356d3b7b583fc11f590a4e0359522f79c1035b9cafd21e",
+      "issuerHash": "c2aa28f97563064326f7f100c3220165c5da7e68ce5e56fde3dae36c858f49d3",
+      "reason": "In the 2025 mobile column the seven-minute target beats 8.19 minutes, but 270.39 minutes exceeds the separate four-hour customer threshold. FY2025 revenue times 0.01% gives NT$23,611,400, above the NT$20 million request. The disputed build-specific recovery test must be resolved before trial admission.",
+      "screens": [
+        {
+          "fact": "mobileSystem",
+          "observed": "8.19",
+          "scaled": "8.19",
+          "op": "gt",
+          "threshold": "7",
+          "mode": "require",
+          "passes": true,
+          "source": "cht-stable",
+          "field": "Mean time to recovery for system",
+          "period": "2025",
+          "unit": "min",
+          "scope": "Chunghwa Telecom mobile network, system"
+        },
+        {
+          "fact": "mobileCustomer",
+          "observed": "270.39",
+          "scaled": "270.39",
+          "op": "gt",
+          "threshold": "240",
+          "mode": "trigger",
+          "passes": true,
+          "source": "cht-stable",
+          "field": "Mean time to recovery for customer",
+          "period": "2025",
+          "unit": "min",
+          "scope": "Chunghwa Telecom mobile network, customer"
+        },
+        {
+          "fact": "issuedRevenue",
+          "observed": "236114000000",
+          "scaled": "23611400.0000",
+          "op": "ge",
+          "threshold": "20000000",
+          "mode": "require",
+          "passes": true,
+          "source": "2412-20f-fy2025",
+          "field": "ifrs-full:Revenue",
+          "period": "2025",
+          "unit": "TWD",
+          "scope": "group"
+        }
+      ],
+      "initial": "conflict",
+      "changed": "yes",
+      "effect": "condition",
+      "results": {
+        "initial": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "changed": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "2881-refit",
+      "code": "2881",
+      "family": "supplier",
+      "sourceHash": "77c126781c5f01762bb980ac480c6064a109999064ab022b743c3249c1d46d83",
+      "issuerHash": "b7a6d96d97bb684f07230a5b306dec7593ddfb219c82661aaae5207c9f33ce35",
+      "reason": "Adding one key contractor takes reviews to 1,945 of 1,950 and 41 of 41 enhanced slots. The June tender procedure requires completion before bidding. A place in the queue cannot replace this supplier’s course evidence.",
+      "screens": [
+        {
+          "fact": "qualified",
+          "observed": "1944",
+          "scaled": "1944",
+          "op": "le",
+          "threshold": "1949",
+          "mode": "require",
+          "passes": true,
+          "source": "fubon-report",
+          "field": "Qualified suppliers at year-end",
+          "period": "2025",
+          "unit": "suppliers",
+          "scope": "Fubon FHC electronic procurement system"
+        },
+        {
+          "fact": "key",
+          "observed": "40",
+          "scaled": "40",
+          "op": "le",
+          "threshold": "40",
+          "mode": "require",
+          "passes": true,
+          "source": "fubon-report",
+          "field": "Key suppliers in 2025",
+          "period": "2025",
+          "unit": "suppliers",
+          "scope": "Fubon FHC electronic procurement system"
+        },
+        {
+          "fact": "qualityCourse",
+          "observed": "1",
+          "scaled": "1",
+          "op": "eq",
+          "threshold": "1",
+          "mode": "trigger",
+          "passes": true,
+          "source": "fubon-report",
+          "field": "Quality course required for tender operations",
+          "period": "2025",
+          "unit": "documented prerequisite",
+          "scope": "Fubon FHC electronic procurement system"
+        }
+      ],
+      "initial": "no",
+      "changed": "yes",
+      "effect": "condition",
+      "results": {
+        "initial": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "changed": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "2881-underwrite",
+      "code": "2881",
+      "family": "investment",
+      "sourceHash": "77c126781c5f01762bb980ac480c6064a109999064ab022b743c3249c1d46d83",
+      "issuerHash": "b7a6d96d97bb684f07230a5b306dec7593ddfb219c82661aaae5207c9f33ce35",
+      "reason": "The securities subsidiary participated in 79% of green underwriting cases, above 75%. One fifth of its 19 cases is 3.8. A batch of four therefore requires independent review of the mandates.",
+      "screens": [
+        {
+          "fact": "participation",
+          "observed": "79",
+          "scaled": "79",
+          "op": "ge",
+          "threshold": "75",
+          "mode": "require",
+          "passes": true,
+          "source": "fubon-report",
+          "field": "Participation rate in green bond underwriting cases",
+          "period": "2025",
+          "unit": "%",
+          "scope": "Fubon Securities green bond underwriting participation"
+        },
+        {
+          "fact": "greenMandates",
+          "observed": "19",
+          "scaled": "3.8",
+          "op": "lt",
+          "threshold": "4",
+          "mode": "trigger",
+          "passes": true,
+          "source": "fubon-report",
+          "field": "Green bond underwriting cases with Fubon Securities participation",
+          "period": "2025",
+          "unit": "deals",
+          "scope": "Fubon Securities green bond underwriting participation"
+        }
+      ],
+      "initial": "unknown",
+      "changed": "yes",
+      "effect": "condition",
+      "results": {
+        "initial": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "changed": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "2882-inclusion",
+      "code": "2882",
+      "family": "reporting",
+      "sourceHash": "8b0870dd021fd17fd2085641d9b64f3639ff89a37840cc4e654c6e13f2e58d99",
+      "issuerHash": "3185f656179ca28ca3f632a4a1979c80acb13e6b13065814257636bb78cae1b3",
+      "reason": "The bank and overseas branches are the relevant population in table 24 and item 4. The schedule shows 6,952 loans and 1,551 units of NT$100 million. Agreement cannot cure a dispute over the scope and assurance wording.",
+      "screens": [
+        {
+          "fact": "cases",
+          "observed": "6952",
+          "scaled": "6952",
+          "op": "eq",
+          "threshold": "6952",
+          "mode": "require",
+          "passes": true,
+          "source": "cathay-assurance",
+          "field": "Year-end small business loan count",
+          "period": "2025",
+          "unit": "loans",
+          "scope": "Cathay United Bank including overseas branches"
+        },
+        {
+          "fact": "balance",
+          "observed": "1551",
+          "scaled": "1551",
+          "op": "eq",
+          "threshold": "1551",
+          "mode": "require",
+          "passes": true,
+          "source": "cathay-report",
+          "field": "Year-end small business loan balance",
+          "period": "2025",
+          "unit": "TWD 100 million",
+          "scope": "Cathay United Bank including overseas branches"
+        },
+        {
+          "fact": "opinionBalance",
+          "observed": "1551",
+          "scaled": "1551",
+          "op": "eq",
+          "threshold": "1551",
+          "mode": "require",
+          "passes": true,
+          "source": "cathay-assurance",
+          "field": "Year-end small business loan balance in selected indicators",
+          "period": "2025",
+          "unit": "TWD 100 million",
+          "scope": "Cathay United Bank including overseas branches"
+        }
+      ],
+      "initial": "yes",
+      "changed": "conflict",
+      "effect": "condition",
+      "results": {
+        "initial": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "changed": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "satisfied",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "2882-solar",
+      "code": "2882",
+      "family": "investment",
+      "sourceHash": "8b0870dd021fd17fd2085641d9b64f3639ff89a37840cc4e654c6e13f2e58d99",
+      "issuerHash": "3185f656179ca28ca3f632a4a1979c80acb13e6b13065814257636bb78cae1b3",
+      "reason": "Annual domestic approved capacity of 4 MW falls below the 5 MW application. One percent of the cumulative 1,059 MW gives 10.59 MW of headroom under the size test. Committee support for the lower documented capacity remains necessary.",
+      "screens": [
+        {
+          "fact": "cumulativeSolar",
+          "observed": "1059",
+          "scaled": "10.59",
+          "op": "ge",
+          "threshold": "5",
+          "mode": "require",
+          "passes": true,
+          "source": "cathay-report",
+          "field": "Cumulative approved solar capacity at end 2025",
+          "period": "2025",
+          "unit": "MW",
+          "scope": "Cathay United Bank, cumulative domestic and overseas approvals"
+        },
+        {
+          "fact": "domesticSolar",
+          "observed": "4",
+          "scaled": "4",
+          "op": "lt",
+          "threshold": "5",
+          "mode": "trigger",
+          "passes": true,
+          "source": "cathay-assurance",
+          "field": "Domestic solar capacity approved during 2025",
+          "period": "2025",
+          "unit": "MW",
+          "scope": "Cathay United Bank, domestic approvals in 2025"
+        }
+      ],
+      "initial": "no",
+      "changed": "yes",
+      "effect": "block",
+      "results": {
+        "initial": {
+          "status": "blocked-under-assessed-rules",
+          "control": "blocked",
+          "eligible": false
+        },
+        "changed": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "blocked-under-assessed-rules",
+          "control": "blocked",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "2891-outsourcing-drill",
+      "code": "2891",
+      "family": "cyber",
+      "sourceHash": "bc25e8c85195a545d14d89053876b9f71fd6f2d5a1e0d088d30e1bb693453e4b",
+      "issuerHash": "0c9fd3d046ed23f9cfd103b72d024cdfb193f934498869bb56c983847bcf0a22",
+      "reason": "Nine named subsidiaries need 18 of 20 workspaces. The group spans 14 countries and regions, beyond the domestic exercise. A negative finding on the vendor’s geographic restrictions independently precludes the session.",
+      "screens": [
+        {
+          "fact": "subsidiaries",
+          "observed": "9",
+          "scaled": "18",
+          "op": "le",
+          "threshold": "20",
+          "mode": "require",
+          "passes": true,
+          "source": "ctbc-group-profile-zh",
+          "field": "Named subsidiaries",
+          "period": "2026-12-12 snapshot",
+          "unit": "subsidiaries",
+          "scope": "CTBC holding company, named subsidiaries in profile"
+        },
+        {
+          "fact": "markets",
+          "observed": "14",
+          "scaled": "14",
+          "op": "gt",
+          "threshold": "1",
+          "mode": "trigger",
+          "passes": true,
+          "source": "ctbc-group-profile-zh",
+          "field": "Markets served",
+          "period": "2026-12-12 snapshot",
+          "unit": "countries and regions",
+          "scope": "CTBC financial group footprint in profile"
+        }
+      ],
+      "initial": "unknown",
+      "changed": "no",
+      "effect": "block",
+      "results": {
+        "initial": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "changed": {
+          "status": "blocked-under-assessed-rules",
+          "control": "blocked",
+          "eligible": false
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "blocked-under-assessed-rules",
+          "control": "blocked",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "2891-wind-credit",
+      "code": "2891",
+      "family": "investment",
+      "sourceHash": "bc25e8c85195a545d14d89053876b9f71fd6f2d5a1e0d088d30e1bb693453e4b",
+      "issuerHash": "0c9fd3d046ed23f9cfd103b72d024cdfb193f934498869bb56c983847bcf0a22",
+      "reason": "One percent of Taiwan Life’s approved sustainable finance amount through 2025 gives 12.2888 hundred-million TWD units. Twelve units fit. The insurer must still provide the tranche-specific concentration opinion.",
+      "screens": [
+        {
+          "fact": "assetsApproved",
+          "observed": "1228.88",
+          "scaled": "12.2888",
+          "op": "ge",
+          "threshold": "12",
+          "mode": "require",
+          "passes": true,
+          "source": "ctbc-taiwanlife-profile-zh",
+          "field": "Sustainable finance asset approvals",
+          "period": "as of 2025",
+          "unit": "TWD 100 million",
+          "scope": "Taiwan Life, sustainable finance assets approved as of ROC 114"
+        }
+      ],
+      "initial": "no",
+      "changed": "yes",
+      "effect": "condition",
+      "results": {
+        "initial": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "changed": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "condition-unmet",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "1216-ingredient-audit",
+      "code": "1216",
+      "family": "supplier",
+      "sourceHash": "d28162ec68497882a1b8596378180dd137e6f5688012dcc75f0691b1acc4e226",
+      "issuerHash": "c054934b8345bd54d304b6a9f00bdcc4a566cf3524266fe94a004f457eabfaeb",
+      "reason": "At 2% of 175 domestic assessments, three sites fit and four would not. Using 452 suppliers subject to the procedure gives the reported 38.72%, below 40%. The plan must link each sample to upstream evidence.",
+      "screens": [
+        {
+          "fact": "visits",
+          "observed": "175",
+          "scaled": "3.50",
+          "op": "ge",
+          "threshold": "3",
+          "mode": "require",
+          "passes": true,
+          "source": "pec-2025-sr-zh",
+          "field": "C. 執行實地評鑑國內協力廠商家數",
+          "period": "2025",
+          "unit": "suppliers",
+          "scope": "Uni-President Taiwan, domestic food raw material suppliers assessed on site"
+        },
+        {
+          "fact": "coverage",
+          "observed": "38.72",
+          "scaled": "38.72",
+          "op": "lt",
+          "threshold": "40",
+          "mode": "trigger",
+          "passes": true,
+          "source": "pec-2025-sr-zh",
+          "field": "C/B",
+          "period": "2025",
+          "unit": "percent",
+          "scope": "Uni-President Taiwan, field assessments per supplier subject to evaluation"
+        }
+      ],
+      "initial": "no",
+      "changed": "yes",
+      "effect": "condition",
+      "results": {
+        "initial": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "changed": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "conditional",
+          "control": "condition-unmet",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    },
+    {
+      "id": "1216-tray-water",
+      "code": "1216",
+      "family": "operations",
+      "sourceHash": "d28162ec68497882a1b8596378180dd137e6f5688012dcc75f0691b1acc4e226",
+      "issuerHash": "c054934b8345bd54d304b6a9f00bdcc4a566cf3524266fe94a004f457eabfaeb",
+      "reason": "Half of line 4’s 8.44 million litres is 4.22 million, above the study floor. The 30 mm change exceeds the assumed 25 mm allowance. An adverse hygiene determination settles the dispute against the extension.",
+      "screens": [
+        {
+          "fact": "saved",
+          "observed": "8.44",
+          "scaled": "4.220",
+          "op": "ge",
+          "threshold": "4",
+          "mode": "require",
+          "passes": true,
+          "source": "pec-2025-sr-zh",
+          "field": "年節水量",
+          "period": "2025",
+          "unit": "million L/year",
+          "scope": "Madou bakery line 4 tray washer, reported annual savings"
+        },
+        {
+          "fact": "rise",
+          "observed": "30",
+          "scaled": "30",
+          "op": "gt",
+          "threshold": "25",
+          "mode": "trigger",
+          "passes": true,
+          "source": "pec-2025-sr-zh",
+          "field": "溢流高度調升量",
+          "period": "2025",
+          "unit": "mm",
+          "scope": "Madou bakery line 4 tray washer overflow height increase"
+        }
+      ],
+      "initial": "conflict",
+      "changed": "no",
+      "effect": "block",
+      "results": {
+        "initial": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "changed": {
+          "status": "blocked-under-assessed-rules",
+          "control": "blocked",
+          "eligible": false
+        },
+        "unknown": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "conflict": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        },
+        "no": {
+          "status": "blocked-under-assessed-rules",
+          "control": "blocked",
+          "eligible": false
+        },
+        "yes": {
+          "status": "ready-within-assessed-scope",
+          "control": "satisfied",
+          "eligible": true
+        },
+        "public": {
+          "status": "review-required",
+          "control": "unresolved",
+          "eligible": false
+        }
+      }
+    }
+  ]
+}

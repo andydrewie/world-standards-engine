@@ -185,7 +185,7 @@ def inferred(p, opt):
         facts["month"] = truth(None if month is None or flex is None else month <= (3240 if flex else 2760))
         facts["cycle"] = truth(None if cycle is None or month is None or cycle<month else cycle<=8280)
         peak = v["day"]
-        impossible = (v["staff"] == 0 or peak == 0
+        impossible = (v["staff"] == 0 or (peak is not None and peak < 480)
                       or (peak is not None and month is not None and peak > month + 480)
                       or (cycle is not None and month is not None and cycle < month))
         facts["consistent"] = "unknown" if impossible else "yes"

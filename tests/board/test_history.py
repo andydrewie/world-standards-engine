@@ -86,9 +86,35 @@ class History(unittest.TestCase):
         self.assertIsNone(doc["decision"]["recommendedOption"])
         self.assertTrue(doc["decision"]["simulated"])
         self.assertFalse(doc["decision"]["executionAuthorized"])
+        later = step(doc, revise(dict(p, cutoff="2026-12-13", capBps=1, preference="cost")))
+        self.assertTrue(later["needsReview"])
+        self.assertIn("Decision evidence through · 2026-12-12 · phased", brief(later))
+        self.assertIn("Model at decision · Fewest days · No option fully within limit · —", brief(later))
+        self.assertIn("決議當時的模型建議 · 天數最少 · 無方案完全符合預算上限 · —", brief(later, "zh-Hant"))
+        self.assertIn("超額", brief(later, "zh-Hant"))
+        self.assertIn("估計上限最低 / 唯一符合篩選條件的方案 / phased", brief(later, "zh-Hant"))
+
+    def test_inconsistent_minutes_cannot_reuse_a_favorable_roster(self):
+        # On 02eff91 the synthetic assertion overrode an impossible 1-minute
+        # peak for a month of 2,000 overtime minutes. The sole-fit result was
+        # Board-d356944884f45474e125bd1da1902f8a50d6fd84fea87735c6d4926c2ad6635f.
+        p = deepcopy(self.p)
+        p["options"][2]["inputs"].update(day=1, month=2000)
+        p["records"] = [r for r in p["records"] if (r["option"], r["key"]) != ("phased", "roster")]
+        p["records"].append(evidence(p, "phased", "roster", "yes", "synthetic inconsistent schedule"))
+        doc = step(None, {"type": "create", "proposal": p})
+        result = doc["versions"][0]["assessment"]
+        phased = result["alternatives"][2]
+        roster, = (f for f in phased["findings"] if f["ruleId"] == "roster")
+        self.assertEqual(roster["evaluation"], "unresolved")
+        self.assertEqual(phased["status"], "review-required")
+        self.assertIsNone(result["recommendation"]["alternativeId"])
+        with self.assertRaises(ValueError):
+            step(doc, vote("phased"))
 
     def test_task_receipts_and_reopening_a_precondition(self):
         pending = step(self.start, vote("phased", "conditional", [task()]))
+        self.assertIn("待辦", brief(pending, "zh-Hant"))
         for event in [vote("phased"), vote("phased", "conditional", [task()]),
                       dict(type="task", id="A", state="done", ref=" ")]:
             with self.subTest(event=event), self.assertRaises(ValueError):

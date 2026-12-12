@@ -1,4 +1,6 @@
 """Preference screens on eligible plans only. Never a statutory or signing authority."""
+from datetime import date
+
 from adapters.company_ixbrl import read_snapshot
 from .portfolio import require
 
@@ -45,6 +47,14 @@ def compare_money(p, eligible):
     rows, pool, uncertain = [], [], []
     for a in p["options"]:
         high, low = a["high"], a["low"]
+        # The overall rollout cannot finish before its mandatory milestone.
+        # Retain the submitted estimate in the proposal, never use it to win.
+        mismatch=False
+        if p.get("family")=="environment" and a["inputs"]["completion"] and a["days"] is not None:
+            days=(date.fromisoformat(a["inputs"]["completion"]) - date.fromisoformat(p["date"])).days
+            if days > a["days"]:
+                a={**a,"days":None}
+                mismatch=True
         fit = ("unused" if bps is None else "unknown" if cap is None or high is None else
                "within" if high <= cap else "over" if low is not None and low > cap else "crosses")
         if a["id"] in eligible:
@@ -52,7 +62,7 @@ def compare_money(p, eligible):
                 pool.append(a)
             elif fit=="unknown":
                 uncertain.append(a["id"])
-        rows.append({**{k:a[k] for k in ("id","days","high","low")},"capFit":fit,
+        rows.append({**{k:a[k] for k in ("id","days","high","low")},"capFit":fit,"inconsistentDays":mismatch,
                      "minimumBps":(high*10000+int(fact["value"])-1)//int(fact["value"]) if fact and high is not None else None})
     choice = None
     preference = p["preference"]

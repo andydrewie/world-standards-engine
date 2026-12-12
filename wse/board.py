@@ -224,7 +224,9 @@ def assess(p, decision="none"):
             if spec["id"]=="deadline":
                 v=opt["inputs"]
                 states = [s["state"] for s in finding["support"]]
-                finding["operative"]=(v["deadline"] if not v["revised"] or "no" in states else
+                attested=alternatives[i]["facts"]
+                valid=attested["baseline"]=="yes" and attested["inScope"]=="yes" and v["deadline"]
+                finding["operative"]=(None if not valid else v["deadline"] if not v["revised"] or "no" in states else
                                       v["revised"] if states==["yes","yes"] else None)
     recommendation, finance = compare_money(p,result["recommendation"]["eligibleIds"])
     return {**result,"execution":{**execution,**receipt},"executionAuthorized":permission,

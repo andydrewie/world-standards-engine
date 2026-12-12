@@ -5,7 +5,7 @@
     "artifact": "labor.md",
     "acceptance": "Exact employers and working time gates",
     "after": [],
-    "state": "active"
+    "state": "integrated"
   },
   {
     "id": "B2",
@@ -13,7 +13,7 @@
     "artifact": "env.md",
     "acceptance": "Dual consent and environmental baseline",
     "after": [],
-    "state": "active"
+    "state": "integrated"
   },
   {
     "id": "B3",
@@ -21,7 +21,7 @@
     "artifact": "banks.md",
     "acceptance": "Bank-specific agency and approval facts",
     "after": [],
-    "state": "active"
+    "state": "integrated"
   },
   {
     "id": "B4",
@@ -29,7 +29,7 @@
     "artifact": "rights.md",
     "acceptance": "Technical rights and blind spots",
     "after": [],
-    "state": "active"
+    "state": "integrated"
   },
   {
     "id": "B5",
@@ -42,7 +42,7 @@
       "B3",
       "B4"
     ],
-    "state": "active"
+    "state": "integrated"
   },
   {
     "id": "B6",
@@ -50,7 +50,7 @@
     "artifact": "engine/check_board.py",
     "acceptance": "Frozen evidence and authority proof targets",
     "after": [],
-    "state": "active"
+    "state": "integrated"
   },
   {
     "id": "B7",
@@ -58,7 +58,7 @@
     "artifact": "wse/board.py",
     "acceptance": "Actual evaluation, human record, valuation, challenge and resume",
     "after": [],
-    "state": "active"
+    "state": "integrated"
   },
   {
     "id": "B8",
@@ -71,7 +71,7 @@
       "B3",
       "B4"
     ],
-    "state": "active"
+    "state": "integrated"
   },
   {
     "id": "B9",
@@ -81,7 +81,7 @@
     "after": [
       "B7"
     ],
-    "state": "queued"
+    "state": "verification"
   },
   {
     "id": "B10",

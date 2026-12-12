@@ -43,6 +43,21 @@ for state in (None, "yes", "no", "withdrawn"):
 
 Observed with the local evaluator, missing or withdrawn support leaves March in review. Refusal blocks that plan. Matching affirmative records move the cost preference to March. The two February assessments remain eligible in all four branches. Check [independently authored probes](challenge/BASIS.md) for adverse changes outside this exercise.
 
+### Supplemental timing matrix
+
+[The timing probes](../../tests/board/test_environment.py) keep a separate engineering check outside the independent benchmark. The environmental research author generated 618 expected outcomes before the first supplemental run, after seeing the screen and its specification. The test pins the expectations by SHA-256 `c15cefc7f0bbc887a3419e49ebcd85f0302b8e9ebccefa4b974f2063fd7c765e`. These probes supply no independent legal review or new benchmark points.
+
+The first 600 cross 25 pairs of approval states with four choices of proposed date and six completion dates. When approvals are uncertain, the expected result depends on whether every possible effective date gives the same conclusion. The remaining 18 vary each of three records across wrong actor, site, period, scope and future receipt, then remove a date or schedule completion before commitment. The compact run covers 80 cases. The full run groups up to four options per call, with separate records for each.
+
+~~~sh
+python -m unittest tests.board.test_environment -v
+WSE_ENV_FULL=1 python -m unittest tests.board.test_environment -v
+~~~
+
+On the integration build, the 618 single-option and grouped assessments agreed with all expectations. There were 270 supported schedules, 270 blocked schedules and 78 requiring review. The grouped run also checked eligibility against each expected state and that no assessment authorizes execution.
+
+**Separate display regression.** At `0699eab`, five investigation findings still labelled dates operative despite a missing baseline, excluded scope or absent original date. All five affected options remained in review. The supplemental matrix checked status and eligibility, so it did not expose this field-level error. The retained `test_no_operative_date_without_applicable_baseline` exercises those displays and `test_operative_date_tracks_effective_approval` checks that valid support still shows the original or amended date.
+
 ## Legal boundary adopted for the screen
 
 These are human interpretations of [EIA Act O0090001](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=O0090001) and [Enforcement Rules O0090002](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=O0090002). They require a qualified reviewer to establish scope. The program cannot make that classification from an enterprise identifier.

@@ -23,7 +23,14 @@ WORDS = {
     "matched":["Matched","吻合"],"conflict":["Conflict","衝突"],"withdrawn":["Withdrawn","已撤回"],
     "missing":["Missing","缺件"],"wrong-entity":["Wrong entity","主體不符"],"wrong-site":["Wrong site","場址不符"],
     "wrong-period":["Wrong period","期間不符"],"wrong-scope":["Wrong scope","範圍不符"],
-    "consistent":["Consistent totals","總計一致"],"timely":["Timely receipt","及時收件"]
+    "consistent":["Consistent totals","總計一致"],"timely":["Timely receipt","及時收件"],
+    "entity":["Actor","主體"],"site":["Site","場址"],"date":["Action date","行動日期"],
+    "jurisdiction":["Jurisdiction","管轄地"],"agency":["Environmental approval","環評主管機關核准"],
+    "industry":["Industry authority approval","目的事業主管機關核准"],
+    "noticeClause":["Customer agreement clause","客戶契約條款"],
+    "writtenNotice":["Written customer notice","書面通知客戶"],
+    "board":["Board assent","董事會同意"],"mandate":["Mandate","授權依據"],
+    "delegate":["Delegate assent","受權人同意"]
 }
 
 
@@ -63,18 +70,23 @@ def brief(doc, language="en"):
     for k,label in zip(("days","low","high"),("Shortest","Lowest floor","Lowest ceiling") if not i else ("最快","最低下限","最低上限")):
         if k in r["sensitivity"]:
             out.append(label+" · "+", ".join(r["sensitivity"][k]))
-    for o,row in zip(a["alternatives"],f["estimates"],strict=True):
+    for o,row,submitted in zip(a["alternatives"],f["estimates"],p["options"],strict=True):
         out += ["",f'{o["id"]} / {val(o["label"])} · {word(o["status"])}',
                 f'{val(row["days"])} {tr("days","天")} · {amt(row["low"])} – {amt(row["high"])} · {word(row["capFit"])}']
+        if row.get("inconsistentDays"):
+            days, milestone = submitted["days"], submitted["inputs"]["completion"]
+            out.append(tr(f"Review the {days}-day estimate. It ends before the {milestone} milestone.",
+                          f"請確認原估工期 {days} 天。此工期早於 {milestone} 的里程碑即告結束。"))
         for finding in o["findings"]:
             if finding["evaluation"] in ("not-applicable","satisfied"):
                 continue
             data=[]
-            for key,x in finding["observed"].items():
+            for key,x in sorted(finding["observed"].items()):
                 field=FIELDS[p["family"]].get(key)
                 data.append((field[i+1] if field else word(key))+" "+(word(x) if key in ("consistent","timely") else val(x)))
             for s in finding["support"]:
-                data.append(f'{s["key"]} {word(s["state"])} ({word(s["fit"])})')
+                label = tr("Evidence","佐證") if s["key"] == finding["ruleId"] else word(s["key"])
+                data.append(f'{label} {word(s["state"])} ({word(s["fit"])})')
             out.append(" • "+" · ".join([word(finding["evaluation"]),val(finding["title"]),*data]))
             out.append("   "+val(finding["owner"])+" → "+val(finding["next"])+" ["+", ".join(finding["authority"])+"]")
     out += ["",tr("Deferral remains open. Delay, losses, fines and savings unpriced.",
@@ -90,14 +102,23 @@ def brief(doc, language="en"):
     d=doc["decision"]
     if d:
         out += [f'v{d["version"]} {d["owner"]} · {word(d["state"])} · {d["option"]} — {d["rationale"]}']
+        # Keep the human choice alongside the screen from its own version.
+        at_vote=doc["versions"][d["version"]-1]["assessment"]
+        chosen=next(o for o in at_vote["alternatives"] if o["id"]==d["option"])
+        out.append(" · ".join([tr("Decision evidence through","決議時的證據截至"),d["knowledgeDate"],
+                              d["option"],word(chosen["status"]),word(d["budgetFit"])]))
+        out.append(" · ".join([tr("Model at decision","決議當時的模型建議"),
+                              word(at_vote["recommendation"]["preference"]),
+                              word(d["recommendationStatus"]),d["recommendedOption"] or "—"]))
     else:
         out.append(tr("No recorded choice","尚未記錄決定"))
     if doc["needsReview"]:
         out.append(tr("Requires a new review before reliance","採用前須重新審查"))
     for t in doc["tasks"]:
-        out.append(f'v{t["version"]} {t["option"]} · {word(t["phase"])} · {t["owner"]} · {t["due"]} · {t["text"]} · {word(t["state"])} {t["ref"] or ""}')
+        task_state=tr("Open","待辦") if t["state"]=="open" else word(t["state"])
+        out.append(f'v{t["version"]} {t["option"]} · {word(t["phase"])} · {t["owner"]} · {t["due"]} · {t["text"]} · {task_state} {t["ref"] or ""}')
     out += ["",tr("Instruments · verify before use","依據 · 使用前請核實")]
-    for key,s in a["sources"].items():
+    for key,s in sorted(a["sources"].items()):
         out.append(f'[{key}] {s["locator"]} · {s["edition"]} · {s["url"]}')
     out.append(a["decisionId"])
     return "\n".join(out)+"\n"

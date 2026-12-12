@@ -1,0 +1,117 @@
+{
+  "id": "umc-rights",
+  "company": [
+    "UMC",
+    "聯電"
+  ],
+  "actor": "47217677",
+  "scope": "2016 DRAM cooperation / input provenance",
+  "domain": "contracts-ip-competition",
+  "cutoff": "2016-07-31",
+  "title": [
+    "Can the design team use these inputs?",
+    "設計團隊能否採用這批資料？"
+  ],
+  "questions": {
+    "project": [
+      "Has the project been disclosed?",
+      "此合作案是否已公告？"
+    ],
+    "clearance": [
+      "Counsel must verify rights to each source against a clean draft history.",
+      "法務須依完整版本紀錄核對每項資料的使用權。"
+    ],
+    "review": [
+      "Engineering must reproduce the design from independently cleared inputs.",
+      "工程團隊須以獨立審核通過的資料重建設計。"
+    ],
+    "dispute": [
+      "Is there a public challenge to investigate?",
+      "有無需查明的公開爭議？"
+    ]
+  },
+  "options": [
+    {
+      "id": "use",
+      "requires": [
+        "project",
+        "clearance"
+      ],
+      "label": [
+        "Release this draft to engineering",
+        "釋出本版草稿供工程使用"
+      ]
+    },
+    {
+      "id": "audit",
+      "requires": [
+        "project"
+      ],
+      "label": [
+        "Open an independent rights review before release",
+        "放行前啟動獨立權利審查"
+      ]
+    },
+    {
+      "id": "replace",
+      "requires": [
+        "project",
+        "review"
+      ],
+      "label": [
+        "Release a separately reproduced version",
+        "放行獨立重建的版本"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "ref": "rights/3",
+      "key": "project",
+      "kind": "action",
+      "state": "yes",
+      "event": "2016-05-13",
+      "note": [
+        "UMC disclosed its May 13 cooperation agreement. A project agreement alone cannot clear third-party design material.",
+        "聯電公布 5 月 13 日合作協議。單憑專案協議無法確認第三方設計資料的使用權。"
+      ],
+      "known": "2016-05-25"
+    },
+    {
+      "ref": "rights/4",
+      "key": "dispute",
+      "kind": "signal",
+      "state": "yes",
+      "event": null,
+      "note": [
+        "The US DOJ announced charges. An allegation calls for investigation and preserves the question of liability.",
+        "美國司法部公布起訴消息。須調查相關指控，責任尚待確定。"
+      ],
+      "known": "2018-11-01"
+    },
+    {
+      "ref": "rights/0",
+      "key": "clearance",
+      "kind": "outcome",
+      "state": "no",
+      "event": "2020-10-28",
+      "note": [
+        "California court disposition. UMC pleaded guilty and was fined US$60 million. DOJ describes prior detection and a management override. Their precise timing is unknown.",
+        "加州法院判決。聯電認罪，罰金 6,000 萬美元。司法部說明先前已偵測到問題及主管放行經過，確切日期不詳。"
+      ],
+      "known": "2020-10-28"
+    },
+    {
+      "ref": "rights/1",
+      "key": "dispute",
+      "kind": "outcome",
+      "state": "yes",
+      "event": null,
+      "note": [
+        "UMC’s filing dates the draft input to August 2016. That retrospective date cannot supply the July review with advance knowledge.",
+        "聯電後續申報提及 2016 年 8 月的草稿資料，不能回填為 7 月已知資訊。"
+      ],
+      "known": "2020-10-29"
+    }
+  ]
+}

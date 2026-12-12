@@ -1,0 +1,68 @@
+{
+  "campaign": "decision-replay/1.0",
+  "model": "Codex based on GPT-6",
+  "base": "fed8073ddc7ac32f348ed2166201748f7945840e",
+  "implementation": "bb68b75e33cf03c3ee2094ae54c2f248d6c9ca8b",
+  "freeze": "cb85e07af5b36ab032a85e74f65990240865675b18255ee0cc40e387e4e0737e",
+  "challenge": "a7f360822b3bc8c512d03e885acbe4418b8b4ad9f41a261a77210d2d42d19084",
+  "observedUTC": {
+    "initialResearch": "2026-12-12T12:40Z",
+    "freeze": "2026-12-12T12:44:47Z",
+    "implementationCheckpoint": "2026-12-12T13:01:42Z",
+    "manifest": "2026-12-12T13:03:46.265953+00:00"
+  },
+  "workers": {
+    "integration": 1,
+    "parallelAgents": 6,
+    "cost": null,
+    "tokens": null
+  },
+  "tools": {
+    "python": "3.12.14",
+    "lean": "4.24.0",
+    "arelle": "2.48.1",
+    "chromium": "156.0.8078.79"
+  },
+  "sha256": {
+    ".lake/build/bin/wse-eval": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+    ".lake/build/bin/wse-evidence": "c0d874abc7b0b35ca66fd6c8e0d13e2609b8ffc17adc5b9910885e4870e84a6e",
+    "research/replay/pins.json": "c92d1ee93da60f6ba6d3ed76ff0fd93694fcddea4f52066767eafc10e616ca8b",
+    "runs/replay/site-sha256.json": "edf972915c06370ad14c9319b60560d96dc95107d3b6a345de1d9020a37aa390"
+  },
+  "localPassCounts": {
+    "frozen": [
+      16,
+      16
+    ],
+    "supplement": [
+      5,
+      5
+    ],
+    "distributions": [
+      6,
+      6
+    ],
+    "xbrl": [
+      5,
+      5
+    ],
+    "trial": [
+      6,
+      6
+    ],
+    "futureDeletion": [
+      38,
+      38
+    ]
+  },
+  "siteBytes": 846274,
+  "browserWidths": [
+    1440,
+    390,
+    320
+  ],
+  "attributableSavings": null,
+  "executionAuthorized": false,
+  "professionalReview": false,
+  "externalRuns": "Use PR and merge SHA workflow checks. Detached results are not the merge gate."
+}

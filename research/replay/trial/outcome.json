@@ -1,0 +1,20 @@
+{
+  "case": "R17",
+  "kind": "synthetic",
+  "cutoff": "2026-06-30",
+  "horizon": "2026-09-30",
+  "revealedAt": "2026-11-02T09:00:00Z",
+  "outcome": {
+    "known": "2026-10-08",
+    "sha256": "1f7bebab2d7346dcad63a25942dd2770133ecb8bb10002e56a02587b61e5da83"
+  },
+  "action": "restore-all-dates",
+  "currency": "TWD",
+  "observedLoss": 80000,
+  "followUp": {
+    "at": "2026-11-12T09:00:00Z",
+    "reviewer": "example-reviewer",
+    "finding": "no-control-group",
+    "secondPacket": null
+  }
+}

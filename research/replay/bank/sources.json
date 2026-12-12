@@ -1,0 +1,38 @@
+{
+  "version": "1.0.0",
+  "rights": "Taiwan Ministry of Justice, 全國法規資料庫. Government Data Open License Taiwan 1.0 where applicable. https://law.moj.gov.tw/Service/Copyright.aspx. Article locators and WSE analysis only.",
+  "sources": {
+    "pre2007": {
+      "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0380071&lnndate=20050707&lser=001",
+      "sha256": "d67275f86f416e1e0568514f04569e73e299745370963bfe45a1db340d6bf7dc",
+      "retrievedUtc": "2026-12-12T12:52:34+00:00",
+      "bytes": 39792,
+      "title": "國際金融業務分行管理辦法",
+      "locator": "G0380071 • 民國 94 年 07 月 07 日 • 第9條第4項 (foreign-currency securities types and limits, including revisions)",
+      "publisher": "Taiwan Ministry of Justice, Laws & Regulations Database of the Republic of China",
+      "editionAuthority": "行政院金融監督管理委員會金管銀（五）字第0945000471號令",
+      "language": "zh-Hant",
+      "issuedOn": "2005-07-07",
+      "knownBy": "2005-07-07",
+      "availabilityBasis": "Official historical full text at the promulgation date of the 2005 amendment. The public signal uses the edition date. The digest records a later retrieval of the official consolidation. No contemporaneous web capture, signed original or proof of internal receipt.",
+      "interpretation": "The OBU must submit evidence of board or duly delegated head-office assent to foreign-currency securities types, aggregate cap and per-issuer cap, seek approval and operate within approved terms. Paragraph 4 applies the same process to revisions. Verify the approval matches the schedule before its use.",
+      "limits": "The paragraph alone establishes no bank-specific approval, application, activation, trade or infringement. It does not expressly prohibit circulating a draft. The historical authority name in the text is 財政部."
+    }
+  },
+  "retrospectiveChecks": {
+    "history": {
+      "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=G0380071",
+      "sha256": "e2eab2af0477333cb0513ab519ea049a95ea9fdcb1c07989c16e880fd3a4fccc",
+      "retrievedUtc": "2026-12-12T12:52:20+00:00",
+      "bytes": 39823,
+      "locator": "G0380071 • 沿革 1–3 and 院臺規字第1010134960號",
+      "reading": "The Ministry of Finance issued all ten articles on 1999-03-19 (台財融字第88712601號). Only Article 7 changed on 2005-07-07 and 2009-12-11. The 2012-06-25 notice records Article 9(4) responsibilities transferred to the Executive Yuan FSC from 2004-07-01, then to the FSC from 2012-07-01. Keep this later confirmation outside the 2007 input."
+    },
+    "comparison": {
+      "laterReceipt": "research/board/bank-sources.json • offold.html • FSC 2009-12-11 edition",
+      "method": "Compare the full Article 9 body of both editions, excluding the article label. Extract HTML text, remove whitespace, encode as UTF-8 and hash.",
+      "equal": true,
+      "article9Sha256": "93b48d2a4505350b0335b890ff794bf00c97469596eb07077f02bf16e23dce38"
+    }
+  }
+}

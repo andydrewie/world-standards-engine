@@ -1,5 +1,9 @@
 # Coverage and current capability
 
+## Public decision reconstructions
+
+[Six review windows](docs/REPLAY.md) use 37 mapped observations across 38 dated views. The 20 listed companies have [25 distribution records](research/replay/distributions/README.md), with nine additional share-class rows. These are current-snapshot reconciliations. The [17 enforcement records](research/board/incidents/README.md) overlap some of the investigations. An eight-fact [parent electricity export](research/replay/xbrl/README.md) is WSE-transformed. These counts add no new legal coverage or demonstrated savings. [Checks and limits](runs/replay/README.md)
+
 ## Joint production decision · simulated workflow
 
 [One installation envelope](docs/PREPARE.md) combines the working-time, EIA and domestic sublicense screens below. Eight areas include planning assumptions and human review prompts. No additional legal coverage is counted. One company configuration exercises the full combination. Two continuations preserve the same meeting. [Verification and limits](runs/commitment/README.md) · [Governance research](research/commitment/governance/README.md) · [Trial protocol](research/commitment/pilot/README.md)

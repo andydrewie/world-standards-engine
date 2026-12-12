@@ -1,0 +1,9 @@
+# What could a team have changed?
+
+Start from fed8073. Treat a public reconstruction as a test of the evidence a team might request at a particular point. Nobody has supplied the internal packet, a signed WSE intervention or a causal comparison. Keep [sixteen critical expectations](../../tests/replay/challenges.md) frozen before implementing or scoring. Preserve the older contracts, defects and tests.
+
+- Reconstruct actual issuer actions and subsequent outcomes. Separate the day of an event from the earliest supported public availability. Keep later information out of the earlier result and support a correction with an intact prior record. Distinguish a genuine negative answer from a blind spot.
+- Connect multiple dated primary sources to specific questions, alternative actions and constraints. Check the original public method and entity scope. Map actual decisions for the fixed 20-company cohort. Preserve the 17 earlier enforcement records with their distinct actors, currencies and reversals.
+- Distinguish recognized losses, forecasts, penalties, transfers, disclosed project benefits, modeled ranges and incremental value attributable to WSE. Calculate both downside and break-even under disclosed assumptions. Withhold unsupported savings.
+- Treat meeting a growing load as a planning constraint. Test absolute electricity-associated emissions separately from intensity. Preserve matched reporting populations and the limits of physical and contractual claims.
+- Execute through a reproducible interface and a bilingual public rehearsal. The original Lean evidence, rule and permission definitions remain fixed. New financial and power calculations are independently tested arithmetic. Keep source receipts, revisions, replay, deployment checks and actual-use dependencies visible.

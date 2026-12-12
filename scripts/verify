@@ -75,3 +75,12 @@ python -m unittest discover -s research/commitment/pilot -v
 python -m research.commitment.pilot.score research/commitment/pilot/example.json
 python -m apps.commitment.server --output "$portfolio_dir/prepare"
 python -m tests.commitment.check_ui --site "$portfolio_dir/prepare" "$@"
+
+# Historical decisions. Freeze public inputs, retain later outcomes and test both languages.
+for experiment in challenge regressions distributions xbrl; do
+  python "tests/replay/$experiment.py"
+done
+python -m unittest discover -s research/replay/trial -v
+python -m apps.replay.build --output "$portfolio_dir/replay-site"
+python -m tests.replay.history "$portfolio_dir/replay-site"
+python -m tests.replay.check_ui --site "$portfolio_dir/replay-site" "$@"

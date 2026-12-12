@@ -1,0 +1,222 @@
+{
+  "id": "mailiao",
+  "company": [
+    "Formosa Petrochemical",
+    "台塑石化"
+  ],
+  "actor": "86522210",
+  "scope": "Mailiao desalination / October 2024 milestone",
+  "domain": "sustainability-environment",
+  "cutoff": "2024-09-10",
+  "title": [
+    "Does construction progress buy more time?",
+    "工程進度能換取展延嗎？"
+  ],
+  "questions": {
+    "date": [
+      "Is the prior October target documented?",
+      "是否有原十月目標的紀錄？"
+    ],
+    "application": [
+      "Did the team report an application?",
+      "團隊是否提及提出申請？"
+    ],
+    "approval": [
+      "Legal must match the signed extension to the trial milestone.",
+      "法務須確認核准展延文件適用於試運轉里程碑。"
+    ],
+    "trials": [
+      "Operations must verify trials met the original deadline.",
+      "營運須核實試運轉是否如期完成。"
+    ],
+    "supply": [
+      "Utilities must document a lawful interim water supply and a safe power plan.",
+      "公用設施團隊須提出合法過渡用水及安全用電方案。"
+    ],
+    "water": [
+      "Is an annual water estimate available?",
+      "有無年度供水估計？"
+    ],
+    "power": [
+      "Is the electricity assumption explicit?",
+      "是否列出用電假設？"
+    ],
+    "production": [
+      "Has production been reported?",
+      "是否已公布產水紀錄？"
+    ],
+    "meter": [
+      "Do daily output records agree?",
+      "逐日產量是否一致？"
+    ]
+  },
+  "options": [
+    {
+      "id": "extend",
+      "requires": [
+        "application",
+        "approval"
+      ],
+      "label": [
+        "Plan around a later trial deadline",
+        "以展延後的試運轉期限排程"
+      ]
+    },
+    {
+      "id": "close",
+      "requires": [
+        "date",
+        "trials"
+      ],
+      "label": [
+        "Close the original milestone",
+        "按原期限結案"
+      ]
+    },
+    {
+      "id": "review",
+      "requires": [
+        "date",
+        "water",
+        "power"
+      ],
+      "label": [
+        "Escalate the deadline and size the power requirement",
+        "提報期限風險，估算用電需求"
+      ]
+    },
+    {
+      "id": "bridge",
+      "requires": [
+        "supply"
+      ],
+      "label": [
+        "Switch to interim supply during safe commissioning",
+        "安全試車期間改用過渡供水"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "ref": "mailiao/pre95",
+      "key": "date",
+      "kind": "signal",
+      "state": "yes",
+      "event": "2023-07-20",
+      "note": [
+        "Formosa reported prior acceptance of an October 2024 construction target. Check the separate trial and permit conditions.",
+        "台塑說明原獲同意於 2024 年 10 月完工。試運轉及許可條件須另查。"
+      ]
+    },
+    {
+      "ref": "mailiao/issuer23",
+      "key": "water",
+      "kind": "signal",
+      "state": "yes",
+      "event": null,
+      "note": [
+        "FPCC projected 17 million tonnes a year and a NT$2.89 million water fee benefit. This is a plan.",
+        "台塑石化規劃年供水 1,700 萬噸，估可減少耗水費 289 萬元。"
+      ]
+    },
+    {
+      "ref": "mailiao/pre96",
+      "key": "application",
+      "kind": "action",
+      "state": "yes",
+      "event": "2024-07-12",
+      "note": [
+        "The project team reported 96% construction, outstanding filter media and a July 12 extension request still awaiting review.",
+        "計畫團隊表示工程進度 96%，濾材未到，7 月 12 日提出的展延申請仍待審。"
+      ]
+    },
+    {
+      "ref": "mailiao/pre96",
+      "key": "power",
+      "kind": "signal",
+      "state": "yes",
+      "event": null,
+      "note": [
+        "At an estimated 4.2 kWh per tonne, the planned output implies 71.4 GWh a year. Verify connection capacity and seasonal loads.",
+        "每噸估用電 4.2 度，按規劃產量年需 7,140 萬度。須查核接電容量及季節負載。"
+      ]
+    },
+    {
+      "ref": "mailiao/pre97",
+      "key": "trials",
+      "kind": "signal",
+      "state": "unknown",
+      "event": null,
+      "note": [
+        "After October installation, the team planned nine months of process trials and two months of user tests. Obtain the signed milestone definition.",
+        "10 月完成安裝後，規劃 9 個月製程試車與 2 個月用戶測試。須取得核定的里程碑定義。"
+      ]
+    },
+    {
+      "ref": "mailiao/ministry",
+      "key": "approval",
+      "kind": "outcome",
+      "state": "no",
+      "event": null,
+      "note": [
+        "The Ministry reports a September request was refused. The decision date and link to the July filing remain unknown.",
+        "環境部說明 9 月提出的申請未獲同意。決定日期及與 7 月申請的關聯不明。"
+      ]
+    },
+    {
+      "ref": "mailiao/ministry",
+      "key": "trials",
+      "kind": "outcome",
+      "state": "no",
+      "event": "2025-04-08",
+      "note": [
+        "The Ministry says trials were incomplete on Oct 31. It imposed NT$300,000 on Apr 8 and required correction by Sep 30. Payment and closure are unknown.",
+        "環境部指出 10 月 31 日試運轉未完成，4 月 8 日裁罰 30 萬元，限 9 月 30 日前改善。繳款與結案情形未知。"
+      ]
+    },
+    {
+      "ref": "mailiao/pre101",
+      "key": "meter",
+      "kind": "outcome",
+      "state": "conflict",
+      "event": "2026-01-01",
+      "note": [
+        "The slides give 26,239 and 26,224 tonnes for Jan 1. Request signed daily logs before settling a volume claim.",
+        "簡報對 1 月 1 日列出 26,239 與 26,224 噸。結算前應調閱簽核日誌。"
+      ]
+    },
+    {
+      "ref": "mailiao/pre101",
+      "key": "production",
+      "kind": "outcome",
+      "state": "yes",
+      "event": "2025-12-29",
+      "note": [
+        "The project reported its Yunlin water permit and production start on Dec 29, 2025. Timely trials remain a separate question.",
+        "計畫團隊表示 2025 年 12 月 29 日取得雲林縣水污染防治許可證並開始產水，試車是否如期完成仍須另查。"
+      ]
+    },
+    {
+      "ref": "mailiao/issuer25",
+      "key": "production",
+      "kind": "outcome",
+      "state": "yes",
+      "event": "2025-12-29",
+      "note": [
+        "FPCC reports formal production from Dec 29, 2025. This cannot establish timely trials.",
+        "台塑石化表示 2025 年 12 月 29 日正式產水，無法據以認定試運轉如期完成。"
+      ]
+    },
+    {
+      "ref": "mailiao/pre102",
+      "key": "production",
+      "kind": "outcome",
+      "state": "yes",
+      "event": "2026-03-31",
+      "note": [
+        "Reported Q1 monthly quantities total 5,836,019 tonnes. The 4.2 kWh per tonne still awaits full-year measurements.",
+        "第一季公布月產量合計 5,836,019 噸。每噸用電 4.2 度仍待全年量測確認。"
+      ]
+    }
+  ]
+}

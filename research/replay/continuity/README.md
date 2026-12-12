@@ -1,0 +1,25 @@
+# TSMC · Should we promise the original shipment dates?
+
+On 5 August 2018 TSMC said it was working out delivery dates with customers after a 3 August production disruption. A team in that position could confirm every order, revise only verified orders or defer all commitments until a full reconciliation. **Review each order separately.** A tool recovery percentage cannot tell a customer that its lot will arrive on time.
+
+The scheduling effort and the figures below come from [dated disclosures](sources.json). The three choices and evidence requests are a WSE exercise. The issuer's internal decision record, contracts and any use of WSE remain unknown.
+
+| Public by close in Taiwan | What changed | Decision consequence |
+|---|---|---|
+| [19 Apr 2018](https://www.sec.gov/Archives/edgar/data/1046179/000119312518121866/d459142d20f.htm) | TSMC disclosed a general risk of production interruption, delayed orders and remediation expenses. | Ask for the equipment acceptance record and continuity plan before introducing a tool. The filing cannot establish a specific defect or a foreseeable incident on 3 August. |
+| [19 Jul](https://www.sec.gov/Archives/edgar/data/1046179/000119312518220934/d560280d6k.htm) | Q3 revenue guidance was US$8.45–8.55 billion, gross margin 48–50%. | Freeze the pre-incident outlook for comparison. |
+| [5 Aug](https://www.sec.gov/Archives/edgar/data/1046179/000119312518238914/d590392d6k.htm) | At 14:00 about 80% of impacted tools had recovered. The 16:30 release estimated about 3% Q3 revenue impact, about one percentage point of gross margin impact and catch-up in Q4. | Request affected lots, requalification results, reserved capacity, transit dates and contractual acceptance from each account owner. |
+| [6 Aug](https://www.sec.gov/Archives/edgar/data/1046179/000119312518238975/d588173d6k.htm) | Revenue impact estimate revised to at most 2%. Margin estimate and Q4 recovery expectation held. This report confirms the previous day's release time. | Refresh the finance scenario. Keep customer dates open. |
+| [18 Oct](https://www.sec.gov/Archives/edgar/data/1046179/000119312518301425/d621184d6k.htm) | TSMC reported making up about 75% of affected shipments within Q3. Q3 revenue reached US$8.49 billion and gross margin 47.4%. | A shipment share says nothing definitive about the value or delivery date of any remaining order. |
+| [13 Nov](https://investor.tsmc.com/sites/ir/financial-report/2018/2018Q3-E-consolidated.pdf) | Note 38 reports full tool recovery by 6 August and **NT$2,596,046 thousand** in Q3 cost of revenue. Note 2 dates issuance. [Chinese pp. 12, 69](https://investor.tsmc.com/sites/ir/2019-11/2018Q3-C-consolidated.pdf) agree. [EDGAR](https://www.sec.gov/Archives/edgar/data/1046179/000119312518328409/d640016d6k.htm) carries the same statements on 16 November. | Recognize one consolidated loss. The 6 August operational date cannot move this disclosure into the August packet. |
+| [17 Apr 2019](https://www.sec.gov/Archives/edgar/data/1046179/000119312519108390/d665387d20f.htm) | FY2018 Note 41 rounds the same cost to NT$2,596.0 million. Risk factors give US$85 million and describe remedial work. | Ask for subsequent evidence that controls worked. A change alone establishes no reduction in future loss. |
+
+## What might have changed?
+
+Applying the two estimates to the same July guidance endpoints illustrates exposure to **revenue timing**. At US$8.45 billion the initial 3% illustration is about US$253.5 million and the revised 2% upper bound is US$169 million. At US$8.55 billion those numbers are US$256.5 million and US$171 million. These are WSE calculations. The issuer supplied percentages. The 2% calculation gives a ceiling at each assumed base, with no positive lower bound.
+
+At the midpoint, one percentage point of revenue happens to equal US$85 million. This numerical coincidence supplies no evidence of savings. Comparing successive estimates, applying 75% to dollars or adding the quarterly expense to a shipment forecast would misstate the result. The [October outlook](https://investor.tsmc.com/english/encrypt/files/encrypt_file/english/2018/Q3/TSMC%203Q18%20transcript.pdf) also identified demand changes. [FY2018 USD revenue growth of 6.5%](https://investor.tsmc.com/english/encrypt/files/encrypt_file/english/2018/Q4/4Q18ManagementReport.pdf) cannot isolate this incident's effect.
+
+**Avoidable cost remains unknown.** To test a changed commitment, compare authenticated order versions, remedy terms and actual settlements with a contemporaneously feasible alternative, including its delay and implementation costs. Earlier tool acceptance and later rescheduling would change different costs. A 5 August decision can affect only the remaining exposure.
+
+Each [receipt](sources.json) identifies the availability basis, locator, rights and digest. The report issue date is the earliest documented disclosure of the exact loss in these sources. No exact upload time or globally earliest publication is asserted. Check the raw response hash and review discrepancies before relying on a later retrieval.

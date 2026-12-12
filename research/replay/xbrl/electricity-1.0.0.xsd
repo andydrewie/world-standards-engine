@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:xbrli="http://www.xbrl.org/2003/instance"
+           xmlns:dtr="http://www.xbrl.org/dtr/type/2024-01-31"
+           targetNamespace="https://github.com/andydrewie/world-standards-engine/replay/electricity/1.0.0"
+           elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:documentation>WSE research assertions transformed from issuer disclosures. All concepts concern the named reporting entity alone and exclude subsidiaries.</xs:documentation>
+  </xs:annotation>
+  <xs:import namespace="http://www.xbrl.org/2003/instance"
+             schemaLocation="http://www.xbrl.org/2003/xbrl-instance-2003-12-31.xsd"/>
+  <xs:import namespace="http://www.xbrl.org/dtr/type/2024-01-31"
+             schemaLocation="https://www.xbrl.org/dtr/type/2024-01-31/types.xsd"/>
+  <xs:element name="PurchasedElectricityExcludingRenewables" id="PurchasedElectricityExcludingRenewables"
+              type="dtr:energyItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true">
+    <xs:annotation><xs:documentation>Purchased electricity excluding renewable energy in the issuer's energy mix table.</xs:documentation></xs:annotation>
+  </xs:element>
+  <xs:element name="RenewableElectricity" id="RenewableElectricity"
+              type="dtr:energyItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true">
+    <xs:annotation><xs:documentation>Renewable volume in the same table, including self-use, procurement and eligible instruments under the issuer's accounting. No physical delivery claim.</xs:documentation></xs:annotation>
+  </xs:element>
+  <xs:element name="ReconstructedElectricityUse" id="ReconstructedElectricityUse"
+              type="dtr:energyItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true">
+    <xs:annotation><xs:documentation>WSE sum of the two electricity components for the same entity and annual period. Excludes fuels.</xs:documentation></xs:annotation>
+  </xs:element>
+  <xs:element name="Scope2MarketBasedEmissions" id="Scope2MarketBasedEmissions"
+              type="dtr:ghgEmissionsItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true">
+    <xs:annotation><xs:documentation>Annual indirect market-based Scope 2 emissions on the issuer's operational-control basis, in metric tonnes of carbon dioxide equivalent.</xs:documentation></xs:annotation>
+  </xs:element>
+</xs:schema>

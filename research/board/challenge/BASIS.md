@@ -39,3 +39,18 @@ The simple checklist uses exactly the same inputs. It checks day, month, cycle, 
 * **All-assertion success** includes record-level findings and the comparator checks listed in the lock. The separate journey exercises the human workflow. Machine evidence of a saved decision confers no execution authority.
 
 Run `python tests/board/independent.py --source-only` to revalidate issuer mappings and the selected fact. Add `--registry PATH` to reparse the original ZIP and verify both rows, if you possess the exact pinned revision. A later download at the same URL may contain another release. Without the original archive the output lists no freshly parsed registry rows.
+
+## Reproduce the challenge
+
+From the repository root with the application environment activated and the evaluator built, run these commands.
+
+```sh
+python tests/board/independent.py --output /tmp/wse-independent.json
+python tests/board/independent.py --write-package TW-3231-WAVE /tmp/wave.json
+```
+
+The second command creates a proposal including synthetic evidence for use through the public interface. Substitute `TW-2303-ORCHARD` to test the asset-based preference. The runner also exercises a three-version discussion and decision history. It checks that the overlong shift and a premature vote fail, a supported simulated vote can succeed, and no vote grants execution authority. A later withdrawal must change only the staged roster finding. The original events must survive export and reopen.
+
+The [first report](../../../runs/board/first.json) records the original 46 observations. In both systems the 15 known problems were held and all 11 supported options passed. The checklist passed 13 of 20 options needing review, including the withdrawn consent. WSE escalated all 20. These are deliberately selected stress cases, with no estimate of prevalence or savings.
+
+A subsequent inspection found [five unsupported clearances](probes.json) outside the fixed observations. The first three affect reliance on impossible labor aggregates. The fourth concerns receipt chronology and the fifth concerns a purported future milestone already in the past. Each requires a fresh assessment with coherent inputs before reliance. The runner reports these regressions separately and fails if the affected option still clears or ranks. Original results, candidate file hashes and exact input deltas remain available. This supplemental test does not alter the original denominator.

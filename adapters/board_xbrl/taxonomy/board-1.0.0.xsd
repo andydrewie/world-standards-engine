@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:xbrli="http://www.xbrl.org/2003/instance"
+           xmlns:xbrldt="http://xbrl.org/2005/xbrldt"
+           xmlns:link="http://www.xbrl.org/2003/linkbase"
+           xmlns:xlink="http://www.w3.org/1999/xlink"
+           targetNamespace="https://github.com/andydrewie/world-standards-engine/board/1.0.0"
+           elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo>
+      <link:linkbaseRef xlink:type="simple" xlink:href="board-1.0.0-definition.xml"
+                        xlink:role="http://www.xbrl.org/2003/role/definitionLinkbaseRef"
+                        xlink:arcrole="http://www.w3.org/1999/xlink/properties/linkbase"/>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:import namespace="http://www.xbrl.org/2003/instance"
+             schemaLocation="http://www.xbrl.org/2003/xbrl-instance-2003-12-31.xsd"/>
+  <xs:import namespace="http://xbrl.org/2005/xbrldt"
+             schemaLocation="http://www.xbrl.org/2005/xbrldt-2005.xsd"/>
+  <xs:element name="DecisionAxis" id="DecisionAxis" type="xbrli:stringItemType" abstract="true"
+              substitutionGroup="xbrldt:dimensionItem" xbrli:periodType="duration" xbrldt:typedDomainRef="#DecisionId"/>
+  <xs:element name="DecisionId" id="DecisionId" type="xs:token"/>
+  <xs:element name="PlanAxis" id="PlanAxis" type="xbrli:stringItemType" abstract="true"
+              substitutionGroup="xbrldt:dimensionItem" xbrli:periodType="duration" xbrldt:typedDomainRef="#PlanId"/>
+  <xs:element name="PlanId" id="PlanId" type="xs:token"/>
+  <xs:element name="DecisionCube" id="DecisionCube" type="xbrli:stringItemType" abstract="true"
+              substitutionGroup="xbrldt:hypercubeItem" xbrli:periodType="duration"/>
+  <xs:element name="PlanCube" id="PlanCube" type="xbrli:stringItemType" abstract="true"
+              substitutionGroup="xbrldt:hypercubeItem" xbrli:periodType="duration"/>
+  <xs:element name="ProposalIdentifier" id="ProposalIdentifier" type="xbrli:stringItemType"
+              substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true">
+    <xs:annotation><xs:documentation>User-supplied proposal name shared by successive assessments.</xs:documentation></xs:annotation>
+  </xs:element>
+  <xs:element name="KnowledgeDate" id="KnowledgeDate" type="xbrli:dateItemType"
+              substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true">
+    <xs:annotation><xs:documentation>Last day included in this assessment of the proposal.</xs:documentation></xs:annotation>
+  </xs:element>
+  <xs:element name="EstimateAsOf" id="EstimateAsOf" type="xbrli:dateItemType"
+              substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true">
+    <xs:annotation><xs:documentation>Pricing date shared by the submitted plan estimates.</xs:documentation></xs:annotation>
+  </xs:element>
+  <xs:element name="ProposedPlan" id="ProposedPlan" type="xbrli:stringItemType"
+              substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true">
+    <xs:annotation><xs:documentation>Identifier of the plan initially proposed for evaluation.</xs:documentation></xs:annotation>
+  </xs:element>
+  <xs:element name="DecisionAssessmentStatus" id="DecisionAssessmentStatus" type="xbrli:stringItemType"
+              substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true">
+    <xs:annotation><xs:documentation>Model finding for the proposed plan within the evaluated scope.</xs:documentation></xs:annotation>
+  </xs:element>
+  <xs:element name="AssessedRuleCount" id="AssessedRuleCount" type="xbrli:nonNegativeIntegerItemType"
+              substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true">
+    <xs:annotation><xs:documentation>Distinct rule identifiers in all plan findings including inapplicable and unresolved tests. This count carries no completeness guarantee.</xs:documentation></xs:annotation>
+  </xs:element>
+  <xs:element name="PreferenceLimit" id="PreferenceLimit" type="xbrli:monetaryItemType"
+              substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true">
+    <xs:annotation><xs:documentation>Optional user preference threshold in whole TWD. WSE rounds down the requested fraction of reported consolidated assets. It has no statutory force.</xs:documentation></xs:annotation>
+  </xs:element>
+  <xs:element name="RecommendationStatus" id="RecommendationStatus" type="xbrli:stringItemType"
+              substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true">
+    <xs:annotation><xs:documentation>Outcome of the user preference comparison across eligible plans.</xs:documentation></xs:annotation>
+  </xs:element>
+  <xs:element name="RecommendedPlan" id="RecommendedPlan" type="xbrli:stringItemType"
+              substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true">
+    <xs:annotation><xs:documentation>Identifier of the plan selected by the model if the comparison produces one. Selection confers no authority.</xs:documentation></xs:annotation>
+  </xs:element>
+  <xs:element name="PlanAssessmentStatus" id="PlanAssessmentStatus" type="xbrli:stringItemType"
+              substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true">
+    <xs:annotation><xs:documentation>Model finding for this plan within the evaluated scope.</xs:documentation></xs:annotation>
+  </xs:element>
+  <xs:element name="BudgetComparison" id="BudgetComparison" type="xbrli:stringItemType"
+              substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true">
+    <xs:annotation><xs:documentation>Relationship of the plan estimate to the optional user threshold.</xs:documentation></xs:annotation>
+  </xs:element>
+  <xs:element name="CommitmentLowEstimate" id="CommitmentLowEstimate" type="xbrli:monetaryItemType"
+              substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true">
+    <xs:annotation><xs:documentation>User estimate of the lower bound of incremental one-time spending through implementation, in whole TWD.</xs:documentation></xs:annotation>
+  </xs:element>
+  <xs:element name="CommitmentHighEstimate" id="CommitmentHighEstimate" type="xbrli:monetaryItemType"
+              substitutionGroup="xbrli:item" xbrli:periodType="instant" nillable="true">
+    <xs:annotation><xs:documentation>User estimate of the upper bound of incremental one-time spending through implementation, in whole TWD.</xs:documentation></xs:annotation>
+  </xs:element>
+</xs:schema>

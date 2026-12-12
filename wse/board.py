@@ -187,6 +187,10 @@ def assess(p, decision="none"):
         name = opt["id"]
         facts = inferred(p,opt)
         facts.update({k:support[name+"/"+k]["state"] for k in BIND[family]})
+        if family=="labor" and opt["inputs"]["filed"] and facts["filing"]=="yes":
+            receipt_day=max(r["recorded"] for r in support[name+"/filing"]["records"])
+            if receipt_day < opt["inputs"]["filed"] and facts["timely"]=="yes":
+                facts["timely"]="unknown"
         alternatives.append({"id":name,"label":opt["label"] if isinstance(opt["label"],str) else opt["label"][0],
                              "facts":facts,"costs":[]})
     balance = compare_money(p,[])[1]["assets"]
@@ -214,6 +218,9 @@ def assess(p, decision="none"):
                     if k in ("domestic","ordinary","soleOwner","tradeSecret","policyVersion","previous","candidate")})
                 finding["observed"].update(entity=p["entity"],site=p["site"],date=p["date"],jurisdiction=p["jurisdiction"])
             finding["support"]=[support[opt["id"]+"/"+k] for k in keys]
+            if family=="labor" and spec["id"] in ("roster","filing"):
+                key="consistent" if spec["id"]=="roster" else "timely"
+                finding["observed"][key]=alternatives[i]["facts"][key]
             if spec["id"]=="deadline":
                 v=opt["inputs"]
                 states = [s["state"] for s in finding["support"]]

@@ -39,17 +39,6 @@
   },
   "external": [
     {
-      "gate": 12,
-      "owner": "GitHub Actions",
-      "action": "Check push and pull_request for the latest head in PR #8. The PR retains run links so recording them does not change the checked SHA.",
-      "url": "https://github.com/andydrewie/world-standards-engine/pull/8/checks"
-    },
-    {
-      "gate": "publication",
-      "owner": "Repository maintainer",
-      "action": "After review, decide separately on merge and deploying the checked static archive. Verify the Pages SHA and served inventory after deployment. Do not expose the loopback evaluator."
-    },
-    {
       "gate": "operational reliance",
       "owner": "Engagement owner, verifier, rights holder and practitioner",
       "action": "Obtain authorized originals, mapping records, engagement terms and applicable legal interpretation for any proposed use."
@@ -58,6 +47,19 @@
       "gate": "adoption",
       "owner": "Authorized proposal team",
       "action": "Obtain permission and observe actual preparation time, review and a second use. No human-time or demand inference."
+    },
+    {
+      "gate": "optional About metadata",
+      "owner": "Repository administrator",
+      "action": "Set the GitHub About website to https://andydrewie.github.io/world-standards-engine/ if desired. The integration returned HTTP 403. The bilingual README links directly to the release."
     }
-  ]
+  ],
+  "publication": {
+    "source": "2849213c5392a5114fe4b122dbabc107df52b43c",
+    "pages": "b2642aa107c0917ce0d1118e89803b9c0e4d0a9c",
+    "rollback": "65d1ba505aab447223157bf7621be2f8b6b67aa0",
+    "inventory": "https://andydrewie.github.io/world-standards-engine/site-manifest.json",
+    "record": "https://github.com/andydrewie/world-standards-engine/pull/8",
+    "verification": "The pull request records exact-head checks, main merge, Pages build and served-file comparison. Only prepared files belong on Pages."
+  }
 }

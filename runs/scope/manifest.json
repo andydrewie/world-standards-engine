@@ -1,5 +1,5 @@
 {
-  "implementation": "a80977d684595cf53c43bf5048ec7cab6fa2ae31",
+  "implementation": "2849213c5392a5114fe4b122dbabc107df52b43c",
   "pullRequest": "https://github.com/andydrewie/world-standards-engine/pull/8",
   "baseline": "240cd51b70cf3981affcafab408d5216684d5550",
   "baselineTreeSha256": "5183f5b1e2d062bbd9b940b85da4ce2cebccc6255df84fda75df967985c5237e",
@@ -52,17 +52,20 @@
       "acquired": "2026-12-11"
     }
   ],
-  "artifactId": "b1be3b1d46db74f9e672b14a4d4cda71c539968f81eb11652c1090a6d6820540",
+  "artifactId": "f83246a606b2ab17348d77af2dcce9710c1b618ba5ded55b8e26fb1fbd8d9a2c",
   "deployment": {
-    "status": "candidate only",
+    "status": "static release · see pullRequest for live verification",
     "pages": "https://andydrewie.github.io/world-standards-engine/",
     "publishedAtInspection": "65d1ba505aab447223157bf7621be2f8b6b67aa0",
     "mode": "static prepared snapshots",
     "inventory": "runs/scope/site-manifest.json",
     "payloads": 197,
-    "archive": "wse-scope-a80977d6.zip",
-    "archiveSha256": "060755e8850b1401beaafd92e2151c0390cc4da33e731258079374d4908ee5dc",
-    "landingInspectedAt": "14a84c0b62dc1556585ef933d8c0d40c8e1a47d1"
+    "archive": "wse-scope-2849213c.zip",
+    "archiveSha256": "3bbd6b61c2104ffda6b210504136bb562b44e3d611179867b5759fb5ef84bb1f",
+    "landingInspectedAt": "0258d68c93acad9f1def48922272c78dd32ca959",
+    "pagesCommit": "b2642aa107c0917ce0d1118e89803b9c0e4d0a9c",
+    "rollbackCommit": "65d1ba505aab447223157bf7621be2f8b6b67aa0",
+    "deployedInventory": "https://andydrewie.github.io/world-standards-engine/site-manifest.json"
   },
   "checks": {
     "hosted": "Retained issuer extracts and live WSE processor tests. See PR for observed runs.",
@@ -120,7 +123,7 @@
     "runs/scope/images/passage-zh-390.png": "f2bbd4a4ca893aadd7d79087236d57303e2780bced0b397c2f76d126033dc1ba",
     "runs/scope/images/prepared-en-1440.png": "46cf6129e8b52ae21a2449ba6ee01e3ffac5fab7481d1958beefac5cfa32de79",
     "runs/scope/images/prepared-zh-390.png": "6239b1df99f023c1d0cb58dd6398158442de9f463d404aa887dc61a0057cfadf",
-    "runs/scope/review.zip": "d2b013d3c86210f2212f9ebf2dd7fe54cfa5b8f2f396dd70982e126d23135838",
+    "runs/scope/review.zip": "1b89fb7caf1faa13481d37093f9649be93c54294533dec8575ac54fc00547aa0",
     "runs/scope/sample/training-1-en.txt": "993ca47c9cff1573c01a384aa89cb374a2408098a1a6300383d3ee5cec9f1a1e",
     "runs/scope/sample/training-1-zh-Hant.txt": "29c5019fa0f4d689c2f5796f20c815bdeafa132e2355ee96f1584829d67eba60",
     "runs/scope/sample/training-1.json": "808a578690f298b13d63014015a646bbd325bea251b23d0705158af7156b4398",
@@ -130,7 +133,7 @@
     "runs/scope/sample/training-2.json": "8fb86cf302550b67979d4e3abedb2710855a2757a08b937b37111efa88882634",
     "runs/scope/sample/training-2.zip": "ee138e288dfe0f929139df9595f1077f6f05a4f8d4e9b0b39a292cd34ad035eb",
     "runs/scope/sample/training.pdf": "83140da926ffc3aacbb49aeee6975e37ae328db077c91059a87c6424d85bfbcf",
-    "runs/scope/site-manifest.json": "8055fb8cf2a6a1c3f03f1f72b7cdcabe61f51eb436e23b31feefaa09ecb7675e",
+    "runs/scope/site-manifest.json": "4a0fa209cc6fddedc7fab41f8ce2704eaaaa401e150f91fa12c195ae4c3bd94b",
     "runs/scope/transfer.json": "a0810bc73d236d8e5884056f62e646663cfe64b6bad9bbdf39fe2091fe432cb0",
     "wse/scope.py": "502acac37e4cef5bd01c66dafb1becf09c8d591cd08082c867d6be4da6b5c214",
     "wse/scope_brief.py": "30979985d5ab1b9ac0133f501ecacb5be97c9c21c09e575420bc5b1352d280a2",
@@ -146,5 +149,13 @@
       "README.md": "dc67820289a1fd75d329b4849b1276ac53f80b52c89b367fe457580fe307b8c8",
       "README.zh-Hant.md": "49b7d522de4ee38a016c873006bbcb46a5a2314a2e737d0c1f7a07e6d2678007"
     }
+  },
+  "reviewedBuild": {
+    "implementation": "a80977d684595cf53c43bf5048ec7cab6fa2ae31",
+    "receiptAt": "0258d68c93acad9f1def48922272c78dd32ca959",
+    "manifestSha256": "f9a576ec2edfa49a8272a6c3862e5bb992e6bf7f108fac267f13117f383b0db1",
+    "artifactId": "b1be3b1d46db74f9e672b14a4d4cda71c539968f81eb11652c1090a6d6820540",
+    "archiveSha256": "060755e8850b1401beaafd92e2151c0390cc4da33e731258079374d4908ee5dc",
+    "change": "Rebuilt against the complete setup and evidence guide. Only source references and their digests changed across five HTML pages, review.json and replay/sha256.json. All assessment, export and historical case files are unchanged."
   }
 }

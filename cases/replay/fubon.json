@@ -1,0 +1,104 @@
+{
+  "id": "fubon",
+  "company": [
+    "Taipei Fubon Bank",
+    "台北富邦銀行"
+  ],
+  "actor": "03750168",
+  "scope": "OBU foreign-currency securities / 2007 limit revision",
+  "domain": "corporate-governance",
+  "cutoff": "2007-12-31",
+  "title": [
+    "Which investment limits may the desk load?",
+    "交易單位應採哪一版投資限額？"
+  ],
+  "questions": {
+    "approval": [
+      "Compliance must match the regulator’s approval to this bank and exact revision.",
+      "法遵須核對核准文件、銀行主體及修訂版本。"
+    ],
+    "published": [
+      "Do internal limits match the approved schedule?",
+      "內部限額是否符合核准版本？"
+    ],
+    "old": [
+      "Treasury must retrieve the prior approved schedule and current positions.",
+      "資金部門須取回先前核准限額與現有部位。"
+    ],
+    "rule": [
+      "Is there an approval requirement to check?",
+      "是否有須核對的核准規定？"
+    ]
+  },
+  "options": [
+    {
+      "id": "load",
+      "requires": [
+        "approval",
+        "published"
+      ],
+      "label": [
+        "Load the revised limits",
+        "載入新版限額"
+      ]
+    },
+    {
+      "id": "prior",
+      "requires": [
+        "old"
+      ],
+      "label": [
+        "Keep verified prior limits and reconcile positions",
+        "依經確認的舊版限額核對部位"
+      ]
+    },
+    {
+      "id": "review",
+      "requires": [
+        "rule"
+      ],
+      "label": [
+        "Request a regulatory version check",
+        "提請核對監理核准版本"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "ref": "banks/1",
+      "key": "rule",
+      "kind": "signal",
+      "state": "yes",
+      "event": null,
+      "note": [
+        "The historical branch rules require an approval check under Article 9. The archived consolidation identifies the rule but cannot supply a bank approval.",
+        "歷史分行管理辦法第 9 條涉及核准。彙編條文無法證明銀行已取得核准。"
+      ],
+      "known": "2009-12-11"
+    },
+    {
+      "ref": "banks/0",
+      "key": "approval",
+      "kind": "outcome",
+      "state": "no",
+      "event": null,
+      "note": [
+        "The FSC reports a 2007 internal revision before approval, a withdrawn application and no reapplication. It imposed NT$1 million on Taipei Fubon Bank.",
+        "金管會指出台北富邦銀行於 2007 年未經核准先修訂實施，撤件後未再送審，裁罰 100 萬元。"
+      ],
+      "known": "2012-03-30"
+    },
+    {
+      "ref": "banks/0",
+      "key": "published",
+      "kind": "outcome",
+      "state": "no",
+      "event": null,
+      "note": [
+        "Staff used the internal version and exceeded the approved limits. This was the bank’s action. Its listed parent is a separate entity.",
+        "相關人員依內部版本執行，部位超過核准限額。行為主體為銀行，上市金控為另一法人。"
+      ],
+      "known": "2012-03-30"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "id": "umc-growth",
+  "company": [
+    "UMC",
+    "聯電"
+  ],
+  "actor": "47217677",
+  "scope": "2025 renewable electricity / five-company foundry group",
+  "domain": "sustainability-environment",
+  "cutoff": "2024-12-31",
+  "title": [
+    "How much power should procurement secure?",
+    "採購該確保多少綠電？"
+  ],
+  "questions": {
+    "target": [
+      "Is the 2025 renewable share target documented?",
+      "有無 2025 年再生能源占比目標？"
+    ],
+    "baseline": [
+      "Is the foundry group’s electricity mix available?",
+      "有無晶圓代工集團用電結構？"
+    ],
+    "contract": [
+      "Has a power agreement been disclosed?",
+      "有無公布購電協議？"
+    ],
+    "matched": [
+      "Procurement must match delivered MWh, certificates, vintage and sites to this agreement.",
+      "採購須核對本合約實際供電量、憑證、年度及廠區。"
+    ],
+    "reported": [
+      "Has the group reported reaching the target?",
+      "集團是否已報告達標？"
+    ],
+    "benefit": [
+      "Has the issuer reported an efficiency benefit?",
+      "公司是否已公布節電效益？"
+    ]
+  },
+  "options": [
+    {
+      "id": "claim",
+      "requires": [
+        "contract",
+        "matched"
+      ],
+      "label": [
+        "Count contract deliveries toward the target",
+        "將合約交付量認列於目標"
+      ]
+    },
+    {
+      "id": "plan",
+      "requires": [
+        "target",
+        "baseline"
+      ],
+      "label": [
+        "Size a supply request at the required load",
+        "依需求電量估算採購量"
+      ]
+    },
+    {
+      "id": "report",
+      "requires": [
+        "target",
+        "reported"
+      ],
+      "label": [
+        "Describe the issuer’s reported achievement",
+        "說明公司公布的達標情形"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "ref": "value/fy23",
+      "key": "target",
+      "kind": "action",
+      "state": "yes",
+      "event": null,
+      "note": [
+        "UMC set a 25% renewable electricity target for 2025. Preserve production demand when sizing supply.",
+        "聯電設定 2025 年再生能源用電占比 25% 目標。規劃供電時須滿足生產需求。"
+      ]
+    },
+    {
+      "ref": "value/fy23",
+      "key": "baseline",
+      "kind": "signal",
+      "state": "yes",
+      "event": "2023-12-31",
+      "note": [
+        "421,442 of 3,812,052 MWh was renewable. At unchanged demand, 25% would take another 531,571 MWh. Confirm the forecast before buying.",
+        "3,812,052 MWh 中有 421,442 MWh 為再生能源。若用電不變，達 25% 尚需 531,571 MWh。採購前須確認預測。"
+      ]
+    },
+    {
+      "ref": "value/fy24",
+      "key": "baseline",
+      "kind": "signal",
+      "state": "yes",
+      "event": "2024-12-31",
+      "note": [
+        "Renewable volume rose to 665,254 of 3,883,548 MWh. At this load, 25% still takes another 305,633 MWh.",
+        "再生能源增至 665,254 MWh，總用電 3,883,548 MWh。依此負載達 25% 仍需 305,633 MWh。"
+      ]
+    },
+    {
+      "ref": "value/fy24",
+      "key": "contract",
+      "kind": "action",
+      "state": "yes",
+      "event": null,
+      "note": [
+        "UMC describes its Fengmiao I agreement. The term volume cannot establish any one year’s delivered energy.",
+        "聯電說明豐妙一期購電協議。合約總量無法證實特定年度的交付量。"
+      ]
+    },
+    {
+      "ref": "value/fy25",
+      "key": "reported",
+      "kind": "outcome",
+      "state": "yes",
+      "event": "2025-12-31",
+      "note": [
+        "The group reported 25.1% renewable electricity, 1,039,895 of 4,139,226 MWh. The detailed table is 105 MWh below 1.04 billion kWh despite wording suggesting more.",
+        "集團報告再生能源占比 25.1%，用電 4,139,226 MWh 中有 1,039,895 MWh。詳表比 10.4 億度少 105 MWh，與文字所稱超過該數略有出入。"
+      ]
+    },
+    {
+      "ref": "value/fy25",
+      "key": "benefit",
+      "kind": "outcome",
+      "state": "yes",
+      "event": "2025-12-31",
+      "note": [
+        "UMC reports 187,919 MWh of additional savings and roughly NT$729 million in benefits. Incremental project costs remain unknown.",
+        "聯電公布新增節電量 187,919 MWh，效益約新臺幣 7.29 億元。新增專案成本未知。"
+      ]
+    }
+  ]
+}

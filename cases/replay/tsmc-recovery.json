@@ -1,0 +1,163 @@
+{
+  "id": "tsmc-recovery",
+  "company": [
+    "TSMC",
+    "台積電"
+  ],
+  "actor": "22099131",
+  "scope": "TW tools / 2018 Q3 delivery commitments",
+  "domain": "continuity-commercial-viability",
+  "cutoff": "2018-08-05",
+  "title": [
+    "Can we promise the original delivery dates?",
+    "能否承諾原定交貨日？"
+  ],
+  "questions": {
+    "risk": [
+      "Was interruption risk documented?",
+      "是否已揭露停產風險？"
+    ],
+    "guidance": [
+      "Is the original quarter forecast on file?",
+      "有無本季原始財測？"
+    ],
+    "estimate": [
+      "Is there a dated disruption estimate?",
+      "有無載明日期的影響估計？"
+    ],
+    "lots": [
+      "Operations must match recovered tools to affected lots and qualification results.",
+      "營運須核對已復原機台、受影響批次與驗證結果。"
+    ],
+    "capacity": [
+      "Planning must confirm reserved capacity and transit time by order.",
+      "生管須逐單確認保留產能與運輸時間。"
+    ],
+    "terms": [
+      "Account leads must verify customer acceptance and remedies by order.",
+      "業務主管須逐單查明客戶驗收條件及補救條款。"
+    ],
+    "quarter": [
+      "Have quarter-level catch-up figures been published?",
+      "是否已公布本季補足出貨比率？"
+    ],
+    "loss": [
+      "Is a consolidated expense on record?",
+      "有無合併報表費用紀錄？"
+    ]
+  },
+  "options": [
+    {
+      "id": "commit",
+      "requires": [
+        "lots",
+        "capacity",
+        "terms"
+      ],
+      "label": [
+        "Reconfirm every order",
+        "全面確認原交期"
+      ]
+    },
+    {
+      "id": "update",
+      "requires": [
+        "estimate",
+        "guidance"
+      ],
+      "label": [
+        "Prepare a provisional range and flag unverified dates",
+        "準備初步估計，標示未確認的交期"
+      ]
+    },
+    {
+      "id": "hold",
+      "requires": [
+        "risk"
+      ],
+      "label": [
+        "Request a lot-by-lot continuity review",
+        "要求逐批檢查營運持續性"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "ref": "continuity/tsmc-risk",
+      "key": "risk",
+      "kind": "signal",
+      "state": "yes",
+      "event": null,
+      "note": [
+        "The annual filing describes possible production interruptions, delays and remediation costs. It identifies no particular tool.",
+        "年報揭露停產、延遲及補救費用的可能性，未指明特定機台。"
+      ]
+    },
+    {
+      "ref": "continuity/tsmc-guidance",
+      "key": "guidance",
+      "kind": "signal",
+      "state": "yes",
+      "event": null,
+      "note": [
+        "Q3 guidance was US$8.45–8.55 billion revenue and 48–50% gross margin.",
+        "第三季營收預估 84.5 至 85.5 億美元，毛利率 48 至 50%。"
+      ]
+    },
+    {
+      "ref": "continuity/tsmc-initial",
+      "key": "estimate",
+      "kind": "action",
+      "state": "yes",
+      "event": "2018-08-03",
+      "note": [
+        "TSMC was working out customer schedules. About 80% of affected tools had recovered by 14:00 on Aug 5. It estimated a roughly 3% Q3 revenue impact with Q4 catch-up.",
+        "台積電正與客戶協調出貨日。8 月 5 日下午 2 時約八成受影響機台已恢復，估第三季營收影響約 3%，預期第四季補回。"
+      ]
+    },
+    {
+      "ref": "continuity/tsmc-revision",
+      "key": "estimate",
+      "kind": "correction",
+      "state": "yes",
+      "event": null,
+      "note": [
+        "TSMC revised the Q3 revenue impact to at most 2%. The gross margin impact estimate stayed at about one percentage point.",
+        "第三季營收影響下修至最多 2%，毛利率影響預估仍約一個百分點。"
+      ]
+    },
+    {
+      "ref": "continuity/tsmc-quarter",
+      "key": "quarter",
+      "kind": "outcome",
+      "state": "yes",
+      "event": "2018-09-30",
+      "note": [
+        "TSMC made up about 75% of affected shipments within Q3. Revenue reached US$8.49 billion. Individual delivery dates remain unknown.",
+        "台積電在第三季補足約 75% 受影響出貨，營收達 84.9 億美元，個別交期仍未知。"
+      ]
+    },
+    {
+      "ref": "continuity/tsmc-loss",
+      "key": "loss",
+      "kind": "outcome",
+      "state": "yes",
+      "event": "2018-09-30",
+      "note": [
+        "Note 38 records NT$2,596,046 thousand in consolidated cost of revenue. Tools recovered by Aug 6. Do not add the earlier revenue timing estimates.",
+        "附註 38 記載合併營業成本損失新臺幣 2,596,046 千元。機台於 8 月 6 日前恢復，勿加計先前營收遞延估值。"
+      ]
+    },
+    {
+      "ref": "continuity/tsmc-annual",
+      "key": "loss",
+      "kind": "outcome",
+      "state": "yes",
+      "event": "2018-12-31",
+      "note": [
+        "The annual filing rounds the same loss to NT$2,596 million and describes corrective work. No preventive benefit is established.",
+        "年報將同筆損失約列為新臺幣 25.96 億元，並說明改善措施。未能證實預防效益。"
+      ]
+    }
+  ]
+}

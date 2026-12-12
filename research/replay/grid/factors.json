@@ -1,0 +1,111 @@
+{
+  "version": "TW-MOEA-EA-retailer-v1",
+  "asOf": "2026-12-12",
+  "issuer": "經濟部能源署 · Energy Administration, Ministry of Economic Affairs, Taiwan",
+  "language": "zh-Hant",
+  "unit": "kg CO2e/kWh",
+  "population": "Purchased and consumed public electricity retailer supply (公用售電業). Annual indirect fuel combustion allocation. Apply only to the stated usage year and customer scope.",
+  "dateBasis": "Taiwan civil date on the official annual page (DC.Date and DC.Coverage.t.min). Publication proxy for day-end replay. No intraday time, immutable historical copies or evidence of earlier internal availability.",
+  "rights": {
+    "attribution": "經濟部能源署 · 政府資料開放授權條款-第1版 · Year-specific 電力排碳係數. Transcription and interpretation by WSE.",
+    "license": "https://data.gov.tw/license",
+    "notice": {
+      "url": "https://www.moeaea.gov.tw/ecw/populace/content/ContentFoot.aspx?menu_id=2900",
+      "retrievedUtc": "2026-12-12T12:45:47+00:00",
+      "bytes": 66051,
+      "sha256": "5aa266ff988352faeb8cff05929fa144b0998b365411bf780db1669e5f29c604"
+    }
+  },
+  "factors": {
+    "2023": {
+      "label": "112年度電力排碳係數",
+      "published": "2024-04-26",
+      "kgCO2ePerKWh": "0.494",
+      "page": {
+        "url": "https://www.moeaea.gov.tw/ecw/populace/content/ContentDesc.aspx?menu_id=26391",
+        "retrievedUtc": "2026-12-12T12:43:54+00:00",
+        "bytes": 67997,
+        "sha256": "3981867777aef8c5551f41dac09eba7e87c2a0c7d41ff4e889d67dd3862fb43e"
+      },
+      "pdf": {
+        "url": "https://www.moeaea.gov.tw/ecw/populace/content/wHandMenuFile.ashx?menu_id=26391&file_id=16499",
+        "retrievedUtc": "2026-12-12T12:43:55+00:00",
+        "bytes": 52774,
+        "sha256": "9fa2572ea2a7f621bfb2819ac70e70202f57adf344a7cd458956ac0cbe6bcf2b"
+      },
+      "locator": "p. 1, formula and 說明",
+      "note": "Note 2 excludes direct and wheeled green supply from renewable generators or retailers."
+    },
+    "2024": {
+      "label": "113年度電力排碳係數",
+      "published": "2025-04-14",
+      "kgCO2ePerKWh": "0.474",
+      "page": {
+        "url": "https://www.moeaea.gov.tw/ecw/populace/content/ContentDesc.aspx?menu_id=26678",
+        "retrievedUtc": "2026-12-12T12:43:52+00:00",
+        "bytes": 67997,
+        "sha256": "71ec74fbdf080171c7a8c62f655e8b085106a9acf0cd7dd17661a0b204ad63b2"
+      },
+      "pdf": {
+        "url": "https://www.moeaea.gov.tw/ecw/populace/content/wHandMenuFile.ashx?menu_id=26678&file_id=16728",
+        "retrievedUtc": "2026-12-12T12:43:55+00:00",
+        "bytes": 47568,
+        "sha256": "52cbd0de7f2fc516a01e9b57d728d1b054add1f7c5812dba33fe11be269de96b"
+      },
+      "locator": "p. 1, formula and 說明"
+    },
+    "2025": {
+      "label": "114年度電力排碳係數",
+      "published": "2026-06-02",
+      "kgCO2ePerKWh": null,
+      "page": {
+        "url": "https://www.moeaea.gov.tw/ecw/populace/content/ContentDesc.aspx?menu_id=27028",
+        "retrievedUtc": "2026-12-12T12:43:52+00:00",
+        "bytes": 67997,
+        "sha256": "3eb8802a6b8594c8fad046d949a1d30870a0db310ee6094891b49c69300d5575"
+      },
+      "pdf": {
+        "url": "https://www.moeaea.gov.tw/ecw/populace/content/wHandMenuFile.ashx?menu_id=27028&file_id=17083",
+        "retrievedUtc": "2026-12-12T12:43:56+00:00",
+        "bytes": 56107,
+        "sha256": "4a4fa4646c53ef8602878dd65e4879fc72313ded4e345f80644c3cb723b09f1c"
+      },
+      "locator": "p. 1, formula and 說明",
+      "note": "Note 1 assigns the headline to regulator oversight. A consumer application requires evidence of tariff class. A missing class yields no inventory factor.",
+      "oversightKgCO2ePerKWh": "0.467",
+      "tariffs": [
+        {
+          "note": 2,
+          "labels": [
+            "表燈營業",
+            "低壓電力",
+            "高壓電力",
+            "特高壓電力"
+          ],
+          "kgCO2ePerKWh": "0.466"
+        },
+        {
+          "note": 3,
+          "labels": [
+            "表燈非營業",
+            "包燈"
+          ],
+          "kgCO2ePerKWh": "0.471"
+        }
+      ]
+    }
+  },
+  "crossCheck": {
+    "source": "經濟部能源署 · 能源指標年資料",
+    "catalog": "https://data.gov.tw/dataset/8308",
+    "column": "電力排碳係數(公斤CO2e/度)",
+    "rowKey": "西元年",
+    "boundary": "Headline values only. No 2025 tariff disaggregation.",
+    "csv": {
+      "url": "https://www.moeaea.gov.tw/ECW/populace/opendata/wHandOpenData_File.ashx?set_id=13",
+      "retrievedUtc": "2026-12-12T12:43:52+00:00",
+      "bytes": 7199,
+      "sha256": "973f4c9531079a4c3f1eeaa985a91bb1aac97d8e83f2c6ed20383e4748930218"
+    }
+  }
+}

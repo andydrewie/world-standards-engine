@@ -1,0 +1,149 @@
+{
+  "id": "tsmc-power",
+  "company": [
+    "TSMC",
+    "台積電"
+  ],
+  "actor": "22099131",
+  "scope": "Taiwan / ARK joint procurement",
+  "domain": "sustainability-environment",
+  "cutoff": "2023-04-21",
+  "title": [
+    "How much of the joint purchase can we count?",
+    "聯合採購中有多少能認列？"
+  ],
+  "questions": {
+    "growth": [
+      "Has the expansion been announced?",
+      "是否已公布擴產？"
+    ],
+    "contract": [
+      "Is the joint commitment public?",
+      "有無公布聯合採購承諾？"
+    ],
+    "allocation": [
+      "Is TSMC’s intended allocation identified?",
+      "是否已指明台積電擬認購量？"
+    ],
+    "supply": [
+      "Suppliers must document their own allocations and acceptance.",
+      "供應商須提出各自配額與認購紀錄。"
+    ],
+    "meter": [
+      "Match delivered energy to meters, certificates and retirement records.",
+      "核對交付電量、電表、憑證及註銷紀錄。"
+    ],
+    "effect": [
+      "Verify the change in physical generation against a comparable supply path.",
+      "以可比供電方案核實實際發電變化。"
+    ],
+    "portfolio": [
+      "Is there a subsequent portfolio disclosure?",
+      "有無後續整體揭露？"
+    ]
+  },
+  "options": [
+    {
+      "id": "budget",
+      "requires": [
+        "contract",
+        "allocation"
+      ],
+      "label": [
+        "Price the intended TSMC tranche",
+        "試算台積電擬認購部分"
+      ]
+    },
+    {
+      "id": "book",
+      "requires": [
+        "contract",
+        "allocation",
+        "supply",
+        "meter"
+      ],
+      "label": [
+        "Book the entire volume as delivered",
+        "將總量認作已交付"
+      ]
+    },
+    {
+      "id": "carbon",
+      "requires": [
+        "meter",
+        "effect"
+      ],
+      "label": [
+        "Claim an observed physical reduction",
+        "主張已觀察到實體減排"
+      ]
+    },
+    {
+      "id": "ask",
+      "requires": [
+        "growth"
+      ],
+      "label": [
+        "Request a site load profile before allocating",
+        "分配前索取廠區負載資料"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "ref": "power/fab18",
+      "key": "growth",
+      "kind": "signal",
+      "state": "yes",
+      "event": null,
+      "note": [
+        "Fab 18’s expansion and renewable ambition were public. Verify site allocation separately.",
+        "晶圓十八廠擴產與綠電規劃已公開，廠區配額須另核。"
+      ]
+    },
+    {
+      "ref": "power/ark",
+      "key": "contract",
+      "kind": "action",
+      "state": "yes",
+      "event": null,
+      "note": [
+        "TSMC announced a 20-year agreement with ARK Power for 1,000 GWh a year jointly. Its projected annual carbon reduction of about 500,000 tonnes covers the venture.",
+        "台積電公布與 ARK Power 簽署 20 年合約，聯合年採購 10 億度，預估年減碳約 50 萬噸為聯合計畫數值。"
+      ]
+    },
+    {
+      "ref": "power/ark",
+      "key": "allocation",
+      "kind": "signal",
+      "state": "yes",
+      "event": null,
+      "note": [
+        "TSMC planned to take 500 GWh a year and invite suppliers for the other half. Each NT$0.10/kWh spread on its full tranche means NT$50 million a year before other terms.",
+        "台積電擬年認購 5 億度，另半邀供應商參與。若全數交付，每度價差 0.1 元，每年差 5,000 萬元，未計其他條款。"
+      ]
+    },
+    {
+      "ref": "power/re100",
+      "key": "portfolio",
+      "kind": "action",
+      "state": "yes",
+      "event": null,
+      "note": [
+        "TSMC raised its 2030 renewable electricity target to 60% and accelerated its RE100 goal to 2040.",
+        "台積電將 2030 年再生能源用電目標調至 60%，RE100 提前到 2040 年。"
+      ]
+    },
+    {
+      "ref": "power/fy25",
+      "key": "portfolio",
+      "kind": "outcome",
+      "state": "yes",
+      "event": "2025-12-31",
+      "note": [
+        "TSMC reports a 20.1% renewable share and offshore wind use. Attribution to this particular contract remains open.",
+        "台積電公布再生能源占比 20.1% 並使用離岸風電，仍無法歸屬至此特定合約。"
+      ]
+    }
+  ]
+}

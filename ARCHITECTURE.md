@@ -1,5 +1,11 @@
 # Architecture
 
+## Scoped supply review on the decision branch
+
+[The order contract](docs/CHAIN.md) separates a research map, a reviewed comparison policy, a user-owned order and its revision ledger. [Python](wse/chain.py) selects checks, binds records to inputs and projects source dependencies. The existing Lean evidence resolver and rule evaluator execute the selected conjunctions. Mandatory-only and expanded results use separate alternatives in one evaluation. A mode change can extend review without substituting a new legal determination. No endorsement or statutory applicability follows from the graph.
+
+The local editor and [prepared document](runs/chain/phone.html?raw=true) share their presentation. Only loopback can submit an intake. [The build](research/chain/publish.py) replays the examples and binds the issued artifact to the observed binaries. [Original MP filing validation](research/chain/upstream.md) has a separate provisioned path. Neither the map nor a financial liability supplies evidence of physical delivery.
+
 ## Scope 1 evidence review
 
 [User guide](docs/SCOPE.md) · [Record contract](research/scope/interface.md) · [Source review](research/scope/extraction.md) · [Adverse cases](tests/scope/test_review.py)

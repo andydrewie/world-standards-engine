@@ -176,7 +176,10 @@
       "stage": "build",
       "bind": [
         "adhesive",
-        "pack"
+        "pack",
+        "equipment",
+        "feed",
+        "processor"
       ],
       "sources": [
         "phone-rss"
@@ -191,8 +194,8 @@
         "濕配方與固化材料"
       ],
       "ask": [
-        "Assess both the wet formulation and the final homogeneous material under RSS §§3–4. Check disclosure requirements and any substitution assessment.",
-        "依 RSS 第 3、4 節分別審查濕配方與最終均質材料。檢查揭露及替代評估要求。"
+        "Check the applicable wet formulation and final material under RSS §§3–4 for the proposed inputs and process. Verify disclosures and any substitution assessment.",
+        "依 RSS 第 3、4 節審查提案原料及製程適用的濕配方與最終均質材料。核對揭露及替代評估。"
       ]
     },
     {
@@ -200,7 +203,10 @@
       "stage": "build",
       "bind": [
         "adhesive",
-        "pack"
+        "pack",
+        "equipment",
+        "feed",
+        "processor"
       ],
       "sources": [
         "phone-rss"
@@ -224,7 +230,10 @@
       "stage": "build",
       "bind": [
         "adhesive",
-        "pack"
+        "pack",
+        "equipment",
+        "feed",
+        "processor"
       ],
       "sources": [
         "phone-rss"
@@ -248,7 +257,10 @@
       "stage": "build",
       "bind": [
         "adhesive",
-        "pack"
+        "pack",
+        "equipment",
+        "feed",
+        "processor"
       ],
       "sources": [
         "phone-rss"
@@ -263,8 +275,8 @@
         "事前書面同意"
       ],
       "ask": [
-        "Obtain the buyer’s prior written consent to this specific post-qualification change under RSS §6.1. A submitted notice cannot establish consent.",
-        "依 RSS 第 6.1 節取得買方對此認可後變更的事前書面同意。已通知無法證明已獲准。"
+        "Confirm whether the original qualification covers this exact configuration. For a covered modification under RSS §6.1, obtain prior written buyer consent. A notice alone cannot establish consent.",
+        "核實此組態是否在原認可範圍內。依 RSS 第 6.1 節，適用的變更須有買方事前書面同意。通知無法證明已獲准。"
       ]
     },
     {
@@ -518,8 +530,8 @@
     {
       "id": "chemistry",
       "name": [
-        "Change qualified packaging",
-        "變更已認可的包裝"
+        "Change qualified goods or processes",
+        "變更已認可的商品或製程"
       ],
       "needs": [
         "terms",
@@ -530,8 +542,8 @@
       ],
       "domain": "product-safety-quality",
       "alternative": [
-        "Retain the qualified formulation until the change is supported.",
-        "變更取得佐證前，維持已認可的配方。"
+        "Keep the qualified goods and process. Confirm whether the proposed change is covered by an existing approval.",
+        "維持已認可的商品與製程。確認提案是否仍在原核准範圍內。"
       ]
     },
     {
@@ -569,13 +581,16 @@
   ],
   "triggers": {
     "feed": [
-      "material"
+      "material",
+      "chemistry"
     ],
     "processor": [
-      "material"
+      "material",
+      "chemistry"
     ],
     "equipment": [
-      "equipment"
+      "equipment",
+      "chemistry"
     ],
     "adhesive": [
       "chemistry"

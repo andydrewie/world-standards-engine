@@ -1,0 +1,273 @@
+"""Exercise the illustrated supply review in a real browser, online only to loopback."""
+
+import argparse
+from functools import partial
+import os
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+from playwright.sync_api import expect, sync_playwright
+
+from tests.board.check_ui import Reader, serve
+from tests.scope.check_ui import WAIT, shot, upload, workspace
+from tests.scope.decision_ui import BLOCKED, READY, REVIEW, download
+from wse.records import ROOT, canonical, decode_json, load
+
+OUT = ROOT / "runs/chain"
+EXAMPLES = dict(base=READY, source=REVIEW, air=REVIEW, combined=REVIEW, withdraw=REVIEW,
+                glue=REVIEW, tested=REVIEW, refused=BLOCKED, written=READY)
+
+
+def field(page, name):
+    return page.locator(f"#chain-form [name={name}]")
+
+
+def fill(page, data):
+    for key, value in data.items():
+        field(page, key).fill(value)
+
+
+def ready(page, status):
+    expect(page.locator("#progress")).to_be_empty(timeout=WAIT)
+    expect(page.locator("#error")).to_be_hidden()
+    expect(page.locator("#decision")).to_have_attribute("data-status", status, timeout=WAIT)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def submit(page, status, selector="#submit-chain"):
+    with page.expect_response("**/api/chain") as response:
+        page.locator(selector).press("Enter")
+    assert response.value.ok, response.value.text()
+    report = response.value.json()
+    current = report["history"][-1]
+    assert current["status"] == status
+    assert current["executionAuthorized"] is False and current["publicationAuthorized"] is False
+    expect(page.locator("#chain-form")).to_be_hidden(timeout=WAIT)
+    ready(page, status)
+    return report
+
+
+def form(page, selector):
+    page.locator(selector).press("Enter")
+    expect(page.locator("#chain-form-title")).to_be_focused()
+    assert page.locator("#chain-form").evaluate("e => e.scrollWidth <= e.clientWidth + 1")
+
+
+def first_order(page, directory, suffix):
+    form(page, "#new-order")
+    assert page.locator("#chain-form input").evaluate_all(
+        "a => a.every(e => e.type==='checkbox' ? !e.checked : !e.value)")
+    page.locator("#submit-chain").click()
+    expect(field(page, "entity")).to_be_focused()
+    shot(page, directory, "intake-" + suffix)
+    identity = dict(entity="Maker 83 / 模擬製造商", buyer="Retailer 6", site="Plant 5", market="US · Outlet 3",
+                    item="Handset L5", order="RFQ 12", terms="Test agreement v1", date="2027-01-31")
+    fill(page, dict(identity, cutoff="2027-01-17"))
+    page.locator("[name=commitments][value=delivery]").check()
+    config = dict(feed="Lot 23", processor="Metal 7", equipment="Stack D", pack="Carton 4",
+                  adhesive="Mixture 8", route="Road 5", service="Recovery A")
+    fill(page, {"current-" + k: v for k, v in config.items()})
+    page.locator("#copy-config").click()
+    expect(field(page, "proposal-feed")).to_be_focused()
+    page.locator("#include-freight").check()
+    field(page, "currency").select_option("TWD")
+    fill(page, dict(massKg="1000", basis="Synthetic transport factors"))
+    for prefix in ("current", "proposal"):
+        field(page, prefix + "-mode-0").select_option("road")
+        for k, v in (("km-0", "150"), ("days", "6"), ("cost", "900")):
+            field(page, prefix + "-" + k).fill(v)
+    field(page, "current-intensity-0").fill("100")
+    page.locator("#add-proposal-leg").press("Enter")
+    expect(field(page, "proposal-mode-1")).to_be_focused()
+    page.locator("#proposal-remove-1").click()
+    expect(page.locator("#add-proposal-leg")).to_be_focused()
+    review = submit(page, REVIEW)
+    case = review["packet"]["case"]
+    assert case == dict(identity, commitments=["delivery"], current=config, example=False)
+    assert review["packet"]["steps"][0]["input"]["proposal"] == config
+    assert not review["ledger"]
+    first = review["history"][0]
+    assert {r["id"] for r in first["requests"]} == {"terms", "lane", "arrival"}
+    assert first["freight"]["currentKg"] == "15" and first["freight"]["proposalKg"] is None
+    return first
+
+
+def evidence_and_revision(page, directory, suffix):
+    form(page, "#evidence")
+    # The delivery commitment accepts only its own evidence, never an asserted arithmetic result.
+    assert set(field(page, "check-0").locator("option").evaluate_all("a=>a.map(o=>o.value)")) == {
+        "", "terms", "lane", "arrival"}
+    for n, key in enumerate(("terms", "lane", "arrival")):
+        if n:
+            page.locator("#add-evidence").press("Enter")
+        field(page, f"check-{n}").select_option(key)
+        field(page, f"state-{n}").select_option("yes")
+        field(page, f"recorded-{n}").fill("2027-01-16")
+        field(page, f"ref-{n}").fill("Simulated / " + key + ("-record" * 28 if n == 1 else ""))
+    result = submit(page, READY)
+    assert len(result["ledger"]) == 3
+    wider = submit(page, REVIEW, "#all-checks")["history"][-1]
+    assert wider["requiredStatus"] == READY
+    assert "figures" in {r["id"] for r in wider["requests"]}
+    submit(page, READY, "#auto-checks")
+
+    form(page, "#revise")
+    expect(field(page, "proposal-intensity-0")).to_have_value("")
+    field(page, "proposal-mode-0").select_option("air")
+    fill(page, {"proposal-route": "Express 7", "proposal-km-0": "1200", "proposal-days": "2",
+                "proposal-cost": "1200", "proposal-intensity-0": "600", "cutoff": "2027-01-20"})
+    field(page, "mode").select_option("custom")
+    page.locator("[name=extra][value=fiber]").check()
+    revised = submit(page, REVIEW)
+    latest = revised["history"][-1]
+    assert latest["delta"]["reopened"] == ["delivery"]
+    assert latest["checks"]["terms"]["state"] == "yes"
+    assert latest["checks"]["lane"]["fit"] == latest["checks"]["arrival"]["fit"] == "wrong-scope"
+    assert latest["promises"]["delivery"]["required"] and not latest["promises"]["fiber"]["required"]
+    assert {r["id"] for r in latest["requests"]} == {"lane", "arrival", "pack"}
+    assert latest["freight"] == dict(currentKg="15", proposalKg="720", deltaKg="705",
+                                      daysSaved=4, deltaCost="300")
+    page.locator("#decision").evaluate("el => el.scrollIntoView({block:'start'})")
+    shot(page, directory, "revised-" + suffix)
+    return revised
+
+
+def round_trip(page, report, check_cli):
+    raw = download(page, "#save-order")
+    full = download(page, "#export-result")
+    assert decode_json(raw) == report["packet"]
+    exported = decode_json(full)
+    for k in ("history", "packet", "ledger"):
+        assert exported[k] == report[k]
+    if check_cli:
+        with TemporaryDirectory() as temp:
+            saved = Path(temp) / "review.json"
+            saved.write_bytes(full)
+            replay = subprocess.check_output([sys.executable, "-m", "wse.chain", saved])
+        assert decode_json(replay) == report
+    # A damaged archive must not replace the last intact review.
+    damaged = decode_json(raw)
+    damaged["case"]["market"] = "A different destination"
+    upload(page, "#open-order", "damaged.json", canonical(damaged))
+    expect(page.locator("#error")).to_be_visible(timeout=WAIT)
+    assert decode_json(download(page, "#save-order")) == report["packet"]
+    for name, data in (("order.json", raw), ("review.json", full)):
+        page.reload()
+        expect(page.locator("#new-order")).to_be_visible()
+        with page.expect_response("**/api/chain") as response:
+            upload(page, "#open-order", name, data)
+        assert response.value.ok
+        ready(page, REVIEW)
+        assert decode_json(download(page, "#export-result"))["history"] == report["history"]
+
+
+def illustrations(page, lang, directory, suffix):
+    expect(page.locator("html")).to_have_attribute("lang", lang)
+    for code in ("zh-Hant" if lang == "en" else "en", lang):
+        page.locator("#lang").click()
+        expect(page.locator("html")).to_have_attribute("lang", code)
+    assert page.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches")
+    page.evaluate("window.scrollTo(0,0)")
+    shot(page, directory, "map-" + suffix)
+    expect(page.locator("g[data-stage]")).to_have_count(8)
+    atlas = load(ROOT / "research/chain/map.json")
+    lang_id = 1 if lang == "zh-Hant" else 0
+    for i, row in enumerate(atlas["stages"]):
+        stage = row["id"]
+        node = page.locator("#stage-" + stage)
+        expect(node).to_have_accessible_name(row["name"][lang_id])
+        node.focus()
+        expect(node).to_be_focused()
+        node.press("Space" if i % 2 else "Enter")
+        expect(page.locator("#inspector")).to_have_attribute("data-stage", stage)
+        expect(node).to_have_attribute("aria-pressed", "true")
+        expect(page.locator("#inspector")).to_contain_text(row["title"][lang_id])
+        expect(page.locator("#stage-note")).to_have_text(row["summary"][lang_id])
+        expect(page.locator("#inspector")).to_contain_text(row["links"][0]["missing"][lang_id])
+        if stage == "refine":
+            for marker in ("2026-09-30", "4.2m + 75.8m = 80m", "mp:AppleMember"):
+                expect(page.locator("#inspector .fact")).to_contain_text(marker)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), stage
+    if page.viewport_size["width"] < 500:
+        page.locator("#stage-refine").tap()
+        expect(page.locator("#inspector")).to_have_attribute("data-stage", "refine")
+    page.locator("#inspector").evaluate("el => el.scrollIntoView({block:'start'})")
+    shot(page, directory, "evidence-" + suffix)
+    # Retain the reported bound and inspect the exact source behind the lifecycle estimate.
+    page.locator("#metrics summary").press("Enter")
+    for marker in ("256 GB", "55 kg", "512 GB", "61 kg", "<1%"):
+        expect(page.locator("#metrics")).to_contain_text(marker)
+    page.locator("#metrics [data-source=phone-per]").press("Enter")
+    receipt = next(r for r in load(ROOT / "research/chain/product.json") if r["id"] == "phone-per")
+    entry = page.locator("#source-phone-per")
+    expect(entry).to_be_visible()
+    expect(entry).to_contain_text(receipt["sha256"])
+    expect(entry).to_contain_text(receipt["locator"])
+    expect(entry.locator("a")).to_have_attribute("href", receipt["url"])
+
+
+def exercise(page, origin, offline, lang, output):
+    page.set_default_timeout(WAIT)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("dialog", lambda dialog: dialog.accept())
+
+    def watch(req):
+        if req.url.startswith(("http:", "https:")) and (not req.url.startswith(origin)
+                                                        or (offline and "/api/" in req.url)):
+            errors.append(req.url)
+
+    page.on("request", watch)
+    width = page.viewport_size["width"]
+    suffix = f"{'prepared' if offline else 'local'}-{lang}-{width}"
+    page.goto(origin + ("phone.html" if offline else "chain.html") + "?lang=" + lang)
+    expect(page.locator("#stage-ship")).to_be_visible(timeout=WAIT)
+    illustrations(page, lang, output, suffix)
+    page.locator("#work-toggle").press("Enter")
+    expect(page.locator("#decision")).to_be_focused()
+    manifest = load(OUT / "build.json")
+    assert set(manifest["scenarios"]) == EXAMPLES.keys()
+    for name, status in EXAMPLES.items():
+        page.locator(f"[data-example={name}]").click()
+        ready(page, status)
+        report = decode_json(download(page, "#export-result"))
+        result = report["history"][-1]
+        assert result["digest"] == manifest["scenarios"][name]
+        assert result["status"] == status and result["executionAuthorized"] is False
+        if name == "refused":
+            page.locator("#decision").evaluate("el => el.scrollIntoView({block:'start'})")
+            shot(page, output, "refused-" + suffix)
+    if offline:
+        expect(page.locator("#new-order, #open-order, #evidence, #revise")).to_have_count(0)
+    else:
+        initial = first_order(page, output, suffix)
+        report = evidence_and_revision(page, output, suffix)
+        assert report["history"][0] == initial
+        round_trip(page, report, lang == "en" and width == 1440)
+    assert not errors, errors
+    print("Supply map and exports" if offline else "Supply map, fresh review, revisions and replay",
+          suffix, flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, help="Screenshot directory, new or empty")
+    output = parser.parse_args().output
+    if output and output.exists() and any(output.iterdir()):
+        parser.error("Choose a new or empty directory")
+    with serve(partial(Reader, directory=str(OUT))) as static, workspace() as local, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("WSE_CHROMIUM_BIN"))
+        for width, lang in ((1440, "en"), (390, "zh-Hant"), (390, "en"), (1440, "zh-Hant")):
+            for offline, root in ((False, local), (True, static)):
+                mobile = width < 500
+                page = browser.new_page(viewport=dict(width=width, height=844 if mobile else 960),
+                                        has_touch=mobile, is_mobile=mobile, reduced_motion="reduce")
+                exercise(page, root, offline, lang, output)
+                page.close()
+        browser.close()
+
+
+if __name__ == "__main__":
+    main()

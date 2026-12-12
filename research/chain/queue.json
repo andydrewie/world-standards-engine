@@ -54,13 +54,33 @@
         6,
         7
       ],
-      "state": "running",
+      "state": "integrated",
       "needs": [
         "model",
         "comparison",
         "map",
         "sources"
-      ]
+      ],
+      "owner": "integration",
+      "record": "runs/chain/README.md",
+      "checks": "Local review, replay and bilingual browser checks passed. Exact build status on PR 9."
+    }
+  ],
+  "external": [
+    {
+      "item": "Physical product route",
+      "owner": "Buyer, suppliers and carriers",
+      "resume": "Join authorized lot, movement, transformation, allocation and receipt records. Public programs alone cannot establish a route."
+    },
+    {
+      "item": "Binding requirements",
+      "owner": "Procurement and qualified reviewers",
+      "resume": "Obtain the actual signed order, editions and tier-specific instructions before applying this research policy to a supplier."
+    },
+    {
+      "item": "Agreement date",
+      "owner": "Contract parties",
+      "resume": "Reconcile the original executed instrument with the two public July 2025 dates."
     }
   ]
 }

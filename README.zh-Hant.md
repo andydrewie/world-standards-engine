@@ -4,7 +4,7 @@
 
 報價、簽約或設備上線前，先核對適用的標準、佐證能支持的說法，以及哪些變動會影響決定。WSE 協助營運、財務和法務團隊準備可供查核、持續修訂的決策摘要。
 
-[**審查決策 →**](#本機執行) · [客戶要求](research/decision/network/README.md) · [English](README.md)
+[**審查決策 →**](#本機執行) · [手機供應鏈圖](research/chain/README.md) · [客戶要求](research/decision/network/README.md) · [English](README.md)
 
 **能否爭取訂單，又履行用電承諾？** 某製造商為客戶生產需要 120 萬度電，目前有 90 萬度合格再生電力的佐證。擴產時，採購團隊能否取得剩餘 30 萬度合格電力，並備妥佐證？
 
@@ -39,6 +39,17 @@
 **標準更新了嗎？** [比對 NIST 最新發布的目錄](docs/DECISION.md#has-the-equipment-standard-changed)，查出可能受影響的設備審查項目。v1.5.0 與 v1.6.0 版的檔案有變動，但本案對應的三段條文內容一致。
 
 ## 客戶要求如何沿供應鏈傳遞？
+
+**供應商能否更換手機包裝盒的黏著劑？** Apple 的美國版 iPhone 17 零售包裝重量計算排除黏著劑，但[受管制物質規格](research/chain/product.md)仍涵蓋黏著劑。適用該條款的供應商在認可後變更，須先取得書面同意。示例中，纖維重量計算仍然成立，WSE 則重啟變更審查。
+
+<picture>
+  <source media="(max-width: 699px)" srcset="docs/media/chain/route-zh-small.svg">
+  <img src="docs/media/chain/route-zh.svg" width="100%" alt="示意路徑從原料、精煉、零組件、組裝到運輸、零售、使用與回收。各段移交均須有獨立佐證。">
+</picture>
+
+[**探索供應鏈研究 →**](research/chain/README.md) · [下載互動地圖](runs/chain/phone.html?raw=true) · [在本機審查自己的訂單](http://127.0.0.1:8765/chain.html?lang=zh-Hant)
+
+用瀏覽器開啟下載的 HTML 檔。選擇階段，檢視來源與缺口，再試著更換加工廠、改走空運或撤回佐證。匯出的 JSON 列出受影響的承諾、責任角色與待補佐證。圖中各計畫及年份不同，無法追溯個別裝置。
 
 [台積公司公開列出 Apple、NVIDIA、AMD、Broadcom 和 Qualcomm 等客戶](research/decision/network/foundry.md)，也對設備、材料和供應商另訂條件。要求下一層供應商配合前，要先核對具體條款及適用的工作範圍。
 

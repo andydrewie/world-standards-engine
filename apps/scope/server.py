@@ -7,7 +7,7 @@ import mimetypes
 import re
 from threading import Lock
 
-from wse import decision, scope, scope_source, scope_xbrl
+from wse import chain, decision, scope, scope_source, scope_xbrl
 from wse.records import canonical, decode_json
 from .build import UI, asset, revision
 
@@ -20,6 +20,11 @@ BAD = [
 
 
 def request(route, body):
+    if route == "chain":
+        if isinstance(body, dict) and "file" in body:
+            decision.shape(body, "file")
+            return chain.review(chain.unpack(decode_json(base64.b64decode(body["file"], validate=True))))
+        return chain.submit(body)
     if route == "decision-open":
         decision.shape(body, "data")
         raw = base64.b64decode(body["data"], validate=True)
@@ -93,7 +98,13 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if name == "decision-policy.json":
                 return self.send(canonical(decision.catalog()))
-            if name in ("decision.html", "decision.js", "decision.css"):
+            if name == "chain-research.json":
+                from research.chain.publish import local_data
+                try:
+                    return self.send(local_data())
+                except (ValueError, OSError, IndexError):
+                    return self.send(b"", 503)
+            if name in ("chain.html", "chain.js", "chain.css", "chain-form.js", "decision.html", "decision.js", "decision.css"):
                 data = (UI / name).read_bytes()
             else:
                 data = asset(name, self.server.build)
@@ -143,6 +154,7 @@ if __name__ == "__main__":
     try:
         with server(args.port) as http:
             if args.decision:
+                print(f"Supply map · 供應鏈審查 http://127.0.0.1:{http.server_port}/chain.html", flush=True)
                 print(f"Decision review · 決策審查 http://127.0.0.1:{http.server_port}/decision.html", flush=True)
             print(f"Scope 1 review · 本機審閱 http://127.0.0.1:{http.server_port}/", flush=True)
             http.serve_forever()

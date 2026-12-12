@@ -4,7 +4,7 @@
 
 Before you quote a price, sign a contract or release equipment, check which standards apply, what your evidence supports and what could change the decision. WSE helps operations, finance and legal teams prepare a brief they can defend and revise.
 
-[**Review a decision →**](#run-the-engine) · [Buyer requirements](research/decision/network/README.md) · [繁體中文](README.zh-Hant.md)
+[**Review a decision →**](#run-the-engine) · [Follow a phone](research/chain/README.md) · [Buyer requirements](research/decision/network/README.md) · [繁體中文](README.zh-Hant.md)
 
 **Can we win the order and keep our energy promise?** A manufacturer needs 1.2 million kWh for a customer. Its records cover 900,000 kWh of qualifying renewable electricity. Can procurement secure and document the remaining 300,000 kWh while production grows?
 
@@ -39,6 +39,17 @@ Each workflow uses a specific set of checks and dated references. Your team conf
 **Did the standard change?** [Check NIST’s latest published catalogs](docs/DECISION.md#has-the-equipment-standard-changed) against the equipment review. The v1.5.0 and v1.6.0 files differed. All three mapped statements kept the same text. The checker separates a changed file from a changed requirement and identifies which records need review.
 
 ## How requirements travel through supply chains
+
+**Can a supplier change the glue in a phone box?** Apple excludes adhesives from its US iPhone 17 retail packaging weight calculation. Its [substances specification](research/chain/product.md) still covers the adhesive. A supplier subject to those terms needs prior written consent to make the change after qualification. In the worked order, the fiber calculation holds while WSE reopens the change review.
+
+<picture>
+  <source media="(max-width: 699px)" srcset="docs/media/chain/route-en-small.svg">
+  <img src="docs/media/chain/route-en.svg" width="100%" alt="A possible phone supply chain, from material origin and refining to components, assembly, freight, retail, use and recovery. Each transfer needs its own evidence.">
+</picture>
+
+[**Explore the illustrated research →**](research/chain/README.md) · [Download the interactive map](runs/chain/phone.html?raw=true) · [Review your own supply order locally](http://127.0.0.1:8765/chain.html)
+
+Open the downloaded HTML in a browser. Choose a stage to see the evidence and missing links. Then switch processors, change freight or withdraw a record in a fictional order. Export the affected promises, responsible roles and next evidence requests as JSON. The map spans different programs and years. No individual device is traced.
 
 [TSMC names Apple, NVIDIA, AMD, Broadcom and Qualcomm as customers](research/decision/network/foundry.md). It sets its own requirements for equipment, materials and suppliers. Trace which requirement reaches which activity before passing it down to another supplier.
 

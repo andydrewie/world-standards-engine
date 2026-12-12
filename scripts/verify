@@ -104,3 +104,9 @@ python -m research.decision.brief --check
 python -m research.decision.offer --check
 python -m tests.scope.buyer_ui
 python -m docs.media.decision.buyer --check
+
+# Supply chain. CI checks the retained MP filing receipt. See the separate original validation command.
+python -m research.chain.mp_check
+python -m docs.media.chain.render --check
+python -m research.chain.publish --check
+python -m tests.scope.chain_ui

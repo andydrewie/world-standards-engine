@@ -298,6 +298,18 @@ def render(snapshot=None):
         "compares three selected statements in two OSCAL catalogs. These research profiles are separate from "
         "the retained registry counts below. No additional jurisdiction is claimed.",
         "",
+        "## Follow a phone through the supply chain",
+        "",
+        "The [map and review](research/chain/README.md) separate documented and planned relationships "
+        "from illustrative handoffs. Seven selected commitments use 17 human checks and one numerical "
+        "completeness check. Python binds scope, compares freight and selects dependencies. Lean resolves "
+        "the dated records and tests each selected conjunction. Selection follows declared terms and changes. "
+        "A missing lot, consent or contract remains open. No automatic duty moves between buyers.",
+        "",
+        "The [MP Materials filing](research/chain/upstream.md) has a separate original Inline XBRL check. "
+        "Routine verification replays its retained receipt. This research adds no jurisdiction, permission, "
+        "normative certification or claim of product-level traceability.",
+        "",
         "## Review a reported Scope 1 claim",
         "",
         "[Local intake](docs/SCOPE.md) accepts a declared Scope 1 quantity or one validated WSE xBRL-JSON "

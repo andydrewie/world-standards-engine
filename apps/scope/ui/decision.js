@@ -226,6 +226,7 @@ function start(values = {}) {
         : t("Find missing evidence, see what you can do now and test when extra safeguards pay off.",
           "找出缺少的證據，確認現在能做什麼，並試算防範措施何時能回本。")}</p></div>
     <button id="example">${t("Try a fictional example","試用虛構案例")} ${icon("go")}</button></section>
+    <p><a href="chain.html?lang=${t('en','zh-Hant')}">${t("Follow a phone and review a supplier change →","追溯手機供應鏈，審查供應變更 →")}</a></p>
     <fieldset class="choices" aria-labelledby="question">${policy.profiles.map(p =>
       `<label class="choice"><input type="radio" name="profile" value="${esc(p.id)}" ${p.id === selected ? "checked" : ""}>
       ${icon(p.id)}<span>${pair(proposals[p.id])}</span></label>`).join("")}</fieldset>

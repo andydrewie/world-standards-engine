@@ -70,7 +70,7 @@ class ChainTests(unittest.TestCase):
         self.assertEqual(chain.submit(dict(packet=saved)), self.runs["written"])
 
     def test_dependencies_do_not_pool_or_erase_independent_findings(self):
-        source = {"processor", "part", "claim"}
+        source = {"processor", "part", "claim", "formula", "test", "notice", "consent"}
         route = {"lane", "arrival", "transport", "claim"}
         for name, lost, reopen, intact in (
             ("source", source, {"material", "footprint"}, {"lane", "arrival", "transport"}),
@@ -92,7 +92,7 @@ class ChainTests(unittest.TestCase):
         step = change("source")
         step["add"] = [event("processor", recorded=step["cutoff"])]
         replaced = chain.review(self.base, step)
-        self.assertEqual(gaps(last(replaced)), {"part", "claim"})
+        self.assertEqual(gaps(last(replaced)), {"part", "claim", "formula", "test", "notice", "consent"})
         back = dict(baseline(), cutoff="2027-01-12", add=[])
         reverse = last(chain.review(replaced["packet"], back))
         self.assertEqual(gaps(reverse), {"processor"})
@@ -161,6 +161,40 @@ class ChainTests(unittest.TestCase):
         self.assertEqual(gaps(last(self.runs["tested"])), {"consent"})
         self.assertEqual(last(self.runs["refused"])["requiredStatus"], BLOCKED)
         self.assertEqual(last(self.runs["written"])["requiredStatus"], READY)
+
+    def test_tool_approval_does_not_requalify_a_new_line(self):
+        repro = load(ROOT / "research/chain/regressions/line.json")
+        self.assertEqual(repro["observed"]["status"], READY)
+        starting = chain.start(repro["case"], repro["initial"])
+        result = last(chain.review(starting["packet"], repro["step"]))
+        self.assertEqual(result["promises"]["equipment"]["evaluation"], "satisfied")
+        self.assertEqual(result["delta"]["reopened"], ["chemistry"])
+        self.assertEqual(gaps(result), {"formula", "test", "notice", "consent"})
+        for key in gaps(result):
+            self.assertEqual(result["checks"][key]["fit"], "wrong-scope")
+        for field in ("feed", "processor", "equipment"):
+            step = dict(baseline(), mode="custom", extra=["fiber"])
+            step["proposal"][field] += " v2"
+            step["add"].append(event("consent", "no", ref="Declined for this change"))
+            step["add"] = [e for e in step["add"] if e["check"] != "consent" or e["state"] == "no"]
+            result = last(chain.start(dict(CASE, commitments=["delivery"]), step))
+            self.assertEqual(result["promises"]["delivery"]["evaluation"], "satisfied")
+            self.assertEqual(result["promises"]["fiber"]["evaluation"], "satisfied")
+            self.assertEqual(result["promises"]["chemistry"]["evaluation"], "blocked")
+            self.assertEqual(result["requiredStatus"], BLOCKED)
+
+    def test_last_digest_commits_to_intermediate_quote(self):
+        repro = load(ROOT / "research/chain/regressions/line.json")["historyTest"]
+        first, quote, end = repro["steps"]
+        a = chain.start(repro["case"], first)
+        b = chain.review(a["packet"], quote)
+        c = chain.review(b["packet"], end)
+        shorter = chain.review(a["packet"], end)
+        self.assertEqual(last(c)["previousDigest"], last(b)["digest"])
+        self.assertNotEqual(last(c)["digest"], last(shorter)["digest"])
+        del c["packet"]["steps"][1]
+        with self.assertRaisesRegex(ValueError, "reproduce"):
+            chain.review(reseal(c["packet"]))
 
     def test_carton_refusal_survives_manual_selection(self):
         repro = load(ROOT / "research/chain/regressions/carton.json")

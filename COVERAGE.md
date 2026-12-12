@@ -6,6 +6,12 @@
 
 The [buyer network](research/decision/network/README.md) distinguishes public relationships and commitments from contract applicability. The [NIST source check](docs/DECISION.md#has-the-equipment-standard-changed) compares three selected statements in two OSCAL catalogs. These research profiles are separate from the retained registry counts below. No additional jurisdiction is claimed.
 
+## Follow a phone through the supply chain
+
+The [map and review](research/chain/README.md) separate documented and planned relationships from illustrative handoffs. Seven selected commitments use 17 human checks and one numerical completeness check. Python binds scope, compares freight and selects dependencies. Lean resolves the dated records and tests each selected conjunction. Selection follows declared terms and changes. A missing lot, consent or contract remains open. No automatic duty moves between buyers.
+
+The [MP Materials filing](research/chain/upstream.md) has a separate original Inline XBRL check. Routine verification replays its retained receipt. This research adds no jurisdiction, permission, normative certification or claim of product-level traceability.
+
 ## Review a reported Scope 1 claim
 
 [Local intake](docs/SCOPE.md) accepts a declared Scope 1 quantity or one validated WSE xBRL-JSON assertion and separately reviewed text/PDF candidates. [Policy scope1-fit/1](research/scope/interface.md) uses the seven existing WSE-027 research rules over eleven comparisons per candidate. It tests exact evidence fit. Reliance remains unresolved or restricted. Entity and site mappings require judgment. No added jurisdiction, certification or permission.

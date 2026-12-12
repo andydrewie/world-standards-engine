@@ -4,6 +4,8 @@ Use Python 3.12, Bash, [Elan](https://lean-lang.org/install/) and an internet co
 
 首次使用需連線安裝相依套件。於專案目錄執行 `./scripts/review --decision` 後，開啟[決策工作區](http://127.0.0.1:8765/decision.html)，選擇「繁體中文」。輸入擬議行動、日期與佐證，修訂時比較前後結論。關閉前請儲存 JSON，檔案未加密。工具僅核對選定條件與輸入紀錄，仍須由權責人員審查。
 
+For a proposal that changes several links in a supply chain, open [Follow a phone](CHAIN.md) on the same server. Its versioned model supports declared order commitments and selected additional questions. The four profiles below retain their own packet format.
+
 1. Choose one of three [review policies](../cases/decision/policy.json). Use a stable legal entity ID, exact site, item, version, scope and decision owner. State the action date and the last day of evidence to consider. Confirm which obligations and reference editions actually apply. The selected profile sets the questions. It cannot discover every applicable rule.
 2. Enter dated review findings with locators in your evidence system. Record a failure as a negative, an unknown as unknown. The records are your assertions and the references are text. Keep the original tests, grants and permits. The tool cannot authenticate them or identify an omitted fact.
 3. Enter a single currency, the conditional loss, incremental review cost, delay in days and net cost per day. Enter a low and high reduction in **percentage points**. Use zero for an explicit zero, leave unknown values blank. A financial upside never clears a failed check.

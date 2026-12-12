@@ -161,7 +161,18 @@ def evaluate_step(case, step, ledger, previous):
                 delta["changedPromises"].append(k)
             if old["evaluation"] == "satisfied" and row["evaluation"] in ("blocked", "unresolved"):
                 delta["reopened"].append(k)
-    answer = dict(cutoff=cutoff, changedInputs=changed, status=all_checks["status"],
+    # An amendment to a source calls for a scoped re-review, never automatic adoption.
+    dependencies = {}
+    for key, row in checks.items():
+        if not row["affects"]:
+            continue
+        for source in CHECKS[key]["sources"]:
+            dependencies.setdefault(source, {})[key] = row["affects"]
+    original = boundary(case["current"], step["freight"], "current")
+    differences = {key:dict(before=original[key], proposed=proposed[key]) for key in changed}
+    answer = dict(cutoff=cutoff, changedInputs=changed, changes=differences,
+                  previousDigest=previous["digest"] if previous else None,
+                  sourceDependencies=dependencies, status=all_checks["status"],
                   requiredStatus=minimum["status"], promises=outcomes, checks=checks, requests=requests,
                   excluded=[r["id"] for r in ledger if r["recorded"] > cutoff], delta=delta,
                   freight=quote, wire=wire, executionAuthorized=permission, publicationAuthorized=False)
@@ -219,16 +230,32 @@ def submit(body):
     return review(body["packet"])
 
 
+def unpack(data):
+    """Only replay inputs. Previously rendered conclusions cannot become evidence."""
+    require(isinstance(data, dict), INVALID)
+    if "history" in data:
+        shape(data, "packet model sources ledger history limits")
+        return data["packet"]
+    return data
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("file", help="Intake, request, saved packet or exported review")
+    cli.add_argument("--catalog", action="store_true", help="Describe the reviewed policy and source IDs")
+    cli.add_argument("file", nargs="?", help="Intake, request, saved packet or exported review")
     cli.add_argument("--append", help="Path to a new revision")
     args = cli.parse_args()
-    data = load(args.file)
+    if args.catalog:
+        if args.file or args.append:
+            cli.error("Choose a review or --catalog")
+        print(json.dumps(dict(policy=POLICY, policyHash=POLICY_HASH, sources=sources()),
+                         ensure_ascii=False, indent=2))
+        return
+    if not args.file:
+        cli.error("Provide a review file or --catalog")
+    data = unpack(load(args.file))
     if "checksum" in data:
         data = {"packet":data}
-    elif "history" in data:
-        data = {"packet":data["packet"]}
     if args.append:
         shape(data, "packet")
         data["step"] = load(args.append)

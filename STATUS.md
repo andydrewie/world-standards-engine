@@ -1,5 +1,11 @@
 # Execution status
 
+## Follow a phone · PR 9 candidate
+
+[Map and findings](research/chain/README.md) · [Standalone reader](runs/chain/phone.html?raw=true) · [Local review and agent contract](docs/CHAIN.md) · [Checks](runs/chain/README.md) · [Queue](research/chain/queue.json)
+
+A supplier change now produces a list of affected and preserved commitments with owners, evidence requests, alternatives and an export for replay. The reader illustrates separate Apple disclosures and a fictional order. An actual route requires order and transfer records. Scope selection preserves declared commitments and checks triggered by the proposed activity. The public Pages site remains the earlier release.
+
 ## Decision review · review branch
 
 [Run locally](docs/DECISION.md) · [Test findings](research/decision/README.md) · [Inputs, responses and results](research/decision/results.json) · [Verification notes](runs/decision/README.md)

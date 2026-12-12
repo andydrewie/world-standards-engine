@@ -37,3 +37,46 @@ class ImpactTests(unittest.TestCase):
         result = deepcopy(fixed)
         result["history"][0]["status"] = "ready-within-assessed-scope"
         self.assertEqual(chain.review(chain.unpack(result)), fixed)
+
+    def test_transfer_action_list_matches_frozen_machine_trial(self):
+        folder = chain.RESEARCH / "transfer"
+        old = load(folder / "observed.json")
+        empty = chain.submit(load(folder / "intake.json"))
+        base = chain.review(empty["packet"], load(folder / "support-step.json"))
+        variants = {k: chain.review(base["packet"], load(folder / (k + "-step.json")))
+                    for k in ("processor", "air")}
+        for name, result in dict(empty=empty, baseline=base, **variants).items():
+            actions = result["actions"]
+            self.assertEqual(actions["assessment"], old[name]["digest"])
+            self.assertEqual(actions["status"], old[name]["status"])
+            self.assertEqual(actions["reopened"], old[name]["reopened"])
+            self.assertEqual([r["id"] for r in actions["tasks"]], old[name]["requests"])
+            self.assertTrue(all(t["owner"] and t["ask"] and t["sources"] and t["affects"]
+                                for t in actions["tasks"]))
+            self.assertFalse(actions["publicationAuthorized"] or actions["executionAuthorized"]
+                             or actions["replayable"])
+            for row in result["ledger"]:
+                self.assertNotIn(row["ref"].encode(), canonical(actions))
+            with self.assertRaisesRegex(ValueError, "Task list"):
+                chain.unpack(actions)
+        self.assertEqual(old["air"]["changed"], ["lane", "arrival", "transport", "claim", "figures"])
+        air = variants["air"]["actions"]
+        self.assertEqual(air["freight"]["currency"], "USD")
+        self.assertIn("footprint", air["outside"])
+        self.assertIn("alternative", air["commitments"]["delivery"])
+        self.assertEqual(air["commitments"]["material"]["evaluation"], "satisfied")
+        self.assertEqual(variants["processor"]["actions"]["commitments"]["chemistry"]["triggeredBy"],
+                         ["change.processor"])
+
+    def test_optional_actions_and_untrusted_views(self):
+        step = dict(baseline(), mode="custom", extra=["equipment"])
+        original = chain.start(CASE, step)
+        summary = original["actions"]
+        self.assertNotEqual(summary["requiredStatus"], summary["status"])
+        self.assertFalse(summary["commitments"]["equipment"]["required"])
+        self.assertEqual([t["id"] for t in summary["tasks"]], ["tool"])
+        copy = deepcopy(original)
+        copy["actions"]["tasks"].clear()
+        self.assertEqual(chain.review(chain.unpack(copy)), original)
+        del copy["actions"]
+        self.assertEqual(chain.review(chain.unpack(copy)), original)

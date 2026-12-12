@@ -10,14 +10,19 @@ from tempfile import TemporaryDirectory
 
 from playwright.sync_api import expect, sync_playwright
 
-from tests.board.check_ui import Reader, serve
+from tests.board.check_ui import Reader, download as download_file, serve
 from tests.scope.check_ui import WAIT, shot, upload, workspace
-from tests.scope.decision_ui import BLOCKED, READY, REVIEW, download
+from tests.scope.decision_ui import BLOCKED, READY, REVIEW
 from wse.records import ROOT, canonical, decode_json, load
 
 OUT = ROOT / "runs/chain"
 EXAMPLES = dict(base=READY, source=REVIEW, air=REVIEW, combined=REVIEW, withdraw=REVIEW,
                 glue=REVIEW, tested=REVIEW, refused=BLOCKED, written=READY)
+
+
+def download(page, selector):
+    # Use the shared burst-safe file helper for consecutive full and compact exports.
+    return download_file(page, selector).read_bytes()
 
 
 def field(page, name):
@@ -137,6 +142,9 @@ def evidence_and_revision(page, directory, suffix):
 def round_trip(page, report, check_cli):
     raw = download(page, "#save-order")
     full = download(page, "#export-result")
+    tasks = decode_json(download(page, "#export-actions"))
+    assert tasks == report["actions"]
+    assert {r["id"] for r in tasks["tasks"]} == {"lane", "arrival", "pack"}
     assert decode_json(raw) == report["packet"]
     exported = decode_json(full)
     for k in ("history", "packet", "ledger"):
@@ -146,7 +154,9 @@ def round_trip(page, report, check_cli):
             saved = Path(temp) / "review.json"
             saved.write_bytes(full)
             replay = subprocess.check_output([sys.executable, "-m", "wse.chain", saved])
+            compact = subprocess.check_output([sys.executable, "-m", "wse.chain", "--actions", saved])
         assert decode_json(replay) == report
+        assert decode_json(compact) == tasks
     # A damaged archive must not replace the last intact review.
     damaged = decode_json(raw)
     damaged["case"]["market"] = "A different destination"
@@ -236,6 +246,10 @@ def exercise(page, origin, offline, lang, output):
         result = report["history"][-1]
         assert result["digest"] == manifest["scenarios"][name]
         assert result["status"] == status and result["executionAuthorized"] is False
+        if name in ("air", "refused"):
+            tasks = decode_json(download(page, "#export-actions"))
+            assert tasks == report["actions"] and tasks["assessment"] == result["digest"]
+            assert [r["id"] for r in tasks["tasks"]] == [r["id"] for r in result["requests"]]
         if name == "refused":
             page.locator("#decision").evaluate("el => el.scrollIntoView({block:'start'})")
             shot(page, output, "refused-" + suffix)

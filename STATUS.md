@@ -4,7 +4,7 @@
 
 [Map and findings](research/chain/README.md) · [Standalone reader](runs/chain/phone.html?raw=true) · [Local review and agent contract](docs/CHAIN.md) · [Checks](runs/chain/README.md) · [Queue](research/chain/queue.json)
 
-A supplier change now produces a list of affected and preserved commitments with owners, evidence requests, alternatives and an export for replay. The reader illustrates separate Apple disclosures and a fictional order. An actual route requires order and transfer records. Scope selection preserves declared commitments and checks triggered by the proposed activity. The public Pages site remains the earlier release.
+A supplier change now produces a list of affected and preserved commitments with owners, evidence requests, alternatives and an export for replay. The reader illustrates separate Apple disclosures and a fictional order. A [compact export](runs/chain/actions.json) limits the work list to active requests. An [independent machine reader](research/chain/transfer/README.md) tried a desk lamp with two promises. An actual route requires order and transfer records. Scope selection preserves declared commitments and checks triggered by the proposed activity. The public Pages site remains the earlier release.
 
 ## Decision review · review branch
 

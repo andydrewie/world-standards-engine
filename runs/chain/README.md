@@ -4,6 +4,10 @@
 
 Start with [the original order](intake.json), [a proposed route change](order.json) or [a refusal after testing](change.json). All three use fictional parties. The research snapshot is dated **12 December 2026 UTC**. The modeled reviews in January 2027 and order date in February 2027 are scenario inputs. Publisher dates and planned activity dates are separate.
 
+## From decision to action
+
+[The new task list](actions.json) keeps active requests separate from the entire change history. In the [independent desk lamp exercise](../../research/chain/transfer/README.md) the air proposal changed five evidence bindings but required only two tasks. All four original assessment digests must match after adding the projection. The buyer example keeps its own additional footprint commitment.
+
 ## What the checks establish
 
 | Frozen check | Observed result on the review branch |
@@ -27,6 +31,8 @@ python -m research.chain.mp_check
 python -m wse.chain runs/chain/order.json > impact.json
 python -m wse.chain impact.json > replay.json
 cmp impact.json replay.json
+python -m wse.chain --actions impact.json > tasks.json
+cmp tasks.json runs/chain/actions.json
 ~~~
 
 The portable reader contains the evaluated snapshots, their public sources and the binary identities observed when generated. The build check re-evaluates the examples and compares their substantive results under the pinned policy. It retains the published binary IDs in the static copy. Local executions record their own binary hashes. Compare the substantive digest across platforms. The [existing Lean evaluator and evidence resolver](../../docs/CHAIN.md#who-decides) execute the rule conjunctions and dated evidence checks. This change adds no theorem about the Python mapping, freight, issuer documents or real-world fulfillment.
@@ -44,6 +50,7 @@ python -m research.chain.mp_check --validate --cache-dir /tmp/wse-mp
 
 ## Corrections retained
 
+- An initial build tried to write a raw object as a file. The builder now serializes both JSON views and checks regeneration. A browser test then timed out during consecutive full and compact downloads. It now uses the repository’s paced download helper, retaining all nine scenarios and both compact export checks in each language, width and mode.
 - [Production line and quote](../../research/chain/regressions/line.md) exposed stale consent after switching lines and an undetected gap in history. Scope changes to the line, processor or input now trigger a qualification review. The original sourcing controls retain all earlier gaps and add formula, test, notice and consent. Every digest includes the preceding digest.
 - [Carton refusal](../../research/chain/regressions/carton.json) exposed an incorrect handoff when only fiber was selected. A change to the qualified packaging now triggers chemistry even without an adhesive edit. The test restores the market field introduced after the captured failure.
 - [Two-field replay](../../research/chain/regressions/replay.json) depended on input key order. The same changes are now compared in canonical order. The baseline fixes party, market, order and shipment basis. The policy pins source receipts so a silently revised locator cannot be reused.

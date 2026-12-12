@@ -49,7 +49,7 @@
 
 [**探索供應鏈研究 →**](research/chain/README.md) · [下載互動地圖](runs/chain/phone.html?raw=true) · [在本機審查自己的訂單](http://127.0.0.1:8765/chain.html?lang=zh-Hant)
 
-用瀏覽器開啟下載的 HTML 檔。選擇階段，檢視來源與缺口，再試著更換加工廠、改走空運或撤回佐證。匯出的 JSON 列出受影響的承諾、責任角色與待補佐證。圖中各計畫及年份不同，無法追溯個別裝置。
+用瀏覽器開啟下載的 HTML 檔。選擇階段，檢視來源與缺口，再試著更換加工廠、改走空運或撤回佐證。[匯出工作清單](runs/chain/actions.json)可查受影響的承諾、負責角色與待補佐證。[檯燈訂單](research/chain/transfer/README.md)另示範相同審查方法如何用於其他產品。圖中各計畫及年份不同，無法追溯個別裝置。
 
 [台積公司公開列出 Apple、NVIDIA、AMD、Broadcom 和 Qualcomm 等客戶](research/decision/network/foundry.md)，也對設備、材料和供應商另訂條件。要求下一層供應商配合前，要先核對具體條款及適用的工作範圍。
 

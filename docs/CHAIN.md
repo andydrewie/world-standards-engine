@@ -21,6 +21,10 @@ Open [the supply workspace](http://127.0.0.1:8765/chain.html) or [繁體中文](
 
 ## Use from another program
 
+**For a purchasing team or agent**, use **Export task list** or `--actions`. The [compact example](../runs/chain/actions.json) carries the order, policy and assessment digests, both review results, affected commitments, alternatives, reopened questions, freight deltas and a bilingual `tasks` list. Read `tasks` for work to assign. Each task gives its responsible role, basis, affected commitments, reason, request and source IDs. Resolve the IDs against `--catalog` with the same policy hash. `outside` lists questions left out. Changing a binding outside scope creates no extra task.
+
+This export omits ledger passages and can still include commercially sensitive order identifiers and quotes. Keep it on approved storage. It cannot be re-imported as evidence. Use **Save review** or **Export result** for replay. A full result includes the same projection in `actions`. The engine recreates that projection from the saved inputs on every replay.
+
 The interface accepts versioned JSON. It can be called as a local subprocess without a browser. After setup run these examples from the repository root.
 
 ~~~sh
@@ -28,6 +32,7 @@ The interface accepts versioned JSON. It can be called as a local subprocess wit
 .venv/bin/python -m wse.chain runs/chain/intake.json
 .venv/bin/python -m wse.chain runs/chain/order.json > impact.json
 .venv/bin/python -m wse.chain impact.json
+.venv/bin/python -m wse.chain impact.json --actions > tasks.json
 .venv/bin/python -m wse.chain runs/chain/change.json
 ~~~
 
@@ -41,7 +46,7 @@ For a new order use the shape of [intake.json](../runs/chain/intake.json), repla
 | `checks` and `ledger` | Binding digest, fit, state, IDs of the latest visible references and affected commitments. The ledger holds source locators and the revision inputs preserve binding history. |
 | `requests` | Deduplicated action list with owner, affected commitments, missing support, basis, question and source IDs. Find fallback actions in `model.promises[].alternative`. |
 | `sourceDependencies` | Source ID → active check ID → dependent commitment IDs. Use this index when a revision is discovered. It does not automatically adopt it. |
-| `delta` and `excluded` | Differences from the prior revision, unchanged supported checks and events beyond the current cutoff. A later cutoff can reopen a conclusion. |
+| `delta` and `excluded` | Differences from the prior revision, unchanged supported checks and events beyond the current cutoff. The change log includes inactive evidence bindings. A later cutoff can reopen a conclusion. |
 | `freight` | Quantities and signed changes under declared assumptions. Money and emissions use exact decimal strings. A missing intensity leaves affected emissions unknown. |
 | `wire`, `execution`, `digest` | Authoritative evaluator input, observed binary and input hashes, and a platform-independent substantive record digest. Execution and publication permissions remain false. |
 
@@ -55,4 +60,4 @@ The model assumes a qualified supplier and a buyer who adopts the specified comp
 
 The [mapper](../wse/chain.py) in Python binds each assertion to the fixed order and relevant inputs, assembles evidence groups, selects scope and derives the action list. [Lean](../engine/Wse/BoardEvidence.lean) resolves the dated claims. [The rule evaluator](../engine/Wse/Semantics.lean) tests conjunctions of required checks for both selections. The existing proofs apply to those definitions under the recorded assumptions. They do not prove correct source interpretation, scope selection, arithmetic, completeness or real delivery. Each digest commits to the preceding assessment. Retain an external trusted copy since these files are unsigned. A full export replays its saved packet and discards rendered conclusions. Keep a trusted copy for comparison.
 
-**中文操作。** 啟動後開啟繁體中文頁面，選「測試變更」與「新增審查」。填入買賣雙方、廠區、市場、訂單、承諾、原組態及提案。選擇自動、全部或自選審查。輸入資料後，再以「登錄佐證」提供有日期及出處的審閱結果。「儲存審查」保留重算資料，「匯出結果」另含完整判讀，「開啟 JSON」可重新審查。變更市場或契約範圍應另開訂單。僅在本機使用，請勿填入個資，匯出檔未加密。審查不代表核准或發布許可。
+**中文操作。** 啟動後開啟繁體中文頁面，選「測試變更」與「新增審查」。填入買賣雙方、廠區、市場、訂單、承諾、原組態及提案。選擇自動、全部或自選審查。輸入資料後，再以「登錄佐證」提供有日期及出處的審閱結果。「匯出工作清單」僅列本次待辦、負責角色與受影響承諾。變更紀錄可含範圍外項目，請以 tasks 欄分派工作。清單無法重算。「儲存審查」保留重算資料，「匯出結果」另含完整判讀，「開啟 JSON」可重新審查。變更市場或契約範圍應另開訂單。僅在本機使用，請勿填入個資，匯出檔未加密。審查不代表核准或發布許可。

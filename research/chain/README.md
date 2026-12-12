@@ -43,7 +43,7 @@ A supplier can pass requirements to the next tier through an applicable contract
 
 The [review model](../../cases/chain/policy.json) starts from declared commitments and changed activities. Select additional checks individually or inspect the entire reviewed set. Results distinguish the order requirements from voluntary extensions, preserve unaffected conclusions and name who needs to act. A source change produces a list of potentially affected checks for review. WSE cannot infer the contents of a private contract or grant release authority.
 
-[Input and agent interface](../../docs/CHAIN.md) · [Prepared records and verification](../../runs/chain/README.md) · [Acceptance criteria](acceptance.md)
+[Example task list](../../runs/chain/actions.json) · [Independent desk lamp exercise](transfer/README.md) · [Input and agent interface](../../docs/CHAIN.md) · [Prepared records and verification](../../runs/chain/README.md) · [Acceptance criteria](acceptance.md)
 
 ## 追溯一支手機
 

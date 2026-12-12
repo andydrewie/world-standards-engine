@@ -49,7 +49,7 @@ Each workflow uses a specific set of checks and dated references. Your team conf
 
 [**Explore the illustrated research →**](research/chain/README.md) · [Download the interactive map](runs/chain/phone.html?raw=true) · [Review your own supply order locally](http://127.0.0.1:8765/chain.html)
 
-Open the downloaded HTML in a browser. Choose a stage to see the evidence and missing links. Then switch processors, change freight or withdraw a record in a fictional order. Export the affected promises, responsible roles and next evidence requests as JSON. The map spans different programs and years. No individual device is traced.
+Open the downloaded HTML in a browser. Choose a stage to see the evidence and missing links. Then switch processors, change freight or withdraw a record in a fictional order. [Export the next actions](runs/chain/actions.json) with affected promises, responsible roles and evidence requests. A separate [desk lamp order](research/chain/transfer/README.md) shows how the same checks work for a different product. The map spans different programs and years. No individual device is traced.
 
 [TSMC names Apple, NVIDIA, AMD, Broadcom and Qualcomm as customers](research/decision/network/foundry.md). It sets its own requirements for equipment, materials and suppliers. Trace which requirement reaches which activity before passing it down to another supplier.
 

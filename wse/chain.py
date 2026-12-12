@@ -208,8 +208,37 @@ def review(packet, append=None):
         history.append(answer)
     fresh["checksum"] = digest(canonical(fresh))
     return dict(packet=fresh, model=POLICY, sources=sources(), ledger=ledger, history=history,
+                actions=action_list(case, step, history[-1]),
                 limits=["reviewed-inputs-only","no-lot-inference","no-legal-clearance","no-publication",
                         "no-private-terms-inferred","no-personal-tracking"])
+
+
+def action_list(case, step, result):
+    """A projection for the receiving team. Never infer work from a change log."""
+    active, outside = {}, []
+    for key, row in result["promises"].items():
+        if row["scope"] == "outside-review":
+            outside.append(key)
+            continue
+        active[key] = {field: row[field] for field in ("required", "evaluation", "triggeredBy", "gaps")}
+        active[key]["name"] = PROMISES[key]["name"]
+        if row["gaps"]:
+            active[key]["alternative"] = PROMISES[key]["alternative"]
+    fields = "id owner ask basis sources affects state fit".split()
+    tasks = [{k: row[k] for k in fields} for row in result["requests"]]
+    freight_delta = result["freight"]
+    if freight_delta is not None:
+        freight_delta = dict(freight_delta, currency=step["freight"]["currency"],
+                             massKg=step["freight"]["massKg"], boundary="transport-legs-only")
+    return dict(version="supply-actions/1", policy=VERSION, policyHash=POLICY_HASH,
+                assessment=result["digest"], previous=result["previousDigest"],
+                case={k: case[k] for k in "entity buyer site market order item date example".split()},
+                cutoff=result["cutoff"], mode=step["mode"], languages=["en", "zh-Hant"],
+                requiredStatus=result["requiredStatus"], status=result["status"],
+                changes=result["changes"], reopened=result["delta"]["reopened"],
+                preservedChecks=result["delta"]["preserved"], commitments=active, outside=outside,
+                tasks=tasks, freight=freight_delta, executionAuthorized=result["executionAuthorized"],
+                publicationAuthorized=result["publicationAuthorized"], replayable=False)
 
 
 def start(case, step):
@@ -233,8 +262,11 @@ def submit(body):
 def unpack(data):
     """Only replay inputs. Previously rendered conclusions cannot become evidence."""
     require(isinstance(data, dict), INVALID)
+    require(data.get("version") != "supply-actions/1",
+            "Task list only. Open the saved review or full result. 此為工作清單，請開啟已儲存的審查或完整結果。")
     if "history" in data:
-        shape(data, "packet model sources ledger history limits")
+        # Older full exports did not include the derived action list.
+        shape(data, "packet model sources ledger history limits" + (" actions" if "actions" in data else ""))
         return data["packet"]
     return data
 
@@ -244,22 +276,27 @@ def main():
     cli.add_argument("--catalog", action="store_true", help="Describe the reviewed policy and source IDs")
     cli.add_argument("file", nargs="?", help="Intake, request, saved packet or exported review")
     cli.add_argument("--append", help="Path to a new revision")
+    cli.add_argument("--actions", action="store_true", help="Export current tasks and affected commitments only")
     args = cli.parse_args()
     if args.catalog:
-        if args.file or args.append:
+        if args.file or args.append or args.actions:
             cli.error("Choose a review or --catalog")
         print(json.dumps(dict(policy=POLICY, policyHash=POLICY_HASH, sources=sources()),
                          ensure_ascii=False, indent=2))
         return
     if not args.file:
         cli.error("Provide a review file or --catalog")
-    data = unpack(load(args.file))
+    try:
+        data = unpack(load(args.file))
+    except ValueError as error:
+        cli.error(str(error))
     if "checksum" in data:
         data = {"packet":data}
     if args.append:
         shape(data, "packet")
         data["step"] = load(args.append)
-    print(json.dumps(submit(data), ensure_ascii=False, indent=2))
+    report = submit(data)
+    print(json.dumps(report["actions"] if args.actions else report, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

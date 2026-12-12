@@ -61,8 +61,8 @@ function download(name, value) {
   a.download=name+".json"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 }
 function selectExample(key) {
-  const {packet,ledger,limits}=data.examples[key];
-  review={packet,ledger,limits,history:packet.steps.map(s=>data.snapshots[s.digest]),
+  const {packet,ledger,limits,actions}=data.examples[key];
+  review={packet,ledger,limits,actions,history:packet.steps.map(s=>data.snapshots[s.digest]),
           sources:data.research.sources,model:data.policy};
   example=key; stage=examples[key][2]; dirty=false;
 }
@@ -284,12 +284,14 @@ function decision(){
       ${data.policy.promises.map(promiseCard).join("")}
       ${inactive.length?`<p class="meta next">${t("Outside this review","本次範圍外")}　${goals(inactive.map(p=>p.id))}</p>`:""}
     </div>
-    <div><h3>${t("Who needs to act?","誰須採取行動？")}</h3>
+    <div><div class="row between"><h3>${t("Who needs to act?","誰須採取行動？")}</h3>
+      ${btn("export-actions",t("Export task list","匯出工作清單"),"quiet")}</div>
+      <p class="meta key">${t("Only active requests. Save the full review separately for replay.","僅列本次待辦，重算請另存完整審查。")}</p>
       ${r.requests.length ? r.requests.map(requestCard).join(""):`<p>${t("Send the brief to the order owner. Check remaining obligations and approvals before making any commitment.","將摘要交給訂單負責人。承諾前確認其餘義務及核准。")}</p>`}
       <details><summary>${t("Review history","審查歷程")} (${review.history.length})</summary>
       ${review.history.map((h,i)=>`<div class="fact"><strong>${i+1} · ${h.cutoff} · ${label(h.status)}</strong>
         <p>${t("Open requests","待處理要求")}　${h.requests.length}</p>
-        ${h.delta.changedChecks.length?`<p>${t("Changed","變更")}　${names(h.delta.changedChecks)}</p>`:""}
+        ${h.delta.changedChecks.length?`<p>${t("Changed evidence bindings, including outside scope","佐證關聯變更，含範圍外項目")}　${names(h.delta.changedChecks)}</p>`:""}
         ${h.delta.preserved.length?`<p>${t("Still supported","仍有佐證")}　${names(h.delta.preserved)}</p>`:""}
         <p class="code">${h.digest}</p></div>`).join("")}</details>
       <p class="meta">${t("Action","行動")} · ${c.date} · ${esc(c.site)}<br>${esc(c.terms)}</p>
@@ -360,6 +362,7 @@ document.addEventListener("click",async e=>{
       case "to-order": case "work-toggle": view.focus({preventScroll:true});$("#exercise").scrollIntoView();break;
       case "return-map": $("#stage-"+stage).focus();$("#diagram").scrollIntoView();break;
       case "research": download("phone-map",data.research);break;
+      case "export-actions": download("supply-actions",review.actions);break;
       case "export-result": download("supply-impact",review);break;
       case "save-order": download("supply-order",review.packet);dirty=false;decision();$("#save-order").focus({preventScroll:true});break;
       case "print": window.print();break;

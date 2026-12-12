@@ -23,3 +23,19 @@ The Python adapter binds the object and the selected edition to each record. A c
 The [synthetic ledger](../research/decision/revision/ledger.json) is a template for a single fixed plan with two evidence cutoffs. Run `.venv/bin/python -m wse.rollout LEDGER.json --trace`. Each tool needs a stable ID, site and exact build in `object`. Each event identifies its tool, check, state, reference and recorded date. An event inherits the plan's entity, intended action date, site and object unless its own site or object is specified. **Freeze the roster before mapping.** Never edit the plan in place to represent a build or site change. Use the editor to revise the scope while preserving original bindings. The batch import is a one-time mapping, not a signed archive. It binds each event to the reference edition for its recorded day.
 
 For exact reproduction run `source .venv/bin/activate`, then `python -m unittest tests.scope.test_decision`. For browser checks install Playwright and Chromium as in [CI](../.github/workflows) and run `python -m tests.scope.decision_ui`. [Research, authority and economics](../research/decision/README.md) · [XBRL processor setup](REPOSITORY_SETUP.md)
+
+### Has the equipment standard changed?
+
+After saving a current equipment review, run the optional check from the repository root.
+
+~~~sh
+.venv/bin/python -m wse.standards --latest --review PATH.json
+~~~
+
+Omit `--review PATH.json` to check the sources alone. This requests the latest stable release metadata from the US NIST OSCAL GitHub repository and downloads two public catalogs. Only the static public URLs leave your machine. For offline comparison use `--directory DIR` instead of `--latest`, with files named `nist-53-r5-oscal.json` and `nist-csf-20-oscal.json` in that directory.
+
+The [verified snapshot](../research/decision/catalog-check.json) matched NIST’s [v1.6.0](https://github.com/usnistgov/oscal-content/releases/tag/v1.6.0) on 12 December 2026 UTC. The [prior release comparison](../research/decision/prior-catalog.json) illustrates why a byte change needs interpretation. The two releases have identical text for CM-3(2), CM-4(1) and ID.RA-09. The ID.RA-09 control object changed how risk-party and example metadata are marked. The full file, control object and statement text each have their own digest.
+
+A nonzero exit requires source review. Inspect `reviewChecks`, the affected evidence references and the control comparison. The SP 800-53 catalog feeds the isolated-test question. CSF feeds build integrity. Recovery is an additional WSE precaution. A missing or different file conservatively reopens its mapped source checks, even if selected sentences match. Unknown metadata requires checking both sources. Confirm edition, external context, adoption and effective dates before accepting any revision. The checker cannot automatically amend the interpretation, discover every later publication or change a preserved decision. It covers only the modern equipment reference set.
+
+設備案件另可執行上方指令，查核 NIST 公開目錄。只下載公開資料，案件檔留在本機。檔案變動或無法取得時，請複核受影響的項目。系統不會因此自動改寫規則或過往判定。

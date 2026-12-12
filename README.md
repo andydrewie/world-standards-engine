@@ -33,6 +33,8 @@ Open [the local workspace](http://127.0.0.1:8765/decision.html). Start blank or 
 
 Each workflow uses three specified checks. WSE selects dated references for the review. Your team confirms which requirements bind the action and whether the evidence is genuine. A pass sends the packet to the accountable reviewer. [Review rules and editions](cases/decision/policy.json) · [Operating guide](docs/DECISION.md)
 
+**Did the standard change?** [Check NIST’s latest published catalogs](docs/DECISION.md#has-the-equipment-standard-changed) against the equipment review. The v1.5.0 and v1.6.0 files differed. All three mapped statements kept the same text. The checker separates a changed file from a changed requirement and identifies which records need review.
+
 ## Would an earlier warning have mattered?
 
 We reconstructed three decisions using information public before a disruption, a disputed design input and a missed project milestone. Four fresh agents reviewed masked packets. All reached the same hold decisions. An independent machine reviewer scored **27/30** for the public information alone and **30/30** with WSE’s checks. The difference was in the reasoning and follow-up actions. The six-tool exercise above was a tie at **18/18**.

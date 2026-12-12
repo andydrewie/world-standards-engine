@@ -1,0 +1,32 @@
+{
+  "nist-53-r5-oscal": {
+    "fileSha256": "64ca6b4161de51ab6af098a7d101d326f14c95e1abf721396cd8a049e8115eeb",
+    "version": "5.2.0",
+    "controls": {
+      "cm-3.2": {
+        "check": "isolate",
+        "statement": "cm-3.2_smt",
+        "textSha256": "f9eca0ddd0a6a2d83fbcb02a61aad65846cd766f042638c3f250613d704a9e0c",
+        "controlSha256": "698539dc7b4cc365567920c81466d8898c21db838416bbed1b326ea1f2c47dbd"
+      },
+      "cm-4.1": {
+        "check": "isolate",
+        "statement": "cm-4.1_smt",
+        "textSha256": "c1a53072f3e94a3de721d2b6d9d1e64c3f7b87a2dac622df9bd3ad41042692b8",
+        "controlSha256": "aa1f6a78cb33966d9aff8e8a994fdaae6f48ed4cd62a9149e133cb33bd3e4dc8"
+      }
+    }
+  },
+  "nist-csf-20-oscal": {
+    "fileSha256": "0ac12904a4bcd877ec91be8e7ddc27278c88b0088c7db77d60ee24918e2563e2",
+    "version": "1.2.1",
+    "controls": {
+      "ID.RA-09": {
+        "check": "integrity",
+        "statement": "ID.RA-09_statement",
+        "textSha256": "58cc0efc4d1e00b0488ec81f207f953ea941aeb650e6c57c9acc438b4cfbb867",
+        "controlSha256": "23f2bdd349558ccd72e900a076a839ef3858952b61a83e4a498dbacb4ffb3369"
+      }
+    }
+  }
+}

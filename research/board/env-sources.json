@@ -1,0 +1,502 @@
+{
+  "version": "1.0",
+  "retrievedZone": "Asia/Taipei",
+  "selection": "UTF-8 CSV via csv.DictReader. Record numbers count parsed data rows after the header, starting at one. Retain the selected original fields only. The SHA-256 refers to the complete download.",
+  "terms": "Ministry of Environment, Environmental Management Administration and MOEA Industrial Development Administration • Government Open Data License v1.0 https://data.gov.tw/license • WSE selections, labels and analysis • listed third-party rights retained",
+  "datasets": {
+    "EIA_P_03": {
+      "source": {
+        "url": "https://data.gov.tw/dataset/151829",
+        "locator": "環境影響評估書件資料",
+        "retrieved": "2026-12-12",
+        "sha256": "62b38ebede541663d8627ba831d209a0d40488458341077323826daa9144f107",
+        "rights": "Ministry of Environment, Taiwan • Government Open Data License v1.0 • selected facts and WSE analysis"
+      },
+      "bytes": 336582,
+      "retrievedUtc": "2026-12-11T23:51:50.160816+00:00",
+      "rows": 1000,
+      "selected": [
+        {
+          "row": 1,
+          "fields": {
+            "title": "台灣積體電路製造股份有限公司竹南先進封測廠建廠計畫環境影響說明書",
+            "developer": "台灣積體電路製造股份有限公司",
+            "docdate": "2025-05-13",
+            "adminorg": "苗栗縣",
+            "docno": "1080051F",
+            "county": "苗栗縣",
+            "devcate": "工廠之設立",
+            "basearea": "14.32",
+            "devsize": "14.32",
+            "devsizeunit": "公頃",
+            "examconc": "通過環境影響評估審查",
+            "devadminorg": "苗栗縣政府工商發展處",
+            "hcodlist": "1080051F;",
+            "sensiarea": "74.11.國家風景區或其他風景特定區",
+            "sensistate": "未知",
+            "prodoc": "",
+            "countycode": ""
+          }
+        },
+        {
+          "row": 9,
+          "fields": {
+            "title": "和平水泥廠計畫環境影響說明書第5次環境影響差異分析報告",
+            "developer": "台灣水泥股份有限公司",
+            "docdate": "2025-06-30",
+            "adminorg": "花蓮縣",
+            "docno": "1140013P",
+            "county": "花蓮縣",
+            "devcate": "",
+            "basearea": "0",
+            "devsize": "0",
+            "devsizeunit": "公頃",
+            "examconc": "審查中",
+            "devadminorg": "花蓮縣政府",
+            "hcodlist": "1140013P;1140013P;1140013P;1140013P;1140013P;1140013P;1140013P;",
+            "sensiarea": "",
+            "sensistate": "",
+            "prodoc": "",
+            "countycode": ""
+          }
+        }
+      ]
+    },
+    "EIA_P_10": {
+      "source": {
+        "url": "https://data.gov.tw/dataset/151834",
+        "locator": "環評主管機關受理審查之環境影響說明書",
+        "retrieved": "2026-12-12",
+        "sha256": "8812b0b5b0da2293522a909b489819cd467dbbbe54b04d8e7fd39eaf7d84d48c",
+        "rights": "Ministry of Environment, Taiwan • Government Open Data License v1.0 • selected facts and WSE analysis"
+      },
+      "bytes": 256485,
+      "retrievedUtc": "2026-12-11T23:51:53.810540+00:00",
+      "rows": 1000,
+      "selected": [
+        {
+          "row": 448,
+          "fields": {
+            "docno": "1080051F",
+            "examorg": "苗栗縣",
+            "baseloc": "苗栗縣",
+            "doctype": "說明書",
+            "developtype": "工廠之設立",
+            "title": "台灣積體電路製造股份有限公司竹南先進封測廠建廠計畫環境影響說明書",
+            "developer": "台灣積體電路製造股份有限公司",
+            "adminorg": "苗栗縣政府工商發展處",
+            "examprogress": "通過環境影響評估審查",
+            "supervisoryauthoritycode": "376450000A",
+            "basearea": "14.32",
+            "paymentdate": "2019-03-12"
+          }
+        },
+        {
+          "row": 543,
+          "fields": {
+            "docno": "1060811A",
+            "examorg": "環境部",
+            "baseloc": "雲林縣",
+            "doctype": "說明書",
+            "developtype": "供水、抽水或引水工程之開發",
+            "title": "麥寮海水淡化廠新建工程環境影響說明書",
+            "developer": "台塑石化股份有限公司等15家公司",
+            "adminorg": "經濟部",
+            "examprogress": "通過環境影響評估審查",
+            "supervisoryauthoritycode": "A23000000I",
+            "basearea": "3.3",
+            "paymentdate": "2017-09-15"
+          }
+        }
+      ]
+    },
+    "EIA_P_13": {
+      "source": {
+        "url": "https://data.gov.tw/dataset/151836",
+        "locator": "環評主管機關受理審查之環境影響差異分析報告",
+        "retrieved": "2026-12-12",
+        "sha256": "7c06fe949c4838c545beee943ab63864a7b12ffc4c6775df4523614d64d45c4c",
+        "rights": "Ministry of Environment, Taiwan • Government Open Data License v1.0 • selected facts and WSE analysis"
+      },
+      "bytes": 254659,
+      "retrievedUtc": "2026-12-11T23:51:55.081405+00:00",
+      "rows": 1000,
+      "selected": [
+        {
+          "row": 368,
+          "fields": {
+            "docno": "1090013P",
+            "examorg": "花蓮縣",
+            "baseloc": "花蓮縣",
+            "doctype": "差異分析報告",
+            "developtype": "",
+            "title": "和平水泥廠計畫環境影響說明書第四次環境影響差異分析報告",
+            "developer": "臺灣水泥股份有限公司",
+            "adminorg": "花蓮縣政府觀光處",
+            "examprogress": "審核修正通過",
+            "supervisoryauthoritycode": "376550000A",
+            "basearea": "0",
+            "paymentdate": "2020-01-08"
+          }
+        }
+      ]
+    },
+    "EIA_P_14": {
+      "source": {
+        "url": "https://data.gov.tw/dataset/151837",
+        "locator": "環評主管機關受理審查之變更內容對照表",
+        "retrieved": "2026-12-12",
+        "sha256": "ef4dcf0df712ffde9ec5c4cb5fa473aeb69f025cb19959d706717312c986da7d",
+        "rights": "Ministry of Environment, Taiwan • Government Open Data License v1.0 • selected facts and WSE analysis"
+      },
+      "bytes": 280308,
+      "retrievedUtc": "2026-12-11T23:51:51.446404+00:00",
+      "rows": 1000,
+      "selected": [
+        {
+          "row": 111,
+          "fields": {
+            "docno": "1130034F",
+            "examorg": "苗栗縣",
+            "baseloc": "苗栗縣",
+            "doctype": "變更內容對照表",
+            "developtype": "",
+            "title": "台灣積體電路製造股份有限公司竹南先進封測廠建廠計畫環境影響說明書變更內容對照表",
+            "developer": "台灣積體電路製造股份有限公司",
+            "adminorg": "國家科學及技術委員會",
+            "examprogress": "審核修正通過",
+            "supervisoryauthoritycode": "376450000A",
+            "basearea": "0",
+            "paymentdate": "2023-12-26"
+          }
+        },
+        {
+          "row": 309,
+          "fields": {
+            "docno": "1110504A",
+            "examorg": "環境部",
+            "baseloc": "雲林縣",
+            "doctype": "變更內容對照表",
+            "developtype": "",
+            "title": "六輕四期擴建計畫環境影響說明書變更內容對照表（T504儲槽儲存物質調整）",
+            "developer": "台塑石化股份有限公司",
+            "adminorg": "經濟部工業局",
+            "examprogress": "審核修正通過",
+            "supervisoryauthoritycode": "A23000000I",
+            "basearea": "0",
+            "paymentdate": "2022-04-29"
+          }
+        }
+      ]
+    },
+    "DOC_P_15": {
+      "source": {
+        "url": "https://data.gov.tw/dataset/34106",
+        "locator": "DOC_P_15 • 污染源裁處資訊",
+        "retrieved": "2026-12-12",
+        "sha256": "8aeda71d4fa34c4405b07c626f5bef7962c0e67118d82ed4208ffa4249c7f584",
+        "rights": "Ministry of Environment, Taiwan • Government Open Data License v1.0 • selected facts and WSE analysis"
+      },
+      "bytes": 93577,
+      "retrievedUtc": "2026-12-11T23:51:57.165597+00:00",
+      "rows": 195,
+      "selected": [
+        {
+          "row": 65,
+          "fields": {
+            "actor_name": "台塑石化股份有限公司",
+            "control_id": "P5805146",
+            "penalty_date": "20161125",
+            "case_name": "六輕四期擴建計畫(灰塘三)違反環評法案",
+            "openinfor": "灰塘三已填埋麥寮港航道浚深之砂方，並覆以副產石灰定砂，其填埋物質及使用狀況，與「六輕四期擴建計畫變更環境影響差異分析報告」第3-95頁、「六輕四期擴建計畫環境影響說明書變更內容對照表（灰塘之變更）」第I頁及第15頁所載內容明顯不符。 ",
+            "transgress_law": "環評法",
+            "fine": "600000",
+            "illegal_dollar": "0",
+            "is_appeal": "是",
+            "appeal_results": "原處分撤銷",
+            "is_litigation": "否",
+            "litigation_results": "-",
+            "is_improve": "是"
+          }
+        },
+        {
+          "row": 97,
+          "fields": {
+            "actor_name": "台塑石化股份有限公司",
+            "control_id": "P5805146",
+            "penalty_date": "20180205",
+            "case_name": "六輕四期擴建計畫環境影響說明書案違反環評法案(灰塘三限改未完成)",
+            "openinfor": "本署於106年9月27日執行環評監督，發現開發單位辦理六輕四期擴建計畫，將麥寮港航道浚深之砂方填埋於灰塘三用地，並於其上覆蓋副產石灰，其填埋物質及使用狀況與「六輕四期擴建計畫變更環境影響差異分析報告」「六輕四期擴建計畫環境影響說明書變更內容對照表（灰塘之變更）」所載內容不符。 ",
+            "transgress_law": "環評法",
+            "fine": "1200000",
+            "illegal_dollar": "0",
+            "is_appeal": "否",
+            "appeal_results": "-",
+            "is_litigation": "否",
+            "litigation_results": "-",
+            "is_improve": "是"
+          }
+        },
+        {
+          "row": 103,
+          "fields": {
+            "actor_name": "台塑石化公司",
+            "control_id": "P5802430",
+            "penalty_date": "20180525",
+            "case_name": "台塑石化公司辦理六輕四期擴建計畫違反環評法案（粒狀污染物超過環評限值",
+            "openinfor": "於該公司之鍋爐汽電共生程序(Ｍ11)排放管道採樣檢測結果，粒狀污染物(TSP)濃度29mg/Nm3，業已超過環境影響評估加嚴限值(23mg/Nm3)及雲林縣電力設施空氣污染物排放標準(15mg/Nm3)。",
+            "transgress_law": "環評法",
+            "fine": "800000",
+            "illegal_dollar": "0",
+            "is_appeal": "是",
+            "appeal_results": "訴願駁回",
+            "is_litigation": "是",
+            "litigation_results": "原告之訴駁回",
+            "is_improve": "是"
+          }
+        },
+        {
+          "row": 156,
+          "fields": {
+            "actor_name": "台塑石化股份有限公司",
+            "control_id": "P5805146",
+            "penalty_date": "20210708",
+            "case_name": "六輕四期擴建計畫（六輕廠區工安事件環境監測與蒐證方法之因應對策）違反環評法案",
+            "openinfor": "貴公司煉製二廠109年7月15日工安事件執行環境監測與蒐證，放流水未依本署公告「事業放流水採樣方法(NIEA109.52B )」規定進行採樣檢測，與「六輕廠區工安事件環境監測與蒐證方法之因應對策」所載內容不符。",
+            "transgress_law": "環評法",
+            "fine": "600000",
+            "illegal_dollar": "0",
+            "is_appeal": "是",
+            "appeal_results": "訴願駁回",
+            "is_litigation": "否",
+            "litigation_results": "-",
+            "is_improve": "改善中"
+          }
+        }
+      ],
+      "penaltyDateBounds": [
+        "20150323",
+        "20231212"
+      ]
+    },
+    "EMS_P_46": {
+      "source": {
+        "url": "https://data.gov.tw/dataset/34101",
+        "locator": "EMS_P_46 • 列管事業污染源裁處資料",
+        "retrieved": "2026-12-12",
+        "sha256": "db661c7a012f32c8edd62abec167077c4e07494299e2b10f2a3b9e31b1ba6d1f",
+        "rights": "Ministry of Environment, Taiwan • Government Open Data License v1.0 • selected facts and WSE analysis"
+      },
+      "bytes": 883447,
+      "retrievedUtc": "2026-12-11T23:50:41.713119+00:00",
+      "rows": 1000,
+      "selected": [
+        {
+          "row": 594,
+          "fields": {
+            "ems_no": "E5600841",
+            "fac_name": "中國鋼鐵股份有限公司",
+            "county_name": "高雄市",
+            "document_no": "20-115-100018",
+            "transgress_date": "2026-05-29",
+            "transgress_law": "空氣污染防制法第23條第1項",
+            "penalty_money": "330000",
+            "penalty_date": "2026-10-14",
+            "ispetition": "0",
+            "petition_results": "",
+            "appeal_or_rescind": "",
+            "transgress_name": "中國鋼鐵股份有限公司",
+            "openinfor": "貴公司位於本市小港區中鋼路1號，領有固定污染源操作許可證鐵初級熔煉/燒結程序(MS5)製程，許可證號高市環局空操許證字第E0123-09號)，經本局於115年5月29日稽查貴公司MS5製程，該製程燒結機(ES51)產生之廢氣經靜電集塵器(AS51)處理後，應密閉收集至脫硝設備(AS53)處理廢氣，惟發現密閉收集管線有有破損致廢氣排放至大氣中，已違反空氣污染防制法第23條第1項規定。",
+            "ban": "30414175",
+            "subject": "罰鍰新臺幣330000元整。限改日期：115年11月15日。處環境講習2小時整。",
+            "gist_define": "違反「空氣污染防制法」第23條第1項規定，並依「空氣污染防制法」第62條第1項第4款規定裁處。依環境教育法第23條第2款之規定裁處環境講習",
+            "improve_deadline": "2026-11-15",
+            "is_improve": "已改善完成",
+            "paymentstate": "無分期已繳清"
+          }
+        }
+      ],
+      "penaltyDateBounds": [
+        "2026-07-01",
+        "2026-11-20"
+      ]
+    },
+    "MOEA_6569": {
+      "source": {
+        "url": "https://serv.gcis.nat.gov.tw/RDownLoad/Data/statistical/%E7%94%9F%E7%94%A2%E4%B8%AD%E5%B7%A5%E5%BB%A0%E6%B8%85%E5%86%8A.zip",
+        "locator": "MOEA IDA dataset 6569 • zip member 11510.csv • 101,527 data rows after the header",
+        "retrieved": "2026-12-12",
+        "sha256": "9dac3034b10334ffeefe1034c0118eaa374068130309f869940c515184a9ef6e",
+        "rights": "經濟部產業發展署 2026 登記工廠名錄 6569 • 11510.csv • 2026-12-12 snapshot • Open Government Data License v1.0 https://data.gov.tw/license • WSE projection",
+        "retrievedUtc": "2026-12-11T23:51:30+00:00",
+        "bytes": 6283491
+      },
+      "bytes": 6283491,
+      "retrievedUtc": "2026-12-11T23:51:30+00:00",
+      "rows": 101527,
+      "selected": [
+        {
+          "row": 70586,
+          "fields": {
+            "工廠名稱": "台塑石化股份有限公司麥寮一廠",
+            "工廠登記編號": "99653002",
+            "工廠市鎮鄉村里": "雲林縣麥寮鄉中興村",
+            "統一編號": "86522210",
+            "工廠登記狀態": "生產中"
+          }
+        },
+        {
+          "row": 70587,
+          "fields": {
+            "工廠名稱": "台塑石化股份有限公司麥寮三廠",
+            "工廠登記編號": "99653758",
+            "工廠市鎮鄉村里": "雲林縣麥寮鄉中興村",
+            "統一編號": "86522210",
+            "工廠登記狀態": "生產中"
+          }
+        },
+        {
+          "row": 70588,
+          "fields": {
+            "工廠名稱": "台塑石化股份有限公司麥寮二廠",
+            "工廠登記編號": "99653759",
+            "工廠市鎮鄉村里": "雲林縣麥寮鄉",
+            "統一編號": "86522210",
+            "工廠登記狀態": "生產中"
+          }
+        },
+        {
+          "row": 94420,
+          "fields": {
+            "工廠名稱": "台灣積體電路製造股份有限公司先進封測六B廠",
+            "工廠登記編號": "95O00098",
+            "工廠市鎮鄉村里": "苗栗縣竹南鎮",
+            "統一編號": "22099131",
+            "工廠登記狀態": "生產中"
+          }
+        },
+        {
+          "row": 94421,
+          "fields": {
+            "工廠名稱": "台灣積體電路製造股份有限公司先進封測六廠",
+            "工廠登記編號": "95M00098",
+            "工廠市鎮鄉村里": "苗栗縣竹南鎮",
+            "統一編號": "22099131",
+            "工廠登記狀態": "生產中"
+          }
+        },
+        {
+          "row": 95274,
+          "fields": {
+            "工廠名稱": "台灣水泥股份有限公司和平分公司和平廠",
+            "工廠登記編號": "99666610",
+            "工廠市鎮鄉村里": "花蓮縣秀林鄉和平村",
+            "統一編號": "70749465",
+            "工廠登記狀態": "生產中"
+          }
+        }
+      ],
+      "member": "11510.csv"
+    }
+  },
+  "support": {
+    "catalog": {
+      "url": "https://data.gov.tw/datasets/export/csv?type=dataset",
+      "locator": "National metadata CSV • dataset numbers in datasets • unmodified CSV resources",
+      "retrieved": "2026-12-12",
+      "sha256": "50f17c1888b335727c272555a4be4a1975b6538fb5480c4d96ed5616310d0263",
+      "rights": "Taiwan Open Data Platform • dataset metadata only • https://data.gov.tw/license"
+    },
+    "minutesIndex": {
+      "url": "https://data.gov.tw/dataset/34913",
+      "locator": "STAT_P_30 • 六輕相關計畫環評監督委員會會議紀錄",
+      "retrieved": "2026-12-12",
+      "sha256": "02a28da44e7d7ac30aa9d45ed5baec56ae8420ab97c0d701fa256fd5765fbea1",
+      "rights": "Ministry of Environment, Taiwan • Government Open Data License v1.0 • selected facts and WSE analysis"
+    },
+    "moenvRights": {
+      "url": "https://www.moenv.gov.tw/Page/7CED63B63DB9E5DF",
+      "locator": "環境部政府網站資料開放宣告",
+      "retrieved": "2026-12-12",
+      "sha256": "4226c51584b6eca9ebff11eaa2b0f72ce147ae3468c519ab15d8da03ef525e37",
+      "rights": "MOENV terms • reference only"
+    },
+    "actHistory": {
+      "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=O0090001",
+      "locator": "EIA Act history • entries 1–6, authority succession in 5",
+      "retrieved": "2026-12-12",
+      "sha256": "720ece6c2e0740906a42ff4f8248af744da5e4059c00d14be1ef81a777fef009",
+      "rights": "Taiwan MOJ Laws & Regulations Database • official Chinese law cited by article • WSE paraphrase"
+    },
+    "rulesHistory": {
+      "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=O0090002",
+      "locator": "EIA Rules history • entries 7–12",
+      "retrieved": "2026-12-12",
+      "sha256": "89bed1ce6e6056aef7b1a7c02c5d4fb7df4c0e45f402f013e3f0e15301c4a33b",
+      "rights": "Taiwan MOJ Laws & Regulations Database • official Chinese law cited by article • WSE paraphrase"
+    },
+    "commencement": {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030133",
+      "locator": "中央法規標準法 • Art 13",
+      "retrieved": "2026-12-12",
+      "sha256": "cd3d9b6563e971f0b5e43f0c9cd12e165863a9093de1affd37c4f71c5107063d",
+      "rights": "Taiwan MOJ Laws & Regulations Database • official Chinese law cited by article • WSE paraphrase"
+    },
+    "airHistory": {
+      "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=O0020001",
+      "locator": "Air Pollution Control Act history",
+      "retrieved": "2026-12-12",
+      "sha256": "1b759cfea491b489639bbe77936ab7ec02a7221d5313b609902aee48cdc79287",
+      "rights": "Taiwan MOJ Laws & Regulations Database • official Chinese law cited by article • WSE paraphrase"
+    },
+    "tcc": {
+      "url": "https://media.taiwancement.com/web_tcc/comm/pdf/Sustainability_Report/2025/EN/TCC%202025%20Sustainability%20Report.pdf",
+      "locator": "TCC 2025 Sustainability Report • Aug 2026 • PDF pp.112, 116",
+      "retrieved": "2026-12-12",
+      "sha256": "d7d38d9f6fedb3624e431ab61bcb575fd32773d4f0a0d89a6e876a39f2462b42",
+      "rights": "TCC Group Holdings • issuer copyright retained • facts only"
+    },
+    "fpcc": {
+      "url": "https://fpcc-esg.com/upload/files/f_260811122342.pdf",
+      "locator": "FPCC 2025 Sustainability Report • Aug 2026 • PDF pp.9, 40, 69, 72, 116",
+      "retrieved": "2026-12-12",
+      "sha256": "3ec897714f5df15b145683d2c4bb029f93fdc3be51da282a6d072f6157d39538",
+      "rights": "Formosa Petrochemical • issuer copyright retained • facts only"
+    },
+    "emaDispositions": {
+      "url": "https://data.moenv.gov.tw/dataset/detail/doc_p_15",
+      "locator": "DOC_P_15 • dictionary • update 2026-11-12",
+      "retrieved": "2026-12-12",
+      "sha256": "5103ed0b89600dd285a98a90483698757b4ac787e3cb5b6e254b4681e9326535",
+      "rights": "Ministry of Environment, Taiwan • Government Open Data License v1.0 • selected facts and WSE analysis"
+    },
+    "moenvUpdates": {
+      "url": "https://oaout.moenv.gov.tw/law/",
+      "locator": "MOENV Laws and Regulations • latest 10 entries • Dec 1–10 2026",
+      "retrieved": "2026-12-12",
+      "sha256": "f562c94dcd8f295f89ea809e0b71719e20f2a8e116d4377501d67d13efe51bac",
+      "rights": "Taiwan MOENV • legal metadata only"
+    },
+    "moenvStatutes": {
+      "url": "https://oaout.moenv.gov.tw/law/index.aspx?LawType=04",
+      "locator": "MOENV Laws and Regulations • 法律 • six-month list",
+      "retrieved": "2026-12-12",
+      "sha256": "9e41e88cf226772f789f8e23083dcb3f3e7c8a477c2d9bddc71b519b70f7ae6c",
+      "rights": "Taiwan MOENV • legal metadata only"
+    },
+    "moenvRegulations": {
+      "url": "https://oaout.moenv.gov.tw/law/index.aspx?LawType=07",
+      "locator": "MOENV Laws and Regulations • 法規命令 • latest records",
+      "retrieved": "2026-12-12",
+      "sha256": "08973543ef0b0a6da8cec77adf539207759afdbaee5eac1570844420b163a52e",
+      "rights": "Taiwan MOENV • legal metadata only"
+    },
+    "educationHistory": {
+      "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=O0120001",
+      "locator": "環境教育法 • 2017-11-29 amendment of Art 23",
+      "retrieved": "2026-12-12",
+      "sha256": "22e90c131aa33174c1de79244dc306cc38b35b550a1be7b2320cc7598afe1c11",
+      "rights": "Taiwan MOJ Laws & Regulations Database • official Chinese law cited by article • WSE paraphrase"
+    }
+  }
+}

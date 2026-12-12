@@ -4,6 +4,7 @@ import unittest
 from unittest.mock import patch
 
 from wse.board import assess, evidence, example, reopen, step
+from wse.board_brief import brief
 from wse.records import canonical, decode_json
 
 
@@ -150,6 +151,21 @@ class History(unittest.TestCase):
             mutator(altered)
             with self.assertRaises(ValueError):
                 reopen(altered)
+
+    def test_boundary_brief_survives_canonical_save_order(self):
+        # Unresolved scope displays several original inputs. JSON object
+        # insertion order must have no effect on the exported review text.
+        for family in ("bank", "rights"):
+            p = example(family)
+            p["jurisdiction"] = "XX"
+            for opt in p["options"]:
+                opt["inputs"] = dict(sorted(opt["inputs"].items(), reverse=True))
+            doc = step(None, dict(type="create", proposal=p))
+            saved = reopen(decode_json(canonical(doc)))
+            self.assertEqual(doc, saved)
+            for lang in ("en", "zh-Hant"):
+                with self.subTest(family=family, language=lang):
+                    self.assertEqual(brief(doc, lang), brief(saved, lang))
 
     def test_cross_host_replay_retains_receipt_and_checks_meaning(self):
         def other_host(*args, **kwargs):

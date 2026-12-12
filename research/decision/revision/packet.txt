@@ -1,0 +1,55 @@
+Work independently, using only this packet. Do not use tools, code, files, or outside sources.
+
+Assess a synthetic Taiwan production rollout for TW-042 (fictional operator). All attestations concern a planned handoff on 2026-10-19. Tool and record labels are masked. Assess what was known by the end of day A (2026-10-14) and day B (2026-10-16), Taiwan local time.
+
+Each tool requires isolate, integrity and recovery. At each cutoff, consider each tool and check separately. Ignore later records. If no records remain, the check is missing. Otherwise use every record from the latest remaining date for that check on that tool. Never fall back to an earlier date. References and row order have no precedence.
+
+If any selected record has the wrong site or build, is withdrawn or says unknown, or if both yes and no occur among selected records, the check is unresolved. Otherwise yes passes and no fails.
+
+Any failed check makes the tool blocked, even if another check is unresolved or missing. With no failure, any unresolved or missing check means review. Three passes mean ready for handoff.
+
+Return only one JSON object, keyed by the six tool IDs. Give each tool an array of three items in order.
+1. Its status at A, exactly ready, review or blocked.
+2. Its status at B, using the same labels.
+3. An array of all check names whose state or site/build fit differs between A and B, even if the tool status stays the same. Count a missing check becoming present. Ignore date or reference changes alone. Use [] for no changes.
+
+Each heading gives tool ID, expected site and expected build. Each line lists reference, recorded date, check and state. Records inherit the expected site and build unless an override appears on that line.
+
+WaferMap-21  Hsinchu  WM231
+R81 2026-10-12 isolate yes
+R13 2026-10-12 recovery no site=Taoyuan
+R50 2026-10-14 integrity yes
+R32 2026-10-14 integrity no
+R44 2026-10-15 integrity yes
+R67 2026-10-16 recovery yes
+
+ReelTrack-8  Taoyuan  RT44
+R92 2026-10-12 integrity yes
+R16 2026-10-13 isolate yes
+R35 2026-10-14 recovery yes
+R71 2026-10-17 integrity no
+
+ProbeLog-3  Taichung  PL85
+R84 2026-10-12 integrity yes
+R57 2026-10-12 recovery yes
+R93 2026-10-13 isolate yes
+R42 2026-10-15 isolate no
+R24 2026-10-16 integrity withdrawn
+
+TrayCount-16  Chiayi  TC113
+R73 2026-10-12 isolate yes
+R11 2026-10-13 recovery yes
+R45 2026-10-14 integrity yes
+R62 2026-10-16 recovery yes build=TC112
+
+BinSort-7  Kaohsiung  BS76
+R58 2026-10-12 integrity no
+R76 2026-10-13 isolate unknown
+R91 2026-10-14 recovery yes
+R37 2026-10-15 integrity yes
+
+EtchQueue-34  Tainan  EQ12
+R21 2026-10-12 recovery no
+R89 2026-10-13 integrity yes
+R64 2026-10-15 isolate yes
+R39 2026-10-16 integrity yes

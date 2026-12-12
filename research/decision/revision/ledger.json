@@ -1,0 +1,47 @@
+{
+  "dates": ["2026-10-14", "2026-10-16"],
+  "date": "2026-10-19",
+  "entity": "TW-042 (fictional operator)",
+  "tools": [
+    {"id": "WaferMap-21", "site": "Hsinchu", "object": "WM231"},
+    {"id": "ReelTrack-8", "site": "Taoyuan", "object": "RT44"},
+    {"id": "ProbeLog-3", "site": "Taichung", "object": "PL85"},
+    {"id": "TrayCount-16", "site": "Chiayi", "object": "TC113"},
+    {"id": "BinSort-7", "site": "Kaohsiung", "object": "BS76"},
+    {"id": "EtchQueue-34", "site": "Tainan", "object": "EQ12"}
+  ],
+  "events": [
+    {"tool": "WaferMap-21", "key": "isolate", "state": "yes", "ref": "R81", "recorded": "2026-10-12"},
+    {"tool": "WaferMap-21", "key": "recovery", "state": "no", "ref": "R13", "recorded": "2026-10-12", "site": "Taoyuan"},
+    {"tool": "WaferMap-21", "key": "integrity", "state": "yes", "ref": "R50", "recorded": "2026-10-14"},
+    {"tool": "WaferMap-21", "key": "integrity", "state": "no", "ref": "R32", "recorded": "2026-10-14"},
+    {"tool": "WaferMap-21", "key": "integrity", "state": "yes", "ref": "R44", "recorded": "2026-10-15"},
+    {"tool": "WaferMap-21", "key": "recovery", "state": "yes", "ref": "R67", "recorded": "2026-10-16"},
+
+    {"tool": "ReelTrack-8", "key": "integrity", "state": "yes", "ref": "R92", "recorded": "2026-10-12"},
+    {"tool": "ReelTrack-8", "key": "isolate", "state": "yes", "ref": "R16", "recorded": "2026-10-13"},
+    {"tool": "ReelTrack-8", "key": "recovery", "state": "yes", "ref": "R35", "recorded": "2026-10-14"},
+    {"tool": "ReelTrack-8", "key": "integrity", "state": "no", "ref": "R71", "recorded": "2026-10-17"},
+
+    {"tool": "ProbeLog-3", "key": "integrity", "state": "yes", "ref": "R84", "recorded": "2026-10-12"},
+    {"tool": "ProbeLog-3", "key": "recovery", "state": "yes", "ref": "R57", "recorded": "2026-10-12"},
+    {"tool": "ProbeLog-3", "key": "isolate", "state": "yes", "ref": "R93", "recorded": "2026-10-13"},
+    {"tool": "ProbeLog-3", "key": "isolate", "state": "no", "ref": "R42", "recorded": "2026-10-15"},
+    {"tool": "ProbeLog-3", "key": "integrity", "state": "withdrawn", "ref": "R24", "recorded": "2026-10-16"},
+
+    {"tool": "TrayCount-16", "key": "isolate", "state": "yes", "ref": "R73", "recorded": "2026-10-12"},
+    {"tool": "TrayCount-16", "key": "recovery", "state": "yes", "ref": "R11", "recorded": "2026-10-13"},
+    {"tool": "TrayCount-16", "key": "integrity", "state": "yes", "ref": "R45", "recorded": "2026-10-14"},
+    {"tool": "TrayCount-16", "key": "recovery", "state": "yes", "ref": "R62", "recorded": "2026-10-16", "object": "TC112"},
+
+    {"tool": "BinSort-7", "key": "integrity", "state": "no", "ref": "R58", "recorded": "2026-10-12"},
+    {"tool": "BinSort-7", "key": "isolate", "state": "unknown", "ref": "R76", "recorded": "2026-10-13"},
+    {"tool": "BinSort-7", "key": "recovery", "state": "yes", "ref": "R91", "recorded": "2026-10-14"},
+    {"tool": "BinSort-7", "key": "integrity", "state": "yes", "ref": "R37", "recorded": "2026-10-15"},
+
+    {"tool": "EtchQueue-34", "key": "recovery", "state": "no", "ref": "R21", "recorded": "2026-10-12"},
+    {"tool": "EtchQueue-34", "key": "integrity", "state": "yes", "ref": "R89", "recorded": "2026-10-13"},
+    {"tool": "EtchQueue-34", "key": "isolate", "state": "yes", "ref": "R64", "recorded": "2026-10-15"},
+    {"tool": "EtchQueue-34", "key": "integrity", "state": "yes", "ref": "R39", "recorded": "2026-10-16"}
+  ]
+}

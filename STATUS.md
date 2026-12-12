@@ -1,5 +1,9 @@
 # Execution status
 
+## Proposal team · integration on codex/commitment
+
+[Scope](research/commitment/contract.md) · [Queue](research/commitment/queue.json) · [Frozen controls](tests/commitment/challenges.md). The earlier releases below retain their own acceptance records.
+
 ## Decision room · 12 December 2026
 
 [Open the reader](https://andydrewie.github.io/world-standards-engine/board/) · [Run a new proposal](docs/BOARD.md) · [PR #4 and exact deployment record](https://github.com/andydrewie/world-standards-engine/pull/4) · [Acceptance](research/board/contract.md) · [Queue](research/board/queue.json) · [Manifest](runs/board/manifest.json)

@@ -1,0 +1,9 @@
+# A decision worth bringing back · v1
+
+The existing decision room at 0ef5eb3 can track a simulated vote on one family. Test one improvement to the preparation process. Can the preparer catch a delivery promise that fails under the environmental schedule, reconcile the alternatives, and identify exactly what to reopen after the meeting?
+
+- One synthetic Taiwan production ramp within an assumed approved, unfinished project. Three alternatives share a named actor, start and customer objective. Check labor, an environmental milestone and domestic sublicensing within existing source limits. Separate declared planning tests, customer consent, resources, entity funding and governance route from legal screens. Group assets provide scale only.
+- Use the pinned Lean evaluator and evidence semantics. Keep all prior targets intact. Display explicit gaps, failed obligations and justified exclusions. Restrict preferences to qualifying options. Report one commitment range per option, trace inputs and produce a processor-checked WSE projection.
+- Preserve exact versions, challenge, conditional resolution, accountable follow-through, changed evidence and subsequent observed variance. A simulated choice cannot authorize execution. No admission, proxy, authentication, quorum or binding vote.
+- Deliver a bilingual meeting brief and interactive, phone-tested rehearsal with local intake and replay. [Frozen challenges](../../tests/commitment/challenges.md) cover 14 critical expectations. Require all 14 before promotion plus regression, export and interface checks.
+- A separate paired experiment must measure real usefulness. No issuer participation, practitioner review, production readiness or repeat use is established by a simulation. The first actual team and a voluntary second proposal remain external milestones.

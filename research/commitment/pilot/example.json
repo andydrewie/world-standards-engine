@@ -1,0 +1,97 @@
+{
+  "format": "wse-pair/1",
+  "reference": {
+    "kind": "synthetic",
+    "case": "EXAMPLE-1",
+    "permission": "SIMULATION",
+    "adjudication": "README",
+    "dispute": "shift",
+    "initial": {
+      "cutoff": "2026-12-12",
+      "additions": [
+        {
+          "known": "2026-12-12",
+          "sha256": "4ff60e4bafc4464773308ce764030d2d014348f25ee6d55af9bf5bf3f9689fc3"
+        }
+      ]
+    },
+    "change": {
+      "cutoff": "2026-12-14",
+      "additions": [
+        {
+          "known": "2026-12-14",
+          "sha256": "4f1b5466da2d1136ea6b6e2b9b2810e055514b881db753be16f2bfd119e61523"
+        }
+      ]
+    },
+    "issues": {
+      "roster": {
+        "required": true,
+        "affected": true
+      },
+      "shift": {
+        "required": true,
+        "affected": true
+      },
+      "buyer": {
+        "required": true,
+        "affected": false
+      },
+      "licence": {
+        "required": false,
+        "affected": false
+      },
+      "power": {
+        "required": false,
+        "affected": false
+      },
+      "funds": {
+        "required": null,
+        "affected": false
+      }
+    }
+  },
+  "usual": {
+    "initial": "c440cfa26d40e4a29ae37974b6f23213095fdd04ff19b66e450fceb3b99c02e8",
+    "change": "fe4dfcfaaf1d56ec6628ea1936994b8736f44aa7a04c0458383f86e6cd1d586c",
+    "warnings": [
+      "roster",
+      "shift",
+      "licence"
+    ],
+    "reopened": [
+      "shift",
+      "power"
+    ],
+    "prepareMinutes": 52,
+    "reviseMinutes": 16,
+    "resolvedMinutes": null,
+    "clarity": "unclear"
+  },
+  "assisted": {
+    "initial": "c440cfa26d40e4a29ae37974b6f23213095fdd04ff19b66e450fceb3b99c02e8",
+    "change": "fe4dfcfaaf1d56ec6628ea1936994b8736f44aa7a04c0458383f86e6cd1d586c",
+    "warnings": [
+      "buyer",
+      "shift",
+      "funds",
+      "roster"
+    ],
+    "reopened": [
+      "roster",
+      "shift"
+    ],
+    "prepareMinutes": 75,
+    "reviseMinutes": 12,
+    "resolvedMinutes": 9,
+    "clarity": "clear"
+  },
+  "followUp": {
+    "sponsor": null,
+    "staff": null,
+    "access": null,
+    "budget": null,
+    "request": null,
+    "secondPacket": null
+  }
+}

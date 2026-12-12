@@ -1,5 +1,9 @@
 # Architecture
 
+## Joint proposal and follow-through
+
+[LINE-07](docs/PREPARE.md) unifies the existing rule trees in one Lean request per assessment. The [mapper](wse/commitment.py) binds reviewer streams to field-level dependencies. The [event history](wse/followthrough.py) compares a revision to the exact conditional resolution and attaches outcome deviations without rewriting the proposal. [Verification and assumptions](runs/commitment/README.md) distinguish issuer facts, hypothetical premises and operational evidence. Existing single-family histories still use their original reader.
+
 The research implementation evaluates a proposed action against versioned rules and scoped evidence. The Taiwan company workspace brings together issuer, reporting, operations, and acquisition questions for TSMC and UMC. Coverage, verification, and practitioner review each have their own records. [Coverage](COVERAGE.md) · [Status and verification](STATUS.md)
 
 ## Proposal, evidence and action

@@ -34,6 +34,21 @@ def _replay(proposal, supplied):
     # An already assessed history may retain records for retired plans.
     # The full proposal digest below must agree before those rows can be accepted.
     current = assess(proposal, _inherited=len(proposal["records"]))
+    return _checked(current, supplied)
+
+
+def _replay_commitment(proposal, supplied):
+    # The caller chooses the workflow. Never dispatch on a supplied model label
+    # or derive the joint status from one component assessment.
+    from wse.commitment import assess
+
+    current = assess(proposal)
+    if current["executionAuthorized"] is not False or current["simulated"] is not True:
+        raise ValueError("Only simulated assessments can use this report profile")
+    return _checked(current, supplied)
+
+
+def _checked(current, supplied):
     # History verifies host receipts and vote-specific evidence digests. The
     # exported projections depend on neither. Recompute the full assessment.
     def semantic(record):
@@ -165,9 +180,23 @@ def validate_report(content: bytes, proposal: dict, assessment: dict) -> dict:
     return _validate(content, _document(proposal, a), _taxonomy(), a)
 
 
+def validate_commitment_report(content: bytes, proposal: dict, assessment: dict) -> dict:
+    """Check an expansion report against the whole reassessed proposal."""
+    a = _replay_commitment(proposal, assessment)
+    return _validate(content, _document(proposal, a), _taxonomy(), a)
+
+
 def zip_bytes(p, assessment):
     """Produce a reproducible interchange ZIP with the exact files checked offline."""
-    a = _replay(p, assessment)
+    return _archive(p, _replay(p, assessment))
+
+
+def commitment_zip(p, assessment):
+    """Project the joint decision once, with one commitment range per plan."""
+    return _archive(p, _replay_commitment(p, assessment))
+
+
+def _archive(p, a):
     expected = _document(p, a)
     report = canonical(expected) + b"\n"
     files = _taxonomy()

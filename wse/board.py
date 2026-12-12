@@ -124,7 +124,12 @@ def resolve(p, vote):
             expected = binding(p,o,key)
             groups.append({"id":name, **expected,"records":[{k:r[k] for k in WIRE} for r in records]})
             support[name] = {"key":key,"expected":expected,"records":records}
-    raw = canonical({"cutoff":p["cutoff"],"decision":vote,"groups":groups})
+    return resolve_groups(p["cutoff"],vote,groups,support)
+
+
+def resolve_groups(cutoff, vote, groups, support):
+    """Run the same pinned evidence resolver for single and joint proposals."""
+    raw = canonical({"cutoff":cutoff,"decision":vote,"groups":groups})
     try:
         out = decode_json(subprocess.run([str(BIN)],input=raw,capture_output=True,check=True,timeout=12).stdout)
         st = BIN.stat()

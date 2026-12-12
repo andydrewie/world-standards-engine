@@ -1,5 +1,11 @@
 # Execution status
 
+## Proposal team · 12 December 2026
+
+[Open the exercise](https://andydrewie.github.io/world-standards-engine/prepare/) · [Use locally](docs/PREPARE.md) · [Scope](research/commitment/contract.md) · [Queue](research/commitment/queue.json) · [Verification](runs/commitment/README.md) · [Run manifest](runs/commitment/manifest.json)
+
+A proposed line start joins three existing legal screens with planning, governance, deliberation and two distinct follow-ups. All 14 frozen checks passed locally, including withdrawal and adverse outcomes. Additional timing and scope defects were [reproduced and corrected](runs/commitment/correction.md). Public research remains separate from operational use. The next external milestone is a willing team with an authorized, controlled packet, then a voluntary second proposal.
+
 ## Decision room · 12 December 2026
 
 [Open the reader](https://andydrewie.github.io/world-standards-engine/board/) · [Run a new proposal](docs/BOARD.md) · [PR #4 and exact deployment record](https://github.com/andydrewie/world-standards-engine/pull/4) · [Acceptance](research/board/contract.md) · [Queue](research/board/queue.json) · [Manifest](runs/board/manifest.json)

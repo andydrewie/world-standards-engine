@@ -1,21 +1,23 @@
 # World Standards Engine
 
-**Test a business decision before you commit.** Compare suppliers, production plans and investments against laws, standards, contracts and internal policies. See which findings change when evidence changes.
+**Does the verification opinion support your Scope 1 emissions figure?** Reporting and assurance teams can compare a claim with a PDF or excerpt locally and export a review brief with source passages, gaps and next steps.
 
-[40 worked decisions across 20 companies](runs/tw20/README.md) · [Lean 4](engine/Wse/Semantics.lean) · [XBRL](adapters/scope_xbrl/README.md) · [GPT-6.3 Astra in Codex](STATUS.md#development-credit) · [繁體中文](README.zh-Hant.md)
+[**Try the prepared example →**](https://andydrewie.github.io/world-standards-engine/) · [Review your own documents locally](#run-the-engine) · [繁體中文](README.zh-Hant.md)
 
-**Does this opinion support your Scope 1 figure?** Reporting teams can check a PDF or excerpt locally and export a brief with the exact passages, gaps and next steps.
-
-[**Review Scope 1 evidence locally →**](#run-the-engine) · [Try the prepared example ↓](runs/scope/review.zip?raw=true)
-
-**One extra site changes the answer.** DNV’s opinion covers the sites in Annex A. For a wider claim, get evidence for the extra site or correct the request. The tonnes alone cannot settle it.
+**The tonnes match. One extra site changes the answer.** DNV’s opinion covers the sites in Annex A. If your claim includes another plant, obtain evidence for that plant or correct the scope. Even an exact match leaves reliance rights open.
 
 <picture>
   <source media="(max-width: 599px)" srcset="docs/media/scope/decision-en-small.svg">
   <img src="docs/media/scope/decision-en.svg" width="100%" alt="TSMC reported Scope 1 of 2,196,516 tCO₂e for 2025 in the DNV opinion. Adding a hypothetical site breaks the population match. Returning to Annex A restores technical fit. A simulated withdrawal removes support. Reliance stays unresolved.">
 </picture>
 
-Unzip the [interactive example](runs/scope/review.zip?raw=true) and open `index.html`. Select **Correct to Annex A**. Only the population comparison changes. The second document still excludes direct greenhouse gas verification. **Withdraw opinion** simulates losing the first document’s support. Both earlier records remain available.
+The public example uses prepared results and accepts no uploads. Select **Correct to Annex A**. Only the population comparison changes. The second document still excludes direct greenhouse gas verification. **Withdraw opinion** simulates losing the first document’s support. Both earlier records remain available.
+
+To work offline, [download the prepared example](runs/scope/review.zip?raw=true), unzip it and open `index.html`.
+
+**Test a business decision before you commit.** Compare suppliers, production plans and investments against laws, standards, contracts and internal policies. See which findings change when evidence changes.
+
+[40 worked decisions across 20 companies](runs/tw20/README.md) · [Lean 4](engine/Wse/Semantics.lean) · [XBRL](adapters/scope_xbrl/README.md) · [GPT-6.3 Astra in Codex](STATUS.md#development-credit)
 
 ## Run the engine
 
@@ -31,13 +33,13 @@ Open [127.0.0.1:8765](http://127.0.0.1:8765/). Bring an exact claim or a [WSE xB
 
 ## Check the finding
 
-The **12 December 2026 UTC** candidate compares the [1 October 2026 DNV opinion](https://esg.tsmc.com/file/public/ISO14064_TSMC_2025%281%29.pdf) with a request for its **own FY2025** Scope 1 assertion at reasonable assurance. The extra site and withdrawal are fictional. The [source investigation](cases/investigations/assurance-ethics-tw-evidence-fit/README.md) distinguishes the opinion from assurance of the broader sustainability report.
+The **12 December 2026 UTC** assessment compares the [1 October 2026 DNV opinion](https://esg.tsmc.com/file/public/ISO14064_TSMC_2025%281%29.pdf) with a request for its **own FY2025** Scope 1 assertion at reasonable assurance. The extra site and withdrawal are fictional. The [source investigation](cases/investigations/assurance-ethics-tw-evidence-fit/README.md) distinguishes the opinion from assurance of the broader sustainability report.
 
 - [The policy](research/scope/interface.md) compares eleven facets of **one document at a time**, including ISO 14064-1:2018 inventory criteria and ISO 14064-3:2019 procedure. An exact technical match leaves reliance unresolved. Ask the engagement owner to confirm rights for your use.
 - [Lean](engine/Wse/Targets.lean) checks that an unknown required expression cannot satisfy a rule. [Python](wse/scope.py) maps reviewed passages, calculates exact quantities and replays the history. [Arelle](adapters/scope_xbrl/README.md) validates the WSE XBRL exchanges. These checks cannot establish source authenticity, actual emissions, legal eligibility or full ISO conformity.
 - [Independent machine review](research/scope/transfer/README.md) found a material inventory-criteria mismatch in a previously unseen opinion. Twelve fields needed manual entry. A worksheet, a cited model review and WSE [found the same five warnings](research/scope/effort/README.md). Human time remains unmeasured.
 
-[Candidate and release checks](runs/scope/README.md) · [Review PR #8](https://github.com/andydrewie/world-standards-engine/pull/8) · [Earlier public site](https://andydrewie.github.io/world-standards-engine/)
+[Release checks](runs/scope/README.md) · [Review PR #8](https://github.com/andydrewie/world-standards-engine/pull/8) · [Public file inventory](https://andydrewie.github.io/world-standards-engine/site-manifest.json)
 
 ## What changes when the evidence changes?
 
@@ -83,7 +85,7 @@ Compare annual changes within each reporting boundary. The figures cannot establ
 
 - **[Prepare a production proposal](https://andydrewie.github.io/world-standards-engine/prepare/)** · Compare staffing, water recovery testing and customer consent. Withdrawing the simulated environmental evidence reopens one finding and leaves 71 unchanged. [Director brief](runs/commitment/meeting.txt)
 - **[Review a committee decision](https://andydrewie.github.io/world-standards-engine/board/#labor)** · Challenge a roster, environmental deadline, outsourcing plan, bank limit or technology license. [Five decision models](docs/BOARD.md)
-- **[Explore 20 Taiwan issuers](https://andydrewie.github.io/world-standards-engine/#2330-tool-review)** · Try 40 worked decisions or reconcile [25 reported distributions](https://andydrewie.github.io/world-standards-engine/replay/#dividends). [Coverage](COVERAGE.md)
+- **[Explore 20 Taiwan issuers](https://andydrewie.github.io/world-standards-engine/portfolio/#2330-tool-review)** · Try 40 worked decisions or reconcile [25 reported distributions](https://andydrewie.github.io/world-standards-engine/replay/#dividends). [Coverage](COVERAGE.md)
 
 [Reproduce all six histories](docs/REPLAY.md)
 
@@ -91,6 +93,6 @@ Compare annual changes within each reporting boundary. The figures cannot establ
 
 The [global charter](CHARTER.md) spans laws, standards, contracts and internal policies across 17 domains. The working examples begin in Taiwan. [Coverage by jurisdiction](COVERAGE.md#network-context) varies, and [Taiwan endorsement gate T4](cases/taiwan/law/edition-verification-requirements.json) remains partial.
 
-This is research software. The companies are reference cases. Participation, operational approval and savings attributable to WSE remain unverified. Check applicable editions, [source rights](docs/SOURCES.md), private evidence and professional interpretations before reliance. No project-wide code license has been selected.
+This is research software. Company names identify research examples only. No customer relationship, endorsement, efficiency gain or savings have been established. Check applicable editions, [source rights](docs/SOURCES.md), private evidence and professional interpretations before reliance. No project-wide code license has been selected.
 
 [Architecture](ARCHITECTURE.md) · [Status](STATUS.md) · [How to contribute](AGENTS.md) · [Presentation research](docs/media/landing/README.md)

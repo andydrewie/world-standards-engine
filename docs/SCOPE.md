@@ -1,14 +1,14 @@
 # Review a reported Scope 1 claim
 
-[繁體中文](#本機審查) · [Prepared example](../runs/scope/review.zip?raw=true) · [Acceptance](../research/scope/acceptance.md) · [Evidence and limitations](../runs/scope/README.md)
+[繁體中文](#本機審查) · [Prepared example](https://andydrewie.github.io/world-standards-engine/) · [Offline ZIP](https://github.com/andydrewie/world-standards-engine/raw/main/runs/scope/review.zip) · [Acceptance](../research/scope/acceptance.md) · [Release evidence and limitations](https://github.com/andydrewie/world-standards-engine/blob/main/runs/scope/README.md)
 
 A preparer checks whether each document supports a particular assertion. A reviewer gets the brief and can inspect the source passages, challenge a mapping and reproduce prior assessments. The software cannot authorize publication or reliance.
 
 ## Start locally
 
-Use the [PR #8 checkout](https://github.com/andydrewie/world-standards-engine/pull/8), Bash, Python 3.12 with venv, and [Elan](https://lean-lang.org/install/). From the repository root run `./scripts/review`. It creates or reuses `.venv`, checks the [pinned dependencies](../requirements.txt), builds the Lean evaluator and serves [the workspace](http://127.0.0.1:8765/). The first start needs access to missing packages and the pinned toolchain. Stop with Ctrl+C. Tested on Linux. If the port is occupied, `./scripts/review --port 8766` opens a **different storage origin**. Return to the original address for the original draft.
+Use a [repository checkout](REPOSITORY_SETUP.md), Bash, Python 3.12 with venv, and [Elan](https://lean-lang.org/install/). From the repository root run `./scripts/review`. It creates or reuses `.venv`, checks the [pinned dependencies](../requirements.txt), builds the Lean evaluator and serves [the workspace](http://127.0.0.1:8765/). The first start needs access to missing packages and the pinned toolchain. Stop with Ctrl+C. Tested on Linux. If the port is occupied, `./scripts/review --port 8766` opens a **different storage origin**. Return to the original address for the original draft.
 
-For the prepared case, unzip `review.zip` and open `index.html` in a modern browser. If file navigation is disabled, serve that **extracted directory only** with `python3 -m http.server 8009 --bind 127.0.0.1 --directory /path/to/extracted` and open [the reader](http://127.0.0.1:8009/). It embeds the same evaluated public snapshots as the candidate site. No editor, document submission or live evaluation is available there.
+For the offline copy of the prepared case, unzip `review.zip` and open `index.html` in a modern browser. If file navigation is disabled, serve that **extracted directory only** with `python3 -m http.server 8009 --bind 127.0.0.1 --directory /path/to/extracted` and open [the reader](http://127.0.0.1:8009/). It embeds the same evaluated public snapshots as the public site. No editor, document submission or live evaluation is available there.
 
 ## Try a fresh review
 
@@ -54,7 +54,7 @@ For a [structured draft](../research/scope/interface.md), run `python -m wse.sco
 
 ## 本機審查
 
-1. 安裝 Python 3.12、Bash 和 [Elan](https://lean-lang.org/install/)，在專案根目錄執行 `./scripts/review`，開啟[本機工作區](http://127.0.0.1:8765/?lang=zh-Hant)。首次執行可能需要下載套件。預先評估的範例只能檢視結果，請在本機工作區處理新案件。
+1. 安裝 Python 3.12、Bash 和 [Elan](https://lean-lang.org/install/)，在專案根目錄執行 `./scripts/review`，開啟[本機工作區](http://127.0.0.1:8765/?lang=zh-Hant)。首次執行可能需要下載套件。[線上範例](https://andydrewie.github.io/world-standards-engine/?lang=zh-Hant)只能檢視預先評估的結果，請在本機工作區處理新案件。
 2. 匯入[虛構聲明](../adapters/scope_xbrl/example.json)，核對 2025 年度東區第四產線的 342.500 公噸 CO₂e。填寫 Example Components Ltd、編製人、合理確信、財務部內部複核用途與 2026 年 4 月 1 日截止日。更改匯入的欄位前，須先解除連結或重新匯入。
 3. 加入[練習文件](../runs/scope/sample/training.pdf)，註明版本 lab-1、檔名與第 1 頁。設定練習用取得日 4 月 1 日、可取得日 3 月 21 日，文件出具日為 3 月 20 日。沒有依據時請保留可取得日空白。掃描、加密或過大的文件可改用有權處理並標明出處的文字摘錄。
 4. 逐欄核對十二項建議。練習中以模擬登記資料及產線清冊說明法人與母體對應。請勿只憑名稱相近就認定相同。更正須註明引文及理由，互相矛盾的解讀請分別保留。文件未說明信賴條款，請保留未決。

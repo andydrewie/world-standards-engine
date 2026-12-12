@@ -1,12 +1,12 @@
 # Execution status
 
-## Scope 1 evidence review · candidate
+## Scope 1 evidence review · research release
 
-[Start a local review](docs/SCOPE.md) · [Prepared reader](runs/scope/review.zip?raw=true) · [Acceptance](research/scope/acceptance.md) · [Queue](research/scope/queue.json) · [Verification](runs/scope/README.md) · [PR #8](https://github.com/andydrewie/world-standards-engine/pull/8)
+[Start a local review](docs/SCOPE.md) · [Prepared example](https://andydrewie.github.io/world-standards-engine/) · [Offline reader](runs/scope/review.zip?raw=true) · [Acceptance](research/scope/acceptance.md) · [Queue](research/scope/queue.json) · [Verification](runs/scope/README.md) · [PR #8](https://github.com/andydrewie/world-standards-engine/pull/8)
 
 A preparer can import a single WSE xBRL-JSON claim, check PDF or text suggestions against the original passages, and export or reopen a versioned assessment. A technical match cannot establish reliance rights. The [held-out machine review](research/scope/transfer/README.md) required extensive manual mapping. [Paired results](research/scope/effort/README.md) established no efficiency advantage. [Audit dispositions](docs/review-legacy.md) keep the earlier simulations bounded.
 
-Review branch `codex/scope-evidence`. Merge and public deployment await a separate owner decision. The [public site](https://andydrewie.github.io/world-standards-engine/) remains the prior release at the time of this assessment.
+[PR #8](https://github.com/andydrewie/world-standards-engine/pull/8) records the checked source, merge and Pages deployment. Compare the [served inventory](https://andydrewie.github.io/world-standards-engine/site-manifest.json) with the [release receipt](runs/scope/site-manifest.json). The public site serves prepared examples only. Run `./scripts/review` locally for new documents.
 
 ## Development credit
 

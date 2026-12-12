@@ -84,3 +84,4 @@ python -m unittest discover -s research/replay/trial -v
 python -m apps.replay.build --output "$portfolio_dir/replay-site"
 python -m tests.replay.history "$portfolio_dir/replay-site"
 python -m tests.replay.check_ui --site "$portfolio_dir/replay-site" "$@"
+python -m docs.media.landing.render --check

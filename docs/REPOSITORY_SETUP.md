@@ -4,10 +4,10 @@
 
 ## Find the reviewed revision
 
-The [decision room](BOARD.md) is reviewed in [PR #4](https://github.com/andydrewie/world-standards-engine/pull/4). [Taiwan 20](https://github.com/andydrewie/world-standards-engine/pull/3) remains available. The [first](https://github.com/andydrewie/world-standards-engine/pull/1) and [second](https://github.com/andydrewie/world-standards-engine/pull/2) implementation PRs were merged in order. The default branch is main. Verify the commit and CI link in the current PR or [status](../STATUS.md) when reproducing a particular run.
+[Decision replay](REPLAY.md) shipped in [PR #6](https://github.com/andydrewie/world-standards-engine/pull/6) after [proposal preparation](PREPARE.md) in [PR #5](https://github.com/andydrewie/world-standards-engine/pull/5). The [decision room](BOARD.md) is reviewed in [PR #4](https://github.com/andydrewie/world-standards-engine/pull/4). [Taiwan 20](https://github.com/andydrewie/world-standards-engine/pull/3) remains available. The [first](https://github.com/andydrewie/world-standards-engine/pull/1) and [second](https://github.com/andydrewie/world-standards-engine/pull/2) implementation PRs were merged in order. The default branch is main. Verify the commit and CI link in the current PR or [status](../STATUS.md) when reproducing a particular run.
 
 ~~~sh
-gh pr view 4 --repo andydrewie/world-standards-engine --json headRefOid,baseRefName,mergeCommit,statusCheckRollup,url
+gh pr view 6 --repo andydrewie/world-standards-engine --json headRefOid,baseRefName,mergeCommit,statusCheckRollup,url
 ~~~
 
 ## Run a reviewed checkout
@@ -21,6 +21,7 @@ python -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 lake build Wse wse-eval wse-evidence
+python -m wse.retrospective at tsmc-recovery 2018-08-05
 python -m wse.board --example labor
 python -m wse.portfolio --request '{"id":"2330-tool-review","knowledge":"2026-12-19"}'
 python -m wse.change --request '{"company":"umc","knowledge":"2026-12-15"}'
@@ -69,7 +70,7 @@ The About description verified on 11 December 2026 UTC reads as follows. [Reposi
 
 > Building a business decision engine that connects standards, laws, and evidence across jurisdictions through XBRL, explicit rules, and Lean verification.
 
-GitHub displayed an empty website field and topics list at that check. Review a public deployment separately from the local research server. Preserve repository access, visibility, protection rules, and unrelated settings when editing metadata.
+GitHub displayed an empty website field and topics list at that check. On 12 December 2026 the integration returned HTTP 403 for both the About edit and the topics endpoint. The [public reader](https://andydrewie.github.io/world-standards-engine/replay/) and [optional preview](media/landing/social.png) are available for a repository administrator. Review a public deployment separately from the local research server. Preserve repository access, visibility, protection rules, and unrelated settings when editing metadata.
 
 Project-wide code licensing remains undecided. The tracked CycloneDX vendor license covers the identified schema files. Source packages record separate publisher rights, including restrictions on full company filings, taxonomy resources and assurance materials. [CycloneDX license](../adapters/native/vendor/cyclonedx-1.6/LICENSE) · [Source rights](SOURCES.md)
 

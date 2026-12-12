@@ -1,5 +1,11 @@
 # Execution status
 
+## GitHub presentation · 12 December 2026
+
+[English](README.md) · [繁體中文](README.zh-Hant.md) · [Lean U.S. Law comparison, sample and reproduction](docs/media/landing/README.md)
+
+The landing pages follow the same TSMC decision through the public replay and local evaluator. The figures use three cutoff assessments and two annual electricity series. The shared verification script checks regeneration. The underlying [decision replay merge](https://github.com/andydrewie/world-standards-engine/pull/6) passed [main CI](https://github.com/andydrewie/world-standards-engine/actions/runs/48978772073). The presentation change adds no operational authority or new assessed scope.
+
 ## Decision replay · codex/decision-replay
 
 [Scoped question](research/replay/contract.md) · [Working queue](research/replay/queue.json) · [Frozen tests](tests/replay/challenges.md). Public evidence and conditional economics are separate from realized savings.

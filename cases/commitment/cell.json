@@ -1,0 +1,282 @@
+{
+  "action": "Reserve one test cell within the approved scale of a simulated unfinished packaging project.",
+  "basis": "SIM delegated schedule M-7 cap TWD 60m",
+  "capBps": 1,
+  "currency": "TWD",
+  "cutoff": "2027-02-01",
+  "date": "2027-03-10",
+  "entity": "22099131",
+  "id": "CELL-18",
+  "jurisdiction": "TW",
+  "objectives": "Deliver one batch in 20 days. Prefer lower maximum cost.",
+  "options": [
+    {
+      "community": false,
+      "days": 18,
+      "environment": {
+        "completion": "2027-03-26",
+        "deadline": "2027-03-28",
+        "ordinary": true,
+        "revised": null
+      },
+      "grant": null,
+      "high": 40000000,
+      "id": "weekday",
+      "label": "Weekday reprovisioning",
+      "labor": {
+        "cycle": null,
+        "day": 480,
+        "filed": null,
+        "flex": false,
+        "month": 0,
+        "ordinary": true,
+        "staff": 1000,
+        "union": false
+      },
+      "low": 35000000,
+      "rights": {
+        "domestic": null,
+        "soleOwner": null,
+        "tradeSecret": null
+      },
+      "transfer": false
+    },
+    {
+      "community": false,
+      "days": 14,
+      "environment": {
+        "completion": "2027-03-26",
+        "deadline": "2027-03-28",
+        "ordinary": true,
+        "revised": null
+      },
+      "grant": null,
+      "high": 50000000,
+      "id": "full",
+      "label": "Combined crew",
+      "labor": {
+        "cycle": null,
+        "day": 600,
+        "filed": null,
+        "flex": false,
+        "month": 1200,
+        "ordinary": true,
+        "staff": 1000,
+        "union": false
+      },
+      "low": 45000000,
+      "rights": {
+        "domestic": null,
+        "soleOwner": null,
+        "tradeSecret": null
+      },
+      "transfer": false
+    }
+  ],
+  "owner": "Shift planning lead",
+  "preference": "cost",
+  "priceDate": "2027-01-22",
+  "records": [
+    {
+      "entity": "22099131",
+      "key": "demand",
+      "option": "weekday",
+      "period": "2027-03-10",
+      "recorded": "2027-02-01",
+      "ref": "SIM/weekday/demand",
+      "scope": "f183afffee9a8d74b4162e24f5b23e5b907ac776449161753afe7ed041c7adbc",
+      "site": "Simulated Taiwan packaging phase U",
+      "state": "yes"
+    },
+    {
+      "entity": "22099131",
+      "key": "funding",
+      "option": "weekday",
+      "period": "2027-03-10",
+      "recorded": "2027-02-01",
+      "ref": "SIM/weekday/funding",
+      "scope": "c15978156916123d85a37d0859fe09559bef3f51d9e99ff451eae7751da47877",
+      "site": "Simulated Taiwan packaging phase U",
+      "state": "yes"
+    },
+    {
+      "entity": "22099131",
+      "key": "safety",
+      "option": "weekday",
+      "period": "2027-03-10",
+      "recorded": "2027-02-01",
+      "ref": "SIM/weekday/safety",
+      "scope": "7f5729b33023ddc6a88b1fe357a16f07d43022372eb15b76e77478ad7374952a",
+      "site": "Simulated Taiwan packaging phase U",
+      "state": "yes"
+    },
+    {
+      "entity": "22099131",
+      "key": "utilities",
+      "option": "weekday",
+      "period": "2027-03-10",
+      "recorded": "2027-02-01",
+      "ref": "SIM/weekday/utilities",
+      "scope": "79e9ab7c7267b1fa206166ca5622ad19bd057d58add958121fa264babf47f6d3",
+      "site": "Simulated Taiwan packaging phase U",
+      "state": "yes"
+    },
+    {
+      "entity": "22099131",
+      "key": "customer",
+      "option": "weekday",
+      "period": "2027-03-10",
+      "recorded": "2027-02-01",
+      "ref": "SIM/weekday/customer",
+      "scope": "5e8c0ec989d8920b36cbd808a759549c9eca8ac3e15f8d4bc0b469867dfc695a",
+      "site": "Simulated Taiwan packaging phase U",
+      "state": "no"
+    },
+    {
+      "entity": "22099131",
+      "key": "governance",
+      "option": "weekday",
+      "period": "2027-03-10",
+      "recorded": "2027-02-01",
+      "ref": "SIM/weekday/governance",
+      "scope": "7178f6c83e5acafa5a3a4b8da2f222170e3d04d150c100ede880ae0a5999315a",
+      "site": "Simulated Taiwan packaging phase U",
+      "state": "yes"
+    },
+    {
+      "entity": "22099131",
+      "key": "labor.roster",
+      "option": "weekday",
+      "period": "2027-03-10",
+      "recorded": "2027-02-01",
+      "ref": "SIM/weekday/labor.roster",
+      "scope": "a91df90418b343294683e5bdc2213254f2187894561731660b2363bd2179dc76",
+      "site": "Simulated Taiwan packaging phase U",
+      "state": "yes"
+    },
+    {
+      "entity": "22099131",
+      "key": "environment.baseline",
+      "option": "weekday",
+      "period": "2027-03-10",
+      "recorded": "2027-02-01",
+      "ref": "SIM/weekday/environment.baseline",
+      "scope": "59e55e9141b72a1021aad44e3dd51132ed868045e00c6b6b0e3c389bc1ac7395",
+      "site": "Simulated Taiwan packaging phase U",
+      "state": "yes"
+    },
+    {
+      "entity": "22099131",
+      "key": "demand",
+      "option": "full",
+      "period": "2027-03-10",
+      "recorded": "2027-02-01",
+      "ref": "SIM/full/demand",
+      "scope": "9606ebe7695116529f18cacde8c0b02b95ef70af7f43ddb7188cdd8ee22a433a",
+      "site": "Simulated Taiwan packaging phase U",
+      "state": "yes"
+    },
+    {
+      "entity": "22099131",
+      "key": "funding",
+      "option": "full",
+      "period": "2027-03-10",
+      "recorded": "2027-02-01",
+      "ref": "SIM/full/funding",
+      "scope": "390efe8d6041b0a52e84f138149e1f50bdbe260c9f06bdde30f4cc19ab0e9857",
+      "site": "Simulated Taiwan packaging phase U",
+      "state": "yes"
+    },
+    {
+      "entity": "22099131",
+      "key": "safety",
+      "option": "full",
+      "period": "2027-03-10",
+      "recorded": "2027-02-01",
+      "ref": "SIM/full/safety",
+      "scope": "12f852b7780fd3046eacbf722eab614dd8fc08633071715ef6ea97df10ac0cf7",
+      "site": "Simulated Taiwan packaging phase U",
+      "state": "yes"
+    },
+    {
+      "entity": "22099131",
+      "key": "utilities",
+      "option": "full",
+      "period": "2027-03-10",
+      "recorded": "2027-02-01",
+      "ref": "SIM/full/utilities",
+      "scope": "317d7a537a01ae6f137d2b44a8eac522187f0ab484d16371ca0ccf6c2319751b",
+      "site": "Simulated Taiwan packaging phase U",
+      "state": "yes"
+    },
+    {
+      "entity": "22099131",
+      "key": "customer",
+      "option": "full",
+      "period": "2027-03-10",
+      "recorded": "2027-02-01",
+      "ref": "SIM/full/customer",
+      "scope": "54152997d903c4bc078236871dbe54816ab1f49e9254a93563750975e2b3b883",
+      "site": "Simulated Taiwan packaging phase U",
+      "state": "yes"
+    },
+    {
+      "entity": "22099131",
+      "key": "governance",
+      "option": "full",
+      "period": "2027-03-10",
+      "recorded": "2027-02-01",
+      "ref": "SIM/full/governance",
+      "scope": "ecf15a4d2d22d4a3fff7c040ed07cf18ada174b1d17bb182e3d010ec8b675ed6",
+      "site": "Simulated Taiwan packaging phase U",
+      "state": "yes"
+    },
+    {
+      "entity": "22099131",
+      "key": "labor.roster",
+      "option": "full",
+      "period": "2027-03-10",
+      "recorded": "2027-02-01",
+      "ref": "SIM/full/labor.roster",
+      "scope": "7cebc52e90df17743f7add2314af1dc3eec9f7ce29210c3080ab7fee960b5cf9",
+      "site": "Simulated Taiwan packaging phase U",
+      "state": "yes"
+    },
+    {
+      "entity": "22099131",
+      "key": "environment.baseline",
+      "option": "full",
+      "period": "2027-03-10",
+      "recorded": "2027-02-01",
+      "ref": "SIM/full/environment.baseline",
+      "scope": "4988a9d2a154e255e38d7804b670dc1daefb0860a67fadb7400b7feb2ddb7a06",
+      "site": "Simulated Taiwan packaging phase U",
+      "state": "yes"
+    },
+    {
+      "entity": "22099131",
+      "key": "labor.meetingConsent",
+      "option": "full",
+      "period": "2027-03-10",
+      "recorded": "2027-02-01",
+      "ref": "SIM/full/labor.meetingConsent",
+      "scope": "2a2c5cf1fd8f45b53b299d30efbfdb255237764de24fcfe6732b952e501013a6",
+      "site": "Simulated Taiwan packaging phase U",
+      "state": "yes"
+    },
+    {
+      "entity": "22099131",
+      "key": "labor.announcement",
+      "option": "full",
+      "period": "2027-03-10",
+      "recorded": "2027-02-01",
+      "ref": "SIM/full/labor.announcement",
+      "scope": "d7a80dbd8fc74da4a73de4a14fc0aef4ae1e1cb1ec23f70dd9b3e4c681fef2c8",
+      "site": "Simulated Taiwan packaging phase U",
+      "state": "yes"
+    }
+  ],
+  "route": "manager",
+  "site": "Simulated Taiwan packaging phase U",
+  "target": "2027-03-30"
+}

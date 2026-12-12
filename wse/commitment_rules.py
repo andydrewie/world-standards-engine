@@ -95,4 +95,3 @@ def compile_rules():
         add(key, "exercise."+key+".v1", domain, when, needs, "block" if key=="delivery" else "condition",
             dict(title=title,owner=owner,next=action,area=area,authority=[],family="exercise",observes=[]))
     return rules, metadata, sources
-

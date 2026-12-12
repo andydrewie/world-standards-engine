@@ -122,5 +122,22 @@
     "room.css": "0c777aff3078b4595b5893f459d51623927b8702e824c3c634d84be62f27066b",
     "room.js": "e7fb90e18c1ede1dab5e3f94d2b7fb6018a4e0a3b2343ae64f1228fc5856a2e5"
   },
-  "operationalUse": null
+  "operationalUse": null,
+  "additionalTransfer": {
+    "input": "cases/commitment/cell.json",
+    "preparer": "independent machine rehearsal at 8aef02d",
+    "historyHead": "28cbe837cd919d8a1d979b2d5dd827f8d1e46c11336a7269a49a6189814cddf7",
+    "reproduction": "byte-identical v3 history and v2 XBRL report",
+    "changedQuestions": [
+      1,
+      1
+    ],
+    "unchanged": [
+      47,
+      47
+    ],
+    "checksPassed": 1,
+    "checksTotal": 1,
+    "adoptionEvidence": false
+  }
 }

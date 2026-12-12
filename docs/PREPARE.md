@@ -51,3 +51,14 @@ Stages 0, 1 and 2 are the proposal, buyer revision and conditional meeting. Stag
 在「提案」比較三種方案。單班方案工時超限，分段投產晚十一天。協力方案須等回收水測試完成，僅有一天緩衝。選「客戶同意」查核佐證，再看「會議決議」的條件和異議。「撤回佐證」和「交貨結果」是同一次會議後的兩個不同情境。前者重查環評承諾，後者對照交期與支出。原始評估與決議均保留。
 
 本機版可於「編輯與記錄」選擇方案，更新交期、工時、核決依據或佐證並重算。練習時將資料日改為 2026 年 12 月 14 日，選「客戶同意」及「是」，填寫模擬文件編號。另可記錄異議、附條件決定、條件履行與交貨結果。切換案例前請下載 JSON。僅限模擬資料，不具表決或執行效力，並無企業參與。
+
+## Challenge the decision with another packet
+
+A second machine reviewer used the blank template at 8aef02d. [CELL-18](../cases/commitment/cell.json) reserves an existing test cell within a simulated delegation. Compare the upper cost estimates of two crews. A known lack of consent initially leaves the weekday plan conditional. Written acceptance lets the TWD 40m option win over the TWD 50m alternative. Withdrawal removes support and the preference returns to the combined crew. The original weekday choice still needs reconsideration. This is a synthetic transfer test. There is no actual mandate or partner use.
+
+~~~sh
+python -m cases.commitment.replay --save cell-history.json
+python -m wse.meeting --resume cell-history.json --brief cell.txt --xbrl cell.zip
+~~~
+
+Open `cell-history.json` in **Edit & record → New proposal or saved history**. Inspect all three versions. The [short replay](../cases/commitment/replay.py) gives runnable examples of attaching a claim to the correct option, raising a question and appending a later correction. It checks the independent file’s original digest. When adapting the case, use a new ID, discard its sample evidence and create new bindings for your own exercise. Keep the supplied fixture unchanged.

@@ -178,4 +178,3 @@ def journey():
     follow = step(meeting,dict(type="fulfill",ref="SIM/test-slot/8",recorded="2027-01-06"))
     yield step(follow,dict(type="observe",ref="SIM/receiving+ledger/17",recorded="2027-02-20",
                            delivered="2027-02-08",spent=742000000))
-

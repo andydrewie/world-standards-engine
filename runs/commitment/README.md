@@ -20,6 +20,8 @@
 
 Review [the 14 independent challenges](../../tests/commitment/challenges.md) frozen at 7daad1e before implementation. The first run passed them but additional probes found missed timing blockers and a coverage labeling defect. Keep the [reproducers](../../tests/commitment/test_blind_spots.py) and original failures. The final local joint run includes all 14, 19 additional tests, six paired-study tests and separate Chromium exercises. CLI, browser, bilingual briefs, histories and Arelle-validated report bytes agree. Machine review only.
 
+A second preparer exercise at 8aef02d added [one transfer test](../../tests/commitment/test_transfer.py) beyond those 19. [Reproduce CELL-18](../../docs/PREPARE.md#challenge-the-decision-with-another-packet). The v2 report selects weekday. The v3 report selects the fallback. History bytes match the independent v3 file and re-exporting v2 reproduces its separate original report.
+
 ~~~sh
 python tests/commitment/challenge.py
 python -m unittest discover -s tests/commitment -v

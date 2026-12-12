@@ -1,5 +1,9 @@
 # Execution status
 
+## Decision replay · codex/decision-replay
+
+[Scoped question](research/replay/contract.md) · [Working queue](research/replay/queue.json) · [Frozen tests](tests/replay/challenges.md). Public evidence and conditional economics are separate from realized savings.
+
 ## Proposal team · 12 December 2026
 
 [Open the exercise](https://andydrewie.github.io/world-standards-engine/prepare/) · [Use locally](docs/PREPARE.md) · [Scope](research/commitment/contract.md) · [Queue](research/commitment/queue.json) · [Verification](runs/commitment/README.md) · [Run manifest](runs/commitment/manifest.json)

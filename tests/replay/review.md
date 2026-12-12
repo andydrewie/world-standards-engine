@@ -52,3 +52,7 @@ print(counts)
 ```
 
 The [17-incident register](../../research/board/incidents/README.md) represents later research. Use the displayed publication date for the disposition only. For CTBC the regulator's article and page update disagree. Four environmental entries lack publication dates. The integration uses the 12 December 2026 acquisition for these five. Keep payment and review status, a reversal with unknown date, issuer corroboration and modern group affiliations outside the earlier packet unless separately dated. US and Taiwan civil dates may differ by a day.
+
+## Reassessment after locating the historical bank rule
+
+The [July 2005 edition](../../research/replay/bank/sources.json) adds a dated requirement to the 2007 packet. That change supports requesting an approval check. Loading the revised schedule and retaining the prior one both still need evidence on 31 December 2007. The adverse FSC finding first enters on its 30 March 2012 publication date. The amended source manifest `25a0b15b7586dc57d1af50b3697b60dc3fa98c82fc279d26f467207c77d21294` passed the unchanged 16/16 and 5/5. The date comparison now passed for 37 observations and 29 case/day pairs across the same six cases.

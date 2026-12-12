@@ -1,0 +1,31 @@
+{
+  "format": "wse-replay-trial/1",
+  "kind": "synthetic",
+  "case": "R17",
+  "permission": "fiction-only",
+  "sponsor": "example-owner",
+  "cutoff": "2026-06-30",
+  "horizon": "2026-09-30",
+  "frozenAt": "2026-11-01T09:00:00Z",
+  "packet": {
+    "known": "2026-06-30",
+    "sha256": "a08a9e89f7556e031049250ea704f9bbcef0244823c2f27d2d601d0d0c4c2a46"
+  },
+  "controls": "plant-status-check",
+  "usual": {
+    "plan": "all-orders",
+    "action": "restore-all-dates"
+  },
+  "assisted": {
+    "plan": "order-review",
+    "action": "hold-two-unconfirmed"
+  },
+  "basis": "late-charge-sensitivity",
+  "scenario": {
+    "currency": "TWD",
+    "loss": 100000,
+    "low": "0.05",
+    "high": "0.20",
+    "cost": 12000
+  }
+}

@@ -3,10 +3,10 @@ from datetime import date, timedelta
 
 from . import board
 from .board_money import compare_money
-from .board_rules import AS_OF, BIND, HORIZON, LIMITS, inferred, truth
+from .board_rules import ACTORS, AS_OF, BIND, HORIZON, LIMITS, inferred, truth
 from .commitment_rules import AREAS, EXTRA, FAMILIES, ROUTES, STREAMS, compile_rules
 from .portfolio import day, require
-from .records import ROOT, canonical, digest, index_unique, load
+from .records import ROOT, canonical, digest, index_unique, load, decode_json
 from .service import evaluate
 
 MODEL = "commitment/1.0"
@@ -15,9 +15,6 @@ OPTION_KEYS = "id label days low high".split()
 
 
 def _inputs(o, family):
-    if family=="rights":
-        # Narrow exercise premise, documented in the packet, never inferred from company identity.
-        return {"domestic":True,"tradeSecret":True,"soleOwner":True}
     return o[family]
 
 
@@ -81,7 +78,7 @@ def check(p):
     board.day(p["target"])
     require(isinstance(p["options"],list) and 2<=len(p["options"])<=4,"Compare two to four plans")
     for o in p["options"]:
-        board.fields(o, [*OPTION_KEYS,"labor","environment","transfer","grant","community"], "plan")
+        board.fields(o, [*OPTION_KEYS,"labor","environment","rights","transfer","grant","community"], "plan")
         for key in ("transfer","community"):
             require(o[key] is None or type(o[key]) is bool,"Declare scope or leave it unknown")
         if o["transfer"] is True:
@@ -140,6 +137,7 @@ def _facts(p,o,support,t):
     facts.update(always="yes",transfer=truth(o["transfer"]),offsite=truth(o["community"]),
                  priced="yes" if o["high"] is not None else "unknown",community="unknown",
                  routeDeclared="yes" if p["route"]!="unknown" and p["basis"] else "unknown",
+                 startOnTime=truth(p["date"]<=t["target"]),
                  lineOnTime=truth(t["line"]<=t["target"] if t["line"] else None),
                  waterOnTime=truth(t["water"]<=t["target"] if t["water"] and t["water"]>=p["date"] else None))
     return facts
@@ -149,8 +147,12 @@ def _describe(p,o,f,info,support,t,facts):
     key, family = f["ruleId"], info["family"]
     f.update({k:info[k] for k in ("title","owner","next","authority","area","family")})
     excluded = f["evaluation"]=="not-applicable"
+    outside = ((key=="community" and o["community"] is True) or
+               (family in FAMILIES and (p["entity"] not in ACTORS[family]
+                                        or _inputs(o,family).get("ordinary") is False
+                                        or (family=="rights" and False in o["rights"].values()))))
     f["coverage"] = ("excluded" if excluded else
-                     "outside" if key=="community" and o["community"] is True else
+                     "outside" if outside else
                      "conflict" if f["evidence"]=="conflicting" else
                      "missing" if f["evaluation"]=="unresolved" else "assessed")
     if excluded:
@@ -176,6 +178,22 @@ def _describe(p,o,f,info,support,t,facts):
     f.update(observed=obs,support=[] if excluded else [support[o["id"]+"/"+k] for k in info["streams"]])
 
 
+def route_review(p):
+    folder = ROOT/"research/commitment/governance"
+    raw = (folder/"sources.json").read_bytes()
+    require(digest(raw)=="32d4cbada2c0a981b1a68ea68a4af5a21796539537598868ca4a6700615243f2",
+            "Route prompts changed. Recheck the source package.")
+    sources = decode_json(raw)
+    require(digest((folder/"statutes.json").read_bytes())==sources["projection"]["sha256"],
+            "Recheck the governance projection")
+    body = p["route"]
+    notes = sources["routes"][body]
+    issuer = p["entity"]==sources["issuer"]["registration"]
+    return dict(body=body,label=ROUTES[body],basis=p["basis"],prompt=notes["prompt"],
+                sourceSha256=digest(raw),review=sources["review"],
+                references=[k for k in notes["basis"] if issuer or "." in k])
+
+
 def assess(proposal, decision="none"):
     check(proposal)
     p = {**proposal,"records":[r for r in proposal["records"] if r["recorded"]<=proposal["cutoff"]]}
@@ -188,7 +206,7 @@ def assess(proposal, decision="none"):
                  facts=_facts(p,o,support,timings[k]),costs=[]) for k,o in options.items()]
     money = {**p,"options":[{**o,"days":timings[k]["elapsed"]} for k,o in options.items()]}
     finance = compare_money(money,[])[1]
-    route = dict(body=p["route"],label=ROUTES[p["route"]],basis=p["basis"])
+    route = route_review(p)
     material = [MODEL,p,org,sources,rules,metadata,alts,route,finance,timings]
     wire = dict(schemaVersion="1.0.0",decisionId="Packet-"+digest(canonical(material)),
                 profile="TW",actionDate=p["date"],knowledgeDate=p["cutoff"],coverageGaps=[],

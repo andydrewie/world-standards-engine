@@ -89,7 +89,7 @@ def compile_rules():
 
     for key, (area, domain, title, owner, action) in TESTS.items():
         when = fact("offsite" if key=="community" else "always")
-        needs = {"delivery":all_of("lineOnTime","waterOnTime"),
+        needs = {"delivery":all_of("startOnTime","lineOnTime","waterOnTime"),
                  "governance":all_of("governance","routeDeclared","priced"),
                  "funding":all_of("funding","priced")}.get(key,fact(key))
         add(key, "exercise."+key+".v1", domain, when, needs, "block" if key=="delivery" else "condition",

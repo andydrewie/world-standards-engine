@@ -1,0 +1,291 @@
+{
+  "version": "wse.tw.governance/1",
+  "asOf": "2026-12-12",
+  "jurisdiction": "TW",
+  "issuer": {
+    "name": "台灣積體電路製造股份有限公司",
+    "twse": "2330",
+    "registration": "22099131"
+  },
+  "purpose": "Human review prompts for a Taiwan company limited by shares. Issuer records apply to the parent only. No inference of authorization or participation.",
+  "review": "Machine research. Operational interpretation and practitioner review pending.",
+  "rights": {
+    "mojxml": "法務部資訊處 2026 中文法規_法律資料檔下載（全國法規資料庫，2026-12-04 版，WSE 擷取條文）。此開放資料依政府資料開放授權條款 (Open Government Data License) 進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。政府資料開放授權條款 https://data.gov.tw/license",
+    "other": "Public access for reference. Only citations, identifiers, attributed point facts and WSE paraphrases. No redistribution of site content or issuer PDFs. Check rights before ingestion or reuse."
+  },
+  "projection": {
+    "path": "statutes.json",
+    "sha256": "120c15e769b3dafe58df494e9d7bac24d98d684a89811b35fffe887954bdfaec"
+  },
+  "sources": {
+    "dataset": {
+      "publisher": "data.gov.tw",
+      "edition": "18289",
+      "language": "zh-Hant",
+      "locator": "Download URL, provider and OGDL 1.0",
+      "url": "https://data.gov.tw/dataset/18289",
+      "retrievedUtc": "2026-12-12T11:32:03+00:00",
+      "bytes": 529601,
+      "sha256": "f957a6ebfc259001dbeaf8bb2fbf9a4fad85ae6dea61ad5da7c4e67ad8140e29"
+    },
+    "mojxml": {
+      "publisher": "法務部資訊處",
+      "edition": "2026-12-04",
+      "language": "zh-Hant",
+      "locator": "FalV.zip → FalV.xml → 法規 / 法規內容 / 條文. Related dates under 最新異動日期, 生效內容 and 沿革內容.",
+      "url": "https://sendlaw.moj.gov.tw/PublicData/GetFile.ashx?DType=XML&AuData=CF",
+      "retrievedUtc": "2026-12-12T11:32:06+00:00",
+      "bytes": 6066068,
+      "sha256": "1da3dd88891becf70263e8106da5a66410c031e1bff19799432fd48be4aa04ec"
+    },
+    "twse": {
+      "publisher": "TWSE 法規分享知識庫",
+      "edition": "FL011292 • 2025-12-26",
+      "language": "zh-Hant",
+      "locator": "Company Act §§29, 31, 33, 172, 172-1, 178, 180, 183, 185, 202, 206, 277, 449",
+      "url": "https://twse-regulation.twse.com.tw/TW/law/DAT0201.aspx?FLCODE=FL011292",
+      "retrievedUtc": "2026-12-12T11:28:04+00:00",
+      "bytes": 294514,
+      "sha256": "e9c43811165282fdef0cca16df7fc83ec3de8407afad7db1f26e8260d1f6d681"
+    },
+    "twsehist": {
+      "publisher": "TWSE 法規分享知識庫",
+      "edition": "FL011292 • 2025-12-26",
+      "language": "zh-Hant",
+      "locator": "Amendment history entries 27–29",
+      "url": "https://twse-regulation.twse.com.tw/TW/law/DAT01.aspx?FLCODE=FL011292",
+      "retrievedUtc": "2026-12-12T11:28:49+00:00",
+      "bytes": 25692,
+      "sha256": "01f43d1e214921fe60caaec00e05bf40eb22bc0619a0b06bba2b33dcc110cf75"
+    },
+    "sea": {
+      "publisher": "TWSE 法規分享知識庫",
+      "edition": "FL007009 • 2024-08-07",
+      "language": "zh-Hant",
+      "locator": "Securities and Exchange Act §§14-5, 183",
+      "url": "https://twse-regulation.twse.com.tw/TW/law/DAT0201.aspx?FLCODE=FL007009",
+      "retrievedUtc": "2026-12-12T11:29:17+00:00",
+      "bytes": 161295,
+      "sha256": "46d7d43665cfad8c7ab68944df996638795349058e8301b8c32b6d4408102a01"
+    },
+    "seahist": {
+      "publisher": "TWSE 法規分享知識庫",
+      "edition": "FL007009 • 2024-08-07",
+      "language": "zh-Hant",
+      "locator": "Amendment history entries 32–33",
+      "url": "https://twse-regulation.twse.com.tw/TW/law/DAT01.aspx?FLCODE=FL007009",
+      "retrievedUtc": "2026-12-12T11:29:17+00:00",
+      "bytes": 24812,
+      "sha256": "0a24cd0549e7ebee820ba9d3396dd86c67e953b2f5ef3af1931901b9410bf866"
+    },
+    "boardpr": {
+      "publisher": "TSMC",
+      "edition": "2026-02-10",
+      "language": "en",
+      "locator": "Board resolutions, item 4. Distinguish items 5–7.",
+      "url": "https://pr.tsmc.com/english/news/3287",
+      "retrievedUtc": "2026-12-12T11:30:16+00:00",
+      "bytes": 184494,
+      "sha256": "a4af18ec537488f618abd33a61072f4aae4b13248d36676ea99bdd2bd0768eba"
+    },
+    "boardprcn": {
+      "publisher": "TSMC",
+      "edition": "2026-02-10",
+      "language": "zh-Hant",
+      "locator": "董事會重要決議，第四項",
+      "url": "https://pr.tsmc.com/chinese/news/3287",
+      "retrievedUtc": "2026-12-12T11:30:16+00:00",
+      "bytes": 185796,
+      "sha256": "28363741630fbc7e4db6092b7681b7f73f3a571220e0b8907792ab79f6895671"
+    },
+    "agmpr": {
+      "publisher": "TSMC",
+      "edition": "2026-06-04",
+      "language": "en",
+      "locator": "Shareholders’ meeting resolutions, amendment of articles",
+      "url": "https://pr.tsmc.com/english/news/3317",
+      "retrievedUtc": "2026-12-12T11:30:13+00:00",
+      "bytes": 177447,
+      "sha256": "8e3e127043ede13b32d909104508d7455b3592224b1dcb38cc3ccfcd10244529"
+    },
+    "agendacn": {
+      "publisher": "TSMC",
+      "edition": "2026-06-04",
+      "language": "zh-Hant",
+      "locator": "股東常會議事手冊, printed p. 5 item II, pp. 37–38 attachment VII, p. 46 old §19",
+      "url": "https://investor.tsmc.com/sites/ir/shareholders-meeting/2026-06-04/2026AGM_Agenda_C_wmn.pdf",
+      "retrievedUtc": "2026-12-12T11:29:17+00:00",
+      "bytes": 1135175,
+      "sha256": "cfd729def0dc99384263c875fe75b1e7f89c4efc0587dfb6ed038eb1e1bd31cf",
+      "index": "https://investor.tsmc.com/chinese/shareholders-meeting/2026",
+      "pdfPages": 58
+    },
+    "minutescn": {
+      "publisher": "TSMC",
+      "edition": "2026-06-04",
+      "language": "zh-Hant",
+      "locator": "股東常會議事錄, printed p. 4 item II, pp. 38–39 attachment VII",
+      "url": "https://investor.tsmc.com/sites/ir/shareholders-meeting/2026-06-04/2026AGM_Minutes_C_wmn.pdf",
+      "retrievedUtc": "2026-12-12T11:29:17+00:00",
+      "bytes": 2669474,
+      "sha256": "b705c68a5e246950204b029f339d692b5eeebaf600ddf2cbbc580e7d51958f5e",
+      "index": "https://investor.tsmc.com/chinese/shareholders-meeting/2026",
+      "pdfPages": 41
+    },
+    "articlescn": {
+      "publisher": "TSMC",
+      "edition": "2026-06-04",
+      "language": "zh-Hant",
+      "locator": "公司章程 §§18, 19, 19-2, 23–24, 29",
+      "url": "https://investor.tsmc.com/sites/ir/major-internal-policies/%E5%85%AC%E5%8F%B8%E7%AB%A0%E7%A8%8B%2820260604%29-c.pdf",
+      "retrievedUtc": "2026-12-12T11:29:17+00:00",
+      "bytes": 213661,
+      "sha256": "00407adf98168f2df8d09276ea9bd915c5e059d754c2fa6f5365351f7d4c371e",
+      "index": "https://investor.tsmc.com/chinese/major-internal-policies",
+      "pdfPages": 7
+    },
+    "boardpolicycn": {
+      "publisher": "TSMC",
+      "edition": "2022-11-08",
+      "language": "zh-Hant",
+      "locator": "董事會議事規則 §§4, 6, 11, 12, 15",
+      "url": "https://investor.tsmc.com/sites/ir/major-internal-policies/%E8%91%A3%E4%BA%8B%E6%9C%83%E8%AD%B0%E4%BA%8B%E8%A6%8F%E5%89%87%2820221108%29-c.pdf",
+      "retrievedUtc": "2026-12-12T11:29:17+00:00",
+      "bytes": 388630,
+      "sha256": "dbd74aa151486f050dd2581784c35680ddbc6a3b9239cf5290c8b244193b0aaf",
+      "index": "https://investor.tsmc.com/chinese/major-internal-policies",
+      "pdfPages": 5
+    },
+    "assetscn": {
+      "publisher": "TSMC",
+      "edition": "2026-06-04",
+      "language": "zh-Hant",
+      "locator": "取得或處分資產處理程序 §§2–4, 7–8",
+      "url": "https://investor.tsmc.com/sites/ir/major-internal-policies/%E5%8F%96%E5%BE%97%E8%99%95%E5%88%86%E8%B3%87%E7%94%A2%2820260604%29-c.pdf",
+      "retrievedUtc": "2026-12-12T11:30:43+00:00",
+      "bytes": 305143,
+      "sha256": "20a9a20469898421279571b8369b5d1ba8f029e0d0c49d88cda2ddb020424e1c",
+      "index": "https://investor.tsmc.com/chinese/major-internal-policies",
+      "pdfPages": 6
+    },
+    "officer": {
+      "publisher": "TSMC",
+      "edition": "undated • 2026-12-12 snapshot",
+      "language": "en",
+      "locator": "Corporate Governance Officer, appointment and responsibilities",
+      "url": "https://investor.tsmc.com/english/corporate-governance-officer",
+      "retrievedUtc": "2026-12-12T11:28:03+00:00",
+      "bytes": 185485,
+      "sha256": "50f4cfae4d1d878b34e17cd58f1e7debfda42a73b341089c976d00bc63df25d4"
+    },
+    "committees": {
+      "publisher": "TSMC",
+      "edition": "undated • 2026-12-12 snapshot",
+      "language": "en",
+      "locator": "Audit and Risk Committee, review matters",
+      "url": "https://investor.tsmc.com/english/committees",
+      "retrievedUtc": "2026-12-12T11:28:03+00:00",
+      "bytes": 195225,
+      "sha256": "b75262fab94c2365592d9f8726c94d8d9a84726e5b3e14b53764713479c7ed8a"
+    }
+  },
+  "observations": [
+    {
+      "id": "capex",
+      "on": "2026-02-10",
+      "body": "board",
+      "type": "capital-appropriation",
+      "amount": "44962.00",
+      "unit": "USD million",
+      "accuracy": "approximate",
+      "basis": [
+        "boardpr",
+        "boardprcn"
+      ]
+    },
+    {
+      "id": "articles",
+      "on": "2026-06-04",
+      "body": "shareholders",
+      "proposer": "board",
+      "type": "articles-amendment",
+      "article": "19",
+      "before": [
+        7,
+        10
+      ],
+      "proposed": [
+        9,
+        12
+      ],
+      "approvedAsProposed": true,
+      "after": [
+        9,
+        12
+      ],
+      "unit": "permitted director range",
+      "basis": [
+        "agendacn",
+        "minutescn",
+        "articlescn",
+        "agmpr"
+      ]
+    }
+  ],
+  "routes": {
+    "unknown": {
+      "prompt": [
+        "Which entity is committing, under which articles and delegation? Identify any reserved matters before proposing a route.",
+        "哪一法人承擔義務？先找出有效章程、授權及保留事項，再建議核決路徑。"
+      ],
+      "basis": [
+        "company.202",
+        "company.277",
+        "company.31"
+      ]
+    },
+    "manager": {
+      "prompt": [
+        "Verify appointment, effective mandate and limits for this entity, act and amount. Check prior board decisions and any required committee review.",
+        "確認經理人的任命、有效授權與範圍涵蓋本法人、行為及金額，核對既有董事會決議與應經的委員會審查。"
+      ],
+      "basis": [
+        "company.29",
+        "company.31",
+        "company.33",
+        "company.202",
+        "assetscn"
+      ]
+    },
+    "board": {
+      "prompt": [
+        "Check reserved matters, material transactions, committee procedure, conflicts and the circulated version. Record objections and signing limits.",
+        "核對保留事項、重大交易、委員會程序、利益衝突與送審版本，記錄異議和簽署權限。"
+      ],
+      "basis": [
+        "company.202",
+        "company.206",
+        "securities.14-5",
+        "articlescn",
+        "boardpolicycn",
+        "assetscn"
+      ]
+    },
+    "shareholders": {
+      "prompt": [
+        "Identify the reservation and proposer. Verify admission, notice, exact amendment and resolution record with governance staff.",
+        "確認保留事項與提案人，由治理人員核對受理、召集通知、修正內容及決議紀錄。"
+      ],
+      "basis": [
+        "company.172",
+        "company.172-1",
+        "company.183",
+        "company.185",
+        "company.277",
+        "agendacn",
+        "minutescn",
+        "articlescn"
+      ]
+    }
+  }
+}

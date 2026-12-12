@@ -76,7 +76,11 @@ def _event(doc, event):
         require(row["status"]!="blocked-under-assessed-rules","Revise the blocked plan first")
         require(not decision or (decision["version"]<prior["version"] and decision["receipt"]),
                 "Complete the prior follow-up and submit a new version before recording another choice")
+        voted = assess(p,event["state"])
+        require(voted["decisionId"]==a["decisionId"] and voted["executionAuthorized"] is False,
+                "Decision does not match the simulated assessment")
         doc["decision"] = dict(event,**stamp,receipt=None,consideredHead=doc["head"],
+                               permissionInput=voted["execution"]["evidenceInputSha256"],
                                openAtMeeting=[f["ruleId"] for f in row["findings"]
                                               if f["evaluation"] not in ("satisfied","not-applicable")])
         doc["resolutions"].append(doc["decision"])

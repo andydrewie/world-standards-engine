@@ -10,14 +10,17 @@
     {"id":"rush","label":["Single crew","單班趕工"],"days":12,"low":420000000,"high":490000000,
      "labor":{"ordinary":true,"day":750,"month":2820,"cycle":null,"staff":12000,"flex":false,"union":true,"filed":null},
      "environment":{"ordinary":true,"deadline":"2027-01-31","revised":null,"completion":"2027-01-26"},
+     "rights":{"domestic":null,"tradeSecret":null,"soleOwner":null},
      "transfer":false,"grant":null,"community":true},
     {"id":"relay","label":["Partner line","協力產線"],"days":19,"low":595000000,"high":710000000,
      "labor":{"ordinary":true,"day":690,"month":2640,"cycle":null,"staff":12000,"flex":false,"union":true,"filed":null},
      "environment":{"ordinary":true,"deadline":"2027-01-31","revised":"2027-02-10","completion":"2027-02-04"},
+     "rights":{"domestic":true,"tradeSecret":true,"soleOwner":true},
      "transfer":true,"grant":"P7 rev C · Partner K, Taiwan site 2 · pilot batches 1–2 only · 15 Jan–5 Feb 2027","community":false},
     {"id":"phased","label":["Staged ramp","分段投產"],"days":32,"low":500000000,"high":560000000,
      "labor":{"ordinary":true,"day":630,"month":2010,"cycle":null,"staff":12000,"flex":false,"union":true,"filed":null},
      "environment":{"ordinary":true,"deadline":"2027-01-31","revised":null,"completion":"2027-01-28"},
+     "rights":{"domestic":null,"tradeSecret":null,"soleOwner":null},
      "transfer":false,"grant":null,"community":false}
   ],
   "records":[]

@@ -72,3 +72,31 @@ class Review(unittest.TestCase):
         p["route"] = "manager"
         with self.assertRaisesRegex(ValueError, "route"):
             step(start(p), event)
+
+    def test_earliest_possible_delivery(self):
+        p = example()
+        p["target"] = "2027-01-14"  # Before the 15 Jan start.
+        partner = next(o for o in p["options"] if o["id"] == "relay")
+        partner["days"] = partner["environment"]["completion"] = None
+        o, f = relay(assess(p))
+        self.assertEqual(f["delivery"]["evaluation"], "blocked")
+        self.assertIsNone(o["slack"])
+        self.assertIsNone(o["finish"])
+
+    def test_unsupported_and_unknown_are_distinct(self):
+        for family in ("labor", "environment"):
+            for ordinary, expected in ((False, "outside"), (None, "missing")):
+                with self.subTest(family=family, ordinary=ordinary):
+                    p = supported()
+                    partner = next(o for o in p["options"] if o["id"] == "relay")
+                    partner[family]["ordinary"] = ordinary
+                    o, f = relay(assess(p))
+                    self.assertEqual(o["status"], "review-required")
+                    self.assertEqual(f[family + ".boundary"]["coverage"], expected)
+                    self.assertEqual(f["funding"]["evaluation"], "satisfied")
+        p = supported()
+        p["entity"] = "47217677"  # Supported employer, outside the EIA actor list.
+        _, f = relay(assess(p))
+        self.assertEqual(f["environment.boundary"]["coverage"], "outside")
+        self.assertEqual(f["labor.boundary"]["evaluation"], "satisfied")
+        self.assertEqual(f["funding"]["coverage"], "missing")

@@ -2,14 +2,16 @@
 
 在投入資金與人力前，先依據法規、標準、合約與內部政策檢視提案。比較各種方案，看看證據改變時，哪些決定需要重新審議。
 
-[**回到決策當天 →**](https://andydrewie.github.io/world-standards-engine/replay/?lang=zh-Hant) &nbsp; · &nbsp; [本機執行](#本機執行) &nbsp; · &nbsp; [English](README.md)
+[**決策回放 →**](https://andydrewie.github.io/world-standards-engine/replay/?lang=zh-Hant) · [本機執行](#本機執行) · [English](README.md)
 
+<p>
 <a href="https://andydrewie.github.io/world-standards-engine/replay/?lang=zh-Hant">
   <picture>
     <source media="(max-width: 700px)" srcset="docs/media/landing/decision-zh-small.svg">
     <img src="docs/media/landing/decision-zh.svg" width="100%" alt="台積電交期演練。7 月 19 日已有依據要求逐批查核，8 月 5 日可擬定暫估區間。到了 8 月 6 日，逐單承諾交期仍須審查。">
   </picture>
 </a>
+</p>
 
 **2018 年 8 月 5 日**，台積電公告，約八成受影響機台已復原。假設客戶要求確認交期，你能承諾什麼？
 
@@ -32,14 +34,16 @@
 
 **用電增加，排放總量也能下降嗎？** 聯電母公司用電增加，市場基準法計算的範疇二排放量卻下降。台積電每 12 吋晶圓光罩層的範疇二排放強度下降，市場基準法的排放總量則上升。[試算用電成長 →](https://andydrewie.github.io/world-standards-engine/replay/?lang=zh-Hant#power)
 
+<p>
 <a href="https://andydrewie.github.io/world-standards-engine/replay/?lang=zh-Hant#power">
   <picture>
     <source media="(max-width: 700px)" srcset="docs/media/landing/electricity-zh-small.svg">
     <img src="docs/media/landing/electricity-zh.svg" width="100%" alt="2024 至 2025 會計年度。聯電母公司用電增加 7.32%，市場基準範疇二排放減少 4.03%。台積電用電約增 12.60%，市場基準範疇二排放增加 1.58%。">
   </picture>
 </a>
+</p>
 
-請在各自的報導邊界內比較年度變化。這些數據無法單獨證明某一份購電合約的成效。[聯電資料](research/replay/value/README.md) · [台積電資料](research/replay/power/README.md) · [下載八筆聯電 XBRL 事實](https://andydrewie.github.io/world-standards-engine/replay/umc-parent-xbrl.zip) · [WSE 轉換方式](research/replay/xbrl/README.md)
+請在各自的報導邊界內比較年度變化。這些數據無法單獨證明某一份購電合約的成效。[聯電資料](research/replay/value/README.md) · [台積電資料](research/replay/power/README.md) · [下載 WSE 轉換的聯電 XBRL 資料](https://andydrewie.github.io/world-standards-engine/replay/umc-parent-xbrl.zip) · [WSE 轉換方式](research/replay/xbrl/README.md)
 
 - **[準備投產提案](https://andydrewie.github.io/world-standards-engine/prepare/?lang=zh-Hant)**　檢查排班、回收水系統測試與客戶同意。撤回模擬的環評展延佐證後，一項判定須重審，另 71 項維持不變。[董事會議摘要](runs/commitment/meeting-zh.txt)
 - **[進入決策室](https://andydrewie.github.io/world-standards-engine/board/?lang=zh-Hant#labor)**　檢視排班、環評期限、委外、銀行限額或技術授權。[五個決策模型](docs/BOARD.md#本機操作)

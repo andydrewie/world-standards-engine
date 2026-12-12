@@ -1,15 +1,17 @@
 # World Standards Engine
 
-Before committing money or people, test a proposal against laws, standards, contracts and policies. Compare alternatives and see which decisions need another look when the evidence changes.
+Test a proposal against laws, standards, contracts and policies before you commit. Compare alternatives and revisit decisions when the evidence changes.
 
-[**Try the decision replay →**](https://andydrewie.github.io/world-standards-engine/replay/) &nbsp; · &nbsp; [Run locally](#run-the-engine) &nbsp; · &nbsp; [繁體中文](README.zh-Hant.md)
+[**Replay →**](https://andydrewie.github.io/world-standards-engine/replay/) · [Run locally](#run-the-engine) · [繁體中文](README.zh-Hant.md)
 
+<p>
 <a href="https://andydrewie.github.io/world-standards-engine/replay/">
   <picture>
     <source media="(max-width: 700px)" srcset="docs/media/landing/decision-en-small.svg">
     <img src="docs/media/landing/decision-en.svg" width="100%" alt="TSMC delivery rehearsal. On 19 July a lot review had support. On 5 August a provisional estimate also gained support. Reconfirming every order still required review on 6 August.">
   </picture>
 </a>
+</p>
 
 **5 August 2018.** TSMC reported that about 80% of affected tools had recovered. Imagine a customer asks for a firm date. What can you promise?
 
@@ -30,14 +32,16 @@ Inspired by [Lean U.S. Law](https://github.com/lexifina/lean-us-law), WSE makes 
 
 ## Explore other decisions
 
-**Can electricity demand grow while emissions fall?** UMC’s parent company used more electricity and reported fewer market-based Scope 2 tonnes. TSMC reported lower Scope 2 emissions per 12-inch wafer layer while total market-based tonnes rose. [Test a growing load →](https://andydrewie.github.io/world-standards-engine/replay/#power)
+**Can electricity demand grow while emissions fall?** UMC’s parent-only figures show higher electricity use and lower market-based Scope 2 emissions. TSMC reported lower Scope 2 emissions per 12-inch wafer layer while total market-based tonnes rose. [Test a growing load →](https://andydrewie.github.io/world-standards-engine/replay/#power)
 
+<p>
 <a href="https://andydrewie.github.io/world-standards-engine/replay/#power">
   <picture>
     <source media="(max-width: 700px)" srcset="docs/media/landing/electricity-en-small.svg">
     <img src="docs/media/landing/electricity-en.svg" width="100%" alt="FY2024 to FY2025. UMC parent electricity rose 7.32% and market-based Scope 2 fell 4.03%. TSMC electricity rose approximately 12.60% and market-based Scope 2 rose 1.58%.">
   </picture>
 </a>
+</p>
 
 Compare annual changes within each reporting boundary. The figures cannot establish what a single power contract achieved. [UMC inputs](research/replay/value/README.md) · [TSMC inputs](research/replay/power/README.md) · [Download WSE’s UMC XBRL export](https://andydrewie.github.io/world-standards-engine/replay/umc-parent-xbrl.zip) · [WSE transformation](research/replay/xbrl/README.md)
 

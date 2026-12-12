@@ -1,0 +1,9 @@
+# Independent challenge before correction
+
+The [captured failure](line.json) contains the previous policy ID, input and result. Changing an already qualified packaging line and documenting only the new equipment acceptance left the old consent active. The independent reviewer also removed an intermediate cost quote and recomputed only the packet checksum. The final digest remained unchanged.
+
+[Apple RSS 069-0135-N §6.1, page 18](https://www.apple.com/environment/pdf/Apple_Regulated_Substances_Specification.pdf#page=18) expressly addresses production lines, process and goods modifications after qualification. The previous packaging-only policy missed the line. A revalidated tool alone must never transfer the previous notice, tests or written consent. The wet and cured material assessment also depends on the production process. Require a fresh finding linked to this configuration. Delivery and the separate weight calculation must stay supported.
+
+Use the same conservative check on a changed input or processor. Either might affect the qualified goods or process. An identifier change alone cannot decide that question. Accept a documented finding that the approved specification and consent still cover the proposed scope where the reviewer has established that basis. Never infer a fresh consent from a purchase or impose a universal requirement to obtain a new letter for every lot. The existing adverse controls for sourcing and combined changes retain all previous gaps and add the four process checks. No original case is removed. Keep freight duration separate from manufacturing lead time.
+
+Bind each digest to its preceding digest. After removal of an intermediate revision the original final digest must fail verification. A user who can rewrite all digests can still forge a different unsigned packet. Retain a trusted outside copy.

@@ -79,16 +79,24 @@ def fresh(context,root,zh,directory):
     p.locator("#start-evidence").focus()
     p.keyboard.press("Enter")
     expect(p.locator("#target [name=name]")).to_be_focused()
+    p.evaluate("""() => {
+        const status = document.querySelector('#activity')
+        new MutationObserver(() => {
+            if (status.textContent && document.querySelector('#work').inert)
+                window.observedBusy = status.textContent
+        }).observe(status, {childList:true})
+    }""")
     p.locator("#assertion").set_input_files(INPUT)
     expect(p.locator("#target [name=amount]")).to_have_value("342.500",timeout=WAIT)
     ready(p)
+    assert ("驗證" if zh else "Validating") in p.evaluate("window.observedBusy")
     expect(p.locator("#target [name=amount]")).to_be_disabled()
     for k,v in dict(name="Example Components Ltd",purpose="Internal review / 內部複核",party="Finance",cutoff="2026-04-01",preparer="Sample analyst / 編製人").items():
         p.locator(f"#target [name={k}]").fill(v)
     p.locator("#target [name=level]").select_option("reasonable")
     p.locator("#start-evidence").click()
     for k,v in dict(title=TITLE,version="lab-1",acquired="2026-04-01",known="2026-03-21",
-                  reference="Training archive / p. 1 / "+"long-reference-"*24).items():
+                  reference="Training archive / training.pdf / p. 1"+("long-reference-"*24 if zh else "")).items():
         p.locator(f"#add [name={k}]").fill(v)
     upload(p,"#document","scan.pdf",make_pdf(""),"application/pdf")
     p.locator("#extract").click()
@@ -97,7 +105,10 @@ def fresh(context,root,zh,directory):
         p.locator("#document").set_input_files([])
         p.locator("#add textarea").fill(BODY)
     else:
-        upload(p,"#document","lab.pdf",make_pdf(BODY.replace("•","-").replace("·","-")),"application/pdf")
+        evidence=make_pdf(BODY.replace("•","-").replace("·","-"))
+        if directory:
+            (directory/"training.pdf").write_bytes(evidence)
+        upload(p,"#document","training.pdf",evidence,"application/pdf")
     p.locator("#extract").click()
     expect(p.locator("[data-field=metric]")).to_be_visible(timeout=WAIT)
     ready(p)

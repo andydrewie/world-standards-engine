@@ -93,3 +93,5 @@ python -m docs.media.scope.render --check
 python -m operations.review_site --portfolio "$portfolio_dir/site" --output "$portfolio_dir/combined"
 python -m tests.commitment.check_public --site "$portfolio_dir/combined"
 python -m tests.scope.check_ui --site "$portfolio_dir/combined"
+python -m tests.scope.check_portable --site "$portfolio_dir/combined"
+python -m operations.review_archive --site "$portfolio_dir/combined" --output "$portfolio_dir/site.zip"

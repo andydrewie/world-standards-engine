@@ -1,6 +1,6 @@
 # World Standards Engine — enterprise execution principles
 
-The [charter](CHARTER.md) and the integrity, execution and delivery controls below apply across releases. The [active contract](research/commitment/contract.md) and [dependency queue](research/commitment/queue.json) define the current deliverable. See [status](STATUS.md) and [generated coverage](COVERAGE.md). Follow the current assignment for scope and authorization.
+The [charter](CHARTER.md) and the integrity, execution and delivery controls below apply across releases. The [active contract](research/scope/acceptance.md) and [dependency queue](research/scope/queue.json) define the current deliverable. See [status](STATUS.md) and [generated coverage](COVERAGE.md). Follow the current assignment for scope and authorization.
 
 The bootstrap, first integration floor, original GitHub setup and suggested initial investigations below describe the founding campaign. Keep those results and the [Taiwan closure](runs/2026-12-11-taiwan-enterprise-closure/README.md) as prior evidence. They do not direct a fresh bootstrap, new repository settings or a rerun of exhausted access attempts. Report only observed capabilities and resource use.
 

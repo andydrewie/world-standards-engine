@@ -10,7 +10,7 @@ STATES = {
     "no": ("Mismatch", "不符"),
     "conflict": ("Conflicting readings", "解讀衝突"),
     "withdrawn": ("Withdrawn", "已撤回"),
-    "unresolved": ("Reliance unresolved", "信賴權限未定"),
+    "unresolved": ("Unresolved", "待釐清"),
     "restricted": ("Use restricted", "使用受限"),
     "accepted": ("Accepted", "採用"),
     "corrected": ("Corrected", "已更正"),
@@ -42,6 +42,19 @@ def write(version, lang):
     def status(s):
         return STATES.get(s, (s, s))[zh]
 
+    def reliance(s):
+        return tr("Reliance unresolved", "信賴權限未定") if s == "unresolved" else status(s)
+
+    def reading(field, value):
+        if zh:
+            labels = {
+                "metric": {"Scope1": "範疇一"},
+                "level": {"reasonable": "合理確信", "limited": "有限確信"},
+                "direct-verification": {"yes": "是", "no": "否"},
+            }
+            return labels.get(field, {}).get(value, value)
+        return value
+
     d, r = version["draft"], version["result"]
     t = d["target"]
     lines = [
@@ -53,9 +66,9 @@ def write(version, lang):
         + t["scheme"]
         + "#"
         + t["identifier"],
-        f"{t['metric']}  {t['amount']} {t['unit']}  ·  {t['start']} — {t['end']}",
+        f"{reading('metric', t['metric'])}  {t['amount']} {t['unit']}  ·  {t['start']} — {t['end']}",
         t["population"],
-        tr("Requested level", "要求程度") + "  " + t["level"],
+        tr("Requested level", "要求程度") + "  " + reading("level", t["level"]),
         tr("Reliance request", "擬信賴對象與用途") + "  " + t["party"] + "  ·  " + t["purpose"],
         tr("Prepared by", "編製者")
         + "  "
@@ -69,7 +82,7 @@ def write(version, lang):
         tr("Findings by document", "各文件審閱結果"),
     ]
     for row, c in zip(r["candidates"], d["candidates"], strict=True):
-        lines.append("  ·  ".join([row["id"], c["title"], status(row["technical"]), status(row["reliance"])]))
+        lines.append("  ·  ".join([row["id"], c["title"], status(row["technical"]), reliance(row["reliance"])]))
     lines.extend(
         [
             "",
@@ -107,9 +120,15 @@ def write(version, lang):
                 ),
             ]
         )
+        if row["reliance"] == "restricted":
+            lines.append(tr("Ask the rights holder for terms covering this party and use.",
+                            "請向權利人確認適用於本對象及用途的條款。"))
+        else:
+            lines.append(tr("Ask the engagement owner to confirm rights for this use.",
+                            "請委任負責人確認此用途的權限。"))
         for f in row["facets"]:
             lines.append(
-                f"{LABELS[f['id']][zh]} · {status(f['state'])}   {tr('requested', '要求')} {f['expected']}  /  {tr('observed', '觀察')} {f['observed'] or '—'}"
+                f"{LABELS[f['id']][zh]} · {status(f['state'])}   {tr('requested', '要求')} {reading(f['id'], f['expected'])}  /  {tr('observed', '觀察')} {reading(f['id'], f['observed']) or '—'}"
             )
             if f["state"] != "yes":
                 lines.append("  " + f["why"][zh] + " " + f["next"][zh])
@@ -117,7 +136,7 @@ def write(version, lang):
         for key in FIELDS:
             for q in c["fields"].get(key, []):
                 lines.append(
-                    f"  {FIELDS[key] if zh else key} · {status(q['status'])} · {q['value']}  {q['note']}"
+                    f"  {FIELDS[key] if zh else key} · {status(q['status'])} · {q['value']}  {q['note']}".rstrip()
                 )
                 if q["status"] in ("accepted", "corrected"):
                     lines.append(f"  p.{q['page']} L{q['line']}–{q['end']}  " + passage(x, q))

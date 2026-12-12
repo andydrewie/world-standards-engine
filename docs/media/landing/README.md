@@ -1,5 +1,7 @@
 # A decision you can check
 
+This presentation study documents the earlier historical landing page. The [current artwork](../scope/render.py) follows a Scope 1 opinion through three assessed revisions.
+
 [English](../../../README.md) · [繁體中文](../../../README.zh-Hant.md) · [Play the case](https://andydrewie.github.io/world-standards-engine/replay/)
 
 ## The anchor is Lean U.S. Law

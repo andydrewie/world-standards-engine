@@ -2,13 +2,19 @@
 
 ## Scope 1 evidence review · candidate
 
-[Acceptance record](research/scope/acceptance.md) · [Queue](research/scope/queue.json). Branch `codex/scope-evidence`. The public deployment remains the earlier release pending authorization.
+[Start a local review](docs/SCOPE.md) · [Prepared reader](runs/scope/review.zip?raw=true) · [Acceptance](research/scope/acceptance.md) · [Queue](research/scope/queue.json) · [Verification](runs/scope/README.md) · [PR #8](https://github.com/andydrewie/world-standards-engine/pull/8)
+
+A preparer can import a single WSE xBRL-JSON claim, check PDF or text suggestions against the original passages, and export or reopen a versioned assessment. A technical match cannot establish reliance rights. The [held-out machine review](research/scope/transfer/README.md) required extensive manual mapping. [Paired results](research/scope/effort/README.md) established no efficiency advantage. [Audit dispositions](docs/review-legacy.md) keep the earlier simulations bounded.
+
+Review branch `codex/scope-evidence`. Merge and public deployment await a separate owner decision. The [public site](https://andydrewie.github.io/world-standards-engine/) remains the prior release at the time of this assessment.
+
+## Earlier releases
 
 ## GitHub presentation · 12 December 2026
 
 [English](README.md) · [繁體中文](README.zh-Hant.md) · [Lean U.S. Law comparison, sample and reproduction](docs/media/landing/README.md)
 
-The landing pages follow the same TSMC decision through the public replay and local evaluator. The figures use three cutoff assessments and two annual electricity series. The shared verification script checks regeneration. The underlying [decision replay merge](https://github.com/andydrewie/world-standards-engine/pull/6) passed [main CI](https://github.com/andydrewie/world-standards-engine/actions/runs/48978772073). The presentation change adds no operational authority or new assessed scope.
+The prior landing pages follow the same TSMC decision through the public replay and local evaluator. The figures use three cutoff assessments and two annual electricity series. The shared verification script checks regeneration. The underlying [decision replay merge](https://github.com/andydrewie/world-standards-engine/pull/6) passed [main CI](https://github.com/andydrewie/world-standards-engine/actions/runs/48978772073). The presentation change adds no operational authority or new assessed scope.
 
 ## Decision replay · codex/decision-replay
 

@@ -4,7 +4,9 @@ export const esc = value => String(value ?? "").replaceAll("&","&amp;")
   .replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
 const mode = document.body.dataset;
 const local = mode.mode === "local";
-const site = local ? "https://andydrewie.github.io/world-standards-engine/" : "./";
+const embedded = $("#portable");
+const site = local || embedded ? "https://andydrewie.github.io/world-standards-engine/" : "./";
+let offline;
 const repo = "https://github.com/andydrewie/world-standards-engine/blob/";
 const params = new URLSearchParams(location.search);
 let chinese = params.get("lang") === "zh-Hant";
@@ -90,7 +92,7 @@ export async function run(task, text=t("Working…","處理中…")){
   }
 }
 function routeLegacy(){
-  if(!local && /^#(?:\d{4}-[\w-]+|workspace)$/.test(location.hash)){
+  if(!local && !embedded && /^#(?:\d{4}-[\w-]+|workspace)$/.test(location.hash)){
     location.replace("./portfolio/"+location.search+location.hash);
     return true;
   }
@@ -103,7 +105,8 @@ function chrome(){
   $("#skip").textContent = t("Skip to review","前往審查");
   $("#lang").textContent = t("繁體中文","English");
   $("#lang").lang = t("zh-Hant","en");
-  $("#mode").innerHTML = icon(mode.mode)+(local?t("Local workspace","本機工作區"):t("Prepared example","預先評估範例"));
+  $("#mode").innerHTML = icon(mode.mode)+(local?t("Local workspace","本機工作區"):
+    embedded?t("Prepared example · offline","預先評估範例 · 離線"):t("Prepared example","預先評估範例"));
   const query=chinese?"?lang=zh-Hant":"";
   const links=[
     ["prepare/","Can we start production?","可以開始投產嗎？"],
@@ -111,7 +114,7 @@ function chrome(){
     ["replay/","Could a past decision have changed?","過往的決定有機會改變嗎？"],
     ["replay/#power","Can electricity use grow?","如何因應用電成長？"],
     ["replay/#dividends","Do distributions reconcile?","股利分派金額一致嗎？"],
-    ["portfolio/","Which requirements apply? · Taiwan 20","哪些要求適用？ · 臺灣 20 家企業"]
+    [local || embedded?"#2330-tool-review":"portfolio/","Which requirements apply? · Taiwan 20","哪些要求適用？ · 臺灣 20 家企業"]
   ];
   $("#research").innerHTML=`<summary>${t("Other questions","其他決策")} ${icon("down")}</summary>
     <nav>${links.map(([path,en,zh])=>external(site+path.replace(/(#.*)?$/,query+"$1"),t(en,zh))).join("")}</nav>`;
@@ -126,11 +129,13 @@ function chrome(){
     ${sampleLinks()}</div></details>`}`;
   $("#footer").innerHTML=`<div>${t("Research comparison only. No authorization to publish or rely.","僅供研究比對。未授權發布或信賴。")}</div>
     <div>${external(repo+(mode.build || "main")+"/docs/SCOPE.md", t("Method and limits","方法與限制"))}
+    ${!local?" · "+t("Assessment as of 2026-12-12 · Packet","評估基準日 2026-12-12 · 資料包")+" <code>"+short(mode.digest)+"</code>":""}
     ${mode.build ? " · "+t("Build","版本")+" <code>"+short(mode.build)+"</code>" : ""}</div>`;
 }
 export function sampleLinks(){
+  const href=name=>offline?offline.samples[name]:"./"+name;
   return `<p>${t("Fictional training files","虛構練習檔案")}<br>
-    <a href="./example.json" download>WSE xBRL-JSON</a> · <a href="./line4.txt" download>${t("Text excerpt","文字摘錄")} ↓</a></p>`;
+    <a href="${href("example.json")}" download="example.json">WSE xBRL-JSON</a> · <a href="${href("line4.txt")}" download="line4.txt">${t("Text excerpt","文字摘錄")} ↓</a></p>`;
 }
 export function policy(){
   return `<details id="policy" class="policy"><summary>${t("Comparison policy","比對政策")} · scope1-fit/1</summary>
@@ -307,9 +312,13 @@ export function showPacket(doc,changed) {
   renderResult();
 }
 async function checked(name,hash){
-  const response=await fetch("./"+name,{cache:"no-store"});
-  if(!response.ok)throw Error(name);
-  const bytes=await response.arrayBuffer();
+  let bytes;
+  if(offline)bytes=Uint8Array.from(atob(offline.files[name]),c=>c.charCodeAt(0));
+  else {
+    const response=await fetch("./"+name,{cache:"no-store"});
+    if(!response.ok)throw Error(name);
+    bytes=await response.arrayBuffer();
+  }
   if(!hash || await digest(bytes)!==hash)throw [ "The published files do not match. Reload to get one complete version.", "發布檔案版本不符。請重新載入完整版本。" ];
   return bytes;
 }
@@ -347,7 +356,7 @@ $("#work").addEventListener("click",e=>{
 $("#lang").onclick=()=>{
   chinese=!chinese;
   params.set("lang",lang());
-  history.replaceState(null,"","?"+params+location.hash);
+  if(!embedded)history.replaceState(null,"","?"+params+location.hash);
   error(bilingualError);
   chrome();
   if($("#retry"))$("#retry").textContent=t("Retry","重試");
@@ -364,6 +373,13 @@ document.addEventListener("click",e=>{
   for(const d of document.querySelectorAll("#research[open],.launch[open]")) if(!d.contains(e.target)) d.open=false;
 });
 async function start(){
+  if(embedded){
+    offline=JSON.parse(embedded.textContent);
+    for(const name of ["example.json","line4.txt"]){
+      const data=await checked(name,offline.samples[name]);
+      offline.samples[name]=URL.createObjectURL(new Blob([data],{type:"application/octet-stream"}));
+    }
+  }
   chrome();
   if(local){
     editor = await import("./editor.js");

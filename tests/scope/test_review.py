@@ -93,6 +93,16 @@ class Review(unittest.TestCase):
             self.assertIn("2196516", text)
             self.assertIn("p.1 L", text)
 
+    def test_unresolved_reading_is_separate_from_use(self):
+        d = draft()
+        d["candidates"][0]["fields"]["procedure"][0]["status"] = "unresolved"
+        packet = assess(d)
+        en, zh = (export(packet, 1, lang).decode() for lang in ("en", "zh-Hant"))
+        self.assertIn("procedure · Unresolved", en)
+        self.assertIn("查證程序 · 待釐清", zh)
+        self.assertIn("合理確信", zh)
+        self.assertIn("信賴權限未定", zh)
+
     def test_dates_and_change_history(self):
         d = draft()
         self.assertEqual(row(assess(d))["technical"], "match")

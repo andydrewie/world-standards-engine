@@ -165,6 +165,7 @@ def replay(original, work):
                 revision=version["hash"],
                 processor=receipt["processor"],
                 firstRevisionIdentical=version["hash"] == first["revision"],
+                exportHashes={k: digest(v) for k, v in exports.items()},
                 originalExportsIdentical=all(
                     digest(v) == first["privateOutputSha256"]["export." + k] for k, v in exports.items()
                 ),

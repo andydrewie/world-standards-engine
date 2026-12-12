@@ -1,0 +1,114 @@
+{
+  "version": "1.0",
+  "sources": {
+    "factoriescsv": {
+      "url": "https://www.ida.gov.tw/opendata/02/SDD6569.csv",
+      "locator": "MOEA IDA dataset 6569 • 登記工廠名錄 CSV index row 1 • 年份 113",
+      "retrieved": "2026-12-12",
+      "sha256": "bab55966f671d701ef8bc00f093095a8ebd6e9e147fc2fd70d969aaa66ba7a99",
+      "rights": "經濟部產業發展署 2026 登記工廠名錄 6569 • 2026-12-12 snapshot • Open Government Data License v1.0 https://data.gov.tw/license • WSE projection",
+      "retrievedUtc": "2026-12-11T23:50:59+00:00",
+      "bytes": 205
+    },
+    "registrycsv": {
+      "url": "https://serv.gcis.nat.gov.tw/RDownLoad/Data/statistical/%E7%94%9F%E7%94%A2%E4%B8%AD%E5%B7%A5%E5%BB%A0%E6%B8%85%E5%86%8A.zip",
+      "locator": "MOEA IDA dataset 6569 • zip member 11510.csv • 101,527 data rows after the header",
+      "retrieved": "2026-12-12",
+      "sha256": "9dac3034b10334ffeefe1034c0118eaa374068130309f869940c515184a9ef6e",
+      "rights": "經濟部產業發展署 2026 登記工廠名錄 6569 • 11510.csv • 2026-12-12 snapshot • Open Government Data License v1.0 https://data.gov.tw/license • WSE projection",
+      "retrievedUtc": "2026-12-11T23:51:30+00:00",
+      "bytes": 6283491
+    },
+    "tsmc": {
+      "url": "https://investor.tsmc.com/sites/ir/annual-report/2025/2025%20TSMC%20Annual%20Report.E.pdf",
+      "locator": "2025 annual report PDF page 2 • Tainan Fab 18A and 18B directory",
+      "retrieved": "2026-12-12",
+      "sha256": "3fb7ae4ad972aa2bc6e45bb36635152ad89d52f4a7165f389bcb94eeb54a6abd",
+      "rights": "© Issuer, 2025 annual or sustainability report. Facts and page pointers only. No report redistribution.",
+      "retrievedUtc": "2026-12-11T23:51:30+00:00",
+      "bytes": 6888808
+    },
+    "tsmcesg": {
+      "url": "https://esg.tsmc.com/file/public/2025-TSMC-Sustainability-Report-e.pdf",
+      "locator": "2025 sustainability report PDF pages 174 and 182 • contractor stop-work and abnormal overtime escalation",
+      "retrieved": "2026-12-12",
+      "sha256": "98a4f939d0a437d4253e81713bd7590f1487b8ce40af4847e0b72bb676716783",
+      "rights": "© Issuer, 2025 annual or sustainability report. Facts and page pointers only. No report redistribution.",
+      "retrievedUtc": "2026-12-11T23:53:06+00:00",
+      "bytes": 21714333
+    },
+    "umc": {
+      "url": "https://www.umc.com/upload/media/08_Investors/Annual_Reports/annual_report_english_pdf/2025/2025AR_ENG_all.pdf",
+      "locator": "2025 annual report PDF pages 2, 4, 56 • Fab 12A directory, capacity expansion, labor findings and response",
+      "retrieved": "2026-12-12",
+      "sha256": "54c65ae99654913f2ea263a5ca1be66af85bb8fe851010ce3fd6969006b208d0",
+      "rights": "© Issuer, 2025 annual or sustainability report. Facts and page pointers only. No report redistribution.",
+      "retrievedUtc": "2026-12-11T23:51:41+00:00",
+      "bytes": 6441766
+    },
+    "wistron": {
+      "url": "https://www.wistron.com/file/9ecdf53a-9c8a-4df8-aeed-7568724eb956/2025_WistronAnnualReport_EN.pdf",
+      "locator": "2025 annual report PDF pages 73, 98 • board capital budget at Hukou, labor orders §4.5.2",
+      "retrieved": "2026-12-12",
+      "sha256": "e840c9a8c88f236dd69320c084384cc84d0e6fdb5bc38401ca518f3308766e16",
+      "rights": "© Issuer, 2025 annual or sustainability report. Facts and page pointers only. No report redistribution.",
+      "retrievedUtc": "2026-12-11T23:51:30+00:00",
+      "bytes": 4817785
+    }
+  },
+  "scope": "Business ID and exact TWSE issuer name prefix on a manufacturing row in MOEA IDA registry. Site activity anchors the example only. Direct employment, worker coverage, assigned workplace, staffing and project approval require other evidence.",
+  "dating": "Index label ROC 113 differs from delivered ZIP member 11510.csv. ZIP Last-Modified 2026-11-19T01:53:20Z. The retrieved snapshot supports listed status only. No effective date inferred from either label.",
+  "sites": [
+    {
+      "code": "3231",
+      "entity": "緯創資通股份有限公司",
+      "businessId": "12868358",
+      "identityPath": "cases/tw20/public/3231.json",
+      "identitySha256": "14e8764f3b34b4a0aa2c9237f54046a180275baf10f79ca360e4ec6df8d58365",
+      "registryDataRow": 55644,
+      "registration": "04001153",
+      "registeredRoc": "1120928",
+      "name": "緯創資通股份有限公司湖口廠",
+      "address": "新竹縣湖口鄉勝利村工業三路2號",
+      "status": "生產中",
+      "industries": "27電腦、電子產品及光學製品製造業、27電腦、電子產品及光學製品製造業",
+      "products": "271電腦及其週邊設備",
+      "issuerSource": "wistron",
+      "corroboration": "Wistron records a board capital budget decision including Hukou. The New Taipei disposition does not identify the employee site."
+    },
+    {
+      "code": "2303",
+      "entity": "聯華電子股份有限公司",
+      "businessId": "47217677",
+      "identityPath": "cases/tw20/public/2303.json",
+      "identitySha256": "6fde653e20f07ad633abd4d4ebf20240f02cf69ecec5d37135251fc95888183b",
+      "registryDataRow": 56728,
+      "registration": "94A00004",
+      "registeredRoc": "0900830",
+      "name": "聯華電子股份有限公司Fab12A廠",
+      "address": "臺南市新市區豐華里南科二路18號.20號",
+      "status": "生產中",
+      "industries": "26電子零組件製造業、24基本金屬製造業、18化學材料及肥料製造業",
+      "products": "261半導體、243銅、181化學原材料",
+      "issuerSource": "umc",
+      "corroboration": "UMC lists Fab 12A and describes capacity investment at this Tainan fab."
+    },
+    {
+      "code": "2330",
+      "entity": "台灣積體電路製造股份有限公司",
+      "businessId": "22099131",
+      "identityPath": "cases/tw20/public/2330.json",
+      "identitySha256": "cc9e28858d72a11ae38a40d3834afbdfe24b23fcd627d3c2bbacfb3dd0d1f049",
+      "registryDataRow": 95283,
+      "registration": "94F00001",
+      "registeredRoc": "1071211",
+      "name": "台灣積體電路製造股份有限公司十八廠一期",
+      "address": "臺南市安定區蘇林里北園二路8號",
+      "status": "生產中",
+      "industries": "26電子零組件製造業、18化學材料及肥料製造業、24基本金屬製造業",
+      "products": "261半導體、181化學原材料、243銅、249其他基本金屬",
+      "issuerSource": "tsmc",
+      "corroboration": "TSMC directory lists a Tainan fab complex. The registry identifies phase 1. A shared address cannot assign a Fab 18B order to that phase."
+    }
+  ]
+}

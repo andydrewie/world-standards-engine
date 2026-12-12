@@ -1,0 +1,93 @@
+{
+  "id": "HOPING-1",
+  "family": "environment",
+  "entity": "11913502",
+  "site": "和平水泥廠 · Hoping, Hualien",
+  "jurisdiction": "TW",
+  "action": [
+    "Hypothetical • Can the EIA developer wait until March to commission dust containment at Hoping? Choose an outage budget.",
+    "假設提案 • 和平水泥廠環評開發單位能等到三月再讓防塵設施試運轉嗎？請選擇停機預算方案。"
+  ],
+  "date": "2027-01-15",
+  "cutoff": "2026-12-12",
+  "objectives": [
+    "Meet the assumed EIA milestone with the smallest additional cash commitment. Keep a fallback if the outage slips.",
+    "以最少追加支出達成假設的環評里程碑，並為停機延後預留備案。"
+  ],
+  "owner": [
+    "Developer’s project director (exercise)",
+    "開發單位專案主管（演練）"
+  ],
+  "route": [
+    "Proposed capital committee review. Verify both authorities’ decisions before relying on any extension.",
+    "提請資本支出委員會審議。採用展延日期前須確認兩個主管機關均已核准。"
+  ],
+  "preference": "cost",
+  "currency": "TWD",
+  "priceDate": "2026-12-12",
+  "capBps": null,
+  "options": [
+    {
+      "id": "bundle",
+      "label": [
+        "Bundle with the March overhaul • seek an extension",
+        "併入三月大修 • 申請展延"
+      ],
+      "days": 64,
+      "low": 3400000,
+      "high": 4900000,
+      "inputs": {
+        "ordinary": true,
+        "deadline": "2027-02-28",
+        "revised": "2027-03-31",
+        "completion": "2027-03-20"
+      }
+    },
+    {
+      "id": "split",
+      "label": [
+        "Separate February outage • six days in reserve",
+        "二月另排停機 • 保留六天緩衝"
+      ],
+      "days": 38,
+      "low": 6100000,
+      "high": 7900000,
+      "inputs": {
+        "ordinary": true,
+        "deadline": "2027-02-28",
+        "revised": null,
+        "completion": "2027-02-22"
+      }
+    },
+    {
+      "id": "parallel",
+      "label": [
+        "Parallel crews • 18 days in reserve",
+        "雙班組同步施工 • 保留十八天緩衝"
+      ],
+      "days": 26,
+      "low": 8200000,
+      "high": 10900000,
+      "inputs": {
+        "ordinary": true,
+        "deadline": "2027-02-28",
+        "revised": null,
+        "completion": "2027-02-10"
+      }
+    }
+  ],
+  "records": [],
+  "seed": {
+    "bundle": {
+      "baseline": "yes",
+      "agency": "unknown",
+      "industry": "yes"
+    },
+    "split": {
+      "baseline": "yes"
+    },
+    "parallel": {
+      "baseline": "yes"
+    }
+  }
+}

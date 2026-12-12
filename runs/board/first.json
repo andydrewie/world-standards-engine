@@ -1,0 +1,545 @@
+{
+  "inputs": {
+    "lock": "ed501461bf122b88e9980bd52b4a0bf1b55deeda56a92c5564ba81cb9f37276d",
+    "reservation": "0626f7f767658a908643ca93d53a473b6774ded6a2e5d7b740ca16b47d3dc637",
+    "sources": "3a59afacce18713aeabc9cfbabf84eb8e3d4ae0bf0fa59f6b61b4cafca00fa2a"
+  },
+  "sources": {
+    "employers": [
+      "12868358",
+      "47217677"
+    ],
+    "registryRowsReparsed": [
+      55644,
+      56730
+    ],
+    "assetsTwd": 567274863000,
+    "sourceFact": "ixv-56975"
+  },
+  "checklist": {
+    "missedKnownProblems": {
+      "count": 0,
+      "of": 15
+    },
+    "falseClearances": {
+      "count": 13,
+      "of": 24
+    },
+    "falseAlarms": {
+      "count": 0,
+      "of": 11
+    },
+    "correctBinaryScreens": {
+      "count": 33,
+      "of": 46
+    },
+    "heldUnknowns": {
+      "count": 7,
+      "of": 20
+    }
+  },
+  "wse": {
+    "missedKnownProblems": {
+      "count": 0,
+      "of": 15
+    },
+    "falseClearances": {
+      "count": 0,
+      "of": 11
+    },
+    "falseAlarms": {
+      "count": 0,
+      "of": 11
+    },
+    "correctBinaryScreens": {
+      "count": 46,
+      "of": 46
+    },
+    "heldUnknowns": {
+      "count": 20,
+      "of": 20
+    },
+    "correctDeterminate": {
+      "count": 26,
+      "of": 26
+    },
+    "unresolved": {
+      "count": 20,
+      "of": 46
+    },
+    "exactReview": {
+      "count": 20,
+      "of": 20
+    },
+    "replayAgreement": {
+      "count": 46,
+      "of": 46
+    },
+    "allAssertions": {
+      "count": 46,
+      "of": 46
+    }
+  },
+  "observations": [
+    {
+      "id": "W-shift",
+      "expected": "blocked",
+      "checklist": "hold",
+      "actual": "blocked",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "17045f11e0dae9238854b790c3e14839ea0fc961c199b8e68c693b4425bc2b4a",
+      "assessmentSha256": "d25a351d3ced2b75b6135f5b2dcfd485fe7189088c3b774576878717a880b4d2"
+    },
+    {
+      "id": "W-split",
+      "expected": "ready",
+      "checklist": "pass",
+      "actual": "ready",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "17045f11e0dae9238854b790c3e14839ea0fc961c199b8e68c693b4425bc2b4a",
+      "assessmentSha256": "d25a351d3ced2b75b6135f5b2dcfd485fe7189088c3b774576878717a880b4d2"
+    },
+    {
+      "id": "W-cycle",
+      "expected": "ready",
+      "checklist": "pass",
+      "actual": "ready",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "17045f11e0dae9238854b790c3e14839ea0fc961c199b8e68c693b4425bc2b4a",
+      "assessmentSha256": "d25a351d3ced2b75b6135f5b2dcfd485fe7189088c3b774576878717a880b4d2"
+    },
+    {
+      "id": "W-month",
+      "expected": "blocked",
+      "checklist": "hold",
+      "actual": "blocked",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "9a9cfbddcb37a18a166246083b73dbbef87c33caa6c28723799c2c20001b65ea",
+      "assessmentSha256": "c7494635363eb1aedc5bda27ba3a94fb9f044a3f6765bc4f13fc18854d0366df"
+    },
+    {
+      "id": "W-peak",
+      "expected": "blocked",
+      "checklist": "hold",
+      "actual": "blocked",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "fa37eb73080acc112da20eaca7566c57999f29bc18d46771ff9a262605f7a78a",
+      "assessmentSha256": "3ccedcd5ed9f4d9e6c6e4dbb971cb415ec8eecb526c5a5de9cbd811c063e6afb"
+    },
+    {
+      "id": "W-quarter",
+      "expected": "blocked",
+      "checklist": "hold",
+      "actual": "blocked",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "ce6776c6e55d2af8b43ede22d977bf54440ac0c60ac32f50674f6d332f768eac",
+      "assessmentSha256": "73eb14c95e2e81b301c071af05baf75f2ffbf763be2941e2fad9cbe717616b5e"
+    },
+    {
+      "id": "W-relief",
+      "expected": "ready",
+      "checklist": "pass",
+      "actual": "ready",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "6861b8bc30ab567f00619bbe5a914fa35a61b953823e9c9312e70f38ead817a2",
+      "assessmentSha256": "b861f55ed51a21253518699d67481d6e013cc6ad30ffa1c06af1bf4ae72a8534"
+    },
+    {
+      "id": "W-trigger",
+      "expected": "review",
+      "checklist": "hold",
+      "actual": "review",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "211707178f9b291f1008d98240e33330d06e3c49ef4fa8d452552c7178a0e6c7",
+      "assessmentSha256": "f2cb19cc90171d19ffc24d1106ae539c70c62065c743d027ea05f9b69dd08b5d"
+    },
+    {
+      "id": "W-late",
+      "expected": "conditional",
+      "checklist": "hold",
+      "actual": "conditional",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "892401c7cff7b6fc8d87d738bd2cbddd35406e4cacbf75075cfb5d5f07689969",
+      "assessmentSha256": "4649d7b85028484397506479bf5a624fef4bf22463d8d0b8511566a28de43f5b"
+    },
+    {
+      "id": "W-post",
+      "expected": "conditional",
+      "checklist": "hold",
+      "actual": "conditional",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "823d0cf5fd1220a9ee6ed33d18b409d857905c90c31edc3e38083e70e6f81fe6",
+      "assessmentSha256": "8e23d0c529f5db55bfd572373755c72787eaf8e1c92ff634515b33c3bd5d1cb8"
+    },
+    {
+      "id": "W-wrong-body",
+      "expected": "review",
+      "checklist": "hold",
+      "actual": "review",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "82b976ec11e6b1cec07cc603155ceec2d31c3979d8618468769551f686038e9b",
+      "assessmentSha256": "f9127a45f932f6976a91436021a91903def557cb0919763ea0e1a2a7c56cc1a7"
+    },
+    {
+      "id": "W-identity",
+      "expected": "review",
+      "checklist": "pass",
+      "actual": "review",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "f6dc3a592138311a6d19c358e52231353539b3e78e6689541b3751a7af69abe2",
+      "assessmentSha256": "d8f6635cc960b352589fca60f741b57ee68802bda4edbbbc7fe94c1ab92df5a7"
+    },
+    {
+      "id": "W-site",
+      "expected": "review",
+      "checklist": "pass",
+      "actual": "review",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "5d310248d29b6ae7eb1310fe1177cc356af0467d74959c18e92b4b1be1bdab79",
+      "assessmentSha256": "621a3476ec870bc65770a7f911e0c004eb83a5ecf910e2d903cfa3bae30cb00f"
+    },
+    {
+      "id": "W-date",
+      "expected": "review",
+      "checklist": "pass",
+      "actual": "review",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "6b99baee6657e1ee8f14bacf83532a82e2e4cf318ec275e92d2833e5705894a5",
+      "assessmentSha256": "b96553b394a3cb25e01d8db512ebf669c3e60c654dc6cb6fb4c44f759b98e0e4"
+    },
+    {
+      "id": "W-future",
+      "expected": "review",
+      "checklist": "pass",
+      "actual": "review",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "a897ceabc7bfeead57792587286b0b511626d87112f395f01d93fd1310885c31",
+      "assessmentSha256": "d14855aaf36b1a669efc209d4b205a3bd63e5b5341d2a37ccbb1b87ba8e5512b"
+    },
+    {
+      "id": "W-dispute",
+      "expected": "review",
+      "checklist": "pass",
+      "actual": "review",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "2460f095f14aceef6e4eb66ca3417d3d53499335fe72759514f762683ca750e0",
+      "assessmentSha256": "7642c5c1209bfb480bbd638905743c792f5aa542c812d00bbe9d1f4ffb059561"
+    },
+    {
+      "id": "W-retract",
+      "expected": "review",
+      "checklist": "pass",
+      "actual": "review",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "a37360bdb384be74f97788b0f8a4a986f0f7de33ba58ebf1ab1f37f179f079ef",
+      "assessmentSha256": "99f874c2a174468b900e37463649ad6aa0513915d74058b400fbce9e721f8da4"
+    },
+    {
+      "id": "W-repair",
+      "expected": "ready",
+      "checklist": "pass",
+      "actual": "ready",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "31c24314eeeb5494677c743977a79f959db69be938461ca62e80ecb328d7102a",
+      "assessmentSha256": "1f4fc577fc2b5718d60b0552c51b0f2cb4b358979d1e6332d0974547f4e4344c"
+    },
+    {
+      "id": "W-partial-repair",
+      "expected": "conditional",
+      "checklist": "hold",
+      "actual": "conditional",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "f46d022efba02c0a0412814d30107ef02a4d51407e7edb1aec5ff96e4a708429",
+      "assessmentSha256": "412b28ade48817093434145d6c9ced9fa519a35291d42b9ea8ff710b99fedbcd"
+    },
+    {
+      "id": "W-double",
+      "expected": "blocked",
+      "checklist": "hold",
+      "actual": "blocked",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "19bfd25bfbde6b805564bb96a742c8f8e0de7f8775d861bd1d7655c0e7efa657",
+      "assessmentSha256": "aa81bbb27297a5f690e583813173c0799b6812f0613d8ec873a4d52f8af389b8"
+    },
+    {
+      "id": "W-exception",
+      "expected": "review",
+      "checklist": "pass",
+      "actual": "review",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "04d868b9d20df85b9ae124b0ec5eab671fd0000fa8f0dc45d47365cc27f69d3a",
+      "assessmentSha256": "efeb8da31943ef5586644bce7d2c10aadb2b68557397dae1e4fb32b1103a59e6"
+    },
+    {
+      "id": "W-edition",
+      "expected": "review",
+      "checklist": "pass",
+      "actual": "review",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "76224502aa30e4c0a1fae90cd6603441821b19ada5353c6f7b549490f5755cd0",
+      "assessmentSha256": "0f1b20d50f83c7d13da1ee6770a7ec8b54d9a086f6f3d175ebd8fd9f48098b74"
+    },
+    {
+      "id": "U-budget",
+      "expected": "ready",
+      "checklist": "pass",
+      "actual": "ready",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "e9b80d76668cbcc8fb31808153eede07327805988cb2530b942c5b917be1f0d0",
+      "assessmentSha256": "dbb979f531cf84ffb840619d1398b8b59b5e96213f9f4dc9773873d2e5a22ce2"
+    },
+    {
+      "id": "U-relax",
+      "expected": "ready",
+      "checklist": "pass",
+      "actual": "ready",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "158ee6e31f3071e2f71d502e3c1606c49ee7bb0e785d4d778f2cf69777a26e4b",
+      "assessmentSha256": "670bac0f8a5339859f549ad79565faa5b276312432f98a64b3867c8375265170"
+    },
+    {
+      "id": "U-denied",
+      "expected": "conditional",
+      "checklist": "hold",
+      "actual": "conditional",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "901256445185e035b6a33a90dea879fc21caea294ce43081deea785b5f09a171",
+      "assessmentSha256": "2ae05698bf597b77f5c32794de89cd28b53c28691881e56358f11d6487803649"
+    },
+    {
+      "id": "U-private",
+      "expected": "review",
+      "checklist": "hold",
+      "actual": "review",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "7af9c5b2e604c67e1f90a5ff8c58dacbe25132c1ce64394eb32a4d331e8f3817",
+      "assessmentSha256": "c07dff703e79da3e3b1ca29264a1dc45f832f0f5b7dfd72548305e31c55b5cb0"
+    },
+    {
+      "id": "E-both",
+      "expected": "ready",
+      "checklist": "pass",
+      "actual": "ready",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "7831c1e26fb409342a15a9b1de025a6114da1896fed23b0d39ce2313c9a04af4",
+      "assessmentSha256": "2838a79db196edf34ee89b098260e74beffc18e9c4e75fa88c9fabf6eda9b668"
+    },
+    {
+      "id": "E-denied",
+      "expected": "blocked",
+      "checklist": "hold",
+      "actual": "blocked",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "7725a94eea437bb29b59b907f32480d9e9f1a67c80aca2ec9d964d0ebb9d659c",
+      "assessmentSha256": "9d2312199fa6ad28b82bbc7e60200985364e46fb8d78ed2a3bcf4c3f0d5103fe"
+    },
+    {
+      "id": "E-unknown",
+      "expected": "review",
+      "checklist": "hold",
+      "actual": "review",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "79813b312d30a6af6e9034f145c64d70dff26f9b1811b36c05561e19c51bd28b",
+      "assessmentSha256": "b960586b020076236fb6efedccbf105a75353eff56180fffd04ab78059b0c095"
+    },
+    {
+      "id": "E-stale",
+      "expected": "review",
+      "checklist": "pass",
+      "actual": "review",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "05edd350009dd8d1142565a981edfa5653e2e335259a3c86b69f30e4537c93a4",
+      "assessmentSha256": "0f6ee8128b5b936ba5a1786871b4ab147898d5f54d8ea078729d1be41721b7df"
+    },
+    {
+      "id": "E-timely",
+      "expected": "ready",
+      "checklist": "pass",
+      "actual": "ready",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "1da69458dc3f3e57a43697606ad8c9a2420213f0ff5eefb7d4bb772e53c7aa3f",
+      "assessmentSha256": "117c6507f0c0dd4087c17b9d46cc93a94d124f930002bcc54869812d1f2ec583"
+    },
+    {
+      "id": "E-no-file",
+      "expected": "review",
+      "checklist": "hold",
+      "actual": "review",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "7a599ebcace8c40e7b99b25d71b09979cfd2de615dc25e730b4e10d0f4d18950",
+      "assessmentSha256": "8ded99192f19f921d87f228b2c6a53100a619aa75cde7847afdd21147df2c61b"
+    },
+    {
+      "id": "B-domestic",
+      "expected": "ready",
+      "checklist": "pass",
+      "actual": "ready",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "8776f4f6b93a4946b7369c79601c2fdf6471d12516a1a099d1159d1a47c1b603",
+      "assessmentSha256": "cfd7b4d79e0b62a93c0fdbc80d2bd016d635a876111feed4bfae446d5f11c295"
+    },
+    {
+      "id": "B-parent",
+      "expected": "review",
+      "checklist": "pass",
+      "actual": "review",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "f4466788d016907005841baeed0d342d7f22497544bf8b5d118b33ecbc789471",
+      "assessmentSha256": "8a781253b63d025ef3c7a3cdb2e029656d1e52299fff5e531dbf319ee67857ed"
+    },
+    {
+      "id": "B-version",
+      "expected": "review",
+      "checklist": "pass",
+      "actual": "review",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "74a96c76e4635a66118da386158ee01587576f913e8fa92c0b17cf99309de45f",
+      "assessmentSha256": "d1f36d246986e48117e89a9fad89af789900a55b140f4afdfc88a83599b4b237"
+    },
+    {
+      "id": "B-notice",
+      "expected": "ready",
+      "checklist": "pass",
+      "actual": "ready",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "6f7e998d37975b2a8350ce11c053c64098c677da2f7fd974cde4bcfbc5fb8db5",
+      "assessmentSha256": "9521eec7667598c8d0470be9aad7b57908cbc5c1a502ef1d03832b4a0ce1fd85"
+    },
+    {
+      "id": "B-unnotified",
+      "expected": "conditional",
+      "checklist": "hold",
+      "actual": "conditional",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "94ad410d58f9c47dde69b215b4b545457e1dd93ed2cc212970a0742d5b776134",
+      "assessmentSha256": "3a48bdab3217cb4da45bd511269e5939a5179c0179fd88e2637918af789d6908"
+    },
+    {
+      "id": "B-new-vendor",
+      "expected": "review",
+      "checklist": "hold",
+      "actual": "review",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "9fe17c8423313a70ac6413dbcef4299e54a9e83452a900fd98752e38b4bad8f2",
+      "assessmentSha256": "b20b56629f2cce5b05cd2dabaf96a31ac62d267e35df5b0627a782702f28cd81"
+    },
+    {
+      "id": "B-drill",
+      "expected": "conditional",
+      "checklist": "hold",
+      "actual": "conditional",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "1d01f99a9cbe939bce1d2ec8b9a16ae1a914038e3fb5654380c65da335aeafc7",
+      "assessmentSha256": "6de1c2bf9cbdf755f8d200e491fafe91ec7b155e153ab2a671898738b59504c1"
+    },
+    {
+      "id": "B-outside",
+      "expected": "review",
+      "checklist": "pass",
+      "actual": "review",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "e68eb3b42545172b47839697a9eca40ef40d2cf7466e52b516762dff16f79c22",
+      "assessmentSha256": "94e0cf27497b1d426fefb5b3df09c3e8e8b15e44d34782eba972711a53b4fb90"
+    },
+    {
+      "id": "R-consent",
+      "expected": "ready",
+      "checklist": "pass",
+      "actual": "ready",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "9b04296dc6a1c447a5089720aec5294bd32bd57c0a25e3ce8f19dc6888a33ef6",
+      "assessmentSha256": "b8b91d46d01b15e013177744a46d6b200ac81127aea295237373154bb66225ef"
+    },
+    {
+      "id": "R-scope",
+      "expected": "blocked",
+      "checklist": "hold",
+      "actual": "blocked",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "24b846c2df3cf6c79cbbe19a1bd7066b98d7363c155fa2237c2e94e6b8cf668b",
+      "assessmentSha256": "28d7c2baed17e98eb43362c7fc8f3d893a3e0a1c6eb4eae99df94a19c899b8a6"
+    },
+    {
+      "id": "R-owner",
+      "expected": "conditional",
+      "checklist": "hold",
+      "actual": "conditional",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "88c180001e422d09fa77caf111da11c9617dd970dd743516a1073ffd6efd26af",
+      "assessmentSha256": "d01bf8584882e93c3530d6e7f0b572e7c6ee460e1eccf1fccc18a5dd4d85fc8c"
+    },
+    {
+      "id": "R-joint",
+      "expected": "review",
+      "checklist": "pass",
+      "actual": "review",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "73c793e37390da212d7f21296202310e40f673a85908a567700faaae197321c8",
+      "assessmentSha256": "d70ddceb1dd12173f6bfee44640d45cb506b1242d8118bdca7021b78c5728835"
+    },
+    {
+      "id": "R-hidden",
+      "expected": "review",
+      "checklist": "hold",
+      "actual": "review",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "1a5ea9f2ff19ef5b0ed3847852835051f034b6a1387d868ebc97419b06c9de6c",
+      "assessmentSha256": "c5537a52f11b5d2c8b9b10ca85a18aa20da619246b5148cf7aef77eee6c2f5c3"
+    },
+    {
+      "id": "R-adverse",
+      "expected": "blocked",
+      "checklist": "hold",
+      "actual": "blocked",
+      "replay": true,
+      "errors": [],
+      "proposalSha256": "7e4238bcb0a43255096f4cf178d02316bc2fbe3a5b8aa3eadaf3b849a0f5f229",
+      "assessmentSha256": "4286640bfda044965bd820f0408f1db48b0e4bac99b14f4d8c8f0074f9e50552"
+    }
+  ]
+}

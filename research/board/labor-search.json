@@ -1,0 +1,3056 @@
+{
+  "version": "1.0",
+  "jurisdiction": "TW",
+  "dateField": "公告日期",
+  "start": "2024-01-01",
+  "end": "2026-12-11",
+  "method": "Scan each named CSV from row 1 after header. Unicode NFKC, remove whitespace, 臺→台. Candidate if business-name field contains the issuer name or one of three named bank subsidiaries. Name if exact allowing one final parenthetical field. Group by subject, authority and disposition ID. Mixed if group contains both name and nonexact. Withhold nonexact and mixed groups from exact counts. Preserve all row references and notes with personal identities removed. Zero represents no matching rows in the specified snapshot. No assertion of admission, finality or disposition count from this index.",
+  "sourceDates": "YYYYMMDD, Taiwan. Published and disposed preserve source dates. Receipt instants in UTC, retrieved date in Asia/Taipei.",
+  "sources": {
+    "catalogcsv": {
+      "url": "https://data.gov.tw/datasets/export/csv?type=dataset",
+      "locator": "data.gov.tw CSV. Data rows 13001, 17196, 26118. Datasets 109896, 6569, 155978. Metadata pointers only.",
+      "retrieved": "2026-12-12",
+      "sha256": "50f17c1888b335727c272555a4be4a1975b6538fb5480c4d96ed5616310d0263",
+      "rights": "政府資料開放平臺 2026 資料集目錄 • 2026-12-12 snapshot • Open Government Data License v1.0 https://data.gov.tw/license • WSE projection",
+      "retrievedUtc": "2026-12-11T23:51:17+00:00",
+      "bytes": 69935895
+    },
+    "license": {
+      "url": "https://data.gov.tw/license",
+      "locator": "Government Data Open License v1.0 and attribution addendum",
+      "retrieved": "2026-12-12",
+      "sha256": "7d760da2113780fecf9a15ff0aae9b07c4d5abd7e885568023101182eefdca1a",
+      "rights": "Official public information. Factual cross-check and link only. No page redistribution.",
+      "retrievedUtc": "2026-12-11T23:54:42+00:00",
+      "bytes": 484470
+    },
+    "lsa1csv": {
+      "url": "https://apiservice.mol.gov.tw/OdService/download/A17000000J-030225-svj",
+      "locator": "109896 CSV 1 • 80,753 data rows • publication 2011-11-15 to 2026-12-11 • disposition 2011-10-12 to 2026-11-30",
+      "retrieved": "2026-12-12",
+      "sha256": "87a11edef6c5ed3dab4a7ec9e756cba10e1bd438e112e8413cfbcf56506e21a0",
+      "rights": "勞動部 2026 違反勞動法令事業單位-勞動基準法 109896 CSV 1 • 2026-12-12 snapshot • Open Government Data License v1.0 https://data.gov.tw/license • WSE projection",
+      "retrievedUtc": "2026-12-11T23:51:03+00:00",
+      "bytes": 17205721
+    },
+    "lsa2csv": {
+      "url": "https://apiservice.mol.gov.tw/OdService/download/A17000000J-030225-ebH",
+      "locator": "109896 CSV 2 • 75,399 data rows • publication 2011-11-15 to 2026-05-15 • disposition 2011-10-12 to 2026-05-04",
+      "retrieved": "2026-12-12",
+      "sha256": "9502aa8c87e9e431d732f1fcf644b8e9cc7e458cce957db1142900c2cce205fc",
+      "rights": "勞動部 2026 違反勞動法令事業單位-勞動基準法 109896 CSV 2 • 2026-12-12 snapshot • Open Government Data License v1.0 https://data.gov.tw/license • WSE projection",
+      "retrievedUtc": "2026-12-11T23:51:01+00:00",
+      "bytes": 16031483
+    },
+    "oshacsv": {
+      "url": "https://apiservice.mol.gov.tw/OdService/download/A17000000J-030466-h0a",
+      "locator": "155978 CSV • 84,818 data rows • publication 2014-10-07 to 2026-12-11 • disposition 2014-08-26 to 2026-12-03",
+      "retrieved": "2026-12-12",
+      "sha256": "dd59f4f8d6ac5a2b5816a51bed1286c218a034410719c4ac91cc98c3de13a3c4",
+      "rights": "勞動部職業安全衛生署 2026 事業單位違反職業安全衛生法令資料 155978 • 2026-12-12 snapshot • Open Government Data License v1.0 https://data.gov.tw/license • WSE projection",
+      "retrievedUtc": "2026-12-11T23:51:29+00:00",
+      "bytes": 35257932
+    },
+    "lsa": {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001",
+      "locator": "Labor Standards Act §§2–3, 30, 32, 33, 35–36, 42, 79, 80-1, 84-1, 86",
+      "retrieved": "2026-12-12",
+      "sha256": "a05e6bff7ab3015a4f4a9245dd9799a0408a4f5cec7e38bcc9e0b3461fe393f4",
+      "rights": "Taiwan official law, Copyright Act Art 9(1)(1). WSE paraphrase, no website redistribution.",
+      "retrievedUtc": "2026-12-11T23:49:55+00:00",
+      "bytes": 116823
+    },
+    "lsah": {
+      "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=N0030001",
+      "locator": "Legislative history 19–24. §32 amended 2018-01-31 Presidential Order 10700009781",
+      "retrieved": "2026-12-12",
+      "sha256": "4f05ffedec197a0db81c3d9e3299fc2c82f69c7ce00aa0337a255d15f613d5fc",
+      "rights": "Taiwan official law, Copyright Act Art 9(1)(1). WSE paraphrase, no website redistribution.",
+      "retrievedUtc": "2026-12-11T23:49:53+00:00",
+      "bytes": 51071
+    },
+    "lsar": {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030002",
+      "locator": "LSA Enforcement Rules §§17–22-1, 51",
+      "retrieved": "2026-12-12",
+      "sha256": "77e2d7e923b33046b94e23ee6a4b363084089010619bf30d1e79f1d15a482714",
+      "rights": "Taiwan official law, Copyright Act Art 9(1)(1). WSE paraphrase, no website redistribution.",
+      "retrievedUtc": "2026-12-11T23:49:54+00:00",
+      "bytes": 81199
+    },
+    "lsarh": {
+      "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=N0030002",
+      "locator": "Amendment history 14–17. Rules 20, 22, 22-1 issued 2018-02-27 MOL order 1070130354",
+      "retrieved": "2026-12-12",
+      "sha256": "9c54de918d03ef2acdf12730156386f8d58669ff62d4efcb10703be6ebc7d0fc",
+      "rights": "Taiwan official law, Copyright Act Art 9(1)(1). WSE paraphrase, no website redistribution.",
+      "retrievedUtc": "2026-12-11T23:50:31+00:00",
+      "bytes": 51710
+    },
+    "central": {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030133",
+      "locator": "Central Regulation Standard Act §13 • effect on the third day inclusive",
+      "retrieved": "2026-12-12",
+      "sha256": "84b3445de077b42d38768b26cafd5411cb515054879edd828ba17638db97a1f1",
+      "rights": "Taiwan official law, Copyright Act Art 9(1)(1). WSE paraphrase, no website redistribution.",
+      "retrievedUtc": "2026-12-11T23:52:43+00:00",
+      "bytes": 54839
+    },
+    "lsamol": {
+      "url": "https://laws.mol.gov.tw/FLAW/FLAWDOC01.aspx?flno=32&id=FL014930",
+      "locator": "MOL Labor Standards Act §32, text and explanation of 2018 amendment",
+      "retrieved": "2026-12-12",
+      "sha256": "27c5e27cd0b4b5805cbf1d2422f3891366dfe19d7d5aba1144614499a4c72cf8",
+      "rights": "Taiwan official law, Copyright Act Art 9(1)(1). WSE paraphrase, no website redistribution.",
+      "retrievedUtc": "2026-12-11T23:53:07+00:00",
+      "bytes": 26914
+    },
+    "copyright": {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0070017",
+      "locator": "Copyright Act §9 (official texts)",
+      "retrieved": "2026-12-12",
+      "sha256": "0ff66c86911064b66a60151ba159d0f39c2f841a6959367acbb700046e5fc6be",
+      "rights": "Taiwan official law, Copyright Act Art 9(1)(1). WSE paraphrase, no website redistribution.",
+      "retrievedUtc": "2026-12-11T23:52:45+00:00",
+      "bytes": 142336
+    },
+    "molnews": {
+      "url": "https://laws.mol.gov.tw/index.aspx",
+      "locator": "MOL recent developments 2026-12-01 to 2026-12-11, first page",
+      "retrieved": "2026-12-12",
+      "sha256": "2439c70862e1488480cdb1059f683145d725f38f97c1dc585399b3ca807c3e3b",
+      "rights": "Official public information. Factual cross-check and link only. No page redistribution.",
+      "retrievedUtc": "2026-12-11T23:55:19+00:00",
+      "bytes": 21246
+    },
+    "news": {
+      "url": "https://law.moj.gov.tw/News/NewsList.aspx",
+      "locator": "MOJ news first page through 2026-12-12",
+      "retrieved": "2026-12-12",
+      "sha256": "37a505f7092fc79a2125bfc551f93585f97d2da28e0e7de1c0ac36ccdd85cc08",
+      "rights": "Official public information. Factual cross-check and link only. No page redistribution.",
+      "retrievedUtc": "2026-12-11T23:55:20+00:00",
+      "bytes": 62936
+    },
+    "2330": {
+      "url": "https://announcement.mol.gov.tw/cmpqry/台灣積體電路製造股份有限公司",
+      "locator": "TSMC company-name search • first page working time and OSH • portal period 2023-12-12 to 2026-12-11",
+      "retrieved": "2026-12-12",
+      "sha256": "2059e6f3f55eb00fbe7e46452e652000da86d7ba3747c5f18b9fac5b97657e62",
+      "rights": "Official public information. Factual cross-check and link only. No page redistribution.",
+      "retrievedUtc": "2026-12-11T23:49:58+00:00",
+      "bytes": 106118
+    },
+    "oshahistorical": {
+      "url": "https://laws.mol.gov.tw/FLAW/FLAWDAT08.aspx?id=FL015013&ldate=20190515",
+      "locator": "MOL OSH Act 2019-05-15 text §27(1) items 2, 3",
+      "retrieved": "2026-12-12",
+      "sha256": "f44bfd66cc79f7379ab1e51193f1c9d83612275921f66dee72e8d597e17ce4b2",
+      "rights": "Taiwan official law, Copyright Act Art 9(1)(1). WSE paraphrase, no website redistribution.",
+      "retrievedUtc": "2026-12-11T23:54:43+00:00",
+      "bytes": 49211
+    },
+    "molhist": {
+      "url": "https://laws.mol.gov.tw/FLAW/FLAWDAT07.aspx?id=FL015013",
+      "locator": "OSH Act history 5–7, effective orders 1030031158, 1080018514 and 1151014441",
+      "retrieved": "2026-12-12",
+      "sha256": "e4914dddf483951ae8cbf1b288ff861be8b6c8a941eca358aebe60de5498aa33",
+      "rights": "Taiwan official law, Copyright Act Art 9(1)(1). WSE paraphrase, no website redistribution.",
+      "retrievedUtc": "2026-12-11T23:53:07+00:00",
+      "bytes": 21215
+    },
+    "osha": {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0060001",
+      "locator": "OSH Act amended 2025-12-19, effective 2026-07-01 §§26, 27",
+      "retrieved": "2026-12-12",
+      "sha256": "29acee520ef4a5b6919fc025a6d35c645fdb9fb9e7ee7d02d3c9534cab4af114",
+      "rights": "Taiwan official law, Copyright Act Art 9(1)(1). WSE paraphrase, no website redistribution.",
+      "retrievedUtc": "2026-12-11T23:49:56+00:00",
+      "bytes": 104409
+    },
+    "oldnote": {
+      "url": "https://laws.mol.gov.tw/FLAW/FLAWDOC01.aspx?flno=27&id=FL015013",
+      "locator": "MOL OSH Act §27 and reasons for 2025 amendment",
+      "retrieved": "2026-12-12",
+      "sha256": "d0fe54208d048b3250a1b36c38a24242cb1e8f3049bad22536ca8102ec379004",
+      "rights": "Taiwan official law, Copyright Act Art 9(1)(1). WSE paraphrase, no website redistribution.",
+      "retrievedUtc": "2026-12-11T23:52:43+00:00",
+      "bytes": 29373
+    }
+  },
+  "subjects": [
+    {
+      "code": "1101",
+      "name": "臺灣水泥股份有限公司",
+      "exactLsa": 0,
+      "exactOsh": 10,
+      "nonexact": 0,
+      "mixed": 2,
+      "references": [
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1150251510號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 4037,
+              "published": "20260515",
+              "disposed": "20260427",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1140255936號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 6608,
+              "published": "20260215",
+              "disposed": "20260105",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1140252474A號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 11920,
+              "published": "20250715",
+              "disposed": "20250609",
+              "note": "職業災害",
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1140252163號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 12750,
+              "published": "20250615",
+              "disposed": "20250512",
+              "note": "職業災害",
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1140250557A號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 15016,
+              "published": "20250315",
+              "disposed": "20250217",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1140250557號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 15018,
+              "published": "20250315",
+              "disposed": "20250217",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1130207105號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 17403,
+              "published": "20241215",
+              "disposed": "20241125",
+              "note": "職業災害",
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1130206107B號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 18940,
+              "published": "20241015",
+              "disposed": "20240927",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1130205064號",
+          "match": "mixed",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 21289,
+              "published": "20240915",
+              "disposed": "20240701",
+              "note": null,
+              "matched": false
+            },
+            {
+              "file": "oshacsv",
+              "row": 21301,
+              "published": "20241115",
+              "disposed": "20240701",
+              "note": "職業災害",
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1130205064A號",
+          "match": "mixed",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 21290,
+              "published": "20240915",
+              "disposed": "20240701",
+              "note": null,
+              "matched": false
+            },
+            {
+              "file": "oshacsv",
+              "row": 21302,
+              "published": "20241115",
+              "disposed": "20240701",
+              "note": "職業災害",
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1130203266號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 22551,
+              "published": "20240710",
+              "disposed": "20240513",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1120204897號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 27658,
+              "published": "20240108",
+              "disposed": "20231018",
+              "note": null,
+              "matched": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "1216",
+      "name": "統一企業股份有限公司",
+      "exactLsa": 0,
+      "exactOsh": 5,
+      "nonexact": 0,
+      "mixed": 0,
+      "references": [
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1140253651號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 10353,
+              "published": "20251007",
+              "disposed": "20250804",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1140252103A號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 12281,
+              "published": "20250615",
+              "disposed": "20250527",
+              "note": "職業災害",
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1140252103B號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 12282,
+              "published": "20250615",
+              "disposed": "20250527",
+              "note": "職業災害",
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1130203896號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 22887,
+              "published": "20240624",
+              "disposed": "20240429",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1130203970號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 23149,
+              "published": "20240520",
+              "disposed": "20240418",
+              "note": null,
+              "matched": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "2002",
+      "name": "中國鋼鐵股份有限公司",
+      "exactLsa": 1,
+      "exactOsh": 6,
+      "nonexact": 0,
+      "mixed": 0,
+      "references": [
+        {
+          "agency": "高雄市",
+          "order": "高市勞條字第11532440100號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 5945,
+              "published": "20260504",
+              "disposed": "20260401",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 651,
+              "published": "20260504",
+              "disposed": "20260401",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "高雄市",
+          "order": "高市勞檢字第11571041300號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 3303,
+              "published": "20260615",
+              "disposed": "20260528",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "高雄市",
+          "order": "高市勞檢字第11471398100號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 11055,
+              "published": "20250908",
+              "disposed": "20250710",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "高雄市",
+          "order": "高市勞檢字第11471398300號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 11056,
+              "published": "20250908",
+              "disposed": "20250710",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "高雄市",
+          "order": "高市勞檢字第11471398400號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 11057,
+              "published": "20250908",
+              "disposed": "20250710",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "高雄市",
+          "order": "高市勞檢字第11471316300號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 11287,
+              "published": "20250908",
+              "disposed": "20250701",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "高雄市",
+          "order": "高市勞檢字第11371652200號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 19414,
+              "published": "20241115",
+              "disposed": "20240910",
+              "note": null,
+              "matched": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "2303",
+      "name": "聯華電子股份有限公司",
+      "exactLsa": 9,
+      "exactOsh": 0,
+      "nonexact": 0,
+      "mixed": 0,
+      "references": [
+        {
+          "agency": "國家科學及技術委員會南部科學園區",
+          "order": "南環字第1150021803號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 4092,
+              "published": "20260715",
+              "disposed": "20260617",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "國家科學及技術委員會新竹科學園區",
+          "order": "竹環字第1150018324號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 4454,
+              "published": "20260715",
+              "disposed": "20260603",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "國家科學及技術委員會南部科學園區",
+          "order": "南環字第1150005579號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 6928,
+              "published": "20260313",
+              "disposed": "20260210",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 1659,
+              "published": "20260313",
+              "disposed": "20260210",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "國家科學及技術委員會南部科學園區",
+          "order": "南環字第1140040398號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 9302,
+              "published": "20251209",
+              "disposed": "20251114",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 3969,
+              "published": "20251209",
+              "disposed": "20251114",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "國家科學及技術委員會南部科學園區",
+          "order": "南環字第1140031394號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 11279,
+              "published": "20251003",
+              "disposed": "20250902",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 5938,
+              "published": "20251003",
+              "disposed": "20250902",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "國家科學及技術委員會南部科學園區",
+          "order": "南環字第1140028142號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 12010,
+              "published": "20250902",
+              "disposed": "20250807",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 6668,
+              "published": "20250902",
+              "disposed": "20250807",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "國家科學及技術委員會南部科學園區",
+          "order": "南環字第1140010438號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 15295,
+              "published": "20250325",
+              "disposed": "20250325",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 9941,
+              "published": "20250325",
+              "disposed": "20250325",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "國家科學及技術委員會南部科學園區",
+          "order": "南環字第1130027645號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 20434,
+              "published": "20240906",
+              "disposed": "20240829",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 15079,
+              "published": "20240906",
+              "disposed": "20240829",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "國家科學及技術委員會南部科學園區",
+          "order": "南環字第1130021518號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 21721,
+              "published": "20240709",
+              "disposed": "20240709",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa1csv",
+              "row": 21722,
+              "published": "20240709",
+              "disposed": "20240709",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 16366,
+              "published": "20240709",
+              "disposed": "20240709",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 16367,
+              "published": "20240709",
+              "disposed": "20240709",
+              "note": null,
+              "matched": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "2308",
+      "name": "台達電子工業股份有限公司",
+      "exactLsa": 0,
+      "exactOsh": 2,
+      "nonexact": 1,
+      "mixed": 0,
+      "references": [
+        {
+          "agency": "台北市",
+          "order": "北市勞職字第11461024881號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 8496,
+              "published": "20251205",
+              "disposed": "20251015",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1120205743號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 26173,
+              "published": "20240205",
+              "disposed": "20231212",
+              "note": "[identity omitted] 職災案",
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "國家科學及技術委員會南部科學園區",
+          "order": "南環字第1120023817號",
+          "match": "nonexact",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 29282,
+              "published": "20240101",
+              "disposed": "20230817",
+              "note": null,
+              "matched": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "2317",
+      "name": "鴻海精密工業股份有限公司",
+      "exactLsa": 3,
+      "exactOsh": 0,
+      "nonexact": 0,
+      "mixed": 0,
+      "references": [
+        {
+          "agency": "新北市",
+          "order": "新北府勞檢字第1144702962號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 8241,
+              "published": "20260313",
+              "disposed": "20251224",
+              "note": "依新北市政府裁罰基準",
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 2913,
+              "published": "20260313",
+              "disposed": "20251224",
+              "note": "依新北市政府裁罰基準",
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "苗栗縣",
+          "order": "府勞資字第1130141857號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 21857,
+              "published": "20240810",
+              "disposed": "20240703",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 16502,
+              "published": "20240810",
+              "disposed": "20240703",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "新北市",
+          "order": "新北府勞檢字第1134650585號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 21876,
+              "published": "20241018",
+              "disposed": "20240703",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 16521,
+              "published": "20241018",
+              "disposed": "20240703",
+              "note": null,
+              "matched": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "2324",
+      "name": "仁寶電腦工業股份有限公司",
+      "exactLsa": 0,
+      "exactOsh": 1,
+      "nonexact": 0,
+      "mixed": 0,
+      "references": [
+        {
+          "agency": "桃園市",
+          "order": "114年府勞檢字第1140014074號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 15852,
+              "published": "20250311",
+              "disposed": "20250116",
+              "note": null,
+              "matched": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "2330",
+      "name": "台灣積體電路製造股份有限公司",
+      "exactLsa": 7,
+      "exactOsh": 1,
+      "nonexact": 2,
+      "mixed": 0,
+      "references": [
+        {
+          "agency": "國家科學及技術委員會中部科學園區",
+          "order": "中環字第1150005963號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 6261,
+              "published": "20260401",
+              "disposed": "20260319",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 989,
+              "published": "20260401",
+              "disposed": "20260319",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "國家科學及技術委員會新竹科學園區",
+          "order": "竹環字第1140028822號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 11224,
+              "published": "20251115",
+              "disposed": "20250904",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 5887,
+              "published": "20251115",
+              "disposed": "20250904",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "國家科學及技術委員會新竹科學園區",
+          "order": "竹環字第1140014905號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 14236,
+              "published": "20250705",
+              "disposed": "20250508",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 8881,
+              "published": "20250705",
+              "disposed": "20250508",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "國家科學及技術委員會新竹科學園區",
+          "order": "竹環字第1140012798號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 14774,
+              "published": "20250505",
+              "disposed": "20250417",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 9420,
+              "published": "20250505",
+              "disposed": "20250417",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "國家科學及技術委員會新竹科學園區",
+          "order": "竹環字第1140005417號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 16013,
+              "published": "20250305",
+              "disposed": "20250214",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 10659,
+              "published": "20250305",
+              "disposed": "20250214",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "國家科學及技術委員會中部科學園區",
+          "order": "中環字第1130020696號",
+          "match": "nonexact",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 19987,
+              "published": "20241101",
+              "disposed": "20240913",
+              "note": null,
+              "matched": false
+            },
+            {
+              "file": "lsa2csv",
+              "row": 14632,
+              "published": "20241101",
+              "disposed": "20240913",
+              "note": null,
+              "matched": false
+            }
+          ]
+        },
+        {
+          "agency": "國家科學及技術委員會新竹科學園區",
+          "order": "竹環字第1130018019號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 22605,
+              "published": "20240705",
+              "disposed": "20240531",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 17250,
+              "published": "20240705",
+              "disposed": "20240531",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "國家科學及技術委員會新竹科學園區",
+          "order": "竹環字第1120037613號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 26602,
+              "published": "20240105",
+              "disposed": "20231108",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 21247,
+              "published": "20240105",
+              "disposed": "20231108",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "國家科學及技術委員會南部科學園區",
+          "order": "南環字第1140040644號",
+          "match": "nonexact",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 7772,
+              "published": "20260126",
+              "disposed": "20251117",
+              "note": null,
+              "matched": false
+            }
+          ]
+        },
+        {
+          "agency": "國家科學及技術委員會南部科學園區",
+          "order": "南環字第1140000691號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 16251,
+              "published": "20250701",
+              "disposed": "20250106",
+              "note": null,
+              "matched": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "2382",
+      "name": "廣達電腦股份有限公司",
+      "exactLsa": 1,
+      "exactOsh": 1,
+      "nonexact": 0,
+      "mixed": 0,
+      "references": [
+        {
+          "agency": "桃園市",
+          "order": "115年府勞檢字1150280704號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 928,
+              "published": "20261111",
+              "disposed": "20261007",
+              "note": "行政救濟中",
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "桃園市",
+          "order": "114年府勞檢字第1140140687號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 12842,
+              "published": "20250709",
+              "disposed": "20250507",
+              "note": null,
+              "matched": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "2412",
+      "name": "中華電信股份有限公司",
+      "exactLsa": 26,
+      "exactOsh": 12,
+      "nonexact": 1,
+      "mixed": 0,
+      "references": [
+        {
+          "agency": "基隆市",
+          "order": "基府法關罰貳1150241664",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 2300,
+              "published": "20260910",
+              "disposed": "20260819",
+              "note": "115/9/14訴願",
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "嘉義市",
+          "order": "府勞資字第1151951476號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 2637,
+              "published": "20260913",
+              "disposed": "20260806",
+              "note": "訴願中",
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "高雄市",
+          "order": "高市勞條字第11535519100號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 3142,
+              "published": "20260812",
+              "disposed": "20260722",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "宜蘭縣",
+          "order": "府勞資字第1150089142號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 3149,
+              "published": "20260805",
+              "disposed": "20260721",
+              "note": "依據本府裁罰基準加重處分",
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "南投縣",
+          "order": "府授勞資字第1150162685號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 3154,
+              "published": "20260721",
+              "disposed": "20260721",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "苗栗縣",
+          "order": "府勞資字第1150152419號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 3448,
+              "published": "20260815",
+              "disposed": "20260713",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "台東縣",
+          "order": "府社勞字第1150130631號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 3715,
+              "published": "20260701",
+              "disposed": "20260701",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "台南市",
+          "order": "南市勞安字第1150978133號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 3843,
+              "published": "20260810",
+              "disposed": "20260626",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "雲林縣",
+          "order": "115年府勞動一字第1153419165號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 4236,
+              "published": "20260707",
+              "disposed": "20260610",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "台北市",
+          "order": "北市勞動字第11560070131號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 5332,
+              "published": "20260515",
+              "disposed": "20260428",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 78,
+              "published": "20260515",
+              "disposed": "20260428",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "屏東縣",
+          "order": "屏府勞動資字第1150034222號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 6876,
+              "published": "20260306",
+              "disposed": "20260223",
+              "note": "訴願",
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 1602,
+              "published": "20260306",
+              "disposed": "20260223",
+              "note": "訴願",
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "高雄市",
+          "order": "高市勞條字第11530597000號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 7199,
+              "published": "20260311",
+              "disposed": "20260202",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 1932,
+              "published": "20260311",
+              "disposed": "20260202",
+              "note": "訴願中",
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "台北市",
+          "order": "北市勞動字第11460139321號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 7654,
+              "published": "20260213",
+              "disposed": "20260115",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 2387,
+              "published": "20260213",
+              "disposed": "20260115",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "台北市",
+          "order": "北市勞動字第11460135831號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 9394,
+              "published": "20260105",
+              "disposed": "20251111",
+              "note": "114年度公用事業勞動條件專案檢查\n訴願中",
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 4059,
+              "published": "20260105",
+              "disposed": "20251111",
+              "note": "114年度公用事業勞動條件專案檢查\n訴願中",
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "屏東縣",
+          "order": "屏府勞動資字第1145158805號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 11051,
+              "published": "20251022",
+              "disposed": "20250909",
+              "note": "行政訴訟",
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 5714,
+              "published": "20251022",
+              "disposed": "20250909",
+              "note": "訴願",
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "屏東縣",
+          "order": "屏府勞動資字第1145079212號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 14255,
+              "published": "20250704",
+              "disposed": "20250508",
+              "note": "行政訴訟",
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 8900,
+              "published": "20250704",
+              "disposed": "20250508",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "屏東縣",
+          "order": "屏府勞動資字第1140089435號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 14607,
+              "published": "20250506",
+              "disposed": "20250425",
+              "note": "行政訴訟",
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 9253,
+              "published": "20250506",
+              "disposed": "20250425",
+              "note": "行政訴訟",
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "連江縣",
+          "order": "府民勞字第1140008719號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 15855,
+              "published": "20250308",
+              "disposed": "20250224",
+              "note": "專案",
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 10501,
+              "published": "20250308",
+              "disposed": "20250224",
+              "note": "專案",
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "屏東縣",
+          "order": "屏府勞動資字第1140033977號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 16058,
+              "published": "20250305",
+              "disposed": "20250213",
+              "note": "行政訴訟",
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 10704,
+              "published": "20250305",
+              "disposed": "20250213",
+              "note": "行政訴訟",
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "屏東縣",
+          "order": "屏府勞動資字第1130221593號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 16657,
+              "published": "20250305",
+              "disposed": "20250113",
+              "note": "行政訴訟",
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 11302,
+              "published": "20250305",
+              "disposed": "20250113",
+              "note": "行政訴訟",
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "屏東縣",
+          "order": "屏府勞動資字第1130065370號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 18953,
+              "published": "20241113",
+              "disposed": "20241023",
+              "note": "行政訴訟",
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 13598,
+              "published": "20241113",
+              "disposed": "20241023",
+              "note": "行政訴訟",
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "台北市",
+          "order": "北市勞動字第11360272931號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 18984,
+              "published": "20241205",
+              "disposed": "20241022",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 13629,
+              "published": "20241205",
+              "disposed": "20241022",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "花蓮縣",
+          "order": "府社勞字第1130193746號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 19315,
+              "published": "20241105",
+              "disposed": "20241008",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 13960,
+              "published": "20241105",
+              "disposed": "20241008",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "花蓮縣",
+          "order": "府社勞字第1120243295號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 25795,
+              "published": "20240104",
+              "disposed": "20231211",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 20440,
+              "published": "20240104",
+              "disposed": "20231211",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "新北市",
+          "order": "新北府勞檢字第1124684344號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 26829,
+              "published": "20261113",
+              "disposed": "20231031",
+              "note": "訴訟駁回",
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "台中市",
+          "order": "府授勞動字第1140365763號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa2csv",
+              "row": 3602,
+              "published": "20251209",
+              "disposed": "20251127",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1150250787號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 5330,
+              "published": "20260415",
+              "disposed": "20260305",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "oshacsv",
+              "row": 5555,
+              "published": "20260315",
+              "disposed": "20260216",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1150250404號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 5989,
+              "published": "20260309",
+              "disposed": "20260128",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1140255231號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 7770,
+              "published": "20260112",
+              "disposed": "20251117",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "新北市",
+          "order": "新北府勞檢字第1144696415號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 8134,
+              "published": "20260109",
+              "disposed": "20251030",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1140254815號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 8265,
+              "published": "20251208",
+              "disposed": "20251027",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1140252267號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 12654,
+              "published": "20250615",
+              "disposed": "20250514",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1140251150A號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 14109,
+              "published": "20250508",
+              "disposed": "20250320",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1140251074號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 14183,
+              "published": "20250508",
+              "disposed": "20250318",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1140251010號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 14251,
+              "published": "20250415",
+              "disposed": "20250316",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1130205578號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 20643,
+              "published": "20240915",
+              "disposed": "20240726",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1130202338號",
+          "match": "nonexact",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 25283,
+              "published": "20240309",
+              "disposed": "20240124",
+              "note": null,
+              "matched": false
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1120205891號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 26071,
+              "published": "20240205",
+              "disposed": "20231218",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1120205588號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 26542,
+              "published": "20240205",
+              "disposed": "20231128",
+              "note": null,
+              "matched": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "2454",
+      "name": "聯發科技股份有限公司",
+      "exactLsa": 1,
+      "exactOsh": 0,
+      "nonexact": 0,
+      "mixed": 0,
+      "references": [
+        {
+          "agency": "國家科學及技術委員會新竹科學園區",
+          "order": "竹環字第1150009321號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 6296,
+              "published": "20260415",
+              "disposed": "20260319",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 1024,
+              "published": "20260415",
+              "disposed": "20260319",
+              "note": null,
+              "matched": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "2603",
+      "name": "長榮海運股份有限公司",
+      "exactLsa": 1,
+      "exactOsh": 1,
+      "nonexact": 0,
+      "mixed": 0,
+      "references": [
+        {
+          "agency": "桃園市",
+          "order": "113年府勞檢字1130164666號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 22260,
+              "published": "20240802",
+              "disposed": "20240618",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 16905,
+              "published": "20240802",
+              "disposed": "20240618",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "高雄市",
+          "order": "高市勞檢字第11370582600號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 23592,
+              "published": "20240617",
+              "disposed": "20240402",
+              "note": null,
+              "matched": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "2618",
+      "name": "長榮航空股份有限公司",
+      "exactLsa": 15,
+      "exactOsh": 0,
+      "nonexact": 0,
+      "mixed": 0,
+      "references": [
+        {
+          "agency": "桃園市",
+          "order": "115年府勞檢字1150274660號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 1219,
+              "published": "20261013",
+              "disposed": "20260924",
+              "note": "依裁罰基準加重處罰",
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "高雄市",
+          "order": "高市勞條字第11537072600號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 1514,
+              "published": "20261013",
+              "disposed": "20260915",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "桃園市",
+          "order": "115年府勞檢字1150163906號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 4121,
+              "published": "20260709",
+              "disposed": "20260616",
+              "note": "依裁罰基準加重處罰",
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "高雄市",
+          "order": "高市勞條字第11532721700號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 5944,
+              "published": "20260504",
+              "disposed": "20260401",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 650,
+              "published": "20260504",
+              "disposed": "20260401",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "桃園市",
+          "order": "114年府勞檢字11403624573號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 8336,
+              "published": "20260113",
+              "disposed": "20251219",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 3009,
+              "published": "20260113",
+              "disposed": "20251219",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "桃園市",
+          "order": "114年府勞檢字11403624572號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 8337,
+              "published": "20260113",
+              "disposed": "20251219",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 3010,
+              "published": "20260113",
+              "disposed": "20251219",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "桃園市",
+          "order": "114年府勞檢字11403624571號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 8338,
+              "published": "20260113",
+              "disposed": "20251219",
+              "note": "依裁罰基準加重處罰",
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 3011,
+              "published": "20260113",
+              "disposed": "20251219",
+              "note": "依裁罰基準加重處罰",
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "桃園市",
+          "order": "114年府勞檢字1140362457號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 8339,
+              "published": "20260113",
+              "disposed": "20251219",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 3012,
+              "published": "20260113",
+              "disposed": "20251219",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "桃園市",
+          "order": "114年府勞檢字1140340063號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 9030,
+              "published": "20260113",
+              "disposed": "20251125",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 3702,
+              "published": "20260113",
+              "disposed": "20251125",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "桃園市",
+          "order": "114年府勞檢字1140177489號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 12972,
+              "published": "20250905",
+              "disposed": "20250701",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 7620,
+              "published": "20250905",
+              "disposed": "20250701",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "桃園市",
+          "order": "114年府勞檢字1140052443號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 15730,
+              "published": "20250507",
+              "disposed": "20250304",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 10376,
+              "published": "20250507",
+              "disposed": "20250304",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "桃園市",
+          "order": "114年府勞檢字1140029690號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 16041,
+              "published": "20250407",
+              "disposed": "20250213",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 10687,
+              "published": "20250407",
+              "disposed": "20250213",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "桃園市",
+          "order": "114年府勞檢字11400283241號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 16261,
+              "published": "20250407",
+              "disposed": "20250205",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 10907,
+              "published": "20250407",
+              "disposed": "20250205",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "桃園市",
+          "order": "114年府勞檢字11303760251號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 16820,
+              "published": "20250305",
+              "disposed": "20250106",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 11465,
+              "published": "20250305",
+              "disposed": "20250106",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "桃園市",
+          "order": "113年府勞檢字1130041117號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 24619,
+              "published": "20240401",
+              "disposed": "20240216",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 19264,
+              "published": "20240401",
+              "disposed": "20240216",
+              "note": null,
+              "matched": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "2881",
+      "name": "富邦金融控股股份有限公司",
+      "exactLsa": 0,
+      "exactOsh": 0,
+      "nonexact": 0,
+      "mixed": 0,
+      "references": []
+    },
+    {
+      "code": "2881-B",
+      "name": "台北富邦商業銀行股份有限公司",
+      "exactLsa": 3,
+      "exactOsh": 0,
+      "nonexact": 0,
+      "mixed": 0,
+      "references": [
+        {
+          "agency": "花蓮縣",
+          "order": "府社勞字第1140052798號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 15361,
+              "published": "20250502",
+              "disposed": "20250321",
+              "note": "金融服務業勞動條件專案檢查",
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 10007,
+              "published": "20250502",
+              "disposed": "20250321",
+              "note": "金融服務業勞動條件專案檢查",
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "新竹縣",
+          "order": "113年府勞資字1133936792號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 16952,
+              "published": "20250306",
+              "disposed": "20241230",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 11597,
+              "published": "20250306",
+              "disposed": "20241230",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "台北市",
+          "order": "府勞動字第11260353611號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 26686,
+              "published": "20240105",
+              "disposed": "20231106",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 21331,
+              "published": "20240105",
+              "disposed": "20231106",
+              "note": null,
+              "matched": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "2882",
+      "name": "國泰金融控股股份有限公司",
+      "exactLsa": 0,
+      "exactOsh": 0,
+      "nonexact": 0,
+      "mixed": 0,
+      "references": []
+    },
+    {
+      "code": "2882-B",
+      "name": "國泰世華商業銀行股份有限公司",
+      "exactLsa": 0,
+      "exactOsh": 0,
+      "nonexact": 0,
+      "mixed": 0,
+      "references": []
+    },
+    {
+      "code": "2891",
+      "name": "中國信託金融控股股份有限公司",
+      "exactLsa": 0,
+      "exactOsh": 0,
+      "nonexact": 0,
+      "mixed": 0,
+      "references": []
+    },
+    {
+      "code": "2891-B",
+      "name": "中國信託商業銀行股份有限公司",
+      "exactLsa": 0,
+      "exactOsh": 0,
+      "nonexact": 0,
+      "mixed": 0,
+      "references": []
+    },
+    {
+      "code": "3231",
+      "name": "緯創資通股份有限公司",
+      "exactLsa": 6,
+      "exactOsh": 2,
+      "nonexact": 2,
+      "mixed": 0,
+      "references": [
+        {
+          "agency": "國家科學及技術委員會新竹科學園區",
+          "order": "竹環字第1150025481號",
+          "match": "nonexact",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 2742,
+              "published": "20260915",
+              "disposed": "20260804",
+              "note": null,
+              "matched": false
+            }
+          ]
+        },
+        {
+          "agency": "新竹縣",
+          "order": "115年府勞資字1153931156號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 6571,
+              "published": "20260408",
+              "disposed": "20260307",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 1299,
+              "published": "20260408",
+              "disposed": "20260307",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "新竹縣",
+          "order": "115年府勞資字1153930906號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 6659,
+              "published": "20260408",
+              "disposed": "20260304",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 1386,
+              "published": "20260408",
+              "disposed": "20260304",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "國家科學及技術委員會新竹科學園區",
+          "order": "竹環字第1150006433號",
+          "match": "nonexact",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 6755,
+              "published": "20260315",
+              "disposed": "20260226",
+              "note": null,
+              "matched": false
+            },
+            {
+              "file": "lsa2csv",
+              "row": 1482,
+              "published": "20260315",
+              "disposed": "20260226",
+              "note": null,
+              "matched": false
+            }
+          ]
+        },
+        {
+          "agency": "新北市",
+          "order": "新北府勞檢字第1154584872號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 6783,
+              "published": "20260313",
+              "disposed": "20260226",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 1510,
+              "published": "20260313",
+              "disposed": "20260226",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "高雄市",
+          "order": "高市勞條字第11431344200號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 15612,
+              "published": "20250908",
+              "disposed": "20250311",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 10259,
+              "published": "20250908",
+              "disposed": "20250311",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "國家科學及技術委員會新竹科學園區",
+          "order": "竹環字第1130023281號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 21551,
+              "published": "20240905",
+              "disposed": "20240715",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 16196,
+              "published": "20240905",
+              "disposed": "20240715",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "國家科學及技術委員會新竹科學園區",
+          "order": "竹環字第1130020634號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 22058,
+              "published": "20240705",
+              "disposed": "20240625",
+              "note": null,
+              "matched": true
+            },
+            {
+              "file": "lsa2csv",
+              "row": 16703,
+              "published": "20240705",
+              "disposed": "20240625",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1140252503號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 12066,
+              "published": "20250715",
+              "disposed": "20250604",
+              "note": "職業災害",
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "台北市",
+          "order": "北市勞職字第11360812701號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 20443,
+              "published": "20241007",
+              "disposed": "20240801",
+              "note": null,
+              "matched": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "3711",
+      "name": "日月光投資控股股份有限公司",
+      "exactLsa": 0,
+      "exactOsh": 0,
+      "nonexact": 0,
+      "mixed": 0,
+      "references": []
+    },
+    {
+      "code": "4938",
+      "name": "和碩聯合科技股份有限公司",
+      "exactLsa": 1,
+      "exactOsh": 2,
+      "nonexact": 0,
+      "mixed": 0,
+      "references": [
+        {
+          "agency": "台北市",
+          "order": "北市勞動字第11560421701號",
+          "match": "name",
+          "source": "LSA",
+          "observations": [
+            {
+              "file": "lsa1csv",
+              "row": 1499,
+              "published": "20261015",
+              "disposed": "20260915",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "桃園市",
+          "order": "114年府勞檢字第1140307147號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 8169,
+              "published": "20251208",
+              "disposed": "20251029",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "桃園市",
+          "order": "114年府勞檢字第1140090012號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 13762,
+              "published": "20250610",
+              "disposed": "20250402",
+              "note": null,
+              "matched": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "6505",
+      "name": "台塑石化股份有限公司",
+      "exactLsa": 0,
+      "exactOsh": 3,
+      "nonexact": 6,
+      "mixed": 0,
+      "references": [
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1150254077號",
+          "match": "nonexact",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 343,
+              "published": "20261207",
+              "disposed": "20261019",
+              "note": null,
+              "matched": false
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1150252928號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 2168,
+              "published": "20260904",
+              "disposed": "20260722",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1150251827號",
+          "match": "nonexact",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 3879,
+              "published": "20260710",
+              "disposed": "20260506",
+              "note": null,
+              "matched": false
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1150251735號",
+          "match": "nonexact",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 4054,
+              "published": "20260605",
+              "disposed": "20260427",
+              "note": null,
+              "matched": false
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1140254799號",
+          "match": "nonexact",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 8438,
+              "published": "20251205",
+              "disposed": "20251017",
+              "note": null,
+              "matched": false
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1140253177號",
+          "match": "nonexact",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 11189,
+              "published": "20250902",
+              "disposed": "20250704",
+              "note": null,
+              "matched": false
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1140251901號",
+          "match": "nonexact",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 12926,
+              "published": "20250703",
+              "disposed": "20250505",
+              "note": null,
+              "matched": false
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1130203551號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 21014,
+              "published": "20240905",
+              "disposed": "20240711",
+              "note": null,
+              "matched": true
+            }
+          ]
+        },
+        {
+          "agency": "職業安全衛生署",
+          "order": "勞職授字第1130203455號",
+          "match": "name",
+          "source": "OSH",
+          "observations": [
+            {
+              "file": "oshacsv",
+              "row": 23621,
+              "published": "20240605",
+              "disposed": "20240401",
+              "note": null,
+              "matched": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

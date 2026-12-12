@@ -1,5 +1,9 @@
 # Coverage and current capability
 
+## Joint production decision · simulated workflow
+
+[One installation envelope](docs/PREPARE.md) combines the working-time, EIA and domestic sublicense screens below. Eight areas include planning assumptions and human review prompts. No additional legal coverage is counted. One company configuration exercises the full combination. Two continuations preserve the same meeting. [Verification and limits](runs/commitment/README.md) · [Governance research](research/commitment/governance/README.md) · [Trial protocol](research/commitment/pilot/README.md)
+
 ## Decision room · prospective research
 
 [20 issuers and 3 banks](research/board/entities.md) in the research ledger. [17 historical records](research/board/incidents/README.md), zero strict historical predictions. 5 current screens for 8 supported legal actors. The authority keys below identify interpretations and points of access, not distinct laws.

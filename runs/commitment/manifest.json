@@ -1,0 +1,126 @@
+{
+  "version": "line-start/1",
+  "ref": "38285c4f79a040843cbab445ed5ea2632ddd8e95",
+  "referenceBase": "0ef5eb3",
+  "challengeFreeze": "7daad1e",
+  "model": "Codex based on GPT-6",
+  "review": "machine",
+  "localRunUTC": "2026-12-12 11:42–11:44",
+  "python": "3.12.14",
+  "lean": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+  "processor": {
+    "name": "Arelle",
+    "offline": true,
+    "unitTypeRegistry": true,
+    "version": "2.48.1"
+  },
+  "binaries": {
+    "wse-eval": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+    "wse-evidence": "c0d874abc7b0b35ca66fd6c8e0d13e2609b8ffc17adc5b9910885e4870e84a6e"
+  },
+  "localChecks": [
+    {
+      "suite": "frozen",
+      "passed": 14,
+      "total": 14,
+      "seconds": 5.709
+    },
+    {
+      "suite": "supplemental and projections",
+      "passed": 19,
+      "total": 19,
+      "seconds": 10.73
+    },
+    {
+      "suite": "pilot harness",
+      "passed": 6,
+      "total": 6,
+      "seconds": 0.002
+    }
+  ],
+  "browser": "Chromium 156.0.8078.79",
+  "widths": [
+    1440,
+    390,
+    320
+  ],
+  "history": [
+    {
+      "stage": 0,
+      "asOf": "2026-12-12",
+      "head": "71322e7e9e3c2210e13167b469a7d24249f7cb010027a7cb9e8abb1011cecf99",
+      "decisionId": "Packet-e1425384e3df7a948d201a70b37127d483116a00058b00023617e576b2faa7cb",
+      "recommendation": null,
+      "reopen": [],
+      "assessmentInput": "5400e065d697abaaacfa0137d185946117cee16fe99ec69cf462bd033d4dfbf3",
+      "report": "d30b2ef3a867b53688492dde6bfd5fa4f9ca7853d2ed25d54535e6bb728e4c05",
+      "facts": 20
+    },
+    {
+      "stage": 1,
+      "asOf": "2026-12-14",
+      "head": "fc0c21a7b48e7262d728bd2d0b4f6cbc935abb5682c6dd5099e1b76478083651",
+      "decisionId": "Packet-2bd2323a8ef8e3778b562938ea712b3f47327c14c40f2e69e5bbb3f2a22844aa",
+      "recommendation": "relay",
+      "reopen": [],
+      "assessmentInput": "98a5cdc965e7a623c032d73062ab369783d96981a20f9e044463e06e38f61948",
+      "report": "8a9d862f36148bed56890a72c08194784ca3d05582eb538c685f907074077e48",
+      "facts": 21
+    },
+    {
+      "stage": 2,
+      "asOf": "2026-12-14",
+      "head": "91715023071234c202f832fe5de2499d21e03b484069420caba7a17833f55e49",
+      "decisionId": "Packet-2bd2323a8ef8e3778b562938ea712b3f47327c14c40f2e69e5bbb3f2a22844aa",
+      "recommendation": "relay",
+      "reopen": [],
+      "assessmentInput": "98a5cdc965e7a623c032d73062ab369783d96981a20f9e044463e06e38f61948",
+      "report": "8a9d862f36148bed56890a72c08194784ca3d05582eb538c685f907074077e48",
+      "facts": 21
+    },
+    {
+      "stage": 3,
+      "asOf": "2026-12-20",
+      "head": "771f9f0b4a7be455d2ad5398ccb2ff6a0ce8a8e4c3856a827545a1994b0a7004",
+      "decisionId": "Packet-0dbfc5bc07e557fa9f140d2f39a9c0eadd39bd4719b110cd31cbd3d7fd560ddf",
+      "recommendation": null,
+      "reopen": [
+        "relay/environment.deadline"
+      ],
+      "assessmentInput": "c733b1a65d08f1aadb626e6a13569e4c66a1bcd403351ed5bc31996241e4ccc1",
+      "report": "6bca9713553ff21a21ca1374c19bb3007e5f6a3e72bd6798e3fe6e814bac716b",
+      "facts": 20
+    },
+    {
+      "stage": 4,
+      "asOf": "2027-02-20",
+      "head": "bd6db494a626869cb2881d6428f890d68ac1d914fa04440166b8481e0bdcb989",
+      "decisionId": "Packet-2bd2323a8ef8e3778b562938ea712b3f47327c14c40f2e69e5bbb3f2a22844aa",
+      "recommendation": "relay",
+      "reopen": [
+        "relay/delivery",
+        "relay/funding"
+      ],
+      "assessmentInput": "98a5cdc965e7a623c032d73062ab369783d96981a20f9e044463e06e38f61948",
+      "report": "8a9d862f36148bed56890a72c08194784ca3d05582eb538c685f907074077e48",
+      "facts": 21
+    }
+  ],
+  "staticFiles": {
+    "0.json": "11a0e8837959297ddba0781ca85e57ea0fce6fd7fbd81bfdfb77af9335756f86",
+    "0.zip": "2aa932c8abbc4ca51ce76e4eaf0e57896a9875ab1c30c5d184d7f11d16178ac4",
+    "1.json": "51374f8645e5e31a3018bb83f46e4af3b50a4ba7aac007f9b6e5573c57db1958",
+    "1.zip": "f56fb09af9c37905b57ae1490ac885750ab59e0bc41f84ac191405512206190c",
+    "2.json": "f695ed5335717b5b38a3c1a5c07763abb55385afdb430b59d465fafe84b38ef1",
+    "2.zip": "f56fb09af9c37905b57ae1490ac885750ab59e0bc41f84ac191405512206190c",
+    "3.json": "dec6e743dbe509118a80f9328c98854f14e87d8dcc6ae2b7e55071b8651f5387",
+    "3.zip": "34f6154e6e5163ad97848515f191ba4f0a578c66beeff15bcc7ed3ee81489914",
+    "4.json": "92358642e4e6e4bf2f29896a8c7b4f7ad5003a5ada2eae6c3bfe22acc98578ef",
+    "4.zip": "f56fb09af9c37905b57ae1490ac885750ab59e0bc41f84ac191405512206190c",
+    "index.html": "87c9990dd4534a924a298c983a97b327bfba22ec96524a640b2fdea82c8ee803",
+    "mark.svg": "068f110aacd001c03e5be3200b61218344447e278818f9d5f73da6c9f8af99e7",
+    "room.css": "0c777aff3078b4595b5893f459d51623927b8702e824c3c634d84be62f27066b",
+    "room.js": "e7fb90e18c1ede1dab5e3f94d2b7fb6018a4e0a3b2343ae64f1228fc5856a2e5"
+  },
+  "operationalUse": null
+}

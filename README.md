@@ -1,5 +1,25 @@
 # World Standards Engine
 
+**What has to be true before we commit?** World Standards Engine helps a proposal team compare alternatives, test evidence and carry the exact decision into a later review.
+
+[**Prepare a production decision**](https://andydrewie.github.io/world-standards-engine/prepare/) · [**繁體中文**](https://andydrewie.github.io/world-standards-engine/prepare/?lang=zh-Hant) · [Run locally](docs/PREPARE.md) · [Director brief](runs/commitment/meeting.txt) · [驗證與限制](runs/commitment/README.md)
+
+The buyer needs the first lot by 5 February. One plan is cheap but exceeds the working-time limit. Staging misses delivery by eleven days. A partner can finish with one day to spare, provided the buyer agrees and the evidence for the environmental extension holds. **These are research simulations.** The companies are reference cases. There is no evidence of participation, endorsement or authority to act.
+
+![A withdrawal reopens the environmental milestone. The three schedules and the prior conditional decision remain visible.](runs/commitment/visuals/withdrawal.png)
+
+Try **Buyer agrees → Meeting**. Follow either branch. A withdrawal changes one finding and preserves 71. On the other branch, a receipt and delivery record expose a three-day delay and TWD 32m over the high estimate. The original decision stays intact. [Inspect the governance sources](research/commitment/governance/README.md) · [Test usefulness with a willing team](research/commitment/pilot/README.md)
+
+<details>
+<summary>繁體中文 · 從提案到執行成果</summary>
+
+選擇「客戶同意」後查閱「會議決議」。若撤回環評展延佐證，須重新審議；若按另一情境執行，則核對交貨日期及支出。模擬結果不表示企業參與或授權。[取得會議摘要](runs/commitment/meeting-zh.txt) · [本機操作指南](docs/PREPARE.md#操作重點)
+
+<img width="320" alt="交貨落後三天，成本超出估計上限" src="runs/commitment/visuals/delivery-zh.png">
+</details>
+
+## Explore individual decisions
+
 **Can we commit to a January production launch?** A board can compare staffing plans before committing capital. Submit a proposal, see which requirements constrain each alternative, challenge a record and bring a conditional decision back for review when the evidence changes.
 
 [**Open the decision room**](https://andydrewie.github.io/world-standards-engine/board/#labor) · [**繁體中文**](https://andydrewie.github.io/world-standards-engine/board/?lang=zh-Hant#labor) · [Assess a new proposal](docs/BOARD.md) · [Evidence register](research/board/incidents/README.md) · [Verification](runs/board/README.md)

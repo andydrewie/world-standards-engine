@@ -1,0 +1,95 @@
+董事會前摘要   /   LINE-07 · v3 · 2026-12-20
+僅供模擬。無企業參與，未授權執行。
+台灣積體電路製造股份有限公司 · 22099131 · AP6 · 95M00098 · SIM-PHASE-7 · TW
+
+1   要決定哪項承諾？
+為核准規模內尚未完工的封測產線擇一方案，承諾安裝預算。
+在客戶期限前交付首批合格產品。交貨前須完成回收水系統測試。
+封測營運主管 · 開始 2027-01-15 · 交期 2027-02-05
+擬議核決路徑 · 董事會 · 核對委員會審查及保留事項
+
+2   哪些方案符合本次評估條件？  佐證截至 2026-12-20
+  單班趕工 [rush] · 依受評規定受阻
+  協力產線 [relay] · 待審查
+  分段投產 [phased] · 依受評規定受阻
+模型建議 · 天數最少 · 目前無可行方案
+
+3   成本與時程有何差異？
+新臺幣一次性支出估計 · 2026-12-12
+  rush · 420,000,000–490,000,000 · 2027-01-27 · 緩衝 9 天
+  relay · 595,000,000–710,000,000 · 2027-02-04 · 緩衝 1 天
+  phased · 500,000,000–560,000,000 · 2027-02-16 · 延遲 11 天
+產線就緒且回收水系統完成測試後方能交貨。
+
+4   哪些條件未達或受阻？
+  rush · 受阻 · 單日最長工時 750 分鐘
+  rush · 受阻 · 一般制度下當月加班 2,820 分鐘
+  phased · 受阻 · 按期交付首批產品
+
+5   哪些事項仍不確定或未評估？
+  rush · 超出評估能力 · 新增社區影響
+  rush · 佐證衝突 · 廠務供應與備援
+  relay · 缺少佐證 · 環評承諾期限
+實際授權、許可與客戶條款均須分別核實。
+
+6   有哪些不同意見？
+v1 · Finance / 財務 · 異議 · relay/delivery — One day of slack cannot absorb a failed retest. Negotiate a later window before spending. / 緩衝僅一天，無法承受複測失敗。支出前應協商延後交貨。
+
+7   何時應重新審議？
+條款變動、佐證撤回、交貨延遲或支出超過估計上限時，應重新查核。
+附條件決定 · v2 · relay
+Process lead / 製程主管 · 2027-01-10 · Confirm a backup test slot / 確認備援測試時段
+須重新審議 · relay/environment.deadline
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+佐證紀錄
+擬議路徑依據 · SIM · articles A2 / authority matrix section 4 / capex memo 7
+核對保留事項、重大交易、委員會程序、利益衝突與送審版本，記錄異議和簽署權限。
+
+v2 · 2026-12-14 · 董事會 · 核對委員會審查及保留事項
+SIM · articles A2 / authority matrix section 4 / capex memo 7
+有條件 · relay — Reserve the partner line up to TWD 710m subject to retest cover. / 有複測備援始得預留協力產線，上限新臺幣 7.1 億元。
+Process lead / 製程主管 · 2027-01-10 · Confirm a backup test slot / 確認備援測試時段
+待取得條件履行紀錄。
+Packet-2bd2323a8ef8e3778b562938ea712b3f47327c14c40f2e69e5bbb3f2a22844aa
+審議紀錄 · fc0c21a7b48e7262d728bd2d0b4f6cbc935abb5682c6dd5099e1b76478083651
+v2 · 2026-12-14 · Buyer accepts the partner plan / 客戶接受協力方案
+  relay/customer · 2026-12-14 · 是 · SIM/Buyer/rider-12
+  relay/customer · 待釐清 → 已符合
+71 項判定未變
+v3 · 2026-12-20 · Agency support withdrawn / 環評主管機關核准佐證撤回
+  relay/environment.agency · 2026-12-20 · 已撤回 · SIM/Agency/withdraw-4
+  relay/environment.deadline · 已符合 → 待釐清
+71 項判定未變
+
+未決事項與後續行動
+rush/community · 超出評估能力 · 新增社區影響 [演練假設]
+  環安主管 → 廠外影響變動須另行評估，本模型無法判定可接受性。
+rush/labor.day · 受阻 · 單日工時 ≤ 720 分鐘 [labor-act]
+  人資主管 → 啟動前重新分配逾十二小時的工作。
+rush/labor.month · 受阻 · 每月加班 · 46 或 54 小時 [labor-act]
+  人資主管 → 降低工時或確認彈性制度及其核准。
+rush/utilities · 佐證衝突 · 廠務供應與備援 [演練假設]
+  廠務工程師 → 核對用電、用水、冷卻及負載復原測試。
+  utilities · 佐證衝突 · SIM/rush/utilities/yes · SIM/rush/utilities/no
+relay/environment.deadline · 缺少佐證 · 遵守有效承諾期限 [env16, env17, env36]
+  專案主管 → 環評與目的事業主管機關均核准本次變更前，仍按原期限加速或重排。
+  environment.agency · 未知 · 已撤回 · SIM/relay/environment.agency/yes · SIM/Agency/withdraw-4
+  environment.industry · 是 · 吻合 · SIM/relay/environment.industry/yes
+phased/delivery · 受阻 · 按期交付首批產品 [演練假設]
+  生管 → 納入回收水測試時間，重排工序或協商新交期。
+
+範圍與來源
+集團資產無法證明可用資金。法人資金須另行確認。
+支出偏好 · 1 bp · TWD 793,284,250
+FY2025 · 0001628280-26-025362 #f-132
+已審查開發單位及有效環評文件的拘束期限。排除僅須備查、重新環評、停工及完工後擴建情形。預定日期不代表已履行。
+臺灣製造業一名直接僱用之成年勞工，每日正常工時八小時，每週四十小時。限有必要的延長工時，不新增休息日或假日班。計入既有休息日及跨廠加班。排除緊急、特殊核准及第 84-1 條情況。確認約定月份與固定三個月週期。工資、休息、健康及實際出勤另查。
+僅適用已確認之單一所有人營業秘密境內再授權。無法推定意圖或排除隱匿資料。出口、外國法、專利與客戶條款另查。
+[env16] 第16條第1、2項 • 第2條 • 第16條之2 · https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=O0090001
+[env17] 第17條 • 第16條之1、之2 • 第18條 · https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=O0090001
+[env36] 第36、37、37之1、38條 • 本法第6、11、16條 · https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=O0090002
+[labor-act] 勞動基準法 §§2–3, 30, 32(1)–(5), 33, 36, 42, 84-1, 86(3) · https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001
+採用前請核對生效規定與原始紀錄。尚待專業人員審查。
+commitment/1.0 · Packet-0dbfc5bc07e557fa9f140d2f39a9c0eadd39bd4719b110cd31cbd3d7fd560ddf
+歷程 · 771f9f0b4a7be455d2ad5398ccb2ff6a0ce8a8e4c3856a827545a1994b0a7004

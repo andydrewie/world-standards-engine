@@ -1,6 +1,8 @@
 # Implementation overview
 
-[EXECUTION.md](../EXECUTION.md) records the enduring controls and original campaign. The [successor criteria](../research/board/contract.md) and [queue](../research/board/queue.json) govern the current decision workspace. Preserve the [Taiwan campaign contract](../research/releases/taiwan-enterprise-campaign-v1.json) and [closure](../runs/2026-12-11-taiwan-enterprise-closure/README.md) as historical records. See [status](../STATUS.md).
+The [joint proposal](PREPARE.md) uses the [current contract](../research/commitment/contract.md) and [queue](../research/commitment/queue.json). The earlier decision room retains its own acceptance record.
+
+[EXECUTION.md](../EXECUTION.md) records the enduring controls and original campaign. The [successor criteria](../research/board/contract.md) and [queue](../research/board/queue.json) describe the original decision room. Preserve the [Taiwan campaign contract](../research/releases/taiwan-enterprise-campaign-v1.json) and [closure](../runs/2026-12-11-taiwan-enterprise-closure/README.md) as historical records. See [status](../STATUS.md).
 
 ## Outcome
 

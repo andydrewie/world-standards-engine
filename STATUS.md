@@ -1,8 +1,10 @@
 # Execution status
 
-## Proposal team · integration on codex/commitment
+## Proposal team · 12 December 2026
 
-[Scope](research/commitment/contract.md) · [Queue](research/commitment/queue.json) · [Frozen controls](tests/commitment/challenges.md). The earlier releases below retain their own acceptance records.
+[Open the exercise](https://andydrewie.github.io/world-standards-engine/prepare/) · [Use locally](docs/PREPARE.md) · [Scope](research/commitment/contract.md) · [Queue](research/commitment/queue.json) · [Verification](runs/commitment/README.md) · [Run manifest](runs/commitment/manifest.json)
+
+A proposed line start joins three existing legal screens with planning, governance, deliberation and two distinct follow-ups. All 14 frozen checks passed locally, including withdrawal and adverse outcomes. Additional timing and scope defects were [reproduced and corrected](runs/commitment/correction.md). Public research remains separate from operational use. The next external milestone is a willing team with an authorized, controlled packet, then a voluntary second proposal.
 
 ## Decision room · 12 December 2026
 

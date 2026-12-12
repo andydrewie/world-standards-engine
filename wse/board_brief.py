@@ -121,4 +121,4 @@ def brief(doc, language="en"):
     for key,s in sorted(a["sources"].items()):
         out.append(f'[{key}] {s["locator"]} · {s["edition"]} · {s["url"]}')
     out.append(a["decisionId"])
-    return "\n".join(out)+"\n"
+    return "\n".join(line.rstrip() for line in out)+"\n"

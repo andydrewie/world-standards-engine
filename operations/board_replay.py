@@ -54,4 +54,3 @@ if __name__=="__main__":
     parser.add_argument("directory", type=Path)
     args=parser.parse_args()
     print(json.dumps(verify(args.directory), indent=2, ensure_ascii=False))
-

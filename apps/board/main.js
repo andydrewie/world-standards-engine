@@ -336,4 +336,3 @@ guard(async()=>{
   const hash=location.hash.slice(1)
   await choose(Object.hasOwn(meta.names,hash)?hash:'labor')
 })
-

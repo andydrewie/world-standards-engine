@@ -1,0 +1,41 @@
+{
+  "baseline": "240cd51b70cf3981affcafab408d5216684d5550",
+  "holdout": "sealed",
+  "ready": {
+    "policy": [
+      2,
+      4,
+      6,
+      7
+    ],
+    "extraction": [
+      3
+    ],
+    "xbrl": [
+      8
+    ],
+    "interface": [
+      1,
+      9
+    ],
+    "effort": [
+      10
+    ],
+    "regression": [
+      11
+    ],
+    "routes": [
+      12
+    ]
+  },
+  "waiting": {
+    "transfer": [
+      5,
+      "frozen candidate"
+    ],
+    "release": [
+      12,
+      "integration"
+    ]
+  }
+}

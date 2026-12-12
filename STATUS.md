@@ -1,5 +1,9 @@
 # Execution status
 
+## Scope 1 evidence review · candidate
+
+[Acceptance record](research/scope/acceptance.md) · [Queue](research/scope/queue.json). Branch `codex/scope-evidence`. The public deployment remains the earlier release pending authorization.
+
 ## GitHub presentation · 12 December 2026
 
 [English](README.md) · [繁體中文](README.zh-Hant.md) · [Lean U.S. Law comparison, sample and reproduction](docs/media/landing/README.md)

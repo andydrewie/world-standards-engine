@@ -5,7 +5,7 @@
     "artifact": "labor.md",
     "acceptance": "Exact employers and working time gates",
     "after": [],
-    "state": "integrated"
+    "state": "verified-locally"
   },
   {
     "id": "B2",
@@ -13,7 +13,7 @@
     "artifact": "env.md",
     "acceptance": "Dual consent and environmental baseline",
     "after": [],
-    "state": "integrated"
+    "state": "verified-locally"
   },
   {
     "id": "B3",
@@ -21,7 +21,7 @@
     "artifact": "banks.md",
     "acceptance": "Bank-specific agency and approval facts",
     "after": [],
-    "state": "integrated"
+    "state": "verified-locally"
   },
   {
     "id": "B4",
@@ -29,7 +29,7 @@
     "artifact": "rights.md",
     "acceptance": "Technical rights and blind spots",
     "after": [],
-    "state": "integrated"
+    "state": "verified-locally"
   },
   {
     "id": "B5",
@@ -42,7 +42,7 @@
       "B3",
       "B4"
     ],
-    "state": "integrated"
+    "state": "verified-locally"
   },
   {
     "id": "B6",
@@ -50,7 +50,7 @@
     "artifact": "engine/check_board.py",
     "acceptance": "Frozen evidence and authority proof targets",
     "after": [],
-    "state": "integrated"
+    "state": "verified-locally"
   },
   {
     "id": "B7",
@@ -58,7 +58,7 @@
     "artifact": "wse/board.py",
     "acceptance": "Actual evaluation, human record, valuation, challenge and resume",
     "after": [],
-    "state": "integrated"
+    "state": "verified-locally"
   },
   {
     "id": "B8",
@@ -71,7 +71,7 @@
       "B3",
       "B4"
     ],
-    "state": "integrated"
+    "state": "verified-locally"
   },
   {
     "id": "B9",
@@ -81,7 +81,7 @@
     "after": [
       "B7"
     ],
-    "state": "verification"
+    "state": "verified-locally"
   },
   {
     "id": "B10",
@@ -99,6 +99,18 @@
       "B8",
       "B9"
     ],
-    "state": "queued"
+    "state": "publication",
+    "receipt": "https://github.com/andydrewie/world-standards-engine/pull/4",
+    "remaining": "Review exact HEAD, verify hosted CI and default branch, publish Pages, record deployment and release checks on PR #4. The external receipt closes this item without changing source tree."
+  },
+  {
+    "id": "B11",
+    "owner": "future",
+    "artifact": "incidents/README.md",
+    "acceptance": "Bank recovery evidence tied to maintenance changes, subject to authorized operational records",
+    "after": [
+      "B10"
+    ],
+    "state": "next-investigation"
   }
 ]

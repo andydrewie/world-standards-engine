@@ -1,8 +1,14 @@
 # Execution status
 
-## Consequential decisions
+## Decision room · 12 December 2026
 
-Branch `codex/decisions` starts from the verified Taiwan 20 release. The [new contract](research/board/contract.md), [reserved transfer](research/board/challenge/reservation.json), [queue](research/board/queue.json) and [intake](research/board/interface.md) govern the current work. Prospective authority now requires operative, independently reviewed instruments. Evidence investigations and implementation are active. Prior releases below retain their historical gates.
+[Open the reader](https://andydrewie.github.io/world-standards-engine/board/) · [Run a new proposal](docs/BOARD.md) · [PR #4 and exact deployment record](https://github.com/andydrewie/world-standards-engine/pull/4) · [Acceptance](research/board/contract.md) · [Queue](research/board/queue.json) · [Manifest](runs/board/manifest.json)
+
+The successor to Taiwan 20 has five scoped, source-backed models for production, EIA commitments, outsourcing, investment limits and technology rights. [Coverage](COVERAGE.md) separates eight supported actors from the research ledger of 20 listed issuers and three banks. [Seventeen enforcement records](research/board/incidents/README.md) inform prospective tests. No strict historical prediction is claimed. The reader contains prepared results. Fresh inputs, deliberation and changes run locally.
+
+The [independent user trial](research/board/challenge/TRIAL.md) reproduced a new proposal, evidence challenges, conditional decision, dissent, follow-through and withdrawal across CLI, desktop and mobile. The [review log](runs/board/README.md) preserves the 46-case score, exceptions found outside that benchmark, repairs, separate banking and environmental checks, issued-source validation, browser inspection and replay. Five frozen Lean properties apply to evidence selection and the permission boundary. Human authority and future results remain outside those claims.
+
+The final publication receipt belongs on PR #4, including exact revision and CI links. No code license change, practitioner approval or organizational authorization is implied. T4 remains partial. The strongest next question is whether maintenance and payment recovery tests actually cover the proposed change. Earlier records below describe their own release stages.
 
 ## Taiwan 20 research release · 12 December 2026
 

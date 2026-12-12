@@ -64,3 +64,6 @@ WSE_ENV_FULL=1 python -m unittest discover -s tests/board -v
 python tests/board/independent.py --output "$portfolio_dir/decisions.json"
 python -m apps.board.server --output "$portfolio_dir/board"
 python -m tests.board.check_ui --site "$portfolio_dir/board" "$@"
+python -m operations.board_replay "$portfolio_dir/board" > "$portfolio_dir/meeting-receipts.json"
+python -m wse.board --resume runs/board/trial/latest.json --brief "$portfolio_dir/transfer.txt" > /dev/null
+cmp runs/board/trial/latest-en.txt "$portfolio_dir/transfer.txt"

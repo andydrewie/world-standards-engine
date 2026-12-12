@@ -78,10 +78,10 @@ def _diff(prior, proposal, assessment):
                 unchangedFindings=len(before.keys() | after.keys()) - len(changes))
 
 
-def _assess(p, vote, entry, original):
+def _assess(p, vote, entry, original, inherited):
     from .board import assess
 
-    result = assess(deepcopy(p), decision=vote)
+    result = assess(deepcopy(p), decision=vote, _inherited=inherited)
     require(result["executionAuthorized"] is False, "A simulation cannot authorize execution")
     # Reconstruct the historical receipt only after a fresh evaluation. Host-specific
     # executable bytes may differ. Every input digest, finding and other field must
@@ -109,7 +109,7 @@ def _version(doc, event, entry, original):
         require(isinstance(rows, list) and canonical(rows[:len(previous)]) == canonical(previous),
                 "Keep earlier evidence, including retired options. Append a correction or withdrawal.")
     vote = doc["decision"]["state"] if doc["decision"] else "none"
-    result = _assess(p, vote, entry, original)
+    result = _assess(p, vote, entry, original, len(previous) if prior else 0)
     doc["versions"].append(dict(version=entry["version"], proposal=p, assessment=result,
                                 reason=event.get("reason", ""), **_diff(prior, p, result)))
 
@@ -148,7 +148,7 @@ def _decision(doc, event, stamp, entry, original):
         require(any(t["phase"] == "before" and t["state"] == "open" and t["option"] == option
                     for t in doc["tasks"] + new), "Specify a pending precondition for this option")
     # Pass the actual vote through the executed Lean permission boundary.
-    _assess(version["proposal"], vote, entry, original)
+    _assess(version["proposal"], vote, entry, original, len(version["proposal"]["records"]))
     # Preserve the preference screen the reviewer actually saw. A vote may
     # depart from that screen. A vote cannot change the compliance finding.
     policy = version["assessment"]["recommendation"]

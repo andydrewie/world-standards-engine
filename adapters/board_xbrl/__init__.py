@@ -31,7 +31,9 @@ def _taxonomy():
 def _replay(proposal, supplied):
     from wse.board import assess
 
-    current = assess(proposal)
+    # An already assessed history may retain records for retired plans.
+    # The full proposal digest below must agree before those rows can be accepted.
+    current = assess(proposal, _inherited=len(proposal["records"]))
     # History verifies host receipts and vote-specific evidence digests. The
     # exported projections depend on neither. Recompute the full assessment.
     def semantic(record):

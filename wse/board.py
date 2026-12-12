@@ -45,7 +45,7 @@ def ident(v):
     require(isinstance(v,str) and re.fullmatch(r"[A-Za-z0-9-]{1,64}",v), "Invalid identifier")
 
 
-def check(p):
+def check(p, inherited=0):
     fields(p, KEYS, "proposal")
     ident(p["id"])
     family = p["family"]
@@ -83,13 +83,14 @@ def check(p):
                 require(type(value) is int and 0<=value<=10**9, f"Expected a nonnegative integer for {k}")
             else:
                 require(type(value) is bool,f"Expected a boolean for {k}")
-    index_unique(p["options"],"plan")
+    options=index_unique(p["options"],"plan")
     require(isinstance(p["records"],list) and len(p["records"])<=256,"At most 256 evidence events")
-    for record in p["records"]:
+    for pos,record in enumerate(p["records"]):
         fields(record,(*WIRE,"option","key","ref"),"evidence")
         for k in record:
             text(record[k])
         ident(record["option"])
+        require(pos < inherited or record["option"] in options,"Evidence references an unknown plan")
         day(record["recorded"])
         day(record["period"])
         require(record["key"] in BIND[family] and record["state"] in ("yes","no","unknown","conflict","withdrawn"),
@@ -100,6 +101,9 @@ def binding(p, o, key):
     dependencies = BIND[p["family"]][key].split()
     scope = [VERSIONS, p["id"], p["family"], p["jurisdiction"], p["action"], o["id"], o["label"], key,
              {k:o["inputs"][k] for k in dependencies}]
+    if p["family"]=="bank" and key=="delegation":
+        # The mandate attests this route, responsible officer and commitment band.
+        scope.extend([p["owner"], p["route"], o["low"], o["high"], p["currency"]])
     return dict(entity=p["entity"], site=p["site"], period=p["date"], scope=digest(canonical(scope)))
 
 
@@ -168,8 +172,8 @@ def dependencies(expr):
     return set().union(*(dependencies(x) for x in expr["args"]))
 
 
-def assess(p, decision="none"):
-    check(p)
+def assess(p, decision="none", *, _inherited=0):
+    check(p,_inherited)
     # Future reports cannot supply earlier assessments or even perturb their semantic IDs.
     p = {**p,"records":[r for r in p["records"] if r["recorded"]<=p["cutoff"]]}
     family = p["family"]
@@ -215,7 +219,7 @@ def assess(p, decision="none"):
             finding["observed"] = {k:opt["inputs"][k] for k in spec["observes"]}
             if spec["id"]=="boundary":
                 finding["observed"].update({k:opt["inputs"][k] for k in opt["inputs"]
-                    if k in ("domestic","ordinary","soleOwner","tradeSecret","policyVersion","previous","candidate")})
+                    if k in ("domestic","ordinary","soleOwner","tradeSecret","policyVersion","previous","candidate","major")})
                 finding["observed"].update(entity=p["entity"],site=p["site"],date=p["date"],jurisdiction=p["jurisdiction"])
             finding["support"]=[support[opt["id"]+"/"+k] for k in keys]
             if family=="labor" and spec["id"] in ("roster","filing"):

@@ -207,6 +207,7 @@ def inferred(p, opt):
         supported &= all(v[k] is True for k in ("domestic","tradeSecret","soleOwner"))
     else:
         supported &= bool(v["previous"] and v["candidate"]) and p["entity"] in BANKS and re.findall(r"\d+",p["site"]) == [BANKS[p["entity"]][3]]
+        supported &= not (v["major"] is True and v["previous"] == v["candidate"])
         facts.update(major=truth(v["major"]),amended=truth(v["previous"]!=v["candidate"]))
     facts["inScope"]="yes" if supported else "unknown"
     return facts

@@ -90,7 +90,7 @@ def apply(data):
         return reopen(doc)
     if data.get("add"):
         q=event["proposal"]
-        check(q)
+        check(q,len(doc["versions"][-1]["proposal"]["records"]) if doc else 0)
         for item in data["add"]:
             overrides={k:item[k] for k in ("site","period","entity") if k in item}
             q["records"].append(evidence(q,**{k:v for k,v in item.items() if k not in overrides}) | overrides)

@@ -1,5 +1,21 @@
 # Coverage and current capability
 
+## Decision room · prospective research
+
+[20 issuers and 3 banks](research/board/entities.md) in the research ledger. [17 historical records](research/board/incidents/README.md), zero strict historical predictions. 5 current screens for 8 supported legal actors. The authority keys below identify interpretations and points of access, not distinct laws.
+
+| Decision | Accepted actor configurations | Simulated proposal | Authority keys |
+| --- | --- | --- | --- |
+| [Production ramp](research/board/labor.md) | TSMC, UMC, Wistron | [RAMP-01](cases/board/labor.json) | [labor-act, labor-rules](research/board/authorities/labor.json) |
+| [Environmental commitment](research/board/env.md) | Formosa Petrochemical, TCC Group Holdings, TSMC | [HOPING-1](cases/board/environment.json) | [env16, env17, env36](research/board/authorities/env.json) |
+| [Bank outsourcing](research/board/banks.md) | Cathay United Bank, Taipei Fubon Commercial Bank, CTBC Bank | [CLEARING-1](cases/board/bank.json) | [bank-continuity, bank-contract, bank-notice, bank-offshore, bank-policy, bank-subcontract](research/board/authorities/banks.json) |
+| [Technology transfer](research/board/rights.md) | TSMC, UMC | [TW-PILOT-7](cases/board/rights.json) | [tw-tsa10, tw-tsa2, tw-tsa7](research/board/authorities/rights.json) |
+| [OBU investment limits](research/board/banks.md) | Cathay United Bank, Taipei Fubon Commercial Bank, CTBC Bank | [LIMIT-1](cases/board/treasury.json) | [bank-obu](research/board/authorities/banks.json) |
+
+[Evaluate new inputs](docs/BOARD.md) · [Independent judgments](research/board/challenge/BASIS.md) · [Checked evidence properties](engine/Wse/BoardTargets.lean) · [WSE financial projection](adapters/board_xbrl/README.md)
+
+Eligibility applies only to the modeled question. Authority and activity use public records. The proposal, evidence assessments, costs, company roles and decisions are exercises. An accepted actor configuration is an intake boundary. It cannot establish a particular site, mandate, approval, ownership or employment relationship. Other jurisdictions and exceptions require review. The following older inventories retain their own definitions and denominators.
+
 ## Taiwan 20
 
 20 listed reference issuers, 40 worked decisions, 6 families and 67 uses of published observations. A comparison is a use of evidence, not an additional source or law.

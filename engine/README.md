@@ -46,3 +46,15 @@ These are general properties. No individual pilot run carries its own proof of t
 Use `.lake/build/bin/wse-eval --gdpr-cap request.json` for the scoped calculation from Regulation (EU) 2016/679 Article 83(5). The request pins the interpretation and supplies four separate evidence states for the qualifying infringement, legally relevant undertaking, preceding financial year, and how aggregation was resolved. The turnover must already be normalized to EUR. The calculation yields an exact rational amount in EUR cents. When provided evidence fails to establish a necessary basis, the result gives named unresolved reasons and preserves the formula.
 
 This mode covers a conditional single-cap calculation for an ordinary undertaking. The source requires separate judgment on qualifying provisions, the entity boundary, linked operations, public-authority rules, and national procedure. The output cannot predict or establish an imposed fine. See the [source and interpretation package](../cases/investigations/eu-gdpr-cap/README.md) and the [locked benchmark](cap-benchmark.json) for worked requests and independently derived expectations.
+
+## What can the decision room rely on?
+
+The released [five statements](Wse/BoardTargets.lean) and [executed definitions](Wse/BoardEvidence.lean) were [frozen together](board-proof-targets.sha256) before [proof generation](Wse/BoardProofs.lean). Run `python engine/check_board.py` after the build to verify the lock, replay the kernel checks and exercise the binary boundary.
+
+1. Positive evidence is equivalent to a nonempty latest visible batch where every claim is positive and matches the required entity, site, period and scope.
+2. A current withdrawal removes support even alongside a favorable record. An older approval cannot be revived.
+3. Opposite claims in a matching current batch without a withdrawal are conflicting.
+4. Adding only future-dated observations leaves the earlier classification unchanged.
+5. A conditional vote cannot grant permission. In this simulator even an approved vote lacks an authenticated external grant.
+
+The application runs these definitions in `wse-evidence`. It then runs `wse-eval` for the rule expressions and eligibility. Dates are validated ISO strings. Grouping, assignment of stream keys, scope digests, legal interpretation, numerical conversions, pricing, assessment history and UI are tested engineering boundaries outside these propositions. The statements cannot prove the authenticity, completeness or wisdom of inputs or make hidden conduct observable.

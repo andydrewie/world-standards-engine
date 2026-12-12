@@ -1,0 +1,94 @@
+{
+  "id": "TW-PILOT-7",
+  "family": "rights",
+  "entity": "22099131",
+  "site": "Taiwan · P7 pilot line (simulated)",
+  "jurisdiction": "TW",
+  "action": [
+    "Sublicense process P7, revision C, to a Taiwan pilot manufacturer for a trial run.",
+    "將 P7 製程 C 版再授權給臺灣試產廠商進行試製。"
+  ],
+  "date": "2027-01-15",
+  "cutoff": "2026-12-12",
+  "objectives": [
+    "Start the trial quickly while respecting the owner’s approved use, recipient and site.",
+    "在所有人同意的用途、對象及場址範圍內儘速展開試製。"
+  ],
+  "owner": [
+    "Technology licensing lead",
+    "技術授權主管"
+  ],
+  "route": [
+    "IP counsel review, then investment committee",
+    "法務智財審查後送投資委員會"
+  ],
+  "preference": "speed",
+  "currency": "TWD",
+  "priceDate": "2026-12-12",
+  "capBps": null,
+  "options": [
+    {
+      "id": "east",
+      "label": [
+        "East Works · full process, two pilot batches",
+        "東廠 · 完整製程，試製兩批"
+      ],
+      "days": 8,
+      "low": 280000,
+      "high": 430000,
+      "inputs": {
+        "domestic": true,
+        "soleOwner": true,
+        "tradeSecret": true
+      }
+    },
+    {
+      "id": "west",
+      "label": [
+        "West Works · limited recipe, one test batch",
+        "西廠 · 限定配方，試製一批"
+      ],
+      "days": 15,
+      "low": 370000,
+      "high": 480000,
+      "inputs": {
+        "domestic": true,
+        "soleOwner": true,
+        "tradeSecret": true
+      }
+    },
+    {
+      "id": "south",
+      "label": [
+        "South Works · full process plus production rights",
+        "南廠 · 完整製程並含量產權"
+      ],
+      "days": 10,
+      "low": 520000,
+      "high": 680000,
+      "inputs": {
+        "domestic": true,
+        "soleOwner": true,
+        "tradeSecret": true
+      }
+    }
+  ],
+  "records": [],
+  "seed": {
+    "east": {
+      "provenance": "yes",
+      "license": "yes",
+      "ownerConsent": "unknown"
+    },
+    "west": {
+      "provenance": "yes",
+      "license": "yes",
+      "ownerConsent": "yes"
+    },
+    "south": {
+      "provenance": "yes",
+      "license": "no",
+      "ownerConsent": "no"
+    }
+  }
+}

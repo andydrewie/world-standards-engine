@@ -1,0 +1,95 @@
+{
+  "id": "LIMIT-1",
+  "family": "treasury",
+  "entity": "03750168",
+  "site": "台北富邦商業銀行國際金融業務分行 · OBU 0125608",
+  "jurisdiction": "TW",
+  "action": [
+    "Hypothetical • Revise the OBU foreign-currency bond schedule from USD 10m total and USD 2m per issuer?",
+    "假設提案 • 是否調整國際金融業務分行外幣債券投資限額（現假設總額一千萬美元、單一發行人兩百萬美元）？"
+  ],
+  "date": "2027-01-15",
+  "cutoff": "2026-12-12",
+  "objectives": [
+    "Compare portfolio capacity against concentration and authorization risk. Days are assumed rollout times. Spending, returns and actual trades remain open.",
+    "權衡投資空間、集中度與授權風險。上線天數為假設。支出、報酬及實際交易仍待查核。"
+  ],
+  "owner": [
+    "Treasury director (exercise)",
+    "資金管理主管（演練）"
+  ],
+  "route": [
+    "Verify board or authorized head-office assent and FSC approval for the same schedule. Report major policy changes in advance to the FSC with a copy to the Central Bank.",
+    "核對同一版本的董事會或總行授權單位同意文件及金管會核准。重大營運政策變更須事先函報金管會並副知中央銀行。"
+  ],
+  "preference": "open",
+  "currency": "TWD",
+  "priceDate": "2026-12-12",
+  "capBps": null,
+  "options": [
+    {
+      "id": "expand",
+      "label": [
+        "Increase both limits to USD 20m and USD 4m",
+        "提高兩項限額至兩千萬及四百萬美元"
+      ],
+      "days": 15,
+      "low": null,
+      "high": null,
+      "inputs": {
+        "previous": "USD-10-2",
+        "candidate": "USD-20-4",
+        "major": true
+      }
+    },
+    {
+      "id": "diversify",
+      "label": [
+        "Raise total to USD 15m and hold the issuer cap at USD 2m",
+        "總額升至一千五百萬美元，維持單一發行人兩百萬美元"
+      ],
+      "days": 30,
+      "low": null,
+      "high": null,
+      "inputs": {
+        "previous": "USD-10-2",
+        "candidate": "USD-15-2",
+        "major": true
+      }
+    },
+    {
+      "id": "retain",
+      "label": [
+        "Retain and verify USD 10m and USD 2m",
+        "沿用並確認一千萬及兩百萬美元的原限額"
+      ],
+      "days": 3,
+      "low": null,
+      "high": null,
+      "inputs": {
+        "previous": "USD-10-2",
+        "candidate": "USD-10-2",
+        "major": false
+      }
+    }
+  ],
+  "records": [],
+  "seed": {
+    "expand": {
+      "board": "yes",
+      "regulator": "no",
+      "filing": "yes"
+    },
+    "diversify": {
+      "board": "no",
+      "mandate": "yes",
+      "delegate": "yes",
+      "regulator": "yes",
+      "filing": "yes"
+    },
+    "retain": {
+      "board": "yes",
+      "regulator": "yes"
+    }
+  }
+}

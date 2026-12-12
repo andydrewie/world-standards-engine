@@ -2,6 +2,12 @@
 
 These links are starting points for research. They are not an acquired, versioned corpus, a complete list of applicable requirements, or evidence that a rule has been implemented. Verify the exact edition, authority, amendments, applicability, and permitted use before relying on a source. Fixed-version links below identify examples of editions, not a claim that those editions are the latest.
 
+## Decision room
+
+Start with the [20-company source ledger](../research/board/entities.md), [case selection and dated interventions](../research/board/incidents/README.md) and [current legal mappings](../research/board/authorities/). Each authority entry carries a locator, legal edition, hash, use terms and WSE reading. Source-language text at the linked authority controls. The research lanes explain applicability and exceptions. The [replication notes](../runs/board/README.md) separate public checks on projections from authorized original downloads.
+
+Preserve source metadata, rights and provenance for each proposed addition. Recheck the full instrument, amendments and applicability, then freeze adverse and supported results before evaluation. A changed source hash suspends the affected screen pending a reviewed mapping and replay. Do not commit private minutes, worker or beneficiary data, licensed originals or copied technical material.
+
 ## Taiwan 20 evidence
 
 The [exchange source register](../cases/tw20/public/README.md) documents the native data, government catalog crosswalk, retrieval and license. The [filing coverage register](../cases/tw20/filings/coverage.json) records each of the twenty searches and the limitation on domestic originals. [Issuer files](../cases/tw20/issuers/) contain supplemental point facts, versions, locators, boundaries and use restrictions. Keep original rights and review broader use separately. The simulated contracts, amounts and control records supply no new issuer statements. No personal records or operational signoffs are collected by the hosted explorer.

@@ -195,6 +195,46 @@ def desired_domains(snapshot=None):
     return entries
 
 
+def decision_lines():
+    """Count source-backed configurations separately from the retained portfolio."""
+    from .board import RESEARCH, actor, example, materials
+    from .board_rules import ACTORS, NAMES, plan
+    cases = [row for path in sorted((RESEARCH / "incidents").glob("*.json")) for row in load(path)]
+    universe = load(RESEARCH / "entities.json")
+    people = {row["businessId"] for issuer in universe for row in [issuer, *issuer["subsidiaries"]]}
+    covered = {key for subset in ACTORS.values() for key in subset}
+    if not covered <= people or len(universe) != 20 or len(covered) < 5 or len(NAMES) < 3:
+        raise ValueError("Board research universe or executable boundaries changed")
+    rows = []
+    for key, (label, _) in NAMES.items():
+        proposal = example(key)
+        if proposal["entity"] not in ACTORS[key]:
+            raise ValueError("Unknown exercise actor")
+        lane = {"bank":"banks","treasury":"banks","environment":"env"}.get(key,key)
+        orgs = ", ".join(actor(e)["name"][0] for e in ACTORS[key])
+        sources = materials(key,plan(key))
+        rows.append(f"| [{label}](research/board/{lane}.md) | {orgs} | "
+                    f"[{proposal['id']}](cases/board/{key}.json) | "
+                    f"[{', '.join(sources)}](research/board/authorities/{lane}.json) |")
+    return [
+        "## Decision room · prospective research", "",
+        f"[{len(universe)} issuers and {len(people)-len(universe)} banks](research/board/entities.md) in the research ledger. "
+        f"[{len(cases)} historical records](research/board/incidents/README.md), zero strict historical predictions. "
+        f"{len(NAMES)} current screens for {len(covered)} supported legal actors. "
+        "The authority keys below identify interpretations and points of access, not distinct laws.", "",
+        "| Decision | Accepted actor configurations | Simulated proposal | Authority keys |",
+        "| --- | --- | --- | --- |", *rows, "",
+        "[Evaluate new inputs](docs/BOARD.md) · [Independent judgments](research/board/challenge/BASIS.md) · "
+        "[Checked evidence properties](engine/Wse/BoardTargets.lean) · [WSE financial projection](adapters/board_xbrl/README.md)", "",
+        "Eligibility applies only to the modeled question. Authority and activity use public records. "
+        "The proposal, evidence assessments, costs, company roles and decisions are exercises. "
+        "An accepted actor configuration is an intake boundary. It cannot establish a particular site, mandate, "
+        "approval, ownership or employment relationship. Other jurisdictions and exceptions require review. "
+        "The following older inventories retain their own definitions and denominators.", "",
+    ]
+
+
+
 def portfolio_lines():
     """Keep decision counts distinct from the inherited catalog's declaration count."""
     from .portfolio import BASE, DOMAINS, intake
@@ -245,6 +285,7 @@ def render(snapshot=None):
     lines = [
         "# Coverage and current capability",
         "",
+        *decision_lines(),
         *portfolio_lines(),
         "## Earlier enterprise change review",
         "",

@@ -4,10 +4,10 @@
 
 ## Find the reviewed revision
 
-The active release is [Taiwan 20](https://github.com/andydrewie/world-standards-engine/pull/3). The [first](https://github.com/andydrewie/world-standards-engine/pull/1) and [second](https://github.com/andydrewie/world-standards-engine/pull/2) implementation PRs were merged in order. The default branch is main. Verify the commit and CI link in the current PR or [status](../STATUS.md) when reproducing a particular run.
+The [decision room](BOARD.md) is reviewed in [PR #4](https://github.com/andydrewie/world-standards-engine/pull/4). [Taiwan 20](https://github.com/andydrewie/world-standards-engine/pull/3) remains available. The [first](https://github.com/andydrewie/world-standards-engine/pull/1) and [second](https://github.com/andydrewie/world-standards-engine/pull/2) implementation PRs were merged in order. The default branch is main. Verify the commit and CI link in the current PR or [status](../STATUS.md) when reproducing a particular run.
 
 ~~~sh
-gh pr view 3 --repo andydrewie/world-standards-engine --json headRefOid,baseRefName,mergeCommit,statusCheckRollup,url
+gh pr view 4 --repo andydrewie/world-standards-engine --json headRefOid,baseRefName,mergeCommit,statusCheckRollup,url
 ~~~
 
 ## Run a reviewed checkout
@@ -20,7 +20,8 @@ Use Python 3.12 and the Lean version in `lean-toolchain`. Install Elan so `lake`
 python -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-lake build Wse wse-eval
+lake build Wse wse-eval wse-evidence
+python -m wse.board --example labor
 python -m wse.portfolio --request '{"id":"2330-tool-review","knowledge":"2026-12-19"}'
 python -m wse.change --request '{"company":"umc","knowledge":"2026-12-15"}'
 python -m wse --list

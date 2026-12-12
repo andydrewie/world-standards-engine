@@ -27,6 +27,13 @@ private def changeTargets : List String := [
   "unsettledRequirementExcludesOption",
   "rankingRequiresReadyId"]
 
+private def boardTargets : List String := [
+  "exactSupport",
+  "withdrawalRemovesSupport",
+  "opposingClaimsConflict",
+  "futureDoesNotRewriteHistory",
+  "scopedPermission"]
+
 private def permittedAxioms : List Name :=
   [`propext, `Quot.sound, `Classical.choice]
 
@@ -67,6 +74,8 @@ private def audit (moduleName trustedModule : Name) (targets : List String)
 def main (args : List String) : IO UInt32 := do
   try
     match args with
+    | "--board" :: rest =>
+      audit ((rest.headD "Wse.BoardProofs").toName) `Wse.BoardTargets boardTargets "Board"
     | ["--cap"] => audit `Wse.CapProofs `Wse.CapTargets capTargets "Cap"
     | ["--change"] => audit `Wse.ChangeProofs `Wse.ChangeTargets changeTargets "Change"
     | _ => audit ((args.headD "Wse.Proofs").toName) `Wse.Targets decisionTargets ""

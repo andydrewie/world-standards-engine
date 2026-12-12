@@ -1,0 +1,698 @@
+{
+  "sha256": {
+    "bank.json": "bc22760ac797b1cbaa65d837c4205ca3b403a064f103e315880b39d22570d388",
+    "editor.css": "becf54ebcd76b3762ec60e2aaa6bc4e2f2e8c941d8bccdbbb9654d7503c9cd53",
+    "editor.js": "6cb09610942933944cd6843803e063bbb86e5dac618cdbac92240d39b47714c9",
+    "environment.json": "38d2cb051f22fdc68a05b0374b82ee082e99f71a3cb2ebf1300882c7905547ad",
+    "index.html": "86ce704c985afa9c9d2cb3b73891940aa1e601558533761c2b9eb9dc91ed8e65",
+    "labor.json": "72f5362ac9abb7bc9ad6421899d4c90f984163e8c9b2b18b235945cb1ad2f4e5",
+    "ledger.css": "dbcfd0cac99ad07999f39c5c34e6100cc49fb52f624632afcd536c816234d799",
+    "ledger.js": "9d0fc36be6300d48b7f84fc966e03ffa3a987a631c3dd485011bf6bc7c52c369",
+    "library.json": "46cbf9c43f063f87faa039054a10f05feaee4977b0e23eb3e032cf524d7fae40",
+    "main.js": "254cb70beba32743ba62c15760349744822eb24eb4b1aa55ddda8e6e4d65f18e",
+    "mark.svg": "068f110aacd001c03e5be3200b61218344447e278818f9d5f73da6c9f8af99e7",
+    "rights.json": "d44952fd0353e3b152251cfd7ff394fcb1efffd9ccbaac29332d3553c92081aa",
+    "social.png": "dcad5612102418e9a93e6b5e0cf6838a3b1187690dfa9b1774899a8c37ca88f5",
+    "style.css": "67917cf924217df944a9e273f2533f78dcd03d8974ed1d9127ba38f046a634a9",
+    "treasury.json": "2c6ad7351caaa8c7a8812051d121100806261cf55ece77e3eedcfa9626b99e37"
+  },
+  "histories": {
+    "bank": [
+      {
+        "head": "954191486621e041de2afdc3402cdabe8e7dd3b56eb0b08ef8a86725beca8caf",
+        "version": 1,
+        "options": {
+          "switch": "review-required",
+          "parallel": "ready-within-assessed-scope",
+          "archive": "ready-within-assessed-scope"
+        },
+        "recommended": "archive",
+        "validatedFacts": 20,
+        "xbrlSha256": "7042ee3052a921496b914a7f12e0942118626afec92971870f7fb7d4ac041219",
+        "changed": [],
+        "unchanged": 0
+      },
+      {
+        "head": "89deabdf1208a68e6f3ef9a89f92deb130cd65890aea13bfd6692b768e4fbe6b",
+        "version": 2,
+        "options": {
+          "switch": "ready-within-assessed-scope",
+          "parallel": "ready-within-assessed-scope",
+          "archive": "ready-within-assessed-scope"
+        },
+        "recommended": "archive",
+        "validatedFacts": 20,
+        "xbrlSha256": "41d276bda9e26592c265dbf88e4a8d597281bd4a72ffab1aaf0be213f87fbaa0",
+        "changed": [
+          {
+            "option": "switch",
+            "ruleId": "drill",
+            "before": "unresolved",
+            "after": "satisfied",
+            "kind": "evaluation",
+            "fields": [
+              "evaluation",
+              "evidence",
+              "reason",
+              "support"
+            ]
+          },
+          {
+            "option": "switch",
+            "ruleId": "subcontractConsent",
+            "before": "condition-unmet",
+            "after": "satisfied",
+            "kind": "evaluation",
+            "fields": [
+              "evaluation",
+              "reason",
+              "support"
+            ]
+          }
+        ],
+        "unchanged": 22
+      },
+      {
+        "head": "59b4987f8bdea996da669b31f9994ee8a853409c327be7523dc8f832a3cca9b5",
+        "version": 2,
+        "options": {
+          "switch": "ready-within-assessed-scope",
+          "parallel": "ready-within-assessed-scope",
+          "archive": "ready-within-assessed-scope"
+        },
+        "recommended": "archive",
+        "validatedFacts": 20,
+        "xbrlSha256": "41d276bda9e26592c265dbf88e4a8d597281bd4a72ffab1aaf0be213f87fbaa0",
+        "changed": [
+          {
+            "option": "switch",
+            "ruleId": "drill",
+            "before": "unresolved",
+            "after": "satisfied",
+            "kind": "evaluation",
+            "fields": [
+              "evaluation",
+              "evidence",
+              "reason",
+              "support"
+            ]
+          },
+          {
+            "option": "switch",
+            "ruleId": "subcontractConsent",
+            "before": "condition-unmet",
+            "after": "satisfied",
+            "kind": "evaluation",
+            "fields": [
+              "evaluation",
+              "reason",
+              "support"
+            ]
+          }
+        ],
+        "unchanged": 22
+      },
+      {
+        "head": "87ce23f28615efc418c4272ba824e092c77a43af0bb6f9a083e6417fae2c0d11",
+        "version": 2,
+        "options": {
+          "switch": "ready-within-assessed-scope",
+          "parallel": "ready-within-assessed-scope",
+          "archive": "ready-within-assessed-scope"
+        },
+        "recommended": "archive",
+        "validatedFacts": 20,
+        "xbrlSha256": "41d276bda9e26592c265dbf88e4a8d597281bd4a72ffab1aaf0be213f87fbaa0",
+        "changed": [
+          {
+            "option": "switch",
+            "ruleId": "drill",
+            "before": "unresolved",
+            "after": "satisfied",
+            "kind": "evaluation",
+            "fields": [
+              "evaluation",
+              "evidence",
+              "reason",
+              "support"
+            ]
+          },
+          {
+            "option": "switch",
+            "ruleId": "subcontractConsent",
+            "before": "condition-unmet",
+            "after": "satisfied",
+            "kind": "evaluation",
+            "fields": [
+              "evaluation",
+              "reason",
+              "support"
+            ]
+          }
+        ],
+        "unchanged": 22
+      },
+      {
+        "head": "d12808d5f1403bd0f74ad25c4372c53c3066c480e6832474f9c46ba8a8dc1851",
+        "version": 3,
+        "options": {
+          "switch": "review-required",
+          "parallel": "ready-within-assessed-scope",
+          "archive": "ready-within-assessed-scope"
+        },
+        "recommended": "archive",
+        "validatedFacts": 20,
+        "xbrlSha256": "bbf9d3cd98fc59a67e68a097678d0a15920bd6945bb2274ce7fc91e8283f1f26",
+        "changed": [
+          {
+            "option": "switch",
+            "ruleId": "drill",
+            "before": "satisfied",
+            "after": "unresolved",
+            "kind": "evaluation",
+            "fields": [
+              "evaluation",
+              "evidence",
+              "reason",
+              "support"
+            ]
+          }
+        ],
+        "unchanged": 23
+      }
+    ],
+    "environment": [
+      {
+        "head": "02fa6082b3015154b76189266d80a06187761176910f55461336bbe09a103840",
+        "version": 1,
+        "options": {
+          "bundle": "review-required",
+          "split": "ready-within-assessed-scope",
+          "parallel": "ready-within-assessed-scope"
+        },
+        "recommended": "split",
+        "validatedFacts": 20,
+        "xbrlSha256": "a2dcba87cf55661350b286853980b875c66130768d134698c9aef5ea1713622d",
+        "changed": [],
+        "unchanged": 0
+      },
+      {
+        "head": "dd3f4ceed539c970c8a0a174b617dfcf183fded8d49e1b0f24152b3f61eb06cc",
+        "version": 2,
+        "options": {
+          "bundle": "ready-within-assessed-scope",
+          "split": "ready-within-assessed-scope",
+          "parallel": "ready-within-assessed-scope"
+        },
+        "recommended": "bundle",
+        "validatedFacts": 20,
+        "xbrlSha256": "3b577112ccb3c3ec56f04fadc066892be1455db6112f7c9097b588a86192d850",
+        "changed": [
+          {
+            "option": "bundle",
+            "ruleId": "deadline",
+            "before": "unresolved",
+            "after": "satisfied",
+            "kind": "evaluation",
+            "fields": [
+              "evaluation",
+              "evidence",
+              "operative",
+              "reason",
+              "support"
+            ]
+          }
+        ],
+        "unchanged": 8
+      },
+      {
+        "head": "06878e0f8e924d49c987f662afe63d1b67de47e77b75115f93f45081947f72fb",
+        "version": 2,
+        "options": {
+          "bundle": "ready-within-assessed-scope",
+          "split": "ready-within-assessed-scope",
+          "parallel": "ready-within-assessed-scope"
+        },
+        "recommended": "bundle",
+        "validatedFacts": 20,
+        "xbrlSha256": "3b577112ccb3c3ec56f04fadc066892be1455db6112f7c9097b588a86192d850",
+        "changed": [
+          {
+            "option": "bundle",
+            "ruleId": "deadline",
+            "before": "unresolved",
+            "after": "satisfied",
+            "kind": "evaluation",
+            "fields": [
+              "evaluation",
+              "evidence",
+              "operative",
+              "reason",
+              "support"
+            ]
+          }
+        ],
+        "unchanged": 8
+      },
+      {
+        "head": "358714c9c1d693942d636c76d3c652268bef533d0497e6baa4c7ec496064d062",
+        "version": 2,
+        "options": {
+          "bundle": "ready-within-assessed-scope",
+          "split": "ready-within-assessed-scope",
+          "parallel": "ready-within-assessed-scope"
+        },
+        "recommended": "bundle",
+        "validatedFacts": 20,
+        "xbrlSha256": "3b577112ccb3c3ec56f04fadc066892be1455db6112f7c9097b588a86192d850",
+        "changed": [
+          {
+            "option": "bundle",
+            "ruleId": "deadline",
+            "before": "unresolved",
+            "after": "satisfied",
+            "kind": "evaluation",
+            "fields": [
+              "evaluation",
+              "evidence",
+              "operative",
+              "reason",
+              "support"
+            ]
+          }
+        ],
+        "unchanged": 8
+      },
+      {
+        "head": "2655d20603fbab41b398475a6247dcab48326fe6e748b26bc006febf6da6bc48",
+        "version": 3,
+        "options": {
+          "bundle": "review-required",
+          "split": "ready-within-assessed-scope",
+          "parallel": "ready-within-assessed-scope"
+        },
+        "recommended": "split",
+        "validatedFacts": 20,
+        "xbrlSha256": "891d776d3e9264a1c430259806ae433c2a7da0eaef5d4cb155e30d993b165e7d",
+        "changed": [
+          {
+            "option": "bundle",
+            "ruleId": "deadline",
+            "before": "satisfied",
+            "after": "unresolved",
+            "kind": "evaluation",
+            "fields": [
+              "evaluation",
+              "evidence",
+              "operative",
+              "reason",
+              "support"
+            ]
+          }
+        ],
+        "unchanged": 8
+      }
+    ],
+    "labor": [
+      {
+        "head": "ed53eda686e9a4b845e43083bf33891eb1585f7a0d9c9eb2b0f567f25d4dd74c",
+        "version": 1,
+        "options": {
+          "rush": "blocked-under-assessed-rules",
+          "relay": "review-required",
+          "phased": "ready-within-assessed-scope"
+        },
+        "recommended": "phased",
+        "validatedFacts": 21,
+        "xbrlSha256": "c482b9367e383db79f91d3996b3b10c4c5c0be4a4ce6c6ae344eacbd6a48ffca",
+        "changed": [],
+        "unchanged": 0
+      },
+      {
+        "head": "a205ad045c0baa7519a3c9671df48c8ece0c09c82b63dec39104107fc2872a2b",
+        "version": 2,
+        "options": {
+          "rush": "blocked-under-assessed-rules",
+          "relay": "ready-within-assessed-scope",
+          "phased": "ready-within-assessed-scope"
+        },
+        "recommended": "relay",
+        "validatedFacts": 21,
+        "xbrlSha256": "b29284c3bc568ba5bab136a1f0b8ae20611bff0855c9fcb80cc3242305d2083d",
+        "changed": [
+          {
+            "option": "relay",
+            "ruleId": "roster",
+            "before": "unresolved",
+            "after": "satisfied",
+            "kind": "evaluation",
+            "fields": [
+              "evaluation",
+              "evidence",
+              "reason",
+              "support"
+            ]
+          }
+        ],
+        "unchanged": 26
+      },
+      {
+        "head": "b30ee290920ae01a0a763f434c91247258aafd42672feed8644df77048709a8a",
+        "version": 2,
+        "options": {
+          "rush": "blocked-under-assessed-rules",
+          "relay": "ready-within-assessed-scope",
+          "phased": "ready-within-assessed-scope"
+        },
+        "recommended": "relay",
+        "validatedFacts": 21,
+        "xbrlSha256": "b29284c3bc568ba5bab136a1f0b8ae20611bff0855c9fcb80cc3242305d2083d",
+        "changed": [
+          {
+            "option": "relay",
+            "ruleId": "roster",
+            "before": "unresolved",
+            "after": "satisfied",
+            "kind": "evaluation",
+            "fields": [
+              "evaluation",
+              "evidence",
+              "reason",
+              "support"
+            ]
+          }
+        ],
+        "unchanged": 26
+      },
+      {
+        "head": "35a994aafecff43f513656299b872111b88bd105c56cdffe32c1c5e8cddcebd5",
+        "version": 2,
+        "options": {
+          "rush": "blocked-under-assessed-rules",
+          "relay": "ready-within-assessed-scope",
+          "phased": "ready-within-assessed-scope"
+        },
+        "recommended": "relay",
+        "validatedFacts": 21,
+        "xbrlSha256": "b29284c3bc568ba5bab136a1f0b8ae20611bff0855c9fcb80cc3242305d2083d",
+        "changed": [
+          {
+            "option": "relay",
+            "ruleId": "roster",
+            "before": "unresolved",
+            "after": "satisfied",
+            "kind": "evaluation",
+            "fields": [
+              "evaluation",
+              "evidence",
+              "reason",
+              "support"
+            ]
+          }
+        ],
+        "unchanged": 26
+      },
+      {
+        "head": "acfb9bf05aba5f6ecaf5546535eb33f33657028c389521da8c0a939e3eaa77fa",
+        "version": 3,
+        "options": {
+          "rush": "blocked-under-assessed-rules",
+          "relay": "review-required",
+          "phased": "ready-within-assessed-scope"
+        },
+        "recommended": "phased",
+        "validatedFacts": 21,
+        "xbrlSha256": "31cedfcb4fb04bddd3448fa3244cea8abf26ea6dea0b4300ca6c7f8045556a68",
+        "changed": [
+          {
+            "option": "relay",
+            "ruleId": "roster",
+            "before": "satisfied",
+            "after": "unresolved",
+            "kind": "evaluation",
+            "fields": [
+              "evaluation",
+              "evidence",
+              "reason",
+              "support"
+            ]
+          }
+        ],
+        "unchanged": 26
+      }
+    ],
+    "rights": [
+      {
+        "head": "87941602e36c68330b280e422f89a986d5e5c754c7e22f42d920a42de8ce6cd1",
+        "version": 1,
+        "options": {
+          "east": "review-required",
+          "west": "ready-within-assessed-scope",
+          "south": "blocked-under-assessed-rules"
+        },
+        "recommended": "west",
+        "validatedFacts": 20,
+        "xbrlSha256": "14b94b9955c6020a37bc321044a709e08044a5ab2dbf669c9caab8d324954a90",
+        "changed": [],
+        "unchanged": 0
+      },
+      {
+        "head": "edc0f9e43a5743f8667ca2841936e60578350d94a3d66c41710b1219a1a272a6",
+        "version": 2,
+        "options": {
+          "east": "ready-within-assessed-scope",
+          "west": "ready-within-assessed-scope",
+          "south": "blocked-under-assessed-rules"
+        },
+        "recommended": "east",
+        "validatedFacts": 20,
+        "xbrlSha256": "0d6df98d1bbc506e0777d2b8f9ebb6ed4ee6e8cf3c0d3a1d04a42495bd2a7639",
+        "changed": [
+          {
+            "option": "east",
+            "ruleId": "ownerConsent",
+            "before": "unresolved",
+            "after": "satisfied",
+            "kind": "evaluation",
+            "fields": [
+              "evaluation",
+              "evidence",
+              "reason",
+              "support"
+            ]
+          }
+        ],
+        "unchanged": 11
+      },
+      {
+        "head": "a2121892742e653ff52605977ba6b19973b97d98f5f2cf831e409df1581e6c29",
+        "version": 2,
+        "options": {
+          "east": "ready-within-assessed-scope",
+          "west": "ready-within-assessed-scope",
+          "south": "blocked-under-assessed-rules"
+        },
+        "recommended": "east",
+        "validatedFacts": 20,
+        "xbrlSha256": "0d6df98d1bbc506e0777d2b8f9ebb6ed4ee6e8cf3c0d3a1d04a42495bd2a7639",
+        "changed": [
+          {
+            "option": "east",
+            "ruleId": "ownerConsent",
+            "before": "unresolved",
+            "after": "satisfied",
+            "kind": "evaluation",
+            "fields": [
+              "evaluation",
+              "evidence",
+              "reason",
+              "support"
+            ]
+          }
+        ],
+        "unchanged": 11
+      },
+      {
+        "head": "fb8ea3dc3c231a20ccc6aa48877655eb24c06c2bb6eea199cec507496595d1c0",
+        "version": 2,
+        "options": {
+          "east": "ready-within-assessed-scope",
+          "west": "ready-within-assessed-scope",
+          "south": "blocked-under-assessed-rules"
+        },
+        "recommended": "east",
+        "validatedFacts": 20,
+        "xbrlSha256": "0d6df98d1bbc506e0777d2b8f9ebb6ed4ee6e8cf3c0d3a1d04a42495bd2a7639",
+        "changed": [
+          {
+            "option": "east",
+            "ruleId": "ownerConsent",
+            "before": "unresolved",
+            "after": "satisfied",
+            "kind": "evaluation",
+            "fields": [
+              "evaluation",
+              "evidence",
+              "reason",
+              "support"
+            ]
+          }
+        ],
+        "unchanged": 11
+      },
+      {
+        "head": "9cf5e03797094fb178db0082774ddb9b5d9e5652f1bbe79b15831d760630d215",
+        "version": 3,
+        "options": {
+          "east": "review-required",
+          "west": "ready-within-assessed-scope",
+          "south": "blocked-under-assessed-rules"
+        },
+        "recommended": "west",
+        "validatedFacts": 20,
+        "xbrlSha256": "88b9aa89ebb6ecdfbd59892b1fe68eeac5987fc279458a230686a62a24785d03",
+        "changed": [
+          {
+            "option": "east",
+            "ruleId": "ownerConsent",
+            "before": "satisfied",
+            "after": "unresolved",
+            "kind": "evaluation",
+            "fields": [
+              "evaluation",
+              "evidence",
+              "reason",
+              "support"
+            ]
+          }
+        ],
+        "unchanged": 11
+      }
+    ],
+    "treasury": [
+      {
+        "head": "12247ad80fec537e2c2a5fda9af37e4d0f48012e3f0e04992f6673e262dfab33",
+        "version": 1,
+        "options": {
+          "expand": "blocked-under-assessed-rules",
+          "diversify": "ready-within-assessed-scope",
+          "retain": "ready-within-assessed-scope"
+        },
+        "recommended": null,
+        "validatedFacts": 13,
+        "xbrlSha256": "8b79d56f99ef7d897a50c7fc46da400fd42b2bf5459d5f8cb1aef302948acd14",
+        "changed": [],
+        "unchanged": 0
+      },
+      {
+        "head": "5bcd045216dc6b20cb2b6bb71f78dfa8a28ea0784bd46d0bd4fe6304767dbbfb",
+        "version": 2,
+        "options": {
+          "expand": "ready-within-assessed-scope",
+          "diversify": "ready-within-assessed-scope",
+          "retain": "ready-within-assessed-scope"
+        },
+        "recommended": null,
+        "validatedFacts": 13,
+        "xbrlSha256": "f36578b4416f6e08c2d440a0b059af0fc0e204430eb19330152017fd87226783",
+        "changed": [
+          {
+            "option": "expand",
+            "ruleId": "regulator",
+            "before": "blocked",
+            "after": "satisfied",
+            "kind": "evaluation",
+            "fields": [
+              "evaluation",
+              "reason",
+              "support"
+            ]
+          }
+        ],
+        "unchanged": 11
+      },
+      {
+        "head": "d95f42f5cc783f2b4c85eef3905d28627aafc99a0c4d8f5141330ddd59e88854",
+        "version": 2,
+        "options": {
+          "expand": "ready-within-assessed-scope",
+          "diversify": "ready-within-assessed-scope",
+          "retain": "ready-within-assessed-scope"
+        },
+        "recommended": null,
+        "validatedFacts": 13,
+        "xbrlSha256": "f36578b4416f6e08c2d440a0b059af0fc0e204430eb19330152017fd87226783",
+        "changed": [
+          {
+            "option": "expand",
+            "ruleId": "regulator",
+            "before": "blocked",
+            "after": "satisfied",
+            "kind": "evaluation",
+            "fields": [
+              "evaluation",
+              "reason",
+              "support"
+            ]
+          }
+        ],
+        "unchanged": 11
+      },
+      {
+        "head": "d01c581cd2354ccf8e84c7d9d11d54b1b579cd28017d0aa51d104db46bdd6788",
+        "version": 2,
+        "options": {
+          "expand": "ready-within-assessed-scope",
+          "diversify": "ready-within-assessed-scope",
+          "retain": "ready-within-assessed-scope"
+        },
+        "recommended": null,
+        "validatedFacts": 13,
+        "xbrlSha256": "f36578b4416f6e08c2d440a0b059af0fc0e204430eb19330152017fd87226783",
+        "changed": [
+          {
+            "option": "expand",
+            "ruleId": "regulator",
+            "before": "blocked",
+            "after": "satisfied",
+            "kind": "evaluation",
+            "fields": [
+              "evaluation",
+              "reason",
+              "support"
+            ]
+          }
+        ],
+        "unchanged": 11
+      },
+      {
+        "head": "aa84caf1637e04f2ce03fcc0a228498f026a45ae3a5153c151f0d95389128a44",
+        "version": 3,
+        "options": {
+          "expand": "review-required",
+          "diversify": "ready-within-assessed-scope",
+          "retain": "ready-within-assessed-scope"
+        },
+        "recommended": null,
+        "validatedFacts": 13,
+        "xbrlSha256": "f3d3294b1932e9809b969cb5c3b3db7b0bdd2e279738899b1f7b949bd7744ee2",
+        "changed": [
+          {
+            "option": "expand",
+            "ruleId": "regulator",
+            "before": "satisfied",
+            "after": "unresolved",
+            "kind": "evaluation",
+            "fields": [
+              "evaluation",
+              "evidence",
+              "reason",
+              "support"
+            ]
+          }
+        ],
+        "unchanged": 11
+      }
+    ]
+  }
+}

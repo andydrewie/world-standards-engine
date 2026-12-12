@@ -1,0 +1,33 @@
+{
+  "scope":"Unit oracles for the user preference screen. These cases are outside the independent decision benchmark. They establish no legal limit, authorization, liquidity or estimate accuracy.",
+  "derivation":"The pinned 2025 consolidated TWD 20-F Assets facts are normalized once including Inline scale. One basis point is one ten-thousandth. With whole TWD commitments the largest amount at or below that threshold is its floor. The ceiling estimate must fit. A range straddling the limit cannot qualify. Only governing-rule eligible plans enter the preference screen.",
+  "issuerCases":[
+    {"actor":"22099131","name":"tsmc","accession":"0001628280-26-025362","cik":"0001046179","fact":"f-132","context":"c-3","filed":"2026-04-16","prior":"2026-04-15","scale":"6","decimals":"-5","normalizedTwd":7932842500000,"oneBp":793284250},
+    {"actor":"47217677","name":"umc","accession":"0001193125-26-193757","cik":"0001033767","fact":"ixv-56975","context":"PAsOn12_31_2025","filed":"2026-04-30","prior":"2026-04-29","scale":"3","decimals":"-3","normalizedTwd":567274863000,"oneBp":56727486}
+  ],
+  "reject":["actor","issuer","cik","accession","fiscalYear","factId","sourceFact","sourceAccession","sourceHash","context","period","dimensions","scale","decimals","currency","unitNamespace","concept","taxonomyVersion","valueState","nonNumeric","failedValidation","failedIdentity","duplicate","missing"],
+  "assumptions":"Only slow and rapid are eligible. Outside is cheaper and faster but blocked. The speed screen minimizes days, cost minimizes the upper bound, and an open preference cannot rank two fits. Unknowns on the selected objective prevent selecting an optimum. The optional spending screen can require a missing amount independently of that objective.",
+  "plans":[
+    {"id":"outside","days":1,"low":0,"high":1},
+    {"id":"rapid","days":12,"low":20000000,"high":80000000},
+    {"id":"slow","days":27,"low":30000000,"high":48000000}
+  ],
+  "sensitivity":{"days":["rapid"],"low":["rapid"],"high":["slow"]},
+  "decisions":[
+    {"case":"two-fast","objective":"speed","status":"recommended","winner":"rapid"},
+    {"case":"two-cheap","objective":"cost","status":"recommended","winner":"slow"},
+    {"case":"unranked","objective":"open","status":"policy-required","winner":null},
+    {"case":"tie","objective":"speed","rapid":{"days":27},"status":"tied","winner":null},
+    {"case":"missing-time","objective":"speed","rapid":{"days":null},"status":"missing-estimate","winner":null},
+    {"case":"missing-outlay","objective":"cost","rapid":{"low":null,"high":null},"status":"missing-estimate","winner":null},
+    {"case":"time-known","objective":"speed","rapid":{"low":null,"high":null},"status":"recommended","winner":"rapid"},
+    {"case":"tsmc-fit","objective":"speed","actor":"22099131","capBps":1,"status":"recommended","winner":"rapid"},
+    {"case":"umc-crossing","objective":"speed","actor":"47217677","capBps":1,"status":"sole-fit","winner":"slow"},
+    {"case":"umc-relaxed","objective":"speed","actor":"47217677","capBps":2,"status":"recommended","winner":"rapid"},
+    {"case":"no-funded","objective":"speed","actor":"22099131","capBps":0,"status":"outside-budget","winner":null},
+    {"case":"unknown-budget","objective":"speed","actor":"22099131","capBps":1,"rapid":{"low":null,"high":null},"status":"budget-unknown","winner":null},
+    {"case":"unsupported-issuer","objective":"speed","actor":"04231910","capBps":1,"status":"budget-unknown","winner":null},
+    {"case":"all-blocked","objective":"cost","eligible":[],"status":"no-eligible-alternative","winner":null}
+  ],
+  "endToEnd":"TSMC labor with the three simulated plans above. Day of 750 minutes disqualifies outside. Both others have matching records and lawful hours within the assessed scope. A preference revision alone flips the winner from rapid to slow, with identical findings. Both brief languages must retain the exact source, currency, price date, version, decision ID, controlling amounts, recommendation and uncertainty after replay. An unsupported actor cannot secure a recommendation through a cheaper amount."
+}

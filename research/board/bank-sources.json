@@ -1,0 +1,597 @@
+{
+  "version": 1,
+  "retrievedZone": "Asia/Taipei",
+  "sources": {
+    "bank.csv": {
+      "url": "https://www.banking.gov.tw/ch/ap/bankno_excel.jsp",
+      "locator": "銀行局金融機構代碼 whole-file receipt • UTF-16 tab-separated • only three columns projected",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:53:08.720930+00:00",
+      "sha256": "f79c621bc7d6b4cbd2993d02b3744c9803c0fec313b18d26556a6c55a5aed458",
+      "rights": "Taiwan FSC Banking Bureau • selected public identifiers with attribution under 政府資料開放授權條款第1版 • privacy, marks and third-party restrictions retained"
+    },
+    "fbunit.html": {
+      "url": "https://www.banking.gov.tw/ch/home.jsp?id=606&parentpath=0,590,604&mcustomize=FscSearch_BankSub2.jsp&bank_no=0125608",
+      "locator": "分支機構代號 0125608 • 1986-07-03",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:53:52.885753+00:00",
+      "sha256": "bdff5ec3ec3f9bbe0ce53cedd81fa40a8a19507fd1bc78caa60b417eff29de44",
+      "rights": "Taiwan FSC Banking Bureau • selected public identifiers with attribution under 政府資料開放授權條款第1版 • privacy, marks and third-party restrictions retained"
+    },
+    "caunit.html": {
+      "url": "https://www.banking.gov.tw/ch/home.jsp?id=606&parentpath=0,590,604&mcustomize=FscSearch_BankSub2.jsp&bank_no=0130338",
+      "locator": "分支機構代號 0130338 • 1989-10-27",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:53:53.505067+00:00",
+      "sha256": "9ff326834e3bf46155777a1ee50a2b2e131a31feff03af96d23632bf3215c068",
+      "rights": "Taiwan FSC Banking Bureau • selected public identifiers with attribution under 政府資料開放授權條款第1版 • privacy, marks and third-party restrictions retained"
+    },
+    "ctunit.html": {
+      "url": "https://www.banking.gov.tw/ch/home.jsp?id=606&parentpath=0,590,604&mcustomize=FscSearch_BankSub2.jsp&bank_no=8220244",
+      "locator": "分支機構代號 8220244 • 1993-06-01",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:53:52.758740+00:00",
+      "sha256": "ef64bd92697d4d41475de3579e418e0bd8ba5baf376ecd1e72cc799a334672a4",
+      "rights": "Taiwan FSC Banking Bureau • selected public identifiers with attribution under 政府資料開放授權條款第1版 • privacy, marks and third-party restrictions retained"
+    },
+    "penalty.html": {
+      "url": "https://www.fsc.gov.tw/ch/home.jsp?id=131&parentpath=0,2",
+      "locator": "重大裁罰案件 first page, title dates and disclaimers, visible rows 1–15",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:49:51.149640+00:00",
+      "sha256": "ecdbf3c48109ac46fbe5b17d01e0c7ddf01900fd5865c941bff058e750e88d4c",
+      "rights": "Taiwan FSC • official pages cited with attribution under 政府資料開放授權條款第1版 where applicable • no personal data, marks or third-party rights"
+    },
+    "bankhist.html": {
+      "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=G0380001",
+      "locator": "銀行法 • 沿革 28–29",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:51:48.187177+00:00",
+      "sha256": "b593fef5f675a01621e04459eefc199170b4adab8c0a5efd3c5b97fdd208ee78",
+      "rights": "Taiwan MOJ • 全國法規資料庫 • article references and WSE interpretation • 政府資料開放授權條款第1版 where applicable"
+    },
+    "bank2019.html": {
+      "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0380001&lnndate=20190417&lser=001",
+      "locator": "銀行法 2019-04-17 • 第45條之1、第61條之1、第129條",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:56:15.718454+00:00",
+      "sha256": "3bdb9554aeae7090422afde88089e7e6b94807c907e062c9243589429fe6ad44",
+      "rights": "Taiwan MOJ • 全國法規資料庫 • article references and WSE interpretation • 政府資料開放授權條款第1版 where applicable"
+    },
+    "banks.html": {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380001",
+      "locator": "銀行法 2023-06-28 • 第45條之1、第61條之1、第129條",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:50:09.684416+00:00",
+      "sha256": "108d48a3ad1d00a80b2e44aab016264340924252b2b2037a9dc4c906a535286e",
+      "rights": "Taiwan MOJ • 全國法規資料庫 • article references and WSE interpretation • 政府資料開放授權條款第1版 where applicable"
+    },
+    "ctrl2021.html": {
+      "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0380218&lnndate=20210923&lser=001",
+      "locator": "金融控股公司及銀行業內部控制及稽核制度實施辦法 2021-09-23 • 第3、8條",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:51:48.630107+00:00",
+      "sha256": "53508840fff9730246f57522bcd874548b2d2f4876aa183691b827d92afe78e1",
+      "rights": "Taiwan MOJ • 全國法規資料庫 • article references and WSE interpretation • 政府資料開放授權條款第1版 where applicable"
+    },
+    "ctrlhis.html": {
+      "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=G0380218",
+      "locator": "金融控股公司及銀行業內部控制及稽核制度實施辦法 • 沿革 8–9",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:50:59.879532+00:00",
+      "sha256": "b09b989fb57dee79a1828ec1ccfaac09bbe9f4bc47a7fc4643c23fd8a2bd57c8",
+      "rights": "Taiwan MOJ • 全國法規資料庫 • article references and WSE interpretation • 政府資料開放授權條款第1版 where applicable"
+    },
+    "ctrl.html": {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380218",
+      "locator": "金融控股公司及銀行業內部控制及稽核制度實施辦法 2026-05-06 • 第4、8、55條",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:51:00.204714+00:00",
+      "sha256": "d3e353b9df60d0335dd70dba787fb3bc91897b4705710f14ea344584c3ffdf9e",
+      "rights": "Taiwan MOJ • 全國法規資料庫 • article references and WSE interpretation • 政府資料開放授權條款第1版 where applicable"
+    },
+    "outhist.html": {
+      "url": "https://law.moj.gov.tw/LawClass/LawHistory.aspx?pcode=G0380200",
+      "locator": "金融機構作業委託他人處理內部作業制度及程序辦法 • 沿革 5–6",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:51:02.578605+00:00",
+      "sha256": "c45adc68bf1971e87b7fe05997e3ee3efca6f8379c56e52b25fc1a149dca25c8",
+      "rights": "Taiwan MOJ • 全國法規資料庫 • article references and WSE interpretation • 政府資料開放授權條款第1版 where applicable"
+    },
+    "out2023.html": {
+      "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0380200&lnndate=20230825&lser=001",
+      "locator": "金融機構作業委託他人處理內部作業制度及程序辦法 2023-08-25",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:56:15.310073+00:00",
+      "sha256": "148313fcee54001679927744570723a23f51d9a0c22bf5de67107f8f40ef8a74",
+      "rights": "Taiwan MOJ • 全國法規資料庫 • article references and WSE interpretation • 政府資料開放授權條款第1版 where applicable"
+    },
+    "out.html": {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380200",
+      "locator": "金融機構作業委託他人處理內部作業制度及程序辦法 2026-04-13",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:51:00.163687+00:00",
+      "sha256": "b8120d493ad551dd7cd29139cd29e8074a1222ffb095c9f954b0d24eaceac215",
+      "rights": "Taiwan MOJ • 全國法規資料庫 • article references and WSE interpretation • 政府資料開放授權條款第1版 where applicable"
+    },
+    "outeng.html": {
+      "url": "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=G0380200",
+      "locator": "Regulations Governing Internal Operating Systems and Procedures for the Outsourcing of Financial Institution Operation • Arts 7, 8 • translation aid",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:51:50.088310+00:00",
+      "sha256": "2489fa6c7c475f4412314b102431de5f8da12b461957c5c8277dfd4b186312c7",
+      "rights": "Taiwan MOJ • 全國法規資料庫 • article references and WSE interpretation • 政府資料開放授權條款第1版 where applicable"
+    },
+    "standard.html": {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030133",
+      "locator": "中央法規標準法 • 第13條",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:51:48.741576+00:00",
+      "sha256": "3fc1923dc71bd04f335b553023b45d6a648d1dac331689a9c3222ff94d22abbf",
+      "rights": "Taiwan MOJ • 全國法規資料庫 • article references and WSE interpretation • 政府資料開放授權條款第1版 where applicable"
+    },
+    "offactsrc.html": {
+      "url": "https://law.fsc.gov.tw/LawContentSource.aspx?id=FL006415",
+      "locator": "國際金融業務條例 • 沿革 3–6 and 2025 amendment",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:52:50.369226+00:00",
+      "sha256": "a75c28ab32c15f0199879709784064cad6b0fc002ba9b522b968d5c4adde7c03",
+      "rights": "Taiwan FSC • 金融法規全文檢索查詢系統 • Chinese official law by provision • WSE interpretation"
+    },
+    "offoldact.html": {
+      "url": "https://law.fsc.gov.tw/LawContentHistory.aspx?hid=34&id=FL006415",
+      "locator": "國際金融業務條例 2013-06-19 • 第5條、第22條之1",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:52:50.024943+00:00",
+      "sha256": "290a46a8c0d7213f63e61734830f974e6364596a667b5fe47097123738448f99",
+      "rights": "Taiwan FSC • 金融法規全文檢索查詢系統 • Chinese official law by provision • WSE interpretation"
+    },
+    "offober.html": {
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL006415",
+      "locator": "國際金融業務條例 2025-07-16 • 第4、5、22條之1",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:51:51.214107+00:00",
+      "sha256": "3d66b86967c09b40851552a3c0e7575898e23af098b36acdfa5f41ba7003febd",
+      "rights": "Taiwan FSC • 金融法規全文檢索查詢系統 • Chinese official law by provision • WSE interpretation"
+    },
+    "offshoresrc.html": {
+      "url": "https://law.fsc.gov.tw/LawContentSource.aspx?id=FL006484",
+      "locator": "國際金融業務分行管理辦法 • 沿革 1–4 and jurisdiction transfer",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:52:18.955303+00:00",
+      "sha256": "2fa0f95acc32f61ad0a32b13d6f77b33a33af0dea44ea7f964ad9e99458c852a",
+      "rights": "Taiwan FSC • 金融法規全文檢索查詢系統 • Chinese official law by provision • WSE interpretation"
+    },
+    "offold.html": {
+      "url": "https://law.fsc.gov.tw/LawContentHistory.aspx?hid=307&id=FL006484",
+      "locator": "國際金融業務分行管理辦法 2009-12-11 • 第9條",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:52:49.829364+00:00",
+      "sha256": "e8cb128ad47ed56702140a4cd822f50a1b19e82093f9fd5ab88af3c5fb762b69",
+      "rights": "Taiwan FSC • 金融法規全文檢索查詢系統 • Chinese official law by provision • WSE interpretation"
+    },
+    "offshoreall.html": {
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL006484",
+      "locator": "國際金融業務分行管理辦法 2017-05-22 • 第5、9、13條",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:52:18.525838+00:00",
+      "sha256": "c18575bf692908c506ea49fa2c6be48a1f30d43205d4065f116653c98722191e",
+      "rights": "Taiwan FSC • 金融法規全文檢索查詢系統 • Chinese official law by provision • WSE interpretation"
+    },
+    "rights.html": {
+      "url": "https://www.fsc.gov.tw/ch/main.jsp?websitelink=artsublink.jsp&dataserno=201604250004&mtitle=本會網站資料開放宣告",
+      "locator": "FSC 網站資料開放宣告 • scope and exceptions",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:50:27.835738+00:00",
+      "sha256": "94ae8474e31f4d87d4bdbfa12eac0b1281de7f73006e54ddeadc48ec9cb4d515",
+      "rights": "Taiwan FSC • official pages cited with attribution under 政府資料開放授權條款第1版 where applicable • no personal data, marks or third-party rights"
+    },
+    "bankrights.html": {
+      "url": "https://www.banking.gov.tw/ch/main.jsp?websitelink=artsublink.jsp&dataserno=201605130005&mtitle=本會網站資料開放宣告",
+      "locator": "Banking Bureau 網站資料開放宣告 • scope and exceptions",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:52:21.310995+00:00",
+      "sha256": "057f7eddf4b3a933a7471df11a7b1ce5e22155d4eb5c9de96ceb1cd416a5054c",
+      "rights": "Taiwan FSC Banking Bureau • selected public identifiers with attribution under 政府資料開放授權條款第1版 • privacy, marks and third-party restrictions retained"
+    },
+    "mojrights.html": {
+      "url": "https://law.moj.gov.tw/Service/Copyright.aspx",
+      "locator": "MOJ 政府網站資料開放宣告 • scope and exceptions",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:51:51.224093+00:00",
+      "sha256": "3f21ccd96f1174a64737de15a6b06a6eceeddc95378b11234b7fe1a208d49c05",
+      "rights": "Taiwan MOJ • 全國法規資料庫 • article references and WSE interpretation • 政府資料開放授權條款第1版 where applicable"
+    },
+    "ctorg.html": {
+      "url": "https://www.ctbcholding.com/content/twhoo/zh_tw/about-intro/about-intro.html",
+      "locator": "中信金控簡介 • group membership",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:50:27.647822+00:00",
+      "sha256": "4b758421e8778f0e667d4496e5de8f27ea36a868fae1ca7bd900bc3d981a0ce9",
+      "rights": "Issuer publication • fact citation only • rights retained, no redistribution of the work"
+    },
+    "ctbcinfo.html": {
+      "url": "https://www.ctbcbank.com/twrbo/zh_tw/index.html",
+      "locator": "中信銀行首頁 • links to customer information statements • discovery only",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:59:54.266905+00:00",
+      "sha256": "9fe3b90b0780c2a5600066adf384098688980f2989222d454ab9d1656ba7f966",
+      "rights": "Issuer publication • fact citation only • rights retained, no redistribution of the work"
+    },
+    "fbnotice.html": {
+      "url": "https://www.fubon.com/financialholdings/privacy_policy/web2_privacy.html",
+      "locator": "富邦金控個人資料保護告知聲明 • channels and outsourced entities • public notice, no customer acceptance",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-12T00:02:02.667946+00:00",
+      "sha256": "41f8db736d90491f60b08eea1698d81baf649548465c6bfc7e1198177b96d4c9",
+      "rights": "Issuer publication • fact citation only • rights retained, no redistribution of the work"
+    },
+    "fbforms.html": {
+      "url": "https://www.fubon.com/banking/form/index.htm",
+      "locator": "台北富邦銀行表單下載 • 信用卡約定條款-2026年1月起適用 and 信用卡約定條款-2026年7月起適用 plus online banking terms",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-12T00:02:03.240129+00:00",
+      "sha256": "df3f6db6b73081485a6e76d9f2dd96bfaf373b4ea5a13f2bbabbe94a2b7459df",
+      "rights": "Issuer publication • fact citation only • rights retained, no redistribution of the work"
+    },
+    "fb-40.pdf": {
+      "url": "https://www.fubon.com/banking/document/form/TW/信用卡約定條款-2026年1月起適用.pdf",
+      "locator": "January link • PDF pp24–25 • Art 27 and 27-1 • footer 115年07月版",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-12T00:02:33.999655+00:00",
+      "sha256": "06d5187acf291121d433d96d7f94193f50b77fbfeff7882ac6b82a9e91f28c64",
+      "rights": "Issuer publication • fact citation only • rights retained, no redistribution of the work"
+    },
+    "fb-132.pdf": {
+      "url": "https://www.fubon.com/banking/document/form/TW/台北富邦銀行信用卡約定條款_115.07版.pdf",
+      "locator": "July link • PDF pp24–25 • Art 27 and 27-1 • footer 115年07月版",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-12T00:02:36.130941+00:00",
+      "sha256": "28f875d306327d32a92173de58adc254cf498b73deaa9d046343a667e062438a",
+      "rights": "Issuer publication • fact citation only • rights retained, no redistribution of the work"
+    },
+    "fb-92.pdf": {
+      "url": "https://www.fubon.com/banking/document/form/TW/網路銀行行動銀行服務申請暨約定書115081001更新版.pdf",
+      "locator": "網路銀行／行動銀行服務約定事項 • August 2026 version • PDF p8 clause 24",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-12T00:02:35.282862+00:00",
+      "sha256": "9f6202e01cf0219de5a8e66f867a5a2e8041ed899ea7ea711b519a00d71bbee0",
+      "rights": "Issuer publication • fact citation only • rights retained, no redistribution of the work"
+    },
+    "fb-45.pdf": {
+      "url": "https://www.fubon.com/banking/document/form/TW/委託自動扣繳費用約定條款暨個人資料運用告知聲明書.pdf",
+      "locator": "委託自動扣繳費用約定條款暨個人資料運用告知聲明書 • July 2025 version • PDF p4",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-12T00:02:34.004520+00:00",
+      "sha256": "fd29613cef9791cadbab1bdabbe5d35ac4927cd25a84af62bc0f1dbb9f1e785c",
+      "rights": "Issuer publication • fact citation only • rights retained, no redistribution of the work"
+    },
+    "fb-33.pdf": {
+      "url": "https://www.fubon.com/banking/document/form/TW/簽帳金融卡約定條款_260601生效.pdf",
+      "locator": "簽帳金融卡約定條款 • June 2026 version • separate instrument",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-12T00:02:34.367873+00:00",
+      "sha256": "5ece78819e6055fc69aacde738ac8b046b33ee55f864b3e146d1062650fc8bca",
+      "rights": "Issuer publication • fact citation only • rights retained, no redistribution of the work"
+    },
+    "201203300001.html": {
+      "url": "https://www.fsc.gov.tw/ch/home.jsp?dataserno=201203300001&dtable=Penalty&id=131&mcustomize=multimessage_view.jsp&parentpath=0,2&toolsflag=Y",
+      "locator": "受處分人 03750168 • 發文日期、主旨、事實及理由、法令依據、繳款方式、注意事項",
+      "retrieved": "2026-12-12",
+      "sha256": "a4b933ac2b9dcfe80c45fbd7a787a67ad6a40088f8830df6997f83ddf8d2177e",
+      "rights": "Taiwan FSC • official disposition • WSE summary with attribution under 政府資料開放授權條款第1版 • no third-party rights, personal data or marks"
+    },
+    "202212300004.html": {
+      "url": "https://www.fsc.gov.tw/ch/home.jsp?dataserno=202212300004&dtable=Penalty&id=131&mcustomize=multimessage_view.jsp&parentpath=0,2&toolsflag=Y",
+      "locator": "受處分人 04231910 • 發文日期、主旨、事實、理由及法令依據、繳款方式、注意事項",
+      "retrieved": "2026-12-12",
+      "sha256": "1a59c10d7f1b9ee4fb04582a803c00835c43a0029e8435d2d17837672a5bedcf",
+      "rights": "Taiwan FSC • official disposition • WSE summary with attribution under 政府資料開放授權條款第1版 • no third-party rights, personal data or marks"
+    },
+    "202607140001.html": {
+      "url": "https://www.fsc.gov.tw/ch/home.jsp?dataserno=202607140001&dtable=Penalty&id=131&mcustomize=multimessages_view.jsp&parentpath=0,2",
+      "locator": "受處分人 03077208 • 發文日期、主旨、事實、理由及法令依據、繳款方式、注意事項",
+      "retrieved": "2026-12-12",
+      "sha256": "6880fe5eeba50339f1a34f3c973342c0daad3325977e81edc88e2ff7bb8c14d5",
+      "rights": "Taiwan FSC • official disposition • WSE summary with attribution under 政府資料開放授權條款第1版 • no third-party rights, personal data or marks"
+    },
+    "202508110001.html": {
+      "url": "https://www.fsc.gov.tw/ch/home.jsp?id=131&parentpath=0,2&mcustomize=multimessages_view.jsp&dataserno=202508110001&dtable=Penalty",
+      "locator": "受處分人 04231910 • 發文日期、主旨、事實、理由及法令依據、繳款方式、注意事項",
+      "retrieved": "2026-12-12",
+      "sha256": "509054c248cf1eac70fad166acf76a9896f1befcd80e346a28003fa728c5279e",
+      "rights": "Taiwan FSC • official disposition • WSE summary with attribution under 政府資料開放授權條款第1版 • no third-party rights, personal data or marks"
+    },
+    "fubon-annual.pdf": {
+      "url": "https://www.fubon.com/financialholdings/story/download/AnnualReport_CH.pdf",
+      "locator": "富邦金控 2025 年報 • PDF p16 子公司基本資料",
+      "retrieved": "2026-12-12",
+      "sha256": "7821ae6cd195a0bc60b8e514c484873447a148369004c00f1bd0a89c837c6e3a",
+      "rights": "Issuer publication • fact citation only • rights retained, no redistribution of the work"
+    },
+    "fubon-report.pdf": {
+      "url": "https://www.fubon.com/financialholdings/citizenship/downloadlist/downloadlist_report/Fubon_ESGreport_2025_CH.pdf",
+      "locator": "富邦金控 2025 永續報告書 • PDF pp45–46 §2.4.4",
+      "retrieved": "2026-12-12",
+      "sha256": "c4f7984a5b1209faca2dfcb65056a766ba398f4e7bff129057279f74abfb2b60",
+      "rights": "Issuer publication • fact citation only • rights retained, no redistribution of the work"
+    },
+    "cathay-report.pdf": {
+      "url": "https://www.cathayholdings.com/holdings/-/media/1ff0f0dcc3094c478d1e747e6b4de114.pdf?sc_lang=zh-tw",
+      "locator": "國泰金控 2025 永續報告書 • PDF p9 §0.1, pp128 and 137–139",
+      "retrieved": "2026-12-12",
+      "sha256": "4ed4293f049f93be59946d511f4b0eb3488a7f483fadf9bf6c7e570d6f1d9cb0",
+      "rights": "Issuer publication • fact citation only • rights retained, no redistribution of the work"
+    },
+    "offshore1.html": {
+      "url": "https://law.fsc.gov.tw/LawCategoryContentList.aspx?CategoryID=B007",
+      "locator": "銀行局 外匯（含國際金融）B007 • visible titles p1",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:51:01.975147+00:00",
+      "sha256": "8fd2c44629ab7151eb4440d8214eb6e9cbd91c336cd24e614a96681346e2dfd2",
+      "rights": "Taiwan FSC • 金融法規全文檢索查詢系統 • Chinese official law by provision • WSE interpretation"
+    },
+    "offshore2.html": {
+      "url": "https://law.fsc.gov.tw/LawCategoryContentList.aspx?CategoryID=B007&page=2",
+      "locator": "銀行局 外匯（含國際金融）B007 • visible titles p2",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:51:49.902802+00:00",
+      "sha256": "355336b5fff67a814d4c661f9941f8fed85671903cd56a47b2af0de02d589969",
+      "rights": "Taiwan FSC • 金融法規全文檢索查詢系統 • Chinese official law by provision • WSE interpretation"
+    },
+    "offshore3.html": {
+      "url": "https://law.fsc.gov.tw/LawCategoryContentList.aspx?CategoryID=B007&page=3",
+      "locator": "銀行局 外匯（含國際金融）B007 • visible titles p3",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:51:50.593332+00:00",
+      "sha256": "4a289e162d50e1e64e87748298b6ab9bb66dcdfe85eb1b800b3632f7242f70e2",
+      "rights": "Taiwan FSC • 金融法規全文檢索查詢系統 • Chinese official law by provision • WSE interpretation"
+    },
+    "offshore4.html": {
+      "url": "https://law.fsc.gov.tw/LawCategoryContentList.aspx?CategoryID=B007&page=4",
+      "locator": "銀行局 外匯（含國際金融）B007 • visible titles p4",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:53:50.558131+00:00",
+      "sha256": "f51106086d60031fabd2f5362d37884f491b14043e773b4448192ee2cf1108ab",
+      "rights": "Taiwan FSC • 金融法規全文檢索查詢系統 • Chinese official law by provision • WSE interpretation"
+    },
+    "offshore5.html": {
+      "url": "https://law.fsc.gov.tw/LawCategoryContentList.aspx?CategoryID=B007&page=5",
+      "locator": "銀行局 外匯（含國際金融）B007 • visible titles p5",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:53:49.769131+00:00",
+      "sha256": "e66885ae599abce8617b09b8ceff48545a0f8bb5ef00c6fa325418977d067af6",
+      "rights": "Taiwan FSC • 金融法規全文檢索查詢系統 • Chinese official law by provision • WSE interpretation"
+    },
+    "offshore6.html": {
+      "url": "https://law.fsc.gov.tw/LawCategoryContentList.aspx?CategoryID=B007&page=6",
+      "locator": "銀行局 外匯（含國際金融）B007 • visible titles p6",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:53:49.769976+00:00",
+      "sha256": "510ae10a8a5a3afd35e84595ccbafc384d6b6608b480f8614bedb4065986f7c6",
+      "rights": "Taiwan FSC • 金融法規全文檢索查詢系統 • Chinese official law by provision • WSE interpretation"
+    },
+    "offshore7.html": {
+      "url": "https://law.fsc.gov.tw/LawCategoryContentList.aspx?CategoryID=B007&page=7",
+      "locator": "銀行局 外匯（含國際金融）B007 • visible titles p7",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:53:50.855341+00:00",
+      "sha256": "e8ab82f04c27c56080f89f931f3726b05434235127c7b467f198bd4dcdb44e12",
+      "rights": "Taiwan FSC • 金融法規全文檢索查詢系統 • Chinese official law by provision • WSE interpretation"
+    },
+    "offshore8.html": {
+      "url": "https://law.fsc.gov.tw/LawCategoryContentList.aspx?CategoryID=B007&page=8",
+      "locator": "銀行局 外匯（含國際金融）B007 • visible titles p8",
+      "retrieved": "2026-12-12",
+      "retrievedUtc": "2026-12-11T23:53:51.191727+00:00",
+      "sha256": "73d839b2e95a5c57d7eaa85cc67b24aa1a018388d109c1080bf522770a99b6eb",
+      "rights": "Taiwan FSC • 金融法規全文檢索查詢系統 • Chinese official law by provision • WSE interpretation"
+    }
+  },
+  "bankRows": {
+    "2881": [
+      {
+        "row": 4657,
+        "fields": [
+          "252",
+          "",
+          "富邦金融控股股份有限公司"
+        ]
+      },
+      {
+        "row": 4659,
+        "fields": [
+          "252",
+          "2521012",
+          "台北富邦商業銀行股份有限公司"
+        ]
+      },
+      {
+        "row": 1418,
+        "fields": [
+          "012",
+          "",
+          "台北富邦商業銀行股份有限公司"
+        ]
+      },
+      {
+        "row": 1460,
+        "fields": [
+          "012",
+          "0125608",
+          "台北富邦商業銀行國際金融業務分行"
+        ]
+      }
+    ],
+    "2882": [
+      {
+        "row": 4674,
+        "fields": [
+          "254",
+          "",
+          "國泰金融控股股份有限公司"
+        ]
+      },
+      {
+        "row": 4675,
+        "fields": [
+          "254",
+          "2541013",
+          "國泰世華商業銀行股份有限公司"
+        ]
+      },
+      {
+        "row": 1628,
+        "fields": [
+          "013",
+          "",
+          "國泰世華商業銀行股份有限公司"
+        ]
+      },
+      {
+        "row": 1660,
+        "fields": [
+          "013",
+          "0130338",
+          "國泰世華商業銀行國際金融業務分行"
+        ]
+      }
+    ],
+    "2891": [
+      {
+        "row": 4681,
+        "fields": [
+          "255",
+          "",
+          "中國信託金融控股股份有限公司"
+        ]
+      },
+      {
+        "row": 4682,
+        "fields": [
+          "255",
+          "2551822",
+          "中國信託商業銀行股份有限公司"
+        ]
+      },
+      {
+        "row": 3789,
+        "fields": [
+          "822",
+          "",
+          "中國信託商業銀行股份有限公司"
+        ]
+      },
+      {
+        "row": 3813,
+        "fields": [
+          "822",
+          "8220244",
+          "中國信託商業銀行國際金融業務分行"
+        ]
+      }
+    ]
+  },
+  "provisionDigests": {
+    "out.html": {
+      "1": "81d3336b3d90f026093b3bea3d46e0289d8e5fe1842010410131494e07d8ab34",
+      "2": "6e257e2e66b24f9be7a9943506c816ab9ce7598bd5f5305ce531fcf100f6c042",
+      "3": "e3bbf5f378f6e75a8bd5086866d33f8f205b220401992192ba2714f05ddaf6fa",
+      "4": "82d4438ad4e3e2450b49d096d561fc674d8a4b293be58afe2849db912d4057e1",
+      "5": "f972690a0c1a730e0ff5b81739f3afc6ae7a4aa0d7ca68f2d29d89d031436d61",
+      "6": "c0c6f671d8a3bb4c0402839f2460e9c64df285e053349e5e1ee8aa674c6e1d69",
+      "7": "f361956604e5817b6de215da378991e04e20d53a3f50a830ece833b6e9639c00",
+      "8": "e0218b9970e36a3267034f92cb5bb769bb3b8bf38117940ac60162fbc3699e17",
+      "9": "ff655cdfd64d685e0176b0e5f33dad71e5e611c005649832f0e93eb13e22cef2",
+      "10": "5e1feb2a46d8a4c75aa45fc044365087e236b552c364cdfd1ac1b2e0983962a3",
+      "13": "e39de0ceb8da6b5b5a4ce039c200991e036c920f3405c5d6a12f7735fdd211f3",
+      "17": "5edee91d7df17e9ea921ebac73b57a36f31c153578367968c172db3d377fa184",
+      "18": "06cfcc0640246152306c5dc7a027a5a0199cd7f7b9bc48b9743c8d5873b02e51",
+      "19": "9a43157564b1d4f4fea3d258df5631dd0234de6f330bf6052a705c12629b5963",
+      "20": "1f2e64a431d02537de5a3e218699df0f6930e028ada564d943f6b1d68fc03788",
+      "21": "d0a3cc8758592fee677b2567cd27f9ac99efa30e53593e840fa9c7b86a50bbc8",
+      "22": "1e3b79ab712c295e9ba2d9ac5dfd07eadcbf23460efc1ee82afa4f1c0cdf21df",
+      "23": "719b01c3ce1da45faf22b6ef905a07236706084af1f633520aca33f47ac36d92",
+      "24": "47b8a3e12a88555780e2c610257366d820f6c2f5ed79aaf37d74ac3e56199b62"
+    },
+    "out2023.html": {
+      "1": "81d3336b3d90f026093b3bea3d46e0289d8e5fe1842010410131494e07d8ab34",
+      "2": "6e257e2e66b24f9be7a9943506c816ab9ce7598bd5f5305ce531fcf100f6c042",
+      "3": "d67eeb98ebadd205ae2aca0117a580a7d024c6b9715d6baa86bd46a9392a425f",
+      "4": "82d4438ad4e3e2450b49d096d561fc674d8a4b293be58afe2849db912d4057e1",
+      "5": "f972690a0c1a730e0ff5b81739f3afc6ae7a4aa0d7ca68f2d29d89d031436d61",
+      "6": "c0c6f671d8a3bb4c0402839f2460e9c64df285e053349e5e1ee8aa674c6e1d69",
+      "7": "f361956604e5817b6de215da378991e04e20d53a3f50a830ece833b6e9639c00",
+      "8": "e0218b9970e36a3267034f92cb5bb769bb3b8bf38117940ac60162fbc3699e17",
+      "9": "ff655cdfd64d685e0176b0e5f33dad71e5e611c005649832f0e93eb13e22cef2",
+      "10": "5e1feb2a46d8a4c75aa45fc044365087e236b552c364cdfd1ac1b2e0983962a3",
+      "13": "8e4da1603a8db3c8fe589b4b372251f2fc613bff3443671bfe070eeb3421bff0",
+      "17": "5edee91d7df17e9ea921ebac73b57a36f31c153578367968c172db3d377fa184",
+      "18": "06cfcc0640246152306c5dc7a027a5a0199cd7f7b9bc48b9743c8d5873b02e51",
+      "19": "9a43157564b1d4f4fea3d258df5631dd0234de6f330bf6052a705c12629b5963",
+      "20": "1f2e64a431d02537de5a3e218699df0f6930e028ada564d943f6b1d68fc03788",
+      "21": "d0a3cc8758592fee677b2567cd27f9ac99efa30e53593e840fa9c7b86a50bbc8",
+      "22": "1e3b79ab712c295e9ba2d9ac5dfd07eadcbf23460efc1ee82afa4f1c0cdf21df",
+      "23": "719b01c3ce1da45faf22b6ef905a07236706084af1f633520aca33f47ac36d92",
+      "24": "47b8a3e12a88555780e2c610257366d820f6c2f5ed79aaf37d74ac3e56199b62"
+    },
+    "banks.html": {
+      "45-1": "8db5198ed0b95adf4c8ac9316aa4765f98a6fa8ceac7644004a6828d072bc8ad",
+      "61-1": "2362c4ecb7d6cfb47df37b78118f2465b6874c37a50738f2591bc74345966a7c",
+      "129": "dae202389c5740582c9a6774f867ec243af0fd8bcb3fa1665fc054cd087d5499"
+    },
+    "bank2019.html": {
+      "45-1": "8db5198ed0b95adf4c8ac9316aa4765f98a6fa8ceac7644004a6828d072bc8ad",
+      "61-1": "2362c4ecb7d6cfb47df37b78118f2465b6874c37a50738f2591bc74345966a7c",
+      "129": "dae202389c5740582c9a6774f867ec243af0fd8bcb3fa1665fc054cd087d5499"
+    },
+    "fb-40.pdf": {
+      "27": "b295f8be28e171a87158a7278facefdbc69ad3b93403644b328a82de12053835"
+    },
+    "fb-132.pdf": {
+      "27": "b295f8be28e171a87158a7278facefdbc69ad3b93403644b328a82de12053835"
+    }
+  },
+  "unusable": [
+    {
+      "url": "https://law.moj.gov.tw/api/ch/lawregfile.zip",
+      "outcome": "404 https://law.moj.gov.tw/api/ch/lawregfile.zip",
+      "retrievedUtc": "2026-12-11T23:49:46.668376+00:00"
+    },
+    {
+      "url": "https://law.fsc.gov.tw/LawCategoryContentList.aspx?CategoryID=B007&size=200&page=1",
+      "outcome": "200 https://law.fsc.gov.tw/ErrorMsg.aspx?msg=LR012",
+      "retrievedUtc": "2026-12-11T23:50:43.451034+00:00"
+    },
+    {
+      "url": "https://law.fsc.gov.tw/LawCategoryContentList.aspx?CategoryID=B017&size=200&page=1",
+      "outcome": "200 https://law.fsc.gov.tw/ErrorMsg.aspx?msg=LR012",
+      "retrievedUtc": "2026-12-11T23:50:42.934857+00:00"
+    },
+    {
+      "url": "https://ir.ctbcholding.com/c/governance",
+      "outcome": "403 https://ir.ctbcholding.com/c/governance",
+      "retrievedUtc": "2026-12-11T23:59:51.223773+00:00"
+    },
+    {
+      "url": "https://www.ctbcbank.com/content/twrbo/zh_tw/index/ctbc_dataconfidentiality",
+      "outcome": "202 https://www.ctbcbank.com/content/twrbo/zh_tw/index/ctbc_dataconfidentiality",
+      "retrievedUtc": "2026-12-12T00:00:12.885536+00:00"
+    },
+    {
+      "url": "https://www.ctbcbank.com/content/twrbo/zh_tw/index/privacy_announce",
+      "outcome": "202 https://www.ctbcbank.com/content/twrbo/zh_tw/index/privacy_announce",
+      "retrievedUtc": "2026-12-12T00:00:12.669552+00:00"
+    },
+    {
+      "url": "https://www.ctbcbank.com/content/twrbo/zh_tw/index/ctbc_aboutCTBC/ctbc_legal/ctbc_fee",
+      "outcome": "202 https://www.ctbcbank.com/content/twrbo/zh_tw/index/ctbc_aboutCTBC/ctbc_legal/ctbc_fee",
+      "retrievedUtc": "2026-12-12T00:00:12.409802+00:00"
+    },
+    {
+      "url": "https://www.ctbcbank.com/content/twrbo/zh_tw/index/ctbc_privacypolicy.html",
+      "outcome": "202 https://www.ctbcbank.com/content/twrbo/zh_tw/index/ctbc_privacypolicy.html",
+      "retrievedUtc": "2026-12-12T00:02:04.002369+00:00"
+    }
+  ]
+}

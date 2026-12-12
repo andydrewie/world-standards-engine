@@ -1,0 +1,107 @@
+{
+  "moea": {
+    "url": "https://serv.gcis.nat.gov.tw/RDownLoad/Data/statistical/%E7%94%9F%E7%94%A2%E4%B8%AD%E5%B7%A5%E5%BB%A0%E6%B8%85%E5%86%8A.zip",
+    "retrievedUtc": "2026-12-11T23:51:30+00:00",
+    "sha256": "9dac3034b10334ffeefe1034c0118eaa374068130309f869940c515184a9ef6e",
+    "member": "11510.csv",
+    "memberSha256": "e11fef3d143a7d1fc23c3578e2e71d2b1be022c7c63d8e76991d77007bb1f770",
+    "publisher": "Taiwan Ministry of Economic Affairs, Industrial Development Administration. 登記工廠名錄",
+    "catalog": "https://data.gov.tw/dataset/6569",
+    "index": {
+      "url": "https://www.ida.gov.tw/opendata/02/SDD6569.csv",
+      "retrievedUtc": "2026-12-11T23:50:59+00:00",
+      "sha256": "bab55966f671d701ef8bc00f093095a8ebd6e9e147fc2fd70d969aaa66ba7a99"
+    },
+    "rights": "Taiwan Open Government Data License 1.0. Selected factory and employer identifiers only. No registry archive or personal data redistributed.",
+    "rows": {
+      "TW-3231-WAVE": {
+        "number": 55644,
+        "name": "緯創資通股份有限公司湖口廠",
+        "registration": "04001153",
+        "employer": "12868358",
+        "product": "271"
+      },
+      "TW-2303-ORCHARD": {
+        "number": 56730,
+        "name": "聯華電子股份有限公司Fab8A",
+        "registration": "95B00004",
+        "employer": "47217677",
+        "product": "261"
+      }
+    }
+  },
+  "issuer": {
+    "TW-3231-WAVE": {
+      "url": "https://www.wistron.com/file/9ecdf53a-9c8a-4df8-aeed-7568724eb956/2025_WistronAnnualReport_EN.pdf",
+      "publisher": "Wistron",
+      "edition": "2025 annual report in English, published 2026-03-31",
+      "retrievedUtc": "2026-12-11T23:50:45Z",
+      "sha256": "e840c9a8c88f236dd69320c084384cc84d0e6fdb5bc38401ca518f3308766e16",
+      "locator": "pp. 141–142 and 188. Hukou capital expenditure and Taiwan labor context."
+    },
+    "TW-2303-ORCHARD": {
+      "source": "cases/taiwan/companies/umc/company.json",
+      "id": "umc-taiwan-annual-fy2025-en",
+      "sha256": "54c65ae99654913f2ea263a5ca1be66af85bb8fe851010ce3fd6969006b208d0",
+      "locator": "2025 annual report, p. 2, Fab 8A."
+    },
+    "ORCHARD-price-basis": {
+      "source": "adapters/company_ixbrl/snapshots/umc.json",
+      "factId": "ixv-56975",
+      "sha256": "b2ac7461f51fe0645df4f869614be7c54e6e1b4d7c083d0456da8563a4a14af6",
+      "locator": "FY2025 US SEC 20-F, accession 0001193125-26-193757. Consolidated balance sheet, ifrs-full:Assets, 2025-12-31, TWD."
+    },
+    "TW-04231910-FILES": {
+      "url": "https://www.banking.gov.tw/ch/home.jsp?id=606&parentpath=0,4&mcustomize=FscSearch_BankSub.jsp&bank_no=013&title=本國銀行",
+      "retrievedUtc": "2026-12-11T23:53:09.242621+00:00",
+      "sha256": "60fcd65cfc90f831de039311aa2640ccd0b486ccb1cb73aacc33d8bcf64c787f",
+      "locator": "Banking Bureau domestic banks, 013, 國泰世華商業銀行股份有限公司. FSC order 金管銀控字第11102313752號 identifies the same entity as 04231910.",
+      "idCrossCheck": "https://www.fsc.gov.tw/ch/home.jsp?dataserno=202212300004&dtable=Penalty&id=131&mcustomize=multimessage_view.jsp&parentpath=0,2&toolsflag=Y",
+      "idCrossCheckSha256": "1a59c10d7f1b9ee4fb04582a803c00835c43a0029e8435d2d17837672a5bedcf"
+    }
+  },
+  "law": {
+    "labor": {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001",
+      "retrievedUtc": "2026-12-11T23:49:55+00:00",
+      "sha256": "a05e6bff7ab3015a4f4a9245dd9799a0408a4f5cec7e38bcc9e0b3461fe393f4",
+      "edition": "2024-07-31",
+      "articles": "3(1)3, 32(1)–(3), 84-1, 86"
+    },
+    "laborRules": {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030002",
+      "retrievedUtc": "2026-12-11T23:49:54+00:00",
+      "sha256": "77e2d7e923b33046b94e23ee6a4b363084089010619bf30d1e79f1d15a482714",
+      "edition": "2024-03-27",
+      "articles": "19, 20, 20-1, 22, 22-1"
+    },
+    "environment": {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=O0090001",
+      "retrievedUtc": "2026-12-11T23:49:25.957585+00:00",
+      "sha256": "1c38baf26ac52d6d586bf8c2b90378712be5f2c679a1a93c9b9209f2ee6fe3dc",
+      "edition": "2025-11-28",
+      "articles": "16, 17"
+    },
+    "environmentRules": {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=O0090002",
+      "retrievedUtc": "2026-12-11T23:49:25.958073+00:00",
+      "sha256": "d6e98e992fc58774e78a6692464efb82bb4c42d0ac91e6cc66cde26972aa94d2",
+      "edition": "2026-02-05",
+      "articles": "36–38"
+    },
+    "bank": {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380200",
+      "retrievedUtc": "2026-12-11T23:51:00.163687+00:00",
+      "sha256": "b8120d493ad551dd7cd29139cd29e8074a1222ffb095c9f954b0d24eaceac215",
+      "edition": "2026-04-13",
+      "articles": "2, 3(1)1, 4, 7, 8, 10"
+    },
+    "rights": {
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0080028",
+      "retrievedUtc": "2026-12-11T23:50:07.883701+00:00",
+      "sha256": "51f9a4a6cf248a6fcd6e00286f2d64fb9d51a8a281f3cd29d4917ad4517ab98f",
+      "edition": "2020-01-15",
+      "articles": "2, 7, 10"
+    }
+  }
+}

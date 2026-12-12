@@ -1,0 +1,21 @@
+{
+  "id":"RAMP-01","family":"labor","entity":"22099131","jurisdiction":"TW",
+  "site":"Tainan · Fab 18 phase 1 · 94F00001",
+  "action":["Can we bring a new production line online in January?","一月能否啟用新產線？"],
+  "owner":["Operations director","營運主管"],
+  "route":["Investment committee recommendation, then verify delegated spending authority and workforce approvals separately.","投資委員會提出建議後，另查支出授權及工時制度同意程序。"],
+  "date":"2027-01-15","cutoff":"2026-12-12","currency":"TWD","priceDate":"2026-12-12",
+  "objectives":["Protect delivery and limit installation spending. One planned worker is the limiting case. All operating assumptions, amounts and approvals are hypothetical.","兼顧交期與安裝支出。以一名工時負荷最高的假設勞工為例，營運條件、金額與核准均為模擬。"],
+  "preference":"speed","capBps":1,
+  "options":[
+    {"id":"rush","label":["Single crew","單班組趕工"],"days":12,"low":420000000,"high":490000000,
+     "inputs":{"ordinary":true,"day":750,"month":2820,"cycle":null,"staff":12000,"flex":false,"union":true,"filed":null}},
+    {"id":"relay","label":["Second crew","增派班組"],"days":19,"low":595000000,"high":710000000,
+     "inputs":{"ordinary":true,"day":690,"month":2640,"cycle":null,"staff":12000,"flex":false,"union":true,"filed":null}},
+    {"id":"phased","label":["Staged launch","分階段啟用"],"days":32,"low":500000000,"high":560000000,
+     "inputs":{"ordinary":true,"day":630,"month":2010,"cycle":null,"staff":12000,"flex":false,"union":true,"filed":null}}
+  ],"records":[],
+  "seed":{"rush":{"roster":"yes","unionConsent":"yes","announcement":"yes"},
+          "relay":{"roster":"conflict","unionConsent":"yes","announcement":"yes"},
+          "phased":{"roster":"yes","unionConsent":"yes","announcement":"yes"}}
+}

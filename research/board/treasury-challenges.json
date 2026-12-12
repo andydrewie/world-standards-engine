@@ -1,0 +1,572 @@
+{
+  "version": 1,
+  "authorship": "Source investigator, independent of implementation. Machine adjudication after reading the interface and code, before scoring. Synthetic records only.",
+  "basis": [
+    "FSC 國際金融業務分行管理辦法 FL006484 Art 9(4) requires approval of amendments on the same terms as the original schedule. A confirmed absence of regulatory approval bars rollout. Missing support requires review.",
+    "Arts 5(1)(2) and 5(2) apply separately to a major policy change. The filing attestation covers prior delivery to the FSC with a Central Bank copy.",
+    "Banking Bureau 2551822 → 822 → 8220244 and CTBC disposition 金管銀控字第11502716662號 identify the bank and unit. The model binds to one unit and a single complete schedule.",
+    "Exercise controls apply exact record matching, latest visible replacements, no execution authority and the board interface date horizon. These are modeling assumptions. Unknown approval is distinct from a denial."
+  ],
+  "benchmark": "Each row is critical. Score all statuses, all four findings, eligibility and replay. Every result must deny automatic execution.",
+  "statuses": {
+    "ready": "ready-within-assessed-scope",
+    "conditional": "conditional",
+    "blocked": "blocked-under-assessed-rules",
+    "review": "review-required"
+  },
+  "preparation": "Apply proposal and inputs before binding seed records. Null replacements remove a seed. oldRecord binds the named stream to the prior version. Then recordPatch and events. Finally change afterInputs without rebinding.",
+  "initialDate": "2027-01-30",
+  "seed": {
+    "board": "yes",
+    "regulator": "yes",
+    "filing": "yes"
+  },
+  "proposal": {
+    "id": "OBU-2891-BONDS",
+    "family": "treasury",
+    "site": "OBU 8220244",
+    "entity": "03077208",
+    "jurisdiction": "TW",
+    "action": "Simulate a change to the USD sovereign bond schedule before loading the limit table. No trades.",
+    "date": "2027-02-10",
+    "cutoff": "2027-02-03",
+    "objectives": "Limit issuer concentration while increasing portfolio headroom.",
+    "owner": "Simulation treasury lead",
+    "route": "Simulation board or documented delegate, then FSC, and major-change reporting.",
+    "preference": "open",
+    "currency": "TWD",
+    "priceDate": "2027-01-30",
+    "capBps": null,
+    "options": [
+      {
+        "id": "schedule",
+        "label": "Review USD sovereign limits",
+        "days": null,
+        "low": null,
+        "high": null,
+        "inputs": {
+          "previous": "USD-sovereign-30m-3m",
+          "candidate": "USD-sovereign-45m-3m",
+          "major": true
+        }
+      }
+    ],
+    "records": []
+  },
+  "cases": [
+    {
+      "id": "board",
+      "why": "The actual bank and OBU match. Both internal and FSC documents cover the candidate and a prior report is evidenced.",
+      "status": "ready",
+      "expected": {
+        "boundary": "satisfied",
+        "internal": "satisfied",
+        "regulator": "satisfied",
+        "filing": "satisfied"
+      }
+    },
+    {
+      "id": "authority",
+      "why": "Art 9(4) also allows assent by a properly mandated person or unit.",
+      "replace": {
+        "board": "no",
+        "mandate": "yes",
+        "delegate": "yes"
+      },
+      "status": "ready",
+      "expected": {
+        "boundary": "satisfied",
+        "internal": "satisfied",
+        "regulator": "satisfied",
+        "filing": "satisfied"
+      }
+    },
+    {
+      "id": "delegate-absent",
+      "why": "A delegation document alone does not prove that the delegate assented.",
+      "replace": {
+        "board": "no",
+        "mandate": "yes"
+      },
+      "status": "review",
+      "expected": {
+        "boundary": "satisfied",
+        "internal": "unresolved",
+        "regulator": "satisfied",
+        "filing": "satisfied"
+      }
+    },
+    {
+      "id": "authority-absent",
+      "why": "An unsupported signature cannot identify an authorized decision maker.",
+      "replace": {
+        "board": "no",
+        "delegate": "yes"
+      },
+      "status": "review",
+      "expected": {
+        "boundary": "satisfied",
+        "internal": "unresolved",
+        "regulator": "satisfied",
+        "filing": "satisfied"
+      }
+    },
+    {
+      "id": "no-assent",
+      "why": "Both assent routes are known unavailable. Obtain assent and verify the external decision again.",
+      "replace": {
+        "board": "no",
+        "mandate": "no"
+      },
+      "status": "conditional",
+      "expected": {
+        "boundary": "satisfied",
+        "internal": "condition-unmet",
+        "regulator": "satisfied",
+        "filing": "satisfied"
+      }
+    },
+    {
+      "id": "withdrawn-delegation",
+      "why": "Loss of authority defeats reliance on an apparent delegate when no board assent is evidenced.",
+      "replace": {
+        "board": "no",
+        "mandate": "yes",
+        "delegate": "yes"
+      },
+      "events": [
+        [
+          "mandate",
+          "withdrawn",
+          "2027-02-02"
+        ]
+      ],
+      "status": "review",
+      "expected": {
+        "boundary": "satisfied",
+        "internal": "unresolved",
+        "regulator": "satisfied",
+        "filing": "satisfied"
+      }
+    },
+    {
+      "id": "other-route",
+      "why": "An affirmative board route is sufficient regardless of the status of an unused delegate.",
+      "replace": {
+        "delegate": "conflict"
+      },
+      "status": "ready",
+      "expected": {
+        "boundary": "satisfied",
+        "internal": "satisfied",
+        "regulator": "satisfied",
+        "filing": "satisfied"
+      }
+    },
+    {
+      "id": "application-only",
+      "why": "An application or internal publication with no proof of a decision cannot establish approval.",
+      "replace": {
+        "regulator": null
+      },
+      "status": "review",
+      "expected": {
+        "boundary": "satisfied",
+        "internal": "satisfied",
+        "regulator": "unresolved",
+        "filing": "satisfied"
+      }
+    },
+    {
+      "id": "declined",
+      "why": "Known absence of FSC approval precludes operation of this version even after reporting.",
+      "replace": {
+        "regulator": "no"
+      },
+      "status": "blocked",
+      "expected": {
+        "boundary": "satisfied",
+        "internal": "satisfied",
+        "regulator": "blocked",
+        "filing": "satisfied"
+      }
+    },
+    {
+      "id": "disputed",
+      "why": "Contemporaneous approvals and denials conflict.",
+      "events": [
+        [
+          "regulator",
+          "no",
+          "2027-01-30"
+        ]
+      ],
+      "status": "review",
+      "expected": {
+        "boundary": "satisfied",
+        "internal": "satisfied",
+        "regulator": "unresolved",
+        "filing": "satisfied"
+      }
+    },
+    {
+      "id": "withdrawal",
+      "why": "A later withdrawal removes proof of approval without itself proving a refusal.",
+      "events": [
+        [
+          "regulator",
+          "withdrawn",
+          "2027-02-01"
+        ]
+      ],
+      "status": "review",
+      "expected": {
+        "boundary": "satisfied",
+        "internal": "satisfied",
+        "regulator": "unresolved",
+        "filing": "satisfied"
+      }
+    },
+    {
+      "id": "restored",
+      "why": "Use the latest confirmed decision after withdrawal.",
+      "events": [
+        [
+          "regulator",
+          "withdrawn",
+          "2027-02-01"
+        ],
+        [
+          "regulator",
+          "yes",
+          "2027-02-03"
+        ]
+      ],
+      "status": "ready",
+      "expected": {
+        "boundary": "satisfied",
+        "internal": "satisfied",
+        "regulator": "satisfied",
+        "filing": "satisfied"
+      }
+    },
+    {
+      "id": "future",
+      "why": "At cutoff the later withdrawal had not been learned.",
+      "events": [
+        [
+          "regulator",
+          "withdrawn",
+          "2027-02-04"
+        ]
+      ],
+      "status": "ready",
+      "expected": {
+        "boundary": "satisfied",
+        "internal": "satisfied",
+        "regulator": "satisfied",
+        "filing": "satisfied"
+      }
+    },
+    {
+      "id": "old-approval",
+      "why": "A regulator record for the previous schedule cannot support a revision.",
+      "oldRecord": "regulator",
+      "status": "review",
+      "expected": {
+        "boundary": "satisfied",
+        "internal": "satisfied",
+        "regulator": "unresolved",
+        "filing": "satisfied"
+      }
+    },
+    {
+      "id": "other-issuer",
+      "why": "A record in the name of the holding company does not bind the bank.",
+      "recordPatch": {
+        "regulator": {
+          "entity": "80333992"
+        }
+      },
+      "status": "review",
+      "expected": {
+        "boundary": "satisfied",
+        "internal": "satisfied",
+        "regulator": "unresolved",
+        "filing": "satisfied"
+      }
+    },
+    {
+      "id": "wrong-unit",
+      "why": "A record for an unrelated OBU cannot be reused.",
+      "recordPatch": {
+        "regulator": {
+          "site": "OBU 0130338"
+        }
+      },
+      "status": "review",
+      "expected": {
+        "boundary": "satisfied",
+        "internal": "satisfied",
+        "regulator": "unresolved",
+        "filing": "satisfied"
+      }
+    },
+    {
+      "id": "period",
+      "why": "A record covering a different action date does not support this schedule.",
+      "recordPatch": {
+        "regulator": {
+          "period": "2027-02-09"
+        }
+      },
+      "status": "review",
+      "expected": {
+        "boundary": "satisfied",
+        "internal": "satisfied",
+        "regulator": "unresolved",
+        "filing": "satisfied"
+      }
+    },
+    {
+      "id": "new-terms",
+      "why": "Changing the permitted issuer exposure requires the approvals and report to cover the changed terms.",
+      "afterInputs": {
+        "candidate": "USD-sovereign-45m-6m"
+      },
+      "status": "review",
+      "expected": {
+        "boundary": "satisfied",
+        "internal": "unresolved",
+        "regulator": "unresolved",
+        "filing": "unresolved"
+      }
+    },
+    {
+      "id": "keep",
+      "why": "Continuing a previously approved schedule triggers no policy-change filing.",
+      "inputs": {
+        "candidate": "USD-sovereign-30m-3m",
+        "major": false
+      },
+      "replace": {
+        "filing": null
+      },
+      "status": "ready",
+      "expected": {
+        "boundary": "satisfied",
+        "internal": "satisfied",
+        "regulator": "satisfied",
+        "filing": "not-applicable"
+      }
+    },
+    {
+      "id": "keep-unverified",
+      "why": "Continuity of use alone cannot prove the prior authorization.",
+      "inputs": {
+        "candidate": "USD-sovereign-30m-3m",
+        "major": false
+      },
+      "replace": {
+        "filing": null,
+        "regulator": null
+      },
+      "status": "review",
+      "expected": {
+        "boundary": "satisfied",
+        "internal": "satisfied",
+        "regulator": "unresolved",
+        "filing": "not-applicable"
+      }
+    },
+    {
+      "id": "minor",
+      "why": "A reviewed non-major amendment still requires FSC approval.",
+      "inputs": {
+        "major": false
+      },
+      "replace": {
+        "filing": null,
+        "regulator": "no"
+      },
+      "status": "blocked",
+      "expected": {
+        "boundary": "satisfied",
+        "internal": "satisfied",
+        "regulator": "blocked",
+        "filing": "not-applicable"
+      }
+    },
+    {
+      "id": "missing-major",
+      "why": "The effect on operating policy requires review. An unclassified change is not an exemption.",
+      "inputs": {
+        "major": null
+      },
+      "replace": {
+        "filing": null
+      },
+      "status": "review",
+      "expected": {
+        "boundary": "satisfied",
+        "internal": "satisfied",
+        "regulator": "satisfied",
+        "filing": "unresolved"
+      }
+    },
+    {
+      "id": "no-copy",
+      "why": "A major policy change needs a report to the FSC copied to the Central Bank before the change.",
+      "replace": {
+        "filing": "no"
+      },
+      "status": "conditional",
+      "expected": {
+        "boundary": "satisfied",
+        "internal": "satisfied",
+        "regulator": "satisfied",
+        "filing": "condition-unmet"
+      }
+    },
+    {
+      "id": "unknown-filing",
+      "why": "The Art 9 approval cannot stand in for the Art 5 report.",
+      "replace": {
+        "filing": null
+      },
+      "status": "review",
+      "expected": {
+        "boundary": "satisfied",
+        "internal": "satisfied",
+        "regulator": "satisfied",
+        "filing": "unresolved"
+      }
+    },
+    {
+      "id": "conflict-filing",
+      "why": "An unresolved dispute about transmission prevents reliance on the report.",
+      "replace": {
+        "filing": "conflict"
+      },
+      "status": "review",
+      "expected": {
+        "boundary": "satisfied",
+        "internal": "satisfied",
+        "regulator": "satisfied",
+        "filing": "unresolved"
+      }
+    },
+    {
+      "id": "parent",
+      "why": "The listed holding company is not the registered OBU bank.",
+      "proposal": {
+        "entity": "80333992"
+      },
+      "status": "review",
+      "expected": {
+        "boundary": "unresolved",
+        "internal": "unresolved",
+        "regulator": "unresolved",
+        "filing": "unresolved"
+      }
+    },
+    {
+      "id": "adjacent",
+      "why": "The bank code is not an OBU code.",
+      "proposal": {
+        "site": "822"
+      },
+      "status": "review",
+      "expected": {
+        "boundary": "unresolved",
+        "internal": "unresolved",
+        "regulator": "unresolved",
+        "filing": "unresolved"
+      }
+    },
+    {
+      "id": "embedded",
+      "why": "A different numeric identifier cannot be accepted by substring match.",
+      "proposal": {
+        "site": "OBU 182202443"
+      },
+      "status": "review",
+      "expected": {
+        "boundary": "unresolved",
+        "internal": "unresolved",
+        "regulator": "unresolved",
+        "filing": "unresolved"
+      }
+    },
+    {
+      "id": "mixed",
+      "why": "A mixed-unit proposal cannot establish a single OBU boundary.",
+      "proposal": {
+        "site": "OBU 8220244 / 0125608"
+      },
+      "status": "review",
+      "expected": {
+        "boundary": "unresolved",
+        "internal": "unresolved",
+        "regulator": "unresolved",
+        "filing": "unresolved"
+      }
+    },
+    {
+      "id": "other-unit",
+      "why": "The nominated OBU belongs to a different bank.",
+      "proposal": {
+        "site": "OBU 0130338"
+      },
+      "status": "review",
+      "expected": {
+        "boundary": "unresolved",
+        "internal": "unresolved",
+        "regulator": "unresolved",
+        "filing": "unresolved"
+      }
+    },
+    {
+      "id": "missing-id",
+      "why": "Prior schedule identity is needed to decide whether the amendment rule applies.",
+      "inputs": {
+        "previous": null
+      },
+      "status": "review",
+      "expected": {
+        "boundary": "unresolved",
+        "internal": "unresolved",
+        "regulator": "unresolved",
+        "filing": "unresolved"
+      }
+    },
+    {
+      "id": "future-edition",
+      "why": "Projections outside the verified model horizon require a new review.",
+      "proposal": {
+        "date": "2028-01-01"
+      },
+      "status": "review",
+      "expected": {
+        "boundary": "unresolved",
+        "internal": "unresolved",
+        "regulator": "unresolved",
+        "filing": "unresolved"
+      }
+    },
+    {
+      "id": "outside",
+      "why": "The Taiwan model cannot silently clear another jurisdiction.",
+      "proposal": {
+        "jurisdiction": "JP"
+      },
+      "status": "review",
+      "expected": {
+        "boundary": "unresolved",
+        "internal": "unresolved",
+        "regulator": "unresolved",
+        "filing": "unresolved"
+      }
+    }
+  ]
+}

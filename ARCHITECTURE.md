@@ -2,6 +2,18 @@
 
 The research implementation evaluates a proposed action against versioned rules and scoped evidence. The Taiwan company workspace brings together issuer, reporting, operations, and acquisition questions for TSMC and UMC. Coverage, verification, and practitioner review each have their own records. [Coverage](COVERAGE.md) · [Status and verification](STATUS.md)
 
+## Proposal, evidence and action
+
+[Decision room guide](docs/BOARD.md) · [Versioned intake](research/board/interface.md) · [Verification and limitations](runs/board/README.md)
+
+1. A research lane establishes a current primary instrument, its binding route and an activity boundary. Historical orders have a separate [register](research/board/incidents/). The evaluator never imports a penalty as evidence of a proposed action.
+2. [Intake](wse/board.py) checks the action, actor, plan, dates, typed measurements, currency and pinned source projections. The native log retains references and scoped reviewer assertions. It cannot authenticate the underlying company document. [Mappings](wse/board_rules.py) declare the fields that invalidate each stream.
+3. [Evidence selection](engine/Wse/BoardEvidence.lean) uses the latest batch at the evidence cutoff and checks four dimensions, including the scope digest. Python checks dates, computes numeric predicates and assembles source-linked expression trees. The existing [Lean evaluator](engine/Wse/Semantics.lean) determines applicability, satisfaction, status and eligibility. Only eligible plans reach [preference comparison](wse/board_money.py).
+4. [History](wse/board_history.py) retains every event and earlier assessment. A revision rebuilds all options, compares by stable option and rule ID, and lists changes in input, support or result. Targeted reassessment refers to these identified impacts. There is no autonomous background execution or selective caching guarantee. A conditional vote and a completed task have different effects. Neither authenticates a corporate grant.
+5. One [loopback service and static compiler](apps/board/server.py) supplies the same views. The reader checks each file against library hashes to detect mixed deployments. Its trust root is the publishing origin. The local service reruns incoming JSON through the evaluator. [Report mapping](adapters/board_xbrl/README.md) preserves native references while projecting comparable numbers to separate WSE reports.
+
+**Scope and trust.** A projection of law from 12 December 2026 is bounded to the end of 2027. Do not rely on unchanged law without checking notices and amendments. A digest proves equality of bytes to a reference. Hold the trusted head separately to detect replacement of an entire history. Host-specific Lean build receipts remain attached to the historical record. Every other field must replay. If an accepted interpretation or implementation changes, preserve the checkout and original record. Open a separate assessment with reviewed evidence and compare the new result. An old packet is never silently relabeled.
+
 ## Taiwan 20
 
 The [portfolio](cases/tw20/README.md) adds one shared [intake](wse/portfolio.py) for 20 issuer configurations. The original company workbench, ECO-17 and generic scenarios remain available. The [typed inputs](research/tw20/format.md) describe proposals and observed data. The dated rule expressions go to the unchanged Lean executable. The browser selects a versioned, precomputed result and checks the packet digest. No policy code is duplicated in JavaScript. The CLI also accepts new local control histories. A separate validated WSE xBRL-JSON report carries the resulting status and number of evaluated rules.

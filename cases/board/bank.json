@@ -1,0 +1,107 @@
+{
+  "id": "CLEARING-1",
+  "family": "bank",
+  "entity": "04231910",
+  "site": "國泰世華銀行 013 · TW domestic operations",
+  "jurisdiction": "TW",
+  "action": [
+    "Hypothetical • Should we contract out processing of customer payment records in Taiwan?",
+    "假設提案 • 是否將客戶付款紀錄處理作業委託臺灣境內業者？"
+  ],
+  "date": "2027-01-15",
+  "cutoff": "2026-12-12",
+  "objectives": [
+    "Keep payments available during cutover. Minimize the upper estimate of transition spending among supported plans. All costs and durations are exercise inputs.",
+    "切換期間維持支付服務。在有佐證的方案中降低轉換支出估計上限。金額與工期皆為演練假設。"
+  ],
+  "owner": [
+    "Operations director (exercise)",
+    "營運主管（演練）"
+  ],
+  "route": [
+    "Apply the bank board’s outsourcing policy and verify the signer’s authority. Limit this exercise to new domestic contracts without cloud services.",
+    "依銀行董事會通過的委外規範確認簽約權限。本演練限境內新約，且不使用雲端服務。"
+  ],
+  "preference": "cost",
+  "currency": "TWD",
+  "priceDate": "2026-12-12",
+  "capBps": null,
+  "options": [
+    {
+      "id": "switch",
+      "label": [
+        "Move live processing to a provider that subcontracts recovery",
+        "即時處理交由服務商承接，復原作業另行複委託"
+      ],
+      "days": 28,
+      "low": 7500000,
+      "high": 10800000,
+      "inputs": {
+        "domestic": true,
+        "material": true,
+        "subcontract": true,
+        "policyVersion": "OPS-7"
+      }
+    },
+    {
+      "id": "parallel",
+      "label": [
+        "Run live processing in parallel with one provider and rehearse failover",
+        "與單一服務商平行運作並演練備援切換"
+      ],
+      "days": 60,
+      "low": 13700000,
+      "high": 18100000,
+      "inputs": {
+        "domestic": true,
+        "material": true,
+        "subcontract": false,
+        "policyVersion": "OPS-7"
+      }
+    },
+    {
+      "id": "archive",
+      "label": [
+        "Move only closed records and keep live processing in house",
+        "僅委外處理已結案紀錄，即時處理保留自營"
+      ],
+      "days": 42,
+      "low": 5700000,
+      "high": 8400000,
+      "inputs": {
+        "domestic": true,
+        "material": false,
+        "subcontract": false,
+        "policyVersion": "OPS-7"
+      }
+    }
+  ],
+  "records": [],
+  "seed": {
+    "switch": {
+      "policy": "yes",
+      "delegation": "yes",
+      "contract": "yes",
+      "continuity": "yes",
+      "noticeClause": "yes",
+      "drill": "unknown",
+      "subcontractConsent": "no"
+    },
+    "parallel": {
+      "policy": "yes",
+      "delegation": "yes",
+      "contract": "yes",
+      "continuity": "yes",
+      "noticeClause": "yes",
+      "drill": "yes"
+    },
+    "archive": {
+      "policy": "yes",
+      "delegation": "yes",
+      "contract": "yes",
+      "continuity": "yes",
+      "noticeClause": "no",
+      "writtenNotice": "yes"
+    }
+  }
+}

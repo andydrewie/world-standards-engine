@@ -1,79 +1,71 @@
 # World Standards Engine
 
-**Before committing to a business decision, see which options remain open, what evidence is missing and what would change the answer.** The global project connects laws, standards, contracts and internal policies. Its first market is Taiwan.
+**Can we commit to a January production launch?** A board can compare staffing plans before committing capital. Submit a proposal, see which requirements constrain each alternative, challenge a record and bring a conditional decision back for review when the evidence changes.
 
-[**Explore 40 decisions · 開啟互動評估**](https://andydrewie.github.io/world-standards-engine/#2330-tool-review) · [All findings](runs/tw20/README.md) · [Evidence](cases/tw20/README.md) · [Coverage](COVERAGE.md) · [Reproduce](#run-the-engine)
+[**Open the decision room**](https://andydrewie.github.io/world-standards-engine/board/#labor) · [**繁體中文**](https://andydrewie.github.io/world-standards-engine/board/?lang=zh-Hant#labor) · [Assess a new proposal](docs/BOARD.md) · [Evidence register](research/board/incidents/README.md) · [Verification](runs/board/README.md)
 
-![Taiwan 20 research release. Twenty listed companies, forty worked decisions and six decision families.](docs/media/tw20/banner.png)
+The public reader walks through five precomputed decisions. The local evaluator accepts fresh proposals and evidence. Both use the same assessments. **These are simulations.** No company supplied a vote or authorized execution.
 
-## Can an inspection tool leave the safety review queue?
+![The English decision room compares three staffing plans. The single crew's 750-minute workday exceeds the 720-minute limit. The workforce lead must redistribute work.](runs/board/visuals/board.png)
 
-[Try the TSMC case](https://andydrewie.github.io/world-standards-engine/#2330-tool-review). A hypothetical team wants to hand over tool T9 on 15 January 2027. One team can review 150 tools in this exercise. TSMC [reported 175 evaluations and 136 clearances](https://esg.tsmc.com/file/public/2025-TSMC-Sustainability-Report-e.pdf) for 2025, on page 173. The first count triggers an independent check. The second fits the simulated 140-place register. Neither figure tells us whether **this tool** passed.
+## Try a decision that changes
 
-| Evidence cutoff | Simulated evidence about T9 | Decision |
+Open **Production ramp**. The example uses a registered TSMC site in Tainan. The legal source is Taiwan’s [Labor Standards Act, Article 32](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001). The project, hours, staffing, expenses and signed records are hypothetical.
+
+| In the meeting | What changes | Fastest eligible plan |
 | --- | --- | --- |
-| 12 December 2026 | The reviewers disagree. | **Review required.** Keep T9 in document review. |
-| 19 December | A matching countersignature replaces the conflict. | **Ready within scope.** Both options are eligible. |
-| 23 December | The record is withdrawn. | **Review required.** The earlier approval cannot be reused. |
+| **Proposal** | A single crew needs 750 minutes on the peak day and 47 hours of monthly overtime under the ordinary limit. The second crew's roster is disputed. | Staged launch · 32 days |
+| **New evidence** | A reconciled roster supports a second crew. Its TWD 595–710 million estimate is higher than staging at TWD 500–560 million. | Second crew · 19 days |
+| **Decision** → **Condition met** | The chair records a conditional choice. Risk checks cross-site hours. Finance's dissent and a later time-card audit remain visible. | Second crew · 19 days |
+| **Withdrawal** | The roster loses support. One finding changes and 26 remain stable. The recorded choice goes back for review. | Staged launch · 32 days |
 
-Select **New evidence**, then try **Control · other issuer**. Open a public comparison to check its population and arithmetic. Download the brief, original decision record or WSE xBRL-JSON package. [Read all three assessments](runs/tw20/2330-tool-review/README.md)
-
-![English explorer with the evidence timeline, two options and the required independent signature.](runs/tw20/visuals/portfolio-en.png)
+Select **Single crew → Workday** to inspect the limit, its source and the corrective action. Open **Trade-offs & assumptions** to see how a cost preference changes the comparison. The exercise uses a one-basis-point spending preference on [reported FY2025 consolidated assets](adapters/board_xbrl/README.md). Group assets cannot establish available funds or signing authority.
 
 <details>
-<summary>繁體中文 · 為什麼機台的評估結果會改變？</summary>
+<summary>繁體中文 · 如何在動支資本前比較方案？</summary>
 
-台積公司 2025 年共評估 175 台新機台，其中 136 台通過審查。案例假設單一團隊可審查 150 台，因此需要獨立會簽。這些公開統計無法證明 T9 已經通過審查。選擇「更新證據」查看會簽如何影響移交，再選擇「撤回證據」查看為何必須重新複核。
+臺南廠擴產演練中，單班組最長工作日達 750 分鐘，超過 720 分鐘上限。增派班組的工時資料有爭議，因此先建議 32 天的分階段方案。取得佐證後，19 天的增派班組方案成為較快的選擇。撤回佐證後，只有一項判定改變，其餘 26 項維持原判。原有條件決定、異議和後續稽核都保留。
 
-本研究以 20 家上市公司為公開資料參照，每家公司各有兩項假設決策。模擬門檻、交易與核准紀錄不代表公司的實際政策或授權。可切換繁體中文、查閱來源與計算方式，並下載摘要。
+[在本機新增提案](docs/BOARD.md#本機操作) · [查閱裁處與介入時點](research/board/incidents/README.md)。企業名稱及公開紀錄用於確認研究範圍。提案、投票、內部文件和成本為假設，無公司參與或授權。
 
-<img width="330" alt="繁體中文手機版顯示三個證據日期與查核結果" src="runs/tw20/visuals/portfolio-zh-Hant.png">
-<img width="330" alt="公開報告的頁碼、指標、資料雜湊及判斷依據" src="runs/tw20/visuals/portfolio-trace-zh-Hant.png">
-
-[查看三次評估與中英文摘要](runs/tw20/2330-tool-review/README.md)
-
+<img width="330" alt="繁體中文手機版顯示撤回佐證及重審理由" src="runs/board/visuals/withdraw-zh.png">
 </details>
 
-## Six ways to challenge the evidence
+## Five questions a committee can test
 
-| Decision family | Cases | A question to try |
-| --- | ---: | --- |
-| Equipment and software | 9 | [Can two TCC plants each support a 6 MWh test?](https://andydrewie.github.io/world-standards-engine/#1101-storage-dispatch) The reserve leaves 11.448 MWh at Hoping and 5.1504 at Suao. A combined capacity hides the shortfall. |
-| Suppliers and process changes | 8 | [Can Quanta cover the remaining mineral surveys?](https://andydrewie.github.io/world-standards-engine/#2382-minerals) Compare the counts when two percentages differ. |
-| Reporting and assurance | 7 | [Can Cathay reuse a lending figure?](https://andydrewie.github.io/world-standards-engine/#2882-inclusion) Check the assurance appendix against the proposed population. |
-| Facilities and operations | 6 | [Can a used-oil batch enter a trial?](https://andydrewie.github.io/world-standards-engine/#6505-oiltrial) Distinguish a historical volume from evidence about a particular batch. |
-| Investment and transactions | 5 | [Can a Taiwan Life wind loan advance?](https://andydrewie.github.io/world-standards-engine/#2891-wind-credit) Identify which group entity the comparison covers. |
-| Cybersecurity and outsourcing | 5 | [Can Chunghwa Telecom outsource transcript tagging?](https://andydrewie.github.io/world-standards-engine/#2412-callreview) Check why internal IT coverage cannot qualify an outside processor. |
+| Commitment | Act on the finding | Inspect the basis |
+| --- | --- | --- |
+| [Expand production](https://andydrewie.github.io/world-standards-engine/board/#labor) | Split peak hours or verify the flexible regime, consent and filing. | [Working time and exact employers](research/board/labor.md) |
+| [Fund an environmental retrofit](https://andydrewie.github.io/world-standards-engine/board/#environment) | Price a fallback outage while confirming both authorities approved a new date. | [Hoping and the Mailiao extension](research/board/env.md) |
+| [Outsource bank processing](https://andydrewie.github.io/world-standards-engine/board/#bank) | Check the mandate, customer notice, recovery and subcontractor consent. | [Domestic banking rules](research/board/banks.md) |
+| [Change offshore banking limits](https://andydrewie.github.io/world-standards-engine/board/#treasury) | Check internal assent and FSC approval for the exact investment schedule. | [Taipei Fubon and current OBU rules](research/board/banks.md) |
+| [Sublicense a process](https://andydrewie.github.io/world-standards-engine/board/#rights) | Verify provenance, license scope and owner consent for the recipient. | [Trade secrets and concealed evidence](research/board/rights.md) |
 
-## Follow one finding
-
-1. **Inspect the source.** [Dated exchange rows](cases/tw20/public/README.md) establish issuer identities. [Issuer records](cases/tw20/issuers/2330.json) bind claims to a source, period, subject and unit. A site, subsidiary, parent and group may each have different answers. For example, [EVA’s 71.46% cargo average](cases/tw20/research/2618.md) gives no aircraft-class split.
-2. **Separate the proposed rule from the fact.** The [intake](research/tw20/interface.md) compares amounts and checks evidence fit. Taiwan 20 uses hypothetical policies, proposals and changing control records. No private approvals or practitioner opinions were obtained. The [Lean evaluator](engine/Wse/Wire.lean) determines applicability, findings and eligibility. [Proofs](engine/README.md#which-changes-can-enter-the-cost-comparison) cover specific properties on declared inputs. They cannot authenticate a record or supply a legal interpretation.
-3. **Reassess without losing history.** The browser selects among 1,560 precomputed Lean results across 40 questions, three dates and 13 evidence choices. It accepts no uploads. Use the CLI for other supported dates and simulated evidence. Each proposal has a distinct no-commitment alternative. Ranking two eligible options requires a preference. Costs and returns remain unestimated here.
-4. **Check the result.** The [independent reading](research/tw20/review.md) and [frozen benchmark](research/tw20/benchmark-v1.json) precede the [score](runs/tw20/score.json). All 800 expected decisions replayed and all 240 invalid requests were rejected. The [five-company transfer](research/tw20/transfer-author.md) used only records and mappings. Machine review does not confer operational approval.
+The [20-issuer ledger](research/board/entities.md) separates the listed parents from three subsidiary banks. Eight legal actors have supported configurations. [17 historical cases](research/board/incidents/README.md) informed the questions. The simulations use current, independently checked sources and synthetic internal records. They do not predict past enforcement outcomes or measure avoided losses.
 
 ## Run the engine
 
-Use Python 3.12 and [Elan](https://lean-lang.org/install/) with [Lean 4.24.0](lean-toolchain). From a fresh checkout run
+Use Python 3.12 and [Elan](https://lean-lang.org/install/) in a checkout. The [step-by-step guide](docs/BOARD.md) covers new proposals, saved histories, CLI events and exports.
 
 ~~~sh
-git clone https://github.com/andydrewie/world-standards-engine.git
-cd world-standards-engine
-python -m venv .venv
+python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-lake build Wse wse-eval
-python -m wse.portfolio --request '{"id":"2330-tool-review","knowledge":"2026-12-19"}' \
-  --language zh-Hant --brief /tmp/tool.md --xbrl /tmp/tool/report.json > /tmp/tool.json
-python -m operations.portfolio_replay
+lake build Wse wse-eval wse-evidence
+python -m wse.board --example labor --save meeting.json --brief meeting.txt --xbrl costs.zip
+python -m apps.board.server --port 3000
 ~~~
 
-[Rebuild the explorer and run CI locally](docs/REPOSITORY_SETUP.md) · [Add a question](research/tw20/format.md) · [Migration](docs/MIGRATION.md) · [Release record](STATUS.md)
+Open [the local evaluator](http://127.0.0.1:3000/). Choose **New proposal** or **Open JSON**. Save your work before leaving. Use synthetic data. The research service has no authentication, protected storage or live legal monitoring.
 
-## How far does this reach?
+## What makes a finding reproducible?
 
-The [charter](CHARTER.md), [17-domain map](catalog/domains.json) and [network](cases/taiwan/network/README.md) connect Taiwan with Japan, South Korea, China, Vietnam, Australia, Singapore, the US and the EU. Some routes provide research context only. Earlier work includes the [fab pilot with cost comparisons](cases/change/README.md), [Taiwan company workflows](docs/RUNTIME.md) and [preserved findings](runs/2026-12-11-taiwan-enterprise-closure/README.md).
+Follow [a source](research/board/authorities/labor.json) → [the interpretation](wse/board_rules.py) → [native evidence](research/board/interface.md) → [executed Lean checks](engine/Wse/BoardEvidence.lean) → [the versioned record](wse/board_history.py). [Independent challenges](research/board/challenge/BASIS.md) test what could go wrong. [Failures and corrections](runs/board/README.md) include unsupported clearances discovered outside the frozen tests.
 
-Arelle validated [four original SEC Inline XBRL filings](cases/tw20/filings/README.md) with 18,927 facts. Two revenue figures affect hypothetical budgets. The other 16 issuers lack verified original filings here. Exchange JSON retains its native form. WSE xBRL-JSON exports describe the assessment and carry a separate taxonomy. **T4 remains partial** pending official, date-matched Taiwan endorsement evidence.
+[Setup and full verification](docs/REPOSITORY_SETUP.md) · [Coverage](COVERAGE.md) · [Architecture](ARCHITECTURE.md) · [Status](STATUS.md) · [Contribute](AGENTS.md)
 
-Selected fields and WSE mappings credit the Financial Supervisory Commission, Securities and Futures Bureau via TWSE OpenAPI under the [Open Government Data License Taiwan 1.0](https://data.gov.tw/license). [Source rights](docs/SOURCES.md) vary. No project license has been selected. [Social image](docs/media/tw20/social.png)
+## Global purpose, Taiwan entry point
+
+The [charter](CHARTER.md) covers laws, standards, contracts and organizational policies across 17 domains. The new work concerns Taiwan. The [retained network](COVERAGE.md) includes Japan, South Korea, China, Vietnam, Australia, Singapore, the US and the EU. Jurisdiction and edition matter. [Taiwan endorsement T4 remains partial](cases/taiwan/law/edition-verification-requirements.json). Verify the operative source, relevant rights, internal evidence and practitioner judgment before reliance.
+
+[Previous Taiwan 20 explorer](https://andydrewie.github.io/world-standards-engine/#2330-tool-review) · [40 historical exercises](runs/tw20/README.md) · [Migration](docs/MIGRATION.md) · [Research release PR](https://github.com/andydrewie/world-standards-engine/pull/4)

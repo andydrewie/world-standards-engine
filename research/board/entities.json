@@ -1,0 +1,750 @@
+[
+  {
+    "code": "1101",
+    "nameZh": "臺灣水泥股份有限公司",
+    "businessId": "11913502",
+    "shortZh": "台泥",
+    "industryZh": "水泥工業",
+    "listed": "1962-02-09",
+    "name": "TCC Group Holdings",
+    "sector": [
+      "Cement and energy",
+      "水泥與能源"
+    ],
+    "jurisdiction": "TW",
+    "asOf": "2026-12-11",
+    "source": "cases/tw20/public/1101.json",
+    "native": "t187ap03_L",
+    "rowSha256": "e599a2243c6155b300c9ffb11b1dff392893546316e3b7247992acc69f329e3e",
+    "screen": {
+      "molKey": "1101",
+      "molGroups": {
+        "exactLsa": 0,
+        "exactOsh": 10,
+        "mixed": 2,
+        "nonexact": 0
+      },
+      "moenvCandidates": {
+        "DOC_P_15": [],
+        "EMS_P_46": []
+      }
+    },
+    "subsidiaries": []
+  },
+  {
+    "code": "1216",
+    "nameZh": "統一企業股份有限公司",
+    "businessId": "73251209",
+    "shortZh": "統一",
+    "industryZh": "食品工業",
+    "listed": "1987-12-28",
+    "name": "Uni-President",
+    "sector": [
+      "Food manufacturing",
+      "食品製造"
+    ],
+    "jurisdiction": "TW",
+    "asOf": "2026-12-11",
+    "source": "cases/tw20/public/1216.json",
+    "native": "t187ap03_L",
+    "rowSha256": "6496a659da556ecf3f3bddeff8544e461152e913f9c2863be8da9e073a45a481",
+    "screen": {
+      "molKey": "1216",
+      "molGroups": {
+        "exactLsa": 0,
+        "exactOsh": 5,
+        "mixed": 0,
+        "nonexact": 0
+      },
+      "moenvCandidates": {
+        "DOC_P_15": [],
+        "EMS_P_46": []
+      }
+    },
+    "subsidiaries": []
+  },
+  {
+    "code": "2002",
+    "nameZh": "中國鋼鐵股份有限公司",
+    "businessId": "30414175",
+    "shortZh": "中鋼",
+    "industryZh": "鋼鐵工業",
+    "listed": "1974-12-26",
+    "name": "China Steel",
+    "sector": [
+      "Steel manufacturing",
+      "鋼鐵製造"
+    ],
+    "jurisdiction": "TW",
+    "asOf": "2026-12-11",
+    "source": "cases/tw20/public/2002.json",
+    "native": "t187ap03_L",
+    "rowSha256": "1eb9c40379939e4eee917b158f9c16e5ac4cdaea85faf495212441ed6d0d9820",
+    "screen": {
+      "molKey": "2002",
+      "molGroups": {
+        "exactLsa": 1,
+        "exactOsh": 6,
+        "mixed": 0,
+        "nonexact": 0
+      },
+      "moenvCandidates": {
+        "DOC_P_15": [],
+        "EMS_P_46": [
+          {
+            "row": 594,
+            "match": "businessId"
+          }
+        ]
+      }
+    },
+    "subsidiaries": []
+  },
+  {
+    "code": "2303",
+    "nameZh": "聯華電子股份有限公司",
+    "businessId": "47217677",
+    "shortZh": "聯電",
+    "industryZh": "半導體業",
+    "listed": "1985-07-16",
+    "name": "UMC",
+    "sector": [
+      "Wafer fabrication",
+      "晶圓製造"
+    ],
+    "jurisdiction": "TW",
+    "asOf": "2026-12-11",
+    "source": "cases/tw20/public/2303.json",
+    "native": "t187ap03_L",
+    "rowSha256": "72607d449b9f595380d39277f6f1b094de81e33d26591d2a0f8f9abdfa04c039",
+    "screen": {
+      "molKey": "2303",
+      "molGroups": {
+        "exactLsa": 9,
+        "exactOsh": 0,
+        "mixed": 0,
+        "nonexact": 0
+      },
+      "moenvCandidates": {
+        "DOC_P_15": [],
+        "EMS_P_46": []
+      }
+    },
+    "subsidiaries": [],
+    "usReference": "3:18-cr-00465-MMC-1"
+  },
+  {
+    "code": "2308",
+    "nameZh": "台達電子工業股份有限公司",
+    "businessId": "34051920",
+    "shortZh": "台達電",
+    "industryZh": "電子零組件業",
+    "listed": "1988-12-19",
+    "name": "Delta",
+    "sector": [
+      "Power electronics and cooling",
+      "電源電子與散熱"
+    ],
+    "jurisdiction": "TW",
+    "asOf": "2026-12-11",
+    "source": "cases/tw20/public/2308.json",
+    "native": "t187ap03_L",
+    "rowSha256": "5231b2621558b0e2439b9d7f067fc50f605b89161ec6fb81a02bb17527e82144",
+    "screen": {
+      "molKey": "2308",
+      "molGroups": {
+        "exactLsa": 0,
+        "exactOsh": 2,
+        "mixed": 0,
+        "nonexact": 1
+      },
+      "moenvCandidates": {
+        "DOC_P_15": [],
+        "EMS_P_46": []
+      }
+    },
+    "subsidiaries": []
+  },
+  {
+    "code": "2317",
+    "nameZh": "鴻海精密工業股份有限公司",
+    "businessId": "04541302",
+    "shortZh": "鴻海",
+    "industryZh": "其他電子業",
+    "listed": "1991-06-18",
+    "name": "Hon Hai",
+    "sector": [
+      "Electronics manufacturing and systems integration",
+      "電子製造與系統整合"
+    ],
+    "jurisdiction": "TW",
+    "asOf": "2026-12-11",
+    "source": "cases/tw20/public/2317.json",
+    "native": "t187ap03_L",
+    "rowSha256": "bdcd879c83f6dfec370e7ad7435cb01a355e435ff88b7213eca1affdc0d8a258",
+    "screen": {
+      "molKey": "2317",
+      "molGroups": {
+        "exactLsa": 3,
+        "exactOsh": 0,
+        "mixed": 0,
+        "nonexact": 0
+      },
+      "moenvCandidates": {
+        "DOC_P_15": [],
+        "EMS_P_46": []
+      }
+    },
+    "subsidiaries": []
+  },
+  {
+    "code": "2324",
+    "nameZh": "仁寶電腦工業股份有限公司",
+    "businessId": "21222725",
+    "shortZh": "仁寶",
+    "industryZh": "電腦及週邊設備業",
+    "listed": "1992-02-18",
+    "name": "Compal",
+    "sector": [
+      "Electronics assembly",
+      "電子組裝"
+    ],
+    "jurisdiction": "TW",
+    "asOf": "2026-12-11",
+    "source": "cases/tw20/public/2324.json",
+    "native": "t187ap03_L",
+    "rowSha256": "cf0cb25ee17dff18c57d47dd4fff7a023553269b371000fd7b5a18fa7c361408",
+    "screen": {
+      "molKey": "2324",
+      "molGroups": {
+        "exactLsa": 0,
+        "exactOsh": 1,
+        "mixed": 0,
+        "nonexact": 0
+      },
+      "moenvCandidates": {
+        "DOC_P_15": [],
+        "EMS_P_46": []
+      }
+    },
+    "subsidiaries": []
+  },
+  {
+    "code": "2330",
+    "nameZh": "台灣積體電路製造股份有限公司",
+    "businessId": "22099131",
+    "shortZh": "台積電",
+    "industryZh": "半導體業",
+    "listed": "1994-09-05",
+    "name": "TSMC",
+    "sector": [
+      "Semiconductor foundry",
+      "晶圓代工"
+    ],
+    "jurisdiction": "TW",
+    "asOf": "2026-12-11",
+    "source": "cases/tw20/public/2330.json",
+    "native": "t187ap03_L",
+    "rowSha256": "7412b4ee51c1613e0dee6b057ab196eec447c639165b0fdde6c39da1626d1bff",
+    "screen": {
+      "molKey": "2330",
+      "molGroups": {
+        "exactLsa": 7,
+        "exactOsh": 1,
+        "mixed": 0,
+        "nonexact": 2
+      },
+      "moenvCandidates": {
+        "DOC_P_15": [],
+        "EMS_P_46": []
+      }
+    },
+    "subsidiaries": []
+  },
+  {
+    "code": "2382",
+    "nameZh": "廣達電腦股份有限公司",
+    "businessId": "22822281",
+    "shortZh": "廣達",
+    "industryZh": "電腦及週邊設備業",
+    "listed": "1999-01-08",
+    "name": "Quanta",
+    "sector": [
+      "Computers and AI servers",
+      "電腦與人工智慧伺服器"
+    ],
+    "jurisdiction": "TW",
+    "asOf": "2026-12-11",
+    "source": "cases/tw20/public/2382.json",
+    "native": "t187ap03_L",
+    "rowSha256": "81099ba352c25c0992fd1d9a26e98d5694c5c9f62677b17cfe42315ece4b5f68",
+    "screen": {
+      "molKey": "2382",
+      "molGroups": {
+        "exactLsa": 1,
+        "exactOsh": 1,
+        "mixed": 0,
+        "nonexact": 0
+      },
+      "moenvCandidates": {
+        "DOC_P_15": [],
+        "EMS_P_46": []
+      }
+    },
+    "subsidiaries": []
+  },
+  {
+    "code": "2412",
+    "nameZh": "中華電信股份有限公司",
+    "businessId": "96979933",
+    "shortZh": "中華電",
+    "industryZh": "通信網路業",
+    "listed": "2000-10-27",
+    "name": "Chunghwa Telecom",
+    "sector": [
+      "Telecommunications",
+      "電信服務"
+    ],
+    "jurisdiction": "TW",
+    "asOf": "2026-12-11",
+    "source": "cases/tw20/public/2412.json",
+    "native": "t187ap03_L",
+    "rowSha256": "290f42be4fca628f16f14453d95ace60718af2f16e08ec2c47b736f73ca74df2",
+    "screen": {
+      "molKey": "2412",
+      "molGroups": {
+        "exactLsa": 26,
+        "exactOsh": 12,
+        "mixed": 0,
+        "nonexact": 1
+      },
+      "moenvCandidates": {
+        "DOC_P_15": [],
+        "EMS_P_46": []
+      }
+    },
+    "subsidiaries": []
+  },
+  {
+    "code": "2454",
+    "nameZh": "聯發科技股份有限公司",
+    "businessId": "84149961",
+    "shortZh": "聯發科",
+    "industryZh": "半導體業",
+    "listed": "2001-07-23",
+    "name": "MediaTek",
+    "sector": [
+      "Fabless semiconductor design",
+      "無晶圓廠半導體設計"
+    ],
+    "jurisdiction": "TW",
+    "asOf": "2026-12-11",
+    "source": "cases/tw20/public/2454.json",
+    "native": "t187ap03_L",
+    "rowSha256": "72f5daad7722b4683858527716716b87adee15639cd6b6b0d79e71264b764efa",
+    "screen": {
+      "molKey": "2454",
+      "molGroups": {
+        "exactLsa": 1,
+        "exactOsh": 0,
+        "mixed": 0,
+        "nonexact": 0
+      },
+      "moenvCandidates": {
+        "DOC_P_15": [],
+        "EMS_P_46": []
+      }
+    },
+    "subsidiaries": []
+  },
+  {
+    "code": "2603",
+    "nameZh": "長榮海運股份有限公司",
+    "businessId": "11337775",
+    "shortZh": "長榮",
+    "industryZh": "航運業",
+    "listed": "1987-09-21",
+    "name": "Evergreen Marine",
+    "sector": [
+      "Container shipping",
+      "貨櫃航運"
+    ],
+    "jurisdiction": "TW",
+    "asOf": "2026-12-11",
+    "source": "cases/tw20/public/2603.json",
+    "native": "t187ap03_L",
+    "rowSha256": "19d0d42a4b7e05385981c85b29479d467aaf3da8b4cc39dd506bb84aa6e8b351",
+    "screen": {
+      "molKey": "2603",
+      "molGroups": {
+        "exactLsa": 1,
+        "exactOsh": 1,
+        "mixed": 0,
+        "nonexact": 0
+      },
+      "moenvCandidates": {
+        "DOC_P_15": [],
+        "EMS_P_46": []
+      }
+    },
+    "subsidiaries": []
+  },
+  {
+    "code": "2618",
+    "nameZh": "長榮航空股份有限公司",
+    "businessId": "23225229",
+    "shortZh": "長榮航",
+    "industryZh": "航運業",
+    "listed": "2001-09-17",
+    "name": "EVA Airways",
+    "sector": [
+      "Air transport",
+      "航空運輸"
+    ],
+    "jurisdiction": "TW",
+    "asOf": "2026-12-11",
+    "source": "cases/tw20/public/2618.json",
+    "native": "t187ap03_L",
+    "rowSha256": "06d3e9ee88f0cde4cf047c91c38842ff1e6de9cdb4dde7c40d185e1a5e7f7456",
+    "screen": {
+      "molKey": "2618",
+      "molGroups": {
+        "exactLsa": 15,
+        "exactOsh": 0,
+        "mixed": 0,
+        "nonexact": 0
+      },
+      "moenvCandidates": {
+        "DOC_P_15": [],
+        "EMS_P_46": []
+      }
+    },
+    "subsidiaries": []
+  },
+  {
+    "code": "2881",
+    "nameZh": "富邦金融控股股份有限公司",
+    "businessId": "03374805",
+    "shortZh": "富邦金",
+    "industryZh": "金控業",
+    "listed": "2001-12-19",
+    "name": "Fubon Financial Holding",
+    "sector": [
+      "Financial holding company",
+      "金融控股公司"
+    ],
+    "jurisdiction": "TW",
+    "asOf": "2026-12-11",
+    "source": "cases/tw20/public/2881.json",
+    "native": "t187ap03_L",
+    "rowSha256": "80bbf0de3d703399170a30d3343e7be1bd6440ef02332be9386415aee8362001",
+    "screen": {
+      "molKey": "2881",
+      "molGroups": {
+        "exactLsa": 0,
+        "exactOsh": 0,
+        "mixed": 0,
+        "nonexact": 0
+      },
+      "moenvCandidates": {
+        "DOC_P_15": [],
+        "EMS_P_46": []
+      }
+    },
+    "subsidiaries": [
+      {
+        "name": "Taipei Fubon Commercial Bank",
+        "nameZh": "台北富邦商業銀行股份有限公司",
+        "businessId": "03750168",
+        "jurisdiction": "TW",
+        "groupCode": "252",
+        "affiliateCode": "2521012",
+        "bankCode": "012",
+        "obuCode": "0125608",
+        "source": "research/board/banks.md",
+        "fscReferences": [
+          "201203300001"
+        ],
+        "screen": {
+          "molKey": "2881-B",
+          "molGroups": {
+            "exactLsa": 3,
+            "exactOsh": 0,
+            "mixed": 0,
+            "nonexact": 0
+          },
+          "moenvCandidates": {
+            "DOC_P_15": [],
+            "EMS_P_46": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": "2882",
+    "nameZh": "國泰金融控股股份有限公司",
+    "businessId": "70827406",
+    "shortZh": "國泰金",
+    "industryZh": "金控業",
+    "listed": "2001-12-31",
+    "name": "Cathay Financial Holding",
+    "sector": [
+      "Financial holding company",
+      "金融控股公司"
+    ],
+    "jurisdiction": "TW",
+    "asOf": "2026-12-11",
+    "source": "cases/tw20/public/2882.json",
+    "native": "t187ap03_L",
+    "rowSha256": "b0040d74c1feae43b3a13e825b0f0a37f8104fad47cdd83893f2e36a540f4654",
+    "screen": {
+      "molKey": "2882",
+      "molGroups": {
+        "exactLsa": 0,
+        "exactOsh": 0,
+        "mixed": 0,
+        "nonexact": 0
+      },
+      "moenvCandidates": {
+        "DOC_P_15": [],
+        "EMS_P_46": []
+      }
+    },
+    "subsidiaries": [
+      {
+        "name": "Cathay United Bank",
+        "nameZh": "國泰世華商業銀行股份有限公司",
+        "businessId": "04231910",
+        "jurisdiction": "TW",
+        "groupCode": "254",
+        "affiliateCode": "2541013",
+        "bankCode": "013",
+        "obuCode": "0130338",
+        "source": "research/board/banks.md",
+        "fscReferences": [
+          "202212300004",
+          "202508110001"
+        ],
+        "screen": {
+          "molKey": "2882-B",
+          "molGroups": {
+            "exactLsa": 0,
+            "exactOsh": 0,
+            "mixed": 0,
+            "nonexact": 0
+          },
+          "moenvCandidates": {
+            "DOC_P_15": [],
+            "EMS_P_46": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": "2891",
+    "nameZh": "中國信託金融控股股份有限公司",
+    "businessId": "80333992",
+    "shortZh": "中信金",
+    "industryZh": "金控業",
+    "listed": "2002-05-17",
+    "name": "CTBC Financial Holding",
+    "sector": [
+      "Financial holding company",
+      "金融控股"
+    ],
+    "jurisdiction": "TW",
+    "asOf": "2026-12-11",
+    "source": "cases/tw20/public/2891.json",
+    "native": "t187ap03_L",
+    "rowSha256": "aae376310e081b4a5d396a068f9539800422763d43d157cde93fb6bde6fda913",
+    "screen": {
+      "molKey": "2891",
+      "molGroups": {
+        "exactLsa": 0,
+        "exactOsh": 0,
+        "mixed": 0,
+        "nonexact": 0
+      },
+      "moenvCandidates": {
+        "DOC_P_15": [],
+        "EMS_P_46": []
+      }
+    },
+    "subsidiaries": [
+      {
+        "name": "CTBC Bank",
+        "nameZh": "中國信託商業銀行股份有限公司",
+        "businessId": "03077208",
+        "jurisdiction": "TW",
+        "groupCode": "255",
+        "affiliateCode": "2551822",
+        "bankCode": "822",
+        "obuCode": "8220244",
+        "source": "research/board/banks.md",
+        "fscReferences": [
+          "202607140001"
+        ],
+        "screen": {
+          "molKey": "2891-B",
+          "molGroups": {
+            "exactLsa": 0,
+            "exactOsh": 0,
+            "mixed": 0,
+            "nonexact": 0
+          },
+          "moenvCandidates": {
+            "DOC_P_15": [],
+            "EMS_P_46": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": "3231",
+    "nameZh": "緯創資通股份有限公司",
+    "businessId": "12868358",
+    "shortZh": "緯創",
+    "industryZh": "電腦及週邊設備業",
+    "listed": "2003-08-19",
+    "name": "Wistron",
+    "sector": [
+      "Electronics manufacturing",
+      "電子製造"
+    ],
+    "jurisdiction": "TW",
+    "asOf": "2026-12-11",
+    "source": "cases/tw20/public/3231.json",
+    "native": "t187ap03_L",
+    "rowSha256": "cc377723ec72591829e15eb37da90fbaf62d7100fd22a3eed4584a65186c3f5c",
+    "screen": {
+      "molKey": "3231",
+      "molGroups": {
+        "exactLsa": 6,
+        "exactOsh": 2,
+        "mixed": 0,
+        "nonexact": 2
+      },
+      "moenvCandidates": {
+        "DOC_P_15": [],
+        "EMS_P_46": []
+      }
+    },
+    "subsidiaries": []
+  },
+  {
+    "code": "3711",
+    "nameZh": "日月光投資控股股份有限公司",
+    "businessId": "29187308",
+    "shortZh": "日月光投控",
+    "industryZh": "半導體業",
+    "listed": "2018-04-30",
+    "name": "ASE Technology Holding",
+    "sector": [
+      "Packaging, test and electronics manufacturing",
+      "半導體封測與電子製造"
+    ],
+    "jurisdiction": "TW",
+    "asOf": "2026-12-11",
+    "source": "cases/tw20/public/3711.json",
+    "native": "t187ap03_L",
+    "rowSha256": "86407eb6ce6df3e63088bf6956c23c326308e71aca39292d743706d5a64c6e2b",
+    "screen": {
+      "molKey": "3711",
+      "molGroups": {
+        "exactLsa": 0,
+        "exactOsh": 0,
+        "mixed": 0,
+        "nonexact": 0
+      },
+      "moenvCandidates": {
+        "DOC_P_15": [],
+        "EMS_P_46": []
+      }
+    },
+    "subsidiaries": []
+  },
+  {
+    "code": "4938",
+    "nameZh": "和碩聯合科技股份有限公司",
+    "businessId": "28689155",
+    "shortZh": "和碩",
+    "industryZh": "電腦及週邊設備業",
+    "listed": "2010-06-24",
+    "name": "Pegatron",
+    "sector": [
+      "Electronics and network equipment",
+      "電子與網路設備"
+    ],
+    "jurisdiction": "TW",
+    "asOf": "2026-12-11",
+    "source": "cases/tw20/public/4938.json",
+    "native": "t187ap03_L",
+    "rowSha256": "0ddfe3c02dc65385ae44862cc8504ad13cc6cd9dff187b013fbe9c2dd445a2d3",
+    "screen": {
+      "molKey": "4938",
+      "molGroups": {
+        "exactLsa": 1,
+        "exactOsh": 2,
+        "mixed": 0,
+        "nonexact": 0
+      },
+      "moenvCandidates": {
+        "DOC_P_15": [],
+        "EMS_P_46": []
+      }
+    },
+    "subsidiaries": []
+  },
+  {
+    "code": "6505",
+    "nameZh": "台塑石化股份有限公司",
+    "businessId": "86522210",
+    "shortZh": "台塑化",
+    "industryZh": "油電燃氣業",
+    "listed": "2003-12-26",
+    "name": "Formosa Petrochemical",
+    "sector": [
+      "Refining and petrochemicals",
+      "煉油與石化"
+    ],
+    "jurisdiction": "TW",
+    "asOf": "2026-12-11",
+    "source": "cases/tw20/public/6505.json",
+    "native": "t187ap03_L",
+    "rowSha256": "c6988f5d1397d862b0b5b98ff6eb884ab530a630f6c8942b2ea274b2d4314c8c",
+    "screen": {
+      "molKey": "6505",
+      "molGroups": {
+        "exactLsa": 0,
+        "exactOsh": 3,
+        "mixed": 0,
+        "nonexact": 6
+      },
+      "moenvCandidates": {
+        "DOC_P_15": [
+          {
+            "row": 65,
+            "match": "legalName"
+          },
+          {
+            "row": 97,
+            "match": "legalName"
+          },
+          {
+            "row": 103,
+            "match": "substringOnly"
+          },
+          {
+            "row": 156,
+            "match": "legalName"
+          }
+        ],
+        "EMS_P_46": []
+      }
+    },
+    "subsidiaries": []
+  }
+]

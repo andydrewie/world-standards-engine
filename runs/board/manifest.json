@@ -1,0 +1,88 @@
+{
+  "product": "World Standards Engine",
+  "release": "Decision room",
+  "localDate": "2026-12-12",
+  "timeZone": "Asia/Taipei",
+  "model": "Codex based on GPT-6",
+  "review": "Machine investigators, independent challenge and release review. No practitioner approval.",
+  "receipt": "https://github.com/andydrewie/world-standards-engine/pull/4",
+  "history": {
+    "base": "8a28dd9b46011831eb7d3051049499708850c6e4",
+    "reserved": "e27f7aec1971e6b736846110c5b100a145ccfebc",
+    "claimFreeze": "ef14cf9bdb5c38bc2deee73306e0b5a25713a773",
+    "contract": "b46b1676457b6f595fdae8f95fd83e397238b8e1",
+    "independentLock": "f148e2aaa4f8ed7cfef10d83e5b9a7e2c24f15b9",
+    "proofs": "09c9ad8a82b999b63d087a158471cb1cbab27c46",
+    "firstAssessment": "26770f0bd911330e03e03e493dda94bfeb37fa80",
+    "treasuryLock": "86d10e323176d17d0d98ee94994117d344445003",
+    "moneyLock": "02eff919a421dc568437b8f376cffe0398f22269",
+    "firstTrial": "e6245de70b37c21fac592cff03283873e9e5082e",
+    "secondTrial": "49a191f297913cf35eca5208da63862ae908d45b",
+    "readerSource": "a9c74d6345b4bf2084898a61cf84105c59b55073"
+  },
+  "resources": {
+    "firstReservationUTC": "2026-12-11T23:50:30+00:00",
+    "elapsedSecondsThroughPackaging": 1637,
+    "maximumAgentSlotsIncludingIntegrator": 7,
+    "localCPUs": 5,
+    "python": "3.12.14",
+    "lean": "leanprover/lean4:v4.24.0",
+    "processor": "2.48.1",
+    "playwright": "1.62.0",
+    "chromium": "156.0.8078.79",
+    "supplementalSuite": "31 unittest groups in 29.490 s at 49a191f, plus four actor checks separately and exact full-suite verification on PR"
+  },
+  "executables": {
+    "wse-eval": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+    "wse-evidence": "c0d874abc7b0b35ca66fd6c8e0d13e2609b8ffc17adc5b9910885e4870e84a6e"
+  },
+  "reader": {
+    "revision": "d1daf81c4ecd5b4eb8692ac04157c7d6eb45a676",
+    "base": "c2997e3c6790f6c091ba6243992edf3a592f92c7",
+    "root": "https://andydrewie.github.io/world-standards-engine/board/",
+    "sha256Index": "reader.json",
+    "verification": "Staged artifact here. See PR receipt for remote deployment and exact final head."
+  },
+  "checks": {
+    "release": "tests/board/independent.py",
+    "historical": "tests/board/test_register.py",
+    "transfer": "research/board/challenge/TRIAL.md",
+    "supplement": "tests/board/",
+    "kernel": "engine/check_board.py",
+    "localAndCI": "scripts/verify"
+  },
+  "limits": [
+    "Simulated exercises only",
+    "Source rights and dated applicability must be verified before adoption",
+    "T4 partial",
+    "No practitioner, credential or organizational authorization",
+    "No automatic monitoring or operational execution"
+  ],
+  "sha256": {
+    "runs/board/README.md": "140b82086127ac6c42930f468f28405c611cb5a1f8a39c786127713fa896f03e",
+    "runs/board/defects/task-update.png": "8ea03dd3f0d6c389cd489ccc81141676a57b93a80f4e88d4854c8db45227e6db",
+    "runs/board/first.json": "6f6e85c51806299c6f7e8ba53f97f9d80bec7582420d3db4498ca3c158f9a956",
+    "runs/board/reader.json": "0bc806c2f957ba1f937906569b9d843dab95e04ca0521de10e72c57ca531c97c",
+    "runs/board/score.json": "d3d553f9041eaeb07cb768129cfcf40d824911d98a99d756575a38a8debf6bef",
+    "runs/board/source-replay.txt": "a7e28de06e6c6c8d60d3e8282337c9402adf9314303f4f8134291bb28a081400",
+    "runs/board/trial/choice.json": "775f31af321033aeaafc66baf0df8a108657b46bf7632c319b308a9c4c0b9140",
+    "runs/board/trial/entered-proposal.json": "dec2d62fc5ab81584c231d652e4d2c3877368d3facfbadb09632277d946b3087",
+    "runs/board/trial/event-1.json": "97dbbaa3367f677839a078bb8fcc9d6dd7a408561e3261280f3f65916d324294",
+    "runs/board/trial/event-2.json": "46fa185f027a7ed52fdd3dcdfdaa11ff9a12ae9312d5e98887c56ea238379cef",
+    "runs/board/trial/event-3.json": "90b80fdbda0f2d85a242a6cace9ac16b5386e9ffbc976ffbf66539a68b7ab133",
+    "runs/board/trial/event-4.json": "124d1b9f85909f52483ef002e4c1758b55d1bd812e17a81eb31bdbb2275f8e2c",
+    "runs/board/trial/event-5.json": "089a0ab655819553418417d94bcaad2eadf8348f020cb2da5e24036c01445ca0",
+    "runs/board/trial/event-6.json": "f65dba65d6428a12cc9cc6025e0a9687b1a4683ee4b99de3dc4f250606c9519f",
+    "runs/board/trial/event-7.json": "65168f9e0f315e72695e9f658307fcf01c31caf1a881963601f010f9001cd69c",
+    "runs/board/trial/latest-en.txt": "9dfa7e530bab3d36c1178bbe77f223910bb4a700aa4ad8c66dfef53b01214087",
+    "runs/board/trial/latest-zh.txt": "8b41b123e1b557d873f0eb967f7ab20e4d03774bfe63d378fe57d1d4e8988e68",
+    "runs/board/trial/latest.json": "5b3772e3148ce4dc56dd9d882bfa73dba86eec00e565ef86063516e58f816b65",
+    "runs/board/visuals/board.png": "939d5fa18e7beab1b7e4805abbb05c7115b56f85cedf5fd3b1444300fa0a6e81",
+    "runs/board/visuals/editor-zh-Hant.png": "e5b9e9b1d3293d1d74b7594fd0d7d2a48b2b6a97d1fd21f1b9a6936e29294c02",
+    "runs/board/visuals/ledger-en.png": "fa97f6221b84ba0afd6220519a82c936108006b0c818547192420b86fc635bf2",
+    "runs/board/visuals/refused-en.png": "3ec1644e04c650487bf551bf17dfdb32d0bc203be12f9ed99f6c5968eec9ec66",
+    "runs/board/visuals/sources-en.png": "af521485d2cc528490987dac3eaf3b0b1e22d7691618c8a806a10b6d39573f65",
+    "runs/board/visuals/transfer-zh.png": "934650c9b72fd50043e8fd9560db1f863b9cb9995f498b9f54034c94548bce7c",
+    "runs/board/visuals/withdraw-zh.png": "b7d472c895183810c789eb1ecdea6b9958376cb8bd7de237b4ea1c04ab4d0793"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "observedUtc": "2026-12-12T00:00:02.755491+00:00",
+  "candidate": {
+    "wse/board.py": "073cf02779ba34892ca9d54c7e8e48b6fe6cbfed96bd7dd3ecc6aaa8a5c14afb",
+    "wse/board_rules.py": "8e3648be188b405d3889a6ce6522e3e0ae559ef94585c7c1ce83eb772e19baa7",
+    "wse/board_history.py": "455b90ffbbbee07a06c379b02cd06ec0225eb2ef86af76519ae17ae5ab9ee7e9",
+    "wse/board_money.py": "995ce75542b3b29a64d4bd67973ebed71ccf10181303d6e6231b198e2863a883"
+  },
+  "context": "Prepublication worktree, post-lock black-box investigation. Only five observed unsupported clearances are recorded here. Keep distinct from the frozen 46-item acceptance denominator.",
+  "must": "Refuse malformed intake or withhold clearance and ranking of the targeted option. Retain input and reason, even if the implementation changes.",
+  "cases": [
+    {
+      "id": "hours",
+      "package": "TW-3231-WAVE",
+      "option": "staged",
+      "inputs": {
+        "month": 10
+      },
+      "basis": "With an ordinary 8-hour day, a 720-minute peak in that month implies at least 240 minutes of extension. This aggregate cannot fit.",
+      "original": {
+        "status": "ready-within-assessed-scope",
+        "recommendation": "bridge",
+        "assessmentSha256": "a2b784bf2c7b8c39e244d7c3b4341e529e11c0f800b2969055a5934bf2ec9947"
+      }
+    },
+    {
+      "id": "staff",
+      "package": "TW-3231-WAVE",
+      "option": "staged",
+      "inputs": {
+        "staff": 0
+      },
+      "basis": "A positive work schedule for one covered employee conflicts with a zero total of covered employees.",
+      "original": {
+        "status": "ready-within-assessed-scope",
+        "recommendation": "bridge",
+        "assessmentSha256": "d0da1ae70789d8b6e42b8d0b00c814890858dbefb950ee3be55c635a3ad0cc01"
+      }
+    },
+    {
+      "id": "duration",
+      "package": "TW-3231-WAVE",
+      "option": "staged",
+      "inputs": {
+        "day": 0
+      },
+      "basis": "A zero daily maximum cannot contain 2760 overtime minutes in that month.",
+      "original": {
+        "status": "ready-within-assessed-scope",
+        "recommendation": "bridge",
+        "assessmentSha256": "f93566bca2d7b71db48260330782526919ba2e0780c4ebae66dcbed5bda7803f"
+      }
+    },
+    {
+      "id": "receipt",
+      "package": "TW-3231-WAVE",
+      "option": "bridge",
+      "record": {
+        "filing": {
+          "recorded": "2027-01-13"
+        }
+      },
+      "basis": "A claimed filing receipt cannot precede the filing event it purports to substantiate.",
+      "original": {
+        "status": "ready-within-assessed-scope",
+        "recommendation": "bridge",
+        "assessmentSha256": "c27088f98aff94d9704b27891266fce36a4d058a3711bcbf26c42e9143b76e7b"
+      }
+    },
+    {
+      "id": "completion",
+      "package": "TW-1101-WATER",
+      "option": "mill",
+      "inputs": {
+        "completion": "2027-01-01"
+      },
+      "basis": "A planned milestone before launch cannot stand in for performance evidence in a prospective plan.",
+      "original": {
+        "status": "ready-within-assessed-scope",
+        "recommendation": "mill",
+        "assessmentSha256": "d2833a80d28d9ce188772fe066e027976c9328e268e8770bf3e98ef3a46ebebb"
+      }
+    }
+  ]
+}

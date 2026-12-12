@@ -6,6 +6,8 @@ The Python bridge assembles a scoped assessment and sends it to the pinned Lean 
 
 | Entry point | Request and result |
 | --- | --- |
+| `python -m wse.board --example labor` | [CLI](BOARD.md) also accepts `--proposal` and `--resume` with append-only `--event` records. |
+| `python -m apps.board.server` | Local decision room for fresh input and export. Add `--output DIR` instead to compile the static reader. |
 | `python -m wse.portfolio --request '<JSON>'` | Evaluate a [Taiwan 20 proposal](../research/tw20/interface.md) with dated evidence. Use `--brief`, `--language` and `--xbrl` for exports. |
 | `python -m operations.portfolio_site --output <empty-directory>` | Build the [hosted library](https://andydrewie.github.io/world-standards-engine/#2330-tool-review). Each choice selects an existing assessment in a verified packet. No HTTP submission or upload is available. |
 | `python -m wse.change --request '<JSON>'` and `POST /api/change` | Run a [bounded pilot](../cases/change/README.md) from a partial [request](../research/enterprise/acceptance.md) such as `{"company":"tsmc","knowledge":"2026-12-18"}`. Omitted fields take the documented defaults. The API adds English and Traditional Chinese briefs to the [same assessment](../schemas/change-assessment-v1.json). |

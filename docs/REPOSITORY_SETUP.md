@@ -4,10 +4,20 @@
 
 ## Find the reviewed revision
 
+Open the [prepared example](https://andydrewie.github.io/world-standards-engine/) in a browser. For a [new Scope 1 review](SCOPE.md), install Python 3.12, Bash and [Elan](https://lean-lang.org/install/), then run these commands.
+
+~~~sh
+git clone https://github.com/andydrewie/world-standards-engine.git
+cd world-standards-engine
+./scripts/review
+~~~
+
+New documents stay on the local computer. Do not expose the loopback server. [Release receipts](https://github.com/andydrewie/world-standards-engine/blob/main/runs/scope/README.md) identify the implementation, prepared files and rollback revision.
+
 [Decision replay](REPLAY.md) shipped in [PR #6](https://github.com/andydrewie/world-standards-engine/pull/6) after [proposal preparation](PREPARE.md) in [PR #5](https://github.com/andydrewie/world-standards-engine/pull/5). The [decision room](BOARD.md) is reviewed in [PR #4](https://github.com/andydrewie/world-standards-engine/pull/4). [Taiwan 20](https://github.com/andydrewie/world-standards-engine/pull/3) remains available. The [first](https://github.com/andydrewie/world-standards-engine/pull/1) and [second](https://github.com/andydrewie/world-standards-engine/pull/2) implementation PRs were merged in order. The default branch is main. Verify the commit and CI link in the current PR or [status](../STATUS.md) when reproducing a particular run.
 
 ~~~sh
-gh pr view 6 --repo andydrewie/world-standards-engine --json headRefOid,baseRefName,mergeCommit,statusCheckRollup,url
+gh pr view 8 --repo andydrewie/world-standards-engine --json headRefOid,baseRefName,mergeCommit,statusCheckRollup,url
 ~~~
 
 ## Run a reviewed checkout
@@ -48,6 +58,8 @@ Use the scoped rerun commands to see how changed permit evidence or an assurance
 
 ## Processor and test modes
 
+Scope 1 uses Arelle for fresh WSE assertions and projections, including negative controls. [Native checks](../research/scope/extraction.md) and [independent transfer](../research/scope/transfer/README.md) describe permission-dependent original documents. Ordinary CI uses redistributable fixtures and public summaries.
+
 See the [four-filing guide](../cases/tw20/filings/README.md) for separate permission-dependent original-file validation. Standard CI verifies the pinned extracts, both new revenue uses and all four document bindings. Real issuer originals remain outside the public tree.
 
 The hosted verification job uses pinned Python dependencies and Playwright 1.62.0. It provisions the U.S. issued-taxonomy inputs and runs the shared verification script. The standard company tests verify the frozen Form 20-F extracts. A separately provisioned company cache enables the offline original-filing tests. [GitHub Actions configuration](../.github/workflows/verify.yml) · [Company filing replay and revalidation](../adapters/company_ixbrl/README.md)
@@ -70,7 +82,7 @@ The About description verified on 11 December 2026 UTC reads as follows. [Reposi
 
 > Building a business decision engine that connects standards, laws, and evidence across jurisdictions through XBRL, explicit rules, and Lean verification.
 
-GitHub displayed an empty website field and topics list at that check. On 12 December 2026 the integration returned HTTP 403 for both the About edit and the topics endpoint. The [public reader](https://andydrewie.github.io/world-standards-engine/replay/) and [optional preview](media/landing/social.png) are available for a repository administrator. Review a public deployment separately from the local research server. Preserve repository access, visibility, protection rules, and unrelated settings when editing metadata.
+GitHub displayed an empty website field and topics list at that check. On 12 December 2026 the integration returned HTTP 403 for both the About edit and the topics endpoint. For PR #8, an authorized update limited to the description and homepage returned HTTP 403 (resource not accessible by integration). Readback confirmed the original description and empty homepage. An administrator can set the website to [the public reader](https://andydrewie.github.io/world-standards-engine/). The [preview image](media/landing/social.png) remains optional. Review a public deployment separately from the local research server. Preserve repository access, visibility, protection rules, and unrelated settings when editing metadata.
 
 Project-wide code licensing remains undecided. The tracked CycloneDX vendor license covers the identified schema files. Source packages record separate publisher rights, including restrictions on full company filings, taxonomy resources and assurance materials. [CycloneDX license](../adapters/native/vendor/cyclonedx-1.6/LICENSE) · [Source rights](SOURCES.md)
 

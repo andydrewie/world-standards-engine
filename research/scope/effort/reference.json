@@ -1,0 +1,53 @@
+{
+  "type": "public-research",
+  "case": "GHG-OPINION",
+  "base": "240cd51b70cf3981affcafab408d5216684d5550",
+  "cutoff": "2026-12-12",
+  "knownBy": "2026-12-11",
+  "target": {
+    "basis": "October DNV opinion's own precise Scope 1 total. The task is a technical review for a hypothetical external preparer considering third-party reliance. No issuer participation or authority.",
+    "identity": "Taiwan Semiconductor Manufacturing Company Limited",
+    "crosswalk": "SEC CIK 0001046179 via cases/taiwan/companies/tsmc/company.json, issuerIdentity and filing. Reviewer association, not a number printed by DNV.",
+    "subject": "Scope 1",
+    "amount": "2196516",
+    "unit": "tCO2e",
+    "start": "2025-01-01",
+    "end": "2025-12-31",
+    "population": "C882931-2025-AG-TWN-DNV-Rev.1 Annex A, 39 parent operating sites and 22 consolidated subsidiaries",
+    "level": "reasonable",
+    "procedure": "ISO 14064-3:2019",
+    "criteria": "ISO 14064-1:2018"
+  },
+  "opinions": {
+    "direct": {
+      "id": "C882931-2025-AG-TWN-DNV-Rev.1",
+      "issued": "2026-10-01",
+      "url": "https://esg.tsmc.com/file/public/ISO14064_TSMC_2025(1).pdf",
+      "sha256": "a376f847467386da9681a27b6d378deb368a21355c6fe7db4f28ef152d4b7072",
+      "finding": "Technical support for this precise target only. External reliance unresolved.",
+      "basis": "PDF p. 1 scope, criteria and verification procedure, p. 2 dates, total column of Scope 1, organization and conclusion, Annex A population. The reported sum is 1890129 plus 306387. Reasonable applies to Scopes 1 and 2. The limited level and GHG Protocol value chain reference relate to Scope 3. Footers and p. 2 intended users do not establish permission or complete terms."
+    },
+    "report": {
+      "id": "DNV-2026-ASR-850652",
+      "issued": "2026-07-21",
+      "url": "https://esg.tsmc.com/file/public/2025-TSMC-Sustainability-Report-e.pdf",
+      "sha256": "98a4f939d0a437d4253e81713bd7590f1487b8ce40af4847e0b72bb676716783",
+      "finding": "Technical mismatch. External reliance unresolved.",
+      "basis": "PDF p. 236, embedded assurance statement, scope and approach and signature block. Limited report assurance under ISAE 3000 (Revised) and Verisustain excludes underlying GHG verification and refers to separate opinions. Do not borrow their verification conclusions. A matching annual report number is insufficient."
+    }
+  },
+  "revision": "At the same cutoff replace only the requested population by Annex A plus a hypothetical additional site outside the list. No new evidence. The direct opinion no longer covers the requested population. Its amount, period, criteria and assurance level remain the same. The report still excludes GHG verification. Neither supplies reliance authority.",
+  "issues": {
+    "direct-amount": {"required": false, "affected": false},
+    "direct-period": {"required": false, "affected": false},
+    "direct-criteria": {"required": false, "affected": false},
+    "direct-level": {"required": false, "affected": false},
+    "direct-population": {"required": false, "affected": true},
+    "direct-technical": {"required": false, "affected": true},
+    "report-exclusion": {"required": true, "affected": false},
+    "report-procedure": {"required": true, "affected": false},
+    "report-level": {"required": true, "affected": false},
+    "report-technical": {"required": true, "affected": false},
+    "reliance-unresolved": {"required": true, "affected": false}
+  }
+}

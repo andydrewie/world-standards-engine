@@ -1,0 +1,133 @@
+"""Same-origin loopback editor. No remote URLs are fetched and no document files are served."""
+
+import argparse
+import base64
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import mimetypes
+import re
+from threading import Lock
+
+from wse import scope, scope_source, scope_xbrl
+from wse.records import canonical, decode_json
+from .build import asset, revision
+
+LIMIT = 24 * 1024 * 1024
+LOCK = Lock()  # Serialize the processor's process-wide state, not static requests.
+BAD = [
+    "Check the record, model version or file type. Restore a trusted copy if damaged.",
+    "請檢查紀錄、模型版本或檔案格式。若有損壞，請還原可信的備份。",
+]
+
+
+def request(route, body):
+    if route == "assess":
+        scope.shape(body, "draft packet")
+        doc = scope.assess(body["draft"], body["packet"])
+        if len(canonical(doc)) > 16 * 1024 * 1024:
+            raise ValueError("Archive this review before adding more records. 請先封存此案後再新增紀錄。")
+        return doc
+    if route == "export":
+        scope.shape(body, "packet n format")
+        return {"data": base64.b64encode(scope.export(body["packet"], body["n"], body["format"])).decode()}
+    scope.shape(body, "data kind" if route == "extract" else "data")
+    raw = base64.b64decode(body["data"], validate=True)
+    if route == "extract":
+        return scope_source.extract(raw, body["kind"])
+    if route == "assertion":
+        scope.require(len(raw) <= 145000)
+        return scope_xbrl.import_claim(raw)
+    if route == "open":
+        return scope.reopen(decode_json(raw))
+    raise ValueError()
+
+
+def message(exc):
+    value = str(exc)
+    if value in scope_source.ERRORS:
+        return scope_source.ERRORS[value]
+    if isinstance(exc, ValueError) and "\n" not in value and len(value) < 320:
+        parts = re.split(r" (?=[\u3400-\u9fff])", value, maxsplit=1)
+        if len(parts) == 2:
+            return parts
+    return BAD
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def send(self, data, status=200, kind="application/json"):
+        self.send_response(status)
+        self.send_header("Content-Type", kind)
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header(
+            "Content-Security-Policy",
+            "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+        )
+        self.end_headers()
+        self.wfile.write(data)
+
+    def local(self, post=False):
+        host = f"127.0.0.1:{self.server.server_port}"
+        return self.headers.get("Host") == host and (
+            not post or self.headers.get("Origin") == "http://" + host
+        )
+
+    def do_GET(self):
+        if not self.local():
+            return self.send(b"", 403)
+        name = self.path.split("?", 1)[0][1:] or "index.html"
+        try:
+            data = asset(name, self.server.build)
+        except FileNotFoundError:
+            return self.send(b"", 404)
+        self.send(data, kind=mimetypes.guess_type(name)[0] or "application/octet-stream")
+
+    def do_POST(self):
+        if (
+            not self.local(True)
+            or self.headers.get_content_type() != "application/json"
+            or not self.path.startswith("/api/")
+        ):
+            return self.send(b"", 403)
+        try:
+            length = int(self.headers["Content-Length"])
+            if not 0 < length <= LIMIT:
+                return self.send(b"", 413)
+            body = decode_json(self.rfile.read(length))
+            with LOCK:
+                data = canonical(request(self.path[5:], body))
+        except (
+            ValueError,
+            TypeError,
+            KeyError,
+            IndexError,
+            AttributeError,
+            RuntimeError,
+            OSError,
+            OverflowError,
+        ) as exc:
+            return self.send(canonical(dict(error=message(exc))), 400)
+        self.send(data)
+
+
+def server(port):
+    http = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    http.build = revision()
+    return http
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--port", type=int, default=8765)
+    try:
+        with server(cli.parse_args().port) as http:
+            print(f"Scope 1 review · 本機審閱 http://127.0.0.1:{http.server_port}/", flush=True)
+            http.serve_forever()
+    except OSError:
+        cli.error("Port unavailable. Use --port 8766. 連接埠無法使用，請改用 --port 8766。")
+    except KeyboardInterrupt:
+        pass

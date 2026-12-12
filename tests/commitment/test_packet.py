@@ -48,6 +48,23 @@ class Packet(unittest.TestCase):
             start(p)
         self.assertEqual(assess(p),assess(example()))
 
+    def test_unresolved_condition_blocks_replacement_and_cutoff_stays_prospective(self):
+        # Reproduce two limitations of the retained simulation. No dummy receipt.
+        from cases.commitment.replay import run
+        history = run()
+        last = history["versions"][-1]
+        self.assertEqual(last["assessment"]["recommendation"]["eligibleIds"], ["full"])
+        self.assertIsNone(history["decision"]["receipt"])
+        with self.assertRaisesRegex(ValueError, "prior follow-up"):
+            step(history, dict(type="resolve", option="full", body="manager", state="conditional",
+                               text="Use the combined crew", owner="Technician",
+                               condition="Reserve backup", due="2027-03-06"))
+        new = deepcopy(last["proposal"])
+        self.assertEqual(new["date"], "2027-03-10")
+        new["cutoff"] = "2027-03-11"
+        with self.assertRaisesRegex(ValueError, "prospective"):
+            assess(new)
+
     def test_unchanged_equipment_cannot_replace_external_approval(self):
         p = example()
         p["cutoff"] = "2026-12-14"

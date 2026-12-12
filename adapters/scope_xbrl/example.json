@@ -1,0 +1,30 @@
+{
+  "documentInfo": {
+    "documentType": "https://xbrl.org/2021/xbrl-json",
+    "features": {
+      "xbrl:allowedDuplicates": "none"
+    },
+    "namespaces": {
+      "entity": "https://example.org/entities",
+      "utr": "http://www.xbrl.org/2009/utr",
+      "wse": "https://github.com/andydrewie/world-standards-engine/scope1/1.0.0",
+      "xbrl": "https://xbrl.org/2021"
+    },
+    "taxonomy": [
+      "scope-1.0.0.xsd"
+    ]
+  },
+  "facts": {
+    "scope1": {
+      "decimals": 3,
+      "dimensions": {
+        "concept": "wse:Scope1",
+        "entity": "entity:34561123",
+        "period": "2025-01-01T00:00:00/2026-01-01T00:00:00",
+        "unit": "utr:tCO2e",
+        "wse:PopulationAxis": "East site • line 4"
+      },
+      "value": "342.500"
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "deltas": [
+    {
+      "after": "no",
+      "before": "yes",
+      "facet": "boundary",
+      "id": "c1"
+    }
+  ],
+  "inputs": [
+    "01836801865b832b4ba043edb44038d23c513abfebc4ae14590ae3d7d6f9c0c3",
+    "72ef64ed74fc04538d43e43fb3877d83d7024dc4a20de7605ea77b8da157e6ac"
+  ],
+  "model": "scope-review/1",
+  "policy": "scope1-fit/1",
+  "proposals": {
+    "c1": "e96887fc279b337feaeae099efb2869e45f640c33d8238b7371658a001cdc452",
+    "c2": "2b7613a08c4c33511651262ae178681ce9b256f87476c2940da5ea8fcf0198ec"
+  },
+  "review": {
+    "c1": {
+      "accepted": [
+        "amount",
+        "criteria",
+        "direct",
+        "entity",
+        "issued",
+        "level",
+        "metric",
+        "period",
+        "population",
+        "procedure",
+        "provider",
+        "unit"
+      ],
+      "corrected": [],
+      "mappings": [
+        "entity",
+        "population"
+      ],
+      "proposed": [
+        "amount",
+        "criteria",
+        "direct",
+        "entity",
+        "issued",
+        "level",
+        "metric",
+        "period",
+        "population",
+        "procedure",
+        "provider",
+        "unit"
+      ],
+      "supplied": [],
+      "unresolved": [
+        "terms"
+      ]
+    },
+    "c2": {
+      "accepted": [
+        "direct",
+        "level"
+      ],
+      "corrected": [
+        "procedure"
+      ],
+      "mappings": [
+        "entity"
+      ],
+      "proposed": [
+        "direct",
+        "level",
+        "procedure"
+      ],
+      "supplied": [
+        "entity",
+        "issued",
+        "metric",
+        "provider"
+      ],
+      "unresolved": [
+        "period",
+        "terms"
+      ]
+    }
+  },
+  "stages": {
+    "change": {
+      "c1": {
+        "facets": {
+          "amount": "yes",
+          "boundary": "no",
+          "direct-verification": "yes",
+          "document-available": "yes",
+          "inventory-criteria": "yes",
+          "issuer": "yes",
+          "level": "yes",
+          "metric": "yes",
+          "period": "yes",
+          "procedure": "yes",
+          "unit": "yes"
+        },
+        "reliance": "unresolved",
+        "technical": "mismatch"
+      },
+      "c2": {
+        "facets": {
+          "amount": "unknown",
+          "boundary": "unknown",
+          "direct-verification": "no",
+          "document-available": "yes",
+          "inventory-criteria": "unknown",
+          "issuer": "yes",
+          "level": "no",
+          "metric": "no",
+          "period": "unknown",
+          "procedure": "no",
+          "unit": "unknown"
+        },
+        "reliance": "unresolved",
+        "technical": "mismatch"
+      }
+    },
+    "initial": {
+      "c1": {
+        "facets": {
+          "amount": "yes",
+          "boundary": "yes",
+          "direct-verification": "yes",
+          "document-available": "yes",
+          "inventory-criteria": "yes",
+          "issuer": "yes",
+          "level": "yes",
+          "metric": "yes",
+          "period": "yes",
+          "procedure": "yes",
+          "unit": "yes"
+        },
+        "reliance": "unresolved",
+        "technical": "match"
+      },
+      "c2": {
+        "facets": {
+          "amount": "unknown",
+          "boundary": "unknown",
+          "direct-verification": "no",
+          "document-available": "yes",
+          "inventory-criteria": "unknown",
+          "issuer": "yes",
+          "level": "no",
+          "metric": "no",
+          "period": "unknown",
+          "procedure": "no",
+          "unit": "unknown"
+        },
+        "reliance": "unresolved",
+        "technical": "mismatch"
+      }
+    }
+  }
+}

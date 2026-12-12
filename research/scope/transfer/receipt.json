@@ -1,0 +1,148 @@
+{
+  "case": "primary",
+  "core": "b03be91c130a501e0001fb22f36bb313fb81a2a8",
+  "freezeCommit": "ac85d44",
+  "adjudicationSha256": "1057cdef65288e29348ced6153d2d523297fb6b29d81d408f24d6ea15839fefd",
+  "mappingSha256": "0b7dee1aac66002ee5e3f0ca087fb5ea8d6e7a06a3f770d632e4f972d6ad2a69",
+  "nativeSha256": "597676e8b48ac45529303abc7ef47425ca62ff4efc3a375962a077a033525f74",
+  "attempts": [
+    {
+      "kind": "pdf",
+      "status": "rejected",
+      "reason": "source-size",
+      "exit": 2
+    },
+    {
+      "kind": "text",
+      "status": "assessed",
+      "origin": "Poppler 25.03.0 -layout pages 104–105 of same primary, no form feeds",
+      "firstAssessmentUTC": "2026-12-12T19:54:06Z"
+    }
+  ],
+  "extraction": {
+    "kind": "text",
+    "method": "utf8/1",
+    "proposals": {
+      "procedure": {
+        "end": 95,
+        "line": 95,
+        "page": 1,
+        "value": "ISAE 3000"
+      }
+    },
+    "sha256": "550cd5fd1ea3636a9339aa66b0a6517d573f4e471ca9fe1b78bf2f2323dbf140",
+    "textSha256": "fbe47ae4302accacffbf8daeb30fe8e6d870ec5a048ed5ec5452194d20cd70dd"
+  },
+  "manualFieldCount": 12,
+  "unresolvedFieldCount": 1,
+  "reserveAssessed": false,
+  "result": {
+    "policy": "scope1-fit/1",
+    "bundleSha256": "805ec0eba8dbb41e410e2bbabf40b07bbcfe4cc174f56a566cf23216e0808403",
+    "interpretation": "https://github.com/andydrewie/world-standards-engine/blob/240cd51b70cf3981affcafab408d5216684d5550/cases/investigations/assurance-ethics-tw-evidence-fit/bundle.json",
+    "build": {
+      "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+      "inputSha256": "e2d9556b175442804537ca0be78627699cead082746acb0da444c67aa5dabefb",
+      "ruleSemantics": "1.0.0"
+    },
+    "cutoff": "2026-12-12",
+    "permissionGranted": false
+  },
+  "revision": "6fab2d28798e5a99d915d68c5327480073739e6e7a9bcd2f125a4f62d9a3901c",
+  "facets": {
+    "document-available": "yes",
+    "direct-verification": "yes",
+    "issuer": "yes",
+    "metric": "yes",
+    "unit": "yes",
+    "amount": "yes",
+    "period": "yes",
+    "boundary": "yes",
+    "procedure": "unknown",
+    "inventory-criteria": "no",
+    "level": "yes"
+  },
+  "technical": "mismatch",
+  "reliance": "restricted",
+  "leanStatus": "blocked-under-assessed-rules",
+  "findings": {
+    "tw.assurance.boundary": "satisfied",
+    "tw.assurance.criteria": "blocked",
+    "tw.assurance.direct-verification": "satisfied",
+    "tw.assurance.document-available": "satisfied",
+    "tw.assurance.level": "satisfied",
+    "tw.assurance.period": "satisfied",
+    "tw.assurance.subject": "satisfied"
+  },
+  "privateOutputSha256": {
+    "packet.json": "f5aa030eb2c9b88065a17bb9c8ccfe696eab0227003151e4f6d896e55d13fbc8",
+    "reopened.json": "f5aa030eb2c9b88065a17bb9c8ccfe696eab0227003151e4f6d896e55d13fbc8",
+    "export.en": "1f18671dda2fc8cfa9e82cf1681b23bae7e1bd4998d9e3dc20a160f5d1fc3d14",
+    "export.zh-Hant": "5901ee369731ed1175fb62a28ce865a146f0d4b8e8676d420b0617352e8bfd35",
+    "export.json": "7d8f6a21855d61aeee9f2fc44cc9d843b62022f92825e2ce24146abfe4d170c8",
+    "export.zip": "9ce98a0bba9a8bfd5ecb082f90a8c8430a0887e75bd72ba4bde212c917806e5d"
+  },
+  "validation": {
+    "assertion": {
+      "diagnostics": [],
+      "factId": "scope1",
+      "issuerFiling": false,
+      "loadedFacts": 1,
+      "mappingMatched": true,
+      "originalFact": {
+        "decimals": 0,
+        "dimensions": {
+          "concept": "wse:Scope1",
+          "entity": "entity:0000320193",
+          "period": "2023-10-01T00:00:00/2024-10-01T00:00:00",
+          "unit": "utr:tCO2e",
+          "wse:PopulationAxis": "Worldwide occupied properties as defined by the Scope 1 row of the Apex statement"
+        },
+        "value": "55200"
+      },
+      "processor": {
+        "name": "Arelle",
+        "offline": true,
+        "unitTypeRegistry": true,
+        "version": "2.48.1"
+      },
+      "processorCompleted": true,
+      "profile": "wse-scope1@1.0.0",
+      "reportDigest": "7e31cefbf2c5a6070a54698e091952410781f83259826612ba9cf243ce8fd833",
+      "taxonomy": {
+        "entryPoint": "scope-1.0.0.xsd",
+        "namespace": "https://github.com/andydrewie/world-standards-engine/scope1/1.0.0",
+        "sha256": {
+          "scope-1.0.0-definition.xml": "46f589d78df863e79a646f0a6b747635ef12c5fe7534481c08821d224f21d533",
+          "scope-1.0.0.xsd": "f9e42a7d4082d4846b938f88d6bc6440b84db9f7383012a1876520145952a345"
+        }
+      },
+      "taxonomyResolved": true,
+      "valid": true
+    },
+    "diagnostics": [],
+    "issuerFiling": false,
+    "loadedFacts": 8,
+    "mappingMatched": true,
+    "mappingSha256": "369faaca3cd479eb830c4ba09593b4d0bfad8fa31857285fcee470110f5d6eff",
+    "processor": {
+      "name": "Arelle",
+      "offline": true,
+      "unitTypeRegistry": true,
+      "version": "2.48.1"
+    },
+    "processorCompleted": true,
+    "profile": "wse-scope1@1.0.0",
+    "reportDigest": "63f671bcd79aa7e890167cabacb7ce3952b98c04b30e4f4375f4503f2d5d8ed0",
+    "taxonomy": {
+      "entryPoint": "scope-1.0.0.xsd",
+      "namespace": "https://github.com/andydrewie/world-standards-engine/scope1/1.0.0",
+      "sha256": {
+        "scope-1.0.0-definition.xml": "46f589d78df863e79a646f0a6b747635ef12c5fe7534481c08821d224f21d533",
+        "scope-1.0.0.xsd": "f9e42a7d4082d4846b938f88d6bc6440b84db9f7383012a1876520145952a345"
+      }
+    },
+    "taxonomyResolved": true,
+    "valid": true
+  }
+}

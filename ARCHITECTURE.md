@@ -1,5 +1,15 @@
 # Architecture
 
+## Scope 1 evidence review
+
+[User guide](docs/SCOPE.md) · [Record contract](research/scope/interface.md) · [Source review](research/scope/extraction.md) · [Adverse cases](tests/scope/test_review.py)
+
+1. [The source adapter](wse/scope_source.py) retains input and text digests, page text and proposed readings with line positions. A person records acceptance, correction, rejection or uncertainty. Identity, population and restricted use require scoped mappings. Source references stay inert.
+2. The [XBRL adapter](wse/scope_xbrl.py) validates an optional assertion in a closed profile with Arelle. The request retains submitted bytes, context and decimals. [Projections](adapters/scope_xbrl/README.md) carry technical fit and reliance separately.
+3. [Python](wse/scope.py) checks dates, mappings, units, conflicts, withdrawal and the pinned WSE-027 expressions. Each candidate supplies its own alternative. [Lean](engine/Wse/Semantics.lean) evaluates those seven rules through [the same executable](wse/service.py) used by the earlier investigation. The [frozen targets](engine/Wse/Targets.lean) include the implication from satisfaction to a positive required expression and exclusion of satisfaction for an unknown expression. They assume the input facts and rule translation. There is no new theorem about parsing, provenance, completeness, dates, arithmetic or jurisdictional eligibility.
+4. The application translates Lean findings, reports reliance separately and records the evaluator input, build digest and prior version hash. Reopening evaluates every version against its own retained evidence and compares substantive results while preserving the original binary receipt. The Python history and diff checks carry this guarantee here. The board resolver's proofs concern a different model. A trusted copy or separately kept digest is needed against wholesale replacement.
+5. [The local workspace](apps/scope/server.py) accepts fresh reviews only on loopback. [The public build](operations/review_site.py) carries checked snapshots, a versioned inventory and compatibility routes. The offline reader carries the same three public snapshots. Neither public form includes the editor.
+
 ## Joint proposal and follow-through
 
 [LINE-07](docs/PREPARE.md) unifies the existing rule trees in one Lean request per assessment. The [mapper](wse/commitment.py) binds reviewer streams to field-level dependencies. The [event history](wse/followthrough.py) compares a revision to the exact conditional resolution and attaches outcome deviations without rewriting the proposal. [Verification and assumptions](runs/commitment/README.md) distinguish issuer facts, hypothetical premises and operational evidence. Existing single-family histories still use their original reader.

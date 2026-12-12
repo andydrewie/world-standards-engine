@@ -6,6 +6,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer as Server
 from pathlib import Path
 import mimetypes
 from urllib.parse import urlsplit
+from apps.published import pin_reader
 
 from wse.board import (RESEARCH, FIELDS, BIND, ACTORS, NAMES, LIMITS, check, evidence,
                        example, step, reopen, EngineUnavailable)
@@ -81,6 +82,7 @@ def compile_reader(out):
         (out/(name+".json")).write_bytes(data)
         catalog["packets"][name] = digest(data)
     (out/"library.json").write_bytes(canonical(catalog))
+    pin_reader(out, ["library.json"])
 
 
 def apply(data):

@@ -1,0 +1,17 @@
+/* The exercise controls update html[lang]. Keep the return link in that language. */
+#wse-return {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 18px;
+  background: #e9f2ec;
+  color: #34534c;
+  border-bottom: 1px solid #cfdfd6;
+  padding: 6px 4%;
+  font: 500 13px/1.45 system-ui, "Noto Sans TC", sans-serif;
+}
+#wse-return a { color: #14594e; font-weight: 650; padding: 5px 0; text-underline-offset: 3px }
+html[lang="zh-Hant"] #wse-return .en,
+html:not([lang="zh-Hant"]) #wse-return .zh { display: none }
+@media print { #wse-return { display: none } }

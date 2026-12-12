@@ -1,5 +1,11 @@
 # Coverage and current capability
 
+## Review a reported Scope 1 claim
+
+[Local intake](docs/SCOPE.md) accepts a declared Scope 1 quantity or one validated WSE xBRL-JSON assertion and separately reviewed text/PDF candidates. [Policy scope1-fit/1](research/scope/interface.md) uses the seven existing WSE-027 research rules over eleven comparisons per candidate. It tests exact evidence fit. Reliance remains unresolved or restricted. Entity and site mappings require judgment. No added jurisdiction, certification or permission.
+
+[Acceptance](research/scope/acceptance.md) · [Independent machine transfer](research/scope/transfer/README.md) · [Paired comparison](research/scope/effort/README.md) · [Release evidence](runs/scope/README.md)
+
 ## Public decision reconstructions
 
 [Six review windows](docs/REPLAY.md) use 37 mapped observations across 38 dated views. The 20 listed companies have [25 distribution records](research/replay/distributions/README.md), with nine additional share-class rows. These are current-snapshot reconciliations. The [17 enforcement records](research/board/incidents/README.md) overlap some of the investigations. An eight-fact [parent electricity export](research/replay/xbrl/README.md) is WSE-transformed. These counts add no new legal coverage or demonstrated savings. [Checks and limits](runs/replay/README.md)

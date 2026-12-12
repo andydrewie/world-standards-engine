@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+command -v python3.12 >/dev/null || { echo "Install Python 3.12 first. 請先安裝 Python 3.12。" >&2; exit 1; }
+command -v lake >/dev/null || { echo "Install Elan from https://lean-lang.org/install/ · 請先安裝 Elan。" >&2; exit 1; }
+if [[ ! -x .venv/bin/python ]]; then python3.12 -m venv .venv; fi
+.venv/bin/python -c 'import sys; sys.exit(sys.version_info[:2] != (3,12))' || { echo "Use Python 3.12 for .venv · 請使用 Python 3.12 虛擬環境。" >&2; exit 1; }
+if ! .venv/bin/python - <<'PY'
+import importlib.metadata as m
+import sys
+assert sys.version_info[:2] == (3,12), "Use a Python 3.12 .venv / 請使用 Python 3.12 虛擬環境"
+for line in open("requirements.txt"):
+    name,version=line.strip().split("==")
+    try:
+        if m.version(name)!=version: sys.exit(1)
+    except m.PackageNotFoundError: sys.exit(1)
+PY
+then
+  .venv/bin/python -m pip install -r requirements.txt || { echo "Check package access. 請核對套件存取權。" >&2; exit 1; }
+fi
+lake build Wse wse-eval || { echo "Check lean-toolchain and Elan. 請檢查 Lean 版本與 Elan。" >&2; exit 1; }
+exec .venv/bin/python -m apps.scope.server "$@"

@@ -11,6 +11,7 @@ import gzip
 import shutil
 
 from adapters.xbrl import read_report
+from apps.published import pin_reader
 from wse.change_export import xbrl_zip
 from wse.portfolio import BASE, OPEN, CHANGE, WITHDRAW, CHALLENGES, assess, require
 from wse.portfolio_brief import brief
@@ -66,6 +67,7 @@ def copy_assets(directory):
     for f in (UI / "index.html", UI / "app.js", UI / "style.css", ART / "taiwan.svg", ART / "social.png"):
         shutil.copyfile(f, directory / f.name)
     (directory / ".nojekyll").touch()
+    pin_reader(directory, ["index.json"])
 
 
 def compile_site(directory, jobs):

@@ -2,6 +2,7 @@
 import argparse
 from datetime import date, timedelta
 from pathlib import Path
+from apps.published import pin_reader
 
 from wse.distributions import distributions
 from wse.records import ROOT, canonical, digest
@@ -57,6 +58,9 @@ def build(output):
     report = next(r for r in catalog["tsmc-recovery"]["records"] if r["ref"]=="continuity/tsmc-loss")
     put("cost.json",dict(report=report, loss=LOSS, incidents=list(incidents().values()),
                          reference=economics(LOSS,"0.01","0.05",100000000)))
+    pin_reader(target, [name for name in files if name.endswith((".json", ".zip"))])
+    for name in ("index.html", "published.js"):
+        files[name] = digest((target/name).read_bytes())
     (target/"sha256.json").write_bytes(canonical(files))
     print(f"{len(index)} cases · {sum(len(c['dates']) for c in index)} dated replays · {len(files)} checked files")
 

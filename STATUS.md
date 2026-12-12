@@ -4,6 +4,10 @@
 
 [Scoped question](research/replay/contract.md) · [Working queue](research/replay/queue.json) · [Frozen tests](tests/replay/challenges.md). Public evidence and conditional economics are separate from realized savings.
 
+[Decision replay](https://andydrewie.github.io/world-standards-engine/replay/) · [Use and evidence](docs/REPLAY.md) · [Verification](runs/replay/README.md) · [Manifest](runs/replay/manifest.json)
+
+Six historical windows, a 20-issuer distribution ledger, two electricity trajectories and a paired trial are implemented. All 16 frozen checks passed along with the separate regression suite. The five previously unexplained cash differences are reconciled. CTBC minutes and a real authorized comparison remain outstanding. Deployment and final-head CI receipts belong to the associated pull request.
+
 ## Proposal team · 12 December 2026
 
 [Open the exercise](https://andydrewie.github.io/world-standards-engine/prepare/) · [Use locally](docs/PREPARE.md) · [Scope](research/commitment/contract.md) · [Queue](research/commitment/queue.json) · [Verification](runs/commitment/README.md) · [Run manifest](runs/commitment/manifest.json)

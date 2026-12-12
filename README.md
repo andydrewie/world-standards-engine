@@ -2,6 +2,20 @@
 
 **What has to be true before we commit?** World Standards Engine helps a proposal team compare alternatives, test evidence and carry the exact decision into a later review.
 
+[**Replay a real decision**](https://andydrewie.github.io/world-standards-engine/replay/) · [**繁體中文**](https://andydrewie.github.io/world-standards-engine/replay/?lang=zh-Hant) · [Power planner](https://andydrewie.github.io/world-standards-engine/replay/#power) · [Cost test](https://andydrewie.github.io/world-standards-engine/replay/#cost) · [Method](docs/REPLAY.md)
+
+**5 August 2018.** TSMC has recovered about 80% of affected tools. A customer needs a firm date. Would you reconfirm every order? Pick a response before revealing what happened next.
+
+[![Rehearse an order commitment from dated public records and inspect the evidence each response needs.](runs/replay/visuals/decision-1440.png)](https://andydrewie.github.io/world-standards-engine/replay/)
+
+Six reconstructions separate what a public record supported at the time from later outcomes. A [separate ledger](https://andydrewie.github.io/world-standards-engine/replay/#dividends) reconciles 25 distribution records from 20 issuers. The companies are research subjects. Their internal deliberations, participation and savings attributable to WSE remain unknown.
+
+**What if electricity demand grows?** UMC's parent used 7.32% more electricity while market-based Scope 2 fell 4.03%. TSMC reported lower emissions per wafer layer while total market-based Scope 2 rose 1.58%. [Inspect both reporting boundaries](docs/REPLAY.md#growing-electricity-demand), change load and supply assumptions and download the [WSE-transformed parent XBRL](https://andydrewie.github.io/world-standards-engine/replay/umc-parent-xbrl.zip).
+
+先選擇當時的行動，再揭開後續證據。用電增加時，排放總量與強度可能同向或反向變化。[試算用電成長](https://andydrewie.github.io/world-standards-engine/replay/?lang=zh-Hant#power) · [查閱證據與限制](docs/REPLAY.md#操作重點) · [盲測流程](research/replay/trial/README.md)
+
+## Prepare a new decision
+
 [**Prepare a production decision**](https://andydrewie.github.io/world-standards-engine/prepare/) · [**繁體中文**](https://andydrewie.github.io/world-standards-engine/prepare/?lang=zh-Hant) · [Run locally](docs/PREPARE.md) · [Director brief](runs/commitment/meeting.txt) · [驗證與限制](runs/commitment/README.md)
 
 The buyer needs the first lot by 5 February. One plan is cheap but exceeds the working-time limit. Staging misses delivery by eleven days. A partner can finish with one day to spare, provided the buyer agrees and the evidence for the environmental extension holds. **These are research simulations.** The companies are reference cases. There is no evidence of participation, endorsement or authority to act.

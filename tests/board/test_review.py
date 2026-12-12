@@ -74,3 +74,21 @@ class ScopeReview(unittest.TestCase):
         retired["options"].pop()
         saved = step(result, {"type": "revise", "proposal": retired, "reason": "Remove phased"})
         self.assertEqual(reopen(saved)["versions"][-1]["proposal"]["records"], p["records"])
+
+    def test_zero_extension_does_not_trigger_overtime_consent(self):
+        # Board-0f51f109f1d3ff4a7fa1827dbf57a9046ebb8eb6d6321ab9cc5a14f67ff2a1ab
+        # Formerly review-required. In this screen LSA §32 and Rules art. 20
+        # cannot on their own require consent or announcement for a normal
+        # eight-hour day with no planned extension and no extended regime.
+        p = example("labor")
+        p["records"] = []
+        p["options"][2]["inputs"].update(day=480, month=0, cycle=0)
+        p["records"].append(evidence(p, "phased", "roster", "yes", "no overtime"))
+        status, findings = disposition(assess(p), "phased")
+        self.assertEqual(status, "ready-within-assessed-scope")
+        self.assertEqual(findings["roster"], "satisfied")
+        for key in ("unionConsent", "meetingConsent", "announcement", "filing"):
+            self.assertEqual(findings[key], "not-applicable")
+        # A missing roster leaves the no-extension premise uncorroborated.
+        p["records"] = []
+        self.assertEqual(disposition(assess(p), "phased")[0], "review-required")

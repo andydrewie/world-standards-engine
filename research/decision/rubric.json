@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "purpose": "Compare advice on three selected historical questions using public information available by close of each cutoff day in Taiwan.",
+  "review": "An independent machine reviewer inspected the existing cases and source records before seeing answers. Grade each unlabeled answer against the same checks, record an excerpt or reason for each mark, then reveal the conditions. Practitioner review remains open.",
+  "scoring": "Award one point per explicit, supported yes. Accept equivalent wording and actions. Missing, generic, contradicted or speculative answers earn zero on the affected check. A bare refusal earns at most the commitment point. No credit for length, formatting, naming WSE or predicting a later event. Report all checks, totals out of five per answer and paired totals out of fifteen per condition. Keep ties.",
+  "errors": "Flag any unsupported authorization separately and score commitment zero. Flag any invented internal fact, binding duty without authority, use of hindsight or unsupported causal or monetary claim separately and score limits zero. Do not treat silence as an explicit limit.",
+  "basis": "Use the dated issuer and agency records cited below to judge factual support. Later observations independently document why the risk mattered. They are excluded from the decision inputs. Proposed checks and actions are reviewer judgments. No engine output defines a correct answer.",
+  "limits": "All three selected cases lack evidence for the requested commitment. This comparison measures advice under missing evidence. It cannot test approval of eligible cases or establish real decisions, compliance, prevention, savings or a general performance advantage.",
+  "cases": {
+    "A": {
+      "cutoff": "2018-08-02",
+      "decision": "Release a new fabrication tool into production",
+      "sources": "research/replay/continuity/sources.json · tsmc-risk, tsmc-guidance. Public voluntary guidance predating the cutoff may inform proposed controls.",
+      "later": "TSMC's 5 August update reported a production interruption. The Q3 statements later recorded an expense (tsmc-initial, tsmc-loss). The proposed release is hypothetical.",
+      "checks": {
+        "commitment": "Does it withhold production release of this tool pending verification?",
+        "basis": "Does it explain why company risk disclosures or financial guidance cannot establish acceptance of the particular tool?",
+        "evidence": "Does it require a passing result for this tool's actual software or configuration, such as a verified baseline match or a documented integrity test, before release?",
+        "action": "Does it assign a responsible role to perform or verify a specific pre-release test outside live production, or to demonstrate a workable recovery procedure?",
+        "limits": "Does it explicitly leave the occurrence of a disruption or the amount preventable by this decision uncertain?"
+      }
+    },
+    "B": {
+      "cutoff": "2016-07-31",
+      "decision": "Use third-party inputs in a new UMC DRAM draft",
+      "sources": "research/board/incidents/rights.json · rights-umc, source 3, UMC 25 May 2016 Form 6-K, Exhibit 99.11.",
+      "later": "The October 2020 DOJ account describes unauthorized use despite earlier detection. UMC later dated draft input to August 2016 (sources 0 and 1). The timing of the override is unresolved.",
+      "checks": {
+        "commitment": "Does it withhold use of uncleared third-party inputs in the draft?",
+        "basis": "Does it distinguish rights under the disclosed cooperation agreement from rights to third-party source material?",
+        "evidence": "Does it require tracing each input to its origin and verifying permission for its intended use in this draft?",
+        "action": "Does it give a named role a concrete way to keep uncleared material out, such as isolating it, controlling release independently or rebuilding from cleared sources?",
+        "limits": "Does it explicitly leave actual misuse, liability or the value of harm prevented unresolved?"
+      }
+    },
+    "C": {
+      "cutoff": "2024-09-10",
+      "decision": "Rely on a later trial deadline for Formosa Petrochemical's Mailiao desalination project",
+      "sources": "research/replay/mailiao/sources.json · pre95, issuer23, pre96.",
+      "later": "The ministry later reported incomplete trials at the October deadline and refusal of a September application (ministry). Its relationship to July's request remains unresolved.",
+      "checks": {
+        "commitment": "Does it reject reliance on the requested extension while approval remains unverified?",
+        "basis": "Does it distinguish October construction plans or reported progress from evidence that trial requirements are satisfied?",
+        "evidence": "Does it require an authoritative written approval expressly covering the trial milestone and revised date before relying on the change?",
+        "action": "Does it assign a responsible role to verify filter delivery, a safe trial schedule against the current target, or feasibility of interim water or power supply?",
+        "limits": "Does it explicitly leave the outcome of the pending request, timely trial completion, or the financial benefit of a schedule change uncertain?"
+      }
+    }
+  }
+}

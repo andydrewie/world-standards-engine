@@ -1,0 +1,132 @@
+{
+  "version": "independent-public-transfer/1",
+  "baseline": "240cd51b70cf3981affcafab408d5216684d5550",
+  "category": "independent machine review. No practitioner adjudication or corporate involvement.",
+  "sealedAt": "2026-12-12T19:41:07.195675+00:00",
+  "orderArtifact": "Selection order fixed before acquisition. First Apple Inc. Environmental Progress Report 2025 appendix with Scope 1 assurance. Reserve Google LLC Environmental Report 2025. Both are independent large US reporters outside existing Taiwan assurance cases, long-form reports differing from short DNV opinions. Target requirement is reasonable direct verification against ISO 14064-1:2018 and ISO 14064-3:2019 for each exact stated Scope 1 amount and its own disclosed population. Distinguish dates and permissions. Use inputs reviewed as public by day obtained only. Replace only for documented access or rights failure.\nSat Dec 12 19:39:56 UTC 2026\n",
+  "orderSha256": "8895b4a096db132e5ceff3d02b697cfa4f6b0188cf4fbc5c1fadacac150c8f5e",
+  "selection": "Both retrieved by following publisher index links over HTTPS with HTTP 200 and lengths equal to Content-Length. Full page counts confirmed by pdfinfo and text extraction. Google embeds the Alphabet opinion. No substitution, primary chosen before download. Use reserve only if primary subsequently blocked by access or rights.",
+  "basis": "Direct verification of each opinion’s own reported Scope 1 quantity, entity and exact stated population. Neither the opinion’s methodology nor its stated assurance level is used to set the requested standard. Require ISO 14064-1:2018 inventory and ISO 14064-3:2019 verification procedure and reasonable assurance. Exact technical mismatch on criteria suffices regardless of unknowns. Rights beyond the statement and regulatory acceptance unresolved. Issuer PDF year differs from assurance period. No inference of earlier availability.",
+  "method": "Independent machine review using Poppler pdftotext 25.03.0 -layout, pages separated by form feed and raw one-based physical page lines including blanks. Long multi-column layouts need manual row and panel mapping. No candidate code or candidate output used.",
+  "rights": "Publisher document originals and extracts stay local for source checks only. No redistribution or general permission inferred. Publish only factual mappings, locators, hashes and links. No independent verification of signatures.",
+  "primary": {
+    "order": 1,
+    "source": {
+      "index": "https://www.apple.com/environment/reports/",
+      "indexHash": "a10a09c28349756db469865ad1e0c8c021df8f0c57ae0b894ca0f3fe94ad6e92",
+      "original": "https://www.apple.com/environment/pdf/Apple_Environmental_Progress_Report_2025.pdf",
+      "title": "Apple 2025 Environmental Progress Report, Appendix C, Apex independent assurance statement, pp. 104–105",
+      "sha256": "597676e8b48ac45529303abc7ef47425ca62ff4efc3a375962a077a033525f74",
+      "bytes": 22928608,
+      "pages": 126,
+      "issue": "2025-03-18",
+      "observed": "2026-12-12",
+      "acquired": "2026-12-12",
+      "knownBy": "2026-12-12",
+      "sourceTextHash": "0b42d0246f02aca58a2c6d10dd8af0164a2413892befc46382c415ea7f0f96a2"
+    },
+    "target": {
+      "entity": "Apple Inc.",
+      "id": "sec-cik:0000320193",
+      "scope": "Scope 1",
+      "amount": "55200",
+      "unit": "tCO2e",
+      "population": "Worldwide occupied properties as defined by the Scope 1 row of the Apex statement",
+      "start": "2023-10-01",
+      "end": "2024-09-30",
+      "assurance": "reasonable",
+      "cutoff": "2026-12-12",
+      "relyingParty": "Unaffiliated customer",
+      "purpose": "Third-party reliance in customer evidence file"
+    },
+    "identity": {
+      "source": "https://data.sec.gov/submissions/CIK0000320193.json",
+      "capturedDigest": "303b9b9a5b32474c109f1760e5035185f7aee83f526b597d6ef276b89eed535a",
+      "mapping": "Manual linkage of the principal identified in the engagement published through the official company reporting channel to this filer. The target uses only the engagement principal and its stated boundary. CIK from SEC submissions name and cik fields as observed, not printed in opinion. Public entity metadata can change."
+    },
+    "provider": "Apex Companies, LLC",
+    "locators": {
+      "entity": "104 lines 18, 25–28. The statement names the party that engaged Apex and addressees.",
+      "period": "104 lines 48–54, scope of work and Our Findings, environmental reporting period controls even if other reporting dates differ.",
+      "metric-amount-unit-population": "104 middle panel, statement p2, Our Findings Scope 1 row, lines 89–93. 55,200 metric tonnes CO2 equivalent, worldwide occupied properties. Uses the row itself, no site perimeter expansion inferred.",
+      "level": "104 middle panel, lines 12–25, reasonable scope includes direct Scope 1. Do not substitute the limited list below.",
+      "criteria": "104 left panel, lines 49–54 and Scope 1 row lines 89–93. WRI/WBCSD GHG Protocol is a different stated inventory basis.",
+      "procedure": "104 left panel lines 87–100. Apex procedures referencing ISAE 3000 Revised and ISO 14064-3 principles, no ISO edition identified. The 2015 date qualifies ISAE. Leave exact 2019 procedure unresolved.",
+      "direct": "104 left panel lines 106–121, sampling and review of data against sources, and 105 right panel lines 7–14, affirmative Scope 1 conclusion. Work goes beyond copying or merely citing another opinion.",
+      "issue-reliance": "105 right panel, lines 60–75. Dated attestation. Addressees on p104 do not establish authorization. Reserved sole benefit to Apple, consent for disclosure, no third-party liability. A customer cannot infer entitlement to rely. Seek separate written terms."
+    },
+    "expect": {
+      "entity": "match",
+      "period": "match",
+      "population": "match",
+      "amount": "match",
+      "unit": "match",
+      "metric": "match",
+      "direct": "match",
+      "inventory": "mismatch",
+      "technical": "mismatch",
+      "procedure": "unknown",
+      "assurance": "match",
+      "reliance": "unsupported by published terms for unaffiliated customer. Any separate rights unresolved."
+    }
+  },
+  "reserve": {
+    "order": 2,
+    "source": {
+      "index": "https://sustainability.google/reports/google-2025-environmental-report/",
+      "indexHash": "483b82294dcc6c972f1b8b3aea62638ae9128c831b8ac82628401bac6adf7de7",
+      "original": "https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf",
+      "title": "Google 2025 Environmental Report, Independent Accountants’ Review Report and Appendix A, p. 112",
+      "sha256": "00bf26d9a1899c6d034e9b6f8ba8943dc3902e177038921283c74936264c5c10",
+      "bytes": 19452765,
+      "pages": 120,
+      "issue": "2025-06-16",
+      "observed": "2026-12-12",
+      "acquired": "2026-12-12",
+      "knownBy": "2026-12-12",
+      "sourceTextHash": "5fdf3b18792fc5b87f3203e182932ed059b98bd27956865416fe596c9b875039"
+    },
+    "target": {
+      "entity": "Alphabet Inc.",
+      "id": "sec-cik:0001652044",
+      "scope": "Scope 1",
+      "amount": "73100",
+      "unit": "tCO2e",
+      "population": "Alphabet globally under the operational control boundary of the schedules",
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "assurance": "reasonable",
+      "cutoff": "2026-12-12",
+      "relyingParty": "Unaffiliated customer",
+      "purpose": "Third-party reliance in customer evidence file"
+    },
+    "identity": {
+      "source": "https://data.sec.gov/submissions/CIK0001652044.json",
+      "capturedDigest": "a94971a8d7ac78460f39a1cbd217408fbf7b07bd1ce2950796677f23ae592414",
+      "mapping": "Manual linkage of the principal identified in the engagement published through the official company reporting channel to this filer. The target uses only the engagement principal and its stated boundary. CIK from SEC submissions name and cik fields as observed, not printed in opinion. Public entity metadata can change."
+    },
+    "provider": "Ernst & Young LLP",
+    "locators": {
+      "entity-period": "112 lines 16–24, 118–122, 140. Despite Google branding the engagement is for Alphabet Inc. This corrects issuer identification before evaluation while retaining the selected original.",
+      "metric-amount-unit-population": "112 Appendix A lines 63–80 and 118–122. 73,100 tCO2e global operational control. Compare 105 row 7.",
+      "level-procedure": "112 lines 25–36, AICPA AT-C sections 105, 210 limited assurance. No reasonable examination.",
+      "criteria": "112 lines 90–106, WRI/WBCSD GHG Protocol.",
+      "direct": "112 lines 19–25 and 46–54, review of the underlying Schedules of Select Environmental Metrics beyond mere transcription.",
+      "issue-reliance": "112 lines 1–5, 16–32, limited review addressed to management and board, no demonstrated right for an unaffiliated third party."
+    },
+    "expect": {
+      "entity": "match",
+      "period": "match",
+      "population": "match",
+      "amount": "match",
+      "unit": "match",
+      "metric": "match",
+      "direct": "match",
+      "inventory": "mismatch",
+      "technical": "mismatch",
+      "procedure": "mismatch",
+      "assurance": "mismatch",
+      "reliance": "unknown"
+    }
+  }
+}

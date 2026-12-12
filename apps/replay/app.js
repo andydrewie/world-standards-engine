@@ -13,15 +13,27 @@ const pages = {replay:["Decision replay","決策回放"],cost:["Cost test","成�
 const labels = {"ready-within-assessed-scope":["Supported in scope","範圍內有佐證"],"review-required":["Needs review","待審查"],"blocked-under-assessed-rules":["Fails this check","未通過此項查核"]};
 const states = {yes:["Supported","有佐證"],no:["Contrary evidence","有反證"],conflict:["Conflict","互相衝突"],unknown:["Unverified","未核實"]};
 const kinds = {signal:["Signal","線索"],action:["Disclosed action","已揭露行動"],outcome:["Outcome","結果"],correction:["Revision","更新"]};
-const root = "https://github.com/andydrewie/world-standards-engine/blob/main/";
+const root = "https://github.com/andydrewie/world-standards-engine/blob/240cd51b70cf3981affcafab408d5216684d5550/";
 const navLink = (href,label) => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)} →</a>`;
 const ref = (where,label) => navLink(root+"research/replay/"+where,label);
 const dates = d => new Intl.DateTimeFormat(zh?"zh-TW":"en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}).format(new Date(d));
-const get = async file => {
-  const r=await fetch(file);
-  if(!r.ok) throw Error(file);
-  return await r.json();
-};
+const get = file => published.json(file);
+// Verify the exact downloaded bytes too. A file can change after rendering.
+host.addEventListener("click", async event => {
+  const link=event.target.closest("a[download]");
+  if(!link)return;
+  event.preventDefault();
+  const tag=generation;
+  try {
+    await published.download(link.getAttribute("href"));
+    if(tag===generation)$("#downloadError").hidden=true;
+  } catch {
+    if(tag===generation){
+      $("#downloadError").hidden=false;
+      $("#downloadError").textContent=t("Could not verify the download. Reload to retry.","無法核對下載檔案，請重新載入。");
+    }
+  }
+});
 let catalog, generation=0;
 const calls = new Map();
 let selected, filename;
@@ -32,7 +44,7 @@ function chrome(page){
   $("#lang").textContent=t("繁體中文","English");
   $("nav").innerHTML=Object.entries(pages).map(([id,title])=>`<a href="#${id}" ${id===page?'aria-current="page"':""}>${l(title)}</a>`).join("");
   $("footer").innerHTML=`<div>${t("Public research · No issuer participation or authority to act established.","公開研究 · 未證實企業參與，無執行授權。")}</div>
-  <div>${navLink(root+"docs/REPLAY.md",t("Method & limits","方法及限制"))} · ${navLink(root+"research/replay/trial/README.md",t("Run a blind review","盲測方法"))} · <a href="../prepare/">${t("Prepare a proposal","準備提案")} →</a></div>`;
+  <div>${navLink(root+"docs/REPLAY.md",t("Method & limits","方法及限制"))} · ${navLink(root+"research/replay/trial/README.md",t("Run a blind review","盲測方法"))} · <a href="../prepare/?lang=${zh?"zh-Hant":"en"}">${t("Prepare a proposal","準備提案")} →</a></div>`;
 }
 const note = (label,content) => `<div class="note"><strong>${label}</strong> ${content}</div>`;
 const stamp = (k,title,subtitle) => `<section class="cover"><div class="kicker">${k}</div><h1>${title}</h1><p>${subtitle}</p></section>`;
@@ -254,6 +266,7 @@ function ledger(rows){
 async function render(){
   const tag=++generation, page=pageName();
   chrome(page);
+  $("#downloadError").hidden=true;
   host.oninput=host.onchange=null;
   host.setAttribute("aria-busy","true");
   try {
@@ -273,7 +286,7 @@ async function render(){
       ({cost,power,dividends:ledger})[page](d);
     }
   }catch(e){
-    if(tag===generation)host.textContent=t("Record unavailable. Reload to try again.","無法取得紀錄，請重新載入。");
+    if(tag===generation)host.textContent=t("Could not open or verify this record. Reload to retry.","無法取得或核對紀錄，請重新載入。");
     console.error(e);
   }finally{
     if(tag===generation)host.setAttribute("aria-busy","false");

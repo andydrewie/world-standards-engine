@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 from playwright.sync_api import expect, sync_playwright
 
-from apps.commitment.server import Handler
+from apps.commitment.server import Handler, packet
 from tests.board.check_ui import Reader, Quiet, activate, capture, download, input_values, serve
 from tests.explorer.check import ROOT, matches, no_overflow, screenshot
 from wse.board_brief import WORDS
@@ -116,6 +116,18 @@ def review(page, mobile, shots, label, examples, language):
         expect(page.locator("#room")).to_have_attribute("data-head", examples[0]["head"])
         expect(page.locator('[data-stage="0"]')).to_have_attribute("aria-pressed", "true")
         page.unroute("**/3.json")
+        # A successful response can be a perfectly valid packet for a different stage.
+        page.route("**/3.json", lambda r: r.fulfill(status=200, body=canonical(packet(examples[0]))))
+        activate(page.locator('[data-stage="3"]'))
+        expect(page.locator("#error")).to_contain_text("verify")
+        expect(page.locator("#room")).to_have_attribute("data-head", examples[0]["head"])
+        expect(page.locator('[data-stage="0"]')).to_have_attribute("aria-pressed", "true")
+        page.unroute("**/3.json")
+        page.route("**/0.zip", lambda r: r.fulfill(status=200, body=b"stale report"))
+        activate(page.locator("#xbrl"))
+        expect(page.locator("#error")).to_contain_text("XBRL")
+        page.unroute("**/0.zip")
+        exports(page, language, examples[0])
     for i in (1, 2, 3, 4):
         select(page, "stage", i, mobile)
         expect(page.locator("#room")).to_have_attribute("data-head", examples[i]["head"])
@@ -236,6 +248,7 @@ def exercise(browser, url, local, mobile, shots, examples):
         compare(page, mobile, shots, label, examples[0])
         if local:
             revise(page, mobile, shots, label, examples[0], language)
+            matches(set(posts), {url + "step", url + "report"}, "Endpoints follow the mounted room")
         else:
             review(page, mobile, shots, label, examples, language)
             matches(posts, [], "Public reader makes no submissions")
@@ -265,7 +278,7 @@ def main():
                     exercise(browser, args.hosted, False, mobile, args.screenshots, examples)
                 else:
                     with serve(Workspace) as url:
-                        exercise(browser, url, True, mobile, args.screenshots, examples)
+                        exercise(browser, url + ("prepare/" if mobile else ""), True, mobile, args.screenshots, examples)
                     with serve(partial(Reader, directory=str(args.site.resolve()))) as url:
                         exercise(browser, url, False, mobile, args.screenshots, examples)
         finally:

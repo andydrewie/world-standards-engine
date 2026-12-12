@@ -85,3 +85,13 @@ python -m apps.replay.build --output "$portfolio_dir/replay-site"
 python -m tests.replay.history "$portfolio_dir/replay-site"
 python -m tests.replay.check_ui --site "$portfolio_dir/replay-site" "$@"
 python -m docs.media.landing.render --check
+
+# Scope 1 review. Frozen public expectations, native input, original scale, history, CLI and XBRL.
+python -m unittest discover -s tests/scope -v
+python -m research.scope.effort.compare | cmp - research/scope/effort/comparison.json
+python -m docs.media.scope.render --check
+python -m operations.review_site --portfolio "$portfolio_dir/site" --output "$portfolio_dir/combined"
+python -m tests.commitment.check_public --site "$portfolio_dir/combined"
+python -m tests.scope.check_ui --site "$portfolio_dir/combined"
+python -m tests.scope.check_portable --site "$portfolio_dir/combined"
+python -m operations.review_archive --site "$portfolio_dir/combined" --output "$portfolio_dir/site.zip"

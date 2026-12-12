@@ -4,10 +4,12 @@
 
 ## Find the reviewed revision
 
+For the [Scope 1 review candidate](SCOPE.md), check out [PR #8](https://github.com/andydrewie/world-standards-engine/pull/8) and run `./scripts/review`. [Release receipts](../runs/scope/README.md) identify the implementation and prepared files. Public Pages continues to serve the preceding release until a separate publication decision.
+
 [Decision replay](REPLAY.md) shipped in [PR #6](https://github.com/andydrewie/world-standards-engine/pull/6) after [proposal preparation](PREPARE.md) in [PR #5](https://github.com/andydrewie/world-standards-engine/pull/5). The [decision room](BOARD.md) is reviewed in [PR #4](https://github.com/andydrewie/world-standards-engine/pull/4). [Taiwan 20](https://github.com/andydrewie/world-standards-engine/pull/3) remains available. The [first](https://github.com/andydrewie/world-standards-engine/pull/1) and [second](https://github.com/andydrewie/world-standards-engine/pull/2) implementation PRs were merged in order. The default branch is main. Verify the commit and CI link in the current PR or [status](../STATUS.md) when reproducing a particular run.
 
 ~~~sh
-gh pr view 6 --repo andydrewie/world-standards-engine --json headRefOid,baseRefName,mergeCommit,statusCheckRollup,url
+gh pr view 8 --repo andydrewie/world-standards-engine --json headRefOid,baseRefName,mergeCommit,statusCheckRollup,url
 ~~~
 
 ## Run a reviewed checkout
@@ -47,6 +49,8 @@ python -m apps.explorer.server --host 127.0.0.1 --port 3000
 Use the scoped rerun commands to see how changed permit evidence or an assurance reporting period changes a Lean finding and its decision brief. [Facility and assurance examples](RUNTIME.md#taiwan-scoped-reruns)
 
 ## Processor and test modes
+
+Scope 1 uses Arelle for fresh WSE assertions and projections, including negative controls. [Native checks](../research/scope/extraction.md) and [independent transfer](../research/scope/transfer/README.md) describe permission-dependent original documents. Ordinary CI uses redistributable fixtures and public summaries.
 
 See the [four-filing guide](../cases/tw20/filings/README.md) for separate permission-dependent original-file validation. Standard CI verifies the pinned extracts, both new revenue uses and all four document bindings. Real issuer originals remain outside the public tree.
 

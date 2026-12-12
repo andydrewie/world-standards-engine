@@ -1,6 +1,6 @@
 /** Research only. No historical finding is converted into a proposal record. */
 const sessions = new WeakMap();
-const repo = "https://github.com/andydrewie/world-standards-engine/blob/main/";
+const repo = "https://github.com/andydrewie/world-standards-engine/blob/240cd51b70cf3981affcafab408d5216684d5550/";
 
 function node(tag, cls, ...children) {
   const el = document.createElement(tag);

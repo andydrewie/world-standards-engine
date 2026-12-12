@@ -1,23 +1,47 @@
 # World Standards Engine
 
-Test a proposal against laws, standards, contracts and policies before you commit. Compare alternatives and revisit decisions when the evidence changes.
+**Does this opinion support your Scope 1 figure?** Reporting teams can check a claim against a PDF or excerpt on their own computer and export a brief with the exact passages, gaps and next steps.
 
-[**Replay →**](https://andydrewie.github.io/world-standards-engine/replay/) · [Run locally](#run-the-engine) · [繁體中文](README.zh-Hant.md)
+[**Review Scope 1 evidence locally →**](#run-the-engine) · [Try the prepared example ↓](runs/scope/review.zip?raw=true) · [繁體中文](README.zh-Hant.md)
 
-<p>
-<a href="https://andydrewie.github.io/world-standards-engine/replay/">
-  <picture>
-    <source media="(max-width: 700px)" srcset="docs/media/landing/decision-en-small.svg">
-    <img src="docs/media/landing/decision-en.svg" width="100%" alt="TSMC delivery rehearsal. On 19 July a lot review had support. On 5 August a provisional estimate also gained support. Reconfirming every order still required review on 6 August.">
-  </picture>
-</a>
-</p>
+**One extra site changes the answer.** DNV’s opinion covers the sites in Annex A. For a wider claim, get evidence for the extra site or correct the request. The tonnes alone cannot settle it.
+
+<picture>
+  <source media="(max-width: 599px)" srcset="docs/media/scope/decision-en-small.svg">
+  <img src="docs/media/scope/decision-en.svg" width="100%" alt="TSMC reported Scope 1 of 2,196,516 tCO₂e for 2025 in the DNV opinion. Adding a hypothetical site breaks the population match. Returning to Annex A restores technical fit. A simulated withdrawal removes support. Reliance stays unresolved.">
+</picture>
+
+Unzip the [interactive example](runs/scope/review.zip?raw=true) and open `index.html`. Select **Correct to Annex A**. Only the population comparison changes. The second document still excludes direct greenhouse gas verification. **Withdraw opinion** simulates losing the first document’s support. Both earlier records remain available.
+
+## Run the engine
+
+From this checkout with Python 3.12, Bash and [Elan](https://lean-lang.org/install/), start a blank review.
+
+~~~sh
+./scripts/review
+~~~
+
+Open [127.0.0.1:8765](http://127.0.0.1:8765/). Bring an exact claim or a [WSE xBRL-JSON assertion](adapters/scope_xbrl/example.json). Add permitted evidence, check the proposed fields beside their passages and explain the identity and site mappings. Save a brief, replayable JSON and validated XBRL. **Keep an export.** Browser storage is local and unencrypted. Packets contain document text.
+
+[Walk through a fresh review](docs/SCOPE.md) · [Original brief](runs/scope/sample/training-1-en.txt) · [After withdrawal](runs/scope/sample/training-2-en.txt) · [Setup and tests](docs/REPOSITORY_SETUP.md#processor-and-test-modes)
+
+## Check the finding
+
+The **12 December 2026 UTC** candidate compares the [1 October 2026 DNV opinion](https://esg.tsmc.com/file/public/ISO14064_TSMC_2025%281%29.pdf) with a request for its **own FY2025** Scope 1 assertion at reasonable assurance. The extra site and withdrawal are fictional. The [source investigation](cases/investigations/assurance-ethics-tw-evidence-fit/README.md) distinguishes the opinion from assurance of the broader sustainability report.
+
+- [The policy](research/scope/interface.md) compares eleven facets of **one document at a time**, including ISO 14064-1:2018 inventory criteria and ISO 14064-3:2019 procedure. An exact technical match leaves reliance unresolved. Ask the engagement owner to confirm rights for your use.
+- [Lean](engine/Wse/Targets.lean) checks that an unknown required expression cannot satisfy a rule. [Python](wse/scope.py) maps reviewed passages, calculates exact quantities and replays the history. [Arelle](adapters/scope_xbrl/README.md) validates the WSE XBRL exchanges. These checks cannot establish source authenticity, actual emissions, legal eligibility or full ISO conformity.
+- [Independent machine review](research/scope/transfer/README.md) found a material inventory-criteria mismatch in a previously unseen opinion. Twelve fields needed manual entry. A worksheet, a cited model review and WSE [found the same five warnings](research/scope/effort/README.md). Human time remains unmeasured.
+
+[Candidate and release checks](runs/scope/README.md) · [Review PR #8](https://github.com/andydrewie/world-standards-engine/pull/8) · [Earlier public site](https://andydrewie.github.io/world-standards-engine/)
+
+## Historical example · Could we promise a delivery date?
 
 **5 August 2018.** TSMC reported that about 80% of affected tools had recovered. Imagine a customer asks for a firm date. What can you promise?
 
 You can draft a provisional update. A firm date still needs a match between the affected lots, qualified capacity and customer terms. In the [replay](https://andydrewie.github.io/world-standards-engine/replay/), choose **Next date**. A better revenue outlook leaves that answer unchanged.
 
-## Check the finding
+### From announcement to proof
 
 Inspired by [Lean U.S. Law](https://github.com/lexifina/lean-us-law), WSE makes the path from a source to a result inspectable. Here is what each step establishes.
 
@@ -49,21 +73,7 @@ Compare annual changes within each reporting boundary. The figures cannot establ
 - **[Review a committee decision](https://andydrewie.github.io/world-standards-engine/board/#labor)** · Challenge a roster, environmental deadline, outsourcing plan, bank limit or technology license. [Five decision models](docs/BOARD.md)
 - **[Explore 20 Taiwan issuers](https://andydrewie.github.io/world-standards-engine/#2330-tool-review)** · Try 40 worked decisions or reconcile [25 reported distributions](https://andydrewie.github.io/world-standards-engine/replay/#dividends). [Coverage](COVERAGE.md)
 
-## Run the engine
-
-From a checkout with Python 3.12 and [Elan](https://lean-lang.org/install/), reproduce the opening decision. The command returns the dated evidence, modeled requirements and Lean results as JSON.
-
-~~~sh
-python3.12 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements.txt
-lake build Wse wse-eval wse-evidence
-python -m wse.retrospective at tsmc-recovery 2018-08-05
-~~~
-
-Change the date to `2018-08-06` and compare `claims.estimate.currentIds`. To test a new proposal, [start the local evaluator](docs/PREPARE.md). The public readers serve prepared assessments. Use synthetic inputs locally.
-
-[Full verification](docs/REPOSITORY_SETUP.md#processor-and-test-modes) · [Reproduce all six histories](docs/REPLAY.md) · [Run a blind comparison](research/replay/trial/README.md)
+[Reproduce all six histories](docs/REPLAY.md)
 
 ## Scope and limits
 

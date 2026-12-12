@@ -1,0 +1,113 @@
+{
+  "version": "product-evidence/1",
+  "source": "phone-per",
+  "model": "iPhone 17",
+  "region": "US",
+  "storageGB": "256",
+  "introduced": "2025-09-09",
+  "estimateBasis": "Launch configuration, device, all components, in-box accessories and packaging.",
+  "kgCO2e": "55",
+  "useYears": "3",
+  "shares": {
+    "materialsProcess": "23%",
+    "productionElectricity": "53%",
+    "renewableEnergy": "1%",
+    "charging": "18%",
+    "transport": "4%",
+    "endOfLife": "<1%"
+  },
+  "shareBasis": "Apple chart p. 2. Rounded labels retained as printed. End of life is a bound. Do not normalize.",
+  "otherConfiguration": {
+    "storageGB": "512",
+    "kgCO2e": "61",
+    "shares": null
+  },
+  "deviceRecycledMass": {
+    "share": "30%",
+    "excluded": [
+      "packaging",
+      "in-box accessories"
+    ]
+  },
+  "selectedRecycledShares": {
+    "enclosureAluminum": "85%",
+    "batteryCobalt": "100%",
+    "batteryLithium": "95%",
+    "magnetRareEarths": "100%"
+  },
+  "manufacturingElectricity": {
+    "headlineSupplierRenewableProjects": "35%",
+    "method": "p. 5 note 2 describes an estimate using prior fiscal year program procurement and supplier allocations at launch. No supplier kWh assigned to this order."
+  },
+  "packaging": {
+    "scope": "US retail package by weight",
+    "fiberBased": "100%",
+    "excluded": [
+      "adhesives",
+      "inks",
+      "coatings"
+    ],
+    "weightExclusionIsSubstanceExemption": false
+  },
+  "palletComparison": {
+    "additionalUnitsPerTripHeadline": "35%",
+    "reference": "iPhone 16",
+    "unitsPerBox": "10",
+    "differentSavings": [
+      "Andorra",
+      "Canada",
+      "Cyprus",
+      "Greece",
+      "Italy",
+      "Portugal",
+      "South Korea",
+      "Spain",
+      "Switzerland",
+      "US"
+    ],
+    "USIncrease": null
+  },
+  "boundary": {
+    "production": "Includes raw material and component movements and packaging production.",
+    "transport": "Finished goods and packaging by ground, air and sea from the manufacturing site to regional hubs and customers.",
+    "use": "Charging estimate with regional grid assumptions.",
+    "endOfLife": "Collection hubs to recycling centers and energy for separation and shredding."
+  },
+  "locators": {
+    "configuration": "pp. 1–2, p. 5 table and note 4",
+    "shares": "p. 2, left chart and legend",
+    "materials": "p. 2, right panel and p. 5 note 1",
+    "manufacturingElectricity": "pp. 1–2 and p. 5 note 2",
+    "packaging": "p. 3 and p. 5 notes 3, 5",
+    "boundary": "p. 4 definitions"
+  },
+  "acquisition": {
+    "phone-per": {
+      "retrievedUtc": "2026-12-12T23:15:38Z",
+      "bytes": 2932601,
+      "pages": 5
+    },
+    "phone-rss": {
+      "retrievedUtc": "2026-12-12T23:16:52Z",
+      "bytes": 4747241,
+      "pages": 44
+    },
+    "phone-launch": {
+      "retrievedUtc": "2026-12-12T23:16:38Z",
+      "bytes": 256941
+    },
+    "phone-taiwan": {
+      "retrievedUtc": "2026-12-12T23:17:54Z",
+      "bytes": 249120
+    },
+    "phone-retail": {
+      "retrievedUtc": "2026-12-12T23:16:21Z",
+      "bytes": 491728
+    },
+    "phone-recovery": {
+      "retrievedUtc": "2026-12-12T23:17:54Z",
+      "bytes": 4187628,
+      "pages": 10
+    }
+  }
+}

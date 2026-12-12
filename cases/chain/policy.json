@@ -1,0 +1,608 @@
+{
+  "version": "supply-review/1",
+  "asOf": "2026-12-12",
+  "name": [
+    "Supplier change review",
+    "供應變更審查"
+  ],
+  "checks": [
+    {
+      "id": "terms",
+      "stage": "build",
+      "bind": [],
+      "sources": [
+        "make-code",
+        "make-tier"
+      ],
+      "basis": "scope",
+      "owner": [
+        "Buyer and legal",
+        "採購與法務"
+      ],
+      "name": [
+        "Order and applicable terms",
+        "訂單與適用條款"
+      ],
+      "ask": [
+        "Confirm the order, site, governing editions, buyer instructions, required flow-downs, exclusions and actual authority. Record the applicable terms at each tier.",
+        "核對訂單、廠區、適用版本、客戶指示、逐層傳遞條款、排除範圍及權限，並按層記錄。"
+      ]
+    },
+    {
+      "id": "origin",
+      "stage": "ore",
+      "bind": [
+        "feed"
+      ],
+      "sources": [
+        "up-apple-code",
+        "up-apple-sd"
+      ],
+      "basis": "review",
+      "owner": [
+        "Responsible sourcing",
+        "責任採購"
+      ],
+      "name": [
+        "Material origin",
+        "材料來源"
+      ],
+      "ask": [
+        "Trace the lot to extraction or recovery. Check chain of custody, risk assessment and remediation without recording worker identities.",
+        "追溯批次至開採或回收來源。檢查保管鏈、風險評估與改善紀錄，勿記錄個別勞工身分。"
+      ]
+    },
+    {
+      "id": "processor",
+      "stage": "refine",
+      "bind": [
+        "feed",
+        "processor"
+      ],
+      "sources": [
+        "up-apple-code",
+        "phone-rss"
+      ],
+      "basis": "review",
+      "owner": [
+        "Supplier quality",
+        "供應商品質"
+      ],
+      "name": [
+        "Processor and custody",
+        "加工廠與保管鏈"
+      ],
+      "ask": [
+        "Match the actual processor, transfer records, due diligence and change notice to this input. A public list cannot identify this lot.",
+        "核對實際加工廠、移交紀錄、盡職調查與變更通知。公開名單無法識別此批次。"
+      ]
+    },
+    {
+      "id": "part",
+      "stage": "parts",
+      "bind": [
+        "feed",
+        "processor"
+      ],
+      "sources": [
+        "make-code",
+        "make-tier"
+      ],
+      "basis": "review",
+      "owner": [
+        "Component engineering",
+        "零件工程"
+      ],
+      "name": [
+        "Component approval",
+        "零件認可"
+      ],
+      "ask": [
+        "Reconcile the material lot to the part revision, test results, customer conditions and purchase order. Confirm each applicable subcontractor accepted the terms.",
+        "確認批次與零件版次、測試、客戶條件及訂單一致，並確認適用的分包商接受條款。"
+      ]
+    },
+    {
+      "id": "tool",
+      "stage": "build",
+      "bind": [
+        "equipment"
+      ],
+      "sources": [
+        "make-tier"
+      ],
+      "basis": "review",
+      "owner": [
+        "Plant engineering",
+        "廠務工程"
+      ],
+      "name": [
+        "Line and equipment",
+        "產線與設備"
+      ],
+      "ask": [
+        "Verify the installed configuration, equipment safety and cybersecurity acceptance against the applicable site and buyer requirements.",
+        "依廠區及買方適用要求，核對安裝組態、設備安全與資安驗收。"
+      ]
+    },
+    {
+      "id": "power",
+      "stage": "build",
+      "bind": [
+        "equipment"
+      ],
+      "sources": [
+        "make-code"
+      ],
+      "basis": "review",
+      "owner": [
+        "Energy procurement",
+        "能源採購"
+      ],
+      "name": [
+        "Manufacturing inventory",
+        "製造盤查"
+      ],
+      "ask": [
+        "Reconcile the operations, meter allocation and eligible supply for this order and period. Retain the separate electricity review where required.",
+        "核對此訂單及期間的作業、電表分攤與合格供電。如有需要另存用電審查。"
+      ]
+    },
+    {
+      "id": "pack",
+      "stage": "sell",
+      "bind": [
+        "pack"
+      ],
+      "sources": [
+        "phone-per"
+      ],
+      "basis": "method",
+      "owner": [
+        "Packaging lead",
+        "包裝主管"
+      ],
+      "name": [
+        "US retail fiber calculation",
+        "美國零售包裝纖維計算"
+      ],
+      "ask": [
+        "Verify the in-scope retail packaging weights under note 5. Exclude adhesives, inks and coatings only for this calculation. Check buyer-specific fiber sourcing separately.",
+        "依註 5 核對零售包裝重量。僅此計算排除黏著劑、油墨及塗層。另查買方纖維採購條件。"
+      ]
+    },
+    {
+      "id": "formula",
+      "stage": "build",
+      "bind": [
+        "adhesive",
+        "pack"
+      ],
+      "sources": [
+        "phone-rss"
+      ],
+      "basis": "buyer",
+      "owner": [
+        "Materials engineer",
+        "材料工程師"
+      ],
+      "name": [
+        "Wet and cured materials",
+        "濕配方與固化材料"
+      ],
+      "ask": [
+        "Assess both the wet formulation and the final homogeneous material under RSS §§3–4. Check disclosure requirements and any substitution assessment.",
+        "依 RSS 第 3、4 節分別審查濕配方與最終均質材料。檢查揭露及替代評估要求。"
+      ]
+    },
+    {
+      "id": "notice",
+      "stage": "build",
+      "bind": [
+        "adhesive",
+        "pack"
+      ],
+      "sources": [
+        "phone-rss"
+      ],
+      "basis": "buyer",
+      "owner": [
+        "Supplier lead",
+        "供應商主管"
+      ],
+      "name": [
+        "Change notification",
+        "變更通知"
+      ],
+      "ask": [
+        "Confirm the reason and scope went to the supply manager and environmental team before modification under RSS §6.1.",
+        "依 RSS 第 6.1 節確認修改前已向供應經理與環境團隊說明原因及範圍。"
+      ]
+    },
+    {
+      "id": "test",
+      "stage": "build",
+      "bind": [
+        "adhesive",
+        "pack"
+      ],
+      "sources": [
+        "phone-rss"
+      ],
+      "basis": "buyer",
+      "owner": [
+        "Laboratory reviewer",
+        "實驗室審查員"
+      ],
+      "name": [
+        "Test reports",
+        "測試報告"
+      ],
+      "ask": [
+        "Check RSS §9 reports for this formulation and use. Verify age at submission, methods, laboratory accreditation and unaltered originals. Exclude XRF-based reports as compliance evidence.",
+        "依 RSS 第 9 節核對配方與用途的測試報告，確認提交時效、方法、實驗室認證及原件。不得將 XRF 檢測報告作為合規證明。"
+      ]
+    },
+    {
+      "id": "consent",
+      "stage": "build",
+      "bind": [
+        "adhesive",
+        "pack"
+      ],
+      "sources": [
+        "phone-rss"
+      ],
+      "basis": "buyer",
+      "owner": [
+        "Account lead",
+        "客戶主管"
+      ],
+      "name": [
+        "Prior written consent",
+        "事前書面同意"
+      ],
+      "ask": [
+        "Obtain the buyer’s prior written consent to this specific post-qualification change under RSS §6.1. A submitted notice cannot establish consent.",
+        "依 RSS 第 6.1 節取得買方對此認可後變更的事前書面同意。已通知無法證明已獲准。"
+      ]
+    },
+    {
+      "id": "lane",
+      "stage": "ship",
+      "bind": [
+        "lane"
+      ],
+      "sources": [
+        "move-epr"
+      ],
+      "basis": "review",
+      "owner": [
+        "Logistics",
+        "物流主管"
+      ],
+      "name": [
+        "Carrier and route",
+        "承運人與路線"
+      ],
+      "ask": [
+        "Confirm the booked carrier, handoffs and dispatch authority for this route, load and destination. Request the transport record for each leg.",
+        "核對路線、貨載與目的地的訂艙承運人、交接與發運權限，逐段取得運輸紀錄。"
+      ]
+    },
+    {
+      "id": "arrival",
+      "stage": "sell",
+      "bind": [
+        "lane",
+        "days"
+      ],
+      "sources": [
+        "move-epr"
+      ],
+      "basis": "review",
+      "owner": [
+        "Distribution",
+        "配送主管"
+      ],
+      "name": [
+        "Delivery window",
+        "交貨時段"
+      ],
+      "ask": [
+        "Reconfirm the receiving channel, promised window and any service amendments with the buyer. Transit days alone cannot prove delivery.",
+        "與買方重新確認收貨通路、承諾時段及服務變更。運送天數不能證明交貨。"
+      ]
+    },
+    {
+      "id": "transport",
+      "stage": "ship",
+      "bind": [
+        "lane",
+        "factors"
+      ],
+      "sources": [
+        "freight-ghg4",
+        "freight-ghg9"
+      ],
+      "basis": "method",
+      "owner": [
+        "Carbon accounting",
+        "碳會計"
+      ],
+      "name": [
+        "Freight inventory",
+        "貨運盤查"
+      ],
+      "ask": [
+        "Check mode, mass, legs, compatible factor boundaries and omissions. Establish purchaser, sale point and control before classifying corporate emissions.",
+        "核對運具、重量、運段、係數邊界及遺漏。分類企業排放前，須先確立採購人、銷售時點及控制權。"
+      ]
+    },
+    {
+      "id": "life",
+      "stage": "use",
+      "bind": [
+        "service"
+      ],
+      "sources": [
+        "phone-per"
+      ],
+      "basis": "method",
+      "owner": [
+        "Product analyst",
+        "產品分析"
+      ],
+      "name": [
+        "Use and recovery model",
+        "使用與回收模型"
+      ],
+      "ask": [
+        "Check the geography, use years, charging assumptions, treatment and allocation for the specified configuration. Keep actuals separate from modeled data.",
+        "核對此組態的地區、使用年數、充電假設、處理及分攤方式。實測與模型資料須分列。"
+      ]
+    },
+    {
+      "id": "claim",
+      "stage": "sell",
+      "bind": [
+        "feed",
+        "processor",
+        "equipment",
+        "pack",
+        "adhesive",
+        "lane",
+        "factors",
+        "service"
+      ],
+      "sources": [
+        "phone-per"
+      ],
+      "basis": "review",
+      "owner": [
+        "Disclosure lead",
+        "揭露主管"
+      ],
+      "name": [
+        "Revised product estimate",
+        "修訂產品估算"
+      ],
+      "ask": [
+        "Reconcile the new product model including manufacturing, transport, use and end of life. Avoid double counting a route and a lifecycle allocation. Check release rights separately.",
+        "重新核對製造、運輸、使用與生命終期模型，避免運段與生命週期分攤重複計入。另查發布權限。"
+      ]
+    },
+    {
+      "id": "collection",
+      "stage": "recover",
+      "bind": [
+        "service"
+      ],
+      "sources": [
+        "move-epr"
+      ],
+      "basis": "review",
+      "owner": [
+        "Returns lead",
+        "退貨主管"
+      ],
+      "name": [
+        "Collection and treatment",
+        "回收與處理"
+      ],
+      "ask": [
+        "Verify the channel, acceptance criteria, custody, data handling and evidence of reuse or treatment. Require a new join before claiming recovered content.",
+        "核對通路、驗收、保管、資料處理及再利用或處理證據。宣稱回收成分前須建立新連結。"
+      ]
+    },
+    {
+      "id": "figures",
+      "stage": "ship",
+      "bind": [
+        "lane",
+        "factors"
+      ],
+      "sources": [
+        "freight-ghg4"
+      ],
+      "basis": "calculation",
+      "owner": [
+        "Carbon accounting",
+        "碳會計"
+      ],
+      "name": [
+        "Transport inputs",
+        "運輸資料"
+      ],
+      "ask": [
+        "Supply compatible intensities for each proposed leg. Do not enter zero for a missing factor.",
+        "補齊各擬議運段邊界一致的排放係數。缺值不可填零。"
+      ]
+    }
+  ],
+  "promises": [
+    {
+      "id": "material",
+      "name": [
+        "Qualify the material",
+        "認可材料"
+      ],
+      "needs": [
+        "terms",
+        "origin",
+        "processor",
+        "part"
+      ],
+      "domain": "materials-circularity",
+      "alternative": [
+        "Keep the qualified source or isolate the new lot pending review.",
+        "維持原合格來源或隔離新批次待審。"
+      ]
+    },
+    {
+      "id": "delivery",
+      "name": [
+        "Promise delivery",
+        "承諾交貨"
+      ],
+      "needs": [
+        "terms",
+        "lane",
+        "arrival"
+      ],
+      "domain": "continuity-commercial-viability",
+      "alternative": [
+        "Keep the confirmed route or agree a revised window.",
+        "維持確認路線或協議新時段。"
+      ]
+    },
+    {
+      "id": "footprint",
+      "name": [
+        "Reuse the footprint",
+        "沿用碳足跡"
+      ],
+      "needs": [
+        "terms",
+        "origin",
+        "processor",
+        "part",
+        "power",
+        "transport",
+        "life",
+        "claim",
+        "figures"
+      ],
+      "domain": "sustainability-environment",
+      "alternative": [
+        "Retain the earlier estimate only for its original configuration. Recalculate before reuse.",
+        "舊估算僅供原組態使用。重新計算後方可沿用。"
+      ]
+    },
+    {
+      "id": "fiber",
+      "name": [
+        "Report fiber weight",
+        "申報纖維重量"
+      ],
+      "needs": [
+        "terms",
+        "pack"
+      ],
+      "domain": "sustainability-environment",
+      "alternative": [
+        "Limit the statement to the reviewed weight boundary.",
+        "將聲明限於已審查的重量範圍。"
+      ]
+    },
+    {
+      "id": "chemistry",
+      "name": [
+        "Change qualified packaging",
+        "變更已認可的包裝"
+      ],
+      "needs": [
+        "terms",
+        "formula",
+        "notice",
+        "test",
+        "consent"
+      ],
+      "domain": "product-safety-quality",
+      "alternative": [
+        "Retain the qualified formulation until the change is supported.",
+        "變更取得佐證前，維持已認可的配方。"
+      ]
+    },
+    {
+      "id": "equipment",
+      "name": [
+        "Accept the equipment",
+        "驗收設備"
+      ],
+      "needs": [
+        "terms",
+        "tool"
+      ],
+      "domain": "cybersecurity-ot",
+      "alternative": [
+        "Keep the changed equipment outside production pending acceptance.",
+        "完成驗收前，變更設備不得投入生產。"
+      ]
+    },
+    {
+      "id": "returns",
+      "name": [
+        "Offer take-back",
+        "提供回收服務"
+      ],
+      "needs": [
+        "terms",
+        "collection"
+      ],
+      "domain": "materials-circularity",
+      "alternative": [
+        "Confirm a recovery partner before offering this channel.",
+        "承諾回收通路前先確認合作夥伴。"
+      ]
+    }
+  ],
+  "triggers": {
+    "feed": [
+      "material"
+    ],
+    "processor": [
+      "material"
+    ],
+    "equipment": [
+      "equipment"
+    ],
+    "adhesive": [
+      "chemistry"
+    ],
+    "pack": [
+      "fiber",
+      "chemistry"
+    ],
+    "lane": [
+      "delivery"
+    ],
+    "days": [
+      "delivery"
+    ],
+    "service": [
+      "returns"
+    ]
+  },
+  "sourceBindings": {
+    "make-code": "30f30c368c3175a7f2a943841d946964dafcef6ba8cb59d92bbdc9774a2ca9a9",
+    "make-tier": "b1cd2bfb9d0ed75a018bb95f8633780e0ae896094fa0de0b49e568996986faf1",
+    "move-epr": "a98f3d40a35b1ca031567924982eeebe5b0b86aa1bf4c6510e6c7962be17522b",
+    "freight-ghg4": "9e3031b767e4c6b2fa1fc57f2b02537587b201ccf9885c45bd3d9da1c35dc17f",
+    "freight-ghg9": "753251ab3e394792105e50044603a449e5e906ac2dbdeefefb252321aac8e5c5",
+    "phone-per": "07541676ac6034372e855fd943a75165ae6ba60353d51aacd2b5fd860f61144c",
+    "phone-rss": "f345832254b91dcecd34177a451f9fc4e64a0047d3367c59e8ff425511cd4e4f",
+    "up-apple-code": "3a9f6d044ce9a7a65210f7c275ee8abb0ec0d9171751a99934c54f96259dc961",
+    "up-apple-sd": "e8b6ccb9db50c81108ea29827fddac9624c980eadbd7a9d6a22594898422d44e"
+  }
+}

@@ -1,0 +1,722 @@
+{
+  "preRelease": true,
+  "disposition": "Suspend packaging handoff. Require the method and the qualified change review on a carton change. Preserve the consent refusal.",
+  "policyBefore": "b9efb7d8906d0550f47be3f4ad9511533afcfe935e73777f6661c70302c603a9",
+  "case": {
+    "entity": "example:works",
+    "buyer": "example:retailer",
+    "item": "Handset 9 · 256 GB",
+    "site": "TW-41",
+    "order": "RFQ 21",
+    "terms": "Fictional contract 6 · qualified line · Apple specifications by analogy",
+    "date": "2027-02-15",
+    "commitments": [
+      "fiber"
+    ],
+    "current": {
+      "feed": "Recycled cobalt lot L8",
+      "processor": "Processor P1",
+      "equipment": "Line 7",
+      "pack": "US carton v1",
+      "adhesive": "A1",
+      "route": "Ocean 7",
+      "service": "US return program v1"
+    },
+    "example": true
+  },
+  "step": {
+    "proposal": {
+      "feed": "Recycled cobalt lot L8",
+      "processor": "Processor P1",
+      "equipment": "Line 7",
+      "pack": "Different qualified retail carton material",
+      "adhesive": "A1",
+      "route": "Ocean 7",
+      "service": "US return program v1"
+    },
+    "cutoff": "2027-01-04",
+    "mode": "auto",
+    "extra": [],
+    "freight": {
+      "massKg": "1000",
+      "currency": "USD",
+      "basis": "Illustrative well-to-wheel CO2e for transport legs only. No additional aviation multiplier.",
+      "current": {
+        "days": 24,
+        "cost": "900",
+        "legs": [
+          {
+            "mode": "road",
+            "km": "150",
+            "intensity": "100"
+          },
+          {
+            "mode": "sea",
+            "km": "10000",
+            "intensity": "20"
+          },
+          {
+            "mode": "road",
+            "km": "50",
+            "intensity": "100"
+          }
+        ]
+      },
+      "proposal": {
+        "days": 24,
+        "cost": "900",
+        "legs": [
+          {
+            "mode": "road",
+            "km": "150",
+            "intensity": "100"
+          },
+          {
+            "mode": "sea",
+            "km": "10000",
+            "intensity": "20"
+          },
+          {
+            "mode": "road",
+            "km": "50",
+            "intensity": "100"
+          }
+        ]
+      }
+    },
+    "add": [
+      {
+        "check": "pack",
+        "state": "yes",
+        "recorded": "2027-01-04",
+        "ref": "Fictional · pack review · 2027-01-04"
+      },
+      {
+        "check": "terms",
+        "state": "yes",
+        "recorded": "2027-01-04",
+        "ref": "Fictional · terms review · 2027-01-04"
+      },
+      {
+        "check": "consent",
+        "state": "no",
+        "recorded": "2027-01-04",
+        "ref": "Fictional · consent review · 2027-01-04"
+      }
+    ]
+  },
+  "observed": {
+    "cutoff": "2027-01-04",
+    "changedInputs": [
+      "pack"
+    ],
+    "status": "ready-within-assessed-scope",
+    "requiredStatus": "ready-within-assessed-scope",
+    "promises": {
+      "chemistry": {
+        "applicability": "not-applicable",
+        "applicabilityEvidence": "sufficient",
+        "domains": [
+          "product-safety-quality"
+        ],
+        "evaluation": "not-applicable",
+        "evidence": "not-needed",
+        "interpretationId": "supply.chemistry.v1",
+        "interpretationReview": "research",
+        "reason": "applicability-condition-false",
+        "ruleId": "chemistry",
+        "required": false,
+        "triggeredBy": [],
+        "gaps": []
+      },
+      "delivery": {
+        "applicability": "not-applicable",
+        "applicabilityEvidence": "sufficient",
+        "domains": [
+          "continuity-commercial-viability"
+        ],
+        "evaluation": "not-applicable",
+        "evidence": "not-needed",
+        "interpretationId": "supply.delivery.v1",
+        "interpretationReview": "research",
+        "reason": "applicability-condition-false",
+        "ruleId": "delivery",
+        "required": false,
+        "triggeredBy": [],
+        "gaps": []
+      },
+      "equipment": {
+        "applicability": "not-applicable",
+        "applicabilityEvidence": "sufficient",
+        "domains": [
+          "cybersecurity-ot"
+        ],
+        "evaluation": "not-applicable",
+        "evidence": "not-needed",
+        "interpretationId": "supply.equipment.v1",
+        "interpretationReview": "research",
+        "reason": "applicability-condition-false",
+        "ruleId": "equipment",
+        "required": false,
+        "triggeredBy": [],
+        "gaps": []
+      },
+      "fiber": {
+        "applicability": "applicable",
+        "applicabilityEvidence": "sufficient",
+        "domains": [
+          "sustainability-environment"
+        ],
+        "evaluation": "satisfied",
+        "evidence": "sufficient",
+        "interpretationId": "supply.fiber.v1",
+        "interpretationReview": "research",
+        "reason": "requirement-satisfied",
+        "ruleId": "fiber",
+        "required": true,
+        "triggeredBy": [
+          "order",
+          "change.pack"
+        ],
+        "gaps": []
+      },
+      "footprint": {
+        "applicability": "not-applicable",
+        "applicabilityEvidence": "sufficient",
+        "domains": [
+          "sustainability-environment"
+        ],
+        "evaluation": "not-applicable",
+        "evidence": "not-needed",
+        "interpretationId": "supply.footprint.v1",
+        "interpretationReview": "research",
+        "reason": "applicability-condition-false",
+        "ruleId": "footprint",
+        "required": false,
+        "triggeredBy": [],
+        "gaps": []
+      },
+      "material": {
+        "applicability": "not-applicable",
+        "applicabilityEvidence": "sufficient",
+        "domains": [
+          "materials-circularity"
+        ],
+        "evaluation": "not-applicable",
+        "evidence": "not-needed",
+        "interpretationId": "supply.material.v1",
+        "interpretationReview": "research",
+        "reason": "applicability-condition-false",
+        "ruleId": "material",
+        "required": false,
+        "triggeredBy": [],
+        "gaps": []
+      },
+      "returns": {
+        "applicability": "not-applicable",
+        "applicabilityEvidence": "sufficient",
+        "domains": [
+          "materials-circularity"
+        ],
+        "evaluation": "not-applicable",
+        "evidence": "not-needed",
+        "interpretationId": "supply.returns.v1",
+        "interpretationReview": "research",
+        "reason": "applicability-condition-false",
+        "ruleId": "returns",
+        "required": false,
+        "triggeredBy": [],
+        "gaps": []
+      }
+    },
+    "checks": {
+      "terms": {
+        "scope": "ba24cad51e7c130e616e0d4c6663aab817408fa03770a810b31930c9f225ecbe",
+        "refs": [
+          "8eee2c4ce01addbedaaa5db8f5e8bbe839f3cacbec9624573e9baa93b516dd40"
+        ],
+        "state": "yes",
+        "fit": "matched",
+        "affects": [
+          "fiber"
+        ]
+      },
+      "origin": {
+        "scope": "a25c8e5bebf6babb771d7e67a389f9150681a9cae4d3ca0787ce5d8f0cdc6c7a",
+        "refs": [],
+        "state": "unknown",
+        "fit": "missing",
+        "affects": []
+      },
+      "processor": {
+        "scope": "2ebefc9065ee57d43a0889daf1e62d60a9c2e56aef7561b135c51d152891b47e",
+        "refs": [],
+        "state": "unknown",
+        "fit": "missing",
+        "affects": []
+      },
+      "part": {
+        "scope": "9bb509173f1843f1165f865e96a76221737007f9c34e0b0e11f9c3bc52072f3e",
+        "refs": [],
+        "state": "unknown",
+        "fit": "missing",
+        "affects": []
+      },
+      "tool": {
+        "scope": "9f52eac506cd6f23724dd5d7d95494a84029521a1d0168469a9f1324c3d44b62",
+        "refs": [],
+        "state": "unknown",
+        "fit": "missing",
+        "affects": []
+      },
+      "power": {
+        "scope": "140674465e5d51200ff1278e2aed20e9006045b7653a4328ace7ae1c89c6bbab",
+        "refs": [],
+        "state": "unknown",
+        "fit": "missing",
+        "affects": []
+      },
+      "pack": {
+        "scope": "4bcd6879d3d3860d5e87bac2f5c00c3d0f863f7c27cc156a823ada69d19edf78",
+        "refs": [
+          "153c3425f5d7710409059b51bb8eef9113201cd2fc8d11929a82c1416fd10c09"
+        ],
+        "state": "yes",
+        "fit": "matched",
+        "affects": [
+          "fiber"
+        ]
+      },
+      "formula": {
+        "scope": "3c7322441b67ba55e62a62ded3454f85e2e69abec2c09fe17d3134741606545c",
+        "refs": [],
+        "state": "unknown",
+        "fit": "missing",
+        "affects": []
+      },
+      "notice": {
+        "scope": "a3587e66c2fb912ae74dd885b4d674a1eef723c7f8967121fb56d5c0a711f32c",
+        "refs": [],
+        "state": "unknown",
+        "fit": "missing",
+        "affects": []
+      },
+      "test": {
+        "scope": "c661696354e1c874fd53936565df19cce621b7badc7f318c47b0b4cdd08862f4",
+        "refs": [],
+        "state": "unknown",
+        "fit": "missing",
+        "affects": []
+      },
+      "consent": {
+        "scope": "7faef8d60211e59f09f7bbcb2e376794c30dd47d116589d0def22d33660d61e5",
+        "refs": [
+          "6d82be70d95f938f3f6cd841025ba4685b277f85a8f1ac2b4df9f3ea8421f345"
+        ],
+        "state": "no",
+        "fit": "matched",
+        "affects": []
+      },
+      "lane": {
+        "scope": "f7f682aa4442e0de10c44868f9f9f66ae4e2b79ba065b50889aa7d9066829c7e",
+        "refs": [],
+        "state": "unknown",
+        "fit": "missing",
+        "affects": []
+      },
+      "arrival": {
+        "scope": "c32e1e1ce4928ea739adceac96b2ddaaf18e8e390561fad45e6ca9df5c4c456c",
+        "refs": [],
+        "state": "unknown",
+        "fit": "missing",
+        "affects": []
+      },
+      "transport": {
+        "scope": "9b629a8542acf738d4fd9fa7d12cadfca64ef3dd52a945b08c6c580a7bc79a4f",
+        "refs": [],
+        "state": "unknown",
+        "fit": "missing",
+        "affects": []
+      },
+      "life": {
+        "scope": "23efc95ab2f41550f0947f4c03cf1c86ed4cad9855eab4687ba8bf32040e4fca",
+        "refs": [],
+        "state": "unknown",
+        "fit": "missing",
+        "affects": []
+      },
+      "claim": {
+        "scope": "d4b4de727e7021f5e2c7b0d1dd3ef8f1c1dd880107e83e1006931c0f8dbaaee5",
+        "refs": [],
+        "state": "unknown",
+        "fit": "missing",
+        "affects": []
+      },
+      "collection": {
+        "scope": "44d9605fa1abd6f1e4c0277898dc070945551169c716efebdf9e185927c2b7b7",
+        "refs": [],
+        "state": "unknown",
+        "fit": "missing",
+        "affects": []
+      },
+      "figures": {
+        "state": "yes",
+        "fit": "computed",
+        "scope": "9d6976ad3260abe7293d61da2b53b9cc7d0b4ff018fdad0a3caf170d71684929",
+        "refs": [],
+        "affects": []
+      }
+    },
+    "requests": [],
+    "excluded": [],
+    "delta": {
+      "changedChecks": [],
+      "preserved": [],
+      "reopened": [],
+      "changedPromises": []
+    },
+    "freight": {
+      "currentKg": "220",
+      "proposalKg": "220",
+      "deltaKg": "0",
+      "deltaCost": "0",
+      "daysSaved": 0
+    },
+    "wire": {
+      "schemaVersion": "1.0.0",
+      "decisionId": "Supply-3804327feb59608f610a3c98ff3b35705d16549754616140bf107370d552d2cf",
+      "profile": "supply",
+      "actionDate": "2027-02-15",
+      "knowledgeDate": "2027-01-04",
+      "coverageGaps": [],
+      "proposedAlternativeId": "order",
+      "rules": [
+        {
+          "id": "material",
+          "profiles": [
+            "supply"
+          ],
+          "domains": [
+            "materials-circularity"
+          ],
+          "effect": "block",
+          "interpretationId": "supply.material.v1",
+          "applies": {
+            "op": "fact",
+            "key": "in.material"
+          },
+          "requires": {
+            "op": "all",
+            "args": [
+              {
+                "op": "fact",
+                "key": "terms"
+              },
+              {
+                "op": "fact",
+                "key": "origin"
+              },
+              {
+                "op": "fact",
+                "key": "processor"
+              },
+              {
+                "op": "fact",
+                "key": "part"
+              }
+            ]
+          }
+        },
+        {
+          "id": "delivery",
+          "profiles": [
+            "supply"
+          ],
+          "domains": [
+            "continuity-commercial-viability"
+          ],
+          "effect": "block",
+          "interpretationId": "supply.delivery.v1",
+          "applies": {
+            "op": "fact",
+            "key": "in.delivery"
+          },
+          "requires": {
+            "op": "all",
+            "args": [
+              {
+                "op": "fact",
+                "key": "terms"
+              },
+              {
+                "op": "fact",
+                "key": "lane"
+              },
+              {
+                "op": "fact",
+                "key": "arrival"
+              }
+            ]
+          }
+        },
+        {
+          "id": "footprint",
+          "profiles": [
+            "supply"
+          ],
+          "domains": [
+            "sustainability-environment"
+          ],
+          "effect": "block",
+          "interpretationId": "supply.footprint.v1",
+          "applies": {
+            "op": "fact",
+            "key": "in.footprint"
+          },
+          "requires": {
+            "op": "all",
+            "args": [
+              {
+                "op": "fact",
+                "key": "terms"
+              },
+              {
+                "op": "fact",
+                "key": "origin"
+              },
+              {
+                "op": "fact",
+                "key": "processor"
+              },
+              {
+                "op": "fact",
+                "key": "part"
+              },
+              {
+                "op": "fact",
+                "key": "power"
+              },
+              {
+                "op": "fact",
+                "key": "transport"
+              },
+              {
+                "op": "fact",
+                "key": "life"
+              },
+              {
+                "op": "fact",
+                "key": "claim"
+              },
+              {
+                "op": "fact",
+                "key": "figures"
+              }
+            ]
+          }
+        },
+        {
+          "id": "fiber",
+          "profiles": [
+            "supply"
+          ],
+          "domains": [
+            "sustainability-environment"
+          ],
+          "effect": "block",
+          "interpretationId": "supply.fiber.v1",
+          "applies": {
+            "op": "fact",
+            "key": "in.fiber"
+          },
+          "requires": {
+            "op": "all",
+            "args": [
+              {
+                "op": "fact",
+                "key": "terms"
+              },
+              {
+                "op": "fact",
+                "key": "pack"
+              }
+            ]
+          }
+        },
+        {
+          "id": "chemistry",
+          "profiles": [
+            "supply"
+          ],
+          "domains": [
+            "product-safety-quality"
+          ],
+          "effect": "block",
+          "interpretationId": "supply.chemistry.v1",
+          "applies": {
+            "op": "fact",
+            "key": "in.chemistry"
+          },
+          "requires": {
+            "op": "all",
+            "args": [
+              {
+                "op": "fact",
+                "key": "terms"
+              },
+              {
+                "op": "fact",
+                "key": "formula"
+              },
+              {
+                "op": "fact",
+                "key": "notice"
+              },
+              {
+                "op": "fact",
+                "key": "test"
+              },
+              {
+                "op": "fact",
+                "key": "consent"
+              }
+            ]
+          }
+        },
+        {
+          "id": "equipment",
+          "profiles": [
+            "supply"
+          ],
+          "domains": [
+            "cybersecurity-ot"
+          ],
+          "effect": "block",
+          "interpretationId": "supply.equipment.v1",
+          "applies": {
+            "op": "fact",
+            "key": "in.equipment"
+          },
+          "requires": {
+            "op": "all",
+            "args": [
+              {
+                "op": "fact",
+                "key": "terms"
+              },
+              {
+                "op": "fact",
+                "key": "tool"
+              }
+            ]
+          }
+        },
+        {
+          "id": "returns",
+          "profiles": [
+            "supply"
+          ],
+          "domains": [
+            "materials-circularity"
+          ],
+          "effect": "block",
+          "interpretationId": "supply.returns.v1",
+          "applies": {
+            "op": "fact",
+            "key": "in.returns"
+          },
+          "requires": {
+            "op": "all",
+            "args": [
+              {
+                "op": "fact",
+                "key": "terms"
+              },
+              {
+                "op": "fact",
+                "key": "collection"
+              }
+            ]
+          }
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "order",
+          "label": "Selected review",
+          "facts": {
+            "terms": "yes",
+            "origin": "unknown",
+            "processor": "unknown",
+            "part": "unknown",
+            "tool": "unknown",
+            "power": "unknown",
+            "pack": "yes",
+            "formula": "unknown",
+            "notice": "unknown",
+            "test": "unknown",
+            "consent": "no",
+            "lane": "unknown",
+            "arrival": "unknown",
+            "transport": "unknown",
+            "life": "unknown",
+            "claim": "unknown",
+            "collection": "unknown",
+            "figures": "yes",
+            "in.material": "no",
+            "in.delivery": "no",
+            "in.footprint": "no",
+            "in.fiber": "yes",
+            "in.chemistry": "no",
+            "in.equipment": "no",
+            "in.returns": "no"
+          },
+          "costs": []
+        },
+        {
+          "id": "required",
+          "label": "Order and changed activities",
+          "facts": {
+            "terms": "yes",
+            "origin": "unknown",
+            "processor": "unknown",
+            "part": "unknown",
+            "tool": "unknown",
+            "power": "unknown",
+            "pack": "yes",
+            "formula": "unknown",
+            "notice": "unknown",
+            "test": "unknown",
+            "consent": "no",
+            "lane": "unknown",
+            "arrival": "unknown",
+            "transport": "unknown",
+            "life": "unknown",
+            "claim": "unknown",
+            "collection": "unknown",
+            "figures": "yes",
+            "in.material": "no",
+            "in.delivery": "no",
+            "in.footprint": "no",
+            "in.fiber": "yes",
+            "in.chemistry": "no",
+            "in.equipment": "no",
+            "in.returns": "no"
+          },
+          "costs": []
+        }
+      ]
+    },
+    "executionAuthorized": false,
+    "publicationAuthorized": false,
+    "digest": "069fc0004629b1d522d95dbca19b12845c5e2d65fdd01cd0989d8aeea1479b28",
+    "execution": {
+      "evidenceInputSha256": "d4256991fcb1666a7873e7b6cebd91f0e85c1f43f97b19f74160a51d0b6a3c50",
+      "evidenceBinarySha256": "c0d874abc7b0b35ca66fd6c8e0d13e2609b8ffc17adc5b9910885e4870e84a6e",
+      "inputSha256": "4b3721f4210890d1f8bd19532569971990fde820c9ce4efaa6897084e0b84625",
+      "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+      "ruleSemantics": "1.0.0"
+    }
+  },
+  "required": "blocked-under-assessed-rules"
+}

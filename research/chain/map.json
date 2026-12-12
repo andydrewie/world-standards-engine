@@ -1,0 +1,487 @@
+{
+  "version": "phone-map/1",
+  "observed": "2026-12-12",
+  "stages": [
+    {
+      "id": "ore",
+      "name": [
+        "Materials",
+        "原料"
+      ],
+      "title": [
+        "Where did the material come from?",
+        "材料來自哪裡？"
+      ],
+      "summary": [
+        "A supplier can also be a buyer. Start with its purchase terms and trace each material to extraction or recovery.",
+        "供應商也是買方。從採購條款出發，逐項追溯到開採或回收來源。"
+      ],
+      "request": [
+        "Ask for an origin record, lot identifiers and a risk review. Protect the people who raise concerns.",
+        "索取來源紀錄、批號與風險審查，保護提出疑慮的人員。"
+      ],
+      "links": [
+        {
+          "id": "salmon-gold",
+          "provider": "Salmon Gold",
+          "recipient": "Apple",
+          "kind": "reported",
+          "detail": [
+            "Apple reports tracing gold to a refiner and using it in products. RESOLVE names a restoration site at Jack Wade Creek, Alaska, and identifies multiple customers for the program.",
+            "Apple 表示曾追蹤黃金至精煉廠並用於產品。RESOLVE 列出阿拉斯加 Jack Wade Creek 復育地點，並指出計畫有多個客戶。"
+          ],
+          "missing": [
+            "No disclosed lot joins this particular creek to one Apple device. Ask for the refiner, allocation and transfer records.",
+            "未有公開批次將此地點連到特定 Apple 裝置。須查精煉廠、分攤及移交紀錄。"
+          ],
+          "sources": [
+            "up-salmon-gold",
+            "up-resolve-site",
+            "up-resolve-gold"
+          ],
+          "lotVerified": false
+        },
+        {
+          "id": "silica",
+          "provider": "Silica suppliers",
+          "recipient": "GlobalWafers",
+          "kind": "terms",
+          "detail": [
+            "GlobalWafers calls for silica origin documentation and safeguards against forced labor. It asks its suppliers to communicate and monitor requirements.",
+            "環球晶圓要求保存矽石來源紀錄、防範強迫勞動，並要求供應商傳達要求及追蹤執行情形。"
+          ],
+          "missing": [
+            "Confirm the buyer entity and signed edition. No quarry or wafer lot is identified.",
+            "確認買方法人及簽署版本。未識別礦場或晶圓批次。"
+          ],
+          "sources": [
+            "make-silica"
+          ],
+          "lotVerified": false
+        },
+        {
+          "id": "origin",
+          "provider": "Smelters and refiners",
+          "recipient": "Apple supply base",
+          "kind": "reported",
+          "detail": [
+            "Apple collected supplier declarations about tin, tantalum, tungsten and gold. A separate specification also covers cobalt in components.",
+            "Apple 蒐集錫、鉭、鎢和金的供應商申報資料。另一份規格也涵蓋零組件中的鈷。"
+          ],
+          "missing": [
+            "Match the component and origin records. A processor list cannot establish one battery’s provenance.",
+            "核對零組件與來源紀錄。加工廠名單無法證明某顆電池的來源。"
+          ],
+          "sources": [
+            "up-apple-sd",
+            "up-apple-code",
+            "phone-rss"
+          ],
+          "lotVerified": false
+        }
+      ]
+    },
+    {
+      "id": "refine",
+      "name": [
+        "Refining",
+        "加工"
+      ],
+      "title": [
+        "What did the customer pay for?",
+        "客戶究竟付了什麼款項？"
+      ],
+      "summary": [
+        "Financial records and custody records answer different questions. MP Materials and Apple illustrate the distinction.",
+        "財務紀錄與保管鏈紀錄回答不同問題。以 MP Materials 與 Apple 的合作為例。"
+      ],
+      "request": [
+        "Reconcile the payment terms first. Obtain a production run, dispatch and signed acceptance to trace delivery.",
+        "先核對付款條款，再取得生產批次、發運與簽收紀錄。"
+      ],
+      "links": [
+        {
+          "id": "magnets",
+          "provider": "Mountain Pass, CA",
+          "recipient": "Fort Worth, TX",
+          "kind": "planned",
+          "detail": [
+            "MP Materials described recycled inputs in California feeding magnet production in Texas for Apple. The announcement anticipated shipments from 2027.",
+            "MP Materials 計畫在加州處理回收原料，送往德州製造磁鐵供應 Apple。公告預計自 2027 年開始出貨。"
+          ],
+          "missing": [
+            "This plan cannot identify a magnet in a phone launched in 2025.",
+            "此計畫無法指認 2025 年上市手機中的磁鐵。"
+          ],
+          "sources": [
+            "up-mp-announcement",
+            "up-apple-magnets"
+          ],
+          "lotVerified": false
+        },
+        {
+          "id": "prepayment",
+          "provider": "Apple",
+          "recipient": "MP Materials",
+          "kind": "filing",
+          "detail": [
+            "MP’s September 2026 quarter shows a customer liability under a milestone agreement. Its XBRL identifies Apple. MP reported no revenue recognized on that balance.",
+            "MP 的 2026 年第三季申報列出依里程碑協議產生的客戶合約負債。XBRL 標示 Apple，該餘額尚未認列收入。"
+          ],
+          "missing": [
+            "The agreement date differs by one day between the filing text and one tagged context. Confirm the operative date before using it.",
+            "文件敘述與一項標記的合約日期相差一天。使用前須確認生效日期。"
+          ],
+          "sources": [
+            "up-mp-quarter",
+            "up-mp-agreement"
+          ],
+          "lotVerified": false
+        }
+      ]
+    },
+    {
+      "id": "parts",
+      "name": [
+        "Components",
+        "零組件"
+      ],
+      "title": [
+        "Who buys from whom?",
+        "誰向誰採購？"
+      ],
+      "summary": [
+        "Follow the silicon, then reverse direction. The wafer customer sets its own requirements for the next supplier.",
+        "順著矽材料往下看，再反向追溯。晶圓客戶也會對上游供應商提出自己的要求。"
+      ],
+      "request": [
+        "Join a purchase order to the lot, exact site, accepted design and customer terms at each step.",
+        "逐段核對採購單、批號、廠址、核准設計與客戶條款。"
+      ],
+      "links": [
+        {
+          "id": "silicon",
+          "provider": "Hemlock Semiconductor",
+          "recipient": "GlobalWafers America",
+          "kind": "reported",
+          "detail": [
+            "Apple names Hemlock among the silicon sources for GlobalWafers America. GlobalWafers buys the material used to make wafers.",
+            "Apple 將 Hemlock 列為美國環球晶圓的矽材料來源之一。環球晶圓採購原料製造晶圓。"
+          ],
+          "missing": [
+            "The announcement does not identify the source of an individual wafer.",
+            "公告未識別個別晶圓的材料來源。"
+          ],
+          "sources": [
+            "make-amp",
+            "make-silica"
+          ],
+          "lotVerified": false
+        },
+        {
+          "id": "wafers",
+          "provider": "GlobalWafers America",
+          "recipient": "TSMC Arizona",
+          "kind": "planned",
+          "detail": [
+            "Apple described planned use of 300 mm wafers made in Texas. TSMC’s own supplier standards address next-tier contracts and corrective action.",
+            "Apple 說明採用德州生產的 300 毫米晶圓之計畫。台積公司的供應商標準另規範下游合約與改善措施。"
+          ],
+          "missing": [
+            "Obtain the actual order. General supplier terms cannot prove this planned transfer took place.",
+            "取得實際訂單。一般供應條款無法證明已發生此項移轉。"
+          ],
+          "sources": [
+            "make-amp",
+            "make-tier"
+          ],
+          "lotVerified": false
+        },
+        {
+          "id": "chips",
+          "provider": "TSMC Arizona",
+          "recipient": "Apple",
+          "kind": "reported",
+          "detail": [
+            "In October 2026 Apple described Arizona chip production for iPhone, iPad and Apple Watch. Amkor separately reported construction of its Arizona facility.",
+            "2026 年 10 月 Apple 說明亞利桑那州生產供 iPhone、iPad 與 Apple Watch 使用的晶片。Amkor 另公布當地工廠施工進度。"
+          ],
+          "missing": [
+            "Identify the build and packaged lot. No completed Amkor handoff follows from construction.",
+            "確認組態及封裝批次。施工進度無法證明已移交 Amkor 封裝。"
+          ],
+          "sources": [
+            "make-update",
+            "make-amkor"
+          ],
+          "lotVerified": false
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "name": [
+        "Assembly",
+        "組裝"
+      ],
+      "title": [
+        "Can the factory change the glue?",
+        "工廠能改用另一款黏著劑嗎？"
+      ],
+      "summary": [
+        "Apple excludes adhesives from the weight calculation behind its US retail packaging claim. The same adhesives fall within its regulated substances specification.",
+        "Apple 的美國零售包裝重量計算排除黏著劑，但受管制物質規格仍涵蓋同一款黏著劑。"
+      ],
+      "request": [
+        "Check the signed edition, formulation and lab reports. Obtain prior written consent for a covered change after qualification.",
+        "核對簽署版本、配方和實驗室報告。認可後的適用變更須先取得書面同意。"
+      ],
+      "links": [
+        {
+          "id": "adhesive",
+          "provider": "Qualified packaging supplier",
+          "recipient": "Apple",
+          "kind": "terms",
+          "detail": [
+            "RSS 069-0135-N §§1, 3–4 and 6.1 distinguish chemical composition, advance notification, testing and prior written consent. Note 5 of the product report measures packaging weight.",
+            "RSS 069-0135-N 第 1、3–4、6.1 節區分化學成分、事前通知、測試和事前書面同意。產品報告註 5 則計算包裝重量。"
+          ],
+          "missing": [
+            "Confirm the applicable revision and change scope. The worked change is fictional.",
+            "須確認適用版次及變更範圍。變更示例為虛構。"
+          ],
+          "sources": [
+            "phone-rss",
+            "phone-per"
+          ],
+          "lotVerified": false
+        },
+        {
+          "id": "assembly",
+          "provider": "Assembly operations, India",
+          "recipient": "Apple",
+          "kind": "reported",
+          "detail": [
+            "Apple identifies iPhone assembly in India. Its separate 2022 disruption statement covered iPhone 14 Pro and Pro Max in Zhengzhou.",
+            "Apple 指出印度有 iPhone 組裝作業。2022 年另一起鄭州供應中斷說明涉及 iPhone 14 Pro 和 Pro Max。"
+          ],
+          "missing": [
+            "Do not join a country, a different model or a past audit to an iPhone 17 unit.",
+            "不可將國家、不同機型或過往稽核直接連結至某支 iPhone 17。"
+          ],
+          "sources": [
+            "make-india",
+            "make-zhengzhou",
+            "make-foxconn",
+            "make-code"
+          ],
+          "lotVerified": false
+        }
+      ]
+    },
+    {
+      "id": "ship",
+      "name": [
+        "Freight",
+        "運輸"
+      ],
+      "title": [
+        "Can we deliver 20 days earlier?",
+        "能提早 20 天交貨嗎？"
+      ],
+      "summary": [
+        "That is the fictional order below. Apple reports using combined sea and air transport on selected routes. Only a booking can identify the actual legs.",
+        "下方虛構訂單提出此問題。Apple 表示部分路線採海空聯運。實際運段仍須查訂艙紀錄。"
+      ],
+      "request": [
+        "Ask who buys the freight, when title changes and who controls the transport. Obtain the weight, distance and compatible emissions factors.",
+        "查明運費採購人、所有權移轉時點及運輸控制者。取得重量、里程及邊界相符的排放係數。"
+      ],
+      "links": [
+        {
+          "id": "freight",
+          "provider": "Factory",
+          "recipient": "Distribution center",
+          "kind": "method",
+          "detail": [
+            "Purchased outbound transport can fall in Scope 3 category 4. Category 9 concerns qualifying downstream transport after sale. A change of mode alone cannot choose the category.",
+            "向外採購的出貨運輸可能屬範疇三類別 4。類別 9 涵蓋符合條件的售後下游運輸。僅憑運具改變無法分類。"
+          ],
+          "missing": [
+            "Confirm the reporting entity, control, contracts, legs and boundaries. Never add a shipment estimate to an existing product total.",
+            "確認報導主體、控制權、合約、運段與邊界。不可將貨件估算直接加到產品總量。"
+          ],
+          "sources": [
+            "freight-ghg4",
+            "freight-ghg9",
+            "move-cdp",
+            "move-epr"
+          ],
+          "lotVerified": false
+        },
+        {
+          "id": "carriers",
+          "provider": "TNT / Australia Post",
+          "recipient": "Apple Australia customers",
+          "kind": "terms",
+          "detail": [
+            "Apple’s Australian store describes carrier-specific delivery and signature options. Apple Taiwan directs customers to the dispatch notice.",
+            "Apple 澳洲商店列出不同承運商的配送及簽收方式。Apple 台灣則以出貨通知提供承運資訊。"
+          ],
+          "missing": [
+            "An Australian carrier reference cannot identify a Taiwanese shipment. Match the actual waybill.",
+            "澳洲承運商資訊無法識別台灣貨件。須核對實際運單。"
+          ],
+          "sources": [
+            "move-au",
+            "move-tw",
+            "move-us"
+          ],
+          "lotVerified": false
+        }
+      ]
+    },
+    {
+      "id": "sell",
+      "name": [
+        "Retail",
+        "零售"
+      ],
+      "title": [
+        "Which product reached the store?",
+        "商店提供的是哪一款產品？"
+      ],
+      "summary": [
+        "Chunghwa Telecom lists iPhone 17 256GB-TWN in Taiwan. Apple’s 55 kg estimate is for the US configuration. A storage match alone is insufficient.",
+        "中華電信在台灣列出 iPhone 17 256GB-TWN。Apple 的 55 公斤估算適用於美國版。容量相同仍不足以沿用。"
+      ],
+      "request": [
+        "Match the regional SKU to the order, channel terms, carrier, receipt and claim scope.",
+        "核對地區型號、訂單、通路條款、承運商、收貨與聲明範圍。"
+      ],
+      "links": [
+        {
+          "id": "retail",
+          "provider": "Chunghwa Telecom",
+          "recipient": "Taiwan online channel",
+          "kind": "listing",
+          "detail": [
+            "SKU 000100006715 identifies a 256GB-TWN offer and describes home delivery. Apple announced Taiwan availability from 19 September 2025.",
+            "貨號 000100006715 對應 256GB-TWN 商品，提供宅配。Apple 公告 2025 年 9 月 19 日起在台灣供貨。"
+          ],
+          "missing": [
+            "A listing does not establish an order, its margin, carrier or acceptance.",
+            "上架資訊無法證明訂單、利潤、承運人或驗收。"
+          ],
+          "sources": [
+            "move-cht",
+            "move-cht-sku",
+            "phone-taiwan",
+            "phone-retail"
+          ],
+          "lotVerified": false
+        }
+      ]
+    },
+    {
+      "id": "use",
+      "name": [
+        "Use",
+        "使用"
+      ],
+      "title": [
+        "What does one phone account for?",
+        "一支手機計入哪些排放？"
+      ],
+      "summary": [
+        "Apple models a US 256 GB iPhone 17 at launch, including the device, packaging, accessories and three years of use. Charging and production electricity are separate.",
+        "Apple 依上市時的美國版 256 GB iPhone 17 進行估算，包括裝置、包裝、配件和三年使用。充電與生產用電分開計算。"
+      ],
+      "request": [
+        "Match model, market, period and method. Preserve rounded shares and the end-of-life bound. Ask for a new model before changing the estimate.",
+        "核對型號、市場、期間與方法。保留四捨五入比例及生命終期上限。修改估算前須重新建模。"
+      ],
+      "links": [
+        {
+          "id": "lifecycle",
+          "provider": "Apple product study",
+          "recipient": "Product reviewer",
+          "kind": "method",
+          "detail": [
+            "Apple reports a different total for the 512 GB version. The original percentages apply to the modeled configuration only.",
+            "Apple 對 512 GB 版本公布另一總量。原比例僅適用於原估算組態。"
+          ],
+          "missing": [
+            "No observation of an individual’s use or a specific grid follows from this estimate.",
+            "這項估算無法證明個人使用情形或特定電網的用電。"
+          ],
+          "sources": [
+            "phone-per",
+            "phone-launch"
+          ],
+          "lotVerified": false
+        }
+      ]
+    },
+    {
+      "id": "recover",
+      "name": [
+        "Recovery",
+        "回收"
+      ],
+      "title": [
+        "Does a trade-in prove recycling?",
+        "舊機折抵能證明回收嗎？"
+      ],
+      "summary": [
+        "A voucher, transfer of title, collection, reuse and materials recovery are separate events. The device traded in can be an entirely different model.",
+        "折抵券、所有權移轉、收集、再使用和材料回收是不同事件。交回的舊機也可能完全不同。"
+      ],
+      "request": [
+        "Request the treatment record, recovered mass and allocation before making a recycled content claim. Store the transaction reference without customer data.",
+        "宣稱再生成分前，索取處理紀錄、回收重量及分攤證據。只保留交易索引，勿存客戶個資。"
+      ],
+      "links": [
+        {
+          "id": "exchange",
+          "provider": "Chunghwa program",
+          "recipient": "Senao International",
+          "kind": "terms",
+          "detail": [
+            "The linked Taiwan offer describes transfer of an eligible older phone to Senao and a voucher toward an iPhone 17.",
+            "台灣活動說明將符合資格的舊手機移轉給神腦國際，並提供 iPhone 17 折抵券。"
+          ],
+          "missing": [
+            "Confirm the participating store and accepted terms. No downstream recycling destination is established.",
+            "確認參與通路及接受條款。後續回收地點尚未確立。"
+          ],
+          "sources": [
+            "move-cht",
+            "move-senao"
+          ],
+          "lotVerified": false
+        },
+        {
+          "id": "recycle",
+          "provider": "Atea",
+          "recipient": "Daisy, Netherlands",
+          "kind": "reported",
+          "detail": [
+            "Apple separately reports Atea collecting end-of-life iPhones for processing in the Netherlands. Its recycler guide identifies components for selective treatment.",
+            "Apple 另指出 Atea 收集生命終期的 iPhone，送往荷蘭處理。回收商指南列出須分別處理的零件。"
+          ],
+          "missing": [
+            "No transfer from the Taiwan program is established. Verify treatment and the next material lot separately.",
+            "尚無證據將台灣活動與此途徑相連。須分別核對處理及下一批材料。"
+          ],
+          "sources": [
+            "move-epr",
+            "phone-recovery",
+            "up-apple-recycling"
+          ],
+          "lotVerified": false
+        }
+      ]
+    }
+  ]
+}

@@ -18,7 +18,7 @@ The application and all its mappings were integrated at `bb68b75`. The documenta
 
 ## Recheck
 
-After [setup](../../docs/REPLAY.md#how-to-reproduce-a-cutoff) run the following in a fresh checkout. A preinstalled Chromium can be selected with `WSE_CHROMIUM_BIN`. For the entire repository including issued filings, use `scripts/verify` with the [original provisioning instructions](../../README.md).
+After [setup](../../docs/REPLAY.md#how-to-reproduce-a-cutoff) run the following in a fresh checkout. A preinstalled Chromium can be selected with `WSE_CHROMIUM_BIN`. For the entire repository including issued filings, use `scripts/verify` with the [original provisioning instructions](../../docs/REPOSITORY_SETUP.md#processor-and-test-modes).
 
 ~~~sh
 python -m pip install playwright==1.62.0

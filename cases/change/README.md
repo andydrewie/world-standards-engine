@@ -1,6 +1,6 @@
 # ECO-17 · Accept a changed process chemical?
 
-[Reproduce the decision](../../README.md#run-the-engine) · [Frozen scope](../../research/enterprise/acceptance.md) · [Adjudication](../../research/enterprise/critical-v1.json) · [Run and incident record](../../runs/2026-12-12-change/README.md)
+[Reproduce the decision](../../docs/REPOSITORY_SETUP.md#run-a-reviewed-checkout) · [Frozen scope](../../research/enterprise/acceptance.md) · [Adjudication](../../research/enterprise/critical-v1.json) · [Run and incident record](../../runs/2026-12-12-change/README.md)
 
 Procurement has ten days of qualified stock. Can a fictional fab introduce a revised cleaner at a Taiwan pilot on **15 January 2027**? R2 is cheaper at the initial quote. R1 preserves the existing formulation. Reserve B1 costs more and arrives in three days. Each plan has a distinct lot, evidence record, lead time and remediation estimate. **The numbers are synthetic.** The profiles reuse the identity and report sources of [TSMC](../taiwan/companies/tsmc/company.json) and [UMC](../taiwan/companies/umc/company.json). Neither issuer supplied this transaction or approved this analysis.
 

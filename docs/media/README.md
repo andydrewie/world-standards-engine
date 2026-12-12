@@ -1,6 +1,10 @@
 # Presentation evidence
 
-The [visitor README](../../README.md) uses [original Taiwan 20 artwork](tw20/README.md) and [captures from the hosted explorer](../../runs/tw20/visuals/). The Open Graph image is served by GitHub Pages. The repository's social preview is a separate setting.
+The current [English](../../README.md) and [Traditional Chinese](../../README.zh-Hant.md) pages use figures generated from dated decisions and public electricity records. See the [presentation review and reproduction steps](landing/README.md).
+
+## Earlier Taiwan 20 release
+
+The previous release used [original Taiwan 20 artwork](tw20/README.md) and [captures from the hosted explorer](../../runs/tw20/visuals/). The Open Graph image is served by GitHub Pages. The repository's social preview is a separate setting.
 
 ## Earlier enterprise change review
 
@@ -14,11 +18,11 @@ The earlier README followed ECO-17. Its [timeline generator](../../runs/2026-12-
 | [English explorer capture](taiwan-acquisition-explorer.png) | Chromium at 1440 × 900 on the local `/taiwan` route, UMC, related-party acquisition, public-evidence preset. Action and knowledge dates are both 11 December 2026. The response identified `umc-related-party-acquisition` with status `review-required`. |
 | [Traditional Chinese explorer capture](../../runs/2026-12-11-taiwan-acquisition/taiwan-acquisition-timing-mobile-zh-Hant.png) | Retained 390 × 844 mobile screenshot of the acquisition timing variant from the earlier run. The acquisition browser checks identify the preset and screenshot step. |
 
-To replay the desktop assessment, follow the [local Quickstart](../../README.md#run-the-engine), select UMC and **Related-party asset acquisition**, and keep **Public evidence only** and both captured dates. The local capture matched the CLI response’s evaluator binary SHA‑256 `d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e` and input SHA‑256 `3074a54a9e62b77a13cdbe87035bcbed13021fca491ae34d3c23c298d943017e`. These digests identify the evaluated artifacts. [Issuer denominator evidence](../../cases/investigations/corporate-governance-tw-related-party/ISSUER_EVIDENCE.md) · [Reproduction and browser checks](../../tests/explorer/check_taiwan_acquisition.py)
+To replay the desktop assessment, follow the [local Quickstart](../REPOSITORY_SETUP.md#run-a-reviewed-checkout), select UMC and **Related-party asset acquisition**, and keep **Public evidence only** and both captured dates. The local capture matched the CLI response’s evaluator binary SHA‑256 `d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e` and input SHA‑256 `3074a54a9e62b77a13cdbe87035bcbed13021fca491ae34d3c23c298d943017e`. These digests identify the evaluated artifacts. [Issuer denominator evidence](../../cases/investigations/corporate-governance-tw-related-party/ISSUER_EVIDENCE.md) · [Reproduction and browser checks](../../tests/explorer/check_taiwan_acquisition.py)
 
 ## Source-to-result benchmark
 
-Lean U.S. Law pairs each reported result with an official source locator, interpretive reasoning, and a reproducible derivation. Its result schema distinguishes a kernel proof, a mechanical check, and a reading. The World Standards Engine README uses a different starting point. The reader first sees an action, the eligible route and the event that changes it. From there the reader can inspect the original Article 14, the shared-sheet interpretation, the actual expression, the alternative-specific evidence and the proof boundary. The source ID and finding ID connect the browser, brief, and machine record. Licensed text stays outside the repository. This comparison concerns how the projects expose evidence and reasoning to a reader. [Lean U.S. Law README](https://github.com/lexifina/lean-us-law/blob/07d1dc154aefdea4e156a0fdb794ed8ac71d43cc/README.md) · [Lean U.S. Law result schema](https://github.com/lexifina/lean-us-law/blob/07d1dc154aefdea4e156a0fdb794ed8ac71d43cc/results/SCHEMA.md)
+Lean U.S. Law pairs each reported result with an official source locator, interpretive reasoning, and a reproducible derivation. Its result schema distinguishes a kernel proof, a mechanical check, and a reading. The ECO-17 README used a different starting point. The reader first sees an action, the eligible route and the event that changes it. From there the reader can inspect the original Article 14, the shared-sheet interpretation, the actual expression, the alternative-specific evidence and the proof boundary. The source ID and finding ID connect the browser, brief, and machine record. Licensed text stays outside the repository. This comparison concerns how the projects expose evidence and reasoning to a reader. [Lean U.S. Law README](https://github.com/lexifina/lean-us-law/blob/07d1dc154aefdea4e156a0fdb794ed8ac71d43cc/README.md) · [Lean U.S. Law result schema](https://github.com/lexifina/lean-us-law/blob/07d1dc154aefdea4e156a0fdb794ed8ac71d43cc/results/SCHEMA.md)
 
 ## Prior Taiwan layout and Quickstart checks
 

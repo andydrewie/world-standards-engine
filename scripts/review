@@ -18,5 +18,5 @@ PY
 then
   .venv/bin/python -m pip install -r requirements.txt || { echo "Check package access. 請核對套件存取權。" >&2; exit 1; }
 fi
-lake build Wse wse-eval || { echo "Check lean-toolchain and Elan. 請檢查 Lean 版本與 Elan。" >&2; exit 1; }
+lake build Wse wse-eval wse-evidence || { echo "Check lean-toolchain and Elan. 請檢查 Lean 版本與 Elan。" >&2; exit 1; }
 exec .venv/bin/python -m apps.scope.server "$@"

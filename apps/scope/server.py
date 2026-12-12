@@ -7,9 +7,9 @@ import mimetypes
 import re
 from threading import Lock
 
-from wse import scope, scope_source, scope_xbrl
+from wse import decision, scope, scope_source, scope_xbrl
 from wse.records import canonical, decode_json
-from .build import asset, revision
+from .build import UI, asset, revision
 
 LIMIT = 24 * 1024 * 1024
 LOCK = Lock()  # Serialize the processor's process-wide state, not static requests.
@@ -20,6 +20,16 @@ BAD = [
 
 
 def request(route, body):
+    if route == "decision-open":
+        decision.shape(body, "data")
+        raw = base64.b64decode(body["data"], validate=True)
+        if len(raw) > 16 * 1024 * 1024:
+            raise ValueError(decision.INVALID)
+        return decision.reopen(decode_json(raw))
+    if route == "decision":
+        return decision.assess(body)
+    if route == "decision-record":
+        return decision.record(body)
     if route == "assess":
         scope.shape(body, "draft packet")
         doc = scope.assess(body["draft"], body["packet"])
@@ -81,7 +91,12 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(b"", 403)
         name = self.path.split("?", 1)[0][1:] or "index.html"
         try:
-            data = asset(name, self.server.build)
+            if name == "decision-policy.json":
+                return self.send(canonical(decision.catalog()))
+            if name in ("decision.html", "decision.js", "decision.css"):
+                data = (UI / name).read_bytes()
+            else:
+                data = asset(name, self.server.build)
         except FileNotFoundError:
             return self.send(b"", 404)
         self.send(data, kind=mimetypes.guess_type(name)[0] or "application/octet-stream")
@@ -123,8 +138,12 @@ def server(port):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("--port", type=int, default=8765)
+    cli.add_argument("--decision", action="store_true", help="Show the pre-commitment review address")
+    args = cli.parse_args()
     try:
-        with server(cli.parse_args().port) as http:
+        with server(args.port) as http:
+            if args.decision:
+                print(f"Decision review · 決策審查 http://127.0.0.1:{http.server_port}/decision.html", flush=True)
             print(f"Scope 1 review · 本機審閱 http://127.0.0.1:{http.server_port}/", flush=True)
             http.serve_forever()
     except OSError:

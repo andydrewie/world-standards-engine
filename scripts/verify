@@ -96,3 +96,6 @@ python -m tests.scope.check_ui --site "$portfolio_dir/combined"
 python -m tests.scope.check_portable --site "$portfolio_dir/combined"
 python -m operations.review_archive --site "$portfolio_dir/combined" --output "$portfolio_dir/site.zip"
 python -m runs.scope.check --retained-only
+
+# Dated pre-commitment reviews and two-cutoff rollout.
+python -m tests.scope.decision_ui

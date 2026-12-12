@@ -13,7 +13,7 @@ POLICY = load(ROOT / "cases/decision/policy.json")
 PROFILES = index_unique(POLICY["profiles"], "profile")
 FINANCE = "cost delayDays dailyCost lowBps highBps exposure"
 HEADER = "profile entity site object owner date cutoff currency records " + FINANCE
-EVENT = "key state recorded ref entity site period scope id"
+EVENT = "key state recorded ref entity site period scope object edition id"
 BAD = "Check the decision fields and dates. 請核對決策欄位與日期。"
 INVALID = "Check the evidence reference, date and saved record. 請核對證據來源、日期與儲存紀錄。"
 
@@ -54,8 +54,12 @@ def validate(d):
         shape(r, EVENT)
         require(all(text(v) for v in r.values()) and r["key"] in checks, INVALID)
         day(r["recorded"])
-        day(r["period"])
+        require(r["recorded"] <= day(r["period"]), "Evidence postdates the action. 證據日期晚於行動日。")
         require(r["state"] in ("yes", "no", "unknown", "withdrawn"), INVALID)
+        original = select(d["profile"], r["edition"])
+        require(r["edition"] == original["from"] and r["edition"] <= r["period"], INVALID)
+        require(binding({"object": r["object"], "date": r["period"], "entity": r["entity"],
+                         "site": r["site"]}, original, r["key"])["scope"] == r["scope"], INVALID)
         require(r["id"] == digest(canonical({k: v for k, v in r.items() if k != "id"})), INVALID)
     index_unique(d["records"], "record")
     return p
@@ -71,7 +75,7 @@ def record(body):
     d = body["draft"]
     p = validate(d)
     r = {k: v for k, v in body.items() if k != "draft"}
-    r.update(binding(d, p, r["key"]))
+    r.update(binding(d, p, r["key"]), object=d["object"], edition=p["from"])
     r["id"] = digest(canonical(r))
     validate({**d, "records": d["records"] + [r]})
     return {"record": r}
@@ -80,7 +84,7 @@ def record(body):
 def economics(d):
     """Whole currency units in. Exact decimal endpoints, threshold rounded upward to 6 places."""
     cost, delay, daily, low, high, loss = (d[k] for k in FINANCE.split())
-    wait = 0 if delay == 0 else None if None in (delay, daily) else delay * daily
+    wait = 0 if delay == 0 or daily == 0 else None if None in (delay, daily) else delay * daily
     total = None if None in (cost, wait) else cost + wait
     with localcontext() as ctx:
         ctx.prec = 60
@@ -93,7 +97,13 @@ def economics(d):
         pct = None
         if loss and total is not None:
             pct = str((Decimal(total * 100) / loss).quantize(Decimal("0.000001"), rounding=ROUND_CEILING))
-        return dict(total=None if total is None else str(total), breakEvenPct=pct,
+        if total == 0:
+            feasibility = "no-cost"
+        elif total is None or loss is None:
+            feasibility = "unknown"
+        else:
+            feasibility = "impossible" if total > loss else "conditional"
+        return dict(feasibility=feasibility, total=None if total is None else str(total), breakEvenPct=pct,
                     netLow=net(low), netHigh=net(high), attributedSavings=None)
 
 
@@ -122,10 +132,39 @@ def assess(d):
                 ])
     result, execution = evaluate(wire)
     outcome = result["alternatives"][0]
-    answer = dict(version=POLICY["version"], editionFrom=p["from"], standards=p["standards"],
-                  status=outcome["status"], checks=list(claims.values()), available=p["available"],
+    next_step = p["available"]
+    if outcome["status"] == "ready-within-assessed-scope":
+        next_step = ["Submit the evidence and any remaining obligations to the authorized reviewer before acting.",
+                     "行動前請將證據與其他待辦義務提送有權審查者。"]
+    excluded = [{k: r[k] for k in ("key", "recorded", "ref")}
+                for r in d["records"] if r["recorded"] > cutoff]
+    if excluded and outcome["status"] == "ready-within-assessed-scope":
+        next_step = ["This is a historical result. Reassess with the later records before handoff.",
+                     "此為歷史結果。提交前請納入較晚的紀錄重新評估。"]
+    answer = dict(excluded=excluded, version=POLICY["version"], editionFrom=p["from"], standards=p["standards"],
+                  status=outcome["status"], checks=list(claims.values()), available=next_step,
                   money=economics(d), executionAuthorized=permission, wire=wire, outcome=outcome)
     return dict(**answer, digest=digest(canonical([d, p, answer])), execution={**receipt, **execution})
+
+
+def reopen(data):
+    shape(data, "version example history checksum")
+    require(data["version"] == POLICY["version"] and type(data["example"]) is bool
+            and isinstance(data["history"], list) and 1 <= len(data["history"]) <= 50, BAD)
+    require(digest(canonical({k: v for k, v in data.items() if k != "checksum"})) == data["checksum"], INVALID)
+    results = []
+    previous = None
+    for rev in data["history"]:
+        shape(rev, "draft digest")
+        draft = rev["draft"]
+        result = assess(draft)
+        if previous is not None:
+            records = previous["records"]
+            require(draft["profile"] == previous["profile"] and draft["records"][:len(records)] == records, INVALID)
+        previous = draft
+        require(result["digest"] == rev["digest"], INVALID)
+        results.append(result)
+    return dict(packet=data, results=results)
 
 
 def main():
@@ -133,13 +172,7 @@ def main():
     cli.add_argument("draft", help="One saved decision draft or workspace JSON")
     data = load(cli.parse_args().draft)
     if isinstance(data, dict) and "history" in data:
-        shape(data, "version example history")
-        require(data["version"] == POLICY["version"] and type(data["example"]) is bool
-                and isinstance(data["history"], list) and data["history"], BAD)
-        for rev in data["history"]:
-            shape(rev, "draft digest")
-            result = assess(rev["draft"])
-            require(result["digest"] == rev["digest"], INVALID)
+        result = reopen(data)["results"][-1]
     else:
         result = assess(data)
     print(json.dumps(result, ensure_ascii=False, indent=2))

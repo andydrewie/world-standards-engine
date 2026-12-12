@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>Decision review · 決策審查</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="decision.css">
+  <script type="module" src="decision.js"></script>
+</head>
+<body>
+  <a id="skip" href="#workspace">Skip to review · 前往審查</a>
+  <header><div id="bar" class="frame"></div></header>
+  <p id="progress" role="status"></p>
+  <p id="error" class="frame error" role="alert" tabindex="-1" hidden></p>
+  <main class="frame" id="workspace" tabindex="-1">
+    <p>Opening your workspace…　正在開啟工作區…</p>
+    <noscript>Enable JavaScript and reload. 請啟用 JavaScript 後重新載入。</noscript>
+  </main>
+  <footer class="frame"></footer>
+  <input type="file" accept=".json,application/json" id="file" hidden>
+  <dialog aria-labelledby="dialog-title">
+    <div id="editor"></div>
+    <p class="error" role="alert" tabindex="-1" hidden></p>
+  </dialog>
+  <article id="paper"></article>
+</body>
+</html>

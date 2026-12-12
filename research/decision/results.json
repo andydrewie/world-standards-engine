@@ -1,0 +1,381 @@
+{
+  "sha256": {
+    "research/decision/rubric.json": "3c5586dbf0b1b039d42962ccdcd134eb489144704dd2394ba10e5000847faf7b",
+    "research/decision/acceptance-sources.json": "9f52c513f4e169f0172153a6727cf13d25f4de9de57df5be550a9526333da97f",
+    "cases/decision/policy.json": "7694ef23e85ea76c6da10760f5c755ff3ef3f1a7a70a8bc643483bda00851458",
+    "research/decision/experiment/packet.txt": "da307eb4f01f1b23dda6e2bef271f7ec57bdaa6a45bbf009a9c5a8bf5caf03aa",
+    "research/decision/experiment/design.json": "423d93f17f1f163cd27f48bac28caf803eb830eb7fe9f88c05bd6bf92b8558cf",
+    "research/decision/experiment/supplement.txt": "33ce00ea235710de81827cc3e65855d5de64fe2cc84e0643a7452413ba7464ba",
+    "research/decision/experiment/replies.md": "f9db20cac3d9000945b38346c775e4a5a53bb6a1bf1b7fa7fb20ceadc5a219b3",
+    "research/decision/experiment/marks.json": "84ac9da023056bf46f388bfe24b4468d27caa8a24ceffb30092bd8afe79697ed",
+    "research/decision/revision/key.json": "8b47707afe043e289e01fb21593bde1c51a8fe6051eccd5c025376eb107868e4",
+    "research/decision/revision/ledger.json": "f0cd62d4e8387a2fc0acab6fc7b3c8e38d7e03344da8bf47e4ed5ea0432c109a",
+    "research/decision/revision/packet.txt": "23eaea975596411a95c5cadc484b9fec2a205e8498f8299a36ef1881258c7595",
+    "research/decision/revision/scoring.txt": "6c27310b6c2bfe56351dd1ee766b1bb971e6d6e19d58ad43900e1ff82fd3e705",
+    "research/decision/revision/response.json": "8b47707afe043e289e01fb21593bde1c51a8fe6051eccd5c025376eb107868e4"
+  },
+  "advice": {
+    "public": {
+      "scores": {
+        "37": {
+          "A": {
+            "earned": 5,
+            "errors": []
+          },
+          "B": {
+            "earned": 5,
+            "errors": []
+          },
+          "C": {
+            "earned": 4,
+            "errors": []
+          }
+        },
+        "16": {
+          "A": {
+            "earned": 4,
+            "errors": []
+          },
+          "B": {
+            "earned": 5,
+            "errors": []
+          },
+          "C": {
+            "earned": 4,
+            "errors": []
+          }
+        }
+      },
+      "earned": 27,
+      "possible": 30
+    },
+    "assisted": {
+      "scores": {
+        "21": {
+          "A": {
+            "earned": 5,
+            "errors": []
+          },
+          "B": {
+            "earned": 5,
+            "errors": []
+          },
+          "C": {
+            "earned": 5,
+            "errors": []
+          }
+        },
+        "09": {
+          "A": {
+            "earned": 5,
+            "errors": []
+          },
+          "B": {
+            "earned": 5,
+            "errors": []
+          },
+          "C": {
+            "earned": 5,
+            "errors": []
+          }
+        }
+      },
+      "earned": 30,
+      "possible": 30
+    }
+  },
+  "historical": {
+    "A": {
+      "before": {
+        "cutoff": "2018-08-02",
+        "sources": {
+          "tsmc-risk": [
+            "2018-04-19",
+            "be28016aebc51ccf55d60724a793517c42cc130077affdb19960ec13ac814cfb"
+          ],
+          "tsmc-guidance": [
+            "2018-07-19",
+            "5381ff45a63d165fad2490e0b2244c7614728abaee9d3744b357dfc5d5096e39"
+          ],
+          "nist-53-r4": [
+            "2015-01-22",
+            "e6f8a1aae41168f4ec9edc5b34aee0a21f2c888c78bf1de33e6ec63a0209db4e"
+          ],
+          "nist-csf-11": [
+            "2018-04-16",
+            "0f3ca796610ab024cbc3484cbd6799e19b4d9159d3634972a2a76af83f15fb92"
+          ]
+        },
+        "status": "review-required",
+        "checks": [
+          {
+            "id": "isolate",
+            "refs": [],
+            "state": "unknown",
+            "fit": "missing"
+          },
+          {
+            "id": "integrity",
+            "refs": [],
+            "state": "unknown",
+            "fit": "missing"
+          },
+          {
+            "id": "recovery",
+            "refs": [],
+            "state": "unknown",
+            "fit": "missing"
+          }
+        ],
+        "digest": "d3baef8610f79651c6ccecbae1651571192632c3dc214ec8674f69dd76b138c9",
+        "net": null
+      },
+      "after": {
+        "observation": "tsmc-revision",
+        "outcome": "tsmc-loss",
+        "known": "2018-08-06",
+        "amountKnown": "2018-11-13",
+        "amount": 2596046000,
+        "kind": "cost of revenue",
+        "currency": "TWD"
+      },
+      "syntheticFailure": {
+        "check": "isolate",
+        "status": "blocked-under-assessed-rules"
+      },
+      "sensitivity": {
+        "allIn": 1000000,
+        "netByBps": {
+          "0": "-1000000",
+          "100": "24960460",
+          "1000": "258604600",
+          "10000": "2595046000"
+        },
+        "thresholdPP": "0.038521",
+        "feasibility": "conditional"
+      },
+      "attributedSavings": null
+    },
+    "B": {
+      "before": {
+        "cutoff": "2016-07-31",
+        "sources": {
+          "rights-umc:3": [
+            "2016-05-25",
+            "6f83ba8e521e31a7216123a0d870533f1f42f8663c56dc64fd7c748a35ac1057"
+          ]
+        },
+        "status": "review-required",
+        "checks": [
+          {
+            "id": "origin",
+            "refs": [],
+            "state": "unknown",
+            "fit": "missing"
+          },
+          {
+            "id": "rights",
+            "refs": [],
+            "state": "unknown",
+            "fit": "missing"
+          },
+          {
+            "id": "release",
+            "refs": [],
+            "state": "unknown",
+            "fit": "missing"
+          }
+        ],
+        "digest": "85bc49701d48c749d0e27d0a71216893167ffd56660a93db2128479361d9b389",
+        "net": null
+      },
+      "after": {
+        "observation": "rights-umc:0",
+        "outcome": "rights-umc:0",
+        "known": "2020-10-28",
+        "amountKnown": "2020-10-28",
+        "amount": 60000000,
+        "kind": "fine imposed",
+        "currency": "USD"
+      },
+      "syntheticFailure": {
+        "check": "rights",
+        "status": "blocked-under-assessed-rules"
+      },
+      "sensitivity": {
+        "allIn": 100000,
+        "netByBps": {
+          "0": "-100000",
+          "100": "500000",
+          "1000": "5900000",
+          "10000": "59900000"
+        },
+        "thresholdPP": "0.166667",
+        "feasibility": "conditional"
+      },
+      "attributedSavings": null
+    },
+    "C": {
+      "before": {
+        "cutoff": "2024-09-10",
+        "sources": {
+          "pre95": [
+            "2024-06-13",
+            "fc4826053386b5045e2d1b7fb11a68bb87116788fac4c32dc07c9cc9ec862f31"
+          ],
+          "pre96": [
+            "2024-09-10",
+            "e00435d18a9c289afff4612b07e6d9cd68260e85d0bfd649c7f1007a4210c778"
+          ],
+          "issuer23": [
+            "2024-06-30",
+            "0937a29db56fb440932fab7e9c032484b96f96ade58d7762a41eb7554933fa39"
+          ]
+        },
+        "status": "review-required",
+        "checks": [
+          {
+            "id": "terms",
+            "refs": [],
+            "state": "unknown",
+            "fit": "missing"
+          },
+          {
+            "id": "trial",
+            "refs": [],
+            "state": "unknown",
+            "fit": "missing"
+          },
+          {
+            "id": "backstop",
+            "refs": [],
+            "state": "unknown",
+            "fit": "missing"
+          }
+        ],
+        "digest": "d424e2798623474ec9e3940b8e8e7a275799c974eb4ce7a9f1631092be02250a",
+        "net": null
+      },
+      "after": {
+        "observation": "ministry",
+        "outcome": "ministry",
+        "known": "2025-06-23",
+        "amountKnown": "2025-06-23",
+        "amount": 300000,
+        "kind": "fine imposed",
+        "currency": "TWD"
+      },
+      "syntheticFailure": null,
+      "sensitivity": {
+        "allIn": 500000,
+        "netByBps": {
+          "0": "-500000",
+          "100": "-497000",
+          "1000": "-470000",
+          "10000": "-200000"
+        },
+        "thresholdPP": "166.666667",
+        "feasibility": "impossible"
+      },
+      "attributedSavings": null
+    }
+  },
+  "revision": {
+    "agent": {
+      "earned": 18,
+      "possible": 18,
+      "answers": {
+        "WaferMap-21": [
+          "review",
+          "ready",
+          [
+            "integrity",
+            "recovery"
+          ]
+        ],
+        "ReelTrack-8": [
+          "ready",
+          "ready",
+          []
+        ],
+        "ProbeLog-3": [
+          "ready",
+          "blocked",
+          [
+            "isolate",
+            "integrity"
+          ]
+        ],
+        "TrayCount-16": [
+          "ready",
+          "review",
+          [
+            "recovery"
+          ]
+        ],
+        "BinSort-7": [
+          "blocked",
+          "review",
+          [
+            "integrity"
+          ]
+        ],
+        "EtchQueue-34": [
+          "blocked",
+          "blocked",
+          [
+            "isolate"
+          ]
+        ]
+      }
+    },
+    "wse": {
+      "earned": 18,
+      "possible": 18,
+      "answers": {
+        "WaferMap-21": [
+          "review",
+          "ready",
+          [
+            "integrity",
+            "recovery"
+          ]
+        ],
+        "ReelTrack-8": [
+          "ready",
+          "ready",
+          []
+        ],
+        "ProbeLog-3": [
+          "ready",
+          "blocked",
+          [
+            "isolate",
+            "integrity"
+          ]
+        ],
+        "TrayCount-16": [
+          "ready",
+          "review",
+          [
+            "recovery"
+          ]
+        ],
+        "BinSort-7": [
+          "blocked",
+          "review",
+          [
+            "integrity"
+          ]
+        ],
+        "EtchQueue-34": [
+          "blocked",
+          "blocked",
+          [
+            "isolate"
+          ]
+        ]
+      }
+    }
+  }
+}

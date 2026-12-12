@@ -8,7 +8,7 @@ ORDER = ("tsmc-recovery", "umc-growth", "mailiao", "tsmc-power", "umc-rights", "
 
 def assemble(incidents):
     sources = {}
-    for group in ("continuity", "value", "power", "mailiao"):
+    for group in ("continuity", "value", "power", "mailiao", "bank"):
         raw = read_pinned(BASE/group/"sources.json")["sources"]
         sources[group] = index_unique(raw,"receipt") if isinstance(raw,list) else raw
     for group, incident in (("rights","rights-umc"), ("banks","bank-fubon-2012")):

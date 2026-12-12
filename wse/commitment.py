@@ -140,7 +140,8 @@ def _facts(p,o,support,t):
     facts.update(always="yes",transfer=truth(o["transfer"]),offsite=truth(o["community"]),
                  priced="yes" if o["high"] is not None else "unknown",community="unknown",
                  routeDeclared="yes" if p["route"]!="unknown" and p["basis"] else "unknown",
-                 delivery=truth(t["slack"]>=0 if t["slack"] is not None else None))
+                 lineOnTime=truth(t["line"]<=t["target"] if t["line"] else None),
+                 waterOnTime=truth(t["water"]<=t["target"] if t["water"] and t["water"]>=p["date"] else None))
     return facts
 
 

@@ -4,7 +4,7 @@ import {ledger} from './ledger.js'
 const $ = s => document.querySelector(s)
 const local = document.documentElement.dataset.mode === 'local'
 const repo = 'https://github.com/andydrewie/world-standards-engine'
-const guide = repo+'/blob/main/docs/BOARD.md'
+const guide = repo+'/blob/240cd51b70cf3981affcafab408d5216684d5550/docs/BOARD.md'
 const langKey = () => zh ? "zh-Hant" : "en"
 const t = (en,tw) => zh ? tw : en
 const raw = s => Array.isArray(s) ? s[+zh] : s
@@ -33,6 +33,7 @@ async function request(url,data,blob=false) {
   return blob ? res.blob() : res.json()
 }
 function fail(err) {
+  if(!doc) $('#record').replaceChildren()
   const el=$('#error')
   el.hidden=false
   el.textContent=t('Unable to apply this change. ','無法完成此操作。')+err.message
@@ -142,8 +143,9 @@ function tools(){
     $('#revise').onclick=()=>edit(true)
     $('#xbrl').onclick=()=>guard(async()=>download(await request('api/export',{doc},true),'.zip'))
   }
+  const archive=($('#wse-return')?'../portfolio/':'https://andydrewie.github.io/world-standards-engine/')+'?lang='+langKey()+'#2330-tool-review'
   $('#about').innerHTML=`<div>${t('Research edition · No company participation or permission to execute. Verify the law, scope and signatory before acting.','研究版 · 無公司參與，未授權執行。行動前請確認法規、範圍與簽署權限。')}</div>
-    <div>${link(guide,t('Local setup','本機安裝'))}　${link(repo,t('Sources & verification','來源與驗證'))}　${link('https://andydrewie.github.io/world-standards-engine/',t('Taiwan 20 archive','臺灣 20 歷史版'))}</div>`
+    <div>${link(guide,t('Local setup','本機安裝'))}　${link(repo,t('Sources & verification','來源與驗證'))}　${link(archive,t('Taiwan 20 archive','臺灣 20 歷史版'))}</div>`
 }
 function timeline(){
   const names=zh?['提案','新證據','有條件決定','條件完成','撤回佐證']:['Proposal','New evidence','Decision','Condition met','Withdrawal']
@@ -219,7 +221,7 @@ function sources(){
      <details><summary>${t('Rule & calculation record','規則與計算紀錄')}</summary>
      <pre>${esc(JSON.stringify({wire,inputs:a.wire.alternatives.find(x=>x.id===active.id).facts,reason:f.reason,execution:a.execution},null,2))}</pre></details>
      <p>${t('Research interpretation · Baseline','研究解讀 · 基準日')} ${a.baseline} · ${t('Assume unchanged through the action. Recheck before reliance.','假設行動日前未變更。採用前請複核。')}</p>
-     ${link(repo+'/blob/main/research/board/'+({bank:'banks',treasury:'banks',environment:'env'}[p.family]||p.family)+'.md',t('Source investigation','來源調查'))}
+     ${link(repo+'/blob/240cd51b70cf3981affcafab408d5216684d5550/research/board/'+({bank:'banks',treasury:'banks',environment:'env'}[p.family]||p.family)+'.md',t('Source investigation','來源調查'))}
     </article>`
 }
 function comparison(){
@@ -332,7 +334,8 @@ function actions() {
   }
 }
 guard(async()=>{
-  meta=await request('library.json')
+  document.documentElement.lang=langKey()
+  meta=await (local ? request('library.json') : published.json('library.json'))
   const hash=location.hash.slice(1)
   await choose(Object.hasOwn(meta.names,hash)?hash:'labor')
 })

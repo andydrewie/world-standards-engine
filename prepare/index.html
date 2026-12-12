@@ -2,6 +2,8 @@
 <html lang="en" data-mode="reader">
 <head>
 <meta charset="utf-8">
+<script type="application/json" id="wse-packets">{"0.json":"11a0e8837959297ddba0781ca85e57ea0fce6fd7fbd81bfdfb77af9335756f86","0.zip":"2aa932c8abbc4ca51ce76e4eaf0e57896a9875ab1c30c5d184d7f11d16178ac4","1.json":"51374f8645e5e31a3018bb83f46e4af3b50a4ba7aac007f9b6e5573c57db1958","1.zip":"f56fb09af9c37905b57ae1490ac885750ab59e0bc41f84ac191405512206190c","2.json":"f695ed5335717b5b38a3c1a5c07763abb55385afdb430b59d465fafe84b38ef1","2.zip":"f56fb09af9c37905b57ae1490ac885750ab59e0bc41f84ac191405512206190c","3.json":"dec6e743dbe509118a80f9328c98854f14e87d8dcc6ae2b7e55071b8651f5387","3.zip":"34f6154e6e5163ad97848515f191ba4f0a578c66beeff15bcc7ed3ee81489914","4.json":"92358642e4e6e4bf2f29896a8c7b4f7ad5003a5ada2eae6c3bfe22acc98578ef","4.zip":"f56fb09af9c37905b57ae1490ac885750ab59e0bc41f84ac191405512206190c"}</script>
+<script defer src="published.js" integrity="sha256-vvLXtkpCqLoGVPDl69CDg+JodKIVX7HSaW9g3FMpZmw="></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Line start · World Standards Engine</title>
 <meta name="description" content="Prepare a production decision, compare three schedules and revisit the meeting when the evidence changes. A bilingual research exercise.">
@@ -9,9 +11,33 @@
 <link rel="stylesheet" href="room.css">
 <script src="room.js" defer></script>
 
+<style>/* The exercise controls update html[lang]. Keep the return link in that language. */
+#wse-return {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 18px;
+  background: #e9f2ec;
+  color: #34534c;
+  border-bottom: 1px solid #cfdfd6;
+  padding: 6px 4%;
+  font: 500 13px/1.45 system-ui, "Noto Sans TC", sans-serif;
+}
+#wse-return a { color: #14594e; font-weight: 650; padding: 5px 0; text-underline-offset: 3px }
+html[lang="zh-Hant"] #wse-return .en,
+html:not([lang="zh-Hant"]) #wse-return .zh { display: none }
+@media print { #wse-return { display: none } }
+</style>
 </head>
 <body>
 <a id="skip" href="#room">Skip to the decision</a>
+<div id="wse-return" data-revision="2849213c5392a5114fe4b122dbabc107df52b43c">
+      <a class="en" href="../">← Scope 1 evidence review</a>
+      <a class="zh" href="../?lang=zh-Hant">← 範疇一排放佐證審查</a>
+      <span><span class="en">Prepared example</span><span class="zh">預先評估範例</span> ·
+      <a href="https://github.com/andydrewie/world-standards-engine/tree/2849213c5392a5114fe4b122dbabc107df52b43c">2849213c</a></span>
+    </div>
 <header><div class="wrap"><img alt="" src="mark.svg" width="32" height="32"><b>World Standards Engine</b><span id="mode"></span><button id="language">繁體中文</button></div></header>
 <div id="error" role="alert" hidden></div>
 <main class="wrap" id="room" tabindex="-1" aria-busy="true"><p>Preparing the decision… · 載入中…</p></main>

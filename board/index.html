@@ -2,6 +2,8 @@
 <html lang="en" data-mode="reader">
 <head>
 <meta charset="utf-8">
+<script type="application/json" id="wse-packets">{"library.json":"46cbf9c43f063f87faa039054a10f05feaee4977b0e23eb3e032cf524d7fae40"}</script>
+<script defer src="published.js" integrity="sha256-vvLXtkpCqLoGVPDl69CDg+JodKIVX7HSaW9g3FMpZmw="></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Decision room · World Standards Engine</title>
 <meta name="description" content="Review a proposal, weigh alternatives and follow the evidence as it changes. Taiwan enterprise decision research.">
@@ -13,9 +15,33 @@
 <link rel="stylesheet" href="editor.css">
 <link rel="stylesheet" href="ledger.css">
 <script type="module" src="main.js"></script>
+<style>/* The exercise controls update html[lang]. Keep the return link in that language. */
+#wse-return {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 18px;
+  background: #e9f2ec;
+  color: #34534c;
+  border-bottom: 1px solid #cfdfd6;
+  padding: 6px 4%;
+  font: 500 13px/1.45 system-ui, "Noto Sans TC", sans-serif;
+}
+#wse-return a { color: #14594e; font-weight: 650; padding: 5px 0; text-underline-offset: 3px }
+html[lang="zh-Hant"] #wse-return .en,
+html:not([lang="zh-Hant"]) #wse-return .zh { display: none }
+@media print { #wse-return { display: none } }
+</style>
 </head>
 <body>
 <a id="skip" href="#record">Skip to proposal</a>
+<div id="wse-return" data-revision="2849213c5392a5114fe4b122dbabc107df52b43c">
+      <a class="en" href="../">← Scope 1 evidence review</a>
+      <a class="zh" href="../?lang=zh-Hant">← 範疇一排放佐證審查</a>
+      <span><span class="en">Prepared example</span><span class="zh">預先評估範例</span> ·
+      <a href="https://github.com/andydrewie/world-standards-engine/tree/2849213c5392a5114fe4b122dbabc107df52b43c">2849213c</a></span>
+    </div>
 <header><div class="wrap">
 <div class="brand"><img src="mark.svg" width="34" height="34" alt="">World Standards Engine</div>
 <div id="tools"></div>

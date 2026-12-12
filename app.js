@@ -1,215 +1,403 @@
-"use strict";
-// The builder serializes whole Lean decisions with the exact brief and Arelle receipt.
-// This reader chooses a snapshot. It never ranks, tests thresholds, or resolves evidence.
-const $ = id => document.getElementById(id);
-const family = {
-  equipment:["Equipment & software","設備與軟體"], supplier:["Supply & process","供應與製程"],
-  reporting:["Reporting & assurance","報導與確信"], investment:["Investment & transactions","投資與交易"],
-  cyber:["Cyber & outsourcing","資安與委外"], operations:["Sector operations","產業營運"]
+// The reader presents existing packets. Only the loopback editor can request an evaluation.
+export const $ = s => document.querySelector(s);
+export const esc = value => String(value ?? "").replaceAll("&","&amp;")
+  .replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
+const mode = document.body.dataset;
+const local = mode.mode === "local";
+const embedded = $("#portable");
+const site = local || embedded ? "https://andydrewie.github.io/world-standards-engine/" : "./";
+let offline;
+const repo = "https://github.com/andydrewie/world-standards-engine/blob/";
+const params = new URLSearchParams(location.search);
+let chinese = params.get("lang") === "zh-Hant";
+export const t = (en, zh) => chinese ? zh : en;
+const pair = words => esc(words[Number(chinese)]);
+export const lang = () => t("en","zh-Hant");
+let editor, packet, files, selected, candidateId, facetId, bilingualError, busy = false, draftChanged = false;
+
+const symbols = {
+  yes:"M4 11l5 5L19 6", no:"M6 6l12 12M6 18L18 6", unknown:"M8 8a4 4 0 1 1 6 3q-2 1-2 3M12 18v.2",
+  conflict:"M4 8h15l-4-4M20 16H5l4 4", down:"M5 9l7 7 7-7", go:"M3 12h17m-7-7 7 7-7 7",
+  save:"M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5", plus:"M12 4v16M4 12h16",
+  doc:"M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h4", withdrawn:"M4 12h16",
+  active:"M7 18H5a4 4 0 0 1-1-8 8 8 0 0 1 16 2 3 3 0 0 1-1 6h-2M9 16l3 3 3-3M12 12v7",
+  local:"M5 4h14v12H5zM2 20h20", reader:"M3 4q6-1 9 2 3-3 9-2v15q-6-1-9 2-3-3-9-2zM12 6v15"
 };
-const statusLabels = {
-  "ready-within-assessed-scope":["Ready in scope","範圍內可行","good"],
-  "blocked-under-assessed-rules":["Blocked","受阻","stop"],
-  "review-required":["Review required","待複核","warn"], conditional:["Conditional","有條件可行","cond"],
-  yes:["Supported","支持","good"],no:["Adverse","不支持","cond"],conflict:["Conflict","矛盾","warn"],
-  unknown:["Unknown","未知","warn"],satisfied:["Met","符合","good"],blocked:["Blocked","受阻","stop"],
-  "not-applicable":["Out of scope","不適用",""],"condition-unmet":["Unmet","待補","cond"],
-  unresolved:["Unresolved","未釐清","warn"]
-};
-const challenges = {
-  none:["Use dated evidence","採用當日證據"], missing:["Remove control record","移除控制紀錄"],
-  conflict:["Competing control records","相互矛盾的控制紀錄"], "wrong-entity":["Control · other issuer","控制 · 其他發行人"],
-  "wrong-period":["Control · other date","控制 · 其他日期"],"wrong-scope":["Control · other scope","控制 · 其他範圍"],
-  yes:["Stipulate positive evidence","假設控制證據支持"],no:["Stipulate negative evidence","假設控制證據不支持"],
-  "public-missing":["Remove public values","移除公開數據"],"public-conflict":["Contradict public values","假設公開數據矛盾"],
-  "public-entity":["Figures · other issuer","數據 · 其他發行人"],"public-period":["Figures · other period","數據 · 其他期間"],
-  "public-scope":["Figures · other boundary","數據 · 不同邊界"]
-};
-const signs = {gt:">",ge:"≥",lt:"<",le:"≤",eq:"="};
-let locale = 0, catalog, current, archive, generation=0;
-let index = 0, override = "none", urls = [];
-const t = (en,zh) => locale ? zh : en;
-const l = pair => pair[locale];
-const esc = v => String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
-const txt = p => esc(l(p));
-const badge = k => '<span class="badge '+statusLabels[k][2]+'">'+txt(statusLabels[k])+'</span>';
-const option = (key,pair) => '<option value="'+esc(key)+'">'+txt(pair)+'</option>';
-const repo = "https://github.com/andydrewie/world-standards-engine";
-function translate(){
-  document.documentElement.lang = t("en","zh-Hant");
-  $("lang").textContent=t("繁體中文","English");
-  $("catalogTitle").textContent=t("Decision library","決策案例庫");
-  $("coverage").textContent=t("Coverage","涵蓋範圍");
-  $("search").placeholder=t("Find an issuer or decision","搜尋公司、代號或決策");
-  $("search").setAttribute("aria-label",$("search").placeholder);
-  $("family").setAttribute("aria-label",t("Decision family","決策類別"));
-  $("foot").textContent=t("Research scenarios only. Issuer disclosures do not establish consent, site readiness or authority to act.",
-      "僅供情境研究。發行人公開資訊無法證實同意、廠區就緒或行動授權。");
-  $("credit").textContent=t("Selected fields and WSE mappings","選取欄位與 WSE 對應資料");
-  const filter=$("family").value;
-  $("family").innerHTML=option("",["All families","全部類別"])+Object.entries(family).map(([key,pair])=>option(key,pair)).join("");
-  $("family").value=family[filter]?filter:"";
-  browse($("library").classList.contains("open"));
-  library();
+export function icon(name){
+  const key = ({match:"yes",mismatch:"no"})[name] || name;
+  return `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${symbols[key] || symbols.unknown}"/></svg>`;
 }
-function browse(open){
-  $("library").classList.toggle("open", open);
-  $("browse").setAttribute("aria-expanded", String(open));
-  $("browse").textContent=open?t("Close library","關閉案例庫"):t("Browse all decisions","瀏覽所有決策");
+export const fieldTitles = {
+  issued:["Issue date","出具日期"], provider:["Verification provider","查證機構"],entity:["Reporting entity","報導個體"],
+  population:["Reporting population","報導母體"], metric:["Metric","指標"], amount:["Amount","數量"],unit:["Unit","單位"],
+  period:["Reporting period","報導期間"],direct:["Direct verification","直接查證"],procedure:["Verification procedure","查證程序"],
+  criteria:["Inventory criteria","盤查準則"],level:["Assurance level","確信程度"],terms:["Terms of use","使用條款"]
+};
+const keys = {"document-available":"issued","direct-verification":"direct",issuer:"entity",boundary:"population","inventory-criteria":"criteria"};
+const labels = {...fieldTitles,issued:["Document available","文件可取得"],reliance:["Reliance","信賴權限"],candidate:["Document","文件"]};
+export const label = key => labels[keys[key] || key] ? pair(labels[keys[key] || key]) : esc(key);
+const states = {
+  match:["Technical match","技術條件吻合"], mismatch:["Technical mismatch","技術條件不符"],
+  yes:["Match","吻合"], no:["Mismatch","不符"], conflict:["Conflicting evidence","證據衝突"],
+  unknown:["Unresolved","待釐清"], unresolved:["Unresolved","待釐清"], withdrawn:["Withdrawn","已撤回"],
+  restricted:["Restricted","受限"], accepted:["Accepted","已採納"], corrected:["Corrected","已更正"], rejected:["Rejected","已駁回"],
+  limited:["Limited","有限確信"], reasonable:["Reasonable","合理確信"], Scope1:["Scope 1","範疇一"]
+};
+export const translate = key => Object.hasOwn(states,key) ? pair(states[key]) : esc(key);
+export const short = hash => esc(hash?.slice(0,12));
+export function external(href,text){
+  return `<a target="_blank" rel="noopener noreferrer" href="${esc(href)}">${esc(text)} ↗</a>`;
 }
-function library(){
-  const q=$("search").value.trim().toLowerCase();
-  const rows=catalog.items.filter(row=>(!$("family").value || row.family===$("family").value) &&
-    [row.code,...row.name,...row.title,...row.sector,...family[row.family]].join(" ").toLowerCase().includes(q));
-  const groups=new Map();
-  for(const row of rows){
-    if(!groups.has(row.code))groups.set(row.code,[]);
-    groups.get(row.code).push(row);
+export const number = s => esc(s).replace(/^(\d+)/, m => m.replace(/\B(?=(\d{3})+(?!\d))/g, ","));
+export function passage(source, row){
+  return source.pages[row.page-1]?.split("\n").slice(row.line-1, row.end).join("\n") || "";
+}
+export function locator(row){
+  return `${t("Page","頁")} ${esc(row.page)} · ${t("Line","行")} ${esc(row.line)}${row.end !== row.line ? "–"+esc(row.end) : ""}`;
+}
+export function focus(node) {
+  if(!node || node===document.body)return;
+  if(node.closest("[inert]")){
+    requestAnimationFrame(()=>{if(node.isConnected)focus(node);});
+    return;
   }
-  $("counts").textContent=t(groups.size+" companies · "+rows.length+" decisions",groups.size+" 家企業 · "+rows.length+" 項決策");
-  $("list").innerHTML=Array.from(groups,([code,pairs])=>'<div class="group"><div class="pickRow"><span>'+
-    txt(pairs[0].name)+'</span><span class="ticker">'+esc(code)+'</span></div>'+
-    pairs.map(row=>'<button class="pick" data-package="'+esc(row.id)+'" aria-current="'+(row.id===current?.id)+'">'+txt(row.title)+'</button>').join("")+"</div>").join("") ||
-    '<p class="empty">'+t("No matching decisions. Try a ticker or clear the filters.","查無案例，請輸入代號或清除篩選條件。")+'</p>';
+  node.focus({preventScroll:true});
+  if(node.getBoundingClientRect().top<5 || node.getBoundingClientRect().bottom>innerHeight)node.scrollIntoView({block:"center"});
 }
-function trace(s,f,ev,n,findings) {
-  const label = s.mode==="trigger" ? t("Control trigger","控制啟動條件") : t("Required comparison","必要比較");
-  const fit=ev.fit==="matched" && ev.scaled!==null;
-  const calc = fit ? esc(ev.scaled)+" "+esc(signs[s.op])+" "+esc(s.threshold) : t("Comparison unavailable","無法比較");
-  const exposed = s.mode==="trigger" ? badge(ev.state) : badge(findings.get("public-"+n).evaluation);
-  return '<article class="screen"><div class="between"><h3>'+txt(s.label)+'</h3>'+exposed+'</div>'+
-    '<div class="metric">'+calc+'</div><p class="minor">'+label+' · '+esc(f.unit)+' · '+esc(f.period)+'</p>'+
-    '<p>'+txt(s.reason)+'</p><details class="trace"><summary>'+t("Inspect source & calculation","查看來源與計算")+'</summary>'+
-    '<p><a target="_blank" rel="noopener" href="'+esc(f.url)+'">'+esc(f.source)+'</a> · '+esc(f.version)+' · '+esc(f.asOf)+'</p>'+
-    '<p>'+esc(f.locator)+'</p><p>'+esc(f.field)+' · '+esc(locale?f.boundaryZh:f.scope)+'</p>'+
-    '<p>'+t("Published baseline","原始公開值")+' <b>'+esc(f.value)+' '+esc(f.unit)+'</b> × '+esc(s.scale??"1")+' · '+
-    t("Rule threshold","門檻")+' '+esc(signs[s.op])+" "+esc(s.threshold)+'</p><p>'+t("Fit","比對")+' · '+esc(ev.fit)+' · '+txt(statusLabels[ev.state])+
-    '</p><p class="minor">'+esc(f.rights)+'</p><p><code>SHA-256 '+esc(f.sha256)+'</code></p></details></article>';
+export function error(message){
+  const box = $("#notice");
+  bilingualError = Array.isArray(message) ? message : null;
+  box.hidden = !message;
+  box.textContent = Array.isArray(message) ? t(...message) : message || "";
+  if(message) focus(box);
 }
-function releaseURLs(){for(const u of urls)URL.revokeObjectURL(u);urls=[];}
-function download(id, data, mime, filename){
-  const url=URL.createObjectURL(new Blob([data],{type:mime}));
-  urls.push(url);
-  $(id).href=url;
-  $(id).download=filename;
-}
-function render(){
-  if(!archive)return;
-  const day=catalog.dates[index], packet=archive[day][override], r=packet.result;
-  const d=r.case.decision,org=r.case.organization;
-  if(r.request.knowledge!==day||r.request.challenge!==override||d.id!==current.id)throw Error("Record identity");
-  const alts=new Map(r.alternatives.map(a=>[a.id,a]));
-  const findings = new Map(alts.get("proposal").findings.map(f=>[f.ruleId,f]));
-  const control = findings.get("control");
-  const proof = r.execution;
-  const note = catalog.reviewNotes?.[d.id];
-  const advisory = note ? '<div role="note" class="take review-note"><b>'+t("Source clarification","來源補充說明")+'</b><p>'+
-    txt(note)+'</p><a href="'+repo+'/blob/main/cases/tw20/research/'+esc(org.code)+'.md">'+
-    t("Review the source note","查看研究紀錄")+'</a></div>' : "";
-  const steps = [["Initial review","初次評估"],["New evidence","更新證據"],["Withdrawal","撤回證據"]];
-  const titles = catalog.dates.map((date,i)=>{
-    const view=archive[date][override].result;
-    return '<button class="step" data-date="'+date+'" aria-pressed="'+(i===index)+'"><span class="mono">'+
-      t(date.slice(-2)+" Dec 2026","12 月 "+date.slice(-2)+" 日")+'</span><b>'+txt(steps[i])+'</b>'+badge(view.status)+'</button>';
-  }).join("");
-  const changed=index>0 && override==="none";
-  const prior = changed ? archive[catalog.dates[index-1]].none.result.control.state : null;
-  const controlNote = changed ? t("Previous record","前次紀錄")+' · '+txt(statusLabels[prior])+' &nbsp; / &nbsp; '+t("Now","目前")+' · '+txt(statusLabels[r.control.state]) :
-      txt(challenges[override])+' · '+txt(statusLabels[r.control.state]);
-  const title=txt(d.title);
-  document.title=l(d.title)+" · "+org.name+" · WSE";
-  const ok=r.recommendation.eligibleIds.includes("proposal");
-  releaseURLs();
-  $("app").innerHTML=
-   '<section class="hero"><div class="eyebrow">'+txt(current.name)+' &nbsp; / &nbsp; '+esc(org.code)+' &nbsp; · &nbsp; '+txt(family[d.family])+'</div>'+
-   '<h1>'+title+'</h1><div class="line">'+badge(r.status)+'<span>'+t("Simulation · 15 Jan 2027","模擬行動日 · 2027 年 1 月 15 日")+'</span></div></section>'+
-   '<section class="box"><div class="between"><h2>'+t("What changes the decision?","哪些證據改變決策？")+'</h2><span class="minor">'+t("Select an evidence date","選取證據截止日")+'</span></div>'+
-   '<div class="results">'+titles+'</div><div class="side"><label for="challenge">'+t("Test another assumption","調整模擬假設")+'</label>'+
-   '<select id="challenge">'+catalog.challenges.map(k=>option(k,challenges[k])).join("")+'</select></div>'+
-   (override!=="none"?'<p class="take">'+t("Synthetic override applies to all three dates. Reset to dated evidence to inspect the original chain.","假設情境套用於三個日期。請切回當日證據以檢視原始紀錄。")+'</p>':'')+'</section>'+
-   '<section class="pair"><article class="box"><div class="eyebrow">'+t("Proposed action","擬議行動")+'</div><h3>'+txt(d.proposal)+'</h3>'+
-   '<p>'+t("Required evidence","必要證據")+' · '+txt(d.control)+'</p><p>'+badge(control.evaluation)+'</p>'+
-   '<p class="minor">'+controlNote+'</p></article>'+
-   '<article class="box"><div class="eyebrow">'+t("Alternative","備選方案")+'</div><h3>'+txt(d.fallback)+'</h3>'+
-   '<p>'+badge(alts.get("fallback").status)+'</p><p>'+ (ok ?
-     t("Both choices meet these checks. Choosing between them requires a preference or cost policy.","兩方案均符合所列條件，仍需依偏好或成本政策取捨。"):
-     t("Only the non-committing plan is eligible under these checks.","依目前評估，僅不作承諾的備選方案可行。"))+'</p></article></section>'+
-   '<section class="box record"><h2>'+t("Public evidence","公開證據")+'</h2>'+
-   '<p class="scope">'+esc(org.nameZh)+' · '+esc(org.businessId)+'</p><p>'+txt(d.scope)+'</p>'+
-   '<p class="minor">'+t("The figures are public. The comparisons are research assumptions.","數據取自公開資料，比較條件為研究假設。")+'</p>'+
-   d.screens.map((s,n)=>trace(s,r.case.observations[n],r.tests[n],n+1,findings)).join("")+'</section>'+
-   '<section class="box record"><h2>'+t("Decision basis","判斷依據")+'</h2><p>'+txt(d.authority)+'</p><p>'+txt(d.interpretation)+'</p>'+advisory+
-   '<div class="take"><p><b>'+txt(d.owner)+'</b> · '+t("If evidence needs resolution","如須補正證據")+'</p><p>'+txt(d.next)+'</p></div>'+
-   '<p><b>'+t("Assumptions","假設")+'</b> · '+txt(d.assumptions)+'</p><p><b>'+t("Outside this review","評估範圍外")+'</b> · '+txt(d.limit)+'</p>'+
-   '<details class="basis"><summary>'+t("Rule, evaluator and verification","規則、判定與驗證")+'</summary>'+
-   '<p><code>'+esc(control.interpretationId)+' · '+esc(control.reason)+' · '+esc(r.control.fit)+'</code></p>'+
-   '<p>'+t("Lean evaluates eligibility on the supplied facts. Source interpretation, evidence authenticity and numeric mapping require separate checks.","Lean 依輸入判斷資格。來源判讀、證據真實性及數值對應須另行查核。")+'</p>'+
-   '<p><a href="'+repo+'/blob/main/cases/tw20/issuers/'+esc(org.code)+'.json">'+t("Decision file","決策檔案")+'</a> · '+
-   '<a href="'+repo+'/blob/main/engine/Wse/ChangeTargets.lean">'+t("Proof statements","證明命題")+'</a></p>'+
-   '<p><code>Lean SHA-256 '+esc(proof.binarySha256)+'</code></p><p><code>Input SHA-256 '+esc(proof.inputSha256)+'</code></p></details></section>'+
-   '<section class="box record"><h2>'+t("Decision record","決策紀錄")+'</h2>'+
-   '<p class="minor">'+t("These precomputed Lean results are frozen for review. The WSE xBRL-JSON reports the assessment, separate from the issuer’s filings.","此為供核對的 Lean 預先計算結果。WSE xBRL-JSON 記載評估結果，與公司申報資料分開。")+'</p>'+
-   '<p><code>'+esc(r.decisionId)+'</code></p><div class="download"><a id="brief">'+t("Download brief","下載摘要")+'</a>'+
-   '<a id="record">JSON</a><a id="xbrl">xBRL-JSON · ZIP</a></div></section>';
-  $("challenge").value=override;
-  const suffix= d.id+"-"+day+"-"+override;
-  download("record",JSON.stringify(r,null,2)+"\n","application/json",suffix+".json");
-  download("brief",packet[document.documentElement.lang],"text/markdown;charset=utf-8",suffix+"-"+document.documentElement.lang+".md");
-  download("xbrl",Uint8Array.from(atob(packet.xbrl), c=>c.charCodeAt(0)),"application/zip",suffix+".zip");
-  Object.assign($("app").dataset,{decision:r.decisionId,package:d.id,status:r.status});
-  $("app").setAttribute("aria-busy","false");
-}
-async function select(id){
-  const token=++generation;
-  const row=catalog.items.find(item=>item.id===id);
-  current=row; archive=null; index=0; override="none"; releaseURLs();
-  const area=$("app");
-  for(const key of ["decision","package","status"])delete area.dataset[key];
-  area.setAttribute("aria-busy","true");
-  area.textContent=t("Loading verified record…","載入核實紀錄中…");
-  library();
-  try{
-    if(!row)throw Error("Unknown package");
-    const response=await fetch(row.path);
-    if(!response.ok)throw Error("Unavailable");
-    const raw=await response.arrayBuffer();
-    const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",raw)),n=>n.toString(16).padStart(2,"0")).join("");
-    if(hash!==row.sha256)throw Error("Integrity");
-    const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream("gzip"));
-    const views=await new Response(stream).json();
-    if(token!==generation)return;
-    archive=views; render();
-  }catch{
-    if(token!==generation)return;
-    archive=null;
-    area.setAttribute("aria-busy","false");
-    area.innerHTML='<section role="alert" class="box">'+t("Unable to verify this record. No decision is available.","無法核對此紀錄，目前無法提供決策。")+' <a href="./">'+t("Reload library","重新載入")+'</a></section>';
+export const digest = async raw => [...new Uint8Array(await crypto.subtle.digest("SHA-256",raw))]
+  .map(n=>n.toString(16).padStart(2,"0")).join("");
+export async function run(task, text=t("Working…","處理中…")){
+  if(busy)return;
+  busy = true;
+  error();
+  const previous = document.activeElement;
+  for(const node of [$("#tools"), $("#work"), $("#intro"), $("#lang")])node.inert=true;
+  $("#activity").textContent = text;
+  let failure;
+  try {await task();}
+  catch(e){failure = Array.isArray(e) ? e : [ "Could not open this record. Keep your files, reload the page and try again.", "無法開啟此紀錄。請保留檔案並重新載入網頁後再試。" ];}
+  finally{
+    busy = false;
+    $("#activity").textContent="";
+    for(const node of [$("#tools"), $("#work"), $("#intro"), $("#lang")])node.inert=false;
+    if(previous?.isConnected) focus(previous);
+    if(failure)error(failure);
   }
 }
-$("browse").onclick=()=>{const open=!$("library").classList.contains("open");browse(open);if(open){$("search").focus();$("library").scrollIntoView();}};
-$("list").onclick=e=>{
-  const button=e.target.closest(".pick");
-  if(!button)return;
-  const id=button.dataset.package;
-  history.pushState(null,"","#"+id);
-  browse(false);select(id);
-  window.scrollTo({top:0});
+function routeLegacy(){
+  if(!local && !embedded && /^#(?:\d{4}-[\w-]+|workspace)$/.test(location.hash)){
+    location.replace("./portfolio/"+location.search+location.hash);
+    return true;
+  }
+  return false;
+}
+function chrome(){
+  document.documentElement.lang=lang();
+  const title=t("Scope 1 evidence review","範疇一排放佐證審查");
+  document.title = title+" · World Standards Engine";
+  $("#skip").textContent = t("Skip to review","前往審查");
+  $("#lang").textContent = t("繁體中文","English");
+  $("#lang").lang = t("zh-Hant","en");
+  $("#mode").innerHTML = icon(mode.mode)+(local?t("Local workspace","本機工作區"):
+    embedded?t("Prepared example · offline","預先評估範例 · 離線"):t("Prepared example","預先評估範例"));
+  const query=chinese?"?lang=zh-Hant":"";
+  const links=[
+    ["prepare/","Can we start production?","可以開始投產嗎？"],
+    ["board/","What must the committee decide?","委員會須審議哪些事項？"],
+    ["replay/","Could a past decision have changed?","過往的決定有機會改變嗎？"],
+    ["replay/#power","Can electricity use grow?","如何因應用電成長？"],
+    ["replay/#dividends","Do distributions reconcile?","股利分派金額一致嗎？"],
+    [local || embedded?"#2330-tool-review":"portfolio/","Which requirements apply? · Taiwan 20","哪些要求適用？ · 臺灣 20 家企業"]
+  ];
+  $("#research").innerHTML=`<summary>${t("Other questions","其他決策")} ${icon("down")}</summary>
+    <nav>${links.map(([path,en,zh])=>external(site+path.replace(/(#.*)?$/,query+"$1"),t(en,zh))).join("")}</nav>`;
+  $("#intro").innerHTML=`<div><h1>${title}</h1><p>${local ?
+    t("Compare an assertion with reviewed passages and prepare a brief.","核對聲明與文件段落，製作審查摘要。"):
+    t("Compare two documents with a reported claim. Only the local workspace accepts new inputs.","用兩份文件核對一筆排放聲明。僅本機工作區可輸入新資料。")}</p></div>
+    ${local?"":`<details class="launch"><summary>${t("Review my evidence","審查我的佐證")} ${icon("go")}</summary>
+    <div><strong>${t("Start on your computer","在自己的電腦上啟動")}</strong>
+    <p>${t("In the reviewed checkout run","進入已審查的專案目錄並執行")} <code>./scripts/review</code></p>
+    <p>${t("Bring a permitted document and the exact claim. New input stays local.","備妥有權使用的文件與待查聲明。輸入資料留在本機。")}</p>
+    ${external(repo+(mode.build || "main")+"/docs/SCOPE.md",t("Setup & privacy","安裝與隱私"))}<br>
+    ${sampleLinks()}</div></details>`}`;
+  $("#footer").innerHTML=`<div>${t("Research comparison only. No authorization to publish or rely.","僅供研究比對。未授權發布或信賴。")}</div>
+    <div>${external(repo+(mode.build || "main")+"/docs/SCOPE.md", t("Method and limits","方法與限制"))}
+    ${!local?" · "+t("Assessment as of 2026-12-12 · Packet","評估基準日 2026-12-12 · 資料包")+" <code>"+short(mode.digest)+"</code>":""}
+    ${mode.build ? " · "+t("Build","版本")+" <code>"+short(mode.build)+"</code>" : ""}</div>`;
+}
+export function sampleLinks(){
+  const href=name=>offline?offline.samples[name]:"./"+name;
+  return `<p>${t("Fictional training files","虛構練習檔案")}<br>
+    <a href="${href("example.json")}" download="example.json">WSE xBRL-JSON</a> · <a href="${href("line4.txt")}" download="line4.txt">${t("Text excerpt","文字摘錄")} ↓</a></p>`;
+}
+export function policy(){
+  return `<details id="policy" class="policy"><summary>${t("Comparison policy","比對政策")} · scope1-fit/1</summary>
+    <p>${t("Compare direct verification of Scope 1 with ISO 14064-1:2018 inventory criteria and the ISO 14064-3:2019 procedure. The assurance level must match exactly.","直接查證範疇一聲明，指定盤查準則為 ISO 14064-1:2018，查證程序為 ISO 14064-3:2019。確信程度必須完全相同。")}</p>
+    <p>${t("Review each document separately. Check availability, entity, metric, amount, unit, period and reporting population. Compare exact decimals. Convert units only with explicit review.","逐份查核文件的可取得性、報導個體、指標、數量、單位、期間與報導母體。比對精確小數，只有經審查才可換算單位。")}</p>
+    <p>${t("Lean evaluates the modeled rules on reviewed inputs. WSE cannot establish authenticity, quantity truth, complete ISO conformance, legal acceptance, engagement completeness or rights of reliance.","Lean 依審查後的輸入執行模型規則。WSE 無法證實文件真偽、數量真實性、完整 ISO 符合性、法規認可、合約完整性或信賴權限。")}</p></details>`;
+}
+
+function rows(values){
+  return `<dl class="facts">${values.map(([name,value])=>`<div><dt>${name}</dt><dd>${value || "—"}</dd></div>`).join("")}</dl>`;
+}
+export function claimCard(target){
+  return `<div class="claim-card">
+    <div><span class="eyebrow">${t("Reported Scope 1","申報範疇一排放量")}</span>
+      <div class="amount">${number(target.amount)} <span>${esc(target.unit).replace("CO2","CO₂")}</span></div>
+      <strong>${esc(target.name)}</strong></div>
+    <div><span class="eyebrow">${t("Requested population","要求的報導母體")}</span><p>${esc(target.population)}</p>
+      <span>${esc(target.start)} — ${esc(target.end)}</span></div>
+    <div><span class="eyebrow">${t("Requested level","要求的確信程度")}</span><p>${translate(target.level)}</p>
+      <span>${t("Cutoff","資料截止日")} · ${esc(target.cutoff)}</span></div></div>`;
+}
+function fullClaim(draft){
+  const q = draft.target;
+  return `<details class="meta"><summary>${t("Identity, preparer and intended use","身分、編製人與用途")}</summary>
+    ${rows([[t("Legal identity","法人識別"),esc(q.scheme+"#"+q.identifier)],[t("Preparer","編製人"),esc(q.preparer)],
+    [t("Intended party","預定信賴方"),esc(q.party)],[t("Purpose","用途"),esc(q.purpose)],
+    [t("Input","輸入"),draft.xbrl?t("Validated WSE xBRL-JSON","已驗證的 WSE xBRL-JSON"):t("Declared assertion","指定的聲明")]])}</details>`;
+}
+function revisions(){
+  const stories = [["Wider population","擴大母體"],["Correct to Annex A","改為附錄 A"],["Withdraw opinion","撤回意見"]];
+  return `<section class="versions" aria-label="${t("Review history","審查歷程")}">${packet.versions.map(({n,draft},i)=>
+    `<button data-revision="${n}" aria-pressed="${n===selected}">
+      <span>${String(n).padStart(2,"0")}</span>${local ? esc(draft.target.cutoff):pair(stories[i])}</button>`).join("")}</section>`;
+}
+export function linkReference(text){
+  const [url,...parts]=text.split(" · ");
+  if(!/^https?:\/\/\S+$/.test(url))return esc(text);
+  return [external(url,url),...parts.map(esc)].join(" · ");
+}
+function receipt(source){
+  const x = source.extraction;
+  const reference=linkReference(source.reference);
+  return `<details class="receipt"><summary>${t("Source and provenance","來源與出處")}</summary>
+    ${rows([[t("Reference","來源索引"),reference],[t("Version","版本"),esc(source.version)],
+      [t("Acquired","取得日期"),esc(source.acquired)],[t("Known by","確認可取得日期"),esc(source.known)],
+      [t("Withdrawal","撤回日期"),esc(source.withdrawn)],
+      [t("Method","方法"),esc(x.method)],["SHA-256",esc(x.sha256)],
+      [t("Text SHA-256","文字 SHA-256"),esc(x.textSha256)]])}
+    <p>${t("Saved passages and hashes document this review. Checking the original again requires independently obtaining the permitted source.","本次審查保留段落與雜湊值。要重新查核原始文件，須另行取得有權使用的來源。")}</p></details>`;
+}
+function sourceLines(source, field){
+  const entries = (source.fields[field] || []).filter(row=>row.value);
+  const proposed = source.extraction.proposals[field];
+  return `<div class="lines">
+    ${entries.length ? entries.map(row=>`<div class="reading"><div class="linehead">
+      <span>${locator(row)}</span>${translate(row.status)}</div>
+      <blockquote dir="auto">${esc(passage(source.extraction,row)) || t("Passage unavailable","無可用段落")}</blockquote>
+      <p>${t("Recorded value","記錄值")} · <b>${esc(row.value)||"—"}</b></p>
+      ${row.mapping && ["accepted","corrected"].includes(row.status)? `<p>${t("Reviewed mapping","已審對應")} · ${row.mapping.startsWith("!")?
+        t("Confirmed different from ","確認不符 ")+esc(row.mapping.slice(1)):
+        row.mapping===row.value?t("As stated","同文件所載"):esc(row.mapping)}</p>`:""}
+      ${row.note?`<p>${esc(row.note)}</p>`:""}</div>`).join("") : `<p class="subtle">${t("No reviewed passage for this question.","此問題沒有已審查的段落。")}</p>`}
+    ${proposed?`<details><summary>${t("Original extraction","原始擷取結果")}</summary><p>${esc(proposed.value)} · ${locator(proposed)}</p>
+      <p class="mono">${esc(passage(source.extraction,proposed))}</p></details>`:""}</div>`;
+}
+function fieldValue(id,value){
+  if(id==="direct-verification"){
+    if(value==="yes")return t("Yes","是");
+    if(value==="no")return t("No","否");
+  }
+  return (id==="level" || id==="metric"?translate(value):esc(value))||"—";
+}
+function inspection(candidate,source){
+  const f = candidate.facets.find(f=>f.id===facetId);
+  return `<article class="sheet" id="inspection" tabindex="-1" aria-labelledby="inspection-title">
+    <div class="sheet-label"><span class="eyebrow">${icon("doc")} ${t("Evidence trace","證據追溯")}</span>
+      <span>${esc(source.version)}</span></div>
+    <p class="doc-title">${esc(source.title)}</p>
+    <h3 id="inspection-title">${label(f.id)}</h3>
+    <div class="pair"><div><span>${t("Requested","要求")}</span><p>${fieldValue(f.id,f.expected)}</p></div>
+     <div><span>${t("Evidence","佐證")}</span><p>${fieldValue(f.id,f.observed)}</p></div></div>
+    ${source.extraction.pages[0].startsWith("WSE public summary")?`<small>${t("Lines refer to a WSE summary. See provenance for the original PDF and page.","行號依 WSE 摘要標示，原 PDF 與頁碼見「來源與出處」。")}</small>`:""}
+    ${sourceLines(source,keys[f.id] || f.id)}
+    <p class="why ${esc(f.state)}">${icon(f.state)}<b>${pair(f.why)}</b></p>
+    <p class="next"><strong>${t("Next step","下一步")}</strong> ${pair(f.next)}</p>
+    ${receipt(source)}
+    <details><summary>${t("Verifier and reliance terms","查證機構與信賴條款")}</summary>
+      <h4>${label("provider")}</h4>${sourceLines(source,"provider")}<h4>${label("terms")}</h4>${sourceLines(source,"terms")}</details>
+    <button class="text-btn back" id="back">${t("Back to comparisons","返回比對項目")}</button></article>`;
+}
+function changed(version){
+  const changes=version.result.changes;
+  if(version.n===1)return "";
+  const ids = version.draft.candidates.map(c=>c.id);
+  return `<details class="delta" ${changes.length<4?"open":""}><summary>${t("What changed","變更說明")} · ${version.n-1} → ${version.n}
+    ${changes.length>=4?" · "+changes.length+" "+t("affected findings","項受影響判定"):""}</summary>
+    <p>${esc(version.draft.reason)}</p>
+    ${changes.length?`<ul>${changes.map(x=>`<li><b>${t("Document","文件")} ${ids.indexOf(x.id)+1} · ${label(x.facet)}</b>
+      ${translate(x.before) || "—"} → ${translate(x.after) || "—"}<div>${pair(x.why)}</div></li>`).join("")}</ul>`:
+      `<p>${t("No finding changed.","判定未改變。")}</p>`}</details>`;
+}
+function comparison(version) {
+  const {draft,result}=version;
+  const candidate = result.candidates.find(c=>c.id===candidateId);
+  const source=draft.candidates.find(s=>s.id===candidate.id);
+  const focusField=candidate.facets.find(f=>f.state==="no") || candidate.facets.find(f=>f.state==="conflict") ||
+    candidate.facets.find(f=>f.state==="unknown") || candidate.facets.find(f=>f.id==="boundary");
+  facetId ||= focusField.id;
+  const technical=candidate.technical;
+  return `<section aria-labelledby="compare-title">
+    <div class="split-head"><h2 id="compare-title">${t("Compare the evidence","比對佐證")}</h2>
+    <span>${t("One opinion at a time","逐份查核意見")}</span></div>
+    <div class="documents">${result.candidates.map((doc,i)=>
+      `<button data-candidate="${esc(doc.id)}" aria-pressed="${doc.id===candidateId}">
+      <span class="eyebrow">${t("Document","文件")} ${String(i+1).padStart(2,"0")} · <strong class="${esc(doc.technical)}">${translate(doc.technical)}</strong></span>
+      <span>${local?"":(i?t("Report assurance","報告書確信"):t("Direct opinion","直接查證意見"))+" · "}${esc(draft.candidates.find(c=>c.id===doc.id).title)}</span></button>`).join("")}</div>
+    <div class="matrix">
+      <div class="report">
+        <h3 class="outcome ${esc(technical)}">${icon(technical)}${translate(technical)}</h3>
+        <p>${technical==="match"?t("The reviewed fields support this exact claim under the selected policy.","依指定政策，已審查欄位支持這筆特定聲明。"):
+          technical==="withdrawn"?t("This document no longer supports the request. Obtain current evidence.","此文件已不再支持本項請求。請取得最新佐證。"):pair(focusField.why)}</p>
+        <div class="terms"><strong>${t("Reliance","信賴權限")} · ${translate(candidate.reliance)}</strong>
+          ${candidate.reliance==="restricted"?t("Review the stated restriction before any use.","使用前請審查所載限制。"):
+          t("Ask the engagement owner to confirm rights for this use.","請案件負責人確認此用途的權限。")}</div>
+        <div class="checks">${candidate.facets.map(f=>`<button data-facet="${esc(f.id)}" class="${esc(f.state)}"
+          aria-controls="inspection" aria-pressed="${facetId===f.id}">
+          ${icon(f.state)}<span>${label(f.id)}</span><b>${translate(f.state)}</b>${icon("go")}</button>`).join("")}</div>
+      </div>${inspection(candidate,source)}
+    </div></section>`;
+}
+function download(label,id,format){
+  return `<button id="${id}" data-format="${format}">${icon("save")} ${label}</button>`;
+}
+function story(){
+  const guides=[
+    ["The extra site is outside Annex A. Try the narrower request.","新增的場址不在附錄 A 內。請試試縮小母體範圍。"],
+    ["Annex A matches. The right to rely still needs review.","附錄 A 已吻合，信賴權限仍待審查。"],
+    ["After withdrawal, report assurance cannot replace a direct opinion.","模擬撤回後，報告書確信無法取代直接查證意見。"]
+  ];
+  return `<p class="guide" role="status">${pair(guides[selected-1])}</p>`;
+}
+function renderResult(active){
+  const version=packet.versions[selected-1];
+  const {draft,result,hash}=version;
+  if(!result.candidates.some(c=>c.id===candidateId)) candidateId=result.candidates[0].id;
+  $("#work").innerHTML=`${!local ? `<div class="stage-caption"><strong>${t("Try a change","試著調整")}</strong>
+    <span>${t("TSMC · Public evidence with simulated scope changes and withdrawal","台積電 · 公開佐證，範圍調整與撤回為模擬情境")}</span></div>`:""}
+    ${draftChanged?`<p class="alarm">${t("Saved results only. Your draft changes have not been evaluated.","此處顯示已存結果。目前草稿變更尚未評估。")}</p>`:""}
+    ${revisions()}${claimCard(draft.target)}${local?"":story()}
+    ${selected!==packet.versions.length && local ? `<p class="alarm">${t("Earlier record. Edits always start from the latest version.","目前為歷史紀錄。編輯一律從最新版本開始。")}</p>`:""}
+    ${changed(version)}
+    <div class="extras">${fullClaim(draft)}${policy()}</div>
+    ${comparison(version)}
+    <section class="outputs"><h2>${t("Take this review with you","匯出本次審查")} · ${selected}</h2>
+    <div class="row">${download(t("Review brief","審查摘要"),"brief",lang())}
+    ${download(t("Packet · JSON","審查資料包 · JSON"),"packet","json")}
+    ${download(t("WSE XBRL · ZIP","WSE XBRL · ZIP"),"xbrl","zip")}</div>
+    <p>${t("Downloads include reviewed data. Check rights before sharing. The WSE projection is not an issuer filing.","下載檔含審查資料，分享前須確認權限。WSE 轉換結果並非發行人申報檔。")}</p>
+    <details><summary>${t("Review identity and build","審查識別與建置版本")}</summary>
+    ${rows([[t("Policy","政策"),esc(draft.policy)],[t("Model","模型"),esc(packet.model)],
+      [t("Interpretation","解讀"),linkReference(result.interpretation)],[t("Bundle SHA-256","規則包 SHA-256"),esc(result.bundleSha256)],
+      [t("Rule semantics","規則語意"),esc(result.build.ruleSemantics)],[t("Knowledge cutoff","資料截止日"),esc(result.cutoff)],
+      [t("Revision hash","版本雜湊值"),esc(hash)],[t("Lean evaluator","Lean 評估程式"),esc(result.build.binarySha256)],
+      [t("Evaluator input","評估輸入"),esc(result.build.inputSha256)]])}</details></section>`;
+  if(active)focus($(active));
+}
+export function showPacket(doc,changed) {
+  draftChanged=changed;
+  if(doc!==packet){
+    packet=doc;
+    selected=doc.versions.length;
+    candidateId=facetId=null;
+  }
+  renderResult();
+}
+async function checked(name,hash){
+  let bytes;
+  if(offline)bytes=Uint8Array.from(atob(offline.files[name]),c=>c.charCodeAt(0));
+  else {
+    const response=await fetch("./"+name,{cache:"no-store"});
+    if(!response.ok)throw Error(name);
+    bytes=await response.arrayBuffer();
+  }
+  if(!hash || await digest(bytes)!==hash)throw [ "The published files do not match. Reload to get one complete version.", "發布檔案版本不符。請重新載入完整版本。" ];
+  return bytes;
+}
+async function exportFile(format){
+  const name=selected+({en:"-en.txt","zh-Hant":"-zh-Hant.txt",json:".json",zip:".zip"})[format];
+  const data=local?await editor.exportBytes(packet,selected,format):await checked(name,files[name]);
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([data],{type:"application/octet-stream"}));
+  a.download="scope-review-"+name;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+}
+$("#work").addEventListener("click",e=>{
+  const el=e.target.closest("button");
+  if(!el || busy)return;
+  const data=el.dataset;
+  if(data.revision){
+    selected=Number(data.revision);
+    facetId=null;
+    renderResult(`[data-revision="${selected}"]`);
+  } else if(data.candidate){
+    candidateId=data.candidate;
+    facetId=null;
+    renderResult(`[data-candidate="${CSS.escape(candidateId)}"]`);
+  } else if(data.facet){
+    facetId=data.facet;
+    const v=packet.versions[selected-1];
+    $("#inspection").outerHTML=inspection(v.result.candidates.find(c=>c.id===candidateId),v.draft.candidates.find(c=>c.id===candidateId));
+    document.querySelectorAll("[data-facet]").forEach(btn=>btn.setAttribute("aria-pressed",btn===el));
+    if(innerWidth<810) focus($("#inspection"));
+  } else if(el.id==="back")focus($('[data-facet][aria-pressed="true"]'));
+  else if(data.format)run(()=>exportFile(data.format),t("Preparing download…","正在準備下載…"));
+  else if(el.id==="retry")location.reload();
+});
+$("#lang").onclick=()=>{
+  chinese=!chinese;
+  params.set("lang",lang());
+  if(!embedded)history.replaceState(null,"","?"+params+location.hash);
+  error(bilingualError);
+  chrome();
+  if($("#retry"))$("#retry").textContent=t("Retry","重試");
+  if(local)editor?.redraw();
+  else if(packet)renderResult();
 };
-$("app").onclick=e=>{
-  const step=e.target.closest(".step");
-  if(!step)return;
-  index=catalog.dates.indexOf(step.dataset.date);render();
-  document.querySelector(".step[aria-pressed=true]").focus({preventScroll:true});
-};
-$("app").onchange=e=>{
-  if(e.target.id==="challenge"){override=e.target.value;render();$("challenge").focus({preventScroll:true});}
-};
-$("search").oninput=library;
-$("family").onchange=library;
-$("lang").onclick=()=>{if(catalog){locale=1-locale;translate();render();}};
-function route(){if(catalog && location.hash!=="#workspace")select(location.hash.slice(1)||catalog.items[0].id);}
-window.addEventListener("hashchange",route);
-fetch("index.json",{cache:"no-cache"}).then(r=>r.json()).then(data=>{
-  catalog=data;translate();
-  if(location.hash==="#workspace")select(catalog.items[0].id);else route();
-}).catch(()=>{$("app").textContent="Unable to load the decision index. 無法載入決策索引。";});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")for(const d of document.querySelectorAll("#research[open],.launch[open]")){
+    d.open=false;
+    focus(d.querySelector("summary"));
+  }
+});
+document.addEventListener("click",e=>{
+  for(const d of document.querySelectorAll("#research[open],.launch[open]")) if(!d.contains(e.target)) d.open=false;
+});
+async function start(){
+  if(embedded){
+    offline=JSON.parse(embedded.textContent);
+    for(const name of ["example.json","line4.txt"]){
+      const data=await checked(name,offline.samples[name]);
+      offline.samples[name]=URL.createObjectURL(new Blob([data],{type:"application/octet-stream"}));
+    }
+  }
+  chrome();
+  if(local){
+    editor = await import("./editor.js");
+    await editor.startLocal();
+  } else {
+    const entry=JSON.parse(new TextDecoder().decode(await checked("review.json",mode.digest)));
+    if(entry.sourceCommit!==mode.build)throw ["Mixed site versions. Reload for one complete build.","網站版本不一致。請重新載入完整版本。"];
+    files=entry.files;
+    packet=entry.packet;
+    selected=1;
+    renderResult();
+  }
+}
+window.addEventListener("hashchange",routeLegacy);
+if(!routeLegacy())run(async()=>{
+  try{await start();}
+  catch(e){
+    $("#work").innerHTML=`<button id="retry">${t("Retry","重試")}</button>`;
+    throw e;
+  }
+},t("Loading review…","正在開啟審查…"));

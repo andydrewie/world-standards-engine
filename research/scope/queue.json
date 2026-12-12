@@ -1,43 +1,63 @@
 {
   "baseline": "240cd51b70cf3981affcafab408d5216684d5550",
-  "holdout": "Sealed. Run on this frozen CLI tree after independent source adjudication.",
-  "ready": {
-    "interface": [
-      1,
-      9
+  "freeze": "ac85d44f70e8a4b3281b51f0c72ef8acab4ad653",
+  "implementation": "a80977d684595cf53c43bf5048ec7cab6fa2ae31",
+  "record": "runs/scope/README.md",
+  "verifiedLocally": {
+    "renderedGitHubAndPreparedStory": [
+      1
     ],
-    "regression": [
-      11
-    ],
-    "routes": [
-      12
-    ]
-  },
-  "waiting": {
-    "transfer": [
-      5,
-      "frozen candidate"
-    ],
-    "release": [
-      12,
-      "integration"
-    ]
-  },
-  "verified": {
-    "policy": [
+    "neutralIntakeAndNativeSources": [
       2,
-      4,
+      3
+    ],
+    "positiveAndAdverseFindings": [
+      4
+    ],
+    "independentPublicExcerptTransfer": [
+      5
+    ],
+    "changeAndPersistence": [
       6,
       7
     ],
-    "extraction": [
-      3
-    ],
-    "xbrl": [
+    "processorAndExports": [
       8
     ],
-    "effort": [
+    "desktopAndMobileChromium": [
+      9
+    ],
+    "pairedComparisonNoEfficiencyClaim": [
       10
+    ],
+    "previousTargetsAndRegressions": [
+      11
+    ],
+    "staticAssemblyAndReadback": [
+      12
     ]
-  }
+  },
+  "external": [
+    {
+      "gate": 12,
+      "owner": "GitHub Actions",
+      "action": "Check push and pull_request for the latest head in PR #8. The PR retains run links so recording them does not change the checked SHA.",
+      "url": "https://github.com/andydrewie/world-standards-engine/pull/8/checks"
+    },
+    {
+      "gate": "publication",
+      "owner": "Repository maintainer",
+      "action": "After review, decide separately on merge and deploying the checked static archive. Verify the Pages SHA and served inventory after deployment. Do not expose the loopback evaluator."
+    },
+    {
+      "gate": "operational reliance",
+      "owner": "Engagement owner, verifier, rights holder and practitioner",
+      "action": "Obtain authorized originals, mapping records, engagement terms and applicable legal interpretation for any proposed use."
+    },
+    {
+      "gate": "adoption",
+      "owner": "Authorized proposal team",
+      "action": "Obtain permission and observe actual preparation time, review and a second use. No human-time or demand inference."
+    }
+  ]
 }

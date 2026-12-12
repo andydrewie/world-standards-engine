@@ -155,9 +155,33 @@ def _day(s):
     return None
 
 
+# Only obvious whole-field omissions. A substantive reading still requires review.
+_EMPTY = re.compile(
+    r"(?:[-–—?…./]+|n[./ ]?a|tbd|tbc|null|nil|none|unknown|unavailable|"
+    r"unspecified|pending|unresolved|missing|to be (?:confirmed|determined)|"
+    r"not (?:known|provided|available|applicable|stated|specified|disclosed|reported)|"
+    r"未知|不詳|不明|未(?:提供|知悉|確認|載明|列明|揭露|說明|定|知|填)|"
+    r"不適用|無|待(?:確認|補|查|釐清|定)|無資料|無法確認)[.。]?", re.I
+)
+
+
+def incomplete(key, raw):
+    s = " ".join(raw.split())
+    if not s or _EMPTY.fullmatch(s):
+        return True
+    if key in ("criteria", "procedure"):
+        # Naming the requested part without an edition cannot establish a different edition.
+        part = "1" if key == "criteria" else "3"
+        if re.search(rf"\bISO\s*14064\s*-\s*{part}\b", s, re.I) and not re.search(
+            rf"\bISO\s*14064\s*-\s*{part}\s*:\s*[0-9]{{4}}\b", s, re.I
+        ):
+            return True
+    return False
+
+
 def _value(key, raw):
     s = raw.strip()
-    if not s or len(s) > 500 or not s.isprintable():
+    if len(s) > 500 or not s.isprintable() or incomplete(key, s):
         return None
     if key == "issued":
         return _day(s)

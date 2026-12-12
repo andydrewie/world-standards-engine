@@ -69,6 +69,9 @@ class ScopeXbrl(unittest.TestCase):
 
     def test_no_normalization_of_invalid_scope_or_accuracy(self):
         for change in [
+            {"scheme": "http://www.w3.org/2001/XMLSchema"},
+            {"scheme": "http://www.xbrl.org/2003/instance"},
+            {"scheme": "http://www.xbrl.org/2003/iso4217"},
             {"scheme": "local"}, {"identifier": "A:B"}, {"population": "!" + FIELDS["population"]},
             {"population": "site\nB"}, {"population": "  site"}, {"start": "2025-02-29"},
             {"start": "2026-01-01"}, {"end": "9999-12-31"}, {"unit": "MWh"},

@@ -5,6 +5,8 @@ import re
 from urllib.parse import urlsplit
 from zipfile import ZipFile, ZipInfo
 
+from arelle.oim.Load import NSReservedURIAlias
+
 from adapters.board_xbrl import _process
 from adapters.xbrl import (
     ARELLE_VERSION, DOCUMENT_TYPE, XBRL_OIM, XbrlValidationError, _diagnostic, _finish,
@@ -50,6 +52,10 @@ def _date(value):
 def _scheme(value):
     if not isinstance(value, str) or len(value) > 256 or value in (NS, XBRL_OIM, UTR):
         return False
+    # The profile uses the entity alias for this namespace. Refuse reserved
+    # URIs before a manual review could succeed with an unexportable claim.
+    if value in NSReservedURIAlias or value in ("http://www.w3.org/XML/1998/namespace", "http://www.w3.org/2000/xmlns/"):
+        return False
     if re.fullmatch(r"urn:[A-Za-z0-9-]+:[A-Za-z0-9:_.-]+", value):
         return True
     # Entity schemes identify namespaces. Never dereference them.
@@ -60,7 +66,7 @@ def _scheme(value):
 def validate_fields(target):
     """Check only the eight fields in the reporting profile. Request validation is separate."""
     if not _scheme(target.get("scheme")):
-        raise ValueError("Use an HTTP(S) or URN namespace. 請輸入 HTTP(S) 或 URN 識別碼命名空間。")
+        raise ValueError("Use a non-reserved HTTP(S) or URN namespace. 請輸入非保留的 HTTP(S) 或 URN 識別碼命名空間。")
     code = target.get("identifier")
     if not isinstance(code, str) or not re.fullmatch(r"[A-Za-z0-9._-]{1,128}", code):
         raise ValueError("Use 1–128 letters A–Z, a–z, digits or ._- for the ID. 識別碼限 1–128 個英數字或 ._-。")

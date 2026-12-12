@@ -103,6 +103,31 @@ class Review(unittest.TestCase):
         self.assertIn("合理確信", zh)
         self.assertIn("信賴權限未定", zh)
 
+    def test_missing_labels_and_edition_never_decide_fit(self):
+        source = (ROOT / "cases/scope/line4.txt").read_text()
+        for key, original, missing in (
+            ("provider", "Example review laboratory", ("N/A", "Unknown", "—", "未提供")),
+            ("criteria", "ISO 14064-1:2018", ("未知", "ISO 14064-1")),
+            ("procedure", "ISO 14064-3:2019", ("TBD", "ISO 14064-3")),
+        ):
+            for value in missing:
+                with self.subTest(value=value):
+                    d = draft(source.replace(original, value))
+                    c = d["candidates"][0]
+                    self.assertNotIn(key, c["extraction"]["proposals"])
+                    self.assertEqual(row(assess(d))["technical"], "unknown")
+                    manual = draft()["candidates"][0]["fields"][key][0]
+                    manual.update(status="corrected", note="Attempt to insert a placeholder", value=value)
+                    c["fields"][key] = [manual]
+                    with self.assertRaisesRegex(ValueError, "unresolved"):
+                        assess(d)
+        different = draft(source.replace("ISO 14064-3:2019", "ISO 14064-3:2006"))
+        self.assertEqual(states(assess(different))["procedure"], "no")
+        d = draft()
+        d["target"]["population"] = "未提供"
+        with self.assertRaisesRegex(ValueError, "actual claim"):
+            assess(d)
+
     def test_dates_and_change_history(self):
         d = draft()
         self.assertEqual(row(assess(d))["technical"], "match")
@@ -151,6 +176,27 @@ class Review(unittest.TestCase):
             else:
                 c[key] = value
             self.assertEqual(row(assess(d))["technical"], "conflict")
+
+    def test_withdrawn_source_other_representations(self):
+        d = draft()
+        before = assess(d)
+        a = d["candidates"][0]
+        b = deepcopy(a)
+        b["id"] = "b"
+        d["candidates"].append(b)
+        a["withdrawn"] = "2026-04-01"
+        b["extraction"] = extract(a["extraction"]["pages"][0].replace("\n", "\r\n").encode(), "text")
+        for ref in (a["reference"], "Another file name"):
+            b["reference"] = ref
+            with self.assertRaisesRegex(ValueError, "duplicates withdrawn"):
+                assess(d, before)
+        b["reference"] = a["reference"]
+        b["extraction"] = extract((a["extraction"]["pages"][0] + "End of page.").encode(), "text")
+        with self.assertRaisesRegex(ValueError, "duplicates withdrawn"):
+            assess(d, before)
+        b["withdrawn"] = a["withdrawn"]
+        self.assertEqual([r["technical"] for r in last(assess(d, before))["candidates"]],
+                         ["withdrawn", "withdrawn"])
 
     def test_no_pooling_or_unreviewed_labels(self):
         d = draft()

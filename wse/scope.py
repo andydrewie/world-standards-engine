@@ -139,6 +139,11 @@ def _reviewed(c, t):
             passage(source, row)
             v = row["value"]
             clean(v)
+            require(
+                not scope_source.incomplete(key, v),
+                "A placeholder or missing edition is not a reading. Leave this field unresolved.",
+                "占位文字或缺漏的版本無法作為依據。請將此欄保留未決。",
+            )
             if row["status"] == "accepted":
                 require(
                     {k: row[k] for k in (*LOC, "value")} == source["proposals"].get(key),
@@ -194,6 +199,11 @@ def _validate(d, old):
     shape(t, TARGET)
     for v in t.values():
         clean(v)
+    require(
+        not any(scope_source.incomplete(k, t[k]) for k in ("name", "population", "party", "purpose", "preparer")),
+        "Supply the actual claim, intended use and reviewer labels before comparing.",
+        "請填妥實際聲明、預定用途與審閱人資料後再比對。",
+    )
     scope_xbrl.validate_fields(t)
     require(t["level"] in ("reasonable", "limited") and "|" not in t["purpose"] + t["party"])
     require(
@@ -502,11 +512,21 @@ def _evaluate(d, old):
         rules=rules,
         alternatives=options,
     )
-    retired = {c["extraction"]["sha256"] for c in d["candidates"] if c["withdrawn"]}
+    # A second file representation is never a basis to restore withdrawn support.
+    # Compare complete normalized text only for exclusion, never for a positive fit.
+    def aliases(c):
+        x = c["extraction"]
+        return {
+            ("bytes", x["sha256"]),
+            ("text", digest(" ".join(" ".join(x["pages"]).split()).encode())),
+            ("reference", c["reference"].strip(), c["version"].strip()),
+        }
+
+    retired = {key for c in d["candidates"] if c["withdrawn"] for key in aliases(c)}
     require(
-        all(c["withdrawn"] or c["extraction"]["sha256"] not in retired for c in d["candidates"]),
-        "An active document duplicates withdrawn bytes. Remove that copy or withdraw every alias.",
-        "在用文件與已撤回原件相同。請移除複本或撤回所有別名。",
+        all(c["withdrawn"] or retired.isdisjoint(aliases(c)) for c in d["candidates"]),
+        "An active document duplicates withdrawn content or a source version. Withdraw all aliases.",
+        "使用中的文件與撤回內容或來源版本重複。請撤回所有複本。",
     )
     evaluated, build = evaluate(query)
     byid = {a["id"]: a for a in evaluated["alternatives"]}

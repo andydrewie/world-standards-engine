@@ -156,6 +156,10 @@ def exercise(page, root, lang, output):
     energy(page, 1200000, 1200000, REVIEW, "matched")
     first = record(page, "power", "no", "Review A · §1", "2027-04-11", BLOCKED)
     assert first["state"] == "no"
+    # A complete sum is still possible with failed or withdrawn evidence.
+    quantity = "數量無缺口" if zh else "No quantity gap"
+    expect(page.locator("#balance h3")).to_contain_text(quantity)
+    assert quantity in download(page, "#brief").decode()
     offer(page, dict(offerContribution=180123, incrementalNet="61.5", parityNet=0,
                      maxSpend="10061.5", requiredWinPct="49.965857"),
           BLOCKED, premium="0.0123")
@@ -168,6 +172,9 @@ def exercise(page, root, lang, output):
     # The earlier power record covers the original quantities only.
     shortfall = energy(page, 1200000, 900000, BLOCKED, "shortfall")
     assert shortfall["energy"]["gapKwh"] == 300000
+    gap = "數量不足" if zh else "Quantity shortfall"
+    expect(page.locator("#balance h3")).to_contain_text(gap)
+    expect(page.locator(".compare")).to_contain_text(f"{quantity} → {gap}")
     expect(page.locator("[data-energy=gapKwh]")).to_have_text("300,000 kWh")
     assert next(c for c in shortfall["checks"] if c["id"] == "power")["fit"] == "wrong-scope"
     if mobile:

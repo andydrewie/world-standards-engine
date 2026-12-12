@@ -32,9 +32,9 @@ const fields = {
   netLow: ["Net benefit at low reduction", "最低降幅的淨效益"], netHigh: ["Net benefit at high reduction", "最高降幅的淨效益"],
   units: ["Order quantity (units)","訂單數量（件）"],
   coveredKwh: ["Electricity used for all Apple manufacturing (kWh)","Apple 生產範圍的全部用電量（kWh）"],
-  qualifiedKwh: ["Renewable electricity meeting buyer terms (kWh)","符合買方條件的再生能源電量（kWh）"],
+  qualifiedKwh: ["Renewable electricity reported as eligible (kWh)","填報為符合買方條件的再生能源電量（kWh）"],
   gapKwh: ["Unmatched electricity","尚未匹配的用電量"],
-  balance: ["Electricity match","用電匹配"],
+  balance: ["Electricity quantities","用電量核對"],
   ifLost: ["If the order is lost","未接單時的損益"],
   price: ["Baseline unit price","原方案單價"], unitCost: ["Baseline unit cost","原方案單位成本"],
   extraCost: ["Added cost per unit","每件增加成本"], premium: ["Proposed premium per unit","每件擬加價金額"],
@@ -310,10 +310,17 @@ function energyMessage(energy) {
       "填報數字已達全額匹配。仍須確認相關證據足以支持這段期間的聲明。"]
   }[energy.fit]);
 }
-function balance({energy,checks}) {
-  const check = checks.find(c => c.id === "balance");
+// This is the numerical comparison only. The power finding carries the evidence status.
+function quantityStatus(energy) {
+  return pair({
+    matched: ["No quantity gap","數量無缺口"],
+    shortfall: ["Quantity shortfall","數量不足"],
+    unknown: ["Insufficient figures","數字不足，無法比較"]
+  }[energy.fit]);
+}
+function balance({energy}) {
   return `<section id="balance" data-fit="${esc(energy.fit)}">
-    <h3>${label("balance")} · ${status(check.state)}</h3>
+    <h3>${label("balance")} · ${quantityStatus(energy)}</h3>
     <dl>${energyFields.map(k => `<div><dt>${label(k)}</dt>
       <dd data-energy="${k}">${amount(k,energy[k])}</dd></div>`).join("")}</dl>
     <p>${energyMessage(energy)}</p></section>`;
@@ -400,7 +407,7 @@ function changes() {
       const show = ({result}) => amount(k,result.energy[k]);
       if (show(previous) !== show(current)) diff(label(k),show(previous),show(current));
     }
-    const state = ({result}) => status(result.checks.find(c => c.id === "balance").state);
+    const state = ({result}) => quantityStatus(result.energy);
     if (state(previous) !== state(current)) diff(label("balance"),state(previous),state(current));
     else same.push(label("balance"));
   }
@@ -577,7 +584,7 @@ function renderBrief() {
   if (result.excluded.length) section(excludedTitle(result), [
     t("This review excludes the following later evidence.","本次審查未採計以下較晚登錄的證據。"), ...excludedLines(result)]);
   if (buyer()) section(label("balance"), [
-    status(result.checks.find(c => c.id === "balance").state),
+    quantityStatus(result.energy),
     energyFields.map(k => `${label(k)} · ${amount(k,result.energy[k])}`).join("\n"),
     energyMessage(result.energy)]);
   section(t("Evidence","佐證資料"), profile().checks.map(c => {

@@ -1,5 +1,8 @@
 """Map exact assurance statements to a selected claim for Lean evaluation."""
 
+from decimal import Decimal
+import re
+
 from .evidence import mapped_claims
 from .records import ROOT, load
 
@@ -111,6 +114,13 @@ def _claims(states, company_id, known, action, evidence_mode, candidate=None):
                          statementId=candidate.get("reportId"), locator=candidate.get("locator"))
 
 
+def display_quantity(value):
+    """Keep the reported scale, including trailing zeroes. Never round to an integer."""
+    if not re.fullmatch(r"(?:0|[1-9][0-9]*)(?:\.[0-9]+)?", str(value)):
+        raise ValueError("Use a nonnegative decimal quantity.")
+    return f"{Decimal(str(value)):,f}"
+
+
 def _target_rows(record, target, inputs, amount_is_public):
     claim = record["claim"]
     source = claim["sourceId"] if amount_is_public else None
@@ -120,7 +130,7 @@ def _target_rows(record, target, inputs, amount_is_public):
         boundary = claim["boundary"]
     else:
         boundary = _pair("Documented population to be confirmed at this cutoff", "須確認該時間點的文件範圍")
-    amount = _display(f'{int(target["amount"]):,} tCO2e') if target["amount"] else _pair(
+    amount = _display(f'{display_quantity(target["amount"])} tCO2e') if target["amount"] is not None else _pair(
         "Evidence needed for this population and period", "須補充該母體及期間的資料")
     return [
         _row("metric", "Scope 1 statement", "範疇一聲明", amount, "public-evidence" if source else "missing", source),

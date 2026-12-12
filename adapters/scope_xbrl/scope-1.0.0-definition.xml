@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<link:linkbase xmlns:link="http://www.xbrl.org/2003/linkbase"
+               xmlns:xlink="http://www.w3.org/1999/xlink"
+               xmlns:xbrldt="http://xbrl.org/2005/xbrldt">
+  <link:arcroleRef arcroleURI="http://xbrl.org/int/dim/arcrole/all" xlink:type="simple"
+                   xlink:href="http://www.xbrl.org/2005/xbrldt-2005.xsd#all"/>
+  <link:arcroleRef arcroleURI="http://xbrl.org/int/dim/arcrole/hypercube-dimension" xlink:type="simple"
+                   xlink:href="http://www.xbrl.org/2005/xbrldt-2005.xsd#hypercube-dimension"/>
+  <link:definitionLink xlink:type="extended" xlink:role="http://www.xbrl.org/2003/role/link">
+    <link:loc xlink:type="locator" xlink:href="scope-1.0.0.xsd#ClaimCube" xlink:label="ClaimCube"/>
+    <link:loc xlink:type="locator" xlink:href="scope-1.0.0.xsd#CandidateCube" xlink:label="CandidateCube"/>
+    <link:loc xlink:type="locator" xlink:href="scope-1.0.0.xsd#PopulationAxis" xlink:label="PopulationAxis"/>
+    <link:loc xlink:type="locator" xlink:href="scope-1.0.0.xsd#CandidateAxis" xlink:label="CandidateAxis"/>
+    <link:loc xlink:type="locator" xlink:href="scope-1.0.0.xsd#Scope1" xlink:label="Scope1"/>
+    <link:loc xlink:type="locator" xlink:href="scope-1.0.0.xsd#Policy" xlink:label="Policy"/>
+    <link:loc xlink:type="locator" xlink:href="scope-1.0.0.xsd#Cutoff" xlink:label="Cutoff"/>
+    <link:loc xlink:type="locator" xlink:href="scope-1.0.0.xsd#RequestedLevel" xlink:label="RequestedLevel"/>
+    <link:loc xlink:type="locator" xlink:href="scope-1.0.0.xsd#IntendedUse" xlink:label="IntendedUse"/>
+    <link:loc xlink:type="locator" xlink:href="scope-1.0.0.xsd#RelyingParty" xlink:label="RelyingParty"/>
+    <link:loc xlink:type="locator" xlink:href="scope-1.0.0.xsd#TechnicalFit" xlink:label="TechnicalFit"/>
+    <link:loc xlink:type="locator" xlink:href="scope-1.0.0.xsd#Reliance" xlink:label="Reliance"/>
+    <link:definitionArc xlink:type="arc" xlink:arcrole="http://xbrl.org/int/dim/arcrole/all"
+                        xlink:from="Scope1" xlink:to="ClaimCube" xbrldt:contextElement="scenario" xbrldt:closed="true"/>
+    <link:definitionArc xlink:type="arc" xlink:arcrole="http://xbrl.org/int/dim/arcrole/all"
+                        xlink:from="Policy" xlink:to="ClaimCube" xbrldt:contextElement="scenario" xbrldt:closed="true"/>
+    <link:definitionArc xlink:type="arc" xlink:arcrole="http://xbrl.org/int/dim/arcrole/all"
+                        xlink:from="Cutoff" xlink:to="ClaimCube" xbrldt:contextElement="scenario" xbrldt:closed="true"/>
+    <link:definitionArc xlink:type="arc" xlink:arcrole="http://xbrl.org/int/dim/arcrole/all"
+                        xlink:from="RequestedLevel" xlink:to="ClaimCube" xbrldt:contextElement="scenario" xbrldt:closed="true"/>
+    <link:definitionArc xlink:type="arc" xlink:arcrole="http://xbrl.org/int/dim/arcrole/all"
+                        xlink:from="IntendedUse" xlink:to="ClaimCube" xbrldt:contextElement="scenario" xbrldt:closed="true"/>
+    <link:definitionArc xlink:type="arc" xlink:arcrole="http://xbrl.org/int/dim/arcrole/all"
+                        xlink:from="RelyingParty" xlink:to="ClaimCube" xbrldt:contextElement="scenario" xbrldt:closed="true"/>
+    <link:definitionArc xlink:type="arc" xlink:arcrole="http://xbrl.org/int/dim/arcrole/all"
+                        xlink:from="TechnicalFit" xlink:to="CandidateCube" xbrldt:contextElement="scenario" xbrldt:closed="true"/>
+    <link:definitionArc xlink:type="arc" xlink:arcrole="http://xbrl.org/int/dim/arcrole/all"
+                        xlink:from="Reliance" xlink:to="CandidateCube" xbrldt:contextElement="scenario" xbrldt:closed="true"/>
+    <link:definitionArc xlink:type="arc" xlink:arcrole="http://xbrl.org/int/dim/arcrole/hypercube-dimension"
+                        xlink:from="ClaimCube" xlink:to="PopulationAxis"/>
+    <link:definitionArc xlink:type="arc" xlink:arcrole="http://xbrl.org/int/dim/arcrole/hypercube-dimension"
+                        xlink:from="CandidateCube" xlink:to="PopulationAxis"/>
+    <link:definitionArc xlink:type="arc" xlink:arcrole="http://xbrl.org/int/dim/arcrole/hypercube-dimension"
+                        xlink:from="CandidateCube" xlink:to="CandidateAxis"/>
+  </link:definitionLink>
+</link:linkbase>

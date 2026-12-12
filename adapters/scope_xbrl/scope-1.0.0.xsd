@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:xbrli="http://www.xbrl.org/2003/instance"
+           xmlns:xbrldt="http://xbrl.org/2005/xbrldt"
+           xmlns:link="http://www.xbrl.org/2003/linkbase"
+           xmlns:xlink="http://www.w3.org/1999/xlink"
+           targetNamespace="https://github.com/andydrewie/world-standards-engine/scope1/1.0.0"
+           elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo>
+      <link:linkbaseRef xlink:type="simple" xlink:href="scope-1.0.0-definition.xml"
+                        xlink:role="http://www.xbrl.org/2003/role/definitionLinkbaseRef"
+                        xlink:arcrole="http://www.w3.org/1999/xlink/properties/linkbase"/>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:import namespace="http://www.xbrl.org/2003/instance"
+             schemaLocation="http://www.xbrl.org/2003/xbrl-instance-2003-12-31.xsd"/>
+  <xs:import namespace="http://xbrl.org/2005/xbrldt"
+             schemaLocation="http://www.xbrl.org/2005/xbrldt-2005.xsd"/>
+  <xs:element name="PopulationAxis" id="PopulationAxis" type="xbrli:stringItemType" abstract="true"
+              substitutionGroup="xbrldt:dimensionItem" xbrli:periodType="duration" xbrldt:typedDomainRef="#Population">
+    <xs:annotation><xs:documentation>Exact supplied population description. Text equality cannot establish site correspondence.</xs:documentation></xs:annotation>
+  </xs:element>
+  <xs:element name="Population" id="Population" type="xs:string"/>
+  <xs:element name="CandidateAxis" id="CandidateAxis" type="xbrli:stringItemType" abstract="true"
+              substitutionGroup="xbrldt:dimensionItem" xbrli:periodType="duration" xbrldt:typedDomainRef="#Candidate">
+    <xs:annotation><xs:documentation>Identifier of the single opinion under review. No pooling across candidates.</xs:documentation></xs:annotation>
+  </xs:element>
+  <xs:element name="Candidate" id="Candidate" type="xs:string"/>
+  <xs:element name="ClaimCube" id="ClaimCube" type="xbrli:stringItemType" abstract="true"
+              substitutionGroup="xbrldt:hypercubeItem" xbrli:periodType="duration"/>
+  <xs:element name="CandidateCube" id="CandidateCube" type="xbrli:stringItemType" abstract="true"
+              substitutionGroup="xbrldt:hypercubeItem" xbrli:periodType="duration"/>
+  <xs:element name="Scope1" id="Scope1" type="xbrli:decimalItemType"
+              substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true">
+    <xs:annotation><xs:documentation>Claimed Scope 1 emissions for the stated population and duration, in the measure supplied. No independent verification is implied.</xs:documentation></xs:annotation>
+  </xs:element>
+  <xs:element name="Policy" id="Policy" type="xbrli:stringItemType"
+              substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true">
+    <xs:annotation><xs:documentation>Versioned WSE research comparison policy, with no implication of statutory eligibility.</xs:documentation></xs:annotation>
+  </xs:element>
+  <xs:element name="Cutoff" id="Cutoff" type="xbrli:dateItemType"
+              substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true">
+    <xs:annotation><xs:documentation>Last day of evidence admitted for review of the stated reporting period.</xs:documentation></xs:annotation>
+  </xs:element>
+  <xs:element name="RequestedLevel" id="RequestedLevel" type="xbrli:stringItemType"
+              substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true">
+    <xs:annotation><xs:documentation>Assurance level requested by the preparer.</xs:documentation></xs:annotation>
+  </xs:element>
+  <xs:element name="IntendedUse" id="IntendedUse" type="xbrli:stringItemType"
+              substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true">
+    <xs:annotation><xs:documentation>Purpose declared in the request.</xs:documentation></xs:annotation>
+  </xs:element>
+  <xs:element name="RelyingParty" id="RelyingParty" type="xbrli:stringItemType"
+              substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true">
+    <xs:annotation><xs:documentation>Declared user, separate from the reporting entity and verification provider.</xs:documentation></xs:annotation>
+  </xs:element>
+  <xs:element name="TechnicalFit" id="TechnicalFit" type="xbrli:stringItemType"
+              substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true">
+    <xs:annotation><xs:documentation>Candidate comparison status within the declared policy and request. Positive fit cannot authorize reliance.</xs:documentation></xs:annotation>
+  </xs:element>
+  <xs:element name="Reliance" id="Reliance" type="xbrli:stringItemType"
+              substitutionGroup="xbrli:item" xbrli:periodType="duration" nillable="true">
+    <xs:annotation><xs:documentation>Unresolved or restricted use for this candidate. No permission to publish or rely.</xs:documentation></xs:annotation>
+  </xs:element>
+</xs:schema>

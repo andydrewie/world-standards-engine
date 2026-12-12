@@ -285,6 +285,19 @@ def render(snapshot=None):
     lines = [
         "# Coverage and current capability",
         "",
+        "## Review a proposed commitment",
+        "",
+        "[Local decisions](docs/DECISION.md) check equipment, third-party design inputs, trial extensions and "
+        "[a manufacturing supplier’s clean electricity claim](research/decision/apple/README.md). "
+        "Thirteen questions use reviewed assertions. One additional comparison tests the reported electricity balance. "
+        "Python maps records, compares quantities and computes bid and prevention sensitivities. "
+        "Lean resolves the evidence and evaluates the selected gates. No award, publication permission or price premium follows.",
+        "",
+        "The [buyer network](research/decision/network/README.md) distinguishes public relationships and commitments "
+        "from contract applicability. The [NIST source check](docs/DECISION.md#has-the-equipment-standard-changed) "
+        "compares three selected statements in two OSCAL catalogs. These research profiles are separate from "
+        "the retained registry counts below. No additional jurisdiction is claimed.",
+        "",
         "## Review a reported Scope 1 claim",
         "",
         "[Local intake](docs/SCOPE.md) accepts a declared Scope 1 quantity or one validated WSE xBRL-JSON "

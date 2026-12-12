@@ -1,8 +1,10 @@
 # Coverage and current capability
 
-## Pre-commitment research · review branch
+## Review a proposed commitment
 
-[Three local reviews](docs/DECISION.md) address equipment acceptance, third-party design use and environmental trial extensions. Nine human-assessed questions use dated reference sets. The shared Lean programs resolve evidence and apply selected gates. Python maps the inputs and calculates cost thresholds. These additions do not expand the legal jurisdiction count or prove that the catalog is complete or maintained automatically. See [historical outcomes and new checks](research/decision/README.md). Professional interpretation, private evidence and deployment remain separate.
+[Local decisions](docs/DECISION.md) check equipment, third-party design inputs, trial extensions and [a manufacturing supplier’s clean electricity claim](research/decision/apple/README.md). Thirteen questions use reviewed assertions. One additional comparison tests the reported electricity balance. Python maps records, compares quantities and computes bid and prevention sensitivities. Lean resolves the evidence and evaluates the selected gates. No award, publication permission or price premium follows.
+
+The [buyer network](research/decision/network/README.md) distinguishes public relationships and commitments from contract applicability. The [NIST source check](docs/DECISION.md#has-the-equipment-standard-changed) compares three selected statements in two OSCAL catalogs. These research profiles are separate from the retained registry counts below. No additional jurisdiction is claimed.
 
 ## Review a reported Scope 1 claim
 

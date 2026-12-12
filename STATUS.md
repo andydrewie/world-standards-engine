@@ -1,5 +1,11 @@
 # Execution status
 
+## Decision review · review branch
+
+[Run locally](docs/DECISION.md) · [Test findings](research/decision/README.md) · [Inputs, responses and results](research/decision/results.json) · [Verification notes](runs/decision/README.md)
+
+This branch adds a pre-commitment workspace, equipment ledger and interactive historical report. The published Pages entry remains the Scope 1 reader from PR #8. Four independent response sessions and a separate machine grader tested the selected public cases. Neither commercial savings nor use by the issuers has been measured. Existing evidence and proof targets remain intact.
+
 ## Scope 1 evidence review · research release
 
 [Start a local review](docs/SCOPE.md) · [Prepared example](https://andydrewie.github.io/world-standards-engine/) · [Offline reader](runs/scope/review.zip?raw=true) · [Acceptance](research/scope/acceptance.md) · [Queue](research/scope/queue.json) · [Verification](runs/scope/README.md) · [PR #8](https://github.com/andydrewie/world-standards-engine/pull/8)

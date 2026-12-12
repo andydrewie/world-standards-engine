@@ -1,5 +1,9 @@
 # Coverage and current capability
 
+## Pre-commitment research · review branch
+
+[Three local reviews](docs/DECISION.md) address equipment acceptance, third-party design use and environmental trial extensions. Nine human-assessed questions use dated reference sets. The shared Lean programs resolve evidence and apply selected gates. Python maps the inputs and calculates cost thresholds. These additions do not expand the legal jurisdiction count or prove that the catalog is complete or maintained automatically. See [historical outcomes and new checks](research/decision/README.md). Professional interpretation, private evidence and deployment remain separate.
+
 ## Review a reported Scope 1 claim
 
 [Local intake](docs/SCOPE.md) accepts a declared Scope 1 quantity or one validated WSE xBRL-JSON assertion and separately reviewed text/PDF candidates. [Policy scope1-fit/1](research/scope/interface.md) uses the seven existing WSE-027 research rules over eleven comparisons per candidate. It tests exact evidence fit. Reliance remains unresolved or restricted. Entity and site mappings require judgment. No added jurisdiction, certification or permission.

@@ -1,0 +1,25 @@
+# Review a proposed commitment · 審查擬議承諾
+
+Use Python 3.12, Bash, [Elan](https://lean-lang.org/install/) and an internet connection for the first dependency installation. From a checkout of this branch, run `./scripts/review --decision`. The script builds the two Lean programs and launches a loopback server. Open [the decision editor](http://127.0.0.1:8765/decision.html). Use `--port 8766` if the default is occupied. The root route still opens the [Scope 1 workspace](SCOPE.md).
+
+首次使用需連線安裝相依套件。於專案目錄執行 `./scripts/review --decision` 後，開啟[決策工作區](http://127.0.0.1:8765/decision.html)，選擇「繁體中文」。輸入擬議行動、日期與佐證，修訂時比較前後結論。關閉前請儲存 JSON，檔案未加密。工具僅核對選定條件與輸入紀錄，仍須由權責人員審查。
+
+1. Choose one of three [review policies](../cases/decision/policy.json). Use a stable legal entity ID, exact site, item, version, scope and decision owner. State the action date and the last day of evidence to consider. Confirm which obligations and reference editions actually apply. The selected profile sets the questions. It cannot discover every applicable rule.
+2. Enter dated review findings with locators in your evidence system. Record a failure as a negative, an unknown as unknown. The records are your assertions and the references are text. Keep the original tests, grants and permits. The tool cannot authenticate them or identify an omitted fact.
+3. Enter a single currency, the conditional loss, incremental review cost, delay in days and net cost per day. Enter a low and high reduction in **percentage points**. Use zero for an explicit zero, leave unknown values blank. A financial upside never clears a failed check.
+4. Revise the proposal or enter a later finding. Compare any saved revision, download the brief and **save the JSON before closing**. Local files are unencrypted. The workspace is in memory. The file contains all saved revisions, their references and assumptions. Reopen it to run the evaluators on each revision. Use `.venv/bin/python -m wse.decision PATH.json` to inspect the final trace. Up to 50 revisions per file, 16 MiB. Hashes detect changes and support replay. They cannot authenticate the author or recover a lost export.
+5. A ready result means the selected checks support human handoff. Confirm current evidence, other obligations, authority and sign-off before execution. This model grants no execution permission.
+
+### Evidence semantics
+
+A check is one replacement stream per tool or proposal. Lean takes every record on the latest visible day. It checks entity, site, action date and scope before reading the assertions. A wrong later binding cannot resurrect an earlier pass. Withdrawal wins on the same day. A simultaneous yes and no remains a conflict. A later confirmed review replaces the prior day's finding. Revisit independent conflicting sources with a qualified reviewer before entering a consolidated assessment. See [definitions](../engine/Wse/BoardEvidence.lean) and [properties](../engine/Wse/BoardProofs.lean).
+
+The Python adapter binds the object and the selected edition to each record. A change to either requires fresh assessment. Cost and owner edits preserve technical checks. Dates are inclusive local calendar days. The cutoff cannot follow the planned action. This tool prepares decisions before action. [Historical reconstructions](../research/decision/README.md) evaluate later disclosures separately.
+
+[Equipment editions](../research/decision/acceptance-sources.md) differentiate historical NIST guidance from the later SP 800-53 Rev. 5 and CSF 2.0. Recovery demonstration is an additional WSE precaution. [Design rights](../research/board/rights.md) draw on Taiwan Trade Secrets Act articles 2 and 10. Independent draft review is a WSE safeguard. [Environmental milestones](../research/board/env.md) require the actual project instruments. The 2024 reference is a project example, not a backdated application of the law as amended in 2025. These dates select a research source set. There is no automated legal update service. Confirm current editions locally.
+
+### Compare a rollout
+
+The [synthetic ledger](../research/decision/revision/ledger.json) is a template for a single fixed plan with two evidence cutoffs. Run `.venv/bin/python -m wse.rollout LEDGER.json --trace`. Each tool needs a stable ID, site and exact build in `object`. Each event identifies its tool, check, state, reference and recorded date. An event inherits the plan's entity, intended action date, site and object unless its own site or object is specified. **Freeze the roster before mapping.** Never edit the plan in place to represent a build or site change. Use the editor to revise the scope while preserving original bindings. The batch import is a one-time mapping, not a signed archive. It binds each event to the reference edition for its recorded day.
+
+For exact reproduction run `source .venv/bin/activate`, then `python -m unittest tests.scope.test_decision`. For browser checks install Playwright and Chromium as in [CI](../.github/workflows) and run `python -m tests.scope.decision_ui`. [Research, authority and economics](../research/decision/README.md) · [XBRL processor setup](REPOSITORY_SETUP.md)

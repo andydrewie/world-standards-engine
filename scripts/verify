@@ -99,3 +99,5 @@ python -m runs.scope.check --retained-only
 
 # Dated pre-commitment reviews and two-cutoff rollout.
 python -m tests.scope.decision_ui
+python -m docs.media.decision.render --check
+python -m research.decision.brief --check

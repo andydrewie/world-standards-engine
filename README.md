@@ -6,7 +6,7 @@ Before you quote a price, sign a contract or release equipment, check which stan
 
 [**Review a decision →**](#run-the-engine) · [Buyer requirements](research/decision/network/README.md) · [繁體中文](README.zh-Hant.md)
 
-**Can we win the order and keep our energy promise?** A manufacturer needs 1.2 million kWh for a customer. Its records cover 900,000 kWh of qualifying renewable electricity. The team can grow production and source the remaining 300,000 kWh.
+**Can we win the order and keep our energy promise?** A manufacturer needs 1.2 million kWh for a customer. Its records cover 900,000 kWh of qualifying renewable electricity. Can procurement secure and document the remaining 300,000 kWh while production grows?
 
 <picture>
   <source media="(max-width: 599px)" srcset="docs/media/decision/bid-en-small.svg">
@@ -34,13 +34,15 @@ Open [the customer review](http://127.0.0.1:8765/decision.html?profile=buyer) or
 | Use third-party designs | Origin and permission for each input, independently checked draft history | Rebuild from cleared sources |
 | Rely on a later trial date | Governing terms, effective approvals and a feasible schedule | Retain the existing deadline and verify a safe fallback |
 
-Each workflow uses a specific set of checks and dated references. Your team confirms which requirements bind the action and whether the evidence is genuine. A pass sends the packet to the accountable reviewer. [Buyer policy](cases/decision/buyer.json) · [Other rules and editions](cases/decision/policy.json) · [Operating guide](docs/DECISION.md)
+Each workflow uses a specific set of checks and dated references. Your team confirms which requirements bind the action and whether the evidence is genuine. When the checks pass, export the packet and send it to the person responsible for approval. [Buyer policy](cases/decision/buyer.json) · [Other rules and editions](cases/decision/policy.json) · [Operating guide](docs/DECISION.md)
 
 **Did the standard change?** [Check NIST’s latest published catalogs](docs/DECISION.md#has-the-equipment-standard-changed) against the equipment review. The v1.5.0 and v1.6.0 files differed. All three mapped statements kept the same text. The checker separates a changed file from a changed requirement and identifies which records need review.
 
 ## How requirements travel through supply chains
 
 [TSMC names Apple, NVIDIA, AMD, Broadcom and Qualcomm as customers](research/decision/network/foundry.md). It sets its own requirements for equipment, materials and suppliers. Trace which requirement reaches which activity before passing it down to another supplier.
+
+**What earns the next order?** In its [2025 annual filing, p. 22](https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm), TSMC says it reviews raw material suppliers’ quality and delivery every quarter and adjusts future quantities based on those reviews. To test commercial value, compare a supplier’s review findings with subsequent allocations on comparable orders.
 
 [Buyer and standards map](research/decision/network/README.md) · [Compare public commitments with reported outcomes](research/decision/apple/supplier.md) · [Check a cybersecurity assumption](research/decision/network/spacex.md)
 

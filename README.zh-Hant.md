@@ -6,7 +6,7 @@
 
 [**審查決策 →**](#本機執行) · [客戶要求](research/decision/network/README.md) · [English](README.md)
 
-**能否爭取訂單，又履行用電承諾？** 某製造商為客戶生產需要 120 萬度電，目前有 90 萬度合格再生電力的佐證。企業可在擴產的同時，另行取得剩餘 30 萬度合格電力。
+**能否爭取訂單，又履行用電承諾？** 某製造商為客戶生產需要 120 萬度電，目前有 90 萬度合格再生電力的佐證。擴產時，採購團隊能否取得剩餘 30 萬度合格電力，並備妥佐證？
 
 <picture>
   <source media="(max-width: 599px)" srcset="docs/media/decision/bid-zh-small.svg">
@@ -34,13 +34,15 @@
 | 採用外部設計資料 | 逐項確認來源與授權，獨立查核草稿歷程 | 以已核准的資料重建 |
 | 採用新的試運轉期限 | 適用條件、有效核准、可行時程 | 維持原期限並驗證安全備案 |
 
-每項流程各有明確的檢查項目。系統依日期選取參考版本。團隊仍須確認適用要求和證據真實性，符合條件的案件交由權責人員決定。[客戶審查規則](cases/decision/buyer.json) · [其他規則與版本](cases/decision/policy.json) · [操作說明](docs/DECISION.md)
+每項流程各有明確的檢查項目。系統依日期選取參考版本。團隊仍須確認適用要求和證據真實性。檢查通過後，請匯出資料並交由權責人員決定。[客戶審查規則](cases/decision/buyer.json) · [其他規則與版本](cases/decision/policy.json) · [操作說明](docs/DECISION.md)
 
 **標準更新了嗎？** [比對 NIST 最新發布的目錄](docs/DECISION.md#has-the-equipment-standard-changed)，查出可能受影響的設備審查項目。v1.5.0 與 v1.6.0 版的檔案有變動，但本案對應的三段條文內容一致。
 
 ## 客戶要求如何沿供應鏈傳遞？
 
 [台積公司公開列出 Apple、NVIDIA、AMD、Broadcom 和 Qualcomm 等客戶](research/decision/network/foundry.md)，也對設備、材料和供應商另訂條件。要求下一層供應商配合前，要先核對具體條款及適用的工作範圍。
+
+**什麼會影響下一筆訂單？** 台積公司在 [2025 年度申報文件第 22 頁](https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm) 說明，每季評估原物料供應商的品質與交貨表現，並依結果調整後續採購量。要衡量商業價值，可比較條件相近的訂單，核對評估結果和後續分配量。
 
 [客戶與標準對照](research/decision/network/README.md) · [公開承諾與實績](research/decision/apple/supplier.md) · [核對資安假設](research/decision/network/spacex.md)
 

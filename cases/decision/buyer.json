@@ -1,0 +1,17 @@
+{
+  "id":"buyer",
+  "model":"buyer-electricity/1.0",
+  "domain":"sustainability-environment",
+  "title":["Support an Apple clean electricity claim","佐證 Apple 生產用電聲明"],
+  "scope":["Private preparation for a direct manufacturing supplier. Specify product, global production boundary, period and buyer request. Test a full renewable match for that period. A shortfall alone establishes no breach, lost business or overdue target.","供直接製造供應商內部準備。請列出產品、全球生產邊界、期間及客戶要求。檢查該期再生電力是否足額匹配。有缺口不代表違約、失去訂單或已逾期。"],
+  "available":["Withhold the full-match claim. Share the verified portion and a dated plan privately with the buyer after review. Check disclosure terms before any public statement.","暫緩宣稱已全額匹配。覆核後私下向客戶說明已驗證的部分及有期限的計畫。對外發言前先核對揭露條款。"],
+  "checks":[
+    {"id":"mandate","owner":["Account lead","客戶主管"],"label":["Buyer terms · §6","客戶條件 · §6"],"ask":["Have you confirmed the manufacturing relationship, applicable buyer terms, requested claim, reporting period and global Apple production scope including inputs?","是否已確認製造供應關係、適用客戶條款、聲明、申報期間，以及含投入品的全球 Apple 生產範圍？"]},
+    {"id":"boundary","owner":["Reporting lead","申報主管"],"label":["Covered electricity · §§3–4","涵蓋用電 · §§3–4"],"ask":["Does the Apple-specific inventory support the stated kWh across all relevant facilities using documented allocation and primary records?","是否已依有紀錄的分攤方式及原始資料，確認所有相關廠區的 Apple 專屬用電量？"]},
+    {"id":"power","owner":["Energy procurement","能源採購"],"label":["Eligible supply · §6","合格再生電力 · §6"],"ask":["Do the instruments substantiate these kWh under the applicable Apple Specification for Clean Energy, with approvals where needed, excluding offsets and duplicate allocations?","依適用的 Apple 潔淨能源規格，憑證與必要核准是否涵蓋所列電量，且已排除抵換及重複分配？"]},
+    {"id":"progress","owner":["Sustainability lead","永續主管"],"label":["Follow-through · §§5–6, 8","進度追蹤 · §§5–6、8"],"ask":["Are responsible owners, facility plans, the dated neutrality target, annual progress, third-party validation and supporting records documented?","是否已記錄負責人、各廠計畫、碳中和目標日期、年度進展、第三方驗證及佐證？"]}
+  ],
+  "editions":[{"from":"2025-11-11","standards":[
+    {"title":"Apple Supplier Code of Conduct and Supplier Responsibility Standards · v5 · pp. 90–91, 100–101","url":"https://s203.q4cdn.com/367071867/files/doc_downloads/2025/11/Supplier-Code-of-Conduct-and-Supplier-Responsibility-Standards.pdf#page=90","role":["Match 100% of electricity for global Apple manufacturing within the buyer specification. Confirm the separate deadline for the covered carbon neutrality target before the end of Apple FY2029. No automatic finding about award or approval.","依客戶規格將全球 Apple 製造用電全額匹配。另須確認涵蓋範圍碳中和目標日期早於 Apple 2029 會計年度結束。審查不代表得標或核准。"]}
+  ]}]
+}

@@ -39,3 +39,13 @@ The [verified snapshot](../research/decision/catalog-check.json) matched NIST’
 A nonzero exit requires source review. Inspect `reviewChecks`, the affected evidence references and the control comparison. The SP 800-53 catalog feeds the isolated-test question. CSF feeds build integrity. Recovery is an additional WSE precaution. A missing or different file conservatively reopens its mapped source checks, even if selected sentences match. Unknown metadata requires checking both sources. Confirm edition, external context, adoption and effective dates before accepting any revision. The checker cannot automatically amend the interpretation, discover every later publication or change a preserved decision. It covers only the modern equipment reference set.
 
 設備案件另可執行上方指令，查核 NIST 公開目錄。只下載公開資料，案件檔留在本機。檔案變動或無法取得時，請複核受影響的項目。系統不會因此自動改寫規則或過往判定。
+
+### Prepare a customer response
+
+Run `./scripts/review --decision` and [select the buyer review](http://127.0.0.1:8765/decision.html?profile=buyer). [繁體中文](http://127.0.0.1:8765/decision.html?profile=buyer&lang=zh-Hant) · [Read the case](../research/decision/apple/README.md)
+
+Open `runs/decision/offer.json` for a six-revision fictional buyer response or start a new review. Use a separate packet for each reporting boundary. Enter the global production scope, reporting period and request in the description. Supply the electricity used and the amount supported by qualifying sources for that scope. Zero or missing consumption cannot establish full matching. Mark the source review separately from the arithmetic. Enter a commercial scenario or leave values unknown.
+
+The offer comparison uses exact decimal input strings for unit price, cost, premium, incremental cost and investment, up to four decimal places. Percentage inputs accept hundredths of a percentage point. Base and offered chances are assumptions for the same order. Evidence fit cannot confer an award and commercial upside cannot cure a missing condition. Save and replay the packet with `.venv/bin/python -m wse.decision runs/decision/offer.json`.
+
+[Find dated issuer leads](../research/decision/network/README.md) using `.venv/bin/python -m wse.customers 2330` or `.venv/bin/python -m wse.customers --source apple-2022`. The output identifies public commitments. It imports no affirmative evidence into the buyer workspace.

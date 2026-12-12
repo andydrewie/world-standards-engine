@@ -4,13 +4,14 @@ import argparse
 from decimal import Decimal, ROUND_CEILING, localcontext
 import json
 
-from . import board
+from . import board, buyer
 from .portfolio import day, require
 from .records import ROOT, canonical, digest, index_unique, load
 from .service import evaluate
 
 POLICY = load(ROOT / "cases/decision/policy.json")
-PROFILES = index_unique(POLICY["profiles"], "profile")
+PROFILES = index_unique([*POLICY["profiles"], load(ROOT / "cases/decision/buyer.json")], "profile")
+QUANTITIES = {"boundary":"coveredKwh", "power":"qualifiedKwh"}
 FINANCE = "cost delayDays dailyCost lowBps highBps exposure"
 HEADER = "profile entity site object owner date cutoff currency records " + FINANCE
 EVENT = "key state recorded ref entity site period scope object edition id"
@@ -38,7 +39,11 @@ def catalog():
 
 
 def validate(d):
-    shape(d, HEADER)
+    customer = isinstance(d, dict) and d.get("profile") == "buyer"
+    shape(d, HEADER + (" energy bid" if customer else ""))
+    if customer:
+        require(all(d[k] is None for k in FINANCE.split()), buyer.BAD)
+        buyer.validate(d)
     require(all(text(d[k]) for k in ("owner", "entity", "site", "object", "profile")), BAD)
     require(d["profile"] in PROFILES and d["currency"] in ("TWD", "USD"), BAD)
     require(day(d["cutoff"]) <= day(d["date"]), "Cutoff must be on or before the decision. 截止日不得晚於決策日。")
@@ -51,23 +56,36 @@ def validate(d):
     checks = index_unique(p["checks"], "check")
     require(isinstance(d["records"], list) and len(d["records"]) <= 250, INVALID)
     for r in d["records"]:
-        shape(r, EVENT)
-        require(all(text(v) for v in r.values()) and r["key"] in checks, INVALID)
+        shape(r, EVENT + (" quantity" if customer else ""))
+        require(all(text(r[k]) for k in EVENT.split()) and r["key"] in checks, INVALID)
+        if customer:
+            buyer.integer(r["quantity"])
+            require(r["key"] in QUANTITIES or r["quantity"] is None, INVALID)
         day(r["recorded"])
         require(r["recorded"] <= day(r["period"]), "Evidence postdates the action. 證據日期晚於行動日。")
         require(r["state"] in ("yes", "no", "unknown", "withdrawn"), INVALID)
         original = select(d["profile"], r["edition"])
         require(r["edition"] == original["from"] and r["edition"] <= r["period"], INVALID)
-        require(binding({"object": r["object"], "date": r["period"], "entity": r["entity"],
-                         "site": r["site"]}, original, r["key"])["scope"] == r["scope"], INVALID)
+        require(scope_id(original, r["object"], r["key"], r.get("quantity")) == r["scope"], INVALID)
         require(r["id"] == digest(canonical({k: v for k, v in r.items() if k != "id"})), INVALID)
     index_unique(d["records"], "record")
     return p
 
 
+def scope_id(p, item, key, quantity):
+    parts = [POLICY["version"], p, item, key]
+    if p["id"] == "buyer" and key in QUANTITIES:
+        parts.extend([QUANTITIES[key], quantity])
+    return digest(canonical(parts))
+
+
+def quantity(d, key):
+    return d["energy"][QUANTITIES[key]] if d["profile"] == "buyer" and key in QUANTITIES else None
+
+
 def binding(d, p, key):
     return dict(entity=d["entity"], site=d["site"], period=d["date"],
-                scope=digest(canonical([POLICY["version"], p, d["object"], key])))
+                scope=scope_id(p, d["object"], key, quantity(d, key)))
 
 
 def record(body):
@@ -75,6 +93,11 @@ def record(body):
     d = body["draft"]
     p = validate(d)
     r = {k: v for k, v in body.items() if k != "draft"}
+    require(text(r["key"]), INVALID)
+    if p["id"] == "buyer":
+        r["quantity"] = quantity(d, r["key"])
+        if r["key"] in QUANTITIES and r["state"] == "yes":
+            require(r["quantity"] is not None, "Enter the electricity figure first. 請先輸入對應的用電量。")
     r.update(binding(d, p, r["key"]), object=d["object"], edition=p["from"])
     r["id"] = digest(canonical(r))
     validate({**d, "records": d["records"] + [r]})
@@ -124,6 +147,14 @@ def assess(d):
                           profiles=["TW"], domains=[p["domain"]], applies={"op":"fact", "key":"selected"},
                           requires={"op":"fact", "key":key}, effect="block"))
     claims, receipt, permission = board.resolve_groups(cutoff, "none", groups, support)
+    if p["id"] == "buyer":
+        # Derived arithmetic is independent of the source attestations. Each must pass.
+        balance = buyer.energy_balance(d["energy"])
+        state = {"matched":"yes", "shortfall":"no", "unknown":"unknown"}[balance["fit"]]
+        claims["balance"] = dict(id="balance", state=state, fit="missing" if state=="unknown" else "matched", refs=[])
+        rules.append(dict(id="balance", interpretationId="decision.buyer.balance.v1",
+                          profiles=["TW"], domains=[p["domain"]], applies={"op":"fact", "key":"selected"},
+                          requires={"op":"fact", "key":"balance"}, effect="block"))
     facts = {k: v["state"] for k, v in claims.items()}
     wire = dict(schemaVersion="1.0.0", decisionId="Decision-" + digest(canonical([d, p])),
                 profile="TW", actionDate=d["date"], knowledgeDate=cutoff, coverageGaps=[],
@@ -144,6 +175,8 @@ def assess(d):
     answer = dict(excluded=excluded, version=POLICY["version"], editionFrom=p["from"], standards=p["standards"],
                   status=outcome["status"], checks=list(claims.values()), available=next_step,
                   money=economics(d), executionAuthorized=permission, wire=wire, outcome=outcome)
+    if p["id"] == "buyer":
+        answer.update(**buyer.impact(d, claims, balance), model=p["model"])
     return dict(**answer, digest=digest(canonical([d, p, answer])), execution={**receipt, **execution})
 
 

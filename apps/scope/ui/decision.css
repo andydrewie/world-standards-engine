@@ -76,7 +76,7 @@ header {background:var(--paper);border-bottom:1px solid var(--rule)}
 footer {margin-top:30px;border-top:1px solid var(--rule);padding:18px 0 28px}
 .intro p {color:var(--muted);margin-top:10px;font-size:1.05rem}
 .choices {
-  border:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);
+  border:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));
   gap:12px;margin-block:26px 22px;
 }
 .choice {
@@ -92,6 +92,8 @@ footer {margin-top:30px;border-top:1px solid var(--rule);padding:18px 0 28px}
   background:var(--mint);border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);
 }
 .choice .icon {width:44px;height:44px;stroke-width:1.3;color:var(--teal)}
+.choices:has(.choice:nth-child(4)) .choice {gap:12px;padding-right:34px}
+.choices:has(.choice:nth-child(4)) .icon {width:36px;height:36px}
 .grid {display:grid;grid-template-columns:1.47fr 1fr;align-items:start;gap:22px}
 .panel,.guide,.summary {border-radius:12px;padding:clamp(20px,2.5vw,30px)}
 .panel,.guide {background:var(--paper);border:1px solid var(--rule)}
@@ -117,11 +119,29 @@ input::placeholder {color:#687871;opacity:1}
 .summary h1 {font-size:clamp(2.1rem,3.7vw,3rem);margin-block:6px 12px}
 .summary .kicker {color:#bcebcf}
 .summary .note {color:#c6e3d4;margin-top:12px}
+.summary details,.summary summary {color:#c6e3d4}
+.summary summary:hover {color:white}
 .summary .info {border-left:1px solid #62817a;padding-left:28px;align-self:center}
 .summary .info h3 {font-size:1.23rem}
 .summary .info p {margin-top:4px}
 .summary .quiet {color:#c6f4da;text-decoration:underline;text-underline-offset:4px;padding-inline:0}
 .summary .quiet:hover {color:white;background:transparent}
+#balance {grid-column:1/-1;border-top:1px solid #62817a;padding-top:16px}
+#balance dl {display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0;gap:12px}
+#balance dl>div {display:block;padding:0;border:0}
+#balance dt {font-size:.85rem;color:#c6e3d4}
+#balance dd {font-size:1.2rem;text-align:left}
+#balance p {font-size:.95rem}
+#balance[data-fit=shortfall] dl>div:last-child {color:#ffdfb6}
+.offer .headline dd {text-align:left;font:400 1.95rem/1.2 var(--serif);color:var(--teal)}
+.offer h3 {border-top:1px solid var(--rule);padding-top:18px;margin-top:20px}
+.offer .warning {background:var(--sand);color:#722f19;padding:10px 12px}
+.offer dl>div {align-items:baseline}
+.offer dt {max-width:68%}
+.offer .headline dt {max-width:none}
+.offer dd {min-width:min(45%,8rem)}
+.offer dl>div:has([data-bid=basis]) {display:block}
+.offer [data-bid=basis] {text-align:left}
 .gaps {margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 16px}
 .gaps a {font-size:.92rem;font-weight:600;color:#ffdfb6;text-underline-offset:4px}
 #excluded,.fiction,[data-feasibility=impossible] {background:var(--sand);color:#722f19}
@@ -165,6 +185,9 @@ body:has(dialog[open]) {overflow:hidden}
 dialog h2 {margin-block:6px;font-size:1.85rem}
 dialog .form-actions {justify-content:flex-end}
 dialog[aria-busy=true]::before {content:attr(data-progress);display:block;position:sticky;top:0;background:var(--pine);color:white;padding:12px}
+@media (min-width:761px) and (max-width:1055px) {
+  .choices:has(.choice:nth-child(4)) {grid-template-columns:repeat(2,1fr)}
+}
 @media (max-width:950px) {
   .choice {padding:16px 30px 16px 13px;gap:10px;font-size:.93rem}
   .choice input {right:8px;top:10px;width:16px;height:16px}
@@ -179,6 +202,10 @@ dialog[aria-busy=true]::before {content:attr(data-progress);display:block;positi
   .choice input {right:14px;top:calc(50% - 9px);width:18px;height:18px}
   .summary {gap:16px;margin-bottom:16px}
   .summary .info {border:0;border-top:1px solid #62817a;padding:14px 0 0}
+  #balance dl {display:block}
+  #balance dl>div {display:flex;align-items:center;gap:8px;padding-block:4px}
+  #balance dd {font-size:1rem;text-align:right;min-width:min(110px,45%)}
+  #balance p {font-size:.9rem}
   #bar {gap:6px;min-height:64px;padding-block:9px}
   #bar button {padding:9px;font-size:.86rem}
   .name {gap:8px;font-size:.97rem}

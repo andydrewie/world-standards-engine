@@ -1,0 +1,24 @@
+{
+  "id":"LINE-07", "entity":"22099131", "jurisdiction":"TW", "site":"AP6 · 95M00098 · SIM-PHASE-7",
+  "owner":["Packaging operations director","封測營運主管"],
+  "action":["Commit one installation budget for a new packaging line in an unfinished phase, within its assumed approved scale.","為核准規模內尚未完工的封測產線擇一方案，承諾安裝預算。"],
+  "objectives":["Deliver the first qualified lot by the customer deadline. Reserve time to test water recovery before delivery.","在客戶期限前交付首批合格產品。交貨前須完成回收水系統測試。"],
+  "date":"2027-01-15", "target":"2027-02-05", "cutoff":"2026-12-12", "priceDate":"2026-12-12",
+  "route":"board", "basis":"SIM · articles A2 / authority matrix section 4 / capex memo 7",
+  "currency":"TWD","preference":"speed","capBps":1,
+  "options":[
+    {"id":"rush","label":["Single crew","單班趕工"],"days":12,"low":420000000,"high":490000000,
+     "labor":{"ordinary":true,"day":750,"month":2820,"cycle":null,"staff":12000,"flex":false,"union":true,"filed":null},
+     "environment":{"ordinary":true,"deadline":"2027-01-31","revised":null,"completion":"2027-01-26"},
+     "transfer":false,"grant":null,"community":true},
+    {"id":"relay","label":["Partner line","協力產線"],"days":19,"low":595000000,"high":710000000,
+     "labor":{"ordinary":true,"day":690,"month":2640,"cycle":null,"staff":12000,"flex":false,"union":true,"filed":null},
+     "environment":{"ordinary":true,"deadline":"2027-01-31","revised":"2027-02-10","completion":"2027-02-04"},
+     "transfer":true,"grant":"P7 rev C · Partner K, Taiwan site 2 · pilot batches 1–2 only · 15 Jan–5 Feb 2027","community":false},
+    {"id":"phased","label":["Staged ramp","分段投產"],"days":32,"low":500000000,"high":560000000,
+     "labor":{"ordinary":true,"day":630,"month":2010,"cycle":null,"staff":12000,"flex":false,"union":true,"filed":null},
+     "environment":{"ordinary":true,"deadline":"2027-01-31","revised":null,"completion":"2027-01-28"},
+     "transfer":false,"grant":null,"community":false}
+  ],
+  "records":[]
+}

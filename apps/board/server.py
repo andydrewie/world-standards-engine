@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 from wse.board import (RESEARCH, FIELDS, BIND, ACTORS, NAMES, LIMITS, check, evidence,
                        example, step, reopen, EngineUnavailable)
 from wse.board_brief import brief, WORDS
-from wse.records import load, decode_json, canonical
+from wse.records import load, decode_json, canonical, digest
 
 HERE = Path(__file__).parent
 ASSETS = ("index.html", "main.js", "editor.js", "editor.css", "ledger.js", "ledger.css", "style.css", "mark.svg", "social.png")
@@ -74,9 +74,13 @@ def compile_reader(out):
             assert b'data-mode="local"' in data
             data=data.replace(b'data-mode="local"',b'data-mode="reader"')
         (out/asset).write_bytes(data)
-    (out/"library.json").write_bytes(canonical(library()))
+    catalog = library()
+    catalog["packets"] = {}
     for name in NAMES:
-        (out/(name+".json")).write_bytes(canonical(prepared(name)))
+        data = canonical(prepared(name))
+        (out/(name+".json")).write_bytes(data)
+        catalog["packets"][name] = digest(data)
+    (out/"library.json").write_bytes(canonical(catalog))
 
 
 def apply(data):

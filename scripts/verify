@@ -54,3 +54,13 @@ python -m operations.portfolio_replay --archive "$portfolio_dir/replay"
 python -m operations.portfolio_receipts "$portfolio_dir"
 python -m operations.portfolio_site --output "$portfolio_dir/site"
 python -m tests.explorer.check_portfolio --site "$portfolio_dir/site" "$@"
+
+# Current decision room, source joins, fixed judgments and live intake.
+python research/board/check_coverage.py
+for lane in labor env rights banks; do
+  python "research/board/verify_${lane}.py"
+done
+WSE_ENV_FULL=1 python -m unittest discover -s tests/board -v
+python tests/board/independent.py --output "$portfolio_dir/decisions.json"
+python -m apps.board.server --output "$portfolio_dir/board"
+python -m tests.board.check_ui --site "$portfolio_dir/board" "$@"

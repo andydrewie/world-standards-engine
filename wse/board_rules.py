@@ -64,8 +64,8 @@ NAMES = {
     "bank":["Bank outsourcing","銀行委外"], "rights":["Technology transfer","技術移轉"],
     "treasury":["OBU investment limits","國際金融業務分行投資限額"]}
 LIMITS = {
-    "labor":["¹ One directly employed adult on ordinary eight-hour manufacturing shifts (40-hour week) in Taiwan. Count all relevant overtime, including rest days and cross-site time. No emergency, special authorization or Art 84-1 arrangement. Verify the agreed month and fixed three-month cycle. Pay, breaks, health and actual attendance remain separate.",
-             "¹ 臺灣製造業一名直接僱用之成年勞工，每日正常工時八小時，每週四十小時。含休息日及跨廠加班。排除緊急、特殊核准及第 84-1 條情況。確認約定月份與固定三個月週期。工資、休息、健康及實際出勤另查。"],
+    "labor":["¹ One directly employed adult on ordinary eight-hour manufacturing shifts (40-hour week) in Taiwan. Assume necessary overtime only and no new rest-day or holiday shifts. Count all relevant overtime, including rest days and cross-site time. No emergency, special authorization or Art 84-1 arrangement. Verify the agreed month and fixed three-month cycle. Pay, breaks, health and actual attendance remain separate.",
+             "¹ 臺灣製造業一名直接僱用之成年勞工，每日正常工時八小時，每週四十小時。限有必要的延長工時，不新增休息日或假日班。計入既有休息日及跨廠加班。排除緊急、特殊核准及第 84-1 條情況。確認約定月份與固定三個月週期。工資、休息、健康及實際出勤另查。"],
     "environment":["¹ Existing, effective EIA commitment with a binding date. Developer and instrument reviewed. No filing-only exception, new assessment, stop order or post-completion expansion. A target date cannot establish actual completion.",
                    "¹ 已審查開發單位及有效環評文件的拘束期限。排除僅須備查、重新環評、停工及完工後擴建情形。預定日期不代表已履行。"],
     "bank":["¹ New domestic non-cloud customer information processing by a domestic bank. Excludes foreign, FX and existing contracts. Materiality requires a documented assessment of operational, information and customer impact. Check privacy and sector restrictions separately.",
@@ -110,10 +110,10 @@ def plan(family):
         add("cycle","labor-act labor-rules",("Fixed quarter ≤ 138 overtime hours","固定三個月加班 ≤ 138 小時"),
             ("Rebalance across the agreed cycle, including this month.","重排含本月的約定週期。"),hr,when=all_of("inScope","flex"),block=True,observes="cycle month")
         consent=("Confirm prior consent for this regime. A management memo cannot replace it.","確認此工時制度之事前同意，管理層備忘錄不足。")
-        add("unionConsent","labor-act",("Union consent","工會同意"),consent,hr,when=all_of("inScope","union"),observes="union flex")
-        add("meetingConsent","labor-act",("Labor-management meeting consent","勞資會議同意"),consent,hr,when=all_of("inScope",neg("union")),observes="union flex")
+        add("unionConsent","labor-act",("Union consent","工會同意"),consent,hr,when=all_of("inScope","extension","union"),observes="union flex")
+        add("meetingConsent","labor-act",("Labor-management meeting consent","勞資會議同意"),consent,hr,when=all_of("inScope","extension",neg("union")),observes="union flex")
         add("announcement","labor-rules",("Immediate workplace announcement","立即公告"),
-            ("Retain evidence of the required announcement following consent.","保留取得同意後立即公告之證明。"),hr)
+            ("Retain evidence of the required announcement following consent.","保留取得同意後立即公告之證明。"),hr,when=all_of("inScope","extension"))
         add("filing","labor-act labor-rules",("Extended hours filing · 30+ workers","彈性工時報備 · 30 人以上"),
             ("Document receipt by the competent authority no later than the day before implementation.","取得主管機關於實施前一日以前收件之證明。"),hr,
             all_of("filing","timely"),all_of("inScope","flex","large"),observes="staff filed")
@@ -185,6 +185,9 @@ def inferred(p, opt):
         facts["month"] = truth(None if month is None or flex is None else month <= (3240 if flex else 2760))
         facts["cycle"] = truth(None if cycle is None or month is None or cycle<month else cycle<=8280)
         peak = v["day"]
+        # §32 consent and announcement require an extension or an elected regime.
+        facts["extension"] = ("yes" if flex or month or (peak is not None and peak > 480)
+                              else "no" if flex is False and peak == 480 and month == 0 else "unknown")
         impossible = (v["staff"] == 0 or (peak is not None and peak < 480)
                       or (peak is not None and month is not None and peak > month + 480)
                       or (cycle is not None and month is not None and cycle < month))

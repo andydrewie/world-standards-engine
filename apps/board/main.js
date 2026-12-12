@@ -59,7 +59,16 @@ function clearForExample() {
 }
 async function choose(key) {
   const id=++generation
-  const data=await request(key+'.json')
+  let data
+  if(local) data=await request(key+'.json')
+  else {
+    const blob=await request(key+'.json',null,true)
+    const bytes=await blob.arrayBuffer()
+    const hash=await crypto.subtle.digest('SHA-256',bytes)
+    const sum=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')
+    if(sum!==meta.packets[key]) throw Error(t('Packet version mismatch. Reload to retry.','資料版本不符，請重新載入。'))
+    data=JSON.parse(new TextDecoder().decode(bytes))
+  }
   if(id!==generation) return
   stages=data
   modified=false
@@ -153,7 +162,7 @@ function draw(){
   el.dataset.head=doc.head;el.dataset.version=v.version
   el.innerHTML=timeline()+`<div class="hero">
     <div class="kicker">${tr(a.organization.name)}　/　${esc(p.id)}　·　v${v.version}　/　${tr(meta.names[p.family])}</div>
-    <h1>${tr(p.action)}</h1><div class="sub">${esc(p.site)}　·　${t('Action','行動')} ${p.date}　·　${t('Evidence through','證據截至')} ${p.cutoff}</div></div>
+    <h1>${tr(p.action)}</h1><div class="sub">${esc(p.site)}　·　${t('Action','行動')} <time>${p.date}</time>　·　${t('Evidence through','證據截至')} <time>${p.cutoff}</time></div></div>
     <nav>${Object.entries(tabs).map(([k,n])=>`<button id="${k}" ${selected(k===tab)}>${n}</button>`).join('')}
     ${doc.versions.length>1?`<label>${t('Review','檢視')} <select id="version">${doc.versions.map((x,i)=>opt(i,'v'+x.version,i===revision)).join('')}</select></label>`:''}</nav>
     ${revision!==doc.versions.length-1?`<p class="delta">${t('Earlier assessment. Downloads and the decision log retain the full history through the latest version.','正在檢視舊版評估。下載及決策紀錄仍涵蓋至最新版本。')}</p>`:''}
@@ -225,7 +234,7 @@ function comparison(){
       <span class="optionrow"><b>${val(row.days)} ${t('days','天')}</b>${best?`<span class="pick">◆ ${t('Model pick','模型建議')}</span>`:''}</span>
       ${row.inconsistentDays?`<small>${t("Review duration before the required milestone","工期短於必要里程碑，請複查")}</small>`:""}<span class="range">TWD ${range}</span>
       ${row.high===null?'':`<svg viewBox="0 0 300 7" aria-hidden="true" preserveAspectRatio="none"><path stroke="#e5e8e2" stroke-width="7" d="M0 4H300"/><path stroke="#d6a146" stroke-width="7" d="M0 4H${300*row.high/max}"/><path stroke="#186855" stroke-width="7" d="M0 4H${300*row.low/max}"/></svg>`}
-      ${f.capBps!==null?`<small>${w(row.capFit)} · ${val(row.minimumBps)} bp</small>`:''}
+      ${f.capBps!==null?`<small>${w(row.capFit)} · ${t('needs','需')} ${val(row.minimumBps)} bp</small>`:''}
     </button>`}).join('')}</div>
     <div class="choice"><div><b>${r.alternativeId?label(r.alternativeId):w(r.status)}</b>　${w(r.preference)} · ${r.alternativeId?w(r.status):t('No preference winner','無優先建議')}
     ${f.capBps===null?'':` · ${f.capBps} bp ${t('limit','上限')} TWD ${money(f.capTWD)}`}</div>
@@ -247,7 +256,7 @@ function assessment(){
     <div>${finding()}${focus?sources():''}</div></div>
     <div class="strip">${tr(p.owner)}　·　${tr(p.route)}
     ${doc.comments.map(c=>`<p>v${c.version}　${w(c.kind)}　${esc(c.author)}　${esc(c.text)}</p>`).join('')}
-    ${doc.tasks.map(x=>`<p>${w(x.phase)} · ${esc(x.text)} · ${w(x.state)} · ${esc(x.owner)} · ${x.due}</p>`).join('')}
+    ${doc.tasks.map(x=>`<p>${w(x.phase)} · ${esc(x.text)} · ${x.state==='done'?w('done'):t('Open','待辦')} · ${esc(x.owner)} · ${x.due}</p>`).join('')}
     ${btn('discuss',t('Questions & conditions →','問題與條件 →'))}</div>`
   for(const b of document.querySelectorAll('.option'))b.onclick=()=>{
     active=a.alternatives.find(o=>o.id===b.dataset.id)

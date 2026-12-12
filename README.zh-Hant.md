@@ -1,19 +1,21 @@
 # World Standards Engine
 
-**今天可以承諾什麼？哪些新證據會改變決定？**
+**做出經得起查證的承諾。**
 
-營運、法務和財務團隊可用 WSE 核對決策當時的規範與證據。輸入擬議行動、佐證和成本假設，取得一份審查摘要，列出可提送的方案、待解問題、負責人，以及預防措施在什麼條件下才划算。
+報價、簽約或設備上線前，先核對適用的標準、佐證能支持的說法，以及哪些變動會影響決定。WSE 協助營運、財務和法務團隊準備可供查核、持續修訂的決策摘要。
 
-[**在本機審查決策 →**](#本機執行) · [閱讀歷史回測](research/decision/README.md) · [English](README.md)
+[**審查決策 →**](#本機執行) · [客戶要求](research/decision/network/README.md) · [English](README.md)
 
-**週一要接入六台設備，哪些可以送交主管審核？** 週三有三台符合條件。到週五，其中兩台失去佐證，另有一台補齊資料。單看總數，會錯過這三項變化。
+**能否爭取訂單，又履行用電承諾？** 某製造商為客戶生產需要 120 萬度電，目前有 90 萬度合格再生電力的佐證。企業可在擴產的同時，另行取得剩餘 30 萬度合格電力。
 
 <picture>
-  <source media="(max-width: 599px)" srcset="docs/media/decision/review-zh-small.svg">
-  <img src="docs/media/decision/review-zh.svg" width="100%" alt="模擬設備審查。ProbeLog 測試未通過，TrayCount 版本不符，WaferMap 補齊證據，BinSort 仍缺隔離測試。其餘兩台結論不變。">
+  <source media="(max-width: 599px)" srcset="docs/media/decision/bid-zh-small.svg">
+  <img src="docs/media/decision/bid-zh.svg" width="100%" alt="模擬訂單，用電維持 120 萬度。90 萬度有佐證，缺口 30 萬度。依假設成本，原價時接單機率需達 50%，或在 40% 接單機率下每件加價 4.50 美元，才可回收投入。">
 </picture>
 
-**以 TrayCount 為例。** 最新復原測試對應 TC112，工廠卻打算安裝 TC113。WSE 重啟該設備的復原審查，保留隔離測試與版本完整性的結論。下一步請營運團隊提供 TC113 的測試紀錄。[查看 27 筆紀錄](research/decision/revision/ledger.json) · [重現判定](#重現設備審查)
+[報價案例](research/decision/apple/README.md)採用 Apple 公開的供應商規範及虛構交易條件。一萬件產品，每件成本增加 2 美元，前期另投入 1 萬美元。試算價格與接單機率的影響。**獲利再高，也無法補足佐證。** 當供應商撤回更新文件，WSE 只重啟相關用電審查，並保留過往紀錄。
+
+[下載六個版本](runs/decision/offer.json?raw=true) · [核對客戶條款](research/decision/apple/requirements.md) · [實際採購案例](research/decision/apple/procurement.md)
 
 ## 本機執行
 
@@ -23,17 +25,24 @@
 ./scripts/review --decision
 ~~~
 
-開啟[本機工作區](http://127.0.0.1:8765/decision.html)，選擇繁體中文。可以從空白案件開始，或試用虛構範例。填入行動、日期、各項審閱結果和來源。修訂後可比較版本，匯出摘要及可重現的 JSON。匯出檔未加密，請妥善保管。
+開啟[客戶審查](http://127.0.0.1:8765/decision.html?profile=buyer&lang=zh-Hant)，或[選擇其他決策](http://127.0.0.1:8765/decision.html?lang=zh-Hant)。可以從空白案件開始，或試用虛構範例。填入行動、日期、各項審閱結果和來源。修訂後可比較版本，匯出摘要及可重現的 JSON。匯出檔未加密，請妥善保管。
 
 | 決策 | 關鍵證據 | 等待期間的替代作法 |
 | --- | --- | --- |
+| 回覆客戶 | 客戶條款、生產範圍、合格電力與進度 | 說明缺口並確認改善計畫 |
 | 將新設備接入生產網路 | 隔離測試、實際安裝版本的完整性、復原驗證 | 獨立測試，安全時維持其他產線運作 |
 | 採用外部設計資料 | 逐項確認來源與授權，獨立查核草稿歷程 | 以已核准的資料重建 |
 | 採用新的試運轉期限 | 適用條件、有效核准、可行時程 | 維持原期限並驗證安全備案 |
 
-每項流程有三項明確檢查。系統依日期選取參考版本。團隊仍須確認適用要求和證據真實性，符合條件的案件交由權責人員決定。[規則與版本](cases/decision/policy.json) · [操作說明](docs/DECISION.md)
+每項流程各有明確的檢查項目。系統依日期選取參考版本。團隊仍須確認適用要求和證據真實性，符合條件的案件交由權責人員決定。[客戶審查規則](cases/decision/buyer.json) · [其他規則與版本](cases/decision/policy.json) · [操作說明](docs/DECISION.md)
 
 **標準更新了嗎？** [比對 NIST 最新發布的目錄](docs/DECISION.md#has-the-equipment-standard-changed)，查出可能受影響的設備審查項目。v1.5.0 與 v1.6.0 版的檔案有變動，但本案對應的三段條文內容一致。
+
+## 客戶要求如何沿供應鏈傳遞？
+
+[台積公司公開列出 Apple、NVIDIA、AMD、Broadcom 和 Qualcomm 等客戶](research/decision/network/foundry.md)，也對設備、材料和供應商另訂條件。要求下一層供應商配合前，要先核對具體條款及適用的工作範圍。
+
+[客戶與標準對照](research/decision/network/README.md) · [公開承諾與實績](research/decision/apple/supplier.md) · [核對資安假設](research/decision/network/spacex.md)
 
 ## 如果提早發現，是否值得投入？
 
@@ -44,6 +53,15 @@
 [**查核原始資料及成本試算 →**](research/decision/README.md) · [下載英文離線報告](runs/decision/report.html?raw=true) · [盲測回答](research/decision/experiment/replies.md)
 
 ## 重現設備審查
+
+**週一要接入六台設備，哪些可以送交主管審核？** 週三有三台符合條件。到週五，其中兩台失去佐證，另有一台補齊資料。單看總數，會錯過這三項變化。
+
+<picture>
+  <source media="(max-width: 599px)" srcset="docs/media/decision/review-zh-small.svg">
+  <img src="docs/media/decision/review-zh.svg" width="100%" alt="模擬設備審查。ProbeLog 測試未通過，TrayCount 版本不符，WaferMap 補齊證據，BinSort 仍缺隔離測試。其餘兩台結論不變。">
+</picture>
+
+**以 TrayCount 為例。** 最新復原測試對應 TC112，工廠卻打算安裝 TC113。WSE 重啟該設備的復原審查，保留隔離測試與版本完整性的結論。下一步請營運團隊提供 TC113 的測試紀錄。[查看 27 筆紀錄](research/decision/revision/ledger.json) · [重現判定](#重現設備審查)
 
 完成設定後，執行下列指令。加上 `--trace` 可取得各項佐證及評估輸入。
 

@@ -1,19 +1,21 @@
 # World Standards Engine
 
-**What can we commit to today, and what would change the answer?**
+**Make commitments you can stand behind.**
 
-WSE helps operations, legal and finance teams check a proposed action against dated requirements. Bring the decision, the evidence and your cost assumptions. Get a brief showing what can move forward, what needs attention, who should act and when prevention would pay.
+Before you quote a price, sign a contract or release equipment, check which standards apply, what your evidence supports and what could change the decision. WSE helps operations, finance and legal teams prepare a brief they can defend and revise.
 
-[**Review a decision locally →**](#run-the-engine) · [Read the historical test](research/decision/README.md) · [繁體中文](README.zh-Hant.md)
+[**Review a decision →**](#run-the-engine) · [Buyer requirements](research/decision/network/README.md) · [繁體中文](README.zh-Hant.md)
 
-**Six tools are due on Monday. Which can go to the release manager?** Three met the checks on Wednesday. By Friday two of those had lost support and one other tool qualified. The difference matters more than the count.
+**Can we win the order and keep our energy promise?** A manufacturer needs 1.2 million kWh for a customer. Its records cover 900,000 kWh of qualifying renewable electricity. The team can grow production and source the remaining 300,000 kWh.
 
 <picture>
-  <source media="(max-width: 599px)" srcset="docs/media/decision/review-en-small.svg">
-  <img src="docs/media/decision/review-en.svg" width="100%" alt="Synthetic production rollout. A failed test blocks ProbeLog. A different build reopens TrayCount. WaferMap now qualifies. BinSort still needs an isolation result. Two other tools keep their status.">
+  <source media="(max-width: 599px)" srcset="docs/media/decision/bid-en-small.svg">
+  <img src="docs/media/decision/bid-en.svg" width="100%" alt="Illustrative bid. Demand stays at 1,200,000 kWh. Qualifying evidence covers 900,000. Closing the 300,000 kWh gap costs money. At the assumed costs, break-even needs a 50% win probability at the same price or US$4.50 more per unit at 40%.">
 </picture>
 
-**Inspect one decision.** The latest recovery test for TrayCount covers build TC112. The plant plans to install TC113. WSE reopens recovery for that tool and keeps the isolation and integrity findings. Ask operations for the TC113 test. [See the 27 records](research/decision/revision/ledger.json) · [Reproduce every change](#replay-a-rollout)
+The [worked bid](research/decision/apple/README.md) uses Apple’s published supplier standards and fictional commercial terms. The extra cost is US$2 per unit on 10,000 units plus US$10,000 up front. Test the price or chance of winning. **A more profitable quote cannot fill an evidence gap.** When the supplier withdraws its replacement record, WSE reopens the power finding and preserves the earlier reviews.
+
+[Download all six revisions](runs/decision/offer.json?raw=true) · [Read the buyer’s actual requirements](research/decision/apple/requirements.md) · [See a documented purchase](research/decision/apple/procurement.md)
 
 ## Run the engine
 
@@ -23,17 +25,24 @@ With Python 3.12, Bash and [Elan](https://lean-lang.org/install/), run this from
 ./scripts/review --decision
 ~~~
 
-Open [the local workspace](http://127.0.0.1:8765/decision.html). Start blank or try the fictional example. Choose a decision, identify the exact action and date, then enter dated review findings and their sources. Change one record, compare revisions and export the brief and replayable JSON. Keep your export private. It is unencrypted.
+Open [the customer review](http://127.0.0.1:8765/decision.html?profile=buyer) or [choose another decision](http://127.0.0.1:8765/decision.html). Start blank or try the fictional example. Choose a decision, identify the exact action and date, then enter dated review findings and their sources. Change one record, compare revisions and export the brief and replayable JSON. Keep your export private. It is unencrypted.
 
 | Decision | Evidence that matters | Alternative while waiting |
 | --- | --- | --- |
+| Respond to a customer | Buyer terms, production boundary, qualifying electricity and progress | Document the gap and agree a correction plan |
 | Connect new equipment | An isolated test, installed build integrity and demonstrated recovery | Test separately and keep unaffected lines running where safe |
 | Use third-party designs | Origin and permission for each input, independently checked draft history | Rebuild from cleared sources |
 | Rely on a later trial date | Governing terms, effective approvals and a feasible schedule | Retain the existing deadline and verify a safe fallback |
 
-Each workflow uses three specified checks. WSE selects dated references for the review. Your team confirms which requirements bind the action and whether the evidence is genuine. A pass sends the packet to the accountable reviewer. [Review rules and editions](cases/decision/policy.json) · [Operating guide](docs/DECISION.md)
+Each workflow uses a specific set of checks and dated references. Your team confirms which requirements bind the action and whether the evidence is genuine. A pass sends the packet to the accountable reviewer. [Buyer policy](cases/decision/buyer.json) · [Other rules and editions](cases/decision/policy.json) · [Operating guide](docs/DECISION.md)
 
 **Did the standard change?** [Check NIST’s latest published catalogs](docs/DECISION.md#has-the-equipment-standard-changed) against the equipment review. The v1.5.0 and v1.6.0 files differed. All three mapped statements kept the same text. The checker separates a changed file from a changed requirement and identifies which records need review.
+
+## How requirements travel through supply chains
+
+[TSMC names Apple, NVIDIA, AMD, Broadcom and Qualcomm as customers](research/decision/network/foundry.md). It sets its own requirements for equipment, materials and suppliers. Trace which requirement reaches which activity before passing it down to another supplier.
+
+[Buyer and standards map](research/decision/network/README.md) · [Compare public commitments with reported outcomes](research/decision/apple/supplier.md) · [Check a cybersecurity assumption](research/decision/network/spacex.md)
 
 ## Would an earlier warning have mattered?
 
@@ -44,6 +53,15 @@ In the equipment case, a later issuer filing identified a missing isolation step
 [**Read the evidence and challenge the economics →**](research/decision/README.md) · [Download the offline report](runs/decision/report.html?raw=true) · [Blind answers](research/decision/experiment/replies.md)
 
 ## Replay a rollout
+
+**Six tools are due on Monday. Which can go to the release manager?** Three met the checks on Wednesday. By Friday two of those had lost support and one other tool qualified. The difference matters more than the count.
+
+<picture>
+  <source media="(max-width: 599px)" srcset="docs/media/decision/review-en-small.svg">
+  <img src="docs/media/decision/review-en.svg" width="100%" alt="Synthetic production rollout. A failed test blocks ProbeLog. A different build reopens TrayCount. WaferMap now qualifies. BinSort still needs an isolation result. Two other tools keep their status.">
+</picture>
+
+**Inspect one decision.** The latest recovery test for TrayCount covers build TC112. The plant plans to install TC113. WSE reopens recovery for that tool and keeps the isolation and integrity findings. Ask operations for the TC113 test. [See the 27 records](research/decision/revision/ledger.json) · [Reproduce every change](#replay-a-rollout)
 
 After setup, run the dated equipment ledger. Add `--trace` for the evidence references and evaluator inputs.
 

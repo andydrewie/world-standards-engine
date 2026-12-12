@@ -4,7 +4,7 @@
 
 [Run locally](docs/DECISION.md) · [Test findings](research/decision/README.md) · [Inputs, responses and results](research/decision/results.json) · [Verification notes](runs/decision/README.md)
 
-This branch adds a pre-commitment workspace, equipment ledger and interactive historical report. The published Pages entry remains the Scope 1 reader from PR #8. Four independent response sessions and a separate machine grader tested the selected public cases. Neither commercial savings nor use by the issuers has been measured. Existing evidence and proof targets remain intact.
+This branch adds a pre-commitment workspace, [customer claim and pricing review](research/decision/apple/README.md), [buyer requirements](research/decision/network/README.md), equipment ledger and interactive historical report. The published Pages entry remains the Scope 1 reader from PR #8. Four independent response sessions and a separate machine grader tested the selected public cases. Neither commercial savings nor use by the issuers has been measured. Existing evidence and proof targets remain intact.
 
 ## Scope 1 evidence review · research release
 

@@ -1,0 +1,687 @@
+{
+  "version": "tsmc-commercial-relationships/1",
+  "observedOn": "2026-12-12",
+  "scope": "Selected public commercial relationships. No complete customer roster, transaction-level attribution, private terms, operational acceptance or legal applicability established.",
+  "review": "Machine research. Practitioner review pending. No new executable rules.",
+  "rights": "Metadata, links and independent summaries only. Observe publisher terms. No redistribution of originals. FSC Securities and Futures Bureau listed-company data via TWSE, Open Government Data License Taiwan 1.0. WSE selected and matched names.",
+  "hashBasis": "SHA-256 and byte count of each complete downloaded body. Acquisition times in UTC. Dynamic HTML and exchange feeds can change. Verify edition and named passages before reuse.",
+  "sources": [
+    {
+      "id": "tsmc-customers-2025",
+      "publisher": "Taiwan Semiconductor Manufacturing Company Limited",
+      "title": "TSMC Intends to Expand Its Investment in the United States to US$165 Billion to Power the Future of AI",
+      "role": "issuer statement",
+      "language": "en",
+      "date": "2025-03-04",
+      "dateBasis": "issuer release date",
+      "url": "https://pr.tsmc.com/english/news/3210",
+      "locator": "Expansion announcement, paragraph naming five customers after discussion of projected indirect economic output.",
+      "bytes": 182668,
+      "sha256": "f9564e614f6a3ead31f656e6d88ee0095d9aeabed2d0f37c928e2ca62eedb3b5",
+      "retrievedUtc": "2026-12-12T22:34:15Z"
+    },
+    {
+      "id": "tsmc-arizona-2026",
+      "publisher": "Taiwan Semiconductor Manufacturing Company Limited",
+      "title": "TSMC Celebrates Continued U.S. Expansion",
+      "role": "issuer statement",
+      "language": "en",
+      "date": "2026-12-04",
+      "dateBasis": "issuer release date",
+      "url": "https://pr.tsmc.com/english/news/3358",
+      "locator": "Guest list identifying executives of four customer companies.",
+      "bytes": 182924,
+      "sha256": "90fd66068f74fdd99dd733165f395bbe113d7692c773affaa0927164094764f3",
+      "retrievedUtc": "2026-12-12T22:33:21Z"
+    },
+    {
+      "id": "tsmc-20f-fy2025",
+      "publisher": "Taiwan Semiconductor Manufacturing Company Limited",
+      "title": "Form 20-F",
+      "role": "SEC filing",
+      "language": "en",
+      "date": "2026-04-16",
+      "dateBasis": "EDGAR filing date and signature",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+      "locator": "Risk factors p. 8, Item 4 pp. 21–22 (Equipment and Raw Materials), Item 16K p. 82 and Note 38(b)(2) p. F-82.",
+      "bytes": 10355932,
+      "sha256": "28c3b8a6ce8a73cd97b30bbfb1d0b2be2163b19fadb64fee8073ac6438a91a07",
+      "retrievedUtc": "2026-12-12T22:33:25Z",
+      "periodEnd": "2025-12-31",
+      "acquisitionNote": "This response differs in length by two bytes from the 11 December company record. The earlier digest remains unchanged. Checked these disclosures against the issuer PDF."
+    },
+    {
+      "id": "tsmc-20f-pdf-fy2025",
+      "publisher": "Taiwan Semiconductor Manufacturing Company Limited",
+      "title": "Form 20-F, issuer PDF",
+      "role": "issuer copy of SEC filing",
+      "language": "en",
+      "date": "2026-04-16",
+      "dateBasis": "Signature and EDGAR filing date. Issuer index lists 17 April.",
+      "url": "https://investor.tsmc.com/sites/ir/sec-filings/2025_20F%20Report.pdf",
+      "locator": "PDF pp. 14, 27–28, 88 and 177. Same filing, alternative rendering.",
+      "bytes": 5101835,
+      "sha256": "923117acae9536fa30629f87573e6f976fb6e678ad46070c1e68520eb375de29",
+      "retrievedUtc": "2026-12-12T22:31:53Z",
+      "periodEnd": "2025-12-31"
+    },
+    {
+      "id": "tsmc-6k-2026q3",
+      "publisher": "Taiwan Semiconductor Manufacturing Company Limited",
+      "title": "Form 6-K, Exhibit 99.1, interim consolidated financial statements",
+      "role": "SEC filing",
+      "language": "en",
+      "date": "2026-11-13",
+      "dateBasis": "EDGAR filing date",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000801/a2026q3consolidatedreport-.htm",
+      "locator": "Note 30(d), business related credit risk, p. 44.",
+      "bytes": 4899122,
+      "sha256": "c5e90de7a461816ea7795bd281d0c1580e9ebb2c1de668c75bdc845c319e8de5",
+      "retrievedUtc": "2026-12-12T22:34:12Z",
+      "periodEnd": "2026-09-30"
+    },
+    {
+      "id": "apple-list-fy2022",
+      "publisher": "Apple Inc.",
+      "title": "Supplier List",
+      "role": "buyer supplier list",
+      "language": "en",
+      "date": "FY2022",
+      "dateBasis": "Covered fiscal year. Publication day unknown.",
+      "url": "https://www.apple.com/supply-chain/pdf/Apple-Supplier-List.pdf",
+      "locator": "Cover p. 1 and manufacturing location rows for Pegatron p. 16 and TSMC p. 21.",
+      "bytes": 307068,
+      "sha256": "90b0c7b5d1e9bf4c6d5e8ed96fc720b87196858b239c868e27198b17543c59fc",
+      "retrievedUtc": "2026-12-12T22:36:41Z"
+    },
+    {
+      "id": "apple-az-2025",
+      "publisher": "Apple Inc.",
+      "title": "Apple increases U.S. commitment to $600 billion, announces American Manufacturing Program",
+      "role": "issuer statement",
+      "language": "en",
+      "date": "2025-08-06",
+      "dateBasis": "issuer release date",
+      "url": "https://www.apple.com/newsroom/2025/08/apple-increases-us-commitment-to-600-billion-usd-announces-ambitious-program/",
+      "locator": "Apple Expands End-to-End American Silicon Supply Chain, first paragraph.",
+      "bytes": 206541,
+      "sha256": "87916f28f8379255d679ad0052dc26e5aedab17275d5b96ee97b66a5cdd00b61",
+      "retrievedUtc": "2026-12-12T22:33:17Z"
+    },
+    {
+      "id": "nvda-10k-fy2026",
+      "publisher": "NVIDIA Corporation",
+      "title": "Form 10-K",
+      "role": "SEC filing",
+      "language": "en",
+      "date": "2026-02-25",
+      "dateBasis": "EDGAR filing date",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+      "locator": "Item 1, Manufacturing, p. 8.",
+      "bytes": 1967932,
+      "sha256": "f114ec919c75f870f39287d03e2e0da15497bb7e65c9b84652518ff7644e1577",
+      "retrievedUtc": "2026-12-12T22:31:55Z",
+      "periodEnd": "2026-01-25"
+    },
+    {
+      "id": "amd-10k-fy2025",
+      "publisher": "Advanced Micro Devices, Inc.",
+      "title": "Form 10-K",
+      "role": "SEC filing",
+      "language": "en",
+      "date": "2026-02-04",
+      "dateBasis": "EDGAR filing date",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+      "locator": "Item 1A, Operational and Technology Risks, third-party manufacturing, p. 21.",
+      "bytes": 2174708,
+      "sha256": "1c5eef9f8c6db52a23235c53e0feed86d0ec38b4aaa73c73805d9758a869f447",
+      "retrievedUtc": "2026-12-12T22:32:28Z",
+      "periodEnd": "2025-12-27"
+    },
+    {
+      "id": "avgo-10k-fy2025",
+      "publisher": "Broadcom Inc.",
+      "title": "Form 10-K",
+      "role": "SEC filing",
+      "language": "en",
+      "date": "2025-12-18",
+      "dateBasis": "EDGAR filing date",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm",
+      "locator": "Item 1A, Dependence on contract manufacturing and suppliers of critical components, p. 16.",
+      "bytes": 2700144,
+      "sha256": "e67fb07ef544721a0e8bff71bad5e0670bfbdfc631a6c5ddea33298dd61acfe9",
+      "retrievedUtc": "2026-12-12T22:32:28Z",
+      "periodEnd": "2025-11-02"
+    },
+    {
+      "id": "qcom-10k-fy2026",
+      "publisher": "Qualcomm Incorporated",
+      "title": "Form 10-K",
+      "role": "SEC filing",
+      "language": "en",
+      "date": "2026-11-04",
+      "dateBasis": "EDGAR filing date",
+      "url": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000128/qcom-20260927.htm",
+      "locator": "Item 1, QCT Segment, supplier and foundry models, p. 9.",
+      "bytes": 1917182,
+      "sha256": "45b09ecd71cb805c4c3b0c27143c6925e6557d8021df4f358d58b1ec36d7bc54",
+      "retrievedUtc": "2026-12-12T22:32:29Z",
+      "periodEnd": "2026-09-27"
+    },
+    {
+      "id": "tsmc-awards-2026",
+      "publisher": "Taiwan Semiconductor Manufacturing Company Limited",
+      "title": "TSMC 2026 Supply Chain Management Forum Presents Awards to Outstanding Suppliers",
+      "role": "issuer statement",
+      "language": "en",
+      "date": "2026-11-17",
+      "dateBasis": "issuer release date",
+      "url": "https://pr.tsmc.com/english/news/3355",
+      "locator": "Final alphabetical list of Excellent Performance Award recipients.",
+      "bytes": 190726,
+      "sha256": "14dab0c0b3b773ef9f0ec6864b0d40a10c7076ace536d002b98c3f0e51efb4cb",
+      "retrievedUtc": "2026-12-12T22:34:41Z"
+    },
+    {
+      "id": "tsmc-code-20260706",
+      "publisher": "Taiwan Semiconductor Manufacturing Company Limited",
+      "title": "Supplier Code of Conduct",
+      "role": "buyer code",
+      "language": "en",
+      "date": "2026-07-06",
+      "dateBasis": "Revision date, individual contract dates unknown.",
+      "url": "https://esg.tsmc.com/file/public/Supplier_Code_of_Conduct_e.pdf",
+      "locator": "PDF pp. 1–3 (introduction and A), 7 (§C6), 12–13 (§E9–12).",
+      "bytes": 266514,
+      "sha256": "ed41245881671a5c83a260fd2759755912de23f63e1bf92a1286dbe23202e29b",
+      "retrievedUtc": "2026-12-12T22:32:48Z"
+    },
+    {
+      "id": "tsmc-standards-v3",
+      "publisher": "Taiwan Semiconductor Manufacturing Company Limited",
+      "title": "Supplier Sustainability Standards v3.0",
+      "role": "buyer implementation standards",
+      "language": "en",
+      "date": "2026-07-06",
+      "dateBasis": "Cover date. Contract incorporation unverified.",
+      "url": "https://esg.tsmc.com/file/public/Supplier_Sustainability_Standards_e.pdf",
+      "locator": "Preface and §§B.M.1.3, C6.1, C.M.1.3, E4 (pp. 1, 47, 69–70, 73, 97–99. PDF pp. 9, 55, 77–78, 81, 105–107).",
+      "bytes": 917762,
+      "sha256": "354907ef8c8de93c5e87703e0a3d67e125997ee720580e4ff1d5790a4d12cdda",
+      "retrievedUtc": "2026-12-12T22:32:49Z"
+    },
+    {
+      "id": "tsmc-sustainability-fy2025-en",
+      "publisher": "Taiwan Semiconductor Manufacturing Company Limited",
+      "title": "TSMC 2025 Sustainability Report",
+      "role": "issuer practice report",
+      "language": "en",
+      "date": "2026-08",
+      "dateBasis": "Publication month per Chinese p. 230. English p. 230 prints a planned August 2025 release, before the end of the reporting period. No exact day inferred.",
+      "url": "https://esg.tsmc.com/file/public/2025-TSMC-Sustainability-Report-e.pdf",
+      "locator": "pp. 55 n. 2 and 61 (quality), 71–73 and 75–77 (supplier cohorts), 86, 88–89 (climate), 173 (tool management), 223 and 225 (security), 230 (reporting period).",
+      "bytes": 21714333,
+      "sha256": "98a4f939d0a437d4253e81713bd7590f1487b8ce40af4847e0b72bb676716783",
+      "retrievedUtc": "2026-12-12T22:31:55Z",
+      "periodEnd": "2025-12-31"
+    },
+    {
+      "id": "tsmc-taiwan-annual-fy2025-en",
+      "publisher": "Taiwan Semiconductor Manufacturing Company Limited",
+      "title": "TSMC 2025 Annual Report",
+      "role": "issuer annual report",
+      "language": "en",
+      "date": "FY2025",
+      "dateBasis": "Covered year. Publication day unverified.",
+      "url": "https://investor.tsmc.com/sites/ir/annual-report/2025/2025%20TSMC%20Annual%20Report.E.pdf",
+      "locator": "pp. 140–141 (equipment cybersecurity), 172 (safety approvals and SEMI S8), PDF pp. 72 and 88.",
+      "bytes": 6888808,
+      "sha256": "3fb7ae4ad972aa2bc6e45bb36635152ad89d52f4a7165f389bcb94eeb54a6abd",
+      "retrievedUtc": "2026-12-12T22:31:54Z",
+      "periodEnd": "2025-12-31"
+    },
+    {
+      "id": "tsmc-awards-2026-zh",
+      "publisher": "Taiwan Semiconductor Manufacturing Company Limited",
+      "title": "台積公司2026年供應鏈管理論壇頒發優良供應商獎項",
+      "role": "issuer statement",
+      "language": "zh-Hant",
+      "date": "2026-11-17",
+      "dateBasis": "issuer release date",
+      "url": "https://pr.tsmc.com/chinese/news/3355",
+      "locator": "Final alphabetical list of Excellent Performance Award recipients.",
+      "bytes": 189394,
+      "sha256": "7ae128795ce24ec69d1db703b53ce461cf82069fbbc5a936e6b89704353a781b",
+      "retrievedUtc": "2026-12-12T22:35:05Z"
+    },
+    {
+      "id": "tsmc-code-20260706-zh",
+      "publisher": "Taiwan Semiconductor Manufacturing Company Limited",
+      "title": "供應商行為準則",
+      "role": "buyer code",
+      "language": "zh-Hant",
+      "date": "2026-07-06",
+      "dateBasis": "Revision date, individual contract dates unknown.",
+      "url": "https://esg.tsmc.com/file/public/Supplier_Code_of_Conduct_c.pdf",
+      "locator": "PDF pp. 1–3 (introduction and A), 7 (§C6), 12–13 (§E9–12).",
+      "bytes": 670791,
+      "sha256": "532c705fce4f3a4b70be2a4a5d0ded31b6eb9e767ca18e022e9b9c7d02e437be",
+      "retrievedUtc": "2026-12-12T22:34:17Z"
+    },
+    {
+      "id": "tsmc-standards-v3-zh",
+      "publisher": "Taiwan Semiconductor Manufacturing Company Limited",
+      "title": "供應商永續標準 3.0",
+      "role": "buyer implementation standards",
+      "language": "zh-Hant",
+      "date": "2026-07-06",
+      "dateBasis": "Cover date. Contract incorporation unverified.",
+      "url": "https://esg.tsmc.com/file/public/Supplier_Sustainability_Standards_c.pdf",
+      "locator": "§§B.M.1.3, C6.1, C.M.1.3, E4 (PDF pp. 48, 68–69, 71, 94–95).",
+      "bytes": 1087847,
+      "sha256": "23c85c914cd62b0da2ac34ff24040d155d53c48c2daa5ac5a242d578bee7aee9",
+      "retrievedUtc": "2026-12-12T22:34:38Z"
+    },
+    {
+      "id": "tsmc-sustainability-fy2025-zh",
+      "publisher": "Taiwan Semiconductor Manufacturing Company Limited",
+      "title": "台積公司 114 年度永續報告書",
+      "role": "issuer practice report",
+      "language": "zh-Hant",
+      "date": "2026-08",
+      "dateBasis": "Publication month per Chinese p. 230. English p. 230 prints a planned August 2025 release, before the end of the reporting period. No exact day inferred.",
+      "url": "https://esg.tsmc.com/file/public/2025-TSMC-Sustainability-Report-c.pdf",
+      "locator": "pp. 55 n. 2 and 61 (quality), 71–73 and 75–77 (supplier cohorts), 86, 88–89 (climate), 173 (tool management), 223 and 225 (security), 230 (reporting period).",
+      "bytes": 24885470,
+      "sha256": "25a09c5353af1ca510e8157cc8e6c9372ca371d7457312470c17ccacccbe8018",
+      "retrievedUtc": "2026-12-12T22:32:30Z",
+      "periodEnd": "2025-12-31"
+    },
+    {
+      "id": "tsmc-taiwan-annual-fy2025-zh",
+      "publisher": "Taiwan Semiconductor Manufacturing Company Limited",
+      "title": "台積公司 114 年度年報",
+      "role": "issuer annual report",
+      "language": "zh-Hant",
+      "date": "FY2025",
+      "dateBasis": "Covered year. Publication day unverified.",
+      "url": "https://investor.tsmc.com/sites/ir/annual-report/2025/2025%20TSMC%20Annual%20Report.C.pdf",
+      "locator": "PDF pp. 69 (E187), 83 (new equipment and SEMI S8).",
+      "bytes": 7006132,
+      "sha256": "7cbf779114d4825f7f8d260eba3f00dea2390fbb2e9e2abdf58100fc5a4e7504",
+      "retrievedUtc": "2026-12-12T22:36:42Z",
+      "periodEnd": "2025-12-31"
+    },
+    {
+      "id": "twse-listed-20261212",
+      "publisher": "Financial Supervisory Commission, Securities and Futures Bureau, via TWSE",
+      "title": "上市公司基本資料 t187ap03_L",
+      "role": "government open data",
+      "language": "zh-Hant",
+      "date": "2026-12-12",
+      "dateBasis": "出表日期 1151212 in Taiwan",
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+      "locator": "公司代號, 公司名稱, 英文簡稱 and 住址 for listed issuer matches.",
+      "bytes": 1331153,
+      "sha256": "53eb5e25e206c0407597e83b1a10d310359bbb5f8912436d6a5523681200ef1a",
+      "retrievedUtc": "2026-12-12T22:34:13Z",
+      "license": "Open Government Data License Taiwan 1.0 https://data.gov.tw/license",
+      "catalog": "https://data.gov.tw/dataset/18419"
+    },
+    {
+      "id": "tsmc-contractor-2026",
+      "publisher": "Taiwan Semiconductor Manufacturing Company Limited",
+      "title": "TSMC Launches the “Contractor RBA Empowerment Initiative” to Upgrade Occupational Safety and Health Protection",
+      "role": "issuer statement",
+      "language": "en",
+      "date": "2026-11-09",
+      "dateBasis": "issuer release date",
+      "url": "https://esg.tsmc.com/en-US/articles/427",
+      "locator": "Opening and Introducing Dual-track Diagnostics and Initiating Self-Management.",
+      "bytes": 176746,
+      "sha256": "76c3fc4c2d8cd45696d709a97fc2b53fe6ad91c6287b97b6eaea66e9ccb1dfa5",
+      "retrievedUtc": "2026-12-12T22:33:26Z"
+    }
+  ],
+  "customers": [
+    {
+      "customer": "AMD",
+      "supplier": "TSMC",
+      "sourceIds": [
+        "tsmc-customers-2025",
+        "amd-10k-fy2025",
+        "tsmc-arizona-2026"
+      ],
+      "buyerDisclosure": "All microprocessor and GPU wafers at 7 nm or smaller.",
+      "shareOfTsmcSales": null
+    },
+    {
+      "customer": "Apple",
+      "supplier": "TSMC",
+      "sourceIds": [
+        "tsmc-customers-2025",
+        "apple-az-2025",
+        "tsmc-arizona-2026",
+        "apple-list-fy2022"
+      ],
+      "buyerDisclosure": "Arizona chip production. Apple places its first and largest customer claim at this factory.",
+      "shareOfTsmcSales": null
+    },
+    {
+      "customer": "Broadcom",
+      "supplier": "TSMC",
+      "sourceIds": [
+        "tsmc-customers-2025",
+        "avgo-10k-fy2025",
+        "tsmc-arizona-2026"
+      ],
+      "buyerDisclosure": "Approximately 95% of wafers made by its contract manufacturers in FY2025.",
+      "shareOfTsmcSales": null
+    },
+    {
+      "customer": "NVIDIA",
+      "supplier": "TSMC",
+      "sourceIds": [
+        "tsmc-customers-2025",
+        "nvda-10k-fy2026"
+      ],
+      "buyerDisclosure": "TSMC and Samsung among wafer foundries.",
+      "shareOfTsmcSales": null
+    },
+    {
+      "customer": "Qualcomm",
+      "supplier": "TSMC",
+      "sourceIds": [
+        "tsmc-customers-2025",
+        "qcom-10k-fy2026",
+        "tsmc-arizona-2026"
+      ],
+      "buyerDisclosure": "TSMC, Samsung and GlobalFoundries among primary QCT foundries.",
+      "shareOfTsmcSales": null
+    }
+  ],
+  "concentration": [
+    {
+      "asOf": "2025-12-31",
+      "basis": "annual consolidated net revenue",
+      "topTenApproxPct": 78,
+      "customerAPct": 19,
+      "customerBPct": 17,
+      "identities": null,
+      "sourceIds": [
+        "tsmc-20f-fy2025",
+        "tsmc-20f-pdf-fy2025"
+      ]
+    },
+    {
+      "asOf": "2026-09-30",
+      "basis": "accounts receivable",
+      "topTenPct": 87,
+      "sourceIds": [
+        "tsmc-6k-2026q3"
+      ]
+    }
+  ],
+  "taiwan": {
+    "year": 2025,
+    "localSourcingPct": {
+      "indirectRawMaterials": 65.5,
+      "spareParts": 45.3
+    },
+    "sourceIds": [
+      "tsmc-sustainability-fy2025-en",
+      "tsmc-sustainability-fy2025-zh"
+    ],
+    "locator": "p. 71, 2025 achievements for Taiwan fabs"
+  },
+  "survey": {
+    "year": 2025,
+    "priorYearTier1Assessed": 1429,
+    "currentTier1": 1451,
+    "scope": "Direct trading, above NT$5 million, specified exclusions. Chinese p. 71 n. 1 includes exactly three orders. English says more than three. Confirm the boundary. Use pp. 76–77 for the prior cohort.",
+    "sourceIds": [
+      "tsmc-sustainability-fy2025-en",
+      "tsmc-sustainability-fy2025-zh"
+    ]
+  },
+  "selectedSupplierAwards": [
+    {
+      "customer": "TSMC",
+      "awardName": "Shiny Chemical Industrial Co.",
+      "awardFor": "green manufacturing",
+      "twse": "1773",
+      "twseName": "勝一化工股份有限公司",
+      "awardNameZh": "勝一化工股份有限公司",
+      "identityBasis": "exact Chinese name",
+      "sourceIds": [
+        "tsmc-awards-2026",
+        "tsmc-awards-2026-zh",
+        "twse-listed-20261212"
+      ]
+    },
+    {
+      "customer": "TSMC",
+      "awardName": "United Integrated Services Co., Ltd.",
+      "awardFor": "globalization support",
+      "twse": "2404",
+      "twseName": "漢唐集成股份有限公司",
+      "awardNameZh": "漢唐集成股份有限公司",
+      "identityBasis": "exact Chinese name",
+      "sourceIds": [
+        "tsmc-awards-2026",
+        "tsmc-awards-2026-zh",
+        "twse-listed-20261212"
+      ]
+    },
+    {
+      "customer": "TSMC",
+      "awardName": "DACIN Construction Co ., Ltd.",
+      "awardFor": "fab construction",
+      "twse": "2535",
+      "twseName": "達欣工程股份有限公司",
+      "awardNameZh": "達欣工程股份有限公司",
+      "identityBasis": "exact Chinese name",
+      "sourceIds": [
+        "tsmc-awards-2026",
+        "tsmc-awards-2026-zh",
+        "twse-listed-20261212"
+      ]
+    },
+    {
+      "customer": "TSMC",
+      "awardName": "Kedge Construction Co., Ltd.",
+      "awardFor": "fab construction",
+      "twse": "2546",
+      "twseName": "根基營造股份有限公司",
+      "awardNameZh": "根基營造股份有限公司",
+      "identityBasis": "exact Chinese name",
+      "sourceIds": [
+        "tsmc-awards-2026",
+        "tsmc-awards-2026-zh",
+        "twse-listed-20261212"
+      ]
+    },
+    {
+      "customer": "TSMC",
+      "awardName": "Jentech Precision Industrial Co., Ltd",
+      "awardFor": "production support",
+      "twse": "3653",
+      "twseName": "健策精密工業股份有限公司",
+      "awardNameZh": "健策精密工業股份有限公司",
+      "identityBasis": "exact Chinese name",
+      "sourceIds": [
+        "tsmc-awards-2026",
+        "tsmc-awards-2026-zh",
+        "twse-listed-20261212"
+      ]
+    },
+    {
+      "customer": "TSMC",
+      "awardName": "Pegatron Corporation",
+      "awardFor": "IT service",
+      "twse": "4938",
+      "twseName": "和碩聯合科技股份有限公司",
+      "awardNameZh": "和碩聯合科技",
+      "identityBasis": "short name and English brand",
+      "sourceIds": [
+        "tsmc-awards-2026",
+        "tsmc-awards-2026-zh",
+        "twse-listed-20261212"
+      ]
+    },
+    {
+      "customer": "TSMC",
+      "awardName": "V5 TECHNOLOGIES CO., LTD.",
+      "awardFor": "production support",
+      "twse": "7822",
+      "twseName": "倍利科技股份有限公司",
+      "awardNameZh": "倍利科技股份有限公司",
+      "identityBasis": "exact Chinese name",
+      "sourceIds": [
+        "tsmc-awards-2026",
+        "tsmc-awards-2026-zh",
+        "twse-listed-20261212"
+      ]
+    }
+  ],
+  "awardLimit": "Issuer recognition only. These links do not prove the seller on an order, delivery site, tier, customer allocation, price, certification or compliance.",
+  "requirements": [
+    {
+      "id": "entry",
+      "appliesTo": "Suppliers, including new vendors",
+      "statedPosition": "TSMC requires its own RBA-derived code. New suppliers must sign the code and ethics assurance before engagement. TSMC reserves discretion to adjust or cancel orders.",
+      "sourceIds": [
+        "tsmc-code-20260706",
+        "tsmc-code-20260706-zh",
+        "tsmc-sustainability-fy2025-en",
+        "tsmc-sustainability-fy2025-zh",
+        "tsmc-contractor-2026"
+      ],
+      "locator": "Code PDF 1, §§E9–11. FY2025 pp. 73, 75–77. Contractor pilot opening.",
+      "issuerReportedPractice": "193 high-risk supplier audits in 2025, including 70 by third parties. Five contractor pilot audits using RBA and ISO 45001 in 2026.",
+      "evidenceToRequest": "Executed documents, applicability, audit findings and closure evidence."
+    },
+    {
+      "id": "next-tier",
+      "appliesTo": "Suppliers managing their own supply base",
+      "statedPosition": "Code §E12 requires a process to communicate requirements and monitor compliance. Standards §E4 includes contract or order terms, identification of major suppliers, validation of self-reports, assessment of high risks and corrective action.",
+      "sourceIds": [
+        "tsmc-code-20260706",
+        "tsmc-code-20260706-zh",
+        "tsmc-standards-v3",
+        "tsmc-standards-v3-zh",
+        "tsmc-sustainability-fy2025-en",
+        "tsmc-sustainability-fy2025-zh"
+      ],
+      "locator": "Code PDF 1 and 12. Standards §E4. FY2025 p. 73.",
+      "issuerReportedPractice": "FY2025 describes broader extension to suppliers, contractors and service providers as encouraged. The specific 2026 process requirement remains distinct.",
+      "evidenceToRequest": "Next-tier contracts, communication, assessment and closure records. No automatic proof of buyer privity."
+    },
+    {
+      "id": "labor",
+      "appliesTo": "Direct and indirect suppliers, including temporary, migrant and contract workers",
+      "statedPosition": "Code §A3 preserves local and ILO limits and caps work at 60 hours a week including overtime except emergencies or unusual situations. Overtime must be voluntary. Allow at least one day off every seven days.",
+      "sourceIds": [
+        "tsmc-code-20260706",
+        "tsmc-code-20260706-zh"
+      ],
+      "locator": "Code PDF 2–3, labor scope and §A3.",
+      "issuerReportedPractice": null,
+      "evidenceToRequest": "Worker-level time and rest records, consent, legal basis and any exception evidence."
+    },
+    {
+      "id": "climate",
+      "appliesTo": "Suppliers",
+      "statedPosition": "An absolute company-wide GHG goal plus tracking, documentation and public reporting of energy, Scopes 1 and 2 and significant Scope 3 categories. C6.1 includes purchased goods and services, annual performance and a facility implementation route. Renewable energy is one possible measure.",
+      "sourceIds": [
+        "tsmc-code-20260706",
+        "tsmc-code-20260706-zh",
+        "tsmc-standards-v3",
+        "tsmc-standards-v3-zh",
+        "tsmc-sustainability-fy2025-en",
+        "tsmc-sustainability-fy2025-zh"
+      ],
+      "locator": "Code §C6. Standards §C6.1. FY2025 pp. 86, 88–89.",
+      "issuerReportedPractice": "Separate GREEN agreements with more than 50 major contributors covering about 90% of raw-material supply-chain emissions include renewable targets.",
+      "evidenceToRequest": "Applicable GREEN terms, boundary, annual inventory, bills, energy sources and calculations. Confirm any facility-only route with TSMC."
+    },
+    {
+      "id": "verification",
+      "appliesTo": "Facility system suppliers",
+      "statedPosition": "TSMC says it requires ISO 14064 greenhouse gas inventories and third-party verification for this category.",
+      "sourceIds": [
+        "tsmc-sustainability-fy2025-en",
+        "tsmc-sustainability-fy2025-zh"
+      ],
+      "locator": "FY2025 p. 89 category 2, p. 72 n. 6.",
+      "issuerReportedPractice": "Separate population. 93% of Taiwan suppliers above 5 GWh annual use at one site obtained ISO 14064 verification. Chinese n. 6 specifies electricity.",
+      "evidenceToRequest": "Facility scope, inventory and verification opinion with the correct period."
+    },
+    {
+      "id": "quality",
+      "appliesTo": "Raw materials, including the subset TSMC designates major",
+      "statedPosition": "Statistical process control for raw materials. Major suppliers must obtain ISO 9001 certification and apply standards for changes, evaluations and audits.",
+      "sourceIds": [
+        "tsmc-sustainability-fy2025-en",
+        "tsmc-sustainability-fy2025-zh",
+        "tsmc-20f-fy2025"
+      ],
+      "locator": "FY2025 pp. 55 n. 2 and 61. 20-F p. 22.",
+      "issuerReportedPractice": "100% certification reported for the defined major cohort. The chart covers Taiwan and specified additional fabs. Quarterly quality and delivery evaluations affect future quantities.",
+      "evidenceToRequest": "Buyer designation, certificate and scope, process control and change records."
+    },
+    {
+      "id": "site-systems",
+      "appliesTo": "Factories with more than 30 production staff and high-risk contractors for TSMC, or suppliers with factories or chemical analysis labs subject to local environmental permits",
+      "statedPosition": "Standards use should in English and 應 in Chinese for maintaining ISO 45001 in the first group and ISO 14001 in the second. Confirm mandatory status for the specific job.",
+      "sourceIds": [
+        "tsmc-standards-v3",
+        "tsmc-standards-v3-zh"
+      ],
+      "locator": "Standards §§B.M.1.3 and C.M.1.3.",
+      "issuerReportedPractice": null,
+      "evidenceToRequest": "Activity classification, headcount, permit applicability, contractual clauses and current certificate."
+    },
+    {
+      "id": "equipment",
+      "appliesTo": "New tools",
+      "statedPosition": "TSMC requires SEMI S8 ergonomics, supplementary controls and safety approval. SEMI S2 is an example used during safety review.",
+      "sourceIds": [
+        "tsmc-taiwan-annual-fy2025-en",
+        "tsmc-taiwan-annual-fy2025-zh",
+        "tsmc-sustainability-fy2025-en",
+        "tsmc-sustainability-fy2025-zh"
+      ],
+      "locator": "Annual report English p. 172, Chinese p. 162. FY2025 sustainability p. 173 n. 6.",
+      "issuerReportedPractice": "TSMC evaluated 175 new tools and cleared 136 in 2025. No reason inferred for the remainder.",
+      "evidenceToRequest": "Exact model, configuration, safety review, approval and applicable standards editions."
+    },
+    {
+      "id": "equipment-security",
+      "appliesTo": "Equipment suppliers under the SEMI E187 program",
+      "statedPosition": "TSMC says equipment suppliers must obtain cybersecurity certification under the program.",
+      "sourceIds": [
+        "tsmc-taiwan-annual-fy2025-en",
+        "tsmc-taiwan-annual-fy2025-zh",
+        "tsmc-sustainability-fy2025-en",
+        "tsmc-sustainability-fy2025-zh"
+      ],
+      "locator": "Annual report English pp. 140–141, Chinese PDF 69. FY2025 sustainability p. 223.",
+      "issuerReportedPractice": "TSMC reports a 2025 joint program launch with the Ministry of Digital Affairs and SEMI. No pass rate established.",
+      "evidenceToRequest": "Applicable date, equipment scope, certification record and separate site acceptance."
+    },
+    {
+      "id": "supplier-security",
+      "appliesTo": "Critical suppliers",
+      "statedPosition": "TSMC requires ten cybersecurity controls, including computer equipment management and malware protection.",
+      "sourceIds": [
+        "tsmc-sustainability-fy2025-en",
+        "tsmc-sustainability-fy2025-zh",
+        "tsmc-20f-fy2025"
+      ],
+      "locator": "FY2025 pp. 75, 225 and 20-F Item 16K p. 82.",
+      "issuerReportedPractice": "Over 90% of key suppliers scored A or higher in third-party assessments. This measure differs from equipment certification.",
+      "evidenceToRequest": "Buyer classification, applicable control schedule, assessment, exceptions and remediation."
+    }
+  ]
+}

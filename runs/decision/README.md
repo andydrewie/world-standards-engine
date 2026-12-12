@@ -2,6 +2,8 @@
 
 The [engineering checkpoint](https://github.com/andydrewie/world-standards-engine/commit/023b868237b553e25c4d6c88860e93b5d8ed14a1) adds the local editor and multi-tool replay. The branch adds the [report](report.html?raw=true), guide and regenerated landing pages. Nothing here reissues a prior decision or modifies a released proof target.
 
+The [buyer extension](https://github.com/andydrewie/world-standards-engine/commit/760f681) adds an Apple supplier response, [six saved revisions](offer.json), [independently calculated controls](../../research/decision/apple/pricing-checks.json) and [public research](../../research/decision/network/README.md). The 375-combination check below covers the three original profiles only. The new path has separate buyer and browser tests, including a 300,000 kWh gap, replacement evidence, uncertainty, price changes and loss of the order. The first branch CI detected coverage drift at 7540bf0. The generator and published coverage were reconciled in ac9d623. The original checks remain enabled.
+
 ## Evidence and verification
 
 - The [preparation guide](../../docs/DECISION.md) starts an editor for actual inputs. The [public experiment](../../research/decision/README.md) separates pre-event information from subsequent observations, assumptions and independent machine scoring.
@@ -22,4 +24,8 @@ python -m docs.media.decision.render --check
 python -m research.decision.brief --check
 python -m unittest tests.scope.test_decision
 python -m tests.scope.decision_ui
+python -m research.decision.offer --check
+python -m docs.media.decision.buyer --check
+python -m unittest tests.scope.test_buyer tests.scope.test_standards
+python -m tests.scope.buyer_ui
 ~~~

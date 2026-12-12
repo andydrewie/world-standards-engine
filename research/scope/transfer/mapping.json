@@ -1,0 +1,48 @@
+{
+  "policy": "scope1-fit/1",
+  "target": {
+    "name": "Apple Inc.",
+    "scheme": "https://www.sec.gov/CIK",
+    "identifier": "0000320193",
+    "metric": "Scope1",
+    "amount": "55200",
+    "unit": "tCO2e",
+    "start": "2023-10-01",
+    "end": "2024-09-30",
+    "population": "Worldwide occupied properties as defined by the Scope 1 row of the Apex statement",
+    "level": "reasonable",
+    "party": "Unaffiliated customer",
+    "purpose": "Third-party reliance in customer evidence file",
+    "cutoff": "2026-12-12",
+    "preparer": "Independent WSE machine review"
+  },
+  "xbrl": null,
+  "reason": "Test the exact assertion in the opinion against the frozen ISO request. No claim of third-party authority.",
+  "candidates": [
+    {
+      "id": "c1",
+      "title": "Apple 2025 Environmental Progress Report, Appendix C, Apex independent assurance statement, pp. 104–105",
+      "version": "Apex attestation dated 2025-03-18 in 2025 report",
+      "reference": "https://www.apple.com/environment/pdf/Apple_Environmental_Progress_Report_2025.pdf · SHA-256 597676e8b48ac45529303abc7ef47425ca62ff4efc3a375962a077a033525f74 · PDF pp. 104–105, all six embedded statement panels. Poppler 25.03.0 -layout, concatenate the two page texts with form feeds removed. Lines 1–128 refer to 104, 129–221 to 105. Public by retrieval only.",
+      "acquired": "2026-12-12",
+      "known": "2026-12-12",
+      "withdrawn": "",
+      "conversion": false,
+      "fields": {
+        "issued": [{"status":"corrected","page":1,"line":188,"end":196,"value":"2025-03-18","note":"105 right. Date of Apex attestation."}],
+        "provider": [{"status":"corrected","page":1,"line":25,"end":28,"value":"Apex Companies, LLC","note":"104 left. Engaged provider."}],
+        "entity": [{"status":"corrected","page":1,"line":18,"end":28,"value":"Apple Inc.","mapping":"https://www.sec.gov/CIK#0000320193","note":"104 left. Named engagement principal on the issuer’s official reporting channel. SEC filer name and cik in https://data.sec.gov/submissions/CIK0000320193.json (SHA-256 303b9b9a5b32474c109f1760e5035185f7aee83f526b597d6ef276b89eed535a). CIK externally mapped, not in opinion."}],
+        "population": [{"status":"corrected","page":1,"line":89,"end":93,"value":"Worldwide occupied properties","mapping":"Worldwide occupied properties as defined by the Scope 1 row of the Apex statement","note":"104 middle. Target anchored to this row alone. No mapping to a separate site list."}],
+        "metric": [{"status":"corrected","page":1,"line":89,"end":93,"value":"Scope1","note":"104 middle. Direct emissions row."}],
+        "amount": [{"status":"corrected","page":1,"line":89,"end":93,"value":"55200","note":"104 middle. Scope 1 column grouping separator removed. No added precision."}],
+        "unit": [{"status":"corrected","page":1,"line":89,"end":93,"value":"tCO2e","note":"104 middle. Metric tonnes of CO2 equivalent, same row."}],
+        "period": [{"status":"corrected","page":1,"line":48,"end":54,"value":"2023-10-01/2024-09-30","note":"104 left and middle. Environmental reporting dates of the assurance statement."}],
+        "direct": [{"status":"corrected","page":1,"line":140,"end":142,"value":"yes","note":"105 right. Affirmative Scope 1 conclusion on the verified quantity. See also 104 left lines 106–121, testing against underlying data."}],
+        "procedure": [{"status":"unresolved","page":1,"line":87,"end":100,"value":"ISAE 3000 and unversioned ISO 14064-3 principles","note":"104 left. ISAE reference alone omits the ISO reference. The date in that panel qualifies ISAE. No confirmed ISO 14064-3 edition."}],
+        "criteria": [{"status":"corrected","page":1,"line":89,"end":93,"value":"GHG Protocol","note":"104 middle. WRI/WBCSD inventory protocol for this row, corroborated in left panel lines 49–54."}],
+        "level": [{"status":"corrected","page":1,"line":12,"end":25,"value":"reasonable","note":"104 middle. The reasonable list includes Scope 1, unlike the separate limited list."}],
+        "terms": [{"status":"corrected","page":1,"line":199,"end":203,"value":"restricted","mapping":"Unaffiliated customer|Third-party reliance in customer evidence file","note":"105 right. Benefit limited to Apple. Consent for public disclosure does not establish an unaffiliated customer's reliance rights. Check separate terms."}]
+      }
+    }
+  ]
+}

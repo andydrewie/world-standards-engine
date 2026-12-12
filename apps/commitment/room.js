@@ -1,7 +1,9 @@
 "use strict";
 const $ = s => document.querySelector(s);
 const room = $("#room"), reader = document.documentElement.dataset.mode === "reader";
-const repo = "https://github.com/andydrewie/world-standards-engine/blob/main/";
+const repo = "https://github.com/andydrewie/world-standards-engine/blob/240cd51b70cf3981affcafab408d5216684d5550/";
+const revision = $("#wse-return")?.dataset.revision;
+const guide = (revision ? new URL("../"+revision+"/",repo).href : repo)+"docs/PREPARE.md";
 const url = new URL(location.href);
 let packet, stage, selected = "relay", zh = url.searchParams.get("lang")==="zh-Hant", serial=0;
 const t = (en,cn) => zh ? cn : en;
@@ -119,7 +121,7 @@ function render(){
       <p>${story}</p></div>
       <div class="exports"><button class="primary" id="brief">↓ ${t("Meeting brief","會議摘要")}</button>
       <button id="save">↓ JSON</button><button id="xbrl">↓ XBRL</button>
-      ${reader?`<a href="${repo}docs/PREPARE.md">${t("Prepare your own case locally","在本機準備提案")} →</a>`:`<button id="tools">${t("Edit & record","編輯與記錄")} →</button>`}</div>
+      ${reader?`<a href="${guide}">${t("Prepare your own case locally","在本機準備提案")} →</a>`:`<button id="tools">${t("Edit & record","編輯與記錄")} →</button>`}</div>
     </section>
     ${d.needsReview?`<div role="status" class="attention"><b>${t("Reconsider the recorded choice","重新審議已記錄的決議")}</b>
       · ${d.reopen.map(k=>title(a.alternatives.find(x=>x.id===k.split("/")[0])?.findings.find(f=>f.ruleId===k.split("/")[1])?.title||k)).join(" · ")||t("Review the conditions and changed record.","核對條件與紀錄變更。")}
@@ -135,22 +137,31 @@ function render(){
     <p>${t("Lean checks evidence fit and evaluates the supplied rules. The simulator cannot verify authenticity, complete coverage, a legal vote or profitability.","Lean 檢查佐證吻合度並執行所提供的規則。模擬器無法驗證真實性、完整性、表決效力或獲利。")}</p>
     <p>${t("One-time estimates","一次性估計")} · ${p.priceDate} · ${t("FY2025 consolidated assets","2025 年合併資產")} TWD ${num(a.finance.assets?.value)} · ${t("User limit","自訂上限")} ${num(p.capBps)} bp · TWD ${num(a.finance.capTWD)}. ${t("Group assets cannot establish entity funding.","集團資產無法證明法人可用資金。")}</p>
     <pre>${esc(JSON.stringify(a.finance.assets,null,2))}</pre><code>SHA-256 · ${d.head}</code>
-    </details></section><footer>${t("Research exercise · v","研究演練 · v")}${v.version} · <a href="${repo}docs/PREPARE.md">${t("Operating guide","操作指南")}</a> · <a href="${repo}research/commitment/pilot/README.md">${t("Paired trial","配對試驗")}</a></footer>`;
+    </details></section><footer>${t("Research exercise · v","研究演練 · v")}${v.version} · <a href="${guide}">${t("Operating guide","操作指南")}</a> · <a href="${repo}research/commitment/pilot/README.md">${t("Paired trial","配對試驗")}</a></footer>`;
   document.querySelectorAll("[data-stage]").forEach(b=>b.onclick=()=>loadStage(+b.dataset.stage));
   document.querySelectorAll("[data-plan]").forEach(b=>b.onclick=()=>{
     selected=b.dataset.plan;render();document.querySelectorAll("[data-plan]")[p.options.findIndex(x=>x.id===selected)].focus({preventScroll:true});
   });
   $("#brief").onclick=()=>download("brief.txt",packet.brief[+zh]);
   $("#save").onclick=()=>download("history.json",JSON.stringify(d));
-  $("#xbrl").onclick=()=>reader?download("assessment.zip",null,stage+".zip"):getReport();
+  $("#xbrl").onclick=async()=>{
+    if(!reader)return getReport();
+    const ticket=serial;
+    try{
+      await published.download(stage+".zip","assessment.zip");
+      if(ticket===serial)error("");
+    }catch{
+      if(ticket===serial)error(t("Could not verify the XBRL file. Reload to retry.","無法核對 XBRL 檔案，請重新載入。"));
+    }
+  };
   if(!reader)$("#tools").onclick=edit;
   room.dataset.head=d.head;
   room.setAttribute("aria-busy","false");
 }
-function download(name,content,path){
+function download(name,content){
   const a=document.createElement("a");
-  a.href=path||URL.createObjectURL(new Blob([content]));
-  a.download=name;a.click();if(!path)setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  a.href=URL.createObjectURL(new Blob([content]));
+  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 function error(message){
   $("#error").hidden=!message;$("#error").textContent=message;
@@ -159,16 +170,26 @@ async function loadStage(n){
   const ticket=++serial;
   room.setAttribute("aria-busy","true");error("");
   try{
-    const response=await fetch(n+".json");
-    if(!response.ok)throw Error(response.status);
-    const data=await response.json();
+    const name=n+".json";
+    let data;
+    if(reader)data=await published.json(name);
+    else{
+      const response=await fetch(name);
+      if(!response.ok)throw Error(response.status);
+      data=await response.json();
+    }
     if(serial!==ticket)return;
     if(!data.doc?.head||!data.doc.versions?.length)throw Error("Packet");
     packet=data;stage=n;selected="relay";render();
     if(ticket>1)document.querySelector("[data-stage='"+n+"']").focus({preventScroll:true});
   }catch(e){
-    if(ticket===serial){error(t("Could not open that snapshot. No change applied. Reload to retry.","無法載入，未套用變更。請重新整理。"));room.setAttribute("aria-busy","false");}
+    if(ticket===serial){
+      if(!packet)room.replaceChildren();
+      error(t("Could not open or verify that snapshot. No change applied. Reload to retry.","無法載入或核對紀錄，未套用變更。請重新整理。"));
+      room.setAttribute("aria-busy","false");
+    }
   }
 }
+document.documentElement.lang=t("en","zh-Hant");
 $("#language").onclick=()=>{zh=!zh;if(packet)render();};
 loadStage(0);

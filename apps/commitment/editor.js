@@ -8,7 +8,7 @@ async function post(path, data) {
 }
 async function getReport(){
   try{
-    const response=await post("/report",{doc:packet.doc});
+    const response=await post("report",{doc:packet.doc});
     download("assessment.zip",await response.blob());
   }catch(e){error(e.message);}
 }
@@ -31,6 +31,7 @@ function edit(){
   dialog.innerHTML=`<button id="close">${t("Close","關閉")}</button>
     <h2 id="edit-title">${title(o.label)} · v${v.version}</h2>
     <p>${t("Use synthetic records only. Save JSON before switching stages. An update creates a new version. Mark evidence supported only after reviewing the entire assertion.","僅用模擬紀錄。切換階段前請儲存 JSON。變更將建立新版本。須確認完整主張後才可標為有佐證。")}</p>
+    ${resolve&&!resolve.receipt?`<p class="attention">${t("This exercise cannot cancel an open condition or replace that decision. Do not log completion for abandoned work. Review any surviving duties separately.","本演練無法撤銷未結條件或取代該決議。已放棄的工作不可登記為完成，請另行確認仍須履行的義務。")}</p>`:""}
     ${section("revise",t("Recheck evidence and timing","重查佐證與時程"),
       field("cutoff",t("Evidence through","資料截至"),today,"date")+field("target",t("Buyer deadline","交貨期限"),p.target,"date")+
       field("days",t("Line ready after days","產線就緒天數"),o.days??"","number",false)+
@@ -57,8 +58,8 @@ function edit(){
       `<div class="full">${esc(resolve.option)} · v${resolve.version}</div>`+
       field("delivered",t("Actual delivery","實際交貨"),"","date")+field("spent",t("Actual TWD","實際支出"),"","number")+ref()+dateField(),
       t("Compare with meeting","對照決議")):""}
-    ${section("intake",t("New proposal or saved history","新提案或開啟紀錄"),
-      `<p class="full">${t("Replace the empty-ledger template or open a JSON file. Limit transfers to reviewed Taiwan sublicenses of a sole-owner trade secret. Confirm each assumption in the guide.","可修改空白佐證範本或開啟 JSON。僅限已審查且為單一所有人營業秘密的境內再授權，請核對指南的各項前提。")}</p>
+    ${section("intake",t("Exercise template or saved history","演練範本或開啟紀錄"),
+      `<p class="full">${t("The template has an empty evidence ledger. It keeps the simulated TSMC site, timing, costs and board route. Only this actor appears in all three reviewed families. Changing the name does not establish applicability. Limit transfers to reviewed Taiwan sublicenses of a sole-owner trade secret.","範本的佐證紀錄為空，仍保留模擬的台積電廠址、時程、成本及董事會核決途徑。僅此法人同時列入三類審查名單。改名無法證明適用性。僅限已審查且為單一所有人營業秘密的境內再授權。")}</p>
        <label class="full">JSON<input type="file" accept=".json" id="file"></label>
        <label class="full">${t("Proposal or record","提案或紀錄")}<textarea name="raw">${esc(JSON.stringify(draft,null,2))}</textarea></label>`,t("Open and verify","開啟並驗證"))}
     <div id="problem" role="alert" hidden></div>`;
@@ -87,7 +88,7 @@ function edit(){
     dialog.querySelectorAll("button").forEach(b=>b.disabled=true);
     const ticket=++serial;
     try{
-      const fresh=await (await post("/step",body)).json();
+      const fresh=await (await post("step",body)).json();
       if(ticket!==serial||!dialog.open)return;
       packet=fresh; stage=-1; dialog.close(); error("");render();room.focus();
     }catch(e){

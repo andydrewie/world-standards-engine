@@ -208,6 +208,16 @@ class Review(unittest.TestCase):
         issued.reverse()
         self.assertEqual(row(assess(d))["technical"], "conflict")
 
+    def test_conflicting_end_dates_are_order_independent(self):
+        d=draft()
+        readings=d["candidates"][0]["fields"]["period"]
+        readings.append(dict(readings[0],value="2025-01-01/2026-12-31",status="corrected"))
+        for order in (0,1):
+            r=assess(d)
+            self.assertEqual(states(r)["document-available"],"conflict")
+            self.assertEqual(states(r)["period"],"conflict")
+            readings.reverse()
+
     def test_provenance_is_not_optional(self):
         for change in ("anonymous", "new-field", "page", "altered", "fake", "tampered", "bad-map"):
             d = draft()

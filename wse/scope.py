@@ -324,8 +324,10 @@ def _states(t, c):
             )
         )
 
-    impossible = issue and (
-        c["acquired"] < issue or c["known"] < issue or (one("period") and issue < one("period").split("/")[1])
+    impossible = any(
+        c["acquired"] < issued or c["known"] < issued
+        or any(issued < interval.split("/")[1] for interval in values("period"))
+        for issued in values("issued")
     )
     date_state = (
         "conflict"

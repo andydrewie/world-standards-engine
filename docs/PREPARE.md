@@ -12,7 +12,7 @@ A packaging team wants to deliver the first lot by 5 February. The purchase of a
 4. Choose **Support withdrawn** to see one environmental finding reopen even though the buyer still agrees. Or take **Lot delivered** from the same meeting. That branch records a timely test-slot receipt, delivery four days after plan and three after the target, and TWD 32m above the high estimate. Ask when the partner actually used the process. Late delivery alone cannot establish unauthorized use.
 5. Download **Meeting brief** for the seven questions, objection, exact resolution, remaining work and source references. Switch languages for the other brief. Free text stays verbatim. **JSON** carries the full history. Retain its head digest independently. **XBRL** carries the scoped assessment and estimates only.
 
-The public site reads prepared snapshots. It has no intake or decision submission. Changing the snapshot selects another recorded state. Save any edited local history before switching or reloading.
+The public site reads prepared snapshots. It has no intake or decision submission. Changing the snapshot selects another recorded state. In the [evidence-review candidate](review-legacy.md) the reader checks snapshot and XBRL bytes against the page’s manifest before display or download. Save any edited local history before switching or reloading.
 
 ## Local rehearsal
 
@@ -30,7 +30,9 @@ Open [the local room](http://127.0.0.1:3030/). With **Partner line** selected ch
 
 For the follow-through test, start from **Buyer agrees**. Add an objection. Record a conditional choice with exact wording, owner, prerequisite and due date before start. Log a timely condition receipt. Simulate the actual delivery, date learned and total TWD. Inspect the comparison with the selected version. A late receipt, new challenge or changed terms require reconsideration. The exercise accepts one first-lot observation. It does not assert that an implementation was permitted.
 
-For another case, open **New proposal or saved history** and edit the template or import a JSON file. Replace the example actor, assumed scope, labels and figures. Keep a distinct ID and two to four alternatives. Template entries have no evidence. Confirm worker, environmental and rights premises for each option explicitly. A true transfer needs the exact grant description including process, revision, entity, recipient, place and term. The model cannot read a contract. Set any unverified premise to null. Use **Edit & record** to add a reviewed record to a specific option. [Field definitions](../wse/commitment.py) · [Dependencies](../wse/commitment_rules.py) · [Input example](../cases/commitment/ramp.json)
+For another exercise, open **Exercise template or saved history**. The empty ledger retains TSMC’s identifier and the simulated site, timing, costs and proposed board route. TSMC is the only common actor across the three families. A different name cannot establish applicability. Replace all scenario assumptions, use a distinct ID and compare two to four alternatives. Confirm worker, environmental and rights premises for each option explicitly. A true transfer needs the exact grant description including process, revision, entity, recipient, place and term. The model cannot read a contract. Set any unverified premise to null. Use **Edit & record** to add a reviewed record to a specific option. [Field definitions](../wse/commitment.py) · [Dependencies](../wse/commitment_rules.py) · [Input example](../cases/commitment/ramp.json)
+
+The simulator requires a receipt for the prior condition before recording a replacement choice. It has no cancellation procedure. Never record completion of abandoned work. Review surviving duties outside the exercise. Reassessment is prospective through the start date. The separate first-lot closeout can record delivery and spending after that date.
 
 ## Reproduce without the browser
 
@@ -48,17 +50,19 @@ Stages 0, 1 and 2 are the proposal, buyer revision and conditional meeting. Stag
 
 ## 操作重點
 
+「演練範本或開啟紀錄」僅清空佐證紀錄，仍保留台積電識別碼、模擬廠址、時程、金額和核決路徑。三類審查名單僅共同涵蓋台積電。系統未提供撤銷原條件的程序，請勿把放棄的工作登記為完成。啟動日之後僅支援首批交貨與支出對照。
+
 在「提案」比較三種方案。單班方案工時超限，分段投產晚十一天。協力方案須等回收水測試完成，僅有一天緩衝。選「客戶同意」查核佐證，再看「會議決議」的條件和異議。「撤回佐證」和「交貨結果」是同一次會議後的兩個不同情境。前者重查環評承諾，後者對照交期與支出。原始評估與決議均保留。
 
 本機版可於「編輯與記錄」選擇方案，更新交期、工時、核決依據或佐證並重算。練習時將資料日改為 2026 年 12 月 14 日，選「客戶同意」及「是」，填寫模擬文件編號。另可記錄異議、附條件決定、條件履行與交貨結果。切換案例前請下載 JSON。僅限模擬資料，不具表決或執行效力，並無企業參與。
 
 ## Challenge the decision with another packet
 
-A second machine reviewer used the blank template at 8aef02d. [CELL-18](../cases/commitment/cell.json) reserves an existing test cell within a simulated delegation. Compare the upper cost estimates of two crews. A known lack of consent initially leaves the weekday plan conditional. Written acceptance lets the TWD 40m option win over the TWD 50m alternative. Withdrawal removes support and the preference returns to the combined crew. The original weekday choice still needs reconsideration. This is a synthetic transfer test. There is no actual mandate or partner use.
+A second machine reviewer used the empty-ledger template at 8aef02d. [CELL-18](../cases/commitment/cell.json) reserves an existing test cell within a simulated delegation. Compare the upper cost estimates of two crews. A known lack of consent initially leaves the weekday plan conditional. Written acceptance lets the TWD 40m option win over the TWD 50m alternative. Withdrawal removes support and the preference returns to the combined crew. The original weekday choice still needs reconsideration. This is a synthetic scenario transfer within the same actor configuration. There is no actual mandate or partner use.
 
 ~~~sh
 python -m cases.commitment.replay --save cell-history.json
 python -m wse.meeting --resume cell-history.json --brief cell.txt --xbrl cell.zip
 ~~~
 
-Open `cell-history.json` in **Edit & record → New proposal or saved history**. Inspect all three versions. The [short replay](../cases/commitment/replay.py) gives runnable examples of attaching a claim to the correct option, raising a question and appending a later correction. It checks the independent file’s original digest. When adapting the case, use a new ID, discard its sample evidence and create new bindings for your own exercise. Keep the supplied fixture unchanged.
+Open `cell-history.json` in **Edit & record → Exercise template or saved history**. Inspect all three versions. The [short replay](../cases/commitment/replay.py) gives runnable examples of attaching a claim to the correct option, raising a question and appending a later correction. It checks the independent file’s original digest. When adapting the case, use a new ID, discard its sample evidence and create new bindings for your own exercise. Keep the supplied fixture unchanged.

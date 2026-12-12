@@ -26,7 +26,7 @@ const challenges = {
   "public-scope":["Figures · other boundary","數據 · 不同邊界"]
 };
 const signs = {gt:">",ge:"≥",lt:"<",le:"≤",eq:"="};
-let locale = 0, catalog, current, archive, generation=0;
+let locale = Number(new URLSearchParams(location.search).get("lang")==="zh-Hant"), catalog, current, archive, generation=0;
 let index = 0, override = "none", urls = [];
 const t = (en,zh) => locale ? zh : en;
 const l = pair => pair[locale];
@@ -104,7 +104,7 @@ function render(){
   const proof = r.execution;
   const note = catalog.reviewNotes?.[d.id];
   const advisory = note ? '<div role="note" class="take review-note"><b>'+t("Source clarification","來源補充說明")+'</b><p>'+
-    txt(note)+'</p><a href="'+repo+'/blob/main/cases/tw20/research/'+esc(org.code)+'.md">'+
+    txt(note)+'</p><a href="'+repo+'/blob/240cd51b70cf3981affcafab408d5216684d5550/cases/tw20/research/'+esc(org.code)+'.md">'+
     t("Review the source note","查看研究紀錄")+'</a></div>' : "";
   const steps = [["Initial review","初次評估"],["New evidence","更新證據"],["Withdrawal","撤回證據"]];
   const titles = catalog.dates.map((date,i)=>{
@@ -144,8 +144,8 @@ function render(){
    '<details class="basis"><summary>'+t("Rule, evaluator and verification","規則、判定與驗證")+'</summary>'+
    '<p><code>'+esc(control.interpretationId)+' · '+esc(control.reason)+' · '+esc(r.control.fit)+'</code></p>'+
    '<p>'+t("Lean evaluates eligibility on the supplied facts. Source interpretation, evidence authenticity and numeric mapping require separate checks.","Lean 依輸入判斷資格。來源判讀、證據真實性及數值對應須另行查核。")+'</p>'+
-   '<p><a href="'+repo+'/blob/main/cases/tw20/issuers/'+esc(org.code)+'.json">'+t("Decision file","決策檔案")+'</a> · '+
-   '<a href="'+repo+'/blob/main/engine/Wse/ChangeTargets.lean">'+t("Proof statements","證明命題")+'</a></p>'+
+   '<p><a href="'+repo+'/blob/240cd51b70cf3981affcafab408d5216684d5550/cases/tw20/issuers/'+esc(org.code)+'.json">'+t("Decision file","決策檔案")+'</a> · '+
+   '<a href="'+repo+'/blob/240cd51b70cf3981affcafab408d5216684d5550/engine/Wse/ChangeTargets.lean">'+t("Proof statements","證明命題")+'</a></p>'+
    '<p><code>Lean SHA-256 '+esc(proof.binarySha256)+'</code></p><p><code>Input SHA-256 '+esc(proof.inputSha256)+'</code></p></details></section>'+
    '<section class="box record"><h2>'+t("Decision record","決策紀錄")+'</h2>'+
    '<p class="minor">'+t("These precomputed Lean results are frozen for review. The WSE xBRL-JSON reports the assessment, separate from the issuer’s filings.","此為供核對的 Lean 預先計算結果。WSE xBRL-JSON 記載評估結果，與公司申報資料分開。")+'</p>'+
@@ -183,7 +183,7 @@ async function select(id){
     if(token!==generation)return;
     archive=null;
     area.setAttribute("aria-busy","false");
-    area.innerHTML='<section role="alert" class="box">'+t("Unable to verify this record. No decision is available.","無法核對此紀錄，目前無法提供決策。")+' <a href="./">'+t("Reload library","重新載入")+'</a></section>';
+    area.innerHTML='<section role="alert" class="box">'+t("Unable to verify this record. No decision is available.","無法核對此紀錄，目前無法提供決策。")+' <a href="./?lang='+t("en","zh-Hant")+'">'+t("Reload library","重新載入")+'</a></section>';
   }
 }
 $("browse").onclick=()=>{const open=!$("library").classList.contains("open");browse(open);if(open){$("search").focus();$("library").scrollIntoView();}};
@@ -204,12 +204,16 @@ $("app").onclick=e=>{
 $("app").onchange=e=>{
   if(e.target.id==="challenge"){override=e.target.value;render();$("challenge").focus({preventScroll:true});}
 };
-$("search").oninput=library;
-$("family").onchange=library;
+$("search").oninput=()=>{if(catalog)library();};
+$("family").onchange=()=>{if(catalog)library();};
 $("lang").onclick=()=>{if(catalog){locale=1-locale;translate();render();}};
 function route(){if(catalog && location.hash!=="#workspace")select(location.hash.slice(1)||catalog.items[0].id);}
 window.addEventListener("hashchange",route);
-fetch("index.json",{cache:"no-cache"}).then(r=>r.json()).then(data=>{
+document.documentElement.lang=t("en","zh-Hant");
+Promise.resolve().then(()=>published.json("index.json")).then(data=>{
   catalog=data;translate();
   if(location.hash==="#workspace")select(catalog.items[0].id);else route();
-}).catch(()=>{$("app").textContent="Unable to load the decision index. 無法載入決策索引。";});
+}).catch(()=>{
+  $("app").setAttribute("role","alert");
+  $("app").textContent=t("Could not verify the decision index. Reload to retry.","無法核對決策索引，請重新載入。");
+});

@@ -1,0 +1,11 @@
+{
+  "model":"supply-review/1",
+  "base":"c3e2c53",
+  "tasks":[
+    {"id":"sources","gates":[1],"state":"running","owners":["minerals","assembly","distribution","product"]},
+    {"id":"model","gates":[2,3,4,6],"state":"ready","owner":"integration"},
+    {"id":"comparison","gates":[5],"state":"running","owner":"freight"},
+    {"id":"map","gates":[1,7],"state":"running","owner":"illustrator"},
+    {"id":"review","gates":[1,2,3,4,5,6,7],"state":"waiting","needs":["model","comparison","map","sources"]}
+  ]
+}

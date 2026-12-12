@@ -4,6 +4,10 @@
 
 **12 December 2026 UTC.** Review candidate for a reporting preparer. No company participated. The reviewer receives an evidence comparison, assumptions, source references and outstanding actions. Human reviewers must decide whether the proposed use is appropriate. No operational approval, regulatory eligibility, standards certification or savings are established.
 
+## Development and evaluation
+
+[GPT-6.3 Astra in Codex](../../STATUS.md#development-credit) is the project owner's development credit. The [original manifest](https://github.com/andydrewie/world-standards-engine/blob/d1bb507f992ac262c3a0ca8520eae54f2d96880b/runs/scope/manifest.json) records the GPT-6 family. The updated landing pages describe the broader project. The screenshots below preserve the first review candidate. No rule, assessment, proof, run identity or deployment artifact changed with the editorial update.
+
 ## A fresh request and one revision
 
 A fictional preparer imported [one WSE fact](../../adapters/scope_xbrl/example.json), read a [one-page training PDF](sample/training.pdf), confirmed twelve readings and explained the registry and line-list mappings. Example Components Ltd, East site • line 4, 2025, 342.500 tCO₂e and reasonable assurance matched. The opinion supplied no right of reliance for Finance. Obtain the engagement terms before use.
@@ -42,7 +46,7 @@ Local verification used the authorized original Form 20-F cache. Separately Arel
 
 ## Rebuild the exact static candidate
 
-[Implementation a80977d](https://github.com/andydrewie/world-standards-engine/tree/a80977d684595cf53c43bf5048ec7cab6fa2ae31) supplied the runtime, policy and generated UI. Later receipts, screenshots, history checks and this account identify that build. The README screen captures use the same README bytes at [14a84c0](https://github.com/andydrewie/world-standards-engine/tree/14a84c0b62dc1556585ef933d8c0d40c8e1a47d1). The local integration run spanned edits. Its final combined build reproduced the reviewed site and archive from regenerated portfolio data in the same environment. Elapsed 12m20s, user CPU 10m28s, system CPU 2m01s. The separate clean GitHub runs test the final tree.
+[Implementation a80977d](https://github.com/andydrewie/world-standards-engine/tree/a80977d684595cf53c43bf5048ec7cab6fa2ae31) supplied the runtime, policy and generated UI. Later receipts, screenshots, history checks and this account identify that build. The historical README screen captures show the opening at [14a84c0](https://github.com/andydrewie/world-standards-engine/tree/14a84c0b62dc1556585ef933d8c0d40c8e1a47d1). The local integration run spanned edits. Its final combined build reproduced the reviewed site and archive from regenerated portfolio data in the same environment. Elapsed 12m20s, user CPU 10m28s, system CPU 2m01s. The separate clean GitHub runs test the final tree.
 
 Use the PR checkout after [setup](../../docs/REPOSITORY_SETUP.md#processor-and-test-modes). The earlier, publicly indexed portfolio also produced identical bytes. A different platform or toolchain can change recorded build identities. Retain the original receipt and compare the findings.
 

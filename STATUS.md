@@ -8,6 +8,14 @@ A preparer can import a single WSE xBRL-JSON claim, check PDF or text suggestion
 
 Review branch `codex/scope-evidence`. Merge and public deployment await a separate owner decision. The [public site](https://andydrewie.github.io/world-standards-engine/) remains the prior release at the time of this assessment.
 
+## Development credit
+
+Project owner [@andydrewie](https://github.com/andydrewie) credits **GPT-6.3 Astra in Codex** for developing World Standards Engine. The [original run record](https://github.com/andydrewie/world-standards-engine/blob/d1bb507f992ac262c3a0ca8520eae54f2d96880b/runs/scope/manifest.json) identifies Codex and the GPT-6 family. The exact variant comes from the owner. Each earlier run keeps its recorded model label.
+
+Codex assisted research, implementation and machine review. The application executes [Lean rules](engine/Wse/Semantics.lean) and validates [XBRL exchanges](adapters/scope_xbrl/README.md) locally. Replaying a saved review requires no model call. The [independent transfer](research/tw20/transfer-author.md) and [historical checks](tests/replay/history.py) describe what the software demonstrated.
+
+專案負責人 [@andydrewie](https://github.com/andydrewie) 說明，開發時在 Codex 使用 **GPT-6.3 Astra**。原始執行紀錄只列出 Codex 與 GPT-6 系列，具體版本由負責人提供。重播既有審查時不需呼叫語言模型。
+
 ## Earlier releases
 
 ## GitHub presentation · 12 December 2026
@@ -46,7 +54,7 @@ The final publication receipt belongs on PR #4, including exact revision and CI 
 
 The [contract](research/tw20/contract.md) fixed the cohort and reserved five companies before interface design. The [data-only transfer](research/tw20/transfer-author.md) added ten packages after the freeze. A separate contributor reproduced all 600 original outcomes and checked the 200 new cases. The [independent reading](research/tw20/review.md) and [critical lock](research/tw20/benchmark-v1.json) precede the [first score](runs/tw20/score.json). All 800 judgments matched and replayed, including 603 that require review. All 240 invalid requests were rejected. The 40 [journals](runs/tw20/matrix.json) retain 120 observations of decisions and 240 bilingual briefs. The public comparison and fallback stayed fixed when a new observation changed the control finding in every package.
 
-The hosted reader serves a bounded selection of actual Lean results with source traces and WSE xBRL-JSON downloads. [Setup and verification](docs/REPOSITORY_SETUP.md) explain how to evaluate other inputs locally. The [EVA source clarification](cases/tw20/research/2618.md) accompanies unchanged historical exports. The 71.46% average cannot establish a split by aircraft class. The release used Codex based on GPT-6 and independent machine review. Only the compiled evaluator determines eligibility.
+The hosted reader serves a bounded selection of actual Lean results with source traces and WSE xBRL-JSON downloads. [Setup and verification](docs/REPOSITORY_SETUP.md) explain how to evaluate other inputs locally. The [EVA source clarification](cases/tw20/research/2618.md) accompanies unchanged historical exports. The 71.46% average cannot establish a split by aircraft class. The [Taiwan 20 run](runs/tw20/manifest.json) records the development environment and independent machine review. Only the compiled evaluator determines eligibility.
 
 Four issued SEC filings passed offline processor checks. [Access and resumption](cases/tw20/filings/coverage.json) distinguish the remaining 16 issuers and the unresolved domestic archive path. [T4 remains partial](cases/taiwan/law/edition-verification-requirements.json). The earlier UMC criteria mismatch stands. Real use still requires verified action-specific records, rights, effective requirements and qualified review. No project license was selected.
 
@@ -54,7 +62,7 @@ The [first](https://github.com/andydrewie/world-standards-engine/actions/runs/48
 
 ## Prior enterprise change review
 
-Branch `codex/enterprise-change` starts at verified PR #1 head `ca07e50`. The [decision contract](research/enterprise/acceptance.md) and [live queue](research/enterprise/queue.json) separate this work from prior acceptance. The new [proof targets](engine/Wse/ChangeTargets.lean) were fixed at `f74e686` against the existing runtime. This run uses Codex based on GPT-6. The model generates research and code, with decisions evaluated by Lean.
+Branch `codex/enterprise-change` starts at verified PR #1 head `ca07e50`. The [decision contract](research/enterprise/acceptance.md) and [live queue](research/enterprise/queue.json) separate this work from prior acceptance. The new [proof targets](engine/Wse/ChangeTargets.lean) were fixed at `f74e686` against the existing runtime. The [original build record](runs/2026-12-12-change/manifest.json) identifies the development model. Lean evaluates the decisions.
 
 [Draft PR #2](https://github.com/andydrewie/world-standards-engine/pull/2) adds a bilingual [change review](cases/change/README.md) to the inherited workflows. For a fictional Taiwan fab pilot, it checks whether to switch to R2, retain R1 or use reserve B1. The two public issuer profiles share one evaluator. The hypothetical sheet and consent change eligibility on 15 December. Three days later a different firmware digest blocks R2. A pilot result cannot establish site readiness.
 

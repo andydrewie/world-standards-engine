@@ -1,8 +1,12 @@
 # World Standards Engine
 
-**這份查證意見書能支持申報的範疇一排放量嗎？** 報導團隊可在本機用 PDF 或摘錄核對聲明，匯出附有原文出處、證據缺口與後續行動的審查摘要。
+**在承諾投入前，先檢驗決策。** 依據法規、標準、合約與內部政策，比較供應商、投產計畫及投資方案。佐證一旦改變，就能看出哪些判定需要重審。
 
-[**在本機審查範疇一佐證 →**](#本機執行) · [下載互動範例 ↓](runs/scope/review.zip?raw=true) · [English](README.md)
+[20 家企業的 40 個決策案例](runs/tw20/README.md) · [Lean 4](engine/Wse/Semantics.lean) · [XBRL](adapters/scope_xbrl/README.md) · [Codex 與 GPT-6.3 Astra](STATUS.md#development-credit) · [English](README.md)
+
+**查證意見書能支持申報的範疇一排放量嗎？** 報導團隊可在本機核對 PDF 或摘錄，匯出附有出處、證據缺口與後續行動的摘要。
+
+[**在本機審查範疇一佐證 →**](#本機執行) · [下載互動範例 ↓](runs/scope/review.zip?raw=true)
 
 **多一處場址，結論就變了。** DNV 意見書只涵蓋附錄 A 所列範圍。若要擴大申報母體，請補齊新增場址的證據或更正請求。光是噸數相同還不夠。
 
@@ -34,6 +38,14 @@
 - [獨立機器審查](research/scope/transfer/README.md)在事先保留的意見書中發現盤查準則不符，十二個欄位需人工對應。[比較結果](research/scope/effort/README.md)顯示，試算表、附引文的模型審查及 WSE 都找出相同的五項警示。尚未量測人員工時。
 
 [候選版本與測試](runs/scope/README.md) · [審閱 PR #8](https://github.com/andydrewie/world-standards-engine/pull/8) · [前版公開網站](https://andydrewie.github.io/world-standards-engine/)
+
+## 佐證改變後，哪些判定仍然成立？
+
+- **還能如期投產嗎？** 在[模擬投產案](runs/commitment/meeting-zh.txt)中，撤回一項環境承諾期限的佐證後，原先首選的方案需要重審。三個方案合計[只有一項判定改變，其餘 71 項維持不變](tests/commitment/test_packet.py#L28-L36)。
+- **新增企業時需要改寫引擎嗎？** 介面固定後，[另一個 Codex 代理](research/tw20/transfer-author.md)只靠新增資料，就為另外五家企業建立十個假設決策案例。[重播原來的 90 次評估](operations/portfolio_replay.py#L79-L106)，結果完全一致。
+- **評估有用到事後才知道的資訊嗎？** 移除每個決策日當時無法取得的觀察資料後，六個歷史案例的 [38 次評估](tests/replay/history.py#L21-L36)結果均維持不變。
+
+[開發紀錄](STATUS.md#development-credit) · 依專案負責人 [@andydrewie](https://github.com/andydrewie) 說明，開發時在 Codex 使用 GPT-6.3 Astra。Lean 執行規則，XBRL 傳遞結構化商業資料。決策責任仍由人員承擔。
 
 ## 歷史案例 · 能否承諾交期？
 

@@ -1,8 +1,12 @@
 # World Standards Engine
 
-**Does this opinion support your Scope 1 figure?** Reporting teams can check a claim against a PDF or excerpt on their own computer and export a brief with the exact passages, gaps and next steps.
+**Test a business decision before you commit.** Compare suppliers, production plans and investments against laws, standards, contracts and internal policies. See which findings change when evidence changes.
 
-[**Review Scope 1 evidence locally →**](#run-the-engine) · [Try the prepared example ↓](runs/scope/review.zip?raw=true) · [繁體中文](README.zh-Hant.md)
+[40 worked decisions across 20 companies](runs/tw20/README.md) · [Lean 4](engine/Wse/Semantics.lean) · [XBRL](adapters/scope_xbrl/README.md) · [GPT-6.3 Astra in Codex](STATUS.md#development-credit) · [繁體中文](README.zh-Hant.md)
+
+**Does this opinion support your Scope 1 figure?** Reporting teams can check a PDF or excerpt locally and export a brief with the exact passages, gaps and next steps.
+
+[**Review Scope 1 evidence locally →**](#run-the-engine) · [Try the prepared example ↓](runs/scope/review.zip?raw=true)
 
 **One extra site changes the answer.** DNV’s opinion covers the sites in Annex A. For a wider claim, get evidence for the extra site or correct the request. The tonnes alone cannot settle it.
 
@@ -34,6 +38,14 @@ The **12 December 2026 UTC** candidate compares the [1 October 2026 DNV opinion]
 - [Independent machine review](research/scope/transfer/README.md) found a material inventory-criteria mismatch in a previously unseen opinion. Twelve fields needed manual entry. A worksheet, a cited model review and WSE [found the same five warnings](research/scope/effort/README.md). Human time remains unmeasured.
 
 [Candidate and release checks](runs/scope/README.md) · [Review PR #8](https://github.com/andydrewie/world-standards-engine/pull/8) · [Earlier public site](https://andydrewie.github.io/world-standards-engine/)
+
+## What changes when the evidence changes?
+
+- **Can we still start production?** In a [factory simulation](runs/commitment/meeting.txt), withdrawing evidence for one environmental deadline put the preferred plan back under review. [One finding changed and 71 held](tests/commitment/test_packet.py#L28-L36) across three alternatives.
+- **Can we add a company without rewriting the engine?** After the interface was frozen, [a separate Codex agent](research/tw20/transfer-author.md) added ten hypothetical decisions for five more companies through data alone. [All 90 earlier assessments replayed identically](operations/portfolio_replay.py#L79-L106).
+- **Did the assessment use hindsight?** We removed observations unavailable on each decision date. [All 38 assessments](tests/replay/history.py#L21-L36) across six historical cases stayed identical.
+
+[Development credit](STATUS.md#development-credit) · Project owner [@andydrewie](https://github.com/andydrewie) identifies GPT-6.3 Astra as the model used in Codex. Lean evaluates the rules. XBRL carries structured business facts. People remain responsible for decisions.
 
 ## Historical example · Could we promise a delivery date?
 

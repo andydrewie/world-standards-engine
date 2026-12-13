@@ -1,0 +1,168 @@
+{
+  "model": "wse-delivery/1",
+  "product": {
+    "site": "https://andydrewie.github.io/world-standards-engine/",
+    "started": "2026-12-13T10:41:32.755473+00:00",
+    "finished": "2026-12-13T10:41:58.600218+00:00",
+    "source": "4bf05a06ff82df5204fcf3781b820f62c4074ca1",
+    "artifact": "6e9cbc463bba06cc8aa8b0335ca453ff598629092d97b785740b3380a8edca2e",
+    "attempts": [],
+    "responses": 227,
+    "inventorySha256": "36ccac4cabc6bbcae4fb432cec7a54076d9e559a0e8beee76e8d8b9f866bd609",
+    "merge": "69e2bdb998c1305051966468261ff533000e0937",
+    "pages": "7ee3b13d3198fbaa12d52d90bfa857444dea3728",
+    "sourcePR": 10,
+    "checks": [
+      {
+        "id": 49098010766,
+        "name": "Verify engine and explorer",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 49098033223,
+        "name": "Verify engine and explorer",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 49099600935,
+        "name": "pages build and deployment",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "film": {
+    "site": "https://andydrewie.github.io/world-standards-engine/",
+    "started": "2026-12-13T11:23:42.950086+00:00",
+    "finished": "2026-12-13T11:24:12.003930+00:00",
+    "source": "379b04c93fbe032edb8139b177cee1ca9afdca1f",
+    "artifact": "efd5729c46c2e6ae4451cc41a714e01083268936eb0a4b38ddbdbfc654491d95",
+    "attempts": [],
+    "responses": 245,
+    "inventorySha256": "128213c7c795aa441ecadda8b7ce817b9578003a6c4d180be552b9fc98c75914",
+    "merge": "1da9442ca002e898c44e8a716fe36e138de584bd",
+    "pages": "8aba8462e76c8ea4fa1e36453492ffbe2b9c83fd",
+    "sourcePR": 11,
+    "checks": [
+      {
+        "id": 49101790726,
+        "name": "Verify engine and explorer",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 49101814773,
+        "name": "Verify engine and explorer",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 49103489670,
+        "name": "pages build and deployment",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "distribution": {
+    "files": {
+      "en.srt": "6ed84d7641110ab2f063888724eaa95cf276efff2c0a3a62b21a9450c83aa4e9",
+      "en.vtt": "818025c2bc05d797699f0477f5d318921eddd932ba602bd26463f72ee1368d2a",
+      "index.html": "4d9b3784e30c04d927cb3154d4e8415def12470c167802951e5f82b2a6b85138",
+      "landscape-en.mp4": "f7c1d69631c5eef0a8bf4aaad6be3d1223f179ec29a79448dc65beecdf21ca7c",
+      "landscape-zh-Hant.mp4": "9b792e2235ad59f2e9b424836d9252d416a4f9f55563aaaa5c8588503c54675d",
+      "landscape.jpg": "7ef9b900fe69fd6c646dd5898f6aeee96e5c95f597dacc31b99b59082c67d59a",
+      "landscape.mp4": "fe96fe63e48c8ccc615934b39a2dd15bca08a9005d4316db8513d47f1b5c7182",
+      "player.css": "b98c48d46223319c735c4dd3ddc2ee0865c34ac60a2f3a522d8d4895aa687ba0",
+      "player.js": "dea34a84a15624a310fe0719b514fbfaba1505f4c439485ade629673d7723f60",
+      "portrait-en.mp4": "c2218460d39635d5149b3f363895fe0ce7c8d340f80ba0544e401840325507d6",
+      "portrait-zh-Hant.mp4": "8b1c950e3790822aedea7543b112188610e481d8d6854ac7e60428fdc0474f7b",
+      "portrait.jpg": "cec8df5cb902f5506961bb9bb951815a30eb7914ff12a31d2b9cfa04f8305fe9",
+      "portrait.mp4": "1e0dd8a80d82f467d52bb6e641091c17ab4fcfc8ec04c472b2349834774c3f22",
+      "source.zip": "cbe56f61bb3334de2418076bfd802f14e2e57f118923dc07e883decb73465d4b",
+      "zh-Hant.srt": "baecfe0e47c238e61b82f3a5f78bca3add844d9e90bb90b3276e787ac6d08bd9",
+      "zh-Hant.vtt": "773b89cd6f0e01631c23f179476b5bc5b8d3e66001842fbeb9dc2b69fc411101"
+    },
+    "productArtifact": "6e9cbc463bba06cc8aa8b0335ca453ff598629092d97b785740b3380a8edca2e",
+    "productPages": "7ee3b13d3198fbaa12d52d90bfa857444dea3728",
+    "productSourceCommit": "4bf05a06ff82df5204fcf3781b820f62c4074ca1",
+    "sourceCommit": "379b04c93fbe032edb8139b177cee1ca9afdca1f"
+  },
+  "playback": [
+    {
+      "language": "en",
+      "rate": 1,
+      "film": "https://andydrewie.github.io/world-standards-engine/film/landscape.mp4",
+      "cues": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21"
+      ],
+      "frames": 1792,
+      "wallSeconds": 60.3255,
+      "duration": 60,
+      "dropped": 8,
+      "width": 1440
+    },
+    {
+      "language": "zh-Hant",
+      "rate": 1,
+      "film": "https://andydrewie.github.io/world-standards-engine/film/portrait.mp4",
+      "cues": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21"
+      ],
+      "frames": 1800,
+      "wallSeconds": 60.2685,
+      "duration": 60,
+      "dropped": 0,
+      "width": 390
+    }
+  ],
+  "checks": {
+    "native": "scripts/verify · local pass at both published sources, MP uses a retained processor receipt",
+    "live": "Chromium 156 · English and Traditional Chinese public routes, both languages at desktop and phone widths",
+    "player": "Keyboard, posters, captions, transcript, direct MP4 links, pinned sources, downloads, failed media and failed captions",
+    "github": "Both README languages, 390 and 1280 CSS pixels, main and PR head",
+    "limit": "Machine review, browser emulation. No organizational adoption, physical iPhone or practitioner test."
+  }
+}

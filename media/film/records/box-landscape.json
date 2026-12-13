@@ -1,0 +1,27 @@
+{
+  "shot_id": "cut",
+  "owner": "WSE product geometry",
+  "aspect": "landscape",
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "start_frame": 0,
+  "frame_count": 390,
+  "action": [
+    0,
+    390
+  ],
+  "handles_each": 0,
+  "variant": false,
+  "renderer": "original C++17 perspective rasterizer, layered stock and ink, modeled penumbras",
+  "source_sha256": {
+    "package.cpp": "c73ffd8c354d2aaacf828669111b4fa58fd04f6f371ec4a4a6e0de76c64c97fc",
+    "box.py": "a6ef1c0d533bce037daaac4f0e5f9ea4cd43930f1c8edb98667c88ad936f29cb"
+  },
+  "rights": "Original procedural geometry, textures, type and lighting. See README.md.",
+  "file": "box-landscape.mp4",
+  "sha256": "993534e641c033ce10074081bcc3d644f58e405eacb0ab0f79c40560e2d93c52",
+  "aa": 2
+}

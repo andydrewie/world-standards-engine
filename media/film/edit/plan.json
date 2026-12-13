@@ -1,0 +1,13 @@
+[
+ ["TW",0,150,"Taiwan · context",["TW-COAST","TW-CONNECTIONS"],"illustration"],
+ ["BOX",150,270,"Fictional order · TW-41",["ORDER","BOX"],"base"],
+ ["BEAD",270,390,"A2 passes testing",["TEST","BOX"],"tested"],
+ ["PAIR",390,540,"Proposed A2 / consent A1",["TEST","OLD"],"tested"],
+ ["REVIEW",540,705,"Ready for human review?",["METHOD","OLD"],"tested"],
+ ["COUNT",705,870,"Open · Hold for evidence",["OPEN","COUNT"],"tested"],
+ ["REQUEST",870,1020,"Keep A1 · request written consent",["NEXT"],"tested"],
+ ["FORK",1020,1320,"Two possible replies",["PARENT","NO","YES","COUNT"],"tested → refused | written"],
+ ["COMPARE",1320,1560,"Original order / proposed change",["FIBER","HISTORY","OLD"],"base | tested"],
+ ["HAND",1560,1635,"Human decision",["AUTHORITY"],"written"],
+ ["END",1635,1800,"World Standards Engine",["PROMISE"],"title"]
+]

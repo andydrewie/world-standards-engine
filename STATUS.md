@@ -6,6 +6,8 @@
 
 Use `./scripts/review --decision` for the local index. The current release corrects material holds, links new decision histories and protects private keys in error responses. Keep older files and their trusted checksums. See [migration](docs/DECISION_HISTORY.md) before updating an existing record.
 
+[One Change · 60 seconds](https://andydrewie.github.io/world-standards-engine/film/) · [觀看繁體字幕版](https://andydrewie.github.io/world-standards-engine/film/?lang=zh-Hant) · [Production sources and verification](media/film/README.md)
+
 ## Decision brief · research release
 
 [Open the decision brief](https://andydrewie.github.io/world-standards-engine/) · [繁體中文](https://andydrewie.github.io/world-standards-engine/?lang=zh-Hant) · [Use your own order](docs/EXECUTIVE.md#review-your-own-order) · [Download the prepared reader](runs/chain/phone.html?raw=true) · [Agent JSON](runs/chain/brief.json) · [Frozen gates](research/executive/acceptance.md) · [Verification](research/executive/README.md) · [Queue](research/executive/queue.json) · [PR and current checks](https://github.com/andydrewie/world-standards-engine/pull/9)

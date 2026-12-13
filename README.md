@@ -15,6 +15,8 @@ Give WSE a proposal, the commitments it affects and dated evidence. Executives g
 
 **An old approval and an explicit refusal both leave 15 of 16 checks supported.** Switch the buyer’s response to see why the next action changes. Inspect the [requirement](research/chain/product.md), print the brief or export the [work list and evidence index](runs/chain/brief.json). The site uses prepared examples. New inputs run locally.
 
+<a href="https://andydrewie.github.io/world-standards-engine/film/"><img src="media/film/posters/landscape.jpg" alt="A2 passed testing. Consent names A1. Obtain written consent for A2." width="360"><br><strong>Watch One Change · 60 seconds</strong></a>
+
 ## What would make the order worthwhile?
 
 **Can we win the order and keep our energy promise?** A manufacturer needs 1.2 million kWh for a customer. Its records cover 900,000 kWh of qualifying renewable electricity. Can procurement secure and document the remaining 300,000 kWh while production grows?

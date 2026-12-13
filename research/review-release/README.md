@@ -28,3 +28,9 @@ Both launch modes returned their documented pages on ephemeral ports. The [brows
 ## Repository metadata
 
 GitHub returned HTTP 403, “Resource not accessible by integration,” for both the homepage update and topic replacement. Neither write was retried. A repository administrator can set the homepage to https://andydrewie.github.io/world-standards-engine/ and add `decision-support`, `supply-chain`, `formal-verification`, `lean4`, `xbrl`, `sustainability` and `evidence-based-decision-making`. This affects discovery only.
+
+## Published review workflow
+
+[PR #10](https://github.com/andydrewie/world-standards-engine/pull/10) captures product source `4bf05a06ff82df5204fcf3781b820f62c4074ca1` and [merge `69e2bdb`](https://github.com/andydrewie/world-standards-engine/commit/69e2bdb998c1305051966468261ff533000e0937). They share tree `63842e114350d9104a8df37ff8b9ad330fb659a0`. The [Pages commit](https://github.com/andydrewie/world-standards-engine/commit/7ee3b13d3198fbaa12d52d90bfa857444dea3728) preserved existing routes. [Branch](https://github.com/andydrewie/world-standards-engine/actions/runs/49098010766), [PR](https://github.com/andydrewie/world-standards-engine/actions/runs/49098033223), [main](https://github.com/andydrewie/world-standards-engine/actions/runs/49099589056) and [deployment](https://github.com/andydrewie/world-standards-engine/actions/runs/49099600935) checks succeeded.
+
+The initial publication served all 227 expected file and route responses with matching hashes on 13 December 2026 UTC. Site identity `6e9cbc463bba06cc8aa8b0335ca453ff598629092d97b785740b3380a8edca2e`, staging ZIP SHA-256 `d1b8e07fe9cad0948e3717f17663286cb565b962f55af40600dd72b38d2404b6`. Both rendered GitHub introductions passed at 1280 and 390 pixels. Both public languages passed at 1440 and 390 pixels. The full local verification passed with the retained MP receipt. This is the capture baseline for [One Change](../../media/film/README.md).

@@ -1,0 +1,1999 @@
+{
+  "source": "4bf05a06ff82df5204fcf3781b820f62c4074ca1",
+  "artifact": "6e9cbc463bba06cc8aa8b0335ca453ff598629092d97b785740b3380a8edca2e",
+  "mode": "prepared",
+  "scenarios": {
+    "base": {
+      "answer": "yes",
+      "assessment": "0b2e14914e3b6a07563b7ae4f4677b7e9a03ef9ba7f723fe3f73b091809a252c",
+      "previous": null,
+      "cutoff": "2027-01-04",
+      "headline": [
+        "Yes to human review",
+        "可以提交人工審查"
+      ],
+      "reason": [
+        "Every selected check has support. Authorization remains with the decision maker.",
+        "所選項目均有佐證，核准權仍屬決策者。"
+      ],
+      "owner": [
+        "Decision owner",
+        "決策負責人"
+      ],
+      "nextStep": [
+        "Send the evidence to the authorized reviewer. Confirm remaining obligations before acting.",
+        "請將佐證提交權責人員，行動前仍須核對其餘義務。"
+      ],
+      "fallback": [
+        "Retain the current configuration pending sign-off.",
+        "核准前維持現行組態。"
+      ],
+      "consequence": [
+        "The quoted freight cost, transit time and modeled emissions are unchanged.",
+        "本次運費報價、運送時間及估計排放量均未改變。"
+      ],
+      "support": {
+        "supported": 12,
+        "total": 12,
+        "reviewed": 11,
+        "calculated": 1
+      },
+      "permissions": {
+        "execute": false,
+        "publish": false
+      },
+      "digest": "848e77d591aa01b393480fa1e8c1bc570f1b4f4d0e050cf90b7d7fb88c26f3e6",
+      "checks": [
+        {
+          "id": "terms",
+          "state": "yes"
+        },
+        {
+          "id": "origin",
+          "state": "yes"
+        },
+        {
+          "id": "processor",
+          "state": "yes"
+        },
+        {
+          "id": "part",
+          "state": "yes"
+        },
+        {
+          "id": "power",
+          "state": "yes"
+        },
+        {
+          "id": "pack",
+          "state": "yes"
+        },
+        {
+          "id": "lane",
+          "state": "yes"
+        },
+        {
+          "id": "arrival",
+          "state": "yes"
+        },
+        {
+          "id": "transport",
+          "state": "yes"
+        },
+        {
+          "id": "life",
+          "state": "yes"
+        },
+        {
+          "id": "claim",
+          "state": "yes"
+        },
+        {
+          "id": "figures",
+          "state": "yes"
+        }
+      ]
+    },
+    "tested": {
+      "answer": "open",
+      "assessment": "5fa10c8ffa054137b622cab44da7db6226962e436d3bfea946e05e89d4097e18",
+      "previous": "a030524f379d40fff8c6294ae5805149f6652c072625f706a39d5c88dad01c55",
+      "cutoff": "2027-01-12",
+      "headline": [
+        "Open · Hold for evidence",
+        "待確認，暫緩提交"
+      ],
+      "reason": [
+        "The consent on file covers a different configuration.",
+        "現有同意書適用於另一組態。"
+      ],
+      "owner": [
+        "Account lead",
+        "客戶主管"
+      ],
+      "nextStep": [
+        "Confirm the buyer’s written consent covers this exact change before proceeding.",
+        "進行前請確認買方書面同意涵蓋本次變更。"
+      ],
+      "fallback": [
+        "Defer the switch. Keep the original adhesive within its approved scope.",
+        "暫緩更換，原黏著劑僅限於既有核准範圍。"
+      ],
+      "consequence": [
+        "The fiber calculation still holds. It excludes the adhesive from the measured weight.",
+        "纖維重量計算仍成立。該計算排除黏著劑重量。"
+      ],
+      "support": {
+        "supported": 15,
+        "total": 16,
+        "reviewed": 14,
+        "calculated": 1
+      },
+      "permissions": {
+        "execute": false,
+        "publish": false
+      },
+      "digest": "5640fff5cc2eefae09a1669967e7d986e2875dd15f19a3a37c4a48843232b150",
+      "checks": [
+        {
+          "id": "terms",
+          "state": "yes"
+        },
+        {
+          "id": "origin",
+          "state": "yes"
+        },
+        {
+          "id": "processor",
+          "state": "yes"
+        },
+        {
+          "id": "part",
+          "state": "yes"
+        },
+        {
+          "id": "power",
+          "state": "yes"
+        },
+        {
+          "id": "pack",
+          "state": "yes"
+        },
+        {
+          "id": "formula",
+          "state": "yes"
+        },
+        {
+          "id": "notice",
+          "state": "yes"
+        },
+        {
+          "id": "test",
+          "state": "yes"
+        },
+        {
+          "id": "consent",
+          "state": "unknown"
+        },
+        {
+          "id": "lane",
+          "state": "yes"
+        },
+        {
+          "id": "arrival",
+          "state": "yes"
+        },
+        {
+          "id": "transport",
+          "state": "yes"
+        },
+        {
+          "id": "life",
+          "state": "yes"
+        },
+        {
+          "id": "claim",
+          "state": "yes"
+        },
+        {
+          "id": "figures",
+          "state": "yes"
+        }
+      ]
+    },
+    "refused": {
+      "answer": "no",
+      "assessment": "28985f0125145f3c7d66e6b64c230f15b9dab2928aac79c5da927885b8c19ddc",
+      "previous": "5fa10c8ffa054137b622cab44da7db6226962e436d3bfea946e05e89d4097e18",
+      "cutoff": "2027-01-13",
+      "headline": [
+        "No · Hold the proposal",
+        "不通過，暫緩提案"
+      ],
+      "reason": [
+        "The change fails the buyer’s written consent requirement.",
+        "本次變更未符合買方書面同意要求。"
+      ],
+      "owner": [
+        "Account lead",
+        "客戶主管"
+      ],
+      "nextStep": [
+        "Hold this change. Seek new consent for any revised proposal.",
+        "暫緩本次變更。修訂提案須另行取得同意。"
+      ],
+      "fallback": [
+        "Defer the switch. Keep the original adhesive within its approved scope.",
+        "暫緩更換，原黏著劑僅限於既有核准範圍。"
+      ],
+      "consequence": [
+        "The fiber calculation still holds. It excludes the adhesive from the measured weight.",
+        "纖維重量計算仍成立。該計算排除黏著劑重量。"
+      ],
+      "support": {
+        "supported": 15,
+        "total": 16,
+        "reviewed": 14,
+        "calculated": 1
+      },
+      "permissions": {
+        "execute": false,
+        "publish": false
+      },
+      "digest": "603e0f6a482edbdecfa2e1f0ae92d242f85a68a8b9ef9b2808eaec2cbc122823",
+      "checks": [
+        {
+          "id": "terms",
+          "state": "yes"
+        },
+        {
+          "id": "origin",
+          "state": "yes"
+        },
+        {
+          "id": "processor",
+          "state": "yes"
+        },
+        {
+          "id": "part",
+          "state": "yes"
+        },
+        {
+          "id": "power",
+          "state": "yes"
+        },
+        {
+          "id": "pack",
+          "state": "yes"
+        },
+        {
+          "id": "formula",
+          "state": "yes"
+        },
+        {
+          "id": "notice",
+          "state": "yes"
+        },
+        {
+          "id": "test",
+          "state": "yes"
+        },
+        {
+          "id": "consent",
+          "state": "no"
+        },
+        {
+          "id": "lane",
+          "state": "yes"
+        },
+        {
+          "id": "arrival",
+          "state": "yes"
+        },
+        {
+          "id": "transport",
+          "state": "yes"
+        },
+        {
+          "id": "life",
+          "state": "yes"
+        },
+        {
+          "id": "claim",
+          "state": "yes"
+        },
+        {
+          "id": "figures",
+          "state": "yes"
+        }
+      ]
+    },
+    "written": {
+      "answer": "yes",
+      "assessment": "c2ff4e5db6055d10dafcac37c109726d6c9f5d3d44ae73ce9c520e8a23dca380",
+      "previous": "5fa10c8ffa054137b622cab44da7db6226962e436d3bfea946e05e89d4097e18",
+      "cutoff": "2027-01-13",
+      "headline": [
+        "Yes to human review",
+        "可以提交人工審查"
+      ],
+      "reason": [
+        "Every selected check has support. Authorization remains with the decision maker.",
+        "所選項目均有佐證，核准權仍屬決策者。"
+      ],
+      "owner": [
+        "Decision owner",
+        "決策負責人"
+      ],
+      "nextStep": [
+        "Send the evidence to the authorized reviewer. Confirm remaining obligations before acting.",
+        "請將佐證提交權責人員，行動前仍須核對其餘義務。"
+      ],
+      "fallback": [
+        "Retain the current configuration pending sign-off.",
+        "核准前維持現行組態。"
+      ],
+      "consequence": [
+        "The fiber calculation still holds. It excludes the adhesive from the measured weight.",
+        "纖維重量計算仍成立。該計算排除黏著劑重量。"
+      ],
+      "support": {
+        "supported": 16,
+        "total": 16,
+        "reviewed": 15,
+        "calculated": 1
+      },
+      "permissions": {
+        "execute": false,
+        "publish": false
+      },
+      "digest": "07606c9a4cb709f25587b43c5caf2dec6e64af006666b6aaf90a7043ae568bf8",
+      "checks": [
+        {
+          "id": "terms",
+          "state": "yes"
+        },
+        {
+          "id": "origin",
+          "state": "yes"
+        },
+        {
+          "id": "processor",
+          "state": "yes"
+        },
+        {
+          "id": "part",
+          "state": "yes"
+        },
+        {
+          "id": "power",
+          "state": "yes"
+        },
+        {
+          "id": "pack",
+          "state": "yes"
+        },
+        {
+          "id": "formula",
+          "state": "yes"
+        },
+        {
+          "id": "notice",
+          "state": "yes"
+        },
+        {
+          "id": "test",
+          "state": "yes"
+        },
+        {
+          "id": "consent",
+          "state": "yes"
+        },
+        {
+          "id": "lane",
+          "state": "yes"
+        },
+        {
+          "id": "arrival",
+          "state": "yes"
+        },
+        {
+          "id": "transport",
+          "state": "yes"
+        },
+        {
+          "id": "life",
+          "state": "yes"
+        },
+        {
+          "id": "claim",
+          "state": "yes"
+        },
+        {
+          "id": "figures",
+          "state": "yes"
+        }
+      ]
+    }
+  },
+  "captures": [
+    {
+      "image": "base-en-390.png",
+      "branch": "base",
+      "lang": "en",
+      "width": 390,
+      "scale": 2,
+      "regions": {
+        "hero": [
+          31,
+          233,
+          749,
+          2999
+        ],
+        "answer": [
+          71,
+          806,
+          709,
+          864
+        ],
+        "assignment": [
+          71,
+          1045,
+          709,
+          1205
+        ],
+        "header": [
+          31,
+          273,
+          749,
+          463
+        ],
+        "grid": [
+          31,
+          698,
+          749,
+          1732
+        ],
+        "reason": [
+          71,
+          884,
+          709,
+          1017
+        ],
+        "call": [
+          31,
+          698,
+          749,
+          1245
+        ],
+        "basis": [
+          31,
+          1245,
+          749,
+          1732
+        ],
+        "count": [
+          73,
+          1332,
+          707,
+          1406
+        ],
+        "segments": [
+          73,
+          1422,
+          707,
+          1446
+        ],
+        "pivot": [
+          73,
+          1528,
+          707,
+          1571
+        ],
+        "detail": [
+          31,
+          634,
+          749,
+          674
+        ],
+        "question": [
+          31,
+          487,
+          749,
+          616
+        ],
+        "consequence": [
+          31,
+          1752,
+          749,
+          1939
+        ]
+      },
+      "sha256": "f445ab2b098f4a1691f1516fc68ad41165422ef8f08a71ec9d30139d6065ac49"
+    },
+    {
+      "image": "tested-en-390.png",
+      "branch": "tested",
+      "lang": "en",
+      "width": 390,
+      "scale": 2,
+      "regions": {
+        "hero": [
+          31,
+          233,
+          749,
+          3271
+        ],
+        "answer": [
+          71,
+          1036,
+          709,
+          1094
+        ],
+        "assignment": [
+          71,
+          1231,
+          709,
+          1390
+        ],
+        "header": [
+          31,
+          273,
+          749,
+          463
+        ],
+        "grid": [
+          31,
+          928,
+          749,
+          1961
+        ],
+        "reason": [
+          71,
+          1114,
+          709,
+          1203
+        ],
+        "response": [
+          31,
+          741,
+          749,
+          902
+        ],
+        "call": [
+          31,
+          928,
+          749,
+          1430
+        ],
+        "basis": [
+          31,
+          1430,
+          749,
+          1961
+        ],
+        "count": [
+          73,
+          1518,
+          707,
+          1591
+        ],
+        "segments": [
+          73,
+          1607,
+          707,
+          1631
+        ],
+        "pivot": [
+          73,
+          1714,
+          707,
+          1800
+        ],
+        "detail": [
+          31,
+          634,
+          749,
+          715
+        ],
+        "question": [
+          31,
+          487,
+          749,
+          616
+        ],
+        "consequence": [
+          31,
+          1981,
+          749,
+          2168
+        ]
+      },
+      "sha256": "99995532a64ad26f430e5e584bf393920540bde9ee7ed39681258d3553a923ea"
+    },
+    {
+      "image": "refused-en-390.png",
+      "branch": "refused",
+      "lang": "en",
+      "width": 390,
+      "scale": 2,
+      "regions": {
+        "hero": [
+          31,
+          233,
+          749,
+          3227
+        ],
+        "answer": [
+          71,
+          1036,
+          709,
+          1094
+        ],
+        "assignment": [
+          71,
+          1231,
+          709,
+          1346
+        ],
+        "header": [
+          31,
+          273,
+          749,
+          463
+        ],
+        "grid": [
+          31,
+          928,
+          749,
+          1917
+        ],
+        "reason": [
+          71,
+          1114,
+          709,
+          1203
+        ],
+        "response": [
+          31,
+          741,
+          749,
+          902
+        ],
+        "call": [
+          31,
+          928,
+          749,
+          1386
+        ],
+        "basis": [
+          31,
+          1386,
+          749,
+          1917
+        ],
+        "count": [
+          73,
+          1473,
+          707,
+          1547
+        ],
+        "segments": [
+          73,
+          1563,
+          707,
+          1587
+        ],
+        "pivot": [
+          73,
+          1669,
+          707,
+          1755
+        ],
+        "detail": [
+          31,
+          634,
+          749,
+          715
+        ],
+        "question": [
+          31,
+          487,
+          749,
+          616
+        ],
+        "consequence": [
+          31,
+          1937,
+          749,
+          2124
+        ]
+      },
+      "sha256": "a2ca1291d91b8ab2f228291c26bbddac5cabb160e24cf7297f1c6c7721f8f74b"
+    },
+    {
+      "image": "written-en-390.png",
+      "branch": "written",
+      "lang": "en",
+      "width": 390,
+      "scale": 2,
+      "regions": {
+        "hero": [
+          31,
+          233,
+          749,
+          3229
+        ],
+        "answer": [
+          71,
+          1036,
+          709,
+          1094
+        ],
+        "assignment": [
+          71,
+          1275,
+          709,
+          1435
+        ],
+        "header": [
+          31,
+          273,
+          749,
+          463
+        ],
+        "grid": [
+          31,
+          928,
+          749,
+          1962
+        ],
+        "reason": [
+          71,
+          1114,
+          709,
+          1247
+        ],
+        "response": [
+          31,
+          741,
+          749,
+          902
+        ],
+        "call": [
+          31,
+          928,
+          749,
+          1475
+        ],
+        "basis": [
+          31,
+          1475,
+          749,
+          1962
+        ],
+        "count": [
+          73,
+          1562,
+          707,
+          1636
+        ],
+        "segments": [
+          73,
+          1652,
+          707,
+          1676
+        ],
+        "pivot": [
+          73,
+          1758,
+          707,
+          1801
+        ],
+        "detail": [
+          31,
+          634,
+          749,
+          715
+        ],
+        "question": [
+          31,
+          487,
+          749,
+          616
+        ],
+        "consequence": [
+          31,
+          1982,
+          749,
+          2169
+        ]
+      },
+      "sha256": "90777fe5cd9c276ba1b480a84d59c893cf1ebeaded42e7cb917da08869684c5d"
+    },
+    {
+      "image": "base-en-1100.png",
+      "branch": "base",
+      "lang": "en",
+      "width": 1100,
+      "scale": 2,
+      "regions": {
+        "hero": [
+          88,
+          161,
+          2112,
+          1774
+        ],
+        "answer": [
+          152,
+          658,
+          1254,
+          730
+        ],
+        "assignment": [
+          152,
+          901,
+          1254,
+          1030
+        ],
+        "header": [
+          88,
+          227,
+          2112,
+          292
+        ],
+        "grid": [
+          88,
+          522,
+          2112,
+          1129
+        ],
+        "reason": [
+          152,
+          756,
+          1254,
+          857
+        ],
+        "call": [
+          88,
+          522,
+          1318,
+          1129
+        ],
+        "basis": [
+          1318,
+          522,
+          2112,
+          1129
+        ],
+        "count": [
+          1382,
+          645,
+          2046,
+          739
+        ],
+        "segments": [
+          1382,
+          767,
+          2046,
+          795
+        ],
+        "pivot": [
+          1382,
+          887,
+          2046,
+          930
+        ],
+        "detail": [
+          88,
+          434,
+          2112,
+          482
+        ],
+        "question": [
+          88,
+          322,
+          1364,
+          412
+        ],
+        "consequence": [
+          88,
+          1179,
+          746,
+          1322
+        ]
+      },
+      "sha256": "2aff5515d8220475b03e6829b1aa1fa1784eeeffae92f89d304254bd1e0fa406"
+    },
+    {
+      "image": "tested-en-1100.png",
+      "branch": "tested",
+      "lang": "en",
+      "width": 1100,
+      "scale": 2,
+      "regions": {
+        "hero": [
+          88,
+          161,
+          2112,
+          2047
+        ],
+        "answer": [
+          152,
+          887,
+          1254,
+          960
+        ],
+        "assignment": [
+          152,
+          1081,
+          1254,
+          1209
+        ],
+        "header": [
+          88,
+          227,
+          2112,
+          292
+        ],
+        "grid": [
+          88,
+          751,
+          2112,
+          1402
+        ],
+        "reason": [
+          152,
+          986,
+          1254,
+          1037
+        ],
+        "response": [
+          88,
+          611,
+          2112,
+          715
+        ],
+        "call": [
+          88,
+          751,
+          1318,
+          1402
+        ],
+        "basis": [
+          1318,
+          751,
+          2112,
+          1402
+        ],
+        "count": [
+          1382,
+          875,
+          2046,
+          968
+        ],
+        "segments": [
+          1382,
+          996,
+          2046,
+          1024
+        ],
+        "pivot": [
+          1382,
+          1117,
+          2046,
+          1203
+        ],
+        "detail": [
+          88,
+          523,
+          2112,
+          571
+        ],
+        "question": [
+          88,
+          322,
+          1364,
+          501
+        ],
+        "consequence": [
+          88,
+          1452,
+          746,
+          1595
+        ]
+      },
+      "sha256": "db34b1e76ab00e398c975a7de4f91a77e8a8fe935367045bf7304e1a23d2b62b"
+    },
+    {
+      "image": "refused-en-1100.png",
+      "branch": "refused",
+      "lang": "en",
+      "width": 1100,
+      "scale": 2,
+      "regions": {
+        "hero": [
+          88,
+          161,
+          2112,
+          2004
+        ],
+        "answer": [
+          152,
+          887,
+          1254,
+          960
+        ],
+        "assignment": [
+          152,
+          1081,
+          1254,
+          1209
+        ],
+        "header": [
+          88,
+          227,
+          2112,
+          292
+        ],
+        "grid": [
+          88,
+          751,
+          2112,
+          1359
+        ],
+        "reason": [
+          152,
+          986,
+          1254,
+          1037
+        ],
+        "response": [
+          88,
+          611,
+          2112,
+          715
+        ],
+        "call": [
+          88,
+          751,
+          1318,
+          1359
+        ],
+        "basis": [
+          1318,
+          751,
+          2112,
+          1359
+        ],
+        "count": [
+          1382,
+          875,
+          2046,
+          968
+        ],
+        "segments": [
+          1382,
+          996,
+          2046,
+          1024
+        ],
+        "pivot": [
+          1382,
+          1117,
+          2046,
+          1160
+        ],
+        "detail": [
+          88,
+          523,
+          2112,
+          571
+        ],
+        "question": [
+          88,
+          322,
+          1364,
+          501
+        ],
+        "consequence": [
+          88,
+          1409,
+          746,
+          1552
+        ]
+      },
+      "sha256": "04ce51fcf46363e29476a6073eaeb804d1054cb314b48a48f6e8bf9a68fae62f"
+    },
+    {
+      "image": "written-en-1100.png",
+      "branch": "written",
+      "lang": "en",
+      "width": 1100,
+      "scale": 2,
+      "regions": {
+        "hero": [
+          88,
+          161,
+          2112,
+          2004
+        ],
+        "answer": [
+          152,
+          887,
+          1254,
+          960
+        ],
+        "assignment": [
+          152,
+          1131,
+          1254,
+          1260
+        ],
+        "header": [
+          88,
+          227,
+          2112,
+          292
+        ],
+        "grid": [
+          88,
+          751,
+          2112,
+          1359
+        ],
+        "reason": [
+          152,
+          986,
+          1254,
+          1087
+        ],
+        "response": [
+          88,
+          611,
+          2112,
+          715
+        ],
+        "call": [
+          88,
+          751,
+          1318,
+          1359
+        ],
+        "basis": [
+          1318,
+          751,
+          2112,
+          1359
+        ],
+        "count": [
+          1382,
+          875,
+          2046,
+          968
+        ],
+        "segments": [
+          1382,
+          996,
+          2046,
+          1024
+        ],
+        "pivot": [
+          1382,
+          1117,
+          2046,
+          1160
+        ],
+        "detail": [
+          88,
+          523,
+          2112,
+          571
+        ],
+        "question": [
+          88,
+          322,
+          1364,
+          501
+        ],
+        "consequence": [
+          88,
+          1409,
+          746,
+          1552
+        ]
+      },
+      "sha256": "2415bf07f524c7c00c64675967f1e5bdc5669cc7ed096c6dfdbb3705b06b32f4"
+    },
+    {
+      "image": "base-zh-Hant-390.png",
+      "branch": "base",
+      "lang": "zh-Hant",
+      "width": 390,
+      "scale": 2,
+      "regions": {
+        "hero": [
+          31,
+          233,
+          749,
+          2627
+        ],
+        "answer": [
+          71,
+          663,
+          709,
+          721
+        ],
+        "assignment": [
+          71,
+          823,
+          709,
+          938
+        ],
+        "header": [
+          31,
+          273,
+          749,
+          380
+        ],
+        "grid": [
+          31,
+          555,
+          749,
+          1480
+        ],
+        "reason": [
+          71,
+          741,
+          709,
+          795
+        ],
+        "call": [
+          31,
+          555,
+          749,
+          978
+        ],
+        "basis": [
+          31,
+          978,
+          749,
+          1480
+        ],
+        "count": [
+          73,
+          1065,
+          707,
+          1140
+        ],
+        "segments": [
+          73,
+          1156,
+          707,
+          1180
+        ],
+        "pivot": [
+          73,
+          1262,
+          707,
+          1315
+        ],
+        "detail": [
+          31,
+          486,
+          749,
+          531
+        ],
+        "question": [
+          31,
+          404,
+          749,
+          468
+        ],
+        "consequence": [
+          31,
+          1500,
+          749,
+          1644
+        ]
+      },
+      "sha256": "23ff75806ba2dca207463e06b0814a561b0ed42335f5dbdb1945ec12dd2d91d7"
+    },
+    {
+      "image": "tested-zh-Hant-390.png",
+      "branch": "tested",
+      "lang": "zh-Hant",
+      "width": 390,
+      "scale": 2,
+      "regions": {
+        "hero": [
+          31,
+          233,
+          749,
+          2926
+        ],
+        "answer": [
+          71,
+          962,
+          709,
+          1019
+        ],
+        "assignment": [
+          71,
+          1121,
+          709,
+          1236
+        ],
+        "header": [
+          31,
+          273,
+          749,
+          380
+        ],
+        "grid": [
+          31,
+          854,
+          749,
+          1779
+        ],
+        "reason": [
+          71,
+          1039,
+          709,
+          1093
+        ],
+        "response": [
+          31,
+          666,
+          749,
+          828
+        ],
+        "call": [
+          31,
+          854,
+          749,
+          1276
+        ],
+        "basis": [
+          31,
+          1276,
+          749,
+          1779
+        ],
+        "count": [
+          73,
+          1364,
+          707,
+          1438
+        ],
+        "segments": [
+          73,
+          1454,
+          707,
+          1478
+        ],
+        "pivot": [
+          73,
+          1560,
+          707,
+          1613
+        ],
+        "detail": [
+          31,
+          551,
+          749,
+          640
+        ],
+        "question": [
+          31,
+          404,
+          749,
+          533
+        ],
+        "consequence": [
+          31,
+          1799,
+          749,
+          1942
+        ]
+      },
+      "sha256": "36c38554da97c0473cf2f03e0058139a7dbf7064337623c625a0139fade0d50d"
+    },
+    {
+      "image": "refused-zh-Hant-390.png",
+      "branch": "refused",
+      "lang": "zh-Hant",
+      "width": 390,
+      "scale": 2,
+      "regions": {
+        "hero": [
+          31,
+          233,
+          749,
+          2926
+        ],
+        "answer": [
+          71,
+          962,
+          709,
+          1019
+        ],
+        "assignment": [
+          71,
+          1121,
+          709,
+          1236
+        ],
+        "header": [
+          31,
+          273,
+          749,
+          380
+        ],
+        "grid": [
+          31,
+          854,
+          749,
+          1779
+        ],
+        "reason": [
+          71,
+          1039,
+          709,
+          1093
+        ],
+        "response": [
+          31,
+          666,
+          749,
+          828
+        ],
+        "call": [
+          31,
+          854,
+          749,
+          1276
+        ],
+        "basis": [
+          31,
+          1276,
+          749,
+          1779
+        ],
+        "count": [
+          73,
+          1364,
+          707,
+          1438
+        ],
+        "segments": [
+          73,
+          1454,
+          707,
+          1478
+        ],
+        "pivot": [
+          73,
+          1560,
+          707,
+          1613
+        ],
+        "detail": [
+          31,
+          551,
+          749,
+          640
+        ],
+        "question": [
+          31,
+          404,
+          749,
+          533
+        ],
+        "consequence": [
+          31,
+          1799,
+          749,
+          1942
+        ]
+      },
+      "sha256": "fefa3d0ba187452e08ca77f35fe2d8679feed8e2b7c8a0d14a0b7bf6134cfb8c"
+    },
+    {
+      "image": "written-zh-Hant-390.png",
+      "branch": "written",
+      "lang": "zh-Hant",
+      "width": 390,
+      "scale": 2,
+      "regions": {
+        "hero": [
+          31,
+          233,
+          749,
+          2926
+        ],
+        "answer": [
+          71,
+          962,
+          709,
+          1019
+        ],
+        "assignment": [
+          71,
+          1121,
+          709,
+          1236
+        ],
+        "header": [
+          31,
+          273,
+          749,
+          380
+        ],
+        "grid": [
+          31,
+          854,
+          749,
+          1779
+        ],
+        "reason": [
+          71,
+          1039,
+          709,
+          1093
+        ],
+        "response": [
+          31,
+          666,
+          749,
+          828
+        ],
+        "call": [
+          31,
+          854,
+          749,
+          1276
+        ],
+        "basis": [
+          31,
+          1276,
+          749,
+          1779
+        ],
+        "count": [
+          73,
+          1364,
+          707,
+          1438
+        ],
+        "segments": [
+          73,
+          1454,
+          707,
+          1478
+        ],
+        "pivot": [
+          73,
+          1560,
+          707,
+          1613
+        ],
+        "detail": [
+          31,
+          551,
+          749,
+          640
+        ],
+        "question": [
+          31,
+          404,
+          749,
+          533
+        ],
+        "consequence": [
+          31,
+          1799,
+          749,
+          1942
+        ]
+      },
+      "sha256": "be6f0d407654665582555f0a9e0c95e29d47fdbca9b79e7cb0bf2db001e23705"
+    },
+    {
+      "image": "base-zh-Hant-1100.png",
+      "branch": "base",
+      "lang": "zh-Hant",
+      "width": 1100,
+      "scale": 2,
+      "regions": {
+        "hero": [
+          88,
+          161,
+          2112,
+          1797
+        ],
+        "answer": [
+          152,
+          662,
+          1254,
+          735
+        ],
+        "assignment": [
+          152,
+          866,
+          1254,
+          948
+        ],
+        "header": [
+          88,
+          227,
+          2112,
+          292
+        ],
+        "grid": [
+          88,
+          526,
+          2112,
+          1148
+        ],
+        "reason": [
+          152,
+          761,
+          1254,
+          822
+        ],
+        "call": [
+          88,
+          526,
+          1318,
+          1148
+        ],
+        "basis": [
+          1318,
+          526,
+          2112,
+          1148
+        ],
+        "count": [
+          1382,
+          650,
+          2046,
+          743
+        ],
+        "segments": [
+          1382,
+          771,
+          2046,
+          799
+        ],
+        "pivot": [
+          1382,
+          892,
+          2046,
+          944
+        ],
+        "detail": [
+          88,
+          434,
+          2112,
+          486
+        ],
+        "question": [
+          88,
+          322,
+          1364,
+          412
+        ],
+        "consequence": [
+          88,
+          1198,
+          746,
+          1341
+        ]
+      },
+      "sha256": "30c235cad1be48b5e9d82d1068d4aa5426e5a42de8c155ae984c76e5d157841a"
+    },
+    {
+      "image": "tested-zh-Hant-1100.png",
+      "branch": "tested",
+      "lang": "zh-Hant",
+      "width": 1100,
+      "scale": 2,
+      "regions": {
+        "hero": [
+          88,
+          161,
+          2112,
+          1937
+        ],
+        "answer": [
+          152,
+          802,
+          1254,
+          875
+        ],
+        "assignment": [
+          152,
+          1006,
+          1254,
+          1088
+        ],
+        "header": [
+          88,
+          227,
+          2112,
+          292
+        ],
+        "grid": [
+          88,
+          666,
+          2112,
+          1288
+        ],
+        "reason": [
+          152,
+          901,
+          1254,
+          962
+        ],
+        "response": [
+          88,
+          526,
+          2112,
+          630
+        ],
+        "call": [
+          88,
+          666,
+          1318,
+          1288
+        ],
+        "basis": [
+          1318,
+          666,
+          2112,
+          1288
+        ],
+        "count": [
+          1382,
+          790,
+          2046,
+          883
+        ],
+        "segments": [
+          1382,
+          911,
+          2046,
+          939
+        ],
+        "pivot": [
+          1382,
+          1032,
+          2046,
+          1084
+        ],
+        "detail": [
+          88,
+          434,
+          2112,
+          486
+        ],
+        "question": [
+          88,
+          322,
+          1364,
+          412
+        ],
+        "consequence": [
+          88,
+          1338,
+          746,
+          1481
+        ]
+      },
+      "sha256": "3393e4c68b0176b3fc8db4995286094de9111346f4e87cc63d8e793cfc6215df"
+    },
+    {
+      "image": "refused-zh-Hant-1100.png",
+      "branch": "refused",
+      "lang": "zh-Hant",
+      "width": 1100,
+      "scale": 2,
+      "regions": {
+        "hero": [
+          88,
+          161,
+          2112,
+          1937
+        ],
+        "answer": [
+          152,
+          802,
+          1254,
+          875
+        ],
+        "assignment": [
+          152,
+          1006,
+          1254,
+          1088
+        ],
+        "header": [
+          88,
+          227,
+          2112,
+          292
+        ],
+        "grid": [
+          88,
+          666,
+          2112,
+          1288
+        ],
+        "reason": [
+          152,
+          901,
+          1254,
+          962
+        ],
+        "response": [
+          88,
+          526,
+          2112,
+          630
+        ],
+        "call": [
+          88,
+          666,
+          1318,
+          1288
+        ],
+        "basis": [
+          1318,
+          666,
+          2112,
+          1288
+        ],
+        "count": [
+          1382,
+          790,
+          2046,
+          883
+        ],
+        "segments": [
+          1382,
+          911,
+          2046,
+          939
+        ],
+        "pivot": [
+          1382,
+          1032,
+          2046,
+          1084
+        ],
+        "detail": [
+          88,
+          434,
+          2112,
+          486
+        ],
+        "question": [
+          88,
+          322,
+          1364,
+          412
+        ],
+        "consequence": [
+          88,
+          1338,
+          746,
+          1481
+        ]
+      },
+      "sha256": "b6ebcf5c1266ec967a06c97e2c627d2ce2d2e334464df04828058e06a3b1de81"
+    },
+    {
+      "image": "written-zh-Hant-1100.png",
+      "branch": "written",
+      "lang": "zh-Hant",
+      "width": 1100,
+      "scale": 2,
+      "regions": {
+        "hero": [
+          88,
+          161,
+          2112,
+          1937
+        ],
+        "answer": [
+          152,
+          802,
+          1254,
+          875
+        ],
+        "assignment": [
+          152,
+          1006,
+          1254,
+          1088
+        ],
+        "header": [
+          88,
+          227,
+          2112,
+          292
+        ],
+        "grid": [
+          88,
+          666,
+          2112,
+          1288
+        ],
+        "reason": [
+          152,
+          901,
+          1254,
+          962
+        ],
+        "response": [
+          88,
+          526,
+          2112,
+          630
+        ],
+        "call": [
+          88,
+          666,
+          1318,
+          1288
+        ],
+        "basis": [
+          1318,
+          666,
+          2112,
+          1288
+        ],
+        "count": [
+          1382,
+          790,
+          2046,
+          883
+        ],
+        "segments": [
+          1382,
+          911,
+          2046,
+          939
+        ],
+        "pivot": [
+          1382,
+          1032,
+          2046,
+          1084
+        ],
+        "detail": [
+          88,
+          434,
+          2112,
+          486
+        ],
+        "question": [
+          88,
+          322,
+          1364,
+          412
+        ],
+        "consequence": [
+          88,
+          1338,
+          746,
+          1481
+        ]
+      },
+      "sha256": "65c45be4d2ffaf4fa85fd68a25989d66e86788f821f67e973cea5066b4d0ec4e"
+    }
+  ],
+  "browser": "156.0.8078.79",
+  "entrySha256": "4fbdf7a90236f641c627592e0776a42c75e4710080585703cd6c58702c2b364e"
+}

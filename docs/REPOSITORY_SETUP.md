@@ -12,6 +12,8 @@ cd wse-decision
 ./scripts/review --brief supply runs/chain/change.json --view executive --format text
 ~~~
 
+Run `./scripts/review --decision` to open the [local task list](http://127.0.0.1:8765/reviews/). Without the flag the root opens Scope 1. Both launches retain the same editors and the same explicit paths. See [current verification and revisions](../research/review-release/README.md).
+
 ## Find the reviewed revision
 
 Open the [prepared Scope 1 example](https://andydrewie.github.io/world-standards-engine/scope/) in a browser. For a [new Scope 1 review](SCOPE.md), install Python 3.12, Bash and [Elan](https://lean-lang.org/install/), then run these commands.
@@ -25,6 +27,8 @@ cd world-standards-engine
 New documents stay on the local computer. Do not expose the loopback server. [Release receipts](https://github.com/andydrewie/world-standards-engine/blob/main/runs/scope/README.md) identify the implementation, prepared files and rollback revision.
 
 [Decision replay](REPLAY.md) shipped in [PR #6](https://github.com/andydrewie/world-standards-engine/pull/6) after [proposal preparation](PREPARE.md) in [PR #5](https://github.com/andydrewie/world-standards-engine/pull/5). The [decision room](BOARD.md) is reviewed in [PR #4](https://github.com/andydrewie/world-standards-engine/pull/4). [Taiwan 20](https://github.com/andydrewie/world-standards-engine/pull/3) remains available. The [first](https://github.com/andydrewie/world-standards-engine/pull/1) and [second](https://github.com/andydrewie/world-standards-engine/pull/2) implementation PRs were merged in order. The default branch is main. Verify the commit and CI link in the current PR or [status](../STATUS.md) when reproducing a particular run.
+
+To inspect the earlier decision brief release, use the PR #9 record. For current delivery and subsequent releases, use the [delivery record](../research/review-release/README.md).
 
 ~~~sh
 gh pr view 9 --repo andydrewie/world-standards-engine --json headRefOid,baseRefName,mergeCommit,statusCheckRollup,url

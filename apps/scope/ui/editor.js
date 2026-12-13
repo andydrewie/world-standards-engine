@@ -325,6 +325,11 @@ function prepare(){
     <button class="primary continue" id="assess" ${docs.length?"":"disabled"}>${t("Run comparison","執行比對")} ${icon("go")}</button></div>`;
 }
 export function redraw(){
+  const chooser = $("#all-reviews") || document.createElement("a");
+  chooser.id = "all-reviews";
+  chooser.href = "reviews/" + t("", "zh-Hant.html");
+  chooser.textContent = t("All reviews", "所有審查");
+  $("#research nav").prepend(chooser);
   if(recovery){
     work.innerHTML=`<p>${t("If the server is unavailable, retry first. Erasing removes the only browser copy.","若伺服器無法使用，請先重試。清除將移除唯一的瀏覽器副本。")}</p>
       <button id="retry">${t("Retry","重試")}</button> ${database?`<button id="clear-corrupt">${t("Erase local review","清除此筆本機審查")}</button>`:""}`;

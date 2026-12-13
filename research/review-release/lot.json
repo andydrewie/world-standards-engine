@@ -1,0 +1,147 @@
+{
+  "baseline": "7be10d02f908637b0ff36fcb06247900c2b01a45",
+  "policy": "supply-review/1",
+  "policyHash": "1774d9027a077b41eab01f0d2484e5b370ce67ba60d70cf0c402f5603952415d",
+  "executables": {
+    "evidenceBinarySha256": "c0d874abc7b0b35ca66fd6c8e0d13e2609b8ffc17adc5b9910885e4870e84a6e",
+    "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e"
+  },
+  "trigger": "Switch processor with lot unchanged, add an adverse origin finding at the new cutoff.",
+  "appendTo": "Initial packet from python -m wse.chain runs/chain/intake.json",
+  "step": {
+    "proposal": {
+      "feed": "Recycled cobalt lot L8",
+      "processor": "Processor P2",
+      "equipment": "Line 7",
+      "pack": "US carton v1",
+      "adhesive": "A1",
+      "route": "Ocean 7",
+      "service": "US return program v1"
+    },
+    "cutoff": "2027-01-16",
+    "mode": "auto",
+    "extra": [],
+    "freight": {
+      "massKg": "1000",
+      "currency": "USD",
+      "basis": "Illustrative well-to-wheel CO2e for transport legs only. No additional aviation multiplier.",
+      "current": {
+        "days": 24,
+        "cost": "900",
+        "legs": [
+          {
+            "mode": "road",
+            "km": "150",
+            "intensity": "100"
+          },
+          {
+            "mode": "sea",
+            "km": "10000",
+            "intensity": "20"
+          },
+          {
+            "mode": "road",
+            "km": "50",
+            "intensity": "100"
+          }
+        ]
+      },
+      "proposal": {
+        "days": 24,
+        "cost": "900",
+        "legs": [
+          {
+            "mode": "road",
+            "km": "150",
+            "intensity": "100"
+          },
+          {
+            "mode": "sea",
+            "km": "10000",
+            "intensity": "20"
+          },
+          {
+            "mode": "road",
+            "km": "50",
+            "intensity": "100"
+          }
+        ]
+      }
+    },
+    "add": [
+      {
+        "check": "origin",
+        "state": "no",
+        "recorded": "2027-01-16",
+        "ref": "Fictional · origin review · 2027-01-16"
+      }
+    ]
+  },
+  "preCorrection": {
+    "answer": "no",
+    "execute": false,
+    "publish": false,
+    "fallback": [
+      "Retain the qualified processor while reviewing the proposed processor for this lot.",
+      "維持原認可加工廠，另審查擬議加工廠是否適用於本批次。"
+    ]
+  },
+  "postCorrection": {
+    "answer": "no",
+    "execute": false,
+    "publish": false,
+    "fallback": [
+      "Hold the affected material. Verify its origin and custody. Resolve the other open checks too.",
+      "暫緩使用受影響的材料。核實該批次的來源及保管鏈。其餘未決項目也須處理。"
+    ]
+  },
+  "assessmentBeforeAndAfter": "089673fc421b9e5838b1cc6fcb4658b3b9f57a6aec7c13bcc7f9d5d2cdf32525",
+  "containment": "Regenerate affected briefs and team exports from original packets. Earlier processor advice is insufficient where the material remains unsupported.",
+  "unchangedPacketsAndNativeHistories": [
+    "base",
+    "source",
+    "air",
+    "combined",
+    "glue",
+    "withdraw",
+    "tested",
+    "refused",
+    "written"
+  ],
+  "changedPresentation": {
+    "source": {
+      "actions": [
+        "commitments"
+      ],
+      "brief": [
+        "fallback",
+        "commitments",
+        "digest"
+      ]
+    },
+    "combined": {
+      "actions": [
+        "commitments"
+      ],
+      "brief": [
+        "fallback",
+        "commitments",
+        "digest"
+      ]
+    },
+    "withdraw": {
+      "actions": [
+        "commitments"
+      ],
+      "brief": [
+        "fallback",
+        "commitments",
+        "digest"
+      ]
+    }
+  },
+  "checks": [
+    "Seven assertions failed before the repair across 13 test methods including parameterized cases. Missing evidence received an additional direct check afterward.",
+    "Executive, chain, chain artifacts and brief CLI passed 41 test methods. The reproducer also passed explicit English and Traditional Chinese CLI agreement with the compact action export."
+  ]
+}

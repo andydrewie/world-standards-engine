@@ -13,7 +13,7 @@ from playwright.sync_api import expect, sync_playwright
 
 from tests.scope.check_ui import WAIT, shot, upload, workspace
 from tests.scope.decision_ui import BLOCKED, REVIEW, download, record, submit
-from wse.records import decode_json
+from wse.records import ROOT, decode_json, load
 
 
 # Fictional quote. The incremental cost of the higher standard is USD 2 per unit.
@@ -55,6 +55,9 @@ def check_exports(page, result, basis, limits, quote, suffix):
     saved = download(page, "#save")
     packet = decode_json(saved)
     assert packet["example"] is False
+    assert packet["version"] == "decision-history/2"
+    assert packet["head"] == packet["history"][-1]["revision"]
+    assert packet["legacy"] is None
     history = packet["history"]
     blank = history[0]["draft"]
     assert not blank["records"]
@@ -96,6 +99,50 @@ def check_exports(page, result, basis, limits, quote, suffix):
             path.write_bytes(saved)
             replay = decode_json(subprocess.check_output([sys.executable, "-m", "wse.decision", path]))
         assert replay["digest"] == result["digest"] and replay["bid"] == result["bid"]
+
+
+def legacy_copy(page, zh):
+    # Existing assessments retain their identities. The first edit needs an explicit copy.
+    old_file = ROOT / "runs/decision/offer.json"
+    source = load(old_file)
+    with page.expect_response("**/api/decision-open") as response:
+        upload(page, "#file", "offer.json", old_file.read_bytes())
+    assert response.value.json()["historyIntegrity"]["mode"] == "legacy-unlinked"
+    warning = page.locator("#legacy-warning")
+    expect(warning).to_contain_text("未串連" if zh else "unlinked")
+    assert warning.inner_text() in download(page, "#brief").decode()
+    assert decode_json(download(page, "#save")) == source
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+    dialogs = []
+    def choose(dialog):
+        dialogs.append(dialog.message)
+        (dialog.dismiss if len(dialogs) == 1 else dialog.accept)()
+
+    page.on("dialog", choose)
+    page.locator("#money").click()
+    page.locator("#assumptions [name=premium]").fill("6")
+    submit_button = page.locator("#assumptions .primary")
+    with page.expect_response("**/api/decision"):
+        submit_button.press("Enter")
+    expect(submit_button).to_be_enabled()
+    expect(page.locator("dialog")).to_be_visible()
+    expect(page.locator("dialog[aria-busy]")).to_have_count(0)
+    submit(page, "#assumptions .primary", REVIEW)
+    assert len(dialogs) == 2 and all(("副本" if zh else "copy") in msg for msg in dialogs)
+    page.remove_listener("dialog", choose)
+    expect(warning).to_contain_text("前 6 次" if zh else "first 6")
+    saved = download(page, "#save")
+    packet = decode_json(saved)
+    assert packet["version"] == "decision-history/2"
+    assert len(packet["history"]) == 7
+    assert packet["legacy"] == {"count": 6, "checksum": source["checksum"]}
+    assert packet["head"] in download(page, "#brief").decode()
+    with page.expect_response("**/api/decision-open") as migrated:
+        upload(page, "#file", "copy.json", saved)
+    assert migrated.value.json()["historyIntegrity"]["mode"] == "linked-from-legacy"
+    expect(warning).to_contain_text("前 6 次" if zh else "first 6")
+    assert decode_json(download(page, "#save")) == packet
 
 
 def exercise(page, root, lang, output):
@@ -204,6 +251,8 @@ def exercise(page, root, lang, output):
     assert sample["example"] and draft["profile"] == "buyer"
     assert draft["energy"] == {"coveredKwh": 1200000, "qualifiedKwh": 900000}
     assert draft["bid"]["premium"] == "0"
+    if suffix in ("en-1440", "zh-Hant-390"):
+        legacy_copy(page, zh)
     assert not errors, errors
     print("Buyer quote, evidence change, parity, lost order and replay passed", suffix, flush=True)
 

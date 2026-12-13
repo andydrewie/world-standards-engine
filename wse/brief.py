@@ -135,6 +135,7 @@ def project(context, previous=None):
         step = ["Hold this change. Seek new consent for any revised proposal.",
                 "暫緩本次變更。修訂提案須另行取得同意。"]
     if context["workflow"] == "supply" and lead:
+        from .chain import material_hold
         choices = [context["commitments"][p]["alternative"] for p in lead["affects"]]
         alternative = next((context["commitments"][p]["alternative"]
                             for p in lead["affects"] if p != "footprint"), choices[0])
@@ -158,6 +159,8 @@ def project(context, previous=None):
             if lead["id"] == "consent":
                 alternative = ["Defer the change. Resolve every open condition before reconsidering it.",
                                "暫緩變更，處理所有未決條件後再評估。"]
+        # Keep the first action and its owner, even if a separate task also holds the lot.
+        alternative = material_hold({t["id"] for t in tasks}) or alternative
     if historical:
         headline = ["Historical result only", "僅供歷史回顧"]
         step, owner = HISTORICAL, ["Decision owner", "決策負責人"]
@@ -216,7 +219,7 @@ def _order_context(report, index):
         else:
             included[key] = {k: p[k] for k in ("required", "evaluation", "gaps", "triggeredBy")}
             included[key].update(name=definitions[key]["name"],
-                                 alternative=fallback(key, row["changes"], definitions[key]))
+                                 alternative=fallback(key, row["changes"], definitions[key], p["gaps"]))
     checks = []
     for check in model["checks"]:
         status = row["checks"][check["id"]]

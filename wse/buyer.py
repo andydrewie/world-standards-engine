@@ -2,9 +2,9 @@
 from decimal import Decimal, ROUND_CEILING, localcontext
 import re
 
-from .portfolio import require
+from .review_errors import require
 
-BAD = "Check the offer amounts, probabilities and electricity quantities. 請核對報價、機率與用電量。"
+BAD = ("Check the offer amounts, probabilities and electricity quantities.", "請核對報價、機率與用電量。")
 COSTS = ("price", "unitCost", "extraCost", "premium", "investment")
 LIMIT = 9_007_199_254_740_991
 

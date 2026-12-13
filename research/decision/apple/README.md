@@ -2,7 +2,7 @@
 
 **A customer asks whether renewable electricity covers all manufacturing for its products.** A growth plan raises demand. Test whether the supplier can document the increase, meet the customer's terms and earn a return. The example uses [Apple’s published requirements](requirements.md) and a fictional order. It makes no assumption that a named supplier has an order, a shortfall or a right to advertise the relationship.
 
-[Review your own offer](../../../docs/DECISION.md#prepare-a-customer-response) · [Download all six revisions](../../../runs/decision/offer.json?raw=true) · [Inspect the evaluated results](../../../runs/decision/offer-results.json) · [Trace public supplier evidence](supplier.md)
+[Review your own offer](../../../docs/DECISION.md#prepare-a-customer-response) · [Download all six revisions](../../../runs/decision/offer-v2.json?raw=true) · [Revision history](../../../docs/DECISION_HISTORY.md) · [Inspect the evaluated results](../../../runs/decision/offer-results.json) · [Trace public supplier evidence](supplier.md)
 
 ## Start with a real purchase
 

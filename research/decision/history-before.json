@@ -1,0 +1,45 @@
+{
+  "commit": "7be10d02f908637b0ff36fcb06247900c2b01a45",
+  "input": "runs/decision/offer.json",
+  "results": [
+    {
+      "test": "original",
+      "revisionCount": 6,
+      "checksum": "46de556e4c97e88bd028fe092f6d20a0046474287e7186f9abc3deaa85056bf8",
+      "lastAssessment": "8b16a48a747972083d6a665e1713fc13c354988e3ae21823a8cf378804dd6e2e",
+      "execution": {
+        "evidenceInputSha256": "786513070809c29fdbdebf9c0ef13c9cbed37da51a5e364937f67ab61234d109",
+        "evidenceBinarySha256": "c0d874abc7b0b35ca66fd6c8e0d13e2609b8ffc17adc5b9910885e4870e84a6e",
+        "inputSha256": "0249feb1dcf4f579d1d2f68c9a00943bd6843cfbf647a0af4568b5f42bd21ac8",
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "ruleSemantics": "1.0.0"
+      }
+    },
+    {
+      "test": "delete quote",
+      "revisionCount": 5,
+      "checksum": "75f9178f1a27e295a95f5d5c41018a9c10e73f6a270beec375cdda2188c91464",
+      "lastAssessment": "8b16a48a747972083d6a665e1713fc13c354988e3ae21823a8cf378804dd6e2e",
+      "execution": {
+        "evidenceInputSha256": "786513070809c29fdbdebf9c0ef13c9cbed37da51a5e364937f67ab61234d109",
+        "evidenceBinarySha256": "c0d874abc7b0b35ca66fd6c8e0d13e2609b8ffc17adc5b9910885e4870e84a6e",
+        "inputSha256": "0249feb1dcf4f579d1d2f68c9a00943bd6843cfbf647a0af4568b5f42bd21ac8",
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "ruleSemantics": "1.0.0"
+      }
+    },
+    {
+      "test": "swap quotes",
+      "revisionCount": 6,
+      "checksum": "e9c6b2fc2221cb0ff22e6d597599b52b36af688270ae99ca4a707e2ce558a587",
+      "lastAssessment": "8b16a48a747972083d6a665e1713fc13c354988e3ae21823a8cf378804dd6e2e",
+      "execution": {
+        "evidenceInputSha256": "786513070809c29fdbdebf9c0ef13c9cbed37da51a5e364937f67ab61234d109",
+        "evidenceBinarySha256": "c0d874abc7b0b35ca66fd6c8e0d13e2609b8ffc17adc5b9910885e4870e84a6e",
+        "inputSha256": "0249feb1dcf4f579d1d2f68c9a00943bd6843cfbf647a0af4568b5f42bd21ac8",
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "ruleSemantics": "1.0.0"
+      }
+    }
+  ]
+}

@@ -71,8 +71,8 @@ function shell() {
   document.title=t("Decision brief","決策摘要")+" · World Standards Engine";
   $("#skip").textContent=t("Skip to decision","跳到決策結果");
   $("#nav").innerHTML=`<span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>World Standards Engine</span>
-    <div class="row">${local ? `<a class="quiet button" href="decision.html?lang=${t("en","zh-Hant")}">${t("Other decisions","其他決策")}</a>` : ""}
-    ${document.documentElement.dataset.site?`<a class="quiet button" href="scope/${t("","?lang=zh-Hant")}">${t("Other reviews","其他審查")}</a>`:""}
+    <div class="row">${local || document.documentElement.dataset.site ?
+      `<a id="review-index" class="quiet button" href="reviews/${t("","zh-Hant.html")}">${t("All reviews","所有審查")}</a>` : ""}
     ${btn("lang",t("繁體中文","English"))}
     ${btn("work-toggle",t("Order details","訂單細節"),"primary")}</div>`;
   $("#intro").innerHTML=`<div><div class="eyebrow">${t("Apple · Public research","Apple · 公開研究")} &nbsp; / &nbsp; ${data.research.atlas.observed}</div>
@@ -85,6 +85,7 @@ function shell() {
     "各段連結有不同範圍。箭頭呈現跨時期及市場的可能移交，無法證明個別手機的完整保管鏈、企業參與或全面合規。")}</p>
     <p>${t("Lean evaluates scoped evidence and prerequisites. Python selects questions and computes freight. People confirm terms, sources and outcomes. This review never grants permission to act or publish.",
     "Lean 判讀特定範圍的佐證與前提，Python 選取問題並計算運輸。條款、來源及結果由人員確認。審查不授予執行或發布權限。")}</p>
+    ${document.documentElement.dataset.site?`<p><a href="scope/${t("","?lang=zh-Hant")}">${t("Scope 1 evidence review","範疇一佐證審查")} →</a></p>`:""}
     <p class="code">${document.documentElement.dataset.commit?`<a href="https://github.com/andydrewie/world-standards-engine/tree/${esc(document.documentElement.dataset.commit)}">${esc(document.documentElement.dataset.commit.slice(0,8))}</a> · `:""}${data.policy.version} · ${data.research.atlas.version} · ${t("Local setup","本機啟動")} ./scripts/review --decision · /chain.html</p>`;
 }
 function diagram() {

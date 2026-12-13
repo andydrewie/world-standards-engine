@@ -4,7 +4,7 @@
 
 輸入提案、相關承諾及附日期的佐證。主管先讀一頁摘要，團隊知道下一步由誰負責，稽核人員可追溯判讀依據，代理程式可重算結果。
 
-[**試用決策摘要**](https://andydrewie.github.io/world-standards-engine/?lang=zh-Hant) · [本機執行](#本機執行) · [代理程式指南](docs/EXECUTIVE.md#使用方式) · [English](README.md)
+[**試用決策摘要**](https://andydrewie.github.io/world-standards-engine/?lang=zh-Hant) · [選擇審查](https://andydrewie.github.io/world-standards-engine/reviews/zh-Hant.html) · [本機執行](#本機執行) · [代理程式指南](docs/EXECUTIVE.md#使用方式) · [English](README.md)
 
 **取得認可後，可以更換黏著劑嗎？** 這筆虛構訂單的 A2 已通過測試，但買方同意書只涵蓋 A1。**維持使用 A1，請客戶主管取得買方對 A2 的書面同意。**
 
@@ -26,7 +26,7 @@
 
 [報價案例](research/decision/apple/README.md)採用 Apple 公開的供應商規範及虛構交易條件。一萬件產品，每件成本增加 2 美元，前期另投入 1 萬美元。試算價格與接單機率的影響。**獲利再高，也無法補足佐證。** 當供應商撤回更新文件，WSE 只重啟相關用電審查，並保留過往紀錄。
 
-[下載六個版本](runs/decision/offer.json?raw=true) · [核對客戶條款](research/decision/apple/requirements.md) · [實際採購案例](research/decision/apple/procurement.md)
+[下載六個版本](runs/decision/offer-v2.json?raw=true) · [核對客戶條款](research/decision/apple/requirements.md) · [實際採購案例](research/decision/apple/procurement.md)
 
 ## 本機執行
 
@@ -36,7 +36,7 @@
 ./scripts/review --decision
 ~~~
 
-開啟[供應訂單](http://127.0.0.1:8765/chain.html?lang=zh-Hant)，選擇「訂單細節 → 新增審查」。也可另開終端機，直接重算已儲存的審查。
+開啟[本機審查清單](http://127.0.0.1:8765/reviews/zh-Hant.html)，可審查供應變更、客戶用電聲明、設備、設計資料、試運轉日期或範疇一佐證。新增訂單請選「訂單細節 → 新增審查」。離開前請儲存檔案，檔案未加密。也可直接執行下列指令，重算已存的訂單。
 
 ~~~sh
 ./scripts/review --brief supply runs/chain/change.json --view executive --format text --lang zh-Hant
@@ -44,16 +44,7 @@
 
 [四種檢視方式](docs/EXECUTIVE.md#使用方式) · [手機供應鏈圖](research/chain/README.md) · [客戶要求](research/decision/network/README.md)
 
-開啟[客戶審查](http://127.0.0.1:8765/decision.html?profile=buyer&lang=zh-Hant)，或[選擇其他決策](http://127.0.0.1:8765/decision.html?lang=zh-Hant)。可以從空白案件開始，或試用虛構範例。填入行動、日期、各項審閱結果和來源。修訂後可比較版本，匯出摘要及可重現的 JSON。匯出檔未加密，請妥善保管。
-
-| 決策 | 關鍵證據 | 等待期間的替代作法 |
-| --- | --- | --- |
-| 回覆客戶 | 客戶條款、生產範圍、合格電力與進度 | 說明缺口並確認改善計畫 |
-| 將新設備接入生產網路 | 隔離測試、實際安裝版本的完整性、復原驗證 | 獨立測試，安全時維持其他產線運作 |
-| 採用外部設計資料 | 逐項確認來源與授權，獨立查核草稿歷程 | 以已核准的資料重建 |
-| 採用新的試運轉期限 | 適用條件、有效核准、可行時程 | 維持原期限並驗證安全備案 |
-
-每項流程各有明確的檢查項目。系統依日期選取參考版本。團隊仍須確認適用要求和證據真實性。檢查通過後，請匯出資料並交由權責人員決定。[客戶審查規則](cases/decision/buyer.json) · [其他規則與版本](cases/decision/policy.json) · [操作說明](docs/DECISION.md)
+調整價格後，技術判讀可能維持不變。開啟[六版報價範例](runs/decision/offer-v2.json)，核對團隊審閱的版本。新版決策檔逐版連結，[舊版檔案](docs/DECISION_HISTORY.md)可查證的範圍較小。請保留可信副本。簽核前仍須由人員確認[買方條款](cases/decision/buyer.json)、[其他適用規則](cases/decision/policy.json)及佐證。[操作說明](docs/DECISION.md)
 
 **標準更新了嗎？** [比對 NIST 最新發布的目錄](docs/DECISION.md#has-the-equipment-standard-changed)，查出可能受影響的設備審查項目。v1.5.0 與 v1.6.0 版的檔案有變動，但本案對應的三段條文內容一致。
 
@@ -78,7 +69,7 @@
 
 ## 如果提早發現，是否值得投入？
 
-我們分別重建生產中斷、設計資料使用及工程期限三個案例。四名獨立 AI 審閱者只取得事前公開資料，案件名稱已隱去。各組都暫緩承諾。依事先訂定的標準，獨立 AI 評閱者給僅用公開資料組 **27/30**，加入 WSE 檢查的組別 **30/30**。差異在判斷理由與後續查核行動。上方六台設備測試則雙方均為 **18/18**。
+我們分別重建生產中斷、設計資料使用及工程期限三個案例。四名獨立 AI 審閱者只取得事前公開資料，案件名稱已隱去。各組都暫緩承諾。依事先訂定的標準，獨立 AI 評閱者給僅用公開資料組 **27/30**，加入 WSE 檢查的組別 **30/30**。差異在判斷理由與後續查核行動。下方六台設備測試則雙方均為 **18/18**。
 
 設備案例的事後公告指出，連線前漏了隔離程序。該事件列入營業成本的損失約 **新臺幣 25.96 億元**。若以此為單次損失，假設額外投入 100 萬元，須將事件發生機率降低 **0.038521 個百分點**才達損益平衡。公開資料無法估計實際降幅。另一案例中，即使全額避免罰鍰，仍無法回收假設的投入。
 
@@ -105,12 +96,7 @@
 
 [申報工作區](docs/SCOPE.md) 可匯入經驗證的 xBRL-JSON 聲明，與原始文件段落比對，匯出審閱封包及經驗證的 XBRL 報告。設備測試和合約保留原始來源。[線上範疇一範例](https://andydrewie.github.io/world-standards-engine/scope/?lang=zh-Hant) · [XBRL 格式](adapters/scope_xbrl/README.md)
 
-## 探索其他決策
-
-- [準備生產承諾](https://andydrewie.github.io/world-standards-engine/prepare/)，核對人力、客戶同意、資金和供水。
-- [審閱委員會提案](https://andydrewie.github.io/world-standards-engine/board/)或[瀏覽台灣案例](https://andydrewie.github.io/world-standards-engine/portfolio/)。
-- [測試用電成長](https://andydrewie.github.io/world-standards-engine/replay/#power)與不同排放係數的影響。
-- [重建 2018 年停產後的交貨決策](research/replay/continuity/README.md)或[重現其他歷史案例](docs/REPLAY.md)。
+**[選擇其他決策](https://andydrewie.github.io/world-standards-engine/reviews/zh-Hant.html)**，探索生產承諾、委員會提案、臺灣案例與歷史重建，包含 [2018 年停產事件](research/replay/continuity/README.md)。
 
 [全球願景](CHARTER.md)涵蓋法規、標準、合約和內部政策。[目前範圍](COVERAGE.md)從台灣特定案例開始。網站呈現預先計算的案例，新資料在本機審查。列名企業為公開資料研究對象，尚無企業參與、採用或可歸因節省的證據。請確認[來源使用權](docs/SOURCES.md)。專案授權條款尚未選定。
 

@@ -41,12 +41,14 @@ The denominator counts distinct **active checks**. A shared condition can affect
 
 ## Headless use
 
+[Choose a review](https://andydrewie.github.io/world-standards-engine/reviews/). For saved decision packets, inspect the [history integrity mode](DECISION_HISTORY.md) in the native replay. A brief describes the outcome. Its assessment digest alone cannot establish the order of earlier quotes.
+
 Install Python 3.12, Bash and [Elan](https://lean-lang.org/install/). Run these commands in the repository. The first call installs the pinned dependencies and builds the Lean evaluators. The brief command never starts the web server.
 
 ~~~sh
 ./scripts/review --brief supply runs/chain/change.json --view executive --format text
 ./scripts/review --brief supply - < runs/chain/change.json > brief.json
-./scripts/review --brief decision runs/decision/offer.json --view team --format text
+./scripts/review --brief decision runs/decision/offer-v2.json --view team --format text
 ./scripts/review --brief --describe
 ~~~
 

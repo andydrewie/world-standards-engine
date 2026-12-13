@@ -102,6 +102,83 @@ class SupplyBriefTests(unittest.TestCase):
                 for i in (0, 1):
                     self.assertIn(chain.CHECKS[check]["name"][i], brief["watch"][i])
 
+    def check_lot_hold(self, review, brief, key="material"):
+        # Executives, reviewers and the compact team export must all see the hold.
+        commitment = brief["commitments"][key]["alternative"]
+        self.assertEqual(commitment, review["actions"]["commitments"][key]["alternative"])
+        for en, zh in (brief["fallback"], commitment):
+            self.assertIn("Hold the affected material", en)
+            self.assertIn("暫緩使用受影響的材料", zh)
+            self.assertNotIn("Retain the qualified processor", en)
+            self.assertNotIn("維持原認可加工廠", zh)
+
+    def test_processor_switch_cannot_clear_a_lot_problem(self):
+        date = "2027-01-16"
+        for check in ("origin", "processor"):
+            for state, answer in (("no", "no"), ("withdrawn", "open")):
+                with self.subTest(check=check, state=state):
+                    step = dict(change("source"), cutoff=date, add=[event(check, state, date)])
+                    after = chain.review(self.base, step)
+                    brief = self.check_brief(after, answer)
+                    self.assertEqual(set(brief["proposalDelta"]), {"processor"})
+                    self.assertEqual(brief["primary"], check)
+                    if check == "origin" and state == "no":
+                        # Frozen native result before the guidance correction, main 7be10d0.
+                        self.assertEqual(brief["assessment"],
+                                         "089673fc421b9e5838b1cc6fcb4658b3b9f57a6aec7c13bcc7f9d5d2cdf32525")
+                    self.check_lot_hold(after, brief)
+                    self.assertIn("custody", brief["fallback"][0])
+                    self.assertIn("保管", brief["fallback"][1])
+                    if check == "origin":
+                        self.assertIn("origin", brief["fallback"][0])
+                        self.assertIn("來源", brief["fallback"][1])
+
+    def test_lot_hold_follows_selected_scope_and_cutoff(self):
+        # The estimate can require origin even when material is outside review.
+        case = dict(CASE, commitments=["delivery"])
+        start = chain.start(case, baseline())
+        date = "2027-01-16"
+        step = dict(baseline(), mode="custom", extra=["footprint"], cutoff=date,
+                    add=[event("origin", "no", date)])
+        expanded = chain.review(start["packet"], step)
+        brief = self.check_brief(expanded, "no", required="yes")
+        self.assertIn("material", brief["outside"])
+        self.assertFalse(brief["tasks"][0]["required"])
+        self.check_lot_hold(expanded, brief, "footprint")
+        earlier = chain.review(expanded["packet"], dict(step, cutoff="2027-01-15", add=[]))
+        old = self.check_brief(earlier, "yes")
+        self.assertTrue(old["historicalOnly"])
+        self.assertEqual(old["changes"]["closed"], [])
+        self.assertNotIn("Hold the affected material", old["fallback"][0])
+        restored = chain.review(earlier["packet"], dict(step, add=[]))
+        self.check_lot_hold(restored, self.check_brief(restored, "no", required="yes"), "footprint")
+        narrowed = chain.review(restored["packet"], dict(baseline(), cutoff=date, add=[]))
+        present = self.check_brief(narrowed, "yes")
+        self.assertEqual(present["changes"]["removed"], ["origin"])
+        self.assertNotIn("Hold the affected material", present["fallback"][0])
+
+    def test_missing_lot_records_hold_only_the_affected_checks(self):
+        for check, en, zh in (("origin", "origin", "來源"), ("processor", "custody", "保管鏈")):
+            with self.subTest(check=check):
+                step = baseline()
+                step["add"] = [record for record in step["add"] if record["check"] != check]
+                review = chain.start(CASE, step)
+                brief = self.check_brief(review, "open")
+                self.assertEqual([(t["id"], t["fit"]) for t in brief["tasks"]], [(check, "missing")])
+                self.check_lot_hold(review, brief)
+                self.assertIn(en, brief["fallback"][0])
+                self.assertIn(zh, brief["fallback"][1])
+
+    def test_concurrent_adverse_findings_preserve_the_lot_hold(self):
+        date = "2027-01-16"
+        added = [event(check, "no", date) for check in ("terms", "origin", "processor")]
+        after = chain.review(self.base, dict(change("source"), cutoff=date, add=added))
+        brief = self.check_brief(after, "no")
+        self.assertEqual(brief["primary"], "terms")
+        self.assertEqual({t["id"] for t in brief["tasks"] if t["state"] == "no"},
+                         {"terms", "origin", "processor"})
+        self.check_lot_hold(after, brief)
+
     def test_consent_cannot_clear_a_second_open_condition(self):
         date = "2027-01-16"
         step = dict(change("glue"), cutoff=date, add=[event("origin", "withdrawn", date)])
@@ -109,6 +186,7 @@ class SupplyBriefTests(unittest.TestCase):
         brief = self.check_brief(after, "no")
         self.assertEqual(brief["primary"], "consent")
         self.assertCountEqual([r["id"] for r in brief["tasks"]], ["origin", "consent"])
+        self.check_lot_hold(after, brief)
         self.assertNotIn("in production", brief["fallback"][0])
         self.assertNotIn("繼續使用", brief["fallback"][1])
         for i in (0, 1):

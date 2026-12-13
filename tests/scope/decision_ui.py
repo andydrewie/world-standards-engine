@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 from playwright.sync_api import expect, sync_playwright
 
 from tests.scope.check_ui import WAIT, shot, upload, workspace
-from wse.records import decode_json
+from wse.records import ROOT, canonical, decode_json, digest, load
 
 
 REVIEW = "review-required"
@@ -70,6 +70,9 @@ def check_archive(page, proposal, first, ref, suffix):
     packet = decode_json(saved)
     history = packet["history"]
     assert not packet["example"] and history[0]["digest"] == first["digest"]
+    assert packet["version"] == "decision-history/2"
+    assert packet["head"] == history[-1]["revision"]
+    assert history[-1]["previous"] == history[-2]["revision"]
     last = history[-1]["draft"]
     assert last["lowBps"] == 500 and last["highBps"] == 1250 and last["currency"] == "USD"
     assert last["records"][:-1] == history[-2]["draft"]["records"]
@@ -81,6 +84,7 @@ def check_archive(page, proposal, first, ref, suffix):
             path = Path(folder) / "review.json"
             path.write_bytes(saved)
             replay = decode_json(subprocess.check_output([sys.executable, "-m", "wse.decision", path]))
+        assert replay["historyIntegrity"]["head"] == packet["head"]
         assert replay["digest"] == history[-1]["digest"] and replay["status"] == BLOCKED
     brief = download(page, "#brief").decode()
     for value in (*proposal.values(), first["editionFrom"], ref, "USD"):
@@ -96,6 +100,17 @@ def check_archive(page, proposal, first, ref, suffix):
         upload(page, "#file", "changed.json", saved.replace(b"Tool 23", b"Tool 42", 1))
     assert rejected.value.status == 400
     expect(page.locator("#error")).to_be_visible(timeout=WAIT)
+    assert decode_json(download(page, "#save")) == packet
+
+    # Another file has a valid JSON checksum but a missing quote revision.
+    damaged = load(ROOT / "runs/decision/offer-v2.json")
+    damaged["history"].pop(3)
+    del damaged["checksum"]
+    damaged["checksum"] = digest(canonical(damaged))
+    with page.expect_response("**/api/decision-open") as rejected:
+        upload(page, "#file", "missing-quote.json", canonical(damaged))
+    assert rejected.value.status == 400
+    expect(page.locator("#error")).to_contain_text("修訂歷程" if suffix.startswith("zh") else "revision history")
     assert decode_json(download(page, "#save")) == packet
     page.reload()
     expect(page.locator("#proposal")).to_be_visible()
@@ -157,6 +172,7 @@ def exercise(context, root, lang, directory):
     expect(page.locator("#proposal")).to_be_visible()
     expect(page.locator("html")).to_have_attribute("lang", lang)
     suffix = f"{lang}-{page.viewport_size['width']}"
+    expect(page.locator("#all-reviews")).to_have_attribute("href", "./reviews/" + ("zh-Hant.html" if lang == "zh-Hant" else ""))
     assert page.locator("#proposal input").evaluate_all("els => els.every(e => !e.value)")
     expect(page.locator("#outcome")).to_have_count(0)
     shot(page, directory, "empty-" + suffix)

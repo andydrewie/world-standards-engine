@@ -9,7 +9,7 @@ const esc = value => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<"
 const pair = words => esc(Array.isArray(words) ? t(...words) : words);
 const buyer = () => selected === "buyer";
 let policy, selected = "equipment", example = false, revisions = [], baseline = 0;
-let busy = false, unsaved = false;
+let busy = false, unsaved = false, archive = null;
 const latest = () => revisions.at(-1);
 const profile = () => policy.profiles.find(p => p.id === selected);
 const identity = ["entity", "site", "object", "owner", "date", "cutoff"];
@@ -19,7 +19,7 @@ const bidInputs = ["units","price","unitCost","extraCost","premium","investment"
 const bidOutputs = ["baseContribution","offerContribution","incrementalNet","parityNet","ifLost",
   "requiredPremium","requiredWinPct","maxSpend"];
 const fields = {
-  entity: ["Legal entity", "法人名稱"], site: ["Site or team", "廠區或團隊"],
+  entity: ["Legal entity ID", "法人識別碼"], site: ["Site or team ID", "廠區或團隊識別碼"],
   owner: ["Decision owner", "決策負責人"], date: ["Action date", "預定執行日"],
   cutoff: ["Evidence cutoff", "證據截止日"], currency: ["Currency", "幣別"],
   exposure: ["Avoidable loss per event", "事件發生時可避免的損失"],
@@ -173,6 +173,7 @@ function masthead() {
   document.title = t("Decision review","決策審查");
   $("#bar").innerHTML = `<div class="name"><img src="mark.svg" width="34" height="34" alt="">${document.title}
       <span class="local">${icon("local")} ${t("Local only","僅限本機")}</span></div>
+    <a id="all-reviews" href="./reviews/${t("","zh-Hant.html")}">${t("All reviews","所有審查")}</a>
     ${latest() ? `<button id="new" class="quiet">${t("New","新提案")}</button>` : ""}
     <button id="open" class="quiet">${icon("open")}${t("Open JSON","開啟 JSON")}</button>
     ${latest() ? `<button id="save">${icon("save")}${t("Save JSON","儲存 JSON")}</button>` : ""}
@@ -201,11 +202,13 @@ function proposalForm(values = {}) {
   return `<form id="proposal" autocomplete="off">
     <h2 id="dialog-title">${latest() ? t("Revise proposal","修改提案") : t("Your proposal","你的提案")}</h2>
     ${buyer() && !latest() ? `<p class="sub">${buyerScope()}</p>` : ""}
+    ${!latest() ? `<p class="sub">${t("Use stable IDs and the exact version. Evidence for another entity, site, version or action date may no longer apply.",
+      "請使用固定識別碼並註明確切版本。其他法人、廠區、版本或執行日的佐證可能不適用。")}</p>` : ""}
     ${latest() ? `<p class="sub">${t("Existing records keep their original entity, site, scope and action date.",
       "既有紀錄會保留原法人、廠區、範圍與執行日。")}</p>` : ""}
     <div class="fields">
       ${input("object", values.object, {full:true, hint:hints[selected]})}
-      ${input("entity", values.entity, {hint:t("Registered name","登記名稱")})}
+      ${input("entity", values.entity, {hint:t("Registration number","法人登記號碼")})}
       ${input("site", values.site, {hint:buyer() ? t("All covered sites","全部相關廠區") : t("Location or project ID","地點或專案編號")})}
       ${input("owner", values.owner, {full:true, hint:t("Name the person responsible","填寫負責人姓名")})}
       ${input("date", values.date)}${input("cutoff", values.cutoff)}
@@ -471,6 +474,16 @@ function executive(brief) {
     watch:pair(brief.watch)
   };
 }
+function historyNotice() {
+  if (archive.version === policy.version) return t(
+    "Legacy file · Revisions are unlinked. Check the original file before relying on the sequence.",
+    "舊版檔案 · 歷次修訂未串連。引用修訂順序前，請比對原始檔案。");
+  if (archive.legacy) return t(
+    `Linked copy · The first ${archive.legacy.count} revisions came from an unlinked file. Verify the original sequence separately.`,
+    `已串連的副本 · 前 ${archive.legacy.count} 次修訂來自未串連的舊檔。請另行核對原始修訂順序。`);
+  return t("Linked revisions · Keep a trusted copy to detect replacement. Files are unsigned.",
+    "歷次修訂已串連 · 檔案未經簽署，請保留可信的備份以核對是否遭替換。");
+}
 function assessment() {
   const current = latest(), {result, draft} = current;
   const {brief} = result, summary = executive(brief);
@@ -478,6 +491,8 @@ function assessment() {
   desk.innerHTML = `${example ? `<p class="fiction"><strong>${t("Fictional example","虛構案例")}</strong>
     ${t("Add a dated reference to see how the decision changes. Choose New for your own proposal.",
       "加入附日期的引用資料，查看結果如何改變。請選「新提案」開始自己的審查。")}</p>` : ""}
+    ${archive.version === policy.version || archive.legacy ?
+      `<p id="legacy-warning" class="trace">${historyNotice()}</p>` : ""}
     <section class="summary" id="outcome" data-status="${esc(result.status)}"
       data-answer="${esc(brief.answer)}" data-assessment="${esc(result.digest)}">
       <div class="verdict">
@@ -531,6 +546,8 @@ function assessment() {
           <p class="note">${limits()}</p>
           ${buyer() ? `<p class="trace">${disclosure()}</p>` : ""}
           ${referenceList(result.standards)}
+          <p id="history-note" class="note">${historyNotice()}</p>
+          ${archive.head ? `<details><summary>${t("Revision history digest","修訂歷程雜湊值")}</summary><code>${esc(archive.head)}</code></details>` : ""}
           <details><summary>${t("Assessment digest","審查雜湊值")}</summary><code>${esc(result.digest)}</code></details>
         </section>
       </aside>
@@ -653,7 +670,9 @@ function renderBrief() {
   section(t("Scope and sources","範圍與來源"), [
     pair(profile().scope), edition(result.editionFrom),
     ...result.standards.map(s => `${pair(s.title)} · ${pair(s.role)}\n${esc(s.url)}`),
-    `${policyLabel()} · ${revisionName(revisions.length-1)} · ${esc(result.digest)}`
+    `${policyLabel()} · ${revisionName(revisions.length-1)} · ${esc(result.digest)}`,
+    historyNotice(),
+    `${archive.head ? t("Revision history digest","修訂歷程雜湊值") : t("Legacy checksum","舊檔校驗碼")} · ${esc(archive.head ?? archive.checksum)}`
   ]);
   if (draft.records.length) section(t("Record history","歷次紀錄"), draft.records.map(r => {
     return `${checkName(r.key)} · ${recordLine(r)}`;
@@ -680,15 +699,25 @@ async function checksum(body) {
   const digest = await crypto.subtle.digest("SHA-256", bytes);
   return [...new Uint8Array(digest)].map(n => n.toString(16).padStart(2,"0")).join("");
 }
-function workspace(entries) {
-  const history = entries.map(({draft,result}) => ({draft, digest:result.digest}));
-  return {version:policy.version, example, history};
+// Packet serialization only. On replay the service checks the links, all native
+// assessments, the original bindings and any imported legacy prefix.
+async function workspace(entries, fictional) {
+  const legacy = archive?.version === policy.version
+    ? {count:archive.history.length, checksum:archive.checksum} : archive?.legacy ?? null;
+  const version = policy.packetVersion;
+  const history = archive?.version === version ? archive.history.slice() : [];
+  let head = archive?.head ?? null;
+  for (const {draft,result} of entries.slice(history.length)) {
+    const revision = await checksum([version, policy.version, fictional, legacy, head, result.digest]);
+    history.push({draft, digest:result.digest, previous:head, revision});
+    head = revision;
+  }
+  const body = {version, policy:policy.version, example:fictional, legacy, history, head};
+  return {...body, checksum:await checksum(body)};
 }
 const maxBytes = 16 * 1024 * 1024;
-async function save() {
-  const body = workspace(revisions);
-  const packet = {...body, checksum:await checksum(body)};
-  download(`decision-${selected}-${revisions.length}.json`, JSON.stringify(packet), "application/json");
+function save() {
+  download(`decision-${selected}-${revisions.length}.json`, JSON.stringify(archive), "application/json");
   unsaved = false;
 }
 async function reopen(file) {
@@ -706,6 +735,7 @@ async function reopen(file) {
   // Replace the current workspace only after every earlier draft has replayed.
   selected = loaded[0].draft.profile;
   example = packet.example;
+  archive = packet;
   revisions = loaded;
   baseline = Math.max(0, revisions.length-2);
   unsaved = false;
@@ -729,10 +759,15 @@ async function assess(draft, fictional = false) {
     return;
   }
   const next = [...revisions, {draft,result}];
-  const json = JSON.stringify({...workspace(next), checksum:"0".repeat(64)});
+  const packet = await workspace(next, latest() ? example : fictional);
+  const json = JSON.stringify(packet);
   if (new Blob([json]).size > maxBytes) throw [
     "Another review would exceed 16 MiB. Save this file and start a new proposal.",
     "再新增一次審查將超過 16 MiB。請先儲存檔案，再開始新提案。"];
+  if (archive?.version === policy.version && !confirm(t(
+    "Add this revision to a linked copy? Keep the original file. Earlier revisions were unlinked.",
+    "要將此次修訂加入串連副本嗎？請保留原始檔案，先前的修訂未串連。"))) return;
+  archive = packet;
   if (!latest()) example = fictional;
   baseline = Math.max(0, revisions.length-1);
   revisions = next;
@@ -849,6 +884,7 @@ document.addEventListener("click", event => {
     case "new":
       if (!replaceAllowed()) break;
       revisions = [];
+      archive = null;
       unsaved = example = false;
       clearError();
       render();

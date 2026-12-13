@@ -5,8 +5,9 @@ import json
 
 from . import board, freight
 from .decision import shape, text
-from .portfolio import day, require
+from .portfolio import day
 from .records import ROOT, canonical, digest, index_unique, load
+from .review_errors import message, require
 from .service import evaluate
 
 RESEARCH = ROOT / "research/chain"
@@ -17,9 +18,9 @@ VERSION = POLICY["version"]
 POLICY_HASH = digest(canonical(POLICY))
 IDENTITY = "entity buyer site item order terms date market"
 COMPONENTS = "feed processor pack adhesive equipment route service"
-BAD = "Check the order, review fields and version. 請核對訂單、審查欄位與版本。"
-INVALID = "This history does not reproduce. Reopen an intact export. 紀錄無法重現，請開啟完整的匯出檔。"
-DATES = "Check dates against the policy date, cutoff and action date. 請核對政策日期、截止日與行動日。"
+BAD = ("Check the order, review fields and version.", "請核對訂單、審查欄位與版本。")
+INVALID = ("This history does not reproduce. Reopen an intact export.", "紀錄無法重現，請開啟完整的匯出檔。")
+DATES = ("Check dates against the policy date, cutoff and action date.", "請核對政策日期、截止日與行動日。")
 
 
 def sources():
@@ -28,7 +29,7 @@ def sources():
     needed = {k for row in CHECKS.values() for k in row["sources"]}
     require(needed == set(POLICY["sourceBindings"]) and all(
         k in items and digest(canonical(items[k])) == POLICY["sourceBindings"][k] for k in needed
-    ), "Source receipt changed. Verify the policy before replay. 來源紀錄已變更，請先核對政策。")
+    ), ("Source receipt changed. Verify the policy before replay.", "來源紀錄已變更，請先核對政策。"))
     return items
 
 
@@ -216,12 +217,36 @@ def review(packet, append=None):
     return report
 
 
-def fallback(key, changes, definition):
-    """Only propose isolation of a new lot when the lot actually changed."""
+def material_hold(gaps):
+    """A change of processor cannot resolve a gap attached to the lot."""
+    if "origin" in gaps:
+        if "processor" in gaps:
+            en, zh = "Verify its origin and custody.", "核實該批次的來源及保管鏈。"
+        else:
+            en, zh = "Verify its origin.", "核實該批次的來源。"
+    elif "processor" in gaps:
+        en, zh = "Confirm custody for this lot with a qualified processor.", "向合格加工廠確認該批次的保管鏈。"
+    else:
+        return None
+    if set(gaps) - {"origin", "processor"}:
+        en += " Resolve the other open checks too."
+        zh += "其餘未決項目也須處理。"
+    return ["Hold the affected material. " + en, "暫緩使用受影響的材料。" + zh]
+
+
+def fallback(key, changes, definition, gaps):
+    """Use the commitment's active gaps, even when only the estimate was selected."""
+    hold = material_hold(gaps)
+    if hold:
+        if key == "footprint":
+            return [hold[0] + " " + definition["alternative"][0], hold[1] + definition["alternative"][1]]
+        return hold
+    if key == "material" and "part" in gaps:
+        return ["Hold the affected material until component approval covers this lot.",
+                "確認零件認可涵蓋本批次前，暫緩使用受影響的材料。"]
+    if key == "material" and "terms" in gaps:
+        return ["Pause the commitment until the buyer confirms coverage.", "確認買方條款的適用範圍前，暫緩承諾。"]
     if key == "material" and "feed" not in changes:
-        if "processor" in changes:
-            return ["Retain the qualified processor while reviewing the proposed processor for this lot.",
-                    "維持原認可加工廠，另審查擬議加工廠是否適用於本批次。"]
         return ["Hold the affected material until its origin and custody are confirmed.",
                 "確認來源及保管紀錄前，暫緩使用受影響的材料。"]
     return definition["alternative"]
@@ -237,7 +262,7 @@ def action_list(case, step, result):
         active[key] = {field: row[field] for field in ("required", "evaluation", "triggeredBy", "gaps")}
         active[key]["name"] = PROMISES[key]["name"]
         if row["gaps"]:
-            active[key]["alternative"] = fallback(key, result["changes"], PROMISES[key])
+            active[key]["alternative"] = fallback(key, result["changes"], PROMISES[key], row["gaps"])
     fields = "id owner ask basis sources affects state fit".split()
     tasks = [{k: row[k] for k in fields} for row in result["requests"]]
     freight_delta = result["freight"]
@@ -277,7 +302,7 @@ def unpack(data):
     """Only replay inputs. Previously rendered conclusions cannot become evidence."""
     require(isinstance(data, dict), INVALID)
     require(data.get("version") not in ("supply-actions/1", "decision-brief/1"),
-            "Task list only. Open the saved review or full result. 此為工作清單，請開啟已儲存的審查或完整結果。")
+            ("Task list only. Open the saved review or full result.", "此為工作清單，請開啟已儲存的審查或完整結果。"))
     if "history" in data:
         # Older full exports did not include the derived action list.
         shape(data, "packet model sources ledger history limits" + (" actions" if "actions" in data else "")
@@ -304,14 +329,14 @@ def main():
         cli.error("Provide a review file or --catalog")
     try:
         data = unpack(load(args.file))
-    except ValueError as error:
-        cli.error(str(error))
-    if "checksum" in data:
-        data = {"packet":data}
-    if args.append:
-        shape(data, "packet")
-        data["step"] = load(args.append)
-    report = submit(data)
+        if "checksum" in data:
+            data = {"packet":data}
+        if args.append:
+            shape(data, "packet")
+            data["step"] = load(args.append)
+        report = submit(data)
+    except (ValueError, OSError, KeyError, TypeError, OverflowError, RecursionError) as error:
+        cli.error(" / ".join(message(error)))
     print(json.dumps(report["actions"] if args.actions else report, ensure_ascii=False, indent=2))
 
 

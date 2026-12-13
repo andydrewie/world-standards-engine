@@ -24,6 +24,10 @@ FLOOR_DB = -48
 SPEECH_FLOOR = .25
 # Published ADTS identities in before/records/decoded.json and mandarin/decoded.json.
 PREVIOUS_MIXES = {
+    # Partner budget cut before the B/C rejection cue (9de8a10).
+    "ca98d0d58b2091b43a10dc4ac9edc0eb857bd14ac2a4dafbd239cf33a478eab7",
+    "a6f72445347bf6358c4623ecd7585170bc8548e8128c5473b61ba3fe06af2626",
+
     "a1a08cda64c0198a66f6e54549e641a06bc8b8497e9de58b301a606212bc435d",
     "28524a6cad2f10b48d9c9d577ade725ee145bd16d6facdff3c8754bbc9c7e57d",
 }

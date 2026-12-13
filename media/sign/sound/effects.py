@@ -1,5 +1,7 @@
 """Rework the original foley. Continuous tension, a new evidence latch and the budget signature."""
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from mismatch import revise
 import sys
 
 import numpy as np
@@ -114,7 +116,10 @@ def render(source, destination):
     for hit in (25.50,26.45,27.45,42.35):
         bed *= (1+.13*rise(ZERO-hit+.09,.07)*(1-rise(ZERO-hit-.045,.26)))[:,None]
     output = (bed + band(take.x,39,15500)) * env(ZERO,.004,.46)[:,None]
-    write(destination, output, target=-28.5, ceiling=-7)
+    with TemporaryDirectory() as directory:
+        original = Path(directory)/"bed.flac"
+        write(original, output, target=-28.5, ceiling=-7)
+        revise(original, destination)
 
 
 if __name__ == '__main__':

@@ -52,7 +52,7 @@ python media/sign/check_readmes.py
 
 ## Make the film
 
-The [timed script](cues.json) and [titles](titles.py) use the [revised timeline](timeline.json). [Opening and signature](pen/return.cpp) and [the 20–21 December change](restore_scene/restore.cpp) replace four shots in both framings. The other nine use the original camera sources. The [new score and mix notes](sound/SCORE.md) cover the 11–13 second transition, dialogue sidechain and signature effects.
+The [timed script](cues.json) and [titles](titles.py) use the [revised timeline](timeline.json). [Opening and signature](pen/return.cpp) and [the 20–21 December change](restore_scene/restore.cpp) replace four shots in both framings. The other nine use the original camera sources. The [new score and mix notes](sound/SCORE.md) cover the 11–13 second transition, the two-note B/C mismatch cue, dialogue sidechain and signature effects.
 
 [English voice](en.flac) · [國語旁白](cmn.flac) · [Music](sound/music.flac) · [Effects](sound/foley.flac) · [English mix](sound/en.json) · [國語混音](sound/cmn.json)
 

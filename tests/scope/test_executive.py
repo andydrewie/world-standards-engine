@@ -1,7 +1,7 @@
 """Challenge the supply brief against the cases frozen in research/executive/acceptance.md."""
 import unittest
 
-from research.chain.scenarios import CASE, baseline, cases, event
+from research.chain.scenarios import CASE, baseline, cases, change, event
 from wse import chain
 from wse.brief import supply
 from wse.records import canonical, load
@@ -87,6 +87,33 @@ class SupplyBriefTests(unittest.TestCase):
         self.check_support(written["support"], 15, 1, 16)
         self.assertEqual(written["changes"]["closed"], ["consent"])
         self.assertEqual(written["previous"], tested["assessment"])
+
+    def test_later_adverse_record_takes_priority_over_the_product_change(self):
+        # Consent for A2 cannot dispose of a later defect in a different commitment.
+        date = "2027-01-16"
+        for check, promise in (("origin", "material"), ("power", "footprint"), ("pack", "fiber")):
+            with self.subTest(check=check):
+                step = dict(change("glue"), cutoff=date, add=[event(check, "no", date)])
+                after = chain.review(self.phone["written"]["packet"], step)
+                brief = self.check_brief(after, "no")
+                self.assertEqual(brief["primary"], check)
+                self.assertEqual(brief["fallback"], after["actions"]["commitments"][promise]["alternative"])
+                self.assertEqual(brief["changes"]["opened"], [check])
+                for i in (0, 1):
+                    self.assertIn(chain.CHECKS[check]["name"][i], brief["watch"][i])
+
+    def test_consent_cannot_clear_a_second_open_condition(self):
+        date = "2027-01-16"
+        step = dict(change("glue"), cutoff=date, add=[event("origin", "withdrawn", date)])
+        after = chain.review(self.phone["refused"]["packet"], step)
+        brief = self.check_brief(after, "no")
+        self.assertEqual(brief["primary"], "consent")
+        self.assertCountEqual([r["id"] for r in brief["tasks"]], ["origin", "consent"])
+        self.assertNotIn("in production", brief["fallback"][0])
+        self.assertNotIn("繼續使用", brief["fallback"][1])
+        for i in (0, 1):
+            self.assertIn(chain.CHECKS["consent"]["name"][i], brief["watch"][i])
+            self.assertIn(chain.CHECKS["origin"]["name"][i], brief["watch"][i])
 
     def test_extra_checks_cannot_overwrite_the_required_result(self):
         base = self.check_brief(self.phone["base"], "yes")

@@ -39,3 +39,9 @@ python -m tests.scope.public_brief --site NEW_SITE --zip candidate.zip
 `site-manifest.json` records the candidate source commit, prior source commit and artifact, standalone reader digest and new file inventory. Keep the separately printed archive digest for review. A different prior build can yield a different inventory. The ZIP itself is the artifact for review. Building it does not publish it.
 
 The checks establish software behavior with research examples. Executive comprehension, actual assignment of responsibility, commercial value, a complete set of applicable requirements and operational sign-off require independent evidence. The [source limits](../../docs/SOURCES.md) and [scope of the order](../../docs/CHAIN.md) remain in force.
+
+## Pre-publication correction · supplier fallback
+
+At [9f76136](https://github.com/andydrewie/world-standards-engine/tree/9f76136300ab5fa0df91ddb96f3c6aa139a77288), the change type could override the reason for a hold. A review of A2 with a subsequent adverse material-origin finding correctly returned No, but suggested keeping the adhesive in production. Relying on that suggestion could leave the material problem unaddressed. Discard that guidance and regenerate affected summaries from the full order. The original assessments, proofs and evidence remain available.
+
+In the [regression suite](../../tests/scope/test_executive.py), append a 16 January 2027 negative finding to the written-consent branch for material origin, manufacturing inventory or the packaging calculation. Separately append an origin withdrawal to the refusal branch. Four assertions failed across these ten test methods on the old projection. For each single failure the fallback must address the affected commitment. For the double hold both outstanding issues must remain visible. No summary may approve production.

@@ -1,6 +1,8 @@
 # 在你答應之前 · Before You Say Yes
 
-[國語橫式](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant&aspect=landscape&audio=cmn) · [國語直式](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant&aspect=portrait&audio=cmn) · [English](https://andydrewie.github.io/world-standards-engine/before/?audio=en) · [製作檔 ZIP](https://andydrewie.github.io/world-standards-engine/before/mandarin.zip)
+**Archived production record.** [Watch the current film and get the new files](../sign/README.md) · [觀看最新版](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant)。
+
+[國語橫式][lc] · [國語直式][pc] · [English](../before/README.md) · [製作檔 ZIP](https://raw.githubusercontent.com/andydrewie/world-standards-engine/4905f3f871513f091c53ccf5a96badf6bf586e03/before/mandarin.zip)
 
 **15 秒，看見合規缺口。** 客戶同意 B 版，提案卻是 C 版。預估成本上限調低，也補不了這份佐證。片中的 15 秒指觀眾在影片裡看見版本落差的時間。合規判斷仍取決於適用規定、合約內容與佐證。
 
@@ -17,7 +19,7 @@ The new performance follows the [same four assessments](../before/truth/README.m
 
 ## Rebuild
 
-The [combined ZIP](https://andydrewie.github.io/world-standards-engine/before/mandarin.zip) includes adjacent `before/` and `mandarin/` folders. From the latter, use the [original production dependencies](../before/README.md) and the [CJK fonts](fonts.sha256) in Debian fonts-noto-cjk. The script accepts a fresh working directory. To reuse original full-resolution camera negatives, supply their directory as an optional second argument.
+The [combined ZIP](https://raw.githubusercontent.com/andydrewie/world-standards-engine/4905f3f871513f091c53ccf5a96badf6bf586e03/before/mandarin.zip) includes adjacent `before/` and `mandarin/` folders. From the latter, use the [original production dependencies](../before/README.md) and the [CJK fonts](fonts.sha256) in Debian fonts-noto-cjk. The script accepts a fresh working directory. To reuse original full-resolution camera negatives, supply their directory as an optional second argument.
 
 ```sh
 sha256sum -c fonts.sha256
@@ -39,7 +41,7 @@ python3.12 voice.py record MODELS /tmp/wse-reads
 python3 voice.py assemble /tmp/wse-reads /tmp/new-voice.flac
 ```
 
-[lc]: https://andydrewie.github.io/world-standards-engine/before/landscape-cmn.mp4
-[ls]: https://andydrewie.github.io/world-standards-engine/before/landscape-cmn-zh-Hant.mp4
-[pc]: https://andydrewie.github.io/world-standards-engine/before/portrait-cmn.mp4
-[ps]: https://andydrewie.github.io/world-standards-engine/before/portrait-cmn-zh-Hant.mp4
+[lc]: https://raw.githubusercontent.com/andydrewie/world-standards-engine/4905f3f871513f091c53ccf5a96badf6bf586e03/before/landscape-cmn.mp4
+[ls]: https://raw.githubusercontent.com/andydrewie/world-standards-engine/4905f3f871513f091c53ccf5a96badf6bf586e03/before/landscape-cmn-zh-Hant.mp4
+[pc]: https://raw.githubusercontent.com/andydrewie/world-standards-engine/4905f3f871513f091c53ccf5a96badf6bf586e03/before/portrait-cmn.mp4
+[ps]: https://raw.githubusercontent.com/andydrewie/world-standards-engine/4905f3f871513f091c53ccf5a96badf6bf586e03/before/portrait-cmn-zh-Hant.mp4

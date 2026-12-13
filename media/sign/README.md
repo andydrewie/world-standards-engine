@@ -1,0 +1,93 @@
+# Before You Say Yes · 在你答應之前
+
+**What got the budget signed?** The team found a gap of just one letter, then had to account for four days. Follow a proposed production change from a budget hold to a signature.
+
+**預算為何能核准？** 一個字母、四天落差，讓這條產線的預算從暫緩到簽准，經過五次審查。看看哪份佐證改變了結果，哪些判斷依然成立。
+
+[▶ English](https://andydrewie.github.io/world-standards-engine/before/) · [▶ 國語版](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant) · [Two-page brief · 雙語決策摘要](paper/decision.pdf) · [Production ZIP](https://andydrewie.github.io/world-standards-engine/before/sign.zip)
+
+## Download the film · 下載影片
+
+Every file runs 59.400 seconds at 30 fps. Clean masters keep the rendered lettering and story titles. The sharing copies include the indicated captions on the picture. Narration is synthetic.
+
+| Voice · 旁白 | Captions · 字幕 | 1920 × 1080 橫式 | 1080 × 1920 直式 |
+| --- | --- | --- | --- |
+| English | English | [MP4][le] | [MP4][pe] |
+| 國語 | 繁體中文 | [MP4][lt] | [MP4][pt] |
+| English | 繁體中文 | [MP4][lz] | [MP4][pz] |
+| English | Clean | [MP4][l] | [MP4][p] |
+| 國語 | 無字幕 | [MP4][lc] | [MP4][pc] |
+
+[English VTT](en.vtt) · [SRT](en.srt)　[國語 VTT](cmn.vtt) · [SRT](cmn.srt)　[英語配繁中 VTT](zh-Hant.vtt) · [SRT](zh-Hant.srt)　[Wide poster](../before/posters/landscape.jpg) · [Vertical poster](../before/posters/portrait.jpg)
+
+## Five reviews
+
+LINE-07 is a fictional proposal to fund a packaging line in Taiwan. These are scenario dates in December 2026. A public filing supplies one reported fact. The proposal, terms, cost estimates, records, judgments and signature are simulated. No company participation is implied.
+
+| Review | What changes | What the team can conclude |
+| --- | --- | --- |
+| 12 Dec | The buyer approved B. The partner proposes C. | There is no matching consent on file. Put the budget on hold. |
+| 13 Dec | The upper estimate falls from NT$760m to NT$710m. | A lower estimate leaves the consent gap open. It establishes no savings. |
+| 14 Dec | The buyer accepts C. | Only the partner plan qualifies. The conditional choice still calls for a backup test slot. |
+| 20 Dec | A record supporting the deadline extension is withdrawn. | The 4 Feb water recovery test is four days past 31 Jan. Can the team still rely on 10 Feb? One finding reopens. The other 71 stand. |
+| 21 Dec | Replacement evidence supports the same 10 Feb deadline. | Only the deadline finding changes. The partner plan qualifies again. A person signs the partner budget. |
+
+**The signature covers the budget alone.** The engine retains the need for board review and the open backup test slot due 10 January 2027. The signature is the filmmaker’s illustration of a human decision. There is no execution grant, completed condition or paid invoice in the record.
+
+**片中的簽名只核准協力方案預算。** 董事會仍須複審，製程負責人也須在 2027 年 1 月 10 日前確認備用測試時段。啟動生產或撥款須另行授權。片中日期屬模擬情境。
+
+The [original four reviews](../before/truth/README.md) pin the engine at [215845ad](https://github.com/andydrewie/world-standards-engine/tree/215845ad3c02b6d6a3ef14c1d5210d9608c983d0). The [fifth review](restore.json) adds one scoped attestation. [Replay code](restore.py) checks the original chain, compares all 72 findings and reproduces 14 and 20 Dec with the later evidence present. A record about **11 Feb** fails the scope check. The date remains unresolved in that control.
+
+* The buyer condition follows a simulated contract. People determine which requirements apply and whether a source can be trusted. The industrial landscape illustrates the [wider ambition](../../CHARTER.md).
+* A retained XBRL processor extract supplies consolidated assets at 31 Dec 2025. The 0.01% planning limit is an assumption. Funding needs its own evidence. The [original issuer check](../before/truth/issuer-check.json) is separate from this replay.
+* Lean evaluates modeled requirements and checks [specific properties](../before/truth/proofs.txt). Arelle validates the five transformed WSE reports during replay. Python binds evidence, calculates dates and costs, orders eligible plans and preserves the review history. Neither authenticates the documents.
+
+With the [engine setup](../../docs/REPOSITORY_SETUP.md) and both Lean executables built, run from the repository root. Use a new output directory.
+
+~~~sh
+PYTHONPATH=. python media/sign/restore.py --out /tmp/line07-reviews
+python media/sign/verify.py
+python media/sign/check_readmes.py
+~~~
+
+## Make the film
+
+The [timed script](cues.json) and [titles](titles.py) use the [revised timeline](timeline.json). [Opening and signature](pen/return.cpp) and [the 20–21 December change](restore_scene/restore.cpp) replace four shots in both framings. The other nine use the original camera sources. The [new score and mix notes](sound/SCORE.md) cover the 11–13 second transition, dialogue sidechain and signature effects.
+
+[English voice](en.flac) · [國語旁白](cmn.flac) · [Music](sound/music.flac) · [Effects](sound/foley.flac) · [English mix](sound/en.json) · [國語混音](sound/cmn.json)
+
+Use Linux with Bash, GCC 14 and OpenMP, Python 3.13, NumPy, SciPy, Pillow, FFmpeg and ffprobe 7.1 with x264, libass and WebP, and the Noto core and CJK fonts. See the [reference build](../before/README.md#edit-and-reproduce). Allow several GB of working space. From this folder in the repository or the extracted production ZIP, run the following with a fresh destination. Optionally pass an original full-resolution negative directory as the second argument.
+
+~~~sh
+bash render.sh /tmp/line07-signed
+python3 preview.py /tmp/line07-signed/output /tmp/line07-github
+~~~
+
+The script mixes retained stems, renders the two cameras, composes, captions and decodes all ten cuts. Encoding can vary by platform. [Released hashes](dist.json) and [decoder measurements](decoded.json) identify this build. The [preview manifest](previews.json) ties the four GitHub previews to their captioned releases. The silent animated previews play inside compatible GitHub clients. Open the player for sound, controls and selectable subtitles.
+
+Stock Kokoro voices use [am_michael](../before/records/RIGHTS.md) and [zm_010](../mandarin/README.md#narration-sources). No voice cloning or model weights are included. [English takes](read_en.py) and [placement](place_en.py) use the same v1 model files as the original. [Mandarin takes](read_cmn.py) use the [timed phonemes](read.json). Rights and attribution for the fonts, terrain, prior effects and source material follow the original records. No general project license is granted by the film package.
+
+## Publish and check
+
+From a checkout of the exact source commit, provide the Pages tree at [4905f3f8](https://github.com/andydrewie/world-standards-engine/tree/4905f3f871513f091c53ccf5a96badf6bf586e03), the verified releases and a new output path. Use Python 3.12 with the project dependencies, Playwright and H.264-capable Chromium. The [brief builder](paper/build.py) also uses Chromium.
+
+~~~sh
+python media/sign/stage.py /path/to/previous-pages /path/to/releases /tmp/line07-site "$(git rev-parse HEAD)"
+python media/sign/playback.py /tmp/line07-site
+python media/sign/home_test.py /tmp/line07-site
+~~~
+
+The [site manifest](https://andydrewie.github.io/world-standards-engine/site-manifest.json) maps deployed bytes to source. The [player manifest](https://andydrewie.github.io/world-standards-engine/before/release.json) lists delivery files. Browser and media checks are machine tests. Human audience and physical device tests remain unmeasured.
+
+[Earlier English cut](../before/README.md) · [前一版國語配音](../mandarin/README.md) · [One Change](https://andydrewie.github.io/world-standards-engine/film/)
+
+[l]: https://andydrewie.github.io/world-standards-engine/before/landscape.mp4
+[le]: https://andydrewie.github.io/world-standards-engine/before/landscape-en.mp4
+[lz]: https://andydrewie.github.io/world-standards-engine/before/landscape-zh-Hant.mp4
+[lc]: https://andydrewie.github.io/world-standards-engine/before/landscape-cmn.mp4
+[lt]: https://andydrewie.github.io/world-standards-engine/before/landscape-cmn-zh-Hant.mp4
+[p]: https://andydrewie.github.io/world-standards-engine/before/portrait.mp4
+[pe]: https://andydrewie.github.io/world-standards-engine/before/portrait-en.mp4
+[pz]: https://andydrewie.github.io/world-standards-engine/before/portrait-zh-Hant.mp4
+[pc]: https://andydrewie.github.io/world-standards-engine/before/portrait-cmn.mp4
+[pt]: https://andydrewie.github.io/world-standards-engine/before/portrait-cmn-zh-Hant.mp4

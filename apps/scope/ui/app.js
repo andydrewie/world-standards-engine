@@ -100,7 +100,8 @@ function routeLegacy(){
 }
 function chrome(){
   document.documentElement.lang=lang();
-  const title=t("Scope 1 evidence review","範疇一排放佐證審查");
+  const title=local?t("Scope 1 evidence review","範疇一排放佐證審查"):
+    t("Does the Scope 1 opinion cover every site?","範疇一查證意見涵蓋所有廠址嗎？");
   document.title = title+" · World Standards Engine";
   $("#skip").textContent = t("Skip to review","前往審查");
   $("#lang").textContent = t("繁體中文","English");
@@ -111,17 +112,17 @@ function chrome(){
   const links=[
     ["prepare/","Can we start production?","可以開始投產嗎？"],
     ["board/","What must the committee decide?","委員會須審議哪些事項？"],
-    ["replay/","Could a past decision have changed?","過往的決定有機會改變嗎？"],
-    ["replay/#power","Can electricity use grow?","如何因應用電成長？"],
+    ["replay/","What was public at the time?","當時有哪些公開資料？"],
+    ["replay/#power","Can power use grow as emissions fall?","用電增加，排放能下降嗎？"],
     ["replay/#dividends","Do distributions reconcile?","股利分派金額一致嗎？"],
     [local || embedded?"#2330-tool-review":"portfolio/","Which requirements apply? · Taiwan 20","哪些要求適用？ · 臺灣 20 家企業"]
   ];
-  $("#research").innerHTML=`<summary>${t("Other questions","其他決策")} ${icon("down")}</summary>
+  $("#research").innerHTML=`<summary>${t("Other cases","其他案例")} ${icon("down")}</summary>
     <nav>${links.map(([path,en,zh])=>external(site+path.replace(/(#.*)?$/,query+"$1"),t(en,zh))).join("")}</nav>`;
   $("#intro").innerHTML=`<div><h1>${title}</h1><p>${local ?
     t("Compare an assertion with reviewed passages and prepare a brief.","核對聲明與文件段落，製作審查摘要。"):
-    t("Compare two documents with a reported claim. Only the local workspace accepts new inputs.","用兩份文件核對一筆排放聲明。僅本機工作區可輸入新資料。")}</p></div>
-    ${local?"":`<details class="launch"><summary>${t("Review my evidence","審查我的佐證")} ${icon("go")}</summary>
+    t("The tonnes match. Add one site and the answer changes. Compare two documents here, or review your own evidence locally.","排放量相同，多一處廠址就會改變結論。在此比對兩份文件，或在本機審查自己的佐證。")}</p></div>
+    ${local?"":`<details class="launch"><summary>${t("Use my documents locally","在本機審查文件")} ${icon("go")}</summary>
     <div><strong>${t("Start on your computer","在自己的電腦上啟動")}</strong>
     <p>${t("In the reviewed checkout run","進入已審查的專案目錄並執行")} <code>./scripts/review</code></p>
     <p>${t("Bring a permitted document and the exact claim. New input stays local.","備妥有權使用的文件與待查聲明。輸入資料留在本機。")}</p>
@@ -165,7 +166,7 @@ function fullClaim(draft){
     [t("Input","輸入"),draft.xbrl?t("Validated WSE xBRL-JSON","已驗證的 WSE xBRL-JSON"):t("Declared assertion","指定的聲明")]])}</details>`;
 }
 function revisions(){
-  const stories = [["Wider population","擴大母體"],["Correct to Annex A","改為附錄 A"],["Withdraw opinion","撤回意見"]];
+  const stories = [["Add one site","增列一處廠址"],["Correct to Annex A","改為附錄 A"],["Withdraw opinion","撤回意見"]];
   return `<section class="versions" aria-label="${t("Review history","審查歷程")}">${packet.versions.map(({n,draft},i)=>
     `<button data-revision="${n}" aria-pressed="${n===selected}">
       <span>${String(n).padStart(2,"0")}</span>${local ? esc(draft.target.cutoff):pair(stories[i])}</button>`).join("")}</section>`;
@@ -271,9 +272,9 @@ function download(label,id,format){
 }
 function story(){
   const guides=[
-    ["The extra site is outside Annex A. Try the narrower request.","新增的場址不在附錄 A 內。請試試縮小母體範圍。"],
-    ["Annex A matches. The right to rely still needs review.","附錄 A 已吻合，信賴權限仍待審查。"],
-    ["After withdrawal, report assurance cannot replace a direct opinion.","模擬撤回後，報告書確信無法取代直接查證意見。"]
+    ["Annex A omits the extra site. Obtain evidence for it or narrow the claim to the listed sites.","附錄 A 未列入新增的廠址。請補齊該廠址的佐證，或將聲明限於附錄所列範圍。"],
+    ["The claim now matches Annex A. Check whether the intended user may rely on the opinion.","聲明範圍已與附錄 A 一致。仍須確認預定使用者能否依據這份意見採取行動。"],
+    ["The direct opinion was withdrawn in this simulation. The report assurance does not cover direct verification of this claim.","本次模擬撤回了直接查證意見。報告書確信未涵蓋這筆聲明的直接查證。"]
   ];
   return `<p class="guide" role="status">${pair(guides[selected-1])}</p>`;
 }
@@ -281,7 +282,7 @@ function renderResult(active){
   const version=packet.versions[selected-1];
   const {draft,result,hash}=version;
   if(!result.candidates.some(c=>c.id===candidateId)) candidateId=result.candidates[0].id;
-  $("#work").innerHTML=`${!local ? `<div class="stage-caption"><strong>${t("Try a change","試著調整")}</strong>
+  $("#work").innerHTML=`${!local ? `<div class="stage-caption"><strong>${t("Compare revisions","比較版本")}</strong>
     <span>${t("TSMC · Public evidence with simulated scope changes and withdrawal","台積電 · 公開佐證，範圍調整與撤回為模擬情境")}</span></div>`:""}
     ${draftChanged?`<p class="alarm">${t("Saved results only. Your draft changes have not been evaluated.","此處顯示已存結果。目前草稿變更尚未評估。")}</p>`:""}
     ${revisions()}${claimCard(draft.target)}${local?"":story()}
@@ -289,7 +290,7 @@ function renderResult(active){
     ${changed(version)}
     <div class="extras">${fullClaim(draft)}${policy()}</div>
     ${comparison(version)}
-    <section class="outputs"><h2>${t("Take this review with you","匯出本次審查")} · ${selected}</h2>
+    <section class="outputs"><h2>${t("Download this review","下載本次審查")} · ${selected}</h2>
     <div class="row">${download(t("Review brief","審查摘要"),"brief",lang())}
     ${download(t("Packet · JSON","審查資料包 · JSON"),"packet","json")}
     ${download(t("WSE XBRL · ZIP","WSE XBRL · ZIP"),"xbrl","zip")}</div>

@@ -1,0 +1,125 @@
+/* A cover for the public reader. The brief retains its own print stylesheet. */
+@media screen {
+  :root {
+    --paper:#faf8f2; --ink:#102c2e; --pine:#0b3638; --teal:#0b625b;
+    --fade:#445d59; --rule:#cbd1c8; --accent:#b9461d;
+    --serif:Georgia,"Liberation Serif","Noto Serif CJK TC",serif;
+  }
+  .top,.frame { box-sizing:border-box }
+  header.top { background:transparent;border:0 }
+  #nav { border-bottom:1px solid #9bada6;min-height:68px;gap:8px;padding:9px 0 }
+  #nav .brand { font-size:clamp(1.1rem,1.8vw,1.4rem);font-weight:600;letter-spacing:-.035em }
+  #nav .row { width:auto;gap:clamp(12px,2vw,28px) }
+  #nav .row > :is(button,a) { min-height:44px;font-size:.91rem;border:0;border-radius:0;background:none;padding:0;color:var(--pine) }
+  #nav .row > *:hover,#opening a:hover { text-decoration:underline;text-underline-offset:.3em }
+  #nav #lang { color:var(--accent) }
+  #nav .mark { border-radius:6px }
+  #opening { --headline:#0c3032; --gold:#ffd094 }
+  .invitation,#bridge {
+    display:grid;grid-template-columns:1.2fr 1fr;align-items:center;
+    gap:clamp(1.2rem,5vw,5rem);padding-block:clamp(1.5rem,3.5vh,3rem)
+  }
+  #sign-title { color:var(--headline);font-size:clamp(3.7rem,7.3vw,6.1rem);font-weight:400;
+    letter-spacing:-.055em;line-height:.9;margin:0;max-width:none;text-wrap:initial }
+  #sign-title > span,#bridge h2 span { display:block }
+  #sign-title em { font-weight:400;color:var(--accent) }
+  .invitation p,#bridge p { font-size:clamp(1.05rem,1.48vw,1.26rem);line-height:1.45;letter-spacing:-.016em;text-wrap:pretty }
+  :lang(zh-Hant) #sign-title { font-size:clamp(3.2rem,5.9vw,5rem);letter-spacing:-.03em;line-height:1.13;word-spacing:-.25em }
+  :lang(zh-Hant) #sign-title em { font-style:normal }
+  :lang(zh-Hant) .invitation p,:lang(zh-Hant) #bridge p { letter-spacing:.02em;line-height:1.68 }
+  #try-brief { display:inline-flex;align-items:center;gap:.65rem;min-height:44px;color:var(--ink);
+    font-size:1rem;font-weight:650;line-height:1.3;text-decoration:none;margin-top:.6rem }
+  #try-brief span:last-child { color:var(--accent);font-size:1.4rem;line-height:1 }
+  #feature { margin:0 }
+  .projection { position:relative;background:#051e20;box-shadow:0 9px 27px #102c2e12 }
+  #feature-film,#film-still img { display:block;aspect-ratio:16/9;width:100%;height:auto }
+  #feature[data-aspect=portrait] #feature-film { aspect-ratio:9/16 }
+  #feature-film:fullscreen { width:100%;height:100%;object-fit:contain }
+  #start-film { border:0;background:none;color:var(--paper);position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:flex-start;gap:14px;
+    padding:0 0 0 5.1%;width:100%;height:100%;border-radius:0;
+    font-size:clamp(1rem,2vw,1.35rem);letter-spacing:-.015em }
+  .play-label { display:flex;align-items:center;gap:.8em;position:relative;top:25% }
+  #start-film .duration { font:500 .8em/1.2 var(--mono);color:var(--gold) }
+  #start-film:hover .play-icon { background:white;transform:scale(1.07) }
+  .play-icon {
+    width:clamp(50px,6vw,76px);aspect-ratio:1;display:grid;place-items:center;
+    background:var(--gold);border-radius:50%;transition:transform .25s ease;
+  }
+  .play-icon::before { content:"";width:30%;height:34%;background:#0b3032;
+    clip-path:polygon(0 0,100% 50%,0 100%);margin-left:6% }
+  #feature figcaption { min-height:64px;display:flex;align-items:center;justify-content:space-between;
+    font-size:.925rem;color:var(--fade);border-bottom:1px solid var(--rule);gap:1rem }
+  #film-name { margin-right:1rem;color:var(--ink) }
+  #watch-before { display:inline-flex;align-items:center;min-height:44px;color:var(--teal);font-weight:600;text-decoration:none }
+  #film-error { padding:.8rem 0;color:var(--accent) }
+  #film-still { display:block }
+  #film-still span { display:block;padding:12px 6.4%;position:absolute;bottom:12%;color:var(--gold);font-weight:600 }
+  #bridge { padding-block:clamp(2rem,5vw,4rem);border-bottom:2px solid var(--pine) }
+  #bridge h2 { margin:0;font-size:clamp(1.8rem,3.8vw,3rem);font-weight:400;line-height:1.06;letter-spacing:-.035em }
+  :lang(zh-Hant) #bridge h2 { line-height:1.28;letter-spacing:.02em }
+  #bridge p { font-size:clamp(1rem,1.5vw,1.125rem) }
+  #executive #question { font-weight:500 }
+  .brief-grid,.basis,.banner,#inspector > .lead { border-radius:4px }
+  .brief-grid,.banner,#inspector > .lead { background:#0c3436 }
+  .basis { background:#eeeee4 }
+  .brief-tools a { margin-left:0 }
+  #executive details summary,#library summary { color:var(--pine) }
+  #executive .switchbar button { border-radius:4px }
+  #decision .question { border-color:var(--rule) }
+  #decision .question h3,#exercise h2,#intro h2 { color:var(--pine) }
+  #exercise h2,#intro h2 { font-weight:500 }
+}
+@media screen and (max-width:900px) {
+  .invitation,#bridge { gap:1.25rem;grid-template-columns:1fr 1fr }
+  #sign-title { font-size:clamp(3rem,7.2vw,4rem) }
+  #try-brief { margin-top:.15rem }
+}
+@media screen and (max-width:740px) {
+  .invitation,#bridge { grid-template-columns:1fr;gap:.9rem }
+  .invitation { padding:1.25rem 0 .7rem }
+  #sign-title { font-size:clamp(3rem,13vw,4.3rem);line-height:.95;max-width:none }
+  .invitation p { font-size:1.03rem;line-height:1.4 }
+  :lang(zh-Hant) .invitation p { font-size:1rem;line-height:1.57 }
+  :lang(zh-Hant) #sign-title { font-size:clamp(2.4rem,10.6vw,3rem) }
+  #nav { min-height:60px;padding:6px 0 }
+  #nav .row { gap:.95rem }
+  #nav .row > :is(button,a) { font-size:.85rem }
+  #nav .brand { font-size:1.12rem;gap:7px }
+  #try-brief { font-size:.95rem }
+  #feature figcaption { min-height:76px;font-size:.8rem;gap:5px }
+  #feature figcaption strong,#feature figcaption span { display:block }
+  #film-name { margin:0 }
+  #watch-before { text-align:right;justify-content:flex-end;max-width:42% }
+  #bridge { padding-block:1.6rem }
+  #bridge h2 { font-size:clamp(1.65rem,7.4vw,2.35rem) }
+  #bridge p { font-size:1rem }
+  :lang(zh-Hant) #executive #question { font-size:clamp(1.35rem,6.65vw,2.3rem);line-height:1.22;letter-spacing:0 }
+  .brief-tools > * { min-width:0 }
+}
+@media screen and (max-width:640px) and (orientation:portrait) {
+  #feature[data-aspect=portrait] #start-film { padding:0;justify-content:center }
+  #feature[data-aspect=portrait] .play-label { top:-12.5%;background:#071f22ef;
+    padding:.36rem 1rem .36rem .36rem;border-radius:4rem;box-shadow:0 3px 16px #0003 }
+  #feature[data-aspect=portrait] .play-icon { width:40px }
+}
+@media screen and (max-width:380px) {
+  #nav .mark { display:none }
+  #nav .row { gap:10px }
+  #nav .brand { font-size:1rem }
+  #nav .row > :is(button,a) { font-size:.78rem }
+  .invitation p { font-size:.98rem }
+  #feature figcaption { font-size:.75rem }
+}
+@media screen and (min-width:901px) and (max-height:845px) {
+  #sign-title { font-size:clamp(3.8rem,9vh,4.25rem) }
+  .invitation { padding-block:1.25rem }
+  .invitation p { font-size:1.08rem }
+  #try-brief { margin-top:.1rem }
+  #nav { min-height:60px;padding-block:5px }
+  .play-label { top:21% }
+  .play-icon { width:58px }
+}
+@media print {
+  #opening { display:none!important }
+}

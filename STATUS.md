@@ -6,13 +6,17 @@
 
 Use `./scripts/review --decision` for the local index. The current release corrects material holds, links new decision histories and protects private keys in error responses. Keep older files and their trusted checksums. See [migration](docs/DECISION_HISTORY.md) before updating an existing record.
 
-[Before You Say Yes · 59.4 seconds](https://andydrewie.github.io/world-standards-engine/before/) · [Mandarin production files](media/mandarin/README.md) · [國語版《在你答應之前》](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant) · [Film, methods and verification](media/before/README.md) · [LINE-07 replay](media/before/truth/README.md)
+### Before You Say Yes · 在你答應之前
+
+A buyer approves B while a team proposes C. The film opens on a budget hold and ends with a human approval for the partner budget alone. The [fifth review](media/sign/README.md#five-reviews) restores support for the test deadline and preserves the earlier four assessments. This edition updates the film and the bilingual site, including the six task readers.
+
+[English](https://andydrewie.github.io/world-standards-engine/before/) · [國語版](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant) · [Brief](media/sign/paper/decision.pdf) · [Film, site build and verification](media/sign/README.md) · [LINE-07 replay](media/sign/README.md#five-reviews)
 
 [One Change · 60 seconds](https://andydrewie.github.io/world-standards-engine/film/) · [觀看繁體字幕版](https://andydrewie.github.io/world-standards-engine/film/?lang=zh-Hant) · [Production sources and verification](media/film/README.md)
 
 ## Decision brief · research release
 
-[Open the decision brief](https://andydrewie.github.io/world-standards-engine/) · [繁體中文](https://andydrewie.github.io/world-standards-engine/?lang=zh-Hant) · [Use your own order](docs/EXECUTIVE.md#review-your-own-order) · [Download the prepared reader](runs/chain/phone.html?raw=true) · [Agent JSON](runs/chain/brief.json) · [Frozen gates](research/executive/acceptance.md) · [Verification](research/executive/README.md) · [Queue](research/executive/queue.json) · [PR and current checks](https://github.com/andydrewie/world-standards-engine/pull/9)
+[Open the decision brief](https://andydrewie.github.io/world-standards-engine/) · [繁體中文](https://andydrewie.github.io/world-standards-engine/?lang=zh-Hant) · [Use your own order](docs/EXECUTIVE.md#review-your-own-order) · [Download the prepared reader](runs/chain/phone.html?raw=true) · [Agent JSON](runs/chain/brief.json) · [Frozen gates](research/executive/acceptance.md) · [Verification](research/executive/README.md) · [Queue](research/executive/queue.json) · [Decision brief release checks](https://github.com/andydrewie/world-standards-engine/pull/9)
 
 The order, energy bid, equipment, design and trial date reviews share an executive answer, accountable next step, supporting records and machine-readable handoff. A count cannot measure decision quality. Human authority remains separate. The public site presents prepared examples. Fresh reviews run locally.
 

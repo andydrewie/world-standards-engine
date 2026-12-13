@@ -22,6 +22,7 @@ from playwright.sync_api import expect, sync_playwright
 
 
 HERE = Path(__file__).resolve().parent
+PACKAGE = "mandarin"
 PUBLIC = "https://andydrewie.github.io/world-standards-engine/before/"
 # Keep the original player test runnable against its own release. Its byte-range
 # server and source references also ship in the combined production archive.
@@ -135,8 +136,8 @@ def check_downloads(page, base, shape, cues):
     expect(links.first).to_be_visible()
     names = links.evaluate_all("links => links.map(a => a.getAttribute('href'))")
     assert sorted(names) == sorted(FILES), names
-    expect(page.locator("#mandarin-package[download]")).to_have_attribute("href", "mandarin.zip")
-    assert page.request.head(base + "mandarin.zip").ok
+    expect(page.locator(f"#{PACKAGE}-package[download]")).to_have_attribute("href", f"{PACKAGE}.zip")
+    assert page.request.head(base + f"{PACKAGE}.zip").ok
     check_width(page)
     for track, rows in cues.items():
         for fmt in ("vtt", "srt"):

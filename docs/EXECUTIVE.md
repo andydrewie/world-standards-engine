@@ -1,6 +1,8 @@
 # The decision brief · 決策摘要
 
-**Can the proposal go forward for human review?** Check the proposed change, the evidence cutoff and the first action. If the buyer has refused A2, keep the qualified adhesive and take a revised proposal back to that buyer. The packaging calculation still holds. Its weight boundary excludes adhesive. The buyer’s [change requirement](../research/chain/product.md) has a different boundary.
+**What would change the answer?** The buyer refused the new adhesive. Keep the qualified version and return to the buyer with a revised proposal. The packaging weight calculation still stands because it excludes adhesives. The [product specification](../research/chain/product.md) covers them. The same material can sit outside one calculation and trigger a separate approval.
+
+The brief gives the decision maker a next step. The work list assigns it. The audit view links each finding to its evidence. The agent view carries the same answer into another system.
 
 [Try the example](https://andydrewie.github.io/world-standards-engine/) · [Download the prepared reader](../runs/chain/phone.html?raw=true) · [Machine-readable brief](../runs/chain/brief.json) · [Replay input](../runs/chain/change.json) · [Verification](../research/executive/README.md) · [使用方式](#使用方式)
 

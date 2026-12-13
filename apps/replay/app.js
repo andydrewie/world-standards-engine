@@ -9,7 +9,7 @@ const l = pair => pair[Number(zh)];
 const esc = x => String(x).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll('"',"&quot;");
 const fmt = (n,d=0) => n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct = (a,b) => (b>a?"+":"")+fmt(100*(b/a-1),2)+"%";
-const pages = {replay:["Decision replay","決策回放"],cost:["Cost test","成本試算"],power:["More power","用電成長"],dividends:["Company ledger","公司紀錄"]};
+const pages = {replay:["Decision replay","決策回放"],cost:["Break-even","損益兩平"],power:["Power & emissions","用電與排放"],dividends:["Distributions","股利分派"]};
 const labels = {"ready-within-assessed-scope":["Supported in scope","範圍內有佐證"],"review-required":["Needs review","待審查"],"blocked-under-assessed-rules":["Fails this check","未通過此項查核"]};
 const states = {yes:["Supported","有佐證"],no:["Contrary evidence","有反證"],conflict:["Conflict","互相衝突"],unknown:["Unverified","未核實"]};
 const kinds = {signal:["Signal","線索"],action:["Disclosed action","已揭露行動"],outcome:["Outcome","結果"],correction:["Revision","更新"]};
@@ -44,7 +44,7 @@ function chrome(page){
   $("#lang").textContent=t("繁體中文","English");
   $("nav").innerHTML=Object.entries(pages).map(([id,title])=>`<a href="#${id}" ${id===page?'aria-current="page"':""}>${l(title)}</a>`).join("");
   $("footer").innerHTML=`<div>${t("Public research · No issuer participation or authority to act established.","公開研究 · 未證實企業參與，無執行授權。")}</div>
-  <div>${navLink(root+"docs/REPLAY.md",t("Method & limits","方法及限制"))} · ${navLink(root+"research/replay/trial/README.md",t("Run a blind review","盲測方法"))} · <a href="../prepare/?lang=${zh?"zh-Hant":"en"}">${t("Prepare a proposal","準備提案")} →</a></div>`;
+  <div>${navLink(root+"docs/REPLAY.md",t("Method & limits","方法及限制"))} · ${navLink(root+"research/replay/trial/README.md",t("Run a blind review","盲測方法"))} · <a href="../prepare/?lang=${zh?"zh-Hant":"en"}">${t("Review a production plan","審查投產方案")} →</a></div>`;
 }
 const note = (label,content) => `<div class="note"><strong>${label}</strong> ${content}</div>`;
 const stamp = (k,title,subtitle) => `<section class="cover"><div class="kicker">${k}</div><h1>${title}</h1><p>${subtitle}</p></section>`;
@@ -70,7 +70,7 @@ function choices(doc, c, after){
       <div class="row"><span class="badge ${a.status}">${l(labels[a.status])}</span><span class="initial">0${i+1}</span></div>
       <h3>${esc(l(a.label))}</h3><ul>${fields}</ul>
       ${after?(chosen?`<strong>${t("Your earlier choice","原先選擇")} · ${call.date}</strong>`:""):
-      `<button data-pick="${a.id}" aria-pressed="${chosen}">${chosen?t("My choice","我的選擇")+" · "+call.date:t("Choose for rehearsal","模擬選擇")}</button>`}</article>`;
+      `<button data-pick="${a.id}" aria-pressed="${chosen}">${chosen?t("My choice","我的選擇")+" · "+call.date:t("Try this choice","模擬選擇此方案")}</button>`}</article>`;
   }).join("");
 }
 function replay(doc,c,file,review){
@@ -85,17 +85,17 @@ function replay(doc,c,file,review){
   const first = newest.find(r=>r.kind==="action" && r.known===newest[0].known) || newest[0];
   const evidence = first?esc(l(first.note)):t("No admissible observation yet. Ask for a dated primary record.","目前沒有可採用的紀錄，請索取有日期的一手資料。");
   const cross = c.id==="tsmc-recovery"?"cost":["tsmc-power","umc-growth","mailiao"].includes(c.id)?"power":null;
-  host.innerHTML=`<div class="bar"><label for="case">${t("Choose a decision","選擇決策")}</label>
+  host.innerHTML=`<div class="bar"><label for="case">${t("Replay a decision","選擇歷史案例")}</label>
     <select id="case">${catalog.map(e=>`<option value="${e.id}" ${e.id===c.id?"selected":""}>${l(e.company)} · ${l(e.title)}</option>`).join("")}</select>
     <a class="download" download href="${file}">↓ ${t("Dated record","當日紀錄")} JSON</a></div>
-    <section class="hero"><div class="heroText"><div class="kicker"><i></i> ${l(c.company)} &nbsp; / &nbsp; ${after?t("Later review","事後查核"):t("Public reconstruction","公開資料重建")}</div>
+    <section class="hero"><div class="heroText"><div class="kicker"><i></i> ${l(c.company)} &nbsp; / &nbsp; ${after?t("Later review","事後查核"):t("Public record at the time","當時的公開紀錄")}</div>
     <h1>${l(c.title)}</h1><p>${evidence}</p>${first?navLink(first.source,t("Open primary record","查看原始文件")):""}</div>
-    <div class="time">${yearRing()}<div class="date">${dates(doc.cutoff)}</div><div class="kicker">${t("Public evidence cutoff","公開證據截至")}</div></div></section>
+    <div class="time">${yearRing()}<div class="date">${dates(doc.cutoff)}</div><div class="kicker">${t("Public evidence cutoff","公開佐證截止日")}</div></div></section>
     <div class="controls"><div class="group">${button("prev","← "+t("Back","上一步"),false,i===0)}
     <select id="date" aria-label="${t("Evidence cutoff","證據截止日")}">${c.dates.map(d=>`<option value="${d}" ${doc.cutoff===d?"selected":""}>${d}${d===c.entry?" · "+t("Start","起點"):""}</option>`).join("")}</select>
-    ${button("next",t("Next date","下一期")+" →",false,end)}</div>
-    ${button("jump",end?t("Rewind to start","回到起點"):t("Reveal later evidence","揭開後續證據")+" →",true)}</div>
-    <div class="sectionHead"><h2>${after?t("What changed?","什麼改變了？"):t("What would you do?","你會怎麼做？")}</h2>
+    ${button("next",t("Next date","下一個日期")+" →",false,end)}</div>
+    ${button("jump",end?t("Rewind to start","回到起點"):t("See later evidence","查看後續佐證")+" →",true)}</div>
+    <div class="sectionHead"><h2>${after?t("Would you decide differently?","你會改變決定嗎？"):t("What would you do on this date?","只看當時的資料，你會怎麼做？")}</h2>
     <span>${t("Hypothetical choices · Limited checks · No authorization","假設選項 · 有限查核 · 不構成授權")}</span></div>
     ${review?note(t("What a team could change","團隊可考慮的調整"),esc(l(review))):""}
     ${after&&original?note(t("Your choice","先前選擇"),esc(l(original.label))+" · "+call.date+" · "+l(labels[call.status])+" → "+l(labels[original.status])):""}
@@ -137,7 +137,7 @@ const dataLink = (file, obj) => {
 };
 function cost(d){
   host.innerHTML=stamp(t("TSMC  /  Q3 2018  /  Hindsight","台積電  /  2018 第三季  /  事後分析"),
-    t("What would prevention have to save?","要避免多少損失才划算？"),
+    t("When would prevention pay for itself?","要避免多少損失才能回本？"),
     t("TSMC recorded NT$2,596,046,000 in consolidated cost of revenue. Test a control installed before the interruption. Changing a delivery promise afterwards cannot erase a cost already incurred.","台積電在合併營業成本認列新臺幣 2,596,046,000 元的損失。此處測試事前防護措施。事後改交期無法消除已發生的成本。"))+
   `<div class="split"><section class="panel">
    <h2>${t("Your assumptions","你的假設")}</h2><p>${t("How much additional loss could the control have prevented beyond existing safeguards? Include implementation and delay in the same window.","既有防護之外還可避免多少損失？請計入同期間的導入與延誤成本。")}</p>
@@ -182,8 +182,8 @@ function power(d){
   const base=Math.round(1000*Number(f["2023"].kgCO2ePerKWh));
   const reference=Math.round(1000*Number(f["2024"].kgCO2ePerKWh));
   host.innerHTML=stamp(t("Electricity  /  FY2024 → FY2025","用電  /  2024 → 2025"),
-    t("More power. What happens to emissions?","用電成長，排放如何變化？"),
-    t("Hold service constant or grow it. Compare electricity, absolute tonnes and the method of accounting separately. These two companies illustrate different trajectories.","維持或提升服務量，分開比較用電、排放總量及計算方法。這兩家公司呈現不同軌跡。"))+
+    t("Can electricity use rise as emissions fall?","用電增加，排放能下降嗎？"),
+    t("Compare each company with its own prior year. Then test how much the emissions factor must fall to offset a growing load.","先看各家公司與前一年的差異，再試算排放係數要降多少，才能抵銷用電成長的影響。"))+
    `<div class="split"><section class="panel"><div class="kicker">${t("UMC · parent","聯電 · 母公司")}</div>
    <h2>${t("More electricity, fewer reported tonnes","用電增加，申報排放下降")}</h2>
    ${pair(t("Electricity","用電量"),...totals,"MWh")}
@@ -232,7 +232,7 @@ function ledger(rows){
   const names=new Map(rows.map(r=>[r.code,t(r.name,r.shortZh)]));
   const n=rows.filter(r=>r.residual!==0).length;
   host.innerHTML=stamp(t("TWSE  /  "+names.size+" issuers  /  "+observed.tableDate,"證交所  /  "+names.size+" 家公司  /  "+observed.tableDate),
-    t("Can treasury explain the cash?","財務能核對現金分派嗎？"),
+    t("Why don’t the cash totals match?","股利分派總額為什麼對不上？"),
     t("Across "+rows.length+" distribution decisions, "+n+" differences appear if we read only the ordinary cash field. Check preferred shares and capital surplus before raising a warning.",rows.length+" 筆分派決議中，只看普通股現金欄會出現 "+n+" 筆差額。發出警示前，先核對特別股及資本公積。"))+
     `<div class="bar"><select id="issuer" aria-label="${t("Issuer","公司")}"><option value="">${t("All companies","所有公司")}</option>
       ${[...names].map(([code,name])=>`<option value="${code}">${code} · ${esc(name)}</option>`).join("")}</select>

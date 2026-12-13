@@ -38,7 +38,8 @@ const repo = "https://github.com/andydrewie/world-standards-engine";
 function translate(){
   document.documentElement.lang = t("en","zh-Hant");
   $("lang").textContent=t("繁體中文","English");
-  $("catalogTitle").textContent=t("Decision library","決策案例庫");
+  document.querySelector(".skip").textContent=t("Skip to assessment","跳至評估結果");
+  $("catalogTitle").textContent=t("Find a decision","尋找決策案例");
   $("coverage").textContent=t("Coverage","涵蓋範圍");
   $("search").placeholder=t("Find an issuer or decision","搜尋公司、代號或決策");
   $("search").setAttribute("aria-label",$("search").placeholder);
@@ -47,7 +48,7 @@ function translate(){
       "僅供情境研究。發行人公開資訊無法證實同意、廠區就緒或行動授權。");
   $("credit").textContent=t("Selected fields and WSE mappings","選取欄位與 WSE 對應資料");
   const filter=$("family").value;
-  $("family").innerHTML=option("",["All families","全部類別"])+Object.entries(family).map(([key,pair])=>option(key,pair)).join("");
+  $("family").innerHTML=option("",["All decision types","全部決策類別"])+Object.entries(family).map(([key,pair])=>option(key,pair)).join("");
   $("family").value=family[filter]?filter:"";
   browse($("library").classList.contains("open"));
   library();
@@ -123,23 +124,23 @@ function render(){
   $("app").innerHTML=
    '<section class="hero"><div class="eyebrow">'+txt(current.name)+' &nbsp; / &nbsp; '+esc(org.code)+' &nbsp; · &nbsp; '+txt(family[d.family])+'</div>'+
    '<h1>'+title+'</h1><div class="line">'+badge(r.status)+'<span>'+t("Simulation · 15 Jan 2027","模擬行動日 · 2027 年 1 月 15 日")+'</span></div></section>'+
-   '<section class="box"><div class="between"><h2>'+t("What changes the decision?","哪些證據改變決策？")+'</h2><span class="minor">'+t("Select an evidence date","選取證據截止日")+'</span></div>'+
-   '<div class="results">'+titles+'</div><div class="side"><label for="challenge">'+t("Test another assumption","調整模擬假設")+'</label>'+
+   '<section class="box"><div class="between"><h2>'+t("Does the decision still hold?","原本的判斷還成立嗎？")+'</h2><span class="minor">'+t("Choose a date to compare the evidence","選擇日期，比對當時的佐證")+'</span></div>'+
+   '<div class="results">'+titles+'</div><div class="side"><label for="challenge">'+t("What if a record changes?","如果佐證有變動呢？")+'</label>'+
    '<select id="challenge">'+catalog.challenges.map(k=>option(k,challenges[k])).join("")+'</select></div>'+
-   (override!=="none"?'<p class="take">'+t("Synthetic override applies to all three dates. Reset to dated evidence to inspect the original chain.","假設情境套用於三個日期。請切回當日證據以檢視原始紀錄。")+'</p>':'')+'</section>'+
+   (override!=="none"?'<p class="take">'+t("This hypothetical change applies to all three dates. Select “Use dated evidence” to return to the original records.","此假設變動套用於三個日期。選擇「採用當日證據」可回到原始紀錄。")+'</p>':'')+'</section>'+
    '<section class="pair"><article class="box"><div class="eyebrow">'+t("Proposed action","擬議行動")+'</div><h3>'+txt(d.proposal)+'</h3>'+
    '<p>'+t("Required evidence","必要證據")+' · '+txt(d.control)+'</p><p>'+badge(control.evaluation)+'</p>'+
    '<p class="minor">'+controlNote+'</p></article>'+
    '<article class="box"><div class="eyebrow">'+t("Alternative","備選方案")+'</div><h3>'+txt(d.fallback)+'</h3>'+
    '<p>'+badge(alts.get("fallback").status)+'</p><p>'+ (ok ?
      t("Both choices meet these checks. Choosing between them requires a preference or cost policy.","兩方案均符合所列條件，仍需依偏好或成本政策取捨。"):
-     t("Only the non-committing plan is eligible under these checks.","依目前評估，僅不作承諾的備選方案可行。"))+'</p></article></section>'+
+     t("Only the alternative passes these checks. It leaves the commitment open.","只有備選方案通過這些查核，可暫緩承諾。"))+'</p></article></section>'+
    '<section class="box record"><h2>'+t("Public evidence","公開證據")+'</h2>'+
    '<p class="scope">'+esc(org.nameZh)+' · '+esc(org.businessId)+'</p><p>'+txt(d.scope)+'</p>'+
    '<p class="minor">'+t("The figures are public. The comparisons are research assumptions.","數據取自公開資料，比較條件為研究假設。")+'</p>'+
    d.screens.map((s,n)=>trace(s,r.case.observations[n],r.tests[n],n+1,findings)).join("")+'</section>'+
    '<section class="box record"><h2>'+t("Decision basis","判斷依據")+'</h2><p>'+txt(d.authority)+'</p><p>'+txt(d.interpretation)+'</p>'+advisory+
-   '<div class="take"><p><b>'+txt(d.owner)+'</b> · '+t("If evidence needs resolution","如須補正證據")+'</p><p>'+txt(d.next)+'</p></div>'+
+   '<div class="take"><p><b>'+txt(d.owner)+'</b> · '+t("Next step if evidence is missing","若缺少佐證，下一步")+'</p><p>'+txt(d.next)+'</p></div>'+
    '<p><b>'+t("Assumptions","假設")+'</b> · '+txt(d.assumptions)+'</p><p><b>'+t("Outside this review","評估範圍外")+'</b> · '+txt(d.limit)+'</p>'+
    '<details class="basis"><summary>'+t("Rule, evaluator and verification","規則、判定與驗證")+'</summary>'+
    '<p><code>'+esc(control.interpretationId)+' · '+esc(control.reason)+' · '+esc(r.control.fit)+'</code></p>'+

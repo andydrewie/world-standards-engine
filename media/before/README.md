@@ -1,6 +1,8 @@
 # Before You Say Yes · 在你答應之前
 
-[Watch in landscape](https://andydrewie.github.io/world-standards-engine/before/?aspect=landscape) · [Portrait](https://andydrewie.github.io/world-standards-engine/before/?aspect=portrait) · [繁體中文字幕](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant) · [Download editable sources and sound](https://andydrewie.github.io/world-standards-engine/before/source.zip)
+**Archived production record.** [Watch the current film and get the new files](../sign/README.md) · [觀看最新版](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant)。
+
+[Watch in landscape][l] · [Portrait][p] · [繁體中文字幕][lz] · [Download editable sources and sound](https://raw.githubusercontent.com/andydrewie/world-standards-engine/4905f3f871513f091c53ccf5a96badf6bf586e03/before/source.zip)
 
 A pen hangs over an installation budget. The paper folds out into the world behind it. The price falls, but the buyer agreed to a different revision. Once the right consent arrives, evidence for a deadline extension disappears. Which question has to go back to the team?
 
@@ -21,7 +23,7 @@ All six have English audio. The clean masters retain story typography. [English 
 
 * [Direction and shot notes](edit/DIRECTION.md) · [Frame ranges](edit/cut.json) · [Final timed script](edit/voice.json) · [Recorded starts and ends at 48 kHz](audio/read-times.json)
 * [Narration](sound/voice.flac) · [Score](sound/music.flac) · [Effects](sound/foley.flac) · [Music, cue design and mix](sound/SCORE.md)
-* [Verification](records/CHECKS.md) · [Rights and credits](records/RIGHTS.md) · [Release manifest](https://andydrewie.github.io/world-standards-engine/before/release.json)
+* [Verification](records/CHECKS.md) · [Rights and credits](records/RIGHTS.md) · [Release manifest](https://raw.githubusercontent.com/andydrewie/world-standards-engine/4905f3f871513f091c53ccf5a96badf6bf586e03/before/release.json)
 
 From this folder or the extracted ZIP, run on Linux with Bash, GCC 14.2 (C++17 and OpenMP), FFmpeg/ffprobe 7.1.5 with libx264 and libass, fonts-noto-core and fonts-noto-cjk, Python 3.13.5, Pillow 11.1.0, NumPy 2.2.4 and SciPy 1.15.3. The production machine used four CPU threads. Allow several GB of working space. The film rebuild needs neither a GPU, a hosted model nor access to an issuer filing.
 
@@ -43,11 +45,11 @@ python3 look.py /tmp/line07-camera terrain 0 0 153 270 1 0 1 /tmp/fold.mp4
 
 For an isolated change, use `python3 edit/rush.py CAMERA NEW_CACHE 1080 1 --both --shot GATE REOPEN`. The rush tool reuses existing clips by name. Replace the corresponding clips in a copy of the negative before conforming. The repository includes [proxies, contact sheets and editorial tests](https://github.com/andydrewie/world-standards-engine/tree/main/media/before/previews) separately from the source ZIP.
 
-[l]: https://andydrewie.github.io/world-standards-engine/before/landscape.mp4
-[le]: https://andydrewie.github.io/world-standards-engine/before/landscape-en.mp4
-[lz]: https://andydrewie.github.io/world-standards-engine/before/landscape-zh-Hant.mp4
-[lj]: https://andydrewie.github.io/world-standards-engine/before/landscape.jpg
-[p]: https://andydrewie.github.io/world-standards-engine/before/portrait.mp4
-[pe]: https://andydrewie.github.io/world-standards-engine/before/portrait-en.mp4
-[pz]: https://andydrewie.github.io/world-standards-engine/before/portrait-zh-Hant.mp4
-[pj]: https://andydrewie.github.io/world-standards-engine/before/portrait.jpg
+[l]: https://raw.githubusercontent.com/andydrewie/world-standards-engine/4905f3f871513f091c53ccf5a96badf6bf586e03/before/landscape.mp4
+[le]: https://raw.githubusercontent.com/andydrewie/world-standards-engine/4905f3f871513f091c53ccf5a96badf6bf586e03/before/landscape-en.mp4
+[lz]: https://raw.githubusercontent.com/andydrewie/world-standards-engine/4905f3f871513f091c53ccf5a96badf6bf586e03/before/landscape-zh-Hant.mp4
+[lj]: https://raw.githubusercontent.com/andydrewie/world-standards-engine/4905f3f871513f091c53ccf5a96badf6bf586e03/before/landscape.jpg
+[p]: https://raw.githubusercontent.com/andydrewie/world-standards-engine/4905f3f871513f091c53ccf5a96badf6bf586e03/before/portrait.mp4
+[pe]: https://raw.githubusercontent.com/andydrewie/world-standards-engine/4905f3f871513f091c53ccf5a96badf6bf586e03/before/portrait-en.mp4
+[pz]: https://raw.githubusercontent.com/andydrewie/world-standards-engine/4905f3f871513f091c53ccf5a96badf6bf586e03/before/portrait-zh-Hant.mp4
+[pj]: https://raw.githubusercontent.com/andydrewie/world-standards-engine/4905f3f871513f091c53ccf5a96badf6bf586e03/before/portrait.jpg

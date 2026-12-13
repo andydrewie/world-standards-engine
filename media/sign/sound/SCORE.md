@@ -1,6 +1,6 @@
 # Carry the Line
 
-The continuous score in G for *Before You Say Yes*, the illustrative budget approval edition. B–A–D–G on piano leads the pen into the world of the order. Bowed strings and mallets pick up speed on the operating floor. The pulse continues through the buyer revision mismatch. At 42.35 s one upper note moves from E to E-flat as the extension evidence is pulled. At 46.85 s a brass latch seats as fresh evidence supports the revised deadline. The opening phrase returns when the human decision maker signs the budget approval. The music ends on G6/9.
+The continuous score in G for *Before You Say Yes*, the illustrative budget approval edition. B–A–D–G on piano leads the pen into the world of the order. Bowed strings and mallets pick up speed on the operating floor. The pulse continues through the buyer revision mismatch. When the buyer accepts C, a soft pair of ascending notes answers the earlier falling alarm. At 42.35 s one upper note moves from E to E-flat as the extension evidence is pulled. At 46.85 s a brass latch seats beneath a quieter return of the two notes as fresh evidence supports the revised deadline. The opening phrase returns when the human decision maker signs the budget approval. The music ends on G6/9.
 
 The instruments use synthesized string modes, detuned oscillators, tuned percussion, noise and stereo room responses. The physical effects adapt the earlier film’s original foley. Added metal tension carries over the revision cut. The paper rustle recedes beneath the fresh evidence cue. The pen now touches down at 50.00 s, pauses after the name and draws a last stroke at 52.10–52.47 s. The previous pen roll is removed. The retained voices are separate generated performances.
 
@@ -30,14 +30,16 @@ Use the regenerated paths in the mix command to test a new edit. The retained st
 
 ## When B and C fail to fit
 
-At 12.51 s two pitches rise and stop a semitone apart. Six increasingly close clicks lead into the split. At 14.234 and 14.400 s a short falling pair of notes marks the mismatch. The motor sound and the falling tones share the mechanical character of the order. The previous broad scrape drops by 20.9 dB at the centre of the cue. The music and both narration stems stay unchanged.
+At 12.51 s two pitches rise and stop a semitone apart. Six increasingly close clicks lead into the split. At 14.234 and 14.400 s a short falling pair of notes marks the mismatch. The motor sound and the falling tones share the mechanical character of the order. The previous broad scrape drops by 20.9 dB at the centre of the cue. The music continues under the rejection.
 
-[The effect](mismatch.py) is part of the normal stem build above. The [picture comparison](pictures.json) records the identical H.264 payloads in this release and the earlier signed cut. To reproduce just the audio change in a full checkout, supply the ten previous MP4s and six subtitle files at [7adc9ea6](https://github.com/andydrewie/world-standards-engine/tree/7adc9ea6cf35372f9f341c2193c3b9c82fa82bac/before), plus the two new WAV mixes. Use a new destination.
+[The effect](mismatch.py) is part of the normal stem build above. The [picture comparison](pictures.json) documents the earlier mismatch edit [1fa6b71](https://github.com/andydrewie/world-standards-engine/tree/1fa6b715bb507c9c5481db2dd4b22c6886587614/media/sign). Its original [audio-only recut](recut.py) kept the image stream unchanged. Use the [current film build](../render.sh) to reproduce the new picture and sound together.
 
-~~~sh
-python3 recut.py /path/to/previous/before /tmp/sign-audio /tmp/sign-recut
-python3 audition.py /tmp/sign-recut
-python3 ../check.py /tmp/sign-recut
-~~~
+## Hearing what changed
 
-The cue check measures a 105 ms window near each tone after decoding the actual AAC mix to mono. It uses a Hann window and a ±20 Hz band at each onset. The old mixes fail the −34 dB spectral threshold on both notes. The [new measurements](tones.json) cover all ten files. These signal checks complement listening to the dialogue in each language.
+The [reply](release.py) reverses the rejection’s B–D pitch order, moving up from D5 to B5. The first note lands at 36.830 s and the second at 37.060 s. Two closely tuned modes and a quieter lower octave give each strike a rounded attack and brief decay. The same pair returns about 5 dB softer at 46.830 and 47.060 s.
+
+The build adds the reply after the mismatch pass. The two edits to the effects stem are confined to 36.830–37.787 s and 46.830–47.787 s. All other decoded samples, including the B/C alarm, stay identical. The complete mixes are then mastered separately for each language.
+
+## Check the six notes in the exported videos
+
+Run `python3 audition.py /tmp/line07-signed/output` here to regenerate the [measurements](tones.json). The check decodes the mono fold-down of each cut. It measures the strongest frequency within 20 Hz of each expected pitch in a 105 ms Hann window. Values are in dB relative to a full-scale sample, using the FFT magnitude divided by window length. A low reading flags a possible missing cue. Other instruments can share a pitch, so this check complements listening.

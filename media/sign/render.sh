@@ -10,10 +10,10 @@ for lang in en cmn; do
 done
 mkdir "$work/negative"
 if [[ -n ${2:-} ]]; then
-  # Reuse first-cut negatives, replacing the commitment and evidence scenes.
+  # Reuse first-cut negatives, replacing the commitment, shift and evidence scenes.
   for movie in "$(realpath "$2")"/*.mkv; do
     case "$(basename "$movie")" in
-      NIB*|FOLD*|RETURN*|REOPEN*) continue ;;
+      NIB*|FOLD*|RETURN*|REOPEN*|GRID*) continue ;;
       *) ln -s "$movie" "$work/negative/" ;;
     esac
   done
@@ -24,12 +24,13 @@ else
     python3 terrain/mesh.py terrain/island.bin
     bash build.sh "$work/camera" -DPOSTER
     python3 edit/rush.py "$work/camera" "$work/negative" 1080 1 --both --shot \
-      WAFER GRID PORT BREAK WATER PRICE FACT GATE END
+      WAFER PORT BREAK WATER PRICE FACT GATE END
   )
 fi
+bash crew/render.sh "$work/crew"
 bash pen/render.sh "$work/pen"
 bash restore_scene/render.sh "$work/reopen"
-ln -s "$work"/pen/negative/*.mkv "$work"/reopen/negative/*.mkv "$work/negative/"
+ln -s "$work"/crew/negative/*.mkv "$work"/pen/negative/*.mkv "$work"/reopen/negative/*.mkv "$work/negative/"
 python3 film.py "$work/negative" "$work" "$work/output"
 python3 check.py "$work/output" > "$work/decoded.json"
 echo "Verified ten cuts and six subtitle files under $work/output"

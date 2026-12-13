@@ -52,7 +52,11 @@ python media/sign/check_readmes.py
 
 ## Make the film
 
-The [timed script](cues.json) and [titles](titles.py) use the [revised timeline](timeline.json). [Opening and signature](pen/return.cpp) and [the 20–21 December change](restore_scene/restore.cpp) replace four shots in both framings. The other nine use the original camera sources. The [new score and mix notes](sound/SCORE.md) cover the 11–13 second transition, the two-note B/C mismatch cue, dialogue sidechain and signature effects.
+The [timed script](cues.json) and [titles](titles.py) use the [revised timeline](timeline.json). Five of the thirteen shots use new camera sources for both framings. See [the opening and signature](pen/return.cpp), [the two original toy operators handing over the shift card](crew/crew.cpp) and [the 20–21 December change](restore_scene/restore.cpp).
+
+**Watch the checks with the sound off.** At 14.23 seconds a cross marks the gap between B and C. At 36.83 seconds a [green pulse](alarm.py) travels out from the partner’s check when the buyer accepts C. At 46.83 seconds only the water test row lights up. The [date scale](deadline.py) holds the test at 4 February so the change in deadline is visible. Buyer consent stands throughout that second review.
+
+**With sound on**, a falling pair of tones at the mismatch returns in reverse order when consent arrives. Listen for a quieter echo as the deadline is confirmed. See [the score and mix](sound/SCORE.md) for the continuous 11–13 second transition, dialogue sidechain and signature effects.
 
 [English voice](en.flac) · [國語旁白](cmn.flac) · [Music](sound/music.flac) · [Effects](sound/foley.flac) · [English mix](sound/en.json) · [國語混音](sound/cmn.json)
 
@@ -65,7 +69,7 @@ python3 preview.py /tmp/line07-signed/output /tmp/line07-github
 
 The script mixes retained stems, renders the two cameras, composes, captions and decodes all ten cuts. Encoding can vary by platform. [Released hashes](dist.json) and [decoder measurements](decoded.json) identify this build. The [preview manifest](previews.json) ties the four GitHub previews to their captioned releases. The silent animated previews play inside compatible GitHub clients. Open the player for sound, controls and selectable subtitles.
 
-Stock Kokoro voices use [am_michael](../before/records/RIGHTS.md) and [zm_010](../mandarin/README.md#narration-sources). No voice cloning or model weights are included. [English takes](read_en.py) and [placement](place_en.py) use the same v1 model files as the original. [Mandarin takes](read_cmn.py) use the [timed phonemes](read.json). Rights and attribution for the fonts, terrain, prior effects and source material follow the original records. No general project license is granted by the film package.
+Stock Kokoro voices use [am_michael](../before/records/RIGHTS.md) and [zf_019](https://huggingface.co/onnx-community/Kokoro-82M-v1.1-zh-ONNX/blob/6cc0f0d2ebe369a68b0df87c2b65c1af8c0ac3e3/voices/zf_019.bin). No voice cloning or model weights are included. [English takes](read_en.py) and [placement](place_en.py) use the same v1 model files as the original. [Mandarin takes](read_cmn.py) use the [timed phonemes](read.json) and [pinned model](../mandarin/README.md#narration-sources) with the new female preset. A fresh synthesis can vary at the sample level. The production build uses the retained voice stem to preserve the performance. Rights and attribution for the fonts, terrain, prior effects and source material follow the original records. No general project license is granted by the film package.
 
 ## Publish and check
 

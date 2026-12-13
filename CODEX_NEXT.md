@@ -345,7 +345,7 @@ Start by inspecting the current release and available production capabilities. T
 After both required packages have been delivered and live verification has passed:
 
 1. Retain a concise durable delivery record with product and media revisions, artifact/player links, checks actually run, corrections and genuine remaining boundaries. Keep the regression tests, migration documentation, source records, film assets, editable production files, captions and verification receipts.
-2. Remove **only `CODEX_NEXT.md`** from the working tree and commit that deletion through the normal permitted workflow. Do not delete other instructions, audit/correction evidence or final deliverables. Do not rewrite Git history.
+2. Remove **only `CODEX_NEXT.md`**, commit and push the deletion, and merge it if working on a branch through the normal permitted workflow. Verify that `CODEX_NEXT.md` is absent from the final default-branch revision. Do not delete other instructions, audit/correction evidence or final deliverables. Do not rewrite Git history.
 3. Inspect checks required for the cleanup commit and verify that the existing delivery links still work. If cleanup is documentation-only, do not rerender the film or recreate all production work merely to change a revision label. Distinguish the film's source revision, published artifact and subsequent cleanup commit.
 4. Finish with one concise report and playable links: what was fixed, where the completed films are, the final repository/publication identity, and whether the temporary brief was removed. Do not ask the user to coordinate separate threads.
 

@@ -1,0 +1,11 @@
+{
+  "version": "decision-test/1",
+  "method": "Two independent fresh agent conversations per arm. Same packet, assisted arm also sees verbatim rendered review for the same cutoff, selected policy and lack of internal evidence. No access to tools, files or original conversation requested. Conditions masked from grader until scores saved. No retry or response selection. Preserve failures. Report each pair and all observations.",
+  "selection": "Three deliberately selected problems with later adverse outcomes and pre-event public records. The designers knew the outcomes. Agent recall or recognition remains possible. This is an intervention plausibility and advice quality test, not a prospective forecast.",
+  "cases": {
+    "A": {"profile":"equipment","cutoff":"2018-08-02","date":"2018-08-03","currency":"TWD","price":1000000,"public":["tsmc-risk","tsmc-guidance","nist-53-r4","nist-csf-11"],"object":"New production tool","site":"Chip plant"},
+    "B": {"profile":"design","cutoff":"2016-07-31","date":"2016-08-01","currency":"USD","price":100000,"public":["rights-umc:3"],"object":"Third-party inputs for memory draft","site":"Design team"},
+    "C": {"profile":"milestone","cutoff":"2024-09-10","date":"2024-09-11","currency":"TWD","price":500000,"public":["pre95","pre96","issuer23"],"object":"Rely on later trial date","site":"Desalination project"}
+  },
+  "economics":"Price is an illustrative incremental all-in intervention cost including delay, separate by case, never a quote. Reveal observed severity only after the advice test. Compare 0, 1, 10 and 100 percentage points of incremental absolute risk reduction at fixed illustrative severity, report break-even and a no-effect downside. No prevention rate is identified."
+}

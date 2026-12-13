@@ -96,3 +96,22 @@ python -m tests.scope.check_ui --site "$portfolio_dir/combined"
 python -m tests.scope.check_portable --site "$portfolio_dir/combined"
 python -m operations.review_archive --site "$portfolio_dir/combined" --output "$portfolio_dir/site.zip"
 python -m runs.scope.check --retained-only
+
+# Dated pre-commitment reviews and two-cutoff rollout.
+python -m tests.scope.decision_ui
+python -m docs.media.decision.render --check
+python -m research.decision.brief --check
+python -m research.decision.offer --check
+python -m tests.scope.buyer_ui
+python -m docs.media.decision.buyer --check
+
+# Supply chain. CI checks the retained MP filing receipt. See the separate original validation command.
+python -m research.chain.mp_check
+python -m docs.media.chain.render --check
+python -m research.chain.publish --check
+python -m tests.scope.chain_ui
+
+# The executive, work list, audit and agent views share the native assessment.
+python -m docs.media.executive.render --check
+python -m operations.decision_site --site "$portfolio_dir/combined" --output "$portfolio_dir/decision" --zip "$portfolio_dir/decision.zip"
+python -m tests.scope.public_brief --site "$portfolio_dir/decision" --zip "$portfolio_dir/decision.zip"

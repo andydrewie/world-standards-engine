@@ -1,98 +1,117 @@
 # World Standards Engine
 
-**Does the verification opinion support your Scope 1 emissions figure?** Reporting and assurance teams can compare a claim with a PDF or excerpt locally and export a review brief with source passages, gaps and next steps.
+**Know what supports a decision and what would change it.**
 
-[**Try the prepared example →**](https://andydrewie.github.io/world-standards-engine/) · [Review your own documents locally](#run-the-engine) · [繁體中文](README.zh-Hant.md)
+Give WSE a proposal, the commitments it affects and dated evidence. Executives get a one-page brief. Teams get the next action and who owns it. Auditors can trace the finding. Agents can replay it.
 
-**The tonnes match. One extra site changes the answer.** DNV’s opinion covers the sites in Annex A. If your claim includes another plant, obtain evidence for that plant or correct the scope. Even an exact match leaves reliance rights open.
+[**Try the decision brief**](https://andydrewie.github.io/world-standards-engine/) · [Run locally](#run-the-engine) · [Agent guide](docs/EXECUTIVE.md) · [繁體中文](README.zh-Hant.md)
+
+**Can we switch adhesives after qualification?** In this fictional order, A2 passed testing. The buyer’s letter covers A1. **Keep A1.** Have the account lead obtain written consent for A2.
 
 <picture>
-  <source media="(max-width: 599px)" srcset="docs/media/scope/decision-en-small.svg">
-  <img src="docs/media/scope/decision-en.svg" width="100%" alt="TSMC reported Scope 1 of 2,196,516 tCO₂e for 2025 in the DNV opinion. Adding a hypothetical site breaks the population match. Returning to Annex A restores technical fit. A simulated withdrawal removes support. Reliance stays unresolved.">
+  <source media="(max-width: 699px)" srcset="docs/media/executive/summary-en-small.svg">
+  <img src="docs/media/executive/summary-en.svg" width="100%" alt="A fictional order with 15 of 16 checks supported. Old consent leaves the proposal open. An explicit refusal stops it at exactly the same count. Written consent supports all 16 checks and permits handoff for human review only.">
 </picture>
 
-The public example uses prepared results and accepts no uploads. Select **Correct to Annex A**. Only the population comparison changes. The second document still excludes direct greenhouse gas verification. **Withdraw opinion** simulates losing the first document’s support. Both earlier records remain available.
+**An old approval and an explicit refusal both leave 15 of 16 checks supported.** Switch the buyer’s response to see why the next action changes. Inspect the [requirement](research/chain/product.md), print the brief or export the [work list and evidence index](runs/chain/brief.json). The site uses prepared examples. New inputs run locally.
 
-To work offline, [download the prepared example](runs/scope/review.zip?raw=true), unzip it and open `index.html`.
+## What would make the order worthwhile?
 
-**Test a business decision before you commit.** Compare suppliers, production plans and investments against laws, standards, contracts and internal policies. See which findings change when evidence changes.
+**Can we win the order and keep our energy promise?** A manufacturer needs 1.2 million kWh for a customer. Its records cover 900,000 kWh of qualifying renewable electricity. Can procurement secure and document the remaining 300,000 kWh while production grows?
 
-[40 worked decisions across 20 companies](runs/tw20/README.md) · [Lean 4](engine/Wse/Semantics.lean) · [XBRL](adapters/scope_xbrl/README.md) · [GPT-6.3 Astra in Codex](STATUS.md#development-credit)
+<picture>
+  <source media="(max-width: 599px)" srcset="docs/media/decision/bid-en-small.svg">
+  <img src="docs/media/decision/bid-en.svg" width="100%" alt="Illustrative bid. Demand stays at 1,200,000 kWh. Qualifying evidence covers 900,000. Closing the 300,000 kWh gap costs money. At the assumed costs, break-even needs a 50% win probability at the same price or US$4.50 more per unit at 40%.">
+</picture>
+
+The [worked bid](research/decision/apple/README.md) uses Apple’s published supplier standards and fictional commercial terms. The extra cost is US$2 per unit on 10,000 units plus US$10,000 up front. Test the price or chance of winning. **A more profitable quote cannot fill an evidence gap.** When the supplier withdraws its replacement record, WSE reopens the power finding and preserves the earlier reviews.
+
+[Download all six revisions](runs/decision/offer.json?raw=true) · [Read the buyer’s actual requirements](research/decision/apple/requirements.md) · [See a documented purchase](research/decision/apple/procurement.md)
 
 ## Run the engine
 
-From this checkout with Python 3.12, Bash and [Elan](https://lean-lang.org/install/), start a blank review.
+With Python 3.12, Bash and [Elan](https://lean-lang.org/install/), run this from the repository.
 
 ~~~sh
-./scripts/review
+./scripts/review --decision
 ~~~
 
-Open [127.0.0.1:8765](http://127.0.0.1:8765/). Bring an exact claim or a [WSE xBRL-JSON assertion](adapters/scope_xbrl/example.json). Add permitted evidence, check the proposed fields beside their passages and explain the identity and site mappings. Save a brief, replayable JSON and validated XBRL. **Keep an export.** Browser storage is local and unencrypted. Packets contain document text.
+Open the [supply order](http://127.0.0.1:8765/chain.html) and select **Order details → New review**. To replay a saved review without starting the server, run the following command.
 
-[Walk through a fresh review](docs/SCOPE.md) · [Original brief](runs/scope/sample/training-1-en.txt) · [After withdrawal](runs/scope/sample/training-2-en.txt) · [Setup and tests](docs/REPOSITORY_SETUP.md#processor-and-test-modes)
+~~~sh
+./scripts/review --brief supply runs/chain/change.json --view executive --format text
+~~~
 
-## Check the finding
+[Explore the four views](docs/EXECUTIVE.md) · [Follow a phone](research/chain/README.md) · [Buyer requirements](research/decision/network/README.md)
 
-The **12 December 2026 UTC** assessment compares the [1 October 2026 DNV opinion](https://esg.tsmc.com/file/public/ISO14064_TSMC_2025%281%29.pdf) with a request for its **own FY2025** Scope 1 assertion at reasonable assurance. The extra site and withdrawal are fictional. The [source investigation](cases/investigations/assurance-ethics-tw-evidence-fit/README.md) distinguishes the opinion from assurance of the broader sustainability report.
+Open [the customer review](http://127.0.0.1:8765/decision.html?profile=buyer) or [choose another decision](http://127.0.0.1:8765/decision.html). Start blank or try the fictional example. Choose a decision, identify the exact action and date, then enter dated review findings and their sources. Change one record, compare revisions and export the brief and replayable JSON. Keep your export private. It is unencrypted.
 
-- [The policy](research/scope/interface.md) compares eleven facets of **one document at a time**, including ISO 14064-1:2018 inventory criteria and ISO 14064-3:2019 procedure. An exact technical match leaves reliance unresolved. Ask the engagement owner to confirm rights for your use.
-- [Lean](engine/Wse/Targets.lean) checks that an unknown required expression cannot satisfy a rule. [Python](wse/scope.py) maps reviewed passages, calculates exact quantities and replays the history. [Arelle](adapters/scope_xbrl/README.md) validates the WSE XBRL exchanges. These checks cannot establish source authenticity, actual emissions, legal eligibility or full ISO conformity.
-- [Independent machine review](research/scope/transfer/README.md) found a material inventory-criteria mismatch in a previously unseen opinion. Twelve fields needed manual entry. A worksheet, a cited model review and WSE [found the same five warnings](research/scope/effort/README.md). Human time remains unmeasured.
+| Decision | Evidence that matters | Alternative while waiting |
+| --- | --- | --- |
+| Respond to a customer | Buyer terms, production boundary, qualifying electricity and progress | Document the gap and agree a correction plan |
+| Connect new equipment | An isolated test, installed build integrity and demonstrated recovery | Test separately and keep unaffected lines running where safe |
+| Use third-party designs | Origin and permission for each input, independently checked draft history | Rebuild from cleared sources |
+| Rely on a later trial date | Governing terms, effective approvals and a feasible schedule | Retain the existing deadline and verify a safe fallback |
 
-[Release checks](runs/scope/README.md) · [Review PR #8](https://github.com/andydrewie/world-standards-engine/pull/8) · [Public file inventory](https://andydrewie.github.io/world-standards-engine/site-manifest.json)
+Each workflow uses a specific set of checks and dated references. Your team confirms which requirements bind the action and whether the evidence is genuine. When the checks pass, export the packet and send it to the person responsible for approval. [Buyer policy](cases/decision/buyer.json) · [Other rules and editions](cases/decision/policy.json) · [Operating guide](docs/DECISION.md)
 
-## What changes when the evidence changes?
+**Did the standard change?** [Check NIST’s latest published catalogs](docs/DECISION.md#has-the-equipment-standard-changed) against the equipment review. The v1.5.0 and v1.6.0 files differed. All three mapped statements kept the same text. The checker separates a changed file from a changed requirement and identifies which records need review.
 
-- **Can we still start production?** In a [factory simulation](runs/commitment/meeting.txt), withdrawing evidence for one environmental deadline put the preferred plan back under review. [One finding changed and 71 held](tests/commitment/test_packet.py#L28-L36) across three alternatives.
-- **Can we add a company without rewriting the engine?** After the interface was frozen, [a separate Codex agent](research/tw20/transfer-author.md) added ten hypothetical decisions for five more companies through data alone. [All 90 earlier assessments replayed identically](operations/portfolio_replay.py#L79-L106).
-- **Did the assessment use hindsight?** We removed observations unavailable on each decision date. [All 38 assessments](tests/replay/history.py#L21-L36) across six historical cases stayed identical.
+## How requirements travel through supply chains
 
-[Development credit](STATUS.md#development-credit) · Project owner [@andydrewie](https://github.com/andydrewie) identifies GPT-6.3 Astra as the model used in Codex. Lean evaluates the rules. XBRL carries structured business facts. People remain responsible for decisions.
+**Can a supplier change the glue in a phone box?** Apple excludes adhesives from its US iPhone 17 retail packaging weight calculation. Its [substances specification](research/chain/product.md) still covers the adhesive. A supplier subject to those terms needs prior written consent to make the change after qualification. In the worked order, the fiber calculation holds while WSE reopens the change review.
 
-## Historical example · Could we promise a delivery date?
+<picture>
+  <source media="(max-width: 699px)" srcset="docs/media/chain/route-en-small.svg">
+  <img src="docs/media/chain/route-en.svg" width="100%" alt="A possible phone supply chain, from material origin and refining to components, assembly, freight, retail, use and recovery. Each transfer needs its own evidence.">
+</picture>
 
-**5 August 2018.** TSMC reported that about 80% of affected tools had recovered. Imagine a customer asks for a firm date. What can you promise?
+[**Explore the illustrated research →**](research/chain/README.md) · [Download the offline reader](runs/chain/phone.html?raw=true) · [Review your own supply order locally](http://127.0.0.1:8765/chain.html)
 
-You can draft a provisional update. A firm date still needs a match between the affected lots, qualified capacity and customer terms. In the [replay](https://andydrewie.github.io/world-standards-engine/replay/), choose **Next date**. A better revenue outlook leaves that answer unchanged.
+Choose **Follow a phone** on the decision brief, then select a stage to see the evidence and missing links. Then switch processors, change freight or withdraw a record in a fictional order. [Export the next actions](runs/chain/actions.json) with affected promises, responsible roles and evidence requests. A separate [desk lamp order](research/chain/transfer/README.md) shows how the same checks work for a different product. The map spans different programs and years. No individual device is traced.
 
-### From announcement to proof
+[TSMC names Apple, NVIDIA, AMD, Broadcom and Qualcomm as customers](research/decision/network/foundry.md). It sets its own requirements for equipment, materials and suppliers. Trace which requirement reaches which activity before passing it down to another supplier.
 
-Inspired by [Lean U.S. Law](https://github.com/lexifina/lean-us-law), WSE makes the path from a source to a result inspectable. Here is what each step establishes.
+**What earns the next order?** In its [2025 annual filing, p. 22](https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm), TSMC says it reviews raw material suppliers’ quality and delivery every quarter and adjusts future quantities based on those reviews. To test commercial value, compare a supplier’s review findings with subsequent allocations on comparable orders.
 
-1. **Source.** TSMC’s [5 August release](https://www.sec.gov/Archives/edgar/data/1046179/000119312518238914/d590392d6k.htm) describes equipment recovery and ongoing customer discussions. Its [6 August revision](https://www.sec.gov/Archives/edgar/data/1046179/000119312518238975/d588173d6k.htm) changes the estimated quarterly revenue impact from roughly 3% to at most 2%.
-2. **Interpretation.** The [review model](cases/replay/tsmc-recovery.json#L28-L71) asks for three checks before reconfirming every order. These are research assumptions. TSMC’s internal process is unknown.
-3. **Result.** Compare the [5 August record](https://andydrewie.github.io/world-standards-engine/replay/tsmc-recovery-2018-08-05.json) with [6 August](https://andydrewie.github.io/world-standards-engine/replay/tsmc-recovery-2018-08-06.json). The estimate changes. The `commit` option stays `review-required`.
-4. **Proof.** The [Lean proof](engine/Wse/BoardProofs.lean#L106-L115) shows that adding observations recorded after the [cutoff](engine/Wse/BoardTargets.lean#L34-L38) preserves the earlier finding for that evidence group. A [separate test](tests/replay/history.py) removes later observations and reruns all 38 published snapshots. Whether a factory can deliver remains a question for its operators.
+[Buyer and standards map](research/decision/network/README.md) · [Compare public commitments with reported outcomes](research/decision/apple/supplier.md) · [Check a cybersecurity assumption](research/decision/network/spacex.md)
 
-[Source receipts](research/replay/continuity/sources.json) · [Frozen challenges](tests/replay/challenges.md) · [Failures and repairs](tests/replay/review.md)
+## Would an earlier warning have mattered?
 
-**Could earlier prevention have paid off?** [Test a break-even point](https://andydrewie.github.io/world-standards-engine/replay/#cost) against the expense reported later. The avoidable share is unknown.
+We reconstructed three decisions using information public before a disruption, a disputed design input and a missed project milestone. Four fresh agents reviewed masked packets. All reached the same hold decisions. An independent machine reviewer scored **27/30** for the public information alone and **30/30** with WSE’s checks. The difference was in the reasoning and follow-up actions. The six-tool exercise above was a tie at **18/18**.
+
+In the equipment case, a later issuer filing identified a missing isolation step. The company booked **NT$2.596 billion** in incident costs. At that severity, a hypothetical NT$1 million intervention breaks even at a **0.038521 percentage point** reduction in incident probability. The filings give us no estimate of that reduction. In another case, even avoiding the entire fine could not cover the assumed intervention cost.
+
+[**Read the evidence and challenge the economics →**](research/decision/README.md) · [Download the offline report](runs/decision/report.html?raw=true) · [Blind answers](research/decision/experiment/replies.md)
+
+## Replay a rollout
+
+**Six tools are due on Monday. Which can go to the release manager?** Three met the checks on Wednesday. By Friday two of those had lost support and one other tool qualified. The difference matters more than the count.
+
+<picture>
+  <source media="(max-width: 599px)" srcset="docs/media/decision/review-en-small.svg">
+  <img src="docs/media/decision/review-en.svg" width="100%" alt="Synthetic production rollout. A failed test blocks ProbeLog. A different build reopens TrayCount. WaferMap now qualifies. BinSort still needs an isolation result. Two other tools keep their status.">
+</picture>
+
+**Inspect one decision.** The latest recovery test for TrayCount covers build TC112. The plant plans to install TC113. WSE reopens recovery for that tool and keeps the isolation and integrity findings. Ask operations for the TC113 test. [See the 27 records](research/decision/revision/ledger.json) · [Reproduce every change](#replay-a-rollout)
+
+After setup, run the dated equipment ledger. Add `--trace` for the evidence references and evaluator inputs.
+
+~~~sh
+.venv/bin/python -m wse.rollout research/decision/revision/ledger.json
+~~~
+
+**Why the same review can be checked again.** The [Lean evidence resolver](engine/Wse/BoardEvidence.lean) selects the latest records known on each date, checks their scope and preserves disagreement. A [proof](engine/Wse/BoardProofs.lean#L106-L115) shows why later observations leave the earlier finding intact. The [decision evaluator](engine/Wse/Semantics.lean) applies the selected rules. Python binds the records, compares revisions and computes conditional costs. The proof covers the modeled behavior. People still establish applicability, source quality and authority.
+
+**Where XBRL fits.** The [reporting workspace](docs/SCOPE.md) imports a validated xBRL-JSON claim and compares it with passages in native documents. It exports a review packet and a validated reporting projection. Equipment tests and contracts retain their own references. [Try the published Scope 1 example](https://andydrewie.github.io/world-standards-engine/scope/) · [XBRL profile](adapters/scope_xbrl/README.md)
 
 ## Explore other decisions
 
-**Can electricity demand grow while emissions fall?** UMC’s parent-only figures show higher electricity use and lower market-based Scope 2 emissions. TSMC reported lower Scope 2 emissions per 12-inch wafer layer while total market-based tonnes rose. [Test a growing load →](https://andydrewie.github.io/world-standards-engine/replay/#power)
+- [Prepare a production commitment](https://andydrewie.github.io/world-standards-engine/prepare/) across staffing, customer consent, funding and water availability.
+- [Review a committee proposal](https://andydrewie.github.io/world-standards-engine/board/) or [explore the Taiwan case library](https://andydrewie.github.io/world-standards-engine/portfolio/).
+- [Test growing electricity demand](https://andydrewie.github.io/world-standards-engine/replay/#power) against different emissions factors.
+- [Reconstruct a delivery commitment after the 2018 disruption](research/replay/continuity/README.md) or [replay other historical cases](docs/REPLAY.md).
 
-<p>
-<a href="https://andydrewie.github.io/world-standards-engine/replay/#power">
-  <picture>
-    <source media="(max-width: 700px)" srcset="docs/media/landing/electricity-en-small.svg">
-    <img src="docs/media/landing/electricity-en.svg" width="100%" alt="FY2024 to FY2025. UMC parent electricity rose 7.32% and market-based Scope 2 fell 4.03%. TSMC electricity rose approximately 12.60% and market-based Scope 2 rose 1.58%.">
-  </picture>
-</a>
-</p>
+The [global charter](CHARTER.md) connects laws, standards, contracts and internal policy. [Coverage](COVERAGE.md) starts with selected Taiwan cases. The public site contains prepared research examples. Fresh reviews run locally. Named companies are public research subjects. Participation, adoption and attributable savings remain unestablished. Check [source rights](docs/SOURCES.md) before use. No project-wide license has been selected.
 
-Compare annual changes within each reporting boundary. The figures cannot establish what a single power contract achieved. [UMC inputs](research/replay/value/README.md) · [TSMC inputs](research/replay/power/README.md) · [Download WSE’s UMC XBRL export](https://andydrewie.github.io/world-standards-engine/replay/umc-parent-xbrl.zip) · [WSE transformation](research/replay/xbrl/README.md)
-
-- **[Prepare a production proposal](https://andydrewie.github.io/world-standards-engine/prepare/)** · Compare staffing, water recovery testing and customer consent. Withdrawing the simulated environmental evidence reopens one finding and leaves 71 unchanged. [Director brief](runs/commitment/meeting.txt)
-- **[Review a committee decision](https://andydrewie.github.io/world-standards-engine/board/#labor)** · Challenge a roster, environmental deadline, outsourcing plan, bank limit or technology license. [Five decision models](docs/BOARD.md)
-- **[Explore 20 Taiwan issuers](https://andydrewie.github.io/world-standards-engine/portfolio/#2330-tool-review)** · Try 40 worked decisions or reconcile [25 reported distributions](https://andydrewie.github.io/world-standards-engine/replay/#dividends). [Coverage](COVERAGE.md)
-
-[Reproduce all six histories](docs/REPLAY.md)
-
-## Scope and limits
-
-The [global charter](CHARTER.md) spans laws, standards, contracts and internal policies across 17 domains. The working examples begin in Taiwan. [Coverage by jurisdiction](COVERAGE.md#network-context) varies, and [Taiwan endorsement gate T4](cases/taiwan/law/edition-verification-requirements.json) remains partial.
-
-This is research software. Company names identify research examples only. No customer relationship, endorsement, efficiency gain or savings have been established. Check applicable editions, [source rights](docs/SOURCES.md), private evidence and professional interpretations before reliance. No project-wide code license has been selected.
-
-[Architecture](ARCHITECTURE.md) · [Status](STATUS.md) · [How to contribute](AGENTS.md) · [Presentation research](docs/media/landing/README.md)
+[Status](STATUS.md) · [Architecture](ARCHITECTURE.md) · [Setup and verification](docs/REPOSITORY_SETUP.md) · [Contribute](AGENTS.md) · [Lean U.S. Law inspiration](docs/media/landing/README.md) · [Development credit](STATUS.md#development-credit)

@@ -1,0 +1,72 @@
+{
+  "empty": {
+    "digest": "4f00581b06fbbba469dd090d46fd2aa0ab128fe5d10ef06a577be6297603d074",
+    "status": "review-required",
+    "reopened": [],
+    "requests": [
+      "terms",
+      "origin",
+      "processor",
+      "part",
+      "lane",
+      "arrival"
+    ],
+    "changed": []
+  },
+  "baseline": {
+    "digest": "ade47d8d1850dfb4577809a97b86f85c2f92746146844d92897809587dd5d477",
+    "status": "ready-within-assessed-scope",
+    "reopened": [],
+    "requests": [],
+    "changed": [
+      "terms",
+      "origin",
+      "processor",
+      "part",
+      "lane",
+      "arrival"
+    ]
+  },
+  "processor": {
+    "digest": "456a129a770ba6b549fd480fe81190c044a22b4757f42d2fce7e90f9839de43a",
+    "status": "review-required",
+    "reopened": [
+      "material"
+    ],
+    "requests": [
+      "processor",
+      "part",
+      "formula",
+      "notice",
+      "test",
+      "consent"
+    ],
+    "changed": [
+      "processor",
+      "part",
+      "formula",
+      "notice",
+      "test",
+      "consent",
+      "claim"
+    ]
+  },
+  "air": {
+    "digest": "8f83330c939efc7b428d14811ea8120d426dce3971c6bc7849405687e63e6d62",
+    "status": "review-required",
+    "reopened": [
+      "delivery"
+    ],
+    "requests": [
+      "lane",
+      "arrival"
+    ],
+    "changed": [
+      "lane",
+      "arrival",
+      "transport",
+      "claim",
+      "figures"
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "description": "Pre-release change order followed input object member order and affected replay digest. Rebuild the same two-field change from canonical JSON and require identical findings.",
+  "before": [
+    "pack",
+    "adhesive"
+  ],
+  "error": "This history does not reproduce. Reopen an intact export. 紀錄無法重現，請開啟完整的匯出檔。",
+  "packet": {
+    "version": "supply-review/1",
+    "policy": "def34276ae52cffc778783ba613b1439a35ab0ba76f26ee46a7148f8f248c136",
+    "case": {
+      "entity": "example:works",
+      "buyer": "example:retailer",
+      "item": "Handset 9 · 256 GB",
+      "site": "TW-41",
+      "market": "US · retail program A",
+      "order": "RFQ 21",
+      "terms": "Fictional contract 6 · qualified line · Apple specifications by analogy",
+      "date": "2027-02-15",
+      "commitments": [
+        "material",
+        "delivery",
+        "footprint",
+        "fiber"
+      ],
+      "current": {
+        "feed": "Recycled cobalt lot L8",
+        "processor": "Processor P1",
+        "equipment": "Line 7",
+        "pack": "US carton v1",
+        "adhesive": "A1",
+        "route": "Ocean 7",
+        "service": "US return program v1"
+      },
+      "example": true
+    },
+    "steps": [
+      {
+        "input": {
+          "proposal": {
+            "feed": "Recycled cobalt lot L8",
+            "processor": "Processor P1",
+            "equipment": "Line 7",
+            "pack": "US carton v2",
+            "adhesive": "A2",
+            "route": "Ocean 7",
+            "service": "US return program v1"
+          },
+          "cutoff": "2027-01-11",
+          "mode": "auto",
+          "extra": [],
+          "freight": {
+            "massKg": "1000",
+            "currency": "USD",
+            "basis": "Illustrative well-to-wheel CO2e for transport legs only. No additional aviation multiplier.",
+            "current": {
+              "days": 24,
+              "cost": "900",
+              "legs": [
+                {
+                  "mode": "road",
+                  "km": "150",
+                  "intensity": "100"
+                },
+                {
+                  "mode": "sea",
+                  "km": "10000",
+                  "intensity": "20"
+                },
+                {
+                  "mode": "road",
+                  "km": "50",
+                  "intensity": "100"
+                }
+              ]
+            },
+            "proposal": {
+              "days": 24,
+              "cost": "900",
+              "legs": [
+                {
+                  "mode": "road",
+                  "km": "150",
+                  "intensity": "100"
+                },
+                {
+                  "mode": "sea",
+                  "km": "10000",
+                  "intensity": "20"
+                },
+                {
+                  "mode": "road",
+                  "km": "50",
+                  "intensity": "100"
+                }
+              ]
+            }
+          },
+          "add": []
+        },
+        "digest": "8aa0edfb9d5542f6ba4f242adfbf0fd3fcc7a8c3715a800ed57c965409fc428c"
+      }
+    ],
+    "checksum": "d5b655d196dd24e731a28a8d4161074c760ab3e1b3ac6e31a31ab846b6a0dccb"
+  }
+}

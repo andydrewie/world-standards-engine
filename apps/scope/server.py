@@ -7,9 +7,9 @@ import mimetypes
 import re
 from threading import Lock
 
-from wse import scope, scope_source, scope_xbrl
+from wse import brief, chain, decision, decision_view, scope, scope_source, scope_xbrl
 from wse.records import canonical, decode_json
-from .build import asset, revision
+from .build import UI, asset, revision
 
 LIMIT = 24 * 1024 * 1024
 LOCK = Lock()  # Serialize the processor's process-wide state, not static requests.
@@ -20,6 +20,37 @@ BAD = [
 
 
 def request(route, body):
+    if route == "chain":
+        if isinstance(body, dict) and "file" in body:
+            decision.shape(body, "file")
+            return chain.review(chain.unpack(decode_json(base64.b64decode(body["file"], validate=True))))
+        return chain.submit(body)
+    if route == "decision-open":
+        decision.shape(body, "data")
+        raw = base64.b64decode(body["data"], validate=True)
+        if len(raw) > 16 * 1024 * 1024:
+            raise ValueError(decision.INVALID)
+        verified = decision.reopen(decode_json(raw))
+        for result, view in zip(verified["results"], brief.decision_history(verified), strict=True):
+            result["brief"] = view
+        return verified
+    if route == "decision":
+        if "draft" not in body:
+            return decision.assess(body)  # Original API.
+        decision.shape(body, "draft example previous")
+        d, example, earlier = body["draft"], body["example"], body["previous"]
+        if type(example) is not bool:
+            raise ValueError(decision.BAD)
+        result = decision.assess(d)
+        previous = None
+        if earlier is not None:
+            prior = decision.assess(earlier)
+            if earlier["profile"] != d["profile"] or earlier["records"] != d["records"][:len(earlier["records"])]:
+                raise ValueError(decision.INVALID)
+            previous = decision_view.adapt(earlier, prior, example)
+        return dict(**result, brief=brief.project(decision_view.adapt(d, result, example), previous))
+    if route == "decision-record":
+        return decision.record(body)
     if route == "assess":
         scope.shape(body, "draft packet")
         doc = scope.assess(body["draft"], body["packet"])
@@ -81,7 +112,18 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(b"", 403)
         name = self.path.split("?", 1)[0][1:] or "index.html"
         try:
-            data = asset(name, self.server.build)
+            if name == "decision-policy.json":
+                return self.send(canonical(decision.catalog()))
+            if name == "chain-research.json":
+                from research.chain.publish import local_data
+                try:
+                    return self.send(local_data())
+                except (ValueError, OSError, IndexError):
+                    return self.send(b"", 503)
+            if name in ("chain.html", "chain.js", "chain.css", "chain-form.js", "decision.html", "decision.js", "decision.css"):
+                data = (UI / name).read_bytes()
+            else:
+                data = asset(name, self.server.build)
         except FileNotFoundError:
             return self.send(b"", 404)
         self.send(data, kind=mimetypes.guess_type(name)[0] or "application/octet-stream")
@@ -123,8 +165,13 @@ def server(port):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("--port", type=int, default=8765)
+    cli.add_argument("--decision", action="store_true", help="Show the pre-commitment review address")
+    args = cli.parse_args()
     try:
-        with server(cli.parse_args().port) as http:
+        with server(args.port) as http:
+            if args.decision:
+                print(f"Decision brief · 決策摘要 http://127.0.0.1:{http.server_port}/chain.html", flush=True)
+                print(f"Decision review · 決策審查 http://127.0.0.1:{http.server_port}/decision.html", flush=True)
             print(f"Scope 1 review · 本機審閱 http://127.0.0.1:{http.server_port}/", flush=True)
             http.serve_forever()
     except OSError:

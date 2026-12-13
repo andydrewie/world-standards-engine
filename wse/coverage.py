@@ -285,6 +285,38 @@ def render(snapshot=None):
     lines = [
         "# Coverage and current capability",
         "",
+        "## Review a proposed commitment",
+        "",
+        "[Local decisions](docs/DECISION.md) check equipment, third-party design inputs, trial extensions and "
+        "[a manufacturing supplier’s clean electricity claim](research/decision/apple/README.md). "
+        "Thirteen questions use reviewed assertions. One additional comparison tests the reported electricity balance. "
+        "Python maps records, compares quantities and computes bid and prevention sensitivities. "
+        "Lean resolves the evidence and evaluates the selected gates. No award, publication permission or price premium follows.",
+        "",
+        "The [buyer network](research/decision/network/README.md) distinguishes public relationships and commitments "
+        "from contract applicability. The [NIST source check](docs/DECISION.md#has-the-equipment-standard-changed) "
+        "compares three selected statements in two OSCAL catalogs. These research profiles are separate from "
+        "the retained registry counts below. No additional jurisdiction is claimed.",
+        "",
+        "## Executive decision brief",
+        "",
+        "The [brief](docs/EXECUTIVE.md) presents the evaluated supply order, buyer claim, equipment, "
+        "design and trial date profiles. A handoff is for human review only. Counts measure support "
+        "across selected questions. They cannot establish decision quality. [More detail](runs/chain/brief.json) "
+        "is available for local integrations. This view adds no rule, jurisdiction or proof claim.",
+        "",
+        "## Follow a phone through the supply chain",
+        "",
+        "The [map and review](research/chain/README.md) separate documented and planned relationships "
+        "from illustrative handoffs. Seven selected commitments use 17 human checks and one numerical "
+        "completeness check. Python binds scope, compares freight and selects dependencies. Lean resolves "
+        "the dated records and tests each selected conjunction. Selection follows declared terms and changes. "
+        "A missing lot, consent or contract remains open. No automatic duty moves between buyers.",
+        "",
+        "The [MP Materials filing](research/chain/upstream.md) has a separate original Inline XBRL check. "
+        "Routine verification replays its retained receipt. This research adds no jurisdiction, permission, "
+        "normative certification or claim of product-level traceability.",
+        "",
         "## Review a reported Scope 1 claim",
         "",
         "[Local intake](docs/SCOPE.md) accepts a declared Scope 1 quantity or one validated WSE xBRL-JSON "

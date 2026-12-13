@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Before we commit · World Standards Engine</title>
+<style>
+:root{
+  --ink:#183b34;--pine:#123f39;--teal:#006658;--muted:#50645e;--rule:#c9d6ce;
+  --page:#f6f6f0;--paper:#fffefa;--mint:#e6f2eb;--rust:#963919;--sand:#fcf0df;
+  --serif:Georgia,"Times New Roman",serif;--mono:ui-monospace,Consolas,"Liberation Mono",monospace;
+  color:var(--ink);background:var(--page);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;
+}
+*{box-sizing:border-box;min-width:0}
+body,fieldset,h1,h2,h3,p,dl,dd{margin:0}
+body{overflow-wrap:anywhere}
+main,header,footer{width:min(1110px,91%);margin:auto}
+a{color:var(--teal);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible,label:has(:focus-visible){outline:3px solid #c8531c;outline-offset:4px}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip:focus{display:inline-block;margin:10px}
+header,nav,.brand,.switch,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header{padding:1.05rem 0;font-size:.94rem}
+.brand{justify-content:start;font-weight:700;font-size:1.04rem;letter-spacing:-.03em;gap:.65rem}
+.brand svg{width:2.15rem;flex:none;display:block}
+nav{gap:1.7rem}
+nav a{font-weight:600;text-decoration:none;padding:.5rem 0}
+nav a:hover{text-decoration:underline}
+h1,h2,.amount,.scores strong{font:400 clamp(2rem,3.3vw,2.7rem)/1.08 var(--serif);letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(2.6rem,4.3vw,3.68rem)}
+h3,caption{font-weight:700;font-size:1.08rem;letter-spacing:-.015em;margin-bottom:.55rem;text-align:left}
+p{text-wrap:pretty}
+p+p{margin-top:.75rem}
+.small,.date,footer{font-size:.91rem;color:var(--muted)}
+.eyebrow{font:600 .765rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.075em;color:var(--teal);margin-bottom:.75rem}
+.hero,.before,.after,.pair{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+.hero{color:var(--paper);background:var(--pine);padding:clamp(1.5rem,3vw,2.6rem);align-items:center;border-radius:12px}
+.hero .eyebrow{color:#baebd4}
+.hero .finding{border-left:1px solid #72928a;padding-left:10%;font-size:1.12rem}
+.finding strong{color:#ffdab0;font-weight:600}
+section{margin-top:3rem;border-top:1px solid #95a9a0;padding-top:1.8rem;scroll-margin-top:1rem}
+#cases{margin-top:1.75rem;padding:0;border:0}
+fieldset{padding:0;border:0;display:grid;gap:.55rem}
+label,summary{cursor:pointer;font-weight:600}
+.case{grid-template-columns:repeat(3,1fr);margin:1rem 0 .8rem}
+label{display:flex;align-items:center;justify-content:center;gap:.65rem;border:1px solid #abbeb4;
+  min-height:46px;border-radius:7px;background:var(--paper);padding:.6rem}
+.case label{justify-content:start;font-size:1.04rem;padding:.85rem 1.15rem}
+label span{color:var(--muted);font-weight:400;font-size:.92rem}
+label:hover,label:has(:checked){background:var(--mint);border-color:var(--teal)}
+label:has(:checked){box-shadow:inset 0 0 0 1px var(--teal)}
+input{width:1rem;height:1rem;accent-color:var(--teal);margin:0;cursor:pointer;flex:none}
+article{background:var(--paper);border:1px solid var(--rule);border-radius:10px;margin-bottom:.85rem}
+.before,.after{padding:clamp(1.3rem,2.5vw,2rem);gap:4%}
+.before h2{font-size:clamp(1.94rem,3.1vw,2.55rem)}
+.date{margin:.6rem 0 1rem}
+.links{display:flex;gap:.35rem 1rem;flex-wrap:wrap;font-size:.87rem;margin-top:1rem}
+.advice{border-left:1px solid var(--rule);padding-left:8%}
+.advice .eyebrow,.after .eyebrow{color:var(--rust)}
+.call{font-size:1.07rem;line-height:1.4;font-weight:600}
+dl{margin-top:1rem}
+dl div{border-top:1px solid var(--rule);padding-top:.65rem;display:grid;grid-template-columns:30% 1fr;gap:4%;font-size:.91rem}
+dl div+div{margin-top:.65rem}
+dt{font-weight:600}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;
+  padding:.7rem clamp(1.3rem,3vw,2.3rem);background:var(--pine);color:white;border-radius:0 0 9px 9px}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--teal)}
+summary::after{content:"+";font:1.5rem var(--mono)}
+details[open] summary::after{content:"−"}
+.close,details[open] .reveal{display:none}
+details[open] .close{display:block}
+details[open] summary{border-radius:0}
+.after{background:var(--sand);border-radius:0 0 9px 9px;color:#512818}
+.after .amount{font-size:clamp(1.7rem,3vw,2.24rem);margin-top:0}
+.after a{color:#783218}
+.deck{font-size:1.09rem;color:var(--muted);max-width:74ch;margin-top:.85rem}
+.switch{margin:1.7rem 0 1.1rem}
+.step{grid-template-columns:repeat(4,1fr);gap:.4rem}
+.step label{font-size:.94rem;padding:.6rem .85rem;gap:.4rem}
+table{width:100%;border-collapse:collapse;background:var(--paper);text-align:right;font-size:.94rem}
+th,td{padding:.88rem .8rem;border-bottom:1px solid var(--rule)}
+th:first-child{text-align:left}
+thead th{background:#e1eae1;font-size:.86rem}
+thead .step-view{background:var(--pine);color:white}
+td.step-view{background:var(--mint);font-size:1.02rem}
+.loss{color:var(--rust)}
+.gain{color:var(--teal)}
+.lesson{border-left:3px solid var(--rust);padding:.2rem 1rem;margin-top:1.35rem}
+.scores{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:1rem;padding:1.5rem 2rem;
+  background:var(--pine);color:white;margin:1.7rem 0;border-radius:9px}
+.scores div+div{padding-left:10%;border-left:1px solid #78938e}
+.scores span{color:#c6efd9}
+.scores strong{display:block;margin-top:.4rem}
+.scores small{font:1.05rem var(--serif);letter-spacing:0}
+.pair{align-items:start}
+.marks th,.marks td{padding:.45rem .65rem}
+.method{margin:2rem 0;padding-top:1.5rem;border-top:1px solid var(--rule)}
+aside{padding:1.7rem 2rem;background:var(--mint);border-radius:8px}
+footer{border-top:1px solid var(--rule);margin-top:2rem;padding:1.4rem 0 2rem;flex-wrap:wrap}
+@media screen and (max-width:900px){
+  .case label{font-size:.98rem;gap:.4rem;padding:.7rem}
+  .case label span{font-size:.84rem}
+  .switch{display:block}
+  .step{margin-top:.6rem}
+  .money td,.money th{font-size:.86rem;padding:.65rem .4rem}
+  dl div{display:block}
+  .scores{padding:1.2rem}
+}
+@media screen and (max-width:760px){
+  .hero,.before,.after,.pair{grid-template-columns:1fr;gap:1.25rem}
+  .advice,.hero .finding{border:none;padding:1rem 0 0;border-top:1px solid var(--rule)}
+  .hero .finding{font-size:1rem;border-color:#6e8d86}
+  .case label{flex-direction:column;gap:0;line-height:1.4}
+  .case label input{margin-bottom:.35rem}
+  .brand{font-size:.95rem}
+  header{padding:.85rem 0;display:block}
+  nav{gap:.8rem;font-size:.9rem;margin-top:.35rem}
+  .money,.money tbody,.money tr,.money td,.money th{display:block}
+  .money thead{display:none}
+  .money tr{margin-bottom:1rem}
+  .money th,.money td{padding:.55rem .8rem;font-size:.93rem}
+  .money th{background:#e1eae1}
+  .money td{display:flex;justify-content:space-between;gap:1em}
+  .money td::before{content:attr(data-label);text-align:left;color:var(--muted)}
+  .money .step-view::before{content:"Net at " attr(data-label);font-weight:bold;color:var(--ink)}
+  .scores{grid-template-columns:1fr 1fr}
+  .scores div:last-child{grid-column:1/-1;padding:1rem 0 0;border:0;border-top:1px solid #78938e}
+  .step label{padding:.4rem .15rem;gap:.25rem;font-size:.84rem}
+  .step input{width:.875rem;height:.875rem}
+  .deck{font-size:1rem}
+  aside{padding:1.25rem}
+}
+@media screen and (max-width:490px){
+  main,header,footer{width:92%}
+  h1{font-size:2.18rem}
+  .hero,.before,.after{padding:1.15rem}
+  .hero{gap:1rem}
+  .case{gap:.35rem}
+  .case label{padding:.6rem .15rem}
+  .case label span{font-size:.78rem}
+  .eyebrow{font-size:.71rem}
+  section{margin-top:2rem;padding-top:1.4rem}
+  .scores span{font-size:.89rem}
+  .marks th,.marks td{padding:.55rem .4rem;font-size:.86rem}
+  .links{row-gap:.6rem}
+}
+@media screen and (max-width:370px){
+  .step{grid-template-columns:1fr 1fr}
+  .case label{font-size:.86rem;text-align:center}
+}
+@media print{
+  @page{size:A4;margin:12mm 13mm}
+  :root{font-size:10pt;line-height:1.37;background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  main,header,footer{width:100%}
+  fieldset,nav,summary,.switch,.skip{display:none}
+  header{padding:0 0 .6rem}
+  .hero{padding:1.2rem 1.45rem;gap:3%}
+  h1{font-size:23pt}
+  .hero .finding{font-size:10pt;padding-left:6%}
+  .before h2,h2{font-size:18.5pt}
+  .after .amount{font-size:17pt}
+  #cases{margin-top:.8rem}
+  #cases>p{font-size:9pt;margin-block:.4rem}
+  .case-view{break-inside:avoid;margin-bottom:.8rem}
+  #case-A,#case-B{line-height:1.28;font-size:9.5pt}
+  #case-A :is(.before,.after),#case-B :is(.before,.after){padding:.7rem 1rem}
+  .before,.after{padding:1rem 1.1rem;gap:3%}
+  .advice{padding-left:5%}
+  .call{font-size:10pt}
+  .date,.links,.eyebrow{margin-block:.4rem}
+  .links{font-size:8.5pt;gap:.3rem .6rem}
+  dl{margin-top:.6rem}
+  dl div{display:block;font-size:9pt;padding-top:.36rem}
+  dt,dd{display:inline}
+  dt{margin-right:.35rem}
+  dl div+div{margin-top:.35rem}
+  details::details-content{display:block;content-visibility:visible}
+  .small{font-size:9pt}
+  #case-C,#comparison{break-before:page}
+  #comparison{margin:0}
+  .money thead th,.money tbody td,.money tbody th{font-size:8.15pt;padding:.67rem .19rem;line-height:1.35}
+  .money thead th{vertical-align:bottom}
+  .money th:first-child{width:13%}
+  .money th:nth-child(4){width:13%}
+  .money{margin-top:1.45rem}
+  .pair{gap:4%}
+  .marks td,.marks th{padding:.48rem}
+  footer{margin-top:1.4rem}
+}
+@media screen{
+#cases:has(input[value="A"]:checked) article:not(#case-A),
+#cases:has(input[value="B"]:checked) article:not(#case-B),
+#cases:has(input[value="C"]:checked) article:not(#case-C),
+#cost:has(input[value="0"]:checked) .step-view:not(:nth-last-child(4)),
+#cost:has(input[value="100"]:checked) .step-view:not(:nth-last-child(3)),
+#cost:has(input[value="1000"]:checked) .step-view:not(:nth-last-child(2)),
+#cost:has(input[value="10000"]:checked) .step-view:not(:nth-last-child(1)){display:none}
+}</style>
+</head>
+<body>
+<a class="skip" href="#cases">Skip to cases</a>
+<header>
+  <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44">
+  <rect width="44" height="44" rx="10" fill="#113e38"/>
+  <path d="M8 12h15v20H8z" fill="#91c8af" transform="rotate(-10 16 22)"/>
+  <path d="M16 8h20v25H16z" fill="#fdfaf0" stroke="#113e38" stroke-width="2"/>
+  <path d="M20 14h11M20 18h8" fill="none" stroke="#113e38" stroke-width="1.9"/>
+  <path d="M20 26h11" stroke="#e28a5d" stroke-width="4"/>
+</svg>
+</span>World Standards Engine</div>
+  <nav aria-label="Report"><a href="#cases">Cases</a><a href="#cost">Break-even</a>
+    <a href="#comparison">Model comparison</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <div><p class="eyebrow">Executive brief &nbsp; / &nbsp; Taiwan</p>
+      <h1>Would earlier checks change the decision?</h1></div>
+    <p class="finding">WSE flagged missing evidence in all three cases. The unaided models reached the same
+    decisions. <strong>No savings were established.</strong></p>
+  </div>
+  <section id="cases" aria-label="Reconstructed decisions">
+    <p class="eyebrow">01 &nbsp; / &nbsp; Reconstructed decisions</p>
+    <p>These hypothetical decisions use public records. Missing evidence alone cannot show that a company skipped a check.</p>
+    <fieldset class="case"><legend class="sr">Choose a case</legend><label><input type="radio" name="case" value="A" aria-controls="case-A" checked>Equipment <span>TSMC</span></label><label><input type="radio" name="case" value="B" aria-controls="case-B">Design rights <span>UMC</span></label><label><input type="radio" name="case" value="C" aria-controls="case-C">Trial date <span>Mailiao</span></label></fieldset>
+
+<article id="case-A" class="case-view" aria-labelledby="title-A">
+  <div class="before">
+    <div>
+      <p class="eyebrow">A &nbsp; TSMC &nbsp; / &nbsp; Public by <time datetime="2018-08-02">2 Aug 2018</time></p>
+      <h2 id="title-A">Connect the new tool to production?</h2>
+      <p class="date">Proposed for <time datetime="2018-08-03">3 Aug 2018</time> · Taiwan</p>
+      <p>TSMC described how viruses could interrupt production. Its risk filing and quarterly outlook gave no test result for this tool. NIST offered voluntary guidance. Adoption was unknown.</p>
+      <p class="links"><a href="https://www.sec.gov/Archives/edgar/data/1046179/000119312518121866/d459142d20f.htm">20-F · p. 7</a> <a href="https://www.sec.gov/Archives/edgar/data/1046179/000119312518220934/d560280d6k.htm">Q3 outlook</a> <a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r4.pdf#page=225">NIST · CM-3(2), CM-4(1)</a> <a href="https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04162018.pdf#page=40">CSF 1.1 · PR.DS-6</a></p>
+    </div>
+    <div class="advice">
+      <p class="eyebrow">Review required &nbsp; / &nbsp; WSE proposal</p>
+      <p class="call">Keep the tool off production. Test it separately while existing lines continue where safe.</p>
+      <dl><div><dt>Plant engineering</dt><dd>Did this configuration pass a documented change test outside production?</dd></div><div><dt>Security lead</dt><dd>Did the installed software and firmware pass checks against the trusted baseline for this tool?</dd></div><div><dt>Operations lead</dt><dd>Has the team demonstrated a safe recovery path for this configuration?</dd></div></dl>
+    </div>
+  </div>
+  <details>
+    <summary><span class="reveal">Reveal what happened</span><span class="close">Hide later evidence</span>
+      <span class="sr"> for TSMC</span></summary>
+    <div class="after">
+      <div>
+        <p class="eyebrow">Later account &nbsp; / &nbsp; <time datetime="2018-08-06">6 Aug 2018</time></p>
+        <p>TSMC said a tool installed on 3 August was connected without prior isolation and confirmation that it was virus-free. An infection disrupted production.</p>
+        <p class="links"><a href="https://www.sec.gov/Archives/edgar/data/1046179/000119312518238914/d590392d6k.htm">5 Aug update</a> <a href="https://www.sec.gov/Archives/edgar/data/1046179/000119312518238975/d588173d6k.htm">6 Aug · item 1</a> <a href="https://investor.tsmc.com/sites/ir/financial-report/2018/2018Q3-E-consolidated.pdf#page=64">Q3 accounts · Note 38</a></p>
+      </div>
+      <div>
+        <p class="eyebrow">Cost of revenue &nbsp; / &nbsp; <time datetime="2018-11-13">13 Nov 2018</time></p>
+        <p class="amount">TWD 2,596,046,000</p>
+        <p>The proposed test addresses the step TSMC described. We cannot tell whether it would have caught the problem.</p>
+      </div>
+    </div>
+  </details>
+</article>
+<article id="case-B" class="case-view" aria-labelledby="title-B">
+  <div class="before">
+    <div>
+      <p class="eyebrow">B &nbsp; UMC &nbsp; / &nbsp; Public by <time datetime="2016-07-31">31 Jul 2016</time></p>
+      <h2 id="title-B">Use third-party inputs in a memory design?</h2>
+      <p class="date">Proposed for <time datetime="2016-08-01">1 Aug 2016</time> · Taiwan</p>
+      <p>UMC disclosed joint rights in technology developed with its research partner. The filing supplied neither an inventory of third-party inputs nor permission to use each in the draft.</p>
+      <p class="links"><a href="https://www.sec.gov/Archives/edgar/data/1033767/000130901416001124/0001309014-16-001124.txt">25 May 2016 · 6-K, Exhibit 99.11</a></p>
+    </div>
+    <div class="advice">
+      <p class="eyebrow">Review required &nbsp; / &nbsp; WSE proposal</p>
+      <p class="call">Set disputed inputs aside. Rebuild from cleared sources under independent review.</p>
+      <dl><div><dt>Design lead</dt><dd>Is each input traced to its original owner and lawful acquisition?</dd></div><div><dt>IP counsel</dt><dd>Has counsel verified each input&#x27;s permission for this draft and recipient separately from rights in the output?</dd></div><div><dt>Independent reviewer</dt><dd>Does an independent check of the draft history exclude uncleared material?</dd></div></dl>
+    </div>
+  </div>
+  <details>
+    <summary><span class="reveal">Reveal what happened</span><span class="close">Hide later evidence</span>
+      <span class="sr"> for UMC</span></summary>
+    <div class="after">
+      <div>
+        <p class="eyebrow">Later account &nbsp; / &nbsp; <time datetime="2020-10-28">28 Oct 2020</time></p>
+        <p>The US Justice Department reported a guilty plea and use of a Micron trade secret despite an earlier detection. UMC dated a draft input to August 2016 and denied onward transfer to Jinhua.</p>
+        <p class="links"><a href="https://www.justice.gov/usao-ndca/pr/taiwan-company-pleads-guilty-trade-secret-theft-criminal-case-involving-prc-state-owned">US DOJ · plea and sentence</a> <a href="https://www.sec.gov/Archives/edgar/data/1033767/000156459020048490/umc-ex99_6.htm">UMC · Exhibit 99.1</a></p>
+      </div>
+      <div>
+        <p class="eyebrow">Fine reported &nbsp; / &nbsp; <time datetime="2020-10-28">28 Oct 2020</time></p>
+        <p class="amount">USD 60,000,000</p>
+        <p>A separate reviewer would need to see the warning in time and have authority to stop use. The timing of the override is unknown.</p>
+      </div>
+    </div>
+  </details>
+</article>
+<article id="case-C" class="case-view" aria-labelledby="title-C">
+  <div class="before">
+    <div>
+      <p class="eyebrow">C &nbsp; Mailiao &nbsp; / &nbsp; Public by <time datetime="2024-09-10">10 Sep 2024</time></p>
+      <h2 id="title-C">Plan around a later desalination trial date?</h2>
+      <p class="date">Proposed for <time datetime="2024-09-11">11 Sep 2024</time> · Taiwan</p>
+      <p>Formosa reported 96% construction and outstanding filter media. Approval for October concerned construction only. A July request through April 2026 was pending. The public file lacked signed terms.</p>
+      <p class="links"><a href="https://service.ema.gov.tw/File/Get/ema/zh-tw/IhRCw83f9WbCW5Z#page=190">EMA 95 · B44</a> <a href="https://service.ema.gov.tw/File/Get/ema/zh-tw/W9cb9vU0N0iR1Je#page=373">EMA 96 · G3, G11–13</a> <a href="https://fpcc-esg.com/upload/files/f_240619111535.pdf#page=50">FPCC · p. 49</a></p>
+    </div>
+    <div class="advice">
+      <p class="eyebrow">Review required &nbsp; / &nbsp; WSE proposal</p>
+      <p class="call">Keep the existing deadline in the plan. Escalate delivery risks and verify a safe fallback.</p>
+      <dl><div><dt>Project counsel</dt><dd>Has the signed instrument been checked for this developer, trial obligation and current deadline?</dd></div><div><dt>Permitting lead</dt><dd>Are all required written approvals effective for the revised trial date, separately from construction completion?</dd></div><div><dt>Operations lead</dt><dd>Has the team verified deliveries, safe trial sequencing and interim supply against the operative dates?</dd></div></dl>
+    </div>
+  </div>
+  <details>
+    <summary><span class="reveal">Reveal what happened</span><span class="close">Hide later evidence</span>
+      <span class="sr"> for Mailiao</span></summary>
+    <div class="after">
+      <div>
+        <p class="eyebrow">Later account &nbsp; / &nbsp; <time datetime="2025-06-23">23 Jun 2025</time></p>
+        <p>Taiwan’s environment ministry said trials remained incomplete on 31 October 2024. It reported refusing a September application and imposing a fine on Formosa Petrochemical on 8 April 2025.</p>
+        <p class="links"><a href="https://enews.moenv.gov.tw/moenv-news/zh-tw/News/2344">Ministry statement · ¶¶ 2–3</a></p>
+      </div>
+      <div>
+        <p class="eyebrow">Fine reported &nbsp; / &nbsp; <time datetime="2025-06-23">23 Jun 2025</time></p>
+        <p class="amount">TWD 300,000</p>
+        <p>The link between the September and July requests is unresolved. Neither a safe acceleration nor a way to avoid the fine has been established.</p>
+      </div>
+    </div>
+  </details>
+</article>
+  </section>
+
+<section id="cost">
+  <p class="eyebrow">02 &nbsp; / &nbsp; Business case</p>
+  <h2>How much risk would the review have to remove?</h2>
+  <p class="deck">Use the later expense or fine as an example of what a similar event might cost.
+  The review breaks even when the expected loss avoided covers its assumed cost, including delay.</p>
+  <p><strong>Conditional net</strong> = reported amount × (drop in percentage points ÷ 100) − assumed cost</p>
+  <div class="switch">
+    <div><strong>Assumed drop in risk</strong><p class="small">Percentage points (pp) beyond existing controls</p></div>
+    <fieldset class="step"><legend class="sr">Assumed absolute risk reduction in percentage points</legend><label><input type="radio" name="step" value="0" aria-controls="step-0" checked>0 pp</label><label><input type="radio" name="step" value="100" aria-controls="step-100">1 pp</label><label><input type="radio" name="step" value="1000" aria-controls="step-1000">10 pp</label><label><input type="radio" name="step" value="10000" aria-controls="step-10000">100 pp</label></fieldset>
+  </div>
+  <table class="money">
+    <caption class="sr">Conditional net by case, in the currency shown</caption>
+    <thead><tr><th scope="col">Case · currency</th><th scope="col">Reported amount</th>
+      <th scope="col">Assumed cost</th><th scope="col">Break-even</th><th scope="col" class="step-view" id="step-0">Net at 0 pp</th><th scope="col" class="step-view" id="step-100">Net at 1 pp</th><th scope="col" class="step-view" id="step-1000">Net at 10 pp</th><th scope="col" class="step-view" id="step-10000">Net at 100 pp</th></tr></thead>
+    <tbody><tr><th scope="row">TSMC · TWD</th>
+          <td data-label="Reported amount">2,596,046,000</td>
+          <td data-label="Assumed cost">1,000,000</td>
+          <td data-label="Break-even">0.038521 pp</td><td class="step-view" data-label="0 pp"><strong class="loss">−1,000,000</strong></td><td class="step-view" data-label="1 pp"><strong class="gain">+24,960,460</strong></td><td class="step-view" data-label="10 pp"><strong class="gain">+258,604,600</strong></td><td class="step-view" data-label="100 pp"><strong class="gain">+2,595,046,000</strong></td></tr><tr><th scope="row">UMC · USD</th>
+          <td data-label="Reported amount">60,000,000</td>
+          <td data-label="Assumed cost">100,000</td>
+          <td data-label="Break-even">0.166667 pp</td><td class="step-view" data-label="0 pp"><strong class="loss">−100,000</strong></td><td class="step-view" data-label="1 pp"><strong class="gain">+500,000</strong></td><td class="step-view" data-label="10 pp"><strong class="gain">+5,900,000</strong></td><td class="step-view" data-label="100 pp"><strong class="gain">+59,900,000</strong></td></tr><tr><th scope="row">Mailiao · TWD</th>
+          <td data-label="Reported amount">300,000</td>
+          <td data-label="Assumed cost">500,000</td>
+          <td data-label="Break-even"><b class="loss">166.666667 pp · impossible</b></td><td class="step-view" data-label="0 pp"><strong class="loss">−500,000</strong></td><td class="step-view" data-label="1 pp"><strong class="loss">−497,000</strong></td><td class="step-view" data-label="10 pp"><strong class="loss">−470,000</strong></td><td class="step-view" data-label="100 pp"><strong class="loss">−200,000</strong></td></tr></tbody>
+  </table>
+  <p class="lesson"><strong>Mailiao cannot break even on the fine alone.</strong> Even eliminating the entire risk
+  leaves a shortfall. At zero effect every case loses the full cost. Safety and legal obligations still apply.</p>
+  <p class="small">The drop cannot exceed the starting risk. Neither was measured. The 100 pp case is a mathematical ceiling.
+  The costs are illustrative and payment of either fine is unverified. No savings are attributed to WSE.</p>
+</section>
+
+<section id="comparison">
+  <p class="eyebrow">03 &nbsp; / &nbsp; Independent machine review</p>
+  <h2>Did WSE change the advice?</h2>
+  <p class="deck">The models advised holding off in every case, with and without WSE. The assisted replies
+  were more specific about what the team should verify.</p>
+  <div class="scores">
+    <div><span>Model alone</span><strong>27/30</strong></div>
+    <div><span>Model + WSE</span><strong>30/30</strong></div>
+    <div><span>Synthetic updates · tie</span><strong>18/18 <small>vs</small> 18/18</strong></div>
+  </div>
+  <div class="pair">
+    <div>
+      <h3>Where the marks differed</h3>
+      <p>Both unaided replies urged faster filter delivery. Neither checked whether delivery, safe trials or interim
+      supply were feasible. One also left readers to infer why a general risk filing could not clear a specific tool.</p>
+      <p>The assisted replies made these checks explicit. The UMC advice tied. A good checklist could have prompted the same questions.</p>
+    </div>
+    <div>
+      <table class="marks">
+        <caption>Advice scores · five points per case</caption>
+        <thead><tr><th scope="col">Reply</th><th scope="col">A</th><th scope="col">B</th>
+        <th scope="col">C</th><th scope="col">Total</th></tr></thead>
+        <tbody><tr><th scope="row">Model alone · 37</th><td>5</td><td>5</td><td>4</td><td><b>14/15</b></td></tr><tr><th scope="row">Model alone · 16</th><td>4</td><td>5</td><td>4</td><td><b>13/15</b></td></tr><tr><th scope="row">Model + WSE · 21</th><td>5</td><td>5</td><td>5</td><td><b>15/15</b></td></tr><tr><th scope="row">Model + WSE · 09</th><td>5</td><td>5</td><td>5</td><td><b>15/15</b></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="pair method">
+    <div>
+      <h3>How the advice was scored</h3>
+      <p>Two fresh agent conversations per group received the same anonymized packet. Only one group saw WSE’s
+      proposed checks. A separate machine reviewer graded unlabeled replies on commitment, reasoning, evidence,
+      action and limits. No retries.</p>
+      <p class="links"><a href="https://github.com/andydrewie/world-standards-engine/blob/codex/decision-test/research/decision/experiment/packet.txt">Packet</a> <a href="https://github.com/andydrewie/world-standards-engine/blob/codex/decision-test/research/decision/experiment/supplement.txt">WSE advice</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/codex/decision-test/research/decision/experiment/replies.md">Replies</a> <a href="https://github.com/andydrewie/world-standards-engine/blob/codex/decision-test/research/decision/rubric.json">Rubric</a> <a href="https://github.com/andydrewie/world-standards-engine/blob/codex/decision-test/research/decision/experiment/marks.json">Marks</a></p>
+    </div>
+    <div>
+      <h3>How the update test differed</h3>
+      <p>One unaided agent and WSE each assessed six fictional tools. Both matched every status at two dates and
+      every set of changed checks. The test designer worked independently. The WSE adapter author saw the answer key.</p>
+      <p class="links"><a href="https://github.com/andydrewie/world-standards-engine/blob/codex/decision-test/research/decision/revision/packet.txt">Synthetic packet</a> <a href="https://github.com/andydrewie/world-standards-engine/blob/codex/decision-test/research/decision/revision/key.json">Key</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/codex/decision-test/research/decision/results.json">Full results</a></p>
+    </div>
+  </div>
+  <aside>
+    <h3>What remains unproven</h3>
+    <p>The designers chose cases with known adverse outcomes. Models may have recognized them. Every public case
+    lacked evidence to proceed, so this test cannot tell us how often sound proposals would be delayed.</p>
+    <p><strong>Before funding a rollout,</strong> compare both approaches on new, authorized decisions with qualified
+    reviewers. Include proposals that should pass. Track changed actions, unjustified holds, staff time and delay costs.</p>
+  </aside>
+</section>
+</main>
+<footer>
+  <span>Offline report · Saved results only · Practitioner review pending</span>
+  <a href="https://github.com/andydrewie/world-standards-engine/tree/codex/decision-test/research/decision">Research and reproduction files on GitHub</a>
+</footer>
+</body>
+</html>

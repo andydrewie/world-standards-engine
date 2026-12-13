@@ -1,0 +1,11 @@
+{
+  "base": "7df0f763f9b8ff44af5efb3443480068d7dfd903",
+  "contract": "decision-brief/1",
+  "work": [
+    {"id": "interpretation", "checks": [1,2,3], "state": "frozen", "record": "acceptance.md"},
+    {"id": "engine", "checks": [1,2,3,4,5], "state": "integrated", "record": "../../wse/brief.py"},
+    {"id": "brief-and-site", "checks": [2,6], "state": "integrated", "record": "../../runs/chain/build.json"},
+    {"id": "verification", "checks": [1,2,3,4,5,6], "state": "run-on-each-head", "record": "https://github.com/andydrewie/world-standards-engine/pull/9/checks"},
+    {"id": "publication", "state": "authorized-after-verification", "record": "https://github.com/andydrewie/world-standards-engine/pull/9", "manifest": "https://andydrewie.github.io/world-standards-engine/site-manifest.json"}
+  ]
+}

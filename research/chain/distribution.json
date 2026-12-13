@@ -1,0 +1,90 @@
+[
+  {
+    "id": "move-epr",
+    "title": "Environmental Progress Report 2026",
+    "issuer": "Apple Inc.",
+    "date": "2026",
+    "url": "https://www.apple.com/environment/pdf/Apple_Environmental_Progress_Report_2026.pdf",
+    "locator": "pp. 33, 48–49, 76, 100 and 112 notes 38–39. FY2025 report.",
+    "sha256": "294587a989beb1bd2c1688e0bf67d18c601b55dcf582343ca87e917dc2aec38a",
+    "finding": "Apple reports 35% more iPhone 17 units per pallet than iPhone 16, hybrid ocean and air freight on selected routes, and 2,370,000 t CO2e from FY2025 product transport. Atea collects end-of-life iPhones for Daisy in the Netherlands.",
+    "limit": "Pallet configurations vary by market, including the US. No route, carrier, emissions saving or recovery destination follows for an individual iPhone."
+  },
+  {
+    "id": "move-cdp",
+    "title": "2025 CDP Corporate Questionnaire",
+    "issuer": "Apple Inc.",
+    "date": "2025",
+    "url": "https://www.apple.com/environment/pdf/Apple_CDP-Corporate-Questionnaire_2025.pdf",
+    "locator": "Q1.4–1.5 PDF p. 7. Q7.8 upstream and downstream transport PDF pp. 80–81 and 84. Year ended 28 September 2024.",
+    "sha256": "d06d26c0b3b6f02868cf23f2c40c26a482111e224387527f63bfd4376c8d696e",
+    "finding": "Apple reports 61,000 t CO2e upstream and 1,888,900 t CO2e downstream. Apple describes some shipments in each category crossing its intended sale boundary.",
+    "limit": "Operational control inventory. A company total cannot assign a shipment category or supply a route factor."
+  },
+  {
+    "id": "move-cht-sku",
+    "title": "Apple iPhone 17 256GB規格介紹",
+    "issuer": "Chunghwa Telecom · 中華電信股份有限公司個人家庭分公司",
+    "date": null,
+    "url": "https://www.cht.com.tw/home/consumer/mobservice/device/phones/000100006715",
+    "locator": "品名 and 品牌英中文. Product JSON-LD SKU 000100006715. Single-purchase confirmation panel (single-buy-confirm).",
+    "sha256": "5642ea1f5cdd6d0b7da3272525eaa314efa7e346717d28039a3541db04672e36",
+    "finding": "Chunghwa Telecom lists Apple iPhone 17 256GB-TWN under SKU 000100006715. Its purchase panel describes online payment and home delivery.",
+    "limit": "A Taiwan retail SKU cannot establish a US product footprint, current stock, an actual dispatch or a specific carrier."
+  },
+  {
+    "id": "move-cht",
+    "title": "最新 iPhone 17 搭配精采5G輕鬆換機",
+    "issuer": "Chunghwa Telecom · 中華電信股份有限公司個人家庭分公司",
+    "date": null,
+    "url": "https://www.cht.com.tw/home/apple/iphone/iphone17",
+    "locator": "iPhone 17 豪禮A+B product cards 000100006715 and 000100006716. 舊機還能折 links to the recycleseno program.",
+    "sha256": "d9fba5d6d9618191e664562af3251c0d81afd4c02c5918656055baca27edc9d8",
+    "finding": "Chunghwa Telecom’s online store in Taiwan advertises iPhone 17 in 256GB and 512GB variants and links to an older-device trade-in offer.",
+    "limit": "The commercial offer identifies a retail channel. An individual sale, serial number, freight provider or factory remains unverified."
+  },
+  {
+    "id": "move-tw",
+    "title": "出貨與運送 · Apple 台灣",
+    "issuer": "Apple Inc.",
+    "date": null,
+    "url": "https://www.apple.com/tw/shop/help/shipping_delivery",
+    "locator": "Apple 直營店取貨服務, 出貨通知 and 送達時需要簽收.",
+    "sha256": "fcc0609358b1d013ffb11b4d02386f1c79f151f1c9cd0a74eabc22cc6c5ddc54",
+    "finding": "Apple Taiwan describes store pickup and delivery. For a shipped item, the notification identifies the carrier, tracking number and delivery date.",
+    "limit": "Apple direct orders only. No named carrier for a particular Taiwan shipment or for another retailer."
+  },
+  {
+    "id": "move-au",
+    "title": "Delivery & Pick-up · Apple Australia",
+    "issuer": "Apple Inc.",
+    "date": null,
+    "url": "https://www.apple.com/au/shop/help/shipping_delivery",
+    "locator": "What time will my order be delivered? Alternative addresses and Signature on delivery.",
+    "sha256": "13b43cd24e6f89a2589a2f6c453389c763d26eb875290ff593e9500154f6df54",
+    "finding": "Apple Australia describes orders shipped by TNT and Australia Post. It describes a business signature waiver for TNT and no required signature for Australia Post service.",
+    "limit": "These public service options cannot identify the booked carrier or delivery evidence on any specific order or lane."
+  },
+  {
+    "id": "move-us",
+    "title": "Shipping & Pickup · Apple US",
+    "issuer": "Apple Inc.",
+    "date": null,
+    "url": "https://www.apple.com/shop/help/shipping_delivery",
+    "locator": "Carrier Delivery Options, including Pick up package at carrier’s local facility.",
+    "sha256": "fbb6a5ab4ea4ef0d9e8ea06ffa5b53f21341a5edf8136cb16696b4c274f72580",
+    "finding": "Apple chooses the carrier and refers US customers to FedEx Delivery Manager and UPS MyChoice for possible additional options.",
+    "limit": "A service reference cannot establish a freight contract, assigned carrier, shipping mode or delivered unit."
+  },
+  {
+    "id": "move-senao",
+    "title": "門市舊機回收換新機",
+    "issuer": "Chunghwa Telecom · 中華電信股份有限公司個人家庭分公司",
+    "date": null,
+    "url": "https://www.cht.com.tw/home/campaign/recycleseno",
+    "locator": "回收舊機加碼折價 ① iPhone機款, notes 1–6. 貼心叮嚀 items 1, 3–7.",
+    "sha256": "0a79cc02038b87b0f91c208f679e3d776b88bcf2a3ad6de01b1d6a6fa0ca8f40",
+    "finding": "Chunghwa’s program describes an SMS voucher from 神腦國際 (Senao International) for a qualifying trade-in toward iPhone 17. The old phone transfers to Senao when the transaction concludes.",
+    "limit": "Confirm current online terms and intake channel. Title transfer cannot establish pickup, material recovery, Apple Trade In participation or routing to Daisy."
+  }
+]

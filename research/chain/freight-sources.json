@@ -1,0 +1,46 @@
+[
+  {
+    "id": "freight-ghg4",
+    "title": "Technical Guidance for Calculating Scope 3 Emissions, Chapter 4 · Upstream Transportation and Distribution",
+    "issuer": "GHG Protocol",
+    "date": "2013-10",
+    "url": "https://ghgprotocol.org/sites/default/files/2022-12/Chapter4.pdf",
+    "locator": "Printed pp. 49–51, table 4.1, p. 57 and formula 4.6 on p. 61",
+    "sha256": "5240059c7a27663a541635902154da4a31d8d5c808661a976fe8fd8274504944",
+    "finding": "Aggregate legs by gross shipment mass, distance and mode-specific intensity. Outbound freight bought by the reporting company can fall under category 4.",
+    "limit": "Confirm transport purchaser, control, inclusion of packaging and pallets, distance basis, load allocation and factor scope before reuse."
+  },
+  {
+    "id": "freight-ghg9",
+    "title": "Technical Guidance for Calculating Scope 3 Emissions, Chapter 9 · Downstream Transportation and Distribution",
+    "issuer": "GHG Protocol",
+    "date": "2013-04",
+    "url": "https://ghgprotocol.org/sites/default/files/2022-12/Chapter9.pdf",
+    "locator": "Printed p. 102, category description",
+    "sha256": "a624620dba96e7d3dd33e7bdb5b3d83862d0dbf157f815cb22f2ad440c5a1964",
+    "finding": "Category 9 covers qualifying post-sale distribution, including third-party retail and storage. It excludes outbound distribution bought by the reporting company.",
+    "limit": "An itinerary alone leaves the corporate classification open. Establish the point of sale, operational control and who bought the service."
+  },
+  {
+    "id": "freight-uk-factors",
+    "title": "UK Government GHG Conversion Factors for Company Reporting 2026, full set v1",
+    "issuer": "UK Department for Energy Security and Net Zero",
+    "date": "2026-06-11",
+    "url": "https://assets.publishing.service.gov.uk/media/6a29392bade52dc0882218a8/ghg-conversion-factors-2026-full-set.xlsx",
+    "locator": "Freighting goods, rows 8–14, D63, E153, D100, H100. WTT- delivery vehs & freight, D58, E148, D95, E95",
+    "sha256": "b5c4f2f86cdc74707337b2fb013b44ded189a1b528f5e29ea99856ba65ae0205",
+    "finding": "The full set separates freight from well-to-tank factors and gives air freight variants with and without radiative forcing.",
+    "limit": "These are UK reporting factors for a sensitivity test. Shipment records and geographic, vehicle, allocation and method reviews remain necessary."
+  },
+  {
+    "id": "freight-uk-release",
+    "title": "Greenhouse gas reporting: conversion factors 2026",
+    "issuer": "UK Department for Energy Security and Net Zero",
+    "date": "2026-07-31",
+    "url": "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026",
+    "locator": "Details, July 2026 update and publication history",
+    "sha256": "2c5da5f414176ebd63625e1ee4cfab75725d265264de4378b799d71db3b63e3a",
+    "finding": "A July correction replaced erroneous zeros with blanks in the flat file for certain car and hotel entries. The June full set remained unchanged.",
+    "limit": "The correction does not establish an error in these freight factors. Retain the exact workbook and distinguish absent data from a stated zero."
+  }
+]

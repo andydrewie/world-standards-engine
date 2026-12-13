@@ -1,0 +1,587 @@
+{
+  "version": "apple-supplier/1",
+  "buyer": "Apple Inc.",
+  "asOf": "2022-03",
+  "checkedOn": "2026-12-12",
+  "scope": "The main cohort checks only the March 2022 electricity list. Other commitments, fund activity and later buyer reports have distinct populations and dates.",
+  "identity": {
+    "source": "research/board/entities.json",
+    "sha256": "ed0f65fd64ea0e72a4a356d2a2203b0cf8140d845c97e7098c9f3d27923abe90",
+    "asOf": "2026-12-11",
+    "basis": "Twenty issuer rows, excluding subsidiary banks. English short names are WSE annotations. Name matching is a research interpretation. Apple provides no Taiwan business IDs in the cited tables. The issuer code links a profile, without resolving the contracting party, group subsidiaries or sites.",
+    "rights": "Taiwan TWSE and FSC public company data, Government Data Open License v1.0. See cases/tw20/public/README.md for attribution and transformation details."
+  },
+  "hashBasis": "SHA-256 of complete downloaded response bodies. acquiredAt is the UTC download completion from the local file timestamp. HTML bytes may change. Dates of publication, reporting snapshots and acquisition are separate. No exact historical online time has been inferred.",
+  "review": "Public-source research. No company validation, independent measurement, practitioner approval or operational authority established.",
+  "sources": [
+    {
+      "id": "apple-2022",
+      "publisher": "Apple Inc.",
+      "title": "Supplier Clean Energy 2022 Program Update",
+      "type": "program report",
+      "language": "en",
+      "format": "PDF",
+      "date": "2022-03",
+      "dateBasis": "Month of the reported snapshot on pp. 1 and 5. The 2022 edition gives no commitment dates for these individual names.",
+      "url": "https://www.apple.com/environment/pdf/Apple_Supplier_Clean_Energy_Program_Update_2022.pdf",
+      "locator": "PDF pp. 1 and 5 for the population and date, pp. 6–7 for Supplier Commitments.",
+      "acquiredAt": "2026-12-12T22:29:07.120317Z",
+      "bytes": 1921675,
+      "sha256": "e7858dbc7e9b67133c7cdcc41bede750ae3c9463415adf753a2d501ab3866709",
+      "rights": "Apple Inc. retains rights. Public reference and independently summarized facts only. No source file or redistribution permission included.",
+      "observation": "Apple lists 213 suppliers committed to using 100% renewable electricity for Apple production globally as of March 2022.",
+      "limits": "Listed commitments. No supplier-specific achievement, legal counterparty ID, order, price or assurance of a named supplier’s performance."
+    },
+    {
+      "id": "apple-2021",
+      "publisher": "Apple Inc.",
+      "title": "Supplier Clean Energy 2021 Program Update",
+      "type": "program report",
+      "language": "en",
+      "format": "PDF",
+      "date": "2021",
+      "dateBasis": "Edition year. Page 7 of the 2022 update refers to the previous update in April 2021.",
+      "url": "https://www.apple.com/environment/pdf/Apple_Supplier_Clean_Energy_Program_Update_2021.pdf",
+      "locator": "PDF p. 5 Supplier Projects, pp. 6–10 supplier rows, p. 10 legend and notes.",
+      "acquiredAt": "2026-12-12T22:29:40.221276Z",
+      "bytes": 898560,
+      "sha256": "e2831df7a982f6695a624a7279f8053726b1305237be5852b39318bc4a52039f",
+      "rights": "Apple Inc. retains rights. Public reference and independently summarized facts only. No source file or redistribution permission included.",
+      "observation": "Apple describes supplier-identified renewable energy solutions and markets. The table mixes planned, in-progress and operating solutions. TBD means the solution had yet to be finalized.",
+      "limits": "Rows are partial portfolios. For a row with multiple markets, the table cannot assign a method to a specific market. Dates, generation and Apple-specific electricity shares for these suppliers remain unknown."
+    },
+    {
+      "id": "apple-2023",
+      "publisher": "Apple Inc.",
+      "title": "Apple and global suppliers expand renewable energy to 13.7 gigawatts",
+      "type": "news",
+      "language": "en",
+      "format": "HTML",
+      "date": "2023-04-05",
+      "dateBasis": "Publication date displayed in Apple Newsroom.",
+      "url": "https://www.apple.com/newsroom/2023/04/apple-and-global-suppliers-expand-renewable-energy-to-13-point-7-gigawatts/",
+      "locator": "U.S. manufacturing partners paragraph naming Bemis Associates and South Korea paragraph naming SK hynix.",
+      "acquiredAt": "2026-12-12T22:31:39.235229Z",
+      "bytes": 206394,
+      "sha256": "0e4c9a6ac66e49765dd72efb13872f84b3c6788620f28147ef0fb8567a4c365e",
+      "rights": "Apple Inc. retains rights. Public reference and independently summarized facts only. No source file or redistribution permission included.",
+      "observation": "Apple reports 100% renewable electricity for all Apple-related production by Bemis Associates and 100% renewable energy for SK hynix’s Apple production in South Korea.",
+      "limits": "Both statements are buyer reports. No metered period, certificate allocation, supplier-wide percentage, deal terms, achievement date or independent verification is established."
+    },
+    {
+      "id": "apple-fund-2018",
+      "publisher": "Apple Inc.",
+      "title": "Apple launches new clean energy fund in China",
+      "type": "news",
+      "language": "en",
+      "format": "HTML",
+      "date": "2018-07-12",
+      "dateBasis": "Publication date displayed in Apple Newsroom.",
+      "url": "https://www.apple.com/newsroom/2018/07/apple-launches-new-clean-energy-fund-in-china/",
+      "locator": "Opening paragraph and closing list of initial China Clean Energy Fund participants, entries 2, 7 and 10.",
+      "acquiredAt": "2026-12-12T22:30:06.386378Z",
+      "bytes": 149653,
+      "sha256": "9ee5201321d789888cbf429d353dfb30717812063823a748fefa70f1bdb2aab2",
+      "rights": "Apple Inc. retains rights. Public reference and independently summarized facts only. No source file or redistribution permission included.",
+      "observation": "Apple names Compal Electronics, Pegatron and Wistron among ten initial suppliers. Apple and the ten planned to invest nearly US$300 million together over four years.",
+      "limits": "Aggregate planned investment. Each contribution, purchase price, order value and attributed generation are undisclosed here."
+    },
+    {
+      "id": "apple-fund-2019",
+      "publisher": "Apple Inc.",
+      "title": "Apple-launched China Clean Energy Fund invests in three wind farms",
+      "type": "news",
+      "language": "en",
+      "format": "HTML",
+      "date": "2019-09-24",
+      "dateBasis": "Publication date displayed in Apple Newsroom.",
+      "url": "https://www.apple.com/newsroom/2019/09/apple-launched-china-clean-energy-fund-invests-in-three-wind-farms/",
+      "locator": "Opening three paragraphs on Hunan and Hubei and Lisa Jackson’s statement on supply to the grid.",
+      "acquiredAt": "2026-12-12T22:31:11.907953Z",
+      "bytes": 160561,
+      "sha256": "31c1b745fccf11b0fa0487e8405cd4b3b820ed27feaba13789d1d94caab30e4c",
+      "rights": "Apple Inc. retains rights. Public reference and independently summarized facts only. No source file or redistribution permission included.",
+      "observation": "Apple reports the first three fund projects supplying power to the grid. The two Hunan farms are 48 MW each and the Hubei farm is 38 MW.",
+      "limits": "MW describes capacity. No generation in MWh or allocation of energy attributes to any specific participant follows from these figures."
+    },
+    {
+      "id": "apple-fund-2024",
+      "publisher": "Apple Inc.",
+      "title": "Apple ramps up investment in clean energy and water around the world",
+      "type": "news",
+      "language": "en",
+      "format": "HTML",
+      "date": "2024-04-17",
+      "dateBasis": "Publication date displayed in Apple Newsroom.",
+      "url": "https://www.apple.com/newsroom/2024/04/apple-ramps-up-investment-in-clean-energy-and-water-around-the-world/",
+      "locator": "China Clean Energy Fund paragraph mentioning 14 provinces.",
+      "acquiredAt": "2026-12-12T22:31:39.584827Z",
+      "bytes": 196649,
+      "sha256": "96093023d28410f85c930fce0fc8044a6e3cd48f90713107deb56b1900cf9363",
+      "rights": "Apple Inc. retains rights. Public reference and independently summarized facts only. No source file or redistribution permission included.",
+      "observation": "Apple reports over 1 GW in new wind and solar projects, with over 2,400 GWh per year expected. This retrospective refers to twelve supplier participants.",
+      "limits": "Forecast energy is separate from realized production. The 2018 source names ten initial participants. The later count does not supply a roster or identify when membership changed."
+    },
+    {
+      "id": "apple-gas-2025",
+      "publisher": "Apple Inc.",
+      "title": "2025 Environmental Progress Report",
+      "type": "program report",
+      "language": "en",
+      "format": "PDF",
+      "date": "2025-03",
+      "dateBasis": "March 2025 commitment snapshot on p. 32, separate from the underlying reporting year.",
+      "url": "https://www.apple.com/environment/pdf/Apple_Environmental_Progress_Report_2025.pdf",
+      "locator": "PDF p. 32 F-GHG abatement feature and non-exhaustive manufacturer list, p. 126 notes 49–50.",
+      "acquiredAt": "2026-12-12T22:29:01.384151Z",
+      "bytes": 22928608,
+      "sha256": "597676e8b48ac45529303abc7ef47425ca62ff4efc3a375962a077a033525f74",
+      "rights": "Apple Inc. retains rights. Public reference and independently summarized facts only. No source file or redistribution permission included.",
+      "observation": "Apple names Taiwan Semiconductor Manufacturing Company Limited and United Microelectronics Corporation among manufacturers committed to abating at least 90% of covered fluorinated greenhouse gas emissions across entire facilities with Apple production. The commitment includes other customers’ production at those facilities.",
+      "limits": "The engagement concerns applicable IPCC Tier 2c processes, excludes fabless suppliers and specifies particular gases. The report gives no individual facility results for either name in the feature."
+    },
+    {
+      "id": "compal-esg-2025",
+      "publisher": "Compal Electronics, Inc.",
+      "title": "Compal ESG Report 2025",
+      "type": "program report",
+      "language": "en",
+      "format": "PDF",
+      "date": "2026-08",
+      "dateBasis": "Edition for 2025 published in August 2026, as stated on PDF p. 3. The retained public Taiwan 20 download matches the digest in cases/tw20/issuers/2324.json.",
+      "url": "https://www.compal.com/esg/media/reports/pdf-files/Compal_ESG2025_EN_Web0819.pdf",
+      "locator": "PDF p. 3 publication and scope, p. 120 (printed 119) §4.5.2 and p. 130 (printed 129) §§5.3.1–5.3.3.",
+      "acquiredAt": "2026-12-11T21:50:22.857804Z",
+      "bytes": 17051344,
+      "sha256": "f6f4765a246ec04114a5554e9f857020e4cabcdeb1290687e034d1035637be5d",
+      "rights": "Compal Electronics, Inc. retains rights. Public reference and independently summarized facts only. No source file or redistribution permission included.",
+      "observation": "Compal reports a 57.2% renewable share of total energy in its 2025 operational boundary. The company describes its 2050 all-site renewable electricity goal and an initial internal carbon price of USD 19/tCO₂e. Inputs to that price include renewable energy procurement premiums.",
+      "limits": "Total energy across the reported operations is a different denominator from electricity for Apple production. The internal price is a planning reference. The passage supplies no premium paid by Apple."
+    }
+  ],
+  "cohort": [
+    {
+      "code": "1101",
+      "name": "TCC Group Holdings",
+      "nameZh": "臺灣水泥股份有限公司",
+      "businessId": "11913502",
+      "match": "unresolved",
+      "source": null,
+      "label": null,
+      "page": null,
+      "locator": null,
+      "scope": "No name match established in the March 2022 electricity list. Other relationships remain open.",
+      "solution": null
+    },
+    {
+      "code": "1216",
+      "name": "Uni-President",
+      "nameZh": "統一企業股份有限公司",
+      "businessId": "73251209",
+      "match": "unresolved",
+      "source": null,
+      "label": null,
+      "page": null,
+      "locator": null,
+      "scope": "No name match established in the March 2022 electricity list. Other relationships remain open.",
+      "solution": null
+    },
+    {
+      "code": "2002",
+      "name": "China Steel",
+      "nameZh": "中國鋼鐵股份有限公司",
+      "businessId": "30414175",
+      "match": "unresolved",
+      "source": null,
+      "label": null,
+      "page": null,
+      "locator": null,
+      "scope": "No name match established in the March 2022 electricity list. Other relationships remain open.",
+      "solution": null
+    },
+    {
+      "code": "2303",
+      "name": "UMC",
+      "nameZh": "聯華電子股份有限公司",
+      "businessId": "47217677",
+      "match": "unresolved",
+      "source": null,
+      "label": null,
+      "page": null,
+      "locator": null,
+      "scope": "No name match established in the March 2022 electricity list. Other relationships remain open.",
+      "solution": null
+    },
+    {
+      "code": "2308",
+      "name": "Delta",
+      "nameZh": "台達電子工業股份有限公司",
+      "businessId": "34051920",
+      "match": "unresolved",
+      "source": null,
+      "label": null,
+      "page": null,
+      "locator": null,
+      "scope": "No name match established in the March 2022 electricity list. Other relationships remain open.",
+      "solution": null
+    },
+    {
+      "code": "2317",
+      "name": "Hon Hai",
+      "nameZh": "鴻海精密工業股份有限公司",
+      "businessId": "04541302",
+      "match": "named",
+      "source": "apple-2022",
+      "label": "Hon Hai Precision Industry",
+      "page": 6,
+      "locator": "Supplier Commitments, PDF p. 6, middle column, Hon Hai Precision Industry.",
+      "scope": "Global commitment to 100% renewable electricity for Apple production as of March 2022.",
+      "solution": {
+        "source": "apple-2021",
+        "page": 7,
+        "markets": [
+          "Brazil",
+          "China mainland",
+          "India",
+          "USA"
+        ],
+        "methods": [
+          "Onsite solar",
+          "Solar and wind power purchases",
+          "Direct solar investment"
+        ],
+        "status": "identified"
+      },
+      "identityLimit": "Supplier name only. No attribution to a particular Foxconn subsidiary."
+    },
+    {
+      "code": "2324",
+      "name": "Compal",
+      "nameZh": "仁寶電腦工業股份有限公司",
+      "businessId": "21222725",
+      "match": "named",
+      "source": "apple-2022",
+      "label": "Compal Electronics",
+      "page": 6,
+      "locator": "Supplier Commitments, PDF p. 6, left column, Compal Electronics.",
+      "scope": "Global commitment to 100% renewable electricity for Apple production as of March 2022.",
+      "solution": {
+        "source": "apple-2021",
+        "page": 6,
+        "markets": [
+          "China mainland"
+        ],
+        "methods": [
+          "China Clean Energy Fund"
+        ],
+        "status": "identified"
+      },
+      "identityLimit": "The 2025 company energy figure has a different reporting population."
+    },
+    {
+      "code": "2330",
+      "name": "TSMC",
+      "nameZh": "台灣積體電路製造股份有限公司",
+      "businessId": "22099131",
+      "match": "named",
+      "source": "apple-2022",
+      "label": "TSMC",
+      "page": 7,
+      "locator": "Supplier Commitments, PDF p. 7, right column, TSMC.",
+      "scope": "Global commitment to 100% renewable electricity for Apple production as of March 2022.",
+      "solution": {
+        "source": "apple-2021",
+        "page": 9,
+        "markets": [
+          "China mainland",
+          "Taiwan"
+        ],
+        "methods": [
+          "Solar and wind power purchases",
+          "Certificates"
+        ],
+        "status": "identified"
+      },
+      "identityLimit": "Apple uses an acronym here. The separate 2025 abatement list uses the full name."
+    },
+    {
+      "code": "2382",
+      "name": "Quanta",
+      "nameZh": "廣達電腦股份有限公司",
+      "businessId": "22822281",
+      "match": "named",
+      "source": "apple-2022",
+      "label": "Quanta Computer",
+      "page": 6,
+      "locator": "Supplier Commitments, PDF p. 6, right column, Quanta Computer.",
+      "scope": "Global commitment to 100% renewable electricity for Apple production as of March 2022.",
+      "solution": {
+        "source": "apple-2021",
+        "page": 8,
+        "markets": [
+          "China mainland"
+        ],
+        "methods": [
+          "Direct investment"
+        ],
+        "status": "identified"
+      },
+      "identityLimit": "No individual facility or investment vehicle identified."
+    },
+    {
+      "code": "2412",
+      "name": "Chunghwa Telecom",
+      "nameZh": "中華電信股份有限公司",
+      "businessId": "96979933",
+      "match": "unresolved",
+      "source": null,
+      "label": null,
+      "page": null,
+      "locator": null,
+      "scope": "No name match established in the March 2022 electricity list. Other relationships remain open.",
+      "solution": null
+    },
+    {
+      "code": "2454",
+      "name": "MediaTek",
+      "nameZh": "聯發科技股份有限公司",
+      "businessId": "84149961",
+      "match": "unresolved",
+      "source": null,
+      "label": null,
+      "page": null,
+      "locator": null,
+      "scope": "No name match established in the March 2022 electricity list. Other relationships remain open.",
+      "solution": null
+    },
+    {
+      "code": "2603",
+      "name": "Evergreen Marine",
+      "nameZh": "長榮海運股份有限公司",
+      "businessId": "11337775",
+      "match": "unresolved",
+      "source": null,
+      "label": null,
+      "page": null,
+      "locator": null,
+      "scope": "No name match established in the March 2022 electricity list. Other relationships remain open.",
+      "solution": null
+    },
+    {
+      "code": "2618",
+      "name": "EVA Airways",
+      "nameZh": "長榮航空股份有限公司",
+      "businessId": "23225229",
+      "match": "unresolved",
+      "source": null,
+      "label": null,
+      "page": null,
+      "locator": null,
+      "scope": "No name match established in the March 2022 electricity list. Other relationships remain open.",
+      "solution": null
+    },
+    {
+      "code": "2881",
+      "name": "Fubon Financial Holding",
+      "nameZh": "富邦金融控股股份有限公司",
+      "businessId": "03374805",
+      "match": "unresolved",
+      "source": null,
+      "label": null,
+      "page": null,
+      "locator": null,
+      "scope": "No name match established in the March 2022 electricity list. Other relationships remain open.",
+      "solution": null
+    },
+    {
+      "code": "2882",
+      "name": "Cathay Financial Holding",
+      "nameZh": "國泰金融控股股份有限公司",
+      "businessId": "70827406",
+      "match": "unresolved",
+      "source": null,
+      "label": null,
+      "page": null,
+      "locator": null,
+      "scope": "No name match established in the March 2022 electricity list. Other relationships remain open.",
+      "solution": null
+    },
+    {
+      "code": "2891",
+      "name": "CTBC Financial Holding",
+      "nameZh": "中國信託金融控股股份有限公司",
+      "businessId": "80333992",
+      "match": "unresolved",
+      "source": null,
+      "label": null,
+      "page": null,
+      "locator": null,
+      "scope": "No name match established in the March 2022 electricity list. Other relationships remain open.",
+      "solution": null
+    },
+    {
+      "code": "3231",
+      "name": "Wistron",
+      "nameZh": "緯創資通股份有限公司",
+      "businessId": "12868358",
+      "match": "named",
+      "source": "apple-2022",
+      "label": "Wistron",
+      "page": 7,
+      "locator": "Supplier Commitments, PDF p. 7, right column, Wistron.",
+      "scope": "Global commitment to 100% renewable electricity for Apple production as of March 2022.",
+      "solution": {
+        "source": "apple-2021",
+        "page": 10,
+        "markets": [
+          "China mainland",
+          "India"
+        ],
+        "methods": [
+          "Onsite solar",
+          "China Clean Energy Fund"
+        ],
+        "status": "identified"
+      },
+      "identityLimit": "No allocation between the two markets or to a named subsidiary."
+    },
+    {
+      "code": "3711",
+      "name": "ASE Technology Holding",
+      "nameZh": "日月光投資控股股份有限公司",
+      "businessId": "29187308",
+      "match": "named",
+      "source": "apple-2022",
+      "label": "ASE Technology Holding",
+      "page": 6,
+      "locator": "Supplier Commitments, PDF p. 6, left column, ASE Technology Holding.",
+      "scope": "Global commitment to 100% renewable electricity for Apple production as of March 2022.",
+      "solution": {
+        "source": "apple-2021",
+        "page": 6,
+        "markets": [
+          "China mainland",
+          "Taiwan"
+        ],
+        "methods": [],
+        "status": "pending"
+      },
+      "identityLimit": "Holding company name. No separate commitment inferred for an operating subsidiary or the similarly abbreviated assembly center on p. 7."
+    },
+    {
+      "code": "4938",
+      "name": "Pegatron",
+      "nameZh": "和碩聯合科技股份有限公司",
+      "businessId": "28689155",
+      "match": "named",
+      "source": "apple-2022",
+      "label": "Pegatron",
+      "page": 6,
+      "locator": "Supplier Commitments, PDF p. 6, right column, Pegatron.",
+      "scope": "Global commitment to 100% renewable electricity for Apple production as of March 2022.",
+      "solution": {
+        "source": "apple-2021",
+        "page": 8,
+        "markets": [
+          "China mainland"
+        ],
+        "methods": [
+          "Onsite solar",
+          "China Clean Energy Fund"
+        ],
+        "status": "identified"
+      },
+      "identityLimit": "No separate commitment inferred for any subsidiary."
+    },
+    {
+      "code": "6505",
+      "name": "Formosa Petrochemical",
+      "nameZh": "台塑石化股份有限公司",
+      "businessId": "86522210",
+      "match": "unresolved",
+      "source": null,
+      "label": null,
+      "page": null,
+      "locator": null,
+      "scope": "No name match established in the March 2022 electricity list. Other relationships remain open.",
+      "solution": null
+    }
+  ],
+  "otherCommitments": [
+    {
+      "code": "2303",
+      "label": "United Microelectronics Corporation",
+      "source": "apple-gas-2025",
+      "page": 32,
+      "locator": "PDF p. 32, manufacturer table, right column, row 11. See p. 126 notes 49–50.",
+      "scope": "At least 90% abatement of covered fluorinated greenhouse gas emissions across entire facilities with Apple production.",
+      "asOf": "2025-03",
+      "kind": "F-GHG abatement commitment"
+    },
+    {
+      "code": "2330",
+      "label": "Taiwan Semiconductor Manufacturing Company Limited",
+      "source": "apple-gas-2025",
+      "page": 32,
+      "locator": "PDF p. 32, manufacturer table, right column, row 7. See p. 126 notes 49–50.",
+      "scope": "At least 90% abatement of covered fluorinated greenhouse gas emissions across entire facilities with Apple production.",
+      "asOf": "2025-03",
+      "kind": "F-GHG abatement commitment"
+    }
+  ],
+  "progress": [
+    {
+      "label": "Bemis Associates",
+      "source": "apple-2023",
+      "locator": "U.S. manufacturing partners paragraph, Bemis Associates.",
+      "date": "2023-04-05",
+      "scope": "All Apple-related production.",
+      "metric": "Renewable electricity share",
+      "value": "100",
+      "unit": "%",
+      "status": "buyer-reported achievement",
+      "commitment": {
+        "source": "apple-2022",
+        "page": 6,
+        "locator": "Supplier Commitments, PDF p. 6, left column, Bemis Associates.",
+        "asOf": "2022-03"
+      }
+    },
+    {
+      "label": "SK hynix",
+      "source": "apple-2023",
+      "locator": "South Korea paragraph, SK hynix.",
+      "date": "2023-04-05",
+      "scope": "Apple production in South Korea only.",
+      "metric": "Renewable energy share",
+      "value": "100",
+      "unit": "%",
+      "status": "buyer-reported achievement",
+      "commitment": {
+        "source": "apple-2022",
+        "page": 7,
+        "locator": "Supplier Commitments, PDF p. 7, left column, SK hynix.",
+        "asOf": "2022-03"
+      }
+    }
+  ],
+  "fund": {
+    "source": "apple-fund-2018",
+    "participantsInCohort": [
+      "2324",
+      "4938",
+      "3231"
+    ],
+    "identifiedBy": "apple-2021",
+    "outcomeSources": [
+      "apple-fund-2019",
+      "apple-fund-2024"
+    ],
+    "scope": "Projects financed jointly. No output, cost or award assigned to individual suppliers."
+  },
+  "commercial": {
+    "appleUnitPremium": null,
+    "awardProbabilityChange": null,
+    "basis": "No comparable bids, award data or prices tied to the commitments in the reviewed sources. Missing values do not mean zero."
+  }
+}

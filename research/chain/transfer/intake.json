@@ -1,0 +1,68 @@
+{
+  "case": {
+    "entity": "Lamp Works",
+    "buyer": "Example Store",
+    "item": "Lamp Works desk lamp SKU LW-D17",
+    "site": "T12",
+    "market": "US",
+    "order": "EX-LW-0041",
+    "terms": "Simulated signed agreement LW-ES-7 annex 2 adopting supply-review/1 (2026-12-12), modeled terms by analogy for qualified supplier and line, material qualification and delivery.",
+    "date": "2027-03-02",
+    "commitments": [
+      "material",
+      "delivery"
+    ],
+    "current": {
+      "feed": "Reclaimed aluminum lot A83",
+      "processor": "Alloy Loop AL1",
+      "equipment": "T12 qualified line 4",
+      "pack": "US Lamp carton LC5",
+      "adhesive": "Carton glue G8",
+      "route": "Ocean T12 to US West DC 3",
+      "service": "Outside scope. No returns promise for this order."
+    },
+    "example": false
+  },
+  "step": {
+    "proposal": {
+      "feed": "Reclaimed aluminum lot A83",
+      "processor": "Alloy Loop AL1",
+      "equipment": "T12 qualified line 4",
+      "pack": "US Lamp carton LC5",
+      "adhesive": "Carton glue G8",
+      "route": "Ocean T12 to US West DC 3",
+      "service": "Outside scope. No returns promise for this order."
+    },
+    "cutoff": "2027-01-08",
+    "mode": "auto",
+    "extra": [],
+    "freight": {
+      "massKg": "800",
+      "currency": "USD",
+      "basis": "Hypothetical transport only, well to wheel CO2e, excluding aviation multiplier",
+      "current": {
+        "days": 22,
+        "cost": "750",
+        "legs": [
+          {
+            "mode": "sea",
+            "km": "9150",
+            "intensity": "22"
+          }
+        ]
+      },
+      "proposal": {
+        "days": 22,
+        "cost": "750",
+        "legs": [
+          {
+            "mode": "sea",
+            "km": "9150",
+            "intensity": "22"
+          }
+        ]
+      }
+    },
+    "add": []
+  }
+}

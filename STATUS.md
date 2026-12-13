@@ -1,12 +1,32 @@
 # Execution status
 
+## Decision brief · research release
+
+[Open the decision brief](https://andydrewie.github.io/world-standards-engine/) · [繁體中文](https://andydrewie.github.io/world-standards-engine/?lang=zh-Hant) · [Use your own order](docs/EXECUTIVE.md#review-your-own-order) · [Download the prepared reader](runs/chain/phone.html?raw=true) · [Agent JSON](runs/chain/brief.json) · [Frozen gates](research/executive/acceptance.md) · [Verification](research/executive/README.md) · [Queue](research/executive/queue.json) · [PR and current checks](https://github.com/andydrewie/world-standards-engine/pull/9)
+
+The order, energy bid, equipment, design and trial date reviews share an executive answer, accountable next step, supporting records and machine-readable handoff. A count cannot measure decision quality. Human authority remains separate. The public site presents prepared examples. Fresh reviews run locally.
+
+The [site manifest](https://andydrewie.github.io/world-standards-engine/site-manifest.json) binds the reader to its exact source commit and the earlier Scope 1 release to its original artifact. The [release record](https://github.com/andydrewie/world-standards-engine/pull/9) identifies the reviewed head, checks and publication. [Four adverse cases](research/executive/README.md#pre-publication-correction--supplier-fallback) explain why earlier affected briefs should be regenerated.
+
+## Follow a phone
+
+[Map and findings](research/chain/README.md) · [Standalone reader](runs/chain/phone.html?raw=true) · [Local review and agent contract](docs/CHAIN.md) · [Checks](runs/chain/README.md) · [Queue](research/chain/queue.json)
+
+A supplier change now produces a list of affected and preserved commitments with owners, evidence requests, alternatives and an export for replay. The reader illustrates separate Apple disclosures and a fictional order. A [compact export](runs/chain/actions.json) limits the work list to active requests. An [independent machine reader](research/chain/transfer/README.md) tried a desk lamp with two promises. An actual route requires order and transfer records. Scope selection preserves declared commitments and checks triggered by the proposed activity.
+
+## Decision review
+
+[Run locally](docs/DECISION.md) · [Test findings](research/decision/README.md) · [Inputs, responses and results](research/decision/results.json) · [Verification notes](runs/decision/README.md)
+
+The local application includes a pre-commitment workspace, [customer claim and pricing review](research/decision/apple/README.md), [buyer requirements](research/decision/network/README.md), equipment ledger and interactive historical report. Four independent response sessions and a separate machine grader tested the selected public cases. Neither commercial savings nor use by the issuers has been measured. Existing evidence and proof targets remain intact.
+
 ## Scope 1 evidence review · research release
 
-[Start a local review](docs/SCOPE.md) · [Prepared example](https://andydrewie.github.io/world-standards-engine/) · [Offline reader](runs/scope/review.zip?raw=true) · [Acceptance](research/scope/acceptance.md) · [Queue](research/scope/queue.json) · [Verification](runs/scope/README.md) · [PR #8](https://github.com/andydrewie/world-standards-engine/pull/8)
+[Start a local review](docs/SCOPE.md) · [Prepared example](https://andydrewie.github.io/world-standards-engine/scope/) · [Offline reader](runs/scope/review.zip?raw=true) · [Acceptance](research/scope/acceptance.md) · [Queue](research/scope/queue.json) · [Verification](runs/scope/README.md) · [PR #8](https://github.com/andydrewie/world-standards-engine/pull/8)
 
 A preparer can import a single WSE xBRL-JSON claim, check PDF or text suggestions against the original passages, and export or reopen a versioned assessment. A technical match cannot establish reliance rights. The [held-out machine review](research/scope/transfer/README.md) required extensive manual mapping. [Paired results](research/scope/effort/README.md) established no efficiency advantage. [Audit dispositions](docs/review-legacy.md) keep the earlier simulations bounded.
 
-[PR #8](https://github.com/andydrewie/world-standards-engine/pull/8) records the checked source, merge and Pages deployment. Compare the [served inventory](https://andydrewie.github.io/world-standards-engine/site-manifest.json) with the [release receipt](runs/scope/site-manifest.json). The public site serves prepared examples only. Run `./scripts/review` locally for new documents.
+[PR #8](https://github.com/andydrewie/world-standards-engine/pull/8) records the checked source, merge and Pages deployment. Its [release receipt](runs/scope/site-manifest.json) identifies the previous inventory. The new manifest retains that digest in `priorArtifactId`. The public site serves prepared examples only. Run `./scripts/review` locally for new documents.
 
 ## Development credit
 

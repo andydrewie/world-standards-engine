@@ -1,0 +1,42 @@
+{
+  "proposal": {
+    "feed": "Reclaimed aluminum lot A83",
+    "processor": "Alloy Loop AL1",
+    "equipment": "T12 qualified line 4",
+    "pack": "US Lamp carton LC5",
+    "adhesive": "Carton glue G8",
+    "route": "Air T12 to US West DC 3",
+    "service": "Outside scope. No returns promise for this order."
+  },
+  "cutoff": "2027-01-15",
+  "mode": "auto",
+  "extra": [],
+  "freight": {
+    "massKg": "800",
+    "currency": "USD",
+    "basis": "Hypothetical transport only, well to wheel CO2e, excluding aviation multiplier",
+    "current": {
+      "days": 22,
+      "cost": "750",
+      "legs": [
+        {
+          "mode": "sea",
+          "km": "9150",
+          "intensity": "22"
+        }
+      ]
+    },
+    "proposal": {
+      "days": 3,
+      "cost": "4100",
+      "legs": [
+        {
+          "mode": "air",
+          "km": "8900",
+          "intensity": "530"
+        }
+      ]
+    }
+  },
+  "add": []
+}

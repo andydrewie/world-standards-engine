@@ -1,0 +1,61 @@
+{
+  "version": "decision/1.0",
+  "profiles": [
+    {
+      "id": "equipment",
+      "domain": "cybersecurity-ot",
+      "title": ["Connect new equipment", "新設備連線"],
+      "scope": ["One tool, software build and production network. Include all three in the description.", "請填寫單一設備、軟體版本與生產網路。"],
+      "available": ["Keep the tool off production. Test it separately while existing lines continue where safe.", "設備暫不接入生產網路。獨立測試，原有產線在安全前提下繼續運行。"],
+      "checks": [
+        {"id":"isolate","owner":["Plant engineering","廠務工程"],"label":["Isolated test","隔離測試"],"ask":["Did this configuration pass a documented change test outside production?","此組態是否已在生產環境外通過有紀錄的變更測試？"]},
+        {"id":"integrity","owner":["Security lead","資安主管"],"label":["Build integrity","版本完整性"],"ask":["Did the installed software and firmware pass checks against the trusted baseline for this tool?","此設備安裝的軟韌體是否已通過可信基準的比對？"]},
+        {"id":"recovery","owner":["Operations lead","營運主管"],"label":["Recovery","復原能力"],"ask":["Has the team demonstrated a safe recovery path for this configuration?","團隊是否已針對此組態驗證安全復原程序？"]}
+      ],
+      "editions": [
+        {"from":"2018-04-16","standards":[
+          {"title":"NIST SP 800-53 Rev. 4 · CM-3(2), CM-4(1)","url":"https://doi.org/10.6028/NIST.SP.800-53r4","role":["Optional change testing and separate environment. Historical edition.","選用的變更測試及獨立測試環境。歷史版本。"]},
+          {"title":"NIST CSF 1.1 · PR.DS-6","url":"https://doi.org/10.6028/NIST.CSWP.04162018","role":["Integrity checks. Recovery demonstration is a WSE precaution.","完整性檢查。要求展示復原能力為 WSE 的預防措施。"]}
+        ]},
+        {"from":"2020-12-10","standards":[
+          {"title":"NIST SP 800-53 Rev. 5 · CM-3(2), CM-4(1), SI-7","url":"https://doi.org/10.6028/NIST.SP.800-53r5","role":["Optional test, separate environment and integrity controls. Recovery demonstration is a WSE precaution.","可選用測試、隔離環境與完整性控制。復原驗證為 WSE 預防措施。"]}
+        ]},
+        {"from":"2024-02-26","standards":[
+          {"title":"NIST SP 800-53 Rev. 5 · CM-3(2), CM-4(1)","url":"https://doi.org/10.6028/NIST.SP.800-53r5","role":["Optional change testing and separate environment. Recovery demonstration is a WSE precaution.","選用的變更測試及獨立環境。復原驗證為 WSE 預防措施。"]},
+          {"title":"NIST CSF 2.0 · ID.RA-09","url":"https://doi.org/10.6028/NIST.CSWP.29","role":["Assess authenticity and integrity before acquisition and use. Check the actual installed build.","取得及使用前評估真實性與完整性。核對實際安裝版本。"]}
+        ]}
+      ]
+    },
+    {
+      "id":"design",
+      "domain":"contracts-ip-competition",
+      "title":["Use third-party design inputs","採用外部設計資料"],
+      "scope":["One input set, draft version, purpose and recipient. Identify each in the description.","請列明一組輸入資料、草稿版本、目的與接收方。"],
+      "available":["Set disputed inputs aside. Rebuild from cleared sources under independent review.","隔離有爭議的資料，僅使用經核准的來源，在獨立審查下重建。"],
+      "checks":[
+        {"id":"origin","owner":["Design lead","設計主管"],"label":["Origin","來源"],"ask":["Is each input traced to its original owner and lawful acquisition?","每份資料是否可追溯至原權利人，且已確認取得合法？"]},
+        {"id":"rights","owner":["IP counsel","智財法務"],"label":["Permitted use","授權用途"],"ask":["Has counsel verified each input's permission for this draft and recipient separately from rights in the output?","法務是否已區分成果權利，並逐項確認對本草稿與接收方的使用授權？"]},
+        {"id":"release","owner":["Independent reviewer","獨立審查人"],"label":["Draft history","草稿歷程"],"ask":["Does an independent check of the draft history exclude uncleared material?","獨立查核草稿歷程後，是否確認未採用未獲核准的資料？"]}
+      ],
+      "editions":[{"from":"1996-01-19","standards":[
+        {"title":"Taiwan · 營業秘密法 §§ 2, 10","url":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0080028","role":["Check secrecy, improper acquisition and use with counsel. Independent release is a WSE safeguard. No liability determination.","請法務核對秘密性、取得與使用方式。獨立放行是 WSE 防護措施，並未認定責任。"]}
+      ]}]
+    },
+    {
+      "id":"milestone",
+      "domain":"sustainability-environment",
+      "title":["Rely on a revised trial date","採用新的試運轉期限"],
+      "scope":["One project and a proposed extension to an environmental trial milestone. Specify the approval and dates.","單一計畫之環評試運轉期限展延。請填寫核准文件與日期。"],
+      "available":["Keep the existing deadline in the plan. Escalate delivery risks and verify a safe fallback.","維持原期限，提報交貨風險並查核安全備案。"],
+      "checks":[
+        {"id":"terms","owner":["Project counsel","專案法務"],"label":["Governing terms","現行條件"],"ask":["Has the signed instrument been checked for this developer, trial obligation and current deadline?","是否已核對核定文件中的開發單位、試運轉義務與目前期限？"]},
+        {"id":"trial","owner":["Permitting lead","許可主管"],"label":["Effective extension","有效展延"],"ask":["Are all required written approvals effective for the revised trial date, separately from construction completion?","是否已取得新試運轉期限所需的全部有效書面核准，並與完工日期分別確認？"]},
+        {"id":"backstop","owner":["Operations lead","營運主管"],"label":["Feasible schedule","可行時程"],"ask":["Has the team verified deliveries, safe trial sequencing and interim supply against the operative dates?","是否已依有效日期，查驗交貨、安全試運轉順序及過渡供應？"]}
+      ],
+      "editions":[
+        {"from":"2024-09-10","standards":[{"title":"EMA · 96 · B44, G3, G11–13","url":"https://www.ema.gov.tw/affairs/enforcement/eia-supervision/6th-naphtha-cracker/meeting-materials/6626.html","role":["Historical project evidence motivates the questions. Obtain the actual governing instrument and applicable edition.","問題取自歷史計畫資料。須取得實際核准文件及適用版本。"]}]},
+        {"from":"2025-12-01","standards":[{"title":"Taiwan · 環境影響評估法 §§ 16–17","url":"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=O0090001","role":["For covered changes, check both competent authorities and effective commitments. Confirm classification and exceptions with counsel. Schedule feasibility is a WSE check.","涵蓋範圍內的變更須核對兩主管機關及有效承諾。分類與例外由法務確認。時程可行性由 WSE 另行檢查。"]}]}
+      ]
+    }
+  ]
+}

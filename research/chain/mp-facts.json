@@ -1,0 +1,297 @@
+{
+  "version": "chain-mp-quarter/1",
+  "source": "up-mp-quarter",
+  "entryPoint": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000057/mp-20260930.htm",
+  "accession": "0001801368-26-000057",
+  "filedOn": "2026-11-06",
+  "processor": {
+    "name": "Arelle",
+    "version": "2.48.1",
+    "observedOn": "2026-12-12",
+    "mode": "Original Inline XBRL, offline, validate, UTR, inconsistent duplicates, EDGAR transforms",
+    "documents": 28,
+    "processedFacts": 1372,
+    "nonInfoDiagnostics": [],
+    "transformCommit": "99e94b6c6f5ca2ef06a9c2f29b0a4290a7f959db",
+    "transformPins": "adapters/company_ixbrl/manifest.json#transformFiles"
+  },
+  "entity": {
+    "scheme": "http://www.sec.gov/CIK",
+    "identifier": "0001801368"
+  },
+  "namespaces": {
+    "mp": "http://mpmaterials.com/20260930",
+    "us-gaap": "http://fasb.org/us-gaap/2026",
+    "srt": "http://fasb.org/srt/2026",
+    "iso4217": "http://www.xbrl.org/2003/iso4217",
+    "dei": "http://xbrl.sec.gov/dei/2026"
+  },
+  "periodConvention": "XBRL instance dates as written. Date-only end and instant refer to the end of that day.",
+  "contexts": {
+    "c-1": {
+      "startDate": "2026-01-01",
+      "endDate": "2026-09-30",
+      "dimensions": {}
+    },
+    "c-174": {
+      "instant": "2026-09-30",
+      "dimensions": {
+        "srt:MajorCustomersAxis": "mp:AppleMember"
+      }
+    },
+    "c-175": {
+      "instant": "2025-12-31",
+      "dimensions": {
+        "srt:MajorCustomersAxis": "mp:AppleMember"
+      }
+    },
+    "c-207": {
+      "startDate": "2025-07-14",
+      "endDate": "2025-07-14",
+      "dimensions": {
+        "srt:MajorCustomersAxis": "mp:AppleMember"
+      }
+    }
+  },
+  "cover": {
+    "f-1": [
+      "dei:DocumentType",
+      "10-Q"
+    ],
+    "f-3": [
+      "dei:DocumentPeriodEndDate",
+      "2026-09-30"
+    ],
+    "f-26": [
+      "dei:EntityCentralIndexKey",
+      "0001801368"
+    ]
+  },
+  "observations": [
+    {
+      "id": "f-878",
+      "context": "c-174",
+      "concept": "mp:PrepaymentReceivable",
+      "unit": "iso4217:USD",
+      "value": "8000000",
+      "decimals": -3,
+      "scale": 3
+    },
+    {
+      "id": "f-879",
+      "context": "c-175",
+      "concept": "mp:PrepaymentReceivable",
+      "unit": "iso4217:USD",
+      "value": "32000000",
+      "decimals": -3,
+      "scale": 3
+    },
+    {
+      "id": "f-947",
+      "context": "c-207",
+      "concept": "mp:LongTermSupplyAgreementAgreedPrepaymentAmount",
+      "unit": "iso4217:USD",
+      "value": "200000000.0",
+      "decimals": -5,
+      "scale": 6
+    },
+    {
+      "id": "f-948",
+      "context": "c-174",
+      "concept": "mp:ContractWithCustomerLiabilityCumulativeAdditions",
+      "unit": "iso4217:USD",
+      "value": "80000000.0",
+      "decimals": -5,
+      "scale": 6
+    },
+    {
+      "id": "f-949",
+      "context": "c-174",
+      "concept": "us-gaap:ContractWithCustomerLiabilityCurrent",
+      "unit": "iso4217:USD",
+      "value": "4200000",
+      "decimals": -5,
+      "scale": 6
+    },
+    {
+      "id": "f-950",
+      "context": "c-174",
+      "concept": "us-gaap:ContractWithCustomerLiabilityNoncurrent",
+      "unit": "iso4217:USD",
+      "value": "75800000",
+      "decimals": -5,
+      "scale": 6
+    }
+  ],
+  "limits": "The tagged duration of f-947 is July 14. MP 8-K Item 8.01 reports July 15. Resolve separately. Prepayments received or collectible are no proof of shipments, revenue or material origin.",
+  "documents": [
+    {
+      "url": "http://www.xbrl.org/2003/xbrl-instance-2003-12-31.xsd",
+      "sha256": "5dbad94cecf42918b976449a8e1cb800d57e96442a9d0f5c00ca77e4da831827",
+      "size": 23637,
+      "acquisition": "arelle"
+    },
+    {
+      "url": "http://www.xbrl.org/2003/xbrl-linkbase-2003-12-31.xsd",
+      "sha256": "f906cd30bc47a81bd1c97e24447f4917b21eb3d8a8b4fc520129ce2534ac5bca",
+      "size": 16088,
+      "acquisition": "arelle"
+    },
+    {
+      "url": "http://www.xbrl.org/2003/xl-2003-12-31.xsd",
+      "sha256": "e28b0965d34f4879833b433a62d0d1e86e8b1f22e6b7642bab861983f5bb5818",
+      "size": 8734,
+      "acquisition": "arelle"
+    },
+    {
+      "url": "http://www.xbrl.org/2003/xlink-2003-12-31.xsd",
+      "sha256": "5ffa8cb747ccd11e0d6420cf5668b60e3b7a64e20915d0e1774e5559d3343971",
+      "size": 3350,
+      "acquisition": "arelle"
+    },
+    {
+      "url": "http://www.xbrl.org/2005/xbrldt-2005.xsd",
+      "sha256": "caf850f08d74c087c7946e6ea6d9fb5c0e9f8edf63bf639ccb9143e77e3390c7",
+      "size": 3929,
+      "acquisition": "arelle"
+    },
+    {
+      "url": "http://www.xbrl.org/2006/ref-2006-02-27.xsd",
+      "sha256": "fae0144a41edf741c3b74c866988f64d24714dba4ca822258dea8b490b7904b7",
+      "size": 6544,
+      "acquisition": "arelle"
+    },
+    {
+      "url": "http://www.xbrl.org/lrr/role/negated-2009-12-16.xsd",
+      "sha256": "b6b3fdd3bb93dad157f13586b5b9f14998b4940875c78af3f29d28116cc0092a",
+      "size": 2108,
+      "acquisition": "arelle"
+    },
+    {
+      "url": "http://www.xbrl.org/lrr/role/net-2009-12-16.xsd",
+      "sha256": "de7db88c29983dab5668dd437fdf659f9b66c1235e1e0240b79573305982a446",
+      "size": 864,
+      "acquisition": "arelle"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000057/mp-20260930.htm",
+      "sha256": "d3a17f84c9d0fb85bd377bddacac03b117c5cac717784b3373a249c6d1f85384",
+      "size": 2144962,
+      "acquisition": "publisher"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000057/mp-20260930.xsd",
+      "sha256": "d754a310b63830df6744b219362e959a2fea5108e2d73b4a817510dcb6775950",
+      "size": 75444,
+      "acquisition": "publisher"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000057/mp-20260930_cal.xml",
+      "sha256": "0623336791d79e1df482d17dcefe010989f5a082da989b88ed0817c00d1dac1e",
+      "size": 83081,
+      "acquisition": "publisher"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000057/mp-20260930_def.xml",
+      "sha256": "3d9e6c0de14138f0721030d57a90091a1bf5d1e231f7248a3e0bb28a6725f95e",
+      "size": 385000,
+      "acquisition": "publisher"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000057/mp-20260930_lab.xml",
+      "sha256": "f5374728932b7c6fe4a923f4a9da0439990df6b3377513b0b1a7b40514869db3",
+      "size": 796917,
+      "acquisition": "publisher"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000057/mp-20260930_pre.xml",
+      "sha256": "343ef90f0d201b4f4e712492d078a102d3e9763e5423bbc9fe7e80ff4b53dece",
+      "size": 614629,
+      "acquisition": "publisher"
+    },
+    {
+      "url": "https://www.xbrl.org/2020/extensible-enumerations-2.0.xsd",
+      "sha256": "17a021e3e3fd5ca2ff0cde05988c78f12a6cadd71077347e0ae4376a78b586e8",
+      "size": 2198,
+      "acquisition": "arelle"
+    },
+    {
+      "url": "https://www.xbrl.org/2023/calculation-1.1.xsd",
+      "sha256": "a41557cdbf0d05f8b726ebe07865042696ae590477bfb80fb4ffac9c22d3cfe8",
+      "size": 1343,
+      "acquisition": "arelle"
+    },
+    {
+      "url": "https://www.xbrl.org/dtr/type/2020-01-21/types.xsd",
+      "sha256": "a62f1f3635bc6b6cddd1422ab2c9ba00ebbe73cefc3500e207fa0e9c12ee0293",
+      "size": 43431,
+      "acquisition": "arelle"
+    },
+    {
+      "url": "https://www.xbrl.org/dtr/type/2024-01-31/types.xsd",
+      "sha256": "1fdffdb8629c8de20e33d47a0ff1fbdd84abea44f9e8c36e57a3c9e132c9ca35",
+      "size": 48107,
+      "acquisition": "arelle"
+    },
+    {
+      "url": "https://xbrl.fasb.org/srt/2026/elts/srt-2026.xsd",
+      "sha256": "896f1c578c59fbc2f139feb369b9cdefbf60caecf6053f17b8e808f394bc7611",
+      "size": 158620,
+      "acquisition": "publisher"
+    },
+    {
+      "url": "https://xbrl.fasb.org/srt/2026/elts/srt-roles-2026.xsd",
+      "sha256": "d90f5358e9446c6816c5a12bc29e18419e490fbf16357913c39c5976f22ccfea",
+      "size": 22547,
+      "acquisition": "publisher"
+    },
+    {
+      "url": "https://xbrl.fasb.org/srt/2026/elts/srt-types-2026.xsd",
+      "sha256": "6779e6359c57eb553c5d4d4af2abff98f8fe1dc067aba2dd74f74841b934a8a7",
+      "size": 1653,
+      "acquisition": "publisher"
+    },
+    {
+      "url": "https://xbrl.fasb.org/us-gaap/2026/elts/us-gaap-2026.xsd",
+      "sha256": "5df2d5054b8a37ef1a00bbbad621317833e7c2cb65a421a283128efbd707da7e",
+      "size": 4966701,
+      "acquisition": "publisher"
+    },
+    {
+      "url": "https://xbrl.fasb.org/us-gaap/2026/elts/us-roles-2026.xsd",
+      "sha256": "2086d04ad5cf3d9cb558c0ccba04b98e993729b25ec443cc431d97dc820b0256",
+      "size": 249678,
+      "acquisition": "publisher"
+    },
+    {
+      "url": "https://xbrl.fasb.org/us-gaap/2026/elts/us-types-2026.xsd",
+      "sha256": "12b0b39019120c63b923e66c5289333a50c7f8c3f10bcbf6bee3e4c3628332f7",
+      "size": 10707,
+      "acquisition": "publisher"
+    },
+    {
+      "url": "https://xbrl.sec.gov/country/2026/country-2026.xsd",
+      "sha256": "a1a84c1c00fe0348642c795dfe4bd55597a843d50a1e6bb84de32bb1e3f82c50",
+      "size": 42318,
+      "acquisition": "publisher"
+    },
+    {
+      "url": "https://xbrl.sec.gov/dei/2026/dei-2026.xsd",
+      "sha256": "678f0bb9560a5c6a6679ecc134ead63e3a3b999946d1b8cfe59b29002098756e",
+      "size": 74237,
+      "acquisition": "publisher"
+    },
+    {
+      "url": "https://xbrl.sec.gov/ecd/2026/ecd-2026.xsd",
+      "sha256": "77fbf3ab1ecfd6068f4c532ffb3015b92ae47dca58b2f4f3c3477822467979f5",
+      "size": 188353,
+      "acquisition": "publisher"
+    },
+    {
+      "url": "https://xbrl.sec.gov/stpr/2026/stpr-2026.xsd",
+      "sha256": "111c2a0ca6f9fedd383d215303fb714957d036e2fce6a663235197636453113e",
+      "size": 11955,
+      "acquisition": "publisher"
+    }
+  ]
+}

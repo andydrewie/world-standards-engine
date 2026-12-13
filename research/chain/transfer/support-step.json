@@ -1,0 +1,79 @@
+{
+  "proposal": {
+    "feed": "Reclaimed aluminum lot A83",
+    "processor": "Alloy Loop AL1",
+    "equipment": "T12 qualified line 4",
+    "pack": "US Lamp carton LC5",
+    "adhesive": "Carton glue G8",
+    "route": "Ocean T12 to US West DC 3",
+    "service": "Outside scope. No returns promise for this order."
+  },
+  "cutoff": "2027-01-14",
+  "mode": "auto",
+  "extra": [],
+  "freight": {
+    "massKg": "800",
+    "currency": "USD",
+    "basis": "Hypothetical transport only, well to wheel CO2e, excluding aviation multiplier",
+    "current": {
+      "days": 22,
+      "cost": "750",
+      "legs": [
+        {
+          "mode": "sea",
+          "km": "9150",
+          "intensity": "22"
+        }
+      ]
+    },
+    "proposal": {
+      "days": 22,
+      "cost": "750",
+      "legs": [
+        {
+          "mode": "sea",
+          "km": "9150",
+          "intensity": "22"
+        }
+      ]
+    }
+  },
+  "add": [
+    {
+      "check": "terms",
+      "recorded": "2027-01-09",
+      "state": "yes",
+      "ref": "Hypothetical EX-LW-0041 LW-ES-7 executed annex 2 pp 1-8 T12 terms and tier applicability"
+    },
+    {
+      "check": "origin",
+      "recorded": "2027-01-10",
+      "state": "yes",
+      "ref": "Hypothetical EX-LW-0041 A83 recovery receipt and sourcing report SR6 pp 9-17"
+    },
+    {
+      "check": "processor",
+      "recorded": "2027-01-11",
+      "state": "yes",
+      "ref": "Hypothetical EX-LW-0041 AL1 processor custody transfer QC57 sec 4 and diligence pp 2-6"
+    },
+    {
+      "check": "part",
+      "recorded": "2027-01-12",
+      "state": "yes",
+      "ref": "Hypothetical EX-LW-0041 LW-D17 qualified housing release rev 3 rows 8-15 and tier signoffs"
+    },
+    {
+      "check": "lane",
+      "recorded": "2027-01-13",
+      "state": "yes",
+      "ref": "Hypothetical EX-LW-0041 Sea booking SC35 legs and dispatch mandates p 2"
+    },
+    {
+      "check": "arrival",
+      "recorded": "2027-01-14",
+      "state": "yes",
+      "ref": "Hypothetical EX-LW-0041 Example Store DC 3 window and receiving acceptance W16 sec 3"
+    }
+  ]
+}

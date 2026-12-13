@@ -1,0 +1,267 @@
+{
+  "version": "supply-actions/1",
+  "policy": "supply-review/1",
+  "policyHash": "1774d9027a077b41eab01f0d2484e5b370ce67ba60d70cf0c402f5603952415d",
+  "assessment": "ae9ab17155832cc130af8e34efba26cc5d81d733d24d7a26c75209f44188a000",
+  "previous": "0b2e14914e3b6a07563b7ae4f4677b7e9a03ef9ba7f723fe3f73b091809a252c",
+  "case": {
+    "entity": "example:works",
+    "buyer": "example:retailer",
+    "site": "TW-41",
+    "market": "US · retail program A",
+    "order": "RFQ 21",
+    "item": "Handset 9 · 256 GB",
+    "date": "2027-02-15",
+    "example": true
+  },
+  "cutoff": "2027-01-11",
+  "mode": "auto",
+  "languages": [
+    "en",
+    "zh-Hant"
+  ],
+  "requiredStatus": "review-required",
+  "status": "review-required",
+  "changes": {
+    "days": {
+      "before": 24,
+      "proposed": 4
+    },
+    "factors": {
+      "before": [
+        "Illustrative well-to-wheel CO2e for transport legs only. No additional aviation multiplier.",
+        [
+          "100",
+          "20",
+          "100"
+        ]
+      ],
+      "proposed": [
+        "Illustrative well-to-wheel CO2e for transport legs only. No additional aviation multiplier.",
+        [
+          "100",
+          "600",
+          "100"
+        ]
+      ]
+    },
+    "lane": {
+      "before": [
+        "Ocean 7",
+        "1000",
+        [
+          [
+            "road",
+            "150"
+          ],
+          [
+            "sea",
+            "10000"
+          ],
+          [
+            "road",
+            "50"
+          ]
+        ]
+      ],
+      "proposed": [
+        "Air 4",
+        "1000",
+        [
+          [
+            "road",
+            "75"
+          ],
+          [
+            "air",
+            "8000"
+          ],
+          [
+            "road",
+            "25"
+          ]
+        ]
+      ]
+    }
+  },
+  "reopened": [
+    "delivery",
+    "footprint"
+  ],
+  "preservedChecks": [
+    "terms",
+    "origin",
+    "processor",
+    "part",
+    "power",
+    "pack",
+    "life"
+  ],
+  "commitments": {
+    "delivery": {
+      "required": true,
+      "evaluation": "unresolved",
+      "triggeredBy": [
+        "order",
+        "change.days",
+        "change.lane"
+      ],
+      "gaps": [
+        "lane",
+        "arrival"
+      ],
+      "name": [
+        "Promise delivery",
+        "承諾交貨"
+      ],
+      "alternative": [
+        "Keep the confirmed route or agree a revised window.",
+        "維持確認路線或協議新時段。"
+      ]
+    },
+    "fiber": {
+      "required": true,
+      "evaluation": "satisfied",
+      "triggeredBy": [
+        "order"
+      ],
+      "gaps": [],
+      "name": [
+        "Report fiber weight",
+        "申報纖維重量"
+      ]
+    },
+    "footprint": {
+      "required": true,
+      "evaluation": "unresolved",
+      "triggeredBy": [
+        "order"
+      ],
+      "gaps": [
+        "transport",
+        "claim"
+      ],
+      "name": [
+        "Reuse the footprint",
+        "沿用碳足跡"
+      ],
+      "alternative": [
+        "Retain the earlier estimate only for its original configuration. Recalculate before reuse.",
+        "舊估算僅供原組態使用。重新計算後方可沿用。"
+      ]
+    },
+    "material": {
+      "required": true,
+      "evaluation": "satisfied",
+      "triggeredBy": [
+        "order"
+      ],
+      "gaps": [],
+      "name": [
+        "Qualify the material",
+        "認可材料"
+      ]
+    }
+  },
+  "outside": [
+    "chemistry",
+    "equipment",
+    "returns"
+  ],
+  "tasks": [
+    {
+      "id": "lane",
+      "owner": [
+        "Logistics",
+        "物流主管"
+      ],
+      "ask": [
+        "Confirm the booked carrier, handoffs and dispatch authority for this route, load and destination. Request the transport record for each leg.",
+        "核對路線、貨載與目的地的訂艙承運人、交接與發運權限，逐段取得運輸紀錄。"
+      ],
+      "basis": "review",
+      "sources": [
+        "move-epr"
+      ],
+      "affects": [
+        "delivery"
+      ],
+      "state": "unknown",
+      "fit": "wrong-scope"
+    },
+    {
+      "id": "arrival",
+      "owner": [
+        "Distribution",
+        "配送主管"
+      ],
+      "ask": [
+        "Reconfirm the receiving channel, promised window and any service amendments with the buyer. Transit days alone cannot prove delivery.",
+        "與買方重新確認收貨通路、承諾時段及服務變更。運送天數不能證明交貨。"
+      ],
+      "basis": "review",
+      "sources": [
+        "move-epr"
+      ],
+      "affects": [
+        "delivery"
+      ],
+      "state": "unknown",
+      "fit": "wrong-scope"
+    },
+    {
+      "id": "transport",
+      "owner": [
+        "Carbon accounting",
+        "碳會計"
+      ],
+      "ask": [
+        "Check mode, mass, legs, compatible factor boundaries and omissions. Establish purchaser, sale point and control before classifying corporate emissions.",
+        "核對運具、重量、運段、係數邊界及遺漏。分類企業排放前，須先確立採購人、銷售時點及控制權。"
+      ],
+      "basis": "method",
+      "sources": [
+        "freight-ghg4",
+        "freight-ghg9"
+      ],
+      "affects": [
+        "footprint"
+      ],
+      "state": "unknown",
+      "fit": "wrong-scope"
+    },
+    {
+      "id": "claim",
+      "owner": [
+        "Disclosure lead",
+        "揭露主管"
+      ],
+      "ask": [
+        "Reconcile the new product model including manufacturing, transport, use and end of life. Avoid double counting a route and a lifecycle allocation. Check release rights separately.",
+        "重新核對製造、運輸、使用與生命終期模型，避免運段與生命週期分攤重複計入。另查發布權限。"
+      ],
+      "basis": "review",
+      "sources": [
+        "phone-per"
+      ],
+      "affects": [
+        "footprint"
+      ],
+      "state": "unknown",
+      "fit": "wrong-scope"
+    }
+  ],
+  "freight": {
+    "currentKg": "220",
+    "proposalKg": "4810",
+    "deltaKg": "4590",
+    "deltaCost": "4500",
+    "daysSaved": 20,
+    "currency": "USD",
+    "massKg": "1000",
+    "boundary": "transport-legs-only"
+  },
+  "executionAuthorized": false,
+  "publicationAuthorized": false,
+  "replayable": false
+}

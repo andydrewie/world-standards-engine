@@ -1,0 +1,200 @@
+[
+  {
+    "revision": 1,
+    "status": "blocked-under-assessed-rules",
+    "gapKwh": 300000,
+    "evidence": {
+      "mandate": "matched",
+      "boundary": "matched",
+      "power": "matched",
+      "progress": "matched",
+      "balance": "matched"
+    },
+    "offer": {
+      "baseContribution": "200000",
+      "offerContribution": "180000",
+      "maxSpend": "-8000.0",
+      "incrementalNet": "-18000.0",
+      "parityNet": "-18000.0",
+      "requiredPremium": "4.5000",
+      "requiredWinPct": "50.000000",
+      "ifLost": "-10000"
+    },
+    "disclosure": {
+      "owner": "Account lead · Lin (fictional)",
+      "publicReleaseAuthorized": false,
+      "buyerAcceptance": null,
+      "verifiedPricePremium": null,
+      "reputationValue": null,
+      "revisit": [
+        "balance"
+      ]
+    },
+    "executionAuthorized": false,
+    "digest": "62222a3342427fd5d8d9d0114845fd9baa9eaf473e247a2453329460016ce0c5"
+  },
+  {
+    "revision": 2,
+    "status": "review-required",
+    "gapKwh": 0,
+    "evidence": {
+      "mandate": "matched",
+      "boundary": "matched",
+      "power": "wrong-scope",
+      "progress": "matched",
+      "balance": "matched"
+    },
+    "offer": {
+      "baseContribution": "200000",
+      "offerContribution": "180000",
+      "maxSpend": "-8000.0",
+      "incrementalNet": "-18000.0",
+      "parityNet": "-18000.0",
+      "requiredPremium": "4.5000",
+      "requiredWinPct": "50.000000",
+      "ifLost": "-10000"
+    },
+    "disclosure": {
+      "owner": "Account lead · Lin (fictional)",
+      "publicReleaseAuthorized": false,
+      "buyerAcceptance": null,
+      "verifiedPricePremium": null,
+      "reputationValue": null,
+      "revisit": [
+        "power"
+      ]
+    },
+    "executionAuthorized": false,
+    "digest": "3ab2225c2b0d8345651ac491a66bb97198091c66fb43712124c13c436d14a600"
+  },
+  {
+    "revision": 3,
+    "status": "ready-within-assessed-scope",
+    "gapKwh": 0,
+    "evidence": {
+      "mandate": "matched",
+      "boundary": "matched",
+      "power": "matched",
+      "progress": "matched",
+      "balance": "matched"
+    },
+    "offer": {
+      "baseContribution": "200000",
+      "offerContribution": "180000",
+      "maxSpend": "-8000.0",
+      "incrementalNet": "-18000.0",
+      "parityNet": "-18000.0",
+      "requiredPremium": "4.5000",
+      "requiredWinPct": "50.000000",
+      "ifLost": "-10000"
+    },
+    "disclosure": {
+      "owner": "Account lead · Lin (fictional)",
+      "publicReleaseAuthorized": false,
+      "buyerAcceptance": null,
+      "verifiedPricePremium": null,
+      "reputationValue": null,
+      "revisit": []
+    },
+    "executionAuthorized": false,
+    "digest": "5136ae7760d660058b05d13d9d59aa1fe888da9dce40d39fcb30a1f25084a519"
+  },
+  {
+    "revision": 4,
+    "status": "ready-within-assessed-scope",
+    "gapKwh": 0,
+    "evidence": {
+      "mandate": "matched",
+      "boundary": "matched",
+      "power": "matched",
+      "progress": "matched",
+      "balance": "matched"
+    },
+    "offer": {
+      "baseContribution": "200000",
+      "offerContribution": "180000",
+      "maxSpend": "10000.0",
+      "incrementalNet": "0",
+      "parityNet": "0",
+      "requiredPremium": "0",
+      "requiredWinPct": "50.000000",
+      "ifLost": "-10000"
+    },
+    "disclosure": {
+      "owner": "Account lead · Lin (fictional)",
+      "publicReleaseAuthorized": false,
+      "buyerAcceptance": null,
+      "verifiedPricePremium": null,
+      "reputationValue": null,
+      "revisit": []
+    },
+    "executionAuthorized": false,
+    "digest": "71ba5570d1b32a3738edfa9e8e682e1f779e77af172850e327e432a0e4622d1c"
+  },
+  {
+    "revision": 5,
+    "status": "ready-within-assessed-scope",
+    "gapKwh": 0,
+    "evidence": {
+      "mandate": "matched",
+      "boundary": "matched",
+      "power": "matched",
+      "progress": "matched",
+      "balance": "matched"
+    },
+    "offer": {
+      "baseContribution": "200000",
+      "offerContribution": "230000",
+      "maxSpend": "12000.0",
+      "incrementalNet": "2000.0",
+      "parityNet": "-18000.0",
+      "requiredPremium": "4.5000",
+      "requiredWinPct": "39.130435",
+      "ifLost": "-10000"
+    },
+    "disclosure": {
+      "owner": "Account lead · Lin (fictional)",
+      "publicReleaseAuthorized": false,
+      "buyerAcceptance": null,
+      "verifiedPricePremium": null,
+      "reputationValue": null,
+      "revisit": []
+    },
+    "executionAuthorized": false,
+    "digest": "c6f2d873fb34f1d4485d6f4d4d1464e6e03657b78645235a3f74cc40b5638a69"
+  },
+  {
+    "revision": 6,
+    "status": "review-required",
+    "gapKwh": 0,
+    "evidence": {
+      "mandate": "matched",
+      "boundary": "matched",
+      "power": "withdrawn",
+      "progress": "matched",
+      "balance": "matched"
+    },
+    "offer": {
+      "baseContribution": "200000",
+      "offerContribution": "230000",
+      "maxSpend": "12000.0",
+      "incrementalNet": "2000.0",
+      "parityNet": "-18000.0",
+      "requiredPremium": "4.5000",
+      "requiredWinPct": "39.130435",
+      "ifLost": "-10000"
+    },
+    "disclosure": {
+      "owner": "Account lead · Lin (fictional)",
+      "publicReleaseAuthorized": false,
+      "buyerAcceptance": null,
+      "verifiedPricePremium": null,
+      "reputationValue": null,
+      "revisit": [
+        "power"
+      ]
+    },
+    "executionAuthorized": false,
+    "digest": "8b16a48a747972083d6a665e1713fc13c354988e3ae21823a8cf378804dd6e2e"
+  }
+]

@@ -1,0 +1,370 @@
+[
+  {
+    "name": "A ten percentage point gain at the original price exactly covers the investment",
+    "bid": {
+      "units": 10000,
+      "price": "100",
+      "unitCost": "80",
+      "extraCost": "2",
+      "premium": "0",
+      "investment": "10000",
+      "baseBps": 4000,
+      "offerBps": 5000,
+      "basis": null
+    },
+    "expected": {
+      "baseContribution": "200000",
+      "offerContribution": "180000",
+      "incrementalNet": "0",
+      "parityNet": "0",
+      "requiredPremium": "0",
+      "requiredWinPct": "50",
+      "maxSpend": "10000"
+    }
+  },
+  {
+    "name": "No reputation benefit is assumed when the award odds are unchanged",
+    "bid": {
+      "units": 10000,
+      "price": "100",
+      "unitCost": "80",
+      "extraCost": "2",
+      "premium": "0",
+      "investment": "10000",
+      "baseBps": 4000,
+      "offerBps": 4000,
+      "basis": null
+    },
+    "expected": {
+      "baseContribution": "200000",
+      "offerContribution": "180000",
+      "incrementalNet": "-18000",
+      "parityNet": "-18000",
+      "requiredPremium": "4.5",
+      "requiredWinPct": "50",
+      "maxSpend": "-8000"
+    }
+  },
+  {
+    "name": "A premium of five at unchanged odds clears the 4.50 threshold",
+    "bid": {
+      "units": 10000,
+      "price": "100",
+      "unitCost": "80",
+      "extraCost": "2",
+      "premium": "5",
+      "investment": "10000",
+      "baseBps": 4000,
+      "offerBps": 4000,
+      "basis": null
+    },
+    "expected": {
+      "baseContribution": "200000",
+      "offerContribution": "230000",
+      "incrementalNet": "2000",
+      "parityNet": "-18000",
+      "requiredPremium": "4.5",
+      "requiredWinPct": "39.130435",
+      "maxSpend": "12000"
+    }
+  },
+  {
+    "name": "A premium of four falls short when the odds fall to 37.5 percent",
+    "bid": {
+      "units": 10000,
+      "price": "100",
+      "unitCost": "80",
+      "extraCost": "2",
+      "premium": "4",
+      "investment": "10000",
+      "baseBps": 4000,
+      "offerBps": 3750,
+      "basis": null
+    },
+    "expected": {
+      "baseContribution": "200000",
+      "offerContribution": "220000",
+      "incrementalNet": "-7500",
+      "parityNet": "-22500",
+      "requiredPremium": "6",
+      "requiredWinPct": "40.909091",
+      "maxSpend": "2500"
+    }
+  },
+  {
+    "name": "A gain at the original price floors the minimum premium at zero",
+    "bid": {
+      "units": 10000,
+      "price": "100",
+      "unitCost": "80",
+      "extraCost": "2",
+      "premium": "0",
+      "investment": "10000",
+      "baseBps": 4000,
+      "offerBps": 6000,
+      "basis": null
+    },
+    "expected": {
+      "baseContribution": "200000",
+      "offerContribution": "180000",
+      "incrementalNet": "18000",
+      "parityNet": "18000",
+      "requiredPremium": "0",
+      "requiredWinPct": "50",
+      "maxSpend": "28000"
+    }
+  },
+  {
+    "name": "Even a certain award cannot cover these costs at the original price",
+    "bid": {
+      "units": 10000,
+      "price": "100",
+      "unitCost": "80",
+      "extraCost": "15",
+      "premium": "0",
+      "investment": "10000",
+      "baseBps": 4000,
+      "offerBps": 10000,
+      "basis": null
+    },
+    "expected": {
+      "baseContribution": "200000",
+      "offerContribution": "50000",
+      "incrementalNet": "-40000",
+      "parityNet": "-40000",
+      "requiredPremium": "4",
+      "requiredWinPct": "180",
+      "maxSpend": "-30000"
+    }
+  },
+  {
+    "name": "A lost bid still incurs the full upfront investment",
+    "bid": {
+      "units": 10000,
+      "price": "100",
+      "unitCost": "80",
+      "extraCost": "2",
+      "premium": "0",
+      "investment": "10000",
+      "baseBps": 4000,
+      "offerBps": 0,
+      "basis": null
+    },
+    "expected": {
+      "baseContribution": "200000",
+      "offerContribution": "180000",
+      "incrementalNet": "-90000",
+      "parityNet": "-90000",
+      "requiredPremium": null,
+      "requiredWinPct": "50",
+      "maxSpend": "-80000"
+    }
+  },
+  {
+    "name": "Zero offered margin prevents a win threshold but leaves a price threshold",
+    "bid": {
+      "units": 10000,
+      "price": "100",
+      "unitCost": "80",
+      "extraCost": "20",
+      "premium": "0",
+      "investment": "10000",
+      "baseBps": 4000,
+      "offerBps": 5000,
+      "basis": null
+    },
+    "expected": {
+      "baseContribution": "200000",
+      "offerContribution": "0",
+      "incrementalNet": "-90000",
+      "parityNet": "-90000",
+      "requiredPremium": "18",
+      "requiredWinPct": null,
+      "maxSpend": "-80000"
+    }
+  },
+  {
+    "name": "Winning at a negative margin increases the loss",
+    "bid": {
+      "units": 10000,
+      "price": "100",
+      "unitCost": "80",
+      "extraCost": "23",
+      "premium": "1",
+      "investment": "10000",
+      "baseBps": 4000,
+      "offerBps": 5000,
+      "basis": null
+    },
+    "expected": {
+      "baseContribution": "200000",
+      "offerContribution": "-20000",
+      "incrementalNet": "-100000",
+      "parityNet": "-105000",
+      "requiredPremium": "21",
+      "requiredWinPct": null,
+      "maxSpend": "-90000"
+    }
+  },
+  {
+    "name": "When both odds and upfront costs are zero the required win rate is zero",
+    "bid": {
+      "units": 10000,
+      "price": "100",
+      "unitCost": "80",
+      "extraCost": "2",
+      "premium": "0",
+      "investment": "0",
+      "baseBps": 0,
+      "offerBps": 0,
+      "basis": null
+    },
+    "expected": {
+      "baseContribution": "200000",
+      "offerContribution": "180000",
+      "incrementalNet": "0",
+      "parityNet": "0",
+      "requiredPremium": null,
+      "requiredWinPct": "0",
+      "maxSpend": "0"
+    }
+  },
+  {
+    "name": "Fractional money and basis points require both thresholds to round up",
+    "bid": {
+      "units": 37,
+      "price": "4.33",
+      "unitCost": "3.15",
+      "extraCost": "0.1",
+      "premium": "0.37",
+      "investment": "4.06",
+      "baseBps": 3333,
+      "offerBps": 4321,
+      "basis": null
+    },
+    "expected": {
+      "baseContribution": "43.66",
+      "offerContribution": "53.65",
+      "incrementalNet": "4.570287",
+      "parityNet": "-1.345162",
+      "requiredPremium": "0.0842",
+      "requiredWinPct": "34.691292",
+      "maxSpend": "8.630287"
+    }
+  },
+  {
+    "name": "Without offered odds the required award rate can still be calculated",
+    "bid": {
+      "units": 10000,
+      "price": "100",
+      "unitCost": "80",
+      "extraCost": "2",
+      "premium": "0",
+      "investment": "10000",
+      "baseBps": 4000,
+      "offerBps": null,
+      "basis": null
+    },
+    "expected": {
+      "baseContribution": "200000",
+      "offerContribution": "180000",
+      "incrementalNet": null,
+      "parityNet": null,
+      "requiredPremium": null,
+      "requiredWinPct": "50",
+      "maxSpend": null
+    }
+  },
+  {
+    "name": "Unknown original odds leave only the two contributions on award",
+    "bid": {
+      "units": 10000,
+      "price": "100",
+      "unitCost": "80",
+      "extraCost": "2",
+      "premium": "0",
+      "investment": "10000",
+      "baseBps": null,
+      "offerBps": 5000,
+      "basis": null
+    },
+    "expected": {
+      "baseContribution": "200000",
+      "offerContribution": "180000",
+      "incrementalNet": null,
+      "parityNet": null,
+      "requiredPremium": null,
+      "requiredWinPct": null,
+      "maxSpend": null
+    }
+  },
+  {
+    "name": "Unknown premium leaves parity and the required premium available",
+    "bid": {
+      "units": 10000,
+      "price": "100",
+      "unitCost": "80",
+      "extraCost": "2",
+      "premium": null,
+      "investment": "10000",
+      "baseBps": 4000,
+      "offerBps": 4000,
+      "basis": null
+    },
+    "expected": {
+      "baseContribution": "200000",
+      "offerContribution": null,
+      "incrementalNet": null,
+      "parityNet": "-18000",
+      "requiredPremium": "4.5",
+      "requiredWinPct": null,
+      "maxSpend": null
+    }
+  },
+  {
+    "name": "Unknown investment leaves the spending limit available",
+    "bid": {
+      "units": 10000,
+      "price": "100",
+      "unitCost": "80",
+      "extraCost": "2",
+      "premium": "0",
+      "investment": null,
+      "baseBps": 4000,
+      "offerBps": 5000,
+      "basis": null
+    },
+    "expected": {
+      "baseContribution": "200000",
+      "offerContribution": "180000",
+      "incrementalNet": null,
+      "parityNet": null,
+      "requiredPremium": null,
+      "requiredWinPct": null,
+      "maxSpend": "10000"
+    }
+  },
+  {
+    "name": "Unknown incremental cost preserves only the original contribution",
+    "bid": {
+      "units": 10000,
+      "price": "100",
+      "unitCost": "80",
+      "extraCost": null,
+      "premium": "0",
+      "investment": "10000",
+      "baseBps": 4000,
+      "offerBps": 5000,
+      "basis": null
+    },
+    "expected": {
+      "baseContribution": "200000",
+      "offerContribution": null,
+      "incrementalNet": null,
+      "parityNet": null,
+      "requiredPremium": null,
+      "requiredWinPct": null,
+      "maxSpend": null
+    }
+  }
+]

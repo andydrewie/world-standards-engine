@@ -15,6 +15,8 @@ A pen hangs over an installation budget. The paper folds out into the world behi
 
 All six have English audio. The clean masters retain story typography. [English VTT](captions/en.vtt) · [SRT](captions/en.srt) · [繁中 VTT](captions/zh-Hant.vtt) · [SRT](captions/zh-Hant.srt). The player offers both tracks and transcripts. The separate [One Change](https://andydrewie.github.io/world-standards-engine/film/) walks through buyer consent in the working product.
 
+[The Mandarin edition](../mandarin/README.md) has its own performance, Traditional Chinese titles and captions. Select English in the player to hear the original with either subtitle track.
+
 ## Edit and reproduce
 
 * [Direction and shot notes](edit/DIRECTION.md) · [Frame ranges](edit/cut.json) · [Final timed script](edit/voice.json) · [Recorded starts and ends at 48 kHz](audio/read-times.json)

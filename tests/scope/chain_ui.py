@@ -62,10 +62,20 @@ def form(page, selector):
 
 def first_order(page, directory, suffix):
     form(page, "#new-order")
+    zh = page.locator("html").get_attribute("lang") == "zh-Hant"
     assert page.locator("#chain-form input").evaluate_all(
         "a => a.every(e => e.type==='checkbox' ? !e.checked : !e.value)")
+    expect(field(page, "mode")).to_have_value("auto")
+    expect(field(page, "site")).to_have_accessible_name("供應商廠區識別碼" if zh else "Supplier site ID")
+    expect(field(page, "current-route")).to_have_accessible_name(
+        "現行 · 承運人與路線" if zh else "Current · Carrier and route")
+    route = field(page, "proposal-route")
+    expect(route).to_have_accessible_name("擬議 · 承運人與路線" if zh else "Proposed · Carrier and route")
+    expect(route).to_have_accessible_description("尚未填寫現行值" if zh else "Current value missing")
     page.locator("#submit-chain").click()
     expect(field(page, "entity")).to_be_focused()
+    assert field(page, "entity").evaluate(
+        "e => e.closest('label').getBoundingClientRect().top >= e.closest('dialog').getBoundingClientRect().top")
     shot(page, directory, "intake-" + suffix)
     identity = dict(entity="Maker 83 / 模擬製造商", buyer="Retailer 6", site="Plant 5", market="US · Outlet 3",
                     item="Handset L5", order="RFQ 12", terms="Test agreement v1", date="2027-01-31")
@@ -74,8 +84,20 @@ def first_order(page, directory, suffix):
     config = dict(feed="Lot 23", processor="Metal 7", equipment="Stack D", pack="Carton 4",
                   adhesive="Mixture 8", route="Road 5", service="Recovery A")
     fill(page, {"current-" + k: v for k, v in config.items()})
+    route.fill("Rail 9")
     page.locator("#copy-config").click()
     expect(field(page, "proposal-feed")).to_be_focused()
+    # A one-time copy fills the blanks only. Later edits update the comparison, not the proposal.
+    expect(route).to_have_value("Rail 9")
+    expect(route).to_have_accessible_description("現行值 · Road 5" if zh else "Current · Road 5")
+    expect(field(page, "proposal-feed")).to_have_value(config["feed"])
+    field(page, "current-feed").fill("Lot 24")
+    expect(field(page, "proposal-feed")).to_have_value(config["feed"])
+    expect(field(page, "proposal-feed")).to_have_accessible_description(
+        "現行值 · Lot 24" if zh else "Current · Lot 24")
+    field(page, "current-feed").fill(config["feed"])
+    route.fill(config["route"])
+    expect(route).to_have_accessible_description("沿用現行值" if zh else "Same as current")
     page.locator("#include-freight").check()
     field(page, "currency").select_option("TWD")
     fill(page, dict(massKg="1000", basis="Synthetic transport factors"))
@@ -123,6 +145,11 @@ def evidence_and_revision(page, directory, suffix):
     field(page, "proposal-mode-0").select_option("air")
     fill(page, {"proposal-route": "Express 7", "proposal-km-0": "1200", "proposal-days": "2",
                 "proposal-cost": "1200", "proposal-intensity-0": "600", "cutoff": "2027-01-20"})
+    zh = page.locator("html").get_attribute("lang") == "zh-Hant"
+    expect(field(page, "proposal-route")).to_have_accessible_description(
+        "現行值 · Road 5" if zh else "Current · Road 5")
+    field(page, "proposal-route").evaluate("e => e.scrollIntoView({block:'center'})")
+    shot(page, directory, "proposal-" + suffix)
     field(page, "mode").select_option("custom")
     page.locator("[name=extra][value=fiber]").check()
     revised = submit(page, REVIEW)

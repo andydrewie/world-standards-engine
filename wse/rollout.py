@@ -2,7 +2,8 @@
 import argparse
 import json
 
-from .decision import assess, day, record, require, shape, text
+from .decision import assess, record, shape, text
+from .portfolio import day, require
 from .records import canonical, digest, index_unique, load
 
 LABELS = {"review-required":"review", "blocked-under-assessed-rules":"blocked",

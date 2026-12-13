@@ -20,7 +20,7 @@ def _guide(version):
         version=version, views=VIEWS,
         commands=["python -m wse.brief supply runs/chain/change.json",
                   "python -m wse.brief supply runs/chain/order.json --append - --view team",
-                  "python -m wse.brief decision runs/decision/offer.json --view executive --format text --lang zh-Hant"],
+                  "python -m wse.brief decision runs/decision/offer-v2.json --view executive --format text --lang zh-Hant"],
         input={"supply": "Intake, request, saved packet or full supply export. Append one step to a saved review.",
                "decision": "One decision draft or a saved equipment, design, milestone or buyer packet.",
                "stdin": "Use - in place of one file. Supply one UTF-8 JSON object per file.",

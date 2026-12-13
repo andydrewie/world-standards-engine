@@ -121,6 +121,7 @@ class BriefCommandTests(unittest.TestCase):
             (("supply", "-", "--append", "-"), b"", "usage"),
             (("supply", "PRIVATE/missing.json"), b"", "read"),
             (("supply", "-"), b'{"PRIVATE":0,"PRIVATE":1}', "json"),
+            (("supply", "-"), '{"PRIVATE 財務":0,"PRIVATE 財務":1}'.encode(), "json"),
             (("supply", "-"), b'{"PRIVATE":NaN}', "json"),
             (("supply", "-"), canonical(corrupt), "input"),
             (("supply", ORDER, "--append", "-"), b"null", "input"),

@@ -5,18 +5,22 @@ from decimal import Decimal, ROUND_CEILING, localcontext
 import json
 
 from . import board, buyer
-from .portfolio import day, require
+from .portfolio import day
 from .records import ROOT, canonical, digest, index_unique, load
+from .review_errors import message, require
 from .service import evaluate
 
 POLICY = load(ROOT / "cases/decision/policy.json")
 PROFILES = index_unique([*POLICY["profiles"], load(ROOT / "cases/decision/buyer.json")], "profile")
+PACKET_VERSION = "decision-history/2"
 QUANTITIES = {"boundary":"coveredKwh", "power":"qualifiedKwh"}
 FINANCE = "cost delayDays dailyCost lowBps highBps exposure"
 HEADER = "profile entity site object owner date cutoff currency records " + FINANCE
 EVENT = "key state recorded ref entity site period scope object edition id"
-BAD = "Check the decision fields and dates. 請核對決策欄位與日期。"
-INVALID = "Check the evidence reference, date and saved record. 請核對證據來源、日期與儲存紀錄。"
+BAD = ("Check the decision fields and dates.", "請核對決策欄位與日期。")
+CORRUPT_HISTORY = ("Could not verify the revision history. Reopen a trusted copy of the complete file.",
+                   "無法核對修訂歷程。請重新開啟可信的完整備份。")
+INVALID = ("Check the evidence reference, date and saved record.", "請核對證據來源、日期與儲存紀錄。")
 
 
 def shape(value, keys):
@@ -30,12 +34,13 @@ def text(value):
 def select(profile, cutoff):
     p = PROFILES[profile]
     eligible = [e for e in p["editions"] if e["from"] <= day(cutoff)]
-    require(eligible, "No reference edition at this cutoff. 此截止日尚無可用的參考版本。")
+    require(eligible, ("No reference edition at this cutoff.", "此截止日尚無可用的參考版本。"))
     return {**{k: v for k, v in p.items() if k != "editions"}, **eligible[-1]}
 
 
 def catalog():
-    return dict(version=POLICY["version"], profiles=[select(k, "9999-12-31") for k in PROFILES])
+    return dict(version=POLICY["version"], packetVersion=PACKET_VERSION,
+                profiles=[select(k, "9999-12-31") for k in PROFILES])
 
 
 def validate(d):
@@ -46,7 +51,7 @@ def validate(d):
         buyer.validate(d)
     require(all(text(d[k]) for k in ("owner", "entity", "site", "object", "profile")), BAD)
     require(d["profile"] in PROFILES and d["currency"] in ("TWD", "USD"), BAD)
-    require(day(d["cutoff"]) <= day(d["date"]), "Cutoff must be on or before the decision. 截止日不得晚於決策日。")
+    require(day(d["cutoff"]) <= day(d["date"]), ("Cutoff must be on or before the decision.", "截止日不得晚於決策日。"))
     for key in FINANCE.split():
         maximum = 10000 if key.endswith("Bps") else 9_007_199_254_740_991
         n = d[key]
@@ -62,7 +67,7 @@ def validate(d):
             buyer.integer(r["quantity"])
             require(r["key"] in QUANTITIES or r["quantity"] is None, INVALID)
         day(r["recorded"])
-        require(r["recorded"] <= day(r["period"]), "Evidence postdates the action. 證據日期晚於行動日。")
+        require(r["recorded"] <= day(r["period"]), ("Evidence postdates the action.", "證據日期晚於行動日。"))
         require(r["state"] in ("yes", "no", "unknown", "withdrawn"), INVALID)
         original = select(d["profile"], r["edition"])
         require(r["edition"] == original["from"] and r["edition"] <= r["period"], INVALID)
@@ -97,7 +102,7 @@ def record(body):
     if p["id"] == "buyer":
         r["quantity"] = quantity(d, r["key"])
         if r["key"] in QUANTITIES and r["state"] == "yes":
-            require(r["quantity"] is not None, "Enter the electricity figure first. 請先輸入對應的用電量。")
+            require(r["quantity"] is not None, ("Enter the electricity figure first.", "請先輸入對應的用電量。"))
     r.update(binding(d, p, r["key"]), object=d["object"], edition=p["from"])
     r["id"] = digest(canonical(r))
     validate({**d, "records": d["records"] + [r]})
@@ -180,15 +185,62 @@ def assess(d):
     return dict(**answer, digest=digest(canonical([d, p, answer])), execution={**receipt, **execution})
 
 
+def _revision(example, legacy, previous, assessment):
+    # The native digest already commits to the draft, selected policy and assessment.
+    return digest(canonical([PACKET_VERSION, POLICY["version"], example, legacy, previous, assessment]))
+
+
+def linked(entries, example, legacy=None):
+    """Serialize evaluated draft/digest pairs. Always use reopen to verify incoming files."""
+    data = dict(version=PACKET_VERSION, policy=POLICY["version"], example=example,
+                legacy=legacy, history=[], head=None)
+    for row in entries:
+        shape(row, "draft digest")
+        current = _revision(example, legacy, data["head"], row["digest"])
+        data["history"].append(dict(**row, previous=data["head"], revision=current))
+        data["head"] = current
+    return dict(**data, checksum=digest(canonical(data)))
+
+
+def _history_integrity(data):
+    """Check the archive format separately from the native policy and assessments."""
+    current = isinstance(data, dict) and data.get("version") == PACKET_VERSION
+    shape(data, "version example history checksum" + (" policy legacy head" if current else ""))
+    require((data["policy"] if current else data["version"]) == POLICY["version"]
+            and type(data["example"]) is bool and isinstance(data["history"], list)
+            and 1 <= len(data["history"]) <= 50, BAD)
+    require(digest(canonical({k: v for k, v in data.items() if k != "checksum"})) == data["checksum"], CORRUPT_HISTORY)
+    rows = data["history"]
+    for row in rows:
+        shape(row, "draft digest" + (" previous revision" if current else ""))
+    if not current:
+        return dict(mode="legacy-unlinked", legacyCount=len(rows), authenticated=False, head=None)
+
+    legacy = data["legacy"]
+    if legacy is not None:
+        shape(legacy, "count checksum")
+        count = legacy["count"]
+        require(type(count) is int and 1 <= count <= len(rows), CORRUPT_HISTORY)
+        # Migration cannot establish that the source history was complete. Preserve
+        # the prefix exactly so its old checksum can be checked independently.
+        prefix = [dict(draft=r["draft"], digest=r["digest"]) for r in rows[:count]]
+        source = dict(version=data["policy"], example=data["example"], history=prefix)
+        require(digest(canonical(source)) == legacy["checksum"], CORRUPT_HISTORY)
+    previous = None
+    for row in rows:
+        require(row["previous"] == previous, CORRUPT_HISTORY)
+        previous = _revision(data["example"], legacy, previous, row["digest"])
+        require(row["revision"] == previous, CORRUPT_HISTORY)
+    require(data["head"] == previous, CORRUPT_HISTORY)
+    return dict(mode="linked-from-legacy" if legacy else "linked",
+                legacyCount=legacy["count"] if legacy else 0, authenticated=False, head=previous)
+
+
 def reopen(data):
-    shape(data, "version example history checksum")
-    require(data["version"] == POLICY["version"] and type(data["example"]) is bool
-            and isinstance(data["history"], list) and 1 <= len(data["history"]) <= 50, BAD)
-    require(digest(canonical({k: v for k, v in data.items() if k != "checksum"})) == data["checksum"], INVALID)
+    integrity = _history_integrity(data)
     results = []
     previous = None
     for rev in data["history"]:
-        shape(rev, "draft digest")
         draft = rev["draft"]
         result = assess(draft)
         if previous is not None:
@@ -197,17 +249,21 @@ def reopen(data):
         previous = draft
         require(result["digest"] == rev["digest"], INVALID)
         results.append(result)
-    return dict(packet=data, results=results)
+    return dict(packet=data, results=results, historyIntegrity=integrity)
 
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("draft", help="One saved decision draft or workspace JSON")
-    data = load(cli.parse_args().draft)
-    if isinstance(data, dict) and "history" in data:
-        result = reopen(data)["results"][-1]
-    else:
-        result = assess(data)
+    try:
+        data = load(cli.parse_args().draft)
+        if isinstance(data, dict) and "history" in data:
+            record = reopen(data)
+            result = dict(record["results"][-1], historyIntegrity=record["historyIntegrity"])
+        else:
+            result = assess(data)
+    except (ValueError, OSError, KeyError, TypeError, OverflowError, RecursionError) as error:
+        cli.error(" / ".join(message(error)))
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 

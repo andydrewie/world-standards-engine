@@ -41,7 +41,7 @@ window.chainForm = function ({host, zh, report, policy, action, onSubmit, onCanc
   }
   const identity = {
     entity: t("Supplier legal entity", "供應商法人"), buyer: t("Buyer legal entity", "買方法人"),
-    site: t("Site", "廠區"), market: t("Market and channel", "市場與通路"),
+    site: t("Supplier site ID", "供應商廠區識別碼"), market: t("Destination market and sales channel", "目的市場與銷售通路"),
     item: t("Item and revision", "品項與版次"), order: t("Order or request ID", "訂單或詢價編號"),
     terms: t("Governing terms and edition", "適用條款與版本")
   };
@@ -52,15 +52,38 @@ window.chainForm = function ({host, zh, report, policy, action, onSubmit, onCanc
     service: t("Use and return program", "使用情境與回收方案")
   };
   const keys = Object.keys(components);
-  const configuration = (prefix, existing) => grid(...keys.map(k => input(prefix + k, components[k], existing?.[k])));
+  function configuration(prefix, existing) {
+    return grid(...keys.map(k => {
+      const current = prefix === "current-";
+      const context = current ? t("Current", "現行") : t("Proposed", "擬議");
+      const label = input(prefix + k, components[k], existing?.[k], {ariaLabel: context + " · " + components[k]});
+      if (current) return label;
+      const hint = el("small", {id: "baseline-" + k});
+      const proposed = label.querySelector("input");
+      proposed.setAttribute("aria-describedby", hint.id);
+      // The order baseline stays separate from a proposal, including on later revisions.
+      function compare() {
+        const original = fresh ? read("current-" + k) : packet.case.current[k];
+        hint.textContent = !original ? t("Current value missing", "尚未填寫現行值") :
+          proposed.value.trim() === original ? t("Same as current", "沿用現行值") :
+            t("Current · ", "現行值 · ") + original;
+      }
+      if (fresh) field("current-" + k).oninput = compare;
+      proposed.oninput = compare;
+      compare();
+      return el("div", {}, label, hint);
+    }));
+  }
   form.append(el("header", {}, el("h2", {id: "chain-form-title", tabIndex: -1}, title)),
     note(t("Use business identifiers and document references. Omit personal details.",
       "請使用企業識別碼與文件索引，勿填入個人資料。")));
   if (fresh) {
-    form.append(group(t("Order", "訂單"), grid(...Object.entries(identity).map(([k, label]) => input(k, label)),
-      input("date", t("Action date", "執行日"), "", {type: "date", min: policy.asOf}))),
-      group(t("Order commitments", "訂單承諾"), note(t("Choose at least one. Changes can add checks.",
-        "請至少選一項。變更可能增加必查項目。")), choices("commitments", [])));
+    form.append(group(t("Order", "訂單"), note(t("These details bind every finding to this order. Add evidence after the first review. Missing evidence stays open.",
+        "每筆判讀只適用於下列訂單範圍。首次審查後再登錄佐證。缺少佐證的項目會保留待查。")),
+      grid(...Object.entries(identity).map(([k, label]) => input(k, label)),
+        input("date", t("Planned action date", "預計執行日"), "", {type: "date", min: policy.asOf}))),
+      group(t("Order commitments", "訂單承諾"), note(t("Select every commitment the order requires, at least one. These stay in scope on revision.",
+        "請勾選訂單要求的所有承諾，至少一項。修訂提案時仍須審查這些承諾。")), choices("commitments", [])));
   } else {
     const c = packet.case;
     form.append(note([c.order, c.item, c.market, c.date].join(" · ")));
@@ -68,8 +91,8 @@ window.chainForm = function ({host, zh, report, policy, action, onSubmit, onCanc
   const cutoff = input("cutoff", t("Evidence available through", "佐證截止日"), last?.cutoff,
     {type: "date", min: policy.asOf, max: packet?.case.date ?? ""});
   form.append(group(t("Review date", "審查日期"), grid(cutoff),
-    note(t("Choose a cutoff from " + policy.asOf + " through the action date.",
-      "截止日須在 " + policy.asOf + " 至執行日之間。"))));
+    note(t("Choose a cutoff from " + policy.asOf + " through the action date. Later records are excluded.",
+      "截止日須在 " + policy.asOf + " 至執行日之間。截止日後登錄的佐證不列入本次審查。"))));
   if (fresh) field("date").oninput = () => { field("cutoff").max = read("date"); };
 
   // A submitted leg has a known distance. Missing intensity stays null, including on reopen.
@@ -120,8 +143,8 @@ window.chainForm = function ({host, zh, report, policy, action, onSubmit, onCanc
       return () => null;
     }
     const box = group(t("Freight comparison", "運輸比較"),
-      note(t("Use the same load and emissions basis. Leave unknown intensities blank. A zero is a reported value.",
-        "路線比較須使用相同貨重與排放基準。未知係數請留空，零代表確定數值。")));
+      note(t("Use the same load and emissions basis. Leave missing factors blank. The route total then stays unknown. Enter zero only if reported.",
+        "請使用相同貨重與排放基準。缺少排放係數請留空，該路線的排放總量會顯示為未知。僅在來源載明零時才填零。")));
     if (fresh) {
       const toggle = el("input", {id: "include-freight", type: "checkbox"});
       toggle.onchange = () => { box.hidden = box.disabled = !toggle.checked; };
@@ -149,18 +172,30 @@ window.chainForm = function ({host, zh, report, policy, action, onSubmit, onCanc
       note(t("Use stable references. Give a reason for unrelated fields. Start a new order if the market or product changes.",
         "請使用固定識別碼。無關欄位請說明理由。若市場或產品變更，請新建訂單。")), configuration("current-")));
     const proposal = group(t("Proposed configuration", "提案組態"));
-    if (fresh) proposal.append(button("copy-config", t("Fill blank fields from current", "沿用現行組態填入空欄"), () => {
-      for (const k of keys) if (!read("proposal-" + k)) field("proposal-" + k).value = read("current-" + k);
-      field("proposal-feed").focus();
-    }));
+    if (fresh) proposal.append(
+      note(t("Enter what changes, then copy the rest. Later edits to the current configuration will not overwrite the proposal.",
+        "先填寫變更項目，再複製其他欄位。之後修改現行組態時，提案內容不會自動變更。")),
+      button("copy-config", t("Fill blank fields from current", "沿用現行組態填入空欄"), () => {
+        for (const k of keys) {
+          const dest = field("proposal-" + k);
+          if (!dest.value.trim()) {
+            dest.value = read("current-" + k);
+            dest.dispatchEvent(new Event("input"));
+          }
+        }
+        field("proposal-feed").focus();
+      }));
     proposal.append(configuration("proposal-", last?.proposal));
     form.append(proposal);
     const freight = transport();
     const extra = group(t("Additional questions", "額外問題"), choices("extra", last?.extra ?? []));
-    form.append(group(t("Review scope", "審查範圍"), select("mode", t("Include", "納入項目"), [
-      ["auto", t("Order and changes", "訂單與變更")], ["custom", t("Add selected questions", "額外加入指定問題")],
-      ["all", t("All questions", "全部問題")]
-    ], last?.mode ?? "auto"), extra));
+    form.append(group(t("Review scope", "審查範圍"),
+      note(t("Every option covers the order and checks triggered by changes. For example, a new adhesive prompts a consent check. Add questions to look further.",
+        "每種選項都包含訂單要求及變更引發的檢查。例如，更換黏著劑須核對買方同意。可額外勾選問題擴大審查。")),
+      select("mode", t("Questions to review", "要審查的項目"), [
+        ["auto", t("Order and changes", "訂單與變更")], ["custom", t("Add selected questions", "額外加入指定問題")],
+        ["all", t("All questions", "全部問題")]
+      ], last?.mode ?? "auto"), extra));
     field("mode").onchange = () => { extra.hidden = extra.disabled = read("mode") !== "custom"; };
     field("mode").onchange();
     return () => ({
@@ -226,6 +261,8 @@ window.chainForm = function ({host, zh, report, policy, action, onSubmit, onCanc
   host.scrollTop = 0;
   form.querySelector("h2").focus();
   function fail(control, message) {
+    // Browser validation alone can scroll the field's label just above the dialog.
+    control.closest("label").scrollIntoView({block: "center"});
     control.setCustomValidity(message);
     control.reportValidity();
     control.setCustomValidity("");

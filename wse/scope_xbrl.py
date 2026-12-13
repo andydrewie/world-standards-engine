@@ -12,6 +12,7 @@ from adapters.xbrl import (
     ARELLE_VERSION, DOCUMENT_TYPE, XBRL_OIM, XbrlValidationError, _diagnostic, _finish,
 )
 from .records import ROOT, canonical, decode_json, digest
+from .review_errors import ReviewError
 
 PROFILE = "wse-scope1@1.0.0"
 NS = "https://github.com/andydrewie/world-standards-engine/scope1/1.0.0"
@@ -36,7 +37,7 @@ class _Failure(XbrlValidationError):
 def _taxonomy():
     files = {name: (TAXONOMY / name).read_bytes() for name in PINS}
     if {k: digest(v) for k, v in files.items()} != PINS:
-        raise ValueError("Restore the pinned Scope 1 taxonomy. 請還原範疇一分類標準的指定版本。")
+        raise ReviewError("Restore the pinned Scope 1 taxonomy.", "請還原範疇一分類標準的指定版本。")
     return files
 
 
@@ -46,7 +47,7 @@ def _date(value):
             return date.fromisoformat(value)
         except ValueError:
             pass
-    raise ValueError("Use a calendar date YYYY-MM-DD. 請輸入有效日期 YYYY-MM-DD。")
+    raise ReviewError("Use a calendar date YYYY-MM-DD.", "請輸入有效日期 YYYY-MM-DD。")
 
 
 def _scheme(value):
@@ -66,24 +67,24 @@ def _scheme(value):
 def validate_fields(target):
     """Check only the eight fields in the reporting profile. Request validation is separate."""
     if not _scheme(target.get("scheme")):
-        raise ValueError("Use a non-reserved HTTP(S) or URN namespace. 請輸入非保留的 HTTP(S) 或 URN 識別碼命名空間。")
+        raise ReviewError("Use a non-reserved HTTP(S) or URN namespace.", "請輸入非保留的 HTTP(S) 或 URN 識別碼命名空間。")
     code = target.get("identifier")
     if not isinstance(code, str) or not re.fullmatch(r"[A-Za-z0-9._-]{1,128}", code):
-        raise ValueError("Use 1–128 letters A–Z, a–z, digits or ._- for the ID. 識別碼限 1–128 個英數字或 ._-。")
+        raise ReviewError("Use 1–128 letters A–Z, a–z, digits or ._- for the ID.", "識別碼限 1–128 個英數字或 ._-。")
     if target.get("metric") != "Scope1" or target.get("unit") not in tuple(UNITS):
-        raise ValueError("Use Scope1 and tCO2e or kgCO2e. 僅接受 Scope1 與 tCO2e 或 kgCO2e。")
+        raise ReviewError("Use Scope1 and tCO2e or kgCO2e.", "僅接受 Scope1 與 tCO2e 或 kgCO2e。")
     amount = target.get("amount")
     if (not isinstance(amount, str) or len(amount.replace(".", "")) > 40
             or not re.fullmatch(r"(?:0|[1-9][0-9]*)(?:\.[0-9]+)?", amount)):
-        raise ValueError("Enter an unsigned decimal, up to 40 digits. 請輸入非負數值，最多 40 位數。")
+        raise ReviewError("Enter an unsigned decimal, up to 40 digits.", "請輸入非負數值，最多 40 位數。")
     population = target.get("population")
     if (not isinstance(population, str) or not 0 < len(population) <= 1000
             or population != population.strip() or not population.isprintable()):
-        raise ValueError("Give one exact population on a single line, up to 1000 characters. 請用單行明列母體，最多 1000 字。")
+        raise ReviewError("Give one exact population on a single line, up to 1000 characters.", "請用單行明列母體，最多 1000 字。")
     if population.startswith("!"):
-        raise ValueError("The leading ! is reserved for a rejected crosswalk. 母體開頭不可使用 !，此符號保留給不相符的對應。")
+        raise ReviewError("The leading ! is reserved for a rejected crosswalk.", "母體開頭不可使用 !，此符號保留給不相符的對應。")
     if not _date(target.get("start")) <= _date(target.get("end")) < date.max:
-        raise ValueError("Check the order of dates and end before 9999-12-31. 請核對起訖日期，迄日須早於 9999-12-31。")
+        raise ReviewError("Check the order of dates and end before 9999-12-31.", "請核對起訖日期，迄日須早於 9999-12-31。")
 
 
 def _info(scheme):
@@ -112,17 +113,17 @@ def _extract(doc):
     # One coherent assertion. OIM allows other reports, including facts with
     # omitted decimals. This profile requires the submitted lexical scale.
     if set(doc["facts"]) != {"scope1"}:
-        raise ValueError("Supply just one fact named scope1. 僅接受一筆名為 scope1 的事實。")
+        raise ReviewError("Supply just one fact named scope1.", "僅接受一筆名為 scope1 的事實。")
     fact = doc["facts"]["scope1"]
     value = fact.get("value")
     if value is None:
-        raise ValueError("No reported quantity. 缺少申報數值。")
+        raise ReviewError("No reported quantity.", "缺少申報數值。")
     if type(fact.get("decimals")) is not int or fact["decimals"] != len(value.partition(".")[2]):
-        raise ValueError("Keep decimals equal to the number of fractional digits. decimals 須等於小數位數。")
+        raise ReviewError("Keep decimals equal to the number of fractional digits.", "decimals 須等於小數位數。")
     d = fact["dimensions"]
     period = re.fullmatch(r"(.{10})T00:00:00/(.{10})T00:00:00", d.get("period", ""))
     if not period or _date(period[2]) <= _date(period[1]):
-        raise ValueError("Use a midnight-to-midnight duration. 請用起訖日午夜界定期間。")
+        raise ReviewError("Use a midnight-to-midnight duration.", "請用起訖日午夜界定期間。")
     fields = {
         "metric": "Scope1", "amount": value,
         "unit": next((k for k, u in UNITS.items() if u == d.get("unit")), None),
@@ -133,7 +134,7 @@ def _extract(doc):
     }
     # Reject any context, metadata or accuracy that would be lost in the mapping.
     if canonical(_assertion(fields)) != canonical(doc):
-        raise ValueError("Unexpected fact or context. 請核對事實與報導脈絡。")
+        raise ReviewError("Unexpected fact or context.", "請核對事實與報導脈絡。")
     return fields
 
 
@@ -183,7 +184,7 @@ def _load(content, files, *, expected=None):
             receipt["originalFact"] = facts["scope1"]
             receipt["factId"] = "scope1"
         elif canonical(expected) != canonical(doc):
-            raise ValueError("Projection differs from the reviewed facts. 投影與審查結果不符。")
+            raise ReviewError("Projection differs from the reviewed facts.", "投影與審查結果不符。")
         receipt["mappingMatched"] = True
     except ValueError as exc:
         issues.append(_diagnostic("scope:mapping", str(exc)))
@@ -216,7 +217,7 @@ def _projection(target, result):
         facts[key] = {"value": value, "dimensions": dims}
 
     if result["policy"] != "scope1-fit/1":
-        raise ValueError("Unsupported review policy. 不支援此審查政策。")
+        raise ReviewError("Unsupported review policy.", "不支援此審查政策。")
     put("policy", "Policy", result["policy"])
     put("cutoff", "Cutoff", target["cutoff"])
     put("level", "RequestedLevel", target["level"])
@@ -227,7 +228,7 @@ def _projection(target, result):
         cid = row["id"]
         if (cid in seen or not cid or row["technical"] not in ("match", "mismatch", "unknown", "conflict", "withdrawn")
                 or row["reliance"] not in ("unresolved", "restricted")):
-            raise ValueError("Invalid candidate identity or finding. 候選文件編號或判定無效。")
+            raise ReviewError("Invalid candidate identity or finding.", "候選文件編號或判定無效。")
         seen.add(cid)
         put(f"technical-{index}", "TechnicalFit", row["technical"], cid)
         put(f"reliance-{index}", "Reliance", row["reliance"], cid)

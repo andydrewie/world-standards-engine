@@ -6,13 +6,11 @@ Use the decision room to compare commitments, surface conflicting evidence and c
 
 ## Start locally
 
-Check out the revision under review. For the candidate use the PR #4 head, after merge use the release commit. On a machine with Git, [Elan](https://lean-lang.org/install/) and Python 3.12, run from a fresh checkout. Lake selects the compiler in [lean-toolchain](../lean-toolchain).
+Use the current main branch or check out the exact revision you are auditing. On a machine with Git, [Elan](https://lean-lang.org/install/) and Python 3.12, run from a fresh checkout. Lake selects the compiler in [lean-toolchain](../lean-toolchain).
 
 ~~~sh
 git clone https://github.com/andydrewie/world-standards-engine.git
 cd world-standards-engine
-git fetch origin pull/4/head
-git switch --detach FETCH_HEAD
 python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt

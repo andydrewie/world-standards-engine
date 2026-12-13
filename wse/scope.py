@@ -9,6 +9,7 @@ import re
 from . import scope_source, scope_xbrl
 from .assurance_fit import FACETS, PACKAGE
 from .records import ROOT, canonical, decode_json, digest, load
+from .review_errors import ReviewError, message
 from .service import evaluate
 
 MODEL = "scope-review/1"
@@ -86,7 +87,7 @@ def require(
     zh="紀錄不完整或格式不符。請復原原始檔。",
 ):
     if not ok:
-        raise ValueError(en + " " + zh)
+        raise ReviewError(en, zh)
 
 
 def shape(obj, keys):
@@ -105,7 +106,7 @@ def day(s):
     try:
         require(date.fromisoformat(s).isoformat() == s)
     except (ValueError, TypeError):
-        raise ValueError("Use a valid YYYY-MM-DD date. 請輸入有效的 YYYY-MM-DD 日期。") from None
+        raise ReviewError("Use a valid YYYY-MM-DD date.", "請輸入有效的 YYYY-MM-DD 日期。") from None
     return s
 
 
@@ -687,14 +688,7 @@ def main():
             return
         sys.stdout.buffer.write(canonical(result) + b"\n")
     except (KeyError, ValueError, OSError, TypeError, RuntimeError, RecursionError) as e:
-        parser.error(
-            " / ".join(
-                scope_source.ERRORS.get(
-                    str(e),
-                    ["Check the file or restore a trusted copy.", "請核對檔案或還原可信版本。", str(e)[:300]],
-                )
-            )
-        )
+        parser.error(" / ".join(message(e)))
 
 
 if __name__ == "__main__":

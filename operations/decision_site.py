@@ -15,6 +15,7 @@ import re
 from zipfile import ZipFile, ZipInfo
 
 from apps.scope.build import INPUTS, PUBLIC, revision
+from apps.scope.chooser import assets as chooser_assets
 from apps.scope.portable import DOWNLOADS, reader
 from operations import review_site
 from research.chain.publish import LOCK, OFFLINE
@@ -22,7 +23,7 @@ from wse.records import ROOT, canonical, decode_json, digest, load
 
 MANIFEST = review_site.MANIFEST
 SCOPE = PUBLIC | set(INPUTS) | DOWNLOADS | {"review.json"}
-ROUTES = ["/", "/scope/", *(f"/{name}/" for name in review_site.ROUTES)]
+ROUTES = ["/", "/reviews/", "/scope/", *(f"/{name}/" for name in review_site.ROUTES)]
 LEGACY = r"""<script>
 (() => {
   function redirect() {
@@ -96,11 +97,13 @@ def verify(site, archive):
     manifest = load(site / MANIFEST)
     files = review_site.inventory(site)
     check_pins(site, files)
-    if (manifest["model"] != "public-site/2" or manifest["mode"] != "prepared"
+    if (manifest["model"] != "public-site/3" or manifest["mode"] != "prepared"
             or manifest["routes"] != ROUTES or manifest["files"] != files
             or manifest["artifactId"] != digest(canonical(files))
             or manifest["standaloneSha256"] != load(LOCK)["htmlSha256"]
             or files["index.html"] != digest(front(manifest["sourceCommit"]))
+            or any(files.get(name) != digest(data) for name, data in
+                   chooser_assets(False, manifest["sourceCommit"]).items())
             or any(files["scope/" + n] != files[n] for n in SCOPE - {"index.html", "app.js"})):
         raise ValueError("Decision site differs from the prepared build")
     paths = {**files, MANIFEST: digest((site / MANIFEST).read_bytes())}
@@ -128,8 +131,9 @@ def build(site, output, archive, commit):
         raise ValueError("Prepared examples changed during assembly")
     navigation(files)
     files["index.html"] = front(commit)
+    files.update(chooser_assets(False, commit))
     hashes = {k: digest(v) for k, v in files.items()}
-    manifest = dict(model="public-site/2", mode="prepared", routes=ROUTES, sourceCommit=commit,
+    manifest = dict(model="public-site/3", mode="prepared", routes=ROUTES, sourceCommit=commit,
                     priorSourceCommit=source["sourceCommit"], priorArtifactId=source["artifactId"],
                     standaloneSha256=load(LOCK)["htmlSha256"], files=hashes, artifactId=digest(canonical(hashes)))
     files[MANIFEST] = canonical(manifest)

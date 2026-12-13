@@ -3,7 +3,7 @@
 from decimal import Context, Decimal, Inexact, localcontext
 import re
 
-from .portfolio import require
+from .review_errors import require
 
 
 # Fictional boxed electronics. No distance, price or factor is a carrier or issuer record.
@@ -29,14 +29,14 @@ EXAMPLE = {
     },
 }
 
-BAD = "Check the shipment, shared basis and complete route fields. 請核對貨件、共同比較基準及每段運輸資料。"
-NUMBER = "Use nonnegative decimal strings, at most 16 whole and 6 fractional digits. 請用非負十進位字串，整數最多 16 位，小數最多 6 位。"
+BAD = ("Check the shipment, shared basis and complete route fields.", "請核對貨件、共同比較基準及每段運輸資料。")
+NUMBER = ("Use nonnegative decimal strings, at most 16 whole and 6 fractional digits.", "請用非負十進位字串，整數最多 16 位，小數最多 6 位。")
 
 
 def _number(raw, *, positive=False):
     require(isinstance(raw, str) and re.fullmatch(r"[0-9]{1,16}(?:\.[0-9]{1,6})?", raw), NUMBER)
     value = Decimal(raw)
-    require(not positive or value > 0, "Mass and distance must be positive. 請填寫大於零的重量和距離。")
+    require(not positive or value > 0, ("Mass and distance must be positive.", "請填寫大於零的重量和距離。"))
     return value
 
 

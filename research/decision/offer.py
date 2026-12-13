@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse
 import json
 
-from wse.decision import POLICY, assess, record, reopen
+from wse.decision import POLICY, assess, linked, record, reopen
 from wse.records import ROOT, canonical, digest
 
 OUTPUT = ROOT/"runs/decision"
@@ -44,19 +44,21 @@ def history():
 
 
 def packet():
+    """Reproduce the original decision/1.0 fixture without changing its identity."""
     revisions = [dict(draft=d, digest=assess(d)["digest"]) for d in history()]
     data = dict(version=POLICY["version"],example=True,history=revisions)
     return dict(**data,checksum=digest(canonical(data)))
 
 
 def generate():
-    data = packet()
+    legacy = packet()
+    data = linked(legacy["history"], legacy["example"])
     trace = reopen(data)["results"]
     rows = [dict(revision=n, status=r["status"], gapKwh=r["energy"]["gapKwh"],
                  evidence={c["id"]:c["fit"] for c in r["checks"]}, offer=r["bid"],
                  disclosure=r["accountability"],executionAuthorized=r["executionAuthorized"],
                  digest=r["digest"]) for n,r in enumerate(trace,1)]
-    return {"offer.json":data, "offer-results.json":rows}
+    return {"offer.json":legacy, "offer-v2.json":data, "offer-results.json":rows}
 
 
 if __name__=="__main__":

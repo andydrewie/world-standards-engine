@@ -2,6 +2,7 @@
 
 import argparse
 from functools import partial
+from threading import Thread
 from io import BytesIO
 import os
 from pathlib import Path
@@ -10,6 +11,7 @@ from zipfile import ZipFile
 
 from playwright.sync_api import expect, sync_playwright
 
+from apps.scope.server import server
 from operations.decision_site import front, verify
 from tests.board.check_ui import serve
 from tests.commitment.check_public import Mounted, PREFIX
@@ -64,8 +66,65 @@ def decision(page, language, commit):
     no_overflow(page, "Order / " + language)
 
 
+def chooser(page, language, local):
+    expect(page.locator("html")).to_have_attribute("lang", language)
+    expect(page.locator("html")).to_have_attribute("data-mode", "local" if local else "prepared")
+    expect(page.locator("article")).to_have_count(10)
+    expect(page.locator("input, form")).to_have_count(0)
+    no_overflow(page, "Task chooser / " + language)
+    for key in ("buyer", "equipment", "design", "milestone"):
+        if local:
+            page.locator("#" + key + " a.open").press("Enter")
+            expect(page.locator("input[name=profile]:checked")).to_have_value(key)
+            expect(page.locator("#example")).to_be_visible()
+            expect(page.locator("html")).to_have_attribute("lang", language)
+            page.locator("#all-reviews").press("Enter")
+            expect(page.locator("html")).to_have_attribute("lang", language)
+        else:
+            page.locator("#" + key + " summary").press("Enter")
+            expect(page.locator("#" + key + " code")).to_contain_text("decision.html?profile=" + key)
+            no_overflow(page, "Local launch / " + language)
+    if not local:
+        expected = {"supply": "../", "scope": "../scope/", "board": "../board/", "prepare": "../prepare/",
+                    "portfolio": "../portfolio/", "replay": "../replay/"}
+        for key, path in expected.items():
+            expect(page.locator("#" + key + " a.example")).to_have_attribute(
+                "href", path + ("?lang=zh-Hant" if language == "zh-Hant" else ""))
+        expect(page.locator("#setup")).to_contain_text("./scripts/review --decision")
+        return
+    page.locator("#scope .open").press("Enter")
+    expect(page.locator("body")).to_have_attribute("data-mode", "local")
+    expect(page.locator("html")).to_have_attribute("lang", language)
+    page.go_back()
+    page.locator("#supply .open").press("Enter")
+    expect(page.locator("#executive[data-answer]")).to_be_visible()
+    page.locator("#review-index").press("Enter")
+    expect(page.locator("html")).to_have_attribute("lang", language)
+
+
+def local_chooser(browser):
+    with server(0, decisions=True) as http:
+        worker = Thread(target=http.serve_forever, daemon=True)
+        worker.start()
+        try:
+            for lang, width in [("en", 1440), ("zh-Hant", 390)]:
+                page = browser.new_page(viewport={"width": width, "height": 844})
+                page.goto(f"http://127.0.0.1:{http.server_port}/?lang=" + lang)
+                chooser(page, lang, True)
+                page.close()
+        finally:
+            http.shutdown()
+            worker.join()
+
+
 def routes(page, base, language, commit):
     query = "?lang=" + language
+    page.goto(base + query)
+    decision(page, language, commit)
+    page.locator("#review-index").press("Enter")
+    chooser(page, language, False)
+    page.locator("#language").press("Enter")
+    expect(page.locator("html")).to_have_attribute("lang", "en" if language == "zh-Hant" else "zh-Hant")
     page.goto(base + query)
     decision(page, language, commit)
     scope = base + "scope/"
@@ -139,6 +198,7 @@ def main():
                 mixed_versions(page, base, site)
             matches(errors, [], "No submissions, API calls, broken requests or uncaught exceptions")
             page.close()
+        local_chooser(browser)
         browser.close()
     print("Prepared decision ZIP, localized routes, portfolio aliases and mixed payload rejection passed.")
 

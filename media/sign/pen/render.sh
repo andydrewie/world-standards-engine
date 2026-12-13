@@ -28,6 +28,7 @@ if plate.count(old) != 1:
 Path("nib/scene.hpp").write_text(plate.replace(old, "opening(a);"))
 PY
 python3 edit/atlas.py
+python3 "$here/seals.py"
 python3 "$before/terrain/mesh.py" terrain/island.bin
 g++ -O3 -march=native -std=c++17 -ffast-math -fopenmp -I "$work" -I "$before" "$here/return.cpp" -o camera
 python3 "$before/edit/rush.py" "$work/camera" "$work/negative" "$short" 1 --both --shot NIB FOLD RETURN

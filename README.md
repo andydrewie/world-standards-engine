@@ -1,18 +1,20 @@
 # World Standards Engine
 
-**What are you really signing?** A genuine approval can cover the wrong revision. World Standards Engine checks a proposal against the laws, standards, contracts and policies you’ve mapped. Catch a compliance gap before you commit. Keep a record you can audit.
+**What are you really signing?** A new packaging line could cost up to **NT$710 million**. The buyer’s approval is on file. One letter is holding up the budget. World Standards Engine checks proposals against the laws, standards, contracts and policies you select, flags compliance gaps and keeps an audit trail.
 
 <a href="https://andydrewie.github.io/world-standards-engine/before/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="media/before/posters/landscape.jpg">
     <source media="(max-width: 560px)" srcset="media/sign/previews/portrait-en.webp">
-    <img width="100%" src="media/sign/previews/landscape-en.webp" alt="Can you spot the compliance gap? The buyer approved B. The team proposes C. Play the film with sound.">
+    <img width="100%" src="media/sign/previews/landscape-en.webp" alt="Before You Say Yes. A director pauses over a budget when the buyer’s approval covers a different revision. Play the film with sound.">
   </picture>
 </a>
 
 **[▶ Before You Say Yes · Play with sound · 59.4 s](https://andydrewie.github.io/world-standards-engine/before/)**　[國語版](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant&audio=cmn)　[繁體中文](README.zh-Hant.md)
 
-**NT$50 million off the estimate. Still on hold.** The buyer approved B. The partner plans to run C. See what it takes to get that budget signed, and why a withdrawn record reopens just one of 72 findings.
+The buyer approved **revision B**. The partner plans to use **C**. Cutting the estimate by NT$50 million leaves that gap open. In this simulation, the team uses 0.01% of group assets as a planning limit. It must check available cash separately.
+
+See what gets the budget signed and why a withdrawn record reopens just one of 72 findings.
 
 [Read the decision brief (PDF)](media/sign/paper/decision.pdf) · [Replay all five reviews](media/sign/README.md#five-reviews) · [Download the film](media/sign/README.md)
 

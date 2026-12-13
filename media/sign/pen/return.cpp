@@ -27,35 +27,43 @@ void sheet(){
     label("SIGNATURE",-2.46,-1.62,.127,ink);
 }
 
-// An original gestural monogram. Times in seconds from the first contact.
+// Original cursive lettering for the fictional first name Morris. Times in seconds from the first contact.
 // The same spline drives the pressed pen and the exact growing ink endpoint.
 struct Curve { double end; V a,b,c; };
 struct Mark {V start; double begin; vector<Curve> arcs;};
-const Mark initials={{-2.08,.49},0.,{
-    {.165,{-2.02,.10},{-1.39,.60},{-1.22,.90}},
-    {.261,{-1.12,1.12},{-1.34,1.05},{-1.48,.76}},
-    {.423,{-1.64,.42},{-1.79,-.04},{-2.02,-.04}},
-    {.49, {-2.22,-.04},{-1.91,.14},{-1.66,.09}},
-    {.558,{-1.26,.01},{-1.26,.00},{-1.05,.34}},
-    {.655,{-.884,.56},{-1.33,-.16},{-1.007,.085}},
-    {.761,{-.86,.22},{-.62,.52},{-.80,.20}},
-    {.838,{-.944,-.026},{-.71,.156},{-.48,.45}},
-    {.996,{-.25,.80},{.256,1.201},{.067,.92}},
-    {1.153,{-.10,.677},{-.276,.117},{-.406,.016}},
-    {1.293,{-.22,.433},{.046,.848},{.362,.814}},
-    {1.373,{.694,.760},{.344,.450},{-.076,.408}},
-    {1.493,{.149,.395},{.288,-.137},{.553,.135}},
-    {1.567,{.709,.292},{.73,.435},{.587,.184}},
-    {1.633,{.46,-.01},{.722,.20},{.872,.286}},
-    {1.694,{1.004,.352},{.74,.017},{.924,.138}},
-    {1.766,{1.076,.22},{1.13,.35},{1.15,.234}},
-    {1.93,{1.18,.064},{1.65,.215},{1.933,.593}},
+// The name is a single connected stroke. Its curve clock is fitted to the
+// original writing interval, with the remaining gesture reserved for the dot.
+const Mark morris={{-2.36,.528},0.,{
+    // The entry curl folds back into the capital's first downstroke.
+    {.100,{-2.49,.768},{-1.837,1.260},{-1.945,.902}},
+    {.242,{-2.026,.605},{-2.151,.161},{-2.19,.018}},
+    {.404,{-2.068,.251},{-1.516,1.276},{-1.55,.944}},
+    {.534,{-1.596,.603},{-1.746,.151},{-1.735,.083}},
+    {.705,{-1.609,.357},{-.906,1.357},{-1.037,.882}},
+    {.868,{-1.257,.209},{-1.407,-.241},{-1.014,.147}},
+    // A closed oval, then the two shoulders of the linked r pair.
+    {.941,{-.932,.245},{-.902,.545},{-.663,.55}},
+    {1.099,{-.943,.662},{-1.251,-.058},{-.894,.014}},
+    {1.229,{-.672,.06},{-.541,.542},{-.663,.55}},
+    {1.316,{-.766,.373},{-.440,.28},{-.295,.564}},
+    {1.351,{-.276,.608},{-.333,.558},{-.356,.473}},
+    {1.430,{-.282,.405},{-.076,.553},{-.138,.399}},
+    {1.556,{-.384,-.136},{-.121,-.080},{.181,.534}},
+    {1.595,{.223,.620},{.166,.566},{.136,.474}},
+    {1.674,{.228,.429},{.411,.548},{.338,.376}},
+    {1.802,{.080,-.175},{.369,-.033},{.690,.530}},
+    // An unbroken i. The nib slows and bears down at its turn.
+    {1.889,{.843,.777},{.735,.559},{.644,.332}},
+    {2.040,{.436,-.213},{.739,-.026},{1.041,.254}},
+    // Schoolhand s: narrow peak, round descending bowl, short exit.
+    {2.160,{1.227,.426},{1.401,.637},{1.372,.592}},
+    {2.263,{1.307,.456},{1.686,.032},{1.176,.028}},
+    {2.340,{.984,.032},{.936,.214},{1.033,.139}},
+    {2.47,{1.108,.033},{1.656,.027},{1.900,.344}}
 }};
-const Mark flourish={{1.451,.189},2.10,{
-    {2.284,{.911,.016},{-1.03,-.244},{-.972,-.167}},
-    {2.47,{-.911,-.064},{1.65,.056},{2.029,.092}}
-}};
-V point(V p){return {p.x,-1.115+p.y*.874,.0045};}
+constexpr double nameEnd=1.93, dotTouch=2.355, liftAt=2.47;
+const V dotCenter={.821,.804};
+V point(V p){return {p.x,-1.202+p.y*.942,.0045};}
 V cubic(V p,const Curve &q,double u){
     double v=1.-u;
     return p*(v*v*v)+q.a*(3*v*v*u)+q.b*(3*v*u*u)+q.c*(u*u*u);
@@ -90,7 +98,7 @@ V write(const Mark &m,double t){
             V tangent=unit(q-p);
             double force=(.56+.44*sin(3.43*s+.57))*.004+
                          .008+.0125*max(.0,-tangent.y)+.004*abs(tangent.x);
-            double r=force*(.35+.65*smooth(m.begin,m.begin+.074,s))*
+            double r=1.32*force*(.35+.65*smooth(m.begin,m.begin+.074,s))*
                      (1-.68*smooth(m.arcs.back().end-.12,m.arcs.back().end,s));
             V normal=cross(Z,tangent)*r;
             M paint=tint(t-s);
@@ -126,25 +134,45 @@ void cameraMove(double t,bool P){
     camera(look+offset*(1.-.051*hold),look,f);
 }
 
+// Two original impressions on the paper after the pen has lifted.
+// The marks refer to the simulated line and its fictional signatory.
+void impression(double age, int slot, double x, double y, double span, double angle){
+    if(age<0.)return;
+    V center{x,y,.003};
+    V w=rz(X,angle)*(span*1.2), h=rz(Y,angle)*span;
+    V p=center-(w+h)*.5;
+    // Fresh ink compresses briefly into the stock.
+    M paint(age<.064?0x971709:0xb42814,0,.78,0,2);
+    tri(p,p+w,p+w+h,paint);faces.back().glyph=slot;
+    tri(p,p+w+h,p+h,paint);faces.back().glyph=-slot;
+}
 void shot(double t,bool P){
     desk(); sheet();
+    // Use the outside margin in widescreen, clear of the subtitle track.
+    impression(t-4.89,1,P?.585:2.635,P?-1.951:.462,.853,-.035);
+    impression(t-5.13,2,P?1.433:2.605,P?-1.972:-.406,.62,.047);
     double s=t-1.6;
-    V p=write(initials,s);
+    V p=write(morris,s*morris.arcs.back().end/nameEnd);
+    V dot=point(dotCenter);
+    if(s>=dotTouch){
+        // A quick press after the s. No connecting line on the return.
+        double u=smooth(dotTouch,dotTouch+.067,s);
+        p=dot+V{-.011,.010,0}*(1.-u);
+        if(u>0.)pool(dot,.060*sqrt(u),tint(s-dotTouch));
+    }else if(s>nameEnd){
+        double u=(s-nameEnd)/(dotTouch-nameEnd);
+        p=mix(p,dot+V{-.011,.010,0},ease(u))+V{.041,.046,.21}*sin(PI*u);
+    }
     if(s<0){
         double d=1.-smooth(.07,1.60,t);
         p=p+V{2.22,.15,3.1}*d+V{-.056,.086,.165}*(1.-smooth(.81,1.60,t));
-    }else if(s>1.93&&s<2.10){
-        double q=(s-1.93)/.17;
-        p=mix(p,point(flourish.start),smooth(0.,1.,q))+Z*(.112*sin(PI*q));
-    }else if(s>=2.10){
-        p=write(flourish,s);
+    }else if(s>=liftAt){
         double d=smooth(2.47,3.398,s);
         p=p+V{2.71,.185,3.56}*d+V{.086,.016,.28}*smooth(2.47,2.80,s);
     }
-    // Wrist rotation follows the whole gesture, letting the point move
-    // independently on the fast backstroke.
-    double wrist=mix(initials.start.x,1.33,smooth(-.1,1.932,s))
-                 -.6*smooth(2.03,2.29,s)+.94*smooth(2.29,2.64,s);
+    // The pen follows the s, comes back over the i and lifts off on cue.
+    double wrist=mix(morris.start.x,1.54,smooth(-.1,nameEnd,s))
+                 -.72*smooth(nameEnd,dotTouch,s);
     double yaw=.145-.035*wrist+.042*sin(s*3.25);
     double lift=.80-.065*wrist+.053*sin(s*5.61+.4);
     double twist=.654+.071*cos(s*7.);

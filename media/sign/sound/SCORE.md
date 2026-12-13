@@ -2,7 +2,7 @@
 
 The continuous score in G for *Before You Say Yes*, the illustrative budget approval edition. B–A–D–G on piano leads the pen into the world of the order. Bowed strings and mallets pick up speed on the operating floor. The pulse continues through the buyer revision mismatch. When the buyer accepts C, a soft pair of ascending notes answers the earlier falling alarm. At 42.35 s one upper note moves from E to E-flat as the extension evidence is pulled. At 46.85 s a brass latch seats beneath a quieter return of the two notes as fresh evidence supports the revised deadline. The opening phrase returns when the human decision maker signs the budget approval. The music ends on G6/9.
 
-The instruments use synthesized string modes, detuned oscillators, tuned percussion, noise and stereo room responses. The physical effects adapt the earlier film’s original foley. Added metal tension carries over the revision cut. The paper rustle recedes beneath the fresh evidence cue. The pen now touches down at 50.00 s, pauses after the name and draws a last stroke at 52.10–52.47 s. The previous pen roll is removed. The retained voices are separate generated performances.
+The instruments use synthesized string modes, detuned oscillators, tuned percussion, noise and stereo room responses. The physical effects adapt the earlier film’s original foley. Added metal tension carries over the revision cut. The paper rustle recedes beneath the fresh evidence cue. The pen touches down at 50.00 s. The final gesture at 52.10–52.47 s follows the lift and return to dot the i in Morris. This picture revision retains both audio mixes. The previous pen roll is removed. The retained voices are separate generated performances.
 
 ## Rebuild either language
 

@@ -52,7 +52,11 @@ python media/sign/check_readmes.py
 
 ## Make the film
 
-The [timed script](cues.json) and [titles](titles.py) use the [revised timeline](timeline.json). Five of the thirteen shots use new camera sources for both framings. See [the opening and signature](pen/return.cpp), [the two original toy operators handing over the shift card](crew/crew.cpp) and [the 20–21 December change](restore_scene/restore.cpp).
+The [timed script](cues.json) and [titles](titles.py) use the [revised timeline](timeline.json). The [selected camera](restore_scene/signal.hpp) follows the price down, then brings the buyer’s B and the partner’s C together above the new estimate. Each XBRL key lights its own circuit as it lands. Eight of the thirteen shots use new camera sources in both framings. See [the opening, fold and signature](pen/return.cpp), [the two original toy operators](crew/crew.cpp) and [the level cameras for the estimate, assets, alternatives and evidence](restore_scene/restore.cpp).
+
+**Read the amounts.** The upper estimate turns from NT$760 million to NT$710 million. Both fit the illustrative cap. The [drum inscriptions](amounts.py) use millions and trillions in English, 億元 and 兆元 in Mandarin. Rounded summaries carry ≈ or 約. The three ivory keys identify the filing context. The amount, currency and scale turn together from the reported group assets to the assumed planning limit. The [review record](restore.json) preserves the full NT$7,932,842,500,000 and the NT$793,284,250 cap calculated before rounding. That cap is an assumption, and funding requires separate evidence.
+
+**Watch the nib.** The original lettering spells “Morris” in a continuous stroke. The pen lifts after the s and returns to dot the i. The printed signature rule stays in place. The name and [two seals](pen/seals.py) are fictional. 七號產線 identifies LINE-07 and 莫里斯印 identifies the signer. This visual detail makes no claim about required company formalities.
 
 **Watch the checks with the sound off.** At 14.23 seconds a cross marks the gap between B and C. At 36.83 seconds a [green pulse](alarm.py) travels out from the partner’s check when the buyer accepts C. At 46.83 seconds only the water test row lights up. The [date scale](deadline.py) holds the test at 4 February so the change in deadline is visible. Buyer consent stands throughout that second review.
 
@@ -67,7 +71,9 @@ bash render.sh /tmp/line07-signed
 python3 preview.py /tmp/line07-signed/output /tmp/line07-github
 ~~~
 
-The script mixes retained stems, renders the two cameras, composes, captions and decodes all ten cuts. Encoding can vary by platform. [Released hashes](dist.json) and [decoder measurements](decoded.json) identify this build. The [preview manifest](previews.json) ties the four GitHub previews to their captioned releases. The silent animated previews play inside compatible GitHub clients. Open the player for sound, controls and selectable subtitles.
+Both orientations and languages use **Follow the signal**. The renderer builds a full-view intermediate, then [splices](alternate.py) the selected factory and XBRL shots from 19.000 to 31.500 seconds. The [comparison check](compare.py) checks all 1,407 surrounding video packets per film and the two soundtracks. The [full-view receipt](full-view.json) preserves the earlier composition. Run `python3 compare.py` to check both sets of saved measurements.
+
+[Release hashes](dist.json) and [decoder measurements](decoded.json) identify the ten finished exports and six subtitle files. Encoding can vary by platform. The [preview manifest](previews.json) ties the four silent GitHub previews to their captioned releases. Open the player for sound, controls and selectable subtitles.
 
 Stock Kokoro voices use [am_michael](../before/records/RIGHTS.md) and [zf_019](https://huggingface.co/onnx-community/Kokoro-82M-v1.1-zh-ONNX/blob/6cc0f0d2ebe369a68b0df87c2b65c1af8c0ac3e3/voices/zf_019.bin). No voice cloning or model weights are included. [English takes](read_en.py) and [placement](place_en.py) use the same v1 model files as the original. [Mandarin takes](read_cmn.py) use the [timed phonemes](read.json) and [pinned model](../mandarin/README.md#narration-sources) with the new female preset. A fresh synthesis can vary at the sample level. The production build uses the retained voice stem to preserve the performance. Rights and attribution for the fonts, terrain, prior effects and source material follow the original records. No general project license is granted by the film package.
 

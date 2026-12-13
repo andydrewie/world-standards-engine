@@ -127,9 +127,6 @@ def check_labels(script):
         (1, ("LINE-07", "SIMULATION"), ("LINE-07", "模擬")),
         (15, ("NO APPROVAL ON FILE FOR C",), ("尚無客戶同意C版",)),
         (17, ("ORIGINAL DEADLINE 31 JAN", "4 FEB"), ("原期限1月31日", "2月4日")),
-        (23, ("TWD MILLIONS", "SAME GAP"), ("新臺幣百萬元", "仍缺同意佐證")),
-        (26, ("XBRL", "ENTITY", "DATE", "CURRENCY"), ("XBRL", "申報主體", "基準日", "幣別")),
-        (30, ("ASSUMPTION", "0.01%", "FUNDING"), ("假設", "0.01%", "資金另審")),
         (34, ("LEAN", "ELIGIBILITY BEFORE COST"), ("LEAN", "先看資格")),
         (38, ("REV C ACCEPTED", "ONLY THE PARTNER"), ("同意C版", "只有協力方案")),
         (41, ("10 FEB",), ("2月10日",)),
@@ -141,6 +138,38 @@ def check_labels(script):
         en = " ".join(row[2:4]).upper()
         zh = "".join("".join(row[4:]).split()).upper()
         require(all(s in en for s in english) and all(s in zh for s in chinese), f"Title at {when}s")
+    # Separate from the renderer and its formatting arithmetic. Keep the
+    # same currency, magnitude, precision and physical flip in both languages.
+    if __package__:
+        from . import amounts
+    else:
+        import amounts
+    require(all(end <= 19 or start >= 31.5 for start, end, *_ in table),
+            "Second overlay covers the amount plates")
+    require(amounts.TIMES == (19, 21.30, 24.50, 28.63) and amounts.END == 31.5,
+            "Amount labels drifted from the clock")
+    require(amounts.LEGENDS == (
+        ("UPPER COST ESTIMATE", "預估成本上限"),
+        ("UPPER COST ESTIMATE", "預估成本上限"),
+        ("XBRL   /   GROUP ASSETS", "XBRL   /   合併資產"),
+        ("ASSUMED CAP   /   0.01%", "假設成本上限   /   0.01%")),
+        "Missing estimate, XBRL context or assumption on the drum")
+    require(amounts.AMOUNTS == (
+        (("NT$", "760", "MILLION"), ("新臺幣", "7.6", "億元")),
+        (("NT$", "710", "MILLION"), ("新臺幣", "7.1", "億元")),
+        (("≈ NT$", "7.93", "TRILLION"), ("約新臺幣", "7.93", "兆元")),
+        (("≈ NT$", "793.3", "MILLION"), ("約新臺幣", "7.933", "億元"))),
+        "Wrong financial caption, denomination or rounding")
+    for cue, en, zh in (
+        (4, "The buyer approved B. You’re proposing C.", "客戶同意 B 版，提案卻是 C 版。"),
+        (6, "The estimate drops. Consent is still missing.", "預估成本降低了，仍缺客戶同意的佐證。"),
+        (7, "XBRL keeps reported facts in context.", "XBRL 保留申報數據的脈絡。"),
+        (8, "Group assets aren’t cash you can spend.", "集團資產，不等於可用現金。"),
+    ):
+        require(script[cue][2:] == [en,zh], f"Financial cue drift at {cue}")
+    record = load("restore.json")
+    require(all(v["partnerHighTWD"] < record["preferenceTWD"] for v in record["versions"][:2]),
+            "The estimates no longer both fit the planning assumption")
     strings = {node.value for node in ast.walk(tree) if isinstance(node, ast.Constant)}
     require(script[-1][2] in strings and script[-1][3] in strings, "End titles differ from closing cues")
     require("February tenth" in script[12][2] and "二月十日" in script[12][3], "Missing date confirmation")

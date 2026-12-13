@@ -19,14 +19,8 @@ TITLES = [
      "合規缺口   /   客戶條款", "尚無客戶同意 C 版的佐證"),
     (16.4, 19, "WATER TEST    /    ORIGINAL DEADLINE 31 JAN", "4 Feb needs an extension.",
      "水回收測試   /   原期限 1 月 31 日", "2 月 4 日測試須展延"),
-    (19, 21.57, "LINE-07    /    TWD MILLIONS", "Upper cost estimate",
-     "LINE-07   /   單位：新臺幣百萬元", "預估成本上限"),
-    (21.57, 24.5, "COST ESTIMATE    /    TWD MILLIONS", "NT$50m lower. Same gap.",
-     "成本上限   /   單位：新臺幣百萬元", "下修五千萬，仍缺同意佐證"),
-    (24.5, 28.52, "XBRL    /    REPORTED FACT", "Entity. Date. Currency.",
-     "XBRL   /   申報數據", "申報主體、基準日、幣別"),
-    (28.52, 31.5, "ASSUMPTION    /    0.01% OF GROUP ASSETS", "NT$710m fits. Check funding.",
-     "規劃假設   /   合併資產的 0.01%", "7.1 億在上限內，資金另審"),
+    # Between the water test and Lean the titles are engraved directly
+    # on the instrument. See amounts.py and restore_scene/quote.hpp.
     (31.5, 35.88, "LEAN    /    ELIGIBILITY BEFORE COST", "Two blocked. One pending.",
      "Lean   /   先看資格，再比成本", "兩案受阻，一案待確認"),
     (35.88, 37.21, "14 DEC    /    NEW BUYER RECORD", "", "12 月 14 日   /   客戶新回覆", ""),

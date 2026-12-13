@@ -8,7 +8,9 @@ Use `./scripts/review --decision` for the local index. The current release corre
 
 ### Before You Say Yes · 在你答應之前
 
-A buyer approves B while a team proposes C. The film opens on a budget hold and ends with a human approval for the partner budget alone. The [fifth review](media/sign/README.md#five-reviews) restores support for the test deadline and preserves the earlier four assessments. The two rising chimes and green pulse mark the buyer’s acceptance of C on 14 December. Their quieter return on 21 December belongs to the deadline alone. The film has English and Mandarin narration, bilingual captions and a silent preview on each README.
+Both orientations use the [Follow the signal cut](media/sign/README.md#make-the-film) in English and Mandarin. The estimate drops from NT$760 million to NT$710 million. The buyer’s approval still covers a different revision. The XBRL keys then connect each fact to its reporting context.
+
+A buyer approves B while a team proposes C. The film opens on a budget hold and ends with a human approval for the partner budget alone. The [fifth review](media/sign/README.md#five-reviews) restores support for the test deadline and preserves the earlier four assessments. The two rising chimes and green pulse mark the buyer’s acceptance of C on 14 December. Their quieter return on 21 December belongs to the deadline alone. The film shows the NT$710 million upper cost estimate alongside the proposed revision. Level cameras keep the comparison and deadline legible. Both READMEs open with a silent preview and link to the full film with English or Mandarin narration.
 
 [English](https://andydrewie.github.io/world-standards-engine/before/) · [國語版](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant) · [Brief](media/sign/paper/decision.pdf) · [Film, site build and verification](media/sign/README.md) · [LINE-07 replay](media/sign/README.md#five-reviews)
 

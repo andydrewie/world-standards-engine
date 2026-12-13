@@ -47,7 +47,7 @@ def build(previous, read_source=None):
     html = once(raw, "img-src data:;", "img-src data: 'self'; media-src 'self';")
     html = once(html, "<title>Decision brief · World Standards Engine</title>", f"""
 <title>What are you really signing? · World Standards Engine</title>
-<meta name="description" content="Check a proposal against its rules and evidence. Catch a compliance gap before you commit. Keep a record you can audit.">
+<meta name="description" content="A packaging line could cost up to NT$710 million. See how World Standards Engine checks for compliance gaps and keeps an audit trail.">
 <meta property="og:title" content="What are you really signing? · World Standards Engine">
 <meta property="og:image" content="{SITE}before/landscape.jpg">""".strip())
     html = once(html, "</style>", css + "\n</style>")

@@ -18,7 +18,7 @@ def ruler(im,t,zh,face):
     rh=148 if tall else 129
     plate=Image.new("RGBA",(rw,rh))
     d=ImageDraw.Draw(plate)
-    d.rounded_rectangle((1,1,rw-2,rh-2),18,fill=(5,27,29,241),outline=(237,192,123,219),width=2)
+    d.rounded_rectangle((1,1,rw-2,rh-2),18,fill=(5,27,29,255),outline=(237,192,123,219),width=2)
     inset=round((.13 if rw<750 else .115)*rw)
     left,right=inset,rw-inset
     def day(n):
@@ -28,7 +28,7 @@ def ruler(im,t,zh,face):
     for i in range(11):
         d.line((day(i),y-9,day(i),y+9),fill='#88a39c',width=3)
     axis=GOLD if first else '#63dfbd'
-    d.line((day(0),y,day((4 if first else 10)*ease((phase-.15)/.61)),y),fill=axis,width=8)
+    d.line((day(0),y,day((4 if first else 10)*ease((phase-.15)/.61)),y),fill=axis,width=9)
     for i in (0,4,10):
         if i==10 and first:
             continue

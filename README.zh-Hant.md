@@ -1,18 +1,20 @@
 # World Standards Engine
 
-**你簽下的，究竟是什麼？** 客戶的同意書是真的，核准的卻可能是另一個版本。World Standards Engine 依你選定的法規、標準、合約與內規，逐項核對提案與佐證，讓你在簽字前看見合規缺口，日後也能查核每一步判斷。
+**你簽下的，究竟是什麼？** 新建一條封裝產線，預估最高要花 **新臺幣 7.1 億元**。客戶的同意書已經到手，預算卻卡在一個字母上。World Standards Engine 依你選定的法規、標準、合約與內規，核對提案與佐證，找出合規缺口，留下可供稽核的決策紀錄。
 
 <a href="https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="media/before/posters/landscape.jpg">
     <source media="(max-width: 560px)" srcset="media/sign/previews/portrait-cmn-zh-Hant.webp">
-    <img width="100%" src="media/sign/previews/landscape-cmn-zh-Hant.webp" alt="合規缺口在哪裡？買方核准 B 版，提案卻是 C 版。點選以播放有聲版。">
+    <img width="100%" src="media/sign/previews/landscape-cmn-zh-Hant.webp" alt="《在你答應之前》客戶同意的製程版本與提案不同，主管在預算書前停筆。點選播放國語有聲版。">
   </picture>
 </a>
 
 **[▶ 在你答應之前 · 國語有聲版 · 59.4 秒](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant)**　[英語旁白・繁體字幕](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant&audio=en)　[English](README.md)
 
-**預估成本上限少了新臺幣五千萬元，預算為什麼還得暫緩？** 客戶同意 B 版，協力廠卻要用 C 版。看團隊如何補齊佐證，讓決策者簽准預算，也看一份佐證撤回後，為什麼 72 項判斷中只有一項要重審。
+客戶同意的是 **B 版** 製程，協力廠卻計畫採用 **C 版**。預估成本上限下修五千萬元，仍缺客戶同意 C 版的佐證。這場模擬審查以集團合併資產的 0.01% 作為規劃上限。公司能動用多少現金，仍須另行查核。
+
+哪份補件讓主管簽准預算？為什麼一份佐證撤回後，72 項判斷中只有一項要重審？
 
 [閱讀決策摘要（PDF，第 2 頁）](media/sign/paper/decision.pdf) · [重播五次評估](media/sign/README.md#five-reviews) · [下載影片](media/sign/README.md)
 

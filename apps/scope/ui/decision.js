@@ -464,7 +464,7 @@ function executive(brief) {
     ? t("If support changes","若佐證有變") : t("Fallback","備案");
   return {
     question:pair(brief.question), headline:pair(brief.headline), reason:pair(brief.reason),
-    support:count + split,
+    support:count + split + (brief.taskCount>1 ? t(` · ${brief.taskCount} open tasks`,` · ${brief.taskCount} 項待辦`) : ""),
     next:`<strong>${t("Next","下一步")} · ${pair(brief.owner)}</strong>\n${pair(brief.nextStep)}`,
     consequence:pair(brief.consequence),
     fallback:`<strong>${alternate}</strong> · ${pair(brief.fallback)}`,

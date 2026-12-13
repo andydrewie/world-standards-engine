@@ -4,6 +4,8 @@
 
 The [original assessment revision](https://github.com/andydrewie/world-standards-engine/tree/7df0f763f9b8ff44af5efb3443480068d7dfd903) predates the brief. A separate machine reader replayed the originals before interface work. The baseline file retains the nine phone and four lamp results from that readback. The [frozen contract](acceptance.md) also covers adverse findings, contradictions, later records, optional work, missing calculations and a shared prerequisite. An early input guard rejected the native conflict state in two tests. The guard now preserves conflict as a distinct unresolved state. Both regressions remain in the suite.
 
+A second machine reader used only the command, guide and independent lamp inputs on [4ab4569](https://github.com/andydrewie/world-standards-engine/tree/4ab4569). Replay and append agreed. Two regression tests then failed on that revision. The text implied earlier delivery from a shorter transit estimate, suggested a new lot during a processor-only switch and left the remaining task count out of the executive text. The projection now labels modeled transit time, retains the original lot in its fallback and identifies the complete workload. The order, evidence, checks and original findings stay fixed.
+
 | Checks | What to reproduce |
 | --- | --- |
 | 1–3 | [Order tests](../../tests/scope/test_executive.py) check the original digests, both scopes, coverage denominators, negative before unknown, task changes and historical results. The two 15/16 cases must produce different answers. |

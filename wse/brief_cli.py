@@ -35,6 +35,7 @@ def _guide(version):
             "support": "Distinct supported / total active checks. Counts do not measure quality or probability.",
             "requiredSupport": "Mandatory checks only. reviewed and calculated count two kinds of support.",
             "economics": "Conditional on the input assumptions. Null values are unavailable.",
+            "taskCount": "Number of active requests, including the lead action when present.",
             "tasks": "Current work only. Use taskId for identity, evidenceKey for changes and id to join evidence.",
             "changes": "Check IDs opened, retained, closed with support or removed without closure. "
                        "revised identifies retained tasks with changed evidence.",
@@ -97,6 +98,10 @@ def _text(data, language):
         lines.insert(0, label("Fictional example", "虛構案例"))
     if data["outside"]:
         lines.append(f"{label('Outside review', '未納入本次審查')} · {', '.join(data['outside'])}")
+    if "tasks" not in data:
+        lines.append(f"{label('Open tasks', '待辦工作')} · {data['taskCount']}")
+        if data["taskCount"] > 1:
+            lines.append(label("See the team view for all owners.", "請查看團隊檢視的完整分工。"))
     if "tasks" in data:
         lines.extend(["", f"{label('Current tasks', '待辦工作')} · {len(data['tasks'])}"])
         for task in data["tasks"]:

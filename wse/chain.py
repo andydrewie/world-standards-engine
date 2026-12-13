@@ -216,6 +216,17 @@ def review(packet, append=None):
     return report
 
 
+def fallback(key, changes, definition):
+    """Only propose isolation of a new lot when the lot actually changed."""
+    if key == "material" and "feed" not in changes:
+        if "processor" in changes:
+            return ["Retain the qualified processor while reviewing the proposed processor for this lot.",
+                    "維持原認可加工廠，另審查擬議加工廠是否適用於本批次。"]
+        return ["Hold the affected material until its origin and custody are confirmed.",
+                "確認來源及保管紀錄前，暫緩使用受影響的材料。"]
+    return definition["alternative"]
+
+
 def action_list(case, step, result):
     """A projection for the receiving team. Never infer work from a change log."""
     active, outside = {}, []
@@ -226,7 +237,7 @@ def action_list(case, step, result):
         active[key] = {field: row[field] for field in ("required", "evaluation", "triggeredBy", "gaps")}
         active[key]["name"] = PROMISES[key]["name"]
         if row["gaps"]:
-            active[key]["alternative"] = PROMISES[key]["alternative"]
+            active[key]["alternative"] = fallback(key, result["changes"], PROMISES[key])
     fields = "id owner ask basis sources affects state fit".split()
     tasks = [{k: row[k] for k in fields} for row in result["requests"]]
     freight_delta = result["freight"]

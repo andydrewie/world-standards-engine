@@ -163,7 +163,7 @@ def project(context, previous=None):
                 headline=headline, reason=why, owner=owner, primary=lead["id"] if lead else None, nextStep=step,
                 fallback=alternative, support=_support(checks),
                 requiredSupport=_support([c for c in checks if c["required"]]),
-                tasks=tasks, evidence=evidence, commitments=commitments, changes=changes,
+                taskCount=len(tasks), tasks=tasks, evidence=evidence, commitments=commitments, changes=changes,
                 permissions=dict(execute=False, publish=False), replayable=False,
                 limits=["selected-checks-only", "unsigned", "human-authorization-required",
                         "no-decision-quality-or-probability-score"])
@@ -178,8 +178,10 @@ def _freight(change, inputs):
         return "?" if raw is None else f"{Decimal(raw):+,f}"
     days = change["daysSaved"]
     cost, carbon = signed(change["deltaCost"]), signed(change["deltaKg"])
-    when = (f"{abs(days)} days " + ("earlier" if days > 0 else "later")) if days else "Same transit time"
-    zh = (("提早" if days > 0 else "延後") + f"{abs(days)} 天") if days else "運送天數不變"
+    unit = "day" if abs(days) == 1 else "days"
+    direction = "fewer" if days > 0 else "more"
+    when = f"{abs(days)} {direction} modeled transit {unit}" if days else "Same modeled transit time"
+    zh = ("預估運輸天數" + ("減少" if days > 0 else "增加") + f" {abs(days)} 天") if days else "預估運輸天數不變"
     emissions = (f"{carbon} kg CO₂e" if carbon != "?" else "emissions change unknown")
     carbon_zh = f"{carbon} 公斤 CO₂e" if carbon != "?" else "排放變化未知"
     money = inputs["currency"] + " " + cost
@@ -187,6 +189,7 @@ def _freight(change, inputs):
 
 
 def _order_context(report, index):
+    from .chain import fallback
     packet = report["packet"]
     case, row = packet["case"], report["history"][index]
     step = packet["steps"][index]["input"]
@@ -198,7 +201,8 @@ def _order_context(report, index):
             outside.append(key)
         else:
             included[key] = {k: p[k] for k in ("required", "evaluation", "gaps", "triggeredBy")}
-            included[key].update(name=definitions[key]["name"], alternative=definitions[key]["alternative"])
+            included[key].update(name=definitions[key]["name"],
+                                 alternative=fallback(key, row["changes"], definitions[key]))
     checks = []
     for check in model["checks"]:
         status = row["checks"][check["id"]]

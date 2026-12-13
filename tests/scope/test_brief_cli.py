@@ -46,6 +46,9 @@ class BriefCommandTests(unittest.TestCase):
         self.assertEqual(report["answer"], "no")
         self.assertEqual(report["assessment"], load(ORDER)["steps"][-1]["digest"])
         self.assertEqual(report["tasks"][0]["id"], "consent")
+        for lang, action in (("en", "Open tasks · 1"), ("zh-Hant", "待辦工作 · 1")):
+            text = self.invoke("supply", ORDER, "--view", "executive", "--format", "text", "--lang", lang)
+            self.assertIn(action, text)
         self.assertEqual(len(report["evidence"]), 16)
         sha = report.pop("digest")
         self.assertEqual(sha, digest(canonical(report)))

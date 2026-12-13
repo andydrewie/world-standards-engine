@@ -181,6 +181,17 @@ class SupplyBriefTests(unittest.TestCase):
                 self.assertEqual(brief["assessment"], observed[name]["digest"])
                 self.assertCountEqual([t["id"] for t in brief["tasks"]], observed[name]["requests"])
                 self.assertIn("footprint", brief["outside"])
+        freight = reports["air"]["brief"]
+        self.assertIn("19 fewer modeled transit days", freight["consequence"][0])
+        self.assertIn("預估運輸天數減少 19 天", freight["consequence"][1])
+        self.assertEqual(freight["taskCount"], 2)
+        processor = reports["processor"]["brief"]
+        self.assertEqual(processor["taskCount"], 6)
+        self.assertNotIn("feed", processor["proposalDelta"])
+        self.assertIn("qualified processor", processor["fallback"][0])
+        self.assertNotIn("new lot", processor["fallback"][0])
+        self.assertEqual(reports["processor"]["actions"]["commitments"]["material"]["alternative"],
+                         processor["fallback"])
         self.assertEqual(len(observed["air"]["changed"]), 5)
         lamp = {t["id"]: t["taskId"] for t in supply(reports["air"])["tasks"]}
         phone = {t["id"]: t["taskId"] for t in supply(self.phone["air"])["tasks"]}

@@ -226,7 +226,7 @@ function promiseCard(p) {
     by.startsWith("change.") ? t("Changed activity","作業變更") : t("Added review","額外審查"));
   return `<section class="question"><div class="row between"><b>${pair(p.name)}</b><span class="status ${result.evaluation==="satisfied"?"ok":""}">${label(result.evaluation)}</span></div>
     <span class="meta">${[...new Set(reasons)].join(" · ")}</span>
-    ${result.gaps.length?`<p>${pair(p.alternative)}</p>`:""}
+    ${result.gaps.length?`<p>${pair(review.brief.commitments[p.id].alternative)}</p>`:""}
     <details><summary>${t("Check evidence","檢視佐證")} (${p.needs.length})</summary>
     ${p.needs.map(k=>{
       const c=check(k), item=current().checks[k];
@@ -245,7 +245,7 @@ function freightPanel(result, inputs) {
   const mode={road:t("road","公路"),sea:t("sea","海運"),rail:t("rail","鐵路"),air:t("air","空運")};
   const summ=(r,total)=>`<p>${r.legs.map(l=>mode[l.mode]).join(" → ")} · ${total==null?format(total):format(total)+" kg CO₂e"} · ${esc(inputs.currency)} ${format(r.cost)} · ${r.days} ${t("days","天")}</p>
     <p class="meta">${r.legs.map(l=>`${format(l.km)} km × ${format(l.intensity)}`).join(" + ")}</p>`;
-  return `<div class="results"><div><small>${t("Days saved","節省天數")}</small><strong>${format(result.daysSaved)}</strong></div>
+  return `<div class="results"><div><small>${t("Modeled transit days saved","預估節省運輸天數")}</small><strong>${format(result.daysSaved)}</strong></div>
     <div><small>${t("Change in shipment cost","貨運成本變動")}</small><strong>${display(result.deltaCost, inputs.currency)}</strong></div>
     <div><small>${t("Change in transport emissions","運輸排放變動")}</small><strong>${display(result.deltaKg,"kg CO₂e")}</strong></div></div>
     <details><summary>${t("Inspect routes and assumptions","檢視路線與假設")} · ${format(inputs.massKg)} kg</summary>
@@ -295,7 +295,8 @@ function executive(){
       ${hidden?`<p>${t("At that cutoff","依當時紀錄")} · ${summaryLabel(b.answer)}</p>`:""}
       ${b.requiredAnswer!==b.answer?`<p class="scope-note">${t("Required checks alone","僅必要項目")} · ${summaryLabel(b.requiredAnswer)} (${b.requiredSupport.supported}/${b.requiredSupport.total}).
       ${t("The expanded review includes extra conditions.","擴大審查另含自選項目。")}</p>`:""}
-      <div class="assignment"><b>${pair(b.owner)} <span>→</span></b> ${pair(b.nextStep)}</div>
+      <div class="assignment"><b>${pair(b.owner)} <span>→</span></b> ${pair(b.nextStep)}
+      ${b.taskCount>1?`<p class="work-count">${t("Open tasks","待辦工作")} · ${b.taskCount}　${t("See the work list for all owners.","完整分工請見工作清單。")}</p>`:""}</div>
       </section>
       <section class="basis"><div class="row between"><span class="eyebrow">${t("Evidence coverage","佐證涵蓋情形")}</span>
       <span class="meta">${label(input().mode)}</span></div>

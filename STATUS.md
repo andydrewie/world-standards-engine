@@ -6,6 +6,8 @@
 
 Use `./scripts/review --decision` for the local index. The current release corrects material holds, links new decision histories and protects private keys in error responses. Keep older files and their trusted checksums. See [migration](docs/DECISION_HISTORY.md) before updating an existing record.
 
+[Before You Say Yes · 59.4 seconds](https://andydrewie.github.io/world-standards-engine/before/) · [觀看《在你答應之前》](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant) · [Film, methods and verification](media/before/README.md) · [LINE-07 replay](media/before/truth/README.md)
+
 [One Change · 60 seconds](https://andydrewie.github.io/world-standards-engine/film/) · [觀看繁體字幕版](https://andydrewie.github.io/world-standards-engine/film/?lang=zh-Hant) · [Production sources and verification](media/film/README.md)
 
 ## Decision brief · research release

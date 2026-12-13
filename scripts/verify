@@ -118,3 +118,4 @@ python -m tests.scope.public_brief --site "$portfolio_dir/decision" --zip "$port
 
 # The film shows these exact scenarios. No media encoder or network needed.
 PYTHONPATH=. python media/tests/replay.py
+PYTHONPATH=. python media/tests/before.py

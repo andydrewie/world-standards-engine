@@ -6,6 +6,8 @@
 
 The browser uses the same view for the summary, tasks, evidence trail and download. The [prepared site builder](operations/decision_site.py) binds the new reader and the retained public routes to a manifest. The prepared site accepts no new inputs. The loopback editor and CLI perform fresh evaluation.
 
+[Decision histories](docs/DECISION_HISTORY.md) use a separate revision digest over the previous link and native assessment identity. This lets an unchanged final business finding coexist with distinct prior quotes. The reader still accepts explicitly marked legacy files. Keep an external trusted copy to detect complete replacement. The [task index](apps/scope/chooser.py) renders the same questions with different launch paths for Pages and loopback.
+
 ## Scoped supply review
 
 [The order contract](docs/CHAIN.md) separates a research map, a reviewed comparison policy, a user-owned order and its revision ledger. [Python](wse/chain.py) selects checks, binds records to inputs and projects source dependencies. The existing Lean evidence resolver and rule evaluator execute the selected conjunctions. Mandatory-only and expanded results use separate alternatives in one evaluation. A mode change can extend review without substituting a new legal determination. No endorsement or statutory applicability follows from the graph.

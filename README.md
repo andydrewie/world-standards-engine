@@ -4,7 +4,7 @@
 
 Give WSE a proposal, the commitments it affects and dated evidence. Executives get a one-page brief. Teams get the next action and who owns it. Auditors can trace the finding. Agents can replay it.
 
-[**Try the decision brief**](https://andydrewie.github.io/world-standards-engine/) · [Run locally](#run-the-engine) · [Agent guide](docs/EXECUTIVE.md) · [繁體中文](README.zh-Hant.md)
+[**Try the decision brief**](https://andydrewie.github.io/world-standards-engine/) · [Choose a review](https://andydrewie.github.io/world-standards-engine/reviews/) · [Run locally](#run-the-engine) · [Agent guide](docs/EXECUTIVE.md) · [繁體中文](README.zh-Hant.md)
 
 **Can we switch adhesives after qualification?** In this fictional order, A2 passed testing. The buyer’s letter covers A1. **Keep A1.** Have the account lead obtain written consent for A2.
 
@@ -26,7 +26,7 @@ Give WSE a proposal, the commitments it affects and dated evidence. Executives g
 
 The [worked bid](research/decision/apple/README.md) uses Apple’s published supplier standards and fictional commercial terms. The extra cost is US$2 per unit on 10,000 units plus US$10,000 up front. Test the price or chance of winning. **A more profitable quote cannot fill an evidence gap.** When the supplier withdraws its replacement record, WSE reopens the power finding and preserves the earlier reviews.
 
-[Download all six revisions](runs/decision/offer.json?raw=true) · [Read the buyer’s actual requirements](research/decision/apple/requirements.md) · [See a documented purchase](research/decision/apple/procurement.md)
+[Download all six revisions](runs/decision/offer-v2.json?raw=true) · [Read the buyer’s actual requirements](research/decision/apple/requirements.md) · [See a documented purchase](research/decision/apple/procurement.md)
 
 ## Run the engine
 
@@ -36,7 +36,7 @@ With Python 3.12, Bash and [Elan](https://lean-lang.org/install/), run this from
 ./scripts/review --decision
 ~~~
 
-Open the [supply order](http://127.0.0.1:8765/chain.html) and select **Order details → New review**. To replay a saved review without starting the server, run the following command.
+Open the [local task list](http://127.0.0.1:8765/reviews/). Choose a supply change, a customer electricity claim, equipment, design inputs, a trial date or Scope 1 evidence. To start an order, select **Order details → New review**. Save the unencrypted file before leaving. To replay a saved order without starting a server, run
 
 ~~~sh
 ./scripts/review --brief supply runs/chain/change.json --view executive --format text
@@ -44,16 +44,7 @@ Open the [supply order](http://127.0.0.1:8765/chain.html) and select **Order det
 
 [Explore the four views](docs/EXECUTIVE.md) · [Follow a phone](research/chain/README.md) · [Buyer requirements](research/decision/network/README.md)
 
-Open [the customer review](http://127.0.0.1:8765/decision.html?profile=buyer) or [choose another decision](http://127.0.0.1:8765/decision.html). Start blank or try the fictional example. Choose a decision, identify the exact action and date, then enter dated review findings and their sources. Change one record, compare revisions and export the brief and replayable JSON. Keep your export private. It is unencrypted.
-
-| Decision | Evidence that matters | Alternative while waiting |
-| --- | --- | --- |
-| Respond to a customer | Buyer terms, production boundary, qualifying electricity and progress | Document the gap and agree a correction plan |
-| Connect new equipment | An isolated test, installed build integrity and demonstrated recovery | Test separately and keep unaffected lines running where safe |
-| Use third-party designs | Origin and permission for each input, independently checked draft history | Rebuild from cleared sources |
-| Rely on a later trial date | Governing terms, effective approvals and a feasible schedule | Retain the existing deadline and verify a safe fallback |
-
-Each workflow uses a specific set of checks and dated references. Your team confirms which requirements bind the action and whether the evidence is genuine. When the checks pass, export the packet and send it to the person responsible for approval. [Buyer policy](cases/decision/buyer.json) · [Other rules and editions](cases/decision/policy.json) · [Operating guide](docs/DECISION.md)
+A change of price can leave a technical finding intact. Reopen the [six-revision offer](runs/decision/offer-v2.json) to check which quote the team considered. New decision files link each revision to its predecessor. [Older files](docs/DECISION_HISTORY.md) carry a weaker guarantee. Keep a trusted copy. People confirm the [buyer terms](cases/decision/buyer.json), [other applicable rules](cases/decision/policy.json) and evidence before sign-off. [Operating guide](docs/DECISION.md)
 
 **Did the standard change?** [Check NIST’s latest published catalogs](docs/DECISION.md#has-the-equipment-standard-changed) against the equipment review. The v1.5.0 and v1.6.0 files differed. All three mapped statements kept the same text. The checker separates a changed file from a changed requirement and identifies which records need review.
 
@@ -78,7 +69,7 @@ Choose **Follow a phone** on the decision brief, then select a stage to see the 
 
 ## Would an earlier warning have mattered?
 
-We reconstructed three decisions using information public before a disruption, a disputed design input and a missed project milestone. Four fresh agents reviewed masked packets. All reached the same hold decisions. An independent machine reviewer scored **27/30** for the public information alone and **30/30** with WSE’s checks. The difference was in the reasoning and follow-up actions. The six-tool exercise above was a tie at **18/18**.
+We reconstructed three decisions using information public before a disruption, a disputed design input and a missed project milestone. Four fresh agents reviewed masked packets. All reached the same hold decisions. An independent machine reviewer scored **27/30** for the public information alone and **30/30** with WSE’s checks. The difference was in the reasoning and follow-up actions. The six-tool exercise below was a tie at **18/18**.
 
 In the equipment case, a later issuer filing identified a missing isolation step. The company booked **NT$2.596 billion** in incident costs. At that severity, a hypothetical NT$1 million intervention breaks even at a **0.038521 percentage point** reduction in incident probability. The filings give us no estimate of that reduction. In another case, even avoiding the entire fine could not cover the assumed intervention cost.
 
@@ -105,12 +96,7 @@ After setup, run the dated equipment ledger. Add `--trace` for the evidence refe
 
 **Where XBRL fits.** The [reporting workspace](docs/SCOPE.md) imports a validated xBRL-JSON claim and compares it with passages in native documents. It exports a review packet and a validated reporting projection. Equipment tests and contracts retain their own references. [Try the published Scope 1 example](https://andydrewie.github.io/world-standards-engine/scope/) · [XBRL profile](adapters/scope_xbrl/README.md)
 
-## Explore other decisions
-
-- [Prepare a production commitment](https://andydrewie.github.io/world-standards-engine/prepare/) across staffing, customer consent, funding and water availability.
-- [Review a committee proposal](https://andydrewie.github.io/world-standards-engine/board/) or [explore the Taiwan case library](https://andydrewie.github.io/world-standards-engine/portfolio/).
-- [Test growing electricity demand](https://andydrewie.github.io/world-standards-engine/replay/#power) against different emissions factors.
-- [Reconstruct a delivery commitment after the 2018 disruption](research/replay/continuity/README.md) or [replay other historical cases](docs/REPLAY.md).
+**[Find another decision](https://andydrewie.github.io/world-standards-engine/reviews/)** to explore production, committee proposals, the Taiwan portfolio and historical replays, including the [2018 disruption](research/replay/continuity/README.md).
 
 The [global charter](CHARTER.md) connects laws, standards, contracts and internal policy. [Coverage](COVERAGE.md) starts with selected Taiwan cases. The public site contains prepared research examples. Fresh reviews run locally. Named companies are public research subjects. Participation, adoption and attributable savings remain unestablished. Check [source rights](docs/SOURCES.md) before use. No project-wide license has been selected.
 

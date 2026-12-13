@@ -1,0 +1,20 @@
+before-7be10d0 authorized synthetic duplicate key probes · HTTP on loopback · local server()
+chain en 400 contains synthetic key text: False generic: True
+open en 400 contains synthetic key text: False generic: True
+chain en+zh-Hant 400 contains synthetic key text: True generic: False
+open en+zh-Hant 400 contains synthetic key text: True generic: False
+before-cli-fix Scope 1 CLI reopen duplicate key en synthetic key text: True exit 2
+before-cli-fix Scope 1 CLI reopen duplicate key en+zh-Hant synthetic key text: True exit 2
+after authorized synthetic duplicate key probes · HTTP on loopback · local server()
+chain en 400 contains synthetic key text: False generic: True
+open en 400 contains synthetic key text: False generic: True
+chain en+zh-Hant 400 contains synthetic key text: False generic: True
+open en+zh-Hant 400 contains synthetic key text: False generic: True
+after Scope 1 CLI reopen duplicate key en synthetic key text: False exit 2
+after Scope 1 CLI reopen duplicate key en+zh-Hant synthetic key text: False exit 2
+Pre-fix tests · test_local_errors · 4 synthetic bilingual HTTP disclosures in chain body, chain import, open, decision-open, plus one untyped message unit failure. All four English-only controls already returned the generic message.
+Post-fix · python -m unittest tests.scope.test_local_errors tests.scope.test_brief_cli.BriefCommandTests.test_errors_are_structured_and_never_echo_private_input · 5/5 passed. This includes typed guidance, source code allowlist, generic XBRL response for invalid input and the separate scope CLI guard.
+Post-fix · python -m unittest tests.scope.test_review tests.scope.test_source tests.scope.test_xbrl tests.scope.test_freight tests.scope.test_decision · 42/42 passed.
+Scope · HTTP 400 responses on same-origin loopback and the local Scope 1 CLI's error output. The headless brief CLI already suppressed both test inputs. No evidence here of remote disclosure, cross-origin bypass or HTML execution.
+
+Integration readback found three adjacent private-key paths in the local supply and decision CLI errors. Test LocalErrors.test_cli_file_errors_do_not_echo_input reproduced the disclosure in wse.chain, wse.chain --append and wse.decision. After applying the same recovery mapping, all three and wse.scope reopen rejected the synthetic duplicate without printing the private key. The previous defect concerns local error output only.

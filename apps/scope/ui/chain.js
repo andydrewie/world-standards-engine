@@ -12,7 +12,7 @@ const btn = (id, label, cls="") => `<button id="${id}" class="${cls}">${label}</
 const small = window.matchMedia("(max-width:740px)");
 const view = $("#decision");
 const modal = $("dialog");
-let data, review, stage = "build", example = "glue", dirty = false, busy = false;
+let data, review, stage = "build", example = "tested", dirty = false, busy = false;
 const stages = () => data.research.atlas.stages;
 const current = () => review.history.at(-1);
 const input = () => review.packet.steps.at(-1).input;
@@ -61,21 +61,22 @@ function download(name, value) {
   a.download=name+".json"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 }
 function selectExample(key) {
-  const {packet,ledger,limits,actions}=data.examples[key];
-  review={packet,ledger,limits,actions,history:packet.steps.map(s=>data.snapshots[s.digest]),
+  const {packet,ledger,limits,actions,brief}=data.examples[key];
+  review={packet,ledger,limits,actions,brief,history:packet.steps.map(s=>data.snapshots[s.digest]),
           sources:data.research.sources,model:data.policy};
   example=key; stage=examples[key][2]; dirty=false;
 }
 function shell() {
   document.documentElement.lang=t("en","zh-Hant");
-  document.title=t("Follow a phone","一支手機的旅程")+" · World Standards Engine";
+  document.title=t("Decision brief","決策摘要")+" · World Standards Engine";
   $("#skip").textContent=t("Skip to decision","跳到決策結果");
   $("#nav").innerHTML=`<span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>World Standards Engine</span>
     <div class="row">${local ? `<a class="quiet button" href="decision.html?lang=${t("en","zh-Hant")}">${t("Other decisions","其他決策")}</a>` : ""}
+    ${document.documentElement.dataset.site?`<a class="quiet button" href="scope/${t("","?lang=zh-Hant")}">${t("Other reviews","其他審查")}</a>`:""}
     ${btn("lang",t("繁體中文","English"))}
-    ${btn("work-toggle",t("Test a change ↓","測試變更 ↓"),"primary")}</div>`;
+    ${btn("work-toggle",t("Order details","訂單細節"),"primary")}</div>`;
   $("#intro").innerHTML=`<div><div class="eyebrow">${t("Apple · Public research","Apple · 公開研究")} &nbsp; / &nbsp; ${data.research.atlas.observed}</div>
-    <h1>${t("What changes when a supplier changes?","供應商一變，哪些承諾受影響？")}</h1></div>
+    <h2>${t("What changes when a supplier changes?","供應商一變，哪些承諾受影響？")}</h2></div>
     <div><p>${t("Choose a stage to see who buys what, where the evidence ends and what to ask for next.",
       "選取階段，查看誰向誰採購、佐證到哪裡為止，以及下一步該查什麼。")}</p>
     <div class="meta" id="mode-note">${local ? t("Local workspace · Start a new review or explore the examples.","本機工作區 · 可新增審查或探索案例。") :
@@ -84,7 +85,7 @@ function shell() {
     "各段連結有不同範圍。箭頭呈現跨時期及市場的可能移交，無法證明個別手機的完整保管鏈、企業參與或全面合規。")}</p>
     <p>${t("Lean evaluates scoped evidence and prerequisites. Python selects questions and computes freight. People confirm terms, sources and outcomes. This review never grants permission to act or publish.",
     "Lean 判讀特定範圍的佐證與前提，Python 選取問題並計算運輸。條款、來源及結果由人員確認。審查不授予執行或發布權限。")}</p>
-    <p class="code">${data.policy.version} · ${data.research.atlas.version} · ${t("Local setup","本機啟動")} ./scripts/review --decision · /chain.html</p>`;
+    <p class="code">${document.documentElement.dataset.commit?`<a href="https://github.com/andydrewie/world-standards-engine/tree/${esc(document.documentElement.dataset.commit)}">${esc(document.documentElement.dataset.commit.slice(0,8))}</a> · `:""}${data.policy.version} · ${data.research.atlas.version} · ${t("Local setup","本機啟動")} ./scripts/review --decision · /chain.html</p>`;
 }
 function diagram() {
   if(!data) return;
@@ -172,16 +173,16 @@ function library() {
 
 function exercise(){
   $("#exercise").innerHTML=`<div class="row between"><div><span class="eyebrow">${t("Decision review","決策審查")}</span>
-    <h2>${t("Which promises still hold?","哪些承諾仍有佐證？")}</h2></div>
+    <h2>${t("Test another change","比較其他變更")}</h2></div>
     ${local?`<div class="row">${btn("new-order",t("New review","新增審查"),"primary")}${btn("choose",t("Open JSON","開啟 JSON"))}
       <input hidden type="file" accept=".json,application/json" id="open-order"></div>`:""}</div>
-    <p>${t("A fictional supplier has a qualified US order. Compare its original records with separate changes. A new adhesive can leave the fiber calculation intact and still require written consent.",
+    <p ${example?"":"hidden"}>${t("A fictional supplier has a qualified US order. Compare its original records with separate changes. A new adhesive can leave the fiber calculation intact and still require written consent.",
       "一家虛構供應商取得美國訂單的生產認可。比較原始佐證與不同變更情境。新黏著劑可能不影響纖維計算，但仍須書面同意。")}</p>
     <div class="examples">${Object.entries(examples).map(([k,name])=>`<button data-example="${k}" aria-pressed="${example===k}">${pair(name)}</button>`).join("")}</div>
     <p class="meta" ${["glue","tested","refused","written"].includes(example)?"":"hidden"}>${t("“Submit tests” also adds the notice, material review and updated estimate. The last question is written consent.",
       "「補交測試」也納入通知、材料審查及更新後的估算。最後仍須查證書面同意。")}</p>`;
 }
-function changesPanel(r) {
+function changeList(r) {
   const fields={feed:["Input lot","投入批次"],processor:["Processor","加工廠"],equipment:["Equipment","設備"],
     pack:["Packaging","包裝"],adhesive:["Adhesive","黏著劑"],lane:["Route","路線"],days:["Days","天數"],
     factors:["Emission factors","排放係數"],service:["Service","服務"]};
@@ -190,6 +191,10 @@ function changesPanel(r) {
     return `<span>${pair(fields[key])}　${Array.isArray(change.before)&&change.before[0]===change.proposed[0]
       ? t("Details changed","細節已變更") : display(change.before)+" → "+display(change.proposed)}</span>`;
   });
+  return items;
+}
+function changesPanel(r) {
+  const items=changeList(r);
   const denied=r.requests.filter(row=>row.state==="no");
   const urgent=denied.length?denied:r.requests;
   const owners=[...new Set(urgent.map(row=>pair(row.owner)))];
@@ -251,8 +256,97 @@ function freightPanel(result, inputs) {
     <p>${esc(inputs.basis)}</p><p class="muted">${t("One shipment, transport legs only. No carrier performance or product footprint is inferred.",
       "僅估算一批貨物的運輸路段。無法據此推定承運表現或產品碳足跡。")}</p>${refs(["freight-ghg4","freight-ghg9"])}</details>`;
 }
+function executive(){
+  const b=review.brief, node=$("#executive"), c=b.subject, tally=b.support;
+  const lead=b.evidence.find(q=>q.id===b.primary);
+  const isGlue=b.proposalDelta.adhesive;
+  const onlyGlue=isGlue&&Object.keys(b.proposalDelta).length===1;
+  const identify=example ? t("Fictional order","虛構訂單") : t("Local order","本機訂單");
+  const pick=(id,en,tw)=>`<button type="button" data-trial="${id}" aria-pressed="${example===id}">${t(en,tw)}</button>`;
+  const summaryLabel=k=>({yes:t("Yes","可送審"), no:t("No","不通過"), open:t("Open","待確認")})[k];
+  const cite = id => {
+    const s = data.research.sources[id];
+    return s ? [s.title,s.date,s.locator].filter(Boolean).map(esc).join(" · ") : esc(id);
+  };
+  const supported=b.evidence.filter(e=>e.state==="yes");
+  const pending=b.evidence.filter(e=>e.state!=="yes");
+  const pill=e=>`<span class="${e.state==="yes"?"covered":e.state==="no"?"failed":"open"}"></span>`;
+  const trace=e=>`<tr><th scope="row">${pair(e.name)}</th><td>${e.basis==="calculation"?t("Calculation","計算"):pair(check(e.id).owner)}</td>
+    <td>${fit(e)}</td><td>${e.sources.map(id=>`<a data-source="${id}" href="#source-${id}">${esc(id)}</a>`).join(" · ")}</td></tr>`;
+  const changed=b.changes, hidden=b.historicalOnly;
+  const mode=local?t("Local workspace","本機工作區"):t("Prepared examples","預先計算範例");
+  const metadata=`${identify} · ${esc(c.order)} · ${esc(c.site)}`;
+  node.dataset.answer=b.answer;
+  node.dataset.assessment=b.assessment;
+  node.innerHTML=`<div class="brief-header"><div class="eyebrow">${esc(mode)} &nbsp;/&nbsp; ${metadata}</div>
+    <div class="meta">${t("Evidence through","佐證截止日")} <time>${b.cutoff}</time></div></div>
+    <h1 id="question">${pair(b.question)}</h1>
+    <p class="brief-detail">${esc(c.item)} &nbsp;·&nbsp; ${esc(c.market)} ${onlyGlue?`&nbsp;·&nbsp; ${t("Adhesive","黏著劑")} ${esc(isGlue.before)} → ${esc(isGlue.proposed)}`:""}</p>
+    ${Object.keys(b.proposalDelta).some(k=>k!=="adhesive")?`<div class="strip">${changeList(current()).join("")}</div>`:""}
+    ${example&&["tested","refused","written"].includes(example)?`<div class="switchbar">
+      <span>${t("Buyer response","買方回覆")}</span><div role="group" aria-label="${t("Compare consent evidence","比較同意佐證")}">
+      ${pick("tested","Old approval","僅舊核准")}${pick("refused","Refused","拒絕變更")}${pick("written","Written consent","書面同意")}</div>
+      <span class="meta">${t("Same proposal. Change the evidence.","相同提案，切換佐證。")}</span></div>`:""}
+    <div class="brief-grid">
+      <section class="call" aria-live="polite" aria-atomic="true">
+      <span class="eyebrow">${t("Executive brief","決策摘要")} &nbsp; / &nbsp; ${t("For review only","僅供審查")}</span>
+      <h2 id="answer">${pair(b.headline)}</h2>
+      <p class="reason">${pair(b.reason)}</p>
+      ${hidden?`<p>${t("At that cutoff","依當時紀錄")} · ${summaryLabel(b.answer)}</p>`:""}
+      ${b.requiredAnswer!==b.answer?`<p class="scope-note">${t("Required checks alone","僅必要項目")} · ${summaryLabel(b.requiredAnswer)} (${b.requiredSupport.supported}/${b.requiredSupport.total}).
+      ${t("The expanded review includes extra conditions.","擴大審查另含自選項目。")}</p>`:""}
+      <div class="assignment"><b>${pair(b.owner)} <span>→</span></b> ${pair(b.nextStep)}</div>
+      </section>
+      <section class="basis"><div class="row between"><span class="eyebrow">${t("Evidence coverage","佐證涵蓋情形")}</span>
+      <span class="meta">${label(input().mode)}</span></div>
+      <p class="count"><strong>${tally.supported}<span> / ${tally.total}</span></strong> ${t("checks supported","項有佐證")}</p>
+      <div class="segments" aria-hidden="true">${[...supported,...pending].map(pill).join("")}</div>
+      <div class="meta counts">${tally.reviewed} ${t("reviewed","項審閱")} · ${tally.calculated} ${t("calculated","項計算")} · ${pending.length} ${t("unmet or open","項未滿足或待確認")}</div>
+      <p class="pivot">${lead?`${pair(lead.name)} <strong>· ${fit(lead)}</strong>`:t("All selected checks have support.","本次所選項目均有佐證。")}</p>
+      <p class="meta">${t("One unmet requirement can stop the proposal.","一項必要條件未滿足，即可能阻止提案。")}</p>
+      <button id="inspect-primary" class="text-link">${t("Inspect the evidence","查閱佐證")} ↓</button></section>
+    </div>
+    <div class="conclusions"><div><span>${t("Business impact","業務影響")}</span><p>${pair(b.consequence)}</p></div>
+      <div><span>${t("Alternative","替代方案")}</span><p>${pair(b.fallback)}</p></div>
+      <div><span>${t("When to reconsider","重審時機")}</span><p>${pair(b.watch)}</p></div></div>
+    <p class="meta boundary">${t("Proposed action","預定行動")} ${b.date} · ${t("Human authorization required","仍須人工核准")} ·
+      ${t("Outside this review","未納入")} · ${b.outside.length?goals(b.outside):t("No additional modeled questions","無其他已建模問題")}</p>
+    <nav class="row brief-tools" aria-label="${t("Read this decision","檢視這項決策")}">
+      ${btn("to-tasks",t("Work list","工作清單")+" · "+b.tasks.length,"primary")}
+      ${btn("to-audit",t("Audit trail","審計軌跡"))}
+      ${btn("to-agent",t("For agents","代理程式"))}
+      ${btn("print-summary",t("Print brief","列印摘要"),"quiet")}
+      <a class="button quiet" href="#intro">${t("Follow a phone","手機供應鏈")} ↓</a>
+    </nav>
+    <div class="paper-only"><h3>World Standards Engine</h3><p>${esc(c.entity)} → ${esc(c.buyer)}</p>
+      <p>${t("Evidence references","佐證出處")} · ${lead?lead.sources.map(cite).join("<br>"):t("See full review","詳見完整審查")}</p>
+      <p class="code">${b.policy} · ${b.assessment}</p></div>
+    <details id="audit"><summary>${t("Evidence behind this answer","判讀依據")} · ${tally.total}</summary>
+      <p>${t("Each active check counts once, even if several commitments depend on it. Select a source to inspect its scope. Open the full record for private references.",
+      "同一檢查即使涉及多項承諾，也只計算一次。點選來源檢視適用範圍。私人出處請查閱完整紀錄。")}</p>
+      <table><thead><tr><th>${t("Check","項目")}</th><th>${t("Owner","負責人")}</th><th>${t("Finding","判讀")}</th><th>${t("Sources","來源")}</th></tr></thead>
+      <tbody>${[...pending,...supported].map(trace).join("")}</tbody></table>
+      <div class="meta">Lean · ${esc(current().execution.ruleSemantics)} · ${t("Scoped evidence and conditions only. People interpret sources and approve the action.","僅檢查指定範圍內的佐證與條件。人員負責來源解釋與核准。")}</div>
+      <p class="code">${b.policy} · ${b.assessment}</p>
+    </details>
+    <details id="agent"><summary>${t("Use this decision in another tool","在其他工具使用本次審查")}</summary>
+      <p>${t("Export one JSON brief with owners, sources, alternatives and task changes. It omits evidence passages. The order details and prices can still be confidential.",
+      "JSON 摘要包含負責角色、來源、替代方案與工作變更。省略佐證段落後，訂單與價格仍可能是機密。")}</p>
+      <div class="diffs">${[[t("New","新增"),"opened"],[t("Still open","仍待辦"),"retained"],[t("Evidence changed","佐證變動"),"revised"],[t("Resolved","已解決"),"closed"],[t("Left review","退出審查"),"removed"]].map(([name,key])=>`<p><b>${name} · ${changed[key].length}</b> ${names(changed[key])}</p>`).join("")}</div>
+      <p class="meta">${t("Use the full result for replay. A task leaving scope does not prove it was completed.","重算請使用完整結果。退出範圍並不代表完成。")}</p>
+      <div class="row">${btn("export-brief",t("Export agent brief · JSON","匯出代理摘要 · JSON"),"primary")}${btn("export-audit",t("Full result · JSON","完整結果 · JSON"))}</div>
+      <code>python -m wse.brief supply supply-impact.json</code><p class="meta">${b.version} · ${t("Read only · Unencrypted","唯讀 · 未加密")}</p>
+    </details>`;
+}
+function goTo(id) {
+  const node=$("#"+id);
+  if(node.tagName==="DETAILS"){node.open=true;node.querySelector("summary").focus({preventScroll:true});}
+  else node.focus({preventScroll:true});
+  node.scrollIntoView({block:"start"});
+}
+
 function decision(){
-  exercise(); library(); $("#linked-order").innerHTML=stageImpact(stage);
+  executive();exercise(); library(); $("#linked-order").innerHTML=stageImpact(stage);
   const r=current(),c=review.packet.case,d=r.delta;
   view.dataset.status=r.status;
   const kept=data.policy.promises.filter(p=>r.promises[p.id].evaluation==="satisfied");
@@ -270,7 +364,7 @@ function decision(){
     <div class="row">
     ${local?btn("revise",t("Revise proposal","修改提案"),"primary")+btn("evidence",t("Record evidence","登錄佐證")):""}
     ${btn("export-result",t("Export result","匯出結果"),local?"":"primary")}
-    ${btn("save-order",t("Save review","儲存審查"))}${btn("print",t("Print brief","列印摘要"),"quiet")}</div>
+    ${btn("save-order",t("Save review","儲存審查"))}${btn("print",t("Print details","列印明細"),"quiet")}</div>
     <p class="key">${dirty?t("Unsaved changes · ","尚未儲存 · "):""}${local?t("In this tab only · Exports are unencrypted","僅存於此分頁 · 匯出檔未加密"):t("Prepared results · Open the saved review in the local workspace to revise it.","預先計算結果 · 在本機工作區開啟已儲存的審查即可修改。")}</p>
     </section>
     ${r.freight && JSON.stringify(input().freight.current)!==JSON.stringify(input().freight.proposal) ?
@@ -284,7 +378,7 @@ function decision(){
       ${data.policy.promises.map(promiseCard).join("")}
       ${inactive.length?`<p class="meta next">${t("Outside this review","本次範圍外")}　${goals(inactive.map(p=>p.id))}</p>`:""}
     </div>
-    <div><div class="row between"><h3>${t("Who needs to act?","誰須採取行動？")}</h3>
+    <div id="work-list" tabindex="-1"><div class="row between"><h3>${t("Who needs to act?","誰須採取行動？")}</h3>
       ${btn("export-actions",t("Export task list","匯出工作清單"),"quiet")}</div>
       <p class="meta key">${t("Only active requests. Save the full review separately for replay.","僅列本次待辦，重算請另存完整審查。")}</p>
       ${r.requests.length ? r.requests.map(requestCard).join(""):`<p>${t("Send the brief to the order owner. Check remaining obligations and approvals before making any commitment.","將摘要交給訂單負責人。承諾前確認其餘義務及核准。")}</p>`}
@@ -314,8 +408,7 @@ async function submit(request,fromFile=false){
     if(!result?.history?.length || !result.packet) throw Error(fail());
     review=result; example=null; dirty=!fromFile;
     if(modal.open) modal.close();
-    decision(); view.focus();
-    view.scrollIntoView({block:"start"});
+    decision(); goTo("executive");
   } finally {
     busy=false; $("#progress").textContent="";
   }
@@ -351,15 +444,31 @@ document.addEventListener("click",async e=>{
     $("#source-"+el.dataset.source).focus();return;
   }
   if(el.dataset.stage){inspect(el.dataset.stage,true);return;}
+  if(el.dataset.trial){
+    const id=el.dataset.trial;
+    if(!leave())return;
+    showError();selectExample(id);inspect(stage);decision();
+    document.querySelector('[data-trial="'+id+'"]').focus({preventScroll:true});
+    return;
+  }
   if(el.dataset.example){
     if(!leave())return;
     showError();selectExample(el.dataset.example);inspect(stage);decision();
-    view.focus({preventScroll:true});return;
+    goTo("executive");return;
   }
   try{
     switch(el.id){
       case "lang": zh=!zh;redraw();$("#lang").focus({preventScroll:true});break;
-      case "to-order": case "work-toggle": view.focus({preventScroll:true});$("#exercise").scrollIntoView();break;
+      case "work-toggle": case "to-order": view.focus({preventScroll:true});$("#exercise").scrollIntoView();break;
+      case "to-tasks": goTo("work-list");break;
+      case "to-agent": goTo("agent");break;
+      case "to-audit": case "inspect-primary": goTo("audit");break;
+      case "print-summary":
+        document.body.classList.add("summary-only");
+        try{window.print();}finally{document.body.classList.remove("summary-only");}
+        break;
+      case "export-brief": download("decision-brief",review.brief);break;
+      case "export-audit": download("supply-impact",review);break;
       case "return-map": $("#stage-"+stage).focus();$("#diagram").scrollIntoView();break;
       case "research": download("phone-map",data.research);break;
       case "export-actions": download("supply-actions",review.actions);break;
@@ -385,7 +494,7 @@ small.addEventListener("change",diagram);
 (async()=>{
   try{
     data=local ? await (await fetch("chain-research.json")).json() : JSON.parse($("#data").textContent);
-    selectExample(Object.hasOwn(examples,query.get("example"))?query.get("example"):"glue");
+    selectExample(Object.hasOwn(examples,query.get("example"))?query.get("example"):"tested");
     if(stages().some(s=>s.id===query.get("stage")))stage=query.get("stage");
     redraw();
   } catch(err){

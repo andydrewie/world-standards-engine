@@ -1,5 +1,7 @@
 # Review a supply order · 供應訂單審查
 
+Start with the [executive brief](EXECUTIVE.md) and switch the buyer's response. Select **Order details** for the full decision, or **Follow a phone** for the research map. The original task export remains available. The [new agent view](../runs/chain/brief.json) adds disposition, support counts, tasks, changes and sources.
+
 [Follow a phone](../research/chain/README.md) is public research. The [standalone file](../runs/chain/phone.html?raw=true) contains the interactive map, source receipts and already evaluated decisions. Open it in a browser, choose a stage, switch between the fictional changes and export the result. No data entry or server is needed. To evaluate a new order, use the local editor or the command interface below.
 
 ## Prepare a review

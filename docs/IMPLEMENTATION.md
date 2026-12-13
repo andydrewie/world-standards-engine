@@ -1,6 +1,6 @@
 # Implementation overview
 
-The review branch adds [supply-chain impact and selection](CHAIN.md) and [decision preparation](DECISION.md). [Scope 1 evidence review](SCOPE.md) remains the deployed workflow. See the [frozen checks](../research/scope/acceptance.md), [working queue](../research/scope/queue.json), [record contract](../research/scope/interface.md) and [release evidence](../runs/scope/README.md).
+Start with the [decision brief and headless interface](EXECUTIVE.md). See the [current checks and limitations](../research/executive/README.md). The review branch adds [supply-chain impact and selection](CHAIN.md) and [decision preparation](DECISION.md). [Scope 1 evidence review](SCOPE.md) remains the deployed workflow. The Scope 1 release retains its [frozen checks](../research/scope/acceptance.md), [working queue](../research/scope/queue.json), [record contract](../research/scope/interface.md) and [release evidence](../runs/scope/README.md).
 
 The [joint proposal](PREPARE.md) uses its [historical contract](../research/commitment/contract.md) and [queue](../research/commitment/queue.json). The earlier decision room retains its own acceptance record.
 

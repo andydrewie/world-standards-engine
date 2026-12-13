@@ -115,15 +115,25 @@ input::-webkit-date-and-time-value {text-align:left}
 input::placeholder {color:#687871;opacity:1}
 .form-actions {border-top:1px solid var(--rule);padding-top:20px;margin-top:22px}
 .form-actions .note {flex:1 1 180px;max-width:290px}
-.summary {background:var(--pine);color:#fffefa;display:grid;grid-template-columns:1.35fr 1fr;gap:28px;margin-bottom:22px}
+.summary {background:var(--pine);color:#fffefa;display:grid;grid-template-columns:1.22fr 1fr;gap:18px 28px;margin-bottom:22px}
 .summary h1 {font-size:clamp(2.1rem,3.7vw,3rem);margin-block:6px 12px}
 .summary .kicker {color:#bcebcf}
+.summary .question {margin-top:12px;font-size:1.08rem}
+.summary .reason {font-size:1.08rem}
+.summary .support {margin-top:8px;font-size:.94rem;color:#c6e3d4}
+.summary .response {border-left:1px solid #62817a;padding-left:28px;align-self:center}
+.summary .next strong {display:block;color:#bcebcf;margin-bottom:4px}
+.summary .consequence {margin-top:14px;color:#ffdfb6}
+.summary .plan,.summary .info,.summary .limits {grid-column:1/-1}
+.summary .plan,.summary .info {border-top:1px solid #62817a;padding-top:14px}
+.summary .plan {display:grid;grid-template-columns:1.22fr 1fr;gap:28px;font-size:.96rem}
+.summary .watch {color:#c6e3d4}
 .summary .note {color:#c6e3d4;margin-top:12px}
 .summary details,.summary summary {color:#c6e3d4}
 .summary summary:hover {color:white}
-.summary .info {border-left:1px solid #62817a;padding-left:28px;align-self:center}
-.summary .info h3 {font-size:1.23rem}
-.summary .info p {margin-top:4px}
+.summary .info h3 {font-size:1.1rem}
+.summary .info p {margin-top:3px;color:#c6e3d4;font-size:.94rem}
+.summary .limits>:first-child {margin-top:0}
 .summary .quiet {color:#c6f4da;text-decoration:underline;text-underline-offset:4px;padding-inline:0}
 .summary .quiet:hover {color:white;background:transparent}
 #balance {grid-column:1/-1;border-top:1px solid #62817a;padding-top:16px}
@@ -201,7 +211,9 @@ dialog[aria-busy=true]::before {content:attr(data-progress);display:block;positi
   .choice {padding:12px 42px 12px 14px;gap:14px;font-size:1rem}
   .choice input {right:14px;top:calc(50% - 9px);width:18px;height:18px}
   .summary {gap:16px;margin-bottom:16px}
-  .summary .info {border:0;border-top:1px solid #62817a;padding:14px 0 0}
+  .summary .response {border:0;border-top:1px solid #62817a;padding:14px 0 0}
+  .summary .plan {grid-template-columns:1fr;gap:10px}
+  .summary .question,.summary .reason {font-size:1rem}
   #balance dl {display:block}
   #balance dl>div {display:flex;align-items:center;gap:8px;padding-block:4px}
   #balance dd {font-size:1rem;text-align:right;min-width:min(110px,45%)}

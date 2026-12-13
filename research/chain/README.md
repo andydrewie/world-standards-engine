@@ -2,7 +2,9 @@
 
 **What changes when a supplier changes?** A buyer promises a product, a price and a delivery date. Its suppliers also buy materials, equipment and services. Follow one proposed change in both directions to see what a supplier needs to establish and what a customer can still rely on.
 
-[**Download the interactive map**](../../runs/chain/phone.html?raw=true) · [Start a local review](../../docs/CHAIN.md) · [Review the source links as data](map.json) · [繁體中文](#追溯一支手機)
+Open the [decision brief](../../docs/EXECUTIVE.md), then choose **Follow a phone** to inspect the map.
+
+[**Download the interactive reader**](../../runs/chain/phone.html?raw=true) · [Start a local review](../../docs/CHAIN.md) · [Review the source links as data](map.json) · [繁體中文](#追溯一支手機)
 
 <picture>
   <source media="(max-width: 699px)" srcset="../../docs/media/chain/route-en-small.svg">

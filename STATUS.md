@@ -1,5 +1,11 @@
 # Execution status
 
+## Decision brief · PR 9 review candidate
+
+[Start here](docs/EXECUTIVE.md) · [Download the prepared reader](runs/chain/phone.html?raw=true) · [Agent JSON](runs/chain/brief.json) · [Frozen gates](research/executive/acceptance.md) · [Verification](research/executive/README.md) · [Queue](research/executive/queue.json) · [PR and current checks](https://github.com/andydrewie/world-standards-engine/pull/9)
+
+The order, energy bid, equipment, design and trial date reviews share an executive answer, accountable next step, supporting records and machine-readable handoff. A count cannot measure decision quality. Human authority remains separate. The candidate stages a static site with the earlier readers. The default branch and deployed site remain on the Scope 1 release.
+
 ## Follow a phone · PR 9 candidate
 
 [Map and findings](research/chain/README.md) · [Standalone reader](runs/chain/phone.html?raw=true) · [Local review and agent contract](docs/CHAIN.md) · [Checks](runs/chain/README.md) · [Queue](research/chain/queue.json)

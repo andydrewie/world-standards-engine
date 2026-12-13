@@ -1,10 +1,21 @@
 # World Standards Engine
 
-**Make commitments you can stand behind.**
+**Know what supports a decision and what would change it.**
 
-Before you quote a price, sign a contract or release equipment, check which standards apply, what your evidence supports and what could change the decision. WSE helps operations, finance and legal teams prepare a brief they can defend and revise.
+Give WSE a proposal, the commitments it affects and dated evidence. Executives get a one-page brief. Teams get the next action and who owns it. Auditors can trace the finding. Agents can replay it.
 
-[**Review a decision →**](#run-the-engine) · [Follow a phone](research/chain/README.md) · [Buyer requirements](research/decision/network/README.md) · [繁體中文](README.zh-Hant.md)
+[**Try the decision brief**](runs/chain/phone.html?raw=true) · [Run locally](#run-the-engine) · [Agent guide](docs/EXECUTIVE.md) · [繁體中文](README.zh-Hant.md)
+
+**Can we switch adhesives after qualification?** In this fictional order, A2 passed testing. The buyer’s letter covers A1. **Keep A1.** Have the account lead obtain written consent for A2.
+
+<picture>
+  <source media="(max-width: 699px)" srcset="docs/media/executive/summary-en-small.svg">
+  <img src="docs/media/executive/summary-en.svg" width="100%" alt="A fictional order with 15 of 16 checks supported. Old consent leaves the proposal open. An explicit refusal stops it at exactly the same count. Written consent supports all 16 checks and permits handoff for human review only.">
+</picture>
+
+**15 of 16 tells you how much has support. The missing answer decides what to do.** Save the HTML file and open it in a browser. Switch the buyer’s reply, inspect the [requirement](research/chain/product.md), then print the brief or export the [work list and evidence index](runs/chain/brief.json). The download contains prepared cases. New inputs run locally.
+
+## What would make the order worthwhile?
 
 **Can we win the order and keep our energy promise?** A manufacturer needs 1.2 million kWh for a customer. Its records cover 900,000 kWh of qualifying renewable electricity. Can procurement secure and document the remaining 300,000 kWh while production grows?
 
@@ -24,6 +35,14 @@ With Python 3.12, Bash and [Elan](https://lean-lang.org/install/), run this from
 ~~~sh
 ./scripts/review --decision
 ~~~
+
+Open the [supply order](http://127.0.0.1:8765/chain.html) and select **Order details → New review**. Or replay a saved review without a browser with this independent command.
+
+~~~sh
+./scripts/review --brief supply runs/chain/change.json --view executive --format text
+~~~
+
+[Explore the four views](docs/EXECUTIVE.md) · [Follow a phone](research/chain/README.md) · [Buyer requirements](research/decision/network/README.md)
 
 Open [the customer review](http://127.0.0.1:8765/decision.html?profile=buyer) or [choose another decision](http://127.0.0.1:8765/decision.html). Start blank or try the fictional example. Choose a decision, identify the exact action and date, then enter dated review findings and their sources. Change one record, compare revisions and export the brief and replayable JSON. Keep your export private. It is unencrypted.
 

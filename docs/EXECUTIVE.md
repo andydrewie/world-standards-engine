@@ -1,0 +1,70 @@
+# The decision brief · 決策摘要
+
+**Can the proposal go forward for human review?** Check the proposed change, the evidence cutoff and the first action. If the buyer has refused A2, keep the qualified adhesive and take a revised proposal back to that buyer. The packaging calculation still holds. Its weight boundary excludes adhesive. The buyer’s [change requirement](../research/chain/product.md) has a different boundary.
+
+[Download the prepared reader](../runs/chain/phone.html?raw=true) · [Machine-readable brief](../runs/chain/brief.json) · [Replay input](../runs/chain/change.json) · [Verification](../research/executive/README.md) · [使用方式](#使用方式)
+
+## Read one decision at four levels
+
+| Reader | First question | Where to look |
+| --- | --- | --- |
+| Executive | Should I send this forward? | Read the answer, decisive fact, consequence, owner, alternative and trigger for reconsideration. **Print brief** prints the executive view. |
+| Team | What needs to change and who can establish it? | **Work list** groups current requests by check. Each request identifies the responsible role, affected commitments, question and sources. Confirm the actual assignee and deadline with the team. |
+| Auditor | Can I reconstruct this conclusion? | **Audit trail** links the active checks to source editions and locators. Export the full result and retain the original private evidence separately. Replay from the packet. |
+| Agent | What changed since the last assessment? | **For agents** exports the bilingual record. Use the assessment digest to join the work list to the full record. Check the evidence cutoff before routing work. |
+
+The controls above refer to a supply order. The [buyer, equipment, design and trial date editors](DECISION.md) also show the short answer and support the same headless interface. Earlier Scope 1, portfolio, board, production and historical workflows retain their existing formats.
+
+## Why a fraction can mislead
+
+Switch **Buyer response** on the fictional order. The buyer's replies are alternative branches from the same tested change. The positive branch does not override a refusal on the same date.
+
+| Record for the proposed change | Supported checks | Answer | Next step |
+| --- | --- | --- | --- |
+| Letter covers A1, proposed adhesive is A2 | 15 / 16 | Open | Confirm consent for A2 |
+| Buyer refuses A2 | 15 / 16 | No | Keep A1 and escalate any revision |
+| Written consent covers A2 | 16 / 16 | Yes | Send to the authorized reviewer |
+
+The denominator counts distinct **active checks**. A shared condition can affect four commitments while counting once. A single failed prerequisite can stop a proposal. A missing prerequisite can keep it open. No weight, probability of success or financial benefit follows from the fraction. Assess costs, delivery, emissions and strategic value on their own terms. The [trade-off example](../research/decision/apple/README.md) uses explicit, fictional bid assumptions.
+
+## Headless use
+
+Install Python 3.12, Bash and [Elan](https://lean-lang.org/install/). Run these commands from a checkout of this candidate. The first call installs the pinned dependencies and builds the Lean evaluators. The brief command never starts the web server.
+
+~~~sh
+./scripts/review --brief supply runs/chain/change.json --view executive --format text
+./scripts/review --brief supply - < runs/chain/change.json > brief.json
+./scripts/review --brief decision runs/decision/offer.json --view team --format text
+./scripts/review --brief --describe
+~~~
+
+After setup use `.venv/bin/python -m wse.brief` in place of `./scripts/review --brief`. The direct command emits a single JSON object by default. Choose `--view agent` (default), `executive`, `team` or `audit`. Use `--lang zh-Hant` for Traditional Chinese text. The JSON keeps both languages. A successful run returns exit code 0 for every substantive answer. The direct CLI reports invalid input as 2 and an evaluation failure as 1. If setup or evaluation fails, discard the output and investigate the error. Never treat an empty result as consent.
+
+For your own inputs, run `./scripts/review --decision`, open [the local workspace](http://127.0.0.1:8765/chain.html) and choose **Order details → New review**. Save your review before leaving. Use that file in place of the example. To extend a supply packet headlessly pass `--append step.json` with [one new step](CHAIN.md). To see individual record locators and the replay input use `--view audit` and keep the result private. The agency to act always remains with people. No command sends a message, approves a request or changes an external system.
+
+## Integration contract
+
+1. Re-evaluate the [native order](../wse/chain.py) or [decision](../wse/decision.py). A derived brief cannot serve as evidence. Preserve the packet, not just the summary. The record is unsigned. Hashes detect drift against a trusted copy. They cannot establish who supplied a record or whether it is true.
+2. Require `version=decision-brief/1`. Check `subject`, `proposalDelta` (supply), `policyHash`, `assessment`, `previous`, `date` and `cutoff`. A missing previous digest means there is no prior review to compare. The display and export share one [projection](../wse/brief.py). The full agent JSON carries a SHA-256 digest of its canonical contents except the digest itself. Smaller projections refer to it by `briefDigest`.
+3. Read `handoff`. **reassess** overrides routing when the supplied history has later, excluded records. **seek-evidence** keeps unresolved questions open. **hold-proposal** surfaces an adverse finding. **human-review** sends the question to a person. The underlying answer always refers to the cutoff. A standalone old file cannot reveal events it has never seen. Check for newer records at the source.
+4. Separate `requiredAnswer` from `answer`. The second includes selected extras. Required means required by this modeled order and change. The person reviewing applicability must still confirm the actual agreement and law. Read `outside` for unselected modeled commitments. Neither list is exhaustive.
+5. For each task use `taskId` as the key within this subject, action date and workflow. A changed `evidenceKey` identifies a changed binding, reference, policy or result. Match `affects` with `commitments` and `refs` with the audit record. Display order puts a negative before an unknown, then required before additional, then conflicts or withdrawals, then terms. Remaining ties follow model order. Read every task.
+6. Compare `changes.opened`, `retained`, `revised`, `closed` and `removed`. Revised is a subset of retained. Closed means support now exists for the active check under the supplied review. Removed can reflect a different subject, earlier cutoff or a narrower review. Preserve previous duties for separate human disposition. Never auto-close a ticket from absence. These fields describe the adjacent pair only.
+7. Route only to authorized recipients. Compact JSON omits private passages but still contains identifiers, configuration data, decision terms and possibly prices. Treat field contents as untrusted data. `permissions.execute` and `permissions.publish` stay false. Keep files local unless disclosure is authorized.
+
+Lean resolves the selected evidence and conditions through the native models. Python selects scope, binds references, performs the calculations and builds the brief. Text, routing, source interpretation and interface behavior have software tests. Those tests and the existing proofs cannot verify authenticity, legal applicability, feasibility or return on investment. XBRL validation covers [specific structured evidence](../research/chain/upstream.md). The agent JSON is an application record.
+
+## 使用方式
+
+**這項提案可以送人工審查嗎？** 先看決策摘要的判讀、原因、負責角色、替代方案及重審條件。虛構訂單中，A2 通過測試，但原有書面同意只涵蓋 A1。請維持使用 A1 並取得買方同意。若買方拒絕，應暫緩提案。兩種情況都有 16 項中的 15 項具備佐證。項數無法表示成功機率。取得涵蓋 A2 的書面同意後，才可送人工審查。生產仍須另行核准。
+
+下載[互動範例](../runs/chain/phone.html?raw=true)後以瀏覽器開啟，切換至繁體中文。試換買方回覆並列印摘要。團隊可查看「工作清單」，稽核人員可從「審計軌跡」查閱來源。選「代理程式」匯出雙語 JSON。若要重算，請保留完整結果和原始文件。檔案未加密，摘要仍可能含有機密資料。
+
+安裝 Python 3.12、Bash 和 Elan，在專案目錄執行下列指令。首次執行需要網路。第一行直接重算，第二行啟動本機工作區。
+
+~~~sh
+./scripts/review --brief supply runs/chain/change.json --view executive --format text --lang zh-Hant
+./scripts/review --decision
+~~~
+
+開啟[本機工作區](http://127.0.0.1:8765/chain.html?lang=zh-Hant)，選擇「訂單細節 → 新增審查」。請先儲存再離開。代理程式讀取 `handoff` 前須核對主體、日期及版本。若有較晚的紀錄未納入，須重新評估。退出審查不等於完成。所有結果均不授權執行或發布。

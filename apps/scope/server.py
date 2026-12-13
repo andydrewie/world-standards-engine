@@ -7,7 +7,7 @@ import mimetypes
 import re
 from threading import Lock
 
-from wse import chain, decision, scope, scope_source, scope_xbrl
+from wse import brief, chain, decision, decision_view, scope, scope_source, scope_xbrl
 from wse.records import canonical, decode_json
 from .build import UI, asset, revision
 
@@ -30,9 +30,25 @@ def request(route, body):
         raw = base64.b64decode(body["data"], validate=True)
         if len(raw) > 16 * 1024 * 1024:
             raise ValueError(decision.INVALID)
-        return decision.reopen(decode_json(raw))
+        verified = decision.reopen(decode_json(raw))
+        for result, view in zip(verified["results"], brief.decision_history(verified), strict=True):
+            result["brief"] = view
+        return verified
     if route == "decision":
-        return decision.assess(body)
+        if "draft" not in body:
+            return decision.assess(body)  # Original API.
+        decision.shape(body, "draft example previous")
+        d, example, earlier = body["draft"], body["example"], body["previous"]
+        if type(example) is not bool:
+            raise ValueError(decision.BAD)
+        result = decision.assess(d)
+        previous = None
+        if earlier is not None:
+            prior = decision.assess(earlier)
+            if earlier["profile"] != d["profile"] or earlier["records"] != d["records"][:len(earlier["records"])]:
+                raise ValueError(decision.INVALID)
+            previous = decision_view.adapt(earlier, prior, example)
+        return dict(**result, brief=brief.project(decision_view.adapt(d, result, example), previous))
     if route == "decision-record":
         return decision.record(body)
     if route == "assess":
@@ -154,7 +170,7 @@ if __name__ == "__main__":
     try:
         with server(args.port) as http:
             if args.decision:
-                print(f"Supply map · 供應鏈審查 http://127.0.0.1:{http.server_port}/chain.html", flush=True)
+                print(f"Decision brief · 決策摘要 http://127.0.0.1:{http.server_port}/chain.html", flush=True)
                 print(f"Decision review · 決策審查 http://127.0.0.1:{http.server_port}/decision.html", flush=True)
             print(f"Scope 1 review · 本機審閱 http://127.0.0.1:{http.server_port}/", flush=True)
             http.serve_forever()

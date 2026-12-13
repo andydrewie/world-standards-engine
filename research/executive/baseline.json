@@ -1,0 +1,159 @@
+{
+  "base": {
+    "assessment": "0b2e14914e3b6a07563b7ae4f4677b7e9a03ef9ba7f723fe3f73b091809a252c",
+    "status": "ready-within-assessed-scope",
+    "requiredStatus": "ready-within-assessed-scope",
+    "supported": 12,
+    "total": 12,
+    "tasks": []
+  },
+  "source": {
+    "assessment": "40c479a23beaf0d940f34f4fea424bfc02112eb05a5c2ec7c29a9eed3574f2cd",
+    "status": "review-required",
+    "requiredStatus": "review-required",
+    "supported": 9,
+    "total": 16,
+    "tasks": [
+      "processor",
+      "part",
+      "formula",
+      "notice",
+      "test",
+      "consent",
+      "claim"
+    ]
+  },
+  "air": {
+    "assessment": "ae9ab17155832cc130af8e34efba26cc5d81d733d24d7a26c75209f44188a000",
+    "status": "review-required",
+    "requiredStatus": "review-required",
+    "supported": 8,
+    "total": 12,
+    "tasks": [
+      "lane",
+      "arrival",
+      "transport",
+      "claim"
+    ]
+  },
+  "combined": {
+    "assessment": "13e8e9359b621515322eaea8ed98172a7dfc2b21ba501917d6434f46abe7c002",
+    "status": "review-required",
+    "requiredStatus": "review-required",
+    "supported": 6,
+    "total": 16,
+    "tasks": [
+      "processor",
+      "part",
+      "formula",
+      "notice",
+      "test",
+      "consent",
+      "lane",
+      "arrival",
+      "transport",
+      "claim"
+    ]
+  },
+  "glue": {
+    "assessment": "a030524f379d40fff8c6294ae5805149f6652c072625f706a39d5c88dad01c55",
+    "status": "review-required",
+    "requiredStatus": "review-required",
+    "supported": 11,
+    "total": 16,
+    "tasks": [
+      "formula",
+      "notice",
+      "test",
+      "consent",
+      "claim"
+    ]
+  },
+  "withdraw": {
+    "assessment": "de101edc7a53499a4dd75c49ec0a5f48ae023b1a1e37a2fdf1344dfe27fc1dca",
+    "status": "review-required",
+    "requiredStatus": "review-required",
+    "supported": 11,
+    "total": 12,
+    "tasks": [
+      "processor"
+    ]
+  },
+  "tested": {
+    "assessment": "5fa10c8ffa054137b622cab44da7db6226962e436d3bfea946e05e89d4097e18",
+    "status": "review-required",
+    "requiredStatus": "review-required",
+    "supported": 15,
+    "total": 16,
+    "tasks": [
+      "consent"
+    ]
+  },
+  "refused": {
+    "assessment": "28985f0125145f3c7d66e6b64c230f15b9dab2928aac79c5da927885b8c19ddc",
+    "status": "blocked-under-assessed-rules",
+    "requiredStatus": "blocked-under-assessed-rules",
+    "supported": 15,
+    "total": 16,
+    "tasks": [
+      "consent"
+    ]
+  },
+  "written": {
+    "assessment": "c2ff4e5db6055d10dafcac37c109726d6c9f5d3d44ae73ce9c520e8a23dca380",
+    "status": "ready-within-assessed-scope",
+    "requiredStatus": "ready-within-assessed-scope",
+    "supported": 16,
+    "total": 16,
+    "tasks": []
+  },
+  "empty": {
+    "assessment": "4f00581b06fbbba469dd090d46fd2aa0ab128fe5d10ef06a577be6297603d074",
+    "status": "review-required",
+    "requiredStatus": "review-required",
+    "supported": 0,
+    "total": 6,
+    "tasks": [
+      "terms",
+      "origin",
+      "processor",
+      "part",
+      "lane",
+      "arrival"
+    ]
+  },
+  "lamp": {
+    "assessment": "ade47d8d1850dfb4577809a97b86f85c2f92746146844d92897809587dd5d477",
+    "status": "ready-within-assessed-scope",
+    "requiredStatus": "ready-within-assessed-scope",
+    "supported": 6,
+    "total": 6,
+    "tasks": []
+  },
+  "lamp_processor": {
+    "assessment": "456a129a770ba6b549fd480fe81190c044a22b4757f42d2fce7e90f9839de43a",
+    "status": "review-required",
+    "requiredStatus": "review-required",
+    "supported": 4,
+    "total": 10,
+    "tasks": [
+      "processor",
+      "part",
+      "formula",
+      "notice",
+      "test",
+      "consent"
+    ]
+  },
+  "lamp_air": {
+    "assessment": "8f83330c939efc7b428d14811ea8120d426dce3971c6bc7849405687e63e6d62",
+    "status": "review-required",
+    "requiredStatus": "review-required",
+    "supported": 4,
+    "total": 6,
+    "tasks": [
+      "lane",
+      "arrival"
+    ]
+  }
+}

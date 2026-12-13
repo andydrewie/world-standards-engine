@@ -124,7 +124,9 @@ async function request(route, body) {
   if (!response.ok) throw data.error || serviceError;
   return data;
 }
-const evaluate = draft => request("/api/decision", draft);
+const evaluate = (draft, fictional) => request("/api/decision", {
+  draft, example:latest() ? example : fictional, previous:latest()?.draft ?? null
+});
 function clearError() {
   $("#error").hidden = true;
   $("dialog .error").hidden = true;
@@ -452,31 +454,63 @@ function evidence(c) {
       ${log.map(r => `<p>${recordLine(r)}<br><code>${t("Scope","範圍")} · ${esc(r.scope)}</code></p>`).join("")}</details>` : ""}
   </section>`;
 }
+// Keep the visible answer, print view and text file on the same assessed revision.
+function executive(brief) {
+  const {supported,total,reviewed,calculated} = brief.support;
+  const count = t(`${supported} of ${total} checks supported`, `共 ${total} 項，${supported} 項有佐證`);
+  const split = buyer() ? t(` · ${reviewed} by review, ${calculated} by calculation`,
+    ` · 人工審查 ${reviewed} 項，計算 ${calculated} 項`) : "";
+  const alternate = brief.answer === "yes" && !brief.historicalOnly
+    ? t("If support changes","若佐證有變") : t("Fallback","備案");
+  return {
+    question:pair(brief.question), headline:pair(brief.headline), reason:pair(brief.reason),
+    support:count + split,
+    next:`<strong>${t("Next","下一步")} · ${pair(brief.owner)}</strong>\n${pair(brief.nextStep)}`,
+    consequence:pair(brief.consequence),
+    fallback:`<strong>${alternate}</strong> · ${pair(brief.fallback)}`,
+    watch:pair(brief.watch)
+  };
+}
 function assessment() {
   const current = latest(), {result, draft} = current;
-  const title = pair(profile().title);
+  const {brief} = result, summary = executive(brief);
   const open = result.checks.filter(c => c.state !== "yes" && c.id !== "balance");
   desk.innerHTML = `${example ? `<p class="fiction"><strong>${t("Fictional example","虛構案例")}</strong>
     ${t("Add a dated reference to see how the decision changes. Choose New for your own proposal.",
       "加入附日期的引用資料，查看結果如何改變。請選「新提案」開始自己的審查。")}</p>` : ""}
-    <section class="summary" id="outcome" data-status="${esc(result.status)}">
-      <div><span class="kicker">${revisionName(revisions.length-1)} · ${title}</span>
-      <h1>${status(result.status)}</h1>
+    <section class="summary" id="outcome" data-status="${esc(result.status)}"
+      data-answer="${esc(brief.answer)}" data-assessment="${esc(result.digest)}">
+      <div class="verdict">
+        <span class="kicker">${revisionName(revisions.length-1)} · ${label("cutoff")} ${esc(draft.cutoff)}</span>
+        <p class="question">${summary.question}</p>
+        <h1>${summary.headline}</h1>
+        <p class="reason">${summary.reason}</p>
+        <p class="support">${summary.support}</p>
+      </div>
+      <div class="response">
+        <p class="next">${summary.next}</p>
+        <p class="consequence">${summary.consequence}</p>
+      </div>
+      <div class="plan">
+        <p class="fallback">${summary.fallback}</p>
+        <p class="watch">${summary.watch}</p>
+      </div>
+      <div class="info spread">
+        <div><h3>${esc(draft.object)}</h3>
+          <p>${esc(draft.entity)} · ${esc(draft.site)} · ${label("owner")} ${esc(draft.owner)} · ${label("date")} ${esc(draft.date)}</p></div>
+        <button id="edit" class="quiet">${icon("edit")} ${t("Revise proposal","修改提案")}</button>
+      </div>
+      <div class="limits">
       ${result.excluded.length ? `<div id="excluded" data-count="${result.excluded.length}">
         <strong>${excludedTitle(result)}</strong>
-        <p>${t("This review excludes the following later evidence.","本次審查未採計以下較晚登錄的證據。")}</p>
+        <p>${t("At this cutoff","截止日當時")} · ${status(result.status)} · ${pair(result.available)}</p>
         <ul>${excludedLines(result).map(line => `<li>${line}</li>`).join("")}</ul></div>` : ""}
-      <p>${pair(result.available)}</p>
       ${open.length ? `<div class="gaps">${open.map(c =>
         `<a href="#finding-${esc(c.id)}">${checkName(c.id)} · ${finding(c)}</a>`).join("")}</div>` : ""}
       ${buyer() ? `<details><summary>${t("Private preparation only · Review limits","僅供內部準備 · 審查限制")}</summary>
         <p>${buyerScope()}</p><p>${limits()}</p></details>`
         : `<p class="note">${t("This result relies on your assessment of the evidence. The decision owner must authorize any action.",
           "此結果依據你對證據的判讀。執行前仍須由決策負責人核准。")}</p>`}</div>
-      <div class="info"><h3>${esc(draft.object)}</h3><p>${esc(draft.entity)} · ${esc(draft.site)}</p>
-      <p>${label("owner")} · ${esc(draft.owner)}</p>
-      <p>${label("date")} · ${esc(draft.date)}<br>${label("cutoff")} · ${esc(draft.cutoff)}</p>
-      <button id="edit" class="quiet">${icon("edit")} ${t("Revise proposal","修改提案")}</button></div>
       ${buyer() ? balance(result) : ""}
     </section>
     <nav class="jump"><a href="#checks">${t("Evidence","證據")}</a>
@@ -490,7 +524,10 @@ function assessment() {
         <section class="panel" id="outputs">
           <h2>${t("Decision brief","決策摘要")}</h2>
           <div class="row"><button id="brief" class="primary">${icon("save")} ${t("Download brief","下載摘要")}</button>
-          <button id="print">${t("Print / PDF","列印 / PDF")}</button></div>
+          <button id="print">${t("Print / PDF","列印 / PDF")}</button>
+          <button id="brief-json">${t("Brief JSON","摘要 JSON")}</button></div>
+          <p class="note">${t("The JSON brief includes proposal details and estimates. Keep it private. Use Save JSON above to reopen the full review.",
+            "摘要 JSON 包含提案細節和估算，請妥善保管。若要日後重新開啟完整審查，請使用上方的「儲存 JSON」。")}</p>
           <p class="note">${limits()}</p>
           ${buyer() ? `<p class="trace">${disclosure()}</p>` : ""}
           ${referenceList(result.standards)}
@@ -577,8 +614,14 @@ function renderBrief() {
   function section(title, lines) {
     sections.push(`<h2>${title}</h2>${lines.map(line => `<p>${line}</p>`).join("")}`);
   }
+  const summary = executive(result.brief);
+  section(summary.question, [
+    `<strong>${summary.headline}</strong> · ${summary.reason}`, summary.support,
+    summary.next, summary.consequence, summary.fallback, summary.watch
+  ]);
   section(pair(profile().title), [
-    `<strong>${status(result.status)}</strong> · ${pair(result.available)}`, limits(),
+    `${label("cutoff")} ${esc(draft.cutoff)} · <strong>${status(result.status)}</strong>`,
+    ...(result.excluded.length ? [pair(result.available)] : []), limits(),
     ...(buyer() ? [buyerScope(), disclosure()] : []),
     ...identity.map(k => `${label(k)} · ${esc(draft[k])}`)
   ]);
@@ -658,7 +701,8 @@ async function reopen(file) {
   });
   const {packet, results} = await request("/api/decision-open", {data});
   const loaded = packet.history.map(({draft}, i) => ({draft, result:results[i]}));
-  if (loaded.some(r => r.draft.profile !== loaded[0].draft.profile)) throw archiveError;
+  if (loaded.some(r => r.draft.profile !== loaded[0].draft.profile ||
+      r.result.brief?.assessment !== r.result.digest)) throw archiveError;
   // Replace the current workspace only after every earlier draft has replayed.
   selected = loaded[0].draft.profile;
   example = packet.example;
@@ -678,7 +722,8 @@ async function assess(draft, fictional = false) {
   if (revisions.length >= 50) throw [
     "This file has reached 50 reviews. Save a copy and start a new proposal.",
     "此檔案已達 50 次審查。請先儲存檔案，再開始新提案。"];
-  const result = await evaluate(draft);
+  const result = await evaluate(draft, fictional);
+  if (result.brief?.assessment !== result.digest) throw serviceError;
   if (result.digest === latest()?.result.digest) {
     if (modal.open) modal.close();
     return;
@@ -816,6 +861,10 @@ document.addEventListener("click", event => {
     case "cancel": modal.close(); break;
     case "money": editCosts(); break;
     case "brief": downloadBrief(); break;
+    case "brief-json":
+      download(`decision-brief-${selected}-${revisions.length}.json`,
+        JSON.stringify(latest().result.brief, null, 2), "application/json");
+      break;
     case "print": window.print(); break;
     case "save": run(save, t("Saving…","正在儲存…")); break;
   }

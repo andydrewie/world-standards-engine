@@ -298,6 +298,13 @@ def render(snapshot=None):
         "compares three selected statements in two OSCAL catalogs. These research profiles are separate from "
         "the retained registry counts below. No additional jurisdiction is claimed.",
         "",
+        "## Executive decision brief",
+        "",
+        "The [brief](docs/EXECUTIVE.md) presents the evaluated supply order, buyer claim, equipment, "
+        "design and trial date profiles. A handoff is for human review only. Counts measure support "
+        "across selected questions. They cannot establish decision quality. [More detail](runs/chain/brief.json) "
+        "is available for local integrations. This view adds no rule, jurisdiction or proof claim.",
+        "",
         "## Follow a phone through the supply chain",
         "",
         "The [map and review](research/chain/README.md) separate documented and planned relationships "

@@ -59,7 +59,7 @@ def prepared(lock=None):
         for h in report["history"]:
             h["execution"].update(built)
             snapshots[h["digest"]] = h
-        reports[name] = {k:report[k] for k in ("packet","ledger","limits","actions")}
+        reports[name] = {k:report[k] for k in ("packet","ledger","limits","actions","brief")}
         if name == "refused":
             assert result["promises"]["chemistry"]["evaluation"] == "blocked"
             assert result["promises"]["fiber"]["evaluation"] == "satisfied"
@@ -107,6 +107,7 @@ def run(check):
                  "intake.json":dict(case=examples["base"]["packet"]["case"],
                                     step=examples["base"]["packet"]["steps"][0]["input"])}
     artifacts["actions.json"] = examples["air"]["actions"]
+    artifacts["brief.json"] = examples["refused"]["brief"]
     inputs.update({name:json.dumps(value,ensure_ascii=False,indent=2)+"\n" for name,value in artifacts.items()})
     for name,value in inputs.items():
         path = OUT / name

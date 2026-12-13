@@ -2,6 +2,16 @@
 
 <a name="identity"></a>
 
+## Decision brief candidate
+
+Use the [review branch](https://github.com/andydrewie/world-standards-engine/pull/9) for the [brief](EXECUTIVE.md). To test in a fresh directory run
+
+~~~sh
+git clone --branch codex/decision-test https://github.com/andydrewie/world-standards-engine.git wse-decision
+cd wse-decision
+./scripts/review --brief supply runs/chain/change.json --view executive --format text
+~~~
+
 ## Find the reviewed revision
 
 Open the [prepared example](https://andydrewie.github.io/world-standards-engine/) in a browser. For a [new Scope 1 review](SCOPE.md), install Python 3.12, Bash and [Elan](https://lean-lang.org/install/), then run these commands.

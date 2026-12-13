@@ -1,0 +1,588 @@
+{
+  "workflow": "supply",
+  "policy": "supply-review/1",
+  "policyHash": "1774d9027a077b41eab01f0d2484e5b370ce67ba60d70cf0c402f5603952415d",
+  "assessment": "28985f0125145f3c7d66e6b64c230f15b9dab2928aac79c5da927885b8c19ddc",
+  "cutoff": "2027-01-13",
+  "date": "2027-02-15",
+  "subject": {
+    "entity": "example:works",
+    "site": "TW-41",
+    "item": "Handset 9 · 256 GB",
+    "buyer": "example:retailer",
+    "market": "US · retail program A",
+    "order": "RFQ 21",
+    "example": true
+  },
+  "question": [
+    "Can we submit the adhesive change for approval?",
+    "這次黏著劑變更可以送審嗎？"
+  ],
+  "status": "blocked-under-assessed-rules",
+  "requiredStatus": "blocked-under-assessed-rules",
+  "excludedCount": 0,
+  "watch": [
+    "Recheck if the formulation, production line or buyer consent changes.",
+    "配方、產線或買方同意範圍變動時須重審。"
+  ],
+  "consequence": [
+    "The fiber calculation still holds. It excludes the adhesive from the measured weight.",
+    "纖維重量計算仍成立。該計算排除黏著劑重量。"
+  ],
+  "economics": {
+    "currentKg": "220",
+    "proposalKg": "220",
+    "deltaKg": "0",
+    "deltaCost": "0",
+    "daysSaved": 0,
+    "currency": "USD",
+    "massKg": "1000",
+    "boundary": "transport-legs-only"
+  },
+  "outside": [
+    "equipment",
+    "returns"
+  ],
+  "handoff": "hold-proposal",
+  "proposalDelta": {
+    "adhesive": {
+      "before": "A1",
+      "proposed": "A2"
+    }
+  },
+  "version": "decision-brief/1",
+  "languages": [
+    "en",
+    "zh-Hant"
+  ],
+  "previous": "5fa10c8ffa054137b622cab44da7db6226962e436d3bfea946e05e89d4097e18",
+  "answer": "no",
+  "requiredAnswer": "no",
+  "historicalOnly": false,
+  "headline": [
+    "No · Hold the proposal",
+    "不通過，暫緩提案"
+  ],
+  "reason": [
+    "The change fails the buyer’s written consent requirement.",
+    "本次變更未符合買方書面同意要求。"
+  ],
+  "owner": [
+    "Account lead",
+    "客戶主管"
+  ],
+  "primary": "consent",
+  "nextStep": [
+    "Keep the approved configuration. Escalate any revised proposal for new consent.",
+    "維持已核准的組態。修訂提案須另行取得同意。"
+  ],
+  "fallback": [
+    "Keep the qualified adhesive in production pending approval.",
+    "核准前繼續使用已認可的黏著劑。"
+  ],
+  "support": {
+    "supported": 15,
+    "total": 16,
+    "reviewed": 14,
+    "calculated": 1
+  },
+  "requiredSupport": {
+    "supported": 15,
+    "total": 16,
+    "reviewed": 14,
+    "calculated": 1
+  },
+  "tasks": [
+    {
+      "id": "consent",
+      "name": [
+        "Prior written consent",
+        "事前書面同意"
+      ],
+      "ask": [
+        "Confirm whether the original qualification covers this exact configuration. For a covered modification under RSS §6.1, obtain prior written buyer consent. A notice alone cannot establish consent.",
+        "核實此組態是否在原認可範圍內。依 RSS 第 6.1 節，適用的變更須有買方事前書面同意。通知無法證明已獲准。"
+      ],
+      "owner": [
+        "Account lead",
+        "客戶主管"
+      ],
+      "state": "no",
+      "fit": "matched",
+      "sources": [
+        "phone-rss"
+      ],
+      "refs": [
+        "ffbe7dc8598204a133a53f17f2c7d57a8419bf80dfef6e9a0c00eb8637628c43"
+      ],
+      "required": true,
+      "affects": [
+        "chemistry"
+      ],
+      "basis": "buyer",
+      "taskId": "a1fd11b40b6e57da625df548170fb03b0d1abcd3ac214981a0338456647301d1",
+      "reason": [
+        "The change fails the buyer’s written consent requirement.",
+        "本次變更未符合買方書面同意要求。"
+      ],
+      "evidenceKey": "34d8b1cffae798afead9baf6f51e6fee83b4ec71092a8f133acd48376b7f6dca"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "terms",
+      "name": [
+        "Order and applicable terms",
+        "訂單與適用條款"
+      ],
+      "state": "yes",
+      "fit": "matched",
+      "required": true,
+      "basis": "scope",
+      "sources": [
+        "make-code",
+        "make-tier"
+      ],
+      "affects": [
+        "chemistry",
+        "delivery",
+        "fiber",
+        "footprint",
+        "material"
+      ],
+      "refs": [
+        "1c3e5dca07bbd5eb7f7cd44d622904575750636e88e2c1552f7888e4fd5d97d6"
+      ],
+      "scope": "79d3013a17982811258a9c327d663c36f0f52501eec9d80f08d8a4eb99873897"
+    },
+    {
+      "id": "origin",
+      "name": [
+        "Material origin",
+        "材料來源"
+      ],
+      "state": "yes",
+      "fit": "matched",
+      "required": true,
+      "basis": "review",
+      "sources": [
+        "up-apple-code",
+        "up-apple-sd"
+      ],
+      "affects": [
+        "footprint",
+        "material"
+      ],
+      "refs": [
+        "b9dcb1f59cd5bf9d80af47418fbafd8877fa4264f603470c55c40b7ecfdac46d"
+      ],
+      "scope": "6c268b863718795c86be069db609f58b65c98040a48fdeddc894b580b89bd5b9"
+    },
+    {
+      "id": "processor",
+      "name": [
+        "Processor and custody",
+        "加工廠與保管鏈"
+      ],
+      "state": "yes",
+      "fit": "matched",
+      "required": true,
+      "basis": "review",
+      "sources": [
+        "up-apple-code",
+        "phone-rss"
+      ],
+      "affects": [
+        "footprint",
+        "material"
+      ],
+      "refs": [
+        "50b8a8ab33c6785f4361efe69ee161a7233947e4a31b479bf4595209fef30abe"
+      ],
+      "scope": "b347197758a63130694adddaea94ea5007c8e91c2304197f6dcd3c9e8ac50757"
+    },
+    {
+      "id": "part",
+      "name": [
+        "Component approval",
+        "零件認可"
+      ],
+      "state": "yes",
+      "fit": "matched",
+      "required": true,
+      "basis": "review",
+      "sources": [
+        "make-code",
+        "make-tier"
+      ],
+      "affects": [
+        "footprint",
+        "material"
+      ],
+      "refs": [
+        "738451b702cf739bfb00c4a925596d62d3dd45c70da3cd1cbfa7bff9d154be74"
+      ],
+      "scope": "84d7ec10aae9e43795ffd1181e26821d756a1a9a8f16bb988c9d02df82e6603b"
+    },
+    {
+      "id": "power",
+      "name": [
+        "Manufacturing inventory",
+        "製造盤查"
+      ],
+      "state": "yes",
+      "fit": "matched",
+      "required": true,
+      "basis": "review",
+      "sources": [
+        "make-code"
+      ],
+      "affects": [
+        "footprint"
+      ],
+      "refs": [
+        "1ff0744bd60f4e6c763b4cb376636265d4fea886033ec63e67ff6e7caa0736f9"
+      ],
+      "scope": "cb263703af345d8cf94288a4cb2c39b499fe38878b9d88a5ce6e7ae4d9788767"
+    },
+    {
+      "id": "pack",
+      "name": [
+        "US retail fiber calculation",
+        "美國零售包裝纖維計算"
+      ],
+      "state": "yes",
+      "fit": "matched",
+      "required": true,
+      "basis": "method",
+      "sources": [
+        "phone-per"
+      ],
+      "affects": [
+        "fiber"
+      ],
+      "refs": [
+        "883d9866140d0d6f5ed2367631426e86be51ab364baecba61303a32125d12ae3"
+      ],
+      "scope": "40117d547ad1c5574e896ecae89fdfe63ec3cf7ab5015656382deee083426c2e"
+    },
+    {
+      "id": "formula",
+      "name": [
+        "Wet and cured materials",
+        "濕配方與固化材料"
+      ],
+      "state": "yes",
+      "fit": "matched",
+      "required": true,
+      "basis": "buyer",
+      "sources": [
+        "phone-rss"
+      ],
+      "affects": [
+        "chemistry"
+      ],
+      "refs": [
+        "ca64c8daa2ddeddd8dc03b9586944de7dd1d83f8d2f46835f741982afcce5beb"
+      ],
+      "scope": "77d9f0b812bffac59446d07eaae98b975035f6f784c42fea2537db70424bc9cd"
+    },
+    {
+      "id": "notice",
+      "name": [
+        "Change notification",
+        "變更通知"
+      ],
+      "state": "yes",
+      "fit": "matched",
+      "required": true,
+      "basis": "buyer",
+      "sources": [
+        "phone-rss"
+      ],
+      "affects": [
+        "chemistry"
+      ],
+      "refs": [
+        "bb7f2100ac2d9d2c1b7c19e8b3297dfd8fd6a5e86768190b5e45d636e8cd413c"
+      ],
+      "scope": "9ce7ea60fd17198650d7cbbe8041f7eaf4405d86ff72bef8deb8cab6df19bb88"
+    },
+    {
+      "id": "test",
+      "name": [
+        "Test reports",
+        "測試報告"
+      ],
+      "state": "yes",
+      "fit": "matched",
+      "required": true,
+      "basis": "buyer",
+      "sources": [
+        "phone-rss"
+      ],
+      "affects": [
+        "chemistry"
+      ],
+      "refs": [
+        "3c110634492b3dda4bb3c6e5b13a7cbb374b82e7713e509a55a28e93cfd6495e"
+      ],
+      "scope": "d99b92d64939abb5cb70059d7b6aaedb6cf9b0be2337ca330bb804ca5f84af47"
+    },
+    {
+      "id": "consent",
+      "name": [
+        "Prior written consent",
+        "事前書面同意"
+      ],
+      "state": "no",
+      "fit": "matched",
+      "required": true,
+      "basis": "buyer",
+      "sources": [
+        "phone-rss"
+      ],
+      "affects": [
+        "chemistry"
+      ],
+      "refs": [
+        "ffbe7dc8598204a133a53f17f2c7d57a8419bf80dfef6e9a0c00eb8637628c43"
+      ],
+      "scope": "b9909f6de7b2003dac473b2c18f33a61d781adbd656c63e9a83644cb60075355"
+    },
+    {
+      "id": "lane",
+      "name": [
+        "Carrier and route",
+        "承運人與路線"
+      ],
+      "state": "yes",
+      "fit": "matched",
+      "required": true,
+      "basis": "review",
+      "sources": [
+        "move-epr"
+      ],
+      "affects": [
+        "delivery"
+      ],
+      "refs": [
+        "24d46faf6836e16e9bfb5cf7f3a6c0596d00fc69e760694c3cd1156ffbef06b3"
+      ],
+      "scope": "ca25c4790928f75f6f200842d2a3039916f39ff70c330aa60980e073c645c165"
+    },
+    {
+      "id": "arrival",
+      "name": [
+        "Delivery window",
+        "交貨時段"
+      ],
+      "state": "yes",
+      "fit": "matched",
+      "required": true,
+      "basis": "review",
+      "sources": [
+        "move-epr"
+      ],
+      "affects": [
+        "delivery"
+      ],
+      "refs": [
+        "ec0318e568ad41660211a35532ca7cd2833b2034b2f01a343324c10c1626fa72"
+      ],
+      "scope": "6ae0cf7a08e07993656e263803304cec7432314a3c176fa6a5a065cc38f6344f"
+    },
+    {
+      "id": "transport",
+      "name": [
+        "Freight inventory",
+        "貨運盤查"
+      ],
+      "state": "yes",
+      "fit": "matched",
+      "required": true,
+      "basis": "method",
+      "sources": [
+        "freight-ghg4",
+        "freight-ghg9"
+      ],
+      "affects": [
+        "footprint"
+      ],
+      "refs": [
+        "3279caf51d4d8de334beacdea0f7d293fecf387777e136fa28f735f1a7e8ddd8"
+      ],
+      "scope": "350dc4b7dff127c6fb7881c3f4da85dfb984574d73460d86c0ddf7629869f9bd"
+    },
+    {
+      "id": "life",
+      "name": [
+        "Use and recovery model",
+        "使用與回收模型"
+      ],
+      "state": "yes",
+      "fit": "matched",
+      "required": true,
+      "basis": "method",
+      "sources": [
+        "phone-per"
+      ],
+      "affects": [
+        "footprint"
+      ],
+      "refs": [
+        "cfd6d010ee8fc8f6feb0a70b5f96889c071735994a24d7f02de20e631fcac320"
+      ],
+      "scope": "053849329fa1973bc59a4bcc7996703b7a3eda3b466a9311ba7cb886b2a8ee8b"
+    },
+    {
+      "id": "claim",
+      "name": [
+        "Revised product estimate",
+        "修訂產品估算"
+      ],
+      "state": "yes",
+      "fit": "matched",
+      "required": true,
+      "basis": "review",
+      "sources": [
+        "phone-per"
+      ],
+      "affects": [
+        "footprint"
+      ],
+      "refs": [
+        "f38491837f7f44ea4aeee3aac2482ae2bc6dffc4d8add6827ce9fcdccdc16918"
+      ],
+      "scope": "f7f65d22c0ed89dedcc48b2ce342b8431539c8bb64ddf7bcfe97ec3a7efa469e"
+    },
+    {
+      "id": "figures",
+      "name": [
+        "Transport inputs",
+        "運輸資料"
+      ],
+      "state": "yes",
+      "fit": "computed",
+      "required": true,
+      "basis": "calculation",
+      "sources": [
+        "freight-ghg4"
+      ],
+      "affects": [
+        "footprint"
+      ],
+      "refs": [],
+      "scope": "d7b0380678522b735a63bc9006fdd855fe136e384c157c4749517073b05645a1"
+    }
+  ],
+  "commitments": {
+    "chemistry": {
+      "required": true,
+      "evaluation": "blocked",
+      "gaps": [
+        "consent"
+      ],
+      "triggeredBy": [
+        "change.adhesive"
+      ],
+      "name": [
+        "Change qualified goods or processes",
+        "變更已認可的商品或製程"
+      ],
+      "alternative": [
+        "Keep the qualified goods and process. Confirm whether the proposed change is covered by an existing approval.",
+        "維持已認可的商品與製程。確認提案是否仍在原核准範圍內。"
+      ]
+    },
+    "delivery": {
+      "required": true,
+      "evaluation": "satisfied",
+      "gaps": [],
+      "triggeredBy": [
+        "order"
+      ],
+      "name": [
+        "Promise delivery",
+        "承諾交貨"
+      ],
+      "alternative": [
+        "Keep the confirmed route or agree a revised window.",
+        "維持確認路線或協議新時段。"
+      ]
+    },
+    "fiber": {
+      "required": true,
+      "evaluation": "satisfied",
+      "gaps": [],
+      "triggeredBy": [
+        "order"
+      ],
+      "name": [
+        "Report fiber weight",
+        "申報纖維重量"
+      ],
+      "alternative": [
+        "Limit the statement to the reviewed weight boundary.",
+        "將聲明限於已審查的重量範圍。"
+      ]
+    },
+    "footprint": {
+      "required": true,
+      "evaluation": "satisfied",
+      "gaps": [],
+      "triggeredBy": [
+        "order"
+      ],
+      "name": [
+        "Reuse the footprint",
+        "沿用碳足跡"
+      ],
+      "alternative": [
+        "Retain the earlier estimate only for its original configuration. Recalculate before reuse.",
+        "舊估算僅供原組態使用。重新計算後方可沿用。"
+      ]
+    },
+    "material": {
+      "required": true,
+      "evaluation": "satisfied",
+      "gaps": [],
+      "triggeredBy": [
+        "order"
+      ],
+      "name": [
+        "Qualify the material",
+        "認可材料"
+      ],
+      "alternative": [
+        "Keep the qualified source or isolate the new lot pending review.",
+        "維持原合格來源或隔離新批次待審。"
+      ]
+    }
+  },
+  "changes": {
+    "opened": [],
+    "retained": [
+      "consent"
+    ],
+    "revised": [
+      "consent"
+    ],
+    "closed": [],
+    "removed": [],
+    "earlierCutoff": false,
+    "sameDecision": true
+  },
+  "permissions": {
+    "execute": false,
+    "publish": false
+  },
+  "replayable": false,
+  "limits": [
+    "selected-checks-only",
+    "unsigned",
+    "human-authorization-required",
+    "no-decision-quality-or-probability-score"
+  ],
+  "digest": "8b7dac5eb5a282a1f59b29b02ff416baaad7ffa7ab9790877cc9d979b0946ee3"
+}

@@ -207,10 +207,13 @@ def review(packet, append=None):
         fresh["steps"].append(dict(input=step, digest=answer["digest"]))
         history.append(answer)
     fresh["checksum"] = digest(canonical(fresh))
-    return dict(packet=fresh, model=POLICY, sources=sources(), ledger=ledger, history=history,
+    report = dict(packet=fresh, model=POLICY, sources=sources(), ledger=ledger, history=history,
                 actions=action_list(case, step, history[-1]),
                 limits=["reviewed-inputs-only","no-lot-inference","no-legal-clearance","no-publication",
                         "no-private-terms-inferred","no-personal-tracking"])
+    from .brief import supply
+    report["brief"] = supply(report)
+    return report
 
 
 def action_list(case, step, result):
@@ -262,11 +265,13 @@ def submit(body):
 def unpack(data):
     """Only replay inputs. Previously rendered conclusions cannot become evidence."""
     require(isinstance(data, dict), INVALID)
-    require(data.get("version") != "supply-actions/1",
+    require(data.get("version") not in ("supply-actions/1", "decision-brief/1"),
             "Task list only. Open the saved review or full result. 此為工作清單，請開啟已儲存的審查或完整結果。")
     if "history" in data:
         # Older full exports did not include the derived action list.
-        shape(data, "packet model sources ledger history limits" + (" actions" if "actions" in data else ""))
+        shape(data, "packet model sources ledger history limits" + (" actions" if "actions" in data else "")
+              + (" brief" if "brief" in data else ""))
+        require(isinstance(data["packet"], dict) and "checksum" in data["packet"], INVALID)
         return data["packet"]
     return data
 

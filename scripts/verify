@@ -110,3 +110,8 @@ python -m research.chain.mp_check
 python -m docs.media.chain.render --check
 python -m research.chain.publish --check
 python -m tests.scope.chain_ui
+
+# The executive, work list, audit and agent views share the native assessment.
+python -m docs.media.executive.render --check
+python -m operations.decision_site --site "$portfolio_dir/combined" --output "$portfolio_dir/decision" --zip "$portfolio_dir/decision.zip"
+python -m tests.scope.public_brief --site "$portfolio_dir/decision" --zip "$portfolio_dir/decision.zip"

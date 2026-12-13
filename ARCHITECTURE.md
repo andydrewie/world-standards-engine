@@ -1,5 +1,11 @@
 # Architecture
 
+## From an assessment to a brief
+
+[The headless interface](docs/EXECUTIVE.md) replays native input, then builds a read-only view in [Python](wse/brief.py). Adapters for [orders](wse/chain.py) and [four decision profiles](wse/decision_view.py) preserve the existing assessment digests. An adverse finding, unresolved record and scoped support have distinct next actions. A historical result with later excluded evidence calls for reassessment. Counts never decide the result. No new Lean proposition is claimed.
+
+The browser uses the same view for the summary, tasks, evidence trail and download. The [prepared site builder](operations/decision_site.py) binds the new reader and the retained public routes to a manifest. The prepared site accepts no new inputs. The loopback editor and CLI perform fresh evaluation.
+
 ## Scoped supply review on the decision branch
 
 [The order contract](docs/CHAIN.md) separates a research map, a reviewed comparison policy, a user-owned order and its revision ledger. [Python](wse/chain.py) selects checks, binds records to inputs and projects source dependencies. The existing Lean evidence resolver and rule evaluator execute the selected conjunctions. Mandatory-only and expanded results use separate alternatives in one evaluation. A mode change can extend review without substituting a new legal determination. No endorsement or statutory applicability follows from the graph.

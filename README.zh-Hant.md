@@ -1,10 +1,21 @@
 # World Standards Engine
 
-**做出經得起查證的承諾。**
+**掌握決策依據，也知道何時該重新評估。**
 
-報價、簽約或設備上線前，先核對適用的標準、佐證能支持的說法，以及哪些變動會影響決定。WSE 協助營運、財務和法務團隊準備可供查核、持續修訂的決策摘要。
+輸入提案、相關承諾及附日期的佐證。主管先讀一頁摘要，團隊知道下一步由誰負責，稽核人員可追溯判讀依據，代理程式可重算結果。
 
-[**審查決策 →**](#本機執行) · [手機供應鏈圖](research/chain/README.md) · [客戶要求](research/decision/network/README.md) · [English](README.md)
+[**試用決策摘要**](runs/chain/phone.html?raw=true) · [本機執行](#本機執行) · [代理程式指南](docs/EXECUTIVE.md#使用方式) · [English](README.md)
+
+**取得認可後，可以更換黏著劑嗎？** 這筆虛構訂單的 A2 已通過測試，但買方同意書只涵蓋 A1。**維持使用 A1，請客戶主管取得買方對 A2 的書面同意。**
+
+<picture>
+  <source media="(max-width: 699px)" srcset="docs/media/executive/summary-zh-small.svg">
+  <img src="docs/media/executive/summary-zh.svg" width="100%" alt="虛構訂單的 16 項檢查中有 15 項具備佐證。只有舊同意書時仍待確認。若買方拒絕，雖然同為 15 項，提案卻不通過。取得新書面同意後，16 項均有佐證，可送人工審查，生產仍須另行核准。">
+</picture>
+
+**同樣是 16 項中有 15 項具備佐證，下一步取決於缺的那一項。** 下載 HTML 檔案，以瀏覽器開啟，切換至繁體中文。切換買方回覆、查閱[條款](research/chain/product.md)，再列印摘要或匯出[工作清單與佐證索引](runs/chain/brief.json)。下載檔提供預先計算的案例，輸入新資料請在本機執行。
+
+## 什麼條件下值得接單？
 
 **能否爭取訂單，又履行用電承諾？** 某製造商為客戶生產需要 120 萬度電，目前有 90 萬度合格再生電力的佐證。擴產時，採購團隊能否取得剩餘 30 萬度合格電力，並備妥佐證？
 
@@ -24,6 +35,14 @@
 ~~~sh
 ./scripts/review --decision
 ~~~
+
+開啟[供應訂單](http://127.0.0.1:8765/chain.html?lang=zh-Hant)，選擇「訂單細節 → 新增審查」。也可另開終端機，直接重算已儲存的審查。
+
+~~~sh
+./scripts/review --brief supply runs/chain/change.json --view executive --format text --lang zh-Hant
+~~~
+
+[四種檢視方式](docs/EXECUTIVE.md#使用方式) · [手機供應鏈圖](research/chain/README.md) · [客戶要求](research/decision/network/README.md)
 
 開啟[客戶審查](http://127.0.0.1:8765/decision.html?profile=buyer&lang=zh-Hant)，或[選擇其他決策](http://127.0.0.1:8765/decision.html?lang=zh-Hant)。可以從空白案件開始，或試用虛構範例。填入行動、日期、各項審閱結果和來源。修訂後可比較版本，匯出摘要及可重現的 JSON。匯出檔未加密，請妥善保管。
 

@@ -218,6 +218,50 @@ def illustrations(page, lang, directory, suffix):
     expect(entry.locator("a")).to_have_attribute("href", receipt["url"])
 
 
+def executive(page, lang, output, suffix):
+    card = page.locator("#executive")
+    expect(card).to_have_attribute("data-answer", "open")
+    control = lambda key: page.locator(f"[data-trial={key}]")
+    expect(control("tested")).to_have_attribute("aria-pressed", "true")
+    expect(page.locator("#executive .count")).to_contain_text("15 / 16")
+    for key, verdict, n in (("written", "yes", 16), ("refused", "no", 15)):
+        control(key).press("Enter")
+        expect(control(key)).to_be_focused()
+        expect(card).to_have_attribute("data-answer", verdict)
+        expect(page.locator("#executive .count")).to_contain_text(f"{n} / 16")
+        page.evaluate("window.scrollTo(0,0)")
+        shot(page, output, key + "-brief-" + suffix)
+    expected = load(OUT / "brief.json")
+    index = expected["languages"].index(lang)
+    expect(card).to_have_attribute("data-assessment", expected["assessment"])
+    for field in ("headline", "reason", "nextStep", "watch", "fallback"):
+        expect(card).to_contain_text(expected[field][index])
+    page.locator("#to-tasks").press("Enter")
+    expect(page.locator("#work-list")).to_be_focused()
+    page.locator("#inspect-primary").press("Enter")
+    expect(page.locator("#audit summary")).to_be_focused()
+    expect(page.locator("#audit tbody tr")).to_have_count(16)
+    page.locator("#audit [data-source=phone-rss]").first.press("Enter")
+    expect(page.locator("#source-phone-rss")).to_be_focused()
+    page.locator("#to-agent").press("Enter")
+    expect(page.locator("#agent summary")).to_be_focused()
+    result = decode_json(download(page, "#export-brief"))
+    assert result == expected
+    audit = decode_json(download(page, "#export-audit"))
+    assert audit["brief"] == result and audit["history"][-1]["digest"] == result["assessment"]
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.emulate_media(media="print")
+    page.evaluate("""() => { window.print = () => {
+      window.onePager = document.body.classList.contains('summary-only')
+        && document.querySelector('#executive').offsetHeight > 0
+        && !document.querySelector('#decision').offsetHeight
+        && !document.querySelector('#agent').offsetHeight;
+    }; document.getElementById('print-summary').click(); }""")
+    assert page.evaluate("window.onePager && !document.body.classList.contains('summary-only')")
+    page.emulate_media(media="screen")
+    control("tested").press("Enter")
+
+
 def exercise(page, origin, offline, lang, output):
     page.set_default_timeout(WAIT)
     errors = []
@@ -235,6 +279,7 @@ def exercise(page, origin, offline, lang, output):
     page.goto(origin + ("phone.html" if offline else "chain.html") + "?lang=" + lang)
     expect(page.locator("#stage-ship")).to_be_visible(timeout=WAIT)
     illustrations(page, lang, output, suffix)
+    executive(page, lang, output, suffix)
     page.locator("#work-toggle").press("Enter")
     expect(page.locator("#decision")).to_be_focused()
     manifest = load(OUT / "build.json")

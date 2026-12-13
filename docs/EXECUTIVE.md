@@ -2,7 +2,19 @@
 
 **Can the proposal go forward for human review?** Check the proposed change, the evidence cutoff and the first action. If the buyer has refused A2, keep the qualified adhesive and take a revised proposal back to that buyer. The packaging calculation still holds. Its weight boundary excludes adhesive. The buyer’s [change requirement](../research/chain/product.md) has a different boundary.
 
-[Download the prepared reader](../runs/chain/phone.html?raw=true) · [Machine-readable brief](../runs/chain/brief.json) · [Replay input](../runs/chain/change.json) · [Verification](../research/executive/README.md) · [使用方式](#使用方式)
+[Try the example](https://andydrewie.github.io/world-standards-engine/) · [Download the prepared reader](../runs/chain/phone.html?raw=true) · [Machine-readable brief](../runs/chain/brief.json) · [Replay input](../runs/chain/change.json) · [Verification](../research/executive/README.md) · [使用方式](#使用方式)
+
+## Review your own order
+
+Use a computer with Python 3.12, Bash, Git and [Elan](https://lean-lang.org/install/). The first run downloads dependencies. The workspace runs locally. Keep order files private.
+
+~~~sh
+git clone https://github.com/andydrewie/world-standards-engine.git
+cd world-standards-engine
+./scripts/review --decision
+~~~
+
+Open [the local workspace](http://127.0.0.1:8765/chain.html). Choose **Order details → New review**, enter the current and proposed configurations, then add dated findings. [Step-by-step instructions](CHAIN.md). Save your review before leaving. To automate replay, see [headless use](#headless-use).
 
 ## Read one decision at four levels
 
@@ -29,7 +41,7 @@ The denominator counts distinct **active checks**. A shared condition can affect
 
 ## Headless use
 
-Install Python 3.12, Bash and [Elan](https://lean-lang.org/install/). Run these commands from a checkout of this candidate. The first call installs the pinned dependencies and builds the Lean evaluators. The brief command never starts the web server.
+Install Python 3.12, Bash and [Elan](https://lean-lang.org/install/). Run these commands in the repository. The first call installs the pinned dependencies and builds the Lean evaluators. The brief command never starts the web server.
 
 ~~~sh
 ./scripts/review --brief supply runs/chain/change.json --view executive --format text
@@ -40,7 +52,7 @@ Install Python 3.12, Bash and [Elan](https://lean-lang.org/install/). Run these 
 
 After setup use `.venv/bin/python -m wse.brief` in place of `./scripts/review --brief`. The direct command emits a single JSON object by default. Choose `--view agent` (default), `executive`, `team` or `audit`. Use `--lang zh-Hant` for Traditional Chinese text. The JSON keeps both languages. A successful run returns exit code 0 for every substantive answer. The direct CLI reports invalid input as 2 and an evaluation failure as 1. If setup or evaluation fails, discard the output and investigate the error. Never treat an empty result as consent.
 
-For your own inputs, run `./scripts/review --decision`, open [the local workspace](http://127.0.0.1:8765/chain.html) and choose **Order details → New review**. Save your review before leaving. Use that file in place of the example. To extend a supply packet headlessly pass `--append step.json` with [one new step](CHAIN.md). To see individual record locators and the replay input use `--view audit` and keep the result private. The agency to act always remains with people. No command sends a message, approves a request or changes an external system.
+Use a [saved order](#review-your-own-order) in place of the example. To extend a supply packet headlessly pass `--append step.json` with [one new step](CHAIN.md). To see individual record locators and the replay input use `--view audit` and keep the result private. The agency to act always remains with people. No command sends a message, approves a request or changes an external system.
 
 ## Integration contract
 
@@ -58,9 +70,14 @@ Lean resolves the selected evidence and conditions through the native models. Py
 
 **這項提案可以送人工審查嗎？** 先看決策摘要的判讀、原因、負責角色、替代方案及重審條件。虛構訂單中，A2 通過測試，但原有書面同意只涵蓋 A1。請維持使用 A1 並取得買方同意。若買方拒絕，應暫緩提案。兩種情況都有 16 項中的 15 項具備佐證。項數無法表示成功機率。取得涵蓋 A2 的書面同意後，才可送人工審查。生產仍須另行核准。
 
-下載[互動範例](../runs/chain/phone.html?raw=true)後以瀏覽器開啟，切換至繁體中文。試換買方回覆並列印摘要。團隊可查看「工作清單」，稽核人員可從「審計軌跡」查閱來源。選「代理程式」匯出雙語 JSON。若要重算，請保留完整結果和原始文件。檔案未加密，摘要仍可能含有機密資料。
+開啟[互動範例](https://andydrewie.github.io/world-standards-engine/?lang=zh-Hant)或[下載離線版](../runs/chain/phone.html?raw=true)。試換買方回覆並列印摘要。團隊可查看「工作清單」，稽核人員可從「審計軌跡」查閱來源。選「代理程式」匯出雙語 JSON。若要重算，請保留完整結果和原始文件。檔案未加密，摘要仍可能含有機密資料。
 
-安裝 Python 3.12、Bash 和 Elan，在專案目錄執行下列指令。首次執行需要網路。第一行直接重算，第二行啟動本機工作區。
+安裝 Python 3.12、Bash、Git 和 [Elan](https://lean-lang.org/install/)。首次執行需要網路。請先下載專案並進入目錄，再選擇直接重算或啟動本機工作區。
+
+~~~sh
+git clone https://github.com/andydrewie/world-standards-engine.git
+cd world-standards-engine
+~~~
 
 ~~~sh
 ./scripts/review --brief supply runs/chain/change.json --view executive --format text --lang zh-Hant

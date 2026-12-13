@@ -2,19 +2,19 @@
 
 <a name="identity"></a>
 
-## Decision brief candidate
+## Decision brief
 
-Use the [review branch](https://github.com/andydrewie/world-standards-engine/pull/9) for the [brief](EXECUTIVE.md). To test in a fresh directory run
+Open the [prepared decision brief](https://andydrewie.github.io/world-standards-engine/) or [use your own order](EXECUTIVE.md#review-your-own-order). To test the headless command in a fresh directory with Python 3.12, Bash, Git and Elan, run
 
 ~~~sh
-git clone --branch codex/decision-test https://github.com/andydrewie/world-standards-engine.git wse-decision
+git clone https://github.com/andydrewie/world-standards-engine.git wse-decision
 cd wse-decision
 ./scripts/review --brief supply runs/chain/change.json --view executive --format text
 ~~~
 
 ## Find the reviewed revision
 
-Open the [prepared example](https://andydrewie.github.io/world-standards-engine/) in a browser. For a [new Scope 1 review](SCOPE.md), install Python 3.12, Bash and [Elan](https://lean-lang.org/install/), then run these commands.
+Open the [prepared Scope 1 example](https://andydrewie.github.io/world-standards-engine/scope/) in a browser. For a [new Scope 1 review](SCOPE.md), install Python 3.12, Bash and [Elan](https://lean-lang.org/install/), then run these commands.
 
 ~~~sh
 git clone https://github.com/andydrewie/world-standards-engine.git
@@ -27,7 +27,7 @@ New documents stay on the local computer. Do not expose the loopback server. [Re
 [Decision replay](REPLAY.md) shipped in [PR #6](https://github.com/andydrewie/world-standards-engine/pull/6) after [proposal preparation](PREPARE.md) in [PR #5](https://github.com/andydrewie/world-standards-engine/pull/5). The [decision room](BOARD.md) is reviewed in [PR #4](https://github.com/andydrewie/world-standards-engine/pull/4). [Taiwan 20](https://github.com/andydrewie/world-standards-engine/pull/3) remains available. The [first](https://github.com/andydrewie/world-standards-engine/pull/1) and [second](https://github.com/andydrewie/world-standards-engine/pull/2) implementation PRs were merged in order. The default branch is main. Verify the commit and CI link in the current PR or [status](../STATUS.md) when reproducing a particular run.
 
 ~~~sh
-gh pr view 8 --repo andydrewie/world-standards-engine --json headRefOid,baseRefName,mergeCommit,statusCheckRollup,url
+gh pr view 9 --repo andydrewie/world-standards-engine --json headRefOid,baseRefName,mergeCommit,statusCheckRollup,url
 ~~~
 
 ## Run a reviewed checkout
@@ -102,7 +102,7 @@ For an independent check of the full hosted selection, use the output path from 
 
 ~~~sh
 python -m tests.explorer.check_portfolio --site "$site" --all-records
-python -m tests.explorer.check_portfolio --url https://andydrewie.github.io/world-standards-engine/
+python -m tests.explorer.check_portfolio --url https://andydrewie.github.io/world-standards-engine/portfolio/
 work=$(mktemp -d)
 python -m tests.benchmark.portfolio --output "$work/score.json"
 python -m operations.portfolio_replay --archive "$work/replay"

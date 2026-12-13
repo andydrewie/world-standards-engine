@@ -6,7 +6,7 @@
 
 The browser uses the same view for the summary, tasks, evidence trail and download. The [prepared site builder](operations/decision_site.py) binds the new reader and the retained public routes to a manifest. The prepared site accepts no new inputs. The loopback editor and CLI perform fresh evaluation.
 
-## Scoped supply review on the decision branch
+## Scoped supply review
 
 [The order contract](docs/CHAIN.md) separates a research map, a reviewed comparison policy, a user-owned order and its revision ledger. [Python](wse/chain.py) selects checks, binds records to inputs and projects source dependencies. The existing Lean evidence resolver and rule evaluator execute the selected conjunctions. Mandatory-only and expanded results use separate alternatives in one evaluation. A mode change can extend review without substituting a new legal determination. No endorsement or statutory applicability follows from the graph.
 

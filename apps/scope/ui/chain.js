@@ -20,7 +20,7 @@ const check = k => data.policy.checks.find(c=>c.id===k);
 const goal = k => data.policy.promises.find(p=>p.id===k);
 const names = keys => keys.map(k=>pair(check(k).name)).join(t(", ","、"));
 const goals = keys => keys.map(k=>pair(goal(k).name)).join(t(", ","、"));
-const refs = keys => `<div class="refs">${keys.map(k=>`<a href="#source-${k}" data-source="${k}">${k} ↗</a>`).join("")}</div>`;
+const refs = keys => `<div class="refs">${keys.map(k=>`<a href="#source-${k}" data-source="${k}">${k} →</a>`).join("")}</div>`;
 const examples = {
   base:["Original order","原始訂單","build"],
   glue:["Change adhesive","更換黏著劑","build"],
@@ -165,7 +165,7 @@ function library() {
     "英文研究摘要附原始連結。點選標題前往發布機構網站。可用性、條款及版本可能變更。")}</p>
     ${sources.map(s=>`<section class="entry" id="source-${s.id}" tabindex="-1">
      <div class="eyebrow">${s.id} · ${esc(s.date || t("Undated","未註日期"))}</div>
-     <a href="${esc(s.url)}" target="_blank" rel="noreferrer">${esc(s.title)} ↗</a>
+     <a href="${esc(s.url)}" target="_blank" rel="noreferrer">${esc(s.title)} →</a>
      <p class="meta">${esc(s.issuer)} · ${esc(s.locator)}</p>
      <p>${esc(s.finding)}</p>${nextToReview(s.id)}<p class="muted">${esc(s.limit)}</p><small class="code">SHA-256　${s.sha256}</small>
      </section>`).join("")}</details>`;
@@ -275,11 +275,13 @@ function executive(){
     <td>${fit(e)}</td><td>${e.sources.map(id=>`<a data-source="${id}" href="#source-${id}">${esc(id)}</a>`).join(" · ")}</td></tr>`;
   const changed=b.changes, hidden=b.historicalOnly;
   const mode=local?t("Local workspace","本機工作區"):t("Prepared examples","預先計算範例");
+  const commit=document.documentElement.dataset.commit;
+  const setup=commit?`<a id="start-local" href="https://github.com/andydrewie/world-standards-engine/blob/${esc(commit)}/docs/EXECUTIVE.md#${t("review-your-own-order","使用方式")}">${t("Review your own order locally","在本機審查自己的訂單")} →</a>`:"";
   const metadata=`${identify} · ${esc(c.order)} · ${esc(c.site)}`;
   node.dataset.answer=b.answer;
   node.dataset.assessment=b.assessment;
   node.innerHTML=`<div class="brief-header"><div class="eyebrow">${esc(mode)} &nbsp;/&nbsp; ${metadata}</div>
-    <div class="meta">${t("Evidence through","佐證截止日")} <time>${b.cutoff}</time></div></div>
+    <div class="meta">${t("Evidence through","佐證截止日")} <time>${b.cutoff}</time></div>${setup}</div>
     <h1 id="question">${pair(b.question)}</h1>
     <p class="brief-detail">${esc(c.item)} &nbsp;·&nbsp; ${esc(c.market)} ${onlyGlue?`&nbsp;·&nbsp; ${t("Adhesive","黏著劑")} ${esc(isGlue.before)} → ${esc(isGlue.proposed)}`:""}</p>
     ${Object.keys(b.proposalDelta).some(k=>k!=="adhesive")?`<div class="strip">${changeList(current()).join("")}</div>`:""}

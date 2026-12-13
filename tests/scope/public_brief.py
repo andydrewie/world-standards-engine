@@ -56,6 +56,11 @@ def decision(page, language, commit):
     expect(page.locator("html")).to_have_attribute("data-mode", "prepared")
     expect(page.locator("#decision[data-status]")).to_be_attached()
     expect(page.locator('input[type="file"], #new-order, #revise, #evidence')).to_have_count(0)
+    start = page.locator("#start-local")
+    anchor = "review-your-own-order" if language == "en" else "使用方式"
+    expect(start).to_have_attribute("href", "https://github.com/andydrewie/world-standards-engine/blob/"
+                                   + commit + "/docs/EXECUTIVE.md#" + anchor)
+    expect(start).to_be_visible()
     no_overflow(page, "Order / " + language)
 
 

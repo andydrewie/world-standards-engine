@@ -2,7 +2,7 @@
 
 **What changes when a supplier changes?** A buyer promises a product, a price and a delivery date. Its suppliers also buy materials, equipment and services. Follow one proposed change in both directions to see what a supplier needs to establish and what a customer can still rely on.
 
-Open the [decision brief](../../docs/EXECUTIVE.md), then choose **Follow a phone** to inspect the map.
+Open the [decision brief](https://andydrewie.github.io/world-standards-engine/), then choose **Follow a phone** to inspect the map.
 
 [**Download the interactive reader**](../../runs/chain/phone.html?raw=true) · [Start a local review](../../docs/CHAIN.md) · [Review the source links as data](map.json) · [繁體中文](#追溯一支手機)
 
@@ -11,7 +11,7 @@ Open the [decision brief](../../docs/EXECUTIVE.md), then choose **Follow a phone
   <img src="../../docs/media/chain/route-en.svg" width="100%" alt="Materials → refining → components → assembly → transport → retail → use → recovery. Recovered material can become a new input after verification.">
 </picture>
 
-Open the HTML file in a browser. Select any stage, inspect a source and try **Test a change**. The map draws on 37 primary records available for this research on 12 December 2026. It combines different programs, products, markets and years. Every individual shipment remains unverified. The order examples are fictional and evaluated separately.
+Select any stage, inspect a source and try **Order details**. The map draws on 37 primary records available for this research on 12 December 2026. It combines different programs, products, markets and years. Every individual shipment remains unverified. The order examples are fictional and evaluated separately.
 
 ## One box, two decisions
 
@@ -49,7 +49,7 @@ The [review model](../../cases/chain/policy.json) starts from declared commitmen
 
 ## 追溯一支手機
 
-下載[互動地圖](../../runs/chain/phone.html?raw=true)後，用瀏覽器開啟並選擇「繁體中文」。點選階段可查買賣關係、資料來源、缺口和受影響的承諾。圖中不同年份、地區與計畫的公開紀錄無法證明個別手機的完整供應鏈。
+開啟[決策摘要](https://andydrewie.github.io/world-standards-engine/?lang=zh-Hant)並選擇「手機供應鏈」，或[下載離線版](../../runs/chain/phone.html?raw=true)。點選階段可查買賣關係、資料來源、缺口和受影響的承諾。圖中不同年份、地區與計畫的公開紀錄無法證明個別手機的完整供應鏈。
 
 Apple 的美國版 iPhone 17 零售包裝重量計算排除黏著劑，但受管制物質規格仍涵蓋黏著劑。適用該版規格的供應商在認可後變更須事先取得書面同意。即使纖維重量不變，也須重新審查配方、測試與許可。
 

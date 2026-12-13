@@ -196,6 +196,8 @@ p.next {margin-top:15px}
 #intro h2{font-size:clamp(2rem,3vw,2.7rem)}
 .brief-header,.brief-grid,.switchbar,.brief-tools,.conclusions{display:flex;align-items:center;gap:16px}
 .brief-header{justify-content:space-between;flex-wrap:wrap;gap:5px 24px}
+#start-local{font-size:.93rem;font-weight:650;padding:5px 0}
+@media print{#start-local{display:none}}
 .brief-detail{color:var(--fade);margin-bottom:20px}
 .switchbar{flex-wrap:wrap;margin:20px 0 18px;font-weight:650;font-size:.94rem}
 .switchbar .meta{font-weight:400}

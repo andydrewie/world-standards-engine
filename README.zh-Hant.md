@@ -4,7 +4,7 @@
 
 輸入提案、相關承諾及附日期的佐證。主管先讀一頁摘要，團隊知道下一步由誰負責，稽核人員可追溯判讀依據，代理程式可重算結果。
 
-[**試用決策摘要**](runs/chain/phone.html?raw=true) · [本機執行](#本機執行) · [代理程式指南](docs/EXECUTIVE.md#使用方式) · [English](README.md)
+[**試用決策摘要**](https://andydrewie.github.io/world-standards-engine/?lang=zh-Hant) · [本機執行](#本機執行) · [代理程式指南](docs/EXECUTIVE.md#使用方式) · [English](README.md)
 
 **取得認可後，可以更換黏著劑嗎？** 這筆虛構訂單的 A2 已通過測試，但買方同意書只涵蓋 A1。**維持使用 A1，請客戶主管取得買方對 A2 的書面同意。**
 
@@ -13,7 +13,7 @@
   <img src="docs/media/executive/summary-zh.svg" width="100%" alt="虛構訂單的 16 項檢查中有 15 項具備佐證。只有舊同意書時仍待確認。若買方拒絕，雖然同為 15 項，提案卻不通過。取得新書面同意後，16 項均有佐證，可送人工審查，生產仍須另行核准。">
 </picture>
 
-**同樣是 16 項中有 15 項具備佐證，下一步取決於缺的那一項。** 下載 HTML 檔案，以瀏覽器開啟，切換至繁體中文。切換買方回覆、查閱[條款](research/chain/product.md)，再列印摘要或匯出[工作清單與佐證索引](runs/chain/brief.json)。下載檔提供預先計算的案例，輸入新資料請在本機執行。
+**同樣是 16 項中有 15 項具備佐證，下一步取決於缺的那一項。** 切換買方回覆、查閱[條款](research/chain/product.md)，再列印摘要或匯出[工作清單與佐證索引](runs/chain/brief.json)。網站提供預先計算的案例，輸入新資料請在本機執行。
 
 ## 什麼條件下值得接單？
 
@@ -66,9 +66,9 @@
   <img src="docs/media/chain/route-zh.svg" width="100%" alt="示意路徑從原料、精煉、零組件、組裝到運輸、零售、使用與回收。各段移交均須有獨立佐證。">
 </picture>
 
-[**探索供應鏈研究 →**](research/chain/README.md) · [下載互動地圖](runs/chain/phone.html?raw=true) · [在本機審查自己的訂單](http://127.0.0.1:8765/chain.html?lang=zh-Hant)
+[**探索供應鏈研究 →**](research/chain/README.md) · [下載離線版](runs/chain/phone.html?raw=true) · [在本機審查自己的訂單](http://127.0.0.1:8765/chain.html?lang=zh-Hant)
 
-用瀏覽器開啟下載的 HTML 檔。選擇階段，檢視來源與缺口，再試著更換加工廠、改走空運或撤回佐證。[匯出工作清單](runs/chain/actions.json)可查受影響的承諾、負責角色與待補佐證。[檯燈訂單](research/chain/transfer/README.md)另示範相同審查方法如何用於其他產品。圖中各計畫及年份不同，無法追溯個別裝置。
+在決策摘要中點選「手機供應鏈」，選擇階段，檢視來源與缺口，再試著更換加工廠、改走空運或撤回佐證。[匯出工作清單](runs/chain/actions.json)可查受影響的承諾、負責角色與待補佐證。[檯燈訂單](research/chain/transfer/README.md)另示範相同審查方法如何用於其他產品。圖中各計畫及年份不同，無法追溯個別裝置。
 
 [台積公司公開列出 Apple、NVIDIA、AMD、Broadcom 和 Qualcomm 等客戶](research/decision/network/foundry.md)，也對設備、材料和供應商另訂條件。要求下一層供應商配合前，要先核對具體條款及適用的工作範圍。
 
@@ -103,7 +103,7 @@
 
 [Lean 證據解析器](engine/Wse/BoardEvidence.lean) 依截止日選取當時最新紀錄，核對範圍並保留衝突。[形式證明](engine/Wse/BoardProofs.lean#L106-L115) 說明為何較晚登錄的事件不會改變先前判定。[決策評估器](engine/Wse/Semantics.lean) 執行選定規則。Python 負責資料對應、版本比較及條件式成本試算。適用性、來源品質與核准權限仍須由人確認。
 
-[申報工作區](docs/SCOPE.md) 可匯入經驗證的 xBRL-JSON 聲明，與原始文件段落比對，匯出審閱封包及經驗證的 XBRL 報告。設備測試和合約保留原始來源。[線上範疇一範例](https://andydrewie.github.io/world-standards-engine/) · [XBRL 格式](adapters/scope_xbrl/README.md)
+[申報工作區](docs/SCOPE.md) 可匯入經驗證的 xBRL-JSON 聲明，與原始文件段落比對，匯出審閱封包及經驗證的 XBRL 報告。設備測試和合約保留原始來源。[線上範疇一範例](https://andydrewie.github.io/world-standards-engine/scope/?lang=zh-Hant) · [XBRL 格式](adapters/scope_xbrl/README.md)
 
 ## 探索其他決策
 

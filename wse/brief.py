@@ -127,13 +127,13 @@ def project(context, previous=None):
     owner = lead["owner"] if lead else ["Decision owner", "決策負責人"]
     step = (next(c.get("nextStep", lead["ask"]) for c in checks if c["id"] == lead["id"])
             if lead else HUMAN)
-    alternative = context["fallback"]
+    alternative, watch = context["fallback"], context["watch"]
     if lead and lead["id"] == "consent" and lead["fit"] == "wrong-scope":
         step = ["Confirm the buyer’s written consent covers this exact change before proceeding.",
                 "進行前請確認買方書面同意涵蓋本次變更。"]
     if lead and lead["id"] == "consent" and lead["state"] == "no":
-        step = ["Keep the approved configuration. Escalate any revised proposal for new consent.",
-                "維持已核准的組態。修訂提案須另行取得同意。"]
+        step = ["Hold this change. Seek new consent for any revised proposal.",
+                "暫緩本次變更。修訂提案須另行取得同意。"]
     if context["workflow"] == "supply" and lead:
         choices = [context["commitments"][p]["alternative"] for p in lead["affects"]]
         alternative = next((context["commitments"][p]["alternative"]
@@ -141,9 +141,23 @@ def project(context, previous=None):
         if lead["id"] == "terms":
             alternative = ["Pause the commitment until the buyer confirms coverage.",
                            "確認買方條款的適用範圍前，暫緩承諾。"]
-    if context.get("adhesiveOnly") and lead and lead["id"] != "terms":
-        alternative = ["Keep the qualified adhesive in production pending approval.",
-                       "核准前繼續使用已認可的黏著劑。"]
+        # The proposed change can be unrelated to the finding that stops it.
+        # Keep the compact, consent-specific wording only for a single consent gap.
+        if context.get("adhesiveOnly") and lead["id"] == "consent" and len(tasks) == 1:
+            alternative = ["Defer the switch. Keep the original adhesive within its approved scope.",
+                           "暫緩更換，原黏著劑僅限於既有核准範圍。"]
+        else:
+            first = sorted(tasks, key=_priority)[:2]
+            en = " and ".join(t["name"][0] for t in first)
+            zh = "、".join(t["name"][1] for t in first)
+            watch = [f"Reassess when the scope or evidence changes for {en}.",
+                     f"「{zh}」的範圍或佐證變更時須重審。"]
+            if len(tasks) > len(first):
+                watch = [watch[0] + " Check the full work list for other triggers.",
+                         watch[1] + "其餘重審條件請見完整工作清單。"]
+            if lead["id"] == "consent":
+                alternative = ["Defer the change. Resolve every open condition before reconsidering it.",
+                               "暫緩變更，處理所有未決條件後再評估。"]
     if historical:
         headline = ["Historical result only", "僅供歷史回顧"]
         step, owner = HISTORICAL, ["Decision owner", "決策負責人"]
@@ -155,9 +169,9 @@ def project(context, previous=None):
         c["id"]: dict(name=c["name"], required=True, evaluation=c["state"]) for c in checks}
     view = {k: context[k] for k in ("workflow", "policy", "policyHash", "assessment", "cutoff",
                                       "date", "subject", "question", "status", "requiredStatus",
-                                      "excludedCount", "watch", "consequence", "economics", "outside")}
+                                      "excludedCount", "consequence", "economics", "outside")}
     routing = {"yes": "human-review", "no": "hold-proposal", "open": "seek-evidence"}
-    view.update(handoff="reassess" if historical else routing[answer],
+    view.update(watch=watch, handoff="reassess" if historical else routing[answer],
                 proposalDelta=context.get("proposalDelta"), version=VERSION, languages=["en", "zh-Hant"], previous=previous["assessment"] if previous else None,
                 answer=answer, requiredAnswer=required, historicalOnly=historical,
                 headline=headline, reason=why, owner=owner, primary=lead["id"] if lead else None, nextStep=step,

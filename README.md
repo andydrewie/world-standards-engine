@@ -4,7 +4,7 @@
 
 Give WSE a proposal, the commitments it affects and dated evidence. Executives get a one-page brief. Teams get the next action and who owns it. Auditors can trace the finding. Agents can replay it.
 
-[**Try the decision brief**](runs/chain/phone.html?raw=true) · [Run locally](#run-the-engine) · [Agent guide](docs/EXECUTIVE.md) · [繁體中文](README.zh-Hant.md)
+[**Try the decision brief**](https://andydrewie.github.io/world-standards-engine/) · [Run locally](#run-the-engine) · [Agent guide](docs/EXECUTIVE.md) · [繁體中文](README.zh-Hant.md)
 
 **Can we switch adhesives after qualification?** In this fictional order, A2 passed testing. The buyer’s letter covers A1. **Keep A1.** Have the account lead obtain written consent for A2.
 
@@ -13,7 +13,7 @@ Give WSE a proposal, the commitments it affects and dated evidence. Executives g
   <img src="docs/media/executive/summary-en.svg" width="100%" alt="A fictional order with 15 of 16 checks supported. Old consent leaves the proposal open. An explicit refusal stops it at exactly the same count. Written consent supports all 16 checks and permits handoff for human review only.">
 </picture>
 
-**15 of 16 tells you how much has support. The missing answer decides what to do.** Save the HTML file and open it in a browser. Switch the buyer’s reply, inspect the [requirement](research/chain/product.md), then print the brief or export the [work list and evidence index](runs/chain/brief.json). The download contains prepared cases. New inputs run locally.
+**An old approval and an explicit refusal both leave 15 of 16 checks supported.** Switch the buyer’s response to see why the next action changes. Inspect the [requirement](research/chain/product.md), print the brief or export the [work list and evidence index](runs/chain/brief.json). The site uses prepared examples. New inputs run locally.
 
 ## What would make the order worthwhile?
 
@@ -36,7 +36,7 @@ With Python 3.12, Bash and [Elan](https://lean-lang.org/install/), run this from
 ./scripts/review --decision
 ~~~
 
-Open the [supply order](http://127.0.0.1:8765/chain.html) and select **Order details → New review**. Or replay a saved review without a browser with this independent command.
+Open the [supply order](http://127.0.0.1:8765/chain.html) and select **Order details → New review**. To replay a saved review without starting the server, run the following command.
 
 ~~~sh
 ./scripts/review --brief supply runs/chain/change.json --view executive --format text
@@ -66,9 +66,9 @@ Each workflow uses a specific set of checks and dated references. Your team conf
   <img src="docs/media/chain/route-en.svg" width="100%" alt="A possible phone supply chain, from material origin and refining to components, assembly, freight, retail, use and recovery. Each transfer needs its own evidence.">
 </picture>
 
-[**Explore the illustrated research →**](research/chain/README.md) · [Download the interactive map](runs/chain/phone.html?raw=true) · [Review your own supply order locally](http://127.0.0.1:8765/chain.html)
+[**Explore the illustrated research →**](research/chain/README.md) · [Download the offline reader](runs/chain/phone.html?raw=true) · [Review your own supply order locally](http://127.0.0.1:8765/chain.html)
 
-Open the downloaded HTML in a browser. Choose a stage to see the evidence and missing links. Then switch processors, change freight or withdraw a record in a fictional order. [Export the next actions](runs/chain/actions.json) with affected promises, responsible roles and evidence requests. A separate [desk lamp order](research/chain/transfer/README.md) shows how the same checks work for a different product. The map spans different programs and years. No individual device is traced.
+Choose **Follow a phone** on the decision brief, then select a stage to see the evidence and missing links. Then switch processors, change freight or withdraw a record in a fictional order. [Export the next actions](runs/chain/actions.json) with affected promises, responsible roles and evidence requests. A separate [desk lamp order](research/chain/transfer/README.md) shows how the same checks work for a different product. The map spans different programs and years. No individual device is traced.
 
 [TSMC names Apple, NVIDIA, AMD, Broadcom and Qualcomm as customers](research/decision/network/foundry.md). It sets its own requirements for equipment, materials and suppliers. Trace which requirement reaches which activity before passing it down to another supplier.
 
@@ -103,7 +103,7 @@ After setup, run the dated equipment ledger. Add `--trace` for the evidence refe
 
 **Why the same review can be checked again.** The [Lean evidence resolver](engine/Wse/BoardEvidence.lean) selects the latest records known on each date, checks their scope and preserves disagreement. A [proof](engine/Wse/BoardProofs.lean#L106-L115) shows why later observations leave the earlier finding intact. The [decision evaluator](engine/Wse/Semantics.lean) applies the selected rules. Python binds the records, compares revisions and computes conditional costs. The proof covers the modeled behavior. People still establish applicability, source quality and authority.
 
-**Where XBRL fits.** The [reporting workspace](docs/SCOPE.md) imports a validated xBRL-JSON claim and compares it with passages in native documents. It exports a review packet and a validated reporting projection. Equipment tests and contracts retain their own references. [Try the published Scope 1 example](https://andydrewie.github.io/world-standards-engine/) · [XBRL profile](adapters/scope_xbrl/README.md)
+**Where XBRL fits.** The [reporting workspace](docs/SCOPE.md) imports a validated xBRL-JSON claim and compares it with passages in native documents. It exports a review packet and a validated reporting projection. Equipment tests and contracts retain their own references. [Try the published Scope 1 example](https://andydrewie.github.io/world-standards-engine/scope/) · [XBRL profile](adapters/scope_xbrl/README.md)
 
 ## Explore other decisions
 

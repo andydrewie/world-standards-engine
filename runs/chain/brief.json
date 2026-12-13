@@ -21,10 +21,6 @@
   "status": "blocked-under-assessed-rules",
   "requiredStatus": "blocked-under-assessed-rules",
   "excludedCount": 0,
-  "watch": [
-    "Recheck if the formulation, production line or buyer consent changes.",
-    "配方、產線或買方同意範圍變動時須重審。"
-  ],
   "consequence": [
     "The fiber calculation still holds. It excludes the adhesive from the measured weight.",
     "纖維重量計算仍成立。該計算排除黏著劑重量。"
@@ -42,6 +38,10 @@
   "outside": [
     "equipment",
     "returns"
+  ],
+  "watch": [
+    "Recheck if the formulation, production line or buyer consent changes.",
+    "配方、產線或買方同意範圍變動時須重審。"
   ],
   "handoff": "hold-proposal",
   "proposalDelta": {
@@ -73,12 +73,12 @@
   ],
   "primary": "consent",
   "nextStep": [
-    "Keep the approved configuration. Escalate any revised proposal for new consent.",
-    "維持已核准的組態。修訂提案須另行取得同意。"
+    "Hold this change. Seek new consent for any revised proposal.",
+    "暫緩本次變更。修訂提案須另行取得同意。"
   ],
   "fallback": [
-    "Keep the qualified adhesive in production pending approval.",
-    "核准前繼續使用已認可的黏著劑。"
+    "Defer the switch. Keep the original adhesive within its approved scope.",
+    "暫緩更換，原黏著劑僅限於既有核准範圍。"
   ],
   "support": {
     "supported": 15,
@@ -585,5 +585,5 @@
     "human-authorization-required",
     "no-decision-quality-or-probability-score"
   ],
-  "digest": "9c0d46873af26b248970e5927db7e1a2d1073d3d9894e04ccfba406c3736cc5d"
+  "digest": "603e0f6a482edbdecfa2e1f0ae92d242f85a68a8b9ef9b2808eaec2cbc122823"
 }

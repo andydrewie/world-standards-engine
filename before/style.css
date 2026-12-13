@@ -11,7 +11,8 @@
   color: var(--paper);
 }
 * { box-sizing: border-box }
-[hidden], html[lang=en] .script[lang=zh-Hant], html[lang=zh-Hant] .script[lang=en] { display: none }
+[hidden], html[lang=en] .script[lang=zh-Hant], html[lang=zh-Hant] .script[lang=en],
+html[data-audio=cmn] .script[lang=zh-Hant] { display: none }
 body { margin: 0 auto; width: min(92%, 83rem); padding-bottom: 2rem }
 h1, h2, h3, p { margin: 0 }
 a, button, summary {
@@ -24,7 +25,7 @@ a, button, summary {
 a, button { display: inline-flex; align-items: center; text-decoration: none }
 a:hover, summary:hover, button:hover { color: white; text-decoration: underline; text-underline-offset: .28em }
 :focus-visible { outline: 3px solid var(--brass); outline-offset: 4px }
-header, .heading, .tools, footer, .formats { display: flex; align-items: center; flex-wrap: wrap }
+header, .heading, .tools, footer, .formats, .audio, #controls:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap }
 header, .heading { justify-content: space-between }
 header { border-bottom: 1px solid var(--rule); padding-block: .66rem; gap: 0 .9rem }
 #home { gap: .6rem; font: 600 1.24rem/1.1 var(--title); color: var(--paper); letter-spacing: -.02em }
@@ -34,18 +35,24 @@ header { border-bottom: 1px solid var(--rule); padding-block: .66rem; gap: 0 .9r
 .mark i:last-child { height: 17px }
 .theater {
   width: 100%;
-  max-width: max(42rem, calc((100svh - 15rem) * 1.77778));
-  margin: clamp(1rem, 3svh, 2rem) auto 0;
+  max-width: max(39rem, calc((100svh - 16rem) * 1.77778));
+  margin: clamp(.9rem, 2svh, 1.5rem) auto 0;
+  container-type: inline-size;
 }
-.heading { gap: .5rem 1rem; margin-bottom: clamp(.8rem, 2.2svh, 1.5rem) }
+.heading { gap: .5rem 1rem; margin-bottom: clamp(.75rem, 1.8svh, 1.5rem) }
 h1, h2 { font: 400 clamp(2.1rem, 4.4vw, 4rem)/1.04 var(--title); letter-spacing: -.035em; text-wrap: balance }
+h1 { font-size: clamp(2rem, 5.4cqw, 4rem) }
 h1 em { color: var(--brass) }
+#tagline { font-size: clamp(.9rem, 1.5cqw, 1.1rem); margin-top: .32rem; color: #d2dfdc }
 h2 { font-size: clamp(2rem, 3.6vw, 3.3rem) }
 :lang(zh-Hant) :is(h1,h2) { font-weight: 550; letter-spacing: .04em; line-height: 1.16 }
 :lang(zh-Hant) h1 em { font-style: normal }
-.formats { gap: clamp(.9rem, 1.8vw, 1.6rem) }
+#controls { gap: clamp(.8rem, 2cqw, 1.6rem) }
+.formats, .audio { gap: clamp(.75rem, 1.3cqw, 1rem) }
+.audio svg { color: var(--muted) }
+.formats { padding-left: clamp(.8rem, 2cqw, 1.6rem); border-left: 1px solid var(--rule) }
 button { padding: 0 .1rem; background: transparent; border: 0; border-bottom: 2px solid transparent; color: var(--muted); gap: .52rem }
-button::before { content: ""; width: 20px; height: 11px; border: 1.5px solid currentColor; border-radius: 2px }
+.formats button::before { content: ""; width: 20px; height: 11px; border: 1.5px solid currentColor; border-radius: 2px }
 #portrait::before { width: 11px; height: 20px }
 button[aria-pressed=true] { color: var(--brass); border-color: currentColor }
 video { display: block; width: 100%; aspect-ratio: 16/9; background: #000; box-shadow: 0 1rem 2rem #0003 }
@@ -53,7 +60,7 @@ video:fullscreen { width: 100%; height: 100%; object-fit: contain }
 [data-aspect=portrait] .theater { max-width: 55rem }
 [data-aspect=portrait] .screen {
   width: min(100%, 24rem);
-  width: min(100%, max(15rem, calc((100svh - 15rem) * .5625)));
+  width: min(100%, max(15rem, calc((100svh - 16rem) * .5625)));
   margin-inline: auto;
 }
 [data-aspect=portrait] video { aspect-ratio: 9/16 }
@@ -64,8 +71,8 @@ video:fullscreen { width: 100%; height: 100%; object-fit: contain }
 article, details, footer { max-width: 65rem; margin-inline: auto; border-top: 1px solid var(--rule) }
 article { display: grid; grid-template-columns: 4fr 5fr; gap: clamp(2rem, 7vw, 7rem); padding-block: clamp(2rem, 6vw, 5rem) }
 .eyebrow { text-transform: uppercase; font: 600 .75rem/1.55 system-ui,sans-serif; letter-spacing: .14em; color: var(--brass); margin-bottom: 1rem }
-.copy, .script { color: #ccdad7; font-size: 1.06rem }
-.copy p + p, .script p + p { margin-top: 1rem }
+.copy, .script, #transcript-cmn { color: #ccdad7; font-size: 1.06rem }
+.copy p + p, .script p + p, #transcript-cmn p + p { margin-top: 1rem }
 #evidence { margin-top: .75rem; font-size: 1rem; min-height: 42px }
 .note { color: var(--muted); font-size: .91rem }
 details { padding-block: .5rem }
@@ -73,13 +80,25 @@ summary { color: var(--paper); list-style: none; display: flex; gap: .75rem; jus
 summary::-webkit-details-marker { display: none }
 summary::after { content: "+"; color: var(--brass); font-size: 1.35rem }
 details[open] summary::after { content: "−" }
-.script { max-width: 64ch; padding-block: 1rem 2rem }
+.script, #transcript-cmn { max-width: 64ch; padding-block: 1rem 2rem }
 .files { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; padding-block: 1rem }
 .files section > a { display: flex; width: fit-content }
 h3 { font-size: 1rem; margin-bottom: .65rem }
+.parallel { display: none }
+html[lang=en][data-audio=cmn] .parallel { display: block }
+h4 { font-size: .85rem; margin: 1rem 0 .1rem; color: var(--muted) }
 footer { gap: 0 1.4rem; padding-top: .5rem }
 #one-change { margin-right: auto }
 footer a { font-size: .9rem }
+@container (max-width: 48rem) {
+  .formats { gap: .2rem }
+  .formats button { justify-content: center; width: 44px }
+  .formats span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+}
+@container (max-width: 38.99rem) {
+  .lead { width: 100%; text-align: center }
+  .heading { justify-content: center }
+}
 @media (max-width: 53rem) {
   article { grid-template-columns: 1fr; gap: 1.2rem }
   h2 { max-width: 25ch }
@@ -93,22 +112,24 @@ footer a { font-size: .9rem }
   header { padding-block: .28rem }
   #home { font-size: 1.13rem; gap: .4rem }
   #language { font-size: .88rem }
-  .theater { margin-top: .75rem }
+  .theater { margin-top: .6rem }
   h1 { width: 100%; text-align: center; font-size: clamp(1.8rem, 8vw, 2.6rem) }
-  .heading { margin-bottom: .65rem; justify-content: center }
-  .formats { justify-content: center; gap: 1.5rem }
-  .formats button { font-size: .9rem }
-  [data-aspect=portrait] .screen { width: min(100%, max(14.4rem, calc((100svh - 13rem) * .5625))) }
+  .heading { margin-bottom: .6rem; justify-content: center }
+  #tagline { font-size: .88rem; margin-top: .2rem }
+  .audio button { font-size: .9rem; min-width: 44px; justify-content: center }
+  [data-aspect=portrait] .screen { width: min(100%, max(13rem, calc((100svh - 14rem) * .5625))) }
   .tools { padding-top: .8rem; gap: 0 .95rem }
   .tools a { font-size: .83rem }
   #context { font-size: .82rem }
-  .copy, .script { font-size: 1rem }
+  .copy, .script, #transcript-cmn { font-size: 1rem }
   footer { gap: 0 1rem }
   #one-change { width: 100% }
 }
 @media (max-width: 22rem) {
   #home { font-size: 1rem }
   .mark { display: none }
+  .audio { gap: .55rem }
+  .audio button { font-size: .82rem }
   .tools { gap: 0 .6rem }
   .tools a { font-size: .77rem }
 }

@@ -35,8 +35,11 @@ def camera(cache,stem,start,shots):
             if dec.stdout.read() or dec.wait(): raise ValueError(src)
 
 
-def segment(work,cache,stem,kind):
-    start,end,shots=EDITS[kind]
+def segment(work,cache,stem,kind, *, edit=None, caption_frames=None):
+    start,end,shots=edit if edit is not None else EDITS[kind]
+    span = end-start if caption_frames is None else caption_frames
+    if not 0 < span <= end-start:
+        raise ValueError("Caption interval exceeds clean scene")
     w,h=SIZES[stem]
     out=work/kind
     out.mkdir(exist_ok=True)
@@ -65,10 +68,10 @@ def segment(work,cache,stem,kind):
             part=ass.with_suffix(".part.mp4")
             run("-threads","2","-i",clean,"-vf",
                 f"setpts=PTS+{start}*512,ass={ass},setpts=PTS-STARTPTS,"+matrix,
-                *options,"-r","30","-threads","3","-crf","19",part)
-            inspect(part,end-start)
+                *options,"-frames:v",str(span),"-r","30","-threads","3","-crf","19",part)
+            inspect(part,span)
             part.rename(movie)
-        inspect(movie,end-start)
+        inspect(movie,span)
         print(kind,movie.name,flush=True)
 
 

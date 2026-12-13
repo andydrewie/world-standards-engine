@@ -69,16 +69,16 @@ def encode(cache, name, language, work):
     return clip
 
 
-def splice(src, clip, dest, temp):
+def splice(src, clip, dest, temp, *, start=START, end=END):
     profile, original = inspect(src, LENGTH)
-    replacement, insert = inspect(clip, END-START)
+    replacement, insert = inspect(clip, end-start)
     if replacement != profile:
         raise ValueError("H.264 parameter sets differ for "+src.name)
     head, tail = temp/"opening.mp4", temp/"return.mp4"
-    run("-i",src,"-frames:v",str(START),"-an","-c:v","copy",head)
-    run("-ss","31.5","-i",src,"-an","-c:v","copy",tail)
+    run("-i",src,"-frames:v",str(start),"-an","-c:v","copy",head)
+    run("-ss",str(end/RATE),"-i",src,"-an","-c:v","copy",tail)
     edit = temp/"join.ffconcat"
-    edit.write_text(f"ffconcat version 1.0\nfile opening.mp4\nduration 19\nfile '{clip}'\nduration 12.5\nfile return.mp4\n")
+    edit.write_text(f"ffconcat version 1.0\nfile opening.mp4\nduration {start/RATE:.9f}\nfile '{clip}'\nduration {(end-start)/RATE:.9f}\nfile return.mp4\n")
     result = temp/"full.mp4"
     run("-auto_convert","0","-safe","0","-f","concat","-i",edit,"-i",src,
         "-map","0:v","-map","1:a","-c","copy","-movflags","+faststart",result)
@@ -86,7 +86,7 @@ def splice(src, clip, dest, temp):
     def audio(path):
         return subprocess.check_output(["ffmpeg","-v","error","-i",path,"-map","0:a",
                                         "-c","copy","-f","hash","-hash","sha256","-"])
-    if (final_profile != profile or actual != original[:START]+insert+original[END:]
+    if (final_profile != profile or actual != original[:start]+insert+original[end:]
             or audio(result) != audio(src)):
         raise ValueError("Unexpected change to picture or sound in "+src.name)
     result.rename(dest)

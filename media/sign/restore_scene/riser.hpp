@@ -53,7 +53,7 @@ void jacks(LiftSample pos,double floor,double lower) {
 // Local time zero is the title change at 39.800 s. Positive Y is screen up.
 void liftReview(double t,bool tall,bool alt) {
     double lift=smooth(-.93,-.105,t), retract=smooth(-.525,-.08,t);
-    double reveal=smooth(-.575,-.052,t), ready=smooth(-.93,-.568,t);
+    double ready=smooth(-.93,-.568,t);
     double view=smooth(-.865,-.034,t), returnRails=smooth(3.79,4.62,t);
     double filing=smooth(2.18,4.47,t);
     double clock=mix((8.3+t)*.31+2,.198*t+.7*smooth(.77,1.95,t),smooth(-.90,.305,t));
@@ -72,10 +72,8 @@ void liftReview(double t,bool tall,bool alt) {
         stage(bar,{0,3.875*lift,.95-2.74*retract},1,0,-1.45*retract);
     }
 
-    // The lower shutter separates at the brass seam. A pair of telescoping
-    // guides with captive shoes is exposed behind it.
+    // Keep the two guide rails visible as the drum turns.
     double aperture=ready*(1-returnRails);
-    double gap=4.93*reveal;
     for (int s:{-1,1}) {
         double x=4.36*s;
         if(aperture>.001){
@@ -86,26 +84,6 @@ void liftReview(double t,bool tall,bool alt) {
             for(int k=0;k<20;k++) {
                 double j=.136+k*.276;
                 if(j<h)box({x+.097*s,ledge+j,-.16},{.16,.05,.088},metal);
-            }
-        }
-        // The shutters unroll from the existing brass seam. Their centre
-        // edges part on rack guides. Fins disappear into the side pockets.
-        if(ready>0 && reveal<1) {
-            double width=4.93-gap;
-            double depth=2.78*ready, bottomY=-1.77-.57*ready;
-            double cy=bottomY+depth*.5, cx=s*(gap+width*.5);
-            frame({cx,cy,.07},{width,depth,.124},.041,shell);
-            for(int k:{-1,1})
-                box({cx,cy+k*.466*depth,.144},{width,.043,.026},metal);
-            for(int k=0;k<16;k++) {
-                double rail=.312+k*.303;
-                if(rail<width-.07) box({s*(gap+rail),cy,.137},{.108,.79*depth,.031},ink);
-            }
-            if(width>.018){
-                double xMid=s*(gap+min(.066,width*.5));
-                box({xMid,cy,.188},{min(.094,width*.81),depth,.099},metal);
-                if (width>.47 && depth>.5)
-                    for(int k:{-1,1})washer({s*(gap+.266),cy+k*depth*.330,.172},.093,clock);
             }
         }
     }

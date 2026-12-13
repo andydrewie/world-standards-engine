@@ -17,7 +17,9 @@ Give WSE a proposal, the commitments it affects and dated evidence. Executives g
 
 <a href="https://andydrewie.github.io/world-standards-engine/before/"><img src="media/before/posters/landscape.jpg" alt="Before You Say Yes. A gold pen hovers over a factory rising from a proposal." width="560"><br><strong>Watch Before You Say Yes · 59.4 seconds</strong></a>
 
-The estimate falls. The buyer approved an earlier revision. Would you sign the budget? [Replay the fictional decision](media/before/truth/README.md) · [Watch One Change, the workflow demonstration](https://andydrewie.github.io/world-standards-engine/film/)
+**Spot the compliance gap in 15 seconds.** The estimate falls. The buyer approved an earlier revision. Would you sign the budget?
+
+[國語旁白・繁體字幕](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant&audio=cmn) · [Replay the fictional decision](media/before/truth/README.md) · [Watch One Change, the workflow demonstration](https://andydrewie.github.io/world-standards-engine/film/)
 
 ## What would make the order worthwhile?
 

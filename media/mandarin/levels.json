@@ -1,0 +1,38 @@
+{
+  "rate_Hz": 48000,
+  "frames_per_channel": 2851200,
+  "seconds": 59.4,
+  "intentional_silence_s": [
+    12.3,
+    12.785
+  ],
+  "meter": "FFmpeg loudnorm input, native channel counts",
+  "voice": {
+    "pcm_s16le_sha256": "3c0ba285c3f3aa8c6a0cac6487e95a64b4c01b44af59f0e9589af5d686e908e8",
+    "channels": 1,
+    "integrated_LUFS": -20.62,
+    "true_peak_dBTP": -5.17,
+    "loudness_range_LU": 2.7
+  },
+  "music": {
+    "pcm_s16le_sha256": "9fe3c8d7f49f3e2de810374ebab9f069ee8cdf92e2229feddfe5f8861b856333",
+    "channels": 2,
+    "integrated_LUFS": -25.0,
+    "true_peak_dBTP": -11.28,
+    "loudness_range_LU": 6.5
+  },
+  "foley": {
+    "pcm_s16le_sha256": "3ffbb1fff81541df22773f1c8afc5793ba888326530fc646254f61a0a8f1661b",
+    "channels": 2,
+    "integrated_LUFS": -29.47,
+    "true_peak_dBTP": -9.91,
+    "loudness_range_LU": 8.3
+  },
+  "mix": {
+    "pcm_s16le_sha256": "194e261658b96ba28f5d11feb2b4df3f643888d6f0b16c57897f4a1cf43955c9",
+    "channels": 2,
+    "integrated_LUFS": -16.03,
+    "true_peak_dBTP": -2.0,
+    "loudness_range_LU": 2.1
+  }
+}

@@ -1,0 +1,416 @@
+{
+  "version": "supply-review/1",
+  "policy": "1774d9027a077b41eab01f0d2484e5b370ce67ba60d70cf0c402f5603952415d",
+  "case": {
+    "entity": "example:works",
+    "buyer": "example:retailer",
+    "item": "Handset 9 · 256 GB",
+    "site": "TW-41",
+    "market": "US · retail program A",
+    "order": "RFQ 21",
+    "terms": "Fictional contract 6 · qualified line · Apple specifications by analogy",
+    "date": "2027-02-15",
+    "commitments": [
+      "material",
+      "delivery",
+      "footprint",
+      "fiber"
+    ],
+    "current": {
+      "feed": "Recycled cobalt lot L8",
+      "processor": "Processor P1",
+      "equipment": "Line 7",
+      "pack": "US carton v1",
+      "adhesive": "A1",
+      "route": "Ocean 7",
+      "service": "US return program v1"
+    },
+    "example": true
+  },
+  "steps": [
+    {
+      "input": {
+        "proposal": {
+          "feed": "Recycled cobalt lot L8",
+          "processor": "Processor P1",
+          "equipment": "Line 7",
+          "pack": "US carton v1",
+          "adhesive": "A1",
+          "route": "Ocean 7",
+          "service": "US return program v1"
+        },
+        "cutoff": "2027-01-04",
+        "mode": "auto",
+        "extra": [],
+        "freight": {
+          "massKg": "1000",
+          "currency": "USD",
+          "basis": "Illustrative well-to-wheel CO2e for transport legs only. No additional aviation multiplier.",
+          "current": {
+            "days": 24,
+            "cost": "900",
+            "legs": [
+              {
+                "mode": "road",
+                "km": "150",
+                "intensity": "100"
+              },
+              {
+                "mode": "sea",
+                "km": "10000",
+                "intensity": "20"
+              },
+              {
+                "mode": "road",
+                "km": "50",
+                "intensity": "100"
+              }
+            ]
+          },
+          "proposal": {
+            "days": 24,
+            "cost": "900",
+            "legs": [
+              {
+                "mode": "road",
+                "km": "150",
+                "intensity": "100"
+              },
+              {
+                "mode": "sea",
+                "km": "10000",
+                "intensity": "20"
+              },
+              {
+                "mode": "road",
+                "km": "50",
+                "intensity": "100"
+              }
+            ]
+          }
+        },
+        "add": [
+          {
+            "check": "terms",
+            "state": "yes",
+            "recorded": "2027-01-04",
+            "ref": "Fictional · terms review · 2027-01-04"
+          },
+          {
+            "check": "origin",
+            "state": "yes",
+            "recorded": "2027-01-04",
+            "ref": "Fictional · origin review · 2027-01-04"
+          },
+          {
+            "check": "processor",
+            "state": "yes",
+            "recorded": "2027-01-04",
+            "ref": "Fictional · processor review · 2027-01-04"
+          },
+          {
+            "check": "part",
+            "state": "yes",
+            "recorded": "2027-01-04",
+            "ref": "Fictional · part review · 2027-01-04"
+          },
+          {
+            "check": "power",
+            "state": "yes",
+            "recorded": "2027-01-04",
+            "ref": "Fictional · power review · 2027-01-04"
+          },
+          {
+            "check": "pack",
+            "state": "yes",
+            "recorded": "2027-01-04",
+            "ref": "Fictional · pack review · 2027-01-04"
+          },
+          {
+            "check": "formula",
+            "state": "yes",
+            "recorded": "2027-01-04",
+            "ref": "Fictional · formula review · 2027-01-04"
+          },
+          {
+            "check": "notice",
+            "state": "yes",
+            "recorded": "2027-01-04",
+            "ref": "Fictional · notice review · 2027-01-04"
+          },
+          {
+            "check": "test",
+            "state": "yes",
+            "recorded": "2027-01-04",
+            "ref": "Fictional · test review · 2027-01-04"
+          },
+          {
+            "check": "consent",
+            "state": "yes",
+            "recorded": "2027-01-04",
+            "ref": "Fictional · consent review · 2027-01-04"
+          },
+          {
+            "check": "lane",
+            "state": "yes",
+            "recorded": "2027-01-04",
+            "ref": "Fictional · lane review · 2027-01-04"
+          },
+          {
+            "check": "arrival",
+            "state": "yes",
+            "recorded": "2027-01-04",
+            "ref": "Fictional · arrival review · 2027-01-04"
+          },
+          {
+            "check": "transport",
+            "state": "yes",
+            "recorded": "2027-01-04",
+            "ref": "Fictional · transport review · 2027-01-04"
+          },
+          {
+            "check": "life",
+            "state": "yes",
+            "recorded": "2027-01-04",
+            "ref": "Fictional · life review · 2027-01-04"
+          },
+          {
+            "check": "claim",
+            "state": "yes",
+            "recorded": "2027-01-04",
+            "ref": "Fictional · claim review · 2027-01-04"
+          }
+        ]
+      },
+      "digest": "0b2e14914e3b6a07563b7ae4f4677b7e9a03ef9ba7f723fe3f73b091809a252c"
+    },
+    {
+      "input": {
+        "proposal": {
+          "feed": "Recycled cobalt lot L8",
+          "processor": "Processor P1",
+          "equipment": "Line 7",
+          "pack": "US carton v1",
+          "adhesive": "A2",
+          "route": "Ocean 7",
+          "service": "US return program v1"
+        },
+        "cutoff": "2027-01-11",
+        "mode": "auto",
+        "extra": [],
+        "freight": {
+          "massKg": "1000",
+          "currency": "USD",
+          "basis": "Illustrative well-to-wheel CO2e for transport legs only. No additional aviation multiplier.",
+          "current": {
+            "days": 24,
+            "cost": "900",
+            "legs": [
+              {
+                "mode": "road",
+                "km": "150",
+                "intensity": "100"
+              },
+              {
+                "mode": "sea",
+                "km": "10000",
+                "intensity": "20"
+              },
+              {
+                "mode": "road",
+                "km": "50",
+                "intensity": "100"
+              }
+            ]
+          },
+          "proposal": {
+            "days": 24,
+            "cost": "900",
+            "legs": [
+              {
+                "mode": "road",
+                "km": "150",
+                "intensity": "100"
+              },
+              {
+                "mode": "sea",
+                "km": "10000",
+                "intensity": "20"
+              },
+              {
+                "mode": "road",
+                "km": "50",
+                "intensity": "100"
+              }
+            ]
+          }
+        },
+        "add": []
+      },
+      "digest": "a030524f379d40fff8c6294ae5805149f6652c072625f706a39d5c88dad01c55"
+    },
+    {
+      "input": {
+        "proposal": {
+          "feed": "Recycled cobalt lot L8",
+          "processor": "Processor P1",
+          "equipment": "Line 7",
+          "pack": "US carton v1",
+          "adhesive": "A2",
+          "route": "Ocean 7",
+          "service": "US return program v1"
+        },
+        "cutoff": "2027-01-12",
+        "mode": "auto",
+        "extra": [],
+        "freight": {
+          "massKg": "1000",
+          "currency": "USD",
+          "basis": "Illustrative well-to-wheel CO2e for transport legs only. No additional aviation multiplier.",
+          "current": {
+            "days": 24,
+            "cost": "900",
+            "legs": [
+              {
+                "mode": "road",
+                "km": "150",
+                "intensity": "100"
+              },
+              {
+                "mode": "sea",
+                "km": "10000",
+                "intensity": "20"
+              },
+              {
+                "mode": "road",
+                "km": "50",
+                "intensity": "100"
+              }
+            ]
+          },
+          "proposal": {
+            "days": 24,
+            "cost": "900",
+            "legs": [
+              {
+                "mode": "road",
+                "km": "150",
+                "intensity": "100"
+              },
+              {
+                "mode": "sea",
+                "km": "10000",
+                "intensity": "20"
+              },
+              {
+                "mode": "road",
+                "km": "50",
+                "intensity": "100"
+              }
+            ]
+          }
+        },
+        "add": [
+          {
+            "check": "test",
+            "state": "yes",
+            "recorded": "2027-01-12",
+            "ref": "Fictional · test review · 2027-01-12"
+          },
+          {
+            "check": "formula",
+            "state": "yes",
+            "recorded": "2027-01-12",
+            "ref": "Fictional · formula review · 2027-01-12"
+          },
+          {
+            "check": "notice",
+            "state": "yes",
+            "recorded": "2027-01-12",
+            "ref": "Fictional · notice review · 2027-01-12"
+          },
+          {
+            "check": "claim",
+            "state": "yes",
+            "recorded": "2027-01-12",
+            "ref": "Fictional · claim review · 2027-01-12"
+          }
+        ]
+      },
+      "digest": "5fa10c8ffa054137b622cab44da7db6226962e436d3bfea946e05e89d4097e18"
+    },
+    {
+      "input": {
+        "proposal": {
+          "feed": "Recycled cobalt lot L8",
+          "processor": "Processor P1",
+          "equipment": "Line 7",
+          "pack": "US carton v1",
+          "adhesive": "A2",
+          "route": "Ocean 7",
+          "service": "US return program v1"
+        },
+        "cutoff": "2027-01-13",
+        "mode": "auto",
+        "extra": [],
+        "freight": {
+          "massKg": "1000",
+          "currency": "USD",
+          "basis": "Illustrative well-to-wheel CO2e for transport legs only. No additional aviation multiplier.",
+          "current": {
+            "days": 24,
+            "cost": "900",
+            "legs": [
+              {
+                "mode": "road",
+                "km": "150",
+                "intensity": "100"
+              },
+              {
+                "mode": "sea",
+                "km": "10000",
+                "intensity": "20"
+              },
+              {
+                "mode": "road",
+                "km": "50",
+                "intensity": "100"
+              }
+            ]
+          },
+          "proposal": {
+            "days": 24,
+            "cost": "900",
+            "legs": [
+              {
+                "mode": "road",
+                "km": "150",
+                "intensity": "100"
+              },
+              {
+                "mode": "sea",
+                "km": "10000",
+                "intensity": "20"
+              },
+              {
+                "mode": "road",
+                "km": "50",
+                "intensity": "100"
+              }
+            ]
+          }
+        },
+        "add": [
+          {
+            "check": "consent",
+            "state": "yes",
+            "recorded": "2027-01-13",
+            "ref": "Fictional · consent review · 2027-01-13"
+          }
+        ]
+      },
+      "digest": "c2ff4e5db6055d10dafcac37c109726d6c9f5d3d44ae73ce9c520e8a23dca380"
+    }
+  ],
+  "checksum": "e0f6eac2041a0153b24239dbaee7d574455c8495210d8f2eec239bd5909acdea"
+}

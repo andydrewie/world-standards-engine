@@ -15,6 +15,8 @@
 
 **同樣是 16 項中有 15 項具備佐證，下一步取決於缺的那一項。** 切換買方回覆、查閱[條款](research/chain/product.md)，再列印摘要或匯出[工作清單與佐證索引](runs/chain/brief.json)。網站提供預先計算的案例，輸入新資料請在本機執行。
 
+<a href="https://andydrewie.github.io/world-standards-engine/film/?lang=zh-Hant"><img src="media/film/posters/landscape.jpg" alt="A2 通過測試，買方同意書只涵蓋 A1。請取得 A2 的書面同意。" width="360"><br><strong>觀看《一項變更》· 60 秒，繁體中文字幕</strong></a>
+
 ## 什麼條件下值得接單？
 
 **能否爭取訂單，又履行用電承諾？** 某製造商為客戶生產需要 120 萬度電，目前有 90 萬度合格再生電力的佐證。擴產時，採購團隊能否取得剩餘 30 萬度合格電力，並備妥佐證？

@@ -1,0 +1,42 @@
+{
+  "shot_id": "TW-01-portrait",
+  "owner": "coast",
+  "creative_bible": "WSE-paper-1",
+  "source_commit": "4bf05a06ff82df5204fcf3781b820f62c4074ca1",
+  "source_files": {
+    "shore.cpp": "1507a4f4906f409a234010b5b6d4767767e9130ce9414eae6a4ab18d54de4473",
+    "relief.py": "8ea0fd867b7de07a9ed3acc3dbf009a4dff40f2272314e38c3dd75879f7244c5",
+    "assets/taiwan.xy": "5504a1c71f1f88a8b2ca42e761b4244a96d8619d19891db07ee5299e78f9a5af"
+  },
+  "claim_ids": [
+    "TW-COAST",
+    "TW-CONNECTIONS"
+  ],
+  "branch": "Taiwan context before the fictional order",
+  "aspect": "portrait",
+  "fps": 30,
+  "frame_count": 150,
+  "ss": 1,
+  "first": 0,
+  "action_in_out_exclusive": [
+    0,
+    150
+  ],
+  "handles_before_after": [
+    0,
+    0
+  ],
+  "rights": "coast/SOURCES.md",
+  "files": {
+    "coast-portrait.mkv": "786ca80b70a9572984cc8cce94196527cc46bebf5c08dbc0318c7b35f1954602"
+  },
+  "media": {
+    "codec_name": "ffv1",
+    "width": 1080,
+    "height": 1920,
+    "pix_fmt": "bgr0",
+    "r_frame_rate": "30/1",
+    "nb_read_packets": "150"
+  },
+  "render_seconds": 18.314
+}

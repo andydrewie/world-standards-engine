@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-commit="215845ad3c02b6d6a3ef14c1d5210d9608c983d0">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#09191c">
+  <title>Before You Say Yes · World Standards Engine</title>
+  <meta name="description" content="One production line. A buyer's approval for the wrong revision. A short film about what has to be true before making a commitment.">
+  <meta property="og:type" content="video.other">
+  <meta property="og:title" content="Before You Say Yes · World Standards Engine">
+  <meta property="og:image" content="https://andydrewie.github.io/world-standards-engine/before/landscape.jpg">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="player.js"></script>
+</head>
+<body>
+<header>
+  <a id="home" href="../">
+    <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    World Standards Engine
+  </a>
+  <a id="language" href="?lang=zh-Hant" lang="zh-Hant">繁體中文</a>
+</header>
+<main>
+  <section class="theater" aria-labelledby="title">
+    <div class="heading">
+      <h1 id="title"><span data-zh="在你">Before You Say </span><em data-zh="答應之前">Yes</em></h1>
+      <div class="formats" role="group" aria-label="Video format" hidden>
+        <button id="landscape" type="button" aria-controls="film" data-zh="橫式 16:9">Landscape</button>
+        <button id="portrait" type="button" aria-controls="film" data-zh="直式 9:16">Portrait</button>
+      </div>
+    </div>
+    <div class="screen">
+      <video id="film" controls playsinline preload="metadata" tabindex="0" aria-labelledby="title" aria-describedby="context" hidden>
+        <track kind="captions" src="en.vtt" srclang="en" label="English">
+        <track kind="captions" src="zh-Hant.vtt" srclang="zh-Hant" label="繁體中文">
+      </video>
+      <noscript>
+        <p>Choose a captioned film below. <span lang="zh-Hant">請選擇字幕版影片。</span></p>
+        <a href="landscape-en.mp4">Landscape</a> · <a href="portrait-en.mp4">Portrait</a> ·
+        <a lang="zh-Hant" href="landscape-zh-Hant.mp4">橫式</a> · <a lang="zh-Hant" href="portrait-zh-Hant.mp4">直式</a>
+      </noscript>
+    </div>
+    <p id="fallback" role="alert" hidden data-zh="無法播放影片。請開啟下方的字幕版 MP4，或閱讀旁白全文。">Playback failed. Open the captioned MP4 below or read the transcript.</p>
+    <p id="caption-warning" role="alert" hidden data-zh="無法載入字幕。字幕版 MP4 已內嵌字幕。">Captions failed to load. The captioned MP4 includes them in the picture.</p>
+    <div class="tools">
+      <p id="context" data-zh="模擬提案　·　59.4 秒　·　英語旁白">Simulation　·　59.4 s　·　English narration</p>
+      <a id="open-mp4" href="landscape-en.mp4" data-zh="開啟繁體字幕版 MP4">Open captioned MP4</a>
+      <a href="#transcript" data-zh="旁白全文">Transcript</a>
+      <a href="#downloads" data-zh="下載">Downloads</a>
+    </div>
+  </section>
+
+  <article>
+    <div>
+      <p class="eyebrow" data-zh="LINE-07　／　臺灣模擬提案">LINE-07　/　Taiwan simulation</p>
+      <h2 data-zh="買方同意的是哪個版本？">Which revision did the buyer approve?</h2>
+    </div>
+    <div class="copy">
+      <p data-zh="封測團隊要在 2027 年 2 月 5 日前交付首批合格產品。協力產線的成本估算上限從新臺幣 7.6 億元降至 7.1 億元。但買方同意的是 B 版，提案採用的卻是 C 版。">A packaging team must deliver its first qualified lot by 5 February 2027. The upper cost estimate for a partner line falls from TWD 760 million to 710 million. The buyer approved revision B. The team proposes C.</p>
+      <p data-zh="買方同意 C 版後，只有協力方案符合這次審查的條件。後來，支持回收水測試期限展延的佐證遭撤回，團隊須重新確認期限。買方的同意仍有佐證，先前的判斷也能回查。">Once the buyer accepts C, only the partner plan meets the modeled conditions. When evidence for a water recovery deadline extension is withdrawn, the team must check that deadline again. Buyer consent still has support. The earlier review remains available.</p>
+      <p data-zh="XBRL 保留申報數據的公司、期間與單位。Lean 檢查模型中的特定邏輯。規定是否適用、佐證是否可信，以及是否核准，仍由人負責。">XBRL keeps reported facts connected to their entity, period and unit. Lean checks specific properties of the modeled logic. People judge whether requirements apply, evidence is reliable and the proposal should go ahead.</p>
+      <a id="evidence" href="https://github.com/andydrewie/world-standards-engine/tree/main/media/before/truth" data-zh="查看片中四次評估的依據 →">Trace the four assessments in the film →</a>
+      <p class="note"><a id="decision" href="../prepare/" data-zh="探索原始產線演練">Explore the original exercise</a> <span data-zh="原始演練與影片採用的起始金額及買方紀錄不同。">The exercise starts with different figures and buyer evidence.</span></p>
+    </div>
+  </article>
+
+  <details id="transcript">
+    <summary data-zh="旁白全文">Transcript</summary>
+    <div class="script" lang="en">
+      <p>Before you say yes… what must be true?</p>
+      <p>Delivery. Cost. Emissions. Security. One commitment.</p>
+      <p>The buyer approved B. You’re proposing C. Standards, laws, contracts. Different conditions. The estimate drops. Consent is still missing.</p>
+      <p>XBRL keeps reported facts in context. Group assets aren’t cash you can spend.</p>
+      <p>Lean checks properties of the modeled rules. Now the buyer accepts C. One plan qualifies.</p>
+      <p>Evidence for the water deadline extension is withdrawn. Reopen that finding. Keep the consent. Preserve the earlier review.</p>
+      <p>People decide. World Standards Engine. Before you commit, know what must be true.</p>
+    </div>
+    <div class="script" lang="zh-Hant">
+      <p>在你答應之前⋯⋯哪些條件必須成立？</p>
+      <p>交期、成本、排放、資安。同一個承諾。</p>
+      <p>買方核准的是 B 版。你提議的是 C 版。標準、法律與合約各有不同條件。估價降低了，仍缺買方同意的佐證。</p>
+      <p>XBRL 保留申報事實的脈絡。集團資產不等於可動用的現金。</p>
+      <p>Lean 檢驗模型中規則的特定性質。買方現在同意 C 版。只有一個方案符合條件。</p>
+      <p>回收水測試展延的佐證遭撤回。重審期限。買方同意仍有佐證。保留先前的審查紀錄。</p>
+      <p>由人決定。World Standards Engine。承諾之前，先確認必要條件。</p>
+    </div>
+  </details>
+  <details id="downloads">
+    <summary data-zh="下載影片與字幕">Download films and captions</summary>
+    <div class="files">
+      <section>
+        <h3 data-zh="橫式 16:9">Landscape 16:9</h3>
+        <a download href="landscape.mp4" data-zh="無字幕原版">Clean master</a>
+        <a download href="landscape-en.mp4" data-zh="英文字幕版">English captions</a>
+        <a download href="landscape-zh-Hant.mp4" data-zh="繁體中文字幕版">Traditional Chinese captions</a>
+      </section>
+      <section>
+        <h3 data-zh="直式 9:16">Portrait 9:16</h3>
+        <a download href="portrait.mp4" data-zh="無字幕原版">Clean master</a>
+        <a download href="portrait-en.mp4" data-zh="英文字幕版">English captions</a>
+        <a download href="portrait-zh-Hant.mp4" data-zh="繁體中文字幕版">Traditional Chinese captions</a>
+      </section>
+      <section>
+        <h3 data-zh="字幕檔">Caption files</h3>
+        <div><a download href="en.vtt">English VTT</a>　<a download href="en.srt">English SRT</a></div>
+        <div lang="zh-Hant"><a download href="zh-Hant.vtt">繁體中文 VTT</a>　<a download href="zh-Hant.srt">繁體中文 SRT</a></div>
+      </section>
+    </div>
+  </details>
+</main>
+<footer>
+  <a id="one-change" href="../film/" data-zh="觀看《一項變更》→">Watch One Change →</a>
+  <a id="source" href="https://github.com/andydrewie/world-standards-engine/blob/215845ad3c02b6d6a3ef14c1d5210d9608c983d0/docs/PREPARE.md" data-zh="演練指南">Exercise guide</a>
+  <a id="scenario" href="https://github.com/andydrewie/world-standards-engine/blob/215845ad3c02b6d6a3ef14c1d5210d9608c983d0/cases/commitment/ramp.json" data-zh="原始案例">Base scenario</a>
+  <a id="source-package" href="source.zip" download data-zh="剪輯原始檔 ZIP ↓">Film sources ZIP ↓</a>
+  <a id="release" href="release.json" data-zh="發行紀錄">Release record</a>
+</footer>
+</body>
+</html>

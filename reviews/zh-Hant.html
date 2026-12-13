@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant" data-mode="prepared"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><link rel="icon" href="../mark.svg">
+<title>你想審查哪個決策？ · World Standards Engine</title><link rel="stylesheet" href="reviews.css"></head>
+<body><header><a href="../?lang=zh-Hant">World Standards Engine</a>
+<a id="language" lang="en" href="./">English</a></header>
+<main><div class="hero"><b>公開案例</b><h1>你想審查哪個決策？</h1><p>在此探索預先計算的結果。要審查自己的資料，請在本機執行 WSE。</p>
+<a href="#setup">本機設定 ↓</a></div>
+<section><h2>審查變更或聲明</h2>
+<p>六項審查都能在本機輸入資料。訂單與範疇一另有線上範例。</p>
+<article id="supply">
+          <div><h3>已認可的零件可以變更嗎？</h3><p>訂單條款、廠區、原版與擬用版本，以及附日期的測試和同意書。</p></div>
+          <div class="actions"><a class="example" href="../?lang=zh-Hant">試用案例 →</a><details><summary>使用自己的資料</summary>
+                <p>完成本機設定後，開啟</p>
+                <code>http://127.0.0.1:8765/chain.html?lang=zh-Hant</code><a href="#setup">設定步驟 ↓</a></details></div></article><article id="buyer">
+          <div><h3>用電聲明有充分依據嗎？</h3><p>買方條款、生產範圍、合格用電度數及報價假設。</p></div>
+          <div class="actions"><details><summary>使用自己的資料</summary>
+                <p>完成本機設定後，開啟</p>
+                <code>http://127.0.0.1:8765/decision.html?profile=buyer&amp;lang=zh-Hant</code><a href="#setup">設定步驟 ↓</a></details></div></article><article id="equipment">
+          <div><h3>設備可以接入產線嗎？</h3><p>廠區、確切版本、隔離測試、完整性檢查及復原紀錄。</p></div>
+          <div class="actions"><details><summary>使用自己的資料</summary>
+                <p>完成本機設定後，開啟</p>
+                <code>http://127.0.0.1:8765/decision.html?profile=equipment&amp;lang=zh-Hant</code><a href="#setup">設定步驟 ↓</a></details></div></article><article id="design">
+          <div><h3>可以使用這份設計資料嗎？</h3><p>草稿、接收方、每份資料的來源與授權，以及獨立審查結果。</p></div>
+          <div class="actions"><details><summary>使用自己的資料</summary>
+                <p>完成本機設定後，開啟</p>
+                <code>http://127.0.0.1:8765/decision.html?profile=design&amp;lang=zh-Hant</code><a href="#setup">設定步驟 ↓</a></details></div></article><article id="milestone">
+          <div><h3>可以採用新的試運轉日期嗎？</h3><p>適用條款、原期限、生效核准文件及可行時程。</p></div>
+          <div class="actions"><details><summary>使用自己的資料</summary>
+                <p>完成本機設定後，開啟</p>
+                <code>http://127.0.0.1:8765/decision.html?profile=milestone&amp;lang=zh-Hant</code><a href="#setup">設定步驟 ↓</a></details></div></article><article id="scope">
+          <div><h3>查證意見涵蓋範疇一聲明嗎？</h3><p>法人、期間、廠址、數量、用途及查證意見的原文出處。</p></div>
+          <div class="actions"><a class="example" href="../scope/?lang=zh-Hant">試用案例 →</a><details><summary>使用自己的資料</summary>
+                <p>完成本機設定後，開啟</p>
+                <code>http://127.0.0.1:8765/index.html?lang=zh-Hant</code><a href="#setup">設定步驟 ↓</a></details></div></article></section>
+<section><h2>探索其他預先計算的決策</h2>
+<p>以下公開頁面僅提供既有案例。</p>
+<article id="board">
+          <div><h3>委員會應決議什麼？</h3><p>提案、替代方案、權限、佐證及異議。</p></div>
+          <div class="actions"><a class="example" href="../board/?lang=zh-Hant">試用案例 →</a></div></article><article id="prepare">
+          <div><h3>可以承諾投產嗎？</h3><p>人力、產能、資金、客戶同意及供水情形。</p></div>
+          <div class="actions"><a class="example" href="../prepare/?lang=zh-Hant">試用案例 →</a></div></article><article id="portfolio">
+          <div><h3>哪些要求會影響這項業務？</h3><p>依公司、業務及佐證日期探索臺灣的 40 個研究案例。</p></div>
+          <div class="actions"><a class="example" href="../portfolio/?lang=zh-Hant">試用案例 →</a></div></article><article id="replay">
+          <div><h3>當時能掌握哪些資訊？</h3><p>過往承諾、截止日已公開的資訊及後續結果。</p></div>
+          <div class="actions"><a class="example" href="../replay/?lang=zh-Hant">試用案例 →</a></div></article></section><section id="setup" tabindex="-1">
+       <h2>審查自己的資料</h2>
+       <p>安裝 Git、Python 3.12、Bash 和 Elan 後執行下列指令。首次使用會下載相依套件。</p>
+       <pre>git clone https://github.com/andydrewie/world-standards-engine.git
+cd world-standards-engine
+./scripts/review --decision</pre>
+       <p>開啟本機清單並選擇工作區。</p>
+       <code>http://127.0.0.1:8765/reviews/zh-Hant.html</code>
+       <p><a href="https://github.com/andydrewie/world-standards-engine/blob/4bf05a06ff82df5204fcf3781b820f62c4074ca1/docs/EXECUTIVE.md#使用方式">詳細設定與代理操作說明 ↗</a></p></section>
+<footer>佐證充分，仍須由權責人員決定。</footer></main></body></html>

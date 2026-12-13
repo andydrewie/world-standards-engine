@@ -1,0 +1,20 @@
+engine/Wse/Semantics.lean: OK
+engine/Wse/Wire.lean: OK
+engine/Wse/StrictJson.lean: OK
+engine/Wse/BoardEvidence.lean: OK
+engine/Wse/BoardTargets.lean: OK
+engine/BoardMain.lean: OK
+lean-toolchain: OK
+engine/Wse/Semantics.lean: OK
+engine/Wse/Wire.lean: OK
+engine/Wse/ChangeTargets.lean: OK
+lean-toolchain: OK
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+CHECKED Wse.BoardProofs.exactSupport | axioms: Quot.sound, propext
+CHECKED Wse.BoardProofs.withdrawalRemovesSupport | axioms: Quot.sound, propext
+CHECKED Wse.BoardProofs.opposingClaimsConflict | axioms: Quot.sound, propext
+CHECKED Wse.BoardProofs.futureDoesNotRewriteHistory | axioms: Quot.sound, propext
+CHECKED Wse.BoardProofs.scopedPermission | axioms: none
+CHECKED Wse.ChangeProofs.eligibleRequiresCompleteAssessment | axioms: Quot.sound, propext
+CHECKED Wse.ChangeProofs.unsettledRequirementExcludesOption | axioms: Quot.sound, propext
+CHECKED Wse.ChangeProofs.rankingRequiresReadyId | axioms: Quot.sound, propext

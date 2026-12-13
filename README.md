@@ -15,7 +15,9 @@ Give WSE a proposal, the commitments it affects and dated evidence. Executives g
 
 **An old approval and an explicit refusal both leave 15 of 16 checks supported.** Switch the buyer’s response to see why the next action changes. Inspect the [requirement](research/chain/product.md), print the brief or export the [work list and evidence index](runs/chain/brief.json). The site uses prepared examples. New inputs run locally.
 
-<a href="https://andydrewie.github.io/world-standards-engine/film/"><img src="media/film/posters/landscape.jpg" alt="A2 passed testing. Consent names A1. Obtain written consent for A2." width="360"><br><strong>Watch One Change · 60 seconds</strong></a>
+<a href="https://andydrewie.github.io/world-standards-engine/before/"><img src="media/before/posters/landscape.jpg" alt="Before You Say Yes. A gold pen hovers over a factory rising from a proposal." width="560"><br><strong>Watch Before You Say Yes · 59.4 seconds</strong></a>
+
+The estimate falls. The buyer approved an earlier revision. Would you sign the budget? [Replay the fictional decision](media/before/truth/README.md) · [Watch One Change, the workflow demonstration](https://andydrewie.github.io/world-standards-engine/film/)
 
 ## What would make the order worthwhile?
 

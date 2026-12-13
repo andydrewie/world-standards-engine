@@ -1,0 +1,52 @@
+{
+  "rate_Hz": 48000,
+  "frames_per_channel": 2851200,
+  "seconds": 59.4,
+  "meter": "FFmpeg loudnorm input, native channel counts",
+  "sidechain": {
+    "lookahead_ms": 75,
+    "hold_ms": 100,
+    "attack_ms": 23,
+    "release_ms": 290,
+    "threshold_dBFS": -37,
+    "knee_dB": 6,
+    "ratio": 1.45,
+    "max_reduction_dB": 4.6,
+    "detector_block_ms": 5,
+    "foley_fraction": 0.38
+  },
+  "voice": {
+    "channels": 1,
+    "pcm_s16le_sha256": "65c8e9c6b178d980685e68802ffdb164acf5cd161cb3786f339d59b77d3ade7e",
+    "integrated_LUFS": -18.28,
+    "true_peak_dBTP": -4.93,
+    "loudness_range_LU": 3.4
+  },
+  "music": {
+    "channels": 2,
+    "pcm_s16le_sha256": "245e0241ca616fbe613abf7f3bbdf11ec30433456fb237b5c8c2b095d06b5309",
+    "integrated_LUFS": -21.0,
+    "true_peak_dBTP": -7.76,
+    "loudness_range_LU": 4.4,
+    "min_rms_dBFS_11_to_13": -24.608,
+    "min_rms_dBFS_0_to_58.8": -33.575
+  },
+  "foley": {
+    "channels": 2,
+    "pcm_s16le_sha256": "cbb678fbd805b297b49cf45fc90b0bba03bc2eb9387326832c34f56e609dc626",
+    "integrated_LUFS": -28.5,
+    "true_peak_dBTP": -8.13,
+    "loudness_range_LU": 7.5
+  },
+  "voice_gain_dB": -0.02,
+  "max_music_reduction_dB": 4.6,
+  "mix": {
+    "channels": 2,
+    "pcm_s16le_sha256": "23501c01b19d69921e9b2cc96f7703ab236bb683c8176fb200f13a563ca273d3",
+    "integrated_LUFS": -16.0,
+    "true_peak_dBTP": -3.22,
+    "loudness_range_LU": 2.4,
+    "min_rms_dBFS_11_to_13": -25.94,
+    "min_rms_dBFS_0_to_58.8": -36.711
+  }
+}

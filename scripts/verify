@@ -120,3 +120,6 @@ python -m tests.scope.public_brief --site "$portfolio_dir/decision" --zip "$port
 PYTHONPATH=. python media/tests/replay.py
 PYTHONPATH=. python media/tests/before.py
 python media/mandarin/verify.py
+PYTHONPATH=. python media/sign/restore.py
+python media/sign/verify.py
+python media/sign/check_readmes.py

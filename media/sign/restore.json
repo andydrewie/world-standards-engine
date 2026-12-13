@@ -1,0 +1,317 @@
+{
+  "source": "215845ad3c02b6d6a3ef14c1d5210d9608c983d0",
+  "rampSha256": "407d87ae9219dacc8361eb136ab998b1c8c90e3c13598e6a1c6ce048a1dda701",
+  "model": "commitment/1.0",
+  "history": "followthrough/1",
+  "head": "fdee957669a953646123072b07e917a0eed5cb401e1c8ae0338a42b45b8af753",
+  "simulated": true,
+  "executionAuthorized": false,
+  "assets": {
+    "factId": "f-132",
+    "concept": {
+      "namespace": "https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full",
+      "localName": "Assets"
+    },
+    "datatype": {
+      "namespace": "http://www.xbrl.org/2003/instance",
+      "localName": "monetaryItemType"
+    },
+    "entity": {
+      "scheme": "http://www.sec.gov/CIK",
+      "identifier": "0001046179"
+    },
+    "period": "2026-01-01T00:00:00",
+    "contextId": "c-3",
+    "dimensions": [],
+    "unit": {
+      "namespace": "http://www.xbrl.org/2003/iso4217",
+      "localName": "TWD"
+    },
+    "decimals": "-5",
+    "scale": "6",
+    "value": "7932842500000",
+    "valueState": "reported-value",
+    "provenance": {
+      "category": "issuer-public-disclosure",
+      "entryPoint": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+      "accession": "0001628280-26-025362",
+      "sourceFactId": "f-132",
+      "documentSha256": "cd2c71eda6a2ddd129e033860dbfc2f22668208fa5ad632befd63bee526bd908",
+      "knownFrom": "2026-04-16"
+    },
+    "boundary": "FY2025 consolidated group",
+    "validation": "frozen-processor-run"
+  },
+  "preferenceBps": 1,
+  "preferenceTWD": 793284250,
+  "versions": [
+    {
+      "version": 1,
+      "cutoff": "2026-12-12",
+      "decisionId": "Packet-4caa7c242cac066787afae8d722929d4cceceab2e08f4663d096c0a45520503a",
+      "partnerHighTWD": 760000000,
+      "buyer": [
+        "wrong-scope",
+        "unresolved"
+      ],
+      "environmentDeadline": [
+        "matched",
+        "satisfied"
+      ],
+      "eligible": [],
+      "planStatus": {
+        "rush": "blocked-under-assessed-rules",
+        "relay": "review-required",
+        "phased": "blocked-under-assessed-rules"
+      },
+      "changes": [],
+      "unchangedFindings": 0,
+      "execution": {
+        "inputSha256": "f996c165bc2ec665682b41fa906f15d5d36a8063b73b61796aecdfd428cc963e",
+        "ruleSemantics": "1.0.0",
+        "evidenceInputSha256": "1242f2cb83955e9babd74e36caa6a49e7bba9c4fa875b55c2f3bf69a1ffdf045"
+      },
+      "projection": {
+        "profile": "board-xbrl-json@1.0.0",
+        "processor": {
+          "name": "Arelle",
+          "offline": true,
+          "unitTypeRegistry": true,
+          "version": "2.48.1"
+        },
+        "reportDigest": "e6f2bb095c5e2a42b047a754b6c81d73a37b3ca4bef2c3eb0941c9e88796af89",
+        "mappingSha256": "85f603aa2662edd531344342c71d50cb9bf1914c37b69ea20c149e22e11b878a",
+        "loadedFacts": 20,
+        "valid": true,
+        "mappingMatched": true
+      }
+    },
+    {
+      "version": 2,
+      "cutoff": "2026-12-13",
+      "decisionId": "Packet-f49d38264bcb1ad50782875513492845a1bb391816d097f5419a869a351c8d41",
+      "partnerHighTWD": 710000000,
+      "buyer": [
+        "wrong-scope",
+        "unresolved"
+      ],
+      "environmentDeadline": [
+        "matched",
+        "satisfied"
+      ],
+      "eligible": [],
+      "planStatus": {
+        "rush": "blocked-under-assessed-rules",
+        "relay": "review-required",
+        "phased": "blocked-under-assessed-rules"
+      },
+      "changes": [
+        "relay/funding/evidence",
+        "relay/governance/evidence"
+      ],
+      "unchangedFindings": 70,
+      "execution": {
+        "inputSha256": "1b8cef6c6b84b33fd0c7b890d406a1772dde4af0a65285b736ec9e3043c25b93",
+        "ruleSemantics": "1.0.0",
+        "evidenceInputSha256": "bcf4f19beb1b0df61b2f0dd77e7b75835491358462d6040e47542152f783e26d"
+      },
+      "projection": {
+        "profile": "board-xbrl-json@1.0.0",
+        "processor": {
+          "name": "Arelle",
+          "offline": true,
+          "unitTypeRegistry": true,
+          "version": "2.48.1"
+        },
+        "reportDigest": "2f3bed7c0b13c728f73f18c877b0da940fa0c126be74d19dd6c7dd35b0399919",
+        "mappingSha256": "ff072d1a6defb73f50e1c88d7afe684ec58ac006d703d1b76fdc672b1b222bfb",
+        "loadedFacts": 20,
+        "valid": true,
+        "mappingMatched": true
+      }
+    },
+    {
+      "version": 3,
+      "cutoff": "2026-12-14",
+      "decisionId": "Packet-00a7961794f2050b1cc9e1696bf59a726984e54c8c192e31b92c52567ea0a0ff",
+      "partnerHighTWD": 710000000,
+      "buyer": [
+        "matched",
+        "satisfied"
+      ],
+      "environmentDeadline": [
+        "matched",
+        "satisfied"
+      ],
+      "eligible": [
+        "relay"
+      ],
+      "planStatus": {
+        "rush": "blocked-under-assessed-rules",
+        "relay": "ready-within-assessed-scope",
+        "phased": "blocked-under-assessed-rules"
+      },
+      "changes": [
+        "relay/customer/evaluation"
+      ],
+      "unchangedFindings": 71,
+      "execution": {
+        "inputSha256": "388c770b13e461f5920e3813882b95340d5b8319b1f9612c919f7218ee08c025",
+        "ruleSemantics": "1.0.0",
+        "evidenceInputSha256": "849ca013a5644d5a02a893675f09fc2fa0d51c892ab55e9b805ab4a9f853cf3f"
+      },
+      "projection": {
+        "profile": "board-xbrl-json@1.0.0",
+        "processor": {
+          "name": "Arelle",
+          "offline": true,
+          "unitTypeRegistry": true,
+          "version": "2.48.1"
+        },
+        "reportDigest": "af350b5a39a06b04040c956c01cb270926e0bff9c56f5802c80cdc9c78de9339",
+        "mappingSha256": "96a284e1cfe1c97ac4ce52d51d333bb22184f806152e5f93854d4b640b1cfdd4",
+        "loadedFacts": 21,
+        "valid": true,
+        "mappingMatched": true
+      }
+    },
+    {
+      "version": 4,
+      "cutoff": "2026-12-20",
+      "decisionId": "Packet-15a86f4cc2b4c8037c8022a6cd2222c8ca02fa8f935f558956baacef06398f4c",
+      "partnerHighTWD": 710000000,
+      "buyer": [
+        "matched",
+        "satisfied"
+      ],
+      "environmentDeadline": [
+        "withdrawn",
+        "unresolved"
+      ],
+      "eligible": [],
+      "planStatus": {
+        "rush": "blocked-under-assessed-rules",
+        "relay": "review-required",
+        "phased": "blocked-under-assessed-rules"
+      },
+      "changes": [
+        "relay/environment.deadline/evaluation"
+      ],
+      "unchangedFindings": 71,
+      "execution": {
+        "inputSha256": "3335d5c279bd8fd6c20c655b552f1e881d5bbfb095a351887c2ef9ee32eb7f1e",
+        "ruleSemantics": "1.0.0",
+        "evidenceInputSha256": "ed1e6a01f40010a17c8538e4404ff6036c3aeb3d72ec5a4829d399dacbd68463"
+      },
+      "projection": {
+        "profile": "board-xbrl-json@1.0.0",
+        "processor": {
+          "name": "Arelle",
+          "offline": true,
+          "unitTypeRegistry": true,
+          "version": "2.48.1"
+        },
+        "reportDigest": "f9107004a76388e9a9052ebfaf57d226bbf31b5078a0b4b2ae470d1c1e7d98cc",
+        "mappingSha256": "5533dc79aa0bd5074ef30831c605c2c07af70e90b9779e794268e1d73de684bb",
+        "loadedFacts": 20,
+        "valid": true,
+        "mappingMatched": true
+      }
+    },
+    {
+      "version": 5,
+      "cutoff": "2026-12-21",
+      "decisionId": "Packet-d35d3cfd8d4f4986c10a788979725812e56bcf04b75988e8863bd7b0079b5d0f",
+      "partnerHighTWD": 710000000,
+      "buyer": [
+        "matched",
+        "satisfied"
+      ],
+      "environmentDeadline": [
+        "matched",
+        "satisfied"
+      ],
+      "eligible": [
+        "relay"
+      ],
+      "planStatus": {
+        "rush": "blocked-under-assessed-rules",
+        "relay": "ready-within-assessed-scope",
+        "phased": "blocked-under-assessed-rules"
+      },
+      "changes": [
+        "relay/environment.deadline/evaluation"
+      ],
+      "unchangedFindings": 71,
+      "execution": {
+        "inputSha256": "fdbc9a15f8b0697c75968aa9184d033c3f83111ac65582a8e178a8476f4c05da",
+        "ruleSemantics": "1.0.0",
+        "evidenceInputSha256": "0b2a7a84c4fc9d42bc7ca463438be4baae6662074e575d59153208f1d8d11465"
+      },
+      "projection": {
+        "profile": "board-xbrl-json@1.0.0",
+        "processor": {
+          "name": "Arelle",
+          "offline": true,
+          "unitTypeRegistry": true,
+          "version": "2.48.1"
+        },
+        "reportDigest": "87c5efde41ab8a8c366c6fab3b3f4f3e11a6faa3ab788a52e62f79c5346779fc",
+        "mappingSha256": "0e7da95874dfefc3e23c71bff81db5d571546a3cd050fdb3a839ee4cf42ce817",
+        "loadedFacts": 21,
+        "valid": true,
+        "mappingMatched": true
+      }
+    }
+  ],
+  "meeting": {
+    "type": "resolve",
+    "option": "relay",
+    "body": "board",
+    "state": "conditional",
+    "text": "Partner line subject to a backup test slot.",
+    "condition": "Confirm the backup test slot.",
+    "owner": "Process lead",
+    "due": "2027-01-10",
+    "version": 3,
+    "decisionId": "Packet-00a7961794f2050b1cc9e1696bf59a726984e54c8c192e31b92c52567ea0a0ff",
+    "asOf": "2026-12-14",
+    "receipt": null,
+    "consideredHead": "4c385de6a58e9916d22ba5a7282d53c60fc7642066a8a6ee86e3fde2adc4c7d8",
+    "permissionInput": "9c0daa68151c4ade5cb7982ee661652f2f513a4dedcd102f06fd167718fd29a3",
+    "openAtMeeting": []
+  },
+  "reopen": [
+    "relay/environment.deadline"
+  ],
+  "priorHead": "b5cd2ab575d5a4db8b18c6b1baf65a1cfe17b2f2c4bb2d399f3ba0e20af7d1b9",
+  "replacement": {
+    "option": "relay",
+    "key": "environment.agency",
+    "state": "yes",
+    "ref": "SIM/agency/replacement-2026-12-21",
+    "recorded": "2026-12-21",
+    "entity": "22099131",
+    "site": "AP6 · 95M00098 · SIM-PHASE-7",
+    "period": "2027-01-15",
+    "scope": "c1dda5c98397ed8fa250ee5d367011592246432e4aa468d73a49d43ec5083f6f"
+  },
+  "originalReceiptSha256": "fe8c5fbebb1bd6c0ba97a2da23feeb5fd20e440207996070f208c87042363832",
+  "extension": {
+    "completion": "2027-02-04",
+    "deadline": "2027-01-31",
+    "revised": "2027-02-10"
+  },
+  "historicalCutoffs": {
+    "2026-12-14": "Packet-00a7961794f2050b1cc9e1696bf59a726984e54c8c192e31b92c52567ea0a0ff",
+    "2026-12-20": "Packet-15a86f4cc2b4c8037c8022a6cd2222c8ca02fa8f935f558956baacef06398f4c"
+  },
+  "wrongDateControl": {
+    "revised": "2027-02-11",
+    "evaluation": "unresolved",
+    "decisionId": "Packet-74343a2307070aab3ea7c9e82d52268f468925f7e3bd794493d3ef248a662a23",
+    "eligible": []
+  },
+  "needsReview": true,
+  "budgetApproval": "illustrative-human-choice-only"
+}

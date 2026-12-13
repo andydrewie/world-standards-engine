@@ -8,45 +8,45 @@ REPO = "https://github.com/andydrewie/world-standards-engine"
 # Task, public destination if any, local destination if any, question, evidence.
 TASKS = [
     ("supply", "", "chain.html",
-     ("Can we change a qualified part?", "已認可的零件可以變更嗎？"),
-     ("Order terms, site, current and proposed versions, dated tests and consent.",
-      "訂單條款、廠區、原版與擬用版本，以及附日期的測試和同意書。")),
+     ("Does the buyer’s approval cover the new part?", "換了零件，原先的客戶核准還有效嗎？"),
+     ("Check the site, revision and test dates against the order and the buyer’s reply.",
+      "依訂單與客戶回覆，核對廠址、零件版本與測試日期。")),
     ("buyer", None, "decision.html?profile=buyer",
-     ("Can we stand behind an electricity claim?", "用電聲明有充分依據嗎？"),
-     ("Buyer terms, production scope, eligible kWh and the bid assumptions.",
-      "買方條款、生產範圍、合格用電度數及報價假設。")),
+     ("Can we defend the clean power claim in our bid?", "投標時提出的潔淨用電聲明有憑據嗎？"),
+     ("Compare eligible kWh with the buyer’s terms and the production covered by the bid.",
+      "依買方條款與投標涵蓋的生產範圍，核對可計入的用電度數。")),
     ("equipment", None, "decision.html?profile=equipment",
      ("Can this equipment join the line?", "設備可以接入產線嗎？"),
-     ("Site, exact build, isolation tests, integrity checks and a recovery record.",
-      "廠區、確切版本、隔離測試、完整性檢查及復原紀錄。")),
+     ("Match the exact build and site to isolation tests, integrity checks and a recovery record.",
+      "確認隔離測試、完整性檢查與復原紀錄涵蓋該廠區及確切版本。")),
     ("design", None, "decision.html?profile=design",
      ("Can we use this design input?", "可以使用這份設計資料嗎？"),
-     ("Draft, recipient, origin and permission for each input, plus independent review.",
-      "草稿、接收方、每份資料的來源與授權，以及獨立審查結果。")),
+     ("Trace each input to its source. Check permissions for the draft and recipient, then look for independent review.",
+      "追溯每份資料的來源，確認授權涵蓋草稿與接收方，再查核獨立審查結果。")),
     ("milestone", None, "decision.html?profile=milestone",
-     ("Can we rely on a later trial date?", "可以採用新的試運轉日期嗎？"),
-     ("Governing terms, original deadline, effective approvals and a feasible schedule.",
-      "適用條款、原期限、生效核准文件及可行時程。")),
+     ("Can the trial move past the deadline?", "試運轉能延到原期限之後嗎？"),
+     ("Check who approved the extension, when it took effect and whether the schedule fits.",
+      "查明誰核准展延、何時生效，以及新時程能否趕上。")),
     ("scope", "scope/", "index.html",
      ("Does the opinion cover our Scope 1 claim?", "查證意見涵蓋範疇一聲明嗎？"),
-     ("Entity, period, sites, amount, intended use and the opinion with exact passages.",
-      "法人、期間、廠址、數量、用途及查證意見的原文出處。")),
+     ("Check the tonnes, sites, entity and period against the opinion. Review the intended use separately.",
+      "依查證意見核對排放量、廠址、法人與期間，再另行審查預定用途。")),
     ("board", "board/", None,
-     ("What should the committee resolve?", "委員會應決議什麼？"),
-     ("Proposal, alternatives, authority, supporting records and objections.",
-      "提案、替代方案、權限、佐證及異議。")),
+     ("Would the decision stand if evidence were withdrawn?", "佐證撤回後，原決議還成立嗎？"),
+     ("Compare plans, inspect the conditions and see why a decision returns for review.",
+      "比較方案與附帶條件，追查決議為何需要重新審議。")),
     ("prepare", "prepare/", None,
-     ("Can we commit to production?", "可以承諾投產嗎？"),
-     ("Staffing, capacity, financing, customer consent and water availability.",
-      "人力、產能、資金、客戶同意及供水情形。")),
+     ("Can we promise the first delivery date?", "首批交貨日能承諾嗎？"),
+     ("Weigh three production schedules against shift limits, buyer consent and a water test.",
+      "比較三種投產時程，核對工時限制、客戶同意與回收水測試。")),
     ("portfolio", "portfolio/", None,
-     ("Which requirements affect this activity?", "哪些要求會影響這項業務？"),
-     ("Explore 40 Taiwan cases by company, activity and evidence date.",
-      "依公司、業務及佐證日期探索臺灣的 40 個研究案例。")),
+     ("What if the evidence covers a different scope or year?", "若佐證的範圍或年度不符，結論會改變嗎？"),
+     ("Test a change or withdrawal in 40 simulated decisions across 20 Taiwanese companies.",
+      "以臺灣 20 家公司的公開資料模擬 40 項決策，試看佐證變動或撤回的影響。")),
     ("replay", "replay/", None,
-     ("What could we have known then?", "當時能掌握哪些資訊？"),
-     ("Historical commitments, public information at the cutoff and later outcomes.",
-      "過往承諾、截止日已公開的資訊及後續結果。")),
+     ("What would we have decided then?", "只看當時的資料，我們會怎麼決定？"),
+     ("Decide using only the public record at the time. Then see what changed.",
+      "依當時已公開的佐證選擇方案，再查看後續紀錄。")),
 ]
 
 
@@ -63,7 +63,7 @@ def page(zh, local, revision):
         actions = []
         if public is not None and (not local or not fresh):
             href = localized((BASE if local else "../") + public, zh)
-            label = t("Public example ↗", "公開案例 ↗") if local else t("Try example →", "試用案例 →")
+            label = t("Public example ↗", "公開案例 ↗") if local else t("Open example →", "查看案例 →")
             actions.append(f'<a class="example" href="{href}">{label}</a>')
         if fresh:
             path = localized(fresh, zh)
@@ -71,7 +71,7 @@ def page(zh, local, revision):
                 label = t("Open workspace →", "開啟工作區 →")
                 actions.append(f'<a class="open" href="../{escape(path)}">{label}</a>')
             else:
-                label = t("Use my inputs", "使用自己的資料")
+                label = t("Use my records", "使用我的資料")
                 url = escape("http://127.0.0.1:8765/" + path)
                 actions.append(f"""<details><summary>{label}</summary>
                 <p>{t("After local setup, open", "完成本機設定後，開啟")}</p>
@@ -80,13 +80,13 @@ def page(zh, local, revision):
           <div><h3>{t(*question)}</h3><p>{t(*inputs)}</p></div>
           <div class="actions">{''.join(actions)}</div></article>"""
 
-    title = t("What are you deciding?", "你想審查哪個決策？")
+    title = t("What would change your decision?", "什麼會改變決策？")
     lang = t("en", "zh-Hant")
-    state = t("Local workspace", "本機工作區") if local else t("Public examples", "公開案例")
+    state = t("Local workspace", "本機工作區") if local else t("Decision reviews", "決策審查")
     intro = (t("Start with an example or review your own evidence. Save a copy before leaving the workspace.",
                "可先試用範例，或審查自己的佐證。離開工作區前請先儲存副本。") if local else
-             t("Explore prepared results here. To evaluate your own records, run WSE on your computer.",
-               "在此探索預先計算的結果。要審查自己的資料，請在本機執行 WSE。"))
+             t("Pick a question. Compare prepared results here or run WSE on your computer to check your own evidence.",
+               "選一個問題，比較預先評估的結果。若要核對自己的佐證，請在本機執行 WSE。"))
     setup = "" if local else f"""<section id="setup" tabindex="-1">
        <h2>{t("Review your own records", "審查自己的資料")}</h2>
        <p>{t("With Git, Python 3.12, Bash and Elan installed, run these commands. The first run downloads dependencies.",
@@ -109,10 +109,10 @@ cd world-standards-engine
 <section><h2>{t("Review a change or a claim", "審查變更或聲明")}</h2>
 <p>{t("Each workspace takes new inputs and includes a worked example.", "各工作區可新增資料，並提供範例。") if local else t("All six reviews accept new inputs locally. The order and Scope 1 examples also run here.", "六項審查都能在本機輸入資料。訂單與範疇一另有線上範例。")}</p>
 {''.join(row(task) for task in TASKS if task[2])}</section>
-<section><h2>{t("Explore other prepared decisions", "探索其他預先計算的決策")}</h2>
-<p>{t("These public readers use existing examples only.", "以下公開頁面僅提供既有案例。")}</p>
+<section><h2>{t("Revisit a decision", "回頭檢視決策")}</h2>
+<p>{t("Use these prepared examples to challenge a decision as the evidence changes.", "透過以下預先評估的案例，檢視佐證變動後原決策是否仍然成立。")}</p>
 {''.join(row(task) for task in TASKS if not task[2])}</section>{setup}
-<footer>{t("A supported finding still needs an authorized decision.", "佐證充分，仍須由權責人員決定。")}</footer></main></body></html>""".encode()
+<footer>{t("The evidence informs the decision. The person with authority makes it.", "佐證是決策依據。最後仍由權責人員決定。")}</footer></main></body></html>""".encode()
 
 
 def assets(local, revision):

@@ -118,11 +118,11 @@ function tools(){
   $('#skip').textContent=t('Skip to proposal','跳至提案')
   $('#tools').innerHTML=btn("language",t("繁體中文","English"))+(local?
     btn('open',t("Open JSON","開啟 JSON"))+'<input id="upload" type="file" accept=".json" hidden>'+btn('new',t('+ New proposal','＋ 新增提案'),'gold')
-    :link(guide,t('Assess your proposal','評估自己的提案')))
-  $('#bar').innerHTML=`<div class="row"><label class="kicker" for="family">${t('Walkthrough','演練案例')}</label>
+    :link(guide,t('Local review guide','本機審查指南')))
+  $('#bar').innerHTML=`<div class="row"><label class="kicker" for="family">${t('Choose a case','選擇案例')}</label>
     <select id="family">${index<0?opt('',t('My proposal','我的提案'),true):''}${Object.entries(meta.names).map(([id,x])=>opt(id,tr(x),index>=0&&p.family===id)).join('')}</select>
-    <span class="mode">${local?t('Local evaluator · simulation','本機評估 · 模擬'):t('Precomputed · simulated records','預先計算 · 模擬紀錄')}</span></div>
-    <div class="row">${btn('save',t('Save JSON','儲存 JSON'))}${btn('brief',t('↓ Brief','↓ 摘要'))}${local?btn('xbrl','↓ XBRL')+btn('revise',t('Revise latest','修訂最新版'),'solid'):''}</div>`
+    <span class="mode">${local?t('Local evaluator · simulation','本機評估 · 模擬'):t('Simulation · What if evidence is withdrawn?','模擬情境 · 佐證撤回後，哪些事項須重審？')}</span></div>
+    <div class="row">${btn('save',t('Save JSON','儲存 JSON'))}${btn('brief',t('↓ Decision brief','↓ 決策摘要'))}${local?btn('xbrl','↓ XBRL')+btn('revise',t('Revise latest','修訂最新版'),'solid'):''}</div>`
   $('#family').onchange=e=>guard(async()=>{
     if(e.target.value && clearForExample()) {try {await choose(e.target.value)} catch(err){e.target.value=index<0?'':p.family;throw err}}
     else e.target.value=index<0?'':p.family
@@ -145,10 +145,10 @@ function tools(){
   }
   const archive=($('#wse-return')?'../portfolio/':'https://andydrewie.github.io/world-standards-engine/')+'?lang='+langKey()+'#2330-tool-review'
   $('#about').innerHTML=`<div>${t('Research edition · No company participation or permission to execute. Verify the law, scope and signatory before acting.','研究版 · 無公司參與，未授權執行。行動前請確認法規、範圍與簽署權限。')}</div>
-    <div>${link(guide,t('Local setup','本機安裝'))}　${link(repo,t('Sources & verification','來源與驗證'))}　${link(archive,t('Taiwan 20 archive','臺灣 20 歷史版'))}</div>`
+    <div>${link(guide,t('Local setup','本機安裝'))}　${link(repo,t('Sources & verification','來源與驗證'))}　${link(archive,t('Taiwan 20 cases','臺灣 20 家企業案例'))}</div>`
 }
 function timeline(){
-  const names=zh?['提案','新證據','有條件決定','條件完成','撤回佐證']:['Proposal','New evidence','Decision','Condition met','Withdrawal']
+  const names=zh?['提案','新證據','附條件決議','條件達成','撤回佐證']:['Proposal','New evidence','Decision','Condition met','Withdrawal']
   return index<0?'':`<div id="steps">${names.map((x,i)=>`<button data-index="${i}" ${selected(i===index)}><span>0${i+1}</span> ${x}</button>`).join('')}</div>`
 }
 function change(){
@@ -160,7 +160,7 @@ function change(){
 function draw(){
   tools()
   const el=$('#record')
-  const tabs={meeting:t('Meeting','會議'),investigate:t('Investigate','查證'),actions:t('Decision log','決策紀錄'),research:t('Case register','裁處與研究')}
+  const tabs={meeting:t('Compare','比較方案'),investigate:t('Evidence','追查佐證'),actions:t('Decision log','決策紀錄'),research:t('Prior cases','裁處與研究')}
   el.dataset.head=doc.head;el.dataset.version=v.version
   el.innerHTML=timeline()+`<div class="hero">
     <div class="kicker">${tr(a.organization.name)}　/　${esc(p.id)}　·　v${v.version}　/　${tr(meta.names[p.family])}</div>

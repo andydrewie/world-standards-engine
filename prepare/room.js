@@ -27,7 +27,7 @@ const days = v => v==null?word("unknown"):v===0?t("On deadline","當日交付"):
 const bad = f => !["satisfied","not-applicable"].includes(f.evaluation);
 const trail = {"missing":["Missing evidence","缺少佐證"],"conflict":["Conflicting evidence","佐證衝突"],"outside":["Outside capability","超出評估能力"],"excluded":["Not applicable","不適用"]};
 const outcome = f => f.coverage==="assessed"?word(f.evaluation):title(trail[f.coverage]);
-const stageNames = [["Proposal","提案"],["Buyer agrees","客戶同意"],["Meeting","會議決議"],["Support withdrawn","撤回佐證"],["Lot delivered","交貨結果"]];
+const stageNames = [["Proposal","提案"],["Buyer agrees","客戶同意"],["Conditional decision","附條件決議"],["Evidence withdrawn","佐證撤回"],["First lot delivered","首批交貨"]];
 function switcher(){
   return `<nav aria-label="${t("Prepared snapshots","預設案例")}">${stageNames.map((name,i)=>`
     ${i===4?`<span>${t("or","或")}</span>`:""}
@@ -38,7 +38,7 @@ function compare(p,a){
   const high = Math.max(1,target,...a.alternatives.map(x=>x.elapsed||0))*1.06;
   const x = n => Math.max(0,n/high*400);
   return `<div class="compare"><div class="columns meta">
-    <span>${t("Select a plan","選擇方案")}</span><span>${t("Estimate · TWD","估計 · 新臺幣")}</span>
+    <span>${t("Inspect a plan","檢視方案")}</span><span>${t("Estimate · TWD","估計 · 新臺幣")}</span>
     <span class="axis">${short(p.date)}<strong>${t("Due","期限")} ${short(p.target)}</strong></span>
     <span>${t("First lot","首批交貨")}</span><span>${t("Assessment","評估")}</span></div>
     ${a.alternatives.map((o,i)=>{
@@ -108,27 +108,27 @@ function render(){
   $("#mode").textContent=reader?t("Prepared exercise","預設演練"):t("Local exercise","本機演練");
   $("#language").textContent=t("繁體中文","English");
   const observation=d.observations.at(-1);
-  const story = stage===0?t("Only the partner plan can meet the deadline within the modeled hours. The buyer has yet to accept it.","僅協力方案能兼顧受評工時與交期，尚待客戶同意。"):
-    stage===1?t(`The buyer accepts the partner line. Its margin is tight at ${days(opt("relay").slack)}.`,`客戶同意使用協力產線，交貨僅能${days(opt("relay").slack)}。`):
-    stage===2?t("The board simulation reserves capacity subject to a backup test slot. Explore two possible outcomes.","模擬董事會要求先確認備援測試時段。比較兩種後續情境。"):
-    stage===3?t("The environmental extension has lost support. Return the commitment to reviewers.","環評展延的佐證已撤回，應重新審議。"):
+  const story = stage===0?t("Only the partner line meets the deadline within the shift limits. The file still lacks buyer consent for this site and process.","只有協力產線能在工時限制內如期交貨。這個廠址與製程還缺客戶同意的佐證。"):
+    stage===1?t(`The buyer accepts the partner line. Check the time left for a retest (${days(opt("relay").slack)}).`,`客戶已同意使用協力產線。預計交貨只比期限${days(opt("relay").slack)}，複測時間很緊。`):
+    stage===2?t("The simulated board requires a backup test slot before reserving capacity. Compare outcomes 04a and 04b.","模擬董事會要求先確認備援測試時段，才能預留產能。比較兩種後續情境。"):
+    stage===3?t("The extension lost its supporting evidence. Recheck the environmental deadline. Buyer consent still stands.","環評展延的佐證已撤回，須重審期限。客戶同意仍有佐證。"):
     stage===4?t(`On the other branch, the lot arrives ${days(-observation.vsTarget)} and TWD ${money(observation.aboveHigh)} above the high estimate.`,`另一情境下，交貨${days(-observation.vsTarget)}，支出超出估計上限新臺幣 ${num(observation.aboveHigh)} 元。`):
     title(p.objectives);
   room.innerHTML=`${switcher()}
     <section class="hero">
       <div><div class="meta">${t("Simulation","模擬")} · ${esc(p.id)} · ${title(a.organization.name)} / ${esc(p.entity)} · ${p.date.slice(0,4)}</div>
-      <h1>${t(`Can we deliver by ${short(p.target)}?`,`能否在 ${short(p.target)}如期交貨？`)}</h1>
+      <h1>${t(`Can we promise the first lot by ${short(p.target)}?`,`首批能在 <span style="white-space:nowrap">${short(p.target)}</span> 如期交貨嗎？`)}</h1>
       <p>${story}</p></div>
       <div class="exports"><button class="primary" id="brief">↓ ${t("Meeting brief","會議摘要")}</button>
       <button id="save">↓ JSON</button><button id="xbrl">↓ XBRL</button>
-      ${reader?`<a href="${guide}">${t("Prepare your own case locally","在本機準備提案")} →</a>`:`<button id="tools">${t("Edit & record","編輯與記錄")} →</button>`}</div>
+      ${reader?`<a href="${guide}">${t("Local preparation guide","本機提案指南")} →</a>`:`<button id="tools">${t("Edit & record","編輯與記錄")} →</button>`}</div>
     </section>
     ${d.needsReview?`<div role="status" class="attention"><b>${t("Reconsider the recorded choice","重新審議已記錄的決議")}</b>
       · ${d.reopen.map(k=>title(a.alternatives.find(x=>x.id===k.split("/")[0])?.findings.find(f=>f.ruleId===k.split("/")[1])?.title||k)).join(" · ")||t("Review the conditions and changed record.","核對條件與紀錄變更。")}
       ${d.observations.length?t("The plans below show the original assessment.","以下方案為原始評估。"):""}</div>`:""}
     <div class="line"><span>${title(p.action)}</span><small>${t("Evidence through","資料截至")} ${p.cutoff}</small></div>
     ${compare(p,a)}
-    <section class="result"><div><strong>${d.observations.length?t("At the meeting · ","會議當時 · "):""}${t("Model preference","模型偏好")}</strong> · ${word(p.preference)}　${r.alternativeId?title(opt(r.alternativeId).label)+" · ":""}${word(r.status)}</div><div>${t("Simulation only · no authority to act","僅供演練 · 無執行授權")}</div></section>
+    <section class="result"><div><strong>${d.observations.length?t("At the meeting · ","會議當時 · "):""}${t("Ranking priority","排序依據")}</strong> · ${word(p.preference)}　${r.alternativeId?title(opt(r.alternativeId).label)+" · ":""}${word(r.status)}</div><div>${t("Simulation only · no authority to act","僅供演練 · 無執行授權")}</div></section>
     <div class="layout">${issues(o,a)}${ledger(d,v)}</div>
     <section class="panel notes"><details id="limits"><summary>${t("Scope, assumptions and evidence trail","範圍、假設與佐證")}</summary>
     <p>${title(p.owner)} · ${esc(p.site)} · ${title(p.objectives)}</p>

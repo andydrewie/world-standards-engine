@@ -42,6 +42,7 @@ void comparison(int id,double t,bool tall) {
     }else level(center,w,tall);
 }
 
+#include "riser.hpp"
 void restored(double t, bool portrait, bool alt) {
     if(t < 4.7) {
         history(t,portrait,alt);
@@ -98,6 +99,8 @@ void shot(int id,double t,bool portrait,bool alt){
     if(id==1)return signal_cut::price(t,portrait,alt);
     if(id==2)return signal_cut::filing(t,portrait,alt);
 #endif
+    if(id==3 && t>8.3-.93) return liftReview(t-8.3,portrait,alt);
+    if(id==4 && t<4.7) return liftReview(t,portrait,alt);
     if(id==4)restored(t,portrait,alt);
     else if(id==1)quotation(t,portrait,alt);
     else if(id==2){

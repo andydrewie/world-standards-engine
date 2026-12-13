@@ -3,6 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from mismatch import revise
 from release import add_replies
+from stamp import stamp
 import sys
 
 import numpy as np
@@ -122,7 +123,9 @@ def render(source, destination):
         write(original, output, target=-28.5, ceiling=-7)
         refused = Path(directory)/"mismatch.flac"
         revise(original, refused)
-        add_replies(refused, destination)
+        replies = Path(directory)/"replies.flac"
+        add_replies(refused, replies)
+        stamp(replies, destination)
 
 
 if __name__ == '__main__':

@@ -60,6 +60,8 @@ The [timed script](cues.json) and [titles](titles.py) use the [revised timeline]
 
 **Watch the checks with the sound off.** At 14.23 seconds a cross marks the gap between B and C. At 36.83 seconds a [green pulse](alarm.py) travels out from the partner’s check when the buyer accepts C. At 46.83 seconds only the water test row lights up. The [date scale](deadline.py) holds the test at 4 February so the change in deadline is visible. Buyer consent stands throughout that second review.
 
+**Follow the lift.** As the partner strip rolls away, the lower doors part. Two pistons drive the dated records up to the upper rail. A [spring and damper](restore_scene/riser.hpp) let the loaded board settle while the camera holds. The two halves of the deadline ruler share a nine-pixel stroke on both visits. [Decoded measurements](motion.json) track the moving edge of the water key, every day marker, both strokes and the two [rubber stamps](sound/stamp.py) in the final soundtracks. Recheck with `python3 inspect_motion.py /tmp/line07-signed/output`.
+
 **With sound on**, a falling pair of tones at the mismatch returns in reverse order when consent arrives. Listen for a quieter echo as the deadline is confirmed. See [the score and mix](sound/SCORE.md) for the continuous 11–13 second transition, dialogue sidechain and signature effects.
 
 [English voice](en.flac) · [國語旁白](cmn.flac) · [Music](sound/music.flac) · [Effects](sound/foley.flac) · [English mix](sound/en.json) · [國語混音](sound/cmn.json)
@@ -71,7 +73,9 @@ bash render.sh /tmp/line07-signed
 python3 preview.py /tmp/line07-signed/output /tmp/line07-github
 ~~~
 
-Both orientations and languages use **Follow the signal**. The renderer builds a full-view intermediate, then [splices](alternate.py) the selected factory and XBRL shots from 19.000 to 31.500 seconds. The [comparison check](compare.py) checks all 1,407 surrounding video packets per film and the two soundtracks. The [full-view receipt](full-view.json) preserves the earlier composition. Run `python3 compare.py` to check both sets of saved measurements.
+Both orientations and languages use **Follow the signal**. The renderer builds a full-view intermediate, then [splices](alternate.py) the selected factory and XBRL shots from 19.000 to 31.500 seconds. The [comparison check](compare.py) checks all 1,407 surrounding video packets per film and the two soundtracks. The [full-view receipt](full-view.json) preserves the earlier composition. Run `python3 compare.py` to check that receipt against the [selected B before the lift](selected-b.json). The full rebuild compares a new pair with the same updated soundtrack.
+
+For this finishing pass [polish.py](polish.py) also accepts the earlier selected B movies, a directory of new WATER, GATE and REOPEN negatives, a directory with both rebuilt WAV mixes and a fresh destination, in that order. It checks the incoming SHA-256 and every assembled H.264 packet. Only frames 492–569 and 945–1443 are re-encoded. Each movie retains its other 1,205 original video packets, including the signature. The effects stem adds two seal impressions. The two performances, music and subtitle clocks stay in place.
 
 [Release hashes](dist.json) and [decoder measurements](decoded.json) identify the ten finished exports and six subtitle files. Encoding can vary by platform. The [preview manifest](previews.json) ties the four silent GitHub previews to their captioned releases. Open the player for sound, controls and selectable subtitles.
 

@@ -24,11 +24,13 @@ def ruler(im,t,zh,face):
     def day(n):
         return round(left+(right-left)*n/10)
     y=round(rh*.412)
-    d.line((left,y,right,y),fill='#62817c',width=3)
+    # Equal edges on either side of the diamond, even when scaled for phones.
+    stroke=9
+    d.line((left,y,right,y),fill='#587472',width=stroke)
     for i in range(11):
         d.line((day(i),y-9,day(i),y+9),fill='#88a39c',width=3)
     axis=GOLD if first else '#63dfbd'
-    d.line((day(0),y,day((4 if first else 10)*ease((phase-.15)/.61)),y),fill=axis,width=9)
+    d.line((day(0),y,day((4 if first else 10)*ease((phase-.15)/.61)),y),fill=axis,width=stroke)
     for i in (0,4,10):
         if i==10 and first:
             continue

@@ -49,8 +49,10 @@ def stage(previous, movies, output, revision, link_exports=False):
     def read(path):
         return git("show",revision+":"+path)
     for name in ["stage.py","home.py","secondary.py","verify.py","check.py","dist.json","decoded.json",
-                 "compare.py","full-view.json","amounts.py","film.py","titles.py","pen/seals.py","pen/return.cpp","render.sh",
-                 "pen/render.sh","restore_scene/quote.hpp","restore_scene/signal.hpp","alternate.py","restore_scene/restore.cpp","restore_scene/render.sh"]:
+                 "compare.py","full-view.json","selected-b.json","polish.py","deadline.py","timeline.json",
+                 "inspect_motion.py","motion.json","sound/stamp.py","sound/foley.flac","sound/effects.py",
+                 "sound/tones.json","sound/en.json","sound/cmn.json","amounts.py","film.py","titles.py","pen/seals.py","pen/return.cpp","render.sh",
+                 "pen/render.sh","restore_scene/riser.hpp","restore_scene/quote.hpp","restore_scene/signal.hpp","alternate.py","restore_scene/restore.cpp","restore_scene/render.sh"]:
         if read("media/sign/"+name) != (ROOT/name).read_bytes():
             raise ValueError("Run from a clean checkout of the same cut")
     verify.validate()

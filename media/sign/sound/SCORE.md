@@ -2,7 +2,7 @@
 
 The continuous score in G for *Before You Say Yes*, the illustrative budget approval edition. B–A–D–G on piano leads the pen into the world of the order. Bowed strings and mallets pick up speed on the operating floor. The pulse continues through the buyer revision mismatch. When the buyer accepts C, a soft pair of ascending notes answers the earlier falling alarm. At 42.35 s one upper note moves from E to E-flat as the extension evidence is pulled. At 46.85 s a brass latch seats beneath a quieter return of the two notes as fresh evidence supports the revised deadline. The opening phrase returns when the human decision maker signs the budget approval. The music ends on G6/9.
 
-The instruments use synthesized string modes, detuned oscillators, tuned percussion, noise and stereo room responses. The physical effects adapt the earlier film’s original foley. Added metal tension carries over the revision cut. The paper rustle recedes beneath the fresh evidence cue. The pen touches down at 50.00 s. The final gesture at 52.10–52.47 s follows the lift and return to dot the i in Morris. This picture revision retains both audio mixes. The previous pen roll is removed. The retained voices are separate generated performances.
+The instruments use synthesized string modes, detuned oscillators, tuned percussion, noise and stereo room responses. The physical effects adapt the earlier film’s original foley. Added metal tension carries over the revision cut. The paper rustle recedes beneath the fresh evidence cue. The pen touches down at 50.00 s. The final gesture at 52.10–52.47 s follows the lift and return to dot the i in Morris. After the pen leaves, two rubber impressions finish the page. The previous pen roll is removed. The retained voices are separate generated performances.
 
 ## Rebuild either language
 
@@ -38,7 +38,13 @@ At 12.51 s two pitches rise and stop a semitone apart. Six increasingly close cl
 
 The [reply](release.py) reverses the rejection’s B–D pitch order, moving up from D5 to B5. The first note lands at 36.830 s and the second at 37.060 s. Two closely tuned modes and a quieter lower octave give each strike a rounded attack and brief decay. The same pair returns about 5 dB softer at 46.830 and 47.060 s.
 
-The build adds the reply after the mismatch pass. The two edits to the effects stem are confined to 36.830–37.787 s and 46.830–47.787 s. All other decoded samples, including the B/C alarm, stay identical. The complete mixes are then mastered separately for each language.
+The build adds the reply after the mismatch pass. The two replies occupy 36.830–37.787 s and 46.830–47.787 s. The B/C alarm stays unchanged.
+
+## Two seals on the paper
+
+The [stamp sounds](stamp.py) land on the first visible frames of the [two impressions](../pen/return.cpp). At 30 fps, with zero-based frame numbers, the larger LINE-07 seal appears on frame 1599 (53.300 s). The smaller Morris seal follows seven frames later on frame 1606 (53.533… s). The first contact flexes the paper and compresses a rubber pad. The second answers a little higher and lighter. Both leave a short, soft pop as the ink releases.
+
+The effects build adds these two original synthesized strikes last. Each occupies at most 227 ms, including the short reflections from the desk. Every decoded effects sample outside those intervals matches the previous stem. The music and voices are unchanged. The complete mixes are mastered separately for each language.
 
 ## Check the six notes in the exported videos
 

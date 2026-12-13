@@ -1,6 +1,7 @@
 """Check the two private camera edits from decoded reports and, optionally, exports.
 
-Use check.py for both full decodes before running this on a fresh build.
+Default to the archived A/B pair with identical audio. Supply both new reports
+for a fresh build, as render.sh does. The new seals change the sound on both cuts.
 """
 from pathlib import Path
 import sys
@@ -36,7 +37,7 @@ def compare(a, b, directories=()):
 if __name__ == "__main__":
     if len(sys.argv) not in (1, 3, 5):
         raise SystemExit("compare.py [A-report B-report [A-folder B-folder]]")
-    reports = sys.argv[1:3] or ["full-view.json", "decoded.json"]
+    reports = sys.argv[1:3] or ["full-view.json", "selected-b.json"]
     compare(*(verify.load(Path(path).resolve() if len(sys.argv) > 1 else path) for path in reports),
             directories=tuple(map(Path, sys.argv[3:])))
     print("A and B · 20 different movies, 10 matched soundtracks and 6 shared sidecars")

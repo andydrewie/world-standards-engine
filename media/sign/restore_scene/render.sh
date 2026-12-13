@@ -23,7 +23,10 @@ scene = Path(sys.argv[1]).read_text()
 # Engrave amounts once, with currency and magnitude physically attached.
 # In the portrait gate, carry the rejected plans an extra 0.48 stage
 # units so the last strip clears the lower edge on a level lens.
-for old, new in [('V p={0,-1.4,.16};','V p={0,-1.4,.16+.82*sin(PI*a)};'),
+for old, new in [('void history(double t,bool P,bool alt){',
+                  'void history(double t,bool P,bool alt,bool base=true){'),
+                 ('bed(t*.198+undo*.7);','if(base)bed(t*.198+undo*.7);'),
+                 ('V p={0,-1.4,.16};','V p={0,-1.4,.16+.82*sin(PI*a)};'),
                  ('label(k?"TWD 793,284,250":"7,932,842,500,000",{0,-.27,.289},.567,snow);',
                   'amount(k+2,alt,{0,-.275,.289},7.96);'),
                  ('label(k?"0.01%   /   ASSUMPTION":"CONSOLIDATED ASSETS",{0,.494,.289},.227,ivory);',''),

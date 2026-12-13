@@ -87,6 +87,18 @@ class BriefCommandTests(unittest.TestCase):
             self.assertIn(report["digest"], text)
             self.assertNotIn("PRIVATE", text)
 
+    def test_executive_route_uses_names_and_units_instead_of_transport_arrays(self):
+        from research.chain.scenarios import change
+        air = change("air")
+        order = str(ROOT / "runs/chain/order.json")
+        for lang, line in (("en", "Route · Ocean 7 → Air 4"), ("zh-Hant", "路線 · Ocean 7 → Air 4")):
+            text = self.invoke("supply", order, "--append", "-", "--view", "executive",
+                               "--lang", lang, "--format", "text", stdin=canonical(air))
+            self.assertIn(line, text)
+            self.assertIn("24 → 4", text)
+            self.assertNotIn("['Ocean", text)
+            self.assertNotIn("chemistry, equipment", text)
+
     def test_native_drafts_and_withdrawn_buyer_packet(self):
         for _, draft in drafts():
             with self.subTest(profile=draft["profile"]):

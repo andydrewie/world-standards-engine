@@ -89,15 +89,30 @@ def _text(data, language):
              f"{label('Selected checks', '所選項目')} · {support(data['answer'], data['support'])}",
              f"{label('Required checks', '必要項目')} · {support(data['requiredAnswer'], data['requiredSupport'])}",
              label("Human review only. No authority to act or publish.", "僅供人工審查，未授權執行或發布。")]
+    names = dict(feed=("Input lot", "投入批次"), processor=("Processor", "加工廠"),
+                 equipment=("Equipment", "設備"), pack=("Packaging", "包裝"),
+                 adhesive=("Adhesive", "黏著劑"), lane=("Route", "路線"),
+                 days=("Transit days", "運輸天數"), factors=("Emission factors", "排放係數"),
+                 service=("Service", "服務"))
     for key, change in (data["proposalDelta"] or {}).items():
+        title = names[key][index]
+        detail = label("Details changed", "細節已變更")
         if "before" in change:
-            lines.append(f"{key} · {change['before']} → {change['proposed']}")
-        else:
-            lines.append(f"{key} · {label('Details changed', '細節已變更')}")
+            old, new = change["before"], change["proposed"]
+            if key == "lane":
+                # Preserve the full mass and legs in JSON. Names alone may stay the same.
+                old, new = old[0], new[0]
+            if old != new:
+                detail = f"{old} → {new}"
+            else:
+                detail = f"{old} · {detail}"
+        lines.append(f"{title} · {detail}")
     if subject.get("example"):
         lines.insert(0, label("Fictional example", "虛構案例"))
     if data["outside"]:
-        lines.append(f"{label('Outside review', '未納入本次審查')} · {', '.join(data['outside'])}")
+        from .chain import PROMISES
+        outside = label(", ", "、").join(PROMISES[key]["name"][index] for key in data["outside"])
+        lines.append(f"{label('Outside review', '未納入本次審查')} · {outside}")
     if "tasks" not in data:
         lines.append(f"{label('Open tasks', '待辦工作')} · {data['taskCount']}")
         if data["taskCount"] > 1:
@@ -106,9 +121,10 @@ def _text(data, language):
         lines.extend(["", f"{label('Current tasks', '待辦工作')} · {len(data['tasks'])}"])
         for task in data["tasks"]:
             kind = label("Required", "必要") if task["required"] else label("Additional", "加選")
-            lines.extend([f"{task['id']} · {kind} · {task['owner'][index]} · {task['reason'][index]}",
+            affected = label(", ", "、").join(data["commitments"][key]["name"][index] for key in task["affects"])
+            lines.extend([f"{task['name'][index]} · {kind} · {task['owner'][index]} · {task['reason'][index]}",
                           f"  {task['ask'][index]}",
-                          f"  {label('Affects', '影響項目')} · {', '.join(task['affects'])}",
+                          f"  {label('Affects', '影響項目')} · {affected}",
                           f"  {label('Sources', '來源')} · {', '.join(task['sources'])}"])
         for key, en, zh in (("opened", "New", "新增"), ("retained", "Still open", "仍待處理"),
                             ("revised", "Evidence changed", "佐證有變動"), ("closed", "Supported", "已取得佐證"),

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Before You Say Yes · World Standards Engine</title>
+<meta name="theme-color" content="#071517">
+<link rel="icon" href="../mark.svg">
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#071517;color:#fff6e5;font:1rem/1.4 system-ui,sans-serif}
+main {display:grid;align-content:center;justify-items:center;min-height:100vh;min-height:100dvh;
+ padding: max(.6rem,env(safe-area-inset-top)) max(.75rem,env(safe-area-inset-right)) max(.6rem,env(safe-area-inset-bottom)) max(.75rem,env(safe-area-inset-left))}
+header,footer {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 1rem;width:100%;max-width:80rem}
+h1 {font:normal clamp(1.35rem,3vw,2.15rem)/1.2 Georgia,serif;margin:.3em 0}
+a,button {font:inherit;font-size:.95rem;color:#ffc886;cursor:pointer;padding:.55rem .1rem;text-underline-offset:.2rem}
+button {border:none;background:transparent;text-decoration:underline}
+a:focus-visible,button:focus-visible,video:focus-visible {outline:3px solid #87ece0;outline-offset:3px}
+section {position:relative;max-width:80rem;width:min(100%, max(20rem,calc((100dvh - 9rem)*16/9)));background:#000}
+[data-shape=portrait] section {width:min(100%, max(14rem,calc((100dvh - 9rem)*9/16)))}
+video {display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+[data-shape=portrait] video {aspect-ratio:9/16}
+video:fullscreen {width:100%;height:100%;object-fit:contain}
+#play {position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:max-content;
+ background:#072322f2;color:#fff9e8;font-size:1rem;font-weight:bold;padding:.9rem 1.4rem;border:1px solid #ffcc8f;border-radius:2rem;text-decoration:none}
+footer {margin-top:.45rem;border-top:1px solid #284447}
+#status {max-width:34rem;color:#ffce90}
+@media(max-height:540px) and (orientation:landscape) {
+ main {display:block;padding:0}
+ section {margin:auto;width:min(100%,calc(100dvh * 16/9))}
+ header,footer {padding-inline:1rem}
+}
+@media(min-width:561px) and (min-height:541px){main {padding-inline:4vw}}
+</style>
+<main>
+<header>
+ <h1 id="title">Before You Say Yes</h1>
+ <a id="voice" href="?lang=zh-Hant" lang="zh-Hant">國語版</a>
+</header>
+<section>
+ <video id="movie" controls playsinline aria-labelledby="title" preload="metadata"></video>
+ <button id="play" hidden>▶ Play film</button>
+</section>
+<div role="status" id="status"></div>
+<footer>
+ <button id="switch" hidden></button>
+ <a id="save" href="https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/landscape-en.mp4">Download MP4</a>
+ <a id="notes" href="./">Transcript &amp; sources</a>
+</footer>
+<noscript><a href="https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/portrait-en.mp4">English · 9:16</a>
+<a href="https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/landscape-cmn-zh-Hant.mp4">國語 · 16:9</a>
+<a href="https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/portrait-cmn-zh-Hant.mp4">國語 · 9:16</a></noscript>
+</main>
+<script>
+"use strict";
+const base = "https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/";
+const hashes = {"cmn.srt":"85ec436262c64d6624999a2e00b60c20b7df0209bf195b90b28b2e89589f1372","cmn.vtt":"9ae1f12af97b77ce8954415cabea207991ff6c95c20d307e92be2037f43b251e","en.srt":"d5d6acb36555bd05418ea4b3abb96b464a3151968a8a7c8d521c90191a28093f","en.vtt":"844db2f0823ea459660e018b5e4a05e732d57baa6a1599271380f3096fb2c520","landscape-cmn-zh-Hant.mp4":"952b5eb94326af7cc5b62a14b2a6d8d0f2c839ff9d0a22bb0d2895a8710bca0a","landscape-cmn.mp4":"499f6e79ad4656da7b7526fe8044a89080b6d4ff6f998f4b485cfbd962135c60","landscape-en.mp4":"702c99735a10ec3c489acd79116c02c7c98a879106fa719f589d6d6b32671587","landscape-zh-Hant.mp4":"5bfcd5df236591e33e52c63b852147ce3bd14012cdb4d68be27202fb7a6c344d","landscape.mp4":"2bd0b06b736e58ec508a6467feade59ad9d0a4d397877cb08812c1262b8b245e","portrait-cmn-zh-Hant.mp4":"3fa528721fe50bb0d0adac211d952f4c8d6a3c0c1fba2cde773ece286b347965","portrait-cmn.mp4":"8c7181a45a4d66086afd9c756fe3404de08cbd66df162687550b4df3d34df804","portrait-en.mp4":"133b5069861a6418d63453c8fcea4a42adccc156cf82701c4288b23a4cfc4b37","portrait-zh-Hant.mp4":"5bbebfb239852837fb9c3e5bd209c7735725fd319f90954f6a3816017f5f32ae","portrait.mp4":"f88a7601ce38494ba863668dd046b309762e956d9f262cacc7c3c97e1c55f44d","zh-Hant.srt":"85ec436262c64d6624999a2e00b60c20b7df0209bf195b90b28b2e89589f1372","zh-Hant.vtt":"9ae1f12af97b77ce8954415cabea207991ff6c95c20d307e92be2037f43b251e"};
+const media = matchMedia("(max-width: 560px) and (orientation: portrait) and (pointer: coarse) and (hover: none)");
+const $ = id => document.getElementById(id);
+const movie = $("movie");
+const params = new URLSearchParams(location.search);
+let zh = params.get("lang") === "zh-Hant";
+let shape = params.get("aspect");
+let manual = ["landscape","portrait"].includes(shape);
+let position = 0, generation = 0, blobURL, active;
+const t = (en,cmn) => zh ? cmn : en;
+
+function play() {
+  const g = generation;
+  movie.play().catch(() => {
+    if (g === generation && !movie.error && movie.paused) $("play").hidden = false;
+  });
+}
+
+function show(first) {
+  if (!manual) shape = media.matches ? "portrait" : "landscape";
+  const name = shape + (zh ? "-cmn-zh-Hant" : "-en") + ".mp4";
+  if (active === name) return;
+  active = name;
+  const g = ++generation;
+  const resume = first || (!movie.paused && !movie.ended);
+  if (movie.readyState) position = movie.ended ? 0 : movie.currentTime;
+  document.documentElement.dataset.shape = shape;
+  document.documentElement.lang = t("en","zh-Hant");
+  $("title").textContent = t("Before You Say Yes","在你答應之前");
+  document.title = $("title").textContent + " · World Standards Engine";
+  $("switch").textContent = shape === "portrait" ? t("Landscape","切換橫式") : t("Portrait","切換直式");
+  $("switch").hidden = false;
+  $("save").href = base + name;
+  $("save").textContent = t("Download MP4","下載影片");
+  $("voice").textContent = t("國語版","English");
+  $("voice").lang = t("zh-Hant","en");
+  $("voice").href = t("?lang=zh-Hant","?lang=en") + (manual ? "&aspect="+shape : "");
+  $("notes").href = "./" + t("","?lang=zh-Hant") + "#transcript";
+  $("notes").textContent = t("Transcript & sources","旁白與出處");
+  $("status").textContent = "";
+  $("play").textContent = t("▶ Play film","▶ 播放影片");
+  $("play").hidden = true;
+  movie.poster = shape + ".jpg";
+  if (blobURL) URL.revokeObjectURL(blobURL);
+  movie.onloadedmetadata = () => {
+    if (position > 0 && position < movie.duration) movie.currentTime = position;
+  };
+  // Some browsers refuse application/octet-stream in a video element.
+  // Only recover from a complete file whose SHA-256 matches this approved cut.
+  movie.onerror = async () => {
+    if (g !== generation) return;
+    movie.onerror = null;
+    $("status").textContent = t("Checking the alternate copy…","正在檢查備用影片…");
+    for (const url of [base + name, name + "?cut=" + hashes[name]]) {
+      try {
+        const r = await fetch(url);
+        if (!r.ok) continue;
+        const data = await r.arrayBuffer();
+        const sha = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",data)),
+                               x=>x.toString(16).padStart(2,"0")).join("");
+        if (sha !== hashes[name]) continue;
+        if (g !== generation) return;
+        blobURL = URL.createObjectURL(new Blob([data],{type:"video/mp4"}));
+        movie.src = blobURL;
+        $("status").textContent = "";
+        if (resume) play();
+        return;
+      } catch (_) { /* Try the other copy, then offer the pinned download. */ }
+    }
+    if (g === generation) $("status").textContent = t("Playback unavailable. Use Download MP4.","無法播放，請下載影片。");
+  };
+  movie.src = base + name;
+  if (resume) play();
+  if (window.matchMedia("(orientation: landscape) and (max-height: 540px)").matches)
+    requestAnimationFrame(()=>movie.scrollIntoView({block:"start"}));
+}
+movie.onplay = () => { $("play").hidden = true; };
+$("play").onclick = play;
+$("switch").onclick = () => {
+  manual = true;
+  shape = shape === "portrait" ? "landscape" : "portrait";
+  show(false);
+};
+$("voice").onclick = event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  history.replaceState(null,"",$("voice").href);
+  zh = !zh;
+  show(false);
+};
+media.addEventListener("change",()=>{ if (!manual) show(false); });
+show(true);
+</script>
+</html>

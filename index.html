@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: 'self'; media-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: 'self'; media-src 'self' https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
 <link rel="icon" href="data:,">
 <title>Does approval still apply? · World Standards Engine</title>
 <meta name="description" content="Review a supplier change with World Standards Engine. Compare three buyer responses to see which requirements still hold and who should act next.">
@@ -594,7 +594,7 @@ const landing = (() => {
   const play = $("#start-film");
   const still = $("#film-still");
   const error = $("#film-error");
-  const compact = matchMedia("(max-width: 640px) and (orientation: portrait)");
+  const compact = matchMedia("(max-width: 560px) and (orientation: portrait) and (pointer: coarse) and (hover: none)");
   const publicSite = "https://andydrewie.github.io/world-standards-engine/";
   const offline = !["https:", "http:"].includes(location.protocol) || local;
   const words = [...document.querySelectorAll("#opening [data-zh]")].map(item => [item, item.textContent]);
@@ -637,7 +637,7 @@ const landing = (() => {
     track.track.mode = "showing";
     if (position > 0) film.preload = "metadata";
     film.poster = "before/" + shape + ".jpg";
-    film.src = "before/" + edition + ".mp4";
+    film.src = "https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/" + edition + ".mp4";
     film.onloadedmetadata = () => {
       if (position > 0 && position < film.duration) film.currentTime = position;
     };

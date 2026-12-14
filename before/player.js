@@ -8,8 +8,10 @@
   const words = [...document.querySelectorAll("[data-zh]")].map(node => [node, node.textContent]);
   const query = new URLSearchParams(location.search);
   const requested = query.get("aspect");
-  const aspect = ["landscape", "portrait"].includes(requested)
-    ? requested : matchMedia("(max-width:640px)").matches ? "portrait" : "landscape";
+  const display = matchMedia("(max-width: 560px) and (orientation: portrait) and (pointer: coarse) and (hover: none)");
+  let manual = ["landscape", "portrait"].includes(requested);
+  const aspect = manual
+    ? requested : display.matches ? "portrait" : "landscape";
   const chinese = query.get("lang") === "zh-Hant";
   const audio = ["en", "cmn"].includes(query.get("audio"))
     ? query.get("audio") : chinese ? "cmn" : "en";
@@ -26,7 +28,7 @@
     byId("narrator").textContent = mandarin
       ? (zh ? "國語旁白" : "Mandarin narration") : (zh ? "英語旁白" : "English narration");
     byId("transcript-cmn").hidden = !mandarin;
-    byId("open-mp4").href = page.dataset.aspect + (mandarin ? "-cmn-zh-Hant" : "-" + page.lang) + ".mp4";
+    byId("open-mp4").href = "https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/" + page.dataset.aspect + (mandarin ? "-cmn-zh-Hant" : "-" + page.lang) + ".mp4";
     byId("open-mp4").textContent = zh ? "開啟繁體字幕版 MP4"
       : mandarin ? "MP4 with Chinese captions" : "Open captioned MP4";
     byId("language").href = locationFor(byId("language").lang);
@@ -92,7 +94,7 @@
       if (pendingPosition > 0 && pendingPosition < video.duration) video.currentTime = pendingPosition;
     };
     video.poster = shape + ".jpg";
-    video.src = shape + (voice === "cmn" ? "-cmn" : "") + ".mp4";
+    video.src = "https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/" + shape + (voice === "cmn" ? "-cmn" : "") + ".mp4";
     showCaptions(captions);
     updateEdition();
     if (playing) video.play().catch(() => { /* Native playback controls remain available. */ });
@@ -107,7 +109,7 @@
   for (const button of byId("controls").querySelectorAll("button")) {
     button.addEventListener("click", () => {
       if (voices.contains(button)) showCut(page.dataset.aspect, button.id.slice("audio-".length));
-      else showCut(button.id, page.dataset.audio);
+      else { manual = true; showCut(button.id, page.dataset.audio); }
       history.replaceState(null, "", locationFor(page.lang));
     });
   }
@@ -127,6 +129,9 @@
     });
     if (location.hash === anchor.hash) target.open = true;
   }
+      display.addEventListener("change", () => {
+    if (!manual) showCut(display.matches ? "portrait" : "landscape", page.dataset.audio);
+  });
   selectLanguage(chinese);
   showCut(aspect, audio);
   byId("controls").hidden = video.hidden = false;

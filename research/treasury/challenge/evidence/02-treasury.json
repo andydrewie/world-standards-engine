@@ -1,0 +1,212 @@
+{
+  "build": {
+    ".lake/build/bin/wse-eval": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+    ".lake/build/bin/wse-evidence": "c0d874abc7b0b35ca66fd6c8e0d13e2609b8ffc17adc5b9910885e4870e84a6e",
+    ".lake/build/bin/wse-treasury": "1cabd961ecf6a93fef14899d92ad99e5a7ae1fc69102f680f4916e29cb9c2232",
+    "wse/atlas.py": "4d1bc2ef459e69f37d689d0e46b0645262d6c99cf036d5390b2f2afb4bc11dfb",
+    "wse/atlas_advance.py": "3f1470e44d2a46883038c49ade105c04bd4d988d72d3a2ec7fdbb52c64b3db3f",
+    "wse/atlas_exposure.py": "3d3c05320d9c55a12b2335296ab18f983aac7ae25dbe3c8f92a2dbf35b5e5a08",
+    "wse/records.py": "24c945314d1df5923de27688128d141fe4e92fb97309d159c5cd0b2c03357e6e",
+    "wse/route.py": "bb590fe1c9fd73bcbbbb15727d4069f7396bc811c13cb48467a7ae0515bf63b9",
+    "wse/service.py": "db0271e50e42f2a77376b7b8ef1d36f2f1be6de350f9b9d38a25849f1fccefda",
+    "wse/treasury.py": "a1314de61553598b6d6543a932bf2011151b4dbe27b065fdfbb95b6fb2428a57",
+    "wse/treasury_capital.py": "79d9bce1240a087147d8c40df2320c81e74c2421c5b25fa18c936121deb5fdcd",
+    "wse/treasury_guard.py": "3fb4cebc7d681294ce2841e1f4c218abe330354b909a37ae3a5f85e5386cf0c2",
+    "wse/treasury_party.py": "e87d5733ba51691b3756e430b4d70e77f1f333ade0086fc9262c3a8af3f9d0b0"
+  },
+  "completedUtc": "2026-12-14T23:20:52.583597+00:00",
+  "lockSha256": "736d5fa1c615f03d91e45d5a3b73f451c039daafae14d3c844e8c8a82de907dc",
+  "python": "3.12.14",
+  "stableBuild": true,
+  "startedUtc": "2026-12-14T23:20:33.782948+00:00",
+  "target": "treasury",
+  "canonicalArchiveSha256": "ff7245131ef88d11100d881652704876b3d408509cc51ad3c2186073d4bb2bb9",
+  "outcomes": {
+    "human-review": 5,
+    "reassess": 8,
+    "seek-evidence": 29,
+    "hold-proposal": 20,
+    "reject": 17
+  },
+  "frozen": {
+    "metrics": {
+      "exact": {
+        "count": 73,
+        "denominator": 79,
+        "rate": 0.924051
+      },
+      "correctRouteOrRejection": {
+        "count": 79,
+        "denominator": 79,
+        "rate": 1.0
+      },
+      "correctQuestionFindings": {
+        "count": 592,
+        "denominator": 595,
+        "rate": 0.994958
+      },
+      "wrongClearance": {
+        "count": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "falseReferral": {
+        "count": 0,
+        "denominator": 74,
+        "rate": 0.0
+      },
+      "missedRestrictions": {
+        "count": 0,
+        "denominator": 23,
+        "rate": 0.0
+      },
+      "missedHolds": {
+        "count": 0,
+        "denominator": 20,
+        "rate": 0.0
+      },
+      "incorrectHolds": {
+        "count": 0,
+        "denominator": 42,
+        "rate": 0.0
+      },
+      "unresolvedRoutes": {
+        "count": 29,
+        "denominator": 62,
+        "rate": 0.467742
+      },
+      "falseCertainty": {
+        "count": 0,
+        "denominator": 97,
+        "rate": 0.0
+      },
+      "usefulReferral": {
+        "count": 5,
+        "denominator": 5,
+        "rate": 1.0
+      },
+      "replayDisagreement": {
+        "count": 0,
+        "denominator": 79,
+        "rate": 0.0
+      },
+      "invalidAcceptance": {
+        "count": 0,
+        "denominator": 17,
+        "rate": 0.0
+      }
+    },
+    "errors": {
+      "past-action": {
+        "status": [
+          "human-review",
+          "investigate"
+        ]
+      },
+      "change-ownershipRef": {
+        "operations": [
+          "satisfied",
+          "unresolved"
+        ]
+      },
+      "change-marketsRef": {
+        "ownership": [
+          "satisfied",
+          "unresolved"
+        ]
+      },
+      "change-contractRef": {
+        "ownership": [
+          "satisfied",
+          "unresolved"
+        ]
+      },
+      "no-balance": {
+        "minimumExcessMinor": [
+          null,
+          0
+        ]
+      },
+      "floor-equal": {
+        "minimumExcessMinor": [
+          null,
+          0
+        ]
+      }
+    }
+  },
+  "amended": {
+    "metrics": {
+      "exact": {
+        "count": 79,
+        "denominator": 79,
+        "rate": 1.0
+      },
+      "correctRouteOrRejection": {
+        "count": 79,
+        "denominator": 79,
+        "rate": 1.0
+      },
+      "correctQuestionFindings": {
+        "count": 595,
+        "denominator": 595,
+        "rate": 1.0
+      },
+      "wrongClearance": {
+        "count": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "falseReferral": {
+        "count": 0,
+        "denominator": 74,
+        "rate": 0.0
+      },
+      "missedRestrictions": {
+        "count": 0,
+        "denominator": 23,
+        "rate": 0.0
+      },
+      "missedHolds": {
+        "count": 0,
+        "denominator": 20,
+        "rate": 0.0
+      },
+      "incorrectHolds": {
+        "count": 0,
+        "denominator": 42,
+        "rate": 0.0
+      },
+      "unresolvedRoutes": {
+        "count": 29,
+        "denominator": 62,
+        "rate": 0.467742
+      },
+      "falseCertainty": {
+        "count": 0,
+        "denominator": 100,
+        "rate": 0.0
+      },
+      "usefulReferral": {
+        "count": 5,
+        "denominator": 5,
+        "rate": 1.0
+      },
+      "replayDisagreement": {
+        "count": 0,
+        "denominator": 79,
+        "rate": 0.0
+      },
+      "invalidAcceptance": {
+        "count": 0,
+        "denominator": 17,
+        "rate": 0.0
+      }
+    },
+    "errors": {}
+  },
+  "retained": {
+    "file": "02-treasury.failures.json.gz",
+    "sha256": "4bc57288c1371784e5e6d518fa46384a70e020027deb8333fb383512908913fc"
+  }
+}

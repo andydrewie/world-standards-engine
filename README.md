@@ -1,113 +1,77 @@
 # World Standards Engine
 
-**What are you really signing?** A new packaging line could cost up to **NT$710 million**. The buyer’s approval is on file. One letter is holding up the budget. World Standards Engine checks proposals against the laws, standards, contracts and policies you select, flags compliance gaps and keeps an audit trail.
+World Standards Engine evaluates proposed business decisions against versioned requirements from laws, standards, contracts and internal policies. It uses Lean 4 to evaluate rules and XBRL to preserve the context of reported facts. Teams and agents can run a review locally, trace findings to evidence and compare revisions.
+
+[Coverage](COVERAGE.md) · [NIST comparison](#a-finding-you-can-inspect) · [Run locally](#run-the-engine) · [CLI and JSON](#cli-and-json) · [繁體中文](README.zh-Hant.md)
 
 <a href="https://andydrewie.github.io/world-standards-engine/before/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="media/before/posters/landscape.jpg">
-    <source media="(max-width: 560px)" srcset="media/sign/previews/portrait-en.webp">
+    <source media="(max-width: 560px) and (orientation: portrait)" srcset="media/sign/previews/portrait-en.webp">
     <img width="100%" src="media/sign/previews/landscape-en.webp" alt="Before You Say Yes. A director pauses over a budget when the buyer’s approval covers a different revision. Play the film with sound.">
   </picture>
 </a>
 
-**[▶ Before You Say Yes · Play with sound · 59.4 s](https://andydrewie.github.io/world-standards-engine/before/)**　[國語版](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant&audio=cmn)　[繁體中文](README.zh-Hant.md)
+[Before You Say Yes · 59.4 s](media/sign/README.md) · [Published film with sound](https://andydrewie.github.io/world-standards-engine/before/) · [國語版](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant&audio=cmn)
 
-The buyer approved **revision B**. The partner plans to use **C**. Cutting the estimate by NT$50 million leaves that gap open. In this simulation, the team uses 0.01% of group assets as a planning limit. It must check available cash separately.
+## Sources and implemented checks
 
-See what gets the budget signed and why a withdrawn record reopens just one of 72 findings.
+Each review uses a versioned policy. The reviewer identifies the applicable agreement, jurisdiction, edition and dates. These are selected mappings. [Coverage](COVERAGE.md) lists the executable scope and open questions for each workflow.
 
-[Read the decision brief (PDF)](media/sign/paper/decision.pdf) · [Replay all five reviews](media/sign/README.md#five-reviews) · [Download the film](media/sign/README.md)
+| Source and edition | What WSE checks |
+| --- | --- |
+| NIST [SP 800-53 Rev. 5 and CSF 2.0](cases/decision/policy.json) | Match isolation tests and integrity evidence to the proposed equipment and software build. [Compare the source controls](wse/standards.py). |
+| Apple [Regulated Substances Specification 069-0135-N](research/chain/product.md) | Check whether qualification and buyer consent cover the proposed material change under the [order policy](cases/chain/policy.json). |
+| Apple [Supplier Code and Standards v5, GHG §6](research/decision/apple/requirements.md) | Compare eligible renewable electricity with global manufacturing demand for Apple products over the same period. [Buyer policy](cases/decision/buyer.json). |
+| [ISO 14064-1:2018 and 14064-3:2019](docs/SCOPE.md#exactly-what-is-assessed) | Compare each verification opinion with the Scope 1 claim, including entity, period, sites, amount, inventory criteria and procedure. [Technical fit and reliance](research/scope/interface.md) are separate findings. |
+| Taiwan FSC [asset acquisition rules, 24 July 2025](cases/investigations/corporate-governance-tw-related-party/README.md) | Identify appraisal, approval and disclosure prerequisites for selected related-party purchases of real estate or equipment by a Taiwanese public company. |
 
-[**Try a decision →**](https://andydrewie.github.io/world-standards-engine/) · [Choose a review](https://andydrewie.github.io/world-standards-engine/reviews/) · [Run locally](#run-the-engine) · [Use the headless interface](docs/EXECUTIVE.md)
+### A finding you can inspect
 
-## 15 of 16 checks pass. Would you ship?
+NIST’s OSCAL releases [v1.5.0](research/decision/prior-catalog.json) and [v1.6.0](research/decision/catalog-check.json) contain identical wording for all three statements WSE tracks. The surrounding record for `ID.RA-09` changed. Compare `textSha256` and `controlSha256` in the two files.
 
-A supplier wants to switch adhesives after qualification. The new adhesive passed testing. Has the customer agreed to the change?
-
-<picture>
-  <source media="(max-width: 699px)" srcset="docs/media/executive/summary-en-small.svg">
-  <img src="docs/media/executive/summary-en.svg" width="100%" alt="A fictional order with 15 of 16 checks supported. Old consent leaves the proposal open. An explicit refusal stops it at exactly the same count. Written consent supports all 16 checks and permits handoff for human review only.">
-</picture>
-
-If the letter covers only the old adhesive, **ask for written consent**. If the buyer refused, **stop the substitution**. Both have 15 of 16 checks supported. The evidence changes what to do next.
-
-[Change the reply](https://andydrewie.github.io/world-standards-engine/#executive) and see the next action, its owner and the [exact buyer requirement](research/chain/product.md). Print the brief for a meeting or give an agent the [structured findings](runs/chain/brief.json). The public examples use prepared results. Bring your own records to the local workspace.
+Both catalog files changed, so WSE flags **isolation testing** and **build integrity** for [source review](docs/DECISION.md#has-the-equipment-standard-changed). A reviewer decides whether to revise the policy. Keep the original packet and matching source revision to reproduce an assessment.
 
 ## Run the engine
 
-With Python 3.12, Bash and [Elan](https://lean-lang.org/install/) installed, run this from the repository.
+Install Git, Bash, Python 3.12 and [Elan](https://lean-lang.org/install/). The first command after cloning creates a virtual environment, installs pinned dependencies, builds the Lean executables and prints the interface as JSON.
 
 ~~~sh
-./scripts/review --decision
+git clone https://github.com/andydrewie/world-standards-engine.git
+cd world-standards-engine
+./scripts/review --brief --describe
 ~~~
 
-Open [the local workspace](http://127.0.0.1:8765/reviews/). Select a supply order, then **Order details → New review**. Save before leaving. Review files are unencrypted.
-
-For a terminal, a pipeline or an agent, replay the example without starting a server.
+**Check the current NIST release** against the [pinned controls](research/decision/control-pins.json). This downloads public catalogs. Review packets stay local. A later release can yield a different result.
 
 ~~~sh
-./scripts/review --brief supply runs/chain/change.json --view executive --format text
+.venv/bin/python -m wse.standards --latest
 ~~~
 
-[Watch the workflow · One Change](https://andydrewie.github.io/world-standards-engine/film/) · [Four views of one decision](docs/EXECUTIVE.md) · [Operating guide](docs/DECISION.md) · [Revision history](docs/DECISION_HISTORY.md)
+The catalog command exits with code 1 when a changed or unavailable catalog requires review. Inspect `reviewChecks` in the JSON.
 
-## What would make the order worthwhile?
+**Review your own records** with `./scripts/review --decision`. Open [the local workspace](http://127.0.0.1:8765/reviews/) to enter a proposal, record dated findings and source references and compare revisions. Save before leaving. Files are unencrypted. The [public site](https://andydrewie.github.io/world-standards-engine/reviews/) serves prepared reviews only.
 
-Production needs 1.2 million kWh. The supplier can document 900,000 kWh of qualifying renewable power. What would it cost to secure the balance and keep the order profitable?
+## CLI and JSON
 
-<picture>
-  <source media="(max-width: 599px)" srcset="docs/media/decision/bid-en-small.svg">
-  <img src="docs/media/decision/bid-en.svg" width="100%" alt="Illustrative bid. Demand stays at 1,200,000 kWh. Qualifying evidence covers 900,000. Closing the 300,000 kWh gap costs money. At the assumed costs, break-even needs a 50% win probability at the same price or US$4.50 more per unit at 40%.">
-</picture>
-
-The [worked bid](research/decision/apple/README.md) uses Apple’s published supplier requirements and fictional prices. At US$2 more per unit on 10,000 units plus US$10,000 up front, the extra commitment is US$30,000. A better price changes the economics. The team still needs evidence for 300,000 kWh.
-
-[Replay all six revisions](runs/decision/offer-v2.json?raw=true) · [Read the terms](research/decision/apple/requirements.md) · [See a documented purchase](research/decision/apple/procurement.md)
-
-## How far upstream does a customer promise travel?
-
-An adhesive can fall outside the [packaging weight calculation](research/chain/product.md) and still fall under the buyer’s substances specification. The person buying glue needs to know both.
-
-<picture>
-  <source media="(max-width: 699px)" srcset="docs/media/chain/route-en-small.svg">
-  <img src="docs/media/chain/route-en.svg" width="100%" alt="A possible phone supply chain, from material origin and refining to components, assembly, freight, retail, use and recovery. Each transfer needs its own evidence.">
-</picture>
-
-[Follow a phone](research/chain/README.md) from raw materials to recovery. The map combines public records from different programs and years. It traces requirements across activities without claiming a chain of custody for a specific device.
-
-[TSMC identifies five major customers](research/decision/network/foundry.md). It also buys equipment and materials. In its [2025 filing, p. 22](https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm), TSMC describes how quarterly reviews of supplier quality and delivery influence future orders.
-
-[Buyer map](research/decision/network/README.md) · [Supplier evidence](research/decision/apple/supplier.md) · [A cybersecurity example](research/decision/network/spacex.md) · [Try a different product](research/chain/transfer/README.md)
-
-## Replay a rollout
-
-**Six tools are due on Monday. Which can go to the release manager?** Three met the checks on Wednesday. By Friday, two had lost support and a different tool qualified.
-
-<picture>
-  <source media="(max-width: 599px)" srcset="docs/media/decision/review-en-small.svg">
-  <img src="docs/media/decision/review-en.svg" width="100%" alt="Synthetic production rollout. A failed test blocks ProbeLog. A different build reopens TrayCount. WaferMap now qualifies. BinSort still needs an isolation result. Two other tools keep their status.">
-</picture>
-
-The recovery test covers build TC112. The plant plans to install TC113. Ask operations for that test. Earlier isolation and integrity findings still stand. [Inspect the 27 records](research/decision/revision/ledger.json) or replay them after setup.
+Replay a [supply order test fixture](runs/chain/change.json) from standard input and compare the output with the [retained brief](runs/chain/brief.json). Expect `handoff` to be `hold-proposal`. Substitute a saved order to evaluate your own data.
 
 ~~~sh
-.venv/bin/python -m wse.rollout research/decision/revision/ledger.json
+./scripts/review --brief supply - < runs/chain/change.json > brief.json
 ~~~
 
-A new edition can also leave the answer unchanged. The [NIST catalog check](docs/DECISION.md#has-the-equipment-standard-changed) found identical text for all three mapped statements across two different files.
+The [integration contract](docs/EXECUTIVE.md#integration-contract) covers supply orders, buyer claims, equipment, design inputs and trial extensions. The default output is one bilingual `decision-brief/1` object. **Exit code 0 means the evaluation ran successfully.** Read `handoff` before routing work.
 
-## What an auditor can check
+- `seek-evidence` identifies unresolved questions. `hold-proposal` indicates an adverse finding.
+- `reassess` means the packet contains later records outside the cutoff. `human-review` means the proposal is ready for a person to review. The CLI takes no external action.
+- `tasks` lists owners and evidence requests. `changes` distinguishes newly supported checks from those removed from scope. [Keep the native packet](docs/DECISION_HISTORY.md) for replay.
 
-- **Which rule applied?** People identify the law, standard, contract or policy, its effective date and why it governs this proposal. [Coverage](COVERAGE.md) identifies the checks implemented so far.
-- **Did the numbers mean the same thing?** The [reporting workspace](https://andydrewie.github.io/world-standards-engine/scope/) keeps entity, period and units attached to the claim. It accepts a validated [xBRL-JSON profile](adapters/scope_xbrl/README.md) and links findings to [native evidence](docs/SCOPE.md).
-- **What did we know then?** The [Lean evidence resolver](engine/Wse/BoardEvidence.lean) preserves disagreements and respects historical cutoffs. A [proof](engine/Wse/BoardProofs.lean#L106-L115) checks that later observations leave an earlier finding intact. The [evaluator](engine/Wse/Semantics.lean) runs the modeled rules. Python maps evidence and computes conditional costs. People judge source quality and sign the decision.
+## Evaluation and verification
 
-## Would an earlier warning have paid off?
+- **XBRL.** [Arelle](adapters/company_ixbrl/README.md) processes selected Form 20-F filings with entity, period, unit, dimensions and accuracy. The [Scope 1 import](adapters/scope_xbrl/README.md) accepts a separate WSE xBRL-JSON profile. [CycloneDX 1.6](adapters/native/README.md) and reviewed documents retain their native evidence references.
+- **Lean 4.** The [evaluator](engine/Wse/Semantics.lean) runs modeled rules. In the [evidence resolver](engine/Wse/BoardEvidence.lean), a [checked theorem](engine/Wse/BoardProofs.lean#L106-L115) shows that adding records first recorded after the cutoff preserves the earlier assessment. Run `python3 engine/check_board.py` after setup to audit the proof targets.
+- **Python and human review.** [Python adapters](ARCHITECTURE.md) bind inputs, calculate costs and prepare the brief. People judge applicability, evidence quality and authority to act. Proofs cover the stated properties of the model. They cannot authenticate a document or authorize a commitment.
 
-A later filing recorded **NT$2.596 billion** in incident costs. At that severity, a hypothetical NT$1 million intervention would break even if it reduced the probability by 0.038521 percentage points. The public record cannot tell us whether it would have worked.
+[Setup and verification](docs/REPOSITORY_SETUP.md) · [Source rights](docs/SOURCES.md) · [Status](STATUS.md) · [Charter](CHARTER.md) · [Contribute](AGENTS.md) · [Lean U.S. Law reference](docs/media/landing/README.md#the-anchor-is-lean-us-law)
 
-In three masked historical cases, four agents arrived at the same hold decisions. Independent machine scoring gave 27/30 for the public information alone and 30/30 with WSE’s checks. The six-tool exercise tied at 18/18. [See the evidence and economics](research/decision/README.md) · [Blind answers](research/decision/experiment/replies.md) · [2018 replay](research/replay/continuity/README.md)
-
-The [global charter](CHARTER.md) extends beyond the selected Taiwan cases. Named companies are public research subjects. These examples establish no participation, adoption or attributable savings. Check [source rights](docs/SOURCES.md) before use. No project-wide license has been selected.
-
-[Status](STATUS.md) · [Architecture](ARCHITECTURE.md) · [Setup and verification](docs/REPOSITORY_SETUP.md) · [Contribute](AGENTS.md) · [Lean U.S. Law inspiration](docs/media/landing/README.md) · [Development credit](STATUS.md#development-credit)
+Research software. No project-wide license has been selected.

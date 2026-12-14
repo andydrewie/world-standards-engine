@@ -1,6 +1,6 @@
 # A decision you can check
 
-This presentation study documents the earlier historical landing page. The [current artwork](../scope/render.py) follows a Scope 1 opinion through three assessed revisions.
+The [current repository overview](../../../README.md) leads with the engine, source editions, a reproducible NIST comparison and the command-line interface. The [film](../../../media/sign/README.md) illustrates the decision process. This study preserves the earlier historical landing page and its references. The later [Scope 1 artwork](../scope/render.py) follows a verification opinion through three assessments.
 
 [English](../../../README.md) · [繁體中文](../../../README.zh-Hant.md) · [Play the case](https://andydrewie.github.io/world-standards-engine/replay/)
 
@@ -8,7 +8,7 @@ This presentation study documents the earlier historical landing page. The [curr
 
 [Lean U.S. Law opens with a claim, results and a map of the corpus](https://github.com/lexifina/lean-us-law/blob/07d1dc154aefdea4e156a0fdb794ed8ac71d43cc/README.md#L1-L25). It then tells readers [how it knows and what the build checks](https://github.com/lexifina/lean-us-law/blob/07d1dc154aefdea4e156a0fdb794ed8ac71d43cc/README.md#L58-L107). Its [result schema](https://github.com/lexifina/lean-us-law/blob/07d1dc154aefdea4e156a0fdb794ed8ac71d43cc/results/SCHEMA.md#L7-L27) distinguishes a reading, a mechanical check and a kernel proof. A reader can challenge a particular finding.
 
-For WSE the unit of interest is a proposed commitment. A reader should be able to pick one cell in the opening graphic and answer three questions.
+In the historical design, a reader could pick one cell in the opening graphic and investigate three questions.
 
 - **Why is the 5 August estimate supported?** The [model](../../../cases/replay/tsmc-recovery.json#L49-L71) needs July guidance and a disruption estimate. The [dated sources](../../../research/replay/continuity/README.md) supply both. The issuer described the interruption after the 19 July checkpoint.
 - **Why is the 6 August promise still open?** The [new record](https://andydrewie.github.io/world-standards-engine/replay/tsmc-recovery-2018-08-06.json) revises the estimate. Inspect `claims.lots`, `claims.capacity` and `claims.terms`. Those three requirements come from the research exercise. An operator can challenge them individually.

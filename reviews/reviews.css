@@ -28,7 +28,20 @@ pre{background:#062f29;color:#e3f6dd;border-radius:.6rem;padding:1em}
 a:hover,summary:hover{text-decoration:underline}
 :focus-visible{outline:3px solid #e97434;outline-offset:3px}
 @media(max-width:52rem){article{align-items:start;flex-direction:column;gap:.5rem}.actions{gap:.6rem;width:100%}details[open]{max-width:100%;width:100%}header a:first-child{font-size:1.08rem}}
-.films{display:flex;flex-wrap:wrap;gap:0 1.2rem}
+.films,.start{display:flex;flex-wrap:wrap;gap:0 1.2rem}
+.start{margin-top:.4rem}.films{border-top:1px solid var(--line);padding:.7rem 0}
+:lang(zh-Hant) h1{letter-spacing:0}
+:lang(zh-Hant) .cases a{line-height:1.5}
+@media(max-width:32rem){
+ header{padding-block:.65rem}
+ .hero{padding:1.15rem 1.2rem;border-radius:.8rem}
+ .hero p{font-size:1rem}
+ .hero h1{line-height:1.15}
+ section{margin:1.65rem 0}
+ .start{gap:0 1rem}
+ .start a{font-size:.94rem}
+ .actions .example{padding-inline:.7rem}
+}
 .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:0 1.5rem}
 .cases a{border-top:1px solid var(--line);padding:1rem 0;text-decoration:none;font-size:1.08rem;line-height:1.35}
 .cases small{display:block;color:#4c635e;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.3rem}

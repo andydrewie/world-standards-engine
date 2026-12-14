@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Rehearse a purchasing handoff on a fictional order. Compare the work with a checklist and with WSE, including repeat requests and time waiting for the buyer.">
+<title>One handoff · World Standards Engine</title>
+<style>
+:root {
+  --paper:#faf9f4; --sheet:#fffefa; --ink:#103938; --teal:#00665d;
+  --muted:#455e5a; --line:#c4d0c8; --mint:#e5f1e9; --rust:#93371c;
+}
+* { box-sizing:border-box }
+body {
+  width:min(1080px,92%); margin:auto; background:var(--paper); color:var(--ink);
+  font:17px/1.5 system-ui,sans-serif; font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
+}
+header,footer,.actions,.lead { display:flex; align-items:center; justify-content:space-between; gap:1rem }
+header { border-bottom:1px solid var(--line); min-height:64px }
+a,button,summary { color:var(--teal); font-weight:650; text-underline-offset:.2em; cursor:pointer }
+a:hover,button:hover,summary:hover { text-decoration:underline; text-decoration-thickness:2px }
+a { display:inline-block; padding:.6rem 0 }
+button,select,input { font:inherit; color:inherit }
+button { background:none; border:0; padding:.5rem .15rem; font-weight:650; color:var(--teal) }
+button,summary { min-height:44px }
+button:disabled { opacity:.65; cursor:not-allowed }
+#home { text-decoration:none; font:700 1.2rem Georgia,serif; color:var(--ink) }
+#lang { flex-shrink:0 }
+:focus-visible { outline:3px solid #c16920; outline-offset:3px }
+h1,h2,h3,p,ol,ul,fieldset,legend { margin:0; padding:0; border:0 }
+h1,h2 { font:400 clamp(2.15rem,4.9vw,3.75rem)/1.08 Georgia,serif; letter-spacing:-.035em; text-wrap:balance }
+h2 { font-size:clamp(1.8rem,3.3vw,2.36rem) }
+:lang(zh-Hant) :is(h1,h2) { font-family:"Noto Serif CJK TC",serif; font-weight:650; letter-spacing:0; line-height:1.28 }
+p { text-wrap:pretty }
+.tag { font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; font-weight:750; color:var(--teal) }
+.note,details,footer { font-size:.94rem; color:var(--muted) }
+.lead { align-items:flex-end; padding:clamp(1.3rem,3.5vw,2.6rem) 0 1.5rem }
+.lead h1 { margin:.43rem 0 .63rem }
+.lead a { flex-shrink:0 }
+.split { display:grid; grid-template-columns:minmax(0,46fr) minmax(0,54fr) }
+#desk { border:1px solid var(--line); background:var(--sheet); border-radius:8px; overflow:hidden }
+#case,#handoff { display:flex; flex-direction:column; gap:1rem; padding:clamp(1.2rem,2.8vw,2.1rem) }
+#case { background:var(--ink); color:var(--paper); border-bottom:4px solid #f2bf76 }
+#case .tag { color:#ffcf8d }
+#verdict { margin-top:.4rem }
+#dates { list-style:none; margin-bottom:.3rem }
+#dates li { display:grid; grid-template-columns:5em 1fr; align-items:baseline; border-bottom:1px solid #426664; padding:.55rem 0 }
+time { color:#a7decd; font-size:.93rem; font-weight:650 }
+fieldset { min-width:0 }
+legend { font-weight:630; margin-bottom:.5rem }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+.pair label {
+  min-height:46px; padding:.5rem; display:flex; align-items:center; gap:.35rem; font-size:.95rem;
+  border:1px solid #8cb6ac; border-radius:5px; cursor:pointer;
+}
+.pair label:has(:checked) { color:var(--ink); background:#e0f3e9; border-color:#e0f3e9; font-weight:680 }
+.pair label:has(:focus-visible) { outline:3px solid #ffd498; outline-offset:2px }
+.pair label:hover { border-color:white }
+input[type=radio] { margin:0; width:1.06rem; height:1.06rem; flex-shrink:0; accent-color:var(--teal) }
+#todo { counter-reset:item; list-style:none; display:grid; gap:1rem; flex:1 }
+#todo li { position:relative; padding-left:2rem }
+#todo li:before {
+  counter-increment:item; content:counter(item,decimal-leading-zero);
+  position:absolute; top:.12rem; left:0; font-weight:700; color:var(--teal); font-size:.9rem
+}
+#todo p { color:var(--muted); margin-top:.18rem }
+#entry-line { display:block; margin-top:.28rem; color:var(--teal); font-size:.9rem; font-weight:650 }
+.actions { justify-content:flex-start; flex-wrap:wrap; gap:.35rem 1.2rem }
+.primary { background:var(--teal); color:white; padding:.65rem 1rem; border-radius:5px }
+#handoff .actions { padding-top:1rem; border-top:1px solid var(--line) }
+summary { padding:.85rem 0 }
+details[open] { padding-bottom:1rem }
+details p + p { margin-top:.65rem }
+#trace { margin:0 0 1.5rem; border-bottom:1px solid var(--line) }
+#records { padding:.8rem 0 .8rem 1.3rem; line-height:1.8 }
+#measure { scroll-margin-top:1rem; gap:clamp(1.5rem,4vw,3rem); align-items:start; margin-bottom:2rem }
+#measure h2 { margin:.5rem 0 .82rem }
+#notes-actions { margin-top:1rem }
+#units { margin-top:.5rem }
+#measure .intro p + p,#notes { margin-top:.8rem }
+#fair { margin-top:.4rem }
+.entry { min-width:0 }
+table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:1rem }
+th,td { padding:5px; font-weight:540; text-align:center; border-bottom:1px solid var(--line) }
+th:first-child { width:46%; text-align:left; padding-left:10px }
+thead { background:var(--ink); color:var(--paper) }
+thead th { padding:10px 4px; font-weight:650 }
+td :is(input,select) {
+  width:100%; padding:5px; min-height:44px; text-align:center; font-size:1rem; background:var(--sheet);
+  border:1px solid #778f87; border-radius:4px; color:var(--ink)
+}
+[aria-invalid=true] { outline:2px solid var(--rust) }
+#total,#outcome { background:var(--mint) }
+#total > * { padding-block:.8rem; font-weight:750 }
+#outcome { border-left:3px solid var(--teal); margin:1rem 0; padding:1rem; font-size:1rem }
+#outcome strong { display:block }
+#outcome[data-stop] { background:#ffefde; border-color:var(--rust); color:var(--rust) }
+#problem { color:var(--rust); font-weight:650; padding-top:.8rem }
+#problem:empty { display:none }
+footer { border-top:1px solid var(--line); padding:1rem 0 2rem; justify-content:flex-start; flex-wrap:wrap; gap:.25rem 1.5rem }
+.print-only { display:none }
+@media (max-width:930px) {
+  body { font-size:16px }
+  #desk > * { padding:1.2rem }
+  .pair label { font-size:.91rem }
+  #measure { gap:1.2rem }
+  .lead { flex-wrap:wrap; gap:0 }
+}
+@media (max-width:765px) {
+  header { min-height:54px }
+  #home { font-size:1.03rem }
+  .lead { padding:1.1rem 0 .5rem }
+  .lead h1 { margin:.3rem 0 .4rem }
+  .tag { font-size:.74rem }
+  .lead a { padding:.6rem 0; font-size:.94rem }
+  .split { grid-template-columns:minmax(0,1fr) }
+  #desk > * { padding:1.13rem; gap:.9rem }
+  #dates { margin-bottom:0 }
+  #dates li { padding:.43rem 0; grid-template-columns:4.4em 1fr }
+  #measure { gap:.6rem }
+  #trace { margin-bottom:1.1rem }
+  #measure h2 { margin:.3rem 0 .5rem }
+  table { font-size:.94rem }
+  th,td { padding:4px 3px }
+  th:first-child { width:43%; padding-left:5px }
+  td :is(input,select) { padding:2px }
+  footer { display:block }
+  footer a { display:block }
+}
+@media (max-width:370px) {
+  #home,#lang { font-size:.94rem }
+  h1 { font-size:1.95rem }
+  header { gap:4px }
+  #desk > * { padding:.95rem }
+  .pair label { padding:.35rem; line-height:1.3; gap:.28rem }
+  #todo li { padding-left:1.65rem }
+  table { font-size:.89rem }
+  th:first-child { width:41% }
+  .actions { gap:.4rem .9rem }
+}
+@page { margin:15mm }
+@media print {
+  body { width:auto; color:black; font-size:10.5pt; line-height:1.32 }
+  * { background:white !important; color:black !important }
+  header,footer,.lead,.actions,fieldset,details,#measure .intro :is(.tag,#how,#privacy),
+  .handoff-only #measure,td > * { display:none }
+  .print-only,#desk,#measure { display:block }
+  #desk,#case,#handoff,#measure { margin:0; border:none; padding:0; overflow:visible; gap:0 }
+  #dates { display:flex; margin:.4rem 0 1rem; gap:.75rem; border-bottom:1pt solid }
+  #dates li { display:block; border:0; flex:1 }
+  time { display:block; font-size:10pt }
+  h2,#measure h2 { font-size:16pt; margin:.4rem 0 }
+  #todo { margin:.6rem 0; gap:.55rem }
+  #todo li:before { content:""; border:1pt solid; width:.9rem; height:.9rem }
+  #caution,#receipt { border-top:1pt solid; padding:.3rem 0; margin-top:.65rem }
+  #receipt { font-size:8pt }
+  .note,#outcome,table,td,th,thead th,#total > * { font-size:10pt; padding:2pt 4pt; margin:.3rem 0 }
+  table { margin:.4rem 0 }
+  td,th { border:.5pt solid #999 }
+  td:after { content:attr(data-value) }
+  #outcome { border:0 }
+  .handoff-only #todo { gap:1rem }
+}
+</style>
+</head>
+<body>
+<header>
+  <a id="home" href="../">World Standards Engine</a>
+  <button type="button" id="lang" lang="zh-Hant">繁體中文</button>
+</header>
+<noscript>Enable JavaScript for the worksheet. 試填交接單須啟用 JavaScript。</noscript>
+<main hidden>
+  <div class="lead">
+    <div>
+      <p class="tag" data-zh="交接演練 · 一筆模擬訂單">One fictional order · Rehearsal</p>
+      <h1 data-zh="一張清單就夠了嗎？">Is a checklist enough?</h1>
+      <p data-zh="先試做採購交接單，再決定是否編列軟體預算。">Try a purchasing handoff before funding software.</p>
+    </div>
+    <a href="#measure" data-zh="比較清單與 WSE ↓">Compare checklist and WSE ↓</a>
+  </div>
+  <div id="desk" class="split">
+    <section id="case" aria-labelledby="verdict">
+      <div>
+        <p class="tag" id="order"></p>
+        <h2 id="verdict" data-zh="暫緩改用 A2 黏著劑">Hold the switch to A2.</h2>
+      </div>
+      <ol id="dates"></ol>
+      <fieldset>
+        <legend data-zh="誰登錄買方的回覆？">Who logs the buyer’s reply?</legend>
+        <div class="pair">
+          <label><input type="radio" name="recorder" value="lead" autocomplete="off" checked><span id="lead"></span></label>
+          <label><input type="radio" name="recorder" value="clerk" autocomplete="off"><span id="clerk" data-zh="訂單專員">Order clerk</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend data-zh="哪一份資料可能不用再索取？">Which repeat request could we skip?</legend>
+        <div class="pair">
+          <label><input type="radio" name="reuse" value="test" autocomplete="off" checked><span data-zh="A2 測試報告">A2 test report</span></label>
+          <label><input type="radio" name="reuse" value="pack" autocomplete="off"><span data-zh="纖維重量計算">Fiber calculation</span></label>
+        </div>
+      </fieldset>
+    </section>
+    <section id="handoff" aria-labelledby="heading">
+      <h2 id="heading" data-zh="給採購的交接單">Handoff to purchasing</h2>
+      <ol id="todo" aria-live="polite" aria-atomic="true"></ol>
+      <p class="note" id="caution" data-zh="僅供模擬演練，不授予核准、執行或發布權限。">Fictional exercise. No authority to approve, execute or publish.</p>
+      <div class="actions">
+        <button type="button" class="primary save" data-zh="下載交接單 (.txt)">Download (.txt)</button>
+        <button type="button" class="print" data-zh="列印交接單">Print handoff</button>
+      </div>
+    </section>
+  </div>
+  <details id="trace">
+    <summary data-zh="核對日期、依據與 WSE 判讀">Inspect the dated evidence and WSE result</summary>
+    <p id="basis"></p>
+    <ul id="records"></ul>
+    <p id="rule"></p>
+    <p id="limits" data-zh="本頁只顯示預先算好的模擬結果。原件真偽與實際合約適用範圍須另行核對。新案件須在本機執行 WSE。">
+      This page uses a prepared fictional result. Verify the original records and actual contract separately. Run WSE locally for new cases.
+    </p>
+    <div class="actions">
+      <a id="request" download="TW-41-request.json" data-zh="下載輸入 (JSON)">Download input (JSON)</a>
+      <a id="result" download="TW-41-result.json" data-zh="下載結果 (JSON)">Download result (JSON)</a>
+    </div>
+  </details>
+  <section id="measure" class="split" aria-labelledby="work">
+    <div class="intro">
+      <p class="tag" data-zh="主管與承辦人 · 模擬比較">Director and operator · Simulated comparison</p>
+      <h2 id="work" data-zh="工時與等待時間差多少？">Which work changed?</h2>
+      <p class="print-only" id="method" data-zh="僅供模擬，兩種做法採用相同紀錄、期限與管控措施。">Fictional comparison only. Use the same records, deadline and controls.</p>
+      <p id="how" data-zh="將所有人的準備、登錄、審查、交接及更正時間加總。等同事再寄一次資料與等買方回覆分開計時，兩者都不算入工時。">Add everyone’s time, including setup, entry, review, handoff and corrections. Keep waits for duplicate records and buyer replies separate from staff work.</p>
+      <details id="fair">
+        <summary data-zh="怎麼公平比較？">How to run a fair comparison</summary>
+        <p data-zh="先保存現行清單的結果。另一組用相同資料、期限與管控措施，在本機使用 WSE。由獨立審查人員核對兩組結果，確認有無漏掉買方拒絕，或誤擋仍在核准範圍的 A1。">Save the ordinary checklist first. A second team uses local WSE with the same records, deadline and controls. Have an independent reader check both for a missed refusal or a false hold on in-scope A1.</p>
+        <p data-zh="只計算重複索取同一份仍適用的資料。修訂提案後重新徵求同意是必要的，回覆時間由買方決定。不能從兩次紀錄的日期推算等待時間。">Count only requests for the same still-valid evidence. A revised proposal needs fresh consent. The buyer controls the reply time. Record dates alone cannot tell us how long anyone waited.</p>
+      </details>
+      <p class="note" id="privacy" data-zh="只用假設數字，請勿輸入機密或個資。資料留在本頁，不上傳、不自動儲存。下載檔未加密。">Use made-up numbers only. No personal or confidential data. This page sends nothing and does not autosave. Downloads are unencrypted.</p>
+      <div class="actions" id="notes">
+        <button class="primary" type="button" id="sample" data-zh="試填模擬數字">Try sample figures</button>
+        <button type="button" id="clear" data-zh="清除數字與判讀">Clear figures</button>
+      </div>
+    </div>
+    <div class="entry">
+      <table id="figures" aria-labelledby="work" aria-describedby="units">
+        <thead><tr>
+          <th scope="col" data-zh="每案">Per case</th>
+          <th scope="col" id="ordinary" data-zh="清單">Checklist</th>
+          <th scope="col" id="assisted">WSE</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="problem" role="alert"></p>
+      <p id="units" class="note" data-zh="空白代表未量測。工時以人分鐘計，等待以經過的分鐘數計。">Blank means unmeasured. Work is in person-minutes. Waits are in elapsed minutes.</p>
+      <div id="outcome" aria-live="polite" aria-atomic="true">
+        <strong id="difference"></strong>
+        <p id="delta"></p>
+      </div>
+      <p id="stop" data-zh="若有漏判、誤擋或爭議未解，先停止並查明原因。若清單同樣可靠且不多花工時，就沿用清單。單一案例無法證明效益。">Stop and investigate a missed blocker, false hold or unresolved dispute. Keep the checklist if it works as reliably with no extra effort. One case cannot establish savings.</p>
+      <div class="actions" id="notes-actions">
+        <button type="button" class="primary save" data-zh="下載交接單與比較表">Download both (.txt)</button>
+        <button type="button" class="print" data-zh="列印兩份">Print both</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <a id="reply" href="../?example=refused#executive" data-zh="比較買方的三種回覆">Compare three buyer replies</a>
+  <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/TRIAL.md" data-zh="試辦方法與限制">Trial guide</a>
+  <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/CHAIN.md" data-zh="在本機審查新訂單">Run a new order locally</a>
+</footer>
+<p class="print-only" id="receipt"></p>
+<script id="book" type="application/json">{"owners":{"pack":["Packaging lead","包裝主管"],"test":["Laboratory reviewer","實驗室審查員"]},"request":{"cutoff":"2027-01-13","expectedPacketSha256":"730ae69239e20cf4f0f8e56a01b10bbf2dc76a2c009203ba5344e78fd8579eb7","expectedWorkflow":"supply","packet":{"case":{"buyer":"example:retailer","commitments":["material","delivery","footprint","fiber"],"current":{"adhesive":"A1","equipment":"Line 7","feed":"Recycled cobalt lot L8","pack":"US carton v1","processor":"Processor P1","route":"Ocean 7","service":"US return program v1"},"date":"2027-02-15","entity":"example:works","example":true,"item":"Handset 9 · 256 GB","market":"US · retail program A","order":"RFQ 21","site":"TW-41","terms":"Fictional contract 6 · qualified line · Apple specifications by analogy"},"checksum":"c391b050f27629752fc4f987d0806a767bafe0c1d2e94db04e5cb7464fca96c9","policy":"1774d9027a077b41eab01f0d2484e5b370ce67ba60d70cf0c402f5603952415d","steps":[{"digest":"0b2e14914e3b6a07563b7ae4f4677b7e9a03ef9ba7f723fe3f73b091809a252c","input":{"add":[{"check":"terms","recorded":"2027-01-04","ref":"Fictional · terms review · 2027-01-04","state":"yes"},{"check":"origin","recorded":"2027-01-04","ref":"Fictional · origin review · 2027-01-04","state":"yes"},{"check":"processor","recorded":"2027-01-04","ref":"Fictional · processor review · 2027-01-04","state":"yes"},{"check":"part","recorded":"2027-01-04","ref":"Fictional · part review · 2027-01-04","state":"yes"},{"check":"power","recorded":"2027-01-04","ref":"Fictional · power review · 2027-01-04","state":"yes"},{"check":"pack","recorded":"2027-01-04","ref":"Fictional · pack review · 2027-01-04","state":"yes"},{"check":"formula","recorded":"2027-01-04","ref":"Fictional · formula review · 2027-01-04","state":"yes"},{"check":"notice","recorded":"2027-01-04","ref":"Fictional · notice review · 2027-01-04","state":"yes"},{"check":"test","recorded":"2027-01-04","ref":"Fictional · test review · 2027-01-04","state":"yes"},{"check":"consent","recorded":"2027-01-04","ref":"Fictional · consent review · 2027-01-04","state":"yes"},{"check":"lane","recorded":"2027-01-04","ref":"Fictional · lane review · 2027-01-04","state":"yes"},{"check":"arrival","recorded":"2027-01-04","ref":"Fictional · arrival review · 2027-01-04","state":"yes"},{"check":"transport","recorded":"2027-01-04","ref":"Fictional · transport review · 2027-01-04","state":"yes"},{"check":"life","recorded":"2027-01-04","ref":"Fictional · life review · 2027-01-04","state":"yes"},{"check":"claim","recorded":"2027-01-04","ref":"Fictional · claim review · 2027-01-04","state":"yes"}],"cutoff":"2027-01-04","extra":[],"freight":{"basis":"Illustrative well-to-wheel CO2e for transport legs only. No additional aviation multiplier.","currency":"USD","current":{"cost":"900","days":24,"legs":[{"intensity":"100","km":"150","mode":"road"},{"intensity":"20","km":"10000","mode":"sea"},{"intensity":"100","km":"50","mode":"road"}]},"massKg":"1000","proposal":{"cost":"900","days":24,"legs":[{"intensity":"100","km":"150","mode":"road"},{"intensity":"20","km":"10000","mode":"sea"},{"intensity":"100","km":"50","mode":"road"}]}},"mode":"auto","proposal":{"adhesive":"A1","equipment":"Line 7","feed":"Recycled cobalt lot L8","pack":"US carton v1","processor":"Processor P1","route":"Ocean 7","service":"US return program v1"}}},{"digest":"a030524f379d40fff8c6294ae5805149f6652c072625f706a39d5c88dad01c55","input":{"add":[],"cutoff":"2027-01-11","extra":[],"freight":{"basis":"Illustrative well-to-wheel CO2e for transport legs only. No additional aviation multiplier.","currency":"USD","current":{"cost":"900","days":24,"legs":[{"intensity":"100","km":"150","mode":"road"},{"intensity":"20","km":"10000","mode":"sea"},{"intensity":"100","km":"50","mode":"road"}]},"massKg":"1000","proposal":{"cost":"900","days":24,"legs":[{"intensity":"100","km":"150","mode":"road"},{"intensity":"20","km":"10000","mode":"sea"},{"intensity":"100","km":"50","mode":"road"}]}},"mode":"auto","proposal":{"adhesive":"A2","equipment":"Line 7","feed":"Recycled cobalt lot L8","pack":"US carton v1","processor":"Processor P1","route":"Ocean 7","service":"US return program v1"}}},{"digest":"5fa10c8ffa054137b622cab44da7db6226962e436d3bfea946e05e89d4097e18","input":{"add":[{"check":"test","recorded":"2027-01-12","ref":"Fictional · test review · 2027-01-12","state":"yes"},{"check":"formula","recorded":"2027-01-12","ref":"Fictional · formula review · 2027-01-12","state":"yes"},{"check":"notice","recorded":"2027-01-12","ref":"Fictional · notice review · 2027-01-12","state":"yes"},{"check":"claim","recorded":"2027-01-12","ref":"Fictional · claim review · 2027-01-12","state":"yes"}],"cutoff":"2027-01-12","extra":[],"freight":{"basis":"Illustrative well-to-wheel CO2e for transport legs only. No additional aviation multiplier.","currency":"USD","current":{"cost":"900","days":24,"legs":[{"intensity":"100","km":"150","mode":"road"},{"intensity":"20","km":"10000","mode":"sea"},{"intensity":"100","km":"50","mode":"road"}]},"massKg":"1000","proposal":{"cost":"900","days":24,"legs":[{"intensity":"100","km":"150","mode":"road"},{"intensity":"20","km":"10000","mode":"sea"},{"intensity":"100","km":"50","mode":"road"}]}},"mode":"auto","proposal":{"adhesive":"A2","equipment":"Line 7","feed":"Recycled cobalt lot L8","pack":"US carton v1","processor":"Processor P1","route":"Ocean 7","service":"US return program v1"}}},{"digest":"28985f0125145f3c7d66e6b64c230f15b9dab2928aac79c5da927885b8c19ddc","input":{"add":[{"check":"consent","recorded":"2027-01-13","ref":"Fictional · consent review · 2027-01-13","state":"no"}],"cutoff":"2027-01-13","extra":[],"freight":{"basis":"Illustrative well-to-wheel CO2e for transport legs only. No additional aviation multiplier.","currency":"USD","current":{"cost":"900","days":24,"legs":[{"intensity":"100","km":"150","mode":"road"},{"intensity":"20","km":"10000","mode":"sea"},{"intensity":"100","km":"50","mode":"road"}]},"massKg":"1000","proposal":{"cost":"900","days":24,"legs":[{"intensity":"100","km":"150","mode":"road"},{"intensity":"20","km":"10000","mode":"sea"},{"intensity":"100","km":"50","mode":"road"}]}},"mode":"auto","proposal":{"adhesive":"A2","equipment":"Line 7","feed":"Recycled cobalt lot L8","pack":"US carton v1","processor":"Processor P1","route":"Ocean 7","service":"US return program v1"}}}],"version":"supply-review/1"},"version":"decision-request/1"},"result":{"actionDate":"2027-02-15","blocking":["consent"],"cutoff":"2027-01-13","digest":"cb23452308278ba85153e62c0d73fbdadbe137906658f1468de90edc30b01945","excludedLater":0,"handoff":"hold-proposal","historicalOnly":false,"manualSources":[],"native":{"answer":"no","assessment":"28985f0125145f3c7d66e6b64c230f15b9dab2928aac79c5da927885b8c19ddc","changes":{"closed":[],"earlierCutoff":false,"opened":[],"removed":[],"retained":["consent"],"revised":["consent"],"sameDecision":true},"commitments":{"chemistry":{"alternative":["Keep the qualified goods and process. Confirm whether the proposed change is covered by an existing approval.","維持已認可的商品與製程。確認提案是否仍在原核准範圍內。"],"evaluation":"blocked","gaps":["consent"],"name":["Change qualified goods or processes","變更已認可的商品或製程"],"required":true,"triggeredBy":["change.adhesive"]},"delivery":{"alternative":["Keep the confirmed route or agree a revised window.","維持確認路線或協議新時段。"],"evaluation":"satisfied","gaps":[],"name":["Promise delivery","承諾交貨"],"required":true,"triggeredBy":["order"]},"fiber":{"alternative":["Limit the statement to the reviewed weight boundary.","將聲明限於已審查的重量範圍。"],"evaluation":"satisfied","gaps":[],"name":["Report fiber weight","申報纖維重量"],"required":true,"triggeredBy":["order"]},"footprint":{"alternative":["Retain the earlier estimate only for its original configuration. Recalculate before reuse.","舊估算僅供原組態使用。重新計算後方可沿用。"],"evaluation":"satisfied","gaps":[],"name":["Reuse the footprint","沿用碳足跡"],"required":true,"triggeredBy":["order"]},"material":{"alternative":["Hold the affected material until its origin and custody are confirmed.","確認來源及保管紀錄前，暫緩使用受影響的材料。"],"evaluation":"satisfied","gaps":[],"name":["Qualify the material","認可材料"],"required":true,"triggeredBy":["order"]}},"consequence":["The fiber calculation still holds. It excludes the adhesive from the measured weight.","纖維重量計算仍成立。該計算排除黏著劑重量。"],"cutoff":"2027-01-13","date":"2027-02-15","digest":"603e0f6a482edbdecfa2e1f0ae92d242f85a68a8b9ef9b2808eaec2cbc122823","economics":{"boundary":"transport-legs-only","currency":"USD","currentKg":"220","daysSaved":0,"deltaCost":"0","deltaKg":"0","massKg":"1000","proposalKg":"220"},"evidence":[{"affects":["chemistry","delivery","fiber","footprint","material"],"basis":"scope","fit":"matched","id":"terms","name":["Order and applicable terms","訂單與適用條款"],"refs":["1c3e5dca07bbd5eb7f7cd44d622904575750636e88e2c1552f7888e4fd5d97d6"],"required":true,"scope":"79d3013a17982811258a9c327d663c36f0f52501eec9d80f08d8a4eb99873897","sources":["make-code","make-tier"],"state":"yes"},{"affects":["footprint","material"],"basis":"review","fit":"matched","id":"origin","name":["Material origin","材料來源"],"refs":["b9dcb1f59cd5bf9d80af47418fbafd8877fa4264f603470c55c40b7ecfdac46d"],"required":true,"scope":"6c268b863718795c86be069db609f58b65c98040a48fdeddc894b580b89bd5b9","sources":["up-apple-code","up-apple-sd"],"state":"yes"},{"affects":["footprint","material"],"basis":"review","fit":"matched","id":"processor","name":["Processor and custody","加工廠與保管鏈"],"refs":["50b8a8ab33c6785f4361efe69ee161a7233947e4a31b479bf4595209fef30abe"],"required":true,"scope":"b347197758a63130694adddaea94ea5007c8e91c2304197f6dcd3c9e8ac50757","sources":["up-apple-code","phone-rss"],"state":"yes"},{"affects":["footprint","material"],"basis":"review","fit":"matched","id":"part","name":["Component approval","零件認可"],"refs":["738451b702cf739bfb00c4a925596d62d3dd45c70da3cd1cbfa7bff9d154be74"],"required":true,"scope":"84d7ec10aae9e43795ffd1181e26821d756a1a9a8f16bb988c9d02df82e6603b","sources":["make-code","make-tier"],"state":"yes"},{"affects":["footprint"],"basis":"review","fit":"matched","id":"power","name":["Manufacturing inventory","製造盤查"],"refs":["1ff0744bd60f4e6c763b4cb376636265d4fea886033ec63e67ff6e7caa0736f9"],"required":true,"scope":"cb263703af345d8cf94288a4cb2c39b499fe38878b9d88a5ce6e7ae4d9788767","sources":["make-code"],"state":"yes"},{"affects":["fiber"],"basis":"method","fit":"matched","id":"pack","name":["US retail fiber calculation","美國零售包裝纖維計算"],"refs":["883d9866140d0d6f5ed2367631426e86be51ab364baecba61303a32125d12ae3"],"required":true,"scope":"40117d547ad1c5574e896ecae89fdfe63ec3cf7ab5015656382deee083426c2e","sources":["phone-per"],"state":"yes"},{"affects":["chemistry"],"basis":"buyer","fit":"matched","id":"formula","name":["Wet and cured materials","濕配方與固化材料"],"refs":["ca64c8daa2ddeddd8dc03b9586944de7dd1d83f8d2f46835f741982afcce5beb"],"required":true,"scope":"77d9f0b812bffac59446d07eaae98b975035f6f784c42fea2537db70424bc9cd","sources":["phone-rss"],"state":"yes"},{"affects":["chemistry"],"basis":"buyer","fit":"matched","id":"notice","name":["Change notification","變更通知"],"refs":["bb7f2100ac2d9d2c1b7c19e8b3297dfd8fd6a5e86768190b5e45d636e8cd413c"],"required":true,"scope":"9ce7ea60fd17198650d7cbbe8041f7eaf4405d86ff72bef8deb8cab6df19bb88","sources":["phone-rss"],"state":"yes"},{"affects":["chemistry"],"basis":"buyer","fit":"matched","id":"test","name":["Test reports","測試報告"],"refs":["3c110634492b3dda4bb3c6e5b13a7cbb374b82e7713e509a55a28e93cfd6495e"],"required":true,"scope":"d99b92d64939abb5cb70059d7b6aaedb6cf9b0be2337ca330bb804ca5f84af47","sources":["phone-rss"],"state":"yes"},{"affects":["chemistry"],"basis":"buyer","fit":"matched","id":"consent","name":["Prior written consent","事前書面同意"],"refs":["ffbe7dc8598204a133a53f17f2c7d57a8419bf80dfef6e9a0c00eb8637628c43"],"required":true,"scope":"b9909f6de7b2003dac473b2c18f33a61d781adbd656c63e9a83644cb60075355","sources":["phone-rss"],"state":"no"},{"affects":["delivery"],"basis":"review","fit":"matched","id":"lane","name":["Carrier and route","承運人與路線"],"refs":["24d46faf6836e16e9bfb5cf7f3a6c0596d00fc69e760694c3cd1156ffbef06b3"],"required":true,"scope":"ca25c4790928f75f6f200842d2a3039916f39ff70c330aa60980e073c645c165","sources":["move-epr"],"state":"yes"},{"affects":["delivery"],"basis":"review","fit":"matched","id":"arrival","name":["Delivery window","交貨時段"],"refs":["ec0318e568ad41660211a35532ca7cd2833b2034b2f01a343324c10c1626fa72"],"required":true,"scope":"6ae0cf7a08e07993656e263803304cec7432314a3c176fa6a5a065cc38f6344f","sources":["move-epr"],"state":"yes"},{"affects":["footprint"],"basis":"method","fit":"matched","id":"transport","name":["Freight inventory","貨運盤查"],"refs":["3279caf51d4d8de334beacdea0f7d293fecf387777e136fa28f735f1a7e8ddd8"],"required":true,"scope":"350dc4b7dff127c6fb7881c3f4da85dfb984574d73460d86c0ddf7629869f9bd","sources":["freight-ghg4","freight-ghg9"],"state":"yes"},{"affects":["footprint"],"basis":"method","fit":"matched","id":"life","name":["Use and recovery model","使用與回收模型"],"refs":["cfd6d010ee8fc8f6feb0a70b5f96889c071735994a24d7f02de20e631fcac320"],"required":true,"scope":"053849329fa1973bc59a4bcc7996703b7a3eda3b466a9311ba7cb886b2a8ee8b","sources":["phone-per"],"state":"yes"},{"affects":["footprint"],"basis":"review","fit":"matched","id":"claim","name":["Revised product estimate","修訂產品估算"],"refs":["f38491837f7f44ea4aeee3aac2482ae2bc6dffc4d8add6827ce9fcdccdc16918"],"required":true,"scope":"f7f65d22c0ed89dedcc48b2ce342b8431539c8bb64ddf7bcfe97ec3a7efa469e","sources":["phone-per"],"state":"yes"},{"affects":["footprint"],"basis":"calculation","fit":"computed","id":"figures","name":["Transport inputs","運輸資料"],"refs":[],"required":true,"scope":"d7b0380678522b735a63bc9006fdd855fe136e384c157c4749517073b05645a1","sources":["freight-ghg4"],"state":"yes"}],"excludedCount":0,"fallback":["Defer the switch. Keep the original adhesive within its approved scope.","暫緩更換，原黏著劑僅限於既有核准範圍。"],"handoff":"hold-proposal","headline":["No · Hold the proposal","不通過，暫緩提案"],"historicalOnly":false,"languages":["en","zh-Hant"],"limits":["selected-checks-only","unsigned","human-authorization-required","no-decision-quality-or-probability-score"],"nextStep":["Hold this change. Seek new consent for any revised proposal.","暫緩本次變更。修訂提案須另行取得同意。"],"outside":["equipment","returns"],"owner":["Account lead","客戶主管"],"permissions":{"execute":false,"publish":false},"policy":"supply-review/1","policyHash":"1774d9027a077b41eab01f0d2484e5b370ce67ba60d70cf0c402f5603952415d","previous":"5fa10c8ffa054137b622cab44da7db6226962e436d3bfea946e05e89d4097e18","primary":"consent","proposalDelta":{"adhesive":{"before":"A1","proposed":"A2"}},"question":["Can we submit the adhesive change for approval?","這次黏著劑變更可以送審嗎？"],"reason":["The change fails the buyer’s written consent requirement.","本次變更未符合買方書面同意要求。"],"replayable":false,"requiredAnswer":"no","requiredStatus":"blocked-under-assessed-rules","requiredSupport":{"calculated":1,"reviewed":14,"supported":15,"total":16},"status":"blocked-under-assessed-rules","subject":{"buyer":"example:retailer","entity":"example:works","example":true,"item":"Handset 9 · 256 GB","market":"US · retail program A","order":"RFQ 21","site":"TW-41"},"support":{"calculated":1,"reviewed":14,"supported":15,"total":16},"taskCount":1,"tasks":[{"affects":["chemistry"],"ask":["Confirm whether the original qualification covers this exact configuration. For a covered modification under RSS §6.1, obtain prior written buyer consent. A notice alone cannot establish consent.","核實此組態是否在原認可範圍內。依 RSS 第 6.1 節，適用的變更須有買方事前書面同意。通知無法證明已獲准。"],"basis":"buyer","evidenceKey":"34d8b1cffae798afead9baf6f51e6fee83b4ec71092a8f133acd48376b7f6dca","fit":"matched","id":"consent","name":["Prior written consent","事前書面同意"],"owner":["Account lead","客戶主管"],"reason":["The change fails the buyer’s written consent requirement.","本次變更未符合買方書面同意要求。"],"refs":["ffbe7dc8598204a133a53f17f2c7d57a8419bf80dfef6e9a0c00eb8637628c43"],"required":true,"sources":["phone-rss"],"state":"no","taskId":"a1fd11b40b6e57da625df548170fb03b0d1abcd3ac214981a0338456647301d1"}],"version":"decision-brief/1","watch":["Recheck if the formulation, production line or buyer consent changes.","配方、產線或買方同意範圍變動時須重審。"],"workflow":"supply"},"nextStep":["Hold this change. Seek new consent for any revised proposal.","暫緩本次變更。修訂提案須另行取得同意。"],"open":[],"owner":["Account lead","客戶主管"],"packetSha256":"730ae69239e20cf4f0f8e56a01b10bbf2dc76a2c009203ba5344e78fd8579eb7","permissions":{"approve":false,"execute":false,"publish":false},"requestSha256":"4b062300257c20f90942a30d302c63528fc2b4279bd66e2d1d8fc6cf9a88cf6b","status":"hold","version":"decision-route/1","workflow":"supply"}}</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const put = (id, value) => { el(id).textContent = value; };
+const text = id => el(id).textContent;
+const {request, result, owners} = JSON.parse(text("book"));
+const brief = result.native, steps = request.packet.steps;
+const refusal = steps.at(-1).input.add[0];
+let zh = new URLSearchParams(location.search).get("lang") === "zh-Hant";
+const tr = (en, tw) => zh ? tw : en;
+const local = pair => pair[Number(zh)];
+const date = day => new Intl.DateTimeFormat(tr("en-GB","zh-TW"),
+  {day:"numeric", month:"short", timeZone:"UTC"}).format(new Date(day));
+
+function node(tag, content) {
+  const n = document.createElement(tag);
+  n.textContent = content;
+  return n;
+}
+
+function evidence() {
+  put("order", [brief.subject.order, brief.subject.site, result.cutoff].join(" · "));
+  put("lead", local(result.owner));
+  put("receipt", "World Standards Engine · " + result.handoff + " · " + brief.primary + " · " + brief.assessment);
+  el("dates").replaceChildren();
+  const history = [
+    [0, tr("A1 adhesive approved.", "買方僅核准 A1。")],
+    [2, tr("A2 passed the lab test.", "A2 通過實驗室測試。")],
+    [3, tr("Buyer refused A2.", "買方拒絕改用 A2。")]
+  ];
+  for (const [index, label] of history) {
+    const day = steps[index].input.cutoff;
+    const time = node("time", date(day));
+    time.dateTime = day;
+    const li = node("li", label);
+    li.prepend(time);
+    el("dates").append(li);
+  }
+  put("basis", tr("Fictional contract 6 uses Apple RSS 069-0135-N §6.1 by analogy. ",
+    "模擬合約 6 參考 Apple RSS 069-0135-N 第 6.1 節。") + local(brief.tasks[0].ask));
+  el("records").replaceChildren();
+  for (const {input} of steps) {
+    for (const row of input.add) {
+      if (["consent","test","pack"].includes(row.check)) {
+        const caption = local(brief.evidence.find(e => e.id === row.check).name);
+        const line = [input.proposal.adhesive, caption, row.state, row.ref].join(" · ");
+        el("records").append(node("li", line));
+      }
+    }
+  }
+  put("rule", result.handoff + " · " + local(brief.reason) + " " + local(brief.consequence));
+}
+
+function checklist() {
+  const who = document.querySelector("[name=recorder]:checked").value;
+  const reuse = document.querySelector("[name=reuse]:checked").value;
+  const test = reuse === "test";
+  const tasks = [
+    [text(who), tr("Log the refusal", "登錄拒絕換料"),
+      tr("Link the reply to RFQ 21 at TW-41. The account lead checks it against the original.",
+         "在 TW-41 廠 RFQ 21 訂單記下回覆與出處。客戶主管須核對原件。")],
+    [local(owners[reuse]), tr("Check before asking twice", "先核對，再決定是否補件"),
+      test ? tr("Point purchasing to the 12 Jan report if it covers this formula, site and use. Ask again if the scope differs.",
+                "若 1 月 12 日的報告仍涵蓋相同配方、廠區與用途，請告知採購到哪裡查閱。範圍有變再索取新報告。")
+           : tr("Point purchasing to the 4 Jan fiber calculation if the carton and method still match. Adhesive weight is excluded here. Recheck changed packaging.",
+                "若紙盒與計算方法相同，請採購查閱 1 月 4 日的纖維重量計算。這項計算排除黏著劑重量。包裝變更時須重新核算。")],
+    [local(result.owner), tr("Keep A2 on hold", "暫緩改用 A2"),
+      tr("Keep A1 within its approved scope. A revision needs fresh written consent. The buyer decides when to reply.",
+         "只在原核准範圍內沿用 A1。若修改提案，須重新徵得買方書面同意，何時回覆由買方決定。")]
+  ];
+  el("todo").replaceChildren();
+  for (const [actor, action, detail] of tasks) {
+    const li = document.createElement("li");
+    li.append(node("strong", actor + " · " + action), node("p", detail));
+    el("todo").append(li);
+  }
+  const line = node("small", [brief.proposalDelta.adhesive.proposed, refusal.recorded,
+    refusal.check + " = " + refusal.state].join(" · "));
+  line.id = "entry-line";
+  el("todo").firstChild.append(line);
+}
+
+// The figures only compare fictional work logs. They never change the WSE result.
+const arms = ["ordinary","assisted"];
+const rows = [
+  ["entry","Setup + entry","準備與登錄",8,19],
+  ["review","Review + fixes","審查與更正",17,11],
+  ["total","Work (person-min)","工時（人分鐘）"],
+  ["repeat","Repeat requests","重複索取次數",2,1],
+  ["internal","Repeat wait (min)","等補寄（分）",30,10],
+  ["buyer","Buyer wait (min)","等買方（分）",90,90],
+  ["miss","Missed refusal?","漏判拒絕？","no","no"],
+  ["falseHold","False hold?","誤擋？","no","no"]
+];
+const field = (name, arm) => el(name + "-" + arm);
+const prompt = () => tr("Use whole numbers from 0 to 9999.", "請填 0 至 9999 的整數。");
+function buildTable() {
+  for (const [name] of rows) {
+    const row = document.createElement("tr");
+    row.id = name;
+    const label = document.createElement("th");
+    label.scope = "row";
+    label.id = "label-" + name;
+    row.append(label);
+    for (const arm of arms) {
+      let control;
+      if (name === "total") control = node("span","—");
+      else if (name === "miss" || name === "falseHold") {
+        control = document.createElement("select");
+        for (const key of ["","no","yes"]) control.add(new Option(key, key));
+      } else {
+        control = document.createElement("input");
+        Object.assign(control, {type:"number", inputMode:"numeric", min:0, max:9999, step:1});
+      }
+      control.id = name + "-" + arm;
+      if (name !== "total") {
+        control.autocomplete = "off";
+        control.setAttribute("aria-labelledby", arm + " " + label.id);
+        control.setAttribute("aria-describedby","units problem");
+      }
+      const td = document.createElement("td");
+      td.append(control);
+      row.append(td);
+    }
+    document.querySelector("#figures tbody").append(row);
+  }
+}
+
+function values(arm) {
+  const data = {};
+  for (const [name] of rows) {
+    if (name === "total") continue;
+    const f = field(name,arm);
+    const invalid = !f.validity.valid || (f.type === "number" && f.value && !/^\d{1,4}$/.test(f.value));
+    f.setAttribute("aria-invalid", String(Boolean(invalid)));
+    data[name] = invalid || f.value === "" ? null : (f.type === "number" ? Number(f.value) : f.value);
+  }
+  data.total = data.entry === null || data.review === null ? null : data.entry + data.review;
+  field("total",arm).textContent = data.total ?? "—";
+  return data;
+}
+
+function compare() {
+  const [a,b] = arms.map(values);
+  const invalid = document.querySelector("#figures [aria-invalid=true]");
+  let error = "";
+  if (invalid) error = prompt();
+  for (const [i, log] of [a,b].entries()) {
+    if (log.repeat === 0 && log.internal > 0) {
+      field("internal",arms[i]).setAttribute("aria-invalid","true");
+      error = tr("With no repeat requests, enter zero or leave repeat wait blank.",
+                 "沒有重複索取時，等補寄的時間請填 0 或留白。");
+    }
+  }
+  put("problem", error);
+  document.querySelectorAll("#notes-actions button").forEach(btn => btn.disabled = !!error);
+  const logs = [...Object.values(a), ...Object.values(b)];
+  el("sample").hidden = !!error || logs.some(v => v !== null);
+  el("clear").hidden = !el("sample").hidden;
+  const stopped = logs.includes("yes");
+  el("outcome").toggleAttribute("data-stop", stopped);
+  const complete = !error && !logs.includes(null);
+  let headline = tr("Complete both columns to compare.", "兩欄填妥後即可比較。");
+  let detail = "";
+  if (complete) {
+    const change = b.total - a.total;
+    const difference = change > 0 ? "+" + change : String(change);
+    headline = tr("Change in staff time with WSE · ", "使用 WSE 的工時差異 · ") + difference + tr(" person-minutes"," 人分鐘");
+    const pair = key => a[key] + " → " + b[key];
+    detail = tr("Checklist → WSE. Repeat requests ", "清單 → WSE。重複索取 ") + pair("repeat")
+      + tr(" · Repeat wait ", " 次 · 等補寄 ") + pair("internal")
+      + tr(" min · Buyer wait ", " 分 · 等買方 ") + pair("buyer") + tr(" min", " 分");
+  }
+  if (stopped) {
+    if (complete) detail = headline + " · " + detail;
+    headline = tr("Stop. Investigate the missed or false hold.", "先停止，查明漏判或誤擋的原因。");
+  }
+  put("difference", headline);
+  put("delta", detail);
+}
+
+function displayValue(name,arm) {
+  const f = field(name,arm);
+  if (name === "total") return f.textContent;
+  return f.selectedOptions ? f.selectedOptions[0].text : f.value || "—";
+}
+
+function handout(both) {
+  const lines = [text("heading") + " · " + text("order"),
+    text("caution"),
+    "", text("verdict")];
+  for (const li of el("dates").children) lines.push(li.firstChild.dateTime + "   " + li.lastChild.textContent);
+  for (const li of el("todo").children) {
+    lines.push("", "[  ]  " + li.firstChild.textContent, li.querySelector("p").textContent);
+    if (li.querySelector("#entry-line")) lines.push(text("entry-line"), refusal.ref);
+  }
+  if (both) {
+    lines.push("", text("method"), text("units"), text("ordinary") + "   /   WSE");
+    for (const [name,en,tw] of rows) {
+      const pair = arms.map(arm => displayValue(name,arm));
+      lines.push(tr(en,tw) + "     " + pair.join("  /  "));
+    }
+    lines.push("", text("difference"), text("delta"), text("stop"));
+  }
+  lines.push("",text("receipt"),"");
+  return lines.join("\n");
+}
+
+function language() {
+  document.documentElement.lang = tr("en","zh-Hant");
+  el("lang").lang = tr("zh-Hant","en");
+  put("lang", tr("繁體中文","English"));
+  document.title = tr("One handoff","交接演練") + " · World Standards Engine";
+  el("home").href = tr("../","../?lang=zh-Hant");
+  el("reply").href = tr("../?example=refused#executive","../?example=refused&lang=zh-Hant#executive");
+  for (const label of document.querySelectorAll("[data-zh]")) {
+    label.dataset.en ??= label.textContent.trim();
+    label.textContent = tr(label.dataset.en,label.dataset.zh);
+  }
+  for (const [name,en,tw] of rows) put("label-" + name, tr(en,tw));
+  for (const select of document.querySelectorAll("select")) {
+    select.options[0].text = "—";
+    select.options[1].text = tr("No","否");
+    select.options[2].text = tr("Yes","是");
+  }
+  evidence();
+  checklist();
+  compare();
+}
+
+for (const [id,file] of Object.entries({request,result})) {
+  el(id).href = URL.createObjectURL(new Blob([JSON.stringify(file,null,2)],{type:"application/json"}));
+}
+el("lang").addEventListener("click", () => {
+  zh = !zh;
+  language();
+  if (location.protocol !== "file:") {
+    history.replaceState(null,"",location.pathname + tr("","?lang=zh-Hant") + location.hash);
+  }
+});
+el("case").addEventListener("change",checklist);
+el("figures").addEventListener("input",compare);
+for (const button of ["sample","clear"]) {
+  el(button).addEventListener("click", () => {
+    for (const [name,,,left,right] of rows) {
+      if (name === "total") continue;
+      arms.forEach((arm,i) => field(name,arm).value = button === "clear" ? "" : [left,right][i]);
+    }
+    compare();
+    el(button === "sample" ? "clear" : "sample").focus({preventScroll:true});
+  });
+}
+document.querySelectorAll(".save").forEach(btn => btn.addEventListener("click", () => {
+  const a = document.createElement("a");
+  const both = !!btn.closest("#measure");
+  a.download = "TW-41-" + (both ? "trial-" : "handoff-") + document.documentElement.lang + ".txt";
+  a.href = URL.createObjectURL(new Blob([handout(both)], {type:"text/plain;charset=utf-8"}));
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}));
+document.querySelectorAll(".print").forEach(btn => btn.addEventListener("click", () => {
+  document.body.classList.toggle("handoff-only", !!btn.closest("#handoff"));
+  window.print();
+}));
+window.addEventListener("beforeprint", () => {
+  for (const [name] of rows) {
+    for (const arm of arms) {
+      const f = field(name,arm);
+      const value = f.getAttribute("aria-invalid") === "true" ? "—" : displayValue(name,arm);
+      f.parentNode.dataset.value = value;
+    }
+  }
+});
+window.addEventListener("afterprint", () => document.body.classList.remove("handoff-only"));
+buildTable();
+language();
+document.querySelector("main").hidden = false;
+</script>
+</body>
+</html>

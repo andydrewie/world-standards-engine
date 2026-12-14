@@ -2,17 +2,19 @@
 <html lang="zh-Hant" data-mode="prepared"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><link rel="icon" href="../mark.svg">
-<title>什麼會改變決策？ · World Standards Engine</title><link rel="stylesheet" href="reviews.css"></head>
+<title>你要做哪一項決定？ · World Standards Engine</title><link rel="stylesheet" href="reviews.css"></head>
 <body><header><a href="../?lang=zh-Hant">World Standards Engine</a>
 <a id="language" lang="en" href="./">English</a></header>
-<main><div class="hero"><b>決策審查</b><h1>什麼會改變決策？</h1><p>選一個問題，比較預先評估的結果。若要核對自己的佐證，請在本機執行 WSE。</p>
-<a href="#setup">本機設定 ↓</a><div class="films"><a href="../before/twin-pinions.html?lang=zh-Hant">在你答應之前・59 秒</a><a href="../film/?lang=zh-Hant">一次變更</a></div></div>
-<section><h2 id="choose-title">選一項決策</h2><p>比較不同日期的模擬結果，無須安裝或上傳檔案。</p><nav class="cases" aria-labelledby="choose-title"><a href="../advance/?lang=zh-Hant"><small>資金調度</small>收款人變更後，還能預付嗎？</a><a href="../capacity/?lang=zh-Hant"><small>產能投資</small>先訂整條產線，還是先小額試產？</a><a href="../diligence/?case=bond&amp;lang=zh-Hant"><small>授信</small>發行人能動用這筆額度嗎？</a><a href="../diligence/?case=acquisition&amp;lang=zh-Hant"><small>併購</small>易主後，重要客戶能否解約？</a><a href="../?example=refused&amp;lang=zh-Hant#executive"><small>採購</small>買方同意的是哪一版？</a><a href="../scope/?lang=zh-Hant"><small>查證</small>查證意見涵蓋新廠區嗎？</a></nav></section>
+<main><div class="hero"><b>決策審查</b><h1>你要做哪一項決定？</h1><p>改變一項事實，看看哪些核准依然有效。可先在此演練交接，再於本機審查自己的資料。</p>
+<div class="start">
+        <a href="../trial/?lang=zh-Hant">演練一次交接 →</a>
+        <a href="#setup">本機設定 ↓</a></div></div>
+<section><h2 id="choose-title">比對佐證</h2><p>以下是模擬案例，無須安裝或上傳檔案。</p><nav class="cases" aria-labelledby="choose-title"><a href="../advance/?lang=zh-Hant"><small>資金調度</small>收款人變更後，還能預付嗎？</a><a href="../match/?case=lot&amp;lang=zh-Hant"><small>品質管理</small>這份檢驗證明（CoA）涵蓋這批零件的批號與版次嗎？</a><a href="../match/?case=purpose&amp;lang=zh-Hant"><small>資料授權範圍</small>客服委外的授權包含模型訓練嗎？</a><a href="../match/?case=pool&amp;lang=zh-Hant"><small>資金運用</small>子公司能動用集團的資金嗎？</a><a href="../capacity/?lang=zh-Hant"><small>產能投資</small>先訂整條產線，還是先小額試產？</a><a href="../diligence/?case=bond&amp;lang=zh-Hant"><small>授信</small>發行人能動用這筆額度嗎？</a><a href="../diligence/?case=acquisition&amp;lang=zh-Hant"><small>併購</small>易主後，重要客戶能否解約？</a><a href="../?example=refused&amp;lang=zh-Hant#executive"><small>採購</small>買方同意的是哪一版？</a><a href="../scope/?lang=zh-Hant"><small>查證</small>查證意見涵蓋新廠區嗎？</a></nav></section>
 <section><h2>審查變更或聲明</h2>
 <p>六項審查都能在本機輸入資料。訂單與範疇一另有線上範例。</p>
 <article id="supply">
-          <div><h3>換了零件，原先的客戶核准還有效嗎？</h3><p>依訂單與客戶回覆，核對廠址、零件版本與測試日期。</p></div>
-          <div class="actions"><a class="example" href="../?lang=zh-Hant">查看案例 →</a><details><summary>使用我的資料</summary>
+          <div><h3>這張訂單能改用另一款黏著劑嗎？</h3><p>比對測試通過的版本和客戶實際核准的版本。</p></div>
+          <div class="actions"><a class="example" href="../?example=refused&amp;lang=zh-Hant#executive" aria-label="這張訂單能改用另一款黏著劑嗎？ · 比較買方回覆 →">比較買方回覆 →</a><details><summary>使用我的資料</summary>
                 <p>完成本機設定後，開啟</p>
                 <code>http://127.0.0.1:8765/chain.html?lang=zh-Hant</code><a href="#setup">設定步驟 ↓</a></details></div></article><article id="buyer">
           <div><h3>投標時提出的潔淨用電聲明有憑據嗎？</h3><p>依買方條款與投標涵蓋的生產範圍，核對可計入的用電度數。</p></div>
@@ -32,20 +34,20 @@
                 <p>完成本機設定後，開啟</p>
                 <code>http://127.0.0.1:8765/decision.html?profile=milestone&amp;lang=zh-Hant</code><a href="#setup">設定步驟 ↓</a></details></div></article><article id="scope">
           <div><h3>查證意見涵蓋範疇一聲明嗎？</h3><p>依查證意見核對排放量、廠址、法人與期間，再另行審查預定用途。</p></div>
-          <div class="actions"><a class="example" href="../scope/?lang=zh-Hant">查看案例 →</a><details><summary>使用我的資料</summary>
+          <div class="actions"><a class="example" href="../scope/?lang=zh-Hant" aria-label="查證意見涵蓋範疇一聲明嗎？ · 查看案例 →">查看案例 →</a><details><summary>使用我的資料</summary>
                 <p>完成本機設定後，開啟</p>
                 <code>http://127.0.0.1:8765/index.html?lang=zh-Hant</code><a href="#setup">設定步驟 ↓</a></details></div></article></section>
 <section><h2>回頭檢視決策</h2>
 <p>透過以下預先評估的案例，檢視佐證變動後原決策是否仍然成立。</p>
 <article id="board">
           <div><h3>佐證撤回後，原決議還成立嗎？</h3><p>比較方案與附帶條件，追查決議為何需要重新審議。</p></div>
-          <div class="actions"><a class="example" href="../board/?lang=zh-Hant">查看案例 →</a></div></article><article id="prepare">
+          <div class="actions"><a class="example" href="../board/?lang=zh-Hant" aria-label="佐證撤回後，原決議還成立嗎？ · 查看案例 →">查看案例 →</a></div></article><article id="prepare">
           <div><h3>首批交貨日能承諾嗎？</h3><p>比較三種投產時程，核對工時限制、客戶同意與回收水測試。</p></div>
-          <div class="actions"><a class="example" href="../prepare/?lang=zh-Hant">查看案例 →</a></div></article><article id="portfolio">
+          <div class="actions"><a class="example" href="../prepare/?lang=zh-Hant" aria-label="首批交貨日能承諾嗎？ · 查看案例 →">查看案例 →</a></div></article><article id="portfolio">
           <div><h3>若佐證的範圍或年度不符，結論會改變嗎？</h3><p>以臺灣 20 家公司的公開資料模擬 40 項決策，試看佐證變動或撤回的影響。</p></div>
-          <div class="actions"><a class="example" href="../portfolio/?lang=zh-Hant">查看案例 →</a></div></article><article id="replay">
+          <div class="actions"><a class="example" href="../portfolio/?lang=zh-Hant" aria-label="若佐證的範圍或年度不符，結論會改變嗎？ · 查看案例 →">查看案例 →</a></div></article><article id="replay">
           <div><h3>只看當時的資料，我們會怎麼決定？</h3><p>依當時已公開的佐證選擇方案，再查看後續紀錄。</p></div>
-          <div class="actions"><a class="example" href="../replay/?lang=zh-Hant">查看案例 →</a></div></article></section><section id="setup" tabindex="-1">
+          <div class="actions"><a class="example" href="../replay/?lang=zh-Hant" aria-label="只看當時的資料，我們會怎麼決定？ · 查看案例 →">查看案例 →</a></div></article></section><section id="setup" tabindex="-1">
        <h2>審查自己的資料</h2>
        <p>安裝 Git、Python 3.12、Bash 和 Elan 後執行下列指令。首次使用會下載相依套件。</p>
        <pre>git clone https://github.com/andydrewie/world-standards-engine.git
@@ -54,5 +56,5 @@ cd world-standards-engine
        <p>開啟本機清單並選擇工作區。</p>
        <code>http://127.0.0.1:8765/reviews/zh-Hant.html</code>
        <p><a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/EXECUTIVE.md#使用方式">訂單設定與代理操作說明 ↗</a></p>
-       <p><a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/ROUTE.md">執行本機決策 API ↗</a></p></section>
+       <p><a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/ROUTE.md">執行本機決策 API ↗</a></p></section><div class="films"><a href="../before/twin-pinions.html?lang=zh-Hant">在你答應之前・59 秒</a><a href="../film/?lang=zh-Hant">一次變更</a></div>
 <footer>佐證是決策依據。最後仍由權責人員決定。</footer></main></body></html>

@@ -455,6 +455,28 @@ p.next {margin-top:15px}
 #decision[data-status=ready-within-assessed-scope] .banner{background:#e7f1e9}
 #executive .call #inspect-primary{color:var(--tone);margin:.35rem 0 -.5rem}
 #executive .call #inspect-primary:focus-visible{outline-color:white}
+#shift-note{margin-top:1rem;padding-top:.85rem}
+#shift-note p{text-wrap:pretty}
+#shift-note p+p{margin-top:.5rem}
+#shift-note .shift-limit{color:white;font-size:.94rem}
+.shift-source{border-top:1px solid var(--rule);margin-top:1rem;padding-top:.75rem}
+#consent-trace .shift-links a{display:inline-flex;align-items:center;min-height:44px;font-size:.94rem;font-weight:650}
+@media screen and (max-width:440px){
+  #executive:has(#shift-note) .brief-header .eyebrow{letter-spacing:.025em;text-wrap:pretty}
+  #executive:lang(zh-Hant):has(#shift-note) #question{font-size:clamp(1.35rem,6.65vw,2.3rem);line-height:1.22;letter-spacing:0}
+  #shift-note{margin-top:.7rem;padding-top:.6rem}
+  #shift-note p+p{margin-top:.4rem}
+}
+@media screen and (max-width:360px){
+  #executive:lang(en):has(#shift-note) #question{font-size:1.62rem}
+  .call:has(#shift-note){padding:1rem}
+  .call:has(#shift-note) h2{font-size:1.55rem}
+}
+@media print{
+  .summary-only #shift-note{margin-top:8pt;padding-top:6pt}
+  .summary-only #shift-note .shift-limit{color:var(--ink);font-size:10.5pt}
+  .summary-only .shift-source{margin-top:6pt;padding-top:5pt}
+}
 #consent-trace{border-bottom:1px solid var(--rule);margin:.55rem 0 1rem;padding-bottom:.7rem}
 #consent-trace p{max-width:none}
 #consent-trace ol{list-style:none;padding:0;margin:.8rem 0 1rem}
@@ -616,7 +638,7 @@ p.next {margin-top:15px}
   <div class="invitation">
     <h1 id="sign-title"><span data-zh="這份提案，">Would you</span> <span><em data-zh="你會簽">sign</em> <span data-zh="嗎？">this?</span></span></h1>
     <div>
-      <p data-zh="原本的核准涵蓋新版本、新廠區或新收款人嗎？World Standards Engine 比對提案、適用條件和佐證，指出哪裡需要重審。">You have the approval. Does it cover this revision, this site, this payee? World Standards Engine checks your proposal against the rules and records you supply. See what changed and who needs to act.</p>
+      <p data-zh="供應商換了零件或收款人，原先的核准還有效嗎？World Standards Engine 是決策模型，依據你提供的規則與紀錄，列出仍然有效的佐證、待補的資料和下一位負責人。">A supplier changes the part or the payee. Does yesterday’s approval still count? World Standards Engine is a decision model. It checks your proposal against the rules and records you supply, then shows what still holds and who needs to act.</p>
       <div class="first-steps"><a href="#executive" id="try-brief"><span data-zh="比較買方回覆">Compare buyer replies</span> <span aria-hidden="true">↓</span></a><a id="find-case" href="reviews/" data-zh="選擇決策案例 →">Choose a decision →</a></div>
     </div>
   </div>
@@ -648,6 +670,7 @@ p.next {margin-top:15px}
     <h2 id="flow-title" data-zh="預算核准了，能開工嗎？">The budget is approved. Can work begin?</h2>
     <p data-zh="影片中的簽名只核准預算。要開工，還要另行核准。選一個案例，看看哪一份紀錄會改變下一步。">In the film, the signature covers the budget. Starting work takes a separate approval. Pick a case and see which record changes the next step.</p>
     <a href="#executive" data-zh="換料還要買方同意嗎？">Does the buyer need to approve a change?</a>
+    <a data-review="trial" href="trial/" data-zh="演練一次交接，看看哪封信可以省下">Try a handoff. Which follow-up could you skip?</a>
     <a data-review="advance" href="advance/" data-zh="供應商改了收款人，還能預付嗎？">Can we pay the supplier’s new beneficiary?</a>
     <a data-review="capacity" href="capacity/" data-zh="先付訂金保留產線，還是先試產？">Reserve the full line or fund a pilot?</a>
     <a data-deal="acquisition" href="diligence/?case=acquisition" data-zh="收購後，大客戶能解約嗎？">Can a key customer leave after a takeover?</a>
@@ -670,7 +693,9 @@ p.next {margin-top:15px}
   <div>
     <h2 id="guide-title" data-zh="簽字前，先查什麼？">What should you check first?</h2>
     <p data-zh="買方核准的是 B 版，工廠要做的卻是 C 版。即使報價下修，仍須取得買方同意。先核對合約、適用法規和內部政策，再比較符合條件的方案。">The buyer approved B. The factory wants C. Even a lower price leaves the consent gap open. Check the contract, applicable law and company policy before comparing eligible plans.</p>
-    <a href="#executive" data-zh="更換材料時，原本的同意還有效嗎？ ↓">Does consent carry over to a new material? ↓</a>
+    <a data-match="lot" href="match/?case=lot" data-zh="檢驗證明（CoA）上的批號、版次和機台都對嗎？ →">Does the certificate cover this lot and revision? →</a>
+    <a data-match="purpose" href="match/?case=purpose" data-zh="客服委外的授權範圍包含模型訓練嗎？ →">May a support vendor reuse the data for AI training? →</a>
+    <a data-match="pool" href="match/?case=pool" data-zh="子公司到期前能動用這筆集團資金嗎？ →">Can the subsidiary draw the money in time? →</a>
     <a href="#capital" data-zh="查看資本配置與盡職調查案例 ↓">Explore capital decisions and due diligence ↓</a>
     <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/intent.md" data-zh="兩家供應商是否依賴同一座晶圓廠？ →">Do both suppliers rely on the same foundry? →</a>
     <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/sectors.md" data-zh="從七大產業看 20 個假設問題 →">Explore 20 questions across seven industries →</a>
@@ -711,7 +736,7 @@ p.next {margin-top:15px}
 </section>
 <div id="bridge">
     <h2><span data-zh="同一筆訂單，">One order.</span> <span data-zh="三種回覆。">Three possible replies.</span></h2>
-    <p data-zh="在這筆模擬訂單中，新黏著劑 A2 通過了測試。買方原先核准的卻是 A1。切換買方回覆，比對團隊的下一步和 AI 代理可讀的 JSON。範例已預先計算，自己的訂單請在本機審查。">In this fictional order, adhesive A2 passed testing. The buyer originally approved A1. Change the buyer’s reply and compare the team’s next step with the JSON an agent can use. These examples are precomputed. Review your own order locally.</p>
+    <p data-zh="在這筆模擬訂單中，新黏著劑 A2 通過了測試。買方原先核准的卻是 A1。切換買方回覆，比對團隊的下一步和 AI 代理可讀的 JSON。範例已預先計算，自己的訂單請在本機審查。">In this fictional order, adhesive A2 passed testing. The buyer originally approved A1. Change the buyer’s reply and compare the team’s next step with the JSON an agent can use. These results were calculated in advance. Keep private records on your own computer.</p>
   </div>
 </section>
 
@@ -915,6 +940,9 @@ const landing = (() => {
 
     if (location.hash === "#capital") $("#capital details").open = true;
     $("#find-case").href = "reviews/" + t("", "zh-Hant.html");
+    for (const a of document.querySelectorAll("#opening [data-match]")) {
+      a.href = "match/?case=" + a.dataset.match + t("", "&lang=zh-Hant");
+    }
     for (const a of document.querySelectorAll("#opening [data-review]")) {
       a.href = a.dataset.review + "/" + t("", "?lang=zh-Hant");
     }
@@ -1148,6 +1176,36 @@ function buyerRecord() {
   return {consent,record,scope,reply,coverage};
 }
 
+// Suggested instructions for the three prepared replies. These are not new
+// evidence, completed notifications or additional tasks in the exported brief.
+function shiftNote(b) {
+  const {before,proposed}=b.proposalDelta.adhesive;
+  const {order,site}=b.subject;
+  const account=t(...check("consent").owner);
+  const actions={
+    "seek-evidence":[
+      t(`Ask the buyer for dated written consent to use ${proposed} for ${order} at ${site}.`,
+        `請買方出具載明日期的書面同意書，確認 ${site} 廠的 ${order} 訂單可改用 ${proposed}。`),
+      t(`Tell the supplier to hold ${proposed}.`,`通知供應商暫緩改用 ${proposed}。`)
+    ],
+    "hold-proposal":[
+      t("Keep the refusal. For a revised proposal, ask the buyer for dated written consent naming the revision.",
+        "保留拒絕紀錄。提案修訂後，請買方另行出具載明版次和日期的書面同意書。"),
+      t(`Tell the supplier to stop the switch to ${proposed}.`,`通知供應商停止改用 ${proposed} 的計畫。`)
+    ],
+    "human-review":[
+      t(`Have the ${account.toLowerCase()} request the original ${proposed} consent from the buyer for review.`,
+        `請${account}向買方索取 ${proposed} 書面同意原件，核對後送審。`),
+      t(`Tell the supplier to await internal approval for ${proposed}.`,`通知供應商改用 ${proposed} 仍須等候內部核准。`)
+    ]
+  }[b.handoff];
+  const line=(role,action)=>`<p><b>${pair(role)} <span>→</span></b> ${esc(action)}</p>`;
+  return `${line(b.owner,actions[0])}
+    ${line(check("notice").owner,actions[1])}
+    <p class="shift-limit">${esc(t(`${before} is a fallback only within its approved scope. This review cannot authorize production, installation or shipment.`,
+      `${before} 僅能在原核准範圍內列為備案。本次審查不授權投產、安裝或出貨。`))}</p>`;
+}
+
 function consentTrace({consent,record,scope,reply,coverage}) {
   const {brief:b,packet,history}=review;
   const c=packet.case;
@@ -1199,6 +1257,10 @@ function consentTrace({consent,record,scope,reply,coverage}) {
       <span class="meta">${t("Each row shows the evidence cutoff and a shortened assessment ID. Check it against the saved input.","每列顯示佐證截止日和評估識別碼的前 12 碼，可與儲存的輸入檔核對。")}</span>
       ${b.previous===data.examples.tested.brief.assessment?btn("prior-consent",t("Reopen","重看")+" "+data.examples.tested.brief.cutoff,"text-link"):""}
     </div>
+    ${document.documentElement.dataset.site && $("#opening")?`<div class="row shift-links">
+      <a href="match/?case=lot${t("","&amp;lang=zh-Hant")}">${t("Try a separate lot certificate example","另看批次檢驗證明範例")} →</a>
+      <a href="trial/${t("","?lang=zh-Hant")}">${t("Rehearse a buyer refusal with your team","和團隊演練買方拒絕換料後的交接")} →</a>
+    </div>`:""}
   </section>`;
 }
 
@@ -1210,9 +1272,17 @@ function renderOrder(render) {
   const buyer=buyerRecord();
   if(!buyer)return;
   const call=$("#executive .call"), inspect=$("#inspect-primary");
-  call.querySelector(".eyebrow").textContent=t("Fictional order · Review only","模擬訂單 · 僅供審查");
+  call.querySelector(".eyebrow").textContent=t("Sample shift note · Review only","交接範例 · 僅供審查");
   call.querySelector(".reason").textContent=buyer.reply;
-  $("#executive .pivot").textContent=t(...review.brief.reason);
+  const note=call.querySelector(".assignment");
+  note.id="shift-note";
+  note.innerHTML=shiftNote(review.brief);
+  const reason=$("#executive .pivot");
+  reason.textContent=t(...review.brief.reason);
+  reason.nextElementSibling.textContent=t(...review.brief.nextStep);
+  reason.parentElement.insertAdjacentHTML("beforeend",`<p class="meta shift-source">${t(
+    "The record contains reviewer entries only. No original buyer reply is attached.",
+    "本案僅有審查紀錄，未附買方回覆原件。")}</p>`);
   inspect.textContent=t("Inspect the evidence and dates","查閱佐證與日期")+" ↓";
   inspect.setAttribute("aria-controls","audit");
   call.append(inspect);

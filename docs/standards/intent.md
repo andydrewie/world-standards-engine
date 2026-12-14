@@ -37,7 +37,7 @@ python -m wse.atlas assess \
 | `intent` | Purpose, objective, version and declaration date · 目的、目標、版本及聲明日 |
 | `authority` | Sponsor’s declared decision owner and basis. Execution stays disabled. · 決策者及所稱授權依據，系統無執行權。 |
 | `compliance` | Finding counts, questions needing follow-up and manual sources · 查核結果分布、待辦與人工查閱項目 |
-| `integrity` | Packet digest and conflicting answers. Authenticity needs independent evidence. · 案件摘要值及矛盾紀錄，真偽須另查。 |
+| `integrity` | Packet digest and conflicting answers. Check that the records are genuine. · 案件摘要值及矛盾紀錄，真偽須另查。 |
 | `resilience` | Resource IDs shared across suppliers and the references behind them · 供應商共用的資源代碼與出處 |
 | `economics` | Sponsor’s preference for comparing eligible options · 比較合格選項時的偏好 |
 | `stewardship` | Values and people affected · 企業價值與受影響者 |

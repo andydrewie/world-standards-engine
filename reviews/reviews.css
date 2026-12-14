@@ -28,3 +28,10 @@ pre{background:#062f29;color:#e3f6dd;border-radius:.6rem;padding:1em}
 a:hover,summary:hover{text-decoration:underline}
 :focus-visible{outline:3px solid #e97434;outline-offset:3px}
 @media(max-width:52rem){article{align-items:start;flex-direction:column;gap:.5rem}.actions{gap:.6rem;width:100%}details[open]{max-width:100%;width:100%}header a:first-child{font-size:1.08rem}}
+.films{display:flex;flex-wrap:wrap;gap:0 1.2rem}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:0 1.5rem}
+.cases a{border-top:1px solid var(--line);padding:1rem 0;text-decoration:none;font-size:1.08rem;line-height:1.35}
+.cases small{display:block;color:#4c635e;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.3rem}
+.cases a:hover{text-decoration:underline}
+@media(max-width:51rem){.cases{grid-template-columns:1fr 1fr}}
+@media(max-width:32rem){.cases{grid-template-columns:1fr}.cases a{padding:.75rem 0}.hero h1{font-size:1.85rem}}

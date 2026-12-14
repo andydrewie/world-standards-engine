@@ -123,6 +123,32 @@ def with_example_controls(request):
     return attach(request, [row])
 
 
+def _continuity(previous, updated, known_capital):
+    """Party evidence is cumulative. A dated withdrawal can end, never erase, an assertion."""
+    earlier, on = previous["recordedOn"], updated["recordedOn"]
+    for group, rows in previous["party"].items():
+        if group == "policy":
+            continue
+        current = {r["ref"]: r for r in updated["party"][group]}
+        for old in rows:
+            new = current.get(old["ref"])
+            require(new is not None, "file")
+            if new == old:
+                continue
+            # The correction belongs in the new edition only. No backdating,
+            # expiry edits or revival of an already withdrawn row are allowed.
+            require(old["withdrawnOn"] is None and new["withdrawnOn"] is not None and
+                    earlier < new["withdrawnOn"] <= on and
+                    {**new, "withdrawnOn": None} == old, "file")
+    # Capital files are successive complete statements of standing policy and balances.
+    # A replacement gets a new independent reference and a later knowledge date.
+    for group, old in previous["capital"].items():
+        new = updated["capital"][group]
+        if group == "policy" or old == new:
+            continue
+        require(new["ref"] not in known_capital and earlier < new["recordedOn"] <= on, "file")
+
+
 def _control_history(data):
     rows, request = data["dossiers"], data["request"]
     ctx = request["packet"]["context"]
@@ -130,7 +156,7 @@ def _control_history(data):
     cutoff, action = request["cutoff"], ctx["actionDate"]
     require(isinstance(rows, list) and len(rows) <= 64, "file")
     previous = current = None
-    later, seen = 0, set()
+    later, seen, known_capital = 0, set(), set()
     for row in rows:
         atlas.fields(row, ("recordedOn", "ref", "reviewer", "reason", "subjectSha256",
                            "previousSha256", "party", "capital"))
@@ -148,6 +174,9 @@ def _control_history(data):
         # Check the shape of all supplied revisions, including ones kept out of this view.
         at_record = [x for x in history if x["recordedOn"] <= on][-1]
         _extra(at_record, row, on, action)
+        if previous:
+            _continuity(previous, row, known_capital)
+        known_capital.update(x["ref"] for k, x in row["capital"].items() if k != "policy")
         if on <= cutoff:
             current = row
         else:
@@ -182,6 +211,9 @@ def _check_request(data):
     r = data["request"]
     require(r["packet"]["schema"] == atlas_advance.SCHEMA, "terms")
     ctx = r["packet"]["context"]
+    # The buyer rosters, mandates and evidence in this profile are specific to this office.
+    origin = load(DATA / "advance-reviewed.json")["context"]
+    require(all(ctx[key] == origin[key] for key in ("proposal", "entity", "site", "period")), "file")
     require(0 < len(ctx["advances"]) <= 64 and len(r["packet"]["records"]) <= 1024, "terms")
     for snapshot in ctx["advances"]:
         x = snapshot["exposure"]

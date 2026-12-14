@@ -45,7 +45,11 @@ def example(name):
                               state="withdrawn", ref="withdrawal-17", reviewer="operator-2", recorded=DATES[3])
     request = _request(packet, DATES[3] if name == "withdrawn" else DATES[2])
     original = with_example_controls(request)["dossiers"][0]
-    updated = dossier(request, DATES[2], treasury_party.example(second, reviewed_on=DATES[2]),
+    current = treasury_party.example(second, reviewed_on=DATES[2])
+    for group, records in original["party"].items():
+        if group != "policy":
+            current[group].extend(row for row in records if row not in current[group])
+    updated = dossier(request, DATES[2], current,
                       deepcopy(original["capital"]), ref="file-16", reviewer="reviewer-3",
                       reason="affiliate-verification", previous=original)
     return attach(request, [original, updated])

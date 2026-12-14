@@ -495,6 +495,31 @@ document.addEventListener("change",e=>{
     loadFile(file).catch(err=>showError(err.message||fail()));
   }
 });
+// Only published examples can be restored from a URL. Keep private reviews out
+// of browser history, including when someone changes the interface language.
+const shareExamples = !local && ["https:", "http:"].includes(location.protocol);
+function updateAddress(replace) {
+  if(!shareExamples || !Object.hasOwn(examples,example))return;
+  const url=new URL(location.href);
+  const params=new URLSearchParams({example});
+  if(zh)params.set("lang","zh-Hant");
+  if(url.searchParams.get("stage")===stage)params.set("stage",stage);
+  url.search=params;
+  if(!replace)url.hash="executive";
+  if(url.href===location.href)return;
+  if(replace)history.replaceState(null,"",url);
+  else history.pushState(null,"",url);
+}
+function restoreExample(params) {
+  const key=Object.hasOwn(examples,params.get("example"))?params.get("example"):"tested";
+  const chinese=params.get("lang")==="zh-Hant";
+  if(review && key===example && chinese===zh)return;
+  zh=chinese;
+  selectExample(key);
+  if(stages().some(s=>s.id===params.get("stage")))stage=params.get("stage");
+  redraw();
+}
+if(shareExamples)window.addEventListener("popstate",()=>restoreExample(new URLSearchParams(location.search)));
 document.addEventListener("click",async e=>{
   if(busy || !data || modal.open)return;
   const el=e.target.closest("#diagram [data-stage],button,a");
@@ -504,21 +529,19 @@ document.addEventListener("click",async e=>{
     $("#source-"+el.dataset.source).focus();return;
   }
   if(el.dataset.stage){inspect(el.dataset.stage,true);return;}
-  if(el.dataset.trial){
-    const id=el.dataset.trial;
-    if(!leave())return;
+  if(el.dataset.trial || el.dataset.example){
+    const id=el.dataset.trial || el.dataset.example;
+    if(!Object.hasOwn(examples,id) || !leave())return;
+    const unchanged=id===example;
     showError();selectExample(id);inspect(stage);decision();
-    document.querySelector('[data-trial="'+id+'"]').focus({preventScroll:true});
+    updateAddress(unchanged);
+    if(el.dataset.trial)document.querySelector('[data-trial="'+id+'"]').focus({preventScroll:true});
+    else goTo("executive");
     return;
-  }
-  if(el.dataset.example){
-    if(!leave())return;
-    showError();selectExample(el.dataset.example);inspect(stage);decision();
-    goTo("executive");return;
   }
   try{
     switch(el.id){
-      case "lang": zh=!zh;redraw();$("#lang").focus({preventScroll:true});break;
+      case "lang": zh=!zh;redraw();updateAddress(true);$("#lang").focus({preventScroll:true});break;
       case "work-toggle": case "to-order": view.focus({preventScroll:true});$("#exercise").scrollIntoView();break;
       case "to-tasks": goTo("work-list");break;
       case "to-agent": goTo("agent");break;
@@ -556,9 +579,7 @@ small.addEventListener("change",diagram);
 (async()=>{
   try{
     data=local ? await (await fetch("chain-research.json")).json() : JSON.parse($("#data").textContent);
-    selectExample(Object.hasOwn(examples,query.get("example"))?query.get("example"):"tested");
-    if(stages().some(s=>s.id===query.get("stage")))stage=query.get("stage");
-    redraw();
+    restoreExample(query);
   } catch(err){
     showError(t("Unable to load the map. Rebuild the verified supply reader or reopen the original file.",
       "無法載入供應鏈圖。請重建已驗證的讀取器或重新開啟原始檔案。"));

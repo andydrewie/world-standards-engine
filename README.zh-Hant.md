@@ -4,7 +4,7 @@
 
 World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸入提案、適用要求和審查過的佐證，就能看出決策卡在哪裡、該由誰處理，以及事實改變後哪些判定要重審。同一份結果，決策者看摘要，AI 代理讀 JSON。引擎在本機執行，無須語言模型。
 
-[試看決策結果](https://andydrewie.github.io/world-standards-engine/?example=refused&lang=zh-Hant#executive) · [在本機執行](#在本機執行) · [代理介面](docs/decision-brief-v1.json) · [English](README.md)
+[決策流程](#決策流程) · [試看決策結果](https://andydrewie.github.io/world-standards-engine/?example=refused&lang=zh-Hant#executive) · [在本機執行](#在本機執行) · [代理介面](docs/decision-brief-v1.json) · [English](README.md)
 
 [▶ 在你答應之前 · 國語 59.4 秒](https://andydrewie.github.io/world-standards-engine/before/twin-pinions.html?lang=zh-Hant) · [橫式 MP4](https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/landscape-cmn-zh-Hant.mp4) · [直式 MP4](https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/portrait-cmn-zh-Hant.mp4) · [製作紀錄](media/sign/README.md)
 
@@ -91,6 +91,43 @@ World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸
 
 </details>
 
+## 決策流程
+
+**投入資金、時間或產能前，哪些條件必須成立？** 人或 AI 代理可以準備提案。WSE 依選定的要求核對佐證。同一份摘要讓人看出還要處理什麼，也讓軟體讀到下一步。
+
+```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 14
+    rankSpacing: 30
+    padding: 7
+---
+flowchart TB
+    accTitle: WSE 如何協助決策
+    p["人或 AI 代理<br/>提出方案"]
+    r["審查人員<br/>適用要求與佐證"]
+    w["World Standards Engine<br/>核對提案與佐證"]
+    b["決策摘要與 JSON<br/>哪些有依據？還缺什麼？"]
+    d["有權決策的人<br/>核准、退回修改或否決"]
+    x["外部系統<br/>依授權執行"]
+    p --> w
+    r --> w
+    w --> b --> d
+    d -->|取得授權後| x
+    x -. 新佐證 .-> w
+    classDef record fill:#f9f5e9,stroke:#9a8760,color:#173c3c
+    classDef core fill:#103b3b,stroke:#23726a,color:#ffffff,stroke-width:2px
+    classDef choice fill:#ffebd2,stroke:#b4542c,color:#63270e
+    class p,r,b,x record
+    class w core
+    class d choice
+```
+
+適用哪些要求、誰有權執行，都由人確認。取得新佐證後可以重審。[實例](docs/DECISION-RECORD.md#買方已拒絕換料)中，買方的回覆改變了下一步，包裝纖維含量的計算依然有效。
+
+[完整輸入](runs/chain/change.json) → [JSON 決策摘要](runs/chain/brief.json) · [設定決策目的](docs/standards/intent.md) · [決策分流構想](docs/DECISION-ROUTING.md#決策分流構想)
+
 ## 為什麼換料需要買方同意？
 
 在這筆**模擬訂單**中，工廠向上游採購，也向下游客戶供貨。工廠想把包裝黏著劑從 A1 換成 A2。新材料通過了測試，訂單另有條款要求事先取得買方書面同意。
@@ -153,6 +190,37 @@ World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸
 </picture>
 
 [探索各階段](research/chain/README.md) · [下載互動地圖](runs/chain/phone.html?raw=true) · [追溯來源](research/chain/product.md)
+
+### 同一份報告，三個問題
+
+**佐證共享構想。** 供應商可以分別授權各方讀取檢測報告中需要的部分，各方再針對自己的問題查核。
+
+```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 14
+    rankSpacing: 30
+    padding: 7
+---
+flowchart TB
+    accTitle: 一份報告，三方分別審查
+    s["供應商依授權分享檢測報告"]
+    lot["批號、廠址、版次與日期"]
+    f["工廠<br/>批號？"]
+    b["買方<br/>版次？"]
+    a["稽核人員<br/>期間？"]
+    s --> lot
+    lot --> f
+    lot --> b
+    lot --> a
+    classDef record fill:#f9f5e9,stroke:#9a8760,color:#173c3c
+    classDef core fill:#103b3b,stroke:#23726a,color:#ffffff,stroke-width:2px
+    class s,f,b,a record
+    class lot core
+```
+
+供應商更正批號後，工廠須重新比對批次。更正批號本身無法證明買方同意換料。目前可在本機[查核證書範圍](docs/standards/supplier.md)，跨公司共享佐證仍是構想。
 
 ## 哪些事由人決定？
 

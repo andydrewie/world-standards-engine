@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from urllib.parse import parse_qs, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -305,6 +306,45 @@ def executive(page, lang, output, suffix, archived_home):
     control("tested").press("Enter")
 
 
+def share_example(page, url, lang):
+    """An address copied after a switch must identify the same read-only brief."""
+    assessments = load(OUT / "build.json")["scenarios"]
+
+    def check(key, language, fragment="executive"):
+        link = urlsplit(page.url)
+        params = parse_qs(link.query)
+        assert link.fragment == fragment and params["example"] == [key]
+        assert params.get("lang", ["en"]) == [language]
+        assert set(params) <= {"example", "lang"}
+        expect(page.locator("html")).to_have_attribute("lang", language)
+        expect(page.locator(f"[data-trial={key}]")).to_have_attribute("aria-pressed", "true")
+        expect(page.locator(f"[data-example={key}]")).to_have_attribute("aria-pressed", "true")
+        expect(page.locator("#executive")).to_have_attribute("data-assessment", assessments[key])
+        brief = decode_json(page.locator("#io-json").text_content().encode())
+        assert brief["assessment"] == assessments[key]
+        assert brief["permissions"] == {"execute": False, "publish": False}
+        expect(page.locator("#answer")).to_have_text(brief["headline"][brief["languages"].index(language)])
+        expect(page.locator("#executive time").first).to_have_text(brief["cutoff"])
+
+    page.goto(url + "?example=refused&lang=" + lang + "#executive")
+    check("refused", lang)
+    page.locator("[data-trial=tested]").press("Enter")
+    check("tested", lang)
+    # A reader may have followed the stage link and scrolled back manually.
+    page.evaluate("history.replaceState(null, '', '#intro')")
+    page.locator("[data-example=written]").click()
+    check("written", lang)
+    page.go_back()
+    check("tested", lang, "intro")
+    page.go_forward()
+    check("written", lang)
+    page.reload()
+    check("written", lang)
+    page.locator("#lang").click()
+    page.reload()
+    check("written", "en" if lang == "zh-Hant" else "zh-Hant")
+
+
 def exercise(page, origin, offline, lang, output, *, archived_home=False):
     page.set_default_timeout(WAIT)
     errors = []
@@ -343,11 +383,14 @@ def exercise(page, origin, offline, lang, output, *, archived_home=False):
             shot(page, output, "refused-" + suffix)
     if offline:
         expect(page.locator("#new-order, #open-order, #evidence, #revise")).to_have_count(0)
+        if not archived_home:
+            share_example(page, origin + "phone.html", lang)
     else:
         initial = first_order(page, output, suffix)
         report = evidence_and_revision(page, output, suffix)
         assert report["history"][0] == initial
         round_trip(page, report, lang == "en" and width == 1440)
+        assert page.url == origin + "chain.html?lang=" + lang
     assert not errors, errors
     print("Supply map and exports" if offline else "Supply map, fresh review, revisions and replay",
           suffix, flush=True)

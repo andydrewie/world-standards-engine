@@ -1,5 +1,11 @@
 # Execution status
 
+## Before a commitment · 14 December 2026
+
+[Decision flow](README.md#where-wse-fits) · [Trace a refusal](docs/DECISION-RECORD.md) · [Proposed routing and decision history](docs/DECISION-ROUTING.md)
+
+Previously, changing a buyer reply could leave the address pointing at the previous example. A recipient could reopen a different result. The public reader now updates the chosen example and language. To verify, [start from refusal](https://andydrewie.github.io/world-standards-engine/?example=refused#executive), select the old approval or written consent and open the copied address in a new session. Check the same answer, date and assessment ID. Links copied before the fix cannot recover an unrecorded selection. The underlying assessments and films are unchanged. The [proposed evidence exchange](https://andydrewie.github.io/world-standards-engine/#evidence-sharing) grants no access or authority.
+
 ## Capital deployment · 14 December 2026
 
 [Eight decision families](docs/CAPITAL.md) · [Acquisition and bond walkthrough](docs/DILIGENCE.md) · [Simulation](https://andydrewie.github.io/world-standards-engine/diligence/)

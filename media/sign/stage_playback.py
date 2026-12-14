@@ -86,13 +86,17 @@ def order_view(html):
     if examples(offline.decode()) != examples(html):
         raise ValueError("Order examples differ across releases")
     component = js[js.index("// Both panes read"):js.index("function executive(){")]
-    actions = js[js.index('      case "io-save-input"'):js.index('      case "export-brief":')]
+    # Keep the reader's click, history and startup code together. Reusing the
+    # archived click handler would leave a changed buyer reply at the old URL.
+    start = html.index('document.addEventListener("click",async e=>{')
+    archived_actions = html[start:html.index("</script>", start)]
+    actions = js[js.index("// Only published examples"):]
     insert = css[css.index("/* Input and structured decision output */"):]
     html = once(html, "</style>", insert + "\n</style>")
     html = once(html, "function executive(){", component + "function executive(){")
     html = once(html, '    <div class="conclusions">',
                 '    ${packetView()}\n    <div class="conclusions">')
-    html = once(html, '      case "export-brief":', actions + '      case "export-brief":')
+    html = once(html, archived_actions, actions)
     html = once(html, 't("Compare the next steps.","比較下一步。")',
                 't("See the brief and JSON update below.","查看下方的決策摘要與 JSON。")')
     html = once(html, '/blob/${esc(commit)}/docs/EXECUTIVE.md#', '/blob/main/docs/EXECUTIVE.md#')
@@ -113,18 +117,21 @@ def order_view(html):
                 '<span><em data-zh="你會簽">sign</em> <span data-zh="嗎？">this?</span></span>')
     lead = html.split('<div class="invitation">', 1)[1].split('</p>', 1)[0]
     html = once(html, lead[lead.index('<p '):] + '</p>',
-                '<p data-zh="換材料、出貨、核准預算之前，先用 World Standards Engine 核對提案是否符合要求。哪些佐證還缺？誰有權決定下一步？">'
-                'Change a material, ship a product or approve a budget? World Standards Engine checks a proposal against the requirements you supply. See what the evidence supports, what’s missing and who decides next.</p>')
+                '<p data-zh="投入資金或排定產能前，用 World Standards Engine 核對提案、適用要求與佐證。哪些條件還沒滿足？誰能解決？">'
+                'Before you commit money or capacity, see what could stop the proposal and who can resolve it. World Standards Engine checks the evidence against the requirements you supply.</p>')
     intro = html.split('<div id="bridge">', 1)[1].split("</div>", 1)[0]
     old = intro[intro.index("<p "):intro.index("</p>")+4]
     html = once(html, old,
                 '<p data-zh="在這筆模擬訂單中，新黏著劑 A2 通過了測試。買方原先核准的卻是 A1。切換買方回覆，比對團隊的下一步和 AI 代理可讀的 JSON。範例已預先計算，自己的訂單請在本機審查。">'
                 'In this fictional order, adhesive A2 passed testing. The buyer originally approved A1. Change the buyer’s reply and compare the team’s next step with the JSON an agent can use. These examples are precomputed. Review your own order locally.</p>')
     capital = HERE.parents[1] / "apps/diligence"
-    html = once(html, '<div id="bridge">', (HERE / "standards.html").read_text() + '<div id="bridge">')
+    guide = (HERE / "decision-flow.html").read_text() + (HERE / "standards.html").read_text()
+    html = once(html, '<div id="bridge">', guide + '<div id="bridge">')
+    html = once(html, '</main>', (HERE / "evidence-sharing.html").read_text() + '</main>')
+    html = once(html, "</style>", (HERE / "decision-flow.css").read_text() + "</style>")
     html = once(html, '</main>', (capital / "capital.html").read_text() + '</main>')
     html = once(html, "</style>", (capital / "capital.css").read_text() + "</style>")
-    html = once(html, '"#opening [data-zh]"', '"#opening [data-zh], #capital [data-zh]"')
+    html = once(html, '"#opening [data-zh]"', '"#opening [data-zh], #capital [data-zh], #evidence-sharing [data-zh]"')
     html = once(html, 'addEventListener("hashchange", redirect);', """addEventListener("hashchange", redirect);
   addEventListener("hashchange", () => {
     if (location.hash === "#capital") document.querySelector("#capital details").open = true;
@@ -134,11 +141,11 @@ def order_view(html):
     html = once(html, "</style>", (HERE / "standards.css").read_text() + "</style>")
     html = once(html, '    const url = "before/" + t("", "?lang=zh-Hant");', '''
     if (location.hash === "#capital") $("#capital details").open = true;
-    for (const a of document.querySelectorAll("#capital [data-deal]")) {
+    for (const a of document.querySelectorAll("#decision-flow [data-deal], #capital [data-deal]")) {
       a.href = "diligence/?case=" + a.dataset.deal + t("", "&lang=zh-Hant");
     }
     $("#guide-all").href = "standards/" + t("", "?lang=zh-Hant");
-    for (const a of document.querySelectorAll("#guide [data-task]")) {
+    for (const a of document.querySelectorAll("#guide [data-task], #evidence-sharing [data-task]")) {
       a.href = "standards/?task=" + a.dataset.task + t("", "&lang=zh-Hant");
     }
     const url = "before/" + t("", "?lang=zh-Hant");''')

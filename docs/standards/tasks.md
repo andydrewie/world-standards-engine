@@ -4,8 +4,16 @@
 
 Pick a task. Follow a source to check the edition, limits and evidence to request. A task suggests questions. Review the contract, jurisdiction and effective date before applying them.<br>選擇任務後，點選來源檢視版本、界線及應備佐證。任務只提供選查方向，適用性須依合約、司法管轄區及生效日確認。
 
+[Intent and dependencies · 目的與依賴關係](intent.md) · [Cross-border payment · 跨境付款](cross-border.md) · [Seven industries · 七個產業](sectors.md)
+
 [All topics · 全部領域](README.md) · [Offline browser · 離線瀏覽器](WSE.html) · [Run a review · 執行審查](usage.md)
 
+- [Set the decision mandate · 界定決策目的與權限](#task-intent)
+- [Compare two suppliers · 比對兩家供應商](#task-dependencies)
+- [Accept a hardware delivery · 驗收硬體](#task-hardware)
+- [Check an overseas counterparty · 查核境外交易對手](#task-counterparty)
+- [Review a cross-border shipment · 審查跨境出貨](#task-trade)
+- [Verify a cross-border payment · 核對跨境付款](#task-payments)
 - [Change a material · 更換材料](#task-material)
 - [Check a supplier certificate · 核對供應商證書](#task-certificate)
 - [Review a software change · 審查軟體變更](#task-software)
@@ -13,6 +21,261 @@ Pick a task. Follow a source to check the edition, limits and evidence to reques
 - [Trace EU mineral imports · 追溯歐盟進口礦產](#task-minerals)
 - [Compare reporting boundaries · 比對報導邊界](#task-reporting)
 - [Give an AI agent data access · 授予 AI 代理資料存取權](#task-agent)
+- [Connect a fab tool · 連接晶圓廠機台](#task-factory)
+- [Change an industrial process · 變更工業製程](#task-process)
+- [Review a shipboard change · 審查船上系統變更](#task-maritime)
+- [Change an aviation service · 變更航空服務](#task-aviation)
+- [Buy network equipment · 採購電信網路設備](#task-telecom)
+- [Outsource a banking service · 委外辦理銀行業務](#task-banking)
+- [Change a food ingredient · 更換食品原料](#task-food)
+
+<a name="task-intent"></a>
+
+## Set the decision mandate · 界定決策目的與權限
+
+What are we trying to achieve, whose interests are at stake and who can approve it?<br>這次決策要達成什麼？會影響誰？誰有權核准？
+
+[Explore sources](https://andydrewie.github.io/world-standards-engine/standards/?task=intent) · [查找來源](https://andydrewie.github.io/world-standards-engine/standards/?task=intent&lang=zh-Hant)
+
+- [ISO 37000](corporate-governance.md#wse-iso-37000) · 3 questions · 3 項查核<br>How does this proposal serve the organization’s purpose, and who will answer for the outcome?<br>這項提案如何實踐組織宗旨？誰對成果負責？
+
+- [ISO 31000](corporate-governance.md#wse-iso-31000-2018) · 2 questions · 2 項查核<br>Whose risk criteria were used when evaluating the proposed investment?<br>評估這項投資時採用了誰訂定的風險準則？
+
+- [ISO 37301](corporate-governance.md#wse-iso-37301-2021) · 2 questions · 2 項查核<br>Which compliance obligations changed when the new activity was added?<br>新增作業改變了哪些合規義務？
+
+- [Internal policy P02](corporate-governance.md#wse-wse-budget-authority) · 2 questions · 2 項查核<br>What did the signatory actually approve?<br>簽署人實際核准了哪些事項？
+
+- [Internal policy P01](corporate-governance.md#wse-wse-mandatory-conditions) · 2 questions · 2 項查核<br>Which conditions must be resolved before comparing bids?<br>比較投標方案前，哪些必要條件必須先釐清？
+
+- [Preference C01](continuity-commercial-viability.md#wse-wse-whole-life-cost) · 2 questions · 2 項查核<br>Which option costs less over the same service life?<br>在相同使用年限下，哪個方案的總成本較低？
+
+- [Preference C02](continuity-commercial-viability.md#wse-wse-buyer-trust) · 2 questions · 2 項查核<br>What evidence connects the proposed improvement to repeat orders or a price premium?<br>哪些佐證能將擬議改善與再次下單或較高售價連結起來？
+
+- [Preference C05](sustainability-environment.md#wse-wse-electricity-and-emissions) · 2 questions · 2 項查核<br>Can electricity demand rise while total electricity emissions fall?<br>用電量增加時，用電排放總量能否下降？
+
+- [Preference C04](labor-human-rights.md#wse-wse-distribution-of-harm) · 1 question · 1 項查核<br>Who bears the extra workload, disruption or loss of access?<br>新增工作負荷、干擾或資源使用受限的代價由誰承擔？
+
+- [Preference C07](contracts-ip-competition.md#wse-wse-reversibility) · 2 questions · 2 項查核<br>How much of the commitment survives cancellation?<br>取消後還要承擔多少承諾？
+
+[Two suppliers, one foundry · 兩家供應商，同一座晶圓廠](intent.md)
+
+<details>
+<summary>Source flags for the CLI · 命令列來源參數</summary>
+
+Keep only the sources you need for [a new packet](usage.md).<br>建立新案件時請只保留需要的來源。
+
+~~~
+--source iso-37000 --source iso-31000-2018 --source iso-37301-2021 --source wse-budget-authority --source wse-mandatory-conditions --source wse-whole-life-cost --source wse-buyer-trust --source wse-electricity-and-emissions --source wse-distribution-of-harm --source wse-reversibility
+~~~
+
+</details>
+
+<a name="task-dependencies"></a>
+
+## Compare two suppliers · 比對兩家供應商
+
+If one upstream site stops, could both suppliers miss the same order?<br>如果一處上游據點停工，兩家供應商會不會同時無法交貨？
+
+[Explore sources](https://andydrewie.github.io/world-standards-engine/standards/?task=dependencies) · [查找來源](https://andydrewie.github.io/world-standards-engine/standards/?task=dependencies&lang=zh-Hant)
+
+Use `--task dependencies` to select these questions. Add `--intent intent.json` to compare the supplier links you declare.<br>用 `--task dependencies` 選取這些問題。另加 `--intent intent.json` 才會比對你填寫的供應商依賴關係。
+
+- [NIST SP 1326](software-hardware-supply-chain.md#wse-nist-sp-1326) · 5 questions · 5 項查核<br>Does the acquisition review cover the supplier, the product and the upstream dependencies that could affect both bids?<br>採購審查是否涵蓋供應商、產品，以及可能同時影響兩份報價的上游依賴？
+
+- [NIST SP 800-161](software-hardware-supply-chain.md#wse-digital-nist-800-161) · 3 questions · 3 項查核<br>Which upstream dependencies enter this product risk assessment?<br>此產品風險評估涵蓋哪些上游依賴？
+
+- [ISO/IEC 27036-3](software-hardware-supply-chain.md#wse-iso-iec-27036-3-2023) · 2 questions · 2 項查核<br>Which suppliers beyond the direct vendor could affect the security of this order?<br>除了直接供應商，還有哪些上游供應商可能影響此訂單的安全性？
+
+- [ISO/IEC 27036-4](software-hardware-supply-chain.md#wse-iso-iec-27036-4-2016) · 2 questions · 2 項查核<br>Which cloud risks remain with the customer when the provider uses a subcontractor?<br>雲端服務商委外後，哪些風險仍由客戶承擔？
+
+- [ISO 22301](continuity-commercial-viability.md#wse-iso-22301-2019) · 2 questions · 2 項查核<br>Does the continuity plan cover loss of this production site?<br>營運持續計畫是否涵蓋此生產據點停擺的情況？
+
+- [Preference C06](software-hardware-supply-chain.md#wse-wse-recovery-resilience) · 1 question · 1 項查核<br>Would the backup route survive the same disruption?<br>備援路徑遇到相同中斷事件時仍能運作嗎？
+
+- [Internal policy P07](facilities-local-operations.md#wse-wse-utility-capacity) · 2 questions · 2 項查核<br>Can the facility support the proposed operating load at peak demand?<br>尖峰需求時，廠區能支應擬議的營運負載嗎？
+
+- [Internal policy P09](assurance-ethics.md#wse-wse-evidence-changes) · 2 questions · 2 項查核<br>Which findings rely on the withdrawn or revised record?<br>哪些判斷依賴遭撤回或修訂的紀錄？
+
+[Two suppliers, one foundry · 兩家供應商，同一座晶圓廠](intent.md)
+
+<details>
+<summary>Source flags for the CLI · 命令列來源參數</summary>
+
+Keep only the sources you need for [a new packet](usage.md).<br>建立新案件時請只保留需要的來源。
+
+~~~
+--source nist-sp-1326 --source digital-nist-800-161 --source iso-iec-27036-3-2023 --source iso-iec-27036-4-2016 --source iso-22301-2019 --source wse-recovery-resilience --source wse-utility-capacity --source wse-evidence-changes
+~~~
+
+</details>
+
+<a name="task-hardware"></a>
+
+## Accept a hardware delivery · 驗收硬體
+
+Do the component records, platform certificate and firmware evidence match this unit?<br>零件紀錄、平台憑證及韌體佐證都對應到這台設備嗎？
+
+[Explore sources](https://andydrewie.github.io/world-standards-engine/standards/?task=hardware) · [查找來源](https://andydrewie.github.io/world-standards-engine/standards/?task=hardware&lang=zh-Hant)
+
+- [NIST SP 1800-34](software-hardware-supply-chain.md#wse-nist-sp-1800-34) · 3 questions · 3 項查核<br>Can the receiving team reconcile the delivered device with its expected configuration and later changes?<br>收貨團隊能否核對交付設備、預期組態與後續變更？
+
+- [TCG Platform Certificate Profile](software-hardware-supply-chain.md#wse-tcg-platform-certificate) · 3 questions · 3 項查核<br>Do the certificate and any subsequent changes describe the device being purchased?<br>平台憑證與後續變更所描述的是否為本次採購設備？
+
+- [IETF RFC 9334](cybersecurity-ot.md#wse-ietf-rfc-9334) · 3 questions · 3 項查核<br>Can the relying party explain why this attestation result applies to this device and intended use now?<br>依賴方能否說明這份遠端證明結果為何適用於此設備目前的指定用途？
+
+- [NIST SP 800-193](cybersecurity-ot.md#wse-nist-sp-800-193) · 3 questions · 3 項查核<br>For this platform release, what supports protection, detection and recovery of firmware and critical data?<br>此平台版本有哪些佐證可支持韌體與關鍵資料的保護、偵測及復原能力？
+
+- [IPC-1782](software-hardware-supply-chain.md#wse-ipc-1782) · 2 questions · 2 項查核<br>Can the component batch be traced to the shipped assembly?<br>零件批次能否追溯至已出貨的組件？
+
+- [GS1 EPCIS / CBV](software-hardware-supply-chain.md#wse-digital-gs1-epcis) · 2 questions · 2 項查核<br>Which recorded event links this lot to a specific location?<br>哪筆事件紀錄可將這個批次連結至特定地點？
+
+- [Internal policy P09](assurance-ethics.md#wse-wse-evidence-changes) · 2 questions · 2 項查核<br>Which findings rely on the withdrawn or revised record?<br>哪些判斷依賴遭撤回或修訂的紀錄？
+
+[Two suppliers, one foundry · 兩家供應商，同一座晶圓廠](intent.md)
+
+<details>
+<summary>Source flags for the CLI · 命令列來源參數</summary>
+
+Keep only the sources you need for [a new packet](usage.md).<br>建立新案件時請只保留需要的來源。
+
+~~~
+--source nist-sp-1800-34 --source tcg-platform-certificate --source ietf-rfc-9334 --source nist-sp-800-193 --source ipc-1782 --source digital-gs1-epcis --source wse-evidence-changes
+~~~
+
+</details>
+
+<a name="task-counterparty"></a>
+
+## Check an overseas counterparty · 查核境外交易對手
+
+Which entity is signing, who owns or controls it, and who may act on its behalf?<br>簽約的是哪個法人？誰持有或控制它？誰有權代表它？
+
+[Explore sources](https://andydrewie.github.io/world-standards-engine/standards/?task=counterparty) · [查找來源](https://andydrewie.github.io/world-standards-engine/standards/?task=counterparty&lang=zh-Hant)
+
+[The payee changed · 收款人變更了](cross-border.md)
+
+- [GLEIF Level 1](corporate-governance.md#wse-gleif-level-1) · 2 questions · 2 項查核<br>Is the company named in the contract the same entity we looked up?<br>合約所列公司與查到的法人是同一家嗎？
+
+- [GLEIF Level 2](financial-accounting.md#wse-gleif-level-2) · 2 questions · 2 項查核<br>Which parent companies consolidate this counterparty in their accounts?<br>哪些母公司將此交易對手納入合併財務報表？
+
+- [FATF beneficial ownership guidance](payments-financial-crime.md#wse-fatf-legal-persons) · 2 questions · 2 項查核<br>Which independent record corroborates the company’s ownership information?<br>何種獨立紀錄可佐證公司的所有權資料？
+
+- [FATF legal arrangements guidance](payments-financial-crime.md#wse-fatf-legal-arrangements) · 2 questions · 2 項查核<br>If a trust sits in the ownership chain, who ultimately controls it?<br>若所有權鏈中有信託，誰擁有最終控制權？
+
+- [Companies Act 2006 s.43](contracts-ip-competition.md#wse-uk-companies-act-43) · 2 questions · 2 項查核<br>Can this person bind the company to this contract?<br>此人有權代表公司訂立這份合約嗎？
+
+- [Money Laundering Regulations 2017 reg. 27](payments-financial-crime.md#wse-uk-mlr-27) · 2 questions · 2 項查核<br>What triggers a fresh customer review?<br>何時須重新審查客戶？
+
+- [Money Laundering Regulations 2017 reg. 28](payments-financial-crime.md#wse-uk-mlr-28) · 2 questions · 2 項查核<br>Who is the customer and who ultimately owns it?<br>客戶是誰？最終受益人是誰？
+
+- [OFAC 50 Percent Rule · aggregation](trade-export-sanctions.md#wse-ofac-50-percent) · 2 questions · 2 項查核<br>Could the payee be blocked through its owners even if a name search finds no match?<br>即使查無同名對象，收款人是否仍可能因持股結構而遭資產凍結？
+
+- [OFAC 50 Percent Rule · indirect ownership](trade-export-sanctions.md#wse-ofac-indirect-ownership) · 2 questions · 2 項查核<br>Which interests held through intermediary companies count toward the ownership threshold?<br>透過中間公司持有的權益，哪些應計入持股門檻？
+
+- [OFAC Sanctions List Service](trade-export-sanctions.md#wse-ofac-sanctions-lists) · Reference only · 僅供查閱<br>Which programme and restrictions apply to the confirmed counterparty match?<br>確認交易對象相符後，適用哪個制裁計畫與限制？
+
+- [UNSC Consolidated List](trade-export-sanctions.md#wse-unsc-consolidated) · Reference only · 僅供查閱<br>Which regime and measure correspond to the identified party?<br>已識別對象屬於哪個制裁制度及措施？
+
+<details>
+<summary>Source flags for the CLI · 命令列來源參數</summary>
+
+Keep only the sources you need for [a new packet](usage.md).<br>建立新案件時請只保留需要的來源。
+
+~~~
+--source gleif-level-1 --source gleif-level-2 --source fatf-legal-persons --source fatf-legal-arrangements --source uk-companies-act-43 --source uk-mlr-27 --source uk-mlr-28 --source ofac-50-percent --source ofac-indirect-ownership --source ofac-sanctions-lists --source unsc-consolidated
+~~~
+
+</details>
+
+<a name="task-trade"></a>
+
+## Review a cross-border shipment · 審查跨境出貨
+
+Which countries, parties, goods, end uses and transit points does the shipment involve?<br>這批貨涉及哪些國家、當事人、品項、最終用途及轉運點？
+
+[Explore sources](https://andydrewie.github.io/world-standards-engine/standards/?task=trade) · [查找來源](https://andydrewie.github.io/world-standards-engine/standards/?task=trade&lang=zh-Hant)
+
+[The payee changed · 收款人變更了](cross-border.md)
+
+- [Incoterms 2020](contracts-ip-competition.md#wse-icc-incoterms) · Reference only · 僅供查閱<br>At what point does transit risk transfer under the agreed term?<br>依約定的貿易條件，運輸風險於何時移轉？
+
+- [HS 2022](trade-export-sanctions.md#wse-wco-hs-2022) · Reference only · 僅供查閱<br>Which tariff classification covers the article in its imported state?<br>貨物按進口時狀態應歸入哪個稅則號別？
+
+- [WTO Rules of Origin](trade-export-sanctions.md#wse-wto-rules-of-origin) · Reference only · 僅供查閱<br>Which processing step determines non-preferential origin in the importing market?<br>哪一道加工程序決定進口市場的非優惠原產地？
+
+- [Customs Valuation Agreement](trade-export-sanctions.md#wse-wto-customs-valuation) · 2 questions · 2 項查核<br>Does the invoice omit a royalty or buyer-supplied tool relevant to customs value?<br>發票是否漏列影響完稅價格的權利金或買方提供的模具？
+
+- [Union Customs Code](trade-export-sanctions.md#wse-eu-customs) · 2 questions · 2 項查核<br>Can the importer substantiate the declared non-preferential origin and transaction value?<br>進口商能否佐證申報的非優惠原產地與交易價格？
+
+- [Trade Facilitation Agreement](trade-export-sanctions.md#wse-wto-tfa) · 1 question · 1 項查核<br>Can this advance ruling still be used for the revised product?<br>產品改版後能否繼續使用原預先核定結果？
+
+- [EAR Part 732](trade-export-sanctions.md#wse-us-ear-732) · 2 questions · 2 項查核<br>Do the proposed destination, end user or use change the review for this export?<br>擬議目的地、最終使用人或用途是否改變本次出口審查？
+
+- [Dual-use Regulation](trade-export-sanctions.md#wse-eu-dual-use) · Reference only · 僅供查閱<br>Has the exporter documented the applicable classification and authorisation decision?<br>出口商是否記錄適用的分類與許可判斷？
+
+- [OFAC compliance framework](trade-export-sanctions.md#wse-ofac-framework) · Reference only · 僅供查閱<br>How does the controls review cover this new sales channel?<br>控制措施審查如何涵蓋新的銷售管道？
+
+- [OFAC Sanctions List Service](trade-export-sanctions.md#wse-ofac-sanctions-lists) · Reference only · 僅供查閱<br>Which programme and restrictions apply to the confirmed counterparty match?<br>確認交易對象相符後，適用哪個制裁計畫與限制？
+
+- [OFAC 50 Percent Rule · aggregation](trade-export-sanctions.md#wse-ofac-50-percent) · 2 questions · 2 項查核<br>Could the payee be blocked through its owners even if a name search finds no match?<br>即使查無同名對象，收款人是否仍可能因持股結構而遭資產凍結？
+
+- [UNSC Consolidated List](trade-export-sanctions.md#wse-unsc-consolidated) · Reference only · 僅供查閱<br>Which regime and measure correspond to the identified party?<br>已識別對象屬於哪個制裁制度及措施？
+
+- [GS1 EPCIS / CBV](software-hardware-supply-chain.md#wse-digital-gs1-epcis) · 2 questions · 2 項查核<br>Which recorded event links this lot to a specific location?<br>哪筆事件紀錄可將這個批次連結至特定地點？
+
+<details>
+<summary>Source flags for the CLI · 命令列來源參數</summary>
+
+Keep only the sources you need for [a new packet](usage.md).<br>建立新案件時請只保留需要的來源。
+
+~~~
+--source icc-incoterms --source wco-hs-2022 --source wto-rules-of-origin --source wto-customs-valuation --source eu-customs --source wto-tfa --source us-ear-732 --source eu-dual-use --source ofac-framework --source ofac-sanctions-lists --source ofac-50-percent --source unsc-consolidated --source digital-gs1-epcis
+~~~
+
+</details>
+
+<a name="task-payments"></a>
+
+## Verify a cross-border payment · 核對跨境付款
+
+Who receives the funds? Is the provider permitted to offer this service in each market?<br>款項由誰收取？服務商有權在相關市場提供這項服務嗎？
+
+[Explore sources](https://andydrewie.github.io/world-standards-engine/standards/?task=payments) · [查找來源](https://andydrewie.github.io/world-standards-engine/standards/?task=payments&lang=zh-Hant)
+
+[The payee changed · 收款人變更了](cross-border.md)
+
+- [FBI payment fraud guidance](payments-financial-crime.md#wse-fbi-bec) · 2 questions · 2 項查核<br>The supplier sent new bank details. Did we confirm the change outside that message?<br>供應商來信變更收款帳戶。我們是否已透過其他管道向對方確認？
+
+- [UK Payment Services Regulations 2017](payments-financial-crime.md#wse-uk-psr-payment-services) · 3 questions · 3 項查核<br>Who provides a payment service when an overseas supplier asks a UK customer to pay an intermediary?<br>境外供應商要求英國客戶付款給中介機構時，誰在提供支付服務？
+
+- [FCA Financial Services Register](payments-financial-crime.md#wse-uk-fca-register) · 2 questions · 2 項查核<br>Is the intermediary the firm named on the UK register, and does its permission cover this service?<br>這家中介機構是否就是英國登記資料所列的業者？其許可是否涵蓋這項服務？
+
+- [EU PSD2](payments-financial-crime.md#wse-eu-psd2-permissions) · 2 questions · 2 項查核<br>Can the payment institution offer this service in a second EU Member State through the proposed channel?<br>該支付機構能否透過擬議管道在另一個歐盟會員國提供這項服務？
+
+- [EBA payment institutions register](payments-financial-crime.md#wse-eu-eba-payment-register) · 2 questions · 2 項查核<br>Can the payment firm’s EBA listing be reconciled with the responsible national authority’s records?<br>支付業者在歐洲銀行管理局（EBA）的登錄資料，能否與權責國家主管機關的紀錄核對一致？
+
+- [FinCEN · money transmission](payments-financial-crime.md#wse-fincen-money-transmitter) · 3 questions · 3 項查核<br>Does the offshore provider’s actual role call for a US money transmitter review?<br>這家境外業者的實際業務是否須依美國匯款業者的定義審查？
+
+- [FinCEN · MSB registration](payments-financial-crime.md#wse-fincen-msb-registration) · 3 questions · 3 項查核<br>What evidence supports federal registration and any separate state permission for this transfer service?<br>哪些佐證分別支持這項匯款服務的聯邦登記及可能另需的州級許可？
+
+- [Transfer of Funds Regulation](payments-financial-crime.md#wse-eu-transfer-funds) · Reference only · 僅供查閱<br>What originator and beneficiary data must accompany this transfer?<br>本次轉移須附哪些發起人與受益人資料？
+
+- [FATF R16](payments-financial-crime.md#wse-fatf-r16) · Reference only · 僅供查閱<br>Which originator and beneficiary fields apply to this payment corridor during transition?<br>過渡期內該付款路徑適用哪些匯款人與受款人欄位？
+
+- [Internal policy P02](corporate-governance.md#wse-wse-budget-authority) · 2 questions · 2 項查核<br>What did the signatory actually approve?<br>簽署人實際核准了哪些事項？
+
+- [Internal policy P03](financial-accounting.md#wse-wse-funding-availability) · 1 question · 1 項查核<br>Which funds can the contracting entity draw when payment falls due?<br>到付款日，締約實體能動用哪些資金？
+
+<details>
+<summary>Source flags for the CLI · 命令列來源參數</summary>
+
+Keep only the sources you need for [a new packet](usage.md).<br>建立新案件時請只保留需要的來源。
+
+~~~
+--source fbi-bec --source uk-psr-payment-services --source uk-fca-register --source eu-psd2-permissions --source eu-eba-payment-register --source fincen-money-transmitter --source fincen-msb-registration --source eu-transfer-funds --source fatf-r16 --source wse-budget-authority --source wse-funding-availability
+~~~
+
+</details>
 
 <a name="task-material"></a>
 
@@ -34,13 +297,17 @@ Which tests and buyer approvals cover the revised material?<br>哪些測試與�
 
 - [IEC 63000](materials-circularity.md#wse-iec-63000-2016) · Reference only · 僅供查閱<br>Which technical documentation supports the hazardous substance assessment?<br>哪些技術文件支持有害物質評估？
 
+- [ISO 9001](product-safety-quality.md#wse-iso-9001-2015) · Reference only · 僅供查閱<br>Which quality records still cite the 2015 edition during transition?<br>轉版期間哪些品質紀錄仍引用 2015 年版？
+
+- [ISO 9001](product-safety-quality.md#wse-iso-9001-2026) · Reference only · 僅供查閱<br>Does the approved quality system cover this site and production process?<br>核准的品質管理系統是否涵蓋此廠區與製程？
+
 <details>
 <summary>Source flags for the CLI · 命令列來源參數</summary>
 
 Keep only the sources you need for [a new packet](usage.md).<br>建立新案件時請只保留需要的來源。
 
 ~~~
---source wse-supplier-substitution --source wse-buyer-consent --source apple-rss-n --source eu-reach --source eu-rohs --source iec-63000-2016
+--source wse-supplier-substitution --source wse-buyer-consent --source apple-rss-n --source eu-reach --source eu-rohs --source iec-63000-2016 --source iso-9001-2015 --source iso-9001-2026
 ~~~
 
 </details>
@@ -102,13 +369,19 @@ Which test results and certificates still cover the new build?<br>哪些測試�
 
 - [Internal policy P09](assurance-ethics.md#wse-wse-evidence-changes) · 2 questions · 2 項查核<br>Which findings rely on the withdrawn or revised record?<br>哪些判斷依賴遭撤回或修訂的紀錄？
 
+- [NIST CSF 2.0](cybersecurity-ot.md#wse-digital-nist-csf) · 2 questions · 2 項查核<br>Which acquisition risks need controls in the supplier agreement?<br>哪些採購風險須在供應商合約中訂明管控措施？
+
+- [NTIA SBOM](software-hardware-supply-chain.md#wse-digital-ntia-sbom) · 2 questions · 2 項查核<br>Can the purchaser trace dependencies to specific component versions?<br>採購方能否將相依項目追溯到特定元件版本？
+
+- [SLSA Provenance](software-hardware-supply-chain.md#wse-digital-slsa-provenance) · 1 question · 1 項查核<br>Which builder produced this artifact?<br>此成品由哪個建置系統產生？
+
 <details>
 <summary>Source flags for the CLI · 命令列來源參數</summary>
 
 Keep only the sources you need for [a new packet](usage.md).<br>建立新案件時請只保留需要的來源。
 
 ~~~
---source digital-nist-800-53 --source digital-nist-800-218 --source digital-cyclonedx --source eu-eucc-certificate --source nist-cmvp --source eu-cra --source wse-evidence-changes
+--source digital-nist-800-53 --source digital-nist-800-218 --source digital-cyclonedx --source eu-eucc-certificate --source nist-cmvp --source eu-cra --source wse-evidence-changes --source digital-nist-csf --source digital-ntia-sbom --source digital-slsa-provenance
 ~~~
 
 </details>
@@ -166,7 +439,7 @@ Can the importer trace the shipment back to a smelter or refiner?<br>進口商�
 
 - [RMI CMRT](materials-circularity.md#wse-rmi-cmrt) · Reference only · 僅供查閱<br>Which smelters and refiners are identified for the supplied components?<br>供應零件已指認哪些冶煉廠與精煉廠？
 
-- [GS1 EPCIS / CBV](software-hardware-supply-chain.md#wse-digital-gs1-epcis) · Reference only · 僅供查閱<br>Which recorded event links this lot to a specific location?<br>哪筆事件紀錄可將這個批次連結至特定地點？
+- [GS1 EPCIS / CBV](software-hardware-supply-chain.md#wse-digital-gs1-epcis) · 2 questions · 2 項查核<br>Which recorded event links this lot to a specific location?<br>哪筆事件紀錄可將這個批次連結至特定地點？
 
 <details>
 <summary>Source flags for the CLI · 命令列來源參數</summary>
@@ -201,13 +474,17 @@ Which entities and periods do the accounts, emissions inventory and assurance co
 
 - [ISSA 5000](assurance-ethics.md#wse-issa-5000) · 1 question · 1 項查核<br>Which sustainability information is within this assurance engagement?<br>本次確信案件涵蓋哪些永續資訊？
 
+- [ESRS 2](sustainability-environment.md#wse-eu-esrs-2) · Reference only · 僅供查閱<br>Where are reporting boundaries, oversight roles and the materiality process explained?<br>何處說明申報邊界、監督責任與重大性判斷流程？
+
+- [IAS 16](financial-accounting.md#wse-ias-16) · 3 questions · 3 項查核<br>Which costs of installing the production equipment qualify for capitalisation?<br>安裝生產設備的哪些成本符合資本化條件？
+
 <details>
 <summary>Source flags for the CLI · 命令列來源參數</summary>
 
 Keep only the sources you need for [a new packet](usage.md).<br>建立新案件時請只保留需要的來源。
 
 ~~~
---source ifrs-10 --source ifrs-s1 --source ifrs-s2 --source gri-2 --source ghg-corporate --source iso-14064-3-2019 --source issa-5000
+--source ifrs-10 --source ifrs-s1 --source ifrs-s2 --source gri-2 --source ghg-corporate --source iso-14064-3-2019 --source issa-5000 --source eu-esrs-2 --source ias-16
 ~~~
 
 </details>
@@ -230,13 +507,216 @@ Which records can the agent use, for what purpose and under whose authority?<br>
 
 - [NIST SP 800-207](cybersecurity-ot.md#wse-digital-nist-800-207) · Reference only · 僅供查閱<br>How does access to this service depend on the requesting identity?<br>此服務的存取決定如何依據申請者身分？
 
+- [ISO/IEC 42001:2023](ai-systems.md#wse-iso-iec-42001-2023) · 3 questions · 3 項查核<br>What may this AI system do for the organization, and who reviews changes to its use?<br>組織允許這套 AI 系統執行哪些工作？誰審查用途變更？
+
 <details>
 <summary>Source flags for the CLI · 命令列來源參數</summary>
 
 Keep only the sources you need for [a new packet](usage.md).<br>建立新案件時請只保留需要的來源。
 
 ~~~
---source wse-agent-access --source eu-gdpr --source eu-ai-act --source digital-nist-ai-rmf --source digital-nist-800-207
+--source wse-agent-access --source eu-gdpr --source eu-ai-act --source digital-nist-ai-rmf --source digital-nist-800-207 --source iso-iec-42001-2023
+~~~
+
+</details>
+
+<a name="task-factory"></a>
+
+## Connect a fab tool · 連接晶圓廠機台
+
+Who maintains this tool after installation, and which site and software build were tested?<br>裝機後誰維護機台？測試涵蓋哪個廠區及軟體版本？
+
+[Explore sources](https://andydrewie.github.io/world-standards-engine/standards/?task=factory) · [查找來源](https://andydrewie.github.io/world-standards-engine/standards/?task=factory&lang=zh-Hant)
+
+- [SEMI E187](cybersecurity-ot.md#wse-semi-e187) · 1 question · 1 項查核<br>Which cybersecurity assessment covers the proposed fab equipment configuration?<br>哪份資安評估涵蓋擬引進的晶圓廠設備組態？
+
+- [ISA/IEC 62443-2-1](cybersecurity-ot.md#wse-digital-isa-62443-2-1) · 2 questions · 2 項查核<br>Which plant owner maintains the control system security program?<br>哪位廠區資產所有人負責維護控制系統資安計畫？
+
+- [ISA-TR62443-2-3](cybersecurity-ot.md#wse-digital-isa-62443-2-3) · 2 questions · 2 項查核<br>Which plant change window supports the proposed update?<br>哪個廠區維護時段可安排這次更新？
+
+- [ISA/IEC 62443-2-4](cybersecurity-ot.md#wse-digital-isa-62443-2-4) · 2 questions · 2 項查核<br>Which security activities belong to the integration contractor?<br>哪些資安作業由系統整合承包商負責？
+
+- [ISA/IEC 62443-3-2](cybersecurity-ot.md#wse-digital-isa-62443-3-2) · 2 questions · 2 項查核<br>Which zones and conduits span this proposed connection?<br>擬議連線跨越哪些區域與通道？
+
+- [ISA/IEC 62443-3-3](cybersecurity-ot.md#wse-digital-isa-62443-3-3) · 2 questions · 2 項查核<br>What security level was targeted for this system boundary?<br>此系統邊界設定的目標安全等級為何？
+
+- [ISA/IEC 62443-4-1](software-hardware-supply-chain.md#wse-digital-isa-62443-4-1) · 2 questions · 2 項查核<br>Which lifecycle evidence covers the controller release?<br>哪些生命週期證據涵蓋控制器的這次發布？
+
+- [ISA/IEC 62443-4-2](software-hardware-supply-chain.md#wse-digital-isa-62443-4-2) · 2 questions · 2 項查核<br>Which component assessment matches this installed firmware?<br>哪份元件評估對應已安裝的韌體版本？
+
+- [Preference C08](continuity-commercial-viability.md#wse-wse-change-readiness) · 1 question · 1 項查核<br>What would it cost to adapt if a proposed requirement takes effect?<br>若擬議要求生效，調整方案的成本是多少？
+
+<details>
+<summary>Source flags for the CLI · 命令列來源參數</summary>
+
+Keep only the sources you need for [a new packet](usage.md).<br>建立新案件時請只保留需要的來源。
+
+~~~
+--source semi-e187 --source digital-isa-62443-2-1 --source digital-isa-62443-2-3 --source digital-isa-62443-2-4 --source digital-isa-62443-3-2 --source digital-isa-62443-3-3 --source digital-isa-62443-4-1 --source digital-isa-62443-4-2 --source wse-change-readiness
+~~~
+
+</details>
+
+<a name="task-process"></a>
+
+## Change an industrial process · 變更工業製程
+
+Does the proposed process change require a safety review and training before restart?<br>擬議的製程變更是否須在復工前完成安全審查與訓練？
+
+[Explore sources](https://andydrewie.github.io/world-standards-engine/standards/?task=process) · [查找來源](https://andydrewie.github.io/world-standards-engine/standards/?task=process&lang=zh-Hant)
+
+- [OSHA process safety management](facilities-local-operations.md#wse-process-safety-change) · 2 questions · 2 項查核<br>What must the team review before changing equipment in a covered process?<br>更換適用本規定的製程設備前，團隊須審查哪些事項？
+
+- [ISO 31000](corporate-governance.md#wse-iso-31000-2018) · 2 questions · 2 項查核<br>Whose risk criteria were used when evaluating the proposed investment?<br>評估這項投資時採用了誰訂定的風險準則？
+
+- [Internal policy P06](labor-human-rights.md#wse-wse-shift-coverage) · 1 question · 1 項查核<br>Who can carry out each safety-critical task on the extra shift?<br>加開班次時，各項安全關鍵作業由誰執行？
+
+- [Preference C08](continuity-commercial-viability.md#wse-wse-change-readiness) · 1 question · 1 項查核<br>What would it cost to adapt if a proposed requirement takes effect?<br>若擬議要求生效，調整方案的成本是多少？
+
+<details>
+<summary>Source flags for the CLI · 命令列來源參數</summary>
+
+Keep only the sources you need for [a new packet](usage.md).<br>建立新案件時請只保留需要的來源。
+
+~~~
+--source process-safety-change --source iso-31000-2018 --source wse-shift-coverage --source wse-change-readiness
+~~~
+
+</details>
+
+<a name="task-maritime"></a>
+
+## Review a shipboard change · 審查船上系統變更
+
+How will a shipboard system change affect safe operation and cyber risk at sea?<br>船上系統變更如何影響航行安全與資安風險？
+
+[Explore sources](https://andydrewie.github.io/world-standards-engine/standards/?task=maritime) · [查找來源](https://andydrewie.github.io/world-standards-engine/standards/?task=maritime&lang=zh-Hant)
+
+- [IMO ISM Code](facilities-local-operations.md#wse-imo-ism-code) · 2 questions · 2 項查核<br>Can this vessel use the proposed cargo handling procedure safely?<br>這艘船能安全採用擬議的貨物裝卸程序嗎？
+
+- [IMO maritime cyber risk](cybersecurity-ot.md#wse-imo-maritime-cyber) · 2 questions · 2 項查核<br>What happens to safe operations if the vessel loses its new digital service?<br>若船舶失去新導入的數位服務，如何維持作業安全？
+
+- [NIST SP 800-161](software-hardware-supply-chain.md#wse-digital-nist-800-161) · 3 questions · 3 項查核<br>Which upstream dependencies enter this product risk assessment?<br>此產品風險評估涵蓋哪些上游依賴？
+
+- [ISO 22301](continuity-commercial-viability.md#wse-iso-22301-2019) · 2 questions · 2 項查核<br>Does the continuity plan cover loss of this production site?<br>營運持續計畫是否涵蓋此生產據點停擺的情況？
+
+<details>
+<summary>Source flags for the CLI · 命令列來源參數</summary>
+
+Keep only the sources you need for [a new packet](usage.md).<br>建立新案件時請只保留需要的來源。
+
+~~~
+--source imo-ism-code --source imo-maritime-cyber --source digital-nist-800-161 --source iso-22301-2019
+~~~
+
+</details>
+
+<a name="task-aviation"></a>
+
+## Change an aviation service · 變更航空服務
+
+Who reviews the hazards and accepts the remaining risk before the service changes?<br>航空服務變更前，誰負責審查危害並決定是否接受剩餘風險？
+
+[Explore sources](https://andydrewie.github.io/world-standards-engine/standards/?task=aviation) · [查找來源](https://andydrewie.github.io/world-standards-engine/standards/?task=aviation&lang=zh-Hant)
+
+- [FAA aviation safety management](continuity-commercial-viability.md#wse-aviation-sms) · 2 questions · 2 項查核<br>How will the operator know whether a new ground handling procedure controls the hazards it identified?<br>營運者如何確認新的地勤程序能控制已辨識的危害？
+
+- [ISO 31000](corporate-governance.md#wse-iso-31000-2018) · 2 questions · 2 項查核<br>Whose risk criteria were used when evaluating the proposed investment?<br>評估這項投資時採用了誰訂定的風險準則？
+
+- [Internal policy P06](labor-human-rights.md#wse-wse-shift-coverage) · 1 question · 1 項查核<br>Who can carry out each safety-critical task on the extra shift?<br>加開班次時，各項安全關鍵作業由誰執行？
+
+- [Internal policy P09](assurance-ethics.md#wse-wse-evidence-changes) · 2 questions · 2 項查核<br>Which findings rely on the withdrawn or revised record?<br>哪些判斷依賴遭撤回或修訂的紀錄？
+
+<details>
+<summary>Source flags for the CLI · 命令列來源參數</summary>
+
+Keep only the sources you need for [a new packet](usage.md).<br>建立新案件時請只保留需要的來源。
+
+~~~
+--source aviation-sms --source iso-31000-2018 --source wse-shift-coverage --source wse-evidence-changes
+~~~
+
+</details>
+
+<a name="task-telecom"></a>
+
+## Buy network equipment · 採購電信網路設備
+
+Does the security assessment cover the product and release the operator plans to deploy?<br>資安評估是否涵蓋電信業者準備部署的產品與版本？
+
+[Explore sources](https://andydrewie.github.io/world-standards-engine/standards/?task=telecom) · [查找來源](https://andydrewie.github.io/world-standards-engine/standards/?task=telecom&lang=zh-Hant)
+
+- [3GPP SECAM / GSMA NESAS](software-hardware-supply-chain.md#wse-telecom-nesas) · 2 questions · 2 項查核<br>Does the network equipment evaluation cover the exact version offered to the operator?<br>網路設備評估是否涵蓋供應商實際報價的版本？
+
+- [ISO/IEC 27036-3](software-hardware-supply-chain.md#wse-iso-iec-27036-3-2023) · 2 questions · 2 項查核<br>Which suppliers beyond the direct vendor could affect the security of this order?<br>除了直接供應商，還有哪些上游供應商可能影響此訂單的安全性？
+
+- [NIST SP 1326](software-hardware-supply-chain.md#wse-nist-sp-1326) · 5 questions · 5 項查核<br>Does the acquisition review cover the supplier, the product and the upstream dependencies that could affect both bids?<br>採購審查是否涵蓋供應商、產品，以及可能同時影響兩份報價的上游依賴？
+
+- [Internal policy P09](assurance-ethics.md#wse-wse-evidence-changes) · 2 questions · 2 項查核<br>Which findings rely on the withdrawn or revised record?<br>哪些判斷依賴遭撤回或修訂的紀錄？
+
+<details>
+<summary>Source flags for the CLI · 命令列來源參數</summary>
+
+Keep only the sources you need for [a new packet](usage.md).<br>建立新案件時請只保留需要的來源。
+
+~~~
+--source telecom-nesas --source iso-iec-27036-3-2023 --source nist-sp-1326 --source wse-evidence-changes
+~~~
+
+</details>
+
+<a name="task-banking"></a>
+
+## Outsource a banking service · 委外辦理銀行業務
+
+Can the bank keep critical operations running if the provider or its subcontractor fails?<br>供應商或分包商中斷服務時，銀行能否維持關鍵業務？
+
+[Explore sources](https://andydrewie.github.io/world-standards-engine/standards/?task=banking) · [查找來源](https://andydrewie.github.io/world-standards-engine/standards/?task=banking&lang=zh-Hant)
+
+- [BCBS operational resilience](continuity-commercial-viability.md#wse-bcbs-operational-resilience) · 2 questions · 2 項查核<br>Which external dependency could interrupt a critical banking operation?<br>哪項外部依賴可能中斷關鍵銀行作業？
+
+- [ISO 22301](continuity-commercial-viability.md#wse-iso-22301-2019) · 2 questions · 2 項查核<br>Does the continuity plan cover loss of this production site?<br>營運持續計畫是否涵蓋此生產據點停擺的情況？
+
+- [ISO/IEC 27036-4](software-hardware-supply-chain.md#wse-iso-iec-27036-4-2016) · 2 questions · 2 項查核<br>Which cloud risks remain with the customer when the provider uses a subcontractor?<br>雲端服務商委外後，哪些風險仍由客戶承擔？
+
+- [Preference C06](software-hardware-supply-chain.md#wse-wse-recovery-resilience) · 1 question · 1 項查核<br>Would the backup route survive the same disruption?<br>備援路徑遇到相同中斷事件時仍能運作嗎？
+
+- [Preference C07](contracts-ip-competition.md#wse-wse-reversibility) · 2 questions · 2 項查核<br>How much of the commitment survives cancellation?<br>取消後還要承擔多少承諾？
+
+<details>
+<summary>Source flags for the CLI · 命令列來源參數</summary>
+
+Keep only the sources you need for [a new packet](usage.md).<br>建立新案件時請只保留需要的來源。
+
+~~~
+--source bcbs-operational-resilience --source iso-22301-2019 --source iso-iec-27036-4-2016 --source wse-recovery-resilience --source wse-reversibility
+~~~
+
+</details>
+
+<a name="task-food"></a>
+
+## Change a food ingredient · 更換食品原料
+
+Which hazards, controls and traceability records change with a new ingredient?<br>更換原料後，哪些危害、管制措施和追溯紀錄需要重審？
+
+[Explore sources](https://andydrewie.github.io/world-standards-engine/standards/?task=food) · [查找來源](https://andydrewie.github.io/world-standards-engine/standards/?task=food&lang=zh-Hant)
+
+- [Codex CXC 1 · HACCP](product-safety-quality.md#wse-codex-cxc-1-haccp) · 2 questions · 2 項查核<br>Does the HACCP plan still cover the product after a processing step moves to a supplier?<br>將一道加工程序委外後，原有的 HACCP 計畫是否仍涵蓋該產品？
+
+- [ISO 22000](product-safety-quality.md#wse-iso-22000-2018) · 2 questions · 2 項查核<br>What food safety controls change when a processing step moves off site?<br>改由廠外加工時，哪些食品安全管制措施須調整？
+
+- [GS1 EPCIS / CBV](software-hardware-supply-chain.md#wse-digital-gs1-epcis) · 2 questions · 2 項查核<br>Which recorded event links this lot to a specific location?<br>哪筆事件紀錄可將這個批次連結至特定地點？
+
+- [Internal policy P08](product-safety-quality.md#wse-wse-supplier-substitution) · 1 question · 1 項查核<br>Which qualification tests have to be repeated for the alternate source?<br>改由替代來源供貨時，哪些資格測試需要重做？
+
+<details>
+<summary>Source flags for the CLI · 命令列來源參數</summary>
+
+Keep only the sources you need for [a new packet](usage.md).<br>建立新案件時請只保留需要的來源。
+
+~~~
+--source codex-cxc-1-haccp --source iso-22000-2018 --source digital-gs1-epcis --source wse-supplier-substitution
 ~~~
 
 </details>

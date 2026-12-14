@@ -1,0 +1,91 @@
+{
+  "version": "wse-sources/1",
+  "sources": [
+    {
+      "id": "iso-iec-27036-3-2023",
+      "name": "ISO/IEC 27036-3",
+      "title": "Supplier relationships and supply chain security for hardware, software and services",
+      "issuer": "ISO/IEC",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "ISO/IEC 27036-3:2023",
+      "domain": "software-hardware-supply-chain",
+      "url": "https://www.evs.ee/en/iso-iec-27036-3-2023",
+      "locator": "EVS · General information and Scope · ISO/IEC 27036-3:2023",
+      "question": [
+        "Which suppliers beyond the direct vendor could affect the security of this order?",
+        "除了直接供應商，還有哪些上游供應商可能影響此訂單的安全性？"
+      ],
+      "limit": "WSE questions based on the public scope only. Verify the licensed edition and agreed responsibilities. A map can omit upstream suppliers.",
+      "checks": [
+        {
+          "id": "supplier-tiers",
+          "locator": "EVS public scope, item a, visibility across supplier tiers",
+          "question": [
+            "Does the map identify who makes the hardware, provides the firmware and delivers updates?",
+            "供應鏈圖是否標出硬體製造商、韌體供應商及更新服務商？"
+          ],
+          "need": [
+            "Supplier map for this product revision with a source for each link and gaps marked.",
+            "該產品版次的供應鏈圖，標明各環節的資料來源及缺口。"
+          ]
+        },
+        {
+          "id": "change-notice",
+          "locator": "EVS public scope, items b and c, risk response across the lifecycle",
+          "question": [
+            "Does the agreement say who must report an upstream component change and when?",
+            "合約是否訂明上游元件變更的通報責任人與時限？"
+          ],
+          "need": [
+            "Agreed change terms linking the upstream supplier, direct vendor and buyer.",
+            "涵蓋上游供應商、直接供應商與買方的變更通知約定。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iso-iec-27036-4-2016",
+      "name": "ISO/IEC 27036-4",
+      "title": "Information security for supplier relationships in cloud services",
+      "issuer": "ISO/IEC",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "ISO/IEC 27036-4:2016",
+      "domain": "software-hardware-supply-chain",
+      "url": "https://www.evs.ee/en/iso-iec-27036-4-2016",
+      "locator": "EVS · General information and Scope · ISO/IEC 27036-4:2016",
+      "question": [
+        "Which cloud risks remain with the customer when the provider uses a subcontractor?",
+        "雲端服務商委外後，哪些風險仍由客戶承擔？"
+      ],
+      "limit": "WSE questions based on the public scope only. Verify the licensed edition and cloud agreement. The stated scope excludes business continuity and resilience.",
+      "checks": [
+        {
+          "id": "cloud-scope",
+          "locator": "EVS public scope, item a, visibility of customer and provider risks",
+          "question": [
+            "Does the risk review cover the proposed cloud service, region and subcontractors?",
+            "風險審查是否涵蓋擬採用的雲端服務、區域及分包商？"
+          ],
+          "need": [
+            "Service order and risk review matched to the provider’s dated list of subcontractors.",
+            "服務訂單及風險審查紀錄，並與服務商註明日期的分包商名單比對。"
+          ]
+        },
+        {
+          "id": "cloud-responsibility",
+          "locator": "EVS public scope, item b, response to cloud service risks",
+          "question": [
+            "Have the customer and provider agreed who reviews access to the hosted data?",
+            "客戶與服務商是否已約定由誰審查託管資料的存取權限？"
+          ],
+          "need": [
+            "Security agreement identifying the responsible party for this service and data set.",
+            "列明該服務與資料集存取審查責任方的資安協議。"
+          ]
+        }
+      ]
+    }
+  ]
+}

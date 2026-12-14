@@ -1,0 +1,113 @@
+{
+  "version": "wse-source-receipts/1",
+  "observed": "2026-12-14",
+  "method": "Public HTTPS GET with redirects followed. SHA-256 and byte count cover the response body before text extraction. An observation records retrieval only. It cannot establish authenticity or legal effect.",
+  "rights": [
+    "Publisher rights remain with the source owners. WSE retains links, metadata and original bilingual review questions. Obtain the authorized edition and check rights before use or redistribution."
+  ],
+  "limitations": [
+    "Reviewers select the jurisdiction, applicable version, transaction scope and relevant evidence. These questions reflect WSE interpretation. They cannot confer certification, clearance or permission to operate.",
+    "IMO and FAA overview pages support topic identification. The ETSI report describes the roles of 3GPP and GSMA. No separate GSMA scheme assessment was performed.",
+    "The EVS recheck covers public scope metadata for the industry.json entry. The prior observation remains in industry-receipts.json. Dynamic web content can change without a change to a standard."
+  ],
+  "observations": [
+    {
+      "url": "https://www.imo.org/en/OurWork/HumanElement/Pages/ISMCode.aspx",
+      "status": 200,
+      "sha256": "e487f5a9f28145c4a76765bc32774d296539e77e0a4a7b88ccd1ffe7e10752fe",
+      "bytes": 58173,
+      "retrieved": "2026-12-14T06:29:16.819836+00:00",
+      "resolvedUrl": "https://www.imo.org/en/ourwork/humanelement/pages/ismcode.aspx",
+      "sourceIds": [
+        "imo-ism-code"
+      ],
+      "basis": "IMO overview of safety management, pollution prevention, safeguards and SOLAS chapter IX.",
+      "edition": "A.741(18) as amended · IMO overview observed 2026-12-14",
+      "locator": "IMO ISM Code overview · purpose, risk assessment and amendments under SOLAS chapter IX"
+    },
+    {
+      "url": "https://www.imo.org/en/OurWork/Security/Pages/Cyber-security.aspx",
+      "status": 200,
+      "sha256": "5f0c04550725dca5d24cfc027bd8f5a36e6b048836070da85f822a6719f8cded",
+      "bytes": 57186,
+      "retrieved": "2026-12-14T06:29:16.907552+00:00",
+      "resolvedUrl": "https://www.imo.org/en/ourwork/security/pages/cyber-security.aspx",
+      "sourceIds": [
+        "imo-maritime-cyber"
+      ],
+      "basis": "IMO maritime cyber risk overview, including the relationship to ISM safety management systems.",
+      "edition": "MSC.428(98) and MSC-FAL.1/Circ.3/Rev.4 · IMO overview observed 2026-12-14",
+      "locator": "IMO guidance · MSC-FAL.1/Circ.3/Rev.4 and resolution MSC.428(98)"
+    },
+    {
+      "url": "https://www.fao.org/3/cc6125en/cc6125en.pdf",
+      "status": 200,
+      "sha256": "3bd05cdb27901dc55fe3ea8f985c42bab45090b9969c2111d9e97e8d282ae2ae",
+      "bytes": 524368,
+      "retrieved": "2026-12-14T06:30:25.977207+00:00",
+      "resolvedUrl": "https://openknowledge.fao.org/server/api/core/bitstreams/6866dc55-d2c0-48dd-a528-a4d634f1b0b4/content",
+      "sourceIds": [
+        "codex-cxc-1-haccp"
+      ],
+      "basis": "FAO and WHO. 2023. General Principles of Food Hygiene. Codex Alimentarius Code of Practice, No. CXC 1-1969. Sections 19.4, 19.5 and 19.11.1.",
+      "edition": "CXC 1-1969 · revised 2022 · FAO and WHO 2023 publication",
+      "locator": "HACCP · 19.4–19.5 process flow and 19.11.1 validation of the HACCP plan"
+    },
+    {
+      "url": "https://www.faa.gov/about/initiatives/sms/explained/components",
+      "status": 200,
+      "sha256": "72eba5dacccb080d9f5b74f5b371683033bf49ff194b2caccc4497530b735d42",
+      "bytes": 111969,
+      "retrieved": "2026-12-14T06:29:16.498967+00:00",
+      "resolvedUrl": "https://www.faa.gov/about/initiatives/sms/explained/components",
+      "sourceIds": [
+        "aviation-sms"
+      ],
+      "basis": "FAA explanatory page, including safety risk management, safety assurance and the relationship between them.",
+      "edition": "FAA overview updated 11 September 2024",
+      "locator": "The Four SMS Functional Components · Safety Risk Management and Safety Assurance"
+    },
+    {
+      "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119",
+      "status": 200,
+      "sha256": "4f5a3fbc6e25ae3b704db9494a4bd3b4efec8b5bc62124fc8f3911a0d415e935",
+      "bytes": 191560,
+      "retrieved": "2026-12-14T06:29:16.823041+00:00",
+      "resolvedUrl": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119",
+      "sourceIds": [
+        "process-safety-change"
+      ],
+      "basis": "OSHA regulation text on applicability, definitions, change procedures and training before startup.",
+      "edition": "29 CFR 1910.119 · OSHA text observed 2026-12-14",
+      "locator": "29 CFR 1910.119(a), (b) and (l) · Application, definitions and management of change"
+    },
+    {
+      "url": "https://www.etsi.org/deliver/etsi_tr/133900_133999/133916/19.00.00_60/tr_133916v190000p.pdf",
+      "status": 200,
+      "sha256": "750aa9de85f62cd514f1e1f57cfd8a08f94a090f1c55f9296c6e9fdc14b8c1a0",
+      "bytes": 406940,
+      "retrieved": "2026-12-14T06:31:25.161157+00:00",
+      "resolvedUrl": "https://www.etsi.org/deliver/etsi_tr/133900_133999/133916/19.00.00_60/tr_133916v190000p.pdf",
+      "sourceIds": [
+        "telecom-nesas"
+      ],
+      "basis": "ETSI technical report on 3GPP SECAM, the role of GSMA NESAS and evaluation of a new network product version.",
+      "edition": "ETSI TR 133 916 V19.0.0 · 3GPP TR 33.916 Release 19 · October 2025",
+      "locator": "3GPP TR 33.916 · GSMA NESAS overview and sections 7.2, 7.4 and 7.6"
+    }
+  ],
+  "industryScopeRechecks": [
+    {
+      "url": "https://www.evs.ee/en/iso-22000-2018",
+      "status": 200,
+      "sha256": "2a135aa3ce3015c35463831df8ee59a091a8e1e52a75df374e55f2d19fb54a99",
+      "bytes": 102570,
+      "retrieved": "2026-12-14T06:29:18.807276+00:00",
+      "resolvedUrl": "https://www.evs.ee/en/iso-22000-2018",
+      "sourceIds": [
+        "iso-22000-2018"
+      ],
+      "basis": "EVS public catalogue edition and scope metadata only. The licensed standard was not reviewed."
+    }
+  ]
+}

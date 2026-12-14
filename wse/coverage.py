@@ -296,6 +296,11 @@ def render(snapshot=None):
         "A person supplies each judgment of applicability and evidence. These prompts and the existing "
         "registered rules overlap in subject matter. Their counts must stay separate.",
         "",
+        "An [optional mandate](docs/standards/intent.md) records purpose, values, preferences and delegated "
+        "authority as sponsor input. Python groups identical declared resource IDs across suppliers. The "
+        "eight sections of the local source brief summarize those declarations and the existing findings. "
+        "WSE cannot discover hidden suppliers, establish physical authenticity, verify firmware or grant "
+        "authority through this review.", "",
         "## Review a proposed commitment",
         "",
         "[Local decisions](docs/DECISION.md) check equipment, third-party design inputs, trial extensions and "

@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（22）](#checks) · [Reference only · 僅供查閱（30）](#references) · [Registered rules · 已登錄規則（17）](#rules)
+[Evidence checks · 可查核來源（26）](#checks) · [Reference only · 僅供查閱（28）](#references) · [Registered rules · 已登錄規則（17）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[GRI 1](#wse-gri-1) · [GRI 2](#wse-gri-2) · [GRI 3](#wse-gri-3) · [GRI 204](#wse-gri-204) · [GRI 205](#wse-gri-205) · [Exchange Act Rule 13a-15](#wse-sec-13a-15) · [Regulation FD](#wse-sec-reg-fd) · [Regulation S-K Item 404](#wse-sec-sk-404) · [JPX corporate governance code](#wse-market-jp-cg) · [Bribery Act 2010](#wse-uk-bribery-act) · [Companies Act 2006 §172](#wse-uk-ca-172) · [Companies Act 2006 §174](#wse-uk-ca-174) · [Companies Act 2006 §177](#wse-uk-ca-177) · [Companies Act 2006 §248](#wse-uk-ca-248) · [Companies Act 2006 §414C](#wse-uk-ca-414c) · [Companies Act 2006 §414CZA](#wse-uk-ca-414cza) · [Companies Act 2006 §414D](#wse-uk-ca-414d) · [SOX §302](#wse-sox-302) · [SOX §906](#wse-sox-906) · [Internal policy P01](#wse-wse-mandatory-conditions) · [Internal policy P02](#wse-wse-budget-authority) · [Preference C03](#wse-wse-public-trust)
+[GRI 1](#wse-gri-1) · [GRI 2](#wse-gri-2) · [GRI 3](#wse-gri-3) · [GRI 204](#wse-gri-204) · [GRI 205](#wse-gri-205) · [GLEIF Level 1](#wse-gleif-level-1) · [ISO 31000](#wse-iso-31000-2018) · [ISO 37000](#wse-iso-37000) · [ISO 37301](#wse-iso-37301-2021) · [Exchange Act Rule 13a-15](#wse-sec-13a-15) · [Regulation FD](#wse-sec-reg-fd) · [Regulation S-K Item 404](#wse-sec-sk-404) · [JPX corporate governance code](#wse-market-jp-cg) · [Bribery Act 2010](#wse-uk-bribery-act) · [Companies Act 2006 §172](#wse-uk-ca-172) · [Companies Act 2006 §174](#wse-uk-ca-174) · [Companies Act 2006 §177](#wse-uk-ca-177) · [Companies Act 2006 §248](#wse-uk-ca-248) · [Companies Act 2006 §414C](#wse-uk-ca-414c) · [Companies Act 2006 §414CZA](#wse-uk-ca-414cza) · [Companies Act 2006 §414D](#wse-uk-ca-414d) · [SOX §302](#wse-sox-302) · [SOX §906](#wse-sox-906) · [Internal policy P01](#wse-wse-mandatory-conditions) · [Internal policy P02](#wse-wse-budget-authority) · [Preference C03](#wse-wse-public-trust)
 
 </details>
 
@@ -112,6 +112,84 @@ GRI · Standard / 準則與標準 · Global · 2016<br>[`gri-205`](../../catalog
 
 </details>
 
+<a name="wse-gleif-level-1"></a>
+
+### [GLEIF Level 1](https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-1-data-who-is-who) · Who is who · Legal Entity Identifier (LEI) reference data
+
+**Is the company named in the contract the same entity we looked up?**<br>合約所列公司與查到的法人是同一家嗎？
+
+Global Legal Entity Identifier Foundation · Guidance / 指引 · Global · Level 1 overview · observed 2026-12-14<br>[`gleif-level-1`](../../catalog/atlas/counterparty.json#L5) · Level 1 Data · minimum reference data for each LEI
+
+**Limit · 界線** Use this comparison when an LEI is available. An LEI identifies an entity. It cannot establish beneficial ownership, signing authority or the right to receive payment. Offshore incorporation alone does not establish wrongdoing.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the legal name on the contract match the LEI record and the official register?**<br>合約上的法定名稱是否與 LEI 紀錄及官方登記資料一致？<br>Evidence · 佐證 — Contracting party, LEI and dated registry extract with any name change or translation reconciled.<br>締約方、LEI 及註明日期的登記資料，附更名或譯名差異的核對紀錄。<br>`gleif-level-1.legal-name` · Level 1 Data · official name as recorded in registers
+
+- **Do the registered address and country of formation match the current registry entry?**<br>LEI 所列的登記地址及設立國是否與最新登記資料一致？<br>Evidence · 佐證 — Dated LEI record and official registration details for the same entity, including the last update.<br>同一法人的 LEI 紀錄、官方登記資料及最後更新日。<br>`gleif-level-1.registration` · Level 1 Data · registered address, country of formation and last update
+
+</details>
+
+<a name="wse-iso-31000-2018"></a>
+
+### [ISO 31000](https://www.evs.ee/en/iso-31000-2018) · Risk management — Guidelines
+
+**Whose risk criteria were used when evaluating the proposed investment?**<br>評估這項投資時採用了誰訂定的風險準則？
+
+ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-31000-2018`](../../catalog/atlas/industry.json#L753) · EVS · General information and Scope · ISO 31000:2018
+
+**Limit · 界線** WSE evidence questions based on the public EVS scope only. Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Did the team compare the options against the same risk criteria?**<br>團隊是否按同一套風險準則比較各方案？<br>Evidence · 佐證 — Link each option to the dated criteria adopted for this decision, including the time horizon and escalation thresholds.<br>列出各方案採用的風險準則及日期，包含評估期間與提報上級的門檻。<br>`iso-31000-2018.criteria` · EVS Scope · organizational context and decision-making
+
+- **Can the proposed decision maker accept the risk that remains after controls?**<br>擬議的決策者是否有權接受採取控制措施後的剩餘風險？<br>Evidence · 佐證 — Compare the residual exposure estimate and its assumptions with the decision maker’s documented authority.<br>將剩餘風險估計及其假設與決策者的書面授權範圍核對。<br>`iso-31000-2018.residual-risk` · EVS Scope · risk management at different decision levels
+
+</details>
+
+<a name="wse-iso-37000"></a>
+
+### [ISO 37000](https://committee.iso.org/ISO_37000_Governance) · Governance of organizations — Guidance
+
+**How does this proposal serve the organization’s purpose, and who will answer for the outcome?**<br>這項提案如何實踐組織宗旨？誰對成果負責？
+
+ISO · Standard / 準則與標準 · Global · 2021<br>[`iso-37000`](../../catalog/atlas/purpose.json#L5) · ISO committee overview · What is the scope of ISO 37000? · Principles of organizational governance
+
+**Limit · 界線** WSE questions based on the public ISO committee overview. This guidance grants no authority to approve a proposal. Confirm the organization’s mandate, delegations and adopted policies separately.
+
+<details>
+<summary>Evidence checks · 佐證查核（3）</summary>
+
+- **Does the proposal link the requested commitment to an objective the organization has adopted?**<br>提案是否說明這項承諾如何實現組織已採納的目標？<br>Evidence · 佐證 — Cite the dated strategy or charter and identify the outcome the proposal should deliver.<br>引用註明日期的策略文件或章程，指出提案應達成的具體成果。<br>`iso-37000.purpose` · ISO committee overview · Principles of organizational governance · purpose and values
+
+- **Does the comparison show who benefits and who bears the cost of each option?**<br>方案比較是否說明各方案由誰受益、由誰承擔成本？<br>Evidence · 佐證 — Show the effects on affected groups, their recorded concerns and the proposer’s response.<br>列出各群體受到的影響、已記錄的疑慮及提案人的回應。<br>`iso-37000.stakeholders` · ISO committee overview · Principles of organizational governance · stakeholder engagement
+
+- **Can the governing body tell when the proposal has fallen short of its objective?**<br>治理單位能否判斷提案的執行結果何時偏離目標？<br>Evidence · 佐證 — Provide the agreed measure, review date and the person responsible for reporting a shortfall.<br>提供議定的衡量指標、檢討日期及負責通報落差的人員。<br>`iso-37000.oversight` · ISO committee overview · Principles of organizational governance · oversight and accountability
+
+</details>
+
+<a name="wse-iso-37301-2021"></a>
+
+### [ISO 37301](https://www.evs.ee/en/iso-37301-2021) · Compliance management systems — Requirements with guidance for use
+
+**Which compliance obligations changed when the new activity was added?**<br>新增作業改變了哪些合規義務？
+
+ISO · Standard / 準則與標準 · Global · 2021<br>[`iso-37301-2021`](../../catalog/atlas/industry.json#L958) · EVS · General information and Scope · ISO 37301:2021
+
+**Limit · 界線** WSE evidence questions based on the public EVS scope only. Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Has the compliance owner reviewed how this activity changes the organization’s obligations?**<br>法遵負責人是否已檢視新增作業如何改變組織的義務？<br>Evidence · 佐證 — Compare the obligation register before and after the change. Record the basis, effective date and responsible unit for each affected duty.<br>比對變更前後的義務清冊，逐項記錄受影響義務的依據、生效日及權責單位。<br>`iso-37301-2021.obligations` · EVS Scope · implementing and maintaining the compliance management system
+
+- **Has the team checked whether the revised compliance control works in this operation?**<br>團隊是否已查驗修訂後的法遵控制措施在這項作業中能否發揮作用？<br>Evidence · 佐證 — Provide a dated test of the revised control, the result and follow-up for any exceptions.<br>提供修訂後控制措施的測試日期、結果及異常追蹤紀錄。<br>`iso-37301-2021.effectiveness` · EVS Scope · evaluating and improving the compliance management system
+
+</details>
+
 <a name="wse-sec-13a-15"></a>
 
 ### [Exchange Act Rule 13a-15](https://www.ecfr.gov/current/title-17/chapter-II/part-240/section-240.13a-15) · Controls and procedures
@@ -188,7 +266,7 @@ Tokyo Stock Exchange · Policy / 政策 · Japan · 21 July 2026 · provisional 
 
 **What prevention procedures covered this associated person at the relevant time?**<br>相關期間有哪些防賄程序涵蓋此關聯人員？
 
-UK Parliament · Law / 法規 · UK · 2010 Act, section observed 14 December 2026<br>[`uk-bribery-act`](../../catalog/atlas/institutional.json#L3108) · Section 7
+UK Parliament · Law / 法規 · UK · 2010 Act, section observed 14 December 2026<br>[`uk-bribery-act`](../../catalog/atlas/institutional.json#L3160) · Section 7
 
 **Limit · 界線** Confirm relevant organisation, associated person, underlying conduct and territorial nexus. Adequacy requires legal review.
 
@@ -438,7 +516,7 @@ These questions guide investigation. No WSE evidence check is attached.<br>以�
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[ASX Governance Principles](#wse-asx-governance) · [COSO ERM](#wse-coso-erm) · [COSO ICIF](#wse-coso-icif) · [Market Abuse Regulation](#wse-eu-mar) · [Whistleblower Directive](#wse-eu-whistleblowing) · [UK Corporate Governance Code](#wse-uk-corporate-governance) · [UK Stewardship Code](#wse-uk-stewardship) · [Japan’s Stewardship Code](#wse-jp-stewardship) · [GRI 415](#wse-gri-415) · [ISO 22361](#wse-iso-22361-2022) · [ISO 31000](#wse-iso-31000-2018) · [ISO 37001](#wse-iso-37001-2025) · [ISO 37002](#wse-iso-37002-2021) · [ISO 37301](#wse-iso-37301-2021) · [KRX governance reports](#wse-market-kr-governance) · [G20/OECD Principles](#wse-oecd-governance) · [OECD Anti-Bribery Convention](#wse-oecd-anti-bribery) · [PRI](#wse-un-pri) · [Regulation S-K Item 307](#wse-sec-sk-307) · [Regulation S-K Item 401](#wse-sec-sk-401) · [Regulation S-K Item 402](#wse-sec-sk-402) · [Regulation S-K Item 403](#wse-sec-sk-403) · [Regulation S-K Item 406](#wse-sec-sk-406) · [Regulation S-K Item 407](#wse-sec-sk-407) · [Regulation S-K Item 408](#wse-sec-sk-408) · [SEC 33-8124](#wse-sec-33-8124) · [SEC 33-8238](#wse-sec-33-8238) · [ECCTA 2023](#wse-uk-eccta-199) · [SOX §406](#wse-sox-406) · [FCPA Resource Guide](#wse-us-fcpa)
+[ASX Governance Principles](#wse-asx-governance) · [COSO ERM](#wse-coso-erm) · [COSO ICIF](#wse-coso-icif) · [Market Abuse Regulation](#wse-eu-mar) · [Whistleblower Directive](#wse-eu-whistleblowing) · [UK Corporate Governance Code](#wse-uk-corporate-governance) · [UK Stewardship Code](#wse-uk-stewardship) · [Japan’s Stewardship Code](#wse-jp-stewardship) · [GRI 415](#wse-gri-415) · [ISO 22361](#wse-iso-22361-2022) · [ISO 37001](#wse-iso-37001-2025) · [ISO 37002](#wse-iso-37002-2021) · [KRX governance reports](#wse-market-kr-governance) · [G20/OECD Principles](#wse-oecd-governance) · [OECD Anti-Bribery Convention](#wse-oecd-anti-bribery) · [PRI](#wse-un-pri) · [Regulation S-K Item 307](#wse-sec-sk-307) · [Regulation S-K Item 401](#wse-sec-sk-401) · [Regulation S-K Item 402](#wse-sec-sk-402) · [Regulation S-K Item 403](#wse-sec-sk-403) · [Regulation S-K Item 406](#wse-sec-sk-406) · [Regulation S-K Item 407](#wse-sec-sk-407) · [Regulation S-K Item 408](#wse-sec-sk-408) · [SEC 33-8124](#wse-sec-33-8124) · [SEC 33-8238](#wse-sec-33-8238) · [ECCTA 2023](#wse-uk-eccta-199) · [SOX §406](#wse-sox-406) · [FCPA Resource Guide](#wse-us-fcpa)
 
 </details>
 
@@ -538,17 +616,7 @@ GRI · Standard / 準則與標準 · Global · 2016<br>[`gri-415`](../../catalog
 
 **Who can escalate an operating incident to the crisis team?**<br>誰可將營運事故通報至危機處理小組？
 
-ISO · Standard / 準則與標準 · Global · 2022<br>[`iso-22361-2022`](../../catalog/atlas/industry.json#L812) · EVS · General information and Scope · ISO 22361:2022
-
-**Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
-
-<a name="wse-iso-31000-2018"></a>
-
-### [ISO 31000](https://www.evs.ee/en/iso-31000-2018) · Risk management — Guidelines
-
-**Whose risk criteria were used when evaluating the proposed investment?**<br>評估這項投資時採用了誰訂定的風險準則？
-
-ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-31000-2018`](../../catalog/atlas/industry.json#L727) · EVS · General information and Scope · ISO 31000:2018
+ISO · Standard / 準則與標準 · Global · 2022<br>[`iso-22361-2022`](../../catalog/atlas/industry.json#L890) · EVS · General information and Scope · ISO 22361:2022
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -558,7 +626,7 @@ ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-31000-2018`](../../
 
 **What bribery risks were reviewed before appointing this intermediary?**<br>委任此中介人之前審查了哪些賄賂風險？
 
-ISO · Standard / 準則與標準 · Global · 2025<br>[`iso-37001-2025`](../../catalog/atlas/industry.json#L897) · EVS · General information and Scope · ISO 37001:2025
+ISO · Standard / 準則與標準 · Global · 2025<br>[`iso-37001-2025`](../../catalog/atlas/industry.json#L1001) · EVS · General information and Scope · ISO 37001:2025
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -568,17 +636,7 @@ ISO · Standard / 準則與標準 · Global · 2025<br>[`iso-37001-2025`](../../
 
 **Can a worker report a concern outside the implicated reporting line?**<br>員工能否透過涉案主管以外的管道提出檢舉？
 
-ISO · Standard / 準則與標準 · Global · 2021<br>[`iso-37002-2021`](../../catalog/atlas/industry.json#L914) · EVS · General information and Scope · ISO 37002:2021
-
-**Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
-
-<a name="wse-iso-37301-2021"></a>
-
-### [ISO 37301](https://www.evs.ee/en/iso-37301-2021) · Compliance management systems — Requirements with guidance for use
-
-**Which compliance obligations changed when the new activity was added?**<br>新增作業改變了哪些合規義務？
-
-ISO · Standard / 準則與標準 · Global · 2021<br>[`iso-37301-2021`](../../catalog/atlas/industry.json#L880) · EVS · General information and Scope · ISO 37301:2021
+ISO · Standard / 準則與標準 · Global · 2021<br>[`iso-37002-2021`](../../catalog/atlas/industry.json#L1018) · EVS · General information and Scope · ISO 37002:2021
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -608,7 +666,7 @@ OECD · Guidance / 指引 · Global · 2023<br>[`oecd-governance`](../../catalog
 
 **Which domestic anti-bribery laws reach a commission on this foreign tender?**<br>此海外標案佣金受哪些國內反賄賂法規拘束？
 
-OECD · Law / 法規 · Global · 1997 Convention, OECD overview observed 14 December 2026<br>[`oecd-anti-bribery`](../../catalog/atlas/institutional.json#L2388) · Fighting foreign bribery, Anti-Bribery Convention
+OECD · Law / 法規 · Global · 1997 Convention, OECD overview observed 14 December 2026<br>[`oecd-anti-bribery`](../../catalog/atlas/institutional.json#L2440) · Fighting foreign bribery, Anti-Bribery Convention
 
 **Limit · 界線** Treaty commitments bind parties. Apply relevant national law to the transaction.
 
@@ -718,7 +776,7 @@ SEC · Law / 法規 · US · 2003 adopting release<br>[`sec-33-8238`](../../cata
 
 **Which fraud scenarios involving associates were considered for this line of business?**<br>此業務已考量哪些涉及關聯人員的詐欺情境？
 
-UK Parliament · Law / 法規 · UK · 2023 Act, section observed 14 December 2026<br>[`uk-eccta-199`](../../catalog/atlas/institutional.json#L3139) · Section 199
+UK Parliament · Law / 法規 · UK · 2023 Act, section observed 14 December 2026<br>[`uk-eccta-199`](../../catalog/atlas/institutional.json#L3191) · Section 199
 
 **Limit · 界線** Check commencement, applicable size tests, offence, beneficiary and nexus. The reasonableness defence requires separate legal assessment.
 
@@ -738,7 +796,7 @@ US Congress · Law / 法規 · US · Pub. L. 107-204 · compilation amended thro
 
 **How will the issuer document an intermediary’s payment to a foreign official?**<br>發行人如何記錄中介人向外國公職人員的付款？
 
-US DOJ and SEC · Guidance / 指引 · US · Second edition, July 2020<br>[`us-fcpa`](../../catalog/atlas/institutional.json#L3091) · Anti-bribery and accounting provisions
+US DOJ and SEC · Guidance / 指引 · US · Second edition, July 2020<br>[`us-fcpa`](../../catalog/atlas/institutional.json#L3143) · Anti-bribery and accounting provisions
 
 **Limit · 界線** Review current law, jurisdiction, issuer status, payment purpose and subsequent official updates.
 

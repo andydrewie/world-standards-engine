@@ -1,0 +1,189 @@
+{
+  "version": "wse-sources/1",
+  "sources": [
+    {
+      "id": "uk-psr-payment-services",
+      "name": "UK Payment Services Regulations 2017",
+      "title": "The Payment Services Regulations 2017 · Payment services and permitted providers",
+      "issuer": "UK",
+      "kind": "law",
+      "region": "UK",
+      "edition": "SI 2017/752 · revised pages observed 14 December 2026",
+      "domain": "payments-financial-crime",
+      "url": "https://www.legislation.gov.uk/uksi/2017/752/schedule/1",
+      "locator": "Schedule 1 Parts 1–2 and regulation 138 · activities, exclusions and provider status",
+      "question": [
+        "Who provides a payment service when an overseas supplier asks a UK customer to pay an intermediary?",
+        "境外供應商要求英國客戶付款給中介機構時，誰在提供支付服務？"
+      ],
+      "limit": "An invoice alone does not establish a regulated payment service. Assess each actor’s actual business, UK connection, provider category, exclusions, exemptions and transitional rules as of the service date. Review the current legislation and outstanding amendments.",
+      "checks": [
+        {
+          "id": "role",
+          "locator": "Schedule 1 Part 1 paragraph 1, including money remittance, and Part 2 paragraph 2",
+          "question": [
+            "Does the contract distinguish a seller collecting its own invoice from an intermediary providing a payment service to others?",
+            "合約是否區分賣方收取本身的應收貨款，以及中介機構為他人提供支付服務這兩種角色？"
+          ],
+          "need": [
+            "Sales and intermediary agreements, invoice and actual funds flow showing each actor, location and regular business activity",
+            "買賣與中介合約、發票及實際金流，載明各方角色、所在地與經常性業務"
+          ]
+        },
+        {
+          "id": "exclusion",
+          "locator": "Schedule 1 Part 2 paragraph 2(b) · commercial agent exclusion",
+          "question": [
+            "If relying on the commercial agent exclusion, is the agent authorised to negotiate or conclude the sale for only one side?",
+            "如主張適用商業代理排除規定，代理人是否僅受付款方或收款方其中一方授權洽談或締結交易？"
+          ],
+          "need": [
+            "Agency agreement, scope of authority and transaction records showing whom the agent represents in practice",
+            "代理合約、授權範圍及可辨明代理人實際代表哪一方的交易紀錄"
+          ]
+        },
+        {
+          "id": "provider",
+          "locator": "Regulation 138 · provision or purported provision of payment services in the UK",
+          "question": [
+            "For each service provided in the UK, is the provider’s status or applicable exception documented for that date?",
+            "針對在英國提供的每項服務，是否有文件證明提供者於該日的資格或適用的例外規定？"
+          ],
+          "need": [
+            "Dated territorial analysis and evidence of the provider category, registration, authorisation or specific exception relied on",
+            "附日期的地域適用分析及所依據的提供者類別、登記、許可或特定例外證明"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-fca-register",
+      "name": "FCA Financial Services Register",
+      "title": "Financial Services Register",
+      "issuer": "FCA",
+      "kind": "guidance",
+      "region": "UK",
+      "edition": "FCA register guidance updated 19 November 2026 · observed 14 December 2026",
+      "domain": "payments-financial-crime",
+      "url": "https://www.fca.org.uk/firms/financial-services-register",
+      "locator": "Using the Financial Services Register · current and historical records, unauthorised firms and clone warnings",
+      "question": [
+        "Is the intermediary the firm named on the UK register, and does its permission cover this service?",
+        "這家中介機構是否就是英國登記資料所列的業者？其許可是否涵蓋這項服務？"
+      ],
+      "limit": "A register can list former firms and warnings. A matching number alone cannot authenticate the contact, prove ownership of the receiving account or authorise a specific transfer. Recheck status at the service date.",
+      "checks": [
+        {
+          "id": "identity",
+          "locator": "FCA register · Unauthorised firms and FCA clone firm guidance · How clone firms work and Step 4",
+          "question": [
+            "Do the provider’s legal name, reference number and contact details match an independent FCA lookup?",
+            "提供者的法定名稱、業者參考編號及聯絡資料，是否與自行向英國金融行為監管局（FCA）查得的資料相符？"
+          ],
+          "need": [
+            "Dated independent FCA lookup, contracting entity details and confirmation through an independently sourced contact",
+            "附日期的 FCA 獨立查詢結果、簽約主體資料及透過獨立來源取得的聯絡方式所做的確認紀錄"
+          ]
+        },
+        {
+          "id": "permissions",
+          "locator": "FCA register · Using the Financial Services Register and FCA guidance on checking permission and historical records",
+          "question": [
+            "Did the named provider have permission for this specific UK activity on the proposed service date?",
+            "指定的提供者在預定服務日是否獲准於英國從事這項特定業務？"
+          ],
+          "need": [
+            "Dated provider record matching the service, effective dates, territorial limits, restrictions and any later changes",
+            "附日期的提供者登記紀錄，核對服務項目、生效期間、地域範圍、限制及後續異動"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eu-psd2-permissions",
+      "name": "EU PSD2",
+      "title": "Directive (EU) 2015/2366 on payment services in the internal market",
+      "issuer": "European Parliament and Council",
+      "kind": "law",
+      "region": "EU",
+      "edition": "OJ L 337, 23 December 2015 · original published text",
+      "domain": "payments-financial-crime",
+      "url": "https://publications.europa.eu/resource/cellar/dd85ef2e-a953-11e5-b528-01aa75ed71a1.0006.01/DOC_1",
+      "locator": "Articles 11, 14, 28 and 32 · payment institutions, registration and cross-border provision",
+      "question": [
+        "Can the payment institution offer this service in a second EU Member State through the proposed channel?",
+        "該支付機構能否透過擬議管道在另一個歐盟會員國提供這項服務？"
+      ],
+      "limit": "Check subsequent amendments, applicable national law and the provider category on the service date. Article 28 concerns authorised payment institutions. A foreign affiliate or a payment crossing a border alone does not establish passport rights.",
+      "checks": [
+        {
+          "id": "home-status",
+          "locator": "Articles 11(1), 14(1)–(3) and 32(3)",
+          "question": [
+            "Does the home authority record identify the legal entity as an authorised payment institution for this service, distinct from an exempt registration?",
+            "母國主管機關的紀錄是否顯示該法人就這項服務取得支付機構許可，並與豁免登記有所區分？"
+          ],
+          "need": [
+            "Home register extract showing entity identifier, category, covered services and any withdrawal effective on the service date",
+            "母國登記摘錄，載明法人識別碼、類別、許可服務及服務日已生效的撤銷紀錄"
+          ]
+        },
+        {
+          "id": "host-route",
+          "locator": "Article 28(1)–(3) · establishment or freedom to provide services",
+          "question": [
+            "Does the cross-border file cover the host Member State, service and delivery route by the proposed start date?",
+            "跨境服務文件是否在預定開始日前涵蓋目的會員國、服務項目及提供方式？"
+          ],
+          "need": [
+            "Home authority notification and decision, plus agent or branch registration and commencement details where applicable",
+            "向母國主管機關提交的通知及其決定，另於適用時附代理人或分支機構登記與開始營業資料"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eu-eba-payment-register",
+      "name": "EBA payment institutions register",
+      "title": "Register of payment and electronic money institutions under PSD2",
+      "issuer": "European Banking Authority",
+      "kind": "guidance",
+      "region": "EU",
+      "edition": "EBA register guidance observed 14 December 2026",
+      "domain": "payments-financial-crime",
+      "url": "https://www.eba.europa.eu/risk-and-data-analysis/data/registers/payment-institutions-register",
+      "locator": "Register scope, national competent authorities, disclaimer and national registers",
+      "question": [
+        "Can the payment firm’s EBA listing be reconciled with the responsible national authority’s records?",
+        "支付業者在歐洲銀行管理局（EBA）的登錄資料，能否與權責國家主管機關的紀錄核對一致？"
+      ],
+      "limit": "The central register confers no legal rights. Inclusion or omission alone cannot establish permission. Check the relevant national authority and any other register appropriate to the provider type. No live lookup or transfer approval is implied.",
+      "checks": [
+        {
+          "id": "capacity",
+          "locator": "EBA register · listed categories of institutions, exempt providers, agents and EEA branches",
+          "question": [
+            "Do the entity identifier and listed role match the contracting firm’s role in the proposed transaction?",
+            "業者識別碼及登記身分是否與簽約方在擬議交易中的角色相符？"
+          ],
+          "need": [
+            "Timestamped EBA search, national identifier, contracting party and principal or branch relationship where relevant",
+            "附時間戳記的 EBA 查詢結果、國內識別碼、簽約方及適用的委託或分支機構關係"
+          ]
+        },
+        {
+          "id": "national-record",
+          "locator": "EBA register · national authorities and disclaimer on legal effect",
+          "question": [
+            "Has the reviewer checked the national record for the service date and resolved any missing or conflicting entries?",
+            "審查人員是否已核對服務日適用的國家登記紀錄，並釐清缺漏或不一致之處？"
+          ],
+          "need": [
+            "Dated national record and source comparison, with authority clarification for unresolved scope, status or timing",
+            "附日期的國家登記紀錄及來源比對表，範圍、資格或時間如有疑義，附主管機關的釐清文件"
+          ]
+        }
+      ]
+    }
+  ]
+}

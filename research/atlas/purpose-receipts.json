@@ -1,0 +1,85 @@
+{
+  "version": "wse-source-receipts/1",
+  "observed": "2026-12-14",
+  "method": "Public HTTPS GET. SHA-256 and byte count cover each response body before text extraction. Dates record acquisition only. Dynamic catalogue pages may differ between visits.",
+  "rights": [
+    "Publisher rights remain with the respective owners. This register retains metadata, links and independently written WSE questions. No licensed clauses or publisher documents are reproduced."
+  ],
+  "limitations": [
+    "ISO committee guidance and EVS public scope summaries identify subjects for review. The requested evidence represents WSE interpretation. Check the authorized edition, amendments, adoption, effective dates and actual decision authority before reliance.",
+    "The ISO/IEC 42001 edition record is separate from the journal reference in digital.json. The rechecks below refer to industry.json and preserve the earlier hashes in industry-receipts.json. A changed page hash alone says nothing about changes to a standard."
+  ],
+  "observations": [
+    {
+      "url": "https://committee.iso.org/ISO_37000_Governance",
+      "status": 200,
+      "bytes": 26153,
+      "sha256": "5d83c23308a951e15529779255dcab03fcc3813d57aa41d3f9a931d9fb030292",
+      "retrieved": "2026-12-14T06:29:12+00:00",
+      "type": "text/html;charset=UTF-8",
+      "effective": "https://committee.iso.org/ISO_37000_Governance",
+      "sourceIds": [
+        "iso-37000"
+      ],
+      "basis": "ISO committee public overview and scope metadata only.",
+      "edition": "2021",
+      "locator": "ISO committee overview · What is the scope of ISO 37000? · Principles of organizational governance"
+    },
+    {
+      "url": "https://www.evs.ee/en/iso-iec-42001-2023",
+      "status": 200,
+      "bytes": 99589,
+      "sha256": "a428cc9497d0d4d32a1b9f27e3416f2673a71df9781f226afb83f58b20ca1126",
+      "retrieved": "2026-12-14T06:29:13+00:00",
+      "type": "text/html; charset=utf-8",
+      "effective": "https://www.evs.ee/en/iso-iec-42001-2023",
+      "sourceIds": [
+        "iso-iec-42001-2023"
+      ],
+      "basis": "EVS public catalogue edition and scope metadata only.",
+      "edition": "2023",
+      "locator": "EVS · General information and Scope · ISO/IEC 42001:2023"
+    }
+  ],
+  "industryScopeRechecks": [
+    {
+      "url": "https://www.evs.ee/en/iso-31000-2018",
+      "status": 200,
+      "bytes": 98832,
+      "sha256": "3ae82c3d78f7216ba47924b66422bc08d1267a48e0531b1f7d57c51459b2d2c5",
+      "retrieved": "2026-12-14T06:29:11+00:00",
+      "type": "text/html; charset=utf-8",
+      "effective": "https://www.evs.ee/en/iso-31000-2018",
+      "sourceIds": [
+        "iso-31000-2018"
+      ],
+      "basis": "EVS public catalogue edition and scope metadata only."
+    },
+    {
+      "url": "https://www.evs.ee/en/iso-37301-2021",
+      "status": 200,
+      "bytes": 100772,
+      "sha256": "d8a675da5185667e9670e5c2536b4c3be2f669237c2e58d4c2eefc8b2a07b732",
+      "retrieved": "2026-12-14T06:29:12+00:00",
+      "type": "text/html; charset=utf-8",
+      "effective": "https://www.evs.ee/en/iso-37301-2021",
+      "sourceIds": [
+        "iso-37301-2021"
+      ],
+      "basis": "EVS public catalogue edition and scope metadata only."
+    },
+    {
+      "url": "https://www.evs.ee/en/iso-22301-2019",
+      "status": 200,
+      "bytes": 100848,
+      "sha256": "723e015c364078203ce6685d2f53895f7b0660b12c471878f9bccad6e35e70f6",
+      "retrieved": "2026-12-14T06:29:12+00:00",
+      "type": "text/html; charset=utf-8",
+      "effective": "https://www.evs.ee/en/iso-22301-2019",
+      "sourceIds": [
+        "iso-22301-2019"
+      ],
+      "basis": "EVS public catalogue edition and scope metadata only."
+    }
+  ]
+}

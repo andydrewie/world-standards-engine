@@ -670,7 +670,33 @@
         "What food safety controls change when a processing step moves off site?",
         "改由廠外加工時，哪些食品安全管制措施須調整？"
       ],
-      "limit": "Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect."
+      "limit": "Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.",
+      "checks": [
+        {
+          "id": "processing-scope",
+          "locator": "EVS · ISO 22000:2018 public scope · food safety management system and intended use",
+          "question": [
+            "Does the food safety management system cover the outsourced step and the product’s intended use?",
+            "食品安全管理系統是否涵蓋委外加工步驟與產品的預定用途？"
+          ],
+          "need": [
+            "System scope, product description and supplier responsibilities for the outsourced step",
+            "系統範圍、產品說明及供應商對委外加工步驟的責任"
+          ]
+        },
+        {
+          "id": "customer-terms",
+          "locator": "EVS · ISO 22000:2018 public scope · agreed customer requirements and communication",
+          "question": [
+            "Has the team checked the supplier’s controls against the agreed customer food safety requirements?",
+            "團隊是否已依雙方約定的客戶食品安全要求檢視供應商的管制措施？"
+          ],
+          "need": [
+            "Agreed customer specifications, supplier controls and correspondence resolving discrepancies",
+            "雙方約定的客戶規格、供應商管制措施及處理差異的往來紀錄"
+          ]
+        }
+      ]
     },
     {
       "id": "iso-22005-2007",
@@ -738,7 +764,33 @@
         "Whose risk criteria were used when evaluating the proposed investment?",
         "評估這項投資時採用了誰訂定的風險準則？"
       ],
-      "limit": "Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect."
+      "limit": "WSE evidence questions based on the public EVS scope only. Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.",
+      "checks": [
+        {
+          "id": "criteria",
+          "locator": "EVS Scope · organizational context and decision-making",
+          "question": [
+            "Did the team compare the options against the same risk criteria?",
+            "團隊是否按同一套風險準則比較各方案？"
+          ],
+          "need": [
+            "Link each option to the dated criteria adopted for this decision, including the time horizon and escalation thresholds.",
+            "列出各方案採用的風險準則及日期，包含評估期間與提報上級的門檻。"
+          ]
+        },
+        {
+          "id": "residual-risk",
+          "locator": "EVS Scope · risk management at different decision levels",
+          "question": [
+            "Can the proposed decision maker accept the risk that remains after controls?",
+            "擬議的決策者是否有權接受採取控制措施後的剩餘風險？"
+          ],
+          "need": [
+            "Compare the residual exposure estimate and its assumptions with the decision maker’s documented authority.",
+            "將剩餘風險估計及其假設與決策者的書面授權範圍核對。"
+          ]
+        }
+      ]
     },
     {
       "id": "iso-22301-2019",
@@ -755,7 +807,33 @@
         "Does the continuity plan cover loss of this production site?",
         "營運持續計畫是否涵蓋此生產據點停擺的情況？"
       ],
-      "limit": "Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect."
+      "limit": "WSE evidence questions based on the public EVS scope only. Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.",
+      "checks": [
+        {
+          "id": "capacity",
+          "locator": "EVS Scope · continued delivery during a disruption",
+          "question": [
+            "Has the team defined the minimum service it must maintain if this site stops operating?",
+            "團隊是否已訂明該據點停擺時須維持的最低服務水準？"
+          ],
+          "need": [
+            "Identify the affected delivery commitments, agreed minimum capacity and duration it must be sustained.",
+            "列出受影響的交付承諾、議定的最低產能及須維持的時間。"
+          ]
+        },
+        {
+          "id": "recovery",
+          "locator": "EVS Scope · disruption response and recovery",
+          "question": [
+            "Has the fallback arrangement demonstrated that it can sustain the required delivery level?",
+            "備援方案是否已證明能維持所需的交付水準？"
+          ],
+          "need": [
+            "Compare a dated exercise or incident record with the target capacity and duration. Identify any shared dependencies with the unavailable site.",
+            "將演練或事件紀錄中的日期、實際產能及持續時間與目標核對，列出備援方案與停擺據點共同依賴的資源。"
+          ]
+        }
+      ]
     },
     {
       "id": "iso-22313-2020",
@@ -891,7 +969,33 @@
         "Which compliance obligations changed when the new activity was added?",
         "新增作業改變了哪些合規義務？"
       ],
-      "limit": "Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect."
+      "limit": "WSE evidence questions based on the public EVS scope only. Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.",
+      "checks": [
+        {
+          "id": "obligations",
+          "locator": "EVS Scope · implementing and maintaining the compliance management system",
+          "question": [
+            "Has the compliance owner reviewed how this activity changes the organization’s obligations?",
+            "法遵負責人是否已檢視新增作業如何改變組織的義務？"
+          ],
+          "need": [
+            "Compare the obligation register before and after the change. Record the basis, effective date and responsible unit for each affected duty.",
+            "比對變更前後的義務清冊，逐項記錄受影響義務的依據、生效日及權責單位。"
+          ]
+        },
+        {
+          "id": "effectiveness",
+          "locator": "EVS Scope · evaluating and improving the compliance management system",
+          "question": [
+            "Has the team checked whether the revised compliance control works in this operation?",
+            "團隊是否已查驗修訂後的法遵控制措施在這項作業中能否發揮作用？"
+          ],
+          "need": [
+            "Provide a dated test of the revised control, the result and follow-up for any exceptions.",
+            "提供修訂後控制措施的測試日期、結果及異常追蹤紀錄。"
+          ]
+        }
+      ]
     },
     {
       "id": "iso-37001-2025",
@@ -3573,7 +3677,33 @@
         "Can the component batch be traced to the shipped assembly?",
         "零件批次能否追溯至已出貨的組件？"
       ],
-      "limit": "Publisher revision table only. Obtain the specified edition, amendments, applicable class and customer acceptance terms."
+      "limit": "The IPC revision table identifies the publication only. These WSE traceability questions depend on buyer terms. Check the licensed edition and agreed traceability level before assessing conformance.",
+      "checks": [
+        {
+          "id": "batch-link",
+          "locator": "IPC Standards Revision Table, IPC-1782, product traceability",
+          "question": [
+            "Can the factory link the received component lot to the assembly identifiers in this shipment?",
+            "工廠能否將收到的零件批號對應到此次出貨的組件識別碼？"
+          ],
+          "need": [
+            "Receiving log, production lot records and dispatch list linking components to assemblies.",
+            "串聯零件與組件的收貨紀錄、生產批次紀錄及出貨清單。"
+          ]
+        },
+        {
+          "id": "rework-history",
+          "locator": "IPC Standards Revision Table, IPC-1782, product traceability",
+          "question": [
+            "For reworked units, does the build record identify which replacement lot went into each unit?",
+            "針對重工的產品，生產紀錄能否指出每件產品換用的零件批號？"
+          ],
+          "need": [
+            "Rework orders linking affected assembly identifiers to replacement component lots.",
+            "列明受影響組件識別碼及替換零件批號的重工單。"
+          ]
+        }
+      ]
     },
     {
       "id": "ipc-2221",

@@ -4,13 +4,15 @@
 
 [Compare three buyer responses](https://andydrewie.github.io/world-standards-engine/?example=refused#executive) · [中文](https://andydrewie.github.io/world-standards-engine/?example=refused&lang=zh-Hant#executive) · [Replay or prepare an order](docs/CHAIN.md) · [Distribution](media/sign/README.md#reproduce-the-distribution)
 
-The [README](README.md) and [site](https://andydrewie.github.io/world-standards-engine/#guide) lead from the film to seven standards questions. The [illustrations](docs/media/README.md) show how buyer terms reach upstream suppliers and how products move through recovery.
+The [README](README.md) and [site](https://andydrewie.github.io/world-standards-engine/#guide) lead from the film to 20 decisions across the standards directory. The [illustrations](docs/media/README.md) show how buyer terms reach upstream suppliers and how products move through recovery.
 
 The GitHub comparison, prepared site, offline reader and local workspace use the same three fictional order scenarios. Download the native input with its history and the bilingual decision brief separately. Fresh evaluations run locally. The example distinguishes missing consent, refusal and readiness for human review. It confers no authority to commit funds, start work or publish.
 
 ## Standards review · 14 December 2026 source snapshot
 
 [Browse 17 domains](docs/standards/README.md) · [Run a review](docs/standards/usage.md) · [Evidence, verification and open work](research/atlas/README.md)
+
+[Two suppliers, one foundry](docs/standards/intent.md) shows an optional decision mandate, shared upstream resources and unanswered questions. The [cross-border payment](docs/standards/cross-border.md) separates seller identity, provider permissions and changed payment instructions. The [industry guide](docs/standards/sectors.md) maps seven sectors to 20 hypothetical follow-ups. The historical company cases remain unchanged.
 
 Select specific editions, record applicability and evidence independently, and revisit a change at two cutoffs. The local browser creates source selections. The CLI evaluates reviewed assertions with the existing Lean executables. The directory includes reference-only material, licensed sources and illustrative internal policies. Published obligations and local adoption still require review.
 

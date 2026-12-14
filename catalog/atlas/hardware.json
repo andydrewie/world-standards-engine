@@ -1,0 +1,304 @@
+{
+  "version": "wse-sources/1",
+  "sources": [
+    {
+      "id": "nist-sp-1326",
+      "name": "NIST SP 1326",
+      "title": "Cybersecurity Supply Chain Risk Management Due Diligence Assessment Quick-Start Guide",
+      "issuer": "NIST",
+      "kind": "guidance",
+      "region": "US",
+      "edition": "July 2026",
+      "domain": "software-hardware-supply-chain",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1326.pdf",
+      "locator": "pp. 7–13 · Five due diligence research categories",
+      "question": [
+        "Does the acquisition review cover the supplier, the product and the upstream dependencies that could affect both bids?",
+        "採購審查是否涵蓋供應商、產品，以及可能同時影響兩份報價的上游依賴？"
+      ],
+      "limit": "These questions guide supplier research. Reviewers set the focal country, product boundary and depth of inquiry. A foreign tie or a shared supplier alone establishes no prohibition.",
+      "checks": [
+        {
+          "id": "foci",
+          "locator": "p. 8 · Foreign ownership, control, or influence",
+          "question": [
+            "Has the reviewer assessed foreign ownership, control or influence over this supplier’s operations?",
+            "審查者是否已評估外國對這家供應商的持股、控制權或營運影響力？"
+          ],
+          "need": [
+            "Identify the focal country and contracting entity. Cite dated ownership and voting records, control rights and relevant government ties.",
+            "列明評估基準國與簽約法人，引用附日期的股權、表決權、控制權紀錄及相關政府關係。"
+          ]
+        },
+        {
+          "id": "provenance",
+          "locator": "p. 9 · Provenance, hardware and software sources",
+          "question": [
+            "Can the reviewer trace where the offered revision was developed, manufactured and changed?",
+            "能否追溯報價版本的開發、製造及變更地點？"
+          ],
+          "need": [
+            "Match the part and revision to design, fabrication and assembly records. Identify the source for each location and any gaps.",
+            "以料號及版本核對設計、製造及組裝紀錄，標明各地點的資料來源及缺漏。"
+          ]
+        },
+        {
+          "id": "resilience",
+          "locator": "p. 10 · Resilience, historical data and supplier mitigations",
+          "question": [
+            "Has the team assessed whether past disruptions still affect supply of this product?",
+            "團隊是否已評估過去的營運中斷是否仍影響本產品供應？"
+          ],
+          "need": [
+            "Compare the dates, frequency and impact of relevant incidents with current mitigation records for the affected sites.",
+            "比對相關事件的日期、頻率及影響，並核對受影響據點目前的改善紀錄。"
+          ]
+        },
+        {
+          "id": "cyber-practices",
+          "locator": "pp. 11–12 · Foundational cyber practices, parts 1 and 2",
+          "question": [
+            "Has the reviewer examined both supplier security practices and secure development of the offered firmware?",
+            "審查者是否同時檢視供應商的資安實務與本次韌體的安全開發流程？"
+          ],
+          "need": [
+            "Provide the supplier’s incident response record and release-specific development evidence, including component provenance and maintenance responsibility.",
+            "提供供應商的事件應變紀錄及本次發布的開發佐證，包括元件來源與維護責任。"
+          ]
+        },
+        {
+          "id": "tiers",
+          "locator": "p. 13 · Supply chain tiers, sub-tier supplier diversity",
+          "question": [
+            "Has the buyer checked whether the primary and backup suppliers depend on the same upstream source?",
+            "買方是否已查明主要與備援供應商有無依賴同一上游來源？"
+          ],
+          "need": [
+            "Map both supply paths to the same tier depth. Compare manufacturer and site identifiers, flag shared sources and record where visibility ends.",
+            "將兩條供應路徑追溯至相同層級，比對製造商及廠址識別碼，標出共用來源及無法再追溯之處。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nist-sp-1800-34",
+      "name": "NIST SP 1800-34",
+      "title": "Validating the Integrity of Computing Devices",
+      "issuer": "NIST",
+      "kind": "guidance",
+      "region": "US",
+      "edition": "December 2022 · Final",
+      "domain": "software-hardware-supply-chain",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1800-34.pdf",
+      "locator": "Volume B §3.2, p. 7 · Platform artifacts, acceptance testing and operational use",
+      "question": [
+        "Can the receiving team reconcile the delivered device with its expected configuration and later changes?",
+        "收貨團隊能否核對交付設備、預期組態與後續變更？"
+      ],
+      "limit": "NIST presents example implementations. A receiving inspection covers the unit, attributes and date inspected. WSE records reviewer findings without inspecting a device.",
+      "checks": [
+        {
+          "id": "artifact",
+          "locator": "Vol. B §3.2.1 · Creation of verifiable platform artifacts",
+          "question": [
+            "Does the supplied platform record identify the unit and the attributes it covers?",
+            "平台紀錄能否識別這台設備及涵蓋的屬性？"
+          ],
+          "need": [
+            "Obtain the issuer’s artifact, device identifier and list of declared component attributes or measurements. Request the reviewer’s authenticity assessment.",
+            "取得簽發者提供的紀錄、設備識別碼及元件屬性或量測值清單，並索取審查者對真實性的評估。"
+          ]
+        },
+        {
+          "id": "acceptance",
+          "locator": "Vol. B §3.2.2 · Verification of components during acceptance testing",
+          "question": [
+            "Did the receiving inspection reconcile the observed components with the declarations for this unit?",
+            "驗收時是否已核對實際元件與這台設備的聲明？"
+          ],
+          "need": [
+            "Match a dated receiving report to the device record. Account for substituted, missing and unmeasured components separately.",
+            "依設備紀錄比對附日期的驗收報告，分別列明替換、缺少及未量測的元件。"
+          ]
+        },
+        {
+          "id": "in-use",
+          "locator": "Vol. B §3.2.3 · Verification of components during use",
+          "question": [
+            "Does a later inspection support the current configuration of this deployed unit?",
+            "後續檢查是否支持這台已部署設備的現有組態？"
+          ],
+          "need": [
+            "Compare the dated in-service inventory to the applicable baseline and approved maintenance changes for this asset.",
+            "將附日期的在役設備清冊與適用基準及已核准的維護變更逐項比對。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nist-sp-800-193",
+      "name": "NIST SP 800-193",
+      "title": "Platform Firmware Resiliency Guidelines",
+      "issuer": "NIST",
+      "kind": "guidance",
+      "region": "US",
+      "edition": "May 2018",
+      "domain": "cybersecurity-ot",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-193.pdf",
+      "locator": "§§4.2–4.4, pp. 21–28 · Protection, detection and recovery",
+      "question": [
+        "For this platform release, what supports protection, detection and recovery of firmware and critical data?",
+        "此平台版本有哪些佐證可支持韌體與關鍵資料的保護、偵測及復原能力？"
+      ],
+      "limit": "Select the relevant platform devices and critical data. Evidence about one update or a matching inventory digest cannot establish detection and recovery capability.",
+      "checks": [
+        {
+          "id": "protect",
+          "locator": "§§3.5.1–3.5.2, 4.2.1 · Authenticated and authorized updates",
+          "question": [
+            "Does the review address both update authenticity and who may authorize installation?",
+            "審查是否同時涵蓋更新檔的真實性，以及誰有權核准安裝？"
+          ],
+          "need": [
+            "Link the platform revision to the update validation report and the organization’s approval record for this release.",
+            "將平台版本對應至更新檔驗證報告，以及組織對這次發布的核准紀錄。"
+          ]
+        },
+        {
+          "id": "detect",
+          "locator": "§§4.3.1–4.3.2 · Detection of corrupted code and critical data",
+          "question": [
+            "Does the assessment cover detection of corruption in both firmware code and critical data?",
+            "評估是否涵蓋韌體程式碼及關鍵資料的毀損偵測？"
+          ],
+          "need": [
+            "Identify the components and data assessed, the trusted reference used and the documented detection results for this configuration.",
+            "列出受評估元件及資料、採用的可信基準，以及此組態的偵測結果紀錄。"
+          ]
+        },
+        {
+          "id": "recover",
+          "locator": "§§4.4.1–4.4.2 · Recovery of mutable code and critical data",
+          "question": [
+            "Does a recovery exercise show that this platform can restore code and critical data to an approved state?",
+            "復原演練能否證明此平台可將程式碼與關鍵資料還原至核准狀態？"
+          ],
+          "need": [
+            "Obtain the exercise report, the approved recovery baseline and the recorded post-recovery comparison for the same platform revision.",
+            "取得同一平台版本的演練報告、核准的復原基準及復原後的比對紀錄。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tcg-platform-certificate",
+      "name": "TCG Platform Certificate Profile",
+      "title": "Platform identity, declared components and configuration changes",
+      "issuer": "Trusted Computing Group",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Version 2.1 · Published",
+      "domain": "software-hardware-supply-chain",
+      "url": "https://cdn.trustedcomputinggroup.org/production/TCG_Platform_Certificate_Profile_2_1_Pub_v2_c2d3cbeb98.pdf",
+      "locator": "§§2.1.4, 2.2.3–2.2.4 and 3.3.19 · Platform and delta certificates",
+      "question": [
+        "Do the certificate and any subsequent changes describe the device being purchased?",
+        "平台憑證與後續變更所描述的是否為本次採購設備？"
+      ],
+      "limit": "A certificate records the issuer’s assertions. Field availability depends on the profile and encoding. WSE does not parse the certificate, validate signatures or observe the installed configuration.",
+      "checks": [
+        {
+          "id": "platform",
+          "locator": "§2.1.4 · Platform certificate contents, Table 1",
+          "question": [
+            "Can the reviewer bind the platform certificate to the delivered unit?",
+            "審查者能否將平台憑證對應至交付的這台設備？"
+          ],
+          "need": [
+            "Compare the issuer and available platform identifiers with the receiving record. Document how the unit was distinguished from others of the same model.",
+            "核對簽發者、可取得的平台識別資料與收貨紀錄，說明如何區分同型號的其他設備。"
+          ]
+        },
+        {
+          "id": "components",
+          "locator": "§§2.1.4, 3.3.19 · Platform configuration attribute",
+          "question": [
+            "Does the declared configuration identify the component under review?",
+            "憑證所載組態能否識別受審查的元件？"
+          ],
+          "need": [
+            "Cite the component entry and available part, revision or serial identifiers. Reconcile them with the order and list any missing identifiers.",
+            "引用元件條目及可取得的料號、版本或序號，與訂單比對並列出缺漏的識別資料。"
+          ]
+        },
+        {
+          "id": "delta",
+          "locator": "§§2.2.3–2.2.4 · Delta issuance and contents, Table 2",
+          "question": [
+            "If a delta certificate is offered, has the reviewer linked it to the preceding certificate and assessed whether the change permits that form?",
+            "若提供差異憑證，審查者是否已追溯前一張憑證，並評估本次變更是否適用差異憑證？"
+          ],
+          "need": [
+            "Trace the prior certificate and component changes. Document the issuer’s review of affected roots of trust and earlier platform claims.",
+            "追溯前一張憑證與元件變更，記錄簽發者對受影響的信任根及原平台聲明的審查結果。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ietf-rfc-9334",
+      "name": "IETF RFC 9334",
+      "title": "Remote ATtestation procedureS (RATS) Architecture",
+      "issuer": "IETF",
+      "kind": "framework",
+      "region": "Global",
+      "edition": "January 2023 · Informational",
+      "domain": "cybersecurity-ot",
+      "url": "https://www.rfc-editor.org/rfc/rfc9334.txt",
+      "locator": "§§7–8 and 10 · Trust model, conceptual messages and freshness",
+      "question": [
+        "Can the relying party explain why this attestation result applies to this device and intended use now?",
+        "依賴方能否說明這份遠端證明結果為何適用於此設備目前的指定用途？"
+      ],
+      "limit": "This informational architecture leaves the concrete protocol and acceptance policy to the deployment. WSE does not perform remote attestation or grant access.",
+      "checks": [
+        {
+          "id": "appraisal",
+          "locator": "§§7.4, 8.1–8.5 · Verifier, reference values and appraisal policy",
+          "question": [
+            "Can the reviewer trace the verifier’s result to the device evidence and appraisal policy used?",
+            "審查者能否從驗證方的結果追溯至設備佐證及採用的評估政策？"
+          ],
+          "need": [
+            "Identify the verifier, covered device, policy version and applicable endorsements or reference values. Keep the evidence distinct from the result.",
+            "列出驗證方、受評設備、政策版本及適用的背書資料或參考值，分開保存佐證與評估結果。"
+          ]
+        },
+        {
+          "id": "freshness",
+          "locator": "§10, including §§10.1–10.3 · Freshness",
+          "question": [
+            "Does the recorded freshness assessment cover the decision window?",
+            "時效性評估紀錄是否涵蓋本次決策時段？"
+          ],
+          "need": [
+            "Cite the accepted timing policy and the reviewer’s assessment of the timestamp, nonce or epoch identifier used for this exchange.",
+            "引用採用的時效政策，以及審查者對此次交換所用時間戳記、單次隨機值或時期識別碼的評估。"
+          ]
+        },
+        {
+          "id": "reliance",
+          "locator": "§§7.1, 8.4–8.5 · Relying party and appraisal of attestation results",
+          "question": [
+            "Has the relying party evaluated this result against its own policy for the proposed use?",
+            "依賴方是否已依自身政策評估這份結果能否支持擬議用途？"
+          ],
+          "need": [
+            "Identify the relying party and its decision record. Cite the policy version, intended action and any conditions left open.",
+            "列出依賴方及其決策紀錄，引用政策版本、擬議行動及仍待確認的條件。"
+          ]
+        }
+      ]
+    }
+  ]
+}

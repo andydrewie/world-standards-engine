@@ -1,0 +1,97 @@
+{
+  "version": "wse-source-receipts/1",
+  "observed": "2026-12-14",
+  "method": "Public HTTPS GET of OFAC FAQ and eCFR pages. Byte counts and SHA-256 cover the response bodies before extraction. No searches for individual people, businesses or transactions.",
+  "rights": [
+    "Public official links, source metadata and original bilingual WSE questions only. No publisher pages, personal data, screening results or customer records are redistributed."
+  ],
+  "limitations": [
+    "The OFAC FAQs explain aggregation and indirect ownership. Reviewers supply the dated ownership analysis. Other blocking authorities, programme-specific restrictions, licences and the actual transaction nexus require separate review.",
+    "The eCFR display was current through 2026-12-10 and is an editorial compilation. Check the operative text and amendments for the transaction date. Federal MSB registration cannot establish state or foreign licensing. The state-permission question is a separate WSE evidence request.",
+    "No sanctions status, live registry result, sender identity, account change, transfer permission or payment authorization follows from including these records."
+  ],
+  "observations": [
+    {
+      "url": "https://ofac.treasury.gov/faqs/399",
+      "status": 200,
+      "bytes": 39537,
+      "sha256": "98c3da07cd12902b57ed051159ab656e7a15605d47f7106cc0e1886c188e6263",
+      "retrieved": "2026-12-14T06:39:40+00:00",
+      "type": "text/html; charset=UTF-8",
+      "effective": "https://ofac.treasury.gov/faqs/399",
+      "sourceIds": [
+        "ofac-50-percent"
+      ],
+      "edition": "FAQ released 2014-08-13",
+      "locator": "OFAC FAQ 399 · aggregate ownership across sanctions programs",
+      "basis": "OFAC published guidance on ownership under the 50 Percent Rule."
+    },
+    {
+      "url": "https://ofac.treasury.gov/faqs/401",
+      "status": 200,
+      "bytes": 39319,
+      "sha256": "07295a454b4104ace1f8ac2a7d985386d9a114632d179dc0e19509c0a9a0c207",
+      "retrieved": "2026-12-14T06:39:40+00:00",
+      "type": "text/html; charset=UTF-8",
+      "effective": "https://ofac.treasury.gov/faqs/401",
+      "sourceIds": [
+        "ofac-indirect-ownership"
+      ],
+      "edition": "FAQ released 2014-08-13",
+      "locator": "OFAC FAQ 401 · indirect ownership · examples 1–5",
+      "basis": "OFAC published guidance on ownership under the 50 Percent Rule."
+    },
+    {
+      "url": "https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1010/subpart-A/section-1010.100",
+      "status": 200,
+      "bytes": 159914,
+      "sha256": "d20c14f511615a5fcb73708d136d35683fc5b2a0d5df51c19e2a2308e663574e",
+      "retrieved": "2026-12-14T06:39:40+00:00",
+      "type": "text/html; charset=utf-8",
+      "effective": "https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1010/subpart-A/section-1010.100",
+      "sourceIds": [
+        "fincen-money-transmitter"
+      ],
+      "edition": "31 CFR · eCFR current through 2026-12-10",
+      "locator": "31 CFR § 1010.100(ff) · introductory text, (5) and (8)",
+      "basis": "Federal regulation in the continuously updated eCFR. Confirm the operative text on the transaction date."
+    },
+    {
+      "url": "https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1022/subpart-C/section-1022.380",
+      "status": 200,
+      "bytes": 96084,
+      "sha256": "381ea974e33977e13664f746ac93c1cc970aa0c406e34517069c12b08936fb61",
+      "retrieved": "2026-12-14T06:40:43+00:00",
+      "type": "text/html; charset=utf-8",
+      "effective": "https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1022/subpart-C/section-1022.380",
+      "sourceIds": [
+        "fincen-msb-registration"
+      ],
+      "edition": "31 CFR · eCFR current through 2026-12-10",
+      "locator": "31 CFR § 1022.380(a)–(b) · registration, foreign-located providers, agents and filing records",
+      "basis": "Federal regulation in the continuously updated eCFR. Confirm the operative text on the transaction date."
+    }
+  ],
+  "failures": [
+    {
+      "url": "https://msb.fincen.gov/",
+      "status": 503,
+      "reason": "Public registry landing page unavailable. No registry record used. Registration scope is based on 31 CFR § 1022.380."
+    },
+    {
+      "url": "https://www.fincen.gov/msb-state-regulator-information",
+      "status": 404,
+      "reason": "Legacy state directory link unavailable. Identify the competent state regulator independently."
+    },
+    {
+      "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title18-section1960&num=0&edition=prelim",
+      "status": 404,
+      "reason": "Supplementary statute link unavailable. No criminal liability assessment."
+    },
+    {
+      "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title31-section5330&num=0&edition=prelim",
+      "status": 404,
+      "reason": "Supplementary statute link unavailable. The federal source is the registration regulation."
+    }
+  ]
+}

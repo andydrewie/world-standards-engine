@@ -104,7 +104,7 @@ GRI · Standard / 準則與標準 · Global · 2016<br>[`gri-418`](../../catalog
 
 **Which systems storing electronic protected health information enter the risk analysis?**<br>哪些儲存受保護電子健康資訊的系統納入風險分析？
 
-HHS · Law / 法規 · US · HHS rule summary<br>[`digital-us-hipaa-security`](../../catalog/atlas/digital.json#L2285) · Administrative safeguards, risk analysis and management
+HHS · Law / 法規 · US · HHS rule summary<br>[`digital-us-hipaa-security`](../../catalog/atlas/digital.json#L2531) · Administrative safeguards, risk analysis and management
 
 **Limit · 界線** Check regulated entity status, operative rules and the actual electronic information boundary.
 
@@ -121,7 +121,7 @@ HHS · Law / 法規 · US · HHS rule summary<br>[`digital-us-hipaa-security`](.
 
 **Which notice accompanies this request for consent?**<br>這次請求同意時附上哪份告知？
 
-MeitY · Law / 法規 · India · Act 22 · 2023<br>[`digital-in-dpdp`](../../catalog/atlas/digital.json#L1957) · Sections 3 and 5
+MeitY · Law / 法規 · India · Act 22 · 2023<br>[`digital-in-dpdp`](../../catalog/atlas/digital.json#L2203) · Sections 3 and 5
 
 **Limit · 界線** Check phased commencement, applicable rules, territorial scope and processing basis first.
 
@@ -138,7 +138,7 @@ MeitY · Law / 法規 · India · Act 22 · 2023<br>[`digital-in-dpdp`](../../ca
 
 **What did the collector tell the person about this collection?**<br>蒐集者就本次蒐集向當事人告知了哪些事項？
 
-Ministry of Justice · Law / 法規 · Taiwan · Amended 11 November 2025<br>[`digital-tw-pdpa`](../../catalog/atlas/digital.json#L1755) · Article 8, direct collection
+Ministry of Justice · Law / 法規 · Taiwan · Amended 11 November 2025<br>[`digital-tw-pdpa`](../../catalog/atlas/digital.json#L2001) · Article 8, direct collection
 
 **Limit · 界線** Check the effective provisions, original Chinese text and notice exceptions at collection.
 
@@ -157,7 +157,7 @@ Ministry of Justice · Law / 法規 · Taiwan · Amended 11 November 2025<br>[`d
 
 **What is the agreed scope of processing by the entrusted party?**<br>受託方約定的個人資訊處理範圍為何？
 
-National People’s Congress · Law / 法規 · China · 2021 · NPC English text<br>[`digital-cn-pipl`](../../catalog/atlas/digital.json#L1798) · Article 21, entrusted processing
+National People’s Congress · Law / 法規 · China · 2021 · NPC English text<br>[`digital-cn-pipl`](../../catalog/atlas/digital.json#L2044) · Article 21, entrusted processing
 
 **Limit · 界線** Confirm the role and authoritative Chinese text. An entrustment agreement alone cannot establish transfer permission.
 
@@ -176,7 +176,7 @@ National People’s Congress · Law / 法規 · China · 2021 · NPC English tex
 
 **Who remains accountable for protection after a transfer?**<br>移轉後由誰持續負責個資保護？
 
-National Privacy Commission · Law / 法規 · Philippines · Republic Act 10173 · 2012<br>[`digital-ph-dpa`](../../catalog/atlas/digital.json#L1892) · Sections 20–21
+National Privacy Commission · Law / 法規 · Philippines · Republic Act 10173 · 2012<br>[`digital-ph-dpa`](../../catalog/atlas/digital.json#L2138) · Sections 20–21
 
 **Limit · 界線** Check controller role, exclusions and implementing rules.
 
@@ -193,7 +193,7 @@ National Privacy Commission · Law / 法規 · Philippines · Republic Act 10173
 
 **Which high-risk processing calls for assessment before it begins?**<br>哪些高風險處理活動須事先評估？
 
-ODPC · Law / 法規 · Kenya · Act 24 · 2019<br>[`digital-ke-dpa`](../../catalog/atlas/digital.json#L2118) · Section 31
+ODPC · Law / 法規 · Kenya · Act 24 · 2019<br>[`digital-ke-dpa`](../../catalog/atlas/digital.json#L2364) · Section 31
 
 **Limit · 界線** Confirm high-risk classification and applicable implementing regulations.
 
@@ -210,7 +210,7 @@ ODPC · Law / 法規 · Kenya · Act 24 · 2019<br>[`digital-ke-dpa`](../../cata
 
 **Which fields are needed for the identified collection purpose?**<br>已指明的蒐集目的需要哪些欄位？
 
-Office of the Privacy Commissioner of Canada · Law / 法規 · Canada · OPC fair information principles<br>[`digital-ca-pipeda`](../../catalog/atlas/digital.json#L2022) · Principles 4 and 5
+Office of the Privacy Commissioner of Canada · Law / 法規 · Canada · OPC fair information principles<br>[`digital-ca-pipeda`](../../catalog/atlas/digital.json#L2268) · Principles 4 and 5
 
 **Limit · 界線** Determine applicability of federal versus provincial law and any statutory exceptions.
 
@@ -227,7 +227,7 @@ Office of the Privacy Commissioner of Canada · Law / 法規 · Canada · OPC fa
 
 **Is the proposed dataset limited to the declared purpose?**<br>擬採用的資料集是否限於聲明目的所需？
 
-UK legislation · Law / 法規 · United Kingdom · UK legislation · Article 5, domestic amendments<br>[`digital-uk-gdpr`](../../catalog/atlas/digital.json#L2053) · Article 5(1)(c), data minimisation
+UK legislation · Law / 法規 · United Kingdom · UK legislation · Article 5, domestic amendments<br>[`digital-uk-gdpr`](../../catalog/atlas/digital.json#L2299) · Article 5(1)(c), data minimisation
 
 **Limit · 界線** Use the UK domestic version and effective date. EU applicability is a separate question.
 
@@ -392,7 +392,7 @@ These questions guide investigation. No WSE evidence check is attached.<br>以�
 
 **What protection or exception supports the international transfer?**<br>該跨國移轉以何種保護措施或例外為依據？
 
-Argentina government · Law / 法規 · Argentina · 2000 · original text<br>[`digital-ar-25326`](../../catalog/atlas/digital.json#L2200) · Article 12, international transfers
+Argentina government · Law / 法規 · Argentina · 2000 · original text<br>[`digital-ar-25326`](../../catalog/atlas/digital.json#L2446) · Article 12, international transfers
 
 **Limit · 界線** Original text only. Verify amendments and relevant authority decisions.
 
@@ -402,7 +402,7 @@ Argentina government · Law / 法規 · Argentina · 2000 · original text<br>[`
 
 **Which recipient will receive the transferred personal data?**<br>哪些接收者將取得移轉的個人資料？
 
-BPK · Law / 法規 · Indonesia · Law No. 27 · 2022<br>[`digital-id-pdp`](../../catalog/atlas/digital.json#L1940) · BPK abstract, transfer data pribadi
+BPK · Law / 法規 · Indonesia · Law No. 27 · 2022<br>[`digital-id-pdp`](../../catalog/atlas/digital.json#L2186) · BPK abstract, transfer data pribadi
 
 **Limit · 界線** Consult the Indonesian act and implementing rules for the specific transfer.
 
@@ -412,7 +412,7 @@ BPK · Law / 法規 · Indonesia · Law No. 27 · 2022<br>[`digital-id-pdp`](../
 
 **Can a consumer opt out of this sale or sharing of personal information?**<br>消費者能否拒絕這種個資出售或分享？
 
-California Privacy Protection Agency · Law / 法規 · US · California · Effective 1 January 2025 · CPPA snapshot<br>[`digital-us-ccpa`](../../catalog/atlas/digital.json#L2217) · Civil Code § 1798.120
+California Privacy Protection Agency · Law / 法規 · US · California · Effective 1 January 2025 · CPPA snapshot<br>[`digital-us-ccpa`](../../catalog/atlas/digital.json#L2463) · Civil Code § 1798.120
 
 **Limit · 界線** Review statutory definitions, covered business status, age, subsequent law and regulations.
 
@@ -422,7 +422,7 @@ California Privacy Protection Agency · Law / 法規 · US · California · Effe
 
 **Does this workflow process a recognized opt-out signal?**<br>此流程是否處理受認可的拒絕訊號？
 
-Colorado Attorney General · Law / 法規 · US · Colorado · Attorney General resource index<br>[`digital-us-cpa`](../../catalog/atlas/digital.json#L2234) · Universal opt-out mechanisms
+Colorado Attorney General · Law / 法規 · US · Colorado · Attorney General resource index<br>[`digital-us-cpa`](../../catalog/atlas/digital.json#L2480) · Universal opt-out mechanisms
 
 **Limit · 界線** Check covered purposes and the current list of recognized mechanisms.
 
@@ -432,7 +432,7 @@ Colorado Attorney General · Law / 法規 · US · Colorado · Attorney General 
 
 **Does the service act as a consumer health data controller?**<br>該服務是否擔任消費者健康資料控制者？
 
-Connecticut Attorney General · Law / 法規 · US · Connecticut · Attorney General guidance index<br>[`digital-us-ctdpa`](../../catalog/atlas/digital.json#L2251) · FAQ, consumer health data controllers
+Connecticut Attorney General · Law / 法規 · US · Connecticut · Attorney General guidance index<br>[`digital-us-ctdpa`](../../catalog/atlas/digital.json#L2497) · FAQ, consumer health data controllers
 
 **Limit · 界線** Check special application rules before invoking general thresholds or exemptions.
 
@@ -442,7 +442,7 @@ Connecticut Attorney General · Law / 法規 · US · Connecticut · Attorney Ge
 
 **Which version governed the use of these personal data?**<br>使用這些個人資料時適用哪個版本？
 
-Câmara dos Deputados · Law / 法規 · Brazil · Law 13.709 · 14 August 2018<br>[`digital-br-lgpd`](../../catalog/atlas/digital.json#L2183) · Câmara dos Deputados, law record and amendments
+Câmara dos Deputados · Law / 法規 · Brazil · Law 13.709 · 14 August 2018<br>[`digital-br-lgpd`](../../catalog/atlas/digital.json#L2429) · Câmara dos Deputados, law record and amendments
 
 **Limit · 界線** Read the applicable consolidated Portuguese law and relevant ANPD instruments.
 
@@ -522,7 +522,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 **Which parental consent process covers the proposed collection?**<br>擬蒐集資料適用哪一種家長同意程序？
 
-FTC · Law / 法規 · US · FTC compliance FAQ<br>[`digital-us-coppa`](../../catalog/atlas/digital.json#L2316) · Parts I and J, parental consent and exceptions
+FTC · Law / 法規 · US · FTC compliance FAQ<br>[`digital-us-coppa`](../../catalog/atlas/digital.json#L2562) · Parts I and J, parental consent and exceptions
 
 **Limit · 界線** Check service audience, age knowledge, exceptions and the effective version of the rule.
 
@@ -532,7 +532,7 @@ FTC · Law / 法規 · US · FTC compliance FAQ<br>[`digital-us-coppa`](../../ca
 
 **Which information is necessary for this particular disclosure?**<br>本次揭露需要哪些資訊？
 
-HHS · Law / 法規 · US · HHS rule summary<br>[`digital-us-hipaa-privacy`](../../catalog/atlas/digital.json#L2268) · Minimum necessary
+HHS · Law / 法規 · US · HHS rule summary<br>[`digital-us-hipaa-privacy`](../../catalog/atlas/digital.json#L2514) · Minimum necessary
 
 **Limit · 界線** Check covered roles, permitted use and exceptions to minimum necessary.
 
@@ -542,7 +542,7 @@ HHS · Law / 法規 · US · HHS rule summary<br>[`digital-us-hipaa-privacy`](..
 
 **How does the provider handle customer data at exit?**<br>服務終止時供應商如何處置客戶資料？
 
-ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 4(2), June 2024<br>[`digital-iso-iec-27018`](../../catalog/atlas/digital.json#L524) · Committee journal, search 27018
+ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 4(2), June 2024<br>[`digital-iso-iec-27018`](../../catalog/atlas/digital.json#L562) · Committee journal, search 27018
 
 **Limit · 界線** Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses.
 
@@ -552,7 +552,7 @@ ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 4(
 
 **Which notice version does this consent record reference?**<br>此同意紀錄對應哪版告知事項？
 
-ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 4(2), June 2024<br>[`digital-iso-iec-27560`](../../catalog/atlas/digital.json#L660) · Committee journal, search 27560
+ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 4(2), June 2024<br>[`digital-iso-iec-27560`](../../catalog/atlas/digital.json#L698) · Committee journal, search 27560
 
 **Limit · 界線** Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses.
 
@@ -562,7 +562,7 @@ ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 4(
 
 **Which privacy role applies to this processing activity?**<br>此處理活動適用哪種隱私管理角色？
 
-ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 2(2), 2022<br>[`digital-iso-iec-27701`](../../catalog/atlas/digital.json#L677) · Committee journal, search 27701
+ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 2(2), 2022<br>[`digital-iso-iec-27701`](../../catalog/atlas/digital.json#L715) · Committee journal, search 27701
 
 **Limit · 界線** Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses.
 
@@ -572,7 +572,7 @@ ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 2(
 
 **Which parties receive identifiable information in this workflow?**<br>此流程中哪些參與者會收到可識別個人身分的資訊？
 
-ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 4(2), June 2024<br>[`digital-iso-iec-29100`](../../catalog/atlas/digital.json#L694) · Committee journal, search 29100
+ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 4(2), June 2024<br>[`digital-iso-iec-29100`](../../catalog/atlas/digital.json#L732) · Committee journal, search 29100
 
 **Limit · 界線** Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses.
 
@@ -582,7 +582,7 @@ ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 4(
 
 **Which version of the notice did this user see?**<br>該使用者當時看見哪一版隱私告知？
 
-ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 4(2), June 2024<br>[`digital-iso-iec-29184`](../../catalog/atlas/digital.json#L711) · Committee journal, search 29184
+ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 4(2), June 2024<br>[`digital-iso-iec-29184`](../../catalog/atlas/digital.json#L749) · Committee journal, search 29184
 
 **Limit · 界線** Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses.
 
@@ -592,7 +592,7 @@ ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 4(
 
 **Which provisions were in force for this processing on the assessment date?**<br>評估當日這項處理活動適用哪些已生效條文？
 
-Information Regulator · Law / 法規 · South Africa · Act 4 · 2013<br>[`digital-za-popia`](../../catalog/atlas/digital.json#L2166) · Information Regulator, commencement notices and regulations
+Information Regulator · Law / 法規 · South Africa · Act 4 · 2013<br>[`digital-za-popia`](../../catalog/atlas/digital.json#L2412) · Information Regulator, commencement notices and regulations
 
 **Limit · 界線** Confirm conditions and commencement by provision. The index spans multiple dates.
 
@@ -602,7 +602,7 @@ Information Regulator · Law / 法規 · South Africa · Act 4 · 2013<br>[`digi
 
 **Which basis supports storing this personal information overseas?**<br>將這些個人資訊儲存於境外的依據為何？
 
-Korea Legislation Research Institute · Law / 法規 · South Korea · Act 19234 · 14 March 2023 snapshot<br>[`digital-kr-pipa`](../../catalog/atlas/digital.json#L1858) · Article 28-8, cross-border transfer
+Korea Legislation Research Institute · Law / 法規 · South Korea · Act 19234 · 14 March 2023 snapshot<br>[`digital-kr-pipa`](../../catalog/atlas/digital.json#L2104) · Article 28-8, cross-border transfer
 
 **Limit · 界線** Historical English text only. Check operative Korean amendments and commencement before use.
 
@@ -612,7 +612,7 @@ Korea Legislation Research Institute · Law / 法規 · South Korea · Act 19234
 
 **Which data processing risks should enter this privacy profile?**<br>此隱私風險概況應涵蓋哪些資料處理風險？
 
-NIST · Framework / 架構 · US · Publisher framework index<br>[`digital-nist-pf`](../../catalog/atlas/digital.json#L405) · Privacy Framework resources
+NIST · Framework / 架構 · US · Publisher framework index<br>[`digital-nist-pf`](../../catalog/atlas/digital.json#L443) · Privacy Framework resources
 
 **Limit · 界線** Select an adopted edition. A profile cannot supply a legal basis.
 
@@ -622,7 +622,7 @@ NIST · Framework / 架構 · US · Publisher framework index<br>[`digital-nist-
 
 **What records tie the disposal decision to these storage devices?**<br>哪些紀錄能將處置決定連結至這批儲存裝置？
 
-NIST · Guidance / 指引 · US · Rev. 2<br>[`digital-nist-800-88`](../../catalog/atlas/digital.json#L244) · Abstract, sanitization program
+NIST · Guidance / 指引 · US · Rev. 2<br>[`digital-nist-800-88`](../../catalog/atlas/digital.json#L282) · Abstract, sanitization program
 
 **Limit · 界線** Actual media, sensitivity and legal holds constrain disposition.
 
@@ -632,7 +632,7 @@ NIST · Guidance / 指引 · US · Rev. 2<br>[`digital-nist-800-88`](../../catal
 
 **Which basis supports this transfer outside Nigeria?**<br>這次從奈及利亞移轉至境外的依據為何？
 
-Nigeria Data Protection Commission · Law / 法規 · Nigeria · 2023<br>[`digital-ng-dpa`](../../catalog/atlas/digital.json#L2149) · Part VIII, sections 41–43
+Nigeria Data Protection Commission · Law / 法規 · Nigeria · 2023<br>[`digital-ng-dpa`](../../catalog/atlas/digital.json#L2395) · Part VIII, sections 41–43
 
 **Limit · 界線** Verify recipient protection and current Commission instruments for the chosen route.
 
@@ -642,7 +642,7 @@ Nigeria Data Protection Commission · Law / 法規 · Nigeria · 2023<br>[`digit
 
 **Which disclosures to overseas recipients require safeguards?**<br>哪些向海外接收者揭露資料的情形需要防護措施？
 
-OAIC · Law / 法規 · Australia · OAIC quick reference<br>[`digital-au-app`](../../catalog/atlas/digital.json#L1988) · APP 8 and APP 11
+OAIC · Law / 法規 · Australia · OAIC quick reference<br>[`digital-au-app`](../../catalog/atlas/digital.json#L2234) · APP 8 and APP 11
 
 **Limit · 界線** Check APP entity status, whether this is disclosure and any exception in the Act.
 
@@ -652,7 +652,7 @@ OAIC · Law / 法規 · Australia · OAIC quick reference<br>[`digital-au-app`](
 
 **Which PDPA obligations attach to this organization’s processing role?**<br>依該組織的處理角色，適用哪些個資保護義務？
 
-PDPC · Law / 法規 · Singapore · PDPC obligations index · 3 April 2023<br>[`digital-sg-pdpa`](../../catalog/atlas/digital.json#L1875) · Data Protection Obligations landing page
+PDPC · Law / 法規 · Singapore · PDPC obligations index · 3 April 2023<br>[`digital-sg-pdpa`](../../catalog/atlas/digital.json#L2121) · Data Protection Obligations landing page
 
 **Limit · 界線** Index only. Retrieve operative text and determine any exceptions or intermediary status separately.
 
@@ -662,7 +662,7 @@ PDPC · Law / 法規 · Singapore · PDPC obligations index · 3 April 2023<br>[
 
 **Does the proposed processing arise from a commercial transaction?**<br>擬議處理活動是否涉及商業交易？
 
-Personal Data Protection Commissioner · Law / 法規 · Malaysia · Act 709 · 2010 landing page<br>[`digital-my-pdpa`](../../catalog/atlas/digital.json#L1923) · Commercial transactions
+Personal Data Protection Commissioner · Law / 法規 · Malaysia · Act 709 · 2010 landing page<br>[`digital-my-pdpa`](../../catalog/atlas/digital.json#L2169) · Commercial transactions
 
 **Limit · 界線** Review later amendments, commencement orders and sector codes.
 
@@ -672,7 +672,7 @@ Personal Data Protection Commissioner · Law / 法規 · Malaysia · Act 709 · 
 
 **Which rule governs the planned disclosure to another business?**<br>擬向另一家企業提供資料時適用哪一項規範？
 
-Personal Information Protection Commission · Law / 法規 · Japan · PPC laws and policies index<br>[`digital-jp-appi`](../../catalog/atlas/digital.json#L1841) · APPI and related regulations
+Personal Information Protection Commission · Law / 法規 · Japan · PPC laws and policies index<br>[`digital-jp-appi`](../../catalog/atlas/digital.json#L2087) · APPI and related regulations
 
 **Limit · 界線** Confirm applicable amendment and exceptions in the Japanese legal text. Translations are reference material.
 
@@ -682,7 +682,7 @@ Personal Information Protection Commission · Law / 法規 · Japan · PPC laws 
 
 **How will the overseas recipient protect the disclosed information?**<br>海外接收者將如何保護所揭露的資訊？
 
-Privacy Commissioner · Law / 法規 · New Zealand · 2020 · Commissioner index<br>[`digital-nz-pa`](../../catalog/atlas/digital.json#L2005) · Principle 12, disclosure outside New Zealand
+Privacy Commissioner · Law / 法規 · New Zealand · 2020 · Commissioner index<br>[`digital-nz-pa`](../../catalog/atlas/digital.json#L2251) · Principle 12, disclosure outside New Zealand
 
 **Limit · 界線** Determine whether the transfer is a disclosure and whether an applicable code modifies the analysis.
 
@@ -692,7 +692,7 @@ Privacy Commissioner · Law / 法規 · New Zealand · 2020 · Commissioner inde
 
 **Which regime covers this entity’s transfer from the UAE?**<br>此機構從阿聯移轉資料適用哪一套制度？
 
-UAE Government · Law / 法規 · United Arab Emirates · Federal Decree Law 45 · 2021<br>[`digital-ae-pdpl`](../../catalog/atlas/digital.json#L2101) · UAE Government, personal data protection law
+UAE Government · Law / 法規 · United Arab Emirates · Federal Decree Law 45 · 2021<br>[`digital-ae-pdpl`](../../catalog/atlas/digital.json#L2347) · UAE Government, personal data protection law
 
 **Limit · 界線** Determine federal, free zone and sector exclusions before relying on this overview.
 
@@ -702,7 +702,7 @@ UAE Government · Law / 法規 · United Arab Emirates · Federal Decree Law 45 
 
 **Does a competent authority process the data for a law enforcement purpose?**<br>主管機關是否為執法目的處理資料？
 
-UK legislation · Law / 法規 · United Kingdom · 2018 c. 12 · legislation index<br>[`digital-uk-dpa`](../../catalog/atlas/digital.json#L2084) · Part 3, sections 29–31
+UK legislation · Law / 法規 · United Kingdom · 2018 c. 12 · legislation index<br>[`digital-uk-dpa`](../../catalog/atlas/digital.json#L2330) · Part 3, sections 29–31
 
 **Limit · 界線** Determine the applicable part and amendments before selecting controls.
 
@@ -712,7 +712,7 @@ UK legislation · Law / 法規 · United Kingdom · 2018 c. 12 · legislation in
 
 **Which distribution represents the reviewed dataset version?**<br>哪份散布資料對應已審查的資料集版本？
 
-W3C · Protocol / 議定書或規範 · Global · Version 3<br>[`digital-dcat`](../../catalog/atlas/digital.json#L1397) · Dataset and Distribution
+W3C · Protocol / 議定書或規範 · Global · Version 3<br>[`digital-dcat`](../../catalog/atlas/digital.json#L1643) · Dataset and Distribution
 
 **Limit · 界線** Confirm access terms and the actual delivered artifact.
 

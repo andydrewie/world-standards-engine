@@ -69,7 +69,7 @@ IAASB · Standard / 準則與標準 · Global · Periods beginning or as-at date
 
 **Which greenhouse gas statement did the provider verify or validate?**<br>服務機構查證或確證的是哪份溫室氣體聲明？
 
-ISO · Standard / 準則與標準 · Global · 2019<br>[`iso-14064-3-2019`](../../catalog/atlas/industry.json#L1180) · EVS · General information and Scope · ISO 14064-3:2019
+ISO · Standard / 準則與標準 · Global · 2019<br>[`iso-14064-3-2019`](../../catalog/atlas/industry.json#L1284) · EVS · General information and Scope · ISO 14064-3:2019
 
 **Limit · 界線** WSE evidence check based on the public scope only. Confirm the licensed edition and any additional programme rules. Matching a statement type does not establish verification quality or permission to rely.
 
@@ -86,7 +86,7 @@ ISO · Standard / 準則與標準 · Global · 2019<br>[`iso-14064-3-2019`](../.
 
 **Does the supplier declaration identify the exact object of conformity?**<br>供應商符合性聲明是否明確指認聲明對象？
 
-ISO/IEC · Standard / 準則與標準 · Global · 2004<br>[`iso-iec-17050-1-2004`](../../catalog/atlas/industry.json#L2072) · EVS · General information and Scope · ISO/IEC 17050-1:2004
+ISO/IEC · Standard / 準則與標準 · Global · 2004<br>[`iso-iec-17050-1-2004`](../../catalog/atlas/industry.json#L2176) · EVS · General information and Scope · ISO/IEC 17050-1:2004
 
 **Limit · 界線** WSE evidence check based on the public scope only. Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -444,7 +444,7 @@ These questions guide investigation. No WSE evidence check is attached.<br>以�
 
 **Which trust services categories were actually examined?**<br>實際查核涵蓋哪些信賴服務類別？
 
-AICPA · Framework / 架構 · US · 2017 · revised points of focus 2022<br>[`digital-trust-services`](../../catalog/atlas/digital.json#L1042) · Criteria resource, selected trust services categories
+AICPA · Framework / 架構 · US · 2017 · revised points of focus 2022<br>[`digital-trust-services`](../../catalog/atlas/digital.json#L1262) · Criteria resource, selected trust services categories
 
 **Limit · 界線** Verify the engagement criteria and applicable edition. Exposure drafts are separate.
 
@@ -454,7 +454,7 @@ AICPA · Framework / 架構 · US · 2017 · revised points of focus 2022<br>[`d
 
 **Which outsourced controls affect the user entity’s financial reporting?**<br>哪些委外控制措施影響使用單位的財務報導？
 
-AICPA · Framework / 架構 · US · AICPA ICFR resources<br>[`digital-soc-1`](../../catalog/atlas/digital.json#L1093) · SOC 1 for service organizations, ICFR
+AICPA · Framework / 架構 · US · AICPA ICFR resources<br>[`digital-soc-1`](../../catalog/atlas/digital.json#L1313) · SOC 1 for service organizations, ICFR
 
 **Limit · 界線** Inspect report restrictions, period and obligations assigned to the user entity.
 
@@ -464,7 +464,7 @@ AICPA · Framework / 架構 · US · AICPA ICFR resources<br>[`digital-soc-1`](.
 
 **Does the report cover the actual outsourced service for the period at issue?**<br>報告是否涵蓋指定期間實際委外的服務？
 
-AICPA · Framework / 架構 · US · AICPA SOC services catalog<br>[`digital-soc-2`](../../catalog/atlas/digital.json#L1059) · SOC 2 reporting guide listing
+AICPA · Framework / 架構 · US · AICPA SOC services catalog<br>[`digital-soc-2`](../../catalog/atlas/digital.json#L1279) · SOC 2 reporting guide listing
 
 **Limit · 界線** Review report type, intended users, subservice exclusions and complementary controls.
 
@@ -474,7 +474,7 @@ AICPA · Framework / 架構 · US · AICPA SOC services catalog<br>[`digital-soc
 
 **Which distribution facilities fall within the examined system?**<br>哪些配送設施屬於受查系統？
 
-AICPA · Framework / 架構 · US · AICPA SOC services catalog<br>[`digital-soc-supply`](../../catalog/atlas/digital.json#L1076) · SOC for Supply Chain guide listing
+AICPA · Framework / 架構 · US · AICPA SOC services catalog<br>[`digital-soc-supply`](../../catalog/atlas/digital.json#L1296) · SOC for Supply Chain guide listing
 
 **Limit · 界線** Check the restricted engagement report and exact system boundary.
 
@@ -1004,7 +1004,7 @@ IESBA · Standard / 準則與標準 · Global · Volume 2, December 2026 transit
 
 **Which laboratory result corresponds to the sample on the declaration?**<br>哪筆實驗室結果對應聲明所列的樣本？
 
-IPC / Global Electronics Association · Standard / 準則與標準 · Global · Am 1 5/18<br>[`ipc-1753`](../../catalog/atlas/industry.json#L3528) · IPC Standards Revision Table · IPC-1753
+IPC / Global Electronics Association · Standard / 準則與標準 · Global · Am 1 5/18<br>[`ipc-1753`](../../catalog/atlas/industry.json#L3632) · IPC Standards Revision Table · IPC-1753
 
 **Limit · 界線** Publisher revision table only. Obtain the specified edition, amendments, applicable class and customer acceptance terms.
 
@@ -1014,7 +1014,7 @@ IPC / Global Electronics Association · Standard / 準則與標準 · Global · 
 
 **Which parts of the environmental report are within the assurance engagement?**<br>環境報告中哪些部分在確信委任範圍內？
 
-ISO · Standard / 準則與標準 · Global · 2020<br>[`iso-14016-2020`](../../catalog/atlas/industry.json#L1296) · EVS · General information and Scope · ISO 14016:2020
+ISO · Standard / 準則與標準 · Global · 2020<br>[`iso-14016-2020`](../../catalog/atlas/industry.json#L1400) · EVS · General information and Scope · ISO 14016:2020
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -1024,7 +1024,7 @@ ISO · Standard / 準則與標準 · Global · 2020<br>[`iso-14016-2020`](../../
 
 **What demonstrates the provider’s competence for environmental verification?**<br>哪些資料能證明服務機構具備環境資訊查證能力？
 
-ISO · Standard / 準則與標準 · Global · 2020<br>[`iso-14065-2020`](../../catalog/atlas/industry.json#L1245) · EVS · General information and Scope · ISO 14065:2020
+ISO · Standard / 準則與標準 · Global · 2020<br>[`iso-14065-2020`](../../catalog/atlas/industry.json#L1349) · EVS · General information and Scope · ISO 14065:2020
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -1034,7 +1034,7 @@ ISO · Standard / 準則與標準 · Global · 2020<br>[`iso-14065-2020`](../../
 
 **What experience does the assigned verification team have with this industrial process?**<br>受指派的查證團隊具備哪些相關製程經驗？
 
-ISO · Standard / 準則與標準 · Global · 2023<br>[`iso-14066-2023`](../../catalog/atlas/industry.json#L1262) · EVS · General information and Scope · ISO 14066:2023
+ISO · Standard / 準則與標準 · Global · 2023<br>[`iso-14066-2023`](../../catalog/atlas/industry.json#L1366) · EVS · General information and Scope · ISO 14066:2023
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -1054,7 +1054,7 @@ ISO · Standard / 準則與標準 · Global · 2026<br>[`iso-19011-2026`](../../
 
 **What demonstrates the inspection body's competence for this inspection?**<br>哪些資料能證明檢驗機構具備此次檢驗能力？
 
-ISO/IEC · Standard / 準則與標準 · Global · 2026 (corrected 2026-06)<br>[`iso-iec-17020-2026`](../../catalog/atlas/industry.json#L2021) · EVS · General information and Scope · ISO/IEC 17020:2026
+ISO/IEC · Standard / 準則與標準 · Global · 2026 (corrected 2026-06)<br>[`iso-iec-17020-2026`](../../catalog/atlas/industry.json#L2125) · EVS · General information and Scope · ISO/IEC 17020:2026
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -1064,7 +1064,7 @@ ISO/IEC · Standard / 準則與標準 · Global · 2026 (corrected 2026-06)<br>[
 
 **Which management systems can this certification body audit and certify?**<br>此驗證機構可以稽核及驗證哪些管理系統？
 
-ISO/IEC · Standard / 準則與標準 · Global · 2015<br>[`iso-iec-17021-1-2015`](../../catalog/atlas/industry.json#L2038) · EVS · General information and Scope · ISO/IEC 17021-1:2015
+ISO/IEC · Standard / 準則與標準 · Global · 2015<br>[`iso-iec-17021-1-2015`](../../catalog/atlas/industry.json#L2142) · EVS · General information and Scope · ISO/IEC 17021-1:2015
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -1074,7 +1074,7 @@ ISO/IEC · Standard / 準則與標準 · Global · 2015<br>[`iso-iec-17021-1-201
 
 **Is the specific test method within the laboratory’s accredited scope?**<br>這項測試方法是否在實驗室認可範圍內？
 
-ISO/IEC · Standard / 準則與標準 · Global · 2017<br>[`iso-iec-17025-2017`](../../catalog/atlas/industry.json#L2004) · EVS · General information and Scope · ISO/IEC 17025:2017
+ISO/IEC · Standard / 準則與標準 · Global · 2017<br>[`iso-iec-17025-2017`](../../catalog/atlas/industry.json#L2108) · EVS · General information and Scope · ISO/IEC 17025:2017
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -1084,7 +1084,7 @@ ISO/IEC · Standard / 準則與標準 · Global · 2017<br>[`iso-iec-17025-2017`
 
 **Does the validation or verification body operate within the relevant programme?**<br>確證或查證機構是否在相關方案範圍內執業？
 
-ISO/IEC · Standard / 準則與標準 · Global · 2019<br>[`iso-iec-17029-2019`](../../catalog/atlas/industry.json#L1279) · EVS · General information and Scope · ISO/IEC 17029:2019
+ISO/IEC · Standard / 準則與標準 · Global · 2019<br>[`iso-iec-17029-2019`](../../catalog/atlas/industry.json#L1383) · EVS · General information and Scope · ISO/IEC 17029:2019
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -1094,7 +1094,7 @@ ISO/IEC · Standard / 準則與標準 · Global · 2019<br>[`iso-iec-17029-2019`
 
 **Which technical records support the supplier declaration?**<br>哪些技術紀錄支持供應商符合性聲明？
 
-ISO/IEC · Standard / 準則與標準 · Global · 2004<br>[`iso-iec-17050-2-2004`](../../catalog/atlas/industry.json#L2103) · EVS · General information and Scope · ISO/IEC 17050-2:2004
+ISO/IEC · Standard / 準則與標準 · Global · 2004<br>[`iso-iec-17050-2-2004`](../../catalog/atlas/industry.json#L2207) · EVS · General information and Scope · ISO/IEC 17050-2:2004
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -1104,7 +1104,7 @@ ISO/IEC · Standard / 準則與標準 · Global · 2004<br>[`iso-iec-17050-2-200
 
 **Which product certification scheme covers this variant?**<br>哪個產品驗證方案涵蓋此衍生型號？
 
-ISO/IEC · Standard / 準則與標準 · Global · 2012<br>[`iso-iec-17065-2012`](../../catalog/atlas/industry.json#L2055) · EVS · General information and Scope · ISO/IEC 17065:2012
+ISO/IEC · Standard / 準則與標準 · Global · 2012<br>[`iso-iec-17065-2012`](../../catalog/atlas/industry.json#L2159) · EVS · General information and Scope · ISO/IEC 17065:2012
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -1114,7 +1114,7 @@ ISO/IEC · Standard / 準則與標準 · Global · 2012<br>[`iso-iec-17065-2012`
 
 **Which assessment result refers to the selected implementation?**<br>哪一項評估結果對應指定的控制實作？
 
-NIST · Protocol / 議定書或規範 · US · Layers and Models index<br>[`digital-nist-oscal`](../../catalog/atlas/digital.json#L422) · Control, implementation and assessment layers
+NIST · Protocol / 議定書或規範 · US · Layers and Models index<br>[`digital-nist-oscal`](../../catalog/atlas/digital.json#L460) · Control, implementation and assessment layers
 
 **Limit · 界線** Bind a specific model version. Schema validity cannot establish control operation.
 
@@ -1244,7 +1244,7 @@ The IIA · Standard / 準則與標準 · Global · 2024 edition<br>[`iia-gias`](
 
 **Which prior record contributed to this revised assertion?**<br>修正後的聲明源自哪筆先前紀錄？
 
-W3C · Protocol / 議定書或規範 · Global · 2013<br>[`digital-prov-dm`](../../catalog/atlas/digital.json#L1380) · Derivations and revisions
+W3C · Protocol / 議定書或規範 · Global · 2013<br>[`digital-prov-dm`](../../catalog/atlas/digital.json#L1626) · Derivations and revisions
 
 **Limit · 界線** A recorded lineage link cannot authenticate a source.
 
@@ -1254,7 +1254,7 @@ W3C · Protocol / 議定書或規範 · Global · 2013<br>[`digital-prov-dm`](..
 
 **Which issuer made this claim about the named subject?**<br>哪個發行者對所指主體作出此聲明？
 
-W3C · Protocol / 議定書或規範 · Global · 2.0<br>[`digital-vc`](../../catalog/atlas/digital.json#L1414) · Issuer, credential subject and credential status
+W3C · Protocol / 議定書或規範 · Global · 2.0<br>[`digital-vc`](../../catalog/atlas/digital.json#L1660) · Issuer, credential subject and credential status
 
 **Limit · 界線** Check issuer authority, status and reliance rules independently.
 

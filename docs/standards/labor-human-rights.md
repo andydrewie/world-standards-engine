@@ -27,7 +27,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 
 **What risks did the reporting entity find and how does it assess its response?**<br>申報實體發現哪些風險，又如何評估因應成效？
 
-Australian Parliament · Law / 法規 · Australia · Compilation of 7 November 2024<br>[`au-modern-slavery`](../../catalog/atlas/institutional.json#L2584) · Section 16(1)(c)–(f)
+Australian Parliament · Law / 法規 · Australia · Compilation of 7 November 2024<br>[`au-modern-slavery`](../../catalog/atlas/institutional.json#L2636) · Section 16(1)(c)–(f)
 
 **Limit · 界線** Verify reporting entity, coverage of owned or controlled entities, reporting period and later amendments.
 
@@ -145,7 +145,7 @@ GRI · Standard / 準則與標準 · Global · 2016<br>[`gri-414`](../../catalog
 
 **What evidence covers workers’ rights across directly employed and contracted staff?**<br>哪些證據涵蓋直接聘僱與承攬人員的勞動權益？
 
-ILO · Framework / 架構 · Global · 1998, amended 2022<br>[`ilo-declaration`](../../catalog/atlas/institutional.json#L2224) · Five categories of fundamental rights at work
+ILO · Framework / 架構 · Global · 1998, amended 2022<br>[`ilo-declaration`](../../catalog/atlas/institutional.json#L2276) · Five categories of fundamental rights at work
 
 **Limit · 界線** Member-state commitments. These WSE prompts illustrate evidence for the principles. Verify local law, ratifications and contract coverage.
 
@@ -230,7 +230,7 @@ Responsible Business Alliance · Standard / 準則與標準 · Global · Version
 
 **Were operator and maintenance tasks considered in the ergonomic review?**<br>人因工程審查是否納入操作與維修工作？
 
-SEMI · Standard / 準則與標準 · Global · SEMI S8-0218<br>[`semi-s8`](../../catalog/atlas/industry.json#L2321) · SEMI Store · SEMI S8 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI S8-0218<br>[`semi-s8`](../../catalog/atlas/industry.json#L2425) · SEMI Store · SEMI S8 · Revision and Abstract
 
 **Limit · 界線** WSE evidence check based on the public scope only. Check the licensed revision named in the order and the actual equipment or fab boundary. Store status alone cannot establish customer acceptance.
 
@@ -285,7 +285,7 @@ UK Parliament · Law / 法規 · Great Britain · 2010 c. 15 · provision observ
 
 **Who approved and signed the annual slavery and human trafficking statement?**<br>誰核准並簽署年度奴役與人口販運聲明？
 
-UK Parliament · Law / 法規 · UK · 2015 Act, section observed 14 December 2026<br>[`uk-modern-slavery`](../../catalog/atlas/institutional.json#L2541) · Section 54(6)(a)
+UK Parliament · Law / 法規 · UK · 2015 Act, section observed 14 December 2026<br>[`uk-modern-slavery`](../../catalog/atlas/institutional.json#L2593) · Section 54(6)(a)
 
 **Limit · 界線** Checks cover an in-scope body corporate other than an LLP. Establish scope, turnover threshold and entity form separately.
 
@@ -471,7 +471,7 @@ GRI · Standard / 準則與標準 · Global · 2016<br>[`gri-413`](../../catalog
 
 **Which contractor workers have access to a grievance process?**<br>哪些承攬商勞工可使用申訴機制？
 
-IFC · Standard / 準則與標準 · Global · 2012 Performance Standards<br>[`ifc-ps2`](../../catalog/atlas/institutional.json#L2422) · PS2, Workers and contracted labour
+IFC · Standard / 準則與標準 · Global · 2012 Performance Standards<br>[`ifc-ps2`](../../catalog/atlas/institutional.json#L2474) · PS2, Workers and contracted labour
 
 **Limit · 界線** Check financing terms, project perimeter and the applicable IFC standard. Local permits and consents require separate review.
 
@@ -481,7 +481,7 @@ IFC · Standard / 準則與標準 · Global · 2012 Performance Standards<br>[`i
 
 **Whose livelihood could be affected by the project’s land acquisition?**<br>專案用地取得可能影響哪些人的生計？
 
-IFC · Standard / 準則與標準 · Global · 2012 Performance Standards<br>[`ifc-ps5`](../../catalog/atlas/institutional.json#L2473) · PS5, Displacement and livelihoods
+IFC · Standard / 準則與標準 · Global · 2012 Performance Standards<br>[`ifc-ps5`](../../catalog/atlas/institutional.json#L2525) · PS5, Displacement and livelihoods
 
 **Limit · 界線** Check financing terms, project perimeter and the applicable IFC standard. Local permits and consents require separate review.
 
@@ -491,7 +491,7 @@ IFC · Standard / 準則與標準 · Global · 2012 Performance Standards<br>[`i
 
 **Which affected peoples must be engaged before deciding on the location?**<br>決定地點前應與哪些受影響的原住民族溝通？
 
-IFC · Standard / 準則與標準 · Global · 2012 Performance Standards<br>[`ifc-ps7`](../../catalog/atlas/institutional.json#L2507) · PS7, Impacts on Indigenous Peoples
+IFC · Standard / 準則與標準 · Global · 2012 Performance Standards<br>[`ifc-ps7`](../../catalog/atlas/institutional.json#L2559) · PS7, Impacts on Indigenous Peoples
 
 **Limit · 界線** Check financing terms, project perimeter and the applicable IFC standard. Local permits and consents require separate review.
 
@@ -501,7 +501,7 @@ IFC · Standard / 準則與標準 · Global · 2012 Performance Standards<br>[`i
 
 **Which social responsibility expectations were communicated to this manufacturer?**<br>已向此製造商傳達哪些社會責任要求？
 
-IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev. A 11/21<br>[`ipc-1401`](../../catalog/atlas/industry.json#L3477) · IPC Standards Revision Table · IPC-1401
+IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev. A 11/21<br>[`ipc-1401`](../../catalog/atlas/industry.json#L3581) · IPC Standards Revision Table · IPC-1401
 
 **Limit · 界線** Publisher revision table only. Obtain the specified edition, amendments, applicable class and customer acceptance terms.
 
@@ -511,7 +511,7 @@ IPC / Global Electronics Association · Standard / 準則與標準 · Global · 
 
 **How were affected communities included when evaluating the expansion?**<br>評估擴廠時如何納入受影響社區的意見？
 
-ISO · Standard / 準則與標準 · Global · 2010<br>[`iso-26000-2010`](../../catalog/atlas/industry.json#L931) · EVS · General information and Scope · ISO 26000:2010
+ISO · Standard / 準則與標準 · Global · 2010<br>[`iso-26000-2010`](../../catalog/atlas/industry.json#L1035) · EVS · General information and Scope · ISO 26000:2010
 
 **Limit · 界線** Guidance on social responsibility. Do not present a review against this guidance as ISO certification.
 
@@ -521,7 +521,7 @@ ISO · Standard / 準則與標準 · Global · 2010<br>[`iso-26000-2010`](../../
 
 **Does the site risk assessment include contractors on this task?**<br>廠區風險評估是否納入執行本作業的承攬人員？
 
-ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-45001-2018`](../../catalog/atlas/industry.json#L948) · EVS · General information and Scope · ISO 45001:2018
+ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-45001-2018`](../../catalog/atlas/industry.json#L1052) · EVS · General information and Scope · ISO 45001:2018
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -531,7 +531,7 @@ ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-45001-2018`](../../
 
 **How does the new shift pattern affect psychosocial risks?**<br>新輪班模式如何影響職場心理社會風險？
 
-ISO · Standard / 準則與標準 · Global · 2021<br>[`iso-45003-2021`](../../catalog/atlas/industry.json#L965) · EVS · General information and Scope · ISO 45003:2021
+ISO · Standard / 準則與標準 · Global · 2021<br>[`iso-45003-2021`](../../catalog/atlas/industry.json#L1069) · EVS · General information and Scope · ISO 45003:2021
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -541,7 +541,7 @@ ISO · Standard / 準則與標準 · Global · 2021<br>[`iso-45003-2021`](../../
 
 **How will the team check whether corrective actions reached affected workers?**<br>團隊如何確認改善措施實際惠及受影響的勞工？
 
-OECD · Guidance / 指引 · Global · 2018<br>[`oecd-rbc`](../../catalog/atlas/institutional.json#L2354) · Due diligence process, tracking results and remediation
+OECD · Guidance / 指引 · Global · 2018<br>[`oecd-rbc`](../../catalog/atlas/institutional.json#L2406) · Due diligence process, tracking results and remediation
 
 **Limit · 界線** Cross-sector guidance. Assess severity, involvement and engagement with affected people.
 
@@ -551,7 +551,7 @@ OECD · Guidance / 指引 · Global · 2018<br>[`oecd-rbc`](../../catalog/atlas/
 
 **Which effects of relocating production need due diligence beyond the group boundary?**<br>遷廠帶來的哪些影響須在集團範圍外進行盡職調查？
 
-OECD · Guidance / 指引 · Global · 8 June 2023<br>[`oecd-mne`](../../catalog/atlas/institutional.json#L2337) · Chapters IV–VII, X and XI
+OECD · Guidance / 指引 · Global · 8 June 2023<br>[`oecd-mne`](../../catalog/atlas/institutional.json#L2389) · Chapters IV–VII, X and XI
 
 **Limit · 界線** Government recommendations. Confirm applicable local rules and any contractual incorporation.
 
@@ -561,7 +561,7 @@ OECD · Guidance / 指引 · Global · 8 June 2023<br>[`oecd-mne`](../../catalog
 
 **Who investigates harm linked to this supplier and provides access to remedy?**<br>誰調查與該供應商有關的侵害並提供救濟途徑？
 
-OHCHR · Framework / 架構 · Global · 2011, HR/PUB/11/04<br>[`un-guiding-principles`](../../catalog/atlas/institutional.json#L2303) · Principles 17, 22 and 31
+OHCHR · Framework / 架構 · Global · 2011, HR/PUB/11/04<br>[`un-guiding-principles`](../../catalog/atlas/institutional.json#L2355) · Principles 17, 22 and 31
 
 **Limit · 界線** Publisher record. Check the text, the company’s connection to harm and separate domestic duties.
 
@@ -571,7 +571,7 @@ OHCHR · Framework / 架構 · Global · 2011, HR/PUB/11/04<br>[`un-guiding-prin
 
 **Which human rights, labour, environmental or integrity risks remain unaddressed in the supply agreement?**<br>供應合約仍未處理哪些人權、勞動、環境或誠信風險？
 
-UN Global Compact · Framework / 架構 · Global · Principles index observed 14 December 2026<br>[`un-global-compact`](../../catalog/atlas/institutional.json#L2320) · Principles 1–10
+UN Global Compact · Framework / 架構 · Global · Principles index observed 14 December 2026<br>[`un-global-compact`](../../catalog/atlas/institutional.json#L2372) · Principles 1–10
 
 **Limit · 界線** Voluntary principles. Participation alone cannot substantiate a supplier’s conduct.
 

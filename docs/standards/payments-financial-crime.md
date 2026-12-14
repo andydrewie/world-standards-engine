@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（10）](#checks) · [Reference only · 僅供查閱（35）](#references) · [Registered rules · 已登錄規則（0）](#rules)
+[Evidence checks · 可查核來源（19）](#checks) · [Reference only · 僅供查閱（34）](#references) · [Registered rules · 已登錄規則（0）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[Basel DIS10](#wse-basel-dis10) · [Basel LCR20](#wse-basel-lcr20) · [BCBS 239](#wse-bcbs-239) · [FinCEN CDD Rule](#wse-fincen-cdd) · [Bribery Act 2010 s.8](#wse-uk-bribery-associates) · [Economic Crime and Corporate Transparency Act 2023 s.201](#wse-uk-eccta-size) · [Economic Crime and Corporate Transparency Act 2023 s.202](#wse-uk-eccta-parent) · [Money Laundering Regulations 2017 reg. 27](#wse-uk-mlr-27) · [Money Laundering Regulations 2017 reg. 28](#wse-uk-mlr-28) · [Money Laundering Regulations 2017 reg. 40](#wse-uk-mlr-40)
+[Basel DIS10](#wse-basel-dis10) · [Basel LCR20](#wse-basel-lcr20) · [BCBS 239](#wse-bcbs-239) · [EBA payment institutions register](#wse-eu-eba-payment-register) · [EU PSD2](#wse-eu-psd2-permissions) · [FATF beneficial ownership guidance](#wse-fatf-legal-persons) · [FATF legal arrangements guidance](#wse-fatf-legal-arrangements) · [FCA Financial Services Register](#wse-uk-fca-register) · [FBI payment fraud guidance](#wse-fbi-bec) · [FinCEN CDD Rule](#wse-fincen-cdd) · [UK Payment Services Regulations 2017](#wse-uk-psr-payment-services) · [Bribery Act 2010 s.8](#wse-uk-bribery-associates) · [Economic Crime and Corporate Transparency Act 2023 s.201](#wse-uk-eccta-size) · [Economic Crime and Corporate Transparency Act 2023 s.202](#wse-uk-eccta-parent) · [Money Laundering Regulations 2017 reg. 27](#wse-uk-mlr-27) · [Money Laundering Regulations 2017 reg. 28](#wse-uk-mlr-28) · [Money Laundering Regulations 2017 reg. 40](#wse-uk-mlr-40) · [FinCEN · money transmission](#wse-fincen-money-transmitter) · [FinCEN · MSB registration](#wse-fincen-msb-registration)
 
 </details>
 
@@ -27,7 +27,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 
 **Which disclosures explain the bank’s reported risk profile?**<br>哪些揭露說明該銀行陳報的風險概況？
 
-BCBS · Standard / 準則與標準 · Global · Basel Framework chapter published 2024-07-17, in force from 2026-01-01<br>[`basel-dis10`](../../catalog/atlas/institutional.json#L2082) · DIS10.1 and 10.11
+BCBS · Standard / 準則與標準 · Global · Basel Framework chapter published 2024-07-17, in force from 2026-01-01<br>[`basel-dis10`](../../catalog/atlas/institutional.json#L2108) · DIS10.1 and 10.11
 
 **Limit · 界線** Bank prudential standard. Select the effective chapter and domestic implementation for the date and consolidation perimeter.
 
@@ -46,7 +46,7 @@ BCBS · Standard / 準則與標準 · Global · Basel Framework chapter publishe
 
 **Which liquid assets are available against stressed cash outflows?**<br>哪些流動資產可因應壓力情境下的現金流出？
 
-BCBS · Standard / 準則與標準 · Global · Basel Framework chapter published 2022-12-08, in force from 2019-12-15<br>[`basel-lcr20`](../../catalog/atlas/institutional.json#L2017) · LCR20.1–20.2
+BCBS · Standard / 準則與標準 · Global · Basel Framework chapter published 2022-12-08, in force from 2019-12-15<br>[`basel-lcr20`](../../catalog/atlas/institutional.json#L2043) · LCR20.1–20.2
 
 **Limit · 界線** Bank prudential standard. Select the effective chapter and domestic implementation for the date and consolidation perimeter.
 
@@ -63,7 +63,7 @@ BCBS · Standard / 準則與標準 · Global · Basel Framework chapter publishe
 
 **Can the bank reconcile a group exposure total to subsidiary positions under stress?**<br>壓力情境下銀行能否將集團暴險總額核對至子公司部位？
 
-BCBS · Standard / 準則與標準 · Global · BCBS 239 (2013), consolidated SRP36 issued 15 December 2019<br>[`bcbs-239`](../../catalog/atlas/institutional.json#L2142) · SRP36, adaptability of risk data and accuracy of reports
+BCBS · Standard / 準則與標準 · Global · BCBS 239 (2013), consolidated SRP36 issued 15 December 2019<br>[`bcbs-239`](../../catalog/atlas/institutional.json#L2168) · SRP36, adaptability of risk data and accuracy of reports
 
 **Limit · 界線** Confirm bank designation, supervisory perimeter and current implementation.
 
@@ -74,13 +74,127 @@ BCBS · Standard / 準則與標準 · Global · BCBS 239 (2013), consolidated SR
 
 </details>
 
+<a name="wse-eu-eba-payment-register"></a>
+
+### [EBA payment institutions register](https://www.eba.europa.eu/risk-and-data-analysis/data/registers/payment-institutions-register) · Register of payment and electronic money institutions under PSD2
+
+**Can the payment firm’s EBA listing be reconciled with the responsible national authority’s records?**<br>支付業者在歐洲銀行管理局（EBA）的登錄資料，能否與權責國家主管機關的紀錄核對一致？
+
+European Banking Authority · Guidance / 指引 · EU · EBA register guidance observed 14 December 2026<br>[`eu-eba-payment-register`](../../catalog/atlas/payments.json#L146) · Register scope, national competent authorities, disclaimer and national registers
+
+**Limit · 界線** The central register confers no legal rights. Inclusion or omission alone cannot establish permission. Check the relevant national authority and any other register appropriate to the provider type. No live lookup or transfer approval is implied.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Do the entity identifier and listed role match the contracting firm’s role in the proposed transaction?**<br>業者識別碼及登記身分是否與簽約方在擬議交易中的角色相符？<br>Evidence · 佐證 — Timestamped EBA search, national identifier, contracting party and principal or branch relationship where relevant<br>附時間戳記的 EBA 查詢結果、國內識別碼、簽約方及適用的委託或分支機構關係<br>`eu-eba-payment-register.capacity` · EBA register · listed categories of institutions, exempt providers, agents and EEA branches
+
+- **Has the reviewer checked the national record for the service date and resolved any missing or conflicting entries?**<br>審查人員是否已核對服務日適用的國家登記紀錄，並釐清缺漏或不一致之處？<br>Evidence · 佐證 — Dated national record and source comparison, with authority clarification for unresolved scope, status or timing<br>附日期的國家登記紀錄及來源比對表，範圍、資格或時間如有疑義，附主管機關的釐清文件<br>`eu-eba-payment-register.national-record` · EBA register · national authorities and disclaimer on legal effect
+
+</details>
+
+<a name="wse-eu-psd2-permissions"></a>
+
+### [EU PSD2](https://publications.europa.eu/resource/cellar/dd85ef2e-a953-11e5-b528-01aa75ed71a1.0006.01/DOC_1) · Directive (EU) 2015/2366 on payment services in the internal market
+
+**Can the payment institution offer this service in a second EU Member State through the proposed channel?**<br>該支付機構能否透過擬議管道在另一個歐盟會員國提供這項服務？
+
+European Parliament and Council · Law / 法規 · EU · OJ L 337, 23 December 2015 · original published text<br>[`eu-psd2-permissions`](../../catalog/atlas/payments.json#L103) · Articles 11, 14, 28 and 32 · payment institutions, registration and cross-border provision
+
+**Limit · 界線** Check subsequent amendments, applicable national law and the provider category on the service date. Article 28 concerns authorised payment institutions. A foreign affiliate or a payment crossing a border alone does not establish passport rights.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the home authority record identify the legal entity as an authorised payment institution for this service, distinct from an exempt registration?**<br>母國主管機關的紀錄是否顯示該法人就這項服務取得支付機構許可，並與豁免登記有所區分？<br>Evidence · 佐證 — Home register extract showing entity identifier, category, covered services and any withdrawal effective on the service date<br>母國登記摘錄，載明法人識別碼、類別、許可服務及服務日已生效的撤銷紀錄<br>`eu-psd2-permissions.home-status` · Articles 11(1), 14(1)–(3) and 32(3)
+
+- **Does the cross-border file cover the host Member State, service and delivery route by the proposed start date?**<br>跨境服務文件是否在預定開始日前涵蓋目的會員國、服務項目及提供方式？<br>Evidence · 佐證 — Home authority notification and decision, plus agent or branch registration and commencement details where applicable<br>向母國主管機關提交的通知及其決定，另於適用時附代理人或分支機構登記與開始營業資料<br>`eu-psd2-permissions.host-route` · Article 28(1)–(3) · establishment or freedom to provide services
+
+</details>
+
+<a name="wse-fatf-legal-persons"></a>
+
+### [FATF beneficial ownership guidance](https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Guidance-Beneficial-Ownership-Legal-Persons.html) · Beneficial ownership of legal persons
+
+**Which independent record corroborates the company’s ownership information?**<br>何種獨立紀錄可佐證公司的所有權資料？
+
+FATF · Guidance / 指引 · Global · 2023<br>[`fatf-legal-persons`](../../catalog/atlas/institutional.json#L1765) · Recommendation 24 guidance, multi-pronged approach
+
+**Limit · 界線** Guidance for implementing Recommendation 24. Check applicable local law and lawful access. A registry entry alone cannot authenticate ownership. Incorporation abroad alone does not establish heightened risk. Use redacted references.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the ownership record trace this company through any intermediaries to the individuals who ultimately own or control it?**<br>所有權紀錄能否經由各層中間實體追溯至最終擁有或控制該公司的自然人？<br>Evidence · 佐證 — Dated ownership and control chart with references to each link across jurisdictions and any gaps.<br>載明日期的所有權及控制關係圖，標示各司法管轄區的逐層佐證索引及缺口。<br>`fatf-legal-persons.ownership-chain` · Recommendation 24 guidance summary · current ownership information and foreign companies
+
+- **Does an independent source corroborate the company’s beneficial ownership declaration?**<br>是否有獨立來源可佐證公司申報的實質受益人資料？<br>Evidence · 佐證 — Redacted references to the declaration and an independent record, with any discrepancies reconciled.<br>經遮蔽的申報及獨立紀錄索引，以及差異核對結果。<br>`fatf-legal-persons.independent-record` · Recommendation 24 guidance summary · multi-pronged approach to information sources
+
+</details>
+
+<a name="wse-fatf-legal-arrangements"></a>
+
+### [FATF legal arrangements guidance](https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Guidance-Beneficial-Ownership-Transparency-Legal-Arrangements.html) · Beneficial ownership and transparency of legal arrangements
+
+**If a trust sits in the ownership chain, who ultimately controls it?**<br>若所有權鏈中有信託，誰擁有最終控制權？
+
+FATF · Guidance / 指引 · Global · 11 March 2024 · Recommendation 25 guidance<br>[`fatf-legal-arrangements`](../../catalog/atlas/counterparty.json#L91) · FATF publication summary · express trusts, similar legal arrangements and international cooperation
+
+**Limit · 界線** Check local implementation, the role of the reviewer and lawful access to information in each jurisdiction. The guidance concerns trusts and similar arrangements. For companies, consult Recommendation 24 separately. Use redacted evidence references.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Has the reviewer identified the trust, its place in the chain and the jurisdictions involved?**<br>審查人是否已確認信託、其在所有權鏈中的位置及涉及的司法管轄區？<br>Evidence · 佐證 — Restricted file reference for the trust instrument, current roles and links to the contracting party.<br>限權檔案索引，涵蓋信託文件、現任各方及其與締約方的關係。<br>`fatf-legal-arrangements.trust-scope` · FATF summary · trusts, similar arrangements and cross-border cooperation
+
+- **Does the verification cover the current beneficial owners of this trust under the applicable rules?**<br>依適用規定，核實範圍是否涵蓋此信託目前的實質受益人？<br>Evidence · 佐證 — Dated verification reference covering required parties, relevant amendments and any unresolved discrepancies.<br>註明日期的核實紀錄索引，涵蓋應查核的各方、相關修訂及未釐清差異。<br>`fatf-legal-arrangements.trust-owners` · FATF summary · current beneficial ownership information and verification
+
+</details>
+
+<a name="wse-uk-fca-register"></a>
+
+### [FCA Financial Services Register](https://www.fca.org.uk/firms/financial-services-register) · Financial Services Register
+
+**Is the intermediary the firm named on the UK register, and does its permission cover this service?**<br>這家中介機構是否就是英國登記資料所列的業者？其許可是否涵蓋這項服務？
+
+FCA · Guidance / 指引 · UK · FCA register guidance updated 19 November 2026 · observed 14 December 2026<br>[`uk-fca-register`](../../catalog/atlas/payments.json#L60) · Using the Financial Services Register · current and historical records, unauthorised firms and clone warnings
+
+**Limit · 界線** A register can list former firms and warnings. A matching number alone cannot authenticate the contact, prove ownership of the receiving account or authorise a specific transfer. Recheck status at the service date.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Do the provider’s legal name, reference number and contact details match an independent FCA lookup?**<br>提供者的法定名稱、業者參考編號及聯絡資料，是否與自行向英國金融行為監管局（FCA）查得的資料相符？<br>Evidence · 佐證 — Dated independent FCA lookup, contracting entity details and confirmation through an independently sourced contact<br>附日期的 FCA 獨立查詢結果、簽約主體資料及透過獨立來源取得的聯絡方式所做的確認紀錄<br>`uk-fca-register.identity` · FCA register · Unauthorised firms and FCA clone firm guidance · How clone firms work and Step 4
+
+- **Did the named provider have permission for this specific UK activity on the proposed service date?**<br>指定的提供者在預定服務日是否獲准於英國從事這項特定業務？<br>Evidence · 佐證 — Dated provider record matching the service, effective dates, territorial limits, restrictions and any later changes<br>附日期的提供者登記紀錄，核對服務項目、生效期間、地域範圍、限制及後續異動<br>`uk-fca-register.permissions` · FCA register · Using the Financial Services Register and FCA guidance on checking permission and historical records
+
+</details>
+
+<a name="wse-fbi-bec"></a>
+
+### [FBI payment fraud guidance](https://www.fbi.gov/how-we-can-help-you/common-frauds-and-scams/business-email-compromise) · Business email compromise and changes to payment instructions
+
+**The supplier sent new bank details. Did we confirm the change outside that message?**<br>供應商來信變更收款帳戶。我們是否已透過其他管道向對方確認？
+
+Federal Bureau of Investigation · Guidance / 指引 · US · Protect yourself · observed 2026-12-14<br>[`fbi-bec`](../../catalog/atlas/counterparty.json#L177) · Business Email Compromise · Protect yourself
+
+**Limit · 界線** Fraud prevention guidance. A callback alone cannot establish bank account ownership, authorize a new payee or release funds. Keep full account numbers and personal contact details out of shared records.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Did the reviewer reach the supplier using a number obtained independently of the change request?**<br>審查人是否使用獨立於變更通知取得的電話號碼聯絡到供應商？<br>Evidence · 佐證 — Reference to a trusted contact source and a dated callback log identifying the party reached.<br>可信聯絡資料的來源索引及註明日期與接聽方的回撥紀錄。<br>`fbi-bec.independent-contact` · Protect yourself · look up the company phone number independently
+
+- **Did the supplier confirm the revised payment instructions for this invoice through that independent contact?**<br>供應商是否透過該獨立聯絡管道確認這張發票的新付款指示？<br>Evidence · 佐證 — Dated confirmation linked to the invoice, named payee and masked account reference in the change request.<br>註明日期的確認紀錄，對應發票、指定收款人及變更申請中已遮蔽的帳號。<br>`fbi-bec.payment-change` · Protect yourself · verify changes to account numbers or payment procedures
+
+</details>
+
 <a name="wse-fincen-cdd"></a>
 
 ### [FinCEN CDD Rule](https://www.fincen.gov/resources/statutes-and-regulations/cdd-final-rule) · Customer due diligence for covered financial institutions
 
 **How is the customer risk profile supported by this account’s purpose?**<br>帳戶用途如何支持對此客戶的風險分級？
 
-FinCEN · Law / 法規 · US · Final rule and 2026 exceptive relief<br>[`fincen-cdd`](../../catalog/atlas/institutional.json#L1782) · Four core requirements, FIN-2026-R001
+FinCEN · Law / 法規 · US · Final rule and 2026 exceptive relief<br>[`fincen-cdd`](../../catalog/atlas/institutional.json#L1808) · Four core requirements, FIN-2026-R001
 
 **Limit · 界線** Check institution and account coverage. Apply any relevant beneficial ownership relief under FIN-2026-R001.
 
@@ -88,6 +202,27 @@ FinCEN · Law / 法規 · US · Final rule and 2026 exceptive relief<br>[`fincen
 <summary>Evidence checks · 佐證查核（1）</summary>
 
 - **Is the purpose of the customer relationship documented for risk profiling?**<br>是否為建立風險概況而記錄客戶往來目的？<br>Evidence · 佐證 — Obtain the account purpose record used for the customer risk profile.<br>取得建立客戶風險概況所用的帳戶用途紀錄。<br>`fincen-cdd.customer-purpose` · CDD Final Rule, four core requirements, third item
+
+</details>
+
+<a name="wse-uk-psr-payment-services"></a>
+
+### [UK Payment Services Regulations 2017](https://www.legislation.gov.uk/uksi/2017/752/schedule/1) · The Payment Services Regulations 2017 · Payment services and permitted providers
+
+**Who provides a payment service when an overseas supplier asks a UK customer to pay an intermediary?**<br>境外供應商要求英國客戶付款給中介機構時，誰在提供支付服務？
+
+UK · Law / 法規 · UK · SI 2017/752 · revised pages observed 14 December 2026<br>[`uk-psr-payment-services`](../../catalog/atlas/payments.json#L5) · Schedule 1 Parts 1–2 and regulation 138 · activities, exclusions and provider status
+
+**Limit · 界線** An invoice alone does not establish a regulated payment service. Assess each actor’s actual business, UK connection, provider category, exclusions, exemptions and transitional rules as of the service date. Review the current legislation and outstanding amendments.
+
+<details>
+<summary>Evidence checks · 佐證查核（3）</summary>
+
+- **Does the contract distinguish a seller collecting its own invoice from an intermediary providing a payment service to others?**<br>合約是否區分賣方收取本身的應收貨款，以及中介機構為他人提供支付服務這兩種角色？<br>Evidence · 佐證 — Sales and intermediary agreements, invoice and actual funds flow showing each actor, location and regular business activity<br>買賣與中介合約、發票及實際金流，載明各方角色、所在地與經常性業務<br>`uk-psr-payment-services.role` · Schedule 1 Part 1 paragraph 1, including money remittance, and Part 2 paragraph 2
+
+- **If relying on the commercial agent exclusion, is the agent authorised to negotiate or conclude the sale for only one side?**<br>如主張適用商業代理排除規定，代理人是否僅受付款方或收款方其中一方授權洽談或締結交易？<br>Evidence · 佐證 — Agency agreement, scope of authority and transaction records showing whom the agent represents in practice<br>代理合約、授權範圍及可辨明代理人實際代表哪一方的交易紀錄<br>`uk-psr-payment-services.exclusion` · Schedule 1 Part 2 paragraph 2(b) · commercial agent exclusion
+
+- **For each service provided in the UK, is the provider’s status or applicable exception documented for that date?**<br>針對在英國提供的每項服務，是否有文件證明提供者於該日的資格或適用的例外規定？<br>Evidence · 佐證 — Dated territorial analysis and evidence of the provider category, registration, authorisation or specific exception relied on<br>附日期的地域適用分析及所依據的提供者類別、登記、許可或特定例外證明<br>`uk-psr-payment-services.provider` · Regulation 138 · provision or purported provision of payment services in the UK
 
 </details>
 
@@ -197,6 +332,48 @@ UK legislation · Law / 法規 · UK · SI 2017/692 · provision observed 14 Dec
 
 </details>
 
+<a name="wse-fincen-money-transmitter"></a>
+
+### [FinCEN · money transmission](https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1010/subpart-A/section-1010.100) · 31 CFR § 1010.100 · General definitions
+
+**Does the offshore provider’s actual role call for a US money transmitter review?**<br>這家境外業者的實際業務是否須依美國匯款業者的定義審查？
+
+US Treasury · Financial Crimes Enforcement Network · Law / 法規 · US · 31 CFR · eCFR current through 2026-12-10<br>[`fincen-money-transmitter`](../../catalog/atlas/borders.json#L91) · 31 CFR § 1010.100(ff) · introductory text, (5) and (8)
+
+**Limit · 界線** These questions document a US Bank Secrecy Act classification review. Location of incorporation alone cannot settle the US business connection. Check all relevant capacities and limitations. Classification does not establish a licence or permission for this transfer.
+
+<details>
+<summary>Evidence checks · 佐證查核（3）</summary>
+
+- **Has the reviewer established where the provider conducts the relevant business?**<br>審查人是否已查明業者實際經營相關業務的地點？<br>Evidence · 佐證 — Map activities, customers, agents and offices. Document whether the provider conducts the business wholly or in substantial part in the US, wherever it is based.<br>列明業務活動、客戶、代理人與辦公據點所在地。無論業者設於何處，均須記錄其業務是否全部或有相當部分在美國經營。<br>`fincen-money-transmitter.us-business` · 31 CFR § 1010.100(ff) · opening paragraph
+
+- **Can the reviewer trace who accepts value and who transmits it to another person or location?**<br>審查人能否追溯由誰收受資金或替代價值，再由誰轉至他人或其他地點？<br>Evidence · 佐證 — Compare the service agreement with the actual funds flow. Identify each provider’s role, including any other involvement in transferring funds.<br>比對服務契約與實際金流。逐一指出各業者的角色，包括其他參與資金移轉的方式。<br>`fincen-money-transmitter.activity` · 31 CFR § 1010.100(ff)(5)(i)(A)–(B)
+
+- **Does the classification account for the limits on both money transmission and MSB status?**<br>分類判斷是否已考量匯款業務及貨幣服務業者（MSB）兩種定義的除外情形？<br>Evidence · 佐證 — Document the applicable facts for each claimed exclusion. For a payment processor, check the seller or creditor agreement, clearance and settlement system, underlying purchase or bill, and any additional services.<br>逐項記錄主張排除適用的事實依據。若主張僅提供付款處理，請核對與賣方或債權人的協議、清算及結算系統、原始採購或帳單，並確認是否另提供其他服務。<br>`fincen-money-transmitter.limitations` · 31 CFR § 1010.100(ff)(5)(ii) and (ff)(8)
+
+</details>
+
+<a name="wse-fincen-msb-registration"></a>
+
+### [FinCEN · MSB registration](https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1022/subpart-C/section-1022.380) · 31 CFR § 1022.380 · Registration of money services businesses
+
+**What evidence supports federal registration and any separate state permission for this transfer service?**<br>哪些佐證分別支持這項匯款服務的聯邦登記及可能另需的州級許可？
+
+US Treasury · Financial Crimes Enforcement Network · Law / 法規 · US · 31 CFR · eCFR current through 2026-12-10<br>[`fincen-msb-registration`](../../catalog/atlas/borders.json#L146) · 31 CFR § 1022.380(a)–(b) · registration, foreign-located providers, agents and filing records
+
+**Limit · 界線** Federal MSB registration and state licensing are separate. The state check is a WSE follow-up requiring the relevant state’s own authority. Confirm exceptions, renewals and any re-registration event. WSE does not query registries or authorize transfers.
+
+<details>
+<summary>Evidence checks · 佐證查核（3）</summary>
+
+- **Does the provider have a current federal registration or a documented exception for its actual activities?**<br>業者是否有涵蓋實際業務的有效聯邦登記或具依據的例外情形？<br>Evidence · 佐證 — Match the legal entity to its filing and renewal period. If relying on the agent exception, check the agency agreement and whether the provider also conducts MSB business on its own behalf.<br>核對登記文件的法人及續期期間。若主張適用代理人例外，請核對代理契約並查明業者是否同時自營貨幣服務業務。<br>`fincen-msb-registration.registration` · 31 CFR § 1022.380(a)(1), (3)–(4) and (b)(1)–(3)
+
+- **Can the provider substantiate its authority to offer this service in each relevant state?**<br>業者能否證明其有權在各相關州提供這項服務？<br>Evidence · 佐證 — Obtain the applicable state rule and a dated regulator record covering this entity and activity, or a documented basis for exemption. A FinCEN filing alone leaves this question open.<br>取得各州適用規定，以及涵蓋該法人及業務且註明日期的州主管機關紀錄，或提供豁免依據。僅有 FinCEN 登記時仍列為待查。<br>`fincen-msb-registration.state-authority` · 31 CFR § 1022.380(a)(1) · separate state licensing question raised by WSE
+
+- **Has the foreign MSB documented its US service-of-process agent and US location for registration records?**<br>境外貨幣服務業者是否已記錄美國境內的法律文書送達代理人及登記資料保管地點？<br>Evidence · 佐證 — Reference the designation and acceptance by a US resident and the record identifying the US storage location. Keep personal addresses in the controlled source file.<br>引用美國居民獲指定並同意受任的文件，以及美國境內資料保管地點的紀錄。個人地址僅保留在受控的原始檔案。<br>`fincen-msb-registration.foreign-provider` · 31 CFR § 1022.380(a)(2) and (b)(1)(iii)
+
+</details>
+
 <a name="references"></a>
 
 ## Reference only · 僅供查閱
@@ -206,7 +383,7 @@ These questions guide investigation. No WSE evidence check is attached.<br>以�
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[Basel CAP10](#wse-basel-cap10) · [Basel Core Principles](#wse-basel-core-principles) · [Basel CRE20](#wse-basel-cre20) · [Basel LEV20](#wse-basel-lev20) · [Basel NSF20](#wse-basel-nsf20) · [Basel OPE25](#wse-basel-ope25) · [Basel RBC20](#wse-basel-rbc20) · [Basel SRP31](#wse-basel-srp31) · [PFMI](#wse-cpmi-pfmi) · [AMLR](#wse-eu-amlr) · [MiCA](#wse-eu-mica) · [Transfer of Funds Regulation](#wse-eu-transfer-funds) · [FATF beneficial ownership guidance](#wse-fatf-legal-persons) · [FATF R1](#wse-fatf-r1) · [FATF R6](#wse-fatf-r6) · [FATF R10](#wse-fatf-r10) · [FATF R11](#wse-fatf-r11) · [FATF R12](#wse-fatf-r12) · [FATF R13](#wse-fatf-r13) · [FATF R15](#wse-fatf-r15) · [FATF R16](#wse-fatf-r16) · [FATF R18](#wse-fatf-r18) · [FATF R20](#wse-fatf-r20) · [FATF R21](#wse-fatf-r21) · [FATF R24](#wse-fatf-r24) · [FATF R25](#wse-fatf-r25) · [Bank Secrecy Act](#wse-fincen-bsa) · [ISO 20022 camt.053](#wse-iso-20022-camt-053) · [ISO 20022 camt.054](#wse-iso-20022-camt-054) · [ISO 20022 camt.056](#wse-iso-20022-camt-056) · [ISO 20022 pacs.008](#wse-iso-20022-pacs-008) · [ISO 20022 pacs.009](#wse-iso-20022-pacs-009) · [ISO 20022 pain.001](#wse-iso-20022-pain-001) · [PCI DSS](#wse-digital-pci-dss) · [Swift CSCF](#wse-digital-swift-cscf)
+[Basel CAP10](#wse-basel-cap10) · [Basel Core Principles](#wse-basel-core-principles) · [Basel CRE20](#wse-basel-cre20) · [Basel LEV20](#wse-basel-lev20) · [Basel NSF20](#wse-basel-nsf20) · [Basel OPE25](#wse-basel-ope25) · [Basel RBC20](#wse-basel-rbc20) · [Basel SRP31](#wse-basel-srp31) · [PFMI](#wse-cpmi-pfmi) · [AMLR](#wse-eu-amlr) · [MiCA](#wse-eu-mica) · [Transfer of Funds Regulation](#wse-eu-transfer-funds) · [FATF R1](#wse-fatf-r1) · [FATF R6](#wse-fatf-r6) · [FATF R10](#wse-fatf-r10) · [FATF R11](#wse-fatf-r11) · [FATF R12](#wse-fatf-r12) · [FATF R13](#wse-fatf-r13) · [FATF R15](#wse-fatf-r15) · [FATF R16](#wse-fatf-r16) · [FATF R18](#wse-fatf-r18) · [FATF R20](#wse-fatf-r20) · [FATF R21](#wse-fatf-r21) · [FATF R24](#wse-fatf-r24) · [FATF R25](#wse-fatf-r25) · [Bank Secrecy Act](#wse-fincen-bsa) · [ISO 20022 camt.053](#wse-iso-20022-camt-053) · [ISO 20022 camt.054](#wse-iso-20022-camt-054) · [ISO 20022 camt.056](#wse-iso-20022-camt-056) · [ISO 20022 pacs.008](#wse-iso-20022-pacs-008) · [ISO 20022 pacs.009](#wse-iso-20022-pacs-009) · [ISO 20022 pain.001](#wse-iso-20022-pain-001) · [PCI DSS](#wse-digital-pci-dss) · [Swift CSCF](#wse-digital-swift-cscf)
 
 </details>
 
@@ -216,7 +393,7 @@ These questions guide investigation. No WSE evidence check is attached.<br>以�
 
 **Which issued instruments qualify as capital for this bank?**<br>此銀行發行的哪些工具符合資本認列條件？
 
-BCBS · Standard / 準則與標準 · Global · Basel Framework chapter published 2019-12-15, in force from 2019-12-15<br>[`basel-cap10`](../../catalog/atlas/institutional.json#L1932) · CAP10.1–10.2
+BCBS · Standard / 準則與標準 · Global · Basel Framework chapter published 2019-12-15, in force from 2019-12-15<br>[`basel-cap10`](../../catalog/atlas/institutional.json#L1958) · CAP10.1–10.2
 
 **Limit · 界線** Bank prudential standard. Select the effective chapter and domestic implementation for the date and consolidation perimeter.
 
@@ -226,7 +403,7 @@ BCBS · Standard / 準則與標準 · Global · Basel Framework chapter publishe
 
 **Which supervisory concerns should the board address before expansion?**<br>擴張前董事會應處理哪些監理疑慮？
 
-BCBS · Standard / 準則與標準 · Global · 25 April 2024<br>[`basel-core-principles`](../../catalog/atlas/institutional.json#L2125) · Consolidated Basel Framework, BCP
+BCBS · Standard / 準則與標準 · Global · 25 April 2024<br>[`basel-core-principles`](../../catalog/atlas/institutional.json#L2151) · Consolidated Basel Framework, BCP
 
 **Limit · 界線** Supervisory benchmark. Determine local prudential duties.
 
@@ -236,7 +413,7 @@ BCBS · Standard / 準則與標準 · Global · 25 April 2024<br>[`basel-core-pr
 
 **Which exposure class and risk weight apply to this borrower?**<br>該借款人適用哪種暴險類別與風險權數？
 
-BCBS · Standard / 準則與標準 · Global · Basel Framework chapter published 2026-11-30, in force from 2026-11-30<br>[`basel-cre20`](../../catalog/atlas/institutional.json#L1966) · CRE20.1
+BCBS · Standard / 準則與標準 · Global · Basel Framework chapter published 2026-11-30, in force from 2026-11-30<br>[`basel-cre20`](../../catalog/atlas/institutional.json#L1992) · CRE20.1
 
 **Limit · 界線** Bank prudential standard. Select the effective chapter and domestic implementation for the date and consolidation perimeter.
 
@@ -246,7 +423,7 @@ BCBS · Standard / 準則與標準 · Global · Basel Framework chapter publishe
 
 **Does the leverage calculation reflect the new exposures?**<br>槓桿比率的計算是否納入新增暴險？
 
-BCBS · Standard / 準則與標準 · Global · Basel Framework chapter published 2020-03-27, in force from 2023-01-01<br>[`basel-lev20`](../../catalog/atlas/institutional.json#L2000) · LEV20.2–20.3
+BCBS · Standard / 準則與標準 · Global · Basel Framework chapter published 2020-03-27, in force from 2023-01-01<br>[`basel-lev20`](../../catalog/atlas/institutional.json#L2026) · LEV20.2–20.3
 
 **Limit · 界線** Bank prudential standard. Select the effective chapter and domestic implementation for the date and consolidation perimeter.
 
@@ -256,7 +433,7 @@ BCBS · Standard / 準則與標準 · Global · Basel Framework chapter publishe
 
 **How would the financing change available stable funding?**<br>此融資將如何改變可用穩定資金？
 
-BCBS · Standard / 準則與標準 · Global · Basel Framework chapter published 2019-12-15, in force from 2019-12-15<br>[`basel-nsf20`](../../catalog/atlas/institutional.json#L2048) · NSF20.1–20.2
+BCBS · Standard / 準則與標準 · Global · Basel Framework chapter published 2019-12-15, in force from 2019-12-15<br>[`basel-nsf20`](../../catalog/atlas/institutional.json#L2074) · NSF20.1–20.2
 
 **Limit · 界線** Bank prudential standard. Select the effective chapter and domestic implementation for the date and consolidation perimeter.
 
@@ -266,7 +443,7 @@ BCBS · Standard / 準則與標準 · Global · Basel Framework chapter publishe
 
 **Which loss data enter the operational risk calculation?**<br>哪些損失資料納入作業風險計算？
 
-BCBS · Standard / 準則與標準 · Global · Basel Framework chapter published 2024-07-05, in force from 2023-01-01<br>[`basel-ope25`](../../catalog/atlas/institutional.json#L1983) · OPE25.1
+BCBS · Standard / 準則與標準 · Global · Basel Framework chapter published 2024-07-05, in force from 2023-01-01<br>[`basel-ope25`](../../catalog/atlas/institutional.json#L2009) · OPE25.1
 
 **Limit · 界線** Bank prudential standard. Select the effective chapter and domestic implementation for the date and consolidation perimeter.
 
@@ -276,7 +453,7 @@ BCBS · Standard / 準則與標準 · Global · Basel Framework chapter publishe
 
 **Does the risk-weighted exposure reflect the proposed portfolio change?**<br>風險加權暴險是否反映擬議的投資組合變動？
 
-BCBS · Standard / 準則與標準 · Global · Basel Framework chapter published 2020-11-26, in force from 2023-01-01<br>[`basel-rbc20`](../../catalog/atlas/institutional.json#L1949) · RBC20.1
+BCBS · Standard / 準則與標準 · Global · Basel Framework chapter published 2020-11-26, in force from 2023-01-01<br>[`basel-rbc20`](../../catalog/atlas/institutional.json#L1975) · RBC20.1
 
 **Limit · 界線** Bank prudential standard. Select the effective chapter and domestic implementation for the date and consolidation perimeter.
 
@@ -286,7 +463,7 @@ BCBS · Standard / 準則與標準 · Global · Basel Framework chapter publishe
 
 **How does a rate shock change the economic value of equity?**<br>利率衝擊如何影響權益經濟價值？
 
-BCBS · Standard / 準則與標準 · Global · Basel Framework chapter published 2024-07-16, in force from 2026-01-01<br>[`basel-srp31`](../../catalog/atlas/institutional.json#L2065) · SRP31.1 and principles for managing IRRBB
+BCBS · Standard / 準則與標準 · Global · Basel Framework chapter published 2024-07-16, in force from 2026-01-01<br>[`basel-srp31`](../../catalog/atlas/institutional.json#L2091) · SRP31.1 and principles for managing IRRBB
 
 **Limit · 界線** Bank prudential standard. Select the effective chapter and domestic implementation for the date and consolidation perimeter.
 
@@ -296,7 +473,7 @@ BCBS · Standard / 準則與標準 · Global · Basel Framework chapter publishe
 
 **At what point does settlement become final under the system rules?**<br>依系統規則，交割何時具有最終性？
 
-CPSS and IOSCO · Standard / 準則與標準 · Global · April 2012<br>[`cpmi-pfmi`](../../catalog/atlas/institutional.json#L2190) · Principle 8, settlement finality
+CPSS and IOSCO · Standard / 準則與標準 · Global · April 2012<br>[`cpmi-pfmi`](../../catalog/atlas/institutional.json#L2242) · Principle 8, settlement finality
 
 **Limit · 界線** Confirm infrastructure type, local law and system rules. A payment instruction alone cannot demonstrate finality.
 
@@ -329,16 +506,6 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2023/1113<br>[`eu-transfer-funds`](../../catalog/atlas/eu.json#L2955) · Arts. 4, 14
 
 **Limit · 界線** Distinguish transfers of funds from crypto-assets and check the provider role, route and exceptions.
-
-<a name="wse-fatf-legal-persons"></a>
-
-### [FATF beneficial ownership guidance](https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Guidance-Beneficial-Ownership-Legal-Persons.html) · Beneficial ownership of legal persons
-
-**Which independent record corroborates the company’s ownership information?**<br>何種獨立紀錄可佐證公司的所有權資料？
-
-FATF · Guidance / 指引 · Global · 2023<br>[`fatf-legal-persons`](../../catalog/atlas/institutional.json#L1765) · Recommendation 24 guidance, multi-pronged approach
-
-**Limit · 界線** Guidance for implementing Recommendation 24. A registry hit alone cannot authenticate ownership.
 
 <a name="wse-fatf-r1"></a>
 
@@ -476,7 +643,7 @@ FATF · Standard / 準則與標準 · Global · Recommendations amended June 202
 
 **Which recordkeeping or reporting regime applies to this institution?**<br>本機構適用哪些紀錄保存或申報規範？
 
-FinCEN · Law / 法規 · US · FinCEN overview observed 14 December 2026<br>[`fincen-bsa`](../../catalog/atlas/institutional.json#L1813) · BSA, implementing regulations in 31 CFR Chapter X
+FinCEN · Law / 法規 · US · FinCEN overview observed 14 December 2026<br>[`fincen-bsa`](../../catalog/atlas/institutional.json#L1839) · BSA, implementing regulations in 31 CFR Chapter X
 
 **Limit · 界線** Verify current regulations by institution type, exemptions and transaction facts.
 
@@ -486,7 +653,7 @@ FinCEN · Law / 法規 · US · FinCEN overview observed 14 December 2026<br>[`f
 
 **Do booked entries reconcile with the ledger for this account and period?**<br>此帳戶當期的入帳明細能否與總帳核對？
 
-ISO 20022 Registration Authority · Protocol / 議定書或規範 · Global · Message definitions observed 14 December 2026<br>[`iso-20022-camt-053`](../../catalog/atlas/institutional.json#L1881) · camt.053.001.14
+ISO 20022 Registration Authority · Protocol / 議定書或規範 · Global · Message definitions observed 14 December 2026<br>[`iso-20022-camt-053`](../../catalog/atlas/institutional.json#L1907) · camt.053.001.14
 
 **Limit · 界線** Confirm the scheme’s accepted version, market practice, bank profile and message semantics. Format alone cannot establish settlement.
 
@@ -496,7 +663,7 @@ ISO 20022 Registration Authority · Protocol / 議定書或規範 · Global · M
 
 **Which invoice does this account notification reference?**<br>此帳戶通知對應哪張發票？
 
-ISO 20022 Registration Authority · Protocol / 議定書或規範 · Global · Message definitions observed 14 December 2026<br>[`iso-20022-camt-054`](../../catalog/atlas/institutional.json#L1898) · camt.054.001.14
+ISO 20022 Registration Authority · Protocol / 議定書或規範 · Global · Message definitions observed 14 December 2026<br>[`iso-20022-camt-054`](../../catalog/atlas/institutional.json#L1924) · camt.054.001.14
 
 **Limit · 界線** Confirm the scheme’s accepted version, market practice, bank profile and message semantics. Format alone cannot establish settlement.
 
@@ -506,7 +673,7 @@ ISO 20022 Registration Authority · Protocol / 議定書或規範 · Global · M
 
 **Is there confirmation of cancellation beyond the original request?**<br>除了原始申請，是否另有取消付款的確認紀錄？
 
-ISO 20022 Registration Authority · Protocol / 議定書或規範 · Global · Message definitions observed 14 December 2026<br>[`iso-20022-camt-056`](../../catalog/atlas/institutional.json#L1915) · camt.056.001.12
+ISO 20022 Registration Authority · Protocol / 議定書或規範 · Global · Message definitions observed 14 December 2026<br>[`iso-20022-camt-056`](../../catalog/atlas/institutional.json#L1941) · camt.056.001.12
 
 **Limit · 界線** Confirm the scheme’s accepted version, market practice, bank profile and message semantics. Format alone cannot establish settlement.
 
@@ -516,7 +683,7 @@ ISO 20022 Registration Authority · Protocol / 議定書或規範 · Global · M
 
 **Can this transfer be traced to its customer instruction across banks?**<br>跨行匯款能否追溯至原始客戶指示？
 
-ISO 20022 Registration Authority · Protocol / 議定書或規範 · Global · Message definitions observed 14 December 2026<br>[`iso-20022-pacs-008`](../../catalog/atlas/institutional.json#L1847) · pacs.008.001.14
+ISO 20022 Registration Authority · Protocol / 議定書或規範 · Global · Message definitions observed 14 December 2026<br>[`iso-20022-pacs-008`](../../catalog/atlas/institutional.json#L1873) · pacs.008.001.14
 
 **Limit · 界線** Confirm the scheme’s accepted version, market practice, bank profile and message semantics. Format alone cannot establish settlement.
 
@@ -526,7 +693,7 @@ ISO 20022 Registration Authority · Protocol / 議定書或規範 · Global · M
 
 **Which institutions are parties to the settlement instruction?**<br>哪些金融機構為交割指示的當事人？
 
-ISO 20022 Registration Authority · Protocol / 議定書或規範 · Global · Message definitions observed 14 December 2026<br>[`iso-20022-pacs-009`](../../catalog/atlas/institutional.json#L1864) · pacs.009.001.13
+ISO 20022 Registration Authority · Protocol / 議定書或規範 · Global · Message definitions observed 14 December 2026<br>[`iso-20022-pacs-009`](../../catalog/atlas/institutional.json#L1890) · pacs.009.001.13
 
 **Limit · 界線** Confirm the scheme’s accepted version, market practice, bank profile and message semantics. Format alone cannot establish settlement.
 
@@ -536,7 +703,7 @@ ISO 20022 Registration Authority · Protocol / 議定書或規範 · Global · M
 
 **Which payment batch matches the approved instruction?**<br>哪批付款符合已核准的指示？
 
-ISO 20022 Registration Authority · Protocol / 議定書或規範 · Global · Message definitions observed 14 December 2026<br>[`iso-20022-pain-001`](../../catalog/atlas/institutional.json#L1830) · pain.001.001.13
+ISO 20022 Registration Authority · Protocol / 議定書或規範 · Global · Message definitions observed 14 December 2026<br>[`iso-20022-pain-001`](../../catalog/atlas/institutional.json#L1856) · pain.001.001.13
 
 **Limit · 界線** Confirm the scheme’s accepted version, market practice, bank profile and message semantics. Format alone cannot establish settlement.
 
@@ -546,7 +713,7 @@ ISO 20022 Registration Authority · Protocol / 議定書或規範 · Global · M
 
 **Which assessment edition covers the merchant’s payment environment?**<br>哪版評估適用於此商戶的支付環境？
 
-PCI SSC · Standard / 準則與標準 · Global · v4.0.1 · publication notice<br>[`digital-pci-dss`](../../catalog/atlas/digital.json#L991) · v4.0.1 changes and effective dates
+PCI SSC · Standard / 準則與標準 · Global · v4.0.1 · publication notice<br>[`digital-pci-dss`](../../catalog/atlas/digital.json#L1211) · v4.0.1 changes and effective dates
 
 **Limit · 界線** Use the operative PCI documents, assessor scope and payment agreements before relying on a report.
 
@@ -556,7 +723,7 @@ PCI SSC · Standard / 準則與標準 · Global · v4.0.1 · publication notice<
 
 **Which mandatory controls match this Swift connectivity architecture?**<br>哪些強制控制措施適用於此 Swift 連線架構？
 
-Swift · Framework / 架構 · Global · Customer Security Programme index<br>[`digital-swift-cscf`](../../catalog/atlas/digital.json#L974) · Understand Controls, applicability by architecture
+Swift · Framework / 架構 · Global · Customer Security Programme index<br>[`digital-swift-cscf`](../../catalog/atlas/digital.json#L1194) · Understand Controls, applicability by architecture
 
 **Limit · 界線** Identify the attestation year, architecture and mandatory versus advisory status.
 

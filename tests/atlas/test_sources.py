@@ -47,7 +47,8 @@ class AtlasSourceReceipts(unittest.TestCase):
     def test_inventory_and_check_locators(self):
         self.assertEqual(self.sources.keys(), self.receipts.keys())
         self.assertTrue({"enterprise", "industry", "gri", "ifrs", "digital",
-                         "institutional", "eu"} <= self.sources.keys())
+                         "institutional", "eu", "hardware", "purpose", "sourcing",
+                         "sector", "counterparty", "payments", "borders"} <= self.sources.keys())
         seen = set()
         for group, sources in self.sources.items():
             self.assertTrue(sources, group)
@@ -62,6 +63,25 @@ class AtlasSourceReceipts(unittest.TestCase):
                         self.assertNotIn(check["locator"].strip().lower(),
                                          {"tbd", "n/a", "unknown", "-", "pending"})
 
+    def assert_response(self, row, observed):
+        self.assertRegex(row["sha256"], r"^[0-9a-f]{64}$")
+        self.assertEqual(urlsplit(row["url"]).scheme, "https")
+        if "bytes" in row:
+            self.assertGreater(row["bytes"], 0)
+        if "status" in row:
+            self.assertEqual(row["status"], 200)
+        if "celex" in row:
+            self.assertEqual(row["http"], 200)
+            self.assertEqual(row["url"], "https://publications.europa.eu/resource/celex/" + row["celex"])
+            self.assertTrue(row["resolved"].startswith("https://publications.europa.eu/resource/cellar/"))
+        elif "basis" in row:
+            self.assertTrue(row["basis"].strip())
+        if "retrieved" in row or "celex" in row:
+            self.assertEqual(date.fromisoformat(row["retrieved"][:10]), observed)
+        if urlsplit(row["url"]).hostname == "www.evs.ee":
+            self.assertIn("EVS", row["basis"])
+            self.assertIn("metadata", row["basis"].lower())
+
     def test_receipt_binds_exact_source_and_url(self):
         for group, sources in self.sources.items():
             receipts = self.receipts[group]
@@ -71,19 +91,7 @@ class AtlasSourceReceipts(unittest.TestCase):
                 self.assertTrue(receipts.get("method") or receipts.get("acquisition"))
                 direct = Counter()
                 for row in observations(receipts):
-                    self.assertRegex(row["sha256"], r"^[0-9a-f]{64}$")
-                    self.assertEqual(urlsplit(row["url"]).scheme, "https")
-                    if "bytes" in row:
-                        self.assertGreater(row["bytes"], 0)
-                    if "status" in row:
-                        self.assertEqual(row["status"], 200)
-                    if "celex" in row:
-                        self.assertEqual(row["http"], 200)
-                        self.assertEqual(row["url"], "https://publications.europa.eu/resource/celex/" + row["celex"])
-                        self.assertTrue(row["resolved"].startswith("https://publications.europa.eu/resource/cellar/"))
-                        self.assertEqual(date.fromisoformat(row["retrieved"][:10]), observed)
-                    elif "basis" in row:
-                        self.assertTrue(row["basis"].strip())
+                    self.assert_response(row, observed)
                     ids = row["sourceIds"]
                     self.assertEqual(len(ids), len(set(ids)))
                     self.assertFalse(set(ids) - sources.keys(), row["url"])
@@ -102,6 +110,41 @@ class AtlasSourceReceipts(unittest.TestCase):
                     self.assertNotEqual(row.get("status"), 200)
                     self.assertNotIn(row["url"], {s["url"] for s in sources.values()})
 
+    def test_scope_rechecks_preserve_original_receipts(self):
+        # Repeat visits can return different bytes. They never replace the
+        # acquisition that binds the source in its own catalog group.
+        expected = {
+            ("counterparty", "institutional"): {"fatf-legal-persons"},
+            ("sourcing", "digital"): {
+                "digital-nist-800-161", "digital-gs1-epcis",
+                *("digital-isa-62443-" + part for part in ("2-1", "2-3", "2-4", "3-2", "3-3", "4-1", "4-2")),
+            },
+            ("sector", "industry"): {"iso-22000-2018"},
+            ("purpose", "industry"): {"iso-31000-2018", "iso-37301-2021", "iso-22301-2019"},
+        }
+        for (group, original), required in expected.items():
+            receipt = self.receipts[group]
+            rows = receipt[original + "ScopeRechecks"]
+            self.assertCountEqual([key for row in rows for key in row["sourceIds"]], required)
+            for row in rows:
+                with self.subTest(group=group, url=row["url"]):
+                    self.assert_response(row, date.fromisoformat(receipt["observed"]))
+                    self.assertTrue({"bytes", "status", "retrieved", "basis"} <= row.keys())
+                    self.assertTrue(row["sourceIds"])
+                    for key in row["sourceIds"]:
+                        source = self.sources[original][key]
+                        self.assertTrue(source["checks"])
+                        self.assertEqual(row["url"], source["url"])
+
+    def test_basel_principles_have_a_separate_publication_receipt(self):
+        key = "bcbs-operational-resilience"
+        source = self.sources["institutional"][key]
+        urls = [row["url"] for row in observations(self.receipts["institutional"])
+                if key in row["sourceIds"]]
+        document = "https://www.bis.org/publications/202103-guidelines-principles-operational-resilience.pdf"
+        self.assertNotEqual(source["url"], document)
+        self.assertIn(document, urls)
+
     def test_terms_and_references_stay_distinct(self):
         gri = self.receipts["gri"]
         terms = {r["url"] for r in observations(gri) if r["url"] in TERMS}
@@ -110,13 +153,13 @@ class AtlasSourceReceipts(unittest.TestCase):
         for group, sources in self.sources.items():
             for source in sources.values():
                 self.assertNotIn(source["url"], TERMS)
-                if urlsplit(source["url"]).hostname == "committee.iso.org":
+                if source["id"] == "iso-37000":
+                    self.assertEqual(source["url"], "https://committee.iso.org/ISO_37000_Governance")
+                    self.assertEqual(source["edition"], "2021")
+                    self.assertEqual(group, "purpose")
+                elif urlsplit(source["url"]).hostname == "committee.iso.org":
                     self.assertIn("Journal", source["edition"])
                     self.assertFalse(source.get("checks"), source["id"])
-            for row in observations(self.receipts[group]):
-                if urlsplit(row["url"]).hostname == "www.evs.ee":
-                    self.assertIn("EVS", row["basis"])
-                    self.assertIn("metadata", row["basis"].lower())
 
     def test_illustrations_are_local_and_reproducible(self):
         group = "enterprise"

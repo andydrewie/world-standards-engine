@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（25）](#checks) · [Reference only · 僅供查閱（58）](#references) · [Registered rules · 已登錄規則（10）](#rules)
+[Evidence checks · 可查核來源（27）](#checks) · [Reference only · 僅供查閱（57）](#references) · [Registered rules · 已登錄規則（10）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[BMW Group CSR](#wse-bmw-group-csr) · [Animal-origin food traceability](#wse-eu-animal-food-trace) · [Cosmetics Regulation](#wse-eu-cosmetics) · [EMC Directive](#wse-eu-emc) · [EU market surveillance](#wse-eu-market-surveillance) · [Food information to consumers](#wse-eu-food-information) · [GPSR](#wse-eu-gpsr) · [Low Voltage Directive](#wse-eu-lvd) · [MDR](#wse-eu-mdr) · [PPE Regulation](#wse-eu-ppe) · [Textile fibre labelling](#wse-eu-textile-fibres) · [Ford CSR](#wse-ford-csr) · [Ford PPAP](#wse-ford-ppap) · [General Motors CSR](#wse-general-motors-csr) · [J-STD-001xA/A-610xA](#wse-j-std-001xa-a-610xa) · [IVECO Group CSR](#wse-iveco-group-csr) · [Renault Group CSR](#wse-renault-group-csr) · [Stellantis CSR](#wse-stellantis-csr) · [Consumer Rights Act 2015 s.9](#wse-uk-consumer-quality) · [Sale of Goods Act 1979 s.14](#wse-uk-sale-fitness) · [VDA 6.3](#wse-vda-6-3) · [Volkswagen Group CSR](#wse-volkswagen-group-csr) · [Volvo Group CSR](#wse-volvo-group-csr) · [WCAG 2.2](#wse-digital-wcag) · [Internal policy P08](#wse-wse-supplier-substitution)
+[BMW Group CSR](#wse-bmw-group-csr) · [Codex CXC 1 · HACCP](#wse-codex-cxc-1-haccp) · [Animal-origin food traceability](#wse-eu-animal-food-trace) · [Cosmetics Regulation](#wse-eu-cosmetics) · [EMC Directive](#wse-eu-emc) · [EU market surveillance](#wse-eu-market-surveillance) · [Food information to consumers](#wse-eu-food-information) · [GPSR](#wse-eu-gpsr) · [Low Voltage Directive](#wse-eu-lvd) · [MDR](#wse-eu-mdr) · [PPE Regulation](#wse-eu-ppe) · [Textile fibre labelling](#wse-eu-textile-fibres) · [Ford CSR](#wse-ford-csr) · [Ford PPAP](#wse-ford-ppap) · [General Motors CSR](#wse-general-motors-csr) · [J-STD-001xA/A-610xA](#wse-j-std-001xa-a-610xa) · [ISO 22000](#wse-iso-22000-2018) · [IVECO Group CSR](#wse-iveco-group-csr) · [Renault Group CSR](#wse-renault-group-csr) · [Stellantis CSR](#wse-stellantis-csr) · [Consumer Rights Act 2015 s.9](#wse-uk-consumer-quality) · [Sale of Goods Act 1979 s.14](#wse-uk-sale-fitness) · [VDA 6.3](#wse-vda-6-3) · [Volkswagen Group CSR](#wse-volkswagen-group-csr) · [Volvo Group CSR](#wse-volvo-group-csr) · [WCAG 2.2](#wse-digital-wcag) · [Internal policy P08](#wse-wse-supplier-substitution)
 
 </details>
 
@@ -27,7 +27,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 
 **Did the quality notification reach each affected plant?**<br>品質異常通知是否送達每個受影響的廠區？
 
-BMW Group · Buyer / 買方要求 · Global · Version 4.0, April 2021<br>[`bmw-group-csr`](../../catalog/atlas/industry.json#L2896) · §8.7.1.6, p. 8
+BMW Group · Buyer / 買方要求 · Global · Version 4.0, April 2021<br>[`bmw-group-csr`](../../catalog/atlas/industry.json#L3000) · §8.7.1.6, p. 8
 
 **Limit · 界線** German text controls in a dispute. Obtain the applicable procedure through authorised supplier access.
 
@@ -35,6 +35,25 @@ BMW Group · Buyer / 買方要求 · Global · Version 4.0, April 2021<br>[`bmw-
 <summary>Evidence checks · 佐證查核（1）</summary>
 
 - **Did the supplier send the self-notification to all affected BMW plants?**<br>供應商是否已向所有受影響的 BMW 廠區自主通報？<br>Evidence · 佐證 — Match shipment destinations to portal notification recipients.<br>比對出貨目的廠區與入口網站的通報對象。<br>`bmw-group-csr.affected-plants` · §8.7.1.6, p. 8
+
+</details>
+
+<a name="wse-codex-cxc-1-haccp"></a>
+
+### [Codex CXC 1 · HACCP](https://www.fao.org/3/cc6125en/cc6125en.pdf) · General Principles of Food Hygiene
+
+**Does the HACCP plan still cover the product after a processing step moves to a supplier?**<br>將一道加工程序委外後，原有的 HACCP 計畫是否仍涵蓋該產品？
+
+Codex Alimentarius Commission (FAO/WHO) · Standard / 準則與標準 · Global · CXC 1-1969 · revised 2022 · FAO and WHO 2023 publication<br>[`codex-cxc-1-haccp`](../../catalog/atlas/sector.json#L91) · HACCP · 19.4–19.5 process flow and 19.11.1 validation of the HACCP plan
+
+**Limit · 界線** Check local adoption and buyer terms. The food safety team determines whether a change affects safety and requires revalidation. These questions do not release a batch.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Has someone familiar with the operation confirmed the revised process flow on site, including any rework?**<br>熟悉作業的人員是否已到現場確認修訂後的製程流程圖，並納入所有重工作業？<br>Evidence · 佐證 — Dated process flow diagram and on-site confirmation for the affected product and facility<br>受影響產品與廠區的製程流程圖及現場確認紀錄，均附日期<br>`codex-cxc-1-haccp.confirmed-flow` · CXC 1-1969 · 19.4 and 19.5 · Steps 4 and 5
+
+- **Has the HACCP team reviewed the change and completed any necessary revalidation?**<br>HACCP 小組是否已審查這次變更，並完成必要的重新確效？<br>Evidence · 佐證 — Change assessment, reasons for the revalidation decision and results where required<br>變更評估、是否重新確效的判斷依據及必要的確效結果<br>`codex-cxc-1-haccp.plan-review` · CXC 1-1969 · 19.11.1 · validation after changes
 
 </details>
 
@@ -238,7 +257,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 **Who was informed when the supplier’s production stopped?**<br>供應商停產時通知了誰？
 
-Ford · Buyer / 買方要求 · Global · Effective 2026-11-09, SCCAF programmes<br>[`ford-csr`](../../catalog/atlas/industry.json#L2927) · §6.1.2.3 Contingency plans
+Ford · Buyer / 買方要求 · Global · Effective 2026-11-09, SCCAF programmes<br>[`ford-csr`](../../catalog/atlas/industry.json#L3031) · §6.1.2.3 Contingency plans
 
 **Limit · 界線** This manual covers programmes using the SCCAF process. Confirm the trigger and the actual interruption time.
 
@@ -255,7 +274,7 @@ Ford · Buyer / 買方要求 · Global · Effective 2026-11-09, SCCAF programmes
 
 **Which phased submission applies to this production or service part?**<br>此量產件或維修件適用哪個階段的送審程序？
 
-Ford · Buyer / 買方要求 · Global · Effective 2026-11-09, SCCAF programmes<br>[`ford-ppap`](../../catalog/atlas/industry.json#L2958) · §1.1 Submission of PPAP, production and service
+Ford · Buyer / 買方要求 · Global · Effective 2026-11-09, SCCAF programmes<br>[`ford-ppap`](../../catalog/atlas/industry.json#L3062) · §1.1 Submission of PPAP, production and service
 
 **Limit · 界線** SCCAF programmes only. The cover references AIAG PPAP fourth edition and Service PPAP first edition.
 
@@ -272,7 +291,7 @@ Ford · Buyer / 買方要求 · Global · Effective 2026-11-09, SCCAF programmes
 
 **What changed in the production process and how was it evaluated?**<br>生產流程有何變更，如何評估？
 
-General Motors · Buyer / 買方要求 · Global · Effective 2025-10-30<br>[`general-motors-csr`](../../catalog/atlas/industry.json#L3023) · §§8.5.6.1 and 8.5.6.1.1, p. 18
+General Motors · Buyer / 買方要求 · Global · Effective 2025-10-30<br>[`general-motors-csr`](../../catalog/atlas/industry.json#L3127) · §§8.5.6.1 and 8.5.6.1.1, p. 18
 
 **Limit · 界線** Consideration of a production trial and the record of a trial actually run are different questions.
 
@@ -291,7 +310,7 @@ General Motors · Buyer / 買方要求 · Global · Effective 2025-10-30<br>[`ge
 
 **Does the automotive addendum match both base revisions?**<br>車用增補文件是否與兩份基礎標準的版本相符？
 
-IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev JA 9/25<br>[`j-std-001xa-a-610xa`](../../catalog/atlas/industry.json#L3378) · IPC Standards Revision Table · J-STD-001xA/A-610xA
+IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev JA 9/25<br>[`j-std-001xa-a-610xa`](../../catalog/atlas/industry.json#L3482) · IPC Standards Revision Table · J-STD-001xA/A-610xA
 
 **Limit · 界線** Publisher revision table only. Obtain the specified edition, amendments, applicable class and customer acceptance terms.
 
@@ -302,13 +321,32 @@ IPC / Global Electronics Association · Standard / 準則與標準 · Global · 
 
 </details>
 
+<a name="wse-iso-22000-2018"></a>
+
+### [ISO 22000](https://www.evs.ee/en/iso-22000-2018) · Food safety management systems — Requirements for any organization in the food chain
+
+**What food safety controls change when a processing step moves off site?**<br>改由廠外加工時，哪些食品安全管制措施須調整？
+
+ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-22000-2018`](../../catalog/atlas/industry.json#L659) · EVS · General information and Scope · ISO 22000:2018
+
+**Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the food safety management system cover the outsourced step and the product’s intended use?**<br>食品安全管理系統是否涵蓋委外加工步驟與產品的預定用途？<br>Evidence · 佐證 — System scope, product description and supplier responsibilities for the outsourced step<br>系統範圍、產品說明及供應商對委外加工步驟的責任<br>`iso-22000-2018.processing-scope` · EVS · ISO 22000:2018 public scope · food safety management system and intended use
+
+- **Has the team checked the supplier’s controls against the agreed customer food safety requirements?**<br>團隊是否已依雙方約定的客戶食品安全要求檢視供應商的管制措施？<br>Evidence · 佐證 — Agreed customer specifications, supplier controls and correspondence resolving discrepancies<br>雙方約定的客戶規格、供應商管制措施及處理差異的往來紀錄<br>`iso-22000-2018.customer-terms` · EVS · ISO 22000:2018 public scope · agreed customer requirements and communication
+
+</details>
+
 <a name="wse-iveco-group-csr"></a>
 
 ### [IVECO Group CSR](https://www.iatfglobaloversight.org/wp/wp-content/uploads/2025/11/IVECO_GROUP_CSR_24112025.pdf) · IVECO Group customer-specific requirements for automotive suppliers
 
 **Was IVECO informed promptly about the disruption?**<br>發生中斷時是否及時通知 IVECO？
 
-IVECO Group · Buyer / 買方要求 · Global · Revision 01, 2025-11-24<br>[`iveco-group-csr`](../../catalog/atlas/industry.json#L3066) · §16 Contingency Plans, p. 9
+IVECO Group · Buyer / 買方要求 · Global · Revision 01, 2025-11-24<br>[`iveco-group-csr`](../../catalog/atlas/industry.json#L3170) · §16 Contingency Plans, p. 9
 
 **Limit · 界線** A sudden interruption requires notice as soon as known. The six-hour outer limit alone cannot establish prompt notice. Foreseeable events follow a different test.
 
@@ -325,7 +363,7 @@ IVECO Group · Buyer / 買方要求 · Global · Revision 01, 2025-11-24<br>[`iv
 
 **Was the proposed site transfer submitted for customer review?**<br>擬議的轉廠作業是否已提交客戶審查？
 
-Renault Group · Buyer / 買方要求 · Global · Version 5.0, effective April 2026<br>[`renault-group-csr`](../../catalog/atlas/industry.json#L3114) · §§8.3.4.4 and 8.5.6.1
+Renault Group · Buyer / 買方要求 · Global · Version 5.0, effective April 2026<br>[`renault-group-csr`](../../catalog/atlas/industry.json#L3218) · §§8.3.4.4 and 8.5.6.1
 
 **Limit · 界線** A notification is separate from validation. Check the applicable RGPQP forms, programme and customer response.
 
@@ -344,7 +382,7 @@ Renault Group · Buyer / 買方要求 · Global · Version 5.0, effective April 
 
 **How was the supplier-initiated serial production change classified?**<br>供應商提出的量產變更如何分級？
 
-Stellantis · Buyer / 買方要求 · Global · Version 1, issued June 2025, effective July 2025<br>[`stellantis-csr`](../../catalog/atlas/industry.json#L3157) · §8.5.6.1, QRS §3.4, p. 9
+Stellantis · Buyer / 買方要求 · Global · Version 1, issued June 2025, effective July 2025<br>[`stellantis-csr`](../../catalog/atlas/industry.json#L3261) · §8.5.6.1, QRS §3.4, p. 9
 
 **Limit · 界線** Obtain the applicable change procedure and confirm the required validation and PPAP submission level.
 
@@ -397,7 +435,7 @@ UK Parliament · Law / 法規 · UK · 1979 c. 54 · provision observed 14 Dec 2
 
 **Can an auditor trained on the 2016 edition perform the planned 2023 process audit?**<br>受過 2016 年版訓練的稽核員能否執行預定的 2023 年版製程稽核？
 
-VDA QMC · Standard / 準則與標準 · Global · January 2023<br>[`vda-6-3`](../../catalog/atlas/industry.json#L3262) · VDA 6.3 FAQ, Qualification / Extension questions 1–4
+VDA QMC · Standard / 準則與標準 · Global · January 2023<br>[`vda-6-3`](../../catalog/atlas/industry.json#L3366) · VDA 6.3 FAQ, Qualification / Extension questions 1–4
 
 **Limit · 界線** This check concerns the 2016-to-2023 upgrade route. Verify the customer’s transition plan and individual qualification history.
 
@@ -414,7 +452,7 @@ VDA QMC · Standard / 準則與標準 · Global · January 2023<br>[`vda-6-3`](.
 
 **What decision permits production of this changed revision?**<br>哪份決定允許生產此次變更後的版本？
 
-Volkswagen Group · Buyer / 買方要求 · Global · March 2022<br>[`volkswagen-group-csr`](../../catalog/atlas/industry.json#L3200) · §§8.3.6.1 and 8.5.6, change management
+Volkswagen Group · Buyer / 買方要求 · Global · March 2022<br>[`volkswagen-group-csr`](../../catalog/atlas/industry.json#L3304) · §§8.3.6.1 and 8.5.6, change management
 
 **Limit · 界線** Verify the referenced Formel Q and VW 01155 procedures and the programme boundary.
 
@@ -431,7 +469,7 @@ Volkswagen Group · Buyer / 買方要求 · Global · March 2022<br>[`volkswagen
 
 **What supplier performance record did the certification body receive before the audit?**<br>驗證機構在稽核前收到了哪些供應商績效紀錄？
 
-Volvo Group · Buyer / 買方要求 · Global · Version 2, effective 2025-02-28<br>[`volvo-group-csr`](../../catalog/atlas/industry.json#L3231) · Section 2, Online Supplier Scorecard Guide
+Volvo Group · Buyer / 買方要求 · Global · Version 2, effective 2025-02-28<br>[`volvo-group-csr`](../../catalog/atlas/industry.json#L3335) · Section 2, Online Supplier Scorecard Guide
 
 **Limit · 界線** Verify the listed Volvo Group business and audit. Do not infer Volvo Cars coverage from the group name.
 
@@ -448,7 +486,7 @@ Volvo Group · Buyer / 買方要求 · Global · Version 2, effective 2025-02-28
 
 **Can someone complete this review with a keyboard?**<br>使用者能否只靠鍵盤完成審查？
 
-W3C · Standard / 準則與標準 · Global · 2.2<br>[`digital-wcag`](../../catalog/atlas/digital.json#L1337) · Success criteria 1.2.2, 2.1.1 and 2.1.2
+W3C · Standard / 準則與標準 · Global · 2.2<br>[`digital-wcag`](../../catalog/atlas/digital.json#L1583) · Success criteria 1.2.2, 2.1.1 and 2.1.2
 
 **Limit · 界線** Determine the required conformance level and exceptions. One interaction cannot establish whole-site accessibility.
 
@@ -487,7 +525,7 @@ These questions guide investigation. No WSE evidence check is attached.<br>以�
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[AIAG Automotive Quality Core Tools](#wse-aiag-core-tools) · [Digital Services Act](#wse-eu-dsa) · [European Accessibility Act](#wse-eu-accessibility) · [IVDR](#wse-eu-ivdr) · [Machinery Directive](#wse-eu-machinery) · [Machinery Regulation](#wse-eu-machinery-regulation) · [Product Liability Directive](#wse-eu-product-liability) · [Radio Equipment Directive](#wse-eu-radio) · [Right to repair](#wse-eu-repair) · [GRI 416](#wse-gri-416) · [GRI 417](#wse-gri-417) · [Geely Holding Group CSR](#wse-geely-holding-group-csr) · [IATF 16949](#wse-iatf-16949) · [MAQMSR](#wse-iatf-maqmsr) · [IEC 60204-1](#wse-iec-60204-1-2016) · [IEC 61010-1](#wse-iec-61010-1-2010) · [IEC 61508-1](#wse-iec-61508-1-2010) · [IEC 62061](#wse-iec-62061-2021) · [IPC-1602](#wse-ipc-1602) · [IPC-2221](#wse-ipc-2221) · [IPC-6012](#wse-ipc-6012) · [IPC-6012xA](#wse-ipc-6012xa) · [IPC-6013](#wse-ipc-6013) · [IPC-6018](#wse-ipc-6018) · [IPC-7095](#wse-ipc-7095) · [IPC-7711/21](#wse-ipc-7711-21) · [IPC-9701](#wse-ipc-9701) · [IPC-A-600](#wse-ipc-a-600) · [IPC-A-610](#wse-ipc-a-610) · [IPC/WHMA-A-620](#wse-ipc-whma-a-620) · [J-STD-001](#wse-j-std-001) · [J-STD-020](#wse-j-std-020) · [ISO 9000](#wse-iso-9000-2026) · [ISO 9001](#wse-iso-9001-2015) · [ISO 9001](#wse-iso-9001-2026) · [ISO 9004](#wse-iso-9004-2018) · [ISO 10002](#wse-iso-10002-2018) · [ISO 10005](#wse-iso-10005-2018) · [ISO 10006](#wse-iso-10006-2017) · [ISO 10007](#wse-iso-10007-2017) · [ISO 10012](#wse-iso-10012-2026) · [ISO 10218-1](#wse-iso-10218-1-2025) · [ISO 12100](#wse-iso-12100-2010) · [ISO 13485](#wse-iso-13485-2016) · [ISO 13849-1](#wse-iso-13849-1-2023) · [ISO 13849-2](#wse-iso-13849-2-2012) · [ISO 14644-14](#wse-iso-14644-14-2026) · [ISO 14971](#wse-iso-14971-2019) · [ISO 21448](#wse-iso-21448-2022) · [ISO 22000](#wse-iso-22000-2018) · [ISO 22005](#wse-iso-22005-2007) · [ISO 26262-2](#wse-iso-26262-2-2018) · [ISO 26262-8](#wse-iso-26262-8-2018) · [Mercedes-Benz CSR](#wse-mercedes-benz-csr) · [SEMI S2](#wse-semi-s2) · [SEMI S3](#wse-semi-s3) · [SEMI S10](#wse-semi-s10) · [SEMI S22](#wse-semi-s22)
+[AIAG Automotive Quality Core Tools](#wse-aiag-core-tools) · [Digital Services Act](#wse-eu-dsa) · [European Accessibility Act](#wse-eu-accessibility) · [IVDR](#wse-eu-ivdr) · [Machinery Directive](#wse-eu-machinery) · [Machinery Regulation](#wse-eu-machinery-regulation) · [Product Liability Directive](#wse-eu-product-liability) · [Radio Equipment Directive](#wse-eu-radio) · [Right to repair](#wse-eu-repair) · [GRI 416](#wse-gri-416) · [GRI 417](#wse-gri-417) · [Geely Holding Group CSR](#wse-geely-holding-group-csr) · [IATF 16949](#wse-iatf-16949) · [MAQMSR](#wse-iatf-maqmsr) · [IEC 60204-1](#wse-iec-60204-1-2016) · [IEC 61010-1](#wse-iec-61010-1-2010) · [IEC 61508-1](#wse-iec-61508-1-2010) · [IEC 62061](#wse-iec-62061-2021) · [IPC-1602](#wse-ipc-1602) · [IPC-2221](#wse-ipc-2221) · [IPC-6012](#wse-ipc-6012) · [IPC-6012xA](#wse-ipc-6012xa) · [IPC-6013](#wse-ipc-6013) · [IPC-6018](#wse-ipc-6018) · [IPC-7095](#wse-ipc-7095) · [IPC-7711/21](#wse-ipc-7711-21) · [IPC-9701](#wse-ipc-9701) · [IPC-A-600](#wse-ipc-a-600) · [IPC-A-610](#wse-ipc-a-610) · [IPC/WHMA-A-620](#wse-ipc-whma-a-620) · [J-STD-001](#wse-j-std-001) · [J-STD-020](#wse-j-std-020) · [ISO 9000](#wse-iso-9000-2026) · [ISO 9001](#wse-iso-9001-2015) · [ISO 9001](#wse-iso-9001-2026) · [ISO 9004](#wse-iso-9004-2018) · [ISO 10002](#wse-iso-10002-2018) · [ISO 10005](#wse-iso-10005-2018) · [ISO 10006](#wse-iso-10006-2017) · [ISO 10007](#wse-iso-10007-2017) · [ISO 10012](#wse-iso-10012-2026) · [ISO 10218-1](#wse-iso-10218-1-2025) · [ISO 12100](#wse-iso-12100-2010) · [ISO 13485](#wse-iso-13485-2016) · [ISO 13849-1](#wse-iso-13849-1-2023) · [ISO 13849-2](#wse-iso-13849-2-2012) · [ISO 14644-14](#wse-iso-14644-14-2026) · [ISO 14971](#wse-iso-14971-2019) · [ISO 21448](#wse-iso-21448-2022) · [ISO 22005](#wse-iso-22005-2007) · [ISO 26262-2](#wse-iso-26262-2-2018) · [ISO 26262-8](#wse-iso-26262-8-2018) · [Mercedes-Benz CSR](#wse-mercedes-benz-csr) · [SEMI S2](#wse-semi-s2) · [SEMI S3](#wse-semi-s3) · [SEMI S10](#wse-semi-s10) · [SEMI S22](#wse-semi-s22)
 
 </details>
 
@@ -497,7 +535,7 @@ These questions guide investigation. No WSE evidence check is attached.<br>以�
 
 **Which customer-specified manuals and versions govern this part submission?**<br>此零件送審須依循客戶指定的哪些手冊及版本？
 
-AIAG · Guidance / 指引 · Global · Publisher overview observed 2026-12-14<br>[`aiag-core-tools`](../../catalog/atlas/industry.json#L2879) · Automotive Quality Core Tools · individual tool listings
+AIAG · Guidance / 指引 · Global · Publisher overview observed 2026-12-14<br>[`aiag-core-tools`](../../catalog/atlas/industry.json#L2983) · Automotive Quality Core Tools · individual tool listings
 
 **Limit · 界線** The overview identifies tool families. Obtain the contractually selected manuals and customer requirements before assessing evidence.
 
@@ -607,7 +645,7 @@ GRI · Standard / 準則與標準 · Global · 2016<br>[`gri-417`](../../catalog
 
 **Which manual entry governs approval of this production part?**<br>這個量產件的核准須依循哪一項手冊規定？
 
-Geely Holding Group · Buyer / 買方要求 · Global · June 2025<br>[`geely-holding-group-csr`](../../catalog/atlas/industry.json#L3006) · Scope and §8.3.4.4 → Supplier Quality Management Manual V1.0 §2.4.7
+Geely Holding Group · Buyer / 買方要求 · Global · June 2025<br>[`geely-holding-group-csr`](../../catalog/atlas/industry.json#L3110) · Scope and §8.3.4.4 → Supplier Quality Management Manual V1.0 §2.4.7
 
 **Limit · 界線** The scope excludes Volvo Cars. Confirm brand, programme and access to the referenced manual.
 
@@ -617,7 +655,7 @@ Geely Holding Group · Buyer / 買方要求 · Global · June 2025<br>[`geely-ho
 
 **Does the site certificate cover the activity being offered to this automotive customer?**<br>廠區證書是否涵蓋向此汽車客戶提供的作業？
 
-IATF · Standard / 準則與標準 · Global · 2016<br>[`iatf-16949`](../../catalog/atlas/industry.json#L2862) · About IATF 16949:2016, relationship to ISO 9001
+IATF · Standard / 準則與標準 · Global · 2016<br>[`iatf-16949`](../../catalog/atlas/industry.json#L2966) · About IATF 16949:2016, relationship to ISO 9001
 
 **Limit · 界線** Check certificate scope, exclusions, current status and applicable customer supplements. Verify the referenced ISO 9001 edition before applying a later revision.
 
@@ -627,7 +665,7 @@ IATF · Standard / 準則與標準 · Global · 2016<br>[`iatf-16949`](../../cat
 
 **Which sub-tier manufacturing changes need customer notification under the agreed quality plan?**<br>依約定的品質計畫，哪些次階供應商製造變更需通知客戶？
 
-IATF · Standard / 準則與標準 · Global · Second edition, September 2017<br>[`iatf-maqmsr`](../../catalog/atlas/industry.json#L2989) · §§4.2, 6.1 and 6.6
+IATF · Standard / 準則與標準 · Global · Second edition, September 2017<br>[`iatf-maqmsr`](../../catalog/atlas/industry.json#L3093) · §§4.2, 6.1 and 6.6
 
 **Limit · 界線** Confirm the customer’s supplier development route and licensed IATF references. A selected subset cannot establish IATF certification.
 
@@ -637,7 +675,7 @@ IATF · Standard / 準則與標準 · Global · Second edition, September 2017<b
 
 **Which machine electrical tests cover the actual supply configuration?**<br>哪些機械電氣測試涵蓋實際供電配置？
 
-IEC · Standard / 準則與標準 · Global · 2016<br>[`iec-60204-1-2016`](../../catalog/atlas/industry.json#L2239) · IEC Webstore · IEC 60204-1:2016 publication summary
+IEC · Standard / 準則與標準 · Global · 2016<br>[`iec-60204-1-2016`](../../catalog/atlas/industry.json#L2343) · IEC Webstore · IEC 60204-1:2016 publication summary
 
 **Limit · 界線** Check the licensed edition and applicable amendments. The publication summary is insufficient for conformity assessment.
 
@@ -647,7 +685,7 @@ IEC · Standard / 準則與標準 · Global · 2016<br>[`iec-60204-1-2016`](../.
 
 **Does the laboratory equipment safety review cover this use environment?**<br>實驗室設備安全審查是否涵蓋此使用環境？
 
-IEC · Standard / 準則與標準 · Global · 2010<br>[`iec-61010-1-2010`](../../catalog/atlas/industry.json#L2137) · EVS · General information and Scope · IEC 61010-1:2010
+IEC · Standard / 準則與標準 · Global · 2010<br>[`iec-61010-1-2010`](../../catalog/atlas/industry.json#L2241) · EVS · General information and Scope · IEC 61010-1:2010
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -657,7 +695,7 @@ IEC · Standard / 準則與標準 · Global · 2010<br>[`iec-61010-1-2010`](../.
 
 **Which safety functions fall inside the functional safety assessment?**<br>功能安全評估範圍包含哪些安全功能？
 
-IEC · Standard / 準則與標準 · Global · 2010<br>[`iec-61508-1-2010`](../../catalog/atlas/industry.json#L2120) · EVS · General information and Scope · IEC 61508-1:2010
+IEC · Standard / 準則與標準 · Global · 2010<br>[`iec-61508-1-2010`](../../catalog/atlas/industry.json#L2224) · EVS · General information and Scope · IEC 61508-1:2010
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -667,7 +705,7 @@ IEC · Standard / 準則與標準 · Global · 2010<br>[`iec-61508-1-2010`](../.
 
 **Which tests validate the machinery safety control system?**<br>哪些測試能確效機械安全控制系統？
 
-IEC · Standard / 準則與標準 · Global · 2021<br>[`iec-62061-2021`](../../catalog/atlas/industry.json#L2171) · EVS · General information and Scope · IEC 62061:2021
+IEC · Standard / 準則與標準 · Global · 2021<br>[`iec-62061-2021`](../../catalog/atlas/industry.json#L2275) · EVS · General information and Scope · IEC 62061:2021
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -677,7 +715,7 @@ IEC · Standard / 準則與標準 · Global · 2021<br>[`iec-62061-2021`](../../
 
 **What storage history is available for the quarantined boards?**<br>待判定的隔離板材有哪些儲存紀錄？
 
-IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev A 11/24<br>[`ipc-1602`](../../catalog/atlas/industry.json#L3494) · IPC Standards Revision Table · IPC-1602
+IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev A 11/24<br>[`ipc-1602`](../../catalog/atlas/industry.json#L3598) · IPC Standards Revision Table · IPC-1602
 
 **Limit · 界線** Publisher revision table only. Obtain the specified edition, amendments, applicable class and customer acceptance terms.
 
@@ -687,7 +725,7 @@ IPC / Global Electronics Association · Standard / 準則與標準 · Global · 
 
 **Which board design revision is the basis of the fabrication release?**<br>製造放行依據哪個電路板設計版本？
 
-IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev C 12/23<br>[`ipc-2221`](../../catalog/atlas/industry.json#L3579) · IPC Standards Revision Table · IPC-2221
+IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev C 12/23<br>[`ipc-2221`](../../catalog/atlas/industry.json#L3709) · IPC Standards Revision Table · IPC-2221
 
 **Limit · 界線** Publisher revision table only. Obtain the specified edition, amendments, applicable class and customer acceptance terms.
 
@@ -697,7 +735,7 @@ IPC / Global Electronics Association · Standard / 準則與標準 · Global · 
 
 **Does qualification cover the new rigid board construction?**<br>認可範圍是否涵蓋新的硬板結構？
 
-IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev F 9/23<br>[`ipc-6012`](../../catalog/atlas/industry.json#L3698) · IPC Standards Revision Table · IPC-6012
+IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev F 9/23<br>[`ipc-6012`](../../catalog/atlas/industry.json#L3828) · IPC Standards Revision Table · IPC-6012
 
 **Limit · 界線** Publisher revision table only. Obtain the specified edition, amendments, applicable class and customer acceptance terms.
 
@@ -707,7 +745,7 @@ IPC / Global Electronics Association · Standard / 準則與標準 · Global · 
 
 **Which automotive addendum is called out on the board order?**<br>電路板訂單指定哪份車用增補文件？
 
-IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev FA 12/25<br>[`ipc-6012xa`](../../catalog/atlas/industry.json#L3715) · IPC Standards Revision Table · IPC-6012xA
+IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev FA 12/25<br>[`ipc-6012xa`](../../catalog/atlas/industry.json#L3845) · IPC Standards Revision Table · IPC-6012xA
 
 **Limit · 界線** Publisher revision table only. Obtain the specified edition, amendments, applicable class and customer acceptance terms.
 
@@ -717,7 +755,7 @@ IPC / Global Electronics Association · Standard / 準則與標準 · Global · 
 
 **What qualification record covers the proposed flexible board?**<br>哪份認可紀錄涵蓋擬採用的軟板？
 
-IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev E 9/21<br>[`ipc-6013`](../../catalog/atlas/industry.json#L3732) · IPC Standards Revision Table · IPC-6013
+IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev E 9/21<br>[`ipc-6013`](../../catalog/atlas/industry.json#L3862) · IPC Standards Revision Table · IPC-6013
 
 **Limit · 界線** Publisher revision table only. Obtain the specified edition, amendments, applicable class and customer acceptance terms.
 
@@ -727,7 +765,7 @@ IPC / Global Electronics Association · Standard / 準則與標準 · Global · 
 
 **Does the test sample represent the ordered high-frequency board construction?**<br>測試樣品是否代表訂購的高頻板結構？
 
-IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev D 2/22<br>[`ipc-6018`](../../catalog/atlas/industry.json#L3749) · IPC Standards Revision Table · IPC-6018
+IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev D 2/22<br>[`ipc-6018`](../../catalog/atlas/industry.json#L3879) · IPC Standards Revision Table · IPC-6018
 
 **Limit · 界線** Publisher revision table only. Obtain the specified edition, amendments, applicable class and customer acceptance terms.
 
@@ -737,7 +775,7 @@ IPC / Global Electronics Association · Standard / 準則與標準 · Global · 
 
 **Which assembly records cover the proposed BGA package change?**<br>哪些組裝紀錄涵蓋擬議的 BGA 封裝變更？
 
-IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev E 9/24<br>[`ipc-7095`](../../catalog/atlas/industry.json#L3766) · IPC Standards Revision Table · IPC-7095
+IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev E 9/24<br>[`ipc-7095`](../../catalog/atlas/industry.json#L3896) · IPC Standards Revision Table · IPC-7095
 
 **Limit · 界線** Publisher revision table only. Obtain the specified edition, amendments, applicable class and customer acceptance terms.
 
@@ -747,7 +785,7 @@ IPC / Global Electronics Association · Standard / 準則與標準 · Global · 
 
 **Which operation was authorised for the reworked assembly?**<br>重工組件獲准進行哪項作業？
 
-IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev D 1/24<br>[`ipc-7711-21`](../../catalog/atlas/industry.json#L3783) · IPC Standards Revision Table · IPC-7711/21
+IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev D 1/24<br>[`ipc-7711-21`](../../catalog/atlas/industry.json#L3913) · IPC Standards Revision Table · IPC-7711/21
 
 **Limit · 界線** Publisher revision table only. Obtain the specified edition, amendments, applicable class and customer acceptance terms.
 
@@ -757,7 +795,7 @@ IPC / Global Electronics Association · Standard / 準則與標準 · Global · 
 
 **Which thermal cycling profile supports the fatigue life comparison?**<br>疲勞壽命比較依據哪個熱循環條件？
 
-IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev B 2/22<br>[`ipc-9701`](../../catalog/atlas/industry.json#L3800) · IPC Standards Revision Table · IPC-9701
+IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev B 2/22<br>[`ipc-9701`](../../catalog/atlas/industry.json#L3930) · IPC Standards Revision Table · IPC-9701
 
 **Limit · 界線** Publisher revision table only. Obtain the specified edition, amendments, applicable class and customer acceptance terms.
 
@@ -767,7 +805,7 @@ IPC / Global Electronics Association · Standard / 準則與標準 · Global · 
 
 **Which inspection criteria were agreed for the bare board lot?**<br>此批裸板約定採用哪些檢驗準則？
 
-IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev M 5/25<br>[`ipc-a-600`](../../catalog/atlas/industry.json#L3426) · IPC Standards Revision Table · IPC-A-600
+IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev M 5/25<br>[`ipc-a-600`](../../catalog/atlas/industry.json#L3530) · IPC Standards Revision Table · IPC-A-600
 
 **Limit · 界線** Publisher revision table only. Obtain the specified edition, amendments, applicable class and customer acceptance terms.
 
@@ -777,7 +815,7 @@ IPC / Global Electronics Association · Standard / 準則與標準 · Global · 
 
 **Are the assembly inspection records tied to the class ordered by the customer?**<br>組裝檢驗紀錄是否對應客戶訂購的產品等級？
 
-IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev J 3/24<br>[`ipc-a-610`](../../catalog/atlas/industry.json#L3443) · IPC Standards Revision Table · IPC-A-610
+IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev J 3/24<br>[`ipc-a-610`](../../catalog/atlas/industry.json#L3547) · IPC Standards Revision Table · IPC-A-610
 
 **Limit · 界線** Publisher revision table only. Obtain the specified edition, amendments, applicable class and customer acceptance terms.
 
@@ -787,7 +825,7 @@ IPC / Global Electronics Association · Standard / 準則與標準 · Global · 
 
 **Does the inspection cover the replacement harness and termination type?**<br>檢驗是否涵蓋替代線束與端接型式？
 
-IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev F 10/25<br>[`ipc-whma-a-620`](../../catalog/atlas/industry.json#L3460) · IPC Standards Revision Table · IPC/WHMA-A-620
+IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev F 10/25<br>[`ipc-whma-a-620`](../../catalog/atlas/industry.json#L3564) · IPC Standards Revision Table · IPC/WHMA-A-620
 
 **Limit · 界線** Publisher revision table only. Obtain the specified edition, amendments, applicable class and customer acceptance terms.
 
@@ -797,7 +835,7 @@ IPC / Global Electronics Association · Standard / 準則與標準 · Global · 
 
 **Which soldering process revision produced the assemblies under review?**<br>受審組件採用哪個版本的焊接製程？
 
-IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev J 4/24<br>[`j-std-001`](../../catalog/atlas/industry.json#L3361) · IPC Standards Revision Table · J-STD-001
+IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev J 4/24<br>[`j-std-001`](../../catalog/atlas/industry.json#L3465) · IPC Standards Revision Table · J-STD-001
 
 **Limit · 界線** Publisher revision table only. Obtain the specified edition, amendments, applicable class and customer acceptance terms.
 
@@ -807,7 +845,7 @@ IPC / Global Electronics Association · Standard / 準則與標準 · Global · 
 
 **Which moisture sensitivity classification covers this package?**<br>此封裝適用哪個濕氣敏感等級？
 
-IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev F 11/22<br>[`j-std-020`](../../catalog/atlas/industry.json#L3409) · IPC Standards Revision Table · J-STD-020
+IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev F 11/22<br>[`j-std-020`](../../catalog/atlas/industry.json#L3513) · IPC Standards Revision Table · J-STD-020
 
 **Limit · 界線** Publisher revision table only. Obtain the specified edition, amendments, applicable class and customer acceptance terms.
 
@@ -907,7 +945,7 @@ ISO · Standard / 準則與標準 · Global · 2026<br>[`iso-10012-2026`](../../
 
 **Which industrial robot design was assessed for safety?**<br>哪個工業機器人設計已接受安全評估？
 
-ISO · Standard / 準則與標準 · Global · 2025<br>[`iso-10218-1-2025`](../../catalog/atlas/industry.json#L1749) · EVS · General information and Scope · ISO 10218-1:2025
+ISO · Standard / 準則與標準 · Global · 2025<br>[`iso-10218-1-2025`](../../catalog/atlas/industry.json#L1853) · EVS · General information and Scope · ISO 10218-1:2025
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -917,7 +955,7 @@ ISO · Standard / 準則與標準 · Global · 2025<br>[`iso-10218-1-2025`](../.
 
 **Which hazards remain after the proposed machinery design changes?**<br>機械設計變更後還有哪些殘餘危害？
 
-ISO · Standard / 準則與標準 · Global · 2010<br>[`iso-12100-2010`](../../catalog/atlas/industry.json#L1698) · EVS · General information and Scope · ISO 12100:2010
+ISO · Standard / 準則與標準 · Global · 2010<br>[`iso-12100-2010`](../../catalog/atlas/industry.json#L1802) · EVS · General information and Scope · ISO 12100:2010
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -937,7 +975,7 @@ ISO · Standard / 準則與標準 · Global · 2016<br>[`iso-13485-2016`](../../
 
 **What evidence supports the specified safety performance of the control design?**<br>哪些證據支持控制設計所指定的安全性能？
 
-ISO · Standard / 準則與標準 · Global · 2023<br>[`iso-13849-1-2023`](../../catalog/atlas/industry.json#L1715) · EVS · General information and Scope · ISO 13849-1:2023
+ISO · Standard / 準則與標準 · Global · 2023<br>[`iso-13849-1-2023`](../../catalog/atlas/industry.json#L1819) · EVS · General information and Scope · ISO 13849-1:2023
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -947,7 +985,7 @@ ISO · Standard / 準則與標準 · Global · 2023<br>[`iso-13849-1-2023`](../.
 
 **Has the installed safety control configuration been validated?**<br>現場安裝的安全控制組態是否完成確效？
 
-ISO · Standard / 準則與標準 · Global · 2012<br>[`iso-13849-2-2012`](../../catalog/atlas/industry.json#L1732) · EVS · General information and Scope · ISO 13849-2:2012
+ISO · Standard / 準則與標準 · Global · 2012<br>[`iso-13849-2-2012`](../../catalog/atlas/industry.json#L1836) · EVS · General information and Scope · ISO 13849-2:2012
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -957,7 +995,7 @@ ISO · Standard / 準則與標準 · Global · 2012<br>[`iso-13849-2-2012`](../.
 
 **Do the equipment particle tests represent its planned cleanroom use?**<br>設備粒子測試是否反映預定的無塵室用途？
 
-ISO · Standard / 準則與標準 · Global · 2026<br>[`iso-14644-14-2026`](../../catalog/atlas/industry.json#L1885) · EVS · General information and Scope · ISO 14644-14:2026
+ISO · Standard / 準則與標準 · Global · 2026<br>[`iso-14644-14-2026`](../../catalog/atlas/industry.json#L1989) · EVS · General information and Scope · ISO 14644-14:2026
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -977,17 +1015,7 @@ ISO · Standard / 準則與標準 · Global · 2019<br>[`iso-14971-2019`](../../
 
 **Which foreseeable scenarios expose limitations of the intended vehicle function?**<br>哪些可預見情境會暴露車輛預期功能的限制？
 
-ISO · Standard / 準則與標準 · Global · 2022<br>[`iso-21448-2022`](../../catalog/atlas/industry.json#L1953) · EVS · General information and Scope · ISO 21448:2022
-
-**Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
-
-<a name="wse-iso-22000-2018"></a>
-
-### [ISO 22000](https://www.evs.ee/en/iso-22000-2018) · Food safety management systems — Requirements for any organization in the food chain
-
-**What food safety controls change when a processing step moves off site?**<br>改由廠外加工時，哪些食品安全管制措施須調整？
-
-ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-22000-2018`](../../catalog/atlas/industry.json#L659) · EVS · General information and Scope · ISO 22000:2018
+ISO · Standard / 準則與標準 · Global · 2022<br>[`iso-21448-2022`](../../catalog/atlas/industry.json#L2057) · EVS · General information and Scope · ISO 21448:2022
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -997,7 +1025,7 @@ ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-22000-2018`](../../
 
 **Can the affected food lot be traced through processing and distribution?**<br>能否沿加工與配送紀錄追溯受影響食品批次？
 
-ISO · Standard / 準則與標準 · Global · 2007<br>[`iso-22005-2007`](../../catalog/atlas/industry.json#L676) · EVS · General information and Scope · ISO 22005:2007
+ISO · Standard / 準則與標準 · Global · 2007<br>[`iso-22005-2007`](../../catalog/atlas/industry.json#L702) · EVS · General information and Scope · ISO 22005:2007
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -1007,7 +1035,7 @@ ISO · Standard / 準則與標準 · Global · 2007<br>[`iso-22005-2007`](../../
 
 **Who owns functional safety decisions for this vehicle programme?**<br>此車輛專案的功能安全決策由誰負責？
 
-ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-26262-2-2018`](../../catalog/atlas/industry.json#L1919) · EVS · General information and Scope · ISO 26262-2:2018
+ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-26262-2-2018`](../../catalog/atlas/industry.json#L2023) · EVS · General information and Scope · ISO 26262-2:2018
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -1017,7 +1045,7 @@ ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-26262-2-2018`](../.
 
 **Which supporting records link the vehicle component change to its safety review?**<br>哪些紀錄能將車用零件變更連結至安全審查？
 
-ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-26262-8-2018`](../../catalog/atlas/industry.json#L1936) · EVS · General information and Scope · ISO 26262-8:2018
+ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-26262-8-2018`](../../catalog/atlas/industry.json#L2040) · EVS · General information and Scope · ISO 26262-8:2018
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -1027,7 +1055,7 @@ ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-26262-8-2018`](../.
 
 **Which retention period applies to the parts documentation?**<br>零件文件適用哪一項保存期限？
 
-Mercedes-Benz · Buyer / 買方要求 · Global · February 2022, MBST 2020 references<br>[`mercedes-benz-csr`](../../catalog/atlas/industry.json#L3097) · §7.5.3.2.1 → MBST 13/19 §7
+Mercedes-Benz · Buyer / 買方要求 · Global · February 2022, MBST 2020 references<br>[`mercedes-benz-csr`](../../catalog/atlas/industry.json#L3201) · §7.5.3.2.1 → MBST 13/19 §7
 
 **Limit · 界線** This cross-reference requires the applicable Mercedes-Benz Special Terms and customer agreement.
 
@@ -1037,7 +1065,7 @@ Mercedes-Benz · Buyer / 買方要求 · Global · February 2022, MBST 2020 refe
 
 **What equipment configuration does the environmental, health and safety evaluation cover?**<br>環安衛評估涵蓋哪個設備組態？
 
-SEMI · Standard / 準則與標準 · Global · SEMI S2-0724E<br>[`semi-s2`](../../catalog/atlas/industry.json#L2304) · SEMI Store · SEMI S2 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI S2-0724E<br>[`semi-s2`](../../catalog/atlas/industry.json#L2408) · SEMI Store · SEMI S2 · Revision and Abstract
 
 **Limit · 界線** Check the licensed revision named in the order and the actual equipment or fab boundary. Store status alone cannot establish customer acceptance.
 
@@ -1047,7 +1075,7 @@ SEMI · Standard / 準則與標準 · Global · SEMI S2-0724E<br>[`semi-s2`](../
 
 **Does the safety review cover the selected process liquid heating system?**<br>安全審查是否涵蓋所選的製程液體加熱系統？
 
-SEMI · Standard / 準則與標準 · Global · SEMI S3-1211 (Reapproved 1017)E<br>[`semi-s3`](../../catalog/atlas/industry.json#L2434) · SEMI Store · SEMI S3 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI S3-1211 (Reapproved 1017)E<br>[`semi-s3`](../../catalog/atlas/industry.json#L2538) · SEMI Store · SEMI S3 · Revision and Abstract
 
 **Limit · 界線** Check the licensed revision named in the order and the actual equipment or fab boundary. Store status alone cannot establish customer acceptance.
 
@@ -1057,7 +1085,7 @@ SEMI · Standard / 準則與標準 · Global · SEMI S3-1211 (Reapproved 1017)E<
 
 **Which operating hazards remain after the proposed risk controls?**<br>採用擬議的風險管制措施後仍有哪些操作危害？
 
-SEMI · Standard / 準則與標準 · Global · SEMI S10-0526<br>[`semi-s10`](../../catalog/atlas/industry.json#L2352) · SEMI Store · SEMI S10 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI S10-0526<br>[`semi-s10`](../../catalog/atlas/industry.json#L2456) · SEMI Store · SEMI S10 · Revision and Abstract
 
 **Limit · 界線** Check the licensed revision named in the order and the actual equipment or fab boundary. Store status alone cannot establish customer acceptance.
 
@@ -1067,7 +1095,7 @@ SEMI · Standard / 準則與標準 · Global · SEMI S10-0526<br>[`semi-s10`](..
 
 **Which electrical design revision was evaluated for equipment safety?**<br>設備安全評估採用哪個電氣設計版本？
 
-SEMI · Standard / 準則與標準 · Global · SEMI S22-0718E<br>[`semi-s22`](../../catalog/atlas/industry.json#L2386) · SEMI Store · SEMI S22 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI S22-0718E<br>[`semi-s22`](../../catalog/atlas/industry.json#L2490) · SEMI Store · SEMI S22 · Revision and Abstract
 
 **Limit · 界線** Check the licensed revision named in the order and the actual equipment or fab boundary. Store status alone cannot establish customer acceptance.
 

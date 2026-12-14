@@ -161,6 +161,7 @@ def _tasks(sources):
         "Pick a task. Follow a source to check the edition, limits and evidence to request. "
         "A task suggests questions. Review the contract, jurisdiction and effective date before applying them.<br>"
         "選擇任務後，點選來源檢視版本、界線及應備佐證。任務只提供選查方向，適用性須依合約、司法管轄區及生效日確認。", "",
+        "[Intent and dependencies · 目的與依賴關係](intent.md) · [Cross-border payment · 跨境付款](cross-border.md) · [Seven industries · 七個產業](sectors.md)", "",
         f"[All topics · 全部領域](README.md) · [Offline browser · 離線瀏覽器](WSE.html) · {USAGE}", "",
     ]
     for key, task in TASKS.items():
@@ -170,12 +171,20 @@ def _tasks(sources):
                       "<br>".join(task["question"]), ""])
         url = f"https://andydrewie.github.io/world-standards-engine/standards/?task={key}"
         lines.extend([f"[Explore sources]({url}) · [查找來源]({url}&lang=zh-Hant)", ""])
+        if key in ("trade", "counterparty", "payments"):
+            lines.extend(["[The payee changed · 收款人變更了](cross-border.md)", ""])
+        if key == "dependencies":
+            lines.extend(["Use `--task dependencies` to select these questions. Add `--intent intent.json` "
+                          "to compare the supplier links you declare.<br>用 `--task dependencies` 選取這些問題。"
+                          "另加 `--intent intent.json` 才會比對你填寫的供應商依賴關係。", ""])
         for sid in task["ids"]:
             record = sources[sid]
             n = len(record.get("checks", []))
             mode = f"{n} {'question' if n == 1 else 'questions'} · {n} 項查核" if n else "Reference only · 僅供查閱"
             lines.extend([f'- [{text(record["name"])}]({record["domain"]}.md#wse-{sid}) · {mode}<br>'
                           + "<br>".join(map(text, record["question"])), ""])
+        if key in ("intent", "dependencies", "hardware"):
+            lines.extend(["[Two suppliers, one foundry · 兩家供應商，同一座晶圓廠](intent.md)", ""])
         if key == "certificate":
             lines.extend(["[Replay a site withdrawal · 重現廠址佐證撤回](supplier.md)", ""])
         lines.extend(["<details>", "<summary>Source flags for the CLI · 命令列來源參數</summary>", "",
@@ -202,6 +211,7 @@ def _index(data, grouped, catalog_by_id):
         "then open its evidence checks to see what to collect.<br>"
         "**哪一項佐證會改變決策？** 依領域找到相關來源，展開查核項目，查看需要哪些資料。", "",
         f"[Choose a task · 選擇任務](tasks.md) · [Search · 搜尋](https://andydrewie.github.io/world-standards-engine/standards/) · [Offline · 離線](WSE.html?raw=true) · {USAGE} · [Supplier review · 供應商審查](supplier.md) · [Source files · 原始資料](../../catalog/atlas/) · {RIGHTS}", "",
+        "[Intent and dependencies · 目的與依賴關係](intent.md) · [Seven industries · 七個產業](sectors.md)", "",
         "**Jump to · 快速查找**  " + " · ".join(quick_links), "",
         f"**{total} sources** · {covered} with {checks} evidence checks · {total-covered} reference only<br>"
         f"**{total} 項來源** · {covered} 項共含 {checks} 個佐證查核項目 · {total-covered} 項僅供查閱", "",

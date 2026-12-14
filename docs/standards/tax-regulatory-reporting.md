@@ -61,7 +61,7 @@ GRI · Standard / 準則與標準 · Global · 2019<br>[`gri-207`](../../catalog
 
 **Does the local transaction description agree with the group’s transfer pricing policy?**<br>當地交易說明是否與集團移轉訂價政策一致？
 
-OECD · Guidance / 指引 · Global · Action 13, 2015 final report<br>[`oecd-transfer-pricing-files`](../../catalog/atlas/institutional.json#L3187) · Publication abstract, revised documentation standards
+OECD · Guidance / 指引 · Global · Action 13, 2015 final report<br>[`oecd-transfer-pricing-files`](../../catalog/atlas/institutional.json#L3239) · Publication abstract, revised documentation standards
 
 **Limit · 界線** The master file, local file and country-by-country report serve different purposes. Verify current local rules.
 
@@ -80,7 +80,7 @@ OECD · Guidance / 指引 · Global · Action 13, 2015 final report<br>[`oecd-tr
 
 **Which exchange schema applies to an amendment sent by a tax administration?**<br>稅務機關傳送更正資料時，適用哪版交換格式？
 
-OECD · Protocol / 議定書或規範 · Global · Version 2.0, October 2026<br>[`oecd-gir-xml`](../../catalog/atlas/institutional.json#L3156) · Publication abstract, exchange transition
+OECD · Protocol / 議定書或規範 · Global · Version 2.0, October 2026<br>[`oecd-gir-xml`](../../catalog/atlas/institutional.json#L3208) · Publication abstract, exchange transition
 
 **Limit · 界線** OECD exchange profile v2.0 applies from 25 June 2028. Distinguish tax authority exchange dates from domestic filing dates.
 
@@ -317,7 +317,7 @@ Vietnam Ministry of Finance · Law / 法規 · Vietnam · 16 November 2020 · am
 
 **How does the displayed number map to the extracted fact?**<br>畫面中的數字如何對應擷取的事實？
 
-XBRL International · Standard / 準則與標準 · Global · Recommendation · 18 November 2013<br>[`digital-xbrl-inline`](../../catalog/atlas/digital.json#L1503) · ix:nonFraction, scale and sign
+XBRL International · Standard / 準則與標準 · Global · Recommendation · 18 November 2013<br>[`digital-xbrl-inline`](../../catalog/atlas/digital.json#L1749) · ix:nonFraction, scale and sign
 
 **Limit · 界線** Check the transformation registry, target document and filing rules.
 
@@ -334,7 +334,7 @@ XBRL International · Standard / 準則與標準 · Global · Recommendation · 
 
 **Which entity, period and unit give meaning to the reported amount?**<br>哪個申報主體、期間與單位界定這筆金額的意義？
 
-XBRL International · Standard / 準則與標準 · Global · Recommendation · 31 December 2003 · errata 20 February 2013<br>[`digital-xbrl-21`](../../catalog/atlas/digital.json#L1431) · §§ 4.6–4.8, item, context and unit
+XBRL International · Standard / 準則與標準 · Global · Recommendation · 31 December 2003 · errata 20 February 2013<br>[`digital-xbrl-21`](../../catalog/atlas/digital.json#L1677) · §§ 4.6–4.8, item, context and unit
 
 **Limit · 界線** Instance validation leaves source accuracy, reliance and filing acceptance open.
 
@@ -508,7 +508,7 @@ Taiwan FSC · Law / 法規 · Taiwan · 12 November 2025 · 11403851755<br>[`mar
 
 **Which transformation normalizes this localized number?**<br>哪一個轉換規則將在地格式數字正規化？
 
-XBRL International · Standard / 準則與標準 · Global · Recommendation · 16 February 2022<br>[`digital-xbrl-registry`](../../catalog/atlas/digital.json#L1534) · Transformation rules by namespace
+XBRL International · Standard / 準則與標準 · Global · Recommendation · 16 February 2022<br>[`digital-xbrl-registry`](../../catalog/atlas/digital.json#L1780) · Transformation rules by namespace
 
 **Limit · 界線** Use the declared namespace. Locale assumptions can change the interpreted value.
 
@@ -518,7 +518,7 @@ XBRL International · Standard / 準則與標準 · Global · Recommendation · 
 
 **Can rounding explain this difference between a total and its contributors?**<br>合計與各分項間的差額是否可由四捨五入解釋？
 
-XBRL International · Standard / 準則與標準 · Global · Recommendation · 22 February 2023 · errata 14 February 2024<br>[`digital-xbrl-calculations`](../../catalog/atlas/digital.json#L1551) · Calculation consistency and rounding
+XBRL International · Standard / 準則與標準 · Global · Recommendation · 22 February 2023 · errata 14 February 2024<br>[`digital-xbrl-calculations`](../../catalog/atlas/digital.json#L1797) · Calculation consistency and rounding
 
 **Limit · 界線** Reconcile duplicates and applicable relationships before inferring a misstatement.
 
@@ -528,7 +528,7 @@ XBRL International · Standard / 準則與標準 · Global · Recommendation · 
 
 **Which dimension members narrow this fact to a segment?**<br>哪些維度成員將此事實限定於特定部門？
 
-XBRL International · Standard / 準則與標準 · Global · Recommendation · 18 September 2006 · errata 25 January 2012<br>[`digital-xbrl-dimensions`](../../catalog/atlas/digital.json#L1486) · Explicit and typed dimensions
+XBRL International · Standard / 準則與標準 · Global · Recommendation · 18 September 2006 · errata 25 January 2012<br>[`digital-xbrl-dimensions`](../../catalog/atlas/digital.json#L1732) · Explicit and typed dimensions
 
 **Limit · 界線** Resolve taxonomy defaults before comparing populations.
 
@@ -538,7 +538,7 @@ XBRL International · Standard / 準則與標準 · Global · Recommendation · 
 
 **Does the selected value belong to the declared enumeration domain?**<br>所選值是否屬於宣告的列舉範圍？
 
-XBRL International · Standard / 準則與標準 · Global · Recommendation · 12 February 2020<br>[`digital-xbrl-enumerations`](../../catalog/atlas/digital.json#L1738) · Enumeration domains
+XBRL International · Standard / 準則與標準 · Global · Recommendation · 12 February 2020<br>[`digital-xbrl-enumerations`](../../catalog/atlas/digital.json#L1984) · Enumeration domains
 
 **Limit · 界線** The filing taxonomy controls the permitted domain.
 
@@ -548,7 +548,7 @@ XBRL International · Standard / 準則與標準 · Global · Recommendation · 
 
 **Which aspects transfer from source facts to the derived fact?**<br>哪些面向由來源事實轉至衍生事實？
 
-XBRL International · Standard / 準則與標準 · Global · Recommendation · 22 June 2009<br>[`digital-xbrl-formula`](../../catalog/atlas/digital.json#L1568) · Formula aspects and output
+XBRL International · Standard / 準則與標準 · Global · Recommendation · 22 June 2009<br>[`digital-xbrl-formula`](../../catalog/atlas/digital.json#L1814) · Formula aspects and output
 
 **Limit · 界線** Formula semantics alone cannot establish accounting policy.
 
@@ -558,7 +558,7 @@ XBRL International · Standard / 準則與標準 · Global · Recommendation · 
 
 **Which fact properties must survive conversion between formats?**<br>哪些事實屬性必須在格式轉換後保留？
 
-XBRL International · Standard / 準則與標準 · Global · Recommendation · 13 October 2021 · errata 19 April 2023<br>[`digital-xbrl-oim`](../../catalog/atlas/digital.json#L1585) · Fact dimensions and decimals
+XBRL International · Standard / 準則與標準 · Global · Recommendation · 13 October 2021 · errata 19 April 2023<br>[`digital-xbrl-oim`](../../catalog/atlas/digital.json#L1831) · Fact dimensions and decimals
 
 **Limit · 界線** Check representation constraints and accuracy metadata in each format.
 
@@ -568,7 +568,7 @@ XBRL International · Standard / 準則與標準 · Global · Recommendation · 
 
 **Which report should the processor discover in this package?**<br>處理器應在此封裝檔找到哪份報告？
 
-XBRL International · Standard / 準則與標準 · Global · Recommendation · 22 September 2023 · errata 11 March 2025<br>[`digital-xbrl-report-package`](../../catalog/atlas/digital.json#L1687) · Package structure and report discovery
+XBRL International · Standard / 準則與標準 · Global · Recommendation · 22 September 2023 · errata 11 March 2025<br>[`digital-xbrl-report-package`](../../catalog/atlas/digital.json#L1933) · Package structure and report discovery
 
 **Limit · 界線** Package recognition cannot establish filing validity.
 
@@ -578,7 +578,7 @@ XBRL International · Standard / 準則與標準 · Global · Recommendation · 
 
 **Which fact aspects are selected by this table cell?**<br>這個表格儲存格選取哪些事實面向？
 
-XBRL International · Standard / 準則與標準 · Global · Recommendation · 18 March 2014 · errata 17 December 2024<br>[`digital-xbrl-table`](../../catalog/atlas/digital.json#L1704) · Definition and structural models
+XBRL International · Standard / 準則與標準 · Global · Recommendation · 18 March 2014 · errata 17 December 2024<br>[`digital-xbrl-table`](../../catalog/atlas/digital.json#L1950) · Definition and structural models
 
 **Limit · 界線** Rendered coordinates alone cannot identify a fact.
 
@@ -588,7 +588,7 @@ XBRL International · Standard / 準則與標準 · Global · Recommendation · 
 
 **Which entry point selects the intended taxonomy release?**<br>哪個進入點選取指定的分類標準版本？
 
-XBRL International · Standard / 準則與標準 · Global · Recommendation · 19 April 2016<br>[`digital-xbrl-taxonomy-package`](../../catalog/atlas/digital.json#L1670) · Entry points and remappings
+XBRL International · Standard / 準則與標準 · Global · Recommendation · 19 April 2016<br>[`digital-xbrl-taxonomy-package`](../../catalog/atlas/digital.json#L1916) · Entry points and remappings
 
 **Limit · 界線** A valid package does not identify the regulator’s accepted edition.
 
@@ -598,7 +598,7 @@ XBRL International · Standard / 準則與標準 · Global · Recommendation · 
 
 **Which registry entry describes the selected measure?**<br>哪個登錄項目描述所選度量？
 
-XBRL International · Standard / 準則與標準 · Global · Recommendation · 18 November 2013<br>[`digital-xbrl-utr`](../../catalog/atlas/digital.json#L1721) · Unit entries
+XBRL International · Standard / 準則與標準 · Global · Recommendation · 18 November 2013<br>[`digital-xbrl-utr`](../../catalog/atlas/digital.json#L1967) · Unit entries
 
 **Limit · 界線** Confirm the active registry content separately from its structure.
 
@@ -608,7 +608,7 @@ XBRL International · Standard / 準則與標準 · Global · Recommendation · 
 
 **How do the metadata and data columns identify each reported fact?**<br>中繼資料與欄位如何識別每筆申報事實？
 
-XBRL International · Standard / 準則與標準 · Global · Recommendation · 13 October 2021 · errata 19 April 2023<br>[`digital-xbrl-csv`](../../catalog/atlas/digital.json#L1619) · Table templates and column dimensions
+XBRL International · Standard / 準則與標準 · Global · Recommendation · 13 October 2021 · errata 19 April 2023<br>[`digital-xbrl-csv`](../../catalog/atlas/digital.json#L1865) · Table templates and column dimensions
 
 **Limit · 界線** Preserve the associated metadata and referenced templates.
 
@@ -618,7 +618,7 @@ XBRL International · Standard / 準則與標準 · Global · Recommendation · 
 
 **Which table constraints govern this submitted data file?**<br>哪些表格限制適用於此申報檔案？
 
-XBRL International · Standard / 準則與標準 · Global · Recommendation · 10 September 2026<br>[`digital-xbrl-table-constraints`](../../catalog/atlas/digital.json#L1636) · Table constraints
+XBRL International · Standard / 準則與標準 · Global · Recommendation · 10 September 2026<br>[`digital-xbrl-table-constraints`](../../catalog/atlas/digital.json#L1882) · Table constraints
 
 **Limit · 界線** Confirm that the filing program adopts this extension.
 
@@ -628,7 +628,7 @@ XBRL International · Standard / 準則與標準 · Global · Recommendation · 
 
 **Which JSON fact preserves the reported dimensions?**<br>哪筆 JSON 事實保留申報時的維度？
 
-XBRL International · Standard / 準則與標準 · Global · Recommendation · 13 October 2021 · errata 19 April 2023<br>[`digital-xbrl-json`](../../catalog/atlas/digital.json#L1602) · Facts and dimensions
+XBRL International · Standard / 準則與標準 · Global · Recommendation · 13 October 2021 · errata 19 April 2023<br>[`digital-xbrl-json`](../../catalog/atlas/digital.json#L1848) · Facts and dimensions
 
 **Limit · 界線** A generic JSON export cannot establish xBRL-JSON conformance.
 
@@ -638,7 +638,7 @@ XBRL International · Standard / 準則與標準 · Global · Recommendation · 
 
 **Does the XML context map without loss to the intended OIM dimensions?**<br>XML 情境能否完整映射至指定的 OIM 維度？
 
-XBRL International · Standard / 準則與標準 · Global · Recommendation · 13 October 2021 · errata 19 April 2023<br>[`digital-xbrl-xml`](../../catalog/atlas/digital.json#L1653) · Mapping XBRL-XML to the OIM
+XBRL International · Standard / 準則與標準 · Global · Recommendation · 13 October 2021 · errata 19 April 2023<br>[`digital-xbrl-xml`](../../catalog/atlas/digital.json#L1899) · Mapping XBRL-XML to the OIM
 
 **Limit · 界線** Review unsupported XML constructs before converting.
 

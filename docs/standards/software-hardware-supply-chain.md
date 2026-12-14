@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（9）](#checks) · [Reference only · 僅供查閱（20）](#references) · [Registered rules · 已登錄規則（7）](#rules)
+[Evidence checks · 可查核來源（20）](#checks) · [Reference only · 僅供查閱（15）](#references) · [Registered rules · 已登錄規則（7）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[ENISA · EUCC register](#wse-eu-eucc-status) · [EUCC · Regulation (EU) 2024/482](#wse-eu-eucc-certificate) · [Cyber Resilience Act](#wse-eu-cra) · [NIST CMVP · FIPS 140](#wse-nist-cmvp) · [NIST SP 800-218](#wse-digital-nist-800-218) · [NTIA SBOM](#wse-digital-ntia-sbom) · [SLSA Provenance](#wse-digital-slsa-provenance) · [TSMC Supplier Code](#wse-tsmc-supplier-code) · [Preference C06](#wse-wse-recovery-resilience)
+[ENISA · EUCC register](#wse-eu-eucc-status) · [3GPP SECAM / GSMA NESAS](#wse-telecom-nesas) · [EUCC · Regulation (EU) 2024/482](#wse-eu-eucc-certificate) · [Cyber Resilience Act](#wse-eu-cra) · [GS1 EPCIS / CBV](#wse-digital-gs1-epcis) · [IPC-1782](#wse-ipc-1782) · [ISA/IEC 62443-4-1](#wse-digital-isa-62443-4-1) · [ISA/IEC 62443-4-2](#wse-digital-isa-62443-4-2) · [ISO/IEC 27036-3](#wse-iso-iec-27036-3-2023) · [ISO/IEC 27036-4](#wse-iso-iec-27036-4-2016) · [NIST CMVP · FIPS 140](#wse-nist-cmvp) · [NIST SP 800-161](#wse-digital-nist-800-161) · [NIST SP 800-218](#wse-digital-nist-800-218) · [NIST SP 1326](#wse-nist-sp-1326) · [NIST SP 1800-34](#wse-nist-sp-1800-34) · [NTIA SBOM](#wse-digital-ntia-sbom) · [SLSA Provenance](#wse-digital-slsa-provenance) · [TSMC Supplier Code](#wse-tsmc-supplier-code) · [TCG Platform Certificate Profile](#wse-tcg-platform-certificate) · [Preference C06](#wse-wse-recovery-resilience)
 
 </details>
 
@@ -37,6 +37,25 @@ ENISA · Guidance / 指引 · European Union · EU Cybersecurity Certificates in
 - **Do the published certificate and report correspond to the supplier’s submission?**<br>公布的證書與驗證報告是否與供應商提交的文件相符？<br>Evidence · 佐證 — Report reference, issuing body, holder and certificate ID checked against the published record.<br>將報告索引、發證機構、持有人與證書編號對照公開紀錄。<br>`eu-eucc-status.record` · Certificates · Certificate Holder and Assurance Level filters, associated report
 
 - **Is the certificate valid for the relevant decision date?**<br>該證書在決策日是否有效？<br>Evidence · 佐證 — Dated status evidence and validity interval, including issuer confirmation for historical questions.<br>附日期的狀態證明與有效期間，追溯過去狀態時另附發證機構確認。<br>`eu-eucc-status.status` · EU Cybersecurity Certificates · validity status
+
+</details>
+
+<a name="wse-telecom-nesas"></a>
+
+### [3GPP SECAM / GSMA NESAS](https://www.etsi.org/deliver/etsi_tr/133900_133999/133916/19.00.00_60/tr_133916v190000p.pdf) · Security Assurance Methodology (SECAM) for 3GPP network products
+
+**Does the network equipment evaluation cover the exact version offered to the operator?**<br>網路設備評估是否涵蓋供應商實際報價的版本？
+
+ETSI / 3GPP · Guidance / 指引 · Global · ETSI TR 133 916 V19.0.0 · 3GPP TR 33.916 Release 19 · October 2025<br>[`telecom-nesas`](../../catalog/atlas/sector.json#L220) · 3GPP TR 33.916 · GSMA NESAS overview and sections 7.2, 7.4 and 7.6
+
+**Limit · 界線** This 3GPP technical report explains SECAM and the GSMA NESAS relationship. Confirm current scheme rules separately. A vendor process assessment alone cannot establish product security or operator acceptance.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the laboratory report identify the proposed network product and any components excluded from the evaluation?**<br>實驗室報告是否指明擬採購的網路產品，並列出未納入評估的元件？<br>Evidence · 佐證 — Vendor process assessment, product evaluation report and component scope compared with the purchase specification<br>供應商流程評估、產品評估報告，以及元件評估範圍與採購規格的比對紀錄<br>`telecom-nesas.product-scope` · TR 33.916 · 7.2.1 and 7.2.2.2.1 · process evidence and evaluation scope
+
+- **For an updated version, do the evaluation results cover the changes and identify any gaps for the operator to decide on?**<br>針對更新版本，評估結果是否涵蓋變更項目，並列出須由營運商裁決的缺口？<br>Evidence · 佐證 — Offered version, change list, laboratory evaluation results and outstanding exceptions for operator review<br>報價版本、變更清單、實驗室評估結果及待營運商審查的例外事項<br>`telecom-nesas.release-evidence` · TR 33.916 · 7.4 and 7.6 · partial compliance and evaluation of a new version
 
 </details>
 
@@ -82,6 +101,120 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 </details>
 
+<a name="wse-digital-gs1-epcis"></a>
+
+### [GS1 EPCIS / CBV](https://ref.gs1.org/standards/epcis/2.0.1/artefacts) · Supply chain visibility event data and vocabulary
+
+**Which recorded event links this lot to a specific location?**<br>哪筆事件紀錄可將這個批次連結至特定地點？
+
+GS1 · Protocol / 議定書或規範 · Global · 2.0.1<br>[`digital-gs1-epcis`](../../catalog/atlas/digital.json#L1489) · GS1 specification artifacts and schemas
+
+**Limit · 界線** WSE questions use the linked EPCIS 2.0.1 artifacts. The listed CBV specification is 2.0.0. Event records alone cannot prove physical custody or authenticity.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the event identify the lot or serialized items in this shipment?**<br>事件紀錄能否對應本次出貨的批號或單件序號？<br>Evidence · 佐證 — Original EPCIS event and shipment manifest with the lot or item identifiers.<br>EPCIS 原始事件及載明批號或單件識別碼的出貨清單。<br>`digital-gs1-epcis.lot-event` · GS1 EPCIS 2.0.1, validation files for data, epcis-json-schema.json
+
+- **Do the event time and read point match the receiving record for that lot?**<br>該批次的事件發生時間及讀取地點是否符合收貨紀錄？<br>Evidence · 佐證 — Event time with time zone, read point, site mapping and dated receipt.<br>含時區的事件發生時間、讀取地點、廠區對照表及註明日期的收貨單。<br>`digital-gs1-epcis.event-location` · GS1 EPCIS 2.0.1, browsable EPCIS ontology and validation files
+
+</details>
+
+<a name="wse-ipc-1782"></a>
+
+### [IPC-1782](https://www.electronics.org/ipc-document-revision-table) · Electronic product traceability
+
+**Can the component batch be traced to the shipped assembly?**<br>零件批次能否追溯至已出貨的組件？
+
+IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev B 10/23<br>[`ipc-1782`](../../catalog/atlas/industry.json#L3666) · IPC Standards Revision Table · IPC-1782
+
+**Limit · 界線** The IPC revision table identifies the publication only. These WSE traceability questions depend on buyer terms. Check the licensed edition and agreed traceability level before assessing conformance.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Can the factory link the received component lot to the assembly identifiers in this shipment?**<br>工廠能否將收到的零件批號對應到此次出貨的組件識別碼？<br>Evidence · 佐證 — Receiving log, production lot records and dispatch list linking components to assemblies.<br>串聯零件與組件的收貨紀錄、生產批次紀錄及出貨清單。<br>`ipc-1782.batch-link` · IPC Standards Revision Table, IPC-1782, product traceability
+
+- **For reworked units, does the build record identify which replacement lot went into each unit?**<br>針對重工的產品，生產紀錄能否指出每件產品換用的零件批號？<br>Evidence · 佐證 — Rework orders linking affected assembly identifiers to replacement component lots.<br>列明受影響組件識別碼及替換零件批號的重工單。<br>`ipc-1782.rework-history` · IPC Standards Revision Table, IPC-1782, product traceability
+
+</details>
+
+<a name="wse-digital-isa-62443-4-1"></a>
+
+### [ISA/IEC 62443-4-1](https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards) · Secure product development lifecycle
+
+**Which lifecycle evidence covers the controller release?**<br>哪些生命週期證據涵蓋控制器的這次發布？
+
+ISA · Standard / 準則與標準 · Global · ISA listing · 2018<br>[`digital-isa-62443-4-1`](../../catalog/atlas/digital.json#L998) · ISA catalog, Part 4-1
+
+**Limit · 界線** WSE review questions drawn from the ISA catalog topic only. Check the licensed edition, applicable role and agreement before judging conformance.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Did the reviewed development process cover the proposed controller release?**<br>受審查的開發流程是否涵蓋擬採用的控制器版本？<br>Evidence · 佐證 — Process scope and release record identifying the product, team and build.<br>開發流程範圍及列明產品、團隊與建置版本的發布紀錄。<br>`digital-isa-62443-4-1.development-scope` · ISA catalog, Part 4-1, secure product development lifecycle
+
+- **Was the replacement component included in the security review for this release?**<br>此版本的資安審查是否已納入替換元件？<br>Evidence · 佐證 — Engineering change notice and review decision referencing the same release.<br>對應同一發布版本的工程變更通知與審查決議。<br>`digital-isa-62443-4-1.change-review` · ISA catalog, Part 4-1, secure product development lifecycle
+
+</details>
+
+<a name="wse-digital-isa-62443-4-2"></a>
+
+### [ISA/IEC 62443-4-2](https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards) · Technical security requirements for industrial components
+
+**Which component assessment matches this installed firmware?**<br>哪份元件評估對應已安裝的韌體版本？
+
+ISA · Standard / 準則與標準 · Global · ISA listing · 2018<br>[`digital-isa-62443-4-2`](../../catalog/atlas/digital.json#L1041) · ISA catalog, Part 4-2
+
+**Limit · 界線** WSE review questions drawn from the ISA catalog topic only. Check the licensed edition, applicable role and agreement before judging conformance.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the component assessment cover the hardware revision on the delivered unit?**<br>元件評估是否涵蓋交付設備的硬體版次？<br>Evidence · 佐證 — Assessment scope and receiving record with matching model and hardware revision.<br>評估範圍與收貨紀錄，兩者的型號及硬體版次須相符。<br>`digital-isa-62443-4-2.hardware-revision` · ISA catalog, Part 4-2, component security requirements
+
+- **Does the assessed configuration match the firmware recorded on the installed unit?**<br>受評估組態是否與現場設備記錄的韌體版本相符？<br>Evidence · 佐證 — Assessment configuration and a dated on-site version record for the same unit.<br>受評估的組態及同一設備註明日期的現場版本紀錄。<br>`digital-isa-62443-4-2.firmware-version` · ISA catalog, Part 4-2, component security requirements
+
+</details>
+
+<a name="wse-iso-iec-27036-3-2023"></a>
+
+### [ISO/IEC 27036-3](https://www.evs.ee/en/iso-iec-27036-3-2023) · Supplier relationships and supply chain security for hardware, software and services
+
+**Which suppliers beyond the direct vendor could affect the security of this order?**<br>除了直接供應商，還有哪些上游供應商可能影響此訂單的安全性？
+
+ISO/IEC · Standard / 準則與標準 · Global · ISO/IEC 27036-3:2023<br>[`iso-iec-27036-3-2023`](../../catalog/atlas/sourcing.json#L5) · EVS · General information and Scope · ISO/IEC 27036-3:2023
+
+**Limit · 界線** WSE questions based on the public scope only. Verify the licensed edition and agreed responsibilities. A map can omit upstream suppliers.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the map identify who makes the hardware, provides the firmware and delivers updates?**<br>供應鏈圖是否標出硬體製造商、韌體供應商及更新服務商？<br>Evidence · 佐證 — Supplier map for this product revision with a source for each link and gaps marked.<br>該產品版次的供應鏈圖，標明各環節的資料來源及缺口。<br>`iso-iec-27036-3-2023.supplier-tiers` · EVS public scope, item a, visibility across supplier tiers
+
+- **Does the agreement say who must report an upstream component change and when?**<br>合約是否訂明上游元件變更的通報責任人與時限？<br>Evidence · 佐證 — Agreed change terms linking the upstream supplier, direct vendor and buyer.<br>涵蓋上游供應商、直接供應商與買方的變更通知約定。<br>`iso-iec-27036-3-2023.change-notice` · EVS public scope, items b and c, risk response across the lifecycle
+
+</details>
+
+<a name="wse-iso-iec-27036-4-2016"></a>
+
+### [ISO/IEC 27036-4](https://www.evs.ee/en/iso-iec-27036-4-2016) · Information security for supplier relationships in cloud services
+
+**Which cloud risks remain with the customer when the provider uses a subcontractor?**<br>雲端服務商委外後，哪些風險仍由客戶承擔？
+
+ISO/IEC · Standard / 準則與標準 · Global · ISO/IEC 27036-4:2016<br>[`iso-iec-27036-4-2016`](../../catalog/atlas/sourcing.json#L48) · EVS · General information and Scope · ISO/IEC 27036-4:2016
+
+**Limit · 界線** WSE questions based on the public scope only. Verify the licensed edition and cloud agreement. The stated scope excludes business continuity and resilience.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the risk review cover the proposed cloud service, region and subcontractors?**<br>風險審查是否涵蓋擬採用的雲端服務、區域及分包商？<br>Evidence · 佐證 — Service order and risk review matched to the provider’s dated list of subcontractors.<br>服務訂單及風險審查紀錄，並與服務商註明日期的分包商名單比對。<br>`iso-iec-27036-4-2016.cloud-scope` · EVS public scope, item a, visibility of customer and provider risks
+
+- **Have the customer and provider agreed who reviews access to the hosted data?**<br>客戶與服務商是否已約定由誰審查託管資料的存取權限？<br>Evidence · 佐證 — Security agreement identifying the responsible party for this service and data set.<br>列明該服務與資料集存取審查責任方的資安協議。<br>`iso-iec-27036-4-2016.cloud-responsibility` · EVS public scope, item b, response to cloud service risks
+
+</details>
+
 <a name="wse-nist-cmvp"></a>
 
 ### [NIST CMVP · FIPS 140](https://csrc.nist.gov/projects/cryptographic-module-validation-program/validated-modules) · Validated cryptographic modules in supplied products
@@ -103,13 +236,34 @@ NIST · Guidance / 指引 · United States · Validated Modules · updated 2026-
 
 </details>
 
+<a name="wse-digital-nist-800-161"></a>
+
+### [NIST SP 800-161](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final) · Cybersecurity supply chain risk management practices
+
+**Which upstream dependencies enter this product risk assessment?**<br>此產品風險評估涵蓋哪些上游依賴？
+
+NIST · Guidance / 指引 · US · Rev. 1 · Update 1<br>[`digital-nist-800-161`](../../catalog/atlas/digital.json#L142) · Abstract, supply chain risk assessments
+
+**Limit · 界線** WSE review questions based on the NIST abstract. Adopted buyer terms and local policy determine the response. A supplier list cannot establish authenticity or completeness.
+
+<details>
+<summary>Evidence checks · 佐證查核（3）</summary>
+
+- **Does the risk assessment cover the exact product revision and suppliers proposed for this order?**<br>風險評估是否涵蓋本訂單擬採用的產品版次及供應商？<br>Evidence · 佐證 — Order line, product revision and dated assessment naming the suppliers in scope.<br>訂單明細、產品版次，以及列出評估範圍內供應商及日期的風險評估。<br>`digital-nist-800-161.product-scope` · Abstract, risk assessments for products and services
+
+- **Has the team checked whether the primary and backup suppliers depend on the same upstream producer?**<br>團隊是否已查核主要及備援供應商是否仰賴同一家上游製造商？<br>Evidence · 佐證 — A comparison of both supply paths identifying shared producers and any unverified links.<br>兩條供應路徑的比對紀錄，標明共用的製造商及尚未查證的環節。<br>`digital-nist-800-161.upstream-visibility` · Abstract, supply chain visibility and integration
+
+- **Is there a documented response to counterfeit risk for this purchase channel?**<br>針對此次採購管道的偽品風險，是否已有書面因應方案？<br>Evidence · 佐證 — Channel risk assessment, receiving checks and the named reviewer for suspect lots.<br>採購管道風險評估、收貨查驗措施及可疑批次的指定審查人。<br>`digital-nist-800-161.counterfeit-response` · Abstract, counterfeit products and risk mitigation
+
+</details>
+
 <a name="wse-digital-nist-800-218"></a>
 
 ### [NIST SP 800-218](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf) · Secure Software Development Framework (SSDF)
 
 **How can the buyer trace this release to its component provenance?**<br>買方如何追溯此版本的元件來源？
 
-NIST · Framework / 架構 · US · v1.1 · 2022<br>[`digital-nist-800-218`](../../catalog/atlas/digital.json#L261) · PS.2.1 and PS.3.2
+NIST · Framework / 架構 · US · v1.1 · 2022<br>[`digital-nist-800-218`](../../catalog/atlas/digital.json#L299) · PS.2.1 and PS.3.2
 
 **Limit · 界線** Select release-specific practices and agreed evidence. A component list alone cannot establish secure development.
 
@@ -122,13 +276,59 @@ NIST · Framework / 架構 · US · v1.1 · 2022<br>[`digital-nist-800-218`](../
 
 </details>
 
+<a name="wse-nist-sp-1326"></a>
+
+### [NIST SP 1326](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1326.pdf) · Cybersecurity Supply Chain Risk Management Due Diligence Assessment Quick-Start Guide
+
+**Does the acquisition review cover the supplier, the product and the upstream dependencies that could affect both bids?**<br>採購審查是否涵蓋供應商、產品，以及可能同時影響兩份報價的上游依賴？
+
+NIST · Guidance / 指引 · US · July 2026<br>[`nist-sp-1326`](../../catalog/atlas/hardware.json#L5) · pp. 7–13 · Five due diligence research categories
+
+**Limit · 界線** These questions guide supplier research. Reviewers set the focal country, product boundary and depth of inquiry. A foreign tie or a shared supplier alone establishes no prohibition.
+
+<details>
+<summary>Evidence checks · 佐證查核（5）</summary>
+
+- **Has the reviewer assessed foreign ownership, control or influence over this supplier’s operations?**<br>審查者是否已評估外國對這家供應商的持股、控制權或營運影響力？<br>Evidence · 佐證 — Identify the focal country and contracting entity. Cite dated ownership and voting records, control rights and relevant government ties.<br>列明評估基準國與簽約法人，引用附日期的股權、表決權、控制權紀錄及相關政府關係。<br>`nist-sp-1326.foci` · p. 8 · Foreign ownership, control, or influence
+
+- **Can the reviewer trace where the offered revision was developed, manufactured and changed?**<br>能否追溯報價版本的開發、製造及變更地點？<br>Evidence · 佐證 — Match the part and revision to design, fabrication and assembly records. Identify the source for each location and any gaps.<br>以料號及版本核對設計、製造及組裝紀錄，標明各地點的資料來源及缺漏。<br>`nist-sp-1326.provenance` · p. 9 · Provenance, hardware and software sources
+
+- **Has the team assessed whether past disruptions still affect supply of this product?**<br>團隊是否已評估過去的營運中斷是否仍影響本產品供應？<br>Evidence · 佐證 — Compare the dates, frequency and impact of relevant incidents with current mitigation records for the affected sites.<br>比對相關事件的日期、頻率及影響，並核對受影響據點目前的改善紀錄。<br>`nist-sp-1326.resilience` · p. 10 · Resilience, historical data and supplier mitigations
+
+- **Has the reviewer examined both supplier security practices and secure development of the offered firmware?**<br>審查者是否同時檢視供應商的資安實務與本次韌體的安全開發流程？<br>Evidence · 佐證 — Provide the supplier’s incident response record and release-specific development evidence, including component provenance and maintenance responsibility.<br>提供供應商的事件應變紀錄及本次發布的開發佐證，包括元件來源與維護責任。<br>`nist-sp-1326.cyber-practices` · pp. 11–12 · Foundational cyber practices, parts 1 and 2
+
+- **Has the buyer checked whether the primary and backup suppliers depend on the same upstream source?**<br>買方是否已查明主要與備援供應商有無依賴同一上游來源？<br>Evidence · 佐證 — Map both supply paths to the same tier depth. Compare manufacturer and site identifiers, flag shared sources and record where visibility ends.<br>將兩條供應路徑追溯至相同層級，比對製造商及廠址識別碼，標出共用來源及無法再追溯之處。<br>`nist-sp-1326.tiers` · p. 13 · Supply chain tiers, sub-tier supplier diversity
+
+</details>
+
+<a name="wse-nist-sp-1800-34"></a>
+
+### [NIST SP 1800-34](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1800-34.pdf) · Validating the Integrity of Computing Devices
+
+**Can the receiving team reconcile the delivered device with its expected configuration and later changes?**<br>收貨團隊能否核對交付設備、預期組態與後續變更？
+
+NIST · Guidance / 指引 · US · December 2022 · Final<br>[`nist-sp-1800-34`](../../catalog/atlas/hardware.json#L84) · Volume B §3.2, p. 7 · Platform artifacts, acceptance testing and operational use
+
+**Limit · 界線** NIST presents example implementations. A receiving inspection covers the unit, attributes and date inspected. WSE records reviewer findings without inspecting a device.
+
+<details>
+<summary>Evidence checks · 佐證查核（3）</summary>
+
+- **Does the supplied platform record identify the unit and the attributes it covers?**<br>平台紀錄能否識別這台設備及涵蓋的屬性？<br>Evidence · 佐證 — Obtain the issuer’s artifact, device identifier and list of declared component attributes or measurements. Request the reviewer’s authenticity assessment.<br>取得簽發者提供的紀錄、設備識別碼及元件屬性或量測值清單，並索取審查者對真實性的評估。<br>`nist-sp-1800-34.artifact` · Vol. B §3.2.1 · Creation of verifiable platform artifacts
+
+- **Did the receiving inspection reconcile the observed components with the declarations for this unit?**<br>驗收時是否已核對實際元件與這台設備的聲明？<br>Evidence · 佐證 — Match a dated receiving report to the device record. Account for substituted, missing and unmeasured components separately.<br>依設備紀錄比對附日期的驗收報告，分別列明替換、缺少及未量測的元件。<br>`nist-sp-1800-34.acceptance` · Vol. B §3.2.2 · Verification of components during acceptance testing
+
+- **Does a later inspection support the current configuration of this deployed unit?**<br>後續檢查是否支持這台已部署設備的現有組態？<br>Evidence · 佐證 — Compare the dated in-service inventory to the applicable baseline and approved maintenance changes for this asset.<br>將附日期的在役設備清冊與適用基準及已核准的維護變更逐項比對。<br>`nist-sp-1800-34.in-use` · Vol. B §3.2.3 · Verification of components during use
+
+</details>
+
 <a name="wse-digital-ntia-sbom"></a>
 
 ### [NTIA SBOM](https://www.ntia.gov/sites/default/files/publications/sbom_minimum_elements_report_0.pdf) · Minimum elements for a software bill of materials
 
 **Can the purchaser trace dependencies to specific component versions?**<br>採購方能否將相依項目追溯到特定元件版本？
 
-NTIA · Guidance / 指引 · US · July 2021<br>[`digital-ntia-sbom`](../../catalog/atlas/digital.json#L1110) · Data fields and practices
+NTIA · Guidance / 指引 · US · July 2021<br>[`digital-ntia-sbom`](../../catalog/atlas/digital.json#L1330) · Data fields and practices
 
 **Limit · 界線** A baseline schema cannot establish completeness. Check any newer contractual profile.
 
@@ -147,7 +347,7 @@ NTIA · Guidance / 指引 · US · July 2021<br>[`digital-ntia-sbom`](../../cata
 
 **Which builder produced this artifact?**<br>此成品由哪個建置系統產生？
 
-OpenSSF · Protocol / 議定書或規範 · Global · 1.2<br>[`digital-slsa-provenance`](../../catalog/atlas/digital.json#L1204) · Build provenance, runDetails.builder.id
+OpenSSF · Protocol / 議定書或規範 · Global · 1.2<br>[`digital-slsa-provenance`](../../catalog/atlas/digital.json#L1424) · Build provenance, runDetails.builder.id
 
 **Limit · 界線** Builder identity in an assertion requires separate trust verification.
 
@@ -181,6 +381,27 @@ TSMC · Buyer / 買方要求 · Global · Updated 2026-07-06<br>[`tsmc-supplier-
 
 </details>
 
+<a name="wse-tcg-platform-certificate"></a>
+
+### [TCG Platform Certificate Profile](https://cdn.trustedcomputinggroup.org/production/TCG_Platform_Certificate_Profile_2_1_Pub_v2_c2d3cbeb98.pdf) · Platform identity, declared components and configuration changes
+
+**Do the certificate and any subsequent changes describe the device being purchased?**<br>平台憑證與後續變更所描述的是否為本次採購設備？
+
+Trusted Computing Group · Standard / 準則與標準 · Global · Version 2.1 · Published<br>[`tcg-platform-certificate`](../../catalog/atlas/hardware.json#L194) · §§2.1.4, 2.2.3–2.2.4 and 3.3.19 · Platform and delta certificates
+
+**Limit · 界線** A certificate records the issuer’s assertions. Field availability depends on the profile and encoding. WSE does not parse the certificate, validate signatures or observe the installed configuration.
+
+<details>
+<summary>Evidence checks · 佐證查核（3）</summary>
+
+- **Can the reviewer bind the platform certificate to the delivered unit?**<br>審查者能否將平台憑證對應至交付的這台設備？<br>Evidence · 佐證 — Compare the issuer and available platform identifiers with the receiving record. Document how the unit was distinguished from others of the same model.<br>核對簽發者、可取得的平台識別資料與收貨紀錄，說明如何區分同型號的其他設備。<br>`tcg-platform-certificate.platform` · §2.1.4 · Platform certificate contents, Table 1
+
+- **Does the declared configuration identify the component under review?**<br>憑證所載組態能否識別受審查的元件？<br>Evidence · 佐證 — Cite the component entry and available part, revision or serial identifiers. Reconcile them with the order and list any missing identifiers.<br>引用元件條目及可取得的料號、版本或序號，與訂單比對並列出缺漏的識別資料。<br>`tcg-platform-certificate.components` · §§2.1.4, 3.3.19 · Platform configuration attribute
+
+- **If a delta certificate is offered, has the reviewer linked it to the preceding certificate and assessed whether the change permits that form?**<br>若提供差異憑證，審查者是否已追溯前一張憑證，並評估本次變更是否適用差異憑證？<br>Evidence · 佐證 — Trace the prior certificate and component changes. Document the issuer’s review of affected roots of trust and earlier platform claims.<br>追溯前一張憑證與元件變更，記錄簽發者對受影響的信任根及原平台聲明的審查結果。<br>`tcg-platform-certificate.delta` · §§2.2.3–2.2.4 · Delta issuance and contents, Table 2
+
+</details>
+
 <a name="wse-wse-recovery-resilience"></a>
 
 ### [Preference C06](templates.md#recovery-resilience) · Recovery resilience
@@ -207,7 +428,7 @@ These questions guide investigation. No WSE evidence check is attached.<br>以�
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[CycloneDX](#wse-digital-cyclonedx) · [European Chips Act](#wse-eu-chips) · [GS1 EPCIS / CBV](#wse-digital-gs1-epcis) · [IPC-1782](#wse-ipc-1782) · [IPC-2591](#wse-ipc-2591) · [ISA/IEC 62443-4-1](#wse-digital-isa-62443-4-1) · [ISA/IEC 62443-4-2](#wse-digital-isa-62443-4-2) · [ISO/IEC 27036-3](#wse-digital-iso-iec-27036-3) · [ISO/IEC 27036-4](#wse-digital-iso-iec-27036-4) · [NIST SP 800-161](#wse-digital-nist-800-161) · [OWASP ASVS](#wse-digital-owasp-asvs) · [OWASP SAMM](#wse-digital-owasp-samm) · [SLSA Build](#wse-digital-slsa-build) · [SEMI E5](#wse-semi-e5) · [SEMI E30](#wse-semi-e30) · [SEMI E37](#wse-semi-e37) · [SEMI E125](#wse-semi-e125) · [SEMI E134](#wse-semi-e134) · [SEMI E164](#wse-semi-e164) · [SPDX](#wse-digital-spdx)
+[CycloneDX](#wse-digital-cyclonedx) · [European Chips Act](#wse-eu-chips) · [IPC-2591](#wse-ipc-2591) · [ISO/IEC 27036-3](#wse-digital-iso-iec-27036-3) · [ISO/IEC 27036-4](#wse-digital-iso-iec-27036-4) · [OWASP ASVS](#wse-digital-owasp-asvs) · [OWASP SAMM](#wse-digital-owasp-samm) · [SLSA Build](#wse-digital-slsa-build) · [SEMI E5](#wse-semi-e5) · [SEMI E30](#wse-semi-e30) · [SEMI E37](#wse-semi-e37) · [SEMI E125](#wse-semi-e125) · [SEMI E134](#wse-semi-e134) · [SEMI E164](#wse-semi-e164) · [SPDX](#wse-digital-spdx)
 
 </details>
 
@@ -217,7 +438,7 @@ These questions guide investigation. No WSE evidence check is attached.<br>以�
 
 **Do dependency references resolve to entries in the supplied BOM?**<br>相依參照是否指向所提供清單中的項目？
 
-CycloneDX · Standard / 準則與標準 · Global · 1.6<br>[`digital-cyclonedx`](../../catalog/atlas/digital.json#L1170) · Schema, components and dependencies
+CycloneDX · Standard / 準則與標準 · Global · 1.6<br>[`digital-cyclonedx`](../../catalog/atlas/digital.json#L1390) · Schema, components and dependencies
 
 **Limit · 界線** Validate against the declared schema and assess inventory completeness separately.
 
@@ -231,55 +452,15 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 **Limit · 界線** Distinguish voluntary recognition, monitoring requests and activated crisis powers.
 
-<a name="wse-digital-gs1-epcis"></a>
-
-### [GS1 EPCIS / CBV](https://ref.gs1.org/standards/epcis/2.0.1/artefacts) · Supply chain visibility event data and vocabulary
-
-**Which recorded event links this lot to a specific location?**<br>哪筆事件紀錄可將這個批次連結至特定地點？
-
-GS1 · Protocol / 議定書或規範 · Global · 2.0.1<br>[`digital-gs1-epcis`](../../catalog/atlas/digital.json#L1269) · GS1 specification artifacts and schemas
-
-**Limit · 界線** Schema conformance cannot establish physical custody.
-
-<a name="wse-ipc-1782"></a>
-
-### [IPC-1782](https://www.electronics.org/ipc-document-revision-table) · Electronic product traceability
-
-**Can the component batch be traced to the shipped assembly?**<br>零件批次能否追溯至已出貨的組件？
-
-IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev B 10/23<br>[`ipc-1782`](../../catalog/atlas/industry.json#L3562) · IPC Standards Revision Table · IPC-1782
-
-**Limit · 界線** Publisher revision table only. Obtain the specified edition, amendments, applicable class and customer acceptance terms.
-
 <a name="wse-ipc-2591"></a>
 
 ### [IPC-2591](https://www.electronics.org/ipc-document-revision-table) · Connected Factory Exchange (CFX)
 
 **Can the production and inspection systems exchange the agreed CFX messages?**<br>生產及檢驗系統能否交換約定的 CFX 訊息？
 
-IPC / Global Electronics Association · Standard / 準則與標準 · Global · Ver 2.0 3/25<br>[`ipc-2591`](../../catalog/atlas/industry.json#L3596) · IPC Standards Revision Table · IPC-2591
+IPC / Global Electronics Association · Standard / 準則與標準 · Global · Ver 2.0 3/25<br>[`ipc-2591`](../../catalog/atlas/industry.json#L3726) · IPC Standards Revision Table · IPC-2591
 
 **Limit · 界線** Publisher revision table only. Obtain the specified edition, amendments, applicable class and customer acceptance terms.
-
-<a name="wse-digital-isa-62443-4-1"></a>
-
-### [ISA/IEC 62443-4-1](https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards) · Secure product development lifecycle
-
-**Which lifecycle evidence covers the controller release?**<br>哪些生命週期證據涵蓋控制器的這次發布？
-
-ISA · Standard / 準則與標準 · Global · ISA listing · 2018<br>[`digital-isa-62443-4-1`](../../catalog/atlas/digital.json#L830) · ISA catalog, Part 4-1
-
-**Limit · 界線** Confirm the purchased ISA or IEC edition and applicable role. Editions may differ.
-
-<a name="wse-digital-isa-62443-4-2"></a>
-
-### [ISA/IEC 62443-4-2](https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards) · Technical security requirements for industrial components
-
-**Which component assessment matches this installed firmware?**<br>哪份元件評估對應已安裝的韌體版本？
-
-ISA · Standard / 準則與標準 · Global · ISA listing · 2018<br>[`digital-isa-62443-4-2`](../../catalog/atlas/digital.json#L847) · ISA catalog, Part 4-2
-
-**Limit · 界線** Confirm the purchased ISA or IEC edition and applicable role. Editions may differ.
 
 <a name="wse-digital-iso-iec-27036-3"></a>
 
@@ -287,7 +468,7 @@ ISA · Standard / 準則與標準 · Global · ISA listing · 2018<br>[`digital-
 
 **Which upstream component changes require a supplier review?**<br>哪些上游元件異動須重新審查供應商？
 
-ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 1(1), 2021<br>[`digital-iso-iec-27036-3`](../../catalog/atlas/digital.json#L592) · Committee journal, search 27036-3
+ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 1(1), 2021<br>[`digital-iso-iec-27036-3`](../../catalog/atlas/digital.json#L630) · Committee journal, search 27036-3
 
 **Limit · 界線** Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses.
 
@@ -297,19 +478,9 @@ ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 1(
 
 **What contract evidence governs changes to cloud subcontractors?**<br>哪些合約條款規範雲端分包商異動？
 
-ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 4(2), June 2024<br>[`digital-iso-iec-27036-4`](../../catalog/atlas/digital.json#L609) · Committee journal, search 27036-4
+ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 4(2), June 2024<br>[`digital-iso-iec-27036-4`](../../catalog/atlas/digital.json#L647) · Committee journal, search 27036-4
 
 **Limit · 界線** Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses.
-
-<a name="wse-digital-nist-800-161"></a>
-
-### [NIST SP 800-161](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final) · Cybersecurity supply chain risk management practices
-
-**Which upstream dependencies enter this product risk assessment?**<br>此產品風險評估涵蓋哪些上游依賴？
-
-NIST · Guidance / 指引 · US · Rev. 1 · Update 1<br>[`digital-nist-800-161`](../../catalog/atlas/digital.json#L142) · Abstract, supply chain risk assessments
-
-**Limit · 界線** Validate actual upstream relationships and purchaser requirements.
 
 <a name="wse-digital-owasp-asvs"></a>
 
@@ -317,7 +488,7 @@ NIST · Guidance / 指引 · US · Rev. 1 · Update 1<br>[`digital-nist-800-161`
 
 **Which versioned verification requirement does this test address?**<br>此測試對應哪版驗證要求？
 
-OWASP · Standard / 準則與標準 · Global · 5.0.0<br>[`digital-owasp-asvs`](../../catalog/atlas/digital.json#L1235) · Versioned requirement references
+OWASP · Standard / 準則與標準 · Global · 5.0.0<br>[`digital-owasp-asvs`](../../catalog/atlas/digital.json#L1455) · Versioned requirement references
 
 **Limit · 界線** Pin the version and agreed verification level before comparing reports.
 
@@ -327,7 +498,7 @@ OWASP · Standard / 準則與標準 · Global · 5.0.0<br>[`digital-owasp-asvs`]
 
 **Which practice is below the target maturity for this delivery team?**<br>這個交付團隊的哪一項做法低於目標成熟度？
 
-OWASP · Framework / 架構 · Global · Publisher model index<br>[`digital-owasp-samm`](../../catalog/atlas/digital.json#L1252) · Business functions and security practices
+OWASP · Framework / 架構 · Global · Publisher model index<br>[`digital-owasp-samm`](../../catalog/atlas/digital.json#L1472) · Business functions and security practices
 
 **Limit · 界線** Organizational maturity cannot establish software acceptance.
 
@@ -337,7 +508,7 @@ OWASP · Framework / 架構 · Global · Publisher model index<br>[`digital-owas
 
 **Which build level is supported by evidence from the build platform?**<br>建置平台的證據能支持哪一個建置等級？
 
-OpenSSF · Framework / 架構 · Global · 1.2<br>[`digital-slsa-build`](../../catalog/atlas/digital.json#L1187) · Build track requirements
+OpenSSF · Framework / 架構 · Global · 1.2<br>[`digital-slsa-build`](../../catalog/atlas/digital.json#L1407) · Build track requirements
 
 **Limit · 界線** Select the track and level. A provenance record alone cannot establish platform guarantees.
 
@@ -347,7 +518,7 @@ OpenSSF · Framework / 架構 · Global · 1.2<br>[`digital-slsa-build`](../../c
 
 **Which SECS-II messages does the proposed host integration need?**<br>擬議的主機整合需要哪些 SECS-II 訊息？
 
-SEMI · Standard / 準則與標準 · Global · SEMI E5-0725<br>[`semi-e5`](../../catalog/atlas/industry.json#L2675) · SEMI Store · SEMI E5 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI E5-0725<br>[`semi-e5`](../../catalog/atlas/industry.json#L2779) · SEMI Store · SEMI E5 · Revision and Abstract
 
 **Limit · 界線** Check the licensed revision named in the order and the actual equipment or fab boundary. Store status alone cannot establish customer acceptance.
 
@@ -357,7 +528,7 @@ SEMI · Standard / 準則與標準 · Global · SEMI E5-0725<br>[`semi-e5`](../.
 
 **Which GEM functions have been tested against the receiving fab’s host?**<br>哪些 GEM 功能已與接收晶圓廠的主機完成測試？
 
-SEMI · Standard / 準則與標準 · Global · SEMI E30-0526<br>[`semi-e30`](../../catalog/atlas/industry.json#L2692) · SEMI Store · SEMI E30 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI E30-0526<br>[`semi-e30`](../../catalog/atlas/industry.json#L2796) · SEMI Store · SEMI E30 · Revision and Abstract
 
 **Limit · 界線** Check the licensed revision named in the order and the actual equipment or fab boundary. Store status alone cannot establish customer acceptance.
 
@@ -367,7 +538,7 @@ SEMI · Standard / 準則與標準 · Global · SEMI E30-0526<br>[`semi-e30`](..
 
 **Which HSMS connection tests cover the new equipment interface?**<br>哪些 HSMS 連線測試涵蓋新設備介面？
 
-SEMI · Standard / 準則與標準 · Global · SEMI E37-0222<br>[`semi-e37`](../../catalog/atlas/industry.json#L2709) · SEMI Store · SEMI E37 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI E37-0222<br>[`semi-e37`](../../catalog/atlas/industry.json#L2813) · SEMI Store · SEMI E37 · Revision and Abstract
 
 **Limit · 界線** Check the licensed revision named in the order and the actual equipment or fab boundary. Store status alone cannot establish customer acceptance.
 
@@ -377,7 +548,7 @@ SEMI · Standard / 準則與標準 · Global · SEMI E37-0222<br>[`semi-e37`](..
 
 **Does the equipment self-description match the installed modules?**<br>設備自我描述是否符合已安裝模組？
 
-SEMI · Standard / 準則與標準 · Global · SEMI E125-1225<br>[`semi-e125`](../../catalog/atlas/industry.json#L2811) · SEMI Store · SEMI E125 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI E125-1225<br>[`semi-e125`](../../catalog/atlas/industry.json#L2915) · SEMI Store · SEMI E125 · Revision and Abstract
 
 **Limit · 界線** Check the licensed revision named in the order and the actual equipment or fab boundary. Store status alone cannot establish customer acceptance.
 
@@ -387,7 +558,7 @@ SEMI · Standard / 準則與標準 · Global · SEMI E125-1225<br>[`semi-e125`](
 
 **Which data collection plan captures the events needed for acceptance?**<br>哪個資料收集計畫涵蓋驗收所需的事件？
 
-SEMI · Standard / 準則與標準 · Global · SEMI E134-1225<br>[`semi-e134`](../../catalog/atlas/industry.json#L2828) · SEMI Store · SEMI E134 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI E134-1225<br>[`semi-e134`](../../catalog/atlas/industry.json#L2932) · SEMI Store · SEMI E134 · Revision and Abstract
 
 **Limit · 界線** Check the licensed revision named in the order and the actual equipment or fab boundary. Store status alone cannot establish customer acceptance.
 
@@ -397,7 +568,7 @@ SEMI · Standard / 準則與標準 · Global · SEMI E134-1225<br>[`semi-e134`](
 
 **Does the analytics client interpret the equipment metadata consistently?**<br>分析端能否一致解讀設備中繼資料？
 
-SEMI · Standard / 準則與標準 · Global · SEMI E164-0414 (Reapproved 0721)<br>[`semi-e164`](../../catalog/atlas/industry.json#L2845) · SEMI Store · SEMI E164 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI E164-0414 (Reapproved 0721)<br>[`semi-e164`](../../catalog/atlas/industry.json#L2949) · SEMI Store · SEMI E164 · Revision and Abstract
 
 **Limit · 界線** Check the licensed revision named in the order and the actual equipment or fab boundary. Store status alone cannot establish customer acceptance.
 
@@ -407,7 +578,7 @@ SEMI · Standard / 準則與標準 · Global · SEMI E164-0414 (Reapproved 0721)
 
 **How does the relationship type connect the source element to the target?**<br>關係類型如何連結來源與目標元素？
 
-SPDX Project · Standard / 準則與標準 · Global · 3.0.1<br>[`digital-spdx`](../../catalog/atlas/digital.json#L1153) · Core model, Relationship class
+SPDX Project · Standard / 準則與標準 · Global · 3.0.1<br>[`digital-spdx`](../../catalog/atlas/digital.json#L1373) · Core model, Relationship class
 
 **Limit · 界線** Preserve direction and profile when mapping between versions.
 

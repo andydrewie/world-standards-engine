@@ -8,6 +8,16 @@ Pick a decision, its operating site and the date of the proposed action. Use the
 
 在[離線瀏覽器](WSE.html)選擇任務，例如核對供應商證書或追溯歐盟進口礦產。任務可跨領域篩選清單，實際納入的來源仍由你決定。[供應商案例](supplier.md)示範發證機構撤回附表後，哪些項目必須重審。
 
+[Two suppliers, one foundry · 兩家供應商，同一座晶圓廠](intent.md) · [Seven industries · 七個產業](sectors.md)
+
+Use `start --task hardware` to select every source in the hardware task, or choose individual `--source` IDs. The optional `--intent` file binds the review to a specific mandate. Keep the original checkout with earlier packets. If a source or question changes, start a new review to use the new edition.
+
+以 `start --task hardware` 選取該任務的全部來源，或用 `--source` 逐筆選取。加入 `--intent` 檔案可將審查連結到特定的決策目的。請保留舊案件與當時的程式及目錄版本。若來源或問題更新，請另建案件重審。
+
+Review one order from several angles with `--task counterparty --task trade --task payments`. Shared sources appear once. [Replay a change of payee](cross-border.md).
+
+同一筆訂單可用 `--task counterparty --task trade --task payments` 合併審查，重複來源只計一次。[重現收款人變更](cross-border.md)。
+
 ## See a change · 看一次變更
 
 Follow [local setup](../../README.md#run-the-engine) and run these commands in the repository root. The first call builds Lean and installs Python dependencies. Later reviews can run offline. Only open public source links when permitted.

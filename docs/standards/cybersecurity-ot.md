@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（20）](#checks) · [Reference only · 僅供查閱（26）](#references) · [Registered rules · 已登錄規則（4）](#rules)
+[Evidence checks · 可查核來源（28）](#checks) · [Reference only · 僅供查閱（21）](#references) · [Registered rules · 已登錄規則（4）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[CPS 234](#wse-digital-cps-234) · [PPN 014](#wse-uk-ppn-014) · [CSA STAR](#wse-csa-star) · [TISAX](#wse-enx-tisax) · [DORA](#wse-eu-dora) · [NIS2](#wse-eu-nis2) · [FTC Safeguards Rule](#wse-digital-ftc-314) · [FedRAMP · initial agency authorization](#wse-us-fedramp-use) · [IAF CertSearch · ISO/IEC 27001](#wse-iaf-certsearch-scope) · [IAF CertSearch · status](#wse-iaf-certsearch-status) · [Cyber Essentials](#wse-uk-cyber-essentials) · [Cyber Essentials Plus](#wse-uk-cyber-essentials-plus) · [NIST CSF 2.0](#wse-digital-nist-csf) · [NIST SP 800-53](#wse-digital-nist-800-53) · [NCSC · supplier audit](#wse-uk-ncsc-supply-assurance) · [NCSC · supplier dependencies](#wse-uk-ncsc-supply-risk) · [NCSC · supplier terms](#wse-uk-ncsc-supply-control) · [Regulation S-K Item 106](#wse-sec-sk-106) · [SEMI E187](#wse-semi-e187) · [UKAS CertCheck](#wse-uk-ukas-certcheck)
+[CPS 234](#wse-digital-cps-234) · [PPN 014](#wse-uk-ppn-014) · [CSA STAR](#wse-csa-star) · [TISAX](#wse-enx-tisax) · [DORA](#wse-eu-dora) · [NIS2](#wse-eu-nis2) · [FTC Safeguards Rule](#wse-digital-ftc-314) · [FedRAMP · initial agency authorization](#wse-us-fedramp-use) · [IAF CertSearch · ISO/IEC 27001](#wse-iaf-certsearch-scope) · [IAF CertSearch · status](#wse-iaf-certsearch-status) · [Cyber Essentials](#wse-uk-cyber-essentials) · [Cyber Essentials Plus](#wse-uk-cyber-essentials-plus) · [IETF RFC 9334](#wse-ietf-rfc-9334) · [IMO maritime cyber risk](#wse-imo-maritime-cyber) · [ISA-TR62443-2-3](#wse-digital-isa-62443-2-3) · [ISA/IEC 62443-2-1](#wse-digital-isa-62443-2-1) · [ISA/IEC 62443-2-4](#wse-digital-isa-62443-2-4) · [ISA/IEC 62443-3-2](#wse-digital-isa-62443-3-2) · [ISA/IEC 62443-3-3](#wse-digital-isa-62443-3-3) · [NIST CSF 2.0](#wse-digital-nist-csf) · [NIST SP 800-53](#wse-digital-nist-800-53) · [NIST SP 800-193](#wse-nist-sp-800-193) · [NCSC · supplier audit](#wse-uk-ncsc-supply-assurance) · [NCSC · supplier dependencies](#wse-uk-ncsc-supply-risk) · [NCSC · supplier terms](#wse-uk-ncsc-supply-control) · [Regulation S-K Item 106](#wse-sec-sk-106) · [SEMI E187](#wse-semi-e187) · [UKAS CertCheck](#wse-uk-ukas-certcheck)
 
 </details>
 
@@ -27,7 +27,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 
 **How does the institution test controls over outsourced information assets?**<br>金融機構如何測試委外資訊資產的控制措施？
 
-APRA · Standard / 準則與標準 · Australia · APRA handbook · June 2019<br>[`digital-cps-234`](../../catalog/atlas/digital.json#L864) · Testing control effectiveness
+APRA · Standard / 準則與標準 · Australia · APRA handbook · June 2019<br>[`digital-cps-234`](../../catalog/atlas/digital.json#L1084) · Testing control effectiveness
 
 **Limit · 界線** Determine APRA perimeter, criticality and third-party reliance.
 
@@ -145,7 +145,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · D
 
 **Which safeguards must the provider implement under this agreement?**<br>此合約要求服務供應商執行哪些防護措施？
 
-FTC · Law / 法規 · US · 16 CFR Part 314 · eCFR snapshot<br>[`digital-ftc-314`](../../catalog/atlas/digital.json#L926) · § 314.4(f), service providers
+FTC · Law / 法規 · US · 16 CFR Part 314 · eCFR snapshot<br>[`digital-ftc-314`](../../catalog/atlas/digital.json#L1146) · § 314.4(f), service providers
 
 **Limit · 界線** Determine FTC jurisdiction, information scope and available exceptions.
 
@@ -261,6 +261,141 @@ IASME · Guidance / 指引 · United Kingdom · FAQ observed 2026-12-14<br>[`uk-
 
 </details>
 
+<a name="wse-ietf-rfc-9334"></a>
+
+### [IETF RFC 9334](https://www.rfc-editor.org/rfc/rfc9334.txt) · Remote ATtestation procedureS (RATS) Architecture
+
+**Can the relying party explain why this attestation result applies to this device and intended use now?**<br>依賴方能否說明這份遠端證明結果為何適用於此設備目前的指定用途？
+
+IETF · Framework / 架構 · Global · January 2023 · Informational<br>[`ietf-rfc-9334`](../../catalog/atlas/hardware.json#L249) · §§7–8 and 10 · Trust model, conceptual messages and freshness
+
+**Limit · 界線** This informational architecture leaves the concrete protocol and acceptance policy to the deployment. WSE does not perform remote attestation or grant access.
+
+<details>
+<summary>Evidence checks · 佐證查核（3）</summary>
+
+- **Can the reviewer trace the verifier’s result to the device evidence and appraisal policy used?**<br>審查者能否從驗證方的結果追溯至設備佐證及採用的評估政策？<br>Evidence · 佐證 — Identify the verifier, covered device, policy version and applicable endorsements or reference values. Keep the evidence distinct from the result.<br>列出驗證方、受評設備、政策版本及適用的背書資料或參考值，分開保存佐證與評估結果。<br>`ietf-rfc-9334.appraisal` · §§7.4, 8.1–8.5 · Verifier, reference values and appraisal policy
+
+- **Does the recorded freshness assessment cover the decision window?**<br>時效性評估紀錄是否涵蓋本次決策時段？<br>Evidence · 佐證 — Cite the accepted timing policy and the reviewer’s assessment of the timestamp, nonce or epoch identifier used for this exchange.<br>引用採用的時效政策，以及審查者對此次交換所用時間戳記、單次隨機值或時期識別碼的評估。<br>`ietf-rfc-9334.freshness` · §10, including §§10.1–10.3 · Freshness
+
+- **Has the relying party evaluated this result against its own policy for the proposed use?**<br>依賴方是否已依自身政策評估這份結果能否支持擬議用途？<br>Evidence · 佐證 — Identify the relying party and its decision record. Cite the policy version, intended action and any conditions left open.<br>列出依賴方及其決策紀錄，引用政策版本、擬議行動及仍待確認的條件。<br>`ietf-rfc-9334.reliance` · §§7.1, 8.4–8.5 · Relying party and appraisal of attestation results
+
+</details>
+
+<a name="wse-imo-maritime-cyber"></a>
+
+### [IMO maritime cyber risk](https://www.imo.org/en/OurWork/Security/Pages/Cyber-security.aspx) · Maritime cyber risk management in safety management systems
+
+**What happens to safe operations if the vessel loses its new digital service?**<br>若船舶失去新導入的數位服務，如何維持作業安全？
+
+IMO · Guidance / 指引 · Global · MSC.428(98) and MSC-FAL.1/Circ.3/Rev.4 · IMO overview observed 2026-12-14<br>[`imo-maritime-cyber`](../../catalog/atlas/sector.json#L48) · IMO guidance · MSC-FAL.1/Circ.3/Rev.4 and resolution MSC.428(98)
+
+**Limit · 界線** IMO describes recommendations and a resolution encouraging administrations to act. Check flag requirements and the applicable safety management system before treating a measure as mandatory.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the risk assessment identify the shipboard functions affected by a service outage?**<br>風險評估是否列出服務中斷時受影響的船上功能？<br>Evidence · 佐證 — Service dependency map, outage scenario and operational impact assessment for this vessel<br>本船的服務依賴關係圖、中斷情境與作業影響評估<br>`imo-maritime-cyber.service-loss` · Maritime cyber risk · risk assessment and communication
+
+- **Does the operator’s safety management system assign an owner and a fallback procedure for that outage?**<br>營運者的安全管理系統是否為該中斷情境指定負責人並訂出備援程序？<br>Evidence · 佐證 — Current safety management procedure, responsible officer and fallback exercise record<br>現行安全管理程序、負責人及備援演練紀錄<br>`imo-maritime-cyber.safety-system` · IMO guidance · MSC.428(98) and existing safety management systems
+
+</details>
+
+<a name="wse-digital-isa-62443-2-3"></a>
+
+### [ISA-TR62443-2-3](https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards) · Industrial patch management
+
+**Which plant change window supports the proposed update?**<br>哪個廠區維護時段可安排這次更新？
+
+ISA · Guidance / 指引 · Global · ISA listing · 2015<br>[`digital-isa-62443-2-3`](../../catalog/atlas/digital.json#L826) · ISA catalog, Part 2-3
+
+**Limit · 界線** WSE review questions drawn from the ISA catalog topic only. Check the licensed edition, applicable role and agreement before judging conformance.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the supplier update notice cover the installed product and version?**<br>供應商的更新通知是否涵蓋已安裝的產品及版本？<br>Evidence · 佐證 — Vendor notice matched to the plant inventory and installed version.<br>供應商通知與廠內設備清冊及已安裝版本的比對紀錄。<br>`digital-isa-62443-2-3.patch-target` · ISA catalog, Part 2-3, industrial patch management
+
+- **Has the plant approved a maintenance window for this update?**<br>廠方是否已核准此次更新的維護時段？<br>Evidence · 佐證 — Change order identifying the update, affected line and approved time window.<br>列明更新項目、受影響產線及核准時段的變更單。<br>`digital-isa-62443-2-3.change-window` · ISA catalog, Part 2-3, industrial patch management
+
+</details>
+
+<a name="wse-digital-isa-62443-2-1"></a>
+
+### [ISA/IEC 62443-2-1](https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards) · Security program for industrial asset owners
+
+**Which plant owner maintains the control system security program?**<br>哪位廠區資產所有人負責維護控制系統資安計畫？
+
+ISA · Standard / 準則與標準 · Global · ISA listing · 2024<br>[`digital-isa-62443-2-1`](../../catalog/atlas/digital.json#L783) · ISA catalog, Part 2-1
+
+**Limit · 界線** WSE review questions drawn from the ISA catalog topic only. Check the licensed edition, applicable role and agreement before judging conformance.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the plant security program include the new production line?**<br>廠區資安計畫是否涵蓋新增的產線？<br>Evidence · 佐證 — Dated program scope and inventory identifying the site, line and control systems.<br>註明日期的計畫範圍及列明廠區、產線與控制系統的清冊。<br>`digital-isa-62443-2-1.asset-coverage` · ISA catalog, Part 2-1, asset owner security program
+
+- **Has the asset owner assigned responsibility for security after handover?**<br>資產所有人是否已指定交接後的資安負責人？<br>Evidence · 佐證 — Signed handover record naming the responsible team and start date.<br>載明負責團隊與生效日的交接簽收紀錄。<br>`digital-isa-62443-2-1.owner` · ISA catalog, Part 2-1, asset owner security program
+
+</details>
+
+<a name="wse-digital-isa-62443-2-4"></a>
+
+### [ISA/IEC 62443-2-4](https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards) · Security programs for service providers
+
+**Which security activities belong to the integration contractor?**<br>哪些資安作業由系統整合承包商負責？
+
+ISA · Standard / 準則與標準 · Global · ISA listing · 2018<br>[`digital-isa-62443-2-4`](../../catalog/atlas/digital.json#L869) · ISA catalog, Part 2-4
+
+**Limit · 界線** WSE review questions drawn from the ISA catalog topic only. Check the licensed edition, applicable role and agreement before judging conformance.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the service agreement assign security duties for this integration project?**<br>服務合約是否已分配此次系統整合專案的資安職責？<br>Evidence · 佐證 — Signed scope of work listing provider and plant responsibilities.<br>列明服務商及廠方各自職責的已簽署工作範圍文件。<br>`digital-isa-62443-2-4.service-scope` · ISA catalog, Part 2-4, service provider security program
+
+- **Does the provider’s security program cover the work delegated to its subcontractor?**<br>服務商的資安計畫是否涵蓋分包商承接的作業？<br>Evidence · 佐證 — Program scope, subcontract and work order for this site.<br>適用於該廠區的計畫範圍、分包合約及工單。<br>`digital-isa-62443-2-4.subcontracted-service` · ISA catalog, Part 2-4, service provider security program
+
+</details>
+
+<a name="wse-digital-isa-62443-3-2"></a>
+
+### [ISA/IEC 62443-3-2](https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards) · Security risk assessment for system design
+
+**Which zones and conduits span this proposed connection?**<br>擬議連線跨越哪些區域與通道？
+
+ISA · Standard / 準則與標準 · Global · ISA listing · 2020<br>[`digital-isa-62443-3-2`](../../catalog/atlas/digital.json#L912) · ISA catalog, Part 3-2
+
+**Limit · 界線** WSE review questions drawn from the ISA catalog topic only. Check the licensed edition, applicable role and agreement before judging conformance.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the assessed design include the new link between production zones?**<br>受評估的設計是否涵蓋生產區域間的新增連線？<br>Evidence · 佐證 — Revision of the system boundary diagram showing the zones and connecting conduit.<br>標示區域及其連接通道的系統邊界圖與版次。<br>`digital-isa-62443-3-2.system-boundary` · ISA catalog, Part 3-2, system design risk assessment
+
+- **Has the risk review addressed the effect of this connection on both zones?**<br>風險審查是否已考量這條連線對兩個區域的影響？<br>Evidence · 佐證 — Risk assessment tied to the proposed diagram revision and both zone identifiers.<br>對應擬採用圖面版次與兩個區域代碼的風險評估。<br>`digital-isa-62443-3-2.risk-review` · ISA catalog, Part 3-2, system design risk assessment
+
+</details>
+
+<a name="wse-digital-isa-62443-3-3"></a>
+
+### [ISA/IEC 62443-3-3](https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards) · System security requirements and security levels
+
+**What security level was targeted for this system boundary?**<br>此系統邊界設定的目標安全等級為何？
+
+ISA · Standard / 準則與標準 · Global · ISA listing · 2013<br>[`digital-isa-62443-3-3`](../../catalog/atlas/digital.json#L955) · ISA catalog, Part 3-3
+
+**Limit · 界線** WSE review questions drawn from the ISA catalog topic only. Check the licensed edition, applicable role and agreement before judging conformance.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the design specify the target security level for the assessed system boundary?**<br>設計文件是否已列明受評估系統邊界內的目標安全等級？<br>Evidence · 佐證 — Approved system requirements linking the target to the boundary and design version.<br>核准的系統需求文件，標明目標等級、適用邊界與設計版本。<br>`digital-isa-62443-3-3.security-target` · ISA catalog, Part 3-3, system security requirements and levels
+
+- **Does the acceptance report cover the system requirements selected for that target?**<br>驗收報告是否涵蓋依該目標選定的系統需求？<br>Evidence · 佐證 — System test results mapped to selected requirements, with any exceptions identified.<br>系統測試結果與所選需求的對照表，列明例外事項。<br>`digital-isa-62443-3-3.system-acceptance` · ISA catalog, Part 3-3, system security requirements and levels
+
+</details>
+
 <a name="wse-digital-nist-csf"></a>
 
 ### [NIST CSF 2.0](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf) · Cybersecurity Framework
@@ -296,6 +431,27 @@ NIST · Standard / 準則與標準 · US · Rev. 5 · Update 1<br>[`digital-nist
 - **Did the impact analysis use an environment separate from operations?**<br>影響分析是否使用與營運環境分離的環境？<br>Evidence · 佐證 — Provide the environment identifiers in the impact analysis and operating inventory.<br>提供影響分析與營運清冊中的環境識別碼。<br>`digital-nist-800-53.separate-test` · CM-4(1)
 
 - **Was this change tested before implementation was finalized?**<br>這項變更是否在正式定案前完成測試？<br>Evidence · 佐證 — Provide the dated change test record for the release ticket.<br>提供與發布工單對應且註明日期的變更測試紀錄。<br>`digital-nist-800-53.change-test` · CM-3(2)
+
+</details>
+
+<a name="wse-nist-sp-800-193"></a>
+
+### [NIST SP 800-193](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-193.pdf) · Platform Firmware Resiliency Guidelines
+
+**For this platform release, what supports protection, detection and recovery of firmware and critical data?**<br>此平台版本有哪些佐證可支持韌體與關鍵資料的保護、偵測及復原能力？
+
+NIST · Guidance / 指引 · US · May 2018<br>[`nist-sp-800-193`](../../catalog/atlas/hardware.json#L139) · §§4.2–4.4, pp. 21–28 · Protection, detection and recovery
+
+**Limit · 界線** Select the relevant platform devices and critical data. Evidence about one update or a matching inventory digest cannot establish detection and recovery capability.
+
+<details>
+<summary>Evidence checks · 佐證查核（3）</summary>
+
+- **Does the review address both update authenticity and who may authorize installation?**<br>審查是否同時涵蓋更新檔的真實性，以及誰有權核准安裝？<br>Evidence · 佐證 — Link the platform revision to the update validation report and the organization’s approval record for this release.<br>將平台版本對應至更新檔驗證報告，以及組織對這次發布的核准紀錄。<br>`nist-sp-800-193.protect` · §§3.5.1–3.5.2, 4.2.1 · Authenticated and authorized updates
+
+- **Does the assessment cover detection of corruption in both firmware code and critical data?**<br>評估是否涵蓋韌體程式碼及關鍵資料的毀損偵測？<br>Evidence · 佐證 — Identify the components and data assessed, the trusted reference used and the documented detection results for this configuration.<br>列出受評估元件及資料、採用的可信基準，以及此組態的偵測結果紀錄。<br>`nist-sp-800-193.detect` · §§4.3.1–4.3.2 · Detection of corrupted code and critical data
+
+- **Does a recovery exercise show that this platform can restore code and critical data to an approved state?**<br>復原演練能否證明此平台可將程式碼與關鍵資料還原至核准狀態？<br>Evidence · 佐證 — Obtain the exercise report, the approved recovery baseline and the recorded post-recovery comparison for the same platform revision.<br>取得同一平台版本的演練報告、核准的復原基準及復原後的比對紀錄。<br>`nist-sp-800-193.recover` · §§4.4.1–4.4.2 · Recovery of mutable code and critical data
 
 </details>
 
@@ -393,7 +549,7 @@ SEC · Law / 法規 · US · 17 CFR · eCFR through 2026-12-10<br>[`sec-sk-106`]
 
 **Which cybersecurity assessment covers the proposed fab equipment configuration?**<br>哪份資安評估涵蓋擬引進的晶圓廠設備組態？
 
-SEMI · Standard / 準則與標準 · Global · SEMI E187-0122<br>[`semi-e187`](../../catalog/atlas/industry.json#L2273) · SEMI Store · SEMI E187 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI E187-0122<br>[`semi-e187`](../../catalog/atlas/industry.json#L2377) · SEMI Store · SEMI E187 · Revision and Abstract
 
 **Limit · 界線** WSE evidence check based on the public scope only. Public abstract covers Windows or Linux fab equipment computers. Excludes PLC and SCADA computers and connected sensor-actuator devices. Verify the licensed revision.
 
@@ -432,7 +588,7 @@ These questions guide investigation. No WSE evidence check is attached.<br>以�
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[CIS Controls](#wse-digital-cis-controls) · [CSA CCM and CAIQ](#wse-digital-csa-ccm) · [DORA outsourcing RTS](#wse-eu-dora-ict-policy) · [DORA risk RTS](#wse-eu-dora-risk) · [Cybersecurity Act](#wse-eu-cybersecurity-act) · [ISA-TR62443-2-3](#wse-digital-isa-62443-2-3) · [ISA/IEC 62443-2-1](#wse-digital-isa-62443-2-1) · [ISA/IEC 62443-2-4](#wse-digital-isa-62443-2-4) · [ISA/IEC 62443-3-2](#wse-digital-isa-62443-3-2) · [ISA/IEC 62443-3-3](#wse-digital-isa-62443-3-3) · [ISO/IEC 27001](#wse-digital-iso-iec-27001) · [ISO/IEC 27002](#wse-digital-iso-iec-27002) · [ISO/IEC 27005](#wse-digital-iso-iec-27005) · [ISO/IEC 27007](#wse-digital-iso-iec-27007) · [ISO/IEC 27017](#wse-digital-iso-iec-27017) · [ISO/IEC 27019](#wse-digital-iso-iec-27019) · [ISO/IEC 27035-1](#wse-digital-iso-iec-27035-1) · [ISO/IEC 27037](#wse-digital-iso-iec-27037) · [ISO/IEC 27040](#wse-digital-iso-iec-27040) · [NIST SP 800-37](#wse-digital-nist-800-37) · [NIST SP 800-53B](#wse-digital-nist-800-53b) · [NIST SP 800-63-4](#wse-digital-nist-800-63) · [NIST SP 800-82](#wse-digital-nist-800-82) · [NIST SP 800-171](#wse-digital-nist-800-171) · [NIST SP 800-207](#wse-digital-nist-800-207) · [CMMC](#wse-digital-cmmc)
+[CIS Controls](#wse-digital-cis-controls) · [CSA CCM and CAIQ](#wse-digital-csa-ccm) · [DORA outsourcing RTS](#wse-eu-dora-ict-policy) · [DORA risk RTS](#wse-eu-dora-risk) · [Cybersecurity Act](#wse-eu-cybersecurity-act) · [ISO/IEC 27001](#wse-digital-iso-iec-27001) · [ISO/IEC 27002](#wse-digital-iso-iec-27002) · [ISO/IEC 27005](#wse-digital-iso-iec-27005) · [ISO/IEC 27007](#wse-digital-iso-iec-27007) · [ISO/IEC 27017](#wse-digital-iso-iec-27017) · [ISO/IEC 27019](#wse-digital-iso-iec-27019) · [ISO/IEC 27035-1](#wse-digital-iso-iec-27035-1) · [ISO/IEC 27037](#wse-digital-iso-iec-27037) · [ISO/IEC 27040](#wse-digital-iso-iec-27040) · [NIST SP 800-37](#wse-digital-nist-800-37) · [NIST SP 800-53B](#wse-digital-nist-800-53b) · [NIST SP 800-63-4](#wse-digital-nist-800-63) · [NIST SP 800-82](#wse-digital-nist-800-82) · [NIST SP 800-171](#wse-digital-nist-800-171) · [NIST SP 800-207](#wse-digital-nist-800-207) · [CMMC](#wse-digital-cmmc)
 
 </details>
 
@@ -442,7 +598,7 @@ These questions guide investigation. No WSE evidence check is attached.<br>以�
 
 **Which implementation group did the organization select?**<br>組織選用哪一個實施群組？
 
-Center for Internet Security · Framework / 架構 · Global · v8.1<br>[`digital-cis-controls`](../../catalog/atlas/digital.json#L1025) · Version 8.1 overview
+Center for Internet Security · Framework / 架構 · Global · v8.1<br>[`digital-cis-controls`](../../catalog/atlas/digital.json#L1245) · Version 8.1 overview
 
 **Limit · 界線** Check safeguards against the selected profile and applicable usage terms.
 
@@ -452,7 +608,7 @@ Center for Internet Security · Framework / 架構 · Global · v8.1<br>[`digita
 
 **Which questionnaire responses apply to the selected cloud service?**<br>哪些問卷回覆適用於指定的雲端服務？
 
-Cloud Security Alliance · Framework / 架構 · Global · v4 family · v4.1 transition<br>[`digital-csa-ccm`](../../catalog/atlas/digital.json#L1008) · Cloud Controls Matrix and CAIQ v4
+Cloud Security Alliance · Framework / 架構 · Global · v4 family · v4.1 transition<br>[`digital-csa-ccm`](../../catalog/atlas/digital.json#L1228) · Cloud Controls Matrix and CAIQ v4
 
 **Limit · 界線** Pin the questionnaire release and separate self-assessment from assurance.
 
@@ -486,63 +642,13 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 **Limit · 界線** Confirm scheme scope and whether certification has been made mandatory elsewhere.
 
-<a name="wse-digital-isa-62443-2-3"></a>
-
-### [ISA-TR62443-2-3](https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards) · Industrial patch management
-
-**Which plant change window supports the proposed update?**<br>哪個廠區維護時段可安排這次更新？
-
-ISA · Guidance / 指引 · Global · ISA listing · 2015<br>[`digital-isa-62443-2-3`](../../catalog/atlas/digital.json#L762) · ISA catalog, Part 2-3
-
-**Limit · 界線** Confirm the purchased ISA or IEC edition and applicable role. Editions may differ.
-
-<a name="wse-digital-isa-62443-2-1"></a>
-
-### [ISA/IEC 62443-2-1](https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards) · Security program for industrial asset owners
-
-**Which plant owner maintains the control system security program?**<br>哪位廠區資產所有人負責維護控制系統資安計畫？
-
-ISA · Standard / 準則與標準 · Global · ISA listing · 2024<br>[`digital-isa-62443-2-1`](../../catalog/atlas/digital.json#L745) · ISA catalog, Part 2-1
-
-**Limit · 界線** Confirm the purchased ISA or IEC edition and applicable role. Editions may differ.
-
-<a name="wse-digital-isa-62443-2-4"></a>
-
-### [ISA/IEC 62443-2-4](https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards) · Security programs for service providers
-
-**Which security activities belong to the integration contractor?**<br>哪些資安作業由系統整合承包商負責？
-
-ISA · Standard / 準則與標準 · Global · ISA listing · 2018<br>[`digital-isa-62443-2-4`](../../catalog/atlas/digital.json#L779) · ISA catalog, Part 2-4
-
-**Limit · 界線** Confirm the purchased ISA or IEC edition and applicable role. Editions may differ.
-
-<a name="wse-digital-isa-62443-3-2"></a>
-
-### [ISA/IEC 62443-3-2](https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards) · Security risk assessment for system design
-
-**Which zones and conduits span this proposed connection?**<br>擬議連線跨越哪些區域與通道？
-
-ISA · Standard / 準則與標準 · Global · ISA listing · 2020<br>[`digital-isa-62443-3-2`](../../catalog/atlas/digital.json#L796) · ISA catalog, Part 3-2
-
-**Limit · 界線** Confirm the purchased ISA or IEC edition and applicable role. Editions may differ.
-
-<a name="wse-digital-isa-62443-3-3"></a>
-
-### [ISA/IEC 62443-3-3](https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards) · System security requirements and security levels
-
-**What security level was targeted for this system boundary?**<br>此系統邊界設定的目標安全等級為何？
-
-ISA · Standard / 準則與標準 · Global · ISA listing · 2013<br>[`digital-isa-62443-3-3`](../../catalog/atlas/digital.json#L813) · ISA catalog, Part 3-3
-
-**Limit · 界線** Confirm the purchased ISA or IEC edition and applicable role. Editions may differ.
-
 <a name="wse-digital-iso-iec-27001"></a>
 
 ### [ISO/IEC 27001](https://committee.iso.org/files/live/sites/jtc1sc27/files/resources/ISO-IEC%20JTC%201-SC%2027_N22755_SC27%20Journal%20Vol%202%20Issue%202%20%28update%20Dec%202022%29.pdf) · Information security management systems
 
 **Which sites and services fall within the ISMS scope?**<br>資訊安全管理系統涵蓋哪些據點與服務？
 
-ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 2(2), 2022<br>[`digital-iso-iec-27001`](../../catalog/atlas/digital.json#L439) · Committee journal, search 27001
+ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 2(2), 2022<br>[`digital-iso-iec-27001`](../../catalog/atlas/digital.json#L477) · Committee journal, search 27001
 
 **Limit · 界線** Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses.
 
@@ -552,7 +658,7 @@ ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 2(
 
 **Which selected controls have implementation owners?**<br>所選資安控制措施由誰負責執行？
 
-ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 2(2), 2022<br>[`digital-iso-iec-27002`](../../catalog/atlas/digital.json#L456) · Committee journal, search 27002
+ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 2(2), 2022<br>[`digital-iso-iec-27002`](../../catalog/atlas/digital.json#L494) · Committee journal, search 27002
 
 **Limit · 界線** Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses.
 
@@ -562,7 +668,7 @@ ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 2(
 
 **Who accepts the residual risk after treatment?**<br>風險處置後由誰接受剩餘風險？
 
-ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 4(2), June 2024<br>[`digital-iso-iec-27005`](../../catalog/atlas/digital.json#L473) · Committee journal, search 27005
+ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 4(2), June 2024<br>[`digital-iso-iec-27005`](../../catalog/atlas/digital.json#L511) · Committee journal, search 27005
 
 **Limit · 界線** Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses.
 
@@ -572,7 +678,7 @@ ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 4(
 
 **Which locations did the internal audit sample?**<br>內部稽核抽查了哪些地點？
 
-ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 2(2), 2022<br>[`digital-iso-iec-27007`](../../catalog/atlas/digital.json#L490) · Committee journal, search 27007
+ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 2(2), 2022<br>[`digital-iso-iec-27007`](../../catalog/atlas/digital.json#L528) · Committee journal, search 27007
 
 **Limit · 界線** Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses.
 
@@ -582,7 +688,7 @@ ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 2(
 
 **Which cloud controls remain with the customer?**<br>哪些雲端控制措施仍由客戶負責？
 
-ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 4(2), June 2024<br>[`digital-iso-iec-27017`](../../catalog/atlas/digital.json#L507) · Committee journal, search 27017
+ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 4(2), June 2024<br>[`digital-iso-iec-27017`](../../catalog/atlas/digital.json#L545) · Committee journal, search 27017
 
 **Limit · 界線** Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses.
 
@@ -592,7 +698,7 @@ ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 4(
 
 **Which energy control assets fall within the utility boundary?**<br>哪些能源控制設備屬於公用事業範圍？
 
-ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 2(2), 2022<br>[`digital-iso-iec-27019`](../../catalog/atlas/digital.json#L541) · Committee journal, search 27019
+ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 2(2), 2022<br>[`digital-iso-iec-27019`](../../catalog/atlas/digital.json#L579) · Committee journal, search 27019
 
 **Limit · 界線** Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses.
 
@@ -602,7 +708,7 @@ ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 2(
 
 **Who coordinates incident decisions across providers?**<br>誰負責協調跨供應商事故決策？
 
-ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 1(1), 2021<br>[`digital-iso-iec-27035-1`](../../catalog/atlas/digital.json#L575) · Committee journal, search 27035-1
+ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 1(1), 2021<br>[`digital-iso-iec-27035-1`](../../catalog/atlas/digital.json#L613) · Committee journal, search 27035-1
 
 **Limit · 界線** Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses.
 
@@ -612,7 +718,7 @@ ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 1(
 
 **Who recorded custody when the evidence was transferred?**<br>移交數位證據時誰登錄保管紀錄？
 
-ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 1(1), 2021<br>[`digital-iso-iec-27037`](../../catalog/atlas/digital.json#L626) · Committee journal, search 27037
+ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 1(1), 2021<br>[`digital-iso-iec-27037`](../../catalog/atlas/digital.json#L664) · Committee journal, search 27037
 
 **Limit · 界線** Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses.
 
@@ -622,7 +728,7 @@ ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 1(
 
 **Which storage services retain copies of the transferred data?**<br>哪些儲存服務保有轉移資料的副本？
 
-ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 2(2), 2022<br>[`digital-iso-iec-27040`](../../catalog/atlas/digital.json#L643) · Committee journal, search 27040
+ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 2(2), 2022<br>[`digital-iso-iec-27040`](../../catalog/atlas/digital.json#L681) · Committee journal, search 27040
 
 **Limit · 界線** Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses.
 
@@ -652,7 +758,7 @@ NIST · Guidance / 指引 · US · 2020<br>[`digital-nist-800-53b`](../../catalo
 
 **Which assurance level was selected for this identity journey?**<br>此身分驗證流程選用哪一種保證等級？
 
-NIST · Guidance / 指引 · US · Revision 4<br>[`digital-nist-800-63`](../../catalog/atlas/digital.json#L227) · Abstract, digital identity risks
+NIST · Guidance / 指引 · US · Revision 4<br>[`digital-nist-800-63`](../../catalog/atlas/digital.json#L265) · Abstract, digital identity risks
 
 **Limit · 界線** Resolve proofing, authentication and federation separately.
 
@@ -662,7 +768,7 @@ NIST · Guidance / 指引 · US · Revision 4<br>[`digital-nist-800-63`](../../c
 
 **Which production safety constraint limits a proposed security change?**<br>哪些生產安全限制會影響資安變更？
 
-NIST · Guidance / 指引 · US · Rev. 3<br>[`digital-nist-800-82`](../../catalog/atlas/digital.json#L193) · Abstract, OT performance, reliability and safety
+NIST · Guidance / 指引 · US · Rev. 3<br>[`digital-nist-800-82`](../../catalog/atlas/digital.json#L231) · Abstract, OT performance, reliability and safety
 
 **Limit · 界線** Plant-specific safety and availability constraints require local review.
 
@@ -672,7 +778,7 @@ NIST · Guidance / 指引 · US · Rev. 3<br>[`digital-nist-800-82`](../../catal
 
 **Which nonfederal systems handle the controlled information in this contract?**<br>哪些非聯邦系統處理此合約涵蓋的受控資訊？
 
-NIST · Guidance / 指引 · US · Rev. 3<br>[`digital-nist-800-171`](../../catalog/atlas/digital.json#L159) · Abstract, nonfederal systems
+NIST · Guidance / 指引 · US · Rev. 3<br>[`digital-nist-800-171`](../../catalog/atlas/digital.json#L197) · Abstract, nonfederal systems
 
 **Limit · 界線** Confirm CUI status and the edition incorporated into the award separately.
 
@@ -682,7 +788,7 @@ NIST · Guidance / 指引 · US · Rev. 3<br>[`digital-nist-800-171`](../../cata
 
 **How does access to this service depend on the requesting identity?**<br>此服務的存取決定如何依據申請者身分？
 
-NIST · Guidance / 指引 · US · 2020<br>[`digital-nist-800-207`](../../catalog/atlas/digital.json#L176) · Abstract, resource access
+NIST · Guidance / 指引 · US · 2020<br>[`digital-nist-800-207`](../../catalog/atlas/digital.json#L214) · Abstract, resource access
 
 **Limit · 界線** Architecture guidance alone establishes no enforcement evidence.
 
@@ -692,7 +798,7 @@ NIST · Guidance / 指引 · US · 2020<br>[`digital-nist-800-207`](../../catalo
 
 **Which assessment scope corresponds to the level in the solicitation?**<br>哪個評估範圍對應招標文件要求的等級？
 
-US Department of Defense · Law / 法規 · US · 32 CFR Part 170 · eCFR snapshot<br>[`digital-cmmc`](../../catalog/atlas/digital.json#L957) · CMMC levels and scoping
+US Department of Defense · Law / 法規 · US · 32 CFR Part 170 · eCFR snapshot<br>[`digital-cmmc`](../../catalog/atlas/digital.json#L1177) · CMMC levels and scoping
 
 **Limit · 界線** Establish the actual solicitation requirement and assessment date separately.
 

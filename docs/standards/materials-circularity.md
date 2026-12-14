@@ -301,7 +301,7 @@ GlobalWafers · Buyer / 買方要求 · Global · Undated public template, obser
 
 **Does the custody model support the specific claim made for this batch?**<br>監管鏈模式能支持本批次的具體聲明嗎？
 
-ISO · Standard / 準則與標準 · Global · 2020<br>[`iso-22095-2020`](../../catalog/atlas/industry.json#L1514) · EVS · General information and Scope · ISO 22095:2020
+ISO · Standard / 準則與標準 · Global · 2020<br>[`iso-22095-2020`](../../catalog/atlas/industry.json#L1618) · EVS · General information and Scope · ISO 22095:2020
 
 **Limit · 界線** WSE evidence check based on the public scope only. Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -391,7 +391,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 **Which substances were tested in this electrical product sample?**<br>這件電機產品樣本檢測了哪些物質？
 
-IEC · Standard / 準則與標準 · Global · 2013<br>[`iec-62321-1-2013`](../../catalog/atlas/industry.json#L2222) · EVS · General information and Scope · IEC 62321-1:2013
+IEC · Standard / 準則與標準 · Global · 2013<br>[`iec-62321-1-2013`](../../catalog/atlas/industry.json#L2326) · EVS · General information and Scope · IEC 62321-1:2013
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -401,7 +401,7 @@ IEC · Standard / 準則與標準 · Global · 2013<br>[`iec-62321-1-2013`](../.
 
 **Where did environmental criteria change the electrical product design?**<br>環境準則在哪些部分改變了電機產品設計？
 
-IEC · Standard / 準則與標準 · Global · 2019<br>[`iec-62430-2019`](../../catalog/atlas/industry.json#L2188) · EVS · General information and Scope · IEC 62430:2019
+IEC · Standard / 準則與標準 · Global · 2019<br>[`iec-62430-2019`](../../catalog/atlas/industry.json#L2292) · EVS · General information and Scope · IEC 62430:2019
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -411,7 +411,7 @@ IEC · Standard / 準則與標準 · Global · 2019<br>[`iec-62430-2019`](../../
 
 **Which technical documentation supports the hazardous substance assessment?**<br>哪些技術文件支持有害物質評估？
 
-IEC · Standard / 準則與標準 · Global · 2016<br>[`iec-63000-2016`](../../catalog/atlas/industry.json#L2205) · EVS · General information and Scope · IEC 63000:2016
+IEC · Standard / 準則與標準 · Global · 2016<br>[`iec-63000-2016`](../../catalog/atlas/industry.json#L2309) · EVS · General information and Scope · IEC 63000:2016
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -421,7 +421,7 @@ IEC · Standard / 準則與標準 · Global · 2016<br>[`iec-63000-2016`](../../
 
 **Which declaration fields identify the supplied product and its constituent materials?**<br>哪些聲明欄位指明所供應的產品及組成材料？
 
-IEC · Standard / 準則與標準 · Global · 2025<br>[`iec-82474-1-2025`](../../catalog/atlas/industry.json#L2256) · IEC Webstore · IEC 82474-1:2025 publication summary
+IEC · Standard / 準則與標準 · Global · 2025<br>[`iec-82474-1-2025`](../../catalog/atlas/industry.json#L2360) · IEC Webstore · IEC 82474-1:2025 publication summary
 
 **Limit · 界線** Check the licensed edition and applicable amendments. The publication summary is insufficient for conformity assessment.
 
@@ -431,7 +431,7 @@ IEC · Standard / 準則與標準 · Global · 2025<br>[`iec-82474-1-2025`](../.
 
 **Can the supplier’s declaration be mapped to the revised bill of materials?**<br>供應商的材料聲明能否對應更新後的物料清單？
 
-IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev B 7/20<br>[`ipc-1752`](../../catalog/atlas/industry.json#L3511) · IPC Standards Revision Table · IPC-1752
+IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev B 7/20<br>[`ipc-1752`](../../catalog/atlas/industry.json#L3615) · IPC Standards Revision Table · IPC-1752
 
 **Limit · 界線** Publisher revision table only. Obtain the specified edition, amendments, applicable class and customer acceptance terms.
 
@@ -441,7 +441,7 @@ IPC / Global Electronics Association · Standard / 準則與標準 · Global · 
 
 **Can the buyer import the supplier’s conflict minerals record without losing scope?**<br>買方匯入供應商的衝突礦產資料後是否保留完整範圍？
 
-IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev. A w/am1 10/21<br>[`ipc-1755`](../../catalog/atlas/industry.json#L3545) · IPC Standards Revision Table · IPC-1755
+IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev. A w/am1 10/21<br>[`ipc-1755`](../../catalog/atlas/industry.json#L3649) · IPC Standards Revision Table · IPC-1755
 
 **Limit · 界線** Publisher revision table only. Obtain the specified edition, amendments, applicable class and customer acceptance terms.
 
@@ -451,7 +451,7 @@ IPC / Global Electronics Association · Standard / 準則與標準 · Global · 
 
 **Which approved base material specification applies to this laminate lot?**<br>哪份核准基材規格適用於本批積層板？
 
-IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev E WAM1 4/22<br>[`ipc-4101`](../../catalog/atlas/industry.json#L3613) · IPC Standards Revision Table · IPC-4101
+IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev E WAM1 4/22<br>[`ipc-4101`](../../catalog/atlas/industry.json#L3743) · IPC Standards Revision Table · IPC-4101
 
 **Limit · 界線** Publisher revision table only. Obtain the specified edition, amendments, applicable class and customer acceptance terms.
 
@@ -461,7 +461,7 @@ IPC / Global Electronics Association · Standard / 準則與標準 · Global · 
 
 **What data supports replacing the flexible board dielectric?**<br>有哪些資料支持更換軟板介電材料？
 
-IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev C 3/26<br>[`ipc-4204`](../../catalog/atlas/industry.json#L3630) · IPC Standards Revision Table · IPC-4204
+IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev C 3/26<br>[`ipc-4204`](../../catalog/atlas/industry.json#L3760) · IPC Standards Revision Table · IPC-4204
 
 **Limit · 界線** Publisher revision table only. Obtain the specified edition, amendments, applicable class and customer acceptance terms.
 
@@ -471,7 +471,7 @@ IPC / Global Electronics Association · Standard / 準則與標準 · Global · 
 
 **What plating results support acceptance of this ENIG finish?**<br>哪些鍍層檢測結果能支持驗收此 ENIG 表面處理？
 
-IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev B 5/21<br>[`ipc-4552`](../../catalog/atlas/industry.json#L3647) · IPC Standards Revision Table · IPC-4552
+IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev B 5/21<br>[`ipc-4552`](../../catalog/atlas/industry.json#L3777) · IPC Standards Revision Table · IPC-4552
 
 **Limit · 界線** Publisher revision table only. Obtain the specified edition, amendments, applicable class and customer acceptance terms.
 
@@ -481,7 +481,7 @@ IPC / Global Electronics Association · Standard / 準則與標準 · Global · 
 
 **Which ENEPIG plating lot is represented by the thickness report?**<br>厚度報告代表哪一批 ENEPIG 鍍層？
 
-IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev A 7/25<br>[`ipc-4556`](../../catalog/atlas/industry.json#L3664) · IPC Standards Revision Table · IPC-4556
+IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev A 7/25<br>[`ipc-4556`](../../catalog/atlas/industry.json#L3794) · IPC Standards Revision Table · IPC-4556
 
 **Limit · 界線** Publisher revision table only. Obtain the specified edition, amendments, applicable class and customer acceptance terms.
 
@@ -491,7 +491,7 @@ IPC / Global Electronics Association · Standard / 準則與標準 · Global · 
 
 **Can the supplied foil roll be matched to the specified material grade?**<br>能否核對交付的金屬箔卷與指定材料等級？
 
-IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev B 10/23<br>[`ipc-4562`](../../catalog/atlas/industry.json#L3681) · IPC Standards Revision Table · IPC-4562
+IPC / Global Electronics Association · Standard / 準則與標準 · Global · Rev B 10/23<br>[`ipc-4562`](../../catalog/atlas/industry.json#L3811) · IPC Standards Revision Table · IPC-4562
 
 **Limit · 界線** Publisher revision table only. Obtain the specified edition, amendments, applicable class and customer acceptance terms.
 
@@ -501,7 +501,7 @@ IPC / Global Electronics Association · Standard / 準則與標準 · Global · 
 
 **Which environmental aspects informed the design review?**<br>設計審查納入了哪些環境考量？
 
-ISO · Standard / 準則與標準 · Global · 2020<br>[`iso-14006-2020`](../../catalog/atlas/industry.json#L1596) · EVS · General information and Scope · ISO 14006:2020
+ISO · Standard / 準則與標準 · Global · 2020<br>[`iso-14006-2020`](../../catalog/atlas/industry.json#L1700) · EVS · General information and Scope · ISO 14006:2020
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -511,7 +511,7 @@ ISO · Standard / 準則與標準 · Global · 2020<br>[`iso-14006-2020`](../../
 
 **How will the revised design affect material circulation?**<br>修改設計將如何影響材料循環？
 
-ISO · Standard / 準則與標準 · Global · 2020<br>[`iso-14009-2020`](../../catalog/atlas/industry.json#L1613) · EVS · General information and Scope · ISO 14009:2020
+ISO · Standard / 準則與標準 · Global · 2020<br>[`iso-14009-2020`](../../catalog/atlas/industry.json#L1717) · EVS · General information and Scope · ISO 14009:2020
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -521,7 +521,7 @@ ISO · Standard / 準則與標準 · Global · 2020<br>[`iso-14009-2020`](../../
 
 **How did the supplier substantiate its self-declared recycled content?**<br>供應商如何佐證自行宣告的再生料含量？
 
-ISO · Standard / 準則與標準 · Global · 2026<br>[`iso-14021-2026`](../../catalog/atlas/industry.json#L1378) · EVS · General information and Scope · ISO 14021:2026
+ISO · Standard / 準則與標準 · Global · 2026<br>[`iso-14021-2026`](../../catalog/atlas/industry.json#L1482) · EVS · General information and Scope · ISO 14021:2026
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -531,7 +531,7 @@ ISO · Standard / 準則與標準 · Global · 2026<br>[`iso-14021-2026`](../../
 
 **Does the ecolabel licence include the exact model on offer?**<br>環保標章授權是否涵蓋報價中的確切型號？
 
-ISO · Standard / 準則與標準 · Global · 2026<br>[`iso-14024-2026`](../../catalog/atlas/industry.json#L1395) · EVS · General information and Scope · ISO 14024:2026
+ISO · Standard / 準則與標準 · Global · 2026<br>[`iso-14024-2026`](../../catalog/atlas/industry.json#L1499) · EVS · General information and Scope · ISO 14024:2026
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -541,7 +541,7 @@ ISO · Standard / 準則與標準 · Global · 2026<br>[`iso-14024-2026`](../../
 
 **Which product category rules underpin this environmental product declaration?**<br>這份產品環境宣告依據哪些產品類別規則？
 
-ISO · Standard / 準則與標準 · Global · 2026<br>[`iso-14025-2026`](../../catalog/atlas/industry.json#L1412) · EVS · General information and Scope · ISO 14025:2026
+ISO · Standard / 準則與標準 · Global · 2026<br>[`iso-14025-2026`](../../catalog/atlas/industry.json#L1516) · EVS · General information and Scope · ISO 14025:2026
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -551,7 +551,7 @@ ISO · Standard / 準則與標準 · Global · 2026<br>[`iso-14025-2026`](../../
 
 **How much of the input material cost was assigned to production losses?**<br>投入材料成本中有多少分攤到生產損耗？
 
-ISO · Standard / 準則與標準 · Global · 2011<br>[`iso-14051-2011`](../../catalog/atlas/industry.json#L1545) · EVS · General information and Scope · ISO 14051:2011
+ISO · Standard / 準則與標準 · Global · 2011<br>[`iso-14051-2011`](../../catalog/atlas/industry.json#L1649) · EVS · General information and Scope · ISO 14051:2011
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -561,7 +561,7 @@ ISO · Standard / 準則與標準 · Global · 2011<br>[`iso-14051-2011`](../../
 
 **How were material losses reconciled between supplier and customer?**<br>供應商與客戶如何核對物料損耗？
 
-ISO · Standard / 準則與標準 · Global · 2017<br>[`iso-14052-2017`](../../catalog/atlas/industry.json#L1562) · EVS · General information and Scope · ISO 14052:2017
+ISO · Standard / 準則與標準 · Global · 2017<br>[`iso-14052-2017`](../../catalog/atlas/industry.json#L1666) · EVS · General information and Scope · ISO 14052:2017
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -571,7 +571,7 @@ ISO · Standard / 準則與標準 · Global · 2017<br>[`iso-14052-2017`](../../
 
 **Which material flow cost accounting steps has the facility implemented?**<br>廠區已完成哪些物質流成本會計導入步驟？
 
-ISO · Standard / 準則與標準 · Global · 2021<br>[`iso-14053-2021`](../../catalog/atlas/industry.json#L1579) · EVS · General information and Scope · ISO 14053:2021
+ISO · Standard / 準則與標準 · Global · 2021<br>[`iso-14053-2021`](../../catalog/atlas/industry.json#L1683) · EVS · General information and Scope · ISO 14053:2021
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -581,7 +581,7 @@ ISO · Standard / 準則與標準 · Global · 2021<br>[`iso-14053-2021`](../../
 
 **Which sustainability criteria were included in the supplier award decision?**<br>選定供應商時納入哪些永續採購條件？
 
-ISO · Standard / 準則與標準 · Global · 2017<br>[`iso-20400-2017`](../../catalog/atlas/industry.json#L710) · EVS · General information and Scope · ISO 20400:2017
+ISO · Standard / 準則與標準 · Global · 2017<br>[`iso-20400-2017`](../../catalog/atlas/industry.json#L736) · EVS · General information and Scope · ISO 20400:2017
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -591,7 +591,7 @@ ISO · Standard / 準則與標準 · Global · 2017<br>[`iso-20400-2017`](../../
 
 **Which circular economy principles informed the product redesign?**<br>哪些循環經濟原則影響了產品重新設計？
 
-ISO · Standard / 準則與標準 · Global · 2024<br>[`iso-59004-2024`](../../catalog/atlas/industry.json#L1446) · EVS · General information and Scope · ISO 59004:2024
+ISO · Standard / 準則與標準 · Global · 2024<br>[`iso-59004-2024`](../../catalog/atlas/industry.json#L1550) · EVS · General information and Scope · ISO 59004:2024
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -601,7 +601,7 @@ ISO · Standard / 準則與標準 · Global · 2024<br>[`iso-59004-2024`](../../
 
 **Which partners must change their operations for this take-back model?**<br>此回收模式需要哪些合作夥伴調整作業？
 
-ISO · Standard / 準則與標準 · Global · 2024<br>[`iso-59010-2024`](../../catalog/atlas/industry.json#L1463) · EVS · General information and Scope · ISO 59010:2024
+ISO · Standard / 準則與標準 · Global · 2024<br>[`iso-59010-2024`](../../catalog/atlas/industry.json#L1567) · EVS · General information and Scope · ISO 59010:2024
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -611,7 +611,7 @@ ISO · Standard / 準則與標準 · Global · 2024<br>[`iso-59010-2024`](../../
 
 **Can the reviewer reproduce the circularity indicator for this boundary?**<br>審查者能否依此邊界重算循環度指標？
 
-ISO · Standard / 準則與標準 · Global · 2024<br>[`iso-59020-2024`](../../catalog/atlas/industry.json#L1480) · EVS · General information and Scope · ISO 59020:2024
+ISO · Standard / 準則與標準 · Global · 2024<br>[`iso-59020-2024`](../../catalog/atlas/industry.json#L1584) · EVS · General information and Scope · ISO 59020:2024
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -621,7 +621,7 @@ ISO · Standard / 準則與標準 · Global · 2024<br>[`iso-59020-2024`](../../
 
 **Which product circularity data sheet corresponds to the supplied revision?**<br>哪份產品循環資料表對應本次供應的版本？
 
-ISO · Standard / 準則與標準 · Global · 2025<br>[`iso-59040-2025`](../../catalog/atlas/industry.json#L1497) · EVS · General information and Scope · ISO 59040:2025
+ISO · Standard / 準則與標準 · Global · 2025<br>[`iso-59040-2025`](../../catalog/atlas/industry.json#L1601) · EVS · General information and Scope · ISO 59040:2025
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -631,7 +631,7 @@ ISO · Standard / 準則與標準 · Global · 2025<br>[`iso-59040-2025`](../../
 
 **Which smelter or refiner links this purchase to the identified source?**<br>哪家冶煉廠或精煉廠將這筆採購與已識別來源連結起來？
 
-OECD · Guidance / 指引 · Global · Third edition, 2016<br>[`oecd-minerals`](../../catalog/atlas/institutional.json#L2371) · Annex I, five-step framework and mineral supplements
+OECD · Guidance / 指引 · Global · Third edition, 2016<br>[`oecd-minerals`](../../catalog/atlas/institutional.json#L2423) · Annex I, five-step framework and mineral supplements
 
 **Limit · 界線** Confirm mineral, supply-chain position, region and applicable supplement. A facility listing alone cannot trace a lot.
 
@@ -641,7 +641,7 @@ OECD · Guidance / 指引 · Global · Third edition, 2016<br>[`oecd-minerals`](
 
 **Which additional minerals has the customer requested beyond the CMRT and EMRT?**<br>客戶要求在 CMRT 與 EMRT 範圍之外另行申報哪些礦物？
 
-Responsible Minerals Initiative · Framework / 架構 · Global · Public page recommends version 1.31 or higher<br>[`rmi-amrt`](../../catalog/atlas/industry.json#L3344) · Additional Minerals Reporting Template · public introduction
+Responsible Minerals Initiative · Framework / 架構 · Global · Public page recommends version 1.31 or higher<br>[`rmi-amrt`](../../catalog/atlas/industry.json#L3448) · Additional Minerals Reporting Template · public introduction
 
 **Limit · 界線** Confirm the customer-requested template edition and minerals. A declaration does not establish a facility’s assessment status.
 
@@ -651,7 +651,7 @@ Responsible Minerals Initiative · Framework / 架構 · Global · Public page r
 
 **Which smelters and refiners are identified for the supplied components?**<br>供應零件已指認哪些冶煉廠與精煉廠？
 
-Responsible Minerals Initiative · Framework / 架構 · Global · Public overview observed 2026-12-14<br>[`rmi-cmrt`](../../catalog/atlas/industry.json#L3310) · Conflict Minerals Reporting Template · public introduction
+Responsible Minerals Initiative · Framework / 架構 · Global · Public overview observed 2026-12-14<br>[`rmi-cmrt`](../../catalog/atlas/industry.json#L3414) · Conflict Minerals Reporting Template · public introduction
 
 **Limit · 界線** Confirm the customer-requested template edition and minerals. A declaration does not establish a facility’s assessment status.
 
@@ -661,7 +661,7 @@ Responsible Minerals Initiative · Framework / 架構 · Global · Public overvi
 
 **Which cobalt sources does the supplier’s declaration actually cover?**<br>供應商的聲明實際涵蓋哪些鈷來源？
 
-Responsible Minerals Initiative · Framework / 架構 · Global · Public page recommends version 2.11<br>[`rmi-emrt`](../../catalog/atlas/industry.json#L3327) · Extended Minerals Reporting Template · public introduction
+Responsible Minerals Initiative · Framework / 架構 · Global · Public page recommends version 2.11<br>[`rmi-emrt`](../../catalog/atlas/industry.json#L3431) · Extended Minerals Reporting Template · public introduction
 
 **Limit · 界線** Confirm the customer-requested template edition and minerals. A declaration does not establish a facility’s assessment status.
 
@@ -671,7 +671,7 @@ Responsible Minerals Initiative · Framework / 架構 · Global · Public page r
 
 **Do the supplied polished silicon wafer specifications match the order?**<br>交付的拋光矽晶圓規格是否符合訂單？
 
-SEMI · Standard / 準則與標準 · Global · SEMI M1-0924<br>[`semi-m1`](../../catalog/atlas/industry.json#L2468) · SEMI Store · SEMI M1 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI M1-0924<br>[`semi-m1`](../../catalog/atlas/industry.json#L2572) · SEMI Store · SEMI M1 · Revision and Abstract
 
 **Limit · 界線** Check the licensed revision named in the order and the actual equipment or fab boundary. Store status alone cannot establish customer acceptance.
 

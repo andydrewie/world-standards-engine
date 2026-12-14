@@ -1,0 +1,220 @@
+{
+  "version": "wse-sources/1",
+  "sources": [
+    {
+      "id": "gleif-level-1",
+      "name": "GLEIF Level 1",
+      "title": "Who is who · Legal Entity Identifier (LEI) reference data",
+      "issuer": "Global Legal Entity Identifier Foundation",
+      "kind": "guidance",
+      "region": "Global",
+      "edition": "Level 1 overview · observed 2026-12-14",
+      "domain": "corporate-governance",
+      "url": "https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-1-data-who-is-who",
+      "locator": "Level 1 Data · minimum reference data for each LEI",
+      "question": [
+        "Is the company named in the contract the same entity we looked up?",
+        "合約所列公司與查到的法人是同一家嗎？"
+      ],
+      "limit": "Use this comparison when an LEI is available. An LEI identifies an entity. It cannot establish beneficial ownership, signing authority or the right to receive payment. Offshore incorporation alone does not establish wrongdoing.",
+      "checks": [
+        {
+          "id": "legal-name",
+          "locator": "Level 1 Data · official name as recorded in registers",
+          "question": [
+            "Does the legal name on the contract match the LEI record and the official register?",
+            "合約上的法定名稱是否與 LEI 紀錄及官方登記資料一致？"
+          ],
+          "need": [
+            "Contracting party, LEI and dated registry extract with any name change or translation reconciled.",
+            "締約方、LEI 及註明日期的登記資料，附更名或譯名差異的核對紀錄。"
+          ]
+        },
+        {
+          "id": "registration",
+          "locator": "Level 1 Data · registered address, country of formation and last update",
+          "question": [
+            "Do the registered address and country of formation match the current registry entry?",
+            "LEI 所列的登記地址及設立國是否與最新登記資料一致？"
+          ],
+          "need": [
+            "Dated LEI record and official registration details for the same entity, including the last update.",
+            "同一法人的 LEI 紀錄、官方登記資料及最後更新日。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gleif-level-2",
+      "name": "GLEIF Level 2",
+      "title": "Who owns whom · accounting consolidation relationships",
+      "issuer": "Global Legal Entity Identifier Foundation",
+      "kind": "guidance",
+      "region": "Global",
+      "edition": "Level 2 overview · observed 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-2-data-who-owns-whom",
+      "locator": "Level 2 Data · parent relationships and reporting exceptions",
+      "question": [
+        "Which parent companies consolidate this counterparty in their accounts?",
+        "哪些母公司將此交易對手納入合併財務報表？"
+      ],
+      "limit": "Accounting consolidation does not identify all shareholders or ultimate beneficial owners. Missing parent data cannot establish independence. A parent relationship does not authorize a guarantee, signature or payment.",
+      "checks": [
+        {
+          "id": "accounting-parent",
+          "locator": "Level 2 Data · direct and ultimate accounting consolidating parents",
+          "question": [
+            "Do the reported direct and ultimate parent relationships agree with the group accounts for this period?",
+            "申報的直接及最終合併母公司是否與本期集團財報一致？"
+          ],
+          "need": [
+            "Dated relationship records and consolidation notes for the same entity and period.",
+            "同一法人、同一期間的母子公司關係紀錄及合併財報附註。"
+          ]
+        },
+        {
+          "id": "reporting-exception",
+          "locator": "Level 2 Data · Reporting Exceptions Format",
+          "question": [
+            "If a parent link is missing, does a reporting exception explain the gap?",
+            "若未列出母公司關係，是否有申報例外紀錄可說明原因？"
+          ],
+          "need": [
+            "Exception record for the relevant LEI and parent relationship, with the reason and review date.",
+            "對應該 LEI 與母公司關係的申報例外紀錄，含原因及審查日期。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fatf-legal-arrangements",
+      "name": "FATF legal arrangements guidance",
+      "title": "Beneficial ownership and transparency of legal arrangements",
+      "issuer": "FATF",
+      "kind": "guidance",
+      "region": "Global",
+      "edition": "11 March 2024 · Recommendation 25 guidance",
+      "domain": "payments-financial-crime",
+      "url": "https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Guidance-Beneficial-Ownership-Transparency-Legal-Arrangements.html",
+      "locator": "FATF publication summary · express trusts, similar legal arrangements and international cooperation",
+      "question": [
+        "If a trust sits in the ownership chain, who ultimately controls it?",
+        "若所有權鏈中有信託，誰擁有最終控制權？"
+      ],
+      "limit": "Check local implementation, the role of the reviewer and lawful access to information in each jurisdiction. The guidance concerns trusts and similar arrangements. For companies, consult Recommendation 24 separately. Use redacted evidence references.",
+      "checks": [
+        {
+          "id": "trust-scope",
+          "locator": "FATF summary · trusts, similar arrangements and cross-border cooperation",
+          "question": [
+            "Has the reviewer identified the trust, its place in the chain and the jurisdictions involved?",
+            "審查人是否已確認信託、其在所有權鏈中的位置及涉及的司法管轄區？"
+          ],
+          "need": [
+            "Restricted file reference for the trust instrument, current roles and links to the contracting party.",
+            "限權檔案索引，涵蓋信託文件、現任各方及其與締約方的關係。"
+          ]
+        },
+        {
+          "id": "trust-owners",
+          "locator": "FATF summary · current beneficial ownership information and verification",
+          "question": [
+            "Does the verification cover the current beneficial owners of this trust under the applicable rules?",
+            "依適用規定，核實範圍是否涵蓋此信託目前的實質受益人？"
+          ],
+          "need": [
+            "Dated verification reference covering required parties, relevant amendments and any unresolved discrepancies.",
+            "註明日期的核實紀錄索引，涵蓋應查核的各方、相關修訂及未釐清差異。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-companies-act-43",
+      "name": "Companies Act 2006 s.43",
+      "title": "Company contracts",
+      "issuer": "UK legislation",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2006 c. 46 · revised provision observed 2026-12-14",
+      "domain": "contracts-ip-competition",
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/43",
+      "locator": "Companies Act 2006 · section 43(1)–(2)",
+      "question": [
+        "Can this person bind the company to this contract?",
+        "此人有權代表公司訂立這份合約嗎？"
+      ],
+      "limit": "Section 43 addresses contracts under the law of England and Wales or Northern Ireland. Check company coverage, cross-border issues and any separate execution rules. Contract formation alone establishes neither internal budget approval nor authority to release funds.",
+      "checks": [
+        {
+          "id": "contract-authority",
+          "locator": "Section 43(1)(a)–(b) · company seal or authority to act",
+          "question": [
+            "Did the company contract in writing under its common seal, or did a person act with its express or implied authority?",
+            "公司是否以加蓋公司印鑑的書面方式訂約，或由獲明示或默示授權者代表公司訂約？"
+          ],
+          "need": [
+            "Sealed instrument or evidence of authority for this transaction, including relevant delegation limits or conduct.",
+            "蓋印文件或本次交易的授權佐證，包括相關授權限制或可據以認定授權的行為。"
+          ]
+        },
+        {
+          "id": "formalities",
+          "locator": "Section 43(2) · formalities applicable to an individual",
+          "question": [
+            "Has the company met any formalities that carry over from a contract made by an individual?",
+            "公司是否符合本合約依法比照自然人訂約所需的形式要件？"
+          ],
+          "need": [
+            "Applicable formalities, any contrary legal intention and the document showing how the contract was made.",
+            "適用的形式要件、法律有無相反意旨，以及顯示訂約方式的文件。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fbi-bec",
+      "name": "FBI payment fraud guidance",
+      "title": "Business email compromise and changes to payment instructions",
+      "issuer": "Federal Bureau of Investigation",
+      "kind": "guidance",
+      "region": "US",
+      "edition": "Protect yourself · observed 2026-12-14",
+      "domain": "payments-financial-crime",
+      "url": "https://www.fbi.gov/how-we-can-help-you/common-frauds-and-scams/business-email-compromise",
+      "locator": "Business Email Compromise · Protect yourself",
+      "question": [
+        "The supplier sent new bank details. Did we confirm the change outside that message?",
+        "供應商來信變更收款帳戶。我們是否已透過其他管道向對方確認？"
+      ],
+      "limit": "Fraud prevention guidance. A callback alone cannot establish bank account ownership, authorize a new payee or release funds. Keep full account numbers and personal contact details out of shared records.",
+      "checks": [
+        {
+          "id": "independent-contact",
+          "locator": "Protect yourself · look up the company phone number independently",
+          "question": [
+            "Did the reviewer reach the supplier using a number obtained independently of the change request?",
+            "審查人是否使用獨立於變更通知取得的電話號碼聯絡到供應商？"
+          ],
+          "need": [
+            "Reference to a trusted contact source and a dated callback log identifying the party reached.",
+            "可信聯絡資料的來源索引及註明日期與接聽方的回撥紀錄。"
+          ]
+        },
+        {
+          "id": "payment-change",
+          "locator": "Protect yourself · verify changes to account numbers or payment procedures",
+          "question": [
+            "Did the supplier confirm the revised payment instructions for this invoice through that independent contact?",
+            "供應商是否透過該獨立聯絡管道確認這張發票的新付款指示？"
+          ],
+          "need": [
+            "Dated confirmation linked to the invoice, named payee and masked account reference in the change request.",
+            "註明日期的確認紀錄，對應發票、指定收款人及變更申請中已遮蔽的帳號。"
+          ]
+        }
+      ]
+    }
+  ]
+}

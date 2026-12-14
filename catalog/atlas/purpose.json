@@ -1,0 +1,115 @@
+{
+  "version": "wse-sources/1",
+  "sources": [
+    {
+      "id": "iso-37000",
+      "name": "ISO 37000",
+      "title": "Governance of organizations — Guidance",
+      "issuer": "ISO",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2021",
+      "domain": "corporate-governance",
+      "url": "https://committee.iso.org/ISO_37000_Governance",
+      "locator": "ISO committee overview · What is the scope of ISO 37000? · Principles of organizational governance",
+      "question": [
+        "How does this proposal serve the organization’s purpose, and who will answer for the outcome?",
+        "這項提案如何實踐組織宗旨？誰對成果負責？"
+      ],
+      "limit": "WSE questions based on the public ISO committee overview. This guidance grants no authority to approve a proposal. Confirm the organization’s mandate, delegations and adopted policies separately.",
+      "checks": [
+        {
+          "id": "purpose",
+          "locator": "ISO committee overview · Principles of organizational governance · purpose and values",
+          "question": [
+            "Does the proposal link the requested commitment to an objective the organization has adopted?",
+            "提案是否說明這項承諾如何實現組織已採納的目標？"
+          ],
+          "need": [
+            "Cite the dated strategy or charter and identify the outcome the proposal should deliver.",
+            "引用註明日期的策略文件或章程，指出提案應達成的具體成果。"
+          ]
+        },
+        {
+          "id": "stakeholders",
+          "locator": "ISO committee overview · Principles of organizational governance · stakeholder engagement",
+          "question": [
+            "Does the comparison show who benefits and who bears the cost of each option?",
+            "方案比較是否說明各方案由誰受益、由誰承擔成本？"
+          ],
+          "need": [
+            "Show the effects on affected groups, their recorded concerns and the proposer’s response.",
+            "列出各群體受到的影響、已記錄的疑慮及提案人的回應。"
+          ]
+        },
+        {
+          "id": "oversight",
+          "locator": "ISO committee overview · Principles of organizational governance · oversight and accountability",
+          "question": [
+            "Can the governing body tell when the proposal has fallen short of its objective?",
+            "治理單位能否判斷提案的執行結果何時偏離目標？"
+          ],
+          "need": [
+            "Provide the agreed measure, review date and the person responsible for reporting a shortfall.",
+            "提供議定的衡量指標、檢討日期及負責通報落差的人員。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iso-iec-42001-2023",
+      "name": "ISO/IEC 42001:2023",
+      "title": "Information technology — Artificial intelligence — Management system",
+      "issuer": "ISO/IEC",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2023",
+      "domain": "ai-systems",
+      "url": "https://www.evs.ee/en/iso-iec-42001-2023",
+      "locator": "EVS · General information and Scope · ISO/IEC 42001:2023",
+      "question": [
+        "What may this AI system do for the organization, and who reviews changes to its use?",
+        "組織允許這套 AI 系統執行哪些工作？誰審查用途變更？"
+      ],
+      "limit": "WSE questions based on the public EVS scope for the 2023 edition. The separate digital-iso-iec-42001 entry is a committee journal reference. Verify the licensed edition and amendments. These answers establish neither product safety nor certification.",
+      "checks": [
+        {
+          "id": "use",
+          "locator": "EVS Scope · AI products, services and organizational objectives",
+          "question": [
+            "Does the management system cover the proposed use of this AI service?",
+            "管理系統的範圍是否涵蓋這項 AI 服務的擬議用途？"
+          ],
+          "need": [
+            "Match the service and intended task to the scope statement. Identify whether the organization develops, supplies or uses the system.",
+            "將服務和預定工作與範圍聲明核對，指明組織是系統的開發者、提供者或使用者。"
+          ]
+        },
+        {
+          "id": "oversight",
+          "locator": "EVS Scope · responsible use and interested parties",
+          "question": [
+            "Has someone taken responsibility for reviewing effects on people affected by this use?",
+            "是否已指定人員檢視這項用途對相關人員的影響？"
+          ],
+          "need": [
+            "Identify the reviewer, the groups they considered and any unresolved concerns about the proposed use.",
+            "列明審查人、納入考量的群體，以及對擬議用途尚未釐清的疑慮。"
+          ]
+        },
+        {
+          "id": "change",
+          "locator": "EVS Scope · maintaining and improving the AI management system",
+          "question": [
+            "Will a change in the system’s role trigger a fresh review?",
+            "系統的職責改變時，是否會重新審查？"
+          ],
+          "need": [
+            "Show the change procedure and the review needed before moving from advice to action.",
+            "提供變更程序，說明從提出建議改為執行行動前，須完成哪些審查。"
+          ]
+        }
+      ]
+    }
+  ]
+}

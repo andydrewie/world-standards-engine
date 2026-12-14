@@ -413,7 +413,7 @@ IFRS Foundation · Guidance / 指引 · Global · Monitoring transition from 202
 
 **What organizational boundary does the greenhouse gas inventory actually cover?**<br>溫室氣體盤查實際涵蓋哪些組織邊界？
 
-ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-14064-1-2018`](../../catalog/atlas/industry.json#L1132) · EVS · General information and Scope · ISO 14064-1:2018
+ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-14064-1-2018`](../../catalog/atlas/industry.json#L1236) · EVS · General information and Scope · ISO 14064-1:2018
 
 **Limit · 界線** WSE evidence check based on the public scope only. Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -430,7 +430,7 @@ ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-14064-1-2018`](../.
 
 **Does the product carbon footprint match the quoted product revision?**<br>產品碳足跡是否對應報價中的產品版本？
 
-ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-14067-2018`](../../catalog/atlas/industry.json#L1330) · EVS · General information and Scope · ISO 14067:2018
+ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-14067-2018`](../../catalog/atlas/industry.json#L1434) · EVS · General information and Scope · ISO 14067:2018
 
 **Limit · 界線** WSE evidence check based on the public scope only. Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -447,7 +447,7 @@ ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-14067-2018`](../../
 
 **Which baseline makes energy performance comparable across production volumes?**<br>哪個基線能用來比較不同產量下的能源績效？
 
-ISO · Standard / 準則與標準 · Global · 2023<br>[`iso-50006-2023`](../../catalog/atlas/industry.json#L1016) · EVS · General information and Scope · ISO 50006:2023
+ISO · Standard / 準則與標準 · Global · 2023<br>[`iso-50006-2023`](../../catalog/atlas/industry.json#L1120) · EVS · General information and Scope · ISO 50006:2023
 
 **Limit · 界線** WSE evidence check based on the public scope only. Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -545,7 +545,7 @@ Korea Exchange · Guidance / 指引 · South Korea · Report search · 14 Decemb
 
 **How do utility and material demands compare under equivalent tool operating states?**<br>在相同機台運轉狀態下，公用資源與材料需求有何差異？
 
-SEMI · Standard / 準則與標準 · Global · SEMI S23-1021E2<br>[`semi-s23`](../../catalog/atlas/industry.json#L2403) · SEMI Store · SEMI S23 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI S23-1021E2<br>[`semi-s23`](../../catalog/atlas/industry.json#L2507) · SEMI Store · SEMI S23 · Revision and Abstract
 
 **Limit · 界線** WSE evidence check based on the public scope only. Check the licensed revision named in the order and the actual equipment or fab boundary. Store status alone cannot establish customer acceptance.
 
@@ -813,7 +813,7 @@ AASB · Standard / 準則與標準 · Australia · September 2024 · periods beg
 
 **Which version applies to this site’s water stewardship audit?**<br>本廠的水資源管理稽核適用哪個版本？
 
-Alliance for Water Stewardship · Standard / 準則與標準 · Global · Version 3.0, launched 2026-03-18<br>[`aws-water-stewardship`](../../catalog/atlas/industry.json#L3293) · AWS Standard V3.0 launch and transition period
+Alliance for Water Stewardship · Standard / 準則與標準 · Global · Version 3.0, launched 2026-03-18<br>[`aws-water-stewardship`](../../catalog/atlas/industry.json#L3397) · AWS Standard V3.0 launch and transition period
 
 **Limit · 界線** Distinguish initial, recertification and surveillance audits during the one-year transition. Check the site certificate and audit schedule.
 
@@ -1233,7 +1233,7 @@ GRI · Framework / 架構 · Global · 19 June 2025<br>[`gri-taxonomy`](../../ca
 
 **How will the project track unresolved community impacts?**<br>專案如何追蹤尚未解決的社區影響？
 
-IFC · Standard / 準則與標準 · Global · 2012 Performance Standards<br>[`ifc-ps1`](../../catalog/atlas/institutional.json#L2405) · PS1, Assessment and management of risks and impacts
+IFC · Standard / 準則與標準 · Global · 2012 Performance Standards<br>[`ifc-ps1`](../../catalog/atlas/institutional.json#L2457) · PS1, Assessment and management of risks and impacts
 
 **Limit · 界線** Check financing terms, project perimeter and the applicable IFC standard. Local permits and consents require separate review.
 
@@ -1243,7 +1243,7 @@ IFC · Standard / 準則與標準 · Global · 2012 Performance Standards<br>[`i
 
 **How does the expansion change water demand and discharge controls?**<br>擴建如何影響用水需求與排放管制？
 
-IFC · Standard / 準則與標準 · Global · 2012 Performance Standards<br>[`ifc-ps3`](../../catalog/atlas/institutional.json#L2439) · PS3, Resource use and pollution
+IFC · Standard / 準則與標準 · Global · 2012 Performance Standards<br>[`ifc-ps3`](../../catalog/atlas/institutional.json#L2491) · PS3, Resource use and pollution
 
 **Limit · 界線** Check financing terms, project perimeter and the applicable IFC standard. Local permits and consents require separate review.
 
@@ -1253,7 +1253,7 @@ IFC · Standard / 準則與標準 · Global · 2012 Performance Standards<br>[`i
 
 **Which habitat assessments cover the proposed site boundary?**<br>哪些棲地評估涵蓋擬議廠址範圍？
 
-IFC · Standard / 準則與標準 · Global · 2012 Performance Standards<br>[`ifc-ps6`](../../catalog/atlas/institutional.json#L2490) · PS6, Habitat and ecosystem services
+IFC · Standard / 準則與標準 · Global · 2012 Performance Standards<br>[`ifc-ps6`](../../catalog/atlas/institutional.json#L2542) · PS6, Habitat and ecosystem services
 
 **Limit · 界線** Check financing terms, project perimeter and the applicable IFC standard. Local permits and consents require separate review.
 
@@ -1263,7 +1263,7 @@ IFC · Standard / 準則與標準 · Global · 2012 Performance Standards<br>[`i
 
 **Does the environmental management system cover the proposed site activity?**<br>環境管理系統是否涵蓋擬議的廠區作業？
 
-ISO · Standard / 準則與標準 · Global · 2026<br>[`iso-14001-2026`](../../catalog/atlas/industry.json#L1064) · EVS · General information and Scope · ISO 14001:2026
+ISO · Standard / 準則與標準 · Global · 2026<br>[`iso-14001-2026`](../../catalog/atlas/industry.json#L1168) · EVS · General information and Scope · ISO 14001:2026
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -1273,7 +1273,7 @@ ISO · Standard / 準則與標準 · Global · 2026<br>[`iso-14001-2026`](../../
 
 **What evidence underpins the product’s environmental statement?**<br>哪些證據支持此產品的環境聲明？
 
-ISO · Standard / 準則與標準 · Global · 2022<br>[`iso-14020-2022`](../../catalog/atlas/industry.json#L1361) · EVS · General information and Scope · ISO 14020:2022
+ISO · Standard / 準則與標準 · Global · 2022<br>[`iso-14020-2022`](../../catalog/atlas/industry.json#L1465) · EVS · General information and Scope · ISO 14020:2022
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -1283,7 +1283,7 @@ ISO · Standard / 準則與標準 · Global · 2022<br>[`iso-14020-2022`](../../
 
 **What function and system boundary define the life cycle comparison?**<br>生命週期比較採用何種功能與系統邊界？
 
-ISO · Standard / 準則與標準 · Global · 2006<br>[`iso-14040-2006`](../../catalog/atlas/industry.json#L1081) · EVS · General information and Scope · ISO 14040:2006
+ISO · Standard / 準則與標準 · Global · 2006<br>[`iso-14040-2006`](../../catalog/atlas/industry.json#L1185) · EVS · General information and Scope · ISO 14040:2006
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -1293,7 +1293,7 @@ ISO · Standard / 準則與標準 · Global · 2006<br>[`iso-14040-2006`](../../
 
 **Can the reviewer reproduce how shared impacts were allocated between products?**<br>審查者能否重現共用環境衝擊在產品間的分攤？
 
-ISO · Standard / 準則與標準 · Global · 2006<br>[`iso-14044-2006`](../../catalog/atlas/industry.json#L1098) · EVS · General information and Scope · ISO 14044:2006
+ISO · Standard / 準則與標準 · Global · 2006<br>[`iso-14044-2006`](../../catalog/atlas/industry.json#L1202) · EVS · General information and Scope · ISO 14044:2006
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -1303,7 +1303,7 @@ ISO · Standard / 準則與標準 · Global · 2006<br>[`iso-14044-2006`](../../
 
 **Which catchments and time periods underpin the water footprint?**<br>水足跡評估涵蓋哪些集水區與期間？
 
-ISO · Standard / 準則與標準 · Global · 2014<br>[`iso-14046-2014`](../../catalog/atlas/industry.json#L1115) · EVS · General information and Scope · ISO 14046:2014
+ISO · Standard / 準則與標準 · Global · 2014<br>[`iso-14046-2014`](../../catalog/atlas/industry.json#L1219) · EVS · General information and Scope · ISO 14046:2014
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -1313,7 +1313,7 @@ ISO · Standard / 準則與標準 · Global · 2014<br>[`iso-14046-2014`](../../
 
 **What evidence ties the claimed emissions reduction to this project?**<br>哪些證據可將所稱的減排量連結到此專案？
 
-ISO · Standard / 準則與標準 · Global · 2019<br>[`iso-14064-2-2019`](../../catalog/atlas/industry.json#L1163) · EVS · General information and Scope · ISO 14064-2:2019
+ISO · Standard / 準則與標準 · Global · 2019<br>[`iso-14064-2-2019`](../../catalog/atlas/industry.json#L1267) · EVS · General information and Scope · ISO 14064-2:2019
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -1323,7 +1323,7 @@ ISO · Standard / 準則與標準 · Global · 2019<br>[`iso-14064-2-2019`](../.
 
 **Which activities and reporting period does the carbon neutrality claim cover?**<br>碳中和聲明涵蓋哪些活動與報告期間？
 
-ISO · Standard / 準則與標準 · Global · 2026<br>[`iso-14068-2026`](../../catalog/atlas/industry.json#L1429) · EVS · General information and Scope · ISO 14068:2026
+ISO · Standard / 準則與標準 · Global · 2026<br>[`iso-14068-2026`](../../catalog/atlas/industry.json#L1533) · EVS · General information and Scope · ISO 14068:2026
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -1333,7 +1333,7 @@ ISO · Standard / 準則與標準 · Global · 2026<br>[`iso-14068-2026`](../../
 
 **Which freight legs and transfer hubs enter the emissions calculation?**<br>運輸排放計算納入哪些運送區段與轉運樞紐？
 
-ISO · Standard / 準則與標準 · Global · 2023<br>[`iso-14083-2023`](../../catalog/atlas/industry.json#L1630) · EVS · General information and Scope · ISO 14083:2023
+ISO · Standard / 準則與標準 · Global · 2023<br>[`iso-14083-2023`](../../catalog/atlas/industry.json#L1734) · EVS · General information and Scope · ISO 14083:2023
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -1343,7 +1343,7 @@ ISO · Standard / 準則與標準 · Global · 2023<br>[`iso-14083-2023`](../../
 
 **How were climate-related effects of this financing assessed?**<br>此次融資的氣候相關影響如何評估？
 
-ISO · Standard / 準則與標準 · Global · 2021<br>[`iso-14097-2021`](../../catalog/atlas/industry.json#L1313) · EVS · General information and Scope · ISO 14097:2021
+ISO · Standard / 準則與標準 · Global · 2021<br>[`iso-14097-2021`](../../catalog/atlas/industry.json#L1417) · EVS · General information and Scope · ISO 14097:2021
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -1353,7 +1353,7 @@ ISO · Standard / 準則與標準 · Global · 2021<br>[`iso-14097-2021`](../../
 
 **Which significant energy uses change under the expansion plan?**<br>擴廠計畫將改變哪些重大能源使用？
 
-ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-50001-2018`](../../catalog/atlas/industry.json#L982) · EVS · General information and Scope · ISO 50001:2018
+ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-50001-2018`](../../catalog/atlas/industry.json#L1086) · EVS · General information and Scope · ISO 50001:2018
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -1363,7 +1363,7 @@ ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-50001-2018`](../../
 
 **Does the energy audit include utilities shared with the new line?**<br>能源稽核是否納入新產線共用的公用設施？
 
-ISO · Standard / 準則與標準 · Global · 2025<br>[`iso-50002-1-2025`](../../catalog/atlas/industry.json#L999) · EVS · General information and Scope · ISO 50002-1:2025
+ISO · Standard / 準則與標準 · Global · 2025<br>[`iso-50002-1-2025`](../../catalog/atlas/industry.json#L1103) · EVS · General information and Scope · ISO 50002-1:2025
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -1373,7 +1373,7 @@ ISO · Standard / 準則與標準 · Global · 2025<br>[`iso-50002-1-2025`](../.
 
 **What measurements support the reported energy performance improvement?**<br>哪些量測資料支持所申報的能源績效改善？
 
-ISO · Standard / 準則與標準 · Global · 2014<br>[`iso-50015-2014`](../../catalog/atlas/industry.json#L1047) · EVS · General information and Scope · ISO 50015:2014
+ISO · Standard / 準則與標準 · Global · 2014<br>[`iso-50015-2014`](../../catalog/atlas/industry.json#L1151) · EVS · General information and Scope · ISO 50015:2014
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -1383,7 +1383,7 @@ ISO · Standard / 準則與標準 · Global · 2014<br>[`iso-50015-2014`](../../
 
 **Which legacy inventories still use the withdrawn guidance?**<br>哪些歷史盤查仍採用已撤銷的指引？
 
-ISO · Standard / 準則與標準 · Global · 2013 · historical<br>[`iso-tr-14069-2013`](../../catalog/atlas/industry.json#L1228) · EVS · General information and Scope · ISO/TR 14069:2013
+ISO · Standard / 準則與標準 · Global · 2013 · historical<br>[`iso-tr-14069-2013`](../../catalog/atlas/industry.json#L1332) · EVS · General information and Scope · ISO/TR 14069:2013
 
 **Limit · 界線** EVS lists withdrawal on 2025-11-25 and identifies ISO/TS 14064-4:2025 in the standard history. Preserve the edition used for the original inventory.
 
@@ -1393,7 +1393,7 @@ ISO · Standard / 準則與標準 · Global · 2013 · historical<br>[`iso-tr-14
 
 **How did the team quantify direct and indirect organizational emissions?**<br>團隊如何量化組織的直接與間接排放？
 
-ISO · Standard / 準則與標準 · Global · 2025<br>[`iso-ts-14064-4-2025`](../../catalog/atlas/industry.json#L1211) · EVS · General information and Scope · ISO/TS 14064-4:2025
+ISO · Standard / 準則與標準 · Global · 2025<br>[`iso-ts-14064-4-2025`](../../catalog/atlas/industry.json#L1315) · EVS · General information and Scope · ISO/TS 14064-4:2025
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -1433,7 +1433,7 @@ SBTi · Standard / 準則與標準 · Global · v1.3.1 · 2026 target setting<br
 
 **How does the tool communicate energy saving modes to its subsystems?**<br>機台如何向各子系統傳遞節能模式？
 
-SEMI · Standard / 準則與標準 · Global · SEMI E175-1116<br>[`semi-e175`](../../catalog/atlas/industry.json#L2658) · SEMI Store · SEMI E175 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI E175-1116<br>[`semi-e175`](../../catalog/atlas/industry.json#L2762) · SEMI Store · SEMI E175 · Revision and Abstract
 
 **Limit · 界線** Check the licensed revision named in the order and the actual equipment or fab boundary. Store status alone cannot establish customer acceptance.
 

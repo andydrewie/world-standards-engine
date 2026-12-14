@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（29）](#checks) · [Reference only · 僅供查閱（112）](#references) · [Registered rules · 已登錄規則（10）](#rules)
+[Evidence checks · 可查核來源（30）](#checks) · [Reference only · 僅供查閱（112）](#references) · [Registered rules · 已登錄規則（10）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[ESEF](#wse-eu-esef) · [US GAAP ASC 326](#wse-us-asc-326) · [US GAAP ASC 606](#wse-us-asc-606) · [US GAAP ASC 832](#wse-us-asc-832) · [US GAAP ASC 842](#wse-us-asc-842) · [IAS 2](#wse-ias-2) · [IAS 16](#wse-ias-16) · [IAS 24](#wse-ias-24) · [IAS 36](#wse-ias-36) · [IAS 37](#wse-ias-37) · [IFRS 10](#wse-ifrs-10) · [IFRS 15](#wse-ifrs-15) · [IFRS 16](#wse-ifrs-16) · [IFRS 18](#wse-ifrs-18) · [IFRS 20](#wse-ifrs-20) · [Regulation G](#wse-sec-reg-g) · [Regulation S-K Item 10](#wse-sec-sk-10) · [Regulation S-K Item 303](#wse-sec-sk-303) · [Regulation S-X Rule 3-01](#wse-sec-sx-3-01) · [Regulation S-X Rule 3-02](#wse-sec-sx-3-02) · [Regulation S-X Rule 3-05](#wse-sec-sx-3-05) · [Regulation S-X Rule 10-01](#wse-sec-sx-10-01) · [Regulation S-X Rule 11-02](#wse-sec-sx-11-02) · [FSC FL007032](#wse-market-tw-annual) · [FSC FL007203](#wse-market-tw-financial) · [Securities and Exchange Act](#wse-market-tw-sea) · [Companies Act 2006 §386](#wse-uk-ca-386) · [Companies Act 2006 §393](#wse-uk-ca-393) · [Internal policy P03](#wse-wse-funding-availability)
+[ESEF](#wse-eu-esef) · [US GAAP ASC 326](#wse-us-asc-326) · [US GAAP ASC 606](#wse-us-asc-606) · [US GAAP ASC 832](#wse-us-asc-832) · [US GAAP ASC 842](#wse-us-asc-842) · [GLEIF Level 2](#wse-gleif-level-2) · [IAS 2](#wse-ias-2) · [IAS 16](#wse-ias-16) · [IAS 24](#wse-ias-24) · [IAS 36](#wse-ias-36) · [IAS 37](#wse-ias-37) · [IFRS 10](#wse-ifrs-10) · [IFRS 15](#wse-ifrs-15) · [IFRS 16](#wse-ifrs-16) · [IFRS 18](#wse-ifrs-18) · [IFRS 20](#wse-ifrs-20) · [Regulation G](#wse-sec-reg-g) · [Regulation S-K Item 10](#wse-sec-sk-10) · [Regulation S-K Item 303](#wse-sec-sk-303) · [Regulation S-X Rule 3-01](#wse-sec-sx-3-01) · [Regulation S-X Rule 3-02](#wse-sec-sx-3-02) · [Regulation S-X Rule 3-05](#wse-sec-sx-3-05) · [Regulation S-X Rule 10-01](#wse-sec-sx-10-01) · [Regulation S-X Rule 11-02](#wse-sec-sx-11-02) · [FSC FL007032](#wse-market-tw-annual) · [FSC FL007203](#wse-market-tw-financial) · [Securities and Exchange Act](#wse-market-tw-sea) · [Companies Act 2006 §386](#wse-uk-ca-386) · [Companies Act 2006 §393](#wse-uk-ca-393) · [Internal policy P03](#wse-wse-funding-availability)
 
 </details>
 
@@ -115,6 +115,25 @@ FASB · Standard / 準則與標準 · US · ASC portal · 2026-12-14 · verify o
 - **Does the customer hold rights to substantially all economic benefits from that use?**<br>客戶是否有權取得該使用所產生的幾乎所有經濟效益？<br>Evidence · 佐證 — Show contractual rights to output and associated benefits.<br>提供對產出及相關利益享有權利的合約條款。<br>`us-asc-842.benefits` · 842-10-15-4(a) · ASU 2016-02 Section A
 
 - **For the selected non-exempt lease, is the liability recorded at commencement?**<br>所選不適用豁免的租賃是否於開始日認列負債？<br>Evidence · 佐證 — Match the commencement record to the opening liability entry.<br>核對租賃開始紀錄與初始負債分錄。<br>`us-asc-842.liability` · 842-20-25-1–2 · ASU 2016-02 Section A
+
+</details>
+
+<a name="wse-gleif-level-2"></a>
+
+### [GLEIF Level 2](https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-2-data-who-owns-whom) · Who owns whom · accounting consolidation relationships
+
+**Which parent companies consolidate this counterparty in their accounts?**<br>哪些母公司將此交易對手納入合併財務報表？
+
+Global Legal Entity Identifier Foundation · Guidance / 指引 · Global · Level 2 overview · observed 2026-12-14<br>[`gleif-level-2`](../../catalog/atlas/counterparty.json#L48) · Level 2 Data · parent relationships and reporting exceptions
+
+**Limit · 界線** Accounting consolidation does not identify all shareholders or ultimate beneficial owners. Missing parent data cannot establish independence. A parent relationship does not authorize a guarantee, signature or payment.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Do the reported direct and ultimate parent relationships agree with the group accounts for this period?**<br>申報的直接及最終合併母公司是否與本期集團財報一致？<br>Evidence · 佐證 — Dated relationship records and consolidation notes for the same entity and period.<br>同一法人、同一期間的母子公司關係紀錄及合併財報附註。<br>`gleif-level-2.accounting-parent` · Level 2 Data · direct and ultimate accounting consolidating parents
+
+- **If a parent link is missing, does a reporting exception explain the gap?**<br>若未列出母公司關係，是否有申報例外紀錄可說明原因？<br>Evidence · 佐證 — Exception record for the relevant LEI and parent relationship, with the reason and review date.<br>對應該 LEI 與母公司關係的申報例外紀錄，含原因及審查日期。<br>`gleif-level-2.reporting-exception` · Level 2 Data · Reporting Exceptions Format
 
 </details>
 

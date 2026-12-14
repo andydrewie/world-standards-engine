@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（10）](#checks) · [Reference only · 僅供查閱（10）](#references) · [Registered rules · 已登錄規則（0）](#rules)
+[Evidence checks · 可查核來源（12）](#checks) · [Reference only · 僅供查閱（10）](#references) · [Registered rules · 已登錄規則（0）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[Conflict minerals thresholds](#wse-eu-minerals-thresholds) · [CBAM](#wse-eu-cbam) · [EUDR](#wse-eu-eudr) · [EUDR amendment](#wse-eu-eudr-amendment) · [Union Customs Code](#wse-eu-customs) · [SOLAS VI/2 · VGM](#wse-imo-solas-vgm) · [National Security and Investment Act 2021 s.13](#wse-uk-nsi-acquisition) · [EAR Part 732](#wse-us-ear-732) · [Customs Valuation Agreement](#wse-wto-customs-valuation) · [Trade Facilitation Agreement](#wse-wto-tfa)
+[Conflict minerals thresholds](#wse-eu-minerals-thresholds) · [CBAM](#wse-eu-cbam) · [EUDR](#wse-eu-eudr) · [EUDR amendment](#wse-eu-eudr-amendment) · [Union Customs Code](#wse-eu-customs) · [SOLAS VI/2 · VGM](#wse-imo-solas-vgm) · [National Security and Investment Act 2021 s.13](#wse-uk-nsi-acquisition) · [EAR Part 732](#wse-us-ear-732) · [OFAC 50 Percent Rule · aggregation](#wse-ofac-50-percent) · [OFAC 50 Percent Rule · indirect ownership](#wse-ofac-indirect-ownership) · [Customs Valuation Agreement](#wse-wto-customs-valuation) · [Trade Facilitation Agreement](#wse-wto-tfa)
 
 </details>
 
@@ -166,7 +166,7 @@ UK Parliament · Law / 法規 · UK · 2021 c. 25 · provision observed 14 Dec 2
 
 **Do the proposed destination, end user or use change the review for this export?**<br>擬議目的地、最終使用人或用途是否改變本次出口審查？
 
-US BIS · Law / 法規 · US · eCFR observed 14 December 2026<br>[`us-ear-732`](../../catalog/atlas/institutional.json#L2810) · 15 CFR §§732.1–732.6
+US BIS · Law / 法規 · US · eCFR observed 14 December 2026<br>[`us-ear-732`](../../catalog/atlas/institutional.json#L2862) · 15 CFR §§732.1–732.6
 
 **Limit · 界線** Establish jurisdiction and check current licensing rules and other agencies. Identification alone confers no export authority.
 
@@ -179,13 +179,51 @@ US BIS · Law / 法規 · US · eCFR observed 14 December 2026<br>[`us-ear-732`]
 
 </details>
 
+<a name="wse-ofac-50-percent"></a>
+
+### [OFAC 50 Percent Rule · aggregation](https://ofac.treasury.gov/faqs/399) · Entities Owned by Blocked Persons · FAQ 399
+
+**Could the payee be blocked through its owners even if a name search finds no match?**<br>即使查無同名對象，收款人是否仍可能因持股結構而遭資產凍結？
+
+US Treasury · Office of Foreign Assets Control · Guidance / 指引 · US · FAQ released 2014-08-13<br>[`ofac-50-percent`](../../catalog/atlas/borders.json#L5) · OFAC FAQ 399 · aggregate ownership across sanctions programs
+
+**Limit · 界線** Establish the US nexus and applicable sanctions programs separately. Count ownership by blocked persons across programs. A name match alone cannot establish blocked status. A result below 50% cannot clear other restrictions or authorize payment.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Can the reviewer identify the owners of this exact legal entity and substantiate their blocking status?**<br>審查人能否確認此法人的持有人，並查證各持有人是否屬於資產遭凍結的對象？<br>Evidence · 佐證 — Match the payee’s registration identifier to dated ownership records. Reconcile each owner with the relevant blocking authorities and dated screening results. Leave unresolved matches open.<br>比對收款人的登記識別碼與註明日期的持股紀錄。依相關凍結依據和篩查日期逐一核對持有人，身分未明者列為待查。<br>`ofac-50-percent.owners` · FAQ 399 · interests held by blocked persons
+
+- **Is the combined direct and indirect ownership by blocked persons below 50%?**<br>資產遭凍結者直接及間接持有的權益合計是否低於 50%？<br>Evidence · 佐證 — Provide a dated calculation across all relevant programs. Resolve indirect holdings under FAQ 401. Two distinct blocked owners with 25% each meet the threshold. Missing stakes stay unresolved.<br>提供註明日期、涵蓋各相關制裁計畫的合計表。依 FAQ 401 核對間接持股。兩名資產遭凍結者各持有 25% 即達門檻。持股資料不足時列為待查。<br>`ofac-50-percent.aggregate` · FAQ 399 · 25% plus 25% example and cross-program aggregation
+
+</details>
+
+<a name="wse-ofac-indirect-ownership"></a>
+
+### [OFAC 50 Percent Rule · indirect ownership](https://ofac.treasury.gov/faqs/401) · Entities Owned by Blocked Persons · FAQ 401
+
+**Which interests held through intermediary companies count toward the ownership threshold?**<br>透過中間公司持有的權益，哪些應計入持股門檻？
+
+US Treasury · Office of Foreign Assets Control · Guidance / 指引 · US · FAQ released 2014-08-13<br>[`ofac-indirect-ownership`](../../catalog/atlas/borders.json#L48) · OFAC FAQ 401 · indirect ownership · examples 1–5
+
+**Limit · 界線** Reviewers resolve the ownership chain and the sanctions program. A simple product of ownership percentages can miss a blocked intermediary. This review does not resolve control-based restrictions, licences or the duties of wire intermediaries.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Has the reviewer checked the aggregate blocked ownership of each intermediary in the chain?**<br>審查人是否已逐層核對資產遭凍結者對各中間公司的合計持股？<br>Evidence · 佐證 — Supply a dated ownership chart with percentages at each tier. If a blocked person owns 50% of a company that owns 50% of the payee, FAQ 401 counts the latter 50% in full.<br>提供註明日期與各層持股比例的股權圖。若資產遭凍結者持有某公司 50%，該公司又持有收款人 50%，依 FAQ 401，後者的 50% 須全數計入。<br>`ofac-indirect-ownership.intermediaries` · FAQ 401 · examples 1, 4 and 5
+
+- **Does the calculation reconcile parallel ownership chains and direct stakes in the same counterparty?**<br>合計表是否已核對同一交易對象的多條間接持股路徑及直接持股？<br>Evidence · 佐證 — Identify the stake each qualifying intermediary holds in the counterparty. Reconcile those stakes with direct holdings and count each interest once.<br>列明每家達門檻的中間公司對交易對象的持股，與直接持股核對，避免重複計入同一筆權益。<br>`ofac-indirect-ownership.paths` · FAQ 401 · examples 2–4
+
+</details>
+
 <a name="wse-wto-customs-valuation"></a>
 
 ### [Customs Valuation Agreement](https://www.wto.org/english/docs_e/legal_e/20-val_01_e.htm) · Implementation of Article VII of GATT 1994
 
 **Does the invoice omit a royalty or buyer-supplied tool relevant to customs value?**<br>發票是否漏列影響完稅價格的權利金或買方提供的模具？
 
-WTO · Law / 法規 · Global · 1994 Agreement<br>[`wto-customs-valuation`](../../catalog/atlas/institutional.json#L2716) · Articles 1 and 8
+WTO · Law / 法規 · Global · 1994 Agreement<br>[`wto-customs-valuation`](../../catalog/atlas/institutional.json#L2768) · Articles 1 and 8
 
 **Limit · 界線** Member obligations. Apply local implementation, transaction value conditions and relevant adjustments separately.
 
@@ -204,7 +242,7 @@ WTO · Law / 法規 · Global · 1994 Agreement<br>[`wto-customs-valuation`](../
 
 **Can this advance ruling still be used for the revised product?**<br>產品改版後能否繼續使用原預先核定結果？
 
-WTO · Law / 法規 · Global · Agreement in force from 2017<br>[`wto-tfa`](../../catalog/atlas/institutional.json#L2685) · Article 3, paragraphs 3–5
+WTO · Law / 法規 · Global · Agreement in force from 2017<br>[`wto-tfa`](../../catalog/atlas/institutional.json#L2737) · Article 3, paragraphs 3–5
 
 **Limit · 界線** Member obligations. Confirm validity period, national rules, holder, legal changes and any subsequent notice.
 
@@ -264,7 +302,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · D
 
 **How does the controls review cover this new sales channel?**<br>控制措施審查如何涵蓋新的銷售管道？
 
-OFAC · Guidance / 指引 · US · 2 May 2019<br>[`ofac-framework`](../../catalog/atlas/institutional.json#L2853) · Sanctions compliance programme framework
+OFAC · Guidance / 指引 · US · 2 May 2019<br>[`ofac-framework`](../../catalog/atlas/institutional.json#L2905) · Sanctions compliance programme framework
 
 **Limit · 界線** Guidance for programme design. Identify the operative legal restrictions separately.
 
@@ -274,7 +312,7 @@ OFAC · Guidance / 指引 · US · 2 May 2019<br>[`ofac-framework`](../../catalo
 
 **Which programme and restrictions apply to the confirmed counterparty match?**<br>確認交易對象相符後，適用哪個制裁計畫與限制？
 
-OFAC · Policy / 政策 · US · Service index observed 14 December 2026<br>[`ofac-sanctions-lists`](../../catalog/atlas/institutional.json#L2870) · SDN and consolidated non-SDN datasets
+OFAC · Policy / 政策 · US · Service index observed 14 December 2026<br>[`ofac-sanctions-lists`](../../catalog/atlas/institutional.json#L2922) · SDN and consolidated non-SDN datasets
 
 **Limit · 界線** Index only. Recheck current designations, ownership, programme rules, legal nexus and licences. No live screening here.
 
@@ -284,7 +322,7 @@ OFAC · Policy / 政策 · US · Service index observed 14 December 2026<br>[`of
 
 **Which regime and measure correspond to the identified party?**<br>已識別對象屬於哪個制裁制度及措施？
 
-UN Security Council · Policy / 政策 · Global · List page observed 14 December 2026<br>[`unsc-consolidated`](../../catalog/atlas/institutional.json#L2887) · Consolidated list, regime-specific measures
+UN Security Council · Policy / 政策 · Global · List page observed 14 December 2026<br>[`unsc-consolidated`](../../catalog/atlas/institutional.json#L2939) · Consolidated list, regime-specific measures
 
 **Limit · 界線** List page only. Consult the current committee measures and local implementation before acting.
 
@@ -294,7 +332,7 @@ UN Security Council · Policy / 政策 · Global · List page observed 14 Decemb
 
 **Does the production chain for this shipment fall within the statutory presumption?**<br>此批貨物的生產鏈是否落入法定推定範圍？
 
-US Congress · Law / 法規 · US · Public Law 117-78, 23 December 2021<br>[`us-uflpa`](../../catalog/atlas/institutional.json#L2651) · Section 3
+US Congress · Law / 法規 · US · Public Law 117-78, 23 December 2021<br>[`us-uflpa`](../../catalog/atlas/institutional.json#L2703) · Section 3
 
 **Limit · 界線** Confirm current entity lists, customs guidance, origin evidence and any exception decision. A supplier declaration alone cannot release goods.
 
@@ -304,7 +342,7 @@ US Congress · Law / 法規 · US · Public Law 117-78, 23 December 2021<br>[`us
 
 **Which tariff classification covers the article in its imported state?**<br>貨物按進口時狀態應歸入哪個稅則號別？
 
-WCO · Standard / 準則與標準 · Global · 2022 edition<br>[`wco-hs-2022`](../../catalog/atlas/institutional.json#L2668) · HS Nomenclature, 2022 edition
+WCO · Standard / 準則與標準 · Global · 2022 edition<br>[`wco-hs-2022`](../../catalog/atlas/institutional.json#L2720) · HS Nomenclature, 2022 edition
 
 **Limit · 界線** Check tariff schedule, national subdivisions and rulings. An HS code cannot establish origin or export classification.
 
@@ -314,7 +352,7 @@ WCO · Standard / 準則與標準 · Global · 2022 edition<br>[`wco-hs-2022`](.
 
 **Will the destination authority recognize this conformity assessment result?**<br>目的地主管機關是否承認本次符合性評估結果？
 
-WTO · Law / 法規 · Global · 1994 Agreement<br>[`tbt-agreement`](../../catalog/atlas/institutional.json#L2776) · Articles 5 and 6
+WTO · Law / 法規 · Global · 1994 Agreement<br>[`tbt-agreement`](../../catalog/atlas/institutional.json#L2828) · Articles 5 and 6
 
 **Limit · 界線** Member disciplines. Check national technical regulations and recognition arrangements for the product.
 
@@ -324,7 +362,7 @@ WTO · Law / 法規 · Global · 1994 Agreement<br>[`tbt-agreement`](../../catal
 
 **Which processing step determines non-preferential origin in the importing market?**<br>哪一道加工程序決定進口市場的非優惠原產地？
 
-WTO · Law / 法規 · Global · 1994 Agreement<br>[`wto-rules-of-origin`](../../catalog/atlas/institutional.json#L2759) · Article 1
+WTO · Law / 法規 · Global · 1994 Agreement<br>[`wto-rules-of-origin`](../../catalog/atlas/institutional.json#L2811) · Article 1
 
 **Limit · 界線** Identify the member’s actual rules. Preferential tariff treatment requires its own agreement.
 

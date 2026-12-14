@@ -24,6 +24,8 @@ class Picker(unittest.TestCase):
         self.assertIn("uk-procurement-73", TASKS["tender"]["ids"])
         self.assertIn("eu-minerals-thresholds", TASKS["minerals"]["ids"])
         self.assertIn("ifrs-s1", TASKS["reporting"]["ids"])
+        self.assertTrue({"digital-nist-csf", "digital-ntia-sbom", "digital-slsa-provenance"}
+                        <= set(TASKS["software"]["ids"]))
 
     def test_rejects_unknown_and_duplicate_sources(self):
         for ids in (["missing-source"], ["gri-2", "gri-2"]):
@@ -61,6 +63,10 @@ class Picker(unittest.TestCase):
             for key, group in TASKS.items():
                 task.select_option(key)
                 self.assertEqual(page.locator("#task-question").text_content(), group["question"][lang])
+                self.assertEqual(page.locator("#invoice-guide").is_visible(),
+                                 key in ("payments", "counterparty", "trade"))
+                self.assertEqual(page.locator("#intent-guide").is_visible(),
+                                 key in ("intent", "dependencies", "hardware"))
                 expected = [sources[k]["name"] for k in group["ids"]]
                 self.assertEqual(rows.locator(".tags strong").all_text_contents(), expected)
                 self.assertTrue(page.locator("#selected").is_disabled())
@@ -87,5 +93,10 @@ class Picker(unittest.TestCase):
         self.assertEqual(flags, "./scripts/review --atlas start --source digital-cyclonedx"
                                 " --source uk-procurement-73")
         self.assertIn("Reference only", page.locator("#choices").inner_text())
+        toggle = page.locator("#mandate")
+        toggle.check()
+        self.assertTrue(page.locator("#command").input_value().endswith(" --intent intent.json"))
+        toggle.uncheck()
+        self.assertNotIn("--intent", page.locator("#command").input_value())
         self.assertFalse(requests)
         self.assertFalse(errors)

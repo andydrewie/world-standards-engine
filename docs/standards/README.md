@@ -6,29 +6,31 @@
 
 [Choose a task · 選擇任務](tasks.md) · [Search · 搜尋](https://andydrewie.github.io/world-standards-engine/standards/) · [Offline · 離線](WSE.html?raw=true) · [Run a review · 執行審查](usage.md) · [Supplier review · 供應商審查](supplier.md) · [Source files · 原始資料](../../catalog/atlas/) · [Source receipts · 來源紀錄](../../research/atlas/)
 
+[Intent and dependencies · 目的與依賴關係](intent.md) · [Seven industries · 七個產業](sectors.md)
+
 **Jump to · 快速查找**  [GRI 102](sustainability-environment.md#wse-gri-102) · [IFRS S1](sustainability-environment.md#wse-ifrs-s1) · [IFRS S2](sustainability-environment.md#wse-ifrs-s2) · [IAS 16](financial-accounting.md#wse-ias-16) · [GDPR](privacy-data.md#wse-eu-gdpr) · [EU AI Act](ai-systems.md#wse-eu-ai-act) · [Apple Supplier Code and Standards](sustainability-environment.md#wse-apple-supplier-v5) · [UK GDPR Art. 44A](privacy-data.md#wse-uk-gdpr-44a) · [Procurement Act 2023 s.73](contracts-ip-competition.md#wse-uk-procurement-73) · [NIS2](cybersecurity-ot.md#wse-eu-nis2) · [IAF CertSearch · ISO/IEC 27001](cybersecurity-ot.md#wse-iaf-certsearch-scope) · [Conflict Minerals Regulation](materials-circularity.md#wse-eu-conflict-minerals)
 
-**910 sources** · 281 with 566 evidence checks · 629 reference only<br>**910 項來源** · 281 項共含 566 個佐證查核項目 · 629 項僅供查閱
+**938 sources** · 325 with 667 evidence checks · 613 reference only<br>**938 項來源** · 325 項共含 667 個佐證查核項目 · 613 項僅供查閱
 
 | Topic · 領域 | With checks<br>可查核 | Read only<br>僅查閱 |
 |:---|---:|---:|
-| [Corporate governance and major transactions<br>公司治理與重大交易](corporate-governance.md) | 22 | 30 |
-| [Financial accounting and corporate reporting<br>財務會計與企業報導](financial-accounting.md) | 29 | 112 |
+| [Corporate governance and major transactions<br>公司治理與重大交易](corporate-governance.md) | 26 | 28 |
+| [Financial accounting and corporate reporting<br>財務會計與企業報導](financial-accounting.md) | 30 | 112 |
 | [Sustainability and environmental management<br>永續與環境管理](sustainability-environment.md) | 39 | 68 |
 | [Audit, assurance, and professional ethics<br>審計、確信與職業道德](assurance-ethics.md) | 22 | 82 |
 | [Tax and regulatory financial reporting<br>稅務與監理申報](tax-regulatory-reporting.md) | 18 | 28 |
-| [Payments and financial crime controls<br>支付與金融犯罪防制](payments-financial-crime.md) | 10 | 35 |
-| [Cybersecurity and operational technology<br>資訊安全與營運技術](cybersecurity-ot.md) | 20 | 26 |
+| [Payments and financial crime controls<br>支付與金融犯罪防制](payments-financial-crime.md) | 19 | 34 |
+| [Cybersecurity and operational technology<br>資訊安全與營運技術](cybersecurity-ot.md) | 28 | 21 |
 | [Privacy and data governance<br>隱私與資料治理](privacy-data.md) | 18 | 33 |
-| [AI systems and automated decisions<br>人工智慧與自動化決策](ai-systems.md) | 2 | 6 |
-| [Software, hardware, and supplier dependencies<br>軟硬體與供應商依存關係](software-hardware-supply-chain.md) | 9 | 20 |
-| [Product safety, quality, and market access<br>產品安全、品質與市場准入](product-safety-quality.md) | 25 | 58 |
+| [AI systems and automated decisions<br>人工智慧與自動化決策](ai-systems.md) | 3 | 6 |
+| [Software, hardware, and supplier dependencies<br>軟硬體與供應商依存關係](software-hardware-supply-chain.md) | 20 | 15 |
+| [Product safety, quality, and market access<br>產品安全、品質與市場准入](product-safety-quality.md) | 27 | 57 |
 | [Materials, chemicals, and circularity<br>材料、化學品與循環利用](materials-circularity.md) | 15 | 35 |
 | [Labor, human rights, and workplace safety<br>勞動、人權與職業安全](labor-human-rights.md) | 15 | 23 |
-| [Trade, customs, export controls, and sanctions<br>貿易、關務、出口管制與制裁](trade-export-sanctions.md) | 10 | 10 |
-| [Contracts, intellectual property, and competition<br>契約、智慧財產與競爭](contracts-ip-competition.md) | 12 | 17 |
-| [Facilities and local operations<br>設施與在地營運](facilities-local-operations.md) | 11 | 33 |
-| [Continuity, insurance, and commercial viability<br>營運持續、保險與商業可行性](continuity-commercial-viability.md) | 4 | 13 |
+| [Trade, customs, export controls, and sanctions<br>貿易、關務、出口管制與制裁](trade-export-sanctions.md) | 12 | 10 |
+| [Contracts, intellectual property, and competition<br>契約、智慧財產與競爭](contracts-ip-competition.md) | 13 | 17 |
+| [Facilities and local operations<br>設施與在地營運](facilities-local-operations.md) | 13 | 33 |
+| [Continuity, insurance, and commercial viability<br>營運持續、保險與商業可行性](continuity-commercial-viability.md) | 7 | 11 |
 
 ## What the counts mean · 如何解讀數量
 

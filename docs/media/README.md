@@ -1,6 +1,6 @@
 # Presentation evidence
 
-The [English](../../README.md) and [Traditional Chinese](../../README.zh-Hant.md) pages lead with the [film](../../media/sign/README.md#github-playback) and seven decisions that link to the [standards guide](../standards/tasks.md). Three illustrations answer different questions.
+The [English](../../README.md) and [Traditional Chinese](../../README.zh-Hant.md) pages lead with the [film](../../media/sign/README.md#github-playback) and 20 decisions that link to the [standards guide](../standards/tasks.md). Three illustrations answer different questions.
 
 - [Whose requirements reach the factory?](decision-path/render.py) Goods and records travel downstream. Buyer terms can travel upstream by contract. The five stages are illustrative.
 - [What does the model return?](decision-io/render.py) The generator checks three consent records against the evaluator. It also compares the selected JSON fields in both READMEs to the refusal brief.

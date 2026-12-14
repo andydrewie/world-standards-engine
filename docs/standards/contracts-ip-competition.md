@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（12）](#checks) · [Reference only · 僅供查閱（17）](#references) · [Registered rules · 已登錄規則（8）](#rules)
+[Evidence checks · 可查核來源（13）](#checks) · [Reference only · 僅供查閱（17）](#references) · [Registered rules · 已登錄規則（8）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[Trade Secrets Directive](#wse-eu-trade-secrets) · [Competition Act 1998 s.2](#wse-uk-competition-agreements) · [Competition Act 1998 s.18](#wse-uk-competition-dominance) · [Digital Markets, Competition and Consumers Act 2024 s.226](#wse-uk-consumer-claims) · [Procurement Act 2023 s.52](#wse-uk-procurement-52) · [Procurement Act 2023 s.57](#wse-uk-procurement-57) · [Procurement Act 2023 s.58](#wse-uk-procurement-58) · [Procurement Act 2023 s.68](#wse-uk-procurement-68) · [Procurement Act 2023 s.71](#wse-uk-procurement-71) · [Procurement Act 2023 s.73](#wse-uk-procurement-73) · [Internal policy P04](#wse-wse-buyer-consent) · [Preference C07](#wse-wse-reversibility)
+[Trade Secrets Directive](#wse-eu-trade-secrets) · [Competition Act 1998 s.2](#wse-uk-competition-agreements) · [Competition Act 1998 s.18](#wse-uk-competition-dominance) · [Digital Markets, Competition and Consumers Act 2024 s.226](#wse-uk-consumer-claims) · [Procurement Act 2023 s.52](#wse-uk-procurement-52) · [Procurement Act 2023 s.57](#wse-uk-procurement-57) · [Procurement Act 2023 s.58](#wse-uk-procurement-58) · [Procurement Act 2023 s.68](#wse-uk-procurement-68) · [Procurement Act 2023 s.71](#wse-uk-procurement-71) · [Procurement Act 2023 s.73](#wse-uk-procurement-73) · [Companies Act 2006 s.43](#wse-uk-companies-act-43) · [Internal policy P04](#wse-wse-buyer-consent) · [Preference C07](#wse-wse-reversibility)
 
 </details>
 
@@ -205,6 +205,25 @@ UK Parliament · Law / 法規 · UK · 2023 c. 54 · provision observed 14 Dec 2
 
 </details>
 
+<a name="wse-uk-companies-act-43"></a>
+
+### [Companies Act 2006 s.43](https://www.legislation.gov.uk/ukpga/2006/46/section/43) · Company contracts
+
+**Can this person bind the company to this contract?**<br>此人有權代表公司訂立這份合約嗎？
+
+UK legislation · Law / 法規 · UK · 2006 c. 46 · revised provision observed 2026-12-14<br>[`uk-companies-act-43`](../../catalog/atlas/counterparty.json#L134) · Companies Act 2006 · section 43(1)–(2)
+
+**Limit · 界線** Section 43 addresses contracts under the law of England and Wales or Northern Ireland. Check company coverage, cross-border issues and any separate execution rules. Contract formation alone establishes neither internal budget approval nor authority to release funds.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Did the company contract in writing under its common seal, or did a person act with its express or implied authority?**<br>公司是否以加蓋公司印鑑的書面方式訂約，或由獲明示或默示授權者代表公司訂約？<br>Evidence · 佐證 — Sealed instrument or evidence of authority for this transaction, including relevant delegation limits or conduct.<br>蓋印文件或本次交易的授權佐證，包括相關授權限制或可據以認定授權的行為。<br>`uk-companies-act-43.contract-authority` · Section 43(1)(a)–(b) · company seal or authority to act
+
+- **Has the company met any formalities that carry over from a contract made by an individual?**<br>公司是否符合本合約依法比照自然人訂約所需的形式要件？<br>Evidence · 佐證 — Applicable formalities, any contrary legal intention and the document showing how the contract was made.<br>適用的形式要件、法律有無相反意旨，以及顯示訂約方式的文件。<br>`uk-companies-act-43.formalities` · Section 43(2) · formalities applicable to an individual
+
+</details>
+
 <a name="wse-wse-buyer-consent"></a>
 
 ### [Internal policy P04](templates.md#buyer-consent) · Buyer consent
@@ -302,7 +321,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 **Must either party notify before the planned closing?**<br>任一方是否須於預定交割前申報？
 
-FTC · Law / 法規 · US · Programme index observed 14 December 2026<br>[`us-hsr`](../../catalog/atlas/institutional.json#L3057) · Current thresholds and filing procedures
+FTC · Law / 法規 · US · Programme index observed 14 December 2026<br>[`us-hsr`](../../catalog/atlas/institutional.json#L3109) · Current thresholds and filing procedures
 
 **Limit · 界線** Verify current thresholds, exemptions, waiting period and any applicable orders separately.
 
@@ -322,7 +341,7 @@ GRI · Standard / 準則與標準 · Global · 2016<br>[`gri-206`](../../catalog
 
 **At what point does transit risk transfer under the agreed term?**<br>依約定的貿易條件，運輸風險於何時移轉？
 
-ICC · Standard / 準則與標準 · Global · 2020 edition<br>[`icc-incoterms`](../../catalog/atlas/institutional.json#L2904) · Incoterms rules, named place or port
+ICC · Standard / 準則與標準 · Global · 2020 edition<br>[`icc-incoterms`](../../catalog/atlas/institutional.json#L2956) · Incoterms rules, named place or port
 
 **Limit · 界線** Confirm incorporation, edition and named place against licensed rules. Payment and title require separate terms.
 
@@ -332,7 +351,7 @@ ICC · Standard / 準則與標準 · Global · 2020 edition<br>[`icc-incoterms`]
 
 **How does a major change in input costs affect the parties’ renegotiation options?**<br>投入成本大幅變動如何影響雙方重議選項？
 
-UNIDROIT · Framework / 架構 · Global · 2016 edition<br>[`unidroit-picc`](../../catalog/atlas/institutional.json#L2938) · Chapter 6, section 2, hardship
+UNIDROIT · Framework / 架構 · Global · 2016 edition<br>[`unidroit-picc`](../../catalog/atlas/institutional.json#L2990) · Chapter 6, section 2, hardship
 
 **Limit · 界線** Verify incorporation, dispute forum and governing law. Principles alone do not amend the price.
 
@@ -342,7 +361,7 @@ UNIDROIT · Framework / 架構 · Global · 2016 edition<br>[`unidroit-picc`](..
 
 **How would the acquisition affect competition in the relevant market?**<br>收購將如何影響相關市場的競爭？
 
-US Congress · Law / 法規 · US · FTC legal overview observed 14 December 2026<br>[`clayton-act`](../../catalog/atlas/institutional.json#L3023) · FTC guide, Clayton Act, section 7
+US Congress · Law / 法規 · US · FTC legal overview observed 14 December 2026<br>[`clayton-act`](../../catalog/atlas/institutional.json#L3075) · FTC guide, Clayton Act, section 7
 
 **Limit · 界線** FTC overview. Review current statutory text, case law and transaction-specific facts with competition counsel.
 
@@ -352,7 +371,7 @@ US Congress · Law / 法規 · US · FTC legal overview observed 14 December 202
 
 **Which proposed sales practices need a separate unfair competition review?**<br>哪些擬議銷售做法須另行審查不公平競爭問題？
 
-US Congress · Law / 法規 · US · FTC legal overview observed 14 December 2026<br>[`ftc-act`](../../catalog/atlas/institutional.json#L3040) · FTC guide, Federal Trade Commission Act
+US Congress · Law / 法規 · US · FTC legal overview observed 14 December 2026<br>[`ftc-act`](../../catalog/atlas/institutional.json#L3092) · FTC guide, Federal Trade Commission Act
 
 **Limit · 界線** FTC overview. Review current statutory text, case law and transaction-specific facts with competition counsel.
 
@@ -362,7 +381,7 @@ US Congress · Law / 法規 · US · FTC legal overview observed 14 December 202
 
 **Would exchanging future prices with competing suppliers restrict competition?**<br>與競爭供應商交換未來價格是否限制競爭？
 
-US Congress · Law / 法規 · US · FTC legal overview observed 14 December 2026<br>[`sherman-act`](../../catalog/atlas/institutional.json#L3006) · FTC guide, Sherman Act
+US Congress · Law / 法規 · US · FTC legal overview observed 14 December 2026<br>[`sherman-act`](../../catalog/atlas/institutional.json#L3058) · FTC guide, Sherman Act
 
 **Limit · 界線** FTC overview. Review current statutory text, case law and transaction-specific facts with competition counsel.
 
@@ -372,7 +391,7 @@ US Congress · Law / 法規 · US · FTC legal overview observed 14 December 202
 
 **What evidence of head-to-head competition could change the deal assessment?**<br>哪些直接競爭證據可能改變交易評估？
 
-US DOJ and FTC · Guidance / 指引 · US · 2023<br>[`us-merger-guidelines`](../../catalog/atlas/institutional.json#L3074) · Section 2.2, Guideline 2, substantial competition between firms
+US DOJ and FTC · Guidance / 指引 · US · 2023<br>[`us-merger-guidelines`](../../catalog/atlas/institutional.json#L3126) · Section 2.2, Guideline 2, substantial competition between firms
 
 **Limit · 界線** Agency guidance. Check current enforcement policy and binding law independently of filing thresholds.
 
@@ -382,7 +401,7 @@ US DOJ and FTC · Guidance / 指引 · US · 2023<br>[`us-merger-guidelines`](..
 
 **Do the parties’ places of business and state declarations affect potential application?**<br>雙方營業地及各國聲明是否影響公約的適用性？
 
-United Nations · Law / 法規 · Global · Vienna, 11 April 1980<br>[`un-cisg`](../../catalog/atlas/institutional.json#L2921) · UN Treaty Collection, Chapter X.10, status and declarations
+United Nations · Law / 法規 · Global · Vienna, 11 April 1980<br>[`un-cisg`](../../catalog/atlas/institutional.json#L2973) · UN Treaty Collection, Chapter X.10, status and declarations
 
 **Limit · 界線** Depositary record. Review treaty text, party exclusions, conflicts rules, reservations and dates separately.
 
@@ -392,7 +411,7 @@ United Nations · Law / 法規 · Global · Vienna, 11 April 1980<br>[`un-cisg`]
 
 **Who holds the rights to reproduce the training materials in each market?**<br>誰持有在各市場重製訓練教材的權利？
 
-WIPO · Law / 法規 · Global · Treaty index observed 14 December 2026<br>[`wipo-berne-convention`](../../catalog/atlas/institutional.json#L2989) · Berne Convention
+WIPO · Law / 法規 · Global · Treaty index observed 14 December 2026<br>[`wipo-berne-convention`](../../catalog/atlas/institutional.json#L3041) · Berne Convention
 
 **Limit · 界線** Treaty discovery. Check state participation, applicable act, national implementation, dates and actual rights.
 
@@ -402,7 +421,7 @@ WIPO · Law / 法規 · Global · Treaty index observed 14 December 2026<br>[`wi
 
 **Which designated territories protect this mark for these goods?**<br>哪些指定地區就本商品保護此商標？
 
-WIPO · Law / 法規 · Global · Treaty index observed 14 December 2026<br>[`wipo-madrid-protocol`](../../catalog/atlas/institutional.json#L2972) · Madrid Protocol
+WIPO · Law / 法規 · Global · Treaty index observed 14 December 2026<br>[`wipo-madrid-protocol`](../../catalog/atlas/institutional.json#L3024) · Madrid Protocol
 
 **Limit · 界線** Treaty discovery. Check state participation, applicable act, national implementation, dates and actual rights.
 
@@ -412,7 +431,7 @@ WIPO · Law / 法規 · Global · Treaty index observed 14 December 2026<br>[`wi
 
 **Which national phases remain necessary for the intended markets?**<br>在目標市場仍需進入哪些國家階段？
 
-WIPO · Law / 法規 · Global · Treaty index observed 14 December 2026<br>[`wipo-pct`](../../catalog/atlas/institutional.json#L2955) · PCT
+WIPO · Law / 法規 · Global · Treaty index observed 14 December 2026<br>[`wipo-pct`](../../catalog/atlas/institutional.json#L3007) · PCT
 
 **Limit · 界線** Treaty discovery. Check state participation, applicable act, national implementation, dates and actual rights.
 
@@ -422,7 +441,7 @@ WIPO · Law / 法規 · Global · Treaty index observed 14 December 2026<br>[`wi
 
 **What confidential know-how will the supplier receive with the manufacturing licence?**<br>製造授權將使供應商取得哪些機密技術？
 
-WTO · Law / 法規 · Global · 1994 Agreement, check amendments<br>[`wto-trips`](../../catalog/atlas/institutional.json#L2793) · Part II, sections 6–8
+WTO · Law / 法規 · Global · 1994 Agreement, check amendments<br>[`wto-trips`](../../catalog/atlas/institutional.json#L2845) · Part II, sections 6–8
 
 **Limit · 界線** Member obligations. Review governing law, disclosure protections and actual licence terms.
 

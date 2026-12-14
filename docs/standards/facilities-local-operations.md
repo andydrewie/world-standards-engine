@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（11）](#checks) · [Reference only · 僅供查閱（33）](#references) · [Registered rules · 已登錄規則（6）](#rules)
+[Evidence checks · 可查核來源（13）](#checks) · [Reference only · 僅供查閱（33）](#references) · [Registered rules · 已登錄規則（6）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,45 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[SEMI E10](#wse-semi-e10) · [SEMI F47](#wse-semi-f47) · [SEMI F75](#wse-semi-f75) · [Health and Safety at Work etc. Act 1974 s.2](#wse-uk-hswa-2) · [Health and Safety at Work etc. Act 1974 s.3](#wse-uk-hswa-3) · [Health and Safety at Work etc. Act 1974 s.6](#wse-uk-hswa-6) · [PUWER 1998 reg. 4](#wse-uk-puwer-4) · [PUWER 1998 reg. 5](#wse-uk-puwer-5) · [PUWER 1998 reg. 6](#wse-uk-puwer-6) · [PUWER 1998 reg. 9](#wse-uk-puwer-9) · [Internal policy P07](#wse-wse-utility-capacity)
+[IMO ISM Code](#wse-imo-ism-code) · [OSHA process safety management](#wse-process-safety-change) · [SEMI E10](#wse-semi-e10) · [SEMI F47](#wse-semi-f47) · [SEMI F75](#wse-semi-f75) · [Health and Safety at Work etc. Act 1974 s.2](#wse-uk-hswa-2) · [Health and Safety at Work etc. Act 1974 s.3](#wse-uk-hswa-3) · [Health and Safety at Work etc. Act 1974 s.6](#wse-uk-hswa-6) · [PUWER 1998 reg. 4](#wse-uk-puwer-4) · [PUWER 1998 reg. 5](#wse-uk-puwer-5) · [PUWER 1998 reg. 6](#wse-uk-puwer-6) · [PUWER 1998 reg. 9](#wse-uk-puwer-9) · [Internal policy P07](#wse-wse-utility-capacity)
+
+</details>
+
+<a name="wse-imo-ism-code"></a>
+
+### [IMO ISM Code](https://www.imo.org/en/OurWork/HumanElement/Pages/ISMCode.aspx) · The International Safety Management (ISM) Code
+
+**Can this vessel use the proposed cargo handling procedure safely?**<br>這艘船能安全採用擬議的貨物裝卸程序嗎？
+
+IMO · Standard / 準則與標準 · Global · A.741(18) as amended · IMO overview observed 2026-12-14<br>[`imo-ism-code`](../../catalog/atlas/sector.json#L5) · IMO ISM Code overview · purpose, risk assessment and amendments under SOLAS chapter IX
+
+**Limit · 界線** Check the ship, voyage, flag administration, applicable SOLAS provisions and current code amendments. The IMO overview alone cannot determine coverage or certify a vessel.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the risk assessment cover this vessel, crew and cargo operation, including pollution risks?**<br>風險評估是否涵蓋本船、船員及這次裝卸作業的風險，包括污染風險？<br>Evidence · 佐證 — Vessel identifier, handling procedure revision and operation-specific risk assessment<br>船舶識別資料、裝卸程序版本及本次作業的風險評估<br>`imo-ism-code.vessel-risks` · ISM Code overview · risks to ships, personnel and the environment
+
+- **Have the ship and shore teams assigned responsibility for each safeguard before the procedure changes?**<br>船方與岸上團隊是否在程序變更前，為每項防護措施指定負責人？<br>Evidence · 佐證 — Revised procedure, safeguard list and handover record naming shipboard and shore contacts<br>修訂後的程序、防護措施清單，以及載明船岸聯絡人的交接紀錄<br>`imo-ism-code.safeguard-owners` · ISM Code overview · safeguards and management ashore and at sea
+
+</details>
+
+<a name="wse-process-safety-change"></a>
+
+### [OSHA process safety management](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119) · Process safety management of highly hazardous chemicals
+
+**What must the team review before changing equipment in a covered process?**<br>更換適用本規定的製程設備前，團隊須審查哪些事項？
+
+OSHA · Law / 法規 · US · 29 CFR 1910.119 · OSHA text observed 2026-12-14<br>[`process-safety-change`](../../catalog/atlas/sector.json#L177) · 29 CFR 1910.119(a), (b) and (l) · Application, definitions and management of change
+
+**Limit · 界線** Determine federal or State Plan jurisdiction, process coverage and exclusions first. Paragraph (l) excludes replacements in kind. These prompts cover selected change duties only.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Did the written change review address the technical basis, safety and health effects, procedure changes, duration and required authorization before the change?**<br>變更前的書面審查是否涵蓋技術依據、安全衛生影響、作業程序調整、所需期間及核准要求？<br>Evidence · 佐證 — Dated change record for the equipment, covering all five considerations and the applicable authorization process<br>附日期的設備變更紀錄，涵蓋五項考量及適用的核准程序<br>`process-safety-change.change-review` · 29 CFR 1910.119(l)(1)–(2)
+
+- **Were affected operators, maintenance staff and contract workers informed and trained before startup?**<br>啟動前，受影響的操作、維修及承攬人員是否已接獲通知並完成訓練？<br>Evidence · 佐證 — Affected worker roster, change notices, training dates and startup time for the affected process<br>受影響人員名冊、變更通知、訓練日期及該製程的啟動時間<br>`process-safety-change.training` · 29 CFR 1910.119(l)(3)
 
 </details>
 
@@ -27,7 +65,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 
 **How did the team classify equipment downtime when calculating availability?**<br>計算設備可用率時如何歸類停機時間？
 
-SEMI · Standard / 準則與標準 · Global · SEMI E10-0422<br>[`semi-e10`](../../catalog/atlas/industry.json#L2593) · SEMI Store · SEMI E10 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI E10-0422<br>[`semi-e10`](../../catalog/atlas/industry.json#L2697) · SEMI Store · SEMI E10 · Revision and Abstract
 
 **Limit · 界線** WSE evidence check based on the public scope only. Check the licensed revision named in the order and the actual equipment or fab boundary. Store status alone cannot establish customer acceptance.
 
@@ -44,7 +82,7 @@ SEMI · Standard / 準則與標準 · Global · SEMI E10-0422<br>[`semi-e10`](..
 
 **What test evidence shows equipment tolerance to site voltage sags?**<br>何種測試證據可說明設備承受廠區電壓驟降的能力？
 
-SEMI · Standard / 準則與標準 · Global · SEMI F47-0706 (Reapproved 0812)E<br>[`semi-f47`](../../catalog/atlas/industry.json#L2485) · SEMI Store · SEMI F47 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI F47-0706 (Reapproved 0812)E<br>[`semi-f47`](../../catalog/atlas/industry.json#L2589) · SEMI Store · SEMI F47 · Revision and Abstract
 
 **Limit · 界線** WSE evidence check based on the public scope only. Check the licensed revision named in the order and the actual equipment or fab boundary. Store status alone cannot establish customer acceptance.
 
@@ -63,7 +101,7 @@ SEMI · Standard / 準則與標準 · Global · SEMI F47-0706 (Reapproved 0812)E
 
 **Do sampling locations represent the ultrapure water delivered to the process?**<br>取樣位置能否代表供應至製程的超純水品質？
 
-SEMI · Standard / 準則與標準 · Global · SEMI F75-0521<br>[`semi-f75`](../../catalog/atlas/industry.json#L2545) · SEMI Store · SEMI F75 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI F75-0521<br>[`semi-f75`](../../catalog/atlas/industry.json#L2649) · SEMI Store · SEMI F75 · Revision and Abstract
 
 **Limit · 界線** WSE evidence check based on the public scope only. Check the licensed revision named in the order and the actual equipment or fab boundary. Store status alone cannot establish customer acceptance.
 
@@ -301,7 +339,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 **How will the site control electrostatic discharge during handling?**<br>廠區將如何管制搬運作業中的靜電放電？
 
-IEC · Standard / 準則與標準 · Global · 2024<br>[`iec-61340-5-1-2024`](../../catalog/atlas/industry.json#L2154) · EVS · General information and Scope · IEC 61340-5-1:2024
+IEC · Standard / 準則與標準 · Global · 2024<br>[`iec-61340-5-1-2024`](../../catalog/atlas/industry.json#L2258) · EVS · General information and Scope · IEC 61340-5-1:2024
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -311,7 +349,7 @@ IEC · Standard / 準則與標準 · Global · 2024<br>[`iec-61340-5-1-2024`](..
 
 **What risk does the new transport route create for neighbours?**<br>新運輸路線會給鄰近居民帶來哪些風險？
 
-IFC · Standard / 準則與標準 · Global · 2012 Performance Standards<br>[`ifc-ps4`](../../catalog/atlas/institutional.json#L2456) · PS4, Community exposure
+IFC · Standard / 準則與標準 · Global · 2012 Performance Standards<br>[`ifc-ps4`](../../catalog/atlas/institutional.json#L2508) · PS4, Community exposure
 
 **Limit · 界線** Check financing terms, project perimeter and the applicable IFC standard. Local permits and consents require separate review.
 
@@ -321,7 +359,7 @@ IFC · Standard / 準則與標準 · Global · 2012 Performance Standards<br>[`i
 
 **How would an unexpected cultural find affect excavation?**<br>若意外發現文化遺物，開挖作業需如何調整？
 
-IFC · Standard / 準則與標準 · Global · 2012 Performance Standards<br>[`ifc-ps8`](../../catalog/atlas/institutional.json#L2524) · PS8, Protection of cultural heritage
+IFC · Standard / 準則與標準 · Global · 2012 Performance Standards<br>[`ifc-ps8`](../../catalog/atlas/institutional.json#L2576) · PS8, Protection of cultural heritage
 
 **Limit · 界線** Check financing terms, project perimeter and the applicable IFC standard. Local permits and consents require separate review.
 
@@ -331,7 +369,7 @@ IFC · Standard / 準則與標準 · Global · 2012 Performance Standards<br>[`i
 
 **Does the integration review cover the installed robot cell layout?**<br>整合審查是否涵蓋現場機器人工作單元配置？
 
-ISO · Standard / 準則與標準 · Global · 2025<br>[`iso-10218-2-2025`](../../catalog/atlas/industry.json#L1766) · EVS · General information and Scope · ISO 10218-2:2025
+ISO · Standard / 準則與標準 · Global · 2025<br>[`iso-10218-2-2025`](../../catalog/atlas/industry.json#L1870) · EVS · General information and Scope · ISO 10218-2:2025
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -341,7 +379,7 @@ ISO · Standard / 準則與標準 · Global · 2025<br>[`iso-10218-2-2025`](../.
 
 **What particle counts support the claimed cleanroom classification?**<br>哪些粒子計數結果支持所宣稱的無塵室等級？
 
-ISO · Standard / 準則與標準 · Global · 2015<br>[`iso-14644-1-2015`](../../catalog/atlas/industry.json#L1783) · EVS · General information and Scope · ISO 14644-1:2015
+ISO · Standard / 準則與標準 · Global · 2015<br>[`iso-14644-1-2015`](../../catalog/atlas/industry.json#L1887) · EVS · General information and Scope · ISO 14644-1:2015
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -351,7 +389,7 @@ ISO · Standard / 準則與標準 · Global · 2015<br>[`iso-14644-1-2015`](../.
 
 **Does routine particle monitoring cover the added work zone?**<br>例行粒子監測是否涵蓋新增作業區？
 
-ISO · Standard / 準則與標準 · Global · 2015<br>[`iso-14644-2-2015`](../../catalog/atlas/industry.json#L1800) · EVS · General information and Scope · ISO 14644-2:2015
+ISO · Standard / 準則與標準 · Global · 2015<br>[`iso-14644-2-2015`](../../catalog/atlas/industry.json#L1904) · EVS · General information and Scope · ISO 14644-2:2015
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -361,7 +399,7 @@ ISO · Standard / 準則與標準 · Global · 2015<br>[`iso-14644-2-2015`](../.
 
 **Which test method produced the cleanroom acceptance results?**<br>無塵室驗收結果採用哪一種測試方法？
 
-ISO · Standard / 準則與標準 · Global · 2019<br>[`iso-14644-3-2019`](../../catalog/atlas/industry.json#L1817) · EVS · General information and Scope · ISO 14644-3:2019
+ISO · Standard / 準則與標準 · Global · 2019<br>[`iso-14644-3-2019`](../../catalog/atlas/industry.json#L1921) · EVS · General information and Scope · ISO 14644-3:2019
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -371,7 +409,7 @@ ISO · Standard / 準則與標準 · Global · 2019<br>[`iso-14644-3-2019`](../.
 
 **Is there a start-up record for the new cleanroom configuration?**<br>新無塵室配置是否具備啟用紀錄？
 
-ISO · Standard / 準則與標準 · Global · 2022<br>[`iso-14644-4-2022`](../../catalog/atlas/industry.json#L1834) · EVS · General information and Scope · ISO 14644-4:2022
+ISO · Standard / 準則與標準 · Global · 2022<br>[`iso-14644-4-2022`](../../catalog/atlas/industry.json#L1938) · EVS · General information and Scope · ISO 14644-4:2022
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -381,7 +419,7 @@ ISO · Standard / 準則與標準 · Global · 2022<br>[`iso-14644-4-2022`](../.
 
 **Which operating procedures change when the new tool enters the cleanroom?**<br>新機台進入無塵室後應修改哪些作業程序？
 
-ISO · Standard / 準則與標準 · Global · 2025<br>[`iso-14644-5-2025`](../../catalog/atlas/industry.json#L1851) · EVS · General information and Scope · ISO 14644-5:2025
+ISO · Standard / 準則與標準 · Global · 2025<br>[`iso-14644-5-2025`](../../catalog/atlas/industry.json#L1955) · EVS · General information and Scope · ISO 14644-5:2025
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -391,7 +429,7 @@ ISO · Standard / 準則與標準 · Global · 2025<br>[`iso-14644-5-2025`](../.
 
 **Which airborne chemicals were measured at the critical process step?**<br>關鍵製程步驟已量測哪些空氣中化學物質？
 
-ISO · Standard / 準則與標準 · Global · 2022<br>[`iso-14644-8-2022`](../../catalog/atlas/industry.json#L1868) · EVS · General information and Scope · ISO 14644-8:2022
+ISO · Standard / 準則與標準 · Global · 2022<br>[`iso-14644-8-2022`](../../catalog/atlas/industry.json#L1972) · EVS · General information and Scope · ISO 14644-8:2022
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -401,7 +439,7 @@ ISO · Standard / 準則與標準 · Global · 2022<br>[`iso-14644-8-2022`](../.
 
 **How does the proposed airflow change affect energy efficiency and cleanliness?**<br>所提氣流變更如何影響能源效率與潔淨度？
 
-ISO · Standard / 準則與標準 · Global · 2019<br>[`iso-14644-16-2019`](../../catalog/atlas/industry.json#L1902) · EVS · General information and Scope · ISO 14644-16:2019
+ISO · Standard / 準則與標準 · Global · 2019<br>[`iso-14644-16-2019`](../../catalog/atlas/industry.json#L2006) · EVS · General information and Scope · ISO 14644-16:2019
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -411,7 +449,7 @@ ISO · Standard / 準則與標準 · Global · 2019<br>[`iso-14644-16-2019`](../
 
 **Do both lines use the same definition of the reported production indicator?**<br>兩條產線申報的生產指標是否採用相同定義？
 
-ISO · Standard / 準則與標準 · Global · 2014<br>[`iso-22400-2-2014`](../../catalog/atlas/industry.json#L1987) · EVS · General information and Scope · ISO 22400-2:2014
+ISO · Standard / 準則與標準 · Global · 2014<br>[`iso-22400-2-2014`](../../catalog/atlas/industry.json#L2091) · EVS · General information and Scope · ISO 22400-2:2014
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -421,7 +459,7 @@ ISO · Standard / 準則與標準 · Global · 2014<br>[`iso-22400-2-2014`](../.
 
 **Which manufacturing elements does this digital twin represent?**<br>這個數位分身呈現哪些製造要素？
 
-ISO · Standard / 準則與標準 · Global · 2021<br>[`iso-23247-1-2021`](../../catalog/atlas/industry.json#L1970) · EVS · General information and Scope · ISO 23247-1:2021
+ISO · Standard / 準則與標準 · Global · 2021<br>[`iso-23247-1-2021`](../../catalog/atlas/industry.json#L2074) · EVS · General information and Scope · ISO 23247-1:2021
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -431,7 +469,7 @@ ISO · Standard / 準則與標準 · Global · 2021<br>[`iso-23247-1-2021`](../.
 
 **Who will deliver the facility services required for the added shift?**<br>誰將提供新增班次所需的設施服務？
 
-ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-41001-2018`](../../catalog/atlas/industry.json#L1681) · EVS · General information and Scope · ISO 41001:2018
+ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-41001-2018`](../../catalog/atlas/industry.json#L1785) · EVS · General information and Scope · ISO 41001:2018
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -441,7 +479,7 @@ ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-41001-2018`](../../
 
 **Does the water efficiency assessment cover shared cooling systems?**<br>用水效率評估是否涵蓋共用冷卻系統？
 
-ISO · Standard / 準則與標準 · Global · 2019<br>[`iso-46001-2019`](../../catalog/atlas/industry.json#L1647) · EVS · General information and Scope · ISO 46001:2019
+ISO · Standard / 準則與標準 · Global · 2019<br>[`iso-46001-2019`](../../catalog/atlas/industry.json#L1751) · EVS · General information and Scope · ISO 46001:2019
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -451,7 +489,7 @@ ISO · Standard / 準則與標準 · Global · 2019<br>[`iso-46001-2019`](../../
 
 **How is the replacement decision linked to asset management objectives?**<br>汰換決策如何連結資產管理目標？
 
-ISO · Standard / 準則與標準 · Global · 2024<br>[`iso-55001-2024`](../../catalog/atlas/industry.json#L1664) · EVS · General information and Scope · ISO 55001:2024
+ISO · Standard / 準則與標準 · Global · 2024<br>[`iso-55001-2024`](../../catalog/atlas/industry.json#L1768) · EVS · General information and Scope · ISO 55001:2024
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -461,7 +499,7 @@ ISO · Standard / 準則與標準 · Global · 2024<br>[`iso-55001-2024`](../../
 
 **How does the tool associate processing instructions with each process job?**<br>機台如何將製程指令對應到各項製程工作？
 
-SEMI · Standard / 準則與標準 · Global · SEMI E40-0226<br>[`semi-e40`](../../catalog/atlas/industry.json#L2726) · SEMI Store · SEMI E40 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI E40-0226<br>[`semi-e40`](../../catalog/atlas/industry.json#L2830) · SEMI Store · SEMI E40 · Revision and Abstract
 
 **Limit · 界線** Check the licensed revision named in the order and the actual equipment or fab boundary. Store status alone cannot establish customer acceptance.
 
@@ -471,7 +509,7 @@ SEMI · Standard / 準則與標準 · Global · SEMI E40-0226<br>[`semi-e40`](..
 
 **Are productivity estimates comparable across the candidate tools?**<br>各候選機台的生產力估算是否可比？
 
-SEMI · Standard / 準則與標準 · Global · SEMI E79-0422<br>[`semi-e79`](../../catalog/atlas/industry.json#L2624) · SEMI Store · SEMI E79 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI E79-0422<br>[`semi-e79`](../../catalog/atlas/industry.json#L2728) · SEMI Store · SEMI E79 · Revision and Abstract
 
 **Limit · 界線** Check the licensed revision named in the order and the actual equipment or fab boundary. Store status alone cannot establish customer acceptance.
 
@@ -481,7 +519,7 @@ SEMI · Standard / 準則與標準 · Global · SEMI E79-0422<br>[`semi-e79`](..
 
 **Has the handoff interface been tested with the selected carrier system?**<br>交接介面是否已搭配選定的載具系統測試？
 
-SEMI · Standard / 準則與標準 · Global · SEMI E84-0823<br>[`semi-e84`](../../catalog/atlas/industry.json#L2743) · SEMI Store · SEMI E84 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI E84-0823<br>[`semi-e84`](../../catalog/atlas/industry.json#L2847) · SEMI Store · SEMI E84 · Revision and Abstract
 
 **Limit · 界線** Check the licensed revision named in the order and the actual equipment or fab boundary. Store status alone cannot establish customer acceptance.
 
@@ -491,7 +529,7 @@ SEMI · Standard / 準則與標準 · Global · SEMI E84-0823<br>[`semi-e84`](..
 
 **How can the fab identify a carrier at the load port?**<br>晶圓廠如何在裝載埠辨識載具？
 
-SEMI · Standard / 準則與標準 · Global · SEMI E87-0726<br>[`semi-e87`](../../catalog/atlas/industry.json#L2760) · SEMI Store · SEMI E87 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI E87-0726<br>[`semi-e87`](../../catalog/atlas/industry.json#L2864) · SEMI Store · SEMI E87 · Revision and Abstract
 
 **Limit · 界線** Check the licensed revision named in the order and the actual equipment or fab boundary. Store status alone cannot establish customer acceptance.
 
@@ -501,7 +539,7 @@ SEMI · Standard / 準則與標準 · Global · SEMI E87-0726<br>[`semi-e87`](..
 
 **Can the fab trace a wafer’s location through the equipment?**<br>晶圓廠能否追溯晶圓在機台內的位置？
 
-SEMI · Standard / 準則與標準 · Global · SEMI E90-0726<br>[`semi-e90`](../../catalog/atlas/industry.json#L2777) · SEMI Store · SEMI E90 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI E90-0726<br>[`semi-e90`](../../catalog/atlas/industry.json#L2881) · SEMI Store · SEMI E90 · Revision and Abstract
 
 **Limit · 界線** Check the licensed revision named in the order and the actual equipment or fab boundary. Store status alone cannot establish customer acceptance.
 
@@ -511,7 +549,7 @@ SEMI · Standard / 準則與標準 · Global · SEMI E90-0726<br>[`semi-e90`](..
 
 **How does the host coordinate the process jobs in this control job?**<br>主機如何協調此控制工作中的各項製程工作？
 
-SEMI · Standard / 準則與標準 · Global · SEMI E94-0226<br>[`semi-e94`](../../catalog/atlas/industry.json#L2794) · SEMI Store · SEMI E94 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI E94-0226<br>[`semi-e94`](../../catalog/atlas/industry.json#L2898) · SEMI Store · SEMI E94 · Revision and Abstract
 
 **Limit · 界線** Check the licensed revision named in the order and the actual equipment or fab boundary. Store status alone cannot establish customer acceptance.
 
@@ -521,7 +559,7 @@ SEMI · Standard / 準則與標準 · Global · SEMI E94-0226<br>[`semi-e94`](..
 
 **Which equipment state events support the performance history?**<br>哪些設備狀態事件能支持歷史績效紀錄？
 
-SEMI · Standard / 準則與標準 · Global · SEMI E116-0726<br>[`semi-e116`](../../catalog/atlas/industry.json#L2641) · SEMI Store · SEMI E116 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI E116-0726<br>[`semi-e116`](../../catalog/atlas/industry.json#L2745) · SEMI Store · SEMI E116 · Revision and Abstract
 
 **Limit · 界線** Check the licensed revision named in the order and the actual equipment or fab boundary. Store status alone cannot establish customer acceptance.
 
@@ -531,7 +569,7 @@ SEMI · Standard / 準則與標準 · Global · SEMI E116-0726<br>[`semi-e116`](
 
 **Which performance criteria were agreed for the ultrapure water purification equipment?**<br>採購超純水純化設備時約定了哪些性能準則？
 
-SEMI · Standard / 準則與標準 · Global · SEMI F63-1224<br>[`semi-f63`](../../catalog/atlas/industry.json#L2528) · SEMI Store · SEMI F63 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI F63-1224<br>[`semi-f63`](../../catalog/atlas/industry.json#L2632) · SEMI Store · SEMI F63 · Revision and Abstract
 
 **Limit · 界線** Check the licensed revision named in the order and the actual equipment or fab boundary. Store status alone cannot establish customer acceptance.
 
@@ -541,7 +579,7 @@ SEMI · Standard / 準則與標準 · Global · SEMI F63-1224<br>[`semi-f63`](..
 
 **What treatment is planned for water reused in the proposed operation?**<br>擬議作業將如何處理回收再利用的水？
 
-SEMI · Standard / 準則與標準 · Global · SEMI F98-0326<br>[`semi-f98`](../../catalog/atlas/industry.json#L2576) · SEMI Store · SEMI F98 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI F98-0326<br>[`semi-f98`](../../catalog/atlas/industry.json#L2680) · SEMI Store · SEMI F98 · Revision and Abstract
 
 **Limit · 界線** Check the licensed revision named in the order and the actual equipment or fab boundary. Store status alone cannot establish customer acceptance.
 
@@ -551,7 +589,7 @@ SEMI · Standard / 準則與標準 · Global · SEMI F98-0326<br>[`semi-f98`](..
 
 **Which exhaust ventilation assessment covers the proposed equipment installation?**<br>哪份排氣通風評估涵蓋擬安裝的機台？
 
-SEMI · Standard / 準則與標準 · Global · SEMI S6-0618<br>[`semi-s6`](../../catalog/atlas/industry.json#L2451) · SEMI Store · SEMI S6 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI S6-0618<br>[`semi-s6`](../../catalog/atlas/industry.json#L2555) · SEMI Store · SEMI S6 · Revision and Abstract
 
 **Limit · 界線** Check the licensed revision named in the order and the actual equipment or fab boundary. Store status alone cannot establish customer acceptance.
 
@@ -561,7 +599,7 @@ SEMI · Standard / 準則與標準 · Global · SEMI S6-0618<br>[`semi-s6`](../.
 
 **How did the equipment fire risk assessment change after substitution?**<br>設備替換後的火災風險評估有何改變？
 
-SEMI · Standard / 準則與標準 · Global · SEMI S14-0521<br>[`semi-s14`](../../catalog/atlas/industry.json#L2369) · SEMI Store · SEMI S14 · Revision and Abstract
+SEMI · Standard / 準則與標準 · Global · SEMI S14-0521<br>[`semi-s14`](../../catalog/atlas/industry.json#L2473) · SEMI Store · SEMI S14 · Revision and Abstract
 
 **Limit · 界線** Check the licensed revision named in the order and the actual equipment or fab boundary. Store status alone cannot establish customer acceptance.
 

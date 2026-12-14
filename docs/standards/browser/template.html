@@ -71,6 +71,8 @@ code,textarea{font:normal .9rem/1.55 ui-monospace,monospace}
 #empty,footer{padding:1.5rem 0}
 dialog{width:min(620px,94%);max-height:90dvh;border:none;border-radius:10px;color:inherit;padding:1.3rem}
 dialog::backdrop{background:#042925ab}
+#mandate{width:1.15em;height:1.15em;flex:none}
+label.line:has(#mandate){justify-content:start;cursor:pointer}
 dialog p{margin:.7rem 0}
 dialog h2{max-width:70%}
 #choices{padding:0;max-height:27vh;overflow:auto;list-style:none}
@@ -124,6 +126,8 @@ textarea{resize:vertical}
    <label><span data-zh="搜尋主題、條文或佐證">Search by topic, clause or evidence</span><input type="search" id="query" placeholder="GDPR, IFRS S2, GRI, Apple…" autocomplete="off"></label>
   </div>
   <p id="task-question" aria-live="polite"></p>
+  <p id="invoice-guide" hidden><a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/cross-border.md" target="_blank" rel="noreferrer" data-zh="案例：收款人變更後，哪一項要重審？">Example · Which finding reopens when the payee changes?</a></p>
+  <p id="intent-guide" hidden><a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/intent.md" target="_blank" rel="noreferrer" data-zh="案例：兩家供應商共用同一座晶圓廠">Example · Two suppliers share one foundry</a></p>
   <div class="grid">
    <label><span data-zh="領域">Topic</span><select id="domain"></select></label>
    <label><span data-zh="依據類別">Authority</span><select id="kind"></select></label>
@@ -151,6 +155,8 @@ textarea{resize:vertical}
  <p id="summary"></p>
  <ul id="choices"></ul>
  <p class="meta" data-zh="僅供查閱的來源會列為涵蓋缺口。查核項目須由審查者提供適用性及佐證。">Reference-only sources remain coverage gaps. Reviewers supply applicability and evidence for each check.</p>
+ <label class="line"><input id="mandate" type="checkbox" autocomplete="off"><span data-zh="加入本機決策目的檔案 intent.json">Include a local intent.json mandate</span></label>
+ <p class="meta"><a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/intent.md" data-zh="範例與填寫方式">Example and instructions</a> · <span data-zh="加入此檔案即可在本機比對不同供應商共用的資源。">Add this file to compare shared resources you list for different suppliers. The review runs locally.</span></p>
  <label><span data-zh="命令範本">Command template</span><textarea id="command" rows="5" readonly spellcheck="false"></textarea></label>
  <p class="meta" data-zh="請在專案根目錄執行前，填入決策、法人、場址、期間及行動日期。關閉網頁後不保留選取結果。">Fill in the proposal, entity, site, period and action date before running from the project root. Selections last only until you leave this page.</p>
  <div class="line"><button id="copy" data-zh="複製範本">Copy template</button><button id="flags" data-zh="只複製來源參數">Copy source flags</button></div>
@@ -281,6 +287,8 @@ function render(append=false) {
   const mode = $("coverage").value;
   const task = tasks[$("task").value];
   const question = task ? task.question[lang] : "";
+  $("invoice-guide").hidden = !["payments","counterparty","trade"].includes($("task").value);
+  $("intent-guide").hidden = !["intent","dependencies","hardware"].includes($("task").value);
   if ($("task-question").textContent !== question) $("task-question").textContent = question;
   const matches = sources.filter((s,i)=>
     (!task || task.ids.includes(s.id)) &&
@@ -299,6 +307,7 @@ function render(append=false) {
   updateSelection();
   if (append) $("results").children[start].querySelector("summary").focus();
 }
+$("mandate").onchange = packet;
 function packet() {
   const items = [...chosen.values()];
   const flags = items.map(s=>"--source "+s.id).join(" ");
@@ -321,7 +330,8 @@ function packet() {
   });
   // The only interpolated shell tokens are validated, kebab-case source IDs.
   const template = "./scripts/review --atlas start "+flags+
-    " --proposal 'PROPOSAL' --entity 'ENTITY' --site 'SITE' --period 'PERIOD' --action-date YYYY-MM-DD";
+    " --proposal 'PROPOSAL' --entity 'ENTITY' --site 'SITE' --period 'PERIOD' --action-date YYYY-MM-DD"+
+    ($("mandate").checked ? " --intent intent.json" : "");
   $("command").value = template;
   async function copy(value) {
     try {

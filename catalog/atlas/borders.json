@@ -1,0 +1,201 @@
+{
+  "version": "wse-sources/1",
+  "sources": [
+    {
+      "id": "ofac-50-percent",
+      "name": "OFAC 50 Percent Rule · aggregation",
+      "title": "Entities Owned by Blocked Persons · FAQ 399",
+      "issuer": "US Treasury · Office of Foreign Assets Control",
+      "kind": "guidance",
+      "region": "US",
+      "edition": "FAQ released 2014-08-13",
+      "domain": "trade-export-sanctions",
+      "url": "https://ofac.treasury.gov/faqs/399",
+      "locator": "OFAC FAQ 399 · aggregate ownership across sanctions programs",
+      "question": [
+        "Could the payee be blocked through its owners even if a name search finds no match?",
+        "即使查無同名對象，收款人是否仍可能因持股結構而遭資產凍結？"
+      ],
+      "limit": "Establish the US nexus and applicable sanctions programs separately. Count ownership by blocked persons across programs. A name match alone cannot establish blocked status. A result below 50% cannot clear other restrictions or authorize payment.",
+      "checks": [
+        {
+          "id": "owners",
+          "locator": "FAQ 399 · interests held by blocked persons",
+          "question": [
+            "Can the reviewer identify the owners of this exact legal entity and substantiate their blocking status?",
+            "審查人能否確認此法人的持有人，並查證各持有人是否屬於資產遭凍結的對象？"
+          ],
+          "need": [
+            "Match the payee’s registration identifier to dated ownership records. Reconcile each owner with the relevant blocking authorities and dated screening results. Leave unresolved matches open.",
+            "比對收款人的登記識別碼與註明日期的持股紀錄。依相關凍結依據和篩查日期逐一核對持有人，身分未明者列為待查。"
+          ]
+        },
+        {
+          "id": "aggregate",
+          "locator": "FAQ 399 · 25% plus 25% example and cross-program aggregation",
+          "question": [
+            "Is the combined direct and indirect ownership by blocked persons below 50%?",
+            "資產遭凍結者直接及間接持有的權益合計是否低於 50%？"
+          ],
+          "need": [
+            "Provide a dated calculation across all relevant programs. Resolve indirect holdings under FAQ 401. Two distinct blocked owners with 25% each meet the threshold. Missing stakes stay unresolved.",
+            "提供註明日期、涵蓋各相關制裁計畫的合計表。依 FAQ 401 核對間接持股。兩名資產遭凍結者各持有 25% 即達門檻。持股資料不足時列為待查。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ofac-indirect-ownership",
+      "name": "OFAC 50 Percent Rule · indirect ownership",
+      "title": "Entities Owned by Blocked Persons · FAQ 401",
+      "issuer": "US Treasury · Office of Foreign Assets Control",
+      "kind": "guidance",
+      "region": "US",
+      "edition": "FAQ released 2014-08-13",
+      "domain": "trade-export-sanctions",
+      "url": "https://ofac.treasury.gov/faqs/401",
+      "locator": "OFAC FAQ 401 · indirect ownership · examples 1–5",
+      "question": [
+        "Which interests held through intermediary companies count toward the ownership threshold?",
+        "透過中間公司持有的權益，哪些應計入持股門檻？"
+      ],
+      "limit": "Reviewers resolve the ownership chain and the sanctions program. A simple product of ownership percentages can miss a blocked intermediary. This review does not resolve control-based restrictions, licences or the duties of wire intermediaries.",
+      "checks": [
+        {
+          "id": "intermediaries",
+          "locator": "FAQ 401 · examples 1, 4 and 5",
+          "question": [
+            "Has the reviewer checked the aggregate blocked ownership of each intermediary in the chain?",
+            "審查人是否已逐層核對資產遭凍結者對各中間公司的合計持股？"
+          ],
+          "need": [
+            "Supply a dated ownership chart with percentages at each tier. If a blocked person owns 50% of a company that owns 50% of the payee, FAQ 401 counts the latter 50% in full.",
+            "提供註明日期與各層持股比例的股權圖。若資產遭凍結者持有某公司 50%，該公司又持有收款人 50%，依 FAQ 401，後者的 50% 須全數計入。"
+          ]
+        },
+        {
+          "id": "paths",
+          "locator": "FAQ 401 · examples 2–4",
+          "question": [
+            "Does the calculation reconcile parallel ownership chains and direct stakes in the same counterparty?",
+            "合計表是否已核對同一交易對象的多條間接持股路徑及直接持股？"
+          ],
+          "need": [
+            "Identify the stake each qualifying intermediary holds in the counterparty. Reconcile those stakes with direct holdings and count each interest once.",
+            "列明每家達門檻的中間公司對交易對象的持股，與直接持股核對，避免重複計入同一筆權益。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fincen-money-transmitter",
+      "name": "FinCEN · money transmission",
+      "title": "31 CFR § 1010.100 · General definitions",
+      "issuer": "US Treasury · Financial Crimes Enforcement Network",
+      "kind": "law",
+      "region": "US",
+      "edition": "31 CFR · eCFR current through 2026-12-10",
+      "domain": "payments-financial-crime",
+      "url": "https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1010/subpart-A/section-1010.100",
+      "locator": "31 CFR § 1010.100(ff) · introductory text, (5) and (8)",
+      "question": [
+        "Does the offshore provider’s actual role call for a US money transmitter review?",
+        "這家境外業者的實際業務是否須依美國匯款業者的定義審查？"
+      ],
+      "limit": "These questions document a US Bank Secrecy Act classification review. Location of incorporation alone cannot settle the US business connection. Check all relevant capacities and limitations. Classification does not establish a licence or permission for this transfer.",
+      "checks": [
+        {
+          "id": "us-business",
+          "locator": "31 CFR § 1010.100(ff) · opening paragraph",
+          "question": [
+            "Has the reviewer established where the provider conducts the relevant business?",
+            "審查人是否已查明業者實際經營相關業務的地點？"
+          ],
+          "need": [
+            "Map activities, customers, agents and offices. Document whether the provider conducts the business wholly or in substantial part in the US, wherever it is based.",
+            "列明業務活動、客戶、代理人與辦公據點所在地。無論業者設於何處，均須記錄其業務是否全部或有相當部分在美國經營。"
+          ]
+        },
+        {
+          "id": "activity",
+          "locator": "31 CFR § 1010.100(ff)(5)(i)(A)–(B)",
+          "question": [
+            "Can the reviewer trace who accepts value and who transmits it to another person or location?",
+            "審查人能否追溯由誰收受資金或替代價值，再由誰轉至他人或其他地點？"
+          ],
+          "need": [
+            "Compare the service agreement with the actual funds flow. Identify each provider’s role, including any other involvement in transferring funds.",
+            "比對服務契約與實際金流。逐一指出各業者的角色，包括其他參與資金移轉的方式。"
+          ]
+        },
+        {
+          "id": "limitations",
+          "locator": "31 CFR § 1010.100(ff)(5)(ii) and (ff)(8)",
+          "question": [
+            "Does the classification account for the limits on both money transmission and MSB status?",
+            "分類判斷是否已考量匯款業務及貨幣服務業者（MSB）兩種定義的除外情形？"
+          ],
+          "need": [
+            "Document the applicable facts for each claimed exclusion. For a payment processor, check the seller or creditor agreement, clearance and settlement system, underlying purchase or bill, and any additional services.",
+            "逐項記錄主張排除適用的事實依據。若主張僅提供付款處理，請核對與賣方或債權人的協議、清算及結算系統、原始採購或帳單，並確認是否另提供其他服務。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fincen-msb-registration",
+      "name": "FinCEN · MSB registration",
+      "title": "31 CFR § 1022.380 · Registration of money services businesses",
+      "issuer": "US Treasury · Financial Crimes Enforcement Network",
+      "kind": "law",
+      "region": "US",
+      "edition": "31 CFR · eCFR current through 2026-12-10",
+      "domain": "payments-financial-crime",
+      "url": "https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1022/subpart-C/section-1022.380",
+      "locator": "31 CFR § 1022.380(a)–(b) · registration, foreign-located providers, agents and filing records",
+      "question": [
+        "What evidence supports federal registration and any separate state permission for this transfer service?",
+        "哪些佐證分別支持這項匯款服務的聯邦登記及可能另需的州級許可？"
+      ],
+      "limit": "Federal MSB registration and state licensing are separate. The state check is a WSE follow-up requiring the relevant state’s own authority. Confirm exceptions, renewals and any re-registration event. WSE does not query registries or authorize transfers.",
+      "checks": [
+        {
+          "id": "registration",
+          "locator": "31 CFR § 1022.380(a)(1), (3)–(4) and (b)(1)–(3)",
+          "question": [
+            "Does the provider have a current federal registration or a documented exception for its actual activities?",
+            "業者是否有涵蓋實際業務的有效聯邦登記或具依據的例外情形？"
+          ],
+          "need": [
+            "Match the legal entity to its filing and renewal period. If relying on the agent exception, check the agency agreement and whether the provider also conducts MSB business on its own behalf.",
+            "核對登記文件的法人及續期期間。若主張適用代理人例外，請核對代理契約並查明業者是否同時自營貨幣服務業務。"
+          ]
+        },
+        {
+          "id": "state-authority",
+          "locator": "31 CFR § 1022.380(a)(1) · separate state licensing question raised by WSE",
+          "question": [
+            "Can the provider substantiate its authority to offer this service in each relevant state?",
+            "業者能否證明其有權在各相關州提供這項服務？"
+          ],
+          "need": [
+            "Obtain the applicable state rule and a dated regulator record covering this entity and activity, or a documented basis for exemption. A FinCEN filing alone leaves this question open.",
+            "取得各州適用規定，以及涵蓋該法人及業務且註明日期的州主管機關紀錄，或提供豁免依據。僅有 FinCEN 登記時仍列為待查。"
+          ]
+        },
+        {
+          "id": "foreign-provider",
+          "locator": "31 CFR § 1022.380(a)(2) and (b)(1)(iii)",
+          "question": [
+            "Has the foreign MSB documented its US service-of-process agent and US location for registration records?",
+            "境外貨幣服務業者是否已記錄美國境內的法律文書送達代理人及登記資料保管地點？"
+          ],
+          "need": [
+            "Reference the designation and acceptance by a US resident and the record identifying the US storage location. Keep personal addresses in the controlled source file.",
+            "引用美國居民獲指定並同意受任的文件，以及美國境內資料保管地點的紀錄。個人地址僅保留在受控的原始檔案。"
+          ]
+        }
+      ]
+    }
+  ]
+}

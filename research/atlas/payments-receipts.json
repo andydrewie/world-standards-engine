@@ -1,0 +1,119 @@
+{
+  "version": "wse-source-receipts/1",
+  "observed": "2026-12-14",
+  "method": "Public HTTPS GET with redirects followed. SHA-256 covers the response body before extracting text. The PSD2 record uses the direct English Official Journal PDF from the Publications Office. Observations record retrieval only.",
+  "rights": [
+    "Publisher rights and applicable reuse conditions remain in force. Only references, metadata and original WSE questions are included. No register data or legislative text are redistributed."
+  ],
+  "limitations": [
+    "UK and EU sources are separate. Check amendments, local implementation, territorial reach, transitional measures, actual provider role and the operative date before reliance.",
+    "The register sources describe lookup procedures and limitations. They contain no evidence of any individual provider, account, payment authority or current transaction.",
+    "These questions support manual review. The checks cannot settle legal applicability or authorise payment."
+  ],
+  "observations": [
+    {
+      "url": "https://www.legislation.gov.uk/uksi/2017/752/schedule/1",
+      "status": 200,
+      "sha256": "0812170880dcc7b20f26f8b2398c51beb18dbac0fdde1381af7e2bcea7601c5d",
+      "bytes": 60352,
+      "retrieved": "2026-12-14T06:38:00.449697+00:00",
+      "resolvedUrl": "https://www.legislation.gov.uk/uksi/2017/752/schedule/1",
+      "sourceIds": [
+        "uk-psr-payment-services"
+      ],
+      "basis": "UK legislation · Schedule 1 lists payment services and activities excluded from that definition.",
+      "edition": "SI 2017/752 · revised pages observed 14 December 2026",
+      "locator": "Schedule 1 Parts 1–2 and regulation 138 · activities, exclusions and provider status"
+    },
+    {
+      "url": "https://www.legislation.gov.uk/uksi/2017/752/regulation/138",
+      "status": 200,
+      "sha256": "52c3342e03d4276063b8a391a870ca7c67ff857e6361135869d3f815f7236d9e",
+      "bytes": 68544,
+      "retrieved": "2026-12-14T06:38:00.503562+00:00",
+      "resolvedUrl": "https://www.legislation.gov.uk/uksi/2017/752/regulation/138",
+      "sourceIds": [
+        "uk-psr-payment-services"
+      ],
+      "basis": "UK legislation · regulation 138, categories of persons permitted to provide payment services and transitional provisions."
+    },
+    {
+      "url": "https://www.fca.org.uk/firms/payment-services-regulations-e-money-regulations",
+      "status": 200,
+      "sha256": "9ee3ba18bb2839e14ac706ba8e0959eb21d5184477566f00fdb9fc5d379c6897",
+      "bytes": 177910,
+      "retrieved": "2026-12-14T06:38:47.770015+00:00",
+      "resolvedUrl": "https://www.fca.org.uk/firms/payment-services-regulations-e-money-regulations",
+      "sourceIds": [
+        "uk-psr-payment-services"
+      ],
+      "basis": "FCA overview of UK payment services, provider categories and exemptions."
+    },
+    {
+      "url": "https://www.fca.org.uk/firms/financial-services-register",
+      "status": 200,
+      "sha256": "cbd84285dd26450ba9087d4d058a21bc7a708541dfa9da6f7dc238f04e21b7be",
+      "bytes": 169504,
+      "retrieved": "2026-12-14T06:38:00.258731+00:00",
+      "resolvedUrl": "https://www.fca.org.uk/firms/financial-services-register",
+      "sourceIds": [
+        "uk-fca-register"
+      ],
+      "basis": "FCA Financial Services Register overview, including former authorisations and warnings. No firm record was retrieved.",
+      "edition": "FCA register guidance updated 19 November 2026 · observed 14 December 2026",
+      "locator": "Using the Financial Services Register · current and historical records, unauthorised firms and clone warnings"
+    },
+    {
+      "url": "https://www.fca.org.uk/consumers/how-check-firm-individual-authorised",
+      "status": 200,
+      "sha256": "b5da1508d37e956be8711e1ed91c2c7121f7de5d9a766446d8963068da72da74",
+      "bytes": 191967,
+      "retrieved": "2026-12-14T06:39:26.644696+00:00",
+      "resolvedUrl": "https://www.fca.org.uk/consumers/how-check-firm-individual-authorised",
+      "sourceIds": [
+        "uk-fca-register"
+      ],
+      "basis": "FCA consumer guidance on checking the correct permissions, contact details and historical records."
+    },
+    {
+      "url": "https://www.fca.org.uk/consumers/clone-firms-individuals",
+      "status": 200,
+      "sha256": "772aefd48866609bb1828a576e976847b7549071aee7b0cc067feeaffc2cd239",
+      "bytes": 166153,
+      "retrieved": "2026-12-14T06:39:26.846268+00:00",
+      "resolvedUrl": "https://www.fca.org.uk/consumers/clone-firms-individuals",
+      "sourceIds": [
+        "uk-fca-register"
+      ],
+      "basis": "FCA clone firm guidance on copied firm reference numbers and independent contact checks."
+    },
+    {
+      "url": "https://publications.europa.eu/resource/cellar/dd85ef2e-a953-11e5-b528-01aa75ed71a1.0006.01/DOC_1",
+      "status": 200,
+      "sha256": "adb1a81b9cecaf8caba510cf4c84b93bf607c7ccef6475777e981c957fae851b",
+      "bytes": 1467309,
+      "retrieved": "2026-12-14T06:38:49.632416+00:00",
+      "resolvedUrl": "https://publications.europa.eu/resource/cellar/dd85ef2e-a953-11e5-b528-01aa75ed71a1.0006.01/DOC_1",
+      "sourceIds": [
+        "eu-psd2-permissions"
+      ],
+      "basis": "Official Journal English PDF, CELEX 32015L2366, published by the EU Publications Office. Original act only.",
+      "edition": "OJ L 337, 23 December 2015 · original published text",
+      "locator": "Articles 11, 14, 28 and 32 · payment institutions, registration and cross-border provision"
+    },
+    {
+      "url": "https://www.eba.europa.eu/risk-and-data-analysis/data/registers/payment-institutions-register",
+      "status": 200,
+      "sha256": "d963b2e63d11bf2bed04c8ebcb509c654e84cf983e4abc96c67e4fb3bd2d36e0",
+      "bytes": 71838,
+      "retrieved": "2026-12-14T06:38:01.676315+00:00",
+      "resolvedUrl": "https://www.eba.europa.eu/risk-and-data-analysis/data/registers/payment-institutions-register",
+      "sourceIds": [
+        "eu-eba-payment-register"
+      ],
+      "basis": "EBA register description and disclaimer, including entity categories and responsibility for national records. No registry data were downloaded.",
+      "edition": "EBA register guidance observed 14 December 2026",
+      "locator": "Register scope, national competent authorities, disclaimer and national registers"
+    }
+  ]
+}

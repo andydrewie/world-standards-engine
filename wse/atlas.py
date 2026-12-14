@@ -16,6 +16,7 @@ from .service import EngineUnavailable, evaluate
 
 SNAPSHOT = "2026-12-14"
 SCHEMA = "wse-source-review/1"
+INTENT_SCHEMA = "wse-source-review/2"
 KINDS = ("law", "standard", "guidance", "buyer", "policy", "framework", "protocol", "consideration")
 CONTEXT = ("proposal", "entity", "site", "period", "actionDate")
 ASSERTION = ("entity", "site", "period", "scope", "recorded", "state")
@@ -111,10 +112,34 @@ def pin(src):
     return {"id": src["id"], "edition": src["edition"], "sha256": digest(canonical(src))}
 
 
+def validate_intent(intent, action_date):
+    labels = ("purpose", "objective", "version", "owner", "authorityRef", "affected",
+              "preference", "reconsiderWhen")
+    fields(intent, (*labels, "declaredOn", "values", "dependencies"))
+    input_names(intent, labels)
+    require(day(intent["declaredOn"]) <= action_date, "Intent declared after proposed action")
+    values = intent["values"]
+    require(isinstance(values, list) and values, "Supply the sponsor's values")
+    for value in values:
+        input_names({"value": value}, ("value",))
+    require(isinstance(intent["dependencies"], list), "Expected a dependency list")
+    seen = set()
+    for dep in intent["dependencies"]:
+        keys = ("supplier", "kind", "resource")
+        fields(dep, (*keys, "ref"))
+        input_names(dep, (*keys, "ref"))
+        for key in keys:
+            identifier(dep[key])
+        link = tuple(dep[k] for k in keys)
+        require(link not in seen, "Duplicate supplier dependency")
+        seen.add(link)
+
+
 def start(context, selected, directory):
     require(selected and len(set(selected)) == len(selected), "Select each source exactly once")
     require(all(s in directory for s in selected), "Unknown source ID. Use find first.")
-    packet = dict(schema=SCHEMA, context=deepcopy(context), sources=[pin(directory[s]) for s in sorted(selected)],
+    schema = INTENT_SCHEMA if "intent" in context else SCHEMA
+    packet = dict(schema=schema, context=deepcopy(context), sources=[pin(directory[s]) for s in sorted(selected)],
                   records=[])
     validate(packet, directory)
     return packet
@@ -122,11 +147,14 @@ def start(context, selected, directory):
 
 def validate(packet, directory):
     fields(packet, ("schema", "context", "sources", "records"))
-    require(packet["schema"] == SCHEMA, "Unknown review version")
+    require(packet["schema"] in (SCHEMA, INTENT_SCHEMA), "Unknown review version")
     ctx = packet["context"]
-    fields(ctx, CONTEXT)
+    with_intent = packet["schema"] == INTENT_SCHEMA
+    fields(ctx, (*CONTEXT, "intent") if with_intent else CONTEXT)
     input_names(ctx, CONTEXT)
     day(ctx["actionDate"])
+    if with_intent:
+        validate_intent(ctx["intent"], ctx["actionDate"])
     require(isinstance(packet["sources"], list) and packet["sources"], "No selected sources")
     selected = {}
     for entry in packet["sources"]:
@@ -146,6 +174,8 @@ def validate(packet, directory):
         require(r["key"] in keys and r["lane"] in ("scope", "evidence"), "Unknown check or lane")
         require(r["state"] in STATES and re.fullmatch(r"[0-9a-f]{64}", r["scope"]), "Invalid binding or state")
         day(r["recorded"])
+        if with_intent:
+            require(r["recorded"] >= ctx["intent"]["declaredOn"], "Review predates intent")
         input_names(r, ("entity", "site", "period", "ref", "reviewer"))
         encoded = canonical(r)
         require(encoded not in seen, "Duplicate assertion")
@@ -155,7 +185,10 @@ def validate(packet, directory):
 
 def binding(ctx, src, key, lane):
     # Lean distinguishes entity, site and period errors. The digest binds the rest.
-    scope = [SCHEMA, pin(src), ctx["proposal"], ctx["actionDate"], key, lane]
+    schema = INTENT_SCHEMA if "intent" in ctx else SCHEMA
+    scope = [schema, pin(src), ctx["proposal"], ctx["actionDate"], key, lane]
+    if "intent" in ctx:
+        scope.append(digest(canonical(ctx["intent"])))
     return {**{k: ctx[k] for k in ("entity", "site", "period")}, "scope": digest(canonical(scope))}
 
 
@@ -191,6 +224,8 @@ def review(packet, directory, cutoff):
     require(day(cutoff) >= SNAPSHOT, "This research catalog was assembled on 2026-12-14. Use a later or equal cutoff.")
     checks = review_checks(sources)
     ctx = packet["context"]
+    if "intent" in ctx:
+        require(cutoff >= ctx["intent"]["declaredOn"], "Cutoff predates intent")
     streams = defaultdict(list)
     visible = []
     for row in packet["records"]:
@@ -234,15 +269,20 @@ def review(packet, directory, cutoff):
                              question=prompt["question"], scopeReview=scope, evidenceReview=evidence,
                              nextStep=next_step))
     require({f["ruleId"] for f in findings} == checks.keys(), "Incomplete evaluation")
-    return dict(schema="wse-source-result/1", catalogDate=SNAPSHOT, context=ctx, cutoff=cutoff,
-                sources=[{**pin(s), **{k: v for k, v in s.items() if k != "checks"}}
-                         for s in sources.values()], coverageGaps=manual, findings=findings,
-                counts=Counter(f["evaluation"] for f in findings), executionAuthorized=permission,
-                excludedLater=len(packet["records"]) - len(visible),
-                visiblePacketSha256=digest(canonical({**packet, "records": visible})),
-                execution={**resolver, **execution},
-                limits=["Selected evidence questions only. Applicability and records are reviewer inputs.",
-                        "僅審查所選佐證問題。適用性與紀錄由審查者提供。"])
+    report = dict(schema="wse-source-result/1", catalogDate=SNAPSHOT, context=ctx, cutoff=cutoff,
+                  sources=[{**pin(s), **{k: v for k, v in s.items() if k != "checks"}}
+                           for s in sources.values()], coverageGaps=manual, findings=findings,
+                  counts=Counter(f["evaluation"] for f in findings), executionAuthorized=permission,
+                  excludedLater=len(packet["records"]) - len(visible),
+                  visiblePacketSha256=digest(canonical({**packet, "records": visible})),
+                  execution={**resolver, **execution},
+                  limits=["Selected evidence questions only. Applicability and records are reviewer inputs.",
+                          "僅審查所選佐證問題。適用性與紀錄由審查者提供。"])
+    if "intent" in ctx:
+        from .atlas_intent import brief
+        report["schema"] = "wse-source-result/2"
+        report["decisionBrief"] = brief(report)
+    return report
 
 
 def assess(packet, directory, cutoff, compare_from=None):
@@ -279,7 +319,9 @@ def dispatch(argv):
     p = commands.add_parser("start", help="Create a review without any positive assumptions")
     for key in CONTEXT:
         p.add_argument("--action-date" if key == "actionDate" else "--" + key, dest=key, required=True)
+    p.add_argument("--intent", help="Local JSON file describing the sponsor's intent and dependencies")
     selection = p.add_mutually_exclusive_group(required=True)
+    selection.add_argument("--task", action="append", help="Select a task's sources. Repeat to combine tasks.")
     selection.add_argument("--source", action="append")
     selection.add_argument("--domain")
     selection.add_argument("--all", action="store_true")
@@ -318,8 +360,17 @@ def dispatch(argv):
                             and (not args.region or s["region"].casefold() == args.region.casefold())
                             and (not args.checkable or s.get("checks"))), args.terms))
     if args.command == "start":
-        selected = args.source or [sid for sid, src in directory.items() if args.all or args.domain == src["domain"]]
-        return start({key: getattr(args, key) for key in CONTEXT}, selected, directory)
+        if args.task is not None:
+            from .atlas_browser import TASKS
+            require(all(t in TASKS for t in args.task), "Choose a task from docs/standards/tasks.md")
+            selected = sorted({sid for t in args.task for sid in TASKS[t]["ids"]})
+        else:
+            selected = args.source or [sid for sid, src in directory.items()
+                                       if args.all or args.domain == src["domain"]]
+        context = {key: getattr(args, key) for key in CONTEXT}
+        if args.intent is not None:
+            context["intent"] = load(args.intent)
+        return start(context, selected, directory)
     packet = decode_json(sys.stdin.read()) if args.packet == "-" else load(args.packet)
     if args.command == "worksheet":
         from .atlas_sheet import worksheet

@@ -1,0 +1,100 @@
+{
+  "version": "wse-source-receipts/1",
+  "observed": "2026-12-14",
+  "method": "HTTPS GET with redirects and certificate verification. SHA-256 covers the received body. The FATF recheck supplements the original institutional receipt.",
+  "rights": [
+    "Public pages and guidance summaries. WSE supplies its own review questions. No personal, registry or bank account data collected."
+  ],
+  "observations": [
+    {
+      "url": "https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-1-data-who-is-who",
+      "status": 200,
+      "bytes": 213657,
+      "sha256": "92fc96f0db22624971f0063e780599203c354925331562877aa83f88cf207a1d",
+      "retrieved": "2026-12-14T06:38:14+00:00",
+      "type": "text/html; charset=UTF-8",
+      "effective": "https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-1-data-who-is-who",
+      "sourceIds": [
+        "gleif-level-1"
+      ],
+      "basis": "GLEIF public overview of legal entity identification, registered address, country of formation and update dates.",
+      "edition": "Level 1 overview · observed 2026-12-14",
+      "locator": "Level 1 Data · minimum reference data for each LEI"
+    },
+    {
+      "url": "https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-2-data-who-owns-whom",
+      "status": 200,
+      "bytes": 215710,
+      "sha256": "0024edbdcd25ba6f4f620f1b044742a839ac7f09fc02305979e196cbbfe66004",
+      "retrieved": "2026-12-14T06:38:14+00:00",
+      "type": "text/html; charset=UTF-8",
+      "effective": "https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-2-data-who-owns-whom",
+      "sourceIds": [
+        "gleif-level-2"
+      ],
+      "basis": "GLEIF public overview of direct and ultimate accounting consolidating parents and links to reporting formats.",
+      "edition": "Level 2 overview · observed 2026-12-14",
+      "locator": "Level 2 Data · parent relationships and reporting exceptions"
+    },
+    {
+      "url": "https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Guidance-Beneficial-Ownership-Transparency-Legal-Arrangements.html",
+      "status": 200,
+      "bytes": 138009,
+      "sha256": "12c3b7760803c486c2a8d53c84536b86fb3d2c1eb48c2ba725ff072d8e6566c7",
+      "retrieved": "2026-12-14T06:38:12+00:00",
+      "type": "text/html;charset=utf-8",
+      "effective": "https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Guidance-Beneficial-Ownership-Transparency-Legal-Arrangements.html",
+      "sourceIds": [
+        "fatf-legal-arrangements"
+      ],
+      "basis": "Public summary of FATF guidance for implementation of Recommendation 25.",
+      "edition": "11 March 2024 · Recommendation 25 guidance",
+      "locator": "FATF publication summary · express trusts, similar legal arrangements and international cooperation"
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/43",
+      "status": 200,
+      "bytes": 41261,
+      "sha256": "36ffea50a86411d22251039c292d63ac60a4fd51133df5932607cf69fdc89787",
+      "retrieved": "2026-12-14T06:38:12+00:00",
+      "type": "text/html;charset=utf-8",
+      "effective": "https://www.legislation.gov.uk/ukpga/2006/46/section/43",
+      "sourceIds": [
+        "uk-companies-act-43"
+      ],
+      "basis": "UK legislation, revised section 43 on company contracts and formalities.",
+      "edition": "2006 c. 46 · revised provision observed 2026-12-14",
+      "locator": "Companies Act 2006 · section 43(1)–(2)"
+    },
+    {
+      "url": "https://www.fbi.gov/how-we-can-help-you/common-frauds-and-scams/business-email-compromise",
+      "status": 200,
+      "bytes": 53776,
+      "sha256": "1d01ea24a476745c3d8cf6488ace471b2b4def424d3d4692a1931cb2818919de",
+      "retrieved": "2026-12-14T06:39:03+00:00",
+      "type": "text/html;charset=utf-8",
+      "effective": "https://www.fbi.gov/how-we-can-help-you/common-frauds-and-scams/business-email-compromise",
+      "sourceIds": [
+        "fbi-bec"
+      ],
+      "basis": "FBI public fraud prevention guidance on independently sourced phone numbers and changes to payment instructions.",
+      "edition": "Protect yourself · observed 2026-12-14",
+      "locator": "Business Email Compromise · Protect yourself"
+    }
+  ],
+  "institutionalScopeRechecks": [
+    {
+      "url": "https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Guidance-Beneficial-Ownership-Legal-Persons.html",
+      "status": 200,
+      "bytes": 138660,
+      "sha256": "93565d8ec00ae21b32d625adde1335fdde40c104aab8c87aa8a218c9381124f7",
+      "retrieved": "2026-12-14T06:39:03+00:00",
+      "type": "text/html;charset=utf-8",
+      "effective": "https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Guidance-Beneficial-Ownership-Legal-Persons.html",
+      "sourceIds": [
+        "fatf-legal-persons"
+      ],
+      "basis": "FATF public summary of Recommendation 24 guidance on foreign companies and multiple information sources."
+    }
+  ]
+}

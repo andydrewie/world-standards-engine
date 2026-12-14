@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（4）](#checks) · [Reference only · 僅供查閱（13）](#references) · [Registered rules · 已登錄規則（1）](#rules)
+[Evidence checks · 可查核來源（7）](#checks) · [Reference only · 僅供查閱（11）](#references) · [Registered rules · 已登錄規則（1）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -14,13 +14,20 @@ Open a title for the source or an ID for the WSE record. Confirm the applicable 
 
 Expand a source to see the evidence to request. Each question depends on a reviewed scope.<br>展開各來源查看應備佐證。每項查核均須先審查適用範圍。
 
+<details>
+<summary>Jump to a source · 快速查找</summary>
+
+[CPS 230](#wse-digital-cps-230) · [BCBS operational resilience](#wse-bcbs-operational-resilience) · [FAA aviation safety management](#wse-aviation-sms) · [ISO 22301](#wse-iso-22301-2019) · [Preference C01](#wse-wse-whole-life-cost) · [Preference C02](#wse-wse-buyer-trust) · [Preference C08](#wse-wse-change-readiness)
+
+</details>
+
 <a name="wse-digital-cps-230"></a>
 
 ### [CPS 230](https://handbook.apra.gov.au/standard/cps-230) · Operational Risk Management
 
 **Which critical operations rely on this service provider?**<br>哪些關鍵營運項目仰賴該服務供應商？
 
-APRA · Standard / 準則與標準 · Australia · APRA handbook · 1 July 2026<br>[`digital-cps-230`](../../catalog/atlas/digital.json#L895) · Critical operations and material service providers
+APRA · Standard / 準則與標準 · Australia · APRA handbook · 1 July 2026<br>[`digital-cps-230`](../../catalog/atlas/digital.json#L1115) · Critical operations and material service providers
 
 **Limit · 界線** Check regulated entity status, commencement and materiality for this arrangement.
 
@@ -28,6 +35,63 @@ APRA · Standard / 準則與標準 · Australia · APRA handbook · 1 July 2026<
 <summary>Evidence checks · 佐證查核（1）</summary>
 
 - **Does the register include this provider assessed as material?**<br>名冊是否包含已評定為重大的這家服務供應商？<br>Evidence · 佐證 — Provide the material provider register entry for this legal entity.<br>提供該法人在重大服務供應商名冊中的登錄項目。<br>`digital-cps-230.service-register` · Material service providers
+
+</details>
+
+<a name="wse-bcbs-operational-resilience"></a>
+
+### [BCBS operational resilience](https://www.bis.org/bcbs/publ/d516.htm) · Principles for operational resilience
+
+**Which external dependency could interrupt a critical banking operation?**<br>哪項外部依賴可能中斷關鍵銀行作業？
+
+BCBS · Guidance / 指引 · Global · 31 March 2021<br>[`bcbs-operational-resilience`](../../catalog/atlas/institutional.json#L2199) · Mapping interconnections and interdependencies
+
+**Limit · 界線** Check the bank’s approved tolerance and domestic supervisory rules.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the critical operation map show which external and intragroup services rely on the same underlying provider?**<br>關鍵作業的依賴關係圖是否標明哪些外部及集團內服務依賴同一家底層供應商？<br>Evidence · 佐證 — Map of people, systems, information, facilities and providers for the operation, with shared dependencies identified<br>該作業的人員、系統、資訊、設施及供應商關係圖，並標示共同依賴項目<br>`bcbs-operational-resilience.shared-dependencies` · Principle 4 · paragraphs 28–30 · mapping interconnections and interdependencies
+
+- **Can the bank switch providers within its disruption tolerance if the primary provider fails?**<br>主要供應商中斷服務時，銀行能否在可容忍的中斷範圍內切換供應商？<br>Evidence · 佐證 — Approved tolerance, alternate provider assessment, continuity exercise results and exit plan<br>已核准的中斷容忍度、替代供應商評估、營運持續演練結果與退場計畫<br>`bcbs-operational-resilience.substitution` · Principle 5 · paragraphs 31–32 · third-party dependency management
+
+</details>
+
+<a name="wse-aviation-sms"></a>
+
+### [FAA aviation safety management](https://www.faa.gov/about/initiatives/sms/explained/components) · Safety Management System · The Four SMS Functional Components
+
+**How will the operator know whether a new ground handling procedure controls the hazards it identified?**<br>營運者如何確認新的地勤程序能控制已辨識的危害？
+
+FAA · Guidance / 指引 · US · FAA overview updated 11 September 2024<br>[`aviation-sms`](../../catalog/atlas/sector.json#L134) · The Four SMS Functional Components · Safety Risk Management and Safety Assurance
+
+**Limit · 界線** The FAA explanation describes a safety management approach. Determine applicable operator obligations, authorizations and approval requirements separately.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does each identified ground handling hazard have an assessed risk and a corresponding control?**<br>每一項已辨識的地勤危害是否都有風險評估及相應的管制措施？<br>Evidence · 佐證 — Procedure revision, hazard register and risk control decisions for the affected operation<br>受影響作業的程序版本、危害清冊及風險管制決策紀錄<br>`aviation-sms.hazard-controls` · Safety Risk Management · system description, hazards and risk controls
+
+- **Has the operator checked whether the controls remain effective in service?**<br>營運者是否已確認這些管制措施在實際作業中持續有效？<br>Evidence · 佐證 — Dated audit observations or employee reports and a review of each control’s performance<br>附日期的稽核觀察或員工通報，以及各項管制措施的成效審查<br>`aviation-sms.control-assurance` · Safety Assurance · information acquisition, data analysis and system assessment
+
+</details>
+
+<a name="wse-iso-22301-2019"></a>
+
+### [ISO 22301](https://www.evs.ee/en/iso-22301-2019) · Security and resilience — Business continuity management systems — Requirements
+
+**Does the continuity plan cover loss of this production site?**<br>營運持續計畫是否涵蓋此生產據點停擺的情況？
+
+ISO · Standard / 準則與標準 · Global · 2019<br>[`iso-22301-2019`](../../catalog/atlas/industry.json#L796) · EVS · General information and Scope · ISO 22301:2019
+
+**Limit · 界線** WSE evidence questions based on the public EVS scope only. Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Has the team defined the minimum service it must maintain if this site stops operating?**<br>團隊是否已訂明該據點停擺時須維持的最低服務水準？<br>Evidence · 佐證 — Identify the affected delivery commitments, agreed minimum capacity and duration it must be sustained.<br>列出受影響的交付承諾、議定的最低產能及須維持的時間。<br>`iso-22301-2019.capacity` · EVS Scope · continued delivery during a disruption
+
+- **Has the fallback arrangement demonstrated that it can sustain the required delivery level?**<br>備援方案是否已證明能維持所需的交付水準？<br>Evidence · 佐證 — Compare a dated exercise or incident record with the target capacity and duration. Identify any shared dependencies with the unavailable site.<br>將演練或事件紀錄中的日期、實際產能及持續時間與目標核對，列出備援方案與停擺據點共同依賴的資源。<br>`iso-22301-2019.recovery` · EVS Scope · disruption response and recovery
 
 </details>
 
@@ -95,19 +159,9 @@ These questions guide investigation. No WSE evidence check is attached.<br>以�
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[BCBS operational resilience](#wse-bcbs-operational-resilience) · [CER Directive](#wse-eu-cer) · [SR 23-4](#wse-frb-sr-23-4) · [ISO 22301](#wse-iso-22301-2019) · [ISO 22313](#wse-iso-22313-2020) · [ISO 22316](#wse-iso-22316-2017) · [ISO 22320](#wse-iso-22320-2018) · [ISO 22398](#wse-iso-22398-2013) · [ISO 28000](#wse-iso-28000-2022) · [ISO/TS 22317](#wse-iso-ts-22317-2021) · [ISO/TS 22318](#wse-iso-ts-22318-2021) · [ISO/IEC 27031](#wse-digital-iso-iec-27031) · [NIST SP 800-61](#wse-digital-nist-800-61)
+[CER Directive](#wse-eu-cer) · [SR 23-4](#wse-frb-sr-23-4) · [ISO 22313](#wse-iso-22313-2020) · [ISO 22316](#wse-iso-22316-2017) · [ISO 22320](#wse-iso-22320-2018) · [ISO 22398](#wse-iso-22398-2013) · [ISO 28000](#wse-iso-28000-2022) · [ISO/TS 22317](#wse-iso-ts-22317-2021) · [ISO/TS 22318](#wse-iso-ts-22318-2021) · [ISO/IEC 27031](#wse-digital-iso-iec-27031) · [NIST SP 800-61](#wse-digital-nist-800-61)
 
 </details>
-
-<a name="wse-bcbs-operational-resilience"></a>
-
-### [BCBS operational resilience](https://www.bis.org/bcbs/publ/d516.htm) · Principles for operational resilience
-
-**Which external dependency could interrupt a critical banking operation?**<br>哪項外部依賴可能中斷關鍵銀行作業？
-
-BCBS · Guidance / 指引 · Global · 31 March 2021<br>[`bcbs-operational-resilience`](../../catalog/atlas/institutional.json#L2173) · Mapping interconnections and interdependencies
-
-**Limit · 界線** Check the bank’s approved tolerance and domestic supervisory rules.
 
 <a name="wse-eu-cer"></a>
 
@@ -125,19 +179,9 @@ European Parliament and Council of the European Union · Law / 法規 · EU · D
 
 **Can the bank maintain this service if its vendor exits?**<br>供應商退出時銀行能否維持這項服務？
 
-Federal Reserve, FDIC and OCC · Guidance / 指引 · US · 7 June 2023<br>[`frb-sr-23-4`](../../catalog/atlas/institutional.json#L2207) · Risk management across the third-party relationship life cycle
+Federal Reserve, FDIC and OCC · Guidance / 指引 · US · 7 June 2023<br>[`frb-sr-23-4`](../../catalog/atlas/institutional.json#L2259) · Risk management across the third-party relationship life cycle
 
 **Limit · 界線** Scope to the regulated banking organization, service criticality and supervisory guidance in force.
-
-<a name="wse-iso-22301-2019"></a>
-
-### [ISO 22301](https://www.evs.ee/en/iso-22301-2019) · Security and resilience — Business continuity management systems — Requirements
-
-**Does the continuity plan cover loss of this production site?**<br>營運持續計畫是否涵蓋此生產據點停擺的情況？
-
-ISO · Standard / 準則與標準 · Global · 2019<br>[`iso-22301-2019`](../../catalog/atlas/industry.json#L744) · EVS · General information and Scope · ISO 22301:2019
-
-**Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
 <a name="wse-iso-22313-2020"></a>
 
@@ -145,7 +189,7 @@ ISO · Standard / 準則與標準 · Global · 2019<br>[`iso-22301-2019`](../../
 
 **How did the team apply continuity guidance to the proposed backup operation?**<br>團隊如何將營運持續指引應用於備援作業？
 
-ISO · Standard / 準則與標準 · Global · 2020<br>[`iso-22313-2020`](../../catalog/atlas/industry.json#L761) · EVS · General information and Scope · ISO 22313:2020
+ISO · Standard / 準則與標準 · Global · 2020<br>[`iso-22313-2020`](../../catalog/atlas/industry.json#L839) · EVS · General information and Scope · ISO 22313:2020
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -155,7 +199,7 @@ ISO · Standard / 準則與標準 · Global · 2020<br>[`iso-22313-2020`](../../
 
 **Which capabilities let the organisation adapt to a sustained supply shock?**<br>哪些組織能力足以因應長期供應衝擊？
 
-ISO · Standard / 準則與標準 · Global · 2017<br>[`iso-22316-2017`](../../catalog/atlas/industry.json#L778) · EVS · General information and Scope · ISO 22316:2017
+ISO · Standard / 準則與標準 · Global · 2017<br>[`iso-22316-2017`](../../catalog/atlas/industry.json#L856) · EVS · General information and Scope · ISO 22316:2017
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -165,7 +209,7 @@ ISO · Standard / 準則與標準 · Global · 2017<br>[`iso-22316-2017`](../../
 
 **Who coordinates the incident response across facilities?**<br>誰負責跨廠區協調事故應變？
 
-ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-22320-2018`](../../catalog/atlas/industry.json#L795) · EVS · General information and Scope · ISO 22320:2018
+ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-22320-2018`](../../catalog/atlas/industry.json#L873) · EVS · General information and Scope · ISO 22320:2018
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -175,7 +219,7 @@ ISO · Standard / 準則與標準 · Global · 2018<br>[`iso-22320-2018`](../../
 
 **When was this recovery plan last exercised under realistic constraints?**<br>上次依實際限制演練此復原計畫是何時？
 
-ISO · Standard / 準則與標準 · Global · 2013<br>[`iso-22398-2013`](../../catalog/atlas/industry.json#L846) · EVS · General information and Scope · ISO 22398:2013
+ISO · Standard / 準則與標準 · Global · 2013<br>[`iso-22398-2013`](../../catalog/atlas/industry.json#L924) · EVS · General information and Scope · ISO 22398:2013
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -185,7 +229,7 @@ ISO · Standard / 準則與標準 · Global · 2013<br>[`iso-22398-2013`](../../
 
 **Which supply chain security controls cover the alternative route?**<br>哪些供應鏈安全管制措施涵蓋替代運輸路線？
 
-ISO · Standard / 準則與標準 · Global · 2022<br>[`iso-28000-2022`](../../catalog/atlas/industry.json#L693) · EVS · General information and Scope · ISO 28000:2022
+ISO · Standard / 準則與標準 · Global · 2022<br>[`iso-28000-2022`](../../catalog/atlas/industry.json#L719) · EVS · General information and Scope · ISO 28000:2022
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -195,7 +239,7 @@ ISO · Standard / 準則與標準 · Global · 2022<br>[`iso-28000-2022`](../../
 
 **When would this outage cause unacceptable business impacts?**<br>此項中斷持續多久將造成難以承受的營運衝擊？
 
-ISO · Standard / 準則與標準 · Global · 2021<br>[`iso-ts-22317-2021`](../../catalog/atlas/industry.json#L829) · EVS · General information and Scope · ISO/TS 22317:2021
+ISO · Standard / 準則與標準 · Global · 2021<br>[`iso-ts-22317-2021`](../../catalog/atlas/industry.json#L907) · EVS · General information and Scope · ISO/TS 22317:2021
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -205,7 +249,7 @@ ISO · Standard / 準則與標準 · Global · 2021<br>[`iso-ts-22317-2021`](../
 
 **Can the nominated backup supplier recover within the required window?**<br>指定備援供應商能否在所需期限內復原？
 
-ISO · Standard / 準則與標準 · Global · 2021<br>[`iso-ts-22318-2021`](../../catalog/atlas/industry.json#L863) · EVS · General information and Scope · ISO/TS 22318:2021
+ISO · Standard / 準則與標準 · Global · 2021<br>[`iso-ts-22318-2021`](../../catalog/atlas/industry.json#L941) · EVS · General information and Scope · ISO/TS 22318:2021
 
 **Limit · 界線** Check the licensed edition, amendments and transition terms before using the standard. EVS catalogue dates do not determine contract effect.
 
@@ -215,7 +259,7 @@ ISO · Standard / 準則與標準 · Global · 2021<br>[`iso-ts-22318-2021`](../
 
 **Has recovery of the critical application been exercised?**<br>關鍵應用程式是否做過復原演練？
 
-ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 1(1), 2021<br>[`digital-iso-iec-27031`](../../catalog/atlas/digital.json#L558) · Committee journal, search 27031
+ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 1(1), 2021<br>[`digital-iso-iec-27031`](../../catalog/atlas/digital.json#L596) · Committee journal, search 27031
 
 **Limit · 界線** Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses.
 
@@ -225,7 +269,7 @@ ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 1(
 
 **Who owns recovery after an incident at the outsourced service?**<br>委外服務發生事故後由誰負責復原？
 
-NIST · Guidance / 指引 · US · Rev. 3<br>[`digital-nist-800-61`](../../catalog/atlas/digital.json#L210) · Abstract, CSF 2.0 Community Profile
+NIST · Guidance / 指引 · US · Rev. 3<br>[`digital-nist-800-61`](../../catalog/atlas/digital.json#L248) · Abstract, CSF 2.0 Community Profile
 
 **Limit · 界線** Reporting deadlines depend on the governing regime and contract.
 

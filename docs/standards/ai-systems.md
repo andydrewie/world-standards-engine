@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（2）](#checks) · [Reference only · 僅供查閱（6）](#references) · [Registered rules · 已登錄規則（0）](#rules)
+[Evidence checks · 可查核來源（3）](#checks) · [Reference only · 僅供查閱（6）](#references) · [Registered rules · 已登錄規則（0）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -37,13 +37,34 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 </details>
 
+<a name="wse-iso-iec-42001-2023"></a>
+
+### [ISO/IEC 42001:2023](https://www.evs.ee/en/iso-iec-42001-2023) · Information technology — Artificial intelligence — Management system
+
+**What may this AI system do for the organization, and who reviews changes to its use?**<br>組織允許這套 AI 系統執行哪些工作？誰審查用途變更？
+
+ISO/IEC · Standard / 準則與標準 · Global · 2023<br>[`iso-iec-42001-2023`](../../catalog/atlas/purpose.json#L60) · EVS · General information and Scope · ISO/IEC 42001:2023
+
+**Limit · 界線** WSE questions based on the public EVS scope for the 2023 edition. The separate digital-iso-iec-42001 entry is a committee journal reference. Verify the licensed edition and amendments. These answers establish neither product safety nor certification.
+
+<details>
+<summary>Evidence checks · 佐證查核（3）</summary>
+
+- **Does the management system cover the proposed use of this AI service?**<br>管理系統的範圍是否涵蓋這項 AI 服務的擬議用途？<br>Evidence · 佐證 — Match the service and intended task to the scope statement. Identify whether the organization develops, supplies or uses the system.<br>將服務和預定工作與範圍聲明核對，指明組織是系統的開發者、提供者或使用者。<br>`iso-iec-42001-2023.use` · EVS Scope · AI products, services and organizational objectives
+
+- **Has someone taken responsibility for reviewing effects on people affected by this use?**<br>是否已指定人員檢視這項用途對相關人員的影響？<br>Evidence · 佐證 — Identify the reviewer, the groups they considered and any unresolved concerns about the proposed use.<br>列明審查人、納入考量的群體，以及對擬議用途尚未釐清的疑慮。<br>`iso-iec-42001-2023.oversight` · EVS Scope · responsible use and interested parties
+
+- **Will a change in the system’s role trigger a fresh review?**<br>系統的職責改變時，是否會重新審查？<br>Evidence · 佐證 — Show the change procedure and the review needed before moving from advice to action.<br>提供變更程序，說明從提出建議改為執行行動前，須完成哪些審查。<br>`iso-iec-42001-2023.change` · EVS Scope · maintaining and improving the AI management system
+
+</details>
+
 <a name="wse-digital-nist-ai-rmf"></a>
 
 ### [NIST AI RMF](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/) · AI Risk Management Framework
 
 **What supports deploying this model for this use and population?**<br>哪些證據支持將這個模型用於指定用途與族群？
 
-NIST · Framework / 架構 · US · 1.0 · 2023<br>[`digital-nist-ai-rmf`](../../catalog/atlas/digital.json#L321) · Core, GOVERN 1.6, MAP 1.1, MEASURE 2.5 and MANAGE 2.4
+NIST · Framework / 架構 · US · 1.0 · 2023<br>[`digital-nist-ai-rmf`](../../catalog/atlas/digital.json#L359) · Core, GOVERN 1.6, MAP 1.1, MEASURE 2.5 and MANAGE 2.4
 
 **Limit · 界線** Voluntary outcomes require deployment-specific interpretation and human judgment.
 
@@ -79,7 +100,7 @@ These questions guide investigation. No WSE evidence check is attached.<br>以�
 
 **Which AI services are inside the declared management boundary?**<br>哪些人工智慧服務納入聲明的管理範圍？
 
-ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 4(2), June 2024<br>[`digital-iso-iec-42001`](../../catalog/atlas/digital.json#L728) · Committee journal, search 42001
+ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 4(2), June 2024<br>[`digital-iso-iec-42001`](../../catalog/atlas/digital.json#L766) · Committee journal, search 42001
 
 **Limit · 界線** Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses.
 
@@ -89,7 +110,7 @@ ISO/IEC · Standard / 準則與標準 · Global · Reference in SC 27 Journal 4(
 
 **Which evaluations cover plausible but false model outputs?**<br>哪些評估涵蓋看似可信卻錯誤的模型輸出？
 
-NIST · Guidance / 指引 · US · 2024<br>[`digital-nist-ai-600-1`](../../catalog/atlas/digital.json#L388) · Abstract, generative AI risk management
+NIST · Guidance / 指引 · US · 2024<br>[`digital-nist-ai-600-1`](../../catalog/atlas/digital.json#L426) · Abstract, generative AI risk management
 
 **Limit · 界線** Select risks by use context. No universal accuracy threshold follows.
 
@@ -99,7 +120,7 @@ NIST · Guidance / 指引 · US · 2024<br>[`digital-nist-ai-600-1`](../../catal
 
 **Which supplier evidence covers the selected foundation model release?**<br>哪些供應商證據涵蓋選用的基礎模型版本？
 
-NIST · Guidance / 指引 · US · 2024<br>[`digital-nist-800-218a`](../../catalog/atlas/digital.json#L304) · Abstract, model producers and acquirers
+NIST · Guidance / 指引 · US · 2024<br>[`digital-nist-800-218a`](../../catalog/atlas/digital.json#L342) · Abstract, model producers and acquirers
 
 **Limit · 界線** Select the organization’s role and applicable SSDF practices.
 
@@ -109,7 +130,7 @@ NIST · Guidance / 指引 · US · 2024<br>[`digital-nist-800-218a`](../../catal
 
 **Who is accountable for the effects of this deployment?**<br>誰對此部署造成的影響負責？
 
-OECD · Guidance / 指引 · Global · Updated 2024<br>[`digital-oecd-ai`](../../catalog/atlas/digital.json#L1286) · Accountability and transparency
+OECD · Guidance / 指引 · Global · Updated 2024<br>[`digital-oecd-ai`](../../catalog/atlas/digital.json#L1532) · Accountability and transparency
 
 **Limit · 界線** High-level principles require local implementation decisions.
 
@@ -119,7 +140,7 @@ OECD · Guidance / 指引 · Global · Updated 2024<br>[`digital-oecd-ai`](../..
 
 **Which decisions need a human reviewer in the proposed AI workflow?**<br>擬議的人工智慧流程中哪些決定需要人工覆核？
 
-PDPC · Framework / 架構 · Singapore · PDPC framework resources<br>[`digital-sg-model-ai`](../../catalog/atlas/digital.json#L1320) · Model AI Governance Framework
+PDPC · Framework / 架構 · Singapore · PDPC framework resources<br>[`digital-sg-model-ai`](../../catalog/atlas/digital.json#L1566) · Model AI Governance Framework
 
 **Limit · 界線** Select the relevant edition and use case. Governance guidance confers no approval.
 
@@ -129,7 +150,7 @@ PDPC · Framework / 架構 · Singapore · PDPC framework resources<br>[`digital
 
 **Which affected groups participated in the impact review?**<br>哪些受影響群體參與了影響評估？
 
-UNESCO · Guidance / 指引 · Global · 2021<br>[`digital-unesco-ai`](../../catalog/atlas/digital.json#L1303) · Policy action areas
+UNESCO · Guidance / 指引 · Global · 2021<br>[`digital-unesco-ai`](../../catalog/atlas/digital.json#L1549) · Policy action areas
 
 **Limit · 界線** A recommendation requires contextual interpretation. Confirm applicable law separately.
 

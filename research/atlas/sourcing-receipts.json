@@ -1,0 +1,90 @@
+{
+  "version": "wse-source-receipts/1",
+  "observed": "2026-12-14",
+  "method": "HTTPS GET with redirects and certificate verification. SHA-256 covers the received body. Public scope and publication metadata informed the WSE review questions. Rechecks supplement the original catalog receipts.",
+  "rights": [
+    "Public metadata and scope only. No licensed clauses or page bodies reproduced. WSE supplies its own evidence questions."
+  ],
+  "observations": [
+    {
+      "url": "https://www.evs.ee/en/iso-iec-27036-3-2023",
+      "status": 200,
+      "bytes": 100379,
+      "sha256": "27a751125590fe341655c55794b37275738cec5aed4fc0b7bb5235f654ad9e97",
+      "retrieved": "2026-12-14T06:33:16+00:00",
+      "type": "text/html; charset=utf-8",
+      "effective": "https://www.evs.ee/en/iso-iec-27036-3-2023",
+      "sourceIds": [
+        "iso-iec-27036-3-2023"
+      ],
+      "basis": "EVS public metadata for ISO/IEC 27036-3:2023, edition and scope only.",
+      "edition": "ISO/IEC 27036-3:2023",
+      "locator": "EVS · General information and Scope · ISO/IEC 27036-3:2023"
+    },
+    {
+      "url": "https://www.evs.ee/en/iso-iec-27036-4-2016",
+      "status": 200,
+      "bytes": 99367,
+      "sha256": "47b89b85ffe0cfb1e681da4720b5877ab3e9759d1b1d02c4d94b03e2f9b40125",
+      "retrieved": "2026-12-14T06:33:16+00:00",
+      "type": "text/html; charset=utf-8",
+      "effective": "https://www.evs.ee/en/iso-iec-27036-4-2016",
+      "sourceIds": [
+        "iso-iec-27036-4-2016"
+      ],
+      "basis": "EVS public metadata for ISO/IEC 27036-4:2016, edition and scope only.",
+      "edition": "ISO/IEC 27036-4:2016",
+      "locator": "EVS · General information and Scope · ISO/IEC 27036-4:2016"
+    }
+  ],
+  "digitalScopeRechecks": [
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final",
+      "status": 200,
+      "bytes": 48557,
+      "sha256": "d2fdd87e2f4e881104d9230da7a245d9acdcaecc3a12ab9a46d69e90fff3b993",
+      "retrieved": "2026-12-14T06:33:15+00:00",
+      "type": "text/html; charset=utf-8",
+      "effective": "https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final",
+      "sourceIds": [
+        "digital-nist-800-161"
+      ],
+      "basis": "NIST publication abstract on supply chain risk assessment and mitigation."
+    },
+    {
+      "url": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards",
+      "status": 200,
+      "bytes": 384364,
+      "sha256": "759670d5c998eb52b711d6f73ad0d6e71b197c1b23a6e1efa3c326a4272659e6",
+      "retrieved": "2026-12-14T06:33:15+00:00",
+      "type": "text/html;charset=UTF-8",
+      "effective": "https://www.isa.org/standards/isa-62443-series-of-standards",
+      "sourceIds": [
+        "digital-isa-62443-2-1",
+        "digital-isa-62443-2-3",
+        "digital-isa-62443-2-4",
+        "digital-isa-62443-3-2",
+        "digital-isa-62443-3-3",
+        "digital-isa-62443-4-1",
+        "digital-isa-62443-4-2"
+      ],
+      "basis": "ISA series catalog entry titles and descriptions only."
+    },
+    {
+      "url": "https://ref.gs1.org/standards/epcis/2.0.1/artefacts",
+      "status": 200,
+      "bytes": 9247,
+      "sha256": "0eb8e6323ceb80bff2ecf054d9c702b9b6eea4a2872d795c6d7b35ad17b8ac3c",
+      "retrieved": "2026-12-14T06:33:15+00:00",
+      "type": "text/html; charset=UTF-8",
+      "effective": "https://ref.gs1.org/standards/epcis/2.0.1/artefacts",
+      "sourceIds": [
+        "digital-gs1-epcis"
+      ],
+      "basis": "GS1 EPCIS 2.0.1 list of artifacts and specification editions."
+    }
+  ],
+  "limitations": [
+    "IPC-1782 uses the existing IPC revision table observation in industry-receipts.json. A follow-up request timed out. No licensed text reviewed."
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "version": "wse-sources/1",
+  "sources": [
+    {
+      "id": "imo-ism-code",
+      "name": "IMO ISM Code",
+      "title": "The International Safety Management (ISM) Code",
+      "issuer": "IMO",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "A.741(18) as amended · IMO overview observed 2026-12-14",
+      "domain": "facilities-local-operations",
+      "url": "https://www.imo.org/en/OurWork/HumanElement/Pages/ISMCode.aspx",
+      "locator": "IMO ISM Code overview · purpose, risk assessment and amendments under SOLAS chapter IX",
+      "question": [
+        "Can this vessel use the proposed cargo handling procedure safely?",
+        "這艘船能安全採用擬議的貨物裝卸程序嗎？"
+      ],
+      "limit": "Check the ship, voyage, flag administration, applicable SOLAS provisions and current code amendments. The IMO overview alone cannot determine coverage or certify a vessel.",
+      "checks": [
+        {
+          "id": "vessel-risks",
+          "locator": "ISM Code overview · risks to ships, personnel and the environment",
+          "question": [
+            "Does the risk assessment cover this vessel, crew and cargo operation, including pollution risks?",
+            "風險評估是否涵蓋本船、船員及這次裝卸作業的風險，包括污染風險？"
+          ],
+          "need": [
+            "Vessel identifier, handling procedure revision and operation-specific risk assessment",
+            "船舶識別資料、裝卸程序版本及本次作業的風險評估"
+          ]
+        },
+        {
+          "id": "safeguard-owners",
+          "locator": "ISM Code overview · safeguards and management ashore and at sea",
+          "question": [
+            "Have the ship and shore teams assigned responsibility for each safeguard before the procedure changes?",
+            "船方與岸上團隊是否在程序變更前，為每項防護措施指定負責人？"
+          ],
+          "need": [
+            "Revised procedure, safeguard list and handover record naming shipboard and shore contacts",
+            "修訂後的程序、防護措施清單，以及載明船岸聯絡人的交接紀錄"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imo-maritime-cyber",
+      "name": "IMO maritime cyber risk",
+      "title": "Maritime cyber risk management in safety management systems",
+      "issuer": "IMO",
+      "kind": "guidance",
+      "region": "Global",
+      "edition": "MSC.428(98) and MSC-FAL.1/Circ.3/Rev.4 · IMO overview observed 2026-12-14",
+      "domain": "cybersecurity-ot",
+      "url": "https://www.imo.org/en/OurWork/Security/Pages/Cyber-security.aspx",
+      "locator": "IMO guidance · MSC-FAL.1/Circ.3/Rev.4 and resolution MSC.428(98)",
+      "question": [
+        "What happens to safe operations if the vessel loses its new digital service?",
+        "若船舶失去新導入的數位服務，如何維持作業安全？"
+      ],
+      "limit": "IMO describes recommendations and a resolution encouraging administrations to act. Check flag requirements and the applicable safety management system before treating a measure as mandatory.",
+      "checks": [
+        {
+          "id": "service-loss",
+          "locator": "Maritime cyber risk · risk assessment and communication",
+          "question": [
+            "Does the risk assessment identify the shipboard functions affected by a service outage?",
+            "風險評估是否列出服務中斷時受影響的船上功能？"
+          ],
+          "need": [
+            "Service dependency map, outage scenario and operational impact assessment for this vessel",
+            "本船的服務依賴關係圖、中斷情境與作業影響評估"
+          ]
+        },
+        {
+          "id": "safety-system",
+          "locator": "IMO guidance · MSC.428(98) and existing safety management systems",
+          "question": [
+            "Does the operator’s safety management system assign an owner and a fallback procedure for that outage?",
+            "營運者的安全管理系統是否為該中斷情境指定負責人並訂出備援程序？"
+          ],
+          "need": [
+            "Current safety management procedure, responsible officer and fallback exercise record",
+            "現行安全管理程序、負責人及備援演練紀錄"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "codex-cxc-1-haccp",
+      "name": "Codex CXC 1 · HACCP",
+      "title": "General Principles of Food Hygiene",
+      "issuer": "Codex Alimentarius Commission (FAO/WHO)",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "CXC 1-1969 · revised 2022 · FAO and WHO 2023 publication",
+      "domain": "product-safety-quality",
+      "url": "https://www.fao.org/3/cc6125en/cc6125en.pdf",
+      "locator": "HACCP · 19.4–19.5 process flow and 19.11.1 validation of the HACCP plan",
+      "question": [
+        "Does the HACCP plan still cover the product after a processing step moves to a supplier?",
+        "將一道加工程序委外後，原有的 HACCP 計畫是否仍涵蓋該產品？"
+      ],
+      "limit": "Check local adoption and buyer terms. The food safety team determines whether a change affects safety and requires revalidation. These questions do not release a batch.",
+      "checks": [
+        {
+          "id": "confirmed-flow",
+          "locator": "CXC 1-1969 · 19.4 and 19.5 · Steps 4 and 5",
+          "question": [
+            "Has someone familiar with the operation confirmed the revised process flow on site, including any rework?",
+            "熟悉作業的人員是否已到現場確認修訂後的製程流程圖，並納入所有重工作業？"
+          ],
+          "need": [
+            "Dated process flow diagram and on-site confirmation for the affected product and facility",
+            "受影響產品與廠區的製程流程圖及現場確認紀錄，均附日期"
+          ]
+        },
+        {
+          "id": "plan-review",
+          "locator": "CXC 1-1969 · 19.11.1 · validation after changes",
+          "question": [
+            "Has the HACCP team reviewed the change and completed any necessary revalidation?",
+            "HACCP 小組是否已審查這次變更，並完成必要的重新確效？"
+          ],
+          "need": [
+            "Change assessment, reasons for the revalidation decision and results where required",
+            "變更評估、是否重新確效的判斷依據及必要的確效結果"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aviation-sms",
+      "name": "FAA aviation safety management",
+      "title": "Safety Management System · The Four SMS Functional Components",
+      "issuer": "FAA",
+      "kind": "guidance",
+      "region": "US",
+      "edition": "FAA overview updated 11 September 2024",
+      "domain": "continuity-commercial-viability",
+      "url": "https://www.faa.gov/about/initiatives/sms/explained/components",
+      "locator": "The Four SMS Functional Components · Safety Risk Management and Safety Assurance",
+      "question": [
+        "How will the operator know whether a new ground handling procedure controls the hazards it identified?",
+        "營運者如何確認新的地勤程序能控制已辨識的危害？"
+      ],
+      "limit": "The FAA explanation describes a safety management approach. Determine applicable operator obligations, authorizations and approval requirements separately.",
+      "checks": [
+        {
+          "id": "hazard-controls",
+          "locator": "Safety Risk Management · system description, hazards and risk controls",
+          "question": [
+            "Does each identified ground handling hazard have an assessed risk and a corresponding control?",
+            "每一項已辨識的地勤危害是否都有風險評估及相應的管制措施？"
+          ],
+          "need": [
+            "Procedure revision, hazard register and risk control decisions for the affected operation",
+            "受影響作業的程序版本、危害清冊及風險管制決策紀錄"
+          ]
+        },
+        {
+          "id": "control-assurance",
+          "locator": "Safety Assurance · information acquisition, data analysis and system assessment",
+          "question": [
+            "Has the operator checked whether the controls remain effective in service?",
+            "營運者是否已確認這些管制措施在實際作業中持續有效？"
+          ],
+          "need": [
+            "Dated audit observations or employee reports and a review of each control’s performance",
+            "附日期的稽核觀察或員工通報，以及各項管制措施的成效審查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "process-safety-change",
+      "name": "OSHA process safety management",
+      "title": "Process safety management of highly hazardous chemicals",
+      "issuer": "OSHA",
+      "kind": "law",
+      "region": "US",
+      "edition": "29 CFR 1910.119 · OSHA text observed 2026-12-14",
+      "domain": "facilities-local-operations",
+      "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119",
+      "locator": "29 CFR 1910.119(a), (b) and (l) · Application, definitions and management of change",
+      "question": [
+        "What must the team review before changing equipment in a covered process?",
+        "更換適用本規定的製程設備前，團隊須審查哪些事項？"
+      ],
+      "limit": "Determine federal or State Plan jurisdiction, process coverage and exclusions first. Paragraph (l) excludes replacements in kind. These prompts cover selected change duties only.",
+      "checks": [
+        {
+          "id": "change-review",
+          "locator": "29 CFR 1910.119(l)(1)–(2)",
+          "question": [
+            "Did the written change review address the technical basis, safety and health effects, procedure changes, duration and required authorization before the change?",
+            "變更前的書面審查是否涵蓋技術依據、安全衛生影響、作業程序調整、所需期間及核准要求？"
+          ],
+          "need": [
+            "Dated change record for the equipment, covering all five considerations and the applicable authorization process",
+            "附日期的設備變更紀錄，涵蓋五項考量及適用的核准程序"
+          ]
+        },
+        {
+          "id": "training",
+          "locator": "29 CFR 1910.119(l)(3)",
+          "question": [
+            "Were affected operators, maintenance staff and contract workers informed and trained before startup?",
+            "啟動前，受影響的操作、維修及承攬人員是否已接獲通知並完成訓練？"
+          ],
+          "need": [
+            "Affected worker roster, change notices, training dates and startup time for the affected process",
+            "受影響人員名冊、變更通知、訓練日期及該製程的啟動時間"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "telecom-nesas",
+      "name": "3GPP SECAM / GSMA NESAS",
+      "title": "Security Assurance Methodology (SECAM) for 3GPP network products",
+      "issuer": "ETSI / 3GPP",
+      "kind": "guidance",
+      "region": "Global",
+      "edition": "ETSI TR 133 916 V19.0.0 · 3GPP TR 33.916 Release 19 · October 2025",
+      "domain": "software-hardware-supply-chain",
+      "url": "https://www.etsi.org/deliver/etsi_tr/133900_133999/133916/19.00.00_60/tr_133916v190000p.pdf",
+      "locator": "3GPP TR 33.916 · GSMA NESAS overview and sections 7.2, 7.4 and 7.6",
+      "question": [
+        "Does the network equipment evaluation cover the exact version offered to the operator?",
+        "網路設備評估是否涵蓋供應商實際報價的版本？"
+      ],
+      "limit": "This 3GPP technical report explains SECAM and the GSMA NESAS relationship. Confirm current scheme rules separately. A vendor process assessment alone cannot establish product security or operator acceptance.",
+      "checks": [
+        {
+          "id": "product-scope",
+          "locator": "TR 33.916 · 7.2.1 and 7.2.2.2.1 · process evidence and evaluation scope",
+          "question": [
+            "Does the laboratory report identify the proposed network product and any components excluded from the evaluation?",
+            "實驗室報告是否指明擬採購的網路產品，並列出未納入評估的元件？"
+          ],
+          "need": [
+            "Vendor process assessment, product evaluation report and component scope compared with the purchase specification",
+            "供應商流程評估、產品評估報告，以及元件評估範圍與採購規格的比對紀錄"
+          ]
+        },
+        {
+          "id": "release-evidence",
+          "locator": "TR 33.916 · 7.4 and 7.6 · partial compliance and evaluation of a new version",
+          "question": [
+            "For an updated version, do the evaluation results cover the changes and identify any gaps for the operator to decide on?",
+            "針對更新版本，評估結果是否涵蓋變更項目，並列出須由營運商裁決的缺口？"
+          ],
+          "need": [
+            "Offered version, change list, laboratory evaluation results and outstanding exceptions for operator review",
+            "報價版本、變更清單、實驗室評估結果及待營運商審查的例外事項"
+          ]
+        }
+      ]
+    }
+  ]
+}

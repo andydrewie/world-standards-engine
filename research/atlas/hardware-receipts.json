@@ -1,0 +1,89 @@
+{
+  "version": "wse-source-receipts/1",
+  "observed": "2026-12-14",
+  "method": "Public HTTPS GET with curl and redirects. SHA-256 and lengths cover the complete response bodies before local PDF text extraction or UTF-8 decoding.",
+  "rights": [
+    "Public publisher links, bibliographic details and original WSE questions only. Publisher documents remain at source. Follow applicable TCG notices and IETF Trust terms when using their material."
+  ],
+  "limitations": [
+    "These independent reviewer prompts rely on human interpretation of selected passages. The receipts identify retrieved bytes and do not authenticate products, certify suppliers or establish applicable obligations.",
+    "The TCG v2.1 PDF has different dates on its cover and footer. Identify this edition by version and content hash. No effective date is inferred."
+  ],
+  "observations": [
+    {
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1326.pdf",
+      "status": 200,
+      "bytes": 1154175,
+      "sha256": "eb9bdefe2c05bb7fcf39ad93e5e75a01d06ccdbb9e1ce2de97b01542d10f86d6",
+      "retrieved": "2026-12-14T06:31:40+00:00",
+      "type": "application/pdf",
+      "effective": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1326.pdf",
+      "sourceIds": [
+        "nist-sp-1326"
+      ],
+      "edition": "July 2026",
+      "locator": "pp. 7–13 · Five due diligence research categories",
+      "basis": "Public publisher text at the cited sections, interpreted as WSE evidence questions."
+    },
+    {
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1800-34.pdf",
+      "status": 200,
+      "bytes": 14966631,
+      "sha256": "591dd1315a8770efaed4eb08aba6b4c672f2f019ecfccfb60c21f6b74cfe77cc",
+      "retrieved": "2026-12-14T06:31:41+00:00",
+      "type": "application/pdf",
+      "effective": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1800-34.pdf",
+      "sourceIds": [
+        "nist-sp-1800-34"
+      ],
+      "edition": "December 2022 · Final",
+      "locator": "Volume B §3.2, p. 7 · Platform artifacts, acceptance testing and operational use",
+      "basis": "Public publisher text at the cited sections, interpreted as WSE evidence questions."
+    },
+    {
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-193.pdf",
+      "status": 200,
+      "bytes": 516802,
+      "sha256": "a07a759fe0e58f91c92d466afc9c582d1e1ff3a7cd4a04600ec7f7ff61d5bb06",
+      "retrieved": "2026-12-14T06:31:40+00:00",
+      "type": "application/pdf",
+      "effective": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-193.pdf",
+      "sourceIds": [
+        "nist-sp-800-193"
+      ],
+      "edition": "May 2018",
+      "locator": "§§4.2–4.4, pp. 21–28 · Protection, detection and recovery",
+      "basis": "Public publisher text at the cited sections, interpreted as WSE evidence questions."
+    },
+    {
+      "url": "https://cdn.trustedcomputinggroup.org/production/TCG_Platform_Certificate_Profile_2_1_Pub_v2_c2d3cbeb98.pdf",
+      "status": 200,
+      "bytes": 845658,
+      "sha256": "077676d51348c973bf94ac0c8842c975be36f096b4b4854e8cf3efa4b81adaa7",
+      "retrieved": "2026-12-14T06:31:40+00:00",
+      "type": "application/pdf",
+      "effective": "https://cdn.trustedcomputinggroup.org/production/TCG_Platform_Certificate_Profile_2_1_Pub_v2_c2d3cbeb98.pdf",
+      "sourceIds": [
+        "tcg-platform-certificate"
+      ],
+      "edition": "Version 2.1 · Published",
+      "locator": "§§2.1.4, 2.2.3–2.2.4 and 3.3.19 · Platform and delta certificates",
+      "basis": "Public publisher text at the cited sections, interpreted as WSE evidence questions."
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc9334.txt",
+      "status": 200,
+      "bytes": 121810,
+      "sha256": "b80d035fb64a00a637d4888d2855772412246230913231301727ef78d4b00540",
+      "retrieved": "2026-12-14T06:31:40+00:00",
+      "type": "text/plain;charset=utf-8",
+      "effective": "https://www.rfc-editor.org/rfc/rfc9334.txt",
+      "sourceIds": [
+        "ietf-rfc-9334"
+      ],
+      "edition": "January 2023 · Informational",
+      "locator": "§§7–8 and 10 · Trust model, conceptual messages and freshness",
+      "basis": "Public publisher text at the cited sections, interpreted as WSE evidence questions."
+    }
+  ]
+}

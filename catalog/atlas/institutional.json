@@ -1776,7 +1776,33 @@
         "Which independent record corroborates the company’s ownership information?",
         "何種獨立紀錄可佐證公司的所有權資料？"
       ],
-      "limit": "Guidance for implementing Recommendation 24. A registry hit alone cannot authenticate ownership."
+      "limit": "Guidance for implementing Recommendation 24. Check applicable local law and lawful access. A registry entry alone cannot authenticate ownership. Incorporation abroad alone does not establish heightened risk. Use redacted references.",
+      "checks": [
+        {
+          "id": "ownership-chain",
+          "locator": "Recommendation 24 guidance summary · current ownership information and foreign companies",
+          "question": [
+            "Does the ownership record trace this company through any intermediaries to the individuals who ultimately own or control it?",
+            "所有權紀錄能否經由各層中間實體追溯至最終擁有或控制該公司的自然人？"
+          ],
+          "need": [
+            "Dated ownership and control chart with references to each link across jurisdictions and any gaps.",
+            "載明日期的所有權及控制關係圖，標示各司法管轄區的逐層佐證索引及缺口。"
+          ]
+        },
+        {
+          "id": "independent-record",
+          "locator": "Recommendation 24 guidance summary · multi-pronged approach to information sources",
+          "question": [
+            "Does an independent source corroborate the company’s beneficial ownership declaration?",
+            "是否有獨立來源可佐證公司申報的實質受益人資料？"
+          ],
+          "need": [
+            "Redacted references to the declaration and an independent record, with any discrepancies reconciled.",
+            "經遮蔽的申報及獨立紀錄索引，以及差異核對結果。"
+          ]
+        }
+      ]
     },
     {
       "id": "fincen-cdd",
@@ -2184,7 +2210,33 @@
         "Which external dependency could interrupt a critical banking operation?",
         "哪項外部依賴可能中斷關鍵銀行作業？"
       ],
-      "limit": "Check the bank’s approved tolerance and domestic supervisory rules."
+      "limit": "Check the bank’s approved tolerance and domestic supervisory rules.",
+      "checks": [
+        {
+          "id": "shared-dependencies",
+          "locator": "Principle 4 · paragraphs 28–30 · mapping interconnections and interdependencies",
+          "question": [
+            "Does the critical operation map show which external and intragroup services rely on the same underlying provider?",
+            "關鍵作業的依賴關係圖是否標明哪些外部及集團內服務依賴同一家底層供應商？"
+          ],
+          "need": [
+            "Map of people, systems, information, facilities and providers for the operation, with shared dependencies identified",
+            "該作業的人員、系統、資訊、設施及供應商關係圖，並標示共同依賴項目"
+          ]
+        },
+        {
+          "id": "substitution",
+          "locator": "Principle 5 · paragraphs 31–32 · third-party dependency management",
+          "question": [
+            "Can the bank switch providers within its disruption tolerance if the primary provider fails?",
+            "主要供應商中斷服務時，銀行能否在可容忍的中斷範圍內切換供應商？"
+          ],
+          "need": [
+            "Approved tolerance, alternate provider assessment, continuity exercise results and exit plan",
+            "已核准的中斷容忍度、替代供應商評估、營運持續演練結果與退場計畫"
+          ]
+        }
+      ]
     },
     {
       "id": "cpmi-pfmi",

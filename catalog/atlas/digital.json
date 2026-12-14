@@ -153,7 +153,45 @@
         "Which upstream dependencies enter this product risk assessment?",
         "此產品風險評估涵蓋哪些上游依賴？"
       ],
-      "limit": "Validate actual upstream relationships and purchaser requirements."
+      "limit": "WSE review questions based on the NIST abstract. Adopted buyer terms and local policy determine the response. A supplier list cannot establish authenticity or completeness.",
+      "checks": [
+        {
+          "id": "product-scope",
+          "locator": "Abstract, risk assessments for products and services",
+          "question": [
+            "Does the risk assessment cover the exact product revision and suppliers proposed for this order?",
+            "風險評估是否涵蓋本訂單擬採用的產品版次及供應商？"
+          ],
+          "need": [
+            "Order line, product revision and dated assessment naming the suppliers in scope.",
+            "訂單明細、產品版次，以及列出評估範圍內供應商及日期的風險評估。"
+          ]
+        },
+        {
+          "id": "upstream-visibility",
+          "locator": "Abstract, supply chain visibility and integration",
+          "question": [
+            "Has the team checked whether the primary and backup suppliers depend on the same upstream producer?",
+            "團隊是否已查核主要及備援供應商是否仰賴同一家上游製造商？"
+          ],
+          "need": [
+            "A comparison of both supply paths identifying shared producers and any unverified links.",
+            "兩條供應路徑的比對紀錄，標明共用的製造商及尚未查證的環節。"
+          ]
+        },
+        {
+          "id": "counterfeit-response",
+          "locator": "Abstract, counterfeit products and risk mitigation",
+          "question": [
+            "Is there a documented response to counterfeit risk for this purchase channel?",
+            "針對此次採購管道的偽品風險，是否已有書面因應方案？"
+          ],
+          "need": [
+            "Channel risk assessment, receiving checks and the named reviewer for suspect lots.",
+            "採購管道風險評估、收貨查驗措施及可疑批次的指定審查人。"
+          ]
+        }
+      ]
     },
     {
       "id": "digital-nist-800-171",
@@ -756,7 +794,33 @@
         "Which plant owner maintains the control system security program?",
         "哪位廠區資產所有人負責維護控制系統資安計畫？"
       ],
-      "limit": "Confirm the purchased ISA or IEC edition and applicable role. Editions may differ."
+      "limit": "WSE review questions drawn from the ISA catalog topic only. Check the licensed edition, applicable role and agreement before judging conformance.",
+      "checks": [
+        {
+          "id": "asset-coverage",
+          "locator": "ISA catalog, Part 2-1, asset owner security program",
+          "question": [
+            "Does the plant security program include the new production line?",
+            "廠區資安計畫是否涵蓋新增的產線？"
+          ],
+          "need": [
+            "Dated program scope and inventory identifying the site, line and control systems.",
+            "註明日期的計畫範圍及列明廠區、產線與控制系統的清冊。"
+          ]
+        },
+        {
+          "id": "owner",
+          "locator": "ISA catalog, Part 2-1, asset owner security program",
+          "question": [
+            "Has the asset owner assigned responsibility for security after handover?",
+            "資產所有人是否已指定交接後的資安負責人？"
+          ],
+          "need": [
+            "Signed handover record naming the responsible team and start date.",
+            "載明負責團隊與生效日的交接簽收紀錄。"
+          ]
+        }
+      ]
     },
     {
       "id": "digital-isa-62443-2-3",
@@ -773,7 +837,33 @@
         "Which plant change window supports the proposed update?",
         "哪個廠區維護時段可安排這次更新？"
       ],
-      "limit": "Confirm the purchased ISA or IEC edition and applicable role. Editions may differ."
+      "limit": "WSE review questions drawn from the ISA catalog topic only. Check the licensed edition, applicable role and agreement before judging conformance.",
+      "checks": [
+        {
+          "id": "patch-target",
+          "locator": "ISA catalog, Part 2-3, industrial patch management",
+          "question": [
+            "Does the supplier update notice cover the installed product and version?",
+            "供應商的更新通知是否涵蓋已安裝的產品及版本？"
+          ],
+          "need": [
+            "Vendor notice matched to the plant inventory and installed version.",
+            "供應商通知與廠內設備清冊及已安裝版本的比對紀錄。"
+          ]
+        },
+        {
+          "id": "change-window",
+          "locator": "ISA catalog, Part 2-3, industrial patch management",
+          "question": [
+            "Has the plant approved a maintenance window for this update?",
+            "廠方是否已核准此次更新的維護時段？"
+          ],
+          "need": [
+            "Change order identifying the update, affected line and approved time window.",
+            "列明更新項目、受影響產線及核准時段的變更單。"
+          ]
+        }
+      ]
     },
     {
       "id": "digital-isa-62443-2-4",
@@ -790,7 +880,33 @@
         "Which security activities belong to the integration contractor?",
         "哪些資安作業由系統整合承包商負責？"
       ],
-      "limit": "Confirm the purchased ISA or IEC edition and applicable role. Editions may differ."
+      "limit": "WSE review questions drawn from the ISA catalog topic only. Check the licensed edition, applicable role and agreement before judging conformance.",
+      "checks": [
+        {
+          "id": "service-scope",
+          "locator": "ISA catalog, Part 2-4, service provider security program",
+          "question": [
+            "Does the service agreement assign security duties for this integration project?",
+            "服務合約是否已分配此次系統整合專案的資安職責？"
+          ],
+          "need": [
+            "Signed scope of work listing provider and plant responsibilities.",
+            "列明服務商及廠方各自職責的已簽署工作範圍文件。"
+          ]
+        },
+        {
+          "id": "subcontracted-service",
+          "locator": "ISA catalog, Part 2-4, service provider security program",
+          "question": [
+            "Does the provider’s security program cover the work delegated to its subcontractor?",
+            "服務商的資安計畫是否涵蓋分包商承接的作業？"
+          ],
+          "need": [
+            "Program scope, subcontract and work order for this site.",
+            "適用於該廠區的計畫範圍、分包合約及工單。"
+          ]
+        }
+      ]
     },
     {
       "id": "digital-isa-62443-3-2",
@@ -807,7 +923,33 @@
         "Which zones and conduits span this proposed connection?",
         "擬議連線跨越哪些區域與通道？"
       ],
-      "limit": "Confirm the purchased ISA or IEC edition and applicable role. Editions may differ."
+      "limit": "WSE review questions drawn from the ISA catalog topic only. Check the licensed edition, applicable role and agreement before judging conformance.",
+      "checks": [
+        {
+          "id": "system-boundary",
+          "locator": "ISA catalog, Part 3-2, system design risk assessment",
+          "question": [
+            "Does the assessed design include the new link between production zones?",
+            "受評估的設計是否涵蓋生產區域間的新增連線？"
+          ],
+          "need": [
+            "Revision of the system boundary diagram showing the zones and connecting conduit.",
+            "標示區域及其連接通道的系統邊界圖與版次。"
+          ]
+        },
+        {
+          "id": "risk-review",
+          "locator": "ISA catalog, Part 3-2, system design risk assessment",
+          "question": [
+            "Has the risk review addressed the effect of this connection on both zones?",
+            "風險審查是否已考量這條連線對兩個區域的影響？"
+          ],
+          "need": [
+            "Risk assessment tied to the proposed diagram revision and both zone identifiers.",
+            "對應擬採用圖面版次與兩個區域代碼的風險評估。"
+          ]
+        }
+      ]
     },
     {
       "id": "digital-isa-62443-3-3",
@@ -824,7 +966,33 @@
         "What security level was targeted for this system boundary?",
         "此系統邊界設定的目標安全等級為何？"
       ],
-      "limit": "Confirm the purchased ISA or IEC edition and applicable role. Editions may differ."
+      "limit": "WSE review questions drawn from the ISA catalog topic only. Check the licensed edition, applicable role and agreement before judging conformance.",
+      "checks": [
+        {
+          "id": "security-target",
+          "locator": "ISA catalog, Part 3-3, system security requirements and levels",
+          "question": [
+            "Does the design specify the target security level for the assessed system boundary?",
+            "設計文件是否已列明受評估系統邊界內的目標安全等級？"
+          ],
+          "need": [
+            "Approved system requirements linking the target to the boundary and design version.",
+            "核准的系統需求文件，標明目標等級、適用邊界與設計版本。"
+          ]
+        },
+        {
+          "id": "system-acceptance",
+          "locator": "ISA catalog, Part 3-3, system security requirements and levels",
+          "question": [
+            "Does the acceptance report cover the system requirements selected for that target?",
+            "驗收報告是否涵蓋依該目標選定的系統需求？"
+          ],
+          "need": [
+            "System test results mapped to selected requirements, with any exceptions identified.",
+            "系統測試結果與所選需求的對照表，列明例外事項。"
+          ]
+        }
+      ]
     },
     {
       "id": "digital-isa-62443-4-1",
@@ -841,7 +1009,33 @@
         "Which lifecycle evidence covers the controller release?",
         "哪些生命週期證據涵蓋控制器的這次發布？"
       ],
-      "limit": "Confirm the purchased ISA or IEC edition and applicable role. Editions may differ."
+      "limit": "WSE review questions drawn from the ISA catalog topic only. Check the licensed edition, applicable role and agreement before judging conformance.",
+      "checks": [
+        {
+          "id": "development-scope",
+          "locator": "ISA catalog, Part 4-1, secure product development lifecycle",
+          "question": [
+            "Did the reviewed development process cover the proposed controller release?",
+            "受審查的開發流程是否涵蓋擬採用的控制器版本？"
+          ],
+          "need": [
+            "Process scope and release record identifying the product, team and build.",
+            "開發流程範圍及列明產品、團隊與建置版本的發布紀錄。"
+          ]
+        },
+        {
+          "id": "change-review",
+          "locator": "ISA catalog, Part 4-1, secure product development lifecycle",
+          "question": [
+            "Was the replacement component included in the security review for this release?",
+            "此版本的資安審查是否已納入替換元件？"
+          ],
+          "need": [
+            "Engineering change notice and review decision referencing the same release.",
+            "對應同一發布版本的工程變更通知與審查決議。"
+          ]
+        }
+      ]
     },
     {
       "id": "digital-isa-62443-4-2",
@@ -858,7 +1052,33 @@
         "Which component assessment matches this installed firmware?",
         "哪份元件評估對應已安裝的韌體版本？"
       ],
-      "limit": "Confirm the purchased ISA or IEC edition and applicable role. Editions may differ."
+      "limit": "WSE review questions drawn from the ISA catalog topic only. Check the licensed edition, applicable role and agreement before judging conformance.",
+      "checks": [
+        {
+          "id": "hardware-revision",
+          "locator": "ISA catalog, Part 4-2, component security requirements",
+          "question": [
+            "Does the component assessment cover the hardware revision on the delivered unit?",
+            "元件評估是否涵蓋交付設備的硬體版次？"
+          ],
+          "need": [
+            "Assessment scope and receiving record with matching model and hardware revision.",
+            "評估範圍與收貨紀錄，兩者的型號及硬體版次須相符。"
+          ]
+        },
+        {
+          "id": "firmware-version",
+          "locator": "ISA catalog, Part 4-2, component security requirements",
+          "question": [
+            "Does the assessed configuration match the firmware recorded on the installed unit?",
+            "受評估組態是否與現場設備記錄的韌體版本相符？"
+          ],
+          "need": [
+            "Assessment configuration and a dated on-site version record for the same unit.",
+            "受評估的組態及同一設備註明日期的現場版本紀錄。"
+          ]
+        }
+      ]
     },
     {
       "id": "digital-cps-234",
@@ -1280,7 +1500,33 @@
         "Which recorded event links this lot to a specific location?",
         "哪筆事件紀錄可將這個批次連結至特定地點？"
       ],
-      "limit": "Schema conformance cannot establish physical custody."
+      "limit": "WSE questions use the linked EPCIS 2.0.1 artifacts. The listed CBV specification is 2.0.0. Event records alone cannot prove physical custody or authenticity.",
+      "checks": [
+        {
+          "id": "lot-event",
+          "locator": "GS1 EPCIS 2.0.1, validation files for data, epcis-json-schema.json",
+          "question": [
+            "Does the event identify the lot or serialized items in this shipment?",
+            "事件紀錄能否對應本次出貨的批號或單件序號？"
+          ],
+          "need": [
+            "Original EPCIS event and shipment manifest with the lot or item identifiers.",
+            "EPCIS 原始事件及載明批號或單件識別碼的出貨清單。"
+          ]
+        },
+        {
+          "id": "event-location",
+          "locator": "GS1 EPCIS 2.0.1, browsable EPCIS ontology and validation files",
+          "question": [
+            "Do the event time and read point match the receiving record for that lot?",
+            "該批次的事件發生時間及讀取地點是否符合收貨紀錄？"
+          ],
+          "need": [
+            "Event time with time zone, read point, site mapping and dated receipt.",
+            "含時區的事件發生時間、讀取地點、廠區對照表及註明日期的收貨單。"
+          ]
+        }
+      ]
     },
     {
       "id": "digital-oecd-ai",

@@ -1,0 +1,185 @@
+{
+  "schema": "wse-source-review/1",
+  "context": {
+    "proposal": "Review invoice INV-42 from overseas Seller S via UK payment firm P, before any release",
+    "entity": "Example UK Buyer Ltd",
+    "site": "London treasury desk",
+    "period": "December 2026",
+    "actionDate": "2026-12-16"
+  },
+  "sources": [
+    {
+      "id": "fbi-bec",
+      "edition": "Protect yourself · observed 2026-12-14",
+      "sha256": "397026d5fb5d68552218c4e4a56bd1ef0938efb44f9dc48e5297eeecb20384a4"
+    },
+    {
+      "id": "gleif-level-1",
+      "edition": "Level 1 overview · observed 2026-12-14",
+      "sha256": "1237de8db6913e5dc81074b83bb320f3181e187d1dfe829d8d4e4d0ac56dd085"
+    },
+    {
+      "id": "uk-fca-register",
+      "edition": "FCA register guidance updated 19 November 2026 · observed 14 December 2026",
+      "sha256": "1911d160613127e378e8e42386d9f75cf5d80778074735d2e290ee03fa434a28"
+    }
+  ],
+  "records": [
+    {
+      "key": "gleif-level-1.legal-name",
+      "lane": "scope",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Case file 42 · Adopted review scope for gleif-level-1.legal-name",
+      "reviewer": "Simulated treasury reviewer",
+      "entity": "Example UK Buyer Ltd",
+      "site": "London treasury desk",
+      "period": "December 2026",
+      "scope": "17bebaae71fa5ad2d1a2e1394aed3657122287faf0de5ffeee149c9546402c6e"
+    },
+    {
+      "key": "gleif-level-1.legal-name",
+      "lane": "evidence",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "S1 · Seller S contract and dated legal name extract",
+      "reviewer": "Simulated treasury reviewer",
+      "entity": "Example UK Buyer Ltd",
+      "site": "London treasury desk",
+      "period": "December 2026",
+      "scope": "6df82a755fe0e86a59898c8973a74b423f4d431ced39a654b9d2e6c30b62ac21"
+    },
+    {
+      "key": "gleif-level-1.registration",
+      "lane": "scope",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Case file 42 · Adopted review scope for gleif-level-1.registration",
+      "reviewer": "Simulated treasury reviewer",
+      "entity": "Example UK Buyer Ltd",
+      "site": "London treasury desk",
+      "period": "December 2026",
+      "scope": "5a5de1a3fa14493d9a19ac46fb8542de91fc993acaf54a5c1d050ae5977f5a57"
+    },
+    {
+      "key": "gleif-level-1.registration",
+      "lane": "evidence",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "S2 · Seller S formation record and registered address comparison",
+      "reviewer": "Simulated treasury reviewer",
+      "entity": "Example UK Buyer Ltd",
+      "site": "London treasury desk",
+      "period": "December 2026",
+      "scope": "85cbfa72a2ff45d97454f5863996bd228e7bf5bb21336876aa5028a1c2755100"
+    },
+    {
+      "key": "uk-fca-register.identity",
+      "lane": "scope",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Case file 42 · Adopted review scope for uk-fca-register.identity",
+      "reviewer": "Simulated treasury reviewer",
+      "entity": "Example UK Buyer Ltd",
+      "site": "London treasury desk",
+      "period": "December 2026",
+      "scope": "9a1b2c2499c0a12f8e2ded9c7d6d9ab0181fd8c9cced5ba53fac99c48db35f4d"
+    },
+    {
+      "key": "uk-fca-register.identity",
+      "lane": "evidence",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "P1 · UK firm P legal name, contact and reference check",
+      "reviewer": "Simulated treasury reviewer",
+      "entity": "Example UK Buyer Ltd",
+      "site": "London treasury desk",
+      "period": "December 2026",
+      "scope": "f8ac33b996b2e7bbb6e932a6b20b1d9ba418424ef4e841ac61324af6f503a054"
+    },
+    {
+      "key": "uk-fca-register.permissions",
+      "lane": "scope",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Case file 42 · Adopted review scope for uk-fca-register.permissions",
+      "reviewer": "Simulated treasury reviewer",
+      "entity": "Example UK Buyer Ltd",
+      "site": "London treasury desk",
+      "period": "December 2026",
+      "scope": "1af9f378f99af86b5dd00ee7c6ea500aac234016b5695472cb782abfa5bc30d2"
+    },
+    {
+      "key": "uk-fca-register.permissions",
+      "lane": "evidence",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "P2 · Reviewed permission for UK service and planned date, restrictions checked",
+      "reviewer": "Simulated treasury reviewer",
+      "entity": "Example UK Buyer Ltd",
+      "site": "London treasury desk",
+      "period": "December 2026",
+      "scope": "42d2e16d27a1e1c19e82e9cb8f891606220d6e4e6f48d11a8df3deac52e2cb11"
+    },
+    {
+      "key": "fbi-bec.independent-contact",
+      "lane": "scope",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Case file 42 · Adopted review scope for fbi-bec.independent-contact",
+      "reviewer": "Simulated treasury reviewer",
+      "entity": "Example UK Buyer Ltd",
+      "site": "London treasury desk",
+      "period": "December 2026",
+      "scope": "263af26fe948168f956c6e711b5c1596dc70b9b74589c09c0b4ad7a252de0dbd"
+    },
+    {
+      "key": "fbi-bec.independent-contact",
+      "lane": "evidence",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "V1 · Reached Seller S via number in pre-existing vendor file",
+      "reviewer": "Simulated treasury reviewer",
+      "entity": "Example UK Buyer Ltd",
+      "site": "London treasury desk",
+      "period": "December 2026",
+      "scope": "e0234ede59db2e75336c00e1b6b845d3edf4a68360db112800ff849e5ceae2db"
+    },
+    {
+      "key": "fbi-bec.payment-change",
+      "lane": "scope",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Case file 42 · Adopted review scope for fbi-bec.payment-change",
+      "reviewer": "Simulated treasury reviewer",
+      "entity": "Example UK Buyer Ltd",
+      "site": "London treasury desk",
+      "period": "December 2026",
+      "scope": "004c9a6d836a053b498aecd604e0f1e790fa3a4556c17a081e8d45ff6f14c89e"
+    },
+    {
+      "key": "fbi-bec.payment-change",
+      "lane": "evidence",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "V2 · Seller S confirmed payment change to Affiliate A via V1 for INV-42",
+      "reviewer": "Simulated treasury reviewer",
+      "entity": "Example UK Buyer Ltd",
+      "site": "London treasury desk",
+      "period": "December 2026",
+      "scope": "9c7684ce6f1c81f324a1fd9b97b179b7ecc5cb2468f16a2e95572e5493d4a78a"
+    },
+    {
+      "key": "fbi-bec.payment-change",
+      "lane": "evidence",
+      "state": "withdrawn",
+      "recorded": "2026-12-15",
+      "ref": "V3 · Reviewer withdrew V2 after invoice reference discrepancy. Confirmation for INV-42 required.",
+      "reviewer": "Simulated treasury reviewer",
+      "entity": "Example UK Buyer Ltd",
+      "site": "London treasury desk",
+      "period": "December 2026",
+      "scope": "9c7684ce6f1c81f324a1fd9b97b179b7ecc5cb2468f16a2e95572e5493d4a78a"
+    }
+  ]
+}

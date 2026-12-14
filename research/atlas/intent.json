@@ -1,0 +1,17 @@
+{
+  "purpose": "Keep critical orders running through a supplier outage.",
+  "objective": "Qualify a second controller supplier for Line 7.",
+  "version": "Line 7 procurement mandate v1",
+  "declaredOn": "2026-12-14",
+  "owner": "Capital committee",
+  "authorityRef": "Illustrative delegation schedule, section 4",
+  "values": ["Honor delivery commitments", "Reduce absolute net emissions even as electricity use grows"],
+  "affected": "Operators, customers and neighboring communities",
+  "preference": "Compare lifetime cost among options that meet mandatory conditions.",
+  "reconsiderWhen": "Either supplier changes its foundry or its recovery plan.",
+  "dependencies": [
+    {"supplier": "supplier-a", "kind": "foundry", "resource": "fab-07", "ref": "Illustrative routing A, revision 1"},
+    {"supplier": "supplier-b", "kind": "foundry", "resource": "fab-07", "ref": "Illustrative routing B, revision 3"},
+    {"supplier": "supplier-b", "kind": "power", "resource": "grid-east", "ref": "Illustrative utility map B"}
+  ]
+}

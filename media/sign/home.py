@@ -46,15 +46,15 @@ def build(previous, read_source=None):
     # Allow only same-origin playback and posters. No new script, API or form permissions.
     html = once(raw, "img-src data:;", "img-src data: 'self'; media-src 'self';")
     html = once(html, "<title>Decision brief · World Standards Engine</title>", f"""
-<title>What are you really signing? · World Standards Engine</title>
-<meta name="description" content="A packaging line could cost up to NT$710 million. See how World Standards Engine checks for compliance gaps and keeps an audit trail.">
-<meta property="og:title" content="What are you really signing? · World Standards Engine">
+<title>Does approval still apply? · World Standards Engine</title>
+<meta name="description" content="Review a supplier change with World Standards Engine. Compare three buyer responses to see which requirements still hold and who should act next.">
+<meta property="og:title" content="Does approval still apply? · World Standards Engine">
 <meta property="og:image" content="{SITE}before/landscape.jpg">""".strip())
     html = once(html, "</style>", css + "\n</style>")
     html = once(html, '<main class="frame">', '<main class="frame">\n' + cover)
     html = once(html, "function shell() {", js + "\nfunction shell() {\n  landing();")
     html = once(html, 'document.title=t("Decision brief","決策摘要")',
-                'document.title=t("What are you really signing?","你簽下的，究竟是什麼？")')
+                'document.title=t("Does approval still apply?","換了材料，原核准還有效嗎？")')
     html = once(html, 't("All reviews","所有審查")', 't("Reviews","審查")')
     # Keep the original DOM ids and order controls. Move the film link next to its player.
     details = '${btn("work-toggle",t("Order details","訂單細節"),"primary")}'
@@ -65,7 +65,7 @@ def build(previous, read_source=None):
                 '<h2 id="question">${pair(b.question)}</h2>')
     html = html.replace("#executive h1", "#executive #question")
     html = once(html, 't("Same proposal. Change the evidence.","相同提案，切換佐證。")',
-                't("Change the reply. Watch the next action.","切換回覆，看看下一步有何不同。")')
+                't("Compare the next steps.","比較下一步。")')
     html = once(html, 't("Test another change","比較其他變更")',
                 't("What if the supplier changes the order?","如果供應商更改訂單呢？")')
     html = once(html, 't("What changes when a supplier changes?","供應商一變，哪些承諾受影響？")',

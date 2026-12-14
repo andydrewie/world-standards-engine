@@ -1,8 +1,8 @@
 # World Standards Engine
 
-World Standards Engine evaluates proposed business decisions against versioned requirements from laws, standards, contracts and internal policies. It uses Lean 4 to evaluate rules and XBRL to preserve the context of reported facts. Teams and agents can run a review locally, trace findings to evidence and compare revisions.
+World Standards Engine evaluates business proposals against selected laws, standards, contracts and internal policies. Run it locally to trace each finding to its evidence. When a proposal changes, teams and agents can see which findings still hold, what needs review and who should act.
 
-[Coverage](COVERAGE.md) · [NIST comparison](#a-finding-you-can-inspect) · [Run locally](#run-the-engine) · [CLI and JSON](#cli-and-json) · [繁體中文](README.zh-Hant.md)
+[Coverage](COVERAGE.md) · [Run locally](#run-the-engine) · [Agent interface](docs/decision-brief-v1.json) · [Sample output](runs/chain/brief.json) · [繁體中文](README.zh-Hant.md)
 
 <a href="https://andydrewie.github.io/world-standards-engine/before/">
   <picture>
@@ -16,7 +16,7 @@ World Standards Engine evaluates proposed business decisions against versioned r
 
 ## Sources and implemented checks
 
-Each review uses a versioned policy. The reviewer identifies the applicable agreement, jurisdiction, edition and dates. These are selected mappings. [Coverage](COVERAGE.md) lists the executable scope and open questions for each workflow.
+Reviewers select the policy and confirm which edition, jurisdiction and terms apply. [Lean 4](engine/README.md) evaluates the modeled rules. [XBRL](adapters/company_ixbrl/README.md) keeps reported facts tied to the right entity, period and unit. [Coverage](COVERAGE.md) lists the checks and limits of each workflow.
 
 | Source and edition | What WSE checks |
 | --- | --- |
@@ -26,11 +26,11 @@ Each review uses a versioned policy. The reviewer identifies the applicable agre
 | [ISO 14064-1:2018 and 14064-3:2019](docs/SCOPE.md#exactly-what-is-assessed) | Compare each verification opinion with the Scope 1 claim, including entity, period, sites, amount, inventory criteria and procedure. [Technical fit and reliance](research/scope/interface.md) are separate findings. |
 | Taiwan FSC [asset acquisition rules, 24 July 2025](cases/investigations/corporate-governance-tw-related-party/README.md) | Identify appraisal, approval and disclosure prerequisites for selected related-party purchases of real estate or equipment by a Taiwanese public company. |
 
-### A finding you can inspect
+### When a source changes
 
 NIST’s OSCAL releases [v1.5.0](research/decision/prior-catalog.json) and [v1.6.0](research/decision/catalog-check.json) contain identical wording for all three statements WSE tracks. The surrounding record for `ID.RA-09` changed. Compare `textSha256` and `controlSha256` in the two files.
 
-Both catalog files changed, so WSE flags **isolation testing** and **build integrity** for [source review](docs/DECISION.md#has-the-equipment-standard-changed). A reviewer decides whether to revise the policy. Keep the original packet and matching source revision to reproduce an assessment.
+Both catalog files changed, so WSE flags **isolation testing** and **build integrity** for [source review](docs/DECISION.md#has-the-equipment-standard-changed). Recovery testing comes from a separate WSE policy and stays outside this source review. A reviewer decides whether to revise the policy. Keep the original packet and matching source revision to reproduce an assessment.
 
 ## Run the engine
 
@@ -42,6 +42,8 @@ cd world-standards-engine
 ./scripts/review --brief --describe
 ~~~
 
+**Review your own records** with `./scripts/review --decision`. Open [the local workspace](http://127.0.0.1:8765/reviews/) to enter a proposal, record dated findings with source references and compare revisions. Save before leaving. Files are unencrypted. The [public site](https://andydrewie.github.io/world-standards-engine/reviews/) serves prepared reviews only.
+
 **Check the current NIST release** against the [pinned controls](research/decision/control-pins.json). This downloads public catalogs. Review packets stay local. A later release can yield a different result.
 
 ~~~sh
@@ -50,15 +52,15 @@ cd world-standards-engine
 
 The catalog command exits with code 1 when a changed or unavailable catalog requires review. Inspect `reviewChecks` in the JSON.
 
-**Review your own records** with `./scripts/review --decision`. Open [the local workspace](http://127.0.0.1:8765/reviews/) to enter a proposal, record dated findings and source references and compare revisions. Save before leaving. Files are unencrypted. The [public site](https://andydrewie.github.io/world-standards-engine/reviews/) serves prepared reviews only.
-
 ## CLI and JSON
 
-Replay a [supply order test fixture](runs/chain/change.json) from standard input and compare the output with the [retained brief](runs/chain/brief.json). Expect `handoff` to be `hold-proposal`. Substitute a saved order to evaluate your own data.
+Inspect the [JSON field guide](docs/decision-brief-v1.json) before installing. It mirrors `--brief --describe`. Replay the [supply order test fixture](runs/chain/change.json) or substitute a saved order.
 
 ~~~sh
 ./scripts/review --brief supply - < runs/chain/change.json > brief.json
 ~~~
+
+In the [retained result](runs/chain/brief.json), `changes.revised` contains `consent`. The same question now has a different answer. An approval that covers only the original material calls for follow-up. A refusal changes `handoff` to `hold-proposal`. A system that tracks only the number of open tasks would miss that change.
 
 The [integration contract](docs/EXECUTIVE.md#integration-contract) covers supply orders, buyer claims, equipment, design inputs and trial extensions. The default output is one bilingual `decision-brief/1` object. **Exit code 0 means the evaluation ran successfully.** Read `handoff` before routing work.
 

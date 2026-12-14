@@ -1,8 +1,8 @@
 # World Standards Engine
 
-World Standards Engine 依指定版本的法規、標準、合約與內規審查企業決策提案。引擎以 Lean 4 執行規則，並透過 XBRL 保留申報數據的脈絡。團隊與 AI 代理可在本機執行審查、追溯判定依據並比對歷次修訂。
+World Standards Engine 依選定的法規、標準、合約與內規審查企業決策提案。團隊與 AI 代理可在本機執行審查，逐項追溯判定依據。提案變更後，重新評估即可查明哪些判定仍然成立、哪些必須複核，以及下一步由誰負責。
 
-[涵蓋範圍](COVERAGE.md) · [NIST 比對結果](#可直接查核的結果) · [在本機執行](#在本機執行) · [命令列與 JSON](#命令列與-json) · [English](README.md)
+[涵蓋範圍](COVERAGE.md) · [在本機執行](#在本機執行) · [代理介面](docs/decision-brief-v1.json) · [輸出範例](runs/chain/brief.json) · [English](README.md)
 
 <a href="https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant">
   <picture>
@@ -16,7 +16,7 @@ World Standards Engine 依指定版本的法規、標準、合約與內規審查
 
 ## 規範來源與已實作的檢查
 
-每次審查都採用有版本紀錄的政策。審查人員須先確認適用的合約、司法管轄區、版本與日期。下表列出部分對應關係。各流程的實作範圍與待釐清事項詳見[涵蓋範圍](COVERAGE.md)。
+審查人員選定政策，確認適用的版本、司法管轄區與條款。[Lean 4](engine/README.md) 執行已建模的規則，[XBRL](adapters/company_ixbrl/README.md) 保留申報數據對應的主體、期間與單位。各流程的檢查項目與限制詳見[涵蓋範圍](COVERAGE.md)。
 
 | 來源與版本 | WSE 檢查的內容 |
 | --- | --- |
@@ -26,11 +26,11 @@ World Standards Engine 依指定版本的法規、標準、合約與內規審查
 | [ISO 14064-1:2018 與 14064-3:2019](docs/SCOPE.md#exactly-what-is-assessed) | 逐份比對查證聲明與範疇一排放主張的主體、期間、廠區、數量、盤查準則及查證程序。[技術吻合與能否據以使用](research/scope/interface.md)分開判定。 |
 | 金管會[公開發行公司取得或處分資產處理準則，2025 年 7 月 24 日版](cases/investigations/corporate-governance-tw-related-party/README.md) | 就臺灣公開發行公司向關係人取得不動產或設備的特定交易，判斷估價、事前核准與公告申報要件。 |
 
-### 可直接查核的結果
+### 規範來源改版時
 
 NIST 的 OSCAL [v1.5.0](research/decision/prior-catalog.json) 與 [v1.6.0](research/decision/catalog-check.json) 中，WSE 追蹤的三段條文文字都相同，但 `ID.RA-09` 所屬的控制措施紀錄有變動。可比對兩份結果中的 `textSha256` 與 `controlSha256`。
 
-兩份目錄檔都有變動，WSE 因此標出**隔離環境測試**與**軟體版本完整性**，交由審查人員[複核來源](docs/DECISION.md#has-the-equipment-standard-changed)，判斷是否需要修訂政策。請保留原始案件檔及對應版本的程式碼，以便重現判定。
+兩份目錄檔都有變動，WSE 因此標出**隔離環境測試**與**軟體版本完整性**，交由審查人員[複核來源](docs/DECISION.md#has-the-equipment-standard-changed)，判斷是否需要修訂政策。復原測試另依 WSE 政策處理，不受這次來源比對影響。請保留原始案件檔及對應版本的程式碼，以便重現判定。
 
 ## 在本機執行
 
@@ -42,6 +42,8 @@ cd world-standards-engine
 ./scripts/review --brief --describe
 ~~~
 
+**審查自己的資料。** 執行 `./scripts/review --decision`，開啟[本機工作區](http://127.0.0.1:8765/reviews/zh-Hant.html)，輸入提案、登錄有日期的審查結果與佐證出處並比較歷次修訂。離開前請先儲存，檔案未加密。[公開網站](https://andydrewie.github.io/world-standards-engine/reviews/zh-Hant.html)只提供預先算好的案例。
+
 **核對 NIST 最新版本。** 下列指令下載公開目錄，與[固定版本的控制措施](research/decision/control-pins.json)比對。案件資料留在本機。來源更新後，比對結果可能改變。
 
 ~~~sh
@@ -50,15 +52,15 @@ cd world-standards-engine
 
 若目錄變動或無法取得而需要複核，比對指令會以代碼 1 結束。請查看 JSON 中的 `reviewChecks`。
 
-**審查自己的資料。** 執行 `./scripts/review --decision`，開啟[本機工作區](http://127.0.0.1:8765/reviews/zh-Hant.html)，輸入提案、登錄有日期的審查結果與佐證出處並比較歷次修訂。離開前請先儲存，檔案未加密。[公開網站](https://andydrewie.github.io/world-standards-engine/reviews/zh-Hant.html)只提供預先算好的案例。
-
 ## 命令列與 JSON
 
-從標準輸入讀取[供應訂單測試檔](runs/chain/change.json)，將輸出與[留存的決策摘要](runs/chain/brief.json)比對。測試檔的 `handoff` 應為 `hold-proposal`。換成自己儲存的訂單，即可重新評估。
+安裝前可先查閱 [JSON 欄位說明](docs/decision-brief-v1.json)，內容與 `--brief --describe` 的輸出一致。以下指令可重跑[供應訂單測試檔](runs/chain/change.json)，也可換成自己儲存的訂單。
 
 ~~~sh
 ./scripts/review --brief supply - < runs/chain/change.json > brief.json
 ~~~
+
+在[留存的判定結果](runs/chain/brief.json)中，`changes.revised` 包含 `consent`。原核准只涵蓋舊材料，團隊需向買方確認是否同意變更。一旦買方明確拒絕，下一步就改為暫緩提案（`hold-proposal`）。只看待辦事項總數，會漏掉這項變化。
 
 [介面規格](docs/EXECUTIVE.md#integration-contract)涵蓋供應訂單、買方要求的聲明、設備、設計資料及試用展延。預設輸出一個雙語 `decision-brief/1` 物件。**結束代碼 0 只表示評估成功執行。** 派送工作前請先讀取 `handoff`。
 

@@ -1,4 +1,4 @@
-"""Cut the unobstructed roller and lift into the previous sign release.
+"""Conform the selected pinion scene onto the prior shutter-free release.
 
 Arguments: received films, current GATE + REOPEN negatives, fresh workspace,
 optional stems. Use the original per-encode IDR boundaries for a lossless join.
@@ -28,7 +28,7 @@ def span_to_join(movie):
 
 
 def build(prior, cache, work, stems):
-    expected = json.loads(Path(__file__).with_name("with-shutters.json").read_bytes())["files"]
+    expected = json.loads(Path(__file__).with_name("open-rail.json").read_bytes())["files"]
     dest = work / "release"
     dest.mkdir(exist_ok=True)
     subtitles(dest)

@@ -69,6 +69,7 @@ void liftReview(double t,bool tall,bool alt) {
     if(retract<1) {
         size_t bar=faces.size();
         tracks({0,0,0},"PARTNER","REV  C",1);
+        for(int s:{-1,1}) pinion({s*5.023,0,-.458},s,1.416+1.24*lift,0);
         stage(bar,{0,3.875*lift,.95-2.74*retract},1,0,-1.45*retract);
     }
 

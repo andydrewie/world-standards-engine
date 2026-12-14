@@ -1,0 +1,258 @@
+{
+  "schema": "wse-source-review/1",
+  "context": {
+    "entity": "EXAMPLE:Manufacturing-01",
+    "site": "Factory 7",
+    "period": "FY2027",
+    "proposal": "Illustrative Line 7 revision C with outsourced maintenance and a named equipment supplier",
+    "actionDate": "2027-02-01"
+  },
+  "sources": [
+    {
+      "id": "eu-esrs-e3",
+      "edition": "Delegated Regulation (EU) 2023/2772, Annex I",
+      "sha256": "e32029c5397048c80327788e93b2302565cdd75119a4bbcf6a708a377320d6da"
+    },
+    {
+      "id": "eu-gdpr",
+      "edition": "Regulation (EU) 2016/679",
+      "sha256": "95347a8936bd2923ab93b4b3024b14004d7cffff4d9571b63de5fd90a545d94b"
+    },
+    {
+      "id": "gri-2",
+      "edition": "2021",
+      "sha256": "d65e79f1b42ee2a6ea48ec8e7352273cc52632e18bad25921f2985933ae317f7"
+    },
+    {
+      "id": "ias-16",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "sha256": "0b5d8a3850c3c7f9273532c38e3b85a7f2df467df155b7568f4d28a995ce435f"
+    },
+    {
+      "id": "ifrs-s1",
+      "edition": "Issued June 2023 · annual periods starting 2024-01-01 onward · earlier with S2",
+      "sha256": "098964ac5e63109703cc461895a7710e579f01505e294b65a5b1a3f6ebe6d6e2"
+    },
+    {
+      "id": "ifrs-s2",
+      "edition": "Issued June 2023 · annual periods starting 2024-01-01 onward · earlier with S1",
+      "sha256": "4c9096fb23bb0c61d927595c243f50189811509aa130a79bd486597ba8fbcf08"
+    },
+    {
+      "id": "wse-buyer-consent",
+      "edition": "WSE v1.0 · 14 December 2026",
+      "sha256": "f29d9fe865511429ba6fbe4faea35e326d237149caaf8fa025a6588f36bfe8fe"
+    },
+    {
+      "id": "wse-buyer-trust",
+      "edition": "WSE v1.0 · 14 December 2026",
+      "sha256": "678d550b777eea191c981a4bd47b30701e94823a33c7889519540e0258293cfc"
+    }
+  ],
+  "records": [
+    {
+      "key": "wse-buyer-consent.revision",
+      "lane": "scope",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Simulation / Adopted order policy P04, revision condition",
+      "reviewer": "Fictional Sales",
+      "entity": "EXAMPLE:Manufacturing-01",
+      "site": "Factory 7",
+      "period": "FY2027",
+      "scope": "d5991b4ebe1651dcc3948b9ebd49e3004ef57a8486b2ab7159a2a03497ec0f10"
+    },
+    {
+      "key": "wse-buyer-consent.revision",
+      "lane": "evidence",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Simulation / Consent 7, clause 2 identifies revision C",
+      "reviewer": "Fictional Sales",
+      "entity": "EXAMPLE:Manufacturing-01",
+      "site": "Factory 7",
+      "period": "FY2027",
+      "scope": "01acf7df587bf2c43b39af0aab14df3e51210c0a98045b842d725398bdce1c86"
+    },
+    {
+      "key": "wse-buyer-consent.site",
+      "lane": "scope",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Simulation / Adopted order policy P04, site condition",
+      "reviewer": "Fictional Sales",
+      "entity": "EXAMPLE:Manufacturing-01",
+      "site": "Factory 7",
+      "period": "FY2027",
+      "scope": "47cc548de8e999de43a7699c74298de42527324e01ecdba922b41ea8070286e9"
+    },
+    {
+      "key": "wse-buyer-consent.site",
+      "lane": "evidence",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Simulation / Consent 7, annex A lists Factory 7",
+      "reviewer": "Fictional Sales",
+      "entity": "EXAMPLE:Manufacturing-01",
+      "site": "Factory 7",
+      "period": "FY2027",
+      "scope": "ad2d8420797a86bd4d399fa818d47745045fcd4be146e73b0a7da030a54a4c4d"
+    },
+    {
+      "key": "wse-buyer-trust.preference",
+      "lane": "scope",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Simulation / Purchasing preference chosen for comparison",
+      "reviewer": "Fictional Account manager",
+      "entity": "EXAMPLE:Manufacturing-01",
+      "site": "Factory 7",
+      "period": "FY2027",
+      "scope": "aae553ae9f0a1a1fa166d22c59cac50c3cf5bce5ac109e3a42917707eadcf43b"
+    },
+    {
+      "key": "wse-buyer-trust.preference",
+      "lane": "evidence",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Simulation / Purchasing rubric §3 assigns weight to reliability",
+      "reviewer": "Fictional Account manager",
+      "entity": "EXAMPLE:Manufacturing-01",
+      "site": "Factory 7",
+      "period": "FY2027",
+      "scope": "aa3d4ba0fd541188288d41e0ab615547edb978fa94de50921f8f3595939b7425"
+    },
+    {
+      "key": "eu-gdpr.processing-instructions",
+      "lane": "scope",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Simulation / Processor activity memo §§1–3, Art 28 scope accepted",
+      "reviewer": "Fictional Counsel",
+      "entity": "EXAMPLE:Manufacturing-01",
+      "site": "Factory 7",
+      "period": "FY2027",
+      "scope": "37cf5501b101a2725a0cefd5ec5bb8844e07d30f61178dd6014f9b2cd9bd6d88"
+    },
+    {
+      "key": "eu-gdpr.processing-instructions",
+      "lane": "evidence",
+      "state": "no",
+      "recorded": "2026-12-14",
+      "ref": "Simulation / Redline §4 allows vendor-defined processing without instructions or a legal exception",
+      "reviewer": "Fictional Counsel",
+      "entity": "EXAMPLE:Manufacturing-01",
+      "site": "Factory 7",
+      "period": "FY2027",
+      "scope": "9ef5c9b66f976b087fdb8838b8cfccd8adf45ec3f7009b69e8816cdce7a657e0"
+    },
+    {
+      "key": "ias-16.cost",
+      "lane": "scope",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Simulation / IFRS policy F-2 treats this line as equipment",
+      "reviewer": "Fictional Controller",
+      "entity": "EXAMPLE:Manufacturing-01",
+      "site": "Factory 7",
+      "period": "FY2027",
+      "scope": "15988a9e331d3b60c815f567b64ae9153d6a21074b1b8e308b966e3a62b28b93"
+    },
+    {
+      "key": "ias-16.cost",
+      "lane": "evidence",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Simulation / Purchase order and invoice reconcile to lot 07",
+      "reviewer": "Fictional Controller",
+      "entity": "EXAMPLE:Manufacturing-01",
+      "site": "Factory 7",
+      "period": "FY2027",
+      "scope": "8fa94cd550332dc94308f2da5c2b8264ea1c199113f3254c42f318e61bbf147c"
+    },
+    {
+      "key": "gri-2.entities",
+      "lane": "scope",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Simulation / Report scope note §2, chosen GRI basis",
+      "reviewer": "Fictional Reporting",
+      "entity": "EXAMPLE:Manufacturing-01",
+      "site": "Factory 7",
+      "period": "FY2027",
+      "scope": "4e3da3f748adef960d87c6d1d3916d07f65e2b0f9d33688442e1872a0a1ac9dd"
+    },
+    {
+      "key": "gri-2.entities",
+      "lane": "evidence",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Simulation / Boundary schedule row 3 names this entity",
+      "reviewer": "Fictional Reporting",
+      "entity": "EXAMPLE:Manufacturing-01",
+      "site": "Factory 7",
+      "period": "FY2027",
+      "scope": "2435204a529f0b7b5e7bd7dde9e799664df2129a42dd3b402bda055e583842f2"
+    },
+    {
+      "key": "ifrs-s1.reporting-entity",
+      "lane": "scope",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Simulation / Sustainability disclosure basis §1",
+      "reviewer": "Fictional Reporting",
+      "entity": "EXAMPLE:Manufacturing-01",
+      "site": "Factory 7",
+      "period": "FY2027",
+      "scope": "45981edce31f528b22a082985f0635ab63af83128161a14dd2430ea1915d309b"
+    },
+    {
+      "key": "ifrs-s1.reporting-entity",
+      "lane": "evidence",
+      "state": "no",
+      "recorded": "2026-12-14",
+      "ref": "Simulation / Reporting boundary omits a consolidated subsidiary",
+      "reviewer": "Fictional Reporting",
+      "entity": "EXAMPLE:Manufacturing-01",
+      "site": "Factory 7",
+      "period": "FY2027",
+      "scope": "39ddb0e94d3cb048f671294f620d2f6df6a538e3219780dc21e0a8300c53d829"
+    },
+    {
+      "key": "ifrs-s2.physical",
+      "lane": "scope",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Simulation / Flood risk is in the selected assessment",
+      "reviewer": "Fictional Risk",
+      "entity": "EXAMPLE:Manufacturing-01",
+      "site": "Factory 7",
+      "period": "FY2027",
+      "scope": "9ab4580abcc756a0c53663992c8b2004f1ba271895b08f658ba90338e59f2cf1"
+    },
+    {
+      "key": "ifrs-s2.physical",
+      "lane": "evidence",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Simulation / Flood scenario memo §7 links downtime to expected cash flows",
+      "reviewer": "Fictional Risk",
+      "entity": "EXAMPLE:Manufacturing-01",
+      "site": "Factory 7",
+      "period": "FY2027",
+      "scope": "220c54f892ef76b11030ccdd08cb59f60eb807fe6e5df6832534fff58e3283fc"
+    },
+    {
+      "key": "wse-buyer-consent.revision",
+      "lane": "evidence",
+      "state": "withdrawn",
+      "recorded": "2026-12-15",
+      "ref": "Simulation / addendum withdraws clause 2 only. Annex A remains in force.",
+      "reviewer": "Fictional Sales",
+      "entity": "EXAMPLE:Manufacturing-01",
+      "site": "Factory 7",
+      "period": "FY2027",
+      "scope": "01acf7df587bf2c43b39af0aab14df3e51210c0a98045b842d725398bdce1c86"
+    }
+  ]
+}

@@ -1,0 +1,482 @@
+{
+  "version": "wse-source-receipts/1",
+  "observed": "2026-12-14",
+  "method": "Public HTTPS responses observed via curl with redirects followed. SHA-256 records response body bytes at the time of observation. It cannot authenticate the publication. Dynamic pages may change. No publisher files retained here.",
+  "rights": [
+    "GRI is the source of the linked publications. Its website terms allow attributed public links without endorsement. They restrict automated access and incorporation of protected content in software or databases. Public retrieval preceded identification of that restriction. No further requests to GRI were made after review. Do not automate refreshes. Obtain permission before integrating publisher content. Separate terms cover the taxonomy.",
+    "Review GHG Protocol terms and IFRS Foundation licensing separately. Linking does not grant redistribution rights."
+  ],
+  "limitations": [
+    "English GRI catalog coverage counts numbered editions. The two GRI 306 entries have different scopes. The bundled set and glossary are excluded.",
+    "Names and numbers identify references. GRI subject labels, bilingual questions and evidence requests are independent WSE review aids, not translations, normative criteria, certified software or a conformance assessment. A qualified reviewer must obtain the applicable publication and check scope and interpretation separately.",
+    "Observation date is distinct from issuance, effective date, reporting period and adoption. Confirm revisions with the publisher."
+  ],
+  "observations": [
+    {
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "status": 200,
+      "bytes": 103030,
+      "sha256": "1d0bb3082415b3b7317f47deb494394a4986de4fe9d1a9c2da3ec178053a7c72",
+      "basis": "GRI publisher link for readers checking bibliographic numbers and editions. Subject labels and prompts are independent editorial descriptions.",
+      "sourceIds": [
+        "gri-1",
+        "gri-2",
+        "gri-3",
+        "gri-11",
+        "gri-12",
+        "gri-13",
+        "gri-14",
+        "gri-101",
+        "gri-102",
+        "gri-103",
+        "gri-201",
+        "gri-202",
+        "gri-203",
+        "gri-204",
+        "gri-205",
+        "gri-206",
+        "gri-207",
+        "gri-301",
+        "gri-302",
+        "gri-303",
+        "gri-305",
+        "gri-306-2016",
+        "gri-306-2020",
+        "gri-308",
+        "gri-401",
+        "gri-402",
+        "gri-403",
+        "gri-404",
+        "gri-405",
+        "gri-406",
+        "gri-407",
+        "gri-408",
+        "gri-409",
+        "gri-410",
+        "gri-411",
+        "gri-413",
+        "gri-414",
+        "gri-415",
+        "gri-416",
+        "gri-417",
+        "gri-418"
+      ]
+    },
+    {
+      "url": "https://www.globalreporting.org/standards/standards-development/",
+      "status": 200,
+      "bytes": 99117,
+      "sha256": "48c1224533125fd30e56a5370dc82aa4edbb068cc40b5e3897b73c23a922df0a",
+      "basis": "Standards projects and transition dates. Financial sector releases scheduled for 2027 excluded from the numbered catalog.",
+      "sourceIds": [
+        "gri-1",
+        "gri-2",
+        "gri-3",
+        "gri-101",
+        "gri-102",
+        "gri-103"
+      ]
+    },
+    {
+      "url": "https://www.globalreporting.org/media/0ymfh0xu/gssb-basis-for-conclusions_gri-universal-standards-project.pdf",
+      "status": 200,
+      "bytes": 457091,
+      "sha256": "2c5eec3044904bd298e33ed428ea0154b4ec0042e9bccb2a747bc95e51cde774",
+      "basis": "Universal Standards development rationale.",
+      "sourceIds": [
+        "gri-1",
+        "gri-2",
+        "gri-3"
+      ]
+    },
+    {
+      "url": "https://www.globalreporting.org/media/zauil2g3/public-faqs-universal-standards.pdf",
+      "status": 200,
+      "bytes": 274014,
+      "sha256": "ff0085ef507aa5f40a10db23bf1504c86a4638d890ba3b52ebd70cfa3f69512f",
+      "basis": "Public explanation of the Universal Standards and reporting options.",
+      "sourceIds": [
+        "gri-1",
+        "gri-2",
+        "gri-3"
+      ]
+    },
+    {
+      "url": "https://www.globalreporting.org/media/n5lf4o5x/faqs-biodiversity_external_final_updated-oct-2024.pdf",
+      "status": 200,
+      "bytes": 239490,
+      "sha256": "1b630bddfc6c329c62a108e55b2fb713bd39426ea9c7e63139e7b7fce1dbbe98",
+      "basis": "Location and scope of the biodiversity revision.",
+      "sourceIds": [
+        "gri-101"
+      ]
+    },
+    {
+      "url": "https://www.globalreporting.org/media/ubsdd33q/water-and-effluents-topic-standard-faqs.pdf",
+      "status": 200,
+      "bytes": 125728,
+      "sha256": "e352c6e0fedbe493c909f42e3bd173f5b450f4ffc16f40435a69a3f30fb8f0bc",
+      "basis": "Water quantity distinctions and site context.",
+      "sourceIds": [
+        "gri-303"
+      ]
+    },
+    {
+      "url": "https://www.globalreporting.org/media/khrffibj/waste-topic-standard-faqs.pdf",
+      "status": 200,
+      "bytes": 116166,
+      "sha256": "38a6e2ccc342ec029a0e521ee778ff6a8a028107181ffa5acbdabfbed566b817",
+      "basis": "Edition-specific treatment of spills and waste.",
+      "sourceIds": [
+        "gri-306-2016",
+        "gri-306-2020"
+      ]
+    },
+    {
+      "url": "https://www.globalreporting.org/media/qcqiyawo/occupational-health-and-safety-topic-standard-faqs.pdf",
+      "status": 200,
+      "bytes": 127121,
+      "sha256": "11cefc81f555cdd19007b52435491543a8a1cf85677fa794c09dace8d1c3d380",
+      "basis": "Worker populations and occupational injury reporting context.",
+      "sourceIds": [
+        "gri-403"
+      ]
+    },
+    {
+      "url": "https://www.globalreporting.org/standards/standards-development/topic-standard-for-climate-change-and-energy/",
+      "status": 200,
+      "bytes": 104828,
+      "sha256": "8deb2a592a55a27f1d7dc1e6996aad1cafba9407cde77b2fe64e11e37b36e4ee",
+      "basis": "Revised topic standard project.",
+      "sourceIds": [
+        "gri-102",
+        "gri-103"
+      ]
+    },
+    {
+      "url": "https://www.globalreporting.org/media/ptrf3nuv/item-06-gri-topic-standard-for-climate-change-basis-for-conclusions.pdf",
+      "status": 200,
+      "bytes": 517933,
+      "sha256": "cc613db8c736624d0f90dafa2b1dd3eee5ddcae7903cc5b4cb9c69bb6c80b601",
+      "basis": "Climate revision rationale and previous disclosure numbers.",
+      "sourceIds": [
+        "gri-102",
+        "gri-201",
+        "gri-305"
+      ]
+    },
+    {
+      "url": "https://www.globalreporting.org/media/qvzfnefh/item-07-gri-topic-standard-for-energy-basis-for-conclusions.pdf",
+      "status": 200,
+      "bytes": 403063,
+      "sha256": "08b5b585c3177b68f2f0741ed0edb4b1d8f3e0e64a7e59b476e3f0b3f00d224c",
+      "basis": "Energy revision rationale and numbering.",
+      "sourceIds": [
+        "gri-103",
+        "gri-302"
+      ]
+    },
+    {
+      "url": "https://www.globalreporting.org/media/skah10bp/gri-102-and-ifrs-s2-statement-on-reporting-on-both-standards-and-equivalence.pdf",
+      "status": 200,
+      "bytes": 253557,
+      "sha256": "2d7cbdb454773268b04ccd94afbe2c714e106daa6ae8e6909e6090121cef25cf",
+      "basis": "Reporting interaction for selected emissions disclosures. No general substitution assumed.",
+      "sourceIds": [
+        "gri-102"
+      ]
+    },
+    {
+      "url": "https://www.globalreporting.org/copyright/",
+      "status": 200,
+      "bytes": 89096,
+      "sha256": "46baad2eda6e66611bf344a80f7bfcfd1cb48e81311219e2b02b96fb8def2d41",
+      "basis": "Publisher licensing boundary for protected content.",
+      "sourceIds": [
+        "gri-1",
+        "gri-2",
+        "gri-3",
+        "gri-11",
+        "gri-12",
+        "gri-13",
+        "gri-14",
+        "gri-101",
+        "gri-102",
+        "gri-103",
+        "gri-201",
+        "gri-202",
+        "gri-203",
+        "gri-204",
+        "gri-205",
+        "gri-206",
+        "gri-207",
+        "gri-301",
+        "gri-302",
+        "gri-303",
+        "gri-305",
+        "gri-306-2016",
+        "gri-306-2020",
+        "gri-308",
+        "gri-401",
+        "gri-402",
+        "gri-403",
+        "gri-404",
+        "gri-405",
+        "gri-406",
+        "gri-407",
+        "gri-408",
+        "gri-409",
+        "gri-410",
+        "gri-411",
+        "gri-413",
+        "gri-414",
+        "gri-415",
+        "gri-416",
+        "gri-417",
+        "gri-418",
+        "gri-taxonomy"
+      ]
+    },
+    {
+      "url": "https://www.globalreporting.org/standards/gri-sustainability-taxonomy/",
+      "status": 200,
+      "bytes": 91155,
+      "sha256": "b71112a302e13e77f49e50cc31b9ad14c77bc11282fab235cc422bbd9f5012e5",
+      "basis": "XBRL taxonomy release date and publisher use terms.",
+      "sourceIds": [
+        "gri-taxonomy"
+      ]
+    },
+    {
+      "url": "https://ghgprotocol.org/corporate-standard",
+      "status": 200,
+      "bytes": 67440,
+      "sha256": "93e9efb00b597fb0e0cb92fe8d9bf2de2640aaf665dd234b449714242458d4ed",
+      "basis": "Corporate Standard · corporate-level inventory",
+      "sourceIds": [
+        "ghg-corporate"
+      ]
+    },
+    {
+      "url": "https://ghgprotocol.org/scope-2-guidance",
+      "status": 200,
+      "bytes": 65690,
+      "sha256": "436539e3558c0871d69fbdaf67d1252cdbb81fcd1495dfc99df90d31891dfce3",
+      "basis": "Scope 2 Guidance · market-based method and quality criteria",
+      "sourceIds": [
+        "ghg-scope-2"
+      ]
+    },
+    {
+      "url": "https://ghgprotocol.org/corporate-value-chain-scope-3-standard",
+      "status": 200,
+      "bytes": 78626,
+      "sha256": "1f551ec56a39895fb9f881c1b20435dc9f031ba9c633cffc404ea214b9f2c289",
+      "basis": "Scope 3 Standard · upstream and downstream categories",
+      "sourceIds": [
+        "ghg-scope-3"
+      ]
+    },
+    {
+      "url": "https://ghgprotocol.org/land-sector-and-removals-standard",
+      "status": 200,
+      "bytes": 57399,
+      "sha256": "20f4175614a71a9f36a86b66c80145dcb4ace3917c982968e5e65ce8ae0502e5",
+      "basis": "LSR Standard · v1.1 notice and effective date",
+      "sourceIds": [
+        "ghg-land"
+      ]
+    },
+    {
+      "url": "https://ghgprotocol.org/product-standard",
+      "status": 200,
+      "bytes": 74147,
+      "sha256": "86eb2703b35fbac6a9162ca4ddf32b798487411f6c1e2f2991f6a0f0bb63ff5e",
+      "basis": "Product Standard · life cycle inventory",
+      "sourceIds": [
+        "ghg-product"
+      ]
+    },
+    {
+      "url": "https://ghgprotocol.org/project-protocol",
+      "status": 200,
+      "bytes": 60262,
+      "sha256": "4e3f47ff2a6798de545c56d78f40fab875ce5fb5c8453e784cd4bdd5c1d7f3f0",
+      "basis": "Project Protocol · revision notice and baseline assessment",
+      "sourceIds": [
+        "ghg-project"
+      ]
+    },
+    {
+      "url": "https://ghgprotocol.org/ghg-protocol-cities",
+      "status": 200,
+      "bytes": 64335,
+      "sha256": "e4da479ce0f70c069406680fc1ab79c7c880fa950d57f7d278e8d03b24344aa6",
+      "basis": "GPC · community-scale inventories",
+      "sourceIds": [
+        "ghg-cities"
+      ]
+    },
+    {
+      "url": "https://ghgprotocol.org/policy-and-action-standard",
+      "status": 200,
+      "bytes": 69505,
+      "sha256": "b0b4ddce487a152c8733e1173f4f37f20a42a737abfcdb85bdc58d5977ddf07d",
+      "basis": "Policy and Action Standard · mitigation effects",
+      "sourceIds": [
+        "ghg-policy-action"
+      ]
+    },
+    {
+      "url": "https://ghgprotocol.org/mitigation-goal-standard",
+      "status": 200,
+      "bytes": 70185,
+      "sha256": "5f77f61069a7e927f7046d04a57570b129f494f6e318e738d68b552eab2589fd",
+      "basis": "Mitigation Goal Standard · goal assessment",
+      "sourceIds": [
+        "ghg-mitigation-goal"
+      ]
+    },
+    {
+      "url": "https://ghgprotocol.org/actions-and-market-instruments-standard",
+      "status": 200,
+      "bytes": 48450,
+      "sha256": "aebfa370c2127cef48e9d36db84404638984ee2013dd438d0eb4b321dbc131ee",
+      "basis": "Phase 1 white paper · request for information",
+      "sourceIds": [
+        "ghg-ami"
+      ]
+    },
+    {
+      "url": "https://ghgprotocol.org/terms-use",
+      "status": 200,
+      "bytes": 58425,
+      "sha256": "eecb2af98cf450cb1e98b09dafec4aacf40470a2eec10d1aee99247db504bd59",
+      "basis": "Terms for GHG Protocol publisher content.",
+      "sourceIds": [
+        "ghg-corporate",
+        "ghg-scope-2",
+        "ghg-scope-3",
+        "ghg-land",
+        "ghg-product",
+        "ghg-project",
+        "ghg-cities",
+        "ghg-policy-action",
+        "ghg-mitigation-goal",
+        "ghg-ami"
+      ]
+    },
+    {
+      "url": "https://www.ifrs.org/issued-standards/sasb-standards/",
+      "status": 200,
+      "bytes": 116490,
+      "sha256": "32cf3c9b02b9a0d4d935db8e1f34a98c103290e939d6fc98d9b79adcbfeab5e6",
+      "basis": "IFRS Foundation · SASB Standards industry overview",
+      "sourceIds": [
+        "sasb-standards"
+      ]
+    },
+    {
+      "url": "https://tnfd.global/recommendations/",
+      "status": 200,
+      "bytes": 131836,
+      "sha256": "c203b57ae66d932c5cc442235de7c098ed020c135169022d243f08805e8c09d8",
+      "basis": "Disclosure recommendations · Strategy D",
+      "sourceIds": [
+        "tnfd-recommendations"
+      ]
+    },
+    {
+      "url": "https://tnfd.global/publication/additional-guidance-on-assessment-of-nature-related-issues-the-leap-approach/",
+      "status": 200,
+      "bytes": 244294,
+      "sha256": "686f537b9c957e565d77b71a1183679250d53cb00cecd12aaeb95e7b7f97aeee",
+      "basis": "LEAP approach · v2.0 guidance",
+      "sourceIds": [
+        "tnfd-leap"
+      ]
+    },
+    {
+      "url": "https://www.cdp.net/en/disclose/question-bank",
+      "status": 200,
+      "bytes": 1109746,
+      "sha256": "f7a11d7ea8f080e69488f7fb9f88ad96030c6b7078e7ed670762a693c5a1bf10",
+      "basis": "Question bank · changes to the 2026 questionnaire",
+      "sourceIds": [
+        "cdp-questionnaire"
+      ]
+    },
+    {
+      "url": "https://sciencebasedtargets.org/corporate-net-zero",
+      "status": 200,
+      "bytes": 249979,
+      "sha256": "7ffb0fc4e936f33b0dc0687a4e631ffa43367415f5cd4170221cdf863b7e1e7b",
+      "basis": "Corporate Net-Zero Standard · version transition",
+      "sourceIds": [
+        "sbti-net-zero"
+      ]
+    },
+    {
+      "url": "https://www.globalreporting.org/media/om0ouopn/tax-topic-standard-faqs.pdf",
+      "status": 200,
+      "bytes": 120675,
+      "sha256": "8ebac62760384641c66ee5043ce48b42512ad74b9b1a5a6d6631d0dee4439de4",
+      "basis": "GRI public discussion of country-level tax information.",
+      "sourceIds": [
+        "gri-207"
+      ]
+    },
+    {
+      "url": "https://www.globalreporting.org/media/mgspa4n4/gri-global-website-term-of-use-mpgc-05222025_25-august.pdf",
+      "status": 200,
+      "bytes": 232165,
+      "sha256": "6e4d479d3e55a7ea7adda158a8e0a7b6f52cdb252c718a9c1f20da1095bd9327",
+      "basis": "GRI website terms, 28 August 2025, sections 3–6. Public linking, use restrictions and permissions.",
+      "sourceIds": [
+        "gri-1",
+        "gri-2",
+        "gri-3",
+        "gri-11",
+        "gri-12",
+        "gri-13",
+        "gri-14",
+        "gri-101",
+        "gri-102",
+        "gri-103",
+        "gri-201",
+        "gri-202",
+        "gri-203",
+        "gri-204",
+        "gri-205",
+        "gri-206",
+        "gri-207",
+        "gri-301",
+        "gri-302",
+        "gri-303",
+        "gri-305",
+        "gri-306-2016",
+        "gri-306-2020",
+        "gri-308",
+        "gri-401",
+        "gri-402",
+        "gri-403",
+        "gri-404",
+        "gri-405",
+        "gri-406",
+        "gri-407",
+        "gri-408",
+        "gri-409",
+        "gri-410",
+        "gri-411",
+        "gri-413",
+        "gri-414",
+        "gri-415",
+        "gri-416",
+        "gri-417",
+        "gri-418",
+        "gri-taxonomy"
+      ]
+    }
+  ],
+  "failures": []
+}

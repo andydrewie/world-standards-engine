@@ -2,19 +2,42 @@
 
 World Standards Engine 依選定的法規、標準、合約與內規審查企業決策提案。團隊與 AI 代理可在本機執行審查，逐項追溯判定依據。提案變更後，重新評估即可查明哪些判定仍然成立、哪些必須複核，以及下一步由誰負責。
 
-[涵蓋範圍](COVERAGE.md) · [在本機執行](#在本機執行) · [代理介面](docs/decision-brief-v1.json) · [輸出範例](runs/chain/brief.json) · [English](README.md)
+[規範目錄](docs/standards/README.md) · [在本機執行](#在本機執行) · [代理介面](docs/decision-brief-v1.json) · [輸出範例](runs/chain/brief.json) · [English](README.md)
 
-<a href="https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant">
+[▶ 國語橫式 · 59.4 秒](https://andydrewie.github.io/world-standards-engine/before/landscape-cmn-zh-Hant.mp4) · [國語直式](https://andydrewie.github.io/world-standards-engine/before/portrait-cmn-zh-Hant.mp4) · [另版下載 · 繁中字幕](https://raw.githubusercontent.com/andydrewie/world-standards-engine/7adc9ea6cf35372f9f341c2193c3b9c82fa82bac/before/landscape-cmn-zh-Hant.mp4) · [製作紀錄](media/sign/README.md)
+
+<a href="https://andydrewie.github.io/world-standards-engine/before/landscape-cmn-zh-Hant.mp4">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="media/before/posters/landscape.jpg">
-    <source media="(max-width: 560px) and (orientation: portrait)" srcset="media/sign/previews/portrait-cmn-zh-Hant.webp">
-    <img width="100%" src="media/sign/previews/landscape-cmn-zh-Hant.webp" alt="《在你答應之前》客戶同意的製程版本與提案不同，主管在預算書前停筆。點選播放國語有聲版。">
+    <source media="(max-width: 560px) and (orientation: portrait) and (pointer: coarse) and (hover: none)" srcset="media/before/posters/portrait.jpg">
+    <img width="100%" src="media/before/posters/landscape.jpg" alt="播放《在你答應之前》國語橫式版，59.4 秒。">
   </picture>
 </a>
 
-[在你答應之前 · 59.4 秒](media/sign/README.md) · [已發布的國語有聲版](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant) · [英語配繁中字幕](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant&audio=en)
+## 這項決策要查哪些要求？
 
-## 規範來源與已實作的檢查
+**客戶同意在這座工廠生產，也同意變更製程嗎？** 在[模擬審查](research/atlas/line-7.json)中，客戶撤回製程改版的同意，原廠址的同意仍然有效。財務報導與個資處理的判定也維持不變。
+
+[**瀏覽全部 17 個領域**](docs/standards/README.md) · [離線瀏覽器](docs/standards/WSE.html) · [建立審查](docs/standards/usage.md) · [來源資料](catalog/atlas/) · [研究界線](research/atlas/README.md)
+
+<!-- atlas-count -->
+**833 筆資料**，涵蓋標準、法規、買方條款、指引及 18 份 WSE 範本。其中 **188 筆**附有 **356 項佐證問題**，其餘 **645 筆**供查閱。[決策規則](COVERAGE.md)另行統計。
+<!-- /atlas-count -->
+
+| 決策問題 | 可查閱的依據 |
+| --- | --- |
+| 報告要涵蓋哪些資訊？ | [GRI](docs/standards/corporate-governance.md#wse-gri-2)、[ISSB 的 IFRS S1](docs/standards/sustainability-environment.md#wse-ifrs-s1) 與 [S2](docs/standards/sustainability-environment.md#wse-ifrs-s2)、[CSRD 與 ESRS](docs/standards/sustainability-environment.md#wse-eu-csrd)、[溫室氣體盤查議定書](docs/standards/sustainability-environment.md) |
+| 設備成本能否入帳？查核時要提供什麼？ | [IASB 會計準則，含 IAS 16、IFRS 15](docs/standards/financial-accounting.md)、[ISA、PCAOB 與 IESBA](docs/standards/assurance-ethics.md)、[稅務與 XBRL 申報](docs/standards/tax-regulatory-reporting.md) |
+| 上市公司要揭露哪些資訊？ | [美國會計準則](docs/standards/financial-accounting.md#wse-us-asc-606)、[SEC Regulation S-K](docs/standards/cybersecurity-ot.md#wse-sec-sk-106)、[SOX 第 404 條](docs/standards/assurance-ethics.md#wse-sox-404)、[臺灣證交所](docs/standards/sustainability-environment.md#wse-market-twse)與[當地採用情形](COVERAGE.md#verification-and-open-boundaries) |
+| 這筆投資由誰核准？ | [公司治理、COSO 與反賄賂](docs/standards/corporate-governance.md)、[巴塞爾規範、FATF 與支付](docs/standards/payments-financial-crime.md) |
+| 客戶資料可以交給這家服務商嗎？ | [GDPR](docs/standards/privacy-data.md#wse-eu-gdpr)、[NIS2、DORA 與 NIST](docs/standards/cybersecurity-ot.md)、[歐盟 AI 法與 AI RMF](docs/standards/ai-systems.md) |
+| 能更換供應商或軟體版本嗎？ | [Apple 與物質限制](docs/standards/materials-circularity.md)、[台積電、軟體來源與 CRA](docs/standards/software-hardware-supply-chain.md)、[ISO 9001 與車用品質](docs/standards/product-safety-quality.md) |
+| 產線能開工和出貨嗎？ | [SEMI 與廠務條件](docs/standards/facilities-local-operations.md)、[RBA 與勞動人權](docs/standards/labor-human-rights.md)、[海關、出口管制與 CBAM](docs/standards/trade-export-sanctions.md) |
+| 方案改變後，哪些責任仍在？ | [合約、智財與競爭](docs/standards/contracts-ip-competition.md)、[營運韌性](docs/standards/continuity-commercial-viability.md)、[內規與商業考量](docs/standards/templates.md) |
+
+審查者確認版本與條款是否適用。WSE 依日期核對範圍、衝突及撤回紀錄。價格再低也無法補足客戶同意書。僅供查閱的項目仍須另行查核。
+
+<details>
+<summary>查看既有流程中各項決策規則與實作範圍</summary>
 
 審查人員選定政策，確認適用的版本、司法管轄區與條款。[Lean 4](engine/README.md) 執行已建模的規則，[XBRL](adapters/company_ixbrl/README.md) 保留申報數據對應的主體、期間與單位。各流程的檢查項目與限制詳見[涵蓋範圍](COVERAGE.md)。
 
@@ -25,6 +48,8 @@ World Standards Engine 依選定的法規、標準、合約與內規審查企業
 | Apple [供應商行為準則與標準第 5 版，溫室氣體標準第 6 節](research/decision/apple/requirements.md) | 依[買方政策](cases/decision/buyer.json)比對同一期間符合條件的再生能源電量與全球製造 Apple 產品的用電量。 |
 | [ISO 14064-1:2018 與 14064-3:2019](docs/SCOPE.md#exactly-what-is-assessed) | 逐份比對查證聲明與範疇一排放主張的主體、期間、廠區、數量、盤查準則及查證程序。[技術吻合與能否據以使用](research/scope/interface.md)分開判定。 |
 | 金管會[公開發行公司取得或處分資產處理準則，2025 年 7 月 24 日版](cases/investigations/corporate-governance-tw-related-party/README.md) | 就臺灣公開發行公司向關係人取得不動產或設備的特定交易，判斷估價、事前核准與公告申報要件。 |
+
+</details>
 
 ### 規範來源改版時
 

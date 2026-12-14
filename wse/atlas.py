@@ -1,0 +1,326 @@
+"""A source index and a scoped, offline evidence review. No automatic legal applicability."""
+
+import argparse
+import csv
+from copy import deepcopy
+from collections import Counter, defaultdict
+from datetime import date
+import json
+import re
+import sys
+from urllib.parse import urlsplit
+
+from .board import resolve_groups
+from .records import ROOT, canonical, decode_json, digest, load
+from .service import EngineUnavailable, evaluate
+
+SNAPSHOT = "2026-12-14"
+SCHEMA = "wse-source-review/1"
+KINDS = ("law", "standard", "guidance", "buyer", "policy", "framework", "protocol", "consideration")
+CONTEXT = ("proposal", "entity", "site", "period", "actionDate")
+ASSERTION = ("entity", "site", "period", "scope", "recorded", "state")
+STATES = ("yes", "no", "unknown", "conflict", "withdrawn")
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def fields(obj, keys):
+    require(isinstance(obj, dict) and obj.keys() == set(keys), f"Expected only {sorted(keys)}")
+
+
+def string(value):
+    return isinstance(value, str) and value == value.strip() and bool(value) and value.isprintable()
+
+
+def names(obj, keys):
+    for key in keys:
+        require(string(obj[key]), f"Invalid or empty {key}")
+
+
+def input_names(obj, keys):
+    names(obj, keys)
+    placeholders = {"?", "-", "unknown", "tbd", "n/a", "n.a.", "none", "nil", "null", "missing",
+                    "unspecified", "pending", "未提供", "未知", "不明", "待確認", "無", "不適用"}
+    for key in keys:
+        require(obj[key].casefold() not in placeholders, f"Specify {key} before review")
+
+
+def day(value):
+    require(string(value) and date.fromisoformat(value).isoformat() == value, "Use YYYY-MM-DD")
+    return value
+
+
+def bilingual(value):
+    require(isinstance(value, list) and len(value) == 2 and all(map(string, value))
+            and re.search(r"[\u3400-\u9fff]", value[1]), "Expected English and Traditional Chinese")
+
+
+def identifier(value):
+    require(string(value) and re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", value), f"Invalid ID {value!r}")
+
+
+def catalog():
+    domains = {d["id"] for d in load(ROOT / "catalog/domains.json")["domains"]}
+    result = {}
+    required = "id name title issuer kind region edition domain url locator limit".split()
+    for path in sorted((ROOT / "catalog/atlas").glob("*.json")):
+        data = load(path)
+        fields(data, ("version", "sources"))
+        require(data["version"] == "wse-sources/1" and isinstance(data["sources"], list), path.name)
+        for src in data["sources"]:
+            fields(src, [*required, "question"] + (["checks"] if "checks" in src else []))
+            sid = src["id"]
+            identifier(sid)
+            require(sid not in result and src["domain"] in domains and src["kind"] in KINDS, sid)
+            try:
+                names(src, required)
+                url = urlsplit(src["url"])
+                require(url.scheme == "https" and url.hostname and not url.username, "Use a publisher URL")
+                bilingual(src["question"])
+                seen = set()
+                require(isinstance(src.get("checks", []), list), "Invalid checks")
+                for check in src.get("checks", []):
+                    fields(check, ("id", "locator", "question", "need"))
+                    identifier(check["id"])
+                    require(check["id"] not in seen and string(check["locator"]), check["id"])
+                    seen.add(check["id"])
+                    bilingual(check["question"])
+                    bilingual(check["need"])
+            except ValueError as error:
+                raise ValueError(f"{sid}: {error}") from error
+            result[sid] = src
+    require(result, "No source files available")
+    return dict(sorted(result.items()))
+
+
+def search(items, terms):
+    for item in items:
+        text = canonical(item).decode().casefold()
+        if all(word.casefold() in text for word in terms):
+            yield item
+
+
+def review_checks(sources):
+    return {f"{sid}.{q['id']}": q for sid, src in sources.items() for q in src.get("checks", [])}
+
+
+def pin(src):
+    return {"id": src["id"], "edition": src["edition"], "sha256": digest(canonical(src))}
+
+
+def start(context, selected, directory):
+    require(selected and len(set(selected)) == len(selected), "Select each source exactly once")
+    require(all(s in directory for s in selected), "Unknown source ID. Use find first.")
+    packet = dict(schema=SCHEMA, context=deepcopy(context), sources=[pin(directory[s]) for s in sorted(selected)],
+                  records=[])
+    validate(packet, directory)
+    return packet
+
+
+def validate(packet, directory):
+    fields(packet, ("schema", "context", "sources", "records"))
+    require(packet["schema"] == SCHEMA, "Unknown review version")
+    ctx = packet["context"]
+    fields(ctx, CONTEXT)
+    input_names(ctx, CONTEXT)
+    day(ctx["actionDate"])
+    require(isinstance(packet["sources"], list) and packet["sources"], "No selected sources")
+    selected = {}
+    for entry in packet["sources"]:
+        fields(entry, ("id", "edition", "sha256"))
+        sid = entry["id"]
+        identifier(sid)
+        require(sid in directory and sid not in selected, f"Duplicate or unavailable source {sid}")
+        require(entry == pin(directory[sid]), f"Changed source {sid}. Restore the pinned catalog or review again.")
+        selected[sid] = directory[sid]
+    keys = review_checks(selected)
+    require(isinstance(packet["records"], list), "Expected a record array")
+    seen = set()
+    for r in packet["records"]:
+        keys_expected = ("key", "lane", "ref", "reviewer", *ASSERTION)
+        fields(r, keys_expected)
+        names(r, keys_expected)
+        require(r["key"] in keys and r["lane"] in ("scope", "evidence"), "Unknown check or lane")
+        require(r["state"] in STATES and re.fullmatch(r"[0-9a-f]{64}", r["scope"]), "Invalid binding or state")
+        day(r["recorded"])
+        input_names(r, ("entity", "site", "period", "ref", "reviewer"))
+        encoded = canonical(r)
+        require(encoded not in seen, "Duplicate assertion")
+        seen.add(encoded)
+    return selected
+
+
+def binding(ctx, src, key, lane):
+    # Lean distinguishes entity, site and period errors. The digest binds the rest.
+    scope = [SCHEMA, pin(src), ctx["proposal"], ctx["actionDate"], key, lane]
+    return {**{k: ctx[k] for k in ("entity", "site", "period")}, "scope": digest(canonical(scope))}
+
+
+def record(packet, directory, *, key, lane, state, recorded, ref, reviewer):
+    sources = validate(packet, directory)
+    require(key in review_checks(sources), "Choose a selected source.check ID")
+    src = sources[key.partition(".")[0]]
+    row = dict(key=key, lane=lane, state=state, recorded=recorded, ref=ref, reviewer=reviewer,
+               **binding(packet["context"], src, key, lane))
+    result = {**packet, "records": [*packet["records"], row]}
+    validate(result, directory)
+    return deepcopy(result)
+
+
+def review(packet, directory, cutoff):
+    packet = deepcopy(packet)
+    sources = deepcopy(validate(packet, directory))
+    require(day(cutoff) >= SNAPSHOT, "This research catalog was assembled on 2026-12-14. Use a later or equal cutoff.")
+    checks = review_checks(sources)
+    ctx = packet["context"]
+    streams = defaultdict(list)
+    visible = []
+    for row in packet["records"]:
+        if row["recorded"] <= cutoff:
+            streams[row["key"], row["lane"]].append(row)
+            visible.append(row)
+    groups, support, rules = [], {}, []
+    for key in checks:
+        src = sources[key.partition(".")[0]]
+        for lane in ("scope", "evidence"):
+            stream = key + "." + lane
+            records = streams[key, lane]
+            latest = max((r["recorded"] for r in records), default=None)
+            groups.append(dict(id=stream, **binding(ctx, src, key, lane),
+                               records=[{k: r[k] for k in ASSERTION} for r in records]))
+            support[stream] = {"latest": [r for r in records if r["recorded"] == latest]}
+        rules.append(dict(id=key, interpretationId="atlas.v1." + key, profiles=["atlas"],
+                          domains=[src["domain"]], effect="condition",
+                          applies={"op": "fact", "key": key + ".scope"},
+                          requires={"op": "fact", "key": key + ".evidence"}))
+    claims, resolver, permission = resolve_groups(cutoff, "none", groups, support)
+    manual = [sid for sid, src in sources.items() if not src.get("checks")]
+    wire = dict(schemaVersion="1.0.0", decisionId="Atlas-" + digest(canonical(ctx)),
+                actionDate=ctx["actionDate"], knowledgeDate=cutoff, profile="atlas",
+                coverageGaps=manual, proposedAlternativeId="review", rules=rules,
+                alternatives=[dict(id="review", label="Evidence review", costs=[],
+                                   facts={key: v["state"] for key, v in claims.items()})])
+    result, execution = evaluate(wire)
+    findings = []
+    for item in result["alternatives"][0]["findings"]:
+        key = item["ruleId"]
+        prompt = checks[key]
+        scope, evidence = (claims[key + "." + lane] for lane in ("scope", "evidence"))
+        if scope["state"] in ("unknown", "conflict"):
+            next_step = ["Resolve applicability for this activity, edition and date.", "請確認活動、版本與日期的適用性。"]
+        elif item["evaluation"] in ("not-applicable", "satisfied"):
+            next_step = None
+        else:
+            next_step = prompt["need"]
+        findings.append(dict(**item, sourceId=key.partition(".")[0], locator=prompt["locator"],
+                             question=prompt["question"], scopeReview=scope, evidenceReview=evidence,
+                             nextStep=next_step))
+    require({f["ruleId"] for f in findings} == checks.keys(), "Incomplete evaluation")
+    return dict(schema="wse-source-result/1", catalogDate=SNAPSHOT, context=ctx, cutoff=cutoff,
+                sources=[{**pin(s), **{k: v for k, v in s.items() if k != "checks"}}
+                         for s in sources.values()], coverageGaps=manual, findings=findings,
+                counts=Counter(f["evaluation"] for f in findings), executionAuthorized=permission,
+                excludedLater=len(packet["records"]) - len(visible),
+                visiblePacketSha256=digest(canonical({**packet, "records": visible})),
+                execution={**resolver, **execution},
+                limits=["Selected evidence questions only. Applicability and records are reviewer inputs.",
+                        "僅審查所選佐證問題。適用性與紀錄由審查者提供。"])
+
+
+def assess(packet, directory, cutoff, compare_from=None):
+    current = review(packet, directory, cutoff)
+    if compare_from:
+        require(day(compare_from) < cutoff, "Comparison cutoff must be earlier")
+        prior = review(packet, directory, compare_from)
+        old = {r["ruleId"]: r for r in prior["findings"]}
+        delta = []
+        for f in current["findings"]:
+            key = f["ruleId"]
+            before = old[key]
+            lanes = [lane for lane in ("scopeReview", "evidenceReview") if f[lane] != before[lane]]
+            if lanes:
+                delta.append(dict(key=key, changed=lanes, previous=before, current=f))
+        current["comparison"] = dict(fromCutoff=compare_from, previousSha256=prior["visiblePacketSha256"],
+                                     changed=delta, unchanged=len(old) - len(delta))
+    return current
+
+
+def dispatch(argv):
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    p = commands.add_parser("browser", help="Write a standalone, bilingual search page")
+    p.add_argument("--output", required=True)
+    for name in ("find", "rules"):
+        p = commands.add_parser(name, help="Search source entries" if name == "find" else "Search registered decision rules")
+        p.add_argument("terms", nargs="*")
+        p.add_argument("--domain")
+        if name == "find":
+            p.add_argument("--kind", choices=KINDS)
+            p.add_argument("--region")
+            p.add_argument("--checkable", action="store_true")
+    p = commands.add_parser("start", help="Create a review without any positive assumptions")
+    for key in CONTEXT:
+        p.add_argument("--action-date" if key == "actionDate" else "--" + key, dest=key, required=True)
+    selection = p.add_mutually_exclusive_group(required=True)
+    selection.add_argument("--source", action="append")
+    selection.add_argument("--domain")
+    selection.add_argument("--all", action="store_true")
+    p = commands.add_parser("worksheet", help="Write a blank local spreadsheet for the pinned packet")
+    p.add_argument("packet")
+    p.add_argument("--output", required=True)
+    p.add_argument("--language", choices=["en", "zh-Hant"], default="en")
+    p = commands.add_parser("import-sheet", help="Add dated reviews from a matching UTF-8 CSV file")
+    p.add_argument("packet")
+    p.add_argument("sheet")
+    p = commands.add_parser("record", help="Append a dated reviewer assertion to a copy")
+    p.add_argument("packet")
+    for key in ("key", "recorded", "ref", "reviewer"):
+        p.add_argument("--" + key, required=True)
+    p.add_argument("--lane", choices=["scope", "evidence"], required=True)
+    p.add_argument("--state", choices=STATES, required=True)
+    p = commands.add_parser("assess", help="Run the evidence and rule evaluators")
+    p.add_argument("packet")
+    p.add_argument("--cutoff", required=True)
+    p.add_argument("--compare-from")
+    args = parser.parse_args(argv)
+    if args.command == "browser":
+        from .atlas_browser import write_browser
+        return {"file": str(write_browser(args.output))}
+    if args.command == "rules":
+        from .coverage import load_validated
+        rows = load_validated()["rules"].values()
+        return list(search((r for r in rows if not args.domain or args.domain in r["domains"]), args.terms))
+    directory = catalog()
+    if args.command == "find":
+        return list(search((s for s in directory.values()
+                            if (not args.domain or s["domain"] == args.domain)
+                            and (not args.kind or s["kind"] == args.kind)
+                            and (not args.region or s["region"].casefold() == args.region.casefold())
+                            and (not args.checkable or s.get("checks"))), args.terms))
+    if args.command == "start":
+        selected = args.source or [sid for sid, src in directory.items() if args.all or args.domain == src["domain"]]
+        return start({key: getattr(args, key) for key in CONTEXT}, selected, directory)
+    packet = decode_json(sys.stdin.read()) if args.packet == "-" else load(args.packet)
+    if args.command == "worksheet":
+        from .atlas_sheet import worksheet
+        return worksheet(packet, directory, args.language, args.output)
+    if args.command == "import-sheet":
+        from .atlas_sheet import apply_sheet
+        return apply_sheet(packet, directory, args.sheet)
+    if args.command == "record":
+        return record(packet, directory, **{k: v for k, v in vars(args).items() if k not in ("command", "packet")})
+    return assess(packet, directory, args.cutoff, args.compare_from)
+
+
+def main():
+    try:
+        print(json.dumps(dispatch(sys.argv[1:]), ensure_ascii=False, indent=2))
+    except (ValueError, EngineUnavailable, OSError, csv.Error) as error:
+        raise SystemExit(f"Review stopped / 審查中止 — {error}") from error
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,1452 @@
+{
+  "version": "wse-sources/1",
+  "sources": [
+    {
+      "id": "gri-1",
+      "name": "GRI 1",
+      "title": "Basis for the reporting claim",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2021",
+      "domain": "corporate-governance",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 1 · 2021 · GRI publication index",
+      "question": [
+        "What basis does the report claim for its use of GRI?",
+        "這份報告聲明依循或參照 GRI 的依據為何？"
+      ],
+      "limit": "A content index alone cannot substantiate an in-accordance claim.",
+      "checks": [
+        {
+          "id": "index",
+          "question": [
+            "Can reviewers locate the content index for this report?",
+            "審查人能找到這一版報告的內容索引嗎？"
+          ],
+          "need": [
+            "Link the dated index to the report version under review.",
+            "提供註明日期的內容索引，並連結至受審報告版本。"
+          ],
+          "locator": "GRI 1 (2021) · Requirement 7"
+        }
+      ]
+    },
+    {
+      "id": "gri-2",
+      "name": "GRI 2",
+      "title": "Entity boundaries, periods and revisions",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2021",
+      "domain": "corporate-governance",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 2 · 2021 · GRI publication index",
+      "question": [
+        "Which entities and dates does the sustainability report cover?",
+        "永續報告涵蓋哪些實體與日期？"
+      ],
+      "limit": "Financial consolidation and sustainability reporting boundaries can differ.",
+      "checks": [
+        {
+          "id": "entities",
+          "question": [
+            "Does the reporting schedule include the entity named in the claim?",
+            "報告範圍清單是否包含聲明中的實體？"
+          ],
+          "need": [
+            "Map the legal identifier to the entity list for this edition.",
+            "將法人識別碼對應至本版報告的實體清單。"
+          ],
+          "locator": "GRI 2 (2021) · 2-2"
+        },
+        {
+          "id": "period",
+          "question": [
+            "Does the sustainability reporting period match the claim period?",
+            "永續報導期間與聲明期間相符嗎？"
+          ],
+          "need": [
+            "Provide the period note and the dated claim.",
+            "提供報導期間說明與註明日期的聲明。"
+          ],
+          "locator": "GRI 2 (2021) · 2-3"
+        },
+        {
+          "id": "restatement",
+          "question": [
+            "Does the reconciliation explain the revision to the prior figure?",
+            "調節表有說明前期數字的修正原因嗎？"
+          ],
+          "need": [
+            "Show the prior value, revised value and reason for the change.",
+            "列示原數值、修正後數值及變動原因。"
+          ],
+          "locator": "GRI 2 (2021) · 2-4"
+        }
+      ]
+    },
+    {
+      "id": "gri-3",
+      "name": "GRI 3",
+      "title": "Impact prioritization and topic selection",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2021",
+      "domain": "corporate-governance",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 3 · 2021 · GRI publication index",
+      "question": [
+        "Whose experience informed the decision to include or exclude an impact?",
+        "決定是否納入某項衝擊時，參考了哪些人的經驗？"
+      ],
+      "limit": "The significance of impacts requires human judgment. Investor materiality is a separate assessment.",
+      "checks": [
+        {
+          "id": "process",
+          "question": [
+            "Is the assessed impact traceable to the prioritization record?",
+            "能從評估的衝擊追溯到排序紀錄嗎？"
+          ],
+          "need": [
+            "Show the impact register and rationale for the ranking.",
+            "提供衝擊清冊與排序理由。"
+          ],
+          "locator": "GRI 3 (2021) · 3-1"
+        },
+        {
+          "id": "topics",
+          "question": [
+            "Does the current topic list contain the selected topic?",
+            "現行重大主題清單有列出選定主題嗎？"
+          ],
+          "need": [
+            "Provide the dated list for this reporting entity.",
+            "提供該報導實體註明日期的清單。"
+          ],
+          "locator": "GRI 3 (2021) · 3-2"
+        }
+      ]
+    },
+    {
+      "id": "gri-11",
+      "name": "GRI 11",
+      "title": "Oil and gas operations",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2021 V1.1",
+      "domain": "sustainability-environment",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 11 · 2021 V1.1 · GRI publication index",
+      "question": [
+        "Which operated assets and joint ventures contribute to the methane estimate?",
+        "甲烷排放估算涵蓋哪些自營資產與合資事業？"
+      ],
+      "limit": "Confirm oil and gas activities and operational boundaries before using a sector estimate."
+    },
+    {
+      "id": "gri-12",
+      "name": "GRI 12",
+      "title": "Coal operations and closure",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2022 V1.1",
+      "domain": "sustainability-environment",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 12 · 2022 V1.1 · GRI publication index",
+      "question": [
+        "What happens to local jobs and mine water after closure?",
+        "礦場關閉後，當地就業及礦坑水如何處理？"
+      ],
+      "limit": "An announced closure plan cannot confirm long-term remediation outcomes."
+    },
+    {
+      "id": "gri-13",
+      "name": "GRI 13",
+      "title": "Agriculture, aquaculture and fishery supply chains",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2022 V1.1",
+      "domain": "sustainability-environment",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 13 · 2022 V1.1 · GRI publication index",
+      "question": [
+        "Can the buyer trace a commodity to the farms or fisheries assessed?",
+        "買方能將原物料追溯到受評估的農場或漁場嗎？"
+      ],
+      "limit": "A supplier address cannot establish the production location or sector scope."
+    },
+    {
+      "id": "gri-14",
+      "name": "GRI 14",
+      "title": "Mine sites and surrounding communities",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2024 V1.1",
+      "domain": "sustainability-environment",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 14 · 2024 V1.1 · GRI publication index",
+      "question": [
+        "Which downstream communities are included in the tailings assessment?",
+        "尾礦評估納入了哪些下游社區？"
+      ],
+      "limit": "Site impact reporting cannot establish the engineering safety of a facility."
+    },
+    {
+      "id": "gri-101",
+      "name": "GRI 101",
+      "title": "Biodiversity at operating and supply locations",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2024",
+      "domain": "sustainability-environment",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 101 · 2024 · GRI publication index",
+      "question": [
+        "Which sites and supply regions affect sensitive habitats?",
+        "哪些據點與供應地區會影響敏感棲地？"
+      ],
+      "limit": "Effective 1 January 2026, replacing GRI 304. Location screening alone cannot measure ecosystem change.",
+      "checks": [
+        {
+          "id": "location",
+          "question": [
+            "Is the selected operation tied to a mapped location?",
+            "選定的營運活動能對應到地圖上的位置嗎？"
+          ],
+          "need": [
+            "Provide the site boundary and the dated map used in the assessment.",
+            "提供據點邊界與評估採用的有日期地圖。"
+          ],
+          "locator": "GRI 101 (2024) · 101-5"
+        }
+      ]
+    },
+    {
+      "id": "gri-102",
+      "name": "GRI 102",
+      "title": "Climate transition plans, targets and emissions",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2025",
+      "domain": "sustainability-environment",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 102 · 2025 · GRI publication index",
+      "question": [
+        "Which transition investments support the emissions target?",
+        "哪些轉型投資支撐減排目標？"
+      ],
+      "limit": "Effective 1 January 2027. Check early adoption. Replaces 201-2 and 305-1 through 305-5, leaving other disclosures in place.",
+      "checks": [
+        {
+          "id": "transition",
+          "question": [
+            "Does the transition plan identify the proposed investment?",
+            "轉型計畫是否列出這項擬議投資？"
+          ],
+          "need": [
+            "Link the project identifier to the dated transition plan.",
+            "將專案編號連結至註明日期的轉型計畫。"
+          ],
+          "locator": "GRI 102 (2025) · 102-1"
+        },
+        {
+          "id": "baseline",
+          "question": [
+            "Can reviewers trace the target to its emissions baseline?",
+            "審查人能追溯目標所依據的排放基準嗎？"
+          ],
+          "need": [
+            "Provide the target sheet and base-year inventory version.",
+            "提供目標表及基準年盤查版本。"
+          ],
+          "locator": "GRI 102 (2025) · 102-4"
+        },
+        {
+          "id": "scope-one",
+          "question": [
+            "Does the direct emissions total reconcile to the selected inventory?",
+            "直接排放總量能與選定的盤查清冊勾稽嗎？"
+          ],
+          "need": [
+            "Provide a Scope 1 reconciliation for the entity and period.",
+            "提供該實體當期範疇一排放調節表。"
+          ],
+          "locator": "GRI 102 (2025) · 102-5"
+        }
+      ]
+    },
+    {
+      "id": "gri-103",
+      "name": "GRI 103",
+      "title": "Energy mix, generation and intensity",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2025",
+      "domain": "sustainability-environment",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 103 · 2025 · GRI publication index",
+      "question": [
+        "Did production volume or the energy mix change alongside energy intensity?",
+        "能源密集度變動時，產量或能源組合是否也有變化？"
+      ],
+      "limit": "Effective 1 January 2027, replacing GRI 302. Check early adoption. Intensity can fall as total electricity demand rises.",
+      "checks": [
+        {
+          "id": "generation",
+          "question": [
+            "Is on-site generation separately identifiable in the energy balance?",
+            "能源平衡表能單獨辨識自發電量嗎？"
+          ],
+          "need": [
+            "Provide generation meter totals for the reporting period.",
+            "提供報導期間的發電電表讀數彙總。"
+          ],
+          "locator": "GRI 103 (2025) · 103-2"
+        },
+        {
+          "id": "intensity",
+          "question": [
+            "Does the output denominator cover the operations in the energy numerator?",
+            "產量分母是否涵蓋能源分子所計入的營運範圍？"
+          ],
+          "need": [
+            "Reconcile included sites in the production and energy ledgers.",
+            "核對生產與能源台帳納入的據點。"
+          ],
+          "locator": "GRI 103 (2025) · 103-4"
+        }
+      ]
+    },
+    {
+      "id": "gri-201",
+      "name": "GRI 201",
+      "title": "Distribution of economic value",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2016",
+      "domain": "financial-accounting",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 201 · 2016 · GRI publication index",
+      "question": [
+        "How much economic value was distributed to workers, governments and capital providers?",
+        "員工、政府與資金提供者各分得多少經濟價值？"
+      ],
+      "limit": "Reconcile the reporting boundary before reusing accounts. Review the 201-2 transition to GRI 102 separately."
+    },
+    {
+      "id": "gri-202",
+      "name": "GRI 202",
+      "title": "Local labor markets and entry pay",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2016",
+      "domain": "labor-human-rights",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 202 · 2016 · GRI publication index",
+      "question": [
+        "Which entry wages are being compared with which local minimum?",
+        "各地起薪分別與哪一項當地最低工資比較？"
+      ],
+      "limit": "A site ratio cannot establish wage-law compliance for every worker."
+    },
+    {
+      "id": "gri-203",
+      "name": "GRI 203",
+      "title": "Infrastructure and indirect economic effects",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2016",
+      "domain": "sustainability-environment",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 203 · 2016 · GRI publication index",
+      "question": [
+        "Who gains or loses access to infrastructure after the expansion?",
+        "擴建後，哪些人的基礎設施使用機會增加或減少？"
+      ],
+      "limit": "Construction expenditure alone cannot quantify indirect effects."
+    },
+    {
+      "id": "gri-204",
+      "name": "GRI 204",
+      "title": "Local procurement and supplier spend",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2016",
+      "domain": "corporate-governance",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 204 · 2016 · GRI publication index",
+      "question": [
+        "How much spend qualifies under the stated definition of local procurement?",
+        "依所採的在地定義，哪些採購金額可計入在地採購？"
+      ],
+      "limit": "A billing address may differ from the place of manufacture.",
+      "checks": [
+        {
+          "id": "local-spend",
+          "locator": "GRI 204 (2016) · 204-1",
+          "question": [
+            "Can the spend assigned to local suppliers be traced to the selected location rule?",
+            "列為在地採購的支出是否符合選定的地點判定原則？"
+          ],
+          "need": [
+            "Map supplier identifiers to locations under the recorded definition of local.",
+            "依記錄的在地定義，將供應商編號對應至所在位置。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gri-205",
+      "name": "GRI 205",
+      "title": "Corruption risk and training coverage",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2016",
+      "domain": "corporate-governance",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 205 · 2016 · GRI publication index",
+      "question": [
+        "Which operating sites were covered by the corruption risk assessment?",
+        "貪腐風險評估涵蓋了哪些營運據點？"
+      ],
+      "limit": "Training attendance and site-level risk assessment have different populations.",
+      "checks": [
+        {
+          "id": "training",
+          "locator": "GRI 205 (2016) · 205-2",
+          "question": [
+            "Can the reported training coverage be traced to completions for the selected workforce?",
+            "所報的訓練涵蓋率能追溯至選定人員的完訓紀錄嗎？"
+          ],
+          "need": [
+            "Reconcile anti-corruption course completions to the in-scope staff count without sharing staff names.",
+            "以去識別資料核對反貪腐課程完訓人數與範圍內的員工人數。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gri-206",
+      "name": "GRI 206",
+      "title": "Proceedings concerning market competition",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2016",
+      "domain": "contracts-ip-competition",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 206 · 2016 · GRI publication index",
+      "question": [
+        "Which competition proceedings closed during the reporting period?",
+        "報導期間內哪些競爭法案件已結案？"
+      ],
+      "limit": "Keep allegations separate from findings and final outcomes."
+    },
+    {
+      "id": "gri-207",
+      "name": "GRI 207",
+      "title": "Tax governance and jurisdictional data",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2019",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 207 · 2019 · GRI publication index",
+      "question": [
+        "Can tax figures be reconciled by jurisdiction to the entities included?",
+        "各租稅管轄區的稅務數據能與納入的實體勾稽嗎？"
+      ],
+      "limit": "A public disclosure cannot substitute for tax filings or establish a liability.",
+      "checks": [
+        {
+          "id": "jurisdiction",
+          "locator": "GRI 207 (2019) · 207-4",
+          "question": [
+            "Can the tax figure for the selected jurisdiction be traced to the entities assigned to it?",
+            "所選管轄區的稅額能追溯到歸入該區的實體嗎？"
+          ],
+          "need": [
+            "Provide a jurisdiction reconciliation for the same tax measure and period.",
+            "提供相同稅務衡量項目與期間的管轄區調節表。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gri-301",
+      "name": "GRI 301",
+      "title": "Materials and recycled inputs",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2016",
+      "domain": "materials-circularity",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 301 · 2016 · GRI publication index",
+      "question": [
+        "How much recycled input entered the product during this period?",
+        "本期投入產品的回收再生原料有多少？"
+      ],
+      "limit": "Recycled content and end-of-life recyclability answer different questions.",
+      "checks": [
+        {
+          "id": "mass",
+          "question": [
+            "Can the material input total be traced to the stated unit of measure?",
+            "原料投入總量能追溯至所列的計量單位嗎？"
+          ],
+          "need": [
+            "Provide the input ledger and any unit conversions.",
+            "提供原料投入台帳與單位換算紀錄。"
+          ],
+          "locator": "GRI 301 (2016) · 301-1"
+        },
+        {
+          "id": "recycled",
+          "question": [
+            "Does the recycled share use the same material population as its denominator?",
+            "再生料占比的分子與分母採用相同的原料範圍嗎？"
+          ],
+          "need": [
+            "Map the recycled lots to the total input schedule.",
+            "將再生料批次對應至原料總投入表。"
+          ],
+          "locator": "GRI 301 (2016) · 301-2"
+        }
+      ]
+    },
+    {
+      "id": "gri-302",
+      "name": "GRI 302",
+      "title": "Energy use across operations",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2016",
+      "domain": "sustainability-environment",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 302 · 2016 · GRI publication index",
+      "question": [
+        "Which sites contribute to the change in purchased electricity?",
+        "哪些據點造成外購電量的變化？"
+      ],
+      "limit": "Review the transition to GRI 103 on 1 January 2027. Electricity volume alone cannot determine emissions."
+    },
+    {
+      "id": "gri-303",
+      "name": "GRI 303",
+      "title": "Water withdrawal, discharge and consumption",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2018",
+      "domain": "sustainability-environment",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 303 · 2018 · GRI publication index",
+      "question": [
+        "How much water is withdrawn at sites in water-stressed areas?",
+        "位於水資源壓力區的據點取水多少？"
+      ],
+      "limit": "Withdrawal, discharge and consumption are distinct quantities. A site map cannot establish permit compliance.",
+      "checks": [
+        {
+          "id": "stress",
+          "question": [
+            "Is the site linked to the water-stress assessment used in the report?",
+            "據點是否對應到報告採用的水資源壓力評估？"
+          ],
+          "need": [
+            "Provide the site coordinates and dated basin classification.",
+            "提供據點座標與註明日期的流域分類。"
+          ],
+          "locator": "GRI 303 (2018) · 303-3"
+        },
+        {
+          "id": "withdrawal",
+          "question": [
+            "Can the reported withdrawal be traced to intake records?",
+            "申報取水量能追溯至取水紀錄嗎？"
+          ],
+          "need": [
+            "Provide the period totals by intake source with units.",
+            "提供本期各取水來源的總量及單位。"
+          ],
+          "locator": "GRI 303 (2018) · 303-3"
+        },
+        {
+          "id": "consumption",
+          "question": [
+            "Does the water balance substantiate the consumption figure?",
+            "水平衡表能佐證耗水量嗎？"
+          ],
+          "need": [
+            "Provide the site balance with the consumption method.",
+            "提供據點水平衡表與耗水量計算方法。"
+          ],
+          "locator": "GRI 303 (2018) · 303-5"
+        }
+      ]
+    },
+    {
+      "id": "gri-305",
+      "name": "GRI 305",
+      "title": "Greenhouse gases and other air emissions",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2016",
+      "domain": "sustainability-environment",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 305 · 2016 · GRI publication index",
+      "question": [
+        "What explains the change in gross emissions across comparable sites?",
+        "相同據點的排放總量變化原因為何？"
+      ],
+      "limit": "Check transition to GRI 102 for 305-1 through 305-5 from 1 January 2027. Keep 305-6 and 305-7 separate.",
+      "checks": [
+        {
+          "id": "gross",
+          "question": [
+            "Is the direct emissions figure stated before offsets?",
+            "直接排放數值是否為抵換前的總量？"
+          ],
+          "need": [
+            "Show the gross Scope 1 calculation and any separately booked offsets.",
+            "提供範疇一排放總量計算與另列的抵換紀錄。"
+          ],
+          "locator": "GRI 305 (2016) · 305-1"
+        },
+        {
+          "id": "air",
+          "question": [
+            "Is the reported air pollutant tied to the correct source inventory?",
+            "申報的空氣污染物能對應到正確的排放源清冊嗎？"
+          ],
+          "need": [
+            "Link the pollutant total to the relevant site emissions register.",
+            "將污染物總量連結至相關據點的排放清冊。"
+          ],
+          "locator": "GRI 305 (2016) · 305-7"
+        }
+      ]
+    },
+    {
+      "id": "gri-306-2016",
+      "name": "GRI 306",
+      "title": "Spills and the earlier effluent and waste disclosures",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2016",
+      "domain": "sustainability-environment",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 306 · 2016 · GRI publication index",
+      "question": [
+        "Which spill incidents were assessed as significant?",
+        "哪些洩漏事件被評估為重大事件？"
+      ],
+      "limit": "Legacy 306-3 on significant spills. Use the edition year to distinguish 306-3 on waste generated in GRI 306 (2020)."
+    },
+    {
+      "id": "gri-306-2020",
+      "name": "GRI 306",
+      "title": "Waste generation, recovery and disposal",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2020",
+      "domain": "materials-circularity",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 306 · 2020 · GRI publication index",
+      "question": [
+        "Where did the waste stream go after handover to the contractor?",
+        "廢棄物交付承包商後流向何處？"
+      ],
+      "limit": "Handover alone cannot demonstrate final recovery.",
+      "checks": [
+        {
+          "id": "diversion",
+          "question": [
+            "Does the recovery record cover the waste batch counted as diverted?",
+            "回收處理紀錄是否涵蓋列為未進入處置的廢棄物批次？"
+          ],
+          "need": [
+            "Match the transfer manifest to the receiving facility record.",
+            "將清運聯單對應至接收設施的紀錄。"
+          ],
+          "locator": "GRI 306 (2020) · 306-4"
+        }
+      ]
+    },
+    {
+      "id": "gri-308",
+      "name": "GRI 308",
+      "title": "Environmental screening of suppliers",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2016",
+      "domain": "sustainability-environment",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 308 · 2016 · GRI publication index",
+      "question": [
+        "Which suppliers were screened for environmental impacts before onboarding?",
+        "哪些供應商在導入前接受過環境衝擊篩選？"
+      ],
+      "limit": "Screening a vendor cannot establish performance at every facility.",
+      "checks": [
+        {
+          "id": "environmental-screen",
+          "locator": "GRI 308 (2016) · 308-1",
+          "question": [
+            "Does the environmental screening record belong to the new supplier counted in the report?",
+            "環境篩選紀錄是否屬於報告列入的新供應商？"
+          ],
+          "need": [
+            "Match the dated environmental review to the vendor identifier on the onboarding list.",
+            "將註明日期的環境審查紀錄對應至導入清單上的供應商編號。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gri-401",
+      "name": "GRI 401",
+      "title": "Workforce movement and employment conditions",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2016",
+      "domain": "labor-human-rights",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 401 · 2016 · GRI publication index",
+      "question": [
+        "Are hires and departures counted over the same employee population?",
+        "新進與離職人數是否採用相同的員工範圍？"
+      ],
+      "limit": "Check treatment of contractors before comparing rates."
+    },
+    {
+      "id": "gri-402",
+      "name": "GRI 402",
+      "title": "Worker notice before operational changes",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2016",
+      "domain": "labor-human-rights",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 402 · 2016 · GRI publication index",
+      "question": [
+        "How much notice did affected workers receive before the operational change?",
+        "營運變更前多久通知受影響的工作者？"
+      ],
+      "limit": "An applicable labor agreement or law can impose a different notice period."
+    },
+    {
+      "id": "gri-403",
+      "name": "GRI 403",
+      "title": "Workplace safety and injury data",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2018",
+      "domain": "labor-human-rights",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 403 · 2018 · GRI publication index",
+      "question": [
+        "Which contractor hours enter the work injury rate?",
+        "哪些承攬人員工時計入職災率？"
+      ],
+      "limit": "Review who controls the work or workplace. Safety law and incident causation require separate review.",
+      "checks": [
+        {
+          "id": "hours",
+          "question": [
+            "Does the hours denominator cover the workers counted in the injury register?",
+            "工時分母是否涵蓋職災紀錄所統計的工作者？"
+          ],
+          "need": [
+            "Reconcile workforce categories in the incident log and time records.",
+            "核對事故紀錄與工時資料中的工作者類別。"
+          ],
+          "locator": "GRI 403 (2018) · 403-9"
+        }
+      ]
+    },
+    {
+      "id": "gri-404",
+      "name": "GRI 404",
+      "title": "Staff training and skills development",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2016",
+      "domain": "labor-human-rights",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 404 · 2016 · GRI publication index",
+      "question": [
+        "Which employees received training for the changed production process?",
+        "哪些員工接受了製程變更所需的訓練？"
+      ],
+      "limit": "Training hours alone cannot establish competency."
+    },
+    {
+      "id": "gri-405",
+      "name": "GRI 405",
+      "title": "Workforce representation and pay comparisons",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2016",
+      "domain": "labor-human-rights",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 405 · 2016 · GRI publication index",
+      "question": [
+        "Are pay comparisons made within equivalent employee categories?",
+        "薪酬比較是否在對等的員工類別內進行？"
+      ],
+      "limit": "An aggregate pay ratio cannot explain individual differences."
+    },
+    {
+      "id": "gri-406",
+      "name": "GRI 406",
+      "title": "Response to discrimination reports",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2016",
+      "domain": "labor-human-rights",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 406 · 2016 · GRI publication index",
+      "question": [
+        "What corrective action followed each reported discrimination incident?",
+        "每起通報的歧視事件後續採取了哪些矯正措施？"
+      ],
+      "limit": "Preserve confidentiality and distinguish a report from a determination."
+    },
+    {
+      "id": "gri-407",
+      "name": "GRI 407",
+      "title": "Worker representation and bargaining rights",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2016",
+      "domain": "labor-human-rights",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 407 · 2016 · GRI publication index",
+      "question": [
+        "Where could contracting arrangements restrict collective bargaining?",
+        "哪些締約安排可能限制集體協商？"
+      ],
+      "limit": "Risk identification requires local context and worker input."
+    },
+    {
+      "id": "gri-408",
+      "name": "GRI 408",
+      "title": "Risk of child labor in operations and sourcing",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2016",
+      "domain": "labor-human-rights",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 408 · 2016 · GRI publication index",
+      "question": [
+        "Which recruiters and production sites were assessed for child labor risk?",
+        "哪些招募機構與生產據點接受過童工風險評估？"
+      ],
+      "limit": "Check age and hazardous-work rules in the relevant jurisdiction."
+    },
+    {
+      "id": "gri-409",
+      "name": "GRI 409",
+      "title": "Forced labor risks and recruitment practices",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2016",
+      "domain": "labor-human-rights",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 409 · 2016 · GRI publication index",
+      "question": [
+        "Where do recruitment fees create a risk of debt bondage?",
+        "哪些地點的招募費可能造成債役風險？"
+      ],
+      "limit": "A contractual prohibition cannot establish workers’ actual payment experience.",
+      "checks": [
+        {
+          "id": "recruitment",
+          "locator": "GRI 409 (2016) · 409-1",
+          "question": [
+            "Did the forced labor assessment cover the recruitment channel used at the site?",
+            "強迫勞動評估是否涵蓋該據點實際採用的招募管道？"
+          ],
+          "need": [
+            "Link the site’s recruiter register to the reviewed risk assessment.",
+            "將據點的招募機構名冊連結至受審的風險評估。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gri-410",
+      "name": "GRI 410",
+      "title": "Human rights training for security personnel",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2016",
+      "domain": "labor-human-rights",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 410 · 2016 · GRI publication index",
+      "question": [
+        "Which contracted security personnel received human rights training?",
+        "哪些外包保全人員接受過人權訓練？"
+      ],
+      "limit": "A provider policy cannot establish coverage of assigned staff."
+    },
+    {
+      "id": "gri-411",
+      "name": "GRI 411",
+      "title": "Indigenous rights in operations",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2016",
+      "domain": "labor-human-rights",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 411 · 2016 · GRI publication index",
+      "question": [
+        "Which rights concerns were raised by affected Indigenous peoples?",
+        "受影響的原住民族提出了哪些權利疑慮？"
+      ],
+      "limit": "Consultation records alone cannot establish consent or settle land rights."
+    },
+    {
+      "id": "gri-413",
+      "name": "GRI 413",
+      "title": "Community involvement in impact assessments",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2016",
+      "domain": "labor-human-rights",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 413 · 2016 · GRI publication index",
+      "question": [
+        "Which communities participated in the site impact assessment?",
+        "哪些社區參與了據點衝擊評估？"
+      ],
+      "limit": "Participation counts cannot establish community acceptance."
+    },
+    {
+      "id": "gri-414",
+      "name": "GRI 414",
+      "title": "Social screening and supplier follow-up",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2016",
+      "domain": "labor-human-rights",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 414 · 2016 · GRI publication index",
+      "question": [
+        "What changed after a supplier labor issue was identified?",
+        "發現供應商勞動問題後有哪些改善？"
+      ],
+      "limit": "A corrective action plan cannot establish completion.",
+      "checks": [
+        {
+          "id": "social-screen",
+          "locator": "GRI 414 (2016) · 414-1",
+          "question": [
+            "Does the supplier file document a social assessment for the onboarding cohort?",
+            "供應商檔案是否記錄該批新進供應商的社會面評估？"
+          ],
+          "need": [
+            "Match social review records to the period’s supplier intake list.",
+            "將社會面審查紀錄對應至本期新進供應商清單。"
+          ]
+        },
+        {
+          "id": "remedy",
+          "locator": "GRI 414 (2016) · 414-2",
+          "question": [
+            "Does the follow-up record address the specific supplier impact raised?",
+            "後續追蹤紀錄是否處理了所指出的供應商衝擊？"
+          ],
+          "need": [
+            "Link the action record to the original finding and affected facility.",
+            "將行動紀錄連結至原始發現及受影響的設施。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gri-415",
+      "name": "GRI 415",
+      "title": "Political contributions and public influence",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2016",
+      "domain": "corporate-governance",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 415 · 2016 · GRI publication index",
+      "question": [
+        "Which political contributions passed through intermediaries?",
+        "哪些政治捐獻透過中介機構進行？"
+      ],
+      "limit": "Disclosure cannot establish the legality of a contribution."
+    },
+    {
+      "id": "gri-416",
+      "name": "GRI 416",
+      "title": "Product safety impacts on customers",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2016",
+      "domain": "product-safety-quality",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 416 · 2016 · GRI publication index",
+      "question": [
+        "Which product families have been assessed for customer safety impacts?",
+        "哪些產品系列已評估對顧客安全的影響？"
+      ],
+      "limit": "An assessment record cannot substitute for product approval."
+    },
+    {
+      "id": "gri-417",
+      "name": "GRI 417",
+      "title": "Marketing claims and product labels",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2016",
+      "domain": "product-safety-quality",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 417 · 2016 · GRI publication index",
+      "question": [
+        "Which environmental claims appear on the version of the label being shipped?",
+        "出貨版本的標籤載有哪些環境宣稱？"
+      ],
+      "limit": "Review substantiation and destination-market labeling rules separately."
+    },
+    {
+      "id": "gri-418",
+      "name": "GRI 418",
+      "title": "Privacy complaints and customer data loss",
+      "issuer": "GRI",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2016",
+      "domain": "privacy-data",
+      "url": "https://www.globalreporting.org/how-to-use-the-gri-standards/gri-standards-english-language/",
+      "locator": "GRI 418 · 2016 · GRI publication index",
+      "question": [
+        "How many customer privacy complaints were substantiated this period?",
+        "本期經查證屬實的顧客隱私申訴有幾件？"
+      ],
+      "limit": "A complaint count cannot settle breach notification duties.",
+      "checks": [
+        {
+          "id": "complaints",
+          "locator": "GRI 418 (2016) · 418-1",
+          "question": [
+            "Is the reported complaint count traceable to cases classified as substantiated?",
+            "所報申訴件數是否能追溯至經查證屬實的案件？"
+          ],
+          "need": [
+            "Provide a de-identified reconciliation of outcomes for the reporting period.",
+            "提供報導期間經去識別處理的案件結果調節表。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gri-taxonomy",
+      "name": "GRI taxonomy",
+      "title": "Digital sustainability reporting in XBRL",
+      "issuer": "GRI",
+      "kind": "framework",
+      "region": "Global",
+      "edition": "19 June 2025",
+      "domain": "sustainability-environment",
+      "url": "https://www.globalreporting.org/standards/gri-sustainability-taxonomy/",
+      "locator": "GRI digital reporting release · June 2025",
+      "question": [
+        "Which taxonomy release and concept represent this disclosure?",
+        "這項揭露對應哪個分類標準版本與概念？"
+      ],
+      "limit": "Check taxonomy terms separately. No GRI taxonomy package or filing validation is supplied."
+    },
+    {
+      "id": "ghg-corporate",
+      "name": "GHG Protocol Corporate Standard",
+      "title": "Corporate Accounting and Reporting Standard",
+      "issuer": "GHG Protocol",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Revised edition · 2004 with 2015 Scope 2 update",
+      "domain": "sustainability-environment",
+      "url": "https://ghgprotocol.org/corporate-standard",
+      "locator": "Corporate Standard · corporate-level inventory",
+      "question": [
+        "Which operations enter the inventory under the selected consolidation method?",
+        "採用所選合併方法時，哪些營運活動納入盤查？"
+      ],
+      "limit": "A corporate inventory does not quantify avoided emissions from a project.",
+      "checks": [
+        {
+          "id": "perimeter",
+          "question": [
+            "Is the site included under the documented consolidation approach?",
+            "該據點是否依所記錄的合併方法納入盤查？"
+          ],
+          "need": [
+            "Provide the consolidation policy and the mapped facility register.",
+            "提供合併政策及對應的設施清冊。"
+          ],
+          "locator": "Corporate Standard · ch. 3"
+        },
+        {
+          "id": "boundary",
+          "question": [
+            "Does the source classification support the assigned scope?",
+            "排放源分類能支持所列的排放範疇嗎？"
+          ],
+          "need": [
+            "Provide the emissions source register and control basis.",
+            "提供排放源清冊與控制權依據。"
+          ],
+          "locator": "Corporate Standard · ch. 4"
+        }
+      ]
+    },
+    {
+      "id": "ghg-scope-2",
+      "name": "GHG Protocol Scope 2",
+      "title": "Scope 2 Guidance",
+      "issuer": "GHG Protocol",
+      "kind": "guidance",
+      "region": "Global",
+      "edition": "2015",
+      "domain": "sustainability-environment",
+      "url": "https://ghgprotocol.org/scope-2-guidance",
+      "locator": "Scope 2 Guidance · market-based method and quality criteria",
+      "question": [
+        "Which contractual instruments support the market-based electricity figure?",
+        "哪些契約工具可支持市場基礎法的用電排放數據？"
+      ],
+      "limit": "Recheck revisions for the reporting year. A procurement contract alone cannot establish exclusive attributes.",
+      "checks": [
+        {
+          "id": "retirement",
+          "question": [
+            "Does the retirement record identify the claimant as beneficiary?",
+            "憑證註銷紀錄是否載明聲明者為受益人？"
+          ],
+          "need": [
+            "Provide the registry entry naming the beneficiary for the selected certificates.",
+            "提供所選憑證載明受益人的登錄資料。"
+          ],
+          "locator": "Scope 2 Guidance · Table 7.1"
+        },
+        {
+          "id": "market",
+          "question": [
+            "Is the instrument tied to the market of the consuming operation?",
+            "該工具是否對應用電據點所在的市場？"
+          ],
+          "need": [
+            "Map the generating facility and load location to the documented market boundary.",
+            "將發電設施與用電地點對應至有依據的市場邊界。"
+          ],
+          "locator": "Scope 2 Guidance · Table 7.1"
+        }
+      ]
+    },
+    {
+      "id": "ghg-scope-3",
+      "name": "GHG Protocol Scope 3",
+      "title": "Corporate Value Chain Accounting and Reporting Standard",
+      "issuer": "GHG Protocol",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2011",
+      "domain": "sustainability-environment",
+      "url": "https://ghgprotocol.org/corporate-value-chain-scope-3-standard",
+      "locator": "Scope 3 Standard · upstream and downstream categories",
+      "question": [
+        "Where are purchased inputs and separately billed freight counted?",
+        "外購原料與另行計費的運輸分別計入何處？"
+      ],
+      "limit": "Avoid double counting supplier boundaries. A corporate footprint cannot establish a particular product footprint.",
+      "checks": [
+        {
+          "id": "freight",
+          "question": [
+            "Does the transport schedule exclude legs already counted in the input footprint?",
+            "運輸明細是否排除原料足跡已計入的運輸路段？"
+          ],
+          "need": [
+            "Reconcile freight leg identifiers to the supplier footprint boundary.",
+            "對照運輸路段編號與供應商足跡邊界。"
+          ],
+          "locator": "Scope 3 Standard · ch. 5 · category 4"
+        }
+      ]
+    },
+    {
+      "id": "ghg-land",
+      "name": "GHG Protocol LSR",
+      "title": "Land Sector and Removals Standard",
+      "issuer": "GHG Protocol",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "v1.1 · effective 1 January 2027",
+      "domain": "sustainability-environment",
+      "url": "https://ghgprotocol.org/land-sector-and-removals-standard",
+      "locator": "LSR Standard · v1.1 notice and effective date",
+      "question": [
+        "Can the claimed removal be traced to its storage site and monitoring record?",
+        "所宣稱的移除量能追溯至儲存地點與監測紀錄嗎？"
+      ],
+      "limit": "Confirm activity coverage and effective date. An inventory entry cannot establish ownership of a credit."
+    },
+    {
+      "id": "ghg-product",
+      "name": "GHG Protocol Product Standard",
+      "title": "Product Life Cycle Accounting and Reporting Standard",
+      "issuer": "GHG Protocol",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2011",
+      "domain": "sustainability-environment",
+      "url": "https://ghgprotocol.org/product-standard",
+      "locator": "Product Standard · life cycle inventory",
+      "question": [
+        "Which use and disposal assumptions drive emissions per product?",
+        "每件產品的排放量受哪些使用與廢棄假設影響？"
+      ],
+      "limit": "Comparisons depend on equivalent functions, time horizons and boundaries. Check revision status.",
+      "checks": [
+        {
+          "id": "unit",
+          "question": [
+            "Is the functional unit consistent across the alternatives?",
+            "各替代方案採用的功能單位一致嗎？"
+          ],
+          "need": [
+            "Provide the service quantity and lifetime used in each model.",
+            "提供各模型採用的服務量與使用年限。"
+          ],
+          "locator": "Product Standard · ch. 6"
+        }
+      ]
+    },
+    {
+      "id": "ghg-project",
+      "name": "GHG Protocol for Project Accounting",
+      "title": "Project accounting against a baseline scenario",
+      "issuer": "GHG Protocol",
+      "kind": "protocol",
+      "region": "Global",
+      "edition": "2005",
+      "domain": "sustainability-environment",
+      "url": "https://ghgprotocol.org/project-protocol",
+      "locator": "Project Protocol · revision notice and baseline assessment",
+      "question": [
+        "What would have happened without the proposed investment?",
+        "若未投入這筆資金，原本會發生什麼？"
+      ],
+      "limit": "A modeled baseline is a counterfactual. Check the status of the joint revision."
+    },
+    {
+      "id": "ghg-cities",
+      "name": "GPC",
+      "title": "Global Protocol for Community-Scale Greenhouse Gas Emission Inventories",
+      "issuer": "GHG Protocol",
+      "kind": "protocol",
+      "region": "Global",
+      "edition": "v1.1",
+      "domain": "sustainability-environment",
+      "url": "https://ghgprotocol.org/ghg-protocol-cities",
+      "locator": "GPC · community-scale inventories",
+      "question": [
+        "How does a cross-boundary transport activity enter the city inventory?",
+        "跨界運輸活動如何納入城市盤查？"
+      ],
+      "limit": "City and corporate boundaries can overlap. Adding their totals can double count emissions."
+    },
+    {
+      "id": "ghg-policy-action",
+      "name": "GHG Protocol Policy and Action",
+      "title": "Policy and Action Standard",
+      "issuer": "GHG Protocol",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2014",
+      "domain": "sustainability-environment",
+      "url": "https://ghgprotocol.org/policy-and-action-standard",
+      "locator": "Policy and Action Standard · mitigation effects",
+      "question": [
+        "Which changes are attributable to the policy after accounting for overlapping measures?",
+        "考量措施重疊後，哪些變化可歸因於該政策？"
+      ],
+      "limit": "An estimated policy effect depends on the causal assumptions and baseline."
+    },
+    {
+      "id": "ghg-mitigation-goal",
+      "name": "GHG Protocol Mitigation Goal",
+      "title": "Mitigation Goal Standard",
+      "issuer": "GHG Protocol",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2014",
+      "domain": "sustainability-environment",
+      "url": "https://ghgprotocol.org/mitigation-goal-standard",
+      "locator": "Mitigation Goal Standard · goal assessment",
+      "question": [
+        "What inventory boundary and base year define progress toward the government target?",
+        "以哪個盤查邊界及基準年衡量政府目標的進度？"
+      ],
+      "limit": "Government mitigation targets require separate mapping to company commitments."
+    },
+    {
+      "id": "ghg-ami",
+      "name": "GHG Protocol AMI",
+      "title": "Actions and Market Instruments development project",
+      "issuer": "GHG Protocol",
+      "kind": "consideration",
+      "region": "Global",
+      "edition": "Phase 1 · March 2026",
+      "domain": "sustainability-environment",
+      "url": "https://ghgprotocol.org/actions-and-market-instruments-standard",
+      "locator": "Phase 1 white paper · request for information",
+      "question": [
+        "Could a pending change alter how market instruments are presented?",
+        "研擬中的變更會影響市場工具的呈現方式嗎？"
+      ],
+      "limit": "Development material only. Do not apply proposed approaches as issued requirements."
+    },
+    {
+      "id": "sasb-standards",
+      "name": "SASB Standards",
+      "title": "Industry-based disclosures for investors",
+      "issuer": "ISSB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "77-industry index · 14 December 2026",
+      "domain": "sustainability-environment",
+      "url": "https://www.ifrs.org/issued-standards/sasb-standards/",
+      "locator": "IFRS Foundation · SASB Standards industry overview",
+      "question": [
+        "Which industry metrics capture this business activity and its financial exposure?",
+        "哪些產業指標能反映此營業活動及其財務曝險？"
+      ],
+      "limit": "Select the applicable industry editions and review IFRS Foundation terms before using metric definitions."
+    },
+    {
+      "id": "tnfd-recommendations",
+      "name": "TNFD",
+      "title": "Recommendations on nature-related disclosures",
+      "issuer": "TNFD",
+      "kind": "framework",
+      "region": "Global",
+      "edition": "September 2023",
+      "domain": "sustainability-environment",
+      "url": "https://tnfd.global/recommendations/",
+      "locator": "Disclosure recommendations · Strategy D",
+      "question": [
+        "Which priority locations in the supply chain depend on vulnerable ecosystems?",
+        "供應鏈哪些優先關注地點依賴脆弱的生態系？"
+      ],
+      "limit": "Priority locations depend on the assessment scope. A map cannot establish impact severity.",
+      "checks": [
+        {
+          "id": "locations",
+          "question": [
+            "Can the selected priority location be traced to an operating activity?",
+            "所選的優先關注地點能追溯到營運活動嗎？"
+          ],
+          "need": [
+            "Map the priority site to an operation or supplier activity.",
+            "將優先關注地點對應至營運或供應商活動。"
+          ],
+          "locator": "TNFD · Strategy D"
+        }
+      ]
+    },
+    {
+      "id": "tnfd-leap",
+      "name": "TNFD LEAP",
+      "title": "Assessment of nature-related issues",
+      "issuer": "TNFD",
+      "kind": "guidance",
+      "region": "Global",
+      "edition": "v2.0 · October 2026",
+      "domain": "sustainability-environment",
+      "url": "https://tnfd.global/publication/additional-guidance-on-assessment-of-nature-related-issues-the-leap-approach/",
+      "locator": "LEAP approach · v2.0 guidance",
+      "question": [
+        "Where does the operation interact with nature, and what does it depend on?",
+        "營運活動在哪裡與自然環境互動，又依賴哪些自然資源？"
+      ],
+      "limit": "This assessment method does not determine legal duties or authorize land use."
+    },
+    {
+      "id": "cdp-questionnaire",
+      "name": "CDP",
+      "title": "Corporate environmental disclosure questionnaire",
+      "issuer": "CDP",
+      "kind": "framework",
+      "region": "Global",
+      "edition": "2026 questionnaire",
+      "domain": "sustainability-environment",
+      "url": "https://www.cdp.net/en/disclose/question-bank",
+      "locator": "Question bank · changes to the 2026 questionnaire",
+      "question": [
+        "Which questionnaire route and environmental topics apply to this submission?",
+        "本次填報適用哪一版問卷及哪些環境主題？"
+      ],
+      "limit": "Confirm the reporting cycle, responder type and request. No CDP score is calculated."
+    },
+    {
+      "id": "sbti-net-zero",
+      "name": "SBTi",
+      "title": "Corporate Net-Zero Standard",
+      "issuer": "SBTi",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "v1.3.1 · 2026 target setting",
+      "domain": "sustainability-environment",
+      "url": "https://sciencebasedtargets.org/corporate-net-zero",
+      "locator": "Corporate Net-Zero Standard · version transition",
+      "question": [
+        "Which target-setting version was used for the submitted emissions pathway?",
+        "送審的減排路徑採用哪個版本的目標設定準則？"
+      ],
+      "limit": "Check the submission window. Version 2.0 validation is scheduled from early 2027. Only the relevant validator can confirm validation."
+    }
+  ]
+}

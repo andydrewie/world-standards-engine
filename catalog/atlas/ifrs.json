@@ -1,0 +1,1704 @@
+{
+  "version": "wse-sources/1",
+  "sources": [
+    {
+      "id": "ifrs-s1",
+      "name": "IFRS S1",
+      "title": "General Requirements for Disclosure of Sustainability-related Financial Information",
+      "issuer": "ISSB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Issued June 2023 · annual periods starting 2024-01-01 onward · earlier with S2",
+      "domain": "sustainability-environment",
+      "url": "https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s1-general-requirements/",
+      "locator": "IFRS S1 · About",
+      "question": [
+        "How could sustainability risks and opportunities affect cash flows or access to finance?",
+        "永續相關風險與機會可能如何影響現金流量或融資管道？"
+      ],
+      "limit": "Confirm jurisdictional adoption, reporting group, transition elections and investor materiality. No Taiwan endorsement finding.",
+      "checks": [
+        {
+          "id": "governance",
+          "locator": "About · governance",
+          "question": [
+            "Does the disclosure identify who oversees the selected sustainability risk?",
+            "揭露內容是否指出由誰監督所選永續風險？"
+          ],
+          "need": [
+            "Cite the oversight assignment for this risk in the reporting period.",
+            "指出本報導期間該風險的監督分工紀錄。"
+          ]
+        },
+        {
+          "id": "strategy",
+          "locator": "About · strategy",
+          "question": [
+            "Does management explain its response to the selected sustainability issue?",
+            "管理階層是否說明對所選永續議題的因應策略？"
+          ],
+          "need": [
+            "Link the issue to the relevant strategy disclosure.",
+            "將該議題連結至相關策略揭露。"
+          ]
+        },
+        {
+          "id": "risk-process",
+          "locator": "About · risk management",
+          "question": [
+            "Does the file explain how management prioritises sustainability risks?",
+            "資料是否說明管理階層如何排定永續風險的優先順序？"
+          ],
+          "need": [
+            "Locate the prioritisation method used in this cycle.",
+            "標出本期採用的風險排序方法。"
+          ]
+        },
+        {
+          "id": "performance",
+          "locator": "About · performance and progress",
+          "question": [
+            "For the selected target, does the report show progress for this period?",
+            "對於所選目標，報告是否顯示本期進度？"
+          ],
+          "need": [
+            "Identify the target, its baseline and period result.",
+            "提供目標、基準及本期成果。"
+          ]
+        },
+        {
+          "id": "reporting-entity",
+          "locator": "S1.20, B38 · ISSB January 2025 educational guide, p. 7",
+          "question": [
+            "Does the sustainability disclosure cover the reporting entity in the related financial statements?",
+            "永續揭露是否涵蓋相關財務報表所列的報導個體？"
+          ],
+          "need": [
+            "Reconcile the reporting entity to the financial statements, separately from value-chain information.",
+            "核對財報與永續揭露的報導個體，另列價值鏈資訊。"
+          ]
+        },
+        {
+          "id": "connected-data",
+          "locator": "S1.21–24, B39–B44 · ISSB January 2025 educational guide, p. 7",
+          "question": [
+            "Has the preparer reconciled an assumption used in both sustainability and financial reporting?",
+            "編製者是否核對永續揭露與財務報導共用的假設？"
+          ],
+          "need": [
+            "Show the paired assumptions and explain any difference in basis.",
+            "並列兩處假設，說明依據不同之處。"
+          ]
+        },
+        {
+          "id": "reporting-period",
+          "locator": "S1.64–68 · ISSB January 2025 educational guide, Timing of reporting",
+          "question": [
+            "Does the sustainability reporting period match that of the related financial statements?",
+            "永續報導期間是否與相關財務報表一致？"
+          ],
+          "need": [
+            "Compare reporting dates and record any period change.",
+            "核對報導起訖日並記錄期間變動。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ifrs-s2",
+      "name": "IFRS S2",
+      "title": "Climate-related Disclosures",
+      "issuer": "ISSB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Issued June 2023 · annual periods starting 2024-01-01 onward · earlier with S1",
+      "domain": "sustainability-environment",
+      "url": "https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s2-climate-related-disclosures/",
+      "locator": "IFRS S2 · About",
+      "question": [
+        "Which physical risks, transition risks and opportunities affect the proposed investment?",
+        "哪些實體風險、轉型風險與機會會影響這項投資？"
+      ],
+      "limit": "Apply S1 with S2. Confirm local adoption and the applicable GHG amendments and reliefs. These checks cannot establish complete reporting.",
+      "checks": [
+        {
+          "id": "physical",
+          "locator": "About · scope, climate-related physical risk",
+          "question": [
+            "Has the team assessed how the selected climate physical risk could affect the entity’s prospects?",
+            "團隊是否評估所選氣候實體風險對企業前景的可能影響？"
+          ],
+          "need": [
+            "Trace the physical risk to a location or business activity and its potential financial effect.",
+            "指出此實體風險涉及的地點或營運活動與潛在財務影響。"
+          ]
+        },
+        {
+          "id": "transition",
+          "locator": "About · scope, climate-related transition risk",
+          "question": [
+            "Has the team assessed how the selected climate transition risk could affect the entity’s prospects?",
+            "團隊是否評估所選氣候轉型風險對企業前景的可能影響？"
+          ],
+          "need": [
+            "Trace the transition risk to a location or business activity and its potential financial effect.",
+            "指出此轉型風險涉及的地點或營運活動與潛在財務影響。"
+          ]
+        },
+        {
+          "id": "opportunities",
+          "locator": "About · scope, climate-related opportunity",
+          "question": [
+            "Has the team assessed how the selected climate opportunity could affect the entity’s prospects?",
+            "團隊是否評估所選氣候機會對企業前景的可能影響？"
+          ],
+          "need": [
+            "Trace the opportunity to a location or business activity and its potential financial effect.",
+            "指出此機會涉及的地點或營運活動與潛在財務影響。"
+          ]
+        },
+        {
+          "id": "governance",
+          "locator": "About · governance",
+          "question": [
+            "Is responsibility for oversight of this climate exposure documented?",
+            "是否有文件載明此氣候曝險的監督責任？"
+          ],
+          "need": [
+            "Cite the responsible body’s mandate.",
+            "引述監督單位的權責文件。"
+          ]
+        },
+        {
+          "id": "strategy",
+          "locator": "About · strategy",
+          "question": [
+            "Does the report explain how the entity plans to manage this climate exposure?",
+            "報告是否說明企業計劃如何管理此氣候曝險？"
+          ],
+          "need": [
+            "Identify the strategy adopted for this exposure.",
+            "提供此曝險的因應策略。"
+          ]
+        },
+        {
+          "id": "risk-process",
+          "locator": "About · risk management",
+          "question": [
+            "Does the disclosure explain how the entity monitors the selected climate risk?",
+            "揭露是否說明企業如何監測所選氣候風險？"
+          ],
+          "need": [
+            "Provide the monitoring method for the selected risk.",
+            "提供所選風險的監測方式。"
+          ]
+        },
+        {
+          "id": "performance",
+          "locator": "About · performance and progress",
+          "question": [
+            "For a selected climate target, is progress traceable to the reported metric?",
+            "選定氣候目標的進度是否可追溯至所揭露的指標？"
+          ],
+          "need": [
+            "Bind the period measurement to the target and baseline.",
+            "將本期數值對應至目標與基準。"
+          ]
+        },
+        {
+          "id": "gross-emissions",
+          "locator": "S2.29(a)(i) · IFRS Foundation May 2025 GHG educational material, p. 5",
+          "question": [
+            "Does the selected emissions disclosure identify gross emissions for the period before offsets?",
+            "所選排放揭露是否列示本期抵換前的溫室氣體排放總量？"
+          ],
+          "need": [
+            "Provide the inventory for the chosen scope with units and period.",
+            "提供所選範疇的排放清冊、單位與期間。"
+          ]
+        },
+        {
+          "id": "scope-three-categories",
+          "locator": "S2.29(a)(vi)(1) · IFRS Foundation May 2025 GHG educational material, p. 8",
+          "question": [
+            "For a Scope 3 disclosure, are the included emissions categories identified?",
+            "就範疇三揭露而言，是否列明納入的排放類別？"
+          ],
+          "need": [
+            "Identify the category register and any relevant transition relief.",
+            "提供排放類別清單與適用的過渡豁免。"
+          ]
+        },
+        {
+          "id": "ghg-boundary",
+          "locator": "S2.29(a)(iv) · IFRS Foundation May 2025 GHG educational material, p. 11",
+          "question": [
+            "For the selected Scope 1 or 2 amount, can a reviewer separate the consolidated group from other investees?",
+            "針對所選範疇一或二排放量，能否區分合併集團與其他被投資者？"
+          ],
+          "need": [
+            "Reconcile the emissions split to the consolidation perimeter.",
+            "將排放拆分明細與合併範圍核對。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ifrs-s2-ghg-amendments",
+      "name": "IFRS S2 amendments",
+      "title": "Amendments to Greenhouse Gas Emissions Disclosures",
+      "issuer": "ISSB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Issued December 2025 · annual periods starting 2027-01-01 onward · early application permitted",
+      "domain": "sustainability-environment",
+      "url": "https://www.ifrs.org/projects/completed-projects/2025/amendments-to-disclosure-of-greenhouse-gas-emissions-s2/",
+      "locator": "Final stage · issue date, effective date and consequential SASB amendments",
+      "question": [
+        "Which greenhouse gas measurement or financed emissions reliefs affect this reporting perimeter?",
+        "哪些溫室氣體衡量或財務碳排放的豁免措施會影響此報導範圍？"
+      ],
+      "limit": "Establish early application, local endorsement and the specific relief conditions before changing a measure."
+    },
+    {
+      "id": "ifrs-1",
+      "name": "IFRS 1",
+      "title": "First-time Adoption of International Financial Reporting Standards",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-1-first-time-adoption-of-ifrs/",
+      "locator": "IFRS 1 · About",
+      "question": [
+        "Which prior accounting balances need transition adjustments on first adoption?",
+        "首次採用時，哪些原會計基礎下的餘額須調整？"
+      ],
+      "limit": "Confirm first-time adopter status, transition date, exceptions and elections."
+    },
+    {
+      "id": "ifrs-2",
+      "name": "IFRS 2",
+      "title": "Share-based Payment",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-2-share-based-payment/",
+      "locator": "IFRS 2 · About",
+      "question": [
+        "How should the proposed employee share award be classified and measured?",
+        "擬議的員工股份獎酬應如何分類與衡量？"
+      ],
+      "limit": "Confirm settlement terms, vesting conditions and service period."
+    },
+    {
+      "id": "ifrs-3",
+      "name": "IFRS 3",
+      "title": "Business Combinations",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-3-business-combinations/",
+      "locator": "IFRS 3 · About",
+      "question": [
+        "Is the acquired set a business and which assets and liabilities transfer?",
+        "取得的組合是否構成業務，移轉了哪些資產與負債？"
+      ],
+      "limit": "Confirm control, scope exclusions and the acquisition date before allocating consideration."
+    },
+    {
+      "id": "ifrs-5",
+      "name": "IFRS 5",
+      "title": "Non-current Assets Held for Sale and Discontinued Operations",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-5-non-current-assets-held-for-sale-and-discontinued-operations/",
+      "locator": "IFRS 5 · About",
+      "question": [
+        "Does the disposal plan support classification as held for sale?",
+        "處分計畫是否足以支持待出售分類？"
+      ],
+      "limit": "Intent alone cannot demonstrate availability for immediate sale or sale probability."
+    },
+    {
+      "id": "ifrs-6",
+      "name": "IFRS 6",
+      "title": "Exploration for and Evaluation of Mineral Resources",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-6-exploration-for-and-evaluation-of-mineral-resources/",
+      "locator": "IFRS 6 · About",
+      "question": [
+        "Which exploration costs fall within the project’s licensed exploration phase?",
+        "哪些探勘成本發生在取得許可後的探勘階段？"
+      ],
+      "limit": "Check rights to explore and when technical feasibility and viability are demonstrable."
+    },
+    {
+      "id": "ifrs-7",
+      "name": "IFRS 7",
+      "title": "Financial Instruments: Disclosures",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-7-financial-instruments-disclosures/",
+      "locator": "IFRS 7 · About",
+      "question": [
+        "What risk exposures arise from the proposed financial instruments?",
+        "擬議金融工具產生哪些風險曝險？"
+      ],
+      "limit": "Disclosure scope depends on the actual instruments and risk management policy."
+    },
+    {
+      "id": "ifrs-8",
+      "name": "IFRS 8",
+      "title": "Operating Segments",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-8-operating-segments/",
+      "locator": "IFRS 8 · About",
+      "question": [
+        "How does management review operating results when allocating resources to segments?",
+        "管理階層如何審視營運結果並分配部門資源？"
+      ],
+      "limit": "Confirm scope, the chief operating decision maker and permitted aggregation."
+    },
+    {
+      "id": "ifrs-9",
+      "name": "IFRS 9",
+      "title": "Financial Instruments",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/",
+      "locator": "IFRS 9 · About",
+      "question": [
+        "How do the business model and contractual cash flows affect measurement of this asset?",
+        "經營模式與合約現金流量如何影響此金融資產的衡量？"
+      ],
+      "limit": "Classification, expected credit losses and hedge accounting require separate judgments."
+    },
+    {
+      "id": "ifrs-10",
+      "name": "IFRS 10",
+      "title": "Consolidated Financial Statements",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-10-consolidated-financial-statements/",
+      "locator": "IFRS 10 · About",
+      "question": [
+        "Does the investor control the proposed investee despite holding a minority stake?",
+        "持股未過半時，投資人是否仍控制該被投資者？"
+      ],
+      "limit": "Consider substantive rights, variable returns, agency and scope exceptions.",
+      "checks": [
+        {
+          "id": "control",
+          "locator": "About · control as the basis for consolidation",
+          "question": [
+            "Does the consolidation decision trace back to an assessment of control over this investee?",
+            "合併決定是否可追溯至對該被投資者的控制評估？"
+          ],
+          "need": [
+            "Provide the control analysis and any applicable exception for the reporting date.",
+            "提供報導日的控制評估及適用例外情形。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ifrs-11",
+      "name": "IFRS 11",
+      "title": "Joint Arrangements",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-11-joint-arrangements/",
+      "locator": "IFRS 11 · About",
+      "question": [
+        "Do the parties share control and what rights and obligations do they retain?",
+        "各方是否共同控制安排，並保留哪些權利與義務？"
+      ],
+      "limit": "The legal vehicle alone does not determine joint operation or venture classification."
+    },
+    {
+      "id": "ifrs-12",
+      "name": "IFRS 12",
+      "title": "Disclosure of Interests in Other Entities",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-12-disclosure-of-interests-in-other-entities/",
+      "locator": "IFRS 12 · About",
+      "question": [
+        "What material risks arise from interests in entities outside the consolidated group?",
+        "對未納入合併的其他個體持有權益，會產生哪些重大風險？"
+      ],
+      "limit": "Identify the nature of each interest and applicable disclosure category."
+    },
+    {
+      "id": "ifrs-13",
+      "name": "IFRS 13",
+      "title": "Fair Value Measurement",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/",
+      "locator": "IFRS 13 · About",
+      "question": [
+        "Which market inputs support the proposed fair value at the measurement date?",
+        "哪些市場輸入值支持衡量日的公允價值？"
+      ],
+      "limit": "First identify the requirement or election to use fair value in another standard."
+    },
+    {
+      "id": "ifrs-14",
+      "name": "IFRS 14",
+      "title": "Regulatory Deferral Accounts",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-14-regulatory-deferral-accounts/",
+      "locator": "IFRS 14 · About",
+      "question": [
+        "Can this first-time adopter continue its previous rate-regulation accounting?",
+        "首次採用者是否可沿用原有的費率管制會計處理？"
+      ],
+      "limit": "Narrow first-adoption election. Check transition to IFRS 20 before relying on this basis."
+    },
+    {
+      "id": "ifrs-15",
+      "name": "IFRS 15",
+      "title": "Revenue from Contracts with Customers",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Navigator entry 2026-12-14 · annual periods starting 2018-01-01 onward",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/",
+      "locator": "IFRS 15 · About",
+      "question": [
+        "Which customer promises determine when revenue from this order is recognised?",
+        "此訂單中哪些對客戶的承諾會影響收入認列時點？"
+      ],
+      "limit": "Confirm contract scope, variable consideration, modifications and timing judgments separately.",
+      "checks": [
+        {
+          "id": "contract",
+          "locator": "About · five steps, step 1",
+          "question": [
+            "Has the preparer identified the contract governing this order?",
+            "編製者是否確認此訂單適用的客戶合約？"
+          ],
+          "need": [
+            "Identify the contract and any modifications effective for the order.",
+            "提供合約與適用於此訂單的修改紀錄。"
+          ]
+        },
+        {
+          "id": "promises",
+          "locator": "About · five steps, step 2",
+          "question": [
+            "Is the proposed performance obligation supported by a distinct promised good or service?",
+            "擬認定的履約義務是否有可區分的承諾商品或服務作為依據？"
+          ],
+          "need": [
+            "Map the promise to the agreement and document the distinctness analysis.",
+            "將承諾對應至協議並提供可區分性分析。"
+          ]
+        },
+        {
+          "id": "price",
+          "locator": "About · five steps, step 3",
+          "question": [
+            "Does the transaction price estimate reflect the agreed consideration terms?",
+            "交易價格估計是否反映約定的對價條款？"
+          ],
+          "need": [
+            "Reconcile fixed and variable components to the agreement.",
+            "依協議核對固定及變動對價。"
+          ]
+        },
+        {
+          "id": "allocation",
+          "locator": "About · five steps, step 4",
+          "question": [
+            "For relative stand-alone price allocation, is the amount assigned to this obligation traceable?",
+            "按相對單獨售價分攤時，能否追溯此履約義務的分攤金額？"
+          ],
+          "need": [
+            "Supply stand-alone price inputs and the allocation calculation.",
+            "提供各項單獨售價及分攤計算。"
+          ]
+        },
+        {
+          "id": "transfer",
+          "locator": "About · five steps, step 5",
+          "question": [
+            "For point-in-time recognition, does the record support transfer of control by the proposed date?",
+            "若於某一時點認列收入，紀錄是否支持在擬議日期前或當日已移轉控制？"
+          ],
+          "need": [
+            "Identify the event transferring control under the applicable terms.",
+            "指出依適用條款移轉控制的事件。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ifrs-16",
+      "name": "IFRS 16",
+      "title": "Leases",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Navigator entry 2026-12-14 · annual periods starting 2019-01-01 onward",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-16-leases/",
+      "locator": "IFRS 16 · About",
+      "question": [
+        "Does this agreement give the customer control over the use of an identified asset?",
+        "此合約是否讓客戶控制可辨認資產的使用？"
+      ],
+      "limit": "Determine lease scope and exemptions before using the lessee recognition checks.",
+      "checks": [
+        {
+          "id": "term",
+          "locator": "About · single lessee accounting model",
+          "question": [
+            "Does the evidence support the lease term used in the recognition assessment?",
+            "佐證是否支持認列評估所採用的租賃期間？"
+          ],
+          "need": [
+            "Provide commencement, end date and the option assessment.",
+            "提供開始日、結束日及選擇權評估。"
+          ]
+        },
+        {
+          "id": "asset",
+          "locator": "About · right-of-use asset",
+          "question": [
+            "For a non-exempt lessee arrangement, is the right of use recognised as an asset?",
+            "對不適用豁免的承租安排，是否已認列使用權資產？"
+          ],
+          "need": [
+            "Match the asset record to the lease and underlying item.",
+            "將資產紀錄對應至租約及標的資產。"
+          ]
+        },
+        {
+          "id": "liability",
+          "locator": "About · lease liability",
+          "question": [
+            "For a non-exempt lessee arrangement, is the lease liability recognised?",
+            "對不適用豁免的承租安排，是否已認列租賃負債？"
+          ],
+          "need": [
+            "Reconcile the recognised liability to the lease payment schedule.",
+            "將已認列負債與租賃付款明細表核對。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ifrs-17",
+      "name": "IFRS 17",
+      "title": "Insurance Contracts",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Navigator entry 2026-12-14 · annual periods starting 2023-01-01 onward",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-17-insurance-contracts/",
+      "locator": "IFRS 17 · About",
+      "question": [
+        "Which insurance contracts should be grouped for recognition and measurement?",
+        "哪些保險合約應分組認列與衡量？"
+      ],
+      "limit": "Confirm significant insurance risk, scope, grouping and the permitted measurement approach."
+    },
+    {
+      "id": "ifrs-18",
+      "name": "IFRS 18",
+      "title": "Presentation and Disclosure in Financial Statements",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Issued April 2024 · annual periods starting 2027-01-01 onward · early application permitted",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/",
+      "locator": "IFRS 18 · About",
+      "question": [
+        "How will the revised income statement present operating profit and management-defined performance measures?",
+        "新制下損益表如何表達營業損益，並揭露管理階層定義的績效衡量？"
+      ],
+      "limit": "Replaces IAS 1 when applied. Check local adoption and comparative transition.",
+      "checks": [
+        {
+          "id": "comparatives",
+          "locator": "About · preceding year comparatives",
+          "question": [
+            "For a comparative item, does the file reconcile the prior-year amount to the new presentation?",
+            "對比較項目，資料是否將前一年度金額調節至新表達方式？"
+          ],
+          "need": [
+            "Trace the item to its previous presentation and any reclassification.",
+            "追溯項目先前的表達方式及重分類調整。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ifrs-19",
+      "name": "IFRS 19",
+      "title": "Subsidiaries without Public Accountability: Disclosures",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Issued May 2024 · annual periods starting 2027-01-01 onward · early application permitted",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-19-subsidiaries-without-public-accountability-disclosures/",
+      "locator": "IFRS 19 · About",
+      "question": [
+        "Can the subsidiary elect reduced disclosures in its own IFRS statements?",
+        "子公司能否在自己的財務報表採用簡化揭露？"
+      ],
+      "limit": "Verify absence of public accountability and qualifying parent reporting. Recognition and measurement still follow other applicable IFRS Standards."
+    },
+    {
+      "id": "ifrs-20",
+      "name": "IFRS 20",
+      "title": "Regulatory Assets and Regulatory Liabilities",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Issued May 2026 · annual periods starting 2029-01-01 onward · early application permitted",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/news-and-events/news/2026/05/iasb-issues-ifrs-20/",
+      "locator": "The rationale for IFRS 20 · Effective date and related Standards",
+      "question": [
+        "Does the regulated tariff create a timing difference between supply and customer billing?",
+        "受管制費率是否造成供應與向客戶計費的時間差異？"
+      ],
+      "limit": "Check the specific regulatory agreement. IFRS 20 replaces IFRS 14 when applied and supplements IFRS 15.",
+      "checks": [
+        {
+          "id": "timing",
+          "locator": "The rationale for IFRS 20 · difference in timing",
+          "question": [
+            "Does the regulated tariff create a difference between the supply period and the charging period?",
+            "受管制費率是否使供應期間與收費期間不同？"
+          ],
+          "need": [
+            "Match the tariff approval and billing schedule to the period of supply.",
+            "將費率核准文件及收費時程與供應期間核對。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ias-1",
+      "name": "IAS 1",
+      "title": "Presentation of Financial Statements",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-1-presentation-of-financial-statements/",
+      "locator": "IAS 1 · About",
+      "question": [
+        "Is the full set of financial statements ready for the proposed issue date?",
+        "預計發布日是否已備妥整套財務報表？"
+      ],
+      "limit": "Check whether IFRS 18 has replaced IAS 1 for this entity and period."
+    },
+    {
+      "id": "ias-2",
+      "name": "IAS 2",
+      "title": "Inventories",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/",
+      "locator": "IAS 2 · About",
+      "question": [
+        "Does the inventory carrying amount exceed its net realisable value?",
+        "存貨帳面金額是否超過淨變現價值？"
+      ],
+      "limit": "Check inventory category, cost basis, exceptions and remaining completion costs.",
+      "checks": [
+        {
+          "id": "measurement",
+          "locator": "About · measurement and net realisable value",
+          "question": [
+            "For inventory under the lower-of-cost-and-NRV rule, is the lower amount used?",
+            "若存貨適用成本與淨變現價值孰低法，是否採用較低金額？"
+          ],
+          "need": [
+            "Reconcile the carrying amount to cost and estimated sale proceeds net of completion and selling costs.",
+            "核對帳面金額、成本及售價扣除完工與銷售成本後的估計金額。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ias-7",
+      "name": "IAS 7",
+      "title": "Statement of Cash Flows",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/",
+      "locator": "IAS 7 · About",
+      "question": [
+        "How should the cash effects of the transaction be classified?",
+        "交易產生的現金流量應如何分類？"
+      ],
+      "limit": "Establish cash-equivalent status and the applicable edition, including IFRS 18 consequential amendments."
+    },
+    {
+      "id": "ias-8",
+      "name": "IAS 8",
+      "title": "Basis of Preparation of Financial Statements",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-8-basis-of-preparation-of-financial-statements/",
+      "locator": "IAS 8 · About",
+      "question": [
+        "Is the revision a policy change, change in estimate or correction of an error?",
+        "此修訂屬會計政策變動、估計變動，還是錯誤更正？"
+      ],
+      "limit": "The Navigator uses the title following IFRS 18. Before application, check IAS 8 Accounting Policies, Changes in Accounting Estimates and Errors."
+    },
+    {
+      "id": "ias-10",
+      "name": "IAS 10",
+      "title": "Events after the Reporting Period",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-10-events-after-the-reporting-period/",
+      "locator": "IAS 10 · About",
+      "question": [
+        "Does information received before authorisation confirm a condition at period end?",
+        "核准發布前取得的資訊是否證實期末已存在的情況？"
+      ],
+      "limit": "Establish the authorisation date and distinguish adjustment from disclosure."
+    },
+    {
+      "id": "ias-12",
+      "name": "IAS 12",
+      "title": "Income Taxes",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-12-income-taxes/",
+      "locator": "IAS 12 · About",
+      "question": [
+        "What temporary differences arise from the proposed asset transfer?",
+        "擬議的資產移轉會產生哪些暫時性差異？"
+      ],
+      "limit": "Tax bases, tax law, recovery assumptions and exceptions require jurisdiction-specific review."
+    },
+    {
+      "id": "ias-16",
+      "name": "IAS 16",
+      "title": "Property, Plant and Equipment",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/",
+      "locator": "IAS 16 · About",
+      "question": [
+        "Which costs of installing the production equipment qualify for capitalisation?",
+        "安裝生產設備的哪些成本符合資本化條件？"
+      ],
+      "limit": "Assess asset scope, recognition, directly attributable costs and the date ready for use separately.",
+      "checks": [
+        {
+          "id": "benefits",
+          "locator": "About · recognition of cost as an asset",
+          "question": [
+            "Is the equipment likely to generate future economic benefits for the entity?",
+            "此項設備是否很可能為個體帶來未來經濟效益？"
+          ],
+          "need": [
+            "Identify the equipment’s expected contribution to production or cost reductions.",
+            "指出該設備預期的產能貢獻或成本節省。"
+          ]
+        },
+        {
+          "id": "cost",
+          "locator": "About · recognition of cost as an asset",
+          "question": [
+            "Is the equipment cost reliably measurable?",
+            "此項設備的成本能否可靠衡量？"
+          ],
+          "need": [
+            "Reconcile the asset register entry to invoices and cost estimates.",
+            "核對資產清冊、發票與成本估計。"
+          ]
+        },
+        {
+          "id": "installation",
+          "locator": "About · elements of initial cost",
+          "question": [
+            "Can the selected installation charge be directly attributed to preparing the asset for intended use?",
+            "該安裝費能否直接歸屬於使資產達到預定用途的準備工作？"
+          ],
+          "need": [
+            "Link the charge to a specific installation task and commissioning record.",
+            "將費用對應至特定安裝作業與試車紀錄。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ias-19",
+      "name": "IAS 19",
+      "title": "Employee Benefits",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-19-employee-benefits/",
+      "locator": "IAS 19 · About",
+      "question": [
+        "Which employee benefit obligations arise under the revised compensation plan?",
+        "修訂薪酬計畫會產生哪些員工福利義務？"
+      ],
+      "limit": "Confirm plan classification and obtain any required actuarial inputs."
+    },
+    {
+      "id": "ias-20",
+      "name": "IAS 20",
+      "title": "Accounting for Government Grants and Disclosure of Government Assistance",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-20-accounting-for-government-grants-and-disclosure-of-government-assistance/",
+      "locator": "IAS 20 · About",
+      "question": [
+        "Do the grant terms and compliance evidence support recognition?",
+        "補助條款與履約佐證是否支持認列政府補助？"
+      ],
+      "limit": "Distinguish receipt of funds from assurance of meeting the conditions."
+    },
+    {
+      "id": "ias-21",
+      "name": "IAS 21",
+      "title": "The Effects of Changes in Foreign Exchange Rates",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-21-the-effects-of-changes-in-foreign-exchange-rates/",
+      "locator": "IAS 21 · About",
+      "question": [
+        "Which functional currency and exchange rates apply to this foreign operation?",
+        "此國外營運機構適用何種功能性貨幣及匯率？"
+      ],
+      "limit": "Review exchangeability and distinguish transaction measurement from translation."
+    },
+    {
+      "id": "ias-23",
+      "name": "IAS 23",
+      "title": "Borrowing Costs",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-23-borrowing-costs/",
+      "locator": "IAS 23 · About",
+      "question": [
+        "Does construction of the asset justify capitalising borrowing costs?",
+        "興建此項資產是否符合借款成本資本化條件？"
+      ],
+      "limit": "Confirm qualifying asset, attributable financing and the capitalisation period."
+    },
+    {
+      "id": "ias-24",
+      "name": "IAS 24",
+      "title": "Related Party Disclosures",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-24-related-party-disclosures/",
+      "locator": "IAS 24 · About",
+      "question": [
+        "What relationships, transactions and balances require related-party disclosure?",
+        "哪些關係、交易及餘額需要關係人揭露？"
+      ],
+      "limit": "Disclosure analysis is separate from local transaction approval.",
+      "checks": [
+        {
+          "id": "relationship",
+          "locator": "About · related party transactions",
+          "question": [
+            "Does the note explain the relationship with this related party to the transaction?",
+            "附註是否說明與此交易對象的關係人關係？"
+          ],
+          "need": [
+            "Link the disclosed relationship to the parties in the agreement.",
+            "將揭露的關係對應至協議各方。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ias-26",
+      "name": "IAS 26",
+      "title": "Accounting and Reporting by Retirement Benefit Plans",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-26-accounting-and-reporting-by-retirement-benefit-plans/",
+      "locator": "IAS 26 · About",
+      "question": [
+        "How should the retirement benefit plan report its net assets and benefit commitments?",
+        "退休福利計畫如何報導淨資產及福利承諾？"
+      ],
+      "limit": "This concerns plan reporting. Employer obligations need IAS 19 review."
+    },
+    {
+      "id": "ias-27",
+      "name": "IAS 27",
+      "title": "Separate Financial Statements",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-27-separate-financial-statements/",
+      "locator": "IAS 27 · About",
+      "question": [
+        "How should investments appear in this entity’s separate financial statements?",
+        "投資項目應如何列入該個體的單獨財務報表？"
+      ],
+      "limit": "Establish the separate-report basis and accounting policy for each investment category."
+    },
+    {
+      "id": "ias-28",
+      "name": "IAS 28",
+      "title": "Investments in Associates and Joint Ventures",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-28-investments-in-associates-and-joint-ventures/",
+      "locator": "IAS 28 · About",
+      "question": [
+        "Does significant influence or joint control call for the equity method?",
+        "重大影響或聯合控制是否涉及權益法？"
+      ],
+      "limit": "Consider scope exceptions and the evidence of actual influence."
+    },
+    {
+      "id": "ias-29",
+      "name": "IAS 29",
+      "title": "Financial Reporting in Hyperinflationary Economies",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-29-financial-reporting-in-hyperinflationary-economies/",
+      "locator": "IAS 29 · About",
+      "question": [
+        "Does the operating economy require restatement of amounts in the functional currency?",
+        "功能性貨幣所屬經濟體是否需要重編財務金額？"
+      ],
+      "limit": "Use the full set of indicators. No single inflation threshold determines the outcome."
+    },
+    {
+      "id": "ias-32",
+      "name": "IAS 32",
+      "title": "Financial Instruments: Presentation",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-32-financial-instruments-presentation/",
+      "locator": "IAS 32 · About",
+      "question": [
+        "Do the contractual terms create a financial liability or an equity instrument?",
+        "合約條款產生金融負債或權益工具？"
+      ],
+      "limit": "Assess settlement obligations, compound instruments and exceptions."
+    },
+    {
+      "id": "ias-33",
+      "name": "IAS 33",
+      "title": "Earnings per Share",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-33-earnings-per-share/",
+      "locator": "IAS 33 · About",
+      "question": [
+        "How would the planned issuance affect basic and diluted earnings per share?",
+        "預計發行證券將如何影響基本及稀釋每股盈餘？"
+      ],
+      "limit": "Confirm market scope, weighted timing and anti-dilution."
+    },
+    {
+      "id": "ias-34",
+      "name": "IAS 34",
+      "title": "Interim Financial Reporting",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-34-interim-financial-reporting/",
+      "locator": "IAS 34 · About",
+      "question": [
+        "Which material changes since year-end need interim reporting?",
+        "年度結束後哪些重大變化須於期中報導揭露？"
+      ],
+      "limit": "Local rules determine who must publish interim reports and by when."
+    },
+    {
+      "id": "ias-36",
+      "name": "IAS 36",
+      "title": "Impairment of Assets",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-36-impairment-of-assets/",
+      "locator": "IAS 36 · About",
+      "question": [
+        "Does a change in demand warrant a recoverable amount review for this plant?",
+        "需求變化是否需要重新評估此廠房的可回收金額？"
+      ],
+      "limit": "Confirm scope, the cash-generating unit and whether annual testing applies independently of indicators.",
+      "checks": [
+        {
+          "id": "unit",
+          "locator": "About · cash-generating units",
+          "question": [
+            "Where standalone recovery cannot be determined, is the selected unit the smallest group with largely independent cash inflows?",
+            "若無法單獨決定可回收金額，所選單位是否為現金流入大致獨立的最小資產群組？"
+          ],
+          "need": [
+            "Map shared assets and the source of each cash inflow.",
+            "列出共用資產及各項現金流入的來源。"
+          ]
+        },
+        {
+          "id": "value-in-use",
+          "locator": "About · value in use",
+          "question": [
+            "For a value-in-use calculation, are future cash flows discounted to the measurement date?",
+            "計算使用價值時，未來現金流量是否折現至衡量日？"
+          ],
+          "need": [
+            "Trace the present value to cash flow timing and the discount rate.",
+            "由現值追溯現金流量時點及折現率。"
+          ]
+        },
+        {
+          "id": "carrying-amount",
+          "locator": "About · recoverable amount",
+          "question": [
+            "Is the carrying amount after review within the estimated recoverable amount?",
+            "覆核後的帳面金額是否未超過估計可回收金額？"
+          ],
+          "need": [
+            "Compare both amounts for the same asset or unit at the same date.",
+            "以同一資產或單位、同一基準日核對兩項金額。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ias-37",
+      "name": "IAS 37",
+      "title": "Provisions, Contingent Liabilities and Contingent Assets",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-37-provisions-contingent-liabilities-and-contingent-assets/",
+      "locator": "IAS 37 · About",
+      "question": [
+        "Does the proposed closure create a present obligation at the reporting date?",
+        "擬議停廠是否於報導日已產生現時義務？"
+      ],
+      "limit": "Separate present obligations from proposed spending and future operating losses. Confirm scope and measurement uncertainty.",
+      "checks": [
+        {
+          "id": "obligation",
+          "locator": "About · Provisions, legal or constructive obligations",
+          "question": [
+            "Is there a present obligation at the reporting date?",
+            "報導日是否已有現時義務？"
+          ],
+          "need": [
+            "Locate the binding term or the action that created a valid expectation of performance.",
+            "指出具約束力的條款或使他人合理預期會履行責任的行動。"
+          ]
+        },
+        {
+          "id": "outflow",
+          "locator": "About · Provisions, recognition",
+          "question": [
+            "Is settlement likely to require an outflow of resources?",
+            "清償義務是否很可能造成資源流出？"
+          ],
+          "need": [
+            "Provide a dated assessment of settlement likelihood for this obligation.",
+            "提供有日期的該項義務清償可能性評估。"
+          ]
+        },
+        {
+          "id": "estimate",
+          "locator": "About · Provisions, measurement",
+          "question": [
+            "Can the proposed provision be traced to a reporting-date settlement estimate?",
+            "擬認列的負債準備是否可追溯至報導日的清償金額估計？"
+          ],
+          "need": [
+            "Reconcile the amount to the settlement assumptions and uncertainty analysis.",
+            "核對金額與清償假設及不確定性分析。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ias-38",
+      "name": "IAS 38",
+      "title": "Intangible Assets",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-38-intangible-assets/",
+      "locator": "IAS 38 · About",
+      "question": [
+        "Which development expenditure qualifies as an intangible asset?",
+        "哪些發展支出符合無形資產認列條件？"
+      ],
+      "limit": "Separate research from development and establish when all applicable criteria were met."
+    },
+    {
+      "id": "ias-39",
+      "name": "IAS 39",
+      "title": "Financial Instruments: Recognition and Measurement",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-39-financial-instruments-recognition-and-measurement/",
+      "locator": "IAS 39 · About",
+      "question": [
+        "Has management retained the permitted IAS 39 hedge accounting policy?",
+        "管理階層是否選擇繼續使用獲准的 IAS 39 避險會計政策？"
+      ],
+      "limit": "IFRS 9 superseded most of IAS 39. Verify the continuing hedge accounting election for the period."
+    },
+    {
+      "id": "ias-40",
+      "name": "IAS 40",
+      "title": "Investment Property",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-40-investment-property/",
+      "locator": "IAS 40 · About",
+      "question": [
+        "Is the property held for rental income, capital appreciation or owner use?",
+        "此不動產是供出租、資本增值，還是自用？"
+      ],
+      "limit": "Confirm mixed use and classification before selecting a measurement model."
+    },
+    {
+      "id": "ias-41",
+      "name": "IAS 41",
+      "title": "Agriculture",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-41-agriculture/",
+      "locator": "IAS 41 · About",
+      "question": [
+        "Which biological assets and produce at harvest fall within agricultural accounting?",
+        "哪些生物資產與收穫時的農產品適用農業會計？"
+      ],
+      "limit": "Separate bearer plants, land and processing after harvest."
+    },
+    {
+      "id": "ifric-1",
+      "name": "IFRIC 1",
+      "title": "Changes in Existing Decommissioning, Restoration and Similar Liabilities",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Interpretation · IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifric-1-changes-in-existing-decommissioning-restoration-and-similar-liabilities/",
+      "locator": "IFRIC 1 · About",
+      "question": [
+        "How does a revised restoration estimate affect the existing liability and related asset?",
+        "復原成本估計變動如何影響既有負債及相關資產？"
+      ],
+      "limit": "Establish the original obligation and measurement model before posting changes."
+    },
+    {
+      "id": "ifric-2",
+      "name": "IFRIC 2",
+      "title": "Members’ Shares in Co-operative Entities and Similar Instruments",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Interpretation · IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifric-2-members-shares-in-cooperative-entities-and-similar-instruments/",
+      "locator": "IFRIC 2 · About",
+      "question": [
+        "Can the cooperative refuse to redeem a member’s shares?",
+        "合作社可否拒絕贖回社員股份？"
+      ],
+      "limit": "Confirm the governing terms and statutory limits on redemption."
+    },
+    {
+      "id": "ifric-5",
+      "name": "IFRIC 5",
+      "title": "Rights to Interests arising from Decommissioning, Restoration and Environmental Rehabilitation Funds",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Interpretation · IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifric-5-rights-to-interests-arising-from-decommissioning-restoration-and-environmental/",
+      "locator": "IFRIC 5 · About",
+      "question": [
+        "What reimbursement rights does participation in the site restoration fund confer?",
+        "參與場址復原基金可取得哪些補償權利？"
+      ],
+      "limit": "Assess rights in the fund separately from the environmental obligation and any further contributions."
+    },
+    {
+      "id": "ifric-6",
+      "name": "IFRIC 6",
+      "title": "Liabilities arising from Participating in a Specific Market—Waste Electrical and Electronic Equipment",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Interpretation · IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifric-6-liabilities-arising-from-participating-in-a-specific-market-waste-electrical/",
+      "locator": "IFRIC 6 · About",
+      "question": [
+        "Which period of market participation triggers the producer’s electronic waste obligation?",
+        "哪一期的市場參與觸發生產者的電子廢棄物處理義務？"
+      ],
+      "limit": "Verify the applicable waste scheme, product category and measurement period."
+    },
+    {
+      "id": "ifric-7",
+      "name": "IFRIC 7",
+      "title": "Applying the Restatement Approach under IAS 29 Financial Reporting in Hyperinflationary Economies",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Interpretation · IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifric-7-applying-the-restatement-approach-under-ias-29-financial-reporting/",
+      "locator": "IFRIC 7 · About",
+      "question": [
+        "How should the entity restate comparatives when it first identifies hyperinflation?",
+        "首次確認發生高度通貨膨脹時，個體應如何重編比較資訊？"
+      ],
+      "limit": "Establish the IAS 29 trigger and the relevant price index before restatement."
+    },
+    {
+      "id": "ifric-10",
+      "name": "IFRIC 10",
+      "title": "Interim Financial Reporting and Impairment",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Interpretation · IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifric-10-interim-financial-reporting-and-impairment/",
+      "locator": "IFRIC 10 · About",
+      "question": [
+        "Has the entity preserved the goodwill impairment recognised at the interim date?",
+        "個體是否保留期中已認列的商譽減損損失？"
+      ],
+      "limit": "Restrict the reversal question to prior interim goodwill impairment."
+    },
+    {
+      "id": "ifric-12",
+      "name": "IFRIC 12",
+      "title": "Service Concession Arrangements",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Interpretation · IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifric-12-service-concession-arrangements/",
+      "locator": "IFRIC 12 · About",
+      "question": [
+        "Does the infrastructure concession give the operator a right to cash or to charge users?",
+        "基礎建設特許權賦予營運商收取現金或向使用者收費的權利？"
+      ],
+      "limit": "Test grantor control and inspect payment terms. A mixed arrangement may require separate components."
+    },
+    {
+      "id": "ifric-14",
+      "name": "IFRIC 14",
+      "title": "IAS 19—The Limit on a Defined Benefit Asset, Minimum Funding Requirements and their Interaction",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Interpretation · IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifric-14-ias-19-the-limit-on-a-defined-benefit-asset-minimum-funding-requirements/",
+      "locator": "IFRIC 14 · About",
+      "question": [
+        "How does the minimum funding rule affect recognition of the retirement plan surplus?",
+        "最低提撥規定如何影響退休計畫剩餘的認列？"
+      ],
+      "limit": "Check plan terms and local law governing access to refunds or reduced contributions."
+    },
+    {
+      "id": "ifric-16",
+      "name": "IFRIC 16",
+      "title": "Hedges of a Net Investment in a Foreign Operation",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Interpretation · IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifric-16-hedges-of-a-net-investment-in-a-foreign-operation/",
+      "locator": "IFRIC 16 · About",
+      "question": [
+        "Which foreign exchange exposure can the group designate in a net investment hedge?",
+        "集團可將哪些匯率曝險指定為國外營運機構淨投資避險項目？"
+      ],
+      "limit": "Separate functional currency risk from presentation currency effects."
+    },
+    {
+      "id": "ifric-17",
+      "name": "IFRIC 17",
+      "title": "Distributions of Non-cash Assets to Owners",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Interpretation · IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifric-17-distributions-of-non-cash-assets-to-owners/",
+      "locator": "IFRIC 17 · About",
+      "question": [
+        "When does the proposed distribution of non-cash assets become a liability?",
+        "擬分配的非現金資產何時形成負債？"
+      ],
+      "limit": "Confirm scope, authorisation and whether distribution remains discretionary."
+    },
+    {
+      "id": "ifric-19",
+      "name": "IFRIC 19",
+      "title": "Extinguishing Financial Liabilities with Equity Instruments",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Interpretation · IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifric-19-extinguishing-financial-liabilities-with-equity-instruments/",
+      "locator": "IFRIC 19 · About",
+      "question": [
+        "What amount of debt is extinguished when the debtor issues shares to the creditor?",
+        "債務人向債權人發行股份時，消滅多少債務？"
+      ],
+      "limit": "Check scope exclusions and the terms of any remaining liability from the debtor’s perspective."
+    },
+    {
+      "id": "ifric-20",
+      "name": "IFRIC 20",
+      "title": "Stripping Costs in the Production Phase of a Surface Mine",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Interpretation · IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifric-20-stripping-costs-in-the-production-phase-of-a-surface-mine/",
+      "locator": "IFRIC 20 · About",
+      "question": [
+        "What part of production stripping cost improves access to future ore?",
+        "生產階段的剝除成本中，哪部分改善未來礦石的開採條件？"
+      ],
+      "limit": "Distinguish surface mine production from development and current inventory costs."
+    },
+    {
+      "id": "ifric-21",
+      "name": "IFRIC 21",
+      "title": "Levies",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Interpretation · IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifric-21-levies/",
+      "locator": "IFRIC 21 · About",
+      "question": [
+        "Which activity triggers the government levy under the applicable law?",
+        "依適用法規，何種活動會觸發繳納公課的義務？"
+      ],
+      "limit": "Confirm the legislation and any threshold. Income taxes, fines and penalties require separate analysis."
+    },
+    {
+      "id": "ifric-22",
+      "name": "IFRIC 22",
+      "title": "Foreign Currency Transactions and Advance Consideration",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Interpretation · IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifric-22-foreign-currency-transactions-and-advance-consideration/",
+      "locator": "IFRIC 22 · About",
+      "question": [
+        "Which transaction date fixes the exchange rate on each foreign currency advance?",
+        "每筆外幣預付或預收款項以哪個交易日決定匯率？"
+      ],
+      "limit": "Check the non-monetary balance and timing for each instalment."
+    },
+    {
+      "id": "ifric-23",
+      "name": "IFRIC 23",
+      "title": "Uncertainty over Income Tax Treatments",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Interpretation · IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifric-23-uncertainty-over-income-tax-treatments/",
+      "locator": "IFRIC 23 · About",
+      "question": [
+        "How should uncertain treatment of the transaction affect the income tax estimate?",
+        "交易的所得稅處理不確定性如何影響稅額估計？"
+      ],
+      "limit": "Verify the tax law and assumptions about tax authority acceptance. This is an accounting assessment."
+    },
+    {
+      "id": "sic-7",
+      "name": "SIC-7",
+      "title": "Introduction of the Euro",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Interpretation · IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/sic-7-introduction-of-the-euro/",
+      "locator": "SIC-7 · About",
+      "question": [
+        "Which balances need conversion when the euro replaces the functional currency?",
+        "歐元取代原功能性貨幣時，哪些餘額需要換算？"
+      ],
+      "limit": "Applies to replacement by the euro. Other currency changes require separate IAS 21 analysis."
+    },
+    {
+      "id": "sic-10",
+      "name": "SIC-10",
+      "title": "Government Assistance—No Specific Relation to Operating Activities",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Interpretation · IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/sic-10-government-assistance-no-specific-relation-to-operating-activities/",
+      "locator": "SIC-10 · About",
+      "question": [
+        "Does support for an industry or region qualify as a government grant?",
+        "對產業或地區的補助是否屬政府補助？"
+      ],
+      "limit": "Check the substance of support even without a specific operating condition."
+    },
+    {
+      "id": "sic-25",
+      "name": "SIC-25",
+      "title": "Income Taxes—Changes in the Tax Status of an Entity or its Shareholders",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Interpretation · IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/sic-25-income-taxes-changes-in-the-tax-status-of-an-entity-or-its-shareholders/",
+      "locator": "SIC-25 · About",
+      "question": [
+        "Where should the tax consequences of a change in tax status be recognised?",
+        "納稅身分改變的所得稅影響應認列於何處？"
+      ],
+      "limit": "Identify any underlying items recognised outside profit or loss."
+    },
+    {
+      "id": "sic-29",
+      "name": "SIC-29",
+      "title": "Service Concession Arrangements: Disclosures",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Interpretation · IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/sic-29-service-concession-arrangements-disclosures/",
+      "locator": "SIC-29 · About",
+      "question": [
+        "What terms of the service concession should the grantor or operator disclose?",
+        "授予人或營運商應揭露哪些服務特許權條款？"
+      ],
+      "limit": "Separate disclosure by each party from the operator’s accounting under IFRIC 12."
+    },
+    {
+      "id": "sic-32",
+      "name": "SIC-32",
+      "title": "Intangible Assets—Web Site Costs",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Interpretation · IFRS Foundation Navigator entry, 2026-12-14",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/sic-32-intangible-assets-web-site-costs/",
+      "locator": "SIC-32 · About",
+      "question": [
+        "Which website costs relate to development that can generate future economic benefits?",
+        "哪些網站支出屬於可產生未來經濟效益的開發成本？"
+      ],
+      "limit": "Check IAS 38 recognition criteria and separate promotional expenditure."
+    },
+    {
+      "id": "ifrs-for-smes",
+      "name": "IFRS for SMEs",
+      "title": "IFRS for SMEs Accounting Standard",
+      "issuer": "IASB",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Third edition, February 2025 · annual periods starting 2027-01-01 onward · check November 2026 amendments",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/ifrs-for-smes/",
+      "locator": "IFRS for SMEs · About",
+      "question": [
+        "Is this entity eligible to use simplified reporting for the proposed reporting period?",
+        "此個體能否在擬議報導期間採用簡化財務報導？"
+      ],
+      "limit": "Confirm the absence of public accountability, local eligibility, applicable amendments and transition from the 2015 edition."
+    },
+    {
+      "id": "ifrs-conceptual-framework",
+      "name": "IFRS Conceptual Framework",
+      "title": "Conceptual Framework for Financial Reporting",
+      "issuer": "IASB",
+      "kind": "framework",
+      "region": "Global",
+      "edition": "Revised March 2018",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/conceptual-framework/",
+      "locator": "IFRS Conceptual Framework · About",
+      "question": [
+        "If no specific standard governs the transaction, which concepts support the policy choice?",
+        "若無特定準則適用，此會計政策選擇有哪些觀念基礎？"
+      ],
+      "limit": "Apply the IAS 8 hierarchy. The framework cannot override a specific requirement."
+    },
+    {
+      "id": "ifrs-practice-statement-1",
+      "name": "IFRS Practice Statement 1",
+      "title": "Management Commentary",
+      "issuer": "IASB",
+      "kind": "guidance",
+      "region": "Global",
+      "edition": "Revised June 2025",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/management-commentary-practice-statement-1/",
+      "locator": "IFRS Practice Statement 1 · About",
+      "question": [
+        "How does the proposed strategy connect to future cash generation?",
+        "擬議策略如何影響未來創造現金流量的能力？"
+      ],
+      "limit": "Voluntary for IFRS Accounting Standards compliance. Check local reporting obligations."
+    },
+    {
+      "id": "ifrs-practice-statement-2",
+      "name": "IFRS Practice Statement 2",
+      "title": "Making Materiality Judgements",
+      "issuer": "IASB",
+      "kind": "guidance",
+      "region": "Global",
+      "edition": "Issued September 2017",
+      "domain": "financial-accounting",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/materiality-practice-statement/",
+      "locator": "IFRS Practice Statement 2 · About",
+      "question": [
+        "Which omitted information could influence a financial statement user’s decision?",
+        "漏列哪些資訊可能影響財務報表使用者的決策？"
+      ],
+      "limit": "Non-mandatory guidance. A numeric threshold alone does not settle materiality."
+    }
+  ]
+}

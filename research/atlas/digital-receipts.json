@@ -1,0 +1,989 @@
+{
+  "version": "wse-source-receipts/1",
+  "observed": "2026-12-14",
+  "method": "Public HTTPS retrieval with curl following redirects. SHA-256 describes the response bytes before text extraction. Dynamic content can change. The hashes neither authenticate the publisher nor establish the effective text.",
+  "rights": [
+    "Links, bibliographic identifiers and original WSE review prompts only. No publisher document is redistributed. Obtain the authorized edition and observe applicable terms before implementation.",
+    "Catalog references and regulatory summaries identify review topics. A reviewer must independently select the operative edition, jurisdiction, date and exceptions."
+  ],
+  "limitations": [
+    "ISO/IEC references use SC 27 committee journals for discovery. Product page requests returned HTTP 403 in this environment. ISA catalog listings describe the cited ISA editions. No full licensed text was used.",
+    "Historical snapshots, translated statutes and publisher indexes are identified separately. The date observed does not establish applicability or commencement.",
+    "XBRL specifications describe formats and relationships. Catalog presence makes no claim of processor support."
+  ],
+  "observations": [
+    {
+      "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+      "status": 200,
+      "bytes": 1518858,
+      "sha256": "3c31f46fee98cac0c4323453e5109291a213b4de7fef8c058af9bf67f717433c",
+      "sourceIds": [
+        "digital-nist-csf"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+      "status": 200,
+      "bytes": 55999,
+      "sha256": "1c12aafe291aa7d608617bb120529529ccb6f548a43bb3fd016490ce56822e1a",
+      "sourceIds": [
+        "digital-nist-800-53"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/53/a/r5/final",
+      "status": 200,
+      "bytes": 45993,
+      "sha256": "b4a2f986f428400e3c7cdb95e81228b0236d133e96b273f53dc448003615442b",
+      "sourceIds": [
+        "digital-nist-800-53a"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/53/b/upd1/final",
+      "status": 200,
+      "bytes": 45000,
+      "sha256": "b00eb668f737c49095aae66bf501e324a27f6cbafc3d7ff1dbcc33eab1aa4deb",
+      "sourceIds": [
+        "digital-nist-800-53b"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/37/r2/final",
+      "status": 200,
+      "bytes": 52210,
+      "sha256": "01d569a484d6d1fb84503ca03d51907047060af8b801f63472b943d4321cd85e",
+      "sourceIds": [
+        "digital-nist-800-37"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final",
+      "status": 200,
+      "bytes": 48557,
+      "sha256": "3358a89e53b5eecdcbdc0528a20f0e0bb4442d26df1925045acb3fdd6b3be10a",
+      "sourceIds": [
+        "digital-nist-800-161"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/171/r3/final",
+      "status": 200,
+      "bytes": 50342,
+      "sha256": "a2aae562f08666eadfea8815dc379c227aeac769b1b61d821acc98c4c25128d4",
+      "sourceIds": [
+        "digital-nist-800-171"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "status": 200,
+      "bytes": 48383,
+      "sha256": "3a77fa93506b14af37551011c2538736197a17a90a8e60a5e4129fb99f1c9299",
+      "sourceIds": [
+        "digital-nist-800-207"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final",
+      "status": 200,
+      "bytes": 48456,
+      "sha256": "8c6927d2f88a093d4e3d2b2b31cc1b8252889b67a5d40fd3b8963d7c2a595bee",
+      "sourceIds": [
+        "digital-nist-800-82"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "status": 200,
+      "bytes": 43572,
+      "sha256": "67a409f2d0ac52c538210341a731846bc9baa83d15092775271bcf8d552960e1",
+      "sourceIds": [
+        "digital-nist-800-61"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/63/4/final",
+      "status": 200,
+      "bytes": 46078,
+      "sha256": "8c35a5576dae26fa91bd601ebd90e2be12ab681d6dc49a46f5f1ea067b9c38b8",
+      "sourceIds": [
+        "digital-nist-800-63"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/88/r2/final",
+      "status": 200,
+      "bytes": 42056,
+      "sha256": "d49bf8968685549922ddc863b4118fe36f1d0040f20e55e053309b1b168d5ba5",
+      "sourceIds": [
+        "digital-nist-800-88"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf",
+      "status": 200,
+      "bytes": 739891,
+      "sha256": "617746e553a9e2da49bfbd4eef0dfc3094758a39b869314e4173ac36605cde22",
+      "sourceIds": [
+        "digital-nist-800-218"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/218/a/final",
+      "status": 200,
+      "bytes": 47389,
+      "sha256": "2a73735be5de33de39e209e8b63a3186bfe974bbf78efc4baa804a1795bba6ca",
+      "sourceIds": [
+        "digital-nist-800-218a"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+      "status": 200,
+      "bytes": 79442,
+      "sha256": "e45a6994431b0a5de0ae7e6ae625836dd3f476aad46d1d5e7b0c39dbe462e760",
+      "sourceIds": [
+        "digital-nist-ai-rmf"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+      "status": 200,
+      "bytes": 53003,
+      "sha256": "9ced6502870a30f5cf7e0f7f46d4af0d24b063b2029720d6b0ada0fb6a445312",
+      "sourceIds": [
+        "digital-nist-ai-600-1"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.nist.gov/privacy-framework",
+      "status": 200,
+      "bytes": 97314,
+      "sha256": "37437b3f72fc1c09f6f58f4f5b8d90b4c58b86f7ab175d0e7291060375a46863",
+      "sourceIds": [
+        "digital-nist-pf"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://pages.nist.gov/OSCAL/learn/concepts/layer/",
+      "status": 200,
+      "bytes": 28559,
+      "sha256": "b1016bacfc447af21cd45abc60812b1278a3a9d327d1894b7cfb51e8ffed02b8",
+      "sourceIds": [
+        "digital-nist-oscal"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://committee.iso.org/files/live/sites/jtc1sc27/files/resources/ISO-IEC%20JTC%201-SC%2027_N22755_SC27%20Journal%20Vol%202%20Issue%202%20(update%20Dec%202022).pdf",
+      "status": 200,
+      "bytes": 2423946,
+      "sha256": "57b05467c9cbf1f7235cc55e3fea45b2e62beac7ad6a5db1d707783f10c21e5b",
+      "sourceIds": [
+        "digital-iso-iec-27001",
+        "digital-iso-iec-27002",
+        "digital-iso-iec-27007",
+        "digital-iso-iec-27019",
+        "digital-iso-iec-27040",
+        "digital-iso-iec-27701"
+      ],
+      "basis": "ISO/IEC JTC 1/SC 27 journal reference only. ISO product pages returned HTTP 403 here. No licensed standard acquired."
+    },
+    {
+      "url": "https://committee.iso.org/files/live/sites/jtc1sc27/files/resources/SC27%20Journal%20Vol%204%20Issue%202%20(rev2).pdf",
+      "status": 200,
+      "bytes": 4339779,
+      "sha256": "9d12dfb38a444a64f2d0cced79aff84218a6889c7281acb3eb0c9492ddb0b7c1",
+      "sourceIds": [
+        "digital-iso-iec-27005",
+        "digital-iso-iec-27017",
+        "digital-iso-iec-27018",
+        "digital-iso-iec-27036-4",
+        "digital-iso-iec-27560",
+        "digital-iso-iec-29100",
+        "digital-iso-iec-29184",
+        "digital-iso-iec-42001"
+      ],
+      "basis": "ISO/IEC JTC 1/SC 27 journal reference only. ISO product pages returned HTTP 403 here. No licensed standard acquired."
+    },
+    {
+      "url": "https://committee.iso.org/files/live/sites/jtc1sc27/files/resources/ISO-IECJTC1-SC27_N21630_SC27_Journal_Vol_1_Issue_1.pdf",
+      "status": 200,
+      "bytes": 2814722,
+      "sha256": "b2a4296aef6ff78c64f11f59adbf6f2dcd444f48ed4669df3e48a3bf08a4659d",
+      "sourceIds": [
+        "digital-iso-iec-27031",
+        "digital-iso-iec-27035-1",
+        "digital-iso-iec-27036-3",
+        "digital-iso-iec-27037"
+      ],
+      "basis": "ISO/IEC JTC 1/SC 27 journal reference only. ISO product pages returned HTTP 403 here. No licensed standard acquired."
+    },
+    {
+      "url": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards",
+      "status": 200,
+      "bytes": 384362,
+      "sha256": "731ff4beaac3c779cd0041f9ea27919b8cb03ecbff997c594c40bda04b3e2052",
+      "sourceIds": [
+        "digital-isa-62443-2-1",
+        "digital-isa-62443-2-3",
+        "digital-isa-62443-2-4",
+        "digital-isa-62443-3-2",
+        "digital-isa-62443-3-3",
+        "digital-isa-62443-4-1",
+        "digital-isa-62443-4-2"
+      ],
+      "basis": "ISA series catalog only. Full standards and technical reports require authorized access.",
+      "resolvedUrl": "https://www.isa.org/standards/isa-62443-series-of-standards"
+    },
+    {
+      "url": "https://handbook.apra.gov.au/standard/cps-234",
+      "status": 200,
+      "bytes": 373102,
+      "sha256": "3d3982c150743c9693715390e9c8b399ad72347bbdca296a4084e90f0975e810",
+      "sourceIds": [
+        "digital-cps-234"
+      ],
+      "basis": "Public publisher reference",
+      "resolvedUrl": "https://www.apra.gov.au/standards/cps-234"
+    },
+    {
+      "url": "https://handbook.apra.gov.au/standard/cps-230",
+      "status": 200,
+      "bytes": 391521,
+      "sha256": "b0ef4dcab60ad03f6f61793f829972aed5b7c211250325f8049a3e6309a26d2c",
+      "sourceIds": [
+        "digital-cps-230"
+      ],
+      "basis": "Public publisher reference",
+      "resolvedUrl": "https://www.apra.gov.au/standards/cps-230"
+    },
+    {
+      "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314",
+      "status": 200,
+      "bytes": 152927,
+      "sha256": "4c5d196ead72bceae418cb63e9a913fb269eaa74ff8289bae7fc7d2a60383d03",
+      "sourceIds": [
+        "digital-ftc-314"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-G/part-170",
+      "status": 200,
+      "bytes": 394903,
+      "sha256": "8f655bbc9a39c838c5140e6a5b4370a53c7e977482c36ed550380306f36e3257",
+      "sourceIds": [
+        "digital-cmmc"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.swift.com/myswift/customer-security-programme-csp/security-controls",
+      "status": 200,
+      "bytes": 138985,
+      "sha256": "4bd06d3ad6dd469bc2b17a4fc0d71e3866597f8a48fa24db66e4abd8040dda3f",
+      "sourceIds": [
+        "digital-swift-cscf"
+      ],
+      "basis": "Public publisher reference",
+      "resolvedUrl": "https://www.swift.com/myswift/customer-security-programme/understand-controls"
+    },
+    {
+      "url": "https://blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1",
+      "status": 200,
+      "bytes": 84211,
+      "sha256": "ebcc4a24c161e85b2f0adbe1238eec7d6b4c6674915dc096ed5998172e9dfa0a",
+      "sourceIds": [
+        "digital-pci-dss"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://cloudsecurityalliance.org/artifacts/cloud-controls-matrix-v4",
+      "status": 200,
+      "bytes": 75670,
+      "sha256": "4f759bd16d27cd5f33f73020a74763edb2a268e2f43bf3e9682e91b548df7108",
+      "sourceIds": [
+        "digital-csa-ccm"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.cisecurity.org/controls/v8-1",
+      "status": 200,
+      "bytes": 261184,
+      "sha256": "4a1aee3bb7c009064a068a1a4411703ea5d48b24380749566c450ebc6b7da2f1",
+      "sourceIds": [
+        "digital-cis-controls"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022",
+      "status": 200,
+      "bytes": 295917,
+      "sha256": "31ccdcacc957c92de4c899c8622bac6a765f4422eaa957d5f1c51f68055f2f0f",
+      "sourceIds": [
+        "digital-trust-services"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services",
+      "status": 200,
+      "bytes": 459024,
+      "sha256": "5882dc0bfc4218502b05e359da5583cce5f610f0d8b6452a3cc7cf50de2e1f47",
+      "sourceIds": [
+        "digital-soc-2",
+        "digital-soc-supply"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-1",
+      "status": 200,
+      "bytes": 345478,
+      "sha256": "402d931b5fdb68ba2bd56a245203eb2008b99fd4cab54ea488c5244ebaeaf7c0",
+      "sourceIds": [
+        "digital-soc-1"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.ntia.gov/sites/default/files/publications/sbom_minimum_elements_report_0.pdf",
+      "status": 200,
+      "bytes": 634140,
+      "sha256": "b0fbbe5e3c5773977df1f402eceb845c4d5715a02cde4d967e54aef51856b716",
+      "sourceIds": [
+        "digital-ntia-sbom"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://spdx.github.io/spdx-spec/v3.0.1/model/Core/Classes/Relationship/",
+      "status": 200,
+      "bytes": 62508,
+      "sha256": "a5b5895bf59761bb984446c31e4643d8d417ec5b46902c444a719238a6271898",
+      "sourceIds": [
+        "digital-spdx"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/CycloneDX/specification/1.6/schema/bom-1.6.schema.json",
+      "status": 200,
+      "bytes": 252625,
+      "sha256": "3e92dddbc30cf7f6a02b80f0942b1a4cfd4fb1c26f1dfc4310afa9d613cafb93",
+      "sourceIds": [
+        "digital-cyclonedx"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://slsa.dev/spec/v1.2/build-requirements",
+      "status": 200,
+      "bytes": 32953,
+      "sha256": "d6ec1ba426ad973464cbc29962d1f9b523a661ab04865a26c7a6b47c3566f476",
+      "sourceIds": [
+        "digital-slsa-build"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://slsa.dev/spec/v1.2/build-provenance",
+      "status": 200,
+      "bytes": 63363,
+      "sha256": "6e52249199a360daf920dc92a4c3f041acac3f10f553d8f0b2fa7380fd186675",
+      "sourceIds": [
+        "digital-slsa-provenance"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://owasp.org/www-project-application-security-verification-standard/",
+      "status": 200,
+      "bytes": 25827,
+      "sha256": "397f197bd7f139d190dea99efcda938fe009ab0bcfd5ba5f5e4a285a84b7eaf5",
+      "sourceIds": [
+        "digital-owasp-asvs"
+      ],
+      "basis": "Public publisher reference",
+      "resolvedUrl": "https://asvs.owasp.org/"
+    },
+    {
+      "url": "https://owaspsamm.org/model/",
+      "status": 200,
+      "bytes": 17210,
+      "sha256": "2c865998f1ac2a45623c8bd58d2f0b74c4df9a503b389f2702b62fca58f3058b",
+      "sourceIds": [
+        "digital-owasp-samm"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://ref.gs1.org/standards/epcis/2.0.1/artefacts",
+      "status": 200,
+      "bytes": 9247,
+      "sha256": "0eb8e6323ceb80bff2ecf054d9c702b9b6eea4a2872d795c6d7b35ad17b8ac3c",
+      "sourceIds": [
+        "digital-gs1-epcis"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://oecd.ai/en/ai-principles",
+      "status": 200,
+      "bytes": 138434,
+      "sha256": "3a6ed1afcc380283b54bf71d63b6753a1bc09cff73f6e59661a6b6217e071f8f",
+      "sourceIds": [
+        "digital-oecd-ai"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics",
+      "status": 200,
+      "bytes": 289916,
+      "sha256": "f38022e869b8f82b9d370678274acfba74e632f69e9839baf750629aba40cf9f",
+      "sourceIds": [
+        "digital-unesco-ai"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.pdpc.gov.sg/help-and-resources/2020/01/model-ai-governance-framework",
+      "status": 200,
+      "bytes": 204965,
+      "sha256": "c700a10ec020329c4943aa4b6895397d19973928be329021d27a5af36abd5f17",
+      "sourceIds": [
+        "digital-sg-model-ai"
+      ],
+      "basis": "Public publisher reference",
+      "resolvedUrl": "https://www.pdpc.gov.sg/organisations/resources/guidance-by-topic/singapores-approach-to-ai-governance"
+    },
+    {
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "status": 200,
+      "bytes": 512457,
+      "sha256": "6e3c5fe397257cae509a2fb4752b73062cf8cbeb92c2cec618989b17e4cf7057",
+      "sourceIds": [
+        "digital-wcag"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.w3.org/TR/prov-dm/",
+      "status": 200,
+      "bytes": 271572,
+      "sha256": "5c925c21bc96c285b25017c3b90d82cf74251d07713b71fcb81ca60f873c9e88",
+      "sourceIds": [
+        "digital-prov-dm"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.w3.org/TR/vocab-dcat-3/",
+      "status": 200,
+      "bytes": 664822,
+      "sha256": "068b43f7814525ea784b7d565ada8de2b4538f5377517c4f0ec9b162a34dedfb",
+      "sourceIds": [
+        "digital-dcat"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.w3.org/TR/vc-data-model-2.0/",
+      "status": 200,
+      "bytes": 1023165,
+      "sha256": "a9196a3d0b6601356c4e127bad24f8c7f2c17f6ed22e41b35755a910104156f8",
+      "sourceIds": [
+        "digital-vc"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.xbrl.org/Specification/XBRL-2.1/REC-2003-12-31/XBRL-2.1-REC-2003-12-31+corrected-errata-2013-02-20.html",
+      "status": 200,
+      "bytes": 1119965,
+      "sha256": "0aabd01fa4c77b41e7d2aeac2845f872e53871edcffad96fc99e72ba6555501f",
+      "sourceIds": [
+        "digital-xbrl-21"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.xbrl.org/specification/dimensions/rec-2012-01-25/dimensions-rec-2006-09-18+corrected-errata-2012-01-25-clean.html",
+      "status": 200,
+      "bytes": 367880,
+      "sha256": "2d4d8a92ca4b2a513919890fe9d7e22923cb7d45ab4b40d435d916abb14ca6df",
+      "sourceIds": [
+        "digital-xbrl-dimensions"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.xbrl.org/Specification/inlinexbrl-part1/REC-2013-11-18/inlinexbrl-part1-REC-2013-11-18.html",
+      "status": 200,
+      "bytes": 223034,
+      "sha256": "b6953fb3ea2fdf854228aac5221520d9d6b75fa0fc7b278f0d2b138abfea9d98",
+      "sourceIds": [
+        "digital-xbrl-inline"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.xbrl.org/Specification/inlineXBRL-transformationRegistry/REC-2022-02-16/inlineXBRL-transformationRegistry-REC-2022-02-16.html",
+      "status": 200,
+      "bytes": 1630177,
+      "sha256": "5b7c2bd9e109ecee6430b8bc0e236ef64b6a5ecfc7e32ef3b4c0e80b87c84a95",
+      "sourceIds": [
+        "digital-xbrl-registry"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.xbrl.org/Specification/calculation-1.1/REC-2023-02-22+corrected-errata-2024-02-14/calculation-1.1-REC-2023-02-22+corrected-errata-2024-02-14.html",
+      "status": 200,
+      "bytes": 59423,
+      "sha256": "2897f41dcc39eb0b1593175e43bdd275aff30eee77ff445638d1a9c86abee4f9",
+      "sourceIds": [
+        "digital-xbrl-calculations"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.xbrl.org/specification/formula/rec-2009-06-22/formula-rec-2009-06-22.html",
+      "status": 200,
+      "bytes": 227085,
+      "sha256": "77f4ee33346096f7c44e9369f34cd935f66fe9a0da216490e84581572c1953f3",
+      "sourceIds": [
+        "digital-xbrl-formula"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.xbrl.org/Specification/oim/REC-2021-10-13+errata-2023-04-19/oim-REC-2021-10-13+corrected-errata-2023-04-19.html",
+      "status": 200,
+      "bytes": 103592,
+      "sha256": "ec68614ad47a7baf7ede4781286ef840e377b10297bff845e3a3e16210c18e31",
+      "sourceIds": [
+        "digital-xbrl-oim"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.xbrl.org/Specification/xbrl-json/REC-2021-10-13+errata-2023-04-19/xbrl-json-REC-2021-10-13+corrected-errata-2023-04-19.html",
+      "status": 200,
+      "bytes": 61912,
+      "sha256": "524234381170c2ee0681add803914b040fa533d3ccf5f8ed9071ecf94d1d0d8d",
+      "sourceIds": [
+        "digital-xbrl-json"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.xbrl.org/Specification/xbrl-csv/REC-2021-10-13+errata-2023-04-19/xbrl-csv-REC-2021-10-13+corrected-errata-2023-04-19.html",
+      "status": 200,
+      "bytes": 163938,
+      "sha256": "cffb0be4524dff0d0fda82fd0f3600d8a0875e9414ad9565aa45d11d07b7d3e0",
+      "sourceIds": [
+        "digital-xbrl-csv"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.xbrl.org/Specification/table-constraints/REC-2026-09-10/table-constraints-REC-2026-09-10.html",
+      "status": 200,
+      "bytes": 140044,
+      "sha256": "073a3570b9988ee53cb4a1d65e585c4627ca7a0a9b700515d630553bceeeac35",
+      "sourceIds": [
+        "digital-xbrl-table-constraints"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.xbrl.org/Specification/xbrl-xml/REC-2021-10-13+errata-2023-04-19/xbrl-xml-REC-2021-10-13+corrected-errata-2023-04-19.html",
+      "status": 200,
+      "bytes": 63903,
+      "sha256": "e489514a081530223d53d8b05f8eca9e7cd8173bad6e0521fd32e1baa9a9017e",
+      "sourceIds": [
+        "digital-xbrl-xml"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.xbrl.org/Specification/taxonomy-package/REC-2016-04-19/taxonomy-package-REC-2016-04-19.html",
+      "status": 200,
+      "bytes": 111171,
+      "sha256": "72e72406c8a6e518117efe997f5ca9026b06f26e5a46b793b44d5a553d1bf604",
+      "sourceIds": [
+        "digital-xbrl-taxonomy-package"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.xbrl.org/Specification/report-package/REC-2023-09-22+corrected-errata-2025-03-11/report-package-REC-2023-09-22+corrected-errata-2025-03-11.html",
+      "status": 200,
+      "bytes": 58849,
+      "sha256": "044460d613b04d0e1e682e74032c68cb5a98234d893e353856abef579f0fc234",
+      "sourceIds": [
+        "digital-xbrl-report-package"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.xbrl.org/Specification/table-linkbase/REC-2014-03-18+errata-2024-12-17/table-linkbase-REC-2014-03-18+corrected-errata-2024-12-17.html",
+      "status": 200,
+      "bytes": 437075,
+      "sha256": "720b941f5f447bede3534c477cd02973c4f9f0a3b2305160561b3900b2f60a20",
+      "sourceIds": [
+        "digital-xbrl-table"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.xbrl.org/specification/utr/rec-2013-11-18/utr-rec-2013-11-18-clean.html",
+      "status": 200,
+      "bytes": 160260,
+      "sha256": "f523d7b483dc45a9e97414da47b53f26e0ad2c297c231044760ab8cdada6b9cc",
+      "sourceIds": [
+        "digital-xbrl-utr"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.xbrl.org/Specification/extensible-enumerations-2.0/REC-2020-02-12/extensible-enumerations-2.0-REC-2020-02-12.html",
+      "status": 200,
+      "bytes": 44938,
+      "sha256": "1188e38a86fee4ec5edc02c5326d12f85dd0e2edf09ca4bd37446753e7fa629c",
+      "sourceIds": [
+        "digital-xbrl-enumerations"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=I0050021",
+      "status": 200,
+      "bytes": 84696,
+      "sha256": "b8da918681e2b93ef26b0d2d3b3c87f9e97375b3e3908a604fcd0261e6308acd",
+      "sourceIds": [
+        "digital-tw-pdpa"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://en.npc.gov.cn.cdurl.cn/2021-12/29/c_694559.htm",
+      "status": 200,
+      "bytes": 27873,
+      "sha256": "f4536ca78eb647a204632a2e5236169255ab1cf4a27a8b2483e5b6673c55ac32",
+      "sourceIds": [
+        "digital-cn-pipl"
+      ],
+      "basis": "NPC English text via a redirect to HTTP. Confirm against the authoritative Chinese text through a trusted source before reliance.",
+      "resolvedUrl": "http://en.npc.gov.cn.cdurl.cn/2021-12/29/c_694559.htm"
+    },
+    {
+      "url": "https://www.ppc.go.jp/en/legal/",
+      "status": 200,
+      "bytes": 15269,
+      "sha256": "0dd96efd5d557265fa53266e769b79a231d7c4db184d24b71f19ca2e6a5719e1",
+      "sourceIds": [
+        "digital-jp-appi"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=62389",
+      "status": 200,
+      "bytes": 951129,
+      "sha256": "a3df08e221a5ae34378d34fb5a3daf0939641a2a447c7488cca6bd4f80f88fe7",
+      "sourceIds": [
+        "digital-kr-pipa"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.pdpc.gov.sg/overview-of-pdpa/the-legislation/personal-data-protection-act/data-protection-obligations",
+      "status": 200,
+      "bytes": 53374,
+      "sha256": "db05fd1f0076fa2c6de2c189d93e201738d8ab803b943383a101f2ac0a5fd56f",
+      "sourceIds": [
+        "digital-sg-pdpa"
+      ],
+      "basis": "Public publisher reference",
+      "resolvedUrl": "https://www.pdpc.gov.sg/data-protection-obligations"
+    },
+    {
+      "url": "https://privacy.gov.ph/data-privacy-act/",
+      "status": 200,
+      "bytes": 279077,
+      "sha256": "af4b9182d639cf1f3ffa414b90c944a5e62a3e23083c9cb039e16c74d3cfa595",
+      "sourceIds": [
+        "digital-ph-dpa"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.pdp.gov.my/ppdpv1/en/akta/pdp-act-2010-en/",
+      "status": 200,
+      "bytes": 397202,
+      "sha256": "20325d258f3444a523e1079dc0f1da1833dbb1d18ddc55bb0d20d484037d57c0",
+      "sourceIds": [
+        "digital-my-pdpa"
+      ],
+      "basis": "Public publisher reference",
+      "resolvedUrl": "https://www.pdp.gov.my/en/akta/pdp-act-2010-en/"
+    },
+    {
+      "url": "https://peraturan.bpk.go.id/Details/229798/uu-no-27-tahun-2022",
+      "status": 200,
+      "bytes": 42855,
+      "sha256": "3cb9243aa542068a14935c48f79f145be379d9de8b05e56d26a3f6087fa609ff",
+      "sourceIds": [
+        "digital-id-pdp"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+      "status": 200,
+      "bytes": 182082,
+      "sha256": "4deb23981d3010c8225a2ff6149e7243dc2268455b299e283afebdd7b72a7d15",
+      "sourceIds": [
+        "digital-in-dpdp"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-quick-reference",
+      "status": 200,
+      "bytes": 68657,
+      "sha256": "d80732f8e5be130256d5e1facf0db2d337130df7defd5a1a2839761794aa04f8",
+      "sourceIds": [
+        "digital-au-app"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.privacy.org.nz/privacy-principles/",
+      "status": 200,
+      "bytes": 43607,
+      "sha256": "86966d4617541042eb7251eaa604b5bb6a954102b9e8f1d2668cfdf862d2fa96",
+      "sourceIds": [
+        "digital-nz-pa"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/",
+      "status": 200,
+      "bytes": 25105,
+      "sha256": "39ea0466a2c945efd2171f2bfe41f3f58aa39dcc6d44973e1adaf9659f10fd66",
+      "sourceIds": [
+        "digital-ca-pipeda"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.legislation.gov.uk/eur/2016/679/article/5",
+      "status": 200,
+      "bytes": 44851,
+      "sha256": "7d5c4f793405e1b31067d671ffee497a6b80b9e2561ed9d633a8e286fdc4fd83",
+      "sourceIds": [
+        "digital-uk-gdpr"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2018/12/contents",
+      "status": 200,
+      "bytes": 551229,
+      "sha256": "b3b5e8f00fe7be38db81b70f739d066a1a0cba280274428704cb0000c7a945d2",
+      "sourceIds": [
+        "digital-uk-dpa"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws",
+      "status": 200,
+      "bytes": 73956,
+      "sha256": "557f16398e9257416f6c64e26c7083fbf13df9d5deed5311fdd5c7199f9a9623",
+      "sourceIds": [
+        "digital-ae-pdpl"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.odpc.go.ke/wp-content/uploads/2024/02/TheDataProtectionAct__No24of2019.pdf",
+      "status": 200,
+      "bytes": 422508,
+      "sha256": "7d76e977bbc0b5ca652c058e62be2baf04d2b2106424ff76c7a2b71bff803301",
+      "sourceIds": [
+        "digital-ke-dpa"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://ndpc.gov.ng/wp-content/uploads/2024/03/Nigeria_Data_Protection_Act_2023.pdf",
+      "status": 200,
+      "bytes": 658393,
+      "sha256": "5bfb22cf7b344e92ecca9b80decf73db694a0d1000c4f42188f46e047d8df075",
+      "sourceIds": [
+        "digital-ng-dpa"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://inforegulator.org.za/acts/",
+      "status": 200,
+      "bytes": 219107,
+      "sha256": "2d42ee0d9c190965fc22efd5e73e322de3ffaf5e184674a12f73b04267814a81",
+      "sourceIds": [
+        "digital-za-popia"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-norma-pl.html",
+      "status": 200,
+      "bytes": 54454,
+      "sha256": "83341a56e67eeaf46df638d047bc75bc59ca735490bf3d6bb2043f338a72fb64",
+      "sourceIds": [
+        "digital-br-lgpd"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-25326-64790/texto",
+      "status": 200,
+      "bytes": 85422,
+      "sha256": "2fbb060aaa2f810fdb09ed0ba670258e4cc400b9f1c5c9101e7a086ca0a827bc",
+      "sourceIds": [
+        "digital-ar-25326"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://cppa.ca.gov/regulations/pdf/ccpa_statute.pdf",
+      "status": 200,
+      "bytes": 772399,
+      "sha256": "0beb83ccf73d82ede066f7e4154952435484410f748da09ac4329ed9afe6a43f",
+      "sourceIds": [
+        "digital-us-ccpa"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://coag.gov/resources/colorado-privacy-act/",
+      "status": 200,
+      "bytes": 133619,
+      "sha256": "141dbf52ea6e41d46f8a5fb99d2400be5361fffe84f595943a3a99555e1f86ce",
+      "sourceIds": [
+        "digital-us-cpa"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://portal.ct.gov/ag/sections/privacy/the-connecticut-data-privacy-act",
+      "status": 200,
+      "bytes": 64932,
+      "sha256": "3ee1d5a0d2804e5564fd3758970f741da86b52c4044630f25850c352dd49f1e0",
+      "sourceIds": [
+        "digital-us-ctdpa"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/laws-regulations/index.html",
+      "status": 200,
+      "bytes": 282482,
+      "sha256": "d5a4dd56c57bb9cd993b082256d9b8f912bed8e20eee5dd8f8d67cfb56642af9",
+      "sourceIds": [
+        "digital-us-hipaa-privacy"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.hhs.gov/hipaa/for-professionals/security/laws-regulations/index.html",
+      "status": 200,
+      "bytes": 278223,
+      "sha256": "b833cffbd8a9ab33d38f4a977c215b47b368fff94357fdf8ba46211690b8255a",
+      "sourceIds": [
+        "digital-us-hipaa-security"
+      ],
+      "basis": "Public publisher reference"
+    },
+    {
+      "url": "https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions",
+      "status": 200,
+      "bytes": 1112702,
+      "sha256": "d37ae4463d6d1d61117916c3f1761f252a153dcdc84a350c8fe0d3dea1c91085",
+      "sourceIds": [
+        "digital-us-coppa"
+      ],
+      "basis": "Public publisher reference"
+    }
+  ],
+  "failures": [
+    {
+      "url": "https://www.iso.org/standard/27001",
+      "status": 403,
+      "reason": "Product page unavailable. See cited JTC 1/SC 27 journal references for discovery only."
+    },
+    {
+      "url": "https://www.iso.org/standard/75652.html",
+      "status": 403,
+      "reason": "Product page unavailable. See cited JTC 1/SC 27 journal references for discovery only."
+    },
+    {
+      "url": "https://www.iso.org/standard/80585.html",
+      "status": 403,
+      "reason": "Product page unavailable. See cited JTC 1/SC 27 journal references for discovery only."
+    },
+    {
+      "url": "https://www.iso.org/standard/43757.html",
+      "status": 403,
+      "reason": "Product page unavailable. See cited JTC 1/SC 27 journal references for discovery only."
+    },
+    {
+      "url": "https://www.iso.org/standard/76559.html",
+      "status": 403,
+      "reason": "Product page unavailable. See cited JTC 1/SC 27 journal references for discovery only."
+    },
+    {
+      "url": "https://www.iso.org/standard/27701",
+      "status": 403,
+      "reason": "Product page unavailable. See cited JTC 1/SC 27 journal references for discovery only."
+    },
+    {
+      "url": "https://www.iso.org/standard/45123.html",
+      "status": 403,
+      "reason": "Product page unavailable. See cited JTC 1/SC 27 journal references for discovery only."
+    },
+    {
+      "url": "https://www.iso.org/standard/81230.html",
+      "status": 403,
+      "reason": "Product page unavailable. See cited JTC 1/SC 27 journal references for discovery only."
+    }
+  ]
+}

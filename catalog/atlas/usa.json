@@ -1,0 +1,2368 @@
+{
+  "version": "wse-sources/1",
+  "sources": [
+    {
+      "id": "sox-302",
+      "name": "SOX §302",
+      "title": "Sarbanes-Oxley officer certifications",
+      "issuer": "US Congress",
+      "kind": "law",
+      "region": "US",
+      "edition": "Pub. L. 107-204 · compilation amended through 2022-12-29",
+      "domain": "corporate-governance",
+      "url": "https://www.govinfo.gov/content/pkg/COMPS-1883/pdf/COMPS-1883.pdf",
+      "locator": "§302(a) · 15 USC 7241",
+      "question": [
+        "Which officers reviewed the actual periodic report going to the SEC?",
+        "哪些主管已審閱準備送交 SEC 的定期報告？"
+      ],
+      "limit": "Check the current SEC form and implementing rules. An unsigned draft does not establish certification.",
+      "checks": [
+        {
+          "id": "review",
+          "locator": "§302(a)(1)",
+          "question": [
+            "Has the selected signing officer reviewed this version of the report?",
+            "指定簽署主管是否已審閱此版報告？"
+          ],
+          "need": [
+            "Match the officer’s review record to the report version.",
+            "將主管審閱紀錄對應至報告版本。"
+          ]
+        },
+        {
+          "id": "deficiencies",
+          "locator": "§302(a)(5)(A)",
+          "question": [
+            "For the selected significant deficiency, is communication to the audit committee documented?",
+            "所選重大缺失是否有向審計委員會報告的紀錄？"
+          ],
+          "need": [
+            "Identify the communication to the audit committee or equivalent body.",
+            "指出向審計委員會或同等機構報告的紀錄。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sox-404",
+      "name": "SOX §404",
+      "title": "Sarbanes-Oxley internal control assessment and attestation",
+      "issuer": "US Congress",
+      "kind": "law",
+      "region": "US",
+      "edition": "Pub. L. 107-204 · compilation amended through 2022-12-29",
+      "domain": "assurance-ethics",
+      "url": "https://www.govinfo.gov/content/pkg/COMPS-1883/pdf/COMPS-1883.pdf",
+      "locator": "§404(a)–(c) · 15 USC 7262 · see §405",
+      "question": [
+        "Is management’s annual assessment complete and is auditor attestation required?",
+        "管理階層年度評估是否完備？是否須由會計師出具查核報告？"
+      ],
+      "limit": "Review filer status, emerging growth company status, investment company exclusion and transition relief before selecting checks.",
+      "checks": [
+        {
+          "id": "responsibility",
+          "locator": "§404(a)(1)",
+          "question": [
+            "Does management state its responsibility for financial reporting controls?",
+            "管理階層是否聲明其對財務報導內控的責任？"
+          ],
+          "need": [
+            "Cite the responsibility statement in the annual internal control report.",
+            "標示年度內控報告的責任聲明。"
+          ]
+        },
+        {
+          "id": "assessment",
+          "locator": "§404(a)(2)",
+          "question": [
+            "Does the assessment address effectiveness at the latest fiscal year-end?",
+            "該評估是否涵蓋最近會計年度結束日的內控有效性？"
+          ],
+          "need": [
+            "Match the assessment date and scope to the issuer’s reporting year.",
+            "核對評估日期、範圍與發行人的報導年度。"
+          ]
+        },
+        {
+          "id": "attestation",
+          "locator": "§404(b)–(c) · see §405",
+          "question": [
+            "Where attestation applies, is the relevant auditor’s report present?",
+            "須由會計師查核時，是否已備妥相關查核報告？"
+          ],
+          "need": [
+            "Obtain the applicable audit report on internal control for this issuer and year.",
+            "取得涵蓋此發行人及年度的內控查核報告。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sox-406",
+      "name": "SOX §406",
+      "title": "Sarbanes-Oxley financial officer ethics disclosures",
+      "issuer": "US Congress",
+      "kind": "law",
+      "region": "US",
+      "edition": "Pub. L. 107-204 · compilation amended through 2022-12-29",
+      "domain": "corporate-governance",
+      "url": "https://www.govinfo.gov/content/pkg/COMPS-1883/pdf/COMPS-1883.pdf",
+      "locator": "§406 · 15 USC 7264",
+      "question": [
+        "Which senior officers does the published code of ethics cover?",
+        "公布的道德守則涵蓋哪些高階主管？"
+      ],
+      "limit": "Check disclosure of adoption or reasons for absence and current SEC implementation."
+    },
+    {
+      "id": "sox-906",
+      "name": "SOX §906",
+      "title": "Sarbanes-Oxley periodic report statements",
+      "issuer": "US Congress",
+      "kind": "law",
+      "region": "US",
+      "edition": "Pub. L. 107-204 · enacted 2002-07-30",
+      "domain": "corporate-governance",
+      "url": "https://www.govinfo.gov/content/pkg/PLAW-107publ204/pdf/PLAW-107publ204.pdf",
+      "locator": "§906 · amendment adding 18 USC 1350",
+      "question": [
+        "Does the periodic financial report include the applicable officer statements?",
+        "定期財務報告是否附有適用的主管聲明？"
+      ],
+      "limit": "Original 2002 enactment. Verify current codification and SEC exhibit requirements separately from Section 302.",
+      "checks": [
+        {
+          "id": "statement",
+          "locator": "§906(a) · 18 USC 1350(a)",
+          "question": [
+            "Does the written officer statement accompany the selected periodic report?",
+            "所選定期報告是否附有主管書面聲明？"
+          ],
+          "need": [
+            "Match the statement to the submitted financial report.",
+            "將聲明對應至已提交的財務報告。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-13a-15",
+      "name": "Exchange Act Rule 13a-15",
+      "title": "Controls and procedures",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "corporate-governance",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-240/section-240.13a-15",
+      "locator": "17 CFR 240.13a-15(a)–(f)",
+      "question": [
+        "How has management evaluated disclosure controls and changes in financial reporting controls?",
+        "管理階層如何評估揭露控制與財務報導內控的變動？"
+      ],
+      "limit": "Check issuer class, evaluation dates, annual reporting history and the separate Rule 15d-15 route.",
+      "checks": [
+        {
+          "id": "changes",
+          "locator": "17 CFR 240.13a-15(d)",
+          "question": [
+            "Has management evaluated changes that could materially affect financial reporting controls?",
+            "管理階層是否評估可能重大影響財務報導內控的變動？"
+          ],
+          "need": [
+            "Map the period’s system and process changes to management’s evaluation.",
+            "將本期系統與流程變動對應至管理階層評估。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-10-k",
+      "name": "Form 10-K",
+      "title": "Annual reporting by SEC registrants",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "SEC 1673 (02-25)",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.sec.gov/files/form10-k.pdf",
+      "locator": "General Instruction A · Parts I–IV",
+      "question": [
+        "Which filing window applies to this annual report?",
+        "本年度報告適用哪個申報期限？"
+      ],
+      "limit": "Determine filer status and period end. Check special rules for transition reports and any extension.",
+      "checks": [
+        {
+          "id": "deadline",
+          "locator": "General Instruction A(2)",
+          "question": [
+            "Does the annual filing calendar reflect the applicable 60, 75 or 90 day window?",
+            "年度申報行事曆是否採用適用的六十、七十五或九十日期限？"
+          ],
+          "need": [
+            "Show year-end, filer classification and the reviewed due date.",
+            "提供年度結束日、申報人類別與審查後的截止日。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-10-q",
+      "name": "Form 10-Q",
+      "title": "Quarterly reporting by SEC registrants",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "SEC 1296 (02-25)",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.sec.gov/files/form10-q.pdf",
+      "locator": "General Instruction A · Parts I–II",
+      "question": [
+        "Which fiscal quarter and filer classification set the reporting deadline?",
+        "哪一個會計季度及申報人類別決定報告期限？"
+      ],
+      "limit": "Ordinary reporting concerns the first three fiscal quarters. Check current rules and permitted relief.",
+      "checks": [
+        {
+          "id": "deadline",
+          "locator": "General Instruction A.1",
+          "question": [
+            "Does the quarterly calendar reflect the applicable 40 or 45 day window?",
+            "季度申報行事曆是否採用適用的四十或四十五日期限？"
+          ],
+          "need": [
+            "Show quarter-end, filer status and the reviewed due date.",
+            "提供季度結束日、申報人類別與審查後的截止日。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-8-k",
+      "name": "Form 8-K",
+      "title": "Current reporting of specified events",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "SEC 873 (02-25)",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.sec.gov/files/form8-k.pdf",
+      "locator": "General Instructions A–B · Items 1.01, 1.05, 2.01, 2.02, 4.02, 5.07 and 9.01",
+      "question": [
+        "Which event starts the reporting clock and which exhibits are needed?",
+        "哪些事件啟動申報期限，需要附哪些文件？"
+      ],
+      "limit": "Trigger and timing vary by item. Check exceptions and the filed or furnished distinction. Foreign private issuers have a separate route.",
+      "checks": [
+        {
+          "id": "cyber-clock",
+          "locator": "General Instruction B.1 · Item 1.05(c)–(d) and Instruction 1",
+          "question": [
+            "For a material cyber incident without a delay, does the four-business-day calculation start from the materiality determination?",
+            "重大資安事件未獲准延後時，四個營業日的計算是否以判定重大性的日期為基準？"
+          ],
+          "need": [
+            "Show discovery, materiality decision and the filing calendar. Review decision timeliness separately.",
+            "提供發現時間、重大性判定及申報行事曆。另行審查判定是否及時。"
+          ]
+        },
+        {
+          "id": "cyber-impact",
+          "locator": "Item 1.05(a) · Instruction 2",
+          "question": [
+            "Does the incident report address known or reasonably likely material impacts?",
+            "事件報告是否說明已知或合理可能發生的重大影響？"
+          ],
+          "need": [
+            "Provide the impact assessment and identify outstanding information for amendment.",
+            "提供影響評估並標示待補正的資訊。"
+          ]
+        },
+        {
+          "id": "agreement",
+          "locator": "Item 1.01",
+          "question": [
+            "For a covered material agreement, does the report describe the material terms?",
+            "對適用的重大合約，報告是否說明重大條款？"
+          ],
+          "need": [
+            "Compare the executed agreement with the current report.",
+            "比較已簽署合約與即時報告。"
+          ]
+        },
+        {
+          "id": "vote",
+          "locator": "Item 5.07(b)",
+          "question": [
+            "Does the filing identify the vote result for this matter?",
+            "申報資料是否載明此議案的表決結果？"
+          ],
+          "need": [
+            "Reconcile the filing to the relevant preliminary or final vote count.",
+            "將申報資料與相關初步或最終票數核對。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-20-f",
+      "name": "Form 20-F",
+      "title": "Foreign private issuer annual report",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "SEC 1852 (07-24)",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.sec.gov/files/form20-f.pdf",
+      "locator": "General Instruction A · Items 15, 16K, 17 and 18",
+      "question": [
+        "Which reporting basis and control disclosures apply to this foreign private issuer?",
+        "此境外私人發行人適用哪一種報導基礎與內控揭露？"
+      ],
+      "limit": "Confirm issuer classification and form eligibility. Annual report, registration and transition requirements differ.",
+      "checks": [
+        {
+          "id": "deadline",
+          "locator": "General Instruction A(b)",
+          "question": [
+            "For a regular annual report, is the four-month window anchored to fiscal year-end?",
+            "一般年度報告的四個月申報期限是否以會計年度結束日為基準？"
+          ],
+          "need": [
+            "Provide the issuer’s year-end and reviewed calendar.",
+            "提供發行人的年度結束日及審查後的行事曆。"
+          ]
+        },
+        {
+          "id": "cyber",
+          "locator": "Item 16K(c)(1)",
+          "question": [
+            "Does the issuer explain board oversight of cybersecurity risks?",
+            "發行人是否說明董事會如何監督資安風險？"
+          ],
+          "need": [
+            "Trace the disclosure to the actual board or committee reporting process.",
+            "將揭露內容對應至董事會或委員會的實際通報流程。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-6-k",
+      "name": "Form 6-K",
+      "title": "Foreign private issuer current reports",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "SEC 1815 (02-25)",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.sec.gov/files/form6-k.pdf",
+      "locator": "General Instructions A–D",
+      "question": [
+        "Which material information made public at home needs prompt furnishing to the SEC?",
+        "在母國公開的哪些重大資訊須迅速提送 SEC？"
+      ],
+      "limit": "Check the public channel, prior furnishing and exceptions. Do not import a Form 8-K deadline.",
+      "checks": [
+        {
+          "id": "public-channel",
+          "locator": "General Instruction B",
+          "question": [
+            "Can the reviewer identify a covered channel through which the information became public?",
+            "審查人能否確認資訊係經適用的公開管道發布？"
+          ],
+          "need": [
+            "Locate the home-market release, exchange publication or security holder distribution.",
+            "提供母國公告、交易所發布或寄送證券持有人的紀錄。"
+          ]
+        },
+        {
+          "id": "timing",
+          "locator": "General Instruction B",
+          "question": [
+            "Does the record support prompt furnishing after public disclosure?",
+            "紀錄是否支持資訊公開後已迅速提送？"
+          ],
+          "need": [
+            "Compare the first public timestamp with the SEC submission receipt.",
+            "核對首次公開時間與 SEC 收件紀錄。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-reg-st-405",
+      "name": "Regulation S-T Rule 405",
+      "title": "Interactive Data File and Inline XBRL",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-232",
+      "locator": "17 CFR 232.405(a)–(d)",
+      "question": [
+        "Does the Inline XBRL package cover the statements being filed?",
+        "Inline XBRL 資料是否涵蓋本次申報的報表？"
+      ],
+      "limit": "Verify form, filer type, tagging scope and EDGAR Filer Manual version. WSE projections do not establish SEC acceptance.",
+      "checks": [
+        {
+          "id": "comparatives",
+          "locator": "17 CFR 232.405(b)(1)(i)",
+          "question": [
+            "Are prior-period comparatives included in the applicable tagged financial statements?",
+            "適用的標記財報是否納入前期比較資訊？"
+          ],
+          "need": [
+            "Reconcile the periods in the interactive file to the filed statements.",
+            "將互動式檔案期間與申報財報核對。"
+          ]
+        },
+        {
+          "id": "accuracy",
+          "locator": "17 CFR 232.405(c)(1)(i)",
+          "question": [
+            "Does the selected XBRL amount convey the same information as the official filing?",
+            "所選 XBRL 金額是否與正式申報內容表達相同資訊？"
+          ],
+          "need": [
+            "Compare value, scale, unit and context against the corresponding filed amount.",
+            "核對申報金額的數值、縮放、單位與情境。"
+          ]
+        },
+        {
+          "id": "extension",
+          "locator": "17 CFR 232.405(c)(1)(iii)(B)",
+          "question": [
+            "Does the mapping explain why an existing standard element cannot express the selected fact?",
+            "對應紀錄是否說明現有標準元素不能表達該事實的原因？"
+          ],
+          "need": [
+            "Show the standard tags considered before creating the extension.",
+            "提供新增擴充元素前曾評估的標準標籤。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-reg-fd",
+      "name": "Regulation FD",
+      "title": "Fair disclosure",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "corporate-governance",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-243",
+      "locator": "17 CFR 243.100–102",
+      "question": [
+        "Do planned investor communications require simultaneous public disclosure?",
+        "擬議投資人溝通是否需要同步公開揭露？"
+      ],
+      "limit": "Check issuer and recipient scope, confidentiality exclusions, materiality, prior publicity and intent.",
+      "checks": [
+        {
+          "id": "intentional",
+          "locator": "17 CFR 243.100(a)(1)",
+          "question": [
+            "For an intentional disclosure within scope, did public disclosure occur simultaneously?",
+            "適用規範的有意揭露是否同步向公眾公開？"
+          ],
+          "need": [
+            "Compare investor communication and public release timestamps.",
+            "核對投資人溝通與公開發布的時間。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-reg-g",
+      "name": "Regulation G",
+      "title": "Non-GAAP financial measures",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "financial-accounting",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-244",
+      "locator": "17 CFR 244.100–102",
+      "question": [
+        "Can investors reconcile this non-GAAP measure to the comparable financial statement measure?",
+        "投資人能否將此非公認會計原則指標調節至可比較的財報數字？"
+      ],
+      "limit": "Check public disclosure, exclusions and the forward-looking exception. Filing-specific restrictions require separate review.",
+      "checks": [
+        {
+          "id": "comparison",
+          "locator": "17 CFR 244.100(a)(1)",
+          "question": [
+            "Is the most directly comparable GAAP measure presented?",
+            "是否列示最直接可比較的公認會計原則指標？"
+          ],
+          "need": [
+            "Locate the comparable measure in the same disclosure.",
+            "在同一份揭露中標示可比較指標。"
+          ]
+        },
+        {
+          "id": "bridge",
+          "locator": "17 CFR 244.100(a)(2)",
+          "question": [
+            "Is there a quantitative reconciliation for the historical non-GAAP measure?",
+            "歷史非公認會計原則指標是否附有量化調節資料？"
+          ],
+          "need": [
+            "Trace each adjustment to the comparable GAAP amount.",
+            "將各項調整追溯至可比較的公認會計原則金額。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-sk-10",
+      "name": "Regulation S-K Item 10",
+      "title": "Non-GAAP measures in filings",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "financial-accounting",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-229",
+      "locator": "17 CFR 229.10",
+      "question": [
+        "How prominently does the comparable GAAP measure appear?",
+        "可比較的公認會計原則指標是否同樣顯著？"
+      ],
+      "limit": "Check paragraph (e), filing type, applicable exceptions and Regulation G.",
+      "checks": [
+        {
+          "id": "prominence",
+          "locator": "17 CFR 229.10(e)(1)(i)(A)",
+          "question": [
+            "Is the comparable GAAP measure at least as prominent as the non-GAAP measure?",
+            "可比較的公認會計原則指標是否至少同樣顯著？"
+          ],
+          "need": [
+            "Provide the rendered filing section showing both measures.",
+            "提供同時顯示兩項指標的申報版面。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-sk-101",
+      "name": "Regulation S-K Item 101",
+      "title": "Business description",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-229",
+      "locator": "17 CFR 229.101",
+      "question": [
+        "Which material resources and workforce developments affect the business?",
+        "哪些重大資源與人力變化影響業務？"
+      ],
+      "limit": "Review materiality and scaled disclosure before selecting topics."
+    },
+    {
+      "id": "sec-sk-102",
+      "name": "Regulation S-K Item 102",
+      "title": "Properties",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-229",
+      "locator": "17 CFR 229.102",
+      "question": [
+        "Which facilities are material to operations?",
+        "哪些設施對營運具重大性？"
+      ],
+      "limit": "Check asset class and industry-specific disclosure rules."
+    },
+    {
+      "id": "sec-sk-103",
+      "name": "Regulation S-K Item 103",
+      "title": "Legal proceedings",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-229",
+      "locator": "17 CFR 229.103",
+      "question": [
+        "Which pending legal proceedings need disclosure?",
+        "哪些未決法律程序須揭露？"
+      ],
+      "limit": "Check ordinary litigation and environmental proceeding provisions separately."
+    },
+    {
+      "id": "sec-sk-105",
+      "name": "Regulation S-K Item 105",
+      "title": "Risk factors",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-229",
+      "locator": "17 CFR 229.105",
+      "question": [
+        "How could this specific risk affect an investor in the securities?",
+        "這項特定風險會如何影響證券投資人？"
+      ],
+      "limit": "Confirm materiality and the form-specific requirement.",
+      "checks": [
+        {
+          "id": "effect",
+          "locator": "17 CFR 229.105(b)",
+          "question": [
+            "Does the disclosure explain how the selected risk affects this issuer or security?",
+            "揭露是否說明該風險如何影響此發行人或證券？"
+          ],
+          "need": [
+            "Identify the specific exposure and consequence in the risk factor.",
+            "標示風險因素中的具體曝險與後果。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-sk-106",
+      "name": "Regulation S-K Item 106",
+      "title": "Cybersecurity risk and governance",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "cybersecurity-ot",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-229",
+      "locator": "17 CFR 229.106",
+      "question": [
+        "Who oversees material cybersecurity risks and how does the issuer assess them?",
+        "誰監督重大資安風險，發行人如何評估這些風險？"
+      ],
+      "limit": "Annual process and governance narrative. Incident reporting under Form 8-K and foreign issuer reporting are distinct.",
+      "checks": [
+        {
+          "id": "process",
+          "locator": "17 CFR 229.106(b)(1)",
+          "question": [
+            "Where processes exist, does the issuer explain how it assesses material cyber risks?",
+            "發行人若有相關流程，是否說明如何評估重大資安風險？"
+          ],
+          "need": [
+            "Match the annual narrative to the risk assessment process.",
+            "將年度揭露與風險評估流程核對。"
+          ]
+        },
+        {
+          "id": "supplier",
+          "locator": "17 CFR 229.106(b)(1)(iii)",
+          "question": [
+            "Where relevant, does the narrative address oversight of risks from third-party service providers?",
+            "適用時，內容是否說明第三方服務供應商風險的監督情形？"
+          ],
+          "need": [
+            "Identify the disclosure about service provider oversight processes or their absence.",
+            "標示有無服務供應商監督流程的相關揭露。"
+          ]
+        },
+        {
+          "id": "impact",
+          "locator": "17 CFR 229.106(b)(2)",
+          "question": [
+            "Does the disclosure address potential material business effects from cyber threats?",
+            "揭露是否說明資安威脅可能帶來的重大營業影響？"
+          ],
+          "need": [
+            "Tie the narrative to the issuer’s assessment of past incidents and future exposure.",
+            "將內容對應至發行人對過往事件及未來曝險的評估。"
+          ]
+        },
+        {
+          "id": "board",
+          "locator": "17 CFR 229.106(c)(1)",
+          "question": [
+            "Does the report describe board oversight of cybersecurity risks?",
+            "報告是否說明董事會如何監督資安風險？"
+          ],
+          "need": [
+            "Identify the board or relevant committee reporting path.",
+            "提供向董事會或相關委員會通報的流程。"
+          ]
+        },
+        {
+          "id": "management",
+          "locator": "17 CFR 229.106(c)(2)",
+          "question": [
+            "Does the report explain management’s role in handling material cybersecurity risks?",
+            "報告是否說明管理階層處理重大資安風險的角色？"
+          ],
+          "need": [
+            "Locate management responsibilities in the disclosure.",
+            "標示揭露中的管理階層職責。"
+          ]
+        },
+        {
+          "id": "tagging",
+          "locator": "17 CFR 229.106(d) · 232.405(b)(4)(v)",
+          "question": [
+            "Is the applicable cybersecurity disclosure included in the interactive data file?",
+            "適用的資安揭露是否已納入互動式資料檔？"
+          ],
+          "need": [
+            "Cross-reference the tagged narrative and filed text.",
+            "核對標記內容與申報文字。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-sk-201",
+      "name": "Regulation S-K Item 201",
+      "title": "Common equity and distributions",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-229",
+      "locator": "17 CFR 229.201",
+      "question": [
+        "Which dividend and trading information applies to this class of common shares?",
+        "此類普通股適用哪些股利及交易資訊？"
+      ],
+      "limit": "Confirm securities class, market and the applicable form."
+    },
+    {
+      "id": "sec-sk-303",
+      "name": "Regulation S-K Item 303",
+      "title": "Management’s discussion and analysis",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "financial-accounting",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-229",
+      "locator": "17 CFR 229.303",
+      "question": [
+        "How will the company meet material cash needs created by the expansion?",
+        "公司如何支應擴產帶來的重大現金需求？"
+      ],
+      "limit": "Review known trends, liquidity and timing. Disclosure of an anticipated funding source cannot establish funding authority.",
+      "checks": [
+        {
+          "id": "liquidity",
+          "locator": "17 CFR 229.303(b)(1)(i)",
+          "question": [
+            "Does the analysis identify the selected known trend likely to affect liquidity materially?",
+            "分析是否指出所選可能重大影響流動性的已知趨勢？"
+          ],
+          "need": [
+            "Trace the liquidity discussion to the dated cash forecast.",
+            "將流動性說明連結至註明日期的現金預測。"
+          ]
+        },
+        {
+          "id": "funding",
+          "locator": "17 CFR 229.303(b)(1)(ii)(A)",
+          "question": [
+            "Does the report identify the anticipated source of funds for this material capital commitment?",
+            "報告是否說明此重大資本承諾的預計資金來源？"
+          ],
+          "need": [
+            "Match the material expenditure commitment to the funding discussion.",
+            "將重大資本支出承諾與資金來源說明核對。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-sk-304",
+      "name": "Regulation S-K Item 304",
+      "title": "Changes in accountants",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "assurance-ethics",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-229",
+      "locator": "17 CFR 229.304",
+      "question": [
+        "Did the auditor change involve a reportable disagreement?",
+        "會計師更換是否涉及應揭露的歧見？"
+      ],
+      "limit": "Check relevant periods and the separate current report trigger."
+    },
+    {
+      "id": "sec-sk-305",
+      "name": "Regulation S-K Item 305",
+      "title": "Market risk",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "financial-accounting",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-229",
+      "locator": "17 CFR 229.305",
+      "question": [
+        "Which market exposures could materially change earnings or cash flows?",
+        "哪些市場曝險可能重大改變盈餘或現金流量？"
+      ],
+      "limit": "Check applicability, disclosure alternatives and scaled requirements."
+    },
+    {
+      "id": "sec-sk-307",
+      "name": "Regulation S-K Item 307",
+      "title": "Disclosure controls and procedures",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "corporate-governance",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-229",
+      "locator": "17 CFR 229.307",
+      "question": [
+        "What do the principal officers conclude about disclosure controls?",
+        "主要主管對揭露控制有何結論？"
+      ],
+      "limit": "Confirm the evaluation date and distinguish controls over financial reporting."
+    },
+    {
+      "id": "sec-sk-308",
+      "name": "Regulation S-K Item 308",
+      "title": "Internal control over financial reporting",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "assurance-ethics",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-229",
+      "locator": "17 CFR 229.308",
+      "question": [
+        "Which framework and control weaknesses underpin management’s annual assessment?",
+        "管理階層年度評估依據何種架構及內控缺失？"
+      ],
+      "limit": "Check annual assessment, quarterly change disclosure and attestation requirements independently.",
+      "checks": [
+        {
+          "id": "framework",
+          "locator": "17 CFR 229.308(a)(2)",
+          "question": [
+            "Does the annual report identify management’s control evaluation framework?",
+            "年度報告是否列明管理階層使用的內控評估架構？"
+          ],
+          "need": [
+            "Cite the framework named in the internal control report.",
+            "提供內控報告載明的架構。"
+          ]
+        },
+        {
+          "id": "weakness",
+          "locator": "17 CFR 229.308(a)(3)",
+          "question": [
+            "For an identified material weakness, is the weakness disclosed in the assessment?",
+            "已確認的重大缺失是否在評估中揭露？"
+          ],
+          "need": [
+            "Reconcile the unresolved material weakness to management’s report.",
+            "將尚未改善的重大缺失與管理階層報告核對。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-sk-401",
+      "name": "Regulation S-K Item 401",
+      "title": "Directors and executive officers",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "corporate-governance",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-229",
+      "locator": "17 CFR 229.401",
+      "question": [
+        "Which individuals and roles belong in the leadership disclosures?",
+        "管理團隊揭露須涵蓋哪些人士及職務？"
+      ],
+      "limit": "Check required history and any applicable exceptions."
+    },
+    {
+      "id": "sec-sk-402",
+      "name": "Regulation S-K Item 402",
+      "title": "Executive compensation",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "corporate-governance",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-229",
+      "locator": "17 CFR 229.402",
+      "question": [
+        "Which awards enter the named executive officers’ compensation disclosures?",
+        "哪些獎酬應列入指定高階主管薪酬揭露？"
+      ],
+      "limit": "Establish covered officers and applicable scaled or expanded disclosures."
+    },
+    {
+      "id": "sec-sk-403",
+      "name": "Regulation S-K Item 403",
+      "title": "Beneficial ownership",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "corporate-governance",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-229",
+      "locator": "17 CFR 229.403",
+      "question": [
+        "Whose ownership interests belong in the disclosure table?",
+        "持股揭露表須列出哪些人的權益？"
+      ],
+      "limit": "Review attribution rules and the measurement date."
+    },
+    {
+      "id": "sec-sk-404",
+      "name": "Regulation S-K Item 404",
+      "title": "Transactions with related persons",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "corporate-governance",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-229",
+      "locator": "17 CFR 229.404",
+      "question": [
+        "Which proposed transactions involve a related person with a material interest?",
+        "哪些擬議交易涉及具重大利害關係的關係人？"
+      ],
+      "limit": "Confirm the dollar threshold, exclusions and filer category. This item differs from SOX §404.",
+      "checks": [
+        {
+          "id": "relationship",
+          "locator": "17 CFR 229.404(a)(1)",
+          "question": [
+            "Does the disclosure explain why this person is related to the registrant?",
+            "揭露是否說明此人與申報人的關係？"
+          ],
+          "need": [
+            "Link the relationship to the disclosed transaction.",
+            "將關係人身分與揭露的交易對應。"
+          ]
+        },
+        {
+          "id": "amount",
+          "locator": "17 CFR 229.404(a)(3)",
+          "question": [
+            "Is the approximate transaction value stated in dollars?",
+            "是否以美元列明交易的概略金額？"
+          ],
+          "need": [
+            "Compare the disclosed amount to the transaction schedule.",
+            "核對揭露金額及交易明細表。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-sk-406",
+      "name": "Regulation S-K Item 406",
+      "title": "Code of ethics",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "corporate-governance",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-229",
+      "locator": "17 CFR 229.406",
+      "question": [
+        "Which officers fall within the disclosed ethics policy?",
+        "揭露的倫理政策適用於哪些主管？"
+      ],
+      "limit": "Review amendments and waivers separately."
+    },
+    {
+      "id": "sec-sk-407",
+      "name": "Regulation S-K Item 407",
+      "title": "Corporate governance",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "corporate-governance",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-229",
+      "locator": "17 CFR 229.407",
+      "question": [
+        "What evidence supports board independence and committee disclosures?",
+        "哪些佐證支持董事會獨立性與委員會揭露？"
+      ],
+      "limit": "Check applicable listing standards and issuer-specific exemptions."
+    },
+    {
+      "id": "sec-sk-408",
+      "name": "Regulation S-K Item 408",
+      "title": "Insider trading arrangements and policies",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "corporate-governance",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-229",
+      "locator": "17 CFR 229.408",
+      "question": [
+        "Which officer or director trading arrangements changed this quarter?",
+        "本季哪些主管或董事的交易安排發生變化？"
+      ],
+      "limit": "Review annual policy disclosure separately from quarterly trading arrangements."
+    },
+    {
+      "id": "sec-sk-504",
+      "name": "Regulation S-K Item 504",
+      "title": "Use of proceeds",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-229",
+      "locator": "17 CFR 229.504",
+      "question": [
+        "Where will the proposed offering proceeds be spent?",
+        "擬議發行所得款項將用於何處？"
+      ],
+      "limit": "Check offering terms and any contingent use of funds."
+    },
+    {
+      "id": "sec-sk-601",
+      "name": "Regulation S-K Item 601",
+      "title": "Exhibits",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-229",
+      "locator": "17 CFR 229.601",
+      "question": [
+        "Which material agreements and certifications belong in the exhibit index?",
+        "附件清單須列哪些重大合約與證明？"
+      ],
+      "limit": "Use the applicable form column and check incorporation, confidentiality and amendments."
+    },
+    {
+      "id": "sec-sk-703",
+      "name": "Regulation S-K Item 703",
+      "title": "Issuer share purchases",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-229",
+      "locator": "17 CFR 229.703",
+      "question": [
+        "How do repurchases reconcile to the authorised programme?",
+        "股票買回如何與授權計畫核對？"
+      ],
+      "limit": "Check the operative reporting period and covered purchases."
+    },
+    {
+      "id": "sec-sx-1-02",
+      "name": "Regulation S-X Rule 1-02",
+      "title": "Significant subsidiary tests",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "financial-accounting",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-210",
+      "locator": "17 CFR 210.1-02",
+      "question": [
+        "Which significance measures apply to this transaction?",
+        "此交易適用哪些重大性衡量方式？"
+      ],
+      "limit": "Use the applicable rule’s thresholds and period instructions with paragraph (w)."
+    },
+    {
+      "id": "sec-sx-2-01",
+      "name": "Regulation S-X Rule 2-01",
+      "title": "Auditor independence",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "assurance-ethics",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-210",
+      "locator": "17 CFR 210.2-01",
+      "question": [
+        "Could the proposed non-audit engagement impair independence?",
+        "擬議的非查核服務是否影響獨立性？"
+      ],
+      "limit": "Examine client relationships, covered persons and prohibited services before preapproval.",
+      "checks": [
+        {
+          "id": "independence",
+          "locator": "17 CFR 210.2-01(b)–(c)",
+          "question": [
+            "Does the engagement assessment support auditor independence for the audit period?",
+            "委任評估是否支持會計師於查核期間保持獨立？"
+          ],
+          "need": [
+            "Identify the independence review covering relationships and services.",
+            "提供涵蓋關係及服務的獨立性評估。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-sx-2-02",
+      "name": "Regulation S-X Rule 2-02",
+      "title": "Accountants’ reports",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "assurance-ethics",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-210",
+      "locator": "17 CFR 210.2-02",
+      "question": [
+        "Does the auditor’s report cover the financial statements being filed?",
+        "查核報告是否涵蓋本次申報的財務報表？"
+      ],
+      "limit": "Confirm signature, period, applicable audit standards and report type."
+    },
+    {
+      "id": "sec-sx-2-06",
+      "name": "Regulation S-X Rule 2-06",
+      "title": "Audit and review record retention",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "assurance-ethics",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-210",
+      "locator": "17 CFR 210.2-06",
+      "question": [
+        "Which engagement records must the accountant retain?",
+        "會計師須保留哪些案件紀錄？"
+      ],
+      "limit": "Check the engagement and retention trigger. Other preservation duties may apply."
+    },
+    {
+      "id": "sec-sx-2-07",
+      "name": "Regulation S-X Rule 2-07",
+      "title": "Communication with audit committees",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "assurance-ethics",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-210",
+      "locator": "17 CFR 210.2-07",
+      "question": [
+        "Which critical accounting policies were discussed before filing?",
+        "申報前已討論哪些重要會計政策？"
+      ],
+      "limit": "Confirm the auditor’s communication scope and timing."
+    },
+    {
+      "id": "sec-sx-3-01",
+      "name": "Regulation S-X Rule 3-01",
+      "title": "Consolidated balance sheets",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "financial-accounting",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-210",
+      "locator": "17 CFR 210.3-01",
+      "question": [
+        "Which year-end balance sheets need audit coverage?",
+        "哪些年末資產負債表須經查核？"
+      ],
+      "limit": "Check issuer history, predecessor periods, interim requirements and exceptions.",
+      "checks": [
+        {
+          "id": "balance-sheets",
+          "locator": "17 CFR 210.3-01(a)",
+          "question": [
+            "On the ordinary two-year route, do audited consolidated balance sheets cover both required year-ends?",
+            "適用一般兩年度規定時，經查核合併資產負債表是否涵蓋兩個必要年度結束日？"
+          ],
+          "need": [
+            "Match each year-end balance sheet to the audit report.",
+            "將各年末資產負債表與查核報告核對。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-sx-3-02",
+      "name": "Regulation S-X Rule 3-02",
+      "title": "Income and cash flow statements",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "financial-accounting",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-210",
+      "locator": "17 CFR 210.3-02",
+      "question": [
+        "Which annual performance and cash flow periods require audit coverage?",
+        "哪些年度的損益及現金流量須經查核？"
+      ],
+      "limit": "Check predecessor and shorter reporting histories before applying a standard period count.",
+      "checks": [
+        {
+          "id": "cash-flows",
+          "locator": "17 CFR 210.3-02(a)",
+          "question": [
+            "Does the audit cover the required annual cash flow periods?",
+            "查核是否涵蓋規定的年度現金流量期間？"
+          ],
+          "need": [
+            "Verify required years against the statements and auditor’s opinion.",
+            "將所需年度與財報和會計師意見核對。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-sx-3-04",
+      "name": "Regulation S-X Rule 3-04",
+      "title": "Equity changes",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "financial-accounting",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-210",
+      "locator": "17 CFR 210.3-04",
+      "question": [
+        "Do equity movements reconcile across all reporting periods?",
+        "各報導期間的權益變動能否勾稽？"
+      ],
+      "limit": "Review noncontrolling interests and adjustments."
+    },
+    {
+      "id": "sec-sx-3-05",
+      "name": "Regulation S-X Rule 3-05",
+      "title": "Acquired business financial statements",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "financial-accounting",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-210",
+      "locator": "17 CFR 210.3-05",
+      "question": [
+        "Which acquired business financial statements must accompany the filing?",
+        "申報時須附哪些被收購業務的財報？"
+      ],
+      "limit": "Check the regulatory definition of a business, significance tests, timing and aggregate acquisitions.",
+      "checks": [
+        {
+          "id": "significance",
+          "locator": "17 CFR 210.3-05(a)–(b) · 210.1-02(w)",
+          "question": [
+            "Is the acquired business reporting assessment supported by the applicable significance tests?",
+            "被收購業務的申報評估是否有適用的重大性測試支持？"
+          ],
+          "need": [
+            "Obtain the dated significance calculation and selected reporting periods.",
+            "提供註明日期的重大性計算及選定報導期間。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-sx-3-09",
+      "name": "Regulation S-X Rule 3-09",
+      "title": "Unconsolidated investee statements",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "financial-accounting",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-210",
+      "locator": "17 CFR 210.3-09",
+      "question": [
+        "Does an investee warrant separate financial statements?",
+        "被投資者是否須另附財務報表？"
+      ],
+      "limit": "Confirm ownership, accounting method and significance."
+    },
+    {
+      "id": "sec-sx-3-12",
+      "name": "Regulation S-X Rule 3-12",
+      "title": "Age of financial statements",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-210",
+      "locator": "17 CFR 210.3-12",
+      "question": [
+        "Will statements remain current on the registration statement effective date?",
+        "註冊聲明生效時財報是否仍在有效期間？"
+      ],
+      "limit": "Check issuer type, expected date and exceptions."
+    },
+    {
+      "id": "sec-sx-3-14",
+      "name": "Regulation S-X Rule 3-14",
+      "title": "Real estate operations",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "financial-accounting",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-210",
+      "locator": "17 CFR 210.3-14",
+      "question": [
+        "Does the property acquisition require historical financial information?",
+        "不動產收購是否須提供歷史財務資訊？"
+      ],
+      "limit": "Determine whether the acquired operations qualify for the real estate route."
+    },
+    {
+      "id": "sec-sx-4-01",
+      "name": "Regulation S-X Rule 4-01",
+      "title": "Reporting basis",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "financial-accounting",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-210",
+      "locator": "17 CFR 210.4-01",
+      "question": [
+        "Which accounting basis is permitted for the financial statements in this filing?",
+        "此申報的財務報表可採用哪種會計基礎？"
+      ],
+      "limit": "Check foreign private issuer status and the form. Local IFRS adoption alone does not establish IASB IFRS reporting."
+    },
+    {
+      "id": "sec-sx-5-02",
+      "name": "Regulation S-X Rule 5-02",
+      "title": "Balance sheet presentation",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "financial-accounting",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-210",
+      "locator": "17 CFR 210.5-02",
+      "question": [
+        "Which material balances need separate presentation?",
+        "哪些重大餘額須單獨表達？"
+      ],
+      "limit": "Confirm Article 5 scope and the caption thresholds."
+    },
+    {
+      "id": "sec-sx-5-03",
+      "name": "Regulation S-X Rule 5-03",
+      "title": "Income statement presentation",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "financial-accounting",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-210",
+      "locator": "17 CFR 210.5-03",
+      "question": [
+        "Which revenue and cost classes require separate display?",
+        "哪些收入及成本類別須分開列示？"
+      ],
+      "limit": "Check commercial and industrial company scope."
+    },
+    {
+      "id": "sec-sx-10-01",
+      "name": "Regulation S-X Rule 10-01",
+      "title": "Interim financial statements",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "financial-accounting",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-210",
+      "locator": "17 CFR 210.10-01",
+      "question": [
+        "Did the independent accountant review the interim statements before filing?",
+        "獨立會計師是否於申報前核閱期中財報？"
+      ],
+      "limit": "The review check concerns Form 10-Q under paragraph (d). Other filings need separate analysis.",
+      "checks": [
+        {
+          "id": "review",
+          "locator": "17 CFR 210.10-01(d)",
+          "question": [
+            "Was the independent accountant’s review completed before the Form 10-Q filing?",
+            "獨立會計師核閱是否於提交 Form 10-Q 前完成？"
+          ],
+          "need": [
+            "Compare review completion and filing timestamps.",
+            "核對核閱完成時間與申報時間。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-sx-11-01",
+      "name": "Regulation S-X Rule 11-01",
+      "title": "Pro forma trigger",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "financial-accounting",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-210",
+      "locator": "17 CFR 210.11-01",
+      "question": [
+        "Does a significant acquisition or disposal require pro forma financial information?",
+        "重大收購或處分是否須提供擬制財務資訊？"
+      ],
+      "limit": "Consider probability and significance independently from historical financial statements."
+    },
+    {
+      "id": "sec-sx-11-02",
+      "name": "Regulation S-X Rule 11-02",
+      "title": "Pro forma preparation",
+      "issuer": "SEC",
+      "kind": "law",
+      "region": "US",
+      "edition": "17 CFR · eCFR through 2026-12-10",
+      "domain": "financial-accounting",
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-210",
+      "locator": "17 CFR 210.11-02",
+      "question": [
+        "Which adjustments follow from the transaction accounting?",
+        "哪些調整源自交易的會計處理？"
+      ],
+      "limit": "Distinguish mandatory adjustments from optional management adjustments.",
+      "checks": [
+        {
+          "id": "adjustments",
+          "locator": "17 CFR 210.11-02(a)(6)(i)",
+          "question": [
+            "Can the selected transaction accounting adjustment be traced to the accounting for the transaction?",
+            "可否將所選擬制調整追溯至交易的會計處理？"
+          ],
+          "need": [
+            "Reconcile the adjustment to the acquisition or disposal accounting schedule.",
+            "將調整與收購或處分會計明細表核對。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "us-asc-105",
+      "name": "US GAAP ASC 105",
+      "title": "Generally accepted accounting principles",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 105",
+      "question": [
+        "Which guidance governs this transaction when no direct rule is apparent?",
+        "交易缺乏直接規範時，應依何種指引處理？"
+      ],
+      "limit": "Identify applicable SEC guidance separately."
+    },
+    {
+      "id": "us-asc-210",
+      "name": "US GAAP ASC 210",
+      "title": "Balance sheet",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 210",
+      "question": [
+        "Can these receivables and payables be presented net?",
+        "這些應收及應付款項能否以淨額表達？"
+      ],
+      "limit": "Establish the right of offset and applicable exceptions."
+    },
+    {
+      "id": "us-asc-220",
+      "name": "US GAAP ASC 220",
+      "title": "Comprehensive income",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 220",
+      "question": [
+        "Which changes belong in other comprehensive income?",
+        "哪些變動應列入其他綜合損益？"
+      ],
+      "limit": "Confirm recognition and reclassification under the governing topic."
+    },
+    {
+      "id": "us-asc-230",
+      "name": "US GAAP ASC 230",
+      "title": "Statement of cash flows",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 230",
+      "question": [
+        "Where does this supplier financing payment appear in cash flows?",
+        "供應商融資付款如何在現金流量表分類？"
+      ],
+      "limit": "Trace the actual payment and financing terms."
+    },
+    {
+      "id": "us-asc-235",
+      "name": "US GAAP ASC 235",
+      "title": "Notes to financial statements",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 235",
+      "question": [
+        "Which accounting policy choices need explanation in the notes?",
+        "哪些會計政策選擇需要在附註說明？"
+      ],
+      "limit": "Assess significance to the reporting entity."
+    },
+    {
+      "id": "us-asc-250",
+      "name": "US GAAP ASC 250",
+      "title": "Accounting changes and error corrections",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 250",
+      "question": [
+        "Is a prior period error being mistaken for a change in estimate?",
+        "是否將前期錯誤誤判為估計變動？"
+      ],
+      "limit": "Compare information available when the original estimate was made."
+    },
+    {
+      "id": "us-asc-260",
+      "name": "US GAAP ASC 260",
+      "title": "Earnings per share",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 260",
+      "question": [
+        "How does the conversion feature affect diluted earnings per share?",
+        "轉換條款如何影響稀釋每股盈餘？"
+      ],
+      "limit": "Check numerator adjustments, weighting and anti-dilution separately."
+    },
+    {
+      "id": "us-asc-270",
+      "name": "US GAAP ASC 270",
+      "title": "Interim reporting",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 270",
+      "question": [
+        "What changed materially since the last annual statements?",
+        "上次年度財報以來有何重大變動？"
+      ],
+      "limit": "Check SEC quarterly reporting scope separately."
+    },
+    {
+      "id": "us-asc-275",
+      "name": "US GAAP ASC 275",
+      "title": "Risks and uncertainties",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 275",
+      "question": [
+        "Could dependence on a single supplier expose the business to a material disruption?",
+        "依賴單一供應商是否可能導致重大營運中斷？"
+      ],
+      "limit": "Evaluate the relevant concentration and timing conditions."
+    },
+    {
+      "id": "us-asc-280",
+      "name": "US GAAP ASC 280",
+      "title": "Segment reporting",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 280",
+      "question": [
+        "Which operating results does the chief operating decision maker review?",
+        "主要營運決策者審閱哪些營運成果？"
+      ],
+      "limit": "Check operating segments before aggregation and reportability."
+    },
+    {
+      "id": "us-asc-310",
+      "name": "US GAAP ASC 310",
+      "title": "Receivables",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 310",
+      "question": [
+        "Which balances arise from customer financing?",
+        "哪些應收餘額源自客戶融資？"
+      ],
+      "limit": "Check classification separately from expected credit losses."
+    },
+    {
+      "id": "us-asc-320",
+      "name": "US GAAP ASC 320",
+      "title": "Investments in debt securities",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 320",
+      "question": [
+        "How do intent and ability to hold affect classification?",
+        "持有意圖及能力如何影響債務證券分類？"
+      ],
+      "limit": "Confirm instrument terms and impairment model."
+    },
+    {
+      "id": "us-asc-321",
+      "name": "US GAAP ASC 321",
+      "title": "Investments in equity securities",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 321",
+      "question": [
+        "Is an observable share price available for this holding?",
+        "此股權投資是否有可觀察的股價？"
+      ],
+      "limit": "Check equity method and consolidation scope first."
+    },
+    {
+      "id": "us-asc-323",
+      "name": "US GAAP ASC 323",
+      "title": "Investments in equity method interests",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 323",
+      "question": [
+        "Can this investor exert significant influence over operating decisions?",
+        "這名投資人能否對營運決策施加重大影響？"
+      ],
+      "limit": "Consider governance rights and actual influence."
+    },
+    {
+      "id": "us-asc-326",
+      "name": "US GAAP ASC 326",
+      "title": "Credit losses",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 326 · historical amendment in ASU 2016-13",
+      "question": [
+        "Which forecasts support the expected credit loss estimate?",
+        "預期信用損失估計以哪些預測為依據？"
+      ],
+      "limit": "Use the checks for assets in Subtopic 326-20 only.",
+      "checks": [
+        {
+          "id": "pool",
+          "locator": "326-20-30-2 · ASU 2016-13",
+          "question": [
+            "Are exposures in this loss pool supported by similar risk characteristics?",
+            "此損失群組中的曝險是否具備相近的風險特徵？"
+          ],
+          "need": [
+            "Identify the grouping criteria and mapped exposures.",
+            "指出分組依據及對應曝險。"
+          ]
+        },
+        {
+          "id": "forecast",
+          "locator": "326-20-30-7 · ASU 2016-13",
+          "question": [
+            "Does the estimate incorporate relevant forecast information for the selected exposure?",
+            "估計是否納入所選曝險的相關預測資訊？"
+          ],
+          "need": [
+            "Link the credit loss estimate to the dated economic inputs.",
+            "將信用損失估計對應至註明日期的經濟輸入資料。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "us-asc-330",
+      "name": "US GAAP ASC 330",
+      "title": "Inventory",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 330",
+      "question": [
+        "Which production overhead belongs in the cost of inventory?",
+        "哪些製造費用應納入存貨成本？"
+      ],
+      "limit": "Check normal capacity and the cost flow method."
+    },
+    {
+      "id": "us-asc-340",
+      "name": "US GAAP ASC 340",
+      "title": "Other assets and deferred costs",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 340",
+      "question": [
+        "Can the incremental sales commission be recovered through the contract?",
+        "增額銷售佣金可否透過合約收回？"
+      ],
+      "limit": "Separate costs of obtaining and fulfilling a contract."
+    },
+    {
+      "id": "us-asc-350",
+      "name": "US GAAP ASC 350",
+      "title": "Intangibles and goodwill",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 350",
+      "question": [
+        "What events call the carrying amount of goodwill into question?",
+        "哪些事件使商譽帳面金額需要重新評估？"
+      ],
+      "limit": "Identify the reporting unit and applicable testing model."
+    },
+    {
+      "id": "us-asc-360",
+      "name": "US GAAP ASC 360",
+      "title": "Property, plant and equipment",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 360",
+      "question": [
+        "Does the planned shutdown trigger a recoverability review?",
+        "計畫停產是否觸發資產可回收性評估？"
+      ],
+      "limit": "Distinguish assets held for use and for sale."
+    },
+    {
+      "id": "us-asc-405",
+      "name": "US GAAP ASC 405",
+      "title": "Liabilities",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 405",
+      "question": [
+        "Does the financing arrangement change which obligation remains outstanding?",
+        "融資安排是否改變尚未清償的義務？"
+      ],
+      "limit": "Inspect the legal release and payment facts."
+    },
+    {
+      "id": "us-asc-410",
+      "name": "US GAAP ASC 410",
+      "title": "Asset retirement obligations",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 410",
+      "question": [
+        "Does the plant licence create a restoration obligation?",
+        "工廠許可是否產生復原義務？"
+      ],
+      "limit": "Establish the legal obligation and timing."
+    },
+    {
+      "id": "us-asc-420",
+      "name": "US GAAP ASC 420",
+      "title": "Exit or disposal costs",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 420",
+      "question": [
+        "Which closure costs give rise to liabilities at this date?",
+        "截至本日哪些關閉成本已產生負債？"
+      ],
+      "limit": "Check the commitment and communication dates by cost type."
+    },
+    {
+      "id": "us-asc-440",
+      "name": "US GAAP ASC 440",
+      "title": "Commitments",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 440",
+      "question": [
+        "Which purchase commitments remain binding after cancellation?",
+        "取消交易後哪些採購承諾仍有約束力？"
+      ],
+      "limit": "Check enforceability and disclosure scope."
+    },
+    {
+      "id": "us-asc-450",
+      "name": "US GAAP ASC 450",
+      "title": "Contingencies",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 450",
+      "question": [
+        "Does a potential loss call for accrual or disclosure?",
+        "潛在損失應認列或揭露？"
+      ],
+      "limit": "Obtain separate assessments of likelihood and estimability."
+    },
+    {
+      "id": "us-asc-460",
+      "name": "US GAAP ASC 460",
+      "title": "Guarantees",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 460",
+      "question": [
+        "What obligations survive under the parent guarantee?",
+        "母公司保證下仍存續哪些義務？"
+      ],
+      "limit": "Verify exclusions, term and exposure."
+    },
+    {
+      "id": "us-asc-470",
+      "name": "US GAAP ASC 470",
+      "title": "Debt",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 470",
+      "question": [
+        "Does a covenant breach affect debt classification?",
+        "違反財務限制條款是否影響債務分類？"
+      ],
+      "limit": "Confirm waiver timing and refinancing terms."
+    },
+    {
+      "id": "us-asc-480",
+      "name": "US GAAP ASC 480",
+      "title": "Liabilities versus equity",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 480",
+      "question": [
+        "Do mandatory redemption terms create a liability?",
+        "強制贖回條款是否形成負債？"
+      ],
+      "limit": "Inspect settlement terms and exceptions."
+    },
+    {
+      "id": "us-asc-505",
+      "name": "US GAAP ASC 505",
+      "title": "Equity",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 505",
+      "question": [
+        "How does the proposed share repurchase affect equity?",
+        "擬議股份買回如何影響權益？"
+      ],
+      "limit": "Review retirement and treasury share treatment."
+    },
+    {
+      "id": "us-asc-606",
+      "name": "US GAAP ASC 606",
+      "title": "Revenue from contracts with customers",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 606 · historical amendment in ASU 2014-09",
+      "question": [
+        "When does control of this order pass to the customer?",
+        "此訂單何時將控制權移轉給客戶？"
+      ],
+      "limit": "Assess contract scope and modifications before applying the timing test.",
+      "checks": [
+        {
+          "id": "contract",
+          "locator": "606-10-25-1(b) · ASU 2014-09 Section A",
+          "question": [
+            "Can the parties’ rights be identified for the promised delivery?",
+            "能否確認雙方就承諾交付項目享有的權利？"
+          ],
+          "need": [
+            "Locate the operative order and transfer terms.",
+            "指出有效訂單及移轉條款。"
+          ]
+        },
+        {
+          "id": "performance",
+          "locator": "606-10-25-14 · ASU 2014-09 Section A",
+          "question": [
+            "Has the team identified the performance obligation for the installation service?",
+            "團隊是否確認安裝服務所屬的履約義務？"
+          ],
+          "need": [
+            "Document the assessment of whether installation is distinct from the equipment.",
+            "記錄對安裝服務與設備是否可區分的評估。"
+          ]
+        },
+        {
+          "id": "control",
+          "locator": "606-10-25-23 · ASU 2014-09 Section A",
+          "question": [
+            "For a point-in-time sale, does evidence support customer control by the recognition date?",
+            "若屬某一時點認列的銷售，佐證能否支持客戶最遲於認列日已取得控制權？"
+          ],
+          "need": [
+            "Match the contract to the dated event transferring control.",
+            "將合約對應至註明日期的控制移轉事件。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "us-asc-610",
+      "name": "US GAAP ASC 610",
+      "title": "Other income",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 610",
+      "question": [
+        "Does the asset disposal fall outside ordinary customer sales?",
+        "這項資產處分是否不屬一般客戶銷售？"
+      ],
+      "limit": "Check scope and counterparty before gain recognition."
+    },
+    {
+      "id": "us-asc-715",
+      "name": "US GAAP ASC 715",
+      "title": "Retirement benefits",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 715",
+      "question": [
+        "Which plan obligations change when benefits are amended?",
+        "修改福利時哪些退休計畫義務會改變？"
+      ],
+      "limit": "Obtain the plan terms and actuarial inputs."
+    },
+    {
+      "id": "us-asc-718",
+      "name": "US GAAP ASC 718",
+      "title": "Stock compensation",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 718",
+      "question": [
+        "Does a vesting change modify the employee award?",
+        "既得條件變動是否構成員工獎酬修改？"
+      ],
+      "limit": "Review classification and modification date."
+    },
+    {
+      "id": "us-asc-740",
+      "name": "US GAAP ASC 740",
+      "title": "Income taxes",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 740",
+      "question": [
+        "What supports realisation of the deferred tax asset?",
+        "哪些資料支持遞延所得稅資產的實現？"
+      ],
+      "limit": "Assess jurisdiction-specific evidence and valuation allowances."
+    },
+    {
+      "id": "us-asc-805",
+      "name": "US GAAP ASC 805",
+      "title": "Business combinations",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 805",
+      "question": [
+        "Which acquired processes support classification as a business?",
+        "取得哪些流程可支持將交易分類為企業合併？"
+      ],
+      "limit": "Confirm scope and control date before allocating the purchase price."
+    },
+    {
+      "id": "us-asc-810",
+      "name": "US GAAP ASC 810",
+      "title": "Consolidation",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 810",
+      "question": [
+        "Which party directs the activities that drive this entity’s results?",
+        "哪一方主導影響此個體成果的活動？"
+      ],
+      "limit": "Identify the applicable control model and variable interests."
+    },
+    {
+      "id": "us-asc-815",
+      "name": "US GAAP ASC 815",
+      "title": "Derivatives and hedging",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 815",
+      "question": [
+        "How does the hedge documentation link the instrument to the exposure?",
+        "避險文件如何將工具對應至風險曝險？"
+      ],
+      "limit": "Check designation timing and effectiveness separately."
+    },
+    {
+      "id": "us-asc-820",
+      "name": "US GAAP ASC 820",
+      "title": "Fair value measurement",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 820",
+      "question": [
+        "Which observable inputs support the valuation date estimate?",
+        "哪些可觀察輸入值支持衡量日估值？"
+      ],
+      "limit": "Identify the applicable unit of account and market."
+    },
+    {
+      "id": "us-asc-825",
+      "name": "US GAAP ASC 825",
+      "title": "Financial instruments",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 825",
+      "question": [
+        "Has management elected fair value for this eligible instrument?",
+        "管理階層是否已就此合格金融工具選用公允價值？"
+      ],
+      "limit": "Review election date and scope."
+    },
+    {
+      "id": "us-asc-830",
+      "name": "US GAAP ASC 830",
+      "title": "Foreign currency matters",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 830",
+      "question": [
+        "Which currency best reflects the unit’s economic environment?",
+        "哪一種貨幣最能反映此單位的經濟環境？"
+      ],
+      "limit": "Distinguish functional currency from reporting currency."
+    },
+    {
+      "id": "us-asc-835",
+      "name": "US GAAP ASC 835",
+      "title": "Interest",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 835",
+      "question": [
+        "Which construction costs support capitalised interest?",
+        "哪些建造支出可作為利息資本化的基礎？"
+      ],
+      "limit": "Check qualifying asset and construction dates."
+    },
+    {
+      "id": "us-asc-842",
+      "name": "US GAAP ASC 842",
+      "title": "Leases",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 842 · historical amendment in ASU 2016-02",
+      "question": [
+        "Who controls use of the specified production equipment?",
+        "誰控制指定生產設備的使用？"
+      ],
+      "limit": "Review scope, substitution rights and short-term elections.",
+      "checks": [
+        {
+          "id": "use",
+          "locator": "842-10-15-4(b) · ASU 2016-02 Section A",
+          "question": [
+            "Can the customer direct the use of the identified equipment during the use period?",
+            "客戶能否在使用期間主導指定設備的使用？"
+          ],
+          "need": [
+            "Identify who controls decisions about equipment use.",
+            "提供決定設備使用方式的權責分工。"
+          ]
+        },
+        {
+          "id": "benefits",
+          "locator": "842-10-15-4(a) · ASU 2016-02 Section A",
+          "question": [
+            "Does the customer hold rights to substantially all economic benefits from that use?",
+            "客戶是否有權取得該使用所產生的幾乎所有經濟效益？"
+          ],
+          "need": [
+            "Show contractual rights to output and associated benefits.",
+            "提供對產出及相關利益享有權利的合約條款。"
+          ]
+        },
+        {
+          "id": "liability",
+          "locator": "842-20-25-1–2 · ASU 2016-02 Section A",
+          "question": [
+            "For the selected non-exempt lease, is the liability recorded at commencement?",
+            "所選不適用豁免的租賃是否於開始日認列負債？"
+          ],
+          "need": [
+            "Match the commencement record to the opening liability entry.",
+            "核對租賃開始紀錄與初始負債分錄。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "us-asc-850",
+      "name": "US GAAP ASC 850",
+      "title": "Related party disclosures",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 850",
+      "question": [
+        "Does the note identify transactions with the controlling owner?",
+        "附註是否列明與控制股東的交易？"
+      ],
+      "limit": "Review Regulation S-K separately for SEC filings."
+    },
+    {
+      "id": "us-asc-855",
+      "name": "US GAAP ASC 855",
+      "title": "Subsequent events",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 855",
+      "question": [
+        "Did later evidence confirm a condition existing at year-end?",
+        "後續證據是否證實年度結束時已存在的情況？"
+      ],
+      "limit": "Fix the evaluation period and distinguish later events."
+    },
+    {
+      "id": "us-asc-860",
+      "name": "US GAAP ASC 860",
+      "title": "Transfers and servicing",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 860",
+      "question": [
+        "Does the receivables transfer qualify for sale accounting?",
+        "應收款移轉是否符合出售會計處理條件？"
+      ],
+      "limit": "Obtain legal isolation and continuing involvement analysis."
+    },
+    {
+      "id": "us-asc-944",
+      "name": "US GAAP ASC 944",
+      "title": "Insurance",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 944",
+      "question": [
+        "How does the risk transfer analysis affect reinsurance accounting?",
+        "風險移轉分析如何影響再保險會計處理？"
+      ],
+      "limit": "Confirm insurer and contract scope."
+    },
+    {
+      "id": "us-asc-832",
+      "name": "US GAAP ASC 832",
+      "title": "Government assistance",
+      "issuer": "FASB",
+      "kind": "standard",
+      "region": "US",
+      "edition": "ASC portal · 2026-12-14 · verify operative amendments",
+      "domain": "financial-accounting",
+      "url": "https://asc.fasb.org/",
+      "locator": "FASB Accounting Standards Codification · Topic 832 · historical amendment in ASU 2021-10",
+      "question": [
+        "Which public incentives affect the cost of the new facility?",
+        "哪些政府獎勵會影響新廠成本？"
+      ],
+      "limit": "Confirm grant scope, recognition policy, current amendments and effective dates.",
+      "checks": [
+        {
+          "id": "terms",
+          "locator": "832-10-50-4 · ASU 2021-10",
+          "question": [
+            "Does the disclosure identify significant grant conditions where required?",
+            "適用時，揭露內容是否指出重大補助條件？"
+          ],
+          "need": [
+            "Map the terms of the grant to the note and review any disclosure restriction.",
+            "將補助條款對應至附註並檢視揭露限制。"
+          ]
+        }
+      ]
+    }
+  ]
+}

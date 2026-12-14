@@ -1,5 +1,11 @@
 # Execution status
 
+## Standards review · 14 December 2026 source snapshot
+
+[Browse 17 domains](docs/standards/README.md) · [Run a review](docs/standards/usage.md) · [Evidence, verification and open work](research/atlas/README.md)
+
+Select specific editions, record applicability and evidence independently, and revisit a change at two cutoffs. The local browser creates source selections. The CLI evaluates reviewed assertions with the existing Lean executables. The directory includes reference-only material, licensed sources and illustrative internal policies. Published obligations and local adoption still require review.
+
 ## Current decision review
 
 [Choose a task](https://andydrewie.github.io/world-standards-engine/reviews/) · [繁體中文](https://andydrewie.github.io/world-standards-engine/reviews/zh-Hant.html) · [Delivery record](research/review-release/README.md) · [Work and dependencies](research/review-release/queue.json)
@@ -10,7 +16,7 @@ Use `./scripts/review --decision` for the local index. The current release corre
 
 Both orientations use the [Follow the signal cut](media/sign/README.md#make-the-film) in English and Mandarin. The estimate drops from NT$760 million to NT$710 million. The buyer’s approval still covers a different revision. The XBRL keys then connect each fact to its reporting context.
 
-A buyer approves B while a team proposes C. The film opens on a budget hold and ends with a human approval for the partner budget alone. The [fifth review](media/sign/README.md#five-reviews) restores support for the test deadline and preserves the earlier four assessments. The two rising chimes and green pulse mark the buyer’s acceptance of C on 14 December. Their quieter return on 21 December belongs to the deadline alone. The film shows the NT$710 million upper cost estimate alongside the proposed revision. [Twin Pinions](media/sign/restore_scene/pinions.hpp) shows the two rejected rows folding under the partner row. The water and buyer records rise together on a lift. Both visits to the test timeline use a level, even stroke. Two short stamp sounds mark the illustrated seals. See the [motion and sound measurements](media/sign/motion.json). Both READMEs open with a silent preview and link to the full film with English or Mandarin narration.
+A buyer approves B while a team proposes C. The film opens on a budget hold and ends with a human approval for the partner budget alone. The [fifth review](media/sign/README.md#five-reviews) restores support for the test deadline and preserves the earlier four assessments. The two rising chimes and green pulse mark the buyer’s acceptance of C on 14 December. Their quieter return on 21 December belongs to the deadline alone. The film shows the NT$710 million upper cost estimate alongside the proposed revision. [Twin Pinions](media/sign/restore_scene/pinions.hpp) shows the two rejected rows folding under the partner row. The water and buyer records rise together on a lift. Both visits to the test timeline use a level, even stroke. Two short stamp sounds mark the illustrated seals. See the [motion and sound measurements](media/sign/motion.json). Both READMEs link full-resolution posters directly to landscape MP4s with separate phone and captioned download options. Public media can lag the source edition. See the [distribution notes](media/sign/README.md#github-playback).
 
 [English](https://andydrewie.github.io/world-standards-engine/before/) · [國語版](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant) · [Brief](media/sign/paper/decision.pdf) · [Film, site build and verification](media/sign/README.md) · [LINE-07 replay](media/sign/README.md#five-reviews)
 

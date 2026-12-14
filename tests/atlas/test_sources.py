@@ -1,0 +1,135 @@
+"""Offline provenance checks. A publisher response hash describes bytes at acquisition only."""
+from collections import Counter
+from datetime import date
+from hashlib import sha256
+import re
+import unittest
+from urllib.parse import urldefrag, urlsplit
+
+from wse.records import ROOT, index_unique, load
+
+
+CATALOG = ROOT / "catalog/atlas"
+RESEARCH = ROOT / "research/atlas"
+# These public rights notices govern reuse. They cannot stand in for a source.
+TERMS = {
+    "https://ghgprotocol.org/terms-use",
+    "https://www.globalreporting.org/copyright/",
+    "https://www.globalreporting.org/media/mgspa4n4/gri-global-website-term-of-use-mpgc-05222025_25-august.pdf",
+}
+
+
+def observations(receipts):
+    """Preserve the CELEX acquisition URL separately from the resolved English text."""
+    if receipts["version"] == "eu-acquisition/1":
+        return receipts["documents"]
+    if receipts["version"] == "institutional-receipts/1":
+        return receipts["receipts"]
+    if receipts["version"] == "wse-source-receipts/1":
+        return receipts["observations"]
+    raise ValueError("Unknown receipt format")
+
+
+def source_url(row):
+    if row["url"] in TERMS:
+        return None
+    return row["resolved"] if "celex" in row else row["url"]
+
+
+class AtlasSourceReceipts(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.sources = {path.stem: index_unique(load(path)["sources"], path.stem)
+                       for path in CATALOG.glob("*.json")}
+        cls.receipts = {path.name.removesuffix("-receipts.json"): load(path)
+                        for path in RESEARCH.glob("*-receipts.json")}
+
+    def test_inventory_and_check_locators(self):
+        self.assertEqual(self.sources.keys(), self.receipts.keys())
+        self.assertTrue({"enterprise", "industry", "gri", "ifrs", "digital",
+                         "institutional", "eu"} <= self.sources.keys())
+        seen = set()
+        for group, sources in self.sources.items():
+            self.assertTrue(sources, group)
+            self.assertFalse(seen.intersection(sources), group)
+            seen.update(sources)
+            for source in sources.values():
+                with self.subTest(source=source["id"]):
+                    self.assertTrue(source["locator"].strip())
+                    self.assertTrue(source["edition"].strip())
+                    for check in source.get("checks", []):
+                        self.assertTrue(check["locator"].strip(), check["id"])
+                        self.assertNotIn(check["locator"].strip().lower(),
+                                         {"tbd", "n/a", "unknown", "-", "pending"})
+
+    def test_receipt_binds_exact_source_and_url(self):
+        for group, sources in self.sources.items():
+            receipts = self.receipts[group]
+            with self.subTest(group=group):
+                observed = date.fromisoformat(receipts.get("observed") or receipts["asOf"])
+                self.assertTrue(receipts["rights"])
+                self.assertTrue(receipts.get("method") or receipts.get("acquisition"))
+                direct = Counter()
+                for row in observations(receipts):
+                    self.assertRegex(row["sha256"], r"^[0-9a-f]{64}$")
+                    self.assertEqual(urlsplit(row["url"]).scheme, "https")
+                    if "bytes" in row:
+                        self.assertGreater(row["bytes"], 0)
+                    if "status" in row:
+                        self.assertEqual(row["status"], 200)
+                    if "celex" in row:
+                        self.assertEqual(row["http"], 200)
+                        self.assertEqual(row["url"], "https://publications.europa.eu/resource/celex/" + row["celex"])
+                        self.assertTrue(row["resolved"].startswith("https://publications.europa.eu/resource/cellar/"))
+                        self.assertEqual(date.fromisoformat(row["retrieved"][:10]), observed)
+                    elif "basis" in row:
+                        self.assertTrue(row["basis"].strip())
+                    ids = row["sourceIds"]
+                    self.assertEqual(len(ids), len(set(ids)))
+                    self.assertFalse(set(ids) - sources.keys(), row["url"])
+                    for key in ids:
+                        # Supporting material, disclosures about terms and excluded
+                        # records never substitute for the identified publication.
+                        source = sources[key]
+                        url = urldefrag(source["url"]).url if "path" in row else source["url"]
+                        if url == source_url(row):
+                            direct[key] += 1
+                            for field in ("edition", "locator"):
+                                if field in row:
+                                    self.assertEqual(row[field], source[field], key)
+                self.assertEqual(direct, Counter(sources.keys()))
+                for row in receipts.get("failures", []):
+                    self.assertNotEqual(row.get("status"), 200)
+                    self.assertNotIn(row["url"], {s["url"] for s in sources.values()})
+
+    def test_terms_and_references_stay_distinct(self):
+        gri = self.receipts["gri"]
+        terms = {r["url"] for r in observations(gri) if r["url"] in TERMS}
+        self.assertEqual(terms, TERMS)
+        self.assertIn("automated", " ".join(gri["rights"]).lower())
+        for group, sources in self.sources.items():
+            for source in sources.values():
+                self.assertNotIn(source["url"], TERMS)
+                if urlsplit(source["url"]).hostname == "committee.iso.org":
+                    self.assertIn("Journal", source["edition"])
+                    self.assertFalse(source.get("checks"), source["id"])
+            for row in observations(self.receipts[group]):
+                if urlsplit(row["url"]).hostname == "www.evs.ee":
+                    self.assertIn("EVS", row["basis"])
+                    self.assertIn("metadata", row["basis"].lower())
+
+    def test_illustrations_are_local_and_reproducible(self):
+        group = "enterprise"
+        for row in observations(self.receipts[group]):
+            self.assertNotIn("status", row)
+            self.assertEqual(row["path"], "docs/standards/templates.md")
+            doc = (ROOT / row["path"]).read_bytes()
+            self.assertEqual(sha256(doc).hexdigest(), row["sha256"])
+            self.assertEqual(len(doc), row["bytes"])
+            headings = re.findall(r"^## (.+)$", doc.decode("utf-8"), re.M)
+            for key in row["sourceIds"]:
+                source = self.sources[group][key]
+                self.assertIn(source["kind"], {"policy", "consideration"})
+                self.assertIn(source["title"], headings)
+                self.assertEqual(urldefrag(source["url"]).fragment,
+                                 source["title"].lower().replace(" ", "-"))

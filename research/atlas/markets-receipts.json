@@ -1,0 +1,297 @@
+{
+  "version": "wse-source-receipts/1",
+  "observed": "2026-12-14",
+  "method": "Taiwan references use the original acquisition dates and response hashes in cases/taiwan/law/sources.json. Elsewhere public HTTPS publisher responses were observed on the snapshot date. SHA-256 covers the body received. A digest does not authenticate an edition.",
+  "rights": [
+    "Publisher terms apply. Only bibliographic links, receipt metadata and WSE-authored review questions are provided. No redistribution of standards or exchange publications."
+  ],
+  "limitations": [
+    "Check operative local language, later amendments, board, period and entity before relying on any timetable. Exchange rules are tagged policy. Roadmaps, guidance, indexes and transition notices are not statutory conclusions.",
+    "The Vietnam Exchange identifies the law and amendment history. A consolidated Vietnamese disclosure circular and operative annexes remain to be verified. The English TWSE display lagged the May amendment. Use the Chinese publication."
+  ],
+  "observations": [
+    {
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0400001&flno=36",
+      "sha256": "6fb78eac7a28c93ff200375ee1abcbce2159de32d91bad32136e4a3f0790aad2",
+      "bytes": 46354,
+      "acquiredAt": "2026-12-11T18:16:06Z",
+      "basis": "Retained acquisition in cases/taiwan/law/sources.json · wse.src.tw.sea.2024-08-07",
+      "sourceIds": [
+        "market-tw-sea"
+      ]
+    },
+    {
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL007203",
+      "sha256": "441df13a673783e19027578947dec1535f2402ea6e914d53a07db4ec493b7bb8",
+      "bytes": 226502,
+      "acquiredAt": "2026-12-11T18:16:08Z",
+      "basis": "Retained acquisition in cases/taiwan/law/sources.json · wse.src.tw.fsc.financial-reports.2026-02-06",
+      "sourceIds": [
+        "market-tw-financial"
+      ]
+    },
+    {
+      "url": "https://twse-regulation.twse.com.tw/TW/law/DAT0201.aspx?FLCODE=FL075209",
+      "sha256": "1b6bf96e55a2907bc22f0ab154e7d67b7607ee61648916aa5ec3c7f7dfe987e2",
+      "bytes": 19164,
+      "acquiredAt": "2026-12-11T18:16:05Z",
+      "basis": "Retained acquisition in cases/taiwan/law/sources.json · wse.src.tw.twse.sustainability.2026-05-18",
+      "sourceIds": [
+        "market-twse"
+      ]
+    },
+    {
+      "url": "https://twse-regulation.twse.com.tw/TW/law/DAT0201.aspx?FLCODE=FL100318",
+      "sha256": "6567a814420f4b4204fa2b514a67334785a266ad53d131f5ee278a8880ce0402",
+      "bytes": 18868,
+      "acquiredAt": "2026-12-11T18:17:20Z",
+      "basis": "Retained acquisition in cases/taiwan/law/sources.json · wse.src.tw.twse.assurance-institutions.2026-05-18",
+      "sourceIds": [
+        "market-tw-assurance"
+      ]
+    },
+    {
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL007032",
+      "sha256": "243ee79d8de0cfec4261ef916a57c33393ffb5f227b1c63604ec2593cf0b9dfb",
+      "bytes": 126289,
+      "acquiredAt": "2026-12-11T18:18:37Z",
+      "basis": "Retained acquisition in cases/taiwan/law/sources.json · wse.src.tw.fsc.annual-report.2025-12-19",
+      "sourceIds": [
+        "market-tw-annual"
+      ]
+    },
+    {
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=GL004194",
+      "sha256": "cd3363ef2a7fa5509100d0d2f3aea85ecd728a5d915be5355bae36863333dd80",
+      "bytes": 36441,
+      "acquiredAt": "2026-12-11T18:18:38Z",
+      "basis": "Retained acquisition in cases/taiwan/law/sources.json · wse.src.tw.fsc.issb-implementation-order.2025-11-12",
+      "sourceIds": [
+        "market-tw-issb"
+      ]
+    },
+    {
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=GL004195",
+      "sha256": "f728520b890e01c17af5e4a322423dd9038520bb8c06ba0bd9d1c02ba796cac2",
+      "bytes": 27481,
+      "acquiredAt": "2026-12-11T18:18:36Z",
+      "basis": "Retained acquisition in cases/taiwan/law/sources.json · wse.src.tw.fsc.issb-endorsement-order.2025-11-12",
+      "sourceIds": [
+        "market-tw-endorsement"
+      ]
+    },
+    {
+      "url": "https://www.jpx.co.jp/english/equities/listing/cg/tvdivq0000008jdy-att/b5b4pj000000jxvr.pdf",
+      "sha256": "8d8ea7b2478dd65bc0be8278fc61797361a710ad673a4db82ed7e5e3058db623",
+      "bytes": 359680,
+      "status": 200,
+      "basis": "JPX corporate governance code · Principle 4.5 and interpretive guidance",
+      "sourceIds": [
+        "market-jp-cg"
+      ]
+    },
+    {
+      "url": "https://www.ssb-j.jp/en/ssbj_standards/2025-0305.html",
+      "sha256": "c8d7e7ce522d643f5d50d2b235d33285ac8a50ffbcdb2cf57bfe0fe02d2af7a1",
+      "bytes": 29162,
+      "status": 200,
+      "basis": "SSBJ inaugural standards · Issuance announcement · three original standards",
+      "sourceIds": [
+        "market-jp-ssbj"
+      ]
+    },
+    {
+      "url": "https://www.ssb-j.jp/en/ssbj_standards/2026-0313.html",
+      "sha256": "79774446ed7b2917a0374d8d99d9342e498a755807374840b8eb135c007cf9b6",
+      "bytes": 28866,
+      "status": 200,
+      "basis": "SSBJ greenhouse gas amendments · Amendment announcement · three affected standards",
+      "sourceIds": [
+        "market-jp-amendments"
+      ]
+    },
+    {
+      "url": "https://www.ssb-j.jp/en/ssbj_standards/2026-0611.html",
+      "sha256": "8e7c60d4068d3728362b4958731c73c648f96fc4cebcfb308d07ab940c19249d",
+      "bytes": 28642,
+      "status": 200,
+      "basis": "SSBJ Practical Standard No. 1 · Practical standard issuance · Japanese GHG reporting system",
+      "sourceIds": [
+        "market-jp-ghg"
+      ]
+    },
+    {
+      "url": "https://www.fsc.go.kr/eng/pr010101/87276",
+      "sha256": "45d74282299892d29b1df85680a41dade3f96e90eff168db86626b9076abd0f4",
+      "bytes": 42663,
+      "status": 200,
+      "basis": "Korea FSC roadmap · Roadmap for Sustainability Disclosure · part (a)",
+      "sourceIds": [
+        "market-kr-roadmap"
+      ]
+    },
+    {
+      "url": "https://esg.krx.co.kr/contents/02/02030200/ESG02030200.jsp",
+      "sha256": "da4f6d20116a0ce44ca799cae1ccb01c5956e62ea4dc64902b5c79edf2229978",
+      "bytes": 43137,
+      "status": 200,
+      "basis": "KRX ESG portal · 지속가능경영보고서 · 보고서 조회 · 정정 전 공시 포함",
+      "sourceIds": [
+        "market-kr-krx"
+      ]
+    },
+    {
+      "url": "https://esg.krx.co.kr/contents/02/02040000/ESG02040000.jsp",
+      "sha256": "013ff08268d4317d00ecbd34f862731ee1bc577df896c60e8262b1983d7eb91b",
+      "bytes": 43373,
+      "status": 200,
+      "basis": "KRX governance reports · 기업지배구조보고서 · 보고서 조회",
+      "sourceIds": [
+        "market-kr-governance"
+      ]
+    },
+    {
+      "url": "https://english.sse.com.cn/start/sserules/stocks/listing/c/10753175/files/7e4ff1b670c9477784d7e2c765f074e9.pdf",
+      "sha256": "facdf144b5f417fa641c59448ccea5cf1e0ba26bd1a4c50a310c3da7bc053642",
+      "bytes": 360059,
+      "status": 200,
+      "basis": "SSE Guidelines No. 14 · Arts. 3–5 and transition provisions",
+      "sourceIds": [
+        "market-sse-14"
+      ]
+    },
+    {
+      "url": "https://english.sse.com.cn/start/sserules/stocks/listing/c/10814666/files/03af38346cc2401e899d65e10d924077.pdf",
+      "sha256": "bc21a43f9343703c73fa60c4009fc9382b1f57b15297d6794d7e4b0c26166ab8",
+      "bytes": 2014235,
+      "status": 200,
+      "basis": "SSE Guidance No. 4 · Arts. 2–4 and water guidance, p. 128",
+      "sourceIds": [
+        "market-sse-4"
+      ]
+    },
+    {
+      "url": "https://english.sse.com.cn/start/sserules/stocks/listing/c/10814667/files/042d3fdbadc942bba707cf184edd8655.pdf",
+      "sha256": "e989a9afe30f8e8de3ca14c5a1131ccb5649cf28ffb1f7b6597751987b5d74ef",
+      "bytes": 2016934,
+      "status": 200,
+      "basis": "STAR Guidance No. 13 · Arts. 1–4 · STAR Market route",
+      "sourceIds": [
+        "market-sse-star-13"
+      ]
+    },
+    {
+      "url": "https://www.vnx.vn/en/van-ban-phap-ly/3",
+      "sha256": "0dea5f4c234556e2693c9fea8082e237032d07c284f74d50ecba9f8dddad2474",
+      "bytes": 32217,
+      "status": 200,
+      "basis": "Law on Securities 54/2019/QH14 · VNX laws directory · 54/2019/QH14",
+      "sourceIds": [
+        "market-vn-law"
+      ]
+    },
+    {
+      "url": "https://vnx.vn/vi/van-ban-phap-ly/2",
+      "sha256": "d2c7fc28521f81b968967239a08d0e622048973ad6fbba1a2efe2e98f2323674",
+      "bytes": 80530,
+      "status": 200,
+      "basis": "Circular 96/2020/TT-BTC · Vietnam Exchange · 08/2026/TT-BTC entry dated 3 February 2026",
+      "sourceIds": [
+        "market-vn-circular"
+      ]
+    },
+    {
+      "url": "https://asic.gov.au/regulatory-resources/sustainability-reporting/",
+      "sha256": "1c43b4d90234923f89d3fe53e173c2e8626bcba860eeb6b1364de06b4bc0abed",
+      "bytes": 70161,
+      "status": 200,
+      "basis": "ASIC sustainability reporting · Corporations Act reporting overview · s292A",
+      "sourceIds": [
+        "market-au-asic"
+      ],
+      "resolvedUrl": "https://www.asic.gov.au/regulatory-resources/sustainability-reporting"
+    },
+    {
+      "url": "https://standards.aasb.gov.au/aasb-s1-sep-2024",
+      "sha256": "aa389fe975f0d16649ba2e52dd7d4566110c2a77a68d3ecb936264ef54f75efb",
+      "bytes": 322092,
+      "status": 200,
+      "basis": "AASB S1 · Operative date and scope",
+      "sourceIds": [
+        "market-au-s1"
+      ]
+    },
+    {
+      "url": "https://standards.aasb.gov.au/aasb-s2-sep-2024",
+      "sha256": "8a1442bccbafafd5042d4840efa6177baf84525efed733fe5c1a5be456183bf8",
+      "bytes": 489524,
+      "status": 200,
+      "basis": "AASB S2 · Para. 29(a), B30–B31 and Appendix C",
+      "sourceIds": [
+        "market-au-s2"
+      ]
+    },
+    {
+      "url": "https://rulebook.sgx.com/rulebook/711a",
+      "sha256": "bc27b20eafc0e813b2a642cb36cbe9b54075fdeec79b09281ecdc00ce839ee68",
+      "bytes": 397446,
+      "status": 200,
+      "basis": "SGX Mainboard 711A · Mainboard Rule 711A",
+      "sourceIds": [
+        "market-sgx-711a"
+      ]
+    },
+    {
+      "url": "https://rulebook.sgx.com/rulebook/711b",
+      "sha256": "6bccd638a09a7b743e19898b2508336ad35eb451092289b6212dfe6b63b18216",
+      "bytes": 398431,
+      "status": 200,
+      "basis": "SGX Mainboard 711B · Mainboard Rule 711B · internal review",
+      "sourceIds": [
+        "market-sgx-711b"
+      ]
+    },
+    {
+      "url": "https://rulebook.sgx.com/rulebook/practice-note-76-sustainability-reporting-guide",
+      "sha256": "50be20ae901873096a2103461c255f3c0b74bdbe884551de1267ae469f97b367",
+      "bytes": 460636,
+      "status": 200,
+      "basis": "SGX Practice Note 7.6 · Para. 4.12(a)–(c)",
+      "sourceIds": [
+        "market-sgx-pn76"
+      ]
+    },
+    {
+      "url": "https://www.fsb.org/2017/06/recommendations-of-the-task-force-on-climate-related-financial-disclosures-2/",
+      "sha256": "72a0c04d7aae5cdd397b86d8e28c6d730795d92f354f26b9a9649d2f7a572005",
+      "bytes": 410598,
+      "status": 200,
+      "basis": "TCFD recommendations · FSB publication · final recommendations",
+      "sourceIds": [
+        "market-tcfd"
+      ]
+    },
+    {
+      "url": "https://www.ifrs.org/sustainability/tcfd/",
+      "sha256": "a49d05649b05ce28d3a08d552c0484f73295c52b7556a69b7a49d95e4b172201",
+      "bytes": 103616,
+      "status": 200,
+      "basis": "TCFD to ISSB · ISSB and TCFD · IFRS S2 comparison",
+      "sourceIds": [
+        "market-tcfd-issb"
+      ]
+    }
+  ],
+  "failures": [
+    {
+      "url": "https://www.fsb-tcfd.org/recommendations/",
+      "status": 403,
+      "reason": "Used the FSB publication record and IFRS Foundation transition page."
+    },
+    {
+      "url": "https://www.hnx.vn/en-gb/van-ban-phap-ly.html",
+      "status": 503,
+      "reason": "Used the Vietnam Exchange publication directories."
+    }
+  ]
+}

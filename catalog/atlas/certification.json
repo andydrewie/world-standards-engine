@@ -1,0 +1,873 @@
+{
+  "version": "wse-sources/1",
+  "sources": [
+    {
+      "id": "iaf-certsearch-scope",
+      "name": "IAF CertSearch · ISO/IEC 27001",
+      "title": "Supplier identity, certified sites and activities",
+      "issuer": "IAF CertSearch",
+      "kind": "guidance",
+      "region": "Global",
+      "edition": "Guide observed 2026-12-14",
+      "domain": "cybersecurity-ot",
+      "url": "https://support.iafcertsearch.org/verifiers/search/search-company-certificates/filters-and-badges.md",
+      "locator": "Filters and Badges · Certification Body, Accreditation Body, Standards, Certificates, Sites",
+      "question": [
+        "Does the supplier’s ISO/IEC 27001 certificate cover the site and service in this order?",
+        "供應商的 ISO/IEC 27001 證書是否涵蓋本訂單的廠址與服務？"
+      ],
+      "limit": "WSE applies registry guidance to an information security management system. A company-level list of sites cannot establish the scope of one certificate. Obtain the actual scope and annexes. Record access may require credits.",
+      "checks": [
+        {
+          "id": "holder",
+          "locator": "Search Company Certificates · Trading and English names, Certificates badge",
+          "question": [
+            "Is the contracting entity the holder named on this certificate?",
+            "簽約法人是否就是證書所列的持有人？"
+          ],
+          "need": [
+            "Legal registration, certificate number and holder record linking any trading name to that entity.",
+            "公司登記、證書編號及持有人紀錄，並釐清商號與法人的關係。"
+          ]
+        },
+        {
+          "id": "edition",
+          "locator": "Badges · Standards and Certificates",
+          "question": [
+            "Does the certificate identify the ISO/IEC 27001 edition the buyer accepts?",
+            "證書上的 ISO/IEC 27001 版本是否符合買方要求？"
+          ],
+          "need": [
+            "Buyer clause and edition on the certificate, including any accepted transition terms.",
+            "買方條款、證書所載版本與適用的換版過渡規定。"
+          ]
+        },
+        {
+          "id": "site",
+          "locator": "Badges · Sites and Certificates",
+          "question": [
+            "Is the delivery site covered by this certificate’s site schedule?",
+            "這張證書的場所清冊是否涵蓋履約地點？"
+          ],
+          "need": [
+            "Certificate-specific annex and order address, including any reviewed address mapping.",
+            "該證書的場所附表、訂單地址及地址對照依據。"
+          ]
+        },
+        {
+          "id": "service",
+          "locator": "Badges · Certificates / View details",
+          "question": [
+            "Does the certified management system include the work being outsourced?",
+            "管理系統的驗證範圍是否涵蓋委外作業？"
+          ],
+          "need": [
+            "Scope statement and exclusions mapped to the contracted activity at that site.",
+            "證書範圍與排除項目，逐項對應該場所的委外工作。"
+          ]
+        },
+        {
+          "id": "accreditation",
+          "locator": "Filters · Certification Body and Accreditation Body",
+          "question": [
+            "Does the issuer’s accreditation cover the claimed scheme?",
+            "發證機構的認證範圍是否涵蓋所稱的驗證方案？"
+          ],
+          "need": [
+            "Issuer identity and dated accreditation schedule for this scheme from the accrediting body.",
+            "發證機構資料及認證機構公布的方案範圍與日期。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iaf-certsearch-status",
+      "name": "IAF CertSearch · status",
+      "title": "Accredited management system certificate status",
+      "issuer": "IAF CertSearch",
+      "kind": "guidance",
+      "region": "Global",
+      "edition": "Guide observed 2026-12-14",
+      "domain": "cybersecurity-ot",
+      "url": "https://support.iafcertsearch.org/verifiers/getting-started/certificate-verification-guide/understand-the-certification-status",
+      "locator": "Understand the Certification Status · status table",
+      "question": [
+        "Was the certification active when the buyer needed it?",
+        "買方要求的時點，證書是否有效？"
+      ],
+      "limit": "An absent match leaves status unresolved. A present lookup alone cannot establish past or future standing. Recheck after a suspension, withdrawal or expiry.",
+      "checks": [
+        {
+          "id": "status",
+          "locator": "Status table · Active, Suspended, Withdrawn, Expired",
+          "question": [
+            "Does a dated status record show active certification for the relevant decision date?",
+            "附日期的狀態紀錄能否證明決策日證書有效？"
+          ],
+          "need": [
+            "Certificate ID, applicable interval, date checked and registry or issuer status for that date.",
+            "證書編號、適用期間、查核日及登錄系統或發證機構提供的當日狀態。"
+          ]
+        },
+        {
+          "id": "continuity",
+          "locator": "Status table · Suspended, Withdrawn, Expired",
+          "question": [
+            "Is there evidence of uninterrupted coverage for the period the contract requires?",
+            "契約要求的期間是否有持續有效的證明？"
+          ],
+          "need": [
+            "Status history with suspension dates, reinstatement or successor certificates and any gaps marked.",
+            "歷次狀態、暫停與恢復日期、接續證書及空窗期。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-ukas-certcheck",
+      "name": "UKAS CertCheck",
+      "title": "UKAS-accredited management system certificates",
+      "issuer": "United Kingdom Accreditation Service",
+      "kind": "guidance",
+      "region": "United Kingdom",
+      "edition": "Guide observed 2026-12-14",
+      "domain": "cybersecurity-ot",
+      "url": "https://www.ukas.com/certcheck/",
+      "locator": "CertCheck · ISO/IEC 17021-1 coverage, ISO/IEC 17065 exclusion and tracking",
+      "question": [
+        "Is UKAS CertCheck an appropriate route for this supplier claim?",
+        "能否透過 UKAS CertCheck 查核這項供應商聲明？"
+      ],
+      "limit": "The directory covers management systems under UKAS accreditation. Product certification under ISO/IEC 17065 needs separate evidence. An unsuccessful lookup is inconclusive.",
+      "checks": [
+        {
+          "id": "route",
+          "locator": "CertCheck · management system certifications under ISO/IEC 17021-1",
+          "question": [
+            "Is this a management system certificate issued under UKAS accreditation?",
+            "這是否為 UKAS 認證範圍內的管理系統證書？"
+          ],
+          "need": [
+            "Scheme, issuing body and its accreditation details on the certificate.",
+            "證書所載方案、發證機構及其認證資訊。"
+          ]
+        },
+        {
+          "id": "standing",
+          "locator": "CertCheck · validity and accredited status tracking",
+          "question": [
+            "Does the UKAS record confirm this certificate’s standing at review?",
+            "審查時的 UKAS 紀錄能否確認此證書有效？"
+          ],
+          "need": [
+            "Dated CertCheck result for the same holder and certificate or issuer confirmation of any status change.",
+            "同一持有人及證書的查詢日期與結果，或發證機構對異動的確認。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-cyber-essentials",
+      "name": "Cyber Essentials",
+      "title": "Supplier certificate lookup and assurance level",
+      "issuer": "IASME",
+      "kind": "guidance",
+      "region": "United Kingdom",
+      "edition": "Certificate search observed 2026-12-14",
+      "domain": "cybersecurity-ot",
+      "url": "https://iasme.co.uk/cyber-essentials/ncsc-certificate-search/",
+      "locator": "Cyber Essentials Certificate Search · search window and result fields",
+      "question": [
+        "Which Cyber Essentials level does this supplier actually hold?",
+        "供應商實際取得哪一級 Cyber Essentials 驗證？"
+      ],
+      "limit": "Use the search only for permitted certification checks. Its stated window is the last 12 months of issues. A verified self-assessment alone cannot establish Plus.",
+      "checks": [
+        {
+          "id": "holder",
+          "locator": "Search · Company Name and Certificate Reference",
+          "question": [
+            "Does the returned reference identify the supplier on this contract?",
+            "查得的證書編號是否對應本契約的供應商？"
+          ],
+          "need": [
+            "Permitted lookup by reference and matching legal name on the contract.",
+            "依規定查得的證書編號及契約法人全名。"
+          ]
+        },
+        {
+          "id": "level",
+          "locator": "Search · Certificate Level",
+          "question": [
+            "Does the recorded level meet the buyer’s stated requirement?",
+            "登錄的驗證層級是否達到買方要求？"
+          ],
+          "need": [
+            "Recorded Cyber Essentials or Cyber Essentials Plus level and buyer clause.",
+            "證書登錄的基本級或 Plus 級及買方條款。"
+          ]
+        },
+        {
+          "id": "dates",
+          "locator": "Search · Certification Date and Certification Expiry",
+          "question": [
+            "Does the required handover fall within the certificate dates?",
+            "預定交付日是否落在證書有效期內？"
+          ],
+          "need": [
+            "Issue and expiry dates paired with the scheduled handover.",
+            "發證日、到期日及預定交付日。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-cyber-essentials-plus",
+      "name": "Cyber Essentials Plus",
+      "title": "Independent technical assessment and system scope",
+      "issuer": "IASME",
+      "kind": "guidance",
+      "region": "United Kingdom",
+      "edition": "FAQ observed 2026-12-14",
+      "domain": "cybersecurity-ot",
+      "url": "https://iasme.co.uk/cyber-essentials/frequently-asked-questions/",
+      "locator": "FAQ · difference between Cyber Essentials and Plus, scope of a Plus assessment",
+      "question": [
+        "Did the Plus assessment include the systems used for this work?",
+        "Plus 技術評估是否涵蓋本案使用的系統？"
+      ],
+      "limit": "Plus adds technical assessment to the verified self-assessment. Sampling does not establish that every device was examined or that a particular product is secure.",
+      "checks": [
+        {
+          "id": "audit",
+          "locator": "FAQ · difference between Cyber Essentials and Cyber Essentials Plus",
+          "question": [
+            "Does the certification body confirm a completed Plus assessment?",
+            "驗證機構能否確認已完成 Plus 技術評估？"
+          ],
+          "need": [
+            "Plus certificate and dated assessment confirmation tied to the verified self-assessment.",
+            "Plus 證書、附日期的評估證明及對應的已核實自評紀錄。"
+          ]
+        },
+        {
+          "id": "boundary",
+          "locator": "FAQ · What is involved in a Cyber Essentials Plus assessment?",
+          "question": [
+            "Does the documented assessment boundary include the environment handling this contract?",
+            "書面評估範圍是否涵蓋執行本契約的環境？"
+          ],
+          "need": [
+            "Approved scope and a redacted mapping of contract systems to assessed groups, exclusions and sample basis.",
+            "核定範圍及已遮蔽敏感資訊的系統對照表，標明評估群組、排除項目與抽樣依據。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-ppn-014",
+      "name": "PPN 014",
+      "title": "Cyber Essentials in UK public procurement",
+      "issuer": "Cabinet Office",
+      "kind": "policy",
+      "region": "United Kingdom",
+      "edition": "Published 2025-02-17 · transition from 2025-02-24",
+      "domain": "cybersecurity-ot",
+      "url": "https://www.gov.uk/government/publications/ppn-014-cyber-essentials-scheme/ppn-014-cyber-essentials-scheme-html",
+      "locator": "Dissemination and scope, Timing, Action and Limitations · paragraphs 3–23 and Annex C, Q10",
+      "question": [
+        "What cyber evidence does this procurement need before data changes hands?",
+        "這項採購在移交資料前需要哪些資安證明？"
+      ],
+      "limit": "For selected procurements by in-scope bodies. Confirm commencement rules and contract risk. Equivalent controls require appropriate evidence. For Plus, a technically competent independent third party must verify equivalence. Product-specific assurance remains separate.",
+      "checks": [
+        {
+          "id": "scope",
+          "locator": "¶¶3–10, 12, 20–23",
+          "question": [
+            "Is applying the procurement requirement justified for this body, start date and contract risk?",
+            "按機關、採購起始日及契約風險判斷，是否有依據適用本項要求？"
+          ],
+          "need": [
+            "Procurement record, information categories and proportionate control decision in the audit trail.",
+            "採購紀錄、資料類別及採用相稱控制措施的決策軌跡。"
+          ]
+        },
+        {
+          "id": "handover",
+          "locator": "¶¶14–16 and Annex C, Q10",
+          "question": [
+            "By the time data is transferred, is the required certificate or evidence of equivalent controls in place, with the required verification?",
+            "移交資料時，是否已備妥所需證書或等效控制佐證，並完成必要查證？"
+          ],
+          "need": [
+            "Check the transfer date and certificate or equivalence assessment. A technically competent independent third party should normally verify equivalence for Cyber Essentials and must always do so for Plus.",
+            "核對移交日期及證書或等效性評估。基本級的等效措施通常應由具技術能力的獨立第三方查證，Plus 級則一律須經此查證。"
+          ]
+        },
+        {
+          "id": "renewal",
+          "locator": "¶14",
+          "question": [
+            "Where certification is required, is annual renewal covered for the contract term?",
+            "若須持證，是否已安排契約期間每年續證？"
+          ],
+          "need": [
+            "Renewal owner and calendar, with renewal evidence for each elapsed deadline.",
+            "續證負責人與時程，並附已屆期年度的續證證明。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eu-eucc-certificate",
+      "name": "EUCC · Regulation (EU) 2024/482",
+      "title": "Common Criteria certification of ICT products",
+      "issuer": "European Commission",
+      "kind": "law",
+      "region": "European Union",
+      "edition": "Consolidated 2025-12-29 · 02024R0482-20251229",
+      "domain": "software-hardware-supply-chain",
+      "url": "https://eur-lex.europa.eu/eli/reg_impl/2024/482",
+      "locator": "Arts. 4, 10, 12–14 and Annexes IV, VII",
+      "question": [
+        "Is the product version on the order covered by the EUCC evaluation?",
+        "訂單上的產品版本是否在 EUCC 評估範圍內？"
+      ],
+      "limit": "Check the operative Official Journal texts and amendments. Scheme rules do not themselves require every buyer to demand certification. A protection profile or certified part cannot stand in for the whole product.",
+      "checks": [
+        {
+          "id": "version",
+          "locator": "Annex VII(a), (b)(1)–(4)",
+          "question": [
+            "Do the product identifier and version on the certificate match the proposed delivery?",
+            "證書所列的產品識別碼及版本是否與預定交貨項目相符？"
+          ],
+          "need": [
+            "Certificate ID, holder, target of evaluation and version matched to the order and release record.",
+            "證書編號、持有人、評估標的與版本，逐項比對訂單及發行紀錄。"
+          ]
+        },
+        {
+          "id": "boundary",
+          "locator": "Art. 10(2) and Annex VII(c)(5)",
+          "question": [
+            "Is the component the buyer relies on inside the certified boundary?",
+            "買方倚賴的元件是否在驗證範圍內？"
+          ],
+          "need": [
+            "Certificate or linked certification report identifying the evaluated parts and exclusions.",
+            "列明已評估部分及排除項目的證書或對應驗證報告。"
+          ]
+        },
+        {
+          "id": "level",
+          "locator": "Art. 4 and Annex VII(c)(6)",
+          "question": [
+            "Does the recorded EUCC assurance level meet the specified minimum?",
+            "所載 EUCC 保證等級是否符合指定門檻？"
+          ],
+          "need": [
+            "Named assurance level and the procurement criterion that requires it.",
+            "證書所列保證等級及採購門檻條款。"
+          ]
+        },
+        {
+          "id": "changes",
+          "locator": "Art. 13 and Annex IV, IV.1(1)(b)–(c)",
+          "question": [
+            "Is continued coverage documented for changes since evaluation?",
+            "評估後的變更是否有文件證明仍受涵蓋？"
+          ],
+          "need": [
+            "Release comparison and applicable maintenance or reassessment disposition for the supplied version.",
+            "交付版本的變更比對及適用的維護審查或重新評估結論。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eu-eucc-status",
+      "name": "ENISA · EUCC register",
+      "title": "EU cybersecurity certificate and report lookup",
+      "issuer": "ENISA",
+      "kind": "guidance",
+      "region": "European Union",
+      "edition": "EU Cybersecurity Certificates index observed 2026-12-14",
+      "domain": "software-hardware-supply-chain",
+      "url": "https://certification.enisa.europa.eu/certificates_en",
+      "locator": "EU Cybersecurity Certificates · publication, reports, validity and filters",
+      "question": [
+        "Can the buyer confirm the submitted EUCC record and its status?",
+        "買方能否核對提交的 EUCC 紀錄及其有效狀態？"
+      ],
+      "limit": "A dated certificate and report must be checked separately. No specific holder or validity status is attested here. Escalate gaps to the issuing body.",
+      "checks": [
+        {
+          "id": "record",
+          "locator": "Certificates · Certificate Holder and Assurance Level filters, associated report",
+          "question": [
+            "Do the published certificate and report correspond to the supplier’s submission?",
+            "公布的證書與驗證報告是否與供應商提交的文件相符？"
+          ],
+          "need": [
+            "Report reference, issuing body, holder and certificate ID checked against the published record.",
+            "將報告索引、發證機構、持有人與證書編號對照公開紀錄。"
+          ]
+        },
+        {
+          "id": "status",
+          "locator": "EU Cybersecurity Certificates · validity status",
+          "question": [
+            "Is the certificate valid for the relevant decision date?",
+            "該證書在決策日是否有效？"
+          ],
+          "need": [
+            "Dated status evidence and validity interval, including issuer confirmation for historical questions.",
+            "附日期的狀態證明與有效期間，追溯過去狀態時另附發證機構確認。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "csa-star",
+      "name": "CSA STAR",
+      "title": "Cloud assurance routes and registry entries",
+      "issuer": "Cloud Security Alliance",
+      "kind": "framework",
+      "region": "Global",
+      "edition": "STAR programme observed 2026-12-14",
+      "domain": "cybersecurity-ot",
+      "url": "https://cloudsecurityalliance.org/star/about-star",
+      "locator": "About STAR · Level 1 Self-Assessment, Level 2 Certification and Attestation, STAR Registry",
+      "question": [
+        "What kind of assurance stands behind the cloud service’s STAR listing?",
+        "這項雲端服務的 STAR 登錄是以哪一種查核為依據？"
+      ],
+      "limit": "A Level 1 CAIQ is self-assessment. Where Level 2 is requested, distinguish the ISO/IEC 27001 certification route from the SOC 2 attestation route and check the exact programme. Listing alone does not establish customer configuration.",
+      "checks": [
+        {
+          "id": "service",
+          "locator": "Getting Listed on the STAR Registry · Get Listed",
+          "question": [
+            "Does the listed assessment scope identify the exact service being purchased?",
+            "登錄的評估範圍是否明確包含本次採購的服務？"
+          ],
+          "need": [
+            "Registry entry and assessment scope paired with service name, offering and deployment boundary.",
+            "登錄紀錄與評估範圍，對照服務名稱、方案與部署邊界。"
+          ]
+        },
+        {
+          "id": "route",
+          "locator": "STAR Level 1 Self-Assessment and Level 2 Certification / Attestation",
+          "question": [
+            "Does the assurance route match the independence and report type the buyer requested?",
+            "查核方式是否符合買方要求的獨立性及報告類型？"
+          ],
+          "need": [
+            "Buyer requirement and the actual CAIQ, certificate or attestation report with its date and assessor.",
+            "買方條款及實際的 CAIQ 自評問卷、證書或確信報告，註明日期與評估者。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soc-2-examination",
+      "name": "SOC 2 · report scope",
+      "title": "Service organization examination evidence",
+      "issuer": "AICPA",
+      "kind": "guidance",
+      "region": "United States",
+      "edition": "AAGSOP22E · public description of 2022-10-15 update",
+      "domain": "assurance-ethics",
+      "url": "https://www.aicpa-cima.com/cpe-learning/publication/soc-2-reporting-on-an-examination-of-controls-at-a-service-organization-relevant-to-security-availability-processing-integrity-confidentiality-or-privacy",
+      "locator": "Product Details · SOC 2 examinations, systems and controls. Companion AICPA Report Walkthrough outline · Key Topics",
+      "question": [
+        "Does the SOC 2 examination address the service and control claim being relied on?",
+        "SOC 2 查核是否涵蓋本案倚賴的服務與控制聲明？"
+      ],
+      "limit": "SOC 2 is an examination report. The public guide description and course outline supply context only. Obtain authorized access to the report. An as-of design opinion cannot establish operating effectiveness over a period.",
+      "checks": [
+        {
+          "id": "system",
+          "locator": "Product Details · service organization and its system",
+          "question": [
+            "Is the contracted service within the system described in the report?",
+            "契約服務是否落在報告所述的系統範圍內？"
+          ],
+          "need": [
+            "Authorized system description, service order and disposition of relevant outsourced functions.",
+            "獲准檢視的系統說明、服務訂單及相關轉委外作業的處理方式。"
+          ]
+        },
+        {
+          "id": "categories",
+          "locator": "Product Details · examination categories",
+          "question": [
+            "Does the report actually include the requested trust services categories?",
+            "報告是否確實涵蓋指定的信賴服務類別？"
+          ],
+          "need": [
+            "Buyer criteria and the categories identified in the practitioner’s opinion, such as availability or privacy.",
+            "買方條件及會計師意見所列類別，例如可用性或隱私。"
+          ]
+        },
+        {
+          "id": "subservice",
+          "locator": "AICPA SOC 2 Report Walkthrough · Key Topics, inclusive and carve-out methods",
+          "question": [
+            "Does the evidence cover controls on which the service depends at the subservice organization?",
+            "服務所依賴的次受託機構控制措施是否有證據支持？"
+          ],
+          "need": [
+            "Report boundary and separate evidence for any relied-on controls excluded under the carve-out method.",
+            "報告範圍及採排除法時，另行取得的相關控制證據。"
+          ]
+        },
+        {
+          "id": "customer",
+          "locator": "AICPA SOC 2 Report Walkthrough · Key Topics, CUEC considerations",
+          "question": [
+            "Has the customer implemented the complementary controls assumed by the report?",
+            "客戶是否已落實報告所假設的使用者機構互補性控制？"
+          ],
+          "need": [
+            "Relevant complementary user entity controls mapped to customer owners and evidence of operation.",
+            "將適用的使用者機構互補性控制對應至客戶端負責人及執行證據。"
+          ]
+        },
+        {
+          "id": "period",
+          "locator": "Product Details · design, operation and effectiveness of controls",
+          "question": [
+            "Does the opinion cover the kind of assurance and dates needed for this reliance?",
+            "查核意見的性質與涵蓋日期是否足以支持本次用途？"
+          ],
+          "need": [
+            "Type 1 as-of date or Type 2 period, opinion and pertinent exceptions, with any uncovered interval identified.",
+            "第一類報告的基準日或第二類報告的涵蓋期間、查核意見、相關例外及未涵蓋期間。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "us-fedramp-use",
+      "name": "FedRAMP · initial agency authorization",
+      "title": "Federal cloud certification and agency authority to operate",
+      "issuer": "FedRAMP",
+      "kind": "guidance",
+      "region": "United States",
+      "edition": "FedRAMP Consolidated Rules for 2026 · Federal Agencies Guidance",
+      "domain": "cybersecurity-ot",
+      "url": "https://www.fedramp.gov/2026/agencies/use/initial/",
+      "locator": "Initial Agency Authorization · steps 1–5",
+      "question": [
+        "What is still the agency’s responsibility after choosing a FedRAMP Certified cloud service?",
+        "選用通過 FedRAMP 驗證的雲端服務後，機關仍須負哪些責任？"
+      ],
+      "limit": "US federal use only. Certification describes provider capabilities within a boundary. The agency authorizes its own system under applicable policy. Use only permitted package material.",
+      "checks": [
+        {
+          "id": "service",
+          "locator": "Steps 1–2 · define use and compare services",
+          "question": [
+            "Are the proposed version, features and deployment within the certified boundary?",
+            "預定版本、功能及部署方式是否在驗證邊界內？"
+          ],
+          "need": [
+            "Agency use description matched to the provider’s certification package and its third-party dependencies.",
+            "機關用途說明對照供應商驗證資料及涉及的第三方服務。"
+          ]
+        },
+        {
+          "id": "responsibility",
+          "locator": "Steps 3–4 · implementation and assessment",
+          "question": [
+            "Has the agency assessed the controls it must implement itself?",
+            "機關是否已評估自身須落實的控制措施？"
+          ],
+          "need": [
+            "Assigned responsibilities, system security plan and agency assessment results.",
+            "責任分工、系統安全計畫及機關評估結果。"
+          ]
+        },
+        {
+          "id": "authority",
+          "locator": "Step 5 · authorize the agency system",
+          "question": [
+            "Does the agency authorization cover the intended system use and conditions?",
+            "機關的運作授權是否涵蓋預定的系統用途與條件？"
+          ],
+          "need": [
+            "Authorization to Operate, approved use, restrictions and conditions for continued use.",
+            "運作授權文件、核定用途、限制及持續使用條件。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nist-cmvp",
+      "name": "NIST CMVP · FIPS 140",
+      "title": "Validated cryptographic modules in supplied products",
+      "issuer": "NIST",
+      "kind": "guidance",
+      "region": "United States",
+      "edition": "Validated Modules · updated 2026-12-04",
+      "domain": "software-hardware-supply-chain",
+      "url": "https://csrc.nist.gov/projects/cryptographic-module-validation-program/validated-modules",
+      "locator": "Validated Modules · procurement guidance, module entries, historical and revoked status",
+      "question": [
+        "Is the exact cryptographic module in the product covered by a usable validation?",
+        "產品所用的密碼模組是否有適用的有效驗證？"
+      ],
+      "limit": "Module validation alone establishes neither product-wide assurance nor supplier trust. Historical and revoked have different consequences. Check the applicable FIPS edition and transition policy for new or legacy use.",
+      "checks": [
+        {
+          "id": "mapping",
+          "locator": "Validated Modules · vendor signed letter",
+          "question": [
+            "Does the vendor confirm that the identified validated module provides all cryptographic services in the offered solution?",
+            "供應商是否確認所列的已驗證密碼模組提供本方案的全部密碼服務？"
+          ],
+          "need": [
+            "Obtain the signed vendor letter with product model, release and module validation certificate number. Reconcile the services it covers and identify any outside that module.",
+            "取得供應商簽署的聲明，列明產品型號、版本及模組驗證證書編號。核對服務範圍，標出由該模組以外提供的密碼服務。"
+          ]
+        },
+        {
+          "id": "environment",
+          "locator": "Validated Modules · entry version, part number and operational environment",
+          "question": [
+            "Do the module release and operating environment match the validation entry?",
+            "模組版本與運作環境是否符合驗證紀錄？"
+          ],
+          "need": [
+            "Validation entry compared with supplied part number, version and documented environment.",
+            "驗證紀錄與交貨料號、版本及環境說明的比對。"
+          ]
+        },
+        {
+          "id": "standing",
+          "locator": "Validated Modules · historical and revoked paragraphs",
+          "question": [
+            "Does the recorded validation status support this proposed use under the applicable policy?",
+            "依適用政策，所載驗證狀態能否支持此次用途？"
+          ],
+          "need": [
+            "Dated status, acquisition category and any required legacy-use assessment.",
+            "查證日期與狀態、採購類別及必要的既有系統沿用評估。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enx-tisax",
+      "name": "TISAX",
+      "title": "Automotive supplier assessment labels and exchange",
+      "issuer": "ENX Association",
+      "kind": "framework",
+      "region": "Global",
+      "edition": "TISAX Participant Handbook v2.8 · English",
+      "domain": "cybersecurity-ot",
+      "url": "https://www.enx.com/handbook/tisax-participant-handbook.html",
+      "locator": "§§4.3.2–3, 5.4.14 and 6.5–8",
+      "question": [
+        "Does the supplier’s TISAX result cover this location and the buyer’s assessment objective?",
+        "供應商的 TISAX 結果是否涵蓋此場所及買方要求的評估目標？"
+      ],
+      "limit": "TISAX labels summarize assessment results. Confirm the buyer’s objective and access rights. A public participation claim cannot substitute for the agreed exchange.",
+      "checks": [
+        {
+          "id": "scope",
+          "locator": "§§4.3.2 and 4.5.8.2 · assessment scope and Scope ID",
+          "question": [
+            "Is the contracted site within the identified assessment scope?",
+            "履約場所是否在指定的評估範圍內？"
+          ],
+          "need": [
+            "Scope ID and scope excerpt tied to the site performing the work.",
+            "評估範圍識別碼與摘要，對照實際履約場所。"
+          ]
+        },
+        {
+          "id": "label",
+          "locator": "§§4.3.3.3 and 5.4.14.1–2 · objectives, labels and validity",
+          "question": [
+            "Is the label for the requested objective valid on the required date?",
+            "指定評估目標的標籤在要求日期是否有效？"
+          ],
+          "need": [
+            "Buyer objective and matching assessment label, status and validity dates.",
+            "買方指定目標、對應標籤、狀態與有效期間。"
+          ]
+        },
+        {
+          "id": "exchange",
+          "locator": "§§6.5–7 · sharing levels and permissions",
+          "question": [
+            "Can the buyer inspect the agreed result at the required sharing level?",
+            "買方是否獲准依約定的分享層級檢視結果？"
+          ],
+          "need": [
+            "Recipient and sharing permission for this assessment, with access confirmed by the buyer.",
+            "本次評估的接收者、分享權限與買方確認的存取紀錄。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-ncsc-supply-risk",
+      "name": "NCSC · supplier dependencies",
+      "title": "Supply chain security principles I · understand the risks",
+      "issuer": "National Cyber Security Centre",
+      "kind": "guidance",
+      "region": "United Kingdom",
+      "edition": "Version 1.0 · reviewed 2025-10-22",
+      "domain": "cybersecurity-ot",
+      "url": "https://www.ncsc.gov.uk/collection/supply-chain-security/principles-supply-chain-security/understand-the-risks",
+      "locator": "Principles 1–3 · protected assets, suppliers and risk",
+      "question": [
+        "Which suppliers can affect the service or the information entrusted to it?",
+        "哪些供應商會影響服務或受託資訊？"
+      ],
+      "limit": "Use an authorized inventory. The resulting review only covers disclosed dependencies. Revisit under changed access, data or service arrangements.",
+      "checks": [
+        {
+          "id": "assets",
+          "locator": "Principle 1 · what needs protection",
+          "question": [
+            "Has the owner identified what each supplier must protect?",
+            "負責人是否已指明各供應商須保護的項目？"
+          ],
+          "need": [
+            "Service description and classification of information and assets by supplier role.",
+            "服務說明及按供應商角色分類的資訊與資產。"
+          ]
+        },
+        {
+          "id": "chain",
+          "locator": "Principle 2 · know your suppliers",
+          "question": [
+            "Are the suppliers and downstream providers involved in delivery identified?",
+            "履約供應商及參與交付的次級供應商是否均已列明？"
+          ],
+          "need": [
+            "Named supplier tiers, service responsibilities and relevant access boundaries.",
+            "各層供應商名稱、服務職責及相關存取範圍。"
+          ]
+        },
+        {
+          "id": "impact",
+          "locator": "Principle 3 · supply chain risk",
+          "question": [
+            "Has the service owner assessed the impact of losing a critical supplier?",
+            "服務負責人是否已評估關鍵供應商中斷的影響？"
+          ],
+          "need": [
+            "Dependency assessment with affected operations and accountable owner.",
+            "依賴關係評估、受影響的營運項目及負責人。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-ncsc-supply-control",
+      "name": "NCSC · supplier terms",
+      "title": "Supply chain security principles II · establish control",
+      "issuer": "National Cyber Security Centre",
+      "kind": "guidance",
+      "region": "United Kingdom",
+      "edition": "Version 1.0 · reviewed 2025-10-22",
+      "domain": "cybersecurity-ot",
+      "url": "https://www.ncsc.gov.uk/collection/supply-chain-security/principles-supply-chain-security/ii-establish-control",
+      "locator": "Principles 4–9 · delegation, minimum requirements, contracting and incidents",
+      "question": [
+        "Do agreed security terms follow the work when a supplier delegates it?",
+        "供應商轉包時，約定的資安條款是否一併適用？"
+      ],
+      "limit": "Buyer-selected terms and exceptions require separate agreement. Guidance does not establish contractual consent or automatically bind another tier.",
+      "checks": [
+        {
+          "id": "delegation",
+          "locator": "Principle 4 · subcontracting authority",
+          "question": [
+            "Is delegation to the named subcontractor permitted for this activity?",
+            "本項作業是否獲准交由指定分包商承接？"
+          ],
+          "need": [
+            "Delegation clause, approval authority and any required consent for this scope.",
+            "轉包條款、核准權限及本次範圍所需的同意紀錄。"
+          ]
+        },
+        {
+          "id": "flow",
+          "locator": "Principles 5–7 · minimum controls and onward requirements",
+          "question": [
+            "Do the relevant minimum controls reach the subcontractor doing the work?",
+            "適用的最低控制要求是否已納入實際承作方的分包契約？"
+          ],
+          "need": [
+            "Prime and subcontract terms compared by control, with reviewed exceptions.",
+            "按控制措施對照主約與分包契約，並附例外審查結果。"
+          ]
+        },
+        {
+          "id": "incidents",
+          "locator": "Principle 9 · support for security incidents",
+          "question": [
+            "Are incident communication responsibilities agreed across supplier tiers?",
+            "各層供應商是否已約定資安事件通報職責？"
+          ],
+          "need": [
+            "Agreed notification path, contacts by role and contractual timing.",
+            "約定的通報流程、聯絡角色與契約時限。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-ncsc-supply-assurance",
+      "name": "NCSC · supplier audit",
+      "title": "Supply chain security principles III · check arrangements",
+      "issuer": "National Cyber Security Centre",
+      "kind": "guidance",
+      "region": "United Kingdom",
+      "edition": "Version 1.0 · reviewed 2025-10-22",
+      "domain": "cybersecurity-ot",
+      "url": "https://www.ncsc.gov.uk/collection/supply-chain-security/principles-supply-chain-security/check-your-arrangements",
+      "locator": "Principle 10 · assurance activities in supply chain management",
+      "question": [
+        "Can the buyer obtain assurance about performance after the contract starts?",
+        "契約生效後，買方能否取得實際履約的資安查核證據？"
+      ],
+      "limit": "Agree proportionate evidence. Direct audit rights may be impractical in cloud contracts. Record the accepted alternative and its limits.",
+      "checks": [
+        {
+          "id": "rights",
+          "locator": "Principle 10 · audit rights and downstream contracts",
+          "question": [
+            "Has the buyer secured an assurance route for the critical suppliers involved?",
+            "買方是否已取得查核相關關鍵供應商的途徑？"
+          ],
+          "need": [
+            "Audit clauses or agreed independent reports and downstream coverage, including exclusions.",
+            "稽核條款或約定的獨立報告、涵蓋的次級供應商及排除項目。"
+          ]
+        },
+        {
+          "id": "followup",
+          "locator": "Principle 10 · reporting, performance indicators and findings",
+          "question": [
+            "Does the review record show how supplier findings were addressed?",
+            "審查紀錄是否說明供應商查核發現的處理情形？"
+          ],
+          "need": [
+            "Performance report and action register with owners, deadlines and closure evidence where due.",
+            "績效報告及改善清冊，列明負責人、期限及已到期項目的結案證據。"
+          ]
+        }
+      ]
+    }
+  ]
+}

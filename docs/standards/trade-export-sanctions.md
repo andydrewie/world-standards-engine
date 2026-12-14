@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（4）](#checks) · [Reference only · 僅供查閱（13）](#references) · [Registered rules · 已登錄規則（0）](#rules)
+[Evidence checks · 可查核來源（10）](#checks) · [Reference only · 僅供查閱（10）](#references) · [Registered rules · 已登錄規則（0）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -14,13 +14,39 @@ Open a title for the source or an ID for the WSE record. Confirm the applicable 
 
 Expand a source to see the evidence to request. Each question depends on a reviewed scope.<br>展開各來源查看應備佐證。每項查核均須先審查適用範圍。
 
+<details>
+<summary>Jump to a source · 快速查找</summary>
+
+[Conflict minerals thresholds](#wse-eu-minerals-thresholds) · [CBAM](#wse-eu-cbam) · [EUDR](#wse-eu-eudr) · [EUDR amendment](#wse-eu-eudr-amendment) · [Union Customs Code](#wse-eu-customs) · [SOLAS VI/2 · VGM](#wse-imo-solas-vgm) · [National Security and Investment Act 2021 s.13](#wse-uk-nsi-acquisition) · [EAR Part 732](#wse-us-ear-732) · [Customs Valuation Agreement](#wse-wto-customs-valuation) · [Trade Facilitation Agreement](#wse-wto-tfa)
+
+</details>
+
+<a name="wse-eu-minerals-thresholds"></a>
+
+### [Conflict minerals thresholds](https://publications.europa.eu/resource/cellar/d7b1f15c-1a79-11eb-b57e-01aa75ed71a1.0006.03/DOC_1) · Selected import volume thresholds under Regulation (EU) 2017/821
+
+**Has the importer matched the mineral or metal to the correct threshold row?**<br>進口商是否依礦物或金屬類別對應正確門檻？
+
+European Commission · Law / 法規 · EU · Delegated Regulation (EU) 2020/1588<br>[`eu-minerals-thresholds`](../../catalog/atlas/integrity.json#L103) · Art. 1 and Annex, points 1–2
+
+**Limit · 界線** This amendment replaces five rows only. Confirm current Annex I codes, import year, aggregation, units and exceptions under the base regulation.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Do the tariff code and material description support the selected tantalum or niobium ore or gold ore threshold row?**<br>稅則號列及品項說明是否支持所選鉭或鈮礦砂或金礦砂門檻列？<br>Evidence · 佐證 — Customs entries, material specifications and annual totals by applicable code.<br>報關資料、物料規格及依適用號列彙總的年度數量。<br>`eu-minerals-thresholds.ores` · Annex, point 1(a)–(b)
+
+- **Does the annual volume comparison distinguish tin oxides and hydroxides, tantalates and tantalum carbides?**<br>年度數量比較是否區分氧化錫及氫氧化錫、鉭酸鹽及碳化鉭？<br>Evidence · 佐證 — Material classifications, declaration lines and threshold worksheet for each relevant row.<br>物料分類、申報項目及各適用列的門檻計算表。<br>`eu-minerals-thresholds.metals` · Annex, point 2(a)–(c)
+
+</details>
+
 <a name="wse-eu-cbam"></a>
 
 ### [CBAM](https://publications.europa.eu/resource/cellar/e5587bf5-f383-11ed-a05c-01aa75ed71a1.0006.03/DOC_1) · Carbon Border Adjustment Mechanism
 
 **Which imported goods and installation emissions belong in the declaration?**<br>哪些進口貨物與生產設施排放量應列入申報？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2023/956<br>[`eu-cbam`](../../catalog/atlas/eu.json#L1273) · Arts. 2, 6–8 and Annexes I, IV
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2023/956<br>[`eu-cbam`](../../catalog/atlas/eu.json#L1397) · Arts. 2, 6–8 and Annexes I, IV
 
 **Limit · 界線** Original framework. Apply 2025/2083 and implementing measures before deciding scope, threshold, method or deadlines.
 
@@ -30,6 +56,107 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 - **Is the declared goods classification supported for the import?**<br>該批進口貨物的申報分類是否有依據？<br>Evidence · 佐證 — Link the customs entry and technical description to the applicable CN code.<br>以報關單及技術說明核對適用的歐盟綜合分類代碼。<br>`eu-cbam.goods` · Art. 2 and Annex I
 
 - **Can the declared embedded emissions be reproduced under the selected method?**<br>能否依選定方法重算申報的內含排放量？<br>Evidence · 佐證 — Provide quantities, production route and the permitted actual or default calculation inputs.<br>提供數量、生產途徑與可採用的實際值或預設計算值。<br>`eu-cbam.calculation` · Art. 7 and Annex IV
+
+</details>
+
+<a name="wse-eu-eudr"></a>
+
+### [EUDR](https://publications.europa.eu/resource/cellar/d80446fe-0660-11ee-b12e-01aa75ed71a1.0006.03/DOC_1) · Deforestation-free commodities and products
+
+**Can the operator trace each covered lot to the production plots and assess deforestation risk?**<br>業者能否將受規範批次追溯至生產地塊並評估毀林風險？
+
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2023/1115<br>[`eu-eudr`](../../catalog/atlas/eu.json#L1457) · Arts. 3, 9–11 and Annex I
+
+**Limit · 界線** Base instrument. Check 2025/2650, product classification, role, origin, risk category and application date.
+
+<details>
+<summary>Evidence checks · 佐證查核（3）</summary>
+
+- **For a covered wood product, does the lot description give both common and full scientific names of the species?**<br>受規範木製品的批次說明是否列明樹種俗名及完整學名？<br>Evidence · 佐證 — Species list linked to the bill of materials and lot.<br>連結物料清單及批次的樹種表。<br>`eu-eudr.wood` · Art. 9(1)(a)
+
+- **Under the standard crop route, can the lot be traced to the country, every production plot and the production dates or range?**<br>依一般作物程序，該批次是否可追溯至生產國、所有生產地塊及生產日期或期間？<br>Evidence · 佐證 — Lot genealogy, plot coordinates and harvest records including mixed inputs.<br>批次追溯表、地塊座標及含混料來源的採收紀錄。<br>`eu-eudr.plots` · Art. 9(1)(c)–(d)
+
+- **Where a risk assessment is required, did the operator establish no or negligible risk before placing or exporting the product?**<br>須評估風險時，業者是否在投放市場或出口前確認無風險或風險可忽略？<br>Evidence · 佐證 — Dated assessment, any mitigation and the residual risk decision linked to the lot.<br>附日期的評估、必要的緩解措施與該批次的剩餘風險判斷。<br>`eu-eudr.risk` · Arts. 10(1), 11(1)
+
+</details>
+
+<a name="wse-eu-eudr-amendment"></a>
+
+### [EUDR amendment](https://publications.europa.eu/resource/cellar/ce5c480c-dfa4-11f0-8439-01aa75ed71a1.0006.03/DOC_1) · Operator and trader duties and application dates
+
+**Which party must file a statement for this product, and from when?**<br>此產品由何方自何時起負責提交聲明？
+
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2025/2650<br>[`eu-eudr-amendment`](../../catalog/atlas/eu.json#L1512) · Art. 1
+
+**Limit · 界線** Article 38 as amended sets 30 December 2026 for the specified provisions, or 30 June 2027 for certain qualifying operators. Check the timber exception, revised roles and product annex.
+
+<details>
+<summary>Evidence checks · 佐證查核（4）</summary>
+
+- **When new information indicated a risk of non-compliance after market placement, did the operator immediately inform the relevant national authorities and downstream customers?**<br>產品投放市場後，若新資訊顯示違規風險，業者是否立即通知相關會員國主管機關及下游客戶？<br>Evidence · 佐證 — Discovery time, affected lots, Member States of placement and notifications to authorities and supplied downstream operators and traders.<br>發現時間、受影響批次、投放市場的會員國及對主管機關、下游業者與交易商的通知紀錄。<br>`eu-eudr-amendment.new-risk` · Art. 1(4)(b), revised Art. 4(5)
+
+- **Did the operator pass the relevant statement reference or declaration identifier to its downstream operators and traders?**<br>業者是否向其下游業者及交易商傳遞適用的聲明參考號碼或申報識別碼？<br>Evidence · 佐證 — Order-to-reference link and transmission record for each recipient.<br>訂單與識別碼對照及各收件方的傳送紀錄。<br>`eu-eudr-amendment.handoff` · Art. 1(4)(c), revised Art. 4(7)
+
+- **Did the non-SME downstream operator or trader register before the covered transaction?**<br>非中小企業的下游業者或交易商是否在受規範交易前完成登記？<br>Evidence · 佐證 — Size classification, system registration and transaction timestamps.<br>企業規模分類、系統登記及交易時間。<br>`eu-eudr-amendment.register` · Art. 1(6), revised Art. 5(2)
+
+- **Where the direct supplier is an operator, can the downstream operator or trader retrieve the supplied product’s statement reference or declaration identifier for five years?**<br>直接供應商為上游業者時，下游業者或交易商是否能在五年內調出該產品的聲明參考號碼或申報識別碼？<br>Evidence · 佐證 — Supplier role and retained lot records with the applicable identifiers.<br>供應商角色及含適用識別碼的批次留存紀錄。<br>`eu-eudr-amendment.supplier` · Art. 1(6), revised Art. 5(3)(a), (4)
+
+</details>
+
+<a name="wse-eu-customs"></a>
+
+### [Union Customs Code](https://publications.europa.eu/resource/cellar/80502785-3178-11e3-8d1c-01aa75ed71a1.0006.03/DOC_1) · Customs classification, origin and value
+
+**Can the importer substantiate the declared non-preferential origin and transaction value?**<br>進口商能否佐證申報的非優惠原產地與交易價格？
+
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) No 952/2013<br>[`eu-customs`](../../catalog/atlas/eu.json#L2755) · Arts. 33, 60, 70
+
+**Limit · 界線** Preferential treatment uses different rules. Review processing, related-party effects and implementing provisions.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **For multi-country goods, does the claimed non-preferential origin match the last substantial, economically justified processing step?**<br>跨國製造貨物所申報的非優惠原產地是否符合最後一道具經濟合理性的實質加工工序？<br>Evidence · 佐證 — Site capabilities, process flow and evidence of a new product or important manufacturing stage under applicable rules.<br>場址能力、製程流程及依適用規則認定新產品或重要製造階段的證據。<br>`eu-customs.origin` · Art. 60(2)
+
+- **For related parties using transaction value, does evidence show the relationship did not influence the price?**<br>關係人採交易價格估價時，是否有證據顯示雙方關係未影響價格？<br>Evidence · 佐證 — Sale terms and customs valuation review addressing the relationship.<br>買賣條款及考量雙方關係的海關估價審查。<br>`eu-customs.price` · Art. 70(3)(d)
+
+</details>
+
+<a name="wse-imo-solas-vgm"></a>
+
+### [SOLAS VI/2 · VGM](https://www.imo.org/en/ourwork/safety/pages/verification-of-the-gross-mass.aspx) · Verified gross mass of packed containers
+
+**Can the packed container enter the ship’s stowage plan with verified gross mass?**<br>裝貨貨櫃的總重是否已驗證，可供編製船舶積載計畫？
+
+International Maritime Organization · Guidance / 指引 · Global · IMO explanation of the SOLAS VI/2 amendments effective 1 July 2016<br>[`imo-solas-vgm`](../../catalog/atlas/integrity.json#L5) · SOLAS VI/2 summary, verification methods and loading conditions
+
+**Limit · 界線** Check vessel and route scope, national procedures and terminal contingencies. The master retains discretion to refuse loading.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the gross mass come from weighing the packed container or an approved certified calculation including tare and securing materials?**<br>總重是否來自裝貨後整櫃過磅，或依核准認證方法計入櫃重及固定材料後計算？<br>Evidence · 佐證 — Container ID, weighbridge ticket or item weights with tare, dunnage and method approval.<br>櫃號、地磅單或各項重量及櫃重、墊料與方法核准資料。<br>`imo-solas-vgm.mass` · IMO, two methods of verification under SOLAS VI/2
+
+- **Did the shipper send the documented mass to the master or representative and the terminal representative in time for stowage planning?**<br>託運人是否及時將載明總重的運送文件交給船長或其代理人及碼頭代表，供編製積載計畫？<br>Evidence · 佐證 — Shipping document and timed delivery records to both recipients.<br>運送文件及交付雙方的時間紀錄。<br>`imo-solas-vgm.handoff` · IMO, shipper’s submission for the stowage plan
+
+</details>
+
+<a name="wse-uk-nsi-acquisition"></a>
+
+### [National Security and Investment Act 2021 s.13](https://www.legislation.gov.uk/ukpga/2021/25/section/13) · Approval of notifiable acquisitions
+
+**Can this notifiable acquisition close on the proposed terms?**<br>此須申報的收購可否按擬議條件交割？
+
+UK Parliament · Law / 法規 · UK · 2021 c. 25 · provision observed 14 Dec 2026<br>[`uk-nsi-acquisition`](../../catalog/atlas/uk.json#L1257) · s.13
+
+**Limit · 界線** Separately determine whether notification is mandatory and obtain legal review of approval form, conditions and any validation. Internal approval alone cannot settle this.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Is there statutory approval for this notifiable acquisition before completion?**<br>本次須申報的收購是否在交割前已取得法定核准？<br>Evidence · 佐證 — Match the qualifying notice or order to the parties, interest and completion date.<br>比對有效通知或命令與當事人、取得權益及交割日期。<br>`uk-nsi-acquisition.approval` · s.13(1)–(2)
+
+- **If a final order applies, is completion consistent with it?**<br>適用最終命令時，交割安排是否與其一致？<br>Evidence · 佐證 — Reconcile order conditions and closing steps.<br>勾稽命令條件與交割步驟。<br>`uk-nsi-acquisition.conditions` · s.13(3)
 
 </details>
 
@@ -97,7 +224,7 @@ These questions guide investigation. No WSE evidence check is attached.<br>以�
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[CBAM simplification](#wse-eu-cbam-amendment) · [Dual-use Regulation](#wse-eu-dual-use) · [EUDR](#wse-eu-eudr) · [EUDR amendment](#wse-eu-eudr-amendment) · [Restrictive measures offences](#wse-eu-sanctions-offences) · [Union Customs Code](#wse-eu-customs) · [OFAC compliance framework](#wse-ofac-framework) · [OFAC Sanctions List Service](#wse-ofac-sanctions-lists) · [UNSC Consolidated List](#wse-unsc-consolidated) · [UFLPA](#wse-us-uflpa) · [HS 2022](#wse-wco-hs-2022) · [TBT Agreement](#wse-tbt-agreement) · [WTO Rules of Origin](#wse-wto-rules-of-origin)
+[CBAM simplification](#wse-eu-cbam-amendment) · [Dual-use Regulation](#wse-eu-dual-use) · [Restrictive measures offences](#wse-eu-sanctions-offences) · [OFAC compliance framework](#wse-ofac-framework) · [OFAC Sanctions List Service](#wse-ofac-sanctions-lists) · [UNSC Consolidated List](#wse-unsc-consolidated) · [UFLPA](#wse-us-uflpa) · [HS 2022](#wse-wco-hs-2022) · [TBT Agreement](#wse-tbt-agreement) · [WTO Rules of Origin](#wse-wto-rules-of-origin)
 
 </details>
 
@@ -107,7 +234,7 @@ These questions guide investigation. No WSE evidence check is attached.<br>以�
 
 **How does the annual mass threshold apply to this importer’s combined shipments?**<br>此進口商全年合計進口量如何適用重量門檻？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2025/2083<br>[`eu-cbam-amendment`](../../catalog/atlas/eu.json#L1316) · Art. 1 and Annex
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2025/2083<br>[`eu-cbam-amendment`](../../catalog/atlas/eu.json#L1440) · Art. 1 and Annex
 
 **Limit · 界線** Check exclusions including electricity and hydrogen, relevant year and current threshold before claiming an exemption.
 
@@ -117,29 +244,9 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 **Has the exporter documented the applicable classification and authorisation decision?**<br>出口商是否記錄適用的分類與許可判斷？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2021/821<br>[`eu-dual-use`](../../catalog/atlas/eu.json#L2192) · Art. 3 and Annex I
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2021/821<br>[`eu-dual-use`](../../catalog/atlas/eu.json#L2738) · Art. 3 and Annex I
 
 **Limit · 界線** Use the current control list, national measures and destination review. Unlisted items may still require authorisation.
-
-<a name="wse-eu-eudr"></a>
-
-### [EUDR](https://publications.europa.eu/resource/cellar/d80446fe-0660-11ee-b12e-01aa75ed71a1.0006.03/DOC_1) · Deforestation-free commodities and products
-
-**Can the operator trace each covered lot to the production plots and assess deforestation risk?**<br>業者能否將受規範批次追溯至生產地塊並評估毀林風險？
-
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2023/1115<br>[`eu-eudr`](../../catalog/atlas/eu.json#L1333) · Arts. 3, 9–11 and Annex I
-
-**Limit · 界線** Base instrument. Check 2025/2650, product classification, role, origin, risk category and application date.
-
-<a name="wse-eu-eudr-amendment"></a>
-
-### [EUDR amendment](https://publications.europa.eu/resource/cellar/ce5c480c-dfa4-11f0-8439-01aa75ed71a1.0006.03/DOC_1) · Operator and trader duties and application dates
-
-**Which party must file a statement for this product, and from when?**<br>此產品由何方自何時起負責提交聲明？
-
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2025/2650<br>[`eu-eudr-amendment`](../../catalog/atlas/eu.json#L1350) · Art. 1
-
-**Limit · 界線** Article 38 as amended sets 30 December 2026 for the specified provisions, or 30 June 2027 for certain qualifying operators. Check the timber exception, revised roles and product annex.
 
 <a name="wse-eu-sanctions-offences"></a>
 
@@ -147,19 +254,9 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 **Which national offences may apply to a suspected breach of EU restrictive measures?**<br>涉嫌違反歐盟限制措施時，可能適用哪些國內刑事規定？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2024/1226<br>[`eu-sanctions-offences`](../../catalog/atlas/eu.json#L2243) · Art. 3
+European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2024/1226<br>[`eu-sanctions-offences`](../../catalog/atlas/eu.json#L2815) · Art. 3
 
 **Limit · 界線** Review the underlying sanctions instrument and national transposition. This source contains no live restricted-party list.
-
-<a name="wse-eu-customs"></a>
-
-### [Union Customs Code](https://publications.europa.eu/resource/cellar/80502785-3178-11e3-8d1c-01aa75ed71a1.0006.03/DOC_1) · Customs classification, origin and value
-
-**Can the importer substantiate the declared non-preferential origin and transaction value?**<br>進口商能否佐證申報的非優惠原產地與交易價格？
-
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) No 952/2013<br>[`eu-customs`](../../catalog/atlas/eu.json#L2209) · Arts. 33, 60, 70
-
-**Limit · 界線** Preferential treatment uses different rules. Review processing, related-party effects and implementing provisions.
 
 <a name="wse-ofac-framework"></a>
 

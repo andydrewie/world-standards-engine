@@ -4,6 +4,10 @@ Pick a decision, its operating site and the date of the proposed action. Use the
 
 先指定決策、場址與預定行動日，再從[目錄](README.md)選擇須確認的版本。每筆資料列出依據類別、出處與限制。選擇問題後，由審查者確認適用性與佐證，留下姓名或角色、依據、日期與適用版本。
 
+**Start with a task** in the [offline browser](WSE.html). Try checking a supplier certificate or tracing an EU mineral import. A task narrows the list across domains. You still decide what to include. The [supplier example](supplier.md) follows an issuer’s withdrawal through the review.
+
+在[離線瀏覽器](WSE.html)選擇任務，例如核對供應商證書或追溯歐盟進口礦產。任務可跨領域篩選清單，實際納入的來源仍由你決定。[供應商案例](supplier.md)示範發證機構撤回附表後，哪些項目必須重審。
+
 ## See a change · 看一次變更
 
 Follow [local setup](../../README.md#run-the-engine) and run these commands in the repository root. The first call builds Lean and installs Python dependencies. Later reviews can run offline. Only open public source links when permitted.
@@ -62,7 +66,15 @@ Replace the example values with the exact entity identifier, site or defined per
 
 Open the UTF-8 CSV as text columns. Leave the fixed cells and all rows intact. For a row you can judge, fill **State, Recorded, Reviewer, Reference**. Use an ISO date such as `2026-12-14` and include a precise document version and locator in Reference. Unanswered rows stay blank. A scope row asks about applicability. An evidence row asks whether the requested support exists. A negative scope judgment needs an actual rationale. Use `unknown` for insufficient information. `conflict` and `withdrawn` are explicit states. Keep the original packet and completed worksheet.
 
-以 UTF-8 開啟 CSV，各欄設為文字，保留所有列與固定欄位。填寫判定、紀錄日期、審查者及文件版本與定位。無法判定時整列的四個輸入欄留白。適用性與佐證分開填寫。不適用須有明確理由。`yes` 代表肯定，`no` 代表否定，`unknown` 代表無法確認，`conflict` 代表衝突，`withdrawn` 代表撤回。保存原始案件與填妥的表格。
+以 UTF-8 開啟 CSV，各欄設為文字，保留所有列與固定欄位。填寫判定、紀錄日期、審查者及文件版本與定位。未填答時整列的輸入欄留白。適用性與佐證分開填寫。不適用須有明確理由。`yes` 代表肯定，`no` 代表否定，`unknown` 代表無法確認，`conflict` 代表衝突，`withdrawn` 代表撤回。保存原始案件與填妥的表格。
+
+**Which site does the evidence name?** On evidence rows, a blank `EvidenceEntity`, `EvidenceSite` or `EvidencePeriod` means you are recording the judgment for the matching proposal field. Fill in any differing values exactly. If you cannot establish the match, record `unknown`. WSE does not read identity or dates from free text in Reference. Scope rows always refer to the proposal. Prior worksheets retain their original matching-context interpretation. Generate a fresh sheet to record differences.
+
+**佐證指的是哪個場址？** 佐證列的 `EvidenceEntity`、`EvidenceSite` 或 `EvidencePeriod` 留白表示對提案所列的主體、場址或期間作出判定。若不同，請如實填入。無法確認時請填 `unknown`。系統不會從 Reference 自動判讀身分或日期。適用性列一律以提案為準。舊表沿用原先的提案範圍，需要記錄差異時請產生新表。
+
+Use one packet per certificate and version. Include its identifier and revision in `--proposal` and cite them in evidence references. Reviewers must check that the references concern the same candidate. See [the supplier example](supplier.md) for the CLI equivalents.
+
+每張證書、每個版本分開建案。請把證書編號和版本寫入 `--proposal` 及佐證出處。審查人員須確認出處均對應同一張證書。命令列用法見[供應商案例](supplier.md)。
 
 ~~~sh
 ./scripts/review --atlas import-sheet draft.json questions.csv > reviewed.json

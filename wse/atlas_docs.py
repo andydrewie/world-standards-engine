@@ -154,13 +154,44 @@ def _domain(domain, sources, rules, paths):
     return lines + [f"[All topics · 全部領域](README.md) · {USAGE} · [Coverage · 涵蓋範圍](../../COVERAGE.md)", ""]
 
 
+def _tasks(sources):
+    from .atlas_browser import TASKS
+    lines = [
+        NOTE, "", "# Start with a decision · 從決策開始", "",
+        "Pick a task. Follow a source to check the edition, limits and evidence to request. "
+        "A task suggests questions. Review the contract, jurisdiction and effective date before applying them.<br>"
+        "選擇任務後，點選來源檢視版本、界線及應備佐證。任務只提供選查方向，適用性須依合約、司法管轄區及生效日確認。", "",
+        f"[All topics · 全部領域](README.md) · [Offline browser · 離線瀏覽器](WSE.html) · {USAGE}", "",
+    ]
+    for key, task in TASKS.items():
+        lines.append(f"- [{' · '.join(task['label'])}](#task-{key})")
+    for key, task in TASKS.items():
+        lines.extend(["", f'<a name="task-{key}"></a>', "", f"## {' · '.join(task['label'])}", "",
+                      "<br>".join(task["question"]), ""])
+        url = f"https://andydrewie.github.io/world-standards-engine/standards/?task={key}"
+        lines.extend([f"[Explore sources]({url}) · [查找來源]({url}&lang=zh-Hant)", ""])
+        for sid in task["ids"]:
+            record = sources[sid]
+            n = len(record.get("checks", []))
+            mode = f"{n} {'question' if n == 1 else 'questions'} · {n} 項查核" if n else "Reference only · 僅供查閱"
+            lines.extend([f'- [{text(record["name"])}]({record["domain"]}.md#wse-{sid}) · {mode}<br>'
+                          + "<br>".join(map(text, record["question"])), ""])
+        if key == "certificate":
+            lines.extend(["[Replay a site withdrawal · 重現廠址佐證撤回](supplier.md)", ""])
+        lines.extend(["<details>", "<summary>Source flags for the CLI · 命令列來源參數</summary>", "",
+                      "Keep only the sources you need for [a new packet](usage.md).<br>建立新案件時請只保留需要的來源。", "",
+                      "~~~", " ".join("--source " + sid for sid in task["ids"]), "~~~", "", "</details>"])
+    return lines + [""]
+
+
 def _index(data, grouped, catalog_by_id):
     sources = [s for group in grouped.values() for s in group]
     covered = sum(bool(s.get("checks")) for s in sources)
     checks = sum(len(s.get("checks", [])) for s in sources)
     total = len(sources)
     rules = len(data["rules"])
-    featured = ["gri-102", "ifrs-s1", "ifrs-s2", "ias-16", "eu-gdpr", "eu-ai-act", "apple-supplier-v5"]
+    featured = ["gri-102", "ifrs-s1", "ifrs-s2", "ias-16", "eu-gdpr", "eu-ai-act", "apple-supplier-v5",
+                "uk-gdpr-44a", "uk-procurement-73", "eu-nis2", "iaf-certsearch-scope", "eu-conflict-minerals"]
     quick_links = []
     for sid in featured:
         source = catalog_by_id[sid]
@@ -170,7 +201,7 @@ def _index(data, grouped, catalog_by_id):
         "**What evidence would change your decision?** Choose a topic, find the relevant source, "
         "then open its evidence checks to see what to collect.<br>"
         "**哪一項佐證會改變決策？** 依領域找到相關來源，展開查核項目，查看需要哪些資料。", "",
-        f"[Offline browser · 離線瀏覽器](WSE.html) · {USAGE} · [Source files · 原始資料](../../catalog/atlas/) · {RIGHTS}", "",
+        f"[Choose a task · 選擇任務](tasks.md) · [Search · 搜尋](https://andydrewie.github.io/world-standards-engine/standards/) · [Offline · 離線](WSE.html?raw=true) · {USAGE} · [Supplier review · 供應商審查](supplier.md) · [Source files · 原始資料](../../catalog/atlas/) · {RIGHTS}", "",
         "**Jump to · 快速查找**  " + " · ".join(quick_links), "",
         f"**{total} sources** · {covered} with {checks} evidence checks · {total-covered} reference only<br>"
         f"**{total} 項來源** · {covered} 項共含 {checks} 個佐證查核項目 · {total-covered} 項僅供查閱", "",
@@ -206,7 +237,7 @@ def pages():
     grouped = {did: [] for did in data["domains"]}
     for s in sorted(sources.values(), key=_sort_key):
         grouped[s["domain"]].append(s)
-    result = {"README.md": _index(data, grouped, sources)}
+    result = {"README.md": _index(data, grouped, sources), "tasks.md": _tasks(sources)}
     for did, domain in data["domains"].items():
         result[did + ".md"] = _domain(domain, grouped[did], registered[did], paths)
     return {name: "\n".join(lines) for name, lines in result.items()}

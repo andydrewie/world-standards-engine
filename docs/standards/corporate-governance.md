@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（15）](#checks) · [Reference only · 僅供查閱（30）](#references) · [Registered rules · 已登錄規則（17）](#rules)
+[Evidence checks · 可查核來源（22）](#checks) · [Reference only · 僅供查閱（30）](#references) · [Registered rules · 已登錄規則（17）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[GRI 1](#wse-gri-1) · [GRI 2](#wse-gri-2) · [GRI 3](#wse-gri-3) · [GRI 204](#wse-gri-204) · [GRI 205](#wse-gri-205) · [Exchange Act Rule 13a-15](#wse-sec-13a-15) · [Regulation FD](#wse-sec-reg-fd) · [Regulation S-K Item 404](#wse-sec-sk-404) · [JPX corporate governance code](#wse-market-jp-cg) · [Bribery Act 2010](#wse-uk-bribery-act) · [SOX §302](#wse-sox-302) · [SOX §906](#wse-sox-906) · [Internal policy P01](#wse-wse-mandatory-conditions) · [Internal policy P02](#wse-wse-budget-authority) · [Preference C03](#wse-wse-public-trust)
+[GRI 1](#wse-gri-1) · [GRI 2](#wse-gri-2) · [GRI 3](#wse-gri-3) · [GRI 204](#wse-gri-204) · [GRI 205](#wse-gri-205) · [Exchange Act Rule 13a-15](#wse-sec-13a-15) · [Regulation FD](#wse-sec-reg-fd) · [Regulation S-K Item 404](#wse-sec-sk-404) · [JPX corporate governance code](#wse-market-jp-cg) · [Bribery Act 2010](#wse-uk-bribery-act) · [Companies Act 2006 §172](#wse-uk-ca-172) · [Companies Act 2006 §174](#wse-uk-ca-174) · [Companies Act 2006 §177](#wse-uk-ca-177) · [Companies Act 2006 §248](#wse-uk-ca-248) · [Companies Act 2006 §414C](#wse-uk-ca-414c) · [Companies Act 2006 §414CZA](#wse-uk-ca-414cza) · [Companies Act 2006 §414D](#wse-uk-ca-414d) · [SOX §302](#wse-sox-302) · [SOX §906](#wse-sox-906) · [Internal policy P01](#wse-wse-mandatory-conditions) · [Internal policy P02](#wse-wse-budget-authority) · [Preference C03](#wse-wse-public-trust)
 
 </details>
 
@@ -199,6 +199,145 @@ UK Parliament · Law / 法規 · UK · 2010 Act, section observed 14 December 20
 
 </details>
 
+<a name="wse-uk-ca-172"></a>
+
+### [Companies Act 2006 §172](https://www.legislation.gov.uk/ukpga/2006/46/section/172) · Long-term consequences and business conduct
+
+**Which consequences did directors consider before committing the company?**<br>董事在公司作出承諾前考量了哪些後果？
+
+UK Parliament · Law / 法規 · UK · 2006 c. 46 · provision observed 14 Dec 2026<br>[`uk-ca-172`](../../catalog/atlas/uk.json#L5) · Section 172
+
+**Limit · 界線** Consider the good-faith duty as a whole, company purposes and potential creditor duties. The evidence examples are illustrative. A list of factors or expected goodwill cannot settle the duty.
+
+<details>
+<summary>Evidence checks · 佐證查核（6）</summary>
+
+- **Did the director consider likely long-term consequences of this choice?**<br>董事是否考量此選擇可能帶來的長期後果？<br>Evidence · 佐證 — Compare the decision record with long-term obligations and exit scenarios.<br>對照決策紀錄、長期義務與退場情境。<br>`uk-ca-172.long-term` · s.172(1)(a)
+
+- **Did the director consider employee interests?**<br>董事是否考量員工利益？<br>Evidence · 佐證 — Identify the effects on staffing and conditions considered in the decision.<br>指出決策所考量的人力配置與工作條件影響。<br>`uk-ca-172.employees` · s.172(1)(b)
+
+- **Did the director consider the need to foster trading relationships?**<br>董事是否考量維繫商業關係的需要？<br>Evidence · 佐證 — Locate consideration of supplier, customer and other relationships affected by the change.<br>查明董事如何考量變更所影響的供應商、客戶與其他關係。<br>`uk-ca-172.relationships` · s.172(1)(c)
+
+- **Did the director consider how operations affect the community and environment?**<br>董事是否考量營運對社區及環境的影響？<br>Evidence · 佐證 — Trace the community and environmental impact analysis into deliberations.<br>追溯社區及環境影響分析如何納入審議。<br>`uk-ca-172.impact` · s.172(1)(d)
+
+- **Did the director consider the value of maintaining a reputation for high standards of business conduct?**<br>董事是否考量維護良好商業操守聲譽的價值？<br>Evidence · 佐證 — Identify the conduct at stake and the reputational implications actually considered.<br>指出涉及哪些行為，以及董事實際考量的聲譽影響。<br>`uk-ca-172.reputation` · s.172(1)(e)
+
+- **Did the director consider fairness between company members?**<br>董事是否考量如何公平對待公司各成員？<br>Evidence · 佐證 — Show the distribution of burdens and benefits considered across members.<br>說明董事如何考量各成員的負擔與利益分配。<br>`uk-ca-172.members` · s.172(1)(f)
+
+</details>
+
+<a name="wse-uk-ca-174"></a>
+
+### [Companies Act 2006 §174](https://www.legislation.gov.uk/ukpga/2006/46/section/174) · Director care, skill and diligence
+
+**What level of scrutiny is reasonable for this director’s role and experience?**<br>考量董事職責及經驗，何種審查程度才屬合理？
+
+UK Parliament · Law / 法規 · UK · 2006 c. 46 · provision observed 14 Dec 2026<br>[`uk-ca-174`](../../catalog/atlas/uk.json#L1615) · Section 174
+
+**Limit · 界線** Judgement for the relevant facts. Questions about a record are evidence prompts only.
+
+<details>
+<summary>Evidence checks · 佐證查核（1）</summary>
+
+- **Does the review consider both the expected expertise for the functions and the director’s actual expertise?**<br>審查是否兼顧職責所需專業與該董事實際具備的專業？<br>Evidence · 佐證 — Compare responsibilities, relevant experience, challenges raised and responses.<br>比對職責、相關經驗、所提質疑及回應。<br>`uk-ca-174.diligence` · s.174(1)–(2)
+
+</details>
+
+<a name="wse-uk-ca-177"></a>
+
+### [Companies Act 2006 §177](https://www.legislation.gov.uk/ukpga/2006/46/section/177) · Director interest in a proposed transaction
+
+**Did the director disclose the interest before the company entered the transaction?**<br>公司締約前，董事是否已揭露利害關係？
+
+UK Parliament · Law / 法規 · UK · 2006 c. 46 · provision observed 14 Dec 2026<br>[`uk-ca-177`](../../catalog/atlas/uk.json#L359) · Section 177
+
+**Limit · 界線** Determine awareness, exceptions under subsections (5)–(6) and any valid general notice. A declaration does not confer transactional authority.
+
+<details>
+<summary>Evidence checks · 佐證查核（3）</summary>
+
+- **Did the other directors receive a declaration of the nature and extent of the interest?**<br>其他董事是否收到說明利害關係性質及程度的聲明？<br>Evidence · 佐證 — Review the applicable declaration, meeting record or notice.<br>核閱相關聲明、議事紀錄或通知。<br>`uk-ca-177.interest` · s.177(1)
+
+- **Was the required declaration made before entering the transaction?**<br>應提出的聲明是否在締約前作出？<br>Evidence · 佐證 — Compare the declaration date and time with transaction execution.<br>比對聲明與締約的日期和時間。<br>`uk-ca-177.date` · s.177(4)
+
+- **Was a further declaration made when the original proved inaccurate or incomplete?**<br>原聲明有誤或不完整時，是否另行聲明？<br>Evidence · 佐證 — Pair the original and revised disclosures with the information that changed.<br>對照原聲明、修訂聲明與異動資訊。<br>`uk-ca-177.correction` · s.177(3)
+
+</details>
+
+<a name="wse-uk-ca-248"></a>
+
+### [Companies Act 2006 §248](https://www.legislation.gov.uk/ukpga/2006/46/section/248) · Record of board proceedings
+
+**Can the company recover the original record of the board meeting?**<br>公司能否調出董事會原始議事紀錄？
+
+UK Parliament · Law / 法規 · UK · 2006 c. 46 · provision observed 14 Dec 2026<br>[`uk-ca-248`](../../catalog/atlas/uk.json#L1646) · Section 248
+
+**Limit · 界線** Minutes capture proceedings. Verify authority, attendance, voting and any separate statutory records independently.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Were all proceedings at the directors’ meeting minuted?**<br>董事會各項議事過程是否均有紀錄？<br>Evidence · 佐證 — Compare the meeting register with the complete minutes.<br>核對會議清冊與完整議事紀錄。<br>`uk-ca-248.minutes` · s.248(1)
+
+- **Are the records kept for at least ten years from the meeting date?**<br>是否自會議日起至少保存紀錄十年？<br>Evidence · 佐證 — Check the meeting date, archive entry and earliest permitted disposal.<br>核對會議日期、歸檔紀錄及最早准予銷毀日期。<br>`uk-ca-248.retention` · s.248(2)
+
+</details>
+
+<a name="wse-uk-ca-414c"></a>
+
+### [Companies Act 2006 §414C](https://www.legislation.gov.uk/ukpga/2006/46/section/414C) · Strategic report and principal risks
+
+**Can members see how the business performed and what could change the outlook?**<br>成員能否了解營運表現與可能改變前景的因素？
+
+UK Parliament · Law / 法規 · UK · 2006 c. 46 · provision observed 14 Dec 2026<br>[`uk-ca-414c`](../../catalog/atlas/uk.json#L1572) · Section 414C
+
+**Limit · 界線** Confirm duty to prepare, applicable reporting perimeter and size-specific requirements.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the business review give a balanced and comprehensive analysis of performance, development and year-end position?**<br>業務回顧是否均衡且全面地分析表現、發展及年底狀況？<br>Evidence · 佐證 — Compare the draft with the period results, adverse developments and year-end records.<br>將草稿與當期業績、不利變化及年度結束時的紀錄比對。<br>`uk-ca-414c.review` · s.414C(2)(a), (3)
+
+- **Does the report describe principal risks and uncertainties?**<br>報告是否描述主要風險與不確定性？<br>Evidence · 佐證 — Compare the dated risk assessment with the published narrative.<br>比對附日期的風險評估與公開敘述。<br>`uk-ca-414c.risks` · s.414C(2)(b)
+
+</details>
+
+<a name="wse-uk-ca-414cza"></a>
+
+### [Companies Act 2006 §414CZA](https://www.legislation.gov.uk/ukpga/2006/46/section/414CZA) · Strategic reporting on director deliberations
+
+**How does the annual report reflect the decisions taken during the year?**<br>年度報告如何反映當年所作的決策？
+
+UK Parliament · Law / 法規 · UK · 2006 c. 46 · provision observed 14 Dec 2026<br>[`uk-ca-414cza`](../../catalog/atlas/uk.json#L96) · Section 414CZA
+
+**Limit · 界線** Check strategic report applicability and exemptions, including the medium-sized qualification in subsection (2). Disclosure is separate from conduct.
+
+<details>
+<summary>Evidence checks · 佐證查核（1）</summary>
+
+- **Does the strategic report describe how directors considered the six matters in section 172(1)(a)–(f)?**<br>策略報告是否說明董事如何考量第 172 條第 1 項 a 至 f 款的六項事項？<br>Evidence · 佐證 — Map the statement in the relevant financial year to the six matters.<br>核對該會計年度聲明如何涵蓋六項事項。<br>`uk-ca-414cza.statement` · s.414CZA(1)
+
+</details>
+
+<a name="wse-uk-ca-414d"></a>
+
+### [Companies Act 2006 §414D](https://www.legislation.gov.uk/ukpga/2006/46/section/414D) · Strategic report approval
+
+**Can the team identify the approved version of the strategic report?**<br>團隊能否確認策略報告的核准版本？
+
+UK Parliament · Law / 法規 · UK · 2006 c. 46 · provision observed 14 Dec 2026<br>[`uk-ca-414d`](../../catalog/atlas/uk.json#L206) · Section 414D
+
+**Limit · 界線** Review strategic report scope independently from financial statements and other approvals.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Did the board approve this strategic report?**<br>董事會是否核准此策略報告？<br>Evidence · 佐證 — Locate a board resolution identifying the report version.<br>查找指明報告版本的董事會決議。<br>`uk-ca-414d.board` · s.414D(1)
+
+- **Did a director or the company secretary sign on behalf of the board?**<br>是否由董事或公司秘書代表董事會簽署？<br>Evidence · 佐證 — Compare the name and role on the signature page to the office held.<br>核對簽署頁的姓名、職稱與實際職務。<br>`uk-ca-414d.signature` · s.414D(1)
+
+</details>
+
 <a name="wse-sox-302"></a>
 
 ### [SOX §302](https://www.govinfo.gov/content/pkg/COMPS-1883/pdf/COMPS-1883.pdf) · Sarbanes-Oxley officer certifications
@@ -339,7 +478,7 @@ COSO · Framework / 架構 · Global · 2013<br>[`coso-icif`](../../catalog/atla
 
 **What supports the issuer’s disclosure timing and insider list?**<br>哪些資料支持發行人的揭露時點與內部人名單？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) No 596/2014<br>[`eu-mar`](../../catalog/atlas/eu.json#L2417) · Arts. 17–18
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) No 596/2014<br>[`eu-mar`](../../catalog/atlas/eu.json#L2989) · Arts. 17–18
 
 **Limit · 界線** Check trading venue, amended provisions, delay conditions and the competent authority’s requirements.
 
@@ -349,7 +488,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 **Are protected reports assigned to an appropriate internal channel and followed up?**<br>受保護的通報是否交由適當內部管道受理並追蹤？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2019/1937<br>[`eu-whistleblowing`](../../catalog/atlas/eu.json#L2332) · Arts. 8–9
+European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2019/1937<br>[`eu-whistleblowing`](../../catalog/atlas/eu.json#L2904) · Arts. 8–9
 
 **Limit · 界線** Check covered subject matter, entity size, sector-specific channels and national extensions.
 

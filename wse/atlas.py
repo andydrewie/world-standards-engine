@@ -159,12 +159,27 @@ def binding(ctx, src, key, lane):
     return {**{k: ctx[k] for k in ("entity", "site", "period")}, "scope": digest(canonical(scope))}
 
 
-def record(packet, directory, *, key, lane, state, recorded, ref, reviewer):
+def assertion_binding(ctx, src, key, lane, *, evidence_entity=None,
+                      evidence_site=None, evidence_period=None):
+    """Preserve what the reviewer says the source covers, independently of the target."""
+    result = binding(ctx, src, key, lane)
+    for field, value in (("entity", evidence_entity), ("site", evidence_site),
+                         ("period", evidence_period)):
+        if value is not None:
+            require(lane == "evidence", "Evidence context belongs on an evidence row")
+            result[field] = value
+    return result
+
+
+def record(packet, directory, *, key, lane, state, recorded, ref, reviewer,
+           evidence_entity=None, evidence_site=None, evidence_period=None):
     sources = validate(packet, directory)
     require(key in review_checks(sources), "Choose a selected source.check ID")
     src = sources[key.partition(".")[0]]
     row = dict(key=key, lane=lane, state=state, recorded=recorded, ref=ref, reviewer=reviewer,
-               **binding(packet["context"], src, key, lane))
+               **assertion_binding(packet["context"], src, key, lane,
+                                   evidence_entity=evidence_entity, evidence_site=evidence_site,
+                                   evidence_period=evidence_period))
     result = {**packet, "records": [*packet["records"], row]}
     validate(result, directory)
     return deepcopy(result)
@@ -279,6 +294,8 @@ def dispatch(argv):
     p.add_argument("packet")
     for key in ("key", "recorded", "ref", "reviewer"):
         p.add_argument("--" + key, required=True)
+    for field in ("entity", "site", "period"):
+        p.add_argument("--evidence-" + field, help=f"Actual {field} covered by the evidence if different")
     p.add_argument("--lane", choices=["scope", "evidence"], required=True)
     p.add_argument("--state", choices=STATES, required=True)
     p = commands.add_parser("assess", help="Run the evidence and rule evaluators")

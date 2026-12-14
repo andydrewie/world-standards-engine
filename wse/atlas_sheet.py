@@ -3,12 +3,13 @@
 import csv
 from pathlib import Path
 
-from .atlas import binding, review_checks, require, validate
+from .atlas import assertion_binding, review_checks, require, validate
 from .records import canonical, digest
 
 FIXED = ("Source", "Kind", "Key", "Lane", "Question", "Evidence", "Locator", "Edition", "URL",
          "Proposal", "Entity", "Site", "Period", "Action", "Packet")
-INPUTS = ("State", "Recorded", "Reviewer", "Reference")
+ORIGINAL = ("State", "Recorded", "Reviewer", "Reference")
+INPUTS = ORIGINAL + ("EvidenceEntity", "EvidenceSite", "EvidencePeriod")
 HEADERS = INPUTS + FIXED
 
 
@@ -17,9 +18,11 @@ def safe(value):
     return "'" + value if value.lstrip().startswith(("=", "+", "-", "@")) else value
 
 
-def rows(packet, directory, zh):
+def rows(packet, directory, zh, legacy=False):
     sources = validate(packet, directory)
-    stamp = digest(canonical(packet))
+    # Bind the layout too. Dropping the new evidence columns must never silently
+    # reassign a mismatched document to the target through the legacy reader.
+    stamp = digest(canonical(packet if legacy else ["worksheet/2", packet]))
     ctx = packet["context"]
     for key, question in review_checks(sources).items():
         src = sources[key.partition(".")[0]]
@@ -51,28 +54,38 @@ def worksheet(packet, directory, language, output):
 
 
 def apply_sheet(packet, directory, path):
-    by_language = []
-    for zh in (False, True):
-        by_language.append({(r[2], r[3]): r for r in rows(packet, directory, zh)})
-    expected, seen, additions = set(by_language[0]), set(), []
     with Path(path).open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.reader(stream, strict=True)
-        require(next(reader, None) == list(HEADERS), "Worksheet headers changed")
-        for i, row in enumerate(reader, 2):
-            require(len(row) == len(HEADERS), f"Invalid worksheet row {i}")
-            fixed = row[len(INPUTS):]
-            key, lane = fixed[2:4]
-            pair = (key, lane)
-            require(pair not in seen and pair in expected, f"Duplicate or unknown row {i}")
-            seen.add(pair)
-            require(any(fixed == group[pair] for group in by_language),
-                    f"Row {i} changed or belongs to a different packet. Start with a fresh sheet.")
-            state, recorded, reviewer, ref = row[:len(INPUTS)]
-            if any((state, recorded, reviewer, ref)):
-                source = directory[key.partition(".")[0]]
-                additions.append(dict(key=key, lane=lane, state=state, recorded=recorded,
-                                      reviewer=reviewer, ref=ref,
-                                      **binding(packet["context"], source, key, lane)))
+        header = tuple(next(reader, []))
+        require(header in (HEADERS, ORIGINAL + FIXED), "Worksheet headers changed")
+        return _apply_rows(packet, directory, reader, header)
+
+
+def _apply_rows(packet, directory, reader, header):
+    legacy = header != HEADERS
+    offset = len(ORIGINAL if legacy else INPUTS)
+    by_language = []
+    for zh in (False, True):
+        by_language.append({(r[2], r[3]): r for r in rows(packet, directory, zh, legacy)})
+    expected, seen, additions = set(by_language[0]), set(), []
+    for i, row in enumerate(reader, 2):
+        require(len(row) == len(header), f"Invalid worksheet row {i}")
+        fixed = row[offset:]
+        key, lane = fixed[2:4]
+        pair = (key, lane)
+        require(pair not in seen and pair in expected, f"Duplicate or unknown row {i}")
+        seen.add(pair)
+        require(any(fixed == group[pair] for group in by_language),
+                f"Row {i} changed or belongs to a different packet. Start with a fresh sheet.")
+        if any(row[:offset]):
+            state, recorded, reviewer, ref = row[:len(ORIGINAL)]
+            entity, site, period = [""] * 3 if legacy else row[len(ORIGINAL):offset]
+            source = directory[key.partition(".")[0]]
+            context = assertion_binding(packet["context"], source, key, lane,
+                                        evidence_entity=entity or None,
+                                        evidence_site=site or None, evidence_period=period or None)
+            additions.append(dict(key=key, lane=lane, state=state, recorded=recorded,
+                                  reviewer=reviewer, ref=ref, **context))
     require(seen == expected and additions, "Restore missing rows or enter at least one complete record")
     result = {**packet, "records": [*packet["records"], *additions]}
     validate(result, directory)

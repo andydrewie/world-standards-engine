@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（17）](#checks) · [Reference only · 僅供查閱（82）](#references) · [Registered rules · 已登錄規則（13）](#rules)
+[Evidence checks · 可查核來源（22）](#checks) · [Reference only · 僅供查閱（82）](#references) · [Registered rules · 已登錄規則（13）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,32 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[ISSA 5000](#wse-issa-5000) · [ISO 14064-3](#wse-iso-14064-3-2019) · [ISO/IEC 17050-1](#wse-iso-iec-17050-1-2004) · [PCAOB AS 1105](#wse-pcaob-as-1105) · [PCAOB AS 1215](#wse-pcaob-as-1215) · [PCAOB AS 1301](#wse-pcaob-as-1301) · [PCAOB AS 2110](#wse-pcaob-as-2110) · [PCAOB AS 2310](#wse-pcaob-as-2310) · [PCAOB AS 2410](#wse-pcaob-as-2410) · [PCAOB AS 3101](#wse-pcaob-as-3101) · [Regulation S-K Item 308](#wse-sec-sk-308) · [Regulation S-X Rule 2-01](#wse-sec-sx-2-01) · [SGX Mainboard 711B](#wse-market-sgx-711b) · [TWSE and TPEx FL100318](#wse-market-tw-assurance) · [SOX §404](#wse-sox-404) · [Internal policy P05](#wse-wse-public-claims) · [Internal policy P09](#wse-wse-evidence-changes)
+[SOC 2 · report scope](#wse-soc-2-examination) · [ISSA 5000](#wse-issa-5000) · [ISO 14064-3](#wse-iso-14064-3-2019) · [ISO/IEC 17050-1](#wse-iso-iec-17050-1-2004) · [PCAOB AS 1105](#wse-pcaob-as-1105) · [PCAOB AS 1215](#wse-pcaob-as-1215) · [PCAOB AS 1301](#wse-pcaob-as-1301) · [PCAOB AS 2110](#wse-pcaob-as-2110) · [PCAOB AS 2310](#wse-pcaob-as-2310) · [PCAOB AS 2410](#wse-pcaob-as-2410) · [PCAOB AS 3101](#wse-pcaob-as-3101) · [Regulation S-K Item 308](#wse-sec-sk-308) · [Regulation S-X Rule 2-01](#wse-sec-sx-2-01) · [SGX Mainboard 711B](#wse-market-sgx-711b) · [TWSE and TPEx FL100318](#wse-market-tw-assurance) · [Companies Act 2006 §475](#wse-uk-ca-475) · [Companies Act 2006 §495](#wse-uk-ca-495) · [Companies Act 2006 §496](#wse-uk-ca-496) · [Companies Act 2006 §498](#wse-uk-ca-498) · [SOX §404](#wse-sox-404) · [Internal policy P05](#wse-wse-public-claims) · [Internal policy P09](#wse-wse-evidence-changes)
+
+</details>
+
+<a name="wse-soc-2-examination"></a>
+
+### [SOC 2 · report scope](https://www.aicpa-cima.com/cpe-learning/publication/soc-2-reporting-on-an-examination-of-controls-at-a-service-organization-relevant-to-security-availability-processing-integrity-confidentiality-or-privacy) · Service organization examination evidence
+
+**Does the SOC 2 examination address the service and control claim being relied on?**<br>SOC 2 查核是否涵蓋本案倚賴的服務與控制聲明？
+
+AICPA · Guidance / 指引 · United States · AAGSOP22E · public description of 2022-10-15 update<br>[`soc-2-examination`](../../catalog/atlas/certification.json#L476) · Product Details · SOC 2 examinations, systems and controls. Companion AICPA Report Walkthrough outline · Key Topics
+
+**Limit · 界線** SOC 2 is an examination report. The public guide description and course outline supply context only. Obtain authorized access to the report. An as-of design opinion cannot establish operating effectiveness over a period.
+
+<details>
+<summary>Evidence checks · 佐證查核（5）</summary>
+
+- **Is the contracted service within the system described in the report?**<br>契約服務是否落在報告所述的系統範圍內？<br>Evidence · 佐證 — Authorized system description, service order and disposition of relevant outsourced functions.<br>獲准檢視的系統說明、服務訂單及相關轉委外作業的處理方式。<br>`soc-2-examination.system` · Product Details · service organization and its system
+
+- **Does the report actually include the requested trust services categories?**<br>報告是否確實涵蓋指定的信賴服務類別？<br>Evidence · 佐證 — Buyer criteria and the categories identified in the practitioner’s opinion, such as availability or privacy.<br>買方條件及會計師意見所列類別，例如可用性或隱私。<br>`soc-2-examination.categories` · Product Details · examination categories
+
+- **Does the evidence cover controls on which the service depends at the subservice organization?**<br>服務所依賴的次受託機構控制措施是否有證據支持？<br>Evidence · 佐證 — Report boundary and separate evidence for any relied-on controls excluded under the carve-out method.<br>報告範圍及採排除法時，另行取得的相關控制證據。<br>`soc-2-examination.subservice` · AICPA SOC 2 Report Walkthrough · Key Topics, inclusive and carve-out methods
+
+- **Has the customer implemented the complementary controls assumed by the report?**<br>客戶是否已落實報告所假設的使用者機構互補性控制？<br>Evidence · 佐證 — Relevant complementary user entity controls mapped to customer owners and evidence of operation.<br>將適用的使用者機構互補性控制對應至客戶端負責人及執行證據。<br>`soc-2-examination.customer` · AICPA SOC 2 Report Walkthrough · Key Topics, CUEC considerations
+
+- **Does the opinion cover the kind of assurance and dates needed for this reliance?**<br>查核意見的性質與涵蓋日期是否足以支持本次用途？<br>Evidence · 佐證 — Type 1 as-of date or Type 2 period, opinion and pertinent exceptions, with any uncovered interval identified.<br>第一類報告的基準日或第二類報告的涵蓋期間、查核意見、相關例外及未涵蓋期間。<br>`soc-2-examination.period` · Product Details · design, operation and effectiveness of controls
 
 </details>
 
@@ -264,6 +289,80 @@ TWSE and TPEx · Policy / 政策 · Taiwan · TWSE 18 May 2026 · TPEx 19 May 20
 <summary>Evidence checks · 佐證查核（1）</summary>
 
 - **Does the reviewed provider record cover this engagement type?**<br>經審查的機構資格紀錄是否涵蓋此委任類型？<br>Evidence · 佐證 — Provide the dated qualification record for the identified provider and service.<br>提供指定機構及服務類別具日期的資格紀錄。<br>`market-tw-assurance.provider` · Points 3, 5 and 7(2)
+
+</details>
+
+<a name="wse-uk-ca-475"></a>
+
+### [Companies Act 2006 §475](https://www.legislation.gov.uk/ukpga/2006/46/section/475) · Annual accounts audit requirement
+
+**Is there an audit or a valid exemption for this company and year?**<br>本公司該年度是否經查核或適用有效豁免？
+
+UK Parliament · Law / 法規 · UK · 2006 c. 46 · provision observed 14 Dec 2026<br>[`uk-ca-475`](../../catalog/atlas/uk.json#L1689) · Section 475
+
+**Limit · 界線** Check the operative version, all exemption conditions, required statements and member rights. A parent audit alone cannot establish an exemption.
+
+<details>
+<summary>Evidence checks · 佐證查核（1）</summary>
+
+- **Is the audit requirement addressed by an audit or evidence supporting the specific exemption?**<br>是否已有查核或支持特定豁免的佐證？<br>Evidence · 佐證 — Match accounts and period with the audit report or reviewed exemption basis.<br>核對財報及期間與查核報告或已審查豁免依據。<br>`uk-ca-475.basis` · s.475(1)
+
+</details>
+
+<a name="wse-uk-ca-495"></a>
+
+### [Companies Act 2006 §495](https://www.legislation.gov.uk/ukpga/2006/46/section/495) · Identity and scope of the statutory audit
+
+**Does this audit report address the exact accounts in the packet?**<br>這份查核報告所涵蓋的是否正是文件包內的財報？
+
+UK Parliament · Law / 法規 · UK · 2006 c. 46 · provision observed 14 Dec 2026<br>[`uk-ca-495`](../../catalog/atlas/uk.json#L1818) · Section 495
+
+**Limit · 界線** Match report identity and scope separately from opinion wording, modifications and any rights of reliance.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the report identify the company, accounts and period under audit?**<br>查核報告是否載明受查公司、財報與期間？<br>Evidence · 佐證 — Compare the entity and period with the accounts being assessed.<br>將主體及期間與受評財報比對。<br>`uk-ca-495.identity` · s.495(2)(a)–(b)
+
+- **Are the financial reporting framework and audit scope described?**<br>是否說明財務報導架構與查核範圍？<br>Evidence · 佐證 — Identify the stated framework, scope and auditing standards.<br>找出所述報導架構、範圍與查核準則。<br>`uk-ca-495.framework` · s.495(2)(c)–(d)
+
+</details>
+
+<a name="wse-uk-ca-496"></a>
+
+### [Companies Act 2006 §496](https://www.legislation.gov.uk/ukpga/2006/46/section/496) · Audit reporting on narrative consistency
+
+**What did the auditor say about consistency between the narrative and accounts?**<br>查核人員對敘述與財報的一致性如何表達意見？
+
+UK Parliament · Law / 法規 · UK · 2006 c. 46 · provision observed 14 Dec 2026<br>[`uk-ca-496`](../../catalog/atlas/uk.json#L1775) · Section 496
+
+**Limit · 界線** Opinions based on work during the audit. They do not establish separate assurance over every non-financial metric.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the auditor state an opinion on consistency of the relevant reports with the annual accounts?**<br>查核人員是否就相關報告與年度財報的一致性表達意見？<br>Evidence · 佐證 — Locate the applicable strategic and directors’ report discussion for this year.<br>找出本年度策略報告與董事報告的相關說明。<br>`uk-ca-496.consistency` · s.496(1)(a)(i)
+
+- **Does the auditor report whether material misstatements were identified and, if applicable, their nature?**<br>查核人員是否說明有無發現重大不實表達，並於適用時指出其性質？<br>Evidence · 佐證 — Retain the exact conclusion and any described misstatements.<br>保留結論原文及所述不實表達事項。<br>`uk-ca-496.misstatements` · s.496(1)(b)–(c)
+
+</details>
+
+<a name="wse-uk-ca-498"></a>
+
+### [Companies Act 2006 §498](https://www.legislation.gov.uk/ukpga/2006/46/section/498) · Branch records and audit investigations
+
+**Can the auditor reconcile the accounts to records across branches?**<br>查核人員能否以各分支機構紀錄勾稽財報？
+
+UK Parliament · Law / 法規 · UK · 2006 c. 46 · provision observed 14 Dec 2026<br>[`uk-ca-498`](../../catalog/atlas/uk.json#L414) · Section 498
+
+**Limit · 界線** These are investigations for the company auditor. Consolidation or a group audit opinion alone cannot answer the individual company questions.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Did the auditor investigate the adequacy of returns from unvisited branches?**<br>查核人員是否檢視未實地訪查分支機構所提供資料的充分性？<br>Evidence · 佐證 — Identify unvisited branches and trace their submissions to audit workpapers.<br>列出未訪查的分支機構，將其提交資料對照查核底稿。<br>`uk-ca-498.branches` · s.498(1)(a)
+
+- **Did the auditor investigate agreement of the individual accounts with records and returns?**<br>查核人員是否查證個別財報與帳簿及各單位報表相符？<br>Evidence · 佐證 — Inspect the reconciliation and resolution of exceptions.<br>查閱勾稽紀錄及差異處理結果。<br>`uk-ca-498.accounts` · s.498(1)(b)
 
 </details>
 

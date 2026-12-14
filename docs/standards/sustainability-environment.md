@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（32）](#checks) · [Reference only · 僅供查閱（70）](#references) · [Registered rules · 已登錄規則（21）](#rules)
+[Evidence checks · 可查核來源（39）](#checks) · [Reference only · 僅供查閱（68）](#references) · [Registered rules · 已登錄規則（21）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[AASB S2](#wse-market-au-s2) · [Apple Supplier Code and Standards](#wse-apple-supplier-v5) · [ESRS 1](#wse-eu-esrs-1) · [ESRS E1](#wse-eu-esrs-e1) · [EU Taxonomy](#wse-eu-taxonomy) · [Korea FSC roadmap](#wse-market-kr-roadmap) · [GHG Protocol Corporate Standard](#wse-ghg-corporate) · [GHG Protocol Product Standard](#wse-ghg-product) · [GHG Protocol Scope 2](#wse-ghg-scope-2) · [GHG Protocol Scope 3](#wse-ghg-scope-3) · [GRI 101](#wse-gri-101) · [GRI 102](#wse-gri-102) · [GRI 103](#wse-gri-103) · [GRI 303](#wse-gri-303) · [GRI 305](#wse-gri-305) · [GRI 308](#wse-gri-308) · [TCFD to ISSB](#wse-market-tcfd-issb) · [ISO 14064-1](#wse-iso-14064-1-2018) · [ISO 14067](#wse-iso-14067-2018) · [ISO 50006](#wse-iso-50006-2023) · [IFRS S1](#wse-ifrs-s1) · [IFRS S2](#wse-ifrs-s2) · [KRX ESG portal](#wse-market-kr-krx) · [SEMI S23](#wse-semi-s23) · [SGX Practice Note 7.6](#wse-market-sgx-pn76) · [SSBJ greenhouse gas amendments](#wse-market-jp-amendments) · [SSBJ Practical Standard No. 1](#wse-market-jp-ghg) · [SSE Guidance No. 4](#wse-market-sse-4) · [SSE Guidelines No. 14](#wse-market-sse-14) · [TNFD](#wse-tnfd-recommendations) · [TWSE FL075209](#wse-market-twse) · [Preference C05](#wse-wse-electricity-and-emissions)
+[AASB S2](#wse-market-au-s2) · [Apple Supplier Code and Standards](#wse-apple-supplier-v5) · [ESRS 1](#wse-eu-esrs-1) · [ESRS E1](#wse-eu-esrs-e1) · [EU Taxonomy](#wse-eu-taxonomy) · [FuelEU Maritime](#wse-eu-fueleu) · [Maritime MRV extension](#wse-eu-mrv-extension) · [Omnibus I Directive](#wse-eu-omnibus) · [Korea FSC roadmap](#wse-market-kr-roadmap) · [GHG Protocol Corporate Standard](#wse-ghg-corporate) · [GHG Protocol Product Standard](#wse-ghg-product) · [GHG Protocol Scope 2](#wse-ghg-scope-2) · [GHG Protocol Scope 3](#wse-ghg-scope-3) · [GRI 101](#wse-gri-101) · [GRI 102](#wse-gri-102) · [GRI 103](#wse-gri-103) · [GRI 303](#wse-gri-303) · [GRI 305](#wse-gri-305) · [GRI 308](#wse-gri-308) · [TCFD to ISSB](#wse-market-tcfd-issb) · [ISO 14064-1](#wse-iso-14064-1-2018) · [ISO 14067](#wse-iso-14067-2018) · [ISO 50006](#wse-iso-50006-2023) · [IFRS S1](#wse-ifrs-s1) · [IFRS S2](#wse-ifrs-s2) · [KRX ESG portal](#wse-market-kr-krx) · [SEMI S23](#wse-semi-s23) · [SGX Practice Note 7.6](#wse-market-sgx-pn76) · [SSBJ greenhouse gas amendments](#wse-market-jp-amendments) · [SSBJ Practical Standard No. 1](#wse-market-jp-ghg) · [SSE Guidance No. 4](#wse-market-sse-4) · [SSE Guidelines No. 14](#wse-market-sse-14) · [TNFD](#wse-tnfd-recommendations) · [TWSE FL075209](#wse-market-twse) · [Companies Act 2006 §414CA](#wse-uk-ca-414ca) · [Companies Act 2006 §414CB](#wse-uk-ca-414cb) · [Environmental Protection Act 1990 s.34](#wse-uk-waste-transfer) · [Environmental Permitting (England and Wales) Regulations 2016 reg. 12](#wse-uk-environmental-permit) · [Preference C05](#wse-wse-electricity-and-emissions)
 
 </details>
 
@@ -69,7 +69,7 @@ Apple · Buyer / 買方要求 · Global · Version 5, effective 2025-11-11<br>[`
 
 **How were impact and financial materiality assessed across operations and the value chain?**<br>如何評估營運與價值鏈中的衝擊重大性及財務重大性？
 
-European Commission · Standard / 準則與標準 · EU · Delegated Regulation (EU) 2023/2772, Annex I<br>[`eu-esrs-1`](../../catalog/atlas/eu.json#L788) · Annex I, ESRS 1, Chapter 3
+European Commission · Standard / 準則與標準 · EU · Delegated Regulation (EU) 2023/2772, Annex I<br>[`eu-esrs-1`](../../catalog/atlas/eu.json#L912) · Annex I, ESRS 1, Chapter 3
 
 **Limit · 界線** Original ESRS set. Verify CSRD scope, the reporting year, applicable amendments and phase-ins. Apply the disclosure-specific materiality rules.
 
@@ -88,7 +88,7 @@ European Commission · Standard / 準則與標準 · EU · Delegated Regulation 
 
 **Can the energy ledger and gross emissions inventory be reconciled to the reporting perimeter?**<br>能源帳與溫室氣體排放總量盤查能否與報告邊界核對？
 
-European Commission · Standard / 準則與標準 · EU · Delegated Regulation (EU) 2023/2772, Annex I<br>[`eu-esrs-e1`](../../catalog/atlas/eu.json#L848) · Annex I, ESRS E1, E1-1, E1-5, E1-6
+European Commission · Standard / 準則與標準 · EU · Delegated Regulation (EU) 2023/2772, Annex I<br>[`eu-esrs-e1`](../../catalog/atlas/eu.json#L972) · Annex I, ESRS E1, E1-1, E1-5, E1-6
 
 **Limit · 界線** Original ESRS set. Verify CSRD scope, the reporting year, applicable amendments and phase-ins. Apply the disclosure-specific materiality rules.
 
@@ -107,7 +107,7 @@ European Commission · Standard / 準則與標準 · EU · Delegated Regulation 
 
 **Which economic activity qualifies for inclusion in the aligned share?**<br>哪些經濟活動可列入符合歐盟永續分類標準的比率？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2020/852<br>[`eu-taxonomy`](../../catalog/atlas/eu.json#L1044) · Arts. 3, 8–18
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2020/852<br>[`eu-taxonomy`](../../catalog/atlas/eu.json#L1168) · Arts. 3, 8–18
 
 **Limit · 界線** Assess a specific activity under applicable delegated criteria. An eligible activity still needs evidence of alignment.
 
@@ -121,6 +121,69 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 - **Do the undertaking’s procedures establish the minimum safeguards for this activity?**<br>企業程序是否確保該活動符合最低保障要求？<br>Evidence · 佐證 — Identify the due diligence procedures and evidence of their application.<br>指出盡職調查程序及其執行佐證。<br>`eu-taxonomy.minimum-safeguards` · Art. 3(c), Art. 18
 
 - **Does the activity meet the applicable technical screening criteria?**<br>該活動是否達成適用的技術篩選標準？<br>Evidence · 佐證 — Match the underlying measures to the criteria for the activity and year.<br>按活動與年度逐項核對量測資料及技術標準。<br>`eu-taxonomy.screening` · Art. 3(d)
+
+</details>
+
+<a name="wse-eu-fueleu"></a>
+
+### [FuelEU Maritime](https://publications.europa.eu/resource/cellar/c9a4756f-58e4-11ee-9220-01aa75ed71a1.0006.03/DOC_1) · Renewable and low-carbon fuels in maritime transport
+
+**Can the shipping company reconstruct onboard energy intensity from the monitoring plan?**<br>航商能否依監測計畫重算船上用能的溫室氣體排放強度？
+
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2023/1805<br>[`eu-fueleu`](../../catalog/atlas/eu.json#L1664) · Arts. 4, 8 and Annex I
+
+**Limit · 界線** Check vessel coverage, voyage allocation and applicable year. A cargo footprint has a different boundary.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the ship’s plan identify the monitoring method for onboard energy amounts, types and emission factors?**<br>該船監測計畫是否載明船上能源用量、種類及排放係數的監測方法？<br>Evidence · 佐證 — Ship identifier and monitoring plan tied to the chosen Annex I method.<br>船舶識別碼及對應附件一所選方法的監測計畫。<br>`eu-fueleu.plan` · Art. 8(1) and Annex I
+
+- **For a ship first covered after 31 August 2024, was the plan submitted to the verifier without undue delay and within two months of its first relevant port call?**<br>對於 2024 年 8 月 31 日後首次納管的船舶，是否在首次相關靠港後兩個月內向查證機構提交計畫，且無不當延誤？<br>Evidence · 佐證 — First qualifying port call, submission receipt and explanation of any delay.<br>首次適用靠港紀錄、提交收據及延誤說明。<br>`eu-fueleu.submission` · Art. 8(2)
+
+</details>
+
+<a name="wse-eu-mrv-extension"></a>
+
+### [Maritime MRV extension](https://publications.europa.eu/resource/cellar/55fad2ee-f383-11ed-a05c-01aa75ed71a1.0006.03/DOC_1) · Additional greenhouse gases and ship categories under maritime MRV
+
+**Did the fleet report capture the additional gases and ships for this year?**<br>本年度船隊報告是否涵蓋新增的氣體及船舶？
+
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2023/957<br>[`eu-mrv-extension`](../../catalog/atlas/integrity.json#L447) · Art. 1(4), amended Art. 2 of Regulation (EU) 2015/757
+
+**Limit · 界線** Check ship exclusions, port definitions, voyage boundaries and later measures. MRV coverage alone cannot determine EU ETS allowance obligations.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **From 2024 emissions onward, do the covered records include methane and nitrous oxide alongside carbon dioxide?**<br>自 2024 年排放起，適用紀錄除二氧化碳外是否也包含甲烷及氧化亞氮？<br>Evidence · 佐證 — Monitoring plan and report reconciled by gas and ship.<br>依氣體及船舶核對的監測計畫及報告。<br>`eu-mrv-extension.gases` · Art. 1(4), revised Art. 2(1c)
+
+- **From 2025, does the report include covered general cargo ships of 400 to under 5,000 gross tonnage and covered offshore ships of 400 gross tonnage or more?**<br>自 2025 年起，報告是否納入適用範圍內總噸位達 400 而未滿 5,000 的雜貨船，以及總噸位達 400 以上的離岸作業船舶？<br>Evidence · 佐證 — Check fleet records, ship types, tonnage certificates, qualifying voyages and port calls. Include offshore ships of 5,000 gross tonnage and above in the review.<br>核對船隊清單、船型、噸位證書、適用航次及靠港紀錄。審查時也須納入總噸位達 5,000 以上的離岸作業船舶。<br>`eu-mrv-extension.ships` · Art. 1(4), revised Art. 2(1a)–(1b)
+
+</details>
+
+<a name="wse-eu-omnibus"></a>
+
+### [Omnibus I Directive](https://publications.europa.eu/resource/cellar/2f337274-12b4-11f1-8870-01aa75ed71a1.0006.03/DOC_1) · Amendments to reporting, assurance and corporate due diligence
+
+**Which revised perimeter and transposition dates matter for this business?**<br>哪些修正後的適用範圍與國內法轉置期限影響本企業？
+
+European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2026/470<br>[`eu-omnibus`](../../catalog/atlas/eu.json#L816) · Arts. 1–5
+
+**Limit · 界線** Article 5 distinguishes the 19 March 2027 and 26 July 2028 transposition deadlines. Verify the operative national provision and application period independently. These CSDDD questions sample individual company tests. Check consecutive years, group and franchise routes, exceptions and Article 4(22) application dates separately.
+
+<details>
+<summary>Evidence checks · 佐證查核（5）</summary>
+
+- **If several partners can provide the information, did the company, where reasonable, ask first at the point in the chain where the impact is most likely?**<br>若多家夥伴能提供相同資料，公司是否在合理情況下優先向最可能發生衝擊的夥伴直接索取？<br>Evidence · 佐證 — Record of potential sources and why the selected partner was approached.<br>可能資料來源及選定索資對象的理由。<br>`eu-omnibus.direct-request` · Art. 4(6)(b), amended CSDDD Art. 8(2a)(b)
+
+- **Does the EU company file show whether both thresholds were exceeded (5,000 employees on average and €1.5 billion in worldwide net turnover)?**<br>歐盟公司資料是否載明平均員工人數及全球營業淨額是否均超過門檻（5,000 人及 15 億歐元）？<br>Evidence · 佐證 — Staff calculation and turnover reconciliation for the last year whose accounts were or should have been adopted.<br>最近已通過或應通過財報之會計年度的人數計算及營業淨額調節表。<br>`eu-omnibus.eu-company` · Art. 4(2)(a)(i), amended CSDDD Art. 2(1)(a)
+
+- **Does the non-EU company file show whether EU net turnover exceeded €1.5 billion in the year preceding the last financial year?**<br>非歐盟公司資料是否載明上一會計年度之前一年度在歐盟產生的營業淨額是否超過 15 億歐元？<br>Evidence · 佐證 — Territorial sales reconciliation for that specific year.<br>該年度按銷售地區編製的調節表。<br>`eu-omnibus.third-country` · Art. 4(2)(b)(i), amended CSDDD Art. 2(2)(a)
+
+- **Does the initial review use only reasonably available information to target the most likely and severe impacts across operations, subsidiaries and relevant business partners?**<br>初步審查是否僅依合理可得的資料，找出自身營運、子公司與相關業務夥伴最可能發生且最嚴重的衝擊？<br>Evidence · 佐證 — Activity map, information sources and selection of areas for in-depth assessment.<br>活動分布圖、資料來源及深入評估範圍的選擇依據。<br>`eu-omnibus.scope` · Art. 4(6)(a), amended CSDDD Art. 8(2)
+
+- **For a partner with fewer than 5,000 employees, is each requested item necessary for the in-depth assessment and unavailable by other reasonable means?**<br>向員工少於五千人的業務夥伴索取的每項資料，是否為深入評估所必需，且無法以其他合理方式取得？<br>Evidence · 佐證 — Partner size, purpose of each request and alternative sources checked.<br>夥伴員工人數、各項索資目的與已查閱的其他來源。<br>`eu-omnibus.requests` · Art. 4(6)(b), amended CSDDD Art. 8(2a)(a)
 
 </details>
 
@@ -618,6 +681,90 @@ Taiwan Stock Exchange · Policy / 政策 · Taiwan · 18 May 2026 · 1150008873<
 
 </details>
 
+<a name="wse-uk-ca-414ca"></a>
+
+### [Companies Act 2006 §414CA](https://www.legislation.gov.uk/ukpga/2006/46/section/414CA) · Non-financial and sustainability reporting scope
+
+**Which company or group must include a sustainability statement?**<br>哪個公司或集團須納入永續資訊聲明？
+
+UK Parliament · Law / 法規 · UK · 2006 c. 46 · provision observed 14 Dec 2026<br>[`uk-ca-414ca`](../../catalog/atlas/uk.json#L1720) · Section 414CA
+
+**Limit · 界線** Check entity class, high turnover route, group and employee tests, exemptions and relevant financial year. Content varies under section 414CB.
+
+<details>
+<summary>Evidence checks · 佐證查核（3）</summary>
+
+- **Has the reporting-scope assessment applied the relevant tests and exceptions for this period?**<br>報導範圍評估是否採用本期適用的條件及例外？<br>Evidence · 佐證 — Trace company status, group perimeter, workforce and turnover evidence.<br>追溯公司身分、集團邊界、員工及營業額佐證。<br>`uk-ca-414ca.scope` · s.414CA(1)–(7)
+
+- **For a group strategic report, is the statement consolidated for the undertakings included in consolidation?**<br>編製集團策略報告時，聲明是否涵蓋納入合併的企業？<br>Evidence · 佐證 — Compare the reporting boundary with the consolidation schedule.<br>核對報導邊界及合併範圍明細。<br>`uk-ca-414ca.group` · s.414CA(2)
+
+- **Where required, does the strategic report include the non-financial and sustainability information statement?**<br>依法須編製時，策略報告是否納入非財務與永續資訊聲明？<br>Evidence · 佐證 — Locate the statement in the applicable strategic report.<br>在適用的策略報告中標出該聲明。<br>`uk-ca-414ca.statement` · s.414CA(A1)
+
+</details>
+
+<a name="wse-uk-ca-414cb"></a>
+
+### [Companies Act 2006 §414CB](https://www.legislation.gov.uk/ukpga/2006/46/section/414CB) · Non-financial and climate disclosures
+
+**Which climate risks and supplier impacts entered the strategic report?**<br>氣候風險與供應商影響中，哪些已納入策略報告？
+
+UK Parliament · Law / 法規 · UK · 2006 c. 46 · provision observed 14 Dec 2026<br>[`uk-ca-414cb`](../../catalog/atlas/uk.json#L127) · Section 414CB
+
+**Limit · 界線** Apply section 414CA first. Non-financial coverage, group scope and climate elements differ. Check subsection (6) reporting frameworks and the limited omission route under (4A)–(4B).
+
+<details>
+<summary>Evidence checks · 佐證查核（5）</summary>
+
+- **Where relevant and proportionate, does the report describe business relationships likely to cause adverse impacts in the selected principal risk area?**<br>在相關且合乎比例的情況下，報告是否描述可能對所選重大風險領域造成負面影響的商業關係？<br>Evidence · 佐證 — Trace the relationship assessment into the principal risks disclosure.<br>追溯關係評估如何納入重大風險揭露。<br>`uk-ca-414cb.supplier-impacts` · s.414CB(2)(d)(i)
+
+- **Does the climate disclosure identify the assessment time horizons?**<br>氣候資訊是否揭露評估期間？<br>Evidence · 佐證 — Match the disclosed periods to the principal climate risk and opportunity analysis.<br>核對揭露期間與主要氣候風險及機會分析。<br>`uk-ca-414cb.risk-horizons` · s.414CB(2A)(d)(ii)
+
+- **Does the resilience analysis of the business model and strategy consider different climate scenarios?**<br>商業模式及策略的韌性分析是否考量不同氣候情境？<br>Evidence · 佐證 — Locate the scenarios and identify their role in the analysis.<br>找出各項情境及其在分析中的作用。<br>`uk-ca-414cb.resilience` · s.414CB(2A)(f)
+
+- **Are the climate performance indicators and the calculations used to measure progress against targets described?**<br>是否說明追蹤氣候目標進度所用的績效指標及計算方式？<br>Evidence · 佐證 — Match each selected target to the indicator and calculation basis in the disclosure.<br>將各項所選目標與揭露的指標及計算基礎比對。<br>`uk-ca-414cb.metrics` · s.414CB(2A)(h)
+
+- **For a disclosure omitted under subsection (4A), does the statement clearly explain the directors’ reasoning?**<br>依第 4A 項省略揭露時，聲明是否清楚說明董事的判斷理由？<br>Evidence · 佐證 — Match the explanation to the precise part omitted from items (e)–(h).<br>將說明對應至 e 至 h 款所省略的具體內容。<br>`uk-ca-414cb.omission` · s.414CB(4A)–(4B)
+
+</details>
+
+<a name="wse-uk-waste-transfer"></a>
+
+### [Environmental Protection Act 1990 s.34](https://www.legislation.gov.uk/ukpga/1990/43/section/34) · Duty of care on transfer of controlled waste
+
+**Can a waste transfer be traced to the right recipient and material?**<br>能否追溯廢棄物移交的實際接收方與物料？
+
+UK Parliament · Law / 法規 · England and Wales · 1990 c. 43 · provision observed 14 Dec 2026<br>[`uk-waste-transfer`](../../catalog/atlas/uk.json#L1054) · s.34
+
+**Limit · 界線** England and Wales text, controlled waste. Consider reasonable measures in the party’s capacity, exceptions and current territorial amendments.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Did the transferor take reasonable measures to verify an authorised recipient or authorised transport purpose?**<br>移交方是否採合理措施確認接收者獲授權或符合獲准的運輸目的？<br>Evidence · 佐證 — Match carrier authority, validity, destination and waste class.<br>核對承運資格、效期、目的地及廢棄物類別。<br>`uk-waste-transfer.recipient` · s.34(1)(c)(i)
+
+- **Did reasonable measures support transfer of an adequate written waste description?**<br>是否採取合理措施，隨同移交充分的廢棄物書面說明？<br>Evidence · 佐證 — Compare the transfer record with the actual consignment and handling needs.<br>比對移交紀錄、實際批次及處理需求。<br>`uk-waste-transfer.description` · s.34(1)(c)(ii)
+
+</details>
+
+<a name="wse-uk-environmental-permit"></a>
+
+### [Environmental Permitting (England and Wales) Regulations 2016 reg. 12](https://www.legislation.gov.uk/uksi/2016/1154/regulation/12) · Environmental permit scope for facilities and discharges
+
+**Does the permit reach this expansion and its discharge?**<br>許可範圍是否涵蓋本次擴建及排放？
+
+UK legislation · Law / 法規 · England and Wales · SI 2016/1154 · provision observed 14 Dec 2026<br>[`uk-environmental-permit`](../../catalog/atlas/uk.json#L1011) · reg. 12
+
+**Limit · 界線** Check classification, relevant operator, exemptions, transitional dates and permit variations separately for England or Wales.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the environmental permit authorise operation of the regulated facility to the proposed extent?**<br>環境許可是否涵蓋擬議範圍內的受管制設施營運？<br>Evidence · 佐證 — Compare the operative permit schedule with operator, installation and expansion capacity.<br>比對有效許可附表、經營者、設施及擴建後產能。<br>`uk-environmental-permit.facility` · reg. 12(1)(a)
+
+- **Does the permit cover the specific water discharge or groundwater activity where required?**<br>依法須許可時，許可是否涵蓋該排水或地下水活動？<br>Evidence · 佐證 — Check the activity, outlet, discharge limits and effective period.<br>核對活動、排放口、排放限值及有效期間。<br>`uk-environmental-permit.water` · reg. 12(1)(b)
+
+</details>
+
 <a name="wse-wse-electricity-and-emissions"></a>
 
 ### [Preference C05](templates.md#electricity-and-emissions) · Electricity and emissions
@@ -646,7 +793,7 @@ These questions guide investigation. No WSE evidence check is attached.<br>以�
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[AASB S1](#wse-market-au-s1) · [AWS Standard](#wse-aws-water-stewardship) · [CDP](#wse-cdp-questionnaire) · [Climate Delegated Act](#wse-eu-taxonomy-climate) · [Environmental Delegated Act](#wse-eu-taxonomy-environment) · [ESRS 2](#wse-eu-esrs-2) · [ESRS E2](#wse-eu-esrs-e2) · [ESRS E3](#wse-eu-esrs-e3) · [ESRS E4](#wse-eu-esrs-e4) · [ESRS E5](#wse-eu-esrs-e5) · [ESRS G1](#wse-eu-esrs-g1) · [ESRS phase-in amendment](#wse-eu-esrs-quick-fix) · [ESRS S1](#wse-eu-esrs-s1) · [ESRS S2](#wse-eu-esrs-s2) · [ESRS S3](#wse-eu-esrs-s3) · [ESRS S4](#wse-eu-esrs-s4) · [SFDR RTS](#wse-eu-sfdr-rts) · [Taxonomy disclosures](#wse-eu-taxonomy-disclosure) · [Taxonomy simplification](#wse-eu-taxonomy-update) · [CSRD](#wse-eu-csrd) · [ESG Ratings Regulation](#wse-eu-esg-ratings) · [EU ETS](#wse-eu-ets) · [EU ETS reform](#wse-eu-ets-reform) · [FuelEU Maritime](#wse-eu-fueleu) · [Maritime MRV](#wse-eu-maritime-mrv) · [Omnibus I Directive](#wse-eu-omnibus) · [RED II](#wse-eu-red) · [RED III](#wse-eu-red-iii) · [ReFuelEU Aviation](#wse-eu-refueleu) · [SFDR](#wse-eu-sfdr) · [Stop-the-clock Directive](#wse-eu-stop-clock) · [GHG Protocol AMI](#wse-ghg-ami) · [GHG Protocol for Project Accounting](#wse-ghg-project) · [GHG Protocol LSR](#wse-ghg-land) · [GHG Protocol Mitigation Goal](#wse-ghg-mitigation-goal) · [GHG Protocol Policy and Action](#wse-ghg-policy-action) · [GPC](#wse-ghg-cities) · [GRI 11](#wse-gri-11) · [GRI 12](#wse-gri-12) · [GRI 13](#wse-gri-13) · [GRI 14](#wse-gri-14) · [GRI 203](#wse-gri-203) · [GRI 302](#wse-gri-302) · [GRI 306](#wse-gri-306-2016) · [GRI taxonomy](#wse-gri-taxonomy) · [IFC PS1](#wse-ifc-ps1) · [IFC PS3](#wse-ifc-ps3) · [IFC PS6](#wse-ifc-ps6) · [ISO 14001](#wse-iso-14001-2026) · [ISO 14020](#wse-iso-14020-2022) · [ISO 14040](#wse-iso-14040-2006) · [ISO 14044](#wse-iso-14044-2006) · [ISO 14046](#wse-iso-14046-2014) · [ISO 14064-2](#wse-iso-14064-2-2019) · [ISO 14068](#wse-iso-14068-2026) · [ISO 14083](#wse-iso-14083-2023) · [ISO 14097](#wse-iso-14097-2021) · [ISO 50001](#wse-iso-50001-2018) · [ISO 50002-1](#wse-iso-50002-1-2025) · [ISO 50015](#wse-iso-50015-2014) · [ISO/TR 14069](#wse-iso-tr-14069-2013) · [ISO/TS 14064-4](#wse-iso-ts-14064-4-2025) · [IFRS S2 amendments](#wse-ifrs-s2-ghg-amendments) · [SASB Standards](#wse-sasb-standards) · [SBTi](#wse-sbti-net-zero) · [SEMI E175](#wse-semi-e175) · [SSBJ inaugural standards](#wse-market-jp-ssbj) · [STAR Guidance No. 13](#wse-market-sse-star-13) · [TCFD recommendations](#wse-market-tcfd) · [TNFD LEAP](#wse-tnfd-leap)
+[AASB S1](#wse-market-au-s1) · [AWS Standard](#wse-aws-water-stewardship) · [CDP](#wse-cdp-questionnaire) · [Climate Delegated Act](#wse-eu-taxonomy-climate) · [Environmental Delegated Act](#wse-eu-taxonomy-environment) · [ESRS 2](#wse-eu-esrs-2) · [ESRS E2](#wse-eu-esrs-e2) · [ESRS E3](#wse-eu-esrs-e3) · [ESRS E4](#wse-eu-esrs-e4) · [ESRS E5](#wse-eu-esrs-e5) · [ESRS G1](#wse-eu-esrs-g1) · [ESRS phase-in amendment](#wse-eu-esrs-quick-fix) · [ESRS S1](#wse-eu-esrs-s1) · [ESRS S2](#wse-eu-esrs-s2) · [ESRS S3](#wse-eu-esrs-s3) · [ESRS S4](#wse-eu-esrs-s4) · [SFDR RTS](#wse-eu-sfdr-rts) · [Taxonomy disclosures](#wse-eu-taxonomy-disclosure) · [Taxonomy simplification](#wse-eu-taxonomy-update) · [CSRD](#wse-eu-csrd) · [ESG Ratings Regulation](#wse-eu-esg-ratings) · [EU ETS](#wse-eu-ets) · [EU ETS reform](#wse-eu-ets-reform) · [Maritime MRV](#wse-eu-maritime-mrv) · [RED II](#wse-eu-red) · [RED III](#wse-eu-red-iii) · [ReFuelEU Aviation](#wse-eu-refueleu) · [SFDR](#wse-eu-sfdr) · [Stop-the-clock Directive](#wse-eu-stop-clock) · [GHG Protocol AMI](#wse-ghg-ami) · [GHG Protocol for Project Accounting](#wse-ghg-project) · [GHG Protocol LSR](#wse-ghg-land) · [GHG Protocol Mitigation Goal](#wse-ghg-mitigation-goal) · [GHG Protocol Policy and Action](#wse-ghg-policy-action) · [GPC](#wse-ghg-cities) · [GRI 11](#wse-gri-11) · [GRI 12](#wse-gri-12) · [GRI 13](#wse-gri-13) · [GRI 14](#wse-gri-14) · [GRI 203](#wse-gri-203) · [GRI 302](#wse-gri-302) · [GRI 306](#wse-gri-306-2016) · [GRI taxonomy](#wse-gri-taxonomy) · [IFC PS1](#wse-ifc-ps1) · [IFC PS3](#wse-ifc-ps3) · [IFC PS6](#wse-ifc-ps6) · [ISO 14001](#wse-iso-14001-2026) · [ISO 14020](#wse-iso-14020-2022) · [ISO 14040](#wse-iso-14040-2006) · [ISO 14044](#wse-iso-14044-2006) · [ISO 14046](#wse-iso-14046-2014) · [ISO 14064-2](#wse-iso-14064-2-2019) · [ISO 14068](#wse-iso-14068-2026) · [ISO 14083](#wse-iso-14083-2023) · [ISO 14097](#wse-iso-14097-2021) · [ISO 50001](#wse-iso-50001-2018) · [ISO 50002-1](#wse-iso-50002-1-2025) · [ISO 50015](#wse-iso-50015-2014) · [ISO/TR 14069](#wse-iso-tr-14069-2013) · [ISO/TS 14064-4](#wse-iso-ts-14064-4-2025) · [IFRS S2 amendments](#wse-ifrs-s2-ghg-amendments) · [SASB Standards](#wse-sasb-standards) · [SBTi](#wse-sbti-net-zero) · [SEMI E175](#wse-semi-e175) · [SSBJ inaugural standards](#wse-market-jp-ssbj) · [STAR Guidance No. 13](#wse-market-sse-star-13) · [TCFD recommendations](#wse-market-tcfd) · [TNFD LEAP](#wse-tnfd-leap)
 
 </details>
 
@@ -686,7 +833,7 @@ CDP · Framework / 架構 · Global · 2026 questionnaire<br>[`cdp-questionnaire
 
 **What technical thresholds apply to the proposed activity under each climate objective?**<br>就各項氣候目標而言，擬議活動適用哪些技術門檻？
 
-European Commission · Law / 法規 · EU · Delegated Regulation (EU) 2021/2139<br>[`eu-taxonomy-climate`](../../catalog/atlas/eu.json#L1128) · Arts. 1–2, Annexes I–II
+European Commission · Law / 法規 · EU · Delegated Regulation (EU) 2021/2139<br>[`eu-taxonomy-climate`](../../catalog/atlas/eu.json#L1252) · Arts. 1–2, Annexes I–II
 
 **Limit · 界線** Use the relevant activity description and amended criteria for the reporting period.
 
@@ -696,7 +843,7 @@ European Commission · Law / 法規 · EU · Delegated Regulation (EU) 2021/2139
 
 **Which non-climate objective and activity criteria support this environmental investment claim?**<br>哪項非氣候環境目標及活動標準支持此環境投資主張？
 
-European Commission · Law / 法規 · EU · Delegated Regulation (EU) 2023/2486<br>[`eu-taxonomy-environment`](../../catalog/atlas/eu.json#L1145) · Arts. 1–4, Annexes I–IV
+European Commission · Law / 法規 · EU · Delegated Regulation (EU) 2023/2486<br>[`eu-taxonomy-environment`](../../catalog/atlas/eu.json#L1269) · Arts. 1–4, Annexes I–IV
 
 **Limit · 界線** Check amendments and cross-objective safeguards, including 2026/73.
 
@@ -706,7 +853,7 @@ European Commission · Law / 法規 · EU · Delegated Regulation (EU) 2023/2486
 
 **Where are reporting boundaries, oversight roles and the materiality process explained?**<br>何處說明申報邊界、監督責任與重大性判斷流程？
 
-European Commission · Standard / 準則與標準 · EU · Delegated Regulation (EU) 2023/2772, Annex I<br>[`eu-esrs-2`](../../catalog/atlas/eu.json#L831) · Annex I, ESRS 2, BP-1, GOV-1, IRO-1
+European Commission · Standard / 準則與標準 · EU · Delegated Regulation (EU) 2023/2772, Annex I<br>[`eu-esrs-2`](../../catalog/atlas/eu.json#L955) · Annex I, ESRS 2, BP-1, GOV-1, IRO-1
 
 **Limit · 界線** Original ESRS set. Verify CSRD scope, the reporting year, applicable amendments and phase-ins. Apply the disclosure-specific materiality rules.
 
@@ -716,7 +863,7 @@ European Commission · Standard / 準則與標準 · EU · Delegated Regulation 
 
 **Which facility releases and substances of concern enter the disclosure?**<br>哪些設施排放及受關切物質應列入揭露？
 
-European Commission · Standard / 準則與標準 · EU · Delegated Regulation (EU) 2023/2772, Annex I<br>[`eu-esrs-e2`](../../catalog/atlas/eu.json#L891) · Annex I, ESRS E2, E2-4, E2-5
+European Commission · Standard / 準則與標準 · EU · Delegated Regulation (EU) 2023/2772, Annex I<br>[`eu-esrs-e2`](../../catalog/atlas/eu.json#L1015) · Annex I, ESRS E2, E2-4, E2-5
 
 **Limit · 界線** Original ESRS set. Verify CSRD scope, the reporting year, applicable amendments and phase-ins. Apply the disclosure-specific materiality rules.
 
@@ -726,7 +873,7 @@ European Commission · Standard / 準則與標準 · EU · Delegated Regulation 
 
 **How does measured water consumption relate to operations in areas at water risk?**<br>用水量量測結果與位於水資源風險地區的營運有何關聯？
 
-European Commission · Standard / 準則與標準 · EU · Delegated Regulation (EU) 2023/2772, Annex I<br>[`eu-esrs-e3`](../../catalog/atlas/eu.json#L908) · Annex I, ESRS E3, E3-4
+European Commission · Standard / 準則與標準 · EU · Delegated Regulation (EU) 2023/2772, Annex I<br>[`eu-esrs-e3`](../../catalog/atlas/eu.json#L1032) · Annex I, ESRS E3, E3-4
 
 **Limit · 界線** Original ESRS set. Verify CSRD scope, the reporting year, applicable amendments and phase-ins. Apply the disclosure-specific materiality rules.
 
@@ -736,7 +883,7 @@ European Commission · Standard / 準則與標準 · EU · Delegated Regulation 
 
 **Which sites and habitat changes support the biodiversity impact metrics?**<br>哪些場址與棲地變化資料支持生物多樣性衝擊指標？
 
-European Commission · Standard / 準則與標準 · EU · Delegated Regulation (EU) 2023/2772, Annex I<br>[`eu-esrs-e4`](../../catalog/atlas/eu.json#L925) · Annex I, ESRS E4, E4-5
+European Commission · Standard / 準則與標準 · EU · Delegated Regulation (EU) 2023/2772, Annex I<br>[`eu-esrs-e4`](../../catalog/atlas/eu.json#L1049) · Annex I, ESRS E4, E4-5
 
 **Limit · 界線** Original ESRS set. Verify CSRD scope, the reporting year, applicable amendments and phase-ins. Apply the disclosure-specific materiality rules.
 
@@ -746,7 +893,7 @@ European Commission · Standard / 準則與標準 · EU · Delegated Regulation 
 
 **Can material inflows, products and waste be reconciled without double counting?**<br>材料流入、產品與廢棄物能否勾稽並排除重複計算？
 
-European Commission · Standard / 準則與標準 · EU · Delegated Regulation (EU) 2023/2772, Annex I<br>[`eu-esrs-e5`](../../catalog/atlas/eu.json#L942) · Annex I, ESRS E5, E5-4, E5-5
+European Commission · Standard / 準則與標準 · EU · Delegated Regulation (EU) 2023/2772, Annex I<br>[`eu-esrs-e5`](../../catalog/atlas/eu.json#L1066) · Annex I, ESRS E5, E5-4, E5-5
 
 **Limit · 界線** Original ESRS set. Verify CSRD scope, the reporting year, applicable amendments and phase-ins. Apply the disclosure-specific materiality rules.
 
@@ -756,7 +903,7 @@ European Commission · Standard / 準則與標準 · EU · Delegated Regulation 
 
 **Which anti-corruption controls and payment practices can the enterprise substantiate?**<br>企業能提供哪些防貪控制與付款實務的佐證？
 
-European Commission · Standard / 準則與標準 · EU · Delegated Regulation (EU) 2023/2772, Annex I<br>[`eu-esrs-g1`](../../catalog/atlas/eu.json#L1027) · Annex I, ESRS G1, G1-3, G1-6
+European Commission · Standard / 準則與標準 · EU · Delegated Regulation (EU) 2023/2772, Annex I<br>[`eu-esrs-g1`](../../catalog/atlas/eu.json#L1151) · Annex I, ESRS G1, G1-3, G1-6
 
 **Limit · 界線** Original ESRS set. Verify CSRD scope, the reporting year, applicable amendments and phase-ins. Apply the disclosure-specific materiality rules.
 
@@ -766,7 +913,7 @@ European Commission · Standard / 準則與標準 · EU · Delegated Regulation 
 
 **Does this reporting cohort qualify for transitional relief on the specific disclosure?**<br>這類申報企業的特定揭露項目是否適用過渡減免？
 
-European Commission · Law / 法規 · EU · Delegated Regulation (EU) 2025/1416<br>[`eu-esrs-quick-fix`](../../catalog/atlas/eu.json#L771) · Art. 1 and Annex
+European Commission · Law / 法規 · EU · Delegated Regulation (EU) 2025/1416<br>[`eu-esrs-quick-fix`](../../catalog/atlas/eu.json#L895) · Art. 1 and Annex
 
 **Limit · 界線** Check the financial year, undertaking category and each amended provision.
 
@@ -776,7 +923,7 @@ European Commission · Law / 法規 · EU · Delegated Regulation (EU) 2025/1416
 
 **Which workforce boundary supports reported occupational health and safety measures?**<br>職業安全衛生指標採用哪個員工範圍？
 
-European Commission · Standard / 準則與標準 · EU · Delegated Regulation (EU) 2023/2772, Annex I<br>[`eu-esrs-s1`](../../catalog/atlas/eu.json#L959) · Annex I, ESRS S1, S1-14
+European Commission · Standard / 準則與標準 · EU · Delegated Regulation (EU) 2023/2772, Annex I<br>[`eu-esrs-s1`](../../catalog/atlas/eu.json#L1083) · Annex I, ESRS S1, S1-14
 
 **Limit · 界線** Original ESRS set. Verify CSRD scope, the reporting year, applicable amendments and phase-ins. Apply the disclosure-specific materiality rules.
 
@@ -786,7 +933,7 @@ European Commission · Standard / 準則與標準 · EU · Delegated Regulation 
 
 **How can value-chain workers raise concerns and obtain remediation?**<br>價值鏈工作者如何反映疑慮並取得補救？
 
-European Commission · Standard / 準則與標準 · EU · Delegated Regulation (EU) 2023/2772, Annex I<br>[`eu-esrs-s2`](../../catalog/atlas/eu.json#L976) · Annex I, ESRS S2, S2-2, S2-3
+European Commission · Standard / 準則與標準 · EU · Delegated Regulation (EU) 2023/2772, Annex I<br>[`eu-esrs-s2`](../../catalog/atlas/eu.json#L1100) · Annex I, ESRS S2, S2-2, S2-3
 
 **Limit · 界線** Original ESRS set. Verify CSRD scope, the reporting year, applicable amendments and phase-ins. Apply the disclosure-specific materiality rules.
 
@@ -796,7 +943,7 @@ European Commission · Standard / 準則與標準 · EU · Delegated Regulation 
 
 **Are affected communities heard in decisions about site impacts?**<br>涉及場址衝擊的決策如何納入受影響社區意見？
 
-European Commission · Standard / 準則與標準 · EU · Delegated Regulation (EU) 2023/2772, Annex I<br>[`eu-esrs-s3`](../../catalog/atlas/eu.json#L993) · Annex I, ESRS S3, S3-2, S3-3
+European Commission · Standard / 準則與標準 · EU · Delegated Regulation (EU) 2023/2772, Annex I<br>[`eu-esrs-s3`](../../catalog/atlas/eu.json#L1117) · Annex I, ESRS S3, S3-2, S3-3
 
 **Limit · 界線** Original ESRS set. Verify CSRD scope, the reporting year, applicable amendments and phase-ins. Apply the disclosure-specific materiality rules.
 
@@ -806,7 +953,7 @@ European Commission · Standard / 準則與標準 · EU · Delegated Regulation 
 
 **How can consumers raise safety or privacy concerns about this service?**<br>消費者如何反映此服務的安全或隱私疑慮？
 
-European Commission · Standard / 準則與標準 · EU · Delegated Regulation (EU) 2023/2772, Annex I<br>[`eu-esrs-s4`](../../catalog/atlas/eu.json#L1010) · Annex I, ESRS S4, S4-2, S4-3
+European Commission · Standard / 準則與標準 · EU · Delegated Regulation (EU) 2023/2772, Annex I<br>[`eu-esrs-s4`](../../catalog/atlas/eu.json#L1134) · Annex I, ESRS S4, S4-2, S4-3
 
 **Limit · 界線** Original ESRS set. Verify CSRD scope, the reporting year, applicable amendments and phase-ins. Apply the disclosure-specific materiality rules.
 
@@ -816,7 +963,7 @@ European Commission · Standard / 準則與標準 · EU · Delegated Regulation 
 
 **Do pre-contractual and periodic disclosures use consistent indicators and boundaries?**<br>締約前及定期揭露是否使用一致的指標與邊界？
 
-European Commission · Law / 法規 · EU · Delegated Regulation (EU) 2022/1288<br>[`eu-sfdr-rts`](../../catalog/atlas/eu.json#L1196) · Annexes I–V
+European Commission · Law / 法規 · EU · Delegated Regulation (EU) 2022/1288<br>[`eu-sfdr-rts`](../../catalog/atlas/eu.json#L1320) · Annexes I–V
 
 **Limit · 界線** Choose the applicable product template and check later amendments.
 
@@ -826,7 +973,7 @@ European Commission · Law / 法規 · EU · Delegated Regulation (EU) 2022/1288
 
 **For a non-financial undertaking, can turnover, CapEx and OpEx indicators be reconciled to the accounts?**<br>非金融企業的營業額、資本支出與營業支出指標能否與帳目勾稽？
 
-European Commission · Law / 法規 · EU · Delegated Regulation (EU) 2021/2178<br>[`eu-taxonomy-disclosure`](../../catalog/atlas/eu.json#L1111) · Art. 2 and Annexes I–II
+European Commission · Law / 法規 · EU · Delegated Regulation (EU) 2021/2178<br>[`eu-taxonomy-disclosure`](../../catalog/atlas/eu.json#L1235) · Art. 2 and Annexes I–II
 
 **Limit · 界線** Use the applicable templates and amendments including 2026/73. Financial undertakings have different indicators.
 
@@ -836,7 +983,7 @@ European Commission · Law / 法規 · EU · Delegated Regulation (EU) 2021/2178
 
 **Which simplified template or revised screening test applies in this financial year?**<br>本會計年度適用何種簡化報表或修訂後的篩選標準？
 
-European Commission · Law / 法規 · EU · Delegated Regulation (EU) 2026/73<br>[`eu-taxonomy-update`](../../catalog/atlas/eu.json#L1162) · Arts. 1–4
+European Commission · Law / 法規 · EU · Delegated Regulation (EU) 2026/73<br>[`eu-taxonomy-update`](../../catalog/atlas/eu.json#L1286) · Arts. 1–4
 
 **Limit · 界線** Read with 2021/2178, 2021/2139 and 2023/2486. Check the reporting period and transitional options.
 
@@ -856,7 +1003,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · D
 
 **What public methodology and assumptions underlie the rating used in procurement?**<br>採購採用的評等依據哪些公開方法與假設？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2024/3005<br>[`eu-esg-ratings`](../../catalog/atlas/eu.json#L2434) · Arts. 4, 23 and Annex III
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2024/3005<br>[`eu-esg-ratings`](../../catalog/atlas/eu.json#L3006) · Arts. 4, 23 and Annex III
 
 **Limit · 界線** Check provider scope, authorisation route and transition. A rating is distinct from evidence that the supplier meets a contract.
 
@@ -866,7 +1013,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 **Does the installation have the permit and allowance records for its covered emissions?**<br>該設施是否備有受管制排放的許可及配額紀錄？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Directive 2003/87/EC<br>[`eu-ets`](../../catalog/atlas/eu.json#L1367) · Arts. 4, 6, 12 and Annex I
+European Parliament and Council of the European Union · Law / 法規 · EU · Directive 2003/87/EC<br>[`eu-ets`](../../catalog/atlas/eu.json#L1579) · Arts. 4, 6, 12 and Annex I
 
 **Limit · 界線** Founding text only. Review amended scope, sector-specific rules and national implementation.
 
@@ -876,19 +1023,9 @@ European Parliament and Council of the European Union · Law / 法規 · EU · D
 
 **Which vessel voyages and emissions enter the operator’s phased surrender obligation?**<br>營運人分階段繳回配額的義務涵蓋哪些航次與排放？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2023/959<br>[`eu-ets-reform`](../../catalog/atlas/eu.json#L1384) · Art. 1
+European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2023/959<br>[`eu-ets-reform`](../../catalog/atlas/eu.json#L1596) · Art. 1
 
 **Limit · 界線** Check ship type, ports, reporting year and exemptions alongside the amended ETS and MRV rules.
-
-<a name="wse-eu-fueleu"></a>
-
-### [FuelEU Maritime](https://publications.europa.eu/resource/cellar/c9a4756f-58e4-11ee-9220-01aa75ed71a1.0006.03/DOC_1) · Renewable and low-carbon fuels in maritime transport
-
-**Can the shipping company reconstruct onboard energy intensity from the monitoring plan?**<br>航商能否依監測計畫重算船上用能的溫室氣體排放強度？
-
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2023/1805<br>[`eu-fueleu`](../../catalog/atlas/eu.json#L1452) · Arts. 4, 8 and Annex I
-
-**Limit · 界線** Check vessel coverage, voyage allocation and applicable year. A cargo footprint has a different boundary.
 
 <a name="wse-eu-maritime-mrv"></a>
 
@@ -896,19 +1033,9 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 **Can the ship’s emissions report be traced to its monitoring plan and verification record?**<br>船舶排放報告能否追溯至監測計畫及查證紀錄？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2015/757<br>[`eu-maritime-mrv`](../../catalog/atlas/eu.json#L1486) · Arts. 6, 11, 13
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2015/757<br>[`eu-maritime-mrv`](../../catalog/atlas/eu.json#L1724) · Arts. 6, 11, 13
 
 **Limit · 界線** Check amended greenhouse gas scope, ship types and voyage boundaries for the period.
-
-<a name="wse-eu-omnibus"></a>
-
-### [Omnibus I Directive](https://publications.europa.eu/resource/cellar/2f337274-12b4-11f1-8870-01aa75ed71a1.0006.03/DOC_1) · Amendments to reporting, assurance and corporate due diligence
-
-**Which revised perimeter and transposition dates matter for this business?**<br>哪些修正後的適用範圍與國內法轉置期限影響本企業？
-
-European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2026/470<br>[`eu-omnibus`](../../catalog/atlas/eu.json#L754) · Arts. 1–5
-
-**Limit · 界線** Article 5 distinguishes the 19 March 2027 and 26 July 2028 transposition deadlines. Verify the operative national provision and application period independently.
 
 <a name="wse-eu-red"></a>
 
@@ -916,7 +1043,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · D
 
 **Can the purchaser reconcile claimed renewable supply with the relevant guarantees of origin?**<br>採購方能否以相應的能源來源保證核對再生能源供應主張？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2018/2001<br>[`eu-red`](../../catalog/atlas/eu.json#L1401) · Arts. 19, 29
+European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2018/2001<br>[`eu-red`](../../catalog/atlas/eu.json#L1613) · Arts. 19, 29
 
 **Limit · 界線** Check national rules and amendments. A guarantee of origin alone does not establish a buyer-specific procurement claim.
 
@@ -926,7 +1053,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · D
 
 **How do amended renewable energy provisions affect this industrial energy plan?**<br>修訂後的再生能源規定如何影響此工業能源計畫？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2023/2413<br>[`eu-red-iii`](../../catalog/atlas/eu.json#L1418) · Art. 1
+European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2023/2413<br>[`eu-red-iii`](../../catalog/atlas/eu.json#L1630) · Art. 1
 
 **Limit · 界線** Distinguish Member State targets from duties imposed on individual operators through national measures.
 
@@ -936,7 +1063,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · D
 
 **What supply records support the sustainable aviation fuel share for covered airports?**<br>哪些供應紀錄支持受規範機場的永續航空燃油占比？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2023/2405<br>[`eu-refueleu`](../../catalog/atlas/eu.json#L1469) · Arts. 4, 8, 15 and Annex I
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2023/2405<br>[`eu-refueleu`](../../catalog/atlas/eu.json#L1707) · Arts. 4, 8, 15 and Annex I
 
 **Limit · 界線** Separate fuel supplier and aircraft operator duties. Check the period and available flexibility.
 
@@ -946,7 +1073,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 **How does the product disclosure substantiate its sustainability commitments before sale?**<br>金融商品銷售前的揭露如何佐證其永續承諾？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2019/2088<br>[`eu-sfdr`](../../catalog/atlas/eu.json#L1179) · Arts. 4, 6, 8–9
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2019/2088<br>[`eu-sfdr`](../../catalog/atlas/eu.json#L1303) · Arts. 4, 6, 8–9
 
 **Limit · 界線** Distinguish entity-level duties and product disclosures. Articles 8 and 9 do not provide a quality rating.
 
@@ -956,7 +1083,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 **Which earlier reporting or due diligence dates moved for this cohort?**<br>該類企業的申報或盡職調查日期有哪些變動？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2025/794<br>[`eu-stop-clock`](../../catalog/atlas/eu.json#L737) · Arts. 1–3
+European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2025/794<br>[`eu-stop-clock`](../../catalog/atlas/eu.json#L799) · Arts. 1–3
 
 **Limit · 界線** A timetable amendment cannot establish current scope. Recheck 2026/470 and national measures.
 

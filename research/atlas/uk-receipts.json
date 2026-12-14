@@ -1,0 +1,677 @@
+{
+  "version": "wse-source-receipts/1",
+  "observed": "2026-12-14",
+  "method": "Individual HTTPS GETs from legislation.gov.uk. SHA-256 over the returned HTML bytes, following redirects. Reviewed numbered provisions in the revised views served on the observation date. Each row identifies a provision, not a separate Act.",
+  "rights": [
+    "Public sector information from legislation.gov.uk, The National Archives. Open Government Licence v3.0 where applicable (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). WSE questions and examples are original, not official translations. Publisher texts are not redistributed."
+  ],
+  "limitations": [
+    "Review the applicable point-in-time law including outstanding amendments, commencement, transitional provisions, territorial extent and exceptions. The observation date is not a commencement date.",
+    "Evidence prompts address selected branches. Record applicability and specialist judgement separately. A positive response cannot establish legal compliance."
+  ],
+  "observations": [
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/172",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2006/46/section/172",
+      "bytes": 48553,
+      "sha256": "14d119d92a4f9c7cd0f00d693f9ba513390a5343076d38fe5602b0f79c7070e9",
+      "retrieved": "2026-12-14T03:46:05+00:00",
+      "title": "Companies Act 2006",
+      "sourceIds": [
+        "uk-ca-172"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/414CZA",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2006/46/section/414CZA",
+      "bytes": 40744,
+      "sha256": "4a661c4dc1bfcc6af88495560c4d59477743e773ecfd84e21884e8f6c3b4f793",
+      "retrieved": "2026-12-14T03:46:11+00:00",
+      "title": "Companies Act 2006",
+      "sourceIds": [
+        "uk-ca-414cza"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/414CB",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2006/46/section/414CB",
+      "bytes": 73939,
+      "sha256": "1fcc7008f140f6af89b84939d62791a600deb8efdda064bc42c9a715e7625f08",
+      "retrieved": "2026-12-14T03:46:16+00:00",
+      "title": "Companies Act 2006",
+      "sourceIds": [
+        "uk-ca-414cb"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/414D",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2006/46/section/414D",
+      "bytes": 43640,
+      "sha256": "51308224f4f41b21a1394b1be7ac2e194109cb248792b891e330788c52816837",
+      "retrieved": "2026-12-14T03:46:21+00:00",
+      "title": "Companies Act 2006",
+      "sourceIds": [
+        "uk-ca-414d"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/386",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2006/46/section/386",
+      "bytes": 51933,
+      "sha256": "ecdf98822f2a778e42df8cef7327f0dc16dc84d82fcd5b374bf9eb13513a5775",
+      "retrieved": "2026-12-14T03:46:27+00:00",
+      "title": "Companies Act 2006",
+      "sourceIds": [
+        "uk-ca-386"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/393",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2006/46/section/393",
+      "bytes": 47255,
+      "sha256": "d3627cb1ef502334020b38423b3392739ff371cebef18f42dc17bda883e4fbb1",
+      "retrieved": "2026-12-14T03:46:33+00:00",
+      "title": "Companies Act 2006",
+      "sourceIds": [
+        "uk-ca-393"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/177",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2006/46/section/177",
+      "bytes": 48979,
+      "sha256": "b8e8ca639b6ce335eeb75caa4419ea78d1b315e1eb9580fae93ed7998f29b90b",
+      "retrieved": "2026-12-14T03:46:38+00:00",
+      "title": "Companies Act 2006",
+      "sourceIds": [
+        "uk-ca-177"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/498",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2006/46/section/498",
+      "bytes": 74368,
+      "sha256": "e9ed93f12a0265c2d7f182c16a312cfa02a2341d2ef07f4ea49f4ae2dba7ebff",
+      "retrieved": "2026-12-14T03:46:51+00:00",
+      "title": "Companies Act 2006",
+      "sourceIds": [
+        "uk-ca-498"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2010/23/section/8",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2010/23/section/8",
+      "bytes": 31279,
+      "sha256": "8be430e2b18689851d5cccc09506461250a38aea20faa8c8490bf7b407af69b5",
+      "retrieved": "2026-12-14T03:46:57+00:00",
+      "title": "Bribery Act 2010",
+      "sourceIds": [
+        "uk-bribery-associates"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2023/56/section/201",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2023/56/section/201",
+      "bytes": 44331,
+      "sha256": "1e6a85ade2b43d132204e936a2bdf337cccaad03851c7e64b1fe7aba36ed34e2",
+      "retrieved": "2026-12-14T03:47:02+00:00",
+      "title": "Economic Crime and Corporate Transparency Act 2023",
+      "sourceIds": [
+        "uk-eccta-size"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2017/22/section/45",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2017/22/section/45",
+      "bytes": 39910,
+      "sha256": "4f87292c0e270d34c3f9e13cc00f7a81f1bd406a02d10e4004f053d8a70d52ae",
+      "retrieved": "2026-12-14T03:47:09+00:00",
+      "title": "Criminal Finances Act 2017",
+      "sourceIds": [
+        "uk-tax-facilitation"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/eur/2016/679/article/28",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/eur/2016/679/article/28",
+      "bytes": 62669,
+      "sha256": "45f5c7232fae977f76210c2622a7793da5d55fd66dc49a23796f4140def68a77",
+      "retrieved": "2026-12-14T03:47:14+00:00",
+      "title": "Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data (United Kingdom General Data Protection Regulation) (Text with EEA relevance)",
+      "sourceIds": [
+        "uk-gdpr-28"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/eur/2016/679/article/35",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/eur/2016/679/article/35",
+      "bytes": 54102,
+      "sha256": "d2acc688e3c041d462d82769a704ec6913eaa1b41442ee6d911eaedde1b1fe5d",
+      "retrieved": "2026-12-14T03:47:20+00:00",
+      "title": "Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data (United Kingdom General Data Protection Regulation) (Text with EEA relevance)",
+      "sourceIds": [
+        "uk-gdpr-35"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/eur/2016/679/article/30",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/eur/2016/679/article/30",
+      "bytes": 46688,
+      "sha256": "9dd6aaae2fdfe4bdb4609a01ab88402496730c7dbe2c2ccd77908fadeb1d5b26",
+      "retrieved": "2026-12-14T03:47:33+00:00",
+      "title": "Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data (United Kingdom General Data Protection Regulation) (Text with EEA relevance)",
+      "sourceIds": [
+        "uk-gdpr-30"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/eur/2016/679/article/33",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/eur/2016/679/article/33",
+      "bytes": 50581,
+      "sha256": "a3b4c57bc830146773452b0de967453738644b2303e3db1a2cba3642cf8dcd79",
+      "retrieved": "2026-12-14T03:47:38+00:00",
+      "title": "Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data (United Kingdom General Data Protection Regulation) (Text with EEA relevance)",
+      "sourceIds": [
+        "uk-gdpr-33"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/1974/37/section/2",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/1974/37/section/2",
+      "bytes": 49103,
+      "sha256": "ca64a1caf7dd9b8e535934ac3e7a1cdf0d1ed5b62720b9a04ae9c3adc61c8497",
+      "retrieved": "2026-12-14T03:47:43+00:00",
+      "title": "Health and Safety at Work etc. Act 1974",
+      "sourceIds": [
+        "uk-hswa-2"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/1974/37/section/3",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/1974/37/section/3",
+      "bytes": 51828,
+      "sha256": "e8051f56b888076f09dd2f2eea3221ea64025b2751fa59d985abfbbcce615ac6",
+      "retrieved": "2026-12-14T03:47:49+00:00",
+      "title": "Health and Safety at Work etc. Act 1974",
+      "sourceIds": [
+        "uk-hswa-3"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/1974/37/section/6",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/1974/37/section/6",
+      "bytes": 68966,
+      "sha256": "0c05e7df6ca277bc02fef31f0576606c541e0c9bc5a027412257dde5ff6481bf",
+      "retrieved": "2026-12-14T03:47:54+00:00",
+      "title": "Health and Safety at Work etc. Act 1974",
+      "sourceIds": [
+        "uk-hswa-6"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/uksi/1998/2306/regulation/4",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/uksi/1998/2306/regulation/4",
+      "bytes": 32032,
+      "sha256": "cf245de2d40bb25474ac7d3abf9b9c446c7a42bc349c997709ce6f1bed4907b3",
+      "retrieved": "2026-12-14T03:48:00+00:00",
+      "title": "The Provision and Use of Work Equipment Regulations 1998",
+      "sourceIds": [
+        "uk-puwer-4"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/uksi/1998/2306/regulation/5",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/uksi/1998/2306/regulation/5",
+      "bytes": 28620,
+      "sha256": "b5bec80a33e860aa2a4de0b964210ccc3c5070fd11218f1a8284f0b9689a4219",
+      "retrieved": "2026-12-14T03:48:06+00:00",
+      "title": "The Provision and Use of Work Equipment Regulations 1998",
+      "sourceIds": [
+        "uk-puwer-5"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/uksi/1998/2306/regulation/6",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/uksi/1998/2306/regulation/6",
+      "bytes": 38657,
+      "sha256": "95437f2d0c75547c31a6499f7b0e916b89379fffededdf8db290173d58a91faf",
+      "retrieved": "2026-12-14T03:48:11+00:00",
+      "title": "The Provision and Use of Work Equipment Regulations 1998",
+      "sourceIds": [
+        "uk-puwer-6"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/uksi/1998/2306/regulation/9",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/uksi/1998/2306/regulation/9",
+      "bytes": 28996,
+      "sha256": "e4417ed54583ff696607e37a1fad0e73bf421b89e1b824cbaf7d714b2b0122b2",
+      "retrieved": "2026-12-14T03:48:17+00:00",
+      "title": "The Provision and Use of Work Equipment Regulations 1998",
+      "sourceIds": [
+        "uk-puwer-9"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/uksi/2016/1154/regulation/12",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/uksi/2016/1154/regulation/12",
+      "bytes": 117766,
+      "sha256": "ed6f9e50e4e32657c538daff7df8bab5088de5057ead00f4e7934ee5b20ae8e6",
+      "retrieved": "2026-12-14T03:48:23+00:00",
+      "title": "The Environmental Permitting (England and Wales) Regulations 2016",
+      "sourceIds": [
+        "uk-environmental-permit"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/1990/43/section/34",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/1990/43/section/34",
+      "bytes": 175860,
+      "sha256": "cbe9772bae084eb85d6e4387b43e2dda63b4612db8c46595a68e8c9360fe1751",
+      "retrieved": "2026-12-14T03:48:28+00:00",
+      "title": "Environmental Protection Act 1990",
+      "sourceIds": [
+        "uk-waste-transfer"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2010/15/section/40A",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2010/15/section/40A",
+      "bytes": 44192,
+      "sha256": "2d86e00559a5ff34dc444118acbeda4489a37096ac921702400a0c11cdbefaa2",
+      "retrieved": "2026-12-14T03:48:34+00:00",
+      "title": "Equality Act 2010",
+      "sourceIds": [
+        "uk-harassment-prevention"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2023/54/section/52",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2023/54/section/52",
+      "bytes": 37023,
+      "sha256": "160de41e84c5d74061bad21b1040d4cef3f1fea7338d0b31deb4d1dea2e1a8ec",
+      "retrieved": "2026-12-14T03:48:40+00:00",
+      "title": "Procurement Act 2023",
+      "sourceIds": [
+        "uk-procurement-52"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2023/54/section/68",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2023/54/section/68",
+      "bytes": 41037,
+      "sha256": "fded4a0b68b31cb7346a151c83ca6186259b3a38c6ca7268bd4b87904dd13c51",
+      "retrieved": "2026-12-14T03:48:46+00:00",
+      "title": "Procurement Act 2023",
+      "sourceIds": [
+        "uk-procurement-68"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2023/54/section/73",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2023/54/section/73",
+      "bytes": 37238,
+      "sha256": "cf7ccadbd13edb8f0c8f862708e97afc339e667aec6aab8025437ab1b08cd414",
+      "retrieved": "2026-12-14T03:50:04+00:00",
+      "title": "Procurement Act 2023",
+      "sourceIds": [
+        "uk-procurement-73"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2021/25/section/13",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2021/25/section/13",
+      "bytes": 33508,
+      "sha256": "b0b1005bc65e58467f5f8c02bd00c8317bf22b272e1dc5a0157624a85a30aa41",
+      "retrieved": "2026-12-14T03:48:51+00:00",
+      "title": "National Security and Investment Act 2021",
+      "sourceIds": [
+        "uk-nsi-acquisition"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/1998/41/section/2",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/1998/41/section/2",
+      "bytes": 62240,
+      "sha256": "2f22ab331a8b831b5aa762d1bc153fc1864d6e10668fa208f4e9eb29e93805af",
+      "retrieved": "2026-12-14T03:49:00+00:00",
+      "title": "Competition Act 1998",
+      "sourceIds": [
+        "uk-competition-agreements"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/1998/41/section/18",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/1998/41/section/18",
+      "bytes": 40943,
+      "sha256": "fa0d9eb1c02641f56179ce5529fae0bd3f105bde6ca1e58d1f58dfafa03cf512",
+      "retrieved": "2026-12-14T03:49:07+00:00",
+      "title": "Competition Act 1998",
+      "sourceIds": [
+        "uk-competition-dominance"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2015/15/section/9",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2015/15/section/9",
+      "bytes": 42709,
+      "sha256": "830a65c47126672241561bae8bb0d28dc188ce0d649824cd5b316a8e8507c78d",
+      "retrieved": "2026-12-14T03:49:12+00:00",
+      "title": "Consumer Rights Act 2015",
+      "sourceIds": [
+        "uk-consumer-quality"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/1979/54/section/14",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/1979/54/section/14",
+      "bytes": 46548,
+      "sha256": "51e6ba86426bc90e0c29e9a14b981a9179d2e2ed0e42407f6cb114ea87ba248b",
+      "retrieved": "2026-12-14T03:49:19+00:00",
+      "title": "Sale of Goods Act 1979",
+      "sourceIds": [
+        "uk-sale-fitness"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2024/13/section/226",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2024/13/section/226",
+      "bytes": 42675,
+      "sha256": "cfc98fba3f4e87418e5bf7a92206eb5d6e318fe723acafecbbbcfe1a9cfcd489",
+      "retrieved": "2026-12-14T03:49:24+00:00",
+      "title": "Digital Markets, Competition and Consumers Act 2024",
+      "sourceIds": [
+        "uk-consumer-claims"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/uksi/2017/692/regulation/27",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/uksi/2017/692/regulation/27",
+      "bytes": 77533,
+      "sha256": "74b158b9fa16acb20114bbaf1861c00b8278a732ac60f596aba2b40793e1ec28",
+      "retrieved": "2026-12-14T03:49:29+00:00",
+      "title": "The Money Laundering, Terrorist Financing and Transfer of Funds (Information on the Payer) Regulations 2017",
+      "sourceIds": [
+        "uk-mlr-27"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/uksi/2017/692/regulation/28",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/uksi/2017/692/regulation/28",
+      "bytes": 67092,
+      "sha256": "90ca0fb78a9c6f3169e7574db6b718d056c3dadba2c2576846c9f6c952615a11",
+      "retrieved": "2026-12-14T03:49:36+00:00",
+      "title": "The Money Laundering, Terrorist Financing and Transfer of Funds (Information on the Payer) Regulations 2017",
+      "sourceIds": [
+        "uk-mlr-28"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/uksi/2017/692/regulation/40",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/uksi/2017/692/regulation/40",
+      "bytes": 53327,
+      "sha256": "97edb89c0b3a2e752c4568d1c2bda51f10c09d20acc7330c90f0cf4ff16adb4c",
+      "retrieved": "2026-12-14T03:49:41+00:00",
+      "title": "The Money Laundering, Terrorist Financing and Transfer of Funds (Information on the Payer) Regulations 2017",
+      "sourceIds": [
+        "uk-mlr-40"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/414C",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2006/46/section/414C",
+      "bytes": 57593,
+      "sha256": "2ed9f7b6d2f30e9498511d5d26855d983edf362202ff1754430f63e19983b1a9",
+      "retrieved": "2026-12-14T03:49:48+00:00",
+      "title": "Companies Act 2006",
+      "sourceIds": [
+        "uk-ca-414c"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/174",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2006/46/section/174",
+      "bytes": 48050,
+      "sha256": "db51b877f3b54c1bf1a418ce57a71dcab4c47e0ca586d38f2c66a4f39d29ff3c",
+      "retrieved": "2026-12-14T03:49:54+00:00",
+      "title": "Companies Act 2006",
+      "sourceIds": [
+        "uk-ca-174"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/248",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2006/46/section/248",
+      "bytes": 38743,
+      "sha256": "88bad3152ac3afbd2d957aa0842cadaa5da865a4092dfd5e9909a324f815dcc3",
+      "retrieved": "2026-12-14T03:49:59+00:00",
+      "title": "Companies Act 2006",
+      "sourceIds": [
+        "uk-ca-248"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/475",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2006/46/section/475",
+      "bytes": 49316,
+      "sha256": "7f3c4e8373f7cdfb65f6c33a954aaed08d3546a994cd15340cb2f630109b3968",
+      "retrieved": "2026-12-14T03:50:10+00:00",
+      "title": "Companies Act 2006",
+      "sourceIds": [
+        "uk-ca-475"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/414CA",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2006/46/section/414CA",
+      "bytes": 89527,
+      "sha256": "ef7e15d1de80567c3e54a88381791e94c4d67de13490265ee4301384b6b09c52",
+      "retrieved": "2026-12-14T03:50:15+00:00",
+      "title": "Companies Act 2006",
+      "sourceIds": [
+        "uk-ca-414ca"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/496",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2006/46/section/496",
+      "bytes": 60166,
+      "sha256": "b88b8c3f105e8159288cb67af20895af29715514c539c47f96f000c134e57a04",
+      "retrieved": "2026-12-14T03:50:20+00:00",
+      "title": "Companies Act 2006",
+      "sourceIds": [
+        "uk-ca-496"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/495",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2006/46/section/495",
+      "bytes": 82363,
+      "sha256": "0eaa45d3d6fd1ae3136e68d92e8bd5e342038a78ae573eaaab8cedcf2890abcc",
+      "retrieved": "2026-12-14T03:50:26+00:00",
+      "title": "Companies Act 2006",
+      "sourceIds": [
+        "uk-ca-495"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/eur/2016/679/article/44A",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/eur/2016/679/article/44A",
+      "bytes": 36751,
+      "sha256": "72a44d708192984c65777395ecd5f6da55ee3bc4112665628558d5d5184f0525",
+      "retrieved": "2026-12-14T03:50:46+00:00",
+      "title": "Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data (United Kingdom General Data Protection Regulation) (Text with EEA relevance)",
+      "sourceIds": [
+        "uk-gdpr-44a"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/eur/2016/679/article/46",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/eur/2016/679/article/46",
+      "bytes": 78341,
+      "sha256": "756995f1443264cb10a002641d9b4c7db3e8ae27abb84fc6721d11cf7c2d4152",
+      "retrieved": "2026-12-14T03:50:51+00:00",
+      "title": "Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data (United Kingdom General Data Protection Regulation) (Text with EEA relevance)",
+      "sourceIds": [
+        "uk-gdpr-46"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2023/56/section/202",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2023/56/section/202",
+      "bytes": 41629,
+      "sha256": "b59a59dab0a5d8c22384a85977416c2dde7b58c8ac6d7db4dc5b50a68fddeb88",
+      "retrieved": "2026-12-14T03:50:57+00:00",
+      "title": "Economic Crime and Corporate Transparency Act 2023",
+      "sourceIds": [
+        "uk-eccta-parent"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2023/54/section/71",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2023/54/section/71",
+      "bytes": 38525,
+      "sha256": "8c7e816906da2055d64056e7859df815908485a79e7269378f1947d0f1d47e71",
+      "retrieved": "2026-12-14T03:51:02+00:00",
+      "title": "Procurement Act 2023",
+      "sourceIds": [
+        "uk-procurement-71"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2023/54/section/57",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2023/54/section/57",
+      "bytes": 40842,
+      "sha256": "d4ba56202a019bb373dfb569dd9984c84f6d3392f9e6f77280704e96be8e54c4",
+      "retrieved": "2026-12-14T03:51:09+00:00",
+      "title": "Procurement Act 2023",
+      "sourceIds": [
+        "uk-procurement-57"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2023/54/section/58",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/ukpga/2023/54/section/58",
+      "bytes": 40126,
+      "sha256": "b867e1c15546198de236a880bb30d4f46009be41f28214c4441fed72e088e108",
+      "retrieved": "2026-12-14T03:51:14+00:00",
+      "title": "Procurement Act 2023",
+      "sourceIds": [
+        "uk-procurement-58"
+      ],
+      "basis": "Legislation.gov.uk HTML provision. Check commencement, amendments and territorial extent at the decision date."
+    }
+  ],
+  "excluded": [
+    {
+      "url": "https://www.legislation.gov.uk/eur/2016/679/article/44",
+      "status": 200,
+      "resolved": "https://www.legislation.gov.uk/eur/2016/679/article/44",
+      "bytes": 34505,
+      "sha256": "3159c8027442bddbfa03e33bbc1c0f1f2edfb4cca89a9ed976f49e64653f8ea2",
+      "retrieved": "2026-12-14T03:47:27+00:00",
+      "title": "Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data (United Kingdom General Data Protection Regulation) (Text with EEA relevance)",
+      "reason": "Editorial note F1 records omission of former UK GDPR Article 44 on 5 February 2026. See UK GDPR Article 44A instead for the revised UK transfer principle."
+    }
+  ],
+  "failures": []
+}

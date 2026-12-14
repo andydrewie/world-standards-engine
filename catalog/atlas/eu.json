@@ -731,7 +731,69 @@
         "Which actual or potential impacts in the chain of activities require prioritisation?",
         "活動鏈中有哪些實際或潛在衝擊須優先處理？"
       ],
-      "limit": "The original text has been amended. Verify 2025/794 and 2026/470, implementation and dates before selecting controls."
+      "limit": "Original text. Apply amendments 2025/794 and 2026/470 and verify national implementation. Under revised Article 37, national measures apply from 26 July 2029, with Article 16 reporting for financial years starting on or after 1 January 2030.",
+      "checks": [
+        {
+          "id": "sme-terms",
+          "question": [
+            "Where an SME gives contractual assurances, has the company assessed the fairness of the terms and the need for support?",
+            "中小企業提供契約承諾時，公司是否評估條款的公平性與提供支援的必要性？"
+          ],
+          "need": [
+            "Terms review covering reasonableness and non-discrimination, with the support assessment.",
+            "條款合理性及無歧視審查與支援需求評估。"
+          ],
+          "locator": "Art. 10(5)"
+        },
+        {
+          "id": "verification",
+          "question": [
+            "When a partner gives contractual assurances to prevent adverse impacts, has the company taken appropriate steps to verify compliance?",
+            "夥伴以契約承諾預防負面衝擊時，公司是否採取適當措施查核履約狀況？"
+          ],
+          "need": [
+            "Contract clauses, partner activities covered and evidence of the verification performed.",
+            "契約條款、涵蓋的夥伴活動及實際查核證據。"
+          ],
+          "locator": "Art. 10(2)(b), (4)–(5)"
+        },
+        {
+          "id": "consult",
+          "question": [
+            "Was the due diligence policy developed after consulting employees and their representatives?",
+            "制定盡職調查政策前是否諮詢員工及其代表？"
+          ],
+          "need": [
+            "Consultation minutes and dated policy drafts.",
+            "諮詢紀錄及註明日期的政策草案。"
+          ],
+          "locator": "Art. 7(2)"
+        },
+        {
+          "id": "priorities",
+          "question": [
+            "If impacts cannot all be addressed at once, does the order reflect severity and likelihood?",
+            "若無法同時處理所有衝擊，優先順序是否反映嚴重程度及發生可能性？"
+          ],
+          "need": [
+            "Impact register and rationale for deferring each action.",
+            "衝擊清冊與各項行動延期的理由。"
+          ],
+          "locator": "Art. 9(1)–(2)"
+        },
+        {
+          "id": "remedy",
+          "question": [
+            "Where the company caused or jointly caused an actual adverse impact, did it provide remediation?",
+            "若公司造成或共同造成實際負面衝擊，是否已提供補救？"
+          ],
+          "need": [
+            "Causation review and record of remedy delivered to affected people or the environment.",
+            "因果關係審查及對受影響者或環境提供補救的紀錄。"
+          ],
+          "locator": "Art. 12(1)"
+        }
+      ]
     },
     {
       "id": "eu-stop-clock",
@@ -765,7 +827,69 @@
         "Which revised perimeter and transposition dates matter for this business?",
         "哪些修正後的適用範圍與國內法轉置期限影響本企業？"
       ],
-      "limit": "Article 5 distinguishes the 19 March 2027 and 26 July 2028 transposition deadlines. Verify the operative national provision and application period independently."
+      "limit": "Article 5 distinguishes the 19 March 2027 and 26 July 2028 transposition deadlines. Verify the operative national provision and application period independently. These CSDDD questions sample individual company tests. Check consecutive years, group and franchise routes, exceptions and Article 4(22) application dates separately.",
+      "checks": [
+        {
+          "id": "direct-request",
+          "question": [
+            "If several partners can provide the information, did the company, where reasonable, ask first at the point in the chain where the impact is most likely?",
+            "若多家夥伴能提供相同資料，公司是否在合理情況下優先向最可能發生衝擊的夥伴直接索取？"
+          ],
+          "need": [
+            "Record of potential sources and why the selected partner was approached.",
+            "可能資料來源及選定索資對象的理由。"
+          ],
+          "locator": "Art. 4(6)(b), amended CSDDD Art. 8(2a)(b)"
+        },
+        {
+          "id": "eu-company",
+          "question": [
+            "Does the EU company file show whether both thresholds were exceeded (5,000 employees on average and €1.5 billion in worldwide net turnover)?",
+            "歐盟公司資料是否載明平均員工人數及全球營業淨額是否均超過門檻（5,000 人及 15 億歐元）？"
+          ],
+          "need": [
+            "Staff calculation and turnover reconciliation for the last year whose accounts were or should have been adopted.",
+            "最近已通過或應通過財報之會計年度的人數計算及營業淨額調節表。"
+          ],
+          "locator": "Art. 4(2)(a)(i), amended CSDDD Art. 2(1)(a)"
+        },
+        {
+          "id": "third-country",
+          "question": [
+            "Does the non-EU company file show whether EU net turnover exceeded €1.5 billion in the year preceding the last financial year?",
+            "非歐盟公司資料是否載明上一會計年度之前一年度在歐盟產生的營業淨額是否超過 15 億歐元？"
+          ],
+          "need": [
+            "Territorial sales reconciliation for that specific year.",
+            "該年度按銷售地區編製的調節表。"
+          ],
+          "locator": "Art. 4(2)(b)(i), amended CSDDD Art. 2(2)(a)"
+        },
+        {
+          "id": "scope",
+          "question": [
+            "Does the initial review use only reasonably available information to target the most likely and severe impacts across operations, subsidiaries and relevant business partners?",
+            "初步審查是否僅依合理可得的資料，找出自身營運、子公司與相關業務夥伴最可能發生且最嚴重的衝擊？"
+          ],
+          "need": [
+            "Activity map, information sources and selection of areas for in-depth assessment.",
+            "活動分布圖、資料來源及深入評估範圍的選擇依據。"
+          ],
+          "locator": "Art. 4(6)(a), amended CSDDD Art. 8(2)"
+        },
+        {
+          "id": "requests",
+          "question": [
+            "For a partner with fewer than 5,000 employees, is each requested item necessary for the in-depth assessment and unavailable by other reasonable means?",
+            "向員工少於五千人的業務夥伴索取的每項資料，是否為深入評估所必需，且無法以其他合理方式取得？"
+          ],
+          "need": [
+            "Partner size, purpose of each request and alternative sources checked.",
+            "夥伴員工人數、各項索資目的與已查閱的其他來源。"
+          ],
+          "locator": "Art. 4(6)(b), amended CSDDD Art. 8(2a)(a)"
+        }
+      ]
     },
     {
       "id": "eu-esrs-quick-fix",
@@ -1344,7 +1468,45 @@
         "Can the operator trace each covered lot to the production plots and assess deforestation risk?",
         "業者能否將受規範批次追溯至生產地塊並評估毀林風險？"
       ],
-      "limit": "Base instrument. Check 2025/2650, product classification, role, origin, risk category and application date."
+      "limit": "Base instrument. Check 2025/2650, product classification, role, origin, risk category and application date.",
+      "checks": [
+        {
+          "id": "wood",
+          "question": [
+            "For a covered wood product, does the lot description give both common and full scientific names of the species?",
+            "受規範木製品的批次說明是否列明樹種俗名及完整學名？"
+          ],
+          "need": [
+            "Species list linked to the bill of materials and lot.",
+            "連結物料清單及批次的樹種表。"
+          ],
+          "locator": "Art. 9(1)(a)"
+        },
+        {
+          "id": "plots",
+          "question": [
+            "Under the standard crop route, can the lot be traced to the country, every production plot and the production dates or range?",
+            "依一般作物程序，該批次是否可追溯至生產國、所有生產地塊及生產日期或期間？"
+          ],
+          "need": [
+            "Lot genealogy, plot coordinates and harvest records including mixed inputs.",
+            "批次追溯表、地塊座標及含混料來源的採收紀錄。"
+          ],
+          "locator": "Art. 9(1)(c)–(d)"
+        },
+        {
+          "id": "risk",
+          "question": [
+            "Where a risk assessment is required, did the operator establish no or negligible risk before placing or exporting the product?",
+            "須評估風險時，業者是否在投放市場或出口前確認無風險或風險可忽略？"
+          ],
+          "need": [
+            "Dated assessment, any mitigation and the residual risk decision linked to the lot.",
+            "附日期的評估、必要的緩解措施與該批次的剩餘風險判斷。"
+          ],
+          "locator": "Arts. 10(1), 11(1)"
+        }
+      ]
     },
     {
       "id": "eu-eudr-amendment",
@@ -1361,7 +1523,57 @@
         "Which party must file a statement for this product, and from when?",
         "此產品由何方自何時起負責提交聲明？"
       ],
-      "limit": "Article 38 as amended sets 30 December 2026 for the specified provisions, or 30 June 2027 for certain qualifying operators. Check the timber exception, revised roles and product annex."
+      "limit": "Article 38 as amended sets 30 December 2026 for the specified provisions, or 30 June 2027 for certain qualifying operators. Check the timber exception, revised roles and product annex.",
+      "checks": [
+        {
+          "id": "new-risk",
+          "question": [
+            "When new information indicated a risk of non-compliance after market placement, did the operator immediately inform the relevant national authorities and downstream customers?",
+            "產品投放市場後，若新資訊顯示違規風險，業者是否立即通知相關會員國主管機關及下游客戶？"
+          ],
+          "need": [
+            "Discovery time, affected lots, Member States of placement and notifications to authorities and supplied downstream operators and traders.",
+            "發現時間、受影響批次、投放市場的會員國及對主管機關、下游業者與交易商的通知紀錄。"
+          ],
+          "locator": "Art. 1(4)(b), revised Art. 4(5)"
+        },
+        {
+          "id": "handoff",
+          "question": [
+            "Did the operator pass the relevant statement reference or declaration identifier to its downstream operators and traders?",
+            "業者是否向其下游業者及交易商傳遞適用的聲明參考號碼或申報識別碼？"
+          ],
+          "need": [
+            "Order-to-reference link and transmission record for each recipient.",
+            "訂單與識別碼對照及各收件方的傳送紀錄。"
+          ],
+          "locator": "Art. 1(4)(c), revised Art. 4(7)"
+        },
+        {
+          "id": "register",
+          "question": [
+            "Did the non-SME downstream operator or trader register before the covered transaction?",
+            "非中小企業的下游業者或交易商是否在受規範交易前完成登記？"
+          ],
+          "need": [
+            "Size classification, system registration and transaction timestamps.",
+            "企業規模分類、系統登記及交易時間。"
+          ],
+          "locator": "Art. 1(6), revised Art. 5(2)"
+        },
+        {
+          "id": "supplier",
+          "question": [
+            "Where the direct supplier is an operator, can the downstream operator or trader retrieve the supplied product’s statement reference or declaration identifier for five years?",
+            "直接供應商為上游業者時，下游業者或交易商是否能在五年內調出該產品的聲明參考號碼或申報識別碼？"
+          ],
+          "need": [
+            "Supplier role and retained lot records with the applicable identifiers.",
+            "供應商角色及含適用識別碼的批次留存紀錄。"
+          ],
+          "locator": "Art. 1(6), revised Art. 5(3)(a), (4)"
+        }
+      ]
     },
     {
       "id": "eu-ets",
@@ -1463,7 +1675,33 @@
         "Can the shipping company reconstruct onboard energy intensity from the monitoring plan?",
         "航商能否依監測計畫重算船上用能的溫室氣體排放強度？"
       ],
-      "limit": "Check vessel coverage, voyage allocation and applicable year. A cargo footprint has a different boundary."
+      "limit": "Check vessel coverage, voyage allocation and applicable year. A cargo footprint has a different boundary.",
+      "checks": [
+        {
+          "id": "plan",
+          "question": [
+            "Does the ship’s plan identify the monitoring method for onboard energy amounts, types and emission factors?",
+            "該船監測計畫是否載明船上能源用量、種類及排放係數的監測方法？"
+          ],
+          "need": [
+            "Ship identifier and monitoring plan tied to the chosen Annex I method.",
+            "船舶識別碼及對應附件一所選方法的監測計畫。"
+          ],
+          "locator": "Art. 8(1) and Annex I"
+        },
+        {
+          "id": "submission",
+          "question": [
+            "For a ship first covered after 31 August 2024, was the plan submitted to the verifier without undue delay and within two months of its first relevant port call?",
+            "對於 2024 年 8 月 31 日後首次納管的船舶，是否在首次相關靠港後兩個月內向查證機構提交計畫，且無不當延誤？"
+          ],
+          "need": [
+            "First qualifying port call, submission receipt and explanation of any delay.",
+            "首次適用靠港紀錄、提交收據及延誤說明。"
+          ],
+          "locator": "Art. 8(2)"
+        }
+      ]
     },
     {
       "id": "eu-refueleu",
@@ -1676,7 +1914,33 @@
         "Which product-specific delegated act sets passport data, identifiers and access rights?",
         "哪項產品別授權法規規範護照資料、識別碼與存取權？"
       ],
-      "limit": "This is a framework. Confirm the product measure and application date before requesting a passport."
+      "limit": "This is a framework. Confirm the product measure and application date before requesting a passport.",
+      "checks": [
+        {
+          "id": "link",
+          "question": [
+            "Where a passport is required, does the data carrier link it to a persistent unique product identifier?",
+            "須提供產品護照時，資料載體是否將其連結至持續有效的唯一產品識別碼？"
+          ],
+          "need": [
+            "Scan result and identifier mapped to the product scope under the delegated act.",
+            "掃描結果及依授權法規對照產品範圍的識別碼。"
+          ],
+          "locator": "Arts. 9(1), 10(1)(a)"
+        },
+        {
+          "id": "placement",
+          "question": [
+            "Is the carrier physically present at the location specified for the product group?",
+            "資料載體是否實際附於該產品類別指定的位置？"
+          ],
+          "need": [
+            "Applicable measure and photograph of product, packaging or accompanying documentation.",
+            "適用規定及產品、包裝或隨附文件的照片。"
+          ],
+          "locator": "Art. 10(1)(b)"
+        }
+      ]
     },
     {
       "id": "eu-ppwr",
@@ -1693,7 +1957,33 @@
         "Which packaging unit must meet which recyclability and recycled-content criteria?",
         "何種包裝單元應符合哪些可回收性與再生料含量標準？"
       ],
-      "limit": "Check material, contact sensitivity, exemptions and phased dates linked to implementing measures."
+      "limit": "Check material, contact sensitivity, exemptions and phased dates linked to implementing measures.",
+      "checks": [
+        {
+          "id": "design",
+          "question": [
+            "Does the packaging design support material recycling into secondary raw materials able to substitute primary materials?",
+            "包裝設計是否有利於材料回收，使再生原料品質足以替代原生料？"
+          ],
+          "need": [
+            "Component specification and recyclability assessment against the applicable design criteria.",
+            "組件規格及依適用設計準則進行的可回收性評估。"
+          ],
+          "locator": "Art. 6(2)(a)"
+        },
+        {
+          "id": "recycled",
+          "question": [
+            "For each covered packaging type and format, can the post-consumer recycled plastic share be substantiated by plant and year?",
+            "各受規範包裝種類及型式的消費後再生塑膠占比，是否有分廠逐年資料佐證？"
+          ],
+          "need": [
+            "Plant production records, post-consumer feedstock evidence and applicable calculation method.",
+            "各廠生產紀錄、消費後原料證明及適用計算方法。"
+          ],
+          "locator": "Art. 7(1) and Annex II, Table 1"
+        }
+      ]
     },
     {
       "id": "eu-reach",
@@ -1830,7 +2120,33 @@
         "Which producer must register and finance waste management for this sales channel?",
         "此銷售管道由哪一生產者登記並負擔廢棄物管理費用？"
       ],
-      "limit": "Check each Member State’s register, household versus business use and distance sales."
+      "limit": "Check each Member State’s register, household versus business use and distance sales.",
+      "checks": [
+        {
+          "id": "treatment",
+          "question": [
+            "Was free reuse and treatment information provided within one year of first EU placement for this new equipment type?",
+            "此新型設備首次投放歐盟市場後一年內，是否免費提供再使用準備及處理資訊？"
+          ],
+          "need": [
+            "Market date and treatment guide identifying relevant components and hazardous substance locations.",
+            "上市日期及標明相關組件和危害物質位置的處理指南。"
+          ],
+          "locator": "Art. 15(1)"
+        },
+        {
+          "id": "distance",
+          "question": [
+            "For covered distance sales, does the destination Member State’s register cover the producer directly or through its authorised representative?",
+            "適用的遠距銷售中，生產者是否在設備銷售所在會員國直接或透過授權代表完成登記？"
+          ],
+          "need": [
+            "Sales destinations and corresponding national register entries.",
+            "銷售目的地與相應的各國登記資料。"
+          ],
+          "locator": "Art. 16(1)"
+        }
+      ]
     },
     {
       "id": "eu-waste-shipment",
@@ -1847,7 +2163,21 @@
         "Does this waste shipment require prior notification or general information records?",
         "此廢棄物運送須事先通知或備妥一般資訊紀錄？"
       ],
-      "limit": "Check classification, route, purpose, export restrictions and applicable transition."
+      "limit": "Check classification, route, purpose, export restrictions and applicable transition.",
+      "checks": [
+        {
+          "id": "transit",
+          "question": [
+            "On the general information route, is completed Annex VII information electronically available during transport to the required parties?",
+            "採一般資訊程序時，運送途中是否可透過電子方式向指定各方提供已填寫的附件七資料？"
+          ],
+          "need": [
+            "Shipment-specific form and records showing access during transit.",
+            "該批貨物的表單及運送期間的存取紀錄。"
+          ],
+          "locator": "Art. 18(4)"
+        }
+      ]
     },
     {
       "id": "eu-pops",
@@ -1881,7 +2211,81 @@
         "Can the Union importer trace the minerals or metals and support its risk response?",
         "歐盟進口商能否追溯礦產或金屬來源並佐證其風險處置？"
       ],
-      "limit": "Check importer role, annual volume thresholds, product codes and any audit exception."
+      "limit": "Check importer role, annual volume thresholds, product codes and any audit exception.",
+      "checks": [
+        {
+          "id": "contracts",
+          "question": [
+            "Has the importer incorporated its supply chain policy into supplier agreements consistently with Annex II of the OECD guidance?",
+            "進口商是否依經合組織指引附件二將供應鏈政策納入供應商協議？"
+          ],
+          "need": [
+            "Applicable policy version, signed terms and comparison with the relevant model policy.",
+            "適用政策版本、簽署條款及與相關政策範本的比對。"
+          ],
+          "locator": "Art. 4(d)"
+        },
+        {
+          "id": "oversight",
+          "question": [
+            "Can the corporate importer identify senior oversight and retrieve the due diligence system records for at least five years?",
+            "法人進口商能否指出負責監督的高階主管，並調出至少保存五年的盡職調查制度紀錄？"
+          ],
+          "need": [
+            "Management assignment and dated retention evidence.",
+            "管理職責分派及附日期的保存證據。"
+          ],
+          "locator": "Art. 4(c)"
+        },
+        {
+          "id": "warning",
+          "question": [
+            "Can concerns about this supply chain reach an early-warning grievance mechanism?",
+            "該供應鏈的疑慮是否有可用的申訴預警管道？"
+          ],
+          "need": [
+            "Internal process, shared mechanism or access to an external body.",
+            "內部流程、共用機制或外部機構受理管道。"
+          ],
+          "locator": "Art. 4(e)"
+        },
+        {
+          "id": "origin",
+          "question": [
+            "For minerals, does documented custody link the supplier and country of origin to this shipment?",
+            "就礦物而言，保管鏈紀錄是否將供應商及原產國連結至該批貨物？"
+          ],
+          "need": [
+            "Custody records with supplier name, address and origin country.",
+            "載明供應商名稱、地址及原產國的保管鏈紀錄。"
+          ],
+          "locator": "Art. 4(f)(ii)–(iii)"
+        },
+        {
+          "id": "smelters",
+          "question": [
+            "For metals, does the importer have the names and addresses of the smelters and refiners in the chain?",
+            "就金屬而言，進口商是否掌握供應鏈中冶煉廠及精煉廠的名稱及地址？"
+          ],
+          "need": [
+            "Metal lot and facility register reconciled to supplier records.",
+            "金屬批次及廠址清冊與供應商紀錄的核對結果。"
+          ],
+          "locator": "Art. 4(g)(iii)"
+        },
+        {
+          "id": "exception",
+          "question": [
+            "If a metals importer claims the audit exemption, does substantive evidence cover every smelter and refiner in the chain?",
+            "金屬進口商主張稽核豁免時，實質證據是否涵蓋供應鏈中每家冶煉廠及精煉廠？"
+          ],
+          "need": [
+            "Facility-by-facility compliance evidence or proof of exclusive sourcing from listed facilities.",
+            "逐廠合規證據或僅向清單所列廠商採購的證明。"
+          ],
+          "locator": "Art. 6(2)"
+        }
+      ]
     },
     {
       "id": "eu-critical-materials",
@@ -1898,7 +2302,57 @@
         "Which supply vulnerabilities must an identified large manufacturer assess for strategic raw materials?",
         "經認定的大型製造商應評估哪些戰略原物料供應弱點？"
       ],
-      "limit": "Check Member State identification, activity category and the applicable strategic list."
+      "limit": "Check Member State identification, activity category and the applicable strategic list.",
+      "checks": [
+        {
+          "id": "cycle",
+          "question": [
+            "Does the identified company assess strategic raw material supply risks at least every three years to the extent information is available?",
+            "被指定企業是否依可得資訊至少每三年評估一次戰略原料供應風險？"
+          ],
+          "need": [
+            "Designation record, assessment dates and log of information gaps.",
+            "指定紀錄、評估日期及資料缺口清單。"
+          ],
+          "locator": "Art. 24(2)"
+        },
+        {
+          "id": "mapping",
+          "question": [
+            "Has the identified company mapped where its strategic raw materials are extracted, processed or recycled using available information?",
+            "被指定企業是否依可得資料標示戰略原料的開採、加工或回收地點？"
+          ],
+          "need": [
+            "Material-to-site map and any public sources used where suppliers did not provide requested data.",
+            "原料與場址對照及供應商未提供所求資料時所採用的公開來源。"
+          ],
+          "locator": "Art. 24(2)(a), (3)"
+        },
+        {
+          "id": "disruption",
+          "question": [
+            "Does the assessment connect supply factors to vulnerabilities in this company’s operations?",
+            "評估是否將供應影響因素連結到這家企業的營運弱點？"
+          ],
+          "need": [
+            "Disruption analysis by material, source and dependent process.",
+            "依原料、來源及依賴製程區分的斷供分析。"
+          ],
+          "locator": "Art. 24(2)(b)–(c)"
+        },
+        {
+          "id": "mitigation",
+          "question": [
+            "Where significant vulnerabilities were found, is there evidence of efforts to mitigate them?",
+            "發現重大弱點後，是否有採取緩解措施的證據？"
+          ],
+          "need": [
+            "Mitigation record including any assessment of alternative sources.",
+            "緩解措施紀錄及替代來源評估資料。"
+          ],
+          "locator": "Art. 24(4)"
+        }
+      ]
     },
     {
       "id": "eu-forced-labour",
@@ -1910,12 +2364,26 @@
       "edition": "Regulation (EU) 2024/3015",
       "domain": "labor-human-rights",
       "url": "https://publications.europa.eu/resource/cellar/dff59c9d-b829-11ef-91ed-01aa75ed71a1.0006.03/DOC_1",
-      "locator": "Arts. 3, 39",
+      "locator": "Arts. 2(7), 3, 39",
       "question": [
         "What records can trace forced-labour concerns to affected production steps and goods?",
         "哪些紀錄能將強迫勞動疑慮追溯至相關製程及產品？"
       ],
-      "limit": "The Article 3 prohibition applies from 14 December 2027. A supplier statement alone cannot rule out forced labour."
+      "limit": "The Article 3 prohibition applies from 14 December 2027. A supplier statement alone cannot rule out forced labour. This preparatory question concerns the scope of the prohibition. It does not prescribe a statutory due diligence process.",
+      "checks": [
+        {
+          "id": "production",
+          "question": [
+            "Does the product review cover credible forced labour concerns at upstream extraction, harvesting or processing stages as well as final manufacture?",
+            "產品審查是否涵蓋上游開採、採收或加工及最終製造階段可信的強迫勞動疑慮？"
+          ],
+          "need": [
+            "Product genealogy, stage-specific evidence and unresolved findings for specialist review.",
+            "產品溯源表、各階段證據及待專業審查的未決事項。"
+          ],
+          "locator": "Arts. 2(7), 3, 39"
+        }
+      ]
     },
     {
       "id": "eu-clp",
@@ -2067,7 +2535,33 @@
         "Do emissions and immunity tests represent the apparatus as supplied?",
         "電磁干擾與耐受測試是否代表實際供貨的設備配置？"
       ],
-      "limit": "Confirm apparatus versus fixed installation status and product-specific exclusions."
+      "limit": "Confirm apparatus versus fixed installation status and product-specific exclusions.",
+      "checks": [
+        {
+          "id": "series",
+          "question": [
+            "Do series production controls account for changes in the apparatus design and the standards used to declare conformity?",
+            "量產管制是否納入設備設計及宣告符合性所採標準的變更？"
+          ],
+          "need": [
+            "Revision history and documented conformity review for the production run.",
+            "版本歷程及該批生產的符合性審查紀錄。"
+          ],
+          "locator": "Art. 7(4)"
+        },
+        {
+          "id": "identity",
+          "question": [
+            "Can the supplied apparatus be identified by type, batch, serial or equivalent identifier at the permitted location?",
+            "能否從允許標示的位置，以型別、批號、序號或同等識別碼辨識所交付設備？"
+          ],
+          "need": [
+            "Marking photograph or justified packaging or document alternative.",
+            "標示照片或改用包裝或文件標示的理由與證據。"
+          ],
+          "locator": "Art. 7(5)"
+        }
+      ]
     },
     {
       "id": "eu-lvd",
@@ -2084,7 +2578,33 @@
         "Can test evidence for the revised equipment be mapped to applicable electrical safety objectives?",
         "改版設備的測試證據能否對應適用的電氣安全目標？"
       ],
-      "limit": "Check voltage range, exclusions and relevant harmonised standard editions."
+      "limit": "Check voltage range, exclusions and relevant harmonised standard editions.",
+      "checks": [
+        {
+          "id": "declaration",
+          "question": [
+            "After demonstrating conformity, did the manufacturer draw up the EU declaration and affix the CE marking for this equipment?",
+            "證明符合要求後，製造商是否為此設備出具歐盟符合性聲明並加貼 CE 標誌？"
+          ],
+          "need": [
+            "Conformity file, declaration and matching product marking.",
+            "符合性檔案、聲明及對應產品標示。"
+          ],
+          "locator": "Art. 6(2)"
+        },
+        {
+          "id": "retention",
+          "question": [
+            "Can the manufacturer retrieve the technical documentation and EU declaration for ten years after market placement?",
+            "製造商是否能在投放市場後十年內調出技術文件及歐盟符合性聲明？"
+          ],
+          "need": [
+            "Market date and retention record for both documents.",
+            "上市日期及兩份文件的留存紀錄。"
+          ],
+          "locator": "Art. 6(3)"
+        }
+      ]
     },
     {
       "id": "eu-radio",
@@ -2118,7 +2638,33 @@
         "Does the conformity assessment route match the device’s intended purpose and risk classification?",
         "符合性評估途徑是否符合醫療器材的預定用途與風險分類？"
       ],
-      "limit": "Confirm qualification, classification and applicable certificate transition. A supplier certificate alone cannot determine market access."
+      "limit": "Confirm qualification, classification and applicable certificate transition. A supplier certificate alone cannot determine market access.",
+      "checks": [
+        {
+          "id": "supplier",
+          "question": [
+            "Does the device manufacturer’s quality system cover selection and control of this supplier or subcontractor?",
+            "醫療器材製造商的品質系統是否涵蓋該供應商或分包商的遴選與管制？"
+          ],
+          "need": [
+            "Supplier qualification, scope of subcontracted work and ongoing controls.",
+            "供應商資格審查、分包工作範圍及持續管制紀錄。"
+          ],
+          "locator": "Art. 10(9)(d)"
+        },
+        {
+          "id": "risk",
+          "question": [
+            "Is the risk management system documented and maintained for the device through its life cycle?",
+            "器材生命週期內，是否持續維護風險管理系統並留下文件紀錄？"
+          ],
+          "need": [
+            "Device risk file and evidence of review after relevant changes.",
+            "器材風險檔案及相關變更後的審查證據。"
+          ],
+          "locator": "Art. 10(2) and Annex I, Section 3"
+        }
+      ]
     },
     {
       "id": "eu-ivdr",
@@ -2220,7 +2766,33 @@
         "Can the importer substantiate the declared non-preferential origin and transaction value?",
         "進口商能否佐證申報的非優惠原產地與交易價格？"
       ],
-      "limit": "Preferential treatment uses different rules. Review processing, related-party effects and implementing provisions."
+      "limit": "Preferential treatment uses different rules. Review processing, related-party effects and implementing provisions.",
+      "checks": [
+        {
+          "id": "origin",
+          "question": [
+            "For multi-country goods, does the claimed non-preferential origin match the last substantial, economically justified processing step?",
+            "跨國製造貨物所申報的非優惠原產地是否符合最後一道具經濟合理性的實質加工工序？"
+          ],
+          "need": [
+            "Site capabilities, process flow and evidence of a new product or important manufacturing stage under applicable rules.",
+            "場址能力、製程流程及依適用規則認定新產品或重要製造階段的證據。"
+          ],
+          "locator": "Art. 60(2)"
+        },
+        {
+          "id": "price",
+          "question": [
+            "For related parties using transaction value, does evidence show the relationship did not influence the price?",
+            "關係人採交易價格估價時，是否有證據顯示雙方關係未影響價格？"
+          ],
+          "need": [
+            "Sale terms and customs valuation review addressing the relationship.",
+            "買賣條款及考量雙方關係的海關估價審查。"
+          ],
+          "locator": "Art. 70(3)(d)"
+        }
+      ]
     },
     {
       "id": "eu-foreign-subsidies",

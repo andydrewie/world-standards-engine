@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（4）](#checks) · [Reference only · 僅供查閱（33）](#references) · [Registered rules · 已登錄規則（6）](#rules)
+[Evidence checks · 可查核來源（11）](#checks) · [Reference only · 僅供查閱（33）](#references) · [Registered rules · 已登錄規則（6）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -13,6 +13,13 @@ Open a title for the source or an ID for the WSE record. Confirm the applicable 
 ## Sources with evidence checks · 可查核來源
 
 Expand a source to see the evidence to request. Each question depends on a reviewed scope.<br>展開各來源查看應備佐證。每項查核均須先審查適用範圍。
+
+<details>
+<summary>Jump to a source · 快速查找</summary>
+
+[SEMI E10](#wse-semi-e10) · [SEMI F47](#wse-semi-f47) · [SEMI F75](#wse-semi-f75) · [Health and Safety at Work etc. Act 1974 s.2](#wse-uk-hswa-2) · [Health and Safety at Work etc. Act 1974 s.3](#wse-uk-hswa-3) · [Health and Safety at Work etc. Act 1974 s.6](#wse-uk-hswa-6) · [PUWER 1998 reg. 4](#wse-uk-puwer-4) · [PUWER 1998 reg. 5](#wse-uk-puwer-5) · [PUWER 1998 reg. 6](#wse-uk-puwer-6) · [PUWER 1998 reg. 9](#wse-uk-puwer-9) · [Internal policy P07](#wse-wse-utility-capacity)
+
+</details>
 
 <a name="wse-semi-e10"></a>
 
@@ -67,6 +74,135 @@ SEMI · Standard / 準則與標準 · Global · SEMI F75-0521<br>[`semi-f75`](..
 
 </details>
 
+<a name="wse-uk-hswa-2"></a>
+
+### [Health and Safety at Work etc. Act 1974 s.2](https://www.legislation.gov.uk/ukpga/1974/37/section/2) · Employer duties to employees
+
+**Can the new shift use the line safely?**<br>新班別能否安全使用產線？
+
+UK Parliament · Law / 法規 · Great Britain · 1974 c. 37 · provision observed 14 Dec 2026<br>[`uk-hswa-2`](../../catalog/atlas/uk.json#L734) · s.2
+
+**Limit · 界線** Great Britain workplace example. Confirm territorial reach, duty holder, reasonable practicability and applicable exceptions with a safety specialist.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Are the plant and systems of work safe so far as reasonably practicable?**<br>設備與工作制度是否在合理可行範圍內保障安全？<br>Evidence · 佐證 — Compare risk controls with the proposed shift, capacity and maintenance plan.<br>以擬議的班別、產能及維護計畫核對風險控制措施。<br>`uk-hswa-2.plant` · s.2(2)(a)
+
+- **Do arrangements cover risks when using, handling, storing and transporting articles or substances?**<br>各項安排是否涵蓋物品或物質使用、搬運、儲存及運輸的風險？<br>Evidence · 佐證 — Check handling procedures against the actual materials and routes.<br>對照搬運程序、實際物料及路線。<br>`uk-hswa-2.handling` · s.2(2)(b)
+
+</details>
+
+<a name="wse-uk-hswa-3"></a>
+
+### [Health and Safety at Work etc. Act 1974 s.3](https://www.legislation.gov.uk/ukpga/1974/37/section/3) · Employer duties to affected non-employees
+
+**Which people outside the payroll face the effects of this operation?**<br>哪些非本公司員工可能受到營運影響？
+
+UK Parliament · Law / 法規 · Great Britain · 1974 c. 37 · provision observed 14 Dec 2026<br>[`uk-hswa-3`](../../catalog/atlas/uk.json#L777) · s.3
+
+**Limit · 界線** Great Britain workplace example. Confirm territorial reach, duty holder, reasonable practicability and applicable exceptions with a safety specialist.
+
+<details>
+<summary>Evidence checks · 佐證查核（1）</summary>
+
+- **Has the employer addressed risks to affected non-employees so far as reasonably practicable?**<br>雇主是否在合理可行範圍內處理受影響非員工的風險？<br>Evidence · 佐證 — Map affected contractors, visitors and neighbours to site controls.<br>將受影響承包商、訪客及鄰近居民對應至現場管控措施。<br>`uk-hswa-3.others` · s.3(1)
+
+</details>
+
+<a name="wse-uk-hswa-6"></a>
+
+### [Health and Safety at Work etc. Act 1974 s.6](https://www.legislation.gov.uk/ukpga/1974/37/section/6) · Workplace articles · supplier testing and safety updates
+
+**What must follow an article supplied for use at work?**<br>供應工作用物品時，須附上哪些佐證？
+
+UK Parliament · Law / 法規 · Great Britain · 1974 c. 37 · provision observed 14 Dec 2026<br>[`uk-hswa-6`](../../catalog/atlas/uk.json#L808) · s.6
+
+**Limit · 界線** Great Britain workplace example. Confirm territorial reach, duty holder, reasonable practicability and applicable exceptions with a safety specialist.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Do necessary examinations cover safe setup, use, cleaning and maintenance?**<br>必要的檢驗是否涵蓋安全設置、使用、清潔與保養？<br>Evidence · 佐證 — Match the tested configuration and operating limits to the supplied model.<br>核對受測配置及操作限制是否符合交付機型。<br>`uk-hswa-6.testing` · s.6(1)(a)–(b)
+
+- **Where a serious risk became known, did recipients receive necessary information revisions so far as reasonably practicable?**<br>得知重大危害後，是否在合理可行範圍內將必要的修訂資訊交付接收方？<br>Evidence · 佐證 — Link the new risk, affected units, revised notice and distribution record.<br>串聯新風險、受影響設備、修訂通知及傳送紀錄。<br>`uk-hswa-6.revision` · s.6(1)(d)
+
+</details>
+
+<a name="wse-uk-puwer-4"></a>
+
+### [PUWER 1998 reg. 4](https://www.legislation.gov.uk/uksi/1998/2306/regulation/4) · Suitability of work equipment · Provision and Use of Work Equipment Regulations
+
+**Can we reuse the equipment in a different production environment?**<br>設備可否改用於不同的生產環境？
+
+UK legislation · Law / 法規 · Great Britain · SI 1998/2306 · provision observed 14 Dec 2026<br>[`uk-puwer-4`](../../catalog/atlas/uk.json#L851) · reg. 4
+
+**Limit · 界線** Great Britain employer branch. Check regulation 3 application, exclusions and other equipment-specific requirements.
+
+<details>
+<summary>Evidence checks · 佐證查核（1）</summary>
+
+- **Is the selected equipment suitable for the intended task and local conditions?**<br>選用設備是否適合預定工作及當地條件？<br>Evidence · 佐證 — Compare rated use and working conditions with existing and additional safety risks.<br>比對額定用途、工作條件與既有及新增安全風險。<br>`uk-puwer-4.site` · reg. 4(1)–(3)
+
+</details>
+
+<a name="wse-uk-puwer-5"></a>
+
+### [PUWER 1998 reg. 5](https://www.legislation.gov.uk/uksi/1998/2306/regulation/5) · Maintenance and machinery logs · Provision and Use of Work Equipment Regulations
+
+**Do maintenance records reflect the condition of the actual machine?**<br>維護紀錄是否反映實際機況？
+
+UK legislation · Law / 法規 · Great Britain · SI 1998/2306 · provision observed 14 Dec 2026<br>[`uk-puwer-5`](../../catalog/atlas/uk.json#L882) · reg. 5
+
+**Limit · 界線** Great Britain employer branch. Check regulation 3 application, exclusions and other equipment-specific requirements.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Is equipment maintained in efficient working order and good repair?**<br>設備是否維持良好的運作與維修狀態？<br>Evidence · 佐證 — Trace open faults and repair evidence to the equipment identifier.<br>按設備編號核對未排除的故障與維修佐證。<br>`uk-puwer-5.condition` · reg. 5(1)
+
+- **Where machinery has a maintenance log, is it current?**<br>機械設有保養日誌時，是否持續更新？<br>Evidence · 佐證 — Reconcile the latest service tickets and log entries.<br>勾稽最近的工單與日誌。<br>`uk-puwer-5.log` · reg. 5(2)
+
+</details>
+
+<a name="wse-uk-puwer-6"></a>
+
+### [PUWER 1998 reg. 6](https://www.legislation.gov.uk/uksi/1998/2306/regulation/6) · Inspection after installation or relocation · Provision and Use of Work Equipment Regulations
+
+**Does relocation require a new inspection?**<br>設備移地是否需要重新檢查？
+
+UK legislation · Law / 法規 · Great Britain · SI 1998/2306 · provision observed 14 Dec 2026<br>[`uk-puwer-6`](../../catalog/atlas/uk.json#L925) · reg. 6
+
+**Limit · 界線** Great Britain employer branch. Check regulation 3 application, exclusions and other equipment-specific requirements.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Where safety depends on installation, was inspection after installation and before first service?**<br>安全取決於安裝條件時，是否在安裝後、首次啟用前檢查？<br>Evidence · 佐證 — Compare installation, inspection and first-use records.<br>比對安裝、檢查與首次啟用紀錄。<br>`uk-puwer-6.first` · reg. 6(1)(a)
+
+- **For installation-dependent safety, was equipment inspected after assembly at the new location?**<br>安全取決於安裝條件時，是否在新地點組裝後檢查？<br>Evidence · 佐證 — Match inspection date, machine identifier and new location.<br>核對檢查日期、機台識別碼及新地點。<br>`uk-puwer-6.move` · reg. 6(1)(b)
+
+</details>
+
+<a name="wse-uk-puwer-9"></a>
+
+### [PUWER 1998 reg. 9](https://www.legislation.gov.uk/uksi/1998/2306/regulation/9) · Training for equipment users and supervisors · Provision and Use of Work Equipment Regulations
+
+**Who has been trained to run or supervise the new equipment?**<br>誰已受訓操作或監督新設備？
+
+UK legislation · Law / 法規 · Great Britain · SI 1998/2306 · provision observed 14 Dec 2026<br>[`uk-puwer-9`](../../catalog/atlas/uk.json#L968) · reg. 9
+
+**Limit · 界線** Great Britain employer branch. Check regulation 3 application, exclusions and other equipment-specific requirements.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Have all users received adequate safety training on methods, risks and precautions?**<br>所有使用者是否已就方法、風險與預防措施接受充分安全訓練？<br>Evidence · 佐證 — Reconcile user roster, training content and completion evidence.<br>勾稽操作名單、課程內容及完訓佐證。<br>`uk-puwer-9.users` · reg. 9(1)
+
+- **Have employees managing or supervising equipment use received adequate safety training?**<br>管理或監督設備使用的員工是否接受充分的安全訓練？<br>Evidence · 佐證 — Check supervisory roles and training for this configuration.<br>核對此設備配置的監督職責及受訓紀錄。<br>`uk-puwer-9.supervision` · reg. 9(2)
+
+</details>
+
 <a name="wse-wse-utility-capacity"></a>
 
 ### [Internal policy P07](templates.md#utility-capacity) · Utility capacity
@@ -105,7 +241,7 @@ These questions guide investigation. No WSE evidence check is attached.<br>以�
 
 **Does the site need an energy audit, an energy management system or data centre reporting?**<br>此場址是否須辦理能源稽核、建置能源管理系統或申報資料中心資訊？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2023/1791<br>[`eu-eed`](../../catalog/atlas/eu.json#L1435) · Arts. 11–12 and Annex VII
+European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2023/1791<br>[`eu-eed`](../../catalog/atlas/eu.json#L1647) · Arts. 11–12 and Annex VII
 
 **Limit · 界線** Separate enterprise consumption thresholds from data centre power thresholds. Check local transposition and exceptions.
 
@@ -115,7 +251,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · D
 
 **What building performance certificate and renovation milestones apply to this non-residential asset?**<br>此非住宅資產適用何種建築能效證書及整修時程？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2024/1275<br>[`eu-epbd`](../../catalog/atlas/eu.json#L1537) · Arts. 9, 19
+European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2024/1275<br>[`eu-epbd`](../../catalog/atlas/eu.json#L1775) · Arts. 9, 19
 
 **Limit · 界線** Use the Member State’s building stock thresholds, implementation and exemptions.
 
@@ -125,7 +261,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · D
 
 **Which refrigerant charges trigger leak checks and equipment records?**<br>哪些冷媒充填量會觸發洩漏檢查及設備紀錄要求？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2024/573<br>[`eu-f-gas`](../../catalog/atlas/eu.json#L1554) · Arts. 4–5, 7
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2024/573<br>[`eu-f-gas`](../../catalog/atlas/eu.json#L1792) · Arts. 4–5, 7
 
 **Limit · 界線** Check equipment type, substance, units, containment and any exemption before setting the frequency.
 
@@ -135,7 +271,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 **Does the changed process remain covered by the installation’s permit conditions?**<br>製程變更後是否仍符合該設施許可條件？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Directive 2010/75/EU<br>[`eu-ied`](../../catalog/atlas/eu.json#L1503) · Arts. 14, 21
+European Parliament and Council of the European Union · Law / 法規 · EU · Directive 2010/75/EU<br>[`eu-ied`](../../catalog/atlas/eu.json#L1741) · Arts. 14, 21
 
 **Limit · 界線** Use the actual site permit, relevant best available techniques and national implementation including amendments.
 
@@ -145,7 +281,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · D
 
 **Which updated permit conditions and environmental management obligations affect this installation?**<br>修訂後哪些許可條件及環境管理義務影響此設施？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2024/1785<br>[`eu-ied-update`](../../catalog/atlas/eu.json#L1520) · Art. 1
+European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2024/1785<br>[`eu-ied-update`](../../catalog/atlas/eu.json#L1758) · Art. 1
 
 **Limit · 界線** Check national transposition and transitional rules for the installation category.
 
@@ -155,7 +291,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · D
 
 **Do the permit, water quality class and risk plan cover this reclaimed water use?**<br>該再生水用途是否在許可、水質分級及風險管理計畫範圍內？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2020/741<br>[`eu-water-reuse`](../../catalog/atlas/eu.json#L1571) · Arts. 4–6 and Annexes I–II
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2020/741<br>[`eu-water-reuse`](../../catalog/atlas/eu.json#L1809) · Arts. 4–6 and Annexes I–II
 
 **Limit · 界線** Agricultural irrigation scope. Do not infer industrial water authorisation from this instrument.
 

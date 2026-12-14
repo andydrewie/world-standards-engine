@@ -19,6 +19,8 @@ LOCK = Lock()  # Serialize the processor's process-wide state, not static reques
 
 
 def request(route, body):
+    if route == "treasury-recheck":
+        return lab.receive(body)
     if route == "treasury":
         return treasury.evaluate(body)
     if route == "treasury-lab":
@@ -151,7 +153,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(b"", 413)
             if self.path == "/api/route" and length > router.MAX_BYTES:
                 return self.send(canonical(router.RouteError("input").response()), 413)
-            if self.path in ("/api/treasury", "/api/treasury-lab", "/api/treasury-open"):
+            if self.path == "/api/treasury-recheck":
+                try:
+                    body = decode_json(self.rfile.read(length).decode("utf-8"))
+                except (ValueError, RecursionError):
+                    raise treasury.TreasuryError("input") from None
+            elif self.path in ("/api/treasury", "/api/treasury-lab", "/api/treasury-open"):
                 if length > treasury.LIMIT:
                     return self.send(canonical(treasury.TreasuryError("input").response()), 413)
                 body = treasury.read(self.rfile.read(length))

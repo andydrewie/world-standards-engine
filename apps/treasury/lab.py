@@ -4,12 +4,14 @@ from datetime import date, timedelta
 from functools import lru_cache
 from pathlib import Path
 
-from wse import atlas, atlas_advance, treasury, treasury_capital, treasury_party
+from wse import atlas, atlas_advance, treasury, treasury_capital, treasury_party, treasury_recheck
+from wse.records import ROOT, decode_json, load
 from wse.treasury import TreasuryError, require, sha
 from wse.treasury_examples import example, PARTIES
 
 UI = Path(__file__).with_name("ui")
-ASSETS = {"treasury/": "index.html", **{f"treasury/{p}": p for p in ("review.css", "review.js")}}
+ASSETS = {"treasury/": "index.html", **{f"treasury/{p}": p for p in
+          ("review.css", "common.js", "review.js", "receive.html", "receive.js")}}
 # Fixed, tokenized identities for this training exercise only.
 BOOK = {
     "vendor-17": ("vault-01", "payment-v1"),
@@ -129,10 +131,14 @@ def _amend(data, fields):
     return _set_current(data, when)
 
 
-def _days(data):
+def _record_dates(data):
     p = data["request"]["packet"]
-    return sorted(set([r["recordedOn"] for r in p["context"]["advances"] + data["dossiers"]]
-                      + [r["recorded"] for r in p["records"]] + [data["request"]["cutoff"]]))
+    return ({r["recordedOn"] for r in p["context"]["advances"] + data["dossiers"]}
+            | {r["recorded"] for r in p["records"]})
+
+
+def _days(data):
+    return sorted(_record_dates(data) | {data["request"]["cutoff"]})
 
 
 def _choices(data, report):
@@ -158,7 +164,8 @@ def _compare(old, new):
         return {row["ruleId"] for row in report["base"]["native"]["findings"]
                 if row["evaluation"] == "satisfied"}
     before, after = resolved(old), resolved(new)
-    return dict(previous=old["digest"], before=old["handoff"], after=new["handoff"],
+    return dict(previous=old["digest"], before=old["handoff"], after=new["handoff"], beforeCutoff=old["cutoff"],
+                alreadyOpen=sorted(set(old["base"]["open"]) & set(new["base"]["open"])),
                 beforeGross=old["exposure"]["grossMinor"], afterGross=new["exposure"]["grossMinor"],
                 retained=sorted(before & after), reopened=sorted(before - after),
                 restored=sorted(after - before), clearedBlocks=sorted(set(old["blocking"]) - set(new["blocking"])),
@@ -194,11 +201,17 @@ def _request(body):
     fields = body["fields"]
     if op == "view":
         require(fields in _days(data), "terms")
+        # Inspection of a day without later evidence is still historical
+        # when returning from a later review. Do not backdate an attestation.
+        if (fields < prior["cutoff"] and data["register"]["state"] == "matched"
+                and not any(day > fields for day in _record_dates(data))):
+            data["register"]["state"] = "unknown"
         data["request"].update(cutoff=fields)
         data["request"].pop("previous", None)
         return present(data)
     if op == "register":
-        require(fields in ("newer", "matched", "unknown"), "file")
+        # This exercise can raise a warning. It cannot independently clear one.
+        require(fields in ("newer", "unknown") and data["register"]["state"] == "matched", "file")
         data["register"]["state"] = fields
     elif op in ("terms", "note", "controls"):
         require(not prior["historicalOnly"], "file")
@@ -214,4 +227,29 @@ def request(body):
     except TreasuryError:
         raise
     except (ValueError, TypeError, KeyError, IndexError, AttributeError, ArithmeticError, RecursionError):
+        raise TreasuryError("input") from None
+
+
+def receive(body):
+    """Read each document independently, preserving duplicate keys for strict decoding."""
+    try:
+        if body.get("op") == "exercise":
+            atlas.fields(body, ("op", "on"))
+            data = load(ROOT / "cases/treasury/limit.json")
+            saved = treasury.evaluate(data)
+            register = load(ROOT / "cases/treasury/register.json")
+        else:
+            atlas.fields(body, ("op", "on", "request", "saved", "statement"))
+            require(body["op"] == "receive")
+            def doc(name, limit):
+                value = body[name]
+                require(isinstance(value, str) and 0 < len(value.encode("utf-8")) <= limit)
+                return decode_json(value)
+            data = doc("request", treasury.LIMIT)
+            saved = doc("saved", 8 * treasury.LIMIT)
+            register = doc("statement", 16384) if body["statement"] is not None else None
+        return treasury_recheck.recheck(data, saved, body["on"], register)
+    except TreasuryError:
+        raise
+    except (ValueError, TypeError, KeyError, AttributeError, OSError, RecursionError):
         raise TreasuryError("input") from None

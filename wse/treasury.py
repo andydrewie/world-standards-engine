@@ -7,7 +7,7 @@ import json
 import re
 import sys
 
-from . import atlas, atlas_advance, route, treasury_capital, treasury_guard, treasury_party
+from . import atlas, atlas_advance, board, route, service, treasury_brief, treasury_capital, treasury_guard, treasury_party
 from .records import ROOT, canonical, decode_json, digest, load
 from .service import EngineUnavailable
 
@@ -29,6 +29,30 @@ ERRORS = {
 }
 SAMPLES = ("initial", "change", "limit", "renewed", "conflict", "withdrawn")
 STATUS = {"hold-proposal": "hold", "seek-evidence": "investigate", "human-review": "human-review"}
+MODULES = ("treasury", "treasury_party", "treasury_capital", "treasury_guard", "treasury_brief",
+           "treasury_recheck", "route", "atlas", "atlas_advance", "atlas_exposure", "board", "service", "records")
+
+
+def _sources():
+    # Pin bytes when the server imports the modules. Detect a live edit both
+    # before and after evaluating. This is an integrity check, not a signature.
+    try:
+        return {name: digest((ROOT / "wse" / (name + ".py")).read_bytes()) for name in MODULES}
+    except OSError:
+        return None
+
+
+_LOADED = _sources()
+
+
+def _installation():
+    require(_LOADED is not None and _LOADED == _sources(), "engine")
+    paths = [service._lean_path(), board.BIN, treasury_guard.BIN]
+    binaries = []
+    for path in paths:
+        st = path.stat()
+        binaries.append(service._binary_digest(path, (st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)))
+    return binaries
 
 
 class TreasuryError(ValueError):
@@ -255,6 +279,7 @@ def _lead(base, handoff, checks):
 
 def _evaluate(data):
     request = _check_request(data)
+    binaries = _installation()
     base = route.evaluate(request)
     require(base["workflow"] == "advance", "terms")
     native, cutoff, action = base["native"], base["cutoff"], base["actionDate"]
@@ -299,8 +324,11 @@ def _evaluate(data):
                             reason=r["reason"], sha256=sha(r)) for r in visible],
         base=base, fileSha256=file_sha, requestSha256=sha(data),
         visibleSha256=sha([PROFILE, cutoff, native["visiblePacketSha256"], visible]),
-        execution=dict(**treasury_guard.provenance(), buyerModules={name: digest((ROOT / "wse" / (name + ".py")).read_bytes())
-                       for name in ("treasury", "treasury_party", "treasury_capital", "route", "atlas", "atlas_advance", "atlas_exposure")}))
+        execution=dict(**treasury_guard.provenance(), buyerModules=_LOADED.copy()))
+    require(binaries == _installation() == [native["execution"]["binarySha256"],
+                                           native["execution"]["evidenceBinarySha256"],
+                                           result["execution"]["binarySha256"]], "engine")
+    result["followUp"] = treasury_brief.follow_up(result)
     route._check_authority(result)
     return deepcopy(dict(**result, digest=sha(result)))
 

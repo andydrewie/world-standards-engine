@@ -10,11 +10,11 @@
 
 **Jump to · 快速查找**  [GRI 102](sustainability-environment.md#wse-gri-102) · [IFRS S1](sustainability-environment.md#wse-ifrs-s1) · [IFRS S2](sustainability-environment.md#wse-ifrs-s2) · [IAS 16](financial-accounting.md#wse-ias-16) · [GDPR](privacy-data.md#wse-eu-gdpr) · [EU AI Act](ai-systems.md#wse-eu-ai-act) · [Apple Supplier Code and Standards](sustainability-environment.md#wse-apple-supplier-v5) · [UK GDPR Art. 44A](privacy-data.md#wse-uk-gdpr-44a) · [Procurement Act 2023 s.73](contracts-ip-competition.md#wse-uk-procurement-73) · [NIS2](cybersecurity-ot.md#wse-eu-nis2) · [IAF CertSearch · ISO/IEC 27001](cybersecurity-ot.md#wse-iaf-certsearch-scope) · [Conflict Minerals Regulation](materials-circularity.md#wse-eu-conflict-minerals)
 
-**955 sources** · 342 with 718 evidence checks · 613 reference only<br>**955 項來源** · 342 項共含 718 個佐證查核項目 · 613 項僅供查閱
+**957 sources** · 344 with 744 evidence checks · 613 reference only<br>**957 項來源** · 344 項共含 744 個佐證查核項目 · 613 項僅供查閱
 
 | Topic · 領域 | With checks<br>可查核 | Read only<br>僅查閱 |
 |:---|---:|---:|
-| [Corporate governance and major transactions<br>公司治理與重大交易](corporate-governance.md) | 29 | 28 |
+| [Corporate governance and major transactions<br>公司治理與重大交易](corporate-governance.md) | 30 | 28 |
 | [Financial accounting and corporate reporting<br>財務會計與企業報導](financial-accounting.md) | 30 | 112 |
 | [Sustainability and environmental management<br>永續與環境管理](sustainability-environment.md) | 39 | 68 |
 | [Audit, assurance, and professional ethics<br>審計、確信與職業道德](assurance-ethics.md) | 22 | 82 |
@@ -30,7 +30,7 @@
 | [Trade, customs, export controls, and sanctions<br>貿易、關務、出口管制與制裁](trade-export-sanctions.md) | 12 | 10 |
 | [Contracts, intellectual property, and competition<br>契約、智慧財產與競爭](contracts-ip-competition.md) | 16 | 17 |
 | [Facilities and local operations<br>設施與在地營運](facilities-local-operations.md) | 13 | 33 |
-| [Continuity, insurance, and commercial viability<br>營運持續、保險與商業可行性](continuity-commercial-viability.md) | 11 | 11 |
+| [Continuity, insurance, and commercial viability<br>營運持續、保險與商業可行性](continuity-commercial-viability.md) | 12 | 11 |
 
 ## What the counts mean · 如何解讀數量
 

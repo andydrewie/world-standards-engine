@@ -1,0 +1,168 @@
+{
+  "version": "wse-sources/1",
+  "sources": [
+    {
+      "id": "wse-high-yield",
+      "name": "WSE high-yield bond diligence policy",
+      "title": "High-yield bond due diligence · 高收益債券（非投資等級）盡職調查",
+      "issuer": "WSE",
+      "kind": "policy",
+      "region": "Illustrative",
+      "edition": "WSE v1.0 · 14 December 2026",
+      "domain": "continuity-commercial-viability",
+      "url": "https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/high-yield-policy.md",
+      "locator": "01–12 · Investor review before buying a bond",
+      "limit": "Illustrative investor policy. Confirm the instrument, reporting basis, signed debt documents and market data. Individual answers cannot establish a credit rating, forecast default or authorize a trade.",
+      "question": [
+        "Can the issuer pay on time, and what could investors recover if it cannot?",
+        "發行人能按時償付嗎？若無法償付，投資人能收回多少？"
+      ],
+      "checks": [
+        {
+          "id": "issue",
+          "locator": "01 · Issue and settlement",
+          "question": [
+            "Do the proposed trade and settlement instructions match the intended bond?",
+            "擬議交易與交割指示是否對應到要買的債券？"
+          ],
+          "need": [
+            "Match the issuer, security identifier, currency, principal, coupon, maturity and settlement date to final terms and custodian records.",
+            "依最終條款及保管機構紀錄核對發行人、證券代碼、幣別、本金、票面利率、到期日及交割日。"
+          ]
+        },
+        {
+          "id": "leverage",
+          "locator": "02 · Earnings and leverage",
+          "question": [
+            "Can the analyst reproduce leverage using supportable recurring earnings?",
+            "分析師能以有佐證的經常性盈餘重算槓桿比率嗎？"
+          ],
+          "need": [
+            "Reconcile reported earnings to adjusted EBITDA, challenge add-backs and tie debt, leases and cash deductions to the same group and period.",
+            "將報導盈餘與調整後 EBITDA 調節，檢驗加回項目，確認債務、租賃及扣除的現金涵蓋同一集團與期間。"
+          ]
+        },
+        {
+          "id": "funds-flow",
+          "locator": "03 · Closing and funds flow",
+          "question": [
+            "Can the issuer complete the planned financing and repayments in the required order?",
+            "發行人能依所需順序完成擬議融資及還款嗎？"
+          ],
+          "need": [
+            "Trace proceeds, fees, redemption payments and escrow releases through a dated funds flow. Verify each condition and responsible party.",
+            "按日期追蹤募集款項、費用、贖回款項及保管專戶撥款。核對各項條件及負責人。"
+          ]
+        },
+        {
+          "id": "interest",
+          "locator": "04 · Cash interest coverage",
+          "question": [
+            "Can recurring operating cash cover cash interest on all debt after essential outlays?",
+            "經常性營運現金在支付必要支出後，能支應全部債務的現金利息嗎？"
+          ],
+          "need": [
+            "Build a payment calendar for fixed and floating debt. Reconcile cash before interest, taxes paid, working capital and maintenance spending without counting a deduction twice.",
+            "列出固定及浮動利率債務的付息日。核對付息前現金、實付稅款、營運資金及維護支出，避免重複扣除。"
+          ]
+        },
+        {
+          "id": "liquidity",
+          "locator": "05 · Usable liquidity",
+          "question": [
+            "Can the issuer access the cash and draw every facility counted in the funding plan when needed?",
+            "發行人能在需要時動用資金計畫所列的現金及各筆融資額度嗎？"
+          ],
+          "need": [
+            "Exclude restricted cash. Verify bank balances, undrawn commitments, expiry, borrowing limits and draw conditions for the actual borrower, including any delayed draw.",
+            "排除受限制現金。核對銀行餘額、未動用的承諾額度、到期日、借款上限及實際借款人的動撥條件，涵蓋延後動撥的融資。"
+          ]
+        },
+        {
+          "id": "refinancing",
+          "locator": "06 · Maturities and refinancing",
+          "question": [
+            "Do documented funding sources cover each mandatory payment by its due date?",
+            "有佐證的資金來源足以在各付款期限前支應每筆必要支出嗎？"
+          ],
+          "need": [
+            "Compare cumulative available funds with principal, all cash interest and other mandatory uses on each payment date. Identify the first shortfall and any dependence on refinancing.",
+            "逐一按付款日比對累計可用資金與應付本金、全部現金利息及其他必要支出。找出首次資金不足的日期及對再融資的依賴。"
+          ]
+        },
+        {
+          "id": "priority",
+          "locator": "07 · Obligors and priority",
+          "question": [
+            "Can the analyst establish where these notes rank at each obligor?",
+            "分析師能確認本債券對各債務人的受償順位嗎？"
+          ],
+          "need": [
+            "Map issuer, guarantors and non-guarantor subsidiaries. Check executed guarantees, release clauses, intercreditor terms and debt ahead of the notes.",
+            "列出發行人、保證人及未提供保證的子公司。核對已簽署的保證、解除條款、債權人間協議及優先於本債券的債務。"
+          ]
+        },
+        {
+          "id": "collateral",
+          "locator": "08 · Collateral and liens",
+          "question": [
+            "Does the recovery estimate reflect competing claims on each asset?",
+            "估計回收金額時，是否已反映各項資產上的其他債權？"
+          ],
+          "need": [
+            "Review security agreements, lien searches, asset exclusions and valuation dates. Confirm priority with counsel and identify assets unavailable to unsecured creditors.",
+            "審查擔保契約、擔保權查詢結果、排除資產及估價日。向律師確認順位，辨識無擔保債權人無法受償的資產。"
+          ]
+        },
+        {
+          "id": "covenants",
+          "locator": "09 · Covenants and leakage",
+          "question": [
+            "Has the analyst measured how much additional debt or value transfer the documents permit?",
+            "分析師是否已估算契約允許新增多少債務或移轉多少價值？"
+          ],
+          "need": [
+            "Read the indenture and amendments. Recalculate ratio tests and unused allowances for liens, dividends, asset transfers and new borrowing.",
+            "查閱債券契約及修訂。重算比率測試結果及設定擔保、發放股利、移轉資產與新增借款的剩餘額度。"
+          ]
+        },
+        {
+          "id": "recovery",
+          "locator": "10 · Downside and recovery",
+          "question": [
+            "Is the estimated recovery range defensible under a stressed operating scenario?",
+            "在營運壓力情境下，估計的回收區間有依據嗎？"
+          ],
+          "need": [
+            "Stress margins and refinancing costs. Allocate stressed asset values by entity and priority after costs. Reconcile guarantees to avoid double recovery.",
+            "測試利潤率下滑及再融資成本上升的影響。扣除成本後，按法人與順位分配壓力情境下的資產價值。核對保證，避免重複計入回收款。"
+          ]
+        },
+        {
+          "id": "price",
+          "locator": "11 · Price and call risk",
+          "question": [
+            "Does the quoted return reflect the settlement cost and the issuer’s redemption options?",
+            "報價所示報酬是否反映交割成本及發行人的提前贖回權？"
+          ],
+          "need": [
+            "Verify the quote date, accrued interest, fees, payment schedule and call prices. Recalculate yields to maturity and permitted calls, then identify the lowest yield.",
+            "確認報價日、應計利息、費用、付款時程及贖回價格。重算到期殖利率及各可提前贖回日的殖利率，找出最低值。"
+          ]
+        },
+        {
+          "id": "exit",
+          "locator": "12 · Portfolio capacity and exit",
+          "question": [
+            "Can the portfolio absorb this position and exit within its limits under stress?",
+            "投資組合能承擔這筆部位，並在壓力情境下依限額要求退出嗎？"
+          ],
+          "need": [
+            "Compare position size, concentration and stressed loss to the mandate. Inspect recent trades, executable bids, transfer restrictions and time to sell.",
+            "將部位規模、集中度及壓力情境損失與投資授權核對。查閱近期成交、可執行買價、轉讓限制及出售所需時間。"
+          ]
+        }
+      ]
+    }
+  ]
+}

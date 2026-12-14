@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+import sys
 from distribution import ENTRY, EXPORTS, HERE, PIN, PORTRAIT, REV
 
 SITE_ID = "7245bd1ba4df1e41e6a22ade2df8622503b831abcc731fdf770aadad176f29e2"
@@ -112,16 +113,30 @@ def order_view(html):
                 '<span><em data-zh="你會簽">sign</em> <span data-zh="嗎？">this?</span></span>')
     lead = html.split('<div class="invitation">', 1)[1].split('</p>', 1)[0]
     html = once(html, lead[lead.index('<p '):] + '</p>',
-                '<p data-zh="AI 代理可以擬出提案。要不要投入資金，由你決定。簽字前，用 World Standards Engine 看清楚哪些條件已有佐證、還缺什麼，以及哪些取捨要由你做。">'
-                'An AI agent can draft a proposal. You decide whether to fund it. World Standards Engine shows which conditions the evidence supports, what’s missing and which trade-offs are yours to make.</p>')
+                '<p data-zh="換材料、出貨、核准預算之前，先用 World Standards Engine 核對提案是否符合要求。哪些佐證還缺？誰有權決定下一步？">'
+                'Change a material, ship a product or approve a budget? World Standards Engine checks a proposal against the requirements you supply. See what the evidence supports, what’s missing and who decides next.</p>')
     intro = html.split('<div id="bridge">', 1)[1].split("</div>", 1)[0]
     old = intro[intro.index("<p "):intro.index("</p>")+4]
     html = once(html, old,
                 '<p data-zh="在這筆模擬訂單中，新黏著劑 A2 通過了測試。買方原先核准的卻是 A1。切換買方回覆，比對團隊的下一步和 AI 代理可讀的 JSON。範例已預先計算，自己的訂單請在本機審查。">'
                 'In this fictional order, adhesive A2 passed testing. The buyer originally approved A1. Change the buyer’s reply and compare the team’s next step with the JSON an agent can use. These examples are precomputed. Review your own order locally.</p>')
+    capital = HERE.parents[1] / "apps/diligence"
     html = once(html, '<div id="bridge">', (HERE / "standards.html").read_text() + '<div id="bridge">')
+    html = once(html, '</main>', (capital / "capital.html").read_text() + '</main>')
+    html = once(html, "</style>", (capital / "capital.css").read_text() + "</style>")
+    html = once(html, '"#opening [data-zh]"', '"#opening [data-zh], #capital [data-zh]"')
+    html = once(html, 'addEventListener("hashchange", redirect);', """addEventListener("hashchange", redirect);
+  addEventListener("hashchange", () => {
+    if (location.hash === "#capital") document.querySelector("#capital details").open = true;
+  });""")
+    html = once(html, 'data-zh="模擬提案・國語旁白">Illustrative proposal · English narration',
+                'data-zh="模擬提案・預算核准後，開工仍須另行核准。">Simulation · The signature approves the budget. Starting work needs separate approval.')
     html = once(html, "</style>", (HERE / "standards.css").read_text() + "</style>")
     html = once(html, '    const url = "before/" + t("", "?lang=zh-Hant");', '''
+    if (location.hash === "#capital") $("#capital details").open = true;
+    for (const a of document.querySelectorAll("#capital [data-deal]")) {
+      a.href = "diligence/?case=" + a.dataset.deal + t("", "&lang=zh-Hant");
+    }
     $("#guide-all").href = "standards/" + t("", "?lang=zh-Hant");
     for (const a of document.querySelectorAll("#guide [data-task]")) {
       a.href = "standards/?task=" + a.dataset.task + t("", "&lang=zh-Hant");
@@ -172,6 +187,13 @@ def build(base, output, link=False, compact=False, reader=False):
     finder = HERE.parents[1] / "docs/standards/WSE.html"
     (output / "standards").mkdir(exist_ok=True)
     put("standards/index.html", finder.read_bytes())
+    from wse.diligence_site import page as diligence_page
+    (output / "diligence").mkdir(exist_ok=True)
+    put("diligence/index.html", diligence_page())
+    for name, zh in (("reviews/index.html", False), ("reviews/zh-Hant.html", True)):
+        target = "../diligence/" + ("?lang=zh-Hant" if zh else "")
+        title = "股權收購與非投資等級債券盡職調查" if zh else "Acquisition and high-yield bond diligence"
+        put(name, once(read(name), '<a href="../before/', f'<a href="{target}">{title}</a><a href="../before/'))
     landing = home(read("index.html"))
     extra = {}
     if reader:
@@ -184,13 +206,15 @@ def build(base, output, link=False, compact=False, reader=False):
     release = json.loads(read("before/release.json"))
     player_files = {k[7:]: v for k, v in files.items() if k.startswith("before/") and k != "before/release.json"}
     put("before/release.json", canonical({**release, **refs, "files": player_files}))
-    site = {**raw, **refs, **extra, "standards": {"source": "docs/standards/WSE.html",
+    site = {**raw, **refs, **extra, "routes": [*raw["routes"], "/standards/", "/diligence/"],
+            "standards": {"source": "docs/standards/WSE.html",
                                        "sha256": files["standards/index.html"]}, "files": files, "artifactId": digest(canonical(files))}
     (output / "site-manifest.json").write_bytes(canonical(site))
     print(site["artifactId"], len(files), "files")
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(HERE.parents[1]))
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("base", type=Path)
     ap.add_argument("output", type=Path)

@@ -19,6 +19,21 @@ TASKS = {
                 "wse-mandatory-conditions", "wse-whole-life-cost", "wse-buyer-trust",
                 "wse-electricity-and-emissions", "wse-distribution-of-harm", "wse-reversibility"],
     },
+    "acquisition": {
+        "label": ["Review a share acquisition", "審查股權收購案"],
+        "question": ["Can the bid assume unchanged sales if a major customer can leave on a change of control?",
+                     "若主要客戶能因控制權變更而終止合約，出價時還能假設營收不變嗎？"],
+        "ids": ["wse-acquisition", "fatf-legal-persons", "ifrs-15", "ias-2", "ifrs-3",
+                "oecd-transfer-pricing-guidelines", "digital-tw-pdpa", "iso-22301-2019",
+                "us-ear-732", "us-merger-guidelines"],
+    },
+    "high-yield": {
+        "label": ["Review a high-yield bond", "審查非投資等級債券"],
+        "question": ["Can the issuer cover the next maturity if a promised credit line cannot be drawn?",
+                     "若承諾的融資額度無法動用，發行人還能清償下一筆到期債務嗎？"],
+        "ids": ["wse-high-yield", "gleif-level-1", "sec-reg-g", "sec-sk-303", "sec-sk-105",
+                "sec-sk-601", "us-asc-470", "us-asc-460"],
+    },
     "dependencies": {
         "label": ["Compare two suppliers", "比對兩家供應商"],
         "question": ["If one upstream site stops, could both suppliers miss the same order?",

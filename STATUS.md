@@ -1,10 +1,16 @@
 # Execution status
 
+## Capital deployment · 14 December 2026
+
+[Eight decision families](docs/CAPITAL.md) · [Acquisition and bond walkthrough](docs/DILIGENCE.md) · [Simulation](https://andydrewie.github.io/world-standards-engine/diligence/)
+
+The local command accepts a versioned proposal with reviewed assertions. A single sales assumption or funding screen can go to human review. The wider [acquisition](docs/ACQUISITION-DILIGENCE.md) and [bond](docs/HIGH-YIELD.md) checklists require separate evidence. No trading, bid or release authority is granted. Machine review only. Practitioner review remains open.
+
 ## From proposal to decision brief · 14 December 2026
 
 [Compare three buyer responses](https://andydrewie.github.io/world-standards-engine/?example=refused#executive) · [中文](https://andydrewie.github.io/world-standards-engine/?example=refused&lang=zh-Hant#executive) · [Replay or prepare an order](docs/CHAIN.md) · [Distribution](media/sign/README.md#reproduce-the-distribution)
 
-The [README](README.md) and [site](https://andydrewie.github.io/world-standards-engine/#guide) lead from the film to 24 decisions across the standards directory. The [illustrations](docs/media/README.md) show how buyer terms reach upstream suppliers and how products move through recovery.
+The [README](README.md) and [site](https://andydrewie.github.io/world-standards-engine/#guide) lead from the film to 26 tasks across the standards directory. The [illustrations](docs/media/README.md) show how buyer terms reach upstream suppliers and how products move through recovery.
 
 The GitHub comparison, prepared site, offline reader and local workspace use the same three fictional order scenarios. Download the native input with its history and the bilingual decision brief separately. Fresh evaluations run locally. The example distinguishes missing consent, refusal and readiness for human review. It confers no authority to commit funds, start work or publish.
 

@@ -306,6 +306,13 @@ def render(snapshot=None):
         "compares gross exposure with a single-currency limit. Lean evaluates the supplied assertions. "
         "The buyer policy can hold a disputed payment even when a condition is unresolved. It cannot "
         "verify a bank account, predict default or establish enforceability.", "",
+        "## Capital deployment and due diligence", "",
+        "The [capital decision map](docs/CAPITAL.md) distinguishes eight uses of capital. "
+        "Two [executable examples](docs/DILIGENCE.md) check one buyer’s acquisition revenue assumption "
+        "and one investor’s 12-month bond funding screen. The existing Lean programs resolve dated "
+        "claims and evaluate conditions. Python calculates exposure, compares cutoffs and routes the result. "
+        "The 14 acquisition and 12 credit checklist questions are separate from these narrow screens. "
+        "WSE does not price securities, verify source authenticity, predict default, clear a deal or trade.", "",
         "## Review a proposed commitment",
         "",
         "[Local decisions](docs/DECISION.md) check equipment, third-party design inputs, trial extensions and "

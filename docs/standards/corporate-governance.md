@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（29）](#checks) · [Reference only · 僅供查閱（28）](#references) · [Registered rules · 已登錄規則（17）](#rules)
+[Evidence checks · 可查核來源（30）](#checks) · [Reference only · 僅供查閱（28）](#references) · [Registered rules · 已登錄規則（17）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[US community bank guide](#wse-us-bank-third-party-guide) · [GRI 1](#wse-gri-1) · [GRI 2](#wse-gri-2) · [GRI 3](#wse-gri-3) · [GRI 204](#wse-gri-204) · [GRI 205](#wse-gri-205) · [GLEIF Level 1](#wse-gleif-level-1) · [ISO 31000](#wse-iso-31000-2018) · [ISO 37000](#wse-iso-37000) · [ISO 37301](#wse-iso-37301-2021) · [Exchange Act Rule 13a-15](#wse-sec-13a-15) · [Regulation FD](#wse-sec-reg-fd) · [Regulation S-K Item 404](#wse-sec-sk-404) · [JPX corporate governance code](#wse-market-jp-cg) · [Bribery Act 2010](#wse-uk-bribery-act) · [Companies Act 2006 §172](#wse-uk-ca-172) · [Companies Act 2006 §174](#wse-uk-ca-174) · [Companies Act 2006 §177](#wse-uk-ca-177) · [Companies Act 2006 §248](#wse-uk-ca-248) · [Companies Act 2006 §414C](#wse-uk-ca-414c) · [Companies Act 2006 §414CZA](#wse-uk-ca-414cza) · [Companies Act 2006 §414D](#wse-uk-ca-414d) · [SOX §302](#wse-sox-302) · [SOX §906](#wse-sox-906) · [DOJ third-party management](#wse-us-doj-third-parties) · [Internal policy P01](#wse-wse-mandatory-conditions) · [Internal policy P02](#wse-wse-budget-authority) · [Preference C03](#wse-wse-public-trust) · [World Bank debarment list](#wse-world-bank-debarment)
+[US community bank guide](#wse-us-bank-third-party-guide) · [GRI 1](#wse-gri-1) · [GRI 2](#wse-gri-2) · [GRI 3](#wse-gri-3) · [GRI 204](#wse-gri-204) · [GRI 205](#wse-gri-205) · [GLEIF Level 1](#wse-gleif-level-1) · [ISO 31000](#wse-iso-31000-2018) · [ISO 37000](#wse-iso-37000) · [ISO 37301](#wse-iso-37301-2021) · [Exchange Act Rule 13a-15](#wse-sec-13a-15) · [Regulation FD](#wse-sec-reg-fd) · [Regulation S-K Item 404](#wse-sec-sk-404) · [JPX corporate governance code](#wse-market-jp-cg) · [Bribery Act 2010](#wse-uk-bribery-act) · [Companies Act 2006 §172](#wse-uk-ca-172) · [Companies Act 2006 §174](#wse-uk-ca-174) · [Companies Act 2006 §177](#wse-uk-ca-177) · [Companies Act 2006 §248](#wse-uk-ca-248) · [Companies Act 2006 §414C](#wse-uk-ca-414c) · [Companies Act 2006 §414CZA](#wse-uk-ca-414cza) · [Companies Act 2006 §414D](#wse-uk-ca-414d) · [SOX §302](#wse-sox-302) · [SOX §906](#wse-sox-906) · [DOJ third-party management](#wse-us-doj-third-parties) · [WSE acquisition diligence policy](#wse-wse-acquisition) · [Internal policy P01](#wse-wse-mandatory-conditions) · [Internal policy P02](#wse-wse-budget-authority) · [Preference C03](#wse-wse-public-trust) · [World Bank debarment list](#wse-world-bank-debarment)
 
 </details>
 
@@ -491,6 +491,49 @@ US Department of Justice, Criminal Division · Guidance / 指引 · US · Update
 - **Does the requested fee reflect the agreed scope and evidence of services actually delivered?**<br>請款金額是否符合約定的服務範圍及實際履約證據？<br>Evidence · 佐證 — Contracted deliverables, performance evidence, fee comparison and explanation of unusual payment terms<br>合約交付項目、履約證明、費用比對及異常付款條件的說明<br>`us-doj-third-parties.compensation` · Section I.E · Appropriate Controls
 
 - **Has the owner reassessed the relationship after changes to the intermediary’s role, incentives or risk indicators?**<br>中介人的角色、獎酬或風險指標變動後，負責人是否已重新評估合作關係？<br>Evidence · 佐證 — Prior review, dated change record, updated due diligence and decision on unresolved concerns before renewal<br>前次審查、附日期的異動紀錄、更新後的盡職調查及續約前對未決疑慮的處置決定<br>`us-doj-third-parties.change` · Section I.E · Management of Relationships and Real Actions and Consequences
+
+</details>
+
+<a name="wse-wse-acquisition"></a>
+
+### [WSE acquisition diligence policy](acquisition-policy.md) · M&amp;A due diligence for a share purchase · 股權收購盡職調查
+
+**Which assumptions behind the proposed acquisition price still need evidence?**<br>擬議收購價格所依據的哪些假設仍缺乏佐證？
+
+WSE · Policy / 政策 · Illustrative · WSE v1.0 · 14 December 2026<br>[`wse-acquisition`](../../catalog/atlas/acquisition.json#L5) · 01–14 · Buyer review before bidding for control
+
+**Limit · 界線** Illustrative buyer policy. Review the executed contracts, local rules and evidence for this offer. An answer cannot set a valuation, establish legal clearance or authorize a bid.
+
+<details>
+<summary>Evidence checks · 佐證查核（14）</summary>
+
+- **Can the sellers transfer the shares that give the buyer control?**<br>賣方能移轉足以讓買方取得控制權的股份嗎？<br>Evidence · 佐證 — Reconcile the share register, options, pledges and voting agreements. Trace beneficial owners through nominees and confirm signing authority.<br>核對股東名簿、選擇權、質權與表決權協議。追查代持關係背後的實質受益人，確認簽署權限。<br>`wse-acquisition.ownership` · 01 · Ownership and title
+
+- **Can finance reproduce recurring earnings from the accounts?**<br>財務團隊能從帳冊重算經常性盈餘嗎？<br>Evidence · 佐證 — Tie monthly sales to audited statements. Test year-end shipments against acceptance, credits and collections. Substantiate each adjustment.<br>將每月銷售額與經查核財報核對。抽查年底出貨的驗收、折讓與收款紀錄，逐項核實調整依據。<br>`wse-acquisition.earnings` · 02 · Quality of earnings
+
+- **Does the proposed equity price account for closing debt and normal working capital?**<br>擬議股權價格是否已反映交割時的債務及正常營運資金水準？<br>Evidence · 佐證 — Reconcile bank confirmations, restricted cash and payoff amounts to the price calculation. Test monthly receivables, obsolete chips and payables for omissions or double counting.<br>將銀行函證、受限制現金及清償金額與價格試算表核對。逐月檢查應收款、呆滯晶片及應付款有無遺漏或重複計入。<br>`wse-acquisition.working-capital` · 03 · Debt and working capital
+
+- **Does the cash forecast reflect unresolved tax exposures and credit conditions?**<br>現金流量預測是否反映未決稅務風險與抵減條件？<br>Evidence · 佐證 — Check open tax years, assessment notices, related-party royalties and research credit eligibility by jurisdiction.<br>依各法域查核尚未核定年度的申報資料、核定通知、關係人權利金及研發抵減資格。<br>`wse-acquisition.tax` · 04 · Tax exposure
+
+- **Can the sponsor defend a bid ceiling with and without the anchor customer?**<br>若主要客戶留下或離開，提案人都能說明出價上限的依據嗎？<br>Evidence · 佐證 — Compare buying with licensing. Show standalone cash flows, lost contribution margin, committed wafer costs and the timing and cost of synergies in both cases.<br>比較收購與取得授權的方案。兩種客戶情境均須列出獨立營運現金流量、減少的邊際貢獻、已承諾的晶圓成本及綜效的時程與成本。<br>`wse-acquisition.valuation` · 05 · Strategic purpose and valuation
+
+- **Has the anchor customer validly waived its right to terminate on this change of control?**<br>主要客戶是否已有效放棄因本次控制權變更而終止合約的權利？<br>Evidence · 佐證 — Reconcile the customer’s share of revenue. Match the signed waiver to the contract, amendments, parties, transaction, effective dates and conditions. Confirm signing authority and check order commitments separately.<br>核對主要客戶的營收占比。確認已簽署的棄權書與合約、修訂、當事人、本次交易、生效日期及條件相符。確認簽署權限，另查訂購承諾。<br>`wse-acquisition.customer` · 06 · Customer change of control waiver
+
+- **Can the target and the proposed users keep using the chip designs after closing?**<br>交割後，標的公司與預定使用者能繼續使用晶片設計嗎？<br>Evidence · 佐證 — Trace employee and contractor assignments. Review patent disputes and affiliate restrictions in chip block and design tool licences.<br>追查員工及承包商的權利讓與文件。審查專利爭議及矽智財與設計工具授權中對關係企業的限制。<br>`wse-acquisition.ip` · 07 · Intellectual property
+
+- **Is the planned use of design files and personal data supported by permissions and security controls?**<br>設計檔案及個人資料的預定用途是否具備相應授權及資安管控？<br>Evidence · 佐證 — Map data sent to AI providers. Check retention terms, access logs, incidents, recovery tests and authority to share data before migration.<br>盤點傳送給 AI 服務商的資料。移轉前查核保存條款、存取紀錄、事件、復原測試及分享權限。<br>`wse-acquisition.data` · 08 · AI, cybersecurity and privacy
+
+- **Can the target maintain promised delivery and quality if its main foundry stops?**<br>主要晶圓代工廠停工時，標的公司能維持承諾的交期與品質嗎？<br>Evidence · 佐證 — Map shared fabrication, packaging and test sites. Verify reserved capacity, yields, returns and recovery tests at qualified alternatives.<br>盤點共用的晶圓製造及封測據點。核對備援廠商資格、預留產能、良率、退貨紀錄及復原測試。<br>`wse-acquisition.supply` · 09 · Continuity and quality
+
+- **Does the operating budget cover key staff departures and site liabilities?**<br>營運預算能因應關鍵人員離職及場址相關負債嗎？<br>Evidence · 佐證 — Review anonymized retention terms, management succession, labor disputes, leases, environmental notices and cleanup estimates.<br>查閱去識別化的留才條件、管理層接班計畫、勞資爭議、租約、環保通知及整治估算。<br>`wse-acquisition.workforce` · 10 · Workforce and sites
+
+- **Has the buyer investigated unexplained commissions and material disputes?**<br>買方是否已調查來源或用途不明的佣金及重大爭議？<br>Evidence · 佐證 — Trace distributor fees to services, approvals and payees. Compare counsel’s claims summary with investigation findings and remediation records.<br>將經銷費用追溯到服務、核准紀錄及收款人。比對律師的爭議摘要、調查結果與改善紀錄。<br>`wse-acquisition.integrity` · 11 · Integrity and disputes
+
+- **Are planned shipments and design access permitted for these recipients and uses?**<br>就這些接收人與用途而言，擬議出貨及設計資料存取是否獲准？<br>Evidence · 佐證 — Obtain counsel’s assessment of classifications, destinations, ownership screening, end uses and licence conditions for each transfer.<br>請法務逐筆評估分類、目的地、所有權篩查結果、最終用途及許可條件。<br>`wse-acquisition.trade` · 12 · Trade controls and sanctions
+
+- **Do applicable investment and merger review requirements allow closing on the proposed date?**<br>依適用的投資及結合審查要求，能在預定日期交割嗎？<br>Evidence · 佐證 — Have local counsel check investor control, voting rights, market overlap and sales by territory against filing rules, exemptions, waiting periods and actual decisions.<br>請當地律師依投資人控制關係、表決權、市場重疊及各地銷售額，查核申報規定、豁免、等待期與實際審查決定。<br>`wse-acquisition.clearance` · 13 · Foreign investment and competition
+
+- **Can the integration team maintain operations from day one within the proposed budget?**<br>整合團隊能在預算內自交割首日起維持營運嗎？<br>Evidence · 佐證 — Identify service owners, transition agreements, staffing and system permissions. Assign each saving a baseline, delivery date, cost and accountable owner.<br>確認服務負責人、過渡期合約、人力與系統權限。逐項列出節省金額的比較基準、實現日期、成本及負責人。<br>`wse-acquisition.integration` · 14 · Integration
 
 </details>
 

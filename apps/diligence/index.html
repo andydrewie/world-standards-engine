@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Capital decisions · World Standards Engine</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#0c3938;--teal:#06675f;--line:#c7d4cd;--soft:#536762;--paper:#fbfaf5;--amber:#eab16c}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--teal);text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #bf661b;outline-offset:3px}
+header,main{width:min(1090px,92%);margin:auto}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:17px 0;border-bottom:1px solid var(--line)}
+header a,nav a{text-decoration:none;font-weight:650}
+header a:first-child{font:700 1.2rem Georgia,serif;color:var(--ink)}
+nav{justify-content:flex-start;gap:26px}
+nav a{padding:12px 0;border-bottom:3px solid transparent;color:var(--soft)}
+nav [aria-current]{color:var(--ink);border-color:var(--ink)}
+h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(2.1rem,4.45vw,3.45rem)/1.04 Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(1.58rem,2.4vw,2.05rem);line-height:1.12}
+:lang(zh-Hant) h1,:lang(zh-Hant) h2{font-family:"Noto Serif CJK TC",serif;font-weight:650;letter-spacing:.01em;line-height:1.25}
+main{padding-bottom:40px}
+.label{font-weight:700;letter-spacing:.082em;text-transform:uppercase;font-size:.78rem}
+.hero{padding:26px 0 22px}.hero .label{color:var(--teal);margin-bottom:.6rem}
+.hero p:last-child{max-width:78ch;color:#425d58;font-size:1.13rem;margin-top:13px;text-wrap:pretty}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:9px 0 14px}
+button{font:inherit;cursor:pointer;background:none;color:var(--ink);padding:.66em;font-size:1rem;font-weight:650;text-align:left;border-radius:6px;border:1px solid var(--line);line-height:1.25}
+button small{display:block;font-weight:500;margin-bottom:.2rem}button:hover{border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.board{display:grid;grid-template-columns:46fr 54fr;align-items:stretch;border-radius:10px;background:white;border:1px solid var(--line);overflow:hidden}
+figure{margin:0;background:#0d3a38;color:var(--paper);display:flex;flex-direction:column;justify-content:center;gap:12px}
+figure,.result{padding:clamp(20px,3vw,34px);min-width:0}
+figure strong{font:normal clamp(3rem,5vw,4.2rem)/1 Georgia,serif;letter-spacing:-.035em}
+figure strong small{font:550 .97rem system-ui;letter-spacing:0}
+figure .label{color:#aedaca}.rail{height:16px;background:#477974;position:relative;margin:2px 0}
+.rail i{position:absolute;height:100%;left:0;top:0;background:var(--amber)}
+.rail b{position:absolute;height:28px;top:-6px;width:2px;background:#fff}
+.annot{font-size:.9rem;color:#e1eee8}
+.result{display:grid;align-content:center;gap:12px}
+.status{color:#91540e;font-weight:700;font-size:.95rem}
+[data-state=hold] .status{color:#9d341c}[data-state=human-review] .status{color:var(--teal)}
+.result p{line-height:1.45;text-wrap:pretty}
+.muted{color:var(--soft);font-size:.95rem}
+.foot{padding:15px 0 20px}
+details{border-top:1px solid var(--line)}
+summary{padding:16px 0;cursor:pointer;color:var(--teal);font-weight:680}
+.line{border-top:1px solid var(--line);padding:.75em 0}
+.line b{text-align:right;flex-shrink:0}
+.record{padding:12px 0;border-top:1px dotted var(--line);overflow-wrap:anywhere}
+.record p{margin:.26em 0}
+code{font-size:.93em}
+.links{display:flex;flex-wrap:wrap;gap:.7rem 1.2rem;padding:18px 0;border-top:1px solid var(--line);font-weight:600}
+li{margin-bottom:6px}
+@media(max-width:740px){
+ body{font-size:16px}header{padding:12px 0}header a:first-child{font-size:1rem}nav{gap:19px}
+ .board{grid-template-columns:1fr}.result{grid-row:1}.hero{padding:16px 0}.hero p:last-child{font-size:1rem;margin-top:.6rem}
+ .steps{grid-template-columns:1fr 1fr;gap:5px}button{font-size:.9rem;padding:9px 10px}
+ button small{display:inline;margin-right:.55rem}.line{align-items:flex-start}
+ figure{gap:8px}figure strong{font-size:2.7rem}.result{gap:8px}
+ .annot{font-size:.87rem}.label{font-size:.72rem}.hero h1{font-size:2rem}
+}
+@media(max-width:380px){button small{display:block}nav a{font-size:.91rem}header a:first-child{font-size:.95rem}.line b{max-width:42%}}
+@media print{.board{display:block}body{background:white;font-size:12pt}nav,.links,header,.steps button[aria-pressed=false]{display:none}figure,figure .label,figure .annot{background:white;color:black}*{print-color-adjust:exact}.steps{display:block}button{padding:6px}}
+</style>
+</head>
+<body>
+<header><a id="home" href="../">World Standards Engine</a><a id="lang" href="?lang=zh-Hant">繁體中文</a></header>
+<main>
+<nav aria-label="Case"><a href="?case=acquisition" id="ma">Acquisition</a><a href="?case=bond" id="hy">High-yield bond</a></nav>
+<div class="hero"><p class="label" id="context"></p><h1 id="title"></h1><p id="lede"></p></div>
+<div class="label" id="instruction"></div>
+<div role="group" class="steps" id="steps" aria-labelledby="instruction"></div>
+<section aria-live="polite" aria-atomic="true" id="brief"></section>
+<details id="trail"><summary></summary><div id="checks"></div></details>
+<details id="source"><summary></summary><div id="evidence"></div></details>
+<details id="math"><summary></summary><div id="explain"></div></details>
+<div class="links" id="actions"></div>
+<p id="boundary" class="muted"></p>
+<noscript>This walkthrough requires JavaScript. <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/DILIGENCE.md">Read the two cases · 查看案例</a></noscript>
+</main>
+<script type="application/json" id="book">@@DATA@@</script>
+<script>
+"use strict";
+const $ = id=>document.getElementById(id);
+const query = new URLSearchParams(location.search);
+const zh = query.get("lang")==="zh-Hant", t=(en,tw)=>zh?tw:en;
+const extra=t("","&lang=zh-Hant");
+const id=query.get("case")==="bond"?"bond":"acquisition", ma=id==="acquisition";
+const {packet,results}=JSON.parse($("book").textContent)[id], c=packet.context;
+const github="https://github.com/andydrewie/world-standards-engine/blob/main/docs/";
+const fmt=(n)=>n.toLocaleString("en-US");
+const labels=ma?[t("No reply","未回覆"),t("Refusal","拒絕"),t("Waiver","書面同意"),t("Withdrawal","撤回佐證")]:
+ [t("Pending","待確認"),t("Indicative","僅有意向"),t("Confirmed","已確認"),t("Withdrawal","撤回佐證")];
+const verdicts={investigate:t("Seek evidence","補查佐證"),hold:t("Hold this assumption","暫停採用這項假設"),"human-review":t("For committee review","送交委員會審議")};
+const findings={satisfied:t("Supported","有佐證"),unresolved:t("Open","待確認"),"condition-unmet":t("Not met","未符合")};
+const states={yes:t("Yes","是"),no:t("No","否"),unknown:t("Unknown","未知"),conflict:t("Conflicting","有衝突")};
+document.documentElement.lang=zh?"zh-Hant":"en";
+$("lang").textContent=t("繁體中文","English");
+$("home").href="../"+t("","?lang=zh-Hant");
+$("ma").textContent=t("Acquisition","股權收購");
+$("hy").textContent=t("High-yield bond","非投資等級債券");
+$("ma").href+=extra;$("hy").href+=extra;
+$(ma?"ma":"hy").setAttribute("aria-current","page");
+document.querySelector("nav").setAttribute("aria-label",t("Review a decision","選擇案例"));
+$("context").textContent=t("Due diligence   /   Fictional case   ·   ","盡職調查   /   虛構案例   ·   ")+c.subjectId;
+const title=ma?t("What if the biggest customer leaves?","最大客戶離開，還值得出這個價嗎？"):t("Can the issuer cover the next 12 months?","接下來十二個月，發行人還得出錢嗎？");
+document.title=title+" · WSE";$("title").textContent=title;
+$("lede").textContent=ma?t("Harbor Capital wants to buy a Taiwanese chip designer. Its bid assumes sales will continue. Under the contract, Customer A can walk away when control changes.","Harbor Capital 想收購一家臺灣晶片設計公司。出價的前提是營收能延續，但合約允許客戶 A 在控制權變更時終止合約。"):
+ t("Alder Forge’s senior unsecured notes yield "+c.quotedYieldBps/100+"% at the quoted price. The 8.25% coupon comes with principal due in September 2027. Is the refinancing committed?",
+ "Alder Forge 的優先無擔保債券報價殖利率為 "+c.quotedYieldBps/100+"%，票面利率 8.25%，本金將於 2027 年 9 月到期。再融資有承諾嗎？");
+$("instruction").textContent=t("Choose a review date   /   December 2026","選擇審查日期   /   2026 年 12 月");
+const dates=results.map(r=>r.cutoff);
+const buttons=results.map((r,i)=>{
+ const el=document.createElement("button");
+ el.innerHTML="<small>"+r.cutoff.slice(-2)+t(" Dec"," 日")+"</small>"+labels[i];
+ el.onclick=()=>show(i,true);$("steps").append(el);return el;
+});
+function download(text,data,filename){
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+"\n"],{type:"application/json"}));
+ a.download=filename;a.textContent=text;a.dataset.download="";$("actions").append(a);
+}
+function show(i,update){
+ const r=results[i], m=r.metrics;
+ buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
+ const base="?case="+id+"&date="+r.cutoff;
+ if(update) history.replaceState(null,"",base+extra);
+ $("lang").href=base+t("&lang=zh-Hant","");
+ const answer=ma?[
+  [t("Ask for a written waiver.","請客戶書面放棄終止權。"),t("The buyer requires a waiver when a customer accounts for at least 25% of sales and can terminate. Counsel has no reply yet.","收購方規定，營收占比達 25% 且有權終止合約的客戶須書面放棄該權利。法務尚未收到回覆。")],
+  [t("Revisit the bid price.","重新檢視出價。"),t("Customer A declined the waiver. The deal team must challenge the unchanged sales assumption. The customer has not said it will leave.","客戶 A 拒絕放棄終止權。交易團隊得重新檢視營收不變的假設。客戶尚未表示將終止合約。")],
+  [t("Take the assumption to committee.","將營收假設送交審議。"),t("Counsel confirmed a signed waiver covering this deal. It addresses one exit right. Future order volumes and the bid price still need judgment.","法務已確認客戶簽署的文件涵蓋本次交易。這解決了一項終止權問題，未來訂單量及出價仍須另行判斷。")],
+  [t("Reopen the sales assumption.","重審營收假設。"),t("Counsel withdrew the waiver evidence for review. Request fresh support. The sales reconciliation and original contract analysis still stand.","法務撤回佐證重新查核。請補件。原有的營收對帳與合約判讀仍然有效。")]
+ ][i]:[
+  [t("Confirm the new credit line.","確認新增融資額度。"),t("The issuer expects another $65m. Ask the lender for a signed commitment and proof that the money can be drawn when needed.","發行人預期再借 6,500 萬美元。請向貸方取得已簽署的承諾，並確認需要時確實能動撥。")],
+  [t("The offer leaves a shortfall.","融資意向仍留下缺口。"),t("The lender confirmed its letter was only indicative. Count none of the $65m. Ask for another funding plan before relying on repayment.","貸方證實函件只是融資意向。這 6,500 萬美元不能計入。請發行人提出其他還款資金來源。")],
+  [t("Review the remaining credit risks.","提請審議其餘信用風險。"),t("The lender confirmed all $65m is drawable. Counsel reviewed the covenants. The committee still needs to judge downside, recovery and price.","貸方確認可動撥全部 6,500 萬美元。法務已檢視契約限制。委員會仍須評估下行情境、回收及價格。")],
+  [t("Reopen the funding question.","重審資金來源。"),t("The lender withdrew its confirmation pending a collateral review. Stop counting the $65m. The separate indenture finding still stands.","貸方為重審擔保品而撤回確認。先扣除這筆 6,500 萬美元，債券契約的獨立判讀仍有效。")]
+ ][i];
+ const label=ma?t("Share of FY2025 revenue","2025 年度營收占比"):m.gap?t("Uncovered by confirmed sources","已確認資金尚未涵蓋"):t("Funding headroom","資金餘裕");
+ const amount=ma?m.shareBps/100+"%":t("$"+(m.gap||m.headroom)+"<small> million</small>",fmt((m.gap||m.headroom)*100)+"<small> 萬美元</small>");
+ const bar=ma?m.shareBps/100:100*m.firmSources/Math.max(m.firmSources,m.totalUses);
+ const tick=ma?c.thresholdBps/100:100*m.totalUses/Math.max(m.firmSources,m.totalUses);
+ const note=ma?t("NT$400m of NT$1bn  ·  Buyer threshold 25%","營收新臺幣 10 億元中的 4 億元  ·  門檻 25%"):
+  t("$"+m.firmSources+"m confirmed  /  $"+m.totalUses+"m due","確認 "+m.firmSources+"  /  應付 "+m.totalUses+"（百萬美元）");
+ const stress=ma?t("Six months without these orders would put NT$"+fmt(m.stressSalesTwd/1e6)+"m of sales at risk at last year’s pace. The bid price needs a separate analysis.","依前一年銷售速度，若半年沒有這筆訂單，可能影響新臺幣 "+fmt(m.stressSalesTwd/1e8)+" 億元營收。這是壓力測試，不能直接當成減價金額。"):
+ t("Only $"+m.accessibleCash+"m of cash is accessible. Add the $"+m.drawableRevolver+"m revolver and $"+m.drawableFacility+"m from the new facility. The quoted yield supplies no cash.","可用現金 "+m.accessibleCash+"，循環額度 "+m.drawableRevolver+"，新融資可計入 "+m.drawableFacility+"（百萬美元）。報價殖利率無法提供還款資金。");
+ $("brief").innerHTML='<div class="board" data-state="'+r.status+'"><figure><div class="label">'+label+'</div><strong>'+amount+'</strong><div class="rail" aria-hidden="true"><i style="width:'+bar+'%"></i><b style="left:calc('+tick+'% - 1px)"></b></div><figcaption>'+note+'</figcaption><p class="annot">'+stress+'</p></figure><div class="result"><div class="status">'+verdicts[r.status]+' &nbsp; / &nbsp; '+r.cutoff+'</div><h2>'+answer[0]+'</h2><p>'+answer[1]+'</p></div></div><p class="foot muted">'+
+ (ma?t("The committee reviews one assumption. A bid, signature, closing and payment each need separate authority.","委員會只審查一項假設。出價、簽約、交割與付款均須另行授權。"):t("This funding check cannot predict default, determine fair value or authorize a trade.","資金檢核無法預測違約、決定公允價值或授權交易。"))+'</p>';
+ const delta=r.comparison;
+ $("trail").querySelector("summary").textContent=t("Which findings changed?","哪些判讀改變了？");
+ $("checks").innerHTML='<p class="muted">'+(delta?t("Compared with ","比較日期 ")+delta.cutoff:t("First review","首次審查"))+'</p>'+
+ r.findings.map(f=>'<div class="line"><span>'+t(...f.label)+'</span><b>'+(delta&&delta.changedFindings.includes(f.ruleId)?t("Changed · ","變更 · "):"")+findings[f.evaluation]+'</b></div>').join("");
+ $("source").querySelector("summary").textContent=t("Evidence and owners","佐證與負責人");
+ $("evidence").replaceChildren();
+ for(const ev of Object.values(r.evidence)){
+  const box=document.createElement("div");box.className="record";
+  const title=document.createElement("b");title.textContent=t(...ev.owner)+" · "+(ev.fit==="withdrawn"?t("Withdrawn","已撤回"):states[ev.state]);
+  const why=document.createElement("p");why.textContent=t(...ev.question);
+  const refs=document.createElement("p");refs.className="muted";refs.textContent=ev.latest.map(x=>x.recorded+" · "+x.ref).join(" / ")||t("No record by this date.","截至此日尚無紀錄。");
+  box.append(title,why,refs);$("evidence").append(box);
+ }
+ $("math").querySelector("summary").textContent=t("How the numbers work","試算方式與限制");
+ $("explain").textContent=ma?t("Historical sales × 6/12 assumes even sales with no replacement or catch-up. The buyer sets the 25% threshold. Counsel supplies the interpretation of the contract. A waiver cannot guarantee repeat orders.","歷史客戶營收乘以 6/12，假設每月均勻銷售、沒有替代訂單或事後回補。25% 是收購方自訂的門檻。法務負責判讀合約。放棄終止權並不保證續單。"):
+ t("USD millions, 14 Dec 2026 to 13 Dec 2027. Uses include 120 principal, 12 cash interest and 8 other payments. Exclude 14 of restricted cash from 44. Sources must be usable together when payments fall due. Check the cash calendar separately.","單位為百萬美元，期間自 2026 年 12 月 14 日至 2027 年 12 月 13 日。應付本金 120、現金利息 12、其他款項 8。現金 44 扣除受限款項 14。各項資金須能在到期時併用，仍須逐日檢視收支。");
+ $("actions").querySelectorAll("[data-download]").forEach(a=>URL.revokeObjectURL(a.href));
+ $("actions").innerHTML='<a id="list" href="../standards/?task='+(ma?"acquisition":"high-yield")+extra+'">'+t("Build a checklist →","建立查核清單 →")+'</a><a href="'+github+(ma?"ACQUISITION-DILIGENCE":"HIGH-YIELD")+'.md">'+t("Evidence guide","佐證指南（英文）")+'</a><a href="'+github+'DILIGENCE.md">'+t("Run locally","在本機執行")+'</a>';
+ download(t("Input JSON","輸入 JSON"),{...packet,records:packet.records.filter(x=>x.recorded<=r.cutoff)},id+"-"+r.cutoff+"-input.json");
+ download(t("Result JSON","結果 JSON"),r,id+"-"+r.cutoff+"-result.json");
+ $("boundary").textContent=t("Prepared examples from WSE’s Lean evaluator and Python calculations. Choose a date to replay the evidence available then. For a private case, use the local command.","範例由 WSE 的 Lean 評估器及 Python 試算預先產生。選擇日期可查看當時已有的佐證。自有案件請在本機執行。");
+}
+show(Math.max(0,dates.indexOf(query.get("date"))),false);
+</script>
+</body></html>

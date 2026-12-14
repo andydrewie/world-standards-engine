@@ -15,6 +15,8 @@ World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸
   </picture>
 </a>
 
+**降價能補上買方的同意嗎？** 片中的產線成本估計上限下修了新臺幣 5,000 萬元。買方核准的是 B 版，工廠要做的卻是 C 版。團隊仍須確認買方同意 C 版，並查核水回收測試的展延依據。最後簽准的是預算，開工和撥款仍須另行授權。
+
 <a name="要查哪些要求"></a>
 
 ## 哪些標準和法規會左右決策？
@@ -35,6 +37,8 @@ World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸
 | [軟體](docs/standards/tasks.md#task-software)能出貨嗎？ | [NIST CSF 2.0](docs/standards/cybersecurity-ot.md#wse-digital-nist-csf)、[SBOM](docs/standards/software-hardware-supply-chain.md#wse-digital-ntia-sbom)、[SLSA](docs/standards/software-hardware-supply-chain.md#wse-digital-slsa-provenance) |
 | [英國政府採購](docs/standards/tasks.md#task-tender)有哪些要求？ | [採購條款](docs/standards/contracts-ip-competition.md#wse-uk-procurement-73)、[投標資安要求](docs/standards/cybersecurity-ot.md#wse-uk-ppn-014) |
 | 能[追溯歐盟進口礦產](docs/standards/tasks.md#task-minerals)嗎？ | [衝突礦產規範](docs/standards/materials-circularity.md#wse-eu-conflict-minerals)、供應商紀錄 |
+| [收購公司](docs/standards/tasks.md#task-acquisition)後，最大客戶能解約嗎？ | [控制權變更條款、營收集中度、替代訂單](docs/ACQUISITION-DILIGENCE.md) |
+| [非投資等級債券](docs/standards/tasks.md#task-high-yield)的發行人還得出錢嗎？ | [債券契約、到期表、已承諾的融資額度](docs/HIGH-YIELD.md) |
 
 [**供應商改由關係企業收款。**](docs/standards/advance.md) 查看哪些查核須重做，以及為何擔保不能抵銷超額風險。
 
@@ -43,7 +47,7 @@ World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸
 [20 家企業的模擬問題](docs/standards/sectors.md) · [晶圓廠機台](docs/standards/tasks.md#task-factory) · [製程安全](docs/standards/tasks.md#task-process) · [海運](docs/standards/tasks.md#task-maritime) · [航空](docs/standards/tasks.md#task-aviation) · [電信](docs/standards/tasks.md#task-telecom) · [銀行](docs/standards/tasks.md#task-banking) · [食安](docs/standards/tasks.md#task-food)
 
 <!-- atlas-count -->
-**955 筆資料**，涵蓋標準、法規、買方條款、指引及 19 份 WSE 範本。其中 **342 筆**附有 **718 項佐證問題**，其餘 **613 筆**供查閱。[決策規則](COVERAGE.md)另行統計。
+**957 筆資料**，涵蓋標準、法規、買方條款、指引及 21 份 WSE 範本。其中 **344 筆**附有 **744 項佐證問題**，其餘 **613 筆**供查閱。[決策規則](COVERAGE.md)另行統計。
 <!-- /atlas-count -->
 
 [**瀏覽全部 17 個領域**](docs/standards/README.md) · [搜尋來源](https://andydrewie.github.io/world-standards-engine/standards/?lang=zh-Hant) · [建立審查](docs/standards/usage.md) · [來源資料](catalog/atlas/) · [研究界線](research/atlas/README.md)
@@ -155,6 +159,10 @@ World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸
 **價格更低，值得採用嗎？** 比較符合條件的方案時，價格是考量之一。折扣無法取代買方的書面同意。
 
 AI 代理可以整理方案，供董事會表決。由董事決定接受哪些取捨、是否投入資金。影片中，[簽字核准的是預算](media/sign/README.md#five-reviews)，開工還要另行核准。
+
+**同一套方法也能用於資本配置的盡職調查。** 收購案裡，最大客戶能否因控制權變更而解約？債券發行人說資金到位了，銀行確認了嗎？切換日期，查看哪個假設必須重審。
+
+[八類資本配置決策](https://andydrewie.github.io/world-standards-engine/?lang=zh-Hant#capital) · [股權收購](https://andydrewie.github.io/world-standards-engine/diligence/?case=acquisition&lang=zh-Hant) · [非投資等級債券](https://andydrewie.github.io/world-standards-engine/diligence/?case=bond&lang=zh-Hant) · [盡職調查 JSON](docs/DILIGENCE.md)
 
 ## 在本機執行
 

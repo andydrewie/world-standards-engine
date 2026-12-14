@@ -15,6 +15,8 @@ World Standards Engine (WSE) is a **rules-based decision model**. Give it a prop
   </picture>
 </a>
 
+**Can a lower price close a compliance gap?** In the film, the upper cost estimate falls by NT$50 million. The buyer’s approval still covers revision B. The factory plans to use C. The team needs consent for C and evidence of a water-test extension. The final signature approves the budget. Starting work and releasing funds need separate authority.
+
 <a name="which-requirements-apply"></a>
 
 ## Which standards could change the decision?
@@ -35,6 +37,8 @@ A test report answers a technical question. A contract can require separate cons
 | Can we [ship this software](docs/standards/tasks.md#task-software)? | [NIST CSF 2.0](docs/standards/cybersecurity-ot.md#wse-digital-nist-csf), [SBOM](docs/standards/software-hardware-supply-chain.md#wse-digital-ntia-sbom), [SLSA](docs/standards/software-hardware-supply-chain.md#wse-digital-slsa-provenance) |
 | What must [UK bidders](docs/standards/tasks.md#task-tender) check? | [Procurement terms](docs/standards/contracts-ip-competition.md#wse-uk-procurement-73), [tender security](docs/standards/cybersecurity-ot.md#wse-uk-ppn-014) |
 | Can we [trace EU imports](docs/standards/tasks.md#task-minerals)? | [Conflict minerals](docs/standards/materials-circularity.md#wse-eu-conflict-minerals), supplier records |
+| Can a major customer leave after an [acquisition](docs/standards/tasks.md#task-acquisition)? | [Change-of-control clause, sales ledger, replacement orders](docs/ACQUISITION-DILIGENCE.md) |
+| Can a [high-yield issuer](docs/standards/tasks.md#task-high-yield) meet its payments? | [Indenture, debt schedule, committed facilities](docs/HIGH-YIELD.md) |
 
 [**The supplier wants us to pay an affiliate.**](docs/standards/advance.md) See which checks reopen and why a guarantee leaves the gross limit unchanged.
 
@@ -43,7 +47,7 @@ A test report answers a technical question. A contract can require separate cons
 [20 hypothetical cases](docs/standards/sectors.md) · [Fab tools](docs/standards/tasks.md#task-factory) · [Process safety](docs/standards/tasks.md#task-process) · [Shipping](docs/standards/tasks.md#task-maritime) · [Aviation](docs/standards/tasks.md#task-aviation) · [Telecom](docs/standards/tasks.md#task-telecom) · [Banking](docs/standards/tasks.md#task-banking) · [Food safety](docs/standards/tasks.md#task-food)
 
 <!-- atlas-count -->
-**955 entries** across standards, laws, buyer terms, guidance and 19 WSE templates. **342** have **718 evidence questions**. The other **613** are for source lookup. The [decision rule registry](COVERAGE.md) is counted separately.
+**957 entries** across standards, laws, buyer terms, guidance and 21 WSE templates. **344** have **744 evidence questions**. The other **613** are for source lookup. The [decision rule registry](COVERAGE.md) is counted separately.
 <!-- /atlas-count -->
 
 [**Browse all 17 domains**](docs/standards/README.md) · [Search sources](https://andydrewie.github.io/world-standards-engine/standards/) · [Build a review](docs/standards/usage.md) · [Source records](catalog/atlas/) · [Research limits](research/atlas/README.md)
@@ -155,6 +159,10 @@ Follow one phone from extraction to recovery. A batch certificate identifies a m
 **Could a lower price make this a better deal?** Yes, among plans that meet the conditions. A discount cannot replace the buyer’s signature.
 
 An agent can prepare the alternatives for a board vote. Directors decide which trade-offs to accept and whether to commit capital. In the film, [the signature approves a budget](media/sign/README.md#five-reviews). Starting work needs separate approval.
+
+**The same questions matter in capital due diligence.** Can the biggest customer walk away after a takeover? Has the bank confirmed the bond issuer’s credit line? Change the review date to see which assumption needs another look.
+
+[**Eight capital decisions**](docs/CAPITAL.md) · [Try an acquisition](https://andydrewie.github.io/world-standards-engine/diligence/?case=acquisition) · [Review a high-yield bond](https://andydrewie.github.io/world-standards-engine/diligence/?case=bond) · [Diligence CLI and JSON](docs/DILIGENCE.md)
 
 ## Run the engine
 

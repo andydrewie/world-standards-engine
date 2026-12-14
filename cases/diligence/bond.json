@@ -1,0 +1,91 @@
+{
+  "schema": "wse-diligence/1",
+  "case": "bond",
+  "context": {
+    "buyerId": "Meridian Credit Fund",
+    "subjectId": "Alder Forge",
+    "dealRef": "AF-2027-01",
+    "period": "2026-12-14/2027-12-13",
+    "actionDate": "2026-12-21",
+    "preparedOn": "2026-12-14",
+    "noteRef": "AF-8.25-2027",
+    "maturity": "2027-09-30",
+    "couponBps": 825,
+    "quotedYieldBps": 1140,
+    "unit": "USD millions",
+    "cash": 44,
+    "restrictedCash": 14,
+    "revolverRef": "AF-RCF-2029",
+    "revolver": 55,
+    "facilityRef": "AF-DDTL-2029",
+    "proposedFacility": 65,
+    "principal": 120,
+    "cashInterest": 12,
+    "otherUses": 8
+  },
+  "records": [
+    {
+      "key": "debtSchedule",
+      "ref": "AF-12M v1 p.2 · notes due 30 Sep 2027, all cash interest and other required payments",
+      "reviewer": "Credit desk",
+      "recorded": "2026-12-14",
+      "state": "yes",
+      "validThrough": "2026-12-21",
+      "scope": "9731e8e09ce70764bcc964a514b2620df7da4e7cb44f6a250ea09baf9f2e32a4"
+    },
+    {
+      "key": "cashAccess",
+      "ref": "AF-CASH p.1 · issuer balances and restricted escrow",
+      "reviewer": "Treasury desk",
+      "recorded": "2026-12-14",
+      "state": "yes",
+      "validThrough": "2026-12-21",
+      "scope": "d2c952b5002ebac67fe64dd5945eb75a819e8358325121ece6e2ba5901c6f971"
+    },
+    {
+      "key": "revolverDraw",
+      "ref": "AF-RCF-2029 p.4 · bank confirms unused availability through 13 Dec 2027",
+      "reviewer": "Treasury desk",
+      "recorded": "2026-12-14",
+      "state": "yes",
+      "validThrough": "2026-12-21",
+      "scope": "5ec6d86f773a4b4c9d50ec663ba5eca047932e37050b2c0873d26ec2856c0c19"
+    },
+    {
+      "key": "indentureReview",
+      "ref": "AF-LEGAL p.6 · senior unsecured ranking, lien and guarantee schedule, borrowing capacity",
+      "reviewer": "Credit counsel",
+      "recorded": "2026-12-14",
+      "state": "yes",
+      "validThrough": "2026-12-21",
+      "scope": "b7d73a707da96dbb473feeac02c25cd369692b0df67473877e75b3fa205e3ba6"
+    },
+    {
+      "key": "facilityDraw",
+      "ref": "AF-DDTL-2029 letter 1 · indication only, no commitment",
+      "reviewer": "Refinancing desk",
+      "recorded": "2026-12-15",
+      "state": "no",
+      "validThrough": "2026-12-21",
+      "scope": "133b615e5e5e8f936c2dad2220afa4ead593d860255db4267739dc0cef40ae92"
+    },
+    {
+      "key": "facilityDraw",
+      "ref": "AF-DDTL-2029 signed facility §4 and lender confirmation of drawability through 13 Dec 2027",
+      "reviewer": "Refinancing desk",
+      "recorded": "2026-12-17",
+      "state": "yes",
+      "validThrough": "2026-12-21",
+      "scope": "133b615e5e5e8f936c2dad2220afa4ead593d860255db4267739dc0cef40ae92"
+    },
+    {
+      "key": "facilityDraw",
+      "ref": "AF-DDTL-2029 letter 3 · lender withdraws drawability confirmation pending collateral review",
+      "reviewer": "Refinancing desk",
+      "recorded": "2026-12-18",
+      "state": "withdrawn",
+      "validThrough": "2026-12-21",
+      "scope": "133b615e5e5e8f936c2dad2220afa4ead593d860255db4267739dc0cef40ae92"
+    }
+  ]
+}

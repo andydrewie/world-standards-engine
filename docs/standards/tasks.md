@@ -9,6 +9,8 @@ Pick a task. Follow a source to check the edition, limits and evidence to reques
 [All topics · 全部領域](README.md) · [Offline browser · 離線瀏覽器](WSE.html) · [Run a review · 執行審查](usage.md)
 
 - [Set the decision mandate · 界定決策目的與權限](#task-intent)
+- [Review a share acquisition · 審查股權收購案](#task-acquisition)
+- [Review a high-yield bond · 審查非投資等級債券](#task-high-yield)
 - [Compare two suppliers · 比對兩家供應商](#task-dependencies)
 - [Accept a hardware delivery · 驗收硬體](#task-hardware)
 - [Check an overseas counterparty · 查核境外交易對手](#task-counterparty)
@@ -70,6 +72,84 @@ Keep only the sources you need for [a new packet](usage.md).<br>建立新案件�
 
 ~~~
 --source iso-37000 --source iso-31000-2018 --source iso-37301-2021 --source wse-budget-authority --source wse-mandatory-conditions --source wse-whole-life-cost --source wse-buyer-trust --source wse-electricity-and-emissions --source wse-distribution-of-harm --source wse-reversibility
+~~~
+
+</details>
+
+<a name="task-acquisition"></a>
+
+## Review a share acquisition · 審查股權收購案
+
+Can the bid assume unchanged sales if a major customer can leave on a change of control?<br>若主要客戶能因控制權變更而終止合約，出價時還能假設營收不變嗎？
+
+[Explore sources](https://andydrewie.github.io/world-standards-engine/standards/?task=acquisition) · [查找來源](https://andydrewie.github.io/world-standards-engine/standards/?task=acquisition&lang=zh-Hant)
+
+[Evidence requests · 佐證清單](../ACQUISITION-DILIGENCE.md) · [Review both cases · 盡職調查案例](../DILIGENCE.md)
+
+- [WSE acquisition diligence policy](corporate-governance.md#wse-wse-acquisition) · 14 questions · 14 項查核<br>Which assumptions behind the proposed acquisition price still need evidence?<br>擬議收購價格所依據的哪些假設仍缺乏佐證？
+
+- [FATF beneficial ownership guidance](payments-financial-crime.md#wse-fatf-legal-persons) · 2 questions · 2 項查核<br>Which independent record corroborates the company’s ownership information?<br>何種獨立紀錄可佐證公司的所有權資料？
+
+- [IFRS 15](financial-accounting.md#wse-ifrs-15) · 5 questions · 5 項查核<br>Which customer promises determine when revenue from this order is recognised?<br>此訂單中哪些對客戶的承諾會影響收入認列時點？
+
+- [IAS 2](financial-accounting.md#wse-ias-2) · 1 question · 1 項查核<br>Does the inventory carrying amount exceed its net realisable value?<br>存貨帳面金額是否超過淨變現價值？
+
+- [IFRS 3](financial-accounting.md#wse-ifrs-3) · Reference only · 僅供查閱<br>Is the acquired set a business and which assets and liabilities transfer?<br>取得的組合是否構成業務，移轉了哪些資產與負債？
+
+- [OECD Transfer Pricing Guidelines](tax-regulatory-reporting.md#wse-oecd-transfer-pricing-guidelines) · Reference only · 僅供查閱<br>What functions, assets and risks support the intercompany price?<br>哪些功能、資產與風險支持關係企業的交易價格？
+
+- [Taiwan PDPA](privacy-data.md#wse-digital-tw-pdpa) · 2 questions · 2 項查核<br>What did the collector tell the person about this collection?<br>蒐集者就本次蒐集向當事人告知了哪些事項？
+
+- [ISO 22301](continuity-commercial-viability.md#wse-iso-22301-2019) · 2 questions · 2 項查核<br>Does the continuity plan cover loss of this production site?<br>營運持續計畫是否涵蓋此生產據點停擺的情況？
+
+- [EAR Part 732](trade-export-sanctions.md#wse-us-ear-732) · 2 questions · 2 項查核<br>Do the proposed destination, end user or use change the review for this export?<br>擬議目的地、最終使用人或用途是否改變本次出口審查？
+
+- [US Merger Guidelines](contracts-ip-competition.md#wse-us-merger-guidelines) · Reference only · 僅供查閱<br>What evidence of head-to-head competition could change the deal assessment?<br>哪些直接競爭證據可能改變交易評估？
+
+<details>
+<summary>Source flags for the CLI · 命令列來源參數</summary>
+
+Keep only the sources you need for [a new packet](usage.md).<br>建立新案件時請只保留需要的來源。
+
+~~~
+--source wse-acquisition --source fatf-legal-persons --source ifrs-15 --source ias-2 --source ifrs-3 --source oecd-transfer-pricing-guidelines --source digital-tw-pdpa --source iso-22301-2019 --source us-ear-732 --source us-merger-guidelines
+~~~
+
+</details>
+
+<a name="task-high-yield"></a>
+
+## Review a high-yield bond · 審查非投資等級債券
+
+Can the issuer cover the next maturity if a promised credit line cannot be drawn?<br>若承諾的融資額度無法動用，發行人還能清償下一筆到期債務嗎？
+
+[Explore sources](https://andydrewie.github.io/world-standards-engine/standards/?task=high-yield) · [查找來源](https://andydrewie.github.io/world-standards-engine/standards/?task=high-yield&lang=zh-Hant)
+
+[Evidence requests · 佐證清單](../HIGH-YIELD.md) · [Review both cases · 盡職調查案例](../DILIGENCE.md)
+
+- [WSE high-yield bond diligence policy](continuity-commercial-viability.md#wse-wse-high-yield) · 12 questions · 12 項查核<br>Can the issuer pay on time, and what could investors recover if it cannot?<br>發行人能按時償付嗎？若無法償付，投資人能收回多少？
+
+- [GLEIF Level 1](corporate-governance.md#wse-gleif-level-1) · 2 questions · 2 項查核<br>Is the company named in the contract the same entity we looked up?<br>合約所列公司與查到的法人是同一家嗎？
+
+- [Regulation G](financial-accounting.md#wse-sec-reg-g) · 2 questions · 2 項查核<br>Can investors reconcile this non-GAAP measure to the comparable financial statement measure?<br>投資人能否將此非公認會計原則指標調節至可比較的財報數字？
+
+- [Regulation S-K Item 303](financial-accounting.md#wse-sec-sk-303) · 2 questions · 2 項查核<br>How will the company meet material cash needs created by the expansion?<br>公司如何支應擴產帶來的重大現金需求？
+
+- [Regulation S-K Item 105](tax-regulatory-reporting.md#wse-sec-sk-105) · 1 question · 1 項查核<br>How could this specific risk affect an investor in the securities?<br>這項特定風險會如何影響證券投資人？
+
+- [Regulation S-K Item 601](tax-regulatory-reporting.md#wse-sec-sk-601) · Reference only · 僅供查閱<br>Which material agreements and certifications belong in the exhibit index?<br>附件清單須列哪些重大合約與證明？
+
+- [US GAAP ASC 470](financial-accounting.md#wse-us-asc-470) · Reference only · 僅供查閱<br>Does a covenant breach affect debt classification?<br>違反財務限制條款是否影響債務分類？
+
+- [US GAAP ASC 460](financial-accounting.md#wse-us-asc-460) · Reference only · 僅供查閱<br>What obligations survive under the parent guarantee?<br>母公司保證下仍存續哪些義務？
+
+<details>
+<summary>Source flags for the CLI · 命令列來源參數</summary>
+
+Keep only the sources you need for [a new packet](usage.md).<br>建立新案件時請只保留需要的來源。
+
+~~~
+--source wse-high-yield --source gleif-level-1 --source sec-reg-g --source sec-sk-303 --source sec-sk-105 --source sec-sk-601 --source us-asc-470 --source us-asc-460
 ~~~
 
 </details>

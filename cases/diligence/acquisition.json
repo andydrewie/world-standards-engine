@@ -1,0 +1,76 @@
+{
+  "schema": "wse-diligence/1",
+  "case": "acquisition",
+  "context": {
+    "buyerId": "Harbor Capital",
+    "subjectId": "Island Logic",
+    "dealRef": "IL-SHARES-100-V1",
+    "preparedOn": "2026-12-14",
+    "actionDate": "2026-12-21",
+    "period": "FY2025",
+    "unit": "TWD",
+    "customerId": "Customer A",
+    "agreementRef": "MSA-41 v3 §12",
+    "terminationRight": true,
+    "thresholdBps": 2500,
+    "annualSales": 1000000000,
+    "customerSales": 400000000,
+    "interruptionMonths": 6
+  },
+  "records": [
+    {
+      "key": "sales",
+      "reviewer": "Controller",
+      "ref": "FY25 ledger • A reconciliation",
+      "recorded": "2026-12-14",
+      "validThrough": "2026-12-31",
+      "state": "yes",
+      "scope": "2f53d23d40cb9a729b6e3619b494bf7fa0b6e88a1161793bd33270d51aeb1987"
+    },
+    {
+      "key": "terms",
+      "reviewer": "Deal counsel",
+      "ref": "MSA-41 v3 §12 • control memo",
+      "recorded": "2026-12-14",
+      "validThrough": "2026-12-31",
+      "state": "yes",
+      "scope": "8a73789f3d2f49f3c4375b1f4803739f26975829e97a7dde9683ecfdad6b0450"
+    },
+    {
+      "key": "stress",
+      "reviewer": "Commercial lead",
+      "ref": "Pipeline • 6-month replacement stress",
+      "recorded": "2026-12-14",
+      "validThrough": "2026-12-31",
+      "state": "yes",
+      "scope": "6cc367d02b5a828647c3799ef0421e5e7fd4bfaef8e4827fcdf1ced4a07affc7"
+    },
+    {
+      "key": "waiver",
+      "reviewer": "Account lead",
+      "ref": "A • declines waiver",
+      "recorded": "2026-12-15",
+      "validThrough": "2026-12-31",
+      "state": "no",
+      "scope": "9f85566eb7865e8ea9d26b612565a98d0a336109cb49e1d1daed7e78c38b2e0d"
+    },
+    {
+      "key": "waiver",
+      "reviewer": "Deal counsel",
+      "ref": "A • signed waiver W-17",
+      "recorded": "2026-12-17",
+      "validThrough": "2026-12-31",
+      "state": "yes",
+      "scope": "9f85566eb7865e8ea9d26b612565a98d0a336109cb49e1d1daed7e78c38b2e0d"
+    },
+    {
+      "key": "waiver",
+      "reviewer": "Deal counsel",
+      "ref": "W-17 • evidence withdrawn for review",
+      "recorded": "2026-12-18",
+      "validThrough": "2026-12-31",
+      "state": "withdrawn",
+      "scope": "9f85566eb7865e8ea9d26b612565a98d0a336109cb49e1d1daed7e78c38b2e0d"
+    }
+  ]
+}

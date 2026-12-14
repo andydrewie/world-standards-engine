@@ -149,6 +149,7 @@ textarea{resize:vertical}
    <label><span data-zh="搜尋主題、條文或佐證">Search by topic, clause or evidence</span><input type="search" id="query" placeholder="GDPR, IFRS S2, GRI, Apple…" autocomplete="off"></label>
   </div>
   <p id="task-question" aria-live="polite"></p>
+  <p hidden id="deal-guide"><a target="_blank" rel="noreferrer" data-zh="比較四個日期的佐證與決策結果 →">Compare four dated findings in the worked example →</a></p>
   <section id="advance-case" aria-label="Supplier advance example" hidden>
    <div>
     <p class="stamp" data-zh="模擬案例 · 預先計算 · 未授權付款">ILLUSTRATION · PRECOMPUTED · NO PAYMENT AUTHORITY</p>
@@ -263,7 +264,7 @@ function detail(s) {
   link.rel = "noreferrer";
   info.append(link,node("p",s.issuer+" · "+s.edition),
               node("p",domains[s.domain][lang]+" · "+s.locator,"meta"),node("code",s.id));
-  if (s.id==="wse-advance" || s.url.includes("/docs/standards/templates.md#")) {
+  if (s.id.startsWith("wse-")) {
     info.append(node("p",t("Illustrative WSE template. This link opens the published main branch.",
       "WSE 範例。連結指向已發布的 main 分支。"),"meta"));
   }
@@ -399,6 +400,10 @@ function render(append=false) {
   const task = tasks[$("task").value];
   const question = task ? task.question[lang] : "";
   relatedPaths($("task").value);
+  const deal = {"acquisition":"acquisition","high-yield":"bond"}[$("task").value];
+  $("deal-guide").hidden = !deal;
+  if (deal) $("deal-guide").querySelector("a").href =
+    "https://andydrewie.github.io/world-standards-engine/diligence/?case="+deal+t("","&lang=zh-Hant");
   $("advance-case").hidden = $("task").value!=="advance";
   if (!$("advance-case").hidden) renderAdvance();
   $("invoice-guide").hidden = !["payments","counterparty","trade"].includes($("task").value);

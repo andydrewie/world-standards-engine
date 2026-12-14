@@ -90,8 +90,8 @@ def _source(record, file):
     url = record["url"].replace("(", "%28").replace(")", "%29")
     if url.startswith("https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/templates.md#"):
         url = "templates.md#" + url.split("#")[1]
-    if sid == "wse-advance":
-        url = "advance-policy.md"
+    if sid in {"wse-advance", "wse-acquisition", "wse-high-yield"}:
+        url = sid.removeprefix("wse-") + "-policy.md"
     lines = [
         f'<a name="wse-{sid}"></a>', "",
         f'### [{text(record["name"])}]({url}) · {title}', "",
@@ -173,6 +173,10 @@ def _tasks(sources):
                       "<br>".join(task["question"]), ""])
         url = f"https://andydrewie.github.io/world-standards-engine/standards/?task={key}"
         lines.extend([f"[Explore sources]({url}) · [查找來源]({url}&lang=zh-Hant)", ""])
+        if key in ("acquisition", "high-yield"):
+            guide = "ACQUISITION-DILIGENCE" if key == "acquisition" else "HIGH-YIELD"
+            lines.extend([f"[Evidence requests · 佐證清單](../{guide}.md) · "
+                          "[Review both cases · 盡職調查案例](../DILIGENCE.md)", ""])
         if key in ("counterparty", "advance", "conduct", "credit", "outsourcing", "payments"):
             lines.extend(["[Can we recover the advance? · 預付款能收回嗎？](advance.md)", ""])
         if key in ("trade", "counterparty", "payments"):

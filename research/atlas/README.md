@@ -21,6 +21,7 @@ The [machine-readable files](../../catalog/atlas/) carry publisher names, identi
 | [Financial exposure](exposure-receipts.json) | Public procurement and bank guidance can inform private review. Verify contract law and governing jurisdiction before using guarantees or replacement remedies. |
 | [Conduct and identity resolution](integrity-risk-receipts.json) | Political exposure, allegations and possible matches require appropriate investigation. They do not alone establish wrongdoing. |
 | [Critical providers](partners-receipts.json) | Public banking, data, incident and recruitment materials. Keep operator, jurisdiction, service and contractual duties distinct. |
+| [Acquisition](acquisition-receipts.json) and [high yield](high-yield-receipts.json) | Illustrative policies for evidence requests. The [two executable screens](../../docs/DILIGENCE.md) are evaluated separately. |
 | [Illustrative advance](advance-receipts.json) | Independent WSE buyer policy. Binding, expiry and arithmetic run with the optional transaction profile. Never treat the profile as an official screening service. |
 | [Counterparty and payee](counterparty-receipts.json) | Distinguish legal identity, accounting parents, ultimate owners, formation authority and confirmation of new payment instructions. FATF recommendations and fraud guidance need a separate applicability judgment. |
 | [Payment providers](payments-receipts.json) | UK and EU scope, permissions and registers. Confirm provider type, activity and current national law. A registry record cannot authorize a transfer. |

@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（11）](#checks) · [Reference only · 僅供查閱（11）](#references) · [Registered rules · 已登錄規則（1）](#rules)
+[Evidence checks · 可查核來源（12）](#checks) · [Reference only · 僅供查閱（11）](#references) · [Registered rules · 已登錄規則（1）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[CPS 230](#wse-digital-cps-230) · [BCBS operational resilience](#wse-bcbs-operational-resilience) · [Basel counterparty credit risk](#wse-bcbs-counterparty-risk) · [FAA aviation safety management](#wse-aviation-sms) · [FSB third-party risk toolkit](#wse-fsb-third-party-toolkit) · [ISO 22301](#wse-iso-22301-2019) · [OCC concentrations of credit](#wse-occ-concentration) · [UK supplier financial standing](#wse-uk-supplier-standing) · [Preference C01](#wse-wse-whole-life-cost) · [Preference C02](#wse-wse-buyer-trust) · [Preference C08](#wse-wse-change-readiness)
+[CPS 230](#wse-digital-cps-230) · [BCBS operational resilience](#wse-bcbs-operational-resilience) · [Basel counterparty credit risk](#wse-bcbs-counterparty-risk) · [FAA aviation safety management](#wse-aviation-sms) · [FSB third-party risk toolkit](#wse-fsb-third-party-toolkit) · [ISO 22301](#wse-iso-22301-2019) · [OCC concentrations of credit](#wse-occ-concentration) · [UK supplier financial standing](#wse-uk-supplier-standing) · [WSE high-yield bond diligence policy](#wse-wse-high-yield) · [Preference C01](#wse-wse-whole-life-cost) · [Preference C02](#wse-wse-buyer-trust) · [Preference C08](#wse-wse-change-readiness)
 
 </details>
 
@@ -174,6 +174,45 @@ UK Government Commercial Agency and Government Commercial Function · Guidance /
 - **Has the latest review checked the supplier against this contract’s financial distress triggers?**<br>最近一次審查是否已依本合約的財務困難觸發條件檢視供應商？<br>Evidence · 佐證 — Dated financial and delivery indicators, relevant contract terms and the reviewer’s assessment of any trigger.<br>註明日期的財務及交付指標、相關合約條款與觸發條件的審查結果。<br>`uk-supplier-standing.ongoing-monitoring` · Sections 4.1–4.2 · post-award review and financial distress triggers
 
 - **Could the named guarantor meet the promised payment or performance obligation if the supplier failed?**<br>若供應商違約，指定保證人是否有能力履行承諾的付款或履約義務？<br>Evidence · 佐證 — Guarantee scope, amount and duration alongside an assessment of the guarantor’s own resources and other commitments.<br>保證範圍、金額與期間，以及保證人自身資源及其他承諾的評估。<br>`uk-supplier-standing.guarantor-capacity` · Section 3.3.1–3.3.2 · guarantees and guarantor standing
+
+</details>
+
+<a name="wse-wse-high-yield"></a>
+
+### [WSE high-yield bond diligence policy](high-yield-policy.md) · High-yield bond due diligence · 高收益債券（非投資等級）盡職調查
+
+**Can the issuer pay on time, and what could investors recover if it cannot?**<br>發行人能按時償付嗎？若無法償付，投資人能收回多少？
+
+WSE · Policy / 政策 · Illustrative · WSE v1.0 · 14 December 2026<br>[`wse-high-yield`](../../catalog/atlas/high-yield.json#L5) · 01–12 · Investor review before buying a bond
+
+**Limit · 界線** Illustrative investor policy. Confirm the instrument, reporting basis, signed debt documents and market data. Individual answers cannot establish a credit rating, forecast default or authorize a trade.
+
+<details>
+<summary>Evidence checks · 佐證查核（12）</summary>
+
+- **Do the proposed trade and settlement instructions match the intended bond?**<br>擬議交易與交割指示是否對應到要買的債券？<br>Evidence · 佐證 — Match the issuer, security identifier, currency, principal, coupon, maturity and settlement date to final terms and custodian records.<br>依最終條款及保管機構紀錄核對發行人、證券代碼、幣別、本金、票面利率、到期日及交割日。<br>`wse-high-yield.issue` · 01 · Issue and settlement
+
+- **Can the analyst reproduce leverage using supportable recurring earnings?**<br>分析師能以有佐證的經常性盈餘重算槓桿比率嗎？<br>Evidence · 佐證 — Reconcile reported earnings to adjusted EBITDA, challenge add-backs and tie debt, leases and cash deductions to the same group and period.<br>將報導盈餘與調整後 EBITDA 調節，檢驗加回項目，確認債務、租賃及扣除的現金涵蓋同一集團與期間。<br>`wse-high-yield.leverage` · 02 · Earnings and leverage
+
+- **Can the issuer complete the planned financing and repayments in the required order?**<br>發行人能依所需順序完成擬議融資及還款嗎？<br>Evidence · 佐證 — Trace proceeds, fees, redemption payments and escrow releases through a dated funds flow. Verify each condition and responsible party.<br>按日期追蹤募集款項、費用、贖回款項及保管專戶撥款。核對各項條件及負責人。<br>`wse-high-yield.funds-flow` · 03 · Closing and funds flow
+
+- **Can recurring operating cash cover cash interest on all debt after essential outlays?**<br>經常性營運現金在支付必要支出後，能支應全部債務的現金利息嗎？<br>Evidence · 佐證 — Build a payment calendar for fixed and floating debt. Reconcile cash before interest, taxes paid, working capital and maintenance spending without counting a deduction twice.<br>列出固定及浮動利率債務的付息日。核對付息前現金、實付稅款、營運資金及維護支出，避免重複扣除。<br>`wse-high-yield.interest` · 04 · Cash interest coverage
+
+- **Can the issuer access the cash and draw every facility counted in the funding plan when needed?**<br>發行人能在需要時動用資金計畫所列的現金及各筆融資額度嗎？<br>Evidence · 佐證 — Exclude restricted cash. Verify bank balances, undrawn commitments, expiry, borrowing limits and draw conditions for the actual borrower, including any delayed draw.<br>排除受限制現金。核對銀行餘額、未動用的承諾額度、到期日、借款上限及實際借款人的動撥條件，涵蓋延後動撥的融資。<br>`wse-high-yield.liquidity` · 05 · Usable liquidity
+
+- **Do documented funding sources cover each mandatory payment by its due date?**<br>有佐證的資金來源足以在各付款期限前支應每筆必要支出嗎？<br>Evidence · 佐證 — Compare cumulative available funds with principal, all cash interest and other mandatory uses on each payment date. Identify the first shortfall and any dependence on refinancing.<br>逐一按付款日比對累計可用資金與應付本金、全部現金利息及其他必要支出。找出首次資金不足的日期及對再融資的依賴。<br>`wse-high-yield.refinancing` · 06 · Maturities and refinancing
+
+- **Can the analyst establish where these notes rank at each obligor?**<br>分析師能確認本債券對各債務人的受償順位嗎？<br>Evidence · 佐證 — Map issuer, guarantors and non-guarantor subsidiaries. Check executed guarantees, release clauses, intercreditor terms and debt ahead of the notes.<br>列出發行人、保證人及未提供保證的子公司。核對已簽署的保證、解除條款、債權人間協議及優先於本債券的債務。<br>`wse-high-yield.priority` · 07 · Obligors and priority
+
+- **Does the recovery estimate reflect competing claims on each asset?**<br>估計回收金額時，是否已反映各項資產上的其他債權？<br>Evidence · 佐證 — Review security agreements, lien searches, asset exclusions and valuation dates. Confirm priority with counsel and identify assets unavailable to unsecured creditors.<br>審查擔保契約、擔保權查詢結果、排除資產及估價日。向律師確認順位，辨識無擔保債權人無法受償的資產。<br>`wse-high-yield.collateral` · 08 · Collateral and liens
+
+- **Has the analyst measured how much additional debt or value transfer the documents permit?**<br>分析師是否已估算契約允許新增多少債務或移轉多少價值？<br>Evidence · 佐證 — Read the indenture and amendments. Recalculate ratio tests and unused allowances for liens, dividends, asset transfers and new borrowing.<br>查閱債券契約及修訂。重算比率測試結果及設定擔保、發放股利、移轉資產與新增借款的剩餘額度。<br>`wse-high-yield.covenants` · 09 · Covenants and leakage
+
+- **Is the estimated recovery range defensible under a stressed operating scenario?**<br>在營運壓力情境下，估計的回收區間有依據嗎？<br>Evidence · 佐證 — Stress margins and refinancing costs. Allocate stressed asset values by entity and priority after costs. Reconcile guarantees to avoid double recovery.<br>測試利潤率下滑及再融資成本上升的影響。扣除成本後，按法人與順位分配壓力情境下的資產價值。核對保證，避免重複計入回收款。<br>`wse-high-yield.recovery` · 10 · Downside and recovery
+
+- **Does the quoted return reflect the settlement cost and the issuer’s redemption options?**<br>報價所示報酬是否反映交割成本及發行人的提前贖回權？<br>Evidence · 佐證 — Verify the quote date, accrued interest, fees, payment schedule and call prices. Recalculate yields to maturity and permitted calls, then identify the lowest yield.<br>確認報價日、應計利息、費用、付款時程及贖回價格。重算到期殖利率及各可提前贖回日的殖利率，找出最低值。<br>`wse-high-yield.price` · 11 · Price and call risk
+
+- **Can the portfolio absorb this position and exit within its limits under stress?**<br>投資組合能承擔這筆部位，並在壓力情境下依限額要求退出嗎？<br>Evidence · 佐證 — Compare position size, concentration and stressed loss to the mandate. Inspect recent trades, executable bids, transfer restrictions and time to sell.<br>將部位規模、集中度及壓力情境損失與投資授權核對。查閱近期成交、可執行買價、轉讓限制及出售所需時間。<br>`wse-high-yield.exit` · 12 · Portfolio capacity and exit
 
 </details>
 

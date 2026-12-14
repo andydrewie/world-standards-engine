@@ -1,0 +1,15 @@
+#capital{--headline:#0c3032;padding-block:clamp(1.4rem,3vw,3.5rem);border-bottom:1px solid #aab8ae}
+#capital h2{font:400 clamp(1.8rem,3.4vw,3.3rem)/1.1 var(--serif);letter-spacing:-.03em;color:var(--headline);text-wrap:balance;margin:0}
+#capital p{margin:.7rem 0 1rem;line-height:1.5;max-width:76ch}
+#capital .pair,#capital ol{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+#capital .pair a{border:1px solid #96afa7;padding:clamp(1rem,2.6vw,2rem);text-decoration:none;color:var(--headline);display:flex;flex-direction:column;align-items:start;gap:.75rem;background:#fffdf8;border-radius:8px}
+#capital .pair a:hover{border-color:var(--accent);background:#eef6f1}
+#capital .pair strong{font:500 clamp(1.35rem,2.2vw,1.85rem)/1.18 var(--serif);letter-spacing:-.02em;max-width:34ch;text-wrap:pretty}
+#capital .pair b{text-transform:uppercase;letter-spacing:.055em;font-size:.82rem}
+#capital .pair span,#capital summary,#capital details a{font-weight:650;color:var(--accent)}
+#capital .pair span{margin-top:auto}
+#capital summary{padding:1.1rem 0 .25rem;cursor:pointer}
+#capital ol{padding-left:1.3rem;gap:.8rem 2rem;line-height:1.45}
+#capital li span{display:block;margin-top:.2rem}
+@media (max-width:690px){#capital .pair,#capital ol{grid-template-columns:1fr}}
+@media print{#capital{display:none}}

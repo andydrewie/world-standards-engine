@@ -1,0 +1,192 @@
+{
+  "version": "wse-sources/1",
+  "sources": [
+    {
+      "id": "wse-acquisition",
+      "name": "WSE acquisition diligence policy",
+      "title": "M&A due diligence for a share purchase · 股權收購盡職調查",
+      "issuer": "WSE",
+      "kind": "policy",
+      "region": "Illustrative",
+      "edition": "WSE v1.0 · 14 December 2026",
+      "domain": "corporate-governance",
+      "url": "https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/acquisition-policy.md",
+      "locator": "01–14 · Buyer review before bidding for control",
+      "limit": "Illustrative buyer policy. Review the executed contracts, local rules and evidence for this offer. An answer cannot set a valuation, establish legal clearance or authorize a bid.",
+      "question": [
+        "Which assumptions behind the proposed acquisition price still need evidence?",
+        "擬議收購價格所依據的哪些假設仍缺乏佐證？"
+      ],
+      "checks": [
+        {
+          "id": "ownership",
+          "locator": "01 · Ownership and title",
+          "question": [
+            "Can the sellers transfer the shares that give the buyer control?",
+            "賣方能移轉足以讓買方取得控制權的股份嗎？"
+          ],
+          "need": [
+            "Reconcile the share register, options, pledges and voting agreements. Trace beneficial owners through nominees and confirm signing authority.",
+            "核對股東名簿、選擇權、質權與表決權協議。追查代持關係背後的實質受益人，確認簽署權限。"
+          ]
+        },
+        {
+          "id": "earnings",
+          "locator": "02 · Quality of earnings",
+          "question": [
+            "Can finance reproduce recurring earnings from the accounts?",
+            "財務團隊能從帳冊重算經常性盈餘嗎？"
+          ],
+          "need": [
+            "Tie monthly sales to audited statements. Test year-end shipments against acceptance, credits and collections. Substantiate each adjustment.",
+            "將每月銷售額與經查核財報核對。抽查年底出貨的驗收、折讓與收款紀錄，逐項核實調整依據。"
+          ]
+        },
+        {
+          "id": "working-capital",
+          "locator": "03 · Debt and working capital",
+          "question": [
+            "Does the proposed equity price account for closing debt and normal working capital?",
+            "擬議股權價格是否已反映交割時的債務及正常營運資金水準？"
+          ],
+          "need": [
+            "Reconcile bank confirmations, restricted cash and payoff amounts to the price calculation. Test monthly receivables, obsolete chips and payables for omissions or double counting.",
+            "將銀行函證、受限制現金及清償金額與價格試算表核對。逐月檢查應收款、呆滯晶片及應付款有無遺漏或重複計入。"
+          ]
+        },
+        {
+          "id": "tax",
+          "locator": "04 · Tax exposure",
+          "question": [
+            "Does the cash forecast reflect unresolved tax exposures and credit conditions?",
+            "現金流量預測是否反映未決稅務風險與抵減條件？"
+          ],
+          "need": [
+            "Check open tax years, assessment notices, related-party royalties and research credit eligibility by jurisdiction.",
+            "依各法域查核尚未核定年度的申報資料、核定通知、關係人權利金及研發抵減資格。"
+          ]
+        },
+        {
+          "id": "valuation",
+          "locator": "05 · Strategic purpose and valuation",
+          "question": [
+            "Can the sponsor defend a bid ceiling with and without the anchor customer?",
+            "若主要客戶留下或離開，提案人都能說明出價上限的依據嗎？"
+          ],
+          "need": [
+            "Compare buying with licensing. Show standalone cash flows, lost contribution margin, committed wafer costs and the timing and cost of synergies in both cases.",
+            "比較收購與取得授權的方案。兩種客戶情境均須列出獨立營運現金流量、減少的邊際貢獻、已承諾的晶圓成本及綜效的時程與成本。"
+          ]
+        },
+        {
+          "id": "customer",
+          "locator": "06 · Customer change of control waiver",
+          "question": [
+            "Has the anchor customer validly waived its right to terminate on this change of control?",
+            "主要客戶是否已有效放棄因本次控制權變更而終止合約的權利？"
+          ],
+          "need": [
+            "Reconcile the customer’s share of revenue. Match the signed waiver to the contract, amendments, parties, transaction, effective dates and conditions. Confirm signing authority and check order commitments separately.",
+            "核對主要客戶的營收占比。確認已簽署的棄權書與合約、修訂、當事人、本次交易、生效日期及條件相符。確認簽署權限，另查訂購承諾。"
+          ]
+        },
+        {
+          "id": "ip",
+          "locator": "07 · Intellectual property",
+          "question": [
+            "Can the target and the proposed users keep using the chip designs after closing?",
+            "交割後，標的公司與預定使用者能繼續使用晶片設計嗎？"
+          ],
+          "need": [
+            "Trace employee and contractor assignments. Review patent disputes and affiliate restrictions in chip block and design tool licences.",
+            "追查員工及承包商的權利讓與文件。審查專利爭議及矽智財與設計工具授權中對關係企業的限制。"
+          ]
+        },
+        {
+          "id": "data",
+          "locator": "08 · AI, cybersecurity and privacy",
+          "question": [
+            "Is the planned use of design files and personal data supported by permissions and security controls?",
+            "設計檔案及個人資料的預定用途是否具備相應授權及資安管控？"
+          ],
+          "need": [
+            "Map data sent to AI providers. Check retention terms, access logs, incidents, recovery tests and authority to share data before migration.",
+            "盤點傳送給 AI 服務商的資料。移轉前查核保存條款、存取紀錄、事件、復原測試及分享權限。"
+          ]
+        },
+        {
+          "id": "supply",
+          "locator": "09 · Continuity and quality",
+          "question": [
+            "Can the target maintain promised delivery and quality if its main foundry stops?",
+            "主要晶圓代工廠停工時，標的公司能維持承諾的交期與品質嗎？"
+          ],
+          "need": [
+            "Map shared fabrication, packaging and test sites. Verify reserved capacity, yields, returns and recovery tests at qualified alternatives.",
+            "盤點共用的晶圓製造及封測據點。核對備援廠商資格、預留產能、良率、退貨紀錄及復原測試。"
+          ]
+        },
+        {
+          "id": "workforce",
+          "locator": "10 · Workforce and sites",
+          "question": [
+            "Does the operating budget cover key staff departures and site liabilities?",
+            "營運預算能因應關鍵人員離職及場址相關負債嗎？"
+          ],
+          "need": [
+            "Review anonymized retention terms, management succession, labor disputes, leases, environmental notices and cleanup estimates.",
+            "查閱去識別化的留才條件、管理層接班計畫、勞資爭議、租約、環保通知及整治估算。"
+          ]
+        },
+        {
+          "id": "integrity",
+          "locator": "11 · Integrity and disputes",
+          "question": [
+            "Has the buyer investigated unexplained commissions and material disputes?",
+            "買方是否已調查來源或用途不明的佣金及重大爭議？"
+          ],
+          "need": [
+            "Trace distributor fees to services, approvals and payees. Compare counsel’s claims summary with investigation findings and remediation records.",
+            "將經銷費用追溯到服務、核准紀錄及收款人。比對律師的爭議摘要、調查結果與改善紀錄。"
+          ]
+        },
+        {
+          "id": "trade",
+          "locator": "12 · Trade controls and sanctions",
+          "question": [
+            "Are planned shipments and design access permitted for these recipients and uses?",
+            "就這些接收人與用途而言，擬議出貨及設計資料存取是否獲准？"
+          ],
+          "need": [
+            "Obtain counsel’s assessment of classifications, destinations, ownership screening, end uses and licence conditions for each transfer.",
+            "請法務逐筆評估分類、目的地、所有權篩查結果、最終用途及許可條件。"
+          ]
+        },
+        {
+          "id": "clearance",
+          "locator": "13 · Foreign investment and competition",
+          "question": [
+            "Do applicable investment and merger review requirements allow closing on the proposed date?",
+            "依適用的投資及結合審查要求，能在預定日期交割嗎？"
+          ],
+          "need": [
+            "Have local counsel check investor control, voting rights, market overlap and sales by territory against filing rules, exemptions, waiting periods and actual decisions.",
+            "請當地律師依投資人控制關係、表決權、市場重疊及各地銷售額，查核申報規定、豁免、等待期與實際審查決定。"
+          ]
+        },
+        {
+          "id": "integration",
+          "locator": "14 · Integration",
+          "question": [
+            "Can the integration team maintain operations from day one within the proposed budget?",
+            "整合團隊能在預算內自交割首日起維持營運嗎？"
+          ],
+          "need": [
+            "Identify service owners, transition agreements, staffing and system permissions. Assign each saving a baseline, delivery date, cost and accountable owner.",
+            "確認服務負責人、過渡期合約、人力與系統權限。逐項列出節省金額的比較基準、實現日期、成本及負責人。"
+          ]
+        }
+      ]
+    }
+  ]
+}

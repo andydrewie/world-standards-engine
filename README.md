@@ -27,6 +27,7 @@ A test report answers a technical question. A contract can require separate cons
 | Do [two suppliers](docs/standards/tasks.md#task-dependencies) share one point of failure? | [NIST SP 1326](docs/standards/software-hardware-supply-chain.md#wse-nist-sp-1326), ISO/IEC 27036, ISO 22301 |
 | Can we [accept this hardware](docs/standards/tasks.md#task-hardware)? | [NIST SP 1800-34](docs/standards/software-hardware-supply-chain.md#wse-nist-sp-1800-34), TCG, IPC-1782, GS1 EPCIS |
 | Can we pay an [overseas supplier](docs/standards/tasks.md#task-counterparty) who changed the payee? | FATF ownership guidance, [trade controls](docs/standards/tasks.md#task-trade), [payment permissions](docs/standards/tasks.md#task-payments) |
+| Can we [prepay this supplier](docs/standards/tasks.md#task-advance)? | [Credit and recovery](docs/standards/tasks.md#task-credit), [conduct](docs/standards/tasks.md#task-conduct), [key third parties](docs/standards/tasks.md#task-outsourcing) |
 | Can we [change a material](docs/standards/tasks.md#task-material)? | [Apple’s materials specification](research/chain/product.md), [ISO 9001](docs/standards/product-safety-quality.md), buyer terms |
 | Can we [rely on a certificate](docs/standards/tasks.md#task-certificate)? | [ISO/IEC 27001](docs/standards/cybersecurity-ot.md#wse-digital-iso-iec-27001), [certificate scope](docs/standards/cybersecurity-ot.md#wse-iaf-certsearch-scope), [UKAS](docs/standards/cybersecurity-ot.md#wse-uk-ukas-certcheck) |
 | Can an [AI agent access data](docs/standards/tasks.md#task-agent)? | [GDPR](docs/standards/privacy-data.md#wse-eu-gdpr), [EU AI Act](docs/standards/ai-systems.md#wse-eu-ai-act), [NIST AI RMF](docs/standards/ai-systems.md#wse-digital-nist-ai-rmf), [ISO/IEC 42001](docs/standards/ai-systems.md#wse-iso-iec-42001-2023) |
@@ -35,12 +36,14 @@ A test report answers a technical question. A contract can require separate cons
 | What must [UK bidders](docs/standards/tasks.md#task-tender) check? | [Procurement terms](docs/standards/contracts-ip-competition.md#wse-uk-procurement-73), [tender security](docs/standards/cybersecurity-ot.md#wse-uk-ppn-014) |
 | Can we [trace EU imports](docs/standards/tasks.md#task-minerals)? | [Conflict minerals](docs/standards/materials-circularity.md#wse-eu-conflict-minerals), supplier records |
 
+[**The supplier wants us to pay an affiliate.**](docs/standards/advance.md) See which checks reopen and why a guarantee leaves the gross limit unchanged.
+
 [**Two suppliers, one foundry.**](docs/standards/intent.md) Find the shared dependency. · [**The payee changed.**](docs/standards/cross-border.md) See which check reopens.
 
 [20 hypothetical cases](docs/standards/sectors.md) · [Fab tools](docs/standards/tasks.md#task-factory) · [Process safety](docs/standards/tasks.md#task-process) · [Shipping](docs/standards/tasks.md#task-maritime) · [Aviation](docs/standards/tasks.md#task-aviation) · [Telecom](docs/standards/tasks.md#task-telecom) · [Banking](docs/standards/tasks.md#task-banking) · [Food safety](docs/standards/tasks.md#task-food)
 
 <!-- atlas-count -->
-**938 entries** across standards, laws, buyer terms, guidance and 18 WSE templates. **325** have **667 evidence questions**. The other **613** are for source lookup. The [decision rule registry](COVERAGE.md) is counted separately.
+**955 entries** across standards, laws, buyer terms, guidance and 19 WSE templates. **342** have **718 evidence questions**. The other **613** are for source lookup. The [decision rule registry](COVERAGE.md) is counted separately.
 <!-- /atlas-count -->
 
 [**Browse all 17 domains**](docs/standards/README.md) · [Search sources](https://andydrewie.github.io/world-standards-engine/standards/) · [Build a review](docs/standards/usage.md) · [Source records](catalog/atlas/) · [Research limits](research/atlas/README.md)

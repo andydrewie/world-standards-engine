@@ -54,7 +54,7 @@ def check_reading_order(page):
     assert positions == sorted(positions), "Check the order of the film, standards and diagrams"
     tasks = set(re.findall(r"tasks.md#task-([a-z]+)", visible))
     site = (HERE.parents[1] / "media/sign/standards.html").read_text()
-    assert tasks == set(re.findall(r'data-task="([a-z]+)"', site)) and len(tasks) == 20
+    assert tasks == set(re.findall(r'data-task="([a-z]+)"', site)) and len(tasks) == 24
     directory = (HERE.parent / "standards/tasks.md").read_text()
     assert tasks == set(re.findall(r'name="task-([a-z]+)"', directory))
 

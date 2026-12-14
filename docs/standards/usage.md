@@ -18,6 +18,10 @@ Review one order from several angles with `--task counterparty --task trade --ta
 
 同一筆訂單可用 `--task counterparty --task trade --task payments` 合併審查，重複來源只計一次。[重現收款人變更](cross-border.md)。
 
+[Supplier advances · 供應商預付款](advance.md) adds a dated transaction with an optional `--intent` mandate. Start with `--advance` to apply the illustrative buyer policy. Choosing sources alone gives an ordinary evidence review.
+
+使用 `--advance` 加入交易版本、效期及預付款上限，亦可搭配 `--intent`。單純選取來源僅會進行一般佐證審查。
+
 ## See a change · 看一次變更
 
 Follow [local setup](../../README.md#run-the-engine) and run these commands in the repository root. The first call builds Lean and installs Python dependencies. Later reviews can run offline. Only open public source links when permitted.

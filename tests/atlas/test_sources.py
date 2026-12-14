@@ -48,7 +48,8 @@ class AtlasSourceReceipts(unittest.TestCase):
         self.assertEqual(self.sources.keys(), self.receipts.keys())
         self.assertTrue({"enterprise", "industry", "gri", "ifrs", "digital",
                          "institutional", "eu", "hardware", "purpose", "sourcing",
-                         "sector", "counterparty", "payments", "borders"} <= self.sources.keys())
+                         "sector", "counterparty", "payments", "borders", "partners",
+                         "exposure", "integrity-risk", "advance"} <= self.sources.keys())
         seen = set()
         for group, sources in self.sources.items():
             self.assertTrue(sources, group)
@@ -160,6 +161,17 @@ class AtlasSourceReceipts(unittest.TestCase):
                 elif urlsplit(source["url"]).hostname == "committee.iso.org":
                     self.assertIn("Journal", source["edition"])
                     self.assertFalse(source.get("checks"), source["id"])
+
+    def test_advance_policy_receipt_and_bilingual_prompts(self):
+        receipt, = observations(self.receipts["advance"])
+        source = self.sources["advance"]["wse-advance"]
+        self.assertEqual(receipt["path"], "docs/standards/advance-policy.md")
+        doc = (ROOT / receipt["path"]).read_bytes()
+        self.assertEqual(sha256(doc).hexdigest(), receipt["sha256"])
+        self.assertEqual(len(doc), receipt["bytes"])
+        for check in source["checks"]:
+            for line in [check["locator"], *check["question"], *check["need"]]:
+                self.assertIn(line, doc.decode())
 
     def test_illustrations_are_local_and_reproducible(self):
         group = "enterprise"

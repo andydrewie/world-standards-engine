@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（7）](#checks) · [Reference only · 僅供查閱（11）](#references) · [Registered rules · 已登錄規則（1）](#rules)
+[Evidence checks · 可查核來源（11）](#checks) · [Reference only · 僅供查閱（11）](#references) · [Registered rules · 已登錄規則（1）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[CPS 230](#wse-digital-cps-230) · [BCBS operational resilience](#wse-bcbs-operational-resilience) · [FAA aviation safety management](#wse-aviation-sms) · [ISO 22301](#wse-iso-22301-2019) · [Preference C01](#wse-wse-whole-life-cost) · [Preference C02](#wse-wse-buyer-trust) · [Preference C08](#wse-wse-change-readiness)
+[CPS 230](#wse-digital-cps-230) · [BCBS operational resilience](#wse-bcbs-operational-resilience) · [Basel counterparty credit risk](#wse-bcbs-counterparty-risk) · [FAA aviation safety management](#wse-aviation-sms) · [FSB third-party risk toolkit](#wse-fsb-third-party-toolkit) · [ISO 22301](#wse-iso-22301-2019) · [OCC concentrations of credit](#wse-occ-concentration) · [UK supplier financial standing](#wse-uk-supplier-standing) · [Preference C01](#wse-wse-whole-life-cost) · [Preference C02](#wse-wse-buyer-trust) · [Preference C08](#wse-wse-change-readiness)
 
 </details>
 
@@ -57,6 +57,25 @@ BCBS · Guidance / 指引 · Global · 31 March 2021<br>[`bcbs-operational-resil
 
 </details>
 
+<a name="wse-bcbs-counterparty-risk"></a>
+
+### [Basel counterparty credit risk](https://www.bis.org/publications/202412-guidelines-final-guidelines-counterparty-credit-risk-management.pdf) · Guidelines for counterparty credit risk management
+
+**How much exposure would the bank take on, and which protection could it enforce?**<br>銀行將承擔多少曝險？哪些信用保障可依法執行？
+
+Basel Committee on Banking Supervision · Guidance / 指引 · Global · December 2024<br>[`bcbs-counterparty-risk`](../../catalog/atlas/exposure.json#L60) · Sections 2, 4 and 5 · scope, credit risk mitigation and exposure measurement
+
+**Limit · 界線** Guidance for banks managing counterparty credit risk, including derivatives and securities financing. A corporate buyer may use the questions by analogy. A purchase advance compared with a buyer limit is a separate calculation.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Would the proposed trade stay within both counterparty and portfolio limits under current and stressed conditions?**<br>依目前及壓力情境評估，擬議交易是否均符合交易對手及投資組合的曝險限額？<br>Evidence · 佐證 — Existing and proposed exposures across products, measurement dates, stress assumptions and approved limits on the same basis.<br>跨產品的既有與擬新增曝險、衡量日期、壓力情境假設及同一基準的核准限額。<br>`bcbs-counterparty-risk.exposure-limit` · Section 5 · paragraphs 68–69, exposure measures and limits
+
+- **Does the legal review support the protection claimed for this exposure in each relevant jurisdiction?**<br>法律審查是否確認各相關司法管轄區皆可執行本筆曝險所主張的保障？<br>Evidence · 佐證 — Executed instrument, covered entity and obligations, cap, expiry, claim conditions and jurisdiction-specific legal assessment.<br>已簽立文件、受保障的主體與義務、上限、到期日、求償條件及各地法律評估。<br>`bcbs-counterparty-risk.risk-mitigation` · Section 4 · paragraphs 36–39, enforceability and guarantees
+
+</details>
+
 <a name="wse-aviation-sms"></a>
 
 ### [FAA aviation safety management](https://www.faa.gov/about/initiatives/sms/explained/components) · Safety Management System · The Four SMS Functional Components
@@ -76,6 +95,29 @@ FAA · Guidance / 指引 · US · FAA overview updated 11 September 2024<br>[`av
 
 </details>
 
+<a name="wse-fsb-third-party-toolkit"></a>
+
+### [FSB third-party risk toolkit](https://www.fsb.org/uploads/P041223-1.pdf) · Enhancing Third-Party Risk Management and Oversight · A toolkit for financial institutions and financial authorities
+
+**Would a shared subcontractor failure take down both the primary and backup service?**<br>若共用的分包商停擺，主要及備援服務是否會同時中斷？
+
+Financial Stability Board · Guidance / 指引 · Global · 4 December 2023<br>[`fsb-third-party-toolkit`](../../catalog/atlas/partners.json#L60) · Chapter 3 · §§3.5–3.8 · pp. 24–29
+
+**Limit · 界線** Nonbinding tools for financial institutions and authorities. Reviewers set the critical service boundary and tolerable disruption. The toolkit supplies no universal concentration limit. A second vendor name cannot establish independent recovery capacity.
+
+<details>
+<summary>Evidence checks · 佐證查核（4）</summary>
+
+- **Can the institution trace each critical service to the providers its direct supplier relies on?**<br>機構能否逐項追溯直接供應商提供關鍵服務時所依賴的其他業者？<br>Evidence · 佐證 — Map the service to key subcontractors and their functions, including fourth parties. Identify how the supplier reports planned changes and disruptions.<br>列出各項服務所依賴的關鍵分包商及其職能，包括第四方業者，並確認供應商如何通報預定變更及服務中斷。<br>`fsb-third-party-toolkit.dependencies` · §§3.5.3–3.5.4 · pp. 24–25 · key downstream service providers
+
+- **Have reviewers identified dependencies shared by otherwise separate providers?**<br>審查人是否已找出不同服務商共同依賴的資源？<br>Evidence · 佐證 — Compare providers, related firms, subcontractors and locations across critical services. Identify the services exposed to one outage.<br>比對各關鍵服務的供應商、關係企業、分包商及地點，列出單次故障可能影響的服務。<br>`fsb-third-party-toolkit.concentration` · §§3.8.1–3.8.2 · p. 29 · institution-level concentration
+
+- **Has the recovery exercise tested loss of the shared dependency?**<br>復原演練是否涵蓋共用資源失效的情境？<br>Evidence · 佐證 — Match the failed component and affected services to an exercise record. Compare observed recovery with the agreed tolerance and track any outstanding fixes.<br>將失效元件及受影響服務與演練紀錄核對，比較實際復原結果與議定的容許範圍，並追蹤尚待改善的項目。<br>`fsb-third-party-toolkit.resilience` · §§3.6.1–3.6.2 · pp. 25–27 · continuity planning and testing
+
+- **Can the replacement provider or internal team take over before the current service ends?**<br>替代業者或內部團隊能否在現有服務終止前接手？<br>Evidence · 佐證 — Show transition lead time, available capacity, data transfer tests and any reliance on help from the departing provider under stressed conditions.<br>提供移轉所需時間、可用容量及資料移轉測試結果，並說明在壓力情境下仍須仰賴原服務商提供哪些協助。<br>`fsb-third-party-toolkit.substitution` · §3.7 · pp. 27–28 · exit strategies and substitutability
+
+</details>
+
 <a name="wse-iso-22301-2019"></a>
 
 ### [ISO 22301](https://www.evs.ee/en/iso-22301-2019) · Security and resilience — Business continuity management systems — Requirements
@@ -92,6 +134,46 @@ ISO · Standard / 準則與標準 · Global · 2019<br>[`iso-22301-2019`](../../
 - **Has the team defined the minimum service it must maintain if this site stops operating?**<br>團隊是否已訂明該據點停擺時須維持的最低服務水準？<br>Evidence · 佐證 — Identify the affected delivery commitments, agreed minimum capacity and duration it must be sustained.<br>列出受影響的交付承諾、議定的最低產能及須維持的時間。<br>`iso-22301-2019.capacity` · EVS Scope · continued delivery during a disruption
 
 - **Has the fallback arrangement demonstrated that it can sustain the required delivery level?**<br>備援方案是否已證明能維持所需的交付水準？<br>Evidence · 佐證 — Compare a dated exercise or incident record with the target capacity and duration. Identify any shared dependencies with the unavailable site.<br>將演練或事件紀錄中的日期、實際產能及持續時間與目標核對，列出備援方案與停擺據點共同依賴的資源。<br>`iso-22301-2019.recovery` · EVS Scope · disruption response and recovery
+
+</details>
+
+<a name="wse-occ-concentration"></a>
+
+### [OCC concentrations of credit](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/concentrations-of-credit/pub-ch-concentrations.pdf) · Comptroller’s Handbook · Concentrations of Credit
+
+**Could one customer’s failure hit several otherwise separate borrowers?**<br>同一客戶倒閉，是否會同時波及多個看似獨立的借款人？
+
+Office of the Comptroller of the Currency · Guidance / 指引 · US · Version 3.0 · September 2026<br>[`occ-concentration`](../../catalog/atlas/exposure.json#L103) · Credit risk and concentration management · pages 5, 10–11 and 23
+
+**Limit · 界線** OCC supervisory guidance for national banks and federal savings associations. Confirm applicability for foreign bank branches and agencies. A corporate buyer needs its own policy for supplier concentration and limits.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Has the portfolio review grouped exposures that depend on the same major customer or industry?**<br>投資組合審查是否已彙整依賴同一主要客戶或產業的各筆曝險？<br>Evidence · 佐證 — Dated exposure schedule, borrower revenue dependencies and evidence supporting or disputing each grouping.<br>註明日期的曝險明細、借款人的營收依賴關係及支持或質疑各分組的佐證。<br>`occ-concentration.shared-risk` · Pages 5 and 10 · common drivers and shared customers
+
+- **Would the combined exposure after this transaction remain within the approved concentration limit?**<br>加入本次交易後，合計曝險是否仍在核准的集中度限額內？<br>Evidence · 佐證 — Exposure by risk group before and after the transaction, the applicable limit and its measurement basis.<br>依風險群組列出交易前後的曝險、適用限額及其衡量基準。<br>`occ-concentration.concentration-limit` · Pages 11 and 23 · concentration limits and monitoring
+
+</details>
+
+<a name="wse-uk-supplier-standing"></a>
+
+### [UK supplier financial standing](https://www.gov.uk/government/publications/the-sourcing-and-consultancy-playbooks/assessing-and-monitoring-the-economic-and-financial-standing-of-suppliers-guidance-note-html--2) · Assessing and monitoring the Economic and Financial Standing of Suppliers
+
+**Can the supplier fund delivery through the point when we pay?**<br>供應商的資金能否支應履約所需，直到我們付款？
+
+UK Government Commercial Agency and Government Commercial Function · Guidance / 指引 · UK · GOV.UK guidance note · updated 5 November 2026<br>[`uk-supplier-standing`](../../catalog/atlas/exposure.json#L5) · Sections 1.1–1.2, 2.6, 2.8, 3.3 and 4.1–4.4
+
+**Limit · 界線** UK central government procurement guidance for services and works. Check the authority, threshold and contract category. Other buyers can adapt the questions by policy. Group assets alone do not establish access to funding.
+
+<details>
+<summary>Evidence checks · 佐證查核（3）</summary>
+
+- **Can the contracting entity cover peak cash needs for this contract alongside its existing commitments?**<br>簽約主體能否在履行既有承諾的同時，支應本合約的資金需求高峰？<br>Evidence · 佐證 — Entity cash forecast through the payment dates, existing commitments and evidence of available funding, including conditions on drawing it.<br>簽約主體至各付款日的現金流預測、既有承諾及可用資金佐證，含動用條件。<br>`uk-supplier-standing.contract-capacity` · Sections 2.6 and 2.8 · financial evidence and entities in scope, section 4.4 · liquidity
+
+- **Has the latest review checked the supplier against this contract’s financial distress triggers?**<br>最近一次審查是否已依本合約的財務困難觸發條件檢視供應商？<br>Evidence · 佐證 — Dated financial and delivery indicators, relevant contract terms and the reviewer’s assessment of any trigger.<br>註明日期的財務及交付指標、相關合約條款與觸發條件的審查結果。<br>`uk-supplier-standing.ongoing-monitoring` · Sections 4.1–4.2 · post-award review and financial distress triggers
+
+- **Could the named guarantor meet the promised payment or performance obligation if the supplier failed?**<br>若供應商違約，指定保證人是否有能力履行承諾的付款或履約義務？<br>Evidence · 佐證 — Guarantee scope, amount and duration alongside an assessment of the guarantor’s own resources and other commitments.<br>保證範圍、金額與期間，以及保證人自身資源及其他承諾的評估。<br>`uk-supplier-standing.guarantor-capacity` · Section 3.3.1–3.3.2 · guarantees and guarantor standing
 
 </details>
 

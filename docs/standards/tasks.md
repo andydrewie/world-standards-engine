@@ -12,6 +12,10 @@ Pick a task. Follow a source to check the edition, limits and evidence to reques
 - [Compare two suppliers · 比對兩家供應商](#task-dependencies)
 - [Accept a hardware delivery · 驗收硬體](#task-hardware)
 - [Check an overseas counterparty · 查核境外交易對手](#task-counterparty)
+- [Decide on a supplier advance · 審查供應商預付款](#task-advance)
+- [Check financial capacity and recovery · 評估財力與追償](#task-credit)
+- [Investigate a possible match · 調查疑似命中紀錄](#task-conduct)
+- [Review critical third parties · 審查關鍵第三方](#task-outsourcing)
 - [Review a cross-border shipment · 審查跨境出貨](#task-trade)
 - [Verify a cross-border payment · 核對跨境付款](#task-payments)
 - [Change a material · 更換材料](#task-material)
@@ -152,6 +156,8 @@ Which entity is signing, who owns or controls it, and who may act on its behalf?
 
 [Explore sources](https://andydrewie.github.io/world-standards-engine/standards/?task=counterparty) · [查找來源](https://andydrewie.github.io/world-standards-engine/standards/?task=counterparty&lang=zh-Hant)
 
+[Can we recover the advance? · 預付款能收回嗎？](advance.md)
+
 [The payee changed · 收款人變更了](cross-border.md)
 
 - [GLEIF Level 1](corporate-governance.md#wse-gleif-level-1) · 2 questions · 2 項查核<br>Is the company named in the contract the same entity we looked up?<br>合約所列公司與查到的法人是同一家嗎？
@@ -168,6 +174,20 @@ Which entity is signing, who owns or controls it, and who may act on its behalf?
 
 - [Money Laundering Regulations 2017 reg. 28](payments-financial-crime.md#wse-uk-mlr-28) · 2 questions · 2 項查核<br>Who is the customer and who ultimately owns it?<br>客戶是誰？最終受益人是誰？
 
+- [OFAC match review](payments-financial-crime.md#wse-ofac-match-review) · 2 questions · 2 項查核<br>Is the name alert a false positive, a potential match or a different sanctions issue?<br>同名警示是誤報、可能相符，還是涉及其他制裁問題？
+
+- [FATF PEP guidance](payments-financial-crime.md#wse-fatf-pep-guidance) · 2 questions · 2 項查核<br>Does the customer or beneficial owner hold a relevant public role, and what review follows?<br>客戶或實質受益人是否擔任相關重要公職？後續應如何審查？
+
+- [World Bank debarment list](corporate-governance.md#wse-world-bank-debarment) · 2 questions · 2 項查核<br>Is this supplier excluded from this World Bank-financed contract on the award date?<br>決標當日，這家供應商是否遭禁止參與本件世界銀行融資合約？
+
+- [Wolfsberg negative news screening](payments-financial-crime.md#wse-wolfsberg-negative-news) · 2 questions · 2 項查核<br>Does an adverse media report concern this counterparty, and how much weight should it carry?<br>負面新聞指的是這個交易對手嗎？審查時應給予多大權重？
+
+- [DOJ third-party management](corporate-governance.md#wse-us-doj-third-parties) · 3 questions · 3 項查核<br>Why does this deal need an intermediary, and what changed since the last review?<br>這筆交易為何需要中介人？上次審查後有哪些變化？
+
+- [UK supplier financial standing](continuity-commercial-viability.md#wse-uk-supplier-standing) · 3 questions · 3 項查核<br>Can the supplier fund delivery through the point when we pay?<br>供應商的資金能否支應履約所需，直到我們付款？
+
+- [FSB third-party risk toolkit](continuity-commercial-viability.md#wse-fsb-third-party-toolkit) · 4 questions · 4 項查核<br>Would a shared subcontractor failure take down both the primary and backup service?<br>若共用的分包商停擺，主要及備援服務是否會同時中斷？
+
 - [OFAC 50 Percent Rule · aggregation](trade-export-sanctions.md#wse-ofac-50-percent) · 2 questions · 2 項查核<br>Could the payee be blocked through its owners even if a name search finds no match?<br>即使查無同名對象，收款人是否仍可能因持股結構而遭資產凍結？
 
 - [OFAC 50 Percent Rule · indirect ownership](trade-export-sanctions.md#wse-ofac-indirect-ownership) · 2 questions · 2 項查核<br>Which interests held through intermediary companies count toward the ownership threshold?<br>透過中間公司持有的權益，哪些應計入持股門檻？
@@ -182,7 +202,143 @@ Which entity is signing, who owns or controls it, and who may act on its behalf?
 Keep only the sources you need for [a new packet](usage.md).<br>建立新案件時請只保留需要的來源。
 
 ~~~
---source gleif-level-1 --source gleif-level-2 --source fatf-legal-persons --source fatf-legal-arrangements --source uk-companies-act-43 --source uk-mlr-27 --source uk-mlr-28 --source ofac-50-percent --source ofac-indirect-ownership --source ofac-sanctions-lists --source unsc-consolidated
+--source gleif-level-1 --source gleif-level-2 --source fatf-legal-persons --source fatf-legal-arrangements --source uk-companies-act-43 --source uk-mlr-27 --source uk-mlr-28 --source ofac-match-review --source fatf-pep-guidance --source world-bank-debarment --source wolfsberg-negative-news --source us-doj-third-parties --source uk-supplier-standing --source fsb-third-party-toolkit --source ofac-50-percent --source ofac-indirect-ownership --source ofac-sanctions-lists --source unsc-consolidated
+~~~
+
+</details>
+
+<a name="task-advance"></a>
+
+## Decide on a supplier advance · 審查供應商預付款
+
+If the supplier fails tomorrow, who owes us the money and how much is exposed?<br>如果供應商明天無法履約，誰應負責還款？有多少款項面臨風險？
+
+[Explore sources](https://andydrewie.github.io/world-standards-engine/standards/?task=advance) · [查找來源](https://andydrewie.github.io/world-standards-engine/standards/?task=advance&lang=zh-Hant)
+
+[Can we recover the advance? · 預付款能收回嗎？](advance.md)
+
+- [WSE supplier advance policy](payments-financial-crime.md#wse-wse-advance) · 12 questions · 12 項查核<br>What could prevent recovery of this advance if the supplier fails?<br>若供應商無法履約，哪些因素可能使預付款無法收回？
+
+- [UK supplier financial standing](continuity-commercial-viability.md#wse-uk-supplier-standing) · 3 questions · 3 項查核<br>Can the supplier fund delivery through the point when we pay?<br>供應商的資金能否支應履約所需，直到我們付款？
+
+- [Statute of Frauds 1677 s.4](contracts-ip-competition.md#wse-uk-guarantee-writing) · 2 questions · 2 項查核<br>If the supplier defaults, is there signed evidence of the parent’s promise to answer for it?<br>若供應商違約，是否有經簽署的書面佐證，證明母公司承諾負擔保證責任？
+
+- [FBI payment fraud guidance](payments-financial-crime.md#wse-fbi-bec) · 2 questions · 2 項查核<br>The supplier sent new bank details. Did we confirm the change outside that message?<br>供應商來信變更收款帳戶。我們是否已透過其他管道向對方確認？
+
+- [Internal policy P02](corporate-governance.md#wse-wse-budget-authority) · 2 questions · 2 項查核<br>What did the signatory actually approve?<br>簽署人實際核准了哪些事項？
+
+- [Internal policy P03](financial-accounting.md#wse-wse-funding-availability) · 1 question · 1 項查核<br>Which funds can the contracting entity draw when payment falls due?<br>到付款日，締約實體能動用哪些資金？
+
+<details>
+<summary>Source flags for the CLI · 命令列來源參數</summary>
+
+Keep only the sources you need for [a new packet](usage.md).<br>建立新案件時請只保留需要的來源。
+
+~~~
+--source wse-advance --source uk-supplier-standing --source uk-guarantee-writing --source fbi-bec --source wse-budget-authority --source wse-funding-availability
+~~~
+
+</details>
+
+<a name="task-credit"></a>
+
+## Check financial capacity and recovery · 評估財力與追償
+
+Can this entity perform, and could we enforce a guarantee or replace the order if it fails?<br>交易法人能履約嗎？若無法履約，能否執行保證或向其他供應商採購？
+
+[Explore sources](https://andydrewie.github.io/world-standards-engine/standards/?task=credit) · [查找來源](https://andydrewie.github.io/world-standards-engine/standards/?task=credit&lang=zh-Hant)
+
+[Can we recover the advance? · 預付款能收回嗎？](advance.md)
+
+- [UK supplier financial standing](continuity-commercial-viability.md#wse-uk-supplier-standing) · 3 questions · 3 項查核<br>Can the supplier fund delivery through the point when we pay?<br>供應商的資金能否支應履約所需，直到我們付款？
+
+- [Statute of Frauds 1677 s.4](contracts-ip-competition.md#wse-uk-guarantee-writing) · 2 questions · 2 項查核<br>If the supplier defaults, is there signed evidence of the parent’s promise to answer for it?<br>若供應商違約，是否有經簽署的書面佐證，證明母公司承諾負擔保證責任？
+
+- [Basel counterparty credit risk](continuity-commercial-viability.md#wse-bcbs-counterparty-risk) · 2 questions · 2 項查核<br>How much exposure would the bank take on, and which protection could it enforce?<br>銀行將承擔多少曝險？哪些信用保障可依法執行？
+
+- [OCC concentrations of credit](continuity-commercial-viability.md#wse-occ-concentration) · 2 questions · 2 項查核<br>Could one customer’s failure hit several otherwise separate borrowers?<br>同一客戶倒閉，是否會同時波及多個看似獨立的借款人？
+
+- [Washington UCC · RCW 62A.2-609](contracts-ip-competition.md#wse-wa-ucc-assurance) · 2 questions · 2 項查核<br>Can we ask for assurance of delivery before treating the order as lost?<br>在認定訂單無法履行之前，可以要求對方提出履約保證嗎？
+
+- [Washington UCC · RCW 62A.2-712](contracts-ip-competition.md#wse-wa-ucc-cover) · 2 questions · 2 項查核<br>After a breach, can the buyer document a reasonable replacement purchase and its added cost?<br>賣方違約後，買方能否提出合理替代採購及其額外成本的佐證？
+
+- [GLEIF Level 2](financial-accounting.md#wse-gleif-level-2) · 2 questions · 2 項查核<br>Which parent companies consolidate this counterparty in their accounts?<br>哪些母公司將此交易對手納入合併財務報表？
+
+<details>
+<summary>Source flags for the CLI · 命令列來源參數</summary>
+
+Keep only the sources you need for [a new packet](usage.md).<br>建立新案件時請只保留需要的來源。
+
+~~~
+--source uk-supplier-standing --source uk-guarantee-writing --source bcbs-counterparty-risk --source occ-concentration --source wa-ucc-assurance --source wa-ucc-cover --source gleif-level-2
+~~~
+
+</details>
+
+<a name="task-conduct"></a>
+
+## Investigate a possible match · 調查疑似命中紀錄
+
+Is it the same person or firm, how reliable is the report and what action is justified?<br>是同一個人或公司嗎？消息可信嗎？依據足以採取哪些行動？
+
+[Explore sources](https://andydrewie.github.io/world-standards-engine/standards/?task=conduct) · [查找來源](https://andydrewie.github.io/world-standards-engine/standards/?task=conduct&lang=zh-Hant)
+
+[Can we recover the advance? · 預付款能收回嗎？](advance.md)
+
+- [OFAC match review](payments-financial-crime.md#wse-ofac-match-review) · 2 questions · 2 項查核<br>Is the name alert a false positive, a potential match or a different sanctions issue?<br>同名警示是誤報、可能相符，還是涉及其他制裁問題？
+
+- [World Bank debarment list](corporate-governance.md#wse-world-bank-debarment) · 2 questions · 2 項查核<br>Is this supplier excluded from this World Bank-financed contract on the award date?<br>決標當日，這家供應商是否遭禁止參與本件世界銀行融資合約？
+
+- [FATF PEP guidance](payments-financial-crime.md#wse-fatf-pep-guidance) · 2 questions · 2 項查核<br>Does the customer or beneficial owner hold a relevant public role, and what review follows?<br>客戶或實質受益人是否擔任相關重要公職？後續應如何審查？
+
+- [Wolfsberg negative news screening](payments-financial-crime.md#wse-wolfsberg-negative-news) · 2 questions · 2 項查核<br>Does an adverse media report concern this counterparty, and how much weight should it carry?<br>負面新聞指的是這個交易對手嗎？審查時應給予多大權重？
+
+- [DOJ third-party management](corporate-governance.md#wse-us-doj-third-parties) · 3 questions · 3 項查核<br>Why does this deal need an intermediary, and what changed since the last review?<br>這筆交易為何需要中介人？上次審查後有哪些變化？
+
+- [Bribery Act 2010 s.8](payments-financial-crime.md#wse-uk-bribery-associates) · 1 question · 1 項查核<br>Which intermediaries perform services on the company’s behalf?<br>哪些中介方代表公司提供服務？
+
+<details>
+<summary>Source flags for the CLI · 命令列來源參數</summary>
+
+Keep only the sources you need for [a new packet](usage.md).<br>建立新案件時請只保留需要的來源。
+
+~~~
+--source ofac-match-review --source world-bank-debarment --source fatf-pep-guidance --source wolfsberg-negative-news --source us-doj-third-parties --source uk-bribery-associates
+~~~
+
+</details>
+
+<a name="task-outsourcing"></a>
+
+## Review critical third parties · 審查關鍵第三方
+
+What happens to our operations, people and data if a subcontractor stops performing?<br>若分包商無法履約，營運、人員及資料會受到哪些影響？
+
+[Explore sources](https://andydrewie.github.io/world-standards-engine/standards/?task=outsourcing) · [查找來源](https://andydrewie.github.io/world-standards-engine/standards/?task=outsourcing&lang=zh-Hant)
+
+[Can we recover the advance? · 預付款能收回嗎？](advance.md)
+
+- [US community bank guide](corporate-governance.md#wse-us-bank-third-party-guide) · 3 questions · 3 項查核<br>What has changed since the bank last reviewed this provider?<br>銀行上次審查這家服務商後，情況有何改變？
+
+- [FSB third-party risk toolkit](continuity-commercial-viability.md#wse-fsb-third-party-toolkit) · 4 questions · 4 項查核<br>Would a shared subcontractor failure take down both the primary and backup service?<br>若共用的分包商停擺，主要及備援服務是否會同時中斷？
+
+- [EDPB Guidelines 07/2020](privacy-data.md#wse-edpb-processor-guidelines) · 3 questions · 3 項查核<br>What happens to personal data if the processor changes subcontractors or the contract ends?<br>資料處理者更換次處理者或契約終止時，個人資料會如何處理？
+
+- [OCC bank service provider notice](cybersecurity-ot.md#wse-occ-provider-incident) · 2 questions · 2 項查核<br>Which bank customers must the provider notify when a cyber incident disrupts covered services?<br>資安事件導致適用服務中斷時，業者須通知哪些銀行客戶？
+
+- [ILO fair recruitment guidance](labor-human-rights.md#wse-ilo-fair-recruitment) · 3 questions · 3 項查核<br>What evidence shows how a supplier and its recruiters actually treated the workers they hired?<br>哪些佐證能說明供應商及仲介在招募過程中實際如何對待勞工？
+
+- [NIST SP 1326](software-hardware-supply-chain.md#wse-nist-sp-1326) · 5 questions · 5 項查核<br>Does the acquisition review cover the supplier, the product and the upstream dependencies that could affect both bids?<br>採購審查是否涵蓋供應商、產品，以及可能同時影響兩份報價的上游依賴？
+
+- [ISO 22301](continuity-commercial-viability.md#wse-iso-22301-2019) · 2 questions · 2 項查核<br>Does the continuity plan cover loss of this production site?<br>營運持續計畫是否涵蓋此生產據點停擺的情況？
+
+<details>
+<summary>Source flags for the CLI · 命令列來源參數</summary>
+
+Keep only the sources you need for [a new packet](usage.md).<br>建立新案件時請只保留需要的來源。
+
+~~~
+--source us-bank-third-party-guide --source fsb-third-party-toolkit --source edpb-processor-guidelines --source occ-provider-incident --source ilo-fair-recruitment --source nist-sp-1326 --source iso-22301-2019
 ~~~
 
 </details>
@@ -241,6 +397,8 @@ Keep only the sources you need for [a new packet](usage.md).<br>建立新案件�
 Who receives the funds? Is the provider permitted to offer this service in each market?<br>款項由誰收取？服務商有權在相關市場提供這項服務嗎？
 
 [Explore sources](https://andydrewie.github.io/world-standards-engine/standards/?task=payments) · [查找來源](https://andydrewie.github.io/world-standards-engine/standards/?task=payments&lang=zh-Hant)
+
+[Can we recover the advance? · 預付款能收回嗎？](advance.md)
 
 [The payee changed · 收款人變更了](cross-border.md)
 

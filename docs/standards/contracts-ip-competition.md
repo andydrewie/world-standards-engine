@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（13）](#checks) · [Reference only · 僅供查閱（17）](#references) · [Registered rules · 已登錄規則（8）](#rules)
+[Evidence checks · 可查核來源（16）](#checks) · [Reference only · 僅供查閱（17）](#references) · [Registered rules · 已登錄規則（8）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[Trade Secrets Directive](#wse-eu-trade-secrets) · [Competition Act 1998 s.2](#wse-uk-competition-agreements) · [Competition Act 1998 s.18](#wse-uk-competition-dominance) · [Digital Markets, Competition and Consumers Act 2024 s.226](#wse-uk-consumer-claims) · [Procurement Act 2023 s.52](#wse-uk-procurement-52) · [Procurement Act 2023 s.57](#wse-uk-procurement-57) · [Procurement Act 2023 s.58](#wse-uk-procurement-58) · [Procurement Act 2023 s.68](#wse-uk-procurement-68) · [Procurement Act 2023 s.71](#wse-uk-procurement-71) · [Procurement Act 2023 s.73](#wse-uk-procurement-73) · [Companies Act 2006 s.43](#wse-uk-companies-act-43) · [Internal policy P04](#wse-wse-buyer-consent) · [Preference C07](#wse-wse-reversibility)
+[Trade Secrets Directive](#wse-eu-trade-secrets) · [Competition Act 1998 s.2](#wse-uk-competition-agreements) · [Competition Act 1998 s.18](#wse-uk-competition-dominance) · [Digital Markets, Competition and Consumers Act 2024 s.226](#wse-uk-consumer-claims) · [Procurement Act 2023 s.52](#wse-uk-procurement-52) · [Procurement Act 2023 s.57](#wse-uk-procurement-57) · [Procurement Act 2023 s.58](#wse-uk-procurement-58) · [Procurement Act 2023 s.68](#wse-uk-procurement-68) · [Procurement Act 2023 s.71](#wse-uk-procurement-71) · [Procurement Act 2023 s.73](#wse-uk-procurement-73) · [Companies Act 2006 s.43](#wse-uk-companies-act-43) · [Statute of Frauds 1677 s.4](#wse-uk-guarantee-writing) · [Internal policy P04](#wse-wse-buyer-consent) · [Preference C07](#wse-wse-reversibility) · [Washington UCC · RCW 62A.2-609](#wse-wa-ucc-assurance) · [Washington UCC · RCW 62A.2-712](#wse-wa-ucc-cover)
 
 </details>
 
@@ -224,6 +224,25 @@ UK legislation · Law / 法規 · UK · 2006 c. 46 · revised provision observed
 
 </details>
 
+<a name="wse-uk-guarantee-writing"></a>
+
+### [Statute of Frauds 1677 s.4](https://www.legislation.gov.uk/aep/Cha2/29/3/section/IV) · Written evidence of a promise to answer for another person’s debt or default
+
+**If the supplier defaults, is there signed evidence of the parent’s promise to answer for it?**<br>若供應商違約，是否有經簽署的書面佐證，證明母公司承諾負擔保證責任？
+
+UK legislation · Law / 法規 · UK · 1677 c. 3 · revised provision observed 2026-12-14<br>[`uk-guarantee-writing`](../../catalog/atlas/exposure.json#L146) · Section IV · operative text and modification C1, England and Wales
+
+**Limit · 界線** England and Wales. Confirm governing law, whether this is a secondary promise, and exclusions such as qualifying financial collateral arrangements. A signed writing alone cannot establish enforceability, solvency or recovery.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the written agreement or a written record of it identify the guarantor and the obligation it agreed to cover?**<br>協議或其書面紀錄是否載明保證人及其同意擔保的義務？<br>Evidence · 佐證 — Agreement or written memorandum linked to the underlying obligation, including any limits on the promise.<br>與原債務相連的協議或書面紀錄，含保證承諾的限制。<br>`uk-guarantee-writing.written-terms` · Section IV · agreement, memorandum or note in writing
+
+- **Did the proposed guarantor or someone lawfully authorized to act for it sign that writing?**<br>該書面文件是否由擬承擔責任的保證人或其合法授權代表簽署？<br>Evidence · 佐證 — Signed document version, signer identity and evidence of any representative’s authority on that date.<br>已簽署的文件版本、簽署人身分及代表於簽署當日的授權佐證。<br>`uk-guarantee-writing.guarantor-signature` · Section IV · signature of the party charged or an authorized person
+
+</details>
+
 <a name="wse-wse-buyer-consent"></a>
 
 ### [Internal policy P04](templates.md#buyer-consent) · Buyer consent
@@ -259,6 +278,44 @@ WSE · illustrative templates · Consideration / 考量因素 · Global · WSE v
 - **Is the proposed exit date supported by the terms in force?**<br>擬議退出日是否有現行條款支持？<br>Evidence · 佐證 — Provide the notice calculation with the governing clause and revision.<br>提供通知期間的計算、依據條款與版本。<br>`wse-reversibility.exit` · WSE C07 · Reversibility
 
 - **Does the exit schedule retain the identified continuing duty?**<br>退出計畫是否保留已辨識的存續義務？<br>Evidence · 佐證 — Map the surviving clause to its owner and due date after exit.<br>將存續條款對應至退出後的負責人及到期日。<br>`wse-reversibility.survival` · WSE C07 · Reversibility
+
+</details>
+
+<a name="wse-wa-ucc-assurance"></a>
+
+### [Washington UCC · RCW 62A.2-609](https://app.leg.wa.gov/RCW/default.aspx?cite=62A.2-609) · Right to adequate assurance of performance
+
+**Can we ask for assurance of delivery before treating the order as lost?**<br>在認定訂單無法履行之前，可以要求對方提出履約保證嗎？
+
+Washington State Legislature · Law / 法規 · US · RCW 62A.2-609 · observed 2026-12-14<br>[`wa-ucc-assurance`](../../catalog/atlas/exposure.json#L189) · RCW 62A.2-609(1)–(4) · sales of goods
+
+**Limit · 界線** Washington State sales of goods only where applicable. Check choice of law, contract variations and the CISG for international sales. Review any suspension separately. WSE cannot declare repudiation or cancel an order.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Did the party making the written demand have reasonable grounds to doubt performance?**<br>提出書面要求的一方，是否有合理理由懷疑對方無法履約？<br>Evidence · 佐證 — Contract duties, dated facts supporting concern and the written demand. For merchants, include relevant commercial standards.<br>合約義務、引發疑慮的事實及日期、書面要求。若雙方均為商人，另附相關商業標準。<br>`wa-ucc-assurance.written-demand` · RCW 62A.2-609(1)–(2) · grounds, writing and commercial standards
+
+- **After receiving a justified demand, did the party give adequate assurance within a reasonable time?**<br>收到有正當理由的要求後，對方是否在合理時間內提供充分的履約保證？<br>Evidence · 佐證 — Receipt date, response and review of adequacy and timing in context. Thirty days is the outer limit, and the reasonable period can be shorter.<br>收件日、回覆及依個案評估保證充分性與時效的紀錄。三十日為上限，合理期間可能更短。<br>`wa-ucc-assurance.timely-assurance` · RCW 62A.2-609(2), (4) · adequacy and response time
+
+</details>
+
+<a name="wse-wa-ucc-cover"></a>
+
+### [Washington UCC · RCW 62A.2-712](https://app.leg.wa.gov/RCW/default.aspx?cite=62A.2-712) · Buyer’s procurement of substitute goods after breach
+
+**After a breach, can the buyer document a reasonable replacement purchase and its added cost?**<br>賣方違約後，買方能否提出合理替代採購及其額外成本的佐證？
+
+Washington State Legislature · Law / 法規 · US · RCW 62A.2-712 · observed 2026-12-14<br>[`wa-ucc-cover`](../../catalog/atlas/exposure.json#L232) · RCW 62A.2-712(1)–(3) · cover and damages
+
+**Limit · 界線** Check Washington law, the CISG, contract remedies and a qualifying breach under RCW 62A.2-711. Cover is optional. Other remedies may remain available. An estimated replacement price alone cannot establish damages.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Did the buyer arrange a reasonable substitute in good faith without unreasonable delay after the breach?**<br>違約後，買方是否本於善意安排合理的替代採購，且無不合理遲延？<br>Evidence · 佐證 — Breach timeline, required goods, available alternatives and a dated replacement purchase or contract.<br>違約時序、所需商品、可行替代方案及註明日期的替代採購紀錄或合約。<br>`wa-ucc-cover.substitute-purchase` · RCW 62A.2-712(1) · reasonable purchase in good faith without unreasonable delay
+
+- **Does the claim reconcile the replacement cost to the contract price and deduct expenses saved?**<br>求償明細是否核對替代採購成本與原合約價差，並扣除節省的費用？<br>Evidence · 佐證 — Comparable quantities and prices, expenses saved and separate support under RCW 62A.2-715 for any incidental or consequential damages claimed.<br>可比較的數量與價格、節省費用，以及依 RCW 62A.2-715 就附帶或衍生損害另行提出的求償佐證。<br>`wa-ucc-cover.cover-cost` · RCW 62A.2-712(2) · price difference, other damages and expenses saved
 
 </details>
 

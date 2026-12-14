@@ -10,6 +10,7 @@ import re
 import sys
 from urllib.parse import urlsplit
 
+from . import atlas_advance as advance
 from .board import resolve_groups
 from .records import ROOT, canonical, decode_json, digest, load
 from .service import EngineUnavailable, evaluate
@@ -135,10 +136,18 @@ def validate_intent(intent, action_date):
         seen.add(link)
 
 
+def schema_for(ctx):
+    if "advances" in ctx:
+        return advance.SCHEMA
+    return INTENT_SCHEMA if "intent" in ctx else SCHEMA
+
+
 def start(context, selected, directory):
+    if "advances" in context and advance.POLICY not in selected:
+        selected = [*selected, advance.POLICY]
     require(selected and len(set(selected)) == len(selected), "Select each source exactly once")
     require(all(s in directory for s in selected), "Unknown source ID. Use find first.")
-    schema = INTENT_SCHEMA if "intent" in context else SCHEMA
+    schema = schema_for(context)
     packet = dict(schema=schema, context=deepcopy(context), sources=[pin(directory[s]) for s in sorted(selected)],
                   records=[])
     validate(packet, directory)
@@ -147,14 +156,18 @@ def start(context, selected, directory):
 
 def validate(packet, directory):
     fields(packet, ("schema", "context", "sources", "records"))
-    require(packet["schema"] in (SCHEMA, INTENT_SCHEMA), "Unknown review version")
+    require(packet["schema"] in (SCHEMA, INTENT_SCHEMA, advance.SCHEMA), "Unknown review version")
     ctx = packet["context"]
-    with_intent = packet["schema"] == INTENT_SCHEMA
-    fields(ctx, (*CONTEXT, "intent") if with_intent else CONTEXT)
+    require(isinstance(ctx, dict) and packet["schema"] == schema_for(ctx), "Review version mismatch")
+    with_intent = "intent" in ctx
+    with_advance = "advances" in ctx
+    fields(ctx, CONTEXT + (("intent",) if with_intent else ()) + (("advances",) if with_advance else ()))
     input_names(ctx, CONTEXT)
     day(ctx["actionDate"])
     if with_intent:
         validate_intent(ctx["intent"], ctx["actionDate"])
+    if with_advance:
+        advance.validate_history(ctx)
     require(isinstance(packet["sources"], list) and packet["sources"], "No selected sources")
     selected = {}
     for entry in packet["sources"]:
@@ -165,10 +178,15 @@ def validate(packet, directory):
         require(entry == pin(directory[sid]), f"Changed source {sid}. Restore the pinned catalog or review again.")
         selected[sid] = directory[sid]
     keys = review_checks(selected)
+    if with_advance:
+        core = {q["id"] for q in selected.get(advance.POLICY, {}).get("checks", [])}
+        require(core == advance.EXTRA.keys(), "Incomplete advance policy")
     require(isinstance(packet["records"], list), "Expected a record array")
     seen = set()
     for r in packet["records"]:
         keys_expected = ("key", "lane", "ref", "reviewer", *ASSERTION)
+        if with_advance and isinstance(r, dict) and r.get("state") == "yes" and r.get("lane") == "evidence":
+            keys_expected = (*keys_expected, "validThrough")
         fields(r, keys_expected)
         names(r, keys_expected)
         require(r["key"] in keys and r["lane"] in ("scope", "evidence"), "Unknown check or lane")
@@ -177,6 +195,12 @@ def validate(packet, directory):
         if with_intent:
             require(r["recorded"] >= ctx["intent"]["declaredOn"], "Review predates intent")
         input_names(r, ("entity", "site", "period", "ref", "reviewer"))
+        if with_advance:
+            advance.check_record(ctx, r)
+            as_recorded = {**ctx, "advances": [v for v in ctx["advances"] if v["recordedOn"] <= r["recorded"]]}
+            src = selected[r["key"].partition(".")[0]]
+            expected = binding(as_recorded, src, r["key"], r["lane"])
+            require(r["scope"] == expected["scope"], "Assertion does not match its dated advance")
         encoded = canonical(r)
         require(encoded not in seen, "Duplicate assertion")
         seen.add(encoded)
@@ -185,10 +209,12 @@ def validate(packet, directory):
 
 def binding(ctx, src, key, lane):
     # Lean distinguishes entity, site and period errors. The digest binds the rest.
-    schema = INTENT_SCHEMA if "intent" in ctx else SCHEMA
+    schema = schema_for(ctx)
     scope = [schema, pin(src), ctx["proposal"], ctx["actionDate"], key, lane]
     if "intent" in ctx:
         scope.append(digest(canonical(ctx["intent"])))
+    if "advances" in ctx:
+        scope.append(advance.scope_history(ctx["advances"], key))
     return {**{k: ctx[k] for k in ("entity", "site", "period")}, "scope": digest(canonical(scope))}
 
 
@@ -205,7 +231,7 @@ def assertion_binding(ctx, src, key, lane, *, evidence_entity=None,
 
 
 def record(packet, directory, *, key, lane, state, recorded, ref, reviewer,
-           evidence_entity=None, evidence_site=None, evidence_period=None):
+           evidence_entity=None, evidence_site=None, evidence_period=None, valid_through=None):
     sources = validate(packet, directory)
     require(key in review_checks(sources), "Choose a selected source.check ID")
     src = sources[key.partition(".")[0]]
@@ -213,6 +239,11 @@ def record(packet, directory, *, key, lane, state, recorded, ref, reviewer,
                **assertion_binding(packet["context"], src, key, lane,
                                    evidence_entity=evidence_entity, evidence_site=evidence_site,
                                    evidence_period=evidence_period))
+    if "advances" in packet["context"]:
+        require(recorded >= packet["context"]["advances"][-1]["recordedOn"],
+                "Review predates the latest snapshot")
+    if valid_through is not None:
+        row["validThrough"] = valid_through
     result = {**packet, "records": [*packet["records"], row]}
     validate(result, directory)
     return deepcopy(result)
@@ -226,6 +257,9 @@ def review(packet, directory, cutoff):
     ctx = packet["context"]
     if "intent" in ctx:
         require(cutoff >= ctx["intent"]["declaredOn"], "Cutoff predates intent")
+    if "advances" in ctx:
+        ctx["advances"] = [v for v in ctx["advances"] if v["recordedOn"] <= cutoff]
+        require(ctx["advances"], "Cutoff predates advance")
     streams = defaultdict(list)
     visible = []
     for row in packet["records"]:
@@ -239,9 +273,30 @@ def review(packet, directory, cutoff):
             stream = key + "." + lane
             records = streams[key, lane]
             latest = max((r["recorded"] for r in records), default=None)
-            groups.append(dict(id=stream, **binding(ctx, src, key, lane),
-                               records=[{k: r[k] for k in ASSERTION} for r in records]))
-            support[stream] = {"latest": [r for r in records if r["recorded"] == latest]}
+            # Preserve the assertion and its reference. An expired positive row
+            # contributes unknown to the resolver, never a fallback to an older yes.
+            through = max(cutoff, ctx["actionDate"])
+            wire_records, expired = [], []
+            for r in records:
+                assertion = {k: r[k] for k in ASSERTION}
+                if r.get("validThrough", through) < through:
+                    assertion["state"] = "unknown"
+                    if r["recorded"] == latest:
+                        expired.append(r["ref"])
+                wire_records.append(assertion)
+            expected = binding(ctx, src, key, lane)
+            groups.append(dict(id=stream, **expected, records=wire_records))
+            current = [r for r in records if r["recorded"] == latest]
+            support[stream] = {"latest": current}
+            if "advances" in ctx and lane == "evidence" and src["id"] == advance.POLICY:
+                # A buyer may pause on an adverse record even when the scope
+                # is contested. This does not rewrite the evaluator's finding.
+                adverse = [r["ref"] for r in current if r["state"] == "no"
+                           and all(r[k] == v for k, v in expected.items())]
+                if adverse:
+                    support[stream]["reportedAdverse"] = adverse
+            if expired:
+                support[stream]["expired"] = expired
         rules.append(dict(id=key, interpretationId="atlas.v1." + key, profiles=["atlas"],
                           domains=[src["domain"]], effect="condition",
                           applies={"op": "fact", "key": key + ".scope"},
@@ -265,6 +320,12 @@ def review(packet, directory, cutoff):
             next_step = None
         else:
             next_step = prompt["need"]
+        if evidence.get("reportedAdverse") and item["evaluation"] != "condition-unmet":
+            next_step = ["Resolve the adverse record and confirm scope before referral.", "送核前請釐清不利紀錄與適用範圍。"]
+        elif "advances" in ctx and key.startswith(advance.POLICY + ".") and scope["state"] == "no":
+            next_step = ["Resolve the scope disagreement before referral.", "送核前請釐清適用範圍爭議。"]
+        elif "expired" in evidence and scope["state"] == "yes":
+            next_step = ["Renew evidence through the payment date and review cutoff.", "更新佐證，效期須涵蓋付款日與審查截止日。"]
         findings.append(dict(**item, sourceId=key.partition(".")[0], locator=prompt["locator"],
                              question=prompt["question"], scopeReview=scope, evidenceReview=evidence,
                              nextStep=next_step))
@@ -282,6 +343,9 @@ def review(packet, directory, cutoff):
         from .atlas_intent import brief
         report["schema"] = "wse-source-result/2"
         report["decisionBrief"] = brief(report)
+    if "advances" in ctx:
+        report["schema"] = "wse-source-result/3"
+        report["advanceReview"] = advance.decision(report)
     return report
 
 
@@ -300,6 +364,8 @@ def assess(packet, directory, cutoff, compare_from=None):
                 delta.append(dict(key=key, changed=lanes, previous=before, current=f))
         current["comparison"] = dict(fromCutoff=compare_from, previousSha256=prior["visiblePacketSha256"],
                                      changed=delta, unchanged=len(old) - len(delta))
+        if "advanceReview" in current:
+            current["comparison"]["previousAdvanceReview"] = prior["advanceReview"]
     return current
 
 
@@ -320,11 +386,15 @@ def dispatch(argv):
     for key in CONTEXT:
         p.add_argument("--action-date" if key == "actionDate" else "--" + key, dest=key, required=True)
     p.add_argument("--intent", help="Local JSON file describing the sponsor's intent and dependencies")
-    selection = p.add_mutually_exclusive_group(required=True)
+    p.add_argument("--advance", help="Local supplier advance JSON. Adds the WSE advance policy.")
+    selection = p.add_mutually_exclusive_group()
     selection.add_argument("--task", action="append", help="Select a task's sources. Repeat to combine tasks.")
     selection.add_argument("--source", action="append")
     selection.add_argument("--domain")
     selection.add_argument("--all", action="store_true")
+    p = commands.add_parser("revise-advance", help="Append a dated advance snapshot and preserve earlier assessments")
+    p.add_argument("packet")
+    p.add_argument("snapshot")
     p = commands.add_parser("worksheet", help="Write a blank local spreadsheet for the pinned packet")
     p.add_argument("packet")
     p.add_argument("--output", required=True)
@@ -338,6 +408,7 @@ def dispatch(argv):
         p.add_argument("--" + key, required=True)
     for field in ("entity", "site", "period"):
         p.add_argument("--evidence-" + field, help=f"Actual {field} covered by the evidence if different")
+    p.add_argument("--valid-through", help="Last valid day for positive advance evidence")
     p.add_argument("--lane", choices=["scope", "evidence"], required=True)
     p.add_argument("--state", choices=STATES, required=True)
     p = commands.add_parser("assess", help="Run the evidence and rule evaluators")
@@ -370,8 +441,13 @@ def dispatch(argv):
         context = {key: getattr(args, key) for key in CONTEXT}
         if args.intent is not None:
             context["intent"] = load(args.intent)
+        if args.advance is not None:
+            context["advances"] = [load(args.advance)]
+            require(selected or args.domain is None, "Unknown domain")
         return start(context, selected, directory)
     packet = decode_json(sys.stdin.read()) if args.packet == "-" else load(args.packet)
+    if args.command == "revise-advance":
+        return advance.revise(packet, directory, load(args.snapshot))
     if args.command == "worksheet":
         from .atlas_sheet import worksheet
         return worksheet(packet, directory, args.language, args.output)

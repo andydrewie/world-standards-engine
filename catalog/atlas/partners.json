@@ -1,0 +1,280 @@
+{
+  "version": "wse-sources/1",
+  "sources": [
+    {
+      "id": "us-bank-third-party-guide",
+      "name": "US community bank guide",
+      "title": "Third-Party Risk Management · A Guide for Community Banks",
+      "issuer": "Federal Reserve Board, FDIC and OCC",
+      "kind": "guidance",
+      "region": "US",
+      "edition": "May 2024",
+      "domain": "corporate-governance",
+      "url": "https://www.federalreserve.gov/publications/files/third-party-risk-management-guide-20240503.pdf",
+      "locator": "Ongoing Monitoring, pp. 14–15 · Termination, pp. 18–19",
+      "question": [
+        "What has changed since the bank last reviewed this provider?",
+        "銀行上次審查這家服務商後，情況有何改變？"
+      ],
+      "limit": "Illustrative guidance for community banks. This guide offers practical considerations alongside the 2023 interagency guidance. Review the actual contract and the risks of the specific relationship. WSE does not monitor providers.",
+      "checks": [
+        {
+          "id": "performance",
+          "locator": "Ongoing Monitoring · pp. 14–15 · performance and customer complaints",
+          "question": [
+            "Do recent service records and complaints support the provider’s performance report?",
+            "近期的服務紀錄及客訴資料是否支持服務商的績效報告？"
+          ],
+          "need": [
+            "Compare the agreed service levels with measured results and complaint resolution times for the same period. Explain discrepancies.",
+            "比對同一期間的約定服務水準、實測結果與客訴處理時間，並說明差異。"
+          ]
+        },
+        {
+          "id": "escalation",
+          "locator": "Ongoing Monitoring · pp. 14–15 · deterioration and recurring audit findings",
+          "question": [
+            "Did material changes or repeat findings reach the person responsible for this relationship?",
+            "重大變動或重複出現的查核缺失是否已提報給負責管理這家服務商的人員？"
+          ],
+          "need": [
+            "Link a financial deterioration or recurring control issue to the escalation record, assigned action and follow-up date.",
+            "將財務惡化或反覆發生的控制缺失，連結至通報紀錄、指派的處理工作及追蹤日期。"
+          ]
+        },
+        {
+          "id": "exit-rights",
+          "locator": "Termination · pp. 18–19 · contractual conditions and costs",
+          "question": [
+            "Can the bank exercise its exit rights on the proposed timetable?",
+            "銀行能否按預定時程行使終止契約的權利？"
+          ],
+          "need": [
+            "Identify the signed termination terms, applicable notice period, fees and resources needed for the handover.",
+            "指出已簽署的終止條款、適用的預告期間、相關費用及移交所需資源。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fsb-third-party-toolkit",
+      "name": "FSB third-party risk toolkit",
+      "title": "Enhancing Third-Party Risk Management and Oversight · A toolkit for financial institutions and financial authorities",
+      "issuer": "Financial Stability Board",
+      "kind": "guidance",
+      "region": "Global",
+      "edition": "4 December 2023",
+      "domain": "continuity-commercial-viability",
+      "url": "https://www.fsb.org/uploads/P041223-1.pdf",
+      "locator": "Chapter 3 · §§3.5–3.8 · pp. 24–29",
+      "question": [
+        "Would a shared subcontractor failure take down both the primary and backup service?",
+        "若共用的分包商停擺，主要及備援服務是否會同時中斷？"
+      ],
+      "limit": "Nonbinding tools for financial institutions and authorities. Reviewers set the critical service boundary and tolerable disruption. The toolkit supplies no universal concentration limit. A second vendor name cannot establish independent recovery capacity.",
+      "checks": [
+        {
+          "id": "dependencies",
+          "locator": "§§3.5.3–3.5.4 · pp. 24–25 · key downstream service providers",
+          "question": [
+            "Can the institution trace each critical service to the providers its direct supplier relies on?",
+            "機構能否逐項追溯直接供應商提供關鍵服務時所依賴的其他業者？"
+          ],
+          "need": [
+            "Map the service to key subcontractors and their functions, including fourth parties. Identify how the supplier reports planned changes and disruptions.",
+            "列出各項服務所依賴的關鍵分包商及其職能，包括第四方業者，並確認供應商如何通報預定變更及服務中斷。"
+          ]
+        },
+        {
+          "id": "concentration",
+          "locator": "§§3.8.1–3.8.2 · p. 29 · institution-level concentration",
+          "question": [
+            "Have reviewers identified dependencies shared by otherwise separate providers?",
+            "審查人是否已找出不同服務商共同依賴的資源？"
+          ],
+          "need": [
+            "Compare providers, related firms, subcontractors and locations across critical services. Identify the services exposed to one outage.",
+            "比對各關鍵服務的供應商、關係企業、分包商及地點，列出單次故障可能影響的服務。"
+          ]
+        },
+        {
+          "id": "resilience",
+          "locator": "§§3.6.1–3.6.2 · pp. 25–27 · continuity planning and testing",
+          "question": [
+            "Has the recovery exercise tested loss of the shared dependency?",
+            "復原演練是否涵蓋共用資源失效的情境？"
+          ],
+          "need": [
+            "Match the failed component and affected services to an exercise record. Compare observed recovery with the agreed tolerance and track any outstanding fixes.",
+            "將失效元件及受影響服務與演練紀錄核對，比較實際復原結果與議定的容許範圍，並追蹤尚待改善的項目。"
+          ]
+        },
+        {
+          "id": "substitution",
+          "locator": "§3.7 · pp. 27–28 · exit strategies and substitutability",
+          "question": [
+            "Can the replacement provider or internal team take over before the current service ends?",
+            "替代業者或內部團隊能否在現有服務終止前接手？"
+          ],
+          "need": [
+            "Show transition lead time, available capacity, data transfer tests and any reliance on help from the departing provider under stressed conditions.",
+            "提供移轉所需時間、可用容量及資料移轉測試結果，並說明在壓力情境下仍須仰賴原服務商提供哪些協助。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edpb-processor-guidelines",
+      "name": "EDPB Guidelines 07/2020",
+      "title": "Guidelines 07/2020 on the concepts of controller and processor in the GDPR",
+      "issuer": "European Data Protection Board",
+      "kind": "guidance",
+      "region": "EU",
+      "edition": "Version 2.1 · adopted 7 July 2021 · corrections 20 September 2022",
+      "domain": "privacy-data",
+      "url": "https://www.edpb.europa.eu/system/files/documents/2023-10/EDPB_guidelines_202007_controllerprocessor_final_en.pdf",
+      "locator": "Part II · paragraphs 125–129, 139–142 · pp. 37–38, 40",
+      "question": [
+        "What happens to personal data if the processor changes subcontractors or the contract ends?",
+        "資料處理者更換次處理者或契約終止時，個人資料會如何處理？"
+      ],
+      "limit": "Interpretive guidance on controller and processor roles under the EU GDPR. Establish territorial scope and the actual roles first. Review the legal basis and international transfer conditions independently. Approval of a subprocessor cannot settle those questions.",
+      "checks": [
+        {
+          "id": "security-terms",
+          "locator": "Part II · paragraphs 125–127 · security measures",
+          "question": [
+            "Do the agreed security measures address this processing activity and its risks?",
+            "雙方議定的安全措施是否涵蓋本次資料處理活動及其風險？"
+          ],
+          "need": [
+            "Link the controller’s risk assessment to the measures approved in the agreement or its security annex for the affected data and service.",
+            "將資料控制者的風險評估，連結至契約或安全附件中針對相關資料及服務核准的措施。"
+          ]
+        },
+        {
+          "id": "subprocessor",
+          "locator": "Part II · paragraphs 128–129 · written authorisation and downstream terms",
+          "question": [
+            "Does the controller’s written authorization cover this subprocessor change?",
+            "資料控制者的書面授權是否涵蓋本次次處理者變更？"
+          ],
+          "need": [
+            "Check specific approval or, for general authorization, active notice and an opportunity to object. Verify that equivalent data protection duties reach the subprocessor.",
+            "查驗個別核准。若採一般授權，請查明是否主動通知並提供提出異議的機會，再核對次處理者是否承擔同等的資料保護義務。"
+          ]
+        },
+        {
+          "id": "data-exit",
+          "locator": "Part II · paragraphs 139–142 · return, deletion and retained copies",
+          "question": [
+            "Does the exit record reflect the controller’s choice of return or deletion?",
+            "服務終止紀錄是否反映資料控制者選擇返還或刪除資料的指示？"
+          ],
+          "need": [
+            "Match the final instruction to return or deletion evidence. Account for remaining copies and identify any EU or Member State law requiring retention.",
+            "比對最終指示與返還或刪除的佐證。清查殘存副本，並指出要求繼續保存的歐盟法或會員國法律依據。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "occ-provider-incident",
+      "name": "OCC bank service provider notice",
+      "title": "12 CFR § 53.4 · Bank service provider notification",
+      "issuer": "Office of the Comptroller of the Currency",
+      "kind": "law",
+      "region": "US",
+      "edition": "12 CFR · eCFR current through 2026-12-10",
+      "domain": "cybersecurity-ot",
+      "url": "https://www.ecfr.gov/current/title-12/chapter-I/part-53/section-53.4",
+      "locator": "12 CFR § 53.4(a)–(b) · provider notification and previously communicated scheduled work",
+      "question": [
+        "Which bank customers must the provider notify when a cyber incident disrupts covered services?",
+        "資安事件導致適用服務中斷時，業者須通知哪些銀行客戶？"
+      ],
+      "limit": "Confirm OCC coverage and definitions under 12 CFR Part 53. Four hours measures actual or reasonably likely material disruption or degradation. It is no waiting period or notice deadline. Evaluate a bank’s own regulator notice separately.",
+      "checks": [
+        {
+          "id": "trigger",
+          "locator": "12 CFR § 53.4(a), (b) · determination and scheduled work exception",
+          "question": [
+            "Did the provider assess both actual and reasonably likely material disruption for each affected bank?",
+            "業者是否已逐家評估銀行客戶實際發生及合理預期可能發生的重大服務中斷或降級？"
+          ],
+          "need": [
+            "Record the determination time, covered service and whether the material impact lasted or was reasonably likely to last at least four hours. Check prior customer notice for any scheduled maintenance, testing or software update exception.",
+            "記錄判定時間、適用服務，以及重大影響是否已持續或合理預期將持續至少四小時。若主張適用排定維護、測試或軟體更新的例外，請核對事前通知客戶的紀錄。"
+          ]
+        },
+        {
+          "id": "notice",
+          "locator": "12 CFR § 53.4(a)(1)–(2) · timing and recipients",
+          "question": [
+            "After determining that notice was required, did the provider notify each affected bank as soon as possible?",
+            "確認須通報後，業者是否已儘速通知每一家受影響的銀行？"
+          ],
+          "need": [
+            "Compare the determination time with delivery records for at least one designated contact per bank. If none was designated, check notice to both the CEO and CIO or two people with comparable responsibilities.",
+            "比對判定時間與各銀行至少一位指定聯絡人的通知紀錄。未指定聯絡人時，請核對是否已通知執行長與資訊長兩人，或兩位職責相當的人員。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ilo-fair-recruitment",
+      "name": "ILO fair recruitment guidance",
+      "title": "General principles and operational guidelines for fair recruitment",
+      "issuer": "International Labour Organization",
+      "kind": "guidance",
+      "region": "Global",
+      "edition": "2016 · published 25 November 2016",
+      "domain": "labor-human-rights",
+      "url": "https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40ed_protect/%40protrav/%40migrant/documents/publication/wcms_536263.pdf",
+      "locator": "Operational guidelines 17, 26 and 27 · pp. 9, 11",
+      "question": [
+        "What evidence shows how a supplier and its recruiters actually treated the workers they hired?",
+        "哪些佐證能說明供應商及仲介在招募過程中實際如何對待勞工？"
+      ],
+      "limit": "Nonbinding 2016 guidance. Confirm the applicable labour laws, recruitment rules and agreements in the relevant countries. A signed supplier policy alone leaves worker experience unresolved. Protect identities and avoid exposing complainants.",
+      "checks": [
+        {
+          "id": "fees",
+          "locator": "Guidelines 17.1–17.2 · p. 9 · recruitment costs and business partners",
+          "question": [
+            "Do the records support the claim that workers and jobseekers bore no recruitment fees or related costs?",
+            "紀錄是否支持勞工與求職者未負擔招募費或相關成本的說法？"
+          ],
+          "need": [
+            "Compare recruiter contracts and invoices with pay deductions and confidential worker accounts. Investigate discrepancies across intermediaries.",
+            "將仲介契約及發票與薪資扣款和保密訪談紀錄比對，追查各層仲介資料間的差異。"
+          ]
+        },
+        {
+          "id": "terms",
+          "locator": "Guidelines 26.1–26.2 · p. 11 · migrant worker contracts and informed consent",
+          "question": [
+            "Do the terms in force match the terms migrant workers understood and accepted before departure?",
+            "移工實際適用的條件是否與其出發前理解並接受的內容一致？"
+          ],
+          "need": [
+            "Compare the pre-departure contract in a language the worker understands with the contract used at the worksite. Record delivery dates and investigate substitutions.",
+            "將移工出發前取得且能讀懂的契約與工作地點採用的契約比對，記錄交付日期並查明是否曾遭抽換。"
+          ]
+        },
+        {
+          "id": "remedy",
+          "locator": "Guideline 27 · p. 11 · complaints and remedies",
+          "question": [
+            "Can affected workers raise recruitment concerns and obtain a remedy when abuse is established?",
+            "受影響的勞工能否提出招募申訴，並在確認受侵害時獲得補救？"
+          ],
+          "need": [
+            "Show how workers access the grievance process. Where cases exist, provide redacted outcomes and follow-up evidence without identifying workers.",
+            "說明勞工如何使用申訴管道。若已有案件，提供去識別化的處理結果及後續追蹤佐證。"
+          ]
+        }
+      ]
+    }
+  ]
+}

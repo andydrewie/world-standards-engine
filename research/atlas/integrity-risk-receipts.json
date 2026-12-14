@@ -1,0 +1,85 @@
+{
+  "version": "wse-source-receipts/1",
+  "observed": "2026-12-14",
+  "method": "Public HTTPS GET with redirects followed. SHA-256 and byte count cover each response body before text extraction. Receipt dates record retrieval only.",
+  "rights": [
+    "Publisher rights and applicable reuse conditions remain in force. Only links, metadata and original bilingual WSE questions are included. No publisher documents or personal screening data are redistributed."
+  ],
+  "limitations": [
+    "The World Bank and OFAC pages describe listing scope and alert procedures. No live register, sanctions list snapshot, counterparty search or adverse media file is included.",
+    "FATF implementation guidance, private industry practice and prosecutorial guidance have distinct scopes. Check the governing instrument, jurisdiction, covered activity, effective date and approved review policy.",
+    "A reviewer must assess identity, source quality and materiality using lawfully obtained evidence. A name match, public function or allegation alone establishes no wrongdoing."
+  ],
+  "observations": [
+    {
+      "url": "https://www.worldbank.org/en/projects-operations/procurement/debarred-firms",
+      "status": 200,
+      "sha256": "3cb67fd772b89ac9c354445d148411e062d898983785d197e1aac99f441b1a8c",
+      "bytes": 100556,
+      "retrieved": "2026-12-14T07:09:26.798624+00:00",
+      "resolvedUrl": "https://www.worldbank.org/en/projects-operations/procurement/debarred-firms",
+      "sourceIds": [
+        "world-bank-debarment"
+      ],
+      "basis": "World Bank listing instructions covering eligibility periods, project scope, grounds, notes and cross-debarment.",
+      "edition": "Listing guidance observed 14 December 2026",
+      "locator": "Table 1 · Debarred and cross-debarred firms and individuals, grounds and notes"
+    },
+    {
+      "url": "https://www.fatf-gafi.org/content/dam/fatf-gafi/guidance/Guidance-PEP-Rec12-22.pdf",
+      "status": 200,
+      "sha256": "6563562e1e520d0a1f3adfd9eed3aeefaebca24ecbb87a5c713f2a8232bfc61c",
+      "bytes": 980089,
+      "retrieved": "2026-12-14T07:09:22.378382+00:00",
+      "resolvedUrl": "https://www.fatf-gafi.org/content/dam/fatf-gafi/guidance/Guidance-PEP-Rec12-22.pdf",
+      "sourceIds": [
+        "fatf-pep-guidance"
+      ],
+      "basis": "FATF guidance on implementing Recommendations 12 and 22, including risk distinctions, information sources and enhanced measures.",
+      "edition": "June 2013",
+      "locator": "Sections III–VI · public functions, identification sources and measures by PEP category"
+    },
+    {
+      "url": "https://wolfsberg-group.org/resources/general/118",
+      "status": 200,
+      "sha256": "40bbc3568fbeec4bd8f45bea6a41611b3c1bc6004f3ca817831484f1eea4f199",
+      "bytes": 84472,
+      "retrieved": "2026-12-14T07:10:24.529078+00:00",
+      "resolvedUrl": "https://wolfsberg-group.org/resources/general/118",
+      "sourceIds": [
+        "wolfsberg-negative-news"
+      ],
+      "basis": "Wolfsberg Group guidance on negative news sources, credibility, materiality and alert adjudication.",
+      "edition": "2022",
+      "locator": "FAQs 9–10, 13–14, 21–22 and 24 · risk, media credibility and alert review"
+    },
+    {
+      "url": "https://ofac.treasury.gov/faqs/5",
+      "status": 200,
+      "sha256": "e0bb25faf4a95d53b712472b4f9796db79a816ab2e1b8277a28392bd907168df",
+      "bytes": 51687,
+      "retrieved": "2026-12-14T07:09:22.636676+00:00",
+      "resolvedUrl": "https://ofac.treasury.gov/faqs/5",
+      "sourceIds": [
+        "ofac-match-review"
+      ],
+      "basis": "OFAC FAQ 5, including alert provenance, identity details, potential false positives and follow-up.",
+      "edition": "Updated 9 September 2026",
+      "locator": "FAQ 5 · steps 1–4 on alert source, potential matches and escalation"
+    },
+    {
+      "url": "https://www.justice.gov/criminal/criminal-fraud/page/file/937501/dl",
+      "status": 200,
+      "sha256": "dc2f92e6872e55f20c2a1753d52b385937c62355ee5037239aa1a7281acbf144",
+      "bytes": 618107,
+      "retrieved": "2026-12-14T07:09:22.670480+00:00",
+      "resolvedUrl": "https://www.justice.gov/criminal/criminal-fraud/page/file/937501/dl",
+      "sourceIds": [
+        "us-doj-third-parties"
+      ],
+      "basis": "DOJ evaluation framework, section I.E on reasons for using third parties, compensation and follow-up of red flags.",
+      "edition": "Updated September 2024",
+      "locator": "Section I.E · third-party due diligence, compensation, monitoring and consequences"
+    }
+  ]
+}

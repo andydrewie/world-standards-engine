@@ -1,0 +1,168 @@
+{
+  "version": "wse-sources/1",
+  "sources": [
+    {
+      "id": "wse-advance",
+      "name": "WSE supplier advance policy",
+      "title": "Supplier advances · 供應商預付款",
+      "issuer": "WSE",
+      "kind": "policy",
+      "region": "Illustrative",
+      "edition": "WSE v1.0 · 14 December 2026",
+      "domain": "payments-financial-crime",
+      "url": "https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/advance-policy.md",
+      "locator": "A01–A12 · Buyer review before prepayment",
+      "limit": "Illustrative policy. Choose the advance profile for binding to named parties, change history, expiry and gross exposure checks. No payment authority, registry search or legal determination.",
+      "question": [
+        "What could prevent recovery of this advance if the supplier fails?",
+        "若供應商無法履約，哪些因素可能使預付款無法收回？"
+      ],
+      "checks": [
+        {
+          "id": "identity",
+          "locator": "A01 · identity",
+          "question": [
+            "Do the supplier’s registration, contracting name and signing authority match?",
+            "供應商的登記、簽約名稱與簽署權限相符嗎？"
+          ],
+          "need": [
+            "Match the legal entity and signing delegation to the executed contract and current register.",
+            "對照合約、最新登記及簽署授權。"
+          ]
+        },
+        {
+          "id": "ownership",
+          "locator": "A02 · ownership",
+          "question": [
+            "Can the reviewer trace control to the relevant owners and explain any gaps?",
+            "能追溯到實際控制者並釐清持有鏈的缺口嗎？"
+          ],
+          "need": [
+            "Corroborate ownership, control rights and any trust or nominee relationships independently.",
+            "以獨立資料核對持股、控制權及信託或代持關係。"
+          ]
+        },
+        {
+          "id": "restrictions",
+          "locator": "A03 · restrictions",
+          "question": [
+            "Have relevant restrictions and potential matches been resolved for all parties and routes?",
+            "是否已釐清各方及路徑涉及的限制與疑似命中紀錄？"
+          ],
+          "need": [
+            "Record governing regimes, dated screening, ownership analysis, identity resolution and permissions for this route.",
+            "列出適用制度、篩查日期、持有分析、身分釐清結果及路徑許可。"
+          ]
+        },
+        {
+          "id": "conduct",
+          "locator": "A04 · conduct",
+          "question": [
+            "Have conflicts, agents, integrity concerns and allegations received a documented disposition?",
+            "利益衝突、代理人、誠信疑慮與指控是否都有處理紀錄？"
+          ],
+          "need": [
+            "Review fees, conflicts, credible adverse reports, public roles, debarments and the response to any match. Distinguish allegations from findings.",
+            "審查報酬、利益衝突、可信負面報導、公職、停權及命中處理，區分指控與已確認事實。"
+          ]
+        },
+        {
+          "id": "capacity",
+          "locator": "A05 · capacity",
+          "question": [
+            "Can the contracting entity finance and deliver this order under the proposed terms?",
+            "簽約法人能依擬議條款籌資並履行訂單嗎？"
+          ],
+          "need": [
+            "Review current accounts, payment history, cash needs, insolvency indicators and performance under stress.",
+            "查閱近期財報、付款紀錄、現金需求、償債警訊及壓力情境履約能力。"
+          ]
+        },
+        {
+          "id": "operations",
+          "locator": "A06 · operations",
+          "question": [
+            "Can we maintain service, protect data and replace the supplier if delivery stops?",
+            "若供應中斷，能否維持服務、保護資料並更換供應商？"
+          ],
+          "need": [
+            "Check critical subcontractors, working alternatives, incident handling, data access and a tested exit plan.",
+            "查核關鍵分包商、可用替代方案、事件處理、資料存取及已測試的退場計畫。"
+          ]
+        },
+        {
+          "id": "exposure",
+          "locator": "A07 · exposure",
+          "question": [
+            "Is the existing balance complete for the chosen group and consistent with the limit?",
+            "既有餘額是否涵蓋指定集團並與限額範圍一致？"
+          ],
+          "need": [
+            "Reconcile connected entities and outstanding advances to one dated ledger, currency, unit and approved gross limit.",
+            "核對關係企業及未結清預付款，確認同日帳冊、幣別、單位與核定總額上限。"
+          ]
+        },
+        {
+          "id": "recourse",
+          "locator": "A08 · recourse",
+          "question": [
+            "If delivery fails, can we enforce the agreed recovery terms against the named parties?",
+            "交付失敗時，能否向指定當事人執行約定的追償條款？"
+          ],
+          "need": [
+            "Obtain legal review of refund rights, forum, enforcement, deadlines and any guarantee’s signature, scope and guarantor capacity.",
+            "請法務審查退款權、管轄、執行、期限及保證的簽署、範圍與保證人能力。"
+          ]
+        },
+        {
+          "id": "provider",
+          "locator": "A09 · provider",
+          "question": [
+            "Is the payment route permitted for the service, parties, markets and date?",
+            "付款路徑在該服務、交易各方、市場及日期下是否獲准？"
+          ],
+          "need": [
+            "Document the provider’s role, relevant permissions, licence limits and any exclusion under the applicable regimes.",
+            "記錄支付服務商角色、相關許可、執照限制及適用制度下的排除情形。"
+          ]
+        },
+        {
+          "id": "account",
+          "locator": "A10 · account",
+          "question": [
+            "Has the beneficiary’s account and this instruction been confirmed through a trusted independent channel?",
+            "是否已透過獨立可信管道確認收款帳戶與本次指示？"
+          ],
+          "need": [
+            "Check account ownership and verify the exact instruction with a known contact outside the change request.",
+            "核對帳戶歸屬，透過變更請求以外的既有聯絡管道確認本次指示。"
+          ]
+        },
+        {
+          "id": "discharge",
+          "locator": "A11 · discharge",
+          "question": [
+            "Will paying this beneficiary settle the buyer’s obligation to the seller?",
+            "付款給此收款人能清償買方對賣方的債務嗎？"
+          ],
+          "need": [
+            "Check the contract and obtain evidence of any assignment or collection authority, including protection against a second demand.",
+            "核對合約並取得債權讓與或代收授權等佐證，確認可避免重複求償。"
+          ]
+        },
+        {
+          "id": "authority",
+          "locator": "A12 · authority",
+          "question": [
+            "Do the amount, purpose and proposed payment have the required internal review?",
+            "金額、用途及擬議付款是否已完成必要的內部審查？"
+          ],
+          "need": [
+            "Check delegated limits and independent review of the current terms by someone other than the requester. Refer separately for release.",
+            "核對授權限額，確認由申請人以外的人員獨立覆核最新條款。付款另行核准。"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "version": "wse-sources/1",
+  "sources": [
+    {
+      "id": "world-bank-debarment",
+      "name": "World Bank debarment list",
+      "title": "World Bank Listing of Ineligible Firms and Individuals",
+      "issuer": "World Bank",
+      "kind": "guidance",
+      "region": "Global",
+      "edition": "Listing guidance observed 14 December 2026",
+      "domain": "corporate-governance",
+      "url": "https://www.worldbank.org/en/projects-operations/procurement/debarred-firms",
+      "locator": "Table 1 · Debarred and cross-debarred firms and individuals, grounds and notes",
+      "question": [
+        "Is this supplier excluded from this World Bank-financed contract on the award date?",
+        "決標當日，這家供應商是否遭禁止參與本件世界銀行融資合約？"
+      ],
+      "limit": "Determine project financing, governing procurement rules and exact sanction terms. Ineligibility for specified contracts does not establish a general trading ban. The page receipt captures no live screening result.",
+      "checks": [
+        {
+          "id": "identity",
+          "locator": "Table 1 · search guidance, Grounds column and Notes on Debarred Firms and Individuals",
+          "question": [
+            "Does the entry or an accompanying note identify the bidder itself, a covered affiliate or a successor?",
+            "名單或附註是否明確指向投標人本身、受處分涵蓋的關係企業或權利繼受人？"
+          ],
+          "need": [
+            "Dated listing and notes, bidder registration and evidence of any affiliate or succession link",
+            "附日期的名單及附註、投標人登記資料，以及關係企業或權利繼受的證明"
+          ]
+        },
+        {
+          "id": "scope",
+          "locator": "Table 1 · World Bank-financed contracts, applicable procurement rules and periods of ineligibility",
+          "question": [
+            "Has the reviewer established whether this project and award date fall within the debarment or cross-debarment?",
+            "審查人員是否已確認本專案及決標日期是否落在停權或交叉停權的適用範圍內？"
+          ],
+          "need": [
+            "Project financing agreement, applicable procurement rules, award date and dated sanction terms including any release conditions",
+            "專案融資合約、適用採購規則、決標日期及附日期的處分條件，含解除條件"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fatf-pep-guidance",
+      "name": "FATF PEP guidance",
+      "title": "Politically Exposed Persons (Recommendations 12 and 22)",
+      "issuer": "FATF",
+      "kind": "guidance",
+      "region": "Global",
+      "edition": "June 2013",
+      "domain": "payments-financial-crime",
+      "url": "https://www.fatf-gafi.org/content/dam/fatf-gafi/guidance/Guidance-PEP-Rec12-22.pdf",
+      "locator": "Sections III–VI · public functions, identification sources and measures by PEP category",
+      "question": [
+        "Does the customer or beneficial owner hold a relevant public role, and what review follows?",
+        "客戶或實質受益人是否擔任相關重要公職？後續應如何審查？"
+      ],
+      "limit": "PEP status is a preventive risk factor and establishes no wrongdoing. Check current local definitions, covered activities, data protections and treatment of former officials, family and close associates. Apply measures according to the applicable category and risk.",
+      "checks": [
+        {
+          "id": "role",
+          "locator": "Sections III.C, IV.A–C and V.A–E · beneficial owners, functions, relationships and identification sources",
+          "question": [
+            "Has the reviewer corroborated the person’s identity, public function, dates and relevant family or close-associate link?",
+            "審查人員是否已交叉核實當事人身分、公職、任期及相關親屬或密切關係？"
+          ],
+          "need": [
+            "Lawfully obtained role and tenure records, ownership or relationship evidence and a documented comparison against the alert",
+            "依法取得的職務與任期紀錄、所有權或關係證明，以及與警示資料的比對紀錄"
+          ]
+        },
+        {
+          "id": "measures",
+          "locator": "Sections III.A–B and VI.A–B · foreign, domestic and international organisation PEPs",
+          "question": [
+            "Does the review explain which enhanced measures apply for this PEP category and risk level, and record their completion?",
+            "審查紀錄是否說明該重要政治性職務類別及風險等級適用哪些強化措施，並記載辦理結果？"
+          ],
+          "need": [
+            "Local rule and risk assessment, with management approval, wealth and funds checks and monitoring arrangements where required",
+            "當地規定及風險評估，依適用要求附管理階層核准、財富與資金來源查證及監控安排"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wolfsberg-negative-news",
+      "name": "Wolfsberg negative news screening",
+      "title": "Negative News Screening FAQs",
+      "issuer": "The Wolfsberg Group",
+      "kind": "guidance",
+      "region": "Global",
+      "edition": "2022",
+      "domain": "payments-financial-crime",
+      "url": "https://wolfsberg-group.org/resources/general/118",
+      "locator": "FAQs 9–10, 13–14, 21–22 and 24 · risk, media credibility and alert review",
+      "question": [
+        "Does an adverse media report concern this counterparty, and how much weight should it carry?",
+        "負面新聞指的是這個交易對手嗎？審查時應給予多大權重？"
+      ],
+      "limit": "Industry guidance for financial institutions. An allegation is distinct from a finding. Use lawful, proportionate sources and an approved review process. A search result alone cannot justify a conclusion about misconduct.",
+      "checks": [
+        {
+          "id": "source-quality",
+          "locator": "FAQs 9–10 and 13–14 · coverage, stages of reporting and credibility",
+          "question": [
+            "Has the reviewer checked the original source, corroboration and latest case status, including corrections or dismissal?",
+            "審查人員是否已核對原始來源、佐證及最新案情，包括更正或撤案資訊？"
+          ],
+          "need": [
+            "Dated provenance, independent corroboration where available and the most recent authoritative update on the allegation",
+            "附日期的消息來源、可取得的獨立佐證及針對該指控的最新權威資訊"
+          ]
+        },
+        {
+          "id": "disposition",
+          "locator": "FAQs 21–22 and 24 · alert investigation, materiality and procedures",
+          "question": [
+            "Does the case record explain whether the report concerns this party and why the reviewer closed or escalated the alert?",
+            "個案紀錄是否說明報導是否涉及該交易對手，以及審查人員結案或升級處理的理由？"
+          ],
+          "need": [
+            "Identity comparison, assessment of materiality, reviewer decision and any outstanding question with a follow-up owner",
+            "身分比對、重大性評估、審查決定，以及待釐清事項與後續負責人"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ofac-match-review",
+      "name": "OFAC match review",
+      "title": "Assessing OFAC Name Matches · FAQ 5",
+      "issuer": "US Treasury OFAC",
+      "kind": "guidance",
+      "region": "US",
+      "edition": "Updated 9 September 2026",
+      "domain": "payments-financial-crime",
+      "url": "https://ofac.treasury.gov/faqs/5",
+      "locator": "FAQ 5 · steps 1–4 on alert source, potential matches and escalation",
+      "question": [
+        "Is the name alert a false positive, a potential match or a different sanctions issue?",
+        "同名警示是誤報、可能相符，還是涉及其他制裁問題？"
+      ],
+      "limit": "This guidance concerns OFAC alerts. Confirm US nexus and applicable rules independently. Resolving a name mismatch cannot clear ownership, geographical or other restrictions. An unresolved match needs review before reliance.",
+      "checks": [
+        {
+          "id": "origin",
+          "locator": "FAQ 5 · steps 1 and 2",
+          "question": [
+            "Has the reviewer identified the originating list or programme and distinguished a name alert from other restrictions?",
+            "審查人員是否已確認警示出自哪份名單或制裁計畫，並區分姓名或名稱警示與其他限制？"
+          ],
+          "need": [
+            "Screening timestamp, source list and entry reference, programme and reason for the alert",
+            "篩查時間、來源名單及條目索引、制裁計畫與警示原因"
+          ]
+        },
+        {
+          "id": "identity",
+          "locator": "FAQ 5 · steps 3 and 4",
+          "question": [
+            "Do the full entry and independent identifiers support the reviewer’s decision to dismiss or escalate the possible match?",
+            "完整名單條目與獨立識別資料是否支持審查人員排除疑似相符或升級處理的決定？"
+          ],
+          "need": [
+            "Dated comparison of entity type, names, aliases and available identifiers, with discrepancies, missing evidence and escalation record",
+            "附日期的主體類型、名稱、別名及可用識別資料比對表，含差異、缺件與升級處理紀錄"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "us-doj-third-parties",
+      "name": "DOJ third-party management",
+      "title": "Evaluation of Corporate Compliance Programs · Third Party Management",
+      "issuer": "US Department of Justice, Criminal Division",
+      "kind": "guidance",
+      "region": "US",
+      "edition": "Updated September 2024",
+      "domain": "corporate-governance",
+      "url": "https://www.justice.gov/criminal/criminal-fraud/page/file/937501/dl",
+      "locator": "Section I.E · third-party due diligence, compensation, monitoring and consequences",
+      "question": [
+        "Why does this deal need an intermediary, and what changed since the last review?",
+        "這筆交易為何需要中介人？上次審查後有哪些變化？"
+      ],
+      "limit": "Prosecutorial evaluation guidance. The questions support an internal corruption risk review. The presence of an intermediary or a public official connection alone establishes no offence. Confirm applicable law and decision authority separately.",
+      "checks": [
+        {
+          "id": "commercial-basis",
+          "locator": "Section I.E · Third Party Management and Appropriate Controls",
+          "question": [
+            "Has the sponsor justified using this intermediary and reviewed its qualifications and connections to public officials?",
+            "提案人是否已說明聘用這名中介人的理由，並審查其資格及與公職人員的關係？"
+          ],
+          "need": [
+            "Business rationale, intermediary qualifications, relationship disclosures and review of any conflicts",
+            "商業理由、中介人資格、關係揭露及利益衝突審查紀錄"
+          ]
+        },
+        {
+          "id": "compensation",
+          "locator": "Section I.E · Appropriate Controls",
+          "question": [
+            "Does the requested fee reflect the agreed scope and evidence of services actually delivered?",
+            "請款金額是否符合約定的服務範圍及實際履約證據？"
+          ],
+          "need": [
+            "Contracted deliverables, performance evidence, fee comparison and explanation of unusual payment terms",
+            "合約交付項目、履約證明、費用比對及異常付款條件的說明"
+          ]
+        },
+        {
+          "id": "change",
+          "locator": "Section I.E · Management of Relationships and Real Actions and Consequences",
+          "question": [
+            "Has the owner reassessed the relationship after changes to the intermediary’s role, incentives or risk indicators?",
+            "中介人的角色、獎酬或風險指標變動後，負責人是否已重新評估合作關係？"
+          ],
+          "need": [
+            "Prior review, dated change record, updated due diligence and decision on unresolved concerns before renewal",
+            "前次審查、附日期的異動紀錄、更新後的盡職調查及續約前對未決疑慮的處置決定"
+          ]
+        }
+      ]
+    }
+  ]
+}

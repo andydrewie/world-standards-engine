@@ -30,6 +30,9 @@ Inspect `comparison.changed[0]`. Only `fbi-bec.payment-change` reopens. The prev
 
 查看 `comparison.changed[0]`。只有 `fbi-bec.payment-change` 需要重審，原判斷仍可查閱。撤回使結果待確認，若賣方明確否認，則為條件未滿足。其他受影響項目也須由審查者登錄。兩次結果都不授權匯款。
 
+[Compare a change to the payment instructions themselves](advance.md). In that separate example the reviewer records a revised transaction and WSE reopens the questions that depend on it.<br>
+[比較付款指示本身變更的案例](advance.md)。在另一個範例中，審查者登錄新版交易後，系統會重啟相關查核。
+
 ## Three reviews for one order · 一筆訂單，三種審查
 
 1. **[Counterparty](tasks.md#task-counterparty)** — Verify the contracting entity, signatory and ultimate owners. GLEIF Level 2 identifies accounting parents. Use additional evidence for natural persons who own or control the company. Offshore incorporation alone establishes no misconduct.<br>**交易對手** — 核對簽約法人、簽署人權限與最終實質受益人。GLEIF 第二層資料記載合併報表母公司，辨識持有或控制公司的自然人仍需其他佐證。僅憑境外註冊無法推定違規。

@@ -27,6 +27,7 @@ World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸
 | [兩家供應商](docs/standards/tasks.md#task-dependencies)會同時斷供嗎？ | [NIST SP 1326](docs/standards/software-hardware-supply-chain.md#wse-nist-sp-1326)、ISO/IEC 27036、ISO 22301 |
 | 能[驗收這批硬體](docs/standards/tasks.md#task-hardware)嗎？ | [NIST SP 1800-34](docs/standards/software-hardware-supply-chain.md#wse-nist-sp-1800-34)、TCG、IPC-1782、GS1 EPCIS |
 | [境外交易對手](docs/standards/tasks.md#task-counterparty)更換收款人，可以付款嗎？ | FATF 實質受益人、[跨境出貨](docs/standards/tasks.md#task-trade)、[支付服務許可](docs/standards/tasks.md#task-payments) |
+| [預付貨款](docs/standards/tasks.md#task-advance)後，對方若無法履約怎麼辦？ | [財力與追償](docs/standards/tasks.md#task-credit)、[誠信調查](docs/standards/tasks.md#task-conduct)、[關鍵第三方](docs/standards/tasks.md#task-outsourcing) |
 | 可以[換料](docs/standards/tasks.md#task-material)嗎？ | [Apple 物質規範](research/chain/product.md)、[ISO 9001](docs/standards/product-safety-quality.md)、買方條款 |
 | 可以[採信證書](docs/standards/tasks.md#task-certificate)嗎？ | [ISO/IEC 27001](docs/standards/cybersecurity-ot.md#wse-digital-iso-iec-27001)、[認證範圍](docs/standards/cybersecurity-ot.md#wse-iaf-certsearch-scope)、[UKAS](docs/standards/cybersecurity-ot.md#wse-uk-ukas-certcheck) |
 | 能讓 [AI 代理讀取資料](docs/standards/tasks.md#task-agent)嗎？ | [GDPR](docs/standards/privacy-data.md#wse-eu-gdpr)、[歐盟 AI 法](docs/standards/ai-systems.md#wse-eu-ai-act)、[NIST AI RMF](docs/standards/ai-systems.md#wse-digital-nist-ai-rmf)、[ISO/IEC 42001](docs/standards/ai-systems.md#wse-iso-iec-42001-2023) |
@@ -35,12 +36,14 @@ World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸
 | [英國政府採購](docs/standards/tasks.md#task-tender)有哪些要求？ | [採購條款](docs/standards/contracts-ip-competition.md#wse-uk-procurement-73)、[投標資安要求](docs/standards/cybersecurity-ot.md#wse-uk-ppn-014) |
 | 能[追溯歐盟進口礦產](docs/standards/tasks.md#task-minerals)嗎？ | [衝突礦產規範](docs/standards/materials-circularity.md#wse-eu-conflict-minerals)、供應商紀錄 |
 
+[**供應商改由關係企業收款。**](docs/standards/advance.md) 查看哪些查核須重做，以及為何擔保不能抵銷超額風險。
+
 [**兩家供應商，同一座晶圓廠。**](docs/standards/intent.md) 查出共同依賴。 · [**收款人變更了。**](docs/standards/cross-border.md) 哪一筆佐證要重查？
 
 [20 家企業的模擬問題](docs/standards/sectors.md) · [晶圓廠機台](docs/standards/tasks.md#task-factory) · [製程安全](docs/standards/tasks.md#task-process) · [海運](docs/standards/tasks.md#task-maritime) · [航空](docs/standards/tasks.md#task-aviation) · [電信](docs/standards/tasks.md#task-telecom) · [銀行](docs/standards/tasks.md#task-banking) · [食安](docs/standards/tasks.md#task-food)
 
 <!-- atlas-count -->
-**938 筆資料**，涵蓋標準、法規、買方條款、指引及 18 份 WSE 範本。其中 **325 筆**附有 **667 項佐證問題**，其餘 **613 筆**供查閱。[決策規則](COVERAGE.md)另行統計。
+**955 筆資料**，涵蓋標準、法規、買方條款、指引及 19 份 WSE 範本。其中 **342 筆**附有 **718 項佐證問題**，其餘 **613 筆**供查閱。[決策規則](COVERAGE.md)另行統計。
 <!-- /atlas-count -->
 
 [**瀏覽全部 17 個領域**](docs/standards/README.md) · [搜尋來源](https://andydrewie.github.io/world-standards-engine/standards/?lang=zh-Hant) · [建立審查](docs/standards/usage.md) · [來源資料](catalog/atlas/) · [研究界線](research/atlas/README.md)

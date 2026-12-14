@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（19）](#checks) · [Reference only · 僅供查閱（34）](#references) · [Registered rules · 已登錄規則（0）](#rules)
+[Evidence checks · 可查核來源（23）](#checks) · [Reference only · 僅供查閱（34）](#references) · [Registered rules · 已登錄規則（0）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[Basel DIS10](#wse-basel-dis10) · [Basel LCR20](#wse-basel-lcr20) · [BCBS 239](#wse-bcbs-239) · [EBA payment institutions register](#wse-eu-eba-payment-register) · [EU PSD2](#wse-eu-psd2-permissions) · [FATF beneficial ownership guidance](#wse-fatf-legal-persons) · [FATF legal arrangements guidance](#wse-fatf-legal-arrangements) · [FCA Financial Services Register](#wse-uk-fca-register) · [FBI payment fraud guidance](#wse-fbi-bec) · [FinCEN CDD Rule](#wse-fincen-cdd) · [UK Payment Services Regulations 2017](#wse-uk-psr-payment-services) · [Bribery Act 2010 s.8](#wse-uk-bribery-associates) · [Economic Crime and Corporate Transparency Act 2023 s.201](#wse-uk-eccta-size) · [Economic Crime and Corporate Transparency Act 2023 s.202](#wse-uk-eccta-parent) · [Money Laundering Regulations 2017 reg. 27](#wse-uk-mlr-27) · [Money Laundering Regulations 2017 reg. 28](#wse-uk-mlr-28) · [Money Laundering Regulations 2017 reg. 40](#wse-uk-mlr-40) · [FinCEN · money transmission](#wse-fincen-money-transmitter) · [FinCEN · MSB registration](#wse-fincen-msb-registration)
+[Basel DIS10](#wse-basel-dis10) · [Basel LCR20](#wse-basel-lcr20) · [BCBS 239](#wse-bcbs-239) · [EBA payment institutions register](#wse-eu-eba-payment-register) · [EU PSD2](#wse-eu-psd2-permissions) · [FATF beneficial ownership guidance](#wse-fatf-legal-persons) · [FATF legal arrangements guidance](#wse-fatf-legal-arrangements) · [FATF PEP guidance](#wse-fatf-pep-guidance) · [FCA Financial Services Register](#wse-uk-fca-register) · [FBI payment fraud guidance](#wse-fbi-bec) · [FinCEN CDD Rule](#wse-fincen-cdd) · [Wolfsberg negative news screening](#wse-wolfsberg-negative-news) · [UK Payment Services Regulations 2017](#wse-uk-psr-payment-services) · [Bribery Act 2010 s.8](#wse-uk-bribery-associates) · [Economic Crime and Corporate Transparency Act 2023 s.201](#wse-uk-eccta-size) · [Economic Crime and Corporate Transparency Act 2023 s.202](#wse-uk-eccta-parent) · [Money Laundering Regulations 2017 reg. 27](#wse-uk-mlr-27) · [Money Laundering Regulations 2017 reg. 28](#wse-uk-mlr-28) · [Money Laundering Regulations 2017 reg. 40](#wse-uk-mlr-40) · [OFAC match review](#wse-ofac-match-review) · [FinCEN · money transmission](#wse-fincen-money-transmitter) · [FinCEN · MSB registration](#wse-fincen-msb-registration) · [WSE supplier advance policy](#wse-wse-advance)
 
 </details>
 
@@ -150,6 +150,25 @@ FATF · Guidance / 指引 · Global · 11 March 2024 · Recommendation 25 guidan
 
 </details>
 
+<a name="wse-fatf-pep-guidance"></a>
+
+### [FATF PEP guidance](https://www.fatf-gafi.org/content/dam/fatf-gafi/guidance/Guidance-PEP-Rec12-22.pdf) · Politically Exposed Persons (Recommendations 12 and 22)
+
+**Does the customer or beneficial owner hold a relevant public role, and what review follows?**<br>客戶或實質受益人是否擔任相關重要公職？後續應如何審查？
+
+FATF · Guidance / 指引 · Global · June 2013<br>[`fatf-pep-guidance`](../../catalog/atlas/integrity-risk.json#L48) · Sections III–VI · public functions, identification sources and measures by PEP category
+
+**Limit · 界線** PEP status is a preventive risk factor and establishes no wrongdoing. Check current local definitions, covered activities, data protections and treatment of former officials, family and close associates. Apply measures according to the applicable category and risk.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Has the reviewer corroborated the person’s identity, public function, dates and relevant family or close-associate link?**<br>審查人員是否已交叉核實當事人身分、公職、任期及相關親屬或密切關係？<br>Evidence · 佐證 — Lawfully obtained role and tenure records, ownership or relationship evidence and a documented comparison against the alert<br>依法取得的職務與任期紀錄、所有權或關係證明，以及與警示資料的比對紀錄<br>`fatf-pep-guidance.role` · Sections III.C, IV.A–C and V.A–E · beneficial owners, functions, relationships and identification sources
+
+- **Does the review explain which enhanced measures apply for this PEP category and risk level, and record their completion?**<br>審查紀錄是否說明該重要政治性職務類別及風險等級適用哪些強化措施，並記載辦理結果？<br>Evidence · 佐證 — Local rule and risk assessment, with management approval, wealth and funds checks and monitoring arrangements where required<br>當地規定及風險評估，依適用要求附管理階層核准、財富與資金來源查證及監控安排<br>`fatf-pep-guidance.measures` · Sections III.A–B and VI.A–B · foreign, domestic and international organisation PEPs
+
+</details>
+
 <a name="wse-uk-fca-register"></a>
 
 ### [FCA Financial Services Register](https://www.fca.org.uk/firms/financial-services-register) · Financial Services Register
@@ -202,6 +221,25 @@ FinCEN · Law / 法規 · US · Final rule and 2026 exceptive relief<br>[`fincen
 <summary>Evidence checks · 佐證查核（1）</summary>
 
 - **Is the purpose of the customer relationship documented for risk profiling?**<br>是否為建立風險概況而記錄客戶往來目的？<br>Evidence · 佐證 — Obtain the account purpose record used for the customer risk profile.<br>取得建立客戶風險概況所用的帳戶用途紀錄。<br>`fincen-cdd.customer-purpose` · CDD Final Rule, four core requirements, third item
+
+</details>
+
+<a name="wse-wolfsberg-negative-news"></a>
+
+### [Wolfsberg negative news screening](https://wolfsberg-group.org/resources/general/118) · Negative News Screening FAQs
+
+**Does an adverse media report concern this counterparty, and how much weight should it carry?**<br>負面新聞指的是這個交易對手嗎？審查時應給予多大權重？
+
+The Wolfsberg Group · Guidance / 指引 · Global · 2022<br>[`wolfsberg-negative-news`](../../catalog/atlas/integrity-risk.json#L91) · FAQs 9–10, 13–14, 21–22 and 24 · risk, media credibility and alert review
+
+**Limit · 界線** Industry guidance for financial institutions. An allegation is distinct from a finding. Use lawful, proportionate sources and an approved review process. A search result alone cannot justify a conclusion about misconduct.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Has the reviewer checked the original source, corroboration and latest case status, including corrections or dismissal?**<br>審查人員是否已核對原始來源、佐證及最新案情，包括更正或撤案資訊？<br>Evidence · 佐證 — Dated provenance, independent corroboration where available and the most recent authoritative update on the allegation<br>附日期的消息來源、可取得的獨立佐證及針對該指控的最新權威資訊<br>`wolfsberg-negative-news.source-quality` · FAQs 9–10 and 13–14 · coverage, stages of reporting and credibility
+
+- **Does the case record explain whether the report concerns this party and why the reviewer closed or escalated the alert?**<br>個案紀錄是否說明報導是否涉及該交易對手，以及審查人員結案或升級處理的理由？<br>Evidence · 佐證 — Identity comparison, assessment of materiality, reviewer decision and any outstanding question with a follow-up owner<br>身分比對、重大性評估、審查決定，以及待釐清事項與後續負責人<br>`wolfsberg-negative-news.disposition` · FAQs 21–22 and 24 · alert investigation, materiality and procedures
 
 </details>
 
@@ -332,6 +370,25 @@ UK legislation · Law / 法規 · UK · SI 2017/692 · provision observed 14 Dec
 
 </details>
 
+<a name="wse-ofac-match-review"></a>
+
+### [OFAC match review](https://ofac.treasury.gov/faqs/5) · Assessing OFAC Name Matches · FAQ 5
+
+**Is the name alert a false positive, a potential match or a different sanctions issue?**<br>同名警示是誤報、可能相符，還是涉及其他制裁問題？
+
+US Treasury OFAC · Guidance / 指引 · US · Updated 9 September 2026<br>[`ofac-match-review`](../../catalog/atlas/integrity-risk.json#L134) · FAQ 5 · steps 1–4 on alert source, potential matches and escalation
+
+**Limit · 界線** This guidance concerns OFAC alerts. Confirm US nexus and applicable rules independently. Resolving a name mismatch cannot clear ownership, geographical or other restrictions. An unresolved match needs review before reliance.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Has the reviewer identified the originating list or programme and distinguished a name alert from other restrictions?**<br>審查人員是否已確認警示出自哪份名單或制裁計畫，並區分姓名或名稱警示與其他限制？<br>Evidence · 佐證 — Screening timestamp, source list and entry reference, programme and reason for the alert<br>篩查時間、來源名單及條目索引、制裁計畫與警示原因<br>`ofac-match-review.origin` · FAQ 5 · steps 1 and 2
+
+- **Do the full entry and independent identifiers support the reviewer’s decision to dismiss or escalate the possible match?**<br>完整名單條目與獨立識別資料是否支持審查人員排除疑似相符或升級處理的決定？<br>Evidence · 佐證 — Dated comparison of entity type, names, aliases and available identifiers, with discrepancies, missing evidence and escalation record<br>附日期的主體類型、名稱、別名及可用識別資料比對表，含差異、缺件與升級處理紀錄<br>`ofac-match-review.identity` · FAQ 5 · steps 3 and 4
+
+</details>
+
 <a name="wse-fincen-money-transmitter"></a>
 
 ### [FinCEN · money transmission](https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1010/subpart-A/section-1010.100) · 31 CFR § 1010.100 · General definitions
@@ -371,6 +428,45 @@ US Treasury · Financial Crimes Enforcement Network · Law / 法規 · US · 31 
 - **Can the provider substantiate its authority to offer this service in each relevant state?**<br>業者能否證明其有權在各相關州提供這項服務？<br>Evidence · 佐證 — Obtain the applicable state rule and a dated regulator record covering this entity and activity, or a documented basis for exemption. A FinCEN filing alone leaves this question open.<br>取得各州適用規定，以及涵蓋該法人及業務且註明日期的州主管機關紀錄，或提供豁免依據。僅有 FinCEN 登記時仍列為待查。<br>`fincen-msb-registration.state-authority` · 31 CFR § 1022.380(a)(1) · separate state licensing question raised by WSE
 
 - **Has the foreign MSB documented its US service-of-process agent and US location for registration records?**<br>境外貨幣服務業者是否已記錄美國境內的法律文書送達代理人及登記資料保管地點？<br>Evidence · 佐證 — Reference the designation and acceptance by a US resident and the record identifying the US storage location. Keep personal addresses in the controlled source file.<br>引用美國居民獲指定並同意受任的文件，以及美國境內資料保管地點的紀錄。個人地址僅保留在受控的原始檔案。<br>`fincen-msb-registration.foreign-provider` · 31 CFR § 1022.380(a)(2) and (b)(1)(iii)
+
+</details>
+
+<a name="wse-wse-advance"></a>
+
+### [WSE supplier advance policy](advance-policy.md) · Supplier advances · 供應商預付款
+
+**What could prevent recovery of this advance if the supplier fails?**<br>若供應商無法履約，哪些因素可能使預付款無法收回？
+
+WSE · Policy / 政策 · Illustrative · WSE v1.0 · 14 December 2026<br>[`wse-advance`](../../catalog/atlas/advance.json#L5) · A01–A12 · Buyer review before prepayment
+
+**Limit · 界線** Illustrative policy. Choose the advance profile for binding to named parties, change history, expiry and gross exposure checks. No payment authority, registry search or legal determination.
+
+<details>
+<summary>Evidence checks · 佐證查核（12）</summary>
+
+- **Do the supplier’s registration, contracting name and signing authority match?**<br>供應商的登記、簽約名稱與簽署權限相符嗎？<br>Evidence · 佐證 — Match the legal entity and signing delegation to the executed contract and current register.<br>對照合約、最新登記及簽署授權。<br>`wse-advance.identity` · A01 · identity
+
+- **Can the reviewer trace control to the relevant owners and explain any gaps?**<br>能追溯到實際控制者並釐清持有鏈的缺口嗎？<br>Evidence · 佐證 — Corroborate ownership, control rights and any trust or nominee relationships independently.<br>以獨立資料核對持股、控制權及信託或代持關係。<br>`wse-advance.ownership` · A02 · ownership
+
+- **Have relevant restrictions and potential matches been resolved for all parties and routes?**<br>是否已釐清各方及路徑涉及的限制與疑似命中紀錄？<br>Evidence · 佐證 — Record governing regimes, dated screening, ownership analysis, identity resolution and permissions for this route.<br>列出適用制度、篩查日期、持有分析、身分釐清結果及路徑許可。<br>`wse-advance.restrictions` · A03 · restrictions
+
+- **Have conflicts, agents, integrity concerns and allegations received a documented disposition?**<br>利益衝突、代理人、誠信疑慮與指控是否都有處理紀錄？<br>Evidence · 佐證 — Review fees, conflicts, credible adverse reports, public roles, debarments and the response to any match. Distinguish allegations from findings.<br>審查報酬、利益衝突、可信負面報導、公職、停權及命中處理，區分指控與已確認事實。<br>`wse-advance.conduct` · A04 · conduct
+
+- **Can the contracting entity finance and deliver this order under the proposed terms?**<br>簽約法人能依擬議條款籌資並履行訂單嗎？<br>Evidence · 佐證 — Review current accounts, payment history, cash needs, insolvency indicators and performance under stress.<br>查閱近期財報、付款紀錄、現金需求、償債警訊及壓力情境履約能力。<br>`wse-advance.capacity` · A05 · capacity
+
+- **Can we maintain service, protect data and replace the supplier if delivery stops?**<br>若供應中斷，能否維持服務、保護資料並更換供應商？<br>Evidence · 佐證 — Check critical subcontractors, working alternatives, incident handling, data access and a tested exit plan.<br>查核關鍵分包商、可用替代方案、事件處理、資料存取及已測試的退場計畫。<br>`wse-advance.operations` · A06 · operations
+
+- **Is the existing balance complete for the chosen group and consistent with the limit?**<br>既有餘額是否涵蓋指定集團並與限額範圍一致？<br>Evidence · 佐證 — Reconcile connected entities and outstanding advances to one dated ledger, currency, unit and approved gross limit.<br>核對關係企業及未結清預付款，確認同日帳冊、幣別、單位與核定總額上限。<br>`wse-advance.exposure` · A07 · exposure
+
+- **If delivery fails, can we enforce the agreed recovery terms against the named parties?**<br>交付失敗時，能否向指定當事人執行約定的追償條款？<br>Evidence · 佐證 — Obtain legal review of refund rights, forum, enforcement, deadlines and any guarantee’s signature, scope and guarantor capacity.<br>請法務審查退款權、管轄、執行、期限及保證的簽署、範圍與保證人能力。<br>`wse-advance.recourse` · A08 · recourse
+
+- **Is the payment route permitted for the service, parties, markets and date?**<br>付款路徑在該服務、交易各方、市場及日期下是否獲准？<br>Evidence · 佐證 — Document the provider’s role, relevant permissions, licence limits and any exclusion under the applicable regimes.<br>記錄支付服務商角色、相關許可、執照限制及適用制度下的排除情形。<br>`wse-advance.provider` · A09 · provider
+
+- **Has the beneficiary’s account and this instruction been confirmed through a trusted independent channel?**<br>是否已透過獨立可信管道確認收款帳戶與本次指示？<br>Evidence · 佐證 — Check account ownership and verify the exact instruction with a known contact outside the change request.<br>核對帳戶歸屬，透過變更請求以外的既有聯絡管道確認本次指示。<br>`wse-advance.account` · A10 · account
+
+- **Will paying this beneficiary settle the buyer’s obligation to the seller?**<br>付款給此收款人能清償買方對賣方的債務嗎？<br>Evidence · 佐證 — Check the contract and obtain evidence of any assignment or collection authority, including protection against a second demand.<br>核對合約並取得債權讓與或代收授權等佐證，確認可避免重複求償。<br>`wse-advance.discharge` · A11 · discharge
+
+- **Do the amount, purpose and proposed payment have the required internal review?**<br>金額、用途及擬議付款是否已完成必要的內部審查？<br>Evidence · 佐證 — Check delegated limits and independent review of the current terms by someone other than the requester. Refer separately for release.<br>核對授權限額，確認由申請人以外的人員獨立覆核最新條款。付款另行核准。<br>`wse-advance.authority` · A12 · authority
 
 </details>
 

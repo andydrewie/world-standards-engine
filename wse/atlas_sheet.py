@@ -1,6 +1,7 @@
 """A blank, scoped reviewer worksheet. Never infer evidence from cell labels."""
 
 import csv
+import json
 from pathlib import Path
 
 from .atlas import assertion_binding, review_checks, require, validate
@@ -11,6 +12,8 @@ FIXED = ("Source", "Kind", "Key", "Lane", "Question", "Evidence", "Locator", "Ed
 ORIGINAL = ("State", "Recorded", "Reviewer", "Reference")
 INPUTS = ORIGINAL + ("EvidenceEntity", "EvidenceSite", "EvidencePeriod")
 HEADERS = INPUTS + FIXED
+ADVANCE_INPUTS = INPUTS + ("ValidThrough",)
+ADVANCE_HEADERS = ADVANCE_INPUTS + FIXED + ("AdvanceSnapshot",)
 
 
 def safe(value):
@@ -24,6 +27,9 @@ def rows(packet, directory, zh, legacy=False):
     # reassign a mismatched document to the target through the legacy reader.
     stamp = digest(canonical(packet if legacy else ["worksheet/2", packet]))
     ctx = packet["context"]
+    extra = []
+    if "advances" in ctx:
+        extra = [json.dumps(ctx["advances"][-1], ensure_ascii=False, sort_keys=True)]
     for key, question in review_checks(sources).items():
         src = sources[key.partition(".")[0]]
         base = [src["name"], src["kind"], key]
@@ -38,7 +44,7 @@ def rows(packet, directory, zh, legacy=False):
                 q, need = scope[zh] + " " + q, rationale[zh]
             yield list(map(safe, [*base, lane, q, need, question["locator"], src["edition"],
                                   src["url"], ctx["proposal"], ctx["entity"], ctx["site"], ctx["period"],
-                                  "Decision / " + ctx["actionDate"], stamp]))
+                                  "Decision / " + ctx["actionDate"], stamp, *extra]))
 
 
 def worksheet(packet, directory, language, output):
@@ -46,9 +52,10 @@ def worksheet(packet, directory, language, output):
     require(items, "Reference-only selection. Review source locators manually.")
     with Path(output).open("x", encoding="utf-8-sig", newline="") as stream:
         writer = csv.writer(stream)
-        writer.writerow(HEADERS)
+        advance = "advances" in packet["context"]
+        writer.writerow(ADVANCE_HEADERS if advance else HEADERS)
         for row in items:
-            writer.writerow([""] * len(INPUTS) + row)
+            writer.writerow([""] * len(ADVANCE_INPUTS if advance else INPUTS) + row)
     return {"file": str(output), "rows": len(items), "manual": [
         s["id"] for s in packet["sources"] if not directory[s["id"]].get("checks")]}
 
@@ -57,13 +64,15 @@ def apply_sheet(packet, directory, path):
     with Path(path).open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.reader(stream, strict=True)
         header = tuple(next(reader, []))
-        require(header in (HEADERS, ORIGINAL + FIXED), "Worksheet headers changed")
+        allowed = (ADVANCE_HEADERS,) if "advances" in packet["context"] else (HEADERS, ORIGINAL + FIXED)
+        require(header in allowed, "Worksheet headers changed")
         return _apply_rows(packet, directory, reader, header)
 
 
 def _apply_rows(packet, directory, reader, header):
-    legacy = header != HEADERS
-    offset = len(ORIGINAL if legacy else INPUTS)
+    legacy = header == ORIGINAL + FIXED
+    advance = header == ADVANCE_HEADERS
+    offset = len(ADVANCE_INPUTS if advance else ORIGINAL if legacy else INPUTS)
     by_language = []
     for zh in (False, True):
         by_language.append({(r[2], r[3]): r for r in rows(packet, directory, zh, legacy)})
@@ -79,13 +88,19 @@ def _apply_rows(packet, directory, reader, header):
                 f"Row {i} changed or belongs to a different packet. Start with a fresh sheet.")
         if any(row[:offset]):
             state, recorded, reviewer, ref = row[:len(ORIGINAL)]
-            entity, site, period = [""] * 3 if legacy else row[len(ORIGINAL):offset]
+            entity, site, period = [""] * 3 if legacy else row[len(ORIGINAL):len(INPUTS)]
+            extra = {}
+            if advance:
+                require(recorded >= packet["context"]["advances"][-1]["recordedOn"],
+                        "Review predates the latest advance")
+                if row[len(INPUTS)]:
+                    extra["validThrough"] = row[len(INPUTS)]
             source = directory[key.partition(".")[0]]
             context = assertion_binding(packet["context"], source, key, lane,
                                         evidence_entity=entity or None,
                                         evidence_site=site or None, evidence_period=period or None)
             additions.append(dict(key=key, lane=lane, state=state, recorded=recorded,
-                                  reviewer=reviewer, ref=ref, **context))
+                                  reviewer=reviewer, ref=ref, **context, **extra))
     require(seen == expected and additions, "Restore missing rows or enter at least one complete record")
     result = {**packet, "records": [*packet["records"], *additions]}
     validate(result, directory)

@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（18）](#checks) · [Reference only · 僅供查閱（33）](#references) · [Registered rules · 已登錄規則（2）](#rules)
+[Evidence checks · 可查核來源（19）](#checks) · [Reference only · 僅供查閱（33）](#references) · [Registered rules · 已登錄規則（2）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[EU transfer SCCs](#wse-eu-transfer-scc) · [GDPR](#wse-eu-gdpr) · [GRI 418](#wse-gri-418) · [HIPAA Security Rule](#wse-digital-us-hipaa-security) · [India DPDP Act](#wse-digital-in-dpdp) · [Taiwan PDPA](#wse-digital-tw-pdpa) · [China PIPL](#wse-digital-cn-pipl) · [Philippines DPA](#wse-digital-ph-dpa) · [Kenya Data Protection Act](#wse-digital-ke-dpa) · [PIPEDA](#wse-digital-ca-pipeda) · [UK GDPR](#wse-digital-uk-gdpr) · [UK GDPR Art. 28](#wse-uk-gdpr-28) · [UK GDPR Art. 30](#wse-uk-gdpr-30) · [UK GDPR Art. 33](#wse-uk-gdpr-33) · [UK GDPR Art. 35](#wse-uk-gdpr-35) · [UK GDPR Art. 44A](#wse-uk-gdpr-44a) · [UK GDPR Art. 46](#wse-uk-gdpr-46) · [Internal policy P10](#wse-wse-agent-access)
+[EU transfer SCCs](#wse-eu-transfer-scc) · [EDPB Guidelines 07/2020](#wse-edpb-processor-guidelines) · [GDPR](#wse-eu-gdpr) · [GRI 418](#wse-gri-418) · [HIPAA Security Rule](#wse-digital-us-hipaa-security) · [India DPDP Act](#wse-digital-in-dpdp) · [Taiwan PDPA](#wse-digital-tw-pdpa) · [China PIPL](#wse-digital-cn-pipl) · [Philippines DPA](#wse-digital-ph-dpa) · [Kenya Data Protection Act](#wse-digital-ke-dpa) · [PIPEDA](#wse-digital-ca-pipeda) · [UK GDPR](#wse-digital-uk-gdpr) · [UK GDPR Art. 28](#wse-uk-gdpr-28) · [UK GDPR Art. 30](#wse-uk-gdpr-30) · [UK GDPR Art. 33](#wse-uk-gdpr-33) · [UK GDPR Art. 35](#wse-uk-gdpr-35) · [UK GDPR Art. 44A](#wse-uk-gdpr-44a) · [UK GDPR Art. 46](#wse-uk-gdpr-46) · [Internal policy P10](#wse-wse-agent-access)
 
 </details>
 
@@ -35,6 +35,27 @@ European Commission · Law / 法規 · EU · Implementing Decision (EU) 2021/914
 <summary>Evidence checks · 佐證查核（1）</summary>
 
 - **Is the parties’ assessment of destination laws and practices documented?**<br>雙方是否已記錄目的地法令與實務的評估？<br>Evidence · 佐證 — Provide the Clause 14 assessment tied to the recipient and destination.<br>提供符合該接收方及目的地情境的第 14 條評估。<br>`eu-transfer-scc.transfer-evaluation` · Annex, Clause 14(d)
+
+</details>
+
+<a name="wse-edpb-processor-guidelines"></a>
+
+### [EDPB Guidelines 07/2020](https://www.edpb.europa.eu/system/files/documents/2023-10/EDPB_guidelines_202007_controllerprocessor_final_en.pdf) · Guidelines 07/2020 on the concepts of controller and processor in the GDPR
+
+**What happens to personal data if the processor changes subcontractors or the contract ends?**<br>資料處理者更換次處理者或契約終止時，個人資料會如何處理？
+
+European Data Protection Board · Guidance / 指引 · EU · Version 2.1 · adopted 7 July 2021 · corrections 20 September 2022<br>[`edpb-processor-guidelines`](../../catalog/atlas/partners.json#L127) · Part II · paragraphs 125–129, 139–142 · pp. 37–38, 40
+
+**Limit · 界線** Interpretive guidance on controller and processor roles under the EU GDPR. Establish territorial scope and the actual roles first. Review the legal basis and international transfer conditions independently. Approval of a subprocessor cannot settle those questions.
+
+<details>
+<summary>Evidence checks · 佐證查核（3）</summary>
+
+- **Do the agreed security measures address this processing activity and its risks?**<br>雙方議定的安全措施是否涵蓋本次資料處理活動及其風險？<br>Evidence · 佐證 — Link the controller’s risk assessment to the measures approved in the agreement or its security annex for the affected data and service.<br>將資料控制者的風險評估，連結至契約或安全附件中針對相關資料及服務核准的措施。<br>`edpb-processor-guidelines.security-terms` · Part II · paragraphs 125–127 · security measures
+
+- **Does the controller’s written authorization cover this subprocessor change?**<br>資料控制者的書面授權是否涵蓋本次次處理者變更？<br>Evidence · 佐證 — Check specific approval or, for general authorization, active notice and an opportunity to object. Verify that equivalent data protection duties reach the subprocessor.<br>查驗個別核准。若採一般授權，請查明是否主動通知並提供提出異議的機會，再核對次處理者是否承擔同等的資料保護義務。<br>`edpb-processor-guidelines.subprocessor` · Part II · paragraphs 128–129 · written authorisation and downstream terms
+
+- **Does the exit record reflect the controller’s choice of return or deletion?**<br>服務終止紀錄是否反映資料控制者選擇返還或刪除資料的指示？<br>Evidence · 佐證 — Match the final instruction to return or deletion evidence. Account for remaining copies and identify any EU or Member State law requiring retention.<br>比對最終指示與返還或刪除的佐證。清查殘存副本，並指出要求繼續保存的歐盟法或會員國法律依據。<br>`edpb-processor-guidelines.data-exit` · Part II · paragraphs 139–142 · return, deletion and retained copies
 
 </details>
 

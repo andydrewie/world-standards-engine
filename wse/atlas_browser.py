@@ -38,8 +38,39 @@ TASKS = {
         "question": ["Which entity is signing, who owns or controls it, and who may act on its behalf?",
                      "簽約的是哪個法人？誰持有或控制它？誰有權代表它？"],
         "ids": ["gleif-level-1", "gleif-level-2", "fatf-legal-persons", "fatf-legal-arrangements",
-                "uk-companies-act-43", "uk-mlr-27", "uk-mlr-28", "ofac-50-percent",
+                "uk-companies-act-43", "uk-mlr-27", "uk-mlr-28", "ofac-match-review",
+                "fatf-pep-guidance", "world-bank-debarment", "wolfsberg-negative-news",
+                "us-doj-third-parties", "uk-supplier-standing", "fsb-third-party-toolkit",
+                "ofac-50-percent",
                 "ofac-indirect-ownership", "ofac-sanctions-lists", "unsc-consolidated"],
+    },
+    "advance": {
+        "label": ["Decide on a supplier advance", "審查供應商預付款"],
+        "question": ["If the supplier fails tomorrow, who owes us the money and how much is exposed?",
+                     "如果供應商明天無法履約，誰應負責還款？有多少款項面臨風險？"],
+        "ids": ["wse-advance", "uk-supplier-standing", "uk-guarantee-writing", "fbi-bec",
+                "wse-budget-authority", "wse-funding-availability"],
+    },
+    "credit": {
+        "label": ["Check financial capacity and recovery", "評估財力與追償"],
+        "question": ["Can this entity perform, and could we enforce a guarantee or replace the order if it fails?",
+                     "交易法人能履約嗎？若無法履約，能否執行保證或向其他供應商採購？"],
+        "ids": ["uk-supplier-standing", "uk-guarantee-writing", "bcbs-counterparty-risk",
+                "occ-concentration", "wa-ucc-assurance", "wa-ucc-cover", "gleif-level-2"],
+    },
+    "conduct": {
+        "label": ["Investigate a possible match", "調查疑似命中紀錄"],
+        "question": ["Is it the same person or firm, how reliable is the report and what action is justified?",
+                     "是同一個人或公司嗎？消息可信嗎？依據足以採取哪些行動？"],
+        "ids": ["ofac-match-review", "world-bank-debarment", "fatf-pep-guidance",
+                "wolfsberg-negative-news", "us-doj-third-parties", "uk-bribery-associates"],
+    },
+    "outsourcing": {
+        "label": ["Review critical third parties", "審查關鍵第三方"],
+        "question": ["What happens to our operations, people and data if a subcontractor stops performing?",
+                     "若分包商無法履約，營運、人員及資料會受到哪些影響？"],
+        "ids": ["us-bank-third-party-guide", "fsb-third-party-toolkit", "edpb-processor-guidelines",
+                "occ-provider-incident", "ilo-fair-recruitment", "nist-sp-1326", "iso-22301-2019"],
     },
     "trade": {
         "label": ["Review a cross-border shipment", "審查跨境出貨"],
@@ -167,6 +198,7 @@ def render_browser():
                 f"Invalid source list for task {key}")
     data = {
         "tasks": TASKS,
+        "advanceExample": load(ROOT / "research/atlas/advance-example.json"),
         "snapshot": SNAPSHOT,
         "sources": list(sources.values()),
         "domains": {d["id"]: [d["name"], ZH[d["id"]]]

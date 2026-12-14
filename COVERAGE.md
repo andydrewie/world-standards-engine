@@ -8,6 +8,8 @@ The new review uses the evidence resolver and the generic condition evaluator. A
 
 An [optional mandate](docs/standards/intent.md) records purpose, values, preferences and delegated authority as sponsor input. Python groups identical declared resource IDs across suppliers. The eight sections of the local source brief summarize those declarations and the existing findings. WSE cannot discover hidden suppliers, establish physical authenticity, verify firmware or grant authority through this review.
 
+The optional [supplier advance policy](docs/standards/advance.md) binds a dated history to 12 questions. Python projects the declared dependencies, treats expired support as unknown and compares gross exposure with a single-currency limit. Lean evaluates the supplied assertions. The buyer policy can hold a disputed payment even when a condition is unresolved. It cannot verify a bank account, predict default or establish enforceability.
+
 ## Review a proposed commitment
 
 [Local decisions](docs/DECISION.md) check equipment, third-party design inputs, trial extensions and [a manufacturing supplier’s clean electricity claim](research/decision/apple/README.md). Thirteen questions use reviewed assertions. One additional comparison tests the reported electricity balance. Python maps records, compares quantities and computes bid and prevention sensitivities. Lean resolves the evidence and evaluates the selected gates. No award, publication permission or price premium follows.

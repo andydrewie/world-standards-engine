@@ -1,0 +1,127 @@
+{
+  "version": "wse-source-receipts/1",
+  "observed": "2026-12-14",
+  "method": "HTTPS GET with certificate verification and redirects. SHA-256 covers each received body. Handbook and guideline locators use printed pages or numbered paragraphs. Separate publication pages support applicability and edition.",
+  "rights": [
+    "WSE supplies original questions and evidence prompts. No source texts bundled. UK public sector information used under the Open Government Licence v3.0 where applicable.",
+    "Basel Committee on Banking Supervision, Guidelines for counterparty credit risk management, December 2024. Copyright Bank for International Settlements 2024."
+  ],
+  "observations": [
+    {
+      "url": "https://www.gov.uk/government/publications/the-sourcing-and-consultancy-playbooks/assessing-and-monitoring-the-economic-and-financial-standing-of-suppliers-guidance-note-html--2",
+      "status": 200,
+      "bytes": 366786,
+      "sha256": "8f55975d3edb0c01a464e93be275b4a4e36a1676d739dd21bbc7172b556ac030",
+      "retrieved": "2026-12-14T07:09:54+00:00",
+      "type": "text/html; charset=utf-8",
+      "effective": "https://www.gov.uk/government/publications/the-sourcing-and-consultancy-playbooks/assessing-and-monitoring-the-economic-and-financial-standing-of-suppliers-guidance-note-html--2",
+      "sourceIds": [
+        "uk-supplier-standing"
+      ],
+      "basis": "Government guidance on supplier financial capacity, guarantees, monitoring and access to liquidity.",
+      "edition": "GOV.UK guidance note · updated 5 November 2026",
+      "locator": "Sections 1.1–1.2, 2.6, 2.8, 3.3 and 4.1–4.4"
+    },
+    {
+      "url": "https://www.bis.org/publications/202412-guidelines-final-guidelines-counterparty-credit-risk-management.pdf",
+      "status": 200,
+      "bytes": 366426,
+      "sha256": "862fda0d385828d6807e3f9570db218c85565debaf7137bf9debefbc2aee9d9b",
+      "retrieved": "2026-12-14T07:10:45+00:00",
+      "type": "application/pdf",
+      "effective": "https://www.bis.org/publications/202412-guidelines-final-guidelines-counterparty-credit-risk-management.pdf",
+      "sourceIds": [
+        "bcbs-counterparty-risk"
+      ],
+      "basis": "BCBS guidelines PDF, especially paragraphs 36–39 and 68–69 on guarantees and exposure limits.",
+      "edition": "December 2024",
+      "locator": "Sections 2, 4 and 5 · scope, credit risk mitigation and exposure measurement"
+    },
+    {
+      "url": "https://www.bis.org/publications/202412-guidelines-final-guidelines-counterparty-credit-risk-management",
+      "status": 200,
+      "bytes": 133955,
+      "sha256": "86a4f31833ea1ea4fc10b6b249ba66985e8251c8bc02fff2c7c29fc48c738d58",
+      "retrieved": "2026-12-14T07:09:54+00:00",
+      "type": "text/html; charset=utf-8",
+      "effective": "https://www.bis.org/publications/202412-guidelines-final-guidelines-counterparty-credit-risk-management",
+      "sourceIds": [
+        "bcbs-counterparty-risk"
+      ],
+      "basis": "BCBS publication overview, 11 December 2024, scope and publication date."
+    },
+    {
+      "url": "https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/concentrations-of-credit/pub-ch-concentrations.pdf",
+      "status": 200,
+      "bytes": 4379245,
+      "sha256": "697fda095ed418bcdfb592c6c3b62da701398a33455bbde52f01d224d3b12e44",
+      "retrieved": "2026-12-14T07:10:45+00:00",
+      "type": "application/pdf",
+      "effective": "https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/concentrations-of-credit/pub-ch-concentrations.pdf",
+      "sourceIds": [
+        "occ-concentration"
+      ],
+      "basis": "OCC handbook PDF, pages 5, 10–11 and 23 on common risk factors, concentration limits and review.",
+      "edition": "Version 3.0 · September 2026",
+      "locator": "Credit risk and concentration management · pages 5, 10–11 and 23"
+    },
+    {
+      "url": "https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/concentrations-of-credit/index-concentrations-of-credit.html",
+      "status": 200,
+      "bytes": 58725,
+      "sha256": "13f7cdf88322324f071f45b14f43c2062864a991c38629e4c4558331d22464a3",
+      "retrieved": "2026-12-14T07:09:25+00:00",
+      "type": "text/html",
+      "effective": "https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/concentrations-of-credit/index-concentrations-of-credit.html",
+      "sourceIds": [
+        "occ-concentration"
+      ],
+      "basis": "OCC handbook overview, version, date and applicability."
+    },
+    {
+      "url": "https://www.legislation.gov.uk/aep/Cha2/29/3/section/IV",
+      "status": 200,
+      "bytes": 31440,
+      "sha256": "d5d495c419d81a22c865c7b1be3427963d2e32fcac2ecd9a8908bd4556c4a1c0",
+      "retrieved": "2026-12-14T07:09:24+00:00",
+      "type": "text/html;charset=utf-8",
+      "effective": "https://www.legislation.gov.uk/aep/Cha2/29/3/section/IV",
+      "sourceIds": [
+        "uk-guarantee-writing"
+      ],
+      "basis": "Revised legislation, operative text on written evidence and signature, with statutory modification note C1.",
+      "edition": "1677 c. 3 · revised provision observed 2026-12-14",
+      "locator": "Section IV · operative text and modification C1, England and Wales"
+    },
+    {
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=62A.2-609",
+      "status": 200,
+      "bytes": 109239,
+      "sha256": "0e87737ac91bdb053a520551407a94f31c88c6a67e74e87d158ddd33bcafd992",
+      "retrieved": "2026-12-14T07:09:24+00:00",
+      "type": "text/html; charset=utf-8",
+      "effective": "https://app.leg.wa.gov/RCW/default.aspx?cite=62A.2-609",
+      "sourceIds": [
+        "wa-ucc-assurance"
+      ],
+      "basis": "Washington State enacted text on grounds for a demand, merchant standards and the time for adequate assurance.",
+      "edition": "RCW 62A.2-609 · observed 2026-12-14",
+      "locator": "RCW 62A.2-609(1)–(4) · sales of goods"
+    },
+    {
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=62A.2-712",
+      "status": 200,
+      "bytes": 107885,
+      "sha256": "be466f0ff5124504ce13668a8e0755eb2e72e3aaf6363c964f6f46405e9e4a26",
+      "retrieved": "2026-12-14T07:09:24+00:00",
+      "type": "text/html; charset=utf-8",
+      "effective": "https://app.leg.wa.gov/RCW/default.aspx?cite=62A.2-712",
+      "sourceIds": [
+        "wa-ucc-cover"
+      ],
+      "basis": "Washington State enacted text on substitute purchases, the damages calculation and other remedies.",
+      "edition": "RCW 62A.2-712 · observed 2026-12-14",
+      "locator": "RCW 62A.2-712(1)–(3) · cover and damages"
+    }
+  ]
+}

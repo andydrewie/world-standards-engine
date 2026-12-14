@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（15）](#checks) · [Reference only · 僅供查閱（23）](#references) · [Registered rules · 已登錄規則（3）](#rules)
+[Evidence checks · 可查核來源（16）](#checks) · [Reference only · 僅供查閱（23）](#references) · [Registered rules · 已登錄規則（3）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[Modern Slavery Act 2018](#wse-au-modern-slavery) · [CSDDD / CS3D](#wse-eu-csddd) · [Forced Labour Regulation](#wse-eu-forced-labour) · [GRI 403](#wse-gri-403) · [GRI 409](#wse-gri-409) · [GRI 414](#wse-gri-414) · [ILO Declaration](#wse-ilo-declaration) · [Canada Supply Chains Act guidance](#wse-ca-supply-chains) · [RBA Code of Conduct](#wse-rba-code-8) · [SEMI S8](#wse-semi-s8) · [TSMC Supplier Sustainability Standards](#wse-tsmc-supplier-standards) · [Equality Act 2010 s.40A](#wse-uk-harassment-prevention) · [Modern Slavery Act 2015](#wse-uk-modern-slavery) · [Internal policy P06](#wse-wse-shift-coverage) · [Preference C04](#wse-wse-distribution-of-harm)
+[Modern Slavery Act 2018](#wse-au-modern-slavery) · [CSDDD / CS3D](#wse-eu-csddd) · [Forced Labour Regulation](#wse-eu-forced-labour) · [GRI 403](#wse-gri-403) · [GRI 409](#wse-gri-409) · [GRI 414](#wse-gri-414) · [ILO Declaration](#wse-ilo-declaration) · [ILO fair recruitment guidance](#wse-ilo-fair-recruitment) · [Canada Supply Chains Act guidance](#wse-ca-supply-chains) · [RBA Code of Conduct](#wse-rba-code-8) · [SEMI S8](#wse-semi-s8) · [TSMC Supplier Sustainability Standards](#wse-tsmc-supplier-standards) · [Equality Act 2010 s.40A](#wse-uk-harassment-prevention) · [Modern Slavery Act 2015](#wse-uk-modern-slavery) · [Internal policy P06](#wse-wse-shift-coverage) · [Preference C04](#wse-wse-distribution-of-harm)
 
 </details>
 
@@ -161,6 +161,27 @@ ILO · Framework / 架構 · Global · 1998, amended 2022<br>[`ilo-declaration`]
 - **Is equal treatment in recruitment assessed for this hiring process?**<br>是否已評估本次招募的平等待遇？<br>Evidence · 佐證 — Obtain the recruitment review for the job and location in scope.<br>取得本次職缺及工作地點的招募審查資料。<br>`ilo-declaration.discrimination` · Elimination of discrimination in employment and occupation
 
 - **Does the site hazard assessment cover the proposed shift?**<br>廠區危害評估是否涵蓋擬議班次？<br>Evidence · 佐證 — Obtain the dated worksite risk assessment for that shift.<br>取得該班次附日期的工作場所風險評估。<br>`ilo-declaration.safe-work` · Safe and healthy working environment
+
+</details>
+
+<a name="wse-ilo-fair-recruitment"></a>
+
+### [ILO fair recruitment guidance](https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40ed_protect/%40protrav/%40migrant/documents/publication/wcms_536263.pdf) · General principles and operational guidelines for fair recruitment
+
+**What evidence shows how a supplier and its recruiters actually treated the workers they hired?**<br>哪些佐證能說明供應商及仲介在招募過程中實際如何對待勞工？
+
+International Labour Organization · Guidance / 指引 · Global · 2016 · published 25 November 2016<br>[`ilo-fair-recruitment`](../../catalog/atlas/partners.json#L225) · Operational guidelines 17, 26 and 27 · pp. 9, 11
+
+**Limit · 界線** Nonbinding 2016 guidance. Confirm the applicable labour laws, recruitment rules and agreements in the relevant countries. A signed supplier policy alone leaves worker experience unresolved. Protect identities and avoid exposing complainants.
+
+<details>
+<summary>Evidence checks · 佐證查核（3）</summary>
+
+- **Do the records support the claim that workers and jobseekers bore no recruitment fees or related costs?**<br>紀錄是否支持勞工與求職者未負擔招募費或相關成本的說法？<br>Evidence · 佐證 — Compare recruiter contracts and invoices with pay deductions and confidential worker accounts. Investigate discrepancies across intermediaries.<br>將仲介契約及發票與薪資扣款和保密訪談紀錄比對，追查各層仲介資料間的差異。<br>`ilo-fair-recruitment.fees` · Guidelines 17.1–17.2 · p. 9 · recruitment costs and business partners
+
+- **Do the terms in force match the terms migrant workers understood and accepted before departure?**<br>移工實際適用的條件是否與其出發前理解並接受的內容一致？<br>Evidence · 佐證 — Compare the pre-departure contract in a language the worker understands with the contract used at the worksite. Record delivery dates and investigate substitutions.<br>將移工出發前取得且能讀懂的契約與工作地點採用的契約比對，記錄交付日期並查明是否曾遭抽換。<br>`ilo-fair-recruitment.terms` · Guidelines 26.1–26.2 · p. 11 · migrant worker contracts and informed consent
+
+- **Can affected workers raise recruitment concerns and obtain a remedy when abuse is established?**<br>受影響的勞工能否提出招募申訴，並在確認受侵害時獲得補救？<br>Evidence · 佐證 — Show how workers access the grievance process. Where cases exist, provide redacted outcomes and follow-up evidence without identifying workers.<br>說明勞工如何使用申訴管道。若已有案件，提供去識別化的處理結果及後續追蹤佐證。<br>`ilo-fair-recruitment.remedy` · Guideline 27 · p. 11 · complaints and remedies
 
 </details>
 

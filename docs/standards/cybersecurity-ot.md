@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（28）](#checks) · [Reference only · 僅供查閱（21）](#references) · [Registered rules · 已登錄規則（4）](#rules)
+[Evidence checks · 可查核來源（29）](#checks) · [Reference only · 僅供查閱（21）](#references) · [Registered rules · 已登錄規則（4）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[CPS 234](#wse-digital-cps-234) · [PPN 014](#wse-uk-ppn-014) · [CSA STAR](#wse-csa-star) · [TISAX](#wse-enx-tisax) · [DORA](#wse-eu-dora) · [NIS2](#wse-eu-nis2) · [FTC Safeguards Rule](#wse-digital-ftc-314) · [FedRAMP · initial agency authorization](#wse-us-fedramp-use) · [IAF CertSearch · ISO/IEC 27001](#wse-iaf-certsearch-scope) · [IAF CertSearch · status](#wse-iaf-certsearch-status) · [Cyber Essentials](#wse-uk-cyber-essentials) · [Cyber Essentials Plus](#wse-uk-cyber-essentials-plus) · [IETF RFC 9334](#wse-ietf-rfc-9334) · [IMO maritime cyber risk](#wse-imo-maritime-cyber) · [ISA-TR62443-2-3](#wse-digital-isa-62443-2-3) · [ISA/IEC 62443-2-1](#wse-digital-isa-62443-2-1) · [ISA/IEC 62443-2-4](#wse-digital-isa-62443-2-4) · [ISA/IEC 62443-3-2](#wse-digital-isa-62443-3-2) · [ISA/IEC 62443-3-3](#wse-digital-isa-62443-3-3) · [NIST CSF 2.0](#wse-digital-nist-csf) · [NIST SP 800-53](#wse-digital-nist-800-53) · [NIST SP 800-193](#wse-nist-sp-800-193) · [NCSC · supplier audit](#wse-uk-ncsc-supply-assurance) · [NCSC · supplier dependencies](#wse-uk-ncsc-supply-risk) · [NCSC · supplier terms](#wse-uk-ncsc-supply-control) · [Regulation S-K Item 106](#wse-sec-sk-106) · [SEMI E187](#wse-semi-e187) · [UKAS CertCheck](#wse-uk-ukas-certcheck)
+[CPS 234](#wse-digital-cps-234) · [PPN 014](#wse-uk-ppn-014) · [CSA STAR](#wse-csa-star) · [TISAX](#wse-enx-tisax) · [DORA](#wse-eu-dora) · [NIS2](#wse-eu-nis2) · [FTC Safeguards Rule](#wse-digital-ftc-314) · [FedRAMP · initial agency authorization](#wse-us-fedramp-use) · [IAF CertSearch · ISO/IEC 27001](#wse-iaf-certsearch-scope) · [IAF CertSearch · status](#wse-iaf-certsearch-status) · [Cyber Essentials](#wse-uk-cyber-essentials) · [Cyber Essentials Plus](#wse-uk-cyber-essentials-plus) · [IETF RFC 9334](#wse-ietf-rfc-9334) · [IMO maritime cyber risk](#wse-imo-maritime-cyber) · [ISA-TR62443-2-3](#wse-digital-isa-62443-2-3) · [ISA/IEC 62443-2-1](#wse-digital-isa-62443-2-1) · [ISA/IEC 62443-2-4](#wse-digital-isa-62443-2-4) · [ISA/IEC 62443-3-2](#wse-digital-isa-62443-3-2) · [ISA/IEC 62443-3-3](#wse-digital-isa-62443-3-3) · [NIST CSF 2.0](#wse-digital-nist-csf) · [NIST SP 800-53](#wse-digital-nist-800-53) · [NIST SP 800-193](#wse-nist-sp-800-193) · [NCSC · supplier audit](#wse-uk-ncsc-supply-assurance) · [NCSC · supplier dependencies](#wse-uk-ncsc-supply-risk) · [NCSC · supplier terms](#wse-uk-ncsc-supply-control) · [OCC bank service provider notice](#wse-occ-provider-incident) · [Regulation S-K Item 106](#wse-sec-sk-106) · [SEMI E187](#wse-semi-e187) · [UKAS CertCheck](#wse-uk-ukas-certcheck)
 
 </details>
 
@@ -513,6 +513,25 @@ National Cyber Security Centre · Guidance / 指引 · United Kingdom · Version
 - **Do the relevant minimum controls reach the subcontractor doing the work?**<br>適用的最低控制要求是否已納入實際承作方的分包契約？<br>Evidence · 佐證 — Prime and subcontract terms compared by control, with reviewed exceptions.<br>按控制措施對照主約與分包契約，並附例外審查結果。<br>`uk-ncsc-supply-control.flow` · Principles 5–7 · minimum controls and onward requirements
 
 - **Are incident communication responsibilities agreed across supplier tiers?**<br>各層供應商是否已約定資安事件通報職責？<br>Evidence · 佐證 — Agreed notification path, contacts by role and contractual timing.<br>約定的通報流程、聯絡角色與契約時限。<br>`uk-ncsc-supply-control.incidents` · Principle 9 · support for security incidents
+
+</details>
+
+<a name="wse-occ-provider-incident"></a>
+
+### [OCC bank service provider notice](https://www.ecfr.gov/current/title-12/chapter-I/part-53/section-53.4) · 12 CFR § 53.4 · Bank service provider notification
+
+**Which bank customers must the provider notify when a cyber incident disrupts covered services?**<br>資安事件導致適用服務中斷時，業者須通知哪些銀行客戶？
+
+Office of the Comptroller of the Currency · Law / 法規 · US · 12 CFR · eCFR current through 2026-12-10<br>[`occ-provider-incident`](../../catalog/atlas/partners.json#L182) · 12 CFR § 53.4(a)–(b) · provider notification and previously communicated scheduled work
+
+**Limit · 界線** Confirm OCC coverage and definitions under 12 CFR Part 53. Four hours measures actual or reasonably likely material disruption or degradation. It is no waiting period or notice deadline. Evaluate a bank’s own regulator notice separately.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Did the provider assess both actual and reasonably likely material disruption for each affected bank?**<br>業者是否已逐家評估銀行客戶實際發生及合理預期可能發生的重大服務中斷或降級？<br>Evidence · 佐證 — Record the determination time, covered service and whether the material impact lasted or was reasonably likely to last at least four hours. Check prior customer notice for any scheduled maintenance, testing or software update exception.<br>記錄判定時間、適用服務，以及重大影響是否已持續或合理預期將持續至少四小時。若主張適用排定維護、測試或軟體更新的例外，請核對事前通知客戶的紀錄。<br>`occ-provider-incident.trigger` · 12 CFR § 53.4(a), (b) · determination and scheduled work exception
+
+- **After determining that notice was required, did the provider notify each affected bank as soon as possible?**<br>確認須通報後，業者是否已儘速通知每一家受影響的銀行？<br>Evidence · 佐證 — Compare the determination time with delivery records for at least one designated contact per bank. If none was designated, check notice to both the CEO and CIO or two people with comparable responsibilities.<br>比對判定時間與各銀行至少一位指定聯絡人的通知紀錄。未指定聯絡人時，請核對是否已通知執行長與資訊長兩人，或兩位職責相當的人員。<br>`occ-provider-incident.notice` · 12 CFR § 53.4(a)(1)–(2) · timing and recipients
 
 </details>
 

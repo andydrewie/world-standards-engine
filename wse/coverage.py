@@ -301,6 +301,11 @@ def render(snapshot=None):
         "eight sections of the local source brief summarize those declarations and the existing findings. "
         "WSE cannot discover hidden suppliers, establish physical authenticity, verify firmware or grant "
         "authority through this review.", "",
+        "The optional [supplier advance policy](docs/standards/advance.md) binds a dated history to 12 "
+        "questions. Python projects the declared dependencies, treats expired support as unknown and "
+        "compares gross exposure with a single-currency limit. Lean evaluates the supplied assertions. "
+        "The buyer policy can hold a disputed payment even when a condition is unresolved. It cannot "
+        "verify a bank account, predict default or establish enforceability.", "",
         "## Review a proposed commitment",
         "",
         "[Local decisions](docs/DECISION.md) check equipment, third-party design inputs, trial extensions and "

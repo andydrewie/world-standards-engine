@@ -1,0 +1,143 @@
+{
+  "version": "wse-source-receipts/1",
+  "observed": "2026-12-14",
+  "method": "Public HTTPS GET with redirects. SHA-256 and byte counts refer to response bodies before local PDF or HTML text extraction. Source page locators refer to printed page numbers.",
+  "rights": [
+    "Public source links, publication facts and original WSE review questions only. The publishers retain their rights. No publisher documents or private service, customer, employee or investigation records are distributed."
+  ],
+  "limitations": [
+    "The community bank guide and financial stability toolkit support oversight of financial service providers. Their use in other sectors requires a separately documented decision to apply them.",
+    "The EDPB guidelines explain roles under the EU GDPR. The OCC rule concerns bank service provider notification within its own jurisdiction. The ILO guidance is nonbinding. Confirm the applicable editions, contracts and laws.",
+    "Reviewers supply dated applicability and evidence judgments. WSE does not discover subcontractors, monitor outages, send notices or verify remediation automatically."
+  ],
+  "observations": [
+    {
+      "url": "https://www.federalreserve.gov/publications/files/third-party-risk-management-guide-20240503.pdf",
+      "status": 200,
+      "bytes": 1940639,
+      "sha256": "5a66a03bd04fddc6c83086a7f1c63d12892ac05441dfc3987305c2438b7b4db5",
+      "retrieved": "2026-12-14T07:09:44+00:00",
+      "type": "application/pdf",
+      "effective": "https://www.federalreserve.gov/publications/files/third-party-risk-management-guide-20240503.pdf",
+      "sourceIds": [
+        "us-bank-third-party-guide"
+      ],
+      "edition": "May 2024",
+      "locator": "Ongoing Monitoring, pp. 14–15 · Termination, pp. 18–19",
+      "basis": "Publisher PDF · Ongoing Monitoring, pp. 14–15 · Termination, pp. 18–19"
+    },
+    {
+      "url": "https://www.fsb.org/uploads/P041223-1.pdf",
+      "status": 200,
+      "bytes": 845304,
+      "sha256": "38778f2474ef59dd475b641a8be0fe91ebf6c78d66f2a00d0b91e05d2d5576e2",
+      "retrieved": "2026-12-14T07:09:56+00:00",
+      "type": "application/pdf",
+      "effective": "https://www.fsb.org/uploads/P041223-1.pdf",
+      "sourceIds": [
+        "fsb-third-party-toolkit"
+      ],
+      "edition": "4 December 2023",
+      "locator": "Chapter 3 · §§3.5–3.8 · pp. 24–29",
+      "basis": "Publisher PDF · Chapter 3 · §§3.5–3.8 · pp. 24–29"
+    },
+    {
+      "url": "https://www.edpb.europa.eu/system/files/documents/2023-10/EDPB_guidelines_202007_controllerprocessor_final_en.pdf",
+      "status": 200,
+      "bytes": 859797,
+      "sha256": "f47d0428ebfab4e4767495bd87e11cbd370439105f35baf710fe9fb31a043e22",
+      "retrieved": "2026-12-14T07:11:25+00:00",
+      "type": "application/pdf",
+      "effective": "https://www.edpb.europa.eu/system/files/documents/2023-10/EDPB_guidelines_202007_controllerprocessor_final_en.pdf",
+      "sourceIds": [
+        "edpb-processor-guidelines"
+      ],
+      "edition": "Version 2.1 · adopted 7 July 2021 · corrections 20 September 2022",
+      "locator": "Part II · paragraphs 125–129, 139–142 · pp. 37–38, 40",
+      "basis": "Publisher PDF · Part II · paragraphs 125–129, 139–142 · pp. 37–38, 40"
+    },
+    {
+      "url": "https://www.ecfr.gov/current/title-12/chapter-I/part-53/section-53.4",
+      "status": 200,
+      "bytes": 75633,
+      "sha256": "ac031171c4b8cfdb093a871a55211b6b06f71739c869884012b17fafe97e492f",
+      "retrieved": "2026-12-14T07:10:19+00:00",
+      "type": "text/html; charset=utf-8",
+      "effective": "https://www.ecfr.gov/current/title-12/chapter-I/part-53/section-53.4",
+      "sourceIds": [
+        "occ-provider-incident"
+      ],
+      "edition": "12 CFR · eCFR current through 2026-12-10",
+      "locator": "12 CFR § 53.4(a)–(b) · provider notification and previously communicated scheduled work",
+      "basis": "OCC rule in the continuously updated eCFR. Confirm the applicable edition and definitions before reliance."
+    },
+    {
+      "url": "https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40ed_protect/%40protrav/%40migrant/documents/publication/wcms_536263.pdf",
+      "status": 200,
+      "bytes": 195235,
+      "sha256": "9040f8da3a0eb5980796b235b3bc0418fdbe5a2630d11e6a6132c1203415ee70",
+      "retrieved": "2026-12-14T07:11:07+00:00",
+      "type": "application/pdf",
+      "effective": "https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40ed_protect/%40protrav/%40migrant/documents/publication/wcms_536263.pdf",
+      "sourceIds": [
+        "ilo-fair-recruitment"
+      ],
+      "edition": "2016 · published 25 November 2016",
+      "locator": "Operational guidelines 17, 26 and 27 · pp. 9, 11",
+      "basis": "Publisher PDF · Operational guidelines 17, 26 and 27 · pp. 9, 11"
+    },
+    {
+      "url": "https://www.ilo.org/publications/general-principles-and-operational-guidelines-fair-recruitment",
+      "status": 200,
+      "bytes": 44107,
+      "sha256": "a8caeee0115552b7e6fde5d879fc49bfbad27306cc8e1a37e683a8c8ea602261",
+      "retrieved": "2026-12-14T07:10:19+00:00",
+      "type": "text/html; charset=utf-8",
+      "effective": "https://www.ilo.org/publications/general-principles-and-operational-guidelines-fair-recruitment",
+      "sourceIds": [
+        "ilo-fair-recruitment"
+      ],
+      "basis": "ILO publication page giving the 2016 release date and linking to the PDF."
+    },
+    {
+      "url": "https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-072020-concepts-controller-and-processor-gdpr_en",
+      "status": 200,
+      "bytes": 46421,
+      "sha256": "33463de65d747fdc6dd702f045308e99077054445876193dbcb3f49fd38b86e9",
+      "retrieved": "2026-12-14T07:11:09+00:00",
+      "type": "text/html; charset=utf-8",
+      "effective": "https://www.edpb.europa.eu/documents/guideline/guidelines-072020-on-the-concepts-of-controller-and-processor-in-the-gdpr_en",
+      "sourceIds": [
+        "edpb-processor-guidelines"
+      ],
+      "basis": "EDPB publication record linking to the final English PDF."
+    }
+  ],
+  "failures": [
+    {
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/contracts-and-liabilities-between-controllers-and-processors-multi/what-needs-to-be-included-in-the-contract/",
+      "status": 403,
+      "reason": "UK ICO page unavailable. EU EDPB guidance is evaluated only in its own scope."
+    },
+    {
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-131a",
+      "status": 403,
+      "reason": "Managed service advisory unavailable. No checks attributed to it."
+    },
+    {
+      "url": "https://www.ilo.org/publications/general-principles-and-operational-guidelines-fair-recruitment-and-definition",
+      "status": 404,
+      "reason": "Combined publication route unavailable. The separate official 2016 ILO edition is identified explicitly."
+    },
+    {
+      "url": "https://www.dataprotection.ie/en/organisations/know-your-obligations/guide-controller-processor-contracts",
+      "status": 404,
+      "reason": "Irish DPC landing route unavailable. No content used."
+    },
+    {
+      "url": "https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories/protecting-against-cyber-threats-managed-service-providers-and-their-customers",
+      "status": 403,
+      "reason": "Australian advisory unavailable. The OCC rule is limited to its covered bank service providers."
+    }
+  ]
+}

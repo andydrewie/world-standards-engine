@@ -1,0 +1,120 @@
+[
+  {
+    "beneficiaryId": "vendor-17",
+    "blocking": [],
+    "changedFields": [],
+    "counts": {
+      "satisfied": 12
+    },
+    "day": "2026-12-14",
+    "executionAuthorized": false,
+    "exposure": {
+      "advanceMinor": 2500000,
+      "claimedGuaranteeMinor": 5000000,
+      "currency": "USD",
+      "existingMinor": 6000000,
+      "grossMinor": 8500000,
+      "guaranteeCreditedMinor": 0,
+      "guaranteeRef": "undertaking-g1",
+      "limitMinor": 10000000,
+      "limitStatus": "within",
+      "lowerBoundMinor": 8500000,
+      "minimumExcessMinor": 0
+    },
+    "manualSources": [],
+    "open": [],
+    "packetSha256": "7d50ce2aaac67e81a5796b8549ed38811e1b7b0f8d72b56fa97a243010cb4135",
+    "policy": "wse-advance",
+    "status": "human-review",
+    "supplierId": "vendor-17",
+    "thirdPartyPayee": false
+  },
+  {
+    "beneficiaryId": "affiliate-39",
+    "blocking": [],
+    "changedFields": [
+      "beneficiaryId",
+      "accountToken",
+      "instructionRef"
+    ],
+    "counts": {
+      "satisfied": 5,
+      "unresolved": 7
+    },
+    "day": "2026-12-15",
+    "executionAuthorized": false,
+    "exposure": {
+      "advanceMinor": 2500000,
+      "claimedGuaranteeMinor": 5000000,
+      "currency": "USD",
+      "existingMinor": 6000000,
+      "grossMinor": 8500000,
+      "guaranteeCreditedMinor": 0,
+      "guaranteeRef": "undertaking-g1",
+      "limitMinor": 10000000,
+      "limitStatus": "within",
+      "lowerBoundMinor": 8500000,
+      "minimumExcessMinor": 0
+    },
+    "manualSources": [],
+    "open": [
+      "wse-advance.account",
+      "wse-advance.authority",
+      "wse-advance.conduct",
+      "wse-advance.discharge",
+      "wse-advance.provider",
+      "wse-advance.recourse",
+      "wse-advance.restrictions"
+    ],
+    "packetSha256": "23696c7549a97a5dc7121ac1d452561bd6a25e1c6f29cfcd49bd8a23cccdce00",
+    "policy": "wse-advance",
+    "status": "investigate",
+    "supplierId": "vendor-17",
+    "thirdPartyPayee": true
+  },
+  {
+    "beneficiaryId": "affiliate-39",
+    "blocking": [
+      "gross-limit"
+    ],
+    "changedFields": [
+      "exposure"
+    ],
+    "counts": {
+      "satisfied": 3,
+      "unresolved": 9
+    },
+    "day": "2026-12-16",
+    "executionAuthorized": false,
+    "exposure": {
+      "advanceMinor": 5000000,
+      "claimedGuaranteeMinor": 5000000,
+      "currency": "USD",
+      "existingMinor": 6000000,
+      "grossMinor": 11000000,
+      "guaranteeCreditedMinor": 0,
+      "guaranteeRef": "undertaking-g1",
+      "limitMinor": 10000000,
+      "limitStatus": "exceeded",
+      "lowerBoundMinor": 11000000,
+      "minimumExcessMinor": 1000000
+    },
+    "manualSources": [],
+    "open": [
+      "wse-advance.account",
+      "wse-advance.authority",
+      "wse-advance.capacity",
+      "wse-advance.conduct",
+      "wse-advance.discharge",
+      "wse-advance.exposure",
+      "wse-advance.provider",
+      "wse-advance.recourse",
+      "wse-advance.restrictions"
+    ],
+    "packetSha256": "762fe73747f13ec85bffc0e603f48ab80db05a97159b5eb39da736e8d26038f1",
+    "policy": "wse-advance",
+    "status": "hold",
+    "supplierId": "vendor-17",
+    "thirdPartyPayee": true
+  }
+]

@@ -1,0 +1,275 @@
+{
+  "version": "wse-sources/1",
+  "sources": [
+    {
+      "id": "uk-supplier-standing",
+      "name": "UK supplier financial standing",
+      "title": "Assessing and monitoring the Economic and Financial Standing of Suppliers",
+      "issuer": "UK Government Commercial Agency and Government Commercial Function",
+      "kind": "guidance",
+      "region": "UK",
+      "edition": "GOV.UK guidance note · updated 5 November 2026",
+      "domain": "continuity-commercial-viability",
+      "url": "https://www.gov.uk/government/publications/the-sourcing-and-consultancy-playbooks/assessing-and-monitoring-the-economic-and-financial-standing-of-suppliers-guidance-note-html--2",
+      "locator": "Sections 1.1–1.2, 2.6, 2.8, 3.3 and 4.1–4.4",
+      "question": [
+        "Can the supplier fund delivery through the point when we pay?",
+        "供應商的資金能否支應履約所需，直到我們付款？"
+      ],
+      "limit": "UK central government procurement guidance for services and works. Check the authority, threshold and contract category. Other buyers can adapt the questions by policy. Group assets alone do not establish access to funding.",
+      "checks": [
+        {
+          "id": "contract-capacity",
+          "locator": "Sections 2.6 and 2.8 · financial evidence and entities in scope, section 4.4 · liquidity",
+          "question": [
+            "Can the contracting entity cover peak cash needs for this contract alongside its existing commitments?",
+            "簽約主體能否在履行既有承諾的同時，支應本合約的資金需求高峰？"
+          ],
+          "need": [
+            "Entity cash forecast through the payment dates, existing commitments and evidence of available funding, including conditions on drawing it.",
+            "簽約主體至各付款日的現金流預測、既有承諾及可用資金佐證，含動用條件。"
+          ]
+        },
+        {
+          "id": "ongoing-monitoring",
+          "locator": "Sections 4.1–4.2 · post-award review and financial distress triggers",
+          "question": [
+            "Has the latest review checked the supplier against this contract’s financial distress triggers?",
+            "最近一次審查是否已依本合約的財務困難觸發條件檢視供應商？"
+          ],
+          "need": [
+            "Dated financial and delivery indicators, relevant contract terms and the reviewer’s assessment of any trigger.",
+            "註明日期的財務及交付指標、相關合約條款與觸發條件的審查結果。"
+          ]
+        },
+        {
+          "id": "guarantor-capacity",
+          "locator": "Section 3.3.1–3.3.2 · guarantees and guarantor standing",
+          "question": [
+            "Could the named guarantor meet the promised payment or performance obligation if the supplier failed?",
+            "若供應商違約，指定保證人是否有能力履行承諾的付款或履約義務？"
+          ],
+          "need": [
+            "Guarantee scope, amount and duration alongside an assessment of the guarantor’s own resources and other commitments.",
+            "保證範圍、金額與期間，以及保證人自身資源及其他承諾的評估。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bcbs-counterparty-risk",
+      "name": "Basel counterparty credit risk",
+      "title": "Guidelines for counterparty credit risk management",
+      "issuer": "Basel Committee on Banking Supervision",
+      "kind": "guidance",
+      "region": "Global",
+      "edition": "December 2024",
+      "domain": "continuity-commercial-viability",
+      "url": "https://www.bis.org/publications/202412-guidelines-final-guidelines-counterparty-credit-risk-management.pdf",
+      "locator": "Sections 2, 4 and 5 · scope, credit risk mitigation and exposure measurement",
+      "question": [
+        "How much exposure would the bank take on, and which protection could it enforce?",
+        "銀行將承擔多少曝險？哪些信用保障可依法執行？"
+      ],
+      "limit": "Guidance for banks managing counterparty credit risk, including derivatives and securities financing. A corporate buyer may use the questions by analogy. A purchase advance compared with a buyer limit is a separate calculation.",
+      "checks": [
+        {
+          "id": "exposure-limit",
+          "locator": "Section 5 · paragraphs 68–69, exposure measures and limits",
+          "question": [
+            "Would the proposed trade stay within both counterparty and portfolio limits under current and stressed conditions?",
+            "依目前及壓力情境評估，擬議交易是否均符合交易對手及投資組合的曝險限額？"
+          ],
+          "need": [
+            "Existing and proposed exposures across products, measurement dates, stress assumptions and approved limits on the same basis.",
+            "跨產品的既有與擬新增曝險、衡量日期、壓力情境假設及同一基準的核准限額。"
+          ]
+        },
+        {
+          "id": "risk-mitigation",
+          "locator": "Section 4 · paragraphs 36–39, enforceability and guarantees",
+          "question": [
+            "Does the legal review support the protection claimed for this exposure in each relevant jurisdiction?",
+            "法律審查是否確認各相關司法管轄區皆可執行本筆曝險所主張的保障？"
+          ],
+          "need": [
+            "Executed instrument, covered entity and obligations, cap, expiry, claim conditions and jurisdiction-specific legal assessment.",
+            "已簽立文件、受保障的主體與義務、上限、到期日、求償條件及各地法律評估。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "occ-concentration",
+      "name": "OCC concentrations of credit",
+      "title": "Comptroller’s Handbook · Concentrations of Credit",
+      "issuer": "Office of the Comptroller of the Currency",
+      "kind": "guidance",
+      "region": "US",
+      "edition": "Version 3.0 · September 2026",
+      "domain": "continuity-commercial-viability",
+      "url": "https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/concentrations-of-credit/pub-ch-concentrations.pdf",
+      "locator": "Credit risk and concentration management · pages 5, 10–11 and 23",
+      "question": [
+        "Could one customer’s failure hit several otherwise separate borrowers?",
+        "同一客戶倒閉，是否會同時波及多個看似獨立的借款人？"
+      ],
+      "limit": "OCC supervisory guidance for national banks and federal savings associations. Confirm applicability for foreign bank branches and agencies. A corporate buyer needs its own policy for supplier concentration and limits.",
+      "checks": [
+        {
+          "id": "shared-risk",
+          "locator": "Pages 5 and 10 · common drivers and shared customers",
+          "question": [
+            "Has the portfolio review grouped exposures that depend on the same major customer or industry?",
+            "投資組合審查是否已彙整依賴同一主要客戶或產業的各筆曝險？"
+          ],
+          "need": [
+            "Dated exposure schedule, borrower revenue dependencies and evidence supporting or disputing each grouping.",
+            "註明日期的曝險明細、借款人的營收依賴關係及支持或質疑各分組的佐證。"
+          ]
+        },
+        {
+          "id": "concentration-limit",
+          "locator": "Pages 11 and 23 · concentration limits and monitoring",
+          "question": [
+            "Would the combined exposure after this transaction remain within the approved concentration limit?",
+            "加入本次交易後，合計曝險是否仍在核准的集中度限額內？"
+          ],
+          "need": [
+            "Exposure by risk group before and after the transaction, the applicable limit and its measurement basis.",
+            "依風險群組列出交易前後的曝險、適用限額及其衡量基準。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-guarantee-writing",
+      "name": "Statute of Frauds 1677 s.4",
+      "title": "Written evidence of a promise to answer for another person’s debt or default",
+      "issuer": "UK legislation",
+      "kind": "law",
+      "region": "UK",
+      "edition": "1677 c. 3 · revised provision observed 2026-12-14",
+      "domain": "contracts-ip-competition",
+      "url": "https://www.legislation.gov.uk/aep/Cha2/29/3/section/IV",
+      "locator": "Section IV · operative text and modification C1, England and Wales",
+      "question": [
+        "If the supplier defaults, is there signed evidence of the parent’s promise to answer for it?",
+        "若供應商違約，是否有經簽署的書面佐證，證明母公司承諾負擔保證責任？"
+      ],
+      "limit": "England and Wales. Confirm governing law, whether this is a secondary promise, and exclusions such as qualifying financial collateral arrangements. A signed writing alone cannot establish enforceability, solvency or recovery.",
+      "checks": [
+        {
+          "id": "written-terms",
+          "locator": "Section IV · agreement, memorandum or note in writing",
+          "question": [
+            "Does the written agreement or a written record of it identify the guarantor and the obligation it agreed to cover?",
+            "協議或其書面紀錄是否載明保證人及其同意擔保的義務？"
+          ],
+          "need": [
+            "Agreement or written memorandum linked to the underlying obligation, including any limits on the promise.",
+            "與原債務相連的協議或書面紀錄，含保證承諾的限制。"
+          ]
+        },
+        {
+          "id": "guarantor-signature",
+          "locator": "Section IV · signature of the party charged or an authorized person",
+          "question": [
+            "Did the proposed guarantor or someone lawfully authorized to act for it sign that writing?",
+            "該書面文件是否由擬承擔責任的保證人或其合法授權代表簽署？"
+          ],
+          "need": [
+            "Signed document version, signer identity and evidence of any representative’s authority on that date.",
+            "已簽署的文件版本、簽署人身分及代表於簽署當日的授權佐證。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wa-ucc-assurance",
+      "name": "Washington UCC · RCW 62A.2-609",
+      "title": "Right to adequate assurance of performance",
+      "issuer": "Washington State Legislature",
+      "kind": "law",
+      "region": "US",
+      "edition": "RCW 62A.2-609 · observed 2026-12-14",
+      "domain": "contracts-ip-competition",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=62A.2-609",
+      "locator": "RCW 62A.2-609(1)–(4) · sales of goods",
+      "question": [
+        "Can we ask for assurance of delivery before treating the order as lost?",
+        "在認定訂單無法履行之前，可以要求對方提出履約保證嗎？"
+      ],
+      "limit": "Washington State sales of goods only where applicable. Check choice of law, contract variations and the CISG for international sales. Review any suspension separately. WSE cannot declare repudiation or cancel an order.",
+      "checks": [
+        {
+          "id": "written-demand",
+          "locator": "RCW 62A.2-609(1)–(2) · grounds, writing and commercial standards",
+          "question": [
+            "Did the party making the written demand have reasonable grounds to doubt performance?",
+            "提出書面要求的一方，是否有合理理由懷疑對方無法履約？"
+          ],
+          "need": [
+            "Contract duties, dated facts supporting concern and the written demand. For merchants, include relevant commercial standards.",
+            "合約義務、引發疑慮的事實及日期、書面要求。若雙方均為商人，另附相關商業標準。"
+          ]
+        },
+        {
+          "id": "timely-assurance",
+          "locator": "RCW 62A.2-609(2), (4) · adequacy and response time",
+          "question": [
+            "After receiving a justified demand, did the party give adequate assurance within a reasonable time?",
+            "收到有正當理由的要求後，對方是否在合理時間內提供充分的履約保證？"
+          ],
+          "need": [
+            "Receipt date, response and review of adequacy and timing in context. Thirty days is the outer limit, and the reasonable period can be shorter.",
+            "收件日、回覆及依個案評估保證充分性與時效的紀錄。三十日為上限，合理期間可能更短。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wa-ucc-cover",
+      "name": "Washington UCC · RCW 62A.2-712",
+      "title": "Buyer’s procurement of substitute goods after breach",
+      "issuer": "Washington State Legislature",
+      "kind": "law",
+      "region": "US",
+      "edition": "RCW 62A.2-712 · observed 2026-12-14",
+      "domain": "contracts-ip-competition",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=62A.2-712",
+      "locator": "RCW 62A.2-712(1)–(3) · cover and damages",
+      "question": [
+        "After a breach, can the buyer document a reasonable replacement purchase and its added cost?",
+        "賣方違約後，買方能否提出合理替代採購及其額外成本的佐證？"
+      ],
+      "limit": "Check Washington law, the CISG, contract remedies and a qualifying breach under RCW 62A.2-711. Cover is optional. Other remedies may remain available. An estimated replacement price alone cannot establish damages.",
+      "checks": [
+        {
+          "id": "substitute-purchase",
+          "locator": "RCW 62A.2-712(1) · reasonable purchase in good faith without unreasonable delay",
+          "question": [
+            "Did the buyer arrange a reasonable substitute in good faith without unreasonable delay after the breach?",
+            "違約後，買方是否本於善意安排合理的替代採購，且無不合理遲延？"
+          ],
+          "need": [
+            "Breach timeline, required goods, available alternatives and a dated replacement purchase or contract.",
+            "違約時序、所需商品、可行替代方案及註明日期的替代採購紀錄或合約。"
+          ]
+        },
+        {
+          "id": "cover-cost",
+          "locator": "RCW 62A.2-712(2) · price difference, other damages and expenses saved",
+          "question": [
+            "Does the claim reconcile the replacement cost to the contract price and deduct expenses saved?",
+            "求償明細是否核對替代採購成本與原合約價差，並扣除節省的費用？"
+          ],
+          "need": [
+            "Comparable quantities and prices, expenses saved and separate support under RCW 62A.2-715 for any incidental or consequential damages claimed.",
+            "可比較的數量與價格、節省費用，以及依 RCW 62A.2-715 就附帶或衍生損害另行提出的求償佐證。"
+          ]
+        }
+      ]
+    }
+  ]
+}

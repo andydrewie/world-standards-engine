@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（26）](#checks) · [Reference only · 僅供查閱（28）](#references) · [Registered rules · 已登錄規則（17）](#rules)
+[Evidence checks · 可查核來源（29）](#checks) · [Reference only · 僅供查閱（28）](#references) · [Registered rules · 已登錄規則（17）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,28 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[GRI 1](#wse-gri-1) · [GRI 2](#wse-gri-2) · [GRI 3](#wse-gri-3) · [GRI 204](#wse-gri-204) · [GRI 205](#wse-gri-205) · [GLEIF Level 1](#wse-gleif-level-1) · [ISO 31000](#wse-iso-31000-2018) · [ISO 37000](#wse-iso-37000) · [ISO 37301](#wse-iso-37301-2021) · [Exchange Act Rule 13a-15](#wse-sec-13a-15) · [Regulation FD](#wse-sec-reg-fd) · [Regulation S-K Item 404](#wse-sec-sk-404) · [JPX corporate governance code](#wse-market-jp-cg) · [Bribery Act 2010](#wse-uk-bribery-act) · [Companies Act 2006 §172](#wse-uk-ca-172) · [Companies Act 2006 §174](#wse-uk-ca-174) · [Companies Act 2006 §177](#wse-uk-ca-177) · [Companies Act 2006 §248](#wse-uk-ca-248) · [Companies Act 2006 §414C](#wse-uk-ca-414c) · [Companies Act 2006 §414CZA](#wse-uk-ca-414cza) · [Companies Act 2006 §414D](#wse-uk-ca-414d) · [SOX §302](#wse-sox-302) · [SOX §906](#wse-sox-906) · [Internal policy P01](#wse-wse-mandatory-conditions) · [Internal policy P02](#wse-wse-budget-authority) · [Preference C03](#wse-wse-public-trust)
+[US community bank guide](#wse-us-bank-third-party-guide) · [GRI 1](#wse-gri-1) · [GRI 2](#wse-gri-2) · [GRI 3](#wse-gri-3) · [GRI 204](#wse-gri-204) · [GRI 205](#wse-gri-205) · [GLEIF Level 1](#wse-gleif-level-1) · [ISO 31000](#wse-iso-31000-2018) · [ISO 37000](#wse-iso-37000) · [ISO 37301](#wse-iso-37301-2021) · [Exchange Act Rule 13a-15](#wse-sec-13a-15) · [Regulation FD](#wse-sec-reg-fd) · [Regulation S-K Item 404](#wse-sec-sk-404) · [JPX corporate governance code](#wse-market-jp-cg) · [Bribery Act 2010](#wse-uk-bribery-act) · [Companies Act 2006 §172](#wse-uk-ca-172) · [Companies Act 2006 §174](#wse-uk-ca-174) · [Companies Act 2006 §177](#wse-uk-ca-177) · [Companies Act 2006 §248](#wse-uk-ca-248) · [Companies Act 2006 §414C](#wse-uk-ca-414c) · [Companies Act 2006 §414CZA](#wse-uk-ca-414cza) · [Companies Act 2006 §414D](#wse-uk-ca-414d) · [SOX §302](#wse-sox-302) · [SOX §906](#wse-sox-906) · [DOJ third-party management](#wse-us-doj-third-parties) · [Internal policy P01](#wse-wse-mandatory-conditions) · [Internal policy P02](#wse-wse-budget-authority) · [Preference C03](#wse-wse-public-trust) · [World Bank debarment list](#wse-world-bank-debarment)
+
+</details>
+
+<a name="wse-us-bank-third-party-guide"></a>
+
+### [US community bank guide](https://www.federalreserve.gov/publications/files/third-party-risk-management-guide-20240503.pdf) · Third-Party Risk Management · A Guide for Community Banks
+
+**What has changed since the bank last reviewed this provider?**<br>銀行上次審查這家服務商後，情況有何改變？
+
+Federal Reserve Board, FDIC and OCC · Guidance / 指引 · US · May 2024<br>[`us-bank-third-party-guide`](../../catalog/atlas/partners.json#L5) · Ongoing Monitoring, pp. 14–15 · Termination, pp. 18–19
+
+**Limit · 界線** Illustrative guidance for community banks. This guide offers practical considerations alongside the 2023 interagency guidance. Review the actual contract and the risks of the specific relationship. WSE does not monitor providers.
+
+<details>
+<summary>Evidence checks · 佐證查核（3）</summary>
+
+- **Do recent service records and complaints support the provider’s performance report?**<br>近期的服務紀錄及客訴資料是否支持服務商的績效報告？<br>Evidence · 佐證 — Compare the agreed service levels with measured results and complaint resolution times for the same period. Explain discrepancies.<br>比對同一期間的約定服務水準、實測結果與客訴處理時間，並說明差異。<br>`us-bank-third-party-guide.performance` · Ongoing Monitoring · pp. 14–15 · performance and customer complaints
+
+- **Did material changes or repeat findings reach the person responsible for this relationship?**<br>重大變動或重複出現的查核缺失是否已提報給負責管理這家服務商的人員？<br>Evidence · 佐證 — Link a financial deterioration or recurring control issue to the escalation record, assigned action and follow-up date.<br>將財務惡化或反覆發生的控制缺失，連結至通報紀錄、指派的處理工作及追蹤日期。<br>`us-bank-third-party-guide.escalation` · Ongoing Monitoring · pp. 14–15 · deterioration and recurring audit findings
+
+- **Can the bank exercise its exit rights on the proposed timetable?**<br>銀行能否按預定時程行使終止契約的權利？<br>Evidence · 佐證 — Identify the signed termination terms, applicable notice period, fees and resources needed for the handover.<br>指出已簽署的終止條款、適用的預告期間、相關費用及移交所需資源。<br>`us-bank-third-party-guide.exit-rights` · Termination · pp. 18–19 · contractual conditions and costs
 
 </details>
 
@@ -452,6 +473,27 @@ US Congress · Law / 法規 · US · Pub. L. 107-204 · enacted 2002-07-30<br>[`
 
 </details>
 
+<a name="wse-us-doj-third-parties"></a>
+
+### [DOJ third-party management](https://www.justice.gov/criminal/criminal-fraud/page/file/937501/dl) · Evaluation of Corporate Compliance Programs · Third Party Management
+
+**Why does this deal need an intermediary, and what changed since the last review?**<br>這筆交易為何需要中介人？上次審查後有哪些變化？
+
+US Department of Justice, Criminal Division · Guidance / 指引 · US · Updated September 2024<br>[`us-doj-third-parties`](../../catalog/atlas/integrity-risk.json#L177) · Section I.E · third-party due diligence, compensation, monitoring and consequences
+
+**Limit · 界線** Prosecutorial evaluation guidance. The questions support an internal corruption risk review. The presence of an intermediary or a public official connection alone establishes no offence. Confirm applicable law and decision authority separately.
+
+<details>
+<summary>Evidence checks · 佐證查核（3）</summary>
+
+- **Has the sponsor justified using this intermediary and reviewed its qualifications and connections to public officials?**<br>提案人是否已說明聘用這名中介人的理由，並審查其資格及與公職人員的關係？<br>Evidence · 佐證 — Business rationale, intermediary qualifications, relationship disclosures and review of any conflicts<br>商業理由、中介人資格、關係揭露及利益衝突審查紀錄<br>`us-doj-third-parties.commercial-basis` · Section I.E · Third Party Management and Appropriate Controls
+
+- **Does the requested fee reflect the agreed scope and evidence of services actually delivered?**<br>請款金額是否符合約定的服務範圍及實際履約證據？<br>Evidence · 佐證 — Contracted deliverables, performance evidence, fee comparison and explanation of unusual payment terms<br>合約交付項目、履約證明、費用比對及異常付款條件的說明<br>`us-doj-third-parties.compensation` · Section I.E · Appropriate Controls
+
+- **Has the owner reassessed the relationship after changes to the intermediary’s role, incentives or risk indicators?**<br>中介人的角色、獎酬或風險指標變動後，負責人是否已重新評估合作關係？<br>Evidence · 佐證 — Prior review, dated change record, updated due diligence and decision on unresolved concerns before renewal<br>前次審查、附日期的異動紀錄、更新後的盡職調查及續約前對未決疑慮的處置決定<br>`us-doj-third-parties.change` · Section I.E · Management of Relationships and Real Actions and Consequences
+
+</details>
+
 <a name="wse-wse-mandatory-conditions"></a>
 
 ### [Internal policy P01](templates.md#mandatory-conditions) · Mandatory conditions
@@ -504,6 +546,25 @@ WSE · illustrative templates · Consideration / 考量因素 · Global · WSE v
 <summary>Evidence checks · 佐證查核（1）</summary>
 
 - **Was the trust baseline measured before the announcement?**<br>信任基準是否在宣告前量測？<br>Evidence · 佐證 — Provide the survey date, population and announcement date.<br>提供調查日期、受訪母群體與宣告日期。<br>`wse-public-trust.baseline` · WSE C03 · Public trust
+
+</details>
+
+<a name="wse-world-bank-debarment"></a>
+
+### [World Bank debarment list](https://www.worldbank.org/en/projects-operations/procurement/debarred-firms) · World Bank Listing of Ineligible Firms and Individuals
+
+**Is this supplier excluded from this World Bank-financed contract on the award date?**<br>決標當日，這家供應商是否遭禁止參與本件世界銀行融資合約？
+
+World Bank · Guidance / 指引 · Global · Listing guidance observed 14 December 2026<br>[`world-bank-debarment`](../../catalog/atlas/integrity-risk.json#L5) · Table 1 · Debarred and cross-debarred firms and individuals, grounds and notes
+
+**Limit · 界線** Determine project financing, governing procurement rules and exact sanction terms. Ineligibility for specified contracts does not establish a general trading ban. The page receipt captures no live screening result.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the entry or an accompanying note identify the bidder itself, a covered affiliate or a successor?**<br>名單或附註是否明確指向投標人本身、受處分涵蓋的關係企業或權利繼受人？<br>Evidence · 佐證 — Dated listing and notes, bidder registration and evidence of any affiliate or succession link<br>附日期的名單及附註、投標人登記資料，以及關係企業或權利繼受的證明<br>`world-bank-debarment.identity` · Table 1 · search guidance, Grounds column and Notes on Debarred Firms and Individuals
+
+- **Has the reviewer established whether this project and award date fall within the debarment or cross-debarment?**<br>審查人員是否已確認本專案及決標日期是否落在停權或交叉停權的適用範圍內？<br>Evidence · 佐證 — Project financing agreement, applicable procurement rules, award date and dated sanction terms including any release conditions<br>專案融資合約、適用採購規則、決標日期及附日期的處分條件，含解除條件<br>`world-bank-debarment.scope` · Table 1 · World Bank-financed contracts, applicable procurement rules and periods of ineligibility
 
 </details>
 

@@ -1,0 +1,20 @@
+{
+  "recordedOn": "2026-12-14",
+  "supplierId": "vendor-17",
+  "ownershipRef": "owners-v1",
+  "contractRef": "contract-42-v1",
+  "marketsRef": "trade-route-1",
+  "operationsRef": "sites-v1",
+  "beneficiaryId": "vendor-17",
+  "accountToken": "vault-01",
+  "providerId": "provider-03",
+  "instructionRef": "payment-v1",
+  "exposure": {
+    "currency": "USD",
+    "advanceMinor": 2500000,
+    "existingMinor": 6000000,
+    "limitMinor": 10000000,
+    "claimedGuaranteeMinor": 5000000,
+    "guaranteeRef": "undertaking-g1"
+  }
+}

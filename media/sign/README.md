@@ -126,11 +126,11 @@ Use a clean, unmodified checkout of the distribution as input. The following che
 git fetch --depth=1 origin 2f3acec92609f35d71dc8c80beb7361215cf70f0
 git worktree add --detach ../wse-film-input 2f3acec92609f35d71dc8c80beb7361215cf70f0
 python -m wse.atlas_docs --check
-python media/sign/stage_playback.py ../wse-film-input ../wse-playback
+python media/sign/stage_playback.py ../wse-film-input ../wse-playback --reader
 python media/sign/check_readmes.py
 python media/sign/distribution.py
 python media/sign/distribution.py --pages
 python media/sign/verify_playback.py --shots /tmp/wse-film-check
 ~~~
 
-Compare the generated artifact ID with `081e033f21c0dbf211faf9de7900c7bb4761da7b8e0a737be63b06b275a92467`. For the underlying render, see [Make the film](#make-the-film).
+The order reader edition has artifact ID `18009cd56ffcaf6a0fb17962e4fb11097c84bd677c42c93c624412b4c7b795c9`. The `orderReader` section of `site-manifest.json` identifies the reader component and current offline file. Earlier source references and `standaloneSha256` describe the preserved base snapshot. Omit `--reader` to reproduce the previous site (`081e033f21c0dbf211faf9de7900c7bb4761da7b8e0a737be63b06b275a92467`). Both serve the same films. For the underlying render, see [Make the film](#make-the-film).

@@ -1,6 +1,6 @@
 # World Standards Engine
 
-**這張訂單卡在哪裡？誰能處理？** World Standards Engine 在本機執行。提供提案、要核對的要求及團隊審查過的佐證，即可取得決策摘要與 JSON，查明哪些判定仍成立、哪些有變，以及下一步由誰負責。
+**給決策者與 AI 代理的決策引擎。** 將提案、要核對的要求和審查過的佐證交給 World Standards Engine。它在本機執行，產出一份決策摘要，讓簽核人掌握關鍵，也讓 AI 代理能讀取結構化 JSON，準備下一步。
 
 [選擇任務](docs/standards/tasks.md) · [規範目錄](https://andydrewie.github.io/world-standards-engine/standards/?lang=zh-Hant) · [在本機執行](#在本機執行) · [代理介面](docs/decision-brief-v1.json) · [輸出範例](runs/chain/brief.json) · [English](README.md)
 
@@ -13,9 +13,44 @@
   </picture>
 </a>
 
-## 新黏著劑通過測試，工廠就能換料嗎？
+## 從提案到決策摘要
 
-**買方拒絕換料。** 在這筆[模擬訂單](runs/chain/change.json)中，[決策摘要](runs/chain/brief.json)建議工廠在原核准範圍內沿用 A1。即使換成 A2，包裝的纖維占比也不會改變，因為計算時不計入黏著劑的重量。
+**工廠能把黏著劑從 A1 換成 A2 嗎？** 在這筆模擬訂單中，A2 通過了工廠測試，但買方原先只核准 A1。依訂單條款，換料前須取得買方書面同意。
+
+[試看三種買方回覆](https://andydrewie.github.io/world-standards-engine/?example=refused&lang=zh-Hant#executive) · [輸入 JSON](runs/chain/change.json) → [輸出 JSON](runs/chain/brief.json)
+
+<picture>
+  <source media="(max-width: 720px)" srcset="docs/media/decision-io/flow-zh-small.svg">
+  <img width="100%" src="docs/media/decision-io/flow-zh.svg" alt="只核准 A1 時，A2 仍待確認。買方拒絕就暫緩換料，書面同意則送交人工審查。三種結果都不授權執行。">
+</picture>
+
+**切換買方回覆。** 選「僅舊核准」或「拒絕變更」，都有 16 項中的 15 項獲得佐證。前者要向買方確認，後者要暫緩換料。選「書面同意」，提案才可送交人工審查。
+
+**審查自己的訂單。** [在本機執行](#在本機執行) `./scripts/review --decision`。開啟[訂單工作區](http://127.0.0.1:8765/chain.html?lang=zh-Hant)，選「訂單細節 → 新增審查」。輸入買賣雙方、場址、原用與擬用材料及適用條款，逐筆登錄審查結果、日期和佐證出處。公開範例使用預先計算的結果。
+
+**買方拒絕 A2 時，AI 代理收到的資料**節錄自 [`decision-brief/1`](runs/chain/brief.json)
+
+~~~json
+{
+  "answer": "no",
+  "handoff": "hold-proposal",
+  "primary": "consent",
+  "owner": ["Account lead", "客戶主管"],
+  "permissions": {
+    "execute": false,
+    "publish": false
+  },
+  "changes": {
+    "revised": ["consent"]
+  }
+}
+~~~
+
+AI 代理可以從摘要找出負責人和待辦事項。客戶主管可向買方提出修訂方案，變更仍須由有權人員核准。
+
+## 為什麼換料需要買方同意？
+
+工廠向上游採購，也向下游客戶供貨。計算包裝纖維占比時不計入黏著劑重量，所以換料不影響這項計算。訂單另有換料條款，仍須取得買方同意。
 
 <picture>
   <source media="(max-width: 720px)" srcset="docs/media/decision-path/flow-zh-small.svg">
@@ -42,6 +77,10 @@
 路徑圖示範各交接點應查的問題。規範來自公開資料，訂單與買方答覆為模擬情境。
 
 </details>
+
+## 哪些事由人決定？
+
+AI 代理可以準備提案，供董事會表決。**哪些條件必須滿足？哪些取捨可以接受？** 比較合格方案時，價格是考量之一。再低的報價也補不了缺少的買方同意。影片的[預算案例](media/sign/README.md#five-reviews)也把核准預算和准許開工分開。是否投入資金，仍由人決定。
 
 ## 要查哪些要求？
 
@@ -118,8 +157,6 @@ cd world-standards-engine
 ~~~sh
 ./scripts/review --brief supply - < runs/chain/change.json > brief.json
 ~~~
-
-在[留存的判定結果](runs/chain/brief.json)中，`changes.revised` 包含 `consent`。原核准只涵蓋舊材料，團隊需向買方確認是否同意變更。一旦買方明確拒絕，下一步就改為暫緩提案（`hold-proposal`）。只看待辦事項總數，會漏掉這項變化。
 
 [介面規格](docs/EXECUTIVE.md#integration-contract)涵蓋供應訂單、買方要求的聲明、設備、設計資料及試用展延。預設輸出一個雙語 `decision-brief/1` 物件。**結束代碼 0 只表示評估成功執行。** 派送工作前請先讀取 `handoff`。
 

@@ -126,3 +126,4 @@ PYTHONPATH=. python media/sign/restore.py
 python media/sign/verify.py
 python media/sign/check_readmes.py
 python docs/media/decision-path/render.py --check
+PYTHONPATH=. python docs/media/decision-io/render.py --check

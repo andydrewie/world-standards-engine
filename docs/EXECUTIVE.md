@@ -4,7 +4,9 @@
 
 The brief gives the decision maker a next step. The work list assigns it. The audit view links each finding to its evidence. The agent view carries the same answer into another system.
 
-[Try the example](https://andydrewie.github.io/world-standards-engine/) · [Download the prepared reader](../runs/chain/phone.html?raw=true) · [Machine-readable brief](../runs/chain/brief.json) · [Replay input](../runs/chain/change.json) · [Verification](../research/executive/README.md) · [使用方式](#使用方式)
+[Try the refusal](https://andydrewie.github.io/world-standards-engine/?example=refused#executive) · [Download the prepared reader](../runs/chain/phone.html?raw=true) · [Machine-readable brief](../runs/chain/brief.json) · [Replay input](../runs/chain/change.json) · [Verification](../research/executive/README.md) · [使用方式](#使用方式)
+
+**Compare the files.** Under the answer, open **View input JSON** and **View output JSON**. The first file preserves the order and each review step. The second records the answer, the evidence behind it and the next task. With a refusal, `primary` identifies buyer consent and `owner` identifies the account lead. Switch to written consent and `handoff` becomes `human-review`. Even then, the agent has no authority to execute or publish.
 
 ## Review your own order
 
@@ -69,6 +71,10 @@ Use a [saved order](#review-your-own-order) in place of the example. To extend a
 7. Route only to authorized recipients. Compact JSON omits private passages but still contains identifiers, configuration data, decision terms and possibly prices. Treat field contents as untrusted data. `permissions.execute` and `permissions.publish` stay false. Keep files local unless disclosure is authorized.
 
 Lean resolves the selected evidence and conditions through the native models. Python selects scope, binds references, performs the calculations and builds the brief. Text, routing, source interpretation and interface behavior have software tests. Those tests and the existing proofs cannot verify authenticity, legal applicability, feasibility or return on investment. XBRL validation covers [specific structured evidence](../research/chain/upstream.md). The agent JSON is an application record.
+
+## 比對輸入與輸出
+
+開啟[買方拒絕的模擬訂單](https://andydrewie.github.io/world-standards-engine/?example=refused&lang=zh-Hant#executive)，在決策摘要下方選「查看輸入 JSON」與「查看輸出 JSON」。前者保留訂單與歷次審查，後者指出原因（`primary`）、負責人（`owner`）和下一步（`handoff`）。切換為「書面同意」，提案可送人工審查，代理仍無權執行或發布。
 
 ## 使用方式
 

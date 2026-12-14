@@ -245,7 +245,21 @@ def illustrations(page, lang, directory, suffix):
     expect(entry.locator("a")).to_have_attribute("href", receipt["url"])
 
 
-def executive(page, lang, output, suffix):
+def check_input_output(page, audit, result):
+    # The side-by-side view and both downloads must match the audit packet.
+    for pane, button, wanted in (("#io-input", "#io-save-input", audit["packet"]),
+                                 ("#io-json", "#io-save-brief", result)):
+        raw = page.locator(pane)
+        expect(raw).to_be_hidden()
+        raw.locator("xpath=..").locator("summary").press("Enter")
+        expect(raw).to_be_visible()
+        assert decode_json(raw.text_content().encode()) == wanted
+        assert decode_json(download(page, button)) == wanted
+        raw.locator("xpath=..").locator("summary").press("Enter")
+    expect(page.locator("#model-io")).to_contain_text(result["handoff"])
+
+
+def executive(page, lang, output, suffix, archived_home):
     card = page.locator("#executive")
     expect(card).to_have_attribute("data-answer", "open")
     control = lambda key: page.locator(f"[data-trial={key}]")
@@ -276,6 +290,8 @@ def executive(page, lang, output, suffix):
     assert result == expected
     audit = decode_json(download(page, "#export-audit"))
     assert audit["brief"] == result and audit["history"][-1]["digest"] == result["assessment"]
+    if not archived_home:
+        check_input_output(page, audit, result)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.emulate_media(media="print")
     page.evaluate("""() => { window.print = () => {
@@ -289,7 +305,7 @@ def executive(page, lang, output, suffix):
     control("tested").press("Enter")
 
 
-def exercise(page, origin, offline, lang, output):
+def exercise(page, origin, offline, lang, output, *, archived_home=False):
     page.set_default_timeout(WAIT)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -306,7 +322,7 @@ def exercise(page, origin, offline, lang, output):
     page.goto(origin + ("phone.html" if offline else "chain.html") + "?lang=" + lang)
     expect(page.locator("#stage-ship")).to_be_visible(timeout=WAIT)
     illustrations(page, lang, output, suffix)
-    executive(page, lang, output, suffix)
+    executive(page, lang, output, suffix, archived_home)
     page.locator("#work-toggle").press("Enter")
     expect(page.locator("#decision")).to_be_focused()
     manifest = load(OUT / "build.json")

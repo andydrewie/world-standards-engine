@@ -312,3 +312,32 @@ p.next {margin-top:15px}
  .summary-only .assignment{margin-top:10px;padding-top:10px}
  .summary-only .segments{display:none}
 }
+
+/* Input and structured decision output */
+#model-io{margin:1.1rem 0 1.3rem;scroll-margin:1rem}
+.io-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.io-grid>div{padding:1.35rem 1.7rem;background:#fffefa;min-width:0}
+.io-grid .io-output{background:#eff6f0;border-left:1px solid var(--rule)}
+.io-label{font-size:.78rem;line-height:1.35;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);font-weight:700;display:flex;gap:.2rem 1rem;align-items:baseline;flex-wrap:wrap;justify-content:space-between}
+.io-label code{font:400 .84rem var(--mono);color:var(--fade);letter-spacing:0;text-transform:none;white-space:normal}
+.io-grid h3{font:normal 1.72rem/1.18 var(--serif);letter-spacing:-.02em;margin:.45rem 0 .9rem}
+.io-grid dl{display:grid;gap:.36rem;margin-bottom:1rem}
+.io-grid dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:.15rem .9rem;flex-wrap:wrap;overflow-wrap:anywhere}
+.io-grid dt{color:var(--fade)}
+.io-grid dd{font-weight:650}
+.io-output dt,.io-output dd{font-family:var(--mono);font-size:.915rem}
+.io-output dl>div:nth-child(2) dd{color:var(--teal);font-weight:700}
+#model-io .meta{margin-top:.7rem}
+#model-io pre{margin:0;max-height:19rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:.86rem/1.55 var(--mono);background:#0c3436;color:#fff9ef;padding:1rem;border-radius:4px}
+#model-io summary{cursor:pointer;color:var(--teal);font-weight:650}
+#model-io button{font-size:.94rem;padding:.45rem 1rem;min-height:44px}
+@media(max-width:790px){
+ .io-grid{grid-template-columns:minmax(0,1fr)}
+ .io-grid>div{padding:1.05rem}
+ .io-grid .io-output{border-left:0;border-top:1px solid var(--rule)}
+ .io-grid h3{font-size:1.5rem}
+ .io-grid dl{gap:.25rem}
+ .io-grid dl>div{font-size:.94rem}
+ .io-output dt,.io-output dd{font-size:.855rem}
+}
+@media print{#model-io{display:none!important}}

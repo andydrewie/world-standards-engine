@@ -257,6 +257,61 @@ function freightPanel(result, inputs) {
     <p>${esc(inputs.basis)}</p><p class="muted">${t("One shipment, transport legs only. No carrier performance or product footprint is inferred.",
       "僅估算一批貨物的運輸路段。無法據此推定承運表現或產品碳足跡。")}</p>${refs(["freight-ghg4","freight-ghg9"])}</details>`;
 }
+// Both panes read one evaluation. A label or a sample selection never evaluates a rule.
+function packetView() {
+  const {packet, brief:b} = review;
+  const trial = ["tested","refused","written"].includes(example);
+  const field = (key, value) => `<div><dt>${key}</dt><dd>${esc(value)}</dd></div>`;
+  const layer = (id, label, value) => `<details>
+    <summary>${label}</summary>
+    <pre tabindex="0" aria-label="${label}" id="${id}">${esc(JSON.stringify(value,null,2))}</pre>
+    </details>`;
+  const fields = [
+    field(t("Order","訂單"), packet.case.order),
+    field(t("Site","場址"), packet.case.site),
+    field(t("Cutoff","截止日"), input().cutoff),
+  ];
+  if (trial) {
+    const change = b.proposalDelta.adhesive;
+    // Only these three prepared packets have a single buyer reply per recorded step.
+    // Retain the configuration at the time of that record, including an earlier A1.
+    const step = packet.steps.map(s => s.input).reverse().find(s => s.add.some(a => a.check === "consent"));
+    const record = step.add.find(a => a.check === "consent");
+    const covered = step.proposal.adhesive;
+    fields.push(field(t("Adhesive","黏著劑"), change.before+" → "+change.proposed));
+    fields.push(field(t("Buyer record","買方紀錄"), covered+" · "+t(record.state==="yes"?"Approved":"Refused",record.state==="yes"?"已同意":"已拒絕")));
+  } else {
+    fields.push(field(t("Entity","主體"),packet.case.entity),field(t("Buyer","買方"),packet.case.buyer));
+  }
+  return `<section id="model-io" aria-label="${t("Order input and structured result","訂單輸入與結構化結果")}">
+    <div class="io-grid">
+      <div class="io-input">
+        <div class="io-label">${t("Input","輸入")} <code>${esc(packet.version)}</code></div>
+        <h3>${t("Order and evidence","訂單與佐證")}</h3>
+        <dl>${fields.join("")}</dl>
+        ${layer("io-input", t("View input JSON","查看輸入 JSON"), packet)}
+        ${btn("io-save-input",t("Download input","下載輸入檔"))}
+      </div>
+      <div class="io-output">
+        <div class="io-label">${t("Output","輸出")} <code>${esc(b.version)}</code></div>
+        <h3>${t("Brief for agents","代理用決策摘要")}</h3>
+        <dl aria-live="polite" aria-atomic="true">
+          ${field("answer", b.answer)}
+          ${field("handoff", b.handoff)}
+          ${field("primary", b.primary ?? "null")}
+          ${field("owner", t(...b.owner))}
+          ${field("permissions.execute", String(b.permissions.execute))}
+        </dl>
+        ${layer("io-json", t("View output JSON","查看輸出 JSON"), b)}
+        ${btn("io-save-brief",t("Download brief","下載摘要"),"primary")}
+      </div>
+    </div>
+    <p class="meta">${t("Replay the input to reproduce this brief. Use handoff to route work. A human still authorizes any action.",
+      "以輸入檔重現這份摘要。依 handoff 分派工作，實際行動仍須人工核准。")}
+      ${local ? t(" Keep both files private. Downloads are unencrypted."," 兩份檔案均未加密，請妥善保管。") : ""}</p>
+  </section>`;
+}
+
 function executive(){
   const b=review.brief, node=$("#executive"), c=b.subject, tally=b.support;
   const lead=b.evidence.find(q=>q.id===b.primary);
@@ -310,6 +365,7 @@ function executive(){
       <p class="meta">${t("One unmet requirement can stop the proposal.","一項必要條件未滿足，即可能阻止提案。")}</p>
       <button id="inspect-primary" class="text-link">${t("Inspect the evidence","查閱佐證")} ↓</button></section>
     </div>
+    ${packetView()}
     <div class="conclusions"><div><span>${t("Business impact","業務影響")}</span><p>${pair(b.consequence)}</p></div>
       <div><span>${t("Alternative","替代方案")}</span><p>${pair(b.fallback)}</p></div>
       <div><span>${t("When to reconsider","重審時機")}</span><p>${pair(b.watch)}</p></div></div>
@@ -471,6 +527,8 @@ document.addEventListener("click",async e=>{
         document.body.classList.add("summary-only");
         try{window.print();}finally{document.body.classList.remove("summary-only");}
         break;
+      case "io-save-input": download("supply-order",review.packet);break;
+      case "io-save-brief":
       case "export-brief": download("decision-brief",review.brief);break;
       case "export-audit": download("supply-impact",review);break;
       case "return-map": $("#stage-"+stage).focus();$("#diagram").scrollIntoView();break;

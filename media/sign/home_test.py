@@ -207,7 +207,7 @@ def main():
                 page.close()
                 page = browser.new_page(**options)
                 public_brief.routes(page, base, lang, PRODUCT)
-                chain_ui.exercise(page, base, True, lang, None)
+                chain_ui.exercise(page, base, True, lang, None, archived_home=True)
                 page.close()
             headline_layout(browser, base)
             recovery(browser, base, site)

@@ -2,6 +2,8 @@
 
 The [English](../../README.md) and [Traditional Chinese](../../README.zh-Hant.md) pages pair the [Twin Pinions film](../../media/sign/README.md#github-playback) with [a supply-chain diagram](decision-path/render.py) and the [phone route](chain/render.py). The illustration follows the [sample decision](../../runs/chain/brief.json). The desktop view shows the buyer’s consent requirement alongside five stages of the supply chain. The phone view pairs the factory test with the buyer’s refusal, then groups the records that still hold. The route is illustrative. Run `python docs/media/decision-path/render.py --check` to check both languages and widths. The [earlier landing-page study](landing/README.md) preserves the historical figures.
 
+The [input and output diagram](decision-io/render.py) replays the three buyer responses. The handoff, decision, changed condition and permission boundary come from those assessments. With the Lean binaries built, run `PYTHONPATH=. python docs/media/decision-io/render.py --check` for English and Traditional Chinese, phone and desktop. The check also compares the excerpts in both READMEs with the refusal brief.
+
 ## Earlier Taiwan 20 release
 
 The previous release used [original Taiwan 20 artwork](tw20/README.md) and [captures from the hosted explorer](../../runs/tw20/visuals/). The Open Graph image is served by GitHub Pages. The repository's social preview is a separate setting.

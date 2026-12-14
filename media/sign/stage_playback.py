@@ -68,7 +68,62 @@ def film_page(html):
     return re.sub(r'href="([a-zA-Z0-9-]+\.mp4)"', lambda m: f'href="{PIN}{m[1]}"', html)
 
 
-def build(base, output, link=False, compact=False):
+def order_view(html):
+    """Use the same order/brief component as the local and standalone readers."""
+    root = HERE.parents[1]
+    ui = root / "apps/scope/ui"
+    js = (ui / "chain.js").read_text()
+    css = (ui / "chain.css").read_text()
+    # Reject unrelated versions of the underlying example data.
+    offline = (root / "runs/chain/phone.html").read_bytes()
+    lock = json.loads((root / "runs/chain/build.json").read_bytes())
+    if digest(offline) != lock["htmlSha256"]:
+        raise ValueError("Regenerate the supply reader before staging")
+    def examples(page):
+        tag = '<script type="application/json" id="data">'
+        return json.loads(page.split(tag, 1)[1].split("</script>", 1)[0])["examples"]
+    if examples(offline.decode()) != examples(html):
+        raise ValueError("Order examples differ across releases")
+    component = js[js.index("// Both panes read"):js.index("function executive(){")]
+    actions = js[js.index('      case "io-save-input"'):js.index('      case "export-brief":')]
+    insert = css[css.index("/* Input and structured decision output */"):]
+    html = once(html, "</style>", insert + "\n</style>")
+    html = once(html, "function executive(){", component + "function executive(){")
+    html = once(html, '    <div class="conclusions">',
+                '    ${packetView()}\n    <div class="conclusions">')
+    html = once(html, '      case "export-brief":', actions + '      case "export-brief":')
+    html = once(html, 't("Compare the next steps.","比較下一步。")',
+                't("See the brief and JSON update below.","查看下方的決策摘要與 JSON。")')
+    html = once(html, '/blob/${esc(commit)}/docs/EXECUTIVE.md#', '/blob/main/docs/EXECUTIVE.md#')
+    html = once(html, "The buyer’s reply</span> <span data-zh=\"下一步就不同。\">changes the next step.",
+                "One order.</span> <span data-zh=\"三種回覆。\">Three possible replies.")
+    html = once(html, 'data-zh="買方回覆不同，"', 'data-zh="同一筆訂單，"')
+    # Leave the historical film homepage reproducible. Update the reader edition
+    # in its title, link preview, script-controlled language switch and visible copy.
+    old_title = "Does approval still apply?"
+    if html.count(old_title) != 3:
+        raise ValueError("Review page titles before updating the reader")
+    html = html.replace(old_title, "Would you sign this?")
+    html = once(html, "換了材料，原核准還有效嗎？", "這份提案，你會簽嗎？")
+    html = once(html, "Review a supplier change with World Standards Engine. Compare three buyer responses to see which requirements still hold and who should act next.",
+                "What has to be true before you sign? Change one buyer response and see the decision brief, evidence and structured output an AI agent can use.")
+    heading = html.split('<h1 id="sign-title">', 1)[1].split('</h1>', 1)[0]
+    html = once(html, heading, '<span data-zh="這份提案，">Would you</span> '
+                '<span><em data-zh="你會簽">sign</em> <span data-zh="嗎？">this?</span></span>')
+    lead = html.split('<div class="invitation">', 1)[1].split('</p>', 1)[0]
+    html = once(html, lead[lead.index('<p '):] + '</p>',
+                '<p data-zh="AI 代理可以擬出提案。要不要投入資金，由你決定。簽字前，用 World Standards Engine 看清楚哪些條件已有佐證、還缺什麼，以及哪些取捨要由你做。">'
+                'An AI agent can draft a proposal. You decide whether to fund it. World Standards Engine shows which conditions the evidence supports, what’s missing and which trade-offs are yours to make.</p>')
+    intro = html.split('<div id="bridge">', 1)[1].split("</div>", 1)[0]
+    old = intro[intro.index("<p "):intro.index("</p>")+4]
+    html = once(html, old,
+                '<p data-zh="在這筆模擬訂單中，新黏著劑 A2 通過了測試。買方原先核准的卻是 A1。切換買方回覆，比對團隊的下一步和 AI 代理可讀的 JSON。範例已預先計算，自己的訂單請在本機審查。">'
+                'In this fictional order, adhesive A2 passed testing. The buyer originally approved A1. Change the buyer’s reply and compare the team’s next step with the JSON an agent can use. These examples are precomputed. Review your own order locally.</p>')
+    return html, {"offlineSha256": lock["htmlSha256"], "componentSha256": digest(component.encode()),
+                  "actionsSha256": digest(actions.encode()), "cssSha256": digest(insert.encode())}
+
+
+def build(base, output, link=False, compact=False, reader=False):
     if output.exists() or output.resolve().is_relative_to(base.resolve()):
         raise ValueError("Choose a new, separate staging folder")
     raw = json.loads((base / "site-manifest.json").read_bytes())
@@ -109,7 +164,11 @@ def build(base, output, link=False, compact=False):
     finder = HERE.parents[1] / "docs/standards/WSE.html"
     (output / "standards").mkdir(exist_ok=True)
     put("standards/index.html", finder.read_bytes())
-    put("index.html", home(read("index.html")))
+    landing = home(read("index.html"))
+    extra = {}
+    if reader:
+        landing, extra["orderReader"] = order_view(landing)
+    put("index.html", landing)
     put("before/index.html", film_page(read("before/index.html")))
     put("before/player.js", player(read("before/player.js")))
     put("before/twin-pinions.html", theater())
@@ -117,7 +176,7 @@ def build(base, output, link=False, compact=False):
     release = json.loads(read("before/release.json"))
     player_files = {k[7:]: v for k, v in files.items() if k.startswith("before/") and k != "before/release.json"}
     put("before/release.json", canonical({**release, **refs, "files": player_files}))
-    site = {**raw, **refs, "standards": {"source": "docs/standards/WSE.html",
+    site = {**raw, **refs, **extra, "standards": {"source": "docs/standards/WSE.html",
                                        "sha256": files["standards/index.html"]}, "files": files, "artifactId": digest(canonical(files))}
     (output / "site-manifest.json").write_bytes(canonical(site))
     print(site["artifactId"], len(files), "files")
@@ -129,4 +188,5 @@ if __name__ == "__main__":
     ap.add_argument("output", type=Path)
     ap.add_argument("--link", action="store_true", help="Use hard links to immutable input files")
     ap.add_argument("--compact", action="store_true", help="Serve the movies from the distribution only")
+    ap.add_argument("--reader", action="store_true", help="Include the synchronized order input and brief")
     build(**vars(ap.parse_args()))

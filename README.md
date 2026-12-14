@@ -1,6 +1,6 @@
 # World Standards Engine
 
-**What could stop this order, and who can clear it?** World Standards Engine runs locally. Give it a proposal, the requirements you want to check and the evidence your team has reviewed. Get a decision brief and structured JSON showing what holds, what changed and who needs to act.
+**A local decision engine for people and AI agents.** Give World Standards Engine a proposal, the requirements to check and reviewed evidence. It returns a decision brief for the person signing off and structured JSON for the agent preparing the next step.
 
 [Choose a task](docs/standards/tasks.md) · [Standards](https://andydrewie.github.io/world-standards-engine/standards/) · [Run locally](#run-the-engine) · [Agent interface](docs/decision-brief-v1.json) · [Sample output](runs/chain/brief.json) · [繁體中文](README.zh-Hant.md)
 
@@ -13,9 +13,44 @@
   </picture>
 </a>
 
-## The new adhesive passed testing. Can the factory use it?
+## From proposal to decision brief
 
-**The buyer refused the change.** In this [sample order](runs/chain/change.json), the [brief](runs/chain/brief.json) recommends keeping A1 within its approved use. Switching to A2 would leave the packaging’s fiber calculation unchanged because that calculation excludes adhesives.
+**Can the factory switch from adhesive A1 to A2?** In this fictional order, A2 passed the factory tests. The buyer’s original approval covers A1. The order requires written consent for the change.
+
+[Try all three buyer responses](https://andydrewie.github.io/world-standards-engine/?example=refused#executive) · [Input JSON](runs/chain/change.json) → [Output JSON](runs/chain/brief.json)
+
+<picture>
+  <source media="(max-width: 720px)" srcset="docs/media/decision-io/flow-en-small.svg">
+  <img width="100%" src="docs/media/decision-io/flow-en.svg" alt="Approval for A1 alone leaves the A2 switch open. A refusal puts it on hold. Written consent makes it ready for human review. None authorizes execution.">
+</picture>
+
+**Try it.** Switch between **Old approval** and **Refused**. Both show 15 of 16 checks supported. One means “ask the buyer.” The other means “hold the change.” Choose **Written consent** and the proposal is ready for human review.
+
+**Use your own order.** [Run locally](#run-the-engine) with `./scripts/review --decision`. In the [order workspace](http://127.0.0.1:8765/chain.html), choose **Order details → New review**. Enter the parties, site, current and proposed materials, and applicable terms. Record each dated finding with its source. The public examples use prepared results.
+
+**What an agent receives** · Selected fields from [`decision-brief/1`](runs/chain/brief.json) when the buyer refuses A2
+
+~~~json
+{
+  "answer": "no",
+  "handoff": "hold-proposal",
+  "primary": "consent",
+  "owner": ["Account lead", "客戶主管"],
+  "permissions": {
+    "execute": false,
+    "publish": false
+  },
+  "changes": {
+    "revised": ["consent"]
+  }
+}
+~~~
+
+The account lead can take a revised proposal to the buyer. The agent can identify that task from the brief. Only an authorized person can approve the change.
+
+## Why the buyer has a say
+
+The factory is a customer upstream and a supplier downstream. Changing the adhesive leaves the packaging’s fiber calculation intact because it excludes adhesives. The buyer’s consent is a separate condition.
 
 <picture>
   <source media="(max-width: 720px)" srcset="docs/media/decision-path/flow-en-small.svg">
@@ -42,6 +77,10 @@
 The route illustrates the questions at each handoff. The cited specifications are public. The order and buyer response are simulated.
 
 </details>
+
+## What people decide
+
+An AI agent can prepare a proposal for a board vote. **Which conditions must be met, and which trade-offs can the board accept?** A lower price can help rank eligible plans. It cannot supply missing consent. The film’s [budget example](media/sign/README.md#five-reviews) also separates approving a budget from authorizing work. People decide whether to commit capital.
 
 ## Which requirements apply?
 
@@ -118,8 +157,6 @@ Inspect the [JSON field guide](docs/decision-brief-v1.json) before installing. I
 ~~~sh
 ./scripts/review --brief supply - < runs/chain/change.json > brief.json
 ~~~
-
-In the [retained result](runs/chain/brief.json), `changes.revised` contains `consent`. The same question now has a different answer. An approval that covers only the original material calls for follow-up. A refusal changes `handoff` to `hold-proposal`. A system that tracks only the number of open tasks would miss that change.
 
 The [integration contract](docs/EXECUTIVE.md#integration-contract) covers supply orders, buyer claims, equipment, design inputs and trial extensions. The default output is one bilingual `decision-brief/1` object. **Exit code 0 means the evaluation ran successfully.** Read `handoff` before routing work.
 

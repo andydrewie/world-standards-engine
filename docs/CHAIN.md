@@ -4,6 +4,8 @@ Start with the [executive brief](https://andydrewie.github.io/world-standards-en
 
 [Follow a phone](../research/chain/README.md) is public research. The [standalone file](../runs/chain/phone.html?raw=true) contains the interactive map, source receipts and already evaluated decisions. Open it in a browser, choose a stage, switch between the fictional changes and export the result. No data entry or server is needed. To evaluate a new order, use the local editor or the command interface below.
 
+**Replay the same decision.** In the [refusal example](https://andydrewie.github.io/world-standards-engine/?example=refused#executive), choose **Download input** and **Download brief**. After [setup](EXECUTIVE.md#review-your-own-order), replay the saved file with `./scripts/review --brief supply supply-order.json` from the checkout, substituting the path to your download. Compare the JSON values, including `assessment`, `answer`, `handoff`, `changes` and `permissions`. A brief alone lacks the order history required for replay.
+
 ## Prepare a review
 
 Use Python 3.12, Bash and [Elan](https://lean-lang.org/install/). The first launch needs network access for the pinned packages and Lean toolchain. From this branch run

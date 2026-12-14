@@ -4,6 +4,8 @@
 
 Start with [the original order](intake.json), [a proposed route change](order.json) or [a refusal after testing](change.json). All three use fictional parties. The research snapshot is dated **12 December 2026 UTC**. The modeled reviews in January 2027 and order date in February 2027 are scenario inputs. Publisher dates and planned activity dates are separate.
 
+[Compare the order with its brief](https://andydrewie.github.io/world-standards-engine/?example=refused#executive) · [中文](https://andydrewie.github.io/world-standards-engine/?example=refused&lang=zh-Hant#executive). **Download input** saves the native review packet, including its history. **Download brief** saves the matching bilingual result. For **Refused**, compare [change.json](change.json) with [brief.json](brief.json). The two other replies are alternative scenarios.
+
 ## From decision to action
 
 [The new task list](actions.json) keeps active requests separate from the entire change history. In the [independent desk lamp exercise](../../research/chain/transfer/README.md) the air proposal changed five evidence bindings but required only two tasks. All four original assessment digests must match after adding the projection. The buyer example keeps its own additional footprint commitment.

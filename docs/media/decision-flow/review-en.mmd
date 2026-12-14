@@ -1,0 +1,26 @@
+---
+config:
+  flowchart:
+    nodeSpacing: 14
+    rankSpacing: 30
+    padding: 7
+---
+flowchart TB
+    accTitle: How WSE supports a decision
+    p["Person or AI agent<br/>Proposal"]
+    r["Reviewers<br/>Rules + evidence"]
+    w["World Standards Engine<br/>Check the proposal"]
+    b["Brief + JSON<br/>Findings and gaps"]
+    d["Decision maker<br/>Approve, revise or decline"]
+    x["External system<br/>Carry out the action"]
+    p --> w
+    r --> w
+    w --> b --> d
+    d -->|If authorized| x
+    x -. New facts .-> w
+    classDef record fill:#f9f5e9,stroke:#9a8760,color:#173c3c
+    classDef core fill:#103b3b,stroke:#23726a,color:#ffffff,stroke-width:2px
+    classDef choice fill:#ffebd2,stroke:#b4542c,color:#63270e
+    class p,r,b,x record
+    class w core
+    class d choice

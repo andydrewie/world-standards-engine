@@ -95,34 +95,12 @@ Reviewers select the policy and confirm which edition, jurisdiction and terms ap
 
 **Before an organization commits money, time or capacity, what must be true?** A person or an agent can prepare a proposal. WSE checks the supplied requirements and evidence. The same brief tells a person what needs attention and gives software a structured next step.
 
-```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 14
-    rankSpacing: 30
-    padding: 7
----
-flowchart TB
-    accTitle: How WSE supports a decision
-    p["Person or agent<br/>Proposal"]
-    r["Reviewers<br/>Rules + evidence"]
-    w["World Standards Engine<br/>Check the proposal"]
-    b["Decision brief + JSON<br/>Findings and gaps"]
-    d["Authorized person<br/>Approve, revise or decline"]
-    x["External system<br/>Carry out the action"]
-    p --> w
-    r --> w
-    w --> b --> d
-    d -->|If authorized| x
-    x -. New facts .-> w
-    classDef record fill:#f9f5e9,stroke:#9a8760,color:#173c3c
-    classDef core fill:#103b3b,stroke:#23726a,color:#ffffff,stroke-width:2px
-    classDef choice fill:#ffebd2,stroke:#b4542c,color:#63270e
-    class p,r,b,x record
-    class w core
-    class d choice
-```
+<picture>
+  <source media="(max-width: 720px)" srcset="docs/media/decision-flow/review-en-small-print.svg">
+  <img width="100%" src="docs/media/decision-flow/review-en-print.svg" alt="People or AI agents propose an action. Reviewers supply the rules and evidence. WSE returns findings and gaps in a brief and JSON. An authorized person decides. Another system acts only with authorization. New facts can reopen review.">
+</picture>
+
+[Mermaid source](docs/media/decision-flow/review-en.mmd)
 
 People decide which requirements apply and who may act. A new record can prompt a fresh review. In the [worked example](docs/DECISION-RECORD.md), changing the buyer’s reply changes the next step while the fiber calculation still holds.
 
@@ -195,30 +173,12 @@ Follow one phone from extraction to recovery. A batch certificate identifies a m
 
 **Proposed evidence exchange.** A supplier could give each recipient access to the relevant parts of one test report. Each recipient would check it against a different claim.
 
-```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 14
-    rankSpacing: 30
-    padding: 7
----
-flowchart TB
-    accTitle: One report, three separate reviews
-    s["Supplier test report<br/>Shared by permission"]
-    lot["Lot, site, revision and date"]
-    f["Factory<br/>Lot?"]
-    b["Buyer<br/>Revision?"]
-    a["Auditor<br/>Period?"]
-    s --> lot
-    lot --> f
-    lot --> b
-    lot --> a
-    classDef record fill:#f9f5e9,stroke:#9a8760,color:#173c3c
-    classDef core fill:#103b3b,stroke:#23726a,color:#ffffff,stroke-width:2px
-    class s,f,b,a record
-    class lot core
-```
+<picture>
+  <source media="(max-width: 720px)" srcset="docs/media/decision-flow/report-en-small-print.svg">
+  <img width="100%" src="docs/media/decision-flow/report-en-print.svg" alt="Proposed exchange. A supplier shares permitted fields of a test report. The factory checks the lot, the buyer checks the revision and the auditor checks the period.">
+</picture>
+
+[Mermaid source](docs/media/decision-flow/report-en.mmd)
 
 If the supplier corrects the lot number, the factory needs to check the match again. The correction alone says nothing about buyer consent. WSE already supports a [local review of certificate scope](docs/standards/supplier.md). Cross-company sharing is a design proposal.
 

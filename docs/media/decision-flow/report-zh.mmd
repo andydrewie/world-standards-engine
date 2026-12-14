@@ -1,0 +1,22 @@
+---
+config:
+  flowchart:
+    nodeSpacing: 14
+    rankSpacing: 30
+    padding: 7
+---
+flowchart TB
+    accTitle: 一份報告，三方分別審查
+    s["供應商檢測報告<br/>依授權分享"]
+    lot["批號、廠址、版次與日期"]
+    f["工廠<br/>是這一批嗎？"]
+    b["買方<br/>版次相符嗎？"]
+    a["稽核人員<br/>在查核期間內嗎？"]
+    s --> lot
+    lot --> f
+    lot --> b
+    lot --> a
+    classDef record fill:#f9f5e9,stroke:#9a8760,color:#173c3c
+    classDef core fill:#103b3b,stroke:#23726a,color:#ffffff,stroke-width:2px
+    class s,f,b,a record
+    class lot core

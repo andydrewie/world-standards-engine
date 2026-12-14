@@ -1,0 +1,26 @@
+---
+config:
+  flowchart:
+    nodeSpacing: 14
+    rankSpacing: 30
+    padding: 7
+---
+flowchart TB
+    accTitle: WSE 如何協助決策
+    p["人或 AI 代理<br/>提出方案"]
+    r["審查人員<br/>適用要求與佐證"]
+    w["World Standards Engine<br/>核對提案與佐證"]
+    b["決策摘要與 JSON<br/>哪些有依據？還缺什麼？"]
+    d["有權決策的人<br/>核准、退回修改或否決"]
+    x["外部系統<br/>依授權執行"]
+    p --> w
+    r --> w
+    w --> b --> d
+    d -->|取得授權後| x
+    x -. 新佐證 .-> w
+    classDef record fill:#f9f5e9,stroke:#9a8760,color:#173c3c
+    classDef core fill:#103b3b,stroke:#23726a,color:#ffffff,stroke-width:2px
+    classDef choice fill:#ffebd2,stroke:#b4542c,color:#63270e
+    class p,r,b,x record
+    class w core
+    class d choice

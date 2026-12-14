@@ -1,16 +1,22 @@
 # Presentation evidence
 
-The [English](../../README.md) and [Traditional Chinese](../../README.zh-Hant.md) pages lead with the [film](../../media/sign/README.md#github-playback) and 24 decisions that link to the [standards guide](../standards/tasks.md). Three illustrations answer different questions.
+The [English](../../README.md) and [Traditional Chinese](../../README.zh-Hant.md) pages lead with the [film](../../media/sign/README.md#github-playback) and 26 decisions that link to the [standards guide](../standards/tasks.md). The illustrations answer different questions.
 
+- [Where does WSE fit?](decision-flow/review-en.mmd) The engine checks a proposal and passes a brief to the decision maker. People retain authority.
+- [What can be reused?](decision-flow/report-en.mmd) Three reviewers could ask different questions of a report shared by permission. This exchange is a proposal.
+- [What should a successor remember?](decision-flow/history.mmd) The proposed [decision history](../DECISION-ROUTING.md#what-the-next-decision-should-remember) keeps earlier assumptions available for comparison with outcomes.
 - [Whose requirements reach the factory?](decision-path/render.py) Goods and records travel downstream. Buyer terms can travel upstream by contract. The five stages are illustrative.
 - [What does the model return?](decision-io/render.py) The generator checks three consent records against the evaluator. It also compares the selected JSON fields in both READMEs to the refusal brief.
 - [Where else could a record matter?](chain/render.py) Eight stages trace materials, production, retail, use and recovery. The [interactive route](../../runs/chain/phone.html?raw=true) still uses editable stage labels.
 
 ## Check the phone and desktop diagrams
 
+GitHub’s interactive viewer can cover labels on narrow screens. The [layout script](decision-flow/render.py) uses the labels and checks the edges of the English and Chinese Mermaid graphs before drawing separate phone and desktop layouts. The history loop has one [hand-authored layout](decision-flow/history.svg) for both widths. When editing it, update its Mermaid source too.
+
 Each editable SVG has a corresponding `-print.svg` for GitHub. These copies store the lettering as vector outlines, so a device substituting a wider font cannot move or clip a label. They retain the accessible titles, descriptions and individual labels. The README also supplies alt text. After changing an illustration, rebuild its source with the corresponding generator, then export with Inkscape 1.4, Liberation and Noto CJK fonts. Inspect both sizes and languages before committing the [new hashes](readme-art.json). CI checks the paired files and measures every label in an offline Chromium page. It rejects overlaps, missing labels and less than 1.5% clearance to the edge.
 
 ~~~sh
+python docs/media/decision-flow/render.py
 python docs/media/decision-path/render.py
 PYTHONPATH=. python docs/media/decision-io/render.py
 python docs/media/readme_art.py

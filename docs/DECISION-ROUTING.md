@@ -59,29 +59,9 @@ An organization may adopt a reviewed faith-based financing requirement, trading 
 
 ## What the next decision should remember
 
-```mermaid
----
-config:
-  flowchart:
-    padding: 7
-    rankSpacing: 28
----
-flowchart TB
-    accTitle: How outcomes inform a new review
-    p["Proposal and mandate<br/>Version at review"]
-    e["Evidence and assumptions<br/>Known at the time"]
-    h["Human decision<br/>Reasons and conditions"]
-    o["Observed outcome<br/>Forecast vs actual"]
-    n["Next review<br/>What changed?"]
-    p --> e --> h --> o --> n
-    n -. New version .-> p
-    classDef record fill:#f9f5e9,stroke:#9a8760,color:#173c3c
-    classDef core fill:#103b3b,stroke:#23726a,color:#ffffff,stroke-width:2px
-    classDef choice fill:#ffebd2,stroke:#b4542c,color:#63270e
-    class p,e,o record
-    class n core
-    class h choice
-```
+<img src="media/decision-flow/history-print.svg" width="460" alt="Proposed review cycle. Preserve the proposal and mandate, the evidence and assumptions known at the time, and the human decision with its reasons. Compare the forecast with the actual outcome. A new review records what changed in a new version.">
+
+[Mermaid source](media/decision-flow/history.mmd) · [Editable diagram](media/decision-flow/history.svg)
 
 Keep the original assumptions intact. A successor should be able to ask what the founder expected, what actually happened, who disagreed and what would justify a different decision. Record changes to the mandate separately. The governing instrument and applicable law determine who may vote or grant an exception. Trustees retain their duties and custody remains separate.
 

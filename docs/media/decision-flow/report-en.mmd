@@ -1,0 +1,22 @@
+---
+config:
+  flowchart:
+    nodeSpacing: 14
+    rankSpacing: 30
+    padding: 7
+---
+flowchart TB
+    accTitle: One report, three separate reviews
+    s["Supplier test report<br/>Shared by permission"]
+    lot["Lot, site, revision and date"]
+    f["Factory<br/>Was this lot tested?"]
+    b["Buyer<br/>Correct revision?"]
+    a["Auditor<br/>Within the period?"]
+    s --> lot
+    lot --> f
+    lot --> b
+    lot --> a
+    classDef record fill:#f9f5e9,stroke:#9a8760,color:#173c3c
+    classDef core fill:#103b3b,stroke:#23726a,color:#ffffff,stroke-width:2px
+    class s,f,b,a record
+    class lot core

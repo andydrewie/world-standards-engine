@@ -68,7 +68,11 @@ def main():
         page = (HERE.parents[1] / name).read_text()
         if check:
             check_reading_order(page)
-        for group in ("decision-path/flow", "decision-io/flow", "chain/route"):
+        for chart in ("review", "report"):
+            assert f"(docs/media/decision-flow/{chart}-{lang}.mmd)" in page
+        for group in (
+                "decision-path/flow", "decision-io/flow", "chain/route",
+                "decision-flow/review", "decision-flow/report"):
             for size in ("", "-small"):
                 stem = f"{group}-{lang}{size}"
                 original = HERE / (stem + ".svg")
@@ -78,7 +82,14 @@ def main():
                 record[stem] = verify(original, output)
                 if check:
                     assert f'"docs/media/{stem}-print.svg"' in page, f"Missing {output} in {name}"
+    history = "decision-flow/history"
+    source, output = HERE / (history + ".svg"), HERE / (history + "-print.svg")
+    if not check:
+        output.write_bytes(export(source))
+    record[history] = verify(source, output)
     if check:
+        routing = (HERE.parent / "DECISION-ROUTING.md").read_text()
+        assert f'"media/{history}-print.svg"' in routing and f"(media/{history}.mmd)" in routing
         if json.loads(LOCK.read_bytes()) != record:
             parser.error("Regenerate and inspect README art with python docs/media/readme_art.py")
     else:

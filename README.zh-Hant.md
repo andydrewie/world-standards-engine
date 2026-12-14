@@ -95,34 +95,12 @@ World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸
 
 **投入資金、時間或產能前，哪些條件必須成立？** 人或 AI 代理可以準備提案。WSE 依選定的要求核對佐證。同一份摘要讓人看出還要處理什麼，也讓軟體讀到下一步。
 
-```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 14
-    rankSpacing: 30
-    padding: 7
----
-flowchart TB
-    accTitle: WSE 如何協助決策
-    p["人或 AI 代理<br/>提出方案"]
-    r["審查人員<br/>適用要求與佐證"]
-    w["World Standards Engine<br/>核對提案與佐證"]
-    b["決策摘要與 JSON<br/>哪些有依據？還缺什麼？"]
-    d["有權決策的人<br/>核准、退回修改或否決"]
-    x["外部系統<br/>依授權執行"]
-    p --> w
-    r --> w
-    w --> b --> d
-    d -->|取得授權後| x
-    x -. 新佐證 .-> w
-    classDef record fill:#f9f5e9,stroke:#9a8760,color:#173c3c
-    classDef core fill:#103b3b,stroke:#23726a,color:#ffffff,stroke-width:2px
-    classDef choice fill:#ffebd2,stroke:#b4542c,color:#63270e
-    class p,r,b,x record
-    class w core
-    class d choice
-```
+<picture>
+  <source media="(max-width: 720px)" srcset="docs/media/decision-flow/review-zh-small-print.svg">
+  <img width="100%" src="docs/media/decision-flow/review-zh-print.svg" alt="人或 AI 代理提出方案。審查人員提供適用要求與佐證。WSE 產生決策摘要與 JSON，交由有權決策的人判斷。外部系統另依授權執行。有新佐證時可重審。">
+</picture>
+
+[Mermaid 原始碼](docs/media/decision-flow/review-zh.mmd)
 
 適用哪些要求、誰有權執行，都由人確認。取得新佐證後可以重審。[實例](docs/DECISION-RECORD.md#買方已拒絕換料)中，買方的回覆改變了下一步，包裝纖維含量的計算依然有效。
 
@@ -195,30 +173,12 @@ flowchart TB
 
 **佐證共享構想。** 供應商可以分別授權各方讀取檢測報告中需要的部分，各方再針對自己的問題查核。
 
-```mermaid
----
-config:
-  flowchart:
-    nodeSpacing: 14
-    rankSpacing: 30
-    padding: 7
----
-flowchart TB
-    accTitle: 一份報告，三方分別審查
-    s["供應商依授權分享檢測報告"]
-    lot["批號、廠址、版次與日期"]
-    f["工廠<br/>批號？"]
-    b["買方<br/>版次？"]
-    a["稽核人員<br/>期間？"]
-    s --> lot
-    lot --> f
-    lot --> b
-    lot --> a
-    classDef record fill:#f9f5e9,stroke:#9a8760,color:#173c3c
-    classDef core fill:#103b3b,stroke:#23726a,color:#ffffff,stroke-width:2px
-    class s,f,b,a record
-    class lot core
-```
+<picture>
+  <source media="(max-width: 720px)" srcset="docs/media/decision-flow/report-zh-small-print.svg">
+  <img width="100%" src="docs/media/decision-flow/report-zh-print.svg" alt="共享構想。供應商依授權提供報告欄位，工廠查批號、買方查版次、稽核人員查期間。">
+</picture>
+
+[Mermaid 原始碼](docs/media/decision-flow/report-zh.mmd)
 
 供應商更正批號後，工廠須重新比對批次。更正批號本身無法證明買方同意換料。目前可在本機[查核證書範圍](docs/standards/supplier.md)，跨公司共享佐證仍是構想。
 

@@ -7,7 +7,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 HERE = Path(__file__).resolve().parent
-SERIES = ("decision-io/flow", "decision-path/flow", "chain/route")
+SERIES = ("decision-io/flow", "decision-path/flow", "chain/route",
+          "decision-flow/review", "decision-flow/report")
 MARGIN = 0.015
 
 
@@ -28,6 +29,12 @@ def check(page, svg):
                 throw Error('Expected an outlined path or group with a label');
             const b = el.getBoundingClientRect();
             if (!b.width || !b.height) throw Error('Empty lettering for ' + label);
+            const card = el.closest('g[id^="node-"]')?.querySelector(':scope > rect');
+            if (card) {
+                const r = card.getBoundingClientRect();
+                if (Math.min(b.left-r.left, r.right-b.right, b.top-r.top, r.bottom-b.bottom) < 8)
+                    throw Error('Lettering too close to edge of ' + card.parentNode.id + ': ' + label);
+            }
             return [label, (b.left-frame.left)/frame.width, (b.top-frame.top)/frame.height,
                            (b.right-frame.left)/frame.width, (b.bottom-frame.top)/frame.height];
         });
@@ -49,14 +56,16 @@ def main():
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=os.getenv("WSE_CHROMIUM_BIN"))
         page = browser.new_page(offline=True, java_script_enabled=False)
-        for series, lang, size in product(SERIES, ("en", "zh"), ("", "-small")):
-            name = f"{series}-{lang}{size}-print.svg"
+        images = [f"{series}-{lang}{size}-print.svg"
+                  for series, lang, size in product(SERIES, ("en", "zh"), ("", "-small"))]
+        images.append("decision-flow/history-print.svg")
+        for name in images:
             try:
                 total += check(page, (HERE / name).read_text(encoding="utf-8"))
             except Exception as error:
                 raise SystemExit(f"{name} — {error}") from error
         browser.close()
-    print(f"Checked {total} outlined labels across 12 README diagrams.")
+    print(f"Checked {total} outlined labels across {len(images)} diagrams.")
 
 
 if __name__ == "__main__":

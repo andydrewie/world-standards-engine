@@ -676,7 +676,7 @@ function shell() {
   $("#skip").textContent=t("Skip to decision","跳到決策結果");
   $("#nav").innerHTML=`<span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>World Standards Engine</span>
     <div class="row">${local || document.documentElement.dataset.site ?
-      `<a id="review-index" class="quiet button" href="reviews/${t("","zh-Hant.html")}">${t("Reviews","審查")}</a>` : ""}
+      `<a id="standards-index" class="quiet button" href="standards/${t("","?lang=zh-Hant")}">${t("Standards","規範")}</a><a id="review-index" class="quiet button" href="reviews/${t("","zh-Hant.html")}">${t("Reviews","審查")}</a>` : ""}
     ${btn("lang",t("繁體中文","English"))}
     </div>`;
   $("#intro").innerHTML=`<div><div class="eyebrow">${t("Apple · Public research","Apple · 公開研究")} &nbsp; / &nbsp; ${data.research.atlas.observed}</div>

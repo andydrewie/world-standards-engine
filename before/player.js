@@ -129,7 +129,7 @@
     });
     if (location.hash === anchor.hash) target.open = true;
   }
-      display.addEventListener("change", () => {
+  display.addEventListener("change", () => {
     if (!manual) showCut(display.matches ? "portrait" : "landscape", page.dataset.audio);
   });
   selectLanguage(chinese);

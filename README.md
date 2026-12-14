@@ -4,16 +4,14 @@ World Standards Engine evaluates business proposals against selected laws, stand
 
 [Coverage](COVERAGE.md) · [Run locally](#run-the-engine) · [Agent interface](docs/decision-brief-v1.json) · [Sample output](runs/chain/brief.json) · [繁體中文](README.zh-Hant.md)
 
-<video controls preload="none" poster="media/before/posters/landscape.jpg" src="https://andydrewie.github.io/world-standards-engine/before/landscape-en.mp4" width="100%">
-<a href="https://andydrewie.github.io/world-standards-engine/before/">
+<a href="https://andydrewie.github.io/world-standards-engine/before/landscape-en.mp4">
   <picture>
     <source media="(max-width: 560px) and (orientation: portrait) and (pointer: coarse) and (hover: none)" srcset="media/before/posters/portrait.jpg">
-    <img width="100%" src="media/before/posters/landscape.jpg" alt="Play Before You Say Yes with sound, 59.4 seconds.">
+    <img width="100%" src="media/before/posters/landscape.jpg" alt="Play Before You Say Yes in English, 59.4 seconds.">
   </picture>
 </a>
-</video>
 
-[▶ Watch Before You Say Yes · 59.4 s](https://andydrewie.github.io/world-standards-engine/before/) · [國語版](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant&audio=cmn) · [Film notes](media/sign/README.md)
+[▶ Watch in HD · 59.4 s](https://andydrewie.github.io/world-standards-engine/before/landscape-en.mp4) · [Phone edition](https://andydrewie.github.io/world-standards-engine/before/portrait-en.mp4) · [國語直式](https://andydrewie.github.io/world-standards-engine/before/portrait-cmn-zh-Hant.mp4) · [Film notes](media/sign/README.md)
 
 ## Sources and implemented checks
 

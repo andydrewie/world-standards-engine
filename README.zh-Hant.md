@@ -4,16 +4,14 @@ World Standards Engine 依選定的法規、標準、合約與內規審查企業
 
 [涵蓋範圍](COVERAGE.md) · [在本機執行](#在本機執行) · [代理介面](docs/decision-brief-v1.json) · [輸出範例](runs/chain/brief.json) · [English](README.md)
 
-<video controls preload="none" poster="media/before/posters/landscape.jpg" src="https://andydrewie.github.io/world-standards-engine/before/landscape-cmn-zh-Hant.mp4" width="100%">
-<a href="https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant">
+<a href="https://andydrewie.github.io/world-standards-engine/before/portrait-cmn-zh-Hant.mp4">
   <picture>
     <source media="(max-width: 560px) and (orientation: portrait) and (pointer: coarse) and (hover: none)" srcset="media/before/posters/portrait.jpg">
-    <img width="100%" src="media/before/posters/landscape.jpg" alt="播放《在你答應之前》國語版，59.4 秒。">
+    <img width="100%" src="media/before/posters/landscape.jpg" alt="播放《在你答應之前》國語直式版，59.4 秒。">
   </picture>
 </a>
-</video>
 
-[▶ 播放《在你答應之前》 · 國語 · 59.4 秒](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant) · [英語配繁中字幕](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant&audio=en) · [製作紀錄](media/sign/README.md)
+[▶ 國語直式 · 59.4 秒](https://andydrewie.github.io/world-standards-engine/before/portrait-cmn-zh-Hant.mp4) · [英語橫式](https://andydrewie.github.io/world-standards-engine/before/landscape-en.mp4) · [下載國語橫式](https://raw.githubusercontent.com/andydrewie/world-standards-engine/7adc9ea6cf35372f9f341c2193c3b9c82fa82bac/before/landscape-cmn-zh-Hant.mp4) · [製作紀錄](media/sign/README.md)
 
 ## 規範來源與已實作的檢查
 

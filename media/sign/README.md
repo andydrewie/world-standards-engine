@@ -81,7 +81,7 @@ For the earlier lift and seals pass [polish.py](polish.py) also accepts the earl
 
 The [earlier shuttered](with-shutters.json) and [open-rail](open-rail.json) receipts preserve the two preceding edits. The [Twin Pinions edit](open_rail.py) accepts the exact open-rail films as its input. Supply the new GATE and unchanged REOPEN negatives in the same folder, with the two orientations numbered 0 and 1. The quick camera command `bash restore_scene/render.sh /tmp/line07-gate 1080 GATE` generates just the two new GATE negatives. Run `python3 open_rail.py PRIOR NEGATIVES WORK` with a fresh work folder. The output goes to `WORK/release`. The edit copies each AAC stream and joins at the first independent frame after GATE, retaining 1,532 or 1,533 surrounding H.264 packets. The standard full build above also contains the selected motion.
 
-[Release hashes](dist.json) and [decoder measurements](decoded.json) identify the ten finished exports and six subtitle files. Encoding can vary by platform. The [preview manifest](previews.json) ties the four silent GitHub previews to their captioned releases. Open the player for sound, controls and selectable subtitles.
+[Release hashes](dist.json) and [decoder measurements](decoded.json) identify the ten finished exports and six subtitle files. Encoding can vary by platform. The [preview manifest](previews.json) ties the four archived silent previews to their captioned releases. Open the player for sound, controls and selectable subtitles.
 
 Stock Kokoro voices use [am_michael](../before/records/RIGHTS.md) and [zf_019](https://huggingface.co/onnx-community/Kokoro-82M-v1.1-zh-ONNX/blob/6cc0f0d2ebe369a68b0df87c2b65c1af8c0ac3e3/voices/zf_019.bin). No voice cloning or model weights are included. [English takes](read_en.py) and [placement](place_en.py) use the same v1 model files as the original. [Mandarin takes](read_cmn.py) use the [timed phonemes](read.json) and [pinned model](../mandarin/README.md#narration-sources) with the new female preset. A fresh synthesis can vary at the sample level. The production build uses the retained voice stem to preserve the performance. Rights and attribution for the fonts, terrain, prior effects and source material follow the original records. No general project license is granted by the film package.
 
@@ -109,3 +109,9 @@ The [site manifest](https://andydrewie.github.io/world-standards-engine/site-man
 [pz]: https://andydrewie.github.io/world-standards-engine/before/portrait-zh-Hant.mp4
 [pc]: https://andydrewie.github.io/world-standards-engine/before/portrait-cmn.mp4
 [pt]: https://andydrewie.github.io/world-standards-engine/before/portrait-cmn-zh-Hant.mp4
+
+## GitHub playback
+
+The linked poster opens a captioned MP4 directly, as in [Lean U.S. Law](https://github.com/lexifina/lean-us-law/blob/07d1dc154aefdea4e156a0fdb794ed8ac71d43cc/README.md#L122-L124). GitHub removed a native HTML video and its nested fallback in a rendered branch test. The standalone picture defaults to landscape. Compact upright touch screens can request the portrait illustration. The links beneath it give an explicit choice of format.
+
+At review on 14 December 2026 GitHub Pages served an earlier cut. The Mandarin landscape links on Pages returned zero bytes, so the Mandarin poster opens the playable captioned vertical cut and a separate link downloads a landscape MP4 from the [distribution tree](https://github.com/andydrewie/world-standards-engine/tree/7adc9ea6cf35372f9f341c2193c3b9c82fa82bac/before). The signed exports above have their own hashes. Neither a green source build nor a successful HTTP header establishes which film plays.

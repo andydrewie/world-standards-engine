@@ -2,7 +2,7 @@
 
 The five stages compress the conceptual route in research/chain/README.md.
 See docs/CHAIN.md for the separate roles of qualification, consent and delivery.
-This illustration asserts no actual chain of custody or computed finding.
+The simulated outcome is from runs/chain/brief.json. No actual custody is implied.
 Run this file to rebuild the four SVGs, or pass --check to verify them.
 """
 
@@ -205,106 +205,111 @@ def buyer():
 
 STATIONS = [
     (mine, ("Mine", "礦場"), ("Origin record", "原料產地紀錄")),
-    (refinery, ("Refiner", "精煉廠"), ("Batch certificate", "批次證明")),
-    (factory, ("Manufacturer", "製造商"), ("Process revision", "製程版本")),
-    (freight, ("Carrier", "承運商"), ("Bill of lading", "提單")),
-    (buyer, ("Customer", "客戶"), ("Buyer consent", "買方同意書")),
+    (refinery, ("Refiner", "精煉廠"), ("Batch record", "批次紀錄")),
+    (factory, ("Factory", "工廠"), ("A2 passes tests", "A2 通過測試")),
+    (freight, ("Carrier", "承運商"), ("Route confirmed", "運輸路線已確認")),
+    (buyer, ("Buyer", "買方"), ("Rejects A2", "拒絕採用 A2")),
 ]
-TITLE = ("Can the factory switch materials?", "工廠可以更換材料嗎？")
-ROLE = ("It buys materials upstream and supplies products downstream.", "製造商向上游採購材料，也向下游客戶供貨。")
-TEST = ("Does the buyer’s approval cover the new material?", "買方原有的同意書也涵蓋新材料嗎？")
-DESC = ("In this example, a factory buys processed materials and supplies a finished product. "
-        "Buyer requirements can travel upstream by contract. Evidence includes origin, batch, "
-        "process and shipment records. Check the scope of buyer consent.",
-        "示意圖。工廠採購加工後的原料並供應成品。買方要求可透過合約傳到上游，"
-        "原料產地、批次、製程與運輸紀錄則可隨貨向下游傳遞。須核對買方同意書的適用範圍。")
+TITLE = ("Can we switch to A2?", "能換用 A2 嗎？")
+ROLE = ("A1 is the approved adhesive.", "目前核准的黏著劑是 A1。")
+DECISION = ("Keep A1. Hold the switch.", "沿用 A1，暫緩換料。")
+DESC = ("The factory’s tests support adhesive A2. The buyer refuses A2, so the factory keeps A1. "
+        "The origin, batch and transport records still hold.",
+        "工廠的測試支持 A2，但買方拒絕換料。工廠繼續使用 A1。產地、批次與運輸紀錄仍有效。")
 
 
 def illustration(draw, x, y, scale):
-    return group([oval(93,125,79,9,"#e5e3d6"), *draw()],f"translate({x} {y}) scale({scale}) translate(-95 -70)")
+    body = [oval(93, 125, 79, 9, "#e5e3d6"), *draw()]
+    return group(body, f"translate({x} {y}) scale({scale}) translate(-95 -70)")
+
+
+def mark(x, y, accepted, radius=19):
+    stroke = "M-8 0 -2 6 9 -6" if accepted else "M-6 -6 6 6M-6 6 6 -6"
+    return group([circle(0, 0, 19, GREEN if accepted else DARK),
+                  path(stroke, "none", WHITE, 4.6)],
+                 f"translate({x} {y}) scale({radius / 19})")
 
 
 def wide(zh):
-    cols = [136,404,672,940,1208]
+    # The return arrow concerns just two parties. The five illustrations give
+    # the order of the physical handoffs, without implying the shipment left.
+    cols = [136, 404, 672, 940, 1208]
     body = [
-        text(49,79,TITLE[zh],56,font=SERIF),
-        text(51,126,ROLE[zh],29,SUB,400),
+        text(44, 66 if zh else 73, ("Can the factory switch adhesives?", "工廠可以更換黏著劑嗎？")[zh],
+             56, font=SERIF),
+        text(46, 133 if zh else 124, ("The factory wants to replace A1 with A2.", "工廠想以 A2 取代已核准的 A1。")[zh],
+             34, SUB, 400),
+        box(548, 217, 248, 275, AIR, 20, "none"),
+        box(1084, 217, 248, 275, "#fbe5d3", 20, "none"),
+        path("M1208 217V177H672V210", "none", COPPER, 4),
+        path("M661 199 672 214 683 199Z", COPPER, COPPER),
+        box(726, 151, 428, 50, PAPER, 0, "none"),
+        text(940, 187, ("Buyer consent required", "更換須經買方同意")[zh], 32, DARK, 700, "middle"),
     ]
-    for y,color,label,direction in [
-        (192, COPPER, ("Buyer terms can flow upstream", "合約可將買方要求傳到上游"),-1),
-        (514, GREEN, ("Goods and supporting records", "貨物與佐證紀錄送往下游"),1),
-    ]:
-        gap = 280 if not zh else 202
+    for x, (draw, stage, record) in zip(cols, STATIONS):
+        key = draw in (factory, buyer)
+        color = GREEN if draw == factory else DARK
         body.extend([
-            path(f"M136 {y}H{672-gap}M{672+gap} {y}H1208","none",color,3.7),
-            text(672,y+10,label[zh],29,color,700,"middle"),
+            illustration(draw, x, 309, 1.04 if key else .96),
+            text(x, 414, stage[zh], 36, anchor="middle"),
+            text(x, 463, record[zh], 29 if not zh else 28,
+                 color if key else SUB, 700 if key else 400, "middle"),
         ])
-        for i in (0,4):
-            x=cols[i]
-            body.append(path(f"M{x} {y}v{34 if y==192 else -29}", "none",color,2))
-            body.append(circle(x,y,7,PAPER,color,4))
-        for x in (248,1096):
-            body.append(path(f"M{x} {y}l{-direction*16} -9v18Z",color,color))
-    for x,(draw,stage,record) in zip(cols,STATIONS):
-        body.extend([
-            illustration(draw,x,310,1.18 if draw==factory else 1.05),
-            text(x,420,stage[zh],31,anchor="middle"),
-            text(x,457,record[zh],25,SUB,400,"middle"),
-        ])
+        if key:
+            body.append(mark(x + 95, 242, draw == factory))
+    for x in (270, 526, 818, 1062):
+        body.append(path(f"M{x-15} 312h30m-10 -10 10 10 -10 10", "none", GREEN, 4))
     return body
 
 
 def narrow(zh):
-    title=(("Can the factory", "switch materials?"), ("工廠可以更換材料嗎？",))[zh]
-    subtitle=(("It buys materials upstream and", "supplies products downstream."),
-              ("製造商向上游採購材料，", "也向下游客戶供貨。"))[zh]
-    body = [text(37, 109 if zh else 58 + i * 64, t, 53 if zh else 51, font=SERIF)
-            for i, t in enumerate(title)]
-    body.extend(text(38,167+i*36,t,30,SUB,400) for i,t in enumerate(subtitle))
-    for x,y,direction,color,label in [
-        (47,258,1,GREEN,("Goods and records","貨物與佐證")),
-        (565,258,-1,COPPER,("Buyer terms","買方要求")),
-    ]:
+    # At a 324px GitHub column the complete question and answer occupy 321px.
+    # Compare the two decision records directly, then group unaffected records.
+    body = [
+        text(35, 66 if zh else 73, TITLE[zh], 54, font=SERIF),
+        text(36, 129 if zh else 122, ROLE[zh], 33, SUB, 400),
+        path("M34 151H578", "none", "#cddbd3", 2),
+    ]
+    for i, y in ((2, 241), (4, 411)):
+        draw, stage, record = STATIONS[i]
+        accepted = draw == factory
         body.extend([
-            text(x+(18 if direction==1 else -18), y+8,label[zh],27,color,700,"start" if direction==1 else "end"),
-            path(f"M{x} 243v26m-8 {-13+direction*4}l8 {direction*9} 8 {-direction*9}","none",color,4),
-            path(f"M{x} 367V1067","none",color,3),
+            illustration(draw, 122, y, .96),
+            text(239, y - 14, stage[zh], 39),
+            mark(258, y + 33, accepted, 18),
+            text(290, y + 44, record[zh], 34, GREEN if accepted else DARK),
         ])
-        for i in range(4):
-            body.append(path(f"M{x} {456+i*175}l-9 {-direction*16}h18Z",color,color))
-    for i,(draw,stage,record) in enumerate(STATIONS):
-        y=367+i*175
-        body.extend([
-            circle(47,y,7,PAPER,GREEN,4),
-            circle(565,y,7,PAPER,COPPER,4),
-            illustration(draw,168,y,1.03 if draw==factory else .95),
-            text(283,y-7,stage[zh],33),
-            text(283,y+35,record[zh],29,SUB,400),
-        ])
+    body.extend([
+        path("M34 326H578", "none", "#dedcd0", 2),
+        box(0, 502, 612, 104, INK, 0, "none"),
+        text(306, 568, DECISION[zh], 39, IVORY, 700, "middle"),
+        text(306, 673, ("These records still hold", "以下紀錄仍有效")[zh], 33, SUB, 700, "middle"),
+    ])
+    for x, i, label in ((110, 0, ("Origin", "產地")), (306, 1, ("Batch", "批次")),
+                        (502, 3, ("Route", "運輸路線"))):
+        body.extend([illustration(STATIONS[i][0], x, 760, .81),
+                     text(x, 858, label[zh], 32, anchor="middle")])
     return body
 
 
 def render(lang, phone):
     zh = int(lang == "zh-Hant")
-    w,h = (612,1312) if phone else (1344,650)
-    end = h-(142 if phone else 87)
+    w, h = (612, 900) if phone else (1344, 620)
     body = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"'
         f' role="img" aria-labelledby="title explanation" lang="{lang}" stroke-linejoin="round" stroke-linecap="round">',
         f'<title id="title">{escape(TITLE[zh])}</title>',
         f'<desc id="explanation">{escape(DESC[zh])}</desc>',
-        box(1,1,w-2,h-2,PAPER,20,"#d5dbcf"),
+        box(1, 1, w-2, h-2, PAPER, 20, "#d5dbcf"),
         *(narrow(zh) if phone else wide(zh)),
-        path(f"M0 {end}H{w}V{h-20}q0 20 -20 20H20Q0 {h} 0 {h-20}Z",INK,"none"),
     ]
-    if phone:
-        lines=(("Does the buyer’s approval", "cover the new material?"),
-               ("買方原有的同意書", "也涵蓋新材料嗎？"))[zh]
-        body.extend(text(38,end+57+i*43,line,36,IVORY) for i,line in enumerate(lines))
-    else:
-        body.append(text(672,end+55,TEST[zh],36,IVORY,700,"middle"))
+    if not phone:
+        body.extend([
+            path("M0 520H1344V600q0 20 -20 20H20Q0 620 0 600Z", INK, "none"),
+            text(672, 585, DECISION[zh], 44, IVORY, 700, "middle"),
+        ])
     body.append("</svg>")
-    data="\n".join(body)+"\n"
+    data = "\n".join(body) + "\n"
     ElementTree.fromstring(data)
     return data
 

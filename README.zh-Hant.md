@@ -13,13 +13,13 @@
   </picture>
 </a>
 
-## 包裝的纖維占比沒變，為什麼不能換料？
+## 新黏著劑通過測試，工廠就能換料嗎？
 
-黏著劑不計入包裝纖維占比的計算，換料仍可能需要買方書面同意。[模擬訂單](runs/chain/change.json)中，買方拒絕替代配方。工廠既向上游採購，也向下游客戶供貨。換料時，哪些紀錄必須跟著走？
+**買方拒絕換料。** 在這筆[模擬訂單](runs/chain/change.json)中，[決策摘要](runs/chain/brief.json)建議工廠在原核准範圍內沿用 A1。即使換成 A2，包裝的纖維占比也不會改變，因為計算時不計入黏著劑的重量。
 
 <picture>
   <source media="(max-width: 720px)" srcset="docs/media/decision-path/flow-zh-small.svg">
-  <img width="100%" src="docs/media/decision-path/flow-zh.svg" alt="工廠向上游採購材料，向下游客戶供貨。合約要求可往上游傳遞，批次、製程與出貨佐證則往下游交付。">
+  <img width="100%" src="docs/media/decision-path/flow-zh.svg" alt="A2 通過工廠測試，但買方拒絕換料。工廠沿用 A1。產地、批次與運輸路線紀錄仍有效。">
 </picture>
 
 **同一份[決策摘要](docs/EXECUTIVE.md#read-one-decision-at-four-levels)，四種用法**

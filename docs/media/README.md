@@ -1,6 +1,6 @@
 # Presentation evidence
 
-The [English](../../README.md) and [Traditional Chinese](../../README.zh-Hant.md) pages pair the [Twin Pinions film](../../media/sign/README.md#github-playback) with [a supply-chain diagram](decision-path/render.py) and the [phone route](chain/render.py). The illustration shows how buyer terms and evidence move in opposite directions. It does not claim a chain of custody. Run `python docs/media/decision-path/render.py --check` to check both languages and widths. The [earlier landing-page study](landing/README.md) preserves the historical figures.
+The [English](../../README.md) and [Traditional Chinese](../../README.zh-Hant.md) pages pair the [Twin Pinions film](../../media/sign/README.md#github-playback) with [a supply-chain diagram](decision-path/render.py) and the [phone route](chain/render.py). The illustration follows the [sample decision](../../runs/chain/brief.json). The desktop view shows the buyer’s consent requirement alongside five stages of the supply chain. The phone view pairs the factory test with the buyer’s refusal, then groups the records that still hold. The route is illustrative. Run `python docs/media/decision-path/render.py --check` to check both languages and widths. The [earlier landing-page study](landing/README.md) preserves the historical figures.
 
 ## Earlier Taiwan 20 release
 

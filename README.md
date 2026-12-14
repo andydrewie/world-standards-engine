@@ -13,13 +13,13 @@
   </picture>
 </a>
 
-## The fiber calculation holds. The order change is blocked.
+## The new adhesive passed testing. Can the factory use it?
 
-An adhesive can sit outside the calculation for a fiber claim and still require buyer approval. In this [sample order](runs/chain/change.json), the buyer refused the substitute. The factory is a supplier to its customer and a buyer to its own vendors. Which records have to travel with the change?
+**The buyer refused the change.** In this [sample order](runs/chain/change.json), the [brief](runs/chain/brief.json) recommends keeping A1 within its approved use. Switching to A2 would leave the packaging’s fiber calculation unchanged because that calculation excludes adhesives.
 
 <picture>
   <source media="(max-width: 720px)" srcset="docs/media/decision-path/flow-en-small.svg">
-  <img width="100%" src="docs/media/decision-path/flow-en.svg" alt="The factory buys materials and supplies a customer. Contract requirements can move upstream. Batch, process and shipment evidence travels downstream.">
+  <img width="100%" src="docs/media/decision-path/flow-en.svg" alt="A2 passes factory tests but the buyer refuses it. Keep A1. The origin, batch and route records still hold.">
 </picture>
 
 **One [decision brief](docs/EXECUTIVE.md#read-one-decision-at-four-levels), four ways to use it**

@@ -47,6 +47,7 @@ python -m wse.atlas \
   revise-advance affiliate.json \
   "$d/advance-increase.json" \
   > increase.json
+python -m wse.atlas assess increase.json --cutoff 2026-12-14
 python -m wse.atlas \
   assess increase.json \
   --compare-from 2026-12-14 \
@@ -60,6 +61,20 @@ python -m wse.atlas \
 Inspect `advanceReview` for the disposition, open questions, blockers and gross exposure. Inspect `comparison.changed` and individual findings for evidence references. Reproduce the website’s fixed example with `python -m wse.atlas_advance`.
 
 查看 `advanceReview` 取得處理方向、待查事項、阻礙與總額。查看 `comparison.changed` 及各項查核結果追溯佐證。網頁範例可用上述模組重現。
+
+### Is this the latest review? · 這是最新的審查嗎？
+
+**Check both counts before routing.** In `increase.json`, all reviewer assertions arrived on 14 December, so `excludedLater` is zero at all three cutoffs. The payment terms changed twice. On 14, 15 and 16 December, `excludedLaterSnapshots` is 2, 1 and 0 respectively. These counts describe only the supplied packet. The earlier findings, `advanceReview` and `visiblePacketSha256` still reflect exactly what was visible at the cutoff.
+
+**轉交前請核對兩個數字。** 在 `increase.json` 中，所有審查紀錄都在十二月十四日登錄，因此三個截止日的 `excludedLater` 均為零。付款條件改了兩次，十四、十五、十六日的 `excludedLaterSnapshots` 依序為 2、1、0。數字只反映所提供的案件檔。先前的查核結果、`advanceReview` 及 `visiblePacketSha256` 仍以當時可見的資料為準。
+
+If either count is positive, keep the result as history and reassess before using it for the current proposal. If an older advance report lacks the snapshot count, replay the original packet with the current reader. A comparison reports the earlier counts as `comparison.previousExcludedLater` and `comparison.previousExcludedLaterSnapshots`.
+
+任一數字大於零時，請保存歷史結果，並在處理現行提案前重新審查。舊版報告若沒有交易版本計數，請用新版程式重讀原始案件檔。比較結果中的 `comparison.previousExcludedLater` 及 `comparison.previousExcludedLaterSnapshots` 顯示前一截止日的兩項數字。
+
+An expired confirmation for an old account cannot support a new instruction. Recheck the beneficiary and instruction independently. [Correction and replay](../../research/atlas/advance-replay.md)
+
+舊帳戶的過期確認紀錄無法佐證新指示。請透過獨立管道重新核對收款人及付款指示。[修正與重現紀錄](../../research/atlas/advance-replay.md)
 
 ## Prepare your own · 建立案件
 

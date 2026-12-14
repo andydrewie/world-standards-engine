@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Replay a fictional supplier advance. See what changes when the supplier names a new payee and then asks for more money.">
+<title>Supplier advance · World Standards Engine</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header>
+  <a id="home" href="../">World Standards Engine</a>
+  <a id="lang" href="?lang=zh-Hant" data-view>繁體中文</a>
+</header>
+<noscript>JavaScript is needed for this simulation. <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/advance.md">Read the three reviews · 查看三次審查</a></noscript>
+<main hidden>
+  <div class="lead">
+    <p class="kicker" id="context"></p>
+    <h1 id="title"></h1>
+    <p id="scope"></p>
+  </div>
+  <nav id="dates">
+    <a data-view><time></time><strong></strong></a>
+    <a data-view><time></time><strong></strong></a>
+    <a data-view><time></time><strong></strong></a>
+  </nav>
+  <article id="brief" aria-labelledby="headline" aria-live="polite" aria-atomic="true">
+    <div id="history">
+      <p><strong id="fresh"></strong> <span id="later"></span></p>
+      <a data-view id="latest"></a>
+    </div>
+    <div class="board">
+      <div class="answer">
+        <p class="kicker" id="status"></p>
+        <h2 id="headline"></h2>
+        <p id="reason"></p>
+        <p id="review"></p>
+      </div>
+      <figure>
+        <figcaption class="kicker" id="caption"></figcaption>
+        <p id="gross"></p>
+        <div class="scale" aria-hidden="true">
+          <span id="outstanding"></span>
+          <span id="proposed"></span>
+          <span id="excess"></span>
+          <span id="tick"></span>
+        </div>
+        <div class="legend"><span id="existing"></span><span id="advance"></span></div>
+        <p id="limit"></p>
+        <p id="guarantee"></p>
+      </figure>
+    </div>
+    <p class="route"><strong id="owner"></strong> <span id="next"></span></p>
+  </article>
+  <section class="checks" aria-labelledby="checks-title">
+    <h2 id="checks-title"></h2>
+    <p id="basis"></p>
+    <div id="groups"></div>
+  </section>
+  <details id="metadata">
+    <summary></summary>
+    <dl id="terms"></dl>
+    <p id="limits"></p>
+    <a id="policy"></a>
+  </details>
+  <section class="files" aria-labelledby="files-title">
+    <h2 id="files-title"></h2>
+    <p id="files-note"></p>
+    <div class="file">
+      <details id="input"><summary></summary><pre tabindex="0"></pre></details>
+      <a download></a>
+    </div>
+    <div class="file">
+      <details id="output"><summary></summary><pre tabindex="0"></pre></details>
+      <a download></a>
+    </div>
+    <details id="command"><summary></summary><code></code></details>
+  </section>
+  <footer>
+    <a id="replay" href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/advance.md"></a>
+    <a id="directory" href="../standards/?task=advance"></a>
+  </footer>
+</main>
+<script id="book" type="application/json">@@DATA@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

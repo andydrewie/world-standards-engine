@@ -1,0 +1,1201 @@
+{
+  "actionDate": "2026-12-18",
+  "blocking": [
+    "gross-limit"
+  ],
+  "cutoff": "2026-12-16",
+  "digest": "523f9a507c27aabb716085e9b0f012b0667f431dd5d130e2f2646db0661105a1",
+  "excludedLater": 0,
+  "handoff": "hold-proposal",
+  "historicalOnly": false,
+  "manualSources": [],
+  "native": {
+    "advanceReview": {
+      "beneficiaryId": "affiliate-39",
+      "blocking": [
+        "gross-limit"
+      ],
+      "changedFields": [
+        "exposure"
+      ],
+      "executionAuthorized": false,
+      "exposure": {
+        "advanceMinor": 5000000,
+        "claimedGuaranteeMinor": 5000000,
+        "currency": "USD",
+        "existingMinor": 6000000,
+        "grossMinor": 11000000,
+        "guaranteeCreditedMinor": 0,
+        "guaranteeRef": "undertaking-g1",
+        "limitMinor": 10000000,
+        "limitStatus": "exceeded",
+        "lowerBoundMinor": 11000000,
+        "minimumExcessMinor": 1000000
+      },
+      "manualSources": [],
+      "open": [
+        "wse-advance.account",
+        "wse-advance.authority",
+        "wse-advance.capacity",
+        "wse-advance.conduct",
+        "wse-advance.discharge",
+        "wse-advance.exposure",
+        "wse-advance.provider",
+        "wse-advance.recourse",
+        "wse-advance.restrictions"
+      ],
+      "policy": "wse-advance",
+      "status": "hold",
+      "supplierId": "vendor-17",
+      "thirdPartyPayee": true
+    },
+    "catalogDate": "2026-12-14",
+    "comparison": {
+      "changed": [
+        {
+          "changed": [
+            "scopeReview",
+            "evidenceReview"
+          ],
+          "current": {
+            "applicability": "unresolved",
+            "applicabilityEvidence": "missing",
+            "domains": [
+              "payments-financial-crime"
+            ],
+            "evaluation": "unresolved",
+            "evidence": "missing",
+            "evidenceReview": {
+              "fit": "wrong-scope",
+              "latest": [
+                {
+                  "entity": "Example Buyer",
+                  "key": "wse-advance.capacity",
+                  "lane": "evidence",
+                  "period": "December 2026",
+                  "recorded": "2026-12-14",
+                  "ref": "Example record for wse-advance.capacity / evidence",
+                  "reviewer": "Simulated reviewer",
+                  "scope": "726428f2e7dbe98160763e5a64a561cf2a3a9ab98a019f7d9d950548f743a173",
+                  "site": "Procurement office",
+                  "state": "yes",
+                  "validThrough": "2026-12-31"
+                }
+              ],
+              "state": "unknown"
+            },
+            "interpretationId": "atlas.v1.wse-advance.capacity",
+            "interpretationReview": "research",
+            "locator": "A05 · capacity",
+            "nextStep": [
+              "Resolve applicability for this activity, edition and date.",
+              "請確認活動、版本與日期的適用性。"
+            ],
+            "question": [
+              "Can the contracting entity finance and deliver this order under the proposed terms?",
+              "簽約法人能依擬議條款籌資並履行訂單嗎？"
+            ],
+            "reason": "applicability-evidence-missing",
+            "ruleId": "wse-advance.capacity",
+            "scopeReview": {
+              "fit": "wrong-scope",
+              "latest": [
+                {
+                  "entity": "Example Buyer",
+                  "key": "wse-advance.capacity",
+                  "lane": "scope",
+                  "period": "December 2026",
+                  "recorded": "2026-12-14",
+                  "ref": "Example record for wse-advance.capacity / scope",
+                  "reviewer": "Simulated reviewer",
+                  "scope": "98e27bc70311157e05ae46fe38cbcc26f03bfd3f991c37f5c2f4b7596df6db7d",
+                  "site": "Procurement office",
+                  "state": "yes"
+                }
+              ],
+              "state": "unknown"
+            },
+            "sourceId": "wse-advance"
+          },
+          "key": "wse-advance.capacity",
+          "previous": {
+            "applicability": "applicable",
+            "applicabilityEvidence": "sufficient",
+            "domains": [
+              "payments-financial-crime"
+            ],
+            "evaluation": "satisfied",
+            "evidence": "sufficient",
+            "evidenceReview": {
+              "fit": "matched",
+              "latest": [
+                {
+                  "entity": "Example Buyer",
+                  "key": "wse-advance.capacity",
+                  "lane": "evidence",
+                  "period": "December 2026",
+                  "recorded": "2026-12-14",
+                  "ref": "Example record for wse-advance.capacity / evidence",
+                  "reviewer": "Simulated reviewer",
+                  "scope": "726428f2e7dbe98160763e5a64a561cf2a3a9ab98a019f7d9d950548f743a173",
+                  "site": "Procurement office",
+                  "state": "yes",
+                  "validThrough": "2026-12-31"
+                }
+              ],
+              "state": "yes"
+            },
+            "interpretationId": "atlas.v1.wse-advance.capacity",
+            "interpretationReview": "research",
+            "locator": "A05 · capacity",
+            "nextStep": null,
+            "question": [
+              "Can the contracting entity finance and deliver this order under the proposed terms?",
+              "簽約法人能依擬議條款籌資並履行訂單嗎？"
+            ],
+            "reason": "requirement-satisfied",
+            "ruleId": "wse-advance.capacity",
+            "scopeReview": {
+              "fit": "matched",
+              "latest": [
+                {
+                  "entity": "Example Buyer",
+                  "key": "wse-advance.capacity",
+                  "lane": "scope",
+                  "period": "December 2026",
+                  "recorded": "2026-12-14",
+                  "ref": "Example record for wse-advance.capacity / scope",
+                  "reviewer": "Simulated reviewer",
+                  "scope": "98e27bc70311157e05ae46fe38cbcc26f03bfd3f991c37f5c2f4b7596df6db7d",
+                  "site": "Procurement office",
+                  "state": "yes"
+                }
+              ],
+              "state": "yes"
+            },
+            "sourceId": "wse-advance"
+          }
+        },
+        {
+          "changed": [
+            "scopeReview",
+            "evidenceReview"
+          ],
+          "current": {
+            "applicability": "unresolved",
+            "applicabilityEvidence": "missing",
+            "domains": [
+              "payments-financial-crime"
+            ],
+            "evaluation": "unresolved",
+            "evidence": "missing",
+            "evidenceReview": {
+              "fit": "wrong-scope",
+              "latest": [
+                {
+                  "entity": "Example Buyer",
+                  "key": "wse-advance.exposure",
+                  "lane": "evidence",
+                  "period": "December 2026",
+                  "recorded": "2026-12-14",
+                  "ref": "Example record for wse-advance.exposure / evidence",
+                  "reviewer": "Simulated reviewer",
+                  "scope": "5829ea52141bee4ca0d2aafe978ce409a56c57ef0b76506572e5f5dc7afd7b4f",
+                  "site": "Procurement office",
+                  "state": "yes",
+                  "validThrough": "2026-12-31"
+                }
+              ],
+              "state": "unknown"
+            },
+            "interpretationId": "atlas.v1.wse-advance.exposure",
+            "interpretationReview": "research",
+            "locator": "A07 · exposure",
+            "nextStep": [
+              "Resolve applicability for this activity, edition and date.",
+              "請確認活動、版本與日期的適用性。"
+            ],
+            "question": [
+              "Is the existing balance complete for the chosen group and consistent with the limit?",
+              "既有餘額是否涵蓋指定集團並與限額範圍一致？"
+            ],
+            "reason": "applicability-evidence-missing",
+            "ruleId": "wse-advance.exposure",
+            "scopeReview": {
+              "fit": "wrong-scope",
+              "latest": [
+                {
+                  "entity": "Example Buyer",
+                  "key": "wse-advance.exposure",
+                  "lane": "scope",
+                  "period": "December 2026",
+                  "recorded": "2026-12-14",
+                  "ref": "Example record for wse-advance.exposure / scope",
+                  "reviewer": "Simulated reviewer",
+                  "scope": "29c7d9a37b2c5fca77922aebff0a539f90153487e7f19607e79a4bc29bcb48f2",
+                  "site": "Procurement office",
+                  "state": "yes"
+                }
+              ],
+              "state": "unknown"
+            },
+            "sourceId": "wse-advance"
+          },
+          "key": "wse-advance.exposure",
+          "previous": {
+            "applicability": "applicable",
+            "applicabilityEvidence": "sufficient",
+            "domains": [
+              "payments-financial-crime"
+            ],
+            "evaluation": "satisfied",
+            "evidence": "sufficient",
+            "evidenceReview": {
+              "fit": "matched",
+              "latest": [
+                {
+                  "entity": "Example Buyer",
+                  "key": "wse-advance.exposure",
+                  "lane": "evidence",
+                  "period": "December 2026",
+                  "recorded": "2026-12-14",
+                  "ref": "Example record for wse-advance.exposure / evidence",
+                  "reviewer": "Simulated reviewer",
+                  "scope": "5829ea52141bee4ca0d2aafe978ce409a56c57ef0b76506572e5f5dc7afd7b4f",
+                  "site": "Procurement office",
+                  "state": "yes",
+                  "validThrough": "2026-12-31"
+                }
+              ],
+              "state": "yes"
+            },
+            "interpretationId": "atlas.v1.wse-advance.exposure",
+            "interpretationReview": "research",
+            "locator": "A07 · exposure",
+            "nextStep": null,
+            "question": [
+              "Is the existing balance complete for the chosen group and consistent with the limit?",
+              "既有餘額是否涵蓋指定集團並與限額範圍一致？"
+            ],
+            "reason": "requirement-satisfied",
+            "ruleId": "wse-advance.exposure",
+            "scopeReview": {
+              "fit": "matched",
+              "latest": [
+                {
+                  "entity": "Example Buyer",
+                  "key": "wse-advance.exposure",
+                  "lane": "scope",
+                  "period": "December 2026",
+                  "recorded": "2026-12-14",
+                  "ref": "Example record for wse-advance.exposure / scope",
+                  "reviewer": "Simulated reviewer",
+                  "scope": "29c7d9a37b2c5fca77922aebff0a539f90153487e7f19607e79a4bc29bcb48f2",
+                  "site": "Procurement office",
+                  "state": "yes"
+                }
+              ],
+              "state": "yes"
+            },
+            "sourceId": "wse-advance"
+          }
+        }
+      ],
+      "fromCutoff": "2026-12-15",
+      "previousAdvanceReview": {
+        "beneficiaryId": "affiliate-39",
+        "blocking": [],
+        "changedFields": [
+          "beneficiaryId",
+          "accountToken",
+          "instructionRef"
+        ],
+        "executionAuthorized": false,
+        "exposure": {
+          "advanceMinor": 2500000,
+          "claimedGuaranteeMinor": 5000000,
+          "currency": "USD",
+          "existingMinor": 6000000,
+          "grossMinor": 8500000,
+          "guaranteeCreditedMinor": 0,
+          "guaranteeRef": "undertaking-g1",
+          "limitMinor": 10000000,
+          "limitStatus": "within",
+          "lowerBoundMinor": 8500000,
+          "minimumExcessMinor": 0
+        },
+        "manualSources": [],
+        "open": [
+          "wse-advance.account",
+          "wse-advance.authority",
+          "wse-advance.conduct",
+          "wse-advance.discharge",
+          "wse-advance.provider",
+          "wse-advance.recourse",
+          "wse-advance.restrictions"
+        ],
+        "policy": "wse-advance",
+        "status": "investigate",
+        "supplierId": "vendor-17",
+        "thirdPartyPayee": true
+      },
+      "previousExcludedLater": 0,
+      "previousExcludedLaterSnapshots": 1,
+      "previousSha256": "23696c7549a97a5dc7121ac1d452561bd6a25e1c6f29cfcd49bd8a23cccdce00",
+      "unchanged": 10
+    },
+    "context": {
+      "actionDate": "2026-12-18",
+      "advances": [
+        {
+          "accountToken": "vault-01",
+          "beneficiaryId": "vendor-17",
+          "contractRef": "contract-42-v1",
+          "exposure": {
+            "advanceMinor": 2500000,
+            "claimedGuaranteeMinor": 5000000,
+            "currency": "USD",
+            "existingMinor": 6000000,
+            "guaranteeRef": "undertaking-g1",
+            "limitMinor": 10000000
+          },
+          "instructionRef": "payment-v1",
+          "marketsRef": "trade-route-1",
+          "operationsRef": "sites-v1",
+          "ownershipRef": "owners-v1",
+          "providerId": "provider-03",
+          "recordedOn": "2026-12-14",
+          "supplierId": "vendor-17"
+        },
+        {
+          "accountToken": "vault-02",
+          "beneficiaryId": "affiliate-39",
+          "contractRef": "contract-42-v1",
+          "exposure": {
+            "advanceMinor": 2500000,
+            "claimedGuaranteeMinor": 5000000,
+            "currency": "USD",
+            "existingMinor": 6000000,
+            "guaranteeRef": "undertaking-g1",
+            "limitMinor": 10000000
+          },
+          "instructionRef": "payment-v2",
+          "marketsRef": "trade-route-1",
+          "operationsRef": "sites-v1",
+          "ownershipRef": "owners-v1",
+          "providerId": "provider-03",
+          "recordedOn": "2026-12-15",
+          "supplierId": "vendor-17"
+        },
+        {
+          "accountToken": "vault-02",
+          "beneficiaryId": "affiliate-39",
+          "contractRef": "contract-42-v1",
+          "exposure": {
+            "advanceMinor": 5000000,
+            "claimedGuaranteeMinor": 5000000,
+            "currency": "USD",
+            "existingMinor": 6000000,
+            "guaranteeRef": "undertaking-g1",
+            "limitMinor": 10000000
+          },
+          "instructionRef": "payment-v2",
+          "marketsRef": "trade-route-1",
+          "operationsRef": "sites-v1",
+          "ownershipRef": "owners-v1",
+          "providerId": "provider-03",
+          "recordedOn": "2026-12-16",
+          "supplierId": "vendor-17"
+        }
+      ],
+      "entity": "Example Buyer",
+      "period": "December 2026",
+      "proposal": "Illustrative advance for order 42",
+      "site": "Procurement office"
+    },
+    "counts": {
+      "satisfied": 3,
+      "unresolved": 9
+    },
+    "coverageGaps": [],
+    "cutoff": "2026-12-16",
+    "excludedLater": 0,
+    "excludedLaterSnapshots": 0,
+    "execution": {
+      "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+      "evidenceBinarySha256": "c0d874abc7b0b35ca66fd6c8e0d13e2609b8ffc17adc5b9910885e4870e84a6e",
+      "evidenceInputSha256": "60267e1a401b181c5a99f7a58713aa12e043d00c0072a23a9f88493749be8bef",
+      "inputSha256": "6e4de249eec2da2b2f612b8dc979dae03cb737be8cb0cc1c15c0568b7e88dec6",
+      "ruleSemantics": "1.0.0"
+    },
+    "executionAuthorized": false,
+    "findings": [
+      {
+        "applicability": "unresolved",
+        "applicabilityEvidence": "missing",
+        "domains": [
+          "payments-financial-crime"
+        ],
+        "evaluation": "unresolved",
+        "evidence": "missing",
+        "evidenceReview": {
+          "fit": "wrong-scope",
+          "latest": [
+            {
+              "entity": "Example Buyer",
+              "key": "wse-advance.account",
+              "lane": "evidence",
+              "period": "December 2026",
+              "recorded": "2026-12-14",
+              "ref": "Example record for wse-advance.account / evidence",
+              "reviewer": "Simulated reviewer",
+              "scope": "011f22060968822f7a6f35d4274466ba5af53763040f31acd9a725b2ac846a20",
+              "site": "Procurement office",
+              "state": "yes",
+              "validThrough": "2026-12-31"
+            }
+          ],
+          "state": "unknown"
+        },
+        "interpretationId": "atlas.v1.wse-advance.account",
+        "interpretationReview": "research",
+        "locator": "A10 · account",
+        "nextStep": [
+          "Resolve applicability for this activity, edition and date.",
+          "請確認活動、版本與日期的適用性。"
+        ],
+        "question": [
+          "Has the beneficiary’s account and this instruction been confirmed through a trusted independent channel?",
+          "是否已透過獨立可信管道確認收款帳戶與本次指示？"
+        ],
+        "reason": "applicability-evidence-missing",
+        "ruleId": "wse-advance.account",
+        "scopeReview": {
+          "fit": "wrong-scope",
+          "latest": [
+            {
+              "entity": "Example Buyer",
+              "key": "wse-advance.account",
+              "lane": "scope",
+              "period": "December 2026",
+              "recorded": "2026-12-14",
+              "ref": "Example record for wse-advance.account / scope",
+              "reviewer": "Simulated reviewer",
+              "scope": "f92db4f098656397ab807c818fae15ec73caf38d4fa76dcc6ab27ec81545496e",
+              "site": "Procurement office",
+              "state": "yes"
+            }
+          ],
+          "state": "unknown"
+        },
+        "sourceId": "wse-advance"
+      },
+      {
+        "applicability": "unresolved",
+        "applicabilityEvidence": "missing",
+        "domains": [
+          "payments-financial-crime"
+        ],
+        "evaluation": "unresolved",
+        "evidence": "missing",
+        "evidenceReview": {
+          "fit": "wrong-scope",
+          "latest": [
+            {
+              "entity": "Example Buyer",
+              "key": "wse-advance.authority",
+              "lane": "evidence",
+              "period": "December 2026",
+              "recorded": "2026-12-14",
+              "ref": "Example record for wse-advance.authority / evidence",
+              "reviewer": "Simulated reviewer",
+              "scope": "691579b707b3b7d9ea1d5742c3f0565a8c24633e7db7653c1dd8a8adf5fa0371",
+              "site": "Procurement office",
+              "state": "yes",
+              "validThrough": "2026-12-31"
+            }
+          ],
+          "state": "unknown"
+        },
+        "interpretationId": "atlas.v1.wse-advance.authority",
+        "interpretationReview": "research",
+        "locator": "A12 · authority",
+        "nextStep": [
+          "Resolve applicability for this activity, edition and date.",
+          "請確認活動、版本與日期的適用性。"
+        ],
+        "question": [
+          "Do the amount, purpose and proposed payment have the required internal review?",
+          "金額、用途及擬議付款是否已完成必要的內部審查？"
+        ],
+        "reason": "applicability-evidence-missing",
+        "ruleId": "wse-advance.authority",
+        "scopeReview": {
+          "fit": "wrong-scope",
+          "latest": [
+            {
+              "entity": "Example Buyer",
+              "key": "wse-advance.authority",
+              "lane": "scope",
+              "period": "December 2026",
+              "recorded": "2026-12-14",
+              "ref": "Example record for wse-advance.authority / scope",
+              "reviewer": "Simulated reviewer",
+              "scope": "9b06bee437f22f3a63015dff485da4253fe67abeb392d340ed54c0b4bf00783f",
+              "site": "Procurement office",
+              "state": "yes"
+            }
+          ],
+          "state": "unknown"
+        },
+        "sourceId": "wse-advance"
+      },
+      {
+        "applicability": "unresolved",
+        "applicabilityEvidence": "missing",
+        "domains": [
+          "payments-financial-crime"
+        ],
+        "evaluation": "unresolved",
+        "evidence": "missing",
+        "evidenceReview": {
+          "fit": "wrong-scope",
+          "latest": [
+            {
+              "entity": "Example Buyer",
+              "key": "wse-advance.capacity",
+              "lane": "evidence",
+              "period": "December 2026",
+              "recorded": "2026-12-14",
+              "ref": "Example record for wse-advance.capacity / evidence",
+              "reviewer": "Simulated reviewer",
+              "scope": "726428f2e7dbe98160763e5a64a561cf2a3a9ab98a019f7d9d950548f743a173",
+              "site": "Procurement office",
+              "state": "yes",
+              "validThrough": "2026-12-31"
+            }
+          ],
+          "state": "unknown"
+        },
+        "interpretationId": "atlas.v1.wse-advance.capacity",
+        "interpretationReview": "research",
+        "locator": "A05 · capacity",
+        "nextStep": [
+          "Resolve applicability for this activity, edition and date.",
+          "請確認活動、版本與日期的適用性。"
+        ],
+        "question": [
+          "Can the contracting entity finance and deliver this order under the proposed terms?",
+          "簽約法人能依擬議條款籌資並履行訂單嗎？"
+        ],
+        "reason": "applicability-evidence-missing",
+        "ruleId": "wse-advance.capacity",
+        "scopeReview": {
+          "fit": "wrong-scope",
+          "latest": [
+            {
+              "entity": "Example Buyer",
+              "key": "wse-advance.capacity",
+              "lane": "scope",
+              "period": "December 2026",
+              "recorded": "2026-12-14",
+              "ref": "Example record for wse-advance.capacity / scope",
+              "reviewer": "Simulated reviewer",
+              "scope": "98e27bc70311157e05ae46fe38cbcc26f03bfd3f991c37f5c2f4b7596df6db7d",
+              "site": "Procurement office",
+              "state": "yes"
+            }
+          ],
+          "state": "unknown"
+        },
+        "sourceId": "wse-advance"
+      },
+      {
+        "applicability": "unresolved",
+        "applicabilityEvidence": "missing",
+        "domains": [
+          "payments-financial-crime"
+        ],
+        "evaluation": "unresolved",
+        "evidence": "missing",
+        "evidenceReview": {
+          "fit": "wrong-scope",
+          "latest": [
+            {
+              "entity": "Example Buyer",
+              "key": "wse-advance.conduct",
+              "lane": "evidence",
+              "period": "December 2026",
+              "recorded": "2026-12-14",
+              "ref": "Example record for wse-advance.conduct / evidence",
+              "reviewer": "Simulated reviewer",
+              "scope": "5323d282e3262cd2183ce53ddb6f7866138dbf0b5aa851e2ce4d5007e3e9cafb",
+              "site": "Procurement office",
+              "state": "yes",
+              "validThrough": "2026-12-31"
+            }
+          ],
+          "state": "unknown"
+        },
+        "interpretationId": "atlas.v1.wse-advance.conduct",
+        "interpretationReview": "research",
+        "locator": "A04 · conduct",
+        "nextStep": [
+          "Resolve applicability for this activity, edition and date.",
+          "請確認活動、版本與日期的適用性。"
+        ],
+        "question": [
+          "Have conflicts, agents, integrity concerns and allegations received a documented disposition?",
+          "利益衝突、代理人、誠信疑慮與指控是否都有處理紀錄？"
+        ],
+        "reason": "applicability-evidence-missing",
+        "ruleId": "wse-advance.conduct",
+        "scopeReview": {
+          "fit": "wrong-scope",
+          "latest": [
+            {
+              "entity": "Example Buyer",
+              "key": "wse-advance.conduct",
+              "lane": "scope",
+              "period": "December 2026",
+              "recorded": "2026-12-14",
+              "ref": "Example record for wse-advance.conduct / scope",
+              "reviewer": "Simulated reviewer",
+              "scope": "af705acff23f4745c71a2627bb4524da3f3f40634dd0dc6b5db151a5f6972e8f",
+              "site": "Procurement office",
+              "state": "yes"
+            }
+          ],
+          "state": "unknown"
+        },
+        "sourceId": "wse-advance"
+      },
+      {
+        "applicability": "unresolved",
+        "applicabilityEvidence": "missing",
+        "domains": [
+          "payments-financial-crime"
+        ],
+        "evaluation": "unresolved",
+        "evidence": "missing",
+        "evidenceReview": {
+          "fit": "wrong-scope",
+          "latest": [
+            {
+              "entity": "Example Buyer",
+              "key": "wse-advance.discharge",
+              "lane": "evidence",
+              "period": "December 2026",
+              "recorded": "2026-12-14",
+              "ref": "Example record for wse-advance.discharge / evidence",
+              "reviewer": "Simulated reviewer",
+              "scope": "447ff9e3f45ab2e46ef4f243b1b7843cfc6aabb412bbaf8a68b3c804b6d6e111",
+              "site": "Procurement office",
+              "state": "yes",
+              "validThrough": "2026-12-31"
+            }
+          ],
+          "state": "unknown"
+        },
+        "interpretationId": "atlas.v1.wse-advance.discharge",
+        "interpretationReview": "research",
+        "locator": "A11 · discharge",
+        "nextStep": [
+          "Resolve applicability for this activity, edition and date.",
+          "請確認活動、版本與日期的適用性。"
+        ],
+        "question": [
+          "Will paying this beneficiary settle the buyer’s obligation to the seller?",
+          "付款給此收款人能清償買方對賣方的債務嗎？"
+        ],
+        "reason": "applicability-evidence-missing",
+        "ruleId": "wse-advance.discharge",
+        "scopeReview": {
+          "fit": "wrong-scope",
+          "latest": [
+            {
+              "entity": "Example Buyer",
+              "key": "wse-advance.discharge",
+              "lane": "scope",
+              "period": "December 2026",
+              "recorded": "2026-12-14",
+              "ref": "Example record for wse-advance.discharge / scope",
+              "reviewer": "Simulated reviewer",
+              "scope": "1e6b356c93bfdf1b4b71619ed03eec9aad95fc6367755b0829b20cb3542bb0a6",
+              "site": "Procurement office",
+              "state": "yes"
+            }
+          ],
+          "state": "unknown"
+        },
+        "sourceId": "wse-advance"
+      },
+      {
+        "applicability": "unresolved",
+        "applicabilityEvidence": "missing",
+        "domains": [
+          "payments-financial-crime"
+        ],
+        "evaluation": "unresolved",
+        "evidence": "missing",
+        "evidenceReview": {
+          "fit": "wrong-scope",
+          "latest": [
+            {
+              "entity": "Example Buyer",
+              "key": "wse-advance.exposure",
+              "lane": "evidence",
+              "period": "December 2026",
+              "recorded": "2026-12-14",
+              "ref": "Example record for wse-advance.exposure / evidence",
+              "reviewer": "Simulated reviewer",
+              "scope": "5829ea52141bee4ca0d2aafe978ce409a56c57ef0b76506572e5f5dc7afd7b4f",
+              "site": "Procurement office",
+              "state": "yes",
+              "validThrough": "2026-12-31"
+            }
+          ],
+          "state": "unknown"
+        },
+        "interpretationId": "atlas.v1.wse-advance.exposure",
+        "interpretationReview": "research",
+        "locator": "A07 · exposure",
+        "nextStep": [
+          "Resolve applicability for this activity, edition and date.",
+          "請確認活動、版本與日期的適用性。"
+        ],
+        "question": [
+          "Is the existing balance complete for the chosen group and consistent with the limit?",
+          "既有餘額是否涵蓋指定集團並與限額範圍一致？"
+        ],
+        "reason": "applicability-evidence-missing",
+        "ruleId": "wse-advance.exposure",
+        "scopeReview": {
+          "fit": "wrong-scope",
+          "latest": [
+            {
+              "entity": "Example Buyer",
+              "key": "wse-advance.exposure",
+              "lane": "scope",
+              "period": "December 2026",
+              "recorded": "2026-12-14",
+              "ref": "Example record for wse-advance.exposure / scope",
+              "reviewer": "Simulated reviewer",
+              "scope": "29c7d9a37b2c5fca77922aebff0a539f90153487e7f19607e79a4bc29bcb48f2",
+              "site": "Procurement office",
+              "state": "yes"
+            }
+          ],
+          "state": "unknown"
+        },
+        "sourceId": "wse-advance"
+      },
+      {
+        "applicability": "applicable",
+        "applicabilityEvidence": "sufficient",
+        "domains": [
+          "payments-financial-crime"
+        ],
+        "evaluation": "satisfied",
+        "evidence": "sufficient",
+        "evidenceReview": {
+          "fit": "matched",
+          "latest": [
+            {
+              "entity": "Example Buyer",
+              "key": "wse-advance.identity",
+              "lane": "evidence",
+              "period": "December 2026",
+              "recorded": "2026-12-14",
+              "ref": "Example record for wse-advance.identity / evidence",
+              "reviewer": "Simulated reviewer",
+              "scope": "16694d78342651dafb9c90613612e3c81b65ef9d2a79df836f6704b22bbc02ee",
+              "site": "Procurement office",
+              "state": "yes",
+              "validThrough": "2026-12-31"
+            }
+          ],
+          "state": "yes"
+        },
+        "interpretationId": "atlas.v1.wse-advance.identity",
+        "interpretationReview": "research",
+        "locator": "A01 · identity",
+        "nextStep": null,
+        "question": [
+          "Do the supplier’s registration, contracting name and signing authority match?",
+          "供應商的登記、簽約名稱與簽署權限相符嗎？"
+        ],
+        "reason": "requirement-satisfied",
+        "ruleId": "wse-advance.identity",
+        "scopeReview": {
+          "fit": "matched",
+          "latest": [
+            {
+              "entity": "Example Buyer",
+              "key": "wse-advance.identity",
+              "lane": "scope",
+              "period": "December 2026",
+              "recorded": "2026-12-14",
+              "ref": "Example record for wse-advance.identity / scope",
+              "reviewer": "Simulated reviewer",
+              "scope": "ff5bf7862bb49cae14bd66fa794963dd86c1c1b38603b01cb20bbb1ebe26e027",
+              "site": "Procurement office",
+              "state": "yes"
+            }
+          ],
+          "state": "yes"
+        },
+        "sourceId": "wse-advance"
+      },
+      {
+        "applicability": "applicable",
+        "applicabilityEvidence": "sufficient",
+        "domains": [
+          "payments-financial-crime"
+        ],
+        "evaluation": "satisfied",
+        "evidence": "sufficient",
+        "evidenceReview": {
+          "fit": "matched",
+          "latest": [
+            {
+              "entity": "Example Buyer",
+              "key": "wse-advance.operations",
+              "lane": "evidence",
+              "period": "December 2026",
+              "recorded": "2026-12-14",
+              "ref": "Example record for wse-advance.operations / evidence",
+              "reviewer": "Simulated reviewer",
+              "scope": "16c8b7a91555bfd5349a2f76026f601b7437c5d6139a15aa43d32600d21a4239",
+              "site": "Procurement office",
+              "state": "yes",
+              "validThrough": "2026-12-31"
+            }
+          ],
+          "state": "yes"
+        },
+        "interpretationId": "atlas.v1.wse-advance.operations",
+        "interpretationReview": "research",
+        "locator": "A06 · operations",
+        "nextStep": null,
+        "question": [
+          "Can we maintain service, protect data and replace the supplier if delivery stops?",
+          "若供應中斷，能否維持服務、保護資料並更換供應商？"
+        ],
+        "reason": "requirement-satisfied",
+        "ruleId": "wse-advance.operations",
+        "scopeReview": {
+          "fit": "matched",
+          "latest": [
+            {
+              "entity": "Example Buyer",
+              "key": "wse-advance.operations",
+              "lane": "scope",
+              "period": "December 2026",
+              "recorded": "2026-12-14",
+              "ref": "Example record for wse-advance.operations / scope",
+              "reviewer": "Simulated reviewer",
+              "scope": "c28fb6f4ddf92ca96236597b8c891201e4f9c04b09fdf9e90a03f708f6e1d4e4",
+              "site": "Procurement office",
+              "state": "yes"
+            }
+          ],
+          "state": "yes"
+        },
+        "sourceId": "wse-advance"
+      },
+      {
+        "applicability": "applicable",
+        "applicabilityEvidence": "sufficient",
+        "domains": [
+          "payments-financial-crime"
+        ],
+        "evaluation": "satisfied",
+        "evidence": "sufficient",
+        "evidenceReview": {
+          "fit": "matched",
+          "latest": [
+            {
+              "entity": "Example Buyer",
+              "key": "wse-advance.ownership",
+              "lane": "evidence",
+              "period": "December 2026",
+              "recorded": "2026-12-14",
+              "ref": "Example record for wse-advance.ownership / evidence",
+              "reviewer": "Simulated reviewer",
+              "scope": "ae089536e8ac060e45e3a4be2f4cec8557421ce641549e27949cf6593eb7b755",
+              "site": "Procurement office",
+              "state": "yes",
+              "validThrough": "2026-12-31"
+            }
+          ],
+          "state": "yes"
+        },
+        "interpretationId": "atlas.v1.wse-advance.ownership",
+        "interpretationReview": "research",
+        "locator": "A02 · ownership",
+        "nextStep": null,
+        "question": [
+          "Can the reviewer trace control to the relevant owners and explain any gaps?",
+          "能追溯到實際控制者並釐清持有鏈的缺口嗎？"
+        ],
+        "reason": "requirement-satisfied",
+        "ruleId": "wse-advance.ownership",
+        "scopeReview": {
+          "fit": "matched",
+          "latest": [
+            {
+              "entity": "Example Buyer",
+              "key": "wse-advance.ownership",
+              "lane": "scope",
+              "period": "December 2026",
+              "recorded": "2026-12-14",
+              "ref": "Example record for wse-advance.ownership / scope",
+              "reviewer": "Simulated reviewer",
+              "scope": "8a895f231e5218383e38e2b50bb00f0c0690d87935575e769f2593c7a9c26abf",
+              "site": "Procurement office",
+              "state": "yes"
+            }
+          ],
+          "state": "yes"
+        },
+        "sourceId": "wse-advance"
+      },
+      {
+        "applicability": "unresolved",
+        "applicabilityEvidence": "missing",
+        "domains": [
+          "payments-financial-crime"
+        ],
+        "evaluation": "unresolved",
+        "evidence": "missing",
+        "evidenceReview": {
+          "fit": "wrong-scope",
+          "latest": [
+            {
+              "entity": "Example Buyer",
+              "key": "wse-advance.provider",
+              "lane": "evidence",
+              "period": "December 2026",
+              "recorded": "2026-12-14",
+              "ref": "Example record for wse-advance.provider / evidence",
+              "reviewer": "Simulated reviewer",
+              "scope": "3feea15ca03a6f1b9f11eb3ac26363a1d2aef1a76cfa8145b136e4bd8159b53d",
+              "site": "Procurement office",
+              "state": "yes",
+              "validThrough": "2026-12-31"
+            }
+          ],
+          "state": "unknown"
+        },
+        "interpretationId": "atlas.v1.wse-advance.provider",
+        "interpretationReview": "research",
+        "locator": "A09 · provider",
+        "nextStep": [
+          "Resolve applicability for this activity, edition and date.",
+          "請確認活動、版本與日期的適用性。"
+        ],
+        "question": [
+          "Is the payment route permitted for the service, parties, markets and date?",
+          "付款路徑在該服務、交易各方、市場及日期下是否獲准？"
+        ],
+        "reason": "applicability-evidence-missing",
+        "ruleId": "wse-advance.provider",
+        "scopeReview": {
+          "fit": "wrong-scope",
+          "latest": [
+            {
+              "entity": "Example Buyer",
+              "key": "wse-advance.provider",
+              "lane": "scope",
+              "period": "December 2026",
+              "recorded": "2026-12-14",
+              "ref": "Example record for wse-advance.provider / scope",
+              "reviewer": "Simulated reviewer",
+              "scope": "f5f40637bd898152ab414054673156cb4a4399b9fc81f45072fa306d38956e6d",
+              "site": "Procurement office",
+              "state": "yes"
+            }
+          ],
+          "state": "unknown"
+        },
+        "sourceId": "wse-advance"
+      },
+      {
+        "applicability": "unresolved",
+        "applicabilityEvidence": "missing",
+        "domains": [
+          "payments-financial-crime"
+        ],
+        "evaluation": "unresolved",
+        "evidence": "missing",
+        "evidenceReview": {
+          "fit": "wrong-scope",
+          "latest": [
+            {
+              "entity": "Example Buyer",
+              "key": "wse-advance.recourse",
+              "lane": "evidence",
+              "period": "December 2026",
+              "recorded": "2026-12-14",
+              "ref": "Example record for wse-advance.recourse / evidence",
+              "reviewer": "Simulated reviewer",
+              "scope": "72828d7b3ef6cac392211e59aa0aeefb9c1beab987a1ae8f174889cb01b6dc75",
+              "site": "Procurement office",
+              "state": "yes",
+              "validThrough": "2026-12-31"
+            }
+          ],
+          "state": "unknown"
+        },
+        "interpretationId": "atlas.v1.wse-advance.recourse",
+        "interpretationReview": "research",
+        "locator": "A08 · recourse",
+        "nextStep": [
+          "Resolve applicability for this activity, edition and date.",
+          "請確認活動、版本與日期的適用性。"
+        ],
+        "question": [
+          "If delivery fails, can we enforce the agreed recovery terms against the named parties?",
+          "交付失敗時，能否向指定當事人執行約定的追償條款？"
+        ],
+        "reason": "applicability-evidence-missing",
+        "ruleId": "wse-advance.recourse",
+        "scopeReview": {
+          "fit": "wrong-scope",
+          "latest": [
+            {
+              "entity": "Example Buyer",
+              "key": "wse-advance.recourse",
+              "lane": "scope",
+              "period": "December 2026",
+              "recorded": "2026-12-14",
+              "ref": "Example record for wse-advance.recourse / scope",
+              "reviewer": "Simulated reviewer",
+              "scope": "e0c976be0f56e8cb0bb80b94c7ac886b92a4a2cbe7794c008c9c95e5605091ad",
+              "site": "Procurement office",
+              "state": "yes"
+            }
+          ],
+          "state": "unknown"
+        },
+        "sourceId": "wse-advance"
+      },
+      {
+        "applicability": "unresolved",
+        "applicabilityEvidence": "missing",
+        "domains": [
+          "payments-financial-crime"
+        ],
+        "evaluation": "unresolved",
+        "evidence": "missing",
+        "evidenceReview": {
+          "fit": "wrong-scope",
+          "latest": [
+            {
+              "entity": "Example Buyer",
+              "key": "wse-advance.restrictions",
+              "lane": "evidence",
+              "period": "December 2026",
+              "recorded": "2026-12-14",
+              "ref": "Example record for wse-advance.restrictions / evidence",
+              "reviewer": "Simulated reviewer",
+              "scope": "691950df33990aaaa4edd423166a89cd8e276a892b33f719b6482289ffb480df",
+              "site": "Procurement office",
+              "state": "yes",
+              "validThrough": "2026-12-31"
+            }
+          ],
+          "state": "unknown"
+        },
+        "interpretationId": "atlas.v1.wse-advance.restrictions",
+        "interpretationReview": "research",
+        "locator": "A03 · restrictions",
+        "nextStep": [
+          "Resolve applicability for this activity, edition and date.",
+          "請確認活動、版本與日期的適用性。"
+        ],
+        "question": [
+          "Have relevant restrictions and potential matches been resolved for all parties and routes?",
+          "是否已釐清各方及路徑涉及的限制與疑似命中紀錄？"
+        ],
+        "reason": "applicability-evidence-missing",
+        "ruleId": "wse-advance.restrictions",
+        "scopeReview": {
+          "fit": "wrong-scope",
+          "latest": [
+            {
+              "entity": "Example Buyer",
+              "key": "wse-advance.restrictions",
+              "lane": "scope",
+              "period": "December 2026",
+              "recorded": "2026-12-14",
+              "ref": "Example record for wse-advance.restrictions / scope",
+              "reviewer": "Simulated reviewer",
+              "scope": "8f0b29b5ed0175d42ffc6551a1c8a1a7cdf90b4bf02ba9b0866341129c77ade5",
+              "site": "Procurement office",
+              "state": "yes"
+            }
+          ],
+          "state": "unknown"
+        },
+        "sourceId": "wse-advance"
+      }
+    ],
+    "limits": [
+      "Selected evidence questions only. Applicability and records are reviewer inputs.",
+      "僅審查所選佐證問題。適用性與紀錄由審查者提供。"
+    ],
+    "schema": "wse-source-result/3",
+    "sources": [
+      {
+        "domain": "payments-financial-crime",
+        "edition": "WSE v1.0 · 14 December 2026",
+        "id": "wse-advance",
+        "issuer": "WSE",
+        "kind": "policy",
+        "limit": "Illustrative policy. Choose the advance profile for binding to named parties, change history, expiry and gross exposure checks. No payment authority, registry search or legal determination.",
+        "locator": "A01–A12 · Buyer review before prepayment",
+        "name": "WSE supplier advance policy",
+        "question": [
+          "What could prevent recovery of this advance if the supplier fails?",
+          "若供應商無法履約，哪些因素可能使預付款無法收回？"
+        ],
+        "region": "Illustrative",
+        "sha256": "bad8ec06d19a6bb391801e9bcbe58af0670a4fc52c1af7bde94f80b28346b2f6",
+        "title": "Supplier advances · 供應商預付款",
+        "url": "https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/advance-policy.md"
+      }
+    ],
+    "visiblePacketSha256": "762fe73747f13ec85bffc0e603f48ab80db05a97159b5eb39da736e8d26038f1"
+  },
+  "nextStep": [
+    "Keep the advance on hold. Resolve the excess before resubmission.",
+    "暫緩預付，先處理超限金額再重新送審。"
+  ],
+  "open": [
+    "wse-advance.account",
+    "wse-advance.authority",
+    "wse-advance.capacity",
+    "wse-advance.conduct",
+    "wse-advance.discharge",
+    "wse-advance.exposure",
+    "wse-advance.provider",
+    "wse-advance.recourse",
+    "wse-advance.restrictions"
+  ],
+  "owner": [
+    "Treasury reviewer",
+    "資金調度審查者"
+  ],
+  "packetSha256": "762fe73747f13ec85bffc0e603f48ab80db05a97159b5eb39da736e8d26038f1",
+  "permissions": {
+    "approve": false,
+    "execute": false,
+    "publish": false
+  },
+  "requestSha256": "ad03f5496cc5544639b1dbe78e688480adcdcc1c66ed749eacd0cbe6567c34d1",
+  "status": "hold",
+  "version": "decision-route/1",
+  "workflow": "advance"
+}

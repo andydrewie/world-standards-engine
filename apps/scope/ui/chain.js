@@ -258,9 +258,106 @@ function freightPanel(result, inputs) {
       "僅估算一批貨物的運輸路段。無法據此推定承運表現或產品碳足跡。")}</p>${refs(["freight-ghg4","freight-ghg9"])}</details>`;
 }
 // Both panes read one evaluation. A label or a sample selection never evaluates a rule.
+function buyerRecord() {
+  // Only the three prepared replies have one reviewed consent record per date.
+  // Follow the resolver's reference back to the proposal it actually covered.
+  if(!["tested","refused","written"].includes(example))return null;
+  const consent=review.brief.evidence.find(e=>e.id==="consent");
+  if(consent?.refs.length!==1)return null;
+  const record=review.ledger.find(row=>consent.refs.includes(row.id));
+  const earlier=consent.fit==="wrong-scope" && record?.state==="yes";
+  const matched=consent.fit==="matched" && ["yes","no"].includes(consent.state) && consent.state===record?.state;
+  if(!earlier && !matched)return null;
+  const index=review.history.findIndex(h=>h.checks.consent.refs.includes(record.id));
+  if(index<0)return null;
+  const scope=review.packet.steps[index].input.proposal;
+  const covered=scope.adhesive;
+  const proposed=input().proposal.adhesive;
+  const reply=earlier ?
+    t(`Only ${covered} was approved. No reply for ${proposed} is on file.`,`買方只核准了 ${covered}，尚無 ${proposed} 的回覆紀錄。`) :
+    consent.state==="no" ? t(`The buyer refused ${covered}.`,`買方拒絕改用 ${covered}。`) :
+    t(`The buyer approved ${covered} in writing.`,`買方已書面同意改用 ${covered}。`);
+  const coverage=earlier ? t(`Does not cover ${proposed}`,`不適用於 ${proposed}`) : t("Scope matches","與提案範圍相符");
+  return {consent,record,scope,reply,coverage};
+}
+
+function consentTrace({consent,record,scope,reply,coverage}) {
+  const {brief:b,packet,history}=review;
+  const c=packet.case;
+  const source=data.research.sources[consent.sources[0]];
+  const owner=pair(check("consent").owner);
+  // Refusal and written consent are alternative continuations of the same
+  // history. Never show a later or sibling record as part of this assessment.
+  const events=history.map((h,i)=>{
+    const [key,{brief:prior}]=Object.entries(data.examples).find(([,e])=>e.brief.assessment===h.digest);
+    const material=packet.steps[i].input.proposal.adhesive;
+    const action={open:t("Seek evidence","補件"),no:t("Hold","暫緩"),yes:t("Human review","送交人工審查")}[prior.answer];
+    const event={
+      base:t(`Buyer approved ${material}.`,`買方核准 ${material}。`),
+      glue:t(`Supplier proposed ${material}.`,`供應商提議改用 ${material}。`),
+      tested:t(`${material} passed tests. No reply on file.`,`${material} 通過測試，尚無買方回覆紀錄。`)
+    }[key] || reply;
+    return `<li ${h.digest===b.assessment?'aria-current="step"':""}>
+      <time>${h.cutoff}</time><span>${esc(event)}</span>
+      <b>${action} · ${prior.support.supported}/${prior.support.total}</b>
+      <code>${h.digest.slice(0,12)}</code></li>`;
+  }).join("");
+  return `<section id="consent-trace" aria-labelledby="consent-title">
+    <div class="row between">
+      <h3 id="consent-title">${t("Fictional order","模擬訂單")} · ${esc(c.order)} · ${esc(c.site)}</h3>
+      <span class="meta">${t("Planned change","預計變更日")} <time>${esc(b.date)}</time></span>
+    </div>
+    <ol aria-label="${t("Evidence cutoff, change, result, checks supported and assessment ID","佐證截止日、變更、結果、有佐證項目與評估識別碼")}">${events}</ol>
+    <div class="consent-notes">
+      <div><h4>${t("Why consent applies","為何須取得同意")}</h4>
+        <p>${t("Fictional contract 6 follows Apple’s rule. The buyer must consent in writing before a qualified adhesive changes.",
+          "模擬合約第 6 號比照 Apple 規格。更換已認可的黏著劑前，須取得買方書面同意。")}</p>
+        <a href="#source-${source.id}" data-source="${source.id}">${esc(source.title)} §6.1, ${t("p. 18","第 18 頁")}</a>
+      </div>
+      <div><h4>${t("Last reviewed record","最近審閱的紀錄")}</h4>
+        <p><b>${esc(scope.adhesive)} · ${esc(coverage)}</b><br>
+          ${esc(scope.equipment)} · ${esc(scope.pack)} · ${esc(scope.feed)} · ${esc(scope.processor)}</p>
+        <p class="meta">${esc(record.ref)}</p>
+      </div>
+      <div><h4>${t("Corrections","更正負責人")} · ${owner}</h4>
+        <p>${t("Check the buyer’s reply against this revision. Keep the original, add a dated correction and rerun.",
+          "核對買方回覆與變更版次。保留原紀錄，另加註明日期的更正，再重新審查。")}</p>
+        <p>${pair(b.consequence)}</p>
+      </div>
+    </div>
+    <p class="meta">${t("Reviewer entries only. No original reply, receipt time, reviewer identity or lot certificate (CoA) is supplied. No authority to act or publish.",
+      "僅有審查紀錄，未附回覆原件、收件時間、審查人身分或可核對批號的檢驗證明（CoA）。不授予執行或發布權限。")}</p>
+    <p class="meta">${t("Outside this review","未納入本次審查")} · ${goals(b.outside)}</p>
+    <div class="row between">
+      <span class="meta">${t("Each row shows the evidence cutoff and a shortened assessment ID. Check it against the saved input.","每列顯示佐證截止日和評估識別碼的前 12 碼，可與儲存的輸入檔核對。")}</span>
+      ${b.previous===data.examples.tested.brief.assessment?btn("prior-consent",t("Reopen","重看")+" "+data.examples.tested.brief.cutoff,"text-link"):""}
+    </div>
+  </section>`;
+}
+
+// The landing page retains its archived executive view. Enrich the same audit
+// disclosure after either reader renders, including language and history changes.
+function renderOrder(render) {
+  const expanded=$("#consent-trace") && $("#audit").open;
+  render();
+  const buyer=buyerRecord();
+  if(!buyer)return;
+  const call=$("#executive .call"), inspect=$("#inspect-primary");
+  call.querySelector(".eyebrow").textContent=t("Fictional order · Review only","模擬訂單 · 僅供審查");
+  call.querySelector(".reason").textContent=buyer.reply;
+  $("#executive .pivot").textContent=t(...review.brief.reason);
+  inspect.textContent=t("Inspect the evidence and dates","查閱佐證與日期")+" ↓";
+  inspect.setAttribute("aria-controls","audit");
+  call.append(inspect);
+  const summary=$("#audit summary");
+  summary.textContent=t("Consent history","買方同意歷程")+" · "+review.brief.support.total+t(" checks"," 項檢查");
+  summary.insertAdjacentHTML("afterend",consentTrace(buyer));
+  if(expanded)$("#audit").open=true;
+}
+
 function packetView() {
   const {packet, brief:b} = review;
-  const trial = ["tested","refused","written"].includes(example);
+  const buyer = buyerRecord();
   const field = (key, value) => `<div><dt>${key}</dt><dd>${esc(value)}</dd></div>`;
   const layer = (id, label, value) => `<details>
     <summary>${label}</summary>
@@ -271,15 +368,11 @@ function packetView() {
     field(t("Site","場址"), packet.case.site),
     field(t("Cutoff","截止日"), input().cutoff),
   ];
-  if (trial) {
+  if (buyer) {
     const change = b.proposalDelta.adhesive;
-    // Only these three prepared packets have a single buyer reply per recorded step.
-    // Retain the configuration at the time of that record, including an earlier A1.
-    const step = packet.steps.map(s => s.input).reverse().find(s => s.add.some(a => a.check === "consent"));
-    const record = step.add.find(a => a.check === "consent");
-    const covered = step.proposal.adhesive;
+    const {record,scope}=buyer;
     fields.push(field(t("Adhesive","黏著劑"), change.before+" → "+change.proposed));
-    fields.push(field(t("Buyer record","買方紀錄"), covered+" · "+t(record.state==="yes"?"Approved":"Refused",record.state==="yes"?"已同意":"已拒絕")));
+    fields.push(field(t("Buyer record","買方紀錄"), scope.adhesive+" · "+(record.state==="yes"?t("Approved","已同意"):t("Refused","已拒絕"))));
   } else {
     fields.push(field(t("Entity","主體"),packet.case.entity),field(t("Buyer","買方"),packet.case.buyer));
   }
@@ -517,7 +610,7 @@ function restoreExample(params) {
   zh=chinese;
   selectExample(key);
   if(stages().some(s=>s.id===params.get("stage")))stage=params.get("stage");
-  redraw();
+  renderOrder(redraw);
 }
 if(shareExamples)window.addEventListener("popstate",()=>restoreExample(new URLSearchParams(location.search)));
 document.addEventListener("click",async e=>{
@@ -529,11 +622,11 @@ document.addEventListener("click",async e=>{
     $("#source-"+el.dataset.source).focus();return;
   }
   if(el.dataset.stage){inspect(el.dataset.stage,true);return;}
-  if(el.dataset.trial || el.dataset.example){
-    const id=el.dataset.trial || el.dataset.example;
+  if(el.dataset.trial || el.dataset.example || el.id==="prior-consent"){
+    const id=el.dataset.trial || el.dataset.example || "tested";
     if(!Object.hasOwn(examples,id) || !leave())return;
     const unchanged=id===example;
-    showError();selectExample(id);inspect(stage);decision();
+    showError();selectExample(id);inspect(stage);renderOrder(decision);
     updateAddress(unchanged);
     if(el.dataset.trial)document.querySelector('[data-trial="'+id+'"]').focus({preventScroll:true});
     else goTo("executive");
@@ -541,7 +634,7 @@ document.addEventListener("click",async e=>{
   }
   try{
     switch(el.id){
-      case "lang": zh=!zh;redraw();updateAddress(true);$("#lang").focus({preventScroll:true});break;
+      case "lang": zh=!zh;renderOrder(redraw);updateAddress(true);$("#lang").focus({preventScroll:true});break;
       case "work-toggle": case "to-order": view.focus({preventScroll:true});$("#exercise").scrollIntoView();break;
       case "to-tasks": goTo("work-list");break;
       case "to-agent": goTo("agent");break;
@@ -558,7 +651,7 @@ document.addEventListener("click",async e=>{
       case "research": download("phone-map",data.research);break;
       case "export-actions": download("supply-actions",review.actions);break;
       case "export-result": download("supply-impact",review);break;
-      case "save-order": download("supply-order",review.packet);dirty=false;decision();$("#save-order").focus({preventScroll:true});break;
+      case "save-order": download("supply-order",review.packet);dirty=false;renderOrder(decision);$("#save-order").focus({preventScroll:true});break;
       case "print": window.print();break;
       case "new-order": openForm("new");break;
       case "revise": case "custom-checks": openForm("revise");break;

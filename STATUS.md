@@ -1,5 +1,11 @@
 # Execution status
 
+## Decisions that change after review · 14 December 2026
+
+[Product decisions](docs/PRODUCT-DECISIONS.md) · [Decision API](docs/ROUTE.md) · [Verification and work queue](runs/route/README.md)
+
+A record that was sufficient for one proposal can be wrong for the next. Try a [new payee](https://andydrewie.github.io/world-standards-engine/advance/), [revised deposit](https://andydrewie.github.io/world-standards-engine/capacity/) or [buyer reply](https://andydrewie.github.io/world-standards-engine/?example=refused#executive). Each public example uses fictional, dated records. The same native assessments are available locally. The common interface never authorizes execution, publication or approval. Professional review and a comparison with ordinary work remain open.
+
 ## Before a commitment · 14 December 2026
 
 [Decision flow](README.md#where-wse-fits) · [Trace a refusal](docs/DECISION-RECORD.md) · [Proposed routing and decision history](docs/DECISION-ROUTING.md)

@@ -257,8 +257,9 @@ def review(packet, directory, cutoff):
     ctx = packet["context"]
     if "intent" in ctx:
         require(cutoff >= ctx["intent"]["declaredOn"], "Cutoff predates intent")
-    if "advances" in ctx:
-        ctx["advances"] = [v for v in ctx["advances"] if v["recordedOn"] <= cutoff]
+    history = ctx.get("advances")
+    if history is not None:
+        ctx["advances"] = [v for v in history if v["recordedOn"] <= cutoff]
         require(ctx["advances"], "Cutoff predates advance")
     streams = defaultdict(list)
     visible = []
@@ -324,7 +325,9 @@ def review(packet, directory, cutoff):
             next_step = ["Resolve the adverse record and confirm scope before referral.", "送核前請釐清不利紀錄與適用範圍。"]
         elif "advances" in ctx and key.startswith(advance.POLICY + ".") and scope["state"] == "no":
             next_step = ["Resolve the scope disagreement before referral.", "送核前請釐清適用範圍爭議。"]
-        elif "expired" in evidence and scope["state"] == "yes":
+        elif ("expired" in evidence and scope["state"] == "yes" and evidence["fit"] == "unknown"
+              and all(r["state"] == "yes" for r in evidence["latest"])):
+            # Renewal alone cannot fix another subject, a withdrawal or a disputed record.
             next_step = ["Renew evidence through the payment date and review cutoff.", "更新佐證，效期須涵蓋付款日與審查截止日。"]
         findings.append(dict(**item, sourceId=key.partition(".")[0], locator=prompt["locator"],
                              question=prompt["question"], scopeReview=scope, evidenceReview=evidence,
@@ -343,8 +346,11 @@ def review(packet, directory, cutoff):
         from .atlas_intent import brief
         report["schema"] = "wse-source-result/2"
         report["decisionBrief"] = brief(report)
-    if "advances" in ctx:
+    if history is not None:
         report["schema"] = "wse-source-result/3"
+        # A revision can change the payee or amount without a new assertion.
+        # Keep this routing signal outside the as-of determination and its digest.
+        report["excludedLaterSnapshots"] = len(history) - len(ctx["advances"])
         report["advanceReview"] = advance.decision(report)
     return report
 
@@ -366,6 +372,8 @@ def assess(packet, directory, cutoff, compare_from=None):
                                      changed=delta, unchanged=len(old) - len(delta))
         if "advanceReview" in current:
             current["comparison"]["previousAdvanceReview"] = prior["advanceReview"]
+            current["comparison"]["previousExcludedLater"] = prior["excludedLater"]
+            current["comparison"]["previousExcludedLaterSnapshots"] = prior["excludedLaterSnapshots"]
     return current
 
 

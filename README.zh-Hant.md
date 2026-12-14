@@ -1,10 +1,10 @@
 # World Standards Engine
 
-**新材料通過了所有測試，買方核准的卻是舊材料。這張訂單，你能簽嗎？**
+**供應商換了收款人，昨天做完的查核，哪些還能沿用？**
 
-World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸入提案、適用要求和審查過的佐證，就能看出決策卡在哪裡、該由誰處理，以及事實改變後哪些判定要重審。同一份結果，決策者看摘要，AI 代理讀 JSON。引擎在本機執行，無須語言模型。
+World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸入提案、適用要求與有日期的佐證，便能看出哪些判定仍成立、哪些問題阻礙決策、該由誰跟進。在本機執行，決策者看摘要，AI 代理讀 JSON。承諾支出或開工仍須由權責人員核准。
 
-[決策流程](#決策流程) · [試看決策結果](https://andydrewie.github.io/world-standards-engine/?example=refused&lang=zh-Hant#executive) · [在本機執行](#在本機執行) · [代理介面](docs/decision-brief-v1.json) · [English](README.md)
+[查看收款人變更](https://andydrewie.github.io/world-standards-engine/advance/?lang=zh-Hant) · [選擇決策案例](https://andydrewie.github.io/world-standards-engine/reviews/zh-Hant.html) · [在本機執行](#在本機執行) · [決策 API](docs/ROUTE.md#本機決策介面) · [English](README.md)
 
 [▶ 在你答應之前 · 國語 59.4 秒](https://andydrewie.github.io/world-standards-engine/before/twin-pinions.html?lang=zh-Hant) · [橫式 MP4](https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/landscape-cmn-zh-Hant.mp4) · [直式 MP4](https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/portrait-cmn-zh-Hant.mp4) · [製作紀錄](media/sign/README.md)
 
@@ -40,7 +40,7 @@ World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸
 | [收購公司](docs/standards/tasks.md#task-acquisition)後，最大客戶能解約嗎？ | [控制權變更條款、營收集中度、替代訂單](docs/ACQUISITION-DILIGENCE.md) |
 | [非投資等級債券](docs/standards/tasks.md#task-high-yield)的發行人還得出錢嗎？ | [債券契約、到期表、已承諾的融資額度](docs/HIGH-YIELD.md) |
 
-[**供應商改由關係企業收款。**](docs/standards/advance.md) 查看哪些查核須重做，以及為何擔保不能抵銷超額風險。
+[**供應商改由關係企業收款。**](https://andydrewie.github.io/world-standards-engine/advance/?lang=zh-Hant) 在這個模擬案例中，7 項查核須重做，5 項仍成立。接著預付金額提高，總額超過買方上限。[查看規則](docs/standards/advance.md) · [輸入](cases/route/advance.json) → [結果](runs/route/advance.json)
 
 [**兩家供應商，同一座晶圓廠。**](docs/standards/intent.md) 查出共同依賴。 · [**收款人變更了。**](docs/standards/cross-border.md) 哪一筆佐證要重查？
 
@@ -104,7 +104,7 @@ World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸
 
 適用哪些要求、誰有權執行，都由人確認。取得新佐證後可以重審。[實例](docs/DECISION-RECORD.md#買方已拒絕換料)中，買方的回覆改變了下一步，包裝纖維含量的計算依然有效。
 
-[完整輸入](runs/chain/change.json) → [JSON 決策摘要](runs/chain/brief.json) · [設定決策目的](docs/standards/intent.md) · [決策分流構想](docs/DECISION-ROUTING.md#決策分流構想)
+[完整輸入](runs/chain/change.json) → [JSON 決策摘要](runs/chain/brief.json) · [設定決策目的](docs/standards/intent.md) · [本機決策介面](docs/ROUTE.md#本機決策介面) · [決策分流構想](docs/DECISION-ROUTING.md#決策分流構想)
 
 ## 為什麼換料需要買方同意？
 
@@ -190,6 +190,8 @@ AI 代理可以整理方案，供董事會表決。由董事決定接受哪些�
 
 **同一套方法也能用於資本配置的盡職調查。** 收購案裡，最大客戶能否因控制權變更而解約？債券發行人說資金到位了，銀行確認了嗎？切換日期，查看哪個假設必須重審。
 
+**[付訂金保留產線，還是先試產？](https://andydrewie.github.io/world-standards-engine/capacity/?lang=zh-Hant)** 即使客戶已下單，付完訂金後，工廠的現金仍比底線少 400 萬元。比較四個日期的三種選項，調整產能權重，看看哪些方案符合[董事會訂的條件](docs/CAPACITY.md)。
+
 [八類資本配置決策](https://andydrewie.github.io/world-standards-engine/?lang=zh-Hant#capital) · [股權收購](https://andydrewie.github.io/world-standards-engine/diligence/?case=acquisition&lang=zh-Hant) · [非投資等級債券](https://andydrewie.github.io/world-standards-engine/diligence/?case=bond&lang=zh-Hant) · [盡職調查 JSON](docs/DILIGENCE.md)
 
 ## 在本機執行
@@ -213,6 +215,14 @@ cd world-standards-engine
 若目錄變動或無法取得而需要複核，比對指令會以代碼 1 結束。請查看 JSON 中的 `reviewChecks`。
 
 ## 命令列與 JSON
+
+**同一套[本機介面](docs/ROUTE.md#本機決策介面)支援七種審查流程。** 用[這份輸入](cases/route/advance.json)重算供應商預付款。命令列與同源本機 API 會回傳相同的[審查結果](runs/route/advance.json)。
+
+~~~sh
+./scripts/review --route cases/route/advance.json > result.json
+~~~
+
+先看最外層的 `handoff`。本例超過曝險上限（`gross-limit`），須暫緩提案（`hold-proposal`）。若資料已有後續變更，即使 12 月 14 日當時可送核，重看當天也只會要求重審（`reassess`）。任何結果均不授權付款。[欄位及錯誤格式](docs/decision-route-v1.json)
 
 安裝前可先查閱 [JSON 欄位說明](docs/decision-brief-v1.json)，內容與 `--brief --describe` 的輸出一致。以下指令可重跑[供應訂單測試檔](runs/chain/change.json)，也可換成自己儲存的訂單。
 

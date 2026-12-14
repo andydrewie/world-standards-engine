@@ -1,0 +1,109 @@
+{
+  "schema": "wse-capacity/1",
+  "requestedAction": "reserve",
+  "context": {
+    "proposalId": "SIM-LINE-7-2026",
+    "entity": "Fictional family manufacturer",
+    "site": "Line 7",
+    "supplierId": "SIM-PLANT-07",
+    "customerId": "SIM-CUSTOMER-A",
+    "jurisdiction": "TW",
+    "policy": "family-board/1",
+    "unit": "TWD millions",
+    "preparedOn": "2026-12-14",
+    "actionDate": "2026-12-21",
+    "mandate": {
+      "purpose": "Protect production capacity while preserving the cash reserve.",
+      "decisionOwner": "Family company board",
+      "authorityRef": "SIM-BOARD-2026-4",
+      "trustRef": "SIM-TRUST-2026-1",
+      "successionRef": "SIM-SUCCESSION-2026-2"
+    }
+  },
+  "terms": [
+    {
+      "recordedOn": "2026-12-14",
+      "reservationRef": "SIM-RESERVE-12",
+      "pilotRef": "SIM-PILOT-2",
+      "orderRef": "SIM-MIN-ORDER-A",
+      "cash": 28,
+      "restrictedCash": 0,
+      "deposit": 12,
+      "reserveDays": 30,
+      "pilotDays": 15,
+      "capacityWeight": 50
+    }
+  ],
+  "records": [
+    {
+      "key": "cash",
+      "scope": "f96ede2a08cd3824dc9d6e1f047d7bf9471c08f5c1cdc809f95cc5370944d5e3",
+      "recorded": "2026-12-14",
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-21",
+      "state": "yes",
+      "ref": "SIM-CASH-NET-28",
+      "reviewer": "Treasury analyst"
+    },
+    {
+      "key": "minimum-order",
+      "scope": "9efa31982683d3646a29f59429048a749c9418d9ed954e6681ae573062b14367",
+      "recorded": "2026-12-14",
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-21",
+      "state": "conditional",
+      "ref": "SIM-UNSIGNED-14",
+      "reviewer": "Sales reviewer"
+    },
+    {
+      "key": "reserve-mandate",
+      "scope": "c3f2f8d3b87e2ad41d86131f3e8303ffe983938f6fca557fc95ee393613fe135",
+      "recorded": "2026-12-14",
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-21",
+      "state": "yes",
+      "ref": "SIM-BOARD-RESERVE-12",
+      "reviewer": "Board secretary"
+    },
+    {
+      "key": "reserve-restrictions",
+      "scope": "f6d481e1cfb86360fb576a6e973bbf08dca2b6d03f35f41d739d10ad5e76c279",
+      "recorded": "2026-12-14",
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-21",
+      "state": "yes",
+      "ref": "SIM-TERMS-RESERVE-12",
+      "reviewer": "Contract counsel"
+    },
+    {
+      "key": "pilot-cap",
+      "scope": "a76703455570a8c80a2f2671f53944615e23e6c7504f9804fd8d1eaf2ee3bd31",
+      "recorded": "2026-12-14",
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-21",
+      "state": "yes",
+      "ref": "SIM-PILOT-CAP-2",
+      "reviewer": "Procurement lead"
+    },
+    {
+      "key": "pilot-mandate",
+      "scope": "e68f9d9143243949c89c42f0dda077834fe5a5b9f2b3f92c46b28f8370528f2f",
+      "recorded": "2026-12-14",
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-21",
+      "state": "yes",
+      "ref": "SIM-BOARD-PILOT-2",
+      "reviewer": "Board secretary"
+    },
+    {
+      "key": "pilot-restrictions",
+      "scope": "fa224e5d104f2ac7f80178411dccf0fb09168a912ee789a9ce335c907bd2073b",
+      "recorded": "2026-12-14",
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-21",
+      "state": "yes",
+      "ref": "SIM-TERMS-PILOT-2",
+      "reviewer": "Contract counsel"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "version": "local-review-checks/1",
+  "asOf": "2026-12-14",
+  "basis": "8960b64c3555fcf9d41c240b8850bb5d73c53a10",
+  "siteArtifactId": "744be8dd26e7cda59d2fdce3a97024cad2f8f780a31b053fcc2ca4dacf6232b5",
+  "sha256": {
+    "cases/route/advance.json": "57f8658ec1f3906d56083ed76b121354c68327f789ff201e362c592d75f78aec",
+    "runs/route/advance.json": "2109222bfc26c41fe8e9e9ba6a96c439609d87462a6cd6dcdc368f759cc28eae",
+    "cases/capacity/reservation.json": "8d8528b4c59dafd83cb566843e2d4c4c2f1080362b10673d7f78a77a55644e43",
+    "cases/capacity/reconsidered.json": "425e71f2e91637d79627b100d3b6fe2f7c84863e658eb91849cd51021d0430d5",
+    "cases/capacity/reservation-result.json": "1083346dd91133783eb915b071398633cb784f2707218adfb90aa412114ae435",
+    "runs/chain/phone.html": "1d2cf8c665a3dbff317994ca702cfaec5643d0f02967e814b4adbbb06ea3c642",
+    "docs/decision-route-v1.json": "cfca7ccd182ab3fc58fe3e60a17926cf72d43028c97ee021ad30018d03115f19",
+    "media/sign/dist.json": "f1d961127b40fad86edb39b9c475c523271cf286f8f5d25b5b617ec543b8a516"
+  },
+  "executables": {
+    "wse-eval": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+    "wse-evidence": "c0d874abc7b0b35ca66fd6c8e0d13e2609b8ffc17adc5b9910885e4870e84a6e"
+  },
+  "fixtures": "synthetic",
+  "professionalReview": false,
+  "checks": {
+    "atlasSuite": {
+      "passed": 111,
+      "total": 111
+    },
+    "preparedOrderDownloads": {
+      "replayed": 3,
+      "total": 3
+    },
+    "stagedReplyReopens": {
+      "matched": 8,
+      "total": 8
+    },
+    "languages": [
+      "en",
+      "zh-Hant"
+    ],
+    "stagedLandingWidths": [
+      320,
+      390,
+      768,
+      900,
+      1024,
+      1366,
+      1440
+    ],
+    "lowContrastBefore": 1.02,
+    "minimumContrastAfter": 6.14,
+    "contrastScope": "nine text samples on the consent banner in the prepared reader, two languages at 320, 390 and 1366 px"
+  }
+}

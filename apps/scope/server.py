@@ -6,7 +6,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import mimetypes
 from threading import Lock
 
-from wse import brief, chain, decision, decision_view, scope, scope_source, scope_xbrl
+from wse import brief, chain, decision, decision_view, route as router, scope, scope_source, scope_xbrl
 from wse.records import canonical, decode_json
 from wse.review_errors import ReviewError, message
 from .build import UI, asset, revision
@@ -17,6 +17,8 @@ LOCK = Lock()  # Serialize the processor's process-wide state, not static reques
 
 
 def request(route, body):
+    if route == "route":
+        return router.evaluate(body)
     if route == "chain":
         if isinstance(body, dict) and "file" in body:
             decision.shape(body, "file")
@@ -136,10 +138,16 @@ class Handler(BaseHTTPRequestHandler):
             length = int(self.headers["Content-Length"])
             if not 0 < length <= LIMIT:
                 return self.send(b"", 413)
-            body = decode_json(self.rfile.read(length))
+            if self.path == "/api/route" and length > router.MAX_BYTES:
+                return self.send(canonical(router.RouteError("input").response()), 413)
+            raw = self.rfile.read(length)
+            body = router.read(raw) if self.path == "/api/route" else decode_json(raw)
             with LOCK:
                 data = canonical(request(self.path[5:], body))
+        except router.RouteError as exc:
+            return self.send(canonical(exc.response()), 503 if exc.code == "engine" else 400)
         except (
+            RecursionError,
             ValueError,
             TypeError,
             KeyError,

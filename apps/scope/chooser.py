@@ -54,6 +54,30 @@ def localized(path, zh):
     return path + (("&" if "?" in path else "?") + "lang=zh-Hant" if zh else "")
 
 
+def cases(zh, local):
+    """Keep the hosted examples separate from the local private workspaces."""
+    base = BASE if local else "../"
+    def t(en, tw):
+        return tw if zh else en
+    questions = [
+        ("advance/", "Treasury", "資金調度", "Can we still pay after the beneficiary changes?", "收款人變更後，還能預付嗎？"),
+        ("capacity/", "Capital", "產能投資", "Reserve the line or start with a pilot?", "先訂整條產線，還是先小額試產？"),
+        ("diligence/?case=bond", "Credit", "授信", "Can the issuer actually draw the cash?", "發行人能動用這筆額度嗎？"),
+        ("diligence/?case=acquisition", "Acquisitions", "併購", "Can a major customer leave after a sale?", "易主後，重要客戶能否解約？"),
+        ("?example=refused", "Purchasing", "採購", "Which revision did the buyer approve?", "買方同意的是哪一版？"),
+        ("scope/", "Assurance", "查證", "Does the opinion include the new site?", "查證意見涵蓋新廠區嗎？"),
+    ]
+    rows = []
+    for path, en, tw, question, translated in questions:
+        url = localized(base + path, zh)
+        if path == "?example=refused":
+            url += "#executive"
+        rows.append(f'<a href="{escape(url)}"><small>{t(en, tw)}</small>{t(question, translated)}</a>')
+    title = t("Explore public examples ↗", "查看公開範例 ↗") if local else t("Start with a decision", "選一項決策")
+    caption = t("Compare dated simulations. No installation or upload.", "比較不同日期的模擬結果，無須安裝或上傳檔案。")
+    return f'<section><h2 id="choose-title">{title}</h2><p>{caption}</p><nav class="cases" aria-labelledby="choose-title">{"".join(rows)}</nav></section>'
+
+
 def page(zh, local, revision):
     def t(en, tw):
         return tw if zh else en
@@ -96,7 +120,11 @@ cd world-standards-engine
 ./scripts/review --decision</pre>
        <p>{t("Open the local task list and select a workspace.", "開啟本機清單並選擇工作區。")}</p>
        <code>http://127.0.0.1:8765/reviews/{t("", "zh-Hant.html")}</code>
-       <p><a href="{REPO}/blob/{revision or 'main'}/docs/EXECUTIVE.md#{t('review-your-own-order','使用方式')}">{t('Detailed setup and agent guide', '詳細設定與代理操作說明')} ↗</a></p></section>"""
+       <p><a href="{REPO}/blob/{revision or 'main'}/docs/EXECUTIVE.md#{t('review-your-own-order','使用方式')}">{t('Order setup and agent guide', '訂單設定與代理操作說明')} ↗</a></p>
+       <p><a href="{REPO}/blob/main/docs/ROUTE.md">{t("Run the local decision API", "執行本機決策 API")} ↗</a></p></section>"""
+    films = "" if local else (
+        f'<div class="films"><a href="{localized("../before/twin-pinions.html", zh)}">{t("Before You Say Yes · 59 s", "在你答應之前・59 秒")}</a>'
+        f'<a href="{localized("../film/", zh)}">{t("One Change", "一次變更")}</a></div>')
     return f"""<!doctype html>
 <html lang="{lang}" data-mode="{'local' if local else 'prepared'}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -105,12 +133,13 @@ cd world-standards-engine
 <body><header><a href="{localized('../chain.html' if local else '../', zh)}">World Standards Engine</a>
 <a id="language" lang="{t('zh-Hant','en')}" href="{t('zh-Hant.html','./')}">{t('繁體中文','English')}</a></header>
 <main><div class="hero"><b>{state}</b><h1>{title}</h1><p>{intro}</p>
-{'' if local else '<a href="#setup">'+t('Set up locally ↓','本機設定 ↓')+'</a>'}</div>
+{'' if local else '<a href="#setup">'+t('Set up locally ↓','本機設定 ↓')+'</a>'}{films}</div>
+{cases(zh, local)}
 <section><h2>{t("Review a change or a claim", "審查變更或聲明")}</h2>
 <p>{t("Each workspace takes new inputs and includes a worked example.", "各工作區可新增資料，並提供範例。") if local else t("All six reviews accept new inputs locally. The order and Scope 1 examples also run here.", "六項審查都能在本機輸入資料。訂單與範疇一另有線上範例。")}</p>
 {''.join(row(task) for task in TASKS if task[2])}</section>
 <section><h2>{t("Revisit a decision", "回頭檢視決策")}</h2>
-<p>{t("Use these prepared examples to challenge a decision as the evidence changes.", "透過以下預先評估的案例，檢視佐證變動後原決策是否仍然成立。")}</p>
+<p>{t("Follow the record across dates to see why a decision reopened.", "透過以下預先評估的案例，檢視佐證變動後原決策是否仍然成立。")}</p>
 {''.join(row(task) for task in TASKS if not task[2])}</section>{setup}
 <footer>{t("The evidence informs the decision. The person with authority makes it.", "佐證是決策依據。最後仍由權責人員決定。")}</footer></main></body></html>""".encode()
 

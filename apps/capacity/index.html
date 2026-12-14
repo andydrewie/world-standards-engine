@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Reserve a production line? · World Standards Engine</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#103938;--teal:#00665d;--line:#c4d0c8;--muted:#455e5a;--paper:#faf9f4;--warn:#97361a}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+a{color:var(--teal);text-underline-offset:.2em}
+button,summary{font:inherit;cursor:pointer;color:var(--teal);background:none;border:0;min-height:44px;font-weight:650}
+:focus-visible{outline:3px solid #ad5c1e;outline-offset:3px}
+header,main,footer{width:min(1090px,92%);margin:auto}
+header,footer,.top,.spec,.evidence,.meter-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header{border-bottom:1px solid var(--line);min-height:66px}
+header a:first-child{color:var(--ink);text-decoration:none;font:700 1.2rem Georgia,serif}
+header button{flex-shrink:0;padding:0 .15em}
+.top{align-items:end;padding:clamp(1.35rem,4.7vw,3rem) 0 1.5rem;gap:2rem}
+.top p{max-width:36ch}
+small,.kicker,.muted,footer{font-size:.92rem;color:var(--muted)}
+.kicker{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--teal)}
+h1,h2,h3,p{margin:0}
+h1,h2{font:400 clamp(2.1rem,4.8vw,3.7rem)/1.06 Georgia,serif;letter-spacing:-.035em;margin-top:.45rem;text-wrap:balance}
+h2{font-size:clamp(1.65rem,2.8vw,2.2rem);line-height:1.13}
+:lang(zh-Hant) :is(h1,h2){line-height:1.25;letter-spacing:0}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.timeline button{text-align:left;border-bottom:3px solid var(--line);padding:12px;color:var(--muted);font-size:1rem}
+.timeline [aria-pressed=true]{background:#e3eee8;color:var(--ink);border-color:var(--teal)}
+.timeline button:hover{background:#d8e5df}
+.timeline span{display:block;font-size:.9rem;font-weight:450}
+.summary{display:grid;grid-template-columns:1fr minmax(0,1.13fr);margin:1.2rem 0 1.85rem;border:1px solid var(--line);background:#fffefa}
+.answer,.meter{padding:clamp(1.12rem,2.7vw,2rem)}
+.answer{background:var(--ink);color:#fffef7}
+.answer .kicker{color:#ffd29e}
+.answer p{margin:.85rem 0}
+.answer small{color:#dcece7;border-top:1px solid #698483;display:block;padding-top:.65rem}
+.meter{align-self:center}
+.meter-head{flex-wrap:wrap;gap:.25rem;margin-bottom:1rem}
+.rail{position:relative;height:12px;margin:.4rem 0 1rem;background:#e3e9e5}
+.rail::after{content:"";position:absolute;top:-5px;bottom:-5px;width:2px;background:#132c2b;left:var(--floor)}
+.rail i{display:block;height:100%;background:#168174}
+.rail.low i{background:#b84b28}
+.spec{font-size:1rem;gap:.4rem}
+.spec strong{flex-shrink:0}
+.low{color:var(--warn)}
+.note{margin:0 0 1.25rem;max-width:80ch}
+.note a{font-weight:650}
+details{border-top:1px solid var(--line)}
+summary{padding:.75rem .1rem}
+details[open]{padding-bottom:1.4rem}
+.evidence{padding:.65rem 0;border-top:1px dotted var(--line);font-size:1rem}
+.evidence b{min-width:26%;flex-shrink:0}
+.evidence span:last-child{text-align:right}
+.evidence code{display:block;font-size:.87rem}
+.record{font-size:.94rem;color:var(--muted);margin-bottom:.6rem;max-width:75ch}
+pre{font:14px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto;padding:1rem;background:#ecf1ed}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.split>div{min-width:0}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:36px;margin:0}
+#sensitivity{background:#e1ede7;padding:.85rem 1rem;margin:.65rem 0 1rem;font-weight:650}
+footer{flex-wrap:wrap;border-top:1px solid var(--line);padding:1rem 0 2rem}
+footer a{min-height:34px;font-weight:600}
+@media(max-width:780px){
+ .top,.evidence{align-items:start;flex-direction:column;gap:.7rem}
+ .top p{max-width:none}.top{padding-bottom:1rem}
+ .summary,.split{grid-template-columns:1fr}
+ .timeline button{padding:.65rem .45rem}.timeline span{font-size:.85rem}
+ .evidence{gap:.2rem}.evidence span:last-child{text-align:left}
+ .evidence code{display:inline}
+}
+@media(max-width:540px){
+ body{font-size:16px}
+ header a:first-child{font-size:1rem}
+ .kicker{letter-spacing:.04em}
+ .timeline span{display:none}.timeline button{text-align:center;font-size:.95rem}
+ .summary{margin:.85rem 0 1.2rem}.answer,.meter{padding:1rem}
+ .spec{font-size:.94rem}.meter-head{font-size:1rem}
+ footer{gap:.4rem 1rem}
+}
+</style>
+</head>
+<body>
+<header><a id="home" href="../">World Standards Engine</a><button id="lang" lang="zh-Hant">繁體中文</button></header>
+<main>
+ <div class="top"><div><div class="kicker" id="label"></div><h1 id="title"></h1></div><p id="setup"></p></div>
+ <nav class="timeline" id="days"></nav>
+ <section class="summary" aria-labelledby="verdict">
+  <div class="answer" aria-live="polite" aria-atomic="true">
+    <div class="kicker" id="date"></div><h2 id="verdict"></h2><p id="reason"></p><small id="limit"></small>
+  </div>
+  <div class="meter">
+    <div class="meter-head"><b id="cash"></b><span class="muted" id="threshold"></span></div>
+    <div id="bars"></div><p class="muted" id="unit"></p>
+  </div>
+ </section>
+ <p class="note"><strong id="owner"></strong> <span id="action"></span> <a id="next" href=""></a></p>
+ <details id="proof"><summary id="trace"></summary><p class="record" id="traceNote"></p><div id="rows"></div></details>
+ <details id="trade"><summary id="tradeTitle"></summary>
+   <p class="record" id="basis"></p>
+   <label for="weight" class="spec"><b id="priority"></b><output id="value" for="weight"></output></label>
+   <input type="range" id="weight" min="0" max="100" step="1">
+   <div id="sensitivity" aria-live="polite"></div>
+   <div id="scores"></div><p class="record" id="disclaimer"></p>
+ </details>
+ <details><summary id="json"></summary><p class="record" id="jsonNote"></p>
+    <div class="split"><div><b id="inputLabel"></b><pre id="packet" tabindex="0"></pre></div><div><b id="outputLabel"></b><pre id="result" tabindex="0"></pre></div></div>
+ </details>
+ <noscript>JavaScript is needed for the examples. <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/CAPACITY.md">Read the case · 查看案例</a></noscript>
+</main>
+<footer><a id="more" href="../reviews/"></a><a id="advance" href="../advance/"></a><a id="model" href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/CAPACITY.md"></a></footer>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+"use strict";
+const {base,decisions}=JSON.parse(document.getElementById('data').textContent);
+const get=id=>document.getElementById(id), text=(id,v)=>get(id).textContent=v;
+let zh,idx,record;
+const t=(en,tw)=>zh?tw:en;
+const label=id=>({reserve:t("Reserve the line","預訂整條產線"),pilot:t("Capped pilot","限額試產"),wait:t("Wait","暫緩投入")})[id];
+const cash=n=>t("NT$"+n+"m", "新臺幣"+(n*100).toLocaleString("en")+"萬");
+const fmt=day=>t(day.slice(-2)+" Dec", "12月"+day.slice(-2)+"日");
+function link(i,lang=zh){
+ const u=new URL(location.href);
+ u.searchParams.set("date",decisions[i].cutoff);
+ if(lang)u.searchParams.set("lang","zh-Hant");else u.searchParams.delete("lang");
+ u.hash="";return u;
+}
+function navigate(url){
+ if(location.protocol==="file:"){location.href=url;return;}
+ history.pushState(null,"",url);draw();
+}
+function sensitivity(){
+ const w=Number(get("weight").value);
+ const range=record.comparison.capacityWeightSensitivity.find(x=>x.fromWeight<=w && w<=x.through);
+ text("value",w+"%");
+ const names=range.highestPreference.map(label);
+ const tip=names.length>1?t("Tie","並列"):t("Highest preference","排序第一");
+ text("sensitivity",tip+t(" — ","　")+names.join(t(" and ","、"))+t(" at ","，產能權重 ")+
+ (range.fromWeight===range.through?w:range.fromWeight+"–"+range.through)+"%");
+}
+function line(parent,title,value,extra){
+ const row=document.createElement("div"), key=document.createElement("b"), end=document.createElement("span");
+ row.className="evidence"; key.textContent=title; end.textContent=value;
+ if(extra){const code=document.createElement("code");code.textContent=extra;end.append(code);}
+ row.append(key,end);parent.append(row);
+}
+function draw(){
+ const q=new URL(location.href).searchParams;
+ zh=q.get("lang")==="zh-Hant";
+ const found=decisions.findIndex(r=>r.cutoff===q.get("date"));
+ idx=found<0?0:found;
+ const view=decisions[idx],r=view.native;record=r;
+ document.documentElement.lang=t("en","zh-Hant");
+ const title=t("Should we reserve the line?","要先付訂金保留產線嗎？");
+ document.title=title+" · World Standards Engine";
+ text("lang",t("繁體中文","English"));get("lang").lang=t("zh-Hant","en");
+ const lang=t("","?lang=zh-Hant");get("home").href="../"+lang;
+ text("title",title);
+ text("label",t("Family board · Simulation · December 2026","家族企業董事會・模擬案例・2026 年 12 月"));
+ text("setup",t("A manufacturer has NT$28m available. Its board requires NT$20m in reserve. A customer wants the next 30 days of production. Compare four review dates.","工廠有 2,800 萬元可用。董事會要求保留 2,000 萬元，客戶想預訂未來 30 天的產能。點選日期，比對四次審查。"));
+ const captions=[t("First quote","首次報價"),t("Signed order","訂單簽署"),t("Lower deposit","訂金下調"),t("New evidence","補齊佐證")];
+ get("days").setAttribute("aria-label",t("Review date","審查日期"));
+ decisions.forEach((d,i)=>{
+   let b=get("day"+i);
+   if(!b){b=document.createElement("button");b.id="day"+i;b.addEventListener("click",()=>navigate(link(i)));get("days").append(b);}
+   b.setAttribute("aria-pressed",i===idx);b.setAttribute("aria-label",fmt(d.cutoff)+" · "+captions[i]);
+   const sub=document.createElement("span");sub.textContent=captions[i];b.replaceChildren(t(fmt(d.cutoff),d.cutoff.slice(-2)+" 日"),sub);
+ });
+ text("date",fmt(view.cutoff)+" · "+captions[idx]);
+ text("verdict",[
+   t("Hold the NT$12m deposit.","暫緩支付訂金。"),
+   t("The order is signed. Cash is still short.","訂單已簽，現金仍有缺口。"),
+   t("The price fits. The records cover the old terms.","金額符合，佐證仍是舊條件。"),
+   t("Two options tie. The board decides.","兩案並列，由董事會決定。")
+ ][idx]);
+ text("reason",[
+   t("The nonrefundable deposit leaves NT$16m, short of the board floor by NT$4m. The customer’s minimum order is still conditional.","1,200 萬元訂金不可退，付完只剩 1,600 萬元，離底線差 400 萬元。客戶的最低訂購量仍附帶條件。"),
+   t("Even with all the preference on securing production, the board’s minimum cash reserve still applies. A signed order brings in no cash today.","即使把產能權重調到 100%，仍要保留最低現金。已簽的訂單今天還沒有帶來現金。"),
+   t("An NT$8m deposit leaves exactly NT$20m. The board mandate and transaction checks still refer to the NT$12m terms.","訂金降至 800 萬元，剛好能留下 2,000 萬元。董事會授權和交易限制的審查仍對應原本的 1,200 萬元條件。"),
+   t("The revised terms now have support. The full line protects 15 more days than the pilot. The pilot leaves NT$6m more cash. At 60% weight on capacity, the two rank equally.","新條件已取得佐證。預訂整線多保留 15 天產能，試產則多留 600 萬元現金。產能權重為 60% 時，兩案同分。")
+ ][idx]);
+ text("limit",(view.historicalOnly?t("Historical view. Later records exist. ","歷史紀錄，另有後續資料。"):"")+t("Board review only. No authority to sign or pay.","僅供董事會審查，未授權簽約或付款。"));
+ text("cash",t("Cash left","剩餘現金"));text("threshold",t("Minimum ","底線 ")+cash(r.policy.reserveFloor));
+ get("bars").style.setProperty("--floor",(100*r.policy.reserveFloor/r.available)+"%");
+ get("bars").replaceChildren();
+ for(const a of r.alternatives){
+   const row=document.createElement("div"), name=document.createElement("span"),value=document.createElement("strong");
+   row.className="spec"+(a.shortfall?" low":"");
+   name.textContent=label(a.id)+" · "+a.estimatedProtectedDays+t(" days"," 天");
+   value.textContent=cash(a.balance);row.append(name,value);
+   const rail=document.createElement("div"), bar=document.createElement("i");
+   rail.className="rail"+(a.shortfall?" low":"");rail.setAttribute("aria-hidden","true");
+   bar.style.width=100*a.balance/r.available+"%";rail.append(bar);
+   get("bars").append(row,rail);
+ }
+ text("unit",t("The vertical mark is the cash floor. Days are estimated capacity protected over one month.","直線代表最低現金。天數是未來一個月預計能保留的產能。"));
+ text("owner",t("For the board","董事會下一步"));
+ text("action",[
+   t("Consider a pilot capped at NT$2m with no obligation to buy the rest. Ask sales for a signed minimum order.","可評估上限 200 萬元、無後續採購義務的試產。請業務取得已簽署的最低訂購承諾。"),
+   t("Ask for a deposit of NT$8m or less. Keep the pilot and waiting open.","爭取訂金降到 800 萬元以下，保留試產及暫緩選項。"),
+   t("Get the board secretary and compliance reviewer to check the revised terms.","請董事會秘書及法遵人員重新確認修訂後的條件。"),
+   t("Compare displaced orders, the cost of delay and who can sign before committing.","承諾前，請比較被排擠的訂單、延誤成本並確認簽約權限。")
+ ][idx]);
+ const next=(idx+1)%4;get("next").href=link(next);
+ text("next",idx===3?t("Revisit the first quote","回到首次報價"):t("See ","查看 ")+fmt(decisions[next].cutoff)+" →");
+ text("trace",t("Which records cover this deposit?","哪些紀錄涵蓋此筆訂金？"));
+ text("traceNote",t("Fictional reviewer entries for the full reservation. The check examines their scope and dates. It cannot authenticate the documents.","以下為預訂整線的虛構審查紀錄。系統核對範圍與日期，文件真偽須另行查證。"));
+ get("rows").replaceChildren();
+ const terms={"cash-reserve":t("Treasury · Reserve","財務・現金底線"),"minimum-order":t("Sales · Minimum order","業務・最低訂購量"),"mandate":t("Board · Mandate","董事會・授權"),restrictions:t("Compliance · Restrictions","法遵・限制")};
+ for(const f of r.findings){
+   if(!f.evidenceKey)continue;
+   const e=r.evidence[f.evidenceKey],last=e.latest[0];
+   const mark=f.evaluation==="satisfied"?t("Supported","有佐證"):f.evaluation==="blocked"?t("Fails the floor","低於底線"):
+      e.fit==="wrong-scope"?t("Earlier terms","只涵蓋舊條件"):t("Still conditional","尚有條件");
+   line(get("rows"),terms[f.ruleId],mark,last.recorded+" · "+last.ref);
+ }
+ text("tradeTitle",t("What if the board values capacity more?","董事會更重視產能時，排序會改變嗎？"));
+ text("basis",t("Move the weight to explore eligible options. The rest goes to cash above the minimum. The historical review stays fixed.","移動滑桿，查看符合條件的方案如何排序。其餘權重給超過底線的現金。原審查不會改變。"));
+ text("priority",t("Capacity weight","產能權重"));get("weight").value=r.terms.capacityWeight;
+ sensitivity();
+ get("scores").replaceChildren();
+ for(const a of r.alternatives)line(get("scores"),label(a.id),a.eligibleForComparison?
+   t("Original score ","原始分數 ")+a.preferenceScore+" / 100":t("Excluded from ranking","未列入排序"));
+ text("disclaimer",t("Original preference scores use the board’s "+r.terms.capacityWeight+"% capacity weight. They reflect a trade-off, never the chance of success.","原始分數採用董事會設定的 "+r.terms.capacityWeight+"% 產能權重。分數只表示偏好，無法預測成功率。"));
+ text("json",t("See the input and result in JSON","查看 JSON 輸入及結果"));
+ text("jsonNote",t("Precomputed simulation. Input includes the full packet. The result uses evidence through the selected date.","模擬結果已預先計算。輸入包含完整歷程，結果只採用選定日期前已知的佐證。"));
+ text("inputLabel",t("Request","請求"));text("outputLabel",t("Decision route","審查結果"));
+ text("packet",JSON.stringify({...base,cutoff:view.cutoff},null,2));text("result",JSON.stringify(view,null,2));
+ text("more",t("All reviews","全部案例"));get("more").href="../reviews/"+t("","zh-Hant.html");
+ text("advance",t("Supplier advance","供應商預付款"));get("advance").href="../advance/"+lang;
+ text("model",t("Policy and calculations","政策與計算方式"));
+}
+get("lang").onclick=()=>navigate(link(idx,!zh));
+get("next").onclick=e=>{if(!e.ctrlKey && !e.shiftKey && !e.metaKey && !e.altKey){e.preventDefault();navigate(link((idx+1)%4));get("days").scrollIntoView({block:"start"});get("day"+idx).focus({preventScroll:true});}};
+get("weight").addEventListener("input",sensitivity);
+window.addEventListener("popstate",draw);draw();
+</script>
+</body>
+</html>

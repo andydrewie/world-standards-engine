@@ -11,7 +11,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
-from tests.board.check_ui import Reader, download as download_file, serve
+from tests.board.check_ui import Reader, contrast, download as download_file, serve
 from tests.scope.check_ui import WAIT, shot, upload, workspace
 from tests.scope.decision_ui import BLOCKED, READY, REVIEW
 from wse.records import ROOT, canonical, decode_json, load
@@ -112,6 +112,7 @@ def first_order(page, directory, suffix):
     page.locator("#proposal-remove-1").click()
     expect(page.locator("#add-proposal-leg")).to_be_focused()
     review = submit(page, REVIEW)
+    expect(page.locator("#consent-trace, #prior-consent")).to_have_count(0)
     case = review["packet"]["case"]
     assert case == dict(identity, commitments=["delivery"], current=config, example=False)
     assert review["packet"]["steps"][0]["input"]["proposal"] == config
@@ -260,17 +261,70 @@ def check_input_output(page, audit, result):
     expect(page.locator("#model-io")).to_contain_text(result["handoff"])
 
 
+def consent_trail(page, key, lang):
+    """Only this branch's dated records belong in the audit, including the A1 mismatch."""
+    zh = lang == "zh-Hant"
+    state, material, reply = {
+        "tested": ("yes", "A1", "尚無 A2" if zh else "No reply for A2"),
+        "refused": ("no", "A2", "拒絕改用 A2" if zh else "refused A2"),
+        "written": ("yes", "A2", "書面同意改用 A2" if zh else "approved A2 in writing"),
+    }[key]
+    expect(page.locator("#executive .call .reason")).to_contain_text(reply)
+    page.locator("#inspect-primary").press("Enter")
+    expect(page.locator("#audit summary")).to_be_focused()
+    panel = page.locator("#consent-trace")
+    expect(panel).to_be_in_viewport()
+    packet = decode_json(page.locator("#io-input").text_content().encode())
+    rows = panel.locator("li")
+    days = ["04", "11", "12"] + ([] if key == "tested" else ["13"])
+    assert rows.locator("time").all_text_contents() == ["2027-01-" + day for day in days]
+    assert rows.locator("code").all_text_contents() == [s["digest"][:12] for s in packet["steps"]]
+    expect(panel.locator("[aria-current=step]")).to_contain_text("16/16" if key == "written" else "15/16")
+    records = [(s["input"]["proposal"]["adhesive"], r) for s in packet["steps"]
+               for r in s["input"]["add"] if r["check"] == "consent"]
+    covered, record = records[-1]
+    assert (covered, record["state"]) == (material, state)
+    notes = panel.locator(".consent-notes")
+    if key == "tested":
+        expect(notes).to_contain_text("不適用於 A2" if zh else "Does not cover A2")
+    else:
+        expect(notes).to_contain_text("與提案範圍相符" if zh else "Scope matches")
+    for marker in (record["ref"], material, "Line 7", "L8", "069-0135-N", "§6.1", "客戶主管" if zh else "Account lead"):
+        expect(notes).to_contain_text(marker)
+    for marker in ("收件時間", "未納入本次審查", "驗收設備", "提供回收服務") if zh else (
+            "receipt time", "Outside this review", "Accept the equipment", "Offer take-back"):
+        expect(panel).to_contain_text(marker)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.locator("#audit summary").press("Enter")
+
+
+def ready_banner(page):
+    # The archived homepage adds a dark .banner override absent from the local editor.
+    cover = page.add_style_tag(content=(ROOT / "media/sign/home.css").read_text())
+    try:
+        expect(page.locator("#decision .banner #save-order")).to_be_visible()
+        contrast(page)
+    finally:
+        cover.evaluate("el=>el.remove()")
+
+
 def executive(page, lang, output, suffix, archived_home):
     card = page.locator("#executive")
     expect(card).to_have_attribute("data-answer", "open")
     control = lambda key: page.locator(f"[data-trial={key}]")
     expect(control("tested")).to_have_attribute("aria-pressed", "true")
     expect(page.locator("#executive .count")).to_contain_text("15 / 16")
+    if not archived_home:
+        consent_trail(page, "tested", lang)
     for key, verdict, n in (("written", "yes", 16), ("refused", "no", 15)):
         control(key).press("Enter")
         expect(control(key)).to_be_focused()
         expect(card).to_have_attribute("data-answer", verdict)
         expect(page.locator("#executive .count")).to_contain_text(f"{n} / 16")
+        if not archived_home:
+            consent_trail(page, key, lang)
+            if key == "written" and page.locator("html").get_attribute("data-mode") == "prepared":
+                ready_banner(page)
         page.evaluate("window.scrollTo(0,0)")
         shot(page, output, key + "-brief-" + suffix)
     expected = load(OUT / "brief.json")
@@ -283,6 +337,8 @@ def executive(page, lang, output, suffix, archived_home):
     page.locator("#inspect-primary").press("Enter")
     expect(page.locator("#audit summary")).to_be_focused()
     expect(page.locator("#audit tbody tr")).to_have_count(16)
+    if not archived_home:
+        shot(page, output, "consent-trace-" + suffix)
     page.locator("#audit [data-source=phone-rss]").first.press("Enter")
     expect(page.locator("#source-phone-rss")).to_be_focused()
     page.locator("#to-agent").press("Enter")
@@ -329,6 +385,19 @@ def share_example(page, url, lang):
     page.goto(url + "?example=refused&lang=" + lang + "#executive")
     check("refused", lang)
     page.locator("[data-trial=tested]").press("Enter")
+    check("tested", lang)
+    page.go_back()
+    check("refused", lang)
+    page.locator("#to-audit").press("Enter")
+    expect(page.locator("#consent-trace")).to_be_in_viewport()
+    page.locator("#prior-consent").press("Enter")
+    check("tested", lang)
+    expect(page.locator("#prior-consent")).to_have_count(0)
+    expect(page.locator("#consent-trace li")).to_have_count(3)
+    page.go_back()
+    check("refused", lang)
+    expect(page.locator("#consent-trace li")).to_have_count(4)
+    page.go_forward()
     check("tested", lang)
     # A reader may have followed the stage link and scrolled back manually.
     page.evaluate("history.replaceState(null, '', '#intro')")

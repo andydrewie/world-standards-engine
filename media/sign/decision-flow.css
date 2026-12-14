@@ -50,3 +50,10 @@
   }
 }
 @media print { .review-flow { display:none } }
+.first-steps { display:flex;gap:0 1.35rem;flex-wrap:wrap;align-items:baseline }
+#find-case { display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:var(--teal);text-decoration:none }
+#find-case:hover,#try-brief:hover { text-decoration:underline;text-underline-offset:.2em }
+@media(max-width:480px) {
+  .first-steps { gap:0 .8rem }
+  #find-case,#try-brief { gap:.35rem;font-size:.93rem;margin:0 }
+}

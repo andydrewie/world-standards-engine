@@ -47,8 +47,14 @@ class SupplierAdvance(unittest.TestCase):
         self.assertEqual(before["advanceReview"]["status"], "human-review")
         after = revise(self.initial, self.sources, self.affiliate)
         more = revise(after, self.sources, load(DATA / "advance-increase.json"))
-        self.assertEqual(self.assess(more, TODAY), before)
+        self.assertEqual(before["excludedLaterSnapshots"], 0)
+        # Only the exclusion count changes. The visible packet, Lean inputs,
+        # findings and historical disposition must replay exactly.
+        self.assertEqual(self.assess(more, TODAY), dict(before, excludedLaterSnapshots=2))
         r = atlas.assess(more, self.sources, NEXT, TODAY)
+        self.assertEqual((r["excludedLater"], r["excludedLaterSnapshots"]), (0, 1))
+        self.assertEqual(r["comparison"]["previousExcludedLaterSnapshots"], 2)
+        self.assertEqual(r["comparison"]["previousExcludedLater"], 0)
         self.assertEqual(r["comparison"]["previousSha256"], before["visiblePacketSha256"])
         self.assertEqual(r["comparison"]["unchanged"], 5)
         self.assertEqual(r["comparison"]["previousAdvanceReview"], before["advanceReview"])
@@ -59,12 +65,30 @@ class SupplierAdvance(unittest.TestCase):
                                                        "provider", "recourse", "restrictions")})
         self.assertEqual(r["advanceReview"]["changedFields"],
                          ["beneficiaryId", "accountToken", "instructionRef"])
-        review = self.assess(more, LATER)["advanceReview"]
+        latest = self.assess(more, LATER)
+        self.assertEqual((latest["excludedLater"], latest["excludedLaterSnapshots"]), (0, 0))
+        review = latest["advanceReview"]
         self.assertEqual(review["status"], "hold")
         self.assertEqual(review["blocking"], ["gross-limit"])
         self.assertEqual(review["exposure"]["minimumExcessMinor"], 1000000)
         self.assertEqual(review["exposure"]["guaranteeCreditedMinor"], 0)
         self.assertEqual(len(self.initial["context"]["advances"]), 1)
+
+    def test_later_assertion_and_snapshot_counts_are_independent(self):
+        changed = revise(self.initial, self.sources, self.affiliate)
+        denied = self.add(changed, "discharge", "no", day=LATER)
+        self.assertEqual(self.assess(denied, TODAY),
+                         dict(self.assess(self.initial, TODAY), excludedLater=1, excludedLaterSnapshots=1))
+        self.assertEqual(self.assess(denied, NEXT),
+                         dict(self.assess(changed, NEXT), excludedLater=1))
+        latest = atlas.assess(denied, self.sources, LATER, NEXT)
+        comparison = latest["comparison"]
+        self.assertEqual((comparison["previousExcludedLater"], comparison["previousExcludedLaterSnapshots"]),
+                         (1, 0))
+        self.assertEqual((latest["excludedLater"], latest["excludedLaterSnapshots"]), (0, 0))
+        self.assertEqual(comparison["previousAdvanceReview"]["status"], "investigate")
+        self.assertEqual(latest["advanceReview"]["status"], "hold")
+        self.assertEqual(latest["advanceReview"]["blocking"], ["wse-advance.discharge"])
 
     def test_same_payee_new_account_and_reversion_never_revive_prior_confirmation(self):
         old = self.initial["context"]["advances"][0]
@@ -130,6 +154,25 @@ class SupplierAdvance(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "dated advance"):
                 self.assess(forged)
 
+    def test_expiry_does_not_hide_a_changed_account_or_withdrawal(self):
+        def account(packet, day):
+            report = self.assess(packet, day)
+            self.assertIn("wse-advance.account", report["advanceReview"]["open"])
+            return next(f for f in report["findings"] if f["ruleId"] == "wse-advance.account")
+
+        # Valid only through 17 December, one day short of the payment date.
+        old = self.add(self.initial, "account", "yes", valid_through="2026-12-17")
+        self.assertIn("Renew evidence", account(old, NEXT)["nextStep"][0])
+        changed = revise(old, self.sources, dict(self.affiliate, recordedOn=LATER))
+        scoped = self.add(changed, "account", "yes", "scope", day=LATER)
+        withdrawn = self.add(old, "account", "withdrawn")
+        for packet, day, fit in ((scoped, LATER, "wrong-scope"), (withdrawn, NEXT, "withdrawn")):
+            with self.subTest(fit=fit):
+                finding = account(packet, day)
+                self.assertEqual(finding["evidenceReview"]["fit"], fit)
+                self.assertEqual(finding["evidenceReview"]["expired"], ["Follow-up account"])
+                self.assertIn("verify the exact instruction", finding["nextStep"][0])
+                self.assertIn("確認本次指示", finding["nextStep"][1])
 
     def test_no_reliance_on_expired_later_or_wrong_entity_records(self):
         for kw in (dict(valid_through=NEXT),

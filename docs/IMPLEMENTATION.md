@@ -6,6 +6,8 @@ The [joint proposal](PREPARE.md) uses its [historical contract](../research/comm
 
 [EXECUTION.md](../EXECUTION.md) records the enduring controls and original campaign. The [successor criteria](../research/board/contract.md) and [queue](../research/board/queue.json) describe the original decision room. Preserve the [Taiwan campaign contract](../research/releases/taiwan-enterprise-campaign-v1.json) and [closure](../runs/2026-12-11-taiwan-enterprise-closure/README.md) as historical records. See [status](../STATUS.md).
 
+Current [local review interface](ROUTE.md) · [Priority decisions](PRODUCT-DECISIONS.md) · [Release checks](../runs/route/README.md)
+
 ## Outcome
 
 Build a functioning World Standards Engine with genuine XBRL processing, native evidence integration, one authoritative evaluator, selected Lean properties connected to execution, source-grounded investigations, alternative comparison, a usable interface, and reproducible verification.

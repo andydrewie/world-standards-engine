@@ -1,10 +1,10 @@
 # World Standards Engine
 
-**The new material passed every test. The buyer approved the old one. Can you sign?**
+**The supplier changed the payee. Which of yesterday’s checks can you still rely on?**
 
-World Standards Engine (WSE) is a **rules-based decision model**. Give it a proposal, the requirements to check and reviewed evidence. It shows what blocks the decision, who can resolve it and what to revisit if the facts change. People get a brief. AI agents get the same result as JSON. The engine runs locally without a language model.
+World Standards Engine (WSE) is a **rules-based decision model** for people and AI agents. Give it a proposal, the requirements to check and dated evidence. It identifies what still holds, what blocks the decision and who should follow up. Run it locally to get a reviewable brief and structured JSON. People retain authority to commit money or start work.
 
-[Decision flow](#where-wse-fits) · [Try a decision](https://andydrewie.github.io/world-standards-engine/?example=refused#executive) · [Run locally](#run-the-engine) · [Agent interface](docs/decision-brief-v1.json) · [繁體中文](README.zh-Hant.md)
+[Try the payee change](https://andydrewie.github.io/world-standards-engine/advance/) · [Choose a decision](https://andydrewie.github.io/world-standards-engine/reviews/) · [Run locally](#run-the-engine) · [Decision API](docs/ROUTE.md) · [繁體中文](README.zh-Hant.md)
 
 [▶ Before You Say Yes · 59.4 s](https://andydrewie.github.io/world-standards-engine/before/twin-pinions.html) · [Landscape MP4](https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/landscape-en.mp4) · [Portrait MP4](https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/portrait-en.mp4) · [Film notes](media/sign/README.md)
 
@@ -40,7 +40,7 @@ A test report answers a technical question. A contract can require separate cons
 | Can a major customer leave after an [acquisition](docs/standards/tasks.md#task-acquisition)? | [Change-of-control clause, sales ledger, replacement orders](docs/ACQUISITION-DILIGENCE.md) |
 | Can a [high-yield issuer](docs/standards/tasks.md#task-high-yield) meet its payments? | [Indenture, debt schedule, committed facilities](docs/HIGH-YIELD.md) |
 
-[**The supplier wants us to pay an affiliate.**](docs/standards/advance.md) See which checks reopen and why a guarantee leaves the gross limit unchanged.
+[**See the changed payee.**](https://andydrewie.github.io/world-standards-engine/advance/) In this simulation, seven checks reopen. Five still hold. A larger advance later breaks the buyer’s gross limit. [Inspect the policy](docs/standards/advance.md) · [Input](cases/route/advance.json) → [Result](runs/route/advance.json)
 
 [**Two suppliers, one foundry.**](docs/standards/intent.md) Find the shared dependency. · [**The payee changed.**](docs/standards/cross-border.md) See which check reopens.
 
@@ -104,7 +104,7 @@ Reviewers select the policy and confirm which edition, jurisdiction and terms ap
 
 People decide which requirements apply and who may act. A new record can prompt a fresh review. In the [worked example](docs/DECISION-RECORD.md), changing the buyer’s reply changes the next step while the fiber calculation still holds.
 
-[Inspect the full input](runs/chain/change.json) → [Read the JSON brief](runs/chain/brief.json) · [Set a mandate](docs/standards/intent.md) · [Proposed decision routing](docs/DECISION-ROUTING.md)
+[Inspect the full input](runs/chain/change.json) → [Read the JSON brief](runs/chain/brief.json) · [Set a mandate](docs/standards/intent.md) · [Local decision routing](docs/ROUTE.md) · [Authority and future controls](docs/DECISION-ROUTING.md)
 
 ## Why the buyer has a say
 
@@ -188,6 +188,8 @@ If the supplier corrects the lot number, the factory needs to check the match ag
 
 An agent can prepare the alternatives for a board vote. Directors decide which trade-offs to accept and whether to commit capital. In the film, [the signature approves a budget](media/sign/README.md#five-reviews). Starting work needs separate approval.
 
+**[Pay the deposit or run a pilot?](https://andydrewie.github.io/world-standards-engine/capacity/)** A signed order still leaves the factory NT$4m short of its cash reserve. Compare three alternatives across four dates. Change the priority given to capacity and see which choices remain open under the [board’s policy](docs/CAPACITY.md).
+
 **The same questions matter in capital due diligence.** Can the biggest customer walk away after a takeover? Has the bank confirmed the bond issuer’s credit line? Change the review date to see which assumption needs another look.
 
 [**Eight capital decisions**](docs/CAPITAL.md) · [Try an acquisition](https://andydrewie.github.io/world-standards-engine/diligence/?case=acquisition) · [Review a high-yield bond](https://andydrewie.github.io/world-standards-engine/diligence/?case=bond) · [Diligence CLI and JSON](docs/DILIGENCE.md)
@@ -213,6 +215,14 @@ cd world-standards-engine
 The catalog command exits with code 1 when a changed or unavailable catalog requires review. Inspect `reviewChecks` in the JSON.
 
 ## CLI and JSON
+
+**One [local interface](docs/ROUTE.md) accepts seven workflows.** Use the [request](cases/route/advance.json) below to replay a supplier advance. The CLI and same-origin loopback endpoint return the same [dated result](runs/route/advance.json).
+
+~~~sh
+./scripts/review --route cases/route/advance.json > result.json
+~~~
+
+Read the outer `handoff` first. Here it says `hold-proposal` because of `gross-limit`. Replaying 14 December with newer records gives `reassess`, even though the original instruction was ready for human review. No result authorizes a payment. [Field definitions and errors](docs/decision-route-v1.json)
 
 Inspect the [JSON field guide](docs/decision-brief-v1.json) before installing. It mirrors `--brief --describe`. Replay the [supply order test fixture](runs/chain/change.json) or substitute a saved order.
 

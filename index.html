@@ -479,7 +479,7 @@ p.next {margin-top:15px}
 }
 @media print{#model-io{display:none!important}}
 
-#guide { display:grid;grid-template-columns:1fr 1.32fr;align-items:center;
+#guide { display:grid;grid-template-columns:1fr 1.32fr;align-items:start;
   gap:clamp(1.25rem,5vw,4.5rem);padding-block:clamp(1.5rem,4vw,3.75rem);border-bottom:1px solid #aab8ae }
 #guide h2 { margin:0;color:var(--headline);font:400 clamp(1.8rem,3vw,2.8rem)/1.1 var(--serif);letter-spacing:-.03em;text-wrap:balance }
 #guide p { margin:.8rem 0 .4rem;max-width:52ch;line-height:1.5 }
@@ -545,10 +545,20 @@ p.next {margin-top:15px}
   <section id="guide" aria-labelledby="guide-title">
   <div>
     <h2 id="guide-title" data-zh="簽字前，先查什麼？">What should you check first?</h2>
-    <p data-zh="WSE 依明確規則評估提案。先從要做的決定查找標準、法規和買方條款，再由審查者確認哪些要求適用。">WSE uses explicit rules to evaluate proposals. Choose a decision to find relevant standards, laws and buyer terms. A reviewer determines which ones apply.</p>
+    <p data-zh="兩家供應商都向同一座晶圓廠下單。若這座廠停工，備援方案還有用嗎？先界定要保住的業務，再找出需要的佐證。">Two suppliers depend on the same foundry. If it stops, can your backup still deliver? Start with what you need to protect. Then see which records to ask for.</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/intent.md" data-zh="查看兩家供應商的決策摘要 →">See the two-supplier example →</a>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/sectors.md" data-zh="從七大產業看 20 個假設問題 →">Explore 20 questions across seven industries →</a>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/cross-border.md" data-zh="收款人突然變更，還能付款嗎？ →">The payee changed. Can we still pay? →</a>
+    <a id="guide-all" href="standards/" data-zh="瀏覽全部 17 個領域 →">Browse all 17 domains →</a>
     <a href="#intro" data-zh="追蹤手機供應鏈，從原料到回收 ↓">Follow a phone from materials to recovery ↓</a>
   </div>
   <div class="topics">
+    <a data-task="intent" href="standards/?task=intent" data-zh="界定決策目的">Define the goal</a>
+    <a data-task="dependencies" href="standards/?task=dependencies" data-zh="比對供應商">Compare suppliers</a>
+    <a data-task="hardware" href="standards/?task=hardware" data-zh="驗收硬體">Accept hardware</a>
+    <a data-task="counterparty" href="standards/?task=counterparty" data-zh="查核境外交易對手">Check an overseas seller</a>
+    <a data-task="trade" href="standards/?task=trade" data-zh="審查跨境出貨">Review a shipment</a>
+    <a data-task="payments" href="standards/?task=payments" data-zh="核對跨境付款">Verify a payment</a>
     <a data-task="material" href="standards/?task=material" data-zh="更換材料">Change a material</a>
     <a data-task="certificate" href="standards/?task=certificate" data-zh="核對供應商證書">Check a certificate</a>
     <a data-task="agent" href="standards/?task=agent" data-zh="開放 AI 代理存取資料">Give an agent access</a>
@@ -556,7 +566,13 @@ p.next {margin-top:15px}
     <a data-task="software" href="standards/?task=software" data-zh="審查軟體變更">Review a software change</a>
     <a data-task="tender" href="standards/?task=tender" data-zh="投標英國政府採購案">Bid for a UK contract</a>
     <a data-task="minerals" href="standards/?task=minerals" data-zh="追溯歐盟進口礦產">Trace EU mineral imports</a>
-    <a id="guide-all" href="standards/" data-zh="瀏覽全部 17 個領域">Browse all 17 domains</a>
+    <a data-task="factory" href="standards/?task=factory" data-zh="晶圓廠機台">Fab tools</a>
+    <a data-task="process" href="standards/?task=process" data-zh="製程安全">Process safety</a>
+    <a data-task="maritime" href="standards/?task=maritime" data-zh="海運">Shipping</a>
+    <a data-task="aviation" href="standards/?task=aviation" data-zh="航空">Aviation</a>
+    <a data-task="telecom" href="standards/?task=telecom" data-zh="電信">Telecom</a>
+    <a data-task="banking" href="standards/?task=banking" data-zh="銀行">Banking</a>
+    <a data-task="food" href="standards/?task=food" data-zh="食安">Food safety</a>
   </div>
 </section>
 <div id="bridge">

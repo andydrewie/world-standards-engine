@@ -11,16 +11,20 @@ Run after [local setup](../../README.md#run-the-engine). The [review packet](../
 [安裝後](../../README.zh-Hant.md#在本機執行)執行下列指令。[模擬案件](../../research/atlas/invoice-42.json)含六項問題、模擬佐證索引及一筆有日期的撤回紀錄。暫緩付款是範例中審查者的判斷。
 
 ~~~sh
-python -m wse.atlas assess research/atlas/invoice-42.json \
-  --compare-from 2026-12-14 --cutoff 2026-12-15
+python -m wse.atlas assess \
+  research/atlas/invoice-42.json \
+  --compare-from 2026-12-14 \
+  --cutoff 2026-12-15
 ~~~
 
-| Check · 查核 | 14 Dec | 15 Dec |
-| --- | --- | --- |
-| Seller’s name and registration · 賣方名稱及登記 | 2 supported | 2 supported |
-| UK provider identity and permission · 英國支付機構身分及許可 | 2 supported | 2 supported |
-| Contact reached independently · 透過獨立取得的聯絡方式聯繫 | Supported | Supported |
-| Confirmation for this invoice · 這筆發票的付款指示確認 | Supported | **Unresolved · 待確認** |
+| Date · 日期 | Result · 結果 |
+| --- | --- |
+| 14 Dec | All six checks had support.<br>六項皆有佐證。 |
+| 15 Dec | **Payee confirmation reopened.** The other five still had support.<br>**收款指示待確認。** 其餘五項仍有佐證。 |
+
+The five remaining checks cover the seller’s name and registration, the UK payment provider’s identity and permission, and the independent contact used for the call.
+
+其餘五項涵蓋賣方名稱與登記、英國支付機構身分與業務許可，以及獨立取得的聯絡方式。
 
 Inspect `comparison.changed[0]`. Only `fbi-bec.payment-change` reopens. The previous finding remains available. A withdrawal leaves a question open. An explicit denial would yield `condition-unmet`. The reviewer must record any further affected checks. Both reports return `executionAuthorized: false`.
 

@@ -14,11 +14,18 @@ After [local setup](../../README.md#run-the-engine), run from the repository roo
 依[本機安裝說明](../../README.zh-Hant.md#在本機執行)完成設定後，請在專案根目錄執行。身分、關係與日期均為模擬資料。
 
 ~~~sh
-python -m wse.atlas start --source nist-sp-1326 \
-  --proposal 'Second supplier' --entity 'Example Co' --site 'Line 7' \
-  --period 2027 --action-date 2027-01-01 \
-  --intent research/atlas/intent.json > supplier-review.json
-python -m wse.atlas assess supplier-review.json --cutoff 2026-12-14
+python -m wse.atlas start \
+  --source nist-sp-1326 \
+  --proposal 'Second supplier' \
+  --entity 'Example Co' \
+  --site 'Line 7' --period 2027 \
+  --action-date 2027-01-01 \
+  --intent \
+  research/atlas/intent.json \
+  > supplier-review.json
+python -m wse.atlas assess \
+  supplier-review.json \
+  --cutoff 2026-12-14
 ~~~
 
 **Read `decisionBrief` first.** The five [NIST SP 1326](software-hardware-supply-chain.md#wse-nist-sp-1326) questions are unresolved. The supplier declarations identify one shared resource. The person reviewing `nist-sp-1326.tiers` must still examine the upstream records. A completed investigation can uncover a real concentration risk.

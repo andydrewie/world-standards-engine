@@ -85,6 +85,10 @@ class Visitor:
         if status != 200:
             expect(self.el('#error')).to_be_visible()
             expect(self.el('#outcome')).to_be_hidden()
+            if endpoint != 'treasury-recheck':
+                expect(self.el('#notice')).to_have_text('')
+                assert not any(label in self.el('main').aria_snapshot() for label in
+                               ('Refer for review', '送交權責人員審查', 'Hold the advance', '暫緩預付'))
             return response.json()
         data=response.json()
         r=data['result'] if endpoint!='treasury-recheck' else data
@@ -121,6 +125,8 @@ class Visitor:
         self.el('#panel details').evaluate_all('nodes=>nodes.forEach(el=>{el.open=true})')
         self.capture('all-details',False)
         self.nav('files')
+        assert self.el('.save-options button').evaluate_all(
+            'nodes => nodes.every(n=>n.scrollWidth <= n.clientWidth + 1 && n.offsetHeight < 60)')
         return d
 
     def save(self,selector):
@@ -195,7 +201,9 @@ class Visitor:
         self.el('#terms-form button').click()
         expect(self.el('#error')).to_be_visible()
         expect(self.el('#work')).to_be_hidden()
-        self.el('[data-do=dismiss]').click()
+        expect(self.el('#notice')).to_have_text('')
+        self.el('#error [data-do=dismiss]').click()
+        expect(self.el('#notice')).to_contain_text('草稿' if self.zh else 'Draft')
         v.fill('40000.01')
         self.page.once('dialog',lambda d:d.dismiss())
         self.el('#language').click()
@@ -249,6 +257,13 @@ class Visitor:
         self.case('renewed')
         self.nav('files')
         # Retain the previous answer only after a deliberate return.
+        self.el('#open-form input').set_input_files(dict(name='new.json',mimeType='application/json',buffer=b'{}'))
+        expect(self.el('#new-file')).to_be_visible()
+        expect(self.el('#outcome')).to_be_hidden()
+        expect(self.el('#saved-copy')).to_be_hidden()
+        self.el('#new-file button').click()
+        expect(self.el('#open-form input')).to_have_value('')
+        expect(self.el('#saved-copy')).to_be_visible()
         for malformed in (b'{}', b'{"x":1,"x":2}', b'\xff'):
             self.el('#open-form input').set_input_files(dict(name='bad.json',mimeType='application/json',buffer=malformed))
             self.run(self.el('#open-form button').click, 'treasury-open',status=400)
@@ -256,8 +271,9 @@ class Visitor:
             expect(self.el('[data-do="download-result"]')).to_be_hidden()
             expect(self.el('#open-form input')).to_have_value('')
             self.capture('rejected',malformed==b'{}')
-            self.el('[data-do=dismiss]').click()
+            self.el('#error [data-do=dismiss]').click()
             expect(self.el('#outcome .hero')).to_have_attribute('data-state','human-review')
+            expect(self.el('#notice')).to_contain_text('送交權責人員審查' if self.zh else 'Refer for review')
         self.el('#language').click()
         expect(self.el('html')).not_to_have_attribute("lang",self.lang)
         self.el('#language').click()

@@ -356,10 +356,14 @@ function historyView(r) {
     <p class="note">${t('File digest','檔案摘要值')} · SHA-256</p><code class="hash">${r.fileSha256}</code></aside></div>`;
 }
 function filesView(r){
-  return `<div class="cols"><div class="stack">
+  return `<div class="cols"><section class="card" id="new-file" hidden>
+      <h2>${t('File awaiting review','檔案待查核')}</h2>
+      <p>${t('Open the selected file to check it. The prior result applies only to the previous request.','請開啟所選檔案進行查核。之前的結果只適用於原輸入。')}</p>
+      ${btn('cancel-file',t('Return to prior result','返回上次結果'))}
+    </section><div class="stack" id="saved-copy">
     <section class="card"><h2>${t('Keep a review copy','保留審查副本')}</h2>
     <p>${t('Save both files for independent replay. The request includes the full fictional history, even when the result shows an earlier cutoff.','請同時保存兩份檔案以便獨立重現。即使結果採用較早的截止日，輸入檔仍會包含完整模擬紀錄。')}</p>
-    <div class="action">${btn('download-input',t('Request JSON','輸入 JSON'),'primary')}${btn('download-result',t('Result JSON','結果 JSON'),'primary')}
+    <div class="action save-options">${btn('download-input',t('Request JSON','輸入 JSON'),'primary')}${btn('download-result',t('Result JSON','結果 JSON'),'primary')}
     ${btn('print',t('Print summary','列印摘要'))}</div>
     ${[['input',t('Request','輸入'),r.requestSha256],['result',t('Result','結果'),r.digest]].map(([key,label,hash])=>`<div class="reading"><p class="sub">${label} · SHA-256</p><code class="hash">${hash}</code>
     <details><summary><span>${t('Inspect','檢視')} · ${label}</span></summary><pre tabindex="0" dir="ltr">${esc(JSON.stringify(model[key],null,2))}</pre></details></div>`).join('')}
@@ -367,7 +371,7 @@ function filesView(r){
     <aside class="stack"><section class="card">
       <h3>${t('Taking over a review?','要接手審查嗎？')}</h3>
       <p>${t('Compare a trusted request and saved result with a dated file statement in a separate tab.','請在另一分頁以可信輸入、已儲存的結果及當日登錄證明進行比對。')}</p>
-      <p><a id="receiver-link" href="${t('receive.html','receive.html?lang=zh-Hant')}" target="_blank" rel="noopener noreferrer">${t('Check a saved review','核對保存的審查')} ↗</a></p></section>
+      <p><a id="receiver-link" href="${t('receive.html','receive.html?lang=zh-Hant')}" target="_blank" rel="noopener noreferrer">${t('Check a saved review','核對保存的審查')} <svg width="14" height="14" aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12 13 3 M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p></section>
     <section class="card"><h3>${t('Open a fictional request','開啟模擬輸入檔')}</h3>
     <p>${t('Only use fictional treasury-request/1 records. The local server reads the file in memory. Opening a file replaces this exercise.','僅使用虛構的 treasury-request/1 資料。本機伺服器在記憶體中讀取檔案。開啟檔案將取代本次模擬。')}</p>
     <form id="open-form"><fieldset><label>${t('Request JSON · up to 2 MiB','輸入 JSON · 上限 2 MiB')}<input type="file" accept=".json,application/json" name="file" required></label></fieldset>
@@ -411,13 +415,18 @@ function draw(){
   $('outcome').classList.remove('draft');
   $('outcome').innerHTML=hero(model.result);
   $('outcome').setAttribute('aria-label',tr(routes[model.result.handoff])+' · '+iso(model.result.cutoff));
-  $('notice').textContent=tr(routes[model.result.handoff])+' · '+iso(model.result.cutoff)+' · '+tr(model.result.owner);
+  announce(false);
   $('outcome').hidden=false;
   drawPanel();
   $('work').hidden=false;
   dirty=false;
 }
+function announce(draft){
+  $('notice').textContent=draft?t('Draft. Review again.','草稿，請重新查核。'):
+    tr(routes[model.result.handoff])+' · '+iso(model.result.cutoff)+' · '+tr(model.result.owner);
+}
 function failure(message){
+  $('notice').textContent='';
   // No stale instructions or exports while an import or review is unresolved.
   if($('open-form'))$('open-form').reset();
   $('work').hidden=true;
@@ -437,6 +446,7 @@ function showReview(){
 async function run(op,fields) {
   if(busy)return;
   busy=true;
+  $('notice').textContent='';
   $('error').hidden=true;
   $('loading').textContent=t('Checking the dated evidence…','正在核對具日期的佐證…');
   $('loading').hidden=false;
@@ -513,13 +523,21 @@ function parseAmount(s){
 function markDirty(event){
   if(!model||busy||!event.target.closest('form'))return;
   const f=event.target.closest('form');
-  if(f.id==='open-form')return;
+  if(f.id==='open-form'){
+    if(!event.target.files.length){draw();return;}
+    // Do not leave the old receipt or its live status beside an unreviewed file.
+    $('notice').textContent=t('New file selected. Open to check it.','已選擇新檔，請開啟並查核。');
+    $('outcome').hidden=true;
+    $('saved-copy').hidden=true;
+    $('new-file').hidden=false;
+    return;
+  }
   dirty=true;
   $('pending').hidden=false;
   // Keep the layout stable while editing and hide stale action instructions.
   $('outcome').classList.add('draft');
   $('outcome').removeAttribute('aria-label');
-  $('notice').textContent=t('Draft. Review again.','草稿，請重新查核。');
+  announce(true);
   $('outcome').innerHTML=`<div class="info warning">${t('Draft · Run the review before relying on a result.','草稿 · 請先重新查核再檢視結果。')}</div>`;
   for(const other of document.querySelectorAll('#panel form')) if(other!==f)other.inert=true;
   if(event.target.name==='evidence'){
@@ -575,13 +593,13 @@ document.addEventListener('click',event=>{
   const button=event.target.closest('button');
   if(!button||busy)return;
   const action=button.dataset.do;
-  if(action==='dismiss'){
+  if(action==='dismiss'||action==='cancel-file'){
     $('error').hidden=true;
     $('language').disabled=false;
     $('page-head').inert=false;
     if(model){
       $('work').hidden=false;
-      if(dirty)$('panel').focus();else showReview();
+      if(dirty){announce(true);$('panel').focus();}else{draw();showReview();}
     }else run('start',scenario);
     return;
   }
@@ -600,7 +618,8 @@ document.addEventListener('click',event=>{
   if(button.dataset.day){
     if(button.dataset.day!==model.result.cutoff)run('view',button.dataset.day);
   }else if(action.startsWith('tab-')){
-    tab=action.slice(4);drawPanel();
+    tab=action.slice(4);
+    if($('outcome').hidden)draw();else drawPanel();
     $('panel').focus({preventScroll:true});
     $('views').scrollIntoView({block:'nearest'});
     if($('views').getBoundingClientRect().bottom>innerHeight*.8 || $('views').getBoundingClientRect().top<0)$('views').scrollIntoView();

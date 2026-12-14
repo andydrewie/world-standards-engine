@@ -261,3 +261,5 @@ html:not(.keyboard) #outcome:focus,html:not(.keyboard) #panel:focus{outline:none
   .delta strong{font-size:1rem}
   .action button{padding-inline:.5rem}
 }
+/* Keep each file action readable on one line, including on a narrow phone. */
+.action.save-options button{flex:1 1 auto;white-space:nowrap}

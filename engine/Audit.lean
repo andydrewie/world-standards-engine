@@ -34,11 +34,17 @@ private def boardTargets : List String := [
   "futureDoesNotRewriteHistory",
   "scopedPermission"]
 
+private def treasuryTargets : List String := [
+  "reassessExactly",
+  "holdExactly",
+  "seekEvidenceExactly",
+  "humanReviewExactly"]
+
 private def permittedAxioms : List Name :=
   [`propext, `Quot.sound, `Classical.choice]
 
 private def audit (moduleName trustedModule : Name) (targets : List String)
-    (family : String) : IO Unit := do
+    (family : String) (allowed : List Name := permittedAxioms) : IO Unit := do
   initSearchPath (← findSysroot)
   let proofPrefix := s!"Wse.{family}Proofs."
   let targetPrefix := s!"Wse.Frozen{family}."
@@ -58,7 +64,7 @@ private def audit (moduleName trustedModule : Name) (targets : List String)
     if !proof.levelParams.isEmpty then
       throw (IO.userError s!"unexpected universe parameters for {proofName}")
     let (_, used) := ((CollectAxioms.collect proofName).run submitted).run {}
-    let disallowed := used.axioms.filter (fun name => !permittedAxioms.contains name)
+    let disallowed := used.axioms.filter (fun name => !allowed.contains name)
     if !disallowed.isEmpty then
       throw (IO.userError s!"disallowed transitive axiom dependencies for {proofName}: {disallowed.toList}")
   let checked ← trusted.replay extra
@@ -74,6 +80,8 @@ private def audit (moduleName trustedModule : Name) (targets : List String)
 def main (args : List String) : IO UInt32 := do
   try
     match args with
+    | "--treasury" :: rest =>
+      audit ((rest.headD "Wse.TreasuryProofs").toName) `Wse.TreasuryTargets treasuryTargets "Treasury" []
     | "--board" :: rest =>
       audit ((rest.headD "Wse.BoardProofs").toName) `Wse.BoardTargets boardTargets "Board"
     | ["--cap"] => audit `Wse.CapProofs `Wse.CapTargets capTargets "Cap"

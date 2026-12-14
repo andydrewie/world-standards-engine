@@ -4,15 +4,16 @@ World Standards Engine evaluates business proposals against selected laws, stand
 
 [Coverage](COVERAGE.md) · [Run locally](#run-the-engine) · [Agent interface](docs/decision-brief-v1.json) · [Sample output](runs/chain/brief.json) · [繁體中文](README.zh-Hant.md)
 
+<video controls preload="none" poster="media/before/posters/landscape.jpg" src="https://andydrewie.github.io/world-standards-engine/before/landscape-en.mp4" width="100%">
 <a href="https://andydrewie.github.io/world-standards-engine/before/">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="media/before/posters/landscape.jpg">
-    <source media="(max-width: 560px) and (orientation: portrait) and (pointer: coarse) and (hover: none)" srcset="media/sign/previews/portrait-en.webp">
-    <img width="100%" src="media/sign/previews/landscape-en.webp" alt="Before You Say Yes. A director pauses over a budget when the buyer’s approval covers a different revision. Play the film with sound.">
+    <source media="(max-width: 560px) and (orientation: portrait) and (pointer: coarse) and (hover: none)" srcset="media/before/posters/portrait.jpg">
+    <img width="100%" src="media/before/posters/landscape.jpg" alt="Play Before You Say Yes with sound, 59.4 seconds.">
   </picture>
 </a>
+</video>
 
-[Before You Say Yes · 59.4 s](media/sign/README.md) · [Published film with sound](https://andydrewie.github.io/world-standards-engine/before/) · [國語版](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant&audio=cmn)
+[▶ Watch Before You Say Yes · 59.4 s](https://andydrewie.github.io/world-standards-engine/before/) · [國語版](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant&audio=cmn) · [Film notes](media/sign/README.md)
 
 ## Sources and implemented checks
 

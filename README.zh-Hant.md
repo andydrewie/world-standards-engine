@@ -4,15 +4,16 @@ World Standards Engine 依選定的法規、標準、合約與內規審查企業
 
 [涵蓋範圍](COVERAGE.md) · [在本機執行](#在本機執行) · [代理介面](docs/decision-brief-v1.json) · [輸出範例](runs/chain/brief.json) · [English](README.md)
 
+<video controls preload="none" poster="media/before/posters/landscape.jpg" src="https://andydrewie.github.io/world-standards-engine/before/landscape-cmn-zh-Hant.mp4" width="100%">
 <a href="https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="media/before/posters/landscape.jpg">
-    <source media="(max-width: 560px) and (orientation: portrait) and (pointer: coarse) and (hover: none)" srcset="media/sign/previews/portrait-cmn-zh-Hant.webp">
-    <img width="100%" src="media/sign/previews/landscape-cmn-zh-Hant.webp" alt="《在你答應之前》客戶同意的製程版本與提案不同，主管在預算書前停筆。點選播放國語有聲版。">
+    <source media="(max-width: 560px) and (orientation: portrait) and (pointer: coarse) and (hover: none)" srcset="media/before/posters/portrait.jpg">
+    <img width="100%" src="media/before/posters/landscape.jpg" alt="播放《在你答應之前》國語版，59.4 秒。">
   </picture>
 </a>
+</video>
 
-[在你答應之前 · 59.4 秒](media/sign/README.md) · [已發布的國語有聲版](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant) · [英語配繁中字幕](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant&audio=en)
+[▶ 播放《在你答應之前》 · 國語 · 59.4 秒](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant) · [英語配繁中字幕](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant&audio=en) · [製作紀錄](media/sign/README.md)
 
 ## 規範來源與已實作的檢查
 

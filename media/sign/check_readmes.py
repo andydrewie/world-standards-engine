@@ -1,4 +1,4 @@
-"""Check the inline film in both README languages without a browser or a decoder.
+"""Check the full-resolution film links and preserved animation receipts in both README languages without a browser or a decoder.
 
 This reads the animation container. preview.py separately decodes every frame.
 Run against a repository checkout, not the downloadable production archive.
@@ -51,21 +51,23 @@ def main():
         before = page[:page.index("</picture>")]
         require("## " not in before and 'href="https://andydrewie.github.io/world-standards-engine/before/'
                 + query + '"' in before, f"Missing opening film {name}")
-        require('(prefers-reduced-motion: reduce)' in before and
-                'media/before/posters/landscape.jpg' in before and
-                (ROOT.parent/'before/posters/landscape.jpg').is_file(), f"Missing poster {name}")
         media = '(max-width: 560px) and (orientation: portrait) and (pointer: coarse) and (hover: none)'
-        require(f'<source media="{media}" srcset="media/sign/previews/portrait-{dub}.webp">' in before
-                and f'<img width="100%" src="media/sign/previews/landscape-{dub}.webp"' in before,
-                f"Keep landscape as the fallback and restrict portrait to upright touch devices in {name}")
+        require(f'<source media="{media}" srcset="media/before/posters/portrait.jpg">' in before
+                and '<img width="100%" src="media/before/posters/landscape.jpg"' in before
+                and '.webp' not in before, f"Missing full-resolution fallback in {name}")
+        require(f'/before/landscape-{dub}.mp4"' in before, f"Wrong captioned movie in {name}")
+        for shape, pin in (("portrait", "d0785aa29a63c66e75d15f0a9bb0de9e9bed613f25db6a876e084c89dc831c5f"),
+                           ("landscape", "d905c0b7fb1b4faac36900399f1da07fce2c2bc7cd13a5583f9e1bb509939d06")):
+            require(sha256((ROOT.parent / "before/posters" / (shape + ".jpg")).read_bytes()).hexdigest() == pin,
+                    f"Poster changed for {shape}")
+        # The earlier animated edition is still independently reproducible.
         for shape in ("portrait", "landscape"):
             stem = shape + "-" + dub
             path = ROOT/"previews"/(stem+".webp")
-            require(str(path.relative_to(REPO)) in before, f"Missing preview {name} {shape}")
             seen[path.name] = dict(sha256=timing(path, shape == "portrait"),
                                    source=stem+".mp4", sourceSha256=exports[stem+".mp4"])
     require(seen == expected, "Regenerate README cuts from this release's captioned sharing files")
-    print("Both READMEs link the film and carry 59.400 s portrait and landscape previews")
+    print("Both READMEs link the film with full-size posters. Preserved 59.400 s previews match their receipts.")
 
 
 if __name__ == "__main__":

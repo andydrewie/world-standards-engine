@@ -8,3 +8,7 @@ Frozen before implementing the review bridge on the main tree at `0bee1118529148
 * Use the existing Lean resolver and rule binary. No claims of legal interpretation, live regulatory updates, ISO certification, reliance rights, automatic authority, or a new proof. Reference-only sources remain visible gaps. A checkable packet can be replayed without network access, even when later assertions exist. Preserve unaffected evidence and disclose excluded later records.
 * A checked-in cross-domain exercise and its changes must run through the CLI. Reject malformed, extra and duplicate input, unsupported editions and mismatched fingerprints. Verify bilingual index navigation and links to publisher records, regenerate public counts from reviewed data, run source-specific negative controls and preserve the underlying source boundaries.
 * GitHub defaults to landscape including narrow mouse windows. Allow portrait on compact upright touch browsers, with a still alternative for reduced motion. Check both rendered languages on the branch.
+
+## Later direction on film quality
+
+Use the captioned MP4 in renderers that accept native video. GitHub's Markdown API strips ordinary video tags and renders a URL as a link. For those clients use the original 1920 × 1080 or 1080 × 1920 linked still. The orientation test remains in force. Preserve the four animated originals and verify their durations and source hashes separately.

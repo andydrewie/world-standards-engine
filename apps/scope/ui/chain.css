@@ -316,8 +316,18 @@ p.next {margin-top:15px}
 /* Input and structured decision output */
 /* Keep the ready result readable under the public landing page's dark banner theme. */
 #decision[data-status=ready-within-assessed-scope] .banner{background:#e7f1e9}
-#executive .call #inspect-primary{color:var(--tone);margin:.35rem 0 -.5rem}
-#executive .call #inspect-primary:focus-visible{outline-color:white}
+#executive .call .text-link{color:var(--tone)}
+#executive .call #inspect-primary{margin:.35rem 0 -.5rem}
+#executive .call :focus-visible{outline-color:white}
+#other-decisions,#order-checklist + #start-local{display:inline-flex;align-items:center;min-height:44px;font-size:.93rem;font-weight:650}
+#executive #order-checklist{margin-top:1rem;border-bottom:1px solid var(--rule)}
+.copy-block{margin-top:.9rem}
+.copy-block .row{gap:.25rem 1rem}
+#copy-handoff{color:var(--pine);background:var(--tone);border-color:transparent}
+#copy-handoff:hover{background:white}
+.copy-status:not(:empty){margin-top:.7rem;font-size:.94rem;font-weight:650;scroll-margin-top:1rem}
+.copy-block pre{background:white;color:var(--ink);border:1px solid var(--rule);border-radius:6px;margin:.7rem 0 0;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.55;max-width:75ch;user-select:all}
+.shift-warning{border-left:3px solid var(--tone);color:var(--tone);margin-bottom:.6rem;padding-left:.75rem;font-weight:650}
 #shift-note{margin-top:1rem;padding-top:.85rem}
 #shift-note p{text-wrap:pretty}
 #shift-note p+p{margin-top:.5rem}
@@ -325,6 +335,11 @@ p.next {margin-top:15px}
 .shift-source{border-top:1px solid var(--rule);margin-top:1rem;padding-top:.75rem}
 #consent-trace .shift-links a{display:inline-flex;align-items:center;min-height:44px;font-size:.94rem;font-weight:650}
 @media screen and (max-width:440px){
+  #executive:has(#shift-note) .brief-header{gap:0 .5rem}
+  #other-decisions{font-size:.875rem}
+  .copy-block .row{gap:.25rem .75rem}
+  .copy-block pre{padding:.7rem}
+  #copy-handoff,#executive #open-checklist{font-size:.875rem}
   #executive:has(#shift-note) .brief-header .eyebrow{letter-spacing:.025em;text-wrap:pretty}
   #executive:lang(zh-Hant):has(#shift-note) #question{font-size:clamp(1.35rem,6.65vw,2.3rem);line-height:1.22;letter-spacing:0}
   #shift-note{margin-top:.7rem;padding-top:.6rem}
@@ -336,6 +351,7 @@ p.next {margin-top:15px}
   .call:has(#shift-note) h2{font-size:1.55rem}
 }
 @media print{
+  #other-decisions,#executive #start-local,.copy-block,#order-checklist{display:none!important}
   .summary-only #shift-note{margin-top:8pt;padding-top:6pt}
   .summary-only #shift-note .shift-limit{color:var(--ink);font-size:10.5pt}
   .summary-only .shift-source{margin-top:6pt;padding-top:5pt}

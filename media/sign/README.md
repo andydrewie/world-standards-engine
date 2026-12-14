@@ -134,6 +134,8 @@ python media/sign/distribution.py --pages
 python media/sign/verify_playback.py --shots /tmp/wse-film-check
 ~~~
 
+The [current reader](../../runs/route/field.md) adds the [meeting cutoff](../../docs/RECEIPT.md) and [community shortlist](../../docs/COMMUNITY.md). Its publishing build has artifact ID `1951731f0f2187bff549c79fc4bddf6d289a1888acecfcd881b899fa04d6c6e0`. The player links to the decision questions and identifies the scope of the budget signature. All ten films and their caption files retain their existing hashes.
+
 The [dated evidence reader](../../docs/MATCH.md) and [purchasing rehearsal](../../docs/TRIAL.md) use artifact ID `495839eafb54d16000629ef700f1441015afcac98835c240af0e0953a1ab3705` on the publishing build. They share the existing ten exports. The [verification record](../../runs/route/scope.md) distinguishes the new decisions from the film.
 
 The [preceding reader](https://github.com/andydrewie/world-standards-engine/tree/dc6409793e6d41fbe50af199d0b6dcf75935a265) with the [supplier advance](https://andydrewie.github.io/world-standards-engine/advance/) and [production line](https://andydrewie.github.io/world-standards-engine/capacity/) has artifact ID `744be8dd26e7cda59d2fdce3a97024cad2f8f780a31b053fcc2ca4dacf6232b5` on the publishing build. It adds a dated order trace. The distribution and all ten film exports are unchanged. New builds can differ in local executable hashes.

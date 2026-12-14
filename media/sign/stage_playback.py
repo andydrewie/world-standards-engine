@@ -217,9 +217,12 @@ def build(base, output, link=False, compact=False, reader=False):
     from wse.capacity_site import page as capacity_page
     from wse.match_site import page as match_page
     from wse.trial_site import page as trial_page
+    from wse.receipt_site import page as receipt_page
+    from wse.community_site import page as community_page
     from apps.scope.chooser import assets as review_index
     for path, render in (("advance", advance_page), ("capacity", capacity_page),
-                         ("match", match_page), ("trial", trial_page)):
+                         ("match", match_page), ("trial", trial_page),
+                         ("receipt", receipt_page), ("community", community_page)):
         (output / path).mkdir(exist_ok=True)
         put(path + "/index.html", render())
     for name, content in review_index(False, "main", reader=True).items():
@@ -236,7 +239,7 @@ def build(base, output, link=False, compact=False, reader=False):
     release = json.loads(read("before/release.json"))
     player_files = {k[7:]: v for k, v in files.items() if k.startswith("before/") and k != "before/release.json"}
     put("before/release.json", canonical({**release, **refs, "files": player_files}))
-    site = {**raw, **refs, **extra, "routes": [*raw["routes"], "/standards/", "/diligence/", "/advance/", "/capacity/", "/match/", "/trial/"],
+    site = {**raw, **refs, **extra, "routes": [*raw["routes"], "/standards/", "/diligence/", "/advance/", "/capacity/", "/match/", "/trial/", "/receipt/", "/community/"],
             "standards": {"source": "docs/standards/WSE.html",
                                        "sha256": files["standards/index.html"]}, "files": files, "artifactId": digest(canonical(files))}
     (output / "site-manifest.json").write_bytes(canonical(site))

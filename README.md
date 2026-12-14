@@ -132,6 +132,8 @@ In this **fictional order**, the factory buys from one company and supplies anot
   <img width="100%" src="docs/media/decision-io/flow-en-print.svg" alt="A1 approval only leaves A2 open. Seek evidence. A refusal means no. Hold the change. Written consent means yes to human review. None of these answers authorizes execution.">
 </picture>
 
+**On a phone?** [Copy a dated handoff or a blank checklist](https://andydrewie.github.io/world-standards-engine/?example=refused#executive). Find the original buyer reply in the approved order file first. Only ask again if the record is missing or cannot be verified.
+
 **Is the work worth it?** [Rehearse a buyer refusal](https://andydrewie.github.io/world-standards-engine/trial/) with purchasing. Compare the time to enter, check and correct one fictional order against your current checklist. [How to interpret the comparison](docs/TRIAL.md)
 
 **One [decision brief](docs/EXECUTIVE.md#read-one-decision-at-four-levels), four ways to use it**
@@ -198,9 +200,19 @@ An agent can prepare the alternatives for a board vote. Directors decide which t
 
 **[Pay the deposit or run a pilot?](https://andydrewie.github.io/world-standards-engine/capacity/)** A signed order still leaves the factory NT$4m short of its cash reserve. Compare three alternatives across four dates. Change the priority given to capacity and see which choices remain open under the [board’s policy](docs/CAPACITY.md).
 
-**The same questions matter in capital due diligence.** Can the biggest customer walk away after a takeover? Has the bank confirmed the bond issuer’s credit line? Change the review date to see which assumption needs another look.
+**Due diligence before a purchase.** Can the biggest customer walk away after a takeover? Has the bank confirmed the bond issuer’s credit line? Change the review date to see which assumption needs another look.
 
 [**Eight capital decisions**](docs/CAPITAL.md) · [Try an acquisition](https://andydrewie.github.io/world-standards-engine/diligence/?case=acquisition) · [Review a high-yield bond](https://andydrewie.github.io/world-standards-engine/diligence/?case=bond) · [Diligence CLI and JSON](docs/DILIGENCE.md)
+
+<details>
+<summary>Two other decisions · a late correction and a community grant</summary>
+
+- The supplier issued a correction at 09:42. It reached the secretary at 10:07. [Which records existed before the 10:00 meeting?](https://andydrewie.github.io/world-standards-engine/receipt/) Compare the [two time windows](docs/RECEIPT.md).
+- A book cart aims to serve 40 families. The venue has yet to be confirmed in the file. [Can it go on the shortlist?](https://andydrewie.github.io/world-standards-engine/community/) See how a [sponsor’s conditions](docs/COMMUNITY.md) govern review. The panel shortlists and the board awards the grant.
+
+Both examples are fictional. They run separately from the eight decision API workflows.
+
+</details>
 
 ## Run the engine
 

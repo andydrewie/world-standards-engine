@@ -42,6 +42,14 @@ This is the complete scope of the fictional **family-board/1** screen, known and
 
 Waiting costs zero, protects zero days and creates no new contract under these assumptions. A lost slot could still matter. Review displaced orders, contractual exposure, utilization, ongoing liquidity, trustee duties and actual authority separately. Preserve any dissent and the human decision with the exact proposal.
 
+## What if the customer cancels? · 如果客戶取消訂單呢？
+
+The [fictional policy](../wse/capacity.py) treats the full reservation deposit as nonrefundable once paid. The [dated terms](../cases/capacity/reconsidered.json) put that deposit at **12** on 14–15 December and **8** on 16–17 December. The separate pilot costs at most **2** and requires no further purchase. Waiting commits no cash and protects no days.
+
+**Net loss remains unknown.** The signed order check establishes neither a collectible amount nor the value of reusing the line. On [17 December](https://andydrewie.github.io/world-standards-engine/capacity/?date=2026-12-17), copy the review questions for Sales, counsel and Operations. Identify any amounts due on cancellation, the terms that support collection and any replacement orders. Copying the questions sends nothing and leaves the review unchanged.
+
+依本例政策，整線訂金一經支付就不能退。12 月 14、15 日的訂金為新臺幣 1,200 萬元，16、17 日降為 800 萬元。試產上限為 200 萬元，無須追加採購。暫緩投入不用付款，也無法保留產能。**淨損失仍無法估算。** 請在[12 月 17 日的審查](https://andydrewie.github.io/world-standards-engine/capacity/?date=2026-12-17&lang=zh-Hant)複製問題，請業務與法務核對取消訂單後可收取的款項及條款依據，並請生產部門確認能否改排其他訂單。複製問題不會傳送訊息或更改審查結果。
+
 ## How a preference can change the comparison
 
 Only alternatives admitted by the [Lean evaluator](../engine/Wse/Semantics.lean) can earn points. The board's illustrative capacity weight is `w` whole points out of 100. The other points reward cash flexibility.
@@ -55,6 +63,10 @@ points    = w × estimated protected days / 30 + (100 − w) × room / (availabl
 The example starts with **8** above the floor. The pilot preserves an estimated 15 days out of 30 and leaves 6 of that 8. At equal weights it scores **25 + 37.5 = 62.5**, compared with **50** for waiting. The reservation has no score while held. Estimated days are assumptions. Points do not forecast profit or the chance of delivery.
 
 On 17 December, `comparison.capacityWeightSensitivity` shows how the leading option changes over every whole percentage point. Waiting leads at 0–33, the pilot at 34–59, both paid options at 60 and the reservation at 61–100. `highestPreference` lists every leader. There is no automatic tiebreak. The selected action keeps its own `status` even if another plan ranks higher.
+
+**Why 60%?** The example assumes this weight and gives no business reason for it. The reservation earns all 60 capacity points and leaves no cash above the floor. The pilot earns 30 for 15 of 30 days and 30 for keeping 6 of the 8 above the floor. Try **59%, 60%, 61%**. The board must judge whether the extra 15 estimated days justify committing another NT$6 million. Changing the preview leaves the original scores and mandatory checks in place.
+
+**為什麼給產能 60% 的權重？** 這是案例假設，紀錄沒有說明理由。預訂整線可得 60 分，剩餘現金剛好達到底線。試產保留 30 天中的 15 天，得 30 分，另保留高於底線的 800 萬元中的 600 萬元，再得 30 分。試算 **59%、60%、61%**，依序是試產領先、兩案並列、預訂整線領先。為了預計多保留的 15 天，是否值得多付 600 萬元，由董事會判斷。試算不會改變原始分數或必要條件的審查結果。
 
 The [Python adapter](../wse/capacity.py) compares exact fractions before rendering numeric scores. `exactScore` retains the fraction as text. If a weighted input is missing for an eligible plan or the cash denominator is zero with positive cash weight, `comparison.missingBasis` identifies the gap and the review names no leader. A zero weight removes only that preference from the calculation.
 

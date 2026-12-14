@@ -151,6 +151,14 @@ header a, nav a { text-decoration: none }
 #handoff a { color: inherit; flex-shrink: 0 }
 #tasks, #evidence, #files { padding-block: 1.6rem }
 #tasks .line { flex-wrap: wrap }
+#field { border-top:1px solid var(--line); margin-top:1.1rem }
+#field summary { padding-bottom:.45rem }
+#field pre { font:inherit; overflow-wrap:anywhere; user-select:all }
+#field p { max-width:74ch; margin:.4rem 0 .9rem }
+#field .tools { display:flex; align-items:center; flex-wrap:wrap; gap:.25rem 1rem }
+#field .tools button { text-decoration:underline }
+#private,#copied { color:var(--muted); font-size:.95rem }
+@media print { #field .tools { display:none } }
 #requests > p { display: grid; grid-template-columns: 25% 1fr; gap: 1rem; margin-top: .6rem }
 #tasks, #evidence, #files, .row, .file, #replay { border-bottom: 1px solid var(--line) }
 #rows { border-block: 1px solid var(--line) }

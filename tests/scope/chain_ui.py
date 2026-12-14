@@ -1,4 +1,4 @@
-"""Exercise the illustrated supply review in a real browser, online only to loopback."""
+"""Exercise the supply review in Chromium using loopback and an intercepted static page."""
 
 import argparse
 from functools import partial
@@ -11,6 +11,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
+from operations.decision_site import front
 from tests.board.check_ui import Reader, contrast, download as download_file, serve
 from tests.scope.check_ui import WAIT, shot, upload, workspace
 from tests.scope.decision_ui import BLOCKED, READY, REVIEW
@@ -112,7 +113,7 @@ def first_order(page, directory, suffix):
     page.locator("#proposal-remove-1").click()
     expect(page.locator("#add-proposal-leg")).to_be_focused()
     review = submit(page, REVIEW)
-    expect(page.locator("#consent-trace, #prior-consent, #shift-note, .shift-source")).to_have_count(0)
+    expect(page.locator("#consent-trace, #prior-consent, #shift-note, .shift-source, .copy-block")).to_have_count(0)
     case = review["packet"]["case"]
     assert case == dict(identity, commitments=["delivery"], current=config, example=False)
     assert review["packet"]["steps"][0]["input"]["proposal"] == config
@@ -272,14 +273,36 @@ def check_handoff(page, key, lang):
     expect(note.locator(".shift-limit")).to_contain_text(
         "不授權投產、安裝或出貨" if zh else "cannot authorize production, installation or shipment")
     expect(page.locator(".shift-source")).to_contain_text("未附買方回覆原件" if zh else "No original buyer reply")
-    request, alert = {
-        "tested": ("請買方出具" if zh else "Ask the buyer for dated written consent", "暫緩改用 A2" if zh else "hold A2"),
-        "refused": ("保留拒絕紀錄" if zh else "Keep the refusal", "停止改用 A2" if zh else "stop the switch to A2"),
-        "written": ("向買方索取 A2 書面同意原件" if zh else "request the original A2 consent",
+    condition, alert = {
+        "tested": ("若仍查無回覆" if zh else "only if no reply was on file", "暫緩改用 A2" if zh else "hold A2"),
+        "refused": ("只索取缺少的資料" if zh else "request only missing records", "停止改用 A2" if zh else "stop the switch to A2"),
+        "written": ("僅在缺件時" if zh else "only if missing",
                     "等候內部核准" if zh else "await internal approval"),
     }[key]
-    expect(note.locator("p").nth(0)).to_contain_text(request)
+    first = note.locator("p").first.inner_text()
+    assert first.index("核准的訂單檔案" if zh else "approved order file") < first.index(condition)
+    if key == "refused":
+        assert ("保留拒絕紀錄" if zh else "Keep the refusal") in first
+        assert ("修訂提案" if zh else "Any revision") in first
+    if key == "written":
+        assert ("A2 書面同意原件" if zh else "original A2 consent") in first
+        assert ("權責人員審查" if zh else "authorized reviewer") in first
     expect(note.locator("p").nth(1)).to_contain_text(alert)
+    text = page.locator("#handoff-text").text_content()
+    for marker in ("RFQ 21", "TW-41", "A1 → A2", "Line 7", "L8", "2027-02-15", brief["cutoff"],
+                   brief["assessment"][:12], page.locator("#answer").inner_text(),
+                   page.locator(".call .reason").inner_text(), *note.locator("p").all_inner_texts(),
+                   "不授予執行或發布權限" if zh else "No authority to act or publish"):
+        assert marker in text, (key, marker, text)
+    warning = note.locator(".shift-warning")
+    if key == "tested":
+        expect(warning).to_be_visible()
+        expect(warning).to_contain_text("2027-01-12")
+        expect(warning).to_contain_text("勿依這份舊紀錄派工" if zh else "Do not assign work")
+        assert warning.inner_text() in text and "2027-01-13" not in text
+    else:
+        expect(warning).to_have_count(0)
+        assert "2027-01-12" not in text
     assert [task["id"] for task in brief["tasks"]] == ([] if key == "written" else ["consent"])
     assert brief["permissions"] == {"execute": False, "publish": False}
 
@@ -439,6 +462,91 @@ def share_example(page, url, lang):
     check("written", "en" if lang == "zh-Hant" else "zh-Hant")
 
 
+def phone_handoff(browser):
+    """Open the prepared reader directly at the answer. Keep even clipboard writes local to the test."""
+    root = "https://example.test/project/"
+    document = front("a" * 40)
+    errors = []
+
+    def static(route):
+        req = route.request
+        if req.method != "GET" or req.resource_type != "document" or not req.url.startswith(root + "?"):
+            errors.append(req.url)
+            route.abort()
+            return
+        route.fulfill(body=document, content_type="text/html; charset=utf-8")
+
+    page = browser.new_page(viewport=dict(width=320, height=640), has_touch=True, is_mobile=True)
+    page.route("**/*", static)
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.add_init_script("""Object.defineProperty(navigator, 'clipboard', {configurable:true,
+        value:{writeText:async text=>{window.copied=text}}})""")
+    for zh in (False, True):
+        lang = "zh-Hant" if zh else "en"
+        query = "&lang=zh-Hant" if zh else ""
+        page.goto(root + "?example=refused" + query + "&unrelated=omit#executive")
+        other = page.locator("#other-decisions")
+        expect(other).to_be_in_viewport()
+        expect(other).to_have_attribute("href", "reviews/zh-Hant.html" if zh else "reviews/")
+        expect(page.locator("#start-local")).not_to_be_in_viewport()
+        expect(page.locator("input, form, textarea, [contenteditable]")).to_have_count(0)
+        copy = page.get_by_role("button", name="複製交接範例" if zh else "Copy handoff", exact=True)
+        for key in ("refused", "tested", "written"):
+            if key == "tested":
+                page.locator("#inspect-primary").tap()
+                page.locator("#prior-consent").tap()
+                # A late denial for yesterday's selection must not reveal a stale reply.
+                page.evaluate("window.denyCopy(new Error('denied')); navigator.clipboard.writeText=window.write")
+                expect(page.locator("#handoff-text")).to_be_hidden()
+            elif key == "written":
+                page.locator("[data-trial=written]").tap()
+            check_handoff(page, key, lang)
+            expect(copy).to_be_in_viewport()
+            expect(page.locator(".call .copy-status")).to_be_empty()
+            copy.tap()
+            expect(page.locator(".call .copy-status")).to_contain_text("已複製" if zh else "Copied")
+            text = page.evaluate("window.copied")
+            assert text == page.locator("#handoff-text").text_content()
+            assert text.splitlines()[-1] == root + "?example=" + key + query + "#executive"
+            assert "unrelated" not in text
+            if key == "refused":
+                page.evaluate("""() => {
+                    window.write=navigator.clipboard.writeText;
+                    navigator.clipboard.writeText=()=>new Promise((_,reject)=>{window.denyCopy=reject});
+                }""")
+                copy.tap()
+
+        page.locator("#open-checklist").tap()
+        page.locator("#copy-checklist").press("Enter")
+        assert page.evaluate("window.copied") == page.locator("#checklist-text").text_content()
+
+        # Permission denied or no API. The entire note remains selectable without editing.
+        page.evaluate("() => { navigator.clipboard.writeText = () => Promise.reject(new Error('denied')) }")
+        copy.press("Enter")
+        plain = page.locator("#handoff-text")
+        expect(plain).to_be_focused()
+        assert page.evaluate("getSelection().toString()") == text
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.locator("#open-checklist").tap()
+        expect(page.locator("#order-checklist summary")).to_be_focused()
+        page.evaluate("Object.defineProperty(navigator, 'clipboard', {value:undefined})")
+        page.locator("#copy-checklist").tap()
+        blank = page.locator("#checklist-text")
+        expect(blank).to_be_focused()
+        template = blank.text_content()
+        assert page.evaluate("getSelection().toString()") == template
+        assert "___" in template and ("缺少的佐證" if zh else "Missing evidence") in template
+        assert not any(x in template for x in ("RFQ 21", "TW-41", "A1", "A2", "2027", root))
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.locator("#lang").press("Enter")
+        expect(plain).to_be_hidden()
+        expect(blank).to_be_hidden()
+        expect(other).to_have_attribute("href", "reviews/" if zh else "reviews/zh-Hant.html")
+    page.close()
+    assert not errors, errors
+    print("Order handoff, clipboard fallback and private blank checklist · 320 px · en and zh-Hant", flush=True)
+
+
 def exercise(page, origin, offline, lang, output, *, archived_home=False):
     page.set_default_timeout(WAIT)
     errors = []
@@ -465,7 +573,7 @@ def exercise(page, origin, offline, lang, output, *, archived_home=False):
         page.locator(f"[data-example={name}]").click()
         ready(page, status)
         if name not in ("tested", "refused", "written"):
-            expect(page.locator("#shift-note, .shift-source, .shift-links")).to_have_count(0)
+            expect(page.locator("#shift-note, .shift-source, .shift-links, .copy-block")).to_have_count(0)
         report = decode_json(download(page, "#export-result"))
         result = report["history"][-1]
         assert result["digest"] == manifest["scenarios"][name]
@@ -500,6 +608,7 @@ def main():
         parser.error("Choose a new or empty directory")
     with serve(partial(Reader, directory=str(OUT))) as static, workspace() as local, sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv("WSE_CHROMIUM_BIN"))
+        phone_handoff(browser)
         for width, lang in ((1440, "en"), (390, "zh-Hant"), (390, "en"), (1440, "zh-Hant")):
             for offline, root in ((False, local), (True, static)):
                 mobile = width < 500

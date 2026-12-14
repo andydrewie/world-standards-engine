@@ -55,7 +55,7 @@ def main():
             "Review the new export hashes and verify the distribution before updating the README")
     player = theater()
     require("@@" not in player and PIN in player and PORTRAIT in player, "Incomplete player")
-    require(sha256(player.encode()).hexdigest() == "13a61e064a80cd6ad93738327a03fc08542dfeeb0578e5dee4cd2292e6a9fc9e",
+    require(sha256(player.encode()).hexdigest() == "4b7c6a4a7b4cce884172ae8b7d1f017b906c06ea0158677c27d93a8c52806215",
             "Verify and publish this version of the player before changing the link")
     links = re.findall(r"^\[\w+\]: (https://\S+\.mp4)$", (ROOT/"README.md").read_text(), re.M)
     require(sorted(links) == sorted(PIN + f for f in exports if f.endswith(".mp4")),

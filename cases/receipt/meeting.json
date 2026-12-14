@@ -1,0 +1,41 @@
+{
+  "schema": "wse-receipt/1",
+  "meeting": {
+    "ref": "CAPEX-27",
+    "cutoff": "2027-02-03T10:00:00+08:00",
+    "recipient": "SEC-4"
+  },
+  "document": {
+    "ref": "Q-318",
+    "revision": "B",
+    "correctsRevision": "A",
+    "issuedAt": "2027-02-03T09:42:00+08:00",
+    "effectiveAt": "2027-02-03T09:00:00+08:00"
+  },
+  "records": [
+    {
+      "ref": "LOG-14",
+      "document": "Q-318",
+      "revision": "A",
+      "recipient": "SEC-4",
+      "receivedAt": "2027-02-03T09:15:00+08:00",
+      "recordedAt": "2027-02-03T09:15:00+08:00"
+    },
+    {
+      "ref": "LOG-15",
+      "document": "Q-318",
+      "revision": "B",
+      "recipient": "BUY-2",
+      "receivedAt": "2027-02-03T09:51:00+08:00",
+      "recordedAt": "2027-02-03T09:51:00+08:00"
+    },
+    {
+      "ref": "LOG-16",
+      "document": "Q-318",
+      "revision": "B",
+      "recipient": "SEC-4",
+      "receivedAt": "2027-02-03T10:07:00+08:00",
+      "recordedAt": "2027-02-03T10:07:00+08:00"
+    }
+  ]
+}

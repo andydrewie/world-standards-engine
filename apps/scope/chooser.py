@@ -64,24 +64,32 @@ def cases(zh, local, reader):
         return tw if zh else en
     questions = [
         ("advance/", "Treasury", "資金調度", "Can we still pay after the beneficiary changes?", "收款人變更後，還能預付嗎？"),
-        ("match/?case=lot", "Quality", "品質管理", "Does the certificate of analysis cover this lot and revision?", "這份檢驗證明（CoA）涵蓋這批零件的批號與版次嗎？"),
+        ("match/?case=lot", "Quality", "品質管理", "Does the certificate cover lot L-42, revision C?", "檢驗證明涵蓋 L-42 批次的 C 版零件嗎？"),
         ("match/?case=purpose", "Data use", "資料授權範圍", "May a support vendor reuse data for AI training?", "客服委外的授權包含模型訓練嗎？"),
         ("match/?case=pool", "Liquidity", "資金運用", "Can the subsidiary draw on the group’s cash?", "子公司能動用集團的資金嗎？"),
         ("capacity/", "Capital", "產能投資", "Reserve the line or start with a pilot?", "先訂整條產線，還是先小額試產？"),
         ("diligence/?case=bond", "Credit", "授信", "Can the issuer actually draw the cash?", "發行人能動用這筆額度嗎？"),
         ("diligence/?case=acquisition", "Acquisitions", "併購", "Can a major customer leave after a sale?", "易主後，重要客戶能否解約？"),
-        ("?example=refused", "Purchasing", "採購", "Which revision did the buyer approve?", "買方同意的是哪一版？"),
+        ("?example=refused", "Purchasing", "採購", "RFQ 21 · What if the buyer refuses A2 after it passes testing?", "RFQ 21 的 A2 測試合格，買方卻拒絕換料，怎麼辦？"),
         ("scope/", "Assurance", "查證", "Does the opinion include the new site?", "查證意見涵蓋新廠區嗎？"),
+        ("receipt/", "Audit", "稽核", "Did the correction arrive before the meeting?", "開會前收到更正通知了嗎？"),
+        ("community/", "Community grants", "社區補助", "Which proposals can the panel review?", "哪些社區提案可以送交評審？"),
+        ("trial/", "Operations", "營運", "Would a checklist take less work?", "沿用現有清單會更省工嗎？"),
     ]
     rows = []
     for path, en, tw, question, translated in questions:
         url = localized(base + path, zh)
         if path == "?example=refused":
             url += "#executive"
-        rows.append(f'<a href="{escape(url)}"><small>{t(en, tw)}</small>{t(question, translated)}</a>')
+        label = t(en, tw)
+        rows.append(f'<div class="choice"><a href="{escape(url)}"><small>{label}</small>'
+                    f'<span>{t(question, translated)}</span></a></div>')
     title = t("Explore public examples ↗", "查看公開範例 ↗") if local else t("Compare the evidence", "比對佐證")
-    caption = t("Pick a dated example. No installation or upload.", "以下是模擬案例，無須安裝或上傳檔案。")
-    return f'<section><h2 id="choose-title">{title}</h2><p>{caption}</p><nav class="cases" aria-labelledby="choose-title">{"".join(rows)}</nav></section>'
+    caption = t("Try a fictional case without installing software or uploading files.", "以下是模擬案例，無須安裝或上傳檔案。")
+    share = "" if local else '<script defer src="questions.js"></script>'
+    return f"""<section><h2 id="choose-title">{title}</h2><p>{caption}</p>
+      <nav class="cases" aria-labelledby="choose-title">{"".join(rows)}</nav>
+      {share}</section>"""
 
 
 def page(zh, local, revision, *, reader=False):
@@ -122,7 +130,8 @@ def page(zh, local, revision, *, reader=False):
     trial = localized(("../" if reader else BASE) + "trial/", zh)
     start = "" if local else f"""<div class="start">
         <a href="{trial}">{t('Try one handoff →', '演練一次交接 →')}</a>
-        <a href="#setup">{t('Set up locally ↓','本機設定 ↓')}</a></div>"""
+        <a href="#setup">{t('Set up locally ↓','本機設定 ↓')}</a>
+        <a href="{REPO}/blob/main/docs/REPLAY-CONTRACT.md">{t('API retry example →','API 重送範例 →')}</a></div>"""
     setup = "" if local else f"""<section id="setup" tabindex="-1">
        <h2>{t("Review your own records", "審查自己的資料")}</h2>
        <p>{t("With Git, Python 3.12, Bash and Elan installed, run these commands. The first run downloads dependencies.",
@@ -158,6 +167,10 @@ cd world-standards-engine
 
 
 def assets(local, revision, *, reader=False):
-    return {"reviews/index.html": page(False, local, revision, reader=reader),
-            "reviews/zh-Hant.html": page(True, local, revision, reader=reader),
-            "reviews/reviews.css": Path(__file__).with_name("ui").joinpath("reviews.css").read_bytes()}
+    ui = Path(__file__).with_name("ui")
+    files = {"reviews/index.html": page(False, local, revision, reader=reader),
+             "reviews/zh-Hant.html": page(True, local, revision, reader=reader),
+             "reviews/reviews.css": (ui / "reviews.css").read_bytes()}
+    if not local:
+        files["reviews/questions.js"] = (ui / "questions.js").read_bytes()
+    return files

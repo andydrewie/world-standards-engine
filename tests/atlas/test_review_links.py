@@ -26,7 +26,7 @@ class ReviewLinks(TestCase):
             if key not in files:
                 route.abort()
                 return
-            mime = "text/css" if path.endswith(".css") else "text/html"
+            mime = {".css": "text/css", ".js": "text/javascript"}.get(Path(path).suffix, "text/html")
             route.fulfill(body=files[key], content_type=mime + ";charset=utf-8")
 
         with sync_playwright() as pw:
@@ -37,13 +37,30 @@ class ReviewLinks(TestCase):
                 suffix = "&lang=zh-Hant" if zh else ""
                 page = browser.new_page(viewport={"width": width, "height": 768})
                 page.route("**/*", serve)
-                page.goto(BASE + "reviews/" + ("zh-Hant.html" if zh else ""))
+                page.add_init_script("""Object.defineProperty(navigator, 'clipboard', {
+                    value: {writeText: async text => { window.copied = text; }}, configurable:true
+                })""")
+                page.goto(BASE + "reviews/" + ("zh-Hant.html" if zh else "") + "?ignore=PRIVATE#test")
                 links = page.locator(".cases a").evaluate_all("els => els.map(a => a.href)")
                 self.assertEqual(len(links), len(set(links)))
+                for name in ("receipt", "community", "trial"):
+                    self.assertIn(BASE + name + "/" + ("?lang=zh-Hant" if zh else ""), links)
                 for case in ("lot", "purpose", "pool"):
                     self.assertIn(BASE + "match/?case=" + case + suffix, links)
                 order = BASE + "?example=refused" + suffix + "#executive"
                 self.assertIn(order, links)
+                choice = page.locator(".choice").filter(has=page.locator('a[href*="#executive"]'))
+                choice.locator("button").press("Enter")
+                copied = page.evaluate("window.copied")
+                self.assertIn("RFQ 21", copied)
+                self.assertIn("A2", copied)
+                self.assertIn("模擬" if zh else "simulation", copied)
+                self.assertTrue(copied.endswith(order.replace(BASE, chooser.BASE)))
+                self.assertNotIn("PRIVATE", copied)
+                page.evaluate("Object.defineProperty(navigator, 'clipboard', {value: undefined})")
+                choice.locator("button").click()
+                self.assertEqual(choice.locator("textarea").input_value(), copied)
+                self.assertTrue(choice.locator("textarea").evaluate("x=>x.readOnly"))
                 self.assertEqual(page.locator("#supply a.example").evaluate("a => a.href"), order)
                 self.assertEqual(page.locator(".start a").first.evaluate("a => a.href"),
                                  BASE + "trial/" + ("?lang=zh-Hant" if zh else ""))

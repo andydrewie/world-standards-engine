@@ -1,5 +1,13 @@
 # Execution status
 
+## What will the next person receive? · 14 December 2026
+
+[Choose a decision](https://andydrewie.github.io/world-standards-engine/reviews/) · [繁體中文](https://andydrewie.github.io/world-standards-engine/reviews/zh-Hant.html) · [Checks and work queue](runs/route/field.md)
+
+Copy a fictional question and its link, open the [order handoff](docs/TRIAL.md) or take a blank checklist to a colleague. Each route names the decision and the evidence that would change it. Compare a [late correction](docs/RECEIPT.md) with a [venue refusal](docs/COMMUNITY.md). The two new examples have separate local checks. The [common API](docs/ROUTE.md) still accepts eight workflows. None authorizes an action.
+
+The [capacity review](docs/CAPACITY.md) shows how a one-point change in the weight on capacity can break a tie. The site keeps the original calculation visible. The [product record](docs/PRODUCT-DECISIONS.md#what-does-the-next-person-need) explains the trade-offs and open questions. Business value and practitioner review remain untested.
+
 ## Which record still applies? · 14 December 2026
 
 [Compare three dated reviews](https://andydrewie.github.io/world-standards-engine/match/) · [Rehearse a purchasing handoff](https://andydrewie.github.io/world-standards-engine/trial/) · [Verification and work queue](runs/route/scope.md)

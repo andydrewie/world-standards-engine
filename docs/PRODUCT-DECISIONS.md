@@ -38,6 +38,16 @@ A synthetic test caught a false match when a loader supplied the literal `undefi
 
 The [order handoff](TRIAL.md) compares preparation, checking and rework with a paper checklist. Its fictional example saves one request and still takes more staff time. The [replay example](REPLAY-CONTRACT.md) tests whether a caller can safely retry a calculation and catch a stale reply.
 
+## What does the next person need?
+
+A forwarded link should tell its recipient which question to answer. [Copy a question](https://andydrewie.github.io/world-standards-engine/reviews/) with its example, or copy a blank checklist from the [order](TRIAL.md). Check the approved file before asking the buyer to resend anything. Keep original documents and any completed checklist in approved storage. The public examples accept no customer documents.
+
+- **Separate arrival, logging and use.** In the [meeting example](RECEIPT.md), purchasing had the new quote. The committee secretary received it seven minutes late. A backdated effective time cannot establish what was available to the committee. Preserve both the earlier view and subsequent corrections.
+- **Name who can act.** In the [community example](COMMUNITY.md), a missing venue reply, a refusal and a correction lead to different next steps. A committee selects a shortlist. Only the foundation board can award a grant.
+- **Expose the trade-off.** In the [capacity example](CAPACITY.md), moving the weight on capacity from 59% to 61% switches the leading eligible option. Ask the board what warrants the weight. Keep cash at risk separate from any estimate of eventual loss.
+
+**交接時，保留問題、證據日期與負責人。** 先查核准檔案，缺件才向對方索取。會議紀錄要區分報價生效、送達、登錄與實際採用的時間。社區補助的入圍與撥款也要分開。評分只用來比較符合條件的方案，偏好權重應交由有權責的人說明。
+
 ## Recommended next tests
 
 - **II · Supplier advance.** Can a second reviewer reconstruct the hold, assign each open item and identify what survived the change? Compare the same dated packet with existing controls. Investigate any missed hold before expanding.

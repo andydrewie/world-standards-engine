@@ -1,0 +1,276 @@
+{
+  "simulated": true,
+  "source": {
+    "id": "reading-grant",
+    "name": "Banyan Lane Reading Fund",
+    "title": "Family reading grant · fictional shortlist rules",
+    "issuer": "Banyan Lane Reading Fund (fictional)",
+    "kind": "policy",
+    "region": "Fictional",
+    "edition": "2027-01-04 v1",
+    "domain": "corporate-governance",
+    "url": "https://github.com/andydrewie/world-standards-engine/blob/main/cases/community/reading.json",
+    "locator": "Shortlist, sections 1 and 2",
+    "limit": "Exercise only. The committee decides the shortlist. The board may award one grant or none.",
+    "question": [
+      "Do the records cover both requirements for this event?",
+      "這場活動的資料是否符合兩項入圍條件？"
+    ],
+    "checks": [
+      {
+        "id": "free",
+        "locator": "1",
+        "question": [
+          "Does the team commit in writing to free entry?",
+          "團隊是否書面承諾免費參加？"
+        ],
+        "need": [
+          "Ask the team for its written commitment to free entry.",
+          "請團隊補交免費參加的書面承諾。"
+        ]
+      },
+      {
+        "id": "venue",
+        "locator": "2",
+        "question": [
+          "Has the venue agreed in writing to host this project on 23 January 2027?",
+          "場地方是否已書面同意這項提案在 2027 年 1 月 23 日使用場地？"
+        ],
+        "need": [
+          "Ask the venue office for written permission for this event and date.",
+          "請向場地管理單位索取這場活動當天的書面使用同意書。"
+        ]
+      }
+    ]
+  },
+  "projects": [
+    {
+      "name": [
+        "Story hour",
+        "親子故事屋"
+      ],
+      "description": [
+        "Read picture books together in the neighbourhood hall.",
+        "在社區活動中心，一起讀繪本、說故事。"
+      ],
+      "targetFamilies": 16,
+      "previousAttendance": {
+        "families": 12,
+        "date": "2026-11-14",
+        "ref": "ROOM-TALLY"
+      },
+      "packet": {
+        "schema": "wse-source-review/2",
+        "context": {
+          "proposal": "ROOM",
+          "entity": "BANYAN-LANE",
+          "site": "EAST-HALL",
+          "period": "2027-01-23",
+          "actionDate": "2027-01-08",
+          "intent": {
+            "purpose": "Give local families a chance to read together for free.",
+            "objective": "Shortlist proposals for one NT$12,000 grant for a family reading event on 23 January 2027.",
+            "version": "1",
+            "declaredOn": "2027-01-04",
+            "owner": "Banyan Lane Reading Fund selection committee",
+            "authorityRef": "Reading grant v1, shortlist only. The fund board alone may award the grant.",
+            "affected": "Local families and volunteers",
+            "values": [
+              "Access for families",
+              "Privacy"
+            ],
+            "preference": "The committee discusses barriers to attendance. Project targets carry no points.",
+            "reconsiderWhen": "The site, date, fee, permission or committee mandate changes.",
+            "dependencies": []
+          }
+        },
+        "sources": [
+          {
+            "id": "reading-grant",
+            "edition": "2027-01-04 v1",
+            "sha256": "b998f6ad42015df4e13059ec8bba97a480cb040622b251572b3b67757f6639f6"
+          }
+        ],
+        "records": [
+          {
+            "key": "reading-grant.free",
+            "lane": "scope",
+            "state": "yes",
+            "recorded": "2027-01-04",
+            "ref": "ROOM-RULE-FREE",
+            "reviewer": "committee-clerk",
+            "entity": "BANYAN-LANE",
+            "site": "EAST-HALL",
+            "period": "2027-01-23",
+            "scope": "939d41cd3d2b6c4b2b06247db89024e70dfec807549f9d1c636a47f451febe58"
+          },
+          {
+            "key": "reading-grant.venue",
+            "lane": "scope",
+            "state": "yes",
+            "recorded": "2027-01-04",
+            "ref": "ROOM-RULE-VENUE",
+            "reviewer": "committee-clerk",
+            "entity": "BANYAN-LANE",
+            "site": "EAST-HALL",
+            "period": "2027-01-23",
+            "scope": "410870ef6c71a073d2d4cc4c103c8e842a9c43871ee1b1091b0a3a3acb680d27"
+          },
+          {
+            "key": "reading-grant.free",
+            "lane": "evidence",
+            "state": "yes",
+            "recorded": "2027-01-04",
+            "ref": "ROOM-LETTER",
+            "reviewer": "grant-coordinator",
+            "entity": "BANYAN-LANE",
+            "site": "EAST-HALL",
+            "period": "2027-01-23",
+            "scope": "e388cda6b8faf657392ec264933bf283c5ec28e1427c9cd89902ece7eb2da8f6"
+          },
+          {
+            "key": "reading-grant.venue",
+            "lane": "evidence",
+            "state": "yes",
+            "recorded": "2027-01-04",
+            "ref": "HALL-04",
+            "reviewer": "grant-coordinator",
+            "entity": "BANYAN-LANE",
+            "site": "EAST-HALL",
+            "period": "2027-01-23",
+            "scope": "826b696f2759f709e3ec549ee51f548e19fd7b547bb64274b980a8cac2730974"
+          }
+        ]
+      }
+    },
+    {
+      "name": [
+        "Market book cart",
+        "市場書車"
+      ],
+      "description": [
+        "Bring books to families shopping in the market square.",
+        "推著書車到市場廣場，陪採買的家庭讀故事。"
+      ],
+      "targetFamilies": 40,
+      "previousAttendance": null,
+      "packet": {
+        "schema": "wse-source-review/2",
+        "context": {
+          "proposal": "CART",
+          "entity": "BANYAN-LANE",
+          "site": "MARKET-SQUARE",
+          "period": "2027-01-23",
+          "actionDate": "2027-01-08",
+          "intent": {
+            "purpose": "Give local families a chance to read together for free.",
+            "objective": "Shortlist proposals for one NT$12,000 grant for a family reading event on 23 January 2027.",
+            "version": "1",
+            "declaredOn": "2027-01-04",
+            "owner": "Banyan Lane Reading Fund selection committee",
+            "authorityRef": "Reading grant v1, shortlist only. The fund board alone may award the grant.",
+            "affected": "Local families and volunteers",
+            "values": [
+              "Access for families",
+              "Privacy"
+            ],
+            "preference": "The committee discusses barriers to attendance. Project targets carry no points.",
+            "reconsiderWhen": "The site, date, fee, permission or committee mandate changes.",
+            "dependencies": []
+          }
+        },
+        "sources": [
+          {
+            "id": "reading-grant",
+            "edition": "2027-01-04 v1",
+            "sha256": "b998f6ad42015df4e13059ec8bba97a480cb040622b251572b3b67757f6639f6"
+          }
+        ],
+        "records": [
+          {
+            "key": "reading-grant.free",
+            "lane": "scope",
+            "state": "yes",
+            "recorded": "2027-01-04",
+            "ref": "CART-RULE-FREE",
+            "reviewer": "committee-clerk",
+            "entity": "BANYAN-LANE",
+            "site": "MARKET-SQUARE",
+            "period": "2027-01-23",
+            "scope": "7dc7436a02c777e6238272f1b8df38b9040d9fb7be98a882b6f514f0819529e7"
+          },
+          {
+            "key": "reading-grant.venue",
+            "lane": "scope",
+            "state": "yes",
+            "recorded": "2027-01-04",
+            "ref": "CART-RULE-VENUE",
+            "reviewer": "committee-clerk",
+            "entity": "BANYAN-LANE",
+            "site": "MARKET-SQUARE",
+            "period": "2027-01-23",
+            "scope": "b39eb1cc49cd871ee540a5f3fac2346a3c1c3444843c354d6f39895cfb23e5e8"
+          },
+          {
+            "key": "reading-grant.free",
+            "lane": "evidence",
+            "state": "yes",
+            "recorded": "2027-01-04",
+            "ref": "CART-LETTER",
+            "reviewer": "grant-coordinator",
+            "entity": "BANYAN-LANE",
+            "site": "MARKET-SQUARE",
+            "period": "2027-01-23",
+            "scope": "a56e81c519b2c62376740efb162b860f825786215332e36cbff0d7092ddf53d8"
+          },
+          {
+            "key": "reading-grant.venue",
+            "lane": "evidence",
+            "state": "no",
+            "recorded": "2027-01-05",
+            "ref": "MARKET-05",
+            "reviewer": "grant-coordinator",
+            "entity": "BANYAN-LANE",
+            "site": "MARKET-SQUARE",
+            "period": "2027-01-23",
+            "scope": "dcb0b305f7bd8da161a0d0b690a65def0478f372d750e61aca5baf619280973e"
+          },
+          {
+            "key": "reading-grant.venue",
+            "lane": "evidence",
+            "state": "yes",
+            "recorded": "2027-01-06",
+            "ref": "MARKET-06",
+            "reviewer": "grant-coordinator",
+            "entity": "BANYAN-LANE",
+            "site": "MARKET-SQUARE",
+            "period": "2027-01-23",
+            "scope": "dcb0b305f7bd8da161a0d0b690a65def0478f372d750e61aca5baf619280973e"
+          }
+        ]
+      }
+    }
+  ],
+  "documents": {
+    "ROOM-LETTER": [
+      "The team will run story hour free of charge.",
+      "親子故事屋承諾全程免費。"
+    ],
+    "HALL-04": [
+      "The hall confirms the story hour booking for 23 January.",
+      "活動中心同意親子故事屋於 1 月 23 日使用場地。"
+    ],
+    "CART-LETTER": [
+      "Families may read at the cart for free.",
+      "書車團隊承諾讓所有家庭免費參加。"
+    ],
+    "MARKET-05": [
+      "The market office refuses the booking for 23 January. It lists another event that day.",
+      "市場管理處以當天已有其他活動為由，拒絕書車在 1 月 23 日使用廣場。"
+    ],
+    "MARKET-06": [
+      "The office corrects a duplicate booking and replaces its refusal with written permission for 23 January.",
+      "市場管理處發現場地重複登記，更正後撤回原先的拒絕，書面同意書車於 1 月 23 日使用廣場。"
+    ]
+  }
+}

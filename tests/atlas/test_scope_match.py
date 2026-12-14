@@ -213,7 +213,7 @@ class ScopeMatch(TestCase):
         self.assertTrue(all(r["reason"] == "missing" for r in empty["findings"]))
 
     def test_same_undefined_identifier_cannot_establish_a_lot_match(self):
-        for marker in ("undefined", "UnDeFiNeD", "NULL", "N.A."):
+        for marker in ("undefined", "UnDeFiNeD", "NaN", "NULL", "N.A."):
             with self.subTest(marker=marker):
                 packet = example("lot")
                 packet["subject"]["lot"] = marker

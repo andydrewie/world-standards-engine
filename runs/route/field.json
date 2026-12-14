@@ -1,0 +1,56 @@
+{
+  "version": "local-review-checks/3",
+  "basis": "637c2ee494a9650e91acc52cf730fbc288d5939d",
+  "asOf": "2026-12-14",
+  "siteArtifactId": "1951731f0f2187bff549c79fc4bddf6d289a1888acecfcd881b899fa04d6c6e0",
+  "sha256": {
+    "cases/community/reading.json": "9b28d0a9dbd73fbb7fb190e53f88ee9c515d313671c08b20ff74b8544816efee",
+    "cases/receipt/meeting.json": "f41067762fc457218b7389671b2e0ccbee70dfe7d9b7954ff7b4273fd743cbe1",
+    "docs/decision-route-v1.json": "c8691bb70db372e8e43cc34b456ddb850c20009ac89b98030d1e64c6472a6d1f",
+    "runs/chain/brief.json": "e7ae0808fefbcf69e621f9bc81284e36bb47be135cc6a914c8d271ca3eec9682",
+    "runs/chain/phone.html": "0d0086068d8d5c460c02aba7fd7d8a63c47af660f7e34cc5eba0f998704c8d71",
+    "runs/route/advance.json": "2109222bfc26c41fe8e9e9ba6a96c439609d87462a6cd6dcdc368f759cc28eae",
+    "media/sign/dist.json": "f1d961127b40fad86edb39b9c475c523271cf286f8f5d25b5b617ec543b8a516",
+    "media/sign/theater.html": "17680eadc589154ba05bb2a9fe4bf61110b99089a1e3398624581e94c9c2a597",
+    "apps/scope/ui/questions.js": "237a4107dce812219085ff3c43fb43c604f9d8c84e7bd0638527c47ef1117ba8",
+    "wse/atlas.py": "4d1bc2ef459e69f37d689d0e46b0645262d6c99cf036d5390b2f2afb4bc11dfb",
+    "wse/route.py": "bb590fe1c9fd73bcbbbb15727d4069f7396bc811c13cb48467a7ae0515bf63b9",
+    "wse/community.py": "6fed0b5a3890a16b421d2e2dfa0e3b8809034b89fd959ea6c6d391e2343ba53d",
+    "wse/receipt.py": "07fa1bee120e7ac71267b159d60a124677ca018b90d4879b595b39f427f30d8f",
+    "wse/community_site.py": "d18ab61d6a7f27751544aa44785f28fb661dc6757205a9db58407491c0ef1b29",
+    "wse/receipt_site.py": "5474886071a3302ff66d016a253854f922ba4027d81584f9e42a4aec1ac77e8c",
+    "wse/scope_match.py": "2bfded71dc419171515651f3b525d7ec19791d46fbefc86b55a23ef1a2eb8d8d",
+    "wse/match_site.py": "34682890877f7e82bacc11ca856984397526509d01fdaec28bd049b8250ff533",
+    "wse/capacity_site.py": "5d4946451bc784ae538d6a319c1e9c3f7efa5092c0ecb7d6c657becbd99ef402",
+    "wse/trial_site.py": "688339fc73204648ad007115f0f495cfb2f324403e68280fb698897f601d9c2a",
+    "research/route/replay.py": "ff27edbc2cbfb09100f49cab26ae1cc9c6a9957d92ec2bf19e25c7076132a6bf"
+  },
+  "executables": {
+    "wse-eval": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+    "wse-evidence": "c0d874abc7b0b35ca66fd6c8e0d13e2609b8ffc17adc5b9910885e4870e84a6e"
+  },
+  "fixtures": "synthetic",
+  "professionalReview": false,
+  "checks": {
+    "atlasPassed": 153,
+    "scopePassed": 105,
+    "stagedPhoneAndDesktop": {
+      "widths": [
+        320,
+        390,
+        768,
+        896,
+        1024,
+        1366,
+        1440
+      ],
+      "languages": [
+        "en",
+        "zh-Hant"
+      ],
+      "observedStates": 256,
+      "horizontalOverflows": 0,
+      "newSessionOrderLinks": 8
+    }
+  }
+}

@@ -44,7 +44,7 @@ def names(obj, keys):
 
 def input_names(obj, keys):
     names(obj, keys)
-    placeholders = {"?", "-", "unknown", "tbd", "n/a", "n.a.", "none", "nil", "null", "undefined", "missing",
+    placeholders = {"?", "-", "unknown", "tbd", "n/a", "n.a.", "none", "nil", "null", "nan", "undefined", "missing",
                     "unspecified", "pending", "未提供", "未知", "不明", "待確認", "無", "不適用"}
     for key in keys:
         require(obj[key].casefold() not in placeholders, f"Specify {key} before review")

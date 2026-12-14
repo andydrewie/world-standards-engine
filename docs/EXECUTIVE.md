@@ -10,6 +10,12 @@ The brief gives the decision maker a next step. The work list assigns it. The au
 
 ## Review your own order
 
+**On a phone?** Open [the sample order](https://andydrewie.github.io/world-standards-engine/?example=refused#executive). Choose a buyer response and use **Copy handoff** to share that fictional review, including the date and evidence limit. For a real order, choose **Blank checklist**. Fill the copy in your approved system. No installation is needed to collect the facts.
+
+Check the order, site, proposed revision, original buyer reply and time received. Use an existing letter if it covers this change and remains current. Ask for missing or unverifiable records. Keep an earlier note with its date and check for a later decision before acting.
+
+**To run WSE on private records**
+
 Use a computer with Python 3.12, Bash, Git and [Elan](https://lean-lang.org/install/). The first run downloads dependencies. The workspace runs locally. Keep order files private.
 
 ~~~sh
@@ -22,12 +28,10 @@ Open [the local workspace](http://127.0.0.1:8765/chain.html). Choose **Order det
 
 ## Read one decision at four levels
 
-| Reader | First question | Where to look |
-| --- | --- | --- |
-| Executive | Should I send this forward? | Read the answer, decisive fact, consequence, owner, alternative and trigger for reconsideration. **Print brief** prints the executive view. |
-| Team | What needs to change and who can establish it? | **Work list** groups current requests by check. Each request identifies the responsible role, affected commitments, question and sources. Confirm the actual assignee and deadline with the team. |
-| Auditor | Can I reconstruct this conclusion? | **Audit trail** links the active checks to source editions and locators. Export the full result and retain the original private evidence separately. Replay from the packet. |
-| Agent | What changed since the last assessment? | **For agents** exports the bilingual record. Use the assessment digest to join the work list to the full record. Check the evidence cutoff before routing work. |
+- **Executive. Can the proposal proceed?** Read the answer, decisive fact, owner and fallback. **Print brief** keeps the recommendation together.
+- **Team. Who needs what?** The **Work list** groups requests by check. Confirm the assignee and deadline before passing a task on.
+- **Auditor. Can I reconstruct what was available?** The **Audit trail** links active checks to their sources. Keep the full result and the originals. If the meeting and correction share a date, [check the receipt time](RECEIPT.md).
+- **Agent. What changed?** **For agents** exports the bilingual record. Match the assessment digest, confirm the evidence cutoff and [reject stale replies](REPLAY-CONTRACT.md).
 
 The controls above refer to a supply order. The [buyer, equipment, design and trial date editors](DECISION.md) also show the short answer and support the same headless interface. Earlier Scope 1, portfolio, board, production and historical workflows retain their existing formats.
 
@@ -35,11 +39,9 @@ The controls above refer to a supply order. The [buyer, equipment, design and tr
 
 Switch **Buyer response** on the fictional order. The buyer's replies are alternative branches from the same tested change. The positive branch does not override a refusal on the same date.
 
-| Record for the proposed change | Supported checks | Answer | Next step |
-| --- | --- | --- | --- |
-| Letter covers A1, proposed adhesive is A2 | 15 / 16 | Open | Confirm consent for A2 |
-| Buyer refuses A2 | 15 / 16 | No | Keep A1 and escalate any revision |
-| Written consent covers A2 | 16 / 16 | Yes | Send to the authorized reviewer |
+- **15/16 · Open.** The letter covers A1. Check the approved order file for a matching A2 letter before asking the buyer.
+- **15/16 · No.** The buyer refused A2. Keep A1 within its approved scope. Escalate a revised proposal.
+- **16/16 · Yes to review.** Written consent covers A2. The authorized reviewer decides whether the change can proceed.
 
 The denominator counts distinct **active checks**. A shared condition can affect four commitments while counting once. A single failed prerequisite can stop a proposal. A missing prerequisite can keep it open. No weight, probability of success or financial benefit follows from the fraction. Assess costs, delivery, emissions and strategic value on their own terms. The [trade-off example](../research/decision/apple/README.md) uses explicit, fictional bid assumptions.
 
@@ -77,6 +79,10 @@ Lean resolves the selected evidence and conditions through the native models. Py
 開啟[買方拒絕的模擬訂單](https://andydrewie.github.io/world-standards-engine/?example=refused&lang=zh-Hant#executive)，在決策摘要下方選「查看輸入 JSON」與「查看輸出 JSON」。前者保留訂單與歷次審查，後者指出原因（`primary`）、負責人（`owner`）和下一步（`handoff`）。切換為「書面同意」，提案可送人工審查，代理仍無權執行或發布。
 
 ## 使用方式
+
+**用手機交接。** 開啟[模擬訂單](https://andydrewie.github.io/world-standards-engine/?example=refused&lang=zh-Hant#executive)，切換買方回覆，再選「複製交接範例」。如要整理實際案件，請選「空白交接單」，將複本貼到公司核准的系統內填寫，不必先安裝軟體。
+
+先核對訂單、廠區、版次、買方回函原件及收件時間。公司已有適用且有效的同意書時，沿用原件。查無資料或無法核實時再補件。舊交接紀錄僅供追溯，請另查最新決定。
 
 **這項提案可以送人工審查嗎？** 先看決策摘要的判讀、原因、負責角色、替代方案及重審條件。虛構訂單中，A2 通過測試，但原有書面同意只涵蓋 A1。請維持使用 A1 並取得買方同意。若買方拒絕，應暫緩提案。兩種情況都有 16 項中的 15 項具備佐證。項數無法表示成功機率。取得涵蓋 A2 的書面同意後，才可送人工審查。生產仍須另行核准。
 

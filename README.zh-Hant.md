@@ -132,6 +132,8 @@ World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸
   <img width="100%" src="docs/media/decision-io/flow-zh-print.svg" alt="只核准 A1，須再索取佐證。拒絕 A2，暫緩換料。書面同意 A2，可送交人工審查。三種結果都不授權執行。">
 </picture>
 
+**用手機交接。** 從[模擬訂單](https://andydrewie.github.io/world-standards-engine/?example=refused&lang=zh-Hant#executive)複製附日期的交接範例，或另取空白交接單。先查公司保存的買方回函，缺件或無法核實時再索取。
+
 **改用 WSE 值得嗎？** 和採購一起[演練買方拒絕換料](https://andydrewie.github.io/world-standards-engine/trial/?lang=zh-Hant)。用同一筆虛構訂單，比較 WSE 和現行清單各要花多少時間登錄、核對和更正。[如何判讀結果](docs/TRIAL.md#一張清單就夠了嗎)
 
 **同一份[決策摘要](docs/EXECUTIVE.md#read-one-decision-at-four-levels)，四種用法**
@@ -201,6 +203,16 @@ AI 代理可以整理方案，供董事會表決。由董事決定接受哪些�
 **[付訂金保留產線，還是先試產？](https://andydrewie.github.io/world-standards-engine/capacity/?lang=zh-Hant)** 即使客戶已下單，付完訂金後，工廠的現金仍比底線少 400 萬元。比較四個日期的三種選項，調整產能權重，看看哪些方案符合[董事會訂的條件](docs/CAPACITY.md)。
 
 [八類資本配置決策](https://andydrewie.github.io/world-standards-engine/?lang=zh-Hant#capital) · [股權收購](https://andydrewie.github.io/world-standards-engine/diligence/?case=acquisition&lang=zh-Hant) · [非投資等級債券](https://andydrewie.github.io/world-standards-engine/diligence/?case=bond&lang=zh-Hant) · [盡職調查 JSON](docs/DILIGENCE.md)
+
+<details>
+<summary>再看兩個決定 · 會議收件紀錄與社區補助</summary>
+
+- 供應商 09:42 發出更正通知，秘書 10:07 才收到。[10:00 開會前有哪些紀錄？](https://andydrewie.github.io/world-standards-engine/receipt/?lang=zh-Hant) 比對[兩個時間範圍](docs/RECEIPT.md#會前收到更正了嗎)。
+- 市場書車預計服務 40 戶，但尚無場地同意紀錄。[提案能送審嗎？](https://andydrewie.github.io/world-standards-engine/community/?lang=zh-Hant) 依據[補助辦法](docs/COMMUNITY.md)，評審委員決定入圍名單，董事會決定補助案。
+
+以上為獨立的模擬案例。決策 API 仍支援原有的八種流程。
+
+</details>
 
 ## 在本機執行
 

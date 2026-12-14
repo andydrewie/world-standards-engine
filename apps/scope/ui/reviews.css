@@ -43,7 +43,13 @@ a:hover,summary:hover{text-decoration:underline}
  .actions .example{padding-inline:.7rem}
 }
 .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:0 1.5rem}
-.cases a{border-top:1px solid var(--line);padding:1rem 0;text-decoration:none;font-size:1.08rem;line-height:1.35}
+.choice{position:relative;min-width:0;border-top:1px solid var(--line)}
+.choice a{display:block;padding:1rem 0;text-decoration:none;font-size:1.08rem;line-height:1.35}
+.choice small{padding-right:2.8rem}
+.choice button{position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:transparent;color:#44615a;cursor:pointer}
+.choice button:hover{background:#e2eee8;color:#103d37}
+.choice output{position:absolute;top:.45rem;right:0;pointer-events:none;background:#103d37;color:white;padding:.18rem .65rem;font-weight:640;font-size:.87rem;border-radius:.25rem}
+.choice textarea{display:block;width:100%;height:9rem;margin:0 0 1rem;border:1px solid #55776c;padding:.6rem;font:inherit;background:white;color:inherit}
 .cases small{display:block;color:#4c635e;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.3rem}
 .cases a:hover{text-decoration:underline}
 @media(max-width:51rem){.cases{grid-template-columns:1fr 1fr}}

@@ -21,6 +21,8 @@ def test(browser, url, wide, chinese, shots):
     def check(shape, voice, expect_position=None):
         name = shape + ("-cmn-zh-Hant" if voice else "-en") + ".mp4"
         assert page.locator("#save").get_attribute("href") == PIN + name
+        assert page.locator("#try").get_attribute("href") == "../reviews/" + ("zh-Hant.html" if voice else "")
+        assert ("簽名" if voice else "signing") in page.locator("#boundary").inner_text()
         page.wait_for_function("movie.readyState >= 2 && !movie.seeking")
         w, h, length, src, pos = movie.evaluate(
             "v=>[v.videoWidth,v.videoHeight,v.duration,v.currentSrc,v.currentTime]")
@@ -56,6 +58,10 @@ def test(browser, url, wide, chinese, shots):
         check("landscape", chinese, 53.85)
         page.locator("#voice").click()
         check("landscape", not chinese, 53.85)
+    movie.evaluate("v=>{v.muted=true; v.currentTime=v.duration-.3; return v.play()}")
+    page.wait_for_function("movie.ended")
+    final_voice_chinese = not chinese if wide else chinese
+    assert ("預算" if final_voice_chinese else "budget") in page.locator("#boundary").inner_text()
     assert not errors, errors
     ctx.close()
 

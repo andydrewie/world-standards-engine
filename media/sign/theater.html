@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
+<meta name="description" content="The buyer approved revision B. The factory plans to use C. See why a lower price leaves the budget on hold, then try a decision yourself.">
 <title>Before You Say Yes · World Standards Engine</title>
 <meta name="theme-color" content="#071517">
 <link rel="icon" href="../mark.svg">
@@ -16,19 +17,31 @@ h1 {font:normal clamp(1.35rem,3vw,2.15rem)/1.2 Georgia,serif;margin:.3em 0}
 a,button {font:inherit;font-size:.95rem;color:#ffc886;cursor:pointer;padding:.55rem .1rem;text-underline-offset:.2rem}
 button {border:none;background:transparent;text-decoration:underline}
 a:focus-visible,button:focus-visible,video:focus-visible {outline:3px solid #87ece0;outline-offset:3px}
-section {position:relative;max-width:80rem;width:min(100%, max(20rem,calc((100dvh - 9rem)*16/9)));background:#000}
-[data-shape=portrait] section {width:min(100%, max(14rem,calc((100dvh - 9rem)*9/16)))}
+section {position:relative;max-width:80rem;width:min(100%, max(20rem,calc((100dvh - 11rem)*16/9)));background:#000}
+[data-shape=portrait] section {width:min(100%, max(14rem,calc((100dvh - 10rem)*9/16)))}
 video {display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 [data-shape=portrait] video {aspect-ratio:9/16}
 video:fullscreen {width:100%;height:100%;object-fit:contain}
 #play {position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:max-content;
  background:#072322f2;color:#fff9e8;font-size:1rem;font-weight:bold;padding:.9rem 1.4rem;border:1px solid #ffcc8f;border-radius:2rem;text-decoration:none}
+#cases {display:flex;justify-content:space-between;gap:.4rem 1rem;align-items:center;width:100%;max-width:80rem;border-top:1px solid #284447;color:#dbdfd8;font-size:.94rem}
+#cases a {color:#9be9d6;font-weight:650;flex-shrink:0}
+@media(max-width:540px){
+ footer {gap:.2rem .65rem}
+ footer a,footer button {font-size:.9rem}
+ #cases {font-size:.875rem}
+ #cases a {font-size:.9rem}
+}
+@media(max-width:359px){
+ #cases {gap:.55rem}
+ #cases a {font-size:.85rem}
+}
 footer {margin-top:.45rem;border-top:1px solid #284447}
 #status {max-width:34rem;color:#ffce90}
 @media(max-height:540px) and (orientation:landscape) {
  main {display:block;padding:0}
  section {margin:auto;width:min(100%,calc(100dvh * 16/9))}
- header,footer {padding-inline:1rem}
+ header,footer,#cases {padding-inline:1rem}
 }
 @media(min-width:561px) and (min-height:541px){main {padding-inline:4vw}}
 </style>
@@ -47,6 +60,10 @@ footer {margin-top:.45rem;border-top:1px solid #284447}
  <a id="save" href="@@PIN@@landscape-en.mp4">Download MP4</a>
  <a id="notes" href="./">Transcript &amp; sources</a>
 </footer>
+<nav id="cases" aria-label="After the film">
+ <span id="boundary">What needs checking before signing?</span>
+ <a id="try" href="../reviews/">Try a decision →</a>
+</nav>
 <noscript><a href="@@PIN@@portrait-en.mp4">English · 9:16</a>
 <a href="@@PIN@@landscape-cmn-zh-Hant.mp4">國語 · 16:9</a>
 <a href="@@PIN@@portrait-cmn-zh-Hant.mp4">國語 · 9:16</a></noscript>
@@ -92,7 +109,12 @@ function show(first) {
   $("voice").lang = t("zh-Hant","en");
   $("voice").href = t("?lang=zh-Hant","?lang=en") + (manual ? "&aspect="+shape : "");
   $("notes").href = "./" + t("","?lang=zh-Hant") + "#transcript";
-  $("notes").textContent = t("Transcript & sources","旁白與出處");
+  $("notes").textContent = t("Transcript","旁白與出處");
+  $("notes").title = t("Transcript and sources","旁白與出處");
+  $("cases").setAttribute("aria-label", t("After the film","看完影片後"));
+  $("boundary").textContent = t("What needs checking before signing?","簽名前，哪些事一定要先確認？");
+  $("try").href = "../reviews/" + t("","zh-Hant.html");
+  $("try").textContent = t("Try a decision →","選擇決策案例 →");
   $("status").textContent = "";
   $("play").textContent = t("▶ Play film","▶ 播放影片");
   $("play").hidden = true;
@@ -130,6 +152,9 @@ function show(first) {
   if (window.matchMedia("(orientation: landscape) and (max-height: 540px)").matches)
     requestAnimationFrame(()=>movie.scrollIntoView({block:"start"}));
 }
+movie.onended = () => {
+  $("boundary").textContent = t("The signature covers the budget alone.","簽名只核准預算，開工須另行核准。");
+};
 movie.onplay = () => { $("play").hidden = true; };
 $("play").onclick = play;
 $("switch").onclick = () => {

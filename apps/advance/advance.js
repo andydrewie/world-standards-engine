@@ -258,6 +258,10 @@ function show() {
   text("replay", t("Replay locally", "在本機重現"));
   text("directory", t("Explore the standards", "瀏覽準則"));
   $("directory").href = "../standards/?task=advance" + t("", "&lang=zh-Hant");
+  text("timing", t("These records use calendar dates. A meeting on the same day needs the time of receipt.",
+    "本案例僅記錄日期。若同日開會，還須查明幾點收到資料。"));
+  text("receipt", t("Compare receipt times in another example →", "另看收件時間比對範例 →"));
+  $("receipt").href = "../receipt/" + t("", "?lang=zh-Hant");
   document.querySelector("main").hidden = false;
 }
 

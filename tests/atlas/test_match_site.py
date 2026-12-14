@@ -110,6 +110,8 @@ class MatchReader(unittest.TestCase):
                               handoff: pick("#handoff").dataset.handoff,
                               newest: !pick("#latest").hidden,
                               tasks: pick("#requests").innerText,
+                              handoffNote: pick("#worksheet").innerText,
+                              gap: pick("#gap").innerText,
                               pair: [...document.querySelectorAll("#pair dd")].map(d => d.innerText),
                               output: pick("#output pre").textContent,
                               input: pick("#input pre").textContent,
@@ -127,6 +129,18 @@ class MatchReader(unittest.TestCase):
                         self.assertEqual(observed["newest"], i < 4)
                         self.assertIn(native["owner"][locale], observed["tasks"])
                         self.assertIn(native["nextStep"][locale], observed["tasks"])
+                        note = observed["handoffNote"]
+                        self.assertIn(("No action authorized", "未授權行動")[locale], note)
+                        self.assertEqual(note.count("___"), 7)
+                        self.assertIn({
+                            "lot": ("lot on label", "批號"), "purpose": ("permitted uses", "允許用途"),
+                            "pool": ("restricted amount", "受限金額")
+                        }[key][locale], note)
+                        if key == "purpose":
+                            self.assertIn("DPA-7.2", observed["gap"])
+                            self.assertIn("ZONE-B", observed["gap"])
+                        for sample in ("SIM-", "L-42", "ZONE-B", "DPA-7.2", day):
+                            self.assertNotIn(sample, note)
                         self.assertEqual(json.loads(observed["output"]), result)
                         request = json.loads(observed["input"])
                         self.assertEqual(request["cutoff"], day)

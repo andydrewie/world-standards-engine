@@ -8,6 +8,16 @@ The same distinction matters when a vendor asks to reuse support tickets and whe
 
 All three proposals concern **21 December 2026**. The organizations, reviewers, instruments, terms and records are fictional. The checks model the internal policy `scope-review/1`, known and effective from 14 December 2026. People judge the underlying documents. The software grants no authority to install parts, use data or move cash.
 
+## What to take back to work
+
+Open the question below the follow-up in any case. **Copy blank checklist** gives you seven prompts for a private record. The checklist carries no example IDs or answers. Fill it in only in an approved system.
+
+- **Quality** · Compare the actual label, certificate, lot, revision, tool, site and buyer approval. Verify the separate installation release.
+- **Data use** · `DPA-7.2` identifies a clause. The example supplies a scope assessment. Obtain the signed language, amendments, exceptions and applicable legal basis. A code such as `ZONE-B` cannot identify the countries where processing takes place.
+- **Treasury** · Check the mandate, unrestricted funds, bank confirmation and movements for the legal entity that will draw. Record the channel you used to establish authenticity.
+
+For a dispute about the time of a correction, [compare the original log with later evidence](RECEIPT.md). Day-level records cannot establish which side of a meeting a message arrived on. Check for missing-value labels such as `undefined` or `NaN` before importing. Replace missing values with verified records or keep the issue open.
+
 ## What changed each day?
 
 | Evidence through | [Replacement part](../cases/match/lot.json) | [Vendor request](../cases/match/purpose.json) | [Treasury draw](../cases/match/pool.json) |
@@ -87,6 +97,8 @@ The scope excludes physical testing, installation safety, legal and privacy dete
 ## 核對範圍與日期
 
 [比較三個模擬案例](https://andydrewie.github.io/world-standards-engine/match/?lang=zh-Hant)
+
+每個案例的後續工作區都可展開並複製空白查核清單。請在組織核准的系統內填寫。模擬案例的 DPA-7.2 只有條款編號與適用性判斷，須另查簽署原文和例外。ZONE-B 是處理區代號，不能據此判斷適用哪個國家的法律。
 
 晶圓廠要裝的是 L-42 批次的零件。L-41 的分析證明無法證實 L-42 合格。隔天正確的證明送達，買方卻明確拒絕變更，這時就要暫緩安裝。
 

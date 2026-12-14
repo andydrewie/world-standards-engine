@@ -10,7 +10,7 @@
   "$defs": {
     "day": {"type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
     "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-    "name": {"enum": ["advance", "sources", "acquisition", "bond", "supply", "decision", "capacity"]},
+    "name": {"enum": ["advance", "sources", "acquisition", "bond", "supply", "decision", "capacity", "match"]},
     "words": {"type":"array", "items":{"type":"string","minLength":1}, "uniqueItems":true},
     "copy": {"type":"array","description":"English, then Traditional Chinese","items":{"type":"string","minLength":1},"minItems":2,"maxItems":2},
     "request": {
@@ -28,7 +28,7 @@
           "type":"object",
           "description":"Native validation and re-evaluation are required. This schema only checks the envelope and supported identifiers.",
           "oneOf":[
-            {"required":["schema"],"not":{"required":["version"]},"properties":{"schema":{"enum":["wse-source-review/1","wse-source-review/2","wse-source-review/3","wse-diligence/1","wse-capacity/1"]}}},
+            {"required":["schema"],"not":{"required":["version"]},"properties":{"schema":{"enum":["wse-source-review/1","wse-source-review/2","wse-source-review/3","wse-diligence/1","wse-capacity/1","wse-scope-match/1"]}}},
             {"required":["version"],"not":{"required":["schema"]},"properties":{"version":{"enum":["supply-review/1","decision-history/2"]}}}
           ]
         }

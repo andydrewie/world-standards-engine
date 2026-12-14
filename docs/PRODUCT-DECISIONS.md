@@ -30,6 +30,14 @@ The [brief](decision-brief-v1.json), [supplier advance review](../wse/atlas_adva
 
 The [local router](ROUTE.md) now retains the native finding and separates it from the current next step. An earlier view with later changes routes to reassessment. Every returned grant is checked, including grants in prior assessments. Public readers show dated [order evidence](DECISION-RECORD.md), [payment changes](standards/advance.md) and [capacity alternatives](CAPACITY.md). The capacity example admits only eligible alternatives to its preference comparison. None of these checks measures staff savings.
 
+## What carries over to another decision?
+
+One [scope review](MATCH.md) now compares the requested action with dated support. A quality engineer needs the **right lot**, a data controller the **right purpose**, and a treasurer **cash this entity can draw on time**. A missing answer prompts a request. An applicable refusal stops the proposal. Withdrawal reopens the affected question. The same interface can preserve different reasons and owners.
+
+A synthetic test caught a false match when a loader supplied the literal `undefined` for both lot identifiers. The shared input validator now rejects that marker regardless of case. [Replay the regression](../tests/atlas/test_scope_match.py). If an import used a missing-value code, set its results aside, correct the source mapping and replay before relying on them. A finite list of reserved names cannot verify local identifiers.
+
+The [order handoff](TRIAL.md) compares preparation, checking and rework with a paper checklist. Its fictional example saves one request and still takes more staff time. The [replay example](REPLAY-CONTRACT.md) tests whether a caller can safely retry a calculation and catch a stale reply.
+
 ## Recommended next tests
 
 - **II · Supplier advance.** Can a second reviewer reconstruct the hold, assign each open item and identify what survived the change? Compare the same dated packet with existing controls. Investigate any missed hold before expanding.

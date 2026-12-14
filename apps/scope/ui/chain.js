@@ -281,6 +281,36 @@ function buyerRecord() {
   return {consent,record,scope,reply,coverage};
 }
 
+// Suggested instructions for the three prepared replies. These are not new
+// evidence, completed notifications or additional tasks in the exported brief.
+function shiftNote(b) {
+  const {before,proposed}=b.proposalDelta.adhesive;
+  const {order,site}=b.subject;
+  const account=t(...check("consent").owner);
+  const actions={
+    "seek-evidence":[
+      t(`Ask the buyer for dated written consent to use ${proposed} for ${order} at ${site}.`,
+        `請買方出具載明日期的書面同意書，確認 ${site} 廠的 ${order} 訂單可改用 ${proposed}。`),
+      t(`Tell the supplier to hold ${proposed}.`,`通知供應商暫緩改用 ${proposed}。`)
+    ],
+    "hold-proposal":[
+      t("Keep the refusal. For a revised proposal, ask the buyer for dated written consent naming the revision.",
+        "保留拒絕紀錄。提案修訂後，請買方另行出具載明版次和日期的書面同意書。"),
+      t(`Tell the supplier to stop the switch to ${proposed}.`,`通知供應商停止改用 ${proposed} 的計畫。`)
+    ],
+    "human-review":[
+      t(`Have the ${account.toLowerCase()} request the original ${proposed} consent from the buyer for review.`,
+        `請${account}向買方索取 ${proposed} 書面同意原件，核對後送審。`),
+      t(`Tell the supplier to await internal approval for ${proposed}.`,`通知供應商改用 ${proposed} 仍須等候內部核准。`)
+    ]
+  }[b.handoff];
+  const line=(role,action)=>`<p><b>${pair(role)} <span>→</span></b> ${esc(action)}</p>`;
+  return `${line(b.owner,actions[0])}
+    ${line(check("notice").owner,actions[1])}
+    <p class="shift-limit">${esc(t(`${before} is a fallback only within its approved scope. This review cannot authorize production, installation or shipment.`,
+      `${before} 僅能在原核准範圍內列為備案。本次審查不授權投產、安裝或出貨。`))}</p>`;
+}
+
 function consentTrace({consent,record,scope,reply,coverage}) {
   const {brief:b,packet,history}=review;
   const c=packet.case;
@@ -332,6 +362,10 @@ function consentTrace({consent,record,scope,reply,coverage}) {
       <span class="meta">${t("Each row shows the evidence cutoff and a shortened assessment ID. Check it against the saved input.","每列顯示佐證截止日和評估識別碼的前 12 碼，可與儲存的輸入檔核對。")}</span>
       ${b.previous===data.examples.tested.brief.assessment?btn("prior-consent",t("Reopen","重看")+" "+data.examples.tested.brief.cutoff,"text-link"):""}
     </div>
+    ${document.documentElement.dataset.site && $("#opening")?`<div class="row shift-links">
+      <a href="match/?case=lot${t("","&amp;lang=zh-Hant")}">${t("Try a separate lot certificate example","另看批次檢驗證明範例")} →</a>
+      <a href="trial/${t("","?lang=zh-Hant")}">${t("Rehearse a buyer refusal with your team","和團隊演練買方拒絕換料後的交接")} →</a>
+    </div>`:""}
   </section>`;
 }
 
@@ -343,9 +377,17 @@ function renderOrder(render) {
   const buyer=buyerRecord();
   if(!buyer)return;
   const call=$("#executive .call"), inspect=$("#inspect-primary");
-  call.querySelector(".eyebrow").textContent=t("Fictional order · Review only","模擬訂單 · 僅供審查");
+  call.querySelector(".eyebrow").textContent=t("Sample shift note · Review only","交接範例 · 僅供審查");
   call.querySelector(".reason").textContent=buyer.reply;
-  $("#executive .pivot").textContent=t(...review.brief.reason);
+  const note=call.querySelector(".assignment");
+  note.id="shift-note";
+  note.innerHTML=shiftNote(review.brief);
+  const reason=$("#executive .pivot");
+  reason.textContent=t(...review.brief.reason);
+  reason.nextElementSibling.textContent=t(...review.brief.nextStep);
+  reason.parentElement.insertAdjacentHTML("beforeend",`<p class="meta shift-source">${t(
+    "The record contains reviewer entries only. No original buyer reply is attached.",
+    "本案僅有審查紀錄，未附買方回覆原件。")}</p>`);
   inspect.textContent=t("Inspect the evidence and dates","查閱佐證與日期")+" ↓";
   inspect.setAttribute("aria-controls","audit");
   call.append(inspect);

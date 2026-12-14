@@ -42,7 +42,13 @@ A test report answers a technical question. A contract can require separate cons
 
 [**See the changed payee.**](https://andydrewie.github.io/world-standards-engine/advance/) In this simulation, seven checks reopen. Five still hold. A larger advance later breaks the buyer’s gross limit. [Inspect the policy](docs/standards/advance.md) · [Input](cases/route/advance.json) → [Result](runs/route/advance.json)
 
-[**Two suppliers, one foundry.**](docs/standards/intent.md) Find the shared dependency. · [**The payee changed.**](docs/standards/cross-border.md) See which check reopens.
+**Does the evidence cover this decision?** Try three fictional reviews. Change the date to see how a refusal, a correction or a withdrawal changes the next step.
+
+- **Quality** · [Does the certificate cover the lot we will install?](https://andydrewie.github.io/world-standards-engine/match/?case=lot)
+- **Data use** · [Can a support vendor train a model on customer tickets?](https://andydrewie.github.io/world-standards-engine/match/?case=purpose)
+- **Treasury** · [Can the subsidiary draw NT$8 million by 21 December?](https://andydrewie.github.io/world-standards-engine/match/?case=pool)
+
+[Review the policy and records](docs/MATCH.md) · [Two suppliers, one foundry](docs/standards/intent.md) · [Cross-border payment checks](docs/standards/cross-border.md)
 
 [20 hypothetical cases](docs/standards/sectors.md) · [Fab tools](docs/standards/tasks.md#task-factory) · [Process safety](docs/standards/tasks.md#task-process) · [Shipping](docs/standards/tasks.md#task-maritime) · [Aviation](docs/standards/tasks.md#task-aviation) · [Telecom](docs/standards/tasks.md#task-telecom) · [Banking](docs/standards/tasks.md#task-banking) · [Food safety](docs/standards/tasks.md#task-food)
 
@@ -126,9 +132,11 @@ In this **fictional order**, the factory buys from one company and supplies anot
   <img width="100%" src="docs/media/decision-io/flow-en-print.svg" alt="A1 approval only leaves A2 open. Seek evidence. A refusal means no. Hold the change. Written consent means yes to human review. None of these answers authorizes execution.">
 </picture>
 
+**Is the work worth it?** [Rehearse a buyer refusal](https://andydrewie.github.io/world-standards-engine/trial/) with purchasing. Compare the time to enter, check and correct one fictional order against your current checklist. [How to interpret the comparison](docs/TRIAL.md)
+
 **One [decision brief](docs/EXECUTIVE.md#read-one-decision-at-four-levels), four ways to use it**
 
-- **Executive** · Hold the substitution. Keep the qualified adhesive while the account lead seeks new consent.
+- **Executive** · Hold the switch to A2. Use A1 only within its approved scope. A revised proposal needs fresh consent.
 - **Finance** · The [cost comparison](runs/chain/brief.json) covers transport only. It cannot establish the margin on the order.
 - **Audit** · The [packaging calculation](research/chain/product.md) excludes adhesive weight. The buyer’s change clause can still cover the adhesive. Check §6.1 and the signed order.
 - **AI agent** · Read `changes.revised` and route `consent` to the account lead. The [brief](runs/chain/brief.json) grants no permission to execute or publish.
@@ -216,13 +224,13 @@ The catalog command exits with code 1 when a changed or unavailable catalog requ
 
 ## CLI and JSON
 
-**One [local interface](docs/ROUTE.md) accepts seven workflows.** Use the [request](cases/route/advance.json) below to replay a supplier advance. The CLI and same-origin loopback endpoint return the same [dated result](runs/route/advance.json).
+**One [local interface](docs/ROUTE.md) accepts eight workflows.** Use the [request](cases/route/advance.json) below to replay a supplier advance. The CLI and same-origin loopback endpoint return the same [dated result](runs/route/advance.json).
 
 ~~~sh
 ./scripts/review --route cases/route/advance.json > result.json
 ~~~
 
-Read the outer `handoff` first. Here it says `hold-proposal` because of `gross-limit`. Replaying 14 December with newer records gives `reassess`, even though the original instruction was ready for human review. No result authorizes a payment. [Field definitions and errors](docs/decision-route-v1.json)
+Read the outer `handoff` first. Here it says `hold-proposal` because of `gross-limit`. Replaying 14 December with newer records gives `reassess`, even though the original instruction was ready for human review. No result authorizes a payment. [Field definitions and errors](docs/decision-route-v1.json) · [Test a retry, stale input and a late response](docs/REPLAY-CONTRACT.md)
 
 Inspect the [JSON field guide](docs/decision-brief-v1.json) before installing. It mirrors `--brief --describe`. Replay the [supply order test fixture](runs/chain/change.json) or substitute a saved order.
 

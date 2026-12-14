@@ -10,7 +10,7 @@
 - [Combine checks](standards/usage.md) for a counterparty, trade route and payment. Attach a [dated mandate](../research/atlas/intent.json) to record the purpose, owner, values, authority reference and reasons to reconsider. A reviewer determines which sources apply.
 - [Challenge an acquisition assumption or a bond funding plan](DILIGENCE.md). Each example tests a particular claim. The [capital guide](CAPITAL.md) describes the wider diligence those decisions require.
 
-[The local decision API](ROUTE.md) routes seven workflows by their original input formats. Reviewers still choose the scope. [Compare the supplier’s payment changes](https://andydrewie.github.io/world-standards-engine/advance/) or [test a board’s production options](https://andydrewie.github.io/world-standards-engine/capacity/). Only the production example compares weighted preferences among eligible alternatives.
+[The local decision API](ROUTE.md) routes eight workflows by their original input formats. [Match a record to the proposed action](MATCH.md) before relying on a certificate, data permission or group balance. Reviewers still choose the scope. [Compare the supplier’s payment changes](https://andydrewie.github.io/world-standards-engine/advance/) or [test a board’s production options](https://andydrewie.github.io/world-standards-engine/capacity/). Only the production example compares weighted preferences among eligible alternatives.
 
 The broader controls below remain **design proposals**. The API does not discover obligations, monitor accounts, exchange private evidence, sign receipts or enforce authorization in another system.
 
@@ -75,7 +75,7 @@ If authorized, issue a signed receipt for the disclosed version. Only where inde
 
 **這次究竟要授權什麼？** 核准預算、付訂金和開工是三個不同的行動。每一步都要確認適用條件、佐證和權限。
 
-目前可在本機[重算訂單](DECISION-RECORD.md#買方已拒絕換料)、[合併查核項目](standards/usage.md)、[記錄決策目的](standards/intent.md)，或[檢視收購與債券案例](DILIGENCE.md)。[本機決策介面](ROUTE.md#本機決策介面)已可依輸入格式分流七種審查，範圍由人選定。[產能案例](https://andydrewie.github.io/world-standards-engine/capacity/?lang=zh-Hant)可對符合必要條件的方案加權排序。自動找出適用義務、跨公司共享佐證和公開存證仍是設計構想。
+目前可在本機[重算訂單](DECISION-RECORD.md#買方已拒絕換料)、[合併查核項目](standards/usage.md)、[記錄決策目的](standards/intent.md)，或[檢視收購與債券案例](DILIGENCE.md)。[本機決策介面](ROUTE.md#本機決策介面)已可依輸入格式分流八種審查，範圍由人選定。可[核對零件批次、客服資料用途或子公司的可用資金](MATCH.md#核對範圍與日期)。[產能案例](https://andydrewie.github.io/world-standards-engine/capacity/?lang=zh-Hant)可對符合必要條件的方案加權排序。自動找出適用義務、跨公司共享佐證和公開存證仍是設計構想。
 
 - **每次行動先確認範圍。** 查閱摘要時確認存取權與版本。提案有變動時，重查受影響的項目。在投入資金、時間、資料權限或產能前，再核對金額、交易對象、條件和授權。摘要本身無權付款或開工。
 - **先看必要條件，再比較得失。** 假設一家家族工廠有新臺幣 2,800 萬元可動用，董事會規定至少保留 2,000 萬元。付 1,200 萬元不可退訂金後只剩 1,600 萬元，還差 400 萬元。即使客戶簽了最低採購量承諾，也不會自動補足現金。可改談 800 萬元以內的訂金、花 200 萬元試產，或等訂單確定再投入。

@@ -1,5 +1,13 @@
 # Execution status
 
+## Which record still applies? · 14 December 2026
+
+[Compare three dated reviews](https://andydrewie.github.io/world-standards-engine/match/) · [Rehearse a purchasing handoff](https://andydrewie.github.io/world-standards-engine/trial/) · [Verification and work queue](runs/route/scope.md)
+
+A certificate for another lot, permission for customer support and group cash can each be genuine yet insufficient for a particular proposal. The [scope review](docs/MATCH.md) checks three fictional histories. Select a date to see the reason and owner. An earlier clearance cannot replace a current review. People decide whether to rely on the source records. The [local decision API](docs/ROUTE.md) accepts eight workflows. [Replay a calculation](docs/REPLAY-CONTRACT.md) and check for stale replies before passing a result to a colleague.
+
+The public reader shows who follows up after a buyer refusal, the issuer’s restricted cash and the date limits of the assurance examples. The rehearsal compares staff effort with a checklist. Operating benefit and practitioner review remain open.
+
 ## Decisions that change after review · 14 December 2026
 
 [Product decisions](docs/PRODUCT-DECISIONS.md) · [Decision API](docs/ROUTE.md) · [Verification and work queue](runs/route/README.md)

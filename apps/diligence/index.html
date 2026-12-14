@@ -40,7 +40,12 @@ figure strong small{font:550 .97rem system-ui;letter-spacing:0}
 figure .label{color:#aedaca}.rail{height:16px;background:#477974;position:relative;margin:2px 0}
 .rail i{position:absolute;height:100%;left:0;top:0;background:var(--amber)}
 .rail b{position:absolute;height:28px;top:-6px;width:2px;background:#fff}
-.annot{font-size:.9rem;color:#e1eee8}
+.annot{font-size:.94rem;color:#e1eee8;line-height:1.48}
+.comparison{display:block;border-top:1px solid var(--line);padding-top:.6rem;font-size:.97rem;color:var(--teal)}
+.bridge{display:block;padding:.4rem 0 .6rem;font-weight:650}
+.math-note{font-variant-numeric:tabular-nums;display:block}
+.math-note b{color:#ffdda3}
+@media print{.math-note b{color:inherit}.bridge{display:none}}
 .result{display:grid;align-content:center;gap:12px}
 .status{color:#91540e;font-weight:700;font-size:.95rem}
 [data-state=hold] .status{color:#9d341c}[data-state=human-review] .status{color:var(--teal)}
@@ -129,7 +134,7 @@ function show(i,update){
  const r=results[i], m=r.metrics;
  buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
  const base="?case="+id+"&date="+r.cutoff;
- if(update) history.replaceState(null,"",base+extra);
+ if(update && location.search!==base+extra) history.pushState(null,"",base+extra);
  $("lang").href=base+t("&lang=zh-Hant","");
  const answer=ma?[
   [t("Ask for a written waiver.","請客戶書面放棄終止權。"),t("The buyer requires a waiver when a customer accounts for at least 25% of sales and can terminate. Counsel has no reply yet.","收購方規定，營收占比達 25% 且有權終止合約的客戶須書面放棄該權利。法務尚未收到回覆。")],
@@ -149,9 +154,25 @@ function show(i,update){
  const note=ma?t("NT$400m of NT$1bn  ·  Buyer threshold 25%","營收新臺幣 10 億元中的 4 億元  ·  門檻 25%"):
   t("$"+m.firmSources+"m confirmed  /  $"+m.totalUses+"m due","確認 "+m.firmSources+"  /  應付 "+m.totalUses+"（百萬美元）");
  const stress=ma?t("Six months without these orders would put NT$"+fmt(m.stressSalesTwd/1e6)+"m of sales at risk at last year’s pace. The bid price needs a separate analysis.","依前一年銷售速度，若半年沒有這筆訂單，可能影響新臺幣 "+fmt(m.stressSalesTwd/1e8)+" 億元營收。這是壓力測試，不能直接當成減價金額。"):
- t("Only $"+m.accessibleCash+"m of cash is accessible. Add the $"+m.drawableRevolver+"m revolver and $"+m.drawableFacility+"m from the new facility. The quoted yield supplies no cash.","可用現金 "+m.accessibleCash+"，循環額度 "+m.drawableRevolver+"，新融資可計入 "+m.drawableFacility+"（百萬美元）。報價殖利率無法提供還款資金。");
- $("brief").innerHTML='<div class="board" data-state="'+r.status+'"><figure><div class="label">'+label+'</div><strong>'+amount+'</strong><div class="rail" aria-hidden="true"><i style="width:'+bar+'%"></i><b style="left:calc('+tick+'% - 1px)"></b></div><figcaption>'+note+'</figcaption><p class="annot">'+stress+'</p></figure><div class="result"><div class="status">'+verdicts[r.status]+' &nbsp; / &nbsp; '+r.cutoff+'</div><h2>'+answer[0]+'</h2><p>'+answer[1]+'</p></div></div><p class="foot muted">'+
- (ma?t("The committee reviews one assumption. A bid, signature, closing and payment each need separate authority.","委員會只審查一項假設。出價、簽約、交割與付款均須另行授權。"):t("This funding check cannot predict default, determine fair value or authorize a trade.","資金檢核無法預測違約、決定公允價值或授權交易。"))+'</p>';
+ t('<span class="math-note">$'+c.cash+'m cash − $'+c.restrictedCash+'m restricted = <b>$'+m.accessibleCash+'m available</b></span>'+
+   'Add $'+m.drawableRevolver+'m from the revolver and $'+m.drawableFacility+'m from the new facility.',
+   '<span class="math-note">現金 '+c.cash+' − 受限款項 '+c.restrictedCash+' ＝ <b>可用 '+m.accessibleCash+'</b></span>'+
+   '再計入循環額度 '+m.drawableRevolver+' 和新增融資 '+m.drawableFacility+'。');
+ const period=ma?'':'<span class="math-note">'+t('USD millions · ','單位為百萬美元 · ')+c.period.replace('/',' – ')+'</span>';
+ const compare=ma?'':'<p class="comparison">'+[
+  t("Compare 15 and 17 Dec. What did the lender actually commit?","比對 15 日和 17 日，看看貸方實際承諾了什麼。"),
+  t("On 14 Dec the answer was pending. Now the lender has confirmed there is no commitment.","14 日尚未收到回覆。今天確認未承諾放款。"),
+  t("On 15 Dec this was an indication. The lender has now confirmed the draw conditions.","15 日只有融資意向。今天貸方已確認動撥條件。"),
+  t("The 17 Dec confirmation no longer supports the draw. The restricted balance is unchanged.","17 日的確認已不能作為動撥依據，受限款項則維持不變。")
+ ][i]+'</p>';
+ $("brief").innerHTML='<div class="board" data-state="'+r.status+'"><figure><div class="label">'+label+'</div><strong>'+amount+'</strong><div class="rail" aria-hidden="true"><i style="width:'+bar+'%"></i><b style="left:calc('+tick+'% - 1px)"></b></div><figcaption>'+note+'</figcaption><p class="annot">'+stress+period+'</p></figure><div class="result"><div class="status">'+verdicts[r.status]+' &nbsp; / &nbsp; '+r.cutoff+'</div><h2>'+answer[0]+'</h2><p>'+answer[1]+'</p>'+compare+'</div></div><p class="foot muted">'+
+ (ma?t("The committee reviews one assumption. A bid, signature, closing and payment each need separate authority.","委員會只審查一項假設。出價、簽約、交割與付款均須另行授權。"):t("This check covers only the issuer. The quoted yield supplies no cash. Default risk, price and trade authority need separate review.","這項檢核只涵蓋發行人。殖利率無法提供還款資金。違約風險、定價與交易授權須另行審查。"))+'</p>';
+ if(!ma){
+  const link=document.createElement("a");
+  link.className="bridge";link.href="../match/?case=pool"+extra;
+  link.textContent=t("Different question? Check a subsidiary’s right to draw on group cash →","要查子公司能否動用集團資金？查看另一個案例 →");
+  $("brief").append(link);
+ }
  const delta=r.comparison;
  $("trail").querySelector("summary").textContent=t("Which findings changed?","哪些判讀改變了？");
  $("checks").innerHTML='<p class="muted">'+(delta?t("Compared with ","比較日期 ")+delta.cutoff:t("First review","首次審查"))+'</p>'+
@@ -174,6 +195,11 @@ function show(i,update){
  download(t("Result JSON","結果 JSON"),r,id+"-"+r.cutoff+"-result.json");
  $("boundary").textContent=t("Prepared examples from WSE’s Lean evaluator and Python calculations. Choose a date to replay the evidence available then. For a private case, use the local command.","範例由 WSE 的 Lean 評估器及 Python 試算預先產生。選擇日期可查看當時已有的佐證。自有案件請在本機執行。");
 }
-show(Math.max(0,dates.indexOf(query.get("date"))),false);
+function restoreDate(){
+ const day=new URLSearchParams(location.search).get("date");
+ show(Math.max(0,dates.indexOf(day)),false);
+}
+addEventListener("popstate",restoreDate);
+restoreDate();
 </script>
 </body></html>

@@ -1,0 +1,52 @@
+{
+  "version": "local-review-checks/2",
+  "basis": "dc6409793e6d41fbe50af199d0b6dcf75935a265",
+  "asOf": "2026-12-14",
+  "siteArtifactId": "495839eafb54d16000629ef700f1441015afcac98835c240af0e0953a1ab3705",
+  "sha256": {
+    "cases/match/lot.json": "ed97ccc403bfdf23dc9000f3e3045692101a3a868b397d2f3f69cf144f9aff98",
+    "cases/match/purpose.json": "d55b10ca05b3afeeee64abec5076e0b6013f73b00b6e89ab3a68a89d7c920a61",
+    "cases/match/pool.json": "2a8d19e5d25ed2ea5d882ae5c7a1a361226e4072016b5a5360a88fdcd2880cf3",
+    "runs/chain/phone.html": "1c61e7dac2cfc5cc3078b2a51ac70541a9aacc6db5f960151aa2115d37bc9a95",
+    "docs/decision-route-v1.json": "c8691bb70db372e8e43cc34b456ddb850c20009ac89b98030d1e64c6472a6d1f",
+    "runs/chain/brief.json": "e7ae0808fefbcf69e621f9bc81284e36bb47be135cc6a914c8d271ca3eec9682",
+    "runs/route/advance.json": "2109222bfc26c41fe8e9e9ba6a96c439609d87462a6cd6dcdc368f759cc28eae",
+    "media/sign/dist.json": "f1d961127b40fad86edb39b9c475c523271cf286f8f5d25b5b617ec543b8a516",
+    "wse/atlas.py": "3cb7ab56512b494ef3b93d859528957666635973c3bcb29b2839e7999aba4c5d",
+    "wse/route.py": "bb590fe1c9fd73bcbbbb15727d4069f7396bc811c13cb48467a7ae0515bf63b9",
+    "wse/scope_match.py": "2bfded71dc419171515651f3b525d7ec19791d46fbefc86b55a23ef1a2eb8d8d",
+    "wse/match_site.py": "34682890877f7e82bacc11ca856984397526509d01fdaec28bd049b8250ff533",
+    "wse/trial_site.py": "688339fc73204648ad007115f0f495cfb2f324403e68280fb698897f601d9c2a",
+    "research/route/replay.py": "ff27edbc2cbfb09100f49cab26ae1cc9c6a9957d92ec2bf19e25c7076132a6bf"
+  },
+  "executables": {
+    "wse-eval": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+    "wse-evidence": "c0d874abc7b0b35ca66fd6c8e0d13e2609b8ffc17adc5b9910885e4870e84a6e"
+  },
+  "fixtures": "synthetic",
+  "professionalReview": false,
+  "checks": {
+    "atlasDiscovered": 135,
+    "additionalNavigation": 1,
+    "atlasPassedDistinct": 136,
+    "scopePassed": 105,
+    "stagedPhoneAndDesktop": {
+      "widths": [
+        320,
+        390,
+        768,
+        896,
+        1024,
+        1366,
+        1440
+      ],
+      "languages": [
+        "en",
+        "zh-Hant"
+      ],
+      "observedStates": 172,
+      "horizontalOverflows": 0,
+      "newSessionOrderLinks": 8
+    }
+  }
+}

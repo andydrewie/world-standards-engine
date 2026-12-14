@@ -1,5 +1,7 @@
 # Decision handoff checks
 
+These results describe the [seven-workflow release](https://github.com/andydrewie/world-standards-engine/tree/dc6409793e6d41fbe50af199d0b6dcf75935a265). See [scope and handoff checks](scope.md) for the next revision and current work queue.
+
 14 December 2026 · [Build record](manifest.json) · [Public example input](../../cases/route/advance.json) → [Result](advance.json) · [Contract](../../docs/ROUTE.md)
 
 **A historical referral is unsafe to reuse after the payment changes.** The 14 December result was correct for the original instruction. Its old count of later assertions missed two later changes to the transaction itself. The [correction record](../../research/atlas/advance-replay.md) and [router tests](../../tests/atlas/test_route.py) preserve the original finding and verify a current handoff of `reassess`. The later limit breach remains visible. A later view must account for every unresolved item before referral.

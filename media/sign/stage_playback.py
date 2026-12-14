@@ -117,13 +117,13 @@ def order_view(html):
                 '<span><em data-zh="你會簽">sign</em> <span data-zh="嗎？">this?</span></span>')
     lead = html.split('<div class="invitation">', 1)[1].split('</p>', 1)[0]
     html = once(html, lead[lead.index('<p '):] + '</p>',
-                '<p data-zh="原本的核准涵蓋新版本、新廠區或新收款人嗎？World Standards Engine 比對提案、適用條件和佐證，指出哪裡需要重審。">'
-                'You have the approval. Does it cover this revision, this site, this payee? World Standards Engine checks your proposal against the rules and records you supply. See what changed and who needs to act.</p>')
+                '<p data-zh="供應商換了零件或收款人，原先的核准還有效嗎？World Standards Engine 是決策模型，依據你提供的規則與紀錄，列出仍然有效的佐證、待補的資料和下一位負責人。">'
+                'A supplier changes the part or the payee. Does yesterday’s approval still count? World Standards Engine is a decision model. It checks your proposal against the rules and records you supply, then shows what still holds and who needs to act.</p>')
     intro = html.split('<div id="bridge">', 1)[1].split("</div>", 1)[0]
     old = intro[intro.index("<p "):intro.index("</p>")+4]
     html = once(html, old,
                 '<p data-zh="在這筆模擬訂單中，新黏著劑 A2 通過了測試。買方原先核准的卻是 A1。切換買方回覆，比對團隊的下一步和 AI 代理可讀的 JSON。範例已預先計算，自己的訂單請在本機審查。">'
-                'In this fictional order, adhesive A2 passed testing. The buyer originally approved A1. Change the buyer’s reply and compare the team’s next step with the JSON an agent can use. These examples are precomputed. Review your own order locally.</p>')
+                'In this fictional order, adhesive A2 passed testing. The buyer originally approved A1. Change the buyer’s reply and compare the team’s next step with the JSON an agent can use. These results were calculated in advance. Keep private records on your own computer.</p>')
     html = once(html, '查看訂單範例">Review the sample order', '比較買方回覆">Compare buyer replies')
     html = once(html, '<a href="#executive" id="try-brief">', '<div class="first-steps"><a href="#executive" id="try-brief">')
     html = once(html, '↓</span></a>', '↓</span></a><a id="find-case" href="reviews/" data-zh="選擇決策案例 →">Choose a decision →</a></div>')
@@ -145,6 +145,9 @@ def order_view(html):
     html = once(html, '    const url = "before/" + t("", "?lang=zh-Hant");', '''
     if (location.hash === "#capital") $("#capital details").open = true;
     $("#find-case").href = "reviews/" + t("", "zh-Hant.html");
+    for (const a of document.querySelectorAll("#opening [data-match]")) {
+      a.href = "match/?case=" + a.dataset.match + t("", "&lang=zh-Hant");
+    }
     for (const a of document.querySelectorAll("#opening [data-review]")) {
       a.href = a.dataset.review + "/" + t("", "?lang=zh-Hant");
     }
@@ -201,16 +204,25 @@ def build(base, output, link=False, compact=False, reader=False):
     finder = HERE.parents[1] / "docs/standards/WSE.html"
     (output / "standards").mkdir(exist_ok=True)
     put("standards/index.html", finder.read_bytes())
+    # Use the same dated explanation as the local reader. Keep the mounted
+    # /scope/ navigation and the original public documents and assessments.
+    scoped = (HERE.parents[1] / "apps/scope/ui/app.js").read_text()
+    scoped = once(scoped, ' : "./";', ' : "../";')
+    scoped = once(scoped, 'location.replace("./portfolio/', 'location.replace("../portfolio/')
+    put("scope/app.js", scoped)
     from wse.diligence_site import page as diligence_page
     (output / "diligence").mkdir(exist_ok=True)
     put("diligence/index.html", diligence_page())
     from wse.advance_site import page as advance_page
     from wse.capacity_site import page as capacity_page
+    from wse.match_site import page as match_page
+    from wse.trial_site import page as trial_page
     from apps.scope.chooser import assets as review_index
-    for path, render in (("advance", advance_page), ("capacity", capacity_page)):
+    for path, render in (("advance", advance_page), ("capacity", capacity_page),
+                         ("match", match_page), ("trial", trial_page)):
         (output / path).mkdir(exist_ok=True)
         put(path + "/index.html", render())
-    for name, content in review_index(False, "main").items():
+    for name, content in review_index(False, "main", reader=True).items():
         put(name, content)
     landing = home(read("index.html"))
     extra = {}
@@ -224,7 +236,7 @@ def build(base, output, link=False, compact=False, reader=False):
     release = json.loads(read("before/release.json"))
     player_files = {k[7:]: v for k, v in files.items() if k.startswith("before/") and k != "before/release.json"}
     put("before/release.json", canonical({**release, **refs, "files": player_files}))
-    site = {**raw, **refs, **extra, "routes": [*raw["routes"], "/standards/", "/diligence/", "/advance/", "/capacity/"],
+    site = {**raw, **refs, **extra, "routes": [*raw["routes"], "/standards/", "/diligence/", "/advance/", "/capacity/", "/match/", "/trial/"],
             "standards": {"source": "docs/standards/WSE.html",
                                        "sha256": files["standards/index.html"]}, "files": files, "artifactId": digest(canonical(files))}
     (output / "site-manifest.json").write_bytes(canonical(site))

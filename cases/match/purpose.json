@@ -1,0 +1,170 @@
+{
+  "schema": "wse-scope-match/1",
+  "case": "purpose",
+  "context": {
+    "proposalId": "SIM-PURPOSE-21",
+    "preparedOn": "2026-12-14",
+    "actionDate": "2026-12-21",
+    "policy": "scope-review/1"
+  },
+  "subject": {
+    "entity": "SIM-CONTROLLER",
+    "processor": "SIM-VENDOR",
+    "dataset": "TICKETS-9",
+    "purpose": "model-training",
+    "destination": "ZONE-B",
+    "clause": "DPA-7.2"
+  },
+  "records": [
+    {
+      "key": "clause",
+      "ref": "SIM-DPA-APPLIES",
+      "reviewer": "LEGAL-01",
+      "recorded": "2026-12-14",
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-21",
+      "state": "yes",
+      "scope": {
+        "proposalId": "SIM-PURPOSE-21",
+        "actionDate": "2026-12-21",
+        "entity": "SIM-CONTROLLER",
+        "processor": "SIM-VENDOR",
+        "dataset": "TICKETS-9",
+        "purpose": "model-training",
+        "destination": "ZONE-B",
+        "clause": "DPA-7.2"
+      }
+    },
+    {
+      "key": "processor",
+      "ref": "SIM-VENDOR-APPOINTMENT",
+      "reviewer": "RISK-02",
+      "recorded": "2026-12-14",
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-21",
+      "state": "yes",
+      "scope": {
+        "proposalId": "SIM-PURPOSE-21",
+        "actionDate": "2026-12-21",
+        "entity": "SIM-CONTROLLER",
+        "processor": "SIM-VENDOR",
+        "dataset": "TICKETS-9",
+        "clause": "DPA-7.2"
+      }
+    },
+    {
+      "key": "destination",
+      "ref": "SIM-ZONE-B-CHECK",
+      "reviewer": "SEC-01",
+      "recorded": "2026-12-14",
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-21",
+      "state": "yes",
+      "scope": {
+        "proposalId": "SIM-PURPOSE-21",
+        "actionDate": "2026-12-21",
+        "entity": "SIM-CONTROLLER",
+        "processor": "SIM-VENDOR",
+        "dataset": "TICKETS-9",
+        "purpose": "model-training",
+        "destination": "ZONE-B",
+        "clause": "DPA-7.2"
+      }
+    },
+    {
+      "key": "controller",
+      "ref": "SIM-SUPPORT-ONLY",
+      "reviewer": "DATA-01",
+      "recorded": "2026-12-14",
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-21",
+      "state": "yes",
+      "scope": {
+        "proposalId": "SIM-PURPOSE-21",
+        "actionDate": "2026-12-21",
+        "entity": "SIM-CONTROLLER",
+        "processor": "SIM-VENDOR",
+        "dataset": "TICKETS-9",
+        "purpose": "customer-support",
+        "destination": "ZONE-B",
+        "clause": "DPA-7.2"
+      }
+    },
+    {
+      "key": "controller",
+      "ref": "SIM-TRAINING-DECLINE",
+      "reviewer": "DATA-01",
+      "recorded": "2026-12-15",
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-21",
+      "state": "no",
+      "scope": {
+        "proposalId": "SIM-PURPOSE-21",
+        "actionDate": "2026-12-21",
+        "entity": "SIM-CONTROLLER",
+        "processor": "SIM-VENDOR",
+        "dataset": "TICKETS-9",
+        "purpose": "model-training",
+        "destination": "ZONE-B",
+        "clause": "DPA-7.2"
+      }
+    },
+    {
+      "key": "controller",
+      "ref": "SIM-TRAINING-CONSENT",
+      "reviewer": "DATA-01",
+      "recorded": "2026-12-16",
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-21",
+      "state": "yes",
+      "scope": {
+        "proposalId": "SIM-PURPOSE-21",
+        "actionDate": "2026-12-21",
+        "entity": "SIM-CONTROLLER",
+        "processor": "SIM-VENDOR",
+        "dataset": "TICKETS-9",
+        "purpose": "model-training",
+        "destination": "ZONE-B",
+        "clause": "DPA-7.2"
+      }
+    },
+    {
+      "key": "destination",
+      "ref": "SIM-ZONE-B-WITHDRAWAL",
+      "reviewer": "SEC-01",
+      "recorded": "2026-12-17",
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-21",
+      "state": "withdrawn",
+      "scope": {
+        "proposalId": "SIM-PURPOSE-21",
+        "actionDate": "2026-12-21",
+        "entity": "SIM-CONTROLLER",
+        "processor": "SIM-VENDOR",
+        "dataset": "TICKETS-9",
+        "purpose": "model-training",
+        "destination": "ZONE-B",
+        "clause": "DPA-7.2"
+      }
+    },
+    {
+      "key": "destination",
+      "ref": "SIM-ZONE-B-RECHECK",
+      "reviewer": "SEC-01",
+      "recorded": "2026-12-18",
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-21",
+      "state": "yes",
+      "scope": {
+        "proposalId": "SIM-PURPOSE-21",
+        "actionDate": "2026-12-21",
+        "entity": "SIM-CONTROLLER",
+        "processor": "SIM-VENDOR",
+        "dataset": "TICKETS-9",
+        "purpose": "model-training",
+        "destination": "ZONE-B",
+        "clause": "DPA-7.2"
+      }
+    }
+  ]
+}

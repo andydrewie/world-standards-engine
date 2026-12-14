@@ -1,0 +1,169 @@
+{
+  "schema": "wse-scope-match/1",
+  "case": "pool",
+  "context": {
+    "proposalId": "SIM-POOL-21",
+    "preparedOn": "2026-12-14",
+    "actionDate": "2026-12-21",
+    "policy": "scope-review/1"
+  },
+  "subject": {
+    "entity": "SIM-SUB",
+    "pool": "POOL-3",
+    "account": "ACCT-8",
+    "currency": "TWD",
+    "amount": 8000000
+  },
+  "records": [
+    {
+      "key": "balance",
+      "ref": "SIM-POOL-REPORT",
+      "reviewer": "FIN-01",
+      "recorded": "2026-12-14",
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-21",
+      "state": "yes",
+      "scope": {
+        "proposalId": "SIM-POOL-21",
+        "actionDate": "2026-12-21",
+        "entity": "SIM-GROUP",
+        "pool": "POOL-3",
+        "account": "ACCT-8",
+        "currency": "TWD"
+      },
+      "gross": 80000000,
+      "restricted": 0
+    },
+    {
+      "key": "authority",
+      "ref": "SIM-SUB-MANDATE",
+      "reviewer": "GOV-01",
+      "recorded": "2026-12-14",
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-21",
+      "state": "yes",
+      "scope": {
+        "proposalId": "SIM-POOL-21",
+        "actionDate": "2026-12-21",
+        "entity": "SIM-SUB",
+        "pool": "POOL-3",
+        "account": "ACCT-8",
+        "currency": "TWD",
+        "amount": 8000000
+      }
+    },
+    {
+      "key": "balance",
+      "ref": "SIM-SUB-STATEMENT",
+      "reviewer": "FIN-01",
+      "recorded": "2026-12-15",
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-21",
+      "state": "yes",
+      "scope": {
+        "proposalId": "SIM-POOL-21",
+        "actionDate": "2026-12-21",
+        "entity": "SIM-SUB",
+        "pool": "POOL-3",
+        "account": "ACCT-8",
+        "currency": "TWD"
+      },
+      "gross": 11000000,
+      "restricted": 5000000
+    },
+    {
+      "key": "availability",
+      "ref": "SIM-BANK-DEC22",
+      "reviewer": "TREAS-01",
+      "recorded": "2026-12-15",
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-21",
+      "state": "yes",
+      "scope": {
+        "proposalId": "SIM-POOL-21",
+        "actionDate": "2026-12-21",
+        "entity": "SIM-SUB",
+        "pool": "POOL-3",
+        "account": "ACCT-8",
+        "currency": "TWD",
+        "amount": 8000000
+      },
+      "availableOn": "2026-12-22"
+    },
+    {
+      "key": "balance",
+      "ref": "SIM-SUB-RELEASE",
+      "reviewer": "FIN-01",
+      "recorded": "2026-12-16",
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-21",
+      "state": "yes",
+      "scope": {
+        "proposalId": "SIM-POOL-21",
+        "actionDate": "2026-12-21",
+        "entity": "SIM-SUB",
+        "pool": "POOL-3",
+        "account": "ACCT-8",
+        "currency": "TWD"
+      },
+      "gross": 11000000,
+      "restricted": 3000000
+    },
+    {
+      "key": "availability",
+      "ref": "SIM-BANK-DEC21",
+      "reviewer": "TREAS-01",
+      "recorded": "2026-12-16",
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-21",
+      "state": "yes",
+      "scope": {
+        "proposalId": "SIM-POOL-21",
+        "actionDate": "2026-12-21",
+        "entity": "SIM-SUB",
+        "pool": "POOL-3",
+        "account": "ACCT-8",
+        "currency": "TWD",
+        "amount": 8000000
+      },
+      "availableOn": "2026-12-21"
+    },
+    {
+      "key": "availability",
+      "ref": "SIM-BANK-WITHDRAWAL",
+      "reviewer": "TREAS-01",
+      "recorded": "2026-12-17",
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-21",
+      "state": "withdrawn",
+      "scope": {
+        "proposalId": "SIM-POOL-21",
+        "actionDate": "2026-12-21",
+        "entity": "SIM-SUB",
+        "pool": "POOL-3",
+        "account": "ACCT-8",
+        "currency": "TWD",
+        "amount": 8000000
+      }
+    },
+    {
+      "key": "availability",
+      "ref": "SIM-BANK-RECONFIRM",
+      "reviewer": "TREAS-01",
+      "recorded": "2026-12-18",
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-21",
+      "state": "yes",
+      "scope": {
+        "proposalId": "SIM-POOL-21",
+        "actionDate": "2026-12-21",
+        "entity": "SIM-SUB",
+        "pool": "POOL-3",
+        "account": "ACCT-8",
+        "currency": "TWD",
+        "amount": 8000000
+      },
+      "availableOn": "2026-12-21"
+    }
+  ]
+}

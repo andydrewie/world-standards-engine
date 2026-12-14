@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Compare a proposal with the actual records for a factory lot, AI training or a cash pool. Replay fictional reviews at five dates.">
+<title>Does this record cover the proposal? · World Standards Engine</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header>
+  <a id="home" href="../">World Standards Engine</a>
+  <nav id="cases">
+    <a data-view data-case="lot"></a>
+    <a data-view data-case="purpose"></a>
+    <a data-view data-case="pool"></a>
+  </nav>
+  <a id="lang" data-view lang="zh-Hant" href="?lang=zh-Hant">繁體中文</a>
+</header>
+<noscript>JavaScript is needed to compare records. <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/MATCH.md">Read the three cases</a> · 比對紀錄須啟用 JavaScript。<a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/MATCH.md#核對範圍與日期">閱讀案例</a></noscript>
+<main>
+  <p id="invalid" hidden></p>
+  <article id="reader" hidden aria-labelledby="question">
+    <div class="lead">
+      <div class="line">
+        <p id="context" class="label"></p>
+        <button type="button" id="copy">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M10 14l4-4m-5 1l-2 2a4 4 0 1 0 6 6l3-3m-7-7 3-3a4 4 0 1 1 6 6l-2 2"/>
+          </svg><span aria-live="polite"></span>
+        </button>
+      </div>
+      <input id="address" readonly hidden>
+      <h1 id="question"></h1>
+    </div>
+    <nav id="dates"></nav>
+    <section id="brief" aria-labelledby="headline">
+      <div class="panel">
+        <div class="finding" aria-live="polite" aria-atomic="true">
+          <p class="label" id="status"></p>
+          <h2 id="headline"></h2>
+          <p id="why"></p>
+        </div>
+        <div class="contrast">
+          <dl id="pair">
+            <div><dt id="asked"></dt><dd id="expected"></dd></div>
+            <div><dt id="filed"></dt><dd id="actual"></dd></div>
+          </dl>
+          <button type="button" id="inspect"></button>
+        </div>
+      </div>
+      <div id="handoff">
+        <div><strong id="freshness"></strong> <span id="instruction"></span></div>
+        <a data-view id="latest"></a>
+      </div>
+    </section>
+    <section id="tasks" aria-labelledby="tasks-title">
+      <div class="line">
+        <h2 id="tasks-title"></h2>
+        <a data-view id="next"></a>
+      </div>
+      <div id="requests"></div>
+    </section>
+    <section id="evidence" aria-labelledby="evidence-title">
+      <h2 id="evidence-title"></h2>
+      <p class="muted" id="basis"></p>
+      <div id="rows"></div>
+    </section>
+    <section id="files" aria-labelledby="files-title">
+      <h2 id="files-title"></h2>
+      <p class="muted" id="files-note"></p>
+      <div class="file">
+        <details id="input"><summary></summary><pre tabindex="0"></pre></details>
+        <a download></a>
+      </div>
+      <div class="file">
+        <details id="output"><summary></summary><pre tabindex="0"></pre></details>
+        <a download></a>
+      </div>
+      <details id="replay">
+        <summary></summary>
+        <code></code>
+        <p><a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/ROUTE.md"></a></p>
+      </details>
+      <p class="muted" id="limits"></p>
+    </section>
+  </article>
+</main>
+<footer>
+  <a id="trial" href="../trial/"></a>
+  <a id="policy" href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/MATCH.md"></a>
+  <a id="more" href="../reviews/"></a>
+</footer>
+<script id="book" type="application/json">@@DATA@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

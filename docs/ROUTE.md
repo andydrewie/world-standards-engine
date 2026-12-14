@@ -48,6 +48,8 @@ print(result["handoff"], result["blocking"], result["nextStep"][0])
 
 The result starts with `hold-proposal` and `['gross-limit']`. A caller may display the evidence and request review. It must never interpret a successful process exit as permission to act.
 
+[Run the retry example](REPLAY-CONTRACT.md) to compare three responses, repeat one request and test stale input, a late reply and a truncated result. A repeat calculation must never create a second business instruction.
+
 ## What travels across the interface
 
 1. Submit one `decision-request/1`. Include the original `packet` and a calendar `cutoff` such as `2026-12-16`. The engine derives the workflow from the packet. A reviewer chooses the correct workflow, policies, jurisdiction and scope before submitting it.
@@ -76,6 +78,9 @@ The native brief can have a narrower handoff, such as challenging an acquisition
 | `acquisition` | [Customer retention](../cases/diligence/acquisition.json), `wse-diligence/1` | 2026-12-18 | Yes |
 | `bond` | [Liquidity](../cases/diligence/bond.json), `wse-diligence/1` | 2026-12-18 | Yes |
 | `capacity` | [Family board](../cases/capacity/reconsidered.json), `wse-capacity/1` | 2026-12-17 | Rerun at each date |
+| `match` | [Scope and timing](MATCH.md), `wse-scope-match/1` | 2026-12-18 | Rerun at each date |
+
+For `match`, choose the [lot](../cases/match/lot.json), [use of support tickets](../cases/match/purpose.json) or [subsidiary draw](../cases/match/pool.json). Check `native.case` and `native.subject` against the intended action. All three use the same workflow. Supply an independently retained `expectedPacketSha256` to detect a swap. With the full histories, the 14–17 December views route to `reassess` because later evidence exists. The 18 December review can go to a person. After the proposed action date of 21 December, run a new review. [Compare evidence and dates](MATCH.md).
 
 A saved order or decision uses its own last review cutoff. A generic source packet cannot stand in for an advance once it names the WSE advance policy. A lookup-only reference or a review with no supported applicable question cannot pass through as ready. An omitted duty can remain undetected. Use the [specialist Scope 1 workflow](SCOPE.md) for opinions and XBRL. The router currently accepts the listed inputs only.
 
@@ -109,5 +114,7 @@ The Python, CLI and loopback paths replay the same native inputs. Each requires 
 - `seek-evidence` 請依 `open`、`manualSources` 和 `nextStep` 補件或釐清適用範圍。
 - `human-review` 只可將本次審查的問題交給權責人員。簽約、付款、開工與發布均須另行授權。
 - 整合時指定預期流程與來自可信來源的摘要值。若版本、原始資料或流程不符，或服務無回應，請停止並交由人工核對。
+
+[零件批次、客服資料用途與子公司資金](MATCH.md#核對範圍與日期)共用 `match` 流程。請核對 `native.case`、`native.subject` 和事先保管的完整輸入摘要。資料包含新紀錄，或已過預定執行日，均須重審。[測試重送和延遲回覆](REPLAY-CONTRACT.md#重送預付款審查)
 
 本機檔案未加密。只使用經授權的代碼，敏感原件另行保管。公開網頁只有預先計算的模擬案例。這個介面沒有連接銀行，也無權授權付款。

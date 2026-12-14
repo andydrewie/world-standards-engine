@@ -95,13 +95,21 @@ def _dispatch(packet, cutoff, previous):
         _check(previous is None, "cutoff")
         result = capacity.review(packet, cutoff)
         return "capacity", result, result, result["excludedLater"]
+    if schema == "wse-scope-match/1":
+        from . import scope_match
+        _check(previous is None, "cutoff")
+        result = scope_match.review(packet, cutoff)
+        _check(result["case"] == packet["case"] and result["context"] == packet["context"]
+               and result["subject"] == packet["subject"], "packet")
+        _check(set(PERMISSIONS) == result["permissions"].keys(), "packet")
+        return "match", result, result, result["excludedLater"]
     raise RouteError("request")
 
 
 def _step(name, status, native, decision, excluded):
     if excluded:
         return ["Decision owner", "決策負責人"], brief.HISTORICAL
-    if name in HISTORIES.values():
+    if name in HISTORIES.values() or name == "match":
         return native["owner"], native["nextStep"]
     if name in ("acquisition", "bond"):
         owner = ["Deal team", "交易團隊"] if name == "acquisition" else ["Credit team", "信用分析團隊"]
@@ -187,6 +195,8 @@ def _evaluate(request):
     # Do not convert an expired finding or an earlier view into current work.
     historical = bool(excluded) or cutoff > action
     handoff = "reassess" if historical else STEPS[status]
+    if name == "match":
+        _check(native["handoff"] == handoff, "packet")
     if cutoff > action and not excluded:
         owner, step = ["Decision owner", "決策負責人"], ["The action date has passed. Reassess the proposal.", "預定日期已過，請重審提案。"]
     else:

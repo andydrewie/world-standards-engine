@@ -112,7 +112,7 @@ def first_order(page, directory, suffix):
     page.locator("#proposal-remove-1").click()
     expect(page.locator("#add-proposal-leg")).to_be_focused()
     review = submit(page, REVIEW)
-    expect(page.locator("#consent-trace, #prior-consent")).to_have_count(0)
+    expect(page.locator("#consent-trace, #prior-consent, #shift-note, .shift-source")).to_have_count(0)
     case = review["packet"]["case"]
     assert case == dict(identity, commitments=["delivery"], current=config, example=False)
     assert review["packet"]["steps"][0]["input"]["proposal"] == config
@@ -261,6 +261,29 @@ def check_input_output(page, audit, result):
     expect(page.locator("#model-io")).to_contain_text(result["handoff"])
 
 
+def check_handoff(page, key, lang):
+    """The supplier alert is a suggestion. Only the policy's actual tasks belong in JSON."""
+    zh = lang == "zh-Hant"
+    note = page.locator("#shift-note")
+    brief = decode_json(page.locator("#io-json").text_content().encode())
+    owner = brief["owner"][brief["languages"].index(lang)]
+    expect(note.locator("b")).to_have_text([owner + " →", ("供應商主管" if zh else "Supplier lead") + " →"])
+    expect(note.locator(".shift-limit")).to_contain_text("A1 僅能在原核准範圍" if zh else "A1 is a fallback only")
+    expect(note.locator(".shift-limit")).to_contain_text(
+        "不授權投產、安裝或出貨" if zh else "cannot authorize production, installation or shipment")
+    expect(page.locator(".shift-source")).to_contain_text("未附買方回覆原件" if zh else "No original buyer reply")
+    request, alert = {
+        "tested": ("請買方出具" if zh else "Ask the buyer for dated written consent", "暫緩改用 A2" if zh else "hold A2"),
+        "refused": ("保留拒絕紀錄" if zh else "Keep the refusal", "停止改用 A2" if zh else "stop the switch to A2"),
+        "written": ("向買方索取 A2 書面同意原件" if zh else "request the original A2 consent",
+                    "等候內部核准" if zh else "await internal approval"),
+    }[key]
+    expect(note.locator("p").nth(0)).to_contain_text(request)
+    expect(note.locator("p").nth(1)).to_contain_text(alert)
+    assert [task["id"] for task in brief["tasks"]] == ([] if key == "written" else ["consent"])
+    assert brief["permissions"] == {"execute": False, "publish": False}
+
+
 def consent_trail(page, key, lang):
     """Only this branch's dated records belong in the audit, including the A1 mismatch."""
     zh = lang == "zh-Hant"
@@ -270,6 +293,7 @@ def consent_trail(page, key, lang):
         "written": ("yes", "A2", "書面同意改用 A2" if zh else "approved A2 in writing"),
     }[key]
     expect(page.locator("#executive .call .reason")).to_contain_text(reply)
+    check_handoff(page, key, lang)
     page.locator("#inspect-primary").press("Enter")
     expect(page.locator("#audit summary")).to_be_focused()
     panel = page.locator("#consent-trace")
@@ -381,6 +405,7 @@ def share_example(page, url, lang):
         assert brief["permissions"] == {"execute": False, "publish": False}
         expect(page.locator("#answer")).to_have_text(brief["headline"][brief["languages"].index(language)])
         expect(page.locator("#executive time").first).to_have_text(brief["cutoff"])
+        check_handoff(page, key, language)
 
     page.goto(url + "?example=refused&lang=" + lang + "#executive")
     check("refused", lang)
@@ -439,6 +464,8 @@ def exercise(page, origin, offline, lang, output, *, archived_home=False):
     for name, status in EXAMPLES.items():
         page.locator(f"[data-example={name}]").click()
         ready(page, status)
+        if name not in ("tested", "refused", "written"):
+            expect(page.locator("#shift-note, .shift-source, .shift-links")).to_have_count(0)
         report = decode_json(download(page, "#export-result"))
         result = report["history"][-1]
         assert result["digest"] == manifest["scenarios"][name]

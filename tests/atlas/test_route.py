@@ -93,6 +93,40 @@ class RouteContract(unittest.TestCase):
                     packet["checksum"] = "a" * 64
                     self.rejected(req)
 
+    def test_same_rule_different_subject_and_date(self):
+        # An answer can fit the historical data without being suitable for a new referral.
+        for case, gaps in [("lot", ["coa", "buyer"]), ("purpose", ["controller"]),
+                           ("pool", ["balance", "availability"])]:
+            with self.subTest(case=case):
+                full = load(ROOT / f"cases/match/{case}.json")
+                def dated(day):
+                    return dict(version=route.REQUEST, packet=full, cutoff=day,
+                                expectedWorkflow="match", expectedPacketSha256=digest(canonical(full)))
+                first = self.assess(dated("2026-12-14"))
+                self.assertEqual((first["open"], first["handoff"]), (gaps, "reassess"))
+                request = dated("2026-12-16")
+                before = self.assess(request)
+                self.assertEqual((before["status"], before["handoff"]), ("human-review", "reassess"))
+                known = dict(full, records=[r for r in full["records"] if r["recorded"] <= request["cutoff"]])
+                # A different slice requires its own trusted digest.
+                self.rejected(dict(request, packet=known), "digest")
+                replay = self.assess(dict(request, packet=known, expectedPacketSha256=digest(canonical(known))))
+                self.assertEqual(replay["handoff"], "human-review")
+                self.assertEqual(before["native"]["visiblePacketSha256"], replay["packetSha256"])
+                withdrawn = self.assess(dated("2026-12-17"))
+                self.assertEqual((withdrawn["status"], withdrawn["handoff"]), ("investigate", "reassess"))
+                latest = self.assess(dated("2026-12-18"))
+                self.assertEqual(latest["owner"], latest["native"]["owner"])
+                self.assertEqual(latest["nextStep"], latest["native"]["nextStep"])
+                self.assertEqual(latest["handoff"], "human-review")
+                self.assertEqual(latest["native"]["case"], case)
+                self.rejected(dict(request, previous="2026-12-14"), "cutoff")
+                self.rejected(dict(request, expectedWorkflow="capacity"), "workflow")
+                for overrides in (dict(subject={}), dict(case="other"), dict(permissions={}),
+                                  dict(handoff="human-review"), dict(permissions={"execute": True})):
+                    with patch("wse.scope_match.review", return_value=dict(before["native"], **overrides)):
+                        self.rejected(request, "packet")
+
     def test_source_lookup_and_omitted_core_cannot_clear(self):
         items = atlas.catalog()
         context = load(ROOT / "research/atlas/supplier.json")["context"]

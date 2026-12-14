@@ -276,7 +276,12 @@ function story(){
     ["The claim now matches Annex A. Check whether the intended user may rely on the opinion.","聲明範圍已與附錄 A 一致。仍須確認預定使用者能否依據這份意見採取行動。"],
     ["The direct opinion was withdrawn in this simulation. The report assurance does not cover direct verification of this claim.","本次模擬撤回了直接查證意見。報告書確信未涵蓋這筆聲明的直接查證。"]
   ];
-  return `<p class="guide" role="status">${pair(guides[selected-1])}</p>`;
+  const cutoff=packet.versions[selected-1].result.cutoff;
+  const sameDay=packet.versions.length>1 && packet.versions.every(v=>v.result.cutoff===cutoff);
+  const timing=sameDay?t("All versions use the same cutoff. To date a correction, obtain the original notice and its receipt time.",
+    "各版本採用相同的資料截止日。要確認何時得知更正，須查閱原始通知與收件時間。"):"";
+  return `<p class="guide" role="status">${pair(guides[selected-1])}</p>
+    <p class="basis"><strong>${t("Evidence through ","資料截止日 ")}${esc(cutoff)}</strong> ${timing}</p>`;
 }
 function renderResult(active){
   const version=packet.versions[selected-1];

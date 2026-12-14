@@ -85,11 +85,14 @@ def chooser(page, language, local):
             expect(page.locator("#" + key + " code")).to_contain_text("decision.html?profile=" + key)
             no_overflow(page, "Local launch / " + language)
     if not local:
-        expected = {"supply": "../", "scope": "../scope/", "board": "../board/", "prepare": "../prepare/",
+        expected = {"scope": "../scope/", "board": "../board/", "prepare": "../prepare/",
                     "portfolio": "../portfolio/", "replay": "../replay/"}
         for key, path in expected.items():
             expect(page.locator("#" + key + " a.example")).to_have_attribute(
                 "href", path + ("?lang=zh-Hant" if language == "zh-Hant" else ""))
+        suffix = "&lang=zh-Hant" if language == "zh-Hant" else ""
+        expect(page.locator("#supply a.example")).to_have_attribute(
+            "href", "../?example=refused" + suffix + "#executive")
         expect(page.locator("#setup")).to_contain_text("./scripts/review --decision")
         return
     page.locator("#scope .open").press("Enter")

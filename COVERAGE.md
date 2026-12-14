@@ -2,7 +2,7 @@
 
 ## Before committing resources
 
-[The local decision API](docs/ROUTE.md) accepts seven workflows through one versioned request. It replays saved supply and decision histories, selected sources, supplier advances, acquisition and bond assumptions, and a capacity reservation. The [reserve case](docs/CAPACITY.md) evaluates a fictional liquidity floor, minimum order, mandate, restrictions and pilot cap. Preferences compare eligible plans only. These are applications of the existing evaluator. The source directory and registered-rule counts below are unchanged.
+[The local decision API](docs/ROUTE.md) accepts eight workflows through one versioned request. It replays saved supply and decision histories, selected sources, supplier advances, acquisition and bond assumptions, a capacity reservation and a [scope review](docs/MATCH.md). That review tests an exact lot, a permitted data use or available subsidiary cash against a fictional policy. Reviewers still verify the records. The [reserve case](docs/CAPACITY.md) evaluates a fictional liquidity floor, minimum order, mandate, restrictions and pilot cap. Preferences compare eligible plans only. These are applications of the existing evaluator. The source directory and registered-rule counts below are unchanged.
 
 The [advance](docs/standards/advance.md) checks assertions about identity, payment and exposure. It cannot verify an account or clear a transfer. Later assertions and changed transaction snapshots separately trigger a new review. [Coverage limits and test evidence](runs/route/README.md) include the distinction between historical findings and current work.
 

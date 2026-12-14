@@ -42,7 +42,13 @@ World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸
 
 [**供應商改由關係企業收款。**](https://andydrewie.github.io/world-standards-engine/advance/?lang=zh-Hant) 在這個模擬案例中，7 項查核須重做，5 項仍成立。接著預付金額提高，總額超過買方上限。[查看規則](docs/standards/advance.md) · [輸入](cases/route/advance.json) → [結果](runs/route/advance.json)
 
-[**兩家供應商，同一座晶圓廠。**](docs/standards/intent.md) 查出共同依賴。 · [**收款人變更了。**](docs/standards/cross-border.md) 哪一筆佐證要重查？
+**手上的佐證適用於這次提案嗎？** 切換三個模擬案例的日期，看看對方拒絕、補件或撤回同意後，下一步有何不同。
+
+- **品管** · [這份檢驗證明涵蓋即將裝上的零件批次嗎？](https://andydrewie.github.io/world-standards-engine/match/?case=lot&lang=zh-Hant)
+- **資料使用** · [客服廠商能用客戶工單訓練模型嗎？](https://andydrewie.github.io/world-standards-engine/match/?case=purpose&lang=zh-Hant)
+- **財務** · [子公司最遲能在 12 月 21 日動用新臺幣 800 萬元嗎？](https://andydrewie.github.io/world-standards-engine/match/?case=pool&lang=zh-Hant)
+
+[核對規則與紀錄](docs/MATCH.md#核對範圍與日期) · [兩家供應商，共用一座晶圓廠](docs/standards/intent.md) · [跨境付款查核](docs/standards/cross-border.md)
 
 [20 家企業的模擬問題](docs/standards/sectors.md) · [晶圓廠機台](docs/standards/tasks.md#task-factory) · [製程安全](docs/standards/tasks.md#task-process) · [海運](docs/standards/tasks.md#task-maritime) · [航空](docs/standards/tasks.md#task-aviation) · [電信](docs/standards/tasks.md#task-telecom) · [銀行](docs/standards/tasks.md#task-banking) · [食安](docs/standards/tasks.md#task-food)
 
@@ -126,9 +132,11 @@ World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸
   <img width="100%" src="docs/media/decision-io/flow-zh-print.svg" alt="只核准 A1，須再索取佐證。拒絕 A2，暫緩換料。書面同意 A2，可送交人工審查。三種結果都不授權執行。">
 </picture>
 
+**改用 WSE 值得嗎？** 和採購一起[演練買方拒絕換料](https://andydrewie.github.io/world-standards-engine/trial/?lang=zh-Hant)。用同一筆虛構訂單，比較 WSE 和現行清單各要花多少時間登錄、核對和更正。[如何判讀結果](docs/TRIAL.md#一張清單就夠了嗎)
+
 **同一份[決策摘要](docs/EXECUTIVE.md#read-one-decision-at-four-levels)，四種用法**
 
-- **決策主管** · 暫緩換料，沿用已通過資格認定的黏著劑，由客戶主管就新提案重新徵求同意。
+- **決策主管** · 暫緩改用 A2。A1 只限在原核准範圍內使用。提案若有修改，須重新取得同意。
 - **財務** · [成本比較](runs/chain/brief.json)只涵蓋運輸，無法據此推算整筆訂單的利潤。
 - **稽核** · [包裝纖維占比](research/chain/product.md)不計入黏著劑重量，換料仍可能受買方條款約束。核對規範第 6.1 節和訂單。
 - **AI 代理** · 讀取 `changes.revised`，將 `consent` 交給客戶主管。[摘要](runs/chain/brief.json)不授予執行或發布權限。
@@ -216,13 +224,13 @@ cd world-standards-engine
 
 ## 命令列與 JSON
 
-**同一套[本機介面](docs/ROUTE.md#本機決策介面)支援七種審查流程。** 用[這份輸入](cases/route/advance.json)重算供應商預付款。命令列與同源本機 API 會回傳相同的[審查結果](runs/route/advance.json)。
+**同一套[本機介面](docs/ROUTE.md#本機決策介面)支援八種審查流程。** 用[這份輸入](cases/route/advance.json)重算供應商預付款。命令列與同源本機 API 會回傳相同的[審查結果](runs/route/advance.json)。
 
 ~~~sh
 ./scripts/review --route cases/route/advance.json > result.json
 ~~~
 
-先看最外層的 `handoff`。本例超過曝險上限（`gross-limit`），須暫緩提案（`hold-proposal`）。若資料已有後續變更，即使 12 月 14 日當時可送核，重看當天也只會要求重審（`reassess`）。任何結果均不授權付款。[欄位及錯誤格式](docs/decision-route-v1.json)
+先看最外層的 `handoff`。本例超過曝險上限（`gross-limit`），須暫緩提案（`hold-proposal`）。若資料已有後續變更，即使 12 月 14 日當時可送核，重看當天也只會要求重審（`reassess`）。任何結果均不授權付款。[欄位及錯誤格式](docs/decision-route-v1.json) · [測試重送、過期資料與延遲回覆](docs/REPLAY-CONTRACT.md#重送預付款審查)
 
 安裝前可先查閱 [JSON 欄位說明](docs/decision-brief-v1.json)，內容與 `--brief --describe` 的輸出一致。以下指令可重跑[供應訂單測試檔](runs/chain/change.json)，也可換成自己儲存的訂單。
 

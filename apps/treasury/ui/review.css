@@ -214,3 +214,50 @@ legend{font-weight:660;margin-bottom:.7rem}
 #panel pre:focus{outline-offset:1px}
 #outcome.draft{padding-top:.5rem}
 #panel, .stack, .pair, .cols, .card, .hero, .ledger, .delta>* {min-width:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#outcome:focus-visible,#panel:focus-visible{outline:3px solid #0860a1;outline-offset:5px;border-radius:1rem}
+.hero{row-gap:1.25rem}
+.identity{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;justify-content:space-between;border-top:1px solid #51716b;padding-top:1rem;font-size:.92rem;color:#c8e1d9}
+.identity strong{font-weight:630;color:#fffefa;margin-left:.25rem}
+@media(max-width:900px){
+  .identity{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:.86rem;padding-top:.68rem;gap:.7rem}
+  .identity strong{display:block;margin:0}
+}
+@media(max-width:700px){
+  .hero{row-gap:.86rem}
+  .identity{gap:.38rem .78rem}
+  .top>.wrap{min-height:3.35rem}
+  .picker{display:flex;align-items:center;gap:.8rem;margin-top:.64rem}
+  .picker select{min-width:0;flex:1;margin-top:0}
+  #page-head{padding:1rem 0 .87rem}
+  #page-head .eyebrow{font-size:.72rem;margin-bottom:.35rem}
+  .hero .owner{margin-top:.52rem}
+  .ledger .equation{gap:.5rem}
+}
+@media(max-width:365px){
+  .ledger .equation,.equation .sub{font-size:.83rem}
+  .ledger .accent{font-size:.88rem}
+  .hero .lead{line-height:1.36}
+  .picker{display:block}
+  .picker select{margin-top:.19rem}
+}
+@media print{#outcome:focus-visible,#panel:focus-visible{outline:0}}
+#receiver form{margin-top:1rem}
+#receiver~#outcome{margin-top:1.25rem}
+#worklist{scroll-margin-top:1rem}
+#receiver .info p{margin-top:.56rem}
+#outcome:focus-visible{outline-offset:3px}
+.delta{grid-template-columns:minmax(8rem,1.5fr) minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:.78rem}
+.delta strong{margin:0;font-size:1.04rem}
+.delta strong:last-child{text-align:right;color:var(--green)}
+.delta .arrow{line-height:1}
+html:not(.keyboard) #outcome:focus,html:not(.keyboard) #panel:focus{outline:none}
+@media(max-width:700px){
+  .delta{grid-template-columns:1fr auto 1fr;gap:.28rem .75rem;padding-block:.8rem}
+  .delta>.sub{grid-column:1/-1}
+  .action{align-items:stretch}
+}
+@media(max-width:365px){
+  .delta strong{font-size:1rem}
+  .action button{padding-inline:.5rem}
+}

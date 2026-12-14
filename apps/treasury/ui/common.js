@@ -1,0 +1,26 @@
+'use strict';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, c =>
+  ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+let locale = new URLSearchParams(location.search).get('lang') === 'zh-Hant' ? 1 : 0;
+const t = (a,b) => locale ? b : a;
+const tr = (words) => esc(words[locale]);
+const routes = {
+  'hold-proposal':['Hold the advance','暫緩預付'],
+  'seek-evidence':['Get more evidence','補齊佐證'],
+  'human-review':['Refer for review','送交權責人員審查'],
+  reassess:['Reassess the file','重新審查檔案']
+};
+const reasons = {
+  'later-in-file':['Later records exist.','檔案另有較晚的紀錄。'],
+  'later-buyer-review':['A newer buyer review exists.','另有較新的買方審查。'],
+  'past-action':['The payment date has passed.','已過預定付款日。'],
+  'register-unknown':['The current revision is unknown.','未確認最新版本。'],
+  'register-newer':['The register lists a newer revision.','登錄簿顯示另有新版。'],
+  'file-mismatch':['The file differs from the registered copy.','檔案與登錄版本不符。']
+};
+function iso(value) {
+  return new Intl.DateTimeFormat(t('en-GB','zh-TW'),{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}).format(new Date(value+'T00:00:00Z'));
+}
+document.addEventListener('keydown',()=>document.documentElement.classList.add('keyboard'));
+document.addEventListener('pointerdown',()=>document.documentElement.classList.remove('keyboard'));

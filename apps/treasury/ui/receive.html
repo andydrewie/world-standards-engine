@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/mark.svg">
+<title>Check a saved review · WSE</title>
+<link rel="stylesheet" href="review.css">
+<script src="common.js" defer></script>
+<script src="receive.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#check-form">Skip to result · 跳至結果</a>
+<header class="top">
+  <div class="wrap row">
+    <a id="home" href="/reviews/" aria-label="World Standards Engine">
+      <svg aria-hidden="true" width="36" height="28" viewBox="0 0 44 32"><path d="M3 4 13 27 22 14 31 27 41 4" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="m22 14 9 13L41 4" fill="none" stroke="#c79046" stroke-width="5" stroke-linejoin="round"/></svg>
+      <span class="brand">World Standards Engine</span><span class="short">WSE</span>
+    </a>
+    <div class="row tight"><span id="private"></span><button id="language" type="button">繁體中文</button></div>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <div id="receiver"></div>
+  <div role="status" id="loading" hidden></div>
+  <div id="error" tabindex="-1" role="alert" hidden></div>
+  <section id="outcome" tabindex="-1" hidden></section>
+</main>
+<footer class="wrap" id="footer"></footer>
+<noscript>Enable JavaScript for the local editor. You can also run python -m wse.treasury_recheck. 本機編輯器需要 JavaScript，亦可改用命令列。</noscript>
+</body></html>

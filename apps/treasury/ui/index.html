@@ -7,6 +7,7 @@
 <link rel="icon" href="/mark.svg">
 <title>Supplier advance · WSE</title>
 <link rel="stylesheet" href="review.css">
+<script src="common.js" defer></script>
 <script src="review.js" defer></script>
 </head>
 <body>
@@ -22,7 +23,8 @@
 </header>
 <main class="wrap" id="main">
   <div id="page-head"></div>
-  <div id="loading" role="status">Opening the fictional review…　正在開啟模擬審查…</div>
+  <div id="notice" role="status" aria-live="polite" class="sr-only"></div>
+  <div id="loading" tabindex="-1" role="status">Opening the fictional review…　正在開啟模擬審查…</div>
   <div role="alert" id="error" tabindex="-1" hidden></div>
   <div id="work" hidden>
     <section id="outcome" tabindex="-1"></section>

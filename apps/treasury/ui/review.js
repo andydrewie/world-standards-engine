@@ -1,13 +1,7 @@
 // Everything financial and every disposition comes from the local service.
 // A tab is a temporary simulation. No persistence, third-party scripts or telemetry.
 'use strict';
-const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s).replace(/[&<>"']/g, c =>
-  ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
-let locale = new URLSearchParams(location.search).get('lang') === 'zh-Hant' ? 1 : 0;
-let model, tab = 'overview', scenario = 'limit', busy = false, dirty = false;
-const t = (a,b) => locale ? b : a;
-const tr = (words) => esc(words[locale]);
+let model, anchor, tab = 'overview', scenario = 'limit', busy = false, dirty = false;
 const samples = {
   initial:['Original request','原始申請'],
   change:['Payee changed','變更收款人'],
@@ -18,20 +12,6 @@ const samples = {
 };
 const tabs = {overview:['Summary','摘要'], terms:['Terms','條件'], checks:['Checks','查核'],
               history:['History','沿革'], files:['Files','檔案']};
-const routes = {
-  'hold-proposal':['Hold the advance','暫緩預付'],
-  'seek-evidence':['Get more evidence','補齊佐證'],
-  'human-review':['Refer for review','送交權責人員審查'],
-  reassess:['Reassess the file','重新審查檔案']
-};
-const reasons = {
-  'later-in-file':['Later records exist.','檔案另有較晚的紀錄。'],
-  'later-buyer-review':['A newer buyer review exists.','另有較新的買方審查。'],
-  'past-action':['The payment date has passed.','已過預定付款日。'],
-  'register-unknown':['The current revision is unknown.','未確認最新版本。'],
-  'register-newer':['The register lists a newer revision.','登錄簿顯示另有新版。'],
-  'file-mismatch':['The file differs from the registered copy.','檔案與登錄版本不符。']
-};
 const terms = {
   advanceMinor:['Proposed advance','本次預付'], existingMinor:['Outstanding','未結清金額'],
   limitMinor:['Gross limit','總額上限'], claimedGuaranteeMinor:['Claimed guarantee','申報擔保金額']
@@ -67,9 +47,6 @@ function amount(v, editable=false){
   const decimals = tail===0n ? '' : '.'+String(tail).padStart(2,'0');
   return editable ? String(d)+decimals : '$'+d.toLocaleString('en-US')+decimals;
 }
-function iso(value) {
-  return new Intl.DateTimeFormat(t('en-GB','zh-TW'),{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}).format(new Date(value+'T00:00:00Z'));
-}
 function symbol(state){
   const mark = {block:'M7 12h10',open:'M12 6v7m0 4v.5',supported:'M7 12l3 3 7-7',history:'M12 6v6l4 2'}[state];
   return `<svg aria-hidden="true" class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="${mark}"/></svg>`;
@@ -89,14 +66,15 @@ function meter(x){
 }
 function hero(r) {
   const x = r.exposure;
+  const current = r.base.native.context.advances.at(-1);
   const state={'hold-proposal':'block','seek-evidence':'open','human-review':'supported',reassess:'history'}[r.handoff];
   const qualifier = x.grossMinor==null?t('At least ','至少 '):'';
   const label = x.limitStatus==='exceeded' ?
     qualifier+amount(x.minimumExcessMinor)+t(' over limit',' 超出上限') :
     x.limitStatus==='within' ? t('Within limit','未超過上限') : t('Limit check open','上限待確認');
   const flag = r.historicalOnly?t('History only','僅供追溯'):t('As of','審查截至');
-  const counted = x.claimedGuaranteeMinor==null?t('This policy gives no credit for a guarantee.','本政策不以擔保抵減曝險。'):
-    t(`The ${amount(x.claimedGuaranteeMinor)} guarantee counts for ${amount(x.guaranteeCreditedMinor)} toward this limit.`,
+  const counted = !x.claimedGuaranteeMinor?t('This policy counts the full exposure.','本政策以總曝險計入。'):
+    t(`The claimed ${amount(x.claimedGuaranteeMinor)} guarantee reduces this total by ${amount(x.guaranteeCreditedMinor)}.`,
       `申報擔保 ${amount(x.claimedGuaranteeMinor)}，依本政策可抵減 ${amount(x.guaranteeCreditedMinor)}。`);
   return `<div class="hero" data-state="${r.handoff}">
     <div><div class="flag">${symbol(state)}${flag} ${iso(r.cutoff)}</div>
@@ -104,17 +82,39 @@ function hero(r) {
     <p class="owner">${t('Next owner','接手人')} · <strong>${tr(r.owner)}</strong></p></div>
     <div class="ledger"><div class="upper"><div><div class="sub">${t('Gross exposure','總曝險')} · USD</div>
     <b class="big">${qualifier}${amount(x.grossMinor??x.lowerBoundMinor)}</b></div><span class="accent">${label}</span></div>
-    ${meter(x)}<div class="equation">${['existingMinor','advanceMinor','limitMinor'].map(k=>`<div><span class="sub">${tr(terms[k])}</span><b>${amount(x[k])}</b></div>`).join('')}</div>
-    <div class="tally">${counted}</div></div></div>`;
+    ${meter(x)}<div class="equation">${['existingMinor','advanceMinor','limitMinor'].map(k=>`<div><span class="sub">${k==='advanceMinor'?t('Proposed','本次預付'):k==='limitMinor'?t('Limit','上限'):tr(terms[k])}</span><b>${amount(x[k])}</b></div>`).join('')}</div>
+    <div class="tally">${counted}</div></div>
+    <div class="identity">
+    <div>${t('Payee','收款人')} <strong>${esc(current.beneficiaryId)}</strong></div>
+    <div>${t('Account','帳戶')} <strong>${esc(current.accountToken)}</strong></div>
+    <div>${t('Instruction','指示')} <strong>${esc(current.instructionRef)}</strong></div>
+    <div>${t('Due','付款日')} <strong>${iso(r.actionDate)}</strong></div></div></div>`;
 }
 
+function worklist(r){
+  const tasks=r.followUp.matters;
+  if(!tasks.length)return '';
+  return `<section class="card" id="worklist">
+      <h3>${r.historicalOnly?t('Earlier follow-ups','當時待辦事項'):t('Who follows up','後續分工')} · ${tasks.length}</h3>
+      <p class="sub">${t('Ask once about related records. Resolve each finding separately.','相關佐證可一併索取，每項判斷仍須分別處理。')}</p>
+      <div class="details-list">${tasks.map(m=>`<details><summary><span>${tr(m.owner)}<br><small>
+         ${m.reasons.map(k=>factsLabel(r,k.id)).join(' · ')}</small></span></summary>
+         <div><p>${tr(m.request)}</p>${m.reasons.map(item=>`<div class="branch">
+          ${badge(item.state)} ${factsLabel(r,item.id)}
+          <p class="note">${esc(item.clause)}</p>
+          ${r.checks.some(v=>v.id===item.id)||r.base.native.findings.some(v=>v.ruleId===item.id)?
+            btn('find-'+item.id,t('Inspect records →','查閱紀錄 →'),'plain'):''}
+         </div>`).join('')}</div>
+      </details>`).join('')}</div>
+    </section>`;
+}
 function caseFacts(r){
   const a=r.base.native.context.advances, latest=a.at(-1);
-  const fields={supplierId:['Supplier','供應商'],beneficiaryId:['Payee','收款人'],
-    accountToken:['Account token','帳戶代碼'],instructionRef:['Instruction','付款指示']};
-  return `<div class="card"><h3>${t('Payment instruction','付款指示')}</h3>${dataList([
+  const fields={supplierId:['Supplier','供應商'],providerId:['Payment provider','支付服務商'],
+    contractRef:['Contract','合約'],marketsRef:['Trade route','交易路徑']};
+  return `<div class="card"><h3>${t('Order details','訂單資料')}</h3>${dataList([
     ...Object.entries(fields).map(([k,label])=>[tr(label),esc(latest[k])]),
-    [t('Payment date','預定付款日'),iso(r.actionDate)]])}</div>`;
+    [t('Terms recorded','條件登錄日'),iso(latest.recordedOn)]])}</div>`;
 }
 function factsLabel(r,id){
   const other=r.checks.find(x=>x.id===id);
@@ -134,7 +134,7 @@ function summaryCount(r){
   const summaries = [ [t('Original advance checks','原預付條件'), core.map(x=>reviewState(r,x))],
     [t('Buyer checks','買方查核'), supplementary.map(x=>x.state)] ];
   return summaries.map(([label,counts])=>`<section class="card"><h3>${label} · ${counts.length}</h3>
-    <div class="counter">${['supported','open','block'].map(k=>
+    <div class="counter">${['supported','open','block'].filter(k=>k!=='block'||counts.includes('block')).map(k=>
       `<div class="${k}"><strong>${counts.filter(v=>v===k).length}</strong><span>${tr(stateNames[k])}</span></div>`).join('')}</div>
     </section>`).join('');
 }
@@ -143,8 +143,9 @@ function changed(r,c) {
   const latest = snapshots.at(-1), older = snapshots.at(-2);
   const rows=[];
   function delta(label,oldVal,newVal){
-    if(oldVal!==newVal) rows.push(`<div class="delta"><div><span class="sub">${label}</span><strong>${esc(oldVal)}</strong></div>
-        <span class="arrow" aria-hidden="true">→</span><div><span class="sub">${t('Revised','本次')}</span><strong>${esc(newVal)}</strong></div></div>`);
+    if(oldVal!==newVal) rows.push(`<div class="delta"><span class="sub">${label}</span>
+        <strong><span class="sr-only">${t('Prior','原值')} </span>${esc(oldVal)}</strong><span class="arrow" aria-hidden="true">→</span>
+        <strong><span class="sr-only">${t('Revised','本次')} </span>${esc(newVal)}</strong></div>`);
   }
   if (older && latest.recordedOn===r.cutoff) {
     for (const [k,label] of Object.entries({beneficiaryId:['Payee','收款人'],accountToken:['Account','帳戶'],
@@ -165,9 +166,13 @@ function overview(r){
   const holds=r.blocking.map(id=>{
     const x=r.checks.find(v=>v.id===id);
     const native=r.base.native.findings.find(v=>v.ruleId===id);
-    let message=x ? tr(x.reason) : native ? tr(native.question) :
+    const disagreement=native?.evidenceReview.fit==='conflict';
+    let message=x ? tr(x.reason) : native ? (disagreement ?
+      t('Two records disagree. Reconcile the original opinions before resubmission.','兩筆紀錄不一致。請核對原始意見再重新送審。'):
+      t('The records include an adverse finding.','紀錄包含不利判斷。')) :
       t('The gross test counts the full advance and all outstanding advances.','額度查核包含本次及所有未結清的預付款。');
-    return `<li><b>${factsLabel(r,id)}</b><p>${message}</p></li>`;
+    return `<li><b>${factsLabel(r,id)}</b><p>${message}</p>
+      ${(x||native)?btn('find-'+id,t('Inspect records →','查閱紀錄 →'),'plain'):''}</li>`;
   }).join('');
   let explanation;
   if (r.historicalOnly){
@@ -176,24 +181,26 @@ function overview(r){
       ${t('Check the current revision with the file owner.','請向檔案負責人核對最新版本。')}</p>
       ${go('history',t('Check history','核對沿革'))}</div>`;
   }else explanation='';
-  const followUp = r.open.length || r.manualSources.length ?
+  const followUp = r.historicalOnly ? '' : r.open.length || r.manualSources.length ?
     `<section class="card"><h3>${t('Still to resolve','尚待釐清')} · ${r.open.length + r.manualSources.length}</h3>
       <p class="sub">${r.open.slice(0,3).map(id=>factsLabel(r,id)).join(t(', ','、'))}${r.open.length>3?'…':''}</p>
       ${extra.length?`<p>${tr(extra[0].owner)} · ${tr(extra[0].nextStep)}</p>`:''}
-      <div class="action">${go('checks',t('Inspect evidence','檢視佐證'))}</div></section>`:
-    `<div class="info"><h3>${t('Separate authorization required','須另行授權')}</h3><p>${t('Only an authorized person can decide whether to proceed. No payment instruction has been sent.','須由權責人員決定是否繼續。系統未送出付款指示。')}</p></div>`;
-  const delta=c?`<p>${t(`Of the original checks, ${core('retained').length} stayed supported and ${core('reopened').length} reopened.`,
+      <div class="action">${go('checks',t('Evidence','檢視佐證'))}
+      ${btn('tasks',t('Follow-ups','查看分工')+' · '+r.followUp.matters.length)}</div></section>`:
+    r.handoff!=='human-review'?'':`<div class="info"><h3>${t('Separate authorization required','須另行授權')}</h3><p>${t('Only an authorized person can decide whether to proceed. No payment instruction has been sent.','須由權責人員決定是否繼續。系統未送出付款指示。')}</p></div>`;
+  const delta=c?`<p>${t(`${core('retained').length} original checks stayed supported. ${core('reopened').length} reopened.`,
      `原預付條件中，${core('retained').length} 項仍有佐證，${core('reopened').length} 項須重查。`)}
+     ${core('alreadyOpen').length?t(`${core('alreadyOpen').length} were already open.`,`另有 ${core('alreadyOpen').length} 項原已待查。`):''}
      ${core('restored').length?t(`${core('restored').length} regained support.`,`另有 ${core('restored').length} 項重新取得佐證。`):''}</p>
      ${core('reopened').length?`<p class="note">${core('reopened').map(titleFor).join(t(' · ','、'))}</p>`:''}
      ${c.clearedBlocks.length?`<p>${t('No longer blocking','已解除的阻礙')} · ${c.clearedBlocks.map(id=>factsLabel(r,id)).join(' · ')}</p>`:''}`:
     `<p>${t('This is the first recorded version of the request.','這是本次申請的第一筆版本。')}</p>`;
   return `${explanation}<div class="cols"><div class="stack">
     <section class="card"><h2>${c?t('What changed','變更摘要'):t('First review','首次審查')}</h2>
-    ${changes}<div class="reading">${delta}</div>
+    ${c?`<p class="sub">${iso(c.beforeCutoff)} → ${iso(r.cutoff)}</p>`:''}${changes}<div class="reading">${delta}</div>
     <div class="action">${model.form?go('terms',t('Compare terms','比較條件'),'primary'):go('history',t('Review dates','核對日期'),'primary')}
     ${go('checks',t('All checks','全部查核'))}</div></section>
-    ${holds?`<section class="card"><h3>${t('Mandatory holds','必須暫緩的原因')} · ${r.blocking.length}</h3><ul class="todo">${holds}</ul></section>`:''}
+    ${holds?`<section class="card"><h3>${r.historicalOnly?t('Holds at this cutoff','當時須暫緩'):t('Mandatory holds','必須暫緩的原因')} · ${r.blocking.length}</h3><ul class="todo">${holds}</ul></section>`:''}
     ${followUp}
   </div><aside class="stack">${caseFacts(r)}${summaryCount(r)}
     <p class="note">${t('Counts describe evidence. The gross limit is a separate test. One mandatory hold stops referral.','件數反映佐證狀況。總額上限另計，任一必須暫緩的原因都會阻止送審。')}</p>
@@ -236,7 +243,7 @@ function recordLane(lane,title) {
 function evidenceRow(r,f){
   const state=reviewState(r,f);
   const name=f.sourceId==='wse-advance'?titleFor(f.ruleId):esc(f.locator);
-  return `<details><summary><span>${name}</span>${state==='excluded'?t('Outside scope','範圍外'):badge(state)}</summary><div>
+  return `<details data-id="${esc(f.ruleId)}"><summary><span>${name}</span>${state==='excluded'?t('Outside scope','範圍外'):badge(state)}</summary><div>
     <p class="note">${esc(f.interpretationId)} · ${esc(f.locator)}</p>
     <p>${tr(f.question)}</p>
     ${recordLane(f.scopeReview,t('Applies here','適用性'))}
@@ -257,7 +264,7 @@ function partyRow(c,dossier) {
       }
     }
   }
-  return `<details><summary><span>${tr(c.title)}</span>${badge(c.state)}</summary><div>
+  return `<details data-id="${esc(c.id)}"><summary><span>${tr(c.title)}</span>${badge(c.state)}</summary><div>
     <p class="note">${esc(c.clause)} · ${tr(c.owner)}</p><p>${tr(c.reason)}</p>
     ${c.state==='supported'?'':`<p><strong>${t('Next','下一步')}</strong> · ${tr(c.nextStep)}</p>`}
     ${sources.length?`<h3>${t('Records examined','已查閱紀錄')} · ${sources.length}</h3>${sources.join('')}`:''}
@@ -312,6 +319,7 @@ function checksView(r){
     </div><div class="stack">
     ${r.manualSources.length?`<section class="card"><h3>${t('Manual review required','須人工審查')}</h3><p>${r.manualSources.map(esc).join(' · ')}</p></section>`:''}
     ${model.form?formNote(core)+formControls():noEdits(r)}
+    ${worklist(r)}
     <section class="card"><h3>${t('About these checks','查核範圍')}</h3>
     <p>${t('A fictional order and buyer policy define the checks. The review uses statements in the supplied file. It cannot verify the account, screen live lists or settle a legal question.','查核範圍由模擬訂單及買方政策界定。審查依據檔案中的陳述，無法驗證帳戶、查詢即時名單或判定法律效力。')}</p>
     <p class="note">${t('The gross exposure limit is checked separately.','總曝險上限另行查核。')}</p></section>
@@ -321,8 +329,7 @@ function checksView(r){
 const registry = {matched:['Matches','相符'],newer:['Newer file exists','另有新版'],unknown:states.unknown};
 const previousViews = [];
 function viewDays(){
-  const dates = new Set([...model.days,...previousViews.filter(v=>v.result.fileSha256===model.result.fileSha256).map(v=>v.result.cutoff)]);
-  return [...dates].sort();
+  return anchor.days;
 }
 function historyView(r) {
   const a = r.base.native.context.advances;
@@ -340,9 +347,12 @@ function historyView(r) {
        <p>${esc(v.reviewer)} · ${esc(v.reason)}</p><code>${v.sha256}</code></div></details>`).join('')||tr(states.unknown)}
     </section></div><aside class="card">
     <h3>${t('File register','檔案登錄簿')}</h3><p>${t('Simulate what the file owner reports. A match here is a claim. WSE has no live register connection.','模擬檔案負責人所提供的狀態。相符僅代表所填陳述，WSE 未連線至真實登錄簿。')}</p>
-    <form id="register-form"><fieldset><label>${t('Reported revision','通報的版本狀態')}<select name="state">
-    ${Object.entries(registry).map(([v,k])=>option(v,tr(k),v===reg.state)).join('')}</select></label></fieldset>
-    <div class="action"><button class="primary">${t('Check revision','核對版本')}</button></div></form>
+    ${reg.state==='matched' && model.result.cutoff===anchor.result.cutoff ?
+      `<form id="register-form"><fieldset><label>${t('Reported revision','通報的版本狀態')}<select name="state" required>
+    <option value="" selected disabled>${t('Report a change…','回報變更…')}</option>
+    ${Object.entries(registry).filter(([v])=>v!=='matched').map(([v,k])=>option(v,tr(k),false)).join('')}</select></label></fieldset>
+    <div class="action"><button class="primary">${t('Flag this file','標記此檔案')}</button></div></form>` :
+       `<p class="info">${t('Recorded state','登錄狀態')} · ${tr(registry[reg.state])}</p>`}
     <p class="note">${t('File digest','檔案摘要值')} · SHA-256</p><code class="hash">${r.fileSha256}</code></aside></div>`;
 }
 function filesView(r){
@@ -354,11 +364,15 @@ function filesView(r){
     ${[['input',t('Request','輸入'),r.requestSha256],['result',t('Result','結果'),r.digest]].map(([key,label,hash])=>`<div class="reading"><p class="sub">${label} · SHA-256</p><code class="hash">${hash}</code>
     <details><summary><span>${t('Inspect','檢視')} · ${label}</span></summary><pre tabindex="0" dir="ltr">${esc(JSON.stringify(model[key],null,2))}</pre></details></div>`).join('')}
     <p class="note">${t('Digests identify canonical content. Keep the trusted request separately.','摘要值用於辨識標準化內容，請另存可信的原始輸入。')}</p></section></div>
-    <aside class="card"><h3>${t('Open a fictional request','開啟模擬輸入檔')}</h3>
+    <aside class="stack"><section class="card">
+      <h3>${t('Taking over a review?','要接手審查嗎？')}</h3>
+      <p>${t('Compare a trusted request and saved result with a dated file statement in a separate tab.','請在另一分頁以可信輸入、已儲存的結果及當日登錄證明進行比對。')}</p>
+      <p><a id="receiver-link" href="${t('receive.html','receive.html?lang=zh-Hant')}" target="_blank" rel="noopener noreferrer">${t('Check a saved review','核對保存的審查')} ↗</a></p></section>
+    <section class="card"><h3>${t('Open a fictional request','開啟模擬輸入檔')}</h3>
     <p>${t('Only use fictional treasury-request/1 records. The local server reads the file in memory. Opening a file replaces this exercise.','僅使用虛構的 treasury-request/1 資料。本機伺服器在記憶體中讀取檔案。開啟檔案將取代本次模擬。')}</p>
     <form id="open-form"><fieldset><label>${t('Request JSON · up to 2 MiB','輸入 JSON · 上限 2 MiB')}<input type="file" accept=".json,application/json" name="file" required></label></fieldset>
       <div class="action"><button class="primary">${t('Open and check','開啟並查核')}</button></div></form>
-    </aside></div>`;
+    </section></aside></div>`;
 }
 
 let modified = false;
@@ -387,21 +401,29 @@ function drawPanel(){
   const html={overview,terms:editTerms,checks:checksView,history:historyView,files:filesView}[tab](r);
   $('panel').innerHTML=`<div id="pending" class="info warning" role="status" hidden>${t('Unsaved changes. The last review no longer describes this draft. Submit or discard edits.','尚有未儲存的變更。上次結果不適用於草稿。請送出或捨棄變更。')}
   ${btn('discard',t('Discard edits','捨棄變更'))}</div>${html}
-  ${previousViews.length?`<div class="action">${btn('undo',t('Return to preceding view','返回前一個檢視'))}
-    ${scenario!=='file'?btn('restart',t('Restart scenario','重設案例'),'plain'):''}</div>`:''}`;
+  ${modified?`<div class="action">${previousViews.length && !r.historicalOnly?
+     btn('undo',t('Compare from the earlier terms','回原條件另做試算')):''}
+    ${scenario!=='file'?btn('restart',t('Restart fictional scenario','重設本模擬案例'),'plain'):''}</div>`:''}`;
   $('panel').ariaLabel=tr(tabs[tab]);
 }
 function draw(){
   shell(); drawHead();
   $('outcome').classList.remove('draft');
   $('outcome').innerHTML=hero(model.result);
+  $('outcome').setAttribute('aria-label',tr(routes[model.result.handoff])+' · '+iso(model.result.cutoff));
+  $('notice').textContent=tr(routes[model.result.handoff])+' · '+iso(model.result.cutoff)+' · '+tr(model.result.owner);
   $('outcome').hidden=false;
   drawPanel();
   $('work').hidden=false;
   dirty=false;
 }
 function failure(message){
-  $('error').innerHTML=`<b>${t('No new result.','未產生新結果。')}</b> ${esc(message)} ${btn('dismiss',model?t('Return to review','返回審查'):t('Retry','重試'))}`;
+  // No stale instructions or exports while an import or review is unresolved.
+  if($('open-form'))$('open-form').reset();
+  $('work').hidden=true;
+  $('page-head').inert=true;
+  $('language').disabled=true;
+  $('error').innerHTML=`<b>${t('No new result.','未產生新結果。')}</b> ${esc(message)} ${btn('dismiss',model?(dirty?t('Return to draft','返回草稿'):t('Return to prior result','返回上次結果')):t('Retry','重試'))}`;
   $('error').hidden=false;
   $('error').focus();
 }
@@ -418,13 +440,15 @@ async function run(op,fields) {
   $('error').hidden=true;
   $('loading').textContent=t('Checking the dated evidence…','正在核對具日期的佐證…');
   $('loading').hidden=false;
+  $('loading').focus({preventScroll:true});
   $('work').inert=true; $('work').hidden=true;
   $('page-head').inert=true;
   $('language').disabled=true;
   try {
     const opening=op==='open'||op==='restore';
+    const base=op==='view'?anchor:model;
     const req=op==='start'?{op,example:fields}:
-      opening?null:{op,fields,digest:model.result.digest,input:model.input};
+      opening?null:{op,fields,digest:base.result.digest,input:base.input};
     // File bytes go unparsed to the same strict decoder as the CLI (including duplicate keys).
     const resp=await fetch(opening?'/api/treasury-open':'/api/treasury-lab',{
       method:'POST',headers:{'Content-Type':'application/json'},body:opening?fields:JSON.stringify(req),
@@ -439,24 +463,34 @@ async function run(op,fields) {
     if(r?.version!=='treasury-result/1'||!Object.hasOwn(routes,r.handoff)||
       ['publish','approve','execute'].some(k=>r.permissions[k]!==false)) throw Error();
     if(op==='restore'){
-      previousViews.pop();modified=previousViews.length>0;
+      const saved=previousViews.pop();
+      modified=saved.modified;
     }else if(op==='start'||opening){
       previousViews.length=0;
       scenario=opening?'file':fields; modified=false;
     }else{
-      previousViews.push(model);
-      if(previousViews.length>16)previousViews.shift();
+      if(op==='terms'){
+        previousViews.push({input:model.input,modified});
+        if(previousViews.length>16)previousViews.shift();
+      }else if(op!=='view'){
+        // A register warning or evidence revision cannot be reversed by history navigation.
+        previousViews.length=0;
+      }
       if(op!=='view')modified=true;
     }
+    if(op!=='view')anchor=received;
     model=received; tab=op==='view'||op==='register'?'history':'overview';
-    draw();showReview();
+    draw();
+    $('work').inert=false;
+    showReview();
   }catch {
     if(model && $('sample'))$('sample').value=scenario;
     failure(t('The local review could not be completed. Check the server and retry.','本機審查未完成。請檢查伺服器後重試。'));
   }finally{
-    $('language').disabled=false;
-    $('work').inert=false; $('work').hidden=!model;
-    $('page-head').inert=false;
+    const failed=!$('error').hidden;
+    $('language').disabled=failed;
+    $('work').inert=false; $('work').hidden=failed||!model;
+    $('page-head').inert=failed;
     $('loading').hidden=true;
     busy=false;
   }
@@ -484,6 +518,8 @@ function markDirty(event){
   $('pending').hidden=false;
   // Keep the layout stable while editing and hide stale action instructions.
   $('outcome').classList.add('draft');
+  $('outcome').removeAttribute('aria-label');
+  $('notice').textContent=t('Draft. Review again.','草稿，請重新查核。');
   $('outcome').innerHTML=`<div class="info warning">${t('Draft · Run the review before relying on a result.','草稿 · 請先重新查核再檢視結果。')}</div>`;
   for(const other of document.querySelectorAll('#panel form')) if(other!==f)other.inert=true;
   if(event.target.name==='evidence'){
@@ -541,7 +577,12 @@ document.addEventListener('click',event=>{
   const action=button.dataset.do;
   if(action==='dismiss'){
     $('error').hidden=true;
-    if(model)$('panel').focus();else run('start',scenario);
+    $('language').disabled=false;
+    $('page-head').inert=false;
+    if(model){
+      $('work').hidden=false;
+      if(dirty)$('panel').focus();else showReview();
+    }else run('start',scenario);
     return;
   }
   if(!model)return;
@@ -565,6 +606,13 @@ document.addEventListener('click',event=>{
     if($('views').getBoundingClientRect().bottom>innerHeight*.8 || $('views').getBoundingClientRect().top<0)$('views').scrollIntoView();
   }else if(action.startsWith('branch-')){
     run('terms',model.alternatives.find(a=>a.id===action.slice(7)).fields);
+  }else if(action==='tasks'){
+    tab='checks';drawPanel();
+    const row=$('worklist');row.querySelector('summary').focus();row.scrollIntoView();
+  }else if(action.startsWith('find-')){
+    tab='checks';drawPanel();
+    const row=document.querySelector('[data-id="'+CSS.escape(action.slice(5))+'"]');
+    row.open=true;row.querySelector('summary').focus();row.scrollIntoView();
   }else if(action.startsWith('note-')){
     $('record-note').open=true;
     const field=$('note-form').elements.key;
@@ -577,9 +625,12 @@ document.addEventListener('click',event=>{
     tab=before;drawPanel();
   }else if(action==='undo'){
     const last=previousViews.at(-1);
-    run('restore',JSON.stringify(last.input));
+    if(last && !model.result.historicalOnly && window.confirm(t(
+       'Set this alternative aside and run a new simulation from the earlier terms? Save both files first if needed.',
+       '要捨棄此試算並依原條件另做模擬嗎？如需保留本次結果，請先保存兩份檔案。')))run('restore',JSON.stringify(last.input));
   }else if(action==='restart'){
-    run('start',scenario);
+    if(window.confirm(t('Start the original exercise again? This replaces all simulated changes.',
+       '要重新開始原始案例嗎？這將取代所有模擬的變更。')))run('start',scenario);
   }
 });
 shell();

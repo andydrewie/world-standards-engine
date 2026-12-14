@@ -54,6 +54,10 @@ def main():
         require('(prefers-reduced-motion: reduce)' in before and
                 'media/before/posters/landscape.jpg' in before and
                 (ROOT.parent/'before/posters/landscape.jpg').is_file(), f"Missing poster {name}")
+        media = '(max-width: 560px) and (orientation: portrait) and (pointer: coarse) and (hover: none)'
+        require(f'<source media="{media}" srcset="media/sign/previews/portrait-{dub}.webp">' in before
+                and f'<img width="100%" src="media/sign/previews/landscape-{dub}.webp"' in before,
+                f"Keep landscape as the fallback and restrict portrait to upright touch devices in {name}")
         for shape in ("portrait", "landscape"):
             stem = shape + "-" + dub
             path = ROOT/"previews"/(stem+".webp")

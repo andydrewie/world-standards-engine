@@ -7,7 +7,7 @@ World Standards Engine evaluates business proposals against selected laws, stand
 <a href="https://andydrewie.github.io/world-standards-engine/before/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="media/before/posters/landscape.jpg">
-    <source media="(max-width: 560px) and (orientation: portrait)" srcset="media/sign/previews/portrait-en.webp">
+    <source media="(max-width: 560px) and (orientation: portrait) and (pointer: coarse) and (hover: none)" srcset="media/sign/previews/portrait-en.webp">
     <img width="100%" src="media/sign/previews/landscape-en.webp" alt="Before You Say Yes. A director pauses over a budget when the buyer’s approval covers a different revision. Play the film with sound.">
   </picture>
 </a>

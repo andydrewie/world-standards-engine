@@ -7,7 +7,7 @@ World Standards Engine 依選定的法規、標準、合約與內規審查企業
 <a href="https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="media/before/posters/landscape.jpg">
-    <source media="(max-width: 560px) and (orientation: portrait)" srcset="media/sign/previews/portrait-cmn-zh-Hant.webp">
+    <source media="(max-width: 560px) and (orientation: portrait) and (pointer: coarse) and (hover: none)" srcset="media/sign/previews/portrait-cmn-zh-Hant.webp">
     <img width="100%" src="media/sign/previews/landscape-cmn-zh-Hant.webp" alt="《在你答應之前》客戶同意的製程版本與提案不同，主管在預算書前停筆。點選播放國語有聲版。">
   </picture>
 </a>

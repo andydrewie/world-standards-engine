@@ -132,6 +132,25 @@ def inline(page, base, lang, shape, shots):
     print(lang, shape, "playback, captions, switching, handoff and print passed", flush=True)
 
 
+def headline_layout(browser, base):
+    """Catch a stranded 嗎？ or a hidden review action at default browser text size."""
+    page = browser.new_page()
+    try:
+        for lang in ("en", "zh-Hant"):
+            page.goto(base + "?lang=" + lang)
+            expect(page.locator("html")).to_have_attribute("lang", lang)
+            for width, height in ((320, 640), (390, 844), (768, 1024), (900, 900),
+                                  (1024, 768), (1280, 800), (1440, 960)):
+                page.set_viewport_size(dict(width=width, height=height))
+                lines = page.locator("#sign-title").evaluate(
+                    "e=>Math.round(e.clientHeight/parseFloat(getComputedStyle(e).lineHeight))")
+                assert lines == 2, (lang, width, lines)
+                expect(page.locator("#try-brief")).to_be_in_viewport(ratio=1)
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    finally:
+        page.close()
+
+
 def recovery(browser, base, site):
     page = browser.new_page()
     page.route(base + "before/landscape.mp4", lambda route: route.abort())
@@ -190,6 +209,7 @@ def main():
                 public_brief.routes(page, base, lang, PRODUCT)
                 chain_ui.exercise(page, base, True, lang, None)
                 page.close()
+            headline_layout(browser, base)
             recovery(browser, base, site)
         finally:
             browser.close()

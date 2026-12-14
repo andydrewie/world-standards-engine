@@ -24,7 +24,7 @@
   #sign-title > span,#bridge h2 span { display:block }
   #sign-title em { font-weight:400;color:var(--accent) }
   .invitation p,#bridge p { font-size:clamp(1.05rem,1.48vw,1.26rem);line-height:1.45;letter-spacing:-.016em;text-wrap:pretty }
-  :lang(zh-Hant) #sign-title { font-size:clamp(3.2rem,5.9vw,5rem);letter-spacing:-.03em;line-height:1.13;word-spacing:-.25em }
+  :lang(zh-Hant) #sign-title { font-size:clamp(2.35rem,5.1vw,4.25rem);letter-spacing:-.03em;line-height:1.13;word-spacing:-.25em }
   :lang(zh-Hant) #sign-title em { font-style:normal }
   :lang(zh-Hant) .invitation p,:lang(zh-Hant) #bridge p { letter-spacing:.02em;line-height:1.68 }
   #try-brief { display:inline-flex;align-items:center;gap:.65rem;min-height:44px;color:var(--ink);

@@ -160,6 +160,14 @@ header a, nav a { text-decoration: none }
 #handoff a { color: inherit; flex-shrink: 0 }
 #tasks, #evidence, #files { padding-block: 1.6rem }
 #tasks .line { flex-wrap: wrap }
+#field { border-top:1px solid var(--line); margin-top:1.1rem }
+#field summary { padding-bottom:.45rem }
+#field pre { font:inherit; overflow-wrap:anywhere; user-select:all }
+#field p { max-width:74ch; margin:.4rem 0 .9rem }
+#field .tools { display:flex; align-items:center; flex-wrap:wrap; gap:.25rem 1rem }
+#field .tools button { text-decoration:underline }
+#private,#copied { color:var(--muted); font-size:.95rem }
+@media print { #field .tools { display:none } }
 #requests > p { display: grid; grid-template-columns: 25% 1fr; gap: 1rem; margin-top: .6rem }
 #tasks, #evidence, #files, .row, .file, #replay { border-bottom: 1px solid var(--line) }
 #rows { border-block: 1px solid var(--line) }
@@ -320,6 +328,16 @@ footer { border-bottom: 0; flex-wrap: wrap; padding: .7rem 0 2rem }
         <a data-view id="next"></a>
       </div>
       <div id="requests"></div>
+      <details id="field">
+        <summary></summary>
+        <p id="gap"></p>
+        <p id="private"></p>
+        <pre id="worksheet" tabindex="0"></pre>
+        <div class="tools">
+          <button type="button" id="copy-sheet"></button>
+          <span id="copied" role="status"></span>
+        </div>
+      </details>
     </section>
     <section id="evidence" aria-labelledby="evidence-title">
       <h2 id="evidence-title"></h2>
@@ -519,6 +537,68 @@ function followUp(result, t) {
   }
 }
 
+// The field note is deliberately blank. Never seed a private check with a
+// sample identifier, a reviewer's statement or a proposed disposition.
+function worksheet(key, t) {
+  const forms = {
+    lot: [
+      t("Check an actual part on the floor", "如何核對現場的零件？"),
+      t("Compare the part label with the order and the certificate of analysis. Ask Quality to check any difference before installation. A buyer’s consent cannot establish installation safety.",
+        "先核對零件標籤、訂單與分析證明。若有差異，安裝前須交由品保查明。買方同意無法證明安裝安全。"),
+      t("Part, revision and lot on label","標籤上的料號、版次、批號"),
+      t("Receiving site and tool","收貨廠區與機台"),
+      t("Order and matching test certificate","訂單與相符的分析證明"),
+      t("Buyer approval and its limits","買方同意的範圍與限制"),
+      t("Separate safety and installation release","安全確認與另行核發的安裝許可")
+    ],
+    purpose: [
+      t("Check the signed agreement", "如何核對合約原文？"),
+      t("DPA-7.2 identifies a clause. The simulation includes a reviewer’s assessment of scope but no signed text or exceptions. ZONE-B names a processing zone. Establish the actual jurisdictions and check local requirements separately.",
+        "DPA-7.2 是條款編號。模擬資料有法務人員的適用性判斷，未附簽署的原文或例外條款。ZONE-B 是處理區代號。請另查實際司法管轄區及當地規定。"),
+      t("Agreement, version, parties and exact wording","合約、版本、當事人與條款原文"),
+      t("Exceptions, amendments and effective dates","例外、修訂與生效日期"),
+      t("Controller’s instructions, data and permitted uses","控管者指示、資料及允許用途"),
+      t("Processor, location and applicable law","受託者、處理地點與適用法律"),
+      t("Separate legal basis and rights review","法律依據與當事人權利審查")
+    ],
+    pool: [
+      t("Check the subsidiary’s own funds", "如何核對子公司的可用資金？"),
+      t("Use the subsidiary’s current account records. Compare unrestricted cash with the proposed draw. Ask Treasury to verify the mandate and the bank’s latest confirmation independently.",
+        "請用子公司最新帳戶紀錄，比對不受限制的餘額與擬動用金額。請財務部另行核對動用授權及銀行最新確認。"),
+      t("Legal entity, account reference and mandate","法人、帳戶代號與動用授權"),
+      t("Currency, balance and restricted amount","幣別、餘額與受限金額"),
+      t("Draw amount, deadline and cutoff zone","動用金額、期限及截止時間的時區"),
+      t("Confirmed availability and intervening movements","確認可動用的日期及其間資金異動"),
+      t("Source and verification channel","文件出處與查證管道")
+    ]
+  };
+  const [heading, gap, ...prompts] = forms[key];
+  const details = $("field");
+  details.open = false;
+  details.querySelector("summary").textContent = heading;
+  text("gap", gap);
+  text("private", t("Copy the blank checklist and fill it in privately. Leave unconfirmed items open.",
+    "複製空白清單，請在內部核准的環境填寫。未查證的項目要保留為待確認。"));
+  const fields = [...prompts, t("Record received by, date, time and zone","收件人、日期、時間與時區"),
+    t("Open question, owner and next check","待確認事項、負責人及複查時間")];
+  const note = [t("WSE · Blank checklist · No action authorized","WSE · 空白查核清單 · 未授權行動"), heading,
+    ...fields.map(label => label + " ___")].join("\n");
+  text("worksheet", note);
+  text("copied", "");
+  text("copy-sheet", t("Copy blank checklist", "複製空白查核清單"));
+  $("copy-sheet").onclick = async function copy() {
+    try {
+      await navigator.clipboard.writeText(note);
+      if ($("copy-sheet").onclick === copy) text("copied", t("Copied", "已複製"));
+    } catch {
+      if ($("copy-sheet").onclick !== copy) return;
+      $("worksheet").focus();
+      window.getSelection().selectAllChildren($("worksheet"));
+      text("copied", t("Select Copy on your device.", "請用裝置的「拷貝」功能。"));
+    }
+  };
+}
+
 function recordTable(row, finding, record, t) {
   const block = add(row, "div", undefined, "record");
   if (record) {
@@ -686,6 +766,7 @@ function show() {
   text("next", (day === lastDate ? t("Start again", "回到起點") : t("Next record", "下一筆紀錄")) + " · " + date(next, t) + " →");
   comparison(view, t);
   followUp(result, t);
+  worksheet(key, t);
   evidence(result.native, t);
   files(base, result, t);
   $("reader").hidden = false;

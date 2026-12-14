@@ -48,6 +48,12 @@ h2{font-size:clamp(1.65rem,2.8vw,2.2rem);line-height:1.13}
 .low{color:var(--warn)}
 .note{margin:0 0 1.25rem;max-width:80ch}
 .note a{font-weight:650}
+.downside{display:grid;grid-template-columns:1fr 1.13fr;gap:1.6rem;padding:1.15rem 0;border-top:1px solid var(--line);font-size:1rem}
+.downside h2{font-size:1.5rem;margin:0 0 .45rem}
+.downside h3{font-size:1rem;color:var(--warn);margin-bottom:.25rem}
+#copy{padding:0;text-decoration:underline;text-underline-offset:.2em}
+#copyStatus{margin-left:.6em}
+#questions{width:100%;font:inherit;color:inherit;background:white}
 details{border-top:1px solid var(--line)}
 summary{padding:.75rem .1rem}
 details[open]{padding-bottom:1.4rem}
@@ -61,12 +67,18 @@ pre{font:14px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anyw
 .split>div{min-width:0}
 input[type=range]{width:100%;accent-color:var(--teal);min-height:36px;margin:0}
 #sensitivity{background:#e1ede7;padding:.85rem 1rem;margin:.65rem 0 1rem;font-weight:650}
+#neighbors{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:0 0 .75rem}
+#neighbors:empty{display:none}
+#neighbors button{font-size:1rem;border:1px solid var(--line);padding:.45rem}
+#neighbors [aria-pressed=true]{color:#fff;background:var(--ink)}
+#neighbors span{display:block;font-size:.9rem;font-weight:450}
 footer{flex-wrap:wrap;border-top:1px solid var(--line);padding:1rem 0 2rem}
 footer a{min-height:34px;font-weight:600}
 @media(max-width:780px){
  .top,.evidence{align-items:start;flex-direction:column;gap:.7rem}
  .top p{max-width:none}.top{padding-bottom:1rem}
- .summary,.split{grid-template-columns:1fr}
+ .summary,.split,.downside{grid-template-columns:1fr}
+ .downside{gap:.7rem;padding:1rem 0 .6rem}
  .timeline button{padding:.65rem .45rem}.timeline span{font-size:.85rem}
  .evidence{gap:.2rem}.evidence span:last-child{text-align:left}
  .evidence code{display:inline}
@@ -97,13 +109,21 @@ footer a{min-height:34px;font-weight:600}
   </div>
  </section>
  <p class="note"><strong id="owner"></strong> <span id="action"></span> <a id="next" href=""></a></p>
+ <section class="downside" aria-labelledby="exitTitle">
+   <div><h2 id="exitTitle"></h2><p id="commitments"></p></div>
+   <div><h3 id="unknown"></h3><p id="ask"></p>
+    <button id="copy"></button><span class="muted" role="status" id="copyStatus"></span>
+    <textarea readonly hidden rows="6" id="questions"></textarea>
+   </div>
+ </section>
  <details id="proof"><summary id="trace"></summary><p class="record" id="traceNote"></p><div id="rows"></div></details>
  <details id="trade"><summary id="tradeTitle"></summary>
    <p class="record" id="basis"></p>
+   <div id="scores"></div><p class="record" id="disclaimer"></p>
+   <div id="neighbors"></div>
    <label for="weight" class="spec"><b id="priority"></b><output id="value" for="weight"></output></label>
    <input type="range" id="weight" min="0" max="100" step="1">
    <div id="sensitivity" aria-live="polite"></div>
-   <div id="scores"></div><p class="record" id="disclaimer"></p>
  </details>
  <details><summary id="json"></summary><p class="record" id="jsonNote"></p>
     <div class="split"><div><b id="inputLabel"></b><pre id="packet" tabindex="0"></pre></div><div><b id="outputLabel"></b><pre id="result" tabindex="0"></pre></div></div>
@@ -131,14 +151,69 @@ function navigate(url){
  if(location.protocol==="file:"){location.href=url;return;}
  history.pushState(null,"",url);draw();
 }
+function downside(r){
+ const [reserve,pilot]=r.alternatives;
+ text("exitTitle",t("What if the customer cancels?","如果客戶取消訂單呢？"));
+ text("commitments",t(
+   `Under this policy, the ${cash(reserve.outlay)} deposit is nonrefundable once paid. The pilot costs up to ${cash(pilot.outlay)} with no further purchase obligation. Waiting commits no cash and secures no days.`,
+   `依本例政策，整線訂金${cash(reserve.outlay)}元一經支付就不能退。試產最多花${cash(pilot.outlay)}元，無須追加採購。暫緩投入不用付款，也無法保留產能。`));
+ text("unknown",t("Net loss is unknown.","淨損失仍無法估算。"));
+ text("ask",t("Sales and counsel, what could we collect from the customer, if anything? Cite the order terms. Operations, could other orders fill those days?",
+   "請業務與法務查明，客戶取消後還能收多少款項？請列出條款依據。請生產部門確認，能否改排其他訂單？"));
+ text("copy",t("Copy review questions","複製審查問題"));text("copyStatus","");
+ const field=get("questions");
+ field.hidden=true;field.value="";field.setAttribute("aria-label",t("Review questions","審查問題"));
+ get("copy").onclick=async function copyQuestions(){
+   const note=[get("label").textContent,
+     t("Review date ","審查日 ")+r.cutoff+t(" · Proposed action "," · 預定執行日 ")+r.context.actionDate,
+     [r.terms.reservationRef,r.terms.pilotRef,r.terms.orderRef].join(" · "),
+     ...["verdict","reason","exitTitle","commitments","unknown","ask","limit"].map(id=>get(id).textContent)].join("\n");
+   try{
+     await navigator.clipboard.writeText(note);
+     if(get("copy").onclick===copyQuestions)text("copyStatus",t("Copied","已複製"));
+   }catch{
+     if(get("copy").onclick!==copyQuestions)return;
+     text("copyStatus",t("Copy the selected text.","請複製選取的文字。"));
+     field.hidden=false;field.value=note;field.focus();field.select();
+   }
+ };
+}
+const leaders=w=>record.comparison.capacityWeightSensitivity.find(x=>x.fromWeight<=w && w<=x.through);
 function sensitivity(){
  const w=Number(get("weight").value);
- const range=record.comparison.capacityWeightSensitivity.find(x=>x.fromWeight<=w && w<=x.through);
- text("value",w+"%");
+ const range=leaders(w);
+ const split=t(`${w}% · Cash ${100-w}%`,`${w}% · 現金 ${100-w}%`);
+ text("value",split);
+ get("weight").setAttribute("aria-valuetext",split);
+ for(const button of get("neighbors").children)button.setAttribute("aria-pressed",Number(button.value)===w);
  const names=range.highestPreference.map(label);
  const tip=names.length>1?t("Tie","並列"):t("Highest preference","排序第一");
  text("sensitivity",tip+t(" — ","　")+names.join(t(" and ","、"))+t(" at ","，產能權重 ")+
  (range.fromWeight===range.through?w:range.fromWeight+"–"+range.through)+"%");
+}
+function trade(r){
+ const {capacityWeight:w,cashWeight,initialCashAboveReserve,status}=r.comparison;
+ text("tradeTitle",t(`Why give capacity ${w}%? Try another weight`,`為什麼給產能 ${w}% 的權重？試算其他比重`));
+ text("basis",t(
+   `This example gives up to ${w} points for protecting ${r.policy.horizonDays} days and ${cashWeight} for keeping all ${cash(initialCashAboveReserve)} above the cash floor. The record gives no reason for this split.`,
+   `本例假設，保留 ${r.policy.horizonDays} 天產能可得 ${w} 分，保留高於底線的全部${cash(initialCashAboveReserve)}元可得 ${cashWeight} 分。紀錄未說明為何如此分配權重。`));
+ get("scores").replaceChildren();
+ for(const a of r.alternatives)line(get("scores"),label(a.id),a.eligibleForComparison?
+   t(`Capacity ${a.parts.capacity} + cash ${a.parts.cash} = ${a.preferenceScore}`,`產能 ${a.parts.capacity} + 現金 ${a.parts.cash} = ${a.preferenceScore} 分`):
+   t("Excluded from ranking","未列入排序"));
+ text("disclaimer",t("Scores express preferences. They cannot predict success. Change the weight below to compare eligible options. The original scores and checks stay fixed.",
+   "分數只表示偏好，無法預測成功率。調整下方權重，比較符合條件的方案。上方原始分數和審查結果維持不變。"));
+ get("neighbors").replaceChildren();
+ if(status==="tie")for(const value of [w-1,w,w+1]){
+   const button=document.createElement("button"), name=document.createElement("span");
+   const ids=leaders(value).highestPreference;
+   name.textContent=ids.length===1?label(ids[0]):t("Tie","並列");
+   button.value=value;button.append(value+"%",name);
+   button.onclick=()=>{get("weight").value=value;sensitivity();};
+   get("neighbors").append(button);
+ }
+ text("priority",t("Capacity weight","產能權重"));get("weight").value=w;
+ sensitivity();
 }
 function line(parent,title,value,extra){
  const row=document.createElement("div"), key=document.createElement("b"), end=document.createElement("span");
@@ -152,6 +227,10 @@ function draw(){
  const found=decisions.findIndex(r=>r.cutoff===q.get("date"));
  idx=found<0?0:found;
  const view=decisions[idx],r=view.native;record=r;
+ const [reserve,pilot]=r.alternatives;
+ const extraDays=reserve.estimatedProtectedDays-pilot.estimatedProtectedDays;
+ const extraCash=cash(pilot.balance-reserve.balance);
+ const weight=r.comparison.capacityWeight;
  document.documentElement.lang=t("en","zh-Hant");
  const title=t("Should we reserve the line?","要先付訂金保留產線嗎？");
  document.title=title+" · World Standards Engine";
@@ -179,7 +258,8 @@ function draw(){
    t("The nonrefundable deposit leaves NT$16m, short of the board floor by NT$4m. The customer’s minimum order is still conditional.","1,200 萬元訂金不可退，付完只剩 1,600 萬元，離底線差 400 萬元。客戶的最低訂購量仍附帶條件。"),
    t("Even with all the preference on securing production, the board’s minimum cash reserve still applies. A signed order brings in no cash today.","即使把產能權重調到 100%，仍要保留最低現金。已簽的訂單今天還沒有帶來現金。"),
    t("An NT$8m deposit leaves exactly NT$20m. The board mandate and transaction checks still refer to the NT$12m terms.","訂金降至 800 萬元，剛好能留下 2,000 萬元。董事會授權和交易限制的審查仍對應原本的 1,200 萬元條件。"),
-   t("The revised terms now have support. The full line protects 15 more days than the pilot. The pilot leaves NT$6m more cash. At 60% weight on capacity, the two rank equally.","新條件已取得佐證。預訂整線多保留 15 天產能，試產則多留 600 萬元現金。產能權重為 60% 時，兩案同分。")
+   t(`The revised terms now have support. The full line protects an estimated ${extraDays} extra days. The pilot leaves ${extraCash} more cash. The two tie at the assumed ${weight}% weight on capacity.`,
+     `新條件已取得佐證。預訂整線預計多保留 ${extraDays} 天產能，試產則多留${extraCash}元現金。假設產能權重為 ${weight}%，兩案同分。`)
  ][idx]);
  text("limit",(view.historicalOnly?t("Historical view. Later records exist. ","歷史紀錄，另有後續資料。"):"")+t("Board review only. No authority to sign or pay.","僅供董事會審查，未授權簽約或付款。"));
  text("cash",t("Cash left","剩餘現金"));text("threshold",t("Minimum ","底線 ")+cash(r.policy.reserveFloor));
@@ -205,6 +285,7 @@ function draw(){
  ][idx]);
  const next=(idx+1)%4;get("next").href=link(next);
  text("next",idx===3?t("Revisit the first quote","回到首次報價"):t("See ","查看 ")+fmt(decisions[next].cutoff)+" →");
+ downside(r);
  text("trace",t("Which records cover this deposit?","哪些紀錄涵蓋此筆訂金？"));
  text("traceNote",t("Fictional reviewer entries for the full reservation. The check examines their scope and dates. It cannot authenticate the documents.","以下為預訂整線的虛構審查紀錄。系統核對範圍與日期，文件真偽須另行查證。"));
  get("rows").replaceChildren();
@@ -216,14 +297,7 @@ function draw(){
       e.fit==="wrong-scope"?t("Earlier terms","只涵蓋舊條件"):t("Still conditional","尚有條件");
    line(get("rows"),terms[f.ruleId],mark,last.recorded+" · "+last.ref);
  }
- text("tradeTitle",t("What if the board values capacity more?","董事會更重視產能時，排序會改變嗎？"));
- text("basis",t("Move the weight to explore eligible options. The rest goes to cash above the minimum. The historical review stays fixed.","移動滑桿，查看符合條件的方案如何排序。其餘權重給超過底線的現金。原審查不會改變。"));
- text("priority",t("Capacity weight","產能權重"));get("weight").value=r.terms.capacityWeight;
- sensitivity();
- get("scores").replaceChildren();
- for(const a of r.alternatives)line(get("scores"),label(a.id),a.eligibleForComparison?
-   t("Original score ","原始分數 ")+a.preferenceScore+" / 100":t("Excluded from ranking","未列入排序"));
- text("disclaimer",t("Original preference scores use the board’s "+r.terms.capacityWeight+"% capacity weight. They reflect a trade-off, never the chance of success.","原始分數採用董事會設定的 "+r.terms.capacityWeight+"% 產能權重。分數只表示偏好，無法預測成功率。"));
+ trade(r);
  text("json",t("See the input and result in JSON","查看 JSON 輸入及結果"));
  text("jsonNote",t("Precomputed simulation. Input includes the full packet. The result uses evidence through the selected date.","模擬結果已預先計算。輸入包含完整歷程，結果只採用選定日期前已知的佐證。"));
  text("inputLabel",t("Request","請求"));text("outputLabel",t("Decision route","審查結果"));

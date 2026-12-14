@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Compare the first recorded delivery of a fictional corrected quote with the start of a committee meeting.">
+<title>Did the correction arrive before 10:00? · World Standards Engine</title>
+<style>
+:root {
+  --paper:#fbfaf5; --ink:#103938; --teal:#00655a; --muted:#47625d;
+  --line:#c4d2cb; --mint:#e4f1ea; --amber:#ffcd85; --pad:clamp(1rem,2.6vw,2rem)
+}
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body {
+  margin:auto; width:min(1020px,92%); background:var(--paper); color:var(--ink);
+  font:1.04rem/1.5 system-ui,"Noto Sans CJK TC",sans-serif; font-variant-numeric:tabular-nums; overflow-wrap:anywhere
+}
+header,footer,nav,.line { display:flex; align-items:center; justify-content:space-between; gap:.6rem }
+header { min-height:64px; border-bottom:1px solid var(--line) }
+a,summary { font-weight:650; color:var(--teal); cursor:pointer; text-underline-offset:.2em }
+a { display:inline-flex; align-items:center; min-height:44px }
+#home { text-decoration:none; color:var(--ink); font:bold 1.18rem Georgia,serif }
+#lang { flex-shrink:0 }
+a:hover,summary:hover { text-decoration:underline; text-decoration-thickness:2px }
+:focus-visible { outline:3px solid #a04b1e; outline-offset:2px }
+h1,h2,p,dl,dd,pre { margin:0 }
+h1,h2 { font:400 clamp(2.1rem,4.6vw,3.55rem)/1.1 Georgia,serif; letter-spacing:-.035em; text-wrap:balance }
+h1 { margin:.45rem 0 .7rem }
+h2 { font-size:clamp(1.65rem,3vw,2rem) }
+:lang(zh-Hant) :is(h1,h2) { font-family:"Noto Serif CJK TC",serif; font-weight:650; letter-spacing:0; line-height:1.28 }
+p { text-wrap:pretty }
+.label { font-size:.8rem; letter-spacing:.075em; text-transform:uppercase; font-weight:750; color:var(--teal) }
+#context { margin-top:clamp(1.2rem,2.9vw,2.1rem) }
+#intro { max-width:82ch }
+nav { margin:1.25rem 0 .8rem; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:.32rem }
+nav a { justify-content:center; text-align:center; font-size:.96rem; text-decoration:none; padding:.5rem .15rem; border:1px solid var(--line); border-radius:4px }
+[aria-current] { color:white; background:var(--teal); border-color:var(--teal) }
+#panel { background:var(--ink); color:var(--paper); display:grid; align-items:center; grid-template-columns:1fr 1fr; padding:var(--pad) 0 }
+#panel > * { padding:0 var(--pad) }
+#answer { color:var(--amber); font-size:clamp(1.9rem,3.5vw,2.68rem); margin-bottom:.6rem }
+#why { color:#e7f0ec }
+dl { display:grid; grid-template-columns:1fr 1fr; gap:1rem; border-left:1px solid #5e7c76; text-align:center }
+dt { font-size:.94rem; color:#d2e3dd; font-weight:580 }
+dd { font-weight:600; font-size:.96rem }
+dd span { display:block; font:400 clamp(2.25rem,4.45vw,3.55rem)/1.23 Georgia,serif; margin:.3rem 0 }
+[data-state=before] { color:#a3e8d0 }
+#follow { padding:.9rem var(--pad); background:var(--mint) }
+#limits,footer,details { color:var(--muted); font-size:.94rem }
+#limits { margin:.8rem 0 1.45rem }
+.line { flex-wrap:wrap; gap:.25rem 1rem }
+#identity { font-size:.9rem; color:var(--muted) }
+table { width:100%; margin:.9rem 0 .6rem; border-collapse:collapse; text-align:left; font-size:.98rem }
+td,th { padding:.5rem .8rem; border-block:1px solid var(--line) }
+thead { color:var(--muted); font-size:.91rem }
+tbody th { font-weight:600 }
+.match { background:var(--mint) }
+.match th { box-shadow:inset 3px 0 var(--teal) }
+#scope { font-size:.96rem }
+details { margin:1.25rem 0 .7rem; border-block:1px solid var(--line) }
+summary { padding:.85rem 0 }
+details p { margin-bottom:.9rem }
+code,pre { font:.88rem/1.55 ui-monospace,monospace }
+pre { background:#edf2ec; padding:.85rem; max-height:18rem; overflow:auto; white-space:pre-wrap; margin-bottom:1rem }
+footer { flex-wrap:wrap; padding-bottom:1.6rem }
+#invalid { margin:2rem 0 }
+@media(max-width:850px) {
+  body { font-size:1rem }
+  #panel { grid-template-columns:1fr; padding:var(--pad); gap:1rem }
+  #panel > * { padding:0 }
+  #panel dl { border:0; border-top:1px solid #5e7c76; padding-top:.8rem }
+  nav a { font-size:.88rem }
+}
+@media(max-width:650px) {
+  header { min-height:50px; font-size:.9rem }
+  #home { font-size:1rem }
+  #context { font-size:.74rem; letter-spacing:.03em; margin-top:.9rem }
+  h1 { font-size:clamp(1.8rem,8.3vw,2.35rem) }
+  #intro,#why,#follow,#scope { font-size:.95rem }
+  nav { grid-template-columns:repeat(3,minmax(0,1fr)); margin:1rem 0 .7rem }
+  nav a { font-size:.845rem }
+  #answer { font-size:1.7rem; margin-bottom:.35rem }
+  dd,dt { font-size:.875rem }
+  dl { gap:.2rem }
+  dd span { margin:.15rem 0 }
+  #limits { font-size:.875rem }
+  table,thead { font-size:clamp(.8rem,3.4vw,.93rem) }
+  td,th { padding:.55rem .25rem }
+  footer { display:block }
+  footer a { display:flex }
+}
+@media print {
+  body { width:auto; font-size:11pt }
+  header,nav,details,footer { display:none }
+  #panel,#answer,#why,#follow,dt,dd { color:var(--ink); background:white }
+  #panel { border:1px solid var(--line) }
+  table,#panel { break-inside:avoid }
+}
+</style>
+</head>
+<body>
+<header>
+  <a id="home" href="../">World Standards Engine</a>
+  <a id="lang" lang="zh-Hant" href="?lang=zh-Hant">繁體中文</a>
+</header>
+<noscript><a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/RECEIPT.md">Read the comparison without JavaScript · 閱讀收件時間比較</a></noscript>
+<main>
+  <p id="invalid" hidden>Unknown example. <a href="?case=late">Open the fictional quote</a> · 無法辨識案例。<a href="?case=late&amp;lang=zh-Hant">查看模擬報價單</a></p>
+  <article id="reader" hidden>
+    <p id="context" class="label"></p>
+    <h1 id="question"></h1>
+    <p id="intro"></p>
+    <nav id="cases"></nav>
+    <section aria-labelledby="answer">
+      <div id="panel">
+        <div><h2 id="answer"></h2><p id="why"></p></div>
+        <dl>
+          <div><dt id="then"></dt><dd id="beforeCutoff"></dd></div>
+          <div><dt id="now"></dt><dd id="allRecords"></dd></div>
+        </dl>
+      </div>
+      <p id="follow"></p>
+      <p id="limits"></p>
+    </section>
+    <section aria-labelledby="logs">
+      <div class="line"><h2 id="logs"></h2><p id="identity"></p></div>
+      <table aria-labelledby="logs" aria-describedby="scope">
+        <thead><tr><th id="copy" scope="col"></th><th id="recipient" scope="col"></th><th id="received" scope="col"></th><th id="logged" scope="col"></th></tr></thead>
+        <tbody id="records"></tbody>
+      </table>
+      <p id="scope"></p>
+    </section>
+    <details>
+      <summary id="replay"></summary>
+      <p id="method"></p>
+      <code id="command"></code>
+      <div class="line"><strong id="input"></strong><a id="packetFile" download></a></div>
+      <pre id="packet" tabindex="0"></pre>
+      <div class="line"><strong id="output"></strong><a id="resultFile" download></a></div>
+      <pre id="result" tabindex="0"></pre>
+    </details>
+  </article>
+</main>
+<footer>
+  <a id="guide" href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/RECEIPT.md"></a>
+  <a id="match" href="../match/"></a>
+  <a id="more" href="../reviews/"></a>
+</footer>
+<script id="book" type="application/json">{"at":{"packet":{"document":{"correctsRevision":"A","effectiveAt":"2027-02-03T09:00:00+08:00","issuedAt":"2027-02-03T09:42:00+08:00","ref":"Q-318","revision":"B"},"meeting":{"cutoff":"2027-02-03T10:00:00+08:00","recipient":"SEC-4","ref":"CAPEX-27"},"records":[{"document":"Q-318","receivedAt":"2027-02-03T09:15:00+08:00","recipient":"SEC-4","recordedAt":"2027-02-03T09:15:00+08:00","ref":"LOG-14","revision":"A"},{"document":"Q-318","receivedAt":"2027-02-03T09:51:00+08:00","recipient":"BUY-2","recordedAt":"2027-02-03T09:51:00+08:00","ref":"LOG-15","revision":"B"},{"document":"Q-318","receivedAt":"2027-02-03T10:00:00+08:00","recipient":"SEC-4","recordedAt":"2027-02-03T10:00:00+08:00","ref":"LOG-16","revision":"B"}],"schema":"wse-receipt/1"},"result":{"allRecords":{"receivedAtUtc":"2027-02-03T02:00:00Z","refs":["LOG-16"],"state":"at"},"beforeCutoff":{"receivedAtUtc":null,"refs":[],"state":"missing"},"cutoffRule":"strictly-before","document":{"correctsRevision":"A","effectiveAt":"2027-02-03T09:00:00+08:00","issuedAt":"2027-02-03T09:42:00+08:00","ref":"Q-318","revision":"B"},"effectiveTiming":"before","issueTiming":"before","limits":["reported-first-receipt-only","sources-unauthenticated","reading-and-reliance-unverified"],"meeting":{"cutoff":"2027-02-03T10:00:00+08:00","recipient":"SEC-4","ref":"CAPEX-27"},"packetSha256":"e2a82115abd1cfdd0fa4b0597d4674f2f5dc16755e9a036874181f20de41d8b4","permissions":{"approve":false,"execute":false,"publish":false},"records":[{"differences":["revision"],"document":"Q-318","logTiming":"before","receiptTiming":"before","receivedAt":"2027-02-03T09:15:00+08:00","recipient":"SEC-4","recordedAt":"2027-02-03T09:15:00+08:00","ref":"LOG-14","revision":"A"},{"differences":["recipient"],"document":"Q-318","logTiming":"before","receiptTiming":"before","receivedAt":"2027-02-03T09:51:00+08:00","recipient":"BUY-2","recordedAt":"2027-02-03T09:51:00+08:00","ref":"LOG-15","revision":"B"},{"differences":[],"document":"Q-318","logTiming":"at","receiptTiming":"at","receivedAt":"2027-02-03T10:00:00+08:00","recipient":"SEC-4","recordedAt":"2027-02-03T10:00:00+08:00","ref":"LOG-16","revision":"B"}],"version":"receipt-check/1"}},"conflict":{"packet":{"document":{"correctsRevision":"A","effectiveAt":"2027-02-03T09:00:00+08:00","issuedAt":"2027-02-03T09:42:00+08:00","ref":"Q-318","revision":"B"},"meeting":{"cutoff":"2027-02-03T10:00:00+08:00","recipient":"SEC-4","ref":"CAPEX-27"},"records":[{"document":"Q-318","receivedAt":"2027-02-03T09:15:00+08:00","recipient":"SEC-4","recordedAt":"2027-02-03T09:15:00+08:00","ref":"LOG-14","revision":"A"},{"document":"Q-318","receivedAt":"2027-02-03T09:51:00+08:00","recipient":"BUY-2","recordedAt":"2027-02-03T09:51:00+08:00","ref":"LOG-15","revision":"B"},{"document":"Q-318","receivedAt":"2027-02-03T09:57:00+08:00","recipient":"SEC-4","recordedAt":"2027-02-03T09:57:00+08:00","ref":"LOG-16","revision":"B"},{"document":"Q-318","receivedAt":"2027-02-03T10:07:00+08:00","recipient":"SEC-4","recordedAt":"2027-02-03T10:07:00+08:00","ref":"LOG-17","revision":"B"}],"schema":"wse-receipt/1"},"result":{"allRecords":{"reason":"different-first-receipts","receivedAtUtc":null,"refs":["LOG-16","LOG-17"],"state":"conflict"},"beforeCutoff":{"receivedAtUtc":"2027-02-03T01:57:00Z","refs":["LOG-16"],"state":"before"},"cutoffRule":"strictly-before","document":{"correctsRevision":"A","effectiveAt":"2027-02-03T09:00:00+08:00","issuedAt":"2027-02-03T09:42:00+08:00","ref":"Q-318","revision":"B"},"effectiveTiming":"before","issueTiming":"before","limits":["reported-first-receipt-only","sources-unauthenticated","reading-and-reliance-unverified"],"meeting":{"cutoff":"2027-02-03T10:00:00+08:00","recipient":"SEC-4","ref":"CAPEX-27"},"packetSha256":"dca1780f38278dd4d89c3d4ec30b4da4a5448f2124f33fd43cb7ebe4b822aecc","permissions":{"approve":false,"execute":false,"publish":false},"records":[{"differences":["revision"],"document":"Q-318","logTiming":"before","receiptTiming":"before","receivedAt":"2027-02-03T09:15:00+08:00","recipient":"SEC-4","recordedAt":"2027-02-03T09:15:00+08:00","ref":"LOG-14","revision":"A"},{"differences":["recipient"],"document":"Q-318","logTiming":"before","receiptTiming":"before","receivedAt":"2027-02-03T09:51:00+08:00","recipient":"BUY-2","recordedAt":"2027-02-03T09:51:00+08:00","ref":"LOG-15","revision":"B"},{"differences":[],"document":"Q-318","logTiming":"before","receiptTiming":"before","receivedAt":"2027-02-03T09:57:00+08:00","recipient":"SEC-4","recordedAt":"2027-02-03T09:57:00+08:00","ref":"LOG-16","revision":"B"},{"differences":[],"document":"Q-318","logTiming":"after","receiptTiming":"after","receivedAt":"2027-02-03T10:07:00+08:00","recipient":"SEC-4","recordedAt":"2027-02-03T10:07:00+08:00","ref":"LOG-17","revision":"B"}],"version":"receipt-check/1"}},"delayed":{"packet":{"document":{"correctsRevision":"A","effectiveAt":"2027-02-03T09:00:00+08:00","issuedAt":"2027-02-03T09:42:00+08:00","ref":"Q-318","revision":"B"},"meeting":{"cutoff":"2027-02-03T10:00:00+08:00","recipient":"SEC-4","ref":"CAPEX-27"},"records":[{"document":"Q-318","receivedAt":"2027-02-03T09:15:00+08:00","recipient":"SEC-4","recordedAt":"2027-02-03T09:15:00+08:00","ref":"LOG-14","revision":"A"},{"document":"Q-318","receivedAt":"2027-02-03T09:51:00+08:00","recipient":"BUY-2","recordedAt":"2027-02-03T09:51:00+08:00","ref":"LOG-15","revision":"B"},{"document":"Q-318","receivedAt":"2027-02-03T09:57:00+08:00","recipient":"SEC-4","recordedAt":"2027-02-03T10:07:00+08:00","ref":"LOG-16","revision":"B"}],"schema":"wse-receipt/1"},"result":{"allRecords":{"receivedAtUtc":"2027-02-03T01:57:00Z","refs":["LOG-16"],"state":"before"},"beforeCutoff":{"receivedAtUtc":null,"refs":[],"state":"missing"},"cutoffRule":"strictly-before","document":{"correctsRevision":"A","effectiveAt":"2027-02-03T09:00:00+08:00","issuedAt":"2027-02-03T09:42:00+08:00","ref":"Q-318","revision":"B"},"effectiveTiming":"before","issueTiming":"before","limits":["reported-first-receipt-only","sources-unauthenticated","reading-and-reliance-unverified"],"meeting":{"cutoff":"2027-02-03T10:00:00+08:00","recipient":"SEC-4","ref":"CAPEX-27"},"packetSha256":"4451a50fa864384cd2a6adf80335536182cc283edbc3183686f7ebdb791d469c","permissions":{"approve":false,"execute":false,"publish":false},"records":[{"differences":["revision"],"document":"Q-318","logTiming":"before","receiptTiming":"before","receivedAt":"2027-02-03T09:15:00+08:00","recipient":"SEC-4","recordedAt":"2027-02-03T09:15:00+08:00","ref":"LOG-14","revision":"A"},{"differences":["recipient"],"document":"Q-318","logTiming":"before","receiptTiming":"before","receivedAt":"2027-02-03T09:51:00+08:00","recipient":"BUY-2","recordedAt":"2027-02-03T09:51:00+08:00","ref":"LOG-15","revision":"B"},{"differences":[],"document":"Q-318","logTiming":"after","receiptTiming":"before","receivedAt":"2027-02-03T09:57:00+08:00","recipient":"SEC-4","recordedAt":"2027-02-03T10:07:00+08:00","ref":"LOG-16","revision":"B"}],"version":"receipt-check/1"}},"early":{"packet":{"document":{"correctsRevision":"A","effectiveAt":"2027-02-03T09:00:00+08:00","issuedAt":"2027-02-03T09:42:00+08:00","ref":"Q-318","revision":"B"},"meeting":{"cutoff":"2027-02-03T10:00:00+08:00","recipient":"SEC-4","ref":"CAPEX-27"},"records":[{"document":"Q-318","receivedAt":"2027-02-03T09:15:00+08:00","recipient":"SEC-4","recordedAt":"2027-02-03T09:15:00+08:00","ref":"LOG-14","revision":"A"},{"document":"Q-318","receivedAt":"2027-02-03T09:51:00+08:00","recipient":"BUY-2","recordedAt":"2027-02-03T09:51:00+08:00","ref":"LOG-15","revision":"B"},{"document":"Q-318","receivedAt":"2027-02-03T09:57:00+08:00","recipient":"SEC-4","recordedAt":"2027-02-03T09:57:00+08:00","ref":"LOG-16","revision":"B"}],"schema":"wse-receipt/1"},"result":{"allRecords":{"receivedAtUtc":"2027-02-03T01:57:00Z","refs":["LOG-16"],"state":"before"},"beforeCutoff":{"receivedAtUtc":"2027-02-03T01:57:00Z","refs":["LOG-16"],"state":"before"},"cutoffRule":"strictly-before","document":{"correctsRevision":"A","effectiveAt":"2027-02-03T09:00:00+08:00","issuedAt":"2027-02-03T09:42:00+08:00","ref":"Q-318","revision":"B"},"effectiveTiming":"before","issueTiming":"before","limits":["reported-first-receipt-only","sources-unauthenticated","reading-and-reliance-unverified"],"meeting":{"cutoff":"2027-02-03T10:00:00+08:00","recipient":"SEC-4","ref":"CAPEX-27"},"packetSha256":"8f7430007b88a5ac83e7e454efbd4d41892766f31666b51584de30bb98dec40b","permissions":{"approve":false,"execute":false,"publish":false},"records":[{"differences":["revision"],"document":"Q-318","logTiming":"before","receiptTiming":"before","receivedAt":"2027-02-03T09:15:00+08:00","recipient":"SEC-4","recordedAt":"2027-02-03T09:15:00+08:00","ref":"LOG-14","revision":"A"},{"differences":["recipient"],"document":"Q-318","logTiming":"before","receiptTiming":"before","receivedAt":"2027-02-03T09:51:00+08:00","recipient":"BUY-2","recordedAt":"2027-02-03T09:51:00+08:00","ref":"LOG-15","revision":"B"},{"differences":[],"document":"Q-318","logTiming":"before","receiptTiming":"before","receivedAt":"2027-02-03T09:57:00+08:00","recipient":"SEC-4","recordedAt":"2027-02-03T09:57:00+08:00","ref":"LOG-16","revision":"B"}],"version":"receipt-check/1"}},"late":{"packet":{"document":{"correctsRevision":"A","effectiveAt":"2027-02-03T09:00:00+08:00","issuedAt":"2027-02-03T09:42:00+08:00","ref":"Q-318","revision":"B"},"meeting":{"cutoff":"2027-02-03T10:00:00+08:00","recipient":"SEC-4","ref":"CAPEX-27"},"records":[{"document":"Q-318","receivedAt":"2027-02-03T09:15:00+08:00","recipient":"SEC-4","recordedAt":"2027-02-03T09:15:00+08:00","ref":"LOG-14","revision":"A"},{"document":"Q-318","receivedAt":"2027-02-03T09:51:00+08:00","recipient":"BUY-2","recordedAt":"2027-02-03T09:51:00+08:00","ref":"LOG-15","revision":"B"},{"document":"Q-318","receivedAt":"2027-02-03T10:07:00+08:00","recipient":"SEC-4","recordedAt":"2027-02-03T10:07:00+08:00","ref":"LOG-16","revision":"B"}],"schema":"wse-receipt/1"},"result":{"allRecords":{"receivedAtUtc":"2027-02-03T02:07:00Z","refs":["LOG-16"],"state":"after"},"beforeCutoff":{"receivedAtUtc":null,"refs":[],"state":"missing"},"cutoffRule":"strictly-before","document":{"correctsRevision":"A","effectiveAt":"2027-02-03T09:00:00+08:00","issuedAt":"2027-02-03T09:42:00+08:00","ref":"Q-318","revision":"B"},"effectiveTiming":"before","issueTiming":"before","limits":["reported-first-receipt-only","sources-unauthenticated","reading-and-reliance-unverified"],"meeting":{"cutoff":"2027-02-03T10:00:00+08:00","recipient":"SEC-4","ref":"CAPEX-27"},"packetSha256":"8926f66ac61bbac911957b14ee7ed97fb976345c15e2227e16f34a6e7edfa90c","permissions":{"approve":false,"execute":false,"publish":false},"records":[{"differences":["revision"],"document":"Q-318","logTiming":"before","receiptTiming":"before","receivedAt":"2027-02-03T09:15:00+08:00","recipient":"SEC-4","recordedAt":"2027-02-03T09:15:00+08:00","ref":"LOG-14","revision":"A"},{"differences":["recipient"],"document":"Q-318","logTiming":"before","receiptTiming":"before","receivedAt":"2027-02-03T09:51:00+08:00","recipient":"BUY-2","recordedAt":"2027-02-03T09:51:00+08:00","ref":"LOG-15","revision":"B"},{"differences":[],"document":"Q-318","logTiming":"after","receiptTiming":"after","receivedAt":"2027-02-03T10:07:00+08:00","recipient":"SEC-4","recordedAt":"2027-02-03T10:07:00+08:00","ref":"LOG-16","revision":"B"}],"version":"receipt-check/1"}},"unknown":{"packet":{"document":{"correctsRevision":"A","effectiveAt":"2027-02-03T09:00:00+08:00","issuedAt":"2027-02-03T09:42:00+08:00","ref":"Q-318","revision":"B"},"meeting":{"cutoff":"2027-02-03T10:00:00+08:00","recipient":"SEC-4","ref":"CAPEX-27"},"records":[{"document":"Q-318","receivedAt":"2027-02-03T09:15:00+08:00","recipient":"SEC-4","recordedAt":"2027-02-03T09:15:00+08:00","ref":"LOG-14","revision":"A"},{"document":"Q-318","receivedAt":"2027-02-03T09:51:00+08:00","recipient":"BUY-2","recordedAt":"2027-02-03T09:51:00+08:00","ref":"LOG-15","revision":"B"},{"document":"Q-318","receivedAt":null,"recipient":"SEC-4","recordedAt":"2027-02-03T10:07:00+08:00","ref":"LOG-16","revision":"B"}],"schema":"wse-receipt/1"},"result":{"allRecords":{"receivedAtUtc":null,"refs":["LOG-16"],"state":"unknown"},"beforeCutoff":{"receivedAtUtc":null,"refs":[],"state":"missing"},"cutoffRule":"strictly-before","document":{"correctsRevision":"A","effectiveAt":"2027-02-03T09:00:00+08:00","issuedAt":"2027-02-03T09:42:00+08:00","ref":"Q-318","revision":"B"},"effectiveTiming":"before","issueTiming":"before","limits":["reported-first-receipt-only","sources-unauthenticated","reading-and-reliance-unverified"],"meeting":{"cutoff":"2027-02-03T10:00:00+08:00","recipient":"SEC-4","ref":"CAPEX-27"},"packetSha256":"6ea9cb76c9d44b9ca53000e6a803729d87398ab46191ce644342e6d19fff5e69","permissions":{"approve":false,"execute":false,"publish":false},"records":[{"differences":["revision"],"document":"Q-318","logTiming":"before","receiptTiming":"before","receivedAt":"2027-02-03T09:15:00+08:00","recipient":"SEC-4","recordedAt":"2027-02-03T09:15:00+08:00","ref":"LOG-14","revision":"A"},{"differences":["recipient"],"document":"Q-318","logTiming":"before","receiptTiming":"before","receivedAt":"2027-02-03T09:51:00+08:00","recipient":"BUY-2","recordedAt":"2027-02-03T09:51:00+08:00","ref":"LOG-15","revision":"B"},{"differences":[],"document":"Q-318","logTiming":"after","receiptTiming":"unknown","receivedAt":null,"recipient":"SEC-4","recordedAt":"2027-02-03T10:07:00+08:00","ref":"LOG-16","revision":"B"}],"version":"receipt-check/1"}}}</script>
+<script>
+"use strict";
+const book = JSON.parse(document.getElementById("book").textContent);
+const el = id => document.getElementById(id);
+const query = new URLSearchParams(location.search);
+const key = query.get("case") ?? "late";
+const language = query.get("lang") ?? "en";
+const zh = language === "zh-Hant";
+const text = (en, tc) => zh ? tc : en;
+const address = (id, tc) => "?case=" + id + (tc ? "&lang=zh-Hant" : "");
+const clock = value => value ? value.slice(11, 16) : "—";
+const captions = {
+  late: [
+    text("After", "逾時收到"),
+    text("Seven minutes late.", "晚了七分鐘。"),
+    text("The secretary’s inbox received B at 10:07. The earlier 09:51 delivery went to purchasing.",
+         "秘書信箱在 10:07 收到 B 版。09:51 收到 B 版的是採購部。"),
+    text("Keep the meeting record. Ask the secretary to submit the correction for a separate review.",
+         "保留原始會議紀錄，請秘書將更正後的報價單另行送審。")
+  ],
+  early: [
+    text("Before", "會前收到"),
+    text("Three minutes before.", "提前三分鐘收到。"),
+    text("The secretary’s inbox received B at 09:57. The log recorded it at the same time.",
+         "秘書信箱在 09:57 收到 B 版，收件紀錄也在同一時間登錄。"),
+    text("Ask the secretary which revision the committee actually considered.", "請秘書確認委員會實際審議的是哪一版。")
+  ],
+  at: [
+    text("At 10:00", "正好 10:00"),
+    text("Exactly at the cutoff.", "剛好是截止時間。"),
+    text("The receipt and the meeting start have the same timestamp. Only a time earlier than 10:00 counts.",
+         "收件與開會時間相同。本例只有早於 10:00 才算會前收到。"),
+    text("Keep the tie visible. Check the minutes for any decision to admit the correction.",
+         "保留兩筆相同的時間，查閱會議紀錄，確認委員會是否決議納入更正內容。")
+  ],
+  unknown: [
+    text("No time", "時間不明"),
+    text("Arrival time unknown.", "無法確認收件時間。"),
+    text("The 10:07 entry has no receipt time. Neither the issue time nor the log time establishes when B arrived.",
+         "10:07 是登錄時間，收件時間欄位空白。單憑發出或登錄時間，無法判定 B 版何時送達。"),
+    text("Ask the secretary for the original delivery record with its time zone.", "請秘書提供含時區的原始送達紀錄。")
+  ],
+  delayed: [
+    text("Late log", "事後登錄"),
+    text("Early delivery, later entry.", "會前收到，事後登錄。"),
+    text("An entry made at 10:07 reports delivery at 09:57. The pre-meeting log had no receipt for B at SEC-4.",
+         "10:07 補登的紀錄顯示 09:57 已送達。會前的紀錄中，沒有 SEC-4 收到 B 版的資料。"),
+    text("Preserve the original log and attach the later evidence to a new review.", "保留原始紀錄，另行審查時再附上補登資料。")
+  ],
+  conflict: [
+    text("Conflict", "紀錄衝突"),
+    text("Two logs disagree.", "兩筆紀錄互相矛盾。"),
+    text("One record puts first delivery at 09:57. A later entry says 10:07. Both refer to B at SEC-4.",
+         "一筆紀錄顯示首次送達時間為 09:57，另一筆則為 10:07。兩筆都指向 SEC-4 收到的 B 版。"),
+    text("Keep both entries. Ask the secretary to reconcile them against the original delivery logs.",
+         "兩筆都要保留。請秘書調閱原始送達紀錄，查明差異。")
+  ]
+};
+function render() {
+  if (!Object.hasOwn(book,key) || !["en","zh-Hant"].includes(language) ||
+      ["case","lang"].some(k => query.getAll(k).length > 1)) {
+    el("invalid").hidden = false;
+    return;
+  }
+  const {result,packet} = book[key];
+  const doc = result.document;
+  const {recipient,cutoff,ref} = result.meeting;
+  const [label,answer,why,follow] = captions[key];
+  document.documentElement.lang = language;
+  el("lang").lang = text("zh-Hant","en");
+  el("lang").href = address(key,!zh);
+  el("cases").setAttribute("aria-label",text("Compare receipt records","比較不同收件紀錄"));
+  if (zh) {
+    el("home").href = "../?lang=zh-Hant";
+    el("guide").href += "#會前收到更正了嗎";
+    el("match").href += "?lang=zh-Hant";
+    el("more").href += "zh-Hant.html";
+  }
+  const words = {
+    answer, why, follow, lang:text("繁體中文","English"),
+    context:text("Fictional quote · 3 Feb 2027 · UTC+08:00","模擬報價單 · 2027 年 2 月 3 日 · UTC+08:00"),
+    question:text("Did the correction arrive before " + clock(cutoff) + "?", "更正報價單在 " + clock(cutoff) + " 前送達了嗎？"),
+    intro:text("The committee meets at " + clock(cutoff) + ". The supplier issued quote " + doc.ref + " revision B at " + clock(doc.issuedAt) + " and listed " + clock(doc.effectiveAt) + " as its effective time. Check delivery to the secretary’s inbox (" + recipient + ").",
+               "委員會於 " + clock(cutoff) + " 開會。供應商在 " + clock(doc.issuedAt) + " 發出 " + doc.ref + " 報價單 B 版，註明從 " + clock(doc.effectiveAt) + " 起生效。請核對秘書信箱（" + recipient + "）的收件紀錄。"),
+    then:text("Logs before 10:00", "10:00 前的紀錄"), now:text("All logs", "全部紀錄"),
+    limits:text("Delivery alone cannot show who read or used the quote. This check grants no authority to approve or act.",
+                "收件紀錄無法證明誰已閱讀或採用報價單。本檢查不授予核准或執行權限。"),
+    logs:text("Receipt records","收件紀錄"), identity:ref + " · " + doc.ref + " · " + doc.correctsRevision + " → " + doc.revision,
+    copy:text("Log · revision","紀錄 · 版次"), recipient:text("Inbox","信箱"), received:text("Received","收件"), logged:text("Logged","登錄"),
+    scope:text("Only B at SEC-4 matches. A is the old quote. BUY-2 is the purchasing inbox.",
+               "只有 SEC-4 收到的 B 版符合查詢條件。A 版是舊報價單，BUY-2 是採購部信箱。"),
+    replay:text("Download and replay the check","下載資料並在本機重現結果"),
+    method:text("These are prepared alternatives. No upload is needed. Download the input and run the Python command from the repository root.",
+                "這些是預先算好的模擬情境，無須上傳。請下載輸入檔，在專案根目錄執行這行 Python 指令。"),
+    input:text("Input","輸入"), output:text("Result","結果"),
+    guide:text("How this check works","檢查方法"), match:text("Check the scope of a record","核對文件範圍"),
+    more:text("Choose another decision","選擇其他決策")
+  };
+  for (const [id,s] of Object.entries(words)) el(id).textContent = s;
+  document.title = label + " · " + words.question + " · World Standards Engine";
+  for (const [id,[name]] of Object.entries(captions)) {
+    const a = document.createElement("a");
+    a.href = address(id,zh);
+    a.textContent = name;
+    if (id === key) a.setAttribute("aria-current","page");
+    el("cases").append(a);
+  }
+  const states = {
+    before:text("Before cutoff","早於截止時間"), after:text("After cutoff","晚於截止時間"),
+    at:text("At cutoff","正好截止"), unknown:text("Time unknown","時間不明"),
+    missing:text("No matching log","無相符紀錄"), conflict:text("Conflicting times","時間衝突")
+  };
+  for (const id of ["beforeCutoff","allRecords"]) {
+    const view = result[id];
+    const stamp = document.createElement("span");
+    const source = result.records.find(r => view.refs.includes(r.ref));
+    stamp.textContent = view.receivedAtUtc ? clock(source.receivedAt) : "—";
+    el(id).dataset.state = view.state;
+    el(id).append(stamp,states[view.state]);
+  }
+  for (const r of result.records) {
+    const tr = el("records").insertRow();
+    if (!r.differences.length) tr.className = "match";
+    const th = document.createElement("th");
+    th.scope = "row";
+    th.textContent = r.ref + " · " + r.revision;
+    tr.append(th);
+    for (const s of [r.recipient,clock(r.receivedAt),clock(r.recordedAt)]) tr.insertCell().textContent = s;
+  }
+  for (const [id,obj] of Object.entries({packet,result})) {
+    const a = el(id + "File");
+    const data = JSON.stringify(obj,null,2) + "\n";
+    el(id).textContent = data;
+    a.href = URL.createObjectURL(new Blob([data],{type:"application/json"}));
+    a.download = "receipt-" + key + "-" + id + ".json";
+    a.textContent = text("Download JSON","下載 JSON");
+  }
+  el("command").textContent = "python -m wse.receipt " + el("packetFile").download;
+  el("reader").hidden = false;
+}
+render();
+</script>
+</body>
+</html>

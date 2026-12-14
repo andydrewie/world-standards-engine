@@ -281,7 +281,8 @@ function story(){
   const timing=sameDay?t("All versions use the same cutoff. To date a correction, obtain the original notice and its receipt time.",
     "各版本採用相同的資料截止日。要確認何時得知更正，須查閱原始通知與收件時間。"):"";
   return `<p class="guide" role="status">${pair(guides[selected-1])}</p>
-    <p class="basis"><strong>${t("Evidence through ","資料截止日 ")}${esc(cutoff)}</strong> ${timing}</p>`;
+    <p class="basis"><strong>${t("Evidence through ","資料截止日 ")}${esc(cutoff)}</strong> ${timing}
+      ${sameDay && !local ? `<a href="${site}receipt/${t("","?lang=zh-Hant")}">${t("Compare a separate example with a meeting time","另看模擬案例，核對開會與收件時間")} →</a>` : ""}</p>`;
 }
 function renderResult(active){
   const version=packet.versions[selected-1];

@@ -48,6 +48,8 @@ header a { padding: 8px 0; text-decoration: none }
 .kicker, time { font-weight: 750; color: var(--teal); font-size: .81rem; letter-spacing: .075em; text-transform: uppercase }
 .lead h1 { margin: .55rem 0 .65rem }
 #scope, #basis, #limits, #files-note { color: var(--soft) }
+.clock { margin:.6rem 0 1rem; font-size:.95rem; color:var(--soft) }
+.clock a { text-underline-offset:.2em }
 nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-bottom: 16px }
 nav a {
   padding: 14px clamp(12px, 2vw, 22px);
@@ -201,6 +203,7 @@ footer a { padding: .45em 0 }
   <section class="checks" aria-labelledby="checks-title">
     <h2 id="checks-title"></h2>
     <p id="basis"></p>
+    <p class="clock"><span id="timing"></span> <a id="receipt" href="../receipt/"></a></p>
     <div id="groups"></div>
   </section>
   <details id="metadata">
@@ -488,6 +491,10 @@ function show() {
   text("replay", t("Replay locally", "在本機重現"));
   text("directory", t("Explore the standards", "瀏覽準則"));
   $("directory").href = "../standards/?task=advance" + t("", "&lang=zh-Hant");
+  text("timing", t("These records use calendar dates. A meeting on the same day needs the time of receipt.",
+    "本案例僅記錄日期。若同日開會，還須查明幾點收到資料。"));
+  text("receipt", t("Compare receipt times in another example →", "另看收件時間比對範例 →"));
+  $("receipt").href = "../receipt/" + t("", "?lang=zh-Hant");
   document.querySelector("main").hidden = false;
 }
 

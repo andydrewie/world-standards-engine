@@ -453,8 +453,18 @@ p.next {margin-top:15px}
 /* Input and structured decision output */
 /* Keep the ready result readable under the public landing page's dark banner theme. */
 #decision[data-status=ready-within-assessed-scope] .banner{background:#e7f1e9}
-#executive .call #inspect-primary{color:var(--tone);margin:.35rem 0 -.5rem}
-#executive .call #inspect-primary:focus-visible{outline-color:white}
+#executive .call .text-link{color:var(--tone)}
+#executive .call #inspect-primary{margin:.35rem 0 -.5rem}
+#executive .call :focus-visible{outline-color:white}
+#other-decisions,#order-checklist + #start-local{display:inline-flex;align-items:center;min-height:44px;font-size:.93rem;font-weight:650}
+#executive #order-checklist{margin-top:1rem;border-bottom:1px solid var(--rule)}
+.copy-block{margin-top:.9rem}
+.copy-block .row{gap:.25rem 1rem}
+#copy-handoff{color:var(--pine);background:var(--tone);border-color:transparent}
+#copy-handoff:hover{background:white}
+.copy-status:not(:empty){margin-top:.7rem;font-size:.94rem;font-weight:650;scroll-margin-top:1rem}
+.copy-block pre{background:white;color:var(--ink);border:1px solid var(--rule);border-radius:6px;margin:.7rem 0 0;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.55;max-width:75ch;user-select:all}
+.shift-warning{border-left:3px solid var(--tone);color:var(--tone);margin-bottom:.6rem;padding-left:.75rem;font-weight:650}
 #shift-note{margin-top:1rem;padding-top:.85rem}
 #shift-note p{text-wrap:pretty}
 #shift-note p+p{margin-top:.5rem}
@@ -462,6 +472,11 @@ p.next {margin-top:15px}
 .shift-source{border-top:1px solid var(--rule);margin-top:1rem;padding-top:.75rem}
 #consent-trace .shift-links a{display:inline-flex;align-items:center;min-height:44px;font-size:.94rem;font-weight:650}
 @media screen and (max-width:440px){
+  #executive:has(#shift-note) .brief-header{gap:0 .5rem}
+  #other-decisions{font-size:.875rem}
+  .copy-block .row{gap:.25rem .75rem}
+  .copy-block pre{padding:.7rem}
+  #copy-handoff,#executive #open-checklist{font-size:.875rem}
   #executive:has(#shift-note) .brief-header .eyebrow{letter-spacing:.025em;text-wrap:pretty}
   #executive:lang(zh-Hant):has(#shift-note) #question{font-size:clamp(1.35rem,6.65vw,2.3rem);line-height:1.22;letter-spacing:0}
   #shift-note{margin-top:.7rem;padding-top:.6rem}
@@ -473,6 +488,7 @@ p.next {margin-top:15px}
   .call:has(#shift-note) h2{font-size:1.55rem}
 }
 @media print{
+  #other-decisions,#executive #start-local,.copy-block,#order-checklist{display:none!important}
   .summary-only #shift-note{margin-top:8pt;padding-top:6pt}
   .summary-only #shift-note .shift-limit{color:var(--ink);font-size:10.5pt}
   .summary-only .shift-source{margin-top:6pt;padding-top:5pt}
@@ -1169,7 +1185,7 @@ function buyerRecord() {
   const covered=scope.adhesive;
   const proposed=input().proposal.adhesive;
   const reply=earlier ?
-    t(`Only ${covered} was approved. No reply for ${proposed} is on file.`,`買方只核准了 ${covered}，尚無 ${proposed} 的回覆紀錄。`) :
+    t(`Only ${covered} was approved. No reply for ${proposed} was recorded by this date.`,`截至當日，買方只核准了 ${covered}，尚無 ${proposed} 的回覆紀錄。`) :
     consent.state==="no" ? t(`The buyer refused ${covered}.`,`買方拒絕改用 ${covered}。`) :
     t(`The buyer approved ${covered} in writing.`,`買方已書面同意改用 ${covered}。`);
   const coverage=earlier ? t(`Does not cover ${proposed}`,`不適用於 ${proposed}`) : t("Scope matches","與提案範圍相符");
@@ -1178,32 +1194,115 @@ function buyerRecord() {
 
 // Suggested instructions for the three prepared replies. These are not new
 // evidence, completed notifications or additional tasks in the exported brief.
-function shiftNote(b) {
+function shiftNote({record,reply}) {
+  const b=review.brief;
   const {before,proposed}=b.proposalDelta.adhesive;
   const {order,site}=b.subject;
   const account=t(...check("consent").owner);
+  const owner=t(...b.owner), supplier=t(...check("notice").owner);
+  // The earlier packet has no later records of its own. Recognize a predecessor
+  // without importing the reply from either of its alternative continuations.
+  const earlier=Object.values(data.examples).some(({brief})=>
+    brief.previous===b.assessment && brief.cutoff>b.cutoff);
+  const warning=earlier?t(`Earlier review · ${b.cutoff} only. Do not assign work from this snapshot. Check for a later reply.`,
+    `僅供回顧 ${b.cutoff} 當日情況。請先查核後續回覆，勿依這份舊紀錄派工。`):"";
   const actions={
     "seek-evidence":[
-      t(`Ask the buyer for dated written consent to use ${proposed} for ${order} at ${site}.`,
-        `請買方出具載明日期的書面同意書，確認 ${site} 廠的 ${order} 訂單可改用 ${proposed}。`),
-      t(`Tell the supplier to hold ${proposed}.`,`通知供應商暫緩改用 ${proposed}。`)
+      t(`Would check the approved order file first and ask the buyer for dated written consent for ${proposed} only if no reply was on file.`,
+        `當時應先查核公司核准的訂單檔案。若仍查無回覆，才向買方索取註明日期的 ${proposed} 書面同意書。`),
+      t(`Would ask the supplier to hold ${proposed}.`,`當時應通知供應商暫緩改用 ${proposed}。`)
     ],
     "hold-proposal":[
-      t("Keep the refusal. For a revised proposal, ask the buyer for dated written consent naming the revision.",
-        "保留拒絕紀錄。提案修訂後，請買方另行出具載明版次和日期的書面同意書。"),
+      t("Keep the refusal. Any revision needs fresh, dated written consent. Check the approved order file first and request only missing records.",
+        "保留拒絕紀錄。修訂提案須另有買方註明日期的書面同意。先查核公司核准的訂單檔案，只索取缺少的資料。"),
       t(`Tell the supplier to stop the switch to ${proposed}.`,`通知供應商停止改用 ${proposed} 的計畫。`)
     ],
     "human-review":[
-      t(`Have the ${account.toLowerCase()} request the original ${proposed} consent from the buyer for review.`,
-        `請${account}向買方索取 ${proposed} 書面同意原件，核對後送審。`),
+      t(`Check the approved order file for the original ${proposed} consent. Ask the ${account.toLowerCase()} to obtain it only if missing. Send matching evidence to the authorized reviewer.`,
+        `先查核公司核准的訂單檔案，確認 ${proposed} 書面同意原件是否相符。僅在缺件時請${account}補齊。核對後交由權責人員審查。`),
       t(`Tell the supplier to await internal approval for ${proposed}.`,`通知供應商改用 ${proposed} 仍須等候內部核准。`)
     ]
   }[b.handoff];
-  const line=(role,action)=>`<p><b>${pair(role)} <span>→</span></b> ${esc(action)}</p>`;
-  return `${line(b.owner,actions[0])}
-    ${line(check("notice").owner,actions[1])}
-    <p class="shift-limit">${esc(t(`${before} is a fallback only within its approved scope. This review cannot authorize production, installation or shipment.`,
-      `${before} 僅能在原核准範圍內列為備案。本次審查不授權投產、安裝或出貨。`))}</p>`;
+  const limit=t(`${before} is a fallback only within its approved scope. This review cannot authorize production, installation or shipment.`,
+    `${before} 僅能在原核准範圍內列為備案。本次審查不授權投產、安裝或出貨。`);
+  const line=(role,action)=>`<p><b>${esc(role)} <span>→</span></b> ${esc(action)}</p>`;
+  const html=`${warning?`<div class="shift-warning">${esc(warning)}</div>`:""}
+    ${line(owner,actions[0])}
+    ${line(supplier,actions[1])}
+    <p class="shift-limit">${esc(limit)}</p>`;
+  const {equipment,pack,feed,processor}=input().proposal;
+  const lines=[
+    `${t("Fictional order","模擬訂單")} · ${order} · ${site} · ${t("Adhesive","黏著劑")} ${before} → ${proposed}`,
+    warning || `${t("Evidence through","佐證截止日")} ${b.cutoff} · ${t("For review only","僅供審查")}`,
+    `${t(...b.headline)} · ${reply}`,
+    `${owner} → ${actions[0]}`,
+    `${supplier} → ${actions[1]}`,
+    limit,
+    `${t("Planned change","預計變更日")} ${b.date} · ${equipment} · ${pack} · ${feed} · ${processor}`,
+    `${t("Reviewer entry","審查紀錄")} ${record.recorded} · ${t("No original reply attached here. No authority to act or publish.","此處未附回覆原件，不授予執行或發布權限。")}`,
+    `${t("Assessment ID (first 12 characters)","評估識別碼（前 12 碼）")} · ${b.assessment.slice(0,12)}`
+  ];
+  if(shareExamples && document.documentElement.dataset.site){
+    const url=new URL(location.pathname,location.origin);
+    url.searchParams.set("example",example);
+    if(zh)url.searchParams.set("lang","zh-Hant");
+    url.hash="executive";
+    lines.push(url.href);
+  }
+  return {html,text:lines.join("\n")};
+}
+
+function blankChecklist(){
+  return [
+    t("Order handoff · For review only","訂單交接單 · 僅供審查"),
+    t("Order ___  Buyer ___  Site ___","訂單 ___  買方 ___  廠區 ___"),
+    t("Line ___  Lot ___","產線 ___  批號 ___"),
+    t("Current ___  Proposed ___","現行版次 ___  擬用版次 ___"),
+    t("Planned change date ___","預計變更日 ___"),
+    t("Evidence through ___","佐證截止日 ___"),
+    t("Check the approved order file first. Request only missing records.","先查核公司核准的訂單檔案，只索取缺少的資料。"),
+    t("Latest reply ___  Date ___","最新回覆 ___  日期 ___"),
+    t("Scope ___  Original file ___","適用範圍 ___  原件位置 ___"),
+    t("Missing evidence ___","缺少的佐證 ___"),
+    t("Owner ___  Next step ___","負責人 ___  下一步 ___"),
+    t("When to recheck ___","重審時機 ___"),
+    t("Fallback and limits ___","備案及限制 ___"),
+    t("Authorized reviewer ___","權責審查人員 ___"),
+    t("No authority to act or publish.","本表不授予執行或發布權限。")
+  ].join("\n");
+}
+
+function copyBlock(id,label,text){
+  const sample=id==="handoff";
+  return `<div class="copy-block">
+    <div class="row">
+      <button id="copy-${id}" aria-controls="${id}-text">${label}</button>
+      ${sample?`<button class="text-link" id="open-checklist" aria-controls="order-checklist">${t("Blank checklist","空白交接單")} ↓</button>`:""}
+    </div>
+    <div class="copy-status" role="status"></div>
+    <pre id="${id}-text" tabindex="0" aria-label="${t("Plain text","純文字")} · ${label}" ${sample?"hidden":""}>${esc(text)}</pre>
+  </div>`;
+}
+
+async function copyForReview(button){
+  const block=button.closest(".copy-block");
+  const text=block.querySelector("pre"), status=block.querySelector(".copy-status");
+  try{
+    await navigator.clipboard.writeText(text.textContent);
+    status.textContent=t("Copied. Nothing was sent.","已複製，未傳送。");
+  }catch{
+    // A permission prompt can outlive a change of reply or language.
+    if(!button.isConnected)return;
+    status.textContent=t("Use Copy on the selected text below.","請使用裝置的「複製」功能複製下方選取的文字。");
+    text.hidden=false;
+    text.focus({preventScroll:true});
+    const range=document.createRange();
+    range.selectNodeContents(text);
+    const selection=window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    status.scrollIntoView({block:"start"});
+  }
 }
 
 function consentTrace({consent,record,scope,reply,coverage}) {
@@ -1269,20 +1368,38 @@ function consentTrace({consent,record,scope,reply,coverage}) {
 function renderOrder(render) {
   const expanded=$("#consent-trace") && $("#audit").open;
   render();
+  // A direct link to #executive bypasses the site's main navigation.
+  const header=$("#executive .brief-header"), setup=$("#start-local");
+  if(document.documentElement.dataset.site){
+    header.insertAdjacentHTML("beforeend",`<a id="other-decisions" href="reviews/${t("","zh-Hant.html")}">${t("Other decisions","其他決策案例")} →</a>`);
+  }
   const buyer=buyerRecord();
   if(!buyer)return;
   const call=$("#executive .call"), inspect=$("#inspect-primary");
+  call.removeAttribute("aria-atomic");
   call.querySelector(".eyebrow").textContent=t("Sample shift note · Review only","交接範例 · 僅供審查");
   call.querySelector(".reason").textContent=buyer.reply;
   const note=call.querySelector(".assignment");
   note.id="shift-note";
-  note.innerHTML=shiftNote(review.brief);
+  const handoff=shiftNote(buyer);
+  note.innerHTML=handoff.html;
+  note.insertAdjacentHTML("beforebegin",copyBlock("handoff",t("Copy handoff","複製交接範例"),handoff.text));
+  $("#model-io").insertAdjacentHTML("beforebegin",`<details id="order-checklist">
+    <summary>${t("Blank checklist for your order · No installation","自己的訂單可用空白交接單 · 免安裝")}</summary>
+    <p>${t("Copy this into your approved system and fill it in privately. No upload is needed. The checklist does not evaluate your order.",
+      "請將空白交接單複製到公司核准的系統內填寫。無須上傳，交接單也不會自動評估訂單。")}</p>
+    ${copyBlock("checklist",t("Copy blank checklist","複製空白交接單"),blankChecklist())}
+  </details>`);
+  if(setup){
+    setup.textContent=t("Computer setup for new reviews","在電腦上設定新訂單審查環境")+" →";
+    $("#order-checklist").after(setup);
+  }
   const reason=$("#executive .pivot");
   reason.textContent=t(...review.brief.reason);
   reason.nextElementSibling.textContent=t(...review.brief.nextStep);
   reason.parentElement.insertAdjacentHTML("beforeend",`<p class="meta shift-source">${t(
-    "The record contains reviewer entries only. No original buyer reply is attached.",
-    "本案僅有審查紀錄，未附買方回覆原件。")}</p>`);
+    "This example contains reviewer entries only. No original buyer reply is attached here.",
+    "本範例僅有審查紀錄，未附買方回覆原件。")}</p>`);
   inspect.textContent=t("Inspect the evidence and dates","查閱佐證與日期")+" ↓";
   inspect.setAttribute("aria-controls","audit");
   call.append(inspect);
@@ -1573,6 +1690,8 @@ document.addEventListener("click",async e=>{
   }
   try{
     switch(el.id){
+      case "copy-handoff": case "copy-checklist": await copyForReview(el);break;
+      case "open-checklist": goTo("order-checklist");break;
       case "lang": zh=!zh;renderOrder(redraw);updateAddress(true);$("#lang").focus({preventScroll:true});break;
       case "work-toggle": case "to-order": view.focus({preventScroll:true});$("#exercise").scrollIntoView();break;
       case "to-tasks": goTo("work-list");break;

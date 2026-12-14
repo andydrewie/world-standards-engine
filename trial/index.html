@@ -96,11 +96,22 @@ td :is(input,select) {
 #total > * { padding-block:.8rem; font-weight:750 }
 #outcome { border-left:3px solid var(--teal); margin:1rem 0; padding:1rem; font-size:1rem }
 #outcome strong { display:block }
+#outcome p:empty { display:none }
+#delta { white-space:pre-line }
+#targets { margin-top:.65rem; padding-top:.65rem; border-top:1px solid var(--line) }
+#targets p:first-child { font-weight:650 }
+#next { margin-top:.8rem }
 #outcome[data-stop] { background:#ffefde; border-color:var(--rust); color:var(--rust) }
 #problem { color:var(--rust); font-weight:650; padding-top:.8rem }
 #problem:empty { display:none }
 footer { border-top:1px solid var(--line); padding:1rem 0 2rem; justify-content:flex-start; flex-wrap:wrap; gap:.25rem 1.5rem }
 .print-only { display:none }
+@media screen and (min-width:766px) {
+  #measure { row-gap:0; grid-template-rows:auto auto 1fr }
+  .entry { grid-area:1 / 2 / 3; padding-bottom:1rem }
+  .summary { grid-area:2 / 1 / 4 }
+  .finish { grid-area:3 / 2 }
+}
 @media (max-width:930px) {
   body { font-size:16px }
   #desk > * { padding:1.2rem }
@@ -140,27 +151,28 @@ footer { border-top:1px solid var(--line); padding:1rem 0 2rem; justify-content:
   th:first-child { width:41% }
   .actions { gap:.4rem .9rem }
 }
-@page { margin:15mm }
+@page { margin:12mm }
 @media print {
-  body { width:auto; color:black; font-size:10.5pt; line-height:1.32 }
+  body { width:auto; color:black; font-size:10.5pt; line-height:1.24 }
   * { background:white !important; color:black !important }
   header,footer,.lead,.actions,fieldset,details,#measure .intro :is(.tag,#how,#privacy),
   .handoff-only #measure,td > * { display:none }
   .print-only,#desk,#measure { display:block }
   #desk,#case,#handoff,#measure { margin:0; border:none; padding:0; overflow:visible; gap:0 }
-  #dates { display:flex; margin:.4rem 0 1rem; gap:.75rem; border-bottom:1pt solid }
-  #dates li { display:block; border:0; flex:1 }
+  #dates { display:flex; margin:.25rem 0 .5rem; gap:.75rem; border-bottom:1pt solid }
+  #dates li { display:block; padding:.3rem 0; border:0; flex:1 }
   time { display:block; font-size:10pt }
   h2,#measure h2 { font-size:16pt; margin:.4rem 0 }
-  #todo { margin:.6rem 0; gap:.55rem }
+  #todo { margin:.5rem 0; gap:.4rem }
   #todo li:before { content:""; border:1pt solid; width:.9rem; height:.9rem }
-  #caution,#receipt { border-top:1pt solid; padding:.3rem 0; margin-top:.65rem }
+  #caution,#receipt { border-top:1pt solid; padding:.3rem 0; margin-top:.45rem }
   #receipt { font-size:8pt }
   .note,#outcome,table,td,th,thead th,#total > * { font-size:10pt; padding:2pt 4pt; margin:.3rem 0 }
   table { margin:.4rem 0 }
   td,th { border:.5pt solid #999 }
   td:after { content:attr(data-value) }
   #outcome { border:0 }
+  #targets,#next,#stop { margin-top:.3rem; padding:0; border:0 }
   .handoff-only #todo { gap:1rem }
 }
 </style>
@@ -228,9 +240,9 @@ footer { border-top:1px solid var(--line); padding:1rem 0 2rem; justify-content:
   <section id="measure" class="split" aria-labelledby="work">
     <div class="intro">
       <p class="tag" data-zh="主管與承辦人 · 模擬比較">Director and operator · Simulated comparison</p>
-      <h2 id="work" data-zh="工時與等待時間差多少？">Which work changed?</h2>
+      <h2 id="work" data-zh="比較工時與等待時間">Compare work and waits</h2>
       <p class="print-only" id="method" data-zh="僅供模擬，兩種做法採用相同紀錄、期限與管控措施。">Fictional comparison only. Use the same records, deadline and controls.</p>
-      <p id="how" data-zh="將所有人的準備、登錄、審查、交接及更正時間加總。等同事再寄一次資料與等買方回覆分開計時，兩者都不算入工時。">Add everyone’s time, including setup, entry, review, handoff and corrections. Keep waits for duplicate records and buyer replies separate from staff work.</p>
+      <p id="how" data-zh="準備與登錄包含訓練及承辦人登錄回覆的時間。審查與更正包含客戶主管核對原件、審查人員確認適用範圍、採購交接與補正。每個人的每項工時只計一次。">Setup includes training and logging the reply. Review includes the account lead’s check, the reviewer’s scope check, the handoff to purchasing and fixes. Count each person’s time once.</p>
       <details id="fair">
         <summary data-zh="怎麼公平比較？">How to run a fair comparison</summary>
         <p data-zh="先保存現行清單的結果。另一組用相同資料、期限與管控措施，在本機使用 WSE。由獨立審查人員核對兩組結果，確認有無漏掉買方拒絕，或誤擋仍在核准範圍的 A1。">Save the ordinary checklist first. A second team uses local WSE with the same records, deadline and controls. Have an independent reader check both for a missed refusal or a false hold on in-scope A1.</p>
@@ -252,12 +264,22 @@ footer { border-top:1px solid var(--line); padding:1rem 0 2rem; justify-content:
         <tbody></tbody>
       </table>
       <p id="problem" role="alert"></p>
-      <p id="units" class="note" data-zh="空白代表未量測。工時以人分鐘計，等待以經過的分鐘數計。">Blank means unmeasured. Work is in person-minutes. Waits are in elapsed minutes.</p>
+      <p id="units" class="note" data-zh="填 0 到 9999 的整數，未量測請留白。工時以人分鐘計。兩種等待時間可能重疊，分開記錄經過的分鐘數。">Enter whole numbers from 0 to 9999. Leave unmeasured values blank. Work is in person-minutes. Waits can overlap. Record elapsed minutes separately.</p>
+    </div>
+    <div class="summary">
       <div id="outcome" aria-live="polite" aria-atomic="true">
         <strong id="difference"></strong>
         <p id="delta"></p>
+        <div id="targets" hidden>
+          <p data-zh="一次只調整一項 WSE 工時，多少人分鐘能打平？">Break-even for one WSE task at a time (person-minutes)</p>
+          <p id="entry-limit"></p>
+          <p id="review-limit"></p>
+        </div>
       </div>
-      <p id="stop" data-zh="若有漏判、誤擋或爭議未解，先停止並查明原因。若清單同樣可靠且不多花工時，就沿用清單。單一案例無法證明效益。">Stop and investigate a missed blocker, false hold or unresolved dispute. Keep the checklist if it works as reliably with no extra effort. One case cannot establish savings.</p>
+      <p id="next" data-zh="先請審查人員在清單附上註明日期的佐證連結。採購能否直接找到正確資料？記錄重複索取次數、每個人的工時，以及從收件到正確交接的時間。">Ask the reviewer to link the dated record on the checklist. Can purchasing find it? Count repeats, staff time and elapsed time from receipt to a correct handoff.</p>
+    </div>
+    <div class="finish">
+      <p id="stop" data-zh="兩種做法都須保留所有必要的查核。若有漏判、誤擋或爭議未解，先停止並查明原因。單一案例不足以決定導入。">Keep every required check in both methods. Stop and investigate any miss, false hold or dispute. One case cannot justify rollout.</p>
       <div class="actions" id="notes-actions">
         <button type="button" class="primary save" data-zh="下載交接單與比較表">Download both (.txt)</button>
         <button type="button" class="print" data-zh="列印兩份">Print both</button>
@@ -267,7 +289,7 @@ footer { border-top:1px solid var(--line); padding:1rem 0 2rem; justify-content:
 </main>
 <footer>
   <a id="reply" href="../?example=refused#executive" data-zh="比較買方的三種回覆">Compare three buyer replies</a>
-  <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/TRIAL.md" data-zh="試辦方法與限制">Trial guide</a>
+  <a id="guide" href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/TRIAL.md" data-zh="試辦方法與限制">Trial guide</a>
   <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/CHAIN.md" data-zh="在本機審查新訂單">Run a new order locally</a>
 </footer>
 <p class="print-only" id="receipt"></p>
@@ -352,6 +374,9 @@ function checklist() {
     refusal.check + " = " + refusal.state].join(" · "));
   line.id = "entry-line";
   el("todo").firstChild.append(line);
+  const source = node("small", refusal.ref);
+  source.className = "print-only";
+  el("todo").firstChild.append(source);
 }
 
 // The figures only compare fictional work logs. They never change the WSE result.
@@ -363,9 +388,10 @@ const rows = [
   ["repeat","Repeat requests","重複索取次數",2,1],
   ["internal","Repeat wait (min)","等補寄（分）",30,10],
   ["buyer","Buyer wait (min)","等買方（分）",90,90],
-  ["miss","Missed refusal?","漏判拒絕？","no","no"],
-  ["falseHold","False hold?","誤擋？","no","no"]
+  ["miss","Missed A2 refusal?","漏看買方拒絕 A2 的回覆？","no","no"],
+  ["falseHold","False hold on A1?","誤擋 A1？","no","no"]
 ];
+const maxInput = 9999;
 const field = (name, arm) => el(name + "-" + arm);
 const prompt = () => tr("Use whole numbers from 0 to 9999.", "請填 0 至 9999 的整數。");
 function buildTable() {
@@ -381,10 +407,10 @@ function buildTable() {
       if (name === "total") control = node("span","—");
       else if (name === "miss" || name === "falseHold") {
         control = document.createElement("select");
-        for (const key of ["","no","yes"]) control.add(new Option(key, key));
+        for (const key of ["","no","yes","unsure"]) control.add(new Option(key, key));
       } else {
         control = document.createElement("input");
-        Object.assign(control, {type:"number", inputMode:"numeric", min:0, max:9999, step:1});
+        Object.assign(control, {type:"number", inputMode:"numeric", min:0, max:maxInput, step:1});
       }
       control.id = name + "-" + arm;
       if (name !== "total") {
@@ -414,6 +440,25 @@ function values(arm) {
   return data;
 }
 
+function timeLimit(name, baseline, fixed) {
+  const label = text("label-" + name) + " · ";
+  const tie = baseline - fixed;
+  if (tie < 0) return label + tr("Even 0 exceeds the checklist by ", "即使降到 0，仍多花 ") + (-tie) + tr(".", " 人分鐘。");
+  if (tie === 0) return label + tr("0 ties. Less work is impossible.", "降到 0 也只能打平。");
+  if (tie > maxInput) return label + tr("Every allowed value uses less time.", "填寫範圍內的任何數值都比清單省時。");
+  return label + baseline + " − " + fixed + " = " + tie
+    + tr(" to tie, ≤", " 可打平，至多 ") + (tie - 1) + tr(" for less work.", " 才能縮短工時。");
+}
+
+function issues(arm, log) {
+  const reasons = [];
+  if (log.miss === "yes") reasons.push(tr("missed the A2 refusal","漏看買方拒絕 A2 的回覆"));
+  if (log.falseHold === "yes") reasons.push(tr("wrongly held A1","誤擋 A1"));
+  if ([log.miss,log.falseHold].includes("unsure")) reasons.push(tr("has a disputed check","判讀待釐清"));
+  const team = arm === "ordinary" ? tr("The checklist team","清單組") : tr("The team using WSE","WSE 組");
+  return reasons.map(reason => team + tr(" ","") + reason + tr(".","。")).join(tr(" ",""));
+}
+
 function compare() {
   const [a,b] = arms.map(values);
   const invalid = document.querySelector("#figures [aria-invalid=true]");
@@ -431,26 +476,33 @@ function compare() {
   const logs = [...Object.values(a), ...Object.values(b)];
   el("sample").hidden = !!error || logs.some(v => v !== null);
   el("clear").hidden = !el("sample").hidden;
-  const stopped = logs.includes("yes");
-  el("outcome").toggleAttribute("data-stop", stopped);
-  const complete = !error && !logs.includes(null);
-  let headline = tr("Complete both columns to compare.", "兩欄填妥後即可比較。");
-  let detail = "";
-  if (complete) {
-    const change = b.total - a.total;
-    const difference = change > 0 ? "+" + change : String(change);
-    headline = tr("Change in staff time with WSE · ", "使用 WSE 的工時差異 · ") + difference + tr(" person-minutes"," 人分鐘");
-    const pair = key => a[key] + " → " + b[key];
-    detail = tr("Checklist → WSE. Repeat requests ", "清單 → WSE。重複索取 ") + pair("repeat")
-      + tr(" · Repeat wait ", " 次 · 等補寄 ") + pair("internal")
-      + tr(" min · Buyer wait ", " 分 · 等買方 ") + pair("buyer") + tr(" min", " 分");
+  const problems = [issues("ordinary",a), issues("assisted",b)].filter(Boolean);
+  const ready = !problems.length && !error && !logs.includes(null);
+  el("outcome").toggleAttribute("data-stop", !!problems.length);
+  el("targets").hidden = !ready;
+  el("next").hidden = !!problems.length;
+  if (!ready) {
+    put("difference", problems.length ? tr("Stop and investigate. ", "先停止，查明原因。") + problems.join(tr(" ",""))
+      : error ? tr("Correct the highlighted entries.", "請更正標示的欄位。")
+      : tr("Complete both columns to compare.", "兩欄填妥後即可比較。"));
+    for (const id of ["delta","entry-limit","review-limit"]) put(id, "");
+    return;
   }
-  if (stopped) {
-    if (complete) detail = headline + " · " + detail;
-    headline = tr("Stop. Investigate the missed or false hold.", "先停止，查明漏判或誤擋的原因。");
-  }
-  put("difference", headline);
-  put("delta", detail);
+  const change = b.total - a.total;
+  const longerWait = b.internal > a.internal || b.buyer > a.buyer;
+  const action = change >= 0 ? tr("Keep the checklist","沿用清單")
+    : longerWait ? tr("Review the longer wait","先查明等待變長的原因") : tr("Test another order","再比較一筆訂單");
+  const signed = n => n > 0 ? "+" + n : String(n);
+  put("difference", action + " · " + (change === 0 ? tr("Equal staff time","兩者工時相同")
+    : tr("WSE ","WSE 工時 ") + signed(change) + tr(" person-minutes"," 人分鐘")));
+  const pair = key => a[key] + " → " + b[key];
+  put("delta", tr("Setup and entry ","準備與登錄 ") + signed(b.entry - a.entry)
+    + tr(" · Review and fixes "," · 審查與更正 ") + signed(b.review - a.review) + tr(" person-minutes.\n"," 人分鐘。\n")
+    + tr("Checklist → WSE. Repeat requests ", "清單 → WSE。重複索取 ") + pair("repeat")
+    + tr(" · Repeat wait ", " 次 · 等補寄 ") + pair("internal")
+    + tr(" min · Buyer wait ", " 分 · 等買方 ") + pair("buyer") + tr(" min", " 分"));
+  put("entry-limit", timeLimit("entry",a.total,b.review));
+  put("review-limit", timeLimit("review",a.total,b.entry));
 }
 
 function displayValue(name,arm) {
@@ -474,7 +526,10 @@ function handout(both) {
       const pair = arms.map(arm => displayValue(name,arm));
       lines.push(tr(en,tw) + "     " + pair.join("  /  "));
     }
-    lines.push("", text("difference"), text("delta"), text("stop"));
+    lines.push("");
+    for (const line of document.querySelectorAll("#outcome strong, #outcome p, #stop, #next")) {
+      if (!line.closest("[hidden]") && line.textContent) lines.push(line.textContent);
+    }
   }
   lines.push("",text("receipt"),"");
   return lines.join("\n");
@@ -486,6 +541,7 @@ function language() {
   put("lang", tr("繁體中文","English"));
   document.title = tr("One handoff","交接演練") + " · World Standards Engine";
   el("home").href = tr("../","../?lang=zh-Hant");
+  el("guide").hash = tr("","一張清單就夠了嗎");
   el("reply").href = tr("../?example=refused#executive","../?example=refused&lang=zh-Hant#executive");
   for (const label of document.querySelectorAll("[data-zh]")) {
     label.dataset.en ??= label.textContent.trim();
@@ -496,6 +552,7 @@ function language() {
     select.options[0].text = "—";
     select.options[1].text = tr("No","否");
     select.options[2].text = tr("Yes","是");
+    select.options[3].text = tr("Unsure","待釐清");
   }
   evidence();
   checklist();

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Family reading grant · World Standards Engine</title>
+<style>
+:root { --ink:#123d3b; --teal:#096459; --paper:#fbfaf4; --line:#c7d5ca; --muted:#465f5a; --gap:clamp(1rem,2.4vw,1.65rem) }
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:auto; width:min(94%,1010px); color:var(--ink); background:var(--paper);
+  font:1.05rem/1.5 system-ui,"Noto Sans CJK TC",sans-serif; overflow-wrap:anywhere }
+h1,h2,p,dl,dd,blockquote,pre { margin:0 }
+p,dd { text-wrap:pretty }
+h1,h2 { text-wrap:balance; font:400 clamp(2rem,4.5vw,3.35rem)/1.12 Georgia,serif; letter-spacing:-.025em }
+h2 { font-size:clamp(1.6rem,3vw,2rem) }
+:lang(zh-Hant) :is(h1,h2) { font-family:"Noto Serif CJK TC","Songti TC",serif; line-height:1.35; font-weight:650; letter-spacing:0 }
+a,summary { color:var(--teal); cursor:pointer; text-underline-offset:.22em; font-weight:650 }
+a { display:inline-flex; align-items:center; min-height:44px }
+summary { padding:.7rem 0 }
+a:hover,summary:hover { text-decoration:underline; text-decoration-thickness:2px }
+:focus-visible { outline:3px solid #a04d20; outline-offset:2px }
+header,footer { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0 .55rem; font-size:.95rem }
+header { border-bottom:1px solid var(--line); padding:.32rem 0 }
+header a,nav a { text-decoration:none }
+#home { color:var(--ink); font:bold 1.16rem Georgia,serif }
+#kicker { color:var(--teal); font-size:.84rem; font-weight:750; letter-spacing:.08em; text-transform:uppercase; margin:var(--gap) 0 .4rem }
+#mandate { max-width:84ch; margin:.7rem 0 1.4rem }
+nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--line) }
+nav a { padding:.8rem .4rem; gap:.45rem; justify-content:center; color:var(--muted); border-top:3px solid transparent }
+nav time { white-space:nowrap }
+nav span { font-size:.95rem; font-weight:450; text-wrap:balance }
+.phrase { display:inline-block; max-width:100%; vertical-align:top }
+nav a:hover { background:#ebf1ed }
+nav [aria-current] { color:var(--ink); background:#e0ede6; border-top-color:var(--teal) }
+#reply { display:grid; grid-template-columns:1fr auto; gap:1rem; padding:var(--gap); align-items:center;
+  background:var(--ink); color:var(--paper); --accent:#ffd699 }
+#reply[data-state="condition-unmet"] { --accent:#ffb495 }
+#reply[data-state="satisfied"] { --accent:#a5e6cb }
+#headline { color:var(--accent); font-size:clamp(1.7rem,3.4vw,2.25rem); margin:.2rem 0 .4rem }
+#reply svg { width:146px; color:var(--accent) }
+#asof { font-size:.88rem }
+#authority { padding:.8rem var(--gap); background:#e0ede6; font-weight:600; font-size:.98rem }
+#projects { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:calc(var(--gap) * 2); margin-block:var(--gap) }
+.project { display:grid; grid-template-rows:subgrid; grid-row:span 4; align-content:start }
+.description { margin:.45rem 0 .9rem; color:var(--muted) }
+dl { display:grid; grid-template-columns:auto 1fr; gap:.4rem 1rem; align-items:baseline }
+dt { color:var(--muted) }
+dd { font-weight:620 }
+.project dl { border-block:1px solid var(--line); padding:.8rem 0; font-size:.97rem }
+dd[data-state="satisfied"] { color:var(--teal) }
+dd[data-state="condition-unmet"],dd[data-state="unresolved"],#invalid { color:#8a381d }
+.note { padding:.65rem .9rem; font-size:.95rem; background:#f0efe7; margin-bottom:.25rem }
+.note strong { display:block; color:var(--muted); font-size:.85rem }
+#discussion { padding:var(--gap) 0; border-block:1px solid var(--line) }
+#discussion dl { margin:1rem 0; gap:.6rem 1.3rem }
+#discussion dd { font-weight:450 }
+#discussion dt { color:var(--teal); font-weight:700 }
+#boundary,#trace { color:var(--muted); font-size:.95rem }
+pre { max-height:18rem; overflow:auto; white-space:pre-wrap; font:.88rem/1.5 monospace; background:#ebf1ed; padding:.8rem; margin:.7rem 0 }
+footer { border-top:1px solid var(--line); padding:.7rem 0 1.7rem }
+#invalid { margin:1.2rem 0 }
+@media (max-width:900px) {
+ nav a { flex-direction:column; gap:0; padding:.55rem .2rem; text-align:center; justify-content:start }
+ nav span { font-size:.85rem }
+}
+@media (max-width:750px) {
+ body { width:92%; font-size:1rem }
+ #projects { grid-template-columns:1fr; row-gap:1rem }
+ .project { display:block }
+ #reply svg { display:none }
+ #reply { grid-template-columns:1fr }
+ #mandate { margin-bottom:1rem }
+ #discussion dl { grid-template-columns:1fr; gap:.2rem }
+ #discussion dd { margin-bottom:.4rem }
+}
+@media (max-width:420px) {
+ #home { font-size:1rem }
+ nav span:lang(zh-Hant) { font-size:.8125rem }
+ #lang,#asof,#authority,.project dl { font-size:.9rem }
+ #kicker { letter-spacing:.04em; font-size:.75rem }
+ h1 { font-size:1.85rem }
+ #headline { font-size:1.55rem }
+ dl { column-gap:.65rem }
+}
+@media print {
+ body { font-size:10pt; width:auto; --gap:10pt }
+ header,nav,footer,details,svg { display:none }
+ #reply,#headline,#authority { color:var(--ink); background:none; padding:0 0 .4rem }
+ #projects { grid-template-columns:1fr 1fr }
+ #discussion dl { grid-template-columns:auto 1fr }
+ .project dl,#authority,#boundary { font-size:10pt }
+ h1 { font-size:23pt }
+ h2,#headline { font-size:17pt }
+}
+</style>
+</head>
+<body>
+<header><a id="home" href="../">World Standards Engine</a><a id="lang" href="?lang=zh-Hant" lang="zh-Hant" data-view>繁體中文</a></header>
+<noscript><a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/COMMUNITY.md">Read the example without JavaScript · 閱讀文字版案例</a></noscript>
+<main>
+  <p id="invalid" hidden></p>
+  <article id="reader" hidden>
+    <p id="kicker"></p>
+    <h1 id="question"></h1>
+    <p id="mandate"></p>
+    <nav id="dates"><a data-view></a><a data-view></a><a data-view></a></nav>
+    <section id="reply" aria-labelledby="headline">
+      <div aria-live="polite" aria-atomic="true">
+        <p id="asof"></p>
+        <h2 id="headline"></h2>
+        <p id="next"></p>
+      </div>
+      <svg viewBox="0 0 160 130" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <path d="M23 65h107v39H23zM23 77h107M130 68l11-19h12M15 121h129"/>
+        <circle cx="44" cy="113" r="8"/><circle cx="111" cy="113" r="8"/>
+        <path d="M29 65V33M123 65V33M15 26l11-15h101l11 15zM15 26a12.3 9 0 0 0 24.6 0 12.3 9 0 0 0 24.6 0 12.3 9 0 0 0 24.6 0 12.3 9 0 0 0 24.6 0 12.3 9 0 0 0 24.6 0"/>
+        <path stroke="#fcfaf2" d="M38 65V44h7v21m0-14h8v14m0-23h7v23m0-17 8-2 5 17-7 2zM84 65V49h7v16m0-21h7v21m0-19h9v19M76 97q-7-6-15-5V82q9-1 15 5 6-6 15-5v10q-8-1-15 5V87"/>
+      </svg>
+    </section>
+    <p id="authority"></p>
+    <div id="projects"></div>
+    <section id="discussion" aria-labelledby="voices"><h2 id="voices"></h2><dl></dl><p id="boundary"></p></section>
+    <details id="trace"><summary></summary><p></p><pre tabindex="0"></pre></details>
+  </article>
+</main>
+<footer>
+  <a id="guide" href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/COMMUNITY.md"></a>
+  <a id="more" href="../reviews/"></a>
+</footer>
+<script id="book" type="application/json">{"case":{"documents":{"CART-LETTER":["Families may read at the cart for free.","書車團隊承諾讓所有家庭免費參加。"],"HALL-04":["The hall confirms the story hour booking for 23 January.","活動中心同意親子故事屋於 1 月 23 日使用場地。"],"MARKET-05":["The market office refuses the booking for 23 January. It lists another event that day.","市場管理處以當天已有其他活動為由，拒絕書車在 1 月 23 日使用廣場。"],"MARKET-06":["The office corrects a duplicate booking and replaces its refusal with written permission for 23 January.","市場管理處發現場地重複登記，更正後撤回原先的拒絕，書面同意書車於 1 月 23 日使用廣場。"],"ROOM-LETTER":["The team will run story hour free of charge.","親子故事屋承諾全程免費。"]},"projects":[{"description":["Read picture books together in the neighbourhood hall.","在社區活動中心，一起讀繪本、說故事。"],"name":["Story hour","親子故事屋"],"packet":{"context":{"actionDate":"2027-01-08","entity":"BANYAN-LANE","intent":{"affected":"Local families and volunteers","authorityRef":"Reading grant v1, shortlist only. The fund board alone may award the grant.","declaredOn":"2027-01-04","dependencies":[],"objective":"Shortlist proposals for one NT$12,000 grant for a family reading event on 23 January 2027.","owner":"Banyan Lane Reading Fund selection committee","preference":"The committee discusses barriers to attendance. Project targets carry no points.","purpose":"Give local families a chance to read together for free.","reconsiderWhen":"The site, date, fee, permission or committee mandate changes.","values":["Access for families","Privacy"],"version":"1"},"period":"2027-01-23","proposal":"ROOM","site":"EAST-HALL"},"records":[{"entity":"BANYAN-LANE","key":"reading-grant.free","lane":"scope","period":"2027-01-23","recorded":"2027-01-04","ref":"ROOM-RULE-FREE","reviewer":"committee-clerk","scope":"939d41cd3d2b6c4b2b06247db89024e70dfec807549f9d1c636a47f451febe58","site":"EAST-HALL","state":"yes"},{"entity":"BANYAN-LANE","key":"reading-grant.venue","lane":"scope","period":"2027-01-23","recorded":"2027-01-04","ref":"ROOM-RULE-VENUE","reviewer":"committee-clerk","scope":"410870ef6c71a073d2d4cc4c103c8e842a9c43871ee1b1091b0a3a3acb680d27","site":"EAST-HALL","state":"yes"},{"entity":"BANYAN-LANE","key":"reading-grant.free","lane":"evidence","period":"2027-01-23","recorded":"2027-01-04","ref":"ROOM-LETTER","reviewer":"grant-coordinator","scope":"e388cda6b8faf657392ec264933bf283c5ec28e1427c9cd89902ece7eb2da8f6","site":"EAST-HALL","state":"yes"},{"entity":"BANYAN-LANE","key":"reading-grant.venue","lane":"evidence","period":"2027-01-23","recorded":"2027-01-04","ref":"HALL-04","reviewer":"grant-coordinator","scope":"826b696f2759f709e3ec549ee51f548e19fd7b547bb64274b980a8cac2730974","site":"EAST-HALL","state":"yes"}],"schema":"wse-source-review/2","sources":[{"edition":"2027-01-04 v1","id":"reading-grant","sha256":"b998f6ad42015df4e13059ec8bba97a480cb040622b251572b3b67757f6639f6"}]},"previousAttendance":{"date":"2026-11-14","families":12,"ref":"ROOM-TALLY"},"targetFamilies":16},{"description":["Bring books to families shopping in the market square.","推著書車到市場廣場，陪採買的家庭讀故事。"],"name":["Market book cart","市場書車"],"packet":{"context":{"actionDate":"2027-01-08","entity":"BANYAN-LANE","intent":{"affected":"Local families and volunteers","authorityRef":"Reading grant v1, shortlist only. The fund board alone may award the grant.","declaredOn":"2027-01-04","dependencies":[],"objective":"Shortlist proposals for one NT$12,000 grant for a family reading event on 23 January 2027.","owner":"Banyan Lane Reading Fund selection committee","preference":"The committee discusses barriers to attendance. Project targets carry no points.","purpose":"Give local families a chance to read together for free.","reconsiderWhen":"The site, date, fee, permission or committee mandate changes.","values":["Access for families","Privacy"],"version":"1"},"period":"2027-01-23","proposal":"CART","site":"MARKET-SQUARE"},"records":[{"entity":"BANYAN-LANE","key":"reading-grant.free","lane":"scope","period":"2027-01-23","recorded":"2027-01-04","ref":"CART-RULE-FREE","reviewer":"committee-clerk","scope":"7dc7436a02c777e6238272f1b8df38b9040d9fb7be98a882b6f514f0819529e7","site":"MARKET-SQUARE","state":"yes"},{"entity":"BANYAN-LANE","key":"reading-grant.venue","lane":"scope","period":"2027-01-23","recorded":"2027-01-04","ref":"CART-RULE-VENUE","reviewer":"committee-clerk","scope":"b39eb1cc49cd871ee540a5f3fac2346a3c1c3444843c354d6f39895cfb23e5e8","site":"MARKET-SQUARE","state":"yes"},{"entity":"BANYAN-LANE","key":"reading-grant.free","lane":"evidence","period":"2027-01-23","recorded":"2027-01-04","ref":"CART-LETTER","reviewer":"grant-coordinator","scope":"a56e81c519b2c62376740efb162b860f825786215332e36cbff0d7092ddf53d8","site":"MARKET-SQUARE","state":"yes"},{"entity":"BANYAN-LANE","key":"reading-grant.venue","lane":"evidence","period":"2027-01-23","recorded":"2027-01-05","ref":"MARKET-05","reviewer":"grant-coordinator","scope":"dcb0b305f7bd8da161a0d0b690a65def0478f372d750e61aca5baf619280973e","site":"MARKET-SQUARE","state":"no"},{"entity":"BANYAN-LANE","key":"reading-grant.venue","lane":"evidence","period":"2027-01-23","recorded":"2027-01-06","ref":"MARKET-06","reviewer":"grant-coordinator","scope":"dcb0b305f7bd8da161a0d0b690a65def0478f372d750e61aca5baf619280973e","site":"MARKET-SQUARE","state":"yes"}],"schema":"wse-source-review/2","sources":[{"edition":"2027-01-04 v1","id":"reading-grant","sha256":"b998f6ad42015df4e13059ec8bba97a480cb040622b251572b3b67757f6639f6"}]},"previousAttendance":null,"targetFamilies":40}],"simulated":true,"source":{"checks":[{"id":"free","locator":"1","need":["Ask the team for its written commitment to free entry.","請團隊補交免費參加的書面承諾。"],"question":["Does the team commit in writing to free entry?","團隊是否書面承諾免費參加？"]},{"id":"venue","locator":"2","need":["Ask the venue office for written permission for this event and date.","請向場地管理單位索取這場活動當天的書面使用同意書。"],"question":["Has the venue agreed in writing to host this project on 23 January 2027?","場地方是否已書面同意這項提案在 2027 年 1 月 23 日使用場地？"]}],"domain":"corporate-governance","edition":"2027-01-04 v1","id":"reading-grant","issuer":"Banyan Lane Reading Fund (fictional)","kind":"policy","limit":"Exercise only. The committee decides the shortlist. The board may award one grant or none.","locator":"Shortlist, sections 1 and 2","name":"Banyan Lane Reading Fund","question":["Do the records cover both requirements for this event?","這場活動的資料是否符合兩項入圍條件？"],"region":"Fictional","title":"Family reading grant · fictional shortlist rules","url":"https://github.com/andydrewie/world-standards-engine/blob/main/cases/community/reading.json"}},"views":[{"date":"2027-01-04","results":[{"catalogDate":"2026-12-14","context":{"actionDate":"2027-01-08","entity":"BANYAN-LANE","intent":{"affected":"Local families and volunteers","authorityRef":"Reading grant v1, shortlist only. The fund board alone may award the grant.","declaredOn":"2027-01-04","dependencies":[],"objective":"Shortlist proposals for one NT$12,000 grant for a family reading event on 23 January 2027.","owner":"Banyan Lane Reading Fund selection committee","preference":"The committee discusses barriers to attendance. Project targets carry no points.","purpose":"Give local families a chance to read together for free.","reconsiderWhen":"The site, date, fee, permission or committee mandate changes.","values":["Access for families","Privacy"],"version":"1"},"period":"2027-01-23","proposal":"ROOM","site":"EAST-HALL"},"counts":{"satisfied":2},"coverageGaps":[],"cutoff":"2027-01-04","decisionBrief":{"adaptability":{"reconsiderWhen":"The site, date, fee, permission or committee mandate changes."},"authority":{"declaredBasis":"Reading grant v1, shortlist only. The fund board alone may award the grant.","executionAuthorized":false,"owner":"Banyan Lane Reading Fund selection committee"},"compliance":{"followUp":[],"manualSources":[],"selectedFindings":{"satisfied":2}},"economics":{"preference":"The committee discusses barriers to attendance. Project targets carry no points."},"integrity":{"disputed":[],"packetSha256":"503e473ccb7d347452e04475b6b22650403b26bffcd4f4545246bda2d15b4f39"},"intent":{"declaredOn":"2027-01-04","objective":"Shortlist proposals for one NT$12,000 grant for a family reading event on 23 January 2027.","purpose":"Give local families a chance to read together for free.","version":"1"},"resilience":{"declaredLinks":0,"independenceEstablished":false,"sharedDependencies":[]},"stewardship":{"affected":"Local families and volunteers","values":["Access for families","Privacy"]}},"excludedLater":0,"execution":{"binarySha256":"d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e","evidenceBinarySha256":"c0d874abc7b0b35ca66fd6c8e0d13e2609b8ffc17adc5b9910885e4870e84a6e","evidenceInputSha256":"4afdddc2205607c9492a004bb575af3243d8799d05c70f4a570eeb466d63bd39","inputSha256":"cd7d90f0bfa2ad383b6992d0ddcde907d1753b1fee80a0d67737290f34eacebe","ruleSemantics":"1.0.0"},"executionAuthorized":false,"findings":[{"applicability":"applicable","applicabilityEvidence":"sufficient","domains":["corporate-governance"],"evaluation":"satisfied","evidence":"sufficient","evidenceReview":{"fit":"matched","latest":[{"entity":"BANYAN-LANE","key":"reading-grant.free","lane":"evidence","period":"2027-01-23","recorded":"2027-01-04","ref":"ROOM-LETTER","reviewer":"grant-coordinator","scope":"e388cda6b8faf657392ec264933bf283c5ec28e1427c9cd89902ece7eb2da8f6","site":"EAST-HALL","state":"yes"}],"state":"yes"},"interpretationId":"atlas.v1.reading-grant.free","interpretationReview":"research","locator":"1","nextStep":null,"question":["Does the team commit in writing to free entry?","團隊是否書面承諾免費參加？"],"reason":"requirement-satisfied","ruleId":"reading-grant.free","scopeReview":{"fit":"matched","latest":[{"entity":"BANYAN-LANE","key":"reading-grant.free","lane":"scope","period":"2027-01-23","recorded":"2027-01-04","ref":"ROOM-RULE-FREE","reviewer":"committee-clerk","scope":"939d41cd3d2b6c4b2b06247db89024e70dfec807549f9d1c636a47f451febe58","site":"EAST-HALL","state":"yes"}],"state":"yes"},"sourceId":"reading-grant"},{"applicability":"applicable","applicabilityEvidence":"sufficient","domains":["corporate-governance"],"evaluation":"satisfied","evidence":"sufficient","evidenceReview":{"fit":"matched","latest":[{"entity":"BANYAN-LANE","key":"reading-grant.venue","lane":"evidence","period":"2027-01-23","recorded":"2027-01-04","ref":"HALL-04","reviewer":"grant-coordinator","scope":"826b696f2759f709e3ec549ee51f548e19fd7b547bb64274b980a8cac2730974","site":"EAST-HALL","state":"yes"}],"state":"yes"},"interpretationId":"atlas.v1.reading-grant.venue","interpretationReview":"research","locator":"2","nextStep":null,"question":["Has the venue agreed in writing to host this project on 23 January 2027?","場地方是否已書面同意這項提案在 2027 年 1 月 23 日使用場地？"],"reason":"requirement-satisfied","ruleId":"reading-grant.venue","scopeReview":{"fit":"matched","latest":[{"entity":"BANYAN-LANE","key":"reading-grant.venue","lane":"scope","period":"2027-01-23","recorded":"2027-01-04","ref":"ROOM-RULE-VENUE","reviewer":"committee-clerk","scope":"410870ef6c71a073d2d4cc4c103c8e842a9c43871ee1b1091b0a3a3acb680d27","site":"EAST-HALL","state":"yes"}],"state":"yes"},"sourceId":"reading-grant"}],"limits":["Selected evidence questions only. Applicability and records are reviewer inputs.","僅審查所選佐證問題。適用性與紀錄由審查者提供。"],"schema":"wse-source-result/2","sources":[{"domain":"corporate-governance","edition":"2027-01-04 v1","id":"reading-grant","issuer":"Banyan Lane Reading Fund (fictional)","kind":"policy","limit":"Exercise only. The committee decides the shortlist. The board may award one grant or none.","locator":"Shortlist, sections 1 and 2","name":"Banyan Lane Reading Fund","question":["Do the records cover both requirements for this event?","這場活動的資料是否符合兩項入圍條件？"],"region":"Fictional","sha256":"b998f6ad42015df4e13059ec8bba97a480cb040622b251572b3b67757f6639f6","title":"Family reading grant · fictional shortlist rules","url":"https://github.com/andydrewie/world-standards-engine/blob/main/cases/community/reading.json"}],"visiblePacketSha256":"503e473ccb7d347452e04475b6b22650403b26bffcd4f4545246bda2d15b4f39"},{"catalogDate":"2026-12-14","context":{"actionDate":"2027-01-08","entity":"BANYAN-LANE","intent":{"affected":"Local families and volunteers","authorityRef":"Reading grant v1, shortlist only. The fund board alone may award the grant.","declaredOn":"2027-01-04","dependencies":[],"objective":"Shortlist proposals for one NT$12,000 grant for a family reading event on 23 January 2027.","owner":"Banyan Lane Reading Fund selection committee","preference":"The committee discusses barriers to attendance. Project targets carry no points.","purpose":"Give local families a chance to read together for free.","reconsiderWhen":"The site, date, fee, permission or committee mandate changes.","values":["Access for families","Privacy"],"version":"1"},"period":"2027-01-23","proposal":"CART","site":"MARKET-SQUARE"},"counts":{"satisfied":1,"unresolved":1},"coverageGaps":[],"cutoff":"2027-01-04","decisionBrief":{"adaptability":{"reconsiderWhen":"The site, date, fee, permission or committee mandate changes."},"authority":{"declaredBasis":"Reading grant v1, shortlist only. The fund board alone may award the grant.","executionAuthorized":false,"owner":"Banyan Lane Reading Fund selection committee"},"compliance":{"followUp":["reading-grant.venue"],"manualSources":[],"selectedFindings":{"satisfied":1,"unresolved":1}},"economics":{"preference":"The committee discusses barriers to attendance. Project targets carry no points."},"integrity":{"disputed":[],"packetSha256":"5e37d59bd46c7cf44f7a673161d2210920dc89ddb81afb1e62796b4437be0e90"},"intent":{"declaredOn":"2027-01-04","objective":"Shortlist proposals for one NT$12,000 grant for a family reading event on 23 January 2027.","purpose":"Give local families a chance to read together for free.","version":"1"},"resilience":{"declaredLinks":0,"independenceEstablished":false,"sharedDependencies":[]},"stewardship":{"affected":"Local families and volunteers","values":["Access for families","Privacy"]}},"excludedLater":2,"execution":{"binarySha256":"d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e","evidenceBinarySha256":"c0d874abc7b0b35ca66fd6c8e0d13e2609b8ffc17adc5b9910885e4870e84a6e","evidenceInputSha256":"0cb39b20cf57e5a00e94a79ee7b3500ea0597ac968a4e073333b0c675e72ad58","inputSha256":"907bb0d17083e94b2f2bcd537a2f942bf1b431003349e4ca6871482bc382ea46","ruleSemantics":"1.0.0"},"executionAuthorized":false,"findings":[{"applicability":"applicable","applicabilityEvidence":"sufficient","domains":["corporate-governance"],"evaluation":"satisfied","evidence":"sufficient","evidenceReview":{"fit":"matched","latest":[{"entity":"BANYAN-LANE","key":"reading-grant.free","lane":"evidence","period":"2027-01-23","recorded":"2027-01-04","ref":"CART-LETTER","reviewer":"grant-coordinator","scope":"a56e81c519b2c62376740efb162b860f825786215332e36cbff0d7092ddf53d8","site":"MARKET-SQUARE","state":"yes"}],"state":"yes"},"interpretationId":"atlas.v1.reading-grant.free","interpretationReview":"research","locator":"1","nextStep":null,"question":["Does the team commit in writing to free entry?","團隊是否書面承諾免費參加？"],"reason":"requirement-satisfied","ruleId":"reading-grant.free","scopeReview":{"fit":"matched","latest":[{"entity":"BANYAN-LANE","key":"reading-grant.free","lane":"scope","period":"2027-01-23","recorded":"2027-01-04","ref":"CART-RULE-FREE","reviewer":"committee-clerk","scope":"7dc7436a02c777e6238272f1b8df38b9040d9fb7be98a882b6f514f0819529e7","site":"MARKET-SQUARE","state":"yes"}],"state":"yes"},"sourceId":"reading-grant"},{"applicability":"applicable","applicabilityEvidence":"sufficient","domains":["corporate-governance"],"evaluation":"unresolved","evidence":"missing","evidenceReview":{"fit":"missing","latest":[],"state":"unknown"},"interpretationId":"atlas.v1.reading-grant.venue","interpretationReview":"research","locator":"2","nextStep":["Ask the venue office for written permission for this event and date.","請向場地管理單位索取這場活動當天的書面使用同意書。"],"question":["Has the venue agreed in writing to host this project on 23 January 2027?","場地方是否已書面同意這項提案在 2027 年 1 月 23 日使用場地？"],"reason":"requirement-evidence-missing","ruleId":"reading-grant.venue","scopeReview":{"fit":"matched","latest":[{"entity":"BANYAN-LANE","key":"reading-grant.venue","lane":"scope","period":"2027-01-23","recorded":"2027-01-04","ref":"CART-RULE-VENUE","reviewer":"committee-clerk","scope":"b39eb1cc49cd871ee540a5f3fac2346a3c1c3444843c354d6f39895cfb23e5e8","site":"MARKET-SQUARE","state":"yes"}],"state":"yes"},"sourceId":"reading-grant"}],"limits":["Selected evidence questions only. Applicability and records are reviewer inputs.","僅審查所選佐證問題。適用性與紀錄由審查者提供。"],"schema":"wse-source-result/2","sources":[{"domain":"corporate-governance","edition":"2027-01-04 v1","id":"reading-grant","issuer":"Banyan Lane Reading Fund (fictional)","kind":"policy","limit":"Exercise only. The committee decides the shortlist. The board may award one grant or none.","locator":"Shortlist, sections 1 and 2","name":"Banyan Lane Reading Fund","question":["Do the records cover both requirements for this event?","這場活動的資料是否符合兩項入圍條件？"],"region":"Fictional","sha256":"b998f6ad42015df4e13059ec8bba97a480cb040622b251572b3b67757f6639f6","title":"Family reading grant · fictional shortlist rules","url":"https://github.com/andydrewie/world-standards-engine/blob/main/cases/community/reading.json"}],"visiblePacketSha256":"5e37d59bd46c7cf44f7a673161d2210920dc89ddb81afb1e62796b4437be0e90"}]},{"date":"2027-01-05","results":[{"catalogDate":"2026-12-14","context":{"actionDate":"2027-01-08","entity":"BANYAN-LANE","intent":{"affected":"Local families and volunteers","authorityRef":"Reading grant v1, shortlist only. The fund board alone may award the grant.","declaredOn":"2027-01-04","dependencies":[],"objective":"Shortlist proposals for one NT$12,000 grant for a family reading event on 23 January 2027.","owner":"Banyan Lane Reading Fund selection committee","preference":"The committee discusses barriers to attendance. Project targets carry no points.","purpose":"Give local families a chance to read together for free.","reconsiderWhen":"The site, date, fee, permission or committee mandate changes.","values":["Access for families","Privacy"],"version":"1"},"period":"2027-01-23","proposal":"ROOM","site":"EAST-HALL"},"counts":{"satisfied":2},"coverageGaps":[],"cutoff":"2027-01-05","decisionBrief":{"adaptability":{"reconsiderWhen":"The site, date, fee, permission or committee mandate changes."},"authority":{"declaredBasis":"Reading grant v1, shortlist only. The fund board alone may award the grant.","executionAuthorized":false,"owner":"Banyan Lane Reading Fund selection committee"},"compliance":{"followUp":[],"manualSources":[],"selectedFindings":{"satisfied":2}},"economics":{"preference":"The committee discusses barriers to attendance. Project targets carry no points."},"integrity":{"disputed":[],"packetSha256":"503e473ccb7d347452e04475b6b22650403b26bffcd4f4545246bda2d15b4f39"},"intent":{"declaredOn":"2027-01-04","objective":"Shortlist proposals for one NT$12,000 grant for a family reading event on 23 January 2027.","purpose":"Give local families a chance to read together for free.","version":"1"},"resilience":{"declaredLinks":0,"independenceEstablished":false,"sharedDependencies":[]},"stewardship":{"affected":"Local families and volunteers","values":["Access for families","Privacy"]}},"excludedLater":0,"execution":{"binarySha256":"d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e","evidenceBinarySha256":"c0d874abc7b0b35ca66fd6c8e0d13e2609b8ffc17adc5b9910885e4870e84a6e","evidenceInputSha256":"9b6c581df22fdf5c50cca9a5e1a033de4e4c0e2fcd2b9b7ca5c6fe65422a4c08","inputSha256":"6808b47ff4b9768ac97a1b15b89a5eede63a713c7e618e0f718d696eb210944c","ruleSemantics":"1.0.0"},"executionAuthorized":false,"findings":[{"applicability":"applicable","applicabilityEvidence":"sufficient","domains":["corporate-governance"],"evaluation":"satisfied","evidence":"sufficient","evidenceReview":{"fit":"matched","latest":[{"entity":"BANYAN-LANE","key":"reading-grant.free","lane":"evidence","period":"2027-01-23","recorded":"2027-01-04","ref":"ROOM-LETTER","reviewer":"grant-coordinator","scope":"e388cda6b8faf657392ec264933bf283c5ec28e1427c9cd89902ece7eb2da8f6","site":"EAST-HALL","state":"yes"}],"state":"yes"},"interpretationId":"atlas.v1.reading-grant.free","interpretationReview":"research","locator":"1","nextStep":null,"question":["Does the team commit in writing to free entry?","團隊是否書面承諾免費參加？"],"reason":"requirement-satisfied","ruleId":"reading-grant.free","scopeReview":{"fit":"matched","latest":[{"entity":"BANYAN-LANE","key":"reading-grant.free","lane":"scope","period":"2027-01-23","recorded":"2027-01-04","ref":"ROOM-RULE-FREE","reviewer":"committee-clerk","scope":"939d41cd3d2b6c4b2b06247db89024e70dfec807549f9d1c636a47f451febe58","site":"EAST-HALL","state":"yes"}],"state":"yes"},"sourceId":"reading-grant"},{"applicability":"applicable","applicabilityEvidence":"sufficient","domains":["corporate-governance"],"evaluation":"satisfied","evidence":"sufficient","evidenceReview":{"fit":"matched","latest":[{"entity":"BANYAN-LANE","key":"reading-grant.venue","lane":"evidence","period":"2027-01-23","recorded":"2027-01-04","ref":"HALL-04","reviewer":"grant-coordinator","scope":"826b696f2759f709e3ec549ee51f548e19fd7b547bb64274b980a8cac2730974","site":"EAST-HALL","state":"yes"}],"state":"yes"},"interpretationId":"atlas.v1.reading-grant.venue","interpretationReview":"research","locator":"2","nextStep":null,"question":["Has the venue agreed in writing to host this project on 23 January 2027?","場地方是否已書面同意這項提案在 2027 年 1 月 23 日使用場地？"],"reason":"requirement-satisfied","ruleId":"reading-grant.venue","scopeReview":{"fit":"matched","latest":[{"entity":"BANYAN-LANE","key":"reading-grant.venue","lane":"scope","period":"2027-01-23","recorded":"2027-01-04","ref":"ROOM-RULE-VENUE","reviewer":"committee-clerk","scope":"410870ef6c71a073d2d4cc4c103c8e842a9c43871ee1b1091b0a3a3acb680d27","site":"EAST-HALL","state":"yes"}],"state":"yes"},"sourceId":"reading-grant"}],"limits":["Selected evidence questions only. Applicability and records are reviewer inputs.","僅審查所選佐證問題。適用性與紀錄由審查者提供。"],"schema":"wse-source-result/2","sources":[{"domain":"corporate-governance","edition":"2027-01-04 v1","id":"reading-grant","issuer":"Banyan Lane Reading Fund (fictional)","kind":"policy","limit":"Exercise only. The committee decides the shortlist. The board may award one grant or none.","locator":"Shortlist, sections 1 and 2","name":"Banyan Lane Reading Fund","question":["Do the records cover both requirements for this event?","這場活動的資料是否符合兩項入圍條件？"],"region":"Fictional","sha256":"b998f6ad42015df4e13059ec8bba97a480cb040622b251572b3b67757f6639f6","title":"Family reading grant · fictional shortlist rules","url":"https://github.com/andydrewie/world-standards-engine/blob/main/cases/community/reading.json"}],"visiblePacketSha256":"503e473ccb7d347452e04475b6b22650403b26bffcd4f4545246bda2d15b4f39"},{"catalogDate":"2026-12-14","context":{"actionDate":"2027-01-08","entity":"BANYAN-LANE","intent":{"affected":"Local families and volunteers","authorityRef":"Reading grant v1, shortlist only. The fund board alone may award the grant.","declaredOn":"2027-01-04","dependencies":[],"objective":"Shortlist proposals for one NT$12,000 grant for a family reading event on 23 January 2027.","owner":"Banyan Lane Reading Fund selection committee","preference":"The committee discusses barriers to attendance. Project targets carry no points.","purpose":"Give local families a chance to read together for free.","reconsiderWhen":"The site, date, fee, permission or committee mandate changes.","values":["Access for families","Privacy"],"version":"1"},"period":"2027-01-23","proposal":"CART","site":"MARKET-SQUARE"},"counts":{"condition-unmet":1,"satisfied":1},"coverageGaps":[],"cutoff":"2027-01-05","decisionBrief":{"adaptability":{"reconsiderWhen":"The site, date, fee, permission or committee mandate changes."},"authority":{"declaredBasis":"Reading grant v1, shortlist only. The fund board alone may award the grant.","executionAuthorized":false,"owner":"Banyan Lane Reading Fund selection committee"},"compliance":{"followUp":["reading-grant.venue"],"manualSources":[],"selectedFindings":{"condition-unmet":1,"satisfied":1}},"economics":{"preference":"The committee discusses barriers to attendance. Project targets carry no points."},"integrity":{"disputed":[],"packetSha256":"bbf80fe5d5822ab4f8ee45842e763ab2669ab35ae97bc1dcb7569a0cfa6cce13"},"intent":{"declaredOn":"2027-01-04","objective":"Shortlist proposals for one NT$12,000 grant for a family reading event on 23 January 2027.","purpose":"Give local families a chance to read together for free.","version":"1"},"resilience":{"declaredLinks":0,"independenceEstablished":false,"sharedDependencies":[]},"stewardship":{"affected":"Local families and volunteers","values":["Access for families","Privacy"]}},"excludedLater":1,"execution":{"binarySha256":"d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e","evidenceBinarySha256":"c0d874abc7b0b35ca66fd6c8e0d13e2609b8ffc17adc5b9910885e4870e84a6e","evidenceInputSha256":"5f99610153cde718a22649786d61453cac0650d9c5a3269c75378915d81865ab","inputSha256":"8f04e534c34985e2074345a57d4005a405666a8d68ee54f86a045056db013d08","ruleSemantics":"1.0.0"},"executionAuthorized":false,"findings":[{"applicability":"applicable","applicabilityEvidence":"sufficient","domains":["corporate-governance"],"evaluation":"satisfied","evidence":"sufficient","evidenceReview":{"fit":"matched","latest":[{"entity":"BANYAN-LANE","key":"reading-grant.free","lane":"evidence","period":"2027-01-23","recorded":"2027-01-04","ref":"CART-LETTER","reviewer":"grant-coordinator","scope":"a56e81c519b2c62376740efb162b860f825786215332e36cbff0d7092ddf53d8","site":"MARKET-SQUARE","state":"yes"}],"state":"yes"},"interpretationId":"atlas.v1.reading-grant.free","interpretationReview":"research","locator":"1","nextStep":null,"question":["Does the team commit in writing to free entry?","團隊是否書面承諾免費參加？"],"reason":"requirement-satisfied","ruleId":"reading-grant.free","scopeReview":{"fit":"matched","latest":[{"entity":"BANYAN-LANE","key":"reading-grant.free","lane":"scope","period":"2027-01-23","recorded":"2027-01-04","ref":"CART-RULE-FREE","reviewer":"committee-clerk","scope":"7dc7436a02c777e6238272f1b8df38b9040d9fb7be98a882b6f514f0819529e7","site":"MARKET-SQUARE","state":"yes"}],"state":"yes"},"sourceId":"reading-grant"},{"applicability":"applicable","applicabilityEvidence":"sufficient","domains":["corporate-governance"],"evaluation":"condition-unmet","evidence":"sufficient","evidenceReview":{"fit":"matched","latest":[{"entity":"BANYAN-LANE","key":"reading-grant.venue","lane":"evidence","period":"2027-01-23","recorded":"2027-01-05","ref":"MARKET-05","reviewer":"grant-coordinator","scope":"dcb0b305f7bd8da161a0d0b690a65def0478f372d750e61aca5baf619280973e","site":"MARKET-SQUARE","state":"no"}],"state":"no"},"interpretationId":"atlas.v1.reading-grant.venue","interpretationReview":"research","locator":"2","nextStep":["Ask the venue office for written permission for this event and date.","請向場地管理單位索取這場活動當天的書面使用同意書。"],"question":["Has the venue agreed in writing to host this project on 23 January 2027?","場地方是否已書面同意這項提案在 2027 年 1 月 23 日使用場地？"],"reason":"prerequisite-unmet","ruleId":"reading-grant.venue","scopeReview":{"fit":"matched","latest":[{"entity":"BANYAN-LANE","key":"reading-grant.venue","lane":"scope","period":"2027-01-23","recorded":"2027-01-04","ref":"CART-RULE-VENUE","reviewer":"committee-clerk","scope":"b39eb1cc49cd871ee540a5f3fac2346a3c1c3444843c354d6f39895cfb23e5e8","site":"MARKET-SQUARE","state":"yes"}],"state":"yes"},"sourceId":"reading-grant"}],"limits":["Selected evidence questions only. Applicability and records are reviewer inputs.","僅審查所選佐證問題。適用性與紀錄由審查者提供。"],"schema":"wse-source-result/2","sources":[{"domain":"corporate-governance","edition":"2027-01-04 v1","id":"reading-grant","issuer":"Banyan Lane Reading Fund (fictional)","kind":"policy","limit":"Exercise only. The committee decides the shortlist. The board may award one grant or none.","locator":"Shortlist, sections 1 and 2","name":"Banyan Lane Reading Fund","question":["Do the records cover both requirements for this event?","這場活動的資料是否符合兩項入圍條件？"],"region":"Fictional","sha256":"b998f6ad42015df4e13059ec8bba97a480cb040622b251572b3b67757f6639f6","title":"Family reading grant · fictional shortlist rules","url":"https://github.com/andydrewie/world-standards-engine/blob/main/cases/community/reading.json"}],"visiblePacketSha256":"bbf80fe5d5822ab4f8ee45842e763ab2669ab35ae97bc1dcb7569a0cfa6cce13"}]},{"date":"2027-01-06","results":[{"catalogDate":"2026-12-14","context":{"actionDate":"2027-01-08","entity":"BANYAN-LANE","intent":{"affected":"Local families and volunteers","authorityRef":"Reading grant v1, shortlist only. The fund board alone may award the grant.","declaredOn":"2027-01-04","dependencies":[],"objective":"Shortlist proposals for one NT$12,000 grant for a family reading event on 23 January 2027.","owner":"Banyan Lane Reading Fund selection committee","preference":"The committee discusses barriers to attendance. Project targets carry no points.","purpose":"Give local families a chance to read together for free.","reconsiderWhen":"The site, date, fee, permission or committee mandate changes.","values":["Access for families","Privacy"],"version":"1"},"period":"2027-01-23","proposal":"ROOM","site":"EAST-HALL"},"counts":{"satisfied":2},"coverageGaps":[],"cutoff":"2027-01-06","decisionBrief":{"adaptability":{"reconsiderWhen":"The site, date, fee, permission or committee mandate changes."},"authority":{"declaredBasis":"Reading grant v1, shortlist only. The fund board alone may award the grant.","executionAuthorized":false,"owner":"Banyan Lane Reading Fund selection committee"},"compliance":{"followUp":[],"manualSources":[],"selectedFindings":{"satisfied":2}},"economics":{"preference":"The committee discusses barriers to attendance. Project targets carry no points."},"integrity":{"disputed":[],"packetSha256":"503e473ccb7d347452e04475b6b22650403b26bffcd4f4545246bda2d15b4f39"},"intent":{"declaredOn":"2027-01-04","objective":"Shortlist proposals for one NT$12,000 grant for a family reading event on 23 January 2027.","purpose":"Give local families a chance to read together for free.","version":"1"},"resilience":{"declaredLinks":0,"independenceEstablished":false,"sharedDependencies":[]},"stewardship":{"affected":"Local families and volunteers","values":["Access for families","Privacy"]}},"excludedLater":0,"execution":{"binarySha256":"d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e","evidenceBinarySha256":"c0d874abc7b0b35ca66fd6c8e0d13e2609b8ffc17adc5b9910885e4870e84a6e","evidenceInputSha256":"864533f5b134107eb1fda5b2e5cba85cea26c4c6c3b67912fd4cbb56afdad043","inputSha256":"4229b7a9169945bbdd71b0e100070096747c41aea773c3ff334b5b8cf90a854a","ruleSemantics":"1.0.0"},"executionAuthorized":false,"findings":[{"applicability":"applicable","applicabilityEvidence":"sufficient","domains":["corporate-governance"],"evaluation":"satisfied","evidence":"sufficient","evidenceReview":{"fit":"matched","latest":[{"entity":"BANYAN-LANE","key":"reading-grant.free","lane":"evidence","period":"2027-01-23","recorded":"2027-01-04","ref":"ROOM-LETTER","reviewer":"grant-coordinator","scope":"e388cda6b8faf657392ec264933bf283c5ec28e1427c9cd89902ece7eb2da8f6","site":"EAST-HALL","state":"yes"}],"state":"yes"},"interpretationId":"atlas.v1.reading-grant.free","interpretationReview":"research","locator":"1","nextStep":null,"question":["Does the team commit in writing to free entry?","團隊是否書面承諾免費參加？"],"reason":"requirement-satisfied","ruleId":"reading-grant.free","scopeReview":{"fit":"matched","latest":[{"entity":"BANYAN-LANE","key":"reading-grant.free","lane":"scope","period":"2027-01-23","recorded":"2027-01-04","ref":"ROOM-RULE-FREE","reviewer":"committee-clerk","scope":"939d41cd3d2b6c4b2b06247db89024e70dfec807549f9d1c636a47f451febe58","site":"EAST-HALL","state":"yes"}],"state":"yes"},"sourceId":"reading-grant"},{"applicability":"applicable","applicabilityEvidence":"sufficient","domains":["corporate-governance"],"evaluation":"satisfied","evidence":"sufficient","evidenceReview":{"fit":"matched","latest":[{"entity":"BANYAN-LANE","key":"reading-grant.venue","lane":"evidence","period":"2027-01-23","recorded":"2027-01-04","ref":"HALL-04","reviewer":"grant-coordinator","scope":"826b696f2759f709e3ec549ee51f548e19fd7b547bb64274b980a8cac2730974","site":"EAST-HALL","state":"yes"}],"state":"yes"},"interpretationId":"atlas.v1.reading-grant.venue","interpretationReview":"research","locator":"2","nextStep":null,"question":["Has the venue agreed in writing to host this project on 23 January 2027?","場地方是否已書面同意這項提案在 2027 年 1 月 23 日使用場地？"],"reason":"requirement-satisfied","ruleId":"reading-grant.venue","scopeReview":{"fit":"matched","latest":[{"entity":"BANYAN-LANE","key":"reading-grant.venue","lane":"scope","period":"2027-01-23","recorded":"2027-01-04","ref":"ROOM-RULE-VENUE","reviewer":"committee-clerk","scope":"410870ef6c71a073d2d4cc4c103c8e842a9c43871ee1b1091b0a3a3acb680d27","site":"EAST-HALL","state":"yes"}],"state":"yes"},"sourceId":"reading-grant"}],"limits":["Selected evidence questions only. Applicability and records are reviewer inputs.","僅審查所選佐證問題。適用性與紀錄由審查者提供。"],"schema":"wse-source-result/2","sources":[{"domain":"corporate-governance","edition":"2027-01-04 v1","id":"reading-grant","issuer":"Banyan Lane Reading Fund (fictional)","kind":"policy","limit":"Exercise only. The committee decides the shortlist. The board may award one grant or none.","locator":"Shortlist, sections 1 and 2","name":"Banyan Lane Reading Fund","question":["Do the records cover both requirements for this event?","這場活動的資料是否符合兩項入圍條件？"],"region":"Fictional","sha256":"b998f6ad42015df4e13059ec8bba97a480cb040622b251572b3b67757f6639f6","title":"Family reading grant · fictional shortlist rules","url":"https://github.com/andydrewie/world-standards-engine/blob/main/cases/community/reading.json"}],"visiblePacketSha256":"503e473ccb7d347452e04475b6b22650403b26bffcd4f4545246bda2d15b4f39"},{"catalogDate":"2026-12-14","context":{"actionDate":"2027-01-08","entity":"BANYAN-LANE","intent":{"affected":"Local families and volunteers","authorityRef":"Reading grant v1, shortlist only. The fund board alone may award the grant.","declaredOn":"2027-01-04","dependencies":[],"objective":"Shortlist proposals for one NT$12,000 grant for a family reading event on 23 January 2027.","owner":"Banyan Lane Reading Fund selection committee","preference":"The committee discusses barriers to attendance. Project targets carry no points.","purpose":"Give local families a chance to read together for free.","reconsiderWhen":"The site, date, fee, permission or committee mandate changes.","values":["Access for families","Privacy"],"version":"1"},"period":"2027-01-23","proposal":"CART","site":"MARKET-SQUARE"},"counts":{"satisfied":2},"coverageGaps":[],"cutoff":"2027-01-06","decisionBrief":{"adaptability":{"reconsiderWhen":"The site, date, fee, permission or committee mandate changes."},"authority":{"declaredBasis":"Reading grant v1, shortlist only. The fund board alone may award the grant.","executionAuthorized":false,"owner":"Banyan Lane Reading Fund selection committee"},"compliance":{"followUp":[],"manualSources":[],"selectedFindings":{"satisfied":2}},"economics":{"preference":"The committee discusses barriers to attendance. Project targets carry no points."},"integrity":{"disputed":[],"packetSha256":"f9045831bac2055995598b22b7ba495e0314bb5bb46716c27ee1981258824640"},"intent":{"declaredOn":"2027-01-04","objective":"Shortlist proposals for one NT$12,000 grant for a family reading event on 23 January 2027.","purpose":"Give local families a chance to read together for free.","version":"1"},"resilience":{"declaredLinks":0,"independenceEstablished":false,"sharedDependencies":[]},"stewardship":{"affected":"Local families and volunteers","values":["Access for families","Privacy"]}},"excludedLater":0,"execution":{"binarySha256":"d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e","evidenceBinarySha256":"c0d874abc7b0b35ca66fd6c8e0d13e2609b8ffc17adc5b9910885e4870e84a6e","evidenceInputSha256":"a635fd9c362767dec3ae2af04c4f4a12b92bce2a3779b0567b08583a99f76f9d","inputSha256":"22045b742b07f20960ce7368b8304b5c0f052b133bf333e237fab4beb86ad112","ruleSemantics":"1.0.0"},"executionAuthorized":false,"findings":[{"applicability":"applicable","applicabilityEvidence":"sufficient","domains":["corporate-governance"],"evaluation":"satisfied","evidence":"sufficient","evidenceReview":{"fit":"matched","latest":[{"entity":"BANYAN-LANE","key":"reading-grant.free","lane":"evidence","period":"2027-01-23","recorded":"2027-01-04","ref":"CART-LETTER","reviewer":"grant-coordinator","scope":"a56e81c519b2c62376740efb162b860f825786215332e36cbff0d7092ddf53d8","site":"MARKET-SQUARE","state":"yes"}],"state":"yes"},"interpretationId":"atlas.v1.reading-grant.free","interpretationReview":"research","locator":"1","nextStep":null,"question":["Does the team commit in writing to free entry?","團隊是否書面承諾免費參加？"],"reason":"requirement-satisfied","ruleId":"reading-grant.free","scopeReview":{"fit":"matched","latest":[{"entity":"BANYAN-LANE","key":"reading-grant.free","lane":"scope","period":"2027-01-23","recorded":"2027-01-04","ref":"CART-RULE-FREE","reviewer":"committee-clerk","scope":"7dc7436a02c777e6238272f1b8df38b9040d9fb7be98a882b6f514f0819529e7","site":"MARKET-SQUARE","state":"yes"}],"state":"yes"},"sourceId":"reading-grant"},{"applicability":"applicable","applicabilityEvidence":"sufficient","domains":["corporate-governance"],"evaluation":"satisfied","evidence":"sufficient","evidenceReview":{"fit":"matched","latest":[{"entity":"BANYAN-LANE","key":"reading-grant.venue","lane":"evidence","period":"2027-01-23","recorded":"2027-01-06","ref":"MARKET-06","reviewer":"grant-coordinator","scope":"dcb0b305f7bd8da161a0d0b690a65def0478f372d750e61aca5baf619280973e","site":"MARKET-SQUARE","state":"yes"}],"state":"yes"},"interpretationId":"atlas.v1.reading-grant.venue","interpretationReview":"research","locator":"2","nextStep":null,"question":["Has the venue agreed in writing to host this project on 23 January 2027?","場地方是否已書面同意這項提案在 2027 年 1 月 23 日使用場地？"],"reason":"requirement-satisfied","ruleId":"reading-grant.venue","scopeReview":{"fit":"matched","latest":[{"entity":"BANYAN-LANE","key":"reading-grant.venue","lane":"scope","period":"2027-01-23","recorded":"2027-01-04","ref":"CART-RULE-VENUE","reviewer":"committee-clerk","scope":"b39eb1cc49cd871ee540a5f3fac2346a3c1c3444843c354d6f39895cfb23e5e8","site":"MARKET-SQUARE","state":"yes"}],"state":"yes"},"sourceId":"reading-grant"}],"limits":["Selected evidence questions only. Applicability and records are reviewer inputs.","僅審查所選佐證問題。適用性與紀錄由審查者提供。"],"schema":"wse-source-result/2","sources":[{"domain":"corporate-governance","edition":"2027-01-04 v1","id":"reading-grant","issuer":"Banyan Lane Reading Fund (fictional)","kind":"policy","limit":"Exercise only. The committee decides the shortlist. The board may award one grant or none.","locator":"Shortlist, sections 1 and 2","name":"Banyan Lane Reading Fund","question":["Do the records cover both requirements for this event?","這場活動的資料是否符合兩項入圍條件？"],"region":"Fictional","sha256":"b998f6ad42015df4e13059ec8bba97a480cb040622b251572b3b67757f6639f6","title":"Family reading grant · fictional shortlist rules","url":"https://github.com/andydrewie/world-standards-engine/blob/main/cases/community/reading.json"}],"visiblePacketSha256":"f9045831bac2055995598b22b7ba495e0314bb5bb46716c27ee1981258824640"}]}]}</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const {case: example, views} = JSON.parse($("book").textContent);
+
+function add(parent, tag, text, className) {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (className) el.className = className;
+  parent.append(el);
+  return el;
+}
+
+function render() {
+  const params = new URLSearchParams(location.search);
+  const zh = params.get("lang") === "zh-Hant";
+  const t = (en, chinese) => zh ? chinese : en;
+  const url = (day, chinese) => "?date=" + day + (chinese ? "&lang=zh-Hant" : "");
+  const date = (day, year=false) => new Intl.DateTimeFormat(t("en-GB","zh-TW"), {
+    year:year ? "numeric" : undefined, month:"short", day:"numeric", timeZone:"UTC"
+  }).format(new Date(day));
+  const view = views.find(v => v.date === (params.get("date") ?? views[0].date));
+  const valid = view && params.getAll("date").length <= 1 && params.getAll("lang").length <= 1 &&
+    [null,"en","zh-Hant"].includes(params.get("lang"));
+  document.documentElement.lang = t("en","zh-Hant");
+  $("home").href = t("../","../?lang=zh-Hant");
+  $("lang").textContent = t("繁體中文","English");
+  $("lang").lang = t("zh-Hant","en");
+  $("lang").href = url(valid ? view.date : views[0].date, !zh);
+  $("guide").textContent = t("Read the rules and replay locally","看補助辦法與重播步驟");
+  $("more").textContent = t("Other examples","其他案例");
+  $("more").href = t("../reviews/","../reviews/zh-Hant.html");
+  $("reader").hidden = !valid;
+  $("invalid").hidden = !!valid;
+  if (!valid) {
+    document.title = $("invalid").textContent = t("Unrecognised review date or language. Check the link.",
+      "查無這個審查日期或語言，請檢查網址。");
+    return;
+  }
+  $("kicker").textContent = t("Banyan Lane Reading Fund · Fictional example","榕巷共讀基金 · 虛構案例");
+  $("question").textContent = t("Can the book cart make the shortlist?", "市場書車能入圍嗎？");
+  document.title = $("question").textContent + " · " + view.date;
+  $("mandate").textContent = t("The fund offers NT$12,000 for one family reading event on 23 January 2027. Each team must promise free entry in writing and get written permission to use the venue that day.",
+    "基金提供新臺幣 12,000 元，補助一場 2027 年 1 月 23 日的親子共讀活動。提案團隊須書面承諾免費參加，並取得當天的場地使用同意書。");
+  const missing = t("No market reply is on file.", "尚無市場管理處的回覆紀錄。");
+  const steps = [missing, t("Booking refused","管理處拒絕借用廣場"), t("Booking corrected","管理處更正後同意借用")];
+  $("dates").ariaLabel = t("Choose the date of the review", "選擇審查日期");
+  document.querySelectorAll("#dates a").forEach((a,i) => {
+    const day = views[i].date;
+    a.replaceChildren();
+    a.href = url(day,zh);
+    if (day === view.date) a.setAttribute("aria-current","date");
+    else a.removeAttribute("aria-current");
+    add(a,"time",date(day)).dateTime = day;
+    add(a,"span",steps[i]);
+  });
+  const cart = view.results[1], venue = cart.findings[1];
+  const words = {
+    unresolved: [missing,
+      t("Story hour has both letters. Ask the market office for written permission before putting the cart on the shortlist.",
+        "親子故事屋的兩份文件都齊了。書車還缺場地同意書，請先向市場管理處確認。"),
+      t("I’ll check our inbox and follow up with the office if we still need a letter.", "我先查一下信箱。如果還缺回函，再請管理處書面確認。")],
+    "condition-unmet": [t("The market has refused the booking.", "市場不同意借用廣場。"),
+      t("The office says the square is booked. The cart cannot qualify at this site. Story hour still meets both requirements.",
+        "管理處表示當天另有活動。書車若仍使用廣場，就不符合入圍條件。親子故事屋仍符合兩項條件。"),
+      t("I’ll ask the office to check the booking before we look for another site.", "我先請管理處再查一次登記簿，再決定要不要另找場地。")],
+    satisfied: [t("The market has corrected its reply.", "市場更正後，同意借用廣場。"),
+      t("The office found a duplicate booking and gave written permission. Both proposals now meet the two conditions. The shortlist is still open.",
+        "管理處發現場地重複登記，已書面同意借用。兩案都符合條件，入圍名單仍待委員決定。"),
+      t("I’ll keep both letters and flag which one replaces the refusal.", "我會保留兩份回函，註明管理處已經更正，原來的拒絕不再適用。")]
+  }[venue.evaluation];
+  $("reply").dataset.state = venue.evaluation;
+  $("asof").textContent = date(view.date,true) + (cart.excludedLater ? t(" · Earlier review. A later reply is available."," · 當時的紀錄，後續另有回覆。") : t(" · Latest reply in this example"," · 本例最後一次回覆"));
+  $("headline").textContent = words[0];
+  // Keep 市場管理處 together even on a narrow screen.
+  if (zh) {
+    for (const node of [document.querySelector("#dates span"), $("headline")]) {
+      if (node.textContent !== missing) continue;
+      node.replaceChildren();
+      for (const phrase of missing.split(/(?=的回覆)/)) add(node,"span",phrase,"phrase");
+    }
+  }
+  $("next").textContent = words[1];
+  $("authority").textContent = t("The committee decides the shortlist on 8 January. Only the board can award the grant. It may fund one project or none.",
+    "1 月 8 日由評審委員決定入圍名單。補助由基金董事會決定，最多一案，也可以從缺。");
+  const families = n => t(n + " families", n + " 戶");
+  const projects = $("projects");
+  projects.replaceChildren();
+  view.results.forEach((result,i) => {
+    const project = example.projects[i], prior = project.previousAttendance;
+    const section = add(projects,"section",null,"project");
+    section.id = result.context.proposal;
+    const name = t(...project.name);
+    add(section,"h2",name);
+    add(section,"p",t(...project.description),"description");
+    const facts = add(section,"dl");
+    add(facts,"dt",t("Target","本次目標"));
+    add(facts,"dd",families(project.targetFamilies));
+    add(facts,"dt",t("Past attendance","上次到場"));
+    add(facts,"dd",prior ? families(prior.families) + " · " + date(prior.date,true) : t("No count supplied","未提供紀錄"));
+    const details = add(section,"details");
+    const summary = add(details,"summary",t("Read the records","查看書面紀錄"));
+    summary.setAttribute("aria-label",name + " · " + summary.textContent);
+    for (const finding of result.findings) {
+      const free = finding.ruleId === "reading-grant.free";
+      const answer = {
+        satisfied: free ? t("Pledged in writing","已書面承諾") : t("Confirmed","已同意"),
+        "condition-unmet": t("Refused","已拒絕"), unresolved: missing
+      }[finding.evaluation];
+      add(facts,"dt",free ? t("Free entry","免費參加") : t("Venue","場地借用"));
+      add(facts,"dd",answer).dataset.state = finding.evaluation;
+      const records = project.packet.records.filter(r => r.lane === "evidence" && r.key === finding.ruleId && r.recorded <= view.date);
+      for (const r of records) {
+        const note = add(details,"p",null,"note");
+        const replaced = !finding.evidenceReview.latest.some(row => row.ref === r.ref);
+        add(note,"strong",r.ref + " · " + date(r.recorded,true) + (replaced ? t(" · Replaced"," · 已更正") : ""));
+        note.append(t(...example.documents[r.ref]));
+      }
+      if (!records.length) add(details,"p",t(...finding.nextStep),"note");
+    }
+    if (prior) add(details,"p",prior.ref + t(" · A tally from one earlier event. No names recorded here."," · 上次活動的家庭戶數統計，這裡沒有姓名。"),"note");
+  });
+  $("voices").textContent = t("What might people say?", "大家可以怎麼說？");
+  const dialogue = document.querySelector("#discussion dl");
+  dialogue.replaceChildren();
+  for (const [role,quote] of [
+    [t("Parent","家長"), t("I work on Saturdays. Could we drop in halfway through?", "我週六要上班，帶孩子晚一點到，還能參加嗎？")],
+    [t("Volunteer","志工"), words[2]],
+    [t("Sponsor","贊助方"), t("Forty families is a goal. What would help families who usually miss out take part?", "40 戶是目標。平常沒辦法來的家庭，需要什麼協助才能參加？")]
+  ]) {
+    add(dialogue,"dt",role);
+    add(dialogue,"dd",t("“","「") + quote + t("”","」"));
+  }
+  $("boundary").textContent = t("Staff or AI can help draft a proposal. People check the original letters and decide. WSE checks the two conditions. It does not rank proposals or score people. All figures are fictional.",
+    "工作人員或 AI 可以協助草擬提案，核對原件與決定入圍都由人負責。WSE 只核對兩項條件，不替提案排名，也不為任何人打分數。所有數字均為虛構。");
+  $("trace").querySelector("summary").textContent = t("Inspect the two WSE results (JSON)", "查看兩案的 WSE 核對結果（JSON）");
+  $("trace").querySelector("p").textContent = t("These prepared results cover the fictional fund’s two rules only. To replay after setup, run ", "這是虛構補助辦法兩項條件的預先核對結果。完成安裝後可執行 ") + "python -m wse.community --date " + view.date;
+  $("trace").querySelector("pre").textContent = JSON.stringify(view.results,null,2);
+}
+
+document.querySelectorAll("[data-view]").forEach(link => link.addEventListener("click", event => {
+  if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  try { history.pushState(null,"",link.href); } catch { return; }
+  event.preventDefault();
+  render();
+}));
+addEventListener("popstate",render);
+render();
+</script>
+</body>
+</html>

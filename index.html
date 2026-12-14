@@ -479,6 +479,21 @@ p.next {margin-top:15px}
 }
 @media print{#model-io{display:none!important}}
 
+#capital{--headline:#0c3032;padding-block:clamp(1.4rem,3vw,3.5rem);border-bottom:1px solid #aab8ae}
+#capital h2{font:400 clamp(1.8rem,3.4vw,3.3rem)/1.1 var(--serif);letter-spacing:-.03em;color:var(--headline);text-wrap:balance;margin:0}
+#capital p{margin:.7rem 0 1rem;line-height:1.5;max-width:76ch}
+#capital .pair,#capital ol{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+#capital .pair a{border:1px solid #96afa7;padding:clamp(1rem,2.6vw,2rem);text-decoration:none;color:var(--headline);display:flex;flex-direction:column;align-items:start;gap:.75rem;background:#fffdf8;border-radius:8px}
+#capital .pair a:hover{border-color:var(--accent);background:#eef6f1}
+#capital .pair strong{font:500 clamp(1.35rem,2.2vw,1.85rem)/1.18 var(--serif);letter-spacing:-.02em;max-width:34ch;text-wrap:pretty}
+#capital .pair b{text-transform:uppercase;letter-spacing:.055em;font-size:.82rem}
+#capital .pair span,#capital summary,#capital details a{font-weight:650;color:var(--accent)}
+#capital .pair span{margin-top:auto}
+#capital summary{padding:1.1rem 0 .25rem;cursor:pointer}
+#capital ol{padding-left:1.3rem;gap:.8rem 2rem;line-height:1.45}
+#capital li span{display:block;margin-top:.2rem}
+@media (max-width:690px){#capital .pair,#capital ol{grid-template-columns:1fr}}
+@media print{#capital{display:none}}
 #guide { display:grid;grid-template-columns:1fr 1.32fr;align-items:start;
   gap:clamp(1.25rem,5vw,4.5rem);padding-block:clamp(1.5rem,4vw,3.75rem);border-bottom:1px solid #aab8ae }
 #guide h2 { margin:0;color:var(--headline);font:400 clamp(1.8rem,3vw,2.8rem)/1.1 var(--serif);letter-spacing:-.03em;text-wrap:balance }
@@ -502,6 +517,9 @@ p.next {margin-top:15px}
     }
   }
   addEventListener("hashchange", redirect);
+  addEventListener("hashchange", () => {
+    if (location.hash === "#capital") document.querySelector("#capital details").open = true;
+  });
   redirect();
 })();
 </script>
@@ -516,7 +534,7 @@ p.next {margin-top:15px}
   <div class="invitation">
     <h1 id="sign-title"><span data-zh="這份提案，">Would you</span> <span><em data-zh="你會簽">sign</em> <span data-zh="嗎？">this?</span></span></h1>
     <div>
-      <p data-zh="AI 代理可以擬出提案。要不要投入資金，由你決定。簽字前，用 World Standards Engine 看清楚哪些條件已有佐證、還缺什麼，以及哪些取捨要由你做。">An AI agent can draft a proposal. You decide whether to fund it. World Standards Engine shows which conditions the evidence supports, what’s missing and which trade-offs are yours to make.</p>
+      <p data-zh="換材料、出貨、核准預算之前，先用 World Standards Engine 核對提案是否符合要求。哪些佐證還缺？誰有權決定下一步？">Change a material, ship a product or approve a budget? World Standards Engine checks a proposal against the requirements you supply. See what the evidence supports, what’s missing and who decides next.</p>
       <a href="#executive" id="try-brief"><span data-zh="查看訂單範例">Review the sample order</span> <span aria-hidden="true">↓</span></a>
     </div>
   </div>
@@ -536,7 +554,7 @@ p.next {margin-top:15px}
       </a>
     </div>
     <figcaption>
-      <span><strong id="film-name" data-zh="在你答應之前">Before You Say Yes</strong><span id="film-desc" data-zh="模擬提案・國語旁白">Illustrative proposal · English narration</span></span>
+      <span><strong id="film-name" data-zh="在你答應之前">Before You Say Yes</strong><span id="film-desc" data-zh="模擬提案・預算核准後，開工仍須另行核准。">Simulation · The signature approves the budget. Starting work needs separate approval.</span></span>
       <a id="watch-before" href="before/" data-zh="完整播放器與旁白 →">Full player &amp; transcript →</a>
     </figcaption>
     <p id="film-error" role="alert" hidden></p>
@@ -545,8 +563,10 @@ p.next {margin-top:15px}
   <section id="guide" aria-labelledby="guide-title">
   <div>
     <h2 id="guide-title" data-zh="簽字前，先查什麼？">What should you check first?</h2>
-    <p data-zh="兩家供應商都向同一座晶圓廠下單。若這座廠停工，備援方案還有用嗎？先界定要保住的業務，再找出需要的佐證。">Two suppliers depend on the same foundry. If it stops, can your backup still deliver? Start with what you need to protect. Then see which records to ask for.</p>
-    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/intent.md" data-zh="查看兩家供應商的決策摘要 →">See the two-supplier example →</a>
+    <p data-zh="買方核准的是 B 版，工廠要做的卻是 C 版。即使報價下修，仍須取得買方同意。先核對合約、適用法規和內部政策，再比較符合條件的方案。">The buyer approved B. The factory wants C. Even a lower price leaves the consent gap open. Check the contract, applicable law and company policy before comparing eligible plans.</p>
+    <a href="#executive" data-zh="更換材料時，原本的同意還有效嗎？ ↓">Does consent carry over to a new material? ↓</a>
+    <a href="#capital" data-zh="查看資本配置與盡職調查案例 ↓">Explore capital decisions and due diligence ↓</a>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/intent.md" data-zh="兩家供應商是否依賴同一座晶圓廠？ →">Do both suppliers rely on the same foundry? →</a>
     <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/sectors.md" data-zh="從七大產業看 20 個假設問題 →">Explore 20 questions across seven industries →</a>
     <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/cross-border.md" data-zh="收款人突然變更，還能付款嗎？ →">The payee changed. Can we still pay? →</a>
     <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/advance.md" data-zh="假如供應商明天就無法履約呢？ →">What if the supplier fails tomorrow? →</a>
@@ -571,6 +591,8 @@ p.next {margin-top:15px}
     <a data-task="software" href="standards/?task=software" data-zh="審查軟體變更">Review a software change</a>
     <a data-task="tender" href="standards/?task=tender" data-zh="投標英國政府採購案">Bid for a UK contract</a>
     <a data-task="minerals" href="standards/?task=minerals" data-zh="追溯歐盟進口礦產">Trace EU mineral imports</a>
+    <a data-task="acquisition" href="standards/?task=acquisition" data-zh="股權收購盡職調查">Review an acquisition</a>
+    <a data-task="high-yield" href="standards/?task=high-yield" data-zh="非投資等級債券盡職調查">Review a high-yield bond</a>
     <a data-task="factory" href="standards/?task=factory" data-zh="晶圓廠機台">Fab tools</a>
     <a data-task="process" href="standards/?task=process" data-zh="製程安全">Process safety</a>
     <a data-task="maritime" href="standards/?task=maritime" data-zh="海運">Shipping</a>
@@ -594,6 +616,32 @@ p.next {margin-top:15px}
 <section id="inspector" aria-live="polite"></section>
 <div id="metrics"></div>
 <section id="library"></section>
+<section id="capital" aria-labelledby="capital-title">
+  <h2 id="capital-title" data-zh="投入資金前，先查哪個假設？">Which assumption puts capital at risk?</h2>
+  <p data-zh="以下兩個虛構的盡職調查案例，可依日期比較當時的佐證與判讀。">Try the same evidence check on an acquisition or a bond. Compare four review dates in these fictional cases.</p>
+  <div class="pair">
+    <a data-deal="acquisition" href="diligence/?case=acquisition"><b data-zh="股權收購">Acquisition</b>
+      <strong data-zh="占營收 40% 的客戶，有權在收購後解約。">One customer accounts for 40% of sales. A takeover gives it the right to leave.</strong>
+      <span data-zh="檢視出價假設 →">Challenge the bid assumption →</span></a>
+    <a data-deal="bond" href="diligence/?case=bond"><b data-zh="非投資等級債券">High-yield bond</b>
+      <strong data-zh="報價殖利率 11.4%，發行人能補上 5,500 萬美元的資金缺口嗎？">The quoted yield is 11.4%. Can the issuer cover a $55 million gap?</strong>
+      <span data-zh="查核再融資承諾 →">Check the refinancing →</span></a>
+  </div>
+  <details><summary data-zh="八類資本配置決策與目前支援範圍">All eight capital decisions and what WSE covers today</summary>
+    <p data-zh="先確認這次要授權的行動。同一筆交易可以涉及多種不同的決策。">Start with the act that needs authorization. One deal can require several decisions.</p>
+    <ol>
+      <li><b data-zh="取得控制權">Acquire control</b><span data-zh="股權收購、併購、分拆收購。可試算大客戶的營收假設。">Buyout, merger, carve-out. Test a customer retention assumption.</span></li>
+      <li><b data-zh="少數股權與合資">Take a minority stake</b><span data-zh="創投、策略入股、合資。規劃中。">Venture round, strategic stake, joint venture. Proposed.</span></li>
+      <li><b data-zh="放款或買入債權">Lend or buy debt</b><span data-zh="債券、私募信貸。可檢視債券發行人的十二個月資金缺口。">Bonds and private credit. Check one issuer’s 12-month funding gap.</span></li>
+      <li><b data-zh="建置或購買營運資產">Build or buy operating assets</b><span data-zh="廠房、設備、基礎建設。已有部分生產與設備檢核。">Factories, equipment, infrastructure. Selected production and asset checks.</span></li>
+      <li><b data-zh="取得權利或技術">Acquire rights or capabilities</b><span data-zh="專利、授權、技術移轉。已有部分設計輸入檢核。">Patents, licenses, technology transfer. Selected design input checks.</span></li>
+      <li><b data-zh="透過合約承擔資金義務">Commit capital by contract</b><span data-zh="預付款、保留產能、長期採購。可檢核供應商預付款。">Advance, capacity reservation, offtake. Supplier advance review available.</span></li>
+      <li><b data-zh="配置投資組合">Allocate a portfolio</b><span data-zh="股票、基金、不動產、財資配置。規劃中。">Equities, funds, property, treasury investments. Proposed.</span></li>
+      <li><b data-zh="重新配置、退出或返還資本">Reallocate, exit or return capital</b><span data-zh="紓困增資、重整、出售、買回股份、還債。整體比較功能規劃中。">Rescue funding, restructuring, divestiture, buybacks, repayment. Combined comparison proposed.</span></li>
+    </ol>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/CAPITAL.md" data-zh="八類決策的審查問題（英文） →">Read the questions behind each decision →</a>
+  </details>
+</section>
 </main>
 <footer class="frame" id="limits"></footer>
 <dialog aria-labelledby="chain-form-title"></dialog>
@@ -676,7 +724,7 @@ const landing = (() => {
   const compact = matchMedia("(max-width: 560px) and (orientation: portrait) and (pointer: coarse) and (hover: none)");
   const publicSite = "https://andydrewie.github.io/world-standards-engine/";
   const offline = !["https:", "http:"].includes(location.protocol) || local;
-  const words = [...document.querySelectorAll("#opening [data-zh]")].map(item => [item, item.textContent]);
+  const words = [...document.querySelectorAll("#opening [data-zh], #capital [data-zh]")].map(item => [item, item.textContent]);
   let cut, position = 0;
   function unavailable(failed) {
     film.hidden = play.hidden = true;
@@ -742,6 +790,10 @@ const landing = (() => {
   return () => {
     for (const [item, en] of words) item.textContent = t(en, item.dataset.zh);
 
+    if (location.hash === "#capital") $("#capital details").open = true;
+    for (const a of document.querySelectorAll("#capital [data-deal]")) {
+      a.href = "diligence/?case=" + a.dataset.deal + t("", "&lang=zh-Hant");
+    }
     $("#guide-all").href = "standards/" + t("", "?lang=zh-Hant");
     for (const a of document.querySelectorAll("#guide [data-task]")) {
       a.href = "standards/?task=" + a.dataset.task + t("", "&lang=zh-Hant");

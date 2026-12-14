@@ -47,6 +47,6 @@ Machine review found duplicate event acceptance, placeholder identities, histori
 | Current normative editions and incorporation rights | Rights holders and authorized standards librarians | Keep restricted entries at the cited public scope. |
 | Applicable local edition, order, contract or decision authority | Local counsel, regulator or authorized policy owner | Withhold applicability until a dated basis exists. |
 | Evidence validity and operational review | Accountable preparer and independent reviewer | No automated clearance or customer outcome. |
-| Mandarin landscape streaming at the public film URL | Repository Pages deployment | [Playback record](../../media/sign/README.md#github-playback) lists the working MP4 and separate landscape download. |
+| Intermittent empty responses on public landscape links | Repository Pages deployment | [Playback record](../../media/sign/README.md#github-playback) identifies each cut and alternate landscape downloads. |
 
 This is a dated research snapshot. A company-specific inventory also needs the entity’s actual product footprint, contracts, occupations, facilities, licenses, jurisdictions and internal delegations. Future updates require new source review.

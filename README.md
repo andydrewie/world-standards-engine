@@ -4,12 +4,12 @@ World Standards Engine evaluates business proposals against selected laws, stand
 
 [Standards](docs/standards/README.md) · [Run locally](#run-the-engine) · [Agent interface](docs/decision-brief-v1.json) · [Sample output](runs/chain/brief.json) · [繁體中文](README.zh-Hant.md)
 
-[▶ Watch in HD · 59.4 s](https://andydrewie.github.io/world-standards-engine/before/landscape-en.mp4) · [Phone edition](https://andydrewie.github.io/world-standards-engine/before/portrait-en.mp4) · [國語直式](https://andydrewie.github.io/world-standards-engine/before/portrait-cmn-zh-Hant.mp4) · [Film notes](media/sign/README.md)
+[▶ Watch in HD · 59.4 s](https://andydrewie.github.io/world-standards-engine/before/landscape.mp4) · [Phone edition](https://andydrewie.github.io/world-standards-engine/before/portrait-en.mp4) · [Captioned download](https://raw.githubusercontent.com/andydrewie/world-standards-engine/7adc9ea6cf35372f9f341c2193c3b9c82fa82bac/before/landscape-en.mp4) · [Film notes](media/sign/README.md)
 
-<a href="https://andydrewie.github.io/world-standards-engine/before/landscape-en.mp4">
+<a href="https://andydrewie.github.io/world-standards-engine/before/landscape.mp4">
   <picture>
     <source media="(max-width: 560px) and (orientation: portrait) and (pointer: coarse) and (hover: none)" srcset="media/before/posters/portrait.jpg">
-    <img width="100%" src="media/before/posters/landscape.jpg" alt="Play Before You Say Yes in English, 59.4 seconds.">
+    <img width="100%" src="media/before/posters/landscape.jpg" alt="Play Before You Say Yes in English, landscape, 59.4 seconds.">
   </picture>
 </a>
 

@@ -1,0 +1,43 @@
+{
+  "scene": "GATE",
+  "parent": "3cad05f5b4cea8aa651421a0604363ee1562da68",
+  "comparison": "SHA-256 of raw row-major RGB24 frame sequences before overlays. Frame numbers are local to GATE. Each sequence uses the stated starting frame, stride, width, height and frame count.",
+  "cameras": [
+    {
+      "w": 384,
+      "h": 216,
+      "n": 138,
+      "start": 111,
+      "stride": 1,
+      "selected": "2943ad8be1c20c2ad29a95964aaca7cb5954da2f3305176d8bb846eba43e4f69",
+      "production": "2943ad8be1c20c2ad29a95964aaca7cb5954da2f3305176d8bb846eba43e4f69"
+    },
+    {
+      "w": 216,
+      "h": 384,
+      "n": 138,
+      "start": 111,
+      "stride": 1,
+      "selected": "dc41a0cddf8a01d237275b2de8ea65be594fff5dbb9e155f9e293c03fbec5bb1",
+      "production": "dc41a0cddf8a01d237275b2de8ea65be594fff5dbb9e155f9e293c03fbec5bb1"
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "n": 10,
+      "start": 111,
+      "stride": 15,
+      "selected": "0a8d3d8b9d2c144023ce206a266f4df614856cbb95023e9f754d96d059f0de9d",
+      "production": "0a8d3d8b9d2c144023ce206a266f4df614856cbb95023e9f754d96d059f0de9d"
+    },
+    {
+      "w": 1080,
+      "h": 1920,
+      "n": 10,
+      "start": 111,
+      "stride": 15,
+      "selected": "5b0e76dda4c998bb9fe2ac9f4aa4bbae4c37ddd898871cfae902dc0b368c6776",
+      "production": "5b0e76dda4c998bb9fe2ac9f4aa4bbae4c37ddd898871cfae902dc0b368c6776"
+    }
+  ]
+}

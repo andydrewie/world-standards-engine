@@ -33,6 +33,8 @@ def subtitles(out):
 def master(cache, mixes, dest, name):
     w,h = SIZES[name]
     cmn = name.endswith('-cmn')
+    if cmn:
+        cache = cache.with_name('translated')
     conform.overlay = partial(overlay, zh=cmn)
     conform.conform(cache, 1, mixes/('cmn.wav' if cmn else 'en.wav'), dest/(name+'.mp4'), 1080, h>w)
     for language in (['zh-Hant'] if cmn else ['en', 'zh-Hant']):

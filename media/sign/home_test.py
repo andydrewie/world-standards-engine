@@ -77,7 +77,8 @@ def inline(page, base, lang, shape, shots):
     page.evaluate("""() => window.csp = []""")
     page.evaluate("""() => addEventListener('securitypolicyviolation', e => csp.push(e.violatedDirective))""")
     expect(page.locator("#executive")).to_have_attribute("data-answer", "open")
-    expect(page.locator("#sign-title")).to_contain_text("你簽下的" if lang == "zh-Hant" else "What are you")
+    expect(page.locator("#sign-title")).to_contain_text("換了材料" if lang == "zh-Hant" else "Does approval")
+    expect(page.locator("#try-brief")).to_contain_text("查看訂單範例" if lang == "zh-Hant" else "Review the sample order")
     button = page.locator("#start-film")
     video = page.locator("#feature-film")
     expect(button).to_be_visible()
@@ -107,6 +108,7 @@ def inline(page, base, lang, shape, shots):
         page.locator("#lang").press("Enter")
         expect(page.locator("html")).to_have_attribute("lang", selected)
         check_media(page, selected, shape)
+        expect(page).to_have_title(("換了材料，原核准還有效嗎？" if selected == "zh-Hant" else "Does approval still apply?") + " · World Standards Engine")
         assert video.evaluate("v => v.paused && Math.abs(v.currentTime - 14.65) < .1")
         suffix = "?lang=zh-Hant" if selected == "zh-Hant" else ""
         expect(page.locator("#watch-before")).to_have_attribute("href", "before/" + suffix)
@@ -118,12 +120,35 @@ def inline(page, base, lang, shape, shots):
     page.locator("[data-trial=refused]").press("Enter")
     expect(page.locator("#executive")).to_have_attribute("data-answer", "no")
     assert video.evaluate("v => v.paused && Math.abs(v.currentTime - 14.65) < .1")
+    page.locator("[data-trial=written]").press("Enter")
+    expect(page.locator("#executive")).to_have_attribute("data-answer", "yes")
+    page.locator("[data-trial=tested]").press("Enter")
+    expect(page.locator("#executive")).to_have_attribute("data-answer", "open")
     page.emulate_media(media="print")
     expect(page.locator("#opening")).to_be_hidden()
     page.emulate_media(media="screen")
     assert not page.evaluate("window.csp")
     assert not errors, errors
     print(lang, shape, "playback, captions, switching, handoff and print passed", flush=True)
+
+
+def headline_layout(browser, base):
+    """Catch a stranded 嗎？ or a hidden review action at default browser text size."""
+    page = browser.new_page()
+    try:
+        for lang in ("en", "zh-Hant"):
+            page.goto(base + "?lang=" + lang)
+            expect(page.locator("html")).to_have_attribute("lang", lang)
+            for width, height in ((320, 640), (390, 844), (768, 1024), (900, 900),
+                                  (1024, 768), (1280, 800), (1440, 960)):
+                page.set_viewport_size(dict(width=width, height=height))
+                lines = page.locator("#sign-title").evaluate(
+                    "e=>Math.round(e.clientHeight/parseFloat(getComputedStyle(e).lineHeight))")
+                assert lines == 2, (lang, width, lines)
+                expect(page.locator("#try-brief")).to_be_in_viewport(ratio=1)
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    finally:
+        page.close()
 
 
 def recovery(browser, base, site):
@@ -184,6 +209,7 @@ def main():
                 public_brief.routes(page, base, lang, PRODUCT)
                 chain_ui.exercise(page, base, True, lang, None)
                 page.close()
+            headline_layout(browser, base)
             recovery(browser, base, site)
         finally:
             browser.close()

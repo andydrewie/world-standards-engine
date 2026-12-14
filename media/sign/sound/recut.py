@@ -1,4 +1,4 @@
-"""Replace the soundtrack on the ten signed LINE-07 cuts. Copy the picture packets."""
+"""Historical audio-only recut for 1fa6b71. Use ../render.sh for current picture and sound."""
 from hashlib import sha256
 import json
 from pathlib import Path

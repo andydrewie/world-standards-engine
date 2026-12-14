@@ -13,7 +13,7 @@ LOCK = json.loads((ROOT / "read.json").read_text())
 MODELS = {
     "onnx/model.onnx": "94b973941b1852754f979be5d5e20be666d5c81d9bb886b88ae1dc85c9b895ca",
     "tokenizer.json": "5715a60b09d5e4b9074435d68c6ccd5675b9d48b220e109fdea3cda681e23d15",
-    "voices/zm_010.bin": "73b088f7e0dc47adca4d6a642ee68843df90ff56ec2800c29d96609989d6de0a",
+    "voices/zf_019.bin": "ab5906846335ac1227c47fd04be8b7b10a47c3ee77729296cc4c0f3f8fe79073",
 }
 
 
@@ -29,7 +29,7 @@ def record(models, directory):
     session = ort.InferenceSession(str(models / "onnx/model.onnx"), options,
                                    providers=["CPUExecutionProvider"])
     vocab = json.loads((models / "tokenizer.json").read_text())["model"]["vocab"]
-    styles = np.fromfile(models / "voices/zm_010.bin", np.float32).reshape(-1, 256)
+    styles = np.fromfile(models / "voices/zf_019.bin", np.float32).reshape(-1, 256)
     for i, line in enumerate(LOCK):
         ids = [vocab[ch] for ch in line["phones"]]
         samples = session.run(None, {
@@ -72,5 +72,5 @@ def assemble(directory, dest):
 
 if __name__ == "__main__":
     if len(sys.argv) != 4 or sys.argv[1] not in ("record", "assemble"):
-        sys.exit("Use voice.py record MODELS NEW_DIR or voice.py assemble DIR OUTPUT.flac")
+        sys.exit("Use read_cmn.py record MODELS NEW_DIR or read_cmn.py assemble DIR OUTPUT.flac")
     {"record": record, "assemble": assemble}[sys.argv[1]](*map(Path, sys.argv[2:]))

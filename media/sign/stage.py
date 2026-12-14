@@ -23,7 +23,7 @@ def package(destination, revision):
     for name, obj in committed_files(revision, "sign"):
         if name.startswith(("previews/", "paper/")) or name.startswith("home") or name in {"secondary.py", "stage.py"}:
             continue
-        if Path(name).suffix not in {".py",".cpp",".json",".sh",".srt",".vtt",".flac",".md",".html"}:
+        if Path(name).suffix not in {".py",".cpp",".hpp",".json",".sh",".srt",".vtt",".flac",".md",".html"}:
             raise ValueError("Unexpected source file " + name)
         archive["sign/"+name] = git("cat-file","blob",obj)
     for path in ("mandarin/playback.py", "premiere/player.js", "premiere/style.css"):
@@ -48,7 +48,11 @@ def stage(previous, movies, output, revision, link_exports=False):
         raise ValueError("Use a new output folder separate from both inputs")
     def read(path):
         return git("show",revision+":"+path)
-    for name in ["stage.py","home.py","secondary.py","verify.py","check.py","dist.json","decoded.json"]:
+    for name in ["stage.py","home.py","secondary.py","verify.py","check.py","dist.json","decoded.json",
+                 "compare.py","full-view.json","selected-b.json","polish.py","deadline.py","timeline.json",
+                 "open_rail.py","open-rail.json","with-shutters.json","restore_scene/pinions.hpp","pinions.json","inspect_motion.py","motion.json","sound/stamp.py","sound/foley.flac","sound/effects.py",
+                 "sound/tones.json","sound/en.json","sound/cmn.json","amounts.py","film.py","titles.py","pen/seals.py","pen/return.cpp","render.sh",
+                 "pen/render.sh","restore_scene/riser.hpp","restore_scene/quote.hpp","restore_scene/signal.hpp","alternate.py","restore_scene/restore.cpp","restore_scene/render.sh"]:
         if read("media/sign/"+name) != (ROOT/name).read_bytes():
             raise ValueError("Run from a clean checkout of the same cut")
     verify.validate()

@@ -1,0 +1,665 @@
+{
+  "ok": true,
+  "files": {
+    "en.vtt": {
+      "sha256": "844db2f0823ea459660e018b5e4a05e732d57baa6a1599271380f3096fb2c520",
+      "bytes": 1172,
+      "cues": 17
+    },
+    "en.srt": {
+      "sha256": "d5d6acb36555bd05418ea4b3abb96b464a3151968a8a7c8d521c90191a28093f",
+      "bytes": 1164,
+      "cues": 17
+    },
+    "zh-Hant.vtt": {
+      "sha256": "9ae1f12af97b77ce8954415cabea207991ff6c95c20d307e92be2037f43b251e",
+      "bytes": 1165,
+      "cues": 17
+    },
+    "zh-Hant.srt": {
+      "sha256": "85ec436262c64d6624999a2e00b60c20b7df0209bf195b90b28b2e89589f1372",
+      "bytes": 1157,
+      "cues": 17
+    },
+    "cmn.vtt": {
+      "sha256": "9ae1f12af97b77ce8954415cabea207991ff6c95c20d307e92be2037f43b251e",
+      "bytes": 1165,
+      "cues": 17
+    },
+    "cmn.srt": {
+      "sha256": "85ec436262c64d6624999a2e00b60c20b7df0209bf195b90b28b2e89589f1372",
+      "bytes": 1157,
+      "cues": 17
+    },
+    "landscape.mp4": {
+      "sha256": "f0940a6f529ff43bc10865b2927009e2dece05afcff06cc8d02a0d24f210a5f6",
+      "bytes": 92893674,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "seconds": 59.4,
+      "video": "H.264 yuv420p BT.709",
+      "audio": "stereo AAC 48000 Hz",
+      "audioADTS": "472dd344d02a51be933d3848a1dfec353900a968eac2815da4093879eca082a6",
+      "lufs": -16.1,
+      "truePeakDb": -2.03,
+      "samplePeak": 0.7912572622299194,
+      "last20msPeak": 2.7904418402613373e-06,
+      "continuity": {
+        "start": 11,
+        "end": 13,
+        "windowMs": 100,
+        "stepMs": 50,
+        "windows": 39,
+        "minRmsDbFS": -26.103,
+        "quietestAt": 11.7
+      },
+      "dialogue": {
+        "language": "en",
+        "stemSha256": "e9982c83056eee618f78d2bb46b5f9622634698611e680959bc56dd2e3a3a8e6",
+        "cueCorrelations": [
+          0.9177,
+          0.8406,
+          0.7594,
+          0.8336,
+          0.9037,
+          0.9043,
+          0.8961,
+          0.9505,
+          0.9267,
+          0.9117,
+          0.8952,
+          0.9264,
+          0.9598,
+          0.858,
+          0.9035,
+          0.8629,
+          0.9528
+        ]
+      },
+      "frames": 1782,
+      "blackFrames": [],
+      "holdFrames": [
+        [
+          1678,
+          1722
+        ],
+        [
+          1722,
+          1761
+        ]
+      ],
+      "longestRepeatedFrameRun": 1
+    },
+    "landscape-en.mp4": {
+      "sha256": "a3cd4bcd71f28145da29f2351da1e8f19ab9dad85b05c4be2f88ed1689eb3c11",
+      "bytes": 60287496,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "seconds": 59.4,
+      "video": "H.264 yuv420p BT.709",
+      "audio": "stereo AAC 48000 Hz",
+      "audioADTS": "472dd344d02a51be933d3848a1dfec353900a968eac2815da4093879eca082a6",
+      "lufs": -16.1,
+      "truePeakDb": -2.03,
+      "samplePeak": 0.7912572622299194,
+      "last20msPeak": 2.7904418402613373e-06,
+      "continuity": {
+        "start": 11,
+        "end": 13,
+        "windowMs": 100,
+        "stepMs": 50,
+        "windows": 39,
+        "minRmsDbFS": -26.103,
+        "quietestAt": 11.7
+      },
+      "dialogue": {
+        "language": "en",
+        "stemSha256": "e9982c83056eee618f78d2bb46b5f9622634698611e680959bc56dd2e3a3a8e6",
+        "cueCorrelations": [
+          0.9177,
+          0.8406,
+          0.7594,
+          0.8336,
+          0.9037,
+          0.9043,
+          0.8961,
+          0.9505,
+          0.9267,
+          0.9117,
+          0.8952,
+          0.9264,
+          0.9598,
+          0.858,
+          0.9035,
+          0.8629,
+          0.9528
+        ]
+      },
+      "frames": 1782,
+      "blackFrames": [],
+      "holdFrames": [
+        [
+          1678,
+          1722
+        ],
+        [
+          1722,
+          1761
+        ]
+      ],
+      "longestRepeatedFrameRun": 1,
+      "burn": {
+        "cues": 17,
+        "minCaptionPixels": 206,
+        "maxGapPixels": 0
+      }
+    },
+    "landscape-zh-Hant.mp4": {
+      "sha256": "3df023c5361787e1a1e9a5ce9e7fd302d07ba2c17a02a50e929ec5a96d9c7d18",
+      "bytes": 60685395,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "seconds": 59.4,
+      "video": "H.264 yuv420p BT.709",
+      "audio": "stereo AAC 48000 Hz",
+      "audioADTS": "472dd344d02a51be933d3848a1dfec353900a968eac2815da4093879eca082a6",
+      "lufs": -16.1,
+      "truePeakDb": -2.03,
+      "samplePeak": 0.7912572622299194,
+      "last20msPeak": 2.7904418402613373e-06,
+      "continuity": {
+        "start": 11,
+        "end": 13,
+        "windowMs": 100,
+        "stepMs": 50,
+        "windows": 39,
+        "minRmsDbFS": -26.103,
+        "quietestAt": 11.7
+      },
+      "dialogue": {
+        "language": "en",
+        "stemSha256": "e9982c83056eee618f78d2bb46b5f9622634698611e680959bc56dd2e3a3a8e6",
+        "cueCorrelations": [
+          0.9177,
+          0.8406,
+          0.7594,
+          0.8336,
+          0.9037,
+          0.9043,
+          0.8961,
+          0.9505,
+          0.9267,
+          0.9117,
+          0.8952,
+          0.9264,
+          0.9598,
+          0.858,
+          0.9035,
+          0.8629,
+          0.9528
+        ]
+      },
+      "frames": 1782,
+      "blackFrames": [],
+      "holdFrames": [
+        [
+          1678,
+          1722
+        ],
+        [
+          1722,
+          1761
+        ]
+      ],
+      "longestRepeatedFrameRun": 1,
+      "burn": {
+        "cues": 17,
+        "minCaptionPixels": 181,
+        "maxGapPixels": 0
+      },
+      "vsEnglish": {
+        "cues": 17,
+        "minCaptionPixels": 312,
+        "maxGapPixels": 0
+      }
+    },
+    "portrait.mp4": {
+      "sha256": "fbb58929e630f6ec4c25a7ffd4586153dda1a4e355f5d6e5d119dcad3fc0dac8",
+      "bytes": 76431451,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "seconds": 59.4,
+      "video": "H.264 yuv420p BT.709",
+      "audio": "stereo AAC 48000 Hz",
+      "audioADTS": "472dd344d02a51be933d3848a1dfec353900a968eac2815da4093879eca082a6",
+      "lufs": -16.1,
+      "truePeakDb": -2.03,
+      "samplePeak": 0.7912572622299194,
+      "last20msPeak": 2.7904418402613373e-06,
+      "continuity": {
+        "start": 11,
+        "end": 13,
+        "windowMs": 100,
+        "stepMs": 50,
+        "windows": 39,
+        "minRmsDbFS": -26.103,
+        "quietestAt": 11.7
+      },
+      "dialogue": {
+        "language": "en",
+        "stemSha256": "e9982c83056eee618f78d2bb46b5f9622634698611e680959bc56dd2e3a3a8e6",
+        "cueCorrelations": [
+          0.9177,
+          0.8406,
+          0.7594,
+          0.8336,
+          0.9037,
+          0.9043,
+          0.8961,
+          0.9505,
+          0.9267,
+          0.9117,
+          0.8952,
+          0.9264,
+          0.9598,
+          0.858,
+          0.9035,
+          0.8629,
+          0.9528
+        ]
+      },
+      "frames": 1782,
+      "blackFrames": [],
+      "holdFrames": [
+        [
+          1679,
+          1782
+        ]
+      ],
+      "longestRepeatedFrameRun": 2
+    },
+    "portrait-en.mp4": {
+      "sha256": "8974a5695e3bd02ee17fe7f02f2e1cf49a0ea3cc87ae0d816c1e6c6e873b7621",
+      "bytes": 50994349,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "seconds": 59.4,
+      "video": "H.264 yuv420p BT.709",
+      "audio": "stereo AAC 48000 Hz",
+      "audioADTS": "472dd344d02a51be933d3848a1dfec353900a968eac2815da4093879eca082a6",
+      "lufs": -16.1,
+      "truePeakDb": -2.03,
+      "samplePeak": 0.7912572622299194,
+      "last20msPeak": 2.7904418402613373e-06,
+      "continuity": {
+        "start": 11,
+        "end": 13,
+        "windowMs": 100,
+        "stepMs": 50,
+        "windows": 39,
+        "minRmsDbFS": -26.103,
+        "quietestAt": 11.7
+      },
+      "dialogue": {
+        "language": "en",
+        "stemSha256": "e9982c83056eee618f78d2bb46b5f9622634698611e680959bc56dd2e3a3a8e6",
+        "cueCorrelations": [
+          0.9177,
+          0.8406,
+          0.7594,
+          0.8336,
+          0.9037,
+          0.9043,
+          0.8961,
+          0.9505,
+          0.9267,
+          0.9117,
+          0.8952,
+          0.9264,
+          0.9598,
+          0.858,
+          0.9035,
+          0.8629,
+          0.9528
+        ]
+      },
+      "frames": 1782,
+      "blackFrames": [],
+      "holdFrames": [
+        [
+          1679,
+          1773
+        ]
+      ],
+      "longestRepeatedFrameRun": 3,
+      "burn": {
+        "cues": 17,
+        "minCaptionPixels": 160,
+        "maxGapPixels": 0
+      }
+    },
+    "portrait-zh-Hant.mp4": {
+      "sha256": "ac8d66a5e51bca6e97cc022aaa397b4b61ae39ffda50b4e096ca0ec1583ec7e8",
+      "bytes": 51174973,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "seconds": 59.4,
+      "video": "H.264 yuv420p BT.709",
+      "audio": "stereo AAC 48000 Hz",
+      "audioADTS": "472dd344d02a51be933d3848a1dfec353900a968eac2815da4093879eca082a6",
+      "lufs": -16.1,
+      "truePeakDb": -2.03,
+      "samplePeak": 0.7912572622299194,
+      "last20msPeak": 2.7904418402613373e-06,
+      "continuity": {
+        "start": 11,
+        "end": 13,
+        "windowMs": 100,
+        "stepMs": 50,
+        "windows": 39,
+        "minRmsDbFS": -26.103,
+        "quietestAt": 11.7
+      },
+      "dialogue": {
+        "language": "en",
+        "stemSha256": "e9982c83056eee618f78d2bb46b5f9622634698611e680959bc56dd2e3a3a8e6",
+        "cueCorrelations": [
+          0.9177,
+          0.8406,
+          0.7594,
+          0.8336,
+          0.9037,
+          0.9043,
+          0.8961,
+          0.9505,
+          0.9267,
+          0.9117,
+          0.8952,
+          0.9264,
+          0.9598,
+          0.858,
+          0.9035,
+          0.8629,
+          0.9528
+        ]
+      },
+      "frames": 1782,
+      "blackFrames": [],
+      "holdFrames": [
+        [
+          1679,
+          1773
+        ]
+      ],
+      "longestRepeatedFrameRun": 3,
+      "burn": {
+        "cues": 17,
+        "minCaptionPixels": 161,
+        "maxGapPixels": 0
+      },
+      "vsEnglish": {
+        "cues": 17,
+        "minCaptionPixels": 248,
+        "maxGapPixels": 0
+      }
+    },
+    "landscape-cmn.mp4": {
+      "sha256": "d5dffec6e87428c9b1fd701e2bff3ecad09ed8558a4df35ba1f3643a3bb58305",
+      "bytes": 93078960,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "seconds": 59.4,
+      "video": "H.264 yuv420p BT.709",
+      "audio": "stereo AAC 48000 Hz",
+      "audioADTS": "e9d6c3b4a75afdb59ef991afba7e8db6ab52fdd01db657e7efeed3f6cd466579",
+      "lufs": -16.02,
+      "truePeakDb": -2.39,
+      "samplePeak": 0.759169340133667,
+      "last20msPeak": 3.238740646338556e-06,
+      "continuity": {
+        "start": 11,
+        "end": 13,
+        "windowMs": 100,
+        "stepMs": 50,
+        "windows": 39,
+        "minRmsDbFS": -26.221,
+        "quietestAt": 12.9
+      },
+      "dialogue": {
+        "language": "cmn",
+        "stemSha256": "9c84352f5237ebce0f4c9f0efccac8384657a81766f82daea4feb89ea6dfd100",
+        "cueCorrelations": [
+          0.9566,
+          0.933,
+          0.8385,
+          0.9299,
+          0.9372,
+          0.9531,
+          0.9533,
+          0.9622,
+          0.9609,
+          0.9519,
+          0.926,
+          0.9636,
+          0.982,
+          0.9333,
+          0.941,
+          0.9243,
+          0.9619
+        ]
+      },
+      "frames": 1782,
+      "blackFrames": [],
+      "holdFrames": [
+        [
+          1678,
+          1722
+        ],
+        [
+          1722,
+          1761
+        ]
+      ],
+      "longestRepeatedFrameRun": 1
+    },
+    "landscape-cmn-zh-Hant.mp4": {
+      "sha256": "49707b490989850a9cd893fe16fd6e44ed50f80493852bf78f5c3f9f3543eb30",
+      "bytes": 61017183,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "seconds": 59.4,
+      "video": "H.264 yuv420p BT.709",
+      "audio": "stereo AAC 48000 Hz",
+      "audioADTS": "e9d6c3b4a75afdb59ef991afba7e8db6ab52fdd01db657e7efeed3f6cd466579",
+      "lufs": -16.02,
+      "truePeakDb": -2.39,
+      "samplePeak": 0.759169340133667,
+      "last20msPeak": 3.238740646338556e-06,
+      "continuity": {
+        "start": 11,
+        "end": 13,
+        "windowMs": 100,
+        "stepMs": 50,
+        "windows": 39,
+        "minRmsDbFS": -26.221,
+        "quietestAt": 12.9
+      },
+      "dialogue": {
+        "language": "cmn",
+        "stemSha256": "9c84352f5237ebce0f4c9f0efccac8384657a81766f82daea4feb89ea6dfd100",
+        "cueCorrelations": [
+          0.9566,
+          0.933,
+          0.8385,
+          0.9299,
+          0.9372,
+          0.9531,
+          0.9533,
+          0.9622,
+          0.9609,
+          0.9519,
+          0.926,
+          0.9636,
+          0.982,
+          0.9333,
+          0.941,
+          0.9243,
+          0.9619
+        ]
+      },
+      "frames": 1782,
+      "blackFrames": [],
+      "holdFrames": [
+        [
+          1678,
+          1716
+        ]
+      ],
+      "longestRepeatedFrameRun": 1,
+      "burn": {
+        "cues": 17,
+        "minCaptionPixels": 181,
+        "maxGapPixels": 0
+      }
+    },
+    "portrait-cmn.mp4": {
+      "sha256": "a3dd5d44a7be99ccaf1648534b914ebdb57c26ab2777c4bd5e492e6d1b9b2cc2",
+      "bytes": 76591338,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "seconds": 59.4,
+      "video": "H.264 yuv420p BT.709",
+      "audio": "stereo AAC 48000 Hz",
+      "audioADTS": "e9d6c3b4a75afdb59ef991afba7e8db6ab52fdd01db657e7efeed3f6cd466579",
+      "lufs": -16.02,
+      "truePeakDb": -2.39,
+      "samplePeak": 0.759169340133667,
+      "last20msPeak": 3.238740646338556e-06,
+      "continuity": {
+        "start": 11,
+        "end": 13,
+        "windowMs": 100,
+        "stepMs": 50,
+        "windows": 39,
+        "minRmsDbFS": -26.221,
+        "quietestAt": 12.9
+      },
+      "dialogue": {
+        "language": "cmn",
+        "stemSha256": "9c84352f5237ebce0f4c9f0efccac8384657a81766f82daea4feb89ea6dfd100",
+        "cueCorrelations": [
+          0.9566,
+          0.933,
+          0.8385,
+          0.9299,
+          0.9372,
+          0.9531,
+          0.9533,
+          0.9622,
+          0.9609,
+          0.9519,
+          0.926,
+          0.9636,
+          0.982,
+          0.9333,
+          0.941,
+          0.9243,
+          0.9619
+        ]
+      },
+      "frames": 1782,
+      "blackFrames": [],
+      "holdFrames": [
+        [
+          1679,
+          1782
+        ]
+      ],
+      "longestRepeatedFrameRun": 2
+    },
+    "portrait-cmn-zh-Hant.mp4": {
+      "sha256": "086605257d3c46e1bd01bcc60cbb972851602c108fe9c2bc916ebc9231d2225b",
+      "bytes": 51323329,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "seconds": 59.4,
+      "video": "H.264 yuv420p BT.709",
+      "audio": "stereo AAC 48000 Hz",
+      "audioADTS": "e9d6c3b4a75afdb59ef991afba7e8db6ab52fdd01db657e7efeed3f6cd466579",
+      "lufs": -16.02,
+      "truePeakDb": -2.39,
+      "samplePeak": 0.759169340133667,
+      "last20msPeak": 3.238740646338556e-06,
+      "continuity": {
+        "start": 11,
+        "end": 13,
+        "windowMs": 100,
+        "stepMs": 50,
+        "windows": 39,
+        "minRmsDbFS": -26.221,
+        "quietestAt": 12.9
+      },
+      "dialogue": {
+        "language": "cmn",
+        "stemSha256": "9c84352f5237ebce0f4c9f0efccac8384657a81766f82daea4feb89ea6dfd100",
+        "cueCorrelations": [
+          0.9566,
+          0.933,
+          0.8385,
+          0.9299,
+          0.9372,
+          0.9531,
+          0.9533,
+          0.9622,
+          0.9609,
+          0.9519,
+          0.926,
+          0.9636,
+          0.982,
+          0.9333,
+          0.941,
+          0.9243,
+          0.9619
+        ]
+      },
+      "frames": 1782,
+      "blackFrames": [],
+      "holdFrames": [
+        [
+          1681,
+          1773
+        ]
+      ],
+      "longestRepeatedFrameRun": 9,
+      "burn": {
+        "cues": 17,
+        "minCaptionPixels": 161,
+        "maxGapPixels": 0
+      }
+    }
+  },
+  "cueSha256": "6128bfd32b92ac132a480553309e17b6031a29f8b6314545130ee294ebe513dd",
+  "music": {
+    "sha256": "eddf62063d0cef71f0a3319759f1b222eb8aa71e26beb5b09845e26a753dd11e",
+    "bytes": 5021601,
+    "continuity": {
+      "start": 11,
+      "end": 13,
+      "windowMs": 100,
+      "stepMs": 50,
+      "windows": 39,
+      "minRmsDbFS": -24.608,
+      "quietestAt": 12.9
+    }
+  }
+}

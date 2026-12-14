@@ -2,6 +2,8 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from mismatch import revise
+from release import add_replies
+from stamp import stamp
 import sys
 
 import numpy as np
@@ -119,7 +121,11 @@ def render(source, destination):
     with TemporaryDirectory() as directory:
         original = Path(directory)/"bed.flac"
         write(original, output, target=-28.5, ceiling=-7)
-        revise(original, destination)
+        refused = Path(directory)/"mismatch.flac"
+        revise(original, refused)
+        replies = Path(directory)/"replies.flac"
+        add_replies(refused, replies)
+        stamp(replies, destination)
 
 
 if __name__ == '__main__':

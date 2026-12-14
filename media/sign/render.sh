@@ -10,10 +10,10 @@ for lang in en cmn; do
 done
 mkdir "$work/negative"
 if [[ -n ${2:-} ]]; then
-  # Reuse first-cut negatives, replacing the commitment and evidence scenes.
+  # Reuse first-cut negatives, replacing the commitment, shift, financial and evidence scenes.
   for movie in "$(realpath "$2")"/*.mkv; do
     case "$(basename "$movie")" in
-      NIB*|FOLD*|RETURN*|REOPEN*) continue ;;
+      NIB*|FOLD*|RETURN*|REOPEN*|PRICE*|FACT*|GATE*|GRID*) continue ;;
       *) ln -s "$movie" "$work/negative/" ;;
     esac
   done
@@ -24,12 +24,26 @@ else
     python3 terrain/mesh.py terrain/island.bin
     bash build.sh "$work/camera" -DPOSTER
     python3 edit/rush.py "$work/camera" "$work/negative" 1080 1 --both --shot \
-      WAFER GRID PORT BREAK WATER PRICE FACT GATE END
+      WAFER PORT BREAK WATER END
   )
 fi
+bash crew/render.sh "$work/crew"
 bash pen/render.sh "$work/pen"
 bash restore_scene/render.sh "$work/reopen"
-ln -s "$work"/pen/negative/*.mkv "$work"/reopen/negative/*.mkv "$work/negative/"
-python3 film.py "$work/negative" "$work" "$work/output"
+ln -s "$work"/crew/negative/*.mkv "$work"/pen/negative/*.mkv "$work"/reopen/negative/*.mkv "$work/negative/"
+mkdir "$work/translated"
+for movie in "$work"/negative/*.mkv; do
+  case "$(basename "$movie")" in PRICE*|FACT*) continue ;; esac
+  ln -s "$movie" "$work/translated/"
+done
+ln -s "$work"/reopen/translated/*.mkv "$work/translated/"
+# Cut A supplies the shared shots. Replace only the two financial shots for cut B.
+python3 film.py "$work/negative" "$work" "$work/full-view"
+python3 check.py "$work/full-view" > "$work/full-view.json"
+bash restore_scene/render.sh "$work/signal" 1080 B
+python3 alternate.py "$work/full-view" "$work/signal"
+mv "$work/signal/out" "$work/output"
 python3 check.py "$work/output" > "$work/decoded.json"
+python3 compare.py "$work/full-view.json" "$work/decoded.json" "$work/full-view" "$work/output"
+python3 inspect_motion.py "$work/output" > "$work/motion.json"
 echo "Verified ten cuts and six subtitle files under $work/output"

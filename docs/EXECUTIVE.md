@@ -11,7 +11,7 @@ The brief gives the decision maker a next step. The work list assigns it. The au
 Use a computer with Python 3.12, Bash, Git and [Elan](https://lean-lang.org/install/). The first run downloads dependencies. The workspace runs locally. Keep order files private.
 
 ~~~sh
-git clone https://github.com/andydrewie/world-standards-engine.git
+git clone --depth 1 https://github.com/andydrewie/world-standards-engine.git
 cd world-standards-engine
 ./scripts/review --decision
 ~~~
@@ -79,7 +79,7 @@ Lean resolves the selected evidence and conditions through the native models. Py
 安裝 Python 3.12、Bash、Git 和 [Elan](https://lean-lang.org/install/)。首次執行需要網路。請先下載專案並進入目錄，再選擇直接重算或啟動本機工作區。
 
 ~~~sh
-git clone https://github.com/andydrewie/world-standards-engine.git
+git clone --depth 1 https://github.com/andydrewie/world-standards-engine.git
 cd world-standards-engine
 ~~~
 

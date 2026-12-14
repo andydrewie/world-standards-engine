@@ -7,6 +7,8 @@ import mimetypes
 from threading import Lock
 
 from wse import brief, chain, decision, decision_view, route as router, scope, scope_source, scope_xbrl
+from apps.treasury import lab
+from wse import treasury
 from wse.records import canonical, decode_json
 from wse.review_errors import ReviewError, message
 from .build import UI, asset, revision
@@ -17,6 +19,12 @@ LOCK = Lock()  # Serialize the processor's process-wide state, not static reques
 
 
 def request(route, body):
+    if route == "treasury":
+        return treasury.evaluate(body)
+    if route == "treasury-lab":
+        return lab.request(body)
+    if route == "treasury-open":
+        return lab.present(body)
     if route == "route":
         return router.evaluate(body)
     if route == "chain":
@@ -111,6 +119,9 @@ class Handler(BaseHTTPRequestHandler):
         if name in self.server.chooser:
             return self.send(self.server.chooser[name], kind=mimetypes.guess_type(name)[0])
         try:
+            if name in lab.ASSETS:
+                path = lab.UI / lab.ASSETS[name]
+                return self.send(path.read_bytes(), kind=mimetypes.guess_type(str(path))[0] + "; charset=utf-8")
             if name == "decision-policy.json":
                 return self.send(canonical(decision.catalog()))
             if name == "chain-research.json":
@@ -140,10 +151,17 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(b"", 413)
             if self.path == "/api/route" and length > router.MAX_BYTES:
                 return self.send(canonical(router.RouteError("input").response()), 413)
-            raw = self.rfile.read(length)
-            body = router.read(raw) if self.path == "/api/route" else decode_json(raw)
+            if self.path in ("/api/treasury", "/api/treasury-lab", "/api/treasury-open"):
+                if length > treasury.LIMIT:
+                    return self.send(canonical(treasury.TreasuryError("input").response()), 413)
+                body = treasury.read(self.rfile.read(length))
+            else:
+                raw = self.rfile.read(length)
+                body = router.read(raw) if self.path == "/api/route" else decode_json(raw)
             with LOCK:
                 data = canonical(request(self.path[5:], body))
+        except treasury.TreasuryError as exc:
+            return self.send(canonical(exc.response()), 503 if exc.code == "engine" else 400)
         except router.RouteError as exc:
             return self.send(canonical(exc.response()), 503 if exc.code == "engine" else 400)
         except (

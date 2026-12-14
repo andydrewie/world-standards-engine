@@ -132,6 +132,9 @@ def page(zh, local, revision, *, reader=False):
         <a href="{trial}">{t('Try one handoff →', '演練一次交接 →')}</a>
         <a href="#setup">{t('Set up locally ↓','本機設定 ↓')}</a>
         <a href="{REPO}/blob/main/docs/REPLAY-CONTRACT.md">{t('API retry example →','API 重送範例 →')}</a></div>"""
+    if local:
+        treasury = localized("../treasury/", zh)
+        start = f'<div class="start"><a id="supplier-review" href="{treasury}">{t("Review a changed payee →", "審查收款人變更 →")}</a></div>'
     setup = "" if local else f"""<section id="setup" tabindex="-1">
        <h2>{t("Review your own records", "審查自己的資料")}</h2>
        <p>{t("With Git, Python 3.12, Bash and Elan installed, run these commands. The first run downloads dependencies.",

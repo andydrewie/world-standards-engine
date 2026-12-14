@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 # A pipeline can consume the brief on stdout even during the first setup.
-if [[ "${1:-}" == "--brief" ]]; then
+if [[ "${1:-}" == "--brief" || "${1:-}" == "--atlas" ]]; then
   exec 3>&1 1>&2
 fi
 command -v python3.12 >/dev/null || { echo "Install Python 3.12 first. 請先安裝 Python 3.12。" >&2; exit 1; }
@@ -26,5 +26,9 @@ lake build Wse wse-eval wse-evidence || { echo "Check lean-toolchain and Elan. �
 if [[ "${1:-}" == "--brief" ]]; then
   shift
   exec .venv/bin/python -m wse.brief "$@" >&3 3>&-
+fi
+if [[ "${1:-}" == "--atlas" ]]; then
+  shift
+  exec .venv/bin/python -m wse.atlas "$@" >&3 3>&-
 fi
 exec .venv/bin/python -m apps.scope.server "$@"

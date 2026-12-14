@@ -1,0 +1,695 @@
+{
+  "version": "wse-sources/1",
+  "sources": [
+    {
+      "id": "wse-mandatory-conditions",
+      "name": "Internal policy P01",
+      "title": "Mandatory conditions",
+      "issuer": "WSE · illustrative templates",
+      "kind": "policy",
+      "region": "Global",
+      "edition": "WSE v1.0 · 14 December 2026",
+      "domain": "corporate-governance",
+      "url": "https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/templates.md#mandatory-conditions",
+      "locator": "WSE P01 · Mandatory conditions",
+      "question": [
+        "Which conditions must be resolved before comparing bids?",
+        "比較投標方案前，哪些必要條件必須先釐清？"
+      ],
+      "limit": "No preference, business benefit or internal exception can waive an applicable external obligation.",
+      "checks": [
+        {
+          "id": "basis",
+          "question": [
+            "Can the reviewer trace the selected condition to its operative source?",
+            "審查人能將選定條件追溯至有效的依據嗎？"
+          ],
+          "need": [
+            "Provide the dated applicability review with the governing instrument and locator.",
+            "提供註明日期的適用性審查，列出依據文件及對應位置。"
+          ],
+          "locator": "WSE P01 · Mandatory conditions"
+        },
+        {
+          "id": "permit",
+          "question": [
+            "Does the permit cover the proposed action at the selected site?",
+            "許可是否涵蓋指定據點的擬議行動？"
+          ],
+          "need": [
+            "Match the authorized activity and site in the effective permit to the proposal.",
+            "核對有效許可所列的活動與據點是否對應提案。"
+          ],
+          "locator": "WSE P01 · Mandatory conditions"
+        }
+      ]
+    },
+    {
+      "id": "wse-budget-authority",
+      "name": "Internal policy P02",
+      "title": "Budget authority",
+      "issuer": "WSE · illustrative templates",
+      "kind": "policy",
+      "region": "Global",
+      "edition": "WSE v1.0 · 14 December 2026",
+      "domain": "corporate-governance",
+      "url": "https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/templates.md#budget-authority",
+      "locator": "WSE P02 · Budget authority",
+      "question": [
+        "What did the signatory actually approve?",
+        "簽署人實際核准了哪些事項？"
+      ],
+      "limit": "Budget approval leaves the authority to release money or commence work open.",
+      "checks": [
+        {
+          "id": "delegation",
+          "question": [
+            "Does the delegation cover this budget decision?",
+            "授權範圍涵蓋本次預算決議嗎？"
+          ],
+          "need": [
+            "Provide the delegation schedule effective on the decision date with its relevant limit.",
+            "提供決議日有效的授權表及適用額度。"
+          ],
+          "locator": "WSE P02 · Budget authority"
+        },
+        {
+          "id": "resolution",
+          "question": [
+            "Does the recorded budget decision identify the option now proposed?",
+            "預算決議紀錄指明了目前提議的方案嗎？"
+          ],
+          "need": [
+            "Match the signed decision to the dated option revision.",
+            "將已簽署決議對應至註明日期的方案版本。"
+          ],
+          "locator": "WSE P02 · Budget authority"
+        }
+      ]
+    },
+    {
+      "id": "wse-funding-availability",
+      "name": "Internal policy P03",
+      "title": "Funding availability",
+      "issuer": "WSE · illustrative templates",
+      "kind": "policy",
+      "region": "Global",
+      "edition": "WSE v1.0 · 14 December 2026",
+      "domain": "financial-accounting",
+      "url": "https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/templates.md#funding-availability",
+      "locator": "WSE P03 · Funding availability",
+      "question": [
+        "Which funds can the contracting entity draw when payment falls due?",
+        "到付款日，締約實體能動用哪些資金？"
+      ],
+      "limit": "Consolidated assets and planning limits cannot establish spendable cash.",
+      "checks": [
+        {
+          "id": "liquidity",
+          "question": [
+            "Does the dated liquidity schedule cover the selected payment?",
+            "註明日期的流動資金表足以支持該筆付款嗎？"
+          ],
+          "need": [
+            "Provide a treasury reconciliation of unrestricted funds against the amount and due date.",
+            "提供財務部門將可動用資金與應付金額及到期日核對的紀錄。"
+          ],
+          "locator": "WSE P03 · Funding availability"
+        }
+      ]
+    },
+    {
+      "id": "wse-buyer-consent",
+      "name": "Internal policy P04",
+      "title": "Buyer consent",
+      "issuer": "WSE · illustrative templates",
+      "kind": "policy",
+      "region": "Global",
+      "edition": "WSE v1.0 · 14 December 2026",
+      "domain": "contracts-ip-competition",
+      "url": "https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/templates.md#buyer-consent",
+      "locator": "WSE P04 · Buyer consent",
+      "question": [
+        "Has the buyer accepted the proposed manufacturing change?",
+        "買方是否已接受擬議的製造變更？"
+      ],
+      "limit": "Select only when the reviewed terms call for consent. Technical qualification alone leaves consent open.",
+      "checks": [
+        {
+          "id": "revision",
+          "question": [
+            "Does buyer acceptance cover the proposed process revision?",
+            "買方同意是否涵蓋擬採用的製程版本？"
+          ],
+          "need": [
+            "Link the dated buyer response to the revision history of this order.",
+            "將註明日期的買方回覆連結至本訂單的版本紀錄。"
+          ],
+          "locator": "WSE P04 · Buyer consent"
+        },
+        {
+          "id": "site",
+          "question": [
+            "Does buyer acceptance extend to the selected site?",
+            "買方同意是否適用於選定據點？"
+          ],
+          "need": [
+            "Provide the applicable site schedule or a reviewed site crosswalk.",
+            "提供適用據點清單或經審查的據點對照表。"
+          ],
+          "locator": "WSE P04 · Buyer consent"
+        }
+      ]
+    },
+    {
+      "id": "wse-public-claims",
+      "name": "Internal policy P05",
+      "title": "Public claims",
+      "issuer": "WSE · illustrative templates",
+      "kind": "policy",
+      "region": "Global",
+      "edition": "WSE v1.0 · 14 December 2026",
+      "domain": "assurance-ethics",
+      "url": "https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/templates.md#public-claims",
+      "locator": "WSE P05 · Public claims",
+      "question": [
+        "Which exact statement may the team support with this evidence?",
+        "這份佐證能支持哪一句對外聲明？"
+      ],
+      "limit": "An evidence match leaves publication rights, engagement terms and accuracy open to separate review.",
+      "checks": [
+        {
+          "id": "coverage",
+          "question": [
+            "Does the supporting record cover the full population named in the claim?",
+            "佐證紀錄是否涵蓋聲明列出的全部範圍？"
+          ],
+          "need": [
+            "Provide a trace from the draft wording to the reviewed population schedule.",
+            "提供聲明草稿與經審查範圍清單的對照紀錄。"
+          ],
+          "locator": "WSE P05 · Public claims"
+        },
+        {
+          "id": "use",
+          "question": [
+            "Do the reviewed terms permit this use of the source?",
+            "經審查的條款是否允許此種使用方式？"
+          ],
+          "need": [
+            "Provide the permissions record for this audience and publication channel.",
+            "提供該受眾與發布管道的使用許可紀錄。"
+          ],
+          "locator": "WSE P05 · Public claims"
+        }
+      ]
+    },
+    {
+      "id": "wse-shift-coverage",
+      "name": "Internal policy P06",
+      "title": "Shift coverage",
+      "issuer": "WSE · illustrative templates",
+      "kind": "policy",
+      "region": "Global",
+      "edition": "WSE v1.0 · 14 December 2026",
+      "domain": "labor-human-rights",
+      "url": "https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/templates.md#shift-coverage",
+      "locator": "WSE P06 · Shift coverage",
+      "question": [
+        "Who can carry out each safety-critical task on the extra shift?",
+        "加開班次時，各項安全關鍵作業由誰執行？"
+      ],
+      "limit": "A staffed roster alone cannot establish safe working conditions or compliance with hours limits.",
+      "checks": [
+        {
+          "id": "competence",
+          "question": [
+            "Does the assigned worker hold a current qualification for this task?",
+            "排定人員是否具備該作業所需的有效資格？"
+          ],
+          "need": [
+            "Match a pseudonymous roster entry to the qualification and expiry date.",
+            "以代碼將班表人員對應至資格及有效期限。"
+          ],
+          "locator": "WSE P06 · Shift coverage"
+        }
+      ]
+    },
+    {
+      "id": "wse-utility-capacity",
+      "name": "Internal policy P07",
+      "title": "Utility capacity",
+      "issuer": "WSE · illustrative templates",
+      "kind": "policy",
+      "region": "Global",
+      "edition": "WSE v1.0 · 14 December 2026",
+      "domain": "facilities-local-operations",
+      "url": "https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/templates.md#utility-capacity",
+      "locator": "WSE P07 · Utility capacity",
+      "question": [
+        "Can the facility support the proposed operating load at peak demand?",
+        "尖峰需求時，廠區能支應擬議的營運負載嗎？"
+      ],
+      "limit": "Annual consumption totals cannot establish peak capacity, connection rights or operating permits.",
+      "checks": [
+        {
+          "id": "power",
+          "question": [
+            "Does the connection have headroom for the added peak load?",
+            "供電接點的餘裕是否足以支應新增尖峰負載？"
+          ],
+          "need": [
+            "Provide the site load study and available connection capacity in matching power units.",
+            "提供廠區負載研究與供電接點可用容量，並統一功率單位。"
+          ],
+          "locator": "WSE P07 · Utility capacity"
+        },
+        {
+          "id": "water",
+          "question": [
+            "Does the tested water supply meet the process demand at peak load?",
+            "實測供水量能滿足尖峰負載時的製程需求嗎？"
+          ],
+          "need": [
+            "Compare the site flow test with the process requirement over the same interval.",
+            "將廠區流量測試與相同時間區間的製程需求比較。"
+          ],
+          "locator": "WSE P07 · Utility capacity"
+        }
+      ]
+    },
+    {
+      "id": "wse-supplier-substitution",
+      "name": "Internal policy P08",
+      "title": "Supplier substitution",
+      "issuer": "WSE · illustrative templates",
+      "kind": "policy",
+      "region": "Global",
+      "edition": "WSE v1.0 · 14 December 2026",
+      "domain": "product-safety-quality",
+      "url": "https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/templates.md#supplier-substitution",
+      "locator": "WSE P08 · Supplier substitution",
+      "question": [
+        "Which qualification tests have to be repeated for the alternate source?",
+        "改由替代來源供貨時，哪些資格測試需要重做？"
+      ],
+      "limit": "Qualification of a sample cannot establish approval for every later batch or buyer.",
+      "checks": [
+        {
+          "id": "sample",
+          "question": [
+            "Is the proposed material traceable to the qualified sample specification?",
+            "擬採用的材料能追溯到合格樣本的規格嗎？"
+          ],
+          "need": [
+            "Show the lot record and reviewed mapping to the test report version.",
+            "提供批次紀錄及經審查的測試報告版本對照。"
+          ],
+          "locator": "WSE P08 · Supplier substitution"
+        }
+      ]
+    },
+    {
+      "id": "wse-evidence-changes",
+      "name": "Internal policy P09",
+      "title": "Evidence changes",
+      "issuer": "WSE · illustrative templates",
+      "kind": "policy",
+      "region": "Global",
+      "edition": "WSE v1.0 · 14 December 2026",
+      "domain": "assurance-ethics",
+      "url": "https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/templates.md#evidence-changes",
+      "locator": "WSE P09 · Evidence changes",
+      "question": [
+        "Which findings rely on the withdrawn or revised record?",
+        "哪些判斷依賴遭撤回或修訂的紀錄？"
+      ],
+      "limit": "A change register covers recorded dependencies only. A reviewer must judge whether other conclusions need attention.",
+      "checks": [
+        {
+          "id": "history",
+          "question": [
+            "Can the reviewer recover the assessment as it stood at the earlier cutoff?",
+            "審查人能還原先前截止時間當下的評估嗎？"
+          ],
+          "need": [
+            "Provide the previous packet with its versioned evidence references.",
+            "提供原評估資料包及附版本的佐證索引。"
+          ],
+          "locator": "WSE P09 · Evidence changes"
+        },
+        {
+          "id": "impact",
+          "question": [
+            "Does the change register identify this finding as dependent on the affected record?",
+            "變更清冊是否標明本項判斷依賴受影響的紀錄？"
+          ],
+          "need": [
+            "Map the source version to the specific finding and review owner.",
+            "將來源版本對應至具體判斷與審查負責人。"
+          ],
+          "locator": "WSE P09 · Evidence changes"
+        }
+      ]
+    },
+    {
+      "id": "wse-agent-access",
+      "name": "Internal policy P10",
+      "title": "Agent access",
+      "issuer": "WSE · illustrative templates",
+      "kind": "policy",
+      "region": "Global",
+      "edition": "WSE v1.0 · 14 December 2026",
+      "domain": "privacy-data",
+      "url": "https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/templates.md#agent-access",
+      "locator": "WSE P10 · Agent access",
+      "question": [
+        "Which records may a software agent process for this review?",
+        "軟體代理程式可以處理本次審查的哪些紀錄？"
+      ],
+      "limit": "Permission to inspect evidence does not authorize disclosure, training use or execution of a business action.",
+      "checks": [
+        {
+          "id": "purpose",
+          "question": [
+            "Does the grant cover the agent’s proposed processing purpose?",
+            "授權是否涵蓋代理程式擬執行的處理目的？"
+          ],
+          "need": [
+            "Provide the purpose-specific grant for this agent and dataset without exposing the records.",
+            "提供針對該代理程式與資料集的用途授權，無須揭露原始資料。"
+          ],
+          "locator": "WSE P10 · Agent access"
+        },
+        {
+          "id": "environment",
+          "question": [
+            "Is the selected processing environment within the approved boundary?",
+            "所選的處理環境是否位於核准範圍內？"
+          ],
+          "need": [
+            "Match the destination identifier to the approved environment list.",
+            "將目的地識別碼對應至核准的環境清單。"
+          ],
+          "locator": "WSE P10 · Agent access"
+        }
+      ]
+    },
+    {
+      "id": "wse-whole-life-cost",
+      "name": "Preference C01",
+      "title": "Whole life cost",
+      "issuer": "WSE · illustrative templates",
+      "kind": "consideration",
+      "region": "Global",
+      "edition": "WSE v1.0 · 14 December 2026",
+      "domain": "continuity-commercial-viability",
+      "url": "https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/templates.md#whole-life-cost",
+      "locator": "WSE C01 · Whole life cost",
+      "question": [
+        "Which option costs less over the same service life?",
+        "在相同使用年限下，哪個方案的總成本較低？"
+      ],
+      "limit": "A cost preference cannot cure a missing condition or establish funding.",
+      "checks": [
+        {
+          "id": "horizon",
+          "question": [
+            "Do the alternatives cover the same service period?",
+            "各方案是否涵蓋相同的服務期間？"
+          ],
+          "need": [
+            "Provide dated cost schedules with service start and end dates.",
+            "提供附服務起訖日期的成本明細。"
+          ],
+          "locator": "WSE C01 · Whole life cost"
+        },
+        {
+          "id": "inputs",
+          "question": [
+            "Can the reviewer distinguish quoted amounts from estimated amounts?",
+            "審查人能區分報價與估計金額嗎？"
+          ],
+          "need": [
+            "Tag each cost line with a quote reference or a disclosed assumption.",
+            "為各成本項標示報價依據或列明的假設。"
+          ],
+          "locator": "WSE C01 · Whole life cost"
+        }
+      ]
+    },
+    {
+      "id": "wse-buyer-trust",
+      "name": "Preference C02",
+      "title": "Buyer trust",
+      "issuer": "WSE · illustrative templates",
+      "kind": "consideration",
+      "region": "Global",
+      "edition": "WSE v1.0 · 14 December 2026",
+      "domain": "continuity-commercial-viability",
+      "url": "https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/templates.md#buyer-trust",
+      "locator": "WSE C02 · Buyer trust",
+      "question": [
+        "What evidence connects the proposed improvement to repeat orders or a price premium?",
+        "哪些佐證能將擬議改善與再次下單或較高售價連結起來？"
+      ],
+      "limit": "An invitation to bid cannot establish an award, goodwill value or willingness to pay.",
+      "checks": [
+        {
+          "id": "preference",
+          "question": [
+            "Has the buyer documented the proposed improvement as a purchasing preference?",
+            "買方是否書面列明這項改善為採購偏好？"
+          ],
+          "need": [
+            "Provide the buyer’s dated sourcing criteria for this product family.",
+            "提供買方對該產品系列註明日期的採購評選條件。"
+          ],
+          "locator": "WSE C02 · Buyer trust"
+        },
+        {
+          "id": "pricing",
+          "question": [
+            "Does the price comparison control for volume differences?",
+            "價格比較是否已控制採購量差異？"
+          ],
+          "need": [
+            "Provide anonymized comparable quotes and the volume adjustment.",
+            "提供匿名的可比報價與數量調整依據。"
+          ],
+          "locator": "WSE C02 · Buyer trust"
+        }
+      ]
+    },
+    {
+      "id": "wse-public-trust",
+      "name": "Preference C03",
+      "title": "Public trust",
+      "issuer": "WSE · illustrative templates",
+      "kind": "consideration",
+      "region": "Global",
+      "edition": "WSE v1.0 · 14 December 2026",
+      "domain": "corporate-governance",
+      "url": "https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/templates.md#public-trust",
+      "locator": "WSE C03 · Public trust",
+      "question": [
+        "What would show whether affected people trust the public commitment?",
+        "如何觀察受影響的人是否信任公開承諾？"
+      ],
+      "limit": "Publicity volume and sentiment alone cannot prove trust, adoption or revenue.",
+      "checks": [
+        {
+          "id": "baseline",
+          "question": [
+            "Was the trust baseline measured before the announcement?",
+            "信任基準是否在宣告前量測？"
+          ],
+          "need": [
+            "Provide the survey date, population and announcement date.",
+            "提供調查日期、受訪母群體與宣告日期。"
+          ],
+          "locator": "WSE C03 · Public trust"
+        }
+      ]
+    },
+    {
+      "id": "wse-distribution-of-harm",
+      "name": "Preference C04",
+      "title": "Distribution of harm",
+      "issuer": "WSE · illustrative templates",
+      "kind": "consideration",
+      "region": "Global",
+      "edition": "WSE v1.0 · 14 December 2026",
+      "domain": "labor-human-rights",
+      "url": "https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/templates.md#distribution-of-harm",
+      "locator": "WSE C04 · Distribution of harm",
+      "question": [
+        "Who bears the extra workload, disruption or loss of access?",
+        "新增工作負荷、干擾或資源使用受限的代價由誰承擔？"
+      ],
+      "limit": "Rights and safety constraints must be resolved separately. Benefits to one group cannot waive another group’s rights.",
+      "checks": [
+        {
+          "id": "affected-group",
+          "question": [
+            "Does the impact assessment include the selected affected group?",
+            "衝擊評估是否納入指定的受影響群體？"
+          ],
+          "need": [
+            "Provide a group-specific impact record with its evidence source.",
+            "提供該群體的衝擊紀錄與佐證來源。"
+          ],
+          "locator": "WSE C04 · Distribution of harm"
+        }
+      ]
+    },
+    {
+      "id": "wse-electricity-and-emissions",
+      "name": "Preference C05",
+      "title": "Electricity and emissions",
+      "issuer": "WSE · illustrative templates",
+      "kind": "consideration",
+      "region": "Global",
+      "edition": "WSE v1.0 · 14 December 2026",
+      "domain": "sustainability-environment",
+      "url": "https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/templates.md#electricity-and-emissions",
+      "locator": "WSE C05 · Electricity and emissions",
+      "question": [
+        "Can electricity demand rise while total electricity emissions fall?",
+        "用電量增加時，用電排放總量能否下降？"
+      ],
+      "limit": "Illustrative arithmetic only. Check factor, boundary and method before drawing a reporting conclusion.",
+      "checks": [
+        {
+          "id": "factor",
+          "question": [
+            "Is the emissions factor appropriate for the modeled electricity supply?",
+            "排放係數是否適用於模型採用的電力來源？"
+          ],
+          "need": [
+            "Provide the factor source with year, region and accounting method.",
+            "提供排放係數來源、年份、地區及會計方法。"
+          ],
+          "locator": "WSE C05 · Electricity and emissions"
+        },
+        {
+          "id": "load",
+          "question": [
+            "Does the electricity forecast include the proposed additional load?",
+            "用電預估是否納入擬新增的負載？"
+          ],
+          "need": [
+            "Reconcile the added equipment schedule to the energy forecast in MWh.",
+            "將新增設備運轉時程與以 MWh 表示的用電預估勾稽。"
+          ],
+          "locator": "WSE C05 · Electricity and emissions"
+        }
+      ]
+    },
+    {
+      "id": "wse-recovery-resilience",
+      "name": "Preference C06",
+      "title": "Recovery resilience",
+      "issuer": "WSE · illustrative templates",
+      "kind": "consideration",
+      "region": "Global",
+      "edition": "WSE v1.0 · 14 December 2026",
+      "domain": "software-hardware-supply-chain",
+      "url": "https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/templates.md#recovery-resilience",
+      "locator": "WSE C06 · Recovery resilience",
+      "question": [
+        "Would the backup route survive the same disruption?",
+        "備援路徑遇到相同中斷事件時仍能運作嗎？"
+      ],
+      "limit": "A test result applies to the exercised failure mode and load. It cannot guarantee uninterrupted service.",
+      "checks": [
+        {
+          "id": "recovery",
+          "question": [
+            "Was recovery time measured under the selected disruption scenario?",
+            "復原時間是否在指定的中斷情境下量測？"
+          ],
+          "need": [
+            "Provide the exercise log with the failure mode and restoration timestamps.",
+            "提供演練紀錄，列明失效模式及服務恢復時間。"
+          ],
+          "locator": "WSE C06 · Recovery resilience"
+        }
+      ]
+    },
+    {
+      "id": "wse-reversibility",
+      "name": "Preference C07",
+      "title": "Reversibility",
+      "issuer": "WSE · illustrative templates",
+      "kind": "consideration",
+      "region": "Global",
+      "edition": "WSE v1.0 · 14 December 2026",
+      "domain": "contracts-ip-competition",
+      "url": "https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/templates.md#reversibility",
+      "locator": "WSE C07 · Reversibility",
+      "question": [
+        "How much of the commitment survives cancellation?",
+        "取消後還要承擔多少承諾？"
+      ],
+      "limit": "Changing the preferred option cannot cancel an agreement or close a surviving duty.",
+      "checks": [
+        {
+          "id": "exit",
+          "question": [
+            "Is the proposed exit date supported by the terms in force?",
+            "擬議退出日是否有現行條款支持？"
+          ],
+          "need": [
+            "Provide the notice calculation with the governing clause and revision.",
+            "提供通知期間的計算、依據條款與版本。"
+          ],
+          "locator": "WSE C07 · Reversibility"
+        },
+        {
+          "id": "survival",
+          "question": [
+            "Does the exit schedule retain the identified continuing duty?",
+            "退出計畫是否保留已辨識的存續義務？"
+          ],
+          "need": [
+            "Map the surviving clause to its owner and due date after exit.",
+            "將存續條款對應至退出後的負責人及到期日。"
+          ],
+          "locator": "WSE C07 · Reversibility"
+        }
+      ]
+    },
+    {
+      "id": "wse-change-readiness",
+      "name": "Preference C08",
+      "title": "Change readiness",
+      "issuer": "WSE · illustrative templates",
+      "kind": "consideration",
+      "region": "Global",
+      "edition": "WSE v1.0 · 14 December 2026",
+      "domain": "continuity-commercial-viability",
+      "url": "https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/templates.md#change-readiness",
+      "locator": "WSE C08 · Change readiness",
+      "question": [
+        "What would it cost to adapt if a proposed requirement takes effect?",
+        "若擬議要求生效，調整方案的成本是多少？"
+      ],
+      "limit": "A proposed requirement remains a scenario until authority, scope and timing are established.",
+      "checks": [
+        {
+          "id": "scenario",
+          "question": [
+            "Does the estimate identify the specific proposed revision it assumes?",
+            "估算是否指明假設採用的修訂草案版本？"
+          ],
+          "need": [
+            "Link the estimate to the dated draft and the assumed changeover date.",
+            "將估算連結至註明日期的草案與假設轉換日。"
+          ],
+          "locator": "WSE C08 · Change readiness"
+        }
+      ]
+    }
+  ]
+}

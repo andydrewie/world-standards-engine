@@ -1,0 +1,804 @@
+{
+  "version": "wse-sources/1",
+  "sources": [
+    {
+      "id": "market-tw-sea",
+      "name": "Securities and Exchange Act",
+      "title": "Annual financial statements and oversight",
+      "issuer": "Taiwan · Ministry of Justice",
+      "kind": "law",
+      "region": "Taiwan",
+      "edition": "7 August 2024 consolidation",
+      "domain": "financial-accounting",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0400001&flno=36",
+      "locator": "Art. 36(1)(1) and Art. 14-5",
+      "question": [
+        "Which board and audit records support this annual filing?",
+        "哪些董事會及查核紀錄支持本次年度申報？"
+      ],
+      "limit": "Check later amendments, the issuer category and supervisory structure before using this historical edition.",
+      "checks": [
+        {
+          "id": "decision",
+          "question": [
+            "Does the board record identify the financial statements submitted?",
+            "董事會紀錄是否指明送件的財務報告版本？"
+          ],
+          "need": [
+            "Match the meeting record and the filing version.",
+            "核對會議紀錄與申報檔案版本。"
+          ],
+          "locator": "Art. 36(1)(1) and Art. 14-5"
+        }
+      ]
+    },
+    {
+      "id": "market-tw-financial",
+      "name": "FSC FL007203",
+      "title": "Financial reports of securities issuers",
+      "issuer": "Taiwan FSC",
+      "kind": "law",
+      "region": "Taiwan",
+      "edition": "6 February 2026 · order 1150380228",
+      "domain": "financial-accounting",
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL007203",
+      "locator": "Arts. 29 and 31",
+      "question": [
+        "Which electronic filing record covers the report and attachments?",
+        "哪筆電子申報紀錄涵蓋本報告與附件？"
+      ],
+      "limit": "Article 29 applies from FY2026. Other amendments have different start dates.",
+      "checks": [
+        {
+          "id": "receipt",
+          "question": [
+            "Is the submission linked to the designated reporting system?",
+            "申報紀錄是否對應至指定申報系統？"
+          ],
+          "need": [
+            "Provide the submission receipt and attachment list for this issuer and period.",
+            "提供該發行人當期的收件紀錄及附件清單。"
+          ],
+          "locator": "Arts. 29 and 31"
+        }
+      ]
+    },
+    {
+      "id": "market-twse",
+      "name": "TWSE FL075209",
+      "title": "Listed company sustainability report and filing",
+      "issuer": "Taiwan Stock Exchange",
+      "kind": "policy",
+      "region": "Taiwan",
+      "edition": "18 May 2026 · 1150008873",
+      "domain": "sustainability-environment",
+      "url": "https://twse-regulation.twse.com.tw/TW/law/DAT0201.aspx?FLCODE=FL075209",
+      "locator": "Arts. 2–5 · Chinese edition",
+      "question": [
+        "Which report, assurance route and filing date apply to this TWSE issuer?",
+        "這家上市公司適用哪份報告、確信途徑與申報日期？"
+      ],
+      "limit": "Exchange rules. The Chinese revision controls. Check the annual-report route under Art. 4-1 separately from filing under Art. 5.",
+      "checks": [
+        {
+          "id": "index",
+          "question": [
+            "Can the reported impacts be traced through the GRI content index?",
+            "報告所列衝擊能透過 GRI 內容索引追溯嗎？"
+          ],
+          "need": [
+            "Link the dated index to the relevant report pages.",
+            "將註明日期的內容索引連結至相關報告頁面。"
+          ],
+          "locator": "Art. 3"
+        },
+        {
+          "id": "filing",
+          "question": [
+            "Does the submission receipt cover the sustainability report and its website link?",
+            "申報收件紀錄是否涵蓋永續報告書及其網站連結？"
+          ],
+          "need": [
+            "Provide the dated filing confirmation with the published report URL.",
+            "提供註明日期及報告網址的申報確認紀錄。"
+          ],
+          "locator": "Art. 5"
+        }
+      ]
+    },
+    {
+      "id": "market-tw-assurance",
+      "name": "TWSE and TPEx FL100318",
+      "title": "Sustainability assurance providers",
+      "issuer": "TWSE and TPEx",
+      "kind": "policy",
+      "region": "Taiwan",
+      "edition": "TWSE 18 May 2026 · TPEx 19 May 2026",
+      "domain": "assurance-ethics",
+      "url": "https://twse-regulation.twse.com.tw/TW/law/DAT0201.aspx?FLCODE=FL100318",
+      "locator": "Points 3, 5 and 7(2)",
+      "question": [
+        "Which assurance provider route covers this engagement?",
+        "本委任案適用哪一種確信機構資格途徑？"
+      ],
+      "limit": "The word assured on an issuer report cannot establish recognition, independence or the permitted method.",
+      "checks": [
+        {
+          "id": "provider",
+          "question": [
+            "Does the reviewed provider record cover this engagement type?",
+            "經審查的機構資格紀錄是否涵蓋此委任類型？"
+          ],
+          "need": [
+            "Provide the dated qualification record for the identified provider and service.",
+            "提供指定機構及服務類別具日期的資格紀錄。"
+          ],
+          "locator": "Points 3, 5 and 7(2)"
+        }
+      ]
+    },
+    {
+      "id": "market-tw-annual",
+      "name": "FSC FL007032",
+      "title": "Sustainability information in annual reports",
+      "issuer": "Taiwan FSC",
+      "kind": "law",
+      "region": "Taiwan",
+      "edition": "19 December 2025 consolidation",
+      "domain": "financial-accounting",
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL007032",
+      "locator": "Arts. 7(2), 10-1 and 23(2)",
+      "question": [
+        "Does the applicable annual report chapter match the related financial statements?",
+        "適用的年報專章是否與相關財務報告一致？"
+      ],
+      "limit": "Confirm the implementation cohort and later amendments. A separate sustainability report cannot establish board approval of this chapter.",
+      "checks": [
+        {
+          "id": "perimeter",
+          "question": [
+            "Does the chapter cover the same reporting entity as the financial statements?",
+            "專章與財報的報導個體是否一致？"
+          ],
+          "need": [
+            "Reconcile the two consolidation schedules.",
+            "核對兩份合併範圍清單。"
+          ],
+          "locator": "Art. 10-1(2)"
+        },
+        {
+          "id": "period",
+          "question": [
+            "Does the chapter match the financial reporting period?",
+            "專章與財報期間是否相同？"
+          ],
+          "need": [
+            "Provide the period boundaries from both versions.",
+            "提供兩份文件的期間起訖日。"
+          ],
+          "locator": "Art. 10-1(2)"
+        }
+      ]
+    },
+    {
+      "id": "market-tw-issb",
+      "name": "FSC GL004194",
+      "title": "IFRS sustainability disclosure phase-in",
+      "issuer": "Taiwan FSC",
+      "kind": "law",
+      "region": "Taiwan",
+      "edition": "12 November 2025 · 11403851756",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=GL004194",
+      "locator": "Points 2–8",
+      "question": [
+        "Which fiscal year starts ISSB reporting for this issuer, and when does Scope 3 enter?",
+        "發行人從哪個會計年度開始適用 ISSB 申報，何時納入範疇三？"
+      ],
+      "limit": "For the first cohort distinguish FY2026 from filing in 2027. Verify capital basis and separate transitional relief.",
+      "checks": [
+        {
+          "id": "entry",
+          "question": [
+            "Does the cohort determination support the chosen first year?",
+            "分階段適用判定能支持選定的首年嗎？"
+          ],
+          "need": [
+            "Provide market status and the dated capital calculation under the order.",
+            "提供市場別與依令計算的資本額及日期。"
+          ],
+          "locator": "Points 2–3"
+        },
+        {
+          "id": "scope-three",
+          "question": [
+            "Is the proposed Scope 3 start tied to the issuer’s first applicable year?",
+            "範疇三開始年度是否依發行人首次適用年度推算？"
+          ],
+          "need": [
+            "Show the year count and any reviewed transition provision.",
+            "列出年度推算過程及經審查的過渡條款。"
+          ],
+          "locator": "Point 6"
+        }
+      ]
+    },
+    {
+      "id": "market-tw-endorsement",
+      "name": "FSC GL004195",
+      "title": "Domestic recognition of sustainability standards",
+      "issuer": "Taiwan FSC",
+      "kind": "law",
+      "region": "Taiwan",
+      "edition": "12 November 2025 · 11403851755",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=GL004195",
+      "locator": "Points 2–3",
+      "question": [
+        "Which locally recognized edition of IFRS S1 or S2 supports this filing?",
+        "哪個本地認可版本的 IFRS S1 或 S2 支持本次申報？"
+      ],
+      "limit": "The order alone leaves the exact operative text and later amendments to be established. International publication alone cannot prove endorsement."
+    },
+    {
+      "id": "market-jp-cg",
+      "name": "JPX corporate governance code",
+      "title": "Board responsibility for sustainability",
+      "issuer": "Tokyo Stock Exchange",
+      "kind": "policy",
+      "region": "Japan",
+      "edition": "21 July 2026 · provisional English translation",
+      "domain": "corporate-governance",
+      "url": "https://www.jpx.co.jp/english/equities/listing/cg/tvdivq0000008jdy-att/b5b4pj000000jxvr.pdf",
+      "locator": "Principle 4.5 and interpretive guidance",
+      "question": [
+        "What policy did the board adopt for sustainability risks and investment?",
+        "董事會針對永續風險與投資採取什麼方針？"
+      ],
+      "limit": "Check the Japanese code, market segment and explanation route. The reference to Prime Market issuers does not extend SSBJ filing duties to every issuer.",
+      "checks": [
+        {
+          "id": "policy",
+          "question": [
+            "Is the sustainability policy traceable to board consideration?",
+            "永續方針能追溯至董事會審議紀錄嗎？"
+          ],
+          "need": [
+            "Link the policy version to the board record.",
+            "將方針版本對應至董事會紀錄。"
+          ],
+          "locator": "Principle 4.5 and interpretive guidance"
+        }
+      ]
+    },
+    {
+      "id": "market-jp-ssbj",
+      "name": "SSBJ inaugural standards",
+      "title": "Japanese application, general and climate standards",
+      "issuer": "SSBJ",
+      "kind": "standard",
+      "region": "Japan",
+      "edition": "5 March 2025 · initial package",
+      "domain": "sustainability-environment",
+      "url": "https://www.ssb-j.jp/en/ssbj_standards/2025-0305.html",
+      "locator": "Issuance announcement · three original standards",
+      "question": [
+        "Which Japanese standards govern the proposed basis of reporting?",
+        "擬採用的報導基礎適用哪些日本準則？"
+      ],
+      "limit": "Use the original release for version history. Review the March 2026 amendments and issuer applicability separately."
+    },
+    {
+      "id": "market-jp-amendments",
+      "name": "SSBJ greenhouse gas amendments",
+      "title": "Domestic revisions following the IFRS S2 amendments",
+      "issuer": "SSBJ",
+      "kind": "standard",
+      "region": "Japan",
+      "edition": "13 March 2026",
+      "domain": "sustainability-environment",
+      "url": "https://www.ssb-j.jp/en/ssbj_standards/2026-0313.html",
+      "locator": "Amendment announcement · three affected standards",
+      "question": [
+        "Which SSBJ editions underlie the emissions methods in the report?",
+        "報告的排放衡量方法依據哪些版本的 SSBJ 準則？"
+      ],
+      "limit": "Check the operative domestic text and effective dates. Alignment does not establish that a specific filing qualifies under both systems.",
+      "checks": [
+        {
+          "id": "version",
+          "question": [
+            "Does the methods note identify the Japanese edition selected for this period?",
+            "方法說明是否指明本期選用的日本準則版本？"
+          ],
+          "need": [
+            "Provide the reporting policy and version adoption record.",
+            "提供報導方針與版本採用紀錄。"
+          ],
+          "locator": "Amendment announcement · three affected standards"
+        }
+      ]
+    },
+    {
+      "id": "market-jp-ghg",
+      "name": "SSBJ Practical Standard No. 1",
+      "title": "Reusing Japanese GHG reporting data",
+      "issuer": "SSBJ",
+      "kind": "standard",
+      "region": "Japan",
+      "edition": "11 June 2026",
+      "domain": "sustainability-environment",
+      "url": "https://www.ssb-j.jp/en/ssbj_standards/2026-0611.html",
+      "locator": "Practical standard issuance · Japanese GHG reporting system",
+      "question": [
+        "Which domestic emissions figures can be traced to the climate disclosure?",
+        "哪些日本國內申報的排放數據能追溯到氣候揭露？"
+      ],
+      "limit": "The issuance notice cannot establish that the method is available to this issuer. Obtain the Japanese text and review differences.",
+      "checks": [
+        {
+          "id": "mapping",
+          "question": [
+            "Is the selected emissions figure traceable to the underlying domestic report?",
+            "選定的排放數據能追溯到國內申報文件嗎？"
+          ],
+          "need": [
+            "Reconcile the original filing to the climate note by entity and period.",
+            "依實體及期間核對原始申報與氣候附註。"
+          ],
+          "locator": "Practical standard issuance · Japanese GHG reporting system"
+        }
+      ]
+    },
+    {
+      "id": "market-kr-roadmap",
+      "name": "Korea FSC roadmap",
+      "title": "KOSPI sustainability disclosure timetable",
+      "issuer": "Financial Services Commission",
+      "kind": "policy",
+      "region": "South Korea",
+      "edition": "8 July 2026 · final roadmap",
+      "domain": "sustainability-environment",
+      "url": "https://www.fsc.go.kr/eng/pr010101/87276",
+      "locator": "Roadmap for Sustainability Disclosure · part (a)",
+      "question": [
+        "Does the issuer fall in the announced FY2027 cohort for filing in 2028?",
+        "發行人是否屬於已公布的 2027 會計年度、2028 年申報梯次？"
+      ],
+      "limit": "The announced initial KOSPI threshold is KRW 10 trillion in consolidated assets. Verify implementing rules. A potential later KRW 2 trillion threshold remains conditional.",
+      "checks": [
+        {
+          "id": "assets",
+          "question": [
+            "Does the cohort assessment use consolidated assets?",
+            "梯次評估是否採用合併資產？"
+          ],
+          "need": [
+            "Provide the consolidation statement underlying the threshold comparison.",
+            "提供門檻比較所依的合併財報。"
+          ],
+          "locator": "Roadmap for Sustainability Disclosure · part (a)"
+        }
+      ]
+    },
+    {
+      "id": "market-kr-krx",
+      "name": "KRX ESG portal",
+      "title": "Sustainability report correction history",
+      "issuer": "Korea Exchange",
+      "kind": "guidance",
+      "region": "South Korea",
+      "edition": "Report search · 14 December 2026",
+      "domain": "sustainability-environment",
+      "url": "https://esg.krx.co.kr/contents/02/02030200/ESG02030200.jsp",
+      "locator": "지속가능경영보고서 · 보고서 조회 · 정정 전 공시 포함",
+      "question": [
+        "Which version of the sustainability report was public at the review cutoff?",
+        "審查截止時公開的是哪一版永續報告？"
+      ],
+      "limit": "An exchange search form cannot establish that an issuer filed, complied or had a filing duty.",
+      "checks": [
+        {
+          "id": "version",
+          "question": [
+            "Was this report version available at the stated cutoff?",
+            "該報告版本是否在截止前已公開？"
+          ],
+          "need": [
+            "Provide the issuer disclosure record including pre-correction timestamps.",
+            "提供發行人公告紀錄及更正前各版的時間戳記。"
+          ],
+          "locator": "지속가능경영보고서 · 보고서 조회 · 정정 전 공시 포함"
+        }
+      ]
+    },
+    {
+      "id": "market-kr-governance",
+      "name": "KRX governance reports",
+      "title": "Governance disclosures and corrections",
+      "issuer": "Korea Exchange",
+      "kind": "guidance",
+      "region": "South Korea",
+      "edition": "Governance search · 14 December 2026",
+      "domain": "corporate-governance",
+      "url": "https://esg.krx.co.kr/contents/02/02040000/ESG02040000.jsp",
+      "locator": "기업지배구조보고서 · 보고서 조회",
+      "question": [
+        "Which governance report supports the disclosed board practice?",
+        "哪份公司治理報告支持所揭露的董事會作法？"
+      ],
+      "limit": "Obtain the issuer filing separately. A report index cannot establish actual board conduct."
+    },
+    {
+      "id": "market-sse-14",
+      "name": "SSE Guidelines No. 14",
+      "title": "Sustainability reporting for Shanghai issuers",
+      "issuer": "Shanghai Stock Exchange",
+      "kind": "policy",
+      "region": "China",
+      "edition": "Trial · effective 1 May 2024",
+      "domain": "sustainability-environment",
+      "url": "https://english.sse.com.cn/start/sserules/stocks/listing/c/10753175/files/7e4ff1b670c9477784d7e2c765f074e9.pdf",
+      "locator": "Arts. 3–5 and transition provisions",
+      "question": [
+        "Which listing or full-period index membership triggers the reporting route?",
+        "哪種上市身分或全期指數成分股資格觸發報告途徑？"
+      ],
+      "limit": "Chinese text controls. Check SSE 180, STAR 50 and simultaneous mainland and overseas listings separately. The index route requires full-period membership.",
+      "checks": [
+        {
+          "id": "index",
+          "question": [
+            "Was the issuer a constituent of the selected qualifying index throughout the period?",
+            "發行人在整個期間是否皆為所選適用指數的成分股？"
+          ],
+          "need": [
+            "Provide index history including entries and exits.",
+            "提供指數成分股納入與剔除紀錄。"
+          ],
+          "locator": "Art. 3 · index route only"
+        },
+        {
+          "id": "sequence",
+          "question": [
+            "Was the sustainability report published no earlier than the annual report?",
+            "永續報告發布時間是否未早於年報？"
+          ],
+          "need": [
+            "Compare both publication timestamps for this issuer.",
+            "核對該發行人兩份報告的發布時間。"
+          ],
+          "locator": "Art. 4"
+        },
+        {
+          "id": "impact",
+          "question": [
+            "Is the impact assessment recorded separately from financial materiality?",
+            "衝擊評估是否與財務重大性分別記錄？"
+          ],
+          "need": [
+            "Provide the topic record showing the basis for each dimension.",
+            "提供列明兩項衡量依據的主題紀錄。"
+          ],
+          "locator": "Art. 5"
+        }
+      ]
+    },
+    {
+      "id": "market-sse-4",
+      "name": "SSE Guidance No. 4",
+      "title": "Preparing sustainability reports",
+      "issuer": "Shanghai Stock Exchange",
+      "kind": "guidance",
+      "region": "China",
+      "edition": "SSE file 10814666 · observed 14 December 2026",
+      "domain": "sustainability-environment",
+      "url": "https://english.sse.com.cn/start/sserules/stocks/listing/c/10814666/files/03af38346cc2401e899d65e10d924077.pdf",
+      "locator": "Arts. 2–4 and water guidance, p. 128",
+      "question": [
+        "Can reported water reuse be traced to measured flows at the relevant operations?",
+        "申報的水回用量是否能追溯至相關營運據點的實測流量？"
+      ],
+      "limit": "Chinese text controls. Suggested templates do not by themselves impose disclosure duties.",
+      "checks": [
+        {
+          "id": "water",
+          "question": [
+            "Is the reported reused volume supported by the site water balance?",
+            "申報的回用水量能以據點水平衡表佐證嗎？"
+          ],
+          "need": [
+            "Map the reuse meters to the reporting period and process.",
+            "將回用水流量計對應至報導期間與製程。"
+          ],
+          "locator": "Water reuse discussion · p. 128"
+        }
+      ]
+    },
+    {
+      "id": "market-sse-star-13",
+      "name": "STAR Guidance No. 13",
+      "title": "Sustainability report preparation for STAR Market issuers",
+      "issuer": "Shanghai Stock Exchange",
+      "kind": "guidance",
+      "region": "China",
+      "edition": "SSE file 10814667 · observed 14 December 2026",
+      "domain": "sustainability-environment",
+      "url": "https://english.sse.com.cn/start/sserules/stocks/listing/c/10814667/files/042d3fdbadc942bba707cf184edd8655.pdf",
+      "locator": "Arts. 1–4 · STAR Market route",
+      "question": [
+        "Does the reporting team use the right guidance for the listing board?",
+        "報導團隊採用的指引符合掛牌板別嗎？"
+      ],
+      "limit": "Chinese text controls. STAR Market listing alone cannot establish full-period STAR 50 membership."
+    },
+    {
+      "id": "market-vn-law",
+      "name": "Law on Securities 54/2019/QH14",
+      "title": "Vietnamese securities disclosure framework",
+      "issuer": "National Assembly of Vietnam",
+      "kind": "law",
+      "region": "Vietnam",
+      "edition": "26 November 2019 · original effective 1 January 2021",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.vnx.vn/en/van-ban-phap-ly/3",
+      "locator": "VNX laws directory · 54/2019/QH14",
+      "question": [
+        "Which public-company reporting rules apply to the issuer and venue?",
+        "發行人及掛牌市場適用哪些公開公司申報規則？"
+      ],
+      "limit": "VNX metadata identifies the base law. Confirm amendments and the applicable provisions in Vietnamese before selecting a filing route."
+    },
+    {
+      "id": "market-vn-circular",
+      "name": "Circular 96/2020/TT-BTC",
+      "title": "Vietnamese securities market information disclosures",
+      "issuer": "Vietnam Ministry of Finance",
+      "kind": "law",
+      "region": "Vietnam",
+      "edition": "16 November 2020 · amendment trail to 08/2026/TT-BTC",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://vnx.vn/vi/van-ban-phap-ly/2",
+      "locator": "Vietnam Exchange · 08/2026/TT-BTC entry dated 3 February 2026",
+      "question": [
+        "Which amendments were reviewed for this disclosure period?",
+        "本揭露期間已審查哪些修訂？"
+      ],
+      "limit": "VNX identifies 68/2024, 18/2025 and 08/2026 in the amendment history. This index cannot settle the current consolidated text, filing deadline or annex requirements.",
+      "checks": [
+        {
+          "id": "version",
+          "question": [
+            "Does the issuer’s version review account for Circular 08/2026/TT-BTC?",
+            "發行人版本審查是否已考量 08/2026/TT-BTC 號通函？"
+          ],
+          "need": [
+            "Provide the dated amendment analysis and operative texts for the period.",
+            "提供具日期的修訂分析及本期有效條文。"
+          ],
+          "locator": "Vietnam Exchange · 08/2026/TT-BTC entry dated 3 February 2026"
+        }
+      ]
+    },
+    {
+      "id": "market-au-asic",
+      "name": "ASIC sustainability reporting",
+      "title": "Thresholds for financial and sustainability reports",
+      "issuer": "ASIC",
+      "kind": "guidance",
+      "region": "Australia",
+      "edition": "ASIC overview · observed 14 December 2026",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://asic.gov.au/regulatory-resources/sustainability-reporting/",
+      "locator": "Corporations Act reporting overview · s292A",
+      "question": [
+        "Does this entity meet a sustainability reporting threshold for its financial year?",
+        "本實體在該會計年度是否達到永續申報門檻？"
+      ],
+      "limit": "Confirm the statutory reporting route, cohort, exceptions and reporting period. Listing alone cannot determine scope.",
+      "checks": [
+        {
+          "id": "threshold",
+          "question": [
+            "Is the selected threshold supported by the relevant reporting group data?",
+            "報導集團資料能支持所選門檻的判定嗎？"
+          ],
+          "need": [
+            "Provide the dated group perimeter and calculation for the selected statutory test.",
+            "提供註明日期的集團範圍與所選法定測試計算。"
+          ],
+          "locator": "Corporations Act reporting overview · s292A"
+        }
+      ]
+    },
+    {
+      "id": "market-au-s1",
+      "name": "AASB S1",
+      "title": "Voluntary sustainability financial information",
+      "issuer": "AASB",
+      "kind": "standard",
+      "region": "Australia",
+      "edition": "September 2024 · periods beginning 2025–2026",
+      "domain": "sustainability-environment",
+      "url": "https://standards.aasb.gov.au/aasb-s1-sep-2024",
+      "locator": "Operative date and scope",
+      "question": [
+        "Was the voluntary reporting basis expressly selected?",
+        "是否明確選用了自願性報導基礎？"
+      ],
+      "limit": "This voluntary edition does not determine climate filing duties under Australian law. Check subsequent editions for periods beginning in 2027."
+    },
+    {
+      "id": "market-au-s2",
+      "name": "AASB S2",
+      "title": "Australian climate disclosures",
+      "issuer": "AASB",
+      "kind": "standard",
+      "region": "Australia",
+      "edition": "September 2024 · periods beginning 2025–2026",
+      "domain": "sustainability-environment",
+      "url": "https://standards.aasb.gov.au/aasb-s2-sep-2024",
+      "locator": "Para. 29(a), B30–B31 and Appendix C",
+      "question": [
+        "Which emissions factors and contractual instruments inform purchased electricity disclosures?",
+        "外購電力揭露採用哪些排放係數與契約工具？"
+      ],
+      "limit": "Determine statutory scope and transitional relief separately. Check subsequent editions for periods beginning in 2027.",
+      "checks": [
+        {
+          "id": "scope-two",
+          "question": [
+            "Can the location-based electricity figure be traced to regional factors?",
+            "地點基礎法的用電排放量能追溯至區域排放係數嗎？"
+          ],
+          "need": [
+            "Provide meter totals and the applicable region and factor year.",
+            "提供電表總量及適用的區域與排放係數年份。"
+          ],
+          "locator": "B30–B31"
+        }
+      ]
+    },
+    {
+      "id": "market-sgx-711a",
+      "name": "SGX Mainboard 711A",
+      "title": "Sustainability report timing",
+      "issuer": "SGX",
+      "kind": "policy",
+      "region": "Singapore",
+      "edition": "1 January 2026 onwards",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://rulebook.sgx.com/rulebook/711a",
+      "locator": "Mainboard Rule 711A",
+      "question": [
+        "Which deadline follows from the assurance route?",
+        "依所採確信方式，適用哪個申報期限？"
+      ],
+      "limit": "Check concurrent annual report release or the five-month route for externally assured reports. Confirm the listing board first.",
+      "checks": [
+        {
+          "id": "timing",
+          "question": [
+            "Was the report issued within the reviewed deadline?",
+            "報告是否在經審查的期限內發布？"
+          ],
+          "need": [
+            "Provide the year-end, evidence of the deadline route and actual publication date.",
+            "提供年結日、期限適用依據及實際發布日期。"
+          ],
+          "locator": "Mainboard Rule 711A"
+        }
+      ]
+    },
+    {
+      "id": "market-sgx-711b",
+      "name": "SGX Mainboard 711B",
+      "title": "Sustainability report components and process review",
+      "issuer": "SGX",
+      "kind": "policy",
+      "region": "Singapore",
+      "edition": "1 January 2026 onwards",
+      "domain": "assurance-ethics",
+      "url": "https://rulebook.sgx.com/rulebook/711b",
+      "locator": "Mainboard Rule 711B · internal review",
+      "question": [
+        "What evidence shows that the reporting process underwent internal review?",
+        "哪些資料顯示報導流程經過內部審查？"
+      ],
+      "limit": "External assurance and internal review are separate. Check Practice Note 7.6 for climate requirements.",
+      "checks": [
+        {
+          "id": "process",
+          "question": [
+            "Does the internal review cover this reporting process?",
+            "內部審查範圍是否涵蓋本次報導流程？"
+          ],
+          "need": [
+            "Provide the review scope and completion record for the period.",
+            "提供本期審查範圍與完成紀錄。"
+          ],
+          "locator": "Mainboard Rule 711B · internal review"
+        }
+      ]
+    },
+    {
+      "id": "market-sgx-pn76",
+      "name": "SGX Practice Note 7.6",
+      "title": "Climate reporting timetable",
+      "issuer": "SGX",
+      "kind": "guidance",
+      "region": "Singapore",
+      "edition": "1 January 2026 onwards",
+      "domain": "sustainability-environment",
+      "url": "https://rulebook.sgx.com/rulebook/practice-note-76-sustainability-reporting-guide",
+      "locator": "Para. 4.12(a)–(c)",
+      "question": [
+        "Which climate reporting year follows from the issuer’s index status or market capitalization?",
+        "依發行人指數資格或市值，應從哪年開始氣候申報？"
+      ],
+      "limit": "The Scope 1 and 2 timetable differs from other climate disclosures. Check the STI snapshot, market capitalization and listing date.",
+      "checks": [
+        {
+          "id": "sti",
+          "question": [
+            "Was the issuer an STI constituent on 30 June 2025?",
+            "發行人在 2025 年 6 月 30 日是否為海峽時報指數成分股？"
+          ],
+          "need": [
+            "Provide historical index membership for that date.",
+            "提供當日指數成分股歷史紀錄。"
+          ],
+          "locator": "Para. 4.12(c) · STI route"
+        }
+      ]
+    },
+    {
+      "id": "market-tcfd",
+      "name": "TCFD recommendations",
+      "title": "Climate-related financial disclosures",
+      "issuer": "TCFD · Financial Stability Board",
+      "kind": "framework",
+      "region": "Global",
+      "edition": "29 June 2017 · final recommendations",
+      "domain": "sustainability-environment",
+      "url": "https://www.fsb.org/2017/06/recommendations-of-the-task-force-on-climate-related-financial-disclosures-2/",
+      "locator": "FSB publication · final recommendations",
+      "question": [
+        "Which governance, strategy, risk and metrics disclosures can the team reuse?",
+        "哪些治理、策略、風險及指標揭露可供沿用？"
+      ],
+      "limit": "Historical framework. Determine any applicable local adoption or replacement independently."
+    },
+    {
+      "id": "market-tcfd-issb",
+      "name": "TCFD to ISSB",
+      "title": "Transition from TCFD disclosures to IFRS S2",
+      "issuer": "IFRS Foundation",
+      "kind": "guidance",
+      "region": "Global",
+      "edition": "Monitoring transition from 2024 · observed 14 December 2026",
+      "domain": "sustainability-environment",
+      "url": "https://www.ifrs.org/sustainability/tcfd/",
+      "locator": "ISSB and TCFD · IFRS S2 comparison",
+      "question": [
+        "Which additional disclosures need evidence when moving to IFRS S2?",
+        "轉用 IFRS S2 時，哪些新增揭露需要佐證？"
+      ],
+      "limit": "Transfer of monitoring responsibilities does not establish IFRS S2 compliance or adoption by a jurisdiction.",
+      "checks": [
+        {
+          "id": "mapping",
+          "question": [
+            "Can the reviewer trace each reused disclosure to a specific requirement?",
+            "審查人能將每項沿用的揭露追溯到具體要求嗎？"
+          ],
+          "need": [
+            "Provide the dated crosswalk and open differences against the selected IFRS S2 edition.",
+            "提供具日期的對照表及與所選 IFRS S2 版本間尚待處理的差異。"
+          ],
+          "locator": "ISSB and TCFD · IFRS S2 comparison"
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,11 @@
 # Coverage and current capability
 
+## Choose sources for a decision
+
+The [standards directory](docs/standards/README.md) covers the 17 domains below. Use [the local browser, CSV worksheet and CLI](docs/standards/usage.md) to choose entries and review specific questions. Entries include editions, guides, regulatory texts and WSE templates. Each has its own scope limit. An index entry alone cannot answer a question about an organization.
+
+The new review uses the evidence resolver and the generic condition evaluator. A person supplies each judgment of applicability and evidence. These prompts and the existing registered rules overlap in subject matter. Their counts must stay separate.
+
 ## Review a proposed commitment
 
 [Local decisions](docs/DECISION.md) check equipment, third-party design inputs, trial extensions and [a manufacturing supplier’s clean electricity claim](research/decision/apple/README.md). Thirteen questions use reviewed assertions. One additional comparison tests the reported electricity balance. Python maps records, compares quantities and computes bid and prevention sensitivities. Lean resolves the evidence and evaluates the selected gates. No award, publication permission or price premium follows.

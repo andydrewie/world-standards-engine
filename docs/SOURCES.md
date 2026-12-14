@@ -1,5 +1,7 @@
 # Primary-source discovery
 
+Start with the [versioned source directory](standards/README.md), [review workflow](standards/usage.md) and [source receipts](../research/atlas/README.md). The links below provide additional starting points.
+
 These links are starting points for research. They are not an acquired, versioned corpus, a complete list of applicable requirements, or evidence that a rule has been implemented. Verify the exact edition, authority, amendments, applicability, and permitted use before relying on a source. Fixed-version links below identify examples of editions, not a claim that those editions are the latest.
 
 ## Decision room

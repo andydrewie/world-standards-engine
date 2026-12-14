@@ -1,0 +1,2333 @@
+{
+  "version": "wse-sources/1",
+  "sources": [
+    {
+      "id": "digital-nist-csf",
+      "name": "NIST CSF 2.0",
+      "title": "Cybersecurity Framework",
+      "issuer": "NIST",
+      "kind": "framework",
+      "region": "US",
+      "edition": "CSWP 29 · 2024",
+      "domain": "cybersecurity-ot",
+      "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+      "locator": "Core, GV.SC-05 and ID.RA-09",
+      "question": [
+        "Which acquisition risks need controls in the supplier agreement?",
+        "哪些採購風險須在供應商合約中訂明管控措施？"
+      ],
+      "limit": "Outcomes guide a risk profile. Determine which outcomes the buyer adopted.",
+      "checks": [
+        {
+          "id": "supplier-terms",
+          "locator": "GV.SC-05",
+          "question": [
+            "Does the selected agreement include the prioritized cybersecurity requirement?",
+            "指定合約是否納入優先處理的資安要求？"
+          ],
+          "need": [
+            "Link the agreed term to its entry in the risk register.",
+            "提供約定條款及其對應的風險登錄項目。"
+          ]
+        },
+        {
+          "id": "pre-use-integrity",
+          "locator": "ID.RA-09",
+          "question": [
+            "Was integrity assessed for this build before first use?",
+            "此版本首次使用前是否已評估完整性？"
+          ],
+          "need": [
+            "Compare the build-specific assessment timestamp with first use.",
+            "比對該版本的評估時間與首次使用時間。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-nist-800-53",
+      "name": "NIST SP 800-53",
+      "title": "Security and privacy controls",
+      "issuer": "NIST",
+      "kind": "standard",
+      "region": "US",
+      "edition": "Rev. 5 · Update 1",
+      "domain": "cybersecurity-ot",
+      "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+      "locator": "Configuration Management, CM-4(1) and CM-3(2)",
+      "question": [
+        "Which configuration change needs a separate test environment?",
+        "哪項組態變更須在獨立環境測試？"
+      ],
+      "limit": "Confirm selected enhancements and catalog release. A base control alone does not select every enhancement.",
+      "checks": [
+        {
+          "id": "separate-test",
+          "locator": "CM-4(1)",
+          "question": [
+            "Did the impact analysis use an environment separate from operations?",
+            "影響分析是否使用與營運環境分離的環境？"
+          ],
+          "need": [
+            "Provide the environment identifiers in the impact analysis and operating inventory.",
+            "提供影響分析與營運清冊中的環境識別碼。"
+          ]
+        },
+        {
+          "id": "change-test",
+          "locator": "CM-3(2)",
+          "question": [
+            "Was this change tested before implementation was finalized?",
+            "這項變更是否在正式定案前完成測試？"
+          ],
+          "need": [
+            "Provide the dated change test record for the release ticket.",
+            "提供與發布工單對應且註明日期的變更測試紀錄。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-nist-800-53a",
+      "name": "NIST SP 800-53A",
+      "title": "Assessing security and privacy controls",
+      "issuer": "NIST",
+      "kind": "guidance",
+      "region": "US",
+      "edition": "Rev. 5",
+      "domain": "assurance-ethics",
+      "url": "https://csrc.nist.gov/pubs/sp/800/53/a/r5/final",
+      "locator": "Abstract, assessment plans",
+      "question": [
+        "Which procedure supports the control assessor’s conclusion?",
+        "哪項程序支持控制評估結論？"
+      ],
+      "limit": "Select depth, coverage and procedure for the actual assessment scope."
+    },
+    {
+      "id": "digital-nist-800-53b",
+      "name": "NIST SP 800-53B",
+      "title": "Control baselines for information systems",
+      "issuer": "NIST",
+      "kind": "guidance",
+      "region": "US",
+      "edition": "2020",
+      "domain": "cybersecurity-ot",
+      "url": "https://csrc.nist.gov/pubs/sp/800/53/b/upd1/final",
+      "locator": "Abstract, baseline selection and tailoring",
+      "question": [
+        "Which impact level and tailoring decisions explain this control set?",
+        "哪個衝擊等級與調整決定可說明這套控制措施？"
+      ],
+      "limit": "Federal baselines require a documented applicability decision elsewhere."
+    },
+    {
+      "id": "digital-nist-800-37",
+      "name": "NIST SP 800-37",
+      "title": "Risk Management Framework",
+      "issuer": "NIST",
+      "kind": "framework",
+      "region": "US",
+      "edition": "Rev. 2",
+      "domain": "cybersecurity-ot",
+      "url": "https://csrc.nist.gov/pubs/sp/800/37/r2/final",
+      "locator": "Abstract, system life cycle",
+      "question": [
+        "Who accepts the residual risk at this system boundary?",
+        "誰負責接受此系統邊界內的剩餘風險？"
+      ],
+      "limit": "A framework mapping grants no operating authorization."
+    },
+    {
+      "id": "digital-nist-800-161",
+      "name": "NIST SP 800-161",
+      "title": "Cybersecurity supply chain risk management practices",
+      "issuer": "NIST",
+      "kind": "guidance",
+      "region": "US",
+      "edition": "Rev. 1 · Update 1",
+      "domain": "software-hardware-supply-chain",
+      "url": "https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final",
+      "locator": "Abstract, supply chain risk assessments",
+      "question": [
+        "Which upstream dependencies enter this product risk assessment?",
+        "此產品風險評估涵蓋哪些上游依賴？"
+      ],
+      "limit": "Validate actual upstream relationships and purchaser requirements."
+    },
+    {
+      "id": "digital-nist-800-171",
+      "name": "NIST SP 800-171",
+      "title": "Protecting controlled unclassified information",
+      "issuer": "NIST",
+      "kind": "guidance",
+      "region": "US",
+      "edition": "Rev. 3",
+      "domain": "cybersecurity-ot",
+      "url": "https://csrc.nist.gov/pubs/sp/800/171/r3/final",
+      "locator": "Abstract, nonfederal systems",
+      "question": [
+        "Which nonfederal systems handle the controlled information in this contract?",
+        "哪些非聯邦系統處理此合約涵蓋的受控資訊？"
+      ],
+      "limit": "Confirm CUI status and the edition incorporated into the award separately."
+    },
+    {
+      "id": "digital-nist-800-207",
+      "name": "NIST SP 800-207",
+      "title": "Zero trust architecture",
+      "issuer": "NIST",
+      "kind": "guidance",
+      "region": "US",
+      "edition": "2020",
+      "domain": "cybersecurity-ot",
+      "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "locator": "Abstract, resource access",
+      "question": [
+        "How does access to this service depend on the requesting identity?",
+        "此服務的存取決定如何依據申請者身分？"
+      ],
+      "limit": "Architecture guidance alone establishes no enforcement evidence."
+    },
+    {
+      "id": "digital-nist-800-82",
+      "name": "NIST SP 800-82",
+      "title": "Operational technology security",
+      "issuer": "NIST",
+      "kind": "guidance",
+      "region": "US",
+      "edition": "Rev. 3",
+      "domain": "cybersecurity-ot",
+      "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final",
+      "locator": "Abstract, OT performance, reliability and safety",
+      "question": [
+        "Which production safety constraint limits a proposed security change?",
+        "哪些生產安全限制會影響資安變更？"
+      ],
+      "limit": "Plant-specific safety and availability constraints require local review."
+    },
+    {
+      "id": "digital-nist-800-61",
+      "name": "NIST SP 800-61",
+      "title": "Incident response recommendations for cybersecurity risk management",
+      "issuer": "NIST",
+      "kind": "guidance",
+      "region": "US",
+      "edition": "Rev. 3",
+      "domain": "continuity-commercial-viability",
+      "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "locator": "Abstract, CSF 2.0 Community Profile",
+      "question": [
+        "Who owns recovery after an incident at the outsourced service?",
+        "委外服務發生事故後由誰負責復原？"
+      ],
+      "limit": "Reporting deadlines depend on the governing regime and contract."
+    },
+    {
+      "id": "digital-nist-800-63",
+      "name": "NIST SP 800-63-4",
+      "title": "Digital Identity Guidelines",
+      "issuer": "NIST",
+      "kind": "guidance",
+      "region": "US",
+      "edition": "Revision 4",
+      "domain": "cybersecurity-ot",
+      "url": "https://csrc.nist.gov/pubs/sp/800/63/4/final",
+      "locator": "Abstract, digital identity risks",
+      "question": [
+        "Which assurance level was selected for this identity journey?",
+        "此身分驗證流程選用哪一種保證等級？"
+      ],
+      "limit": "Resolve proofing, authentication and federation separately."
+    },
+    {
+      "id": "digital-nist-800-88",
+      "name": "NIST SP 800-88",
+      "title": "Guidelines for media sanitization",
+      "issuer": "NIST",
+      "kind": "guidance",
+      "region": "US",
+      "edition": "Rev. 2",
+      "domain": "privacy-data",
+      "url": "https://csrc.nist.gov/pubs/sp/800/88/r2/final",
+      "locator": "Abstract, sanitization program",
+      "question": [
+        "What records tie the disposal decision to these storage devices?",
+        "哪些紀錄能將處置決定連結至這批儲存裝置？"
+      ],
+      "limit": "Actual media, sensitivity and legal holds constrain disposition."
+    },
+    {
+      "id": "digital-nist-800-218",
+      "name": "NIST SP 800-218",
+      "title": "Secure Software Development Framework (SSDF)",
+      "issuer": "NIST",
+      "kind": "framework",
+      "region": "US",
+      "edition": "v1.1 · 2022",
+      "domain": "software-hardware-supply-chain",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf",
+      "locator": "PS.2.1 and PS.3.2",
+      "question": [
+        "How can the buyer trace this release to its component provenance?",
+        "買方如何追溯此版本的元件來源？"
+      ],
+      "limit": "Select release-specific practices and agreed evidence. A component list alone cannot establish secure development.",
+      "checks": [
+        {
+          "id": "integrity-information",
+          "locator": "PS.2.1",
+          "question": [
+            "Can the acquirer obtain integrity verification information for this release?",
+            "採購方能否取得此版本的完整性驗證資訊？"
+          ],
+          "need": [
+            "Show the release-specific verification material shared with the acquirer.",
+            "提供交付採購方的版本驗證資料。"
+          ]
+        },
+        {
+          "id": "release-provenance",
+          "locator": "PS.3.2",
+          "question": [
+            "Does the provenance inventory cover every component in this release manifest?",
+            "來源清冊是否涵蓋此版本清單中的每個元件？"
+          ],
+          "need": [
+            "Reconcile component identifiers against the provenance inventory.",
+            "逐項比對元件識別碼與來源清冊。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-nist-800-218a",
+      "name": "NIST SP 800-218A",
+      "title": "SSDF profile for generative AI and dual-use foundation models",
+      "issuer": "NIST",
+      "kind": "guidance",
+      "region": "US",
+      "edition": "2024",
+      "domain": "ai-systems",
+      "url": "https://csrc.nist.gov/pubs/sp/800/218/a/final",
+      "locator": "Abstract, model producers and acquirers",
+      "question": [
+        "Which supplier evidence covers the selected foundation model release?",
+        "哪些供應商證據涵蓋選用的基礎模型版本？"
+      ],
+      "limit": "Select the organization’s role and applicable SSDF practices."
+    },
+    {
+      "id": "digital-nist-ai-rmf",
+      "name": "NIST AI RMF",
+      "title": "AI Risk Management Framework",
+      "issuer": "NIST",
+      "kind": "framework",
+      "region": "US",
+      "edition": "1.0 · 2023",
+      "domain": "ai-systems",
+      "url": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+      "locator": "Core, GOVERN 1.6, MAP 1.1, MEASURE 2.5 and MANAGE 2.4",
+      "question": [
+        "What supports deploying this model for this use and population?",
+        "哪些證據支持將這個模型用於指定用途與族群？"
+      ],
+      "limit": "Voluntary outcomes require deployment-specific interpretation and human judgment.",
+      "checks": [
+        {
+          "id": "inventory",
+          "locator": "GOVERN 1.6",
+          "question": [
+            "Does the AI inventory include the deployed system?",
+            "人工智慧系統清冊是否納入此部署項目？"
+          ],
+          "need": [
+            "Match the deployment identifier to a dated inventory entry.",
+            "以部署識別碼核對有日期的清冊項目。"
+          ]
+        },
+        {
+          "id": "intended-use",
+          "locator": "MAP 1.1",
+          "question": [
+            "Is this use recorded as an intended purpose?",
+            "此用途是否列入預定目的？"
+          ],
+          "need": [
+            "Provide the reviewed use description for this model version.",
+            "提供此模型版本經審查的用途說明。"
+          ]
+        },
+        {
+          "id": "generalization",
+          "locator": "MEASURE 2.5",
+          "question": [
+            "Are limits on generalizing the test results documented?",
+            "是否已記載測試結果的推論適用限制？"
+          ],
+          "need": [
+            "Identify affected populations or settings in the validation report.",
+            "指出驗證報告中受限制的族群或環境。"
+          ]
+        },
+        {
+          "id": "deactivation",
+          "locator": "MANAGE 2.4",
+          "question": [
+            "Is responsibility assigned for deactivating the system?",
+            "是否已指定停用系統的負責人？"
+          ],
+          "need": [
+            "Identify the responsible role in the approved deactivation procedure.",
+            "指出核定停用程序中的負責角色。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-nist-ai-600-1",
+      "name": "NIST AI 600-1",
+      "title": "Generative AI Profile",
+      "issuer": "NIST",
+      "kind": "guidance",
+      "region": "US",
+      "edition": "2024",
+      "domain": "ai-systems",
+      "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+      "locator": "Abstract, generative AI risk management",
+      "question": [
+        "Which evaluations cover plausible but false model outputs?",
+        "哪些評估涵蓋看似可信卻錯誤的模型輸出？"
+      ],
+      "limit": "Select risks by use context. No universal accuracy threshold follows."
+    },
+    {
+      "id": "digital-nist-pf",
+      "name": "NIST Privacy Framework",
+      "title": "Privacy risk management",
+      "issuer": "NIST",
+      "kind": "framework",
+      "region": "US",
+      "edition": "Publisher framework index",
+      "domain": "privacy-data",
+      "url": "https://www.nist.gov/privacy-framework",
+      "locator": "Privacy Framework resources",
+      "question": [
+        "Which data processing risks should enter this privacy profile?",
+        "此隱私風險概況應涵蓋哪些資料處理風險？"
+      ],
+      "limit": "Select an adopted edition. A profile cannot supply a legal basis."
+    },
+    {
+      "id": "digital-nist-oscal",
+      "name": "NIST OSCAL",
+      "title": "Open Security Controls Assessment Language",
+      "issuer": "NIST",
+      "kind": "protocol",
+      "region": "US",
+      "edition": "Layers and Models index",
+      "domain": "assurance-ethics",
+      "url": "https://pages.nist.gov/OSCAL/learn/concepts/layer/",
+      "locator": "Control, implementation and assessment layers",
+      "question": [
+        "Which assessment result refers to the selected implementation?",
+        "哪一項評估結果對應指定的控制實作？"
+      ],
+      "limit": "Bind a specific model version. Schema validity cannot establish control operation."
+    },
+    {
+      "id": "digital-iso-iec-27001",
+      "name": "ISO/IEC 27001",
+      "title": "Information security management systems",
+      "issuer": "ISO/IEC",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Reference in SC 27 Journal 2(2), 2022",
+      "domain": "cybersecurity-ot",
+      "url": "https://committee.iso.org/files/live/sites/jtc1sc27/files/resources/ISO-IEC%20JTC%201-SC%2027_N22755_SC27%20Journal%20Vol%202%20Issue%202%20(update%20Dec%202022).pdf",
+      "locator": "Committee journal, search 27001",
+      "question": [
+        "Which sites and services fall within the ISMS scope?",
+        "資訊安全管理系統涵蓋哪些據點與服務？"
+      ],
+      "limit": "Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses."
+    },
+    {
+      "id": "digital-iso-iec-27002",
+      "name": "ISO/IEC 27002",
+      "title": "Information security controls",
+      "issuer": "ISO/IEC",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Reference in SC 27 Journal 2(2), 2022",
+      "domain": "cybersecurity-ot",
+      "url": "https://committee.iso.org/files/live/sites/jtc1sc27/files/resources/ISO-IEC%20JTC%201-SC%2027_N22755_SC27%20Journal%20Vol%202%20Issue%202%20(update%20Dec%202022).pdf",
+      "locator": "Committee journal, search 27002",
+      "question": [
+        "Which selected controls have implementation owners?",
+        "所選資安控制措施由誰負責執行？"
+      ],
+      "limit": "Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses."
+    },
+    {
+      "id": "digital-iso-iec-27005",
+      "name": "ISO/IEC 27005",
+      "title": "Information security risk management",
+      "issuer": "ISO/IEC",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Reference in SC 27 Journal 4(2), June 2024",
+      "domain": "cybersecurity-ot",
+      "url": "https://committee.iso.org/files/live/sites/jtc1sc27/files/resources/SC27%20Journal%20Vol%204%20Issue%202%20(rev2).pdf",
+      "locator": "Committee journal, search 27005",
+      "question": [
+        "Who accepts the residual risk after treatment?",
+        "風險處置後由誰接受剩餘風險？"
+      ],
+      "limit": "Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses."
+    },
+    {
+      "id": "digital-iso-iec-27007",
+      "name": "ISO/IEC 27007",
+      "title": "Auditing information security management systems",
+      "issuer": "ISO/IEC",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Reference in SC 27 Journal 2(2), 2022",
+      "domain": "cybersecurity-ot",
+      "url": "https://committee.iso.org/files/live/sites/jtc1sc27/files/resources/ISO-IEC%20JTC%201-SC%2027_N22755_SC27%20Journal%20Vol%202%20Issue%202%20(update%20Dec%202022).pdf",
+      "locator": "Committee journal, search 27007",
+      "question": [
+        "Which locations did the internal audit sample?",
+        "內部稽核抽查了哪些地點？"
+      ],
+      "limit": "Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses."
+    },
+    {
+      "id": "digital-iso-iec-27017",
+      "name": "ISO/IEC 27017",
+      "title": "Cloud service security controls",
+      "issuer": "ISO/IEC",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Reference in SC 27 Journal 4(2), June 2024",
+      "domain": "cybersecurity-ot",
+      "url": "https://committee.iso.org/files/live/sites/jtc1sc27/files/resources/SC27%20Journal%20Vol%204%20Issue%202%20(rev2).pdf",
+      "locator": "Committee journal, search 27017",
+      "question": [
+        "Which cloud controls remain with the customer?",
+        "哪些雲端控制措施仍由客戶負責？"
+      ],
+      "limit": "Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses."
+    },
+    {
+      "id": "digital-iso-iec-27018",
+      "name": "ISO/IEC 27018",
+      "title": "Protection of personal information in public clouds",
+      "issuer": "ISO/IEC",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Reference in SC 27 Journal 4(2), June 2024",
+      "domain": "privacy-data",
+      "url": "https://committee.iso.org/files/live/sites/jtc1sc27/files/resources/SC27%20Journal%20Vol%204%20Issue%202%20(rev2).pdf",
+      "locator": "Committee journal, search 27018",
+      "question": [
+        "How does the provider handle customer data at exit?",
+        "服務終止時供應商如何處置客戶資料？"
+      ],
+      "limit": "Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses."
+    },
+    {
+      "id": "digital-iso-iec-27019",
+      "name": "ISO/IEC 27019",
+      "title": "Energy utility information security controls",
+      "issuer": "ISO/IEC",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Reference in SC 27 Journal 2(2), 2022",
+      "domain": "cybersecurity-ot",
+      "url": "https://committee.iso.org/files/live/sites/jtc1sc27/files/resources/ISO-IEC%20JTC%201-SC%2027_N22755_SC27%20Journal%20Vol%202%20Issue%202%20(update%20Dec%202022).pdf",
+      "locator": "Committee journal, search 27019",
+      "question": [
+        "Which energy control assets fall within the utility boundary?",
+        "哪些能源控制設備屬於公用事業範圍？"
+      ],
+      "limit": "Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses."
+    },
+    {
+      "id": "digital-iso-iec-27031",
+      "name": "ISO/IEC 27031",
+      "title": "ICT readiness for business continuity",
+      "issuer": "ISO/IEC",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Reference in SC 27 Journal 1(1), 2021",
+      "domain": "continuity-commercial-viability",
+      "url": "https://committee.iso.org/files/live/sites/jtc1sc27/files/resources/ISO-IECJTC1-SC27_N21630_SC27_Journal_Vol_1_Issue_1.pdf",
+      "locator": "Committee journal, search 27031",
+      "question": [
+        "Has recovery of the critical application been exercised?",
+        "關鍵應用程式是否做過復原演練？"
+      ],
+      "limit": "Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses."
+    },
+    {
+      "id": "digital-iso-iec-27035-1",
+      "name": "ISO/IEC 27035-1",
+      "title": "Information security incident management",
+      "issuer": "ISO/IEC",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Reference in SC 27 Journal 1(1), 2021",
+      "domain": "cybersecurity-ot",
+      "url": "https://committee.iso.org/files/live/sites/jtc1sc27/files/resources/ISO-IECJTC1-SC27_N21630_SC27_Journal_Vol_1_Issue_1.pdf",
+      "locator": "Committee journal, search 27035-1",
+      "question": [
+        "Who coordinates incident decisions across providers?",
+        "誰負責協調跨供應商事故決策？"
+      ],
+      "limit": "Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses."
+    },
+    {
+      "id": "digital-iso-iec-27036-3",
+      "name": "ISO/IEC 27036-3",
+      "title": "ICT supply chain security",
+      "issuer": "ISO/IEC",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Reference in SC 27 Journal 1(1), 2021",
+      "domain": "software-hardware-supply-chain",
+      "url": "https://committee.iso.org/files/live/sites/jtc1sc27/files/resources/ISO-IECJTC1-SC27_N21630_SC27_Journal_Vol_1_Issue_1.pdf",
+      "locator": "Committee journal, search 27036-3",
+      "question": [
+        "Which upstream component changes require a supplier review?",
+        "哪些上游元件異動須重新審查供應商？"
+      ],
+      "limit": "Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses."
+    },
+    {
+      "id": "digital-iso-iec-27036-4",
+      "name": "ISO/IEC 27036-4",
+      "title": "Security of cloud supplier relationships",
+      "issuer": "ISO/IEC",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Reference in SC 27 Journal 4(2), June 2024",
+      "domain": "software-hardware-supply-chain",
+      "url": "https://committee.iso.org/files/live/sites/jtc1sc27/files/resources/SC27%20Journal%20Vol%204%20Issue%202%20(rev2).pdf",
+      "locator": "Committee journal, search 27036-4",
+      "question": [
+        "What contract evidence governs changes to cloud subcontractors?",
+        "哪些合約條款規範雲端分包商異動？"
+      ],
+      "limit": "Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses."
+    },
+    {
+      "id": "digital-iso-iec-27037",
+      "name": "ISO/IEC 27037",
+      "title": "Handling digital evidence",
+      "issuer": "ISO/IEC",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Reference in SC 27 Journal 1(1), 2021",
+      "domain": "cybersecurity-ot",
+      "url": "https://committee.iso.org/files/live/sites/jtc1sc27/files/resources/ISO-IECJTC1-SC27_N21630_SC27_Journal_Vol_1_Issue_1.pdf",
+      "locator": "Committee journal, search 27037",
+      "question": [
+        "Who recorded custody when the evidence was transferred?",
+        "移交數位證據時誰登錄保管紀錄？"
+      ],
+      "limit": "Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses."
+    },
+    {
+      "id": "digital-iso-iec-27040",
+      "name": "ISO/IEC 27040",
+      "title": "Storage security",
+      "issuer": "ISO/IEC",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Reference in SC 27 Journal 2(2), 2022",
+      "domain": "cybersecurity-ot",
+      "url": "https://committee.iso.org/files/live/sites/jtc1sc27/files/resources/ISO-IEC%20JTC%201-SC%2027_N22755_SC27%20Journal%20Vol%202%20Issue%202%20(update%20Dec%202022).pdf",
+      "locator": "Committee journal, search 27040",
+      "question": [
+        "Which storage services retain copies of the transferred data?",
+        "哪些儲存服務保有轉移資料的副本？"
+      ],
+      "limit": "Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses."
+    },
+    {
+      "id": "digital-iso-iec-27560",
+      "name": "ISO/IEC 27560",
+      "title": "Consent record information structure",
+      "issuer": "ISO/IEC",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Reference in SC 27 Journal 4(2), June 2024",
+      "domain": "privacy-data",
+      "url": "https://committee.iso.org/files/live/sites/jtc1sc27/files/resources/SC27%20Journal%20Vol%204%20Issue%202%20(rev2).pdf",
+      "locator": "Committee journal, search 27560",
+      "question": [
+        "Which notice version does this consent record reference?",
+        "此同意紀錄對應哪版告知事項？"
+      ],
+      "limit": "Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses."
+    },
+    {
+      "id": "digital-iso-iec-27701",
+      "name": "ISO/IEC 27701",
+      "title": "Privacy information management systems",
+      "issuer": "ISO/IEC",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Reference in SC 27 Journal 2(2), 2022",
+      "domain": "privacy-data",
+      "url": "https://committee.iso.org/files/live/sites/jtc1sc27/files/resources/ISO-IEC%20JTC%201-SC%2027_N22755_SC27%20Journal%20Vol%202%20Issue%202%20(update%20Dec%202022).pdf",
+      "locator": "Committee journal, search 27701",
+      "question": [
+        "Which privacy role applies to this processing activity?",
+        "此處理活動適用哪種隱私管理角色？"
+      ],
+      "limit": "Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses."
+    },
+    {
+      "id": "digital-iso-iec-29100",
+      "name": "ISO/IEC 29100",
+      "title": "Privacy framework",
+      "issuer": "ISO/IEC",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Reference in SC 27 Journal 4(2), June 2024",
+      "domain": "privacy-data",
+      "url": "https://committee.iso.org/files/live/sites/jtc1sc27/files/resources/SC27%20Journal%20Vol%204%20Issue%202%20(rev2).pdf",
+      "locator": "Committee journal, search 29100",
+      "question": [
+        "Which parties receive identifiable information in this workflow?",
+        "此流程中哪些參與者會收到可識別個人身分的資訊？"
+      ],
+      "limit": "Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses."
+    },
+    {
+      "id": "digital-iso-iec-29184",
+      "name": "ISO/IEC 29184",
+      "title": "Online privacy notices and consent",
+      "issuer": "ISO/IEC",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Reference in SC 27 Journal 4(2), June 2024",
+      "domain": "privacy-data",
+      "url": "https://committee.iso.org/files/live/sites/jtc1sc27/files/resources/SC27%20Journal%20Vol%204%20Issue%202%20(rev2).pdf",
+      "locator": "Committee journal, search 29184",
+      "question": [
+        "Which version of the notice did this user see?",
+        "該使用者當時看見哪一版隱私告知？"
+      ],
+      "limit": "Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses."
+    },
+    {
+      "id": "digital-iso-iec-42001",
+      "name": "ISO/IEC 42001",
+      "title": "AI management system",
+      "issuer": "ISO/IEC",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Reference in SC 27 Journal 4(2), June 2024",
+      "domain": "ai-systems",
+      "url": "https://committee.iso.org/files/live/sites/jtc1sc27/files/resources/SC27%20Journal%20Vol%204%20Issue%202%20(rev2).pdf",
+      "locator": "Committee journal, search 42001",
+      "question": [
+        "Which AI services are inside the declared management boundary?",
+        "哪些人工智慧服務納入聲明的管理範圍？"
+      ],
+      "limit": "Discovery only. Confirm the adopted edition and obtain authorized text before interpreting clauses."
+    },
+    {
+      "id": "digital-isa-62443-2-1",
+      "name": "ISA/IEC 62443-2-1",
+      "title": "Security program for industrial asset owners",
+      "issuer": "ISA",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "ISA listing · 2024",
+      "domain": "cybersecurity-ot",
+      "url": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards",
+      "locator": "ISA catalog, Part 2-1",
+      "question": [
+        "Which plant owner maintains the control system security program?",
+        "哪位廠區資產所有人負責維護控制系統資安計畫？"
+      ],
+      "limit": "Confirm the purchased ISA or IEC edition and applicable role. Editions may differ."
+    },
+    {
+      "id": "digital-isa-62443-2-3",
+      "name": "ISA-TR62443-2-3",
+      "title": "Industrial patch management",
+      "issuer": "ISA",
+      "kind": "guidance",
+      "region": "Global",
+      "edition": "ISA listing · 2015",
+      "domain": "cybersecurity-ot",
+      "url": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards",
+      "locator": "ISA catalog, Part 2-3",
+      "question": [
+        "Which plant change window supports the proposed update?",
+        "哪個廠區維護時段可安排這次更新？"
+      ],
+      "limit": "Confirm the purchased ISA or IEC edition and applicable role. Editions may differ."
+    },
+    {
+      "id": "digital-isa-62443-2-4",
+      "name": "ISA/IEC 62443-2-4",
+      "title": "Security programs for service providers",
+      "issuer": "ISA",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "ISA listing · 2018",
+      "domain": "cybersecurity-ot",
+      "url": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards",
+      "locator": "ISA catalog, Part 2-4",
+      "question": [
+        "Which security activities belong to the integration contractor?",
+        "哪些資安作業由系統整合承包商負責？"
+      ],
+      "limit": "Confirm the purchased ISA or IEC edition and applicable role. Editions may differ."
+    },
+    {
+      "id": "digital-isa-62443-3-2",
+      "name": "ISA/IEC 62443-3-2",
+      "title": "Security risk assessment for system design",
+      "issuer": "ISA",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "ISA listing · 2020",
+      "domain": "cybersecurity-ot",
+      "url": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards",
+      "locator": "ISA catalog, Part 3-2",
+      "question": [
+        "Which zones and conduits span this proposed connection?",
+        "擬議連線跨越哪些區域與通道？"
+      ],
+      "limit": "Confirm the purchased ISA or IEC edition and applicable role. Editions may differ."
+    },
+    {
+      "id": "digital-isa-62443-3-3",
+      "name": "ISA/IEC 62443-3-3",
+      "title": "System security requirements and security levels",
+      "issuer": "ISA",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "ISA listing · 2013",
+      "domain": "cybersecurity-ot",
+      "url": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards",
+      "locator": "ISA catalog, Part 3-3",
+      "question": [
+        "What security level was targeted for this system boundary?",
+        "此系統邊界設定的目標安全等級為何？"
+      ],
+      "limit": "Confirm the purchased ISA or IEC edition and applicable role. Editions may differ."
+    },
+    {
+      "id": "digital-isa-62443-4-1",
+      "name": "ISA/IEC 62443-4-1",
+      "title": "Secure product development lifecycle",
+      "issuer": "ISA",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "ISA listing · 2018",
+      "domain": "software-hardware-supply-chain",
+      "url": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards",
+      "locator": "ISA catalog, Part 4-1",
+      "question": [
+        "Which lifecycle evidence covers the controller release?",
+        "哪些生命週期證據涵蓋控制器的這次發布？"
+      ],
+      "limit": "Confirm the purchased ISA or IEC edition and applicable role. Editions may differ."
+    },
+    {
+      "id": "digital-isa-62443-4-2",
+      "name": "ISA/IEC 62443-4-2",
+      "title": "Technical security requirements for industrial components",
+      "issuer": "ISA",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "ISA listing · 2018",
+      "domain": "software-hardware-supply-chain",
+      "url": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards",
+      "locator": "ISA catalog, Part 4-2",
+      "question": [
+        "Which component assessment matches this installed firmware?",
+        "哪份元件評估對應已安裝的韌體版本？"
+      ],
+      "limit": "Confirm the purchased ISA or IEC edition and applicable role. Editions may differ."
+    },
+    {
+      "id": "digital-cps-234",
+      "name": "CPS 234",
+      "title": "Information Security",
+      "issuer": "APRA",
+      "kind": "standard",
+      "region": "Australia",
+      "edition": "APRA handbook · June 2019",
+      "domain": "cybersecurity-ot",
+      "url": "https://handbook.apra.gov.au/standard/cps-234",
+      "locator": "Testing control effectiveness",
+      "question": [
+        "How does the institution test controls over outsourced information assets?",
+        "金融機構如何測試委外資訊資產的控制措施？"
+      ],
+      "limit": "Determine APRA perimeter, criticality and third-party reliance.",
+      "checks": [
+        {
+          "id": "testing-program",
+          "locator": "Testing control effectiveness",
+          "question": [
+            "Does the testing program cover the identified information security control?",
+            "測試計畫是否涵蓋指定的資訊安全控制措施？"
+          ],
+          "need": [
+            "Identify the control in the dated test program.",
+            "提供註明日期及所測控制措施的計畫。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-cps-230",
+      "name": "CPS 230",
+      "title": "Operational Risk Management",
+      "issuer": "APRA",
+      "kind": "standard",
+      "region": "Australia",
+      "edition": "APRA handbook · 1 July 2026",
+      "domain": "continuity-commercial-viability",
+      "url": "https://handbook.apra.gov.au/standard/cps-230",
+      "locator": "Critical operations and material service providers",
+      "question": [
+        "Which critical operations rely on this service provider?",
+        "哪些關鍵營運項目仰賴該服務供應商？"
+      ],
+      "limit": "Check regulated entity status, commencement and materiality for this arrangement.",
+      "checks": [
+        {
+          "id": "service-register",
+          "locator": "Material service providers",
+          "question": [
+            "Does the register include this provider assessed as material?",
+            "名冊是否包含已評定為重大的這家服務供應商？"
+          ],
+          "need": [
+            "Provide the material provider register entry for this legal entity.",
+            "提供該法人在重大服務供應商名冊中的登錄項目。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-ftc-314",
+      "name": "FTC Safeguards Rule",
+      "title": "Standards for safeguarding customer information",
+      "issuer": "FTC",
+      "kind": "law",
+      "region": "US",
+      "edition": "16 CFR Part 314 · eCFR snapshot",
+      "domain": "cybersecurity-ot",
+      "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314",
+      "locator": "§ 314.4(f), service providers",
+      "question": [
+        "Which safeguards must the provider implement under this agreement?",
+        "此合約要求服務供應商執行哪些防護措施？"
+      ],
+      "limit": "Determine FTC jurisdiction, information scope and available exceptions.",
+      "checks": [
+        {
+          "id": "provider-contract",
+          "locator": "§ 314.4(f)(2)",
+          "question": [
+            "Does the contract require the service provider to maintain safeguards?",
+            "合約是否要求服務供應商持續維護防護措施？"
+          ],
+          "need": [
+            "Provide the safeguards clause in the signed service agreement.",
+            "提供已簽服務合約中的防護條款。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-cmmc",
+      "name": "CMMC",
+      "title": "Cybersecurity Maturity Model Certification program",
+      "issuer": "US Department of Defense",
+      "kind": "law",
+      "region": "US",
+      "edition": "32 CFR Part 170 · eCFR snapshot",
+      "domain": "cybersecurity-ot",
+      "url": "https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-G/part-170",
+      "locator": "CMMC levels and scoping",
+      "question": [
+        "Which assessment scope corresponds to the level in the solicitation?",
+        "哪個評估範圍對應招標文件要求的等級？"
+      ],
+      "limit": "Establish the actual solicitation requirement and assessment date separately."
+    },
+    {
+      "id": "digital-swift-cscf",
+      "name": "Swift CSCF",
+      "title": "Customer Security Controls Framework",
+      "issuer": "Swift",
+      "kind": "framework",
+      "region": "Global",
+      "edition": "Customer Security Programme index",
+      "domain": "payments-financial-crime",
+      "url": "https://www.swift.com/myswift/customer-security-programme-csp/security-controls",
+      "locator": "Understand Controls, applicability by architecture",
+      "question": [
+        "Which mandatory controls match this Swift connectivity architecture?",
+        "哪些強制控制措施適用於此 Swift 連線架構？"
+      ],
+      "limit": "Identify the attestation year, architecture and mandatory versus advisory status."
+    },
+    {
+      "id": "digital-pci-dss",
+      "name": "PCI DSS",
+      "title": "Payment Card Industry Data Security Standard",
+      "issuer": "PCI SSC",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "v4.0.1 · publication notice",
+      "domain": "payments-financial-crime",
+      "url": "https://blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1",
+      "locator": "v4.0.1 changes and effective dates",
+      "question": [
+        "Which assessment edition covers the merchant’s payment environment?",
+        "哪版評估適用於此商戶的支付環境？"
+      ],
+      "limit": "Use the operative PCI documents, assessor scope and payment agreements before relying on a report."
+    },
+    {
+      "id": "digital-csa-ccm",
+      "name": "CSA CCM and CAIQ",
+      "title": "Cloud Controls Matrix and Consensus Assessments Initiative Questionnaire",
+      "issuer": "Cloud Security Alliance",
+      "kind": "framework",
+      "region": "Global",
+      "edition": "v4 family · v4.1 transition",
+      "domain": "cybersecurity-ot",
+      "url": "https://cloudsecurityalliance.org/artifacts/cloud-controls-matrix-v4",
+      "locator": "Cloud Controls Matrix and CAIQ v4",
+      "question": [
+        "Which questionnaire responses apply to the selected cloud service?",
+        "哪些問卷回覆適用於指定的雲端服務？"
+      ],
+      "limit": "Pin the questionnaire release and separate self-assessment from assurance."
+    },
+    {
+      "id": "digital-cis-controls",
+      "name": "CIS Controls",
+      "title": "Critical Security Controls",
+      "issuer": "Center for Internet Security",
+      "kind": "framework",
+      "region": "Global",
+      "edition": "v8.1",
+      "domain": "cybersecurity-ot",
+      "url": "https://www.cisecurity.org/controls/v8-1",
+      "locator": "Version 8.1 overview",
+      "question": [
+        "Which implementation group did the organization select?",
+        "組織選用哪一個實施群組？"
+      ],
+      "limit": "Check safeguards against the selected profile and applicable usage terms."
+    },
+    {
+      "id": "digital-trust-services",
+      "name": "AICPA TSC",
+      "title": "Trust Services Criteria",
+      "issuer": "AICPA",
+      "kind": "framework",
+      "region": "US",
+      "edition": "2017 · revised points of focus 2022",
+      "domain": "assurance-ethics",
+      "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022",
+      "locator": "Criteria resource, selected trust services categories",
+      "question": [
+        "Which trust services categories were actually examined?",
+        "實際查核涵蓋哪些信賴服務類別？"
+      ],
+      "limit": "Verify the engagement criteria and applicable edition. Exposure drafts are separate."
+    },
+    {
+      "id": "digital-soc-2",
+      "name": "SOC 2",
+      "title": "Controls at a service organization",
+      "issuer": "AICPA",
+      "kind": "framework",
+      "region": "US",
+      "edition": "AICPA SOC services catalog",
+      "domain": "assurance-ethics",
+      "url": "https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services",
+      "locator": "SOC 2 reporting guide listing",
+      "question": [
+        "Does the report cover the actual outsourced service for the period at issue?",
+        "報告是否涵蓋指定期間實際委外的服務？"
+      ],
+      "limit": "Review report type, intended users, subservice exclusions and complementary controls."
+    },
+    {
+      "id": "digital-soc-supply",
+      "name": "SOC for Supply Chain",
+      "title": "Controls in production and distribution systems",
+      "issuer": "AICPA",
+      "kind": "framework",
+      "region": "US",
+      "edition": "AICPA SOC services catalog",
+      "domain": "assurance-ethics",
+      "url": "https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services",
+      "locator": "SOC for Supply Chain guide listing",
+      "question": [
+        "Which distribution facilities fall within the examined system?",
+        "哪些配送設施屬於受查系統？"
+      ],
+      "limit": "Check the restricted engagement report and exact system boundary."
+    },
+    {
+      "id": "digital-soc-1",
+      "name": "SOC 1",
+      "title": "Service organization controls relevant to financial reporting",
+      "issuer": "AICPA",
+      "kind": "framework",
+      "region": "US",
+      "edition": "AICPA ICFR resources",
+      "domain": "assurance-ethics",
+      "url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-1",
+      "locator": "SOC 1 for service organizations, ICFR",
+      "question": [
+        "Which outsourced controls affect the user entity’s financial reporting?",
+        "哪些委外控制措施影響使用單位的財務報導？"
+      ],
+      "limit": "Inspect report restrictions, period and obligations assigned to the user entity."
+    },
+    {
+      "id": "digital-ntia-sbom",
+      "name": "NTIA SBOM",
+      "title": "Minimum elements for a software bill of materials",
+      "issuer": "NTIA",
+      "kind": "guidance",
+      "region": "US",
+      "edition": "July 2021",
+      "domain": "software-hardware-supply-chain",
+      "url": "https://www.ntia.gov/sites/default/files/publications/sbom_minimum_elements_report_0.pdf",
+      "locator": "Data fields and practices",
+      "question": [
+        "Can the purchaser trace dependencies to specific component versions?",
+        "採購方能否將相依項目追溯到特定元件版本？"
+      ],
+      "limit": "A baseline schema cannot establish completeness. Check any newer contractual profile.",
+      "checks": [
+        {
+          "id": "version",
+          "locator": "Data fields, Version of the Component",
+          "question": [
+            "Does the component entry identify its version?",
+            "該元件項目是否載明版本？"
+          ],
+          "need": [
+            "Provide the entry for the installed component.",
+            "提供已安裝元件對應的清單項目。"
+          ]
+        },
+        {
+          "id": "dependency",
+          "locator": "Data fields, Dependency Relationship",
+          "question": [
+            "Is the specified dependency relationship recorded?",
+            "是否已記錄指定的相依關係？"
+          ],
+          "need": [
+            "Provide the relationship entry linking both component identifiers.",
+            "提供連結兩個元件識別碼的關係紀錄。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-spdx",
+      "name": "SPDX",
+      "title": "Software Package Data Exchange",
+      "issuer": "SPDX Project",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "3.0.1",
+      "domain": "software-hardware-supply-chain",
+      "url": "https://spdx.github.io/spdx-spec/v3.0.1/model/Core/Classes/Relationship/",
+      "locator": "Core model, Relationship class",
+      "question": [
+        "How does the relationship type connect the source element to the target?",
+        "關係類型如何連結來源與目標元素？"
+      ],
+      "limit": "Preserve direction and profile when mapping between versions."
+    },
+    {
+      "id": "digital-cyclonedx",
+      "name": "CycloneDX",
+      "title": "Bill of materials JSON schema",
+      "issuer": "CycloneDX",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "1.6",
+      "domain": "software-hardware-supply-chain",
+      "url": "https://raw.githubusercontent.com/CycloneDX/specification/1.6/schema/bom-1.6.schema.json",
+      "locator": "Schema, components and dependencies",
+      "question": [
+        "Do dependency references resolve to entries in the supplied BOM?",
+        "相依參照是否指向所提供清單中的項目？"
+      ],
+      "limit": "Validate against the declared schema and assess inventory completeness separately."
+    },
+    {
+      "id": "digital-slsa-build",
+      "name": "SLSA Build",
+      "title": "Supply-chain Levels for Software Artifacts",
+      "issuer": "OpenSSF",
+      "kind": "framework",
+      "region": "Global",
+      "edition": "1.2",
+      "domain": "software-hardware-supply-chain",
+      "url": "https://slsa.dev/spec/v1.2/build-requirements",
+      "locator": "Build track requirements",
+      "question": [
+        "Which build level is supported by evidence from the build platform?",
+        "建置平台的證據能支持哪一個建置等級？"
+      ],
+      "limit": "Select the track and level. A provenance record alone cannot establish platform guarantees."
+    },
+    {
+      "id": "digital-slsa-provenance",
+      "name": "SLSA Provenance",
+      "title": "Build provenance predicate",
+      "issuer": "OpenSSF",
+      "kind": "protocol",
+      "region": "Global",
+      "edition": "1.2",
+      "domain": "software-hardware-supply-chain",
+      "url": "https://slsa.dev/spec/v1.2/build-provenance",
+      "locator": "Build provenance, runDetails.builder.id",
+      "question": [
+        "Which builder produced this artifact?",
+        "此成品由哪個建置系統產生？"
+      ],
+      "limit": "Builder identity in an assertion requires separate trust verification.",
+      "checks": [
+        {
+          "id": "builder",
+          "locator": "runDetails.builder.id",
+          "question": [
+            "Does the provenance name the designated builder?",
+            "來源紀錄是否載明指定的建置系統？"
+          ],
+          "need": [
+            "Compare the recorded builder ID to the release policy.",
+            "比對紀錄中的建置系統識別碼與發布政策。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-owasp-asvs",
+      "name": "OWASP ASVS",
+      "title": "Application Security Verification Standard",
+      "issuer": "OWASP",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "5.0.0",
+      "domain": "software-hardware-supply-chain",
+      "url": "https://owasp.org/www-project-application-security-verification-standard/",
+      "locator": "Versioned requirement references",
+      "question": [
+        "Which versioned verification requirement does this test address?",
+        "此測試對應哪版驗證要求？"
+      ],
+      "limit": "Pin the version and agreed verification level before comparing reports."
+    },
+    {
+      "id": "digital-owasp-samm",
+      "name": "OWASP SAMM",
+      "title": "Software Assurance Maturity Model",
+      "issuer": "OWASP",
+      "kind": "framework",
+      "region": "Global",
+      "edition": "Publisher model index",
+      "domain": "software-hardware-supply-chain",
+      "url": "https://owaspsamm.org/model/",
+      "locator": "Business functions and security practices",
+      "question": [
+        "Which practice is below the target maturity for this delivery team?",
+        "這個交付團隊的哪一項做法低於目標成熟度？"
+      ],
+      "limit": "Organizational maturity cannot establish software acceptance."
+    },
+    {
+      "id": "digital-gs1-epcis",
+      "name": "GS1 EPCIS / CBV",
+      "title": "Supply chain visibility event data and vocabulary",
+      "issuer": "GS1",
+      "kind": "protocol",
+      "region": "Global",
+      "edition": "2.0.1",
+      "domain": "software-hardware-supply-chain",
+      "url": "https://ref.gs1.org/standards/epcis/2.0.1/artefacts",
+      "locator": "GS1 specification artifacts and schemas",
+      "question": [
+        "Which recorded event links this lot to a specific location?",
+        "哪筆事件紀錄可將這個批次連結至特定地點？"
+      ],
+      "limit": "Schema conformance cannot establish physical custody."
+    },
+    {
+      "id": "digital-oecd-ai",
+      "name": "OECD AI Principles",
+      "title": "Principles for trustworthy AI",
+      "issuer": "OECD",
+      "kind": "guidance",
+      "region": "Global",
+      "edition": "Updated 2024",
+      "domain": "ai-systems",
+      "url": "https://oecd.ai/en/ai-principles",
+      "locator": "Accountability and transparency",
+      "question": [
+        "Who is accountable for the effects of this deployment?",
+        "誰對此部署造成的影響負責？"
+      ],
+      "limit": "High-level principles require local implementation decisions."
+    },
+    {
+      "id": "digital-unesco-ai",
+      "name": "UNESCO AI ethics",
+      "title": "Recommendation on the Ethics of Artificial Intelligence",
+      "issuer": "UNESCO",
+      "kind": "guidance",
+      "region": "Global",
+      "edition": "2021",
+      "domain": "ai-systems",
+      "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics",
+      "locator": "Policy action areas",
+      "question": [
+        "Which affected groups participated in the impact review?",
+        "哪些受影響群體參與了影響評估？"
+      ],
+      "limit": "A recommendation requires contextual interpretation. Confirm applicable law separately."
+    },
+    {
+      "id": "digital-sg-model-ai",
+      "name": "Singapore Model AI Governance Framework",
+      "title": "Model AI governance",
+      "issuer": "PDPC",
+      "kind": "framework",
+      "region": "Singapore",
+      "edition": "PDPC framework resources",
+      "domain": "ai-systems",
+      "url": "https://www.pdpc.gov.sg/help-and-resources/2020/01/model-ai-governance-framework",
+      "locator": "Model AI Governance Framework",
+      "question": [
+        "Which decisions need a human reviewer in the proposed AI workflow?",
+        "擬議的人工智慧流程中哪些決定需要人工覆核？"
+      ],
+      "limit": "Select the relevant edition and use case. Governance guidance confers no approval."
+    },
+    {
+      "id": "digital-wcag",
+      "name": "WCAG 2.2",
+      "title": "Web Content Accessibility Guidelines",
+      "issuer": "W3C",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "2.2",
+      "domain": "product-safety-quality",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "locator": "Success criteria 1.2.2, 2.1.1 and 2.1.2",
+      "question": [
+        "Can someone complete this review with a keyboard?",
+        "使用者能否只靠鍵盤完成審查？"
+      ],
+      "limit": "Determine the required conformance level and exceptions. One interaction cannot establish whole-site accessibility.",
+      "checks": [
+        {
+          "id": "keyboard",
+          "locator": "2.1.1 Keyboard",
+          "question": [
+            "Can a reviewer operate the selected control using a keyboard?",
+            "審查者能否用鍵盤操作指定控制項？"
+          ],
+          "need": [
+            "Record the keyboard sequence and observed result.",
+            "記錄鍵盤操作順序與實際結果。"
+          ]
+        },
+        {
+          "id": "captions",
+          "locator": "1.2.2 Captions (Prerecorded)",
+          "question": [
+            "Does the selected prerecorded video provide captions for its audio?",
+            "所選預錄影片的聲音內容是否有對應字幕？"
+          ],
+          "need": [
+            "Provide the synchronized caption track for that edition.",
+            "提供該版影片的同步字幕軌。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-prov-dm",
+      "name": "W3C PROV-DM",
+      "title": "Provenance data model",
+      "issuer": "W3C",
+      "kind": "protocol",
+      "region": "Global",
+      "edition": "2013",
+      "domain": "assurance-ethics",
+      "url": "https://www.w3.org/TR/prov-dm/",
+      "locator": "Derivations and revisions",
+      "question": [
+        "Which prior record contributed to this revised assertion?",
+        "修正後的聲明源自哪筆先前紀錄？"
+      ],
+      "limit": "A recorded lineage link cannot authenticate a source."
+    },
+    {
+      "id": "digital-dcat",
+      "name": "W3C DCAT",
+      "title": "Data Catalog Vocabulary",
+      "issuer": "W3C",
+      "kind": "protocol",
+      "region": "Global",
+      "edition": "Version 3",
+      "domain": "privacy-data",
+      "url": "https://www.w3.org/TR/vocab-dcat-3/",
+      "locator": "Dataset and Distribution",
+      "question": [
+        "Which distribution represents the reviewed dataset version?",
+        "哪份散布資料對應已審查的資料集版本？"
+      ],
+      "limit": "Confirm access terms and the actual delivered artifact."
+    },
+    {
+      "id": "digital-vc",
+      "name": "W3C VC",
+      "title": "Verifiable Credentials Data Model",
+      "issuer": "W3C",
+      "kind": "protocol",
+      "region": "Global",
+      "edition": "2.0",
+      "domain": "assurance-ethics",
+      "url": "https://www.w3.org/TR/vc-data-model-2.0/",
+      "locator": "Issuer, credential subject and credential status",
+      "question": [
+        "Which issuer made this claim about the named subject?",
+        "哪個發行者對所指主體作出此聲明？"
+      ],
+      "limit": "Check issuer authority, status and reliance rules independently."
+    },
+    {
+      "id": "digital-xbrl-21",
+      "name": "XBRL 2.1",
+      "title": "Extensible Business Reporting Language",
+      "issuer": "XBRL International",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Recommendation · 31 December 2003 · errata 20 February 2013",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.xbrl.org/Specification/XBRL-2.1/REC-2003-12-31/XBRL-2.1-REC-2003-12-31+corrected-errata-2013-02-20.html",
+      "locator": "§§ 4.6–4.8, item, context and unit",
+      "question": [
+        "Which entity, period and unit give meaning to the reported amount?",
+        "哪個申報主體、期間與單位界定這筆金額的意義？"
+      ],
+      "limit": "Instance validation leaves source accuracy, reliance and filing acceptance open.",
+      "checks": [
+        {
+          "id": "entity",
+          "locator": "§ 4.7, entity identifier",
+          "question": [
+            "Does the referenced context identify the target reporting entity?",
+            "所參照的情境是否識別目標申報主體？"
+          ],
+          "need": [
+            "Compare the identifier and scheme with the reviewed entity mapping.",
+            "比對識別碼及其體系與已審查的主體對照表。"
+          ]
+        },
+        {
+          "id": "period",
+          "locator": "§ 4.7, period",
+          "question": [
+            "Does the context period match the requested reporting date or interval?",
+            "情境期間是否符合指定的報導日或區間？"
+          ],
+          "need": [
+            "Compare the referenced instant or duration with the request.",
+            "比對參照的時間點或期間與需求。"
+          ]
+        },
+        {
+          "id": "unit",
+          "locator": "§ 4.8, unit",
+          "question": [
+            "Does the monetary item use the requested reporting currency?",
+            "貨幣項目是否使用指定的報導幣別？"
+          ],
+          "need": [
+            "Trace unitRef to its currency measure.",
+            "沿 unitRef 查核其幣別度量。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-xbrl-dimensions",
+      "name": "XBRL Dimensions 1.0",
+      "title": "Multidimensional reporting",
+      "issuer": "XBRL International",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Recommendation · 18 September 2006 · errata 25 January 2012",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.xbrl.org/specification/dimensions/rec-2012-01-25/dimensions-rec-2006-09-18+corrected-errata-2012-01-25-clean.html",
+      "locator": "Explicit and typed dimensions",
+      "question": [
+        "Which dimension members narrow this fact to a segment?",
+        "哪些維度成員將此事實限定於特定部門？"
+      ],
+      "limit": "Resolve taxonomy defaults before comparing populations."
+    },
+    {
+      "id": "digital-xbrl-inline",
+      "name": "Inline XBRL 1.1",
+      "title": "Inline XBRL Part 1",
+      "issuer": "XBRL International",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Recommendation · 18 November 2013",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.xbrl.org/Specification/inlinexbrl-part1/REC-2013-11-18/inlinexbrl-part1-REC-2013-11-18.html",
+      "locator": "ix:nonFraction, scale and sign",
+      "question": [
+        "How does the displayed number map to the extracted fact?",
+        "畫面中的數字如何對應擷取的事實？"
+      ],
+      "limit": "Check the transformation registry, target document and filing rules.",
+      "checks": [
+        {
+          "id": "scale",
+          "locator": "ix:nonFraction, scale",
+          "question": [
+            "Does the applied scale agree with the declared scale attribute?",
+            "實際倍率是否符合宣告的 scale 屬性？"
+          ],
+          "need": [
+            "Show the tagged amount and scale used in extraction.",
+            "提供標記金額與擷取時使用的倍率。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-xbrl-registry",
+      "name": "Transformation Registry 5",
+      "title": "Inline XBRL transformation rules",
+      "issuer": "XBRL International",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Recommendation · 16 February 2022",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.xbrl.org/Specification/inlineXBRL-transformationRegistry/REC-2022-02-16/inlineXBRL-transformationRegistry-REC-2022-02-16.html",
+      "locator": "Transformation rules by namespace",
+      "question": [
+        "Which transformation normalizes this localized number?",
+        "哪一個轉換規則將在地格式數字正規化？"
+      ],
+      "limit": "Use the declared namespace. Locale assumptions can change the interpreted value."
+    },
+    {
+      "id": "digital-xbrl-calculations",
+      "name": "XBRL Calculations 1.1",
+      "title": "Calculation consistency",
+      "issuer": "XBRL International",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Recommendation · 22 February 2023 · errata 14 February 2024",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.xbrl.org/Specification/calculation-1.1/REC-2023-02-22+corrected-errata-2024-02-14/calculation-1.1-REC-2023-02-22+corrected-errata-2024-02-14.html",
+      "locator": "Calculation consistency and rounding",
+      "question": [
+        "Can rounding explain this difference between a total and its contributors?",
+        "合計與各分項間的差額是否可由四捨五入解釋？"
+      ],
+      "limit": "Reconcile duplicates and applicable relationships before inferring a misstatement."
+    },
+    {
+      "id": "digital-xbrl-formula",
+      "name": "XBRL Formula 1.0",
+      "title": "Formula rules and output facts",
+      "issuer": "XBRL International",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Recommendation · 22 June 2009",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.xbrl.org/specification/formula/rec-2009-06-22/formula-rec-2009-06-22.html",
+      "locator": "Formula aspects and output",
+      "question": [
+        "Which aspects transfer from source facts to the derived fact?",
+        "哪些面向由來源事實轉至衍生事實？"
+      ],
+      "limit": "Formula semantics alone cannot establish accounting policy."
+    },
+    {
+      "id": "digital-xbrl-oim",
+      "name": "XBRL OIM 1.0",
+      "title": "Open Information Model",
+      "issuer": "XBRL International",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Recommendation · 13 October 2021 · errata 19 April 2023",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.xbrl.org/Specification/oim/REC-2021-10-13+errata-2023-04-19/oim-REC-2021-10-13+corrected-errata-2023-04-19.html",
+      "locator": "Fact dimensions and decimals",
+      "question": [
+        "Which fact properties must survive conversion between formats?",
+        "哪些事實屬性必須在格式轉換後保留？"
+      ],
+      "limit": "Check representation constraints and accuracy metadata in each format."
+    },
+    {
+      "id": "digital-xbrl-json",
+      "name": "xBRL-JSON 1.0",
+      "title": "JSON representation of XBRL data",
+      "issuer": "XBRL International",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Recommendation · 13 October 2021 · errata 19 April 2023",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.xbrl.org/Specification/xbrl-json/REC-2021-10-13+errata-2023-04-19/xbrl-json-REC-2021-10-13+corrected-errata-2023-04-19.html",
+      "locator": "Facts and dimensions",
+      "question": [
+        "Which JSON fact preserves the reported dimensions?",
+        "哪筆 JSON 事實保留申報時的維度？"
+      ],
+      "limit": "A generic JSON export cannot establish xBRL-JSON conformance."
+    },
+    {
+      "id": "digital-xbrl-csv",
+      "name": "xBRL-CSV 1.0",
+      "title": "CSV representation of XBRL data",
+      "issuer": "XBRL International",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Recommendation · 13 October 2021 · errata 19 April 2023",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.xbrl.org/Specification/xbrl-csv/REC-2021-10-13+errata-2023-04-19/xbrl-csv-REC-2021-10-13+corrected-errata-2023-04-19.html",
+      "locator": "Table templates and column dimensions",
+      "question": [
+        "How do the metadata and data columns identify each reported fact?",
+        "中繼資料與欄位如何識別每筆申報事實？"
+      ],
+      "limit": "Preserve the associated metadata and referenced templates."
+    },
+    {
+      "id": "digital-xbrl-table-constraints",
+      "name": "xBRL-CSV Table Constraints 1.0",
+      "title": "Constraints for tabular reporting",
+      "issuer": "XBRL International",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Recommendation · 10 September 2026",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.xbrl.org/Specification/table-constraints/REC-2026-09-10/table-constraints-REC-2026-09-10.html",
+      "locator": "Table constraints",
+      "question": [
+        "Which table constraints govern this submitted data file?",
+        "哪些表格限制適用於此申報檔案？"
+      ],
+      "limit": "Confirm that the filing program adopts this extension."
+    },
+    {
+      "id": "digital-xbrl-xml",
+      "name": "xBRL-XML 1.0",
+      "title": "XML mappings for the Open Information Model",
+      "issuer": "XBRL International",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Recommendation · 13 October 2021 · errata 19 April 2023",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.xbrl.org/Specification/xbrl-xml/REC-2021-10-13+errata-2023-04-19/xbrl-xml-REC-2021-10-13+corrected-errata-2023-04-19.html",
+      "locator": "Mapping XBRL-XML to the OIM",
+      "question": [
+        "Does the XML context map without loss to the intended OIM dimensions?",
+        "XML 情境能否完整映射至指定的 OIM 維度？"
+      ],
+      "limit": "Review unsupported XML constructs before converting."
+    },
+    {
+      "id": "digital-xbrl-taxonomy-package",
+      "name": "XBRL Taxonomy Packages 1.0",
+      "title": "Taxonomy distribution format",
+      "issuer": "XBRL International",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Recommendation · 19 April 2016",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.xbrl.org/Specification/taxonomy-package/REC-2016-04-19/taxonomy-package-REC-2016-04-19.html",
+      "locator": "Entry points and remappings",
+      "question": [
+        "Which entry point selects the intended taxonomy release?",
+        "哪個進入點選取指定的分類標準版本？"
+      ],
+      "limit": "A valid package does not identify the regulator’s accepted edition."
+    },
+    {
+      "id": "digital-xbrl-report-package",
+      "name": "XBRL Report Package 1.0",
+      "title": "Packaging reports and supporting files",
+      "issuer": "XBRL International",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Recommendation · 22 September 2023 · errata 11 March 2025",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.xbrl.org/Specification/report-package/REC-2023-09-22+corrected-errata-2025-03-11/report-package-REC-2023-09-22+corrected-errata-2025-03-11.html",
+      "locator": "Package structure and report discovery",
+      "question": [
+        "Which report should the processor discover in this package?",
+        "處理器應在此封裝檔找到哪份報告？"
+      ],
+      "limit": "Package recognition cannot establish filing validity."
+    },
+    {
+      "id": "digital-xbrl-table",
+      "name": "XBRL Table Linkbase 1.0",
+      "title": "Table structures for reporting",
+      "issuer": "XBRL International",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Recommendation · 18 March 2014 · errata 17 December 2024",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.xbrl.org/Specification/table-linkbase/REC-2014-03-18+errata-2024-12-17/table-linkbase-REC-2014-03-18+corrected-errata-2024-12-17.html",
+      "locator": "Definition and structural models",
+      "question": [
+        "Which fact aspects are selected by this table cell?",
+        "這個表格儲存格選取哪些事實面向？"
+      ],
+      "limit": "Rendered coordinates alone cannot identify a fact."
+    },
+    {
+      "id": "digital-xbrl-utr",
+      "name": "XBRL UTR Structure 1.0",
+      "title": "Units Registry structure",
+      "issuer": "XBRL International",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Recommendation · 18 November 2013",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.xbrl.org/specification/utr/rec-2013-11-18/utr-rec-2013-11-18-clean.html",
+      "locator": "Unit entries",
+      "question": [
+        "Which registry entry describes the selected measure?",
+        "哪個登錄項目描述所選度量？"
+      ],
+      "limit": "Confirm the active registry content separately from its structure."
+    },
+    {
+      "id": "digital-xbrl-enumerations",
+      "name": "XBRL Extensible Enumerations 2.0",
+      "title": "Taxonomy-defined enumerations",
+      "issuer": "XBRL International",
+      "kind": "standard",
+      "region": "Global",
+      "edition": "Recommendation · 12 February 2020",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.xbrl.org/Specification/extensible-enumerations-2.0/REC-2020-02-12/extensible-enumerations-2.0-REC-2020-02-12.html",
+      "locator": "Enumeration domains",
+      "question": [
+        "Does the selected value belong to the declared enumeration domain?",
+        "所選值是否屬於宣告的列舉範圍？"
+      ],
+      "limit": "The filing taxonomy controls the permitted domain."
+    },
+    {
+      "id": "digital-tw-pdpa",
+      "name": "Taiwan PDPA",
+      "title": "Personal Data Protection Act",
+      "issuer": "Ministry of Justice",
+      "kind": "law",
+      "region": "Taiwan",
+      "edition": "Amended 11 November 2025",
+      "domain": "privacy-data",
+      "url": "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=I0050021",
+      "locator": "Article 8, direct collection",
+      "question": [
+        "What did the collector tell the person about this collection?",
+        "蒐集者就本次蒐集向當事人告知了哪些事項？"
+      ],
+      "limit": "Check the effective provisions, original Chinese text and notice exceptions at collection.",
+      "checks": [
+        {
+          "id": "purpose",
+          "locator": "Article 8(1), item 2",
+          "question": [
+            "Does the direct collection notice state this collection purpose?",
+            "直接蒐集時的告知內容是否載明本次蒐集目的？"
+          ],
+          "need": [
+            "Provide the purpose wording in the notice presented at collection.",
+            "提供蒐集當時出示的告知事項中關於目的的文字。"
+          ]
+        },
+        {
+          "id": "collector",
+          "locator": "Article 8(1), item 1",
+          "question": [
+            "Does the notice identify the collecting organization?",
+            "告知內容是否載明蒐集機關名稱？"
+          ],
+          "need": [
+            "Match the name on the displayed notice to the actual collector.",
+            "核對當時告知的機關名稱與實際蒐集者。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-cn-pipl",
+      "name": "China PIPL",
+      "title": "Personal Information Protection Law",
+      "issuer": "National People’s Congress",
+      "kind": "law",
+      "region": "China",
+      "edition": "2021 · NPC English text",
+      "domain": "privacy-data",
+      "url": "https://en.npc.gov.cn.cdurl.cn/2021-12/29/c_694559.htm",
+      "locator": "Article 21, entrusted processing",
+      "question": [
+        "What is the agreed scope of processing by the entrusted party?",
+        "受託方約定的個人資訊處理範圍為何？"
+      ],
+      "limit": "Confirm the role and authoritative Chinese text. An entrustment agreement alone cannot establish transfer permission.",
+      "checks": [
+        {
+          "id": "processing-period",
+          "locator": "Article 21",
+          "question": [
+            "Does the agreement specify the processing period?",
+            "委託協議是否約定處理期間？"
+          ],
+          "need": [
+            "Locate the processing period in the executed agreement.",
+            "標示已簽協議中約定的處理期間。"
+          ]
+        },
+        {
+          "id": "categories",
+          "locator": "Article 21",
+          "question": [
+            "Does the agreement cover the selected category of personal information?",
+            "委託協議是否涵蓋所選個人資訊類別？"
+          ],
+          "need": [
+            "Match the proposed category to the agreed processing schedule.",
+            "核對擬處理的類別與約定的處理清單。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-jp-appi",
+      "name": "Japan APPI",
+      "title": "Act on the Protection of Personal Information",
+      "issuer": "Personal Information Protection Commission",
+      "kind": "law",
+      "region": "Japan",
+      "edition": "PPC laws and policies index",
+      "domain": "privacy-data",
+      "url": "https://www.ppc.go.jp/en/legal/",
+      "locator": "APPI and related regulations",
+      "question": [
+        "Which rule governs the planned disclosure to another business?",
+        "擬向另一家企業提供資料時適用哪一項規範？"
+      ],
+      "limit": "Confirm applicable amendment and exceptions in the Japanese legal text. Translations are reference material."
+    },
+    {
+      "id": "digital-kr-pipa",
+      "name": "Korea PIPA",
+      "title": "Personal Information Protection Act",
+      "issuer": "Korea Legislation Research Institute",
+      "kind": "law",
+      "region": "South Korea",
+      "edition": "Act 19234 · 14 March 2023 snapshot",
+      "domain": "privacy-data",
+      "url": "https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=62389",
+      "locator": "Article 28-8, cross-border transfer",
+      "question": [
+        "Which basis supports storing this personal information overseas?",
+        "將這些個人資訊儲存於境外的依據為何？"
+      ],
+      "limit": "Historical English text only. Check operative Korean amendments and commencement before use."
+    },
+    {
+      "id": "digital-sg-pdpa",
+      "name": "Singapore PDPA",
+      "title": "Personal Data Protection Act",
+      "issuer": "PDPC",
+      "kind": "law",
+      "region": "Singapore",
+      "edition": "PDPC obligations index · 3 April 2023",
+      "domain": "privacy-data",
+      "url": "https://www.pdpc.gov.sg/overview-of-pdpa/the-legislation/personal-data-protection-act/data-protection-obligations",
+      "locator": "Data Protection Obligations landing page",
+      "question": [
+        "Which PDPA obligations attach to this organization’s processing role?",
+        "依該組織的處理角色，適用哪些個資保護義務？"
+      ],
+      "limit": "Index only. Retrieve operative text and determine any exceptions or intermediary status separately."
+    },
+    {
+      "id": "digital-ph-dpa",
+      "name": "Philippines DPA",
+      "title": "Data Privacy Act",
+      "issuer": "National Privacy Commission",
+      "kind": "law",
+      "region": "Philippines",
+      "edition": "Republic Act 10173 · 2012",
+      "domain": "privacy-data",
+      "url": "https://privacy.gov.ph/data-privacy-act/",
+      "locator": "Sections 20–21",
+      "question": [
+        "Who remains accountable for protection after a transfer?",
+        "移轉後由誰持續負責個資保護？"
+      ],
+      "limit": "Check controller role, exclusions and implementing rules.",
+      "checks": [
+        {
+          "id": "transfer-safeguards",
+          "locator": "Section 21(a)",
+          "question": [
+            "Is the receiving party covered by documented protection arrangements?",
+            "接收方是否納入有紀錄可查的保護安排？"
+          ],
+          "need": [
+            "Provide the applicable contractual safeguards or documented alternative.",
+            "提供適用的合約防護條款或其他措施紀錄。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-my-pdpa",
+      "name": "Malaysia PDPA",
+      "title": "Personal Data Protection Act",
+      "issuer": "Personal Data Protection Commissioner",
+      "kind": "law",
+      "region": "Malaysia",
+      "edition": "Act 709 · 2010 landing page",
+      "domain": "privacy-data",
+      "url": "https://www.pdp.gov.my/ppdpv1/en/akta/pdp-act-2010-en/",
+      "locator": "Commercial transactions",
+      "question": [
+        "Does the proposed processing arise from a commercial transaction?",
+        "擬議處理活動是否涉及商業交易？"
+      ],
+      "limit": "Review later amendments, commencement orders and sector codes."
+    },
+    {
+      "id": "digital-id-pdp",
+      "name": "Indonesia PDP Law",
+      "title": "Personal Data Protection",
+      "issuer": "BPK",
+      "kind": "law",
+      "region": "Indonesia",
+      "edition": "Law No. 27 · 2022",
+      "domain": "privacy-data",
+      "url": "https://peraturan.bpk.go.id/Details/229798/uu-no-27-tahun-2022",
+      "locator": "BPK abstract, transfer data pribadi",
+      "question": [
+        "Which recipient will receive the transferred personal data?",
+        "哪些接收者將取得移轉的個人資料？"
+      ],
+      "limit": "Consult the Indonesian act and implementing rules for the specific transfer."
+    },
+    {
+      "id": "digital-in-dpdp",
+      "name": "India DPDP Act",
+      "title": "Digital Personal Data Protection Act",
+      "issuer": "MeitY",
+      "kind": "law",
+      "region": "India",
+      "edition": "Act 22 · 2023",
+      "domain": "privacy-data",
+      "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+      "locator": "Sections 3 and 5",
+      "question": [
+        "Which notice accompanies this request for consent?",
+        "這次請求同意時附上哪份告知？"
+      ],
+      "limit": "Check phased commencement, applicable rules, territorial scope and processing basis first.",
+      "checks": [
+        {
+          "id": "notice-purpose",
+          "locator": "Section 5(1)(i)",
+          "question": [
+            "Does the notice identify the proposed purpose for processing?",
+            "告知內容是否載明擬議處理目的？"
+          ],
+          "need": [
+            "Show the purpose in the dated notice linked to the consent request.",
+            "提供同意請求所附且註明日期的告知目的。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-au-app",
+      "name": "Australian Privacy Principles",
+      "title": "Privacy Act 1988, Schedule 1",
+      "issuer": "OAIC",
+      "kind": "law",
+      "region": "Australia",
+      "edition": "OAIC quick reference",
+      "domain": "privacy-data",
+      "url": "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-quick-reference",
+      "locator": "APP 8 and APP 11",
+      "question": [
+        "Which disclosures to overseas recipients require safeguards?",
+        "哪些向海外接收者揭露資料的情形需要防護措施？"
+      ],
+      "limit": "Check APP entity status, whether this is disclosure and any exception in the Act."
+    },
+    {
+      "id": "digital-nz-pa",
+      "name": "New Zealand Privacy Act",
+      "title": "Privacy Act and information privacy principles",
+      "issuer": "Privacy Commissioner",
+      "kind": "law",
+      "region": "New Zealand",
+      "edition": "2020 · Commissioner index",
+      "domain": "privacy-data",
+      "url": "https://www.privacy.org.nz/privacy-principles/",
+      "locator": "Principle 12, disclosure outside New Zealand",
+      "question": [
+        "How will the overseas recipient protect the disclosed information?",
+        "海外接收者將如何保護所揭露的資訊？"
+      ],
+      "limit": "Determine whether the transfer is a disclosure and whether an applicable code modifies the analysis."
+    },
+    {
+      "id": "digital-ca-pipeda",
+      "name": "PIPEDA",
+      "title": "Personal Information Protection and Electronic Documents Act",
+      "issuer": "Office of the Privacy Commissioner of Canada",
+      "kind": "law",
+      "region": "Canada",
+      "edition": "OPC fair information principles",
+      "domain": "privacy-data",
+      "url": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/",
+      "locator": "Principles 4 and 5",
+      "question": [
+        "Which fields are needed for the identified collection purpose?",
+        "已指明的蒐集目的需要哪些欄位？"
+      ],
+      "limit": "Determine applicability of federal versus provincial law and any statutory exceptions.",
+      "checks": [
+        {
+          "id": "collection-need",
+          "locator": "Principle 4, limiting collection",
+          "question": [
+            "Does the assessment justify the selected field for the identified purpose?",
+            "評估是否說明指定欄位對已指明目的的必要性？"
+          ],
+          "need": [
+            "Provide the field-to-purpose justification.",
+            "提供此欄位對應蒐集目的的必要性說明。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-uk-gdpr",
+      "name": "UK GDPR",
+      "title": "Principles relating to processing personal data",
+      "issuer": "UK legislation",
+      "kind": "law",
+      "region": "United Kingdom",
+      "edition": "UK legislation · Article 5, domestic amendments",
+      "domain": "privacy-data",
+      "url": "https://www.legislation.gov.uk/eur/2016/679/article/5",
+      "locator": "Article 5(1)(c), data minimisation",
+      "question": [
+        "Is the proposed dataset limited to the declared purpose?",
+        "擬採用的資料集是否限於聲明目的所需？"
+      ],
+      "limit": "Use the UK domestic version and effective date. EU applicability is a separate question.",
+      "checks": [
+        {
+          "id": "field-need",
+          "locator": "Article 5(1)(c)",
+          "question": [
+            "Is the need for the selected data element established for this purpose?",
+            "是否已確認該目的需要這一資料項目？"
+          ],
+          "need": [
+            "Locate the necessity assessment for that field and purpose.",
+            "提供該欄位與目的的必要性評估。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-uk-dpa",
+      "name": "Data Protection Act 2018",
+      "title": "UK data protection regimes",
+      "issuer": "UK legislation",
+      "kind": "law",
+      "region": "United Kingdom",
+      "edition": "2018 c. 12 · legislation index",
+      "domain": "privacy-data",
+      "url": "https://www.legislation.gov.uk/ukpga/2018/12/contents",
+      "locator": "Part 3, sections 29–31",
+      "question": [
+        "Does a competent authority process the data for a law enforcement purpose?",
+        "主管機關是否為執法目的處理資料？"
+      ],
+      "limit": "Determine the applicable part and amendments before selecting controls."
+    },
+    {
+      "id": "digital-ae-pdpl",
+      "name": "UAE PDPL",
+      "title": "Protection of personal data",
+      "issuer": "UAE Government",
+      "kind": "law",
+      "region": "United Arab Emirates",
+      "edition": "Federal Decree Law 45 · 2021",
+      "domain": "privacy-data",
+      "url": "https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws",
+      "locator": "UAE Government, personal data protection law",
+      "question": [
+        "Which regime covers this entity’s transfer from the UAE?",
+        "此機構從阿聯移轉資料適用哪一套制度？"
+      ],
+      "limit": "Determine federal, free zone and sector exclusions before relying on this overview."
+    },
+    {
+      "id": "digital-ke-dpa",
+      "name": "Kenya Data Protection Act",
+      "title": "Data protection impact assessment",
+      "issuer": "ODPC",
+      "kind": "law",
+      "region": "Kenya",
+      "edition": "Act 24 · 2019",
+      "domain": "privacy-data",
+      "url": "https://www.odpc.go.ke/wp-content/uploads/2024/02/TheDataProtectionAct__No24of2019.pdf",
+      "locator": "Section 31",
+      "question": [
+        "Which high-risk processing calls for assessment before it begins?",
+        "哪些高風險處理活動須事先評估？"
+      ],
+      "limit": "Confirm high-risk classification and applicable implementing regulations.",
+      "checks": [
+        {
+          "id": "prior-assessment",
+          "locator": "Section 31(1)",
+          "question": [
+            "Was the impact assessment conducted before processing began?",
+            "影響評估是否在處理開始前完成？"
+          ],
+          "need": [
+            "Compare the dated assessment to the processing start record.",
+            "比對影響評估日期與處理開始紀錄。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-ng-dpa",
+      "name": "Nigeria Data Protection Act",
+      "title": "Cross-border transfers of personal data",
+      "issuer": "Nigeria Data Protection Commission",
+      "kind": "law",
+      "region": "Nigeria",
+      "edition": "2023",
+      "domain": "privacy-data",
+      "url": "https://ndpc.gov.ng/wp-content/uploads/2024/03/Nigeria_Data_Protection_Act_2023.pdf",
+      "locator": "Part VIII, sections 41–43",
+      "question": [
+        "Which basis supports this transfer outside Nigeria?",
+        "這次從奈及利亞移轉至境外的依據為何？"
+      ],
+      "limit": "Verify recipient protection and current Commission instruments for the chosen route."
+    },
+    {
+      "id": "digital-za-popia",
+      "name": "POPIA",
+      "title": "Protection of Personal Information Act",
+      "issuer": "Information Regulator",
+      "kind": "law",
+      "region": "South Africa",
+      "edition": "Act 4 · 2013",
+      "domain": "privacy-data",
+      "url": "https://inforegulator.org.za/acts/",
+      "locator": "Information Regulator, commencement notices and regulations",
+      "question": [
+        "Which provisions were in force for this processing on the assessment date?",
+        "評估當日這項處理活動適用哪些已生效條文？"
+      ],
+      "limit": "Confirm conditions and commencement by provision. The index spans multiple dates."
+    },
+    {
+      "id": "digital-br-lgpd",
+      "name": "Brazil LGPD",
+      "title": "Lei Geral de Proteção de Dados Pessoais",
+      "issuer": "Câmara dos Deputados",
+      "kind": "law",
+      "region": "Brazil",
+      "edition": "Law 13.709 · 14 August 2018",
+      "domain": "privacy-data",
+      "url": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-norma-pl.html",
+      "locator": "Câmara dos Deputados, law record and amendments",
+      "question": [
+        "Which version governed the use of these personal data?",
+        "使用這些個人資料時適用哪個版本？"
+      ],
+      "limit": "Read the applicable consolidated Portuguese law and relevant ANPD instruments."
+    },
+    {
+      "id": "digital-ar-25326",
+      "name": "Argentina Law 25.326",
+      "title": "Personal data protection",
+      "issuer": "Argentina government",
+      "kind": "law",
+      "region": "Argentina",
+      "edition": "2000 · original text",
+      "domain": "privacy-data",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-25326-64790/texto",
+      "locator": "Article 12, international transfers",
+      "question": [
+        "What protection or exception supports the international transfer?",
+        "該跨國移轉以何種保護措施或例外為依據？"
+      ],
+      "limit": "Original text only. Verify amendments and relevant authority decisions."
+    },
+    {
+      "id": "digital-us-ccpa",
+      "name": "CCPA / CPRA",
+      "title": "California Consumer Privacy Act",
+      "issuer": "California Privacy Protection Agency",
+      "kind": "law",
+      "region": "US · California",
+      "edition": "Effective 1 January 2025 · CPPA snapshot",
+      "domain": "privacy-data",
+      "url": "https://cppa.ca.gov/regulations/pdf/ccpa_statute.pdf",
+      "locator": "Civil Code § 1798.120",
+      "question": [
+        "Can a consumer opt out of this sale or sharing of personal information?",
+        "消費者能否拒絕這種個資出售或分享？"
+      ],
+      "limit": "Review statutory definitions, covered business status, age, subsequent law and regulations."
+    },
+    {
+      "id": "digital-us-cpa",
+      "name": "Colorado Privacy Act",
+      "title": "Consumer opt-out choices",
+      "issuer": "Colorado Attorney General",
+      "kind": "law",
+      "region": "US · Colorado",
+      "edition": "Attorney General resource index",
+      "domain": "privacy-data",
+      "url": "https://coag.gov/resources/colorado-privacy-act/",
+      "locator": "Universal opt-out mechanisms",
+      "question": [
+        "Does this workflow process a recognized opt-out signal?",
+        "此流程是否處理受認可的拒絕訊號？"
+      ],
+      "limit": "Check covered purposes and the current list of recognized mechanisms."
+    },
+    {
+      "id": "digital-us-ctdpa",
+      "name": "Connecticut Data Privacy Act",
+      "title": "Consumer health data",
+      "issuer": "Connecticut Attorney General",
+      "kind": "law",
+      "region": "US · Connecticut",
+      "edition": "Attorney General guidance index",
+      "domain": "privacy-data",
+      "url": "https://portal.ct.gov/ag/sections/privacy/the-connecticut-data-privacy-act",
+      "locator": "FAQ, consumer health data controllers",
+      "question": [
+        "Does the service act as a consumer health data controller?",
+        "該服務是否擔任消費者健康資料控制者？"
+      ],
+      "limit": "Check special application rules before invoking general thresholds or exemptions."
+    },
+    {
+      "id": "digital-us-hipaa-privacy",
+      "name": "HIPAA Privacy Rule",
+      "title": "Uses and disclosures of protected health information",
+      "issuer": "HHS",
+      "kind": "law",
+      "region": "US",
+      "edition": "HHS rule summary",
+      "domain": "privacy-data",
+      "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/laws-regulations/index.html",
+      "locator": "Minimum necessary",
+      "question": [
+        "Which information is necessary for this particular disclosure?",
+        "本次揭露需要哪些資訊？"
+      ],
+      "limit": "Check covered roles, permitted use and exceptions to minimum necessary."
+    },
+    {
+      "id": "digital-us-hipaa-security",
+      "name": "HIPAA Security Rule",
+      "title": "Electronic protected health information",
+      "issuer": "HHS",
+      "kind": "law",
+      "region": "US",
+      "edition": "HHS rule summary",
+      "domain": "privacy-data",
+      "url": "https://www.hhs.gov/hipaa/for-professionals/security/laws-regulations/index.html",
+      "locator": "Administrative safeguards, risk analysis and management",
+      "question": [
+        "Which systems storing electronic protected health information enter the risk analysis?",
+        "哪些儲存受保護電子健康資訊的系統納入風險分析？"
+      ],
+      "limit": "Check regulated entity status, operative rules and the actual electronic information boundary.",
+      "checks": [
+        {
+          "id": "risk-boundary",
+          "locator": "Risk Analysis and Management",
+          "question": [
+            "Does the risk analysis cover this store of electronic protected health information?",
+            "風險分析是否涵蓋此受保護電子健康資訊儲存區？"
+          ],
+          "need": [
+            "Identify this repository in the reviewed risk analysis scope.",
+            "指出已審查風險分析範圍中的該儲存區。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digital-us-coppa",
+      "name": "COPPA Rule",
+      "title": "Children’s online privacy protection",
+      "issuer": "FTC",
+      "kind": "law",
+      "region": "US",
+      "edition": "FTC compliance FAQ",
+      "domain": "privacy-data",
+      "url": "https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions",
+      "locator": "Parts I and J, parental consent and exceptions",
+      "question": [
+        "Which parental consent process covers the proposed collection?",
+        "擬蒐集資料適用哪一種家長同意程序？"
+      ],
+      "limit": "Check service audience, age knowledge, exceptions and the effective version of the rule."
+    }
+  ]
+}

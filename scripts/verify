@@ -13,6 +13,8 @@ python engine/check_board.py
 python engine/check_cap.py
 python engine/check_wire.py
 python -m wse.coverage --check
+python -m wse.atlas_docs --check
+python -m unittest discover -s tests/atlas -v
 python tests/benchmark/run.py --lock research/benchmark/taiwan-expansion-lock-v1.json
 python tests/benchmark/exception_drill.py
 python -m operations.drill

@@ -1,0 +1,2451 @@
+{
+  "version": "wse-sources/1",
+  "sources": [
+    {
+      "id": "eu-gdpr",
+      "name": "GDPR",
+      "title": "General Data Protection Regulation",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2016/679",
+      "domain": "privacy-data",
+      "url": "https://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 2–6, 9, 28, 32, 35, 44–49",
+      "question": [
+        "What must the controller establish before entrusting this processing to another party?",
+        "控管者將這項個資處理作業委外前，須先確認哪些事項？"
+      ],
+      "limit": "Establish scope, roles, any Article 9 condition, national rules and exceptions first. Use subprocessor, transfer and impact assessment checks only for the relevant engagement, Chapter V transfer or likely high risk. Evidence requests are examples. These checks cover selected duties.",
+      "checks": [
+        {
+          "id": "lawful-basis",
+          "question": [
+            "Has the controller established an Article 6 basis for this purpose?",
+            "控管者是否已依第 6 條確認此項處理目的的合法依據？"
+          ],
+          "need": [
+            "Record the purpose and the applicable legal basis with its justification.",
+            "提供處理目的、適用依據及理由。"
+          ],
+          "locator": "Art. 6(1)"
+        },
+        {
+          "id": "data-minimisation",
+          "question": [
+            "Does the data inventory limit collection to what this purpose needs?",
+            "蒐集的個資是否限於此目的所需範圍？"
+          ],
+          "need": [
+            "Map each requested field to its documented necessity.",
+            "逐欄說明個資的必要性。"
+          ],
+          "locator": "Art. 5(1)(c)"
+        },
+        {
+          "id": "retention",
+          "question": [
+            "Does the retention schedule justify how long people remain identifiable?",
+            "保存時程是否說明維持個人可識別狀態的必要期間？"
+          ],
+          "need": [
+            "Supply the purpose-specific retention rationale, including any applicable exception.",
+            "提供依處理目的訂定的保存期限理由及適用例外。"
+          ],
+          "locator": "Art. 5(1)(e)"
+        },
+        {
+          "id": "processor-guarantees",
+          "question": [
+            "Has the controller found the proposed processor’s safeguards sufficient for this activity?",
+            "控管者是否確認擬委任的受託方就此項作業提供充分保障？"
+          ],
+          "need": [
+            "Obtain the dated assessment of the processor’s technical and organisational guarantees.",
+            "取得載明日期的受託方技術與組織保障評估。"
+          ],
+          "locator": "Art. 28(1)"
+        },
+        {
+          "id": "processing-instructions",
+          "question": [
+            "Does the binding instrument restrict processing to documented instructions, subject to the statutory exception?",
+            "具拘束力的文件是否規定，除法定例外外，僅依書面紀錄所載指示處理？"
+          ],
+          "need": [
+            "Identify the operative instruction clause and its legal-compulsion carve-out, if used.",
+            "指出生效的指示條款及適用的法定強制處理例外。"
+          ],
+          "locator": "Art. 28(3)(a)"
+        },
+        {
+          "id": "confidentiality",
+          "question": [
+            "Does the instrument require confidentiality protection for authorised personnel?",
+            "文件是否要求獲授權處理個資的人員負保密義務？"
+          ],
+          "need": [
+            "Locate the confidentiality clause covering commitments or statutory duties.",
+            "指出涵蓋保密承諾或法定保密義務的條款。"
+          ],
+          "locator": "Art. 28(3)(b)"
+        },
+        {
+          "id": "subprocessor-permission",
+          "question": [
+            "For the proposed subprocessor, does prior written authorisation cover the engagement?",
+            "擬委任的次受託方是否在事前書面授權範圍內？"
+          ],
+          "need": [
+            "Identify the specific or general authorisation. Check notice and opportunity to object separately for a general mandate.",
+            "提供特定或一般授權。一般授權另核對通知及提出異議的機會。"
+          ],
+          "locator": "Art. 28(2)"
+        },
+        {
+          "id": "subprocessor-obligations",
+          "question": [
+            "Does the binding instrument impose the same data protection obligations on the subprocessor?",
+            "下游文件是否對次受託方課予相同的個資保護義務？"
+          ],
+          "need": [
+            "Map the processor terms to the corresponding downstream clauses.",
+            "比對受託契約及次受託契約中的個資保護條款。"
+          ],
+          "locator": "Art. 28(4)"
+        },
+        {
+          "id": "rights-assistance",
+          "question": [
+            "Does the binding instrument require assistance with data subject requests where possible for this processing?",
+            "具拘束力的文件是否要求受託方在此項處理可行範圍內協助回應當事人的權利請求？"
+          ],
+          "need": [
+            "Locate the assistance clause and its scope for this processing.",
+            "指出協助條款及其適用的處理作業。"
+          ],
+          "locator": "Art. 28(3)(e)"
+        },
+        {
+          "id": "end-of-service",
+          "question": [
+            "Do the terms preserve the controller’s end-of-service choice of deletion or return, subject to mandatory storage?",
+            "除法定保存義務外，條款是否保留控管者在服務終止時選擇刪除或返還的權利？"
+          ],
+          "need": [
+            "Supply the exit clause covering data, copies and statutory storage.",
+            "提供終止服務時處理個資、副本與法定保存義務的條款。"
+          ],
+          "locator": "Art. 28(3)(g)"
+        },
+        {
+          "id": "audit-access",
+          "question": [
+            "Do the terms allow audits by the controller or its mandated auditor?",
+            "條款是否允許控管者或其指定的稽核人員執行稽核？"
+          ],
+          "need": [
+            "Identify the audit and inspection provision for this service.",
+            "提供本服務的稽核與檢查條款。"
+          ],
+          "locator": "Art. 28(3)(h)"
+        },
+        {
+          "id": "security-measures",
+          "question": [
+            "Do the implemented safeguards provide a level of security appropriate to this processing risk?",
+            "已實施的措施是否提供與本次處理風險相稱的安全保障？"
+          ],
+          "need": [
+            "Map risk scenarios to security measures and the reviewer’s rationale.",
+            "提供風險情境、對應安全措施及審查理由。"
+          ],
+          "locator": "Art. 32(1)–(2)"
+        },
+        {
+          "id": "transfer-basis",
+          "question": [
+            "For a covered international transfer, is the selected Chapter V route supported?",
+            "若涉及受規範的跨境傳輸，所選第五章傳輸途徑是否有佐證？"
+          ],
+          "need": [
+            "Supply the destination, recipient and legal analysis of the transfer route, including any onward transfers.",
+            "提供目的地、接收方及傳輸途徑的法律分析，涵蓋任何後續轉傳。"
+          ],
+          "locator": "Arts. 44–49"
+        },
+        {
+          "id": "dpia",
+          "question": [
+            "For processing likely to present high risk, is a prior data protection impact assessment on file?",
+            "可能涉及高風險的個資處理是否已留存事前影響評估？"
+          ],
+          "need": [
+            "Provide the prior assessment covering this processing, including a shared assessment of similar operations if appropriate.",
+            "提供涵蓋此項作業的事前影響評估，得視情況採用相似作業的共同評估。"
+          ],
+          "locator": "Art. 35(1), (7)"
+        }
+      ]
+    },
+    {
+      "id": "eu-transfer-scc",
+      "name": "EU transfer SCCs",
+      "title": "Standard contractual clauses for transfers to third countries",
+      "issuer": "European Commission",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Implementing Decision (EU) 2021/914",
+      "domain": "privacy-data",
+      "url": "https://publications.europa.eu/resource/cellar/55862dbf-c72b-11eb-a925-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Art. 1 and Annex, Clauses 14–15, Appendix Annexes I–III",
+      "question": [
+        "Which module covers the exporter and importer for this transfer?",
+        "這筆跨境傳輸應依輸出方及輸入方角色選用哪個模組？"
+      ],
+      "limit": "Check geographic scope, the importer’s GDPR position, actual safeguards, supplementary measures and onward transfers. A signed form alone cannot determine adequacy.",
+      "checks": [
+        {
+          "id": "transfer-evaluation",
+          "question": [
+            "Is the parties’ assessment of destination laws and practices documented?",
+            "雙方是否已記錄目的地法令與實務的評估？"
+          ],
+          "need": [
+            "Provide the Clause 14 assessment tied to the recipient and destination.",
+            "提供符合該接收方及目的地情境的第 14 條評估。"
+          ],
+          "locator": "Annex, Clause 14(d)"
+        }
+      ]
+    },
+    {
+      "id": "eu-processor-scc",
+      "name": "EU processor SCCs",
+      "title": "Standard clauses for controller–processor relationships",
+      "issuer": "European Commission",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Implementing Decision (EU) 2021/915",
+      "domain": "privacy-data",
+      "url": "https://publications.europa.eu/resource/cellar/2b85eb9d-c72b-11eb-a925-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 1–2 and Annex",
+      "question": [
+        "Do the selected processor terms match the actual services?",
+        "採用的委託處理條款是否涵蓋實際服務？"
+      ],
+      "limit": "This optional contract route does not itself establish a Chapter V transfer mechanism."
+    },
+    {
+      "id": "eu-eu-us-dpf",
+      "name": "EU–US DPF",
+      "title": "Adequacy decision on the EU–US Data Privacy Framework",
+      "issuer": "European Commission",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Implementing Decision (EU) 2023/1795",
+      "domain": "privacy-data",
+      "url": "https://publications.europa.eu/resource/cellar/abb0ba05-5750-11ee-9220-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Art. 1 and Annex I",
+      "question": [
+        "Is the US recipient on the framework list for this category of transferred data?",
+        "美國接收方是否列入框架名單且涵蓋本次資料類別？"
+      ],
+      "limit": "Verify the decision remains operative and check current certification, data type and onward recipients at transfer time."
+    },
+    {
+      "id": "eu-eprivacy",
+      "name": "ePrivacy Directive",
+      "title": "Privacy and electronic communications",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive 2002/58/EC, consolidation 2009-12-19",
+      "domain": "privacy-data",
+      "url": "https://publications.europa.eu/resource/cellar/6def8269-d337-4373-83c1-8c57678fc93f.0006.03/DOC_3",
+      "locator": "Arts. 5(3), 13",
+      "question": [
+        "Which local rule covers access to terminal information or direct marketing?",
+        "讀取終端資訊或直接行銷適用哪項當地規定？"
+      ],
+      "limit": "Historical consolidated reference only. Check national implementation, exemptions and the separate GDPR basis."
+    },
+    {
+      "id": "eu-data-act",
+      "name": "Data Act",
+      "title": "Fair access to and use of data",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2023/2854",
+      "domain": "privacy-data",
+      "url": "https://publications.europa.eu/resource/cellar/ef51c6ab-a06c-11ee-b164-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 3–5, 23–25, 50",
+      "question": [
+        "Can the user obtain connected-product data or switch data processing providers?",
+        "使用者能否取得連網產品資料或更換資料處理服務商？"
+      ],
+      "limit": "Different chapters cover products and provider switching. Check phased dates, exceptions and protected information."
+    },
+    {
+      "id": "eu-dga",
+      "name": "Data Governance Act",
+      "title": "European data governance",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2022/868",
+      "domain": "privacy-data",
+      "url": "https://publications.europa.eu/resource/cellar/b3c148c3-e2d6-11ec-a534-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 10–12",
+      "question": [
+        "Does the proposed intermediary fall under the data intermediation notification regime?",
+        "擬議的資料中介服務是否屬於應辦理通知的業務？"
+      ],
+      "limit": "Separate intermediation from internal data services, reuse of protected public data and data altruism."
+    },
+    {
+      "id": "eu-dsa",
+      "name": "Digital Services Act",
+      "title": "Intermediary services and online platforms",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2022/2065",
+      "domain": "product-safety-quality",
+      "url": "https://publications.europa.eu/resource/cellar/3ff67256-55c4-11ed-92ed-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 16, 30–32",
+      "question": [
+        "How does the marketplace identify traders before allowing consumer contracts?",
+        "平台在允許消費者訂約前如何查明交易商身分？"
+      ],
+      "limit": "Check platform function, micro and small enterprise exceptions and territorial reach."
+    },
+    {
+      "id": "eu-dma",
+      "name": "Digital Markets Act",
+      "title": "Contestable and fair markets in the digital sector",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2022/1925",
+      "domain": "contracts-ip-competition",
+      "url": "https://publications.europa.eu/resource/cellar/b4326c28-49cd-11ed-92ed-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 3, 5–7",
+      "question": [
+        "Is this core platform service covered by a gatekeeper designation?",
+        "這項核心平台服務是否受守門人指定涵蓋？"
+      ],
+      "limit": "Confirm the Commission designation and service-specific compliance timetable."
+    },
+    {
+      "id": "eu-eidas",
+      "name": "eIDAS",
+      "title": "Electronic identification and trust services",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) No 910/2014",
+      "domain": "contracts-ip-competition",
+      "url": "https://publications.europa.eu/resource/cellar/23b61856-2e82-11e4-8c3c-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 25–26, 35–36",
+      "question": [
+        "What signature or seal level does the approval process rely on?",
+        "核准流程依賴何種電子簽章或電子印鑑等級？"
+      ],
+      "limit": "Check Regulation (EU) 2024/1183 and applicable transaction law. A signature alone cannot establish delegated authority."
+    },
+    {
+      "id": "eu-digital-wallet",
+      "name": "European Digital Identity",
+      "title": "European Digital Identity Framework",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2024/1183",
+      "domain": "privacy-data",
+      "url": "https://publications.europa.eu/resource/cellar/459993a1-068e-11ef-a251-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Art. 1, amendments to Regulation (EU) No 910/2014",
+      "question": [
+        "How will a relying party minimise the attributes it requests from a wallet?",
+        "依賴方如何限制向數位身分錢包要求的屬性？"
+      ],
+      "limit": "Check implementing acts, wallet availability and relying party status."
+    },
+    {
+      "id": "eu-ehds",
+      "name": "European Health Data Space",
+      "title": "Electronic health data access, systems and secondary use",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2025/327",
+      "domain": "privacy-data",
+      "url": "https://publications.europa.eu/resource/cellar/531b8c37-f962-11ef-b7db-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Chapters II–IV, Art. 105",
+      "question": [
+        "Is this a primary-use workflow, a health record system or a secondary-use request?",
+        "此案涉及健康資料的初級使用、電子病歷系統，還是次級使用申請？"
+      ],
+      "limit": "Confirm staged application, the relevant data category, access body and legal basis under data protection law."
+    },
+    {
+      "id": "eu-ai-act",
+      "name": "EU AI Act",
+      "title": "Harmonised rules on artificial intelligence",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2024/1689",
+      "domain": "ai-systems",
+      "url": "https://publications.europa.eu/resource/cellar/dc8116a1-3fe6-11ef-865a-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 4–6, 9–15, 26–27, 50, 53, 113 and Annexes III–IV",
+      "question": [
+        "Which provider, deployer or model obligations attach to this intended use?",
+        "這項預定用途涉及提供者、部署者或模型的哪些義務？"
+      ],
+      "limit": "Check timing, exclusions, prohibited practices and risk classification before selecting questions. Articles apply in stages. Recheck amendments and transitions.",
+      "checks": [
+        {
+          "id": "literacy",
+          "question": [
+            "Has the organisation taken measures for AI literacy appropriate to the work?",
+            "組織是否已採取符合工作需求的 AI 素養措施？"
+          ],
+          "need": [
+            "Identify the personnel, use context and training or equivalent measures.",
+            "提供使用人員、使用情境及訓練或其他措施紀錄。"
+          ],
+          "locator": "Art. 4"
+        },
+        {
+          "id": "risk-management",
+          "question": [
+            "For an in-scope high-risk system, is a lifecycle risk-management process documented?",
+            "受規範的高風險系統是否已有涵蓋全生命週期的風險管理程序文件？"
+          ],
+          "need": [
+            "Supply the version-specific risk file and recurring review procedure.",
+            "提供對應版本的風險檔案及定期審查程序。"
+          ],
+          "locator": "Art. 9(1)–(2)"
+        },
+        {
+          "id": "technical-file",
+          "question": [
+            "Does a technical file cover the high-risk system version before market entry or use?",
+            "高風險系統上市或投入使用前是否已有對應版本的技術文件？"
+          ],
+          "need": [
+            "Identify the current technical documentation for the proposed release.",
+            "指出本次發布版本適用的技術文件。"
+          ],
+          "locator": "Art. 11(1) and Annex IV"
+        },
+        {
+          "id": "human-oversight",
+          "question": [
+            "Has the high-risk system deployer assigned competent people with authority to oversee it?",
+            "高風險系統部署者是否已指派具備能力及權限的人員監督？"
+          ],
+          "need": [
+            "Identify the assigned role, training and authority to intervene.",
+            "列出受指派角色、訓練及介入權限。"
+          ],
+          "locator": "Art. 26(2)"
+        }
+      ]
+    },
+    {
+      "id": "eu-nis2",
+      "name": "NIS2",
+      "title": "Cybersecurity risk management and incident reporting",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive (EU) 2022/2555",
+      "domain": "cybersecurity-ot",
+      "url": "https://publications.europa.eu/resource/cellar/9b84d482-85bd-11ed-9887-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 2–3, 20–23, Annexes I–II",
+      "question": [
+        "Which essential or important entity duties apply under the relevant national law?",
+        "依適用的會員國法律，哪些關鍵或重要實體義務適用？"
+      ],
+      "limit": "Verify sector, establishment, size exceptions, national law and sector-specific Union acts such as DORA.",
+      "checks": [
+        {
+          "id": "supplier-security",
+          "question": [
+            "Does the risk review consider the security of direct suppliers?",
+            "風險審查是否納入直接供應商的資安？"
+          ],
+          "need": [
+            "Link the supplier review to its vulnerabilities and security practices.",
+            "提供直接供應商的弱點與安全實務審查紀錄。"
+          ],
+          "locator": "Art. 21(2)(d), (3)"
+        },
+        {
+          "id": "continuity",
+          "question": [
+            "Does the response plan address business continuity for the affected service?",
+            "應變計畫是否涵蓋受影響服務的營運持續？"
+          ],
+          "need": [
+            "Identify backup and recovery arrangements for the selected service.",
+            "提供本項服務的備份與復原安排。"
+          ],
+          "locator": "Art. 21(2)(c)"
+        }
+      ]
+    },
+    {
+      "id": "eu-dora",
+      "name": "DORA",
+      "title": "Digital operational resilience for the financial sector",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2022/2554",
+      "domain": "cybersecurity-ot",
+      "url": "https://publications.europa.eu/resource/cellar/0caf473a-85bd-11ed-9887-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 2, 11, 17–19, 24, 28–30, 64",
+      "question": [
+        "How will the financial entity control its dependency on this ICT provider?",
+        "金融機構如何管理對該資訊通訊服務商的依賴？"
+      ],
+      "limit": "Check regulated entity, exceptions, critical or important functions and technical standards. A service provider and a financial entity have different roles.",
+      "checks": [
+        {
+          "id": "register",
+          "question": [
+            "Is the arrangement traceable in the financial entity’s information register?",
+            "金融機構的資訊登錄冊能否追溯這項安排？"
+          ],
+          "need": [
+            "Identify the register entry at the relevant entity or group level.",
+            "提供適用個體或集團層級的登錄項目。"
+          ],
+          "locator": "Art. 28(3)"
+        },
+        {
+          "id": "location",
+          "question": [
+            "Does the contract identify service and data processing locations?",
+            "合約是否列明服務及資料處理地點？"
+          ],
+          "need": [
+            "Supply the current contractual schedule, including storage locations.",
+            "提供現行合約附表，包含儲存地點。"
+          ],
+          "locator": "Art. 30(2)(b)"
+        },
+        {
+          "id": "exit",
+          "question": [
+            "For a critical or important function, is an exit strategy available?",
+            "若屬關鍵或重要功能，是否有退出策略？"
+          ],
+          "need": [
+            "Identify the exit plan and its testing evidence for this provider.",
+            "提供此服務商的退出計畫及測試紀錄。"
+          ],
+          "locator": "Art. 28(8)"
+        }
+      ]
+    },
+    {
+      "id": "eu-dora-ict-policy",
+      "name": "DORA outsourcing RTS",
+      "title": "Policy for ICT services supporting critical or important functions",
+      "issuer": "European Commission",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Delegated Regulation (EU) 2024/1773",
+      "domain": "cybersecurity-ot",
+      "url": "https://publications.europa.eu/resource/cellar/67edcd9e-328d-11ef-a61b-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 5–10",
+      "question": [
+        "How will the financial entity assess, monitor and exit the contract?",
+        "金融機構如何評估、監督及終止此契約？"
+      ],
+      "limit": "Confirm the critical or important function classification."
+    },
+    {
+      "id": "eu-dora-risk",
+      "name": "DORA risk RTS",
+      "title": "ICT risk management and simplified frameworks",
+      "issuer": "European Commission",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Delegated Regulation (EU) 2024/1774",
+      "domain": "cybersecurity-ot",
+      "url": "https://publications.europa.eu/resource/cellar/dc25b21e-328d-11ef-a61b-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Titles II–III",
+      "question": [
+        "Which ICT security controls must the entity document under the selected framework?",
+        "依所選架構，該機構須記錄哪些資訊安全控制措施？"
+      ],
+      "limit": "Distinguish ordinary and simplified frameworks before assessing controls."
+    },
+    {
+      "id": "eu-cra",
+      "name": "Cyber Resilience Act",
+      "title": "Cybersecurity for products with digital elements",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2024/2847",
+      "domain": "software-hardware-supply-chain",
+      "url": "https://publications.europa.eu/resource/cellar/21b7d4eb-a6e2-11ef-85f0-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 13–14, 71 and Annex I",
+      "question": [
+        "What support, documentation and reporting evidence covers this product version?",
+        "哪些支援、文件及通報佐證涵蓋本產品版本？"
+      ],
+      "limit": "Verify product exclusions, economic operator and phased application. Separate reporting and manufacturer obligations.",
+      "checks": [
+        {
+          "id": "risk-file",
+          "question": [
+            "Has the manufacturer documented cybersecurity risks for this product?",
+            "製造商是否已記錄該產品的資安風險？"
+          ],
+          "need": [
+            "Identify the risk assessment covering the intended use and configuration.",
+            "提供涵蓋預定用途及組態的風險評估。"
+          ],
+          "locator": "Art. 13(2)–(4)"
+        },
+        {
+          "id": "inventory",
+          "question": [
+            "Does a machine-readable software bill of materials identify at least the top-level dependencies?",
+            "機器可讀的軟體物料清單是否至少標示頂層相依項目？"
+          ],
+          "need": [
+            "Obtain the version-bound SBOM in a commonly used machine-readable format.",
+            "取得與該版本相符且採常用機器可讀格式的軟體物料清單。"
+          ],
+          "locator": "Annex I, Part II, point 1"
+        }
+      ]
+    },
+    {
+      "id": "eu-cybersecurity-act",
+      "name": "Cybersecurity Act",
+      "title": "European cybersecurity certification framework",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2019/881",
+      "domain": "cybersecurity-ot",
+      "url": "https://publications.europa.eu/resource/cellar/35e93bb4-8905-11e9-9369-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 49, 52, 56",
+      "question": [
+        "Which scheme and assurance level cover the evaluated configuration?",
+        "受評組態屬於哪個驗證方案及保證等級？"
+      ],
+      "limit": "Confirm scheme scope and whether certification has been made mandatory elsewhere."
+    },
+    {
+      "id": "eu-cer",
+      "name": "CER Directive",
+      "title": "Resilience of critical entities",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive (EU) 2022/2557",
+      "domain": "continuity-commercial-viability",
+      "url": "https://publications.europa.eu/resource/cellar/c4d36f49-85bc-11ed-9887-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 6, 12–15",
+      "question": [
+        "Has a designated critical entity assessed risks to delivery of its essential service?",
+        "獲指定的關鍵實體是否評估其基本服務的交付風險？"
+      ],
+      "limit": "Verify national designation, sector exceptions, transposition and timing."
+    },
+    {
+      "id": "eu-chips",
+      "name": "European Chips Act",
+      "title": "Framework for strengthening the semiconductor ecosystem",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2023/1781",
+      "domain": "software-hardware-supply-chain",
+      "url": "https://publications.europa.eu/resource/cellar/05b5a9f7-55bf-11ee-9220-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Chapters III–IV",
+      "question": [
+        "Is this facility seeking recognition or subject to a crisis-stage request?",
+        "此設施正申請認可，或收到危機階段的要求？"
+      ],
+      "limit": "Distinguish voluntary recognition, monitoring requests and activated crisis powers."
+    },
+    {
+      "id": "eu-accounting-directive",
+      "name": "Accounting Directive",
+      "title": "Annual and consolidated financial statements",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive 2013/34/EU",
+      "domain": "financial-accounting",
+      "url": "https://publications.europa.eu/resource/cellar/aef88894-e08d-11e2-9165-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 3–6, 9, 22–24",
+      "question": [
+        "Which size class, consolidation perimeter and national filing regime cover this undertaking?",
+        "此企業適用哪個規模級距、合併範圍及當地申報制度？"
+      ],
+      "limit": "Use the amended text and domestic law for thresholds, exemptions and applicable reporting basis."
+    },
+    {
+      "id": "eu-csrd",
+      "name": "CSRD",
+      "title": "Corporate sustainability reporting",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive (EU) 2022/2464",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/59e70288-7ce5-11ed-9887-01aa75ed71a1.0006.02/DOC_1",
+      "locator": "Arts. 1, 3, 5",
+      "question": [
+        "Which undertaking or group must include sustainability information for the selected financial year?",
+        "選定會計年度中，哪個企業或集團須納入永續資訊？"
+      ],
+      "limit": "Read with Directives (EU) 2025/794 and 2026/470, reporting-year transitions, consolidated exemptions and national implementation."
+    },
+    {
+      "id": "eu-csddd",
+      "name": "CSDDD / CS3D",
+      "title": "Corporate sustainability due diligence",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive (EU) 2024/1760",
+      "domain": "labor-human-rights",
+      "url": "https://publications.europa.eu/resource/cellar/a416fd73-3a66-11ef-a1cb-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 2, 7–16, 37",
+      "question": [
+        "Which actual or potential impacts in the chain of activities require prioritisation?",
+        "活動鏈中有哪些實際或潛在衝擊須優先處理？"
+      ],
+      "limit": "The original text has been amended. Verify 2025/794 and 2026/470, implementation and dates before selecting controls."
+    },
+    {
+      "id": "eu-stop-clock",
+      "name": "Stop-the-clock Directive",
+      "title": "Reporting and due diligence timetable amendments",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive (EU) 2025/794",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/8a789948-1a5f-11f0-b1a3-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 1–3",
+      "question": [
+        "Which earlier reporting or due diligence dates moved for this cohort?",
+        "該類企業的申報或盡職調查日期有哪些變動？"
+      ],
+      "limit": "A timetable amendment cannot establish current scope. Recheck 2026/470 and national measures."
+    },
+    {
+      "id": "eu-omnibus",
+      "name": "Omnibus I Directive",
+      "title": "Amendments to reporting, assurance and corporate due diligence",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive (EU) 2026/470",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/2f337274-12b4-11f1-8870-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 1–5",
+      "question": [
+        "Which revised perimeter and transposition dates matter for this business?",
+        "哪些修正後的適用範圍與國內法轉置期限影響本企業？"
+      ],
+      "limit": "Article 5 distinguishes the 19 March 2027 and 26 July 2028 transposition deadlines. Verify the operative national provision and application period independently."
+    },
+    {
+      "id": "eu-esrs-quick-fix",
+      "name": "ESRS phase-in amendment",
+      "title": "Postponement of selected ESRS disclosure requirements",
+      "issuer": "European Commission",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Delegated Regulation (EU) 2025/1416",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/deecb409-bdda-11f0-bfd0-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Art. 1 and Annex",
+      "question": [
+        "Does this reporting cohort qualify for transitional relief on the specific disclosure?",
+        "這類申報企業的特定揭露項目是否適用過渡減免？"
+      ],
+      "limit": "Check the financial year, undertaking category and each amended provision."
+    },
+    {
+      "id": "eu-esrs-1",
+      "name": "ESRS 1",
+      "title": "General requirements",
+      "issuer": "European Commission",
+      "kind": "standard",
+      "region": "EU",
+      "edition": "Delegated Regulation (EU) 2023/2772, Annex I",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/98029000-a070-11ee-b164-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Annex I, ESRS 1, Chapter 3",
+      "question": [
+        "How were impact and financial materiality assessed across operations and the value chain?",
+        "如何評估營運與價值鏈中的衝擊重大性及財務重大性？"
+      ],
+      "limit": "Original ESRS set. Verify CSRD scope, the reporting year, applicable amendments and phase-ins. Apply the disclosure-specific materiality rules.",
+      "checks": [
+        {
+          "id": "impact",
+          "question": [
+            "Does the materiality assessment cover actual and potential impacts on people or the environment?",
+            "重大性評估是否涵蓋對人或環境的實際及潛在衝擊？"
+          ],
+          "need": [
+            "Provide the impact assessment with its affected stakeholders and time horizons.",
+            "提供衝擊評估、受影響的利害關係人及時間範圍。"
+          ],
+          "locator": "Annex I, ESRS 1 §3.4"
+        },
+        {
+          "id": "financial",
+          "question": [
+            "Has the assessment separately considered financial materiality?",
+            "是否另行評估財務重大性？"
+          ],
+          "need": [
+            "Identify the financial risks and opportunities analysis for the reporting boundary.",
+            "提供該申報範圍的財務風險與機會分析。"
+          ],
+          "locator": "Annex I, ESRS 1 §3.5"
+        }
+      ]
+    },
+    {
+      "id": "eu-esrs-2",
+      "name": "ESRS 2",
+      "title": "General disclosures",
+      "issuer": "European Commission",
+      "kind": "standard",
+      "region": "EU",
+      "edition": "Delegated Regulation (EU) 2023/2772, Annex I",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/98029000-a070-11ee-b164-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Annex I, ESRS 2, BP-1, GOV-1, IRO-1",
+      "question": [
+        "Where are reporting boundaries, oversight roles and the materiality process explained?",
+        "何處說明申報邊界、監督責任與重大性判斷流程？"
+      ],
+      "limit": "Original ESRS set. Verify CSRD scope, the reporting year, applicable amendments and phase-ins. Apply the disclosure-specific materiality rules."
+    },
+    {
+      "id": "eu-esrs-e1",
+      "name": "ESRS E1",
+      "title": "Climate change",
+      "issuer": "European Commission",
+      "kind": "standard",
+      "region": "EU",
+      "edition": "Delegated Regulation (EU) 2023/2772, Annex I",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/98029000-a070-11ee-b164-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Annex I, ESRS E1, E1-1, E1-5, E1-6",
+      "question": [
+        "Can the energy ledger and gross emissions inventory be reconciled to the reporting perimeter?",
+        "能源帳與溫室氣體排放總量盤查能否與報告邊界核對？"
+      ],
+      "limit": "Original ESRS set. Verify CSRD scope, the reporting year, applicable amendments and phase-ins. Apply the disclosure-specific materiality rules.",
+      "checks": [
+        {
+          "id": "gross-scope-1",
+          "question": [
+            "Can the gross Scope 1 amount be traced to the reporting inventory?",
+            "範疇一排放總量能否追溯至報告盤查清冊？"
+          ],
+          "need": [
+            "Reconcile the stated tonnes of CO₂e to the period and reporting perimeter.",
+            "依期間及報告範圍核對所列公噸二氧化碳當量。"
+          ],
+          "locator": "Annex I, ESRS E1-6, paras. 44(a), 48"
+        },
+        {
+          "id": "scope-2-method",
+          "question": [
+            "Does the Scope 2 disclosure distinguish location-based from market-based emissions?",
+            "範疇二揭露是否區分地點基礎與市場基礎排放量？"
+          ],
+          "need": [
+            "Provide the two calculation records for the same perimeter.",
+            "提供同一邊界下兩種方法的計算紀錄。"
+          ],
+          "locator": "Annex I, ESRS E1-6, para. 49"
+        }
+      ]
+    },
+    {
+      "id": "eu-esrs-e2",
+      "name": "ESRS E2",
+      "title": "Pollution",
+      "issuer": "European Commission",
+      "kind": "standard",
+      "region": "EU",
+      "edition": "Delegated Regulation (EU) 2023/2772, Annex I",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/98029000-a070-11ee-b164-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Annex I, ESRS E2, E2-4, E2-5",
+      "question": [
+        "Which facility releases and substances of concern enter the disclosure?",
+        "哪些設施排放及受關切物質應列入揭露？"
+      ],
+      "limit": "Original ESRS set. Verify CSRD scope, the reporting year, applicable amendments and phase-ins. Apply the disclosure-specific materiality rules."
+    },
+    {
+      "id": "eu-esrs-e3",
+      "name": "ESRS E3",
+      "title": "Water and marine resources",
+      "issuer": "European Commission",
+      "kind": "standard",
+      "region": "EU",
+      "edition": "Delegated Regulation (EU) 2023/2772, Annex I",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/98029000-a070-11ee-b164-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Annex I, ESRS E3, E3-4",
+      "question": [
+        "How does measured water consumption relate to operations in areas at water risk?",
+        "用水量量測結果與位於水資源風險地區的營運有何關聯？"
+      ],
+      "limit": "Original ESRS set. Verify CSRD scope, the reporting year, applicable amendments and phase-ins. Apply the disclosure-specific materiality rules."
+    },
+    {
+      "id": "eu-esrs-e4",
+      "name": "ESRS E4",
+      "title": "Biodiversity and ecosystems",
+      "issuer": "European Commission",
+      "kind": "standard",
+      "region": "EU",
+      "edition": "Delegated Regulation (EU) 2023/2772, Annex I",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/98029000-a070-11ee-b164-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Annex I, ESRS E4, E4-5",
+      "question": [
+        "Which sites and habitat changes support the biodiversity impact metrics?",
+        "哪些場址與棲地變化資料支持生物多樣性衝擊指標？"
+      ],
+      "limit": "Original ESRS set. Verify CSRD scope, the reporting year, applicable amendments and phase-ins. Apply the disclosure-specific materiality rules."
+    },
+    {
+      "id": "eu-esrs-e5",
+      "name": "ESRS E5",
+      "title": "Resource use and circular economy",
+      "issuer": "European Commission",
+      "kind": "standard",
+      "region": "EU",
+      "edition": "Delegated Regulation (EU) 2023/2772, Annex I",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/98029000-a070-11ee-b164-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Annex I, ESRS E5, E5-4, E5-5",
+      "question": [
+        "Can material inflows, products and waste be reconciled without double counting?",
+        "材料流入、產品與廢棄物能否勾稽並排除重複計算？"
+      ],
+      "limit": "Original ESRS set. Verify CSRD scope, the reporting year, applicable amendments and phase-ins. Apply the disclosure-specific materiality rules."
+    },
+    {
+      "id": "eu-esrs-s1",
+      "name": "ESRS S1",
+      "title": "Own workforce",
+      "issuer": "European Commission",
+      "kind": "standard",
+      "region": "EU",
+      "edition": "Delegated Regulation (EU) 2023/2772, Annex I",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/98029000-a070-11ee-b164-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Annex I, ESRS S1, S1-14",
+      "question": [
+        "Which workforce boundary supports reported occupational health and safety measures?",
+        "職業安全衛生指標採用哪個員工範圍？"
+      ],
+      "limit": "Original ESRS set. Verify CSRD scope, the reporting year, applicable amendments and phase-ins. Apply the disclosure-specific materiality rules."
+    },
+    {
+      "id": "eu-esrs-s2",
+      "name": "ESRS S2",
+      "title": "Workers in the value chain",
+      "issuer": "European Commission",
+      "kind": "standard",
+      "region": "EU",
+      "edition": "Delegated Regulation (EU) 2023/2772, Annex I",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/98029000-a070-11ee-b164-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Annex I, ESRS S2, S2-2, S2-3",
+      "question": [
+        "How can value-chain workers raise concerns and obtain remediation?",
+        "價值鏈工作者如何反映疑慮並取得補救？"
+      ],
+      "limit": "Original ESRS set. Verify CSRD scope, the reporting year, applicable amendments and phase-ins. Apply the disclosure-specific materiality rules."
+    },
+    {
+      "id": "eu-esrs-s3",
+      "name": "ESRS S3",
+      "title": "Affected communities",
+      "issuer": "European Commission",
+      "kind": "standard",
+      "region": "EU",
+      "edition": "Delegated Regulation (EU) 2023/2772, Annex I",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/98029000-a070-11ee-b164-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Annex I, ESRS S3, S3-2, S3-3",
+      "question": [
+        "Are affected communities heard in decisions about site impacts?",
+        "涉及場址衝擊的決策如何納入受影響社區意見？"
+      ],
+      "limit": "Original ESRS set. Verify CSRD scope, the reporting year, applicable amendments and phase-ins. Apply the disclosure-specific materiality rules."
+    },
+    {
+      "id": "eu-esrs-s4",
+      "name": "ESRS S4",
+      "title": "Consumers and end-users",
+      "issuer": "European Commission",
+      "kind": "standard",
+      "region": "EU",
+      "edition": "Delegated Regulation (EU) 2023/2772, Annex I",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/98029000-a070-11ee-b164-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Annex I, ESRS S4, S4-2, S4-3",
+      "question": [
+        "How can consumers raise safety or privacy concerns about this service?",
+        "消費者如何反映此服務的安全或隱私疑慮？"
+      ],
+      "limit": "Original ESRS set. Verify CSRD scope, the reporting year, applicable amendments and phase-ins. Apply the disclosure-specific materiality rules."
+    },
+    {
+      "id": "eu-esrs-g1",
+      "name": "ESRS G1",
+      "title": "Business conduct",
+      "issuer": "European Commission",
+      "kind": "standard",
+      "region": "EU",
+      "edition": "Delegated Regulation (EU) 2023/2772, Annex I",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/98029000-a070-11ee-b164-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Annex I, ESRS G1, G1-3, G1-6",
+      "question": [
+        "Which anti-corruption controls and payment practices can the enterprise substantiate?",
+        "企業能提供哪些防貪控制與付款實務的佐證？"
+      ],
+      "limit": "Original ESRS set. Verify CSRD scope, the reporting year, applicable amendments and phase-ins. Apply the disclosure-specific materiality rules."
+    },
+    {
+      "id": "eu-taxonomy",
+      "name": "EU Taxonomy",
+      "title": "Framework to facilitate sustainable investment",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2020/852",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/e5ba36a8-b454-11ea-bb7a-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 3, 8–18",
+      "question": [
+        "Which economic activity qualifies for inclusion in the aligned share?",
+        "哪些經濟活動可列入符合歐盟永續分類標準的比率？"
+      ],
+      "limit": "Assess a specific activity under applicable delegated criteria. An eligible activity still needs evidence of alignment.",
+      "checks": [
+        {
+          "id": "contribution",
+          "question": [
+            "Does the activity make a substantial contribution to at least one environmental objective?",
+            "該活動是否對至少一項環境目標作出重大貢獻？"
+          ],
+          "need": [
+            "Identify the objective and document the contribution at activity level.",
+            "指明環境目標，提供該活動的貢獻佐證。"
+          ],
+          "locator": "Art. 3(a), Arts. 9–16"
+        },
+        {
+          "id": "dnsh",
+          "question": [
+            "Has the activity passed the applicable do-no-significant-harm criteria?",
+            "該活動是否符合適用的不造成重大損害標準？"
+          ],
+          "need": [
+            "Supply an objective-by-objective assessment, accounting for life-cycle effects.",
+            "提供各環境目標的評估及生命週期影響。"
+          ],
+          "locator": "Art. 3(b), Art. 17"
+        },
+        {
+          "id": "minimum-safeguards",
+          "question": [
+            "Do the undertaking’s procedures establish the minimum safeguards for this activity?",
+            "企業程序是否確保該活動符合最低保障要求？"
+          ],
+          "need": [
+            "Identify the due diligence procedures and evidence of their application.",
+            "指出盡職調查程序及其執行佐證。"
+          ],
+          "locator": "Art. 3(c), Art. 18"
+        },
+        {
+          "id": "screening",
+          "question": [
+            "Does the activity meet the applicable technical screening criteria?",
+            "該活動是否達成適用的技術篩選標準？"
+          ],
+          "need": [
+            "Match the underlying measures to the criteria for the activity and year.",
+            "按活動與年度逐項核對量測資料及技術標準。"
+          ],
+          "locator": "Art. 3(d)"
+        }
+      ]
+    },
+    {
+      "id": "eu-taxonomy-disclosure",
+      "name": "Taxonomy disclosures",
+      "title": "Reporting under Article 8 of the Taxonomy Regulation",
+      "issuer": "European Commission",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Delegated Regulation (EU) 2021/2178",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/b9a46efd-598b-11ec-91ac-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Art. 2 and Annexes I–II",
+      "question": [
+        "For a non-financial undertaking, can turnover, CapEx and OpEx indicators be reconciled to the accounts?",
+        "非金融企業的營業額、資本支出與營業支出指標能否與帳目勾稽？"
+      ],
+      "limit": "Use the applicable templates and amendments including 2026/73. Financial undertakings have different indicators."
+    },
+    {
+      "id": "eu-taxonomy-climate",
+      "name": "Climate Delegated Act",
+      "title": "Climate mitigation and adaptation screening criteria",
+      "issuer": "European Commission",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Delegated Regulation (EU) 2021/2139",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/fb7cb8f7-58c1-11ec-91ac-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 1–2, Annexes I–II",
+      "question": [
+        "What technical thresholds apply to the proposed activity under each climate objective?",
+        "就各項氣候目標而言，擬議活動適用哪些技術門檻？"
+      ],
+      "limit": "Use the relevant activity description and amended criteria for the reporting period."
+    },
+    {
+      "id": "eu-taxonomy-environment",
+      "name": "Environmental Delegated Act",
+      "title": "Water, circular economy, pollution and biodiversity screening criteria",
+      "issuer": "European Commission",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Delegated Regulation (EU) 2023/2486",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/2a54edd1-880f-11ee-99ba-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 1–4, Annexes I–IV",
+      "question": [
+        "Which non-climate objective and activity criteria support this environmental investment claim?",
+        "哪項非氣候環境目標及活動標準支持此環境投資主張？"
+      ],
+      "limit": "Check amendments and cross-objective safeguards, including 2026/73."
+    },
+    {
+      "id": "eu-taxonomy-update",
+      "name": "Taxonomy simplification",
+      "title": "Changes to disclosures and selected technical screening criteria",
+      "issuer": "European Commission",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Delegated Regulation (EU) 2026/73",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/787ec8bf-ec32-11f0-8d3c-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 1–4",
+      "question": [
+        "Which simplified template or revised screening test applies in this financial year?",
+        "本會計年度適用何種簡化報表或修訂後的篩選標準？"
+      ],
+      "limit": "Read with 2021/2178, 2021/2139 and 2023/2486. Check the reporting period and transitional options."
+    },
+    {
+      "id": "eu-sfdr",
+      "name": "SFDR",
+      "title": "Sustainability-related disclosures in the financial services sector",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2019/2088",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/4f50e277-1a53-11ea-8c1f-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 4, 6, 8–9",
+      "question": [
+        "How does the product disclosure substantiate its sustainability commitments before sale?",
+        "金融商品銷售前的揭露如何佐證其永續承諾？"
+      ],
+      "limit": "Distinguish entity-level duties and product disclosures. Articles 8 and 9 do not provide a quality rating."
+    },
+    {
+      "id": "eu-sfdr-rts",
+      "name": "SFDR RTS",
+      "title": "Sustainability disclosure content and presentation",
+      "issuer": "European Commission",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Delegated Regulation (EU) 2022/1288",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/488221b0-0bb4-11ed-b11c-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Annexes I–V",
+      "question": [
+        "Do pre-contractual and periodic disclosures use consistent indicators and boundaries?",
+        "締約前及定期揭露是否使用一致的指標與邊界？"
+      ],
+      "limit": "Choose the applicable product template and check later amendments."
+    },
+    {
+      "id": "eu-green-bonds",
+      "name": "EuGB",
+      "title": "European green bonds",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2023/2631",
+      "domain": "financial-accounting",
+      "url": "https://publications.europa.eu/resource/cellar/f5110505-8f21-11ee-8aa6-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 4, 10–11",
+      "question": [
+        "Can the issuer trace proceeds to allocations and external review records?",
+        "發行人能否將募集款項追溯至資金配置及外部審查紀錄？"
+      ],
+      "limit": "Check use of the European Green Bond designation and the specific allocation route."
+    },
+    {
+      "id": "eu-esef",
+      "name": "ESEF",
+      "title": "European Single Electronic Format for annual financial reports",
+      "issuer": "European Commission",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Delegated Regulation (EU) 2018/815",
+      "domain": "financial-accounting",
+      "url": "https://publications.europa.eu/resource/cellar/bc77a477-81d7-11e9-9f05-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 3–4, 6 and Annexes II–IV",
+      "question": [
+        "Does the annual report preserve Inline XBRL contexts for tagged IFRS consolidated figures?",
+        "年報是否保留合併 IFRS 數據的 Inline XBRL 標記脈絡？"
+      ],
+      "limit": "Original instrument. Match the applicable taxonomy to the reporting year. A valid tag does not establish the accuracy of a reported amount.",
+      "checks": [
+        {
+          "id": "xhtml",
+          "question": [
+            "Is the entire annual financial report in XHTML?",
+            "整份年度財務報告是否為 XHTML 格式？"
+          ],
+          "need": [
+            "Supply the annual report package and format validation record.",
+            "提供年度財務報告套件及格式驗證紀錄。"
+          ],
+          "locator": "Art. 3"
+        },
+        {
+          "id": "inline",
+          "question": [
+            "Do the IFRS consolidated statements use Inline XBRL for their required markups?",
+            "依 IFRS 編製的合併報表是否以 Inline XBRL 製作必要標記？"
+          ],
+          "need": [
+            "Provide the filing instance and its taxonomy-specific validation report.",
+            "提供申報實例及對應分類標準的驗證報告。"
+          ],
+          "locator": "Arts. 4(1), 6 and Annex III"
+        }
+      ]
+    },
+    {
+      "id": "eu-cbam",
+      "name": "CBAM",
+      "title": "Carbon Border Adjustment Mechanism",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2023/956",
+      "domain": "trade-export-sanctions",
+      "url": "https://publications.europa.eu/resource/cellar/e5587bf5-f383-11ed-a05c-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 2, 6–8 and Annexes I, IV",
+      "question": [
+        "Which imported goods and installation emissions belong in the declaration?",
+        "哪些進口貨物與生產設施排放量應列入申報？"
+      ],
+      "limit": "Original framework. Apply 2025/2083 and implementing measures before deciding scope, threshold, method or deadlines.",
+      "checks": [
+        {
+          "id": "goods",
+          "question": [
+            "Is the declared goods classification supported for the import?",
+            "該批進口貨物的申報分類是否有依據？"
+          ],
+          "need": [
+            "Link the customs entry and technical description to the applicable CN code.",
+            "以報關單及技術說明核對適用的歐盟綜合分類代碼。"
+          ],
+          "locator": "Art. 2 and Annex I"
+        },
+        {
+          "id": "calculation",
+          "question": [
+            "Can the declared embedded emissions be reproduced under the selected method?",
+            "能否依選定方法重算申報的內含排放量？"
+          ],
+          "need": [
+            "Provide quantities, production route and the permitted actual or default calculation inputs.",
+            "提供數量、生產途徑與可採用的實際值或預設計算值。"
+          ],
+          "locator": "Art. 7 and Annex IV"
+        }
+      ]
+    },
+    {
+      "id": "eu-cbam-amendment",
+      "name": "CBAM simplification",
+      "title": "Changes to scope, calculation and reporting under CBAM",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2025/2083",
+      "domain": "trade-export-sanctions",
+      "url": "https://publications.europa.eu/resource/cellar/9e9e9b38-aaf1-11f0-89c6-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Art. 1 and Annex",
+      "question": [
+        "How does the annual mass threshold apply to this importer’s combined shipments?",
+        "此進口商全年合計進口量如何適用重量門檻？"
+      ],
+      "limit": "Check exclusions including electricity and hydrogen, relevant year and current threshold before claiming an exemption."
+    },
+    {
+      "id": "eu-eudr",
+      "name": "EUDR",
+      "title": "Deforestation-free commodities and products",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2023/1115",
+      "domain": "trade-export-sanctions",
+      "url": "https://publications.europa.eu/resource/cellar/d80446fe-0660-11ee-b12e-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 3, 9–11 and Annex I",
+      "question": [
+        "Can the operator trace each covered lot to the production plots and assess deforestation risk?",
+        "業者能否將受規範批次追溯至生產地塊並評估毀林風險？"
+      ],
+      "limit": "Base instrument. Check 2025/2650, product classification, role, origin, risk category and application date."
+    },
+    {
+      "id": "eu-eudr-amendment",
+      "name": "EUDR amendment",
+      "title": "Operator and trader duties and application dates",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2025/2650",
+      "domain": "trade-export-sanctions",
+      "url": "https://publications.europa.eu/resource/cellar/ce5c480c-dfa4-11f0-8439-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Art. 1",
+      "question": [
+        "Which party must file a statement for this product, and from when?",
+        "此產品由何方自何時起負責提交聲明？"
+      ],
+      "limit": "Article 38 as amended sets 30 December 2026 for the specified provisions, or 30 June 2027 for certain qualifying operators. Check the timber exception, revised roles and product annex."
+    },
+    {
+      "id": "eu-ets",
+      "name": "EU ETS",
+      "title": "Greenhouse gas emission allowance trading",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive 2003/87/EC",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/518d47fe-bb29-4eac-a25e-42d0499f4e19.0004.05/DOC_1",
+      "locator": "Arts. 4, 6, 12 and Annex I",
+      "question": [
+        "Does the installation have the permit and allowance records for its covered emissions?",
+        "該設施是否備有受管制排放的許可及配額紀錄？"
+      ],
+      "limit": "Founding text only. Review amended scope, sector-specific rules and national implementation."
+    },
+    {
+      "id": "eu-ets-reform",
+      "name": "EU ETS reform",
+      "title": "Changes to emissions trading including maritime transport",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive (EU) 2023/959",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/7477bc6a-f384-11ed-a05c-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Art. 1",
+      "question": [
+        "Which vessel voyages and emissions enter the operator’s phased surrender obligation?",
+        "營運人分階段繳回配額的義務涵蓋哪些航次與排放？"
+      ],
+      "limit": "Check ship type, ports, reporting year and exemptions alongside the amended ETS and MRV rules."
+    },
+    {
+      "id": "eu-red",
+      "name": "RED II",
+      "title": "Promotion of energy from renewable sources",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive (EU) 2018/2001",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/7aa60dea-04e7-11e9-adde-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 19, 29",
+      "question": [
+        "Can the purchaser reconcile claimed renewable supply with the relevant guarantees of origin?",
+        "採購方能否以相應的能源來源保證核對再生能源供應主張？"
+      ],
+      "limit": "Check national rules and amendments. A guarantee of origin alone does not establish a buyer-specific procurement claim."
+    },
+    {
+      "id": "eu-red-iii",
+      "name": "RED III",
+      "title": "Renewable energy directive amendments",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive (EU) 2023/2413",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/dc3cfdf8-778e-11ee-99ba-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Art. 1",
+      "question": [
+        "How do amended renewable energy provisions affect this industrial energy plan?",
+        "修訂後的再生能源規定如何影響此工業能源計畫？"
+      ],
+      "limit": "Distinguish Member State targets from duties imposed on individual operators through national measures."
+    },
+    {
+      "id": "eu-eed",
+      "name": "EED",
+      "title": "Energy Efficiency Directive",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive (EU) 2023/1791",
+      "domain": "facilities-local-operations",
+      "url": "https://publications.europa.eu/resource/cellar/0e432499-5752-11ee-9220-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 11–12 and Annex VII",
+      "question": [
+        "Does the site need an energy audit, an energy management system or data centre reporting?",
+        "此場址是否須辦理能源稽核、建置能源管理系統或申報資料中心資訊？"
+      ],
+      "limit": "Separate enterprise consumption thresholds from data centre power thresholds. Check local transposition and exceptions."
+    },
+    {
+      "id": "eu-fueleu",
+      "name": "FuelEU Maritime",
+      "title": "Renewable and low-carbon fuels in maritime transport",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2023/1805",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/c9a4756f-58e4-11ee-9220-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 4, 8 and Annex I",
+      "question": [
+        "Can the shipping company reconstruct onboard energy intensity from the monitoring plan?",
+        "航商能否依監測計畫重算船上用能的溫室氣體排放強度？"
+      ],
+      "limit": "Check vessel coverage, voyage allocation and applicable year. A cargo footprint has a different boundary."
+    },
+    {
+      "id": "eu-refueleu",
+      "name": "ReFuelEU Aviation",
+      "title": "Sustainable air transport",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2023/2405",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/23d2f354-778f-11ee-99ba-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 4, 8, 15 and Annex I",
+      "question": [
+        "What supply records support the sustainable aviation fuel share for covered airports?",
+        "哪些供應紀錄支持受規範機場的永續航空燃油占比？"
+      ],
+      "limit": "Separate fuel supplier and aircraft operator duties. Check the period and available flexibility."
+    },
+    {
+      "id": "eu-maritime-mrv",
+      "name": "Maritime MRV",
+      "title": "Monitoring, reporting and verification of emissions from maritime transport",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2015/757",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/c895b0b3-fdf7-11e4-a4c8-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 6, 11, 13",
+      "question": [
+        "Can the ship’s emissions report be traced to its monitoring plan and verification record?",
+        "船舶排放報告能否追溯至監測計畫及查證紀錄？"
+      ],
+      "limit": "Check amended greenhouse gas scope, ship types and voyage boundaries for the period."
+    },
+    {
+      "id": "eu-ied",
+      "name": "IED",
+      "title": "Industrial emissions",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive 2010/75/EU",
+      "domain": "facilities-local-operations",
+      "url": "https://publications.europa.eu/resource/cellar/c7191b72-4e07-4712-86d6-d3ae5e4f0082.0012.02/DOC_1",
+      "locator": "Arts. 14, 21",
+      "question": [
+        "Does the changed process remain covered by the installation’s permit conditions?",
+        "製程變更後是否仍符合該設施許可條件？"
+      ],
+      "limit": "Use the actual site permit, relevant best available techniques and national implementation including amendments."
+    },
+    {
+      "id": "eu-ied-update",
+      "name": "IED revision",
+      "title": "Amendments to industrial emissions controls",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive (EU) 2024/1785",
+      "domain": "facilities-local-operations",
+      "url": "https://publications.europa.eu/resource/cellar/830ebb2d-4242-11ef-865a-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Art. 1",
+      "question": [
+        "Which updated permit conditions and environmental management obligations affect this installation?",
+        "修訂後哪些許可條件及環境管理義務影響此設施？"
+      ],
+      "limit": "Check national transposition and transitional rules for the installation category."
+    },
+    {
+      "id": "eu-epbd",
+      "name": "EPBD",
+      "title": "Energy performance of buildings",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive (EU) 2024/1275",
+      "domain": "facilities-local-operations",
+      "url": "https://publications.europa.eu/resource/cellar/2b15980c-0cd4-11ef-a251-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 9, 19",
+      "question": [
+        "What building performance certificate and renovation milestones apply to this non-residential asset?",
+        "此非住宅資產適用何種建築能效證書及整修時程？"
+      ],
+      "limit": "Use the Member State’s building stock thresholds, implementation and exemptions."
+    },
+    {
+      "id": "eu-f-gas",
+      "name": "F-gases",
+      "title": "Fluorinated greenhouse gases",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2024/573",
+      "domain": "facilities-local-operations",
+      "url": "https://publications.europa.eu/resource/cellar/996afe20-cf90-11ee-b9d9-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 4–5, 7",
+      "question": [
+        "Which refrigerant charges trigger leak checks and equipment records?",
+        "哪些冷媒充填量會觸發洩漏檢查及設備紀錄要求？"
+      ],
+      "limit": "Check equipment type, substance, units, containment and any exemption before setting the frequency."
+    },
+    {
+      "id": "eu-water-reuse",
+      "name": "Water reuse",
+      "title": "Minimum requirements for water reuse in agricultural irrigation",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2020/741",
+      "domain": "facilities-local-operations",
+      "url": "https://publications.europa.eu/resource/cellar/2415036f-a6f0-11ea-bb7a-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 4–6 and Annexes I–II",
+      "question": [
+        "Do the permit, water quality class and risk plan cover this reclaimed water use?",
+        "該再生水用途是否在許可、水質分級及風險管理計畫範圍內？"
+      ],
+      "limit": "Agricultural irrigation scope. Do not infer industrial water authorisation from this instrument."
+    },
+    {
+      "id": "eu-consumer-transition",
+      "name": "Empowering consumers",
+      "title": "Consumer protection in the green transition",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive (EU) 2024/825",
+      "domain": "contracts-ip-competition",
+      "url": "https://publications.europa.eu/resource/cellar/1391c6b2-db63-11ee-b9d9-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 1–2",
+      "question": [
+        "Can the proposed environmental claim or sustainability label be used in this consumer offer?",
+        "此消費者要約可否使用擬議的環境宣稱或永續標章？"
+      ],
+      "limit": "Check national measures and the exact claim type. Some practices are prohibited even where quantitative data exist."
+    },
+    {
+      "id": "eu-batteries",
+      "name": "Batteries Regulation",
+      "title": "Batteries and waste batteries",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2023/1542",
+      "domain": "materials-circularity",
+      "url": "https://publications.europa.eu/resource/cellar/d0065c31-2ce3-11ee-95a2-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 7, 47–53, 77 and Annex XIII",
+      "question": [
+        "Which battery category and production records determine passport and carbon footprint requirements?",
+        "哪種電池分類與生產紀錄決定護照及碳足跡要求？"
+      ],
+      "limit": "Passport checks apply from 18 February 2027 to LMT batteries, industrial batteries above 2 kWh and EV batteries. Check separate carbon footprint phases and 2025/1561 for due diligence.",
+      "checks": [
+        {
+          "id": "passport",
+          "question": [
+            "Does the passport contain the required individual battery information?",
+            "電池護照是否含有必要的個別電池資料？"
+          ],
+          "need": [
+            "Map the individual battery record to Annex XIII, distinguishing model-level data.",
+            "逐項對照附件十三，區別個別電池與型號層級資料。"
+          ],
+          "locator": "Art. 77(2) and Annex XIII"
+        },
+        {
+          "id": "identifier",
+          "question": [
+            "Does the QR code link to the unique identifier assigned to this battery?",
+            "二維碼是否連結至這顆電池的唯一識別碼？"
+          ],
+          "need": [
+            "Provide a trace from the physical marking to the assigned identifier.",
+            "提供由實體標記追溯至指定識別碼的紀錄。"
+          ],
+          "locator": "Art. 77(3)"
+        }
+      ]
+    },
+    {
+      "id": "eu-batteries-date",
+      "name": "Battery due diligence amendment",
+      "title": "Change to the application date for battery due diligence",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2025/1561",
+      "domain": "materials-circularity",
+      "url": "https://publications.europa.eu/resource/cellar/fe1163e4-6cdd-11f0-bf4e-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Art. 1",
+      "question": [
+        "Does the supplier review plan account for the amended due diligence date?",
+        "供應商審查計畫是否納入修訂後的盡職調查適用日期？"
+      ],
+      "limit": "Article 48(1) changes to 18 August 2027. The passport timetable is separate."
+    },
+    {
+      "id": "eu-espr",
+      "name": "ESPR",
+      "title": "Ecodesign for Sustainable Products Regulation",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2024/1781",
+      "domain": "materials-circularity",
+      "url": "https://publications.europa.eu/resource/cellar/66b9f8da-34ea-11ef-b441-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 4, 9–11",
+      "question": [
+        "Which product-specific delegated act sets passport data, identifiers and access rights?",
+        "哪項產品別授權法規規範護照資料、識別碼與存取權？"
+      ],
+      "limit": "This is a framework. Confirm the product measure and application date before requesting a passport."
+    },
+    {
+      "id": "eu-ppwr",
+      "name": "PPWR",
+      "title": "Packaging and Packaging Waste Regulation",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2025/40",
+      "domain": "materials-circularity",
+      "url": "https://publications.europa.eu/resource/cellar/d34251c8-d865-11ef-be2a-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 6–7",
+      "question": [
+        "Which packaging unit must meet which recyclability and recycled-content criteria?",
+        "何種包裝單元應符合哪些可回收性與再生料含量標準？"
+      ],
+      "limit": "Check material, contact sensitivity, exemptions and phased dates linked to implementing measures."
+    },
+    {
+      "id": "eu-reach",
+      "name": "REACH",
+      "title": "Registration, evaluation, authorisation and restriction of chemicals",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EC) No 1907/2006, corrigendum of 29 May 2007",
+      "domain": "materials-circularity",
+      "url": "https://publications.europa.eu/resource/cellar/f7de8cfd-2ccd-4c43-872e-2c20874a8c0d.0005.02/DOC_1",
+      "locator": "Arts. 31, 33, 67 and Annex XVII",
+      "question": [
+        "Which safety data, supply-chain notices and use restrictions apply to the changed material?",
+        "材料變更後適用哪些安全資料、供應鏈告知與使用限制？"
+      ],
+      "limit": "Historical corrected text. Check current Candidate List, restrictions, concentrations, role and article boundary separately.",
+      "checks": [
+        {
+          "id": "article-notice",
+          "question": [
+            "Where the threshold is met, did the supplier give the recipient the required safe-use information?",
+            "達到告知門檻時，供應商是否向接收方提供必要的安全使用資訊？"
+          ],
+          "need": [
+            "Supply the dated article notice identifying at least the relevant Candidate List substance.",
+            "提供附日期的物品通知，至少須指明相關候選清單物質名稱。"
+          ],
+          "locator": "Art. 33(1)"
+        },
+        {
+          "id": "restrictions",
+          "question": [
+            "Does the proposed use satisfy the applicable restriction conditions?",
+            "擬議用途是否符合適用的限制條件？"
+          ],
+          "need": [
+            "Link the use and measured composition to the applicable restriction entry and version.",
+            "將用途與實測組成對應至適用限制項目及版本。"
+          ],
+          "locator": "Art. 67(1) and Annex XVII"
+        }
+      ]
+    },
+    {
+      "id": "eu-clp-update",
+      "name": "CLP revision",
+      "title": "Changes to classification, labelling and packaging of substances and mixtures",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2024/2865",
+      "domain": "materials-circularity",
+      "url": "https://publications.europa.eu/resource/cellar/3de01583-a6e2-11ef-85f0-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Art. 1",
+      "question": [
+        "What label revision is required for this substance or mixture?",
+        "此物質或混合物的標籤須如何修訂？"
+      ],
+      "limit": "Read alongside Regulation (EC) No 1272/2008 and the date changes in 2025/2439."
+    },
+    {
+      "id": "eu-clp-date",
+      "name": "CLP date amendment",
+      "title": "Changes to the application dates of selected CLP provisions",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2025/2439",
+      "domain": "materials-circularity",
+      "url": "https://publications.europa.eu/resource/cellar/1fba871a-cfea-11f0-8da2-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Art. 1",
+      "question": [
+        "Which label transition deadline governs this production batch?",
+        "此生產批次適用哪項標籤過渡期限？"
+      ],
+      "limit": "Only specified measures move. Check the amended article, supply date and existing stock conditions."
+    },
+    {
+      "id": "eu-rohs",
+      "name": "RoHS",
+      "title": "Restriction of hazardous substances in electrical and electronic equipment",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive 2011/65/EU",
+      "domain": "materials-circularity",
+      "url": "https://publications.europa.eu/resource/cellar/6be9a15c-0644-4f7d-9911-462a649b5c0c.0006.03/DOC_1",
+      "locator": "Arts. 4, 7 and Annexes II–IV",
+      "question": [
+        "Does each homogeneous material in the revised assembly meet its substance limits?",
+        "修改後組件中的各均質材料是否符合物質限值？"
+      ],
+      "limit": "Confirm equipment category, current Annex II, national rules and exemption lifecycle. Do not average across the whole device.",
+      "checks": [
+        {
+          "id": "material-limit",
+          "question": [
+            "For a non-exempt material, do measured concentrations stay within each applicable limit?",
+            "未獲豁免的材料中，各物質實測濃度是否均在適用限值內？"
+          ],
+          "need": [
+            "Match the current material specification and measurements to the applicable Annex II limits.",
+            "將現行材料規格與量測結果逐項對照附件二的適用限值。"
+          ],
+          "locator": "Art. 4(1)–(2) and Annex II"
+        },
+        {
+          "id": "conformity-file",
+          "question": [
+            "Does the manufacturer’s technical documentation cover this equipment revision?",
+            "製造商的技術文件是否涵蓋此設備版本？"
+          ],
+          "need": [
+            "Provide the technical file and revision-specific assessment record.",
+            "提供技術檔案及此版本的評估紀錄。"
+          ],
+          "locator": "Art. 7(b)"
+        }
+      ]
+    },
+    {
+      "id": "eu-weee",
+      "name": "WEEE",
+      "title": "Waste electrical and electronic equipment",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive 2012/19/EU",
+      "domain": "materials-circularity",
+      "url": "https://publications.europa.eu/resource/cellar/eeb081ca-d4cb-11e1-905c-01aa75ed71a1.0006.04/DOC_2",
+      "locator": "Arts. 12, 15–16",
+      "question": [
+        "Which producer must register and finance waste management for this sales channel?",
+        "此銷售管道由哪一生產者登記並負擔廢棄物管理費用？"
+      ],
+      "limit": "Check each Member State’s register, household versus business use and distance sales."
+    },
+    {
+      "id": "eu-waste-shipment",
+      "name": "Waste Shipments Regulation",
+      "title": "Shipments of waste",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2024/1157",
+      "domain": "materials-circularity",
+      "url": "https://publications.europa.eu/resource/cellar/158d0d27-068f-11ef-a251-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 4–5, 18",
+      "question": [
+        "Does this waste shipment require prior notification or general information records?",
+        "此廢棄物運送須事先通知或備妥一般資訊紀錄？"
+      ],
+      "limit": "Check classification, route, purpose, export restrictions and applicable transition."
+    },
+    {
+      "id": "eu-pops",
+      "name": "POPs",
+      "title": "Persistent organic pollutants",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2019/1021",
+      "domain": "materials-circularity",
+      "url": "https://publications.europa.eu/resource/cellar/f8fff4c0-9712-11e9-9369-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 3–4 and Annexes I–II",
+      "question": [
+        "Which listed substance restrictions affect this input or recycled feedstock?",
+        "此原料或再生料受哪些列管物質限制？"
+      ],
+      "limit": "Confirm the current annex, applicable trace contaminant limit and any exemption."
+    },
+    {
+      "id": "eu-conflict-minerals",
+      "name": "Conflict Minerals Regulation",
+      "title": "Supply chain due diligence for tin, tantalum, tungsten and gold",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2017/821",
+      "domain": "materials-circularity",
+      "url": "https://publications.europa.eu/resource/cellar/8b0e378b-3c59-11e7-a08e-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 4–6 and Annex I",
+      "question": [
+        "Can the Union importer trace the minerals or metals and support its risk response?",
+        "歐盟進口商能否追溯礦產或金屬來源並佐證其風險處置？"
+      ],
+      "limit": "Check importer role, annual volume thresholds, product codes and any audit exception."
+    },
+    {
+      "id": "eu-critical-materials",
+      "name": "CRMA",
+      "title": "Critical Raw Materials Act",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2024/1252",
+      "domain": "materials-circularity",
+      "url": "https://publications.europa.eu/resource/cellar/aa3c49f7-08e7-11ef-a251-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Art. 24 and Annex I",
+      "question": [
+        "Which supply vulnerabilities must an identified large manufacturer assess for strategic raw materials?",
+        "經認定的大型製造商應評估哪些戰略原物料供應弱點？"
+      ],
+      "limit": "Check Member State identification, activity category and the applicable strategic list."
+    },
+    {
+      "id": "eu-forced-labour",
+      "name": "Forced Labour Regulation",
+      "title": "Products made with forced labour",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2024/3015",
+      "domain": "labor-human-rights",
+      "url": "https://publications.europa.eu/resource/cellar/dff59c9d-b829-11ef-91ed-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 3, 39",
+      "question": [
+        "What records can trace forced-labour concerns to affected production steps and goods?",
+        "哪些紀錄能將強迫勞動疑慮追溯至相關製程及產品？"
+      ],
+      "limit": "The Article 3 prohibition applies from 14 December 2027. A supplier statement alone cannot rule out forced labour."
+    },
+    {
+      "id": "eu-clp",
+      "name": "CLP",
+      "title": "Classification, labelling and packaging of substances and mixtures",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EC) No 1272/2008",
+      "domain": "materials-circularity",
+      "url": "https://publications.europa.eu/resource/cellar/6bf54b59-7673-461b-b8e1-f24c545cbd3c.0006.05/DOC_1",
+      "locator": "Arts. 4, 17",
+      "question": [
+        "Does the supplier’s hazard classification support the label on this mixture?",
+        "供應商的危害分類能否支持此混合物的標示？"
+      ],
+      "limit": "Original text only. Check the current classification tables and changes including 2024/2865 and 2025/2439."
+    },
+    {
+      "id": "eu-rohs-substances",
+      "name": "RoHS Annex II amendment",
+      "title": "Substance restrictions including four phthalates",
+      "issuer": "European Commission",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Delegated Directive (EU) 2015/863",
+      "domain": "materials-circularity",
+      "url": "https://publications.europa.eu/resource/cellar/a8027b13-0a7e-11e5-8817-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Art. 1 and Annex",
+      "question": [
+        "Were the four additional phthalates included in the homogeneous material assessment?",
+        "各均質材料的評估是否納入新增的四種鄰苯二甲酸酯？"
+      ],
+      "limit": "Check category, exclusions, exemption dates and subsequent revisions of Annex II."
+    },
+    {
+      "id": "eu-gpsr",
+      "name": "GPSR",
+      "title": "General Product Safety Regulation",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2023/988",
+      "domain": "product-safety-quality",
+      "url": "https://publications.europa.eu/resource/cellar/b5f5fb53-f906-11ed-a05c-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Art. 19",
+      "question": [
+        "Can a consumer identify the product, responsible parties and safety information from the online offer?",
+        "消費者能否從網路商品頁辨識產品、責任方與安全資訊？"
+      ],
+      "limit": "Distance sales for covered consumer products. Check sector-specific rules and the manufacturer’s place of establishment.",
+      "checks": [
+        {
+          "id": "manufacturer",
+          "question": [
+            "Does the offer display the manufacturer’s required identity and contact details?",
+            "商品頁是否列出必要的製造商身分及聯絡資料？"
+          ],
+          "need": [
+            "Capture the name or mark and the postal and electronic addresses as displayed.",
+            "提供頁面顯示的名稱或商標、郵寄與電子地址。"
+          ],
+          "locator": "Art. 19(a)"
+        },
+        {
+          "id": "responsible-person",
+          "question": [
+            "For a manufacturer established outside the EU, is the responsible person identified as required?",
+            "製造商設於歐盟境外時，是否依規定標示負責人？"
+          ],
+          "need": [
+            "Provide the offer showing the responsible person’s name and postal and electronic addresses.",
+            "提供列明負責人姓名或名稱、郵寄與電子地址的商品頁面。"
+          ],
+          "locator": "Art. 19(b)"
+        },
+        {
+          "id": "product",
+          "question": [
+            "Does the offer identify the exact product variant?",
+            "商品頁能否識別確切的產品款式？"
+          ],
+          "need": [
+            "Match the picture, type and identifiers to the sale item.",
+            "將圖片、類型及識別碼與銷售品項核對。"
+          ],
+          "locator": "Art. 19(c)"
+        },
+        {
+          "id": "warnings",
+          "question": [
+            "Are required warnings or safety notices visible in the appropriate language?",
+            "頁面是否以適當語言清楚顯示必要警告或安全資訊？"
+          ],
+          "need": [
+            "Compare the localised offer to the applicable safety information for the target market.",
+            "核對在地化商品頁與目標市場適用的安全資訊。"
+          ],
+          "locator": "Art. 19(d)"
+        }
+      ]
+    },
+    {
+      "id": "eu-machinery",
+      "name": "Machinery Directive",
+      "title": "Machinery placed on the market or put into service",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive 2006/42/EC",
+      "domain": "product-safety-quality",
+      "url": "https://publications.europa.eu/resource/cellar/efc893e7-5d24-4d7f-9fbc-53669620eeff.0005.03/DOC_1",
+      "locator": "Art. 5 and Annex I",
+      "question": [
+        "Does the machine’s conformity file cover this guarding configuration and intended use?",
+        "機械符合性文件是否涵蓋此防護配置及預定用途？"
+      ],
+      "limit": "Check national implementation, partially completed machinery and the transition to Regulation (EU) 2023/1230."
+    },
+    {
+      "id": "eu-machinery-regulation",
+      "name": "Machinery Regulation",
+      "title": "Machinery and related products",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2023/1230",
+      "domain": "product-safety-quality",
+      "url": "https://publications.europa.eu/resource/cellar/51ed7804-1617-11ee-806b-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 10, 54 and Annex III",
+      "question": [
+        "What documentation will the manufacturer need for the revised machine under the new regime?",
+        "新制度下，製造商須為改版機械準備哪些文件？"
+      ],
+      "limit": "Check the corrected text, staged application and market placement date before switching regimes."
+    },
+    {
+      "id": "eu-emc",
+      "name": "EMC Directive",
+      "title": "Electromagnetic compatibility",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive 2014/30/EU",
+      "domain": "product-safety-quality",
+      "url": "https://publications.europa.eu/resource/cellar/a0c91ade-b71f-11e3-86f9-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Art. 7 and Annex I",
+      "question": [
+        "Do emissions and immunity tests represent the apparatus as supplied?",
+        "電磁干擾與耐受測試是否代表實際供貨的設備配置？"
+      ],
+      "limit": "Confirm apparatus versus fixed installation status and product-specific exclusions."
+    },
+    {
+      "id": "eu-lvd",
+      "name": "Low Voltage Directive",
+      "title": "Electrical equipment within certain voltage limits",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive 2014/35/EU",
+      "domain": "product-safety-quality",
+      "url": "https://publications.europa.eu/resource/cellar/13ab8bf5-b721-11e3-86f9-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Art. 6 and Annex I",
+      "question": [
+        "Can test evidence for the revised equipment be mapped to applicable electrical safety objectives?",
+        "改版設備的測試證據能否對應適用的電氣安全目標？"
+      ],
+      "limit": "Check voltage range, exclusions and relevant harmonised standard editions."
+    },
+    {
+      "id": "eu-radio",
+      "name": "Radio Equipment Directive",
+      "title": "Making radio equipment available on the market",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive 2014/53/EU",
+      "domain": "product-safety-quality",
+      "url": "https://publications.europa.eu/resource/cellar/1b79e176-e181-11e3-8cd4-01aa75ed71a1.0006.02/DOC_1",
+      "locator": "Arts. 3, 10",
+      "question": [
+        "Which combinations of radio hardware and software are covered by the conformity assessment?",
+        "符合性評估涵蓋哪些無線電硬體與軟體組合？"
+      ],
+      "limit": "Check intended bands, applicable delegated measures and amendments for the product date."
+    },
+    {
+      "id": "eu-mdr",
+      "name": "MDR",
+      "title": "Medical devices",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2017/745",
+      "domain": "product-safety-quality",
+      "url": "https://publications.europa.eu/resource/cellar/83bdc18f-315d-11e7-9412-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 10, 52 and Annex VIII",
+      "question": [
+        "Does the conformity assessment route match the device’s intended purpose and risk classification?",
+        "符合性評估途徑是否符合醫療器材的預定用途與風險分類？"
+      ],
+      "limit": "Confirm qualification, classification and applicable certificate transition. A supplier certificate alone cannot determine market access."
+    },
+    {
+      "id": "eu-ivdr",
+      "name": "IVDR",
+      "title": "In vitro diagnostic medical devices",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2017/746",
+      "domain": "product-safety-quality",
+      "url": "https://publications.europa.eu/resource/cellar/a536c970-315d-11e7-9412-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 10, 48 and Annex VIII",
+      "question": [
+        "Is the chosen assessment route supported for the diagnostic device class?",
+        "所選評估途徑是否符合該體外診斷醫療器材的分類？"
+      ],
+      "limit": "Check stated intended purpose, risk class and amended transition dates."
+    },
+    {
+      "id": "eu-accessibility",
+      "name": "European Accessibility Act",
+      "title": "Accessibility requirements for products and services",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive (EU) 2019/882",
+      "domain": "product-safety-quality",
+      "url": "https://publications.europa.eu/resource/cellar/6eb3ceb5-8905-11e9-9369-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Art. 4 and Annex I",
+      "question": [
+        "Which access barriers remain in the covered product or service?",
+        "受規範產品或服務仍存在哪些使用障礙？"
+      ],
+      "limit": "Check listed categories, exemptions, transition and national implementation."
+    },
+    {
+      "id": "eu-product-liability",
+      "name": "Product Liability Directive",
+      "title": "Liability for defective products",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive (EU) 2024/2853",
+      "domain": "product-safety-quality",
+      "url": "https://publications.europa.eu/resource/cellar/10bdc8d8-a54e-11ef-85f0-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 7–8",
+      "question": [
+        "Which operator and product version are relevant to a potential defect claim?",
+        "潛在瑕疵求償涉及哪一經濟營運者與產品版本？"
+      ],
+      "limit": "Check product date and national law. A conformity record alone cannot decide liability."
+    },
+    {
+      "id": "eu-repair",
+      "name": "Right to repair",
+      "title": "Common rules promoting repair of goods",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive (EU) 2024/1799",
+      "domain": "product-safety-quality",
+      "url": "https://publications.europa.eu/resource/cellar/c106003f-3e56-11ef-ab8f-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Art. 5 and Annex II",
+      "question": [
+        "Does a listed repairability requirement cover this consumer’s product?",
+        "消費者持有的產品是否屬於列明的維修要求範圍？"
+      ],
+      "limit": "Check the product-specific EU measure and national implementation before determining the manufacturer’s duty."
+    },
+    {
+      "id": "eu-dual-use",
+      "name": "Dual-use Regulation",
+      "title": "Control of exports and associated activities",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2021/821",
+      "domain": "trade-export-sanctions",
+      "url": "https://publications.europa.eu/resource/cellar/d8e79ebf-ca4e-11eb-84ce-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Art. 3 and Annex I",
+      "question": [
+        "Has the exporter documented the applicable classification and authorisation decision?",
+        "出口商是否記錄適用的分類與許可判斷？"
+      ],
+      "limit": "Use the current control list, national measures and destination review. Unlisted items may still require authorisation."
+    },
+    {
+      "id": "eu-customs",
+      "name": "Union Customs Code",
+      "title": "Customs classification, origin and value",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) No 952/2013",
+      "domain": "trade-export-sanctions",
+      "url": "https://publications.europa.eu/resource/cellar/80502785-3178-11e3-8d1c-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 33, 60, 70",
+      "question": [
+        "Can the importer substantiate the declared non-preferential origin and transaction value?",
+        "進口商能否佐證申報的非優惠原產地與交易價格？"
+      ],
+      "limit": "Preferential treatment uses different rules. Review processing, related-party effects and implementing provisions."
+    },
+    {
+      "id": "eu-foreign-subsidies",
+      "name": "Foreign Subsidies Regulation",
+      "title": "Foreign subsidies distorting the internal market",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2022/2560",
+      "domain": "contracts-ip-competition",
+      "url": "https://publications.europa.eu/resource/cellar/f76379a8-8266-11ed-9887-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 20, 28",
+      "question": [
+        "Do relevant financial contributions trigger a filing for this acquisition or tender?",
+        "相關財務資助是否使此收購或投標案須申報？"
+      ],
+      "limit": "Separate procurement and concentration thresholds. Filing does not itself establish distortion."
+    },
+    {
+      "id": "eu-sanctions-offences",
+      "name": "Restrictive measures offences",
+      "title": "Criminal offences and penalties for violations of Union restrictive measures",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive (EU) 2024/1226",
+      "domain": "trade-export-sanctions",
+      "url": "https://publications.europa.eu/resource/cellar/44aa9524-05c9-11ef-a251-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Art. 3",
+      "question": [
+        "Which national offences may apply to a suspected breach of EU restrictive measures?",
+        "涉嫌違反歐盟限制措施時，可能適用哪些國內刑事規定？"
+      ],
+      "limit": "Review the underlying sanctions instrument and national transposition. This source contains no live restricted-party list."
+    },
+    {
+      "id": "eu-trade-secrets",
+      "name": "Trade Secrets Directive",
+      "title": "Protection of undisclosed know-how and business information",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive (EU) 2016/943",
+      "domain": "contracts-ip-competition",
+      "url": "https://publications.europa.eu/resource/cellar/dc0eda0f-32bc-11e6-b497-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 2, 4",
+      "question": [
+        "What steps preserve confidentiality before sharing process details with the supplier?",
+        "與供應商分享製程細節前採取哪些保密措施？"
+      ],
+      "limit": "Definition elements only. Review national implementation, lawful disclosure, exceptions and remedies separately. A signed NDA alone cannot settle the definition.",
+      "checks": [
+        {
+          "id": "access",
+          "locator": "Art. 2(1)(a)",
+          "question": [
+            "Has the reviewer established that this particular combination of process details is neither generally known nor readily accessible to the relevant specialists?",
+            "審查者是否已確認，相關專業人員並不普遍知悉且無法輕易取得這組特定製程資訊？"
+          ],
+          "need": [
+            "Identify the precise combination, specialist audience and public disclosures searched.",
+            "列明特定組合、相關專業群體與已查閱的公開資料。"
+          ]
+        },
+        {
+          "id": "value",
+          "locator": "Art. 2(1)(b)",
+          "question": [
+            "Does keeping the process information secret give it commercial value?",
+            "該製程資訊是否因保密而具有商業價值？"
+          ],
+          "need": [
+            "A commercial assessment linking the advantage specifically to secrecy.",
+            "說明競爭優勢如何來自保密的商業評估。"
+          ]
+        },
+        {
+          "id": "precautions",
+          "locator": "Art. 2(1)(c)",
+          "question": [
+            "Has the lawful controller taken reasonable steps in these circumstances to preserve secrecy?",
+            "合法控制該資訊者是否依實際情況採取合理保密措施？"
+          ],
+          "need": [
+            "Review who controls the information, restrictions actually enforced and their adequacy for this transfer.",
+            "確認由誰控制該資訊、實際執行哪些限制，以及這些限制能否因應該次移轉。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eu-pay-transparency",
+      "name": "Pay Transparency Directive",
+      "title": "Equal pay enforcement and transparency",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive (EU) 2023/970",
+      "domain": "labor-human-rights",
+      "url": "https://publications.europa.eu/resource/cellar/5bbb9daf-f470-11ed-a05c-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 5, 9",
+      "question": [
+        "When must this employer disclose starting pay or report pay gaps?",
+        "此雇主何時須揭露起薪或申報薪酬差距？"
+      ],
+      "limit": "Check workforce thresholds, staged reporting and national implementation separately from recruitment duties."
+    },
+    {
+      "id": "eu-whistleblowing",
+      "name": "Whistleblower Directive",
+      "title": "Protection of persons reporting breaches of Union law",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive (EU) 2019/1937",
+      "domain": "corporate-governance",
+      "url": "https://publications.europa.eu/resource/cellar/cc54a8ef-1036-11ea-8c1f-01aa75ed71a1.0006.02/DOC_1",
+      "locator": "Arts. 8–9",
+      "question": [
+        "Are protected reports assigned to an appropriate internal channel and followed up?",
+        "受保護的通報是否交由適當內部管道受理並追蹤？"
+      ],
+      "limit": "Check covered subject matter, entity size, sector-specific channels and national extensions."
+    },
+    {
+      "id": "eu-pillar-two",
+      "name": "EU Pillar Two",
+      "title": "Global minimum level of taxation for in-scope groups",
+      "issuer": "Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Directive (EU) 2022/2523",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://publications.europa.eu/resource/cellar/c0f3ca3d-81cb-11ed-9887-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Art. 2",
+      "question": [
+        "Which constituent entities fall inside the minimum tax perimeter?",
+        "哪些成員實體應納入最低稅負範圍？"
+      ],
+      "limit": "Check consolidated revenue history, exclusions, domestic implementation and period. No top-up tax is calculated here."
+    },
+    {
+      "id": "eu-amlr",
+      "name": "AMLR",
+      "title": "Prevention of money laundering and terrorist financing",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2024/1624",
+      "domain": "payments-financial-crime",
+      "url": "https://publications.europa.eu/resource/cellar/868bf3cf-2dd4-11ef-a61b-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 19, 90",
+      "question": [
+        "When will this obliged entity have to apply customer due diligence under the regulation?",
+        "此義務機構自何時起須依法規執行客戶盡職調查？"
+      ],
+      "limit": "General application starts 10 July 2027, with specified exceptions in 2029. Current national duties require separate review."
+    },
+    {
+      "id": "eu-transfer-funds",
+      "name": "Transfer of Funds Regulation",
+      "title": "Information accompanying transfers of funds and certain crypto-assets",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2023/1113",
+      "domain": "payments-financial-crime",
+      "url": "https://publications.europa.eu/resource/cellar/48eca7a6-0660-11ee-b12e-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 4, 14",
+      "question": [
+        "What originator and beneficiary data must accompany this transfer?",
+        "本次轉移須附哪些發起人與受益人資料？"
+      ],
+      "limit": "Distinguish transfers of funds from crypto-assets and check the provider role, route and exceptions."
+    },
+    {
+      "id": "eu-mica",
+      "name": "MiCA",
+      "title": "Markets in crypto-assets",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2023/1114",
+      "domain": "payments-financial-crime",
+      "url": "https://publications.europa.eu/resource/cellar/01d55833-0660-11ee-b12e-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 6, 59",
+      "question": [
+        "Does the crypto-asset service fall within the provider’s authorisation?",
+        "此加密資產服務是否在提供者許可範圍內？"
+      ],
+      "limit": "Check token and service classification. A white paper does not establish provider authorisation."
+    },
+    {
+      "id": "eu-mar",
+      "name": "Market Abuse Regulation",
+      "title": "Inside information and disclosure",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) No 596/2014",
+      "domain": "corporate-governance",
+      "url": "https://publications.europa.eu/resource/cellar/329793ac-f1f6-11e3-8cd4-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 17–18",
+      "question": [
+        "What supports the issuer’s disclosure timing and insider list?",
+        "哪些資料支持發行人的揭露時點與內部人名單？"
+      ],
+      "limit": "Check trading venue, amended provisions, delay conditions and the competent authority’s requirements."
+    },
+    {
+      "id": "eu-esg-ratings",
+      "name": "ESG Ratings Regulation",
+      "title": "Transparency and integrity of ESG rating activities",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2024/3005",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/cfb94521-b829-11ef-91ed-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 4, 23 and Annex III",
+      "question": [
+        "What public methodology and assumptions underlie the rating used in procurement?",
+        "採購採用的評等依據哪些公開方法與假設？"
+      ],
+      "limit": "Check provider scope, authorisation route and transition. A rating is distinct from evidence that the supplier meets a contract."
+    }
+  ]
+}

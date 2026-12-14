@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<title>WSE · Standards and requirements</title>
+<style>
+:root{--ink:#132f2d;--pine:#113f3c;--teal:#006258;--quiet:#48645e;--line:#c8d7d0;--paper:#f6f7f2;--mint:#d8efe4}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.5 system-ui,sans-serif;background:var(--paper);overflow-wrap:anywhere}
+.wrap{width:min(1050px,92%);margin:auto}
+a{color:var(--teal);text-underline-offset:.2em}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,serif;line-height:1.13}
+h1{font-size:clamp(2rem,4.7vw,3.75rem);font-weight:500;letter-spacing:-.025em;margin:1.5rem 0 .6rem}
+h2{font-size:1.6rem}
+:lang(zh-Hant) h1{letter-spacing:normal}
+input,select,button,textarea{font:inherit;color:var(--ink);border:1px solid #849d94;border-radius:6px;padding:.54rem .7rem;background:white;min-height:44px}
+input,select,textarea{width:100%;min-width:0}
+button,summary{cursor:pointer}
+button{font-weight:600;font-size:.92rem}
+button:hover,summary:hover{color:var(--teal);background:var(--mint)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #cb5e18;outline-offset:3px}
+:target,:focus{scroll-margin-top:6rem}
+header{background:var(--pine);color:white;padding:1rem 0 1.6rem}
+header a,header p{color:#c4e5db}
+header a{font-size:.92rem}
+a[target]::after{content:"↗";font-family:system-ui,"Noto Sans CJK TC",sans-serif;margin-left:.3em}
+.line,nav,.tags{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.line{justify-content:space-between}
+nav{gap:1.1rem}
+header button{background:transparent;color:white;border-color:#8bb6a9}
+small,.meta,label{color:var(--quiet);font-size:.9rem}
+#stats,.brand,.stamp{font:600 .86rem/1.5 ui-monospace,monospace;letter-spacing:.025em}
+.brand{color:#e8c38b}
+#stats{margin-top:.7rem;color:#e8c38b}
+#filters{margin-top:1.25rem}
+#query{font-size:1.1rem;min-height:54px;margin:.3rem 0 .75rem;padding-left:1rem}
+.grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.1fr;gap:.7rem}
+label{display:block;min-width:0;font-weight:600}
+label>*{display:block;margin-top:.28rem;font-size:1rem;font-weight:400}
+#tools{position:sticky;top:0;z-index:2;padding:.9rem 0;background:var(--paper);border-bottom:2px solid var(--pine)}
+#selected,#copy{background:var(--teal);color:white;border-color:transparent}
+#selected:hover,#copy:hover{background:var(--pine)}
+#reset{background:transparent;color:var(--teal);text-decoration:underline;border:0;padding:.3rem}
+article{position:relative;background:white;border-bottom:1px solid var(--line);border-left:4px solid transparent}
+article:has(button[aria-pressed=true]){border-left-color:var(--teal)}
+summary{padding:1.1rem 7.5rem 1.1rem 2.6rem;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"+";position:absolute;left:.8rem;font:1.5rem/1.25 monospace;color:var(--teal)}
+details[open] summary:before{content:"−"}
+details[open] summary{background:#eaf3ee}
+article button{position:absolute;right:1rem;top:1rem;min-width:5.5rem;color:var(--teal)}
+article button[aria-pressed=true]{background:var(--mint)}
+.tags{gap:.2rem .8rem;line-height:1.35}
+.tags strong{font-size:1.2rem}
+.stamp{color:var(--teal)}
+summary p{margin-top:.35rem}
+.info{padding:1rem 2.6rem}
+.info p{margin:.35rem 0}
+.info .limit{border-left:3px solid #c39856;background:#faf6eb;padding:.7rem 1rem;margin:.9rem 0}
+ol{padding-left:1.4rem}
+li{padding:.65rem 0;border-top:1px solid var(--line)}
+code,textarea{font:normal .9rem/1.55 ui-monospace,monospace}
+#more{display:block;margin:1.5rem auto}
+[hidden]{display:none!important}
+#empty,footer{padding:1.5rem 0}
+dialog{width:min(620px,94%);max-height:90dvh;border:none;border-radius:10px;color:inherit;padding:1.3rem}
+dialog::backdrop{background:#042925ab}
+dialog p{margin:.7rem 0}
+dialog h2{max-width:70%}
+#choices{padding:0;max-height:27vh;overflow:auto;list-style:none}
+#choices li{padding:.4rem}
+#choices span{max-width:70%}
+textarea{resize:vertical}
+#notice{color:var(--teal);font-weight:600}
+@media(max-width:760px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .brand{font-size:.83rem}
+ .brand span{display:none}
+ #stats{font-size:.78rem}
+ #filters{margin-top:.75rem}
+ header{padding:.6rem 0 1rem}
+ #tools button{padding:.5rem}
+ #tools{font-size:.93rem}
+ nav a{padding:.5rem 0}
+ h1{margin-top:.7rem;font-size:clamp(1.65rem,7.8vw,2.1rem)}
+ nav{gap:.5rem}
+ #tools{padding:.6rem 0}
+ .line{gap:.4rem}
+ summary{padding:1rem 1rem 1rem 2rem}
+ summary:before{left:.4rem}
+ .tags{padding-right:5.4rem;min-height:44px;align-content:center}
+ .tags strong{width:100%;font-size:1.05rem}
+ article button{right:.65rem;min-width:4rem;padding:.45rem}
+ .info{padding:1rem}
+}
+</style>
+<header>
+ <div class="wrap">
+  <div class="line">
+   <span class="brand" aria-label="World Standards Engine">W<span>ORLD </span>S<span>TANDARDS </span>E<span>NGINE</span></span>
+   <nav>
+    <a href="#results" data-zh="跳至結果">Skip to results</a>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/standards/usage.md" target="_blank" rel="noreferrer" data-zh="使用說明">Guide</a>
+    <button id="language" lang="zh-Hant">繁體中文</button>
+   </nav>
+  </div>
+  <h1 data-zh="準則與要求">Standards and requirements</h1>
+  <p data-zh="選擇與決策相關的來源，查看各項查核所需的佐證。">Choose sources and see what evidence each review needs.</p>
+  <p id="stats"></p>
+ </div>
+</header>
+<main class="wrap">
+ <noscript>Enable JavaScript to browse this local file. 請啟用 JavaScript 以查閱本機檔案。</noscript>
+ <section id="filters" role="search">
+  <label><span data-zh="搜尋主題、條文或佐證">Search by topic, clause or evidence</span><input type="search" id="query" placeholder="GDPR, IFRS S2, GRI, Apple…" autocomplete="off"></label>
+  <div class="grid">
+   <label><span data-zh="領域">Topic</span><select id="domain"></select></label>
+   <label><span data-zh="依據類別">Authority</span><select id="kind"></select></label>
+   <label><span data-zh="地區">Region</span><select id="region"></select></label>
+   <label><span data-zh="查核範圍">Coverage</span><select id="coverage"></select></label>
+  </div>
+ </section>
+ <div class="line" id="tools">
+  <div class="line"><strong id="count" role="status"></strong><button id="reset" data-zh="重設">Reset</button></div>
+  <button id="selected" aria-haspopup="dialog"></button>
+ </div>
+ <section id="results" tabindex="-1"></section>
+ <p id="empty" hidden data-zh="無符合的來源。請縮短搜尋詞或重設篩選條件。">No sources match. Try fewer words or reset the filters.</p>
+ <button id="more"></button>
+ <footer class="meta">
+  <p data-zh="本機索引。僅在點選外部連結時連線。審查者須自行確認適用範圍、版本及使用權。此頁面不判定合規性。">Local index. Only external links go online. Reviewers must confirm scope, editions and usage rights. This page does not assess compliance.</p>
+  <p data-zh="WSE 連結指向已發布的 main 分支。未發布的版本請查看專案內 docs/standards/usage.md 及 templates.md。">WSE links point to the published main branch. For unreleased changes, see docs/standards/usage.md and templates.md in your checkout.</p>
+ </footer>
+</main>
+<dialog id="packet" aria-labelledby="heading">
+ <div class="line">
+  <h2 id="heading" data-zh="所選來源">Selected sources</h2>
+  <button id="close" autofocus data-zh="關閉">Close</button>
+ </div>
+ <p id="summary"></p>
+ <ul id="choices"></ul>
+ <p class="meta" data-zh="僅供查閱的來源會列為涵蓋缺口。查核項目須由審查者提供適用性及佐證。">Reference-only sources remain coverage gaps. Reviewers supply applicability and evidence for each check.</p>
+ <label><span data-zh="命令範本">Command template</span><textarea id="command" rows="5" readonly spellcheck="false"></textarea></label>
+ <p class="meta" data-zh="請在專案根目錄執行前，填入決策、法人、場址、期間及行動日期。關閉網頁後不保留選取結果。">Fill in the proposal, entity, site, period and action date before running from the project root. Selections last only until you leave this page.</p>
+ <div class="line"><button id="copy" data-zh="複製範本">Copy template</button><button id="flags" data-zh="只複製來源參數">Copy source flags</button></div>
+ <p id="notice" role="status"></p>
+</dialog>
+<script id="catalog" type="application/json">@@CATALOG@@</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const {snapshot,sources,domains,kinds} = JSON.parse($("catalog").textContent);
+const chosen = new Map(), expanded = new Set(), batch = 30;
+const checks = s => s.checks || [];
+const total = sources.reduce((sum,s) => sum + checks(s).length, 0);
+let lang = 0, shown = batch;
+const t = (en,zh) => lang ? zh : en;
+function node(tag,text,cls) {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (cls) el.className = cls;
+  return el;
+}
+function options(id,items) {
+  const el = $(id), previous = el.value;
+  el.replaceChildren(new Option(t("All","全部"),""));
+  for (const [value,labels] of Object.entries(items)) el.add(new Option(labels[lang],value));
+  el.value = previous;
+}
+function language() {
+  document.documentElement.lang = t("en","zh-Hant");
+  $("language").lang = t("zh-Hant","en");
+  $("language").textContent = t("繁體中文","English");
+  for (const el of document.querySelectorAll("[data-zh]")) {
+    el.dataset.en ??= el.textContent;
+    el.textContent = el.dataset[t("en","zh")];
+  }
+  document.title = "WSE · " + document.querySelector("h1").textContent;
+  $("stats").textContent = t(snapshot+"   ·   "+sources.length+" sources   ·   "+total+" checks",
+                             snapshot+"   ·   "+sources.length+" 項來源   ·   "+total+" 項查核");
+  $("results").ariaLabel = t("Search results","搜尋結果");
+  options("domain", domains);
+  options("kind", kinds);
+  const regions = [...new Set(sources.map(s=>s.region))].sort();
+  options("region",Object.fromEntries(regions.map(r=>[r,[r,r]])));
+  options("coverage",{checks:["With checks","可查核"],manual:["Reference only","僅供查閱"]});
+  render();
+}
+function coverage(s) {
+  const n = checks(s).length;
+  return n ? n+t(n===1 ? " check" : " checks"," 項查核") : t("Reference only","僅供查閱");
+}
+function detail(s) {
+  const info = node("div","","info");
+  const link = node("a",s.title);
+  link.href = s.url;
+  link.target = "_blank";
+  link.rel = "noreferrer";
+  info.append(link,node("p",s.issuer+" · "+s.edition),
+              node("p",domains[s.domain][lang]+" · "+s.locator,"meta"),node("code",s.id));
+  if (s.url.includes("/docs/standards/templates.md#")) {
+    info.append(node("p",t("Illustrative WSE template. This link opens the published main branch.",
+      "WSE 範例。連結指向已發布的 main 分支。"),"meta"));
+  }
+  const limit = node("p","","limit");
+  const note = node("span",s.limit);
+  note.lang = "en";
+  limit.append(node("strong",t("Scope and limits · ","範圍與限制（英文） · ")),note);
+  info.append(limit);
+  if (checks(s).length) {
+    const list = node("ol");
+    for (const q of s.checks) {
+      const li = node("li");
+      li.append(node("strong",q.question[lang]),node("p",q.need[lang]),
+                node("code",s.id+"."+q.id+" · "+q.locator,"meta"));
+      list.append(li);
+    }
+    info.append(node("h3",t("Evidence to request","應備佐證")),list);
+  } else {
+    info.append(node("p",t("Research question only. No evidence check is attached.",
+      "僅提供研究問題，尚未附加佐證查核項目。"),"meta"));
+  }
+  return info;
+}
+function updateSelection() {
+  $("selected").textContent = t("Selected","已選")+" ("+chosen.size+")";
+  $("selected").disabled = !chosen.size;
+}
+function row(s) {
+  const card = node("article"), details = node("details"), summary = node("summary");
+  const tags = node("div","","tags");
+  tags.append(node("strong",s.name),node("span",coverage(s),"stamp"),
+              node("span",kinds[s.kind][lang]+" · "+s.region,"meta"));
+  summary.append(tags,node("p",s.question[lang]));
+  details.append(summary);
+  function expand() {
+    if (details.open) {
+      expanded.add(s.id);
+      if (!summary.nextSibling) details.append(detail(s));
+    } else expanded.delete(s.id);
+  }
+  details.open = expanded.has(s.id);
+  if (details.open) expand();
+  details.ontoggle = expand;
+  const add = node("button");
+  function sync() {
+    const yes = chosen.has(s.id);
+    add.textContent = yes ? t("Added","已加入") : t("+ Add","＋加入");
+    add.setAttribute("aria-label",add.textContent+" · "+s.name);
+    add.setAttribute("aria-pressed",String(yes));
+  }
+  add.onclick = () => {
+    if (chosen.has(s.id)) chosen.delete(s.id);
+    else chosen.set(s.id,s);
+    sync();
+    updateSelection();
+  };
+  sync();
+  card.append(details,add);
+  return card;
+}
+const normal = text => text.normalize("NFKC").toLowerCase();
+const index = sources.map(s=>normal([s.id,s.name,s.title,s.issuer,s.edition,s.locator,s.limit,
+  s.domain,s.kind,s.region,...domains[s.domain],...kinds[s.kind],...s.question,
+  ...checks(s).flatMap(q=>[s.id+"."+q.id,q.locator,...q.need,...q.question])].join(" ")));
+function render(append=false) {
+  const words = normal($("query").value.trim()).split(/\s+/);
+  const mode = $("coverage").value;
+  const matches = sources.filter((s,i)=>
+    ["domain","kind","region"].every(k=>!$(k).value || $(k).value===s[k]) &&
+    (!mode || mode===(checks(s).length ? "checks" : "manual")) &&
+    words.every(w=>index[i].includes(w)));
+  const n = matches.length, start = append ? shown : 0;
+  if (append) shown += batch;
+  else $("results").replaceChildren();
+  $("results").append(...matches.slice(start,shown).map(row));
+  $("count").textContent = n+t(n===1 ? " source" : " sources"," 項來源");
+  $("empty").hidden = n!==0;
+  $("more").hidden = n<=shown;
+  $("more").textContent = t("Show more","顯示更多")+" ("+Math.min(n,shown)+" / "+n+")";
+  updateSelection();
+  if (append) $("results").children[start].querySelector("summary").focus();
+}
+function packet() {
+  const items = [...chosen.values()];
+  const flags = items.map(s=>"--source "+s.id).join(" ");
+  $("choices").replaceChildren();
+  $("notice").textContent = "";
+  const count = items.reduce((sum,s)=>sum+checks(s).length,0);
+  $("summary").textContent = t("Sources · ","來源 · ")+items.length+t("   /   Evidence checks · ","   /   佐證查核 · ")+count;
+  items.forEach((s,i)=>{
+    const li = node("li","","line"), remove = node("button",t("Remove","移除"));
+    remove.setAttribute("aria-label",remove.textContent+" · "+s.name);
+    remove.onclick = () => {
+      chosen.delete(s.id);
+      render();
+      if (!chosen.size) { $("packet").close(); $("query").focus(); return; }
+      packet();
+      $("choices").children[Math.min(chosen.size-1,i)].querySelector("button").focus();
+    };
+    li.append(node("span",s.name+" · "+coverage(s)),remove);
+    $("choices").append(li);
+  });
+  // The only interpolated shell tokens are validated, kebab-case source IDs.
+  const template = "./scripts/review --atlas start "+flags+
+    " --proposal 'PROPOSAL' --entity 'ENTITY' --site 'SITE' --period 'PERIOD' --action-date YYYY-MM-DD";
+  $("command").value = template;
+  async function copy(value) {
+    try {
+      await navigator.clipboard.writeText(value);
+      $("notice").textContent = t("Copied.","已複製。");
+    } catch {
+      const el = $("command"), start = template.indexOf(value);
+      el.focus();
+      el.setSelectionRange(start,start+value.length);
+      $("notice").textContent = t("Copy the selected text manually.","請手動複製已選取的文字。");
+    }
+  }
+  $("copy").onclick = () => copy(template);
+  $("flags").onclick = () => copy(flags);
+}
+$("filters").oninput = () => { shown=batch; render(); };
+$("reset").onclick = () => {
+  for (const el of document.querySelectorAll("#filters input,#filters select")) el.value="";
+  shown=batch;
+  render();
+  $("query").focus();
+};
+$("selected").onclick = () => { packet(); $("packet").showModal(); };
+$("close").onclick = () => $("packet").close();
+$("more").onclick = () => render(true);
+$("language").onclick = () => { lang=1-lang; language(); };
+language();
+</script>
+</html>

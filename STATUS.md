@@ -1,5 +1,11 @@
 # Execution status
 
+## Standards review · 14 December 2026 source snapshot
+
+[Browse 17 domains](docs/standards/README.md) · [Run a review](docs/standards/usage.md) · [Evidence, verification and open work](research/atlas/README.md)
+
+Select specific editions, record applicability and evidence independently, and revisit a change at two cutoffs. The local browser creates source selections. The CLI evaluates reviewed assertions with the existing Lean executables. The directory includes reference-only material, licensed sources and illustrative internal policies. Published obligations and local adoption still require review.
+
 ## Current decision review
 
 [Choose a task](https://andydrewie.github.io/world-standards-engine/reviews/) · [繁體中文](https://andydrewie.github.io/world-standards-engine/reviews/zh-Hant.html) · [Delivery record](research/review-release/README.md) · [Work and dependencies](research/review-release/queue.json)

@@ -1,0 +1,532 @@
+{
+  "version": "wse-source-receipts/1",
+  "observed": "2026-12-14",
+  "method": "Selected primary HTTPS documents from FASB, SEC, GovInfo and eCFR. SHA-256 and sizes cover response bodies. The public ASC portal is a navigation link. Historical FASB updates independently locate topic numbers. SEC form dates are printed revision markers. The dynamic eCFR pages displayed currency through 10 December 2026.",
+  "rights": [
+    "FASB retains rights to the Codification and updates. No full standard, protected clause, taxonomy file or permission to redistribute is included. Verify access and licensing with the publisher.",
+    "Government documents may include incorporated third-party material. Links, identifiers and original WSE research prompts only."
+  ],
+  "limitations": [
+    "The Accounting Standards Codification is authoritative for nongovernmental US GAAP alongside applicable SEC rules. An ASU communicates amendments. Confirm the operative ASC text, transition rules, industry scope, filing framework and exceptions independently before applying a prompt.",
+    "US GAAP checks use selected paragraph identifiers verified against historical FASB updates. Other ASC entries are discovery routes. No automated accounting recognition, valuation, comprehensive GAAP inventory or legal conclusion.",
+    "SOX 302 and 404 use the GovInfo compilation through 2022-12-29. SOX 906 uses the original enactment. Confirm amendments, SEC implementation, issuer exemptions and applicable reporting form. Existing SEC adopting releases are indexed separately.",
+    "eCFR is continuously updated and unofficial. Check effective dates and later changes in the Federal Register. SEC forms and foreign private issuer reporting routes require current eligibility and deadline review. The prompts do not calculate materiality or deadlines.",
+    "The 2026 FASB taxonomy index is separate from ASC requirements and SEC validation. No issuer XBRL processing or filing was performed as part of this catalog."
+  ],
+  "observations": [
+    {
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol3/xml/CFR-2025-title17-vol3-part210.xml",
+      "status": 200,
+      "bytes": 683816,
+      "sha256": "25b7824a2d9ab77232c846bfc8e4c2a301a1e74735c84d1ef9706d627e6fabce",
+      "resolved": "https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol3/xml/CFR-2025-title17-vol3-part210.xml",
+      "sourceIds": [],
+      "basis": "Annual CFR 2025-04-01 · historical Regulation S-X index, cross-check only."
+    },
+    {
+      "url": "https://asc.fasb.org/",
+      "status": 200,
+      "bytes": 25210,
+      "sha256": "ffde41f9514b29ff0513aaf9dd1151782f385e41ddd23966483e21969308f87a",
+      "resolved": "https://asc.fasb.org/",
+      "sourceIds": [
+        "us-asc-105",
+        "us-asc-210",
+        "us-asc-220",
+        "us-asc-230",
+        "us-asc-235",
+        "us-asc-250",
+        "us-asc-260",
+        "us-asc-270",
+        "us-asc-275",
+        "us-asc-280",
+        "us-asc-310",
+        "us-asc-320",
+        "us-asc-321",
+        "us-asc-323",
+        "us-asc-326",
+        "us-asc-330",
+        "us-asc-340",
+        "us-asc-350",
+        "us-asc-360",
+        "us-asc-405",
+        "us-asc-410",
+        "us-asc-420",
+        "us-asc-440",
+        "us-asc-450",
+        "us-asc-460",
+        "us-asc-470",
+        "us-asc-480",
+        "us-asc-505",
+        "us-asc-606",
+        "us-asc-610",
+        "us-asc-715",
+        "us-asc-718",
+        "us-asc-740",
+        "us-asc-805",
+        "us-asc-810",
+        "us-asc-815",
+        "us-asc-820",
+        "us-asc-825",
+        "us-asc-830",
+        "us-asc-835",
+        "us-asc-842",
+        "us-asc-850",
+        "us-asc-855",
+        "us-asc-860",
+        "us-asc-944",
+        "us-asc-832"
+      ],
+      "basis": "ASC public entry page. Topic identifiers cross-referenced below to official ASU documents. No claim of complete codification access."
+    },
+    {
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol3/xml/CFR-2025-title17-vol3-part229.xml",
+      "status": 200,
+      "bytes": 1500033,
+      "sha256": "21fe53d4dfda5e09a31e855cc382f8a6811658ee849fb2e534263497e67895a2",
+      "resolved": "https://www.govinfo.gov/content/pkg/CFR-2025-title17-vol3/xml/CFR-2025-title17-vol3-part229.xml",
+      "sourceIds": [],
+      "basis": "Annual CFR 2025-04-01 · historical Regulation S-K index, cross-check only."
+    },
+    {
+      "url": "https://www.fasb.org/standards/accounting-standard-updates",
+      "status": 200,
+      "bytes": 19914,
+      "sha256": "e50dfe87043ce713b2ee7359f89f46b05d034b7c690b6dcc65c2e1d468f20b8e",
+      "resolved": "https://www.fasb.org/standards/accounting-standard-updates",
+      "sourceIds": [
+        "us-asc-105",
+        "us-asc-210",
+        "us-asc-220",
+        "us-asc-230",
+        "us-asc-235",
+        "us-asc-250",
+        "us-asc-260",
+        "us-asc-270",
+        "us-asc-275",
+        "us-asc-280",
+        "us-asc-310",
+        "us-asc-320",
+        "us-asc-321",
+        "us-asc-323",
+        "us-asc-326",
+        "us-asc-330",
+        "us-asc-340",
+        "us-asc-350",
+        "us-asc-360",
+        "us-asc-405",
+        "us-asc-410",
+        "us-asc-420",
+        "us-asc-440",
+        "us-asc-450",
+        "us-asc-460",
+        "us-asc-470",
+        "us-asc-480",
+        "us-asc-505",
+        "us-asc-606",
+        "us-asc-610",
+        "us-asc-715",
+        "us-asc-718",
+        "us-asc-740",
+        "us-asc-805",
+        "us-asc-810",
+        "us-asc-815",
+        "us-asc-820",
+        "us-asc-825",
+        "us-asc-830",
+        "us-asc-835",
+        "us-asc-842",
+        "us-asc-850",
+        "us-asc-855",
+        "us-asc-860",
+        "us-asc-944",
+        "us-asc-832"
+      ],
+      "basis": "FASB distinction between authoritative codification and ASU communications."
+    },
+    {
+      "url": "https://www.govinfo.gov/content/pkg/PLAW-107publ204/pdf/PLAW-107publ204.pdf",
+      "status": 200,
+      "bytes": 290864,
+      "sha256": "f6666256313bbaddac941da3f5bda04645e5abaf08a6c53394eef2d26a93a127",
+      "resolved": "https://www.govinfo.gov/content/pkg/PLAW-107publ204/pdf/PLAW-107publ204.pdf",
+      "sourceIds": [
+        "sox-906"
+      ],
+      "basis": "Pub. L. 107-204 · enacted 2002-07-30 · selected locators in the reviewed source records."
+    },
+    {
+      "url": "https://www.fasb.org/standards",
+      "status": 200,
+      "bytes": 26227,
+      "sha256": "7b0fb5fb3487ab44b13e1cbe9c06d5af071bb825aa277c79922b334eeb3f0a2b",
+      "resolved": "https://www.fasb.org/standards",
+      "sourceIds": [],
+      "basis": "Standards portal and site navigation."
+    },
+    {
+      "url": "https://www.sec.gov/files/form10-k.pdf",
+      "status": 200,
+      "bytes": 549322,
+      "sha256": "65e8ce4f1364c7352124ed948c06826eed1e60520cd537310b2f858421d45307",
+      "resolved": "https://www.sec.gov/files/form10-k.pdf",
+      "sourceIds": [
+        "sec-10-k"
+      ],
+      "basis": "SEC 1673 (02-25) · selected locators in the reviewed source records."
+    },
+    {
+      "url": "https://www.sec.gov/files/form10-q.pdf",
+      "status": 200,
+      "bytes": 426340,
+      "sha256": "4bd820819fa80a13cc3ff18e98b83db79917083c99edb63e0a49bb086aaf2dd7",
+      "resolved": "https://www.sec.gov/files/form10-q.pdf",
+      "sourceIds": [
+        "sec-10-q"
+      ],
+      "basis": "SEC 1296 (02-25) · selected locators in the reviewed source records."
+    },
+    {
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-229",
+      "status": 200,
+      "bytes": 2164066,
+      "sha256": "50bba82e5ac6ebd3a7b3903467f55c14a8e6d0bda0f7d0f79a572cf8f1ec2ca7",
+      "resolved": "https://www.ecfr.gov/current/title-17/chapter-II/part-229",
+      "sourceIds": [
+        "sec-sk-10",
+        "sec-sk-101",
+        "sec-sk-102",
+        "sec-sk-103",
+        "sec-sk-105",
+        "sec-sk-106",
+        "sec-sk-201",
+        "sec-sk-303",
+        "sec-sk-304",
+        "sec-sk-305",
+        "sec-sk-307",
+        "sec-sk-308",
+        "sec-sk-401",
+        "sec-sk-402",
+        "sec-sk-403",
+        "sec-sk-404",
+        "sec-sk-406",
+        "sec-sk-407",
+        "sec-sk-408",
+        "sec-sk-504",
+        "sec-sk-601",
+        "sec-sk-703"
+      ],
+      "basis": "17 CFR · eCFR through 2026-12-10 · selected locators in the reviewed source records."
+    },
+    {
+      "url": "https://www.sec.gov/files/form8-k.pdf",
+      "status": 200,
+      "bytes": 1075450,
+      "sha256": "730ab1de5550870134639fff1ccad3385186c3a08eafd8bd387db44b8bac5d70",
+      "resolved": "https://www.sec.gov/files/form8-k.pdf",
+      "sourceIds": [
+        "sec-8-k"
+      ],
+      "basis": "SEC 873 (02-25) · selected locators in the reviewed source records."
+    },
+    {
+      "url": "https://www.sec.gov/files/form6-k.pdf",
+      "status": 200,
+      "bytes": 405801,
+      "sha256": "86b47a082dddb4b99d8850ed320ac2a056b419d69baa8343e3544cb37dbd1349",
+      "resolved": "https://www.sec.gov/files/form6-k.pdf",
+      "sourceIds": [
+        "sec-6-k"
+      ],
+      "basis": "SEC 1815 (02-25) · selected locators in the reviewed source records."
+    },
+    {
+      "url": "https://www.sec.gov/files/form20-f.pdf",
+      "status": 200,
+      "bytes": 939089,
+      "sha256": "7eab2264c33bb4b5244a37d3771491f60b0f36922acf51104940c0e4ebea70b5",
+      "resolved": "https://www.sec.gov/files/form20-f.pdf",
+      "sourceIds": [
+        "sec-20-f"
+      ],
+      "basis": "SEC 1852 (07-24) · selected locators in the reviewed source records."
+    },
+    {
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-210",
+      "status": 200,
+      "bytes": 1098743,
+      "sha256": "3cd6332e775bbc79859e9bd9af6df44174b9559aebc8bc79757dcd9af85987f7",
+      "resolved": "https://www.ecfr.gov/current/title-17/chapter-II/part-210",
+      "sourceIds": [
+        "sec-sx-1-02",
+        "sec-sx-2-01",
+        "sec-sx-2-02",
+        "sec-sx-2-06",
+        "sec-sx-2-07",
+        "sec-sx-3-01",
+        "sec-sx-3-02",
+        "sec-sx-3-04",
+        "sec-sx-3-05",
+        "sec-sx-3-09",
+        "sec-sx-3-12",
+        "sec-sx-3-14",
+        "sec-sx-4-01",
+        "sec-sx-5-02",
+        "sec-sx-5-03",
+        "sec-sx-10-01",
+        "sec-sx-11-01",
+        "sec-sx-11-02"
+      ],
+      "basis": "17 CFR · eCFR through 2026-12-10 · selected locators in the reviewed source records."
+    },
+    {
+      "url": "https://xbrl.fasb.org/us-gaap/2026/",
+      "status": 200,
+      "bytes": 2465,
+      "sha256": "8b240c8c26a396a655e57d4f08e4ecd69d5740ce3443248f45d570ef7c22ad5a",
+      "resolved": "https://xbrl.fasb.org/us-gaap/2026/",
+      "sourceIds": [],
+      "basis": "2026 US GAAP taxonomy directory only. No inference of accepted EDGAR version."
+    },
+    {
+      "url": "https://xbrl.fasb.org/us-gaap/2026/dis/",
+      "status": 200,
+      "bytes": 69559,
+      "sha256": "454ee57c48ce50de29e11f3f487e073252ccb5b8ee3f1e0c55af41955c88f920",
+      "resolved": "https://xbrl.fasb.org/us-gaap/2026/dis/",
+      "sourceIds": [],
+      "basis": "2026 disclosure taxonomy file index only. No normative accounting conclusion."
+    },
+    {
+      "url": "https://www.fasb.org/page/PageContent?pageId=/standards/accounting-standard-updates.html",
+      "status": 200,
+      "bytes": 19914,
+      "sha256": "e50dfe87043ce713b2ee7359f89f46b05d034b7c690b6dcc65c2e1d468f20b8e",
+      "resolved": "https://www.fasb.org/standards/accounting-standard-updates",
+      "sourceIds": [],
+      "basis": "Redirected to accounting standards updates index."
+    },
+    {
+      "url": "https://www.govinfo.gov/content/pkg/COMPS-1883/pdf/COMPS-1883.pdf",
+      "status": 200,
+      "bytes": 250730,
+      "sha256": "048689e26cf64023fa38849e3d1d20f61315b3257b0d18e3717b91c6c6c672eb",
+      "resolved": "https://www.govinfo.gov/content/pkg/COMPS-1883/pdf/COMPS-1883.pdf",
+      "sourceIds": [
+        "sox-302",
+        "sox-404",
+        "sox-406"
+      ],
+      "basis": "Pub. L. 107-204 · compilation amended through 2022-12-29 · selected locators in the reviewed source records."
+    },
+    {
+      "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf",
+      "status": 200,
+      "bytes": 1265035,
+      "sha256": "0fa5f4241d383af7a7ea1ab24b742797c598c7967b133e21e09d9c3d92166848",
+      "resolved": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf",
+      "sourceIds": [
+        "us-asc-606"
+      ],
+      "basis": "ASU 2014-09 · historical topic cross-references. Topic identifiers only, not a current rule or proof of adoption.",
+      "identifiers": {
+        "us-asc-606": "Topic 606"
+      }
+    },
+    {
+      "url": "https://storage.fasb.org/ASU%202024-02.pdf",
+      "status": 200,
+      "bytes": 405933,
+      "sha256": "af748d80973b95e188cdde40a8fbf6c48214dfbdc3c93e77e7a9f1f22b3c7fdd",
+      "resolved": "https://storage.fasb.org/ASU%202024-02.pdf",
+      "sourceIds": [
+        "us-asc-105",
+        "us-asc-235",
+        "us-asc-250",
+        "us-asc-260",
+        "us-asc-350",
+        "us-asc-410",
+        "us-asc-420",
+        "us-asc-450",
+        "us-asc-480",
+        "us-asc-505",
+        "us-asc-805",
+        "us-asc-810",
+        "us-asc-815",
+        "us-asc-820",
+        "us-asc-825",
+        "us-asc-860"
+      ],
+      "basis": "ASU 2024-02 · historical topic cross-references. Topic identifiers only, not a current rule or proof of adoption.",
+      "identifiers": {
+        "us-asc-105": "105-10-05-3",
+        "us-asc-235": "235-10-00-1",
+        "us-asc-250": "250-10-50-1",
+        "us-asc-260": "260-10-00-1",
+        "us-asc-350": "Subtopic 350-30",
+        "us-asc-410": "Subtopic 410-20",
+        "us-asc-420": "Subtopic 420-10",
+        "us-asc-450": "450-20-25-1",
+        "us-asc-480": "Topic 480",
+        "us-asc-505": "505-10-00-1",
+        "us-asc-805": "Topic 805",
+        "us-asc-810": "810-10-55-42",
+        "us-asc-815": "Topic 815",
+        "us-asc-820": "820-10-00-1",
+        "us-asc-825": "825-10-00-1",
+        "us-asc-860": "Subtopic 860-10"
+      }
+    },
+    {
+      "url": "https://storage.fasb.org/ASU%202023-06.pdf",
+      "status": 200,
+      "bytes": 516567,
+      "sha256": "c914e6bfbd6d3b3e55081d53f26d021a4f54662a0b14b4fede211d96cb169fa1",
+      "resolved": "https://storage.fasb.org/ASU%202023-06.pdf",
+      "sourceIds": [
+        "us-asc-210",
+        "us-asc-220",
+        "us-asc-230",
+        "us-asc-270",
+        "us-asc-280",
+        "us-asc-330",
+        "us-asc-440",
+        "us-asc-470",
+        "us-asc-610",
+        "us-asc-715",
+        "us-asc-718",
+        "us-asc-740",
+        "us-asc-850",
+        "us-asc-855"
+      ],
+      "basis": "ASU 2023-06 · historical topic cross-references. Topic identifiers only, not a current rule or proof of adoption.",
+      "identifiers": {
+        "us-asc-210": "210-20-50-3",
+        "us-asc-220": "220-10-45-18",
+        "us-asc-230": "230-10",
+        "us-asc-270": "270-10",
+        "us-asc-280": "Topic 280",
+        "us-asc-330": "330-10-55-2",
+        "us-asc-440": "440-10",
+        "us-asc-470": "470-10",
+        "us-asc-610": "610-30-25-3",
+        "us-asc-715": "715-60-35-40",
+        "us-asc-718": "Topic 718",
+        "us-asc-740": "Subtopic 740-270",
+        "us-asc-850": "Topic 850",
+        "us-asc-855": "Topic 855"
+      }
+    },
+    {
+      "url": "https://storage.fasb.org/ASU%202021-10.pdf",
+      "status": 200,
+      "bytes": 293271,
+      "sha256": "a546f3ccba7b31abd48b199ecfd70e64a85d17023458ebdb99e26fda671c4923",
+      "resolved": "https://storage.fasb.org/ASU%202021-10.pdf",
+      "sourceIds": [
+        "us-asc-832"
+      ],
+      "basis": "ASU 2021-10 · historical topic cross-references. Topic identifiers only, not a current rule or proof of adoption.",
+      "identifiers": {
+        "us-asc-832": "Topic 832"
+      }
+    },
+    {
+      "url": "https://storage.fasb.org/ASU%202016-02_Section%20A.pdf",
+      "status": 200,
+      "bytes": 877554,
+      "sha256": "a62baf6fdc5243fe79cbb582f7e61a359421524c27e3d47ae6eba78c6d5659fe",
+      "resolved": "https://storage.fasb.org/ASU%202016-02_Section%20A.pdf",
+      "sourceIds": [
+        "us-asc-340",
+        "us-asc-405",
+        "us-asc-830",
+        "us-asc-842"
+      ],
+      "basis": "ASU 2016-02 · historical topic cross-references. Topic identifiers only, not a current rule or proof of adoption.",
+      "identifiers": {
+        "us-asc-340": "Subtopic 340-40",
+        "us-asc-405": "405-20-40-2",
+        "us-asc-830": "Subtopic 830-10",
+        "us-asc-842": "Topic 842"
+      }
+    },
+    {
+      "url": "https://storage.fasb.org/ASU%202016-13.pdf",
+      "status": 200,
+      "bytes": 1520326,
+      "sha256": "bfd75535f1572b765d51ef1493c87cb6337179f30c7feeb777702582cd3b3928",
+      "resolved": "https://storage.fasb.org/ASU%202016-13.pdf",
+      "sourceIds": [
+        "us-asc-275",
+        "us-asc-310",
+        "us-asc-320",
+        "us-asc-321",
+        "us-asc-323",
+        "us-asc-326",
+        "us-asc-360",
+        "us-asc-460",
+        "us-asc-835",
+        "us-asc-944"
+      ],
+      "basis": "ASU 2016-13 · historical topic cross-references. Topic identifiers only, not a current rule or proof of adoption.",
+      "identifiers": {
+        "us-asc-275": "275-10-50-1",
+        "us-asc-310": "Topic 310",
+        "us-asc-320": "320-10-45-1",
+        "us-asc-321": "321-10-50",
+        "us-asc-323": "323-10-35",
+        "us-asc-326": "Topic 326",
+        "us-asc-360": "Subtopic 360-10",
+        "us-asc-460": "Subtopic 460-10",
+        "us-asc-835": "Subtopic 835-30",
+        "us-asc-944": "Topic 944"
+      }
+    },
+    {
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-232",
+      "status": 200,
+      "bytes": 504871,
+      "sha256": "becc6567b52340a8c9152b58b50bedc0eb35fa16902358ed928641306a8451d2",
+      "resolved": "https://www.ecfr.gov/current/title-17/chapter-II/part-232",
+      "sourceIds": [
+        "sec-reg-st-405",
+        "sec-sk-106"
+      ],
+      "basis": "17 CFR · eCFR through 2026-12-10 · selected locators in the reviewed source records."
+    },
+    {
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-243",
+      "status": 200,
+      "bytes": 102877,
+      "sha256": "c2d484dd7f3126da440bfc48b21ce1ea9a95652f9289fce4b38faa6ecb9825f1",
+      "resolved": "https://www.ecfr.gov/current/title-17/chapter-II/part-243",
+      "sourceIds": [
+        "sec-reg-fd"
+      ],
+      "basis": "17 CFR · eCFR through 2026-12-10 · selected locators in the reviewed source records."
+    },
+    {
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-244",
+      "status": 200,
+      "bytes": 90164,
+      "sha256": "106c08bc8b644fd913fee87284a7f90ce50b725684ba310ac2b2037682cbd250",
+      "resolved": "https://www.ecfr.gov/current/title-17/chapter-II/part-244",
+      "sourceIds": [
+        "sec-reg-g"
+      ],
+      "basis": "17 CFR · eCFR through 2026-12-10 · selected locators in the reviewed source records."
+    },
+    {
+      "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-240/section-240.13a-15",
+      "status": 200,
+      "bytes": 152214,
+      "sha256": "ad7020c461980458729d58bc8310ca7f00078e1d28d1adeaf1dbe18e0a83a716",
+      "resolved": "https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR03b318d46549873/section-240.13a-15",
+      "sourceIds": [
+        "sec-13a-15"
+      ],
+      "basis": "17 CFR · eCFR through 2026-12-10 · selected locators in the reviewed source records."
+    }
+  ]
+}

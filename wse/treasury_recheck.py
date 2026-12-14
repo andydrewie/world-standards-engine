@@ -8,9 +8,10 @@ import argparse
 import json
 import re
 import sys
+from unicodedata import normalize
 
 from . import atlas, route, treasury, treasury_guard
-from .records import ROOT, canonical, decode_json, digest
+from .records import canonical, decode_json
 from .service import EngineUnavailable
 
 REGISTER = "treasury-register/1"
@@ -58,7 +59,8 @@ def _recheck(data, saved, on, record):
             ("fileSha256", saved["fileSha256"], "different-revision"),
         )
         reasons.extend(reason for key, value, reason in comparisons if record[key] != value)
-        authors = {r["reviewer"] for r in data["dossiers"] + data["request"]["packet"]["records"]}
+        authors = {normalize("NFKC", r["reviewer"]).strip().casefold()
+                   for r in data["dossiers"] + data["request"]["packet"]["records"]}
         if record["custodian"] in authors:
             reasons.append("reviewer-is-custodian")
     handoff = treasury_guard.decide(bool(reasons), bool(saved["blocking"]),
@@ -70,7 +72,15 @@ def _recheck(data, saved, on, record):
                 "請取得最新檔案及另行提供的當日登錄證明，再重新審查。"]
     else:
         owner, step = saved["owner"], saved["nextStep"]
+    # The last visible row may predate the last row in the complete request.
+    # Copy only the identifiers and figures needed to recognize the dated payment.
+    native = saved["base"]["native"]
+    snapshot = native["context"]["advances"][-1]
+    payment = {key: snapshot[key] for key in ("beneficiaryId", "accountToken", "instructionRef", "recordedOn")}
+    payment.update({key: saved["exposure"][key] for key in (
+        "currency", "advanceMinor", "grossMinor", "limitMinor", "minimumExcessMinor")})
     body = dict(version=RESULT, reviewedOn=on, cutoff=saved["cutoff"], actionDate=saved["actionDate"],
+                savedPayment=payment,
                 savedStatus=saved["status"], savedHandoff=saved["handoff"], savedResultSha256=saved["digest"],
                 fileSha256=saved["fileSha256"], requestSha256=saved["requestSha256"],
                 statementSha256=treasury.sha(record) if record else None,
@@ -78,8 +88,14 @@ def _recheck(data, saved, on, record):
                 blocking=list(saved["blocking"]), open=list(saved["open"]), manualSources=list(saved["manualSources"]),
                 owner=list(owner), nextStep=list(step), permissions=dict.fromkeys(route.PERMISSIONS, False),
                 execution=dict(**treasury_guard.provenance(),
-                               comparisonSha256=digest((ROOT / "wse/treasury_recheck.py").read_bytes())))
+                               comparisonSha256=saved["execution"]["buyerModules"]["treasury_recheck"]))
     route._check_authority(body)
+    # Include work after replay in the integrity boundary. A live edit requires a restart.
+    require(treasury._installation() == [native["execution"]["binarySha256"],
+                                         native["execution"]["evidenceBinarySha256"],
+                                         saved["execution"]["binarySha256"]] and
+            saved["execution"]["targetLockSha256"] == body["execution"]["targetLockSha256"] and
+            saved["execution"]["binarySha256"] == body["execution"]["binarySha256"], "engine")
     return dict(**body, digest=treasury.sha(body))
 
 
@@ -99,7 +115,9 @@ def _file(path, limit):
     with open(path, "rb") as stream:
         raw = stream.read(limit + 1)
         require(0 < len(raw) <= limit)
-        return decode_json(raw.decode("utf-8"))
+        record = decode_json(raw.decode("utf-8"))
+        require(isinstance(record, dict))
+        return record
 
 
 def main(argv=None):

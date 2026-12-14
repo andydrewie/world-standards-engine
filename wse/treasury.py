@@ -80,6 +80,7 @@ def _day(value):
 
 def _opaque(value):
     require(isinstance(value, str) and re.fullmatch("[a-z0-9][a-z0-9.-]{0,63}", value), "file")
+    require(value != "na", "file")
     atlas.input_names({"id": value}, ("id",))
 
 
@@ -325,11 +326,11 @@ def _evaluate(data):
         base=base, fileSha256=file_sha, requestSha256=sha(data),
         visibleSha256=sha([PROFILE, cutoff, native["visiblePacketSha256"], visible]),
         execution=dict(**treasury_guard.provenance(), buyerModules=_LOADED.copy()))
+    result["followUp"] = treasury_brief.follow_up(result)
+    route._check_authority(result)
     require(binaries == _installation() == [native["execution"]["binarySha256"],
                                            native["execution"]["evidenceBinarySha256"],
                                            result["execution"]["binarySha256"]], "engine")
-    result["followUp"] = treasury_brief.follow_up(result)
-    route._check_authority(result)
     return deepcopy(dict(**result, digest=sha(result)))
 
 

@@ -172,6 +172,14 @@ class Loopback(unittest.TestCase):
                 status,body=post('treasury',canonical(data))
                 self.assertEqual(status,200)
                 self.assertEqual(body,canonical(t.evaluate(data)))
+                receive=dict(op="receive",on=data['request']['cutoff'],
+                             request=canonical(data).decode(),saved=body.decode(),statement=None)
+                status,missing=post('treasury-recheck',canonical(receive))
+                self.assertEqual(status,200)
+                self.assertEqual(json.loads(missing)['staleReasons'],['no-independent-statement'])
+                status,malformed=post('treasury-recheck',canonical(dict(receive,statement="null")))
+                self.assertEqual(status,400)
+                self.assertEqual(json.loads(malformed)['version'],'treasury-error/1')
                 for ep,payload in [('treasury-lab',dict(op='start',example='change')),('treasury-open',data)]:
                     status,other=post(ep,canonical(payload))
                     self.assertEqual(status,200)
@@ -183,4 +191,3 @@ class Loopback(unittest.TestCase):
             finally:
                 http.shutdown()
                 thread.join(timeout=2)
-

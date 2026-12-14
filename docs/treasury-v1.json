@@ -603,6 +603,9 @@
       "type": "object"
     },
     "code": {
+      "not": {
+        "const": "na"
+      },
       "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$",
       "type": "string"
     },
@@ -806,6 +809,9 @@
     },
     "id": {
       "maxLength": 64,
+      "not": {
+        "const": "na"
+      },
       "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
       "type": "string"
     },
@@ -1995,6 +2001,79 @@
         "savedHandoff": {
           "$ref": "#/$defs/handoff"
         },
+        "savedPayment": {
+          "additionalProperties": false,
+          "properties": {
+            "accountToken": {
+              "$ref": "#/$defs/text"
+            },
+            "advanceMinor": {
+              "maximum": 4503599627370495,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "beneficiaryId": {
+              "$ref": "#/$defs/text"
+            },
+            "currency": {
+              "const": "USD"
+            },
+            "grossMinor": {
+              "anyOf": [
+                {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "instructionRef": {
+              "$ref": "#/$defs/text"
+            },
+            "limitMinor": {
+              "anyOf": [
+                {
+                  "maximum": 4503599627370495,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "minimumExcessMinor": {
+              "anyOf": [
+                {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "recordedOn": {
+              "$ref": "#/$defs/date"
+            }
+          },
+          "required": [
+            "beneficiaryId",
+            "accountToken",
+            "instructionRef",
+            "recordedOn",
+            "currency",
+            "advanceMinor",
+            "grossMinor",
+            "limitMinor",
+            "minimumExcessMinor"
+          ],
+          "type": "object"
+        },
         "savedResultSha256": {
           "$ref": "#/$defs/digest"
         },
@@ -2043,6 +2122,7 @@
         "savedResultSha256",
         "statementSha256",
         "reviewedOn",
+        "savedPayment",
         "execution"
       ],
       "then": {

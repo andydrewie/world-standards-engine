@@ -50,8 +50,8 @@ def schema():
     labels, pair = array(text), array(text, 2, 2)
     d = {
         "text": {"type": "string", "minLength": 1},
-        "id": {"type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$", "maxLength": 64},
-        "code": {"type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$"},
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$", "maxLength": 64, "not":const("na")},
+        "code": {"type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$", "not":const("na")},
         "date": {"type":"string","format":"date","pattern":r"^\d{4}-\d{2}-\d{2}$"},
         "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
         "permissions": closed(dict.fromkeys(route.PERMISSIONS, const(False))),
@@ -135,6 +135,10 @@ def schema():
                                                    minimumExcessMinor=maybe(integer()),guaranteeCreditedMinor=const(0)))))
     d["recheck"] = closed(dict(**result,version=const(receiver.RESULT),savedHandoff=ref("handoff"),savedStatus=ref("status"),
                               savedResultSha256=sha,statementSha256=maybe(sha),reviewedOn=day,
+                              savedPayment=closed(dict(**strings("beneficiaryId accountToken instructionRef"),
+                                                       recordedOn=day,currency=const("USD"),advanceMinor=integer(t.MAX_CENTS,1),
+                                                       grossMinor=maybe(integer()),limitMinor=maybe(cents),
+                                                       minimumExcessMinor=maybe(integer()))),
                               execution=closed(dict(**guard,comparisonSha256=sha))))
     for kind in ("result","recheck"):
         d[kind].update({"if":{"properties":{"historicalOnly":const(True)}},
@@ -159,4 +163,3 @@ if __name__ == "__main__":
             parser.error("Rebuild with python -m research.treasury.schema")
     else:
         OUT.write_text(content)
-

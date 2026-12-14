@@ -51,6 +51,20 @@ class Receive(unittest.TestCase):
         self.assertEqual(rc.recheck(earlier, result, '2026-12-14',
                           dict(statement, checkedOn='2026-12-14'))['handoff'], 'reassess')
 
+    def test_saved_payment_matches_the_cutoff_not_final_ledger(self):
+        data = deepcopy(self.data)
+        data["request"].pop("previous", None)
+        data["request"]["cutoff"] = '2026-12-14'
+        result = t.evaluate(data)
+        check = rc.recheck(data, result, self.day, self.record)
+        self.assertEqual(check["handoff"], "reassess")
+        self.assertEqual(check["savedPayment"]["beneficiaryId"], "vendor-17")
+        self.assertEqual(check["savedPayment"]["instructionRef"], "payment-v1")
+        self.assertEqual(check["savedPayment"]["advanceMinor"], 2_500_000)
+        current = rc.recheck(self.data, self.saved, self.day, self.record)
+        self.assertEqual(current["savedPayment"]["beneficiaryId"], "affiliate-39")
+        self.assertEqual(current["savedPayment"]["minimumExcessMinor"], 1_000_000)
+
     def test_unrelated_statements_cannot_support_current_handoff(self):
         for key, val, reason in [
             ('checkedOn', '2026-12-15', 'different-statement-day'),
@@ -65,7 +79,8 @@ class Receive(unittest.TestCase):
                 self.assertEqual(result['staleReasons'], [reason])
 
     def test_invalid_statements_and_forged_saved_outputs(self):
-        for mod in (dict(custodian="nan"),dict(checkedOn='2026-02-30'),dict(other=True),
+        for mod in (dict(custodian="nan"),dict(custodian="na"),dict(ref="na"),
+                    dict(checkedOn='2026-02-30'),dict(other=True),
                     dict(fileSha256='wrong'),dict(version='1'),dict(state="approve")):
             with self.assertRaises(t.TreasuryError):
                 rc.recheck(self.data,self.saved,self.day,{**self.record, **mod})
@@ -101,6 +116,13 @@ class Receive(unittest.TestCase):
                      '--on',self.day,'--statement',str(FOLDER/'register.json')]
             replay = subprocess.run(other,capture_output=True,cwd=ROOT)
             self.assertEqual(json.loads(replay.stdout),rc.recheck(self.data,self.saved,self.day,self.record))
+            bad = Path(directory) / 'bad.json'
+            bad.write_bytes(b'null')
+            refused = subprocess.run(other[:-1]+[str(bad)],capture_output=True,cwd=ROOT)
+            self.assertEqual(refused.returncode,2)
+            self.assertFalse(refused.stdout)
+            missing = subprocess.run(other[:-2],capture_output=True,cwd=ROOT,check=True)
+            self.assertEqual(json.loads(missing.stdout)['handoff'],'reassess')
             file.write_bytes(b'{"private-tag":1,"private-tag":2}')
             self.assertEqual(call(str(FOLDER/'limit.json'),'--verify',str(file)).returncode,2)
             invalid = subprocess.run(other,capture_output=True,cwd=ROOT)
@@ -116,6 +138,19 @@ class Receive(unittest.TestCase):
         with patch.object(t.treasury_guard,'BIN',ROOT/'missing'),self.assertRaises(t.TreasuryError) as error:
             t.evaluate(self.data)
         self.assertEqual(error.exception.code, "engine")
+
+    def test_receiver_refuses_module_edits_after_replay(self):
+        # An edit after reproducing the saved result must not get a fresh receipt.
+        with patch.object(rc, '_read_statement',
+                          side_effect=lambda record: self._simulate_change()), \
+                self.assertRaises(t.TreasuryError) as error:
+            rc.recheck(self.data,self.saved,self.day,self.record)
+        self.assertEqual(error.exception.code, 'engine')
+
+    def _simulate_change(self):
+        changed = patch.object(t, '_sources', return_value=dict(t._LOADED, treasury_recheck='other'))
+        changed.start()
+        self.addCleanup(changed.stop)
 
     def test_all_matters_are_dated_individually_covered_and_inert(self):
         for name in t.SAMPLES:
@@ -134,4 +169,3 @@ class Receive(unittest.TestCase):
                     self.assertEqual(len(item['owner']),2)
                     self.assertEqual(len(item['request']),2)
         self.assertEqual(len(self.saved['followUp']['matters']),11)
-

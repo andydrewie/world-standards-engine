@@ -244,7 +244,9 @@ def receive(body):
             def doc(name, limit):
                 value = body[name]
                 require(isinstance(value, str) and 0 < len(value.encode("utf-8")) <= limit)
-                return decode_json(value)
+                record = decode_json(value)
+                require(isinstance(record, dict))
+                return record
             data = doc("request", treasury.LIMIT)
             saved = doc("saved", 8 * treasury.LIMIT)
             register = doc("statement", 16384) if body["statement"] is not None else None

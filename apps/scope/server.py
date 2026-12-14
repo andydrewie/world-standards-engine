@@ -203,6 +203,7 @@ if __name__ == "__main__":
         with server(args.port, decisions=args.decision) as http:
             print(f"Choose a review · 選擇審查 http://127.0.0.1:{http.server_port}/reviews/", flush=True)
             if args.decision:
+                print(f"Supplier advance · 供應商預付款 http://127.0.0.1:{http.server_port}/treasury/", flush=True)
                 print(f"Decision brief · 決策摘要 http://127.0.0.1:{http.server_port}/chain.html", flush=True)
                 print(f"Decision review · 決策審查 http://127.0.0.1:{http.server_port}/decision.html", flush=True)
             print(f"Scope 1 review · 本機審閱 http://127.0.0.1:{http.server_port}/index.html", flush=True)

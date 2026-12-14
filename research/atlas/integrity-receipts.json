@@ -1,0 +1,148 @@
+{
+  "version": "wse-source-receipts/1",
+  "observed": "2026-12-14",
+  "scope": "Selected product, transport and upstream evidence questions. Interpret applicability before checking evidence.",
+  "method": "Retrieved EU Publications Office CELEX English XHTML and followed redirects to the cited documents. Read public IMO and Public Safety Canada guidance in HTML. SHA-256 covers the retrieved body before local compression. A successful retrieval does not establish applicability, currency or a complete interpretation.",
+  "rights": "Publisher references and original WSE questions only. Consult EU, IMO and Government of Canada terms for reuse of the underlying materials. No publisher documents redistributed.",
+  "observations": [
+    {
+      "url": "https://www.imo.org/en/ourwork/safety/pages/verification-of-the-gross-mass.aspx",
+      "resolved": "https://www.imo.org/en/ourwork/safety/pages/verification-of-the-gross-mass.aspx",
+      "status": 200,
+      "sha256": "1af655175cdbad6865916880f51e6d4b382a5c19bf0d2e79a84dc671cae95ce6",
+      "bytes": 66745,
+      "retrieved": "2026-12-14T03:49:40.658984+00:00",
+      "sourceIds": [
+        "imo-solas-vgm"
+      ]
+    },
+    {
+      "url": "https://www.publicsafety.gc.ca/cnt/cntrng-crm/frcd-lbr-cndn-spply-chns/prpr-rprt-en.aspx",
+      "resolved": "https://www.publicsafety.gc.ca/cnt/cntrng-crm/frcd-lbr-cndn-spply-chns/prpr-rprt-en.aspx",
+      "status": 200,
+      "sha256": "7476840894cefca692efd030ae3ad8ecfb8a1ffea695d80af7b08a493192be0b",
+      "bytes": 72904,
+      "retrieved": "2026-12-14T03:49:40.448819+00:00",
+      "sourceIds": [
+        "ca-supply-chains"
+      ]
+    },
+    {
+      "celex": "32020R1588",
+      "url": "https://publications.europa.eu/resource/celex/32020R1588",
+      "retrieved": "2026-12-14T03:46:14+00:00",
+      "http": 200,
+      "sha256": "5769595fa4b20576a2ce3b808359184f5181e10ef2a12f6516bf2c6d2851c2a0",
+      "bytes": 21908,
+      "format": "application/xhtml+xml",
+      "resolved": "https://publications.europa.eu/resource/cellar/d7b1f15c-1a79-11eb-b57e-01aa75ed71a1.0006.03/DOC_1",
+      "sourceIds": [
+        "eu-minerals-thresholds"
+      ]
+    },
+    {
+      "celex": "32019R1020",
+      "url": "https://publications.europa.eu/resource/celex/32019R1020",
+      "retrieved": "2026-12-14T03:46:11+00:00",
+      "http": 200,
+      "sha256": "68073c53fd07d6f2b8a503327fab6b9851684a09893510bcfbc2cbff44b46920",
+      "bytes": 451346,
+      "format": "application/xhtml+xml",
+      "resolved": "https://publications.europa.eu/resource/cellar/903d90ee-9712-11e9-9369-01aa75ed71a1.0006.03/DOC_1",
+      "sourceIds": [
+        "eu-market-surveillance"
+      ]
+    },
+    {
+      "celex": "32016R0425",
+      "url": "https://publications.europa.eu/resource/celex/32016R0425",
+      "retrieved": "2026-12-14T03:46:14+00:00",
+      "http": 200,
+      "sha256": "ec118e10c1cebd3e10e95c7222dd04ceddf728a030039556cddfe5ac9d1966a5",
+      "bytes": 361334,
+      "format": "application/xhtml+xml",
+      "resolved": "https://publications.europa.eu/resource/cellar/eb5411ef-f714-11e5-abb1-01aa75ed71a1.0006.03/DOC_1",
+      "sourceIds": [
+        "eu-ppe"
+      ]
+    },
+    {
+      "celex": "32004R1935",
+      "url": "https://publications.europa.eu/resource/celex/32004R1935",
+      "retrieved": "2026-12-14T03:46:11+00:00",
+      "http": 200,
+      "sha256": "83c434a145fc2917a5a67eb9e5241695508bca56cdaa2bf3b00bfb07f53b28f6",
+      "bytes": 121339,
+      "format": "application/xhtml+xml",
+      "resolved": "https://publications.europa.eu/resource/cellar/08a6f2ca-ddae-4630-801b-debd699a5af2.0005.03/DOC_1",
+      "sourceIds": [
+        "eu-food-contact"
+      ]
+    },
+    {
+      "celex": "32011R0931",
+      "url": "https://publications.europa.eu/resource/celex/32011R0931",
+      "retrieved": "2026-12-14T03:46:14+00:00",
+      "http": 200,
+      "sha256": "9774e47b0050063d905195e17ede3f849825801b1fcdb855048ac0c8be4d55bd",
+      "bytes": 21265,
+      "format": "application/xhtml+xml",
+      "resolved": "https://publications.europa.eu/resource/cellar/969ed212-c6bd-463d-84e9-286cccf4f913.0009.03/DOC_1",
+      "sourceIds": [
+        "eu-animal-food-trace"
+      ]
+    },
+    {
+      "celex": "32011R1169",
+      "url": "https://publications.europa.eu/resource/celex/32011R1169",
+      "retrieved": "2026-12-14T03:46:14+00:00",
+      "http": 200,
+      "sha256": "2329a152b08275dce422a0546bfdfcbb84c5153b9c3d6135c5e4da2b686f7425",
+      "bytes": 613459,
+      "format": "application/xhtml+xml",
+      "resolved": "https://publications.europa.eu/resource/cellar/519f20de-6cb8-46d0-b02f-412e34d5a653.0018.03/DOC_1",
+      "sourceIds": [
+        "eu-food-information"
+      ]
+    },
+    {
+      "celex": "32011R1007",
+      "url": "https://publications.europa.eu/resource/celex/32011R1007",
+      "retrieved": "2026-12-14T03:46:15+00:00",
+      "http": 200,
+      "sha256": "ed0159b70c50067a77ba0f85c6cf2399cfdf00b3d580216ca9c53f3eca60f167",
+      "bytes": 956215,
+      "format": "application/xhtml+xml",
+      "resolved": "https://publications.europa.eu/resource/cellar/85f446fd-05a5-47d7-b0d3-96418710a1e0.0011.03/DOC_1",
+      "sourceIds": [
+        "eu-textile-fibres"
+      ]
+    },
+    {
+      "celex": "32009R1223",
+      "url": "https://publications.europa.eu/resource/celex/32009R1223",
+      "retrieved": "2026-12-14T03:46:11+00:00",
+      "http": 200,
+      "sha256": "858298b0649bd04c96565e92c5db593d8c88ed9b67f96f91189c2b194a1efec8",
+      "bytes": 2154972,
+      "format": "application/xhtml+xml",
+      "resolved": "https://publications.europa.eu/resource/cellar/4100396c-575c-4150-8d92-e7c23ab1ce97.0006.02/DOC_1",
+      "sourceIds": [
+        "eu-cosmetics"
+      ]
+    },
+    {
+      "celex": "32023R0957",
+      "url": "https://publications.europa.eu/resource/celex/32023R0957",
+      "retrieved": "2026-12-14T03:46:12+00:00",
+      "http": 200,
+      "sha256": "b5e4c2157610cedabc43b997d3038365041ce5dcc0b31218f1d836bb808e4125",
+      "bytes": 98459,
+      "format": "application/xhtml+xml",
+      "resolved": "https://publications.europa.eu/resource/cellar/55fad2ee-f383-11ed-a05c-01aa75ed71a1.0006.03/DOC_1",
+      "sourceIds": [
+        "eu-mrv-extension"
+      ]
+    }
+  ]
+}

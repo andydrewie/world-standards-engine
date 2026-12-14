@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（3）](#checks) · [Reference only · 僅供查閱（17）](#references) · [Registered rules · 已登錄規則（8）](#rules)
+[Evidence checks · 可查核來源（12）](#checks) · [Reference only · 僅供查閱（17）](#references) · [Registered rules · 已登錄規則（8）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -14,13 +14,20 @@ Open a title for the source or an ID for the WSE record. Confirm the applicable 
 
 Expand a source to see the evidence to request. Each question depends on a reviewed scope.<br>展開各來源查看應備佐證。每項查核均須先審查適用範圍。
 
+<details>
+<summary>Jump to a source · 快速查找</summary>
+
+[Trade Secrets Directive](#wse-eu-trade-secrets) · [Competition Act 1998 s.2](#wse-uk-competition-agreements) · [Competition Act 1998 s.18](#wse-uk-competition-dominance) · [Digital Markets, Competition and Consumers Act 2024 s.226](#wse-uk-consumer-claims) · [Procurement Act 2023 s.52](#wse-uk-procurement-52) · [Procurement Act 2023 s.57](#wse-uk-procurement-57) · [Procurement Act 2023 s.58](#wse-uk-procurement-58) · [Procurement Act 2023 s.68](#wse-uk-procurement-68) · [Procurement Act 2023 s.71](#wse-uk-procurement-71) · [Procurement Act 2023 s.73](#wse-uk-procurement-73) · [Internal policy P04](#wse-wse-buyer-consent) · [Preference C07](#wse-wse-reversibility)
+
+</details>
+
 <a name="wse-eu-trade-secrets"></a>
 
 ### [Trade Secrets Directive](https://publications.europa.eu/resource/cellar/dc0eda0f-32bc-11e6-b497-01aa75ed71a1.0006.03/DOC_1) · Protection of undisclosed know-how and business information
 
 **What steps preserve confidentiality before sharing process details with the supplier?**<br>與供應商分享製程細節前採取哪些保密措施？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2016/943<br>[`eu-trade-secrets`](../../catalog/atlas/eu.json#L2260) · Arts. 2, 4
+European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2016/943<br>[`eu-trade-secrets`](../../catalog/atlas/eu.json#L2832) · Arts. 2, 4
 
 **Limit · 界線** Definition elements only. Review national implementation, lawful disclosure, exceptions and remedies separately. A signed NDA alone cannot settle the definition.
 
@@ -32,6 +39,169 @@ European Parliament and Council of the European Union · Law / 法規 · EU · D
 - **Does keeping the process information secret give it commercial value?**<br>該製程資訊是否因保密而具有商業價值？<br>Evidence · 佐證 — A commercial assessment linking the advantage specifically to secrecy.<br>說明競爭優勢如何來自保密的商業評估。<br>`eu-trade-secrets.value` · Art. 2(1)(b)
 
 - **Has the lawful controller taken reasonable steps in these circumstances to preserve secrecy?**<br>合法控制該資訊者是否依實際情況採取合理保密措施？<br>Evidence · 佐證 — Review who controls the information, restrictions actually enforced and their adequacy for this transfer.<br>確認由誰控制該資訊、實際執行哪些限制，以及這些限制能否因應該次移轉。<br>`eu-trade-secrets.precautions` · Art. 2(1)(c)
+
+</details>
+
+<a name="wse-uk-competition-agreements"></a>
+
+### [Competition Act 1998 s.2](https://www.legislation.gov.uk/ukpga/1998/41/section/2) · Competition review of pricing agreements
+
+**Does a sourcing agreement risk restricting competition?**<br>採購協議是否可能限制競爭？
+
+UK Parliament · Law / 法規 · UK · 1998 c. 41 · provision observed 14 Dec 2026<br>[`uk-competition-agreements`](../../catalog/atlas/uk.json#L1300) · s.2
+
+**Limit · 界線** Assess object or effect, trade nexus, exclusions and exemptions. A process review cannot decide legality.
+
+<details>
+<summary>Evidence checks · 佐證查核（1）</summary>
+
+- **Did competition counsel assess any direct or indirect coordination of purchase or selling prices?**<br>競爭法律顧問是否評估有無直接或間接協調買賣價格？<br>Evidence · 佐證 — Request the transaction-specific review of terms and market effects.<br>查閱針對本交易條款與市場影響的審查。<br>`uk-competition-agreements.pricing` · s.2(1), (2)(a)
+
+</details>
+
+<a name="wse-uk-competition-dominance"></a>
+
+### [Competition Act 1998 s.18](https://www.legislation.gov.uk/ukpga/1998/41/section/18) · Dominant position and unequal trading terms
+
+**Do different terms on equivalent deals disadvantage trading partners?**<br>相當交易採用不同條件是否使交易對手居於競爭劣勢？
+
+UK Parliament · Law / 法規 · UK · 1998 c. 41 · provision observed 14 Dec 2026<br>[`uk-competition-dominance`](../../catalog/atlas/uk.json#L1331) · s.18
+
+**Limit · 界線** Define the relevant market and establish dominance, potential abuse, trade effects and exclusions separately. Price differences alone cannot decide abuse.
+
+<details>
+<summary>Evidence checks · 佐證查核（1）</summary>
+
+- **Has the review compared equivalent transactions, differential terms and resulting competitive disadvantage?**<br>是否已比對相當交易、不同條件及所致的競爭劣勢？<br>Evidence · 佐證 — Supply comparable contracts and documented explanations for differences.<br>提供可比合約及差異原因紀錄。<br>`uk-competition-dominance.equivalence` · s.18(1), (2)(c)
+
+</details>
+
+<a name="wse-uk-consumer-claims"></a>
+
+### [Digital Markets, Competition and Consumers Act 2024 s.226](https://www.legislation.gov.uk/ukpga/2024/13/section/226) · Misleading actions in consumer marketing
+
+**Could the overall presentation of a sustainability claim mislead a consumer?**<br>永續宣稱的整體呈現是否可能誤導消費者？
+
+UK Parliament · Law / 法規 · UK · 2024 c. 13 · provision observed 14 Dec 2026<br>[`uk-consumer-claims`](../../catalog/atlas/uk.json#L1424) · s.226
+
+**Limit · 界線** Illustrative consumer claim. Consider the commercial practice, average consumer, transactional decision and wider Part 4 tests. This is a review prompt.
+
+<details>
+<summary>Evidence checks · 佐證查核（1）</summary>
+
+- **Has the review tested factual accuracy and the impression created by the whole presentation?**<br>是否同時檢視事實準確性與整體呈現傳達的印象？<br>Evidence · 佐證 — Compare the final artwork and qualifications with evidence for the specific product.<br>比對最終文宣、限制說明與該產品專屬佐證。<br>`uk-consumer-claims.presentation` · s.226(1)(a)–(b)
+
+</details>
+
+<a name="wse-uk-procurement-52"></a>
+
+### [Procurement Act 2023 s.52](https://www.legislation.gov.uk/ukpga/2023/54/section/52) · Public contracts · performance indicators before signing
+
+**Which performance indicators will the public buyer publish?**<br>公部門買方將公布哪些績效指標？
+
+UK Parliament · Law / 法規 · UK · 2023 c. 54 · provision observed 14 Dec 2026<br>[`uk-procurement-52`](../../catalog/atlas/uk.json#L1128) · s.52
+
+**Limit · 界線** Confirm territory, procurement start, transitional regime and exclusions. Contracting authority duty. Check estimated value, current threshold, appropriateness and section 52(6) exclusions.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Where required, did the authority set at least three indicators before contracting?**<br>依法須設定時，採購機關是否在締約前設定至少三項指標？<br>Evidence · 佐證 — Compare the dated performance schedule with the signature date.<br>比對績效指標表日期與簽約日。<br>`uk-procurement-52.targets` · s.52(1)–(2)
+
+- **Did the authority publish the indicators set under subsection (1)?**<br>採購機關是否公布依第一項所訂指標？<br>Evidence · 佐證 — Match the published indicators with the applicable contract version.<br>核對已公告指標與適用合約版本。<br>`uk-procurement-52.publish` · s.52(3)
+
+</details>
+
+<a name="wse-uk-procurement-57"></a>
+
+### [Procurement Act 2023 s.57](https://www.legislation.gov.uk/ukpga/2023/54/section/57) · Public contracts · mandatory and discretionary supplier exclusions
+
+**Is a supplier excluded or subject to discretionary exclusion?**<br>供應商屬於強制排除或可裁量排除的情形？
+
+UK Parliament · Law / 法規 · UK · 2023 c. 54 · provision observed 14 Dec 2026<br>[`uk-procurement-57`](../../catalog/atlas/uk.json#L2021) · s.57
+
+**Limit · 界線** Confirm territory, procurement start, transitional regime and exclusions. Check the applicable grounds and statutory associated-person definition. Distinguish the list route from a fresh finding. A negative headline alone cannot settle status.
+
+<details>
+<summary>Evidence checks · 佐證查核（1）</summary>
+
+- **Has the authority distinguished mandatory and discretionary grounds for the supplier and associated persons?**<br>機關是否針對供應商及相關人區分強制與裁量排除事由？<br>Evidence · 佐證 — Trace identity, grounds, relevant debarment entries and any recurrence assessment.<br>追溯身分、事由、相關停權名單紀錄及再發評估。<br>`uk-procurement-57.ground` · s.57(1)–(2)
+
+</details>
+
+<a name="wse-uk-procurement-58"></a>
+
+### [Procurement Act 2023 s.58](https://www.legislation.gov.uk/ukpga/2023/54/section/58) · Public contracts · supplier remediation and opportunity to respond
+
+**What evidence of corrective action could the public buyer consider?**<br>公部門買方可考量哪些改正佐證？
+
+UK Parliament · Law / 法規 · UK · 2023 c. 54 · provision observed 14 Dec 2026<br>[`uk-procurement-58`](../../catalog/atlas/uk.json#L2052) · s.58
+
+**Limit · 界線** Confirm territory, procurement start, transitional regime and exclusions. Distinguish the opportunity to respond from optional factors when assessing recurrence. Remediation does not guarantee admission.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Before a determination under section 57(1)(a) or (2)(a), did the authority allow a reasonable opportunity for representations and evidence?**<br>依第五十七條第一項或第二項 a 款認定前，機關是否給予供應商合理機會陳述並提出佐證？<br>Evidence · 佐證 — Compare the invitation, response window, evidence submitted and determination date.<br>比對邀請、回應期限、提交佐證及認定日。<br>`uk-procurement-58.representations` · s.58(2)
+
+- **Does the submission distinguish actions already taken from commitments to prevent recurrence?**<br>提交資料是否區分已採取的措施與防止再發的承諾？<br>Evidence · 佐證 — Compare completed changes, future commitments and offered verification access.<br>比對已完成變更、未來承諾及提供的查證管道。<br>`uk-procurement-58.remediation` · s.58(1)(a)–(c)
+
+</details>
+
+<a name="wse-uk-procurement-68"></a>
+
+### [Procurement Act 2023 s.68](https://www.legislation.gov.uk/ukpga/2023/54/section/68) · Public contracts · invoice disputes and prompt payment
+
+**When is payment due on this public invoice?**<br>這張公部門發票何時應付款？
+
+UK Parliament · Law / 法規 · UK · 2023 c. 54 · provision observed 14 Dec 2026<br>[`uk-procurement-68`](../../catalog/atlas/uk.json#L1171) · s.68
+
+**Limit · 界線** Confirm territory, procurement start, transitional regime and exclusions. Covered public contracts. Confirm validity, disputes and any agreed earlier payment.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **For a valid undisputed invoice, did payment meet the 30-day period beginning with receipt or the later invoice due date?**<br>發票有效且無爭議時，是否在收件日或較晚的發票到期日起算三十日內付款？<br>Evidence · 佐證 — Reconcile invoice receipt, due date and settlement evidence.<br>勾稽發票收件日、到期日及清償佐證。<br>`uk-procurement-68.pay` · s.68(2)–(3)
+
+- **If invalid or disputed, did the authority notify the payee without undue delay?**<br>發票無效或有爭議時，機關是否無不當延遲地通知受款人？<br>Evidence · 佐證 — Trace the issue to a dated payee notice.<br>核對爭議事項及通知受款人的日期。<br>`uk-procurement-68.dispute` · s.68(4)
+
+</details>
+
+<a name="wse-uk-procurement-71"></a>
+
+### [Procurement Act 2023 s.71](https://www.legislation.gov.uk/ukpga/2023/54/section/71) · Public contracts · performance assessment and disclosure
+
+**When will the authority publish supplier performance?**<br>機關何時公布供應商履約表現？
+
+UK Parliament · Law / 法規 · UK · 2023 c. 54 · provision observed 14 Dec 2026<br>[`uk-procurement-71`](../../catalog/atlas/uk.json#L1978) · s.71
+
+**Limit · 界線** Confirm territory, procurement start, transitional regime and exclusions. Section 52(1) indicator branch only. Breach and poor-performance events have separate rules.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Did the authority assess performance against the indicators at least once every twelve months and on termination?**<br>機關是否至少每十二個月一次並於合約終止時依指標評估履約表現？<br>Evidence · 佐證 — Trace dated assessments through the contract lifecycle and termination.<br>追溯合約期間及終止時的評估日期。<br>`uk-procurement-71.assess` · s.71(1)–(2)(a)
+
+- **Did the authority publish the required information about each assessment?**<br>機關是否就各次評估公布必要資訊？<br>Evidence · 佐證 — Compare applicable publication rules under section 95 with the notice.<br>比對第九十五條下適用的公布規定及公告。<br>`uk-procurement-71.publish` · s.71(2)(b)
+
+</details>
+
+<a name="wse-uk-procurement-73"></a>
+
+### [Procurement Act 2023 s.73](https://www.legislation.gov.uk/ukpga/2023/54/section/73) · Public contracts · payment obligations in the supply chain
+
+**Do public payment protections reach this subcontract?**<br>公部門付款保障是否延伸至本次分包？
+
+UK Parliament · Law / 法規 · UK · 2023 c. 54 · provision observed 14 Dec 2026<br>[`uk-procurement-73`](../../catalog/atlas/uk.json#L1214) · s.73
+
+**Limit · 界線** Confirm territory, procurement start, transitional regime and exclusions. Establish public subcontract status under subsection (5). Read section 68 with the substitutions in section 73. Earlier payment may be agreed.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the payment process apply section 68(2)–(5) to the recipient of the subcontracted supply?**<br>付款流程是否將第六十八條第二至五項適用於接受分包供應的一方？<br>Evidence · 佐證 — Trace the head contract, subcontract, invoice recipient and applicable terms.<br>核對主約、分包約、發票接收方及適用條款。<br>`uk-procurement-73.payer` · s.73(1)–(2)
+
+- **Does the process preserve the implied payment terms despite attempted restrictions?**<br>即使條款試圖限制付款保障，流程是否仍維持法定默示條件？<br>Evidence · 佐證 — Compare any longer payment clause with actual invoice treatment.<br>將延長付款期限的條款與實際發票處理方式比對。<br>`uk-procurement-73.override` · s.73(3)–(4)
 
 </details>
 
@@ -112,7 +282,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 **Can the proposed environmental claim or sustainability label be used in this consumer offer?**<br>此消費者要約可否使用擬議的環境宣稱或永續標章？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2024/825<br>[`eu-consumer-transition`](../../catalog/atlas/eu.json#L1588) · Arts. 1–2
+European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2024/825<br>[`eu-consumer-transition`](../../catalog/atlas/eu.json#L1826) · Arts. 1–2
 
 **Limit · 界線** Check national measures and the exact claim type. Some practices are prohibited even where quantitative data exist.
 
@@ -122,7 +292,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · D
 
 **Do relevant financial contributions trigger a filing for this acquisition or tender?**<br>相關財務資助是否使此收購或投標案須申報？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2022/2560<br>[`eu-foreign-subsidies`](../../catalog/atlas/eu.json#L2226) · Arts. 20, 28
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2022/2560<br>[`eu-foreign-subsidies`](../../catalog/atlas/eu.json#L2798) · Arts. 20, 28
 
 **Limit · 界線** Separate procurement and concentration thresholds. Filing does not itself establish distortion.
 

@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（11）](#checks) · [Reference only · 僅供查閱（25）](#references) · [Registered rules · 已登錄規則（3）](#rules)
+[Evidence checks · 可查核來源（15）](#checks) · [Reference only · 僅供查閱（23）](#references) · [Registered rules · 已登錄規則（3）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[Modern Slavery Act 2018](#wse-au-modern-slavery) · [GRI 403](#wse-gri-403) · [GRI 409](#wse-gri-409) · [GRI 414](#wse-gri-414) · [ILO Declaration](#wse-ilo-declaration) · [RBA Code of Conduct](#wse-rba-code-8) · [SEMI S8](#wse-semi-s8) · [TSMC Supplier Sustainability Standards](#wse-tsmc-supplier-standards) · [Modern Slavery Act 2015](#wse-uk-modern-slavery) · [Internal policy P06](#wse-wse-shift-coverage) · [Preference C04](#wse-wse-distribution-of-harm)
+[Modern Slavery Act 2018](#wse-au-modern-slavery) · [CSDDD / CS3D](#wse-eu-csddd) · [Forced Labour Regulation](#wse-eu-forced-labour) · [GRI 403](#wse-gri-403) · [GRI 409](#wse-gri-409) · [GRI 414](#wse-gri-414) · [ILO Declaration](#wse-ilo-declaration) · [Canada Supply Chains Act guidance](#wse-ca-supply-chains) · [RBA Code of Conduct](#wse-rba-code-8) · [SEMI S8](#wse-semi-s8) · [TSMC Supplier Sustainability Standards](#wse-tsmc-supplier-standards) · [Equality Act 2010 s.40A](#wse-uk-harassment-prevention) · [Modern Slavery Act 2015](#wse-uk-modern-slavery) · [Internal policy P06](#wse-wse-shift-coverage) · [Preference C04](#wse-wse-distribution-of-harm)
 
 </details>
 
@@ -41,6 +41,48 @@ Australian Parliament · Law / 法規 · Australia · Compilation of 7 November 
 - **Does the statement identify the reporting entity?**<br>聲明是否指明申報實體？<br>Evidence · 佐證 — Locate the legal entity identifier or unambiguous name in the statement.<br>找出聲明中的法人識別碼或明確名稱。<br>`au-modern-slavery.entity` · Section 16(1)(a)
 
 - **Does the statement describe action taken by the reporting entity to address the identified risks?**<br>聲明是否說明申報實體針對已識別風險採取的行動？<br>Evidence · 佐證 — Locate the entity-specific action description for the reporting period.<br>找出該申報期間此實體所採行動的說明。<br>`au-modern-slavery.actions` · Section 16(1)(d)
+
+</details>
+
+<a name="wse-eu-csddd"></a>
+
+### [CSDDD / CS3D](https://publications.europa.eu/resource/cellar/a416fd73-3a66-11ef-a1cb-01aa75ed71a1.0006.03/DOC_1) · Corporate sustainability due diligence
+
+**Which actual or potential impacts in the chain of activities require prioritisation?**<br>活動鏈中有哪些實際或潛在衝擊須優先處理？
+
+European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2024/1760<br>[`eu-csddd`](../../catalog/atlas/eu.json#L720) · Arts. 2, 7–16, 37
+
+**Limit · 界線** Original text. Apply amendments 2025/794 and 2026/470 and verify national implementation. Under revised Article 37, national measures apply from 26 July 2029, with Article 16 reporting for financial years starting on or after 1 January 2030.
+
+<details>
+<summary>Evidence checks · 佐證查核（5）</summary>
+
+- **Where an SME gives contractual assurances, has the company assessed the fairness of the terms and the need for support?**<br>中小企業提供契約承諾時，公司是否評估條款的公平性與提供支援的必要性？<br>Evidence · 佐證 — Terms review covering reasonableness and non-discrimination, with the support assessment.<br>條款合理性及無歧視審查與支援需求評估。<br>`eu-csddd.sme-terms` · Art. 10(5)
+
+- **When a partner gives contractual assurances to prevent adverse impacts, has the company taken appropriate steps to verify compliance?**<br>夥伴以契約承諾預防負面衝擊時，公司是否採取適當措施查核履約狀況？<br>Evidence · 佐證 — Contract clauses, partner activities covered and evidence of the verification performed.<br>契約條款、涵蓋的夥伴活動及實際查核證據。<br>`eu-csddd.verification` · Art. 10(2)(b), (4)–(5)
+
+- **Was the due diligence policy developed after consulting employees and their representatives?**<br>制定盡職調查政策前是否諮詢員工及其代表？<br>Evidence · 佐證 — Consultation minutes and dated policy drafts.<br>諮詢紀錄及註明日期的政策草案。<br>`eu-csddd.consult` · Art. 7(2)
+
+- **If impacts cannot all be addressed at once, does the order reflect severity and likelihood?**<br>若無法同時處理所有衝擊，優先順序是否反映嚴重程度及發生可能性？<br>Evidence · 佐證 — Impact register and rationale for deferring each action.<br>衝擊清冊與各項行動延期的理由。<br>`eu-csddd.priorities` · Art. 9(1)–(2)
+
+- **Where the company caused or jointly caused an actual adverse impact, did it provide remediation?**<br>若公司造成或共同造成實際負面衝擊，是否已提供補救？<br>Evidence · 佐證 — Causation review and record of remedy delivered to affected people or the environment.<br>因果關係審查及對受影響者或環境提供補救的紀錄。<br>`eu-csddd.remedy` · Art. 12(1)
+
+</details>
+
+<a name="wse-eu-forced-labour"></a>
+
+### [Forced Labour Regulation](https://publications.europa.eu/resource/cellar/dff59c9d-b829-11ef-91ed-01aa75ed71a1.0006.03/DOC_1) · Products made with forced labour
+
+**What records can trace forced-labour concerns to affected production steps and goods?**<br>哪些紀錄能將強迫勞動疑慮追溯至相關製程及產品？
+
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2024/3015<br>[`eu-forced-labour`](../../catalog/atlas/eu.json#L2358) · Arts. 2(7), 3, 39
+
+**Limit · 界線** The Article 3 prohibition applies from 14 December 2027. A supplier statement alone cannot rule out forced labour. This preparatory question concerns the scope of the prohibition. It does not prescribe a statutory due diligence process.
+
+<details>
+<summary>Evidence checks · 佐證查核（1）</summary>
+
+- **Does the product review cover credible forced labour concerns at upstream extraction, harvesting or processing stages as well as final manufacture?**<br>產品審查是否涵蓋上游開採、採收或加工及最終製造階段可信的強迫勞動疑慮？<br>Evidence · 佐證 — Product genealogy, stage-specific evidence and unresolved findings for specialist review.<br>產品溯源表、各階段證據及待專業審查的未決事項。<br>`eu-forced-labour.production` · Arts. 2(7), 3, 39
 
 </details>
 
@@ -122,6 +164,27 @@ ILO · Framework / 架構 · Global · 1998, amended 2022<br>[`ilo-declaration`]
 
 </details>
 
+<a name="wse-ca-supply-chains"></a>
+
+### [Canada Supply Chains Act guidance](https://www.publicsafety.gc.ca/cnt/cntrng-crm/frcd-lbr-cndn-spply-chns/prpr-rprt-en.aspx) · Reporting on forced labour and child labour in supply chains
+
+**Can each reporting entity stand behind the activities, risks and actions described in its report?**<br>各申報實體是否均能佐證報告所述活動、風險及措施？
+
+Public Safety Canada · Guidance / 指引 · Canada · Guidance for entities, updated 18 December 2025<br>[`ca-supply-chains`](../../catalog/atlas/integrity.json#L48) · Joint reports, Mandatory information, Approval and attestation
+
+**Limit · 界線** Confirm entity status and reporting period under the Act. Filing a report cannot establish absence of forced labour or child labour.
+
+<details>
+<summary>Evidence checks · 佐證查核（3）</summary>
+
+- **For a joint report, does the information accurately describe every covered entity’s activities and risk profile?**<br>聯合報告是否準確描述每個涵蓋實體的活動及風險狀況？<br>Evidence · 佐證 — Legal names and entity-specific comparison of policies, operations and risks.<br>各實體法定名稱、政策、營運及風險比較表。<br>`ca-supply-chains.joint` · Joint reports under subsection 11(2)
+
+- **Does the report address any measures taken to remedy income lost by the most vulnerable families as a result of eliminating forced or child labour?**<br>報告是否說明為補救消除強迫勞動或童工導致最弱勢家庭收入損失所採取的措施？<br>Evidence · 佐證 — Relevant report passage and evidence for any action described.<br>相關報告段落及所述措施的佐證。<br>`ca-supply-chains.income` · Mandatory information, remediation of lost income
+
+- **Was the submitted report approved by the appropriate governing body or bodies and accompanied by a signed attestation?**<br>所提交報告是否經適當治理機關核准並附簽署聲明？<br>Evidence · 佐證 — Approval minutes and matching signed report version.<br>核准紀錄及相符的簽署報告版本。<br>`ca-supply-chains.approval` · Approval and attestation
+
+</details>
+
 <a name="wse-rba-code-8"></a>
 
 ### [RBA Code of Conduct](https://www.responsiblebusiness.org/media/docs/RBACodeofConduct8.0_English.pdf) · Responsible Business Alliance Code of Conduct
@@ -199,6 +262,23 @@ TSMC · Buyer / 買方要求 · Global · Version 3.0, 2026-07-06<br>[`tsmc-supp
 
 </details>
 
+<a name="wse-uk-harassment-prevention"></a>
+
+### [Equality Act 2010 s.40A](https://www.legislation.gov.uk/ukpga/2010/15/section/40A) · Employer duty to prevent sexual harassment
+
+**What preventive steps cover the workforce in this operation?**<br>這項業務的員工受到哪些職場性騷擾預防措施保障？
+
+UK Parliament · Law / 法規 · Great Britain · 2010 c. 15 · provision observed 14 Dec 2026<br>[`uk-harassment-prevention`](../../catalog/atlas/uk.json#L1097) · s.40A
+
+**Limit · 界線** Check the version in force. The revised text marks insertion of “all” on 30 October 2026. Protect confidentiality. An absence of complaints cannot show adequate prevention.
+
+<details>
+<summary>Evidence checks · 佐證查核（1）</summary>
+
+- **Can the employer evidence all reasonable steps to prevent sexual harassment in the course of employment under the revised duty?**<br>依修訂後規定，雇主能否證明已採取一切合理措施預防員工在職務中遭受性騷擾？<br>Evidence · 佐證 — Review contextual risks, prevention measures and implementation without identifying individuals.<br>在不揭露個人身分下檢視情境風險、預防措施及執行情形。<br>`uk-harassment-prevention.prevent` · s.40A(1)–(2)
+
+</details>
+
 <a name="wse-uk-modern-slavery"></a>
 
 ### [Modern Slavery Act 2015](https://www.legislation.gov.uk/ukpga/2015/30/section/54) · Transparency in supply chains
@@ -261,29 +341,9 @@ These questions guide investigation. No WSE evidence check is attached.<br>以�
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[CSDDD / CS3D](#wse-eu-csddd) · [Forced Labour Regulation](#wse-eu-forced-labour) · [Pay Transparency Directive](#wse-eu-pay-transparency) · [GRI 202](#wse-gri-202) · [GRI 401](#wse-gri-401) · [GRI 402](#wse-gri-402) · [GRI 404](#wse-gri-404) · [GRI 405](#wse-gri-405) · [GRI 406](#wse-gri-406) · [GRI 407](#wse-gri-407) · [GRI 408](#wse-gri-408) · [GRI 410](#wse-gri-410) · [GRI 411](#wse-gri-411) · [GRI 413](#wse-gri-413) · [IFC PS2](#wse-ifc-ps2) · [IFC PS5](#wse-ifc-ps5) · [IFC PS7](#wse-ifc-ps7) · [IPC-1401](#wse-ipc-1401) · [ISO 26000](#wse-iso-26000-2010) · [ISO 45001](#wse-iso-45001-2018) · [ISO 45003](#wse-iso-45003-2021) · [OECD due diligence guidance](#wse-oecd-rbc) · [OECD MNE Guidelines](#wse-oecd-mne) · [UNGPs](#wse-un-guiding-principles) · [UN Global Compact](#wse-un-global-compact)
+[Pay Transparency Directive](#wse-eu-pay-transparency) · [GRI 202](#wse-gri-202) · [GRI 401](#wse-gri-401) · [GRI 402](#wse-gri-402) · [GRI 404](#wse-gri-404) · [GRI 405](#wse-gri-405) · [GRI 406](#wse-gri-406) · [GRI 407](#wse-gri-407) · [GRI 408](#wse-gri-408) · [GRI 410](#wse-gri-410) · [GRI 411](#wse-gri-411) · [GRI 413](#wse-gri-413) · [IFC PS2](#wse-ifc-ps2) · [IFC PS5](#wse-ifc-ps5) · [IFC PS7](#wse-ifc-ps7) · [IPC-1401](#wse-ipc-1401) · [ISO 26000](#wse-iso-26000-2010) · [ISO 45001](#wse-iso-45001-2018) · [ISO 45003](#wse-iso-45003-2021) · [OECD due diligence guidance](#wse-oecd-rbc) · [OECD MNE Guidelines](#wse-oecd-mne) · [UNGPs](#wse-un-guiding-principles) · [UN Global Compact](#wse-un-global-compact)
 
 </details>
-
-<a name="wse-eu-csddd"></a>
-
-### [CSDDD / CS3D](https://publications.europa.eu/resource/cellar/a416fd73-3a66-11ef-a1cb-01aa75ed71a1.0006.03/DOC_1) · Corporate sustainability due diligence
-
-**Which actual or potential impacts in the chain of activities require prioritisation?**<br>活動鏈中有哪些實際或潛在衝擊須優先處理？
-
-European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2024/1760<br>[`eu-csddd`](../../catalog/atlas/eu.json#L720) · Arts. 2, 7–16, 37
-
-**Limit · 界線** The original text has been amended. Verify 2025/794 and 2026/470, implementation and dates before selecting controls.
-
-<a name="wse-eu-forced-labour"></a>
-
-### [Forced Labour Regulation](https://publications.europa.eu/resource/cellar/dff59c9d-b829-11ef-91ed-01aa75ed71a1.0006.03/DOC_1) · Products made with forced labour
-
-**What records can trace forced-labour concerns to affected production steps and goods?**<br>哪些紀錄能將強迫勞動疑慮追溯至相關製程及產品？
-
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2024/3015<br>[`eu-forced-labour`](../../catalog/atlas/eu.json#L1904) · Arts. 3, 39
-
-**Limit · 界線** The Article 3 prohibition applies from 14 December 2027. A supplier statement alone cannot rule out forced labour.
 
 <a name="wse-eu-pay-transparency"></a>
 
@@ -291,7 +351,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 **When must this employer disclose starting pay or report pay gaps?**<br>此雇主何時須揭露起薪或申報薪酬差距？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2023/970<br>[`eu-pay-transparency`](../../catalog/atlas/eu.json#L2315) · Arts. 5, 9
+European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2023/970<br>[`eu-pay-transparency`](../../catalog/atlas/eu.json#L2887) · Arts. 5, 9
 
 **Limit · 界線** Check workforce thresholds, staged reporting and national implementation separately from recruitment duties.
 

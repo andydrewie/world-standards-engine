@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（14）](#checks) · [Reference only · 僅供查閱（61）](#references) · [Registered rules · 已登錄規則（10）](#rules)
+[Evidence checks · 可查核來源（25）](#checks) · [Reference only · 僅供查閱（58）](#references) · [Registered rules · 已登錄規則（10）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[BMW Group CSR](#wse-bmw-group-csr) · [GPSR](#wse-eu-gpsr) · [Ford CSR](#wse-ford-csr) · [Ford PPAP](#wse-ford-ppap) · [General Motors CSR](#wse-general-motors-csr) · [J-STD-001xA/A-610xA](#wse-j-std-001xa-a-610xa) · [IVECO Group CSR](#wse-iveco-group-csr) · [Renault Group CSR](#wse-renault-group-csr) · [Stellantis CSR](#wse-stellantis-csr) · [VDA 6.3](#wse-vda-6-3) · [Volkswagen Group CSR](#wse-volkswagen-group-csr) · [Volvo Group CSR](#wse-volvo-group-csr) · [WCAG 2.2](#wse-digital-wcag) · [Internal policy P08](#wse-wse-supplier-substitution)
+[BMW Group CSR](#wse-bmw-group-csr) · [Animal-origin food traceability](#wse-eu-animal-food-trace) · [Cosmetics Regulation](#wse-eu-cosmetics) · [EMC Directive](#wse-eu-emc) · [EU market surveillance](#wse-eu-market-surveillance) · [Food information to consumers](#wse-eu-food-information) · [GPSR](#wse-eu-gpsr) · [Low Voltage Directive](#wse-eu-lvd) · [MDR](#wse-eu-mdr) · [PPE Regulation](#wse-eu-ppe) · [Textile fibre labelling](#wse-eu-textile-fibres) · [Ford CSR](#wse-ford-csr) · [Ford PPAP](#wse-ford-ppap) · [General Motors CSR](#wse-general-motors-csr) · [J-STD-001xA/A-610xA](#wse-j-std-001xa-a-610xa) · [IVECO Group CSR](#wse-iveco-group-csr) · [Renault Group CSR](#wse-renault-group-csr) · [Stellantis CSR](#wse-stellantis-csr) · [Consumer Rights Act 2015 s.9](#wse-uk-consumer-quality) · [Sale of Goods Act 1979 s.14](#wse-uk-sale-fitness) · [VDA 6.3](#wse-vda-6-3) · [Volkswagen Group CSR](#wse-volkswagen-group-csr) · [Volvo Group CSR](#wse-volvo-group-csr) · [WCAG 2.2](#wse-digital-wcag) · [Internal policy P08](#wse-wse-supplier-substitution)
 
 </details>
 
@@ -38,13 +38,108 @@ BMW Group · Buyer / 買方要求 · Global · Version 4.0, April 2021<br>[`bmw-
 
 </details>
 
+<a name="wse-eu-animal-food-trace"></a>
+
+### [Animal-origin food traceability](https://publications.europa.eu/resource/cellar/969ed212-c6bd-463d-84e9-286cccf4f913.0009.03/DOC_1) · Consignment records for food of animal origin
+
+**Can the recipient reconstruct a consignment and identify the owners at dispatch and receipt?**<br>收貨方能否還原該批貨物的資料並辨識發貨與收貨時的貨主？
+
+European Commission · Law / 法規 · EU · Implementing Regulation (EU) No 931/2011<br>[`eu-animal-food-trace`](../../catalog/atlas/integrity.json#L275) · Arts. 2–3
+
+**Limit · 界線** Confirm food category and the Article 2 exclusion for certain mixed foods. Other traceability duties can also apply.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Do dispatch records link the lot, date, description and quantity to both businesses and any different owners?**<br>發貨紀錄是否將批號、日期、品名及數量連結至雙方業者及不同的貨主？<br>Evidence · 佐證 — Consignment record with business and owner names and addresses.<br>載有業者及貨主名稱、地址的託運紀錄。<br>`eu-animal-food-trace.shipment` · Art. 3(1)(a)–(h)
+
+- **Are records updated daily and kept at least until the food can reasonably be assumed to have been consumed?**<br>紀錄是否每日更新並至少保存至可合理推定食品已食用的時間？<br>Evidence · 佐證 — Update history and product-specific retention rationale.<br>更新歷程與該產品的保存期限依據。<br>`eu-animal-food-trace.updates` · Art. 3(3)
+
+</details>
+
+<a name="wse-eu-cosmetics"></a>
+
+### [Cosmetics Regulation](https://publications.europa.eu/resource/cellar/4100396c-575c-4150-8d92-e7c23ab1ce97.0006.02/DOC_1) · Cosmetic product notification and batch distribution
+
+**Can a notified cosmetic product be traced through its distribution partners?**<br>能否追溯已通報化粧品的經銷流向？
+
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EC) No 1223/2009<br>[`eu-cosmetics`](../../catalog/atlas/integrity.json#L404) · Arts. 7, 13
+
+**Limit · 界線** Check responsible person, distributor role, current amendments and any additional notification duties. Notification alone cannot establish safety.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Before market placement, did the responsible person notify the product identity and the address where its information file is accessible?**<br>責任人是否在上市前通報產品身分及可查閱產品資訊檔案的地址？<br>Evidence · 佐證 — Notification receipt, product names, file location and first market date.<br>通報收據、產品名稱、檔案位置及首次上市日期。<br>`eu-cosmetics.notice` · Art. 13(1)(a)–(b)
+
+- **Can a distributor identify the supplying distributor or responsible person and downstream distributors for three years after the batch was made available to it?**<br>經銷商能否在取得該批產品後三年內辨識供貨的經銷商或責任人及下游經銷商？<br>Evidence · 佐證 — Batch-level receipt and delivery ledger.<br>按批次編列的收貨及交貨明細。<br>`eu-cosmetics.distribution` · Art. 7
+
+</details>
+
+<a name="wse-eu-emc"></a>
+
+### [EMC Directive](https://publications.europa.eu/resource/cellar/a0c91ade-b71f-11e3-86f9-01aa75ed71a1.0006.03/DOC_1) · Electromagnetic compatibility
+
+**Do emissions and immunity tests represent the apparatus as supplied?**<br>電磁干擾與耐受測試是否代表實際供貨的設備配置？
+
+European Parliament and Council of the European Union · Law / 法規 · EU · Directive 2014/30/EU<br>[`eu-emc`](../../catalog/atlas/eu.json#L2524) · Art. 7 and Annex I
+
+**Limit · 界線** Confirm apparatus versus fixed installation status and product-specific exclusions.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Do series production controls account for changes in the apparatus design and the standards used to declare conformity?**<br>量產管制是否納入設備設計及宣告符合性所採標準的變更？<br>Evidence · 佐證 — Revision history and documented conformity review for the production run.<br>版本歷程及該批生產的符合性審查紀錄。<br>`eu-emc.series` · Art. 7(4)
+
+- **Can the supplied apparatus be identified by type, batch, serial or equivalent identifier at the permitted location?**<br>能否從允許標示的位置，以型別、批號、序號或同等識別碼辨識所交付設備？<br>Evidence · 佐證 — Marking photograph or justified packaging or document alternative.<br>標示照片或改用包裝或文件標示的理由與證據。<br>`eu-emc.identity` · Art. 7(5)
+
+</details>
+
+<a name="wse-eu-market-surveillance"></a>
+
+### [EU market surveillance](https://publications.europa.eu/resource/cellar/903d90ee-9712-11e9-9369-01aa75ed71a1.0006.03/DOC_1) · Economic operator for covered products
+
+**Which EU economic operator is responsible for this product’s conformity records?**<br>此產品的符合性紀錄由哪個歐盟經濟營運者負責？
+
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2019/1020<br>[`eu-market-surveillance`](../../catalog/atlas/integrity.json#L146) · Art. 4(1)–(5)
+
+**Limit · 界線** Check Article 4(5) legislation, operator role, fulfilment route and sector rules. This check cannot establish product safety.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the product, packaging, parcel or accompanying document identify the responsible EU operator and include a postal address?**<br>產品、包裝、包裹或隨附文件是否標明歐盟責任業者及郵寄地址？<br>Evidence · 佐證 — Operator role and actual shipment markings or documentation.<br>業者角色及出貨實際標示或文件。<br>`eu-market-surveillance.contact` · Art. 4(2), (4)
+
+- **Where required, has that operator verified that the applicable declaration and technical documentation were drawn up?**<br>須備文件時，該業者是否已確認適用的聲明及技術文件均已編製？<br>Evidence · 佐證 — Declaration of conformity or performance, technical file index and verification record.<br>符合性或性能聲明、技術檔案索引及核對紀錄。<br>`eu-market-surveillance.file` · Art. 4(3)(a)
+
+</details>
+
+<a name="wse-eu-food-information"></a>
+
+### [Food information to consumers](https://publications.europa.eu/resource/cellar/519f20de-6cb8-46d0-b02f-412e34d5a653.0018.03/DOC_1) · Allergen information and labelling
+
+**Does the retail label reflect the allergen information for this formulation?**<br>零售標示是否反映此配方的過敏原資訊？
+
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) No 1169/2011<br>[`eu-food-information`](../../catalog/atlas/integrity.json#L318) · Arts. 9(1)(c), 21 and Annex II
+
+**Limit · 界線** Check the current Annex II, food name exception, ingredient list rules and presentation format. This does not assess cross-contact risk.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Where required, does the ingredients list identify the relevant Annex II allergens from ingredients or processing aids still present in the product?**<br>適用時，成分表是否指明產品中仍存在的原料或加工助劑所含附件二過敏原？<br>Evidence · 佐證 — Current formulation, supplier specifications and final label proof.<br>現行配方、供應商規格與最終標籤校樣。<br>`eu-food-information.recipe` · Arts. 9(1)(c), 21(1)(a)
+
+- **Are the required allergen names visibly distinguished from other ingredients in the list?**<br>成分表中須揭露的過敏原名稱是否與其他成分明顯區分？<br>Evidence · 佐證 — Printed label sample at production size.<br>實際印刷尺寸的標籤樣本。<br>`eu-food-information.emphasis` · Art. 21(1)(b)
+
+</details>
+
 <a name="wse-eu-gpsr"></a>
 
 ### [GPSR](https://publications.europa.eu/resource/cellar/b5f5fb53-f906-11ed-a05c-01aa75ed71a1.0006.03/DOC_1) · General Product Safety Regulation
 
 **Can a consumer identify the product, responsible parties and safety information from the online offer?**<br>消費者能否從網路商品頁辨識產品、責任方與安全資訊？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2023/988<br>[`eu-gpsr`](../../catalog/atlas/eu.json#L1955) · Art. 19
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2023/988<br>[`eu-gpsr`](../../catalog/atlas/eu.json#L2423) · Art. 19
 
 **Limit · 界線** Distance sales for covered consumer products. Check sector-specific rules and the manufacturer’s place of establishment.
 
@@ -58,6 +153,82 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 - **Does the offer identify the exact product variant?**<br>商品頁能否識別確切的產品款式？<br>Evidence · 佐證 — Match the picture, type and identifiers to the sale item.<br>將圖片、類型及識別碼與銷售品項核對。<br>`eu-gpsr.product` · Art. 19(c)
 
 - **Are required warnings or safety notices visible in the appropriate language?**<br>頁面是否以適當語言清楚顯示必要警告或安全資訊？<br>Evidence · 佐證 — Compare the localised offer to the applicable safety information for the target market.<br>核對在地化商品頁與目標市場適用的安全資訊。<br>`eu-gpsr.warnings` · Art. 19(d)
+
+</details>
+
+<a name="wse-eu-lvd"></a>
+
+### [Low Voltage Directive](https://publications.europa.eu/resource/cellar/13ab8bf5-b721-11e3-86f9-01aa75ed71a1.0006.03/DOC_1) · Electrical equipment within certain voltage limits
+
+**Can test evidence for the revised equipment be mapped to applicable electrical safety objectives?**<br>改版設備的測試證據能否對應適用的電氣安全目標？
+
+European Parliament and Council of the European Union · Law / 法規 · EU · Directive 2014/35/EU<br>[`eu-lvd`](../../catalog/atlas/eu.json#L2567) · Art. 6 and Annex I
+
+**Limit · 界線** Check voltage range, exclusions and relevant harmonised standard editions.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **After demonstrating conformity, did the manufacturer draw up the EU declaration and affix the CE marking for this equipment?**<br>證明符合要求後，製造商是否為此設備出具歐盟符合性聲明並加貼 CE 標誌？<br>Evidence · 佐證 — Conformity file, declaration and matching product marking.<br>符合性檔案、聲明及對應產品標示。<br>`eu-lvd.declaration` · Art. 6(2)
+
+- **Can the manufacturer retrieve the technical documentation and EU declaration for ten years after market placement?**<br>製造商是否能在投放市場後十年內調出技術文件及歐盟符合性聲明？<br>Evidence · 佐證 — Market date and retention record for both documents.<br>上市日期及兩份文件的留存紀錄。<br>`eu-lvd.retention` · Art. 6(3)
+
+</details>
+
+<a name="wse-eu-mdr"></a>
+
+### [MDR](https://publications.europa.eu/resource/cellar/83bdc18f-315d-11e7-9412-01aa75ed71a1.0006.03/DOC_1) · Medical devices
+
+**Does the conformity assessment route match the device’s intended purpose and risk classification?**<br>符合性評估途徑是否符合醫療器材的預定用途與風險分類？
+
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2017/745<br>[`eu-mdr`](../../catalog/atlas/eu.json#L2627) · Arts. 10, 52 and Annex VIII
+
+**Limit · 界線** Confirm qualification, classification and applicable certificate transition. A supplier certificate alone cannot determine market access.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the device manufacturer’s quality system cover selection and control of this supplier or subcontractor?**<br>醫療器材製造商的品質系統是否涵蓋該供應商或分包商的遴選與管制？<br>Evidence · 佐證 — Supplier qualification, scope of subcontracted work and ongoing controls.<br>供應商資格審查、分包工作範圍及持續管制紀錄。<br>`eu-mdr.supplier` · Art. 10(9)(d)
+
+- **Is the risk management system documented and maintained for the device through its life cycle?**<br>器材生命週期內，是否持續維護風險管理系統並留下文件紀錄？<br>Evidence · 佐證 — Device risk file and evidence of review after relevant changes.<br>器材風險檔案及相關變更後的審查證據。<br>`eu-mdr.risk` · Art. 10(2) and Annex I, Section 3
+
+</details>
+
+<a name="wse-eu-ppe"></a>
+
+### [PPE Regulation](https://publications.europa.eu/resource/cellar/eb5411ef-f714-11e5-abb1-01aa75ed71a1.0006.03/DOC_1) · Identification and traceability of personal protective equipment
+
+**Can a recall team trace the affected equipment from its markings through distribution?**<br>召回團隊能否根據標示追溯受影響防護裝備的流向？
+
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2016/425<br>[`eu-ppe`](../../catalog/atlas/integrity.json#L189) · Arts. 8, 13
+
+**Limit · 界線** Confirm product classification, exclusions and conformity assessment separately. Retention periods follow the relevant supply events.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Can the equipment be identified from its type, batch, serial or equivalent marking at a permitted location?**<br>是否能從允許位置所示的型別、批號、序號或同等標示辨識此防護裝備？<br>Evidence · 佐證 — Product photo or packaging or document evidence where the equipment cannot carry the marking.<br>產品照片或裝備無法標示時的包裝或文件佐證。<br>`eu-ppe.mark` · Art. 8(5)
+
+- **Can the operator identify suppliers and business recipients for ten years after each respective receipt or supply?**<br>業者能否在各次收貨或供貨後十年內辨識相應的供應商及下游業者？<br>Evidence · 佐證 — Inbound and outbound records linked to the affected equipment and dates.<br>對應受影響裝備及日期的進出貨紀錄。<br>`eu-ppe.trace` · Art. 13
+
+</details>
+
+<a name="wse-eu-textile-fibres"></a>
+
+### [Textile fibre labelling](https://publications.europa.eu/resource/cellar/85f446fd-05a5-47d7-b0d3-96418710a1e0.0011.03/DOC_1) · Fibre composition disclosure in stores and online
+
+**Can the customer see the correct fibre composition before purchase?**<br>顧客是否能在購買前看到正確的纖維成分？
+
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) No 1007/2011<br>[`eu-textile-fibres`](../../catalog/atlas/integrity.json#L361) · Arts. 14, 16
+
+**Limit · 界線** Confirm the applicable composition method, permitted names, language, exemptions and business-to-business document route.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **For labelled retail products, is the fibre label durable, visible, legible, accessible and securely attached?**<br>使用標籤的零售紡織品，其纖維標籤是否耐用、清楚可見、易讀、可查看並牢固附著？<br>Evidence · 佐證 — Finished garment inspection and label sample.<br>成品檢驗紀錄及標籤樣本。<br>`eu-textile-fibres.retail` · Art. 14(1)
+
+- **Is the composition clearly visible to consumers before completing an online purchase?**<br>消費者完成線上購買前是否能清楚看見纖維成分？<br>Evidence · 佐證 — Dated product listing for the exact variant and its approved composition.<br>該款式附日期的商品頁面及已確認的成分資料。<br>`eu-textile-fibres.online` · Art. 16(1)
 
 </details>
 
@@ -186,6 +357,40 @@ Stellantis · Buyer / 買方要求 · Global · Version 1, issued June 2025, eff
 
 </details>
 
+<a name="wse-uk-consumer-quality"></a>
+
+### [Consumer Rights Act 2015 s.9](https://www.legislation.gov.uk/ukpga/2015/15/section/9) · Satisfactory quality of consumer goods
+
+**Will the goods meet reasonable quality expectations?**<br>商品能否符合合理的品質期待？
+
+UK Parliament · Law / 法規 · UK · 2015 c. 15 · provision observed 14 Dec 2026<br>[`uk-consumer-quality`](../../catalog/atlas/uk.json#L1362) · s.9
+
+**Limit · 界線** Consumer supply branch. Consider exceptions, relevant public statements and circumstances. Product safety duties remain separate.
+
+<details>
+<summary>Evidence checks · 佐證查核（1）</summary>
+
+- **Does the review consider relevant aspects of quality including safety and durability?**<br>審查是否考量安全性、耐用性等相關品質面向？<br>Evidence · 佐證 — Compare description, price where relevant, reliability evidence and observed defects.<br>比對說明、相關價格、可靠性佐證及已知缺陷。<br>`uk-consumer-quality.quality` · s.9(2)–(3)
+
+</details>
+
+<a name="wse-uk-sale-fitness"></a>
+
+### [Sale of Goods Act 1979 s.14](https://www.legislation.gov.uk/ukpga/1979/54/section/14) · Fitness for the buyer’s disclosed purpose
+
+**Did the supplier know the specific purpose for this component?**<br>供應商是否知悉這項零件的特定用途？
+
+UK Parliament · Law / 法規 · UK · 1979 c. 54 · provision observed 14 Dec 2026<br>[`uk-sale-fitness`](../../catalog/atlas/uk.json#L1393) · s.14
+
+**Limit · 界線** Business sale example. Establish communication and reasonable reliance on skill or judgement, applicable exclusions and statutory regime.
+
+<details>
+<summary>Evidence checks · 佐證查核（1）</summary>
+
+- **Where the implied term applies, are the goods reasonably fit for the purpose made known?**<br>適用默示條款時，貨物是否合理適合已告知的用途？<br>Evidence · 佐證 — Trace the disclosed operating conditions to qualification evidence.<br>將已告知的操作條件對應至驗證佐證。<br>`uk-sale-fitness.purpose` · s.14(3)
+
+</details>
+
 <a name="wse-vda-6-3"></a>
 
 ### [VDA 6.3](https://vda-qmc.de/en/aus-und-weiterbildung/vda-6-3-faq/) · Automotive process audit
@@ -282,7 +487,7 @@ These questions guide investigation. No WSE evidence check is attached.<br>以�
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[AIAG Automotive Quality Core Tools](#wse-aiag-core-tools) · [Digital Services Act](#wse-eu-dsa) · [EMC Directive](#wse-eu-emc) · [European Accessibility Act](#wse-eu-accessibility) · [IVDR](#wse-eu-ivdr) · [Low Voltage Directive](#wse-eu-lvd) · [Machinery Directive](#wse-eu-machinery) · [Machinery Regulation](#wse-eu-machinery-regulation) · [MDR](#wse-eu-mdr) · [Product Liability Directive](#wse-eu-product-liability) · [Radio Equipment Directive](#wse-eu-radio) · [Right to repair](#wse-eu-repair) · [GRI 416](#wse-gri-416) · [GRI 417](#wse-gri-417) · [Geely Holding Group CSR](#wse-geely-holding-group-csr) · [IATF 16949](#wse-iatf-16949) · [MAQMSR](#wse-iatf-maqmsr) · [IEC 60204-1](#wse-iec-60204-1-2016) · [IEC 61010-1](#wse-iec-61010-1-2010) · [IEC 61508-1](#wse-iec-61508-1-2010) · [IEC 62061](#wse-iec-62061-2021) · [IPC-1602](#wse-ipc-1602) · [IPC-2221](#wse-ipc-2221) · [IPC-6012](#wse-ipc-6012) · [IPC-6012xA](#wse-ipc-6012xa) · [IPC-6013](#wse-ipc-6013) · [IPC-6018](#wse-ipc-6018) · [IPC-7095](#wse-ipc-7095) · [IPC-7711/21](#wse-ipc-7711-21) · [IPC-9701](#wse-ipc-9701) · [IPC-A-600](#wse-ipc-a-600) · [IPC-A-610](#wse-ipc-a-610) · [IPC/WHMA-A-620](#wse-ipc-whma-a-620) · [J-STD-001](#wse-j-std-001) · [J-STD-020](#wse-j-std-020) · [ISO 9000](#wse-iso-9000-2026) · [ISO 9001](#wse-iso-9001-2015) · [ISO 9001](#wse-iso-9001-2026) · [ISO 9004](#wse-iso-9004-2018) · [ISO 10002](#wse-iso-10002-2018) · [ISO 10005](#wse-iso-10005-2018) · [ISO 10006](#wse-iso-10006-2017) · [ISO 10007](#wse-iso-10007-2017) · [ISO 10012](#wse-iso-10012-2026) · [ISO 10218-1](#wse-iso-10218-1-2025) · [ISO 12100](#wse-iso-12100-2010) · [ISO 13485](#wse-iso-13485-2016) · [ISO 13849-1](#wse-iso-13849-1-2023) · [ISO 13849-2](#wse-iso-13849-2-2012) · [ISO 14644-14](#wse-iso-14644-14-2026) · [ISO 14971](#wse-iso-14971-2019) · [ISO 21448](#wse-iso-21448-2022) · [ISO 22000](#wse-iso-22000-2018) · [ISO 22005](#wse-iso-22005-2007) · [ISO 26262-2](#wse-iso-26262-2-2018) · [ISO 26262-8](#wse-iso-26262-8-2018) · [Mercedes-Benz CSR](#wse-mercedes-benz-csr) · [SEMI S2](#wse-semi-s2) · [SEMI S3](#wse-semi-s3) · [SEMI S10](#wse-semi-s10) · [SEMI S22](#wse-semi-s22)
+[AIAG Automotive Quality Core Tools](#wse-aiag-core-tools) · [Digital Services Act](#wse-eu-dsa) · [European Accessibility Act](#wse-eu-accessibility) · [IVDR](#wse-eu-ivdr) · [Machinery Directive](#wse-eu-machinery) · [Machinery Regulation](#wse-eu-machinery-regulation) · [Product Liability Directive](#wse-eu-product-liability) · [Radio Equipment Directive](#wse-eu-radio) · [Right to repair](#wse-eu-repair) · [GRI 416](#wse-gri-416) · [GRI 417](#wse-gri-417) · [Geely Holding Group CSR](#wse-geely-holding-group-csr) · [IATF 16949](#wse-iatf-16949) · [MAQMSR](#wse-iatf-maqmsr) · [IEC 60204-1](#wse-iec-60204-1-2016) · [IEC 61010-1](#wse-iec-61010-1-2010) · [IEC 61508-1](#wse-iec-61508-1-2010) · [IEC 62061](#wse-iec-62061-2021) · [IPC-1602](#wse-ipc-1602) · [IPC-2221](#wse-ipc-2221) · [IPC-6012](#wse-ipc-6012) · [IPC-6012xA](#wse-ipc-6012xa) · [IPC-6013](#wse-ipc-6013) · [IPC-6018](#wse-ipc-6018) · [IPC-7095](#wse-ipc-7095) · [IPC-7711/21](#wse-ipc-7711-21) · [IPC-9701](#wse-ipc-9701) · [IPC-A-600](#wse-ipc-a-600) · [IPC-A-610](#wse-ipc-a-610) · [IPC/WHMA-A-620](#wse-ipc-whma-a-620) · [J-STD-001](#wse-j-std-001) · [J-STD-020](#wse-j-std-020) · [ISO 9000](#wse-iso-9000-2026) · [ISO 9001](#wse-iso-9001-2015) · [ISO 9001](#wse-iso-9001-2026) · [ISO 9004](#wse-iso-9004-2018) · [ISO 10002](#wse-iso-10002-2018) · [ISO 10005](#wse-iso-10005-2018) · [ISO 10006](#wse-iso-10006-2017) · [ISO 10007](#wse-iso-10007-2017) · [ISO 10012](#wse-iso-10012-2026) · [ISO 10218-1](#wse-iso-10218-1-2025) · [ISO 12100](#wse-iso-12100-2010) · [ISO 13485](#wse-iso-13485-2016) · [ISO 13849-1](#wse-iso-13849-1-2023) · [ISO 13849-2](#wse-iso-13849-2-2012) · [ISO 14644-14](#wse-iso-14644-14-2026) · [ISO 14971](#wse-iso-14971-2019) · [ISO 21448](#wse-iso-21448-2022) · [ISO 22000](#wse-iso-22000-2018) · [ISO 22005](#wse-iso-22005-2007) · [ISO 26262-2](#wse-iso-26262-2-2018) · [ISO 26262-8](#wse-iso-26262-8-2018) · [Mercedes-Benz CSR](#wse-mercedes-benz-csr) · [SEMI S2](#wse-semi-s2) · [SEMI S3](#wse-semi-s3) · [SEMI S10](#wse-semi-s10) · [SEMI S22](#wse-semi-s22)
 
 </details>
 
@@ -306,23 +511,13 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 **Limit · 界線** Check platform function, micro and small enterprise exceptions and territorial reach.
 
-<a name="wse-eu-emc"></a>
-
-### [EMC Directive](https://publications.europa.eu/resource/cellar/a0c91ade-b71f-11e3-86f9-01aa75ed71a1.0006.03/DOC_1) · Electromagnetic compatibility
-
-**Do emissions and immunity tests represent the apparatus as supplied?**<br>電磁干擾與耐受測試是否代表實際供貨的設備配置？
-
-European Parliament and Council of the European Union · Law / 法規 · EU · Directive 2014/30/EU<br>[`eu-emc`](../../catalog/atlas/eu.json#L2056) · Art. 7 and Annex I
-
-**Limit · 界線** Confirm apparatus versus fixed installation status and product-specific exclusions.
-
 <a name="wse-eu-accessibility"></a>
 
 ### [European Accessibility Act](https://publications.europa.eu/resource/cellar/6eb3ceb5-8905-11e9-9369-01aa75ed71a1.0006.03/DOC_1) · Accessibility requirements for products and services
 
 **Which access barriers remain in the covered product or service?**<br>受規範產品或服務仍存在哪些使用障礙？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2019/882<br>[`eu-accessibility`](../../catalog/atlas/eu.json#L2141) · Art. 4 and Annex I
+European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2019/882<br>[`eu-accessibility`](../../catalog/atlas/eu.json#L2687) · Art. 4 and Annex I
 
 **Limit · 界線** Check listed categories, exemptions, transition and national implementation.
 
@@ -332,19 +527,9 @@ European Parliament and Council of the European Union · Law / 法規 · EU · D
 
 **Is the chosen assessment route supported for the diagnostic device class?**<br>所選評估途徑是否符合該體外診斷醫療器材的分類？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2017/746<br>[`eu-ivdr`](../../catalog/atlas/eu.json#L2124) · Arts. 10, 48 and Annex VIII
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2017/746<br>[`eu-ivdr`](../../catalog/atlas/eu.json#L2670) · Arts. 10, 48 and Annex VIII
 
 **Limit · 界線** Check stated intended purpose, risk class and amended transition dates.
-
-<a name="wse-eu-lvd"></a>
-
-### [Low Voltage Directive](https://publications.europa.eu/resource/cellar/13ab8bf5-b721-11e3-86f9-01aa75ed71a1.0006.03/DOC_1) · Electrical equipment within certain voltage limits
-
-**Can test evidence for the revised equipment be mapped to applicable electrical safety objectives?**<br>改版設備的測試證據能否對應適用的電氣安全目標？
-
-European Parliament and Council of the European Union · Law / 法規 · EU · Directive 2014/35/EU<br>[`eu-lvd`](../../catalog/atlas/eu.json#L2073) · Art. 6 and Annex I
-
-**Limit · 界線** Check voltage range, exclusions and relevant harmonised standard editions.
 
 <a name="wse-eu-machinery"></a>
 
@@ -352,7 +537,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · D
 
 **Does the machine’s conformity file cover this guarding configuration and intended use?**<br>機械符合性文件是否涵蓋此防護配置及預定用途？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Directive 2006/42/EC<br>[`eu-machinery`](../../catalog/atlas/eu.json#L2022) · Art. 5 and Annex I
+European Parliament and Council of the European Union · Law / 法規 · EU · Directive 2006/42/EC<br>[`eu-machinery`](../../catalog/atlas/eu.json#L2490) · Art. 5 and Annex I
 
 **Limit · 界線** Check national implementation, partially completed machinery and the transition to Regulation (EU) 2023/1230.
 
@@ -362,19 +547,9 @@ European Parliament and Council of the European Union · Law / 法規 · EU · D
 
 **What documentation will the manufacturer need for the revised machine under the new regime?**<br>新制度下，製造商須為改版機械準備哪些文件？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2023/1230<br>[`eu-machinery-regulation`](../../catalog/atlas/eu.json#L2039) · Arts. 10, 54 and Annex III
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2023/1230<br>[`eu-machinery-regulation`](../../catalog/atlas/eu.json#L2507) · Arts. 10, 54 and Annex III
 
 **Limit · 界線** Check the corrected text, staged application and market placement date before switching regimes.
-
-<a name="wse-eu-mdr"></a>
-
-### [MDR](https://publications.europa.eu/resource/cellar/83bdc18f-315d-11e7-9412-01aa75ed71a1.0006.03/DOC_1) · Medical devices
-
-**Does the conformity assessment route match the device’s intended purpose and risk classification?**<br>符合性評估途徑是否符合醫療器材的預定用途與風險分類？
-
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2017/745<br>[`eu-mdr`](../../catalog/atlas/eu.json#L2107) · Arts. 10, 52 and Annex VIII
-
-**Limit · 界線** Confirm qualification, classification and applicable certificate transition. A supplier certificate alone cannot determine market access.
 
 <a name="wse-eu-product-liability"></a>
 
@@ -382,7 +557,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 **Which operator and product version are relevant to a potential defect claim?**<br>潛在瑕疵求償涉及哪一經濟營運者與產品版本？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2024/2853<br>[`eu-product-liability`](../../catalog/atlas/eu.json#L2158) · Arts. 7–8
+European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2024/2853<br>[`eu-product-liability`](../../catalog/atlas/eu.json#L2704) · Arts. 7–8
 
 **Limit · 界線** Check product date and national law. A conformity record alone cannot decide liability.
 
@@ -392,7 +567,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · D
 
 **Which combinations of radio hardware and software are covered by the conformity assessment?**<br>符合性評估涵蓋哪些無線電硬體與軟體組合？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Directive 2014/53/EU<br>[`eu-radio`](../../catalog/atlas/eu.json#L2090) · Arts. 3, 10
+European Parliament and Council of the European Union · Law / 法規 · EU · Directive 2014/53/EU<br>[`eu-radio`](../../catalog/atlas/eu.json#L2610) · Arts. 3, 10
 
 **Limit · 界線** Check intended bands, applicable delegated measures and amendments for the product date.
 
@@ -402,7 +577,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · D
 
 **Does a listed repairability requirement cover this consumer’s product?**<br>消費者持有的產品是否屬於列明的維修要求範圍？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2024/1799<br>[`eu-repair`](../../catalog/atlas/eu.json#L2175) · Art. 5 and Annex II
+European Parliament and Council of the European Union · Law / 法規 · EU · Directive (EU) 2024/1799<br>[`eu-repair`](../../catalog/atlas/eu.json#L2721) · Art. 5 and Annex II
 
 **Limit · 界線** Check the product-specific EU measure and national implementation before determining the manufacturer’s duty.
 

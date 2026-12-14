@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（4）](#checks) · [Reference only · 僅供查閱（35）](#references) · [Registered rules · 已登錄規則（0）](#rules)
+[Evidence checks · 可查核來源（10）](#checks) · [Reference only · 僅供查閱（35）](#references) · [Registered rules · 已登錄規則（0）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -13,6 +13,13 @@ Open a title for the source or an ID for the WSE record. Confirm the applicable 
 ## Sources with evidence checks · 可查核來源
 
 Expand a source to see the evidence to request. Each question depends on a reviewed scope.<br>展開各來源查看應備佐證。每項查核均須先審查適用範圍。
+
+<details>
+<summary>Jump to a source · 快速查找</summary>
+
+[Basel DIS10](#wse-basel-dis10) · [Basel LCR20](#wse-basel-lcr20) · [BCBS 239](#wse-bcbs-239) · [FinCEN CDD Rule](#wse-fincen-cdd) · [Bribery Act 2010 s.8](#wse-uk-bribery-associates) · [Economic Crime and Corporate Transparency Act 2023 s.201](#wse-uk-eccta-size) · [Economic Crime and Corporate Transparency Act 2023 s.202](#wse-uk-eccta-parent) · [Money Laundering Regulations 2017 reg. 27](#wse-uk-mlr-27) · [Money Laundering Regulations 2017 reg. 28](#wse-uk-mlr-28) · [Money Laundering Regulations 2017 reg. 40](#wse-uk-mlr-40)
+
+</details>
 
 <a name="wse-basel-dis10"></a>
 
@@ -81,6 +88,112 @@ FinCEN · Law / 法規 · US · Final rule and 2026 exceptive relief<br>[`fincen
 <summary>Evidence checks · 佐證查核（1）</summary>
 
 - **Is the purpose of the customer relationship documented for risk profiling?**<br>是否為建立風險概況而記錄客戶往來目的？<br>Evidence · 佐證 — Obtain the account purpose record used for the customer risk profile.<br>取得建立客戶風險概況所用的帳戶用途紀錄。<br>`fincen-cdd.customer-purpose` · CDD Final Rule, four core requirements, third item
+
+</details>
+
+<a name="wse-uk-bribery-associates"></a>
+
+### [Bribery Act 2010 s.8](https://www.legislation.gov.uk/ukpga/2010/23/section/8) · Associated persons and services performed for the organisation
+
+**Which intermediaries perform services on the company’s behalf?**<br>哪些中介方代表公司提供服務？
+
+UK Parliament · Law / 法規 · UK · 2010 c. 23 · provision observed 14 Dec 2026<br>[`uk-bribery-associates`](../../catalog/atlas/uk.json#L457) · s.8
+
+**Limit · 界線** Association for section 7 depends on facts. The employee presumption is rebuttable. Supply of goods does not by itself answer the service question.
+
+<details>
+<summary>Evidence checks · 佐證查核（1）</summary>
+
+- **Does the assessment consider actual services and relevant circumstances beyond the contract label?**<br>評估是否涵蓋合約名稱以外的實際服務與相關情況？<br>Evidence · 佐證 — Compare mandate, payments and work performed for the organisation.<br>比對委任範圍、付款及替組織執行的工作。<br>`uk-bribery-associates.role` · s.8(1)–(5)
+
+</details>
+
+<a name="wse-uk-eccta-size"></a>
+
+### [Economic Crime and Corporate Transparency Act 2023 s.201](https://www.legislation.gov.uk/ukpga/2023/56/section/201) · Failure to prevent fraud · size of a non-parent body
+
+**Which accounting year and size tests inform failure-to-prevent-fraud scope?**<br>防範詐欺責任的適用範圍須參考哪個會計年度及規模條件？
+
+UK Parliament · Law / 法規 · UK · 2023 c. 56 · provision observed 14 Dec 2026<br>[`uk-eccta-size`](../../catalog/atlas/uk.json#L488) · s.201
+
+**Limit · 界線** Non-parent relevant bodies only. Apply the period adjustments and statutory definitions in force. Parent undertakings require section 202 analysis. Size alone cannot establish an offence.
+
+<details>
+<summary>Evidence checks · 佐證查核（1）</summary>
+
+- **Did the reviewer assess whether two of the three size thresholds were exceeded in the year preceding the offence year?**<br>審查人員是否以涉案年度的前一會計年度評估三項規模指標中至少兩項是否超過門檻？<br>Evidence · 佐證 — Record turnover, balance sheet total, employee calculation, period length and applicable thresholds.<br>記錄營業額、資產負債表總額、人數計算、期間長度及適用門檻。<br>`uk-eccta-size.size` · s.201(1)–(3)
+
+</details>
+
+<a name="wse-uk-eccta-parent"></a>
+
+### [Economic Crime and Corporate Transparency Act 2023 s.202](https://www.legislation.gov.uk/ukpga/2023/56/section/202) · Failure to prevent fraud · group size for parent undertakings
+
+**Which group figures apply to the parent’s failure-to-prevent-fraud size test?**<br>防範詐欺責任的母公司規模測試應採哪些集團數據？
+
+UK Parliament · Law / 法規 · UK · 2023 c. 56 · provision observed 14 Dec 2026<br>[`uk-eccta-parent`](../../catalog/atlas/uk.json#L1947) · s.202
+
+**Limit · 界線** Parent undertaking branch. Review group composition, financial year, net and gross thresholds, and statutory aggregation rules. Size alone cannot establish liability.
+
+<details>
+<summary>Evidence checks · 佐證查核（1）</summary>
+
+- **Was the two-of-three test assessed for the preceding year using the correct group aggregates?**<br>是否採正確的前一年度集團彙總數據，評估三項中至少兩項達標的條件？<br>Evidence · 佐證 — Reconcile group members, turnover, balance sheet totals, adjustments and employees.<br>勾稽集團成員、營業額、資產負債表總額、調整及員工人數。<br>`uk-eccta-parent.aggregate` · s.202(1)–(3)
+
+</details>
+
+<a name="wse-uk-mlr-27"></a>
+
+### [Money Laundering Regulations 2017 reg. 27](https://www.legislation.gov.uk/uksi/2017/692/regulation/27) · The Money Laundering, Terrorist Financing and Transfer of Funds (Information on the Payer) Regulations 2017 · reg. 27
+
+**What triggers a fresh customer review?**<br>何時須重新審查客戶？
+
+UK legislation · Law / 法規 · UK · SI 2017/692 · provision observed 14 Dec 2026<br>[`uk-mlr-27`](../../catalog/atlas/uk.json#L1455) · reg. 27
+
+**Limit · 界線** Regulated relevant persons only. Confirm sector rules and other triggers. Restrict case details to authorised reviewers.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Was due diligence applied when establishing the business relationship?**<br>建立業務關係時是否執行盡職調查？<br>Evidence · 佐證 — Trace the relationship start to the applicable diligence file.<br>核對業務關係起始日及相關調查檔案。<br>`uk-mlr-27.relationship` · reg. 27(1)(a)
+
+- **Were measures applied when prior identity information became doubtful?**<br>先前身分資料的真實性或充分性存疑時，是否執行盡職調查措施？<br>Evidence · 佐證 — Use a restricted case reference and dated reassessment record.<br>使用限權案件編號及附日期的重審紀錄。<br>`uk-mlr-27.doubt` · reg. 27(1)(d)
+
+</details>
+
+<a name="wse-uk-mlr-28"></a>
+
+### [Money Laundering Regulations 2017 reg. 28](https://www.legislation.gov.uk/uksi/2017/692/regulation/28) · The Money Laundering, Terrorist Financing and Transfer of Funds (Information on the Payer) Regulations 2017 · reg. 28
+
+**Who is the customer and who ultimately owns it?**<br>客戶是誰？最終受益人是誰？
+
+UK legislation · Law / 法規 · UK · SI 2017/692 · provision observed 14 Dec 2026<br>[`uk-mlr-28`](../../catalog/atlas/uk.json#L1498) · reg. 28
+
+**Limit · 界線** Regulated relevant persons only. Check regulation 27, existing verification, exceptions and ownership structure. Use redacted references.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Has the customer been identified and verified, with the purpose and intended nature assessed?**<br>是否已確認並核實客戶身分，且評估目的及預期性質？<br>Evidence · 佐證 — Review verification status and the purpose assessment.<br>檢視身分核實狀態及目的評估。<br>`uk-mlr-28.identity` · reg. 28(2)
+
+- **Where required, has the beneficial owner been identified with reasonable verification measures?**<br>有此要求時，是否已辨識實質受益人並採合理核實措施？<br>Evidence · 佐證 — Trace ownership to the authorised verification file and unresolved discrepancies.<br>追溯所有權、限權核實檔案及未解差異。<br>`uk-mlr-28.owner` · reg. 28(4)–(5)
+
+</details>
+
+<a name="wse-uk-mlr-40"></a>
+
+### [Money Laundering Regulations 2017 reg. 40](https://www.legislation.gov.uk/uksi/2017/692/regulation/40) · The Money Laundering, Terrorist Financing and Transfer of Funds (Information on the Payer) Regulations 2017 · reg. 40
+
+**Can the reviewed transaction be reconstructed?**<br>能否重建受查交易？
+
+UK legislation · Law / 法規 · UK · SI 2017/692 · provision observed 14 Dec 2026<br>[`uk-mlr-40`](../../catalog/atlas/uk.json#L1541) · reg. 40
+
+**Limit · 界線** Regulated relevant persons only. Apply the retention period, exceptions, deletion obligations and access controls. Keep personal records outside the public packet.
+
+<details>
+<summary>Evidence checks · 佐證查核（1）</summary>
+
+- **Are supporting records sufficient to reconstruct the covered transaction?**<br>佐證紀錄是否足以重建適用的交易？<br>Evidence · 佐證 — Check restricted record references against the transaction trail.<br>比對限權紀錄索引與交易軌跡。<br>`uk-mlr-40.reconstruct` · reg. 40(1), (2)(b)
 
 </details>
 
@@ -193,7 +306,7 @@ CPSS and IOSCO · Standard / 準則與標準 · Global · April 2012<br>[`cpmi-p
 
 **When will this obliged entity have to apply customer due diligence under the regulation?**<br>此義務機構自何時起須依法規執行客戶盡職調查？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2024/1624<br>[`eu-amlr`](../../catalog/atlas/eu.json#L2366) · Arts. 19, 90
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2024/1624<br>[`eu-amlr`](../../catalog/atlas/eu.json#L2938) · Arts. 19, 90
 
 **Limit · 界線** General application starts 10 July 2027, with specified exceptions in 2029. Current national duties require separate review.
 
@@ -203,7 +316,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 **Does the crypto-asset service fall within the provider’s authorisation?**<br>此加密資產服務是否在提供者許可範圍內？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2023/1114<br>[`eu-mica`](../../catalog/atlas/eu.json#L2400) · Arts. 6, 59
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2023/1114<br>[`eu-mica`](../../catalog/atlas/eu.json#L2972) · Arts. 6, 59
 
 **Limit · 界線** Check token and service classification. A white paper does not establish provider authorisation.
 
@@ -213,7 +326,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 **What originator and beneficiary data must accompany this transfer?**<br>本次轉移須附哪些發起人與受益人資料？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2023/1113<br>[`eu-transfer-funds`](../../catalog/atlas/eu.json#L2383) · Arts. 4, 14
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2023/1113<br>[`eu-transfer-funds`](../../catalog/atlas/eu.json#L2955) · Arts. 4, 14
 
 **Limit · 界線** Distinguish transfers of funds from crypto-assets and check the provider role, route and exceptions.
 

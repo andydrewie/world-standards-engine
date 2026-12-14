@@ -4,6 +4,10 @@ Pick a decision, its operating site and the date of the proposed action. Use the
 
 先指定決策、場址與預定行動日，再從[目錄](README.md)選擇須確認的版本。每筆資料列出依據類別、出處與限制。選擇問題後，由審查者確認適用性與佐證，留下姓名或角色、依據、日期與適用版本。
 
+**Start with a task** in the [offline browser](WSE.html). Try checking a supplier certificate or tracing an EU mineral import. A task narrows the list across domains. You still decide what to include. The [supplier example](supplier.md) follows an issuer’s withdrawal through the review.
+
+在[離線瀏覽器](WSE.html)選擇任務，例如核對供應商證書或追溯歐盟進口礦產。任務可跨領域篩選清單，實際納入的來源仍由你決定。[供應商案例](supplier.md)示範發證機構撤回附表後，哪些項目必須重審。
+
 ## See a change · 看一次變更
 
 Follow [local setup](../../README.md#run-the-engine) and run these commands in the repository root. The first call builds Lean and installs Python dependencies. Later reviews can run offline. Only open public source links when permitted.

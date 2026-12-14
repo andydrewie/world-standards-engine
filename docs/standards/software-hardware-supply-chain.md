@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（6）](#checks) · [Reference only · 僅供查閱（20）](#references) · [Registered rules · 已登錄規則（7）](#rules)
+[Evidence checks · 可查核來源（9）](#checks) · [Reference only · 僅供查閱（20）](#references) · [Registered rules · 已登錄規則（7）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,49 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[Cyber Resilience Act](#wse-eu-cra) · [NIST SP 800-218](#wse-digital-nist-800-218) · [NTIA SBOM](#wse-digital-ntia-sbom) · [SLSA Provenance](#wse-digital-slsa-provenance) · [TSMC Supplier Code](#wse-tsmc-supplier-code) · [Preference C06](#wse-wse-recovery-resilience)
+[ENISA · EUCC register](#wse-eu-eucc-status) · [EUCC · Regulation (EU) 2024/482](#wse-eu-eucc-certificate) · [Cyber Resilience Act](#wse-eu-cra) · [NIST CMVP · FIPS 140](#wse-nist-cmvp) · [NIST SP 800-218](#wse-digital-nist-800-218) · [NTIA SBOM](#wse-digital-ntia-sbom) · [SLSA Provenance](#wse-digital-slsa-provenance) · [TSMC Supplier Code](#wse-tsmc-supplier-code) · [Preference C06](#wse-wse-recovery-resilience)
+
+</details>
+
+<a name="wse-eu-eucc-status"></a>
+
+### [ENISA · EUCC register](https://certification.enisa.europa.eu/certificates_en) · EU cybersecurity certificate and report lookup
+
+**Can the buyer confirm the submitted EUCC record and its status?**<br>買方能否核對提交的 EUCC 紀錄及其有效狀態？
+
+ENISA · Guidance / 指引 · European Union · EU Cybersecurity Certificates index observed 2026-12-14<br>[`eu-eucc-status`](../../catalog/atlas/certification.json#L390) · EU Cybersecurity Certificates · publication, reports, validity and filters
+
+**Limit · 界線** A dated certificate and report must be checked separately. No specific holder or validity status is attested here. Escalate gaps to the issuing body.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Do the published certificate and report correspond to the supplier’s submission?**<br>公布的證書與驗證報告是否與供應商提交的文件相符？<br>Evidence · 佐證 — Report reference, issuing body, holder and certificate ID checked against the published record.<br>將報告索引、發證機構、持有人與證書編號對照公開紀錄。<br>`eu-eucc-status.record` · Certificates · Certificate Holder and Assurance Level filters, associated report
+
+- **Is the certificate valid for the relevant decision date?**<br>該證書在決策日是否有效？<br>Evidence · 佐證 — Dated status evidence and validity interval, including issuer confirmation for historical questions.<br>附日期的狀態證明與有效期間，追溯過去狀態時另附發證機構確認。<br>`eu-eucc-status.status` · EU Cybersecurity Certificates · validity status
+
+</details>
+
+<a name="wse-eu-eucc-certificate"></a>
+
+### [EUCC · Regulation (EU) 2024/482](https://eur-lex.europa.eu/eli/reg_impl/2024/482) · Common Criteria certification of ICT products
+
+**Is the product version on the order covered by the EUCC evaluation?**<br>訂單上的產品版本是否在 EUCC 評估範圍內？
+
+European Commission · Law / 法規 · European Union · Consolidated 2025-12-29 · 02024R0482-20251229<br>[`eu-eucc-certificate`](../../catalog/atlas/certification.json#L323) · Arts. 4, 10, 12–14 and Annexes IV, VII
+
+**Limit · 界線** Check the operative Official Journal texts and amendments. Scheme rules do not themselves require every buyer to demand certification. A protection profile or certified part cannot stand in for the whole product.
+
+<details>
+<summary>Evidence checks · 佐證查核（4）</summary>
+
+- **Do the product identifier and version on the certificate match the proposed delivery?**<br>證書所列的產品識別碼及版本是否與預定交貨項目相符？<br>Evidence · 佐證 — Certificate ID, holder, target of evaluation and version matched to the order and release record.<br>證書編號、持有人、評估標的與版本，逐項比對訂單及發行紀錄。<br>`eu-eucc-certificate.version` · Annex VII(a), (b)(1)–(4)
+
+- **Is the component the buyer relies on inside the certified boundary?**<br>買方倚賴的元件是否在驗證範圍內？<br>Evidence · 佐證 — Certificate or linked certification report identifying the evaluated parts and exclusions.<br>列明已評估部分及排除項目的證書或對應驗證報告。<br>`eu-eucc-certificate.boundary` · Art. 10(2) and Annex VII(c)(5)
+
+- **Does the recorded EUCC assurance level meet the specified minimum?**<br>所載 EUCC 保證等級是否符合指定門檻？<br>Evidence · 佐證 — Named assurance level and the procurement criterion that requires it.<br>證書所列保證等級及採購門檻條款。<br>`eu-eucc-certificate.level` · Art. 4 and Annex VII(c)(6)
+
+- **Is continued coverage documented for changes since evaluation?**<br>評估後的變更是否有文件證明仍受涵蓋？<br>Evidence · 佐證 — Release comparison and applicable maintenance or reassessment disposition for the supplied version.<br>交付版本的變更比對及適用的維護審查或重新評估結論。<br>`eu-eucc-certificate.changes` · Art. 13 and Annex IV, IV.1(1)(b)–(c)
 
 </details>
 
@@ -37,6 +79,27 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 - **Has the manufacturer documented cybersecurity risks for this product?**<br>製造商是否已記錄該產品的資安風險？<br>Evidence · 佐證 — Identify the risk assessment covering the intended use and configuration.<br>提供涵蓋預定用途及組態的風險評估。<br>`eu-cra.risk-file` · Art. 13(2)–(4)
 
 - **Does a machine-readable software bill of materials identify at least the top-level dependencies?**<br>機器可讀的軟體物料清單是否至少標示頂層相依項目？<br>Evidence · 佐證 — Obtain the version-bound SBOM in a commonly used machine-readable format.<br>取得與該版本相符且採常用機器可讀格式的軟體物料清單。<br>`eu-cra.inventory` · Annex I, Part II, point 1
+
+</details>
+
+<a name="wse-nist-cmvp"></a>
+
+### [NIST CMVP · FIPS 140](https://csrc.nist.gov/projects/cryptographic-module-validation-program/validated-modules) · Validated cryptographic modules in supplied products
+
+**Is the exact cryptographic module in the product covered by a usable validation?**<br>產品所用的密碼模組是否有適用的有效驗證？
+
+NIST · Guidance / 指引 · United States · Validated Modules · updated 2026-12-04<br>[`nist-cmvp`](../../catalog/atlas/certification.json#L610) · Validated Modules · procurement guidance, module entries, historical and revoked status
+
+**Limit · 界線** Module validation alone establishes neither product-wide assurance nor supplier trust. Historical and revoked have different consequences. Check the applicable FIPS edition and transition policy for new or legacy use.
+
+<details>
+<summary>Evidence checks · 佐證查核（3）</summary>
+
+- **Does the vendor identify the validated module in the offered product?**<br>供應商是否指明所報產品內經驗證的密碼模組？<br>Evidence · 佐證 — Signed product-to-module declaration with model, release and validation certificate number.<br>具簽章的產品與模組對照聲明，列明型號、版本及驗證證書編號。<br>`nist-cmvp.mapping` · Validated Modules · vendor signed letter
+
+- **Do the module release and operating environment match the validation entry?**<br>模組版本與運作環境是否符合驗證紀錄？<br>Evidence · 佐證 — Validation entry compared with supplied part number, version and documented environment.<br>驗證紀錄與交貨料號、版本及環境說明的比對。<br>`nist-cmvp.environment` · Validated Modules · entry version, part number and operational environment
+
+- **Does the recorded validation status support this proposed use under the applicable policy?**<br>依適用政策，所載驗證狀態能否支持此次用途？<br>Evidence · 佐證 — Dated status, acquisition category and any required legacy-use assessment.<br>查證日期與狀態、採購類別及必要的既有系統沿用評估。<br>`nist-cmvp.standing` · Validated Modules · historical and revoked paragraphs
 
 </details>
 

@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（8）](#checks) · [Reference only · 僅供查閱（26）](#references) · [Registered rules · 已登錄規則（4）](#rules)
+[Evidence checks · 可查核來源（20）](#checks) · [Reference only · 僅供查閱（26）](#references) · [Registered rules · 已登錄規則（4）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[CPS 234](#wse-digital-cps-234) · [DORA](#wse-eu-dora) · [NIS2](#wse-eu-nis2) · [FTC Safeguards Rule](#wse-digital-ftc-314) · [NIST CSF 2.0](#wse-digital-nist-csf) · [NIST SP 800-53](#wse-digital-nist-800-53) · [Regulation S-K Item 106](#wse-sec-sk-106) · [SEMI E187](#wse-semi-e187)
+[CPS 234](#wse-digital-cps-234) · [PPN 014](#wse-uk-ppn-014) · [CSA STAR](#wse-csa-star) · [TISAX](#wse-enx-tisax) · [DORA](#wse-eu-dora) · [NIS2](#wse-eu-nis2) · [FTC Safeguards Rule](#wse-digital-ftc-314) · [FedRAMP · initial agency authorization](#wse-us-fedramp-use) · [IAF CertSearch · ISO/IEC 27001](#wse-iaf-certsearch-scope) · [IAF CertSearch · status](#wse-iaf-certsearch-status) · [Cyber Essentials](#wse-uk-cyber-essentials) · [Cyber Essentials Plus](#wse-uk-cyber-essentials-plus) · [NIST CSF 2.0](#wse-digital-nist-csf) · [NIST SP 800-53](#wse-digital-nist-800-53) · [NCSC · supplier audit](#wse-uk-ncsc-supply-assurance) · [NCSC · supplier dependencies](#wse-uk-ncsc-supply-risk) · [NCSC · supplier terms](#wse-uk-ncsc-supply-control) · [Regulation S-K Item 106](#wse-sec-sk-106) · [SEMI E187](#wse-semi-e187) · [UKAS CertCheck](#wse-uk-ukas-certcheck)
 
 </details>
 
@@ -35,6 +35,67 @@ APRA · Standard / 準則與標準 · Australia · APRA handbook · June 2019<br
 <summary>Evidence checks · 佐證查核（1）</summary>
 
 - **Does the testing program cover the identified information security control?**<br>測試計畫是否涵蓋指定的資訊安全控制措施？<br>Evidence · 佐證 — Identify the control in the dated test program.<br>提供註明日期及所測控制措施的計畫。<br>`digital-cps-234.testing-program` · Testing control effectiveness
+
+</details>
+
+<a name="wse-uk-ppn-014"></a>
+
+### [PPN 014](https://www.gov.uk/government/publications/ppn-014-cyber-essentials-scheme/ppn-014-cyber-essentials-scheme-html) · Cyber Essentials in UK public procurement
+
+**What cyber evidence does this procurement need before data changes hands?**<br>這項採購在移交資料前需要哪些資安證明？
+
+Cabinet Office · Policy / 政策 · United Kingdom · Published 2025-02-17 · transition from 2025-02-24<br>[`uk-ppn-014`](../../catalog/atlas/certification.json#L268) · Dissemination and scope, Timing, Action and Limitations · paragraphs 3–23
+
+**Limit · 界線** For selected procurements by in-scope bodies. Confirm commencement rules and contract risk. Equivalent controls can be demonstrated through other means. Product-specific assurance remains separate.
+
+<details>
+<summary>Evidence checks · 佐證查核（3）</summary>
+
+- **Is applying the procurement requirement justified for this body, start date and contract risk?**<br>按機關、採購起始日及契約風險判斷，是否有依據適用本項要求？<br>Evidence · 佐證 — Procurement record, information categories and proportionate control decision in the audit trail.<br>採購紀錄、資料類別及採用相稱控制措施的決策軌跡。<br>`uk-ppn-014.scope` · ¶¶3–10, 12, 20–23
+
+- **Is the required certification or equivalent control evidence in place before data transfer?**<br>移交資料前是否已備妥所需證書或等效控制證據？<br>Evidence · 佐證 — Transfer date and certificate or documented assessment of equivalent measures.<br>移交日期及證書，或等效措施的書面評估。<br>`uk-ppn-014.handover` · ¶¶14–16
+
+- **Where certification is required, is annual renewal covered for the contract term?**<br>若須持證，是否已安排契約期間每年續證？<br>Evidence · 佐證 — Renewal owner and calendar, with renewal evidence for each elapsed deadline.<br>續證負責人與時程，並附已屆期年度的續證證明。<br>`uk-ppn-014.renewal` · ¶14
+
+</details>
+
+<a name="wse-csa-star"></a>
+
+### [CSA STAR](https://cloudsecurityalliance.org/star/about-star) · Cloud assurance routes and registry entries
+
+**What kind of assurance stands behind the cloud service’s STAR listing?**<br>這項雲端服務的 STAR 登錄是以哪一種查核為依據？
+
+Cloud Security Alliance · Framework / 架構 · Global · STAR programme observed 2026-12-14<br>[`csa-star`](../../catalog/atlas/certification.json#L433) · About STAR · Level 1 Self-Assessment, Level 2 Certification and Attestation, STAR Registry
+
+**Limit · 界線** A Level 1 CAIQ is self-assessment. Where Level 2 is requested, distinguish the ISO/IEC 27001 certification route from the SOC 2 attestation route and check the exact programme. Listing alone does not establish customer configuration.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the listed assessment scope identify the exact service being purchased?**<br>登錄的評估範圍是否明確包含本次採購的服務？<br>Evidence · 佐證 — Registry entry and assessment scope paired with service name, offering and deployment boundary.<br>登錄紀錄與評估範圍，對照服務名稱、方案與部署邊界。<br>`csa-star.service` · Getting Listed on the STAR Registry · Get Listed
+
+- **Does the assurance route match the independence and report type the buyer requested?**<br>查核方式是否符合買方要求的獨立性及報告類型？<br>Evidence · 佐證 — Buyer requirement and the actual CAIQ, certificate or attestation report with its date and assessor.<br>買方條款及實際的 CAIQ 自評問卷、證書或確信報告，註明日期與評估者。<br>`csa-star.route` · STAR Level 1 Self-Assessment and Level 2 Certification / Attestation
+
+</details>
+
+<a name="wse-enx-tisax"></a>
+
+### [TISAX](https://www.enx.com/handbook/tisax-participant-handbook.html) · Automotive supplier assessment labels and exchange
+
+**Does the supplier’s TISAX result cover this location and the buyer’s assessment objective?**<br>供應商的 TISAX 結果是否涵蓋此場所及買方要求的評估目標？
+
+ENX Association · Framework / 架構 · Global · TISAX Participant Handbook v2.8 · English<br>[`enx-tisax`](../../catalog/atlas/certification.json#L665) · §§4.3.2–3, 5.4.14 and 6.5–8
+
+**Limit · 界線** TISAX labels summarize assessment results. Confirm the buyer’s objective and access rights. A public participation claim cannot substitute for the agreed exchange.
+
+<details>
+<summary>Evidence checks · 佐證查核（3）</summary>
+
+- **Is the contracted site within the identified assessment scope?**<br>履約場所是否在指定的評估範圍內？<br>Evidence · 佐證 — Scope ID and scope excerpt tied to the site performing the work.<br>評估範圍識別碼與摘要，對照實際履約場所。<br>`enx-tisax.scope` · §§4.3.2 and 4.5.8.2 · assessment scope and Scope ID
+
+- **Is the label for the requested objective valid on the required date?**<br>指定評估目標的標籤在要求日期是否有效？<br>Evidence · 佐證 — Buyer objective and matching assessment label, status and validity dates.<br>買方指定目標、對應標籤、狀態與有效期間。<br>`enx-tisax.label` · §§4.3.3.3 and 5.4.14.1–2 · objectives, labels and validity
+
+- **Can the buyer inspect the agreed result at the required sharing level?**<br>買方是否獲准依約定的分享層級檢視結果？<br>Evidence · 佐證 — Recipient and sharing permission for this assessment, with access confirmed by the buyer.<br>本次評估的接收者、分享權限與買方確認的存取紀錄。<br>`enx-tisax.exchange` · §§6.5–7 · sharing levels and permissions
 
 </details>
 
@@ -95,6 +156,111 @@ FTC · Law / 法規 · US · 16 CFR Part 314 · eCFR snapshot<br>[`digital-ftc-3
 
 </details>
 
+<a name="wse-us-fedramp-use"></a>
+
+### [FedRAMP · initial agency authorization](https://www.fedramp.gov/2026/agencies/use/initial/) · Federal cloud certification and agency authority to operate
+
+**What is still the agency’s responsibility after choosing a FedRAMP Certified cloud service?**<br>選用通過 FedRAMP 驗證的雲端服務後，機關仍須負哪些責任？
+
+FedRAMP · Guidance / 指引 · United States · FedRAMP Consolidated Rules for 2026 · Federal Agencies Guidance<br>[`us-fedramp-use`](../../catalog/atlas/certification.json#L555) · Initial Agency Authorization · steps 1–5
+
+**Limit · 界線** US federal use only. Certification describes provider capabilities within a boundary. The agency authorizes its own system under applicable policy. Use only permitted package material.
+
+<details>
+<summary>Evidence checks · 佐證查核（3）</summary>
+
+- **Are the proposed version, features and deployment within the certified boundary?**<br>預定版本、功能及部署方式是否在驗證邊界內？<br>Evidence · 佐證 — Agency use description matched to the provider’s certification package and its third-party dependencies.<br>機關用途說明對照供應商驗證資料及涉及的第三方服務。<br>`us-fedramp-use.service` · Steps 1–2 · define use and compare services
+
+- **Has the agency assessed the controls it must implement itself?**<br>機關是否已評估自身須落實的控制措施？<br>Evidence · 佐證 — Assigned responsibilities, system security plan and agency assessment results.<br>責任分工、系統安全計畫及機關評估結果。<br>`us-fedramp-use.responsibility` · Steps 3–4 · implementation and assessment
+
+- **Does the agency authorization cover the intended system use and conditions?**<br>機關的運作授權是否涵蓋預定的系統用途與條件？<br>Evidence · 佐證 — Authorization to Operate, approved use, restrictions and conditions for continued use.<br>運作授權文件、核定用途、限制及持續使用條件。<br>`us-fedramp-use.authority` · Step 5 · authorize the agency system
+
+</details>
+
+<a name="wse-iaf-certsearch-scope"></a>
+
+### [IAF CertSearch · ISO/IEC 27001](https://support.iafcertsearch.org/verifiers/search/search-company-certificates/filters-and-badges.md) · Supplier identity, certified sites and activities
+
+**Does the supplier’s ISO/IEC 27001 certificate cover the site and service in this order?**<br>供應商的 ISO/IEC 27001 證書是否涵蓋本訂單的廠址與服務？
+
+IAF CertSearch · Guidance / 指引 · Global · Guide observed 2026-12-14<br>[`iaf-certsearch-scope`](../../catalog/atlas/certification.json#L5) · Filters and Badges · Certification Body, Accreditation Body, Standards, Certificates, Sites
+
+**Limit · 界線** WSE applies registry guidance to an information security management system. A company-level list of sites cannot establish the scope of one certificate. Obtain the actual scope and annexes. Record access may require credits.
+
+<details>
+<summary>Evidence checks · 佐證查核（5）</summary>
+
+- **Is the contracting entity the holder named on this certificate?**<br>簽約法人是否就是證書所列的持有人？<br>Evidence · 佐證 — Legal registration, certificate number and holder record linking any trading name to that entity.<br>公司登記、證書編號及持有人紀錄，並釐清商號與法人的關係。<br>`iaf-certsearch-scope.holder` · Search Company Certificates · Trading and English names, Certificates badge
+
+- **Does the certificate identify the ISO/IEC 27001 edition the buyer accepts?**<br>證書上的 ISO/IEC 27001 版本是否符合買方要求？<br>Evidence · 佐證 — Buyer clause and edition on the certificate, including any accepted transition terms.<br>買方條款、證書所載版本與適用的換版過渡規定。<br>`iaf-certsearch-scope.edition` · Badges · Standards and Certificates
+
+- **Is the delivery site covered by this certificate’s site schedule?**<br>這張證書的場所清冊是否涵蓋履約地點？<br>Evidence · 佐證 — Certificate-specific annex and order address, including any reviewed address mapping.<br>該證書的場所附表、訂單地址及地址對照依據。<br>`iaf-certsearch-scope.site` · Badges · Sites and Certificates
+
+- **Does the certified management system include the work being outsourced?**<br>管理系統的驗證範圍是否涵蓋委外作業？<br>Evidence · 佐證 — Scope statement and exclusions mapped to the contracted activity at that site.<br>證書範圍與排除項目，逐項對應該場所的委外工作。<br>`iaf-certsearch-scope.service` · Badges · Certificates / View details
+
+- **Does the issuer’s accreditation cover the claimed scheme?**<br>發證機構的認證範圍是否涵蓋所稱的驗證方案？<br>Evidence · 佐證 — Issuer identity and dated accreditation schedule for this scheme from the accrediting body.<br>發證機構資料及認證機構公布的方案範圍與日期。<br>`iaf-certsearch-scope.accreditation` · Filters · Certification Body and Accreditation Body
+
+</details>
+
+<a name="wse-iaf-certsearch-status"></a>
+
+### [IAF CertSearch · status](https://support.iafcertsearch.org/verifiers/getting-started/certificate-verification-guide/understand-the-certification-status) · Accredited management system certificate status
+
+**Was the certification active when the buyer needed it?**<br>買方要求的時點，證書是否有效？
+
+IAF CertSearch · Guidance / 指引 · Global · Guide observed 2026-12-14<br>[`iaf-certsearch-status`](../../catalog/atlas/certification.json#L84) · Understand the Certification Status · status table
+
+**Limit · 界線** An absent match leaves status unresolved. A present lookup alone cannot establish past or future standing. Recheck after a suspension, withdrawal or expiry.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does a dated status record show active certification for the relevant decision date?**<br>附日期的狀態紀錄能否證明決策日證書有效？<br>Evidence · 佐證 — Certificate ID, applicable interval, date checked and registry or issuer status for that date.<br>證書編號、適用期間、查核日及登錄系統或發證機構提供的當日狀態。<br>`iaf-certsearch-status.status` · Status table · Active, Suspended, Withdrawn, Expired
+
+- **Is there evidence of uninterrupted coverage for the period the contract requires?**<br>契約要求的期間是否有持續有效的證明？<br>Evidence · 佐證 — Status history with suspension dates, reinstatement or successor certificates and any gaps marked.<br>歷次狀態、暫停與恢復日期、接續證書及空窗期。<br>`iaf-certsearch-status.continuity` · Status table · Suspended, Withdrawn, Expired
+
+</details>
+
+<a name="wse-uk-cyber-essentials"></a>
+
+### [Cyber Essentials](https://iasme.co.uk/cyber-essentials/ncsc-certificate-search/) · Supplier certificate lookup and assurance level
+
+**Which Cyber Essentials level does this supplier actually hold?**<br>供應商實際取得哪一級 Cyber Essentials 驗證？
+
+IASME · Guidance / 指引 · United Kingdom · Certificate search observed 2026-12-14<br>[`uk-cyber-essentials`](../../catalog/atlas/certification.json#L170) · Cyber Essentials Certificate Search · search window and result fields
+
+**Limit · 界線** Use the search only for permitted certification checks. Its stated window is the last 12 months of issues. A verified self-assessment alone cannot establish Plus.
+
+<details>
+<summary>Evidence checks · 佐證查核（3）</summary>
+
+- **Does the returned reference identify the supplier on this contract?**<br>查得的證書編號是否對應本契約的供應商？<br>Evidence · 佐證 — Permitted lookup by reference and matching legal name on the contract.<br>依規定查得的證書編號及契約法人全名。<br>`uk-cyber-essentials.holder` · Search · Company Name and Certificate Reference
+
+- **Does the recorded level meet the buyer’s stated requirement?**<br>登錄的驗證層級是否達到買方要求？<br>Evidence · 佐證 — Recorded Cyber Essentials or Cyber Essentials Plus level and buyer clause.<br>證書登錄的基本級或 Plus 級及買方條款。<br>`uk-cyber-essentials.level` · Search · Certificate Level
+
+- **Does the required handover fall within the certificate dates?**<br>預定交付日是否落在證書有效期內？<br>Evidence · 佐證 — Issue and expiry dates paired with the scheduled handover.<br>發證日、到期日及預定交付日。<br>`uk-cyber-essentials.dates` · Search · Certification Date and Certification Expiry
+
+</details>
+
+<a name="wse-uk-cyber-essentials-plus"></a>
+
+### [Cyber Essentials Plus](https://iasme.co.uk/cyber-essentials/frequently-asked-questions/) · Independent technical assessment and system scope
+
+**Did the Plus assessment include the systems used for this work?**<br>Plus 技術評估是否涵蓋本案使用的系統？
+
+IASME · Guidance / 指引 · United Kingdom · FAQ observed 2026-12-14<br>[`uk-cyber-essentials-plus`](../../catalog/atlas/certification.json#L225) · FAQ · difference between Cyber Essentials and Plus, scope of a Plus assessment
+
+**Limit · 界線** Plus adds technical assessment to the verified self-assessment. Sampling does not establish that every device was examined or that a particular product is secure.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the certification body confirm a completed Plus assessment?**<br>驗證機構能否確認已完成 Plus 技術評估？<br>Evidence · 佐證 — Plus certificate and dated assessment confirmation tied to the verified self-assessment.<br>Plus 證書、附日期的評估證明及對應的已核實自評紀錄。<br>`uk-cyber-essentials-plus.audit` · FAQ · difference between Cyber Essentials and Cyber Essentials Plus
+
+- **Does the documented assessment boundary include the environment handling this contract?**<br>書面評估範圍是否涵蓋執行本契約的環境？<br>Evidence · 佐證 — Approved scope and a redacted mapping of contract systems to assessed groups, exclusions and sample basis.<br>核定範圍及已遮蔽敏感資訊的系統對照表，標明評估群組、排除項目與抽樣依據。<br>`uk-cyber-essentials-plus.boundary` · FAQ · What is involved in a Cyber Essentials Plus assessment?
+
+</details>
+
 <a name="wse-digital-nist-csf"></a>
 
 ### [NIST CSF 2.0](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf) · Cybersecurity Framework
@@ -130,6 +296,67 @@ NIST · Standard / 準則與標準 · US · Rev. 5 · Update 1<br>[`digital-nist
 - **Did the impact analysis use an environment separate from operations?**<br>影響分析是否使用與營運環境分離的環境？<br>Evidence · 佐證 — Provide the environment identifiers in the impact analysis and operating inventory.<br>提供影響分析與營運清冊中的環境識別碼。<br>`digital-nist-800-53.separate-test` · CM-4(1)
 
 - **Was this change tested before implementation was finalized?**<br>這項變更是否在正式定案前完成測試？<br>Evidence · 佐證 — Provide the dated change test record for the release ticket.<br>提供與發布工單對應且註明日期的變更測試紀錄。<br>`digital-nist-800-53.change-test` · CM-3(2)
+
+</details>
+
+<a name="wse-uk-ncsc-supply-assurance"></a>
+
+### [NCSC · supplier audit](https://www.ncsc.gov.uk/collection/supply-chain-security/principles-supply-chain-security/check-your-arrangements) · Supply chain security principles III · check arrangements
+
+**Can the buyer obtain assurance about performance after the contract starts?**<br>契約生效後，買方能否取得實際履約的資安查核證據？
+
+National Cyber Security Centre · Guidance / 指引 · United Kingdom · Version 1.0 · reviewed 2025-10-22<br>[`uk-ncsc-supply-assurance`](../../catalog/atlas/certification.json#L830) · Principle 10 · assurance activities in supply chain management
+
+**Limit · 界線** Agree proportionate evidence. Direct audit rights may be impractical in cloud contracts. Record the accepted alternative and its limits.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Has the buyer secured an assurance route for the critical suppliers involved?**<br>買方是否已取得查核相關關鍵供應商的途徑？<br>Evidence · 佐證 — Audit clauses or agreed independent reports and downstream coverage, including exclusions.<br>稽核條款或約定的獨立報告、涵蓋的次級供應商及排除項目。<br>`uk-ncsc-supply-assurance.rights` · Principle 10 · audit rights and downstream contracts
+
+- **Does the review record show how supplier findings were addressed?**<br>審查紀錄是否說明供應商查核發現的處理情形？<br>Evidence · 佐證 — Performance report and action register with owners, deadlines and closure evidence where due.<br>績效報告及改善清冊，列明負責人、期限及已到期項目的結案證據。<br>`uk-ncsc-supply-assurance.followup` · Principle 10 · reporting, performance indicators and findings
+
+</details>
+
+<a name="wse-uk-ncsc-supply-risk"></a>
+
+### [NCSC · supplier dependencies](https://www.ncsc.gov.uk/collection/supply-chain-security/principles-supply-chain-security/understand-the-risks) · Supply chain security principles I · understand the risks
+
+**Which suppliers can affect the service or the information entrusted to it?**<br>哪些供應商會影響服務或受託資訊？
+
+National Cyber Security Centre · Guidance / 指引 · United Kingdom · Version 1.0 · reviewed 2025-10-22<br>[`uk-ncsc-supply-risk`](../../catalog/atlas/certification.json#L720) · Principles 1–3 · protected assets, suppliers and risk
+
+**Limit · 界線** Use an authorized inventory. The resulting review only covers disclosed dependencies. Revisit under changed access, data or service arrangements.
+
+<details>
+<summary>Evidence checks · 佐證查核（3）</summary>
+
+- **Has the owner identified what each supplier must protect?**<br>負責人是否已指明各供應商須保護的項目？<br>Evidence · 佐證 — Service description and classification of information and assets by supplier role.<br>服務說明及按供應商角色分類的資訊與資產。<br>`uk-ncsc-supply-risk.assets` · Principle 1 · what needs protection
+
+- **Are the suppliers and downstream providers involved in delivery identified?**<br>履約供應商及參與交付的次級供應商是否均已列明？<br>Evidence · 佐證 — Named supplier tiers, service responsibilities and relevant access boundaries.<br>各層供應商名稱、服務職責及相關存取範圍。<br>`uk-ncsc-supply-risk.chain` · Principle 2 · know your suppliers
+
+- **Has the service owner assessed the impact of losing a critical supplier?**<br>服務負責人是否已評估關鍵供應商中斷的影響？<br>Evidence · 佐證 — Dependency assessment with affected operations and accountable owner.<br>依賴關係評估、受影響的營運項目及負責人。<br>`uk-ncsc-supply-risk.impact` · Principle 3 · supply chain risk
+
+</details>
+
+<a name="wse-uk-ncsc-supply-control"></a>
+
+### [NCSC · supplier terms](https://www.ncsc.gov.uk/collection/supply-chain-security/principles-supply-chain-security/ii-establish-control) · Supply chain security principles II · establish control
+
+**Do agreed security terms follow the work when a supplier delegates it?**<br>供應商轉包時，約定的資安條款是否一併適用？
+
+National Cyber Security Centre · Guidance / 指引 · United Kingdom · Version 1.0 · reviewed 2025-10-22<br>[`uk-ncsc-supply-control`](../../catalog/atlas/certification.json#L775) · Principles 4–9 · delegation, minimum requirements, contracting and incidents
+
+**Limit · 界線** Buyer-selected terms and exceptions require separate agreement. Guidance does not establish contractual consent or automatically bind another tier.
+
+<details>
+<summary>Evidence checks · 佐證查核（3）</summary>
+
+- **Is delegation to the named subcontractor permitted for this activity?**<br>本項作業是否獲准交由指定分包商承接？<br>Evidence · 佐證 — Delegation clause, approval authority and any required consent for this scope.<br>轉包條款、核准權限及本次範圍所需的同意紀錄。<br>`uk-ncsc-supply-control.delegation` · Principle 4 · subcontracting authority
+
+- **Do the relevant minimum controls reach the subcontractor doing the work?**<br>適用的最低控制要求是否已納入實際承作方的分包契約？<br>Evidence · 佐證 — Prime and subcontract terms compared by control, with reviewed exceptions.<br>按控制措施對照主約與分包契約，並附例外審查結果。<br>`uk-ncsc-supply-control.flow` · Principles 5–7 · minimum controls and onward requirements
+
+- **Are incident communication responsibilities agreed across supplier tiers?**<br>各層供應商是否已約定資安事件通報職責？<br>Evidence · 佐證 — Agreed notification path, contacts by role and contractual timing.<br>約定的通報流程、聯絡角色與契約時限。<br>`uk-ncsc-supply-control.incidents` · Principle 9 · support for security incidents
 
 </details>
 
@@ -174,6 +401,25 @@ SEMI · Standard / 準則與標準 · Global · SEMI E187-0122<br>[`semi-e187`](
 <summary>Evidence checks · 佐證查核（1）</summary>
 
 - **Does the support record cover the installed operating system version on the fab computer?**<br>支援紀錄是否涵蓋廠內機台電腦安裝的作業系統版本？<br>Evidence · 佐證 — Computer inventory and vendor support record for the installed release.<br>機台電腦清冊與已安裝版本的供應商支援紀錄。<br>`semi-e187.os-support` · Public Abstract, operating system support
+
+</details>
+
+<a name="wse-uk-ukas-certcheck"></a>
+
+### [UKAS CertCheck](https://www.ukas.com/certcheck/) · UKAS-accredited management system certificates
+
+**Is UKAS CertCheck an appropriate route for this supplier claim?**<br>能否透過 UKAS CertCheck 查核這項供應商聲明？
+
+United Kingdom Accreditation Service · Guidance / 指引 · United Kingdom · Guide observed 2026-12-14<br>[`uk-ukas-certcheck`](../../catalog/atlas/certification.json#L127) · CertCheck · ISO/IEC 17021-1 coverage, ISO/IEC 17065 exclusion and tracking
+
+**Limit · 界線** The directory covers management systems under UKAS accreditation. Product certification under ISO/IEC 17065 needs separate evidence. An unsuccessful lookup is inconclusive.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Is this a management system certificate issued under UKAS accreditation?**<br>這是否為 UKAS 認證範圍內的管理系統證書？<br>Evidence · 佐證 — Scheme, issuing body and its accreditation details on the certificate.<br>證書所載方案、發證機構及其認證資訊。<br>`uk-ukas-certcheck.route` · CertCheck · management system certifications under ISO/IEC 17021-1
+
+- **Does the UKAS record confirm this certificate’s standing at review?**<br>審查時的 UKAS 紀錄能否確認此證書有效？<br>Evidence · 佐證 — Dated CertCheck result for the same holder and certificate or issuer confirmation of any status change.<br>同一持有人及證書的查詢日期與結果，或發證機構對異動的確認。<br>`uk-ukas-certcheck.standing` · CertCheck · validity and accredited status tracking
 
 </details>
 

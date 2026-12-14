@@ -6,6 +6,10 @@ Run against a repository checkout, not the downloadable production archive.
 from pathlib import Path
 from hashlib import sha256
 import json
+import re
+
+from distribution import ENTRY, PIN, PORTRAIT
+from stage_playback import theater
 
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
@@ -46,21 +50,30 @@ def main():
     exports = json.loads((ROOT/"dist.json").read_bytes())
     expected = json.loads((ROOT/"previews.json").read_bytes())
     seen = {}
-    for name, dub, movie in (("README.md", "en", "landscape.mp4"),
-                             ("README.zh-Hant.md", "cmn-zh-Hant", "landscape-cmn-zh-Hant.mp4")):
+    require(sha256((ROOT / "dist.json").read_bytes()).hexdigest() ==
+            "f1d961127b40fad86edb39b9c475c523271cf286f8f5d25b5b617ec543b8a516",
+            "Review the new export hashes and verify the distribution before updating the README")
+    player = theater()
+    require("@@" not in player and PIN in player and PORTRAIT in player, "Incomplete player")
+    require(sha256(player.encode()).hexdigest() == "972303ccbf53c40c00be1d85c80413371bea7137e40dc0df32524d32c4d19289",
+            "Verify and publish this version of the player before changing the link")
+    links = re.findall(r"^\[\w+\]: (https://\S+\.mp4)$", (ROOT/"README.md").read_text(), re.M)
+    require(sorted(links) == sorted(PIN + f for f in exports if f.endswith(".mp4")),
+            "All ten film downloads must use the immutable distribution")
+    for name, dub, suffix in (("README.md", "en", ""),
+                              ("README.zh-Hant.md", "cmn-zh-Hant", "?lang=zh-Hant")):
         page = (REPO / name).read_text()
         before = page[:page.index("</picture>")]
-        base = "https://andydrewie.github.io/world-standards-engine/before/"
-        require("## " not in before and f'<a href="{base}{movie}">' in before
-                and f"]({base}{movie})" in before, f"Missing landscape film {name}")
-        media = '(max-width: 560px) and (orientation: portrait) and (pointer: coarse) and (hover: none)'
-        require(f'<source media="{media}" srcset="media/before/posters/portrait.jpg">' in before
+        entry = ENTRY + suffix
+        require("## " not in before and f'<a href="{entry}">\n  <picture>' in before
+                and f"]({entry})" in before, f"Missing automatic orientation for {name}")
+        require(f'<source media="{PORTRAIT}" srcset="media/before/posters/portrait.jpg">' in before
                 and '<img width="100%" src="media/before/posters/landscape.jpg"' in before
                 and '.webp' not in before, f"Missing full-resolution fallback in {name}")
-        backup = ("https://raw.githubusercontent.com/andydrewie/world-standards-engine/"
-                  "7adc9ea6cf35372f9f341c2193c3b9c82fa82bac/before/")
-        require("<video" not in before and f"]({base}portrait-{dub}.mp4)" in before
-                and f"]({backup}landscape-{dub}.mp4)" in before, f"Missing movie choices in {name}")
+        downloads = re.findall(r"\]\((https://[^)]+\.mp4)\)", page)
+        require("<video" not in before and downloads ==
+                [PIN + f"{shape}-{dub}.mp4" for shape in ("landscape", "portrait")],
+                f"Unexpected movie links in {name}")
         for shape, pin in (("portrait", "d0785aa29a63c66e75d15f0a9bb0de9e9bed613f25db6a876e084c89dc831c5f"),
                            ("landscape", "d905c0b7fb1b4faac36900399f1da07fce2c2bc7cd13a5583f9e1bb509939d06")):
             require(sha256((ROOT.parent / "before/posters" / (shape + ".jpg")).read_bytes()).hexdigest() == pin,

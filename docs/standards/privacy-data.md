@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（12）](#checks) · [Reference only · 僅供查閱（33）](#references) · [Registered rules · 已登錄規則（2）](#rules)
+[Evidence checks · 可查核來源（18）](#checks) · [Reference only · 僅供查閱（33）](#references) · [Registered rules · 已登錄規則（2）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[EU transfer SCCs](#wse-eu-transfer-scc) · [GDPR](#wse-eu-gdpr) · [GRI 418](#wse-gri-418) · [HIPAA Security Rule](#wse-digital-us-hipaa-security) · [India DPDP Act](#wse-digital-in-dpdp) · [Taiwan PDPA](#wse-digital-tw-pdpa) · [China PIPL](#wse-digital-cn-pipl) · [Philippines DPA](#wse-digital-ph-dpa) · [Kenya Data Protection Act](#wse-digital-ke-dpa) · [PIPEDA](#wse-digital-ca-pipeda) · [UK GDPR](#wse-digital-uk-gdpr) · [Internal policy P10](#wse-wse-agent-access)
+[EU transfer SCCs](#wse-eu-transfer-scc) · [GDPR](#wse-eu-gdpr) · [GRI 418](#wse-gri-418) · [HIPAA Security Rule](#wse-digital-us-hipaa-security) · [India DPDP Act](#wse-digital-in-dpdp) · [Taiwan PDPA](#wse-digital-tw-pdpa) · [China PIPL](#wse-digital-cn-pipl) · [Philippines DPA](#wse-digital-ph-dpa) · [Kenya Data Protection Act](#wse-digital-ke-dpa) · [PIPEDA](#wse-digital-ca-pipeda) · [UK GDPR](#wse-digital-uk-gdpr) · [UK GDPR Art. 28](#wse-uk-gdpr-28) · [UK GDPR Art. 30](#wse-uk-gdpr-30) · [UK GDPR Art. 33](#wse-uk-gdpr-33) · [UK GDPR Art. 35](#wse-uk-gdpr-35) · [UK GDPR Art. 44A](#wse-uk-gdpr-44a) · [UK GDPR Art. 46](#wse-uk-gdpr-46) · [Internal policy P10](#wse-wse-agent-access)
 
 </details>
 
@@ -235,6 +235,122 @@ UK legislation · Law / 法規 · United Kingdom · UK legislation · Article 5,
 <summary>Evidence checks · 佐證查核（1）</summary>
 
 - **Is the need for the selected data element established for this purpose?**<br>是否已確認該目的需要這一資料項目？<br>Evidence · 佐證 — Locate the necessity assessment for that field and purpose.<br>提供該欄位與目的的必要性評估。<br>`digital-uk-gdpr.field-need` · Article 5(1)(c)
+
+</details>
+
+<a name="wse-uk-gdpr-28"></a>
+
+### [UK GDPR Art. 28](https://www.legislation.gov.uk/eur/2016/679/article/28) · Processor guarantees and subcontracting terms
+
+**What follows personal data to the next processor?**<br>個資轉交下一層受託處理者時，哪些要求須一併傳遞？
+
+UK legislation · Law / 法規 · UK · UK GDPR, assimilated Regulation 2016/679 · provision observed 14 Dec 2026<br>[`uk-gdpr-28`](../../catalog/atlas/uk.json#L550) · Art. 28
+
+**Limit · 界線** UK regime. Identify actual controller and processor roles. A certificate cannot replace the applicable agreement, authorisation or flow-down.
+
+<details>
+<summary>Evidence checks · 佐證查核（4）</summary>
+
+- **Has the controller assessed the processor’s guarantees for the actual processing?**<br>控管者是否就實際處理作業評估受託方的保障措施？<br>Evidence · 佐證 — Compare service scope with security and organisational evidence.<br>對照服務範圍及技術與組織措施的佐證。<br>`uk-gdpr-28.guarantees` · Art. 28(1)
+
+- **Is there prior written authorisation, with notice and an opportunity to object under general authorisation?**<br>是否事先取得書面授權，且於一般授權下通知異動並提供反對機會？<br>Evidence · 佐證 — Trace the named subprocessor, change notice, objection window and authorisation.<br>核對次受託者、變更通知、異議期間與授權。<br>`uk-gdpr-28.subprocessor` · Art. 28(2)
+
+- **Does a binding instrument specify processing scope and duration, nature, purpose, data types, affected groups and controller rights and duties?**<br>具約束力的文件是否載明處理範圍、期間、性質、目的、資料類型、當事人類別與控管者權責？<br>Evidence · 佐證 — Reconcile the service schedule with the actual processing. Review paragraph 3(a)–(h) terms separately.<br>核對服務附表與實際處理內容，另審第三項 a 至 h 款的條件。<br>`uk-gdpr-28.terms` · Art. 28(3)
+
+- **Are the same data protection obligations imposed on the next processor?**<br>下一層受託方是否承擔相同的資料保護義務？<br>Evidence · 佐證 — Compare the controlling terms and downstream contract or other legal act.<br>比對原條款與下游合約或其他法律文件。<br>`uk-gdpr-28.flow-down` · Art. 28(4)
+
+</details>
+
+<a name="wse-uk-gdpr-30"></a>
+
+### [UK GDPR Art. 30](https://www.legislation.gov.uk/eur/2016/679/article/30) · Controller records of processing activities
+
+**Does the processing inventory reflect actual recipients and purposes?**<br>處理活動清冊是否反映實際接收方及目的？
+
+UK legislation · Law / 法規 · UK · UK GDPR, assimilated Regulation 2016/679 · provision observed 14 Dec 2026<br>[`uk-gdpr-30`](../../catalog/atlas/uk.json#L660) · Art. 30
+
+**Limit · 界線** UK regime. Controller records branch. Check the conditional exception in paragraph 5. Processor records have different fields.
+
+<details>
+<summary>Evidence checks · 佐證查核（1）</summary>
+
+- **Are purposes, categories of people and data, and recipient categories recorded?**<br>是否記載目的、當事人類別、資料類別及接收方類別？<br>Evidence · 佐證 — Reconcile the register against service flows and newly added suppliers.<br>將清冊與服務流程及新增供應商勾稽。<br>`uk-gdpr-30.register` · Art. 30(1)(b)–(d)
+
+</details>
+
+<a name="wse-uk-gdpr-33"></a>
+
+### [UK GDPR Art. 33](https://www.legislation.gov.uk/eur/2016/679/article/33) · Personal data breach notification and escalation
+
+**Who knew about a personal data breach, and when?**<br>誰在何時得知個資外洩或其他個資侵害事件？
+
+UK legislation · Law / 法規 · UK · UK GDPR, assimilated Regulation 2016/679 · provision observed 14 Dec 2026<br>[`uk-gdpr-33`](../../catalog/atlas/uk.json#L691) · Art. 33
+
+**Limit · 界線** UK regime. Distinguish processor escalation from controller notification. Assess risk to individuals and applicable exceptions. Separate duties to affected people may apply.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Did the processor notify the controller without undue delay after becoming aware?**<br>受託方知悉後是否無不當延遲地通知控管者？<br>Evidence · 佐證 — Compare incident awareness and controller receipt times.<br>比對知悉事件與控管者收到通知的時間。<br>`uk-gdpr-33.escalate` · Art. 33(2)
+
+- **Where required, did the controller notify without undue delay, within 72 hours where feasible, explaining any later notice?**<br>依法須通報時，控管者是否無不當延遲地通報、可行時在七十二小時內完成，並就逾時說明理由？<br>Evidence · 佐證 — Check awareness time, risk rationale, notification receipt and reasons for delay.<br>核對知悉時間、風險判斷、通報回執及延遲理由。<br>`uk-gdpr-33.notify` · Art. 33(1)
+
+</details>
+
+<a name="wse-uk-gdpr-35"></a>
+
+### [UK GDPR Art. 35](https://www.legislation.gov.uk/eur/2016/679/article/35) · Data protection impact assessment for high-risk processing
+
+**Did the impact assessment precede high-risk processing?**<br>高風險處理開始前是否已評估其影響？
+
+UK legislation · Law / 法規 · UK · UK GDPR, assimilated Regulation 2016/679 · provision observed 14 Dec 2026<br>[`uk-gdpr-35`](../../catalog/atlas/uk.json#L617) · Art. 35
+
+**Limit · 界線** UK regime. Assess the high-risk trigger and exceptions. A shared assessment requires comparable operations and risks.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Was the required assessment completed before the relevant processing?**<br>是否於相關處理開始前完成必要評估？<br>Evidence · 佐證 — Compare the assessed purpose, population, technology and version with launch records.<br>比對評估目的、對象、技術、版本與上線紀錄。<br>`uk-gdpr-35.prior` · Art. 35(1)
+
+- **Does the assessment address necessity, proportionality, risks to people and safeguards?**<br>評估是否涵蓋必要性、比例性、對個人的風險及保障措施？<br>Evidence · 佐證 — Trace each material risk to planned measures and the affected rights.<br>核對各重大風險、規劃措施及受影響權利。<br>`uk-gdpr-35.safeguards` · Art. 35(7)(b)–(d)
+
+</details>
+
+<a name="wse-uk-gdpr-44a"></a>
+
+### [UK GDPR Art. 44A](https://www.legislation.gov.uk/eur/2016/679/article/44A) · International data transfer conditions and restrictions
+
+**Which route supports a transfer to an overseas service provider?**<br>跨境傳輸給境外服務商有何依據？
+
+UK legislation · Law / 法規 · UK · UK GDPR, assimilated Regulation 2016/679 · provision observed 14 Dec 2026<br>[`uk-gdpr-44a`](../../catalog/atlas/uk.json#L1861) · Art. 44A
+
+**Limit · 界線** UK regime. Check UK territorial reach and transfer classification. Article 44A is distinct from EU GDPR Article 44. Other processing requirements remain.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the transfer have an applicable approval in force, appropriate safeguards or a specific derogation?**<br>傳輸是否有適用且有效的核准規定、適當保障或特定例外？<br>Evidence · 佐證 — Match recipient, destination, data, purpose and date to the selected legal route.<br>將接收者、目的地、資料、目的及日期對應所選法律依據。<br>`uk-gdpr-44a.route` · Art. 44A(1)–(2)
+
+- **For a safeguards or derogation route, have applicable Article 49A restrictions been respected?**<br>採保障或例外途徑時，是否遵守第 49A 條下適用的限制？<br>Evidence · 佐證 — Review restrictions in force at the transfer date against the proposed transfer.<br>核對傳輸當日有效限制與擬議傳輸內容。<br>`uk-gdpr-44a.restrictions` · Art. 44A(3)
+
+</details>
+
+<a name="wse-uk-gdpr-46"></a>
+
+### [UK GDPR Art. 46](https://www.legislation.gov.uk/eur/2016/679/article/46) · International data transfer safeguards and protection test
+
+**Do the transfer safeguards meet the UK data protection test?**<br>傳輸保障是否符合英國資料保護測試？
+
+UK legislation · Law / 法規 · UK · UK GDPR, assimilated Regulation 2016/679 · provision observed 14 Dec 2026<br>[`uk-gdpr-46`](../../catalog/atlas/uk.json#L1904) · Art. 46
+
+**Limit · 界線** UK regime. Paragraph 1A(a) route. Consider the specific instrument, any required authorisation, transfer circumstances and transitional rules. Public-body instruments may differ.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Do the identified safeguards apply to this transfer?**<br>所列保障是否涵蓋該次傳輸？<br>Evidence · 佐證 — Reconcile the instrument and annexes with the parties and data flows.<br>核對文件、附件、當事人及資料流向。<br>`uk-gdpr-46.instrument` · Art. 46(1A)(a)(i)
+
+- **Does a reasonable and proportionate assessment support protection after transfer that is not materially lower than the UK baseline?**<br>合理且合乎比例的評估是否支持傳輸後保護水準未實質低於英國基準？<br>Evidence · 佐證 — Review the comparison, safeguards and relevant circumstances for this transfer type.<br>檢視此類傳輸的比較、保障及相關情況。<br>`uk-gdpr-46.protection` · Art. 46(1A)(a)(ii), (6)–(7)
 
 </details>
 

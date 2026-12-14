@@ -1,37 +1,71 @@
 # World Standards Engine
 
-World Standards Engine evaluates business proposals against selected laws, standards, contracts and internal policies. Run it locally to trace each finding to its evidence. When a proposal changes, teams and agents can see which findings still hold, what needs review and who should act.
+**What could stop this order, and who can clear it?** World Standards Engine runs locally. Give it a proposal, the requirements you want to check and the evidence your team has reviewed. Get a decision brief and structured JSON showing what holds, what changed and who needs to act.
 
-[Standards](docs/standards/README.md) · [Run locally](#run-the-engine) · [Agent interface](docs/decision-brief-v1.json) · [Sample output](runs/chain/brief.json) · [繁體中文](README.zh-Hant.md)
+[Choose a task](docs/standards/tasks.md) · [Standards](docs/standards/README.md) · [Run locally](#run-the-engine) · [Agent interface](docs/decision-brief-v1.json) · [Sample output](runs/chain/brief.json) · [繁體中文](README.zh-Hant.md)
 
-[▶ Watch in HD · 59.4 s](https://andydrewie.github.io/world-standards-engine/before/landscape.mp4) · [Phone edition](https://andydrewie.github.io/world-standards-engine/before/portrait-en.mp4) · [Captioned download](https://raw.githubusercontent.com/andydrewie/world-standards-engine/7adc9ea6cf35372f9f341c2193c3b9c82fa82bac/before/landscape-en.mp4) · [Film notes](media/sign/README.md)
+[▶ Before You Say Yes · 59.4 s](https://andydrewie.github.io/world-standards-engine/before/twin-pinions.html) · [Landscape MP4](https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/landscape-en.mp4) · [Portrait MP4](https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/portrait-en.mp4) · [Film notes](media/sign/README.md)
 
-<a href="https://andydrewie.github.io/world-standards-engine/before/landscape.mp4">
+<a href="https://andydrewie.github.io/world-standards-engine/before/twin-pinions.html">
   <picture>
     <source media="(max-width: 560px) and (orientation: portrait) and (pointer: coarse) and (hover: none)" srcset="media/before/posters/portrait.jpg">
-    <img width="100%" src="media/before/posters/landscape.jpg" alt="Play Before You Say Yes in English, landscape, 59.4 seconds.">
+    <img width="100%" src="media/before/posters/landscape.jpg" alt="Play Before You Say Yes. Opens in portrait on upright phones and landscape on desktop.">
   </picture>
 </a>
 
-## What applies to this decision?
+## The fiber calculation holds. The order change is blocked.
 
-**A buyer accepts the site. Did it accept the new process?** In the [worked review](research/atlas/line-7.json), the revision approval is withdrawn. The site acceptance still holds. The financial reporting and privacy findings stay exactly where they were.
+An adhesive can sit outside the calculation for a fiber claim and still require buyer approval. In this [sample order](runs/chain/change.json), the buyer refused the substitute. The factory is a supplier to its customer and a buyer to its own vendors. Which records have to travel with the change?
+
+<picture>
+  <source media="(max-width: 720px)" srcset="docs/media/decision-path/flow-en-small.svg">
+  <img width="100%" src="docs/media/decision-path/flow-en.svg" alt="The factory buys materials and supplies a customer. Contract requirements can move upstream. Batch, process and shipment evidence travels downstream.">
+</picture>
+
+**One [decision brief](docs/EXECUTIVE.md#read-one-decision-at-four-levels), four ways to use it**
+
+- **Executive** · Hold the substitution. Keep the qualified adhesive while the account lead seeks new consent.
+- **Finance** · The [cost comparison](runs/chain/brief.json) covers transport only. It cannot establish the margin on the order.
+- **Audit** · Trace the weight exclusion to [the product report, note 5](research/chain/product.md). Check the separate change requirement in the buyer specification, §6.1, and the terms incorporated into the order.
+- **AI agent** · Read `changes.revised` and route `consent` to the account lead. The [brief](runs/chain/brief.json) grants no permission to execute or publish.
+
+<details>
+<summary>Follow a phone from materials to retail and recovery</summary>
+
+<picture>
+  <source media="(max-width: 720px)" srcset="docs/media/chain/route-en-small.svg">
+  <img width="100%" src="docs/media/chain/route-en.svg" alt="An illustrative phone supply chain from materials through assembly and retail to recovery.">
+</picture>
+
+[Explore the stages](research/chain/README.md) · [Download the interactive map](runs/chain/phone.html?raw=true) · [Review the evidence](research/chain/product.md)
+
+The route illustrates the questions at each handoff. The cited specifications are public. The order and buyer response are simulated.
+
+</details>
+
+## Which requirements apply?
+
+**A valid certificate can cover the wrong factory.** Check the named entity, location and service before relying on the certificate. A software build needs its own evidence. [Run the supplier review](docs/standards/supplier.md) or [compare a withdrawn approval across reporting, privacy and production](docs/standards/usage.md).
 
 [**Browse all 17 domains**](docs/standards/README.md) · [Offline browser](docs/standards/WSE.html) · [Build a review](docs/standards/usage.md) · [Source records](catalog/atlas/) · [Research limits](research/atlas/README.md)
 
 <!-- atlas-count -->
-**833 entries** across standards, laws, buyer terms, guidance and 18 WSE templates. **188** have **356 evidence questions**. The other **645** are for source lookup. The [decision rule registry](COVERAGE.md) is counted separately.
+**910 entries** across standards, laws, buyer terms, guidance and 18 WSE templates. **281** have **566 evidence questions**. The other **629** are for source lookup. The [decision rule registry](COVERAGE.md) is counted separately.
 <!-- /atlas-count -->
 
 | Decision | Sources to examine |
 | --- | --- |
-| What belongs in this report? | [GRI](docs/standards/corporate-governance.md#wse-gri-2), [ISSB IFRS S1](docs/standards/sustainability-environment.md#wse-ifrs-s1) and [S2](docs/standards/sustainability-environment.md#wse-ifrs-s2), [CSRD and ESRS](docs/standards/sustainability-environment.md#wse-eu-csrd), [GHG Protocol](docs/standards/sustainability-environment.md) |
-| Can we book the cost and defend it in an audit? | [IASB accounting standards, including IAS 16 and IFRS 15](docs/standards/financial-accounting.md), [ISA, PCAOB and IESBA](docs/standards/assurance-ethics.md), [tax and XBRL reporting](docs/standards/tax-regulatory-reporting.md) |
+| What belongs in this report? | [GRI](docs/standards/corporate-governance.md#wse-gri-2), [ISSB IFRS S1](docs/standards/sustainability-environment.md#wse-ifrs-s1) and [S2](docs/standards/sustainability-environment.md#wse-ifrs-s2), [CSRD](docs/standards/sustainability-environment.md#wse-eu-csrd), [ESRS](docs/standards/sustainability-environment.md#wse-eu-esrs-2), [GHG Protocol](docs/standards/sustainability-environment.md#wse-ghg-corporate) |
+| Can we recognize the asset or revenue? | IASB [IAS 16](docs/standards/financial-accounting.md#wse-ias-16) for equipment and [IFRS 15](docs/standards/financial-accounting.md#wse-ifrs-15) for revenue, [ISA, PCAOB and IESBA](docs/standards/assurance-ethics.md), [tax and XBRL reporting](docs/standards/tax-regulatory-reporting.md) |
 | What must a listed company disclose? | [US GAAP](docs/standards/financial-accounting.md#wse-us-asc-606), [SEC Regulation S-K](docs/standards/cybersecurity-ot.md#wse-sec-sk-106), [SOX §404](docs/standards/assurance-ethics.md#wse-sox-404), [TWSE](docs/standards/sustainability-environment.md#wse-market-twse) and [local adoption](COVERAGE.md#verification-and-open-boundaries) |
 | Who can approve the investment? | [Governance, COSO and anti-bribery controls](docs/standards/corporate-governance.md), [Basel, FATF and payments](docs/standards/payments-financial-crime.md) |
-| Can we send customer data to this provider? | [GDPR](docs/standards/privacy-data.md#wse-eu-gdpr), [NIS2, DORA and NIST](docs/standards/cybersecurity-ot.md), [EU AI Act and AI RMF](docs/standards/ai-systems.md) |
+| What did the security auditor actually cover? | [ISO/IEC 27001](docs/standards/cybersecurity-ot.md#wse-digital-iso-iec-27001), [certificate scope](docs/standards/cybersecurity-ot.md#wse-iaf-certsearch-scope), [UKAS CertCheck](docs/standards/cybersecurity-ot.md#wse-uk-ukas-certcheck), [Cyber Essentials Plus](docs/standards/cybersecurity-ot.md#wse-uk-cyber-essentials-plus) and [SOC 2 reports](docs/standards/assurance-ethics.md#wse-soc-2-examination) |
+| Is this the build we reviewed? | [NIST SP 800-53](docs/standards/cybersecurity-ot.md#wse-digital-nist-800-53), [CSF 2.0](docs/standards/cybersecurity-ot.md#wse-digital-nist-csf), [SBOM](docs/standards/software-hardware-supply-chain.md#wse-digital-ntia-sbom) and [SLSA provenance](docs/standards/software-hardware-supply-chain.md#wse-digital-slsa-provenance) |
+| Can we share data with this provider? | [GDPR](docs/standards/privacy-data.md#wse-eu-gdpr), [UK transfer rules](docs/standards/privacy-data.md#wse-uk-gdpr-44a), [EU AI Act](docs/standards/ai-systems.md#wse-eu-ai-act) and [NIST AI RMF](docs/standards/ai-systems.md#wse-digital-nist-ai-rmf) |
+| Which EU duties reach our suppliers? | [NIS2](docs/standards/cybersecurity-ot.md#wse-eu-nis2), [DORA](docs/standards/cybersecurity-ot.md#wse-eu-dora), [CSDDD](docs/standards/labor-human-rights.md#wse-eu-csddd), [deforestation](docs/standards/trade-export-sanctions.md#wse-eu-eudr) and [conflict minerals](docs/standards/materials-circularity.md#wse-eu-conflict-minerals) |
+| What should a UK procurement team verify? | [Tender security](docs/standards/cybersecurity-ot.md#wse-uk-ppn-014), [subcontract payments](docs/standards/contracts-ip-competition.md#wse-uk-procurement-73), [modern slavery statements](docs/standards/labor-human-rights.md#wse-uk-modern-slavery), [bribery prevention](docs/standards/corporate-governance.md#wse-uk-bribery-act) and [directors’ duties](docs/standards/corporate-governance.md#wse-uk-ca-172) |
 | Can this supplier or build change? | [Apple and materials restrictions](docs/standards/materials-circularity.md), [TSMC, software provenance and CRA](docs/standards/software-hardware-supply-chain.md), [ISO 9001 and automotive quality](docs/standards/product-safety-quality.md) |
-| Can this line start and ship? | [SEMI and facility conditions](docs/standards/facilities-local-operations.md), [RBA and labor rights](docs/standards/labor-human-rights.md), [customs, export controls and CBAM](docs/standards/trade-export-sanctions.md) |
+| Can this line start and ship? | [SEMI and facility conditions](docs/standards/facilities-local-operations.md), [RBA and labor rights](docs/standards/labor-human-rights.md), [customs, export controls and CBAM](docs/standards/trade-export-sanctions.md), [container mass](docs/standards/trade-export-sanctions.md#wse-imo-solas-vgm) |
 | What survives a change of plan? | [Contracts, IP and competition](docs/standards/contracts-ip-competition.md), [operational resilience](docs/standards/continuity-commercial-viability.md), [internal policies and business priorities](docs/standards/templates.md) |
 
 Reviewers decide which editions and terms apply. WSE checks their dated records for scope, conflicts and withdrawals. A preference for a lower price cannot supply missing buyer consent. A reference-only entry leaves an open question.

@@ -1,6 +1,6 @@
 # A decision you can check
 
-The [current repository overview](../../../README.md) leads with the engine, source editions, a reproducible NIST comparison and the command-line interface. The [film](../../../media/sign/README.md) illustrates the decision process. This study preserves the earlier historical landing page and its references. The later [Scope 1 artwork](../scope/render.py) follows a verification opinion through three assessments.
+The [current repository overview](../../../README.md) traces a supplier change through a decision brief and links review questions to their sources. The [film](../../../media/sign/README.md) illustrates the decision process. This study preserves the earlier historical landing page and its references. The later [Scope 1 artwork](../scope/render.py) follows a verification opinion through three assessments.
 
 [English](../../../README.md) · [繁體中文](../../../README.zh-Hant.md) · [Play the case](https://andydrewie.github.io/world-standards-engine/replay/)
 

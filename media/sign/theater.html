@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Before You Say Yes · World Standards Engine</title>
+<meta name="theme-color" content="#071517">
+<link rel="icon" href="../mark.svg">
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#071517;color:#fff6e5;font:1rem/1.4 system-ui,sans-serif}
+main {display:grid;align-content:center;justify-items:center;min-height:100vh;min-height:100dvh;
+ padding: max(.6rem,env(safe-area-inset-top)) max(.75rem,env(safe-area-inset-right)) max(.6rem,env(safe-area-inset-bottom)) max(.75rem,env(safe-area-inset-left))}
+header,footer {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 1rem;width:100%;max-width:80rem}
+h1 {font:normal clamp(1.35rem,3vw,2.15rem)/1.2 Georgia,serif;margin:.3em 0}
+a,button {font:inherit;font-size:.95rem;color:#ffc886;cursor:pointer;padding:.55rem .1rem;text-underline-offset:.2rem}
+button {border:none;background:transparent;text-decoration:underline}
+a:focus-visible,button:focus-visible,video:focus-visible {outline:3px solid #87ece0;outline-offset:3px}
+section {position:relative;max-width:80rem;width:min(100%, max(20rem,calc((100dvh - 9rem)*16/9)));background:#000}
+[data-shape=portrait] section {width:min(100%, max(14rem,calc((100dvh - 9rem)*9/16)))}
+video {display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+[data-shape=portrait] video {aspect-ratio:9/16}
+video:fullscreen {width:100%;height:100%;object-fit:contain}
+#play {position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:max-content;
+ background:#072322f2;color:#fff9e8;font-size:1rem;font-weight:bold;padding:.9rem 1.4rem;border:1px solid #ffcc8f;border-radius:2rem;text-decoration:none}
+footer {margin-top:.45rem;border-top:1px solid #284447}
+#status {max-width:34rem;color:#ffce90}
+@media(max-height:540px) and (orientation:landscape) {
+ main {display:block;padding:0}
+ section {margin:auto;width:min(100%,calc(100dvh * 16/9))}
+ header,footer {padding-inline:1rem}
+}
+@media(min-width:561px) and (min-height:541px){main {padding-inline:4vw}}
+</style>
+<main>
+<header>
+ <h1 id="title">Before You Say Yes</h1>
+ <a id="voice" href="?lang=zh-Hant" lang="zh-Hant">國語版</a>
+</header>
+<section>
+ <video id="movie" controls playsinline aria-labelledby="title" preload="metadata"></video>
+ <button id="play" hidden>▶ Play film</button>
+</section>
+<div role="status" id="status"></div>
+<footer>
+ <button id="switch" hidden></button>
+ <a id="save" href="@@PIN@@landscape-en.mp4">Download MP4</a>
+ <a id="notes" href="./">Transcript &amp; sources</a>
+</footer>
+<noscript><a href="@@PIN@@portrait-en.mp4">English · 9:16</a>
+<a href="@@PIN@@landscape-cmn-zh-Hant.mp4">國語 · 16:9</a>
+<a href="@@PIN@@portrait-cmn-zh-Hant.mp4">國語 · 9:16</a></noscript>
+</main>
+<script>
+"use strict";
+const base = "@@PIN@@";
+const hashes = @@HASHES@@;
+const media = matchMedia("@@PORTRAIT@@");
+const $ = id => document.getElementById(id);
+const movie = $("movie");
+const params = new URLSearchParams(location.search);
+let zh = params.get("lang") === "zh-Hant";
+let shape = params.get("aspect");
+let manual = ["landscape","portrait"].includes(shape);
+let position = 0, generation = 0, blobURL, active;
+const t = (en,cmn) => zh ? cmn : en;
+
+function play() {
+  const g = generation;
+  movie.play().catch(() => {
+    if (g === generation && !movie.error && movie.paused) $("play").hidden = false;
+  });
+}
+
+function show(first) {
+  if (!manual) shape = media.matches ? "portrait" : "landscape";
+  const name = shape + (zh ? "-cmn-zh-Hant" : "-en") + ".mp4";
+  if (active === name) return;
+  active = name;
+  const g = ++generation;
+  const resume = first || (!movie.paused && !movie.ended);
+  if (movie.readyState) position = movie.ended ? 0 : movie.currentTime;
+  document.documentElement.dataset.shape = shape;
+  document.documentElement.lang = t("en","zh-Hant");
+  $("title").textContent = t("Before You Say Yes","在你答應之前");
+  document.title = $("title").textContent + " · World Standards Engine";
+  $("switch").textContent = shape === "portrait" ? t("Landscape","切換橫式") : t("Portrait","切換直式");
+  $("switch").hidden = false;
+  $("save").href = base + name;
+  $("save").textContent = t("Download MP4","下載影片");
+  $("voice").textContent = t("國語版","English");
+  $("voice").lang = t("zh-Hant","en");
+  $("voice").href = t("?lang=zh-Hant","?lang=en") + (manual ? "&aspect="+shape : "");
+  $("notes").href = "./" + t("","?lang=zh-Hant") + "#transcript";
+  $("notes").textContent = t("Transcript & sources","旁白與出處");
+  $("status").textContent = "";
+  $("play").textContent = t("▶ Play film","▶ 播放影片");
+  $("play").hidden = true;
+  movie.poster = shape + ".jpg";
+  if (blobURL) URL.revokeObjectURL(blobURL);
+  movie.onloadedmetadata = () => {
+    if (position > 0 && position < movie.duration) movie.currentTime = position;
+  };
+  // Some browsers refuse application/octet-stream in a video element.
+  // Only recover from a complete file whose SHA-256 matches this approved cut.
+  movie.onerror = async () => {
+    if (g !== generation) return;
+    movie.onerror = null;
+    $("status").textContent = t("Checking the alternate copy…","正在檢查備用影片…");
+    for (const url of [base + name, name + "?cut=" + hashes[name]]) {
+      try {
+        const r = await fetch(url);
+        if (!r.ok) continue;
+        const data = await r.arrayBuffer();
+        const sha = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",data)),
+                               x=>x.toString(16).padStart(2,"0")).join("");
+        if (sha !== hashes[name]) continue;
+        if (g !== generation) return;
+        blobURL = URL.createObjectURL(new Blob([data],{type:"video/mp4"}));
+        movie.src = blobURL;
+        $("status").textContent = "";
+        if (resume) play();
+        return;
+      } catch (_) { /* Try the other copy, then offer the pinned download. */ }
+    }
+    if (g === generation) $("status").textContent = t("Playback unavailable. Use Download MP4.","無法播放，請下載影片。");
+  };
+  movie.src = base + name;
+  if (resume) play();
+  if (window.matchMedia("(orientation: landscape) and (max-height: 540px)").matches)
+    requestAnimationFrame(()=>movie.scrollIntoView({block:"start"}));
+}
+movie.onplay = () => { $("play").hidden = true; };
+$("play").onclick = play;
+$("switch").onclick = () => {
+  manual = true;
+  shape = shape === "portrait" ? "landscape" : "portrait";
+  show(false);
+};
+$("voice").onclick = event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  history.replaceState(null,"",$("voice").href);
+  zh = !zh;
+  show(false);
+};
+media.addEventListener("change",()=>{ if (!manual) show(false); });
+show(true);
+</script>
+</html>

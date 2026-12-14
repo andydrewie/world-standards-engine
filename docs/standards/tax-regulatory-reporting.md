@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（17）](#checks) · [Reference only · 僅供查閱（28）](#references) · [Registered rules · 已登錄規則（5）](#rules)
+[Evidence checks · 可查核來源（18）](#checks) · [Reference only · 僅供查閱（28）](#references) · [Registered rules · 已登錄規則（5）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[ASIC sustainability reporting](#wse-market-au-asic) · [GRI 207](#wse-gri-207) · [BEPS transfer pricing documentation](#wse-oecd-transfer-pricing-files) · [GIR XML Schema](#wse-oecd-gir-xml) · [GloBE Information Return](#wse-globe-information-return) · [Form 6-K](#wse-sec-6-k) · [Form 8-K](#wse-sec-8-k) · [Form 10-K](#wse-sec-10-k) · [Form 10-Q](#wse-sec-10-q) · [Form 20-F](#wse-sec-20-f) · [Regulation S-K Item 105](#wse-sec-sk-105) · [Regulation S-T Rule 405](#wse-sec-reg-st-405) · [SGX Mainboard 711A](#wse-market-sgx-711a) · [FSC GL004194](#wse-market-tw-issb) · [Circular 96/2020/TT-BTC](#wse-market-vn-circular) · [Inline XBRL 1.1](#wse-digital-xbrl-inline) · [XBRL 2.1](#wse-digital-xbrl-21)
+[ASIC sustainability reporting](#wse-market-au-asic) · [GRI 207](#wse-gri-207) · [BEPS transfer pricing documentation](#wse-oecd-transfer-pricing-files) · [GIR XML Schema](#wse-oecd-gir-xml) · [GloBE Information Return](#wse-globe-information-return) · [Form 6-K](#wse-sec-6-k) · [Form 8-K](#wse-sec-8-k) · [Form 10-K](#wse-sec-10-k) · [Form 10-Q](#wse-sec-10-q) · [Form 20-F](#wse-sec-20-f) · [Regulation S-K Item 105](#wse-sec-sk-105) · [Regulation S-T Rule 405](#wse-sec-reg-st-405) · [SGX Mainboard 711A](#wse-market-sgx-711a) · [FSC GL004194](#wse-market-tw-issb) · [Criminal Finances Act 2017 s.45](#wse-uk-tax-facilitation) · [Circular 96/2020/TT-BTC](#wse-market-vn-circular) · [Inline XBRL 1.1](#wse-digital-xbrl-inline) · [XBRL 2.1](#wse-digital-xbrl-21)
 
 </details>
 
@@ -277,6 +277,23 @@ Taiwan FSC · Law / 法規 · Taiwan · 12 November 2025 · 11403851756<br>[`mar
 
 </details>
 
+<a name="wse-uk-tax-facilitation"></a>
+
+### [Criminal Finances Act 2017 s.45](https://www.legislation.gov.uk/ukpga/2017/22/section/45) · Prevention of facilitation of UK tax evasion
+
+**How did the business address facilitation of UK tax evasion by associates?**<br>企業如何防範關係人協助他人在英國逃稅？
+
+UK Parliament · Law / 法規 · UK · 2017 c. 22 · provision observed 14 Dec 2026<br>[`uk-tax-facilitation`](../../catalog/atlas/uk.json#L519) · s.45
+
+**Limit · 界線** UK tax evasion branch only. Underlying conduct, associated capacity and either statutory defence require legal assessment.
+
+<details>
+<summary>Evidence checks · 佐證查核（1）</summary>
+
+- **Can the business support its position on reasonable prevention procedures at the relevant time?**<br>企業能否佐證當時對合理預防程序的判斷？<br>Evidence · 佐證 — Trace contemporaneous risk assessments to procedures in use or reasons why none were reasonable.<br>將當時的風險評估對照實施中的程序，或說明未採任何程序仍屬合理的理由。<br>`uk-tax-facilitation.procedures` · s.45(2)(a)–(b)
+
+</details>
+
 <a name="wse-market-vn-circular"></a>
 
 ### [Circular 96/2020/TT-BTC](https://vnx.vn/vi/van-ban-phap-ly/2) · Vietnamese securities market information disclosures
@@ -351,7 +368,7 @@ These questions guide investigation. No WSE evidence check is attached.<br>以�
 
 **Which constituent entities fall inside the minimum tax perimeter?**<br>哪些成員實體應納入最低稅負範圍？
 
-Council of the European Union · Law / 法規 · EU · Directive (EU) 2022/2523<br>[`eu-pillar-two`](../../catalog/atlas/eu.json#L2349) · Art. 2
+Council of the European Union · Law / 法規 · EU · Directive (EU) 2022/2523<br>[`eu-pillar-two`](../../catalog/atlas/eu.json#L2921) · Art. 2
 
 **Limit · 界線** Check consolidated revenue history, exclusions, domestic implementation and period. No top-up tax is calculated here.
 

@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（8）](#checks) · [Reference only · 僅供查閱（41）](#references) · [Registered rules · 已登錄規則（6）](#rules)
+[Evidence checks · 可查核來源（15）](#checks) · [Reference only · 僅供查閱（35）](#references) · [Registered rules · 已登錄規則（6）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[Apple RSS 069-0135-N](#wse-apple-rss-n) · [Batteries Regulation](#wse-eu-batteries) · [REACH](#wse-eu-reach) · [RoHS](#wse-eu-rohs) · [GRI 301](#wse-gri-301) · [GRI 306](#wse-gri-306-2020) · [GlobalWafers supplier declaration](#wse-globalwafers-declaration) · [ISO 22095](#wse-iso-22095-2020)
+[Apple RSS 069-0135-N](#wse-apple-rss-n) · [Batteries Regulation](#wse-eu-batteries) · [Conflict Minerals Regulation](#wse-eu-conflict-minerals) · [CRMA](#wse-eu-critical-materials) · [ESPR](#wse-eu-espr) · [Food contact materials](#wse-eu-food-contact) · [PPWR](#wse-eu-ppwr) · [REACH](#wse-eu-reach) · [RoHS](#wse-eu-rohs) · [Waste Shipments Regulation](#wse-eu-waste-shipment) · [WEEE](#wse-eu-weee) · [GRI 301](#wse-gri-301) · [GRI 306](#wse-gri-306-2020) · [GlobalWafers supplier declaration](#wse-globalwafers-declaration) · [ISO 22095](#wse-iso-22095-2020)
 
 </details>
 
@@ -46,7 +46,7 @@ Apple · Buyer / 買方要求 · Global · 069-0135-N, effective 2025-08-01<br>[
 
 **Which battery category and production records determine passport and carbon footprint requirements?**<br>哪種電池分類與生產紀錄決定護照及碳足跡要求？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2023/1542<br>[`eu-batteries`](../../catalog/atlas/eu.json#L1605) · Arts. 7, 47–53, 77 and Annex XIII
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2023/1542<br>[`eu-batteries`](../../catalog/atlas/eu.json#L1843) · Arts. 7, 47–53, 77 and Annex XIII
 
 **Limit · 界線** Passport checks apply from 18 February 2027 to LMT batteries, industrial batteries above 2 kWh and EV batteries. Check separate carbon footprint phases and 2025/1561 for due diligence.
 
@@ -59,13 +59,120 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 </details>
 
+<a name="wse-eu-conflict-minerals"></a>
+
+### [Conflict Minerals Regulation](https://publications.europa.eu/resource/cellar/8b0e378b-3c59-11e7-a08e-01aa75ed71a1.0006.03/DOC_1) · Supply chain due diligence for tin, tantalum, tungsten and gold
+
+**Can the Union importer trace the minerals or metals and support its risk response?**<br>歐盟進口商能否追溯礦產或金屬來源並佐證其風險處置？
+
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2017/821<br>[`eu-conflict-minerals`](../../catalog/atlas/eu.json#L2200) · Arts. 4–6 and Annex I
+
+**Limit · 界線** Check importer role, annual volume thresholds, product codes and any audit exception.
+
+<details>
+<summary>Evidence checks · 佐證查核（6）</summary>
+
+- **Has the importer incorporated its supply chain policy into supplier agreements consistently with Annex II of the OECD guidance?**<br>進口商是否依經合組織指引附件二將供應鏈政策納入供應商協議？<br>Evidence · 佐證 — Applicable policy version, signed terms and comparison with the relevant model policy.<br>適用政策版本、簽署條款及與相關政策範本的比對。<br>`eu-conflict-minerals.contracts` · Art. 4(d)
+
+- **Can the corporate importer identify senior oversight and retrieve the due diligence system records for at least five years?**<br>法人進口商能否指出負責監督的高階主管，並調出至少保存五年的盡職調查制度紀錄？<br>Evidence · 佐證 — Management assignment and dated retention evidence.<br>管理職責分派及附日期的保存證據。<br>`eu-conflict-minerals.oversight` · Art. 4(c)
+
+- **Can concerns about this supply chain reach an early-warning grievance mechanism?**<br>該供應鏈的疑慮是否有可用的申訴預警管道？<br>Evidence · 佐證 — Internal process, shared mechanism or access to an external body.<br>內部流程、共用機制或外部機構受理管道。<br>`eu-conflict-minerals.warning` · Art. 4(e)
+
+- **For minerals, does documented custody link the supplier and country of origin to this shipment?**<br>就礦物而言，保管鏈紀錄是否將供應商及原產國連結至該批貨物？<br>Evidence · 佐證 — Custody records with supplier name, address and origin country.<br>載明供應商名稱、地址及原產國的保管鏈紀錄。<br>`eu-conflict-minerals.origin` · Art. 4(f)(ii)–(iii)
+
+- **For metals, does the importer have the names and addresses of the smelters and refiners in the chain?**<br>就金屬而言，進口商是否掌握供應鏈中冶煉廠及精煉廠的名稱及地址？<br>Evidence · 佐證 — Metal lot and facility register reconciled to supplier records.<br>金屬批次及廠址清冊與供應商紀錄的核對結果。<br>`eu-conflict-minerals.smelters` · Art. 4(g)(iii)
+
+- **If a metals importer claims the audit exemption, does substantive evidence cover every smelter and refiner in the chain?**<br>金屬進口商主張稽核豁免時，實質證據是否涵蓋供應鏈中每家冶煉廠及精煉廠？<br>Evidence · 佐證 — Facility-by-facility compliance evidence or proof of exclusive sourcing from listed facilities.<br>逐廠合規證據或僅向清單所列廠商採購的證明。<br>`eu-conflict-minerals.exception` · Art. 6(2)
+
+</details>
+
+<a name="wse-eu-critical-materials"></a>
+
+### [CRMA](https://publications.europa.eu/resource/cellar/aa3c49f7-08e7-11ef-a251-01aa75ed71a1.0006.03/DOC_1) · Critical Raw Materials Act
+
+**Which supply vulnerabilities must an identified large manufacturer assess for strategic raw materials?**<br>經認定的大型製造商應評估哪些戰略原物料供應弱點？
+
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2024/1252<br>[`eu-critical-materials`](../../catalog/atlas/eu.json#L2291) · Art. 24 and Annex I
+
+**Limit · 界線** Check Member State identification, activity category and the applicable strategic list.
+
+<details>
+<summary>Evidence checks · 佐證查核（4）</summary>
+
+- **Does the identified company assess strategic raw material supply risks at least every three years to the extent information is available?**<br>被指定企業是否依可得資訊至少每三年評估一次戰略原料供應風險？<br>Evidence · 佐證 — Designation record, assessment dates and log of information gaps.<br>指定紀錄、評估日期及資料缺口清單。<br>`eu-critical-materials.cycle` · Art. 24(2)
+
+- **Has the identified company mapped where its strategic raw materials are extracted, processed or recycled using available information?**<br>被指定企業是否依可得資料標示戰略原料的開採、加工或回收地點？<br>Evidence · 佐證 — Material-to-site map and any public sources used where suppliers did not provide requested data.<br>原料與場址對照及供應商未提供所求資料時所採用的公開來源。<br>`eu-critical-materials.mapping` · Art. 24(2)(a), (3)
+
+- **Does the assessment connect supply factors to vulnerabilities in this company’s operations?**<br>評估是否將供應影響因素連結到這家企業的營運弱點？<br>Evidence · 佐證 — Disruption analysis by material, source and dependent process.<br>依原料、來源及依賴製程區分的斷供分析。<br>`eu-critical-materials.disruption` · Art. 24(2)(b)–(c)
+
+- **Where significant vulnerabilities were found, is there evidence of efforts to mitigate them?**<br>發現重大弱點後，是否有採取緩解措施的證據？<br>Evidence · 佐證 — Mitigation record including any assessment of alternative sources.<br>緩解措施紀錄及替代來源評估資料。<br>`eu-critical-materials.mitigation` · Art. 24(4)
+
+</details>
+
+<a name="wse-eu-espr"></a>
+
+### [ESPR](https://publications.europa.eu/resource/cellar/66b9f8da-34ea-11ef-b441-01aa75ed71a1.0006.03/DOC_1) · Ecodesign for Sustainable Products Regulation
+
+**Which product-specific delegated act sets passport data, identifiers and access rights?**<br>哪項產品別授權法規規範護照資料、識別碼與存取權？
+
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2024/1781<br>[`eu-espr`](../../catalog/atlas/eu.json#L1903) · Arts. 4, 9–11
+
+**Limit · 界線** This is a framework. Confirm the product measure and application date before requesting a passport.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Where a passport is required, does the data carrier link it to a persistent unique product identifier?**<br>須提供產品護照時，資料載體是否將其連結至持續有效的唯一產品識別碼？<br>Evidence · 佐證 — Scan result and identifier mapped to the product scope under the delegated act.<br>掃描結果及依授權法規對照產品範圍的識別碼。<br>`eu-espr.link` · Arts. 9(1), 10(1)(a)
+
+- **Is the carrier physically present at the location specified for the product group?**<br>資料載體是否實際附於該產品類別指定的位置？<br>Evidence · 佐證 — Applicable measure and photograph of product, packaging or accompanying documentation.<br>適用規定及產品、包裝或隨附文件的照片。<br>`eu-espr.placement` · Art. 10(1)(b)
+
+</details>
+
+<a name="wse-eu-food-contact"></a>
+
+### [Food contact materials](https://publications.europa.eu/resource/cellar/08a6f2ca-ddae-4630-801b-debd699a5af2.0005.03/DOC_1) · Traceability of materials and articles intended for food contact
+
+**Can a packaging defect be traced to the supplier and affected recipients?**<br>包裝缺陷能否追溯至供應商及受影響收貨方？
+
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EC) No 1935/2004<br>[`eu-food-contact`](../../catalog/atlas/integrity.json#L232) · Art. 17
+
+**Limit · 界線** Check technological feasibility, the intended use and material-specific measures. Traceability cannot settle migration safety.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Can the business identify the suppliers and business customers for the affected materials or articles?**<br>業者能否辨識受影響材料或物品的供應商及企業客戶？<br>Evidence · 佐證 — Purchase and dispatch records matched to production lots.<br>對應生產批次的採購及出貨紀錄。<br>`eu-food-contact.parties` · Art. 17(2)
+
+- **Can the item in circulation be traced using its labelling, documentation or other identifying information?**<br>能否依標示、文件或其他識別資料追溯流通中的物品？<br>Evidence · 佐證 — Sample label or document linked to the production record.<br>連結至生產紀錄的標示或文件樣本。<br>`eu-food-contact.identity` · Art. 17(3)
+
+</details>
+
+<a name="wse-eu-ppwr"></a>
+
+### [PPWR](https://publications.europa.eu/resource/cellar/d34251c8-d865-11ef-be2a-01aa75ed71a1.0006.03/DOC_1) · Packaging and Packaging Waste Regulation
+
+**Which packaging unit must meet which recyclability and recycled-content criteria?**<br>何種包裝單元應符合哪些可回收性與再生料含量標準？
+
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2025/40<br>[`eu-ppwr`](../../catalog/atlas/eu.json#L1946) · Arts. 6–7
+
+**Limit · 界線** Check material, contact sensitivity, exemptions and phased dates linked to implementing measures.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Does the packaging design support material recycling into secondary raw materials able to substitute primary materials?**<br>包裝設計是否有利於材料回收，使再生原料品質足以替代原生料？<br>Evidence · 佐證 — Component specification and recyclability assessment against the applicable design criteria.<br>組件規格及依適用設計準則進行的可回收性評估。<br>`eu-ppwr.design` · Art. 6(2)(a)
+
+- **For each covered packaging type and format, can the post-consumer recycled plastic share be substantiated by plant and year?**<br>各受規範包裝種類及型式的消費後再生塑膠占比，是否有分廠逐年資料佐證？<br>Evidence · 佐證 — Plant production records, post-consumer feedstock evidence and applicable calculation method.<br>各廠生產紀錄、消費後原料證明及適用計算方法。<br>`eu-ppwr.recycled` · Art. 7(1) and Annex II, Table 1
+
+</details>
+
 <a name="wse-eu-reach"></a>
 
 ### [REACH](https://publications.europa.eu/resource/cellar/f7de8cfd-2ccd-4c43-872e-2c20874a8c0d.0005.02/DOC_1) · Registration, evaluation, authorisation and restriction of chemicals
 
 **Which safety data, supply-chain notices and use restrictions apply to the changed material?**<br>材料變更後適用哪些安全資料、供應鏈告知與使用限制？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EC) No 1907/2006, corrigendum of 29 May 2007<br>[`eu-reach`](../../catalog/atlas/eu.json#L1699) · Arts. 31, 33, 67 and Annex XVII
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EC) No 1907/2006, corrigendum of 29 May 2007<br>[`eu-reach`](../../catalog/atlas/eu.json#L1989) · Arts. 31, 33, 67 and Annex XVII
 
 **Limit · 界線** Historical corrected text. Check current Candidate List, restrictions, concentrations, role and article boundary separately.
 
@@ -84,7 +191,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 **Does each homogeneous material in the revised assembly meet its substance limits?**<br>修改後組件中的各均質材料是否符合物質限值？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Directive 2011/65/EU<br>[`eu-rohs`](../../catalog/atlas/eu.json#L1776) · Arts. 4, 7 and Annexes II–IV
+European Parliament and Council of the European Union · Law / 法規 · EU · Directive 2011/65/EU<br>[`eu-rohs`](../../catalog/atlas/eu.json#L2066) · Arts. 4, 7 and Annexes II–IV
 
 **Limit · 界線** Confirm equipment category, current Annex II, national rules and exemption lifecycle. Do not average across the whole device.
 
@@ -94,6 +201,42 @@ European Parliament and Council of the European Union · Law / 法規 · EU · D
 - **For a non-exempt material, do measured concentrations stay within each applicable limit?**<br>未獲豁免的材料中，各物質實測濃度是否均在適用限值內？<br>Evidence · 佐證 — Match the current material specification and measurements to the applicable Annex II limits.<br>將現行材料規格與量測結果逐項對照附件二的適用限值。<br>`eu-rohs.material-limit` · Art. 4(1)–(2) and Annex II
 
 - **Does the manufacturer’s technical documentation cover this equipment revision?**<br>製造商的技術文件是否涵蓋此設備版本？<br>Evidence · 佐證 — Provide the technical file and revision-specific assessment record.<br>提供技術檔案及此版本的評估紀錄。<br>`eu-rohs.conformity-file` · Art. 7(b)
+
+</details>
+
+<a name="wse-eu-waste-shipment"></a>
+
+### [Waste Shipments Regulation](https://publications.europa.eu/resource/cellar/158d0d27-068f-11ef-a251-01aa75ed71a1.0006.03/DOC_1) · Shipments of waste
+
+**Does this waste shipment require prior notification or general information records?**<br>此廢棄物運送須事先通知或備妥一般資訊紀錄？
+
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2024/1157<br>[`eu-waste-shipment`](../../catalog/atlas/eu.json#L2152) · Arts. 4–5, 18
+
+**Limit · 界線** Check classification, route, purpose, export restrictions and applicable transition.
+
+<details>
+<summary>Evidence checks · 佐證查核（1）</summary>
+
+- **On the general information route, is completed Annex VII information electronically available during transport to the required parties?**<br>採一般資訊程序時，運送途中是否可透過電子方式向指定各方提供已填寫的附件七資料？<br>Evidence · 佐證 — Shipment-specific form and records showing access during transit.<br>該批貨物的表單及運送期間的存取紀錄。<br>`eu-waste-shipment.transit` · Art. 18(4)
+
+</details>
+
+<a name="wse-eu-weee"></a>
+
+### [WEEE](https://publications.europa.eu/resource/cellar/eeb081ca-d4cb-11e1-905c-01aa75ed71a1.0006.04/DOC_2) · Waste electrical and electronic equipment
+
+**Which producer must register and finance waste management for this sales channel?**<br>此銷售管道由哪一生產者登記並負擔廢棄物管理費用？
+
+European Parliament and Council of the European Union · Law / 法規 · EU · Directive 2012/19/EU<br>[`eu-weee`](../../catalog/atlas/eu.json#L2109) · Arts. 12, 15–16
+
+**Limit · 界線** Check each Member State’s register, household versus business use and distance sales.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Was free reuse and treatment information provided within one year of first EU placement for this new equipment type?**<br>此新型設備首次投放歐盟市場後一年內，是否免費提供再使用準備及處理資訊？<br>Evidence · 佐證 — Market date and treatment guide identifying relevant components and hazardous substance locations.<br>上市日期及標明相關組件和危害物質位置的處理指南。<br>`eu-weee.treatment` · Art. 15(1)
+
+- **For covered distance sales, does the destination Member State’s register cover the producer directly or through its authorised representative?**<br>適用的遠距銷售中，生產者是否在設備銷售所在會員國直接或透過授權代表完成登記？<br>Evidence · 佐證 — Sales destinations and corresponding national register entries.<br>銷售目的地與相應的各國登記資料。<br>`eu-weee.distance` · Art. 16(1)
 
 </details>
 
@@ -178,7 +321,7 @@ These questions guide investigation. No WSE evidence check is attached.<br>以�
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[RoHS Annex II amendment](#wse-eu-rohs-substances) · [Battery due diligence amendment](#wse-eu-batteries-date) · [CLP](#wse-eu-clp) · [CLP date amendment](#wse-eu-clp-date) · [CLP revision](#wse-eu-clp-update) · [Conflict Minerals Regulation](#wse-eu-conflict-minerals) · [CRMA](#wse-eu-critical-materials) · [ESPR](#wse-eu-espr) · [POPs](#wse-eu-pops) · [PPWR](#wse-eu-ppwr) · [Waste Shipments Regulation](#wse-eu-waste-shipment) · [WEEE](#wse-eu-weee) · [IEC 62321-1](#wse-iec-62321-1-2013) · [IEC 62430](#wse-iec-62430-2019) · [IEC 63000](#wse-iec-63000-2016) · [IEC 82474-1](#wse-iec-82474-1-2025) · [IPC-1752](#wse-ipc-1752) · [IPC-1755](#wse-ipc-1755) · [IPC-4101](#wse-ipc-4101) · [IPC-4204](#wse-ipc-4204) · [IPC-4552](#wse-ipc-4552) · [IPC-4556](#wse-ipc-4556) · [IPC-4562](#wse-ipc-4562) · [ISO 14006](#wse-iso-14006-2020) · [ISO 14009](#wse-iso-14009-2020) · [ISO 14021](#wse-iso-14021-2026) · [ISO 14024](#wse-iso-14024-2026) · [ISO 14025](#wse-iso-14025-2026) · [ISO 14051](#wse-iso-14051-2011) · [ISO 14052](#wse-iso-14052-2017) · [ISO 14053](#wse-iso-14053-2021) · [ISO 20400](#wse-iso-20400-2017) · [ISO 59004](#wse-iso-59004-2024) · [ISO 59010](#wse-iso-59010-2024) · [ISO 59020](#wse-iso-59020-2024) · [ISO 59040](#wse-iso-59040-2025) · [OECD minerals guidance](#wse-oecd-minerals) · [RMI AMRT](#wse-rmi-amrt) · [RMI CMRT](#wse-rmi-cmrt) · [RMI EMRT](#wse-rmi-emrt) · [SEMI M1](#wse-semi-m1)
+[RoHS Annex II amendment](#wse-eu-rohs-substances) · [Battery due diligence amendment](#wse-eu-batteries-date) · [CLP](#wse-eu-clp) · [CLP date amendment](#wse-eu-clp-date) · [CLP revision](#wse-eu-clp-update) · [POPs](#wse-eu-pops) · [IEC 62321-1](#wse-iec-62321-1-2013) · [IEC 62430](#wse-iec-62430-2019) · [IEC 63000](#wse-iec-63000-2016) · [IEC 82474-1](#wse-iec-82474-1-2025) · [IPC-1752](#wse-ipc-1752) · [IPC-1755](#wse-ipc-1755) · [IPC-4101](#wse-ipc-4101) · [IPC-4204](#wse-ipc-4204) · [IPC-4552](#wse-ipc-4552) · [IPC-4556](#wse-ipc-4556) · [IPC-4562](#wse-ipc-4562) · [ISO 14006](#wse-iso-14006-2020) · [ISO 14009](#wse-iso-14009-2020) · [ISO 14021](#wse-iso-14021-2026) · [ISO 14024](#wse-iso-14024-2026) · [ISO 14025](#wse-iso-14025-2026) · [ISO 14051](#wse-iso-14051-2011) · [ISO 14052](#wse-iso-14052-2017) · [ISO 14053](#wse-iso-14053-2021) · [ISO 20400](#wse-iso-20400-2017) · [ISO 59004](#wse-iso-59004-2024) · [ISO 59010](#wse-iso-59010-2024) · [ISO 59020](#wse-iso-59020-2024) · [ISO 59040](#wse-iso-59040-2025) · [OECD minerals guidance](#wse-oecd-minerals) · [RMI AMRT](#wse-rmi-amrt) · [RMI CMRT](#wse-rmi-cmrt) · [RMI EMRT](#wse-rmi-emrt) · [SEMI M1](#wse-semi-m1)
 
 </details>
 
@@ -188,7 +331,7 @@ These questions guide investigation. No WSE evidence check is attached.<br>以�
 
 **Were the four additional phthalates included in the homogeneous material assessment?**<br>各均質材料的評估是否納入新增的四種鄰苯二甲酸酯？
 
-European Commission · Law / 法規 · EU · Delegated Directive (EU) 2015/863<br>[`eu-rohs-substances`](../../catalog/atlas/eu.json#L1938) · Art. 1 and Annex
+European Commission · Law / 法規 · EU · Delegated Directive (EU) 2015/863<br>[`eu-rohs-substances`](../../catalog/atlas/eu.json#L2406) · Art. 1 and Annex
 
 **Limit · 界線** Check category, exclusions, exemption dates and subsequent revisions of Annex II.
 
@@ -198,7 +341,7 @@ European Commission · Law / 法規 · EU · Delegated Directive (EU) 2015/863<b
 
 **Does the supplier review plan account for the amended due diligence date?**<br>供應商審查計畫是否納入修訂後的盡職調查適用日期？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2025/1561<br>[`eu-batteries-date`](../../catalog/atlas/eu.json#L1648) · Art. 1
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2025/1561<br>[`eu-batteries-date`](../../catalog/atlas/eu.json#L1886) · Art. 1
 
 **Limit · 界線** Article 48(1) changes to 18 August 2027. The passport timetable is separate.
 
@@ -208,7 +351,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 **Does the supplier’s hazard classification support the label on this mixture?**<br>供應商的危害分類能否支持此混合物的標示？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EC) No 1272/2008<br>[`eu-clp`](../../catalog/atlas/eu.json#L1921) · Arts. 4, 17
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EC) No 1272/2008<br>[`eu-clp`](../../catalog/atlas/eu.json#L2389) · Arts. 4, 17
 
 **Limit · 界線** Original text only. Check the current classification tables and changes including 2024/2865 and 2025/2439.
 
@@ -218,7 +361,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 **Which label transition deadline governs this production batch?**<br>此生產批次適用哪項標籤過渡期限？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2025/2439<br>[`eu-clp-date`](../../catalog/atlas/eu.json#L1759) · Art. 1
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2025/2439<br>[`eu-clp-date`](../../catalog/atlas/eu.json#L2049) · Art. 1
 
 **Limit · 界線** Only specified measures move. Check the amended article, supply date and existing stock conditions.
 
@@ -228,39 +371,9 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 **What label revision is required for this substance or mixture?**<br>此物質或混合物的標籤須如何修訂？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2024/2865<br>[`eu-clp-update`](../../catalog/atlas/eu.json#L1742) · Art. 1
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2024/2865<br>[`eu-clp-update`](../../catalog/atlas/eu.json#L2032) · Art. 1
 
 **Limit · 界線** Read alongside Regulation (EC) No 1272/2008 and the date changes in 2025/2439.
-
-<a name="wse-eu-conflict-minerals"></a>
-
-### [Conflict Minerals Regulation](https://publications.europa.eu/resource/cellar/8b0e378b-3c59-11e7-a08e-01aa75ed71a1.0006.03/DOC_1) · Supply chain due diligence for tin, tantalum, tungsten and gold
-
-**Can the Union importer trace the minerals or metals and support its risk response?**<br>歐盟進口商能否追溯礦產或金屬來源並佐證其風險處置？
-
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2017/821<br>[`eu-conflict-minerals`](../../catalog/atlas/eu.json#L1870) · Arts. 4–6 and Annex I
-
-**Limit · 界線** Check importer role, annual volume thresholds, product codes and any audit exception.
-
-<a name="wse-eu-critical-materials"></a>
-
-### [CRMA](https://publications.europa.eu/resource/cellar/aa3c49f7-08e7-11ef-a251-01aa75ed71a1.0006.03/DOC_1) · Critical Raw Materials Act
-
-**Which supply vulnerabilities must an identified large manufacturer assess for strategic raw materials?**<br>經認定的大型製造商應評估哪些戰略原物料供應弱點？
-
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2024/1252<br>[`eu-critical-materials`](../../catalog/atlas/eu.json#L1887) · Art. 24 and Annex I
-
-**Limit · 界線** Check Member State identification, activity category and the applicable strategic list.
-
-<a name="wse-eu-espr"></a>
-
-### [ESPR](https://publications.europa.eu/resource/cellar/66b9f8da-34ea-11ef-b441-01aa75ed71a1.0006.03/DOC_1) · Ecodesign for Sustainable Products Regulation
-
-**Which product-specific delegated act sets passport data, identifiers and access rights?**<br>哪項產品別授權法規規範護照資料、識別碼與存取權？
-
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2024/1781<br>[`eu-espr`](../../catalog/atlas/eu.json#L1665) · Arts. 4, 9–11
-
-**Limit · 界線** This is a framework. Confirm the product measure and application date before requesting a passport.
 
 <a name="wse-eu-pops"></a>
 
@@ -268,39 +381,9 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 **Which listed substance restrictions affect this input or recycled feedstock?**<br>此原料或再生料受哪些列管物質限制？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2019/1021<br>[`eu-pops`](../../catalog/atlas/eu.json#L1853) · Arts. 3–4 and Annexes I–II
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2019/1021<br>[`eu-pops`](../../catalog/atlas/eu.json#L2183) · Arts. 3–4 and Annexes I–II
 
 **Limit · 界線** Confirm the current annex, applicable trace contaminant limit and any exemption.
-
-<a name="wse-eu-ppwr"></a>
-
-### [PPWR](https://publications.europa.eu/resource/cellar/d34251c8-d865-11ef-be2a-01aa75ed71a1.0006.03/DOC_1) · Packaging and Packaging Waste Regulation
-
-**Which packaging unit must meet which recyclability and recycled-content criteria?**<br>何種包裝單元應符合哪些可回收性與再生料含量標準？
-
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2025/40<br>[`eu-ppwr`](../../catalog/atlas/eu.json#L1682) · Arts. 6–7
-
-**Limit · 界線** Check material, contact sensitivity, exemptions and phased dates linked to implementing measures.
-
-<a name="wse-eu-waste-shipment"></a>
-
-### [Waste Shipments Regulation](https://publications.europa.eu/resource/cellar/158d0d27-068f-11ef-a251-01aa75ed71a1.0006.03/DOC_1) · Shipments of waste
-
-**Does this waste shipment require prior notification or general information records?**<br>此廢棄物運送須事先通知或備妥一般資訊紀錄？
-
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2024/1157<br>[`eu-waste-shipment`](../../catalog/atlas/eu.json#L1836) · Arts. 4–5, 18
-
-**Limit · 界線** Check classification, route, purpose, export restrictions and applicable transition.
-
-<a name="wse-eu-weee"></a>
-
-### [WEEE](https://publications.europa.eu/resource/cellar/eeb081ca-d4cb-11e1-905c-01aa75ed71a1.0006.04/DOC_2) · Waste electrical and electronic equipment
-
-**Which producer must register and finance waste management for this sales channel?**<br>此銷售管道由哪一生產者登記並負擔廢棄物管理費用？
-
-European Parliament and Council of the European Union · Law / 法規 · EU · Directive 2012/19/EU<br>[`eu-weee`](../../catalog/atlas/eu.json#L1819) · Arts. 12, 15–16
-
-**Limit · 界線** Check each Member State’s register, household versus business use and distance sales.
 
 <a name="wse-iec-62321-1-2013"></a>
 

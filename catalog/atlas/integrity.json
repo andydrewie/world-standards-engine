@@ -1,0 +1,490 @@
+{
+  "version": "wse-sources/1",
+  "sources": [
+    {
+      "id": "imo-solas-vgm",
+      "name": "SOLAS VI/2 · VGM",
+      "title": "Verified gross mass of packed containers",
+      "issuer": "International Maritime Organization",
+      "kind": "guidance",
+      "region": "Global",
+      "edition": "IMO explanation of the SOLAS VI/2 amendments effective 1 July 2016",
+      "domain": "trade-export-sanctions",
+      "url": "https://www.imo.org/en/ourwork/safety/pages/verification-of-the-gross-mass.aspx",
+      "locator": "SOLAS VI/2 summary, verification methods and loading conditions",
+      "question": [
+        "Can the packed container enter the ship’s stowage plan with verified gross mass?",
+        "裝貨貨櫃的總重是否已驗證，可供編製船舶積載計畫？"
+      ],
+      "limit": "Check vessel and route scope, national procedures and terminal contingencies. The master retains discretion to refuse loading.",
+      "checks": [
+        {
+          "id": "mass",
+          "question": [
+            "Does the gross mass come from weighing the packed container or an approved certified calculation including tare and securing materials?",
+            "總重是否來自裝貨後整櫃過磅，或依核准認證方法計入櫃重及固定材料後計算？"
+          ],
+          "need": [
+            "Container ID, weighbridge ticket or item weights with tare, dunnage and method approval.",
+            "櫃號、地磅單或各項重量及櫃重、墊料與方法核准資料。"
+          ],
+          "locator": "IMO, two methods of verification under SOLAS VI/2"
+        },
+        {
+          "id": "handoff",
+          "question": [
+            "Did the shipper send the documented mass to the master or representative and the terminal representative in time for stowage planning?",
+            "託運人是否及時將載明總重的運送文件交給船長或其代理人及碼頭代表，供編製積載計畫？"
+          ],
+          "need": [
+            "Shipping document and timed delivery records to both recipients.",
+            "運送文件及交付雙方的時間紀錄。"
+          ],
+          "locator": "IMO, shipper’s submission for the stowage plan"
+        }
+      ]
+    },
+    {
+      "id": "ca-supply-chains",
+      "name": "Canada Supply Chains Act guidance",
+      "title": "Reporting on forced labour and child labour in supply chains",
+      "issuer": "Public Safety Canada",
+      "kind": "guidance",
+      "region": "Canada",
+      "edition": "Guidance for entities, updated 18 December 2025",
+      "domain": "labor-human-rights",
+      "url": "https://www.publicsafety.gc.ca/cnt/cntrng-crm/frcd-lbr-cndn-spply-chns/prpr-rprt-en.aspx",
+      "locator": "Joint reports, Mandatory information, Approval and attestation",
+      "question": [
+        "Can each reporting entity stand behind the activities, risks and actions described in its report?",
+        "各申報實體是否均能佐證報告所述活動、風險及措施？"
+      ],
+      "limit": "Confirm entity status and reporting period under the Act. Filing a report cannot establish absence of forced labour or child labour.",
+      "checks": [
+        {
+          "id": "joint",
+          "question": [
+            "For a joint report, does the information accurately describe every covered entity’s activities and risk profile?",
+            "聯合報告是否準確描述每個涵蓋實體的活動及風險狀況？"
+          ],
+          "need": [
+            "Legal names and entity-specific comparison of policies, operations and risks.",
+            "各實體法定名稱、政策、營運及風險比較表。"
+          ],
+          "locator": "Joint reports under subsection 11(2)"
+        },
+        {
+          "id": "income",
+          "question": [
+            "Does the report address any measures taken to remedy income lost by the most vulnerable families as a result of eliminating forced or child labour?",
+            "報告是否說明為補救消除強迫勞動或童工導致最弱勢家庭收入損失所採取的措施？"
+          ],
+          "need": [
+            "Relevant report passage and evidence for any action described.",
+            "相關報告段落及所述措施的佐證。"
+          ],
+          "locator": "Mandatory information, remediation of lost income"
+        },
+        {
+          "id": "approval",
+          "question": [
+            "Was the submitted report approved by the appropriate governing body or bodies and accompanied by a signed attestation?",
+            "所提交報告是否經適當治理機關核准並附簽署聲明？"
+          ],
+          "need": [
+            "Approval minutes and matching signed report version.",
+            "核准紀錄及相符的簽署報告版本。"
+          ],
+          "locator": "Approval and attestation"
+        }
+      ]
+    },
+    {
+      "id": "eu-minerals-thresholds",
+      "name": "Conflict minerals thresholds",
+      "title": "Selected import volume thresholds under Regulation (EU) 2017/821",
+      "issuer": "European Commission",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Delegated Regulation (EU) 2020/1588",
+      "domain": "trade-export-sanctions",
+      "url": "https://publications.europa.eu/resource/cellar/d7b1f15c-1a79-11eb-b57e-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Art. 1 and Annex, points 1–2",
+      "question": [
+        "Has the importer matched the mineral or metal to the correct threshold row?",
+        "進口商是否依礦物或金屬類別對應正確門檻？"
+      ],
+      "limit": "This amendment replaces five rows only. Confirm current Annex I codes, import year, aggregation, units and exceptions under the base regulation.",
+      "checks": [
+        {
+          "id": "ores",
+          "question": [
+            "Do the tariff code and material description support the selected tantalum or niobium ore or gold ore threshold row?",
+            "稅則號列及品項說明是否支持所選鉭或鈮礦砂或金礦砂門檻列？"
+          ],
+          "need": [
+            "Customs entries, material specifications and annual totals by applicable code.",
+            "報關資料、物料規格及依適用號列彙總的年度數量。"
+          ],
+          "locator": "Annex, point 1(a)–(b)"
+        },
+        {
+          "id": "metals",
+          "question": [
+            "Does the annual volume comparison distinguish tin oxides and hydroxides, tantalates and tantalum carbides?",
+            "年度數量比較是否區分氧化錫及氫氧化錫、鉭酸鹽及碳化鉭？"
+          ],
+          "need": [
+            "Material classifications, declaration lines and threshold worksheet for each relevant row.",
+            "物料分類、申報項目及各適用列的門檻計算表。"
+          ],
+          "locator": "Annex, point 2(a)–(c)"
+        }
+      ]
+    },
+    {
+      "id": "eu-market-surveillance",
+      "name": "EU market surveillance",
+      "title": "Economic operator for covered products",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2019/1020",
+      "domain": "product-safety-quality",
+      "url": "https://publications.europa.eu/resource/cellar/903d90ee-9712-11e9-9369-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Art. 4(1)–(5)",
+      "question": [
+        "Which EU economic operator is responsible for this product’s conformity records?",
+        "此產品的符合性紀錄由哪個歐盟經濟營運者負責？"
+      ],
+      "limit": "Check Article 4(5) legislation, operator role, fulfilment route and sector rules. This check cannot establish product safety.",
+      "checks": [
+        {
+          "id": "contact",
+          "question": [
+            "Does the product, packaging, parcel or accompanying document identify the responsible EU operator and include a postal address?",
+            "產品、包裝、包裹或隨附文件是否標明歐盟責任業者及郵寄地址？"
+          ],
+          "need": [
+            "Operator role and actual shipment markings or documentation.",
+            "業者角色及出貨實際標示或文件。"
+          ],
+          "locator": "Art. 4(2), (4)"
+        },
+        {
+          "id": "file",
+          "question": [
+            "Where required, has that operator verified that the applicable declaration and technical documentation were drawn up?",
+            "須備文件時，該業者是否已確認適用的聲明及技術文件均已編製？"
+          ],
+          "need": [
+            "Declaration of conformity or performance, technical file index and verification record.",
+            "符合性或性能聲明、技術檔案索引及核對紀錄。"
+          ],
+          "locator": "Art. 4(3)(a)"
+        }
+      ]
+    },
+    {
+      "id": "eu-ppe",
+      "name": "PPE Regulation",
+      "title": "Identification and traceability of personal protective equipment",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2016/425",
+      "domain": "product-safety-quality",
+      "url": "https://publications.europa.eu/resource/cellar/eb5411ef-f714-11e5-abb1-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Arts. 8, 13",
+      "question": [
+        "Can a recall team trace the affected equipment from its markings through distribution?",
+        "召回團隊能否根據標示追溯受影響防護裝備的流向？"
+      ],
+      "limit": "Confirm product classification, exclusions and conformity assessment separately. Retention periods follow the relevant supply events.",
+      "checks": [
+        {
+          "id": "mark",
+          "question": [
+            "Can the equipment be identified from its type, batch, serial or equivalent marking at a permitted location?",
+            "是否能從允許位置所示的型別、批號、序號或同等標示辨識此防護裝備？"
+          ],
+          "need": [
+            "Product photo or packaging or document evidence where the equipment cannot carry the marking.",
+            "產品照片或裝備無法標示時的包裝或文件佐證。"
+          ],
+          "locator": "Art. 8(5)"
+        },
+        {
+          "id": "trace",
+          "question": [
+            "Can the operator identify suppliers and business recipients for ten years after each respective receipt or supply?",
+            "業者能否在各次收貨或供貨後十年內辨識相應的供應商及下游業者？"
+          ],
+          "need": [
+            "Inbound and outbound records linked to the affected equipment and dates.",
+            "對應受影響裝備及日期的進出貨紀錄。"
+          ],
+          "locator": "Art. 13"
+        }
+      ]
+    },
+    {
+      "id": "eu-food-contact",
+      "name": "Food contact materials",
+      "title": "Traceability of materials and articles intended for food contact",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EC) No 1935/2004",
+      "domain": "materials-circularity",
+      "url": "https://publications.europa.eu/resource/cellar/08a6f2ca-ddae-4630-801b-debd699a5af2.0005.03/DOC_1",
+      "locator": "Art. 17",
+      "question": [
+        "Can a packaging defect be traced to the supplier and affected recipients?",
+        "包裝缺陷能否追溯至供應商及受影響收貨方？"
+      ],
+      "limit": "Check technological feasibility, the intended use and material-specific measures. Traceability cannot settle migration safety.",
+      "checks": [
+        {
+          "id": "parties",
+          "question": [
+            "Can the business identify the suppliers and business customers for the affected materials or articles?",
+            "業者能否辨識受影響材料或物品的供應商及企業客戶？"
+          ],
+          "need": [
+            "Purchase and dispatch records matched to production lots.",
+            "對應生產批次的採購及出貨紀錄。"
+          ],
+          "locator": "Art. 17(2)"
+        },
+        {
+          "id": "identity",
+          "question": [
+            "Can the item in circulation be traced using its labelling, documentation or other identifying information?",
+            "能否依標示、文件或其他識別資料追溯流通中的物品？"
+          ],
+          "need": [
+            "Sample label or document linked to the production record.",
+            "連結至生產紀錄的標示或文件樣本。"
+          ],
+          "locator": "Art. 17(3)"
+        }
+      ]
+    },
+    {
+      "id": "eu-animal-food-trace",
+      "name": "Animal-origin food traceability",
+      "title": "Consignment records for food of animal origin",
+      "issuer": "European Commission",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Implementing Regulation (EU) No 931/2011",
+      "domain": "product-safety-quality",
+      "url": "https://publications.europa.eu/resource/cellar/969ed212-c6bd-463d-84e9-286cccf4f913.0009.03/DOC_1",
+      "locator": "Arts. 2–3",
+      "question": [
+        "Can the recipient reconstruct a consignment and identify the owners at dispatch and receipt?",
+        "收貨方能否還原該批貨物的資料並辨識發貨與收貨時的貨主？"
+      ],
+      "limit": "Confirm food category and the Article 2 exclusion for certain mixed foods. Other traceability duties can also apply.",
+      "checks": [
+        {
+          "id": "shipment",
+          "question": [
+            "Do dispatch records link the lot, date, description and quantity to both businesses and any different owners?",
+            "發貨紀錄是否將批號、日期、品名及數量連結至雙方業者及不同的貨主？"
+          ],
+          "need": [
+            "Consignment record with business and owner names and addresses.",
+            "載有業者及貨主名稱、地址的託運紀錄。"
+          ],
+          "locator": "Art. 3(1)(a)–(h)"
+        },
+        {
+          "id": "updates",
+          "question": [
+            "Are records updated daily and kept at least until the food can reasonably be assumed to have been consumed?",
+            "紀錄是否每日更新並至少保存至可合理推定食品已食用的時間？"
+          ],
+          "need": [
+            "Update history and product-specific retention rationale.",
+            "更新歷程與該產品的保存期限依據。"
+          ],
+          "locator": "Art. 3(3)"
+        }
+      ]
+    },
+    {
+      "id": "eu-food-information",
+      "name": "Food information to consumers",
+      "title": "Allergen information and labelling",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) No 1169/2011",
+      "domain": "product-safety-quality",
+      "url": "https://publications.europa.eu/resource/cellar/519f20de-6cb8-46d0-b02f-412e34d5a653.0018.03/DOC_1",
+      "locator": "Arts. 9(1)(c), 21 and Annex II",
+      "question": [
+        "Does the retail label reflect the allergen information for this formulation?",
+        "零售標示是否反映此配方的過敏原資訊？"
+      ],
+      "limit": "Check the current Annex II, food name exception, ingredient list rules and presentation format. This does not assess cross-contact risk.",
+      "checks": [
+        {
+          "id": "recipe",
+          "question": [
+            "Where required, does the ingredients list identify the relevant Annex II allergens from ingredients or processing aids still present in the product?",
+            "適用時，成分表是否指明產品中仍存在的原料或加工助劑所含附件二過敏原？"
+          ],
+          "need": [
+            "Current formulation, supplier specifications and final label proof.",
+            "現行配方、供應商規格與最終標籤校樣。"
+          ],
+          "locator": "Arts. 9(1)(c), 21(1)(a)"
+        },
+        {
+          "id": "emphasis",
+          "question": [
+            "Are the required allergen names visibly distinguished from other ingredients in the list?",
+            "成分表中須揭露的過敏原名稱是否與其他成分明顯區分？"
+          ],
+          "need": [
+            "Printed label sample at production size.",
+            "實際印刷尺寸的標籤樣本。"
+          ],
+          "locator": "Art. 21(1)(b)"
+        }
+      ]
+    },
+    {
+      "id": "eu-textile-fibres",
+      "name": "Textile fibre labelling",
+      "title": "Fibre composition disclosure in stores and online",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) No 1007/2011",
+      "domain": "product-safety-quality",
+      "url": "https://publications.europa.eu/resource/cellar/85f446fd-05a5-47d7-b0d3-96418710a1e0.0011.03/DOC_1",
+      "locator": "Arts. 14, 16",
+      "question": [
+        "Can the customer see the correct fibre composition before purchase?",
+        "顧客是否能在購買前看到正確的纖維成分？"
+      ],
+      "limit": "Confirm the applicable composition method, permitted names, language, exemptions and business-to-business document route.",
+      "checks": [
+        {
+          "id": "retail",
+          "question": [
+            "For labelled retail products, is the fibre label durable, visible, legible, accessible and securely attached?",
+            "使用標籤的零售紡織品，其纖維標籤是否耐用、清楚可見、易讀、可查看並牢固附著？"
+          ],
+          "need": [
+            "Finished garment inspection and label sample.",
+            "成品檢驗紀錄及標籤樣本。"
+          ],
+          "locator": "Art. 14(1)"
+        },
+        {
+          "id": "online",
+          "question": [
+            "Is the composition clearly visible to consumers before completing an online purchase?",
+            "消費者完成線上購買前是否能清楚看見纖維成分？"
+          ],
+          "need": [
+            "Dated product listing for the exact variant and its approved composition.",
+            "該款式附日期的商品頁面及已確認的成分資料。"
+          ],
+          "locator": "Art. 16(1)"
+        }
+      ]
+    },
+    {
+      "id": "eu-cosmetics",
+      "name": "Cosmetics Regulation",
+      "title": "Cosmetic product notification and batch distribution",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EC) No 1223/2009",
+      "domain": "product-safety-quality",
+      "url": "https://publications.europa.eu/resource/cellar/4100396c-575c-4150-8d92-e7c23ab1ce97.0006.02/DOC_1",
+      "locator": "Arts. 7, 13",
+      "question": [
+        "Can a notified cosmetic product be traced through its distribution partners?",
+        "能否追溯已通報化粧品的經銷流向？"
+      ],
+      "limit": "Check responsible person, distributor role, current amendments and any additional notification duties. Notification alone cannot establish safety.",
+      "checks": [
+        {
+          "id": "notice",
+          "question": [
+            "Before market placement, did the responsible person notify the product identity and the address where its information file is accessible?",
+            "責任人是否在上市前通報產品身分及可查閱產品資訊檔案的地址？"
+          ],
+          "need": [
+            "Notification receipt, product names, file location and first market date.",
+            "通報收據、產品名稱、檔案位置及首次上市日期。"
+          ],
+          "locator": "Art. 13(1)(a)–(b)"
+        },
+        {
+          "id": "distribution",
+          "question": [
+            "Can a distributor identify the supplying distributor or responsible person and downstream distributors for three years after the batch was made available to it?",
+            "經銷商能否在取得該批產品後三年內辨識供貨的經銷商或責任人及下游經銷商？"
+          ],
+          "need": [
+            "Batch-level receipt and delivery ledger.",
+            "按批次編列的收貨及交貨明細。"
+          ],
+          "locator": "Art. 7"
+        }
+      ]
+    },
+    {
+      "id": "eu-mrv-extension",
+      "name": "Maritime MRV extension",
+      "title": "Additional greenhouse gases and ship categories under maritime MRV",
+      "issuer": "European Parliament and Council of the European Union",
+      "kind": "law",
+      "region": "EU",
+      "edition": "Regulation (EU) 2023/957",
+      "domain": "sustainability-environment",
+      "url": "https://publications.europa.eu/resource/cellar/55fad2ee-f383-11ed-a05c-01aa75ed71a1.0006.03/DOC_1",
+      "locator": "Art. 1(4), amended Art. 2 of Regulation (EU) 2015/757",
+      "question": [
+        "Did the fleet report capture the additional gases and ships for this year?",
+        "本年度船隊報告是否涵蓋新增的氣體及船舶？"
+      ],
+      "limit": "Check ship exclusions, port definitions, voyage boundaries and later measures. MRV coverage alone cannot determine EU ETS allowance obligations.",
+      "checks": [
+        {
+          "id": "gases",
+          "question": [
+            "From 2024 emissions onward, do the covered records include methane and nitrous oxide alongside carbon dioxide?",
+            "自 2024 年排放起，適用紀錄除二氧化碳外是否也包含甲烷及氧化亞氮？"
+          ],
+          "need": [
+            "Monitoring plan and report reconciled by gas and ship.",
+            "依氣體及船舶核對的監測計畫及報告。"
+          ],
+          "locator": "Art. 1(4), revised Art. 2(1c)"
+        },
+        {
+          "id": "ships",
+          "question": [
+            "From 2025, are covered general cargo and offshore ships of at least 400 but below 5,000 gross tonnage included?",
+            "自 2025 年起，是否納入總噸位達 400 而未滿 5,000 的適用雜貨船及離岸作業船舶？"
+          ],
+          "need": [
+            "Fleet list, vessel type and tonnage certificates, qualifying voyages and port calls.",
+            "船隊清單、船型與噸位證書、適用航次及靠港紀錄。"
+          ],
+          "locator": "Art. 1(4), revised Art. 2(1a)"
+        }
+      ]
+    }
+  ]
+}

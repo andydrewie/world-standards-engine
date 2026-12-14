@@ -1,37 +1,71 @@
 # World Standards Engine
 
-World Standards Engine 依選定的法規、標準、合約與內規審查企業決策提案。團隊與 AI 代理可在本機執行審查，逐項追溯判定依據。提案變更後，重新評估即可查明哪些判定仍然成立、哪些必須複核，以及下一步由誰負責。
+**這張訂單卡在哪裡？誰能處理？** World Standards Engine 在本機執行。提供提案、要核對的要求及團隊審查過的佐證，即可取得決策摘要與 JSON，查明哪些判定仍成立、哪些有變，以及下一步由誰負責。
 
-[規範目錄](docs/standards/README.md) · [在本機執行](#在本機執行) · [代理介面](docs/decision-brief-v1.json) · [輸出範例](runs/chain/brief.json) · [English](README.md)
+[選擇任務](docs/standards/tasks.md) · [規範目錄](docs/standards/README.md) · [在本機執行](#在本機執行) · [代理介面](docs/decision-brief-v1.json) · [輸出範例](runs/chain/brief.json) · [English](README.md)
 
-[▶ 國語橫式 · 59.4 秒](https://andydrewie.github.io/world-standards-engine/before/landscape-cmn-zh-Hant.mp4) · [國語直式](https://andydrewie.github.io/world-standards-engine/before/portrait-cmn-zh-Hant.mp4) · [另版下載 · 繁中字幕](https://raw.githubusercontent.com/andydrewie/world-standards-engine/7adc9ea6cf35372f9f341c2193c3b9c82fa82bac/before/landscape-cmn-zh-Hant.mp4) · [製作紀錄](media/sign/README.md)
+[▶ 在你答應之前 · 國語 59.4 秒](https://andydrewie.github.io/world-standards-engine/before/twin-pinions.html?lang=zh-Hant) · [橫式 MP4](https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/landscape-cmn-zh-Hant.mp4) · [直式 MP4](https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/portrait-cmn-zh-Hant.mp4) · [製作紀錄](media/sign/README.md)
 
-<a href="https://andydrewie.github.io/world-standards-engine/before/landscape-cmn-zh-Hant.mp4">
+<a href="https://andydrewie.github.io/world-standards-engine/before/twin-pinions.html?lang=zh-Hant">
   <picture>
     <source media="(max-width: 560px) and (orientation: portrait) and (pointer: coarse) and (hover: none)" srcset="media/before/posters/portrait.jpg">
-    <img width="100%" src="media/before/posters/landscape.jpg" alt="播放《在你答應之前》國語橫式版，59.4 秒。">
+    <img width="100%" src="media/before/posters/landscape.jpg" alt="播放《在你答應之前》。手機直拿時播放直式版，電腦播放橫式版。">
   </picture>
 </a>
 
-## 這項決策要查哪些要求？
+## 包裝的纖維占比沒變，為什麼不能換料？
 
-**客戶同意在這座工廠生產，也同意變更製程嗎？** 在[模擬審查](research/atlas/line-7.json)中，客戶撤回製程改版的同意，原廠址的同意仍然有效。財務報導與個資處理的判定也維持不變。
+黏著劑不計入包裝纖維占比的計算，換料仍可能需要買方書面同意。[模擬訂單](runs/chain/change.json)中，買方拒絕替代配方。工廠既向上游採購，也向下游客戶供貨。換料時，哪些紀錄必須跟著走？
+
+<picture>
+  <source media="(max-width: 720px)" srcset="docs/media/decision-path/flow-zh-small.svg">
+  <img width="100%" src="docs/media/decision-path/flow-zh.svg" alt="工廠向上游採購材料，向下游客戶供貨。合約要求可往上游傳遞，批次、製程與出貨佐證則往下游交付。">
+</picture>
+
+**同一份[決策摘要](docs/EXECUTIVE.md#read-one-decision-at-four-levels)，四種用法**
+
+- **決策主管** · 暫緩換料，沿用已通過資格認定的黏著劑，由客戶主管就新提案重新徵求同意。
+- **財務** · [成本比較](runs/chain/brief.json)只涵蓋運輸，無法據此推算整筆訂單的利潤。
+- **稽核** · 依[產品報告註 5](research/chain/product.md)查明重量計算排除哪些項目，再核對買方規範第 6.1 節及訂單採用的變更條款。
+- **AI 代理** · 讀取 `changes.revised`，將 `consent` 交給客戶主管。[摘要](runs/chain/brief.json)不授予執行或發布權限。
+
+<details>
+<summary>追蹤一支手機從原料、零售到回收的歷程</summary>
+
+<picture>
+  <source media="(max-width: 720px)" srcset="docs/media/chain/route-zh-small.svg">
+  <img width="100%" src="docs/media/chain/route-zh.svg" alt="從原料、精煉、零件、組裝、運輸、零售到回收的示意路徑。">
+</picture>
+
+[探索各階段](research/chain/README.md) · [下載互動地圖](runs/chain/phone.html?raw=true) · [追溯來源](research/chain/product.md)
+
+路徑圖示範各交接點應查的問題。規範來自公開資料，訂單與買方答覆為模擬情境。
+
+</details>
+
+## 要查哪些要求？
+
+**證書還在效期內，涵蓋的卻可能是另一座工廠。** 先確認法人、場址及服務範圍。軟體建置版本另須佐證。[執行供應商審查](docs/standards/supplier.md)，或[檢視撤回同意如何影響財報、個資與生產判定](docs/standards/usage.md)。
 
 [**瀏覽全部 17 個領域**](docs/standards/README.md) · [離線瀏覽器](docs/standards/WSE.html) · [建立審查](docs/standards/usage.md) · [來源資料](catalog/atlas/) · [研究界線](research/atlas/README.md)
 
 <!-- atlas-count -->
-**833 筆資料**，涵蓋標準、法規、買方條款、指引及 18 份 WSE 範本。其中 **188 筆**附有 **356 項佐證問題**，其餘 **645 筆**供查閱。[決策規則](COVERAGE.md)另行統計。
+**910 筆資料**，涵蓋標準、法規、買方條款、指引及 18 份 WSE 範本。其中 **281 筆**附有 **566 項佐證問題**，其餘 **629 筆**供查閱。[決策規則](COVERAGE.md)另行統計。
 <!-- /atlas-count -->
 
 | 決策問題 | 可查閱的依據 |
 | --- | --- |
-| 報告要涵蓋哪些資訊？ | [GRI](docs/standards/corporate-governance.md#wse-gri-2)、[ISSB 的 IFRS S1](docs/standards/sustainability-environment.md#wse-ifrs-s1) 與 [S2](docs/standards/sustainability-environment.md#wse-ifrs-s2)、[CSRD 與 ESRS](docs/standards/sustainability-environment.md#wse-eu-csrd)、[溫室氣體盤查議定書](docs/standards/sustainability-environment.md) |
-| 設備成本能否入帳？查核時要提供什麼？ | [IASB 會計準則，含 IAS 16、IFRS 15](docs/standards/financial-accounting.md)、[ISA、PCAOB 與 IESBA](docs/standards/assurance-ethics.md)、[稅務與 XBRL 申報](docs/standards/tax-regulatory-reporting.md) |
+| 報告要涵蓋哪些資訊？ | [GRI](docs/standards/corporate-governance.md#wse-gri-2)、[ISSB 的 IFRS S1](docs/standards/sustainability-environment.md#wse-ifrs-s1) 與 [S2](docs/standards/sustainability-environment.md#wse-ifrs-s2)、[CSRD](docs/standards/sustainability-environment.md#wse-eu-csrd)、[ESRS](docs/standards/sustainability-environment.md#wse-eu-esrs-2)、[溫室氣體盤查議定書](docs/standards/sustainability-environment.md#wse-ghg-corporate) |
+| 設備成本或收入能否認列？ | IASB 的設備準則 [IAS 16](docs/standards/financial-accounting.md#wse-ias-16)、收入準則 [IFRS 15](docs/standards/financial-accounting.md#wse-ifrs-15)、[ISA、PCAOB 與 IESBA](docs/standards/assurance-ethics.md)、[稅務與 XBRL 申報](docs/standards/tax-regulatory-reporting.md) |
 | 上市公司要揭露哪些資訊？ | [美國會計準則](docs/standards/financial-accounting.md#wse-us-asc-606)、[SEC Regulation S-K](docs/standards/cybersecurity-ot.md#wse-sec-sk-106)、[SOX 第 404 條](docs/standards/assurance-ethics.md#wse-sox-404)、[臺灣證交所](docs/standards/sustainability-environment.md#wse-market-twse)與[當地採用情形](COVERAGE.md#verification-and-open-boundaries) |
 | 這筆投資由誰核准？ | [公司治理、COSO 與反賄賂](docs/standards/corporate-governance.md)、[巴塞爾規範、FATF 與支付](docs/standards/payments-financial-crime.md) |
-| 客戶資料可以交給這家服務商嗎？ | [GDPR](docs/standards/privacy-data.md#wse-eu-gdpr)、[NIS2、DORA 與 NIST](docs/standards/cybersecurity-ot.md)、[歐盟 AI 法與 AI RMF](docs/standards/ai-systems.md) |
+| 資安查核涵蓋哪些範圍？ | [ISO/IEC 27001](docs/standards/cybersecurity-ot.md#wse-digital-iso-iec-27001)、[證書範圍](docs/standards/cybersecurity-ot.md#wse-iaf-certsearch-scope)、[UKAS CertCheck](docs/standards/cybersecurity-ot.md#wse-uk-ukas-certcheck)、[Cyber Essentials Plus](docs/standards/cybersecurity-ot.md#wse-uk-cyber-essentials-plus) 及 [SOC 2 報告](docs/standards/assurance-ethics.md#wse-soc-2-examination) |
+| 交付的軟體與受審版本相同嗎？ | [NIST SP 800-53](docs/standards/cybersecurity-ot.md#wse-digital-nist-800-53)、[CSF 2.0](docs/standards/cybersecurity-ot.md#wse-digital-nist-csf)、[軟體物料清單](docs/standards/software-hardware-supply-chain.md#wse-digital-ntia-sbom)、[SLSA 建置來源](docs/standards/software-hardware-supply-chain.md#wse-digital-slsa-provenance) |
+| 能把資料交給這家服務商嗎？ | [GDPR](docs/standards/privacy-data.md#wse-eu-gdpr)、[英國 GDPR 跨境移轉](docs/standards/privacy-data.md#wse-uk-gdpr-44a)、[歐盟 AI 法](docs/standards/ai-systems.md#wse-eu-ai-act)、[NIST AI RMF](docs/standards/ai-systems.md#wse-digital-nist-ai-rmf) |
+| 哪些歐盟要求涉及供應商？ | [NIS2](docs/standards/cybersecurity-ot.md#wse-eu-nis2)、[DORA](docs/standards/cybersecurity-ot.md#wse-eu-dora)、[CSDDD](docs/standards/labor-human-rights.md#wse-eu-csddd)、[森林砍伐](docs/standards/trade-export-sanctions.md#wse-eu-eudr)、[衝突礦產](docs/standards/materials-circularity.md#wse-eu-conflict-minerals) |
+| 英國採購團隊應核對什麼？ | [政府採購資安要求](docs/standards/cybersecurity-ot.md#wse-uk-ppn-014)、[分包付款](docs/standards/contracts-ip-competition.md#wse-uk-procurement-73)、[現代奴役聲明](docs/standards/labor-human-rights.md#wse-uk-modern-slavery)、[防賄措施](docs/standards/corporate-governance.md#wse-uk-bribery-act)、[董事義務](docs/standards/corporate-governance.md#wse-uk-ca-172) |
 | 能更換供應商或軟體版本嗎？ | [Apple 與物質限制](docs/standards/materials-circularity.md)、[台積電、軟體來源與 CRA](docs/standards/software-hardware-supply-chain.md)、[ISO 9001 與車用品質](docs/standards/product-safety-quality.md) |
-| 產線能開工和出貨嗎？ | [SEMI 與廠務條件](docs/standards/facilities-local-operations.md)、[RBA 與勞動人權](docs/standards/labor-human-rights.md)、[海關、出口管制與 CBAM](docs/standards/trade-export-sanctions.md) |
+| 產線能開工和出貨嗎？ | [SEMI 與廠務條件](docs/standards/facilities-local-operations.md)、[RBA 與勞動人權](docs/standards/labor-human-rights.md)、[海關、出口管制與 CBAM](docs/standards/trade-export-sanctions.md)、[貨櫃總重](docs/standards/trade-export-sanctions.md#wse-imo-solas-vgm) |
 | 方案改變後，哪些責任仍在？ | [合約、智財與競爭](docs/standards/contracts-ip-competition.md)、[營運韌性](docs/standards/continuity-commercial-viability.md)、[內規與商業考量](docs/standards/templates.md) |
 
 審查者確認版本與條款是否適用。WSE 依日期核對範圍、衝突及撤回紀錄。價格再低也無法補足客戶同意書。僅供查閱的項目仍須另行查核。

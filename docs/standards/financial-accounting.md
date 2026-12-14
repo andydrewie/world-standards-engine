@@ -4,7 +4,7 @@
 
 [All topics · 全部領域](README.md) · [Run a review · 執行審查](usage.md) · [Source receipts · 來源紀錄](../../research/atlas/)
 
-[Evidence checks · 可查核來源（27）](#checks) · [Reference only · 僅供查閱（112）](#references) · [Registered rules · 已登錄規則（10）](#rules)
+[Evidence checks · 可查核來源（29）](#checks) · [Reference only · 僅供查閱（112）](#references) · [Registered rules · 已登錄規則（10）](#rules)
 
 Open a title for the source or an ID for the WSE record. Confirm the applicable edition and rights before use.<br>點選標題查看來源，點選代碼查看 WSE 紀錄。使用前請確認適用版本及授權。
 
@@ -17,7 +17,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 <details>
 <summary>Jump to a source · 快速查找</summary>
 
-[ESEF](#wse-eu-esef) · [US GAAP ASC 326](#wse-us-asc-326) · [US GAAP ASC 606](#wse-us-asc-606) · [US GAAP ASC 832](#wse-us-asc-832) · [US GAAP ASC 842](#wse-us-asc-842) · [IAS 2](#wse-ias-2) · [IAS 16](#wse-ias-16) · [IAS 24](#wse-ias-24) · [IAS 36](#wse-ias-36) · [IAS 37](#wse-ias-37) · [IFRS 10](#wse-ifrs-10) · [IFRS 15](#wse-ifrs-15) · [IFRS 16](#wse-ifrs-16) · [IFRS 18](#wse-ifrs-18) · [IFRS 20](#wse-ifrs-20) · [Regulation G](#wse-sec-reg-g) · [Regulation S-K Item 10](#wse-sec-sk-10) · [Regulation S-K Item 303](#wse-sec-sk-303) · [Regulation S-X Rule 3-01](#wse-sec-sx-3-01) · [Regulation S-X Rule 3-02](#wse-sec-sx-3-02) · [Regulation S-X Rule 3-05](#wse-sec-sx-3-05) · [Regulation S-X Rule 10-01](#wse-sec-sx-10-01) · [Regulation S-X Rule 11-02](#wse-sec-sx-11-02) · [FSC FL007032](#wse-market-tw-annual) · [FSC FL007203](#wse-market-tw-financial) · [Securities and Exchange Act](#wse-market-tw-sea) · [Internal policy P03](#wse-wse-funding-availability)
+[ESEF](#wse-eu-esef) · [US GAAP ASC 326](#wse-us-asc-326) · [US GAAP ASC 606](#wse-us-asc-606) · [US GAAP ASC 832](#wse-us-asc-832) · [US GAAP ASC 842](#wse-us-asc-842) · [IAS 2](#wse-ias-2) · [IAS 16](#wse-ias-16) · [IAS 24](#wse-ias-24) · [IAS 36](#wse-ias-36) · [IAS 37](#wse-ias-37) · [IFRS 10](#wse-ifrs-10) · [IFRS 15](#wse-ifrs-15) · [IFRS 16](#wse-ifrs-16) · [IFRS 18](#wse-ifrs-18) · [IFRS 20](#wse-ifrs-20) · [Regulation G](#wse-sec-reg-g) · [Regulation S-K Item 10](#wse-sec-sk-10) · [Regulation S-K Item 303](#wse-sec-sk-303) · [Regulation S-X Rule 3-01](#wse-sec-sx-3-01) · [Regulation S-X Rule 3-02](#wse-sec-sx-3-02) · [Regulation S-X Rule 3-05](#wse-sec-sx-3-05) · [Regulation S-X Rule 10-01](#wse-sec-sx-10-01) · [Regulation S-X Rule 11-02](#wse-sec-sx-11-02) · [FSC FL007032](#wse-market-tw-annual) · [FSC FL007203](#wse-market-tw-financial) · [Securities and Exchange Act](#wse-market-tw-sea) · [Companies Act 2006 §386](#wse-uk-ca-386) · [Companies Act 2006 §393](#wse-uk-ca-393) · [Internal policy P03](#wse-wse-funding-availability)
 
 </details>
 
@@ -27,7 +27,7 @@ Expand a source to see the evidence to request. Each question depends on a revie
 
 **Does the annual report preserve Inline XBRL contexts for tagged IFRS consolidated figures?**<br>年報是否保留合併 IFRS 數據的 Inline XBRL 標記脈絡？
 
-European Commission · Law / 法規 · EU · Delegated Regulation (EU) 2018/815<br>[`eu-esef`](../../catalog/atlas/eu.json#L1230) · Arts. 3–4, 6 and Annexes II–IV
+European Commission · Law / 法規 · EU · Delegated Regulation (EU) 2018/815<br>[`eu-esef`](../../catalog/atlas/eu.json#L1354) · Arts. 3–4, 6 and Annexes II–IV
 
 **Limit · 界線** Original instrument. Match the applicable taxonomy to the reporting year. A valid tag does not establish the accuracy of a reported amount.
 
@@ -505,6 +505,48 @@ Taiwan · Ministry of Justice · Law / 法規 · Taiwan · 7 August 2024 consoli
 
 </details>
 
+<a name="wse-uk-ca-386"></a>
+
+### [Companies Act 2006 §386](https://www.legislation.gov.uk/ukpga/2006/46/section/386) · Accounting records and stock traceability
+
+**Can finance trace a received lot from supplier to year-end stock?**<br>財務部門能否從供應商追溯進貨批次至期末存貨？
+
+UK Parliament · Law / 法規 · UK · 2006 c. 46 · provision observed 14 Dec 2026<br>[`uk-ca-386`](../../catalog/atlas/uk.json#L249) · Section 386
+
+**Limit · 界線** Goods-specific records apply when dealing in goods. Apply the ordinary retail sale exception only to the relevant paragraph. Check the distinct parent duty under subsection (5).
+
+<details>
+<summary>Evidence checks · 佐證查核（4）</summary>
+
+- **Does the record show goods held at financial year end?**<br>紀錄是否顯示會計年度末持有的存貨？<br>Evidence · 佐證 — Check the stock statement and the reporting date.<br>核對存貨明細及報導日。<br>`uk-ca-386.stock` · s.386(4)(a)
+
+- **Are the underlying stocktaking statements retained?**<br>是否保留編製存貨明細所需的盤點紀錄？<br>Evidence · 佐證 — Trace a value to the relevant count sheets.<br>將一筆數值追溯至相關盤點表。<br>`uk-ca-386.counts` · s.386(4)(b)
+
+- **Where these recording duties do not apply to a subsidiary, did the parent take reasonable steps to secure records for compliant accounts?**<br>子企業不適用這些紀錄義務時，母公司是否採取合理措施確保取得編製合規財報所需紀錄？<br>Evidence · 佐證 — Trace the subsidiary’s reporting package and unresolved gaps to group finance follow-up.<br>追溯子企業報表資料及集團財務部門對缺漏的追蹤紀錄。<br>`uk-ca-386.subsidiary` · s.386(5)
+
+- **Can the goods and counterparties in the selected transaction be identified?**<br>能否識別所選交易的貨物及交易對手？<br>Evidence · 佐證 — Match the transaction record to goods, seller and buyer identifiers.<br>核對交易紀錄與貨物、賣方及買方識別資料。<br>`uk-ca-386.counterparty` · s.386(4)(c)
+
+</details>
+
+<a name="wse-uk-ca-393"></a>
+
+### [Companies Act 2006 §393](https://www.legislation.gov.uk/ukpga/2006/46/section/393) · Directors’ true and fair view assessment
+
+**Which set of accounts did directors consider before approval?**<br>董事在核准前審議的是哪一套財務報表？
+
+UK Parliament · Law / 法規 · UK · 2006 c. 46 · provision observed 14 Dec 2026<br>[`uk-ca-393`](../../catalog/atlas/uk.json#L316) · Section 393
+
+**Limit · 界線** A record of directors’ satisfaction cannot establish the truth of the accounts. Distinguish individual and group statements and review micro-entity provisions.
+
+<details>
+<summary>Evidence checks · 佐證查核（2）</summary>
+
+- **Were directors satisfied with the true and fair view in these individual accounts before approval?**<br>董事核准前是否信納此個別財報呈現真實公允的情況？<br>Evidence · 佐證 — Link deliberations to the specific entity and version of the individual accounts.<br>將審議紀錄對應至特定主體及個別財報版本。<br>`uk-ca-393.individual` · s.393(1)(a)
+
+- **Were directors satisfied with the true and fair view in the group accounts for the consolidated undertakings as a whole?**<br>董事是否信納集團財報真實公允地呈現合併範圍內各企業的整體情況？<br>Evidence · 佐證 — Compare the reviewed perimeter and board record with the approved group accounts.<br>比對審查範圍、董事會紀錄及核准的合併財報。<br>`uk-ca-393.group` · s.393(1)(b)
+
+</details>
+
 <a name="wse-wse-funding-availability"></a>
 
 ### [Internal policy P03](templates.md#funding-availability) · Funding availability
@@ -551,7 +593,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · D
 
 **Can the issuer trace proceeds to allocations and external review records?**<br>發行人能否將募集款項追溯至資金配置及外部審查紀錄？
 
-European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2023/2631<br>[`eu-green-bonds`](../../catalog/atlas/eu.json#L1213) · Arts. 4, 10–11
+European Parliament and Council of the European Union · Law / 法規 · EU · Regulation (EU) 2023/2631<br>[`eu-green-bonds`](../../catalog/atlas/eu.json#L1337) · Arts. 4, 10–11
 
 **Limit · 界線** Check use of the European Green Bond designation and the specific allocation route.
 

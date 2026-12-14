@@ -1,0 +1,2095 @@
+{
+  "version": "wse-sources/1",
+  "sources": [
+    {
+      "id": "uk-ca-172",
+      "name": "Companies Act 2006 §172",
+      "title": "Long-term consequences and business conduct",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2006 c. 46 · provision observed 14 Dec 2026",
+      "domain": "corporate-governance",
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/172",
+      "locator": "Section 172",
+      "question": [
+        "Which consequences did directors consider before committing the company?",
+        "董事在公司作出承諾前考量了哪些後果？"
+      ],
+      "limit": "Consider the good-faith duty as a whole, company purposes and potential creditor duties. The evidence examples are illustrative. A list of factors or expected goodwill cannot settle the duty.",
+      "checks": [
+        {
+          "id": "long-term",
+          "locator": "s.172(1)(a)",
+          "question": [
+            "Did the director consider likely long-term consequences of this choice?",
+            "董事是否考量此選擇可能帶來的長期後果？"
+          ],
+          "need": [
+            "Compare the decision record with long-term obligations and exit scenarios.",
+            "對照決策紀錄、長期義務與退場情境。"
+          ]
+        },
+        {
+          "id": "employees",
+          "locator": "s.172(1)(b)",
+          "question": [
+            "Did the director consider employee interests?",
+            "董事是否考量員工利益？"
+          ],
+          "need": [
+            "Identify the effects on staffing and conditions considered in the decision.",
+            "指出決策所考量的人力配置與工作條件影響。"
+          ]
+        },
+        {
+          "id": "relationships",
+          "locator": "s.172(1)(c)",
+          "question": [
+            "Did the director consider the need to foster trading relationships?",
+            "董事是否考量維繫商業關係的需要？"
+          ],
+          "need": [
+            "Locate consideration of supplier, customer and other relationships affected by the change.",
+            "查明董事如何考量變更所影響的供應商、客戶與其他關係。"
+          ]
+        },
+        {
+          "id": "impact",
+          "locator": "s.172(1)(d)",
+          "question": [
+            "Did the director consider how operations affect the community and environment?",
+            "董事是否考量營運對社區及環境的影響？"
+          ],
+          "need": [
+            "Trace the community and environmental impact analysis into deliberations.",
+            "追溯社區及環境影響分析如何納入審議。"
+          ]
+        },
+        {
+          "id": "reputation",
+          "locator": "s.172(1)(e)",
+          "question": [
+            "Did the director consider the value of maintaining a reputation for high standards of business conduct?",
+            "董事是否考量維護良好商業操守聲譽的價值？"
+          ],
+          "need": [
+            "Identify the conduct at stake and the reputational implications actually considered.",
+            "指出涉及哪些行為，以及董事實際考量的聲譽影響。"
+          ]
+        },
+        {
+          "id": "members",
+          "locator": "s.172(1)(f)",
+          "question": [
+            "Did the director consider fairness between company members?",
+            "董事是否考量如何公平對待公司各成員？"
+          ],
+          "need": [
+            "Show the distribution of burdens and benefits considered across members.",
+            "說明董事如何考量各成員的負擔與利益分配。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-ca-414cza",
+      "name": "Companies Act 2006 §414CZA",
+      "title": "Strategic reporting on director deliberations",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2006 c. 46 · provision observed 14 Dec 2026",
+      "domain": "corporate-governance",
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/414CZA",
+      "locator": "Section 414CZA",
+      "question": [
+        "How does the annual report reflect the decisions taken during the year?",
+        "年度報告如何反映當年所作的決策？"
+      ],
+      "limit": "Check strategic report applicability and exemptions, including the medium-sized qualification in subsection (2). Disclosure is separate from conduct.",
+      "checks": [
+        {
+          "id": "statement",
+          "locator": "s.414CZA(1)",
+          "question": [
+            "Does the strategic report describe how directors considered the six matters in section 172(1)(a)–(f)?",
+            "策略報告是否說明董事如何考量第 172 條第 1 項 a 至 f 款的六項事項？"
+          ],
+          "need": [
+            "Map the statement in the relevant financial year to the six matters.",
+            "核對該會計年度聲明如何涵蓋六項事項。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-ca-414cb",
+      "name": "Companies Act 2006 §414CB",
+      "title": "Non-financial and climate disclosures",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2006 c. 46 · provision observed 14 Dec 2026",
+      "domain": "sustainability-environment",
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/414CB",
+      "locator": "Section 414CB",
+      "question": [
+        "Which climate risks and supplier impacts entered the strategic report?",
+        "氣候風險與供應商影響中，哪些已納入策略報告？"
+      ],
+      "limit": "Apply section 414CA first. Non-financial coverage, group scope and climate elements differ. Check subsection (6) reporting frameworks and the limited omission route under (4A)–(4B).",
+      "checks": [
+        {
+          "id": "supplier-impacts",
+          "locator": "s.414CB(2)(d)(i)",
+          "question": [
+            "Where relevant and proportionate, does the report describe business relationships likely to cause adverse impacts in the selected principal risk area?",
+            "在相關且合乎比例的情況下，報告是否描述可能對所選重大風險領域造成負面影響的商業關係？"
+          ],
+          "need": [
+            "Trace the relationship assessment into the principal risks disclosure.",
+            "追溯關係評估如何納入重大風險揭露。"
+          ]
+        },
+        {
+          "id": "risk-horizons",
+          "locator": "s.414CB(2A)(d)(ii)",
+          "question": [
+            "Does the climate disclosure identify the assessment time horizons?",
+            "氣候資訊是否揭露評估期間？"
+          ],
+          "need": [
+            "Match the disclosed periods to the principal climate risk and opportunity analysis.",
+            "核對揭露期間與主要氣候風險及機會分析。"
+          ]
+        },
+        {
+          "id": "resilience",
+          "locator": "s.414CB(2A)(f)",
+          "question": [
+            "Does the resilience analysis of the business model and strategy consider different climate scenarios?",
+            "商業模式及策略的韌性分析是否考量不同氣候情境？"
+          ],
+          "need": [
+            "Locate the scenarios and identify their role in the analysis.",
+            "找出各項情境及其在分析中的作用。"
+          ]
+        },
+        {
+          "id": "metrics",
+          "locator": "s.414CB(2A)(h)",
+          "question": [
+            "Are the climate performance indicators and the calculations used to measure progress against targets described?",
+            "是否說明追蹤氣候目標進度所用的績效指標及計算方式？"
+          ],
+          "need": [
+            "Match each selected target to the indicator and calculation basis in the disclosure.",
+            "將各項所選目標與揭露的指標及計算基礎比對。"
+          ]
+        },
+        {
+          "id": "omission",
+          "locator": "s.414CB(4A)–(4B)",
+          "question": [
+            "For a disclosure omitted under subsection (4A), does the statement clearly explain the directors’ reasoning?",
+            "依第 4A 項省略揭露時，聲明是否清楚說明董事的判斷理由？"
+          ],
+          "need": [
+            "Match the explanation to the precise part omitted from items (e)–(h).",
+            "將說明對應至 e 至 h 款所省略的具體內容。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-ca-414d",
+      "name": "Companies Act 2006 §414D",
+      "title": "Strategic report approval",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2006 c. 46 · provision observed 14 Dec 2026",
+      "domain": "corporate-governance",
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/414D",
+      "locator": "Section 414D",
+      "question": [
+        "Can the team identify the approved version of the strategic report?",
+        "團隊能否確認策略報告的核准版本？"
+      ],
+      "limit": "Review strategic report scope independently from financial statements and other approvals.",
+      "checks": [
+        {
+          "id": "board",
+          "locator": "s.414D(1)",
+          "question": [
+            "Did the board approve this strategic report?",
+            "董事會是否核准此策略報告？"
+          ],
+          "need": [
+            "Locate a board resolution identifying the report version.",
+            "查找指明報告版本的董事會決議。"
+          ]
+        },
+        {
+          "id": "signature",
+          "locator": "s.414D(1)",
+          "question": [
+            "Did a director or the company secretary sign on behalf of the board?",
+            "是否由董事或公司秘書代表董事會簽署？"
+          ],
+          "need": [
+            "Compare the name and role on the signature page to the office held.",
+            "核對簽署頁的姓名、職稱與實際職務。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-ca-386",
+      "name": "Companies Act 2006 §386",
+      "title": "Accounting records and stock traceability",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2006 c. 46 · provision observed 14 Dec 2026",
+      "domain": "financial-accounting",
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/386",
+      "locator": "Section 386",
+      "question": [
+        "Can finance trace a received lot from supplier to year-end stock?",
+        "財務部門能否從供應商追溯進貨批次至期末存貨？"
+      ],
+      "limit": "Goods-specific records apply when dealing in goods. Apply the ordinary retail sale exception only to the relevant paragraph. Check the distinct parent duty under subsection (5).",
+      "checks": [
+        {
+          "id": "stock",
+          "locator": "s.386(4)(a)",
+          "question": [
+            "Does the record show goods held at financial year end?",
+            "紀錄是否顯示會計年度末持有的存貨？"
+          ],
+          "need": [
+            "Check the stock statement and the reporting date.",
+            "核對存貨明細及報導日。"
+          ]
+        },
+        {
+          "id": "counts",
+          "locator": "s.386(4)(b)",
+          "question": [
+            "Are the underlying stocktaking statements retained?",
+            "是否保留編製存貨明細所需的盤點紀錄？"
+          ],
+          "need": [
+            "Trace a value to the relevant count sheets.",
+            "將一筆數值追溯至相關盤點表。"
+          ]
+        },
+        {
+          "id": "subsidiary",
+          "locator": "s.386(5)",
+          "question": [
+            "Where these recording duties do not apply to a subsidiary, did the parent take reasonable steps to secure records for compliant accounts?",
+            "子企業不適用這些紀錄義務時，母公司是否採取合理措施確保取得編製合規財報所需紀錄？"
+          ],
+          "need": [
+            "Trace the subsidiary’s reporting package and unresolved gaps to group finance follow-up.",
+            "追溯子企業報表資料及集團財務部門對缺漏的追蹤紀錄。"
+          ]
+        },
+        {
+          "id": "counterparty",
+          "locator": "s.386(4)(c)",
+          "question": [
+            "Can the goods and counterparties in the selected transaction be identified?",
+            "能否識別所選交易的貨物及交易對手？"
+          ],
+          "need": [
+            "Match the transaction record to goods, seller and buyer identifiers.",
+            "核對交易紀錄與貨物、賣方及買方識別資料。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-ca-393",
+      "name": "Companies Act 2006 §393",
+      "title": "Directors’ true and fair view assessment",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2006 c. 46 · provision observed 14 Dec 2026",
+      "domain": "financial-accounting",
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/393",
+      "locator": "Section 393",
+      "question": [
+        "Which set of accounts did directors consider before approval?",
+        "董事在核准前審議的是哪一套財務報表？"
+      ],
+      "limit": "A record of directors’ satisfaction cannot establish the truth of the accounts. Distinguish individual and group statements and review micro-entity provisions.",
+      "checks": [
+        {
+          "id": "individual",
+          "locator": "s.393(1)(a)",
+          "question": [
+            "Were directors satisfied with the true and fair view in these individual accounts before approval?",
+            "董事核准前是否信納此個別財報呈現真實公允的情況？"
+          ],
+          "need": [
+            "Link deliberations to the specific entity and version of the individual accounts.",
+            "將審議紀錄對應至特定主體及個別財報版本。"
+          ]
+        },
+        {
+          "id": "group",
+          "locator": "s.393(1)(b)",
+          "question": [
+            "Were directors satisfied with the true and fair view in the group accounts for the consolidated undertakings as a whole?",
+            "董事是否信納集團財報真實公允地呈現合併範圍內各企業的整體情況？"
+          ],
+          "need": [
+            "Compare the reviewed perimeter and board record with the approved group accounts.",
+            "比對審查範圍、董事會紀錄及核准的合併財報。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-ca-177",
+      "name": "Companies Act 2006 §177",
+      "title": "Director interest in a proposed transaction",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2006 c. 46 · provision observed 14 Dec 2026",
+      "domain": "corporate-governance",
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/177",
+      "locator": "Section 177",
+      "question": [
+        "Did the director disclose the interest before the company entered the transaction?",
+        "公司締約前，董事是否已揭露利害關係？"
+      ],
+      "limit": "Determine awareness, exceptions under subsections (5)–(6) and any valid general notice. A declaration does not confer transactional authority.",
+      "checks": [
+        {
+          "id": "interest",
+          "locator": "s.177(1)",
+          "question": [
+            "Did the other directors receive a declaration of the nature and extent of the interest?",
+            "其他董事是否收到說明利害關係性質及程度的聲明？"
+          ],
+          "need": [
+            "Review the applicable declaration, meeting record or notice.",
+            "核閱相關聲明、議事紀錄或通知。"
+          ]
+        },
+        {
+          "id": "date",
+          "locator": "s.177(4)",
+          "question": [
+            "Was the required declaration made before entering the transaction?",
+            "應提出的聲明是否在締約前作出？"
+          ],
+          "need": [
+            "Compare the declaration date and time with transaction execution.",
+            "比對聲明與締約的日期和時間。"
+          ]
+        },
+        {
+          "id": "correction",
+          "locator": "s.177(3)",
+          "question": [
+            "Was a further declaration made when the original proved inaccurate or incomplete?",
+            "原聲明有誤或不完整時，是否另行聲明？"
+          ],
+          "need": [
+            "Pair the original and revised disclosures with the information that changed.",
+            "對照原聲明、修訂聲明與異動資訊。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-ca-498",
+      "name": "Companies Act 2006 §498",
+      "title": "Branch records and audit investigations",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2006 c. 46 · provision observed 14 Dec 2026",
+      "domain": "assurance-ethics",
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/498",
+      "locator": "Section 498",
+      "question": [
+        "Can the auditor reconcile the accounts to records across branches?",
+        "查核人員能否以各分支機構紀錄勾稽財報？"
+      ],
+      "limit": "These are investigations for the company auditor. Consolidation or a group audit opinion alone cannot answer the individual company questions.",
+      "checks": [
+        {
+          "id": "branches",
+          "locator": "s.498(1)(a)",
+          "question": [
+            "Did the auditor investigate the adequacy of returns from unvisited branches?",
+            "查核人員是否檢視未實地訪查分支機構所提供資料的充分性？"
+          ],
+          "need": [
+            "Identify unvisited branches and trace their submissions to audit workpapers.",
+            "列出未訪查的分支機構，將其提交資料對照查核底稿。"
+          ]
+        },
+        {
+          "id": "accounts",
+          "locator": "s.498(1)(b)",
+          "question": [
+            "Did the auditor investigate agreement of the individual accounts with records and returns?",
+            "查核人員是否查證個別財報與帳簿及各單位報表相符？"
+          ],
+          "need": [
+            "Inspect the reconciliation and resolution of exceptions.",
+            "查閱勾稽紀錄及差異處理結果。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-bribery-associates",
+      "name": "Bribery Act 2010 s.8",
+      "title": "Associated persons and services performed for the organisation",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2010 c. 23 · provision observed 14 Dec 2026",
+      "domain": "payments-financial-crime",
+      "url": "https://www.legislation.gov.uk/ukpga/2010/23/section/8",
+      "locator": "s.8",
+      "question": [
+        "Which intermediaries perform services on the company’s behalf?",
+        "哪些中介方代表公司提供服務？"
+      ],
+      "limit": "Association for section 7 depends on facts. The employee presumption is rebuttable. Supply of goods does not by itself answer the service question.",
+      "checks": [
+        {
+          "id": "role",
+          "locator": "s.8(1)–(5)",
+          "question": [
+            "Does the assessment consider actual services and relevant circumstances beyond the contract label?",
+            "評估是否涵蓋合約名稱以外的實際服務與相關情況？"
+          ],
+          "need": [
+            "Compare mandate, payments and work performed for the organisation.",
+            "比對委任範圍、付款及替組織執行的工作。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-eccta-size",
+      "name": "Economic Crime and Corporate Transparency Act 2023 s.201",
+      "title": "Failure to prevent fraud · size of a non-parent body",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2023 c. 56 · provision observed 14 Dec 2026",
+      "domain": "payments-financial-crime",
+      "url": "https://www.legislation.gov.uk/ukpga/2023/56/section/201",
+      "locator": "s.201",
+      "question": [
+        "Which accounting year and size tests inform failure-to-prevent-fraud scope?",
+        "防範詐欺責任的適用範圍須參考哪個會計年度及規模條件？"
+      ],
+      "limit": "Non-parent relevant bodies only. Apply the period adjustments and statutory definitions in force. Parent undertakings require section 202 analysis. Size alone cannot establish an offence.",
+      "checks": [
+        {
+          "id": "size",
+          "locator": "s.201(1)–(3)",
+          "question": [
+            "Did the reviewer assess whether two of the three size thresholds were exceeded in the year preceding the offence year?",
+            "審查人員是否以涉案年度的前一會計年度評估三項規模指標中至少兩項是否超過門檻？"
+          ],
+          "need": [
+            "Record turnover, balance sheet total, employee calculation, period length and applicable thresholds.",
+            "記錄營業額、資產負債表總額、人數計算、期間長度及適用門檻。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-tax-facilitation",
+      "name": "Criminal Finances Act 2017 s.45",
+      "title": "Prevention of facilitation of UK tax evasion",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2017 c. 22 · provision observed 14 Dec 2026",
+      "domain": "tax-regulatory-reporting",
+      "url": "https://www.legislation.gov.uk/ukpga/2017/22/section/45",
+      "locator": "s.45",
+      "question": [
+        "How did the business address facilitation of UK tax evasion by associates?",
+        "企業如何防範關係人協助他人在英國逃稅？"
+      ],
+      "limit": "UK tax evasion branch only. Underlying conduct, associated capacity and either statutory defence require legal assessment.",
+      "checks": [
+        {
+          "id": "procedures",
+          "locator": "s.45(2)(a)–(b)",
+          "question": [
+            "Can the business support its position on reasonable prevention procedures at the relevant time?",
+            "企業能否佐證當時對合理預防程序的判斷？"
+          ],
+          "need": [
+            "Trace contemporaneous risk assessments to procedures in use or reasons why none were reasonable.",
+            "將當時的風險評估對照實施中的程序，或說明未採任何程序仍屬合理的理由。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-gdpr-28",
+      "name": "UK GDPR Art. 28",
+      "title": "Processor guarantees and subcontracting terms",
+      "issuer": "UK legislation",
+      "kind": "law",
+      "region": "UK",
+      "edition": "UK GDPR, assimilated Regulation 2016/679 · provision observed 14 Dec 2026",
+      "domain": "privacy-data",
+      "url": "https://www.legislation.gov.uk/eur/2016/679/article/28",
+      "locator": "Art. 28",
+      "question": [
+        "What follows personal data to the next processor?",
+        "個資轉交下一層受託處理者時，哪些要求須一併傳遞？"
+      ],
+      "limit": "UK regime. Identify actual controller and processor roles. A certificate cannot replace the applicable agreement, authorisation or flow-down.",
+      "checks": [
+        {
+          "id": "guarantees",
+          "locator": "Art. 28(1)",
+          "question": [
+            "Has the controller assessed the processor’s guarantees for the actual processing?",
+            "控管者是否就實際處理作業評估受託方的保障措施？"
+          ],
+          "need": [
+            "Compare service scope with security and organisational evidence.",
+            "對照服務範圍及技術與組織措施的佐證。"
+          ]
+        },
+        {
+          "id": "subprocessor",
+          "locator": "Art. 28(2)",
+          "question": [
+            "Is there prior written authorisation, with notice and an opportunity to object under general authorisation?",
+            "是否事先取得書面授權，且於一般授權下通知異動並提供反對機會？"
+          ],
+          "need": [
+            "Trace the named subprocessor, change notice, objection window and authorisation.",
+            "核對次受託者、變更通知、異議期間與授權。"
+          ]
+        },
+        {
+          "id": "terms",
+          "locator": "Art. 28(3)",
+          "question": [
+            "Does a binding instrument specify processing scope and duration, nature, purpose, data types, affected groups and controller rights and duties?",
+            "具約束力的文件是否載明處理範圍、期間、性質、目的、資料類型、當事人類別與控管者權責？"
+          ],
+          "need": [
+            "Reconcile the service schedule with the actual processing. Review paragraph 3(a)–(h) terms separately.",
+            "核對服務附表與實際處理內容，另審第三項 a 至 h 款的條件。"
+          ]
+        },
+        {
+          "id": "flow-down",
+          "locator": "Art. 28(4)",
+          "question": [
+            "Are the same data protection obligations imposed on the next processor?",
+            "下一層受託方是否承擔相同的資料保護義務？"
+          ],
+          "need": [
+            "Compare the controlling terms and downstream contract or other legal act.",
+            "比對原條款與下游合約或其他法律文件。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-gdpr-35",
+      "name": "UK GDPR Art. 35",
+      "title": "Data protection impact assessment for high-risk processing",
+      "issuer": "UK legislation",
+      "kind": "law",
+      "region": "UK",
+      "edition": "UK GDPR, assimilated Regulation 2016/679 · provision observed 14 Dec 2026",
+      "domain": "privacy-data",
+      "url": "https://www.legislation.gov.uk/eur/2016/679/article/35",
+      "locator": "Art. 35",
+      "question": [
+        "Did the impact assessment precede high-risk processing?",
+        "高風險處理開始前是否已評估其影響？"
+      ],
+      "limit": "UK regime. Assess the high-risk trigger and exceptions. A shared assessment requires comparable operations and risks.",
+      "checks": [
+        {
+          "id": "prior",
+          "locator": "Art. 35(1)",
+          "question": [
+            "Was the required assessment completed before the relevant processing?",
+            "是否於相關處理開始前完成必要評估？"
+          ],
+          "need": [
+            "Compare the assessed purpose, population, technology and version with launch records.",
+            "比對評估目的、對象、技術、版本與上線紀錄。"
+          ]
+        },
+        {
+          "id": "safeguards",
+          "locator": "Art. 35(7)(b)–(d)",
+          "question": [
+            "Does the assessment address necessity, proportionality, risks to people and safeguards?",
+            "評估是否涵蓋必要性、比例性、對個人的風險及保障措施？"
+          ],
+          "need": [
+            "Trace each material risk to planned measures and the affected rights.",
+            "核對各重大風險、規劃措施及受影響權利。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-gdpr-30",
+      "name": "UK GDPR Art. 30",
+      "title": "Controller records of processing activities",
+      "issuer": "UK legislation",
+      "kind": "law",
+      "region": "UK",
+      "edition": "UK GDPR, assimilated Regulation 2016/679 · provision observed 14 Dec 2026",
+      "domain": "privacy-data",
+      "url": "https://www.legislation.gov.uk/eur/2016/679/article/30",
+      "locator": "Art. 30",
+      "question": [
+        "Does the processing inventory reflect actual recipients and purposes?",
+        "處理活動清冊是否反映實際接收方及目的？"
+      ],
+      "limit": "UK regime. Controller records branch. Check the conditional exception in paragraph 5. Processor records have different fields.",
+      "checks": [
+        {
+          "id": "register",
+          "locator": "Art. 30(1)(b)–(d)",
+          "question": [
+            "Are purposes, categories of people and data, and recipient categories recorded?",
+            "是否記載目的、當事人類別、資料類別及接收方類別？"
+          ],
+          "need": [
+            "Reconcile the register against service flows and newly added suppliers.",
+            "將清冊與服務流程及新增供應商勾稽。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-gdpr-33",
+      "name": "UK GDPR Art. 33",
+      "title": "Personal data breach notification and escalation",
+      "issuer": "UK legislation",
+      "kind": "law",
+      "region": "UK",
+      "edition": "UK GDPR, assimilated Regulation 2016/679 · provision observed 14 Dec 2026",
+      "domain": "privacy-data",
+      "url": "https://www.legislation.gov.uk/eur/2016/679/article/33",
+      "locator": "Art. 33",
+      "question": [
+        "Who knew about a personal data breach, and when?",
+        "誰在何時得知個資外洩或其他個資侵害事件？"
+      ],
+      "limit": "UK regime. Distinguish processor escalation from controller notification. Assess risk to individuals and applicable exceptions. Separate duties to affected people may apply.",
+      "checks": [
+        {
+          "id": "escalate",
+          "locator": "Art. 33(2)",
+          "question": [
+            "Did the processor notify the controller without undue delay after becoming aware?",
+            "受託方知悉後是否無不當延遲地通知控管者？"
+          ],
+          "need": [
+            "Compare incident awareness and controller receipt times.",
+            "比對知悉事件與控管者收到通知的時間。"
+          ]
+        },
+        {
+          "id": "notify",
+          "locator": "Art. 33(1)",
+          "question": [
+            "Where required, did the controller notify without undue delay, within 72 hours where feasible, explaining any later notice?",
+            "依法須通報時，控管者是否無不當延遲地通報、可行時在七十二小時內完成，並就逾時說明理由？"
+          ],
+          "need": [
+            "Check awareness time, risk rationale, notification receipt and reasons for delay.",
+            "核對知悉時間、風險判斷、通報回執及延遲理由。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-hswa-2",
+      "name": "Health and Safety at Work etc. Act 1974 s.2",
+      "title": "Employer duties to employees",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "Great Britain",
+      "edition": "1974 c. 37 · provision observed 14 Dec 2026",
+      "domain": "facilities-local-operations",
+      "url": "https://www.legislation.gov.uk/ukpga/1974/37/section/2",
+      "locator": "s.2",
+      "question": [
+        "Can the new shift use the line safely?",
+        "新班別能否安全使用產線？"
+      ],
+      "limit": "Great Britain workplace example. Confirm territorial reach, duty holder, reasonable practicability and applicable exceptions with a safety specialist.",
+      "checks": [
+        {
+          "id": "plant",
+          "locator": "s.2(2)(a)",
+          "question": [
+            "Are the plant and systems of work safe so far as reasonably practicable?",
+            "設備與工作制度是否在合理可行範圍內保障安全？"
+          ],
+          "need": [
+            "Compare risk controls with the proposed shift, capacity and maintenance plan.",
+            "以擬議的班別、產能及維護計畫核對風險控制措施。"
+          ]
+        },
+        {
+          "id": "handling",
+          "locator": "s.2(2)(b)",
+          "question": [
+            "Do arrangements cover risks when using, handling, storing and transporting articles or substances?",
+            "各項安排是否涵蓋物品或物質使用、搬運、儲存及運輸的風險？"
+          ],
+          "need": [
+            "Check handling procedures against the actual materials and routes.",
+            "對照搬運程序、實際物料及路線。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-hswa-3",
+      "name": "Health and Safety at Work etc. Act 1974 s.3",
+      "title": "Employer duties to affected non-employees",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "Great Britain",
+      "edition": "1974 c. 37 · provision observed 14 Dec 2026",
+      "domain": "facilities-local-operations",
+      "url": "https://www.legislation.gov.uk/ukpga/1974/37/section/3",
+      "locator": "s.3",
+      "question": [
+        "Which people outside the payroll face the effects of this operation?",
+        "哪些非本公司員工可能受到營運影響？"
+      ],
+      "limit": "Great Britain workplace example. Confirm territorial reach, duty holder, reasonable practicability and applicable exceptions with a safety specialist.",
+      "checks": [
+        {
+          "id": "others",
+          "locator": "s.3(1)",
+          "question": [
+            "Has the employer addressed risks to affected non-employees so far as reasonably practicable?",
+            "雇主是否在合理可行範圍內處理受影響非員工的風險？"
+          ],
+          "need": [
+            "Map affected contractors, visitors and neighbours to site controls.",
+            "將受影響承包商、訪客及鄰近居民對應至現場管控措施。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-hswa-6",
+      "name": "Health and Safety at Work etc. Act 1974 s.6",
+      "title": "Workplace articles · supplier testing and safety updates",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "Great Britain",
+      "edition": "1974 c. 37 · provision observed 14 Dec 2026",
+      "domain": "facilities-local-operations",
+      "url": "https://www.legislation.gov.uk/ukpga/1974/37/section/6",
+      "locator": "s.6",
+      "question": [
+        "What must follow an article supplied for use at work?",
+        "供應工作用物品時，須附上哪些佐證？"
+      ],
+      "limit": "Great Britain workplace example. Confirm territorial reach, duty holder, reasonable practicability and applicable exceptions with a safety specialist.",
+      "checks": [
+        {
+          "id": "testing",
+          "locator": "s.6(1)(a)–(b)",
+          "question": [
+            "Do necessary examinations cover safe setup, use, cleaning and maintenance?",
+            "必要的檢驗是否涵蓋安全設置、使用、清潔與保養？"
+          ],
+          "need": [
+            "Match the tested configuration and operating limits to the supplied model.",
+            "核對受測配置及操作限制是否符合交付機型。"
+          ]
+        },
+        {
+          "id": "revision",
+          "locator": "s.6(1)(d)",
+          "question": [
+            "Where a serious risk became known, did recipients receive necessary information revisions so far as reasonably practicable?",
+            "得知重大危害後，是否在合理可行範圍內將必要的修訂資訊交付接收方？"
+          ],
+          "need": [
+            "Link the new risk, affected units, revised notice and distribution record.",
+            "串聯新風險、受影響設備、修訂通知及傳送紀錄。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-puwer-4",
+      "name": "PUWER 1998 reg. 4",
+      "title": "Suitability of work equipment · Provision and Use of Work Equipment Regulations",
+      "issuer": "UK legislation",
+      "kind": "law",
+      "region": "Great Britain",
+      "edition": "SI 1998/2306 · provision observed 14 Dec 2026",
+      "domain": "facilities-local-operations",
+      "url": "https://www.legislation.gov.uk/uksi/1998/2306/regulation/4",
+      "locator": "reg. 4",
+      "question": [
+        "Can we reuse the equipment in a different production environment?",
+        "設備可否改用於不同的生產環境？"
+      ],
+      "limit": "Great Britain employer branch. Check regulation 3 application, exclusions and other equipment-specific requirements.",
+      "checks": [
+        {
+          "id": "site",
+          "locator": "reg. 4(1)–(3)",
+          "question": [
+            "Is the selected equipment suitable for the intended task and local conditions?",
+            "選用設備是否適合預定工作及當地條件？"
+          ],
+          "need": [
+            "Compare rated use and working conditions with existing and additional safety risks.",
+            "比對額定用途、工作條件與既有及新增安全風險。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-puwer-5",
+      "name": "PUWER 1998 reg. 5",
+      "title": "Maintenance and machinery logs · Provision and Use of Work Equipment Regulations",
+      "issuer": "UK legislation",
+      "kind": "law",
+      "region": "Great Britain",
+      "edition": "SI 1998/2306 · provision observed 14 Dec 2026",
+      "domain": "facilities-local-operations",
+      "url": "https://www.legislation.gov.uk/uksi/1998/2306/regulation/5",
+      "locator": "reg. 5",
+      "question": [
+        "Do maintenance records reflect the condition of the actual machine?",
+        "維護紀錄是否反映實際機況？"
+      ],
+      "limit": "Great Britain employer branch. Check regulation 3 application, exclusions and other equipment-specific requirements.",
+      "checks": [
+        {
+          "id": "condition",
+          "locator": "reg. 5(1)",
+          "question": [
+            "Is equipment maintained in efficient working order and good repair?",
+            "設備是否維持良好的運作與維修狀態？"
+          ],
+          "need": [
+            "Trace open faults and repair evidence to the equipment identifier.",
+            "按設備編號核對未排除的故障與維修佐證。"
+          ]
+        },
+        {
+          "id": "log",
+          "locator": "reg. 5(2)",
+          "question": [
+            "Where machinery has a maintenance log, is it current?",
+            "機械設有保養日誌時，是否持續更新？"
+          ],
+          "need": [
+            "Reconcile the latest service tickets and log entries.",
+            "勾稽最近的工單與日誌。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-puwer-6",
+      "name": "PUWER 1998 reg. 6",
+      "title": "Inspection after installation or relocation · Provision and Use of Work Equipment Regulations",
+      "issuer": "UK legislation",
+      "kind": "law",
+      "region": "Great Britain",
+      "edition": "SI 1998/2306 · provision observed 14 Dec 2026",
+      "domain": "facilities-local-operations",
+      "url": "https://www.legislation.gov.uk/uksi/1998/2306/regulation/6",
+      "locator": "reg. 6",
+      "question": [
+        "Does relocation require a new inspection?",
+        "設備移地是否需要重新檢查？"
+      ],
+      "limit": "Great Britain employer branch. Check regulation 3 application, exclusions and other equipment-specific requirements.",
+      "checks": [
+        {
+          "id": "first",
+          "locator": "reg. 6(1)(a)",
+          "question": [
+            "Where safety depends on installation, was inspection after installation and before first service?",
+            "安全取決於安裝條件時，是否在安裝後、首次啟用前檢查？"
+          ],
+          "need": [
+            "Compare installation, inspection and first-use records.",
+            "比對安裝、檢查與首次啟用紀錄。"
+          ]
+        },
+        {
+          "id": "move",
+          "locator": "reg. 6(1)(b)",
+          "question": [
+            "For installation-dependent safety, was equipment inspected after assembly at the new location?",
+            "安全取決於安裝條件時，是否在新地點組裝後檢查？"
+          ],
+          "need": [
+            "Match inspection date, machine identifier and new location.",
+            "核對檢查日期、機台識別碼及新地點。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-puwer-9",
+      "name": "PUWER 1998 reg. 9",
+      "title": "Training for equipment users and supervisors · Provision and Use of Work Equipment Regulations",
+      "issuer": "UK legislation",
+      "kind": "law",
+      "region": "Great Britain",
+      "edition": "SI 1998/2306 · provision observed 14 Dec 2026",
+      "domain": "facilities-local-operations",
+      "url": "https://www.legislation.gov.uk/uksi/1998/2306/regulation/9",
+      "locator": "reg. 9",
+      "question": [
+        "Who has been trained to run or supervise the new equipment?",
+        "誰已受訓操作或監督新設備？"
+      ],
+      "limit": "Great Britain employer branch. Check regulation 3 application, exclusions and other equipment-specific requirements.",
+      "checks": [
+        {
+          "id": "users",
+          "locator": "reg. 9(1)",
+          "question": [
+            "Have all users received adequate safety training on methods, risks and precautions?",
+            "所有使用者是否已就方法、風險與預防措施接受充分安全訓練？"
+          ],
+          "need": [
+            "Reconcile user roster, training content and completion evidence.",
+            "勾稽操作名單、課程內容及完訓佐證。"
+          ]
+        },
+        {
+          "id": "supervision",
+          "locator": "reg. 9(2)",
+          "question": [
+            "Have employees managing or supervising equipment use received adequate safety training?",
+            "管理或監督設備使用的員工是否接受充分的安全訓練？"
+          ],
+          "need": [
+            "Check supervisory roles and training for this configuration.",
+            "核對此設備配置的監督職責及受訓紀錄。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-environmental-permit",
+      "name": "Environmental Permitting (England and Wales) Regulations 2016 reg. 12",
+      "title": "Environmental permit scope for facilities and discharges",
+      "issuer": "UK legislation",
+      "kind": "law",
+      "region": "England and Wales",
+      "edition": "SI 2016/1154 · provision observed 14 Dec 2026",
+      "domain": "sustainability-environment",
+      "url": "https://www.legislation.gov.uk/uksi/2016/1154/regulation/12",
+      "locator": "reg. 12",
+      "question": [
+        "Does the permit reach this expansion and its discharge?",
+        "許可範圍是否涵蓋本次擴建及排放？"
+      ],
+      "limit": "Check classification, relevant operator, exemptions, transitional dates and permit variations separately for England or Wales.",
+      "checks": [
+        {
+          "id": "facility",
+          "locator": "reg. 12(1)(a)",
+          "question": [
+            "Does the environmental permit authorise operation of the regulated facility to the proposed extent?",
+            "環境許可是否涵蓋擬議範圍內的受管制設施營運？"
+          ],
+          "need": [
+            "Compare the operative permit schedule with operator, installation and expansion capacity.",
+            "比對有效許可附表、經營者、設施及擴建後產能。"
+          ]
+        },
+        {
+          "id": "water",
+          "locator": "reg. 12(1)(b)",
+          "question": [
+            "Does the permit cover the specific water discharge or groundwater activity where required?",
+            "依法須許可時，許可是否涵蓋該排水或地下水活動？"
+          ],
+          "need": [
+            "Check the activity, outlet, discharge limits and effective period.",
+            "核對活動、排放口、排放限值及有效期間。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-waste-transfer",
+      "name": "Environmental Protection Act 1990 s.34",
+      "title": "Duty of care on transfer of controlled waste",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "England and Wales",
+      "edition": "1990 c. 43 · provision observed 14 Dec 2026",
+      "domain": "sustainability-environment",
+      "url": "https://www.legislation.gov.uk/ukpga/1990/43/section/34",
+      "locator": "s.34",
+      "question": [
+        "Can a waste transfer be traced to the right recipient and material?",
+        "能否追溯廢棄物移交的實際接收方與物料？"
+      ],
+      "limit": "England and Wales text, controlled waste. Consider reasonable measures in the party’s capacity, exceptions and current territorial amendments.",
+      "checks": [
+        {
+          "id": "recipient",
+          "locator": "s.34(1)(c)(i)",
+          "question": [
+            "Did the transferor take reasonable measures to verify an authorised recipient or authorised transport purpose?",
+            "移交方是否採合理措施確認接收者獲授權或符合獲准的運輸目的？"
+          ],
+          "need": [
+            "Match carrier authority, validity, destination and waste class.",
+            "核對承運資格、效期、目的地及廢棄物類別。"
+          ]
+        },
+        {
+          "id": "description",
+          "locator": "s.34(1)(c)(ii)",
+          "question": [
+            "Did reasonable measures support transfer of an adequate written waste description?",
+            "是否採取合理措施，隨同移交充分的廢棄物書面說明？"
+          ],
+          "need": [
+            "Compare the transfer record with the actual consignment and handling needs.",
+            "比對移交紀錄、實際批次及處理需求。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-harassment-prevention",
+      "name": "Equality Act 2010 s.40A",
+      "title": "Employer duty to prevent sexual harassment",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "Great Britain",
+      "edition": "2010 c. 15 · provision observed 14 Dec 2026",
+      "domain": "labor-human-rights",
+      "url": "https://www.legislation.gov.uk/ukpga/2010/15/section/40A",
+      "locator": "s.40A",
+      "question": [
+        "What preventive steps cover the workforce in this operation?",
+        "這項業務的員工受到哪些職場性騷擾預防措施保障？"
+      ],
+      "limit": "Check the version in force. The revised text marks insertion of “all” on 30 October 2026. Protect confidentiality. An absence of complaints cannot show adequate prevention.",
+      "checks": [
+        {
+          "id": "prevent",
+          "locator": "s.40A(1)–(2)",
+          "question": [
+            "Can the employer evidence all reasonable steps to prevent sexual harassment in the course of employment under the revised duty?",
+            "依修訂後規定，雇主能否證明已採取一切合理措施預防員工在職務中遭受性騷擾？"
+          ],
+          "need": [
+            "Review contextual risks, prevention measures and implementation without identifying individuals.",
+            "在不揭露個人身分下檢視情境風險、預防措施及執行情形。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-procurement-52",
+      "name": "Procurement Act 2023 s.52",
+      "title": "Public contracts · performance indicators before signing",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2023 c. 54 · provision observed 14 Dec 2026",
+      "domain": "contracts-ip-competition",
+      "url": "https://www.legislation.gov.uk/ukpga/2023/54/section/52",
+      "locator": "s.52",
+      "question": [
+        "Which performance indicators will the public buyer publish?",
+        "公部門買方將公布哪些績效指標？"
+      ],
+      "limit": "Confirm territory, procurement start, transitional regime and exclusions. Contracting authority duty. Check estimated value, current threshold, appropriateness and section 52(6) exclusions.",
+      "checks": [
+        {
+          "id": "targets",
+          "locator": "s.52(1)–(2)",
+          "question": [
+            "Where required, did the authority set at least three indicators before contracting?",
+            "依法須設定時，採購機關是否在締約前設定至少三項指標？"
+          ],
+          "need": [
+            "Compare the dated performance schedule with the signature date.",
+            "比對績效指標表日期與簽約日。"
+          ]
+        },
+        {
+          "id": "publish",
+          "locator": "s.52(3)",
+          "question": [
+            "Did the authority publish the indicators set under subsection (1)?",
+            "採購機關是否公布依第一項所訂指標？"
+          ],
+          "need": [
+            "Match the published indicators with the applicable contract version.",
+            "核對已公告指標與適用合約版本。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-procurement-68",
+      "name": "Procurement Act 2023 s.68",
+      "title": "Public contracts · invoice disputes and prompt payment",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2023 c. 54 · provision observed 14 Dec 2026",
+      "domain": "contracts-ip-competition",
+      "url": "https://www.legislation.gov.uk/ukpga/2023/54/section/68",
+      "locator": "s.68",
+      "question": [
+        "When is payment due on this public invoice?",
+        "這張公部門發票何時應付款？"
+      ],
+      "limit": "Confirm territory, procurement start, transitional regime and exclusions. Covered public contracts. Confirm validity, disputes and any agreed earlier payment.",
+      "checks": [
+        {
+          "id": "pay",
+          "locator": "s.68(2)–(3)",
+          "question": [
+            "For a valid undisputed invoice, did payment meet the 30-day period beginning with receipt or the later invoice due date?",
+            "發票有效且無爭議時，是否在收件日或較晚的發票到期日起算三十日內付款？"
+          ],
+          "need": [
+            "Reconcile invoice receipt, due date and settlement evidence.",
+            "勾稽發票收件日、到期日及清償佐證。"
+          ]
+        },
+        {
+          "id": "dispute",
+          "locator": "s.68(4)",
+          "question": [
+            "If invalid or disputed, did the authority notify the payee without undue delay?",
+            "發票無效或有爭議時，機關是否無不當延遲地通知受款人？"
+          ],
+          "need": [
+            "Trace the issue to a dated payee notice.",
+            "核對爭議事項及通知受款人的日期。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-procurement-73",
+      "name": "Procurement Act 2023 s.73",
+      "title": "Public contracts · payment obligations in the supply chain",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2023 c. 54 · provision observed 14 Dec 2026",
+      "domain": "contracts-ip-competition",
+      "url": "https://www.legislation.gov.uk/ukpga/2023/54/section/73",
+      "locator": "s.73",
+      "question": [
+        "Do public payment protections reach this subcontract?",
+        "公部門付款保障是否延伸至本次分包？"
+      ],
+      "limit": "Confirm territory, procurement start, transitional regime and exclusions. Establish public subcontract status under subsection (5). Read section 68 with the substitutions in section 73. Earlier payment may be agreed.",
+      "checks": [
+        {
+          "id": "payer",
+          "locator": "s.73(1)–(2)",
+          "question": [
+            "Does the payment process apply section 68(2)–(5) to the recipient of the subcontracted supply?",
+            "付款流程是否將第六十八條第二至五項適用於接受分包供應的一方？"
+          ],
+          "need": [
+            "Trace the head contract, subcontract, invoice recipient and applicable terms.",
+            "核對主約、分包約、發票接收方及適用條款。"
+          ]
+        },
+        {
+          "id": "override",
+          "locator": "s.73(3)–(4)",
+          "question": [
+            "Does the process preserve the implied payment terms despite attempted restrictions?",
+            "即使條款試圖限制付款保障，流程是否仍維持法定默示條件？"
+          ],
+          "need": [
+            "Compare any longer payment clause with actual invoice treatment.",
+            "將延長付款期限的條款與實際發票處理方式比對。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-nsi-acquisition",
+      "name": "National Security and Investment Act 2021 s.13",
+      "title": "Approval of notifiable acquisitions",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2021 c. 25 · provision observed 14 Dec 2026",
+      "domain": "trade-export-sanctions",
+      "url": "https://www.legislation.gov.uk/ukpga/2021/25/section/13",
+      "locator": "s.13",
+      "question": [
+        "Can this notifiable acquisition close on the proposed terms?",
+        "此須申報的收購可否按擬議條件交割？"
+      ],
+      "limit": "Separately determine whether notification is mandatory and obtain legal review of approval form, conditions and any validation. Internal approval alone cannot settle this.",
+      "checks": [
+        {
+          "id": "approval",
+          "locator": "s.13(1)–(2)",
+          "question": [
+            "Is there statutory approval for this notifiable acquisition before completion?",
+            "本次須申報的收購是否在交割前已取得法定核准？"
+          ],
+          "need": [
+            "Match the qualifying notice or order to the parties, interest and completion date.",
+            "比對有效通知或命令與當事人、取得權益及交割日期。"
+          ]
+        },
+        {
+          "id": "conditions",
+          "locator": "s.13(3)",
+          "question": [
+            "If a final order applies, is completion consistent with it?",
+            "適用最終命令時，交割安排是否與其一致？"
+          ],
+          "need": [
+            "Reconcile order conditions and closing steps.",
+            "勾稽命令條件與交割步驟。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-competition-agreements",
+      "name": "Competition Act 1998 s.2",
+      "title": "Competition review of pricing agreements",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "1998 c. 41 · provision observed 14 Dec 2026",
+      "domain": "contracts-ip-competition",
+      "url": "https://www.legislation.gov.uk/ukpga/1998/41/section/2",
+      "locator": "s.2",
+      "question": [
+        "Does a sourcing agreement risk restricting competition?",
+        "採購協議是否可能限制競爭？"
+      ],
+      "limit": "Assess object or effect, trade nexus, exclusions and exemptions. A process review cannot decide legality.",
+      "checks": [
+        {
+          "id": "pricing",
+          "locator": "s.2(1), (2)(a)",
+          "question": [
+            "Did competition counsel assess any direct or indirect coordination of purchase or selling prices?",
+            "競爭法律顧問是否評估有無直接或間接協調買賣價格？"
+          ],
+          "need": [
+            "Request the transaction-specific review of terms and market effects.",
+            "查閱針對本交易條款與市場影響的審查。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-competition-dominance",
+      "name": "Competition Act 1998 s.18",
+      "title": "Dominant position and unequal trading terms",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "1998 c. 41 · provision observed 14 Dec 2026",
+      "domain": "contracts-ip-competition",
+      "url": "https://www.legislation.gov.uk/ukpga/1998/41/section/18",
+      "locator": "s.18",
+      "question": [
+        "Do different terms on equivalent deals disadvantage trading partners?",
+        "相當交易採用不同條件是否使交易對手居於競爭劣勢？"
+      ],
+      "limit": "Define the relevant market and establish dominance, potential abuse, trade effects and exclusions separately. Price differences alone cannot decide abuse.",
+      "checks": [
+        {
+          "id": "equivalence",
+          "locator": "s.18(1), (2)(c)",
+          "question": [
+            "Has the review compared equivalent transactions, differential terms and resulting competitive disadvantage?",
+            "是否已比對相當交易、不同條件及所致的競爭劣勢？"
+          ],
+          "need": [
+            "Supply comparable contracts and documented explanations for differences.",
+            "提供可比合約及差異原因紀錄。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-consumer-quality",
+      "name": "Consumer Rights Act 2015 s.9",
+      "title": "Satisfactory quality of consumer goods",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2015 c. 15 · provision observed 14 Dec 2026",
+      "domain": "product-safety-quality",
+      "url": "https://www.legislation.gov.uk/ukpga/2015/15/section/9",
+      "locator": "s.9",
+      "question": [
+        "Will the goods meet reasonable quality expectations?",
+        "商品能否符合合理的品質期待？"
+      ],
+      "limit": "Consumer supply branch. Consider exceptions, relevant public statements and circumstances. Product safety duties remain separate.",
+      "checks": [
+        {
+          "id": "quality",
+          "locator": "s.9(2)–(3)",
+          "question": [
+            "Does the review consider relevant aspects of quality including safety and durability?",
+            "審查是否考量安全性、耐用性等相關品質面向？"
+          ],
+          "need": [
+            "Compare description, price where relevant, reliability evidence and observed defects.",
+            "比對說明、相關價格、可靠性佐證及已知缺陷。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-sale-fitness",
+      "name": "Sale of Goods Act 1979 s.14",
+      "title": "Fitness for the buyer’s disclosed purpose",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "1979 c. 54 · provision observed 14 Dec 2026",
+      "domain": "product-safety-quality",
+      "url": "https://www.legislation.gov.uk/ukpga/1979/54/section/14",
+      "locator": "s.14",
+      "question": [
+        "Did the supplier know the specific purpose for this component?",
+        "供應商是否知悉這項零件的特定用途？"
+      ],
+      "limit": "Business sale example. Establish communication and reasonable reliance on skill or judgement, applicable exclusions and statutory regime.",
+      "checks": [
+        {
+          "id": "purpose",
+          "locator": "s.14(3)",
+          "question": [
+            "Where the implied term applies, are the goods reasonably fit for the purpose made known?",
+            "適用默示條款時，貨物是否合理適合已告知的用途？"
+          ],
+          "need": [
+            "Trace the disclosed operating conditions to qualification evidence.",
+            "將已告知的操作條件對應至驗證佐證。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-consumer-claims",
+      "name": "Digital Markets, Competition and Consumers Act 2024 s.226",
+      "title": "Misleading actions in consumer marketing",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2024 c. 13 · provision observed 14 Dec 2026",
+      "domain": "contracts-ip-competition",
+      "url": "https://www.legislation.gov.uk/ukpga/2024/13/section/226",
+      "locator": "s.226",
+      "question": [
+        "Could the overall presentation of a sustainability claim mislead a consumer?",
+        "永續宣稱的整體呈現是否可能誤導消費者？"
+      ],
+      "limit": "Illustrative consumer claim. Consider the commercial practice, average consumer, transactional decision and wider Part 4 tests. This is a review prompt.",
+      "checks": [
+        {
+          "id": "presentation",
+          "locator": "s.226(1)(a)–(b)",
+          "question": [
+            "Has the review tested factual accuracy and the impression created by the whole presentation?",
+            "是否同時檢視事實準確性與整體呈現傳達的印象？"
+          ],
+          "need": [
+            "Compare the final artwork and qualifications with evidence for the specific product.",
+            "比對最終文宣、限制說明與該產品專屬佐證。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-mlr-27",
+      "name": "Money Laundering Regulations 2017 reg. 27",
+      "title": "The Money Laundering, Terrorist Financing and Transfer of Funds (Information on the Payer) Regulations 2017 · reg. 27",
+      "issuer": "UK legislation",
+      "kind": "law",
+      "region": "UK",
+      "edition": "SI 2017/692 · provision observed 14 Dec 2026",
+      "domain": "payments-financial-crime",
+      "url": "https://www.legislation.gov.uk/uksi/2017/692/regulation/27",
+      "locator": "reg. 27",
+      "question": [
+        "What triggers a fresh customer review?",
+        "何時須重新審查客戶？"
+      ],
+      "limit": "Regulated relevant persons only. Confirm sector rules and other triggers. Restrict case details to authorised reviewers.",
+      "checks": [
+        {
+          "id": "relationship",
+          "locator": "reg. 27(1)(a)",
+          "question": [
+            "Was due diligence applied when establishing the business relationship?",
+            "建立業務關係時是否執行盡職調查？"
+          ],
+          "need": [
+            "Trace the relationship start to the applicable diligence file.",
+            "核對業務關係起始日及相關調查檔案。"
+          ]
+        },
+        {
+          "id": "doubt",
+          "locator": "reg. 27(1)(d)",
+          "question": [
+            "Were measures applied when prior identity information became doubtful?",
+            "先前身分資料的真實性或充分性存疑時，是否執行盡職調查措施？"
+          ],
+          "need": [
+            "Use a restricted case reference and dated reassessment record.",
+            "使用限權案件編號及附日期的重審紀錄。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-mlr-28",
+      "name": "Money Laundering Regulations 2017 reg. 28",
+      "title": "The Money Laundering, Terrorist Financing and Transfer of Funds (Information on the Payer) Regulations 2017 · reg. 28",
+      "issuer": "UK legislation",
+      "kind": "law",
+      "region": "UK",
+      "edition": "SI 2017/692 · provision observed 14 Dec 2026",
+      "domain": "payments-financial-crime",
+      "url": "https://www.legislation.gov.uk/uksi/2017/692/regulation/28",
+      "locator": "reg. 28",
+      "question": [
+        "Who is the customer and who ultimately owns it?",
+        "客戶是誰？最終受益人是誰？"
+      ],
+      "limit": "Regulated relevant persons only. Check regulation 27, existing verification, exceptions and ownership structure. Use redacted references.",
+      "checks": [
+        {
+          "id": "identity",
+          "locator": "reg. 28(2)",
+          "question": [
+            "Has the customer been identified and verified, with the purpose and intended nature assessed?",
+            "是否已確認並核實客戶身分，且評估目的及預期性質？"
+          ],
+          "need": [
+            "Review verification status and the purpose assessment.",
+            "檢視身分核實狀態及目的評估。"
+          ]
+        },
+        {
+          "id": "owner",
+          "locator": "reg. 28(4)–(5)",
+          "question": [
+            "Where required, has the beneficial owner been identified with reasonable verification measures?",
+            "有此要求時，是否已辨識實質受益人並採合理核實措施？"
+          ],
+          "need": [
+            "Trace ownership to the authorised verification file and unresolved discrepancies.",
+            "追溯所有權、限權核實檔案及未解差異。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-mlr-40",
+      "name": "Money Laundering Regulations 2017 reg. 40",
+      "title": "The Money Laundering, Terrorist Financing and Transfer of Funds (Information on the Payer) Regulations 2017 · reg. 40",
+      "issuer": "UK legislation",
+      "kind": "law",
+      "region": "UK",
+      "edition": "SI 2017/692 · provision observed 14 Dec 2026",
+      "domain": "payments-financial-crime",
+      "url": "https://www.legislation.gov.uk/uksi/2017/692/regulation/40",
+      "locator": "reg. 40",
+      "question": [
+        "Can the reviewed transaction be reconstructed?",
+        "能否重建受查交易？"
+      ],
+      "limit": "Regulated relevant persons only. Apply the retention period, exceptions, deletion obligations and access controls. Keep personal records outside the public packet.",
+      "checks": [
+        {
+          "id": "reconstruct",
+          "locator": "reg. 40(1), (2)(b)",
+          "question": [
+            "Are supporting records sufficient to reconstruct the covered transaction?",
+            "佐證紀錄是否足以重建適用的交易？"
+          ],
+          "need": [
+            "Check restricted record references against the transaction trail.",
+            "比對限權紀錄索引與交易軌跡。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-ca-414c",
+      "name": "Companies Act 2006 §414C",
+      "title": "Strategic report and principal risks",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2006 c. 46 · provision observed 14 Dec 2026",
+      "domain": "corporate-governance",
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/414C",
+      "locator": "Section 414C",
+      "question": [
+        "Can members see how the business performed and what could change the outlook?",
+        "成員能否了解營運表現與可能改變前景的因素？"
+      ],
+      "limit": "Confirm duty to prepare, applicable reporting perimeter and size-specific requirements.",
+      "checks": [
+        {
+          "id": "review",
+          "locator": "s.414C(2)(a), (3)",
+          "question": [
+            "Does the business review give a balanced and comprehensive analysis of performance, development and year-end position?",
+            "業務回顧是否均衡且全面地分析表現、發展及年底狀況？"
+          ],
+          "need": [
+            "Compare the draft with the period results, adverse developments and year-end records.",
+            "將草稿與當期業績、不利變化及年度結束時的紀錄比對。"
+          ]
+        },
+        {
+          "id": "risks",
+          "locator": "s.414C(2)(b)",
+          "question": [
+            "Does the report describe principal risks and uncertainties?",
+            "報告是否描述主要風險與不確定性？"
+          ],
+          "need": [
+            "Compare the dated risk assessment with the published narrative.",
+            "比對附日期的風險評估與公開敘述。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-ca-174",
+      "name": "Companies Act 2006 §174",
+      "title": "Director care, skill and diligence",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2006 c. 46 · provision observed 14 Dec 2026",
+      "domain": "corporate-governance",
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/174",
+      "locator": "Section 174",
+      "question": [
+        "What level of scrutiny is reasonable for this director’s role and experience?",
+        "考量董事職責及經驗，何種審查程度才屬合理？"
+      ],
+      "limit": "Judgement for the relevant facts. Questions about a record are evidence prompts only.",
+      "checks": [
+        {
+          "id": "diligence",
+          "locator": "s.174(1)–(2)",
+          "question": [
+            "Does the review consider both the expected expertise for the functions and the director’s actual expertise?",
+            "審查是否兼顧職責所需專業與該董事實際具備的專業？"
+          ],
+          "need": [
+            "Compare responsibilities, relevant experience, challenges raised and responses.",
+            "比對職責、相關經驗、所提質疑及回應。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-ca-248",
+      "name": "Companies Act 2006 §248",
+      "title": "Record of board proceedings",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2006 c. 46 · provision observed 14 Dec 2026",
+      "domain": "corporate-governance",
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/248",
+      "locator": "Section 248",
+      "question": [
+        "Can the company recover the original record of the board meeting?",
+        "公司能否調出董事會原始議事紀錄？"
+      ],
+      "limit": "Minutes capture proceedings. Verify authority, attendance, voting and any separate statutory records independently.",
+      "checks": [
+        {
+          "id": "minutes",
+          "locator": "s.248(1)",
+          "question": [
+            "Were all proceedings at the directors’ meeting minuted?",
+            "董事會各項議事過程是否均有紀錄？"
+          ],
+          "need": [
+            "Compare the meeting register with the complete minutes.",
+            "核對會議清冊與完整議事紀錄。"
+          ]
+        },
+        {
+          "id": "retention",
+          "locator": "s.248(2)",
+          "question": [
+            "Are the records kept for at least ten years from the meeting date?",
+            "是否自會議日起至少保存紀錄十年？"
+          ],
+          "need": [
+            "Check the meeting date, archive entry and earliest permitted disposal.",
+            "核對會議日期、歸檔紀錄及最早准予銷毀日期。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-ca-475",
+      "name": "Companies Act 2006 §475",
+      "title": "Annual accounts audit requirement",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2006 c. 46 · provision observed 14 Dec 2026",
+      "domain": "assurance-ethics",
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/475",
+      "locator": "Section 475",
+      "question": [
+        "Is there an audit or a valid exemption for this company and year?",
+        "本公司該年度是否經查核或適用有效豁免？"
+      ],
+      "limit": "Check the operative version, all exemption conditions, required statements and member rights. A parent audit alone cannot establish an exemption.",
+      "checks": [
+        {
+          "id": "basis",
+          "locator": "s.475(1)",
+          "question": [
+            "Is the audit requirement addressed by an audit or evidence supporting the specific exemption?",
+            "是否已有查核或支持特定豁免的佐證？"
+          ],
+          "need": [
+            "Match accounts and period with the audit report or reviewed exemption basis.",
+            "核對財報及期間與查核報告或已審查豁免依據。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-ca-414ca",
+      "name": "Companies Act 2006 §414CA",
+      "title": "Non-financial and sustainability reporting scope",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2006 c. 46 · provision observed 14 Dec 2026",
+      "domain": "sustainability-environment",
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/414CA",
+      "locator": "Section 414CA",
+      "question": [
+        "Which company or group must include a sustainability statement?",
+        "哪個公司或集團須納入永續資訊聲明？"
+      ],
+      "limit": "Check entity class, high turnover route, group and employee tests, exemptions and relevant financial year. Content varies under section 414CB.",
+      "checks": [
+        {
+          "id": "scope",
+          "locator": "s.414CA(1)–(7)",
+          "question": [
+            "Has the reporting-scope assessment applied the relevant tests and exceptions for this period?",
+            "報導範圍評估是否採用本期適用的條件及例外？"
+          ],
+          "need": [
+            "Trace company status, group perimeter, workforce and turnover evidence.",
+            "追溯公司身分、集團邊界、員工及營業額佐證。"
+          ]
+        },
+        {
+          "id": "group",
+          "locator": "s.414CA(2)",
+          "question": [
+            "For a group strategic report, is the statement consolidated for the undertakings included in consolidation?",
+            "編製集團策略報告時，聲明是否涵蓋納入合併的企業？"
+          ],
+          "need": [
+            "Compare the reporting boundary with the consolidation schedule.",
+            "核對報導邊界及合併範圍明細。"
+          ]
+        },
+        {
+          "id": "statement",
+          "locator": "s.414CA(A1)",
+          "question": [
+            "Where required, does the strategic report include the non-financial and sustainability information statement?",
+            "依法須編製時，策略報告是否納入非財務與永續資訊聲明？"
+          ],
+          "need": [
+            "Locate the statement in the applicable strategic report.",
+            "在適用的策略報告中標出該聲明。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-ca-496",
+      "name": "Companies Act 2006 §496",
+      "title": "Audit reporting on narrative consistency",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2006 c. 46 · provision observed 14 Dec 2026",
+      "domain": "assurance-ethics",
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/496",
+      "locator": "Section 496",
+      "question": [
+        "What did the auditor say about consistency between the narrative and accounts?",
+        "查核人員對敘述與財報的一致性如何表達意見？"
+      ],
+      "limit": "Opinions based on work during the audit. They do not establish separate assurance over every non-financial metric.",
+      "checks": [
+        {
+          "id": "consistency",
+          "locator": "s.496(1)(a)(i)",
+          "question": [
+            "Does the auditor state an opinion on consistency of the relevant reports with the annual accounts?",
+            "查核人員是否就相關報告與年度財報的一致性表達意見？"
+          ],
+          "need": [
+            "Locate the applicable strategic and directors’ report discussion for this year.",
+            "找出本年度策略報告與董事報告的相關說明。"
+          ]
+        },
+        {
+          "id": "misstatements",
+          "locator": "s.496(1)(b)–(c)",
+          "question": [
+            "Does the auditor report whether material misstatements were identified and, if applicable, their nature?",
+            "查核人員是否說明有無發現重大不實表達，並於適用時指出其性質？"
+          ],
+          "need": [
+            "Retain the exact conclusion and any described misstatements.",
+            "保留結論原文及所述不實表達事項。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-ca-495",
+      "name": "Companies Act 2006 §495",
+      "title": "Identity and scope of the statutory audit",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2006 c. 46 · provision observed 14 Dec 2026",
+      "domain": "assurance-ethics",
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/495",
+      "locator": "Section 495",
+      "question": [
+        "Does this audit report address the exact accounts in the packet?",
+        "這份查核報告所涵蓋的是否正是文件包內的財報？"
+      ],
+      "limit": "Match report identity and scope separately from opinion wording, modifications and any rights of reliance.",
+      "checks": [
+        {
+          "id": "identity",
+          "locator": "s.495(2)(a)–(b)",
+          "question": [
+            "Does the report identify the company, accounts and period under audit?",
+            "查核報告是否載明受查公司、財報與期間？"
+          ],
+          "need": [
+            "Compare the entity and period with the accounts being assessed.",
+            "將主體及期間與受評財報比對。"
+          ]
+        },
+        {
+          "id": "framework",
+          "locator": "s.495(2)(c)–(d)",
+          "question": [
+            "Are the financial reporting framework and audit scope described?",
+            "是否說明財務報導架構與查核範圍？"
+          ],
+          "need": [
+            "Identify the stated framework, scope and auditing standards.",
+            "找出所述報導架構、範圍與查核準則。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-gdpr-44a",
+      "name": "UK GDPR Art. 44A",
+      "title": "International data transfer conditions and restrictions",
+      "issuer": "UK legislation",
+      "kind": "law",
+      "region": "UK",
+      "edition": "UK GDPR, assimilated Regulation 2016/679 · provision observed 14 Dec 2026",
+      "domain": "privacy-data",
+      "url": "https://www.legislation.gov.uk/eur/2016/679/article/44A",
+      "locator": "Art. 44A",
+      "question": [
+        "Which route supports a transfer to an overseas service provider?",
+        "跨境傳輸給境外服務商有何依據？"
+      ],
+      "limit": "UK regime. Check UK territorial reach and transfer classification. Article 44A is distinct from EU GDPR Article 44. Other processing requirements remain.",
+      "checks": [
+        {
+          "id": "route",
+          "locator": "Art. 44A(1)–(2)",
+          "question": [
+            "Does the transfer have an applicable approval in force, appropriate safeguards or a specific derogation?",
+            "傳輸是否有適用且有效的核准規定、適當保障或特定例外？"
+          ],
+          "need": [
+            "Match recipient, destination, data, purpose and date to the selected legal route.",
+            "將接收者、目的地、資料、目的及日期對應所選法律依據。"
+          ]
+        },
+        {
+          "id": "restrictions",
+          "locator": "Art. 44A(3)",
+          "question": [
+            "For a safeguards or derogation route, have applicable Article 49A restrictions been respected?",
+            "採保障或例外途徑時，是否遵守第 49A 條下適用的限制？"
+          ],
+          "need": [
+            "Review restrictions in force at the transfer date against the proposed transfer.",
+            "核對傳輸當日有效限制與擬議傳輸內容。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-gdpr-46",
+      "name": "UK GDPR Art. 46",
+      "title": "International data transfer safeguards and protection test",
+      "issuer": "UK legislation",
+      "kind": "law",
+      "region": "UK",
+      "edition": "UK GDPR, assimilated Regulation 2016/679 · provision observed 14 Dec 2026",
+      "domain": "privacy-data",
+      "url": "https://www.legislation.gov.uk/eur/2016/679/article/46",
+      "locator": "Art. 46",
+      "question": [
+        "Do the transfer safeguards meet the UK data protection test?",
+        "傳輸保障是否符合英國資料保護測試？"
+      ],
+      "limit": "UK regime. Paragraph 1A(a) route. Consider the specific instrument, any required authorisation, transfer circumstances and transitional rules. Public-body instruments may differ.",
+      "checks": [
+        {
+          "id": "instrument",
+          "locator": "Art. 46(1A)(a)(i)",
+          "question": [
+            "Do the identified safeguards apply to this transfer?",
+            "所列保障是否涵蓋該次傳輸？"
+          ],
+          "need": [
+            "Reconcile the instrument and annexes with the parties and data flows.",
+            "核對文件、附件、當事人及資料流向。"
+          ]
+        },
+        {
+          "id": "protection",
+          "locator": "Art. 46(1A)(a)(ii), (6)–(7)",
+          "question": [
+            "Does a reasonable and proportionate assessment support protection after transfer that is not materially lower than the UK baseline?",
+            "合理且合乎比例的評估是否支持傳輸後保護水準未實質低於英國基準？"
+          ],
+          "need": [
+            "Review the comparison, safeguards and relevant circumstances for this transfer type.",
+            "檢視此類傳輸的比較、保障及相關情況。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-eccta-parent",
+      "name": "Economic Crime and Corporate Transparency Act 2023 s.202",
+      "title": "Failure to prevent fraud · group size for parent undertakings",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2023 c. 56 · provision observed 14 Dec 2026",
+      "domain": "payments-financial-crime",
+      "url": "https://www.legislation.gov.uk/ukpga/2023/56/section/202",
+      "locator": "s.202",
+      "question": [
+        "Which group figures apply to the parent’s failure-to-prevent-fraud size test?",
+        "防範詐欺責任的母公司規模測試應採哪些集團數據？"
+      ],
+      "limit": "Parent undertaking branch. Review group composition, financial year, net and gross thresholds, and statutory aggregation rules. Size alone cannot establish liability.",
+      "checks": [
+        {
+          "id": "aggregate",
+          "locator": "s.202(1)–(3)",
+          "question": [
+            "Was the two-of-three test assessed for the preceding year using the correct group aggregates?",
+            "是否採正確的前一年度集團彙總數據，評估三項中至少兩項達標的條件？"
+          ],
+          "need": [
+            "Reconcile group members, turnover, balance sheet totals, adjustments and employees.",
+            "勾稽集團成員、營業額、資產負債表總額、調整及員工人數。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-procurement-71",
+      "name": "Procurement Act 2023 s.71",
+      "title": "Public contracts · performance assessment and disclosure",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2023 c. 54 · provision observed 14 Dec 2026",
+      "domain": "contracts-ip-competition",
+      "url": "https://www.legislation.gov.uk/ukpga/2023/54/section/71",
+      "locator": "s.71",
+      "question": [
+        "When will the authority publish supplier performance?",
+        "機關何時公布供應商履約表現？"
+      ],
+      "limit": "Confirm territory, procurement start, transitional regime and exclusions. Section 52(1) indicator branch only. Breach and poor-performance events have separate rules.",
+      "checks": [
+        {
+          "id": "assess",
+          "locator": "s.71(1)–(2)(a)",
+          "question": [
+            "Did the authority assess performance against the indicators at least once every twelve months and on termination?",
+            "機關是否至少每十二個月一次並於合約終止時依指標評估履約表現？"
+          ],
+          "need": [
+            "Trace dated assessments through the contract lifecycle and termination.",
+            "追溯合約期間及終止時的評估日期。"
+          ]
+        },
+        {
+          "id": "publish",
+          "locator": "s.71(2)(b)",
+          "question": [
+            "Did the authority publish the required information about each assessment?",
+            "機關是否就各次評估公布必要資訊？"
+          ],
+          "need": [
+            "Compare applicable publication rules under section 95 with the notice.",
+            "比對第九十五條下適用的公布規定及公告。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-procurement-57",
+      "name": "Procurement Act 2023 s.57",
+      "title": "Public contracts · mandatory and discretionary supplier exclusions",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2023 c. 54 · provision observed 14 Dec 2026",
+      "domain": "contracts-ip-competition",
+      "url": "https://www.legislation.gov.uk/ukpga/2023/54/section/57",
+      "locator": "s.57",
+      "question": [
+        "Is a supplier excluded or subject to discretionary exclusion?",
+        "供應商屬於強制排除或可裁量排除的情形？"
+      ],
+      "limit": "Confirm territory, procurement start, transitional regime and exclusions. Check the applicable grounds and statutory associated-person definition. Distinguish the list route from a fresh finding. A negative headline alone cannot settle status.",
+      "checks": [
+        {
+          "id": "ground",
+          "locator": "s.57(1)–(2)",
+          "question": [
+            "Has the authority distinguished mandatory and discretionary grounds for the supplier and associated persons?",
+            "機關是否針對供應商及相關人區分強制與裁量排除事由？"
+          ],
+          "need": [
+            "Trace identity, grounds, relevant debarment entries and any recurrence assessment.",
+            "追溯身分、事由、相關停權名單紀錄及再發評估。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uk-procurement-58",
+      "name": "Procurement Act 2023 s.58",
+      "title": "Public contracts · supplier remediation and opportunity to respond",
+      "issuer": "UK Parliament",
+      "kind": "law",
+      "region": "UK",
+      "edition": "2023 c. 54 · provision observed 14 Dec 2026",
+      "domain": "contracts-ip-competition",
+      "url": "https://www.legislation.gov.uk/ukpga/2023/54/section/58",
+      "locator": "s.58",
+      "question": [
+        "What evidence of corrective action could the public buyer consider?",
+        "公部門買方可考量哪些改正佐證？"
+      ],
+      "limit": "Confirm territory, procurement start, transitional regime and exclusions. Distinguish the opportunity to respond from optional factors when assessing recurrence. Remediation does not guarantee admission.",
+      "checks": [
+        {
+          "id": "representations",
+          "locator": "s.58(2)",
+          "question": [
+            "Before a determination under section 57(1)(a) or (2)(a), did the authority allow a reasonable opportunity for representations and evidence?",
+            "依第五十七條第一項或第二項 a 款認定前，機關是否給予供應商合理機會陳述並提出佐證？"
+          ],
+          "need": [
+            "Compare the invitation, response window, evidence submitted and determination date.",
+            "比對邀請、回應期限、提交佐證及認定日。"
+          ]
+        },
+        {
+          "id": "remediation",
+          "locator": "s.58(1)(a)–(c)",
+          "question": [
+            "Does the submission distinguish actions already taken from commitments to prevent recurrence?",
+            "提交資料是否區分已採取的措施與防止再發的承諾？"
+          ],
+          "need": [
+            "Compare completed changes, future commitments and offered verification access.",
+            "比對已完成變更、未來承諾及提供的查證管道。"
+          ]
+        }
+      ]
+    }
+  ]
+}

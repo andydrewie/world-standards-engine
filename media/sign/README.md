@@ -4,7 +4,7 @@
 
 **預算為何能核准？** 一個字母、四天落差，讓這條產線的預算從暫緩到簽准，經過五次審查。看看哪份佐證改變了結果，哪些判斷依然成立。
 
-[▶ English](https://andydrewie.github.io/world-standards-engine/before/) · [▶ 國語版](https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant) · [Two-page brief · 雙語決策摘要](paper/decision.pdf) · [Production ZIP](https://andydrewie.github.io/world-standards-engine/before/sign.zip)
+[▶ English](https://andydrewie.github.io/world-standards-engine/before/twin-pinions.html) · [▶ 國語版](https://andydrewie.github.io/world-standards-engine/before/twin-pinions.html?lang=zh-Hant) · [Two-page brief · 雙語決策摘要](paper/decision.pdf) · [Production ZIP](https://andydrewie.github.io/world-standards-engine/before/sign.zip)
 
 ## Download the film · 下載影片
 
@@ -85,9 +85,9 @@ The [earlier shuttered](with-shutters.json) and [open-rail](open-rail.json) rece
 
 Stock Kokoro voices use [am_michael](../before/records/RIGHTS.md) and [zf_019](https://huggingface.co/onnx-community/Kokoro-82M-v1.1-zh-ONNX/blob/6cc0f0d2ebe369a68b0df87c2b65c1af8c0ac3e3/voices/zf_019.bin). No voice cloning or model weights are included. [English takes](read_en.py) and [placement](place_en.py) use the same v1 model files as the original. [Mandarin takes](read_cmn.py) use the [timed phonemes](read.json) and [pinned model](../mandarin/README.md#narration-sources) with the new female preset. A fresh synthesis can vary at the sample level. The production build uses the retained voice stem to preserve the performance. Rights and attribution for the fonts, terrain, prior effects and source material follow the original records. No general project license is granted by the film package.
 
-## Publish and check
+## Rebuild the base film package
 
-From a checkout of the exact source commit, provide the Pages tree at [4905f3f8](https://github.com/andydrewie/world-standards-engine/tree/4905f3f871513f091c53ccf5a96badf6bf586e03), the verified releases and a new output path. Use Python 3.12 with the project dependencies, Playwright and H.264-capable Chromium. The [brief builder](paper/build.py) also uses Chromium.
+For the responsive release use [the distribution instructions](#reproduce-the-distribution). To rebuild its base from [the exact film source](https://github.com/andydrewie/world-standards-engine/tree/eb497a27b4edc0108349d9a050f9534b6ab40fb4), check out that commit and provide the Pages tree at [4905f3f8](https://github.com/andydrewie/world-standards-engine/tree/4905f3f871513f091c53ccf5a96badf6bf586e03), the verified releases and a new output path. Use Python 3.12 with the project dependencies, Playwright and H.264-capable Chromium. The [brief builder](paper/build.py) also uses Chromium.
 
 ~~~sh
 python media/sign/stage.py /path/to/previous-pages /path/to/releases /tmp/line07-site "$(git rev-parse HEAD)"
@@ -99,21 +99,36 @@ The [site manifest](https://andydrewie.github.io/world-standards-engine/site-man
 
 [Earlier English cut](../before/README.md) · [前一版國語配音](../mandarin/README.md) · [One Change](https://andydrewie.github.io/world-standards-engine/film/)
 
-[l]: https://andydrewie.github.io/world-standards-engine/before/landscape.mp4
-[le]: https://andydrewie.github.io/world-standards-engine/before/landscape-en.mp4
-[lz]: https://andydrewie.github.io/world-standards-engine/before/landscape-zh-Hant.mp4
-[lc]: https://andydrewie.github.io/world-standards-engine/before/landscape-cmn.mp4
-[lt]: https://andydrewie.github.io/world-standards-engine/before/landscape-cmn-zh-Hant.mp4
-[p]: https://andydrewie.github.io/world-standards-engine/before/portrait.mp4
-[pe]: https://andydrewie.github.io/world-standards-engine/before/portrait-en.mp4
-[pz]: https://andydrewie.github.io/world-standards-engine/before/portrait-zh-Hant.mp4
-[pc]: https://andydrewie.github.io/world-standards-engine/before/portrait-cmn.mp4
-[pt]: https://andydrewie.github.io/world-standards-engine/before/portrait-cmn-zh-Hant.mp4
+[l]: https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/landscape.mp4
+[le]: https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/landscape-en.mp4
+[lz]: https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/landscape-zh-Hant.mp4
+[lc]: https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/landscape-cmn.mp4
+[lt]: https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/landscape-cmn-zh-Hant.mp4
+[p]: https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/portrait.mp4
+[pe]: https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/portrait-en.mp4
+[pz]: https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/portrait-zh-Hant.mp4
+[pc]: https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/portrait-cmn.mp4
+[pt]: https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/portrait-cmn-zh-Hant.mp4
 
 ## GitHub playback
 
-The linked poster opens a landscape MP4 directly, as in [Lean U.S. Law](https://github.com/lexifina/lean-us-law/blob/07d1dc154aefdea4e156a0fdb794ed8ac71d43cc/README.md#L122-L124). GitHub removed a native HTML video and its nested fallback in a rendered branch test. The standalone picture defaults to landscape. Compact upright touch screens can request the portrait illustration. The links beneath it give an explicit choice of format.
+A GitHub branch test stripped the inline video element. [Lean U.S. Law](https://github.com/lexifina/lean-us-law/blob/07d1dc154aefdea4e156a0fdb794ed8ac71d43cc/README.md#L122-L124) uses a linked poster. Here the poster and the [player](https://andydrewie.github.io/world-standards-engine/before/twin-pinions.html) share a media query. An upright touch phone up to 560 CSS pixels wide gets the vertical film. A rotated phone or a desktop gets landscape. A manual choice takes priority. Browser autoplay policy may require a tap.
 
-On 14 December 2026, Pages returned intermittent empty responses for both captioned landscape assets, including an HTTP 200 with zero bytes and HTTP 416 on range requests. The four streaming links were fully decoded as H.264 and AAC, 59.4 seconds each. Both landscape cuts were 1920 × 1080 and both phone cuts were 1080 × 1920. The downloaded Git blobs matched [the last successful Pages tree](https://github.com/andydrewie/world-standards-engine/tree/4905f3f871513f091c53ccf5a96badf6bf586e03/before). English uses the clean landscape cut.
+The four captioned shares and six other exports come from [Twin Pinions at `2f3acec92609`](https://github.com/andydrewie/world-standards-engine/tree/2f3acec92609f35d71dc8c80beb7361215cf70f0/before). [The public site](https://github.com/andydrewie/world-standards-engine/tree/2d65dc410e541d74857f6fac22e52e73d260e37d) uses that immutable media commit. Its [manifest](https://andydrewie.github.io/world-standards-engine/site-manifest.json) identifies the media and the underlying production source separately. All ten videos and six subtitle files matched [the original export digests](dist.json) on both distribution and Pages on 14 December 2026. The [mobile and desktop checks](verify_playback.py) exercise playback, language, rotation, the lift and the signature.
 
-Both READMEs also offer separate captioned landscape downloads. These use GitHub raw files from [the later signed distribution](https://github.com/andydrewie/world-standards-engine/tree/7adc9ea6cf35372f9f341c2193c3b9c82fa82bac/before), independently verified against Git blobs \`c98aa1cf75185cf98d4d4c86757c96f58d1a9c71\` (English) and \`bfa3f3b19947ec54a534c59c0f91aaf8e9d68382\` (Mandarin). That Pages deployment failed. The current Twin Pinions sources have their own export hashes. Do not infer the cut from the title alone. A fresh deployment needs public media byte checks as well as a successful build.
+Two earlier Pages deployments timed out. The old links could return an older cut or an empty response. Treat a wrong digest as a failed release even when playback starts. The dedicated player accepts a recovery copy only after checking the complete digest.
+
+### Reproduce the distribution
+
+Use a clean, unmodified checkout of the distribution as input. The following checks download the public assets twice. Browser verification requires Playwright and Chromium.
+
+~~~sh
+git worktree add --detach ../wse-film-input 2f3acec92609f35d71dc8c80beb7361215cf70f0
+python media/sign/stage_playback.py ../wse-film-input ../wse-playback
+python media/sign/check_readmes.py
+python media/sign/distribution.py
+python media/sign/distribution.py --pages
+python media/sign/verify_playback.py --shots /tmp/wse-film-check
+~~~
+
+Compare the generated artifact ID with `857bc73ab129292119a6fab63193f71ac6db52eab96f0b637427f97296d7ab04`. For the underlying render, see [Make the film](#make-the-film).

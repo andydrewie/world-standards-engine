@@ -1,0 +1,209 @@
+{
+  "schema": "wse-source-review/1",
+  "context": {
+    "proposal": "Simulation · Outsource Cedar firmware packaging to the South plant under order Cedar",
+    "entity": "example:CedarPackaging",
+    "site": "South plant",
+    "period": "December 2026",
+    "actionDate": "2026-12-14"
+  },
+  "sources": [
+    {
+      "id": "digital-slsa-provenance",
+      "edition": "1.2",
+      "sha256": "27a67f770857d797de6ce72bfe52583712d4a0e59013e868fce3ab6081a46373"
+    },
+    {
+      "id": "iaf-certsearch-scope",
+      "edition": "Guide observed 2026-12-14",
+      "sha256": "b20830bb82bb74d93f9d10c7fdc2b8ba4b14a78c0d9d03a6b75e9904a91b3924"
+    },
+    {
+      "id": "iaf-certsearch-status",
+      "edition": "Guide observed 2026-12-14",
+      "sha256": "b7540c26bd2dd09b140140ab028ae99cae30a4a2540ef943026c985c1110397c"
+    }
+  ],
+  "records": [
+    {
+      "key": "iaf-certsearch-scope.holder",
+      "lane": "scope",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Simulation · Cedar order §2 · Contracting entity must hold certificate CEDAR-ISMS.",
+      "reviewer": "Simulated procurement reviewer",
+      "entity": "example:CedarPackaging",
+      "site": "South plant",
+      "period": "December 2026",
+      "scope": "67b0aad1f70dee92890be165216bbca2529db92650c823343deda854ed951ac0"
+    },
+    {
+      "key": "iaf-certsearch-scope.edition",
+      "lane": "scope",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Simulation · Cedar order §2 · Buyer requires ISO/IEC 27001:2022.",
+      "reviewer": "Simulated procurement reviewer",
+      "entity": "example:CedarPackaging",
+      "site": "South plant",
+      "period": "December 2026",
+      "scope": "554ba57f148b10478857ef4e6578a6615fc129af870d9365b6eb346f4313f04d"
+    },
+    {
+      "key": "iaf-certsearch-scope.site",
+      "lane": "scope",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Simulation · Cedar order §2 · Certificate CEDAR-ISMS must cover the South plant.",
+      "reviewer": "Simulated procurement reviewer",
+      "entity": "example:CedarPackaging",
+      "site": "South plant",
+      "period": "December 2026",
+      "scope": "7f9c4209f2ea4ce4c41a211d03ec8a1902c68a467d2706ed1062af245294c7b6"
+    },
+    {
+      "key": "iaf-certsearch-scope.service",
+      "lane": "scope",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Simulation · Cedar order §2 · Require scope and exclusions for firmware packaging at the South plant.",
+      "reviewer": "Simulated procurement reviewer",
+      "entity": "example:CedarPackaging",
+      "site": "South plant",
+      "period": "December 2026",
+      "scope": "41da31848e127060e61d7dd2c533d59f24a2ba447adf9cfb0f9bb35e4247620c"
+    },
+    {
+      "key": "iaf-certsearch-scope.accreditation",
+      "lane": "scope",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Simulation · Cedar order §2 · Confirm accreditation of the issuing body for this scheme.",
+      "reviewer": "Simulated procurement reviewer",
+      "entity": "example:CedarPackaging",
+      "site": "South plant",
+      "period": "December 2026",
+      "scope": "964a729a20804efac7cd5c90d595085f2de6f23915e148e74b3baea7575c85bd"
+    },
+    {
+      "key": "iaf-certsearch-status.status",
+      "lane": "scope",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Simulation · Cedar order §2 · Check certificate status on 14 Dec 2026.",
+      "reviewer": "Simulated procurement reviewer",
+      "entity": "example:CedarPackaging",
+      "site": "South plant",
+      "period": "December 2026",
+      "scope": "5056cdec2d686804f7575cb8e885b52d01545ed125fca4fa0645a32008307862"
+    },
+    {
+      "key": "iaf-certsearch-status.continuity",
+      "lane": "scope",
+      "state": "no",
+      "recorded": "2026-12-14",
+      "ref": "Simulation · Cedar order §2 · This preliminary review asks only about status on 14 Dec 2026.",
+      "reviewer": "Simulated procurement reviewer",
+      "entity": "example:CedarPackaging",
+      "site": "South plant",
+      "period": "December 2026",
+      "scope": "32b0c5cfed39021beffa59815116d02d1d9d5cd22e1267957e36456f7421ad6d"
+    },
+    {
+      "key": "digital-slsa-provenance.builder",
+      "lane": "scope",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Simulation · Cedar release policy §3 · Require build provenance naming the designated builder cedar-prod.",
+      "reviewer": "Simulated procurement reviewer",
+      "entity": "example:CedarPackaging",
+      "site": "South plant",
+      "period": "December 2026",
+      "scope": "c32fd0e496c914952bfc65a0a66ea0c384fbd531bb527689edbe1887717299ac"
+    },
+    {
+      "key": "iaf-certsearch-scope.holder",
+      "lane": "evidence",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Simulation · CEDAR-ISMS cover · Holder ID example:CedarPackaging matches the contracting entity.",
+      "reviewer": "Simulated procurement reviewer",
+      "entity": "example:CedarPackaging",
+      "site": "South plant",
+      "period": "December 2026",
+      "scope": "dad2ea2b276d148832392a25e21a10e0e0d9a481d0223788665a7a17cf6a35a2"
+    },
+    {
+      "key": "iaf-certsearch-scope.edition",
+      "lane": "evidence",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Simulation · CEDAR-ISMS cover · ISO/IEC 27001:2022.",
+      "reviewer": "Simulated procurement reviewer",
+      "entity": "example:CedarPackaging",
+      "site": "South plant",
+      "period": "December 2026",
+      "scope": "6d07b0cdffffecb23ed01dbb0178aa6fd3d61afe262a5b57fc02bf4bf924ee81"
+    },
+    {
+      "key": "iaf-certsearch-scope.accreditation",
+      "lane": "evidence",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Simulation · Issuer accreditation schedule, ISMS row · CEDAR-ISMS issuer covered for this scheme on 14 Dec 2026.",
+      "reviewer": "Simulated procurement reviewer",
+      "entity": "example:CedarPackaging",
+      "site": "South plant",
+      "period": "December 2026",
+      "scope": "63b918fd59e43de8ace949f1246ae21f6720bc6518654f4d8ab4ee08b334fdaa"
+    },
+    {
+      "key": "iaf-certsearch-status.status",
+      "lane": "evidence",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Simulation · Issuer register, CEDAR-ISMS · Active on 14 Dec 2026, checked that day.",
+      "reviewer": "Simulated procurement reviewer",
+      "entity": "example:CedarPackaging",
+      "site": "South plant",
+      "period": "December 2026",
+      "scope": "f655d3bc705908b950498d4c8ba0b859275ec9b2e5dc6383200aefed40ca7144"
+    },
+    {
+      "key": "iaf-certsearch-scope.site",
+      "lane": "evidence",
+      "state": "yes",
+      "recorded": "2026-12-14",
+      "ref": "Simulation · CEDAR-ISMS site annex, North plant entry · North plant covered on 14 Dec 2026.",
+      "reviewer": "Simulated procurement reviewer",
+      "entity": "example:CedarPackaging",
+      "site": "North plant",
+      "period": "December 2026",
+      "scope": "39b150ddb0a0d8ab8e244d92055c59205f2eae9a76ba243714c949eedc19cb7f"
+    },
+    {
+      "key": "iaf-certsearch-scope.site",
+      "lane": "evidence",
+      "state": "yes",
+      "recorded": "2026-12-15",
+      "ref": "Simulation · CEDAR-ISMS site supplement S · South plant listed as of 14 Dec 2026.",
+      "reviewer": "Simulated procurement reviewer",
+      "entity": "example:CedarPackaging",
+      "site": "South plant",
+      "period": "December 2026",
+      "scope": "39b150ddb0a0d8ab8e244d92055c59205f2eae9a76ba243714c949eedc19cb7f"
+    },
+    {
+      "key": "iaf-certsearch-scope.site",
+      "lane": "evidence",
+      "state": "withdrawn",
+      "recorded": "2026-12-16",
+      "ref": "Simulation · Issuer notice · Withdrawal of site supplement S for CEDAR-ISMS only. No change to certificate status.",
+      "reviewer": "Simulated procurement reviewer",
+      "entity": "example:CedarPackaging",
+      "site": "South plant",
+      "period": "December 2026",
+      "scope": "39b150ddb0a0d8ab8e244d92055c59205f2eae9a76ba243714c949eedc19cb7f"
+    }
+  ]
+}

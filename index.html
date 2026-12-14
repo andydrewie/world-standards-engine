@@ -6,9 +6,9 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: 'self'; media-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
 <link rel="icon" href="data:,">
-<title>What are you really signing? · World Standards Engine</title>
-<meta name="description" content="Check a proposal against its rules and evidence. Catch a compliance gap before you commit. Keep a record you can audit.">
-<meta property="og:title" content="What are you really signing? · World Standards Engine">
+<title>Does approval still apply? · World Standards Engine</title>
+<meta name="description" content="Review a supplier change with World Standards Engine. Compare three buyer responses to see which requirements still hold and who should act next.">
+<meta property="og:title" content="Does approval still apply? · World Standards Engine">
 <meta property="og:image" content="https://andydrewie.github.io/world-standards-engine/before/landscape.jpg">
 <style>:root {
   --ink:#122f2a; --pine:#103d36; --paper:#fbfaf5; --chalk:#f2f3eb; --mint:#d9f0e4;
@@ -346,11 +346,11 @@ p.next {margin-top:15px}
     gap:clamp(1.2rem,5vw,5rem);padding-block:clamp(1.5rem,3.5vh,3rem)
   }
   #sign-title { color:var(--headline);font-size:clamp(3.7rem,7.3vw,6.1rem);font-weight:400;
-    letter-spacing:-.055em;line-height:.9;margin:0;max-width:none;text-wrap:initial }
+    letter-spacing:-.05em;line-height:1.04;margin:0;max-width:none;text-wrap:initial }
   #sign-title > span,#bridge h2 span { display:block }
   #sign-title em { font-weight:400;color:var(--accent) }
   .invitation p,#bridge p { font-size:clamp(1.05rem,1.48vw,1.26rem);line-height:1.45;letter-spacing:-.016em;text-wrap:pretty }
-  :lang(zh-Hant) #sign-title { font-size:clamp(3.2rem,5.9vw,5rem);letter-spacing:-.03em;line-height:1.13;word-spacing:-.25em }
+  :lang(zh-Hant) #sign-title { font-size:clamp(2.35rem,5.1vw,4.25rem);letter-spacing:-.03em;line-height:1.13;word-spacing:-.25em }
   :lang(zh-Hant) #sign-title em { font-style:normal }
   :lang(zh-Hant) .invitation p,:lang(zh-Hant) #bridge p { letter-spacing:.02em;line-height:1.68 }
   #try-brief { display:inline-flex;align-items:center;gap:.65rem;min-height:44px;color:var(--ink);
@@ -404,10 +404,10 @@ p.next {margin-top:15px}
 @media screen and (max-width:740px) {
   .invitation,#bridge { grid-template-columns:1fr;gap:.9rem }
   .invitation { padding:1.25rem 0 .7rem }
-  #sign-title { font-size:clamp(3rem,13vw,4.3rem);line-height:.95;max-width:none }
+  #sign-title { font-size:clamp(2.6rem,13vw,4.3rem);line-height:1.04;max-width:none }
   .invitation p { font-size:1.03rem;line-height:1.4 }
   :lang(zh-Hant) .invitation p { font-size:1rem;line-height:1.57 }
-  :lang(zh-Hant) #sign-title { font-size:clamp(2.4rem,10.6vw,3rem) }
+  :lang(zh-Hant) #sign-title { font-size:clamp(2.1rem,10.6vw,3rem) }
   #nav { min-height:60px;padding:6px 0 }
   #nav .row { gap:.95rem }
   #nav .row > :is(button,a) { font-size:.85rem }
@@ -473,10 +473,10 @@ p.next {margin-top:15px}
 <main class="frame">
 <section id="opening" aria-labelledby="sign-title">
   <div class="invitation">
-    <h1 id="sign-title"><span data-zh="你簽下的，">What are you</span> <span><em data-zh="究竟">really</em> <span data-zh="是什麼？">signing?</span></span></h1>
+    <h1 id="sign-title"><span data-zh="換了材料，">Does approval</span> <span><em data-zh="原核准">still</em> <span data-zh="還有效嗎？">apply?</span></span></h1>
     <div>
-      <p data-zh="World Standards Engine 依據規定與佐證核對提案。在承諾之前找出合規缺口，留下可供稽核的決策紀錄。">World Standards Engine checks a proposal against the rules and evidence behind it. Catch a compliance gap before you commit. Keep a record you can audit.</p>
-      <a href="#executive" id="try-brief"><span data-zh="試看決策摘要">Try the decision brief</span> <span aria-hidden="true">↓</span></a>
+      <p data-zh="供應商的新材料通過了測試，買方核准的卻是舊規格。用 World Standards Engine 查明哪些條件仍然成立，換料前還需要誰同意。">Your supplier’s new material passed testing. The buyer signed off on the old one. World Standards Engine shows what still holds and whose consent you need before switching.</p>
+      <a href="#executive" id="try-brief"><span data-zh="查看訂單範例">Review the sample order</span> <span aria-hidden="true">↓</span></a>
     </div>
   </div>
   <figure id="feature">
@@ -502,8 +502,8 @@ p.next {margin-top:15px}
     <noscript><a href="https://andydrewie.github.io/world-standards-engine/before/">Play film →</a> · <a lang="zh-Hant" href="https://andydrewie.github.io/world-standards-engine/before/?lang=zh-Hant">國語版 →</a></noscript>
   </figure>
   <div id="bridge">
-    <h2><span data-zh="合規有憑據，">Compliance you can trace.</span> <span data-zh="決策有底氣。">Decisions you can defend.</span></h2>
-    <p data-zh="換一張訂單試試看。買方只核准過舊版本，和明確拒絕新版本，處理方式有何不同？切換買方的回覆，查看決策依據、負責人及下一步。">Try it on a supply order. What changes if the buyer refuses a substitution instead of leaving it unanswered? Switch the reply to see who needs to act and why.</p>
+    <h2><span data-zh="買方回覆不同，">The buyer’s reply</span> <span data-zh="下一步就不同。">changes the next step.</span></h2>
+    <p data-zh="同一筆訂單，試著切換「僅舊核准」、「拒絕變更」和「書面同意」。看誰該跟進、還缺哪份佐證，以及何時可以送審。">Keep the order fixed. Switch between the original approval, a refusal and written consent. See who should follow up, what evidence is missing and when the change can go to a reviewer.</p>
   </div>
 </section>
 
@@ -672,7 +672,7 @@ const landing = (() => {
 function shell() {
   landing();
   document.documentElement.lang=t("en","zh-Hant");
-  document.title=t("What are you really signing?","你簽下的，究竟是什麼？")+" · World Standards Engine";
+  document.title=t("Does approval still apply?","換了材料，原核准還有效嗎？")+" · World Standards Engine";
   $("#skip").textContent=t("Skip to decision","跳到決策結果");
   $("#nav").innerHTML=`<span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>World Standards Engine</span>
     <div class="row">${local || document.documentElement.dataset.site ?
@@ -893,7 +893,7 @@ function executive(){
     ${example&&["tested","refused","written"].includes(example)?`<div class="switchbar">
       <span>${t("Buyer response","買方回覆")}</span><div role="group" aria-label="${t("Compare consent evidence","比較同意佐證")}">
       ${pick("tested","Old approval","僅舊核准")}${pick("refused","Refused","拒絕變更")}${pick("written","Written consent","書面同意")}</div>
-      <span class="meta">${t("Change the reply. Watch the next action.","切換回覆，看看下一步有何不同。")}</span></div>`:""}
+      <span class="meta">${t("Compare the next steps.","比較下一步。")}</span></div>`:""}
     <div class="brief-grid">
       <section class="call" aria-live="polite" aria-atomic="true">
       <span class="eyebrow">${t("Executive brief","決策摘要")} &nbsp; / &nbsp; ${t("For review only","僅供審查")}</span>

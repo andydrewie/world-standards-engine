@@ -4,7 +4,7 @@
 
 **What evidence would change your decision?** Choose a topic, find the relevant source, then open its evidence checks to see what to collect.<br>**哪一項佐證會改變決策？** 依領域找到相關來源，展開查核項目，查看需要哪些資料。
 
-[Choose a task · 選擇任務](tasks.md) · [Offline browser · 離線瀏覽器](WSE.html) · [Run a review · 執行審查](usage.md) · [Supplier review · 供應商審查](supplier.md) · [Source files · 原始資料](../../catalog/atlas/) · [Source receipts · 來源紀錄](../../research/atlas/)
+[Choose a task · 選擇任務](tasks.md) · [Search · 搜尋](https://andydrewie.github.io/world-standards-engine/standards/) · [Offline · 離線](WSE.html?raw=true) · [Run a review · 執行審查](usage.md) · [Supplier review · 供應商審查](supplier.md) · [Source files · 原始資料](../../catalog/atlas/) · [Source receipts · 來源紀錄](../../research/atlas/)
 
 **Jump to · 快速查找**  [GRI 102](sustainability-environment.md#wse-gri-102) · [IFRS S1](sustainability-environment.md#wse-ifrs-s1) · [IFRS S2](sustainability-environment.md#wse-ifrs-s2) · [IAS 16](financial-accounting.md#wse-ias-16) · [GDPR](privacy-data.md#wse-eu-gdpr) · [EU AI Act](ai-systems.md#wse-eu-ai-act) · [Apple Supplier Code and Standards](sustainability-environment.md#wse-apple-supplier-v5) · [UK GDPR Art. 44A](privacy-data.md#wse-uk-gdpr-44a) · [Procurement Act 2023 s.73](contracts-ip-competition.md#wse-uk-procurement-73) · [NIS2](cybersecurity-ot.md#wse-eu-nis2) · [IAF CertSearch · ISO/IEC 27001](cybersecurity-ot.md#wse-iaf-certsearch-scope) · [Conflict Minerals Regulation](materials-circularity.md#wse-eu-conflict-minerals)
 

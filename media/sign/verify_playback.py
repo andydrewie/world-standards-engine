@@ -3,7 +3,7 @@ import argparse
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from distribution import ENTRY, PIN, ROOT
+from distribution import ENTRY, PIN
 
 
 def test(browser, url, wide, chinese, shots):
@@ -47,6 +47,7 @@ def test(browser, url, wide, chinese, shots):
         page.wait_for_function("document.documentElement.dataset.shape==='landscape'")
         check("landscape", chinese, 53.85)
         page.locator("#switch").click()
+        assert "aspect=portrait" in page.url
         check("portrait", chinese, 53.85)
         page.set_viewport_size(dims)
         check("portrait", chinese, 53.85)

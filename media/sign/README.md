@@ -114,7 +114,7 @@ The [site manifest](https://andydrewie.github.io/world-standards-engine/site-man
 
 A GitHub branch test stripped the inline video element. [Lean U.S. Law](https://github.com/lexifina/lean-us-law/blob/07d1dc154aefdea4e156a0fdb794ed8ac71d43cc/README.md#L122-L124) uses a linked poster. Here the poster and the [player](https://andydrewie.github.io/world-standards-engine/before/twin-pinions.html) share a media query. An upright touch phone up to 560 CSS pixels wide gets the vertical film. A rotated phone or a desktop gets landscape. A manual choice takes priority. Browser autoplay policy may require a tap.
 
-The four captioned shares and six other exports come from [Twin Pinions at `2f3acec92609`](https://github.com/andydrewie/world-standards-engine/tree/2f3acec92609f35d71dc8c80beb7361215cf70f0/before). [The public site](https://github.com/andydrewie/world-standards-engine/tree/2d65dc410e541d74857f6fac22e52e73d260e37d) uses that immutable media commit. Its [manifest](https://andydrewie.github.io/world-standards-engine/site-manifest.json) identifies the media and the underlying production source separately. All ten videos and six subtitle files matched [the original export digests](dist.json) on both distribution and Pages on 14 December 2026. The [mobile and desktop checks](verify_playback.py) exercise playback, language, rotation, the lift and the signature.
+The four captioned shares and six other exports come from [Twin Pinions at `2f3acec92609`](https://github.com/andydrewie/world-standards-engine/tree/2f3acec92609f35d71dc8c80beb7361215cf70f0/before). [The public site](https://github.com/andydrewie/world-standards-engine/tree/c252f1b5c9cba60a3ad8fce6f6ebb291e9d818db) uses that immutable media commit. Its [manifest](https://andydrewie.github.io/world-standards-engine/site-manifest.json) identifies the media and the underlying production source separately. All ten videos and six subtitle files matched [the original export digests](dist.json) on both distribution and Pages on 14 December 2026. The [mobile and desktop checks](verify_playback.py) exercise playback, language, rotation, the lift and the signature.
 
 Two earlier Pages deployments timed out. The old links could return an older cut or an empty response. Treat a wrong digest as a failed release even when playback starts. The dedicated player accepts a recovery copy only after checking the complete digest.
 
@@ -123,7 +123,9 @@ Two earlier Pages deployments timed out. The old links could return an older cut
 Use a clean, unmodified checkout of the distribution as input. The following checks download the public assets twice. Browser verification requires Playwright and Chromium.
 
 ~~~sh
+git fetch --depth=1 origin 2f3acec92609f35d71dc8c80beb7361215cf70f0
 git worktree add --detach ../wse-film-input 2f3acec92609f35d71dc8c80beb7361215cf70f0
+python -m wse.atlas_docs --check
 python media/sign/stage_playback.py ../wse-film-input ../wse-playback
 python media/sign/check_readmes.py
 python media/sign/distribution.py
@@ -131,4 +133,4 @@ python media/sign/distribution.py --pages
 python media/sign/verify_playback.py --shots /tmp/wse-film-check
 ~~~
 
-Compare the generated artifact ID with `857bc73ab129292119a6fab63193f71ac6db52eab96f0b637427f97296d7ab04`. For the underlying render, see [Make the film](#make-the-film).
+Compare the generated artifact ID with `081e033f21c0dbf211faf9de7900c7bb4761da7b8e0a737be63b06b275a92467`. For the underlying render, see [Make the film](#make-the-film).

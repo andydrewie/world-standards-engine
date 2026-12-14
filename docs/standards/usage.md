@@ -66,7 +66,15 @@ Replace the example values with the exact entity identifier, site or defined per
 
 Open the UTF-8 CSV as text columns. Leave the fixed cells and all rows intact. For a row you can judge, fill **State, Recorded, Reviewer, Reference**. Use an ISO date such as `2026-12-14` and include a precise document version and locator in Reference. Unanswered rows stay blank. A scope row asks about applicability. An evidence row asks whether the requested support exists. A negative scope judgment needs an actual rationale. Use `unknown` for insufficient information. `conflict` and `withdrawn` are explicit states. Keep the original packet and completed worksheet.
 
-以 UTF-8 開啟 CSV，各欄設為文字，保留所有列與固定欄位。填寫判定、紀錄日期、審查者及文件版本與定位。無法判定時整列的四個輸入欄留白。適用性與佐證分開填寫。不適用須有明確理由。`yes` 代表肯定，`no` 代表否定，`unknown` 代表無法確認，`conflict` 代表衝突，`withdrawn` 代表撤回。保存原始案件與填妥的表格。
+以 UTF-8 開啟 CSV，各欄設為文字，保留所有列與固定欄位。填寫判定、紀錄日期、審查者及文件版本與定位。未填答時整列的輸入欄留白。適用性與佐證分開填寫。不適用須有明確理由。`yes` 代表肯定，`no` 代表否定，`unknown` 代表無法確認，`conflict` 代表衝突，`withdrawn` 代表撤回。保存原始案件與填妥的表格。
+
+**Which site does the evidence name?** On evidence rows, a blank `EvidenceEntity`, `EvidenceSite` or `EvidencePeriod` means you are recording the judgment for the matching proposal field. Fill in any differing values exactly. If you cannot establish the match, record `unknown`. WSE does not read identity or dates from free text in Reference. Scope rows always refer to the proposal. Prior worksheets retain their original matching-context interpretation. Generate a fresh sheet to record differences.
+
+**佐證指的是哪個場址？** 佐證列的 `EvidenceEntity`、`EvidenceSite` 或 `EvidencePeriod` 留白表示對提案所列的主體、場址或期間作出判定。若不同，請如實填入。無法確認時請填 `unknown`。系統不會從 Reference 自動判讀身分或日期。適用性列一律以提案為準。舊表沿用原先的提案範圍，需要記錄差異時請產生新表。
+
+Use one packet per certificate and version. Include its identifier and revision in `--proposal` and cite them in evidence references. Reviewers must check that the references concern the same candidate. See [the supplier example](supplier.md) for the CLI equivalents.
+
+每張證書、每個版本分開建案。請把證書編號和版本寫入 `--proposal` 及佐證出處。審查人員須確認出處均對應同一張證書。命令列用法見[供應商案例](supplier.md)。
 
 ~~~sh
 ./scripts/review --atlas import-sheet draft.json questions.csv > reviewed.json

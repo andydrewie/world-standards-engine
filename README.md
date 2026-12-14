@@ -2,7 +2,7 @@
 
 **What could stop this order, and who can clear it?** World Standards Engine runs locally. Give it a proposal, the requirements you want to check and the evidence your team has reviewed. Get a decision brief and structured JSON showing what holds, what changed and who needs to act.
 
-[Choose a task](docs/standards/tasks.md) · [Standards](docs/standards/README.md) · [Run locally](#run-the-engine) · [Agent interface](docs/decision-brief-v1.json) · [Sample output](runs/chain/brief.json) · [繁體中文](README.zh-Hant.md)
+[Choose a task](docs/standards/tasks.md) · [Standards](https://andydrewie.github.io/world-standards-engine/standards/) · [Run locally](#run-the-engine) · [Agent interface](docs/decision-brief-v1.json) · [Sample output](runs/chain/brief.json) · [繁體中文](README.zh-Hant.md)
 
 [▶ Before You Say Yes · 59.4 s](https://andydrewie.github.io/world-standards-engine/before/twin-pinions.html) · [Landscape MP4](https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/landscape-en.mp4) · [Portrait MP4](https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/portrait-en.mp4) · [Film notes](media/sign/README.md)
 
@@ -47,7 +47,7 @@ The route illustrates the questions at each handoff. The cited specifications ar
 
 **A valid certificate can cover the wrong factory.** Check the named entity, location and service before relying on the certificate. A software build needs its own evidence. [Run the supplier review](docs/standards/supplier.md) or [compare a withdrawn approval across reporting, privacy and production](docs/standards/usage.md).
 
-[**Browse all 17 domains**](docs/standards/README.md) · [Offline browser](docs/standards/WSE.html) · [Build a review](docs/standards/usage.md) · [Source records](catalog/atlas/) · [Research limits](research/atlas/README.md)
+[**Browse all 17 domains**](docs/standards/README.md) · [Search sources](https://andydrewie.github.io/world-standards-engine/standards/) · [Build a review](docs/standards/usage.md) · [Source records](catalog/atlas/) · [Research limits](research/atlas/README.md)
 
 <!-- atlas-count -->
 **910 entries** across standards, laws, buyer terms, guidance and 18 WSE templates. **281** have **566 evidence questions**. The other **629** are for source lookup. The [decision rule registry](COVERAGE.md) is counted separately.

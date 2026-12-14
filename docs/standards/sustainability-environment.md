@@ -158,7 +158,7 @@ European Parliament and Council of the European Union · Law / 法規 · EU · R
 
 - **From 2024 emissions onward, do the covered records include methane and nitrous oxide alongside carbon dioxide?**<br>自 2024 年排放起，適用紀錄除二氧化碳外是否也包含甲烷及氧化亞氮？<br>Evidence · 佐證 — Monitoring plan and report reconciled by gas and ship.<br>依氣體及船舶核對的監測計畫及報告。<br>`eu-mrv-extension.gases` · Art. 1(4), revised Art. 2(1c)
 
-- **From 2025, are covered general cargo and offshore ships of at least 400 but below 5,000 gross tonnage included?**<br>自 2025 年起，是否納入總噸位達 400 而未滿 5,000 的適用雜貨船及離岸作業船舶？<br>Evidence · 佐證 — Fleet list, vessel type and tonnage certificates, qualifying voyages and port calls.<br>船隊清單、船型與噸位證書、適用航次及靠港紀錄。<br>`eu-mrv-extension.ships` · Art. 1(4), revised Art. 2(1a)
+- **From 2025, does the report include covered general cargo ships of 400 to under 5,000 gross tonnage and covered offshore ships of 400 gross tonnage or more?**<br>自 2025 年起，報告是否納入適用範圍內總噸位達 400 而未滿 5,000 的雜貨船，以及總噸位達 400 以上的離岸作業船舶？<br>Evidence · 佐證 — Check fleet records, ship types, tonnage certificates, qualifying voyages and port calls. Include offshore ships of 5,000 gross tonnage and above in the review.<br>核對船隊清單、船型、噸位證書、適用航次及靠港紀錄。審查時也須納入總噸位達 5,000 以上的離岸作業船舶。<br>`eu-mrv-extension.ships` · Art. 1(4), revised Art. 2(1a)–(1b)
 
 </details>
 

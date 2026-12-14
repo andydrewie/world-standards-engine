@@ -37,7 +37,8 @@ def home(html):
     html = once(html, 'media-src \'self\';', f"media-src 'self' {PIN};")
     html = once(html, '(max-width: 640px) and (orientation: portrait)', PORTRAIT)
     html = once(html, 'film.src = "before/" + edition', f'film.src = "{PIN}" + edition')
-    return html
+    return once(html, '<a id="review-index"', '<a id="standards-index" class="quiet button" '
+                'href="standards/${t("","?lang=zh-Hant")}">${t("Standards","規範")}</a><a id="review-index"')
 
 
 def player(js):
@@ -47,7 +48,7 @@ def player(js):
     js = once(js, 'matchMedia("(max-width:640px)").matches', 'display.matches')
     js = once(js, "else showCut(button.id, page.dataset.audio);",
               "else { manual = true; showCut(button.id, page.dataset.audio); }")
-    js = once(js, 'selectLanguage(chinese);', '''    display.addEventListener("change", () => {
+    js = once(js, 'selectLanguage(chinese);', '''display.addEventListener("change", () => {
     if (!manual) showCut(display.matches ? "portrait" : "landscape", page.dataset.audio);
   });
   selectLanguage(chinese);''')
@@ -103,6 +104,11 @@ def build(base, output, link=False, compact=False):
     def read(name):
         return (base / name).read_text()
 
+    # Ship the same self-contained source finder as the reviewed GitHub download.
+    # Verify regeneration with python -m wse.atlas_docs --check before staging.
+    finder = HERE.parents[1] / "docs/standards/WSE.html"
+    (output / "standards").mkdir(exist_ok=True)
+    put("standards/index.html", finder.read_bytes())
     put("index.html", home(read("index.html")))
     put("before/index.html", film_page(read("before/index.html")))
     put("before/player.js", player(read("before/player.js")))
@@ -111,7 +117,8 @@ def build(base, output, link=False, compact=False):
     release = json.loads(read("before/release.json"))
     player_files = {k[7:]: v for k, v in files.items() if k.startswith("before/") and k != "before/release.json"}
     put("before/release.json", canonical({**release, **refs, "files": player_files}))
-    site = {**raw, **refs, "files": files, "artifactId": digest(canonical(files))}
+    site = {**raw, **refs, "standards": {"source": "docs/standards/WSE.html",
+                                       "sha256": files["standards/index.html"]}, "files": files, "artifactId": digest(canonical(files))}
     (output / "site-manifest.json").write_bytes(canonical(site))
     print(site["artifactId"], len(files), "files")
 

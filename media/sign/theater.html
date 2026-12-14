@@ -135,6 +135,9 @@ $("play").onclick = play;
 $("switch").onclick = () => {
   manual = true;
   shape = shape === "portrait" ? "landscape" : "portrait";
+  const url = new URL(location.href);
+  url.searchParams.set("aspect", shape);
+  history.replaceState(null, "", url);
   show(false);
 };
 $("voice").onclick = event => {

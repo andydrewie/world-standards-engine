@@ -2,7 +2,7 @@
 
 **這張訂單卡在哪裡？誰能處理？** World Standards Engine 在本機執行。提供提案、要核對的要求及團隊審查過的佐證，即可取得決策摘要與 JSON，查明哪些判定仍成立、哪些有變，以及下一步由誰負責。
 
-[選擇任務](docs/standards/tasks.md) · [規範目錄](docs/standards/README.md) · [在本機執行](#在本機執行) · [代理介面](docs/decision-brief-v1.json) · [輸出範例](runs/chain/brief.json) · [English](README.md)
+[選擇任務](docs/standards/tasks.md) · [規範目錄](https://andydrewie.github.io/world-standards-engine/standards/?lang=zh-Hant) · [在本機執行](#在本機執行) · [代理介面](docs/decision-brief-v1.json) · [輸出範例](runs/chain/brief.json) · [English](README.md)
 
 [▶ 在你答應之前 · 國語 59.4 秒](https://andydrewie.github.io/world-standards-engine/before/twin-pinions.html?lang=zh-Hant) · [橫式 MP4](https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/landscape-cmn-zh-Hant.mp4) · [直式 MP4](https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/portrait-cmn-zh-Hant.mp4) · [製作紀錄](media/sign/README.md)
 
@@ -47,7 +47,7 @@
 
 **證書還在效期內，涵蓋的卻可能是另一座工廠。** 先確認法人、場址及服務範圍。軟體建置版本另須佐證。[執行供應商審查](docs/standards/supplier.md)，或[檢視撤回同意如何影響財報、個資與生產判定](docs/standards/usage.md)。
 
-[**瀏覽全部 17 個領域**](docs/standards/README.md) · [離線瀏覽器](docs/standards/WSE.html) · [建立審查](docs/standards/usage.md) · [來源資料](catalog/atlas/) · [研究界線](research/atlas/README.md)
+[**瀏覽全部 17 個領域**](docs/standards/README.md) · [搜尋來源](https://andydrewie.github.io/world-standards-engine/standards/?lang=zh-Hant) · [建立審查](docs/standards/usage.md) · [來源資料](catalog/atlas/) · [研究界線](research/atlas/README.md)
 
 <!-- atlas-count -->
 **910 筆資料**，涵蓋標準、法規、買方條款、指引及 18 份 WSE 範本。其中 **281 筆**附有 **566 項佐證問題**，其餘 **629 筆**供查閱。[決策規則](COVERAGE.md)另行統計。

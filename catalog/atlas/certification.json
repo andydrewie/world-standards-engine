@@ -274,12 +274,12 @@
       "edition": "Published 2025-02-17 · transition from 2025-02-24",
       "domain": "cybersecurity-ot",
       "url": "https://www.gov.uk/government/publications/ppn-014-cyber-essentials-scheme/ppn-014-cyber-essentials-scheme-html",
-      "locator": "Dissemination and scope, Timing, Action and Limitations · paragraphs 3–23",
+      "locator": "Dissemination and scope, Timing, Action and Limitations · paragraphs 3–23 and Annex C, Q10",
       "question": [
         "What cyber evidence does this procurement need before data changes hands?",
         "這項採購在移交資料前需要哪些資安證明？"
       ],
-      "limit": "For selected procurements by in-scope bodies. Confirm commencement rules and contract risk. Equivalent controls can be demonstrated through other means. Product-specific assurance remains separate.",
+      "limit": "For selected procurements by in-scope bodies. Confirm commencement rules and contract risk. Equivalent controls require appropriate evidence. For Plus, a technically competent independent third party must verify equivalence. Product-specific assurance remains separate.",
       "checks": [
         {
           "id": "scope",
@@ -295,14 +295,14 @@
         },
         {
           "id": "handover",
-          "locator": "¶¶14–16",
+          "locator": "¶¶14–16 and Annex C, Q10",
           "question": [
-            "Is the required certification or equivalent control evidence in place before data transfer?",
-            "移交資料前是否已備妥所需證書或等效控制證據？"
+            "By the time data is transferred, is the required certificate or evidence of equivalent controls in place, with the required verification?",
+            "移交資料時，是否已備妥所需證書或等效控制佐證，並完成必要查證？"
           ],
           "need": [
-            "Transfer date and certificate or documented assessment of equivalent measures.",
-            "移交日期及證書，或等效措施的書面評估。"
+            "Check the transfer date and certificate or equivalence assessment. A technically competent independent third party should normally verify equivalence for Cyber Essentials and must always do so for Plus.",
+            "核對移交日期及證書或等效性評估。基本級的等效措施通常應由具技術能力的獨立第三方查證，Plus 級則一律須經此查證。"
           ]
         },
         {
@@ -627,12 +627,12 @@
           "id": "mapping",
           "locator": "Validated Modules · vendor signed letter",
           "question": [
-            "Does the vendor identify the validated module in the offered product?",
-            "供應商是否指明所報產品內經驗證的密碼模組？"
+            "Does the vendor confirm that the identified validated module provides all cryptographic services in the offered solution?",
+            "供應商是否確認所列的已驗證密碼模組提供本方案的全部密碼服務？"
           ],
           "need": [
-            "Signed product-to-module declaration with model, release and validation certificate number.",
-            "具簽章的產品與模組對照聲明，列明型號、版本及驗證證書編號。"
+            "Obtain the signed vendor letter with product model, release and module validation certificate number. Reconcile the services it covers and identify any outside that module.",
+            "取得供應商簽署的聲明，列明產品型號、版本及模組驗證證書編號。核對服務範圍，標出由該模組以外提供的密碼服務。"
           ]
         },
         {

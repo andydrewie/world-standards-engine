@@ -164,7 +164,8 @@ const {snapshot,sources,domains,kinds,tasks} = JSON.parse($("catalog").textConte
 const chosen = new Map(), expanded = new Set(), batch = 30;
 const checks = s => s.checks || [];
 const total = sources.reduce((sum,s) => sum + checks(s).length, 0);
-let lang = 0, shown = batch;
+const query = new URLSearchParams(location.search);
+let lang = query.get("lang") === "zh-Hant" ? 1 : 0, shown = batch;
 const t = (en,zh) => lang ? zh : en;
 function node(tag,text,cls) {
   const el = document.createElement(tag);
@@ -348,5 +349,10 @@ $("close").onclick = () => $("packet").close();
 $("more").onclick = () => render(true);
 $("language").onclick = () => { lang=1-lang; language(); };
 language();
+const initial = query.get("task");
+if (initial && Object.hasOwn(tasks, initial)) {
+  $("task").value = initial;
+  render();
+}
 </script>
 </html>

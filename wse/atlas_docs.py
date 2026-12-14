@@ -168,6 +168,8 @@ def _tasks(sources):
     for key, task in TASKS.items():
         lines.extend(["", f'<a name="task-{key}"></a>', "", f"## {' · '.join(task['label'])}", "",
                       "<br>".join(task["question"]), ""])
+        url = f"https://andydrewie.github.io/world-standards-engine/standards/?task={key}"
+        lines.extend([f"[Explore sources]({url}) · [查找來源]({url}&lang=zh-Hant)", ""])
         for sid in task["ids"]:
             record = sources[sid]
             n = len(record.get("checks", []))
@@ -199,7 +201,7 @@ def _index(data, grouped, catalog_by_id):
         "**What evidence would change your decision?** Choose a topic, find the relevant source, "
         "then open its evidence checks to see what to collect.<br>"
         "**哪一項佐證會改變決策？** 依領域找到相關來源，展開查核項目，查看需要哪些資料。", "",
-        f"[Choose a task · 選擇任務](tasks.md) · [Offline browser · 離線瀏覽器](WSE.html) · {USAGE} · [Supplier review · 供應商審查](supplier.md) · [Source files · 原始資料](../../catalog/atlas/) · {RIGHTS}", "",
+        f"[Choose a task · 選擇任務](tasks.md) · [Search · 搜尋](https://andydrewie.github.io/world-standards-engine/standards/) · [Offline · 離線](WSE.html?raw=true) · {USAGE} · [Supplier review · 供應商審查](supplier.md) · [Source files · 原始資料](../../catalog/atlas/) · {RIGHTS}", "",
         "**Jump to · 快速查找**  " + " · ".join(quick_links), "",
         f"**{total} sources** · {covered} with {checks} evidence checks · {total-covered} reference only<br>"
         f"**{total} 項來源** · {covered} 項共含 {checks} 個佐證查核項目 · {total-covered} 項僅供查閱", "",

@@ -20,6 +20,8 @@ Pick a task. Follow a source to check the edition, limits and evidence to reques
 
 Which tests and buyer approvals cover the revised material?<br>哪些測試與買方同意書涵蓋變更後的材料？
 
+[Explore sources](https://andydrewie.github.io/world-standards-engine/standards/?task=material) · [查找來源](https://andydrewie.github.io/world-standards-engine/standards/?task=material&lang=zh-Hant)
+
 - [Internal policy P08](product-safety-quality.md#wse-wse-supplier-substitution) · 1 question · 1 項查核<br>Which qualification tests have to be repeated for the alternate source?<br>改由替代來源供貨時，哪些資格測試需要重做？
 
 - [Internal policy P04](contracts-ip-competition.md#wse-wse-buyer-consent) · 2 questions · 2 項查核<br>Has the buyer accepted the proposed manufacturing change?<br>買方是否已接受擬議的製造變更？
@@ -48,6 +50,8 @@ Keep only the sources you need for [a new packet](usage.md).<br>建立新案件�
 ## Check a supplier certificate · 核對供應商證書
 
 Does the certificate cover this site and service on the date of the order?<br>訂單日當天，證書是否有效並涵蓋這個場址與服務？
+
+[Explore sources](https://andydrewie.github.io/world-standards-engine/standards/?task=certificate) · [查找來源](https://andydrewie.github.io/world-standards-engine/standards/?task=certificate&lang=zh-Hant)
 
 - [IAF CertSearch · ISO/IEC 27001](cybersecurity-ot.md#wse-iaf-certsearch-scope) · 5 questions · 5 項查核<br>Does the supplier’s ISO/IEC 27001 certificate cover the site and service in this order?<br>供應商的 ISO/IEC 27001 證書是否涵蓋本訂單的廠址與服務？
 
@@ -82,6 +86,8 @@ Keep only the sources you need for [a new packet](usage.md).<br>建立新案件�
 
 Which test results and certificates still cover the new build?<br>哪些測試結果和證書仍涵蓋新版軟體？
 
+[Explore sources](https://andydrewie.github.io/world-standards-engine/standards/?task=software) · [查找來源](https://andydrewie.github.io/world-standards-engine/standards/?task=software&lang=zh-Hant)
+
 - [NIST SP 800-53](cybersecurity-ot.md#wse-digital-nist-800-53) · 2 questions · 2 項查核<br>Which configuration change needs a separate test environment?<br>哪項組態變更須在獨立環境測試？
 
 - [NIST SP 800-218](software-hardware-supply-chain.md#wse-digital-nist-800-218) · 2 questions · 2 項查核<br>How can the buyer trace this release to its component provenance?<br>買方如何追溯此版本的元件來源？
@@ -112,6 +118,8 @@ Keep only the sources you need for [a new packet](usage.md).<br>建立新案件�
 ## Bid for a UK public contract · 投標英國政府採購案
 
 Can the supplier qualify, and which terms reach subcontractors?<br>供應商符合投標資格嗎？哪些條款也適用於分包商？
+
+[Explore sources](https://andydrewie.github.io/world-standards-engine/standards/?task=tender) · [查找來源](https://andydrewie.github.io/world-standards-engine/standards/?task=tender&lang=zh-Hant)
 
 - [Procurement Act 2023 s.57](contracts-ip-competition.md#wse-uk-procurement-57) · 1 question · 1 項查核<br>Is a supplier excluded or subject to discretionary exclusion?<br>供應商屬於強制排除或可裁量排除的情形？
 
@@ -146,6 +154,8 @@ Keep only the sources you need for [a new packet](usage.md).<br>建立新案件�
 
 Can the importer trace the shipment back to a smelter or refiner?<br>進口商能將這批貨物追溯到冶煉廠或精煉廠嗎？
 
+[Explore sources](https://andydrewie.github.io/world-standards-engine/standards/?task=minerals) · [查找來源](https://andydrewie.github.io/world-standards-engine/standards/?task=minerals&lang=zh-Hant)
+
 - [Conflict minerals thresholds](trade-export-sanctions.md#wse-eu-minerals-thresholds) · 2 questions · 2 項查核<br>Has the importer matched the mineral or metal to the correct threshold row?<br>進口商是否依礦物或金屬類別對應正確門檻？
 
 - [Conflict Minerals Regulation](materials-circularity.md#wse-eu-conflict-minerals) · 6 questions · 6 項查核<br>Can the Union importer trace the minerals or metals and support its risk response?<br>歐盟進口商能否追溯礦產或金屬來源並佐證其風險處置？
@@ -174,6 +184,8 @@ Keep only the sources you need for [a new packet](usage.md).<br>建立新案件�
 ## Compare reporting boundaries · 比對報導邊界
 
 Which entities and periods do the accounts, emissions inventory and assurance cover?<br>財務報表、溫室氣體盤查及確信報告各涵蓋哪些個體與期間？
+
+[Explore sources](https://andydrewie.github.io/world-standards-engine/standards/?task=reporting) · [查找來源](https://andydrewie.github.io/world-standards-engine/standards/?task=reporting&lang=zh-Hant)
 
 - [IFRS 10](financial-accounting.md#wse-ifrs-10) · 1 question · 1 項查核<br>Does the investor control the proposed investee despite holding a minority stake?<br>持股未過半時，投資人是否仍控制該被投資者？
 
@@ -205,6 +217,8 @@ Keep only the sources you need for [a new packet](usage.md).<br>建立新案件�
 ## Give an AI agent data access · 授予 AI 代理資料存取權
 
 Which records can the agent use, for what purpose and under whose authority?<br>AI 代理可以使用哪些紀錄？用途為何？由誰授權？
+
+[Explore sources](https://andydrewie.github.io/world-standards-engine/standards/?task=agent) · [查找來源](https://andydrewie.github.io/world-standards-engine/standards/?task=agent&lang=zh-Hant)
 
 - [Internal policy P10](privacy-data.md#wse-wse-agent-access) · 2 questions · 2 項查核<br>Which records may a software agent process for this review?<br>軟體代理程式可以處理本次審查的哪些紀錄？
 

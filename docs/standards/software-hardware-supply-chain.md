@@ -95,7 +95,7 @@ NIST · Guidance / 指引 · United States · Validated Modules · updated 2026-
 <details>
 <summary>Evidence checks · 佐證查核（3）</summary>
 
-- **Does the vendor identify the validated module in the offered product?**<br>供應商是否指明所報產品內經驗證的密碼模組？<br>Evidence · 佐證 — Signed product-to-module declaration with model, release and validation certificate number.<br>具簽章的產品與模組對照聲明，列明型號、版本及驗證證書編號。<br>`nist-cmvp.mapping` · Validated Modules · vendor signed letter
+- **Does the vendor confirm that the identified validated module provides all cryptographic services in the offered solution?**<br>供應商是否確認所列的已驗證密碼模組提供本方案的全部密碼服務？<br>Evidence · 佐證 — Obtain the signed vendor letter with product model, release and module validation certificate number. Reconcile the services it covers and identify any outside that module.<br>取得供應商簽署的聲明，列明產品型號、版本及模組驗證證書編號。核對服務範圍，標出由該模組以外提供的密碼服務。<br>`nist-cmvp.mapping` · Validated Modules · vendor signed letter
 
 - **Do the module release and operating environment match the validation entry?**<br>模組版本與運作環境是否符合驗證紀錄？<br>Evidence · 佐證 — Validation entry compared with supplied part number, version and documented environment.<br>驗證紀錄與交貨料號、版本及環境說明的比對。<br>`nist-cmvp.environment` · Validated Modules · entry version, part number and operational environment
 

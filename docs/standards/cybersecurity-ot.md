@@ -44,16 +44,16 @@ APRA · Standard / 準則與標準 · Australia · APRA handbook · June 2019<br
 
 **What cyber evidence does this procurement need before data changes hands?**<br>這項採購在移交資料前需要哪些資安證明？
 
-Cabinet Office · Policy / 政策 · United Kingdom · Published 2025-02-17 · transition from 2025-02-24<br>[`uk-ppn-014`](../../catalog/atlas/certification.json#L268) · Dissemination and scope, Timing, Action and Limitations · paragraphs 3–23
+Cabinet Office · Policy / 政策 · United Kingdom · Published 2025-02-17 · transition from 2025-02-24<br>[`uk-ppn-014`](../../catalog/atlas/certification.json#L268) · Dissemination and scope, Timing, Action and Limitations · paragraphs 3–23 and Annex C, Q10
 
-**Limit · 界線** For selected procurements by in-scope bodies. Confirm commencement rules and contract risk. Equivalent controls can be demonstrated through other means. Product-specific assurance remains separate.
+**Limit · 界線** For selected procurements by in-scope bodies. Confirm commencement rules and contract risk. Equivalent controls require appropriate evidence. For Plus, a technically competent independent third party must verify equivalence. Product-specific assurance remains separate.
 
 <details>
 <summary>Evidence checks · 佐證查核（3）</summary>
 
 - **Is applying the procurement requirement justified for this body, start date and contract risk?**<br>按機關、採購起始日及契約風險判斷，是否有依據適用本項要求？<br>Evidence · 佐證 — Procurement record, information categories and proportionate control decision in the audit trail.<br>採購紀錄、資料類別及採用相稱控制措施的決策軌跡。<br>`uk-ppn-014.scope` · ¶¶3–10, 12, 20–23
 
-- **Is the required certification or equivalent control evidence in place before data transfer?**<br>移交資料前是否已備妥所需證書或等效控制證據？<br>Evidence · 佐證 — Transfer date and certificate or documented assessment of equivalent measures.<br>移交日期及證書，或等效措施的書面評估。<br>`uk-ppn-014.handover` · ¶¶14–16
+- **By the time data is transferred, is the required certificate or evidence of equivalent controls in place, with the required verification?**<br>移交資料時，是否已備妥所需證書或等效控制佐證，並完成必要查證？<br>Evidence · 佐證 — Check the transfer date and certificate or equivalence assessment. A technically competent independent third party should normally verify equivalence for Cyber Essentials and must always do so for Plus.<br>核對移交日期及證書或等效性評估。基本級的等效措施通常應由具技術能力的獨立第三方查證，Plus 級則一律須經此查證。<br>`uk-ppn-014.handover` · ¶¶14–16 and Annex C, Q10
 
 - **Where certification is required, is annual renewal covered for the contract term?**<br>若須持證，是否已安排契約期間每年續證？<br>Evidence · 佐證 — Renewal owner and calendar, with renewal evidence for each elapsed deadline.<br>續證負責人與時程，並附已屆期年度的續證證明。<br>`uk-ppn-014.renewal` · ¶14
 

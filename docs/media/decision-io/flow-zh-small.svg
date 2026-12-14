@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640" role="img" lang="zh-Hant" aria-labelledby="title desc">
-<title id="title">同一張訂單，三種買方答覆</title><desc id="desc">模擬更換包裝黏著劑，測試通過。 僅 A1 獲准 → open / seek-evidence. 買方拒絕 A2 → no / hold-proposal. 買方書面同意 A2 → yes / human-review. permissions.execute = false</desc>
+<title id="title">同一張訂單，三種回覆</title><desc id="desc">模擬更換包裝黏著劑，測試通過。 僅 A1 獲准 → open / seek-evidence. 買方拒絕 A2 → no / hold-proposal. 買方書面同意 A2 → yes / human-review. permissions.execute = false</desc>
 <rect width="360" height="640" rx="14" fill="#fbf8ef"/>
-<text x="17" y="35" font-size="24" font-family="Georgia, Liberation Serif, Noto Serif CJK TC, Songti TC, serif" fill="#0c3436" font-weight="700" text-anchor="start">同一張訂單，三種買方答覆</text>
+<text x="17" y="35" font-size="24" font-family="Georgia, Liberation Serif, Noto Serif CJK TC, Songti TC, serif" fill="#0c3436" font-weight="700" text-anchor="start">同一張訂單，三種回覆</text>
 <text x="18" y="69" font-size="16" font-family="Arial, Liberation Sans, Noto Sans CJK TC, Microsoft JhengHei, sans-serif" fill="#09685d" font-weight="700" text-anchor="start">輸入</text>
 <text x="87" y="70" font-size="23" font-family="Arial, Liberation Sans, Noto Sans CJK TC, Microsoft JhengHei, sans-serif" fill="#0c3436" font-weight="700" text-anchor="start">A1 → A2</text>
 <text x="342" y="69" font-size="16" font-family="Arial, Liberation Sans, Noto Sans CJK TC, Microsoft JhengHei, sans-serif" fill="#395d5c" font-weight="700" text-anchor="end">模擬案例</text>
@@ -43,6 +43,6 @@
 <text x="121" y="496" font-size="19" font-family="Consolas, Liberation Mono, Courier New, monospace" fill="#0c3436" font-weight="700" text-anchor="start">human-review</text>
 <text x="19" y="530" font-size="18" font-family="Arial, Liberation Sans, Noto Sans CJK TC, Microsoft JhengHei, sans-serif" fill="#395d5c" font-weight="700" text-anchor="start">僅可送交人工審查。</text>
 <path d="M0 550H360V626q0 14 -14 14H14Q0 640 0 626Z" fill="#0c3436"/>
-<text x="19" y="584" font-size="20" font-family="Arial, Liberation Sans, Noto Sans CJK TC, Microsoft JhengHei, sans-serif" fill="#fbf8ef" font-weight="700" text-anchor="start">變更仍須由人員核准。</text>
+<text x="19" y="584" font-size="20" font-family="Arial, Liberation Sans, Noto Sans CJK TC, Microsoft JhengHei, sans-serif" fill="#fbf8ef" font-weight="700" text-anchor="start">由人決定是否核准。</text>
 <text x="19" y="616" font-size="17" font-family="Consolas, Liberation Mono, Courier New, monospace" fill="#acdccc" font-weight="700" text-anchor="start">permissions.execute = false</text>
 </svg>

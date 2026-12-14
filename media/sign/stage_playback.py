@@ -119,6 +119,14 @@ def order_view(html):
     html = once(html, old,
                 '<p data-zh="在這筆模擬訂單中，新黏著劑 A2 通過了測試。買方原先核准的卻是 A1。切換買方回覆，比對團隊的下一步和 AI 代理可讀的 JSON。範例已預先計算，自己的訂單請在本機審查。">'
                 'In this fictional order, adhesive A2 passed testing. The buyer originally approved A1. Change the buyer’s reply and compare the team’s next step with the JSON an agent can use. These examples are precomputed. Review your own order locally.</p>')
+    html = once(html, '<div id="bridge">', (HERE / "standards.html").read_text() + '<div id="bridge">')
+    html = once(html, "</style>", (HERE / "standards.css").read_text() + "</style>")
+    html = once(html, '    const url = "before/" + t("", "?lang=zh-Hant");', '''
+    $("#guide-all").href = "standards/" + t("", "?lang=zh-Hant");
+    for (const a of document.querySelectorAll("#guide [data-task]")) {
+      a.href = "standards/?task=" + a.dataset.task + t("", "&lang=zh-Hant");
+    }
+    const url = "before/" + t("", "?lang=zh-Hant");''')
     return html, {"offlineSha256": lock["htmlSha256"], "componentSha256": digest(component.encode()),
                   "actionsSha256": digest(actions.encode()), "cssSha256": digest(insert.encode())}
 

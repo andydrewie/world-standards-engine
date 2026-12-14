@@ -21,8 +21,8 @@ ROWS = (
      "Ask for A2 consent.", "索取 A2 書面同意。", "#804b07", "#ffe6ac"),
     ("refused", "no", "hold-proposal", "Buyer declines A2", "買方拒絕 A2",
      "Keep A1 in use.", "暫緩換料，沿用 A1。", "#923f1c", "#ffdbca"),
-    ("written", "yes", "human-review", "A2 agreed in writing", "買方書面同意 A2",
-     "Send for review only.", "僅可送交人工審查。", GREEN, "#c5e9da"),
+    ("written", "yes", "human-review", "A2 consent in writing", "買方書面同意 A2",
+     "Send for human review.", "僅可送交人工審查。", GREEN, "#c5e9da"),
 )
 
 
@@ -56,7 +56,7 @@ def check_example(brief):
     expected["changes"] = {"revised": brief["changes"]["revised"]}
     for name in ("README.md", "README.zh-Hant.md"):
         page = (root / name).read_text()
-        section = page.split("docs/media/decision-io/", 1)[1].split("docs/media/decision-path/", 1)[0]
+        section = page.split("<!-- brief-excerpt -->", 1)[1].split("<!-- /brief-excerpt -->", 1)[0]
         shown = json.loads(section.split("~~~json", 1)[1].split("~~~", 1)[0])
         assert shown == expected, f"Review the agent example in {name}"
 
@@ -66,7 +66,7 @@ def render(rows, zh, small):
         return b if zh else a
 
     w, h = (360, 640) if small else (1100, 537)
-    title = t("One order, three buyer replies", "同一張訂單，三種買方答覆")
+    title = t("One order, three replies", "同一張訂單，三種回覆")
     note = t("A simulated change to packaging adhesive. Tests passed.",
              "模擬更換包裝黏著劑，測試通過。")
     summary = " ".join(f"{r[2+zh]} → {r[0]} / {r[1]}." for r in rows)
@@ -134,7 +134,7 @@ def render(rows, zh, small):
 
     top = 550 if small else 453
     parts.append(f'<path d="M0 {top}H{w}V{h-14}q0 14 -14 14H14Q0 {h} 0 {h-14}Z" fill="{INK}"/>')
-    label(19 if small else 33, top+(34 if small else 52), t("People authorize the change.", "變更仍須由人員核准。"),
+    label(19 if small else 33, top+(34 if small else 52), t("People decide.", "由人決定是否核准。"),
           20 if small else 28, PAPER)
     label(19 if small else w-32, top+(66 if small else 52), "permissions.execute = false",
           17 if small else 24, MINT, MONO, 700, "start" if small else "end")

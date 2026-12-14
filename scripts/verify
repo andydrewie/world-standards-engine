@@ -127,3 +127,5 @@ python media/sign/verify.py
 python media/sign/check_readmes.py
 python docs/media/decision-path/render.py --check
 PYTHONPATH=. python docs/media/decision-io/render.py --check
+python docs/media/readme_art.py --check
+python docs/media/check_bounds.py

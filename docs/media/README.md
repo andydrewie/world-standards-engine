@@ -1,8 +1,24 @@
 # Presentation evidence
 
-The [English](../../README.md) and [Traditional Chinese](../../README.zh-Hant.md) pages pair the [Twin Pinions film](../../media/sign/README.md#github-playback) with [a supply-chain diagram](decision-path/render.py) and the [phone route](chain/render.py). The illustration follows the [sample decision](../../runs/chain/brief.json). The desktop view shows the buyer’s consent requirement alongside five stages of the supply chain. The phone view pairs the factory test with the buyer’s refusal, then groups the records that still hold. The route is illustrative. Run `python docs/media/decision-path/render.py --check` to check both languages and widths. The [earlier landing-page study](landing/README.md) preserves the historical figures.
+The [English](../../README.md) and [Traditional Chinese](../../README.zh-Hant.md) pages lead with the [film](../../media/sign/README.md#github-playback) and seven decisions that link to the [standards guide](../standards/tasks.md). Three illustrations answer different questions.
 
-The [input and output diagram](decision-io/render.py) replays the three buyer responses. The handoff, decision, changed condition and permission boundary come from those assessments. With the Lean binaries built, run `PYTHONPATH=. python docs/media/decision-io/render.py --check` for English and Traditional Chinese, phone and desktop. The check also compares the excerpts in both READMEs with the refusal brief.
+- [Whose requirements reach the factory?](decision-path/render.py) Goods and records travel downstream. Buyer terms can travel upstream by contract. The five stages are illustrative.
+- [What does the model return?](decision-io/render.py) The generator checks three consent records against the evaluator. It also compares the selected JSON fields in both READMEs to the refusal brief.
+- [Where else could a record matter?](chain/render.py) Eight stages trace materials, production, retail, use and recovery. The [interactive route](../../runs/chain/phone.html?raw=true) still uses editable stage labels.
+
+## Check the phone and desktop diagrams
+
+Each editable SVG has a corresponding `-print.svg` for GitHub. These copies store the lettering as vector outlines, so a device substituting a wider font cannot move or clip a label. They retain the accessible titles, descriptions and individual labels. The README also supplies alt text. After changing an illustration, rebuild its source with the corresponding generator, then export with Inkscape 1.4, Liberation and Noto CJK fonts. Inspect both sizes and languages before committing the [new hashes](readme-art.json). CI checks the paired files and measures every label in an offline Chromium page. It rejects overlaps, missing labels and less than 1.5% clearance to the edge.
+
+~~~sh
+python docs/media/decision-path/render.py
+PYTHONPATH=. python docs/media/decision-io/render.py
+python docs/media/readme_art.py
+python docs/media/readme_art.py --check
+python docs/media/check_bounds.py
+~~~
+
+The [earlier landing-page study](landing/README.md) preserves the historical figures.
 
 ## Earlier Taiwan 20 release
 

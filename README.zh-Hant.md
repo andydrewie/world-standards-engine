@@ -1,8 +1,10 @@
 # World Standards Engine
 
-**給決策者與 AI 代理的決策引擎。** 將提案、要核對的要求和審查過的佐證交給 World Standards Engine。它在本機執行，產出一份決策摘要，讓簽核人掌握關鍵，也讓 AI 代理能讀取結構化 JSON，準備下一步。
+**新材料通過了所有測試，買方核准的卻是舊材料。這張訂單，你能簽嗎？**
 
-[選擇任務](docs/standards/tasks.md) · [規範目錄](https://andydrewie.github.io/world-standards-engine/standards/?lang=zh-Hant) · [在本機執行](#在本機執行) · [代理介面](docs/decision-brief-v1.json) · [輸出範例](runs/chain/brief.json) · [English](README.md)
+World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸入提案、適用要求和審查過的佐證，就能看出決策卡在哪裡、該由誰處理，以及事實改變後哪些判定要重審。同一份結果，決策者看摘要，AI 代理讀 JSON。引擎在本機執行，無須語言模型。
+
+[試看決策結果](https://andydrewie.github.io/world-standards-engine/?example=refused&lang=zh-Hant#executive) · [在本機執行](#在本機執行) · [代理介面](docs/decision-brief-v1.json) · [English](README.md)
 
 [▶ 在你答應之前 · 國語 59.4 秒](https://andydrewie.github.io/world-standards-engine/before/twin-pinions.html?lang=zh-Hant) · [橫式 MP4](https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/landscape-cmn-zh-Hant.mp4) · [直式 MP4](https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/portrait-cmn-zh-Hant.mp4) · [製作紀錄](media/sign/README.md)
 
@@ -13,84 +15,32 @@
   </picture>
 </a>
 
-## 從提案到決策摘要
+<a name="要查哪些要求"></a>
 
-**工廠能把黏著劑從 A1 換成 A2 嗎？** 在這筆模擬訂單中，A2 通過了工廠測試，但買方原先只核准 A1。依訂單條款，換料前須取得買方書面同意。
+## 哪些標準和法規會左右決策？
 
-[試看三種買方回覆](https://andydrewie.github.io/world-standards-engine/?example=refused&lang=zh-Hant#executive) · [輸入 JSON](runs/chain/change.json) → [輸出 JSON](runs/chain/brief.json)
+測試報告回答技術問題，合約可能另行要求買方同意，法律也有適用範圍。**先釐清要做的決定，再找出必須核對的要求。**
 
-<picture>
-  <source media="(max-width: 720px)" srcset="docs/media/decision-io/flow-zh-small.svg">
-  <img width="100%" src="docs/media/decision-io/flow-zh.svg" alt="只核准 A1 時，A2 仍待確認。買方拒絕就暫緩換料，書面同意則送交人工審查。三種結果都不授權執行。">
-</picture>
-
-**切換買方回覆。** 選「僅舊核准」或「拒絕變更」，都有 16 項中的 15 項獲得佐證。前者要向買方確認，後者要暫緩換料。選「書面同意」，提案才可送交人工審查。
-
-**審查自己的訂單。** [在本機執行](#在本機執行) `./scripts/review --decision`。開啟[訂單工作區](http://127.0.0.1:8765/chain.html?lang=zh-Hant)，選「訂單細節 → 新增審查」。輸入買賣雙方、場址、原用與擬用材料及適用條款，逐筆登錄審查結果、日期和佐證出處。公開範例使用預先計算的結果。
-
-**買方拒絕 A2 時，AI 代理收到的資料**節錄自 [`decision-brief/1`](runs/chain/brief.json)
-
-~~~json
-{
-  "answer": "no",
-  "handoff": "hold-proposal",
-  "primary": "consent",
-  "owner": ["Account lead", "客戶主管"],
-  "permissions": {
-    "execute": false,
-    "publish": false
-  },
-  "changes": {
-    "revised": ["consent"]
-  }
-}
-~~~
-
-AI 代理可以從摘要找出負責人和待辦事項。客戶主管可向買方提出修訂方案，變更仍須由有權人員核准。
-
-## 為什麼換料需要買方同意？
-
-工廠向上游採購，也向下游客戶供貨。計算包裝纖維占比時不計入黏著劑重量，所以換料不影響這項計算。訂單另有換料條款，仍須取得買方同意。
-
-<picture>
-  <source media="(max-width: 720px)" srcset="docs/media/decision-path/flow-zh-small.svg">
-  <img width="100%" src="docs/media/decision-path/flow-zh.svg" alt="A2 通過工廠測試，但買方拒絕換料。工廠沿用 A1。產地、批次與運輸路線紀錄仍有效。">
-</picture>
-
-**同一份[決策摘要](docs/EXECUTIVE.md#read-one-decision-at-four-levels)，四種用法**
-
-- **決策主管** · 暫緩換料，沿用已通過資格認定的黏著劑，由客戶主管就新提案重新徵求同意。
-- **財務** · [成本比較](runs/chain/brief.json)只涵蓋運輸，無法據此推算整筆訂單的利潤。
-- **稽核** · 依[產品報告註 5](research/chain/product.md)查明重量計算排除哪些項目，再核對買方規範第 6.1 節及訂單採用的變更條款。
-- **AI 代理** · 讀取 `changes.revised`，將 `consent` 交給客戶主管。[摘要](runs/chain/brief.json)不授予執行或發布權限。
-
-<details>
-<summary>追蹤一支手機從原料、零售到回收的歷程</summary>
-
-<picture>
-  <source media="(max-width: 720px)" srcset="docs/media/chain/route-zh-small.svg">
-  <img width="100%" src="docs/media/chain/route-zh.svg" alt="從原料、精煉、零件、組裝、運輸、零售到回收的示意路徑。">
-</picture>
-
-[探索各階段](research/chain/README.md) · [下載互動地圖](runs/chain/phone.html?raw=true) · [追溯來源](research/chain/product.md)
-
-路徑圖示範各交接點應查的問題。規範來自公開資料，訂單與買方答覆為模擬情境。
-
-</details>
-
-## 哪些事由人決定？
-
-AI 代理可以準備提案，供董事會表決。**哪些條件必須滿足？哪些取捨可以接受？** 比較合格方案時，價格是考量之一。再低的報價也補不了缺少的買方同意。影片的[預算案例](media/sign/README.md#five-reviews)也把核准預算和准許開工分開。是否投入資金，仍由人決定。
-
-## 要查哪些要求？
-
-**證書還在效期內，涵蓋的卻可能是另一座工廠。** 先確認法人、場址及服務範圍。軟體建置版本另須佐證。[執行供應商審查](docs/standards/supplier.md)，或[檢視撤回同意如何影響財報、個資與生產判定](docs/standards/usage.md)。
-
-[**瀏覽全部 17 個領域**](docs/standards/README.md) · [搜尋來源](https://andydrewie.github.io/world-standards-engine/standards/?lang=zh-Hant) · [建立審查](docs/standards/usage.md) · [來源資料](catalog/atlas/) · [研究界線](research/atlas/README.md)
+| 決策問題 | 可查閱的依據 |
+| --- | --- |
+| 可以[換料](docs/standards/tasks.md#task-material)嗎？ | [Apple 物質規範](research/chain/product.md)、[ISO 9001](docs/standards/product-safety-quality.md)、買方條款 |
+| 可以[採信證書](docs/standards/tasks.md#task-certificate)嗎？ | [ISO/IEC 27001](docs/standards/cybersecurity-ot.md#wse-digital-iso-iec-27001)、[認證範圍](docs/standards/cybersecurity-ot.md#wse-iaf-certsearch-scope)、[UKAS](docs/standards/cybersecurity-ot.md#wse-uk-ukas-certcheck) |
+| 能讓 [AI 代理讀取資料](docs/standards/tasks.md#task-agent)嗎？ | [GDPR](docs/standards/privacy-data.md#wse-eu-gdpr)、[歐盟 AI 法](docs/standards/ai-systems.md#wse-eu-ai-act)、[NIST AI RMF](docs/standards/ai-systems.md#wse-digital-nist-ai-rmf) |
+| 該[揭露哪些資訊](docs/standards/tasks.md#task-reporting)？ | [GRI](docs/standards/corporate-governance.md#wse-gri-2)、[IFRS S1](docs/standards/sustainability-environment.md#wse-ifrs-s1) 與 [S2](docs/standards/sustainability-environment.md#wse-ifrs-s2)、[ESRS](docs/standards/sustainability-environment.md#wse-eu-esrs-2)、[IASB 準則](docs/standards/financial-accounting.md) |
+| [軟體](docs/standards/tasks.md#task-software)能出貨嗎？ | [NIST CSF 2.0](docs/standards/cybersecurity-ot.md#wse-digital-nist-csf)、[SBOM](docs/standards/software-hardware-supply-chain.md#wse-digital-ntia-sbom)、[SLSA](docs/standards/software-hardware-supply-chain.md#wse-digital-slsa-provenance) |
+| [英國政府採購](docs/standards/tasks.md#task-tender)有哪些要求？ | [採購條款](docs/standards/contracts-ip-competition.md#wse-uk-procurement-73)、[投標資安要求](docs/standards/cybersecurity-ot.md#wse-uk-ppn-014) |
+| 能[追溯歐盟進口礦產](docs/standards/tasks.md#task-minerals)嗎？ | [衝突礦產規範](docs/standards/materials-circularity.md#wse-eu-conflict-minerals)、供應商紀錄 |
 
 <!-- atlas-count -->
 **910 筆資料**，涵蓋標準、法規、買方條款、指引及 18 份 WSE 範本。其中 **281 筆**附有 **566 項佐證問題**，其餘 **629 筆**供查閱。[決策規則](COVERAGE.md)另行統計。
 <!-- /atlas-count -->
+
+[**瀏覽全部 17 個領域**](docs/standards/README.md) · [搜尋來源](https://andydrewie.github.io/world-standards-engine/standards/?lang=zh-Hant) · [建立審查](docs/standards/usage.md) · [來源資料](catalog/atlas/) · [研究界線](research/atlas/README.md)
+
+<details>
+<summary>展開 12 個決策問題，涵蓋財務、供應鏈、英國與歐盟法規、資安等領域</summary>
+
+**證書還在效期內，涵蓋的卻可能是另一座工廠。** 先確認法人、場址及服務範圍。軟體建置版本另須佐證。[執行供應商審查](docs/standards/supplier.md)，或[檢視撤回同意如何影響財報、個資與生產判定](docs/standards/usage.md)。
 
 | 決策問題 | 可查閱的依據 |
 | --- | --- |
@@ -109,6 +59,8 @@ AI 代理可以準備提案，供董事會表決。**哪些條件必須滿足？
 
 審查者確認版本與條款是否適用。WSE 依日期核對範圍、衝突及撤回紀錄。價格再低也無法補足客戶同意書。僅供查閱的項目仍須另行查核。
 
+</details>
+
 <details>
 <summary>查看既有流程中各項決策規則與實作範圍</summary>
 
@@ -124,11 +76,74 @@ AI 代理可以準備提案，供董事會表決。**哪些條件必須滿足？
 
 </details>
 
-### 規範來源改版時
+## 為什麼換料需要買方同意？
 
-NIST 的 OSCAL [v1.5.0](research/decision/prior-catalog.json) 與 [v1.6.0](research/decision/catalog-check.json) 中，WSE 追蹤的三段條文文字都相同，但 `ID.RA-09` 所屬的控制措施紀錄有變動。可比對兩份結果中的 `textSha256` 與 `controlSha256`。
+在這筆**模擬訂單**中，工廠向上游採購，也向下游客戶供貨。工廠想把包裝黏著劑從 A1 換成 A2。新材料通過了測試，訂單另有條款要求事先取得買方書面同意。
 
-兩份目錄檔都有變動，WSE 因此標出**隔離環境測試**與**軟體版本完整性**，交由審查人員[複核來源](docs/DECISION.md#has-the-equipment-standard-changed)，判斷是否需要修訂政策。復原測試另依 WSE 政策處理，不受這次來源比對影響。請保留原始案件檔及對應版本的程式碼，以便重現判定。
+<picture>
+  <source media="(max-width: 720px)" srcset="docs/media/decision-path/flow-zh-small-print.svg">
+  <img width="100%" src="docs/media/decision-path/flow-zh-print.svg" alt="貨物與紀錄從礦場經精煉廠、製造商及承運商送到客戶。買方要求可依合約往上游傳遞。原同意書涵蓋 A2 嗎？">
+</picture>
+
+## 從提案到決策摘要
+
+**同樣是 16 項中有 15 項通過，下一步卻不同。** 如果手上只有 A1 的核准書，還要向買方確認。如果買方明確拒絕 A2，就必須暫緩換料。
+
+[切換買方回覆](https://andydrewie.github.io/world-standards-engine/?example=refused&lang=zh-Hant#executive) · [訂單與佐證](runs/chain/change.json) → [結構化結果](runs/chain/brief.json)
+
+<picture>
+  <source media="(max-width: 720px)" srcset="docs/media/decision-io/flow-zh-small-print.svg">
+  <img width="100%" src="docs/media/decision-io/flow-zh-print.svg" alt="只核准 A1，須再索取佐證。拒絕 A2，暫緩換料。書面同意 A2，可送交人工審查。三種結果都不授權執行。">
+</picture>
+
+**同一份[決策摘要](docs/EXECUTIVE.md#read-one-decision-at-four-levels)，四種用法**
+
+- **決策主管** · 暫緩換料，沿用已通過資格認定的黏著劑，由客戶主管就新提案重新徵求同意。
+- **財務** · [成本比較](runs/chain/brief.json)只涵蓋運輸，無法據此推算整筆訂單的利潤。
+- **稽核** · [包裝纖維占比](research/chain/product.md)不計入黏著劑重量，換料仍可能受買方條款約束。核對規範第 6.1 節和訂單。
+- **AI 代理** · 讀取 `changes.revised`，將 `consent` 交給客戶主管。[摘要](runs/chain/brief.json)不授予執行或發布權限。
+
+<details>
+<summary>查看拒絕換料時 AI 代理收到的 JSON 欄位節錄</summary>
+
+<!-- brief-excerpt -->
+~~~json
+{
+  "answer": "no",
+  "handoff": "hold-proposal",
+  "primary": "consent",
+  "owner": ["Account lead", "客戶主管"],
+  "permissions": {
+    "execute": false,
+    "publish": false
+  },
+  "changes": {
+    "revised": ["consent"]
+  }
+}
+~~~
+<!-- /brief-excerpt -->
+
+</details>
+
+**審查自己的訂單。** [在本機執行](#在本機執行) `./scripts/review --decision`。開啟[訂單工作區](http://127.0.0.1:8765/chain.html?lang=zh-Hant)，選「訂單細節 → 新增審查」。輸入買賣雙方、場址、原用與擬用材料及適用條款，逐筆登錄審查結果、日期和佐證出處。公開範例使用預先計算的結果。
+
+## 工廠之外，還有哪些環節？
+
+跟著一支手機從原料開採走到回收。批次證明記載了材料的批號。買方是否核准製程變更、貨物由誰運送，都要另查紀錄。
+
+<picture>
+  <source media="(max-width: 720px)" srcset="docs/media/chain/route-zh-small-print.svg">
+  <img width="100%" src="docs/media/chain/route-zh-print.svg" alt="供應鏈示意圖由原料、精煉、零組件、組裝、運輸、零售、使用走到回收。回收材料可再成為原料。">
+</picture>
+
+[探索各階段](research/chain/README.md) · [下載互動地圖](runs/chain/phone.html?raw=true) · [追溯來源](research/chain/product.md)
+
+## 哪些事由人決定？
+
+**價格更低，值得採用嗎？** 比較符合條件的方案時，價格是考量之一。折扣無法取代買方的書面同意。
+
+AI 代理可以整理方案，供董事會表決。由董事決定接受哪些取捨、是否投入資金。影片中，[簽字核准的是預算](media/sign/README.md#five-reviews)，開工還要另行核准。
 
 ## 在本機執行
 
@@ -163,6 +178,12 @@ cd world-standards-engine
 - `seek-evidence` 表示仍待釐清或補件。`hold-proposal` 表示已有不利判定，應暫緩提案。
 - `reassess` 表示案件含有晚於截止日的紀錄，需重新評估。`human-review` 表示可送交有權審查的人員。命令列工具不會自動送件。
 - `tasks` 列出負責角色與所需佐證。`changes` 區分已補足佐證與移出審查範圍的項目。[保留原始案件檔](docs/DECISION_HISTORY.md)才能重跑。
+
+### 規範來源改版時
+
+NIST 的 OSCAL [v1.5.0](research/decision/prior-catalog.json) 與 [v1.6.0](research/decision/catalog-check.json) 中，WSE 追蹤的三段條文文字都相同，但 `ID.RA-09` 所屬的控制措施紀錄有變動。可比對兩份結果中的 `textSha256` 與 `controlSha256`。
+
+兩份目錄檔都有變動，WSE 因此標出**隔離環境測試**與**軟體版本完整性**，交由審查人員[複核來源](docs/DECISION.md#has-the-equipment-standard-changed)，判斷是否需要修訂政策。復原測試另依 WSE 政策處理，不受這次來源比對影響。請保留原始案件檔及對應版本的程式碼，以便重現判定。
 
 ## 評估與驗證
 

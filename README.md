@@ -1,8 +1,10 @@
 # World Standards Engine
 
-**A local decision engine for people and AI agents.** Give World Standards Engine a proposal, the requirements to check and reviewed evidence. It returns a decision brief for the person signing off and structured JSON for the agent preparing the next step.
+**The new material passed every test. The buyer approved the old one. Can you sign?**
 
-[Choose a task](docs/standards/tasks.md) · [Standards](https://andydrewie.github.io/world-standards-engine/standards/) · [Run locally](#run-the-engine) · [Agent interface](docs/decision-brief-v1.json) · [Sample output](runs/chain/brief.json) · [繁體中文](README.zh-Hant.md)
+World Standards Engine (WSE) is a **rules-based decision model**. Give it a proposal, the requirements to check and reviewed evidence. It shows what blocks the decision, who can resolve it and what to revisit if the facts change. People get a brief. AI agents get the same result as JSON. The engine runs locally without a language model.
+
+[Try a decision](https://andydrewie.github.io/world-standards-engine/?example=refused#executive) · [Run locally](#run-the-engine) · [Agent interface](docs/decision-brief-v1.json) · [繁體中文](README.zh-Hant.md)
 
 [▶ Before You Say Yes · 59.4 s](https://andydrewie.github.io/world-standards-engine/before/twin-pinions.html) · [Landscape MP4](https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/landscape-en.mp4) · [Portrait MP4](https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/portrait-en.mp4) · [Film notes](media/sign/README.md)
 
@@ -13,84 +15,32 @@
   </picture>
 </a>
 
-## From proposal to decision brief
+<a name="which-requirements-apply"></a>
 
-**Can the factory switch from adhesive A1 to A2?** In this fictional order, A2 passed the factory tests. The buyer’s original approval covers A1. The order requires written consent for the change.
+## Which standards could change the decision?
 
-[Try all three buyer responses](https://andydrewie.github.io/world-standards-engine/?example=refused#executive) · [Input JSON](runs/chain/change.json) → [Output JSON](runs/chain/brief.json)
+A test report answers a technical question. A contract can require separate consent. A law may apply only to a particular market. **Start with the decision, then check which requirements govern it.**
 
-<picture>
-  <source media="(max-width: 720px)" srcset="docs/media/decision-io/flow-en-small.svg">
-  <img width="100%" src="docs/media/decision-io/flow-en.svg" alt="Approval for A1 alone leaves the A2 switch open. A refusal puts it on hold. Written consent makes it ready for human review. None authorizes execution.">
-</picture>
-
-**Try it.** Switch between **Old approval** and **Refused**. Both show 15 of 16 checks supported. One means “ask the buyer.” The other means “hold the change.” Choose **Written consent** and the proposal is ready for human review.
-
-**Use your own order.** [Run locally](#run-the-engine) with `./scripts/review --decision`. In the [order workspace](http://127.0.0.1:8765/chain.html), choose **Order details → New review**. Enter the parties, site, current and proposed materials, and applicable terms. Record each dated finding with its source. The public examples use prepared results.
-
-**What an agent receives** · Selected fields from [`decision-brief/1`](runs/chain/brief.json) when the buyer refuses A2
-
-~~~json
-{
-  "answer": "no",
-  "handoff": "hold-proposal",
-  "primary": "consent",
-  "owner": ["Account lead", "客戶主管"],
-  "permissions": {
-    "execute": false,
-    "publish": false
-  },
-  "changes": {
-    "revised": ["consent"]
-  }
-}
-~~~
-
-The account lead can take a revised proposal to the buyer. The agent can identify that task from the brief. Only an authorized person can approve the change.
-
-## Why the buyer has a say
-
-The factory is a customer upstream and a supplier downstream. Changing the adhesive leaves the packaging’s fiber calculation intact because it excludes adhesives. The buyer’s consent is a separate condition.
-
-<picture>
-  <source media="(max-width: 720px)" srcset="docs/media/decision-path/flow-en-small.svg">
-  <img width="100%" src="docs/media/decision-path/flow-en.svg" alt="A2 passes factory tests but the buyer refuses it. Keep A1. The origin, batch and route records still hold.">
-</picture>
-
-**One [decision brief](docs/EXECUTIVE.md#read-one-decision-at-four-levels), four ways to use it**
-
-- **Executive** · Hold the substitution. Keep the qualified adhesive while the account lead seeks new consent.
-- **Finance** · The [cost comparison](runs/chain/brief.json) covers transport only. It cannot establish the margin on the order.
-- **Audit** · Trace the weight exclusion to [the product report, note 5](research/chain/product.md). Check the separate change requirement in the buyer specification, §6.1, and the terms incorporated into the order.
-- **AI agent** · Read `changes.revised` and route `consent` to the account lead. The [brief](runs/chain/brief.json) grants no permission to execute or publish.
-
-<details>
-<summary>Follow a phone from materials to retail and recovery</summary>
-
-<picture>
-  <source media="(max-width: 720px)" srcset="docs/media/chain/route-en-small.svg">
-  <img width="100%" src="docs/media/chain/route-en.svg" alt="An illustrative phone supply chain from materials through assembly and retail to recovery.">
-</picture>
-
-[Explore the stages](research/chain/README.md) · [Download the interactive map](runs/chain/phone.html?raw=true) · [Review the evidence](research/chain/product.md)
-
-The route illustrates the questions at each handoff. The cited specifications are public. The order and buyer response are simulated.
-
-</details>
-
-## What people decide
-
-An AI agent can prepare a proposal for a board vote. **Which conditions must be met, and which trade-offs can the board accept?** A lower price can help rank eligible plans. It cannot supply missing consent. The film’s [budget example](media/sign/README.md#five-reviews) also separates approving a budget from authorizing work. People decide whether to commit capital.
-
-## Which requirements apply?
-
-**A valid certificate can cover the wrong factory.** Check the named entity, location and service before relying on the certificate. A software build needs its own evidence. [Run the supplier review](docs/standards/supplier.md) or [compare a withdrawn approval across reporting, privacy and production](docs/standards/usage.md).
-
-[**Browse all 17 domains**](docs/standards/README.md) · [Search sources](https://andydrewie.github.io/world-standards-engine/standards/) · [Build a review](docs/standards/usage.md) · [Source records](catalog/atlas/) · [Research limits](research/atlas/README.md)
+| Decision | Sources to examine |
+| --- | --- |
+| Can we [change a material](docs/standards/tasks.md#task-material)? | [Apple’s materials specification](research/chain/product.md), [ISO 9001](docs/standards/product-safety-quality.md), buyer terms |
+| Can we [rely on a certificate](docs/standards/tasks.md#task-certificate)? | [ISO/IEC 27001](docs/standards/cybersecurity-ot.md#wse-digital-iso-iec-27001), [certificate scope](docs/standards/cybersecurity-ot.md#wse-iaf-certsearch-scope), [UKAS](docs/standards/cybersecurity-ot.md#wse-uk-ukas-certcheck) |
+| Can an [AI agent access data](docs/standards/tasks.md#task-agent)? | [GDPR](docs/standards/privacy-data.md#wse-eu-gdpr), [EU AI Act](docs/standards/ai-systems.md#wse-eu-ai-act), [NIST AI RMF](docs/standards/ai-systems.md#wse-digital-nist-ai-rmf) |
+| What do we [report](docs/standards/tasks.md#task-reporting)? | [GRI](docs/standards/corporate-governance.md#wse-gri-2), [IFRS S1](docs/standards/sustainability-environment.md#wse-ifrs-s1) and [S2](docs/standards/sustainability-environment.md#wse-ifrs-s2), [ESRS](docs/standards/sustainability-environment.md#wse-eu-esrs-2), [IASB standards](docs/standards/financial-accounting.md) |
+| Can we [ship this software](docs/standards/tasks.md#task-software)? | [NIST CSF 2.0](docs/standards/cybersecurity-ot.md#wse-digital-nist-csf), [SBOM](docs/standards/software-hardware-supply-chain.md#wse-digital-ntia-sbom), [SLSA](docs/standards/software-hardware-supply-chain.md#wse-digital-slsa-provenance) |
+| What must [UK bidders](docs/standards/tasks.md#task-tender) check? | [Procurement terms](docs/standards/contracts-ip-competition.md#wse-uk-procurement-73), [tender security](docs/standards/cybersecurity-ot.md#wse-uk-ppn-014) |
+| Can we [trace EU imports](docs/standards/tasks.md#task-minerals)? | [Conflict minerals](docs/standards/materials-circularity.md#wse-eu-conflict-minerals), supplier records |
 
 <!-- atlas-count -->
 **910 entries** across standards, laws, buyer terms, guidance and 18 WSE templates. **281** have **566 evidence questions**. The other **629** are for source lookup. The [decision rule registry](COVERAGE.md) is counted separately.
 <!-- /atlas-count -->
+
+[**Browse all 17 domains**](docs/standards/README.md) · [Search sources](https://andydrewie.github.io/world-standards-engine/standards/) · [Build a review](docs/standards/usage.md) · [Source records](catalog/atlas/) · [Research limits](research/atlas/README.md)
+
+<details>
+<summary>Explore 12 decisions across finance, supply chains, UK and EU rules, cybersecurity and more</summary>
+
+**A valid certificate can cover the wrong factory.** Check the named entity, location and service before relying on the certificate. A software build needs its own evidence. [Run the supplier review](docs/standards/supplier.md) or [compare a withdrawn approval across reporting, privacy and production](docs/standards/usage.md).
 
 | Decision | Sources to examine |
 | --- | --- |
@@ -109,6 +59,8 @@ An AI agent can prepare a proposal for a board vote. **Which conditions must be 
 
 Reviewers decide which editions and terms apply. WSE checks their dated records for scope, conflicts and withdrawals. A preference for a lower price cannot supply missing buyer consent. A reference-only entry leaves an open question.
 
+</details>
+
 <details>
 <summary>See existing workflows with their own decision rules</summary>
 
@@ -124,11 +76,74 @@ Reviewers select the policy and confirm which edition, jurisdiction and terms ap
 
 </details>
 
-### When a source changes
+## Why the buyer has a say
 
-NIST’s OSCAL releases [v1.5.0](research/decision/prior-catalog.json) and [v1.6.0](research/decision/catalog-check.json) contain identical wording for all three statements WSE tracks. The surrounding record for `ID.RA-09` changed. Compare `textSha256` and `controlSha256` in the two files.
+In this **fictional order**, the factory buys from one company and supplies another. It wants to replace packaging adhesive A1 with A2. The new adhesive passed testing. The order also requires the buyer’s written consent.
 
-Both catalog files changed, so WSE flags **isolation testing** and **build integrity** for [source review](docs/DECISION.md#has-the-equipment-standard-changed). Recovery testing comes from a separate WSE policy and stays outside this source review. A reviewer decides whether to revise the policy. Keep the original packet and matching source revision to reproduce an assessment.
+<picture>
+  <source media="(max-width: 720px)" srcset="docs/media/decision-path/flow-en-small-print.svg">
+  <img width="100%" src="docs/media/decision-path/flow-en-print.svg" alt="Goods and records travel from mine to refiner, factory, carrier and buyer. Buyer requirements can flow upstream by contract. Does the original consent cover A2?">
+</picture>
+
+## From proposal to decision brief
+
+**15 of 16 checks pass in two cases. The next step is different.** An approval for A1 leaves a question open. An explicit refusal of A2 stops the switch.
+
+[Change the buyer’s reply](https://andydrewie.github.io/world-standards-engine/?example=refused#executive) · [Order and evidence](runs/chain/change.json) → [Structured result](runs/chain/brief.json)
+
+<picture>
+  <source media="(max-width: 720px)" srcset="docs/media/decision-io/flow-en-small-print.svg">
+  <img width="100%" src="docs/media/decision-io/flow-en-print.svg" alt="A1 approval only leaves A2 open. Seek evidence. A refusal means no. Hold the change. Written consent means yes to human review. None of these answers authorizes execution.">
+</picture>
+
+**One [decision brief](docs/EXECUTIVE.md#read-one-decision-at-four-levels), four ways to use it**
+
+- **Executive** · Hold the substitution. Keep the qualified adhesive while the account lead seeks new consent.
+- **Finance** · The [cost comparison](runs/chain/brief.json) covers transport only. It cannot establish the margin on the order.
+- **Audit** · The [packaging calculation](research/chain/product.md) excludes adhesive weight. The buyer’s change clause can still cover the adhesive. Check §6.1 and the signed order.
+- **AI agent** · Read `changes.revised` and route `consent` to the account lead. The [brief](runs/chain/brief.json) grants no permission to execute or publish.
+
+<details>
+<summary>See the agent response for a refusal · selected JSON fields</summary>
+
+<!-- brief-excerpt -->
+~~~json
+{
+  "answer": "no",
+  "handoff": "hold-proposal",
+  "primary": "consent",
+  "owner": ["Account lead", "客戶主管"],
+  "permissions": {
+    "execute": false,
+    "publish": false
+  },
+  "changes": {
+    "revised": ["consent"]
+  }
+}
+~~~
+<!-- /brief-excerpt -->
+
+</details>
+
+**Use your own order.** [Run locally](#run-the-engine) with `./scripts/review --decision`. In the [order workspace](http://127.0.0.1:8765/chain.html), choose **Order details → New review**. Enter the parties, site, current and proposed materials, and applicable terms. Record each dated finding with its source. The public examples use prepared results.
+
+## What happens beyond the factory?
+
+Follow one phone from extraction to recovery. A batch certificate identifies a material lot. It cannot tell you whether a buyer approved a process change, or which carrier delivered the goods. Each handoff needs its own evidence.
+
+<picture>
+  <source media="(max-width: 720px)" srcset="docs/media/chain/route-en-small-print.svg">
+  <img width="100%" src="docs/media/chain/route-en-print.svg" alt="Illustrative cycle from materials through refining, components, assembly, freight, retail, use and recovery. Recovered material can return as input.">
+</picture>
+
+[Explore the stages](research/chain/README.md) · [Download the interactive map](runs/chain/phone.html?raw=true) · [Review the evidence](research/chain/product.md)
+
+## What people decide
+
+**Could a lower price make this a better deal?** Yes, among plans that meet the conditions. A discount cannot replace the buyer’s signature.
+
+An agent can prepare the alternatives for a board vote. Directors decide which trade-offs to accept and whether to commit capital. In the film, [the signature approves a budget](media/sign/README.md#five-reviews). Starting work needs separate approval.
 
 ## Run the engine
 
@@ -163,6 +178,12 @@ The [integration contract](docs/EXECUTIVE.md#integration-contract) covers supply
 - `seek-evidence` identifies unresolved questions. `hold-proposal` indicates an adverse finding.
 - `reassess` means the packet contains later records outside the cutoff. `human-review` means the proposal is ready for a person to review. The CLI takes no external action.
 - `tasks` lists owners and evidence requests. `changes` distinguishes newly supported checks from those removed from scope. [Keep the native packet](docs/DECISION_HISTORY.md) for replay.
+
+### When a source changes
+
+NIST’s OSCAL releases [v1.5.0](research/decision/prior-catalog.json) and [v1.6.0](research/decision/catalog-check.json) contain identical wording for all three statements WSE tracks. The surrounding record for `ID.RA-09` changed. Compare `textSha256` and `controlSha256` in the two files.
+
+Both catalog files changed, so WSE flags **isolation testing** and **build integrity** for [source review](docs/DECISION.md#has-the-equipment-standard-changed). Recovery testing comes from a separate WSE policy and stays outside this source review. A reviewer decides whether to revise the policy. Keep the original packet and matching source revision to reproduce an assessment.
 
 ## Evaluation and verification
 

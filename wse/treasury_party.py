@@ -7,6 +7,7 @@ The five records returned here carry no recommendation or execution authority.
 import re
 from datetime import date
 
+from .atlas import input_names
 from .atlas_advance import validate_history
 from .records import canonical, digest
 
@@ -74,8 +75,9 @@ def _date(value):
 
 
 def _id(value):
+    input_names({"id": value}, ("id",))
     _require(isinstance(value, str) and len(value) <= 64 and re.fullmatch(r"[a-z][a-z0-9]*(-[a-z0-9]+)*", value)
-             and value not in {"unknown", "missing", "none", "null", "nil", "tbd", "pending", "na"})
+             and value != "na")
 
 
 def _minor(value):
@@ -294,6 +296,13 @@ def _population(snapshot, ownership, restrictions):
     guarantee = snapshot["exposure"]["guaranteeRef"]
     incomplete = (guarantee is not None and guarantee not in _GUARANTORS
                   or snapshot["ownershipRef"] != "owners-v1" or not parties <= _OWNERS.keys())
+    if (snapshot["supplierId"] != "vendor-17" or snapshot["providerId"] != "provider-03" or
+            snapshot["beneficiaryId"] not in {"vendor-17", "affiliate-39"}):
+        # Roster membership in one role cannot establish a different role.
+        # Still check every named party below, including adverse evidence.
+        for check in (ownership, restrictions):
+            check.gap(("The roster does not cover this supplier, payee or provider role.",
+                       "名冊未涵蓋本次供應商、收款人或支付服務商的角色。"))
     for party in sorted(parties):
         expected = _OWNERS.get(party, set())
         subjects.update(expected)
@@ -348,13 +357,15 @@ def _account(terms, check):
             check.block("The requester verified their own instruction.", "申請人自行覆核了付款指示。")
         if row["contactId"] and row["contactId"] in (row["requesterId"], row["verifierId"]):
             check.block("The seller contact also acted for the buyer.", "賣方聯絡人也擔任買方的申請或覆核人。")
-        for contact in check.select("contacts", supplierId=terms["supplierId"], contactId=row["contactId"]):
-            if contact["status"] == "revoked":
-                check.block("The contact’s authority was revoked.", "聯絡人資格已遭撤銷。")
-            if (max(contact["recordedOn"], contact["validFrom"]) >= terms["snapshotOn"]
-                    or contact["validThrough"] < row["recordedOn"]):
-                check.gap(("The file does not establish a trusted contact before this instruction.",
-                           "資料無法證實該聯絡管道在本次指示前已建立。"))
+        contacts = check.select("contacts", supplierId=terms["supplierId"], contactId=row["contactId"])
+        if any(c["status"] == "revoked" for c in contacts):
+            check.block("The contact’s authority was revoked.", "聯絡人資格已遭撤銷。")
+        # A later reaffirmation cannot establish a prior listing or undo a valid one.
+        if contacts and not any(c["status"] == "listed"
+                                and max(c["recordedOn"], c["validFrom"]) < terms["snapshotOn"]
+                                and c["validThrough"] >= row["recordedOn"] for c in contacts):
+            check.gap(("The file does not establish a trusted contact before this instruction.",
+                       "資料無法證實該聯絡管道在本次指示前已建立。"))
     return check.result("account", "P3", ("Independent account check", "獨立帳戶查核"),
                         ("Treasury controller", "資金管理主管"),
                         ("Have a different reviewer verify the payee, account and instruction through a prior contact.",
@@ -423,6 +434,14 @@ def _provider(terms, check):
                          "逐一核對各市場的支付服務及有期限的例外額度。"),
                         ("Both markets have matching service records within the buyer’s conditions.",
                          "兩個市場的服務紀錄都符合買方條件。"))
+
+
+def conflicting_roles(snapshot, data, cutoff, action_date, delegation):
+    """References that question independence in the buyer's shared staff directory."""
+    live = _Check(data, cutoff, action_date).select("accounts", terms=_terms(snapshot))
+    assigned = {delegation["maker"], delegation["checker"]} - {None}
+    return [item["ref"] for item in live if item["contactId"] in assigned or
+            (item["requesterId"] and item["requesterId"] == delegation["checker"])]
 
 
 def findings(snapshot, data, cutoff, action_date):

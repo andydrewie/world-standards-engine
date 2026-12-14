@@ -3,6 +3,7 @@
 import re
 from datetime import date
 
+from .atlas import input_names
 from .atlas_advance import validate_history
 
 
@@ -56,8 +57,9 @@ def _date(value):
 
 
 def _token(value):
+    input_names({"id": value}, ("id",))
     return (type(value) is str and len(value) <= 64 and re.fullmatch("[a-z][a-z0-9]*(-[a-z0-9]+)*", value)
-            and value not in ("unknown", "missing", "pending", "none", "null", "nil", "tbd", "na", "undefined"))
+            and value != "na")
 
 
 # Every fact can be explicitly unknown. An absent field is a malformed packet.
@@ -305,6 +307,15 @@ def findings(snapshot, data, cutoff, action_date):
             state, reason = _open("The policy or proposal is outside the review dates.", "政策或提案不在本次審查日期範圍內。")
         elif kind == "recovery":
             state, reason = _recovery(data, snapshot["supplierId"], profile, issues)
+        elif (kind == "stress" and issues["operating"] and profile and not issues["cash"]
+              and snapshot["exposure"]["currency"] == "USD"):
+            # Unusable schedule. Neither outflow may be counted as a receipt.
+            bound = {**data, "operating": dict(committedMinor=None, stressMinor=None)}
+            state, reason = _cash(kind, bound, snapshot["exposure"]["advanceMinor"], profile[0])
+            if state == "open":
+                state, reason = issues["operating"]
+            else:
+                reason = [" ".join(pair) for pair in zip(reason, issues["operating"][1])]
         elif problem := next((issues[k] for k in groups if issues[k]), None):
             state, reason = problem
         else:

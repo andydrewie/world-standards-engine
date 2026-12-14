@@ -193,6 +193,18 @@ def _extra(snapshot, row, cutoff, action):
                      nextStep=["Obtain the dated counterparty and capital records.", "請取得具日期的交易對手與資金紀錄。"])]
     checks = (treasury_party.findings(snapshot, row["party"], cutoff, action)
               + treasury_capital.findings(snapshot, row["capital"], cutoff, action))
+    # A12 and C5 use one employee directory in this exercise. A roster with
+    # different maker/checker IDs is insufficient if the requester is the checker.
+    separation = next(x for x in checks if x["id"] == "capital-independence")
+    if separation["state"] == "supported":
+        collisions = treasury_party.conflicting_roles(
+            snapshot, row["party"], cutoff, action, row["capital"]["delegation"])
+        if collisions:
+            separation.update(state="open", refs=[*separation["refs"], *collisions],
+                              reason=["A12 and C5. The roster overlaps the requester or supplier contact.",
+                                      "A12 與 C5。製單或覆核人員與申請人或供應商聯絡人的角色重疊。"],
+                              nextStep=["Get a separate reviewer and verify buyer and seller roles.",
+                                        "另請獨立人員覆核，並核對買賣雙方身分。"])
     require(checks and len(checks) == len({x["id"] for x in checks}), "controls")
     for check in checks:
         require(check["state"] in ("supported", "block", "open"), "controls")

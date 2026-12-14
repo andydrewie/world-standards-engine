@@ -17,3 +17,10 @@ A reviewer should see the decisive fact before the remaining work, especially wh
 ## Protect research and participants
 
 The public film and static pages stay on their current revisions. This candidate is a local, bilingual exercise on invented records. No remote service, bank integration, automatic discovery or production authorization is part of the exercise. An independent reviewer must still establish real terms, scope and reference answers. Preserve unsuccessful results and prior kits, and version any correction.
+## Check roles across files
+
+The dated ownership roster is specific to the party’s role. A known affiliate may collect under a mandate. That fact supplies no basis for treating the affiliate as a payment provider. A role outside the roster reopens P1 and P2 while every applicable restriction still counts. P3 requires evidence of an existing supplier contact before the new instruction. A subsequent confirmation of the same listing does not cancel an earlier, still-valid one. A revocation still counts.
+
+In this exercise the requester and buyer reviewer share a staff directory. If the checker appears as the requester, or a seller contact appears as maker or checker, reopen C5 for a separate review under A12. The designated checker may also verify an account if the separation requirements hold. The model cannot discover aliases or validate a personnel directory. Real buyers would need to resolve the identity and the policy. Missing staff, site and backup names cannot be filled with placeholders.
+
+An absent schedule cannot make cash increase. When the current balance less the advance already falls below the reserve, C3 still blocks even with both nonnegative outflows unknown. If there could be enough cash, C3 stays open. Never deduct an untrusted amount.

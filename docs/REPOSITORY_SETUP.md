@@ -4,10 +4,12 @@
 
 ## Decision brief
 
+The quick start downloads one revision of the default branch. This skips the history of earlier film exports and the separate Pages branch. Keep the commit ID from `git rev-parse HEAD` with your review. To reproduce an older release, use its recorded source revision in a separate checkout. Omit `--depth 1` when you need the full history.
+
 Open the [prepared decision brief](https://andydrewie.github.io/world-standards-engine/) or [use your own order](EXECUTIVE.md#review-your-own-order). To test the headless command in a fresh directory with Python 3.12, Bash, Git and Elan, run
 
 ~~~sh
-git clone https://github.com/andydrewie/world-standards-engine.git wse-decision
+git clone --depth 1 https://github.com/andydrewie/world-standards-engine.git wse-decision
 cd wse-decision
 ./scripts/review --brief supply runs/chain/change.json --view executive --format text
 ~~~
@@ -19,7 +21,7 @@ Run `./scripts/review --decision` to open the [local task list](http://127.0.0.1
 Open the [prepared Scope 1 example](https://andydrewie.github.io/world-standards-engine/scope/) in a browser. For a [new Scope 1 review](SCOPE.md), install Python 3.12, Bash and [Elan](https://lean-lang.org/install/), then run these commands.
 
 ~~~sh
-git clone https://github.com/andydrewie/world-standards-engine.git
+git clone --depth 1 https://github.com/andydrewie/world-standards-engine.git
 cd world-standards-engine
 ./scripts/review
 ~~~

@@ -34,10 +34,10 @@ NIST 的 OSCAL [v1.5.0](research/decision/prior-catalog.json) 與 [v1.6.0](resea
 
 ## 在本機執行
 
-先安裝 Git、Bash、Python 3.12 與 [Elan](https://lean-lang.org/install/)。下載專案後，首次執行審查指令會建立虛擬環境、安裝指定版本的套件、編譯 Lean 執行檔，並以 JSON 輸出介面說明。
+先安裝 Git、Bash、Python 3.12 與 [Elan](https://lean-lang.org/install/)。下列指令只下載最新版本。首次執行審查指令會建立虛擬環境、安裝指定版本的套件、編譯 Lean 執行檔，並以 JSON 輸出介面說明。
 
 ~~~sh
-git clone https://github.com/andydrewie/world-standards-engine.git
+git clone --depth 1 https://github.com/andydrewie/world-standards-engine.git
 cd world-standards-engine
 ./scripts/review --brief --describe
 ~~~

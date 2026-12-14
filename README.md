@@ -34,10 +34,10 @@ Both catalog files changed, so WSE flags **isolation testing** and **build integ
 
 ## Run the engine
 
-Install Git, Bash, Python 3.12 and [Elan](https://lean-lang.org/install/). The first command after cloning creates a virtual environment, installs pinned dependencies, builds the Lean executables and prints the interface as JSON.
+Install Git, Bash, Python 3.12 and [Elan](https://lean-lang.org/install/). The shallow clone skips earlier releases. The first run installs pinned dependencies in a virtual environment, builds the Lean executables and prints the interface as JSON.
 
 ~~~sh
-git clone https://github.com/andydrewie/world-standards-engine.git
+git clone --depth 1 https://github.com/andydrewie/world-standards-engine.git
 cd world-standards-engine
 ./scripts/review --brief --describe
 ~~~

@@ -1,0 +1,127 @@
+{
+  "version": "decision-request/1",
+  "expectedWorkflow": "match",
+  "cutoff": "2026-12-16",
+  "expectedPacketSha256": "6d45bdd04a1f83fd61968ad15104b8e615e75c5cd4007e4d333a20fda2db944c",
+  "packet": {
+    "schema": "wse-scope-match/1",
+    "case": "lot",
+    "context": {
+      "proposalId": "SIM-LOT-21",
+      "preparedOn": "2026-12-14",
+      "actionDate": "2026-12-21",
+      "policy": "scope-review/1"
+    },
+    "subject": {
+      "entity": "SIM-FAB",
+      "site": "FAB-2",
+      "tool": "ETCH-07",
+      "supplier": "SIM-PARTS",
+      "part": "RING-40",
+      "revision": "C",
+      "lot": "L-42",
+      "buyer": "SIM-BUYER"
+    },
+    "records": [
+      {
+        "key": "qualification",
+        "ref": "SIM-QUAL-ETCH-07-C",
+        "reviewer": "ENG-01",
+        "recorded": "2026-12-14",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-21",
+        "state": "yes",
+        "scope": {
+          "proposalId": "SIM-LOT-21",
+          "actionDate": "2026-12-21",
+          "entity": "SIM-FAB",
+          "site": "FAB-2",
+          "tool": "ETCH-07",
+          "supplier": "SIM-PARTS",
+          "part": "RING-40",
+          "revision": "C"
+        }
+      },
+      {
+        "key": "coa",
+        "ref": "SIM-COA-L41",
+        "reviewer": "QA-01",
+        "recorded": "2026-12-14",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-21",
+        "state": "yes",
+        "scope": {
+          "proposalId": "SIM-LOT-21",
+          "actionDate": "2026-12-21",
+          "entity": "SIM-FAB",
+          "site": "FAB-2",
+          "supplier": "SIM-PARTS",
+          "part": "RING-40",
+          "revision": "C",
+          "lot": "L-41"
+        }
+      },
+      {
+        "key": "coa",
+        "ref": "SIM-COA-L42",
+        "reviewer": "QA-01",
+        "recorded": "2026-12-15",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-21",
+        "state": "yes",
+        "scope": {
+          "proposalId": "SIM-LOT-21",
+          "actionDate": "2026-12-21",
+          "entity": "SIM-FAB",
+          "site": "FAB-2",
+          "supplier": "SIM-PARTS",
+          "part": "RING-40",
+          "revision": "C",
+          "lot": "L-42"
+        }
+      },
+      {
+        "key": "buyer",
+        "ref": "SIM-BUYER-DECLINE",
+        "reviewer": "SALES-02",
+        "recorded": "2026-12-15",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-21",
+        "state": "no",
+        "scope": {
+          "proposalId": "SIM-LOT-21",
+          "actionDate": "2026-12-21",
+          "entity": "SIM-FAB",
+          "site": "FAB-2",
+          "tool": "ETCH-07",
+          "supplier": "SIM-PARTS",
+          "part": "RING-40",
+          "revision": "C",
+          "lot": "L-42",
+          "buyer": "SIM-BUYER"
+        }
+      },
+      {
+        "key": "buyer",
+        "ref": "SIM-BUYER-CONSENT",
+        "reviewer": "SALES-02",
+        "recorded": "2026-12-16",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-21",
+        "state": "yes",
+        "scope": {
+          "proposalId": "SIM-LOT-21",
+          "actionDate": "2026-12-21",
+          "entity": "SIM-FAB",
+          "site": "FAB-2",
+          "tool": "ETCH-07",
+          "supplier": "SIM-PARTS",
+          "part": "RING-40",
+          "revision": "C",
+          "lot": "L-42",
+          "buyer": "SIM-BUYER"
+        }
+      }
+    ]
+  }
+}

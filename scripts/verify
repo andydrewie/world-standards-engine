@@ -16,6 +16,9 @@ python engine/check_wire.py
 python -m wse.coverage --check
 python -m wse.atlas_docs --check
 python -m unittest discover -s tests/atlas -v
+python -m research.treasury.schema --check
+python -m tests.treasury.check_ui
+PYTHONPATH=. python docs/media/treasury-flow/check.py
 python -m research.route.example | cmp - cases/route/advance.json
 python -m wse.route cases/route/advance.json | python -c 'import json,sys; r=json.load(sys.stdin); assert r["handoff"] == "hold-proposal" and r["blocking"] == ["gross-limit"] and not any(r["permissions"].values())'
 python tests/benchmark/run.py --lock research/benchmark/taiwan-expansion-lock-v1.json

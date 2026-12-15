@@ -101,12 +101,28 @@ Reviewers select the policy and confirm which edition, jurisdiction and terms ap
 
 **Before an organization commits money, time or capacity, what must be true?** A person or an agent can prepare a proposal. WSE checks the supplied requirements and evidence. The same brief tells a person what needs attention and gives software a structured next step.
 
+**Follow one supplier advance.** After a payee change, five of twelve original checks still hold. Seven need fresh evidence. Raising the advance to $50,000 on top of $60,000 outstanding puts this fictional buyer $10,000 over its limit. Cutting the advance to $40,000 fixes the excess. The new payee still needs verification.
+
+<picture>
+  <source media="(max-width: 720px)" srcset="docs/media/treasury-flow/review-en-small-print.svg">
+  <img width="100%" src="docs/media/treasury-flow/review-en-print.svg" alt="WSE checks the proposed payment against requirements, buyer limits and dated evidence. The brief separates past findings from the current handoff. Reassess a stale file. Hold an over-limit advance. Only authorized people decide.">
+</picture>
+
+[Read the flow](docs/TREASURY-FLOW.md#english) · [Try the local review](docs/TREASURY.md) · [Inspect coverage](docs/TREASURY-AUDIT.md) · [Mermaid source](docs/media/treasury-flow/review-en.mmd)
+
+<details>
+<summary>How does this work for other proposals?</summary>
+
 <picture>
   <source media="(max-width: 720px)" srcset="docs/media/decision-flow/review-en-small-print.svg">
   <img width="100%" src="docs/media/decision-flow/review-en-print.svg" alt="People or AI agents propose an action. Reviewers supply the rules and evidence. WSE returns findings and gaps in a brief and JSON. An authorized person decides. Another system acts only with authorization. New facts can reopen review.">
 </picture>
 
 [Mermaid source](docs/media/decision-flow/review-en.mmd)
+
+The [long-term research model](docs/JUDGMENT.md#four-ambitions) asks how experience in one application could improve the next decision model.
+
+</details>
 
 People decide which requirements apply and who may act. A new record can prompt a fresh review. In the [worked example](docs/DECISION-RECORD.md), changing the buyer’s reply changes the next step while the fiber calculation still holds.
 

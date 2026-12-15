@@ -101,12 +101,28 @@ World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸
 
 **投入資金、時間或產能前，哪些條件必須成立？** 人或 AI 代理可以準備提案。WSE 依選定的要求核對佐證。同一份摘要讓人看出還要處理什麼，也讓軟體讀到下一步。
 
+**一筆預付款如何走完整個流程？** 模擬買方已有 6 萬美元尚未結清。收款人變更後，原本的十二項查核中有五項仍有佐證，七項須重查。預付金額再提高到 5 萬美元，總曝險便超過上限 1 萬美元。即使調降到 4 萬美元，仍須確認誰有權收款。
+
+<picture>
+  <source media="(max-width: 720px)" srcset="docs/media/treasury-flow/review-zh-small-print.svg">
+  <img width="100%" src="docs/media/treasury-flow/review-zh-print.svg" alt="核對提案、適用要求、買方限額與佐證，分列當時結果與目前該做的事。若檔案過時須重審，若超限則暫緩。由獲授權的人決定是否付款。">
+</picture>
+
+[圖解流程](docs/TREASURY-FLOW.md#繁體中文) · [在本機試算](docs/TREASURY.md#繁體中文) · [查核範圍](docs/TREASURY-AUDIT.md) · [Mermaid 原始碼](docs/media/treasury-flow/review-zh.mmd)
+
+<details>
+<summary>其他提案如何適用同一流程？</summary>
+
 <picture>
   <source media="(max-width: 720px)" srcset="docs/media/decision-flow/review-zh-small-print.svg">
   <img width="100%" src="docs/media/decision-flow/review-zh-print.svg" alt="人或 AI 代理提出方案。審查人員提供適用要求與佐證。WSE 產生決策摘要與 JSON，交由有權決策的人判斷。外部系統另依授權執行。有新佐證時可重審。">
 </picture>
 
 [Mermaid 原始碼](docs/media/decision-flow/review-zh.mmd)
+
+[長期研究構想](docs/JUDGMENT.md#four-ambitions)說明一次實務經驗如何回到研究，幫助改善下一個決策模型。
+
+</details>
 
 適用哪些要求、誰有權執行，都由人確認。取得新佐證後可以重審。[實例](docs/DECISION-RECORD.md#買方已拒絕換料)中，買方的回覆改變了下一步，包裝纖維含量的計算依然有效。
 

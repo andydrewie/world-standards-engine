@@ -324,6 +324,11 @@ def render(snapshot=None):
         "compares gross exposure with a single-currency limit. Lean evaluates the supplied assertions. "
         "The buyer policy can hold a disputed payment even when a condition is unresolved. It cannot "
         "verify a bank account, predict default or establish enforceability.", "",
+        "The local [treasury review](docs/TREASURY.md) keeps these twelve findings and the gross limit "
+        "separate from five counterparty checks and seven capital checks under a fictional buyer policy. "
+        "Python checks structured records. A separate Lean function selects the handoff from three "
+        "supplied flags. The [inventory](docs/TREASURY-AUDIT.md) shows what the reviewer still needs "
+        "to establish. The new checks add no statutory interpretations or approval powers.", "",
         "## Capital deployment and due diligence", "",
         "The [capital decision map](docs/CAPITAL.md) distinguishes eight uses of capital. "
         "Two [executable examples](docs/DILIGENCE.md) check one buyer’s acquisition revenue assumption "

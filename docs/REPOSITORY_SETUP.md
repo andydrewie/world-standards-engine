@@ -46,7 +46,7 @@ Use Python 3.12 and the Lean version in `lean-toolchain`. Install Elan so `lake`
 python -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-lake build Wse wse-eval wse-evidence
+lake build Wse wse-eval wse-evidence wse-treasury
 python -m wse.retrospective at tsmc-recovery 2018-08-05
 python -m wse.board --example labor
 python -m wse.portfolio --request '{"id":"2330-tool-review","knowledge":"2026-12-19"}'

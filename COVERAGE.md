@@ -16,6 +16,8 @@ An [optional mandate](docs/standards/intent.md) records purpose, values, prefere
 
 The optional [supplier advance policy](docs/standards/advance.md) binds a dated history to 12 questions. Python projects the declared dependencies, treats expired support as unknown and compares gross exposure with a single-currency limit. Lean evaluates the supplied assertions. The buyer policy can hold a disputed payment even when a condition is unresolved. It cannot verify a bank account, predict default or establish enforceability.
 
+The local [treasury review](docs/TREASURY.md) keeps these twelve findings and the gross limit separate from five counterparty checks and seven capital checks under a fictional buyer policy. Python checks structured records. A separate Lean function selects the handoff from three supplied flags. The [inventory](docs/TREASURY-AUDIT.md) shows what the reviewer still needs to establish. The new checks add no statutory interpretations or approval powers.
+
 ## Capital deployment and due diligence
 
 The [capital decision map](docs/CAPITAL.md) distinguishes eight uses of capital. Two [executable examples](docs/DILIGENCE.md) check one buyer’s acquisition revenue assumption and one investor’s 12-month bond funding screen. The existing Lean programs resolve dated claims and evaluate conditions. Python calculates exposure, compares cutoffs and routes the result. The 14 acquisition and 12 credit checklist questions are separate from these narrow screens. WSE does not price securities, verify source authenticity, predict default, clear a deal or trade.

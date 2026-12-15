@@ -1,5 +1,15 @@
 # Product decisions · 產品決策紀錄
 
+## 15 December 2026 · What we want to learn
+
+**Specialize commercially. Remain intellectually expansive. Build for institutional longevity.** [The founder's four ambitions](JUDGMENT.md) distinguish paid use, generality, independent implementation and research value. Measure them separately. Preserve failed predictions and unresolved questions even if an application is discontinued.
+
+The first application asks whether a second treasury reviewer can recognize the new payment instruction, retain valid work and identify the decisive obstacle. [Read the result](TREASURY.md) or [inspect the original disagreement](../research/treasury/challenge/README.md). The controls belong to one invented buyer. Other workflows retain their own semantics. The [architecture record](../research/treasury/decisions.md) explains the trade-offs.
+
+**專注應用，保留研究自由。** 第一個實務問題是供應商更換收款人時，接手者能否認出最新指示、沿用有效佐證、找出必要的暫緩原因。商業採用、跨情境重用、獨立實作和知識累積各自需要證據。即使一項應用停止，仍應保存當時的問題、不同解讀與修正歷程。
+
+## Earlier direction
+
 **Before anyone commits money, time, capacity or access, what can still change?** Show the proposed action, the decisive condition, who can resolve it and the evidence that would change the answer.
 
 **接手時先看這裡。** 在組織投入資金、工時、產能或開放資料權限前，說明哪個條件會改變決定、由誰補件、何時重審。人員與代理程式可以準備提案，只有具權限的人能核准特定行動。先看[目前進度](../STATUS.md)及[實作範圍](../COVERAGE.md)，再[重現預付款案例](standards/advance.md)。下列規劃須逐項查證，模擬結果不能證明實際採用或效益。

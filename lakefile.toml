@@ -1,11 +1,11 @@
 name = "wse"
 version = "1.0.0"
-defaultTargets = ["wse-eval", "Wse.Proofs", "Wse.CapProofs"]
+defaultTargets = ["wse-eval", "Wse.Proofs", "Wse.CapProofs", "wse-treasury", "Wse.TreasuryProofs"]
 
 [[lean_lib]]
 name = "Wse"
 srcDir = "engine"
-roots = ["Wse.Semantics", "Wse.Wire", "Wse.Targets", "Wse.Proofs", "Wse.StatutoryCap", "Wse.CapTargets", "Wse.CapProofs", "Wse.CapWire", "Wse.StrictJson", "Wse.ChangeTargets", "Wse.ChangeProofs", "Wse.BoardEvidence", "Wse.BoardTargets", "Wse.BoardProofs"]
+roots = ["Wse.Semantics", "Wse.Wire", "Wse.Targets", "Wse.Proofs", "Wse.StatutoryCap", "Wse.CapTargets", "Wse.CapProofs", "Wse.CapWire", "Wse.StrictJson", "Wse.ChangeTargets", "Wse.ChangeProofs", "Wse.BoardEvidence", "Wse.BoardTargets", "Wse.BoardProofs", "Wse.Treasury", "Wse.TreasuryTargets", "Wse.TreasuryProofs"]
 
 [[lean_exe]]
 name = "wse-eval"
@@ -16,3 +16,8 @@ root = "Main"
 name = "wse-evidence"
 srcDir = "engine"
 root = "BoardMain"
+
+[[lean_exe]]
+name = "wse-treasury"
+srcDir = "engine"
+root = "TreasuryMain"

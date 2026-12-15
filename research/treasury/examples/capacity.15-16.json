@@ -1,0 +1,1394 @@
+{
+  "changes": {
+    "blocking": {
+      "added": [],
+      "noLongerListed": [
+        "cash-reserve"
+      ]
+    },
+    "open": {
+      "added": [
+        "mandate",
+        "restrictions"
+      ],
+      "noLongerListed": []
+    }
+  },
+  "current": {
+    "actionDate": "2026-12-21",
+    "blocking": [],
+    "cutoff": "2026-12-16",
+    "digest": "c6131874e6bf22a38677350d70a798bc1fe6fedc6cdc1edecd86ff905cf66fc6",
+    "excludedLater": 0,
+    "handoff": "seek-evidence",
+    "historicalOnly": false,
+    "manualSources": [],
+    "native": {
+      "alternatives": [
+        {
+          "balance": 20,
+          "blocking": [],
+          "eligibleForComparison": false,
+          "estimatedProtectedDays": 30,
+          "exactScore": null,
+          "findings": [
+            {
+              "applicability": "applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "satisfied",
+              "evidence": "sufficient",
+              "evidenceKey": "cash",
+              "interpretationId": "capacity.v1.cash-reserve",
+              "interpretationReview": "research",
+              "next": null,
+              "owner": "Treasury",
+              "reason": "requirement-satisfied",
+              "ruleId": "cash-reserve"
+            },
+            {
+              "applicability": "applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "unresolved",
+              "evidence": "missing",
+              "evidenceKey": "reserve-mandate",
+              "explanation": "The record for the board mandate does not cover these terms.",
+              "interpretationId": "capacity.v1.mandate",
+              "interpretationReview": "research",
+              "next": "Check board delegation, trustee reserved matters and succession changes for this exact commitment. Obtain any required separate decisions.",
+              "owner": "Board secretary",
+              "reason": "requirement-evidence-missing",
+              "ruleId": "mandate"
+            },
+            {
+              "applicability": "applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "satisfied",
+              "evidence": "sufficient",
+              "evidenceKey": "minimum-order",
+              "interpretationId": "capacity.v1.minimum-order",
+              "interpretationReview": "research",
+              "next": null,
+              "owner": "Sales",
+              "reason": "requirement-satisfied",
+              "ruleId": "minimum-order"
+            },
+            {
+              "applicability": "not-applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "not-applicable",
+              "evidence": "not-needed",
+              "evidenceKey": null,
+              "interpretationId": "capacity.v1.pilot-cap",
+              "interpretationReview": "research",
+              "next": null,
+              "owner": "Procurement",
+              "reason": "applicability-condition-false",
+              "ruleId": "pilot-cap"
+            },
+            {
+              "applicability": "applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "unresolved",
+              "evidence": "missing",
+              "evidenceKey": "reserve-restrictions",
+              "explanation": "The record for transaction restrictions does not cover these terms.",
+              "interpretationId": "capacity.v1.restrictions",
+              "interpretationReview": "research",
+              "next": "Review restrictions on this supplier, contract, use of funds and route.",
+              "owner": "Counsel",
+              "reason": "requirement-evidence-missing",
+              "ruleId": "restrictions"
+            }
+          ],
+          "id": "reserve",
+          "label": "Reserve the full line",
+          "open": [
+            "mandate",
+            "restrictions"
+          ],
+          "outlay": 8,
+          "parts": null,
+          "preferenceScore": null,
+          "reasons": [
+            "The record for the board mandate does not cover these terms.",
+            "The record for transaction restrictions does not cover these terms."
+          ],
+          "room": 0,
+          "shortfall": 0,
+          "status": "investigate"
+        },
+        {
+          "balance": 26,
+          "blocking": [],
+          "eligibleForComparison": true,
+          "estimatedProtectedDays": 15,
+          "exactScore": "60",
+          "findings": [
+            {
+              "applicability": "applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "satisfied",
+              "evidence": "sufficient",
+              "evidenceKey": "cash",
+              "interpretationId": "capacity.v1.cash-reserve",
+              "interpretationReview": "research",
+              "next": null,
+              "owner": "Treasury",
+              "reason": "requirement-satisfied",
+              "ruleId": "cash-reserve"
+            },
+            {
+              "applicability": "applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "satisfied",
+              "evidence": "sufficient",
+              "evidenceKey": "pilot-mandate",
+              "interpretationId": "capacity.v1.mandate",
+              "interpretationReview": "research",
+              "next": null,
+              "owner": "Board secretary",
+              "reason": "requirement-satisfied",
+              "ruleId": "mandate"
+            },
+            {
+              "applicability": "not-applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "not-applicable",
+              "evidence": "not-needed",
+              "evidenceKey": null,
+              "interpretationId": "capacity.v1.minimum-order",
+              "interpretationReview": "research",
+              "next": null,
+              "owner": "Sales",
+              "reason": "applicability-condition-false",
+              "ruleId": "minimum-order"
+            },
+            {
+              "applicability": "applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "satisfied",
+              "evidence": "sufficient",
+              "evidenceKey": "pilot-cap",
+              "interpretationId": "capacity.v1.pilot-cap",
+              "interpretationReview": "research",
+              "next": null,
+              "owner": "Procurement",
+              "reason": "requirement-satisfied",
+              "ruleId": "pilot-cap"
+            },
+            {
+              "applicability": "applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "satisfied",
+              "evidence": "sufficient",
+              "evidenceKey": "pilot-restrictions",
+              "interpretationId": "capacity.v1.restrictions",
+              "interpretationReview": "research",
+              "next": null,
+              "owner": "Counsel",
+              "reason": "requirement-satisfied",
+              "ruleId": "restrictions"
+            }
+          ],
+          "id": "pilot",
+          "label": "Capped pilot",
+          "open": [],
+          "outlay": 2,
+          "parts": {
+            "capacity": 30.0,
+            "cash": 30.0
+          },
+          "preferenceScore": 60.0,
+          "reasons": [
+            "NT$26m would remain, NT$6m above the floor.",
+            "The capped pilot creates no further purchase duty under the reviewed terms.",
+            "An authorized person must decide."
+          ],
+          "room": 6,
+          "shortfall": 0,
+          "status": "human-review"
+        },
+        {
+          "balance": 28,
+          "blocking": [],
+          "eligibleForComparison": true,
+          "estimatedProtectedDays": 0,
+          "exactScore": "40",
+          "findings": [
+            {
+              "applicability": "applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "satisfied",
+              "evidence": "sufficient",
+              "evidenceKey": "cash",
+              "interpretationId": "capacity.v1.cash-reserve",
+              "interpretationReview": "research",
+              "next": null,
+              "owner": "Treasury",
+              "reason": "requirement-satisfied",
+              "ruleId": "cash-reserve"
+            },
+            {
+              "applicability": "not-applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "not-applicable",
+              "evidence": "not-needed",
+              "evidenceKey": null,
+              "interpretationId": "capacity.v1.mandate",
+              "interpretationReview": "research",
+              "next": null,
+              "owner": "Board secretary",
+              "reason": "applicability-condition-false",
+              "ruleId": "mandate"
+            },
+            {
+              "applicability": "not-applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "not-applicable",
+              "evidence": "not-needed",
+              "evidenceKey": null,
+              "interpretationId": "capacity.v1.minimum-order",
+              "interpretationReview": "research",
+              "next": null,
+              "owner": "Sales",
+              "reason": "applicability-condition-false",
+              "ruleId": "minimum-order"
+            },
+            {
+              "applicability": "not-applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "not-applicable",
+              "evidence": "not-needed",
+              "evidenceKey": null,
+              "interpretationId": "capacity.v1.pilot-cap",
+              "interpretationReview": "research",
+              "next": null,
+              "owner": "Procurement",
+              "reason": "applicability-condition-false",
+              "ruleId": "pilot-cap"
+            },
+            {
+              "applicability": "not-applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "not-applicable",
+              "evidence": "not-needed",
+              "evidenceKey": null,
+              "interpretationId": "capacity.v1.restrictions",
+              "interpretationReview": "research",
+              "next": null,
+              "owner": "Counsel",
+              "reason": "applicability-condition-false",
+              "ruleId": "restrictions"
+            }
+          ],
+          "id": "wait",
+          "label": "Wait",
+          "open": [],
+          "outlay": 0,
+          "parts": {
+            "capacity": 0.0,
+            "cash": 40.0
+          },
+          "preferenceScore": 40.0,
+          "reasons": [
+            "NT$28m would remain, NT$8m above the floor.",
+            "Waiting requires no payment and protects no production days.",
+            "An authorized person must decide."
+          ],
+          "room": 8,
+          "shortfall": 0,
+          "status": "human-review"
+        }
+      ],
+      "assumptions": [
+        "No intervening cash flows through the action date.",
+        "The pilot budget uses the full cap. A separate review checks for later obligations.",
+        "Protected days are scenario estimates. The scores cannot predict profit."
+      ],
+      "available": 28,
+      "blocking": [],
+      "comparison": {
+        "capacityWeight": 60,
+        "capacityWeightSensitivity": [
+          {
+            "fromWeight": 0,
+            "highestPreference": [
+              "wait"
+            ],
+            "through": 33
+          },
+          {
+            "fromWeight": 34,
+            "highestPreference": [
+              "pilot"
+            ],
+            "through": 100
+          }
+        ],
+        "cashWeight": 40,
+        "initialCashAboveReserve": 8,
+        "interpretation": "Illustrative preferences only. A person resolves ties.",
+        "missingBasis": [],
+        "status": "ranked"
+      },
+      "context": {
+        "actionDate": "2026-12-21",
+        "customerId": "SIM-CUSTOMER-A",
+        "entity": "Fictional family manufacturer",
+        "jurisdiction": "TW",
+        "mandate": {
+          "authorityRef": "SIM-BOARD-2026-4",
+          "decisionOwner": "Family company board",
+          "purpose": "Protect production capacity while preserving the cash reserve.",
+          "successionRef": "SIM-SUCCESSION-2026-2",
+          "trustRef": "SIM-TRUST-2026-1"
+        },
+        "policy": "family-board/1",
+        "preparedOn": "2026-12-14",
+        "proposalId": "SIM-LINE-7-2026",
+        "site": "Line 7",
+        "supplierId": "SIM-PLANT-07",
+        "unit": "TWD millions"
+      },
+      "coverage": "Fictional family board policy only",
+      "cutoff": "2026-12-16",
+      "engine": {
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "evidenceBinarySha256": "c0d874abc7b0b35ca66fd6c8e0d13e2609b8ffc17adc5b9910885e4870e84a6e",
+        "evidenceInputSha256": "849f235902a072fe29d362a4c82fac3ae009a0ae37a3a9a1dca6965c5813b99d",
+        "inputSha256": "892363544de4b21319a10362249b23d035fed717f9c248f4b307cdec475e496a",
+        "ruleSemantics": "1.0.0"
+      },
+      "evidence": {
+        "cash": {
+          "expectedScope": "f96ede2a08cd3824dc9d6e1f047d7bf9471c08f5c1cdc809f95cc5370944d5e3",
+          "fit": "matched",
+          "latest": [
+            {
+              "key": "cash",
+              "recorded": "2026-12-14",
+              "ref": "SIM-CASH-NET-28",
+              "reviewer": "Treasury analyst",
+              "scope": "f96ede2a08cd3824dc9d6e1f047d7bf9471c08f5c1cdc809f95cc5370944d5e3",
+              "state": "yes",
+              "validFrom": "2026-12-14",
+              "validThrough": "2026-12-21"
+            }
+          ],
+          "outsideValidity": [],
+          "state": "yes"
+        },
+        "minimum-order": {
+          "expectedScope": "9628bc72914ca0805edecf02763539ae707891e48e93b17cc761d1474f36c2a2",
+          "fit": "matched",
+          "latest": [
+            {
+              "key": "minimum-order",
+              "recorded": "2026-12-16",
+              "ref": "SIM-ORDER-RESERVE-8",
+              "reviewer": "Sales reviewer",
+              "scope": "9628bc72914ca0805edecf02763539ae707891e48e93b17cc761d1474f36c2a2",
+              "state": "signed",
+              "validFrom": "2026-12-16",
+              "validThrough": "2026-12-21"
+            }
+          ],
+          "outsideValidity": [],
+          "state": "yes"
+        },
+        "pilot-cap": {
+          "expectedScope": "a76703455570a8c80a2f2671f53944615e23e6c7504f9804fd8d1eaf2ee3bd31",
+          "fit": "matched",
+          "latest": [
+            {
+              "key": "pilot-cap",
+              "recorded": "2026-12-14",
+              "ref": "SIM-PILOT-CAP-2",
+              "reviewer": "Procurement lead",
+              "scope": "a76703455570a8c80a2f2671f53944615e23e6c7504f9804fd8d1eaf2ee3bd31",
+              "state": "yes",
+              "validFrom": "2026-12-14",
+              "validThrough": "2026-12-21"
+            }
+          ],
+          "outsideValidity": [],
+          "state": "yes"
+        },
+        "pilot-mandate": {
+          "expectedScope": "e68f9d9143243949c89c42f0dda077834fe5a5b9f2b3f92c46b28f8370528f2f",
+          "fit": "matched",
+          "latest": [
+            {
+              "key": "pilot-mandate",
+              "recorded": "2026-12-14",
+              "ref": "SIM-BOARD-PILOT-2",
+              "reviewer": "Board secretary",
+              "scope": "e68f9d9143243949c89c42f0dda077834fe5a5b9f2b3f92c46b28f8370528f2f",
+              "state": "yes",
+              "validFrom": "2026-12-14",
+              "validThrough": "2026-12-21"
+            }
+          ],
+          "outsideValidity": [],
+          "state": "yes"
+        },
+        "pilot-restrictions": {
+          "expectedScope": "fa224e5d104f2ac7f80178411dccf0fb09168a912ee789a9ce335c907bd2073b",
+          "fit": "matched",
+          "latest": [
+            {
+              "key": "pilot-restrictions",
+              "recorded": "2026-12-14",
+              "ref": "SIM-TERMS-PILOT-2",
+              "reviewer": "Contract counsel",
+              "scope": "fa224e5d104f2ac7f80178411dccf0fb09168a912ee789a9ce335c907bd2073b",
+              "state": "yes",
+              "validFrom": "2026-12-14",
+              "validThrough": "2026-12-21"
+            }
+          ],
+          "outsideValidity": [],
+          "state": "yes"
+        },
+        "reserve-mandate": {
+          "expectedScope": "9bce12cee10ce26a891bf677fa8d4cbb01c5f25888927efee4c0ab0b7831971e",
+          "fit": "wrong-scope",
+          "latest": [
+            {
+              "key": "reserve-mandate",
+              "recorded": "2026-12-14",
+              "ref": "SIM-BOARD-RESERVE-12",
+              "reviewer": "Board secretary",
+              "scope": "c3f2f8d3b87e2ad41d86131f3e8303ffe983938f6fca557fc95ee393613fe135",
+              "state": "yes",
+              "validFrom": "2026-12-14",
+              "validThrough": "2026-12-21"
+            }
+          ],
+          "outsideValidity": [],
+          "state": "unknown"
+        },
+        "reserve-restrictions": {
+          "expectedScope": "120f956bfc7e0cd0856e12337315d29a7858b56525d67fe22c0e0e5ccc26df6f",
+          "fit": "wrong-scope",
+          "latest": [
+            {
+              "key": "reserve-restrictions",
+              "recorded": "2026-12-14",
+              "ref": "SIM-TERMS-RESERVE-12",
+              "reviewer": "Contract counsel",
+              "scope": "f6d481e1cfb86360fb576a6e973bbf08dca2b6d03f35f41d739d10ad5e76c279",
+              "state": "yes",
+              "validFrom": "2026-12-14",
+              "validThrough": "2026-12-21"
+            }
+          ],
+          "outsideValidity": [],
+          "state": "unknown"
+        }
+      },
+      "excludedLater": 0,
+      "excludedLaterRecords": 0,
+      "excludedLaterTerms": 0,
+      "executionAuthorized": false,
+      "findings": [
+        {
+          "applicability": "applicable",
+          "applicabilityEvidence": "sufficient",
+          "domains": [
+            "corporate-governance"
+          ],
+          "evaluation": "satisfied",
+          "evidence": "sufficient",
+          "evidenceKey": "cash",
+          "interpretationId": "capacity.v1.cash-reserve",
+          "interpretationReview": "research",
+          "next": null,
+          "owner": "Treasury",
+          "reason": "requirement-satisfied",
+          "ruleId": "cash-reserve"
+        },
+        {
+          "applicability": "applicable",
+          "applicabilityEvidence": "sufficient",
+          "domains": [
+            "corporate-governance"
+          ],
+          "evaluation": "unresolved",
+          "evidence": "missing",
+          "evidenceKey": "reserve-mandate",
+          "explanation": "The record for the board mandate does not cover these terms.",
+          "interpretationId": "capacity.v1.mandate",
+          "interpretationReview": "research",
+          "next": "Check board delegation, trustee reserved matters and succession changes for this exact commitment. Obtain any required separate decisions.",
+          "owner": "Board secretary",
+          "reason": "requirement-evidence-missing",
+          "ruleId": "mandate"
+        },
+        {
+          "applicability": "applicable",
+          "applicabilityEvidence": "sufficient",
+          "domains": [
+            "corporate-governance"
+          ],
+          "evaluation": "satisfied",
+          "evidence": "sufficient",
+          "evidenceKey": "minimum-order",
+          "interpretationId": "capacity.v1.minimum-order",
+          "interpretationReview": "research",
+          "next": null,
+          "owner": "Sales",
+          "reason": "requirement-satisfied",
+          "ruleId": "minimum-order"
+        },
+        {
+          "applicability": "not-applicable",
+          "applicabilityEvidence": "sufficient",
+          "domains": [
+            "corporate-governance"
+          ],
+          "evaluation": "not-applicable",
+          "evidence": "not-needed",
+          "evidenceKey": null,
+          "interpretationId": "capacity.v1.pilot-cap",
+          "interpretationReview": "research",
+          "next": null,
+          "owner": "Procurement",
+          "reason": "applicability-condition-false",
+          "ruleId": "pilot-cap"
+        },
+        {
+          "applicability": "applicable",
+          "applicabilityEvidence": "sufficient",
+          "domains": [
+            "corporate-governance"
+          ],
+          "evaluation": "unresolved",
+          "evidence": "missing",
+          "evidenceKey": "reserve-restrictions",
+          "explanation": "The record for transaction restrictions does not cover these terms.",
+          "interpretationId": "capacity.v1.restrictions",
+          "interpretationReview": "research",
+          "next": "Review restrictions on this supplier, contract, use of funds and route.",
+          "owner": "Counsel",
+          "reason": "requirement-evidence-missing",
+          "ruleId": "restrictions"
+        }
+      ],
+      "handoff": "seek-evidence",
+      "highestPreference": [
+        "pilot"
+      ],
+      "needsSeparateReview": [
+        "contract enforceability",
+        "utilization and capacity estimates",
+        "displaced orders",
+        "trustee duties",
+        "authority to commit or pay"
+      ],
+      "open": [
+        "mandate",
+        "restrictions"
+      ],
+      "permissions": {
+        "approve": false,
+        "execute": false,
+        "publish": false
+      },
+      "policy": {
+        "effectiveFrom": "2026-12-14",
+        "fullReservationDepositRefundable": false,
+        "horizonDays": 30,
+        "id": "family-board/1",
+        "kind": "fictional-internal-policy",
+        "knownFrom": "2026-12-14",
+        "pilotCap": 2,
+        "reserveFloor": 20,
+        "unit": "TWD millions"
+      },
+      "reasons": [
+        "The record for the board mandate does not cover these terms.",
+        "The record for transaction restrictions does not cover these terms."
+      ],
+      "reopenOn": [
+        "cash or restrictions",
+        "revised terms",
+        "new customer evidence",
+        "capacity estimate",
+        "board, trust or succession change"
+      ],
+      "requestedAction": "reserve",
+      "schema": "wse-capacity-result/1",
+      "simulated": true,
+      "status": "investigate",
+      "terms": {
+        "capacityWeight": 60,
+        "cash": 28,
+        "deposit": 8,
+        "orderRef": "SIM-MIN-ORDER-A",
+        "pilotDays": 15,
+        "pilotRef": "SIM-PILOT-2",
+        "recordedOn": "2026-12-16",
+        "reservationRef": "SIM-RESERVE-8",
+        "reserveDays": 30,
+        "restrictedCash": 0
+      },
+      "visiblePacketSha256": "74d5584b8fe3abeb5838d60f4edf6d3e95045c3626016c95ce4ef405bc16a67b"
+    },
+    "nextStep": [
+      "Confirm the missing terms and evidence for the requested option.",
+      "請確認所選方案未決的條件及佐證。"
+    ],
+    "open": [
+      "mandate",
+      "restrictions"
+    ],
+    "owner": [
+      "Board and finance",
+      "董事會與財務團隊"
+    ],
+    "packetSha256": "74d5584b8fe3abeb5838d60f4edf6d3e95045c3626016c95ce4ef405bc16a67b",
+    "permissions": {
+      "approve": false,
+      "execute": false,
+      "publish": false
+    },
+    "requestSha256": "e79c22f2fbbe346644f410bc81d8b2c4b89eaa690ae94f1e5689c130575baa2f",
+    "status": "investigate",
+    "version": "decision-route/1",
+    "workflow": "capacity"
+  },
+  "digest": "e9929d827cd01634eef1db8e43598caf1dee3dbd724b7dfc3601d945106b60eb",
+  "previous": {
+    "actionDate": "2026-12-21",
+    "blocking": [
+      "cash-reserve"
+    ],
+    "cutoff": "2026-12-15",
+    "digest": "2dcd350fc976cd6bb7666cc4ea8a116462ab091f3274cb646ac32d45625feec0",
+    "excludedLater": 0,
+    "handoff": "hold-proposal",
+    "historicalOnly": false,
+    "manualSources": [],
+    "native": {
+      "alternatives": [
+        {
+          "balance": 16,
+          "blocking": [
+            "cash-reserve"
+          ],
+          "eligibleForComparison": false,
+          "estimatedProtectedDays": 30,
+          "exactScore": null,
+          "findings": [
+            {
+              "applicability": "applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "blocked",
+              "evidence": "sufficient",
+              "evidenceKey": "cash",
+              "explanation": "NT$16m would remain, NT$4m below the NT$20m floor.",
+              "interpretationId": "capacity.v1.cash-reserve",
+              "interpretationReview": "research",
+              "next": "Limit the deposit to NT$8m or reassess funding.",
+              "owner": "Treasury",
+              "reason": "mandatory-constraint-unmet",
+              "ruleId": "cash-reserve"
+            },
+            {
+              "applicability": "applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "satisfied",
+              "evidence": "sufficient",
+              "evidenceKey": "reserve-mandate",
+              "interpretationId": "capacity.v1.mandate",
+              "interpretationReview": "research",
+              "next": null,
+              "owner": "Board secretary",
+              "reason": "requirement-satisfied",
+              "ruleId": "mandate"
+            },
+            {
+              "applicability": "applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "satisfied",
+              "evidence": "sufficient",
+              "evidenceKey": "minimum-order",
+              "interpretationId": "capacity.v1.minimum-order",
+              "interpretationReview": "research",
+              "next": null,
+              "owner": "Sales",
+              "reason": "requirement-satisfied",
+              "ruleId": "minimum-order"
+            },
+            {
+              "applicability": "not-applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "not-applicable",
+              "evidence": "not-needed",
+              "evidenceKey": null,
+              "interpretationId": "capacity.v1.pilot-cap",
+              "interpretationReview": "research",
+              "next": null,
+              "owner": "Procurement",
+              "reason": "applicability-condition-false",
+              "ruleId": "pilot-cap"
+            },
+            {
+              "applicability": "applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "satisfied",
+              "evidence": "sufficient",
+              "evidenceKey": "reserve-restrictions",
+              "interpretationId": "capacity.v1.restrictions",
+              "interpretationReview": "research",
+              "next": null,
+              "owner": "Counsel",
+              "reason": "requirement-satisfied",
+              "ruleId": "restrictions"
+            }
+          ],
+          "id": "reserve",
+          "label": "Reserve the full line",
+          "open": [],
+          "outlay": 12,
+          "parts": null,
+          "preferenceScore": null,
+          "reasons": [
+            "NT$16m would remain, NT$4m below the NT$20m floor."
+          ],
+          "room": -4,
+          "shortfall": 4,
+          "status": "hold"
+        },
+        {
+          "balance": 26,
+          "blocking": [],
+          "eligibleForComparison": true,
+          "estimatedProtectedDays": 15,
+          "exactScore": "50",
+          "findings": [
+            {
+              "applicability": "applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "satisfied",
+              "evidence": "sufficient",
+              "evidenceKey": "cash",
+              "interpretationId": "capacity.v1.cash-reserve",
+              "interpretationReview": "research",
+              "next": null,
+              "owner": "Treasury",
+              "reason": "requirement-satisfied",
+              "ruleId": "cash-reserve"
+            },
+            {
+              "applicability": "applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "satisfied",
+              "evidence": "sufficient",
+              "evidenceKey": "pilot-mandate",
+              "interpretationId": "capacity.v1.mandate",
+              "interpretationReview": "research",
+              "next": null,
+              "owner": "Board secretary",
+              "reason": "requirement-satisfied",
+              "ruleId": "mandate"
+            },
+            {
+              "applicability": "not-applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "not-applicable",
+              "evidence": "not-needed",
+              "evidenceKey": null,
+              "interpretationId": "capacity.v1.minimum-order",
+              "interpretationReview": "research",
+              "next": null,
+              "owner": "Sales",
+              "reason": "applicability-condition-false",
+              "ruleId": "minimum-order"
+            },
+            {
+              "applicability": "applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "satisfied",
+              "evidence": "sufficient",
+              "evidenceKey": "pilot-cap",
+              "interpretationId": "capacity.v1.pilot-cap",
+              "interpretationReview": "research",
+              "next": null,
+              "owner": "Procurement",
+              "reason": "requirement-satisfied",
+              "ruleId": "pilot-cap"
+            },
+            {
+              "applicability": "applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "satisfied",
+              "evidence": "sufficient",
+              "evidenceKey": "pilot-restrictions",
+              "interpretationId": "capacity.v1.restrictions",
+              "interpretationReview": "research",
+              "next": null,
+              "owner": "Counsel",
+              "reason": "requirement-satisfied",
+              "ruleId": "restrictions"
+            }
+          ],
+          "id": "pilot",
+          "label": "Capped pilot",
+          "open": [],
+          "outlay": 2,
+          "parts": {
+            "capacity": 50.0,
+            "cash": 0.0
+          },
+          "preferenceScore": 50.0,
+          "reasons": [
+            "NT$26m would remain, NT$6m above the floor.",
+            "The capped pilot creates no further purchase duty under the reviewed terms.",
+            "An authorized person must decide."
+          ],
+          "room": 6,
+          "shortfall": 0,
+          "status": "human-review"
+        },
+        {
+          "balance": 28,
+          "blocking": [],
+          "eligibleForComparison": true,
+          "estimatedProtectedDays": 0,
+          "exactScore": "0",
+          "findings": [
+            {
+              "applicability": "applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "satisfied",
+              "evidence": "sufficient",
+              "evidenceKey": "cash",
+              "interpretationId": "capacity.v1.cash-reserve",
+              "interpretationReview": "research",
+              "next": null,
+              "owner": "Treasury",
+              "reason": "requirement-satisfied",
+              "ruleId": "cash-reserve"
+            },
+            {
+              "applicability": "not-applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "not-applicable",
+              "evidence": "not-needed",
+              "evidenceKey": null,
+              "interpretationId": "capacity.v1.mandate",
+              "interpretationReview": "research",
+              "next": null,
+              "owner": "Board secretary",
+              "reason": "applicability-condition-false",
+              "ruleId": "mandate"
+            },
+            {
+              "applicability": "not-applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "not-applicable",
+              "evidence": "not-needed",
+              "evidenceKey": null,
+              "interpretationId": "capacity.v1.minimum-order",
+              "interpretationReview": "research",
+              "next": null,
+              "owner": "Sales",
+              "reason": "applicability-condition-false",
+              "ruleId": "minimum-order"
+            },
+            {
+              "applicability": "not-applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "not-applicable",
+              "evidence": "not-needed",
+              "evidenceKey": null,
+              "interpretationId": "capacity.v1.pilot-cap",
+              "interpretationReview": "research",
+              "next": null,
+              "owner": "Procurement",
+              "reason": "applicability-condition-false",
+              "ruleId": "pilot-cap"
+            },
+            {
+              "applicability": "not-applicable",
+              "applicabilityEvidence": "sufficient",
+              "domains": [
+                "corporate-governance"
+              ],
+              "evaluation": "not-applicable",
+              "evidence": "not-needed",
+              "evidenceKey": null,
+              "interpretationId": "capacity.v1.restrictions",
+              "interpretationReview": "research",
+              "next": null,
+              "owner": "Counsel",
+              "reason": "applicability-condition-false",
+              "ruleId": "restrictions"
+            }
+          ],
+          "id": "wait",
+          "label": "Wait",
+          "open": [],
+          "outlay": 0,
+          "parts": {
+            "capacity": 0.0,
+            "cash": 0.0
+          },
+          "preferenceScore": 0.0,
+          "reasons": [
+            "NT$28m would remain, NT$8m above the floor.",
+            "Waiting requires no payment and protects no production days.",
+            "An authorized person must decide."
+          ],
+          "room": 8,
+          "shortfall": 0,
+          "status": "human-review"
+        }
+      ],
+      "assumptions": [
+        "No intervening cash flows through the action date.",
+        "The pilot budget uses the full cap. A separate review checks for later obligations.",
+        "Protected days are scenario estimates. The scores cannot predict profit."
+      ],
+      "available": 28,
+      "blocking": [
+        "cash-reserve"
+      ],
+      "comparison": {
+        "capacityWeight": 100,
+        "capacityWeightSensitivity": [
+          {
+            "fromWeight": 0,
+            "highestPreference": [
+              "wait"
+            ],
+            "through": 33
+          },
+          {
+            "fromWeight": 34,
+            "highestPreference": [
+              "pilot"
+            ],
+            "through": 100
+          }
+        ],
+        "cashWeight": 0,
+        "initialCashAboveReserve": 8,
+        "interpretation": "Illustrative preferences only. A person resolves ties.",
+        "missingBasis": [],
+        "status": "ranked"
+      },
+      "context": {
+        "actionDate": "2026-12-21",
+        "customerId": "SIM-CUSTOMER-A",
+        "entity": "Fictional family manufacturer",
+        "jurisdiction": "TW",
+        "mandate": {
+          "authorityRef": "SIM-BOARD-2026-4",
+          "decisionOwner": "Family company board",
+          "purpose": "Protect production capacity while preserving the cash reserve.",
+          "successionRef": "SIM-SUCCESSION-2026-2",
+          "trustRef": "SIM-TRUST-2026-1"
+        },
+        "policy": "family-board/1",
+        "preparedOn": "2026-12-14",
+        "proposalId": "SIM-LINE-7-2026",
+        "site": "Line 7",
+        "supplierId": "SIM-PLANT-07",
+        "unit": "TWD millions"
+      },
+      "coverage": "Fictional family board policy only",
+      "cutoff": "2026-12-15",
+      "engine": {
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "evidenceBinarySha256": "c0d874abc7b0b35ca66fd6c8e0d13e2609b8ffc17adc5b9910885e4870e84a6e",
+        "evidenceInputSha256": "0af1eff85b9a1fdd24463605cfa52c0e40be0910147e5b8c60cf0a82707eeb93",
+        "inputSha256": "1739f5e70cd65376bb65fa5e0cb7c7c7abcf05417566e6ffc8df2afcdbdc3a07",
+        "ruleSemantics": "1.0.0"
+      },
+      "evidence": {
+        "cash": {
+          "expectedScope": "f96ede2a08cd3824dc9d6e1f047d7bf9471c08f5c1cdc809f95cc5370944d5e3",
+          "fit": "matched",
+          "latest": [
+            {
+              "key": "cash",
+              "recorded": "2026-12-14",
+              "ref": "SIM-CASH-NET-28",
+              "reviewer": "Treasury analyst",
+              "scope": "f96ede2a08cd3824dc9d6e1f047d7bf9471c08f5c1cdc809f95cc5370944d5e3",
+              "state": "yes",
+              "validFrom": "2026-12-14",
+              "validThrough": "2026-12-21"
+            }
+          ],
+          "outsideValidity": [],
+          "state": "yes"
+        },
+        "minimum-order": {
+          "expectedScope": "9efa31982683d3646a29f59429048a749c9418d9ed954e6681ae573062b14367",
+          "fit": "matched",
+          "latest": [
+            {
+              "key": "minimum-order",
+              "recorded": "2026-12-15",
+              "ref": "SIM-ORDER-RESERVE-12",
+              "reviewer": "Sales reviewer",
+              "scope": "9efa31982683d3646a29f59429048a749c9418d9ed954e6681ae573062b14367",
+              "state": "signed",
+              "validFrom": "2026-12-15",
+              "validThrough": "2026-12-21"
+            }
+          ],
+          "outsideValidity": [],
+          "state": "yes"
+        },
+        "pilot-cap": {
+          "expectedScope": "a76703455570a8c80a2f2671f53944615e23e6c7504f9804fd8d1eaf2ee3bd31",
+          "fit": "matched",
+          "latest": [
+            {
+              "key": "pilot-cap",
+              "recorded": "2026-12-14",
+              "ref": "SIM-PILOT-CAP-2",
+              "reviewer": "Procurement lead",
+              "scope": "a76703455570a8c80a2f2671f53944615e23e6c7504f9804fd8d1eaf2ee3bd31",
+              "state": "yes",
+              "validFrom": "2026-12-14",
+              "validThrough": "2026-12-21"
+            }
+          ],
+          "outsideValidity": [],
+          "state": "yes"
+        },
+        "pilot-mandate": {
+          "expectedScope": "e68f9d9143243949c89c42f0dda077834fe5a5b9f2b3f92c46b28f8370528f2f",
+          "fit": "matched",
+          "latest": [
+            {
+              "key": "pilot-mandate",
+              "recorded": "2026-12-14",
+              "ref": "SIM-BOARD-PILOT-2",
+              "reviewer": "Board secretary",
+              "scope": "e68f9d9143243949c89c42f0dda077834fe5a5b9f2b3f92c46b28f8370528f2f",
+              "state": "yes",
+              "validFrom": "2026-12-14",
+              "validThrough": "2026-12-21"
+            }
+          ],
+          "outsideValidity": [],
+          "state": "yes"
+        },
+        "pilot-restrictions": {
+          "expectedScope": "fa224e5d104f2ac7f80178411dccf0fb09168a912ee789a9ce335c907bd2073b",
+          "fit": "matched",
+          "latest": [
+            {
+              "key": "pilot-restrictions",
+              "recorded": "2026-12-14",
+              "ref": "SIM-TERMS-PILOT-2",
+              "reviewer": "Contract counsel",
+              "scope": "fa224e5d104f2ac7f80178411dccf0fb09168a912ee789a9ce335c907bd2073b",
+              "state": "yes",
+              "validFrom": "2026-12-14",
+              "validThrough": "2026-12-21"
+            }
+          ],
+          "outsideValidity": [],
+          "state": "yes"
+        },
+        "reserve-mandate": {
+          "expectedScope": "c3f2f8d3b87e2ad41d86131f3e8303ffe983938f6fca557fc95ee393613fe135",
+          "fit": "matched",
+          "latest": [
+            {
+              "key": "reserve-mandate",
+              "recorded": "2026-12-14",
+              "ref": "SIM-BOARD-RESERVE-12",
+              "reviewer": "Board secretary",
+              "scope": "c3f2f8d3b87e2ad41d86131f3e8303ffe983938f6fca557fc95ee393613fe135",
+              "state": "yes",
+              "validFrom": "2026-12-14",
+              "validThrough": "2026-12-21"
+            }
+          ],
+          "outsideValidity": [],
+          "state": "yes"
+        },
+        "reserve-restrictions": {
+          "expectedScope": "f6d481e1cfb86360fb576a6e973bbf08dca2b6d03f35f41d739d10ad5e76c279",
+          "fit": "matched",
+          "latest": [
+            {
+              "key": "reserve-restrictions",
+              "recorded": "2026-12-14",
+              "ref": "SIM-TERMS-RESERVE-12",
+              "reviewer": "Contract counsel",
+              "scope": "f6d481e1cfb86360fb576a6e973bbf08dca2b6d03f35f41d739d10ad5e76c279",
+              "state": "yes",
+              "validFrom": "2026-12-14",
+              "validThrough": "2026-12-21"
+            }
+          ],
+          "outsideValidity": [],
+          "state": "yes"
+        }
+      },
+      "excludedLater": 0,
+      "excludedLaterRecords": 0,
+      "excludedLaterTerms": 0,
+      "executionAuthorized": false,
+      "findings": [
+        {
+          "applicability": "applicable",
+          "applicabilityEvidence": "sufficient",
+          "domains": [
+            "corporate-governance"
+          ],
+          "evaluation": "blocked",
+          "evidence": "sufficient",
+          "evidenceKey": "cash",
+          "explanation": "NT$16m would remain, NT$4m below the NT$20m floor.",
+          "interpretationId": "capacity.v1.cash-reserve",
+          "interpretationReview": "research",
+          "next": "Limit the deposit to NT$8m or reassess funding.",
+          "owner": "Treasury",
+          "reason": "mandatory-constraint-unmet",
+          "ruleId": "cash-reserve"
+        },
+        {
+          "applicability": "applicable",
+          "applicabilityEvidence": "sufficient",
+          "domains": [
+            "corporate-governance"
+          ],
+          "evaluation": "satisfied",
+          "evidence": "sufficient",
+          "evidenceKey": "reserve-mandate",
+          "interpretationId": "capacity.v1.mandate",
+          "interpretationReview": "research",
+          "next": null,
+          "owner": "Board secretary",
+          "reason": "requirement-satisfied",
+          "ruleId": "mandate"
+        },
+        {
+          "applicability": "applicable",
+          "applicabilityEvidence": "sufficient",
+          "domains": [
+            "corporate-governance"
+          ],
+          "evaluation": "satisfied",
+          "evidence": "sufficient",
+          "evidenceKey": "minimum-order",
+          "interpretationId": "capacity.v1.minimum-order",
+          "interpretationReview": "research",
+          "next": null,
+          "owner": "Sales",
+          "reason": "requirement-satisfied",
+          "ruleId": "minimum-order"
+        },
+        {
+          "applicability": "not-applicable",
+          "applicabilityEvidence": "sufficient",
+          "domains": [
+            "corporate-governance"
+          ],
+          "evaluation": "not-applicable",
+          "evidence": "not-needed",
+          "evidenceKey": null,
+          "interpretationId": "capacity.v1.pilot-cap",
+          "interpretationReview": "research",
+          "next": null,
+          "owner": "Procurement",
+          "reason": "applicability-condition-false",
+          "ruleId": "pilot-cap"
+        },
+        {
+          "applicability": "applicable",
+          "applicabilityEvidence": "sufficient",
+          "domains": [
+            "corporate-governance"
+          ],
+          "evaluation": "satisfied",
+          "evidence": "sufficient",
+          "evidenceKey": "reserve-restrictions",
+          "interpretationId": "capacity.v1.restrictions",
+          "interpretationReview": "research",
+          "next": null,
+          "owner": "Counsel",
+          "reason": "requirement-satisfied",
+          "ruleId": "restrictions"
+        }
+      ],
+      "handoff": "hold-proposal",
+      "highestPreference": [
+        "pilot"
+      ],
+      "needsSeparateReview": [
+        "contract enforceability",
+        "utilization and capacity estimates",
+        "displaced orders",
+        "trustee duties",
+        "authority to commit or pay"
+      ],
+      "open": [],
+      "permissions": {
+        "approve": false,
+        "execute": false,
+        "publish": false
+      },
+      "policy": {
+        "effectiveFrom": "2026-12-14",
+        "fullReservationDepositRefundable": false,
+        "horizonDays": 30,
+        "id": "family-board/1",
+        "kind": "fictional-internal-policy",
+        "knownFrom": "2026-12-14",
+        "pilotCap": 2,
+        "reserveFloor": 20,
+        "unit": "TWD millions"
+      },
+      "reasons": [
+        "NT$16m would remain, NT$4m below the NT$20m floor."
+      ],
+      "reopenOn": [
+        "cash or restrictions",
+        "revised terms",
+        "new customer evidence",
+        "capacity estimate",
+        "board, trust or succession change"
+      ],
+      "requestedAction": "reserve",
+      "schema": "wse-capacity-result/1",
+      "simulated": true,
+      "status": "hold",
+      "terms": {
+        "capacityWeight": 100,
+        "cash": 28,
+        "deposit": 12,
+        "orderRef": "SIM-MIN-ORDER-A",
+        "pilotDays": 15,
+        "pilotRef": "SIM-PILOT-2",
+        "recordedOn": "2026-12-15",
+        "reservationRef": "SIM-RESERVE-12",
+        "reserveDays": 30,
+        "restrictedCash": 0
+      },
+      "visiblePacketSha256": "20a8ffe18a47e0cf8f0087752cedff36437dc356443bd02715bc85dd12b4c5b5"
+    },
+    "nextStep": [
+      "Keep this commitment on hold. Check which alternatives satisfy the mandate.",
+      "暫緩承諾，檢查哪些替代方案符合授權條件。"
+    ],
+    "open": [],
+    "owner": [
+      "Board and finance",
+      "董事會與財務團隊"
+    ],
+    "packetSha256": "20a8ffe18a47e0cf8f0087752cedff36437dc356443bd02715bc85dd12b4c5b5",
+    "permissions": {
+      "approve": false,
+      "execute": false,
+      "publish": false
+    },
+    "requestSha256": "462735096568207b5bdcb2380f8cf3c083b63e56ba3b5a38e16a45dbbe4a61ef",
+    "status": "hold",
+    "version": "decision-route/1",
+    "workflow": "capacity"
+  },
+  "version": "transfer-review/1",
+  "warning": [
+    "Use only current.handoff. A missing ID does not establish clearance. Confirm the latest file separately.",
+    "請只依 current.handoff 辦理。項目不再列出並不代表已通過，請另行確認檔案是否為最新版。"
+  ]
+}

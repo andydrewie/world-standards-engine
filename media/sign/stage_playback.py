@@ -220,6 +220,7 @@ def build(base, output, link=False, compact=False, reader=False):
     from wse.receipt_site import page as receipt_page
     from wse.community_site import page as community_page
     from apps.scope.chooser import assets as review_index
+    from operations import treasury_site
     for path, render in (("advance", advance_page), ("capacity", capacity_page),
                          ("match", match_page), ("trial", trial_page),
                          ("receipt", receipt_page), ("community", community_page)):
@@ -227,10 +228,14 @@ def build(base, output, link=False, compact=False, reader=False):
         put(path + "/index.html", render())
     for name, content in review_index(False, "main", reader=True).items():
         put(name, content)
+    for name, content in treasury_site.assets().items():
+        (output / name).parent.mkdir(parents=True, exist_ok=True)
+        put(name, content)
     landing = home(read("index.html"))
     extra = {}
     if reader:
         landing, extra["orderReader"] = order_view(landing)
+        landing = treasury_site.landing(landing)
     put("index.html", landing)
     put("before/index.html", film_page(read("before/index.html")))
     put("before/player.js", player(read("before/player.js")))
@@ -239,7 +244,7 @@ def build(base, output, link=False, compact=False, reader=False):
     release = json.loads(read("before/release.json"))
     player_files = {k[7:]: v for k, v in files.items() if k.startswith("before/") and k != "before/release.json"}
     put("before/release.json", canonical({**release, **refs, "files": player_files}))
-    site = {**raw, **refs, **extra, "routes": [*raw["routes"], "/standards/", "/diligence/", "/advance/", "/capacity/", "/match/", "/trial/", "/receipt/", "/community/"],
+    site = {**raw, **refs, **extra, "routes": [*raw["routes"], "/standards/", "/diligence/", "/advance/", "/capacity/", "/match/", "/trial/", "/receipt/", "/community/", *treasury_site.ROUTES],
             "standards": {"source": "docs/standards/WSE.html",
                                        "sha256": files["standards/index.html"]}, "files": files, "artifactId": digest(canonical(files))}
     (output / "site-manifest.json").write_bytes(canonical(site))
@@ -254,4 +259,13 @@ if __name__ == "__main__":
     ap.add_argument("--link", action="store_true", help="Use hard links to immutable input files")
     ap.add_argument("--compact", action="store_true", help="Serve the movies from the distribution only")
     ap.add_argument("--reader", action="store_true", help="Include the synchronized order input and brief")
-    build(**vars(ap.parse_args()))
+    ap.add_argument("--treasury-overlay", action="store_true",
+                    help="Write only changed paths for the pinned Pages tree. See operations/treasury_site.py")
+    args = ap.parse_args()
+    if args.treasury_overlay:
+        if args.link or args.compact or args.reader:
+            ap.error("Use --treasury-overlay alone for a partial build")
+        from operations.treasury_site import overlay
+        overlay(args.base, args.output)
+    else:
+        build(args.base, args.output, args.link, args.compact, args.reader)

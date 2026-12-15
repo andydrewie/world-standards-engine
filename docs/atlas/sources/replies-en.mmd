@@ -1,0 +1,22 @@
+flowchart TB
+    accTitle: One order, three replies
+    accDescr: A2 passed testing in this fictional order. Approval for A1 leaves consent open. Refusal stops the change. Written consent for A2 allows human review. No result authorizes execution.
+    change["Packaging adhesive A1 → A2<br/>Tests passed"]
+    prior["A1 approval only"]
+    refusal["Buyer declines A2"]
+    consent["A2 consent in writing"]
+    seek["open · seek-evidence<br/>Ask for written A2 consent."]
+    hold["no · hold-proposal<br/>Keep A1 in use."]
+    refer["yes · human-review<br/>Send for human review."]
+    authority["People decide.<br/>permissions.execute = false"]
+    change --> prior --> seek --> authority
+    change --> refusal --> hold --> authority
+    change --> consent --> refer --> authority
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef openItem fill:#ffead4,stroke:#923f1c,color:#692704
+    classDef blocked fill:#ffdfd9,stroke:#a33d2e,color:#79261c
+    classDef supported fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    class change,authority core
+    class prior,seek openItem
+    class refusal,hold blocked
+    class consent,refer supported

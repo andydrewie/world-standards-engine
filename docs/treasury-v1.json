@@ -1,0 +1,2774 @@
+{
+  "$defs": {
+    "buyerCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "clause": {
+          "$ref": "#/$defs/text"
+        },
+        "id": {
+          "$ref": "#/$defs/text"
+        },
+        "nextStep": {
+          "$ref": "#/$defs/labels"
+        },
+        "owner": {
+          "$ref": "#/$defs/labels"
+        },
+        "reason": {
+          "$ref": "#/$defs/labels"
+        },
+        "refs": {
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 0,
+          "type": "array"
+        },
+        "state": {
+          "enum": [
+            "block",
+            "open",
+            "supported"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/labels"
+        }
+      },
+      "required": [
+        "id",
+        "state",
+        "clause",
+        "refs",
+        "owner",
+        "title",
+        "reason",
+        "nextStep"
+      ],
+      "type": "object"
+    },
+    "calculation": {
+      "additionalProperties": false,
+      "properties": {
+        "atlas": {
+          "$ref": "#/$defs/digest"
+        },
+        "atlas_advance": {
+          "$ref": "#/$defs/digest"
+        },
+        "atlas_exposure": {
+          "$ref": "#/$defs/digest"
+        },
+        "board": {
+          "$ref": "#/$defs/digest"
+        },
+        "records": {
+          "$ref": "#/$defs/digest"
+        },
+        "route": {
+          "$ref": "#/$defs/digest"
+        },
+        "service": {
+          "$ref": "#/$defs/digest"
+        },
+        "treasury": {
+          "$ref": "#/$defs/digest"
+        },
+        "treasury_brief": {
+          "$ref": "#/$defs/digest"
+        },
+        "treasury_capital": {
+          "$ref": "#/$defs/digest"
+        },
+        "treasury_guard": {
+          "$ref": "#/$defs/digest"
+        },
+        "treasury_party": {
+          "$ref": "#/$defs/digest"
+        },
+        "treasury_recheck": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "treasury",
+        "treasury_party",
+        "treasury_capital",
+        "treasury_guard",
+        "treasury_brief",
+        "treasury_recheck",
+        "route",
+        "atlas",
+        "atlas_advance",
+        "atlas_exposure",
+        "board",
+        "service",
+        "records"
+      ],
+      "type": "object"
+    },
+    "capital": {
+      "additionalProperties": false,
+      "properties": {
+        "cash": {
+          "$ref": "#/$defs/capital.cash"
+        },
+        "delegation": {
+          "$ref": "#/$defs/capital.delegation"
+        },
+        "intent": {
+          "$ref": "#/$defs/capital.intent"
+        },
+        "operating": {
+          "$ref": "#/$defs/capital.operating"
+        },
+        "policy": {
+          "const": "buyer-capital/1"
+        },
+        "recovery": {
+          "$ref": "#/$defs/capital.recovery"
+        },
+        "supply": {
+          "$ref": "#/$defs/capital.supply"
+        }
+      },
+      "required": [
+        "policy",
+        "intent",
+        "cash",
+        "operating",
+        "delegation",
+        "supply",
+        "recovery"
+      ],
+      "type": "object"
+    },
+    "capital.cash": {
+      "additionalProperties": false,
+      "properties": {
+        "availableMinor": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recordedOn": {
+          "$ref": "#/$defs/date"
+        },
+        "ref": {
+          "$ref": "#/$defs/id"
+        },
+        "state": {
+          "enum": [
+            "current",
+            "missing",
+            "conflict",
+            "withdrawn"
+          ]
+        },
+        "validFrom": {
+          "$ref": "#/$defs/date"
+        },
+        "validThrough": {
+          "$ref": "#/$defs/date"
+        }
+      },
+      "required": [
+        "ref",
+        "recordedOn",
+        "validFrom",
+        "validThrough",
+        "state",
+        "availableMinor"
+      ],
+      "type": "object"
+    },
+    "capital.delegation": {
+      "additionalProperties": false,
+      "properties": {
+        "checker": {
+          "anyOf": [
+            {
+              "enum": [
+                "controller-1",
+                "controller-2",
+                "manager-3"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maker": {
+          "anyOf": [
+            {
+              "enum": [
+                "controller-1",
+                "controller-2",
+                "manager-3"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recordedOn": {
+          "$ref": "#/$defs/date"
+        },
+        "ref": {
+          "$ref": "#/$defs/id"
+        },
+        "state": {
+          "enum": [
+            "current",
+            "missing",
+            "conflict",
+            "withdrawn"
+          ]
+        },
+        "validFrom": {
+          "$ref": "#/$defs/date"
+        },
+        "validThrough": {
+          "$ref": "#/$defs/date"
+        }
+      },
+      "required": [
+        "ref",
+        "recordedOn",
+        "validFrom",
+        "validThrough",
+        "state",
+        "maker",
+        "checker"
+      ],
+      "type": "object"
+    },
+    "capital.intent": {
+      "additionalProperties": false,
+      "properties": {
+        "appetite": {
+          "anyOf": [
+            {
+              "enum": [
+                "balanced",
+                "guarded"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "contractRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "enum": [
+                "operations-director",
+                "sales-director"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "purpose": {
+          "anyOf": [
+            {
+              "enum": [
+                "line-7",
+                "discount"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recordedOn": {
+          "$ref": "#/$defs/date"
+        },
+        "ref": {
+          "$ref": "#/$defs/id"
+        },
+        "state": {
+          "enum": [
+            "current",
+            "missing",
+            "conflict",
+            "withdrawn"
+          ]
+        },
+        "supplierId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "validFrom": {
+          "$ref": "#/$defs/date"
+        },
+        "validThrough": {
+          "$ref": "#/$defs/date"
+        }
+      },
+      "required": [
+        "ref",
+        "recordedOn",
+        "validFrom",
+        "validThrough",
+        "state",
+        "supplierId",
+        "contractRef",
+        "owner",
+        "purpose",
+        "appetite"
+      ],
+      "type": "object"
+    },
+    "capital.operating": {
+      "additionalProperties": false,
+      "properties": {
+        "committedMinor": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recordedOn": {
+          "$ref": "#/$defs/date"
+        },
+        "ref": {
+          "$ref": "#/$defs/id"
+        },
+        "state": {
+          "enum": [
+            "current",
+            "missing",
+            "conflict",
+            "withdrawn"
+          ]
+        },
+        "stressMinor": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "validFrom": {
+          "$ref": "#/$defs/date"
+        },
+        "validThrough": {
+          "$ref": "#/$defs/date"
+        }
+      },
+      "required": [
+        "ref",
+        "recordedOn",
+        "validFrom",
+        "validThrough",
+        "state",
+        "committedMinor",
+        "stressMinor"
+      ],
+      "type": "object"
+    },
+    "capital.recovery": {
+      "additionalProperties": false,
+      "properties": {
+        "operationsRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "qualified": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recordedOn": {
+          "$ref": "#/$defs/date"
+        },
+        "ref": {
+          "$ref": "#/$defs/id"
+        },
+        "restoreDays": {
+          "anyOf": [
+            {
+              "maximum": 365,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "site": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "enum": [
+            "current",
+            "missing",
+            "conflict",
+            "withdrawn"
+          ]
+        },
+        "supplierId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tested": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "validFrom": {
+          "$ref": "#/$defs/date"
+        },
+        "validThrough": {
+          "$ref": "#/$defs/date"
+        }
+      },
+      "required": [
+        "ref",
+        "recordedOn",
+        "validFrom",
+        "validThrough",
+        "state",
+        "supplierId",
+        "operationsRef",
+        "site",
+        "qualified",
+        "tested",
+        "restoreDays"
+      ],
+      "type": "object"
+    },
+    "capital.supply": {
+      "additionalProperties": false,
+      "properties": {
+        "operationsRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recordedOn": {
+          "$ref": "#/$defs/date"
+        },
+        "ref": {
+          "$ref": "#/$defs/id"
+        },
+        "shareBps": {
+          "anyOf": [
+            {
+              "maximum": 10000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "site": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "enum": [
+            "current",
+            "missing",
+            "conflict",
+            "withdrawn"
+          ]
+        },
+        "stockDays": {
+          "anyOf": [
+            {
+              "maximum": 365,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "supplierId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "validFrom": {
+          "$ref": "#/$defs/date"
+        },
+        "validThrough": {
+          "$ref": "#/$defs/date"
+        }
+      },
+      "required": [
+        "ref",
+        "recordedOn",
+        "validFrom",
+        "validThrough",
+        "state",
+        "supplierId",
+        "operationsRef",
+        "shareBps",
+        "site",
+        "stockDays"
+      ],
+      "type": "object"
+    },
+    "code": {
+      "not": {
+        "const": "na"
+      },
+      "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$",
+      "type": "string"
+    },
+    "context": {
+      "additionalProperties": false,
+      "properties": {
+        "actionDate": {
+          "$ref": "#/$defs/date"
+        },
+        "advances": {
+          "items": {
+            "$ref": "#/$defs/snapshot"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "type": "array"
+        },
+        "entity": {
+          "const": "Example Buyer"
+        },
+        "intent": {
+          "$ref": "#/$defs/intent"
+        },
+        "period": {
+          "const": "December 2026"
+        },
+        "proposal": {
+          "const": "Illustrative advance for order 42"
+        },
+        "site": {
+          "const": "Procurement office"
+        }
+      },
+      "required": [
+        "proposal",
+        "entity",
+        "site",
+        "period",
+        "actionDate",
+        "advances"
+      ],
+      "type": "object"
+    },
+    "date": {
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": "string"
+    },
+    "digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "dossier": {
+      "additionalProperties": false,
+      "properties": {
+        "capital": {
+          "$ref": "#/$defs/capital"
+        },
+        "party": {
+          "$ref": "#/$defs/party"
+        },
+        "previousSha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/digest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "$ref": "#/$defs/code"
+        },
+        "recordedOn": {
+          "$ref": "#/$defs/date"
+        },
+        "ref": {
+          "$ref": "#/$defs/code"
+        },
+        "reviewer": {
+          "$ref": "#/$defs/code"
+        },
+        "subjectSha256": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "ref",
+        "reviewer",
+        "reason",
+        "recordedOn",
+        "previousSha256",
+        "subjectSha256",
+        "party",
+        "capital"
+      ],
+      "type": "object"
+    },
+    "error": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "enum": [
+            "input",
+            "file",
+            "terms",
+            "controls",
+            "engine",
+            "receipt",
+            "usage"
+          ]
+        },
+        "message": {
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "version": {
+          "const": "treasury-error/1"
+        }
+      },
+      "required": [
+        "version",
+        "error",
+        "message"
+      ],
+      "type": "object"
+    },
+    "exposure": {
+      "additionalProperties": false,
+      "properties": {
+        "advanceMinor": {
+          "maximum": 4503599627370495,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "claimedGuaranteeMinor": {
+          "maximum": 4503599627370495,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "currency": {
+          "const": "USD"
+        },
+        "existingMinor": {
+          "anyOf": [
+            {
+              "maximum": 4503599627370495,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "guaranteeRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limitMinor": {
+          "anyOf": [
+            {
+              "maximum": 4503599627370495,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "advanceMinor",
+        "existingMinor",
+        "limitMinor",
+        "currency",
+        "claimedGuaranteeMinor",
+        "guaranteeRef"
+      ],
+      "type": "object"
+    },
+    "handoff": {
+      "enum": [
+        "hold-proposal",
+        "seek-evidence",
+        "human-review",
+        "reassess"
+      ]
+    },
+    "id": {
+      "maxLength": 64,
+      "not": {
+        "const": "na"
+      },
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "intent": {
+      "additionalProperties": false,
+      "properties": {
+        "affected": {
+          "$ref": "#/$defs/text"
+        },
+        "authorityRef": {
+          "$ref": "#/$defs/text"
+        },
+        "declaredOn": {
+          "$ref": "#/$defs/date"
+        },
+        "dependencies": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "$ref": "#/$defs/text"
+              },
+              "ref": {
+                "$ref": "#/$defs/text"
+              },
+              "resource": {
+                "$ref": "#/$defs/text"
+              },
+              "supplier": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "required": [
+              "supplier",
+              "kind",
+              "resource",
+              "ref"
+            ],
+            "type": "object"
+          },
+          "minItems": 0,
+          "type": "array"
+        },
+        "objective": {
+          "$ref": "#/$defs/text"
+        },
+        "owner": {
+          "$ref": "#/$defs/text"
+        },
+        "preference": {
+          "$ref": "#/$defs/text"
+        },
+        "purpose": {
+          "$ref": "#/$defs/text"
+        },
+        "reconsiderWhen": {
+          "$ref": "#/$defs/text"
+        },
+        "values": {
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "version": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "purpose",
+        "objective",
+        "version",
+        "owner",
+        "authorityRef",
+        "affected",
+        "preference",
+        "reconsiderWhen",
+        "declaredOn",
+        "values",
+        "dependencies"
+      ],
+      "type": "object"
+    },
+    "labels": {
+      "items": {
+        "$ref": "#/$defs/text"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "matter": {
+      "additionalProperties": false,
+      "properties": {
+        "need": {
+          "$ref": "#/$defs/text"
+        },
+        "owner": {
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "reasons": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "clause": {
+                "$ref": "#/$defs/text"
+              },
+              "id": {
+                "$ref": "#/$defs/text"
+              },
+              "pointer": {
+                "$ref": "#/$defs/text"
+              },
+              "refs": {
+                "items": {
+                  "$ref": "#/$defs/text"
+                },
+                "minItems": 0,
+                "type": "array"
+              },
+              "state": {
+                "enum": [
+                  "block",
+                  "open"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "state",
+              "clause",
+              "refs"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "request": {
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "required": [
+        "need",
+        "owner",
+        "request",
+        "reasons"
+      ],
+      "type": "object"
+    },
+    "nativeRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "cutoff": {
+          "$ref": "#/$defs/date"
+        },
+        "expectedPacketSha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "expectedWorkflow": {
+          "const": "advance"
+        },
+        "packet": {
+          "$ref": "#/$defs/packet"
+        },
+        "previous": {
+          "$ref": "#/$defs/date"
+        },
+        "version": {
+          "const": "decision-request/1"
+        }
+      },
+      "required": [
+        "version",
+        "cutoff",
+        "packet"
+      ],
+      "type": "object"
+    },
+    "nativeResult": {
+      "additionalProperties": false,
+      "properties": {
+        "actionDate": {
+          "$ref": "#/$defs/date"
+        },
+        "blocking": {
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 0,
+          "type": "array"
+        },
+        "cutoff": {
+          "$ref": "#/$defs/date"
+        },
+        "digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "excludedLater": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "handoff": {
+          "$ref": "#/$defs/handoff"
+        },
+        "historicalOnly": {
+          "type": "boolean"
+        },
+        "manualSources": {
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 0,
+          "type": "array"
+        },
+        "native": {
+          "properties": {
+            "executionAuthorized": {
+              "const": false
+            },
+            "schema": {
+              "const": "wse-source-result/3"
+            }
+          },
+          "required": [
+            "schema",
+            "executionAuthorized",
+            "advanceReview"
+          ],
+          "type": "object"
+        },
+        "nextStep": {
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "open": {
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 0,
+          "type": "array"
+        },
+        "owner": {
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "packetSha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "permissions": {
+          "$ref": "#/$defs/permissions"
+        },
+        "requestSha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "version": {
+          "const": "decision-route/1"
+        },
+        "workflow": {
+          "const": "advance"
+        }
+      },
+      "required": [
+        "handoff",
+        "historicalOnly",
+        "blocking",
+        "open",
+        "manualSources",
+        "owner",
+        "nextStep",
+        "cutoff",
+        "actionDate",
+        "digest",
+        "requestSha256",
+        "permissions",
+        "version",
+        "workflow",
+        "status",
+        "packetSha256",
+        "excludedLater",
+        "native"
+      ],
+      "type": "object"
+    },
+    "packet": {
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/context"
+        },
+        "records": {
+          "items": {
+            "$ref": "#/$defs/record"
+          },
+          "maxItems": 1024,
+          "minItems": 0,
+          "type": "array"
+        },
+        "schema": {
+          "const": "wse-source-review/3"
+        },
+        "sources": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "edition": {
+                "$ref": "#/$defs/text"
+              },
+              "id": {
+                "$ref": "#/$defs/text"
+              },
+              "sha256": {
+                "$ref": "#/$defs/digest"
+              }
+            },
+            "required": [
+              "id",
+              "edition",
+              "sha256"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema",
+        "context",
+        "sources",
+        "records"
+      ],
+      "type": "object"
+    },
+    "party": {
+      "additionalProperties": false,
+      "properties": {
+        "accounts": {
+          "items": {
+            "$ref": "#/$defs/party.accounts"
+          },
+          "maxItems": 128,
+          "minItems": 0,
+          "type": "array"
+        },
+        "contacts": {
+          "items": {
+            "$ref": "#/$defs/party.contacts"
+          },
+          "maxItems": 128,
+          "minItems": 0,
+          "type": "array"
+        },
+        "contracts": {
+          "items": {
+            "$ref": "#/$defs/party.contracts"
+          },
+          "maxItems": 128,
+          "minItems": 0,
+          "type": "array"
+        },
+        "exceptions": {
+          "items": {
+            "$ref": "#/$defs/party.exceptions"
+          },
+          "maxItems": 128,
+          "minItems": 0,
+          "type": "array"
+        },
+        "mandates": {
+          "items": {
+            "$ref": "#/$defs/party.mandates"
+          },
+          "maxItems": 128,
+          "minItems": 0,
+          "type": "array"
+        },
+        "ownership": {
+          "items": {
+            "$ref": "#/$defs/party.ownership"
+          },
+          "maxItems": 128,
+          "minItems": 0,
+          "type": "array"
+        },
+        "policy": {
+          "const": "buyer-party/1"
+        },
+        "providers": {
+          "items": {
+            "$ref": "#/$defs/party.providers"
+          },
+          "maxItems": 128,
+          "minItems": 0,
+          "type": "array"
+        },
+        "restrictions": {
+          "items": {
+            "$ref": "#/$defs/party.restrictions"
+          },
+          "maxItems": 128,
+          "minItems": 0,
+          "type": "array"
+        }
+      },
+      "required": [
+        "policy",
+        "ownership",
+        "restrictions",
+        "contacts",
+        "accounts",
+        "contracts",
+        "mandates",
+        "providers",
+        "exceptions"
+      ],
+      "type": "object"
+    },
+    "party.accounts": {
+      "additionalProperties": false,
+      "properties": {
+        "channel": {
+          "enum": [
+            "callback",
+            "request",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "contactId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "holderId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recordedOn": {
+          "$ref": "#/$defs/date"
+        },
+        "ref": {
+          "$ref": "#/$defs/id"
+        },
+        "requesterId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "confirmed",
+            "denied",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "terms": {
+          "$ref": "#/$defs/partyTerms"
+        },
+        "validFrom": {
+          "$ref": "#/$defs/date"
+        },
+        "validThrough": {
+          "$ref": "#/$defs/date"
+        },
+        "verifierId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "withdrawnOn": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "ref",
+        "recordedOn",
+        "validFrom",
+        "validThrough",
+        "withdrawnOn",
+        "terms",
+        "holderId",
+        "requesterId",
+        "verifierId",
+        "contactId",
+        "channel",
+        "status"
+      ],
+      "type": "object"
+    },
+    "party.contacts": {
+      "additionalProperties": false,
+      "properties": {
+        "contactId": {
+          "$ref": "#/$defs/id"
+        },
+        "recordedOn": {
+          "$ref": "#/$defs/date"
+        },
+        "ref": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "enum": [
+            "listed",
+            "revoked",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "supplierId": {
+          "$ref": "#/$defs/id"
+        },
+        "validFrom": {
+          "$ref": "#/$defs/date"
+        },
+        "validThrough": {
+          "$ref": "#/$defs/date"
+        },
+        "withdrawnOn": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "ref",
+        "recordedOn",
+        "validFrom",
+        "validThrough",
+        "withdrawnOn",
+        "supplierId",
+        "contactId",
+        "status"
+      ],
+      "type": "object"
+    },
+    "party.contracts": {
+      "additionalProperties": false,
+      "properties": {
+        "collection": {
+          "enum": [
+            "direct",
+            "agent",
+            "forbidden",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "discharge": {
+          "enum": [
+            "full",
+            "none",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "recordedOn": {
+          "$ref": "#/$defs/date"
+        },
+        "ref": {
+          "$ref": "#/$defs/id"
+        },
+        "secondDemand": {
+          "enum": [
+            "barred",
+            "retained",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "signerId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "terms": {
+          "$ref": "#/$defs/partyTerms"
+        },
+        "validFrom": {
+          "$ref": "#/$defs/date"
+        },
+        "validThrough": {
+          "$ref": "#/$defs/date"
+        },
+        "withdrawnOn": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "ref",
+        "recordedOn",
+        "validFrom",
+        "validThrough",
+        "withdrawnOn",
+        "terms",
+        "collection",
+        "discharge",
+        "secondDemand",
+        "signerId"
+      ],
+      "type": "object"
+    },
+    "party.exceptions": {
+      "additionalProperties": false,
+      "properties": {
+        "limitMinor": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "marketId": {
+          "$ref": "#/$defs/id"
+        },
+        "providerRef": {
+          "$ref": "#/$defs/id"
+        },
+        "recordedOn": {
+          "$ref": "#/$defs/date"
+        },
+        "ref": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "enum": [
+            "granted",
+            "denied",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "terms": {
+          "$ref": "#/$defs/partyTerms"
+        },
+        "validFrom": {
+          "$ref": "#/$defs/date"
+        },
+        "validThrough": {
+          "$ref": "#/$defs/date"
+        },
+        "withdrawnOn": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "ref",
+        "recordedOn",
+        "validFrom",
+        "validThrough",
+        "withdrawnOn",
+        "terms",
+        "providerRef",
+        "marketId",
+        "limitMinor",
+        "status"
+      ],
+      "type": "object"
+    },
+    "party.mandates": {
+      "additionalProperties": false,
+      "properties": {
+        "limitMinor": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recordedOn": {
+          "$ref": "#/$defs/date"
+        },
+        "ref": {
+          "$ref": "#/$defs/id"
+        },
+        "signerId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "signed",
+            "revoked",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "terms": {
+          "$ref": "#/$defs/partyTerms"
+        },
+        "validFrom": {
+          "$ref": "#/$defs/date"
+        },
+        "validThrough": {
+          "$ref": "#/$defs/date"
+        },
+        "withdrawnOn": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "ref",
+        "recordedOn",
+        "validFrom",
+        "validThrough",
+        "withdrawnOn",
+        "terms",
+        "signerId",
+        "limitMinor",
+        "status"
+      ],
+      "type": "object"
+    },
+    "party.ownership": {
+      "additionalProperties": false,
+      "properties": {
+        "ownerIds": {
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "maxItems": 32,
+          "minItems": 0,
+          "type": "array"
+        },
+        "ownershipRef": {
+          "$ref": "#/$defs/id"
+        },
+        "partyId": {
+          "$ref": "#/$defs/id"
+        },
+        "recordedOn": {
+          "$ref": "#/$defs/date"
+        },
+        "ref": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "enum": [
+            "traced",
+            "rejected",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "validFrom": {
+          "$ref": "#/$defs/date"
+        },
+        "validThrough": {
+          "$ref": "#/$defs/date"
+        },
+        "withdrawnOn": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "ref",
+        "recordedOn",
+        "validFrom",
+        "validThrough",
+        "withdrawnOn",
+        "partyId",
+        "ownershipRef",
+        "ownerIds",
+        "status"
+      ],
+      "type": "object"
+    },
+    "party.providers": {
+      "additionalProperties": false,
+      "properties": {
+        "beneficiaryId": {
+          "$ref": "#/$defs/id"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "type": "string"
+        },
+        "marketId": {
+          "$ref": "#/$defs/id"
+        },
+        "marketsRef": {
+          "$ref": "#/$defs/id"
+        },
+        "providerId": {
+          "$ref": "#/$defs/id"
+        },
+        "recordedOn": {
+          "$ref": "#/$defs/date"
+        },
+        "ref": {
+          "$ref": "#/$defs/id"
+        },
+        "service": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "enum": [
+            "permitted",
+            "exception",
+            "denied",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "supplierId": {
+          "$ref": "#/$defs/id"
+        },
+        "validFrom": {
+          "$ref": "#/$defs/date"
+        },
+        "validThrough": {
+          "$ref": "#/$defs/date"
+        },
+        "withdrawnOn": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "ref",
+        "recordedOn",
+        "validFrom",
+        "validThrough",
+        "withdrawnOn",
+        "supplierId",
+        "beneficiaryId",
+        "providerId",
+        "marketsRef",
+        "marketId",
+        "currency",
+        "service",
+        "status"
+      ],
+      "type": "object"
+    },
+    "party.restrictions": {
+      "additionalProperties": false,
+      "properties": {
+        "marketId": {
+          "$ref": "#/$defs/id"
+        },
+        "recordedOn": {
+          "$ref": "#/$defs/date"
+        },
+        "ref": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "enum": [
+            "clear",
+            "restricted",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "subjectId": {
+          "$ref": "#/$defs/id"
+        },
+        "validFrom": {
+          "$ref": "#/$defs/date"
+        },
+        "validThrough": {
+          "$ref": "#/$defs/date"
+        },
+        "withdrawnOn": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "ref",
+        "recordedOn",
+        "validFrom",
+        "validThrough",
+        "withdrawnOn",
+        "subjectId",
+        "marketId",
+        "status"
+      ],
+      "type": "object"
+    },
+    "partyTerms": {
+      "additionalProperties": false,
+      "properties": {
+        "accountToken": {
+          "$ref": "#/$defs/id"
+        },
+        "advanceMinor": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "beneficiaryId": {
+          "$ref": "#/$defs/id"
+        },
+        "contractRef": {
+          "$ref": "#/$defs/id"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "type": "string"
+        },
+        "instructionRef": {
+          "$ref": "#/$defs/id"
+        },
+        "marketsRef": {
+          "$ref": "#/$defs/id"
+        },
+        "providerId": {
+          "$ref": "#/$defs/id"
+        },
+        "snapshotOn": {
+          "$ref": "#/$defs/date"
+        },
+        "supplierId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "supplierId",
+        "beneficiaryId",
+        "providerId",
+        "marketsRef",
+        "accountToken",
+        "contractRef",
+        "instructionRef",
+        "snapshotOn",
+        "currency",
+        "advanceMinor"
+      ],
+      "type": "object"
+    },
+    "permissions": {
+      "additionalProperties": false,
+      "properties": {
+        "approve": {
+          "const": false
+        },
+        "execute": {
+          "const": false
+        },
+        "publish": {
+          "const": false
+        }
+      },
+      "required": [
+        "execute",
+        "approve",
+        "publish"
+      ],
+      "type": "object"
+    },
+    "recheck": {
+      "additionalProperties": false,
+      "else": {
+        "properties": {
+          "handoff": {
+            "not": {
+              "const": "reassess"
+            }
+          },
+          "staleReasons": {
+            "items": {
+              "$ref": "#/$defs/text"
+            },
+            "maxItems": 0,
+            "minItems": 0,
+            "type": "array"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "historicalOnly": {
+            "const": true
+          }
+        }
+      },
+      "properties": {
+        "actionDate": {
+          "$ref": "#/$defs/date"
+        },
+        "blocking": {
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 0,
+          "type": "array"
+        },
+        "cutoff": {
+          "$ref": "#/$defs/date"
+        },
+        "digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "execution": {
+          "additionalProperties": false,
+          "properties": {
+            "binarySha256": {
+              "$ref": "#/$defs/digest"
+            },
+            "comparisonSha256": {
+              "$ref": "#/$defs/digest"
+            },
+            "ruleSemantics": {
+              "const": "treasury-handoff/1"
+            },
+            "targetLockSha256": {
+              "$ref": "#/$defs/digest"
+            }
+          },
+          "required": [
+            "ruleSemantics",
+            "targetLockSha256",
+            "binarySha256",
+            "comparisonSha256"
+          ],
+          "type": "object"
+        },
+        "fileSha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "handoff": {
+          "$ref": "#/$defs/handoff"
+        },
+        "historicalOnly": {
+          "type": "boolean"
+        },
+        "manualSources": {
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 0,
+          "type": "array"
+        },
+        "nextStep": {
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "open": {
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 0,
+          "type": "array"
+        },
+        "owner": {
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "permissions": {
+          "$ref": "#/$defs/permissions"
+        },
+        "requestSha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "reviewedOn": {
+          "$ref": "#/$defs/date"
+        },
+        "savedHandoff": {
+          "$ref": "#/$defs/handoff"
+        },
+        "savedPayment": {
+          "additionalProperties": false,
+          "properties": {
+            "accountToken": {
+              "$ref": "#/$defs/text"
+            },
+            "advanceMinor": {
+              "maximum": 4503599627370495,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "beneficiaryId": {
+              "$ref": "#/$defs/text"
+            },
+            "currency": {
+              "const": "USD"
+            },
+            "grossMinor": {
+              "anyOf": [
+                {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "instructionRef": {
+              "$ref": "#/$defs/text"
+            },
+            "limitMinor": {
+              "anyOf": [
+                {
+                  "maximum": 4503599627370495,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "minimumExcessMinor": {
+              "anyOf": [
+                {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "recordedOn": {
+              "$ref": "#/$defs/date"
+            }
+          },
+          "required": [
+            "beneficiaryId",
+            "accountToken",
+            "instructionRef",
+            "recordedOn",
+            "currency",
+            "advanceMinor",
+            "grossMinor",
+            "limitMinor",
+            "minimumExcessMinor"
+          ],
+          "type": "object"
+        },
+        "savedResultSha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "savedStatus": {
+          "$ref": "#/$defs/status"
+        },
+        "staleReasons": {
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 0,
+          "type": "array"
+        },
+        "statementSha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/digest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "version": {
+          "const": "treasury-recheck/1"
+        }
+      },
+      "required": [
+        "handoff",
+        "historicalOnly",
+        "blocking",
+        "open",
+        "manualSources",
+        "owner",
+        "nextStep",
+        "cutoff",
+        "actionDate",
+        "digest",
+        "requestSha256",
+        "permissions",
+        "fileSha256",
+        "staleReasons",
+        "version",
+        "savedHandoff",
+        "savedStatus",
+        "savedResultSha256",
+        "statementSha256",
+        "reviewedOn",
+        "savedPayment",
+        "execution"
+      ],
+      "then": {
+        "properties": {
+          "handoff": {
+            "const": "reassess"
+          },
+          "staleReasons": {
+            "items": {
+              "$ref": "#/$defs/text"
+            },
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      },
+      "type": "object"
+    },
+    "record": {
+      "additionalProperties": false,
+      "else": {
+        "not": {
+          "required": [
+            "validThrough"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "lane": {
+            "const": "evidence"
+          },
+          "state": {
+            "const": "yes"
+          }
+        }
+      },
+      "properties": {
+        "entity": {
+          "$ref": "#/$defs/text"
+        },
+        "key": {
+          "$ref": "#/$defs/text"
+        },
+        "lane": {
+          "enum": [
+            "scope",
+            "evidence"
+          ]
+        },
+        "period": {
+          "$ref": "#/$defs/text"
+        },
+        "recorded": {
+          "$ref": "#/$defs/date"
+        },
+        "ref": {
+          "$ref": "#/$defs/text"
+        },
+        "reviewer": {
+          "$ref": "#/$defs/text"
+        },
+        "scope": {
+          "$ref": "#/$defs/digest"
+        },
+        "site": {
+          "$ref": "#/$defs/text"
+        },
+        "state": {
+          "enum": [
+            "yes",
+            "no",
+            "unknown",
+            "conflict",
+            "withdrawn"
+          ]
+        },
+        "validThrough": {
+          "$ref": "#/$defs/date"
+        }
+      },
+      "required": [
+        "key",
+        "ref",
+        "reviewer",
+        "entity",
+        "site",
+        "period",
+        "scope",
+        "recorded",
+        "lane",
+        "state"
+      ],
+      "then": {
+        "required": [
+          "validThrough"
+        ]
+      },
+      "type": "object"
+    },
+    "request": {
+      "additionalProperties": false,
+      "properties": {
+        "dossiers": {
+          "items": {
+            "$ref": "#/$defs/dossier"
+          },
+          "maxItems": 64,
+          "minItems": 0,
+          "type": "array"
+        },
+        "profile": {
+          "const": "line-7-treasury/1"
+        },
+        "register": {
+          "additionalProperties": false,
+          "properties": {
+            "expectedSha256": {
+              "$ref": "#/$defs/digest"
+            },
+            "ref": {
+              "$ref": "#/$defs/code"
+            },
+            "state": {
+              "enum": [
+                "matched",
+                "newer",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "ref",
+            "state",
+            "expectedSha256"
+          ],
+          "type": "object"
+        },
+        "request": {
+          "$ref": "#/$defs/nativeRequest"
+        },
+        "version": {
+          "const": "treasury-request/1"
+        }
+      },
+      "required": [
+        "version",
+        "profile",
+        "request",
+        "dossiers",
+        "register"
+      ],
+      "type": "object"
+    },
+    "result": {
+      "additionalProperties": false,
+      "else": {
+        "properties": {
+          "handoff": {
+            "not": {
+              "const": "reassess"
+            }
+          },
+          "staleReasons": {
+            "items": {
+              "$ref": "#/$defs/text"
+            },
+            "maxItems": 0,
+            "minItems": 0,
+            "type": "array"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "historicalOnly": {
+            "const": true
+          }
+        }
+      },
+      "properties": {
+        "actionDate": {
+          "$ref": "#/$defs/date"
+        },
+        "base": {
+          "$ref": "#/$defs/nativeResult"
+        },
+        "blocking": {
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 0,
+          "type": "array"
+        },
+        "buyerFile": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/buyerCheck"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "cutoff": {
+          "$ref": "#/$defs/date"
+        },
+        "digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "excludedLater": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "execution": {
+          "additionalProperties": false,
+          "properties": {
+            "binarySha256": {
+              "$ref": "#/$defs/digest"
+            },
+            "buyerModules": {
+              "$ref": "#/$defs/calculation"
+            },
+            "ruleSemantics": {
+              "const": "treasury-handoff/1"
+            },
+            "targetLockSha256": {
+              "$ref": "#/$defs/digest"
+            }
+          },
+          "required": [
+            "ruleSemantics",
+            "targetLockSha256",
+            "binarySha256",
+            "buyerModules"
+          ],
+          "type": "object"
+        },
+        "exposure": {
+          "additionalProperties": false,
+          "properties": {
+            "advanceMinor": {
+              "maximum": 4503599627370495,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "claimedGuaranteeMinor": {
+              "maximum": 4503599627370495,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "currency": {
+              "const": "USD"
+            },
+            "existingMinor": {
+              "anyOf": [
+                {
+                  "maximum": 4503599627370495,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "grossMinor": {
+              "anyOf": [
+                {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "guaranteeCreditedMinor": {
+              "const": 0
+            },
+            "guaranteeRef": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "limitMinor": {
+              "anyOf": [
+                {
+                  "maximum": 4503599627370495,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "limitStatus": {
+              "enum": [
+                "within",
+                "exceeded",
+                "unknown"
+              ]
+            },
+            "lowerBoundMinor": {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "minimumExcessMinor": {
+              "anyOf": [
+                {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "advanceMinor",
+            "existingMinor",
+            "limitMinor",
+            "currency",
+            "claimedGuaranteeMinor",
+            "guaranteeRef",
+            "grossMinor",
+            "lowerBoundMinor",
+            "limitStatus",
+            "minimumExcessMinor",
+            "guaranteeCreditedMinor"
+          ],
+          "type": "object"
+        },
+        "fileSha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "followUp": {
+          "additionalProperties": false,
+          "properties": {
+            "historicalOnly": {
+              "type": "boolean"
+            },
+            "matters": {
+              "items": {
+                "$ref": "#/$defs/matter"
+              },
+              "minItems": 0,
+              "type": "array"
+            }
+          },
+          "required": [
+            "historicalOnly",
+            "matters"
+          ],
+          "type": "object"
+        },
+        "handoff": {
+          "$ref": "#/$defs/handoff"
+        },
+        "historicalOnly": {
+          "type": "boolean"
+        },
+        "manualSources": {
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 0,
+          "type": "array"
+        },
+        "nextStep": {
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "open": {
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 0,
+          "type": "array"
+        },
+        "owner": {
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "permissions": {
+          "$ref": "#/$defs/permissions"
+        },
+        "profile": {
+          "const": "line-7-treasury/1"
+        },
+        "requestSha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "reviewedFiles": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "reason": {
+                "$ref": "#/$defs/code"
+              },
+              "recordedOn": {
+                "$ref": "#/$defs/date"
+              },
+              "ref": {
+                "$ref": "#/$defs/code"
+              },
+              "reviewer": {
+                "$ref": "#/$defs/code"
+              },
+              "sha256": {
+                "$ref": "#/$defs/digest"
+              }
+            },
+            "required": [
+              "ref",
+              "reviewer",
+              "reason",
+              "recordedOn",
+              "sha256"
+            ],
+            "type": "object"
+          },
+          "minItems": 0,
+          "type": "array"
+        },
+        "staleReasons": {
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 0,
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "version": {
+          "const": "treasury-result/1"
+        },
+        "visibleSha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "workflow": {
+          "const": "treasury"
+        }
+      },
+      "required": [
+        "handoff",
+        "historicalOnly",
+        "blocking",
+        "open",
+        "manualSources",
+        "owner",
+        "nextStep",
+        "cutoff",
+        "actionDate",
+        "digest",
+        "requestSha256",
+        "permissions",
+        "fileSha256",
+        "staleReasons",
+        "version",
+        "profile",
+        "workflow",
+        "status",
+        "excludedLater",
+        "base",
+        "checks",
+        "reviewedFiles",
+        "buyerFile",
+        "visibleSha256",
+        "followUp",
+        "execution",
+        "exposure"
+      ],
+      "then": {
+        "properties": {
+          "handoff": {
+            "const": "reassess"
+          },
+          "staleReasons": {
+            "items": {
+              "$ref": "#/$defs/text"
+            },
+            "minItems": 1,
+            "type": "array"
+          }
+        }
+      },
+      "type": "object"
+    },
+    "snapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "accountToken": {
+          "$ref": "#/$defs/text"
+        },
+        "beneficiaryId": {
+          "$ref": "#/$defs/text"
+        },
+        "contractRef": {
+          "$ref": "#/$defs/text"
+        },
+        "exposure": {
+          "$ref": "#/$defs/exposure"
+        },
+        "instructionRef": {
+          "$ref": "#/$defs/text"
+        },
+        "marketsRef": {
+          "$ref": "#/$defs/text"
+        },
+        "operationsRef": {
+          "$ref": "#/$defs/text"
+        },
+        "ownershipRef": {
+          "$ref": "#/$defs/text"
+        },
+        "providerId": {
+          "$ref": "#/$defs/text"
+        },
+        "recordedOn": {
+          "$ref": "#/$defs/date"
+        },
+        "supplierId": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "recordedOn",
+        "exposure",
+        "supplierId",
+        "contractRef",
+        "marketsRef",
+        "ownershipRef",
+        "operationsRef",
+        "beneficiaryId",
+        "accountToken",
+        "providerId",
+        "instructionRef"
+      ],
+      "type": "object"
+    },
+    "statement": {
+      "additionalProperties": false,
+      "properties": {
+        "actionDate": {
+          "$ref": "#/$defs/date"
+        },
+        "checkedOn": {
+          "$ref": "#/$defs/date"
+        },
+        "custodian": {
+          "$ref": "#/$defs/code"
+        },
+        "fileSha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "profile": {
+          "$ref": "#/$defs/text"
+        },
+        "ref": {
+          "$ref": "#/$defs/code"
+        },
+        "state": {
+          "enum": [
+            "matched",
+            "newer",
+            "unknown"
+          ]
+        },
+        "subjectSha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "version": {
+          "const": "treasury-register/1"
+        }
+      },
+      "required": [
+        "version",
+        "profile",
+        "custodian",
+        "ref",
+        "fileSha256",
+        "subjectSha256",
+        "actionDate",
+        "checkedOn",
+        "state"
+      ],
+      "type": "object"
+    },
+    "status": {
+      "enum": [
+        "hold",
+        "investigate",
+        "human-review"
+      ]
+    },
+    "text": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Structural envelopes. Only the native evaluator checks pinned sources, integer encoding, dates, revision links, scopes, identities, amounts and the complete result. See TREASURY.md.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/request"
+    },
+    {
+      "$ref": "#/$defs/result"
+    },
+    {
+      "$ref": "#/$defs/statement"
+    },
+    {
+      "$ref": "#/$defs/recheck"
+    },
+    {
+      "$ref": "#/$defs/error"
+    }
+  ],
+  "title": "Fictional supplier advance review, version 1"
+}

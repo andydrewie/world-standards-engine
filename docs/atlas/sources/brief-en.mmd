@@ -1,0 +1,20 @@
+flowchart TB
+    accTitle: Can we switch the adhesive?
+    accDescr: In this fictional order, each active check counts once. A1 approval alone and a refusal of A2 both leave 15 of 16 checks supported. Only written consent for A2 supports referral. Production requires separate approval.
+    current["A2 passed testing.<br/>Consent covers A1 only."]
+    question["Ready for human review?<br/>Open · 15/16 checks supported"]
+    ask["Keep A1. Ask the buyer<br/>to approve A2 in writing."]
+    decline["Buyer refuses A2<br/>No · 15/16 checks supported"]
+    consent["Buyer approves A2 in writing<br/>Yes · 16/16 checks supported"]
+    approval["Production requires<br/>separate approval."]
+    current --> question --> ask
+    ask --> decline
+    ask --> consent --> approval
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef openItem fill:#ffead4,stroke:#923f1c,color:#692704
+    classDef blocked fill:#ffdfd9,stroke:#a33d2e,color:#79261c
+    classDef supported fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    class current,ask,approval core
+    class question openItem
+    class decline blocked
+    class consent supported

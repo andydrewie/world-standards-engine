@@ -1,0 +1,25 @@
+flowchart TB
+    accTitle: WSE 可以在哪裡協助決策？
+    accDescr: 構想中的開放協定讓不同系統交換提案與審查結果。人或 AI 代理提出方案，組織訂定目標與規則。WSE 核對佐證，由有權人員決定。外部系統只執行獲准的行動，結果可供下次提案參考。
+    %% eyebrow: 研究假設
+    %% heading: WSE 可以在哪裡<br/>協助決策？
+    %% question: 不同系統能否讀懂<br/>同一份審查結果？
+    actor["人或 AI 代理<br/>提出行動方案，<br/>附上有日期的佐證。"]
+    org["組織<br/>訂定目標與<br/>強制規則。"]
+    subgraph protocol["開放決策協定構想"]
+        request["共通請求格式<br/>行動方案、政策與事實"]
+        engine["WSE<br/>逐項核對要求<br/>及相關佐證。"]
+        response["共通回覆格式<br/>截止日的判斷、<br/>待查事項與下一步"]
+        request --> engine --> response
+    end
+    person["有權決策的人<br/>核准、否決，<br/>或要求修改。"]
+    system["外部系統<br/>執行已核准的<br/>行動方案。"]
+    actor & org --> request
+    response --> person
+    person -->|核准後| system
+    system -. 實際結果供下次提案參考 .-> actor
+    classDef core fill:#0c3436,color:#ffffff,stroke:#0c3436
+    classDef choice fill:#ffead4,color:#923f1c,stroke:#c0764d
+    class engine core
+    class person choice
+    style protocol fill:#e3f3e9,stroke:#09685d,color:#0c3436,stroke-dasharray:5 4

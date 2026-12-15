@@ -1,0 +1,6 @@
+{
+  "basis": "A saved receipt pins the imported evaluator. A receiver with a changed module must reject every old receipt before evaluating its supplied register. A controlled receipt error contains no handoff or authorization. These repeated transfers do not enlarge the original sample.",
+  "source": "first/saved.json.gz",
+  "cases": ["absent","comparison","due","early","gap","late","limit","mismatch","mixed","newer","ready","reconciled","reviewer","unknown"],
+  "expected": {"error":"receipt","handoff":null,"count":14}
+}

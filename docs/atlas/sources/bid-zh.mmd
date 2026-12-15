@@ -1,0 +1,22 @@
+flowchart TB
+    accTitle: 這項承諾有多少佐證？
+    accDescr: 這筆模擬報價的再生電力佐證仍缺 300,000 kWh。兩種損益平衡試算各只變更一項假設，都無法補足用電佐證。
+    bid["客戶報價模擬試算"]
+    demand["用電需求<br/>1,200,000 kWh"]
+    covered["有佐證<br/>900,000 kWh"]
+    gap["缺口<br/>300,000 kWh"]
+    costs["損益平衡<br/>分別試算兩種情境"]
+    price["原價不變<br/>接單機率 40% → 50%"]
+    odds["維持 40% 接單機率<br/>每件加價 4.50 美元"]
+    bid --> demand
+    demand --> covered
+    demand --> gap
+    bid --> costs
+    costs --> price
+    costs --> odds
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef record fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    classDef openItem fill:#ffead4,stroke:#923f1c,color:#692704
+    class bid,demand,costs core
+    class covered,price,odds record
+    class gap openItem

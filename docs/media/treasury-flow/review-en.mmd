@@ -1,0 +1,36 @@
+---
+config:
+  flowchart:
+    nodeSpacing: 18
+    rankSpacing: 28
+    padding: 9
+---
+flowchart TB
+    accTitle: How WSE reviews a supplier advance
+    accDescr: A person or AI agent proposes to pay on 18 Dec. Reviewers identify the workflow, applicable requirements, buyer limits and dated evidence. WSE checks the proposal. As of 16 December 2026 this fictional buyer would be USD 10,000 over its USD 100,000 cap. Hold the advance. The brief and JSON separate findings at the cutoff from what to do now. Only authorized people can decide. Keep each review and resubmit changes.
+    proposal["A person or AI agent<br/>proposes to pay on 18 Dec"]
+    workflow["Identify the workflow<br/>Fictional supplier advance"]
+    terms["In force on that date<br/>Standards, laws<br/>and contracts"]
+    mandate["Buyer’s goal and cap<br/>Secure supply<br/>USD 100,000 gross"]
+    evidence["Dated evidence<br/>Payee, account and<br/>contract records"]
+    review["WSE review<br/>Match scope and dates<br/>Find hard stops and gaps<br/>Retest alternatives"]
+    findings["One brief + JSON<br/>Findings as of 16 Dec 2026<br/>USD 110,000 gross<br/>USD 10,000 over the cap"]
+    handoff["Current handoff<br/>First match applies<br/>Outdated review → Reassess<br/>Hard stop → Hold<br/>Open question → Seek evidence<br/>Otherwise → Refer for review"]
+    history["Keep each review<br/>Submit changes for a new review"]
+    authority["Authorized people decide<br/>WSE cannot release funds"]
+    proposal --> workflow
+    workflow --> terms & mandate & evidence
+    terms & mandate & evidence --> review
+    review --> findings
+    findings --> handoff
+    findings --> history
+    handoff -->|On referral| authority
+    history -.-> proposal
+    classDef input fill:#fffdf7,stroke:#668c81,color:#0c3436
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffdf7,stroke-width:2px
+    classDef output fill:#e0f2e8,stroke:#448471,color:#0c3436
+    classDef human fill:#ffebd2,stroke:#b4542c,color:#63270e
+    class proposal,workflow,terms,mandate,evidence,history input
+    class review core
+    class findings,handoff output
+    class authority human

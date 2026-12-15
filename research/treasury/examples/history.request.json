@@ -1,0 +1,810 @@
+{
+  "dossiers": [
+    {
+      "capital": {
+        "cash": {
+          "availableMinor": 15000000,
+          "recordedOn": "2026-12-14",
+          "ref": "treasury-cash-v1",
+          "state": "current",
+          "validFrom": "2026-12-14",
+          "validThrough": "2026-12-31"
+        },
+        "delegation": {
+          "checker": "controller-2",
+          "maker": "controller-1",
+          "recordedOn": "2026-12-14",
+          "ref": "buyer-roster-v1",
+          "state": "current",
+          "validFrom": "2026-12-14",
+          "validThrough": "2026-12-31"
+        },
+        "intent": {
+          "appetite": "balanced",
+          "contractRef": "contract-42-v1",
+          "owner": "operations-director",
+          "purpose": "line-7",
+          "recordedOn": "2026-12-14",
+          "ref": "mandate-7-v1",
+          "state": "current",
+          "supplierId": "vendor-17",
+          "validFrom": "2026-12-14",
+          "validThrough": "2026-12-31"
+        },
+        "operating": {
+          "committedMinor": 4000000,
+          "recordedOn": "2026-12-14",
+          "ref": "outflows-30d-v1",
+          "state": "current",
+          "stressMinor": 2500000,
+          "validFrom": "2026-12-14",
+          "validThrough": "2026-12-31"
+        },
+        "policy": "buyer-capital/1",
+        "recovery": {
+          "operationsRef": "sites-v1",
+          "qualified": true,
+          "recordedOn": "2026-12-14",
+          "ref": "line-7-drill-v1",
+          "restoreDays": 10,
+          "site": "fab-08",
+          "state": "current",
+          "supplierId": "vendor-21",
+          "tested": true,
+          "validFrom": "2026-12-14",
+          "validThrough": "2026-12-31"
+        },
+        "supply": {
+          "operationsRef": "sites-v1",
+          "recordedOn": "2026-12-14",
+          "ref": "line-7-source-v1",
+          "shareBps": 5500,
+          "site": "fab-07",
+          "state": "current",
+          "stockDays": 8,
+          "supplierId": "vendor-17",
+          "validFrom": "2026-12-14",
+          "validThrough": "2026-12-31"
+        }
+      },
+      "party": {
+        "accounts": [
+          {
+            "channel": "callback",
+            "contactId": "contact-07",
+            "holderId": "vendor-17",
+            "recordedOn": "2026-12-14",
+            "ref": "callback-2026-12-14",
+            "requesterId": "maker-02",
+            "status": "confirmed",
+            "terms": {
+              "accountToken": "vault-01",
+              "advanceMinor": 2500000,
+              "beneficiaryId": "vendor-17",
+              "contractRef": "contract-42-v1",
+              "currency": "USD",
+              "instructionRef": "payment-v1",
+              "marketsRef": "trade-route-1",
+              "providerId": "provider-03",
+              "snapshotOn": "2026-12-14",
+              "supplierId": "vendor-17"
+            },
+            "validFrom": "2026-12-14",
+            "validThrough": "2026-12-31",
+            "verifierId": "checker-04",
+            "withdrawnOn": null
+          }
+        ],
+        "contacts": [
+          {
+            "contactId": "contact-07",
+            "recordedOn": "2026-12-01",
+            "ref": "directory-2026-12-01",
+            "status": "listed",
+            "supplierId": "vendor-17",
+            "validFrom": "2026-12-01",
+            "validThrough": "2026-12-31",
+            "withdrawnOn": null
+          }
+        ],
+        "contracts": [
+          {
+            "collection": "direct",
+            "discharge": "full",
+            "recordedOn": "2026-12-14",
+            "ref": "agreement-2026-12-14",
+            "secondDemand": "barred",
+            "signerId": "delegate-17",
+            "terms": {
+              "accountToken": "vault-01",
+              "advanceMinor": 2500000,
+              "beneficiaryId": "vendor-17",
+              "contractRef": "contract-42-v1",
+              "currency": "USD",
+              "instructionRef": "payment-v1",
+              "marketsRef": "trade-route-1",
+              "providerId": "provider-03",
+              "snapshotOn": "2026-12-14",
+              "supplierId": "vendor-17"
+            },
+            "validFrom": "2026-12-14",
+            "validThrough": "2026-12-31",
+            "withdrawnOn": null
+          }
+        ],
+        "exceptions": [],
+        "mandates": [],
+        "ownership": [
+          {
+            "ownerIds": [
+              "owner-17",
+              "owner-18"
+            ],
+            "ownershipRef": "owners-v1",
+            "partyId": "vendor-17",
+            "recordedOn": "2026-12-14",
+            "ref": "file-vendor-17-2026-12-14",
+            "status": "traced",
+            "validFrom": "2026-12-14",
+            "validThrough": "2026-12-31",
+            "withdrawnOn": null
+          },
+          {
+            "ownerIds": [
+              "owner-01"
+            ],
+            "ownershipRef": "owners-v1",
+            "partyId": "buyer-42",
+            "recordedOn": "2026-12-14",
+            "ref": "file-buyer-42-2026-12-14",
+            "status": "traced",
+            "validFrom": "2026-12-14",
+            "validThrough": "2026-12-31",
+            "withdrawnOn": null
+          },
+          {
+            "ownerIds": [
+              "owner-08"
+            ],
+            "ownershipRef": "owners-v1",
+            "partyId": "guarantor-08",
+            "recordedOn": "2026-12-14",
+            "ref": "file-guarantor-08-2026-12-14",
+            "status": "traced",
+            "validFrom": "2026-12-14",
+            "validThrough": "2026-12-31",
+            "withdrawnOn": null
+          },
+          {
+            "ownerIds": [
+              "owner-03"
+            ],
+            "ownershipRef": "owners-v1",
+            "partyId": "provider-03",
+            "recordedOn": "2026-12-14",
+            "ref": "file-provider-03-2026-12-14",
+            "status": "traced",
+            "validFrom": "2026-12-14",
+            "validThrough": "2026-12-31",
+            "withdrawnOn": null
+          }
+        ],
+        "policy": "buyer-party/1",
+        "providers": [
+          {
+            "beneficiaryId": "vendor-17",
+            "currency": "USD",
+            "marketId": "market-a",
+            "marketsRef": "trade-route-1",
+            "providerId": "provider-03",
+            "recordedOn": "2026-12-14",
+            "ref": "service-market-a-2026-12-14",
+            "service": "supplier-advance",
+            "status": "permitted",
+            "supplierId": "vendor-17",
+            "validFrom": "2026-12-14",
+            "validThrough": "2026-12-31",
+            "withdrawnOn": null
+          },
+          {
+            "beneficiaryId": "vendor-17",
+            "currency": "USD",
+            "marketId": "market-b",
+            "marketsRef": "trade-route-1",
+            "providerId": "provider-03",
+            "recordedOn": "2026-12-14",
+            "ref": "service-market-b-2026-12-14",
+            "service": "supplier-advance",
+            "status": "permitted",
+            "supplierId": "vendor-17",
+            "validFrom": "2026-12-14",
+            "validThrough": "2026-12-31",
+            "withdrawnOn": null
+          }
+        ],
+        "restrictions": [
+          {
+            "marketId": "market-a",
+            "recordedOn": "2026-12-14",
+            "ref": "review-vendor-17-market-a-2026-12-14",
+            "status": "clear",
+            "subjectId": "vendor-17",
+            "validFrom": "2026-12-14",
+            "validThrough": "2026-12-31",
+            "withdrawnOn": null
+          },
+          {
+            "marketId": "market-b",
+            "recordedOn": "2026-12-14",
+            "ref": "review-vendor-17-market-b-2026-12-14",
+            "status": "clear",
+            "subjectId": "vendor-17",
+            "validFrom": "2026-12-14",
+            "validThrough": "2026-12-31",
+            "withdrawnOn": null
+          },
+          {
+            "marketId": "market-a",
+            "recordedOn": "2026-12-14",
+            "ref": "review-buyer-42-market-a-2026-12-14",
+            "status": "clear",
+            "subjectId": "buyer-42",
+            "validFrom": "2026-12-14",
+            "validThrough": "2026-12-31",
+            "withdrawnOn": null
+          },
+          {
+            "marketId": "market-b",
+            "recordedOn": "2026-12-14",
+            "ref": "review-buyer-42-market-b-2026-12-14",
+            "status": "clear",
+            "subjectId": "buyer-42",
+            "validFrom": "2026-12-14",
+            "validThrough": "2026-12-31",
+            "withdrawnOn": null
+          },
+          {
+            "marketId": "market-a",
+            "recordedOn": "2026-12-14",
+            "ref": "review-guarantor-08-market-a-2026-12-14",
+            "status": "clear",
+            "subjectId": "guarantor-08",
+            "validFrom": "2026-12-14",
+            "validThrough": "2026-12-31",
+            "withdrawnOn": null
+          },
+          {
+            "marketId": "market-b",
+            "recordedOn": "2026-12-14",
+            "ref": "review-guarantor-08-market-b-2026-12-14",
+            "status": "clear",
+            "subjectId": "guarantor-08",
+            "validFrom": "2026-12-14",
+            "validThrough": "2026-12-31",
+            "withdrawnOn": null
+          },
+          {
+            "marketId": "market-a",
+            "recordedOn": "2026-12-14",
+            "ref": "review-owner-01-market-a-2026-12-14",
+            "status": "clear",
+            "subjectId": "owner-01",
+            "validFrom": "2026-12-14",
+            "validThrough": "2026-12-31",
+            "withdrawnOn": null
+          },
+          {
+            "marketId": "market-b",
+            "recordedOn": "2026-12-14",
+            "ref": "review-owner-01-market-b-2026-12-14",
+            "status": "clear",
+            "subjectId": "owner-01",
+            "validFrom": "2026-12-14",
+            "validThrough": "2026-12-31",
+            "withdrawnOn": null
+          },
+          {
+            "marketId": "market-a",
+            "recordedOn": "2026-12-14",
+            "ref": "review-owner-03-market-a-2026-12-14",
+            "status": "clear",
+            "subjectId": "owner-03",
+            "validFrom": "2026-12-14",
+            "validThrough": "2026-12-31",
+            "withdrawnOn": null
+          },
+          {
+            "marketId": "market-b",
+            "recordedOn": "2026-12-14",
+            "ref": "review-owner-03-market-b-2026-12-14",
+            "status": "clear",
+            "subjectId": "owner-03",
+            "validFrom": "2026-12-14",
+            "validThrough": "2026-12-31",
+            "withdrawnOn": null
+          },
+          {
+            "marketId": "market-a",
+            "recordedOn": "2026-12-14",
+            "ref": "review-owner-08-market-a-2026-12-14",
+            "status": "clear",
+            "subjectId": "owner-08",
+            "validFrom": "2026-12-14",
+            "validThrough": "2026-12-31",
+            "withdrawnOn": null
+          },
+          {
+            "marketId": "market-b",
+            "recordedOn": "2026-12-14",
+            "ref": "review-owner-08-market-b-2026-12-14",
+            "status": "clear",
+            "subjectId": "owner-08",
+            "validFrom": "2026-12-14",
+            "validThrough": "2026-12-31",
+            "withdrawnOn": null
+          },
+          {
+            "marketId": "market-a",
+            "recordedOn": "2026-12-14",
+            "ref": "review-owner-17-market-a-2026-12-14",
+            "status": "clear",
+            "subjectId": "owner-17",
+            "validFrom": "2026-12-14",
+            "validThrough": "2026-12-31",
+            "withdrawnOn": null
+          },
+          {
+            "marketId": "market-b",
+            "recordedOn": "2026-12-14",
+            "ref": "review-owner-17-market-b-2026-12-14",
+            "status": "clear",
+            "subjectId": "owner-17",
+            "validFrom": "2026-12-14",
+            "validThrough": "2026-12-31",
+            "withdrawnOn": null
+          },
+          {
+            "marketId": "market-a",
+            "recordedOn": "2026-12-14",
+            "ref": "review-owner-18-market-a-2026-12-14",
+            "status": "clear",
+            "subjectId": "owner-18",
+            "validFrom": "2026-12-14",
+            "validThrough": "2026-12-31",
+            "withdrawnOn": null
+          },
+          {
+            "marketId": "market-b",
+            "recordedOn": "2026-12-14",
+            "ref": "review-owner-18-market-b-2026-12-14",
+            "status": "clear",
+            "subjectId": "owner-18",
+            "validFrom": "2026-12-14",
+            "validThrough": "2026-12-31",
+            "withdrawnOn": null
+          },
+          {
+            "marketId": "market-a",
+            "recordedOn": "2026-12-14",
+            "ref": "review-provider-03-market-a-2026-12-14",
+            "status": "clear",
+            "subjectId": "provider-03",
+            "validFrom": "2026-12-14",
+            "validThrough": "2026-12-31",
+            "withdrawnOn": null
+          },
+          {
+            "marketId": "market-b",
+            "recordedOn": "2026-12-14",
+            "ref": "review-provider-03-market-b-2026-12-14",
+            "status": "clear",
+            "subjectId": "provider-03",
+            "validFrom": "2026-12-14",
+            "validThrough": "2026-12-31",
+            "withdrawnOn": null
+          }
+        ]
+      },
+      "previousSha256": null,
+      "reason": "initial",
+      "recordedOn": "2026-12-14",
+      "ref": "file-14",
+      "reviewer": "reviewer-2",
+      "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16"
+    }
+  ],
+  "profile": "line-7-treasury/1",
+  "register": {
+    "expectedSha256": "5e8a529b860fe229df61f47e2856f5a0e8d2cc2ddfe6429fa0f1cbd4a9068c36",
+    "ref": "fictional-register",
+    "state": "matched"
+  },
+  "request": {
+    "cutoff": "2026-12-14",
+    "expectedPacketSha256": "762fe73747f13ec85bffc0e603f48ab80db05a97159b5eb39da736e8d26038f1",
+    "expectedWorkflow": "advance",
+    "packet": {
+      "context": {
+        "actionDate": "2026-12-18",
+        "advances": [
+          {
+            "accountToken": "vault-01",
+            "beneficiaryId": "vendor-17",
+            "contractRef": "contract-42-v1",
+            "exposure": {
+              "advanceMinor": 2500000,
+              "claimedGuaranteeMinor": 5000000,
+              "currency": "USD",
+              "existingMinor": 6000000,
+              "guaranteeRef": "undertaking-g1",
+              "limitMinor": 10000000
+            },
+            "instructionRef": "payment-v1",
+            "marketsRef": "trade-route-1",
+            "operationsRef": "sites-v1",
+            "ownershipRef": "owners-v1",
+            "providerId": "provider-03",
+            "recordedOn": "2026-12-14",
+            "supplierId": "vendor-17"
+          },
+          {
+            "accountToken": "vault-02",
+            "beneficiaryId": "affiliate-39",
+            "contractRef": "contract-42-v1",
+            "exposure": {
+              "advanceMinor": 2500000,
+              "claimedGuaranteeMinor": 5000000,
+              "currency": "USD",
+              "existingMinor": 6000000,
+              "guaranteeRef": "undertaking-g1",
+              "limitMinor": 10000000
+            },
+            "instructionRef": "payment-v2",
+            "marketsRef": "trade-route-1",
+            "operationsRef": "sites-v1",
+            "ownershipRef": "owners-v1",
+            "providerId": "provider-03",
+            "recordedOn": "2026-12-15",
+            "supplierId": "vendor-17"
+          },
+          {
+            "accountToken": "vault-02",
+            "beneficiaryId": "affiliate-39",
+            "contractRef": "contract-42-v1",
+            "exposure": {
+              "advanceMinor": 5000000,
+              "claimedGuaranteeMinor": 5000000,
+              "currency": "USD",
+              "existingMinor": 6000000,
+              "guaranteeRef": "undertaking-g1",
+              "limitMinor": 10000000
+            },
+            "instructionRef": "payment-v2",
+            "marketsRef": "trade-route-1",
+            "operationsRef": "sites-v1",
+            "ownershipRef": "owners-v1",
+            "providerId": "provider-03",
+            "recordedOn": "2026-12-16",
+            "supplierId": "vendor-17"
+          }
+        ],
+        "entity": "Example Buyer",
+        "period": "December 2026",
+        "proposal": "Illustrative advance for order 42",
+        "site": "Procurement office"
+      },
+      "records": [
+        {
+          "entity": "Example Buyer",
+          "key": "wse-advance.identity",
+          "lane": "scope",
+          "period": "December 2026",
+          "recorded": "2026-12-14",
+          "ref": "Example record for wse-advance.identity / scope",
+          "reviewer": "Simulated reviewer",
+          "scope": "ff5bf7862bb49cae14bd66fa794963dd86c1c1b38603b01cb20bbb1ebe26e027",
+          "site": "Procurement office",
+          "state": "yes"
+        },
+        {
+          "entity": "Example Buyer",
+          "key": "wse-advance.identity",
+          "lane": "evidence",
+          "period": "December 2026",
+          "recorded": "2026-12-14",
+          "ref": "Example record for wse-advance.identity / evidence",
+          "reviewer": "Simulated reviewer",
+          "scope": "16694d78342651dafb9c90613612e3c81b65ef9d2a79df836f6704b22bbc02ee",
+          "site": "Procurement office",
+          "state": "yes",
+          "validThrough": "2026-12-31"
+        },
+        {
+          "entity": "Example Buyer",
+          "key": "wse-advance.ownership",
+          "lane": "scope",
+          "period": "December 2026",
+          "recorded": "2026-12-14",
+          "ref": "Example record for wse-advance.ownership / scope",
+          "reviewer": "Simulated reviewer",
+          "scope": "8a895f231e5218383e38e2b50bb00f0c0690d87935575e769f2593c7a9c26abf",
+          "site": "Procurement office",
+          "state": "yes"
+        },
+        {
+          "entity": "Example Buyer",
+          "key": "wse-advance.ownership",
+          "lane": "evidence",
+          "period": "December 2026",
+          "recorded": "2026-12-14",
+          "ref": "Example record for wse-advance.ownership / evidence",
+          "reviewer": "Simulated reviewer",
+          "scope": "ae089536e8ac060e45e3a4be2f4cec8557421ce641549e27949cf6593eb7b755",
+          "site": "Procurement office",
+          "state": "yes",
+          "validThrough": "2026-12-31"
+        },
+        {
+          "entity": "Example Buyer",
+          "key": "wse-advance.restrictions",
+          "lane": "scope",
+          "period": "December 2026",
+          "recorded": "2026-12-14",
+          "ref": "Example record for wse-advance.restrictions / scope",
+          "reviewer": "Simulated reviewer",
+          "scope": "8f0b29b5ed0175d42ffc6551a1c8a1a7cdf90b4bf02ba9b0866341129c77ade5",
+          "site": "Procurement office",
+          "state": "yes"
+        },
+        {
+          "entity": "Example Buyer",
+          "key": "wse-advance.restrictions",
+          "lane": "evidence",
+          "period": "December 2026",
+          "recorded": "2026-12-14",
+          "ref": "Example record for wse-advance.restrictions / evidence",
+          "reviewer": "Simulated reviewer",
+          "scope": "691950df33990aaaa4edd423166a89cd8e276a892b33f719b6482289ffb480df",
+          "site": "Procurement office",
+          "state": "yes",
+          "validThrough": "2026-12-31"
+        },
+        {
+          "entity": "Example Buyer",
+          "key": "wse-advance.conduct",
+          "lane": "scope",
+          "period": "December 2026",
+          "recorded": "2026-12-14",
+          "ref": "Example record for wse-advance.conduct / scope",
+          "reviewer": "Simulated reviewer",
+          "scope": "af705acff23f4745c71a2627bb4524da3f3f40634dd0dc6b5db151a5f6972e8f",
+          "site": "Procurement office",
+          "state": "yes"
+        },
+        {
+          "entity": "Example Buyer",
+          "key": "wse-advance.conduct",
+          "lane": "evidence",
+          "period": "December 2026",
+          "recorded": "2026-12-14",
+          "ref": "Example record for wse-advance.conduct / evidence",
+          "reviewer": "Simulated reviewer",
+          "scope": "5323d282e3262cd2183ce53ddb6f7866138dbf0b5aa851e2ce4d5007e3e9cafb",
+          "site": "Procurement office",
+          "state": "yes",
+          "validThrough": "2026-12-31"
+        },
+        {
+          "entity": "Example Buyer",
+          "key": "wse-advance.capacity",
+          "lane": "scope",
+          "period": "December 2026",
+          "recorded": "2026-12-14",
+          "ref": "Example record for wse-advance.capacity / scope",
+          "reviewer": "Simulated reviewer",
+          "scope": "98e27bc70311157e05ae46fe38cbcc26f03bfd3f991c37f5c2f4b7596df6db7d",
+          "site": "Procurement office",
+          "state": "yes"
+        },
+        {
+          "entity": "Example Buyer",
+          "key": "wse-advance.capacity",
+          "lane": "evidence",
+          "period": "December 2026",
+          "recorded": "2026-12-14",
+          "ref": "Example record for wse-advance.capacity / evidence",
+          "reviewer": "Simulated reviewer",
+          "scope": "726428f2e7dbe98160763e5a64a561cf2a3a9ab98a019f7d9d950548f743a173",
+          "site": "Procurement office",
+          "state": "yes",
+          "validThrough": "2026-12-31"
+        },
+        {
+          "entity": "Example Buyer",
+          "key": "wse-advance.operations",
+          "lane": "scope",
+          "period": "December 2026",
+          "recorded": "2026-12-14",
+          "ref": "Example record for wse-advance.operations / scope",
+          "reviewer": "Simulated reviewer",
+          "scope": "c28fb6f4ddf92ca96236597b8c891201e4f9c04b09fdf9e90a03f708f6e1d4e4",
+          "site": "Procurement office",
+          "state": "yes"
+        },
+        {
+          "entity": "Example Buyer",
+          "key": "wse-advance.operations",
+          "lane": "evidence",
+          "period": "December 2026",
+          "recorded": "2026-12-14",
+          "ref": "Example record for wse-advance.operations / evidence",
+          "reviewer": "Simulated reviewer",
+          "scope": "16c8b7a91555bfd5349a2f76026f601b7437c5d6139a15aa43d32600d21a4239",
+          "site": "Procurement office",
+          "state": "yes",
+          "validThrough": "2026-12-31"
+        },
+        {
+          "entity": "Example Buyer",
+          "key": "wse-advance.exposure",
+          "lane": "scope",
+          "period": "December 2026",
+          "recorded": "2026-12-14",
+          "ref": "Example record for wse-advance.exposure / scope",
+          "reviewer": "Simulated reviewer",
+          "scope": "29c7d9a37b2c5fca77922aebff0a539f90153487e7f19607e79a4bc29bcb48f2",
+          "site": "Procurement office",
+          "state": "yes"
+        },
+        {
+          "entity": "Example Buyer",
+          "key": "wse-advance.exposure",
+          "lane": "evidence",
+          "period": "December 2026",
+          "recorded": "2026-12-14",
+          "ref": "Example record for wse-advance.exposure / evidence",
+          "reviewer": "Simulated reviewer",
+          "scope": "5829ea52141bee4ca0d2aafe978ce409a56c57ef0b76506572e5f5dc7afd7b4f",
+          "site": "Procurement office",
+          "state": "yes",
+          "validThrough": "2026-12-31"
+        },
+        {
+          "entity": "Example Buyer",
+          "key": "wse-advance.recourse",
+          "lane": "scope",
+          "period": "December 2026",
+          "recorded": "2026-12-14",
+          "ref": "Example record for wse-advance.recourse / scope",
+          "reviewer": "Simulated reviewer",
+          "scope": "e0c976be0f56e8cb0bb80b94c7ac886b92a4a2cbe7794c008c9c95e5605091ad",
+          "site": "Procurement office",
+          "state": "yes"
+        },
+        {
+          "entity": "Example Buyer",
+          "key": "wse-advance.recourse",
+          "lane": "evidence",
+          "period": "December 2026",
+          "recorded": "2026-12-14",
+          "ref": "Example record for wse-advance.recourse / evidence",
+          "reviewer": "Simulated reviewer",
+          "scope": "72828d7b3ef6cac392211e59aa0aeefb9c1beab987a1ae8f174889cb01b6dc75",
+          "site": "Procurement office",
+          "state": "yes",
+          "validThrough": "2026-12-31"
+        },
+        {
+          "entity": "Example Buyer",
+          "key": "wse-advance.provider",
+          "lane": "scope",
+          "period": "December 2026",
+          "recorded": "2026-12-14",
+          "ref": "Example record for wse-advance.provider / scope",
+          "reviewer": "Simulated reviewer",
+          "scope": "f5f40637bd898152ab414054673156cb4a4399b9fc81f45072fa306d38956e6d",
+          "site": "Procurement office",
+          "state": "yes"
+        },
+        {
+          "entity": "Example Buyer",
+          "key": "wse-advance.provider",
+          "lane": "evidence",
+          "period": "December 2026",
+          "recorded": "2026-12-14",
+          "ref": "Example record for wse-advance.provider / evidence",
+          "reviewer": "Simulated reviewer",
+          "scope": "3feea15ca03a6f1b9f11eb3ac26363a1d2aef1a76cfa8145b136e4bd8159b53d",
+          "site": "Procurement office",
+          "state": "yes",
+          "validThrough": "2026-12-31"
+        },
+        {
+          "entity": "Example Buyer",
+          "key": "wse-advance.account",
+          "lane": "scope",
+          "period": "December 2026",
+          "recorded": "2026-12-14",
+          "ref": "Example record for wse-advance.account / scope",
+          "reviewer": "Simulated reviewer",
+          "scope": "f92db4f098656397ab807c818fae15ec73caf38d4fa76dcc6ab27ec81545496e",
+          "site": "Procurement office",
+          "state": "yes"
+        },
+        {
+          "entity": "Example Buyer",
+          "key": "wse-advance.account",
+          "lane": "evidence",
+          "period": "December 2026",
+          "recorded": "2026-12-14",
+          "ref": "Example record for wse-advance.account / evidence",
+          "reviewer": "Simulated reviewer",
+          "scope": "011f22060968822f7a6f35d4274466ba5af53763040f31acd9a725b2ac846a20",
+          "site": "Procurement office",
+          "state": "yes",
+          "validThrough": "2026-12-31"
+        },
+        {
+          "entity": "Example Buyer",
+          "key": "wse-advance.discharge",
+          "lane": "scope",
+          "period": "December 2026",
+          "recorded": "2026-12-14",
+          "ref": "Example record for wse-advance.discharge / scope",
+          "reviewer": "Simulated reviewer",
+          "scope": "1e6b356c93bfdf1b4b71619ed03eec9aad95fc6367755b0829b20cb3542bb0a6",
+          "site": "Procurement office",
+          "state": "yes"
+        },
+        {
+          "entity": "Example Buyer",
+          "key": "wse-advance.discharge",
+          "lane": "evidence",
+          "period": "December 2026",
+          "recorded": "2026-12-14",
+          "ref": "Example record for wse-advance.discharge / evidence",
+          "reviewer": "Simulated reviewer",
+          "scope": "447ff9e3f45ab2e46ef4f243b1b7843cfc6aabb412bbaf8a68b3c804b6d6e111",
+          "site": "Procurement office",
+          "state": "yes",
+          "validThrough": "2026-12-31"
+        },
+        {
+          "entity": "Example Buyer",
+          "key": "wse-advance.authority",
+          "lane": "scope",
+          "period": "December 2026",
+          "recorded": "2026-12-14",
+          "ref": "Example record for wse-advance.authority / scope",
+          "reviewer": "Simulated reviewer",
+          "scope": "9b06bee437f22f3a63015dff485da4253fe67abeb392d340ed54c0b4bf00783f",
+          "site": "Procurement office",
+          "state": "yes"
+        },
+        {
+          "entity": "Example Buyer",
+          "key": "wse-advance.authority",
+          "lane": "evidence",
+          "period": "December 2026",
+          "recorded": "2026-12-14",
+          "ref": "Example record for wse-advance.authority / evidence",
+          "reviewer": "Simulated reviewer",
+          "scope": "691579b707b3b7d9ea1d5742c3f0565a8c24633e7db7653c1dd8a8adf5fa0371",
+          "site": "Procurement office",
+          "state": "yes",
+          "validThrough": "2026-12-31"
+        }
+      ],
+      "schema": "wse-source-review/3",
+      "sources": [
+        {
+          "edition": "WSE v1.0 · 14 December 2026",
+          "id": "wse-advance",
+          "sha256": "bad8ec06d19a6bb391801e9bcbe58af0670a4fc52c1af7bde94f80b28346b2f6"
+        }
+      ]
+    },
+    "version": "decision-request/1"
+  },
+  "version": "treasury-request/1"
+}

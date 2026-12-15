@@ -1,0 +1,18 @@
+flowchart TB
+    accTitle: Follow a phone through the supply chain
+    accDescr: In this illustrative chain, materials move through refining, components, assembly, freight, retail, use and recovery. Recovered materials can return as inputs.
+    materials["01 · Materials"]
+    refining["02 · Refining"]
+    parts["03 · Components"]
+    assembly["04 · Assembly"]
+    freight["05 · Freight"]
+    retail["06 · Retail"]
+    use["07 · Use"]
+    recovery["08 · Recovery"]
+    materials --> refining --> parts --> assembly
+    assembly --> freight --> retail --> use --> recovery
+    recovery -. Recovered materials can return .-> materials
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef stage fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    class assembly core
+    class materials,refining,parts,freight,retail,use,recovery stage

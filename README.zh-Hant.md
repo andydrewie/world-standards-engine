@@ -1,10 +1,10 @@
 # World Standards Engine
 
-**供應商換了收款人，昨天做完的查核，哪些還能沿用？**
+**供應商改由關係企業收款，昨天的查核還能沿用幾項？** 這筆模擬訂單原有 12 項查核，5 項仍成立。昨天回電確認的是供應商的帳戶，財務人員還得查證關係企業的帳戶。
 
-World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸入提案、適用要求與有日期的佐證，便能看出哪些判定仍成立、哪些問題阻礙決策、該由誰跟進。在本機執行，決策者看摘要，AI 代理讀 JSON。承諾支出或開工仍須由權責人員核准。
+World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸入提案、適用要求與有日期的佐證，便能看出哪些判定有變、哪些問題阻礙決策、該由誰跟進。決策者看摘要，AI 代理讀 JSON。承諾支出或開工仍須由權責人員核准。
 
-[查看收款人變更](https://andydrewie.github.io/world-standards-engine/advance/?lang=zh-Hant) · [選擇決策案例](https://andydrewie.github.io/world-standards-engine/reviews/zh-Hant.html) · [在本機執行](#在本機執行) · [決策 API](docs/ROUTE.md#本機決策介面) · [English](README.md)
+[比較 10 個付款情境](https://andydrewie.github.io/world-standards-engine/treasury/zh-Hant.html) · [選擇決策案例](https://andydrewie.github.io/world-standards-engine/reviews/zh-Hant.html) · [在本機執行](#在本機執行) · [命令列與 JSON](#命令列與-json) · [English](README.md)
 
 [▶ 在你答應之前 · 國語 59.4 秒](https://andydrewie.github.io/world-standards-engine/before/twin-pinions.html?lang=zh-Hant) · [橫式 MP4](https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/landscape-cmn-zh-Hant.mp4) · [直式 MP4](https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/portrait-cmn-zh-Hant.mp4) · [製作紀錄](media/sign/README.md)
 
@@ -16,6 +16,17 @@ World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸
 </a>
 
 **降價能補上買方的同意嗎？** 片中的產線成本估計上限下修了新臺幣 5,000 萬元。買方核准的是 B 版，工廠要做的卻是 C 版。團隊仍須確認買方同意 C 版，並查核水回收測試的展延依據。最後簽准的是預算，開工和撥款仍須另行授權。
+
+## 決策流程
+
+人或 AI 代理提出方案。審查人員列明適用要求、附有日期的佐證，以及組織的目標與限制。WSE 依截止日當時掌握的佐證做出判定，另列目前該做的事。權責人員決定是否核准，後續執行在 WSE 之外另行辦理。條件或佐證有變時，再將提案送審。
+
+<picture>
+  <source media="(max-width: 720px)" srcset="docs/atlas/architecture-zh-small.svg">
+  <img width="100%" src="docs/atlas/architecture-zh.svg" alt="人或 AI 代理提案。WSE 核對適用要求、佐證及組織的決策目標，列出當時的判定與現在的下一步。權責人員決定是否核准，另行執行。條件改變時可重審。">
+</picture>
+
+[**WSE 圖解導覽**](docs/atlas/README.zh-Hant.md) · [線上瀏覽圖解](https://andydrewie.github.io/world-standards-engine/atlas/zh-Hant.html) · [開放決策協定的研究構想](docs/JUDGMENT.md#繁體中文)
 
 <a name="要查哪些要求"></a>
 
@@ -40,7 +51,7 @@ World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸
 | [收購公司](docs/standards/tasks.md#task-acquisition)後，最大客戶能解約嗎？ | [控制權變更條款、營收集中度、替代訂單](docs/ACQUISITION-DILIGENCE.md) |
 | [非投資等級債券](docs/standards/tasks.md#task-high-yield)的發行人還得出錢嗎？ | [債券契約、到期表、已承諾的融資額度](docs/HIGH-YIELD.md) |
 
-[**供應商改由關係企業收款。**](https://andydrewie.github.io/world-standards-engine/advance/?lang=zh-Hant) 在這個模擬案例中，7 項查核須重做，5 項仍成立。接著預付金額提高，總額超過買方上限。[查看規則](docs/standards/advance.md) · [輸入](cases/route/advance.json) → [結果](runs/route/advance.json)
+[**逐項查看原有的 12 項查核。**](https://andydrewie.github.io/world-standards-engine/advance/?lang=zh-Hant) 收款人變更後，7 項須重查。預付金額提高後，還要重查財務能力與曝險。[查看規則](docs/standards/advance.md) · [輸入](cases/route/advance.json) → [結果](runs/route/advance.json)
 
 **手上的佐證適用於這次提案嗎？** 切換三個模擬案例的日期，看看對方拒絕、補件或撤回同意後，下一步有何不同。
 
@@ -97,9 +108,21 @@ World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸
 
 </details>
 
-## 決策流程
+## 這筆預付款能付嗎？
 
-**投入資金、時間或產能前，哪些條件必須成立？** 人或 AI 代理可以準備提案。WSE 依選定的要求核對佐證。同一份摘要讓人看出還要處理什麼，也讓軟體讀到下一步。
+**暫緩預付 5 萬美元。** 模擬買方尚有 6 萬美元的預付款未結清。若再預付 5 萬，總額將達 11 萬美元，超出上限 1 萬美元。即使將這筆預付款降至 4 萬美元，法務仍須確認買方向關係企業付款能否清償債務。
+
+[比較三種替代方案](https://andydrewie.github.io/world-standards-engine/treasury/zh-Hant.html)，或查看撤回帳戶確認後，誰要接手、原因為何。公開網站只展示已儲存的案例，可分別下載各案的輸入與結果 JSON 檔。
+
+<picture>
+  <source media="(max-width: 720px)" srcset="docs/media/treasury-flow/review-zh-small-print.svg">
+  <img width="100%" src="docs/media/treasury-flow/review-zh-print.svg" alt="核對提案、適用要求、買方限額與佐證，分列當時結果與目前該做的事。若檔案過時須重審，若超限則暫緩。由獲授權的人決定是否付款。">
+</picture>
+
+[圖解流程](docs/TREASURY-FLOW.md#繁體中文) · [在本機試算](docs/TREASURY.md#繁體中文) · [查核範圍](docs/TREASURY-AUDIT.md) · [Mermaid 原始碼](docs/media/treasury-flow/review-zh.mmd)
+
+<details>
+<summary>一般決策流程與 Mermaid 原始碼</summary>
 
 <picture>
   <source media="(max-width: 720px)" srcset="docs/media/decision-flow/review-zh-small-print.svg">
@@ -107,6 +130,8 @@ World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸
 </picture>
 
 [Mermaid 原始碼](docs/media/decision-flow/review-zh.mmd)
+
+</details>
 
 適用哪些要求、誰有權執行，都由人確認。取得新佐證後可以重審。[實例](docs/DECISION-RECORD.md#買方已拒絕換料)中，買方的回覆改變了下一步，包裝纖維含量的計算依然有效。
 
@@ -224,7 +249,10 @@ cd world-standards-engine
 ./scripts/review --brief --describe
 ~~~
 
-**審查自己的資料。** 執行 `./scripts/review --decision`，開啟[本機工作區](http://127.0.0.1:8765/reviews/zh-Hant.html)，輸入提案、登錄有日期的審查結果與佐證出處並比較歷次修訂。離開前請先儲存，檔案未加密。[公開網站](https://andydrewie.github.io/world-standards-engine/reviews/zh-Hant.html)只提供預先算好的案例。
+**啟動本機工作區。** 執行 `./scripts/review --decision`。離開前請先儲存，檔案未加密。
+
+- [編輯供應商預付款](http://127.0.0.1:8765/treasury/?lang=zh-Hant)時，請只用虛構資料。修改金額或收款人後重新查核，再依另行取得的當日登錄證明[覆核已儲存的結果](http://127.0.0.1:8765/treasury/receive.html?lang=zh-Hant)。
+- [選擇其他決策](http://127.0.0.1:8765/reviews/zh-Hant.html)，輸入提案、登錄有日期的審查結果與佐證出處，並比較歷次修訂。
 
 **核對 NIST 最新版本。** 下列指令下載公開目錄，與[固定版本的控制措施](research/decision/control-pins.json)比對。案件資料留在本機。來源更新後，比對結果可能改變。
 
@@ -236,7 +264,25 @@ cd world-standards-engine
 
 ## 命令列與 JSON
 
-**同一套[本機介面](docs/ROUTE.md#本機決策介面)支援八種審查流程。** 用[這份輸入](cases/route/advance.json)重算供應商預付款。命令列與同源本機 API 會回傳相同的[審查結果](runs/route/advance.json)。
+### 依買方內規審查預付款
+
+`--treasury` 是獨立的審查指令。在原有的預付款查核之外，另依買方內規核對[交易對手與合約的 5 項條件](docs/TREASURY-PARTY.md)及[資金與供料的 7 項條件](docs/TREASURY-CAPITAL.md)。以下指令會重算[模擬申請](cases/treasury/limit.json)，再用同一套執行檔驗證儲存的結果。
+
+~~~sh
+out=$(mktemp -d)
+./scripts/review --treasury cases/treasury/limit.json > "$out/result.json"
+./scripts/review --treasury cases/treasury/limit.json --verify "$out/result.json"
+~~~
+
+[完整結果](runs/treasury/limit.json)中的 `status` 記錄截止日當時的判定，最外層的 `handoff` 指出目前該怎麼做。本例超過曝險上限（`gross-limit`），須暫緩提案（`hold-proposal`）。驗證成功只表示可以重現結果，無法確認檔案是否為最新版，也不授權付款。
+
+[JSON 結構規格](docs/treasury-v1.json) · [在兩個日期覆核同一份檔案](runs/treasury/README.md) · [測試與限制](research/treasury/README.md)
+
+**實驗結果如何？** 在付款事實相同的六組案例中，收緊董事會限額後，四組改變了下一步，六組都新增暫緩理由。[比較兩套限額](docs/atlas/README.zh-Hant.md#mandates) · [重現結果與初次失敗的案例](research/treasury/publication.md#繁體中文)
+
+### 決策 API
+
+**同一套[本機介面](docs/ROUTE.md#本機決策介面)支援八種審查流程。** 以下指令會重跑[原有的供應商預付款審查](cases/route/advance.json)，不含買方新增的查核。命令列與同源本機 API 會回傳相同的[審查結果](runs/route/advance.json)。
 
 ~~~sh
 ./scripts/review --route cases/route/advance.json > result.json

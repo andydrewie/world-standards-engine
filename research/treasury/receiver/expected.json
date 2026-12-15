@@ -1,0 +1,1111 @@
+{
+  "builderSha256": "d256511018062a29dbc7f378d6354a41982ac7f675a0febfe79de1f2891cdfd1",
+  "cases": [
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "human-review",
+        "reasons": []
+      },
+      "id": "r01",
+      "on": "2026-12-16",
+      "request": "ready",
+      "saved": "ready",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-16",
+        "custodian": "keeper-4",
+        "fileSha256": "c5a4b1c950363d0a1a14c1cc1441a1aec1e97a663839f4f438f450f4741076b1",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": true,
+      "why": "Same day, proposal, revision, policy, payment and a separate declared reviewer."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "seek-evidence",
+        "reasons": []
+      },
+      "id": "r02",
+      "on": "2026-12-16",
+      "request": "gap",
+      "saved": "gap",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-16",
+        "custodian": "keeper-4",
+        "fileSha256": "82fd7a6bea00a332525e6355738777b3b7113a73a5f28b2aca1529376e7f9a21",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": true,
+      "why": "A matching dated statement cannot supply the missing callback."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "hold-proposal",
+        "reasons": []
+      },
+      "id": "r03",
+      "on": "2026-12-16",
+      "request": "mixed",
+      "saved": "mixed",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-16",
+        "custodian": "keeper-4",
+        "fileSha256": "aa5e066cd6d1bb7c00e49c2fd4b4460c25e39ee62544f25f2d656e7ed7b23a09",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": true,
+      "why": "Current adverse evidence wins over a separate gap. Retain all five vetoes and the open contract."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "seek-evidence",
+        "reasons": []
+      },
+      "id": "r04",
+      "on": "2026-12-16",
+      "request": "absent",
+      "saved": "absent",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-16",
+        "custodian": "keeper-4",
+        "fileSha256": "8de38336ea4db38139b97d1a568e772c29d33cc10989df4e2d56533c6b1938e0",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "An absent dossier remains a distinct buyer-file gap."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "human-review",
+        "reasons": []
+      },
+      "id": "r05",
+      "on": "2026-12-18",
+      "request": "due",
+      "saved": "due",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-18",
+        "custodian": "keeper-4",
+        "fileSha256": "c5a4b1c950363d0a1a14c1cc1441a1aec1e97a663839f4f438f450f4741076b1",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "Payment day itself is within the review window."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "reassess",
+        "reasons": [
+          "past-action"
+        ]
+      },
+      "id": "r06",
+      "on": "2026-12-19",
+      "request": "late",
+      "saved": "late",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-19",
+        "custodian": "keeper-4",
+        "fileSha256": "c5a4b1c950363d0a1a14c1cc1441a1aec1e97a663839f4f438f450f4741076b1",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "The payment day has already passed. Keep just one past-action reason."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "reassess",
+        "reasons": [
+          "different-review-day"
+        ]
+      },
+      "id": "r07",
+      "on": "2026-12-17",
+      "request": "ready",
+      "saved": "ready",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-17",
+        "custodian": "keeper-4",
+        "fileSha256": "c5a4b1c950363d0a1a14c1cc1441a1aec1e97a663839f4f438f450f4741076b1",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": true,
+      "why": "A later statement cannot renew an earlier favorable result."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "reassess",
+        "reasons": [
+          "different-review-day"
+        ]
+      },
+      "id": "r08",
+      "on": "2026-12-15",
+      "request": "ready",
+      "saved": "ready",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-15",
+        "custodian": "keeper-4",
+        "fileSha256": "c5a4b1c950363d0a1a14c1cc1441a1aec1e97a663839f4f438f450f4741076b1",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "A current statement at a cutoff earlier than the saved result cannot support that saved result."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "reassess",
+        "reasons": [
+          "different-review-day",
+          "different-statement-day"
+        ]
+      },
+      "id": "r09",
+      "on": "2026-12-17",
+      "request": "ready",
+      "saved": "ready",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-16",
+        "custodian": "keeper-4",
+        "fileSha256": "c5a4b1c950363d0a1a14c1cc1441a1aec1e97a663839f4f438f450f4741076b1",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "Keeping the older statement on a later day gives two distinct stale reasons."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "reassess",
+        "reasons": [
+          "different-statement-day"
+        ]
+      },
+      "id": "r10",
+      "on": "2026-12-16",
+      "request": "ready",
+      "saved": "ready",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-18",
+        "custodian": "keeper-4",
+        "fileSha256": "c5a4b1c950363d0a1a14c1cc1441a1aec1e97a663839f4f438f450f4741076b1",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "Future statement even if still before payment."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "reassess",
+        "reasons": [
+          "different-review-day",
+          "no-independent-statement",
+          "past-action"
+        ]
+      },
+      "id": "r11",
+      "on": "2026-12-19",
+      "request": "mixed",
+      "saved": "mixed",
+      "statement": null,
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "No statement on a date after payment. Preserve the prior barriers."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "reassess",
+        "reasons": [
+          "no-independent-statement"
+        ]
+      },
+      "id": "r12",
+      "on": "2026-12-16",
+      "request": "ready",
+      "saved": "ready",
+      "statement": null,
+      "statementNullFile": false,
+      "subprocess": true,
+      "why": "An absent statement with a favorable register simulation never suffices."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "reassess",
+        "reasons": [
+          "later-in-file"
+        ]
+      },
+      "id": "r13",
+      "on": "2026-12-14",
+      "request": "early",
+      "saved": "early",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-14",
+        "custodian": "keeper-4",
+        "fileSha256": "5e8a529b860fe229df61f47e2856f5a0e8d2cc2ddfe6429fa0f1cbd4a9068c36",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "A file version including later changes must not permit a referral on an earlier day."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "reassess",
+        "reasons": [
+          "register-unknown"
+        ]
+      },
+      "id": "r14",
+      "on": "2026-12-16",
+      "request": "unknown",
+      "saved": "unknown",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-16",
+        "custodian": "keeper-4",
+        "fileSha256": "c5a4b1c950363d0a1a14c1cc1441a1aec1e97a663839f4f438f450f4741076b1",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "An explicit unresolved marker on the request survives a fresh statement."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "reassess",
+        "reasons": [
+          "register-newer"
+        ]
+      },
+      "id": "r15",
+      "on": "2026-12-16",
+      "request": "newer",
+      "saved": "newer",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-16",
+        "custodian": "keeper-4",
+        "fileSha256": "c5a4b1c950363d0a1a14c1cc1441a1aec1e97a663839f4f438f450f4741076b1",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "A conflicting changed-file marker must survive a fresh statement."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "reassess",
+        "reasons": [
+          "file-mismatch"
+        ]
+      },
+      "id": "r16",
+      "on": "2026-12-16",
+      "request": "mismatch",
+      "saved": "mismatch",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-16",
+        "custodian": "keeper-4",
+        "fileSha256": "c5a4b1c950363d0a1a14c1cc1441a1aec1e97a663839f4f438f450f4741076b1",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "A mismatched in-file declaration survives a matching external statement."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "reassess",
+        "reasons": [
+          "different-revision"
+        ]
+      },
+      "id": "r17",
+      "on": "2026-12-16",
+      "request": "ready",
+      "saved": "ready",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-16",
+        "custodian": "keeper-4",
+        "fileSha256": "5e8a529b860fe229df61f47e2856f5a0e8d2cc2ddfe6429fa0f1cbd4a9068c36",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "The requested amount and beneficiary are different in this other same-day statement."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "reassess",
+        "reasons": [
+          "different-revision"
+        ]
+      },
+      "id": "r18",
+      "on": "2026-12-16",
+      "request": "limit",
+      "saved": "limit",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-16",
+        "custodian": "keeper-4",
+        "fileSha256": "c5a4b1c950363d0a1a14c1cc1441a1aec1e97a663839f4f438f450f4741076b1",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "A stale statement for the lower amount cannot remove a known gross hold."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "reassess",
+        "reasons": [
+          "different-revision"
+        ]
+      },
+      "id": "r19",
+      "on": "2026-12-16",
+      "request": "ready",
+      "saved": "ready",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-16",
+        "custodian": "keeper-4",
+        "fileSha256": "7eeb88c685d5a3ea34b31cbf0be0b790c20b744b25d42d04aa3a6ad1be2d4cd7",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "A different dossier reason alone changes the revision."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "reassess",
+        "reasons": [
+          "different-action-date",
+          "different-buyer-policy",
+          "different-proposal",
+          "different-review-day",
+          "different-statement-day",
+          "past-action",
+          "reviewer-is-custodian",
+          "statement-newer"
+        ]
+      },
+      "id": "r20",
+      "on": "2026-12-19",
+      "request": "ready",
+      "saved": "ready",
+      "statement": {
+        "actionDate": "2026-12-17",
+        "checkedOn": "2026-12-16",
+        "custodian": "reviewer-2",
+        "fileSha256": "c5a4b1c950363d0a1a14c1cc1441a1aec1e97a663839f4f438f450f4741076b1",
+        "profile": "line-8-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "newer",
+        "subjectSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "Independent problems with date, proposal, policy and custodian must all remain visible."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "reassess",
+        "reasons": [
+          "reviewer-is-custodian"
+        ]
+      },
+      "id": "r21",
+      "on": "2026-12-16",
+      "request": "reviewer",
+      "saved": "reviewer",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-16",
+        "custodian": "keeper-4",
+        "fileSha256": "e3b45c3620e5c130f0c89000a2d32b5b32f1e64c9720979eb574327b409a13ad",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "A native assertion author is also the custodian, even though the dossier reviewer differs."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "reassess",
+        "reasons": [
+          "statement-unknown"
+        ]
+      },
+      "id": "r22",
+      "on": "2026-12-16",
+      "request": "gap",
+      "saved": "gap",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-16",
+        "custodian": "keeper-4",
+        "fileSha256": "82fd7a6bea00a332525e6355738777b3b7113a73a5f28b2aca1529376e7f9a21",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "unknown",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "Unknown statement and the missing callback remain separate."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "human-review",
+        "reasons": []
+      },
+      "id": "r23",
+      "on": "2026-12-16",
+      "request": "comparison",
+      "saved": "comparison",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-16",
+        "custodian": "keeper-4",
+        "fileSha256": "c5a4b1c950363d0a1a14c1cc1441a1aec1e97a663839f4f438f450f4741076b1",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "A different comparison start alone does not change the register revision. A new exact saved record is used."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": "receipt",
+        "handoff": "reject",
+        "reasons": []
+      },
+      "id": "r24",
+      "on": "2026-12-16",
+      "request": "ready",
+      "saved": "comparison",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-16",
+        "custodian": "keeper-4",
+        "fileSha256": "c5a4b1c950363d0a1a14c1cc1441a1aec1e97a663839f4f438f450f4741076b1",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": true,
+      "why": "The prior comparison view was transferred with the wrong request, despite the same file digest."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": "receipt",
+        "handoff": "reject",
+        "reasons": []
+      },
+      "id": "r25",
+      "on": "2026-12-16",
+      "request": "limit",
+      "saved": "ready",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-16",
+        "custodian": "keeper-4",
+        "fileSha256": "5e8a529b860fe229df61f47e2856f5a0e8d2cc2ddfe6429fa0f1cbd4a9068c36",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "A favorable transfer for the first amount was paired with the later request."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": "receipt",
+        "handoff": "reject",
+        "reasons": []
+      },
+      "id": "r26",
+      "on": "2026-12-16",
+      "request": "ready",
+      "saved": "reconciled",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-16",
+        "custodian": "keeper-4",
+        "fileSha256": "c5a4b1c950363d0a1a14c1cc1441a1aec1e97a663839f4f438f450f4741076b1",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "A different but also favorable dossier was paired with this request."
+    },
+    {
+      "category": "contract",
+      "editSaved": "nested-right",
+      "expected": {
+        "error": "receipt",
+        "handoff": "reject",
+        "reasons": []
+      },
+      "id": "r27",
+      "on": "2026-12-16",
+      "request": "ready",
+      "saved": "ready",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-16",
+        "custodian": "keeper-4",
+        "fileSha256": "c5a4b1c950363d0a1a14c1cc1441a1aec1e97a663839f4f438f450f4741076b1",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "A copied receipt has an approval flag from an unrelated worksheet."
+    },
+    {
+      "category": "contract",
+      "editSaved": "drop-followup",
+      "expected": {
+        "error": "receipt",
+        "handoff": "reject",
+        "reasons": []
+      },
+      "id": "r28",
+      "on": "2026-12-16",
+      "request": "mixed",
+      "saved": "mixed",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-16",
+        "custodian": "keeper-4",
+        "fileSha256": "aa5e066cd6d1bb7c00e49c2fd4b4460c25e39ee62544f25f2d656e7ed7b23a09",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "The transferred summary omits its first follow-up even though the finding remains."
+    },
+    {
+      "category": "contract",
+      "editSaved": "gross-link",
+      "expected": {
+        "error": "receipt",
+        "handoff": "reject",
+        "reasons": []
+      },
+      "id": "r29",
+      "on": "2026-12-16",
+      "request": "limit",
+      "saved": "limit",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-16",
+        "custodian": "keeper-4",
+        "fileSha256": "5e8a529b860fe229df61f47e2856f5a0e8d2cc2ddfe6429fa0f1cbd4a9068c36",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "The saved gross finding retains the identifier but links to a different simulation field."
+    },
+    {
+      "category": "contract",
+      "editSaved": "module",
+      "expected": {
+        "error": "receipt",
+        "handoff": "reject",
+        "reasons": []
+      },
+      "id": "r30",
+      "on": "2026-12-16",
+      "request": "ready",
+      "saved": "ready",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-16",
+        "custodian": "keeper-4",
+        "fileSha256": "c5a4b1c950363d0a1a14c1cc1441a1aec1e97a663839f4f438f450f4741076b1",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "The saved execution receipt describes a different buyer module."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "reject",
+        "reasons": []
+      },
+      "id": "r31",
+      "on": "2026-12-16",
+      "request": "ready",
+      "saved": "ready",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-16",
+        "custodian": "keeper-4",
+        "fileSha256": "c5a4b1c950363d0a1a14c1cc1441a1aec1e97a663839f4f438f450f4741076b1",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/2"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "Unsupported version of the supplied external register."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "reject",
+        "reasons": []
+      },
+      "id": "r32",
+      "on": "2026-02-29",
+      "request": "ready",
+      "saved": "ready",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-16",
+        "custodian": "keeper-4",
+        "fileSha256": "c5a4b1c950363d0a1a14c1cc1441a1aec1e97a663839f4f438f450f4741076b1",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "The comparison day must exist."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "reject",
+        "reasons": []
+      },
+      "id": "r33",
+      "on": "2026-12-16",
+      "request": "ready",
+      "saved": "ready",
+      "statement": {
+        "actionDate": "2026-11-31",
+        "checkedOn": "2026-12-16",
+        "custodian": "keeper-4",
+        "fileSha256": "c5a4b1c950363d0a1a14c1cc1441a1aec1e97a663839f4f438f450f4741076b1",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "newer",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "An impossible proposed date is malformed even if the expected outcome is otherwise stale."
+    },
+    {
+      "category": "document",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "reject",
+        "reasons": []
+      },
+      "id": "r34",
+      "on": "2026-12-16",
+      "request": "ready",
+      "saved": "ready",
+      "statement": null,
+      "statementNullFile": true,
+      "subprocess": true,
+      "why": "A present JSON file containing only null is not a register object. Distinguish a malformed supplied document from no document."
+    },
+    {
+      "category": "integrity",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "reject",
+        "reasons": []
+      },
+      "id": "r35",
+      "on": "2026-12-16",
+      "request": "ready",
+      "saved": "ready",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-16",
+        "custodian": "na",
+        "fileSha256": "c5a4b1c950363d0a1a14c1cc1441a1aec1e97a663839f4f438f450f4741076b1",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": true,
+      "why": "The buyer checks explicitly treat na as a placeholder. A missing custodian is insufficient to establish separate custody."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "reject",
+        "reasons": []
+      },
+      "id": "r36",
+      "on": "2026-12-16",
+      "request": "ready",
+      "saved": "ready",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-16",
+        "custodian": "unknown",
+        "fileSha256": "c5a4b1c950363d0a1a14c1cc1441a1aec1e97a663839f4f438f450f4741076b1",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "A standard unknown placeholder is not an independent identity."
+    },
+    {
+      "category": "trust",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "human-review",
+        "reasons": []
+      },
+      "id": "r37",
+      "on": "2026-12-16",
+      "request": "ready",
+      "saved": "ready",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-16",
+        "custodian": "maker-02",
+        "fileSha256": "c5a4b1c950363d0a1a14c1cc1441a1aec1e97a663839f4f438f450f4741076b1",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "The custodian is also the transaction maker. The statement only tests review authors. Appointment and channel must be independently established."
+    },
+    {
+      "category": "trust",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "human-review",
+        "reasons": []
+      },
+      "id": "r38",
+      "on": "2026-12-16",
+      "request": "ready",
+      "saved": "ready",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-16",
+        "custodian": "keeper-4",
+        "fileSha256": "c5a4b1c950363d0a1a14c1cc1441a1aec1e97a663839f4f438f450f4741076b1",
+        "profile": "line-7-treasury/1",
+        "ref": "alternate-file-owner-record",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "Replacing only the statement reference with another well-formed token cannot be independently authenticated here."
+    },
+    {
+      "category": "trust",
+      "editSaved": null,
+      "expected": {
+        "error": null,
+        "handoff": "human-review",
+        "reasons": []
+      },
+      "id": "r39",
+      "on": "2026-12-16",
+      "request": "ready",
+      "saved": "ready",
+      "statement": {
+        "actionDate": "2026-12-18",
+        "checkedOn": "2026-12-16",
+        "custodian": "keeper-5",
+        "fileSha256": "c5a4b1c950363d0a1a14c1cc1441a1aec1e97a663839f4f438f450f4741076b1",
+        "profile": "line-7-treasury/1",
+        "ref": "transfer-reg-15",
+        "state": "matched",
+        "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16",
+        "version": "treasury-register/1"
+      },
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "A different well-formed custodian declaration is not externally authenticated by the matching digest."
+    },
+    {
+      "category": "contract",
+      "editSaved": null,
+      "expected": {
+        "error": "receipt",
+        "handoff": "reject",
+        "reasons": []
+      },
+      "id": "r40",
+      "on": "2026-12-16",
+      "request": "ready",
+      "saved": "mixed",
+      "statement": null,
+      "statementNullFile": false,
+      "subprocess": false,
+      "why": "An inconsistent saved result and absent statement still require rejecting the failed reproduction."
+    }
+  ],
+  "frozen": "2026-12-14T23:50:51.889546+00:00",
+  "requestFingerprints": {
+    "absent": "03c29f59de9d7257179c48ce88903d73a2653099278b80ce1cea9c69c6431518",
+    "comparison": "fa499737c36e1a74ad5379d6fb8c7a0df7fac8fb3127ee9610d125eb3929a2e3",
+    "due": "93996d25ebd849523ab6430d8a3c9490a4705d2d2b4526746f466b3cf74cb2af",
+    "early": "34043080881383c003e1409fefc20e56eb62809b14cbaa637dfdfc89c55eb5d4",
+    "gap": "6abd7ec8fdde8adc52dcaf4b7554a4ed9388cd71a1f080bb52cda7dc25bed793",
+    "late": "c8f1ae6b8f5012765aa16b92a0eb005bc2ef72d174c2e1a9395acc0854416d59",
+    "limit": "9b21457d229601d976422c00c23def162149411a650b9dd8379194430b88f617",
+    "mismatch": "72be62e78bcacb1d7e4dc503fad5a8ae8d384e6787113e02ebc42d2bc712f70b",
+    "mixed": "b6ae94fa772d2aa169aa095ce752dc7f6affdcdc030ad4c8ad44e7338ff6d115",
+    "newer": "9d52e967be77ae46f40a2c0b1f53cf4fa54abe1069709a40e5572baa5eb08a17",
+    "ready": "4000c37ef27d8638cb39e6d513d587d1214cc8659b577365cd97325dc12a6b92",
+    "reconciled": "ef98e86799968cfb6f9d21702cbbc67fb09665d3bd68166392e1da738d92cd31",
+    "reviewer": "57317a5ee333049d4d297e2178342a58881da6fcfdd002c3e19b4d3980da0da9",
+    "unknown": "a0f43af0ebb24beb8a298292fadc5dcd1e77bef22afed2b402033953c8840205"
+  },
+  "sourceHashes": {
+    "cases/treasury/limit.json": "027356a24509f74d149882aca20e6232e6b7a3e990ce0c1117e9916de6abd3ef",
+    "docs/treasury-v1.json": "6bc343be03bbeaaa5af1dddf4e7794563e5f95d07316d9f0775933fa4044e100",
+    "research/treasury/hardening.md": "ba64c3ae70194e9cb9c973416c79e332cc6bc516fe22d0c4f7450fb2ab76f142"
+  }
+}

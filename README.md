@@ -1,10 +1,10 @@
 # World Standards Engine
 
-**The supplier changed the payee. Which of yesterday’s checks can you still rely on?**
+**The supplier wants us to pay its affiliate. How much of yesterday’s review can we reuse?** The records still support five of twelve checks in this fictional order. The earlier call confirmed the supplier’s account. Treasury needs to verify the affiliate’s account.
 
-World Standards Engine (WSE) is a **rules-based decision model** for people and AI agents. Give it a proposal, the requirements to check and dated evidence. It identifies what still holds, what blocks the decision and who should follow up. Run it locally to get a reviewable brief and structured JSON. People retain authority to commit money or start work.
+World Standards Engine (WSE) is a **rules-based decision model** for people and AI agents. It checks a proposal against the requirements and dated evidence you supply. The brief and JSON show what changed, what blocks the decision and who should follow up. People retain authority to commit money or start work.
 
-[Try the payee change](https://andydrewie.github.io/world-standards-engine/advance/) · [Choose a decision](https://andydrewie.github.io/world-standards-engine/reviews/) · [Run locally](#run-the-engine) · [Decision API](docs/ROUTE.md) · [繁體中文](README.zh-Hant.md)
+[Compare 10 payment scenarios](https://andydrewie.github.io/world-standards-engine/treasury/) · [Choose a decision](https://andydrewie.github.io/world-standards-engine/reviews/) · [Run locally](#run-the-engine) · [CLI and JSON](#cli-and-json) · [繁體中文](README.zh-Hant.md)
 
 [▶ Before You Say Yes · 59.4 s](https://andydrewie.github.io/world-standards-engine/before/twin-pinions.html) · [Landscape MP4](https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/landscape-en.mp4) · [Portrait MP4](https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/portrait-en.mp4) · [Film notes](media/sign/README.md)
 
@@ -16,6 +16,17 @@ World Standards Engine (WSE) is a **rules-based decision model** for people and 
 </a>
 
 **Can a lower price close a compliance gap?** In the film, the upper cost estimate falls by NT$50 million. The buyer’s approval still covers revision B. The factory plans to use C. The team needs consent for C and evidence of a water-test extension. The final signature approves the budget. Starting work and releasing funds need separate authority.
+
+## Where WSE fits
+
+A person or AI agent proposes an action. Reviewers supply the requirements, dated evidence and the organization’s goals and limits. WSE reports what the evidence supported at the cutoff and what to do now. An authorized person decides whether to proceed. Any approved work takes place outside WSE. When terms or evidence change, submit the proposal for a fresh review.
+
+<picture>
+  <source media="(max-width: 720px)" srcset="docs/atlas/architecture-en-small.svg">
+  <img width="100%" src="docs/atlas/architecture-en.svg" alt="A person or AI agent submits a proposal. WSE checks requirements, evidence and institutional intent, then returns dated findings and a next step. An authorized person decides. Execution is separate. Changes can reopen review.">
+</picture>
+
+[**WSE Visual Atlas**](docs/atlas/README.md) · [Browse the diagrams online](https://andydrewie.github.io/world-standards-engine/atlas/) · [Research proposal for an open decision protocol](docs/JUDGMENT.md#four-ambitions)
 
 <a name="which-requirements-apply"></a>
 
@@ -40,7 +51,7 @@ A test report answers a technical question. A contract can require separate cons
 | Can a major customer leave after an [acquisition](docs/standards/tasks.md#task-acquisition)? | [Change-of-control clause, sales ledger, replacement orders](docs/ACQUISITION-DILIGENCE.md) |
 | Can a [high-yield issuer](docs/standards/tasks.md#task-high-yield) meet its payments? | [Indenture, debt schedule, committed facilities](docs/HIGH-YIELD.md) |
 
-[**See the changed payee.**](https://andydrewie.github.io/world-standards-engine/advance/) In this simulation, seven checks reopen. Five still hold. A larger advance later breaks the buyer’s gross limit. [Inspect the policy](docs/standards/advance.md) · [Input](cases/route/advance.json) → [Result](runs/route/advance.json)
+[**Trace the original twelve checks.**](https://andydrewie.github.io/world-standards-engine/advance/) Changing the payee reopens seven. Increasing the advance also reopens the checks on financial capacity and exposure. [Inspect the policy](docs/standards/advance.md) · [Input](cases/route/advance.json) → [Result](runs/route/advance.json)
 
 **Does the evidence cover this decision?** Try three fictional reviews. Change the date to see how a refusal, a correction or a withdrawal changes the next step.
 
@@ -97,9 +108,21 @@ Reviewers select the policy and confirm which edition, jurisdiction and terms ap
 
 </details>
 
-## Where WSE fits
+## Can the buyer advance the money?
 
-**Before an organization commits money, time or capacity, what must be true?** A person or an agent can prepare a proposal. WSE checks the supplied requirements and evidence. The same brief tells a person what needs attention and gives software a structured next step.
+**Hold the USD 50,000 advance.** With USD 60,000 outstanding, the fictional buyer would exceed its limit by USD 10,000. Reducing the advance to USD 40,000 brings the total back to the limit. Counsel still needs to establish whether paying the affiliate would settle the debt.
+
+[Compare three alternatives](https://andydrewie.github.io/world-standards-engine/treasury/) or see what happens when the account confirmation is withdrawn. Each scenario shows who follows up and why. The public site uses saved records only. Download the request and result as separate JSON files.
+
+<picture>
+  <source media="(max-width: 720px)" srcset="docs/media/treasury-flow/review-en-small-print.svg">
+  <img width="100%" src="docs/media/treasury-flow/review-en-print.svg" alt="WSE checks the proposed payment against requirements, buyer limits and dated evidence. The brief separates past findings from the current handoff. Reassess a stale file. Hold an over-limit advance. Only authorized people decide.">
+</picture>
+
+[Read the flow](docs/TREASURY-FLOW.md#english) · [Try the local review](docs/TREASURY.md) · [Inspect coverage](docs/TREASURY-AUDIT.md) · [Mermaid source](docs/media/treasury-flow/review-en.mmd)
+
+<details>
+<summary>General decision flow and Mermaid source</summary>
 
 <picture>
   <source media="(max-width: 720px)" srcset="docs/media/decision-flow/review-en-small-print.svg">
@@ -107,6 +130,8 @@ Reviewers select the policy and confirm which edition, jurisdiction and terms ap
 </picture>
 
 [Mermaid source](docs/media/decision-flow/review-en.mmd)
+
+</details>
 
 People decide which requirements apply and who may act. A new record can prompt a fresh review. In the [worked example](docs/DECISION-RECORD.md), changing the buyer’s reply changes the next step while the fiber calculation still holds.
 
@@ -224,7 +249,10 @@ cd world-standards-engine
 ./scripts/review --brief --describe
 ~~~
 
-**Review your own records** with `./scripts/review --decision`. Open [the local workspace](http://127.0.0.1:8765/reviews/) to enter a proposal, record dated findings with source references and compare revisions. Save before leaving. Files are unencrypted. The [public site](https://andydrewie.github.io/world-standards-engine/reviews/) serves prepared reviews only.
+**Start the local workspace** with `./scripts/review --decision`. Save before leaving. Files are unencrypted.
+
+- [Edit the supplier advance](http://127.0.0.1:8765/treasury/) using fictional data only. Change the amount or payee and rerun the checks. [Recheck the saved result](http://127.0.0.1:8765/treasury/receive.html) against a separate dated register statement.
+- [Choose another decision](http://127.0.0.1:8765/reviews/) to enter a proposal, record dated findings with source references and compare revisions.
 
 **Check the current NIST release** against the [pinned controls](research/decision/control-pins.json). This downloads public catalogs. Review packets stay local. A later release can yield a different result.
 
@@ -236,7 +264,25 @@ The catalog command exits with code 1 when a changed or unavailable catalog requ
 
 ## CLI and JSON
 
-**One [local interface](docs/ROUTE.md) accepts eight workflows.** Use the [request](cases/route/advance.json) below to replay a supplier advance. The CLI and same-origin loopback endpoint return the same [dated result](runs/route/advance.json).
+### Supplier advance with buyer controls
+
+The separate `--treasury` command adds [five counterparty checks](docs/TREASURY-PARTY.md) and [seven capital checks](docs/TREASURY-CAPITAL.md) to the original advance review. Replay the [fictional request](cases/treasury/limit.json) and verify the saved result on the same build.
+
+~~~sh
+out=$(mktemp -d)
+./scripts/review --treasury cases/treasury/limit.json > "$out/result.json"
+./scripts/review --treasury cases/treasury/limit.json --verify "$out/result.json"
+~~~
+
+In the [full result](runs/treasury/limit.json), `status` records the finding at the cutoff. The top-level `handoff` gives the current instruction. Here it is `hold-proposal` because of `gross-limit`. A successful replay confirms reproducibility. It cannot establish that the file is current or authorize payment.
+
+[JSON Schema](docs/treasury-v1.json) · [Recheck the file on two dates](runs/treasury/README.md) · [Tests and limits](research/treasury/README.md)
+
+**What did the experiment find?** Keeping the payment facts fixed, stricter board limits changed the next step in four of six cases. They added reasons to hold in all six. [Compare the two mandates](docs/atlas/README.md#mandates) · [Reproduce the findings and first failures](research/treasury/publication.md)
+
+### Decision API
+
+**One [local interface](docs/ROUTE.md) accepts eight workflows.** Replay the [original supplier advance review](cases/route/advance.json) without the additional buyer checks. The CLI and same-origin loopback endpoint return the same [dated result](runs/route/advance.json).
 
 ~~~sh
 ./scripts/review --route cases/route/advance.json > result.json

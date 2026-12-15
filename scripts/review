@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 # A pipeline can consume the brief on stdout even during the first setup.
-if [[ "${1:-}" == "--route" || "${1:-}" == "--brief" || "${1:-}" == "--atlas" || "${1:-}" == "--diligence" ]]; then
+if [[ "${1:-}" == "--treasury" || "${1:-}" == "--route" || "${1:-}" == "--brief" || "${1:-}" == "--atlas" || "${1:-}" == "--diligence" ]]; then
   exec 3>&1 1>&2
 fi
 command -v python3.12 >/dev/null || { echo "Install Python 3.12 first. 請先安裝 Python 3.12。" >&2; exit 1; }
@@ -22,7 +22,11 @@ PY
 then
   .venv/bin/python -m pip install -r requirements.txt || { echo "Check package access. 請核對套件存取權。" >&2; exit 1; }
 fi
-lake build Wse wse-eval wse-evidence || { echo "Check lean-toolchain and Elan. 請檢查 Lean 版本與 Elan。" >&2; exit 1; }
+lake build Wse wse-eval wse-evidence wse-treasury || { echo "Check lean-toolchain and Elan. 請檢查 Lean 版本與 Elan。" >&2; exit 1; }
+if [[ "${1:-}" == "--treasury" ]]; then
+  shift
+  exec .venv/bin/python -m wse.treasury "$@" >&3 3>&-
+fi
 if [[ "${1:-}" == "--route" ]]; then
   shift
   exec .venv/bin/python -m wse.route "$@" >&3 3>&-

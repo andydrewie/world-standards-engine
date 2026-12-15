@@ -1,0 +1,412 @@
+{
+  "capital": {
+    "cash": {
+      "availableMinor": 15000000,
+      "recordedOn": "2026-12-14",
+      "ref": "treasury-cash-v1",
+      "state": "current",
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-31"
+    },
+    "delegation": {
+      "checker": "controller-2",
+      "maker": "controller-1",
+      "recordedOn": "2026-12-14",
+      "ref": "buyer-roster-v1",
+      "state": "current",
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-31"
+    },
+    "intent": {
+      "appetite": "balanced",
+      "contractRef": "contract-42-v1",
+      "owner": "operations-director",
+      "purpose": "line-7",
+      "recordedOn": "2026-12-14",
+      "ref": "mandate-7-v1",
+      "state": "current",
+      "supplierId": "vendor-17",
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-31"
+    },
+    "operating": {
+      "committedMinor": 4000000,
+      "recordedOn": "2026-12-14",
+      "ref": "outflows-30d-v1",
+      "state": "current",
+      "stressMinor": 2500000,
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-31"
+    },
+    "policy": "buyer-capital/1",
+    "recovery": {
+      "operationsRef": "sites-v1",
+      "qualified": true,
+      "recordedOn": "2026-12-14",
+      "ref": "line-7-drill-v1",
+      "restoreDays": 10,
+      "site": "fab-08",
+      "state": "current",
+      "supplierId": "vendor-21",
+      "tested": true,
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-31"
+    },
+    "supply": {
+      "operationsRef": "sites-v1",
+      "recordedOn": "2026-12-14",
+      "ref": "line-7-source-v1",
+      "shareBps": 5500,
+      "site": "fab-07",
+      "state": "current",
+      "stockDays": 8,
+      "supplierId": "vendor-17",
+      "validFrom": "2026-12-14",
+      "validThrough": "2026-12-31"
+    }
+  },
+  "party": {
+    "accounts": [
+      {
+        "channel": "callback",
+        "contactId": "contact-07",
+        "holderId": "vendor-17",
+        "recordedOn": "2026-12-14",
+        "ref": "callback-2026-12-14",
+        "requesterId": "maker-02",
+        "status": "confirmed",
+        "terms": {
+          "accountToken": "vault-01",
+          "advanceMinor": 2500000,
+          "beneficiaryId": "vendor-17",
+          "contractRef": "contract-42-v1",
+          "currency": "USD",
+          "instructionRef": "payment-v1",
+          "marketsRef": "trade-route-1",
+          "providerId": "provider-03",
+          "snapshotOn": "2026-12-14",
+          "supplierId": "vendor-17"
+        },
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-31",
+        "verifierId": "checker-04",
+        "withdrawnOn": null
+      }
+    ],
+    "contacts": [
+      {
+        "contactId": "contact-07",
+        "recordedOn": "2026-12-01",
+        "ref": "directory-2026-12-01",
+        "status": "listed",
+        "supplierId": "vendor-17",
+        "validFrom": "2026-12-01",
+        "validThrough": "2026-12-31",
+        "withdrawnOn": null
+      }
+    ],
+    "contracts": [
+      {
+        "collection": "direct",
+        "discharge": "full",
+        "recordedOn": "2026-12-14",
+        "ref": "agreement-2026-12-14",
+        "secondDemand": "barred",
+        "signerId": "delegate-17",
+        "terms": {
+          "accountToken": "vault-01",
+          "advanceMinor": 2500000,
+          "beneficiaryId": "vendor-17",
+          "contractRef": "contract-42-v1",
+          "currency": "USD",
+          "instructionRef": "payment-v1",
+          "marketsRef": "trade-route-1",
+          "providerId": "provider-03",
+          "snapshotOn": "2026-12-14",
+          "supplierId": "vendor-17"
+        },
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-31",
+        "withdrawnOn": null
+      }
+    ],
+    "exceptions": [],
+    "mandates": [],
+    "ownership": [
+      {
+        "ownerIds": [
+          "owner-17",
+          "owner-18"
+        ],
+        "ownershipRef": "owners-v1",
+        "partyId": "vendor-17",
+        "recordedOn": "2026-12-14",
+        "ref": "file-vendor-17-2026-12-14",
+        "status": "traced",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-31",
+        "withdrawnOn": null
+      },
+      {
+        "ownerIds": [
+          "owner-01"
+        ],
+        "ownershipRef": "owners-v1",
+        "partyId": "buyer-42",
+        "recordedOn": "2026-12-14",
+        "ref": "file-buyer-42-2026-12-14",
+        "status": "traced",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-31",
+        "withdrawnOn": null
+      },
+      {
+        "ownerIds": [
+          "owner-08"
+        ],
+        "ownershipRef": "owners-v1",
+        "partyId": "guarantor-08",
+        "recordedOn": "2026-12-14",
+        "ref": "file-guarantor-08-2026-12-14",
+        "status": "traced",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-31",
+        "withdrawnOn": null
+      },
+      {
+        "ownerIds": [
+          "owner-03"
+        ],
+        "ownershipRef": "owners-v1",
+        "partyId": "provider-03",
+        "recordedOn": "2026-12-14",
+        "ref": "file-provider-03-2026-12-14",
+        "status": "traced",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-31",
+        "withdrawnOn": null
+      }
+    ],
+    "policy": "buyer-party/1",
+    "providers": [
+      {
+        "beneficiaryId": "vendor-17",
+        "currency": "USD",
+        "marketId": "market-a",
+        "marketsRef": "trade-route-1",
+        "providerId": "provider-03",
+        "recordedOn": "2026-12-14",
+        "ref": "service-market-a-2026-12-14",
+        "service": "supplier-advance",
+        "status": "permitted",
+        "supplierId": "vendor-17",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-31",
+        "withdrawnOn": null
+      },
+      {
+        "beneficiaryId": "vendor-17",
+        "currency": "USD",
+        "marketId": "market-b",
+        "marketsRef": "trade-route-1",
+        "providerId": "provider-03",
+        "recordedOn": "2026-12-14",
+        "ref": "service-market-b-2026-12-14",
+        "service": "supplier-advance",
+        "status": "permitted",
+        "supplierId": "vendor-17",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-31",
+        "withdrawnOn": null
+      }
+    ],
+    "restrictions": [
+      {
+        "marketId": "market-a",
+        "recordedOn": "2026-12-14",
+        "ref": "review-vendor-17-market-a-2026-12-14",
+        "status": "clear",
+        "subjectId": "vendor-17",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-31",
+        "withdrawnOn": null
+      },
+      {
+        "marketId": "market-b",
+        "recordedOn": "2026-12-14",
+        "ref": "review-vendor-17-market-b-2026-12-14",
+        "status": "clear",
+        "subjectId": "vendor-17",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-31",
+        "withdrawnOn": null
+      },
+      {
+        "marketId": "market-a",
+        "recordedOn": "2026-12-14",
+        "ref": "review-buyer-42-market-a-2026-12-14",
+        "status": "clear",
+        "subjectId": "buyer-42",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-31",
+        "withdrawnOn": null
+      },
+      {
+        "marketId": "market-b",
+        "recordedOn": "2026-12-14",
+        "ref": "review-buyer-42-market-b-2026-12-14",
+        "status": "clear",
+        "subjectId": "buyer-42",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-31",
+        "withdrawnOn": null
+      },
+      {
+        "marketId": "market-a",
+        "recordedOn": "2026-12-14",
+        "ref": "review-guarantor-08-market-a-2026-12-14",
+        "status": "clear",
+        "subjectId": "guarantor-08",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-31",
+        "withdrawnOn": null
+      },
+      {
+        "marketId": "market-b",
+        "recordedOn": "2026-12-14",
+        "ref": "review-guarantor-08-market-b-2026-12-14",
+        "status": "clear",
+        "subjectId": "guarantor-08",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-31",
+        "withdrawnOn": null
+      },
+      {
+        "marketId": "market-a",
+        "recordedOn": "2026-12-14",
+        "ref": "review-owner-01-market-a-2026-12-14",
+        "status": "clear",
+        "subjectId": "owner-01",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-31",
+        "withdrawnOn": null
+      },
+      {
+        "marketId": "market-b",
+        "recordedOn": "2026-12-14",
+        "ref": "review-owner-01-market-b-2026-12-14",
+        "status": "clear",
+        "subjectId": "owner-01",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-31",
+        "withdrawnOn": null
+      },
+      {
+        "marketId": "market-a",
+        "recordedOn": "2026-12-14",
+        "ref": "review-owner-03-market-a-2026-12-14",
+        "status": "clear",
+        "subjectId": "owner-03",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-31",
+        "withdrawnOn": null
+      },
+      {
+        "marketId": "market-b",
+        "recordedOn": "2026-12-14",
+        "ref": "review-owner-03-market-b-2026-12-14",
+        "status": "clear",
+        "subjectId": "owner-03",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-31",
+        "withdrawnOn": null
+      },
+      {
+        "marketId": "market-a",
+        "recordedOn": "2026-12-14",
+        "ref": "review-owner-08-market-a-2026-12-14",
+        "status": "clear",
+        "subjectId": "owner-08",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-31",
+        "withdrawnOn": null
+      },
+      {
+        "marketId": "market-b",
+        "recordedOn": "2026-12-14",
+        "ref": "review-owner-08-market-b-2026-12-14",
+        "status": "clear",
+        "subjectId": "owner-08",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-31",
+        "withdrawnOn": null
+      },
+      {
+        "marketId": "market-a",
+        "recordedOn": "2026-12-14",
+        "ref": "review-owner-17-market-a-2026-12-14",
+        "status": "clear",
+        "subjectId": "owner-17",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-31",
+        "withdrawnOn": null
+      },
+      {
+        "marketId": "market-b",
+        "recordedOn": "2026-12-14",
+        "ref": "review-owner-17-market-b-2026-12-14",
+        "status": "clear",
+        "subjectId": "owner-17",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-31",
+        "withdrawnOn": null
+      },
+      {
+        "marketId": "market-a",
+        "recordedOn": "2026-12-14",
+        "ref": "review-owner-18-market-a-2026-12-14",
+        "status": "clear",
+        "subjectId": "owner-18",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-31",
+        "withdrawnOn": null
+      },
+      {
+        "marketId": "market-b",
+        "recordedOn": "2026-12-14",
+        "ref": "review-owner-18-market-b-2026-12-14",
+        "status": "clear",
+        "subjectId": "owner-18",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-31",
+        "withdrawnOn": null
+      },
+      {
+        "marketId": "market-a",
+        "recordedOn": "2026-12-14",
+        "ref": "review-provider-03-market-a-2026-12-14",
+        "status": "clear",
+        "subjectId": "provider-03",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-31",
+        "withdrawnOn": null
+      },
+      {
+        "marketId": "market-b",
+        "recordedOn": "2026-12-14",
+        "ref": "review-provider-03-market-b-2026-12-14",
+        "status": "clear",
+        "subjectId": "provider-03",
+        "validFrom": "2026-12-14",
+        "validThrough": "2026-12-31",
+        "withdrawnOn": null
+      }
+    ]
+  },
+  "previousSha256": null,
+  "reason": "initial",
+  "recordedOn": "2026-12-14",
+  "ref": "file-14",
+  "reviewer": "reviewer-2",
+  "subjectSha256": "d8d87aa39fea6ac851af941e0b8baf63a03c79ac979ec26e0ed9833aa5370e16"
+}

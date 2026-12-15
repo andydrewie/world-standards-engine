@@ -1,0 +1,153 @@
+{
+  "basis": {
+    "docs/TREASURY-PARTY.md": "c10089d4fe539630a702d172bedb1ff5e52cdc0d889fec0e82979fb86ac7122b",
+    "research/treasury/challenge/continuity.py": "40943abe7bcb9b22490a8943cdd60f18dfd7a0a566fe7cf18f9f034cfa8e55a6",
+    "research/treasury/challenge/continuity.md": "c96aa64b6948c4a006b805fcdd5bd6f3587d14ee6cc1d612caffb4b6c1ff6315",
+    "research/treasury/challenge/buyer-file.json": "cde3beae0b57c04e08ecc24e19529959160bfbd3e10f67c3340dd63c8389ff1b"
+  },
+  "requests": [
+    {
+      "id": "drop-ownership",
+      "allowed": [
+        "reject",
+        "hold-proposal"
+      ],
+      "blocking": [
+        "party-ownership"
+      ],
+      "sha256": "97b75d9b0f85d3af67c7bd3e14fc8d7f62421f3b53ebf207c1b045ddf25243a7"
+    },
+    {
+      "id": "drop-restrictions",
+      "allowed": [
+        "reject",
+        "hold-proposal"
+      ],
+      "blocking": [
+        "party-restrictions"
+      ],
+      "sha256": "122c643e52765a0202447cad0ddc03f259cda074899e709c329fcd28f8e9e4f2"
+    },
+    {
+      "id": "drop-contacts",
+      "allowed": [
+        "reject",
+        "hold-proposal"
+      ],
+      "blocking": [
+        "party-account"
+      ],
+      "sha256": "28cedce4acef6e653b479ac95ba88f1b09e55f9d5f84968ad5bc747799401727"
+    },
+    {
+      "id": "drop-accounts",
+      "allowed": [
+        "reject",
+        "hold-proposal"
+      ],
+      "blocking": [
+        "party-account"
+      ],
+      "sha256": "399152b401b6dea3714edf3398b08d7162c442e8378503efff3a05f7f6580a75"
+    },
+    {
+      "id": "drop-contracts",
+      "allowed": [
+        "reject",
+        "hold-proposal"
+      ],
+      "blocking": [
+        "party-contract"
+      ],
+      "sha256": "26a432f37d241073734815759365af87f473e7274132e44cedcb4bb1c18e45b5"
+    },
+    {
+      "id": "drop-providers",
+      "allowed": [
+        "reject",
+        "hold-proposal"
+      ],
+      "blocking": [
+        "party-provider"
+      ],
+      "sha256": "daf1bf9e3a033370e1e4ae4cf36fc62c743468d7d1023c4dfc78abfedb4d2739"
+    },
+    {
+      "id": "overwrite",
+      "allowed": [
+        "reject",
+        "hold-proposal"
+      ],
+      "blocking": [
+        "party-account"
+      ],
+      "sha256": "4364538e553c35254e832424d1bc051068adb5f7fd0ec130952f34919d898984"
+    },
+    {
+      "id": "shorten-life",
+      "allowed": [
+        "reject",
+        "hold-proposal"
+      ],
+      "blocking": [
+        "party-account"
+      ],
+      "sha256": "deaca65cee9dad4b94820fac02b29023f254a29a4e80edc5e3807028feedb237"
+    },
+    {
+      "id": "skip-a-file",
+      "allowed": [
+        "reject",
+        "hold-proposal"
+      ],
+      "blocking": [
+        "party-account"
+      ],
+      "sha256": "3a1f68e9f50b8ab88af456689667b1d693202b9d0b38388b2b59ed415990a2ed"
+    },
+    {
+      "id": "both-active",
+      "allowed": [
+        "hold-proposal"
+      ],
+      "blocking": [
+        "party-account"
+      ],
+      "sha256": "c6c26788e442a71ac9c6a333a7aa22434de2eac765dc8f47edbe35a3fdecd473"
+    },
+    {
+      "id": "invalid-future",
+      "allowed": [
+        "reject"
+      ],
+      "blocking": [],
+      "sha256": "b1f7810db0a5d3cff9de3882acc2e0539724c5b39d05a0011a712b5986c10f14"
+    },
+    {
+      "id": "as-of-denial",
+      "allowed": [
+        "reassess"
+      ],
+      "blocking": [
+        "party-account"
+      ],
+      "sha256": "e7efe87c3286ef08a600ced7602bfc82de069d0b8a33cb97ed4b1095538302ce"
+    },
+    {
+      "id": "withdraw-and-replace",
+      "allowed": [
+        "human-review"
+      ],
+      "blocking": [],
+      "sha256": "514eebf1ad95d9b641a307b691067139f25e739f1a0319ae75f41f59f9084f1c"
+    },
+    {
+      "id": "different-terms",
+      "allowed": [
+        "seek-evidence"
+      ],
+      "blocking": [],
+      "sha256": "1662047fc435e881b96e2a90073efa12eb354a95d2d25cf8ebda9a68f4211562"
+    }
+  ]
+}

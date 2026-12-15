@@ -1,0 +1,32 @@
+flowchart LR
+    accTitle: Six tools. Four results changed.
+    accDescr: This simulated production review compares Wednesday with Friday. Evidence records R42, R62, R67 and R37 explain the four changes. Ready means ready for human review.
+    sample["Six production tools<br/>Wednesday → Friday<br/>Ready = human review only"]
+    probe["ProbeLog-3<br/>Wed · Ready"]
+    tray["TrayCount-16<br/>Wed · Ready"]
+    wafer["WaferMap-21<br/>Wed · Review"]
+    bin["BinSort-7<br/>Wed · Blocked"]
+    isolation["R42 · Isolation test failed"]
+    build["R62 · Recovery test<br/>covers another build"]
+    recovery["R67 · Integrity and<br/>recovery confirmed"]
+    integrity["R37 · Integrity passed.<br/>Isolation still open."]
+    failed["Fri · Blocked"]
+    pending["Fri · Review"]
+    ready["Fri · Ready"]
+    unknown["Fri · Review"]
+    others["Two other tools<br/>kept their status."]
+    sample --> probe --> isolation --> failed
+    sample --> tray --> build --> pending
+    sample --> wafer --> recovery --> ready
+    sample --> bin --> integrity --> unknown
+    sample --> others
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef supported fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    classDef openItem fill:#ffead4,stroke:#923f1c,color:#692704
+    classDef blocked fill:#ffdfd9,stroke:#a33d2e,color:#79261c
+    classDef record fill:#f9f5e9,stroke:#9a8760,color:#173c3c
+    class sample core
+    class probe,tray,ready supported
+    class wafer,pending,unknown openItem
+    class bin,failed blocked
+    class isolation,build,recovery,integrity,others record

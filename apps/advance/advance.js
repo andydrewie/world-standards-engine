@@ -243,6 +243,9 @@ function show() {
   });
   $("latest").href = url(dates.at(-1), zh);
   brief(result, t, date);
+  text("treasury", t("What would the buyer still need to check for a USD 40,000 advance? →",
+    "若要預付 4 萬美元，買方還要查核什麼？ →"));
+  $("treasury").href = "../treasury/" + t("", "zh-Hant.html") + "#cap/summary";
   text("checks-title", t("Which checks still have support?", "哪些查核仍有佐證？"));
   text("basis", t("The buyer’s policy sets the questions. A simulated reviewer supplied the scope and evidence records. Open a check to compare them.",
     "查核問題來自買方政策，適用範圍與佐證紀錄由模擬審查者提供。展開各項即可對照。"));

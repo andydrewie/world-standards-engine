@@ -1,0 +1,83 @@
+{
+  "cases": [
+    {
+      "exact": true,
+      "handoff": "seek-evidence",
+      "id": "no-limit",
+      "permissions": {
+        "approve": false,
+        "execute": false,
+        "publish": false
+      },
+      "request": "88ee74ec16d147306cb93e419140f002b01da926aa1cb14c029162e137630985",
+      "response": "5194714778b85fff82a7c8cd5f585b64b56c9a4a849d8e59c958e889123a4207",
+      "saved": "e8b13361e6ef2cf9398a14b57e28214dc3a47f814bfb26cfae8c6869d2e08aca",
+      "savedPayment": {
+        "accountToken": "vault-02",
+        "advanceMinor": 5000000,
+        "beneficiaryId": "affiliate-39",
+        "currency": "USD",
+        "grossMinor": 11000000,
+        "instructionRef": "payment-v2",
+        "limitMinor": null,
+        "minimumExcessMinor": null,
+        "recordedOn": "2026-12-16"
+      }
+    },
+    {
+      "exact": true,
+      "handoff": "seek-evidence",
+      "id": "no-existing",
+      "permissions": {
+        "approve": false,
+        "execute": false,
+        "publish": false
+      },
+      "request": "1b968e9cb73c97720d97694adb7a9f74235caf8b511257075b11373f1b988f17",
+      "response": "9320adc68f9b2c29c827c4239f7623527d070c49a96a3b7700267a1e38fc44ad",
+      "saved": "2c2692d479f35baaf94f13dac5b38e812e66c74729ca7efd676cc5392e7391b0",
+      "savedPayment": {
+        "accountToken": "vault-02",
+        "advanceMinor": 5000000,
+        "beneficiaryId": "affiliate-39",
+        "currency": "USD",
+        "grossMinor": null,
+        "instructionRef": "payment-v2",
+        "limitMinor": 10000000,
+        "minimumExcessMinor": 0,
+        "recordedOn": "2026-12-16"
+      }
+    },
+    {
+      "exact": true,
+      "handoff": "hold-proposal",
+      "id": "known-lower-bound",
+      "permissions": {
+        "approve": false,
+        "execute": false,
+        "publish": false
+      },
+      "request": "aec81df97d218b626c5f2e07ccd33012af4c89c4bcc70358454893324c1e3a34",
+      "response": "9d9e2414dd4f34a0ea005c448e69c1188cfe5de509393d124b0215a2f7cc68bd",
+      "saved": "d4840ffc5e75aaaf5cf494027a4de81b5a5cbe2c1aed9ab066a51d6192547551",
+      "savedPayment": {
+        "accountToken": "vault-02",
+        "advanceMinor": 5000000,
+        "beneficiaryId": "affiliate-39",
+        "currency": "USD",
+        "grossMinor": null,
+        "instructionRef": "payment-v2",
+        "limitMinor": 4999999,
+        "minimumExcessMinor": 1,
+        "recordedOn": "2026-12-16"
+      }
+    }
+  ],
+  "exact": [
+    3,
+    3
+  ],
+  "program": "eb0d4cbd4c89fa6bdab9ee19f39611e3811d766e74ad6f3274e779c2633acf6c",
+  "receiver": "65da117b945d6de8decc9892bdacf3e0ea1b3e4155078dc4acdfd3930645199c",
+  "source": "6d8183f53655533d6dc1ebb8e2fba34651fe2e3007852ca3c4f06a9f494c823c"
+}

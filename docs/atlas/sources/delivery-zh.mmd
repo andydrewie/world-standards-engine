@@ -1,0 +1,27 @@
+flowchart LR
+    accTitle: 能向客戶承諾原定交期嗎？
+    accDescr: 依台積電 2018 年公開資料回放三種模擬行動。三個日期都支持要求逐批查核。8 月 5 日起可擬定暫估區間。逐單承諾交期始終缺乏足夠佐證。
+    replay["台積電 · 2018 年公開資料回放<br/>模擬行動"]
+    lots["要求逐批查核"]
+    estimate["擬定暫估區間"]
+    firm["逐單承諾交期"]
+    l1["7 月 19 日<br/>範圍內有佐證"]
+    l2["8 月 5 日<br/>範圍內有佐證"]
+    l3["8 月 6 日<br/>範圍內有佐證"]
+    e1["7 月 19 日<br/>仍缺佐證，須另審"]
+    e2["8 月 5 日<br/>範圍內有佐證"]
+    e3["8 月 6 日<br/>範圍內有佐證"]
+    f1["7 月 19 日<br/>仍缺佐證，須另審"]
+    f2["8 月 5 日<br/>仍缺佐證，須另審"]
+    f3["8 月 6 日<br/>仍缺佐證，須另審"]
+    replay --> lots --> l1 --> l2 --> l3
+    replay --> estimate --> e1 --> e2 --> e3
+    replay --> firm --> f1 --> f2 --> f3
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef supported fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    classDef openItem fill:#ffead4,stroke:#923f1c,color:#692704
+    classDef record fill:#f9f5e9,stroke:#9a8760,color:#173c3c
+    class replay core
+    class lots,estimate,firm record
+    class l1,l2,l3,e2,e3 supported
+    class e1,f1,f2,f3 openItem

@@ -9,7 +9,7 @@ header a{text-decoration:none;color:inherit}#language{white-space:nowrap}
 .hero,#setup{background:#103d37;color:#fffef5;padding:clamp(1.4rem,4vw,2.75rem);border-radius:1.3rem}
 .hero b{color:#c2e0bb;text-transform:uppercase;font-size:.83rem;letter-spacing:.14em}
 .hero a,#setup a{color:#f5cc93}
-h1{font-size:clamp(2.05rem,5vw,3.75rem);letter-spacing:-.035em;margin:.55rem 0}
+h1{font-size:clamp(2.05rem,5vw,3.75rem);letter-spacing:-.035em;margin:.55rem 0;text-wrap:balance}
 p,h3{margin:0}.hero p{max-width:43rem;font-size:1.1rem}
 h2{font-size:1.77rem;margin:0 0 .35rem}
 section{margin:2.5rem 0}section>p{margin-bottom:1.2rem}
@@ -34,6 +34,7 @@ a:hover,summary:hover{text-decoration:underline}
 :lang(zh-Hant) .cases a{line-height:1.5}
 @media(max-width:32rem){
  header{padding-block:.65rem}
+ header a:first-child{font-size:1rem}
  .hero{padding:1.15rem 1.2rem;border-radius:.8rem}
  .hero p{font-size:1rem}
  .hero h1{line-height:1.15}
@@ -44,6 +45,10 @@ a:hover,summary:hover{text-decoration:underline}
 }
 .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:0 1.5rem}
 .choice{position:relative;min-width:0;border-top:1px solid var(--line)}
+.choice#supplier-review{grid-column:1/-1;border-top:2px solid #103d37}
+.choice#supplier-review a{font-size:1.22rem;color:#103d37;text-wrap:pretty}
+.choice#supplier-review small{color:#8d411e}
+.choice#supplier-review span::after{content:" →";color:#8d411e;white-space:pre}
 .choice a{display:block;padding:1rem 0;text-decoration:none;font-size:1.08rem;line-height:1.35}
 .choice small{padding-right:2.8rem}
 .choice button{position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:transparent;color:#44615a;cursor:pointer}

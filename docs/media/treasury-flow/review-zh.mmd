@@ -1,0 +1,36 @@
+---
+config:
+  flowchart:
+    nodeSpacing: 18
+    rankSpacing: 28
+    padding: 9
+---
+flowchart TB
+    accTitle: WSE 如何審查供應商預付款
+    accDescr: 人或 AI 代理提議於 12 月 18 日付款。審查人員確認審查流程、適用要求、買方限額及佐證日期。WSE 核對提案。截至 2026 年 12 月 16 日，模擬預付款總額已超過 10 萬美元的上限，超額 1 萬美元，須暫緩提案。摘要與 JSON 分列截止日的查核結果及目前該做的事。只有獲授權的人能決定。保留各次紀錄，有變更時重新送審。
+    proposal["人或 AI 代理<br/>提議於 12 月 18 日付款"]
+    workflow["確認審查流程<br/>供應商預付款 · 模擬案例"]
+    terms["當時適用的要求<br/>標準、法規<br/>與合約條款"]
+    mandate["買方目標與限額<br/>確保供料<br/>總額上限 10 萬美元"]
+    evidence["佐證與日期<br/>收款人、帳戶<br/>及合約紀錄"]
+    review["WSE 審查<br/>核對範圍與日期<br/>找出阻礙與待查事項<br/>重新評估替代方案"]
+    findings["一份摘要與 JSON<br/>2026 年 12 月 16 日的結果<br/>總額 11 萬美元<br/>超出上限 1 萬美元"]
+    handoff["目前該怎麼做？<br/>以最先符合者為準<br/>結果已非最新 → 重新審查<br/>有明確阻礙 → 暫緩提案<br/>仍有疑問 → 補查佐證<br/>其餘情況 → 送交人工審查"]
+    history["保留各次審查紀錄<br/>有變更時重新送審"]
+    authority["由獲授權的人決定<br/>WSE 無法撥款"]
+    proposal --> workflow
+    workflow --> terms & mandate & evidence
+    terms & mandate & evidence --> review
+    review --> findings
+    findings --> handoff
+    findings --> history
+    handoff -->|送審後| authority
+    history -.-> proposal
+    classDef input fill:#fffdf7,stroke:#668c81,color:#0c3436
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffdf7,stroke-width:2px
+    classDef output fill:#e0f2e8,stroke:#448471,color:#0c3436
+    classDef human fill:#ffebd2,stroke:#b4542c,color:#63270e
+    class proposal,workflow,terms,mandate,evidence,history input
+    class review core
+    class findings,handoff output
+    class authority human

@@ -1,0 +1,26 @@
+flowchart TB
+    accTitle: DNV 查證意見書涵蓋這項範疇一排放主張嗎？
+    accDescr: 將台積電 2025 年度範疇一排放主張與 DNV 查證意見書附錄 A 比對。假設增列一處場址會造成範圍不符。改回附錄 A 後技術條件吻合。最後模擬撤回意見書。信賴權限仍待釐清。
+    claim["台積電 · 2025 年度 · 範疇一<br/>2,196,516 tCO₂e"]
+    opinion["DNV 查證意見書<br/>附錄 A"]
+    extra["01 · 假設增列一處場址"]
+    annex["02 · 改回附錄 A 範圍"]
+    simulate["03 · 模擬撤回意見書"]
+    mismatch["場址範圍不符"]
+    fit["技術條件吻合"]
+    withdrawn["模擬結果為已撤回"]
+    rights["信賴權限待釐清<br/>使用前先確認權限。"]
+    claim -->|比對| opinion
+    opinion --> extra --> mismatch --> rights
+    opinion --> annex --> fit --> rights
+    opinion --> simulate --> withdrawn --> rights
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef record fill:#f9f5e9,stroke:#9a8760,color:#173c3c
+    classDef supported fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    classDef openItem fill:#ffead4,stroke:#923f1c,color:#692704
+    classDef blocked fill:#ffdfd9,stroke:#a33d2e,color:#79261c
+    class claim,opinion core
+    class extra,annex,simulate record
+    class fit supported
+    class mismatch,withdrawn blocked
+    class rights openItem

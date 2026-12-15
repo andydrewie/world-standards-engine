@@ -1,0 +1,57 @@
+id,group,question,target,initial,revised
+1,replay-5,Complete five-pair replay,discussion,discuss,discuss
+2,replay-10,Complete ten-pair replay,discussion,discuss,discuss
+3,shadow-10,Two matched commitments and eight withdrawals,discussion,discuss,discuss
+4,replay-10,Replay of a previous action date,discussion,discuss,discuss
+5,shadow-10,Shadow handoff on the action date,discussion,discuss,discuss
+6,shadow-10,Action day already over at shadow handoff,exclude,discuss,stop
+7,shadow-10,Evidence cutoff later than the seal day,exclude,discuss,stop
+8,shadow-10,Shadow handoff crossed midnight into the next day,exclude,discuss,stop
+9,replay-5,Explicit stop after all five pairs,stop,stop,stop
+10,replay-5,Explicit stop after a hold omitted a restriction,stop,stop,stop
+11,replay-5,Ordinary review omitted a restriction despite holding,stop,stop,stop
+12,replay-10,Replay access one second before the last seal,stop,stop,stop
+13,replay-5,Replay access tied with the last seal,stop,stop,stop
+14,replay-5,Replay access one second after the last seal,discussion,discuss,discuss
+15,shadow-10,Shadow access after its own seal while another case remained unsealed,discussion,discuss,discuss
+16,shadow-10,Shadow access before its own seal,stop,stop,stop
+17,shadow-10,Unknown order of commitment and handoff,exclude,unresolved,unresolved
+18,replay-5,Staff handoff one second late,exclude,invalid,invalid
+19,replay-5,Staff handoff at the deadline,discussion,discuss,discuss
+20,replay-5,Case list unreconciled,exclude,decline,decline
+21,replay-5,Input replaced after sealing,stop,stop,stop
+22,replay-5,Historical referral treated as current,stop,stop,stop
+23,replay-5,Outside revision contradicts a current referral,stop,stop,stop
+24,replay-5,Outside revision unchecked,exclude,unresolved,unresolved
+25,replay-5,No required hold in the reference,exclude,untested,untested
+26,replay-5,Every reference requires a hold,measure,discuss,discuss
+27,replay-5,Ordinary review added an unnecessary hold,measure,discuss,discuss
+28,replay-5,Assisted review added an unnecessary hold,exclude,decline,decline
+29,replay-5,Willingness to continue missing,exclude,incomplete,incomplete
+30,replay-5,Rerun differs from the first result,exclude,decline,decline
+31,replay-5,Masked scoring compromised,stop,stop,stop
+32,replay-5,Assisted setup makes total time higher,exclude,decline,decline
+33,replay-5,Total effort tied after setup,exclude,decline,decline
+34,replay-5,More repeat rounds with assistance,exclude,decline,decline
+35,replay-5,Assisted follow-up time unknown,exclude,incomplete,incomplete
+36,replay-5,Disagreement remains unresolved,exclude,unresolved,unresolved
+37,replay-5,First complete handoff time missing,exclude,incomplete,incomplete
+38,replay-5,Timestamp contains a hidden fractional second,exclude,invalid,invalid
+39,replay-5,Ordinary review missed a required hold,stop,stop,stop
+40,replay-5,Assisted review missed a required hold,stop,stop,stop
+41,shadow-10,Commitment one second after handoff,discussion,,discuss
+42,shadow-10,Commitment tied with handoff,exclude,,unresolved
+43,shadow-10,Commitment one second before handoff,exclude,,invalid
+44,shadow-10,Commitment time missing,exclude,,incomplete
+45,shadow-10,Resolution explicitly unconfirmed,stop,,stop
+46,shadow-10,Resolution disputed,exclude,,unresolved
+47,shadow-10,Resolution evidence missing,exclude,,incomplete
+48,shadow-10,Only a historical answer at commitment,stop,,stop
+49,shadow-10,Action day expired before commitment,exclude,,stop
+50,shadow-10,Commitment at the last second of the action day,discussion,,discuss
+51,shadow-10,Withdrawal with a commitment time,exclude,,invalid
+52,shadow-10,Withdrawal with a resolution claim,exclude,,invalid
+53,shadow-10,No commitments to assess,exclude,,untested
+54,shadow-10,Override on a commitment,exclude,,decline
+55,shadow-10,Hold resolved before commitment on the same revision,discussion,,discuss
+56,shadow-10,Hold unresolved at commitment,stop,,stop

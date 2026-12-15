@@ -1,0 +1,678 @@
+{
+  "changes": {
+    "blocking": {
+      "added": [],
+      "noLongerListed": [
+        "buyer"
+      ]
+    },
+    "open": {
+      "added": [],
+      "noLongerListed": []
+    }
+  },
+  "current": {
+    "actionDate": "2026-12-21",
+    "blocking": [],
+    "cutoff": "2026-12-16",
+    "digest": "32af0ef4f39d70fbb55934b2fcca6ad32d2d74084711979d36469ae74ee6385b",
+    "excludedLater": 0,
+    "handoff": "human-review",
+    "historicalOnly": false,
+    "manualSources": [],
+    "native": {
+      "blocking": [],
+      "case": "lot",
+      "context": {
+        "actionDate": "2026-12-21",
+        "policy": "scope-review/1",
+        "preparedOn": "2026-12-14",
+        "proposalId": "SIM-LOT-21"
+      },
+      "coverage": "Fictional evidence checks only. Independent professional review required.",
+      "cutoff": "2026-12-16",
+      "engine": {
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "evidenceBinarySha256": "c0d874abc7b0b35ca66fd6c8e0d13e2609b8ffc17adc5b9910885e4870e84a6e",
+        "evidenceInputSha256": "f275b92567d5f154cbbf925565f344f079cc1be9e42f90c733b4e0800e39ed00",
+        "inputSha256": "77f30a8721e0844cc35e38d617eba29b8d11c7d528d32bdbf868e1cc2c3a055c",
+        "ruleSemantics": "1.0.0"
+      },
+      "excludedLater": 0,
+      "executionAuthorized": false,
+      "facts": {
+        "buyer": "yes",
+        "coa": "yes",
+        "qualification": "yes"
+      },
+      "findings": [
+        {
+          "applicability": "applicable",
+          "applicabilityEvidence": "sufficient",
+          "domains": [
+            "product-safety-quality"
+          ],
+          "evaluation": "satisfied",
+          "evidence": "sufficient",
+          "expected": {
+            "actionDate": "2026-12-21",
+            "entity": "SIM-FAB",
+            "part": "RING-40",
+            "proposalId": "SIM-LOT-21",
+            "revision": "C",
+            "site": "FAB-2",
+            "supplier": "SIM-PARTS",
+            "tool": "ETCH-07"
+          },
+          "fit": "matched",
+          "id": "qualification",
+          "interpretationId": "scope-match.v1.lot.qualification",
+          "interpretationReview": "research",
+          "label": [
+            "Tool qualification",
+            "設備適用性驗證"
+          ],
+          "nextStep": [
+            "Retain the review and recheck any change in scope.",
+            "請保存審查紀錄，範圍變更時重新核對。"
+          ],
+          "owner": [
+            "Equipment engineering",
+            "設備工程部"
+          ],
+          "reason": "matched",
+          "records": [
+            {
+              "differences": [],
+              "disposition": "current",
+              "key": "qualification",
+              "recorded": "2026-12-14",
+              "ref": "SIM-QUAL-ETCH-07-C",
+              "reviewer": "ENG-01",
+              "scope": {
+                "actionDate": "2026-12-21",
+                "entity": "SIM-FAB",
+                "part": "RING-40",
+                "proposalId": "SIM-LOT-21",
+                "revision": "C",
+                "site": "FAB-2",
+                "supplier": "SIM-PARTS",
+                "tool": "ETCH-07"
+              },
+              "state": "yes",
+              "validFrom": "2026-12-14",
+              "validOnAction": true,
+              "validThrough": "2026-12-21"
+            }
+          ],
+          "ruleId": "qualification",
+          "ruleReason": "requirement-satisfied",
+          "state": "yes"
+        },
+        {
+          "applicability": "applicable",
+          "applicabilityEvidence": "sufficient",
+          "domains": [
+            "product-safety-quality"
+          ],
+          "evaluation": "satisfied",
+          "evidence": "sufficient",
+          "expected": {
+            "actionDate": "2026-12-21",
+            "entity": "SIM-FAB",
+            "lot": "L-42",
+            "part": "RING-40",
+            "proposalId": "SIM-LOT-21",
+            "revision": "C",
+            "site": "FAB-2",
+            "supplier": "SIM-PARTS"
+          },
+          "fit": "matched",
+          "id": "coa",
+          "interpretationId": "scope-match.v1.lot.coa",
+          "interpretationReview": "research",
+          "label": [
+            "Certificate of analysis",
+            "批次分析證明"
+          ],
+          "nextStep": [
+            "Retain the review and recheck any change in scope.",
+            "請保存審查紀錄，範圍變更時重新核對。"
+          ],
+          "owner": [
+            "Quality assurance",
+            "品保部"
+          ],
+          "reason": "matched",
+          "records": [
+            {
+              "differences": [
+                "lot"
+              ],
+              "disposition": "superseded",
+              "key": "coa",
+              "recorded": "2026-12-14",
+              "ref": "SIM-COA-L41",
+              "reviewer": "QA-01",
+              "scope": {
+                "actionDate": "2026-12-21",
+                "entity": "SIM-FAB",
+                "lot": "L-41",
+                "part": "RING-40",
+                "proposalId": "SIM-LOT-21",
+                "revision": "C",
+                "site": "FAB-2",
+                "supplier": "SIM-PARTS"
+              },
+              "state": "yes",
+              "validFrom": "2026-12-14",
+              "validOnAction": true,
+              "validThrough": "2026-12-21"
+            },
+            {
+              "differences": [],
+              "disposition": "current",
+              "key": "coa",
+              "recorded": "2026-12-15",
+              "ref": "SIM-COA-L42",
+              "reviewer": "QA-01",
+              "scope": {
+                "actionDate": "2026-12-21",
+                "entity": "SIM-FAB",
+                "lot": "L-42",
+                "part": "RING-40",
+                "proposalId": "SIM-LOT-21",
+                "revision": "C",
+                "site": "FAB-2",
+                "supplier": "SIM-PARTS"
+              },
+              "state": "yes",
+              "validFrom": "2026-12-14",
+              "validOnAction": true,
+              "validThrough": "2026-12-21"
+            }
+          ],
+          "ruleId": "coa",
+          "ruleReason": "requirement-satisfied",
+          "state": "yes"
+        },
+        {
+          "applicability": "applicable",
+          "applicabilityEvidence": "sufficient",
+          "domains": [
+            "contracts-ip-competition"
+          ],
+          "evaluation": "satisfied",
+          "evidence": "sufficient",
+          "expected": {
+            "actionDate": "2026-12-21",
+            "buyer": "SIM-BUYER",
+            "entity": "SIM-FAB",
+            "lot": "L-42",
+            "part": "RING-40",
+            "proposalId": "SIM-LOT-21",
+            "revision": "C",
+            "site": "FAB-2",
+            "supplier": "SIM-PARTS",
+            "tool": "ETCH-07"
+          },
+          "fit": "matched",
+          "id": "buyer",
+          "interpretationId": "scope-match.v1.lot.buyer",
+          "interpretationReview": "research",
+          "label": [
+            "Buyer approval",
+            "買方核准"
+          ],
+          "nextStep": [
+            "Retain the review and recheck any change in scope.",
+            "請保存審查紀錄，範圍變更時重新核對。"
+          ],
+          "owner": [
+            "Account lead",
+            "客戶主管"
+          ],
+          "reason": "matched",
+          "records": [
+            {
+              "differences": [],
+              "disposition": "superseded",
+              "key": "buyer",
+              "recorded": "2026-12-15",
+              "ref": "SIM-BUYER-DECLINE",
+              "reviewer": "SALES-02",
+              "scope": {
+                "actionDate": "2026-12-21",
+                "buyer": "SIM-BUYER",
+                "entity": "SIM-FAB",
+                "lot": "L-42",
+                "part": "RING-40",
+                "proposalId": "SIM-LOT-21",
+                "revision": "C",
+                "site": "FAB-2",
+                "supplier": "SIM-PARTS",
+                "tool": "ETCH-07"
+              },
+              "state": "no",
+              "validFrom": "2026-12-14",
+              "validOnAction": true,
+              "validThrough": "2026-12-21"
+            },
+            {
+              "differences": [],
+              "disposition": "current",
+              "key": "buyer",
+              "recorded": "2026-12-16",
+              "ref": "SIM-BUYER-CONSENT",
+              "reviewer": "SALES-02",
+              "scope": {
+                "actionDate": "2026-12-21",
+                "buyer": "SIM-BUYER",
+                "entity": "SIM-FAB",
+                "lot": "L-42",
+                "part": "RING-40",
+                "proposalId": "SIM-LOT-21",
+                "revision": "C",
+                "site": "FAB-2",
+                "supplier": "SIM-PARTS",
+                "tool": "ETCH-07"
+              },
+              "state": "yes",
+              "validFrom": "2026-12-14",
+              "validOnAction": true,
+              "validThrough": "2026-12-21"
+            }
+          ],
+          "ruleId": "buyer",
+          "ruleReason": "requirement-satisfied",
+          "state": "yes"
+        }
+      ],
+      "funds": null,
+      "handoff": "human-review",
+      "historicalOnly": false,
+      "nextStep": [
+        "Refer the part change for human review. Confirm installation safety separately.",
+        "請將零件變更送交人工審查，並另行確認安裝安全。"
+      ],
+      "open": [],
+      "owner": [
+        "Fab manager",
+        "廠長"
+      ],
+      "permissions": {
+        "approve": false,
+        "execute": false,
+        "publish": false
+      },
+      "policy": {
+        "effectiveFrom": "2026-12-14",
+        "id": "scope-review/1",
+        "kind": "fictional-internal-policy",
+        "knownFrom": "2026-12-14"
+      },
+      "question": [
+        "Can the fab install lot L-42 on ETCH-07?",
+        "晶圓廠能將 L-42 批次的零件裝上 ETCH-07 嗎？"
+      ],
+      "schema": "wse-scope-match-result/1",
+      "simulated": true,
+      "status": "human-review",
+      "subject": {
+        "buyer": "SIM-BUYER",
+        "entity": "SIM-FAB",
+        "lot": "L-42",
+        "part": "RING-40",
+        "revision": "C",
+        "site": "FAB-2",
+        "supplier": "SIM-PARTS",
+        "tool": "ETCH-07"
+      },
+      "visiblePacketSha256": "6d45bdd04a1f83fd61968ad15104b8e615e75c5cd4007e4d333a20fda2db944c"
+    },
+    "nextStep": [
+      "Refer the part change for human review. Confirm installation safety separately.",
+      "請將零件變更送交人工審查，並另行確認安裝安全。"
+    ],
+    "open": [],
+    "owner": [
+      "Fab manager",
+      "廠長"
+    ],
+    "packetSha256": "6d45bdd04a1f83fd61968ad15104b8e615e75c5cd4007e4d333a20fda2db944c",
+    "permissions": {
+      "approve": false,
+      "execute": false,
+      "publish": false
+    },
+    "requestSha256": "f4806e4232feaf5c0b46f82170bfa58459943a6556417e161b4cdaa60a3c34db",
+    "status": "human-review",
+    "version": "decision-route/1",
+    "workflow": "match"
+  },
+  "digest": "a788ca4854a0d90b54af63a9099e8d5930b639caebf0b5667df9815696cc602d",
+  "previous": {
+    "actionDate": "2026-12-21",
+    "blocking": [
+      "buyer"
+    ],
+    "cutoff": "2026-12-15",
+    "digest": "a6511187d6c59df815f9fb966fe58d5ac5805ec85d2451545cfe6416721560f6",
+    "excludedLater": 0,
+    "handoff": "hold-proposal",
+    "historicalOnly": false,
+    "manualSources": [],
+    "native": {
+      "blocking": [
+        "buyer"
+      ],
+      "case": "lot",
+      "context": {
+        "actionDate": "2026-12-21",
+        "policy": "scope-review/1",
+        "preparedOn": "2026-12-14",
+        "proposalId": "SIM-LOT-21"
+      },
+      "coverage": "Fictional evidence checks only. Independent professional review required.",
+      "cutoff": "2026-12-15",
+      "engine": {
+        "binarySha256": "d1eecad04c4a634a828fe03b951708c2ce07dd011d633df22251b4c4dd90766e",
+        "evidenceBinarySha256": "c0d874abc7b0b35ca66fd6c8e0d13e2609b8ffc17adc5b9910885e4870e84a6e",
+        "evidenceInputSha256": "32717acd617ba937ea6b4a8e0f9c8469101b27156074734fd5b428dae640260d",
+        "inputSha256": "2e4fa237f84431834cc8e41ae3b2012452682dd63daf439589cd8cc5d3f5d747",
+        "ruleSemantics": "1.0.0"
+      },
+      "excludedLater": 0,
+      "executionAuthorized": false,
+      "facts": {
+        "buyer": "no",
+        "coa": "yes",
+        "qualification": "yes"
+      },
+      "findings": [
+        {
+          "applicability": "applicable",
+          "applicabilityEvidence": "sufficient",
+          "domains": [
+            "product-safety-quality"
+          ],
+          "evaluation": "satisfied",
+          "evidence": "sufficient",
+          "expected": {
+            "actionDate": "2026-12-21",
+            "entity": "SIM-FAB",
+            "part": "RING-40",
+            "proposalId": "SIM-LOT-21",
+            "revision": "C",
+            "site": "FAB-2",
+            "supplier": "SIM-PARTS",
+            "tool": "ETCH-07"
+          },
+          "fit": "matched",
+          "id": "qualification",
+          "interpretationId": "scope-match.v1.lot.qualification",
+          "interpretationReview": "research",
+          "label": [
+            "Tool qualification",
+            "設備適用性驗證"
+          ],
+          "nextStep": [
+            "Retain the review and recheck any change in scope.",
+            "請保存審查紀錄，範圍變更時重新核對。"
+          ],
+          "owner": [
+            "Equipment engineering",
+            "設備工程部"
+          ],
+          "reason": "matched",
+          "records": [
+            {
+              "differences": [],
+              "disposition": "current",
+              "key": "qualification",
+              "recorded": "2026-12-14",
+              "ref": "SIM-QUAL-ETCH-07-C",
+              "reviewer": "ENG-01",
+              "scope": {
+                "actionDate": "2026-12-21",
+                "entity": "SIM-FAB",
+                "part": "RING-40",
+                "proposalId": "SIM-LOT-21",
+                "revision": "C",
+                "site": "FAB-2",
+                "supplier": "SIM-PARTS",
+                "tool": "ETCH-07"
+              },
+              "state": "yes",
+              "validFrom": "2026-12-14",
+              "validOnAction": true,
+              "validThrough": "2026-12-21"
+            }
+          ],
+          "ruleId": "qualification",
+          "ruleReason": "requirement-satisfied",
+          "state": "yes"
+        },
+        {
+          "applicability": "applicable",
+          "applicabilityEvidence": "sufficient",
+          "domains": [
+            "product-safety-quality"
+          ],
+          "evaluation": "satisfied",
+          "evidence": "sufficient",
+          "expected": {
+            "actionDate": "2026-12-21",
+            "entity": "SIM-FAB",
+            "lot": "L-42",
+            "part": "RING-40",
+            "proposalId": "SIM-LOT-21",
+            "revision": "C",
+            "site": "FAB-2",
+            "supplier": "SIM-PARTS"
+          },
+          "fit": "matched",
+          "id": "coa",
+          "interpretationId": "scope-match.v1.lot.coa",
+          "interpretationReview": "research",
+          "label": [
+            "Certificate of analysis",
+            "批次分析證明"
+          ],
+          "nextStep": [
+            "Retain the review and recheck any change in scope.",
+            "請保存審查紀錄，範圍變更時重新核對。"
+          ],
+          "owner": [
+            "Quality assurance",
+            "品保部"
+          ],
+          "reason": "matched",
+          "records": [
+            {
+              "differences": [
+                "lot"
+              ],
+              "disposition": "superseded",
+              "key": "coa",
+              "recorded": "2026-12-14",
+              "ref": "SIM-COA-L41",
+              "reviewer": "QA-01",
+              "scope": {
+                "actionDate": "2026-12-21",
+                "entity": "SIM-FAB",
+                "lot": "L-41",
+                "part": "RING-40",
+                "proposalId": "SIM-LOT-21",
+                "revision": "C",
+                "site": "FAB-2",
+                "supplier": "SIM-PARTS"
+              },
+              "state": "yes",
+              "validFrom": "2026-12-14",
+              "validOnAction": true,
+              "validThrough": "2026-12-21"
+            },
+            {
+              "differences": [],
+              "disposition": "current",
+              "key": "coa",
+              "recorded": "2026-12-15",
+              "ref": "SIM-COA-L42",
+              "reviewer": "QA-01",
+              "scope": {
+                "actionDate": "2026-12-21",
+                "entity": "SIM-FAB",
+                "lot": "L-42",
+                "part": "RING-40",
+                "proposalId": "SIM-LOT-21",
+                "revision": "C",
+                "site": "FAB-2",
+                "supplier": "SIM-PARTS"
+              },
+              "state": "yes",
+              "validFrom": "2026-12-14",
+              "validOnAction": true,
+              "validThrough": "2026-12-21"
+            }
+          ],
+          "ruleId": "coa",
+          "ruleReason": "requirement-satisfied",
+          "state": "yes"
+        },
+        {
+          "applicability": "applicable",
+          "applicabilityEvidence": "sufficient",
+          "domains": [
+            "contracts-ip-competition"
+          ],
+          "evaluation": "blocked",
+          "evidence": "sufficient",
+          "expected": {
+            "actionDate": "2026-12-21",
+            "buyer": "SIM-BUYER",
+            "entity": "SIM-FAB",
+            "lot": "L-42",
+            "part": "RING-40",
+            "proposalId": "SIM-LOT-21",
+            "revision": "C",
+            "site": "FAB-2",
+            "supplier": "SIM-PARTS",
+            "tool": "ETCH-07"
+          },
+          "fit": "matched",
+          "id": "buyer",
+          "interpretationId": "scope-match.v1.lot.buyer",
+          "interpretationReview": "research",
+          "label": [
+            "Buyer approval",
+            "買方核准"
+          ],
+          "nextStep": [
+            "Keep the proposal on hold. Obtain written buyer approval for this lot, revision, site and tool before installation.",
+            "請暫緩提案。安裝前，請取得買方對本批號、版次、廠區及機台的書面核准。"
+          ],
+          "owner": [
+            "Account lead",
+            "客戶主管"
+          ],
+          "reason": "rejected",
+          "records": [
+            {
+              "differences": [],
+              "disposition": "current",
+              "key": "buyer",
+              "recorded": "2026-12-15",
+              "ref": "SIM-BUYER-DECLINE",
+              "reviewer": "SALES-02",
+              "scope": {
+                "actionDate": "2026-12-21",
+                "buyer": "SIM-BUYER",
+                "entity": "SIM-FAB",
+                "lot": "L-42",
+                "part": "RING-40",
+                "proposalId": "SIM-LOT-21",
+                "revision": "C",
+                "site": "FAB-2",
+                "supplier": "SIM-PARTS",
+                "tool": "ETCH-07"
+              },
+              "state": "no",
+              "validFrom": "2026-12-14",
+              "validOnAction": true,
+              "validThrough": "2026-12-21"
+            }
+          ],
+          "ruleId": "buyer",
+          "ruleReason": "mandatory-constraint-unmet",
+          "state": "no"
+        }
+      ],
+      "funds": null,
+      "handoff": "hold-proposal",
+      "historicalOnly": false,
+      "nextStep": [
+        "Keep the proposal on hold. Obtain written buyer approval for this lot, revision, site and tool before installation.",
+        "請暫緩提案。安裝前，請取得買方對本批號、版次、廠區及機台的書面核准。"
+      ],
+      "open": [],
+      "owner": [
+        "Account lead",
+        "客戶主管"
+      ],
+      "permissions": {
+        "approve": false,
+        "execute": false,
+        "publish": false
+      },
+      "policy": {
+        "effectiveFrom": "2026-12-14",
+        "id": "scope-review/1",
+        "kind": "fictional-internal-policy",
+        "knownFrom": "2026-12-14"
+      },
+      "question": [
+        "Can the fab install lot L-42 on ETCH-07?",
+        "晶圓廠能將 L-42 批次的零件裝上 ETCH-07 嗎？"
+      ],
+      "schema": "wse-scope-match-result/1",
+      "simulated": true,
+      "status": "hold",
+      "subject": {
+        "buyer": "SIM-BUYER",
+        "entity": "SIM-FAB",
+        "lot": "L-42",
+        "part": "RING-40",
+        "revision": "C",
+        "site": "FAB-2",
+        "supplier": "SIM-PARTS",
+        "tool": "ETCH-07"
+      },
+      "visiblePacketSha256": "32df649cbaf3cf328dfa0774bdef0442634885385f64fd343b08ef49bd15ac4d"
+    },
+    "nextStep": [
+      "Keep the proposal on hold. Obtain written buyer approval for this lot, revision, site and tool before installation.",
+      "請暫緩提案。安裝前，請取得買方對本批號、版次、廠區及機台的書面核准。"
+    ],
+    "open": [],
+    "owner": [
+      "Account lead",
+      "客戶主管"
+    ],
+    "packetSha256": "32df649cbaf3cf328dfa0774bdef0442634885385f64fd343b08ef49bd15ac4d",
+    "permissions": {
+      "approve": false,
+      "execute": false,
+      "publish": false
+    },
+    "requestSha256": "1c11a3c8478fa0186c826f0434b14280acd82a63ad67b0d4b15a55f16c8cc9f4",
+    "status": "hold",
+    "version": "decision-route/1",
+    "workflow": "match"
+  },
+  "version": "transfer-review/1",
+  "warning": [
+    "Use only current.handoff. A missing ID does not establish clearance. Confirm the latest file separately.",
+    "請只依 current.handoff 辦理。項目不再列出並不代表已通過，請另行確認檔案是否為最新版。"
+  ]
+}

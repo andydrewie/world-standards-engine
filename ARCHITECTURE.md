@@ -1,5 +1,11 @@
 # Architecture
 
+## From a dated result to the next reviewer
+
+The [operational diagram](docs/TREASURY-FLOW.md) follows a fictional supplier payment. A separate [research diagram](docs/JUDGMENT.md#four-ambitions) describes the long-term hypotheses. Keep those two kinds of claim separate.
+
+The [local editor](apps/treasury/lab.py) passes complete records through the [buyer review](wse/treasury.py). The existing [router](wse/route.py) and native evidence history supply the original findings. [Party](wse/treasury_party.py) and [capital](wse/treasury_capital.py) tests add the buyer's conditions. A [Lean guard](engine/Wse/Treasury.lean) picks a handoff from three flags. The [receiver](wse/treasury_recheck.py) reproduces the saved result before comparing a separate dated statement. Both paths return denied permissions. See the [exchange and limits](runs/treasury/README.md) and [decisions](research/treasury/decisions.md).
+
 ## From an assessment to a brief
 
 [The headless interface](docs/EXECUTIVE.md) replays native input, then builds a read-only view in [Python](wse/brief.py). Adapters for [orders](wse/chain.py) and [four decision profiles](wse/decision_view.py) preserve the existing assessment digests. An adverse finding, unresolved record and scoped support have distinct next actions. A historical result with later excluded evidence calls for reassessment. Counts never decide the result. No new Lean proposition is claimed.

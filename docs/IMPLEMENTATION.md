@@ -1,5 +1,9 @@
 # Implementation overview
 
+[Visual Atlas](atlas/README.md) · [Treasury examples and experiments](../research/treasury/publication.md) · [Public reader builder](../apps/treasury/public_site.py)
+
+**Local supplier handoff.** [Run a buyer review](TREASURY.md), [read the receipt](../runs/treasury/README.md) and [inspect its tests and gaps](../research/treasury/README.md). This experimental profile wraps the native advance with a separate buyer dossier. The original eight-workflow API and published reader remain independent.
+
 Start with the [decision brief and headless interface](EXECUTIVE.md). See the [current checks and limitations](../research/executive/README.md). The same local workspace supports [supply-chain impact and selection](CHAIN.md) and [decision preparation](DECISION.md). [Scope 1 evidence review](SCOPE.md) has a [separate public example](https://andydrewie.github.io/world-standards-engine/scope/). The Scope 1 release retains its [frozen checks](../research/scope/acceptance.md), [working queue](../research/scope/queue.json), [record contract](../research/scope/interface.md) and [release evidence](../runs/scope/README.md).
 
 The [joint proposal](PREPARE.md) uses its [historical contract](../research/commitment/contract.md) and [queue](../research/commitment/queue.json). The earlier decision room retains its own acceptance record.

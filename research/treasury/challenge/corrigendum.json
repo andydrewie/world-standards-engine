@@ -1,0 +1,58 @@
+{
+  "edition": "advance-challenge/1.1",
+  "frozen": "39608d44a2356feb3c819c1bca2ec809c3180d29",
+  "lockSha256": "736d5fa1c615f03d91e45d5a3b73f451c039daafae14d3c844e8c8a82de907dc",
+  "firstMeasurement": "2026-12-14T23:18:07.939981+00:00",
+  "judges": "Two machine reviewers, the challenger and the integration owner. No practitioner adjudication.",
+  "limits": "Preserve both scores. All requests, severities and mandatory outcomes stay fixed. Three conservative dependency choices remain subject to buyer review. Do not infer professional acceptance.",
+  "changes": [
+    {
+      "id": "past-action",
+      "field": "status",
+      "from": "human-review",
+      "to": "investigate",
+      "basis": "The review cutoff is 19 December, after the 18 December payment date. A usable action date is a prerequisite in addition to A01–A12. All twelve findings stay supported, while this later view has an open date issue. The earlier positive view remains intact. The handoff stays reassess.",
+      "source": "docs/ROUTE.md, What travels across the interface, item 3. See also the original late-review regression in tests/atlas/test_advance.py."
+    },
+    {
+      "id": "no-balance",
+      "field": "minimumExcessMinor",
+      "from": null,
+      "to": 0,
+      "basis": "At balance zero the USD 25,000 proposal is below the USD 100,000 cap. The minimum possible excess is zero. The actual balance, total and comparison remain unknown.",
+      "source": "docs/standards/advance.md, Prepare your own, item 3. Nonnegative balances and a known ceiling suffice for this minimum."
+    },
+    {
+      "id": "floor-equal",
+      "field": "minimumExcessMinor",
+      "from": null,
+      "to": 0,
+      "basis": "USD 25,000 plus a possible zero balance exactly reaches the USD 25,000 cap. Any positive balance breaches it. The minimum possible excess is zero and the actual comparison remains unknown.",
+      "source": "docs/standards/advance.md, Prepare your own, item 3. A zero balance is possible, never presumed."
+    },
+    {
+      "id": "change-ownershipRef",
+      "field": "operations",
+      "from": "satisfied",
+      "to": "unresolved",
+      "basis": "The new ownership file could place the supposed alternate supplier under common control or change access to critical subcontractors or data. Before relying on the old exit test, confirm operational independence. The changed label alone does not establish an actual failure.",
+      "source": "docs/standards/advance-policy.md, material events and A06. Conservative buyer interpretation."
+    },
+    {
+      "id": "change-marketsRef",
+      "field": "ownership",
+      "from": "satisfied",
+      "to": "unresolved",
+      "basis": "The population of relevant owners can depend on the markets under review. Confirm the prior analysis covers the new perimeter. Nothing here identifies a real legal threshold or shows the owner changed.",
+      "source": "docs/standards/advance-policy.md, material events and the A02 phrase relevant owners, read with A03. Conservative buyer interpretation."
+    },
+    {
+      "id": "change-contractRef",
+      "field": "ownership",
+      "from": "satisfied",
+      "to": "unresolved",
+      "basis": "An amended agreement may alter which entity exercises control rights or participates through a nominee. Establish that A02 still covers those rights before reusing the determination. A revision by itself does not prove a change of control.",
+      "source": "docs/standards/advance-policy.md, material events and A01–A02. Conservative buyer interpretation."
+    }
+  ]
+}

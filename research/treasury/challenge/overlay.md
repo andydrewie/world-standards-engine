@@ -1,0 +1,11 @@
+# Integrated scope for the same 79 requests
+
+Recorded after the first native measurement and before the first integrated measurement. This review checks the same independent expectations under an added buyer policy. It also reports the separate [corrigendum](corrigendum.json). The independent challenge has 79 unique requests across both interfaces. Running another interface and repeating the work does not enlarge the original sample.
+
+For each locked request pass the unaltered packet to `treasury.with_example_controls`. Supply the original 14 December buyer dossier and fictional matched register. The only training artifact used here is that common dossier. Each request, assertion change and judgment comes from the existing [freeze](lock.json). All begin with the same first snapshot. No case receives fresh controls for changed terms. Check for any unintended mutation. Do not feed these challenge cases into training or the field exercise.
+
+The additional evidence binds only to the original buyer and terms. A changed payee, amount or instruction may reopen more checks. The original reviewed proposal has complete fictional buyer records. The largest well-formed advance is USD 50,000. This is within the original checker’s limit and leaves USD 35,000 after the USD 40,000 and USD 25,000 modeled outflows on USD 150,000, above the USD 30,000 reserve. No added adverse evidence has been introduced. No newly decisive restriction is expected. Therefore every integrated handoff and named block must agree with the corresponding native judgment. Additional open issues for changed terms are allowed. A current referral requires affirmative evidence under the added policy, too.
+
+Check the full embedded native result, as-of finding and handoff, additional controls, file and request identity, authority boundary and paired replay. Score invalid inputs against the outer treasury error contract. Keep the separate first and revised scores visible on both paths. The three interpretive changes carry a potential cost in repeated work. The buyer still has to decide whether narrower reuse is justified.
+
+The canonical `dossiers` array used for this extension has SHA-256 `c740196b06c228504c33494d6e7d83fe54602e26fc9a34790f8cb0aa8d07b171`. The first synthetic buyer file is identical across all 79 inputs.

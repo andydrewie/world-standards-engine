@@ -1,0 +1,27 @@
+flowchart LR
+    accTitle: Can we promise every delivery date?
+    accDescr: A public replay of three hypothetical actions using TSMC’s 2018 disclosures. A lot review had support on all three dates. A provisional range had support from 5 August. Reconfirming every order needed more evidence throughout.
+    replay["TSMC · 2018 public replay<br/>Hypothetical actions"]
+    lots["Request a lot review"]
+    estimate["Draft a provisional range"]
+    firm["Reconfirm every order"]
+    l1["19 Jul<br/>Supported in scope"]
+    l2["5 Aug<br/>Supported in scope"]
+    l3["6 Aug<br/>Supported in scope"]
+    e1["19 Jul<br/>More evidence needed"]
+    e2["5 Aug<br/>Supported in scope"]
+    e3["6 Aug<br/>Supported in scope"]
+    f1["19 Jul<br/>More evidence needed"]
+    f2["5 Aug<br/>More evidence needed"]
+    f3["6 Aug<br/>More evidence needed"]
+    replay --> lots --> l1 --> l2 --> l3
+    replay --> estimate --> e1 --> e2 --> e3
+    replay --> firm --> f1 --> f2 --> f3
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef supported fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    classDef openItem fill:#ffead4,stroke:#923f1c,color:#692704
+    classDef record fill:#f9f5e9,stroke:#9a8760,color:#173c3c
+    class replay core
+    class lots,estimate,firm record
+    class l1,l2,l3,e2,e3 supported
+    class e1,f1,f2,f3 openItem

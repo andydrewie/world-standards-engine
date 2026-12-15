@@ -6,6 +6,8 @@
 
 The [advance](docs/standards/advance.md) checks assertions about identity, payment and exposure. It cannot verify an account or clear a transfer. Later assertions and changed transaction snapshots separately trigger a new review. [Coverage limits and test evidence](runs/route/README.md) include the distinction between historical findings and current work.
 
+The [treasury workspace](docs/TREASURY.md) adds a fictional buyer policy and a dated handoff to the advance. This local application has a [separate evidence record](research/treasury/publication.md). The [Visual Atlas](docs/atlas/README.md) distinguishes working reviews, experiments and research hypotheses.
+
 ## Choose sources for a decision
 
 The [standards directory](docs/standards/README.md) covers the 17 domains below. Use [the local browser, CSV worksheet and CLI](docs/standards/usage.md) to choose entries and review specific questions. Entries include editions, guides, regulatory texts and WSE templates. Each has its own scope limit. An index entry alone cannot answer a question about an organization.
@@ -15,6 +17,8 @@ The new review uses the evidence resolver and the generic condition evaluator. A
 An [optional mandate](docs/standards/intent.md) records purpose, values, preferences and delegated authority as sponsor input. Python groups identical declared resource IDs across suppliers. The eight sections of the local source brief summarize those declarations and the existing findings. WSE cannot discover hidden suppliers, establish physical authenticity, verify firmware or grant authority through this review.
 
 The optional [supplier advance policy](docs/standards/advance.md) binds a dated history to 12 questions. Python projects the declared dependencies, treats expired support as unknown and compares gross exposure with a single-currency limit. Lean evaluates the supplied assertions. The buyer policy can hold a disputed payment even when a condition is unresolved. It cannot verify a bank account, predict default or establish enforceability.
+
+The local [treasury review](docs/TREASURY.md) keeps these twelve findings and the gross limit separate from five counterparty checks and seven capital checks under a fictional buyer policy. Python checks structured records. A separate Lean function selects the handoff from three supplied flags. The [inventory](docs/TREASURY-AUDIT.md) shows what the reviewer still needs to establish. The new checks add no statutory interpretations or approval powers.
 
 ## Capital deployment and due diligence
 

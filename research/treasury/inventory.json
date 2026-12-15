@@ -1,0 +1,201 @@
+{
+  "baseline": "98be79b59c8b01b26c2035f36bee7b513a4f538c",
+  "use": "Synthetic capability probes only. Roles are proposed follow-up owners. No approval, legal determination or professional reliance.",
+  "catalogDate": "2026-12-14",
+  "countFields": ["entries", "entriesWithChecks", "checks", "registeredRuleMemberships"],
+  "domains": {
+    "corporate-governance": {
+      "counts": [58, 30, 70, 17],
+      "rule": "tw.sea.article14-5.annual-financial-approval",
+      "yes": ["tw.reporting.annualFinancialReportPlan", "tw.issuer.publiclyIssuedSecurities", "tw.issuer.ordinaryAnnualFinancialAuthorityRoute", "tw.issuer.auditCommitteeEstablished", "tw.annualFinancial.auditCommitteeMajorityApproved"],
+      "vary": "tw.annualFinancial.boardApprovedPackage",
+      "adverse": "condition-unmet"
+    },
+    "financial-accounting": {
+      "counts": [142, 30, 56, 10],
+      "rule": "tw.fsc.financial-reports.ordinary-comparatives",
+      "yes": ["tw.reporting.annualFinancialReportPlan", "tw.issuer.publiclyIssuedSecurities", "tw.issuer.ordinaryAnnualFinancialAuthorityRoute", "tw.annualFinancial.ordinaryTwoPeriodPresentationApplies"],
+      "vary": "tw.annualFinancial.twoPeriodStatementsAndNotesInDomesticPackage",
+      "adverse": "condition-unmet"
+    },
+    "sustainability-environment": {
+      "counts": [107, 39, 89, 21],
+      "rule": "tw.twse.sustainability.scope12-disclosure",
+      "yes": ["tw.reporting.annualSustainabilityReportPlan", "tw.issuer.twseListed", "tw.sustainability.largeIssuerScope12Tier", "tw.sustainability.climateChapterAndReductionPlan"],
+      "no": ["tw.sustainability.issbAnnualChapterExemptionApplies"],
+      "vary": "tw.sustainability.consolidatedScope12Inventory",
+      "adverse": "condition-unmet"
+    },
+    "assurance-ethics": {
+      "counts": [104, 22, 37, 13],
+      "rule": "tw.assurance.criteria",
+      "yes": ["tw.assurance.requested", "tw.assurance.fit.procedure"],
+      "vary": "tw.assurance.fit.inventory-criteria",
+      "adverse": "blocked"
+    },
+    "tax-regulatory-reporting": {
+      "counts": [46, 18, 29, 5],
+      "rule": "tw.fsc.financial-reports.electronic-filing",
+      "yes": ["tw.reporting.annualFinancialReportPlan", "tw.issuer.publiclyIssuedSecurities", "tw.issuer.ordinaryAnnualFinancialAuthorityRoute", "tw.reporting.fiscalYear2026OrLater"],
+      "vary": "tw.annualFinancial.electronicFscFilingAndCopies",
+      "adverse": "condition-unmet"
+    },
+    "payments-financial-crime": {
+      "counts": [57, 23, 52, 0],
+      "question": "wse-advance.account",
+      "application": "advance"
+    },
+    "cybersecurity-ot": {
+      "counts": [50, 29, 71, 4],
+      "rule": "internal.change.controller",
+      "yes": ["configuration"],
+      "vary": "digest",
+      "adverse": "blocked"
+    },
+    "privacy-data": {
+      "counts": [52, 19, 44, 2],
+      "rule": "eu.gdpr.article28.3.processor-instrument",
+      "yes": ["gdpr.inScopeProcessing", "gdpr.engagesProcessor"],
+      "vary": "gdpr.bindingArt28Instrument",
+      "adverse": "condition-unmet"
+    },
+    "ai-systems": {
+      "counts": [9, 3, 11, 0],
+      "question": "digital-nist-ai-rmf.intended-use",
+      "application": "sources"
+    },
+    "software-hardware-supply-chain": {
+      "counts": [35, 20, 49, 7],
+      "rule": "contract.customer.release-evidence",
+      "yes": ["contract.requiresReleaseEvidence", "xbrl.supplier.approved"],
+      "vary": "native.bom.matchesArtifactDigest",
+      "adverse": "condition-unmet"
+    },
+    "product-safety-quality": {
+      "counts": [84, 27, 45, 10],
+      "rule": "internal.change.quality",
+      "yes": ["supplierApproved"],
+      "vary": "quality",
+      "adverse": "condition-unmet"
+    },
+    "materials-circularity": {
+      "counts": [50, 15, 33, 6],
+      "rule": "tw.change.sheet",
+      "yes": ["covered", "language", "exact"],
+      "vary": "provided",
+      "adverse": "condition-unmet"
+    },
+    "labor-human-rights": {
+      "counts": [39, 16, 46, 3],
+      "rule": "tw.change.access",
+      "yes": ["covered", "workerLanguage"],
+      "vary": "access",
+      "adverse": "condition-unmet"
+    },
+    "trade-export-sanctions": {
+      "counts": [22, 12, 26, 0],
+      "question": "us-ear-732.end-use",
+      "application": "sources"
+    },
+    "contracts-ip-competition": {
+      "counts": [33, 16, 29, 8],
+      "rule": "contract.change.consent",
+      "yes": ["new"],
+      "vary": "consent",
+      "adverse": "condition-unmet"
+    },
+    "facilities-local-operations": {
+      "counts": [46, 13, 22, 6],
+      "rule": "jp.wpca.art5.new-installation-notice",
+      "yes": ["jp.wpca.japanInstallation", "jp.wpca.applicableSpecifiedFacility", "jp.wpca.publicWaterEffluentPlant"],
+      "no": ["jp.wpca.article23ExcludedRoute"],
+      "vary": "jp.wpca.notificationSubmitted",
+      "adverse": "condition-unmet"
+    },
+    "continuity-commercial-viability": {
+      "counts": [23, 12, 35, 1],
+      "rule": "internal.change.continuity",
+      "yes": [],
+      "vary": "coversLead",
+      "adverse": "blocked"
+    }
+  },
+  "routes": {
+    "advance": {
+      "file": "cases/route/advance.json", "cutoff": "2026-12-16", "binding": "wse-source-review/3",
+      "status": "hold", "handoff": "hold-proposal", "owner": "Treasury reviewer",
+      "basis": "docs/standards/advance-policy.md", "evidence": "gross-limit"
+    },
+    "sources": {
+      "file": "research/atlas/supplier.json", "cutoff": "2026-12-14", "binding": "wse-source-review/1",
+      "status": "investigate", "handoff": "reassess", "owner": "Decision owner",
+      "basis": "docs/standards/supplier.md", "evidence": "iaf-certsearch-scope.site"
+    },
+    "supply": {
+      "file": "runs/chain/change.json", "cutoff": "2027-01-13", "binding": "supply-review/1",
+      "status": "hold", "handoff": "hold-proposal", "owner": "Account lead",
+      "basis": "cases/chain/policy.json", "evidence": "consent"
+    },
+    "decision": {
+      "file": "runs/decision/offer-v2.json", "cutoff": "2026-12-08", "binding": "decision-history/2",
+      "status": "investigate", "handoff": "seek-evidence", "owner": "Energy procurement",
+      "basis": "cases/decision/buyer.json", "evidence": "power"
+    },
+    "acquisition": {
+      "file": "cases/diligence/acquisition.json", "cutoff": "2026-12-18", "binding": "wse-diligence/1",
+      "status": "investigate", "handoff": "seek-evidence", "owner": "Deal team",
+      "basis": "wse/diligence_acquisition.py", "evidence": "continuity"
+    },
+    "bond": {
+      "file": "cases/diligence/bond.json", "cutoff": "2026-12-18", "binding": "wse-diligence/1",
+      "status": "investigate", "handoff": "seek-evidence", "owner": "Credit team",
+      "basis": "wse/diligence_credit.py", "evidence": "funding"
+    },
+    "capacity": {
+      "file": "cases/capacity/reservation.json", "cutoff": "2026-12-14", "binding": "wse-capacity/1",
+      "status": "hold", "handoff": "hold-proposal", "owner": "Board and finance",
+      "basis": "wse/capacity.py", "evidence": "cash-reserve"
+    },
+    "match": {
+      "file": "cases/match/purpose.json", "cutoff": "2026-12-18", "binding": "wse-scope-match/1",
+      "status": "human-review", "handoff": "human-review", "owner": "Privacy lead",
+      "basis": "wse/scope_match.py", "evidence": "controller"
+    }
+  },
+  "families": {
+    "supplier-advances": {"status": "scoped", "relatedRoutes": ["advance"], "owner": "Treasury", "gap": "Account authenticity and independent confirmation"},
+    "capex": {"status": "partial", "relatedRoutes": ["capacity", "decision"], "owner": "Investment committee", "gap": "Whole-project economics and operating permits"},
+    "supplier-qualification": {"status": "partial", "relatedRoutes": ["sources", "supply", "match"], "owner": "Supplier quality", "gap": "Independent issuer and site validation"},
+    "acquisition": {"status": "scoped", "relatedRoutes": ["acquisition"], "owner": "Deal committee", "gap": "Valuation, authority and closing"},
+    "corporate-credit": {"status": "scoped", "relatedRoutes": ["bond"], "owner": "Credit committee", "gap": "Daily liquidity, default risk and recoveries"},
+    "ai-agent-permission": {"status": "evidence", "relatedRoutes": ["sources", "match"], "owner": "Data controller", "gap": "Agent identity, access grant and enforcement"},
+    "reporting": {"status": "scoped", "relatedRoutes": ["sources"], "owner": "Controller", "gap": "Current local edition, full filing and reliance rights"},
+    "strategy": {"status": "partial", "relatedRoutes": ["capacity", "sources"], "owner": "Board", "gap": "Long-term scenarios and calibrated returns"},
+    "continuity": {"status": "partial", "relatedRoutes": ["advance", "sources"], "owner": "Operations", "gap": "Independent capacity and tested recovery"},
+    "family-succession": {"status": "evidence", "relatedRoutes": ["capacity"], "owner": "Trustees and counsel", "gap": "Successor powers, title and reserved matters"}
+  },
+  "layers": {
+    "identity": {"status": "evidence", "checks": ["identity", "ownership"], "owner": "Vendor onboarding"},
+    "jurisdiction": {"status": "evidence", "checks": ["restrictions", "provider"], "owner": "Trade and payments counsel"},
+    "payment": {"status": "evidence", "checks": ["provider", "account"], "owner": "Treasury operations"},
+    "contract": {"status": "evidence", "checks": ["recourse", "discharge"], "owner": "Contract counsel"},
+    "finance": {"status": "scoped", "checks": ["capacity", "exposure"], "owner": "Credit and treasury"},
+    "operations": {"status": "evidence", "checks": ["operations"], "owner": "Operations lead"},
+    "governance": {"status": "evidence", "checks": ["conduct", "authority"], "owner": "Board secretary"},
+    "strategy": {"status": "gap", "checks": [], "owner": "Decision sponsor"},
+    "evidence": {"status": "scoped", "checks": [], "owner": "Record custodian"},
+    "intent": {"status": "optional", "checks": [], "owner": "Mandate owner"}
+  },
+  "reopenOn": {
+    "supplierId": "all",
+    "contractRef": "all",
+    "marketsRef": "all",
+    "ownershipRef": ["ownership", "restrictions", "conduct", "capacity", "operations", "exposure", "recourse", "authority"],
+    "operationsRef": ["restrictions", "conduct", "capacity", "operations", "authority"],
+    "beneficiaryId": ["restrictions", "conduct", "recourse", "provider", "account", "discharge", "authority"],
+    "accountToken": ["restrictions", "provider", "account", "discharge", "authority"],
+    "providerId": ["restrictions", "conduct", "provider", "account", "discharge", "authority"],
+    "instructionRef": ["restrictions", "provider", "account", "discharge", "authority"],
+    "exposure": ["restrictions", "capacity", "exposure", "recourse", "provider", "account", "discharge", "authority"]
+  }
+}

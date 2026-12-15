@@ -1,0 +1,101 @@
+[
+  {
+    "target": "route",
+    "first": "3920feff41e26bf5fc55380c31da0b69a9149d92455ade3b045d9f18cf225e5d",
+    "last": "ce9ca9205ceb2475f155736d8fb500bf13304b3dac146f9591f8181a545cd2eb",
+    "sameExceptBuildReceipt": {
+      "count": 79,
+      "denominator": 79,
+      "rate": 1.0
+    },
+    "changed": {}
+  },
+  {
+    "target": "treasury",
+    "first": "ff7245131ef88d11100d881652704876b3d408509cc51ad3c2186073d4bb2bb9",
+    "last": "f0c08d95efd2bc636f058254a361f37d104109d5c501bf3551cfbafddafa9a91",
+    "sameExceptBuildReceipt": {
+      "count": 78,
+      "denominator": 79,
+      "rate": 0.987342
+    },
+    "changed": {
+      "change-providerId": {
+        "/checks/1/reason/0": [
+          "The full party and owner list is unresolved. Market review · No matching record was available at the cutoff. Review provider-29 / market-a first (2 affected).",
+          "The full party and owner list is unresolved. Market review · No matching record was available at the cutoff."
+        ],
+        "/checks/1/reason/1": [
+          "交易各方與控制者名單尚未釐清。 市場查核 · 截至審查日，沒有符合的紀錄。 請先核對 provider-29 / market-a（共 2 項待查）。",
+          "交易各方與控制者名單尚未釐清。 市場查核 · 截至審查日，沒有符合的紀錄。"
+        ]
+      }
+    }
+  },
+  {
+    "target": "continuity",
+    "first": "4885c93e2066b112e71da5d77d916fde3c479bd98a8f76f1792e2180b021af2f",
+    "last": "41369b3b2daefe04a471413fd43f2f00634fd5efd95fce9cc2aadccb449fa965",
+    "sameExceptBuildReceipt": {
+      "count": 5,
+      "denominator": 14,
+      "rate": 0.357143
+    },
+    "changed": {
+      "drop-ownership": {
+        "outcome": [
+          "human-review",
+          "file"
+        ]
+      },
+      "drop-restrictions": {
+        "outcome": [
+          "human-review",
+          "file"
+        ]
+      },
+      "drop-contacts": {
+        "outcome": [
+          "human-review",
+          "file"
+        ]
+      },
+      "drop-accounts": {
+        "outcome": [
+          "human-review",
+          "file"
+        ]
+      },
+      "drop-contracts": {
+        "outcome": [
+          "human-review",
+          "file"
+        ]
+      },
+      "drop-providers": {
+        "outcome": [
+          "human-review",
+          "file"
+        ]
+      },
+      "overwrite": {
+        "outcome": [
+          "human-review",
+          "file"
+        ]
+      },
+      "shorten-life": {
+        "outcome": [
+          "human-review",
+          "file"
+        ]
+      },
+      "skip-a-file": {
+        "outcome": [
+          "human-review",
+          "file"
+        ]
+      }
+    }
+  }
+]

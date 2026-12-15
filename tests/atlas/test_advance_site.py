@@ -73,6 +73,8 @@ class AdvanceWalkthrough(unittest.TestCase):
             self.assertEqual(page.locator("nav [aria-current] time").get_attribute("datetime"), DATES[i])
             self.assertEqual(page.locator("#brief").get_attribute("data-status"), result["status"])
             self.assertEqual(page.locator("#history").is_visible(), i < 2)
+            self.assertEqual(page.locator("#treasury").get_attribute("href"),
+                             "../treasury/" + ("zh-Hant.html" if language == "zh-Hant" else "") + "#cap/summary")
             self.assertEqual(page.locator("#next").inner_text(), result["nextStep"][int(language == "zh-Hant")])
             self.assertEqual(json.loads(page.locator("#input pre").text_content()), self.views[i]["request"])
             self.assertEqual(json.loads(page.locator("#output pre").text_content()), result)

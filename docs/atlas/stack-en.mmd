@@ -1,0 +1,25 @@
+flowchart TB
+    accTitle: Where could WSE fit?
+    accDescr: A proposed open exchange could let independent systems share requests and findings. A person or AI agent proposes an action. The organization supplies goals and rules. WSE evaluates the evidence. An authorized person decides. A separate system carries out approved actions. Outcomes inform future proposals.
+    %% eyebrow: RESEARCH HYPOTHESIS
+    %% heading: Where could<br/>WSE fit?
+    %% question: Could independent systems<br/>read the same review?
+    actor["Person or AI agent<br/>Proposes an action<br/>with dated evidence."]
+    org["Organization<br/>Sets goals and<br/>binding rules."]
+    subgraph protocol["Open decision protocol"]
+        request["Common request<br/>Action, policy and facts"]
+        engine["WSE<br/>Checks requirements<br/>against the evidence."]
+        response["Common response<br/>Dated findings, gaps<br/>and the next step"]
+        request --> engine --> response
+    end
+    person["Authorized person<br/>Approves, declines or<br/>asks for changes."]
+    system["External system<br/>Carries out the<br/>approved action."]
+    actor & org --> request
+    response --> person
+    person -->|If approved| system
+    system -. Outcomes inform the next proposal .-> actor
+    classDef core fill:#0c3436,color:#ffffff,stroke:#0c3436
+    classDef choice fill:#ffead4,color:#923f1c,stroke:#c0764d
+    class engine core
+    class person choice
+    style protocol fill:#e3f3e9,stroke:#09685d,color:#0c3436,stroke-dasharray:5 4

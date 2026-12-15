@@ -1,0 +1,10 @@
+{
+  "basis": "Supplemental explicit field checks against the frozen dated cases. Amounts are USD cents. The three boundary cases with unknown inputs are additional payment readbacks and never enlarge the 40-case score.",
+  "first": {"recordedOn":"2026-12-14","currency":"USD","advanceMinor":2500000,"grossMinor":8500000,"limitMinor":10000000,"minimumExcessMinor":0,"beneficiaryId":"vendor-17","accountToken":"vault-01","instructionRef":"payment-v1"},
+  "raised": {"recordedOn":"2026-12-16","currency":"USD","advanceMinor":5000000,"grossMinor":11000000,"limitMinor":10000000,"minimumExcessMinor":1000000,"beneficiaryId":"affiliate-39","accountToken":"vault-02","instructionRef":"payment-v2"},
+  "boundaries": [
+    {"id":"no-limit","exposure":{"limitMinor":null},"fields":{"limitMinor":null,"minimumExcessMinor":null},"handoff":"seek-evidence"},
+    {"id":"no-existing","exposure":{"existingMinor":null},"fields":{"grossMinor":null,"minimumExcessMinor":0},"handoff":"seek-evidence"},
+    {"id":"known-lower-bound","exposure":{"existingMinor":null,"limitMinor":4999999},"fields":{"grossMinor":null,"limitMinor":4999999,"minimumExcessMinor":1},"handoff":"hold-proposal"}
+  ]
+}

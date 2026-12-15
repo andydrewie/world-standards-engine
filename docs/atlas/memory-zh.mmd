@@ -1,0 +1,20 @@
+flowchart TB
+    accTitle: 接手的人應該知道什麼？
+    accDescr: 組織記憶的研究假設。保存當時的提案、佐證及決策理由，比較實際結果與原先預測。接手的人另開新版本，重新確認事實與權限。
+    %% eyebrow: 研究假設
+    %% heading: 接手的人<br/>應該知道什麼？
+    subgraph record["保留原始紀錄"]
+        mandate["提案與決策方針<br/>版本、目標及強制限制"]
+        facts["截止日的佐證<br/>當時已知的事實、假設及預測"]
+        decision["決策人與理由<br/>權限、附帶條件及不同意見"]
+        mandate --> facts --> decision
+    end
+    outcome["實際結果<br/>與當初的預測相比，<br/>結果如何？"]
+    review["接手後重新審查<br/>哪些條件變了？<br/>哪些判斷仍有依據？<br/>現在誰有權行動？"]
+    decision --> outcome --> review
+    review -. 另開新版本 .-> mandate
+    classDef core fill:#0c3436,color:#ffffff,stroke:#0c3436
+    classDef change fill:#ffead4,color:#923f1c,stroke:#c0764d
+    class review core
+    class outcome change
+    style record fill:#fbf8ef,stroke:#9db7ad,color:#0c3436

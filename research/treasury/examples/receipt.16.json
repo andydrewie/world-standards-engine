@@ -1,0 +1,66 @@
+{
+  "actionDate": "2026-12-18",
+  "blocking": [
+    "gross-limit"
+  ],
+  "cutoff": "2026-12-16",
+  "digest": "90719c8c17011d4b873555ca708573a44e07351320ab85ebe127fabe8dacf452",
+  "execution": {
+    "binarySha256": "1cabd961ecf6a93fef14899d92ad99e5a7ae1fc69102f680f4916e29cb9c2232",
+    "comparisonSha256": "65da117b945d6de8decc9892bdacf3e0ea1b3e4155078dc4acdfd3930645199c",
+    "ruleSemantics": "treasury-handoff/1",
+    "targetLockSha256": "43dcc1fcf830aa76255297e0d39f408757b8406007e6d75b36caa71bd7cee1b8"
+  },
+  "fileSha256": "5e8a529b860fe229df61f47e2856f5a0e8d2cc2ddfe6429fa0f1cbd4a9068c36",
+  "handoff": "hold-proposal",
+  "historicalOnly": false,
+  "manualSources": [],
+  "nextStep": [
+    "Keep the advance on hold. Resolve the excess before resubmission.",
+    "暫緩預付，先處理超限金額再重新送審。"
+  ],
+  "open": [
+    "wse-advance.account",
+    "wse-advance.authority",
+    "wse-advance.capacity",
+    "wse-advance.conduct",
+    "wse-advance.discharge",
+    "wse-advance.exposure",
+    "wse-advance.provider",
+    "wse-advance.recourse",
+    "wse-advance.restrictions",
+    "party-ownership",
+    "party-restrictions",
+    "party-account",
+    "party-contract",
+    "party-provider"
+  ],
+  "owner": [
+    "Treasury reviewer",
+    "資金調度審查者"
+  ],
+  "permissions": {
+    "approve": false,
+    "execute": false,
+    "publish": false
+  },
+  "requestSha256": "9b21457d229601d976422c00c23def162149411a650b9dd8379194430b88f617",
+  "reviewedOn": "2026-12-16",
+  "savedHandoff": "hold-proposal",
+  "savedPayment": {
+    "accountToken": "vault-02",
+    "advanceMinor": 5000000,
+    "beneficiaryId": "affiliate-39",
+    "currency": "USD",
+    "grossMinor": 11000000,
+    "instructionRef": "payment-v2",
+    "limitMinor": 10000000,
+    "minimumExcessMinor": 1000000,
+    "recordedOn": "2026-12-16"
+  },
+  "savedResultSha256": "b326649c25d2834058bca85c8c0713e98ba851ba6894b4b77b4323c1bc8a97f6",
+  "savedStatus": "hold",
+  "staleReasons": [],
+  "statementSha256": "894c51a50406cc1d1459760b672d95b34fcd484f565fa7163f6e67e7399504a5",
+  "version": "treasury-recheck/1"
+}

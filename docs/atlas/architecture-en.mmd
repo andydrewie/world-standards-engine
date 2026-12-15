@@ -1,0 +1,23 @@
+flowchart TB
+    accTitle: How WSE reviews a proposal
+    accDescr: A person or AI agent proposes an action. In a local review, WSE checks supplied requirements, dated evidence and the institution’s stated goals and limits. The brief and JSON separate dated findings from the next step. Resubmit changes. On referral, an authorized person decides. Execution requires separate authority outside WSE.
+    subgraph review["Local review"]
+        proposal["Proposal<br/>A person or AI agent<br/>suggests an action"]
+        engine["WSE checks<br/>Requirements<br/>Dated evidence<br/>Goals and limits"]
+        brief["Brief and JSON<br/>Dated findings<br/>What to do now"]
+        proposal --> engine
+        engine --> brief
+        brief -. Resubmit when terms or evidence change .-> proposal
+    end
+    subgraph outside["Outside WSE"]
+        human["Human decision<br/>An authorized person can<br/>approve, revise or decline"]
+        action["Execution<br/>A separate system<br/>carries out the action"]
+        human -->|If authorized| action
+    end
+    brief -->|On referral| human
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef record fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    classDef decision fill:#ffead4,stroke:#923f1c,color:#692704
+    class engine core
+    class proposal,brief record
+    class human,action decision

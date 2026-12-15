@@ -1,0 +1,185 @@
+{
+  "targets": "6a78627e07351ef1dd74e456c222101ad50807b6d310bfa17a6b7046b08b92cd",
+  "observationsSha256": "150611b09cc1441eb14d100aefd4d9768f8d51e05b925e3a6edf977f1a4f9743",
+  "all": {
+    "human-review": 10,
+    "hold-proposal": 136,
+    "reassess": 144,
+    "seek-evidence": 10
+  },
+  "limit": {
+    "hold-proposal": 26,
+    "reassess": 24
+  },
+  "stops": [
+    {
+      "reasons": [
+        "capital-concentration",
+        "capital-recovery",
+        "capital-stress",
+        "gross-limit"
+      ],
+      "count": 5
+    },
+    {
+      "reasons": [
+        "capital-concentration",
+        "capital-recovery",
+        "gross-limit"
+      ],
+      "count": 8
+    },
+    {
+      "reasons": [
+        "capital-concentration",
+        "capital-stress",
+        "gross-limit"
+      ],
+      "count": 4
+    },
+    {
+      "reasons": [
+        "capital-concentration",
+        "gross-limit"
+      ],
+      "count": 8
+    },
+    {
+      "reasons": [
+        "capital-recovery",
+        "capital-stress",
+        "gross-limit"
+      ],
+      "count": 4
+    },
+    {
+      "reasons": [
+        "capital-recovery",
+        "gross-limit"
+      ],
+      "count": 8
+    },
+    {
+      "reasons": [
+        "capital-stress",
+        "gross-limit"
+      ],
+      "count": 4
+    },
+    {
+      "reasons": [
+        "gross-limit"
+      ],
+      "count": 9
+    }
+  ],
+  "paired": [
+    {
+      "id": "initial",
+      "balanced": "human-review",
+      "guarded": "hold-proposal",
+      "open": 0,
+      "original": [],
+      "additional": [
+        "capital-concentration",
+        "capital-recovery"
+      ],
+      "balancedDigest": "24a416fa2afdd694cc141826ebe068fc49fbfa7c7a7c2f195da8bbdd4708e222",
+      "guardedDigest": "1b9d4f09037dff438df20b33b2d8e509210213538d8c06b6aa50568e5c3c4b2f"
+    },
+    {
+      "id": "change",
+      "balanced": "seek-evidence",
+      "guarded": "hold-proposal",
+      "open": 12,
+      "original": [],
+      "additional": [
+        "capital-concentration",
+        "capital-recovery"
+      ],
+      "balancedDigest": "7c4b67136c991d8e89651da4d45ba8399e05db47e06c6b0eda0c6ff44ca44a0c",
+      "guardedDigest": "e3341c9f64dc57b43bebc175722da9d29cfb9903b4835cab1ab343c1fcf61ae5"
+    },
+    {
+      "id": "renewed",
+      "balanced": "human-review",
+      "guarded": "hold-proposal",
+      "open": 0,
+      "original": [],
+      "additional": [
+        "capital-concentration",
+        "capital-recovery"
+      ],
+      "balancedDigest": "cbc9c76e05526e59f5d0fa96390d1fe5c241bd6c1437df2f06e88e298f9ab481",
+      "guardedDigest": "d0b24326395c76f27714933cdd750f3ae4fbffcf79c896e2277e436cdf2a3614"
+    },
+    {
+      "id": "withdrawn",
+      "balanced": "seek-evidence",
+      "guarded": "hold-proposal",
+      "open": 1,
+      "original": [],
+      "additional": [
+        "capital-concentration",
+        "capital-recovery"
+      ],
+      "balancedDigest": "d1215163cd3d3f6cd0e3dcba0d28b2fe251b2deb24cec8333cc492a62ee2fced",
+      "guardedDigest": "c913501f6d67a6fe92e2964a4b33f19a2d4d68b0e84dbdee73e6fa18620f62a0"
+    },
+    {
+      "id": "conflict",
+      "balanced": "hold-proposal",
+      "guarded": "hold-proposal",
+      "open": 0,
+      "original": [
+        "wse-advance.discharge"
+      ],
+      "additional": [
+        "capital-concentration",
+        "capital-recovery"
+      ],
+      "balancedDigest": "500ddc933ee61aa108b3dd912b93bf2e8a7bb0ff60c43d1e21d72e17c1a560fe",
+      "guardedDigest": "69ac4ce8e945c2a0bb3dedcd87fd5724b5264e7c0d5090baf7ba39185dc5cc57"
+    },
+    {
+      "id": "limit",
+      "balanced": "hold-proposal",
+      "guarded": "hold-proposal",
+      "open": 14,
+      "original": [
+        "gross-limit"
+      ],
+      "additional": [
+        "capital-concentration",
+        "capital-recovery",
+        "capital-stress"
+      ],
+      "balancedDigest": "b326649c25d2834058bca85c8c0713e98ba851ba6894b4b77b4323c1bc8a97f6",
+      "guardedDigest": "0145addcceafb745eb52af470d8674c8f0dc43c9cab0820978330739bc2ed60b"
+    }
+  ],
+  "limits": {
+    "balanced": [
+      3000000,
+      6000,
+      2
+    ],
+    "guarded": [
+      6000000,
+      4500,
+      1
+    ]
+  },
+  "limitFields": [
+    "minimumCashUsdCents",
+    "maximumShareBasisPoints",
+    "maximumUncoveredDays"
+  ],
+  "scope": {
+    "fictional": true,
+    "files": 6,
+    "pairedRuns": 12,
+    "boundaryRuns": 288,
+    "stops": "Blocking reasons across the 50 variants of the USD 50,000 advance, including dated findings on older files."
+  }
+}

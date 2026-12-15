@@ -1,5 +1,7 @@
 # What should survive a decision?
 
+[Four ambitions · 四個面向](https://andydrewie.github.io/world-standards-engine/atlas/#philosophy) · [組織記憶](https://andydrewie.github.io/world-standards-engine/atlas/zh-Hant.html#memory) · [Atlas sources](atlas/README.md)
+
 **A company should be able to explain why a proposal looked sound on the day it was reviewed, what could overturn that judgment and who had authority to act.** An institution can learn from that explanation even if it never buys the software.
 
 15 December 2026 · Founder direction · [Product decisions](PRODUCT-DECISIONS.md) · [What the software does](../COVERAGE.md) · [Today's payment flow](TREASURY-FLOW.md) · [繁體中文](#繁體中文)

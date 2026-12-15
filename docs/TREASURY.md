@@ -1,5 +1,7 @@
 # A supplier changed the payee. Can the advance still go ahead?
 
+[Explore ten fixed examples](https://andydrewie.github.io/world-standards-engine/treasury/) · [檢視十個模擬案例](https://andydrewie.github.io/world-standards-engine/treasury/zh-Hant.html) · [Methods and results](../research/treasury/publication.md)
+
 [English](#english) · [繁體中文](#繁體中文) · [Follow the decision](TREASURY-FLOW.md) · [Coverage and gaps](TREASURY-AUDIT.md) · [Reproduce a handoff](../runs/treasury/README.md)
 
 ## English

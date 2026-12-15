@@ -1,6 +1,8 @@
 # Can a second reviewer pick up a changed payment?
 
-The local candidate can preserve a dated decision, identify the changed instruction, explain a mandatory restriction, test three alternatives and recheck an exported result. It has **no payment or approval authority**. Real effort, institutional reliance and adoption remain unmeasured.
+**[Public findings · 公開研究](publication.md)** · [Saved cases](examples/) · [Reproduce failures](replication/) · [Two mandates](mandates/) · [Check the measurements](field/)
+
+The local evaluator can preserve a dated decision, identify the changed instruction, explain a mandatory restriction, test three alternatives and recheck an exported result. It has **no payment or approval authority**. Real effort, institutional reliance and adoption remain unmeasured.
 
 [Run the case](../../docs/TREASURY.md) · [Replay and inspect JSON](../../runs/treasury/README.md) · [Acceptance](acceptance.md) · [Additional safeguards](hardening.md) · [History](queue.md) · [Architecture decisions](decisions.md) · [Long-term research](../../docs/JUDGMENT.md)
 
@@ -15,7 +17,7 @@ The local candidate can preserve a dated decision, identify the changed instruct
 | Evidence and history | [Independent challenge](challenge/README.md) · [Buyer cases](crosscheck/README.md) · [Receiver](receiver/README.md) | Tests with supplied data cannot authenticate a physical counterparty, screen a live transaction or establish contractual enforceability. |
 | Handoff | [Lean targets and recheck](guard.md) · [Decision exchange](../../docs/treasury-v1.json) · [Browser review](usability.md) | The four proofs concern the instruction produced from three correctly supplied flags. Python handles the buyer facts. |
 | Reuse | [Six requests, two other decisions](../../docs/TRANSFER-REVIEW.md) | A capacity reservation and lot installation reuse dated results. The buyer policy applies only to the treasury case. |
-| Professional pilot materials | Private bilingual blanks and independent calculation checks accompany this local candidate separately. | The guide and templates are for separately authorized use. No field data, contact or payment. |
+| Professional pilot materials | [Bilingual practice cards and scoring checks](field/) accompany the public observations. Original pilot workbooks remain separate. | The guide and templates are for separately authorized use. No field data, contact or payment. |
 
 ## Keep first failures visible
 

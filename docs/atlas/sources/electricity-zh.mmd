@@ -1,0 +1,22 @@
+flowchart TB
+    accTitle: 用電量與市場基準範疇二變化
+    accDescr: 從 2024 年度至 2025 年度，聯電母公司與台積電的用電量均增加。以市場基準計算的範疇二排放量，聯電母公司減少，台積電增加。
+    period["FY2024 → FY2025<br/>各報導主體的變化"]
+    umc["聯電母公司"]
+    tsmc["台積電"]
+    umcPower["用電量<br/>+7.32%"]
+    umcScope["市場基準範疇二<br/>−4.03%"]
+    tsmcPower["用電量<br/>≈+12.60%"]
+    tsmcScope["市場基準範疇二<br/>+1.58%"]
+    period --> umc
+    umc --> umcPower
+    umc --> umcScope
+    period --> tsmc
+    tsmc --> tsmcPower
+    tsmc --> tsmcScope
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef power fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    classDef emissions fill:#eef0ff,stroke:#4953a1,color:#293266
+    class period,umc,tsmc core
+    class umcPower,tsmcPower power
+    class umcScope,tsmcScope emissions

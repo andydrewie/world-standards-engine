@@ -1,0 +1,20 @@
+flowchart TB
+    accTitle: What should a successor inherit?
+    accDescr: A hypothesis about institutional memory. Preserve the proposal, the evidence available then and the reasons for the human decision. Compare outcomes with the original forecast. Reassess changed facts and authority in a new version.
+    %% eyebrow: RESEARCH HYPOTHESIS
+    %% heading: What should a<br/>successor inherit?
+    subgraph record["Keep the original record"]
+        mandate["Proposal and mandate<br/>Version, goals and<br/>binding limits"]
+        facts["Evidence at the cutoff<br/>Facts, assumptions<br/>and forecast"]
+        decision["Who decided and why<br/>Authority, conditions<br/>and dissent"]
+        mandate --> facts --> decision
+    end
+    outcome["Observed outcome<br/>How did it compare with<br/>the original forecast?"]
+    review["The next review<br/>What changed?<br/>Which findings still hold?<br/>Who may act now?"]
+    decision --> outcome --> review
+    review -. Start a new version .-> mandate
+    classDef core fill:#0c3436,color:#ffffff,stroke:#0c3436
+    classDef change fill:#ffead4,color:#923f1c,stroke:#c0764d
+    class review core
+    class outcome change
+    style record fill:#fbf8ef,stroke:#9db7ad,color:#0c3436

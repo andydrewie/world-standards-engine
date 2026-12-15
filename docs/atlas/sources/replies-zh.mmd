@@ -1,0 +1,22 @@
+flowchart TB
+    accTitle: 同一張訂單，三種回覆
+    accDescr: 這張模擬訂單的 A2 已通過測試。僅核准 A1 時須補件，拒絕 A2 時須暫緩，書面同意 A2 時可送審。三種結果都不授權執行。
+    change["包裝黏著劑 A1 → A2<br/>測試通過"]
+    prior["僅 A1 獲准"]
+    refusal["買方拒絕 A2"]
+    consent["買方書面同意 A2"]
+    seek["open · seek-evidence<br/>索取 A2 書面同意。"]
+    hold["no · hold-proposal<br/>暫緩換料，沿用 A1。"]
+    refer["yes · human-review<br/>僅可送交人工審查。"]
+    authority["由人決定是否核准。<br/>permissions.execute = false"]
+    change --> prior --> seek --> authority
+    change --> refusal --> hold --> authority
+    change --> consent --> refer --> authority
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef openItem fill:#ffead4,stroke:#923f1c,color:#692704
+    classDef blocked fill:#ffdfd9,stroke:#a33d2e,color:#79261c
+    classDef supported fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    class change,authority core
+    class prior,seek openItem
+    class refusal,hold blocked
+    class consent,refer supported

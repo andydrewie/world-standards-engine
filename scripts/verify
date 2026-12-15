@@ -18,6 +18,21 @@ python -m wse.atlas_docs --check
 python -m unittest discover -s tests/atlas -v
 python -m research.treasury.schema --check
 python -m tests.treasury.check_ui
+
+# Exercise the public reader, keep original failures reproducible and check the Atlas.
+python -m research.treasury.examples.check
+python -m research.treasury.replication.verify
+python -I research/treasury/mandates/verify.py
+python -m unittest research.treasury.mandates.test_mandates
+python research/treasury/field/score.py
+python -m research.treasury.field.training
+python -m tests.treasury.check_public
+python docs/atlas/render.py --check --bounds
+python -m docs.atlas.mandates --check
+python docs/atlas/futures.py --check
+python -m apps.atlas.build --check
+python -m tests.atlas.check_visual
+
 PYTHONPATH=. python docs/media/treasury-flow/check.py
 python -m research.route.example | cmp - cases/route/advance.json
 python -m wse.route cases/route/advance.json | python -c 'import json,sys; r=json.load(sys.stdin); assert r["handoff"] == "hold-proposal" and r["blocking"] == ["gross-limit"] and not any(r["permissions"].values())'

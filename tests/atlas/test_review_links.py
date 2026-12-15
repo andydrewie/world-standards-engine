@@ -43,7 +43,16 @@ class ReviewLinks(TestCase):
                 page.goto(BASE + "reviews/" + ("zh-Hant.html" if zh else "") + "?ignore=PRIVATE#test")
                 links = page.locator(".cases a").evaluate_all("els => els.map(a => a.href)")
                 self.assertEqual(len(links), len(set(links)))
-                for name in ("receipt", "community", "trial"):
+                locale = "zh-Hant.html" if zh else ""
+                self.assertEqual(page.locator("#visual-atlas").evaluate("a => a.href"), BASE + "atlas/" + locale)
+                self.assertIn(BASE + "treasury/" + locale, links)
+                page.locator("#supplier-review button").press("Enter")
+                copied = page.evaluate("window.copied")
+                self.assertIn("收款人" if zh else "payee", copied)
+                self.assertTrue(copied.endswith(chooser.BASE + "treasury/" + locale))
+                self.assertNotIn("PRIVATE", copied)
+                self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth - innerWidth"), 1)
+                for name in ("advance", "receipt", "community", "trial"):
                     self.assertIn(BASE + name + "/" + ("?lang=zh-Hant" if zh else ""), links)
                 for case in ("lot", "purpose", "pool"):
                     self.assertIn(BASE + "match/?case=" + case + suffix, links)

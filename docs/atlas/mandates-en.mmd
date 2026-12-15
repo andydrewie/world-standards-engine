@@ -1,0 +1,14 @@
+flowchart TB
+    accTitle: USD 25,000 advance
+    accDescr: One fictional buyer, two board mandates · Facts · Cash after 30 days of stress $60,000 · Supplier share 55% · Supply gap in the drill 2 days · Balanced · Cash after 30 days of stress ≥ $30,000 · Supplier share ≤ 60% · Supply gap in the drill ≤ 2 days · Human review · Guarded · Cash after 30 days of stress ≥ $60,000 · Supplier share ≤ 45% · Supply gap in the drill ≤ 1 day · Hold · Across all six matched files · 4/6 Next step changed · 6/6 New reasons to hold · Neither outcome authorizes payment.
+    facts["USD 25,000 advance<br/>One fictional buyer, two board mandates<br/>Cash after 30 days of stress $60,000<br/>Supplier share 55%<br/>Supply gap in the drill 2 days"]
+    balanced["Balanced<br/>Cash after 30 days of stress ≥ $30,000<br/>Supplier share ≤ 60%<br/>Supply gap in the drill ≤ 2 days"]
+    guarded["Guarded<br/>Cash after 30 days of stress ≥ $60,000<br/>Supplier share ≤ 45%<br/>Supply gap in the drill ≤ 1 day"]
+    refer["Human review"]
+    hold["Hold"]
+    authority["Neither outcome authorizes payment.<br/>Across all six matched files<br/>4/6 Next step changed<br/>6/6 New reasons to hold"]
+    facts --> balanced --> refer --> authority
+    facts --> guarded --> hold --> authority
+    style facts fill:#0c3436,stroke:#09685d,color:#fffefa
+    style refer fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    style hold fill:#ffead4,stroke:#8c3816,color:#8c3816

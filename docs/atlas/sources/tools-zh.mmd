@@ -1,0 +1,32 @@
+flowchart LR
+    accTitle: 六台設備，四項判斷改變。
+    accDescr: 模擬生產設備審查比較週三與週五的判定。佐證 R42、R62、R67 與 R37 說明四項變更。「可送審」仍須由負責人決定。
+    sample["六台生產設備<br/>週三 → 週五<br/>可送審仍需由人決定"]
+    probe["ProbeLog-3<br/>週三 · 可送審"]
+    tray["TrayCount-16<br/>週三 · 可送審"]
+    wafer["WaferMap-21<br/>週三 · 待釐清"]
+    bin["BinSort-7<br/>週三 · 未通過"]
+    isolation["R42 · 隔離測試未通過"]
+    build["R62 · 復原測試的版本不符"]
+    recovery["R67 · 完整性與復原皆已確認"]
+    integrity["R37 · 完整性通過<br/>隔離測試仍待確認"]
+    failed["週五 · 未通過"]
+    pending["週五 · 待釐清"]
+    ready["週五 · 可送審"]
+    unknown["週五 · 待釐清"]
+    others["其餘兩台設備<br/>結論維持不變。"]
+    sample --> probe --> isolation --> failed
+    sample --> tray --> build --> pending
+    sample --> wafer --> recovery --> ready
+    sample --> bin --> integrity --> unknown
+    sample --> others
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef supported fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    classDef openItem fill:#ffead4,stroke:#923f1c,color:#692704
+    classDef blocked fill:#ffdfd9,stroke:#a33d2e,color:#79261c
+    classDef record fill:#f9f5e9,stroke:#9a8760,color:#173c3c
+    class sample core
+    class probe,tray,ready supported
+    class wafer,pending,unknown openItem
+    class bin,failed blocked
+    class isolation,build,recovery,integrity,others record

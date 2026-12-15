@@ -63,7 +63,7 @@ def cases(zh, local, reader):
     def t(en, tw):
         return tw if zh else en
     questions = [
-        ("advance/", "Treasury", "資金調度", "Can we still pay after the beneficiary changes?", "收款人變更後，還能預付嗎？"),
+        ("advance/", "Payment history", "付款紀錄", "Which checks reopen when the payee changes?", "收款人變更後，哪些項目要重查？"),
         ("match/?case=lot", "Quality", "品質管理", "Does the certificate cover lot L-42, revision C?", "檢驗證明涵蓋 L-42 批次的 C 版零件嗎？"),
         ("match/?case=purpose", "Data use", "資料授權範圍", "May a support vendor reuse data for AI training?", "客服委外的授權包含模型訓練嗎？"),
         ("match/?case=pool", "Liquidity", "資金運用", "Can the subsidiary draw on the group’s cash?", "子公司能動用集團的資金嗎？"),
@@ -76,13 +76,20 @@ def cases(zh, local, reader):
         ("community/", "Community grants", "社區補助", "Which proposals can the panel review?", "哪些社區提案可以送交評審？"),
         ("trial/", "Operations", "營運", "Would a checklist take less work?", "沿用現有清單會更省工嗎？"),
     ]
+    if reader and not local:
+        questions.insert(0, ("treasury/", "Supplier advance", "供應商預付款",
+                             "The supplier named a new payee. Why is the advance on hold?",
+                             "供應商指定了新收款人，為何要暫緩預付？"))
     rows = []
     for path, en, tw, question, translated in questions:
-        url = localized(base + path, zh)
+        # The static treasury reader has one document per language. The
+        # loopback editor at the same path uses a language query instead.
+        url = base + path + t("", "zh-Hant.html") if path == "treasury/" else localized(base + path, zh)
         if path == "?example=refused":
             url += "#executive"
         label = t(en, tw)
-        rows.append(f'<div class="choice"><a href="{escape(url)}"><small>{label}</small>'
+        featured = ' id="supplier-review"' if path == "treasury/" else ""
+        rows.append(f'<div class="choice"{featured}><a href="{escape(url)}"><small>{label}</small>'
                     f'<span>{t(question, translated)}</span></a></div>')
     title = t("Explore public examples ↗", "查看公開範例 ↗") if local else t("Compare the evidence", "比對佐證")
     caption = t("Try a fictional case without installing software or uploading files.", "以下是模擬案例，無須安裝或上傳檔案。")
@@ -128,8 +135,11 @@ def page(zh, local, revision, *, reader=False):
              t("Change one fact and see which approval still holds. You can try a handoff here or review private records on your own computer.",
                "改變一項事實，看看哪些核准依然有效。可先在此演練交接，再於本機審查自己的資料。"))
     trial = localized(("../" if reader else BASE) + "trial/", zh)
+    atlas = (f'<a id="visual-atlas" href="../atlas/{t("", "zh-Hant.html")}">'
+             f'{t("Visual Atlas →", "圖解導覽 →")}</a>') if reader else ""
     start = "" if local else f"""<div class="start">
         <a href="{trial}">{t('Try one handoff →', '演練一次交接 →')}</a>
+        {atlas}
         <a href="#setup">{t('Set up locally ↓','本機設定 ↓')}</a>
         <a href="{REPO}/blob/main/docs/REPLAY-CONTRACT.md">{t('API retry example →','API 重送範例 →')}</a></div>"""
     if local:
@@ -161,7 +171,7 @@ cd world-standards-engine
 {start}</div>
 {cases(zh, local, reader)}
 <section><h2>{t("Review a change or a claim", "審查變更或聲明")}</h2>
-<p>{t("Each workspace takes new inputs and includes a worked example.", "各工作區可新增資料，並提供範例。") if local else t("All six reviews accept new inputs locally. The order and Scope 1 examples also run here.", "六項審查都能在本機輸入資料。訂單與範疇一另有線上範例。")}</p>
+<p>{t("Each workspace takes new inputs and includes a worked example.", "各工作區可新增資料，並提供範例。") if local else t("These reviews accept new inputs locally. The order and Scope 1 examples also run here.", "以下審查可在本機輸入資料。訂單與範疇一另有線上範例。")}</p>
 {''.join(row(task) for task in TASKS if task[2])}</section>
 <section><h2>{t("Revisit a decision", "回頭檢視決策")}</h2>
 <p>{t("Follow the record across dates to see why a decision reopened.", "透過以下預先評估的案例，檢視佐證變動後原決策是否仍然成立。")}</p>

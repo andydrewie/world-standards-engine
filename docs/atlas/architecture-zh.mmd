@@ -1,0 +1,23 @@
+flowchart TB
+    accTitle: WSE 如何審查提案
+    accDescr: 人或 AI 代理提出方案。WSE 在本機核對適用要求、有日期的佐證及組織的目標與限制。摘要與 JSON 分列當時的判定及目前的下一步。條件或佐證有變時可重新送審。提案送交權責人員後，由其決定是否核准。執行需另行授權，並在 WSE 之外辦理。
+    subgraph review["本機審查"]
+        proposal["提案<br/>人或 AI 代理<br/>提出行動方案"]
+        engine["WSE 核對<br/>適用要求<br/>有日期的佐證<br/>組織的目標與限制"]
+        brief["摘要與 JSON<br/>當時的判定<br/>目前的下一步"]
+        proposal --> engine
+        engine --> brief
+        brief -. 條件或佐證有變時，重新送審 .-> proposal
+    end
+    subgraph outside["WSE 之外"]
+        human["人工決策<br/>權責人員決定<br/>核准、修改或否決"]
+        action["執行<br/>由另一套系統<br/>執行核准的行動"]
+        human -->|另獲授權後| action
+    end
+    brief -->|送交決策時| human
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef record fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    classDef decision fill:#ffead4,stroke:#923f1c,color:#692704
+    class engine core
+    class proposal,brief record
+    class human,action decision

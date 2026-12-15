@@ -2,7 +2,9 @@
 
 ## Who should review a changed payee? · 15 December 2026
 
-**Local candidate only.** The [bilingual workspace](docs/TREASURY.md) preserves prior work, reports a gross excess even with incomplete evidence and checks a saved result against a separate dated file reference. The buyer policy and transactions are fictional. The public reader and approved film remain unchanged.
+[Compare ten fictional payments](https://andydrewie.github.io/world-standards-engine/treasury/) · [WSE Visual Atlas](docs/atlas/README.md) · [Public research and verification](research/treasury/publication.md)
+
+The [bilingual workspace](docs/TREASURY.md) preserves prior work, reports a gross excess even with incomplete evidence and checks a saved result against a separate dated file reference. The buyer policy and transactions are fictional. The public reader shows saved examples. Run the evaluator locally for new results. The approved film is unchanged.
 
 [Application flow](docs/TREASURY-FLOW.md) · [Replay a decision](runs/treasury/README.md) · [Acceptance and limits](research/treasury/README.md) · [Research direction](docs/JUDGMENT.md) · [繁體中文](docs/TREASURY.md#繁體中文)
 

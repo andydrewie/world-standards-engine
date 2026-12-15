@@ -1,0 +1,20 @@
+flowchart TB
+    accTitle: 包裝黏著劑可以換嗎？
+    accDescr: 模擬訂單中每個適用項目只計一次。只有 A1 核准書和買方拒絕 A2 這兩種情況，都是 16 項中 15 項有依據。取得 A2 書面同意後才可送審。投產仍須另行核准。
+    current["A2 已通過測試。<br/>原同意書只涵蓋 A1。"]
+    question["可以送交人工審查嗎？<br/>待確認 · 15/16 項有依據"]
+    ask["先沿用 A1，請買方<br/>書面同意改用 A2。"]
+    decline["買方拒絕改用 A2<br/>否 · 15/16 項有依據"]
+    consent["買方書面同意改用 A2<br/>是 · 16/16 項有依據"]
+    approval["投產仍須另行核准。"]
+    current --> question --> ask
+    ask --> decline
+    ask --> consent --> approval
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef openItem fill:#ffead4,stroke:#923f1c,color:#692704
+    classDef blocked fill:#ffdfd9,stroke:#a33d2e,color:#79261c
+    classDef supported fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    class current,ask,approval core
+    class question openItem
+    class decline blocked
+    class consent supported

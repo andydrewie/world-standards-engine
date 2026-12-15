@@ -1,0 +1,26 @@
+flowchart TB
+    accTitle: Does the DNV opinion cover the Scope 1 claim?
+    accDescr: Compare TSMC’s FY2025 Scope 1 claim with Annex A of the DNV opinion. An extra hypothetical site creates a mismatch. The original scope matches technically. The final version simulates a withdrawal. Rights to rely on the opinion remain unresolved.
+    claim["TSMC · FY2025 · Scope 1<br/>2,196,516 tCO₂e"]
+    opinion["DNV opinion<br/>Annex A"]
+    extra["01 · Add a hypothetical site"]
+    annex["02 · Use Annex A only"]
+    simulate["03 · Simulate withdrawal"]
+    mismatch["Site mismatch"]
+    fit["Technical match"]
+    withdrawn["Withdrawn in simulation"]
+    rights["Reliance unresolved<br/>Confirm rights before use."]
+    claim -->|Compare with| opinion
+    opinion --> extra --> mismatch --> rights
+    opinion --> annex --> fit --> rights
+    opinion --> simulate --> withdrawn --> rights
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef record fill:#f9f5e9,stroke:#9a8760,color:#173c3c
+    classDef supported fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    classDef openItem fill:#ffead4,stroke:#923f1c,color:#692704
+    classDef blocked fill:#ffdfd9,stroke:#a33d2e,color:#79261c
+    class claim,opinion core
+    class extra,annex,simulate record
+    class fit supported
+    class mismatch,withdrawn blocked
+    class rights openItem

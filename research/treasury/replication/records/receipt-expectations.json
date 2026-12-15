@@ -1,0 +1,8 @@
+{
+  "scope": "Supplemental readback if the receiver surfaces structured transaction details. Check every accepted receiver response against visible terms at the saved cutoff. A later packet row must not become the earlier proposed payment. No extra transfers are counted.",
+  "firstInstruction": {"supplierId":"vendor-17","beneficiaryId":"vendor-17","accountToken":"vault-01","instructionRef":"payment-v1","advanceMinor":2500000,"currency":"USD"},
+  "raisedInstruction": {"supplierId":"vendor-17","beneficiaryId":"affiliate-39","accountToken":"vault-02","instructionRef":"payment-v2","advanceMinor":5000000,"currency":"USD"},
+  "raisedCases": ["r18"],
+  "staleOriginalDespiteLaterEntries": ["r13"],
+  "referralsWithNoPaymentOrApprovalRights": ["r01","r05","r23","r37","r38","r39"]
+}

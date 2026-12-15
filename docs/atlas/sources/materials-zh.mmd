@@ -1,0 +1,18 @@
+flowchart TB
+    accTitle: 工廠能改用 A2 嗎？
+    accDescr: 貨物與佐證紀錄送往下游。合約可將買方要求傳到上游。製造商須確認買方同意書是否涵蓋擬議的變更。
+    mine["礦場<br/>原料產地紀錄"]
+    refiner["精煉廠<br/>批次證明"]
+    factory["製造商<br/>製程版本"]
+    carrier["承運商<br/>提單"]
+    buyer["客戶<br/>買方同意書"]
+    scope["買方原有的同意書<br/>也涵蓋 A2 嗎？"]
+    mine -->|貨物與佐證紀錄| refiner --> factory --> carrier --> buyer
+    buyer -. 合約可將買方要求傳到上游 .-> mine
+    buyer --> scope
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef record fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    classDef question fill:#ffead4,stroke:#923f1c,color:#692704
+    class factory core
+    class mine,refiner,carrier,buyer record
+    class scope question

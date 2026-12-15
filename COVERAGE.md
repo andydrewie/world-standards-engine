@@ -6,6 +6,8 @@
 
 The [advance](docs/standards/advance.md) checks assertions about identity, payment and exposure. It cannot verify an account or clear a transfer. Later assertions and changed transaction snapshots separately trigger a new review. [Coverage limits and test evidence](runs/route/README.md) include the distinction between historical findings and current work.
 
+The [treasury workspace](docs/TREASURY.md) adds a fictional buyer policy and a dated handoff to the advance. This local application has a [separate evidence record](research/treasury/publication.md). The [Visual Atlas](docs/atlas/README.md) distinguishes working reviews, experiments and research hypotheses.
+
 ## Choose sources for a decision
 
 The [standards directory](docs/standards/README.md) covers the 17 domains below. Use [the local browser, CSV worksheet and CLI](docs/standards/usage.md) to choose entries and review specific questions. Entries include editions, guides, regulatory texts and WSE templates. Each has its own scope limit. An index entry alone cannot answer a question about an organization.

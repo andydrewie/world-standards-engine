@@ -1,0 +1,18 @@
+flowchart TB
+    accTitle: 一支手機的旅程
+    accDescr: 本示意圖從原料、精煉、零組件、組裝、運輸、零售、使用一路追到回收。回收材料可再次成為原料。
+    materials["01 · 原料"]
+    refining["02 · 精煉"]
+    parts["03 · 零組件"]
+    assembly["04 · 組裝"]
+    freight["05 · 運輸"]
+    retail["06 · 零售"]
+    use["07 · 使用"]
+    recovery["08 · 回收"]
+    materials --> refining --> parts --> assembly
+    assembly --> freight --> retail --> use --> recovery
+    recovery -. 回收材料可再次成為原料 .-> materials
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef stage fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    class assembly core
+    class materials,refining,parts,freight,retail,use,recovery stage

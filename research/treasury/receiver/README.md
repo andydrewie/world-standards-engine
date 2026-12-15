@@ -1,5 +1,7 @@
 # Can the next reviewer use this result?
 
+[Inspect the first and corrected captures and repeat the comparison](../replication/)
+
 A saved answer can be accurate for the day it was made and unsafe to reuse today. A second machine reviewer fixed [40 expected transfers](expected.json) using [14 synthetic requests](requests.json.gz) before comparing the receiver. The [regression test](../../../tests/atlas/test_treasury_handoff.py) checks both hashes, regenerates the receipts locally and replays the transfers.
 
 | Check | [First receiver](first.json) · `ec0cc1c` | [Revised](revised.json) · `d56614b` |

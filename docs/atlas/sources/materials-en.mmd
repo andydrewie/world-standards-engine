@@ -1,0 +1,18 @@
+flowchart TB
+    accTitle: Can the factory switch to A2?
+    accDescr: Goods and supporting records travel downstream. A contract can pass buyer requirements upstream. The factory needs to check whether the buyer’s consent covers the proposed change.
+    mine["Mine<br/>Origin record"]
+    refiner["Refiner<br/>Batch certificate"]
+    factory["Factory<br/>Process version"]
+    carrier["Carrier<br/>Bill of lading"]
+    buyer["Buyer<br/>Buyer consent"]
+    scope["Does the buyer’s approval<br/>cover A2?"]
+    mine -->|Goods and records| refiner --> factory --> carrier --> buyer
+    buyer -. Contract terms can flow upstream .-> mine
+    buyer --> scope
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef record fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    classDef question fill:#ffead4,stroke:#923f1c,color:#692704
+    class factory core
+    class mine,refiner,carrier,buyer record
+    class scope question

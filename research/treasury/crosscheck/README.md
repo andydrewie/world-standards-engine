@@ -1,5 +1,7 @@
 # Independent challenges of the buyer file
 
+[Inspect the first and corrected captures and repeat the comparison](../replication/)
+
 These are 66 synthetic checks, separate from the [79 baseline requests and 14 histories](../challenge/README.md). A second machine reviewer froze two sets of expectations before invoking each suite. The [main](main.json) and [supplemental](roles.json) files preserve each original reason, input digest and expected findings. The gzip files store the same JSON inputs in the same order. The [test](../../../tests/atlas/test_treasury_crosscheck.py) verifies the locks, repeats every input, checks individual findings and specified adverse record references, and rejects any authority grant.
 
 | Version | Exact main | Exact roles | False referrals | Missed required reasons |

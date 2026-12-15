@@ -6,6 +6,8 @@ The local candidate can preserve a dated decision, identify the changed instruct
 
 ## Acceptance evidence
 
+[Five deliverables and integration results](validation.md) · [Sensitivity to the board mandate](validation.md#what-a-change-in-intent-actually-changes)
+
 | Work | Inspect | Boundary |
 |---|---|---|
 | Inventory | [17 domains, eight routes, ten families and ten supplier layers](../../docs/TREASURY-AUDIT.md) | 957 directory entries. 344 have 744 prompts. The other 613 are lookup entries. The rule inventory counts 59 distinct declarations across 113 memberships. |
@@ -31,7 +33,7 @@ Counts represent directed synthetic tests with overlapping records. Do not add t
 
 A separately authorized team would take five consecutive eligible redacted changes under local custody. Seal the ordinary answers and independent reference for all five before exposure. Score the precise reason, the current handoff, missed and unnecessary holds, avoidable repeated requests and all staff time including preparation. Keep ordinary controls in force. Preserve stopped cases. A missing opportunity to test a hold or false hold leaves the respective rate unmeasured.
 
-A workbook indication of NEXT permits discussion only. Do not recommend wider use without correct reasons, no unsafe outcomes, no false holds, less total effort, no additional repeated requests and voluntary follow-up. A later proposal would require each of three independent sites to pass a ten-case closed replay and then ten separate shadow reviews. Workbooks and sites must stay separate. No site or team has agreed to this proposal.
+A workbook indication of NEXT permits discussion only. Require complete measurements, correct assisted actions and reasons, matching replays, at least one required hold, no missed restrictions in either group, no false WSE holds and no unresolved disputes or stops. Record ordinary false holds separately. Require less total assisted staff time, no increase in total repeat rounds and a willing owner. A later proposal would require each of three independent sites to pass a ten-case closed replay and then ten separate shadow reviews. Workbooks and sites must stay separate. No site or team has agreed to this proposal.
 
 ## Reproduce locally
 

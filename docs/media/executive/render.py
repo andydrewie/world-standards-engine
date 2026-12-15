@@ -66,7 +66,7 @@ def carton(x, y, scale):
         path("M114 45H134Q139 45 139 42V34Q139 31 134 31H114Q109 31 109 34V42Q109 45 114 45Z", GREEN),
         path("M115 35v6m6-6v6m6-6v6m6-6v6", stroke=MINT),
         path("M103 63Q124 68 145 63V98Q124 104 103 98Z", ICE),
-        text(124, 89, "A2", 17, anchor="middle"),
+        text(124, 89, "A2", 21 if scale < 1 else 17, anchor="middle"),
         '</g>',
     ]
 
@@ -129,7 +129,7 @@ def drawing(rows, zh, small):
 
     if small:
         body.extend([
-            text(17, 26, label, 12, GREEN),
+            text(17, 26, tr("FICTIONAL PACKAGING ORDER", "模擬訂單   /   已獲認可的包裝"), 15, GREEN),
             text(17, 65, tr("Can we switch", "包裝黏著劑"), 32, font=SERIF),
             text(17, 99, tr("the adhesive?", "可以換嗎？"), 32, font=SERIF),
             *carton(235, 31, .71),

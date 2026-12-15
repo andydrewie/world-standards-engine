@@ -30,7 +30,7 @@ def chart(d, r, zh, mobile):
         elements.append(f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="{size}" font-weight="{bold}" fill="{color}" letter-spacing="{spacing}">{escape(msg)}</text>')
     def box(x,y,w,h,color):
         elements.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{color}"/>')
-    text(margin,30 if mobile else 40,t("CUSTOMER BID    /    ILLUSTRATION","客戶報價    /    模擬試算"),11 if mobile else 15,"#b2d7c3",700,1.4)
+    text(margin,30 if mobile else 40,t("CUSTOMER BID    /    ILLUSTRATION","客戶報價    /    模擬試算"),15,"#b2d7c3",700,1.4)
     text(margin,67 if mobile else 92,title,26 if mobile else 44,light,700,-0.8)
     end=width-margin
     y=109 if mobile else 149

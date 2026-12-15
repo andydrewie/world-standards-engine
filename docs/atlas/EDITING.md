@@ -31,6 +31,12 @@ python -m tests.atlas.check_visual
 
 For an offline render of each source, add `--mermaid /path/to/mermaid.min.js` to the browser check with a trusted local Mermaid distribution. The [website builder](../../operations/treasury_site.py) serves the same checked SVG bytes and embeds the Mermaid text. Inspect GitHub and Pages after publication. Check a narrow phone, a wide display, language switching, readable labels, a visible return path and the decision boundary. Do not substitute screenshots for vectors.
 
+## After publishing
+
+The [release checker](../../tests/atlas/check_release.py) compares each Atlas and treasury file to this checkout, then checks the actual URLs. Run `python -m tests.atlas.check_release` against a matching live release. Add `--film` to stream the four full README movies and verify their approved hashes. The check uses the ordinary public URLs so a stale cache surfaces as a failure. The [playback test](../../media/sign/verify_playback.py) exercises language and orientation changes.
+
+At 390 CSS pixels GitHub gave the diagrams 324 pixels of content width. The browser test measures mobile SVG text after nested transforms at that width, including labels inside illustrations. Keep live type at least 12.5 pixels there and check for overlaps. The outlined diagrams also have their own lettering checks.
+
 ## 繁體中文
 
 每張圖先提出一個問題，清楚標出箭頭方向、判斷依據及結論的界線。請保留既有網址片段。[共用目錄](../../apps/atlas/catalog.py)決定兩種語言的標題、順序、摘要、證據連結與分類。Mermaid 保存邏輯，橫式與直式 SVG 各自排版。修改結論時，請一併核對兩種語言的圖文與原始案例。

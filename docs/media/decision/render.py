@@ -35,7 +35,7 @@ def art(data, zh, small):
     rows = data["summary"]
     switched = [k for k,(a,b,_) in rows.items() if a!=b]
     assert set(switched)=={"ProbeLog-3","TrayCount-16","WaferMap-21","BinSort-7"} and len(rows)==6
-    text(p,30,t("PRODUCTION   /   SAMPLE REVIEW","生產設備   /   模擬審查"),11 if small else 14,"#b8dccc",700,1.35)
+    text(p,30,t("PRODUCTION   /   SAMPLE REVIEW","生產設備   /   模擬審查"),15 if small else 14,"#b8dccc",700,1.35)
     if small:
         text(p,63,t("Six tools.","六台設備。"),25,cream,700,-0.6)
         text(p,89,t("Four results changed.","四項判斷改變。"),25,cream,700,-0.6)
@@ -52,7 +52,7 @@ def art(data, zh, small):
         ("BinSort-7",t("Integrity passed. Isolation still open.","完整性通過，隔離測試仍待確認"),"integrity","yes","matched","R37")]
     for x,label in zip((p,122,243) if small else (p,240,414,581),
                        (t("TOOL","設備"),t("WED","週三"),t("FRI","週五"),t("DECISIVE EVIDENCE","關鍵證據"))):
-        text(x,133,label,12 if small else 14,grey,700,1.1)
+        text(x,133,label,14,grey,700,1.1)
     rule(145)
     for i,(name,why,key,state,fit,ref) in enumerate(profiles):
         a,b,_=rows[name]

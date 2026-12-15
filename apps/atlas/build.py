@@ -139,6 +139,7 @@ def page(lang, art, stamp):
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <title>{TITLES[lang]} · World Standards Engine</title>
+<link rel="icon" href="../mark.svg">
 <link rel="stylesheet" href="atlas.css?v={stamp}">
 <script defer src="atlas.js?v={stamp}"></script>
 </head><body>

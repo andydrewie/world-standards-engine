@@ -32,7 +32,7 @@ STATES = {
     "withdrawn": ("Withdrawn", "已撤回"),
     "wrong-scope": ("Different terms", "不適用於本次條件"),
 }
-TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript"}
+TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml"}
 
 
 def canonical(value):
@@ -55,15 +55,13 @@ def examples():
 def server():
     files = {"/treasury/" + name: content for name, content in public_site.assets().items()}
 
+    files["/mark.svg"] = (public_site.WSE / "apps/scope/ui/mark.svg").read_bytes()
+
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             path = urlsplit(self.path).path
             if path == "/treasury/":
                 path += "index.html"
-            if path == "/favicon.ico":
-                self.send_response(204)
-                self.end_headers()
-                return
             if path not in files:
                 return self.send_error(404)
             self.send_response(200)
@@ -261,6 +259,7 @@ def visit(browser, origin, width, records, scripts, captures):
     page.on("response", lambda r: problems.append((r.url, r.status)) if r.status >= 400 else None)
     try:
         page.goto(origin + "/treasury/")
+        expect(page.locator('link[rel="icon"]')).to_have_attribute("href", "../mark.svg")
         downloads = 0
         if scripts:
             downloads = exercise(page, records, width, captures)

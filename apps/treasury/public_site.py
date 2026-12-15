@@ -240,6 +240,7 @@ def _page(panels, fingerprint):
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
 <title>{t('Supplier advance','供應商預付款')} · World Standards Engine</title>
+<link rel="icon" href="../mark.svg">
 <link rel="stylesheet" href="reader.css?v={fingerprint}">
 <script defer src="reader-data.js?v={fingerprint}"></script>
 <script defer src="reader.js?v={fingerprint}"></script>

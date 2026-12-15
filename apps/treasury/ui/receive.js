@@ -50,11 +50,19 @@ function setup(){
 }
 function clear(){
   result=null;
+  for(const b of document.querySelectorAll('[data-test-day]'))b.removeAttribute('aria-current');
   $('error').hidden=$('outcome').hidden=true;
   $('outcome').replaceChildren();
 }
 function display(){
-  const r=result;
+  const r=result, x=r.savedPayment;
+  for(const b of document.querySelectorAll('[data-test-day]')){
+    if(demo && b.dataset.testDay===r.reviewedOn)b.setAttribute('aria-current','date');
+    else b.removeAttribute('aria-current');
+  }
+  const excess=x.minimumExcessMinor>0?
+    (x.grossMinor===null?t('At least ','至少'):'')+
+    t(amount(x.minimumExcessMinor)+' over limit','超限 '+amount(x.minimumExcessMinor)):'';
   $('outcome').hidden=false;
   $('outcome').ariaLabel=tr(routes[r.handoff]);
   $('outcome').innerHTML=`<div class="hero" data-state="${r.handoff}"><div>
@@ -62,13 +70,27 @@ function display(){
     <h2>${tr(routes[r.handoff])}</h2>
     <p class="lead">${r.staleReasons.map(key=>tr(cause[key])).join(' ')}</p>
     <p class="lead">${tr(r.nextStep)}</p><p class="owner">${t('Next owner','接手人')} · <b>${tr(r.owner)}</b></p></div>
-    <div class="ledger"><div class="sub">${t('Earlier record','先前紀錄')} · ${iso(r.cutoff)}</div>
+    <div class="ledger"><div class="sub">${t('Saved review','保存結果')} · ${iso(r.cutoff)}</div>
       <strong>${tr(routes[r.savedHandoff])}</strong>
+      <div class="equation">${[['Proposed','本次預付',x.advanceMinor],['Gross','總曝險',x.grossMinor],['Limit','上限',x.limitMinor]]
+        .map(([a,b,c])=>`<div><span class="sub">${t(a,b)} · USD</span><b>${amount(c)}</b></div>`).join('')}</div>
+      ${excess?`<p class="accent">${excess}</p>`:''}
       <p>${t('Scheduled payment','預定付款日')} · ${iso(r.actionDate)}</p>
-      <div class="tally">${t('File fingerprint','檔案指紋')} · SHA-256<br><code class="hash">${r.fileSha256}</code></div>
+      <p class="tally">${t('Mandatory holds','必要暫緩')} · ${r.blocking.length}　${t('Open checks','待查')} · ${r.open.length}</p>
+    </div>
+    <div class="identity">
+      <div>${t('Saved payee','存檔收款人')} <strong>${esc(x.beneficiaryId)}</strong></div>
+      <div>${t('Account','帳戶')} <strong>${esc(x.accountToken)}</strong></div>
+      <div>${t('Instruction','指示')} <strong>${esc(x.instructionRef)}</strong></div>
+      <div>${t('Recorded','登錄日')} <strong>${iso(x.recordedOn)}</strong></div>
     </div></div>
+    <details class="card reading"><summary>${t('Compare file fingerprints','比對檔案摘要值')} · SHA-256</summary>
+      ${[['File','檔案',r.fileSha256],['Request','輸入',r.requestSha256],['Saved result','原結果',r.savedResultSha256],
+        ['Statement','登錄證明',r.statementSha256],['This comparison','本次比對',r.digest]]
+        .map(([a,b,c])=>`<p class="sub">${t(a,b)}</p><code class="hash">${c||t('No statement','無登錄證明')}</code>`).join('')}
+    </details>
     <div class="action"><button id="save-check">${t('Save comparison JSON','儲存比對 JSON')}</button></div>`;
-  $('outcome').focus();$('outcome').scrollIntoView({block:'center'});
+  $('outcome').focus();$('outcome').scrollIntoView({block:'start'});
 }
 async function read(file,limit){
   if(!file.name || !file.size || file.size>limit)throw Error();

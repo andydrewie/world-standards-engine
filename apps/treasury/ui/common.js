@@ -24,3 +24,9 @@ function iso(value) {
 }
 document.addEventListener('keydown',()=>document.documentElement.classList.add('keyboard'));
 document.addEventListener('pointerdown',()=>document.documentElement.classList.remove('keyboard'));
+function amount(v, editable=false){
+  if(v == null) return editable ? '' : t('Unknown','不明');
+  const cents = BigInt(v), d = cents/100n, tail = cents%100n;
+  const decimals = tail===0n ? '' : '.'+String(tail).padStart(2,'0');
+  return editable ? String(d)+decimals : '$'+d.toLocaleString('en-US')+decimals;
+}

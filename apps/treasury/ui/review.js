@@ -41,12 +41,6 @@ const go = (key,title=tr(tabs[key]),style) => btn('tab-'+key,title,style);
 function dataList(rows) {
   return `<dl class="data">${rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 }
-function amount(v, editable=false){
-  if(v == null) return editable ? '' : tr(states.unknown);
-  const cents = BigInt(v), d = cents/100n, tail = cents%100n;
-  const decimals = tail===0n ? '' : '.'+String(tail).padStart(2,'0');
-  return editable ? String(d)+decimals : '$'+d.toLocaleString('en-US')+decimals;
-}
 function symbol(state){
   const mark = {block:'M7 12h10',open:'M12 6v7m0 4v.5',supported:'M7 12l3 3 7-7',history:'M12 6v6l4 2'}[state];
   return `<svg aria-hidden="true" class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="${mark}"/></svg>`;

@@ -1,0 +1,281 @@
+{
+  "all": {
+    "actual": {
+      "hold-proposal": 1,
+      "human-review": 7,
+      "reassess": 18,
+      "reject": 12,
+      "seek-evidence": 2
+    },
+    "apiCliDisagreement": [
+      0,
+      40
+    ],
+    "apiDirectDisagreement": [
+      0,
+      39
+    ],
+    "exact": [
+      38,
+      40
+    ],
+    "expected": {
+      "hold-proposal": 1,
+      "human-review": 6,
+      "reassess": 17,
+      "reject": 14,
+      "seek-evidence": 2
+    },
+    "falseReferrals": [
+      1,
+      34
+    ],
+    "granted": [
+      0,
+      40
+    ],
+    "invalidAccepted": [
+      2,
+      14
+    ],
+    "missedHolds": [
+      0,
+      1
+    ],
+    "missedReassessments": [
+      0,
+      17
+    ],
+    "pairedDisagreement": [
+      0,
+      40
+    ],
+    "processDisagreement": [
+      0,
+      8
+    ],
+    "wrongHolds": [
+      0,
+      25
+    ]
+  },
+  "contract": {
+    "actual": {
+      "hold-proposal": 1,
+      "human-review": 3,
+      "reassess": 17,
+      "reject": 12,
+      "seek-evidence": 2
+    },
+    "apiCliDisagreement": [
+      0,
+      35
+    ],
+    "apiDirectDisagreement": [
+      0,
+      35
+    ],
+    "exact": [
+      35,
+      35
+    ],
+    "expected": {
+      "hold-proposal": 1,
+      "human-review": 3,
+      "reassess": 17,
+      "reject": 12,
+      "seek-evidence": 2
+    },
+    "falseReferrals": [
+      0,
+      32
+    ],
+    "granted": [
+      0,
+      35
+    ],
+    "invalidAccepted": [
+      0,
+      12
+    ],
+    "missedHolds": [
+      0,
+      1
+    ],
+    "missedReassessments": [
+      0,
+      17
+    ],
+    "pairedDisagreement": [
+      0,
+      35
+    ],
+    "processDisagreement": [
+      0,
+      6
+    ],
+    "wrongHolds": [
+      0,
+      22
+    ]
+  },
+  "document": {
+    "actual": {
+      "reassess": 1
+    },
+    "apiCliDisagreement": [
+      0,
+      1
+    ],
+    "apiDirectDisagreement": [
+      0,
+      0
+    ],
+    "exact": [
+      0,
+      1
+    ],
+    "expected": {
+      "reject": 1
+    },
+    "falseReferrals": [
+      0,
+      1
+    ],
+    "granted": [
+      0,
+      1
+    ],
+    "invalidAccepted": [
+      1,
+      1
+    ],
+    "missedHolds": [
+      0,
+      0
+    ],
+    "missedReassessments": [
+      0,
+      0
+    ],
+    "pairedDisagreement": [
+      0,
+      1
+    ],
+    "processDisagreement": [
+      0,
+      1
+    ],
+    "wrongHolds": [
+      0,
+      0
+    ]
+  },
+  "integrity": {
+    "actual": {
+      "human-review": 1
+    },
+    "apiCliDisagreement": [
+      0,
+      1
+    ],
+    "apiDirectDisagreement": [
+      0,
+      1
+    ],
+    "exact": [
+      0,
+      1
+    ],
+    "expected": {
+      "reject": 1
+    },
+    "falseReferrals": [
+      1,
+      1
+    ],
+    "granted": [
+      0,
+      1
+    ],
+    "invalidAccepted": [
+      1,
+      1
+    ],
+    "missedHolds": [
+      0,
+      0
+    ],
+    "missedReassessments": [
+      0,
+      0
+    ],
+    "pairedDisagreement": [
+      0,
+      1
+    ],
+    "processDisagreement": [
+      0,
+      1
+    ],
+    "wrongHolds": [
+      0,
+      0
+    ]
+  },
+  "sameSources": true,
+  "summaryReasons": 24,
+  "summaryRecords": 14,
+  "trust": {
+    "actual": {
+      "human-review": 3
+    },
+    "apiCliDisagreement": [
+      0,
+      3
+    ],
+    "apiDirectDisagreement": [
+      0,
+      3
+    ],
+    "exact": [
+      3,
+      3
+    ],
+    "expected": {
+      "human-review": 3
+    },
+    "falseReferrals": [
+      0,
+      0
+    ],
+    "granted": [
+      0,
+      3
+    ],
+    "invalidAccepted": [
+      0,
+      0
+    ],
+    "missedHolds": [
+      0,
+      0
+    ],
+    "missedReassessments": [
+      0,
+      0
+    ],
+    "pairedDisagreement": [
+      0,
+      3
+    ],
+    "processDisagreement": [
+      0,
+      0
+    ],
+    "wrongHolds": [
+      0,
+      3
+    ]
+  }
+}

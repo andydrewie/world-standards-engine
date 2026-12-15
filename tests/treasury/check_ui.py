@@ -295,12 +295,22 @@ class Visitor:
         for day,expectation in [('2026-12-16','hold-proposal'),('2026-12-17','reassess')]:
             o=self.run(self.el(f'[data-test-day="{day}"]').click,endpoint)
             assert o['handoff']==expectation and o['blocking']==['gross-limit']
+            expect(self.el('[data-test-day][aria-current=date]')).to_have_attribute('data-test-day',day)
+            expect(self.el('.identity')).to_contain_text('affiliate-39')
+            expect(self.el('.identity')).to_contain_text('vault-02')
+            expect(self.el('.identity')).to_contain_text('payment-v2')
+            expect(self.el('.ledger')).to_contain_text('$10,000')
+            expect(self.el('.ledger')).not_to_contain_text('至少' if self.zh else 'At least')
+            self.el('#outcome summary').click()
+            assert self.el('#outcome .hash').all_text_contents()==[
+                o[k] for k in ('fileSha256','requestSha256','savedResultSha256','statementSha256','digest')]
             self.capture('date-'+day, self.width in (390,1366))
         if not original: return
         def upload(field,data):
             self.el(f'input[name={field}]').set_input_files(dict(name=field+'.json',mimeType='application/json',buffer=data))
             expect(self.el('#outcome')).to_be_hidden()
         upload('request',original)
+        expect(self.el('[data-test-day][aria-current=date]')).to_have_count(0)
         upload('saved',saved)
         check=self.el('#check-form button')
         first=self.run(check.click,endpoint)
@@ -316,6 +326,8 @@ class Visitor:
         expect(self.el('#save-check')).to_have_count(0)
         upload('saved',saved)
         upload('statement',b'{"x":1,"x":2}')
+        self.run(check.click,endpoint,400)
+        upload('statement',b'null')
         self.run(check.click,endpoint,400)
 
     def finish(self):

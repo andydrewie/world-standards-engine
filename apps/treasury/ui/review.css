@@ -263,3 +263,4 @@ html:not(.keyboard) #outcome:focus,html:not(.keyboard) #panel:focus{outline:none
 }
 /* Keep each file action readable on one line, including on a narrow phone. */
 .action.save-options button{flex:1 1 auto;white-space:nowrap}
+[data-test-day][aria-current=date]{background:var(--green);color:white}

@@ -196,9 +196,9 @@ function overview(r){
     ${go('checks',t('All checks','全部查核'))}</div></section>
     ${holds?`<section class="card"><h3>${r.historicalOnly?t('Holds at this cutoff','當時須暫緩'):t('Mandatory holds','必須暫緩的原因')} · ${r.blocking.length}</h3><ul class="todo">${holds}</ul></section>`:''}
     ${followUp}
-  </div><aside class="stack">${caseFacts(r)}${summaryCount(r)}
+  </div><div class="stack">${caseFacts(r)}${summaryCount(r)}
     <p class="note">${t('Counts describe evidence. The gross limit is a separate test. One mandatory hold stops referral.','件數反映佐證狀況。總額上限另計，任一必須暫緩的原因都會阻止送審。')}</p>
-  </aside></div>`;
+  </div></div>`;
 }
 function noEdits(r){
   return `<div class="info warning">${r.historicalOnly?t('Reassess the current file before making changes.','請重新審查最新檔案後再變更。'):
@@ -221,11 +221,11 @@ function editTerms(r) {
     ${['advanceMinor','existingMinor','limitMinor'].map(k=>`<label>${tr(terms[k])}<input type="text" name="${k}" inputmode="decimal" maxlength="18" pattern="[0-9]+([.][0-9]{1,2})?" placeholder="${tr(states.unknown)}" value="${amount(f[k],true)}" ${k==='advanceMinor'?'required':''}></label>`).join('')}
     </fieldset><p class="note">${t('Use dollars with up to two decimals. A blank balance or limit means unknown. Changing payee switches the account and instruction together.','以美元輸入，最多兩位小數。餘額或上限留白表示不明。變更收款人時一併切換帳戶及指示。')}</p>
     <div class="action"><button class="primary">${t('Review on','重新審查於')} ${iso(model.nextDay)}</button></div></form>
-    </div><aside class="card"><h3>${t('Try one change','試算單一變更')}</h3>
+    </div><div class="card"><h3>${t('Try one change','試算單一變更')}</h3>
     ${model.alternatives.map(({id,fields})=>`<div class="branch"><b>${variants[id][0]}</b>
     <p class="sub">${variants[id][1]}</p>${btn('branch-'+id,t('Review','試算')+' '+amount(fields.advanceMinor)+' →')}</div>`).join('')||
         `<p class="sub">${t('Enter a different amount or payee to compare.','請更改金額或收款人進行比較。')}</p>`}
-    </aside></div>`;
+    </div></div>`;
 }
 
 function recordLane(lane,title) {
@@ -339,7 +339,7 @@ function historyView(r) {
     </section><section class="card"><h3>${t('Buyer files through this date','截至當日的買方檔案')}</h3>
     ${r.reviewedFiles.map(v=>`<details><summary><span>${iso(v.recordedOn)} · ${esc(v.ref)}</span></summary><div>
        <p>${esc(v.reviewer)} · ${esc(v.reason)}</p><code>${v.sha256}</code></div></details>`).join('')||tr(states.unknown)}
-    </section></div><aside class="card">
+    </section></div><div class="card">
     <h3>${t('File register','檔案登錄簿')}</h3><p>${t('Simulate what the file owner reports. A match here is a claim. WSE has no live register connection.','模擬檔案負責人所提供的狀態。相符僅代表所填陳述，WSE 未連線至真實登錄簿。')}</p>
     ${reg.state==='matched' && model.result.cutoff===anchor.result.cutoff ?
       `<form id="register-form"><fieldset><label>${t('Reported revision','通報的版本狀態')}<select name="state" required>
@@ -347,12 +347,12 @@ function historyView(r) {
     ${Object.entries(registry).filter(([v])=>v!=='matched').map(([v,k])=>option(v,tr(k),false)).join('')}</select></label></fieldset>
     <div class="action"><button class="primary">${t('Flag this file','標記此檔案')}</button></div></form>` :
        `<p class="info">${t('Recorded state','登錄狀態')} · ${tr(registry[reg.state])}</p>`}
-    <p class="note">${t('File digest','檔案摘要值')} · SHA-256</p><code class="hash">${r.fileSha256}</code></aside></div>`;
+    <p class="note">${t('File digest','檔案摘要值')} · SHA-256</p><code class="hash">${r.fileSha256}</code></div></div>`;
 }
 function filesView(r){
   return `<div class="cols"><section class="card" id="new-file" hidden>
       <h2>${t('File awaiting review','檔案待查核')}</h2>
-      <p>${t('Open the selected file to check it. The prior result applies only to the previous request.','請開啟所選檔案進行查核。之前的結果只適用於原輸入。')}</p>
+      <p></p>
       ${btn('cancel-file',t('Return to prior result','返回上次結果'))}
     </section><div class="stack" id="saved-copy">
     <section class="card"><h2>${t('Keep a review copy','保留審查副本')}</h2>
@@ -362,7 +362,7 @@ function filesView(r){
     ${[['input',t('Request','輸入'),r.requestSha256],['result',t('Result','結果'),r.digest]].map(([key,label,hash])=>`<div class="reading"><p class="sub">${label} · SHA-256</p><code class="hash">${hash}</code>
     <details><summary><span>${t('Inspect','檢視')} · ${label}</span></summary><pre tabindex="0" dir="ltr">${esc(JSON.stringify(model[key],null,2))}</pre></details></div>`).join('')}
     <p class="note">${t('Digests identify canonical content. Keep the trusted request separately.','摘要值用於辨識標準化內容，請另存可信的原始輸入。')}</p></section></div>
-    <aside class="stack"><section class="card">
+    <div class="stack"><section class="card">
       <h3>${t('Taking over a review?','要接手審查嗎？')}</h3>
       <p>${t('Compare a trusted request and saved result with a dated file statement in a separate tab.','請在另一分頁以可信輸入、已儲存的結果及當日登錄證明進行比對。')}</p>
       <p><a id="receiver-link" href="${t('receive.html','receive.html?lang=zh-Hant')}" target="_blank" rel="noopener noreferrer">${t('Check a saved review','核對保存的審查')} <svg width="14" height="14" aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12 13 3 M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p></section>
@@ -370,7 +370,7 @@ function filesView(r){
     <p>${t('Only use fictional treasury-request/1 records. The local server reads the file in memory. Opening a file replaces this exercise.','僅使用虛構的 treasury-request/1 資料。本機伺服器在記憶體中讀取檔案。開啟檔案將取代本次模擬。')}</p>
     <form id="open-form"><fieldset><label>${t('Request JSON · up to 2 MiB','輸入 JSON · 上限 2 MiB')}<input type="file" accept=".json,application/json" name="file" required></label></fieldset>
       <div class="action"><button class="primary">${t('Open and check','開啟並查核')}</button></div></form>
-    </section></aside></div>`;
+    </section></div></div>`;
 }
 
 let modified = false;
@@ -404,14 +404,19 @@ function drawPanel(){
     ${scenario!=='file'?btn('restart',t('Restart fictional scenario','重設本模擬案例'),'plain'):''}</div>`:''}`;
   $('panel').ariaLabel=tr(tabs[tab]);
 }
-function draw(){
+function draw(selected=null){
   shell(); drawHead();
   $('outcome').classList.remove('draft');
-  $('outcome').innerHTML=hero(model.result);
-  $('outcome').setAttribute('aria-label',tr(routes[model.result.handoff])+' · '+iso(model.result.cutoff));
-  announce(false);
-  $('outcome').hidden=false;
   drawPanel();
+  if(selected){
+    keepFile($('open-form').elements.file,selected);
+    pendingFile(selected);
+  }else{
+    $('outcome').innerHTML=hero(model.result);
+    $('outcome').setAttribute('aria-label',tr(routes[model.result.handoff])+' · '+iso(model.result.cutoff));
+    announce(false);
+    $('outcome').hidden=false;
+  }
   $('work').hidden=false;
   dirty=false;
 }
@@ -514,16 +519,29 @@ function parseAmount(s){
   if(!Number.isSafeInteger(n))throw Error();
   return n;
 }
+function pendingFile(input){
+  // Only a fresh evaluation or a deliberate return can restore instructions.
+  const selected=input.files.length>0;
+  $('notice').textContent=selected?t('New file selected. Open to check it.','已選擇新檔，請開啟並查核。'):
+    t('Selection cleared. Choose a file or return to the prior result.','已清除選擇。請選擇檔案或返回上次結果。');
+  $('outcome').hidden=true;
+  $('outcome').removeAttribute('aria-label');
+  $('outcome').replaceChildren();
+  $('saved-copy').hidden=true;
+  $('new-file').hidden=false;
+  $('new-file').querySelector('p').textContent=selected?
+    t('Open the selected file to check it. The prior result applies only to the previous request.','請開啟所選檔案進行查核。之前的結果只適用於原輸入。'):
+    $('notice').textContent;
+  $('sample').disabled=true;
+  for(const button of $('views').querySelectorAll('button'))button.disabled=true;
+  const alternatives=document.querySelector('#panel > .action');
+  if(alternatives)alternatives.hidden=true;
+}
 function markDirty(event){
   if(!model||busy||!event.target.closest('form'))return;
   const f=event.target.closest('form');
   if(f.id==='open-form'){
-    if(!event.target.files.length){draw();return;}
-    // Do not leave the old receipt or its live status beside an unreviewed file.
-    $('notice').textContent=t('New file selected. Open to check it.','已選擇新檔，請開啟並查核。');
-    $('outcome').hidden=true;
-    $('saved-copy').hidden=true;
-    $('new-file').hidden=false;
+    pendingFile(event.target);
     return;
   }
   dirty=true;
@@ -600,10 +618,11 @@ document.addEventListener('click',event=>{
   if(!model)return;
   if(button.id==='language'){
     if(!clearEdits())return;
+    const selected=$('new-file')?.hidden===false ? $('open-form').elements.file : null;
     locale=1-locale;
     history.replaceState(null,'',t('/treasury/','/treasury/?lang=zh-Hant'));
     $('error').hidden=true;
-    draw();return;
+    draw(selected);return;
   }
   if(!action&&!button.dataset.day)return;
   if(action!=='discard'&&!clearEdits())return;

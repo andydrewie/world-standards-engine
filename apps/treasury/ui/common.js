@@ -24,6 +24,26 @@ function iso(value) {
 }
 document.addEventListener('keydown',()=>document.documentElement.classList.add('keyboard'));
 document.addEventListener('pointerdown',()=>document.documentElement.classList.remove('keyboard'));
+// Native file controls can hide the only distinguishing part of a filename.
+// Keep the original input and its File across translations. Never parse the
+// local name as markup, send it as evidence or repeat it to a screen reader.
+function showFileName(input){
+  if(input.nextElementSibling?.classList.contains('file-name'))input.nextElementSibling.remove();
+  const file=input.files[0];
+  if(!file)return;
+  const name=document.createElement('bdi');
+  name.className='file-name';
+  name.setAttribute('aria-hidden','true');
+  name.textContent=file.name;
+  input.after(name);
+}
+function keepFile(replacement,original){
+  replacement.replaceWith(original);
+  showFileName(original);
+}
+document.addEventListener('change',event=>{
+  if(event.target.matches('input[type=file]'))showFileName(event.target);
+});
 function amount(v, editable=false){
   if(v == null) return editable ? '' : t('Unknown','不明');
   const cents = BigInt(v), d = cents/100n, tail = cents%100n;

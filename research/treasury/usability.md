@@ -38,3 +38,11 @@ A keyboard and axe-core 4.10.3 audit of 48 local and offline views found three a
 2. Check the next desk after changing languages. Preserve the three file selections and the date. Clearing a selection removes its displayed name and invalidates any comparison. A name is a local aid only. File names never become evidence or enter the decision request.
 3. Retest the heading order, landmarks, keyboard focus, mobile widths and both languages. Check the same submitted bytes with the local evaluator. A different, missing or rejected record must never revive the previous instruction.
 4. Keep the original failure evidence. The private verification packet carries the original `pending01/report.json` (SHA-256 `8adccbb98f41ce15d296666d1e4d13e40e68dc66778dd6cd77b8b67ff6d25d87`) and `access01/audit.json` (`24cfa76835bbc84f84f607c073ecd1ed42873964a3b902921c4a531d5cd7c16f`).
+
+### Recheck after the repair
+
+The test first failed against the old interface in `a3fcb93` because the scenario selector remained enabled. After the repair the same scenario passed. The separate reproduction checked selection, translation and return across two languages and two widths. All twelve observations retained the new filename and hid both the prior instruction and exports. Opening the selected USD 50,000 example then produced the hold in each of the four combinations. A deliberate return was tested separately. The receiver kept the original controls and date.
+
+The new assessment covered 56 keyboard and axe observations. It added the selected and cleared states to the original 48. No automated rule violations, outside elements or browser errors were reported. On four overview screens axe could not judge the two decorative arrows. Their computed foreground and background were #006654 and #fffefa, giving a contrast ratio of 6.87 to 1. The text on either side carries the meaning. We also inspected the 320-pixel screens after correcting a sliver of duplicated filename beside the native button. A real phone and assistive technology remain open checks.
+
+In the separate verification archive, see `tests/pending04/report.json` (SHA-256 `854f9b9eae360b7969813b38dd6c836033cc752fe4477f0812747ce2f68f750a`) and `tests/access04/audit.json` (`f6e22663ea30bca79955b6215946287dd5a4e726bde08f12d7959141c1d1f949`).

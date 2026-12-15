@@ -19,7 +19,7 @@ input,select{display:block;width:100%;min-width:0}
 select{text-overflow:ellipsis;padding-inline:.65rem 1.7rem}
 button{font-weight:640;line-height:1.26;transition:background-color .12s}
 button:hover,summary:hover{background:var(--soft)}
-button:disabled{cursor:default;opacity:.55}
+button:disabled,select:disabled{cursor:default;opacity:.65}
 .primary,.primary:hover{color:white;background:var(--green);border-color:var(--green)}
 .primary:hover{background:#084f43}
 .secondary{background:transparent;border-color:#a6bbb3}
@@ -43,6 +43,7 @@ h1,h2{font-family:var(--serif);line-height:1.08;letter-spacing:-.035em}
 h1{font-size:clamp(2rem,4.2vw,3.35rem)}
 h2{font-size:clamp(1.55rem,3vw,2rem)}
 h3{font-size:1.06rem;line-height:1.38}
+h2.card-title{font-family:inherit;font-size:1.06rem;letter-spacing:normal;line-height:1.38}
 .sub,.note,small,dt,footer{color:var(--muted);font-size:.91rem}
 .eyebrow{color:var(--muted);font-size:.76rem;font-weight:740;text-transform:uppercase;letter-spacing:.105em;margin-bottom:.48rem}
 .picker{flex:0 0 min(42%,19.6rem);font-size:.84rem;font-weight:620}
@@ -130,6 +131,11 @@ label,.field{display:block;font-size:.93rem;font-weight:610}
 label select,label input,.field select,.field input{font-size:1rem;font-weight:450;margin-top:.26rem}
 label small{display:block;font-weight:450;font-size:.85rem}
 input[type=file]{font-weight:400;padding:.6rem;width:100%}
+input[type=file]:has(+ .file-name)::file-selector-button{margin:0;margin-inline-end:1rem;width:100%;color:var(--ink)}
+.file-name{display:block;overflow-wrap:anywhere;margin-top:.4rem;font-weight:530;line-height:1.42;white-space:pre-wrap}
+/* A new request replaces the old scenario. Keep only the two safe paths in view. */
+main:has(#new-file:not([hidden])) :is(#page-head .eyebrow,.picker,#views,section:has(>p>#receiver-link)){display:none}
+#new-file button{margin-top:.9rem}
 select:disabled,input:disabled{background:var(--soft);color:var(--muted)}
 form .note{margin-top:.85rem}
 fieldset details{margin-top:.65rem}

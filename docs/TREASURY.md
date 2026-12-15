@@ -26,6 +26,10 @@ Open [Supplier advance](http://127.0.0.1:8765/treasury/) or [the next reviewer's
 
 ### Pass a file to another reviewer
 
+Save the request and the **first full result** (`treasury-result/1`) together. A second review produces a **comparison** (`treasury-recheck/1`). Keep it separately. The comparison tells the recipient what to do today. It does not replace the result or describe all the evidence available at the original cutoff.
+
+When opening another request, check the full filename under the selector. Switching languages keeps the selection. Only *Open and check* evaluates it. *Return to prior result* cancels the selection. A filename alone says nothing about the file's contents.
+
 Keep the trusted original request separately. At the next desk, reproduce it against the saved result on the same build. Supply a dated register statement from a separately verified custodian. The page includes a training case. The same statement reproduces the hold on 16 December. On 17 December the next reviewer must reassess. The saved restriction remains visible.
 
 | What arrived | What the receiver does |
@@ -59,6 +63,10 @@ The register is a supplied statement. The comparison cannot authenticate identit
 5. 在「沿革」回看 12 月 14 日。當時可以送審，完整檔案已有新紀錄，現在須重審。「檔案」可另存輸入和結果。更換案例或關閉分頁前請先保存。
 
 ### 交接時要核對什麼
+
+請一併保存原始輸入與**首次完整審查結果**（`treasury-result/1`）。接手後產生的**比對紀錄**（`treasury-recheck/1`）只說明覆核當日應如何處理，必須另存，不能取代原結果。
+
+另選輸入檔時，請核對選檔按鈕下方的完整檔名。切換語言會保留所選檔案。按「開啟並查核」才會重新審查。按「返回上次結果」則取消選檔。不能只憑檔名認定內容正確。
 
 接手者應另行取得可信輸入檔，使用相同版本重現結果，並向獨立的檔案保管人取得當日登錄證明。教學案例在 12 月 16 日確認暫緩，隔天再用舊證明就要重審。舊的限制仍會保留。未附證明時要重審。格式有誤、結果被改動或程式版本不同時，比對會失敗。
 

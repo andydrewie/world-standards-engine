@@ -30,7 +30,7 @@ For six original files, compare each of two mandates against the unmodified econ
 
 All 300 outputs matched their precomputed targets. The counts are 144 reassessments, 136 holds, ten evidence requests and ten referrals. The original payment results and five party findings remained identical within each source case. The 300 checks constitute an engineering sensitivity test, separate from the prior persona exercises and from the independently designed challenges. They say nothing about which mandate an institution should prefer.
 
-A second machine reviewer reconstructed the requests, recalculated the seven capital checks and gross exposure, and replayed the results. In the six fixed-fact pairs the guarded mandate converted two referrals and two evidence requests to holds. The remaining two already had independent reasons to stop. All 50 larger-advance variants retained the gross restriction. Of those, 26 current files required a hold and 24 stale files required reassessment while keeping the hold visible. Local hashes establish content consistency. They cannot independently timestamp a prediction.
+A second machine reviewer reconstructed the requests, recalculated the seven capital checks and gross exposure, and replayed the results. In the six fixed-fact pairs the three guarded limits applied together from the start changed the recorded reasons in every pair. The guarded mandate converted two referrals and two evidence requests to holds. The remaining two already had independent reasons to stop. All 50 larger-advance variants retained the gross restriction. Of those, 26 current files required a hold and 24 stale files required reassessment while keeping the hold visible. Local hashes establish content consistency. They cannot independently timestamp a prediction.
 
 The private verification packet contains the generator, predictions, hashes and full responses in `handoff/mandates` and `handoff/mandates.py`. Target SHA-256 is `6a78627e07351ef1dd74e456c222101ad50807b6d310bfa17a6b7046b08b92cd`.
 
@@ -43,6 +43,10 @@ Base `98be79b59c8b01b26c2035f36bee7b513a4f538c`. Tested implementation `c5ddf786
 - Both builds produced identical SHA-256 values for the three executables. All four new routing theorems passed kernel replay without axiom dependencies. The buyer evidence, control history and exposure calculations have a separate testing boundary.
 - Chromium covered both languages at 320, 390, 768 and 1366 CSS pixels. The two local workspaces passed 120 layout observations and 168 local requests without off-origin requests. The independent reviewer confirmed recovery, keyboard focus and removal of a superseded referral in the accessibility tree. No physical phone or assistive device was used.
 - The two operational Mermaid graphs each rendered ten nodes and twelve links. The [founder's original Mermaid](../../docs/JUDGMENT.md#four-ambitions) rendered four of each. All 284 tracked paths under `media/` retained the same tree `277351437d50b5871ededc07a52e1c0e87fb5376`. The locked film, approval boundary, captions, soundtrack and timing records passed their repository checks. No new film was rendered or substituted.
+
+### Follow-up before delivery
+
+One interaction was missing from the initial browser tests. Selecting a different file and switching languages could restore a prior referral. Consult the [subsequent correction and tests](usability.md#an-additional-failure-on-changing-language) before relying on the figures above. The earlier integration log describes its named revision only. The private handoff includes a separate clean-checkout test record, the reproduced failure and the [file selection rule](decisions.md#treat-a-file-selection-as-a-change-of-context).
 
 ## Decision before a wider trial
 

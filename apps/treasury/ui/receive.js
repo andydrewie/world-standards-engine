@@ -27,9 +27,9 @@ function setup(){
     <p class="eyebrow">${t('For the next reviewer','交接覆核')}</p>
     <h1>${t('Is this review current?','這份審查還有效嗎？')}</h1></section>
     <div class="cols">
-    <div class="card"><h3>${t('Check a saved review','核對保存的審查')}</h3>
+    <div class="card"><h2 class="card-title">${t('Check a saved review','核對保存的審查')}</h2>
     <p class="sub">${t('Use fictional JSON files only. The result must reproduce on this installation.','僅供虛構 JSON 檔案使用。審查結果須能由本機版本完整重現。')}</p>
-    <form id="check-form" class="stack">
+    <form id="check-form" class="stack" tabindex="-1">
       <label>${t('Day you are checking','重新核對日')}<input name="on" type="date" value="2026-12-16" required></label>
       <label>${t('1 · Trusted request','1 · 可信輸入檔')}<input name="request" type="file" accept=".json" required></label>
       <label>${t('2 · Saved result','2 · 保存的審查結果')}<input name="saved" type="file" accept=".json" required></label>
@@ -37,14 +37,14 @@ function setup(){
       ${t('Without a dated statement, a new review is required.','缺少具日期的證明時，須重新審查。')}</small></label>
       <button class="primary">${t('Check files','核對檔案')}</button>
     </form></div>
-    <aside class="stack">
-      <div class="card"><h3>${t('Try the training case','試用教學案例')}</h3>
+    <div class="stack">
+      <div class="card"><h2 class="card-title">${t('Try the training case','試用教學案例')}</h2>
       <p>${t('A payment is on hold on 16 December. The file owner supplies a matching statement that day. See what changes on 17 December.','12 月 16 日，這筆預付款須暫緩。保管人同日提供相符的證明。隔天再查會有什麼不同？')}</p>
       <p class="sub">${t('These buttons use the built-in example only.','下列按鈕只會使用內建案例。')}</p>
       <div class="action">${['2026-12-16','2026-12-17'].map(v=>`<button type="button" data-test-day="${v}">${iso(v)}</button>`).join('')}</div></div>
-      <div class="info"><h3>${t('Check the source separately','請另行確認來源')}</h3>
+      <div class="info"><h2 class="card-title">${t('Check the source separately','請另行確認來源')}</h2>
       <p>${t('Verify the file owner and channel yourself. Matching bytes cannot establish identity, authenticity or completeness.','請獨立確認檔案保管人及來源管道。檔案內容吻合仍無法確認身分、真偽或紀錄是否齊全。')}</p></div>
-    </aside></div>`;
+    </div></div>`;
   $('footer').innerHTML=`<p>${t('Local exercise only. WSE cannot authorize or send a payment.','僅供本機模擬。WSE 無法授權或執行付款。')}</p>
     <a href="${back}">${t('Start a supplier review','開始供應商審查')} →</a>`;
 }
@@ -132,14 +132,14 @@ document.addEventListener('click',event=>{
   if(button.id==='language'){
     const field=$('check-form').elements;
     const names=['request','saved','statement'];
-    const selections=names.map(n=>field[n].files);
+    const selections=names.map(n=>field[n]);
     const day=field.on.value;
     locale=1-locale;
     history.replaceState(null,'',t('/treasury/receive.html','/treasury/receive.html?lang=zh-Hant'));
     setup();
     const updated=$('check-form').elements;
     updated.on.value=day;
-    names.forEach((n,i)=>updated[n].files=selections[i]);
+    names.forEach((n,i)=>keepFile(updated[n],selections[i]));
     if(result)display();else clear();
   }
   if(button.id==='save-check'&&result){

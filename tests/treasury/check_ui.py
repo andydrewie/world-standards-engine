@@ -282,6 +282,15 @@ class Visitor:
         self.nav('files')
         # Retain the previous answer only after a deliberate return.
         self.pending_file((FILE/'limit.json').read_bytes())
+        self.el('#open-form input').set_input_files([])
+        for _ in range(2):
+            self.el('#language').press('Enter')
+            expect(self.el('#open-form .file-name')).to_have_count(0)
+            expect(self.el('#new-file')).to_be_visible()
+            expect(self.el('#outcome')).to_be_hidden()
+            expect(self.el('#saved-copy')).to_be_hidden()
+            expect(self.el('#sample')).to_be_disabled()
+        self.pending_file((FILE/'limit.json').read_bytes())
         self.el('#new-file button').click()
         expect(self.el('#open-form input')).to_have_value('')
         expect(self.el('#sample')).to_be_enabled()

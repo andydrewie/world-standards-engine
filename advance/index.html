@@ -96,6 +96,7 @@ figure .kicker { color: var(--mint) }
 #guarantee { color: #d5e8e3; font-size: .93rem }
 .route { padding: 17px 0; border-bottom: 1px solid var(--line) }
 .route strong { margin-right: .4em }
+.follow-up a { display: inline-block; padding: 12px 0; text-wrap: pretty }
 .checks, .files { padding: 24px 0 }
 section h2 { font-size: clamp(1.6rem, 2.6vw, 1.9rem); margin-bottom: 8px }
 section > p, #limits { max-width: 78ch; margin-bottom: 14px; font-size: 1rem }
@@ -147,7 +148,7 @@ footer a { padding: .45em 0 }
 }
 @media print {
   body { width: 100%; font-size: 11pt; background: white }
-  header, footer, nav a:not([aria-current]), #latest, .files { display: none }
+  header, footer, nav a:not([aria-current]), #latest, .files, .follow-up { display: none }
   nav { display: block }
   .board { break-inside: avoid }
   figure, #guarantee, figure .kicker, nav [aria-current], nav [aria-current] time { background: white; color: black }
@@ -200,6 +201,7 @@ footer a { padding: .45em 0 }
     </div>
     <p class="route"><strong id="owner"></strong> <span id="next"></span></p>
   </article>
+  <p class="follow-up"><a id="treasury" href="../treasury/"></a></p>
   <section class="checks" aria-labelledby="checks-title">
     <h2 id="checks-title"></h2>
     <p id="basis"></p>
@@ -476,6 +478,9 @@ function show() {
   });
   $("latest").href = url(dates.at(-1), zh);
   brief(result, t, date);
+  text("treasury", t("What would the buyer still need to check for a USD 40,000 advance? →",
+    "若要預付 4 萬美元，買方還要查核什麼？ →"));
+  $("treasury").href = "../treasury/" + t("", "zh-Hant.html") + "#cap/summary";
   text("checks-title", t("Which checks still have support?", "哪些查核仍有佐證？"));
   text("basis", t("The buyer’s policy sets the questions. A simulated reviewer supplied the scope and evidence records. Open a check to compare them.",
     "查核問題來自買方政策，適用範圍與佐證紀錄由模擬審查者提供。展開各項即可對照。"));

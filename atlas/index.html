@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>WSE Visual Atlas · World Standards Engine</title>
+<link rel="stylesheet" href="atlas.css?v=c2c2ddf299df">
+<script defer src="atlas.js?v=c2c2ddf299df"></script>
+</head><body>
+<header><div class="frame top">
+  <a href="../reviews/" class="brand"><svg aria-hidden="true" width="36" height="30" viewBox="0 0 44 32"><path d="M3 4 13 27 22 14 31 27 41 4" stroke="currentColor" fill="none" stroke-width="5"/><path d="M22 14 31 27 41 4" stroke="#ffca77" fill="none" stroke-width="5"/></svg>
+  World Standards Engine</a>
+  <a lang="zh-Hant" hreflang="zh-Hant" href="zh-Hant.html" id="language">繁體中文</a>
+</div></header>
+<main class="frame">
+  <div class="intro">
+    <h1>WSE Visual Atlas</h1>
+    <div class="jump">
+      <a href="#architecture">Architecture</a>
+      <a href="#mandates">Experiment</a>
+      <a href="#philosophy">Four ambitions</a>
+    </div>
+  </div>
+  <div class="spread">
+    <nav aria-label="Diagram index"><h2>Implemented</h2><a href="#architecture"><span>01</span> Who decides?</a><a href="#review"><span>02</span> What does each reviewer receive?</a><a href="#treasury"><span>03</span> When must a payment stop?</a><a href="#materials"><span>04</span> Which way do obligations travel?</a><a href="#replies"><span>05</span> One order, three buyer replies</a><a href="#brief"><span>06</span> Can a count hide a veto?</a><a href="#assurance"><span>07</span> Does the opinion cover this site?</a><a href="#tools"><span>08</span> Which findings changed?</a><h2>Experimental</h2><a href="#mandates"><span>09</span> Same facts, different limits</a><a href="#supply"><span>10</span> How far can we trace a phone?</a><a href="#bid"><span>11</span> Is the bid worth the extra cost?</a><a href="#delivery"><span>12</span> Can every date be promised?</a><a href="#electricity"><span>13</span> Do power use and emissions move together?</a><h2>Research hypothesis</h2><a href="#philosophy"><span>14</span> What is WSE trying to learn?</a><a href="#stack"><span>15</span> Where could WSE fit?</a><a href="#reuse"><span>16</span> One report, three questions</a><a href="#memory"><span>17</span> What should a successor inherit?</a></nav>
+    <div class="chooser"><select aria-label="Choose a diagram"><optgroup label="Implemented"><option value="architecture">01　Who decides?</option><option value="review">02　What does each reviewer receive?</option><option value="treasury">03　When must a payment stop?</option><option value="materials">04　Which way do obligations travel?</option><option value="replies">05　One order, three buyer replies</option><option value="brief">06　Can a count hide a veto?</option><option value="assurance">07　Does the opinion cover this site?</option><option value="tools">08　Which findings changed?</option></optgroup><optgroup label="Experimental"><option value="mandates">09　Same facts, different limits</option><option value="supply">10　How far can we trace a phone?</option><option value="bid">11　Is the bid worth the extra cost?</option><option value="delivery">12　Can every date be promised?</option><option value="electricity">13　Do power use and emissions move together?</option></optgroup><optgroup label="Research hypothesis"><option value="philosophy">14　What is WSE trying to learn?</option><option value="stack">15　Where could WSE fit?</option><option value="reuse">16　One report, three questions</option><option value="memory">17　What should a successor inherit?</option></optgroup></select></div>
+    <div class="plates"><article id="architecture" data-state="0" aria-labelledby="title-architecture">
+  <div class="meta"><span class="tag">Implemented</span><span>01 / 17</span></div>
+  <h2 id="title-architecture" tabindex="-1">Who decides?</h2>
+  <p class="caption">A person or an agent proposes an action. WSE checks the supplied rules and evidence. Only an authorized person can approve it, and execution happens elsewhere.</p>
+  <figure>
+    <a class="enlarge" href="figures/architecture-en.svg?v=ea68ae534acb" target="_blank" rel="noopener" aria-label="Enlarge · Who decides?">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/architecture-en-small.svg?v=911c9cbbc301">
+        <img src="figures/architecture-en.svg?v=ea68ae534acb" alt="A person or an agent proposes an action. WSE checks the supplied rules and evidence. Only an authorized person can approve it, and execution happens elsewhere." loading="eager">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/architecture-en.svg?v=ea68ae534acb" target="_blank" rel="noopener">Wide SVG</a>
+      <a href="figures/architecture-en-small.svg?v=911c9cbbc301" target="_blank" rel="noopener">Mobile SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/ARCHITECTURE.md">Basis and limits</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>Edit the model in Mermaid</summary>
+    <p>Copy the diagram below into a Mermaid editor. The vector layouts are separately typeset for each screen size.</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/architecture-en.mmd">Open source on GitHub</a>
+    <pre tabindex="0"><code>flowchart TB
+    accTitle: How WSE reviews a proposal
+    accDescr: A person or AI agent proposes an action. In a local review, WSE checks supplied requirements, dated evidence and the institution’s stated goals and limits. The brief and JSON separate dated findings from the next step. Resubmit changes. On referral, an authorized person decides. Execution requires separate authority outside WSE.
+    subgraph review[&quot;Local review&quot;]
+        proposal[&quot;Proposal&lt;br/&gt;A person or AI agent&lt;br/&gt;suggests an action&quot;]
+        engine[&quot;WSE checks&lt;br/&gt;Requirements&lt;br/&gt;Dated evidence&lt;br/&gt;Goals and limits&quot;]
+        brief[&quot;Brief and JSON&lt;br/&gt;Dated findings&lt;br/&gt;What to do now&quot;]
+        proposal --&gt; engine
+        engine --&gt; brief
+        brief -. Resubmit when terms or evidence change .-&gt; proposal
+    end
+    subgraph outside[&quot;Outside WSE&quot;]
+        human[&quot;Human decision&lt;br/&gt;An authorized person can&lt;br/&gt;approve, revise or decline&quot;]
+        action[&quot;Execution&lt;br/&gt;A separate system&lt;br/&gt;carries out the action&quot;]
+        human --&gt;|If authorized| action
+    end
+    brief --&gt;|On referral| human
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef record fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    classDef decision fill:#ffead4,stroke:#923f1c,color:#692704
+    class engine core
+    class proposal,brief record
+    class human,action decision
+</code></pre>
+  </details>
+  <div class="turn"><a href="#memory">← Previous</a>
+    <a href="#review">What does each reviewer receive? →</a></div>
+</article><article id="review" data-state="0" aria-labelledby="title-review">
+  <div class="meta"><span class="tag">Implemented</span><span>02 / 17</span></div>
+  <h2 id="title-review" tabindex="-1">What does each reviewer receive?</h2>
+  <p class="caption">The same assessment feeds a readable brief and a structured result. When facts change, submit a new review and keep the earlier one.</p>
+  <figure>
+    <a class="enlarge" href="figures/review-en.svg?v=dda843e18181" target="_blank" rel="noopener" aria-label="Enlarge · What does each reviewer receive?">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/review-en-small.svg?v=aabb531517e2">
+        <img src="figures/review-en.svg?v=dda843e18181" alt="The same assessment feeds a readable brief and a structured result. When facts change, submit a new review and keep the earlier one." loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/review-en.svg?v=dda843e18181" target="_blank" rel="noopener">Wide SVG</a>
+      <a href="figures/review-en-small.svg?v=aabb531517e2" target="_blank" rel="noopener">Mobile SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/ROUTE.md">Basis and limits</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>Edit the model in Mermaid</summary>
+    <p>Copy the diagram below into a Mermaid editor. The vector layouts are separately typeset for each screen size.</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/media/decision-flow/review-en.mmd">Open source on GitHub</a>
+    <pre tabindex="0"><code>---
+config:
+  flowchart:
+    nodeSpacing: 14
+    rankSpacing: 30
+    padding: 7
+---
+flowchart TB
+    accTitle: How WSE supports a decision
+    p[&quot;Person or AI agent&lt;br/&gt;Proposal&quot;]
+    r[&quot;Reviewers&lt;br/&gt;Rules + evidence&quot;]
+    w[&quot;World Standards Engine&lt;br/&gt;Check the proposal&quot;]
+    b[&quot;Brief + JSON&lt;br/&gt;Findings and gaps&quot;]
+    d[&quot;Decision maker&lt;br/&gt;Approve, revise or decline&quot;]
+    x[&quot;External system&lt;br/&gt;Carry out the action&quot;]
+    p --&gt; w
+    r --&gt; w
+    w --&gt; b --&gt; d
+    d --&gt;|If authorized| x
+    x -. New facts .-&gt; w
+    classDef record fill:#f9f5e9,stroke:#9a8760,color:#173c3c
+    classDef core fill:#103b3b,stroke:#23726a,color:#ffffff,stroke-width:2px
+    classDef choice fill:#ffebd2,stroke:#b4542c,color:#63270e
+    class p,r,b,x record
+    class w core
+    class d choice
+</code></pre>
+  </details>
+  <div class="turn"><a href="#architecture">← Previous</a>
+    <a href="#treasury">When must a payment stop? →</a></div>
+</article><article id="treasury" data-state="0" aria-labelledby="title-treasury">
+  <div class="meta"><span class="tag">Implemented</span><span>03 / 17</span></div>
+  <h2 id="title-treasury" tabindex="-1">When must a payment stop?</h2>
+  <p class="caption">This fictional advance exceeds the buyer’s limit by USD 10,000. A later file can require reassessment while preserving the earlier hold.</p>
+  <figure>
+    <a class="enlarge" href="figures/treasury-en.svg?v=217982b9040e" target="_blank" rel="noopener" aria-label="Enlarge · When must a payment stop?">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/treasury-en-small.svg?v=b5850283f87a">
+        <img src="figures/treasury-en.svg?v=217982b9040e" alt="This fictional advance exceeds the buyer’s limit by USD 10,000. A later file can require reassessment while preserving the earlier hold." loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/treasury-en.svg?v=217982b9040e" target="_blank" rel="noopener">Wide SVG</a>
+      <a href="figures/treasury-en-small.svg?v=b5850283f87a" target="_blank" rel="noopener">Mobile SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/TREASURY.md">Basis and limits</a>
+      <a class="try" href="../treasury/">Compare payment cases</a>
+    </figcaption>
+  </figure>
+  <details><summary>Edit the model in Mermaid</summary>
+    <p>Copy the diagram below into a Mermaid editor. The vector layouts are separately typeset for each screen size.</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/media/treasury-flow/review-en.mmd">Open source on GitHub</a>
+    <pre tabindex="0"><code>---
+config:
+  flowchart:
+    nodeSpacing: 18
+    rankSpacing: 28
+    padding: 9
+---
+flowchart TB
+    accTitle: How WSE reviews a supplier advance
+    accDescr: A person or AI agent proposes to pay on 18 Dec. Reviewers identify the workflow, applicable requirements, buyer limits and dated evidence. WSE checks the proposal. As of 16 December 2026 this fictional buyer would be USD 10,000 over its USD 100,000 cap. Hold the advance. The brief and JSON separate findings at the cutoff from what to do now. Only authorized people can decide. Keep each review and resubmit changes.
+    proposal[&quot;A person or AI agent&lt;br/&gt;proposes to pay on 18 Dec&quot;]
+    workflow[&quot;Identify the workflow&lt;br/&gt;Fictional supplier advance&quot;]
+    terms[&quot;In force on that date&lt;br/&gt;Standards, laws&lt;br/&gt;and contracts&quot;]
+    mandate[&quot;Buyer’s goal and cap&lt;br/&gt;Secure supply&lt;br/&gt;USD 100,000 gross&quot;]
+    evidence[&quot;Dated evidence&lt;br/&gt;Payee, account and&lt;br/&gt;contract records&quot;]
+    review[&quot;WSE review&lt;br/&gt;Match scope and dates&lt;br/&gt;Find hard stops and gaps&lt;br/&gt;Retest alternatives&quot;]
+    findings[&quot;One brief + JSON&lt;br/&gt;Findings as of 16 Dec 2026&lt;br/&gt;USD 110,000 gross&lt;br/&gt;USD 10,000 over the cap&quot;]
+    handoff[&quot;Current handoff&lt;br/&gt;First match applies&lt;br/&gt;Outdated review → Reassess&lt;br/&gt;Hard stop → Hold&lt;br/&gt;Open question → Seek evidence&lt;br/&gt;Otherwise → Refer for review&quot;]
+    history[&quot;Keep each review&lt;br/&gt;Submit changes for a new review&quot;]
+    authority[&quot;Authorized people decide&lt;br/&gt;WSE cannot release funds&quot;]
+    proposal --&gt; workflow
+    workflow --&gt; terms &amp; mandate &amp; evidence
+    terms &amp; mandate &amp; evidence --&gt; review
+    review --&gt; findings
+    findings --&gt; handoff
+    findings --&gt; history
+    handoff --&gt;|On referral| authority
+    history -.-&gt; proposal
+    classDef input fill:#fffdf7,stroke:#668c81,color:#0c3436
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffdf7,stroke-width:2px
+    classDef output fill:#e0f2e8,stroke:#448471,color:#0c3436
+    classDef human fill:#ffebd2,stroke:#b4542c,color:#63270e
+    class proposal,workflow,terms,mandate,evidence,history input
+    class review core
+    class findings,handoff output
+    class authority human
+</code></pre>
+  </details>
+  <div class="turn"><a href="#review">← Previous</a>
+    <a href="#materials">Which way do obligations travel? →</a></div>
+</article><article id="materials" data-state="0" aria-labelledby="title-materials">
+  <div class="meta"><span class="tag">Implemented</span><span>04 / 17</span></div>
+  <h2 id="title-materials" tabindex="-1">Which way do obligations travel?</h2>
+  <p class="caption">Follow goods downstream and the buyer’s contract upstream. Passing a factory test leaves a separate question about consent to a material change.</p>
+  <figure>
+    <a class="enlarge" href="figures/materials-en.svg?v=ec08e2b0bc6f" target="_blank" rel="noopener" aria-label="Enlarge · Which way do obligations travel?">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/materials-en-small.svg?v=ae5aa623095f">
+        <img src="figures/materials-en.svg?v=ec08e2b0bc6f" alt="Follow goods downstream and the buyer’s contract upstream. Passing a factory test leaves a separate question about consent to a material change." loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/materials-en.svg?v=ec08e2b0bc6f" target="_blank" rel="noopener">Wide SVG</a>
+      <a href="figures/materials-en-small.svg?v=ae5aa623095f" target="_blank" rel="noopener">Mobile SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/CHAIN.md">Basis and limits</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>Edit the model in Mermaid</summary>
+    <p>Copy the diagram below into a Mermaid editor. The vector layouts are separately typeset for each screen size.</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/sources/materials-en.mmd">Open source on GitHub</a>
+    <pre tabindex="0"><code>flowchart TB
+    accTitle: Can the factory switch to A2?
+    accDescr: Goods and supporting records travel downstream. A contract can pass buyer requirements upstream. The factory needs to check whether the buyer’s consent covers the proposed change.
+    mine[&quot;Mine&lt;br/&gt;Origin record&quot;]
+    refiner[&quot;Refiner&lt;br/&gt;Batch certificate&quot;]
+    factory[&quot;Factory&lt;br/&gt;Process version&quot;]
+    carrier[&quot;Carrier&lt;br/&gt;Bill of lading&quot;]
+    buyer[&quot;Buyer&lt;br/&gt;Buyer consent&quot;]
+    scope[&quot;Does the buyer’s approval&lt;br/&gt;cover A2?&quot;]
+    mine --&gt;|Goods and records| refiner --&gt; factory --&gt; carrier --&gt; buyer
+    buyer -. Contract terms can flow upstream .-&gt; mine
+    buyer --&gt; scope
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef record fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    classDef question fill:#ffead4,stroke:#923f1c,color:#692704
+    class factory core
+    class mine,refiner,carrier,buyer record
+    class scope question
+</code></pre>
+  </details>
+  <div class="turn"><a href="#treasury">← Previous</a>
+    <a href="#replies">One order, three buyer replies →</a></div>
+</article><article id="replies" data-state="0" aria-labelledby="title-replies">
+  <div class="meta"><span class="tag">Implemented</span><span>05 / 17</span></div>
+  <h2 id="title-replies" tabindex="-1">One order, three buyer replies</h2>
+  <p class="caption">An old approval, an explicit refusal and written consent produce different instructions. Even written consent sends the file for human review.</p>
+  <figure>
+    <a class="enlarge" href="figures/replies-en.svg?v=e19fa4151f24" target="_blank" rel="noopener" aria-label="Enlarge · One order, three buyer replies">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/replies-en-small.svg?v=75753a55e824">
+        <img src="figures/replies-en.svg?v=e19fa4151f24" alt="An old approval, an explicit refusal and written consent produce different instructions. Even written consent sends the file for human review." loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/replies-en.svg?v=e19fa4151f24" target="_blank" rel="noopener">Wide SVG</a>
+      <a href="figures/replies-en-small.svg?v=75753a55e824" target="_blank" rel="noopener">Mobile SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/DECISION-RECORD.md">Basis and limits</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>Edit the model in Mermaid</summary>
+    <p>Copy the diagram below into a Mermaid editor. The vector layouts are separately typeset for each screen size.</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/sources/replies-en.mmd">Open source on GitHub</a>
+    <pre tabindex="0"><code>flowchart TB
+    accTitle: One order, three replies
+    accDescr: A2 passed testing in this fictional order. Approval for A1 leaves consent open. Refusal stops the change. Written consent for A2 allows human review. No result authorizes execution.
+    change[&quot;Packaging adhesive A1 → A2&lt;br/&gt;Tests passed&quot;]
+    prior[&quot;A1 approval only&quot;]
+    refusal[&quot;Buyer declines A2&quot;]
+    consent[&quot;A2 consent in writing&quot;]
+    seek[&quot;open · seek-evidence&lt;br/&gt;Ask for written A2 consent.&quot;]
+    hold[&quot;no · hold-proposal&lt;br/&gt;Keep A1 in use.&quot;]
+    refer[&quot;yes · human-review&lt;br/&gt;Send for human review.&quot;]
+    authority[&quot;People decide.&lt;br/&gt;permissions.execute = false&quot;]
+    change --&gt; prior --&gt; seek --&gt; authority
+    change --&gt; refusal --&gt; hold --&gt; authority
+    change --&gt; consent --&gt; refer --&gt; authority
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef openItem fill:#ffead4,stroke:#923f1c,color:#692704
+    classDef blocked fill:#ffdfd9,stroke:#a33d2e,color:#79261c
+    classDef supported fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    class change,authority core
+    class prior,seek openItem
+    class refusal,hold blocked
+    class consent,refer supported
+</code></pre>
+  </details>
+  <div class="turn"><a href="#materials">← Previous</a>
+    <a href="#brief">Can a count hide a veto? →</a></div>
+</article><article id="brief" data-state="0" aria-labelledby="title-brief">
+  <div class="meta"><span class="tag">Implemented</span><span>06 / 17</span></div>
+  <h2 id="title-brief" tabindex="-1">Can a count hide a veto?</h2>
+  <p class="caption">Fifteen supported checks can still leave the decisive question unanswered. Ask for consent to the exact replacement before changing the order.</p>
+  <figure>
+    <a class="enlarge" href="figures/brief-en.svg?v=a4c1786a9aef" target="_blank" rel="noopener" aria-label="Enlarge · Can a count hide a veto?">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/brief-en-small.svg?v=3bcc5bdaf69e">
+        <img src="figures/brief-en.svg?v=a4c1786a9aef" alt="Fifteen supported checks can still leave the decisive question unanswered. Ask for consent to the exact replacement before changing the order." loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/brief-en.svg?v=a4c1786a9aef" target="_blank" rel="noopener">Wide SVG</a>
+      <a href="figures/brief-en-small.svg?v=3bcc5bdaf69e" target="_blank" rel="noopener">Mobile SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/EXECUTIVE.md">Basis and limits</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>Edit the model in Mermaid</summary>
+    <p>Copy the diagram below into a Mermaid editor. The vector layouts are separately typeset for each screen size.</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/sources/brief-en.mmd">Open source on GitHub</a>
+    <pre tabindex="0"><code>flowchart TB
+    accTitle: Can we switch the adhesive?
+    accDescr: In this fictional order, each active check counts once. A1 approval alone and a refusal of A2 both leave 15 of 16 checks supported. Only written consent for A2 supports referral. Production requires separate approval.
+    current[&quot;A2 passed testing.&lt;br/&gt;Consent covers A1 only.&quot;]
+    question[&quot;Ready for human review?&lt;br/&gt;Open · 15/16 checks supported&quot;]
+    ask[&quot;Keep A1. Ask the buyer&lt;br/&gt;to approve A2 in writing.&quot;]
+    decline[&quot;Buyer refuses A2&lt;br/&gt;No · 15/16 checks supported&quot;]
+    consent[&quot;Buyer approves A2 in writing&lt;br/&gt;Yes · 16/16 checks supported&quot;]
+    approval[&quot;Production requires&lt;br/&gt;separate approval.&quot;]
+    current --&gt; question --&gt; ask
+    ask --&gt; decline
+    ask --&gt; consent --&gt; approval
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef openItem fill:#ffead4,stroke:#923f1c,color:#692704
+    classDef blocked fill:#ffdfd9,stroke:#a33d2e,color:#79261c
+    classDef supported fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    class current,ask,approval core
+    class question openItem
+    class decline blocked
+    class consent supported
+</code></pre>
+  </details>
+  <div class="turn"><a href="#replies">← Previous</a>
+    <a href="#assurance">Does the opinion cover this site? →</a></div>
+</article><article id="assurance" data-state="0" aria-labelledby="title-assurance">
+  <div class="meta"><span class="tag">Implemented</span><span>07 / 17</span></div>
+  <h2 id="title-assurance" tabindex="-1">Does the opinion cover this site?</h2>
+  <p class="caption">A public emissions opinion is tested against hypothetical changes. Matching the named sites and period leaves permission to rely on it unresolved.</p>
+  <figure>
+    <a class="enlarge" href="figures/assurance-en.svg?v=4ef4f246456c" target="_blank" rel="noopener" aria-label="Enlarge · Does the opinion cover this site?">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/assurance-en-small.svg?v=c8358d176529">
+        <img src="figures/assurance-en.svg?v=4ef4f246456c" alt="A public emissions opinion is tested against hypothetical changes. Matching the named sites and period leaves permission to rely on it unresolved." loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/assurance-en.svg?v=4ef4f246456c" target="_blank" rel="noopener">Wide SVG</a>
+      <a href="figures/assurance-en-small.svg?v=c8358d176529" target="_blank" rel="noopener">Mobile SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/SCOPE.md">Basis and limits</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>Edit the model in Mermaid</summary>
+    <p>Copy the diagram below into a Mermaid editor. The vector layouts are separately typeset for each screen size.</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/sources/assurance-en.mmd">Open source on GitHub</a>
+    <pre tabindex="0"><code>flowchart TB
+    accTitle: Does the DNV opinion cover the Scope 1 claim?
+    accDescr: Compare TSMC’s FY2025 Scope 1 claim with Annex A of the DNV opinion. An extra hypothetical site creates a mismatch. The original scope matches technically. The final version simulates a withdrawal. Rights to rely on the opinion remain unresolved.
+    claim[&quot;TSMC · FY2025 · Scope 1&lt;br/&gt;2,196,516 tCO₂e&quot;]
+    opinion[&quot;DNV opinion&lt;br/&gt;Annex A&quot;]
+    extra[&quot;01 · Add a hypothetical site&quot;]
+    annex[&quot;02 · Use Annex A only&quot;]
+    simulate[&quot;03 · Simulate withdrawal&quot;]
+    mismatch[&quot;Site mismatch&quot;]
+    fit[&quot;Technical match&quot;]
+    withdrawn[&quot;Withdrawn in simulation&quot;]
+    rights[&quot;Reliance unresolved&lt;br/&gt;Confirm rights before use.&quot;]
+    claim --&gt;|Compare with| opinion
+    opinion --&gt; extra --&gt; mismatch --&gt; rights
+    opinion --&gt; annex --&gt; fit --&gt; rights
+    opinion --&gt; simulate --&gt; withdrawn --&gt; rights
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef record fill:#f9f5e9,stroke:#9a8760,color:#173c3c
+    classDef supported fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    classDef openItem fill:#ffead4,stroke:#923f1c,color:#692704
+    classDef blocked fill:#ffdfd9,stroke:#a33d2e,color:#79261c
+    class claim,opinion core
+    class extra,annex,simulate record
+    class fit supported
+    class mismatch,withdrawn blocked
+    class rights openItem
+</code></pre>
+  </details>
+  <div class="turn"><a href="#brief">← Previous</a>
+    <a href="#tools">Which findings changed? →</a></div>
+</article><article id="tools" data-state="0" aria-labelledby="title-tools">
+  <div class="meta"><span class="tag">Implemented</span><span>08 / 17</span></div>
+  <h2 id="title-tools" tabindex="-1">Which findings changed?</h2>
+  <p class="caption">Four of six sample equipment reviews changed as evidence arrived. A successful test for a different software build leaves the current one open.</p>
+  <figure>
+    <a class="enlarge" href="figures/tools-en.svg?v=563c90e71692" target="_blank" rel="noopener" aria-label="Enlarge · Which findings changed?">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/tools-en-small.svg?v=b4d3b7c80475">
+        <img src="figures/tools-en.svg?v=563c90e71692" alt="Four of six sample equipment reviews changed as evidence arrived. A successful test for a different software build leaves the current one open." loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/tools-en.svg?v=563c90e71692" target="_blank" rel="noopener">Wide SVG</a>
+      <a href="figures/tools-en-small.svg?v=b4d3b7c80475" target="_blank" rel="noopener">Mobile SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/DECISION.md">Basis and limits</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>Edit the model in Mermaid</summary>
+    <p>Copy the diagram below into a Mermaid editor. The vector layouts are separately typeset for each screen size.</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/sources/tools-en.mmd">Open source on GitHub</a>
+    <pre tabindex="0"><code>flowchart LR
+    accTitle: Six tools. Four results changed.
+    accDescr: This simulated production review compares Wednesday with Friday. Evidence records R42, R62, R67 and R37 explain the four changes. Ready means ready for human review.
+    sample[&quot;Six production tools&lt;br/&gt;Wednesday → Friday&lt;br/&gt;Ready = human review only&quot;]
+    probe[&quot;ProbeLog-3&lt;br/&gt;Wed · Ready&quot;]
+    tray[&quot;TrayCount-16&lt;br/&gt;Wed · Ready&quot;]
+    wafer[&quot;WaferMap-21&lt;br/&gt;Wed · Review&quot;]
+    bin[&quot;BinSort-7&lt;br/&gt;Wed · Blocked&quot;]
+    isolation[&quot;R42 · Isolation test failed&quot;]
+    build[&quot;R62 · Recovery test&lt;br/&gt;covers another build&quot;]
+    recovery[&quot;R67 · Integrity and&lt;br/&gt;recovery confirmed&quot;]
+    integrity[&quot;R37 · Integrity passed.&lt;br/&gt;Isolation still open.&quot;]
+    failed[&quot;Fri · Blocked&quot;]
+    pending[&quot;Fri · Review&quot;]
+    ready[&quot;Fri · Ready&quot;]
+    unknown[&quot;Fri · Review&quot;]
+    others[&quot;Two other tools&lt;br/&gt;kept their status.&quot;]
+    sample --&gt; probe --&gt; isolation --&gt; failed
+    sample --&gt; tray --&gt; build --&gt; pending
+    sample --&gt; wafer --&gt; recovery --&gt; ready
+    sample --&gt; bin --&gt; integrity --&gt; unknown
+    sample --&gt; others
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef supported fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    classDef openItem fill:#ffead4,stroke:#923f1c,color:#692704
+    classDef blocked fill:#ffdfd9,stroke:#a33d2e,color:#79261c
+    classDef record fill:#f9f5e9,stroke:#9a8760,color:#173c3c
+    class sample core
+    class probe,tray,ready supported
+    class wafer,pending,unknown openItem
+    class bin,failed blocked
+    class isolation,build,recovery,integrity,others record
+</code></pre>
+  </details>
+  <div class="turn"><a href="#assurance">← Previous</a>
+    <a href="#mandates">Same facts, different limits →</a></div>
+</article><article id="mandates" data-state="1" aria-labelledby="title-mandates">
+  <div class="meta"><span class="tag">Experimental</span><span>09 / 17</span></div>
+  <h2 id="title-mandates" tabindex="-1">Same facts, different limits</h2>
+  <p class="caption">Two board mandates changed the reasons in all six fictional files and the next step in four. This test cannot tell the board which limits are wiser.</p>
+  <figure>
+    <a class="enlarge" href="figures/mandates-en.svg?v=2283d65a4d50" target="_blank" rel="noopener" aria-label="Enlarge · Same facts, different limits">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/mandates-en-small.svg?v=bbfd824c5786">
+        <img src="figures/mandates-en.svg?v=2283d65a4d50" alt="Two board mandates changed the reasons in all six fictional files and the next step in four. This test cannot tell the board which limits are wiser." loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/mandates-en.svg?v=2283d65a4d50" target="_blank" rel="noopener">Wide SVG</a>
+      <a href="figures/mandates-en-small.svg?v=bbfd824c5786" target="_blank" rel="noopener">Mobile SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/research/treasury/mandates/README.md">Basis and limits</a>
+      <a class="try" href="../treasury/">Compare payment cases</a>
+    </figcaption>
+  </figure>
+  <details><summary>Edit the model in Mermaid</summary>
+    <p>Copy the diagram below into a Mermaid editor. The vector layouts are separately typeset for each screen size.</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/mandates-en.mmd">Open source on GitHub</a>
+    <pre tabindex="0"><code>flowchart TB
+    accTitle: USD 25,000 advance
+    accDescr: One fictional buyer, two board mandates · Facts · Cash after 30 days of stress $60,000 · Supplier share 55% · Supply gap in the drill 2 days · Balanced · Cash after 30 days of stress ≥ $30,000 · Supplier share ≤ 60% · Supply gap in the drill ≤ 2 days · Human review · Guarded · Cash after 30 days of stress ≥ $60,000 · Supplier share ≤ 45% · Supply gap in the drill ≤ 1 day · Hold · Across all six matched files · 4/6 Next step changed · 6/6 New reasons to hold · Neither outcome authorizes payment.
+    facts[&quot;USD 25,000 advance&lt;br/&gt;One fictional buyer, two board mandates&lt;br/&gt;Cash after 30 days of stress $60,000&lt;br/&gt;Supplier share 55%&lt;br/&gt;Supply gap in the drill 2 days&quot;]
+    balanced[&quot;Balanced&lt;br/&gt;Cash after 30 days of stress ≥ $30,000&lt;br/&gt;Supplier share ≤ 60%&lt;br/&gt;Supply gap in the drill ≤ 2 days&quot;]
+    guarded[&quot;Guarded&lt;br/&gt;Cash after 30 days of stress ≥ $60,000&lt;br/&gt;Supplier share ≤ 45%&lt;br/&gt;Supply gap in the drill ≤ 1 day&quot;]
+    refer[&quot;Human review&quot;]
+    hold[&quot;Hold&quot;]
+    authority[&quot;Neither outcome authorizes payment.&lt;br/&gt;Across all six matched files&lt;br/&gt;4/6 Next step changed&lt;br/&gt;6/6 New reasons to hold&quot;]
+    facts --&gt; balanced --&gt; refer --&gt; authority
+    facts --&gt; guarded --&gt; hold --&gt; authority
+    style facts fill:#0c3436,stroke:#09685d,color:#fffefa
+    style refer fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    style hold fill:#ffead4,stroke:#8c3816,color:#8c3816
+</code></pre>
+  </details>
+  <div class="turn"><a href="#tools">← Previous</a>
+    <a href="#supply">How far can we trace a phone? →</a></div>
+</article><article id="supply" data-state="1" aria-labelledby="title-supply">
+  <div class="meta"><span class="tag">Experimental</span><span>10 / 17</span></div>
+  <h2 id="title-supply" tabindex="-1">How far can we trace a phone?</h2>
+  <p class="caption">From extraction through recovery, every transfer raises a question about origin and custody. This illustrative chain makes no claim about a specific supplier.</p>
+  <figure>
+    <a class="enlarge" href="figures/supply-en.svg?v=3d8f7f6cc4de" target="_blank" rel="noopener" aria-label="Enlarge · How far can we trace a phone?">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/supply-en-small.svg?v=ec15822b5be3">
+        <img src="figures/supply-en.svg?v=3d8f7f6cc4de" alt="From extraction through recovery, every transfer raises a question about origin and custody. This illustrative chain makes no claim about a specific supplier." loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/supply-en.svg?v=3d8f7f6cc4de" target="_blank" rel="noopener">Wide SVG</a>
+      <a href="figures/supply-en-small.svg?v=ec15822b5be3" target="_blank" rel="noopener">Mobile SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/CHAIN.md">Basis and limits</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>Edit the model in Mermaid</summary>
+    <p>Copy the diagram below into a Mermaid editor. The vector layouts are separately typeset for each screen size.</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/sources/supply-en.mmd">Open source on GitHub</a>
+    <pre tabindex="0"><code>flowchart TB
+    accTitle: Follow a phone through the supply chain
+    accDescr: In this illustrative chain, materials move through refining, components, assembly, freight, retail, use and recovery. Recovered materials can return as inputs.
+    materials[&quot;01 · Materials&quot;]
+    refining[&quot;02 · Refining&quot;]
+    parts[&quot;03 · Components&quot;]
+    assembly[&quot;04 · Assembly&quot;]
+    freight[&quot;05 · Freight&quot;]
+    retail[&quot;06 · Retail&quot;]
+    use[&quot;07 · Use&quot;]
+    recovery[&quot;08 · Recovery&quot;]
+    materials --&gt; refining --&gt; parts --&gt; assembly
+    assembly --&gt; freight --&gt; retail --&gt; use --&gt; recovery
+    recovery -. Recovered materials can return .-&gt; materials
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef stage fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    class assembly core
+    class materials,refining,parts,freight,retail,use,recovery stage
+</code></pre>
+  </details>
+  <div class="turn"><a href="#mandates">← Previous</a>
+    <a href="#bid">Is the bid worth the extra cost? →</a></div>
+</article><article id="bid" data-state="1" aria-labelledby="title-bid">
+  <div class="meta"><span class="tag">Experimental</span><span>11 / 17</span></div>
+  <h2 id="title-bid" tabindex="-1">Is the bid worth the extra cost?</h2>
+  <p class="caption">The example separates the electricity evidence gap from the economics of closing it. A break-even point tells us what would need to change.</p>
+  <figure>
+    <a class="enlarge" href="figures/bid-en.svg?v=e133c35b62c8" target="_blank" rel="noopener" aria-label="Enlarge · Is the bid worth the extra cost?">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/bid-en-small.svg?v=96d69e57750f">
+        <img src="figures/bid-en.svg?v=e133c35b62c8" alt="The example separates the electricity evidence gap from the economics of closing it. A break-even point tells us what would need to change." loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/bid-en.svg?v=e133c35b62c8" target="_blank" rel="noopener">Wide SVG</a>
+      <a href="figures/bid-en-small.svg?v=96d69e57750f" target="_blank" rel="noopener">Mobile SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/DECISION.md">Basis and limits</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>Edit the model in Mermaid</summary>
+    <p>Copy the diagram below into a Mermaid editor. The vector layouts are separately typeset for each screen size.</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/sources/bid-en.mmd">Open source on GitHub</a>
+    <pre tabindex="0"><code>flowchart TB
+    accTitle: Can we back the claim?
+    accDescr: This fictional bid has a 300,000 kWh shortfall in documented renewable electricity. The two break-even calculations each change one assumption. Neither supplies evidence for the claim.
+    bid[&quot;Fictional customer bid&quot;]
+    demand[&quot;Total demand&lt;br/&gt;1,200,000 kWh&quot;]
+    covered[&quot;Documented&lt;br/&gt;900,000 kWh&quot;]
+    gap[&quot;Gap&lt;br/&gt;300,000 kWh&quot;]
+    costs[&quot;Break-even&lt;br/&gt;One change at a time&quot;]
+    price[&quot;At the same price&lt;br/&gt;Win chance 40% → 50%&quot;]
+    odds[&quot;At the same 40% chance&lt;br/&gt;US$4.50 more per unit&quot;]
+    bid --&gt; demand
+    demand --&gt; covered
+    demand --&gt; gap
+    bid --&gt; costs
+    costs --&gt; price
+    costs --&gt; odds
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef record fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    classDef openItem fill:#ffead4,stroke:#923f1c,color:#692704
+    class bid,demand,costs core
+    class covered,price,odds record
+    class gap openItem
+</code></pre>
+  </details>
+  <div class="turn"><a href="#supply">← Previous</a>
+    <a href="#delivery">Can every date be promised? →</a></div>
+</article><article id="delivery" data-state="1" aria-labelledby="title-delivery">
+  <div class="meta"><span class="tag">Experimental</span><span>12 / 17</span></div>
+  <h2 id="title-delivery" tabindex="-1">Can every date be promised?</h2>
+  <p class="caption">The public 2018 timeline supports different actions on different dates. These proposed actions are hypothetical. They do not describe company decisions.</p>
+  <figure>
+    <a class="enlarge" href="figures/delivery-en.svg?v=caf954c28f9c" target="_blank" rel="noopener" aria-label="Enlarge · Can every date be promised?">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/delivery-en-small.svg?v=6f23a8c6ee3c">
+        <img src="figures/delivery-en.svg?v=caf954c28f9c" alt="The public 2018 timeline supports different actions on different dates. These proposed actions are hypothetical. They do not describe company decisions." loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/delivery-en.svg?v=caf954c28f9c" target="_blank" rel="noopener">Wide SVG</a>
+      <a href="figures/delivery-en-small.svg?v=6f23a8c6ee3c" target="_blank" rel="noopener">Mobile SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/media/landing/README.md">Basis and limits</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>Edit the model in Mermaid</summary>
+    <p>Copy the diagram below into a Mermaid editor. The vector layouts are separately typeset for each screen size.</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/sources/delivery-en.mmd">Open source on GitHub</a>
+    <pre tabindex="0"><code>flowchart LR
+    accTitle: Can we promise every delivery date?
+    accDescr: A public replay of three hypothetical actions using TSMC’s 2018 disclosures. A lot review had support on all three dates. A provisional range had support from 5 August. Reconfirming every order needed more evidence throughout.
+    replay[&quot;TSMC · 2018 public replay&lt;br/&gt;Hypothetical actions&quot;]
+    lots[&quot;Request a lot review&quot;]
+    estimate[&quot;Draft a provisional range&quot;]
+    firm[&quot;Reconfirm every order&quot;]
+    l1[&quot;19 Jul&lt;br/&gt;Supported in scope&quot;]
+    l2[&quot;5 Aug&lt;br/&gt;Supported in scope&quot;]
+    l3[&quot;6 Aug&lt;br/&gt;Supported in scope&quot;]
+    e1[&quot;19 Jul&lt;br/&gt;More evidence needed&quot;]
+    e2[&quot;5 Aug&lt;br/&gt;Supported in scope&quot;]
+    e3[&quot;6 Aug&lt;br/&gt;Supported in scope&quot;]
+    f1[&quot;19 Jul&lt;br/&gt;More evidence needed&quot;]
+    f2[&quot;5 Aug&lt;br/&gt;More evidence needed&quot;]
+    f3[&quot;6 Aug&lt;br/&gt;More evidence needed&quot;]
+    replay --&gt; lots --&gt; l1 --&gt; l2 --&gt; l3
+    replay --&gt; estimate --&gt; e1 --&gt; e2 --&gt; e3
+    replay --&gt; firm --&gt; f1 --&gt; f2 --&gt; f3
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef supported fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    classDef openItem fill:#ffead4,stroke:#923f1c,color:#692704
+    classDef record fill:#f9f5e9,stroke:#9a8760,color:#173c3c
+    class replay core
+    class lots,estimate,firm record
+    class l1,l2,l3,e2,e3 supported
+    class e1,f1,f2,f3 openItem
+</code></pre>
+  </details>
+  <div class="turn"><a href="#bid">← Previous</a>
+    <a href="#electricity">Do power use and emissions move together? →</a></div>
+</article><article id="electricity" data-state="1" aria-labelledby="title-electricity">
+  <div class="meta"><span class="tag">Experimental</span><span>13 / 17</span></div>
+  <h2 id="title-electricity" tabindex="-1">Do power use and emissions move together?</h2>
+  <p class="caption">Compare changes within each reporting boundary. Power demand and market-based Scope 2 can move in different directions. The chart alone cannot explain why.</p>
+  <figure>
+    <a class="enlarge" href="figures/electricity-en.svg?v=30cc79323f9b" target="_blank" rel="noopener" aria-label="Enlarge · Do power use and emissions move together?">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/electricity-en-small.svg?v=cf9d2ec6978d">
+        <img src="figures/electricity-en.svg?v=30cc79323f9b" alt="Compare changes within each reporting boundary. Power demand and market-based Scope 2 can move in different directions. The chart alone cannot explain why." loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/electricity-en.svg?v=30cc79323f9b" target="_blank" rel="noopener">Wide SVG</a>
+      <a href="figures/electricity-en-small.svg?v=cf9d2ec6978d" target="_blank" rel="noopener">Mobile SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/media/landing/README.md">Basis and limits</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>Edit the model in Mermaid</summary>
+    <p>Copy the diagram below into a Mermaid editor. The vector layouts are separately typeset for each screen size.</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/sources/electricity-en.mmd">Open source on GitHub</a>
+    <pre tabindex="0"><code>flowchart TB
+    accTitle: Electricity and market-based Scope 2 changes
+    accDescr: From FY2024 to FY2025 electricity use rose for both the UMC parent and TSMC. Market-based Scope 2 emissions fell for the UMC parent and rose for TSMC.
+    period[&quot;FY2024 → FY2025&lt;br/&gt;Change by reporting entity&quot;]
+    umc[&quot;UMC parent&quot;]
+    tsmc[&quot;TSMC&quot;]
+    umcPower[&quot;Electricity&lt;br/&gt;+7.32%&quot;]
+    umcScope[&quot;Market-based Scope 2&lt;br/&gt;−4.03%&quot;]
+    tsmcPower[&quot;Electricity&lt;br/&gt;≈+12.60%&quot;]
+    tsmcScope[&quot;Market-based Scope 2&lt;br/&gt;+1.58%&quot;]
+    period --&gt; umc
+    umc --&gt; umcPower
+    umc --&gt; umcScope
+    period --&gt; tsmc
+    tsmc --&gt; tsmcPower
+    tsmc --&gt; tsmcScope
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef power fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    classDef emissions fill:#eef0ff,stroke:#4953a1,color:#293266
+    class period,umc,tsmc core
+    class umcPower,tsmcPower power
+    class umcScope,tsmcScope emissions
+</code></pre>
+  </details>
+  <div class="turn"><a href="#delivery">← Previous</a>
+    <a href="#philosophy">What is WSE trying to learn? →</a></div>
+</article><article id="philosophy" data-state="2" aria-labelledby="title-philosophy">
+  <div class="meta"><span class="tag">Research hypothesis</span><span>14 / 17</span></div>
+  <h2 id="title-philosophy" tabindex="-1">What is WSE trying to learn?</h2>
+  <p class="caption">Read upward from research to an engine, an open protocol and useful applications. Follow the return arrow. A failed application can expose a question worth studying.</p>
+  <figure>
+    <a class="enlarge" href="figures/philosophy-en.svg?v=8d049f873ac4" target="_blank" rel="noopener" aria-label="Enlarge · What is WSE trying to learn?">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/philosophy-en-small.svg?v=f54612053f8b">
+        <img src="figures/philosophy-en.svg?v=8d049f873ac4" alt="Read upward from research to an engine, an open protocol and useful applications. Follow the return arrow. A failed application can expose a question worth studying." loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/philosophy-en.svg?v=8d049f873ac4" target="_blank" rel="noopener">Wide SVG</a>
+      <a href="figures/philosophy-en-small.svg?v=f54612053f8b" target="_blank" rel="noopener">Mobile SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/JUDGMENT.md">Basis and limits</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>Edit the model in Mermaid</summary>
+    <p>Copy the diagram below into a Mermaid editor. The vector layouts are separately typeset for each screen size.</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/philosophy-en.mmd">Open source on GitHub</a>
+    <pre tabindex="0"><code>flowchart BT
+    A[&quot;Intellectual Research&lt;br/&gt;The nature of good judgment&quot;]
+    B[&quot;General-Purpose Decision Engine&lt;br/&gt;Formal reasoning, evidence and institutional intent&quot;]
+    C[&quot;Open Decision Protocol&lt;br/&gt;Interoperability between humans, agents and organizations&quot;]
+    D[&quot;Commercial Applications&lt;br/&gt;Treasury, acquisitions, governance and supply chains&quot;]
+
+    A --&gt; B
+    B --&gt; C
+    C --&gt; D
+    D --&gt;|Real-world discoveries| A
+</code></pre>
+  </details>
+  <div class="turn"><a href="#electricity">← Previous</a>
+    <a href="#stack">Where could WSE fit? →</a></div>
+</article><article id="stack" data-state="2" aria-labelledby="title-stack">
+  <div class="meta"><span class="tag">Research hypothesis</span><span>15 / 17</span></div>
+  <h2 id="title-stack" tabindex="-1">Where could WSE fit?</h2>
+  <p class="caption">Could independent systems exchange the same request and findings? Today’s treasury replay requires the matching evaluator build. Interoperability remains unproven.</p>
+  <figure>
+    <a class="enlarge" href="figures/stack-en.svg?v=87a4728ec824" target="_blank" rel="noopener" aria-label="Enlarge · Where could WSE fit?">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/stack-en-small.svg?v=61966ebf4c70">
+        <img src="figures/stack-en.svg?v=87a4728ec824" alt="Could independent systems exchange the same request and findings? Today’s treasury replay requires the matching evaluator build. Interoperability remains unproven." loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/stack-en.svg?v=87a4728ec824" target="_blank" rel="noopener">Wide SVG</a>
+      <a href="figures/stack-en-small.svg?v=61966ebf4c70" target="_blank" rel="noopener">Mobile SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/DECISION-ROUTING.md">Basis and limits</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>Edit the model in Mermaid</summary>
+    <p>Copy the diagram below into a Mermaid editor. The vector layouts are separately typeset for each screen size.</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/stack-en.mmd">Open source on GitHub</a>
+    <pre tabindex="0"><code>flowchart TB
+    accTitle: Where could WSE fit?
+    accDescr: A proposed open exchange could let independent systems share requests and findings. A person or AI agent proposes an action. The organization supplies goals and rules. WSE evaluates the evidence. An authorized person decides. A separate system carries out approved actions. Outcomes inform future proposals.
+    %% eyebrow: RESEARCH HYPOTHESIS
+    %% heading: Where could&lt;br/&gt;WSE fit?
+    %% question: Could independent systems&lt;br/&gt;read the same review?
+    actor[&quot;Person or AI agent&lt;br/&gt;Proposes an action&lt;br/&gt;with dated evidence.&quot;]
+    org[&quot;Organization&lt;br/&gt;Sets goals and&lt;br/&gt;binding rules.&quot;]
+    subgraph protocol[&quot;Open decision protocol&quot;]
+        request[&quot;Common request&lt;br/&gt;Action, policy and facts&quot;]
+        engine[&quot;WSE&lt;br/&gt;Checks requirements&lt;br/&gt;against the evidence.&quot;]
+        response[&quot;Common response&lt;br/&gt;Dated findings, gaps&lt;br/&gt;and the next step&quot;]
+        request --&gt; engine --&gt; response
+    end
+    person[&quot;Authorized person&lt;br/&gt;Approves, declines or&lt;br/&gt;asks for changes.&quot;]
+    system[&quot;External system&lt;br/&gt;Carries out the&lt;br/&gt;approved action.&quot;]
+    actor &amp; org --&gt; request
+    response --&gt; person
+    person --&gt;|If approved| system
+    system -. Outcomes inform the next proposal .-&gt; actor
+    classDef core fill:#0c3436,color:#ffffff,stroke:#0c3436
+    classDef choice fill:#ffead4,color:#923f1c,stroke:#c0764d
+    class engine core
+    class person choice
+    style protocol fill:#e3f3e9,stroke:#09685d,color:#0c3436,stroke-dasharray:5 4
+</code></pre>
+  </details>
+  <div class="turn"><a href="#philosophy">← Previous</a>
+    <a href="#reuse">One report, three questions →</a></div>
+</article><article id="reuse" data-state="2" aria-labelledby="title-reuse">
+  <div class="meta"><span class="tag">Research hypothesis</span><span>16 / 17</span></div>
+  <h2 id="title-reuse" tabindex="-1">One report, three questions</h2>
+  <p class="caption">The factory needs the lot, the buyer needs the revision and the auditor needs the period. Sharing evidence by permission would still require three separate judgments.</p>
+  <figure>
+    <a class="enlarge" href="figures/reuse-en.svg?v=4fcbfec8e982" target="_blank" rel="noopener" aria-label="Enlarge · One report, three questions">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/reuse-en-small.svg?v=997c242b32e1">
+        <img src="figures/reuse-en.svg?v=4fcbfec8e982" alt="The factory needs the lot, the buyer needs the revision and the auditor needs the period. Sharing evidence by permission would still require three separate judgments." loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/reuse-en.svg?v=4fcbfec8e982" target="_blank" rel="noopener">Wide SVG</a>
+      <a href="figures/reuse-en-small.svg?v=997c242b32e1" target="_blank" rel="noopener">Mobile SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/DECISION-ROUTING.md">Basis and limits</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>Edit the model in Mermaid</summary>
+    <p>Copy the diagram below into a Mermaid editor. The vector layouts are separately typeset for each screen size.</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/media/decision-flow/report-en.mmd">Open source on GitHub</a>
+    <pre tabindex="0"><code>---
+config:
+  flowchart:
+    nodeSpacing: 14
+    rankSpacing: 30
+    padding: 7
+---
+flowchart TB
+    accTitle: One report, three separate reviews
+    s[&quot;Supplier test report&lt;br/&gt;Shared by permission&quot;]
+    lot[&quot;Lot, site, revision and date&quot;]
+    f[&quot;Factory&lt;br/&gt;Was this lot tested?&quot;]
+    b[&quot;Buyer&lt;br/&gt;Correct revision?&quot;]
+    a[&quot;Auditor&lt;br/&gt;Within the period?&quot;]
+    s --&gt; lot
+    lot --&gt; f
+    lot --&gt; b
+    lot --&gt; a
+    classDef record fill:#f9f5e9,stroke:#9a8760,color:#173c3c
+    classDef core fill:#103b3b,stroke:#23726a,color:#ffffff,stroke-width:2px
+    class s,f,b,a record
+    class lot core
+</code></pre>
+  </details>
+  <div class="turn"><a href="#stack">← Previous</a>
+    <a href="#memory">What should a successor inherit? →</a></div>
+</article><article id="memory" data-state="2" aria-labelledby="title-memory">
+  <div class="meta"><span class="tag">Research hypothesis</span><span>17 / 17</span></div>
+  <h2 id="title-memory" tabindex="-1">What should a successor inherit?</h2>
+  <p class="caption">Keep the evidence and assumptions as they stood before the outcome. Compare the forecast with what happened and record what a successor should reconsider.</p>
+  <figure>
+    <a class="enlarge" href="figures/memory-en.svg?v=59d48e365b86" target="_blank" rel="noopener" aria-label="Enlarge · What should a successor inherit?">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/memory-en-small.svg?v=4d2e52b2a943">
+        <img src="figures/memory-en.svg?v=59d48e365b86" alt="Keep the evidence and assumptions as they stood before the outcome. Compare the forecast with what happened and record what a successor should reconsider." loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/memory-en.svg?v=59d48e365b86" target="_blank" rel="noopener">Wide SVG</a>
+      <a href="figures/memory-en-small.svg?v=4d2e52b2a943" target="_blank" rel="noopener">Mobile SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/JUDGMENT.md">Basis and limits</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>Edit the model in Mermaid</summary>
+    <p>Copy the diagram below into a Mermaid editor. The vector layouts are separately typeset for each screen size.</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/memory-en.mmd">Open source on GitHub</a>
+    <pre tabindex="0"><code>flowchart TB
+    accTitle: What should a successor inherit?
+    accDescr: A hypothesis about institutional memory. Preserve the proposal, the evidence available then and the reasons for the human decision. Compare outcomes with the original forecast. Reassess changed facts and authority in a new version.
+    %% eyebrow: RESEARCH HYPOTHESIS
+    %% heading: What should a&lt;br/&gt;successor inherit?
+    subgraph record[&quot;Keep the original record&quot;]
+        mandate[&quot;Proposal and mandate&lt;br/&gt;Version, goals and&lt;br/&gt;binding limits&quot;]
+        facts[&quot;Evidence at the cutoff&lt;br/&gt;Facts, assumptions&lt;br/&gt;and forecast&quot;]
+        decision[&quot;Who decided and why&lt;br/&gt;Authority, conditions&lt;br/&gt;and dissent&quot;]
+        mandate --&gt; facts --&gt; decision
+    end
+    outcome[&quot;Observed outcome&lt;br/&gt;How did it compare with&lt;br/&gt;the original forecast?&quot;]
+    review[&quot;The next review&lt;br/&gt;What changed?&lt;br/&gt;Which findings still hold?&lt;br/&gt;Who may act now?&quot;]
+    decision --&gt; outcome --&gt; review
+    review -. Start a new version .-&gt; mandate
+    classDef core fill:#0c3436,color:#ffffff,stroke:#0c3436
+    classDef change fill:#ffead4,color:#923f1c,stroke:#c0764d
+    class review core
+    class outcome change
+    style record fill:#fbf8ef,stroke:#9db7ad,color:#0c3436
+</code></pre>
+  </details>
+  <div class="turn"><a href="#reuse">← Previous</a>
+    <a href="#architecture">Who decides? →</a></div>
+</article></div>
+  </div>
+</main>
+<footer class="frame"><a href="../reviews/">Review a case</a><a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/README.md">GitHub</a></footer>
+</body></html>

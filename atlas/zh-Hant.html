@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>WSE 圖解導覽 · World Standards Engine</title>
+<link rel="stylesheet" href="atlas.css?v=c2c2ddf299df">
+<script defer src="atlas.js?v=c2c2ddf299df"></script>
+</head><body>
+<header><div class="frame top">
+  <a href="../reviews/zh-Hant.html" class="brand"><svg aria-hidden="true" width="36" height="30" viewBox="0 0 44 32"><path d="M3 4 13 27 22 14 31 27 41 4" stroke="currentColor" fill="none" stroke-width="5"/><path d="M22 14 31 27 41 4" stroke="#ffca77" fill="none" stroke-width="5"/></svg>
+  World Standards Engine</a>
+  <a lang="en" hreflang="en" href="index.html" id="language">English</a>
+</div></header>
+<main class="frame">
+  <div class="intro">
+    <h1>WSE 圖解導覽</h1>
+    <div class="jump">
+      <a href="#architecture">決策架構</a>
+      <a href="#mandates">限額實驗</a>
+      <a href="#philosophy">四個面向</a>
+    </div>
+  </div>
+  <div class="spread">
+    <nav aria-label="圖解索引"><h2>已實作</h2><a href="#architecture"><span>01</span> 誰來做決定？</a><a href="#review"><span>02</span> 接手者會收到什麼？</a><a href="#treasury"><span>03</span> 何時必須暫緩付款？</a><a href="#materials"><span>04</span> 哪些要求會往上游傳遞？</a><a href="#replies"><span>05</span> 同一份訂單，三種買方回覆</a><a href="#brief"><span>06</span> 通過項目多，還能被擋下嗎？</a><a href="#assurance"><span>07</span> 查證意見涵蓋這個廠區嗎？</a><a href="#tools"><span>08</span> 哪些判定改變了？</a><h2>實驗模型</h2><a href="#mandates"><span>09</span> 事實相同，限額不同</a><a href="#supply"><span>10</span> 一支手機能追溯多遠？</a><a href="#bid"><span>11</span> 投標值得多付這筆錢嗎？</a><a href="#delivery"><span>12</span> 每個交期都能承諾嗎？</a><a href="#electricity"><span>13</span> 用電與排放同步嗎？</a><h2>研究假說</h2><a href="#philosophy"><span>14</span> WSE 想研究什麼？</a><a href="#stack"><span>15</span> WSE 可以在哪裡協助決策？</a><a href="#reuse"><span>16</span> 一份報告，三個問題</a><a href="#memory"><span>17</span> 接手的人應該知道什麼？</a></nav>
+    <div class="chooser"><select aria-label="選擇圖解"><optgroup label="已實作"><option value="architecture">01　誰來做決定？</option><option value="review">02　接手者會收到什麼？</option><option value="treasury">03　何時必須暫緩付款？</option><option value="materials">04　哪些要求會往上游傳遞？</option><option value="replies">05　同一份訂單，三種買方回覆</option><option value="brief">06　通過項目多，還能被擋下嗎？</option><option value="assurance">07　查證意見涵蓋這個廠區嗎？</option><option value="tools">08　哪些判定改變了？</option></optgroup><optgroup label="實驗模型"><option value="mandates">09　事實相同，限額不同</option><option value="supply">10　一支手機能追溯多遠？</option><option value="bid">11　投標值得多付這筆錢嗎？</option><option value="delivery">12　每個交期都能承諾嗎？</option><option value="electricity">13　用電與排放同步嗎？</option></optgroup><optgroup label="研究假說"><option value="philosophy">14　WSE 想研究什麼？</option><option value="stack">15　WSE 可以在哪裡協助決策？</option><option value="reuse">16　一份報告，三個問題</option><option value="memory">17　接手的人應該知道什麼？</option></optgroup></select></div>
+    <div class="plates"><article id="architecture" data-state="0" aria-labelledby="title-architecture">
+  <div class="meta"><span class="tag">已實作</span><span>01 / 17</span></div>
+  <h2 id="title-architecture" tabindex="-1">誰來做決定？</h2>
+  <p class="caption">人或代理程式提出行動方案。WSE 依提供的規則與佐證進行查核。只有權責人員能核准，執行另由其他系統負責。</p>
+  <figure>
+    <a class="enlarge" href="figures/architecture-zh.svg?v=e09b22228cb2" target="_blank" rel="noopener" aria-label="放大 · 誰來做決定？">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/architecture-zh-small.svg?v=7756caa6a3b3">
+        <img src="figures/architecture-zh.svg?v=e09b22228cb2" alt="人或代理程式提出行動方案。WSE 依提供的規則與佐證進行查核。只有權責人員能核准，執行另由其他系統負責。" loading="eager">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/architecture-zh.svg?v=e09b22228cb2" target="_blank" rel="noopener">橫式 SVG</a>
+      <a href="figures/architecture-zh-small.svg?v=7756caa6a3b3" target="_blank" rel="noopener">直式 SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/ARCHITECTURE.md">依據與限制</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>以 Mermaid 編輯模型</summary>
+    <p>複製下方原始碼至 Mermaid 編輯器。向量圖依畫面大小分別排版。</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/architecture-zh.mmd">到 GitHub 查看原始碼</a>
+    <pre tabindex="0"><code>flowchart TB
+    accTitle: WSE 如何審查提案
+    accDescr: 人或 AI 代理提出方案。WSE 在本機核對適用要求、有日期的佐證及組織的目標與限制。摘要與 JSON 分列當時的判定及目前的下一步。條件或佐證有變時可重新送審。提案送交權責人員後，由其決定是否核准。執行需另行授權，並在 WSE 之外辦理。
+    subgraph review[&quot;本機審查&quot;]
+        proposal[&quot;提案&lt;br/&gt;人或 AI 代理&lt;br/&gt;提出行動方案&quot;]
+        engine[&quot;WSE 核對&lt;br/&gt;適用要求&lt;br/&gt;有日期的佐證&lt;br/&gt;組織的目標與限制&quot;]
+        brief[&quot;摘要與 JSON&lt;br/&gt;當時的判定&lt;br/&gt;目前的下一步&quot;]
+        proposal --&gt; engine
+        engine --&gt; brief
+        brief -. 條件或佐證有變時，重新送審 .-&gt; proposal
+    end
+    subgraph outside[&quot;WSE 之外&quot;]
+        human[&quot;人工決策&lt;br/&gt;權責人員決定&lt;br/&gt;核准、修改或否決&quot;]
+        action[&quot;執行&lt;br/&gt;由另一套系統&lt;br/&gt;執行核准的行動&quot;]
+        human --&gt;|另獲授權後| action
+    end
+    brief --&gt;|送交決策時| human
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef record fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    classDef decision fill:#ffead4,stroke:#923f1c,color:#692704
+    class engine core
+    class proposal,brief record
+    class human,action decision
+</code></pre>
+  </details>
+  <div class="turn"><a href="#memory">← 上一張</a>
+    <a href="#review">接手者會收到什麼？ →</a></div>
+</article><article id="review" data-state="0" aria-labelledby="title-review">
+  <div class="meta"><span class="tag">已實作</span><span>02 / 17</span></div>
+  <h2 id="title-review" tabindex="-1">接手者會收到什麼？</h2>
+  <p class="caption">同一份評估同時產出摘要與結構化結果。事實有變時，保留原紀錄並另行送審。</p>
+  <figure>
+    <a class="enlarge" href="figures/review-zh.svg?v=0de4132e08ee" target="_blank" rel="noopener" aria-label="放大 · 接手者會收到什麼？">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/review-zh-small.svg?v=19b0c368bc99">
+        <img src="figures/review-zh.svg?v=0de4132e08ee" alt="同一份評估同時產出摘要與結構化結果。事實有變時，保留原紀錄並另行送審。" loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/review-zh.svg?v=0de4132e08ee" target="_blank" rel="noopener">橫式 SVG</a>
+      <a href="figures/review-zh-small.svg?v=19b0c368bc99" target="_blank" rel="noopener">直式 SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/ROUTE.md">依據與限制</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>以 Mermaid 編輯模型</summary>
+    <p>複製下方原始碼至 Mermaid 編輯器。向量圖依畫面大小分別排版。</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/media/decision-flow/review-zh.mmd">到 GitHub 查看原始碼</a>
+    <pre tabindex="0"><code>---
+config:
+  flowchart:
+    nodeSpacing: 14
+    rankSpacing: 30
+    padding: 7
+---
+flowchart TB
+    accTitle: WSE 如何協助決策
+    p[&quot;人或 AI 代理&lt;br/&gt;提出方案&quot;]
+    r[&quot;審查人員&lt;br/&gt;適用要求與佐證&quot;]
+    w[&quot;World Standards Engine&lt;br/&gt;核對提案與佐證&quot;]
+    b[&quot;決策摘要與 JSON&lt;br/&gt;哪些有依據？還缺什麼？&quot;]
+    d[&quot;有權決策的人&lt;br/&gt;核准、退回修改或否決&quot;]
+    x[&quot;外部系統&lt;br/&gt;依授權執行&quot;]
+    p --&gt; w
+    r --&gt; w
+    w --&gt; b --&gt; d
+    d --&gt;|取得授權後| x
+    x -. 新佐證 .-&gt; w
+    classDef record fill:#f9f5e9,stroke:#9a8760,color:#173c3c
+    classDef core fill:#103b3b,stroke:#23726a,color:#ffffff,stroke-width:2px
+    classDef choice fill:#ffebd2,stroke:#b4542c,color:#63270e
+    class p,r,b,x record
+    class w core
+    class d choice
+</code></pre>
+  </details>
+  <div class="turn"><a href="#architecture">← 上一張</a>
+    <a href="#treasury">何時必須暫緩付款？ →</a></div>
+</article><article id="treasury" data-state="0" aria-labelledby="title-treasury">
+  <div class="meta"><span class="tag">已實作</span><span>03 / 17</span></div>
+  <h2 id="title-treasury" tabindex="-1">何時必須暫緩付款？</h2>
+  <p class="caption">這筆模擬預付款超過買方上限一萬美元。日後即使需要重審，當時的暫緩原因仍會保留。</p>
+  <figure>
+    <a class="enlarge" href="figures/treasury-zh.svg?v=a8a330910f96" target="_blank" rel="noopener" aria-label="放大 · 何時必須暫緩付款？">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/treasury-zh-small.svg?v=583f45e54ab9">
+        <img src="figures/treasury-zh.svg?v=a8a330910f96" alt="這筆模擬預付款超過買方上限一萬美元。日後即使需要重審，當時的暫緩原因仍會保留。" loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/treasury-zh.svg?v=a8a330910f96" target="_blank" rel="noopener">橫式 SVG</a>
+      <a href="figures/treasury-zh-small.svg?v=583f45e54ab9" target="_blank" rel="noopener">直式 SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/TREASURY.md">依據與限制</a>
+      <a class="try" href="../treasury/zh-Hant.html">比較預付款案例</a>
+    </figcaption>
+  </figure>
+  <details><summary>以 Mermaid 編輯模型</summary>
+    <p>複製下方原始碼至 Mermaid 編輯器。向量圖依畫面大小分別排版。</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/media/treasury-flow/review-zh.mmd">到 GitHub 查看原始碼</a>
+    <pre tabindex="0"><code>---
+config:
+  flowchart:
+    nodeSpacing: 18
+    rankSpacing: 28
+    padding: 9
+---
+flowchart TB
+    accTitle: WSE 如何審查供應商預付款
+    accDescr: 人或 AI 代理提議於 12 月 18 日付款。審查人員確認審查流程、適用要求、買方限額及佐證日期。WSE 核對提案。截至 2026 年 12 月 16 日，模擬預付款總額已超過 10 萬美元的上限，超額 1 萬美元，須暫緩提案。摘要與 JSON 分列截止日的查核結果及目前該做的事。只有獲授權的人能決定。保留各次紀錄，有變更時重新送審。
+    proposal[&quot;人或 AI 代理&lt;br/&gt;提議於 12 月 18 日付款&quot;]
+    workflow[&quot;確認審查流程&lt;br/&gt;供應商預付款 · 模擬案例&quot;]
+    terms[&quot;當時適用的要求&lt;br/&gt;標準、法規&lt;br/&gt;與合約條款&quot;]
+    mandate[&quot;買方目標與限額&lt;br/&gt;確保供料&lt;br/&gt;總額上限 10 萬美元&quot;]
+    evidence[&quot;佐證與日期&lt;br/&gt;收款人、帳戶&lt;br/&gt;及合約紀錄&quot;]
+    review[&quot;WSE 審查&lt;br/&gt;核對範圍與日期&lt;br/&gt;找出阻礙與待查事項&lt;br/&gt;重新評估替代方案&quot;]
+    findings[&quot;一份摘要與 JSON&lt;br/&gt;2026 年 12 月 16 日的結果&lt;br/&gt;總額 11 萬美元&lt;br/&gt;超出上限 1 萬美元&quot;]
+    handoff[&quot;目前該怎麼做？&lt;br/&gt;以最先符合者為準&lt;br/&gt;結果已非最新 → 重新審查&lt;br/&gt;有明確阻礙 → 暫緩提案&lt;br/&gt;仍有疑問 → 補查佐證&lt;br/&gt;其餘情況 → 送交人工審查&quot;]
+    history[&quot;保留各次審查紀錄&lt;br/&gt;有變更時重新送審&quot;]
+    authority[&quot;由獲授權的人決定&lt;br/&gt;WSE 無法撥款&quot;]
+    proposal --&gt; workflow
+    workflow --&gt; terms &amp; mandate &amp; evidence
+    terms &amp; mandate &amp; evidence --&gt; review
+    review --&gt; findings
+    findings --&gt; handoff
+    findings --&gt; history
+    handoff --&gt;|送審後| authority
+    history -.-&gt; proposal
+    classDef input fill:#fffdf7,stroke:#668c81,color:#0c3436
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffdf7,stroke-width:2px
+    classDef output fill:#e0f2e8,stroke:#448471,color:#0c3436
+    classDef human fill:#ffebd2,stroke:#b4542c,color:#63270e
+    class proposal,workflow,terms,mandate,evidence,history input
+    class review core
+    class findings,handoff output
+    class authority human
+</code></pre>
+  </details>
+  <div class="turn"><a href="#review">← 上一張</a>
+    <a href="#materials">哪些要求會往上游傳遞？ →</a></div>
+</article><article id="materials" data-state="0" aria-labelledby="title-materials">
+  <div class="meta"><span class="tag">已實作</span><span>04 / 17</span></div>
+  <h2 id="title-materials" tabindex="-1">哪些要求會往上游傳遞？</h2>
+  <p class="caption">貨物流向下游，買方的合約要求可能往上游傳遞。即使通過工廠測試，仍要另查買方是否同意換料。</p>
+  <figure>
+    <a class="enlarge" href="figures/materials-zh.svg?v=875974a6044f" target="_blank" rel="noopener" aria-label="放大 · 哪些要求會往上游傳遞？">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/materials-zh-small.svg?v=d4f07cf54abd">
+        <img src="figures/materials-zh.svg?v=875974a6044f" alt="貨物流向下游，買方的合約要求可能往上游傳遞。即使通過工廠測試，仍要另查買方是否同意換料。" loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/materials-zh.svg?v=875974a6044f" target="_blank" rel="noopener">橫式 SVG</a>
+      <a href="figures/materials-zh-small.svg?v=d4f07cf54abd" target="_blank" rel="noopener">直式 SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/CHAIN.md">依據與限制</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>以 Mermaid 編輯模型</summary>
+    <p>複製下方原始碼至 Mermaid 編輯器。向量圖依畫面大小分別排版。</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/sources/materials-zh.mmd">到 GitHub 查看原始碼</a>
+    <pre tabindex="0"><code>flowchart TB
+    accTitle: 工廠能改用 A2 嗎？
+    accDescr: 貨物與佐證紀錄送往下游。合約可將買方要求傳到上游。製造商須確認買方同意書是否涵蓋擬議的變更。
+    mine[&quot;礦場&lt;br/&gt;原料產地紀錄&quot;]
+    refiner[&quot;精煉廠&lt;br/&gt;批次證明&quot;]
+    factory[&quot;製造商&lt;br/&gt;製程版本&quot;]
+    carrier[&quot;承運商&lt;br/&gt;提單&quot;]
+    buyer[&quot;客戶&lt;br/&gt;買方同意書&quot;]
+    scope[&quot;買方原有的同意書&lt;br/&gt;也涵蓋 A2 嗎？&quot;]
+    mine --&gt;|貨物與佐證紀錄| refiner --&gt; factory --&gt; carrier --&gt; buyer
+    buyer -. 合約可將買方要求傳到上游 .-&gt; mine
+    buyer --&gt; scope
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef record fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    classDef question fill:#ffead4,stroke:#923f1c,color:#692704
+    class factory core
+    class mine,refiner,carrier,buyer record
+    class scope question
+</code></pre>
+  </details>
+  <div class="turn"><a href="#treasury">← 上一張</a>
+    <a href="#replies">同一份訂單，三種買方回覆 →</a></div>
+</article><article id="replies" data-state="0" aria-labelledby="title-replies">
+  <div class="meta"><span class="tag">已實作</span><span>05 / 17</span></div>
+  <h2 id="title-replies" tabindex="-1">同一份訂單，三種買方回覆</h2>
+  <p class="caption">原核准、明確拒絕與書面同意會導向不同處置。即使有書面同意，仍須交由權責人員審查。</p>
+  <figure>
+    <a class="enlarge" href="figures/replies-zh.svg?v=2b707753dee5" target="_blank" rel="noopener" aria-label="放大 · 同一份訂單，三種買方回覆">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/replies-zh-small.svg?v=17694cc081ff">
+        <img src="figures/replies-zh.svg?v=2b707753dee5" alt="原核准、明確拒絕與書面同意會導向不同處置。即使有書面同意，仍須交由權責人員審查。" loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/replies-zh.svg?v=2b707753dee5" target="_blank" rel="noopener">橫式 SVG</a>
+      <a href="figures/replies-zh-small.svg?v=17694cc081ff" target="_blank" rel="noopener">直式 SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/DECISION-RECORD.md">依據與限制</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>以 Mermaid 編輯模型</summary>
+    <p>複製下方原始碼至 Mermaid 編輯器。向量圖依畫面大小分別排版。</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/sources/replies-zh.mmd">到 GitHub 查看原始碼</a>
+    <pre tabindex="0"><code>flowchart TB
+    accTitle: 同一張訂單，三種回覆
+    accDescr: 這張模擬訂單的 A2 已通過測試。僅核准 A1 時須補件，拒絕 A2 時須暫緩，書面同意 A2 時可送審。三種結果都不授權執行。
+    change[&quot;包裝黏著劑 A1 → A2&lt;br/&gt;測試通過&quot;]
+    prior[&quot;僅 A1 獲准&quot;]
+    refusal[&quot;買方拒絕 A2&quot;]
+    consent[&quot;買方書面同意 A2&quot;]
+    seek[&quot;open · seek-evidence&lt;br/&gt;索取 A2 書面同意。&quot;]
+    hold[&quot;no · hold-proposal&lt;br/&gt;暫緩換料，沿用 A1。&quot;]
+    refer[&quot;yes · human-review&lt;br/&gt;僅可送交人工審查。&quot;]
+    authority[&quot;由人決定是否核准。&lt;br/&gt;permissions.execute = false&quot;]
+    change --&gt; prior --&gt; seek --&gt; authority
+    change --&gt; refusal --&gt; hold --&gt; authority
+    change --&gt; consent --&gt; refer --&gt; authority
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef openItem fill:#ffead4,stroke:#923f1c,color:#692704
+    classDef blocked fill:#ffdfd9,stroke:#a33d2e,color:#79261c
+    classDef supported fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    class change,authority core
+    class prior,seek openItem
+    class refusal,hold blocked
+    class consent,refer supported
+</code></pre>
+  </details>
+  <div class="turn"><a href="#materials">← 上一張</a>
+    <a href="#brief">通過項目多，還能被擋下嗎？ →</a></div>
+</article><article id="brief" data-state="0" aria-labelledby="title-brief">
+  <div class="meta"><span class="tag">已實作</span><span>06 / 17</span></div>
+  <h2 id="title-brief" tabindex="-1">通過項目多，還能被擋下嗎？</h2>
+  <p class="caption">十五項查核有佐證，仍可能漏掉決定性問題。更改訂單前，先取得針對這次替代材料的同意。</p>
+  <figure>
+    <a class="enlarge" href="figures/brief-zh.svg?v=d9dc46bf13d2" target="_blank" rel="noopener" aria-label="放大 · 通過項目多，還能被擋下嗎？">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/brief-zh-small.svg?v=bfe788a71fb7">
+        <img src="figures/brief-zh.svg?v=d9dc46bf13d2" alt="十五項查核有佐證，仍可能漏掉決定性問題。更改訂單前，先取得針對這次替代材料的同意。" loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/brief-zh.svg?v=d9dc46bf13d2" target="_blank" rel="noopener">橫式 SVG</a>
+      <a href="figures/brief-zh-small.svg?v=bfe788a71fb7" target="_blank" rel="noopener">直式 SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/EXECUTIVE.md">依據與限制</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>以 Mermaid 編輯模型</summary>
+    <p>複製下方原始碼至 Mermaid 編輯器。向量圖依畫面大小分別排版。</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/sources/brief-zh.mmd">到 GitHub 查看原始碼</a>
+    <pre tabindex="0"><code>flowchart TB
+    accTitle: 包裝黏著劑可以換嗎？
+    accDescr: 模擬訂單中每個適用項目只計一次。只有 A1 核准書和買方拒絕 A2 這兩種情況，都是 16 項中 15 項有依據。取得 A2 書面同意後才可送審。投產仍須另行核准。
+    current[&quot;A2 已通過測試。&lt;br/&gt;原同意書只涵蓋 A1。&quot;]
+    question[&quot;可以送交人工審查嗎？&lt;br/&gt;待確認 · 15/16 項有依據&quot;]
+    ask[&quot;先沿用 A1，請買方&lt;br/&gt;書面同意改用 A2。&quot;]
+    decline[&quot;買方拒絕改用 A2&lt;br/&gt;否 · 15/16 項有依據&quot;]
+    consent[&quot;買方書面同意改用 A2&lt;br/&gt;是 · 16/16 項有依據&quot;]
+    approval[&quot;投產仍須另行核准。&quot;]
+    current --&gt; question --&gt; ask
+    ask --&gt; decline
+    ask --&gt; consent --&gt; approval
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef openItem fill:#ffead4,stroke:#923f1c,color:#692704
+    classDef blocked fill:#ffdfd9,stroke:#a33d2e,color:#79261c
+    classDef supported fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    class current,ask,approval core
+    class question openItem
+    class decline blocked
+    class consent supported
+</code></pre>
+  </details>
+  <div class="turn"><a href="#replies">← 上一張</a>
+    <a href="#assurance">查證意見涵蓋這個廠區嗎？ →</a></div>
+</article><article id="assurance" data-state="0" aria-labelledby="title-assurance">
+  <div class="meta"><span class="tag">已實作</span><span>07 / 17</span></div>
+  <h2 id="title-assurance" tabindex="-1">查證意見涵蓋這個廠區嗎？</h2>
+  <p class="caption">用假設的變動測試公開排放查證意見。即使廠區與期間相符，使用者能否據此判斷仍須另查。</p>
+  <figure>
+    <a class="enlarge" href="figures/assurance-zh.svg?v=3996c3b2cb20" target="_blank" rel="noopener" aria-label="放大 · 查證意見涵蓋這個廠區嗎？">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/assurance-zh-small.svg?v=a9fadd7d8caf">
+        <img src="figures/assurance-zh.svg?v=3996c3b2cb20" alt="用假設的變動測試公開排放查證意見。即使廠區與期間相符，使用者能否據此判斷仍須另查。" loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/assurance-zh.svg?v=3996c3b2cb20" target="_blank" rel="noopener">橫式 SVG</a>
+      <a href="figures/assurance-zh-small.svg?v=a9fadd7d8caf" target="_blank" rel="noopener">直式 SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/SCOPE.md">依據與限制</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>以 Mermaid 編輯模型</summary>
+    <p>複製下方原始碼至 Mermaid 編輯器。向量圖依畫面大小分別排版。</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/sources/assurance-zh.mmd">到 GitHub 查看原始碼</a>
+    <pre tabindex="0"><code>flowchart TB
+    accTitle: DNV 查證意見書涵蓋這項範疇一排放主張嗎？
+    accDescr: 將台積電 2025 年度範疇一排放主張與 DNV 查證意見書附錄 A 比對。假設增列一處場址會造成範圍不符。改回附錄 A 後技術條件吻合。最後模擬撤回意見書。信賴權限仍待釐清。
+    claim[&quot;台積電 · 2025 年度 · 範疇一&lt;br/&gt;2,196,516 tCO₂e&quot;]
+    opinion[&quot;DNV 查證意見書&lt;br/&gt;附錄 A&quot;]
+    extra[&quot;01 · 假設增列一處場址&quot;]
+    annex[&quot;02 · 改回附錄 A 範圍&quot;]
+    simulate[&quot;03 · 模擬撤回意見書&quot;]
+    mismatch[&quot;場址範圍不符&quot;]
+    fit[&quot;技術條件吻合&quot;]
+    withdrawn[&quot;模擬結果為已撤回&quot;]
+    rights[&quot;信賴權限待釐清&lt;br/&gt;使用前先確認權限。&quot;]
+    claim --&gt;|比對| opinion
+    opinion --&gt; extra --&gt; mismatch --&gt; rights
+    opinion --&gt; annex --&gt; fit --&gt; rights
+    opinion --&gt; simulate --&gt; withdrawn --&gt; rights
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef record fill:#f9f5e9,stroke:#9a8760,color:#173c3c
+    classDef supported fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    classDef openItem fill:#ffead4,stroke:#923f1c,color:#692704
+    classDef blocked fill:#ffdfd9,stroke:#a33d2e,color:#79261c
+    class claim,opinion core
+    class extra,annex,simulate record
+    class fit supported
+    class mismatch,withdrawn blocked
+    class rights openItem
+</code></pre>
+  </details>
+  <div class="turn"><a href="#brief">← 上一張</a>
+    <a href="#tools">哪些判定改變了？ →</a></div>
+</article><article id="tools" data-state="0" aria-labelledby="title-tools">
+  <div class="meta"><span class="tag">已實作</span><span>08 / 17</span></div>
+  <h2 id="title-tools" tabindex="-1">哪些判定改變了？</h2>
+  <p class="caption">新佐證讓六項設備示例中的四項判定改變。其他軟體版本的測試通過，仍無法證明目前版本符合要求。</p>
+  <figure>
+    <a class="enlarge" href="figures/tools-zh.svg?v=29288fb86543" target="_blank" rel="noopener" aria-label="放大 · 哪些判定改變了？">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/tools-zh-small.svg?v=f58b2589d3a4">
+        <img src="figures/tools-zh.svg?v=29288fb86543" alt="新佐證讓六項設備示例中的四項判定改變。其他軟體版本的測試通過，仍無法證明目前版本符合要求。" loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/tools-zh.svg?v=29288fb86543" target="_blank" rel="noopener">橫式 SVG</a>
+      <a href="figures/tools-zh-small.svg?v=f58b2589d3a4" target="_blank" rel="noopener">直式 SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/DECISION.md">依據與限制</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>以 Mermaid 編輯模型</summary>
+    <p>複製下方原始碼至 Mermaid 編輯器。向量圖依畫面大小分別排版。</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/sources/tools-zh.mmd">到 GitHub 查看原始碼</a>
+    <pre tabindex="0"><code>flowchart LR
+    accTitle: 六台設備，四項判斷改變。
+    accDescr: 模擬生產設備審查比較週三與週五的判定。佐證 R42、R62、R67 與 R37 說明四項變更。「可送審」仍須由負責人決定。
+    sample[&quot;六台生產設備&lt;br/&gt;週三 → 週五&lt;br/&gt;可送審仍需由人決定&quot;]
+    probe[&quot;ProbeLog-3&lt;br/&gt;週三 · 可送審&quot;]
+    tray[&quot;TrayCount-16&lt;br/&gt;週三 · 可送審&quot;]
+    wafer[&quot;WaferMap-21&lt;br/&gt;週三 · 待釐清&quot;]
+    bin[&quot;BinSort-7&lt;br/&gt;週三 · 未通過&quot;]
+    isolation[&quot;R42 · 隔離測試未通過&quot;]
+    build[&quot;R62 · 復原測試的版本不符&quot;]
+    recovery[&quot;R67 · 完整性與復原皆已確認&quot;]
+    integrity[&quot;R37 · 完整性通過&lt;br/&gt;隔離測試仍待確認&quot;]
+    failed[&quot;週五 · 未通過&quot;]
+    pending[&quot;週五 · 待釐清&quot;]
+    ready[&quot;週五 · 可送審&quot;]
+    unknown[&quot;週五 · 待釐清&quot;]
+    others[&quot;其餘兩台設備&lt;br/&gt;結論維持不變。&quot;]
+    sample --&gt; probe --&gt; isolation --&gt; failed
+    sample --&gt; tray --&gt; build --&gt; pending
+    sample --&gt; wafer --&gt; recovery --&gt; ready
+    sample --&gt; bin --&gt; integrity --&gt; unknown
+    sample --&gt; others
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef supported fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    classDef openItem fill:#ffead4,stroke:#923f1c,color:#692704
+    classDef blocked fill:#ffdfd9,stroke:#a33d2e,color:#79261c
+    classDef record fill:#f9f5e9,stroke:#9a8760,color:#173c3c
+    class sample core
+    class probe,tray,ready supported
+    class wafer,pending,unknown openItem
+    class bin,failed blocked
+    class isolation,build,recovery,integrity,others record
+</code></pre>
+  </details>
+  <div class="turn"><a href="#assurance">← 上一張</a>
+    <a href="#mandates">事實相同，限額不同 →</a></div>
+</article><article id="mandates" data-state="1" aria-labelledby="title-mandates">
+  <div class="meta"><span class="tag">實驗模型</span><span>09 / 17</span></div>
+  <h2 id="title-mandates" tabindex="-1">事實相同，限額不同</h2>
+  <p class="caption">兩套董事會限額讓六份模擬檔案的判斷依據都改變，其中四份的下一步也不同。這項測試無法決定哪套限額更好。</p>
+  <figure>
+    <a class="enlarge" href="figures/mandates-zh.svg?v=444ae233dd64" target="_blank" rel="noopener" aria-label="放大 · 事實相同，限額不同">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/mandates-zh-small.svg?v=906d6ad36fb5">
+        <img src="figures/mandates-zh.svg?v=444ae233dd64" alt="兩套董事會限額讓六份模擬檔案的判斷依據都改變，其中四份的下一步也不同。這項測試無法決定哪套限額更好。" loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/mandates-zh.svg?v=444ae233dd64" target="_blank" rel="noopener">橫式 SVG</a>
+      <a href="figures/mandates-zh-small.svg?v=906d6ad36fb5" target="_blank" rel="noopener">直式 SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/research/treasury/mandates/README.md">依據與限制</a>
+      <a class="try" href="../treasury/zh-Hant.html">比較預付款案例</a>
+    </figcaption>
+  </figure>
+  <details><summary>以 Mermaid 編輯模型</summary>
+    <p>複製下方原始碼至 Mermaid 編輯器。向量圖依畫面大小分別排版。</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/mandates-zh.mmd">到 GitHub 查看原始碼</a>
+    <pre tabindex="0"><code>flowchart TB
+    accTitle: 預付 25,000 美元
+    accDescr: 同一名虛構買方，兩套董事會授權條件 · 事實 · 壓力情境下 30 天後的現金 $60,000 · 供貨占比 55% · 演練中的供貨缺口 2 天 · 均衡 · 壓力情境下 30 天後的現金 ≥ $30,000 · 供貨占比 ≤ 60% · 演練中的供貨缺口 ≤ 2 天 · 送交審查 · 審慎 · 壓力情境下 30 天後的現金 ≥ $60,000 · 供貨占比 ≤ 45% · 演練中的供貨缺口 ≤ 1 天 · 暫緩 · 比對全部六個情境 · 4/6 下一步改變 · 6/6 增加暫緩理由 · 兩種處置均未授權付款。
+    facts[&quot;預付 25,000 美元&lt;br/&gt;同一名虛構買方，兩套董事會授權條件&lt;br/&gt;壓力情境下 30 天後的現金 $60,000&lt;br/&gt;供貨占比 55%&lt;br/&gt;演練中的供貨缺口 2 天&quot;]
+    balanced[&quot;均衡&lt;br/&gt;壓力情境下 30 天後的現金 ≥ $30,000&lt;br/&gt;供貨占比 ≤ 60%&lt;br/&gt;演練中的供貨缺口 ≤ 2 天&quot;]
+    guarded[&quot;審慎&lt;br/&gt;壓力情境下 30 天後的現金 ≥ $60,000&lt;br/&gt;供貨占比 ≤ 45%&lt;br/&gt;演練中的供貨缺口 ≤ 1 天&quot;]
+    refer[&quot;送交審查&quot;]
+    hold[&quot;暫緩&quot;]
+    authority[&quot;兩種處置均未授權付款。&lt;br/&gt;比對全部六個情境&lt;br/&gt;4/6 下一步改變&lt;br/&gt;6/6 增加暫緩理由&quot;]
+    facts --&gt; balanced --&gt; refer --&gt; authority
+    facts --&gt; guarded --&gt; hold --&gt; authority
+    style facts fill:#0c3436,stroke:#09685d,color:#fffefa
+    style refer fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    style hold fill:#ffead4,stroke:#8c3816,color:#8c3816
+</code></pre>
+  </details>
+  <div class="turn"><a href="#tools">← 上一張</a>
+    <a href="#supply">一支手機能追溯多遠？ →</a></div>
+</article><article id="supply" data-state="1" aria-labelledby="title-supply">
+  <div class="meta"><span class="tag">實驗模型</span><span>10 / 17</span></div>
+  <h2 id="title-supply" tabindex="-1">一支手機能追溯多遠？</h2>
+  <p class="caption">從開採到回收，每次移轉都要核對來源與保管紀錄。這條供應鏈僅供說明，未指涉特定供應商。</p>
+  <figure>
+    <a class="enlarge" href="figures/supply-zh.svg?v=d4f6da22b56a" target="_blank" rel="noopener" aria-label="放大 · 一支手機能追溯多遠？">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/supply-zh-small.svg?v=ec3fb7e47b74">
+        <img src="figures/supply-zh.svg?v=d4f6da22b56a" alt="從開採到回收，每次移轉都要核對來源與保管紀錄。這條供應鏈僅供說明，未指涉特定供應商。" loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/supply-zh.svg?v=d4f6da22b56a" target="_blank" rel="noopener">橫式 SVG</a>
+      <a href="figures/supply-zh-small.svg?v=ec3fb7e47b74" target="_blank" rel="noopener">直式 SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/CHAIN.md">依據與限制</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>以 Mermaid 編輯模型</summary>
+    <p>複製下方原始碼至 Mermaid 編輯器。向量圖依畫面大小分別排版。</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/sources/supply-zh.mmd">到 GitHub 查看原始碼</a>
+    <pre tabindex="0"><code>flowchart TB
+    accTitle: 一支手機的旅程
+    accDescr: 本示意圖從原料、精煉、零組件、組裝、運輸、零售、使用一路追到回收。回收材料可再次成為原料。
+    materials[&quot;01 · 原料&quot;]
+    refining[&quot;02 · 精煉&quot;]
+    parts[&quot;03 · 零組件&quot;]
+    assembly[&quot;04 · 組裝&quot;]
+    freight[&quot;05 · 運輸&quot;]
+    retail[&quot;06 · 零售&quot;]
+    use[&quot;07 · 使用&quot;]
+    recovery[&quot;08 · 回收&quot;]
+    materials --&gt; refining --&gt; parts --&gt; assembly
+    assembly --&gt; freight --&gt; retail --&gt; use --&gt; recovery
+    recovery -. 回收材料可再次成為原料 .-&gt; materials
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef stage fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    class assembly core
+    class materials,refining,parts,freight,retail,use,recovery stage
+</code></pre>
+  </details>
+  <div class="turn"><a href="#mandates">← 上一張</a>
+    <a href="#bid">投標值得多付這筆錢嗎？ →</a></div>
+</article><article id="bid" data-state="1" aria-labelledby="title-bid">
+  <div class="meta"><span class="tag">實驗模型</span><span>11 / 17</span></div>
+  <h2 id="title-bid" tabindex="-1">投標值得多付這筆錢嗎？</h2>
+  <p class="caption">分開看電力佐證缺口與補足缺口的成本。損益兩平點說明哪些條件必須改變，投標才划算。</p>
+  <figure>
+    <a class="enlarge" href="figures/bid-zh.svg?v=da9caaed017b" target="_blank" rel="noopener" aria-label="放大 · 投標值得多付這筆錢嗎？">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/bid-zh-small.svg?v=4adc9c29c750">
+        <img src="figures/bid-zh.svg?v=da9caaed017b" alt="分開看電力佐證缺口與補足缺口的成本。損益兩平點說明哪些條件必須改變，投標才划算。" loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/bid-zh.svg?v=da9caaed017b" target="_blank" rel="noopener">橫式 SVG</a>
+      <a href="figures/bid-zh-small.svg?v=4adc9c29c750" target="_blank" rel="noopener">直式 SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/DECISION.md">依據與限制</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>以 Mermaid 編輯模型</summary>
+    <p>複製下方原始碼至 Mermaid 編輯器。向量圖依畫面大小分別排版。</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/sources/bid-zh.mmd">到 GitHub 查看原始碼</a>
+    <pre tabindex="0"><code>flowchart TB
+    accTitle: 這項承諾有多少佐證？
+    accDescr: 這筆模擬報價的再生電力佐證仍缺 300,000 kWh。兩種損益平衡試算各只變更一項假設，都無法補足用電佐證。
+    bid[&quot;客戶報價模擬試算&quot;]
+    demand[&quot;用電需求&lt;br/&gt;1,200,000 kWh&quot;]
+    covered[&quot;有佐證&lt;br/&gt;900,000 kWh&quot;]
+    gap[&quot;缺口&lt;br/&gt;300,000 kWh&quot;]
+    costs[&quot;損益平衡&lt;br/&gt;分別試算兩種情境&quot;]
+    price[&quot;原價不變&lt;br/&gt;接單機率 40% → 50%&quot;]
+    odds[&quot;維持 40% 接單機率&lt;br/&gt;每件加價 4.50 美元&quot;]
+    bid --&gt; demand
+    demand --&gt; covered
+    demand --&gt; gap
+    bid --&gt; costs
+    costs --&gt; price
+    costs --&gt; odds
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef record fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    classDef openItem fill:#ffead4,stroke:#923f1c,color:#692704
+    class bid,demand,costs core
+    class covered,price,odds record
+    class gap openItem
+</code></pre>
+  </details>
+  <div class="turn"><a href="#supply">← 上一張</a>
+    <a href="#delivery">每個交期都能承諾嗎？ →</a></div>
+</article><article id="delivery" data-state="1" aria-labelledby="title-delivery">
+  <div class="meta"><span class="tag">實驗模型</span><span>12 / 17</span></div>
+  <h2 id="title-delivery" tabindex="-1">每個交期都能承諾嗎？</h2>
+  <p class="caption">依二〇一八年的公開時間軸，不同日期能支持的行動也不同。圖中的行動為模擬提案，並非公司實際決策。</p>
+  <figure>
+    <a class="enlarge" href="figures/delivery-zh.svg?v=de81ff8780e4" target="_blank" rel="noopener" aria-label="放大 · 每個交期都能承諾嗎？">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/delivery-zh-small.svg?v=95176a938cb7">
+        <img src="figures/delivery-zh.svg?v=de81ff8780e4" alt="依二〇一八年的公開時間軸，不同日期能支持的行動也不同。圖中的行動為模擬提案，並非公司實際決策。" loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/delivery-zh.svg?v=de81ff8780e4" target="_blank" rel="noopener">橫式 SVG</a>
+      <a href="figures/delivery-zh-small.svg?v=95176a938cb7" target="_blank" rel="noopener">直式 SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/media/landing/README.md">依據與限制</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>以 Mermaid 編輯模型</summary>
+    <p>複製下方原始碼至 Mermaid 編輯器。向量圖依畫面大小分別排版。</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/sources/delivery-zh.mmd">到 GitHub 查看原始碼</a>
+    <pre tabindex="0"><code>flowchart LR
+    accTitle: 能向客戶承諾原定交期嗎？
+    accDescr: 依台積電 2018 年公開資料回放三種模擬行動。三個日期都支持要求逐批查核。8 月 5 日起可擬定暫估區間。逐單承諾交期始終缺乏足夠佐證。
+    replay[&quot;台積電 · 2018 年公開資料回放&lt;br/&gt;模擬行動&quot;]
+    lots[&quot;要求逐批查核&quot;]
+    estimate[&quot;擬定暫估區間&quot;]
+    firm[&quot;逐單承諾交期&quot;]
+    l1[&quot;7 月 19 日&lt;br/&gt;範圍內有佐證&quot;]
+    l2[&quot;8 月 5 日&lt;br/&gt;範圍內有佐證&quot;]
+    l3[&quot;8 月 6 日&lt;br/&gt;範圍內有佐證&quot;]
+    e1[&quot;7 月 19 日&lt;br/&gt;仍缺佐證，須另審&quot;]
+    e2[&quot;8 月 5 日&lt;br/&gt;範圍內有佐證&quot;]
+    e3[&quot;8 月 6 日&lt;br/&gt;範圍內有佐證&quot;]
+    f1[&quot;7 月 19 日&lt;br/&gt;仍缺佐證，須另審&quot;]
+    f2[&quot;8 月 5 日&lt;br/&gt;仍缺佐證，須另審&quot;]
+    f3[&quot;8 月 6 日&lt;br/&gt;仍缺佐證，須另審&quot;]
+    replay --&gt; lots --&gt; l1 --&gt; l2 --&gt; l3
+    replay --&gt; estimate --&gt; e1 --&gt; e2 --&gt; e3
+    replay --&gt; firm --&gt; f1 --&gt; f2 --&gt; f3
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef supported fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    classDef openItem fill:#ffead4,stroke:#923f1c,color:#692704
+    classDef record fill:#f9f5e9,stroke:#9a8760,color:#173c3c
+    class replay core
+    class lots,estimate,firm record
+    class l1,l2,l3,e2,e3 supported
+    class e1,f1,f2,f3 openItem
+</code></pre>
+  </details>
+  <div class="turn"><a href="#bid">← 上一張</a>
+    <a href="#electricity">用電與排放同步嗎？ →</a></div>
+</article><article id="electricity" data-state="1" aria-labelledby="title-electricity">
+  <div class="meta"><span class="tag">實驗模型</span><span>13 / 17</span></div>
+  <h2 id="title-electricity" tabindex="-1">用電與排放同步嗎？</h2>
+  <p class="caption">在各自的報導邊界內比較變化。用電與市場基礎法的範疇二排放可能反向變動，單憑圖表無法判定原因。</p>
+  <figure>
+    <a class="enlarge" href="figures/electricity-zh.svg?v=d91cbaed6526" target="_blank" rel="noopener" aria-label="放大 · 用電與排放同步嗎？">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/electricity-zh-small.svg?v=020c7b0fc66f">
+        <img src="figures/electricity-zh.svg?v=d91cbaed6526" alt="在各自的報導邊界內比較變化。用電與市場基礎法的範疇二排放可能反向變動，單憑圖表無法判定原因。" loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/electricity-zh.svg?v=d91cbaed6526" target="_blank" rel="noopener">橫式 SVG</a>
+      <a href="figures/electricity-zh-small.svg?v=020c7b0fc66f" target="_blank" rel="noopener">直式 SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/media/landing/README.md">依據與限制</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>以 Mermaid 編輯模型</summary>
+    <p>複製下方原始碼至 Mermaid 編輯器。向量圖依畫面大小分別排版。</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/sources/electricity-zh.mmd">到 GitHub 查看原始碼</a>
+    <pre tabindex="0"><code>flowchart TB
+    accTitle: 用電量與市場基準範疇二變化
+    accDescr: 從 2024 年度至 2025 年度，聯電母公司與台積電的用電量均增加。以市場基準計算的範疇二排放量，聯電母公司減少，台積電增加。
+    period[&quot;FY2024 → FY2025&lt;br/&gt;各報導主體的變化&quot;]
+    umc[&quot;聯電母公司&quot;]
+    tsmc[&quot;台積電&quot;]
+    umcPower[&quot;用電量&lt;br/&gt;+7.32%&quot;]
+    umcScope[&quot;市場基準範疇二&lt;br/&gt;−4.03%&quot;]
+    tsmcPower[&quot;用電量&lt;br/&gt;≈+12.60%&quot;]
+    tsmcScope[&quot;市場基準範疇二&lt;br/&gt;+1.58%&quot;]
+    period --&gt; umc
+    umc --&gt; umcPower
+    umc --&gt; umcScope
+    period --&gt; tsmc
+    tsmc --&gt; tsmcPower
+    tsmc --&gt; tsmcScope
+    classDef core fill:#0c3436,stroke:#09685d,color:#fffefa
+    classDef power fill:#e3f3e9,stroke:#09685d,color:#0c3436
+    classDef emissions fill:#eef0ff,stroke:#4953a1,color:#293266
+    class period,umc,tsmc core
+    class umcPower,tsmcPower power
+    class umcScope,tsmcScope emissions
+</code></pre>
+  </details>
+  <div class="turn"><a href="#delivery">← 上一張</a>
+    <a href="#philosophy">WSE 想研究什麼？ →</a></div>
+</article><article id="philosophy" data-state="2" aria-labelledby="title-philosophy">
+  <div class="meta"><span class="tag">研究假說</span><span>14 / 17</span></div>
+  <h2 id="title-philosophy" tabindex="-1">WSE 想研究什麼？</h2>
+  <p class="caption">由下往上讀，從研究、引擎、開放協定走向實務應用，再沿箭頭回到研究。即使應用失敗，也可能揭示值得研究的問題。</p>
+  <figure>
+    <a class="enlarge" href="figures/philosophy-zh.svg?v=850bd8b82436" target="_blank" rel="noopener" aria-label="放大 · WSE 想研究什麼？">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/philosophy-zh-small.svg?v=f22eedd05cf1">
+        <img src="figures/philosophy-zh.svg?v=850bd8b82436" alt="由下往上讀，從研究、引擎、開放協定走向實務應用，再沿箭頭回到研究。即使應用失敗，也可能揭示值得研究的問題。" loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/philosophy-zh.svg?v=850bd8b82436" target="_blank" rel="noopener">橫式 SVG</a>
+      <a href="figures/philosophy-zh-small.svg?v=f22eedd05cf1" target="_blank" rel="noopener">直式 SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/JUDGMENT.md">依據與限制</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>以 Mermaid 編輯模型</summary>
+    <p>複製下方原始碼至 Mermaid 編輯器。向量圖依畫面大小分別排版。</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/philosophy-zh.mmd">到 GitHub 查看原始碼</a>
+    <pre tabindex="0"><code>flowchart BT
+    A[&quot;基礎研究&lt;br/&gt;什麼是良好的判斷？&quot;]
+    B[&quot;通用決策引擎&lt;br/&gt;形式推理、佐證與組織的決策意圖&quot;]
+    C[&quot;開放決策協定&lt;br/&gt;讓人、代理程式與組織互通協作&quot;]
+    D[&quot;商業應用&lt;br/&gt;資金調度、併購、公司治理與供應鏈&quot;]
+
+    A --&gt; B
+    B --&gt; C
+    C --&gt; D
+    D --&gt;|實務中的發現| A
+</code></pre>
+  </details>
+  <div class="turn"><a href="#electricity">← 上一張</a>
+    <a href="#stack">WSE 可以在哪裡協助決策？ →</a></div>
+</article><article id="stack" data-state="2" aria-labelledby="title-stack">
+  <div class="meta"><span class="tag">研究假說</span><span>15 / 17</span></div>
+  <h2 id="title-stack" tabindex="-1">WSE 可以在哪裡協助決策？</h2>
+  <p class="caption">不同系統能否交換同一份請求與判定？目前預付款重現仍需相符的評估程式版本。跨系統互通尚待驗證。</p>
+  <figure>
+    <a class="enlarge" href="figures/stack-zh.svg?v=fec08e71c6ff" target="_blank" rel="noopener" aria-label="放大 · WSE 可以在哪裡協助決策？">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/stack-zh-small.svg?v=62a0776c44fb">
+        <img src="figures/stack-zh.svg?v=fec08e71c6ff" alt="不同系統能否交換同一份請求與判定？目前預付款重現仍需相符的評估程式版本。跨系統互通尚待驗證。" loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/stack-zh.svg?v=fec08e71c6ff" target="_blank" rel="noopener">橫式 SVG</a>
+      <a href="figures/stack-zh-small.svg?v=62a0776c44fb" target="_blank" rel="noopener">直式 SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/DECISION-ROUTING.md">依據與限制</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>以 Mermaid 編輯模型</summary>
+    <p>複製下方原始碼至 Mermaid 編輯器。向量圖依畫面大小分別排版。</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/stack-zh.mmd">到 GitHub 查看原始碼</a>
+    <pre tabindex="0"><code>flowchart TB
+    accTitle: WSE 可以在哪裡協助決策？
+    accDescr: 構想中的開放協定讓不同系統交換提案與審查結果。人或 AI 代理提出方案，組織訂定目標與規則。WSE 核對佐證，由有權人員決定。外部系統只執行獲准的行動，結果可供下次提案參考。
+    %% eyebrow: 研究假設
+    %% heading: WSE 可以在哪裡&lt;br/&gt;協助決策？
+    %% question: 不同系統能否讀懂&lt;br/&gt;同一份審查結果？
+    actor[&quot;人或 AI 代理&lt;br/&gt;提出行動方案，&lt;br/&gt;附上有日期的佐證。&quot;]
+    org[&quot;組織&lt;br/&gt;訂定目標與&lt;br/&gt;強制規則。&quot;]
+    subgraph protocol[&quot;開放決策協定構想&quot;]
+        request[&quot;共通請求格式&lt;br/&gt;行動方案、政策與事實&quot;]
+        engine[&quot;WSE&lt;br/&gt;逐項核對要求&lt;br/&gt;及相關佐證。&quot;]
+        response[&quot;共通回覆格式&lt;br/&gt;截止日的判斷、&lt;br/&gt;待查事項與下一步&quot;]
+        request --&gt; engine --&gt; response
+    end
+    person[&quot;有權決策的人&lt;br/&gt;核准、否決，&lt;br/&gt;或要求修改。&quot;]
+    system[&quot;外部系統&lt;br/&gt;執行已核准的&lt;br/&gt;行動方案。&quot;]
+    actor &amp; org --&gt; request
+    response --&gt; person
+    person --&gt;|核准後| system
+    system -. 實際結果供下次提案參考 .-&gt; actor
+    classDef core fill:#0c3436,color:#ffffff,stroke:#0c3436
+    classDef choice fill:#ffead4,color:#923f1c,stroke:#c0764d
+    class engine core
+    class person choice
+    style protocol fill:#e3f3e9,stroke:#09685d,color:#0c3436,stroke-dasharray:5 4
+</code></pre>
+  </details>
+  <div class="turn"><a href="#philosophy">← 上一張</a>
+    <a href="#reuse">一份報告，三個問題 →</a></div>
+</article><article id="reuse" data-state="2" aria-labelledby="title-reuse">
+  <div class="meta"><span class="tag">研究假說</span><span>16 / 17</span></div>
+  <h2 id="title-reuse" tabindex="-1">一份報告，三個問題</h2>
+  <p class="caption">工廠看批次，買方看版本，稽核人員看期間。即使獲准共用佐證，三方仍須各自判斷。</p>
+  <figure>
+    <a class="enlarge" href="figures/reuse-zh.svg?v=66b1b1ae11ab" target="_blank" rel="noopener" aria-label="放大 · 一份報告，三個問題">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/reuse-zh-small.svg?v=c221454919c4">
+        <img src="figures/reuse-zh.svg?v=66b1b1ae11ab" alt="工廠看批次，買方看版本，稽核人員看期間。即使獲准共用佐證，三方仍須各自判斷。" loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/reuse-zh.svg?v=66b1b1ae11ab" target="_blank" rel="noopener">橫式 SVG</a>
+      <a href="figures/reuse-zh-small.svg?v=c221454919c4" target="_blank" rel="noopener">直式 SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/DECISION-ROUTING.md">依據與限制</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>以 Mermaid 編輯模型</summary>
+    <p>複製下方原始碼至 Mermaid 編輯器。向量圖依畫面大小分別排版。</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/media/decision-flow/report-zh.mmd">到 GitHub 查看原始碼</a>
+    <pre tabindex="0"><code>---
+config:
+  flowchart:
+    nodeSpacing: 14
+    rankSpacing: 30
+    padding: 7
+---
+flowchart TB
+    accTitle: 一份報告，三方分別審查
+    s[&quot;供應商檢測報告&lt;br/&gt;依授權分享&quot;]
+    lot[&quot;批號、廠址、版次與日期&quot;]
+    f[&quot;工廠&lt;br/&gt;是這一批嗎？&quot;]
+    b[&quot;買方&lt;br/&gt;版次相符嗎？&quot;]
+    a[&quot;稽核人員&lt;br/&gt;在查核期間內嗎？&quot;]
+    s --&gt; lot
+    lot --&gt; f
+    lot --&gt; b
+    lot --&gt; a
+    classDef record fill:#f9f5e9,stroke:#9a8760,color:#173c3c
+    classDef core fill:#103b3b,stroke:#23726a,color:#ffffff,stroke-width:2px
+    class s,f,b,a record
+    class lot core
+</code></pre>
+  </details>
+  <div class="turn"><a href="#stack">← 上一張</a>
+    <a href="#memory">接手的人應該知道什麼？ →</a></div>
+</article><article id="memory" data-state="2" aria-labelledby="title-memory">
+  <div class="meta"><span class="tag">研究假說</span><span>17 / 17</span></div>
+  <h2 id="title-memory" tabindex="-1">接手的人應該知道什麼？</h2>
+  <p class="caption">保留結果揭曉前的佐證與假設。比較預測與實際結果，再記下接手者應重新思考的問題。</p>
+  <figure>
+    <a class="enlarge" href="figures/memory-zh.svg?v=39b56e393a24" target="_blank" rel="noopener" aria-label="放大 · 接手的人應該知道什麼？">
+      <picture>
+        <source media="(max-width: 840px)" srcset="figures/memory-zh-small.svg?v=90c6b652a78b">
+        <img src="figures/memory-zh.svg?v=39b56e393a24" alt="保留結果揭曉前的佐證與假設。比較預測與實際結果，再記下接手者應重新思考的問題。" loading="lazy">
+      </picture>
+    </a>
+    <figcaption><a class="wide" href="figures/memory-zh.svg?v=39b56e393a24" target="_blank" rel="noopener">橫式 SVG</a>
+      <a href="figures/memory-zh-small.svg?v=90c6b652a78b" target="_blank" rel="noopener">直式 SVG</a>
+      <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/JUDGMENT.md">依據與限制</a>
+      
+    </figcaption>
+  </figure>
+  <details><summary>以 Mermaid 編輯模型</summary>
+    <p>複製下方原始碼至 Mermaid 編輯器。向量圖依畫面大小分別排版。</p>
+    <a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/memory-zh.mmd">到 GitHub 查看原始碼</a>
+    <pre tabindex="0"><code>flowchart TB
+    accTitle: 接手的人應該知道什麼？
+    accDescr: 組織記憶的研究假設。保存當時的提案、佐證及決策理由，比較實際結果與原先預測。接手的人另開新版本，重新確認事實與權限。
+    %% eyebrow: 研究假設
+    %% heading: 接手的人&lt;br/&gt;應該知道什麼？
+    subgraph record[&quot;保留原始紀錄&quot;]
+        mandate[&quot;提案與決策方針&lt;br/&gt;版本、目標及強制限制&quot;]
+        facts[&quot;截止日的佐證&lt;br/&gt;當時已知的事實、假設及預測&quot;]
+        decision[&quot;決策人與理由&lt;br/&gt;權限、附帶條件及不同意見&quot;]
+        mandate --&gt; facts --&gt; decision
+    end
+    outcome[&quot;實際結果&lt;br/&gt;與當初的預測相比，&lt;br/&gt;結果如何？&quot;]
+    review[&quot;接手後重新審查&lt;br/&gt;哪些條件變了？&lt;br/&gt;哪些判斷仍有依據？&lt;br/&gt;現在誰有權行動？&quot;]
+    decision --&gt; outcome --&gt; review
+    review -. 另開新版本 .-&gt; mandate
+    classDef core fill:#0c3436,color:#ffffff,stroke:#0c3436
+    classDef change fill:#ffead4,color:#923f1c,stroke:#c0764d
+    class review core
+    class outcome change
+    style record fill:#fbf8ef,stroke:#9db7ad,color:#0c3436
+</code></pre>
+  </details>
+  <div class="turn"><a href="#reuse">← 上一張</a>
+    <a href="#architecture">誰來做決定？ →</a></div>
+</article></div>
+  </div>
+</main>
+<footer class="frame"><a href="../reviews/zh-Hant.html">選擇審查案例</a><a href="https://github.com/andydrewie/world-standards-engine/blob/main/docs/atlas/README.zh-Hant.md">GitHub</a></footer>
+</body></html>

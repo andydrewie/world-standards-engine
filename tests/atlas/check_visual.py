@@ -43,6 +43,7 @@ def check_entry(page, files, lang, index, width):
         assert files[path] == data
         links.append(path + "?v=" + sha256(data).hexdigest()[:12])
     image = active.locator("img")
+    expect(page.locator('link[rel="icon"]')).to_have_attribute("href", "../mark.svg")
     expect(image).to_have_attribute("alt", plate.caption[lang])
     src = image.evaluate("async img => { await img.decode(); return img.currentSrc; }")
     assert src == URL + (links[1] if width <= 840 else links[0]), (width, src)
@@ -67,6 +68,9 @@ def navigate(browser, files, width):
 
     def serve(route):
         request = route.request
+        if request.url == "https://checks.test/mark.svg" and request.method == "GET":
+            route.fulfill(path=ROOT / "apps/scope/ui/mark.svg", content_type="image/svg+xml")
+            return
         name = urlsplit(request.url).path.removeprefix("/atlas/")
         if request.method != "GET" or not request.url.startswith(URL) or name not in files:
             errors.append(request.url)
@@ -131,6 +135,36 @@ def check_mermaid(browser, bundle):
     print(f"Rendered {2 * len(PLATES)} Mermaid graphs with matching node and link counts per pair.")
 
 
+def phone_type(browser, files):
+    """Use the measured content width of GitHub's 390px mobile README."""
+    page = browser.new_page(offline=True)
+    count = 0
+    for name, data in files.items():
+        if not name.endswith("-small.svg") or b"<text " not in data:
+            continue  # Outlined labels have separate generator and bounds checks.
+        page.set_content('<style>svg{width:324px;height:auto}</style>' + data.decode())
+        labels = page.evaluate("""() => {
+            const root = document.querySelector('svg'), box = root.getBoundingClientRect();
+            return [...root.querySelectorAll('text')].map(t => {
+                const r = t.getBoundingClientRect();
+                const scale = t.getScreenCTM().a;
+                return [t.textContent, parseFloat(getComputedStyle(t).fontSize) * scale,
+                        r.left - box.left, r.right - box.left, r.top - box.top,
+                        r.bottom - box.top, box.height];
+            });
+        }""")
+        for i, (copy, size, left, right, top, bottom, height) in enumerate(labels):
+            assert size >= 12.5, (name, copy, size)
+            assert left >= 0 and right <= 324 and top >= 0 and bottom <= height, (name, copy)
+            for other, _, x, end, y, edge, _ in labels[:i]:
+                if min(bottom, edge) - max(top, y) > .6 * min(bottom - top, edge - y):
+                    assert right <= x or end <= left, (name, copy, other)
+        count += len(labels)
+    page.close()
+    print(f"Checked {count} mobile SVG text labels at 324px content width.")
+
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mermaid", type=Path, help="optional trusted local Mermaid JS bundle")
@@ -139,6 +173,7 @@ def main():
     with sync_playwright() as pw:
         fallback = None if Path(pw.chromium.executable_path).exists() else which("chromium")
         browser = pw.chromium.launch(executable_path=os.getenv("WSE_CHROMIUM_BIN") or fallback)
+        phone_type(browser, files)
         for width in (320, 1366):
             navigate(browser, files, width)
         print(f"Checked {len(PLATES)} diagrams at two widths in both languages, including sources and navigation.")

@@ -72,7 +72,7 @@ def decision(packets, zh=False, small=False):
     pad = 34 if small else 48
     dates = ["7/19", "8/5", "8/6"] if zh else ["19 Jul", "5 Aug", "6 Aug"]
     eyebrow = "台積電   /   2018   /   公開資料回放" if zh else "TSMC    /    2018    /    PUBLIC REPLAY"
-    out.append(label(pad, 52, eyebrow, 24 if small else 21, MINT, 700, style='letter-spacing="2"'))
+    out.append(label(pad, 52, eyebrow, 27 if small else 21, MINT, 700, style='letter-spacing="2"'))
     if small and not zh:
         out += [
             label(pad, 110, "Can we promise every", 47, "white", 600),
@@ -84,7 +84,7 @@ def decision(packets, zh=False, small=False):
         out.append(dial(1090, 86, 0.68))
     cols = (333, 452, 571) if small else (570, 736, 902)
     axis = 220 if small else 181
-    out.append(label(pad, axis, "擬採行動" if zh else "Proposed action", 26 if small else 24, MUTED, 600))
+    out.append(label(pad, axis, "擬採行動" if zh else "Proposed action", 27 if small else 24, MUTED, 600))
     for x, date in zip(cols, dates, strict=True):
         out.append(label(x, axis, date, 27 if small else 24, MUTED, 600, "middle"))
     labels = {
@@ -150,7 +150,7 @@ def energy(data, zh=False, small=False):
             pad if small else w - pad,
             93 if small else 53,
             "FY2024  →  FY2025",
-            24,
+            27 if small else 24,
             GREEN,
             600,
             "start" if small else "end",
@@ -163,7 +163,7 @@ def energy(data, zh=False, small=False):
         y = (175 + i * 52 + (54 if i > 1 else 0)) if small else (111 + i * 57 + (20 if i > 1 else 0))
         if i % 2 == 0:
             out.append(label(pad, y - 28 if small else y + 8, keys[i // 2], 27, DARK, 700))
-        out.append(label(pad if small else 270, y + 8, units[i % 2], 25, DARK))
+        out.append(label(pad if small else 270, y + 8, units[i % 2], 27 if small else 25, DARK))
         extent = float(v) * step
         col = "#0a7166" if i % 2 == 0 else "#4953a1"
         out.append(
@@ -175,7 +175,7 @@ def energy(data, zh=False, small=False):
                 round(axis + extent) + (11 if v > 0 else -11),
                 y + 8,
                 text,
-                24,
+                27 if small else 24,
                 col,
                 700,
                 "start" if v > 0 else "end",

@@ -25,3 +25,16 @@ PYTHONPATH=. python docs/media/treasury-flow/check.py
 The final captured pass used English and Traditional Chinese at 320, 390, 768 and 1,366 CSS pixels. Across eight combinations the runner made 120 layout assertions and counted 168 local review requests. The wider set of actions ran at 390 and 1,366. At 320 and 768 it checked the editor tabs, opened all details, checked file actions and compared both receiver dates. No view exceeded the one-pixel tolerance. No off-origin request was attempted by the tested pages. This is a browser observation, not a network audit of the host.
 
 The independent reviewer checked the Chromium accessibility tree, keyboard operation, rejection and dated navigation in both languages. Further work includes physical phones, VoiceOver, a second browser engine, large text, OS-specific date and file controls, and a real handoff under time pressure. Correct geometry cannot show whether a reviewer understands the result. The [pilot](README.md#the-next-test) measures that separately.
+
+## An additional failure on changing language
+
+On commit `d6026da`, the reviewer could select the increased advance while viewing a prior referral. A language switch discarded the unreviewed file and put the old referral back on screen and in the accessibility tree. We reproduced that transition in both directions at widths of 320 and 1366 CSS pixels. It did not alter the underlying evaluation. A receiver could nonetheless misread the old instruction. In a separate check the native file picker shortened two filenames until only part of the distinguishing text was visible.
+
+A keyboard and axe-core 4.10.3 audit of 48 local and offline views found three additional presentation issues. Some supporting panels appeared as nested complementary landmarks, the receiving page skipped a heading level and the offline reader left its brand outside a landmark. These were best-practice flags. Some colors required manual inspection. Passing automated checks alone cannot establish accessibility.
+
+### Additional conditions set before the repair
+
+1. Switch languages twice after choosing a new file. Preserve the selected bytes and show the full name as text. Keep the prior summary, exports and live instruction out of view and out of the accessibility tree. Require an explicit return or successful evaluation before bringing a decision back. Prevent tab, scenario and earlier-term controls from replacing the file silently.
+2. Check the next desk after changing languages. Preserve the three file selections and the date. Clearing a selection removes its displayed name and invalidates any comparison. A name is a local aid only. File names never become evidence or enter the decision request.
+3. Retest the heading order, landmarks, keyboard focus, mobile widths and both languages. Check the same submitted bytes with the local evaluator. A different, missing or rejected record must never revive the previous instruction.
+4. Keep the original failure evidence. The private verification packet carries the original `pending01/report.json` (SHA-256 `8adccbb98f41ce15d296666d1e4d13e40e68dc66778dd6cd77b8b67ff6d25d87`) and `access01/audit.json` (`24cfa76835bbc84f84f607c073ecd1ed42873964a3b902921c4a531d5cd7c16f`).

@@ -134,6 +134,28 @@ class Visitor:
             self.el(selector).click()
         return action.value.path().read_bytes()
 
+    def pending_file(self, body):
+        # A language change must never count as permission to reuse the old instruction.
+        name = '預付款-<draft>&-' + 'revision-07-' * 4 + 'request.json'
+        field = self.el('#open-form input')
+        field.set_input_files(dict(name=name, mimeType='application/json', buffer=body))
+        for lang in (self.lang, 'en' if self.zh else 'zh-Hant', self.lang):
+            if self.el('html').get_attribute('lang') != lang:
+                self.el('#language').press('Enter')
+            expect(self.el('html')).to_have_attribute('lang',lang)
+            expect(self.el('#new-file')).to_be_visible()
+            expect(self.el('#outcome')).to_be_hidden()
+            expect(self.el('#saved-copy')).to_be_hidden()
+            expect(self.el('[data-do="download-result"]')).to_be_hidden()
+            expect(self.el('#sample')).to_be_disabled()
+            expect(self.el('#views button:enabled')).to_have_count(0)
+            expect(self.el('#open-form .file-name')).to_have_text(name)
+            expect(self.el('#open-form draft')).to_have_count(0)
+            assert field.evaluate('e=>e.files[0].size') == len(body)
+            assert self.page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+            tree = self.el('main').aria_snapshot()
+            assert all(s not in tree for s in ('Refer for review','送交權責人員審查','Hold the advance','暫緩預付'))
+
     def downloads(self, data):
         body=self.save('[data-do="download-input"]')
         result=self.save('[data-do="download-result"]')
@@ -142,9 +164,11 @@ class Visitor:
         command=[sys.executable,"-m","wse.treasury","-"]
         executed=subprocess.run(command, input=body,capture_output=True,cwd=ROOT,check=True)
         assert canonical(json.loads(executed.stdout))==canonical(json.loads(result))
-        self.el('#open-form input').set_input_files(dict(name='return.json',mimeType='application/json',buffer=body))
+        self.pending_file(body)
         read=self.run(self.el('#open-form button').click,'treasury-open')
         assert read['result']==data['result']
+        expect(self.el('#sample')).to_be_enabled()
+        expect(self.el('#views button:enabled')).to_have_count(len(PAGES))
         return body,result
 
     def scenarios(self):
@@ -257,12 +281,11 @@ class Visitor:
         self.case('renewed')
         self.nav('files')
         # Retain the previous answer only after a deliberate return.
-        self.el('#open-form input').set_input_files(dict(name='new.json',mimeType='application/json',buffer=b'{}'))
-        expect(self.el('#new-file')).to_be_visible()
-        expect(self.el('#outcome')).to_be_hidden()
-        expect(self.el('#saved-copy')).to_be_hidden()
+        self.pending_file((FILE/'limit.json').read_bytes())
         self.el('#new-file button').click()
         expect(self.el('#open-form input')).to_have_value('')
+        expect(self.el('#sample')).to_be_enabled()
+        expect(self.el('#views button:enabled')).to_have_count(len(PAGES))
         expect(self.el('#saved-copy')).to_be_visible()
         for malformed in (b'{}', b'{"x":1,"x":2}', b'\xff'):
             self.el('#open-form input').set_input_files(dict(name='bad.json',mimeType='application/json',buffer=malformed))
@@ -290,6 +313,8 @@ class Visitor:
 
     def recipient(self,original=None,saved=None):
         self.page.goto(self.base+'/treasury/receive.html'+self.suffix)
+        expect(self.el('#receiver h2')).to_have_count(3)
+        expect(self.el('main aside')).to_have_count(0)
         self.capture('recipient')
         endpoint='treasury-recheck'
         for day,expectation in [('2026-12-16','hold-proposal'),('2026-12-17','reassess')]:
@@ -318,6 +343,8 @@ class Visitor:
         upload('statement',(FILE/'register.json').read_bytes())
         self.el('#language').click()
         self.el('#language').click()
+        expect(self.el('#check-form .file-name')).to_have_text(['request.json','saved.json','statement.json'])
+        expect(self.el('[name=on]')).to_have_value('2026-12-16')
         matched=self.run(check.click,endpoint)
         assert matched['handoff']=='hold-proposal' and not matched['historicalOnly']
         assert json.loads(self.save('#save-check'))==matched
@@ -329,6 +356,9 @@ class Visitor:
         self.run(check.click,endpoint,400)
         upload('statement',b'null')
         self.run(check.click,endpoint,400)
+        self.el('input[name=statement]').set_input_files([])
+        expect(self.el('#check-form .file-name')).to_have_text(['request.json','saved.json'])
+        expect(self.el('#outcome')).to_be_hidden()
 
     def finish(self):
         assert not self.problem,self.problem

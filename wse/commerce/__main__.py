@@ -39,6 +39,8 @@ def parser():
         p=command(key,desc,"name",short=key=="wire")
         p.add_argument("--at",default="12:45",help="New York local minute HH:MM on June 4, 2026")
     command("wire-review","Check a dated lender file and commitment record","packet",short=True)
+    command("objection-review","Compare an order with a separately authorized record of objections",
+            "packet","anchor",short=True)
     command("continuation","Check provision from a prior reservation","name",short=True)
     command("continuation-example","Emit a synthetic prior allocation file","name")
     command("continuation-review","Review admission paths, earlier service and proposed order","packet",short=True)
@@ -147,11 +149,16 @@ def execute(args, stdin):
         wire.need(len(raw)<=limit,"file exceeds the review limit")
         return raw
 
-    for key in ("packet","before","report","resolution","draft","edits","register"):
+    for key in ("packet","before","report","resolution","draft","edits","register","anchor"):
         if key in v:
             data = read(v[key])
             v[key] = wire.decode(data) if key=="edits" else data.decode("utf-8")
-    if op=="receiver":
+    if op=="objection-review":
+        # Two separate operator files. Never expose the authority input on a
+        # network endpoint. Only named synthetic pairs enter the browser.
+        from . import objection
+        result=objection.review(wire.decode(v["packet"]),wire.decode(v["anchor"]))
+    elif op=="receiver":
         from . import receiver
         wire.need(v["name"] in api.notice.CASES,"unknown receipt")
         result=receiver.demo(v["name"],v["date"])

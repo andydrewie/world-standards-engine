@@ -233,6 +233,17 @@ def brief(op, value, language="en"):
         yield line(tr("Open","待確認"),ids(x["open"]))
         yield tr("An earlier wire is possible. Confirm actual obligations with counsel.",
                  "可能已提前匯款，須由法務確認實際義務。")
+    elif op in ("objection","objection-review"):
+        lines={"unavailable":("History unavailable","無法依據歷史紀錄"),
+               "defective":("Reconcile the register","核對有誤的登記紀錄"),
+               "outstanding":("An objection remains open","仍有未決異議"),
+               "clear":("No open objection in the register","登記簿中無未決異議")}
+        yield tr("Can this order return to review?","這筆訂單能否重新送審？")
+        yield x["asOf"]+"  ·  "+x["order"]+"  ·  "+route(x["handoff"])+"  ·  "+x["handoff"]
+        yield line(tr("Current file","本次資料"),route(x["currentHandoff"]))
+        yield line(tr("Register","異議登記簿"),tr(*lines[x["history"]["state"]]))
+        yield tr("Internal status only. The report grants no authority.",
+                 "只供內部查核，本紀錄不授予任何權限。")
     elif op in ("continuation","continuation-review"):
         yield tr("Did outside service actually end?","對其他帳戶的服務是否確實終止？")
         yield tr("Stopping new launches alone cannot answer this.","單憑停止新啟動，無法得知答案。")

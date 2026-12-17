@@ -92,6 +92,14 @@ def check_manifest(registry, controls):
 
 def check_text(sources, controls):
     linked = {r["url"] for r in sources.values() if r["posture"] != "filing_dates_only"}
+    # The later chronological correction cites two additional originals.
+    # Keep the adjudication schedule and its original pins independent.
+    calendar = (HERE.parent / "incumbent-join/sources.json").read_bytes()
+    require(sha256(calendar).hexdigest() == "18ff1282c042aec705b7226f37c852146431b5e6fcbd351ccea4a8ab22b4d766",
+            "calendar source register")
+    extra = {r["url"] for r in json.loads(calendar)["records"] if r["id"] in {"F1","PI"}}
+    require(len(extra) == 2 and all("2020-28031" in url for url in extra), "listing and inspection pair")
+    linked |= extra
     for filename in ("README.md", "zh-Hant.md"):
         prose = (HERE / filename).read_text(encoding="utf-8")
         targets = re.findall(r"\]\(([^)]+)\)", prose)

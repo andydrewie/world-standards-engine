@@ -12,7 +12,7 @@ from . import balance, kernel, wire
 from .wire import need
 
 POLICY = {
-    "id": "delivered-price/1",
+    "id": "delivered-price/2",
     "edition": "2026-12-15",
     "authority": "Fictional export controller",
     "type": "internal-policy",
@@ -26,7 +26,7 @@ POLICY = {
                       "One carrier split may require several business movements for a single reference.",
     "exceptions": "Renumbering, amendments, exceptions, other valuation conventions, units, currencies, "
                   "ports and modes require a different profile or review. No tolerance is presumed.",
-    "background": ["15 CFR 30.1", "15 CFR 30.6", "15 CFR 30.28", "15 CFR 30.60",
+    "background": ["15 CFR 30.1", "15 CFR 30.4(b)(2)", "15 CFR 30.6", "15 CFR 30.28", "15 CFR 30.60",
                    "15 CFR 748.4", "15 CFR 750.7", "15 CFR 750.11", "15 CFR 758.4",
                    "Census FTR FAQ, 7 April 2026, pp. 7–9, 12"],
     "scope": "Internal conditional arithmetic only. No submission, permission, restoration or legal conclusion."
@@ -88,7 +88,7 @@ def _visible_group(row, at):
 def _known(data):
     wire.clean(data)
     need(len(wire.canonical(data)) <= wire.MAX_BYTES, "too much data")
-    wire.exact(data, BASE, "basis check")
+    wire.exact(data, BASE + (("entryMinutes",) if "entryMinutes" in data else ()), "basis check")
     stamp, s = data["at"], data["schedule"]
     _minute(stamp)
     need(data["stage"] in ("plan", "dispatch"), "unknown review stage")
@@ -100,9 +100,54 @@ def _known(data):
     groups = data["groups"]
     need(type(groups) is list and len(groups) <= 16, "invalid allocation groups")
     known = [_visible_group(row, stamp) for row in groups]
-    # Never fingerprint the full input including events not knowable at the cutoff.
+    times = data.get("entryMinutes", {})
+    need(type(times) is dict and times.keys() <= {r["id"] for r in s["entries"]},
+         "invalid register time references")
+    entries, dates, untimed = [], {}, []
+    for r in s["entries"]:
+        key = r["id"]
+        if key in times:
+            _minute(times[key])
+            need(times[key][:10] == r["known"], "incompatible register receipt clocks")
+            if times[key] > stamp:
+                continue
+            dates[key] = times[key]
+        elif r["known"] > s["asOf"]:
+            continue
+        elif r["known"] == s["asOf"]:
+            # A same-day cancellation can free capacity only with a cutoff.
+            # Keep the independently attested prior commitments in the book.
+            untimed.append(key)
+            continue
+        entries.append(r)
+    # Never fingerprint an unavailable event or expose its alias.
     return {**data, "groups": [g for g in known if g is not None],
-            "schedule": {**s, "entries": [r for r in s["entries"] if r["known"] <= s["asOf"]]}}
+            "entryMinutes": dates, "needsClock": bool(untimed),
+            "schedule": {**s, "entries": entries}}
+
+
+def _timing(g, at, sched, stage, receipts, stops, asks):
+    key = g["ref"]
+    dates = [p["depart"] for p in g["parts"]]
+    if any(not sched["effective"] <= t[:10] <= sched["through"] for t in dates):
+        stops.append(key + ".term")
+    if at >= min(dates):
+        asks.append(key + ".recheck-departure")
+    # For a vessel the legal reference is LOADING, which may be earlier.
+    # Sailing is only an impossibility test. The actual deadline is supplied.
+    hours = 2 if g["mode"] == "air" else 24
+    if _minute(min(dates)) - _minute(g["due"]) < timedelta(hours=hours):
+        stops.append(key + ".unsafe-deadline")
+    r = g["receipt"]
+    if not r or r["proof"] != "independent":
+        if stage == "dispatch" and (not r or r["proof"] != "conflict"):
+            asks.append(key + ".receipt")
+        return
+    if r["itn"] in receipts:
+        stops.append(key + ".receipt-reused")
+    receipts.add(r["itn"])
+    if r["given"] < r["accepted"] or max(r["accepted"], r["given"]) > g["due"]:
+        stops.append(key + ".deadline")
 
 
 def check(data):
@@ -112,6 +157,8 @@ def check(data):
     b = balance.check(sched)
     stops = ["ledger." + k for k in b["blocking"]]
     asks = ["ledger." + k for k in b["open"]]
+    if visible["needsClock"]:
+        asks.append("ledger.cutoff")
     refs = set(visible["priorRefs"])
     receipts = set()
     seen = defaultdict(int)
@@ -119,6 +166,10 @@ def check(data):
     values = []
     for g in visible["groups"]:
         key = g["ref"]
+        # A known explicit dispute warrants a pause even if commercial
+        # values are copied. It supplies no positive support to the sale.
+        if g["receipt"] and g["receipt"]["proof"] == "conflict":
+            stops.append(key + ".receipt-conflict")
         if g["proof"] == "conflict":
             stops.append(key + ".conflict")
             continue
@@ -138,19 +189,7 @@ def check(data):
         elif g["split"]:
             asks.append(key + ".remaining-parts")
 
-        if visible["stage"] == "dispatch":
-            r = g["receipt"]
-            if r and r["proof"] == "conflict":
-                stops.append(key + ".receipt-conflict")
-            elif not r or r["proof"] != "independent":
-                asks.append(key + ".receipt")
-            else:
-                if r["itn"] in receipts:
-                    stops.append(key + ".receipt-reused")
-                receipts.add(r["itn"])
-                if r["given"] < r["accepted"] or max(r["accepted"], r["given"]) > g["due"]:
-                    stops.append(key + ".deadline")
-
+        _timing(g, visible["at"], sched, visible["stage"], receipts, stops, asks)
         usd = g["currency"] == "USD"
         unit = g["unit"] == "device"
         if not usd:
@@ -186,5 +225,6 @@ def check(data):
                handoff=route, blocking=stops, open=asks, balance=b, permissions=permissions,
                internalOnly=True, amounts=values, filingPermission=False, reservation=False,
                reviewedDraw=b["requested"] if disposition == "supported" else None,
-               source=wire.sha(visible))
+               source=wire.sha(visible), filingChecked=False,
+               legalConclusion=None, priorityAssigned=False)
     return {**out, "digest": wire.sha(out)}

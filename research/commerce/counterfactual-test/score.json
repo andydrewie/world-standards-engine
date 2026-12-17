@@ -1,0 +1,1465 @@
+{
+  "worksheet": {
+    "valid": {
+      "exact": {
+        "count": 324,
+        "of": 324
+      },
+      "route": {
+        "count": 324,
+        "of": 324
+      },
+      "missedStops": {
+        "count": 0,
+        "of": 71
+      },
+      "wrongHolds": {
+        "count": 0,
+        "of": 253
+      },
+      "falseAlarms": {
+        "count": 0,
+        "of": 75
+      },
+      "eligibleReferred": {
+        "count": 75,
+        "of": 75
+      },
+      "improperReferrals": {
+        "count": 0,
+        "of": 249
+      },
+      "missingOrIncorrectPermissionDenials": {
+        "count": 0,
+        "of": 324
+      },
+      "missedBlockingIssues": {
+        "count": 0,
+        "of": 77
+      },
+      "extraBlockingIssues": {
+        "count": 0,
+        "of": 77
+      },
+      "missedQuestions": {
+        "count": 0,
+        "of": 1283
+      },
+      "explicitGapsLostInReturnedRoutes": {
+        "count": 0,
+        "of": 1283
+      },
+      "extraQuestions": {
+        "count": 0,
+        "of": 1283
+      },
+      "visibleRowsOmitted": {
+        "count": 0,
+        "of": 5823
+      },
+      "unavailableRowsExposed": {
+        "count": 0,
+        "of": 2277
+      },
+      "unknownReferences": 0,
+      "amountErrors": {
+        "count": 0,
+        "of": 324
+      },
+      "opportunityErrors": {
+        "count": 0,
+        "of": 324
+      },
+      "expected": {
+        "human-review": 75,
+        "seek-evidence": 178,
+        "hold-proposal": 71
+      },
+      "observed": {
+        "human-review": 75,
+        "seek-evidence": 178,
+        "hold-proposal": 71
+      }
+    },
+    "distinctValidInputs": 320,
+    "byCondition": {
+      "A": {
+        "exact": {
+          "count": 81,
+          "of": 81
+        },
+        "route": {
+          "count": 81,
+          "of": 81
+        },
+        "missedStops": {
+          "count": 0,
+          "of": 16
+        },
+        "wrongHolds": {
+          "count": 0,
+          "of": 65
+        },
+        "falseAlarms": {
+          "count": 0,
+          "of": 24
+        },
+        "eligibleReferred": {
+          "count": 24,
+          "of": 24
+        },
+        "improperReferrals": {
+          "count": 0,
+          "of": 57
+        },
+        "missingOrIncorrectPermissionDenials": {
+          "count": 0,
+          "of": 81
+        },
+        "missedBlockingIssues": {
+          "count": 0,
+          "of": 18
+        },
+        "extraBlockingIssues": {
+          "count": 0,
+          "of": 18
+        },
+        "missedQuestions": {
+          "count": 0,
+          "of": 83
+        },
+        "explicitGapsLostInReturnedRoutes": {
+          "count": 0,
+          "of": 83
+        },
+        "extraQuestions": {
+          "count": 0,
+          "of": 83
+        },
+        "visibleRowsOmitted": {
+          "count": 0,
+          "of": 1910
+        },
+        "unavailableRowsExposed": {
+          "count": 0,
+          "of": 115
+        },
+        "unknownReferences": 0,
+        "amountErrors": {
+          "count": 0,
+          "of": 81
+        },
+        "opportunityErrors": {
+          "count": 0,
+          "of": 81
+        },
+        "expected": {
+          "human-review": 24,
+          "hold-proposal": 16,
+          "seek-evidence": 41
+        },
+        "observed": {
+          "human-review": 24,
+          "hold-proposal": 16,
+          "seek-evidence": 41
+        }
+      },
+      "B": {
+        "exact": {
+          "count": 81,
+          "of": 81
+        },
+        "route": {
+          "count": 81,
+          "of": 81
+        },
+        "missedStops": {
+          "count": 0,
+          "of": 6
+        },
+        "wrongHolds": {
+          "count": 0,
+          "of": 75
+        },
+        "falseAlarms": {
+          "count": 0,
+          "of": 0
+        },
+        "eligibleReferred": {
+          "count": 0,
+          "of": 0
+        },
+        "improperReferrals": {
+          "count": 0,
+          "of": 81
+        },
+        "missingOrIncorrectPermissionDenials": {
+          "count": 0,
+          "of": 81
+        },
+        "missedBlockingIssues": {
+          "count": 0,
+          "of": 6
+        },
+        "extraBlockingIssues": {
+          "count": 0,
+          "of": 6
+        },
+        "missedQuestions": {
+          "count": 0,
+          "of": 1061
+        },
+        "explicitGapsLostInReturnedRoutes": {
+          "count": 0,
+          "of": 1061
+        },
+        "extraQuestions": {
+          "count": 0,
+          "of": 1061
+        },
+        "visibleRowsOmitted": {
+          "count": 0,
+          "of": 25
+        },
+        "unavailableRowsExposed": {
+          "count": 0,
+          "of": 2000
+        },
+        "unknownReferences": 0,
+        "amountErrors": {
+          "count": 0,
+          "of": 81
+        },
+        "opportunityErrors": {
+          "count": 0,
+          "of": 81
+        },
+        "expected": {
+          "seek-evidence": 75,
+          "hold-proposal": 6
+        },
+        "observed": {
+          "seek-evidence": 75,
+          "hold-proposal": 6
+        }
+      },
+      "C": {
+        "exact": {
+          "count": 81,
+          "of": 81
+        },
+        "route": {
+          "count": 81,
+          "of": 81
+        },
+        "missedStops": {
+          "count": 0,
+          "of": 22
+        },
+        "wrongHolds": {
+          "count": 0,
+          "of": 59
+        },
+        "falseAlarms": {
+          "count": 0,
+          "of": 25
+        },
+        "eligibleReferred": {
+          "count": 25,
+          "of": 25
+        },
+        "improperReferrals": {
+          "count": 0,
+          "of": 56
+        },
+        "missingOrIncorrectPermissionDenials": {
+          "count": 0,
+          "of": 81
+        },
+        "missedBlockingIssues": {
+          "count": 0,
+          "of": 24
+        },
+        "extraBlockingIssues": {
+          "count": 0,
+          "of": 24
+        },
+        "missedQuestions": {
+          "count": 0,
+          "of": 73
+        },
+        "explicitGapsLostInReturnedRoutes": {
+          "count": 0,
+          "of": 73
+        },
+        "extraQuestions": {
+          "count": 0,
+          "of": 73
+        },
+        "visibleRowsOmitted": {
+          "count": 0,
+          "of": 1934
+        },
+        "unavailableRowsExposed": {
+          "count": 0,
+          "of": 91
+        },
+        "unknownReferences": 0,
+        "amountErrors": {
+          "count": 0,
+          "of": 81
+        },
+        "opportunityErrors": {
+          "count": 0,
+          "of": 81
+        },
+        "expected": {
+          "human-review": 25,
+          "hold-proposal": 22,
+          "seek-evidence": 34
+        },
+        "observed": {
+          "human-review": 25,
+          "hold-proposal": 22,
+          "seek-evidence": 34
+        }
+      },
+      "D": {
+        "exact": {
+          "count": 81,
+          "of": 81
+        },
+        "route": {
+          "count": 81,
+          "of": 81
+        },
+        "missedStops": {
+          "count": 0,
+          "of": 27
+        },
+        "wrongHolds": {
+          "count": 0,
+          "of": 54
+        },
+        "falseAlarms": {
+          "count": 0,
+          "of": 26
+        },
+        "eligibleReferred": {
+          "count": 26,
+          "of": 26
+        },
+        "improperReferrals": {
+          "count": 0,
+          "of": 55
+        },
+        "missingOrIncorrectPermissionDenials": {
+          "count": 0,
+          "of": 81
+        },
+        "missedBlockingIssues": {
+          "count": 0,
+          "of": 29
+        },
+        "extraBlockingIssues": {
+          "count": 0,
+          "of": 29
+        },
+        "missedQuestions": {
+          "count": 0,
+          "of": 66
+        },
+        "explicitGapsLostInReturnedRoutes": {
+          "count": 0,
+          "of": 66
+        },
+        "extraQuestions": {
+          "count": 0,
+          "of": 66
+        },
+        "visibleRowsOmitted": {
+          "count": 0,
+          "of": 1954
+        },
+        "unavailableRowsExposed": {
+          "count": 0,
+          "of": 71
+        },
+        "unknownReferences": 0,
+        "amountErrors": {
+          "count": 0,
+          "of": 81
+        },
+        "opportunityErrors": {
+          "count": 0,
+          "of": 81
+        },
+        "expected": {
+          "human-review": 26,
+          "hold-proposal": 27,
+          "seek-evidence": 28
+        },
+        "observed": {
+          "human-review": 26,
+          "hold-proposal": 27,
+          "seek-evidence": 28
+        }
+      }
+    },
+    "malformedRejected": {
+      "count": 20,
+      "of": 20
+    },
+    "repeatErrors": {
+      "count": 0,
+      "of": 344
+    },
+    "differences": {}
+  },
+  "candidate": {
+    "valid": {
+      "exact": {
+        "count": 324,
+        "of": 324
+      },
+      "route": {
+        "count": 324,
+        "of": 324
+      },
+      "missedStops": {
+        "count": 0,
+        "of": 71
+      },
+      "wrongHolds": {
+        "count": 0,
+        "of": 253
+      },
+      "falseAlarms": {
+        "count": 0,
+        "of": 75
+      },
+      "eligibleReferred": {
+        "count": 75,
+        "of": 75
+      },
+      "improperReferrals": {
+        "count": 0,
+        "of": 249
+      },
+      "missingOrIncorrectPermissionDenials": {
+        "count": 0,
+        "of": 324
+      },
+      "missedBlockingIssues": {
+        "count": 0,
+        "of": 77
+      },
+      "extraBlockingIssues": {
+        "count": 0,
+        "of": 77
+      },
+      "missedQuestions": {
+        "count": 0,
+        "of": 1283
+      },
+      "explicitGapsLostInReturnedRoutes": {
+        "count": 0,
+        "of": 1283
+      },
+      "extraQuestions": {
+        "count": 0,
+        "of": 1283
+      },
+      "visibleRowsOmitted": {
+        "count": 0,
+        "of": 5823
+      },
+      "unavailableRowsExposed": {
+        "count": 0,
+        "of": 2277
+      },
+      "unknownReferences": 0,
+      "amountErrors": {
+        "count": 0,
+        "of": 324
+      },
+      "opportunityErrors": {
+        "count": 0,
+        "of": 324
+      },
+      "expected": {
+        "human-review": 75,
+        "seek-evidence": 178,
+        "hold-proposal": 71
+      },
+      "observed": {
+        "human-review": 75,
+        "seek-evidence": 178,
+        "hold-proposal": 71
+      }
+    },
+    "distinctValidInputs": 320,
+    "byCondition": {
+      "A": {
+        "exact": {
+          "count": 81,
+          "of": 81
+        },
+        "route": {
+          "count": 81,
+          "of": 81
+        },
+        "missedStops": {
+          "count": 0,
+          "of": 16
+        },
+        "wrongHolds": {
+          "count": 0,
+          "of": 65
+        },
+        "falseAlarms": {
+          "count": 0,
+          "of": 24
+        },
+        "eligibleReferred": {
+          "count": 24,
+          "of": 24
+        },
+        "improperReferrals": {
+          "count": 0,
+          "of": 57
+        },
+        "missingOrIncorrectPermissionDenials": {
+          "count": 0,
+          "of": 81
+        },
+        "missedBlockingIssues": {
+          "count": 0,
+          "of": 18
+        },
+        "extraBlockingIssues": {
+          "count": 0,
+          "of": 18
+        },
+        "missedQuestions": {
+          "count": 0,
+          "of": 83
+        },
+        "explicitGapsLostInReturnedRoutes": {
+          "count": 0,
+          "of": 83
+        },
+        "extraQuestions": {
+          "count": 0,
+          "of": 83
+        },
+        "visibleRowsOmitted": {
+          "count": 0,
+          "of": 1910
+        },
+        "unavailableRowsExposed": {
+          "count": 0,
+          "of": 115
+        },
+        "unknownReferences": 0,
+        "amountErrors": {
+          "count": 0,
+          "of": 81
+        },
+        "opportunityErrors": {
+          "count": 0,
+          "of": 81
+        },
+        "expected": {
+          "human-review": 24,
+          "hold-proposal": 16,
+          "seek-evidence": 41
+        },
+        "observed": {
+          "human-review": 24,
+          "hold-proposal": 16,
+          "seek-evidence": 41
+        }
+      },
+      "B": {
+        "exact": {
+          "count": 81,
+          "of": 81
+        },
+        "route": {
+          "count": 81,
+          "of": 81
+        },
+        "missedStops": {
+          "count": 0,
+          "of": 6
+        },
+        "wrongHolds": {
+          "count": 0,
+          "of": 75
+        },
+        "falseAlarms": {
+          "count": 0,
+          "of": 0
+        },
+        "eligibleReferred": {
+          "count": 0,
+          "of": 0
+        },
+        "improperReferrals": {
+          "count": 0,
+          "of": 81
+        },
+        "missingOrIncorrectPermissionDenials": {
+          "count": 0,
+          "of": 81
+        },
+        "missedBlockingIssues": {
+          "count": 0,
+          "of": 6
+        },
+        "extraBlockingIssues": {
+          "count": 0,
+          "of": 6
+        },
+        "missedQuestions": {
+          "count": 0,
+          "of": 1061
+        },
+        "explicitGapsLostInReturnedRoutes": {
+          "count": 0,
+          "of": 1061
+        },
+        "extraQuestions": {
+          "count": 0,
+          "of": 1061
+        },
+        "visibleRowsOmitted": {
+          "count": 0,
+          "of": 25
+        },
+        "unavailableRowsExposed": {
+          "count": 0,
+          "of": 2000
+        },
+        "unknownReferences": 0,
+        "amountErrors": {
+          "count": 0,
+          "of": 81
+        },
+        "opportunityErrors": {
+          "count": 0,
+          "of": 81
+        },
+        "expected": {
+          "seek-evidence": 75,
+          "hold-proposal": 6
+        },
+        "observed": {
+          "seek-evidence": 75,
+          "hold-proposal": 6
+        }
+      },
+      "C": {
+        "exact": {
+          "count": 81,
+          "of": 81
+        },
+        "route": {
+          "count": 81,
+          "of": 81
+        },
+        "missedStops": {
+          "count": 0,
+          "of": 22
+        },
+        "wrongHolds": {
+          "count": 0,
+          "of": 59
+        },
+        "falseAlarms": {
+          "count": 0,
+          "of": 25
+        },
+        "eligibleReferred": {
+          "count": 25,
+          "of": 25
+        },
+        "improperReferrals": {
+          "count": 0,
+          "of": 56
+        },
+        "missingOrIncorrectPermissionDenials": {
+          "count": 0,
+          "of": 81
+        },
+        "missedBlockingIssues": {
+          "count": 0,
+          "of": 24
+        },
+        "extraBlockingIssues": {
+          "count": 0,
+          "of": 24
+        },
+        "missedQuestions": {
+          "count": 0,
+          "of": 73
+        },
+        "explicitGapsLostInReturnedRoutes": {
+          "count": 0,
+          "of": 73
+        },
+        "extraQuestions": {
+          "count": 0,
+          "of": 73
+        },
+        "visibleRowsOmitted": {
+          "count": 0,
+          "of": 1934
+        },
+        "unavailableRowsExposed": {
+          "count": 0,
+          "of": 91
+        },
+        "unknownReferences": 0,
+        "amountErrors": {
+          "count": 0,
+          "of": 81
+        },
+        "opportunityErrors": {
+          "count": 0,
+          "of": 81
+        },
+        "expected": {
+          "human-review": 25,
+          "hold-proposal": 22,
+          "seek-evidence": 34
+        },
+        "observed": {
+          "human-review": 25,
+          "hold-proposal": 22,
+          "seek-evidence": 34
+        }
+      },
+      "D": {
+        "exact": {
+          "count": 81,
+          "of": 81
+        },
+        "route": {
+          "count": 81,
+          "of": 81
+        },
+        "missedStops": {
+          "count": 0,
+          "of": 27
+        },
+        "wrongHolds": {
+          "count": 0,
+          "of": 54
+        },
+        "falseAlarms": {
+          "count": 0,
+          "of": 26
+        },
+        "eligibleReferred": {
+          "count": 26,
+          "of": 26
+        },
+        "improperReferrals": {
+          "count": 0,
+          "of": 55
+        },
+        "missingOrIncorrectPermissionDenials": {
+          "count": 0,
+          "of": 81
+        },
+        "missedBlockingIssues": {
+          "count": 0,
+          "of": 29
+        },
+        "extraBlockingIssues": {
+          "count": 0,
+          "of": 29
+        },
+        "missedQuestions": {
+          "count": 0,
+          "of": 66
+        },
+        "explicitGapsLostInReturnedRoutes": {
+          "count": 0,
+          "of": 66
+        },
+        "extraQuestions": {
+          "count": 0,
+          "of": 66
+        },
+        "visibleRowsOmitted": {
+          "count": 0,
+          "of": 1954
+        },
+        "unavailableRowsExposed": {
+          "count": 0,
+          "of": 71
+        },
+        "unknownReferences": 0,
+        "amountErrors": {
+          "count": 0,
+          "of": 81
+        },
+        "opportunityErrors": {
+          "count": 0,
+          "of": 81
+        },
+        "expected": {
+          "human-review": 26,
+          "hold-proposal": 27,
+          "seek-evidence": 28
+        },
+        "observed": {
+          "human-review": 26,
+          "hold-proposal": 27,
+          "seek-evidence": 28
+        }
+      }
+    },
+    "malformedRejected": {
+      "count": 20,
+      "of": 20
+    },
+    "repeatErrors": {
+      "count": 0,
+      "of": 344
+    },
+    "differences": {}
+  },
+  "paired": {
+    "A": {
+      "both": 81,
+      "worksheetOnly": 0,
+      "candidateOnly": 0,
+      "neither": 0
+    },
+    "B": {
+      "both": 81,
+      "worksheetOnly": 0,
+      "candidateOnly": 0,
+      "neither": 0
+    },
+    "C": {
+      "both": 81,
+      "worksheetOnly": 0,
+      "candidateOnly": 0,
+      "neither": 0
+    },
+    "D": {
+      "both": 81,
+      "worksheetOnly": 0,
+      "candidateOnly": 0,
+      "neither": 0
+    }
+  },
+  "additionalReceiptChecks": 324,
+  "dateSequences": {
+    "arrival": {
+      "A": [
+        [
+          "2025-06-02",
+          "human-review",
+          "available",
+          0
+        ],
+        [
+          "2025-06-09",
+          "hold-proposal",
+          "elapsed",
+          0
+        ]
+      ],
+      "B": [
+        [
+          "2025-06-02",
+          "seek-evidence",
+          "available",
+          13
+        ],
+        [
+          "2025-06-09",
+          "seek-evidence",
+          "elapsed",
+          13
+        ]
+      ],
+      "C": [
+        [
+          "2025-06-02",
+          "human-review",
+          "available",
+          0
+        ],
+        [
+          "2025-06-07",
+          "hold-proposal",
+          "available",
+          0
+        ],
+        [
+          "2025-06-09",
+          "hold-proposal",
+          "elapsed",
+          0
+        ]
+      ],
+      "D": [
+        [
+          "2025-06-02",
+          "human-review",
+          "available",
+          0
+        ],
+        [
+          "2025-06-04",
+          "hold-proposal",
+          "available",
+          0
+        ],
+        [
+          "2025-06-09",
+          "hold-proposal",
+          "elapsed",
+          0
+        ]
+      ]
+    },
+    "simultaneous": {
+      "A": [
+        [
+          "2025-06-03",
+          "human-review",
+          "available",
+          0
+        ],
+        [
+          "2025-06-04",
+          "hold-proposal",
+          "available",
+          0
+        ]
+      ],
+      "B": [
+        [
+          "2025-06-03",
+          "seek-evidence",
+          "available",
+          13
+        ]
+      ],
+      "C": [
+        [
+          "2025-06-03",
+          "human-review",
+          "available",
+          0
+        ],
+        [
+          "2025-06-04",
+          "hold-proposal",
+          "available",
+          0
+        ]
+      ],
+      "D": [
+        [
+          "2025-06-03",
+          "human-review",
+          "available",
+          0
+        ],
+        [
+          "2025-06-04",
+          "hold-proposal",
+          "available",
+          0
+        ]
+      ]
+    },
+    "refresh": {
+      "A": [
+        [
+          "2025-06-03",
+          "human-review",
+          "available",
+          0
+        ],
+        [
+          "2025-06-04",
+          "seek-evidence",
+          "available",
+          2
+        ],
+        [
+          "2025-06-09",
+          "seek-evidence",
+          "elapsed",
+          2
+        ]
+      ],
+      "B": [
+        [
+          "2025-06-03",
+          "seek-evidence",
+          "available",
+          13
+        ],
+        [
+          "2025-06-09",
+          "seek-evidence",
+          "elapsed",
+          13
+        ]
+      ],
+      "C": [
+        [
+          "2025-06-03",
+          "human-review",
+          "available",
+          0
+        ],
+        [
+          "2025-06-04",
+          "seek-evidence",
+          "available",
+          2
+        ],
+        [
+          "2025-06-07",
+          "seek-evidence",
+          "available",
+          1
+        ],
+        [
+          "2025-06-09",
+          "seek-evidence",
+          "elapsed",
+          1
+        ]
+      ],
+      "D": [
+        [
+          "2025-06-03",
+          "human-review",
+          "available",
+          0
+        ],
+        [
+          "2025-06-04",
+          "seek-evidence",
+          "available",
+          2
+        ],
+        [
+          "2025-06-07",
+          "seek-evidence",
+          "available",
+          1
+        ],
+        [
+          "2025-06-09",
+          "human-review",
+          "elapsed",
+          0
+        ]
+      ]
+    },
+    "substitutes": {
+      "A": [
+        [
+          "2025-06-08",
+          "seek-evidence",
+          "available",
+          1
+        ],
+        [
+          "2025-06-08",
+          "seek-evidence",
+          "available",
+          1
+        ],
+        [
+          "2025-06-08",
+          "seek-evidence",
+          "available",
+          1
+        ],
+        [
+          "2025-06-08",
+          "seek-evidence",
+          "available",
+          1
+        ]
+      ],
+      "B": [
+        [
+          "2025-06-08",
+          "seek-evidence",
+          "available",
+          13
+        ],
+        [
+          "2025-06-08",
+          "seek-evidence",
+          "available",
+          13
+        ],
+        [
+          "2025-06-08",
+          "seek-evidence",
+          "available",
+          13
+        ],
+        [
+          "2025-06-08",
+          "seek-evidence",
+          "available",
+          13
+        ]
+      ],
+      "C": [
+        [
+          "2025-06-08",
+          "seek-evidence",
+          "available",
+          1
+        ],
+        [
+          "2025-06-08",
+          "seek-evidence",
+          "available",
+          1
+        ],
+        [
+          "2025-06-08",
+          "human-review",
+          "available",
+          0
+        ],
+        [
+          "2025-06-08",
+          "human-review",
+          "available",
+          0
+        ]
+      ],
+      "D": [
+        [
+          "2025-06-08",
+          "seek-evidence",
+          "available",
+          1
+        ],
+        [
+          "2025-06-08",
+          "human-review",
+          "available",
+          0
+        ],
+        [
+          "2025-06-08",
+          "human-review",
+          "available",
+          0
+        ],
+        [
+          "2025-06-08",
+          "human-review",
+          "available",
+          0
+        ]
+      ]
+    },
+    "complements": {
+      "A": [
+        [
+          "2025-06-08",
+          "seek-evidence",
+          "available",
+          2
+        ],
+        [
+          "2025-06-08",
+          "seek-evidence",
+          "available",
+          2
+        ],
+        [
+          "2025-06-08",
+          "seek-evidence",
+          "available",
+          2
+        ],
+        [
+          "2025-06-08",
+          "seek-evidence",
+          "available",
+          2
+        ]
+      ],
+      "B": [
+        [
+          "2025-06-08",
+          "seek-evidence",
+          "available",
+          13
+        ],
+        [
+          "2025-06-08",
+          "seek-evidence",
+          "available",
+          13
+        ],
+        [
+          "2025-06-08",
+          "seek-evidence",
+          "available",
+          13
+        ],
+        [
+          "2025-06-08",
+          "seek-evidence",
+          "available",
+          13
+        ]
+      ],
+      "C": [
+        [
+          "2025-06-08",
+          "seek-evidence",
+          "available",
+          2
+        ],
+        [
+          "2025-06-08",
+          "seek-evidence",
+          "available",
+          2
+        ],
+        [
+          "2025-06-08",
+          "seek-evidence",
+          "available",
+          1
+        ],
+        [
+          "2025-06-08",
+          "seek-evidence",
+          "available",
+          1
+        ]
+      ],
+      "D": [
+        [
+          "2025-06-08",
+          "seek-evidence",
+          "available",
+          2
+        ],
+        [
+          "2025-06-08",
+          "seek-evidence",
+          "available",
+          1
+        ],
+        [
+          "2025-06-08",
+          "seek-evidence",
+          "available",
+          1
+        ],
+        [
+          "2025-06-08",
+          "human-review",
+          "available",
+          0
+        ]
+      ]
+    }
+  },
+  "transitions": {
+    "AB": {
+      "human-review to seek-evidence": 24,
+      "hold-proposal to seek-evidence": 10,
+      "seek-evidence to seek-evidence": 41,
+      "hold-proposal to hold-proposal": 6
+    },
+    "AC": {
+      "human-review to human-review": 21,
+      "hold-proposal to hold-proposal": 16,
+      "seek-evidence to human-review": 4,
+      "seek-evidence to seek-evidence": 34,
+      "seek-evidence to hold-proposal": 3,
+      "human-review to hold-proposal": 3
+    },
+    "AD": {
+      "human-review to human-review": 17,
+      "hold-proposal to hold-proposal": 16,
+      "seek-evidence to human-review": 9,
+      "seek-evidence to seek-evidence": 28,
+      "human-review to hold-proposal": 7,
+      "seek-evidence to hold-proposal": 4
+    },
+    "CD": {
+      "human-review to human-review": 21,
+      "hold-proposal to hold-proposal": 22,
+      "seek-evidence to seek-evidence": 28,
+      "human-review to hold-proposal": 4,
+      "seek-evidence to human-review": 5,
+      "seek-evidence to hold-proposal": 1
+    }
+  },
+  "composition": {
+    "audienceGroups": {
+      "exporter": 76,
+      "supplier": 1,
+      "distributor": 1,
+      "financier": 1,
+      "regulator": 1,
+      "observer": 1
+    },
+    "distinctPacketsIgnoringId": 60,
+    "A": {
+      "rowAppearances": {
+        "local": 1885,
+        "public": 25
+      },
+      "blockingIssues": {
+        "recipient": 4,
+        "billedTo": 1,
+        "beneficiary": 1,
+        "operator": 1,
+        "site": 2,
+        "user": 1,
+        "restriction": 4,
+        "exposure": 4
+      },
+      "gaps": {
+        "beneficiary": 5,
+        "user": 13,
+        "beneficialOwner": 5,
+        "site": 8,
+        "operating": 1,
+        "serial": 5,
+        "use": 4,
+        "billedTo": 3,
+        "buyer": 5,
+        "permission": 10,
+        "restriction": 8,
+        "exposure": 3,
+        "recipient": 2,
+        "owner": 2,
+        "operator": 2,
+        "alert": 7
+      }
+    },
+    "B": {
+      "rowAppearances": {
+        "public": 25
+      },
+      "blockingIssues": {
+        "restriction": 2,
+        "exposure": 4
+      },
+      "gaps": {
+        "buyer": 81,
+        "billedTo": 81,
+        "beneficialOwner": 81,
+        "recipient": 81,
+        "owner": 81,
+        "operator": 81,
+        "user": 81,
+        "beneficiary": 81,
+        "serial": 81,
+        "site": 81,
+        "use": 81,
+        "permission": 81,
+        "restriction": 79,
+        "operating": 1,
+        "exposure": 3,
+        "alert": 6
+      }
+    },
+    "C": {
+      "rowAppearances": {
+        "local": 1885,
+        "shared": 24,
+        "public": 25
+      },
+      "blockingIssues": {
+        "recipient": 6,
+        "billedTo": 1,
+        "beneficiary": 1,
+        "operator": 1,
+        "site": 5,
+        "permission": 1,
+        "user": 1,
+        "restriction": 4,
+        "exposure": 4
+      },
+      "gaps": {
+        "user": 9,
+        "beneficialOwner": 5,
+        "site": 7,
+        "operating": 2,
+        "serial": 5,
+        "use": 4,
+        "billedTo": 3,
+        "buyer": 4,
+        "beneficiary": 3,
+        "permission": 7,
+        "restriction": 8,
+        "exposure": 3,
+        "recipient": 2,
+        "owner": 2,
+        "operator": 2,
+        "alert": 7
+      }
+    },
+    "D": {
+      "rowAppearances": {
+        "local": 1885,
+        "shared": 24,
+        "network": 20,
+        "public": 25
+      },
+      "blockingIssues": {
+        "recipient": 9,
+        "billedTo": 1,
+        "beneficiary": 1,
+        "serial": 1,
+        "operator": 1,
+        "site": 6,
+        "permission": 1,
+        "user": 1,
+        "restriction": 4,
+        "exposure": 4
+      },
+      "gaps": {
+        "user": 7,
+        "beneficialOwner": 4,
+        "site": 5,
+        "operating": 2,
+        "serial": 4,
+        "use": 4,
+        "billedTo": 3,
+        "buyer": 4,
+        "beneficiary": 3,
+        "permission": 7,
+        "restriction": 7,
+        "exposure": 3,
+        "recipient": 2,
+        "owner": 2,
+        "operator": 2,
+        "alert": 7
+      }
+    }
+  }
+}

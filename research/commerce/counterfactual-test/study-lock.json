@@ -1,0 +1,33 @@
+{
+  "version": "supplement/2",
+  "agreement": "cada3db9a52e85617d4f470ec654522950c5ba0434bf26b49e2cc25d346bfd2c",
+  "files": {
+    "concepts.tsv": "f0cb6ce4cf808b5deb58696e280ced65f04a99b6158dfbc8b3dc0ebed4021e5b",
+    "design.md": "fd7c73e9e82cb16e4c96b2c3ec63f72a8d8dfb11853f1dcd36c02535ab1e58c7",
+    "concept-lock.json": "b1fad967706024d368f815b74b109020d1fbb410d57234f1b2180c5ef48013d7",
+    "translation.md": "55beb3ae9eb833739ed87f3f8298a2808f3629af17d8131e87598577073611f4",
+    "deck.py": "fc2b99f5bb0531dae1b277a5891a9d5d1fc7a0b527389f8e64e18a88c113c441",
+    "judge.py": "1fd1c5127fc1997d63491b23b300fc3af9fd460b3dbd2c12edd8385ebcc22e1f",
+    "worksheet.py": "a3b5fe2aaa3b9419edfa70b8a492aa58e698b894a27d99ecbce36e3d16986d66",
+    "seal.py": "dac968e8b070f7f857cdabe3428f8acf7fc006994fd6cca2426462ffbd38552a",
+    "test_grade.py": "ee723130bc03b57f1c57188b67c22cb6f07867b299ca3be1f62141224a5cfbb7",
+    "key.tsv": "16657c8c91a79bae84b21574bee74d9dd32411523e90a179fcabcf233b12ef1e",
+    "worksheet.json.xz": "b5567a5330f96a2905ce176324cead6e34f6af9315a826171af7975476ac2fa3"
+  },
+  "inputsSha256": "774d2ee122245ec370f0347810a83d3dc2f3ad6b16803597875b110236c9f17f",
+  "adjudicationsSha256": "c44d464480b805e62648a7e1786c0212b60afbac474ef4078dc00f28401a761f",
+  "worksheetScoreSha256": "b98aedbf3c9d58ca5778c57dc4190ac4d358550a85dfccf06f14b28b50dc44ad",
+  "counts": {
+    "Commercial": 24,
+    "Physical": 28,
+    "Integrity": 32,
+    "Timing": 40,
+    "Exposure": 36,
+    "Controls": 28,
+    "Information": 40,
+    "Increment": 96,
+    "Invalid": 20
+  },
+  "limits": "Local clock, assessor-authored cases and worksheet, no practitioner approval. Candidate identifier received before lock, no candidate source or outputs reviewed.",
+  "capturedUtc": "2026-12-17T11:39:34+00:00"
+}

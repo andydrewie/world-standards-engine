@@ -20,6 +20,7 @@ function selectValue(key,v){
  if(key==="party"||key==="lane"||key==="status"||key==="day")state.edgeCap=12;
  if(key==="timeline")state.recordCap=10;
  if(key==="role")resetRoles();
+ if(key==="batch")user.batch=null;
  if(key==="sequence")user.holder=null;
  if(key==="joint")resetJoint();
  if(key==="scene")state.simDate=catalog.scenes.find(f=>f.id===v).focus;
@@ -30,6 +31,8 @@ function selectValue(key,v){
 function navigate(name){
  if(["brief","review","finance","history","trial","atlas"].includes(name)){
    state.section=name;
+ }else if(name==="orders"){
+   selectValue("batch","shared");state.section="review";state.fileType="batch";
  }else if(name==="fields"){
    selectValue("role","address");state.section="review";state.fileType="fields";
  }else if(name==="lease"){
@@ -101,7 +104,7 @@ function clearDraftResult(){
 }
 document.addEventListener("input",evt=>{
  const node=evt.target;
- if(node.matches("#edit-form input,#raw,#earlier,#texts,#roleJson,#sequenceJson,#registerJson,#jointJson,#confirmation input,#confirmation textarea")){
+ if(node.matches("#edit-form input,#raw,#earlier,#texts,#roleJson,#batchJson,#bookJson,#sequenceJson,#registerJson,#jointJson,#confirmation input,#confirmation textarea")){
     // An edit in progress invalidates any still outstanding form response.
     if(document.body.classList.contains("busy")){generation++;busy(false);}
  }
@@ -111,6 +114,11 @@ document.addEventListener("input",evt=>{
  if(node.id==="raw"){user.raw=node.value;clearDraftResult();}
  if(node.id==="earlier"){user.prior=node.value;clearDraftResult();}
  if(node.id==="texts"){user.texts=node.value.split("\n");user.draft=null;$("#draft-area").replaceChildren();}
+ if(node.id==="batchJson"||node.id==="bookJson"){
+   user.batch={packet:$("#batchJson").value,register:$("#bookJson").value,dirty:true};
+   $("#batch-result").hidden=true;
+   $("#batch-state").textContent=tr("Recheck the new packet against the holder’s record.","請將新資料與保管方的紀錄重新核對。");
+ }
  if(node.id==="sequenceJson"||node.id==="registerJson"){
    user.holder={packet:$("#sequenceJson").value, register:$("#registerJson").value, dirty:true};
    $("#sequence-result").hidden=true;
@@ -202,6 +210,13 @@ document.addEventListener("submit",async evt=>{
  const submit=form.querySelector("button[type=submit],button:not([type])"); if(submit)submit.disabled=true;
  try{
    const name=state.case;
+   if(form.id==="batch-form"){
+     const packet=$("#batchJson").value, register=$("#bookJson").value;
+     const result=await api("balance",{packet,register});
+     if(g!==generation)return;
+     user.batch={packet:JSON.parse(packet),register:JSON.parse(register),result,dirty:false};
+     return render("#batch-result");
+   }
    if(form.id==="sequence-form"){
      const packet=$("#sequenceJson").value, register=$("#registerJson").value;
      const result=await api("reconcile",{packet,register});

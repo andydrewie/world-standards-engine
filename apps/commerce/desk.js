@@ -12,7 +12,7 @@ const e=val=>String(val??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":
 const state={
    section:"brief", histTab:"review", day:"2025-04-09", desk:"exporter", mode:"A",
    sector:"", pair:"", claim:"", lane:"", status:"", party:"", evidence:"", timeline:"", recordCap:10, edgeCap:12,
-   fileType:"review", sequence:"gap", role:"alert", case:"changed-user", fileTab:"review", caseGroup:"export", checkGroup:"priority",
+   fileType:"review", batch:"shared", sequence:"gap", role:"alert", case:"changed-user", fileTab:"review", caseGroup:"export", checkGroup:"priority",
    financeType:"linked", leaseAsOf:"2026-11-05", leaseStart:"2029-10-31", leaseEnd:"2029-10-31", leaseRisk:"",
    joint:"overlap", scene:"receipt", simDate:"2025-06-07", simDesk:"exporter", simTab:"conditions",
    notice:"sent", dayN:"2026-12-15", deskN:"distributor", trace:"aligned", art:"h20",
@@ -147,6 +147,7 @@ function atlas(){
    ${mark((pos+1)+" / "+art.plates.length)}${pos+1<art.plates.length?move(pos+1,tr("Next →","下一張 →")):"<span></span>"}</div>
    ${select("art",tr("Drawing","圖解"),art.plates.map((p,i)=>[p,(i+1)+" · "+art.images[p+"-"+lang+".svg"].title]))}
    ${illustration(key,art.images[key+"-"+lang+".svg"].desc)}
+   ${key==="balance"?go(tr("Review the batch","覆核這批申請"),"orders"):""}
    ${key==="ecosystem"?go(tr("Inspect the dated records","檢視時點紀錄"),"companies"):""}
    ${note(isResearch?tr("Research model. Its value over years of institutional use remains to be established.","長期研究模型。仍須透過機構長期使用檢驗價值。"):
    tr("The observed facts and the fictional exercises have separate evidence files. No diagram certifies a transaction.","公開事實與虛構練習分別建檔。圖解不代表對交易的認證。"))}
@@ -174,5 +175,5 @@ function home(){
  <p>${tr("WSE is a decision model for institutions. It compares a proposal with dated evidence, rules and financial limits. It returns reasons to pause, questions to resolve or a file ready for human review.","WSE 是機構決策模型。它將提案與特定日期的證據、規則及財務限額逐項核對，列出暫停原因、待解問題，或交由獲授權人員覆核。")}</p></div>
  <div class="shelf">${shelf.map(([kind,title,msg,dest,label],i)=>`<section><span class="eyebrow">0${i+1} · ${kind}</span><h3>${title}</h3><p>${msg}</p>${go(label,dest)}</section>`).join("")}</div>
  <div class="leading">${subhead(tr("Where the claim stops","證據能支持到哪裡？"))}${note(tr("A careful worksheet reached the same decisions on the same records. The strongest opportunity is getting a trustworthy record to the right reviewer while an option remains. Cost and time savings need a real trial.","用同一批紀錄，審慎填寫的工作表得出相同結果。較值得驗證的是在選項仍有效時，將可信紀錄送達負責人。成本及時間效益仍待實測。"))}
- <div class="actions">${go(tr("Trace the sources","核對來源"),"sources")}${go(tr("Check a delivery address","查核送貨地址"),"fields")}${go(tr("Stress a real contract","測試已申報契約"),"lease")}${go(tr("See the decision architecture","查看決策架構"),"architecture")}</div></div>`;
+ <div class="actions">${go(tr("Trace the sources","核對來源"),"sources")}${go(tr("Check a delivery address","查核送貨地址"),"fields")}${go(tr("Combine two orders","合併兩張訂單"),"orders")}${go(tr("Stress a real contract","測試已申報契約"),"lease")}${go(tr("See the decision architecture","查看決策架構"),"architecture")}</div></div>`;
 }

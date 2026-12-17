@@ -42,8 +42,12 @@ GROUPS = (("Parties and rights", "當事人與權利"),
           ("Rules and evidence", "規則與佐證"),
           ("Disclosure, capital and corrections", "揭露、資金與更正"),
           ("NVIDIA and a separate timing test", "NVIDIA 與獨立的時序實驗"),
-          ("Named roles and filing dates", "公司角色與申報日期"))
+          ("Named roles and filing dates", "公司角色與申報日期"),
+          ("Shared export limits", "共用出口額度"))
 READABLE_BASIS = {
+    "record/balance.md": ("Test design", "測試設計"),
+    "wse/commerce/allocations.py": ("Shared example", "共用額度案例"),
+    "wse/commerce/balance.py": ("Balance calculation", "餘額計算"),
     "edgar-clock/clock.json": ("Event and publication dates", "事件與公開日期"),
     "edgar-clock/sources.json": ("Filing records", "申報紀錄"),
     "edgar-clock/README.md": ("Reconstruct the dates", "重建時序"),

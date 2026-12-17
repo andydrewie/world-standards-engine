@@ -23,6 +23,8 @@
 
 **公司角色與申報日期** · [NVIDIA 生態系中誰負責什麼？](#ecosystem) · [EDGAR 上何時能對照兩份資料？](#edgar) · [調降目標後，獎酬增加了嗎？](#proxy)
 
+**共用出口額度** · [剩餘額度夠兩筆申請嗎？](#balance)
+
 <a name="roles"></a>
 
 ## 01 · 誰會使用這批硬體？
@@ -301,3 +303,22 @@ EDGAR 記載的兩封信函申報及受理日期都在 7 月。這兩封信與 9
 **依據** · [檢驗其他解釋](../../../research/commerce/option-falsification/README.md) · [公式及原始紀錄](../../../research/commerce/option-falsification/index.json) · [金額與日期](../../../research/commerce/nvidia/timeline.json)
 
 **美國證交會原始資料** · [8-K 第 8.01 項，通知及申報日期](https://www.sec.gov/Archives/edgar/data/1045810/000104581025000082/nvda-20250409.htm) · [DEF 14A 第 44 至 48 頁，目標、上限及調節表](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000036/nvda-20260512.htm) · [5 月 12 日發布索引，第 113 行](https://www.sec.gov/Archives/edgar/daily-index/2026/QTR2/master.20260512.idx)
+
+<a name="balance"></a>
+
+## 16 · 剩餘額度夠兩筆申請嗎？
+
+**實驗模型** · 虛構的 AC-8 出口案有兩項內部上限，分別為 1,200 台及 600 萬美元。已出貨 400 台、200 萬美元，剩餘 800 台、400 萬美元。A 申請全部餘額，B 申請 1 台、5,000 美元。兩筆分開看都未超額。已出貨與兩筆申請合計 1,201 台、6,005,000 美元，應暫緩整批申請。兩者沒有優先順序，也都未獲准出貨。
+
+<picture>
+  <source media="(max-width: 760px)" srcset="balance-zh-small.svg">
+  <img width="100%" src="balance-zh.svg" alt="虛構的 AC-8 出口案有兩項內部上限，分別為 1,200 台及 600 萬美元。已出貨 400 台、200 萬美元，剩餘 800 台、400 萬美元。A 申請全部餘額，B 申請 1 台、5,000 美元。兩筆分開看都未超額。已出貨與兩筆申請合計 1,201 台、6,005,000 美元，應暫緩整批申請。兩者沒有優先順序，也都未獲准出貨。">
+</picture>
+
+2026 年 12 月 15 日，兩組看到同一筆餘額。若只執行 A（PO-800），餘額會歸零。若只執行 B（PO-801），會剩下 799 台及 3,995,000 美元。12 月 2 日的出貨只計一次，再合併檢查兩筆申請。合計數量和金額都超過上限。
+
+本例的內部條件不允許超額，無法據此推定法定規則或容許差額。提請權責人員核准前，須先核對共用台帳。此項查核不會預留額度，也未指定哪一組優先。
+
+[Mermaid](balance-zh.mmd) · [手機版 SVG](balance-zh-small.svg) · [寬版 SVG](balance-zh.svg)
+
+**依據** · [測試設計](../../../research/commerce/record/balance.md) · [export.json](../../../cases/commerce/export.json) · [共用額度案例](../../../wse/commerce/allocations.py) · [餘額計算](../../../wse/commerce/balance.py)

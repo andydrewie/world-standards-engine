@@ -270,6 +270,20 @@ class Run:
         expect(value["handoff"]=="human-review","blocked legitimate reduction")
         self.pick("sequence","correction")
         self.measure("correction",(320,))
+        self.pick("fileType","batch")
+        for choice,route in (("alone","human-review"),("shared","hold-proposal"),
+                             ("released","human-review"),("returned","hold-proposal"),
+                             ("value","hold-proposal"),("unverified-value","seek-evidence")):
+            if choice=="unverified-value":
+                self.action("#batch",choice)
+            else:
+                self.pick("batch",choice)
+            self.measure("batch-"+choice)
+            found=self.save(2,"batch",choice)
+            expect(found["handoff"]==route and not found["reservedByReview"],"incorrect allocation")
+            if choice=="shared":
+                expect(all(r["handoff"]=="human-review" for r in found["orders"]),"incorrect individual result")
+                expect("5,000" in self.pg.locator("#batch-result").inner_text(),"missing shortfall")
         self.pick("fileType","fields")
         self.pick("role","alert")
         self.measure("processor-alert")
@@ -352,7 +366,20 @@ class Run:
         register.fill(original)
         self.action("#sequence-form [type=submit]")
         self.save(2,"sequence","gap")
-        self.counts["checkedEdits"]+=1
+        self.pick("fileType","batch")
+        self.pick("batch","shared")
+        self.pg.locator("#batch-edit summary").click()
+        book=self.pg.locator("#bookJson")
+        old=book.input_value()
+        book.fill(old.replace("holder-receipt/1","holder-receipt/8"))
+        expect(self.pg.locator("#batch-result").is_hidden(),"stale line result")
+        self.pg.locator("#batch-form [type=submit]").click()
+        self.pg.wait_for_selector("#batch-form [role=alert]")
+        self.measure("wrong-batch-receipt",(320,))
+        book.fill(old)
+        self.action("#batch-form [type=submit]")
+        self.save(2,"batch","shared")
+        self.counts["checkedEdits"]+=2
         self.pick("fileType","review")
         self.pick("case","advance")
         self.pick("fileTab","edit")

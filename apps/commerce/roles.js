@@ -4,8 +4,8 @@ function resetRoles(){
  Object.assign(user,{roleResult:null,roleText:null,roleSaved:null,roleDirty:false});
 }
 async function transaction(){
- return tabs("fileType",[["review",tr("Order review","訂單覆核")],["fields",tr("Who was screened?","查過哪些人？")],["sequence",tr("Earlier filings","歷次送審")]])+
-   (state.fileType==="sequence"?await sequencePage():state.fileType==="fields"?await roleReview():await fileReview());
+ return tabs("fileType",[["review",tr("Order review","訂單覆核")],["fields",tr("Who was screened?","查過哪些人？")],["sequence",tr("Earlier filings","歷次送審")],["batch",tr("Shared balance","共用額度")]])+
+   (state.fileType==="batch"?await batchPage():state.fileType==="sequence"?await sequencePage():state.fileType==="fields"?await roleReview():await fileReview());
 }
 const fieldIssue=c=>({
  "inactive-target":tr("Check why the opinion names an inactive record.","核對覆核意見為何指向失效的紀錄。"),
@@ -143,4 +143,80 @@ async function sequencePage(){
  </div><aside class="stack"><div class="paper flow"><h3>${tr("Each record against the request","各版資料與本次申請比對")}</h3>${comparisons}</div>
  ${note(tr("The register must be complete. If an earlier file and its register entry both disappear, this check can miss a payment.",
            "登錄簿須完整。若先前文件與登錄資料同時遺失，這項查核可能漏掉付款。"),true)}</aside></div>`;
+}
+
+// A quantity consumed by a shipment replaces that reservation. The common
+// snapshot has no authority to create, release or restore an entitlement.
+async function batchPage(){
+ const name=state.batch,saved=user.batch;
+ const packet=saved?.packet??await api("batch-example",{name});
+ const register=saved?.register??await api("batch-register",{name});
+ const pretty=v=>typeof v==="string"?v:JSON.stringify(v,null,2);
+ const intro=head(tr("Synthetic export · private register","虛構出口案｜內部登錄簿"),
+   tr("Can both orders fit?","兩張訂單能一起出貨嗎？"),
+   tr("Two teams can each see enough room for their own order. Check all pending requests against one balance before committing.",
+   "兩個團隊可能各自看到足夠的額度。承諾交貨前，先把所有待審需求放在同一份餘額表上核對。"));
+ const opts=`<div class="picker">${select("batch",tr("Which records are on file?","目前有哪些紀錄？"),options(catalog.balances))}
+ ${shortcuts("batch",[["alone",tr("Larger order alone","只看大筆訂單")],["shared",tr("Both orders","合併訂單")],
+    ["returned",tr("Goods returned","貨物已退回")],["released",tr("Unused space released","解除未用預留量")],
+    ["value",tr("One cent over","超過一美分")]])}</div>`;
+ const form=isLocal?`<details id="batch-edit"><summary>${tr("Check a synthetic file and receipt","核對自訂虛構資料與回執")}</summary>
+ <div class="inside"><form id="batch-form" class="flow">
+ ${note(tr("Supply a separately retained receipt. It pins the submitted file. It cannot expose a shipment missing from both records.",
+    "提供另行保存的回執，用來確認送審內容。如果出貨紀錄在兩邊都遺漏，就查不出來。"))}
+ <label>${tr("Orders and movement schedule","訂單及異動明細")}
+ <textarea spellcheck="false" id="batchJson" rows="9" required>${e(pretty(packet))}</textarea></label>
+ <label>${tr("Independent receipt","獨立保存的回執")}
+ <textarea spellcheck="false" id="bookJson" rows="4" required>${e(pretty(register))}</textarea></label>
+ <button class="btn" type="submit">${tr("Check the balance","核對可用餘額")}</button>
+ <p id="batch-state" role="status">${saved?.dirty?tr("Unsubmitted changes","變更尚未送出"):""}</p></form></div></details>`:"";
+ if(saved?.dirty)return intro+opts+form+'<div id="batch-result" hidden></div>';
+ const v=saved?.result??await api("batch",{name}), b=v.balance;
+ const summary=({
+  shared:tr("Each team sees 800 devices available. Together they need 801. The batch exceeds the internal limit by one device and US$5,000.",
+           "兩個團隊各自看到可用 800 台，合計卻要 801 台。整批超出內部限額一台及 5,000 美元。"),
+  alone:tr("The larger request exactly uses both balances. A referral alone reserves nothing.",
+           "較大的一筆剛好用完兩種額度。送審不會預留額度。"),
+  quantity:tr("The value fits. The count exceeds the limit by one device.","金額符合要求，但數量多一台。"),
+  value:tr("The quantity fits. The combined value exceeds the limit by one cent.","數量剛好符合，合計金額超出一美分。"),
+  released:tr("399 devices shipped. A verified cancellation removes the last reserved unit. The next 801 now fit.",
+    "已出貨 399 台。剩餘一台的預留量經核實已撤銷，下一批 801 台恰好符合。"),
+  converted:tr("399 shipped and one remains reserved. The original booking still accounts for 400 devices.",
+    "已出貨 399 台，仍預留一台。原先登錄的 400 台仍須全數計入。"),
+  returned:tr("A physical return does not replenish the balance in this policy. Obtain a separate rights review.",
+           "依本案政策，退回實物不會恢復可用額度。應另行查明相關權利。"),
+  "second-limit":tr("The grant has room. The company set a lower limit.","許可額度足夠，公司另有較低上限。"),
+  overlap:tr("A serial appears in both orders. Reconcile the physical allocation.","兩張訂單包含同一序號。應先查清實際配貨。"),
+  "new-user":tr("The new user falls outside the recorded scope. Obtain an updated examination.",
+    "新使用者不在原紀錄範圍內，須重新查核。"),
+  denied:tr("A refusal still stops the proposal even with room in the register.","即使登錄簿有餘額，許可遭拒仍須暫停。"),
+  restricted:tr("The end-use file remains unavailable.","仍無法查閱最終用途檔案。"),
+  stale:tr("Obtain a current register before relying on these figures.","須先取得最新登錄簿才可採用這些數字。"),
+  unconfirmed:tr("An unconfirmed prior shipment could change the figures. Check the original movement record.",
+                "前一批尚未獲證實，可能影響試算。請查出貨原始紀錄。"),
+  "unverified-value":tr("An invoice alone cannot establish the value charged against this line.",
+                "僅憑發票無法確定應扣抵多少許可金額。")
+ })[name];
+ const volume=(u,c)=>Number(u).toLocaleString("en-US")+tr(Math.abs(u)===1?" device":" devices"," 台")+" · "+money(c);
+ const table=b.limits.map(item=>`<div class="record flow"><h3>${e(item.key==="grant"?tr("Grant line","許可項次"):item.key)}</h3>
+    ${dl([[tr("Stipulated limits","指定上限"),volume(item.units.limit,item.cents.limit)],
+          [tr("After earlier use","扣除先前用量後"),volume(item.units.before,item.cents.before)],
+          [tr("This batch","本次申請"),volume(b.requested.units,b.requested.cents)],
+          [tr("After both deductions","兩者扣除後"),volume(item.units.after,item.cents.after)]])}</div>`).join("");
+ const other=v.orders.map(r=>`<div class="record flow"><div class="row"><strong>${e(r.order)}</strong>${tag(r.handoff)}</div>
+ ${dl([[tr("Shipment","出貨"),r.move],[tr("Line value","扣抵金額"),money(r.allocatedValueMinor)],
+ [tr("Trade issues","交易待辦"),listText([...r.blocking,...r.open])]])}</div>`).join("");
+ return intro+opts+form+`<div id="batch-result" class="aside reverse">
+ <div class="stack">
+ ${outcome(v.handoff,v.asOf+" · "+e(v.line.instrument),
+    saved?tr("Review this batch against the supplied record. Check each unresolved condition.","請依所附紀錄核對這批申請，逐項檢查未決條件。"):summary)}
+ <div class="paper flow"><h3>${tr("Conditional arithmetic","有前提的試算")}</h3>
+ ${table}${dl([[tr("Stops","停止原因"),listText(v.blocking)],[tr("Still open","待補查"),listText(v.open)]])}</div>
+ ${note(tr("One line, whole devices and reviewed US dollar values. This fictional company permits no overage. Check the actual instrument and refresh the ledger. Nothing was reserved.",
+ "單一項次，採用整台數與覆核過的美元金額。本虛構公司不容許超額。請核對實際許可及最新登錄狀態，這次覆核未預留額度。"),true)}
+ <div class="paper flow"><div class="tools">${download("batch",packet,tr("Requests and book","申請與登錄紀錄"))}
+ ${download("receipt",register,tr("Receipt","回執"))}${download("review",v,tr("Result","結果"))}</div>
+ ${jsonBox(tr("Inspect internal result","檢視內部結果"),v)}</div>
+ </div><aside class="stack"><div class="paper flow"><h3>${tr("Order review alone","分別覆核訂單")}</h3>${other}</div>
+ ${go(tr("See the two-order example","看兩張訂單的圖解"),"balance")}</aside></div>`;
 }

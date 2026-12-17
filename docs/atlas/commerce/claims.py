@@ -7,6 +7,7 @@ import unittest
 from xml.etree import ElementTree as ET
 
 from wse import freight
+from wse.commerce import allocations, balance
 from wse.commerce import economics, evidence, examples, obligations, operations, option, privacy, regulation, scenarios
 
 from .catalog import CODES, Graph, HERE, PLATES, ROOT
@@ -338,6 +339,49 @@ class CommercePlates(unittest.TestCase):
             self.assertEqual(g.nodes["cash"][1], "200%")
             self.assertEqual([s.rsplit(" ", 1)[-1] for s in g.nodes["shares"][1:]], ["150%", "200%"])
         self.visit("proxy", "H20", 2025, 2026, 190, 160, "215.9", 120, 96, "137.3", "150%", "200%")
+
+    def test_balance(self):
+        data = allocations.example("shared")
+        line, book = data["line"], data["schedule"]
+        self.assertEqual((line["product"], line["unit"], line["currency"]), ("AC-8", "device", "USD"))
+        self.assertEqual(book["asOf"], "2026-12-15")
+        self.assertEqual([r["proposal"]["order"] for r in data["orders"]], ["PO-800", "PO-801"])
+        self.assertEqual(data["orders"][0]["proposal"], self.case("export")["proposal"])
+        cap, = book["limits"]
+        shipped, = book["entries"]
+        a, b = book["batch"]
+        self.assertEqual((shipped["kind"], shipped["day"], shipped["proof"]),
+                         ("ship", "2026-12-02", "independent"))
+        self.assertEqual(len({r["move"] for r in (shipped, a, b)}), 3)
+        self.assertEqual([(r["units"], r["cents"]) for r in (cap, shipped, a, b)],
+                         [(1200, 600_000_000), (400, 200_000_000), (800, 400_000_000), (1, 500_000)])
+        # The opening split is identical on both dimensions. Count the shipped movement once.
+        for dim in ("units", "cents"):
+            self.assertEqual(3*shipped[dim], cap[dim])
+        for batch, remaining in (([a], (0, 0)), ([b], (799, 399_500_000)),
+                                  ([a, b], (-1, -500_000)), ([b, a], (-1, -500_000))):
+            result = balance.check(book | {"batch": batch})
+            self.assertTrue(all(item["fitsBoth"] for item in result["individually"]))
+            self.assertEqual(result["handoff"], "hold-proposal" if len(batch) == 2 else "human-review")
+            self.assertFalse(result["recordedReservation"] or any(result["permissions"].values()))
+            for dim, left in zip(("units", "cents"), remaining, strict=True):
+                total = shipped[dim] + sum(r[dim] for r in batch)
+                self.assertEqual(cap[dim]-total, left)
+                self.assertEqual(result["limits"][0][dim], dict(
+                    limit=cap[dim], before=cap[dim]-shipped[dim], after=left, over=max(0, -left)))
+        for g in atlas_graphs("balance"):
+            self.assertIn("balance --> a & b", g.edges)
+            self.assertIn("a & b --> total", g.edges)
+            for key, units, usd in (("limit", 1200, 6_000_000), ("shipped", 400, 2_000_000),
+                                    ("balance", 800, 4_000_000), ("a", 800, 4_000_000),
+                                    ("b", 1, 5_000), ("total", 1201, 6_005_000)):
+                unit = "台" if g.lang else ("unit" if units == 1 else "units")
+                start = 2 if key == "limit" else 1
+                self.assertEqual(g.nodes[key][start:start+2], [f"{units:,} {unit}", f"US${usd:,}"])
+            self.assertEqual(g.nodes["excess"], ["超出 1 台", "超出 US$5,000"] if g.lang else
+                             ["1 unit over", "US$5,000 over"])
+        self.visit("balance", "AC-8", "1,200", "1,201", 400, 800, "US$6,000,000", "US$2,000,000",
+                   "US$4,000,000", "US$5,000", "US$6,005,000")
 
 
 if __name__ == "__main__":

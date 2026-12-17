@@ -30,7 +30,7 @@ def brief(op, value, language="en"):
 
     x = value
     if op == "list":
-        for group, cmd in (("cases","demo"),("roles","roles"),("joint","joint"),("scenes","trial"),("notice","notice")):
+        for group, cmd in (("cases","demo"),("balances","batch"),("sequences","sequence"),("roles","roles"),("joint","joint"),("scenes","trial"),("notice","notice")):
             for row in value[group]:
                 yield line(f"{cmd} {row['id']}",local(row))
         return
@@ -68,6 +68,22 @@ def brief(op, value, language="en"):
             item = next((c for c in x["checks"] if c["id"]==r["condition"]), None)
             if item:
                 yield f"• {item['id']} · {r['owner']}  " + (item["zh"] if zh else r["action"])
+    elif op in ("balance","batch"):
+        c=x["balance"]
+        def volume(r):
+            return f"{r['units']:,} " + tr("device" if abs(r["units"])==1 else "devices","台") + "  ·  " + dollars(r["cents"])
+        yield line(tr("Batch","合併覆核"),route(x["handoff"])+"  ·  "+x["handoff"])
+        yield line(tr("Internal register","內部登錄簿"),x["asOf"]+"  "+x["line"]["instrument"])
+        for r in x["orders"]:
+            yield line(r["move"],tr("Order alone","單看訂單")+"  ·  "+route(r["handoff"]))
+        yield line(tr("Shipped or reserved","已出貨或預留"),volume(c["used"]))
+        yield line(tr("Proposals together","本批合計"),volume(c["requested"]))
+        for r in c["limits"]:
+            yield line(r["key"],tr("After this batch","合併後餘額")+"  "+volume({k:r[k]["after"] for k in ("units","cents")}))
+        yield line(tr("Stops","停止原因"),ids(x["blocking"]))
+        yield line(tr("Unresolved","待核事項"),ids(x["open"]))
+        yield tr("Conditional comparison only. Verify the live register. No capacity reserved.",
+                 "僅依前提試算。仍須核實最新登錄簿，未預留任何額度。")
     elif op in ("roles","role-review"):
         yield line(tr("Combined","合併覆核"),route(x["handoff"])+"  ·  "+x["handoff"])
         yield line(tr("Order alone","單看原訂單"),route(x["merchantHandoff"]))

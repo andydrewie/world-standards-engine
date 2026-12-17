@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 
-from . import (desk, engine, ecosystem, epcis, facility, facility_examples, history, intake,
+from . import (allocations, desk, engine, ecosystem, epcis, facility, facility_examples, history, intake,
                library, history_review, notice, parties, requirements, role_examples, scenarios, schema)
 from .wire import decode, need, exact, token
 
@@ -34,6 +34,7 @@ def calendar():
 
 def catalog():
     return dict(version=ENCODING, cases=list(library.CATALOG.values()),
+                balances=[dict(id=k,en=en,zh=zh) for k,(en,zh) in allocations.CHOICES.items()],
                 sequences=[dict(id=k,en=en,zh=zh) for k,(en,zh) in history_review.CHOICES.items()],
                 lease=dict(asOf=LEASE_WINDOWS, dates=LEASE_DATES, exceptions=LEASE_EXCEPTIONS),
                 **{key: [dict(id=k, en=en, zh=zh) for k,(en,zh) in values.items()]
@@ -101,6 +102,7 @@ def run(op, **params):
     """Return plain JSON. Never silently repair a malformed supplied packet."""
     fields = {
         "list":"", "schema":"kind", "registry":"", "example":"name", "demo":"name", "pair":"name",
+        "batch-example":"name", "batch-register":"name", "batch":"name", "balance":"packet register",
         "sequence-example":"name", "sequence-register":"name", "sequence":"name", "reconcile":"packet register",
         "evaluate":"packet", "compare":"before packet", "amend":"packet edits",
         "replay":"packet report digest", "joint":"name details", "facility-example":"name",
@@ -131,6 +133,17 @@ def run(op, **params):
         return SCHEMAS[v["kind"]]
     if op == "registry":
         return requirements.registry()
+    if op in ("batch-example","batch-register","batch","balance"):
+        from .wire import sha
+        if op=="balance":
+            return allocations.review(decode(v["packet"]),decode(v["register"]))
+        items=allocations.example(v["name"])
+        register=dict(version="holder-receipt/1",digest=sha(items))
+        if op=="batch-example":
+            return items
+        if op=="batch-register":
+            return register
+        return allocations.review(items,register)
     if op in ("sequence-example","sequence-register","sequence","reconcile"):
         from . import wire
         if op == "reconcile":

@@ -23,6 +23,8 @@ The transaction cases are fictional. Some reuse a lot or invoice to compare sepa
 
 **Named roles and filing dates** · [Who does what around NVIDIA?](#ecosystem) · [When did EDGAR show both?](#edgar) · [Did lower goals raise payouts?](#proxy)
 
+**Shared export limits** · [Can one balance cover both?](#balance)
+
 <a name="roles"></a>
 
 ## 01 · Who will use the hardware?
@@ -301,3 +303,22 @@ Hold the FY2026 results fixed and compare each to its original and adjusted stre
 **Basis** · [Test the alternatives](../../../research/commerce/option-falsification/README.md) · [Formula and source records](../../../research/commerce/option-falsification/index.json) · [Amounts and dates](../../../research/commerce/nvidia/timeline.json)
 
 **SEC records** · [8-K, Item 8.01, notice and filing dates](https://www.sec.gov/Archives/edgar/data/1045810/000104581025000082/nvda-20250409.htm) · [DEF 14A pp. 44–48, goals, caps and reconciliation](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000036/nvda-20260512.htm) · [12 May dissemination index, line 113](https://www.sec.gov/Archives/edgar/daily-index/2026/QTR2/master.20260512.idx)
+
+<a name="balance"></a>
+
+## 16 · Can one balance cover both?
+
+**Experimental** · A fictional AC-8 export line has strict internal limits of 1,200 units and US$6,000,000. Shipping 400 units worth US$2,000,000 leaves 800 units and US$4,000,000. A requests that entire balance. B requests one unit worth US$5,000. Either fits alone. Counting both and the earlier shipment gives 1,201 units and US$6,005,000. Pause the batch. Neither request has priority or shipping approval.
+
+<picture>
+  <source media="(max-width: 760px)" srcset="balance-en-small.svg">
+  <img width="100%" src="balance-en.svg" alt="A fictional AC-8 export line has strict internal limits of 1,200 units and US$6,000,000. Shipping 400 units worth US$2,000,000 leaves 800 units and US$4,000,000. A requests that entire balance. B requests one unit worth US$5,000. Either fits alone. Counting both and the earlier shipment gives 1,201 units and US$6,005,000. Pause the batch. Neither request has priority or shipping approval.">
+</picture>
+
+On 15 December 2026 both teams see the same balance. Request A (PO-800) would use it all. Request B (PO-801) alone would leave 799 units and US$3,995,000. Count the 2 December shipment once and check both proposals together. The batch exceeds both limits.
+
+These internal limits allow no overage in this exercise. The example sets no legal rule or tolerance. Reconcile the shared register before seeking human authorization. This check reserves nothing and gives neither team priority.
+
+[Mermaid](balance-en.mmd) · [Mobile SVG](balance-en-small.svg) · [Wide SVG](balance-en.svg)
+
+**Basis** · [Test design](../../../research/commerce/record/balance.md) · [export.json](../../../cases/commerce/export.json) · [Shared example](../../../wse/commerce/allocations.py) · [Balance calculation](../../../wse/commerce/balance.py)

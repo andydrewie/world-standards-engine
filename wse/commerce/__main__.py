@@ -32,6 +32,11 @@ def parser():
     command("pair","Compare a named transaction with its listed predecessor", "name",short=True)
     command("evaluate","Evaluate a local proposal file", "packet",short=True)
     command("compare","Re-evaluate two versions and retain unresolved earlier findings", "before","packet",short=True)
+    command("batch-example","Emit synthetic export requests and a shared schedule","name")
+    command("batch-register","Emit a trusted receipt for a named example only","name")
+    command("batch","Review proposed exports against their shared balance","name",short=True)
+    command("balance","Check one scoped export batch against a separately retained receipt",
+            "packet","register",short=True)
     command("sequence-example","Emit synthetic chronological packets", "name")
     command("sequence-register","Illustrative external register for a named example only", "name")
     command("sequence","Compare all prior revisions to a named candidate", "name",short=True)

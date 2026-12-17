@@ -172,6 +172,19 @@ PLATES = (
         "以相同的 2026 財年實績分別套用兩套門檻。兩者的現金獎酬都達到目標額的 200%，單年度績效股票可歸屬股數"
         "也都達到目標股數的 150%（執行長）及 200%（其他列名高階主管）。這些是現金獎酬及可歸屬股數的比率上限。"
         "實際歸屬、最終報酬及行為是否改變須另查。兩圖皆從零起算，比例尺相同。")),
+    Plate("balance", "experimental", ("research/commerce/record/balance.md", "cases/commerce/export.json",
+                                     "wse/commerce/allocations.py", "wse/commerce/balance.py"), (
+        "On 15 December 2026 both teams see the same balance. Request A (PO-800) would use it all. "
+        "Request B (PO-801) alone would leave 799 units and US$3,995,000. Count the 2 December shipment once "
+        "and check both proposals together. The batch exceeds both limits.\n\n"
+        "These internal limits allow no overage in this exercise. The example sets no legal rule or tolerance. "
+        "Reconcile the shared register before seeking human authorization. This check reserves nothing and gives "
+        "neither team priority.",
+        "2026 年 12 月 15 日，兩組看到同一筆餘額。若只執行 A（PO-800），餘額會歸零。"
+        "若只執行 B（PO-801），會剩下 799 台及 3,995,000 美元。12 月 2 日的出貨只計一次，再合併檢查兩筆申請。"
+        "合計數量和金額都超過上限。\n\n"
+        "本例的內部條件不允許超額，無法據此推定法定規則或容許差額。提請權責人員核准前，"
+        "須先核對共用台帳。此項查核不會預留額度，也未指定哪一組優先。")),
 )
 
 

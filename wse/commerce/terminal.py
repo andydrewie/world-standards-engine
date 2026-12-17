@@ -1,0 +1,95 @@
+"""Concise terminal reports. The complete, stable interface is the JSON output."""
+from __future__ import annotations
+
+
+def dollars(n):
+    if n is None:
+        return "—"
+    return ("−" if n < 0 else "") + f"US${abs(n)//100:,}.{abs(n)%100:02d}"
+
+
+def brief(op, value, language="en"):
+    zh = language == "zh"
+
+    def tr(a,b):
+        return b if zh else a
+
+    def local(obj):
+        return obj[language]
+
+    def route(k):
+        return dict(zip(("hold-proposal","seek-evidence","human-review","reassess"), (
+            tr("Hold this proposal","暫停此提案"), tr("Obtain evidence","補取證據"),
+            tr("Refer for a human decision","轉交人工決策"), tr("Reassess","重新評估"))))[k]
+
+    def line(label, value):
+        return f"{label:<15}  {value}"
+
+    def ids(keys):
+        return ", ".join(keys) or "—"
+
+    x = value
+    if op == "list":
+        for group, cmd in (("cases","demo"),("joint","joint"),("scenes","trial"),("notice","notice")):
+            for row in value[group]:
+                yield line(f"{cmd} {row['id']}",local(row))
+        return
+    if op in ("demo","pair","evaluate","compare","trace"):
+        if op == "trace":
+            x = x["result"]
+        yield route(x["handoff"]) + "  ·  " + x["handoff"]
+        if "current" in x:
+            yield line(tr("Earlier","先前"),route(x["previous"]["handoff"]))
+            yield line(tr("Retained","支持仍有效"),ids(x["retainedSupport"]))
+            yield line(tr("Rechecked","重查"),ids(r["id"] for r in x["reconsidered"]))
+            yield line(tr("History open","歷史待查"),ids(x["unresolvedHistory"]))
+            x = x["current"]
+        p = x["proposal"]
+        yield line(tr("Action","擬議行動"),f"{x['action']}  {p['id']}  r{p['revision']}  {x['actionDate']}")
+        yield line(tr("Known by","資訊截至"),x["asOf"])
+        yield line(tr("Stops","停止原因"),ids(x["blocking"]))
+        yield line(tr("Unresolved","仍待釐清"),ids(x["open"]))
+        for k, en, tc in (("requestMinor","Request","金額"),("reserveCeilingMinor","Cash test only","僅現金測試"),
+                          ("maximumMinor","Numeric ceiling","數值上限")):
+            if x["calculations"].get(k) is not None:
+                yield line(tr(en,tc),dollars(x["calculations"][k]))
+        for r in x["worklist"]:
+            item = next((c for c in x["checks"] if c["id"]==r["condition"]), None)
+            if item:
+                yield f"• {item['id']} · {r['owner']}  " + (item["zh"] if zh else r["action"])
+    elif op in ("joint","facility"):
+        f = x["allocation"]
+        yield route(x["proposedFundingHandoff"])+"  ·  "+x["order"]
+        yield line(tr("Cash requested","申請合計"),dollars(f.get("total")))
+        yield line(tr("Numeric ceiling","數值上限"),dollars(f.get("maximum")))
+        yield line(tr("Stops","停止原因"),ids(k for k,v in x["tests"].items() if v in ("block","conflict")))
+        yield line(tr("Open","待查"),ids(k for k,v in x["tests"].items() if v=="open"))
+        bank = x["independentInstrument"]
+        yield line(tr("Bank review","另行審單"),str(bank.get("responseDeadline") or "—")+"  ·  "+route(bank["handoff"]))
+    elif op == "history":
+        yield x["asOf"]+"  ·  "+local(x["role"]["name"])+"  ·  "+local(x["evaluation"]["label"])
+        yield local(x["role"]["question"])
+        for track in x["evaluation"]["priorities"].values():
+            last = track["latest"]
+            if last:
+                yield line(local(track["name"]),f"{last['known']}  [{last['record']}] "+local(last["task"]))
+        yield line(tr("Still needed","仍需取得"),local(x["role"]["missing"]))
+        yield tr("No actual order or savings established.","無法證實特定訂單或可節省金額。")
+    elif op == "map":
+        for row in x["links"]:
+            yield f"{row['known']}  {row['id']}  {row['from']} → {row['to']}  {row['status']}  {local(row)}"
+        yield tr("Public context only. A lot requires its own records.","僅供查考。特定批次仍需獨立證據。")
+    elif op == "trial":
+        yield tr("Fictional study","虛構情境") + "  ·  " + x["asOf"] + "  ·  " + x["actor"]
+        for k,option in x["options"].items():
+            r=option["report"]
+            yield line(k, route(r["handoff"])+"  ·  "+ids(r["blocking"]+r["open"]))
+    elif op == "notice":
+        yield x["asOf"]+"  ·  "+x["actor"]+"  ·  "+route(x["handoff"])
+        for c in x["agreementSteps"]:
+            yield line(c["id"],c["state"]+"  ·  "+local(c))
+    else:
+        raise ValueError("omit --brief for this structured record")
+    if "digest" in value:
+        yield "SHA-256  "+value["digest"]
+    yield tr("Advisory only. No approval or execution authority.","僅供覆核。無核准或執行權限。")

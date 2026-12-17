@@ -1,0 +1,153 @@
+"""Local, stateless presentation boundary. All decisions are made in the reviewed modules.
+
+Every submitted file stays text until wire.decode. This avoids the loss of duplicate
+keys and large integer rounding at a JavaScript boundary. No arbitrary paths or URLs
+are accepted through this interface. No operation creates a new evidence attestation.
+"""
+from __future__ import annotations
+
+from copy import deepcopy
+
+from . import (desk, engine, ecosystem, epcis, facility, facility_examples, history, intake,
+               library, notice, requirements, scenarios, schema)
+from .wire import decode, need, exact, token
+
+SCHEMAS = {"request": schema.REQUEST, "result": schema.RESULT, "change": schema.CHANGE}
+CHOICES = {"joint": facility_examples.CASES, "notice": notice.CASES}
+ENCODING = "commerce-workbench/1"
+
+
+def catalog():
+    return dict(version=ENCODING, cases=list(library.CATALOG.values()),
+                **{key: [dict(id=k, en=en, zh=zh) for k,(en,zh) in values.items()]
+                   for key,values in CHOICES.items()},
+                scenes=[dict(id=k, start=r[0], end=r[1], through=r[2], focus=r[3], en=r[4], zh=r[5])
+                        for k,r in scenarios.SCENES.items()],
+                actors={k:v[0] for k,v in desk.ROLE.items()}, modes=history.MODES,
+                lanes=list(ecosystem.LANES.values()), statuses=list(ecosystem.STATUS),
+                first=history.FIRST, last=history.LAST, trace=epcis.EXAMPLES, confirmation=intake.CONFIRM)
+
+
+def date_args(v):
+    return {"since":v.get("since")} if v.get("since") else {}
+
+
+def _case(name):
+    return library.case(token(name, "case"))
+
+
+def _joint(name):
+    need(token(name, "facility") in facility_examples.CASES, "unknown linked example")
+    return facility_examples.fixture(name)
+
+
+def _review(packet, earlier=None):
+    if earlier is None:
+        return schema.report(engine.evaluate(packet))
+    return schema.report(engine.compare(earlier, packet), comparison=True)
+
+
+def _amend(before, edits):
+    """Re-enter proposed terms without validating them by copying the old approvals."""
+    schema.validate(before)
+    need(type(edits) is dict and 0 < len(edits) <= 24, "expected one to 24 changed fields")
+    allowed = {
+        "asOf","actionDate","proposal.amountMinor","proposal.quantity","proposal.account",
+        "proposal.roles.beneficiary","proposal.roles.seller","proposal.roles.endUser",
+        "proposal.roles.consignee","proposal.roles.operator","proposal.route.destination",
+        "proposal.use","proposal.site","terms.paidMinor","terms.dispute","terms.haircutBps",
+        "terms.seniorMinor","terms.collateralMinor","terms.limitMinor","finance.cashMinor",
+        "finance.stressMinor","finance.restoreDays","finance.committedMinor","finance.stockDays",
+        "finance.outstandingMinor","finance.shareBps","regulatory.licenseThrough",
+        "regulatory.licenseDenied","regulatory.knownViolation"}
+    data = deepcopy(before)
+    for path,value in edits.items():
+        need(path in allowed, "unsupported change field")
+        target = data
+        *parents, key = path.split(".")
+        for parent in parents:
+            target = target[parent]
+            need(isinstance(target, dict), "field not in this proposal")
+        need(key in target, "unknown field")
+        target[key] = value
+    need(data != before, "no change to review")
+    data["proposal"]["revision"] += 1
+    return schema.validate(data)
+
+
+def trace(name):
+    result = epcis.project(_case("export"), epcis.demonstration(name))
+    return {"trace":result["trace"], "result":_review(result["packet"])}
+
+
+def run(op, **params):
+    """Return plain JSON. Never silently repair a malformed supplied packet."""
+    fields = {
+        "list":"", "schema":"kind", "registry":"", "example":"name", "demo":"name", "pair":"name",
+        "evaluate":"packet", "compare":"before packet", "amend":"packet edits",
+        "replay":"packet report digest", "joint":"name details", "facility-example":"name",
+        "facility":"packet details", "history":"date actor mode since", "matrix":"date",
+        "map":"date lane party status since", "trial":"name date actor", "notice":"name date actor",
+        "intake":"packet texts", "confirm":"packet draft resolution", "trace":"name",
+    }
+    need(type(op) is str and op in fields, "unknown local operation")
+    exact(params, fields[op].split(), "operation")
+    v = params
+    for k,p in v.items():
+        if k == "details":
+            need(type(p) is bool, "expected a Boolean details switch")
+        elif k == "edits":
+            need(type(p) is dict, "expected changed fields")
+        elif k == "texts":
+            need(type(p) is list, "expected source passages")
+        elif k in ("since","lane","party","status","digest") or (op=="trial" and k=="date"):
+            need(p is None or (type(p) is str and p.strip()), "invalid optional argument")
+        else:
+            need(type(p) is str and p, "expected nonempty text")
+    if op == "list":
+        return catalog()
+    if op == "schema":
+        need(v["kind"] in SCHEMAS, "unknown schema")
+        return SCHEMAS[v["kind"]]
+    if op == "registry":
+        return requirements.registry()
+    if op == "example":
+        return _case(v["name"])
+    if op == "demo":
+        return _review(_case(v["name"]))
+    if op == "pair":
+        a, b = library.sample_pair(v["name"])
+        return _review(b, a)
+    if op == "facility-example":
+        return _joint(v["name"])
+    if op == "joint":
+        return facility.review(_joint(v["name"]), details=v["details"])
+    if op == "trial":
+        return scenarios.experiment(v["name"],v["date"],v["actor"])
+    if op == "notice":
+        need(v["name"] in notice.CASES, "unknown receipt example")
+        return notice.demo(v["name"], on=v["date"], actor=v["actor"])
+    if op == "trace":
+        return trace(v["name"])
+    if op == "history":
+        return history.view(v["date"],v["actor"],v["mode"],**date_args(v))
+    if op == "matrix":
+        return history.matrix(v["date"])
+    if op == "map":
+        return ecosystem.index(v["date"],lane=v["lane"],party=v["party"],status=v["status"],**date_args(v))
+    packet = decode(v["packet"])
+    if op == "facility":
+        return facility.review(packet, details=v["details"])
+    if op == "evaluate":
+        return _review(packet)
+    if op == "compare":
+        return _review(packet,decode(v["before"]))
+    if op == "amend":
+        return _amend(packet, v["edits"])
+    if op == "replay":
+        return engine.replay(packet, decode(v["report"]), expected_digest=v["digest"])
+    if op == "intake":
+        return intake.draft(packet, intake.text_sources(v["texts"]))
+    if op == "confirm":
+        return intake.confirm(packet, decode(v["draft"]), decode(v["resolution"]))
+    raise ValueError("unknown operation")

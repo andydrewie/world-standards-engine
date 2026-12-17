@@ -1,0 +1,143 @@
+"""Review fictional global commerce cases locally. No execution interface."""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import sys
+
+from . import interface as api
+from . import wire
+from .terminal import brief
+
+
+def parser():
+    program = argparse.ArgumentParser(prog="python -m wse.commerce",
+        description="Local, advisory commerce reviews. JSON on stdout. Use only synthetic files. "
+                    "A file named - means stdin. Approval and execution remain external.",
+        epilog="Start with demo changed-user --brief en or history --date 2025-04-09 --brief zh.")
+    sub = program.add_subparsers(dest="op", required=True)
+
+    def command(key, helptext, *args, short=False):
+        p = sub.add_parser(key, help=helptext,description=helptext,allow_abbrev=False)
+        for field in args:
+            p.add_argument(field)
+        if short:
+            p.add_argument("--brief", choices=("en","zh"), help="show a summary instead of machine JSON")
+        return p
+
+    command("list","List the bilingual cases, predecessors, historical desks and access conditions", short=True)
+    command("example","Emit an unmodified synthetic request", "name")
+    command("demo","Evaluate a named transaction", "name",short=True)
+    command("pair","Compare a named transaction with its listed predecessor", "name",short=True)
+    command("evaluate","Evaluate a local proposal file", "packet",short=True)
+    command("compare","Re-evaluate two versions and retain unresolved earlier findings", "before","packet",short=True)
+    command("amend","Read a JSON object of changed field paths from a second file. Retain the evidence.", "packet","edits")
+    p = command("replay","Check a saved report against a fresh evaluation", "packet","report")
+    p.add_argument("--digest",help="trusted SHA-256 from a separate record")
+    p = command("schema","Export the JSON Schema. The runtime also enforces cross-field conditions.")
+    p.add_argument("kind",choices=api.SCHEMAS)
+    command("registry","Inspect implemented conditions and their sources")
+    command("facility-example","Emit a linked file for four desks","name")
+    for op,field in (("joint","name"),("facility","packet")):
+        p = command(op,"Evaluate a linked " + ("example" if op=="joint" else "file") +
+                    " and preserve the separate bank deadline",field,short=True)
+        p.add_argument("--details",action="store_true",help="include all four complete reports")
+    for op,helptext in (("history","Review public facts and dated notices for one desk"),
+                        ("matrix","Compare the six historical roles retrospectively"),
+                        ("map","Inspect public relationships and uncertainty at the cutoff")):
+        p = command(op,helptext, short=op!="matrix")
+        p.add_argument("--date",default=api.history.LAST,help="inclusive YYYY-MM-DD")
+        if op != "matrix":
+            p.add_argument("--since",help="compare with an earlier cutoff")
+        if op == "history":
+            p.add_argument("--actor",choices=api.desk.ROLE,default="exporter")
+            p.add_argument("--mode",choices=api.history.MODES,default="A")
+        if op == "map":
+            p.add_argument("--lane",choices=api.ecosystem.LANES.values())
+            p.add_argument("--party",help="exact node name from the dated graph")
+            p.add_argument("--status",choices=api.ecosystem.STATUS)
+    p = command("trial","Contrast four information conditions on one fictional history","name",short=True)
+    p.add_argument("--date", help="defaults to the selected experiment's focus date")
+    p.add_argument("--actor",choices=api.desk.ROLE,default="exporter")
+    p = command("notice","Check a notice, its receipt, action and correction","name",short=True)
+    p.add_argument("--date",default=api.notice.DEADLINE)
+    p.add_argument("--actor",choices=api.notice.ACTORS,default="exporter")
+    p = command("intake","Draft proposed terms from trusted, synthetic originals. Confirm separately.","packet")
+    p.add_argument("--source",action="append",nargs=2,metavar=("KIND","PATH"),
+                  help="text, pdf, image, audio or video. Repeat up to eight total.")
+    p.add_argument("--text",action="append",help="synthetic passage. Prefer --source text FILE for sensitive shells.")
+    command("confirm","Bind an inspected draft and explicit resolution to the original file.","packet","draft","resolution")
+    command("trace","Import a sample EPCIS batch. For other files see python -m wse.commerce.epcis --help.",
+            "name",short=True)
+    command("disclosure","Compare withholding with one authorized fictional custody summary. Optional cryptography.")
+    p = command("serve","Serve the private application only on 127.0.0.1")
+    p.add_argument("--port",type=int,default=8781,help="0 selects any available port")
+    return program
+
+
+def execute(args, stdin):
+    v = vars(args).copy()
+    op = v.pop("op")
+    language = v.pop("brief",None)
+    received = False
+
+    def read(path, limit=wire.MAX_BYTES):
+        nonlocal received
+        if path == "-":
+            wire.need(not received,"only one source can be stdin")
+            received=True
+            raw = stdin.read(limit+1)
+        else:
+            with Path(path).open("rb") as stream:
+                raw = stream.read(limit+1)
+        wire.need(len(raw)<=limit,"file exceeds the review limit")
+        return raw
+
+    for key in ("packet","before","report","resolution","draft","edits"):
+        if key in v:
+            data = read(v[key])
+            v[key] = wire.decode(data) if key=="edits" else data.decode("utf-8")
+    if op=="disclosure":
+        from . import privacy
+        wire.need(privacy.Ed25519PrivateKey is not None, "the optional cryptography package is required")
+        result = privacy.custody_demo()
+    elif op=="intake":
+        from . import capture, intake
+        texts,files=v["text"] or [],v["source"] or []
+        wire.need(1<=len(texts)+len(files)<=8,"supply one to eight trusted sources")
+        packet=wire.decode(v["packet"])
+        sources=intake.text_sources(texts) if texts else []
+        for kind,path in files:
+            sources.append(intake.source(read(path,capture.MAX_BYTES), kind))
+        result=intake.draft(packet,sources)
+    else:
+        result=api.run(op,**v)
+    if language:
+        return "\n".join(brief(op,result,language)).encode("utf-8")
+    return wire.canonical(result)
+
+
+def main(argv=None):
+    args = parser().parse_args(argv)
+    try:
+        if args.op=="serve":
+            from .server import serve
+            serve(args.port)
+            return 0
+        sys.stdout.buffer.write(execute(args,sys.stdin.buffer)+b"\n")
+        return 0
+    except BrokenPipeError:
+        return 0
+    except KeyboardInterrupt:
+        return 130
+    except (ValueError,OSError,RuntimeError,RecursionError) as ex:
+        message = ("Cannot read the local file or bind the loopback service." if isinstance(ex,OSError)
+                   else "Expected UTF-8 input." if isinstance(ex,UnicodeError) else str(ex)[:400])
+        print(json.dumps(dict(error=message,decision=None,permissions=api.ecosystem.DENIED),
+                         ensure_ascii=True),file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

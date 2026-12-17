@@ -1,0 +1,286 @@
+[
+  {
+    "blocking": [],
+    "differencesFromSecond": {
+      "addedChecks": [],
+      "changedBases": [
+        "account",
+        "assignment",
+        "authority",
+        "beneficiary-right",
+        "capital-cap",
+        "capital-concentration",
+        "capital-recovery",
+        "capital-stress",
+        "collection",
+        "commitment-limit",
+        "competing-claims",
+        "continuity",
+        "contract",
+        "debtor-rights",
+        "exposure",
+        "identity",
+        "invoice",
+        "invoice-balance",
+        "legal-direction",
+        "liquidity",
+        "mandate",
+        "ownership",
+        "performance",
+        "policy-conflict",
+        "policy-date",
+        "priority",
+        "recovery",
+        "review-separation",
+        "screening",
+        "security-limit",
+        "solvency"
+      ],
+      "changedScopes": [
+        "assignment",
+        "exposure",
+        "priority"
+      ],
+      "changedStates": {
+        "assignment": [
+          "supported",
+          "open"
+        ],
+        "exposure": [
+          "supported",
+          "open"
+        ],
+        "priority": [
+          "supported",
+          "open"
+        ],
+        "security-limit": [
+          "supported",
+          "open"
+        ]
+      },
+      "earlierRoute": "human-review",
+      "observedRoute": "seek-evidence",
+      "removedChecks": []
+    },
+    "errors": {
+      "probes": [
+        "route"
+      ]
+    },
+    "expectedRoute": "human-review",
+    "id": "W03",
+    "inputSha256": "7dd1b89b74ccdce3fc824e3d897027a18b8fd2ed7651e08d53611f60c7eb3e3c",
+    "observedRoute": "seek-evidence",
+    "open": [
+      "exposure",
+      "priority",
+      "assignment",
+      "security-limit"
+    ],
+    "outstanding": [
+      {
+        "changedTerms": [
+          "contract",
+          "invoice",
+          "roles.buyer"
+        ],
+        "excluded": [
+          {
+            "id": "exposure-claimant-1",
+            "reason": "other-scope"
+          },
+          {
+            "id": "exposure-verifier-1",
+            "reason": "other-scope"
+          }
+        ],
+        "id": "exposure",
+        "reason": "changed-link"
+      },
+      {
+        "changedTerms": [
+          "$terms.law"
+        ],
+        "excluded": [
+          {
+            "id": "priority-claimant-1",
+            "reason": "other-scope"
+          },
+          {
+            "id": "priority-verifier-1",
+            "reason": "other-scope"
+          }
+        ],
+        "id": "priority",
+        "reason": "changed-link"
+      },
+      {
+        "changedTerms": [
+          "$terms.law",
+          "contract",
+          "roles.buyer"
+        ],
+        "excluded": [
+          {
+            "id": "assignment-claimant-1",
+            "reason": "other-scope"
+          },
+          {
+            "id": "assignment-verifier-1",
+            "reason": "other-scope"
+          }
+        ],
+        "id": "assignment",
+        "reason": "changed-link"
+      },
+      {
+        "id": "security-limit",
+        "reason": "coverage-open"
+      }
+    ],
+    "set": "probes"
+  },
+  {
+    "blocking": [],
+    "differencesFromSecond": {
+      "addedChecks": [],
+      "changedBases": [
+        "account",
+        "assignment",
+        "authority",
+        "beneficiary-right",
+        "capital-cap",
+        "capital-concentration",
+        "capital-recovery",
+        "capital-stress",
+        "collection",
+        "commitment-limit",
+        "competing-claims",
+        "continuity",
+        "contract",
+        "debtor-rights",
+        "exposure",
+        "identity",
+        "invoice",
+        "invoice-balance",
+        "legal-direction",
+        "liquidity",
+        "mandate",
+        "ownership",
+        "performance",
+        "policy-conflict",
+        "policy-date",
+        "priority",
+        "recovery",
+        "review-separation",
+        "screening",
+        "security-limit",
+        "solvency"
+      ],
+      "changedScopes": [
+        "assignment",
+        "exposure",
+        "priority"
+      ],
+      "changedStates": {
+        "assignment": [
+          "supported",
+          "open"
+        ],
+        "exposure": [
+          "supported",
+          "open"
+        ],
+        "priority": [
+          "supported",
+          "open"
+        ],
+        "security-limit": [
+          "supported",
+          "open"
+        ]
+      },
+      "earlierRoute": "human-review",
+      "observedRoute": "seek-evidence",
+      "removedChecks": []
+    },
+    "errors": {
+      "probes": [
+        "route"
+      ]
+    },
+    "expectedRoute": "human-review",
+    "id": "W06",
+    "inputSha256": "4754f0eb3a90c9571de2a29dd95564af6a4b21bed6a639e714068dd64b4b5e8a",
+    "observedRoute": "seek-evidence",
+    "open": [
+      "exposure",
+      "priority",
+      "assignment",
+      "security-limit"
+    ],
+    "outstanding": [
+      {
+        "changedTerms": [
+          "contract",
+          "invoice",
+          "roles.buyer"
+        ],
+        "excluded": [
+          {
+            "id": "exposure-claimant-1",
+            "reason": "other-scope"
+          },
+          {
+            "id": "exposure-verifier-1",
+            "reason": "other-scope"
+          }
+        ],
+        "id": "exposure",
+        "reason": "changed-link"
+      },
+      {
+        "changedTerms": [
+          "$terms.law"
+        ],
+        "excluded": [
+          {
+            "id": "priority-claimant-1",
+            "reason": "other-scope"
+          },
+          {
+            "id": "priority-verifier-1",
+            "reason": "other-scope"
+          }
+        ],
+        "id": "priority",
+        "reason": "changed-link"
+      },
+      {
+        "changedTerms": [
+          "$terms.law",
+          "contract",
+          "roles.buyer"
+        ],
+        "excluded": [
+          {
+            "id": "assignment-claimant-1",
+            "reason": "other-scope"
+          },
+          {
+            "id": "assignment-verifier-1",
+            "reason": "other-scope"
+          }
+        ],
+        "id": "assignment",
+        "reason": "changed-link"
+      },
+      {
+        "id": "security-limit",
+        "reason": "coverage-open"
+      }
+    ],
+    "set": "probes"
+  }
+]

@@ -132,6 +132,8 @@ python -m wse.commerce pair changed-user > change.json
 
 [輸入範例](cases/commerce/export.json) · [原始評估](research/commerce/consumer/export.report.json) · [獨立 JSON 檢查工具](research/commerce/consumer/README.zh-Hant.md) · [兩筆未如預期送審的案件](research/commerce/challenge-current/README.md)
 
+**為什麼要前後比對？** [第二次申請 35,000 美元](research/commerce/extensions/README.md)符合現金限額，但所附的真實發票早於上次付款。昨天的明細只剩 **34,999.99 美元**可付。分開看，兩次都可送審。用 `python -m wse.commerce pair older-invoice --brief zh` 比對，便能找出須暫停的原因。[閱讀 NVIDIA 完整研究](research/commerce/NVIDIA.zh-Hant.md)
+
 ## 這筆預付款能付嗎？
 
 **供應商改由關係企業收款，昨天的查核還能沿用幾項？** 這筆模擬訂單原有 12 項查核，5 項仍成立。昨天回電確認的是供應商的帳戶，財務人員還得查證關係企業的帳戶。

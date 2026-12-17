@@ -234,3 +234,31 @@ class Attribution(TestCase):
                 q["review"]["subject"]=facility.common_basis(q["packets"],q["pool"],q["review"])
                 result=facility.review(q)
                 self.assertEqual("usable" if ok else "uncorroborated",result["reviewState"])
+
+
+class ReviewEnvelope(TestCase):
+    def test_two_consumers_follow_history_when_each_file_is_eligible_alone(self):
+        from wse.commerce.library import sample_pair
+        for name, decision in (("older-invoice", "hold-proposal"),
+                               ("reduced-draw", "human-review"),
+                               ("reconciled-draw", "human-review"),
+                               ("past-due", "hold-proposal")):
+            with self.subTest(name=name):
+                r = schema.report(engine.compare(*sample_pair(name)), True)
+                self.assertEqual(decision, r["handoff"])
+                if name == "older-invoice":
+                    self.assertEqual(r["unresolvedHistory"], ["invoice-balance"])
+                    self.assertEqual(r["previous"]["handoff"], "human-review")
+                    self.assertEqual(r["current"]["handoff"], "human-review")
+                    self.assertEqual(r["previous"]["calculations"]["ceilingComponents"]["unpaid"], 3499999)
+                    self.assertEqual(r["current"]["calculations"]["requestMinor"], 3500000)
+                p = run(["node", READER, "-"], input=canonical(r), capture_output=True)
+                self.assertEqual(p.returncode, 0, p.stderr)
+                if decision == "hold-proposal":
+                    r["handoff"] = "human-review"
+                    r.pop("digest")
+                    r["digest"] = sha(r)
+                    with self.assertRaisesRegex(ValueError, "handoff"):
+                        schema.report(r, True)
+                    p = run(["node", READER, "-"], input=canonical(r), capture_output=True)
+                    self.assertNotEqual(p.returncode, 0)

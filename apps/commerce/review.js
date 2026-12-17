@@ -55,6 +55,10 @@ function headingFor(x,caseId){
  return special[caseId]||gloss("case",catalog.cases)||actionName(x.action);
 }
 function headline(current,change,caseId){
+ if(caseId==="older-invoice"&&change?.unresolvedHistory.includes("invoice-balance"))return tr("The US$35,000 request passes on its own. This invoice predates a payment. The later balance is one cent short. Confirm a reversal or use US$34,999.99 and the updated ledger.","單看本次資料，申請的 35,000 美元可送審。但所附發票早於上次付款，實際可用餘額少一美分。請核實沖銷紀錄，或改附最新明細並將金額降至 34,999.99 美元。");
+ if(caseId==="reduced-draw")return tr("The updated ledger shows US$15,000.01 paid. This request uses the remaining US$34,999.99. The decision still belongs to a person.","最新明細顯示已付 15,000.01 美元。本次申請餘額 34,999.99 美元，仍須由權責人員決定。");
+ if(caseId==="reconciled-draw")return tr("New independent records correct the previous payment figure. The cash test now limits the request to US$35,000.","新的獨立紀錄更正了先前的已付金額。現在現金測試的上限為 35,000 美元。");
+ if(caseId==="past-due")return tr("The rent fell due after the previous cash count. Obtain a fresh balance and confirm settlement before changing the limit.","租金已在上次盤點現金後到期。調整限額前，請取得最新餘額並確認清償情形。");
  if(change?.unresolvedHistory.length)return tr("The new file omits an earlier concern. Resolve the original finding before relying on this review.","新檔案漏列先前的疑慮。應先釐清原判斷，才可依賴此次覆核。");
  if(caseId==="changed-user")return tr("The buyer and shipment stayed the same. The end user changed from customer to second-user. Reconfirm who can use the equipment and which permission applies.","買方和貨運安排不變。最終使用者由 customer 改為 second-user。須重新確認設備使用權與適用許可。");
  if(caseId==="stress")return tr("An extra US$20,000 in operating costs leaves US$35,000 under the cash test. The proposed payment exceeds it by US$5,000.","營運支出增加 2 萬美元後，現金測試僅容許支付 35,000 美元。申請額超出 5,000 美元。");
@@ -115,6 +119,21 @@ function changes(v){
     <div class="small">${e(listText(c.changedTerms))} · ${c.scopeChanged?tr("Different scope","範圍有變"):c.basisChanged?tr("Different basis","佐證有變"):tr("Time or state changed","時間或狀態有變")}</div></div>`).join("")+
     paragraph(tr("Retained · ","仍有效 · ")+listText(v.retainedSupport))+paragraph(tr("Added · ","新增 · ")+listText(v.added))+paragraph(tr("Removed · ","移除 · ")+listText(v.removed)))}</div>`;
 }
+function memory(v){
+ if(!v?.unresolvedHistory.length)return "";
+ const prev=v.previous.calculations, cur=v.current.calculations;
+ const rows=[];
+ for(const [k,label] of [["unpaid",tr("Unpaid balance","未付餘額")],["reserve",tr("Cash limit","現金限額")]]){
+  const a=prev.ceilingComponents?.[k], b=cur.ceilingComponents?.[k];
+  if(a!=null&&a!==b)rows.push([label,money(a)+" → "+(b==null?tr("Unknown","待查"):money(b))]);
+ }
+ return `<div class="paper flow"><h3>${tr("Why the earlier file matters","為何須比對前次紀錄")}</h3>
+ ${note(tr("Unresolved · ","尚未解決 · ")+listText(v.unresolvedHistory),true)}
+ ${rows.length?paragraph(tr("Earlier review → submitted file only","前次覆核 → 單看本次資料"))+dl(rows):""}
+ <div class="row"><strong>${tr("This file on its own","單看本次資料")}</strong>${tag(v.current.handoff)}</div>
+ <div class="row"><strong>${tr("After comparison","比對後結論")}</strong>${tag(v.handoff)}</div></div>
+ <h3>${tr("Current file in isolation","僅就本次資料試算")}</h3>`;
+}
 function ceiling(r){
  const f=r.calculations;
  if(!Object.keys(f.ceilingComponents||{}).length && !f.bank)return "";
@@ -130,7 +149,7 @@ function ceiling(r){
 function reviewBody(v){
  const change=v.current?v:null, r=v.current||v;
  return `<div class="aside reverse"><div class="stack">${outcome(v.handoff,actionName(r.action)+" · "+r.asOf,headline(r,change,user.review?"":state.case))}
- ${ceiling(r)}
+ ${memory(change)}${ceiling(r)}
  <div class="metrics">${metric(tr("Stops and conflicts","停止或矛盾"),r.blocking.length)}${metric(tr("Evidence gaps","待補項目"),r.open.length)}
  ${metric(tr("Supported","有佐證"),r.checks.filter(c=>c.state==="supported").length)}</div>
  ${checks(r)}</div><aside class="stack">${terms(r)}${changes(v)}
@@ -213,7 +232,8 @@ async function fileReview(){
  ${select("case",tr("Example","案例"),options(packets))}</div>
  <div class="tools">${shortcuts("case",[["export",tr("Original order","原始訂單")],["changed-user",tr("New user","更換使用者")],
  ["denied",tr("Refused","許可遭拒")],["stress",tr("Cash stress","現金壓力")],["advance",tr("At limit","恰好達限")],
- ["cent",tr("+1 cent","多一美分")],["delay",tr("+1 day","多一天")]])}</div></div>`;
+ ["cent",tr("+1 cent","多一美分")],["delay",tr("+1 day","多一天")],["older-invoice",tr("Older invoice","舊版發票")],
+ ["reduced-draw",tr("Reduce by 1¢","少付一美分")],["reconciled-draw",tr("Verify correction","核實更正")]])}</div></div>`;
  const v=user.review||await api(item.previous?"pair":"demo",{name}), r=v.current||v;
  const packet=await api("example",{name});
  const allowEditor=isLocal;

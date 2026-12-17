@@ -44,6 +44,12 @@ INDEX = (
     ("stress", "advance", "ordinary", "Keep the $40,000 request under stress", "壓力情境下仍申請 40,000 美元"),
     ("cent", "advance", "advance", "One cent above the limit", "高於上限一美分"),
     ("delay", "advance", "advance", "One more day without supply", "供應中斷再多一天"),
+    ("part-paid", "advance", None, "The buyer asks for $25,000 after an earlier draw", "已有部分清償，買方再申請 25,000 美元"),
+    ("older-invoice", "advance", "part-paid", "A higher request carries an older invoice", "加大付款金額，卻附上舊版發票"),
+    ("reduced-draw", "advance", "part-paid", "Use the recorded balance and trim one cent", "依最新餘額少付一美分"),
+    ("reconciled-draw", "advance", "part-paid", "Independent reviewers correct the paid amount", "經獨立查核後更正已付金額"),
+    ("rent", "advance", None, "Protect a $7,000 rent payment due tomorrow", "保留明日應付租金 7,000 美元"),
+    ("past-due", "advance", "rent", "Rent fell due. Has the cash balance caught up?", "租金已到期，帳上可用資金已更新嗎？"),
     ("trough", "advance", "advance", "Cash arrives after a payment falls due", "款項到期後才有現金流入"),
     ("watch", "advance", "advance", "Credit quality deteriorates", "信用狀況惡化"),
     ("insolvency", "advance", "watch", "An insolvency review begins", "進入破產審查"),
@@ -69,6 +75,7 @@ INDEX = (
     ("integration", "acquire", "acquire", "Add the integration cost", "計入整併成本"),
 )
 CATALOG = {row[0]: dict(zip(("id", "action", "previous", "en", "zh"), row, strict=True)) for row in INDEX}
+need(len(CATALOG) == len(INDEX), "duplicate example name")
 
 
 def _omit(x, key, role="verifier"):
@@ -91,6 +98,9 @@ def _prime(x, name):
         x["regulatory"].update(licenseMatches=False, licenseFrom=None, licenseThrough=None,
                                 licenseConditions=None)
     if name in {"stake-49", "stake-50"}:
+        for suffix in ("a","b"):
+            x["entities"].append(dict(id="flag-"+suffix,kind="organization",country="US",
+                                      group="G-"+suffix.upper(),label="Test holder "+suffix.upper()))
         z = 2499 if name == "stake-49" else 2500
         x["regulatory"]["ownership"] = dict(
             target="customer", complete=True, blocked=["flag-a", "flag-b"],
@@ -123,6 +133,16 @@ def _prime(x, name):
         p["amountMinor"] += 1
     if name == "delay":
         f["restoreDays"] += 1
+    if name in {"part-paid", "reduced-draw"}:
+        p["amountMinor"] = 2_500_000 if name=="part-paid" else 3_499_999
+        t["paidMinor"] = 1_500_001
+    if name in {"older-invoice", "reduced-draw", "reconciled-draw"}:
+        x["asOf"] = x["actionDate"] = "2026-12-16"
+    if name in {"rent","past-due"}:
+        x["actionDate"] = "2026-12-19"
+        x["asOf"] = "2026-12-15" if name=="rent" else "2026-12-17"
+        f["ladder"] = [dict(id="rent",on="2026-12-16",recordedOn="2026-12-14",kind="outflow",
+                            basis="committed",amountMinor=700000,source="landlord")]
     if name == "trough":
         f["ladder"] = [dict(id="FLOW-" + str(n), on=d, recordedOn="2026-12-12", kind=k,
                              amountMinor=a, basis="committed", source="register-2")
@@ -175,7 +195,7 @@ def case(name):
     # only on a genuinely new basis. Incomplete changes below never reissue evidence.
     original = case(sample["previous"]) if sample["previous"] else None
     if original is None:
-        document(x, issue="2026-12-14" if name in {"credit", "guarantee", "duplicate", "warehouse-claim", "trough"} else "2026-11-14")
+        document(x, issue="2026-12-14" if name in {"credit", "guarantee", "duplicate", "warehouse-claim", "trough", "rent","part-paid"} else "2026-11-14")
     else:
         from .profile import required, relationship
         before = {e["id"]:e for e in original["links"]}
@@ -184,6 +204,9 @@ def case(name):
                    if before[k] != relationship(x, rule)]
         if changed:
             document(x, changed, issue=x["asOf"])
+    if name == "older-invoice":
+        # This packet, considered alone, does not reveal the intervening draw.
+        document(x, ["invoice"], issue="2026-12-12")
     if name == "late-correction":
         x["asOf"] = "2026-12-16"
         original_check = observation(x, "end-user")

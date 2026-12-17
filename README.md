@@ -119,7 +119,7 @@ Reviewers select the policy and confirm which edition, jurisdiction and terms ap
   <img width="100%" src="docs/atlas/commerce/ecosystem-en.svg" alt="Public records identify suppliers, system makers, distributors, compute providers and financing roles. Each connection to one lot, user or loan still needs evidence.">
 </picture>
 
-[Inspect the sources behind the map](docs/atlas/commerce/README.md#ecosystem) · [Reconstruct the timeline](research/commerce/replay/README.md) · [Read the case against WSE](research/commerce/nv-critique/README.md)
+[Inspect the sources behind the map](docs/atlas/commerce/README.md#ecosystem) · [Reconstruct the timeline](research/commerce/replay/README.md) · [Full investigation](research/commerce/NVIDIA.md) · [Read the case against WSE](research/commerce/nv-critique/README.md)
 
 **Try the end-user change.** The fictional order for 800 accelerators is separate from the historical study. Run these commands in the [prepared private checkout](docs/COMMERCE.md).
 
@@ -131,6 +131,8 @@ python -m wse.commerce pair changed-user > change.json
 The comparison retains 17 supported findings and rechecks 19. Of those, 18 still need evidence. Follow `end-user` to the reviewer and examine the license scope. The handoff changes from `human-review` to `seek-evidence`. Neither permits shipment.
 
 [Example input](cases/commerce/export.json) · [Original assessment](research/commerce/consumer/export.report.json) · [Independent JSON reader](research/commerce/consumer/README.md) · [Two missed referrals](research/commerce/challenge-current/README.md)
+
+**Why compare two files?** A [second request for $35,000](research/commerce/extensions/README.md) fits the cash limit. Its genuine invoice predates a payment. Yesterday’s ledger leaves **$34,999.99**. Each request reaches human review alone. `python -m wse.commerce pair older-invoice --brief en` stops the revised proposal and identifies the difference.
 
 ## Can the buyer advance the money?
 

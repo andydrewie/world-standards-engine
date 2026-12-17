@@ -65,3 +65,18 @@ The catalog digest covers one canonical JSON array in CLI list order. Each eleme
 Node 單獨讀取保存的合成報告，測試中有 71 項輸入按預期被拒。接上現行命令列產生的資料後，另有 21 項按預期被拒。兩次完整目錄試驗各含 18 份單獨報告與 41 份比較報告，共核對 100 份評估與其提案，以及 41 個最外層摘要。每次均有 18 案交由人員審查、17 案待補證、24 案暫停提案。另製的事後評估案例要求重新評估。
 
 有一次較嚴的檢查錯把「無編號」理解為明列 null，因而誤拒一案。確認規格後，讀取程式允許受限制紀錄省略編號，重新跑過完整目錄。另一項反例仍然成立。只改寫解釋並重算摘要值，原始提案即使完全相符，內部檢查也可能通過。可信的舊摘要值有助識別這類竄改。這項重播能檢查跨程式交換及指定欄位的一致性，交易事實、證據完整性與最終權限仍須另行查核。
+
+
+## Third replay · 17 December 2026
+
+The file linked at the top is intentionally the original producer A fixture. Its external pin still identifies that particular historical output. The latest local engine has additional scope controls. To compare a fresh evaluation on the same request, run:
+
+~~~sh
+python -m wse.commerce demo export | node research/commerce/consumer/check.mjs - --request cases/commerce/export.json --challenge end-user
+bash research/commerce/consumer/test.sh
+bash research/commerce/consumer/catalog.sh
+~~~
+
+At producer `eca248d64c06c71c2eb4ef24aa910cc95fcc403b67f983107ecb577c5152b695` the [broader review](../extensions/README.md) included 20 standalones and 45 comparisons. All 110 inner reports and requests plus 45 envelopes matched the Node checks. Outer decisions were 21 referrals, 17 requests for evidence and 27 holds. Ordered catalog SHA-256 was `1a88dce6e0ec5112c5218c7623787c2d667bc1c3d49b4faea172a94eacfe0e4b`. This is producer C in the history of this reader. It is unrelated to the A–D access conditions.
+
+第三次重播保留原始檔案的識別值。新版另比對 20 份單獨報告與 45 份前後比較。65 案中 21 案可送人工決策、17 案待補證、27 案暫停。兩次各自可送審的紀錄，比對後仍可能須暫停。請先讀最外層結果。

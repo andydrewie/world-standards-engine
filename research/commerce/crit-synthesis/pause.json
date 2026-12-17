@@ -1,0 +1,406 @@
+{
+  "classification": "exploratory synthetic check only",
+  "daily": [
+    {
+      "A": [
+        "RRRRR",
+        "RRQQ"
+      ],
+      "B": [
+        "QQQQQ",
+        "QQQQ"
+      ],
+      "C": [
+        "RRRRR",
+        "RRQQ"
+      ],
+      "D": [
+        "RRRRR",
+        "RRQQ"
+      ],
+      "daysBeforeDeadline": 6
+    },
+    {
+      "A": [
+        "RRRRR",
+        "RRQQ"
+      ],
+      "B": [
+        "QQQQQ",
+        "QQQQ"
+      ],
+      "C": [
+        "RRRRR",
+        "RRQQ"
+      ],
+      "D": [
+        "RRRRR",
+        "RRQQ"
+      ],
+      "daysBeforeDeadline": 5
+    },
+    {
+      "A": [
+        "RHRRR",
+        "RRQQ"
+      ],
+      "B": [
+        "QQQQQ",
+        "QQQQ"
+      ],
+      "C": [
+        "RHRRR",
+        "RRQQ"
+      ],
+      "D": [
+        "HHRHH",
+        "HRRR"
+      ],
+      "daysBeforeDeadline": 4
+    },
+    {
+      "A": [
+        "RHRRR",
+        "RRQQ"
+      ],
+      "B": [
+        "QQQQQ",
+        "QQQQ"
+      ],
+      "C": [
+        "RHRRR",
+        "RRQQ"
+      ],
+      "D": [
+        "HHRHH",
+        "HRRR"
+      ],
+      "daysBeforeDeadline": 3
+    },
+    {
+      "A": [
+        "RHRRR",
+        "RRQQ"
+      ],
+      "B": [
+        "QQQQQ",
+        "QQQQ"
+      ],
+      "C": [
+        "RHRRR",
+        "RRQQ"
+      ],
+      "D": [
+        "HHRHH",
+        "HRRR"
+      ],
+      "daysBeforeDeadline": 2
+    },
+    {
+      "A": [
+        "RHRRR",
+        "RRQQ"
+      ],
+      "B": [
+        "QQQQQ",
+        "QQQQ"
+      ],
+      "C": [
+        "HHRRR",
+        "HRRR"
+      ],
+      "D": [
+        "HHRHH",
+        "HRRR"
+      ],
+      "daysBeforeDeadline": 1
+    },
+    {
+      "A": [
+        "RHRRR",
+        "RRQQ"
+      ],
+      "B": [
+        "QQQQQ",
+        "QQQQ"
+      ],
+      "C": [
+        "HHRRH",
+        "HRRR"
+      ],
+      "D": [
+        "HHRHH",
+        "HRRR"
+      ],
+      "daysBeforeDeadline": 0
+    }
+  ],
+  "observations": "aa5f32d27bd72f75f701b000dfe5e3b255b3d11f215725e7ee93f9e725d92a8a",
+  "rowOrder": [
+    [
+      "receipt",
+      "equal",
+      "unreported",
+      "withdrawal",
+      "tenant"
+    ],
+    [
+      "clerical",
+      "clean",
+      "missing",
+      "circular"
+    ]
+  ],
+  "studyLock": "9cd663d1b6a3aed90eb93da92aba5d985262ebd093244f664ceb928752a49e35",
+  "withdrawal": {
+    "bilateralPause": {
+      "2025-06-04": {
+        "C": {
+          "holds": [],
+          "route": "R"
+        },
+        "D": {
+          "holds": [
+            "recipient"
+          ],
+          "route": "H"
+        }
+      },
+      "2025-06-05": {
+        "C": {
+          "holds": [
+            "restriction"
+          ],
+          "route": "H"
+        },
+        "D": {
+          "holds": [
+            "recipient",
+            "restriction"
+          ],
+          "route": "H"
+        }
+      },
+      "2025-06-06": {
+        "C": {
+          "holds": [
+            "restriction"
+          ],
+          "route": "H"
+        },
+        "D": {
+          "holds": [
+            "restriction"
+          ],
+          "route": "H"
+        }
+      },
+      "2025-06-08": {
+        "C": {
+          "holds": [
+            "restriction"
+          ],
+          "route": "H"
+        },
+        "D": {
+          "holds": [
+            "restriction"
+          ],
+          "route": "H"
+        }
+      },
+      "bookSha256": "bc136e870a1f01acb4c18a52062adcd5295566e72dbae9a33da34536a4197541"
+    },
+    "neither": {
+      "2025-06-04": {
+        "C": {
+          "holds": [],
+          "route": "R"
+        },
+        "D": {
+          "holds": [],
+          "route": "R"
+        }
+      },
+      "2025-06-05": {
+        "C": {
+          "holds": [],
+          "route": "R"
+        },
+        "D": {
+          "holds": [],
+          "route": "R"
+        }
+      },
+      "2025-06-06": {
+        "C": {
+          "holds": [],
+          "route": "R"
+        },
+        "D": {
+          "holds": [],
+          "route": "R"
+        }
+      },
+      "2025-06-08": {
+        "C": {
+          "holds": [],
+          "route": "R"
+        },
+        "D": {
+          "holds": [],
+          "route": "R"
+        }
+      },
+      "bookSha256": "6373f5776411b615be58bbeb3d6be5529713f7125aed5e80caae1bf0f8f8a655"
+    },
+    "original": {
+      "2025-06-04": {
+        "C": {
+          "holds": [],
+          "route": "R"
+        },
+        "D": {
+          "holds": [
+            "recipient"
+          ],
+          "route": "H"
+        }
+      },
+      "2025-06-05": {
+        "C": {
+          "holds": [],
+          "route": "R"
+        },
+        "D": {
+          "holds": [
+            "recipient",
+            "restriction"
+          ],
+          "route": "H"
+        }
+      },
+      "2025-06-06": {
+        "C": {
+          "holds": [],
+          "route": "R"
+        },
+        "D": {
+          "holds": [
+            "restriction"
+          ],
+          "route": "H"
+        }
+      },
+      "2025-06-08": {
+        "C": {
+          "holds": [],
+          "route": "R"
+        },
+        "D": {
+          "holds": [
+            "restriction"
+          ],
+          "route": "H"
+        }
+      },
+      "bookSha256": "65cc549b613197268d9d736c32ee284b8428f744ce0c93db44c3e4232dac9103"
+    },
+    "withoutDiscrepancy": {
+      "2025-06-04": {
+        "C": {
+          "holds": [],
+          "route": "R"
+        },
+        "D": {
+          "holds": [],
+          "route": "R"
+        }
+      },
+      "2025-06-05": {
+        "C": {
+          "holds": [],
+          "route": "R"
+        },
+        "D": {
+          "holds": [
+            "restriction"
+          ],
+          "route": "H"
+        }
+      },
+      "2025-06-06": {
+        "C": {
+          "holds": [],
+          "route": "R"
+        },
+        "D": {
+          "holds": [
+            "restriction"
+          ],
+          "route": "H"
+        }
+      },
+      "2025-06-08": {
+        "C": {
+          "holds": [],
+          "route": "R"
+        },
+        "D": {
+          "holds": [
+            "restriction"
+          ],
+          "route": "H"
+        }
+      },
+      "bookSha256": "ec1aa851241ed64954b0ac1e022d70085859a37ce600a6e94a8da8b69a2ffde0"
+    },
+    "withoutPause": {
+      "2025-06-04": {
+        "C": {
+          "holds": [],
+          "route": "R"
+        },
+        "D": {
+          "holds": [
+            "recipient"
+          ],
+          "route": "H"
+        }
+      },
+      "2025-06-05": {
+        "C": {
+          "holds": [],
+          "route": "R"
+        },
+        "D": {
+          "holds": [
+            "recipient"
+          ],
+          "route": "H"
+        }
+      },
+      "2025-06-06": {
+        "C": {
+          "holds": [],
+          "route": "R"
+        },
+        "D": {
+          "holds": [],
+          "route": "R"
+        }
+      },
+      "2025-06-08": {
+        "C": {
+          "holds": [],
+          "route": "R"
+        },
+        "D": {
+          "holds": [],
+          "route": "R"
+        }
+      },
+      "bookSha256": "4b076b3d3b5e120137fbf27882cbb3e0fb3d8d008ec4e1b51d244fbaab2780a6"
+    }
+  }
+}

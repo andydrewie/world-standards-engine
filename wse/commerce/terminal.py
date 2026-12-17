@@ -125,6 +125,12 @@ def brief(op, value, language="en"):
             if last:
                 yield line(local(track["name"]),f"{last['known']}  [{last['record']}] "+local(last["task"]))
         yield line(tr("Still needed","仍需取得"),local(x["role"]["missing"]))
+        if x["incumbentRecords"]:
+            yield tr("Records a conventional team could request, subject to lawful access","一般審查團隊可依法申請的紀錄")
+            for r in x["context"]:
+                if r["id"] in x["incumbentRecords"]:
+                    yield f"{r['known']}  {r['id']}  {local(r)}"
+                    yield r["limitZh" if zh else "limit"]
         for c in x["counterevidence"]:
             yield line(c["publicBy"],local(c["title"]))
             yield local(c["reading"])

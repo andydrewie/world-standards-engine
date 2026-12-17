@@ -24,7 +24,9 @@ MODES = {
 
 CONTROL = ("CT-006","CT-007","CT-011","CT-013","CT-039","CT-015","CT-017","CT-018","CT-019","CT-020",
            "CT-021","CT-022","CT-023","CT-024","CT-026","CT-027","CT-028","CT-029","CT-033","CT-035",
-           "FD-001","FD-002","FD-003","FD-004","FD-005","FD-006","FD-007","FD-008","FD-009","FD-010")
+           "FD-001","FD-002","FD-003","FD-004","FD-005","FD-006","FD-007","FD-008","FD-009","FD-010",
+           "FD-021","FD-022","FD-023","FD-024","FD-025","FD-026")
+INCUMBENT = tuple(f"FD-{i:03}" for i in range(21,27))
 FLEET = ("CT-039","FD-007","FD-008","CT-015","CT-021","CT-026","CT-029")
 
 
@@ -224,6 +226,7 @@ def _snapshot(on, actor, condition, material):
                   sourceClocks=_clocks(mapped,items),
                   controlRecords=[k for k in CONTROL if k in mapped],
                   fleetRecords=[k for k in FLEET if k in mapped],
+                  incumbentRecords=[k for k in INCUMBENT if k in mapped],
                   unknowns=desk.gaps(chronology),
                   counterevidence=retrospect.findings(items,mapped),
                   limits=both("End of the source day. Verify local receipt and deadlines separately. Where available, only the sender and addressee get the "

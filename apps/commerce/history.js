@@ -58,6 +58,15 @@ function laterRecords(x){
    <div class="chips">${c.sources.map(evidenceLink).join("")}</div>
    ${jsonBox(tr("Dates and calculations","日期與試算"), c.quantities)}</section>`).join("");
 }
+function existingRecords(x){
+ const rows=x.context.filter(r=>(x.incumbentRecords||[]).includes(r.id));
+ if(!rows.length)return "";
+ const heading=tr("What could an existing team check?","現有審查團隊能查什麼？");
+ const details=rows.map(r=>`<div class="record flow"><div class="meta">${e(r.known)} · ${evidenceLink(r.id)}</div>
+ <p>${e(local(r))}</p><p class="small">${e(tr(r.limit,r.limitZh))}</p></div>`).join("");
+ return `<div class="paper flow">${expandable(heading,paragraph(tr("Look for a record the institution can already lawfully use. A published capability establishes neither use nor access.",
+ "優先確認機構依法可查的既有紀錄。公開功能介紹無法證明實際使用或查閱權。"))+details)}</div>`;
+}
 function profile(x){
  const v=x.evaluation;
  const known=v.noticeView.filter(r=>!r.publicRecord);
@@ -87,7 +96,7 @@ function profile(x){
  <h2>${title}</h2>${available}
  <div class="small">${tr("Only a named sender or recipient can see a reconstructed instruction early. C and D receive no invented partner records. The exercise cannot establish who actually read a notice.","僅發文與受文方能提前查閱回溯指令。C、D 不虛構夥伴提供的紀錄。本次演練無法證明誰實際讀過通知。")}</div></div>`;
  return stop+ (source?`<div class="paper leading" id="detail"><div class="row"><h3>${tr("Selected record","選取紀錄")}</h3>${btn("evidence",tr("Close","關閉"),"textlink","")}</div>${source}</div>`:"")+
- laterRecords(x)+`<div class="aside reverse leading"><div>${blocks}${paragraph(local(x.selection))}</div>${aside}</div>`;
+ laterRecords(x)+existingRecords(x)+`<div class="aside reverse leading"><div>${blocks}${paragraph(local(x.selection))}</div>${aside}</div>`;
 }
 function roleGaps(x){
  return subhead(tr("Eight links an invoice cannot establish","一張發票無法回答的八個問題"),

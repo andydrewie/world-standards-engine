@@ -256,3 +256,18 @@ class HistoricalTests(TestCase):
         self.assertEqual(q["mechanicalChangeAtFixedResultsPctPoints"],0)
         self.assertFalse(award["incrementalOutcomeKnown"])
         self.assertIsNone(award["avoidedLossMinor"])
+
+    def test_existing_control_precedes_fleet_without_lot_claim(self):
+        milestones=("2022-08-21","2024-08-23","2025-10-30","2026-03-24","2026-12-09","2026-12-14")
+        for at,ident in zip(milestones,history.INCUMBENT,strict=True):
+            self.assertNotIn(ident,self.read(prior(at))["incumbentRecords"])
+            day=self.read(at)
+            self.assertIn(ident,day["incumbentRecords"])
+            self.assertNotIn(ident,day["fleetRecords"])
+            self.assertTrue(any(row["id"]==ident for row in day["context"]))
+            self.assertFalse(day["evaluation"]["specificOrderVerified"])
+        for mode in history.MODES:
+            info=self.read("2025-04-09","exporter",mode)
+            self.assertEqual(info["incumbentRecords"],["FD-021","FD-022"])
+            self.assertFalse(info["fleetRecords"])
+            self.assertNotIn("FD-023",info["ecosystem"]["ids"])

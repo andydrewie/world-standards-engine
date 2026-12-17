@@ -30,6 +30,27 @@ def material():
     proxy = next(e for e in json.loads((HERE.parent/"nv-environment"/"ecosystem.json").read_bytes())
                  if e["id"]=="EN-008")
     sources["EC-PROXY"]=dict(issuer="NVIDIA",**{k:proxy[k] for k in ("known","url","sha256")})
+    preexisting=json.loads((HERE.parent/"desk-counterevidence"/"sources.json").read_bytes())
+    stamps={
+        "nvgpu":"2022-08-21",
+        "nvsm24":"2024-08-23",
+        "nvdgxcloud":"2025-10-30",
+        "nvaieguide":"2026-03-24",
+        "dgxterms":"2026-12-09",
+        "termss":"2026-12-14",
+    }
+    for r in preexisting["receipts"]:
+        if r["key"] not in stamps:
+            continue
+        known=stamps[r["key"]]
+        # Use the distribution date of the surviving copy where the printed
+        # issue date is earlier. No date claims that somebody received it.
+        if r["key"]!="nvgpu":
+            assert known==r["httpLastModified"][:10]
+        else:
+            assert known in r["editionEvidence"]
+        sources["DS-"+r["key"]]=dict(issuer="NVIDIA",known=known,
+                                     **{k:r[k] for k in ("url","sha256")})
     return sources
 
 
@@ -149,6 +170,42 @@ def project():
         "2026 會計年度營收 2,159 億美元，依委託書定義的非一般公認會計原則營業利益為 1,373 億美元。兩者都高於原定及調整後的挑戰目標。",
         "Hold actual results fixed. The ceilings were reached either way. Behavior, service conditions and losses avoided are separate questions.",
         "若固定實績不變，兩套目標均達獎酬上限。行為改變、服務條件與減少多少損失須分開研究。","NV-PROXY-2026","FY2026")
+    add(21,"DS-nvgpu","NVIDIA","Cluster operators","allocation evidence",
+        "NVIDIA technical article, section on per-pod GPU metrics. Dated 4 November 2020. Publisher revision 21 August 2022.",
+        "The article describes linking a GPU device to a workload in a Kubernetes cluster by device identifier, pod and namespace.",
+        "輝達說明，Kubernetes 叢集可透過裝置識別碼、Pod 與命名空間，將 GPU 連結至工作負載。",
+        "An operator might have a record. This example identifies no economic beneficiary, physical site or actual deployment.",
+        "營運方可能留有紀錄。範例無法認定經濟受益人、實體地點或實際部署情況。","NV-DEVICE","2020-11-04")
+    add(22,"DS-nvsm24","NVIDIA","DGX operators","optional support case",
+        "NVIDIA System Management User Guide 24.03, 23 August 2024, printed pp. 1, 13, 32 and 73–76.",
+        "The guide describes local inventory and an optional critical alert that can create a support case with the DGX system serial.",
+        "指南說明本機設備清冊及選用的重大警示功能。啟用後可用 DGX 系統序號建立支援案件。",
+        "Call Home is off by default. A system identifier need not identify an individual GPU, tenant, operating site or user.",
+        "Call Home 預設關閉。系統識別碼未必能識別單一 GPU、租戶、營運場址或使用者。","NV-SYSTEM")
+    add(23,"DS-nvdgxcloud","NVIDIA","DGX Cloud operators","job evidence",
+        "NVIDIA DGX Cloud Slurm Cluster User Guide, User Portal and job details. May 19 edition, October 30 archive stamp.",
+        "The cluster guide illustrates job details visible to a portal user.",
+        "叢集指南示範入口網站使用者可查看的作業明細。",
+        "Neither the displayed example nor its timestamps identify a real customer. No general right of inspection follows.",
+        "範例和時間戳記均不能識別真實客戶，也未賦予一般查閱權。","NV-CLOUD-JOB","2025-05-19")
+    add(24,"DS-nvaieguide","NVIDIA","Administrators","subscription activation",
+        "AI Enterprise Quick Start Guide 4.3, printed pp. 1–2. October 2024 issue, later archive stamp.",
+        "A bundled H100 PCIe entitlement can reach an administrator through an order confirmation and requires activation.",
+        "H100 PCIe 隨附的軟體使用權可經訂單確認信轉交管理員，須另行啟用。",
+        "An account contact cannot identify the ultimate hardware user. The surviving archive may postdate the capability.",
+        "帳號聯絡人無法確定硬體最終使用者。現存檔案日期可能晚於功能上線日。","NV-ENTITLE","2024-10")
+    add(25,"DS-dgxterms","NVIDIA","DGX operators","deemed installation",
+        "Services for DGX Products, section D and Note 1. 24 October 2023 terms, later archive stamp.",
+        "Under the stated conditions unredeemed installation services can count as complete after six months. Replacement can precede a return.",
+        "依條款所列條件，未使用的安裝服務在六個月後可視為完成。換貨也可能早於退回原設備。",
+        "Check actual service and carrier records. Completion alone cannot prove installation. Two outstanding serials need reconciliation.",
+        "須查實際維修與運送紀錄。服務結案無法證明已安裝，同時列有兩筆序號須查明原因。","NV-DGX-TERMS","2023-10-24")
+    add(26,"DS-termss","NVIDIA","Support customers","inventory audit",
+        "Enterprise Solution Support, Upgrade and True-Up Process, Trade Compliance. June 2025 release, September 2025 publisher update, later distribution stamp.",
+        "Covered customers can have an initial inventory review and mandatory annual reconciliation under the service terms.",
+        "適用此服務條款的客戶可進行初次清冊覆核，並須每年核對。",
+        "A support audit is conditional on coverage and purpose. It identifies no particular H20 file, deployment, tenant or end use.",
+        "支援服務查核受保障範圍及目的限制，不能據此確認個別 H20 案件、部署、租戶或最終用途。","NV-SUPPORT-TERMS","2025-09-03")
     return a
 
 

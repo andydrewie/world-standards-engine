@@ -2,6 +2,9 @@
 from . import borrowing_examples, draw, lender
 from .wire import need
 
+MINUTES = ("09:29","09:30","09:35","11:29","11:30","11:55","12:14","12:15","12:44",
+           "12:45","12:59","13:00","13:01","13:09","13:10","17:00")
+
 CASES = {
     "timely": ("Evidence at 11:30", "11:30 收到資料"),
     "early": ("An early wire", "提早匯款"),

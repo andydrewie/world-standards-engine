@@ -64,6 +64,7 @@ def schedule(opts,out):
     for name in ("precursor","adjudication"):
         local("sources",name,"check.py")
     local("sources","option-falsification","check.py")
+    local("sources","legal-review","check.py --live",root=True)
     local("sources","edgar-clock")
     local("sources","edgar-clock","challenge.py","-time")
     for file in ("verify","register"):

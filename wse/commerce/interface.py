@@ -10,7 +10,7 @@ from copy import deepcopy
 
 from . import (allocations, desk, engine, ecosystem, epcis, facility, facility_examples, history, intake,
                library, history_review, notice, parties, requirements, role_examples, scenarios, schema,
-               listings, valuation, draw, draw_examples, principal, principal_examples, borrowing, borrowing_examples, lender, lender_examples)
+               listings, valuation, draw, draw_examples, principal, principal_examples, borrowing, borrowing_examples, lender, lender_examples, inspection)
 from .wire import decode, need, exact, token
 
 SCHEMAS = {"request": schema.REQUEST, "result": schema.RESULT, "change": schema.CHANGE}
@@ -35,6 +35,7 @@ def calendar():
 
 def catalog():
     return dict(version=ENCODING, cases=list(library.CATALOG.values()),
+                wireMinutes=lender_examples.MINUTES, inspectionTimes=inspection.calendar(),
                 valuations=[dict(id=k,en=en,zh=zh) for k,(en,zh) in valuation.SAMPLES.items()],
                 balances=[dict(id=k,en=en,zh=zh) for k,(en,zh) in allocations.CHOICES.items()],
                 sequences=[dict(id=k,en=en,zh=zh) for k,(en,zh) in history_review.CHOICES.items()],
@@ -104,7 +105,7 @@ def run(op, **params):
     """Return plain JSON. Never silently repair a malformed supplied packet."""
     fields = {
         "list":"", "schema":"kind", "registry":"", "example":"name", "demo":"name", "pair":"name",
-        "wire":"name at", "wire-example":"name at", "wire-review":"packet",
+        "inspection":"at", "wire":"name at", "wire-example":"name at", "wire-review":"packet",
         "principal":"name", "principal-example":"name", "principal-review":"packet",
         "borrowing":"name", "borrowing-example":"name", "borrowing-review":"packet",
         "draw":"name", "draw-example":"name", "draw-review":"packet",
@@ -141,6 +142,8 @@ def run(op, **params):
         return SCHEMAS[v["kind"]]
     if op == "registry":
         return requirements.registry()
+    if op=="inspection":
+        return inspection.review(v["at"])
     if op=="wire-review":
         return lender.review(decode(v["packet"]))
     if op in ("wire","wire-example"):

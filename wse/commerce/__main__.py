@@ -32,6 +32,8 @@ def parser():
     command("pair","Compare a named transaction with its listed predecessor", "name",short=True)
     command("evaluate","Evaluate a local proposal file", "packet",short=True)
     command("compare","Re-evaluate two versions and retain unresolved earlier findings", "before","packet",short=True)
+    p = command("inspection","Public-inspection review cues up to one instant",short=True)
+    p.add_argument("--at",default="2026-11-16T21:15:11Z",help="ISO instant with seconds and UTC offset")
     for key,desc in (("wire","Project a lender file at a single minute"),("wire-example","Synthetic lender evidence with receipt times")):
         p=command(key,desc,"name",short=key=="wire")
         p.add_argument("--at",default="12:45",help="New York local minute HH:MM on June 4, 2026")

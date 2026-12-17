@@ -195,6 +195,16 @@ def brief(op, value, language="en"):
         for k,option in x["options"].items():
             r=option["report"]
             yield line(k, route(r["handoff"])+"  ·  "+ids(r["blocking"]+r["open"]))
+    elif op=="inspection":
+        yield line(tr("Observation · UTC","查核時間 · UTC"),x["observedBy"]["utc"])
+        for r in reversed(x["filings"]):
+            yield line(r["number"],r["filed"]["eastern"]+" · "+r["filed"]["taipei"])
+            yield "  "+r["title"]
+            if "question" in r:
+                yield "  "+local(r["question"])
+            yield "  "+r["url"]
+        yield tr("Filing may prompt review. Verify actual access and legal effect independently.",
+                 "送交公開檢閱可提示先行覆核。實際取得時間與法律效力仍須另查。")
     elif op in ("wire","wire-review"):
         yield x["date"]+" "+x["at"]+" (New York) · "+route(x["handoff"])
         yield line(tr("Lender to agent","貸方匯予代理行"),x["toAgentBy"])

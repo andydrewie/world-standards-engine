@@ -169,6 +169,8 @@ def score():
                      for name in ("hidden", "hidden-withdrawal") for actor in notice.ACTORS)
               for m in METHODS}
     n = len(traces) * len(notice.ACTORS)
+    differences = sum(x != y for case in traces.values() for paths in case.values()
+                      for x, y in zip(paths["docket"], paths["register"], strict=True))
     delays = {}
     for name in ("complete", "corrected", "late"):
         cases = {}
@@ -187,7 +189,7 @@ def score():
                 views=n * len(DAYS), deadlineViews=n, distinctMerchantPackets=len(cache),
                 admittedInputsSha256=sha(admitted), methods=by_method,
                 sentThenRegister=dict(all=pairs, deadline=endpoints),
-                docketDifferences=0, newVisibleTasks=gains, lostVisibleTasks=losses,
+                docketDifferences=differences, newVisibleTasks=gains, lostVisibleTasks=losses,
                 identicalResultPairs=controls, hiddenDeadlineReferrals=missed,
                 falseAlarm=delays, paths=traces)
 

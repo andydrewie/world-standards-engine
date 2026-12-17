@@ -19,7 +19,14 @@ ACTORS = ("exporter", "distributor")
 PURPOSE = "distribution-review"
 SENDER, RECIPIENT = "maker", "reseller"
 REGISTER = Path(__file__).resolve().parents[2] / "research/commerce/notice/pins.json"
-PIN = "7d9a1608b41e9fd7a6974689a456b5335ef3ced47ade1f438aedc3b1972257c5"
+PIN = "778f34b450d4e138b9fd37517db7ed6c69105407d65efde0828fcd1b25dde1d6"
+# Assigned once by the local exercise custodian, separately from message bytes
+# and internal identifiers. No two agreement scopes share a request namespace.
+# The opaque aliases are routing labels, never secret credentials.
+AGREEMENTS = {
+    "74cb079af166bd5359555367dd1ed777ad35d9c1f78b32f0b4a73565f37e3895": "4d46897a199b252c",
+    "041e41d215bf4d451a879332981e4a2a85ebd38083671cc7d75734bfa4dd9c25": "28abad19a9edfd8c",
+}
 CASES = {
     "sent": ("The exporter sends a stop", "出口商已發出暫停通知"),
     "delivered": ("The notice reaches the authorized inbox", "通知已送達獲授權的信箱"),
@@ -75,8 +82,14 @@ def _scope(p):
                                    "proposal", "entities", "terms")}])
 
 
+def _request(scope, number):
+    need(scope in AGREEMENTS and len(set(AGREEMENTS.values())) == len(AGREEMENTS),
+         "agreement has no unique request namespace")
+    return f"{AGREEMENTS[scope]}-{number}"
+
+
 def _message(scope, number, start, value, last="closure", corrects=None):
-    request = f"R08-{number}"
+    request = _request(scope, number)
     events = []
     for step in STAGES:
         issued = _date(start + (CHAIN.index(step) if step != "grant" else 0))
@@ -106,7 +119,7 @@ def register(name):
     if correcting:
         entries.append(_message(scope, len(entries) + 1, 10, "correction", corrects=first["request"]))
     if name == "omitted":
-        entries.append(dict(request="R08-2", sent=_date(10), events=[]))
+        entries.append(dict(request=_request(scope, 2), sent=_date(10), events=[]))
     rows = {r["step"]: r for r in entries[-1]["events"]}
     if name == "asserted":
         rows["closure"]["by"] = AUTHORITY["disposition"]
@@ -136,8 +149,9 @@ def _validate(book):
     token(book["scope"], "subject")
     indexed = unique(book["entries"], "notice request", 16, "request")
     last = FIRST
-    for entry in indexed.values():
+    for number, entry in enumerate(indexed.values(), 1):
         exact(entry, ("request", "sent", "events"), "communication index")
+        need(entry["request"] == _request(book["scope"], number), "wrong agreement or serial")
         sent = day(entry["sent"])
         need(sent > last, "expected ordered dispatch dates")
         last = sent
@@ -358,7 +372,7 @@ def check_receipt(name, receipt, *, on, request, recipient, purpose, used):
     """Match an extract to a separately expected challenge in the current trusted file.
 
     The custodian supplies the spent requests. This read-only comparison neither
-    spends a challenge nor supplies evidence of acknowledgement or closure.
+    authenticates the presenter, spends a challenge nor proves acknowledgement or closure.
     """
     token(request, "challenge")
     need(recipient == RECIPIENT and purpose == PURPOSE, "different recipient or purpose")

@@ -1,0 +1,23 @@
+{
+  "candidate": "568502e49b9fcd309229352c80106e9091b6f427",
+  "crossScopeCheckReturned": true,
+  "oldStudySha256": "b74ce790db1b802f1dc7c210a427a7cc582698a19078920518e3d8e6f9548ab7",
+  "receipt": {
+    "action": "export",
+    "corrects": null,
+    "issuer": "maker",
+    "notice": "routine",
+    "purpose": "distribution-review",
+    "received": "2026-12-03",
+    "recipient": "reseller",
+    "request": "R08-1"
+  },
+  "sameReceipt": true,
+  "source": "complete",
+  "sourceHandoff": "human-review",
+  "sourceRevision": 1,
+  "target": "merchant-hold",
+  "targetExpectedRequest": "R08-1",
+  "targetHandoff": "hold-proposal",
+  "targetRevision": 2
+}

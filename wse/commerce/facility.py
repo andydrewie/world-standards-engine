@@ -10,7 +10,8 @@ from datetime import date
 from pathlib import Path
 from hashlib import sha256
 
-from . import engine, kernel, schema
+from . import economics, engine, kernel, schema
+from .profile import LIMITS
 from .wire import MAX_BYTES, canonical, clean, day, exact, integer, need, sha, token
 
 VERSION = "linked-commitments/1"
@@ -93,13 +94,30 @@ def _visible(packet):
             for row in parent[key]:
                 if row.get("withdrawnOn") and row["withdrawnOn"]>when:
                     row["withdrawnOn"]=None
+    if v.get("operations"):
+        rows=v["operations"]["records"]
+        v["operations"]["records"]=[r for r in rows if r["known"]<=when and r["access"]=="buyer-internal"]
+        for r in v["operations"]["records"]:
+            if r["review"] and r["review"]["known"]>when:
+                r["review"]=None
+    for lot in (v.get("components") or {}).get("lots",[]):
+        for k in ("count","declaration","certificate"):
+            r=lot[k]
+            if r and (r["recordedOn"]>when or r["access"]!="review"):
+                lot[k]=None
     return v
 
 
-def _reconcile(packets):
+def _reconcile(packets, pool, opinion):
     """Cross-reference, without rewriting the evidence seen by an individual desk."""
     p=packets["export"]["proposal"]
     assets={p["lot"],p["order"],*(q["proposal"]["invoice"] for q in packets.values())}
+    # An institution can encumber a right to proceeds without naming the goods.
+    # Never obtain new evidence from a private or future crosswalk.
+    if opinion:
+        assets.update(k for k in (opinion["warehouseRight"],opinion["productionRight"]) if k)
+        if pool:
+            assets.add(pool["origin"])
     claims,policies = {},{k:[] for k in ACTIONS}
     for lane,r in packets.items():
         for c in r["terms"]["claims"]:
@@ -201,12 +219,29 @@ def _join(bundle):
             not (review["warehouseRight"] and review["productionRight"]) or
             (review["warehouseRight"]==review["productionRight"])!=(review["relation"]=="shared")):
         return "unreconciled-rights"
-    if review["party"]==review["verifier"] or review["front"]==review["origin"] or (
+    if ({review["party"],review["origin"]} & {review["verifier"],review["front"]} or
             review["method"]!="mandate-check"):
         return "uncorroborated"
     need(type(review["subject"]) is str and len(review["subject"])==64,"invalid crosswalk digest")
     if review["subject"]!=common_basis(packets,pool,review):
         return "different-terms"
+    if any(d["recordedOn"]>when for x in packets.values() for d in x["evidence"]
+           if d["access"]=="review" and d["recordedOn"]<=master["asOf"]):
+        return "predates-file"
+    if any(d["recordedOn"]>when for x in packets.values()
+           for d in x["terms"]["claims"] + x["terms"]["directives"] + x["finance"]["ladder"]
+           if d["recordedOn"]<=master["asOf"]):
+        return "predates-file"
+    for raw in packets.values():
+        visible=_visible(raw)
+        for lot in (visible.get("components") or {}).get("lots",[]):
+            if any(lot[k] and lot[k]["recordedOn"]>when for k in ("count","declaration","certificate")):
+                return "predates-file"
+        for obs in (visible.get("operations") or {}).get("records",[]):
+            if obs["known"]>when or (obs["review"] and obs["review"]["known"]>when):
+                return "predates-file"
+        if any(row["access"]=="review" and row["recordedOn"]>when for row in (visible.get("custody") or {}).get("events",[])):
+            return "predates-file"
     return "usable"
 
 
@@ -223,8 +258,12 @@ def _money(reports, pool, opinion):
         limits=[None if c["ceilingComponents"][name] is None else max(0,c["ceilingComponents"][name])
                 for name in CEILINGS]
         quality=c["waterfall"]["upperBoundMinor"]
+        if "face" in c["ceilingComponents"]:
+            limits.append(c["ceilingComponents"]["face"])
         exact_caps[k]=min(limits) if None not in limits else None
         exact_caps[k+"Best"]=min((n for n in [*limits,quality] if n is not None),default=None)
+    if exact_caps["relation"]=="shared" and pool["haircutBps"]==10000:
+        exact_caps["poolBest"]=0
     if exact_caps["relation"]=="shared" and pool["valueMinor"] is not None:
         haircut,senior=pool["haircutBps"],pool["seniorMinor"]
         best=max(0,pool["valueMinor"]*(10000-(haircut or 0))//10000-(senior or 0))
@@ -241,14 +280,65 @@ def _reserved(loan, credit, opinion):
     # The credit's remaining face may already consume the facility. Do not
     # deduct it twice. Require affirmative inclusion under this policy.
     value=credit["calculations"]["bank"]["remainingMinor"]
-    if not opinion or opinion["creditReserved"] is None or value is None:
-        return "open"
-    if not opinion["creditReserved"] or value<0:
+    if "undertaking" in credit["blocking"] or "bank-role" in credit["blocking"]:
+        return "block"
+    if opinion and opinion["creditReserved"] is False:
         return "block"
     charged=(loan["finance"]["committedMinor"],loan["finance"]["outstandingMinor"])
-    if any(v is not None and v<value for v in charged):
+    if value is not None and (value<0 or any(v is not None and v<value for v in charged)):
         return "block"
+    if (not opinion or opinion["creditReserved"] is None or value is None or
+            "undertaking" in credit["open"] or "bank-role" in credit["open"]):
+        return "open"
     return "open" if None in charged else "supported"
+
+
+def _mandate(bundle, reports, allocation):
+    # A single order is subject to a common ceiling. Distinct line items
+    # cannot create a larger mandate, even if both individually fit.
+    caps = [reports[k]["calculations"]["ceilingComponents"][field]
+            for k in LINES for field in ("mandate","reviewer")]
+    cap = min([LIMITS["delegationMinor"], *[v for v in caps if v is not None]])
+    allocation["mandateMinor"] = cap
+    if cap is not None:
+        if allocation["optimisticMinor"] is None or cap < allocation["optimisticMinor"]:
+            allocation["binding"] = ["mandate"]
+            allocation["optimisticMinor"] = cap
+        elif cap == allocation["optimisticMinor"]:
+            allocation["binding"].append("mandate")
+        if allocation["maximum"] is not None:
+            allocation["maximum"] = min(cap, allocation["maximum"])
+        if allocation["otherAfterWarehouse"] is not None:
+            available=cap-reports["inventory"]["calculations"]["requestMinor"]
+            allocation["otherAfterWarehouse"] = None if available<0 else min(available, allocation["otherAfterWarehouse"])
+        if cap<allocation["total"]:
+            allocation["excessMinor"]["mandate"]=allocation["total"]-cap
+            allocation["state"]="block"
+            return "block"
+    if None in caps or len({bundle["packets"][k]["terms"]["checker"] for k in LINES})>1:
+        allocation["maximum"]=allocation["otherAfterWarehouse"]=None
+        return "open"
+    return "supported"
+
+
+def _sale_and_pool(bundle, bank, opinion):
+    t=bundle["packets"]["credit"]["terms"]
+    sale="supported"
+    if t["dispute"] or t["performance"] in ("suspended","cancelled"):
+        sale="block"
+    elif t["dispute"] is None or t["performance"] is None or "contract" in bank["open"]:
+        sale="open"
+    if "contract" in bank["blocking"]:
+        sale="block"
+    status="supported"
+    if opinion and opinion["relation"]=="shared":
+        # No breakdown between shared and line-specific prior claims is
+        # available. Do not clear a more generous common pool on that file.
+        pool=bundle["pool"]
+        senior=[bundle["packets"][k]["terms"]["seniorMinor"] for k in LINES]
+        if any(v and (pool["seniorMinor"] is None or v>pool["seniorMinor"]) for v in senior):
+            status="open"
+    return sale,status
 
 
 def review(bundle, *, details=False):
@@ -261,8 +351,10 @@ def review(bundle, *, details=False):
     stock=exporter["calculations"]["strandingScenario"]
     numbers=_money(reports,bundle["pool"],opinion)
     allocation=_allocate(numbers,2**53-1)
-    cross=_reconcile(packets)
-    if cross["assetState"]!="supported":
+    mandate=_mandate(bundle,reports,allocation)
+    sale,pool_status=_sale_and_pool(bundle,bank,opinion)
+    cross=_reconcile(packets,bundle["pool"],opinion)
+    if cross["assetState"]!="supported" or pool_status!="supported":
         # Preserve the arithmetic counterfactual without claiming a currently
         # supported asset ceiling on the incomplete or competing proceeds.
         allocation["ignoringClaimConflict"]={k:allocation[k] for k in ("maximum","otherAfterWarehouse")}
@@ -270,8 +362,7 @@ def review(bundle, *, details=False):
     tests={
         "shared-claims":cross["assetState"],
         **{"policy-"+k:cross["direction"][k] for k in ("export",*LINES)},
-        "sale-status":"block" if bank["calculations"]["bank"]["saleDisputed"] is True
-                      else "open" if bank["calculations"]["bank"]["saleDisputed"] is None else "supported",
+        "sale-status":sale, "shared-priority":pool_status, "aggregate-mandate":mandate,
         "shipment":_outcome(exporter), "warehouse":_outcome(reports["inventory"]),
         "production":_outcome(reports["po"]), "proceeds":allocation["state"],
         "crosswalk":"supported" if opinion else "open",
@@ -294,7 +385,7 @@ def review(bundle, *, details=False):
     # numerical stress is retained even when legal availability is unknown.
     exit_cash=None
     if available and None not in (stock["negotiatedExitCostMinor"],stock["carryMinor"]):
-        exit_cash=stock["negotiatedExitCostMinor"]+stock["carryMinor"]
+        exit_cash=economics.exit_cash(packets["export"])
     rec=dict(version=VERSION,asOf=bank["asOf"],actionDate=bank["actionDate"],
              order=bank["proposal"]["order"],lot=bank["proposal"]["lot"],facility=bank["proposal"]["facility"],
              reviewState=status, tests=tests, numericalInputs=numbers, allocation=allocation, jointReview=cross,
@@ -303,7 +394,8 @@ def review(bundle, *, details=False):
                                         preserveExamination=True,honorDetermination=None,
                                         remainingMinor=schedule["remainingMinor"],saleDisputed=schedule["saleDisputed"],
                                         independentStop=bank["blocking"]+(["policy-credit"] if bank_conflict else []),open=bank["open"],
-                                        urgent=days is None or days<=0 or bank_conflict or bool(bank["blocking"])),
+                                        urgent=days is None or days<=0 or bank_conflict or bool(bank["blocking"]) or
+                                        (response is not None and response<bank["actionDate"])),
              stockStress=stock,reviewedExitRight=available,conditionalExitCashMinor=exit_cash,
              bankAndBorrowerAreSeparate=True,
              components={k:brief(r) for k,r in reports.items()},

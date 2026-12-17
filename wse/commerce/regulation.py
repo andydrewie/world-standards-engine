@@ -18,7 +18,7 @@ _REMOTE = "2026-11-19"
 _END = "2026-12-15"
 _ACCESS_FAQ = "2026-12-01"
 _EDITIONS = (_START, _REMOTE, "2026-11-20", _ACCESS_FAQ, "2026-12-10", _END)
-_PROFILE = "wse-commerce-regimes/2"
+_PROFILE = "wse-commerce-regimes/3"
 _ROUTES = frozenset({"JP", "SG", "TW"})
 _NAMED_HQ = _ROUTES | {"US", "CN", "MO"}
 _CONCERN = frozenset({"CN", "MO"})
@@ -225,11 +225,13 @@ def screen(action: str, knowledge: str, facts: Mapping) -> dict:
     post = dated and action >= _REMOTE
     legacy = dated and not post
 
-    def add(key, status, sources, fields, reason, follow, kind="rule", owner="Trade compliance"):
+    def add(key, status, sources, fields, reason, follow, kind="rule", owner="Trade compliance",
+            *, relies_on_file=False):
         findings.append({
             "id": key, "status": status, "kind": kind, "sources": sources.split(),
             "dependencies": list(dict.fromkeys(("action", "knowledge", *fields))),
             "reason": reason, "owner": owner, "next": follow,
+            **({"reliesOnLicenseFile": True} if relies_on_file else {}),
         })
 
     add("scope.date", "supported" if dated else "open",
@@ -286,7 +288,8 @@ def screen(action: str, knowledge: str, facts: Mapping) -> dict:
         if permission == "block" else "This check isolates express refusals and contrary license conditions.",
         "Verify the latest issuing authority decision and conditions for this plan.", "rule-and-policy")
 
-    def duty(key, trigger, sources, fields, explanation, *, exceptions=True, old=False, policy=False):
+    def duty(key, trigger, sources, fields, explanation, *, exceptions=True, old=False, policy=False,
+             relies_on_file=False):
         if trigger is None:
             status, text = "open", "The material facts or governing edition remain unresolved."
         elif not trigger:
@@ -300,7 +303,7 @@ def screen(action: str, knowledge: str, facts: Mapping) -> dict:
         add(key, status, sources, (*fields, *_LICENSE_FIELDS, *_RELIEF_FIELDS),
             explanation + " " + text,
             "Check this basis separately against the exact action, any exception and license conditions.",
-            "rule-and-policy" if policy or old else "rule")
+            "rule-and-policy" if policy or old else "rule", relies_on_file=relies_on_file)
         return status
 
     listed = False if inactive == "outside" else None if inactive else f["listedRestriction"]
@@ -337,10 +340,11 @@ def screen(action: str, knowledge: str, facts: Mapping) -> dict:
     rs_reason = ("The worldwide provision, BIS non-enforcement statement and later headquarters guidance require separate review."
                  if legacy else "Review the Singapore destination and the U.S. headquarters reporting exclusion."
                  if dest == "SG" else "Check the selected regional stability destination provision.")
-    if post and rs is False and dest == "SG":
+    reporting = post and scoped and rs is False and dest == "SG"
+    if reporting:
         rs_reason = "The reviewed U.S. links and monthly reporting route fit Note 1. Reports fall due on the first business day of the following month."
     duty("ear.rs", rs, rs_sources, (*_ITEM_FIELDS, *_GROUP_FIELDS, "reportPlan", *_PARTY_FIELDS),
-         rs_reason, old=legacy)
+         rs_reason, old=legacy, relies_on_file=reporting)
     hq_sources = "ear74423 ear740s1" + (" frRemote" if post else " ear7426 bisMayFAQ" if legacy else "")
     duty("ear.hq", hq, hq_sources, (*_ITEM_FIELDS, "userHQ", "parentHQ"),
          "Review the end-user and ultimate-parent headquarters independently of the installation site."
@@ -359,20 +363,41 @@ def screen(action: str, knowledge: str, facts: Mapping) -> dict:
     duty("ear.cloud", None if claimed else cloud, cloud_sources, (*_ITEM_FIELDS, *_CLOUD_FIELDS),
          cloud_reason, exceptions=False, policy=claimed)
 
-    notice = "outside"
-    if post and scoped and f["licenseMatches"] is False and all(x is False for x in (rs, hq, cloud, listed)):
-        if f["savingsClaimed"] is not False or f["exceptionClaimed"] is not False:
-            notice = "open"
+    # §744.24(e) turns on the basis for proceeding without authorization.
+    # Note 1 can remove the destination trigger but is not a BIS license.
+    # Distinguish old or incomplete evidence from a reviewed absence of coverage.
+    notice, relies = "outside", False
+    notice_sources = cloud_sources
+    reason = "The later recipient notice is not applied in this view."
+    if not dated or (post and subject is not False and not scoped):
+        notice, reason = "open", "Resolve the applicable edition, item and movement before assessing notice."
+    elif post and scoped:
+        bases = (rs, hq, None if claimed else cloud, listed)
+        notice_sources += " ear7426 ear74423 ear74411" + (" ear74310" if reporting else "")
+        if True in bases:
+            reason = "A separate modeled license requirement applies. Resolve that requirement before proceeding."
+        elif f["licenseMatches"] is True:
+            # Reuse the same coverage test as each positive license trigger.
+            standing, detail = _permit(f, action)
+            notice_sources += " ear7362 ear7507 ear7508"
+            if standing == "supported":
+                relies = True
+                reason = "The reviewed action proceeds under a current matching license. Check its own notice terms."
+            else:
+                notice = "open"
+                reason = detail + " Reassess the authorization route and recipient notice independently."
+        elif (None in bases or f["licenseMatches"] is None or f["savingsClaimed"] is not False
+              or f["exceptionClaimed"] is not False):
+            notice, reason = "open", "Confirm the reason for proceeding without authorization and the notice duty."
         else:
             notice = {True: "supported", False: "block", None: "open"}[f["noticeGiven"]]
-    elif not dated or (post and subject is not False and (not scoped or f["licenseMatches"] is None)):
-        notice = "open"
-    add("ear.notice", notice, cloud_sources,
+            notice_sources += " ear7622"
+            reason = "Check the recipient's change-of-use notice, including authorization and diligence duties."
+    add("ear.notice", notice, notice_sources,
         (*_ITEM_FIELDS, *_CLOUD_FIELDS, *_GROUP_FIELDS, *_PARTY_FIELDS, "listedRestriction",
-         "licenseMatches", *_RELIEF_FIELDS, "reportPlan", "noticeGiven"),
-        "Check change-of-use notice on the selected unlicensed route, including authorization and diligence duties."
-        if post else "The later recipient notice is not applied in this view.",
-        "Retain the recipient notice and reassess any subsequent transfer or change of use.", "rule-and-policy")
+         *_LICENSE_FIELDS, *_RELIEF_FIELDS, "reportPlan", "noticeGiven"), reason,
+        "Retain the authorization or recipient notice and reassess any later transfer or change of use.",
+        "rule-and-policy", relies_on_file=relies)
 
     def sanctions(trigger):
         if not dated:

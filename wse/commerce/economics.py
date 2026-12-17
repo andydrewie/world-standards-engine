@@ -6,7 +6,7 @@ from fractions import Fraction as F
 from . import kernel
 from .findings import check
 from .profile import LIMITS, PAY
-from .wire import FUNDED, get, need
+from .wire import FUNDED, MAX_INTEGER, get, need
 
 from ..atlas_exposure import exposure_summary
 from ..treasury_capital import CEILINGS, PROFILES
@@ -50,22 +50,24 @@ def _usd(x):
 
 
 def _cash(packet):
-    """Protect the routine outflows at inception. Additional receipts never fund a prior trough."""
+    """Protect base costs at inception and bridge review to the action's 30-day window."""
     p, f, terms = (packet[k] for k in ("proposal", "finance", "terms"))
     reserve, _, _ = PROFILES["balanced"]
     integrate = terms["integrateMinor"] if packet["action"] == "acquire" else 0
-    costs = [f["committedMinor"], f["stressMinor"], integrate]
+    costs = [f["committedMinor"], f["stressMinor"]]
     required = sum(v for v in costs if v is not None)
     complete = None not in costs
     start = date.fromisoformat(packet["actionDate"]).toordinal()
-    # The supplied ladder is *incremental* to the protected base, all inside 30 days.
+    # Negative offsets are known commitments before a proposed future action.
+    # A retrospective review keeps day zero at the action and revises its evidence.
+    first = min(0, date.fromisoformat(packet["asOf"]).toordinal() - start)
     days = {}
     ignored = []
     for flow in f["ladder"]:
         if flow["recordedOn"] > packet["asOf"]:
             continue
         offset = date.fromisoformat(flow["on"]).toordinal() - start
-        if not 0 <= offset < 30:
+        if not first <= offset < 30:
             ignored.append(flow["id"])
             continue
         days.setdefault(offset, []).append(flow)
@@ -76,19 +78,21 @@ def _cash(packet):
     contingent = 0
     for offset in sorted(set(days) | {0}):
         flows = days.get(offset, [])
-        outflows = [v for v in flows if v["kind"] == "outflow"]
-        extra = sum(v["amountMinor"] or 0 for v in outflows)
-        required += extra
-        complete &= all(v["amountMinor"] is not None for v in outflows)
-        receipts = sum(v["amountMinor"] or 0 for v in flows if v["kind"] == "receipt"
-                       and v["basis"] == "committed")
-        upper = _diff(cash, amount + required)
+        outflows = [v["amountMinor"] for v in flows if v["kind"] == "outflow"]
+        if offset == 0:
+            outflows.append(integrate)
+        required += sum(v for v in outflows if v is not None)
+        complete &= None not in outflows
+        receipts = [v for v in flows if v["kind"] == "receipt"]
+        committed = _sum(*(v["amountMinor"] for v in receipts if v["basis"] == "committed"))
+        upper = _diff(cash, required + (amount if offset >= 0 else 0))
         ladder.append(dict(day=offset, knownCostMinor=required, complete=complete,
                            atMostAfterMinor=upper, exactAfterMinor=upper if complete else None,
                            ifPriorReceiptsSettleMinor=_sum(upper, contingent) if complete else None,
-                           excludedReceiptsMinor=receipts,
+                           excludedReceiptsMinor=_sum(*(v["amountMinor"] for v in receipts)),
                            refs=sorted(v["id"] for v in flows)))
-        contingent += receipts
+        # Missing amounts affect only the conditional settlement path, never the floor.
+        contingent = _sum(contingent, committed)
     worst = _diff(cash, required + reserve)
     state = kernel.reserve(cash, required, reserve, amount, complete)
     return state, dict(
@@ -116,7 +120,9 @@ def projection(packet):
         paths = fields.split()
         inputs = {k: get(packet, k) for k in paths}
         if "finance.ladder" in inputs:
-            inputs["finance.ladder"] = [r for r in inputs["finance.ladder"] if r["recordedOn"] <= packet["asOf"]]
+            inputs["finance.ladder"] = sorted(
+                (r for r in inputs["finance.ladder"] if r["recordedOn"] <= packet["asOf"]),
+                key=lambda r: r["id"])
         refs = {"capital-cap": ["exposure"], "capital-stress": ["liquidity"],
                 "capital-recovery": ["recovery"], "capital-concentration": ["recovery"]}.get(key, [])
         results.append(check(key, status, "threshold-" + status, owner, reason, follow, rule=key,
@@ -131,9 +137,10 @@ def projection(packet):
     bound = "ceiling" if cash["reserveCeilingMinor"] is not None else "upper bound"
     add("capital-stress", state, "Treasury",
         f"Reserve {_usd(floor)}. Cash-test {bound} before the proposed {_usd(amount)} is {_usd(upper)}.",
-        "Reconcile cash, the 30-day outflows and the stress allowance. Reprice or stage only after review.",
+        "Reconcile cash, intervening payments, the action's 30-day outflows and stress allowance. "
+        "Reprice or stage only after review.",
         "How much cash can leave without breaking the reserve?", "保留現金下限後，最多還能支出多少？",
-        "proposal.amountMinor finance.cashMinor finance.committedMinor finance.stressMinor finance.ladder"
+        "asOf actionDate proposal.amountMinor finance.cashMinor finance.committedMinor finance.stressMinor finance.ladder"
         + (" terms.integrateMinor" if packet["action"] == "acquire" else ""), data=cash)
     exposure = exposure_summary(dict(currency=p["currency"], advanceMinor=amount, existingMinor=f["outstandingMinor"],
                                      limitMinor=LIMITS["grossCapMinor"], claimedGuaranteeMinor=0, guaranteeRef=None))
@@ -141,11 +148,12 @@ def projection(packet):
     c["grossLowerBoundMinor"] = exposure["lowerBoundMinor"]
     c["grossCapMinor"] = exposure["limitMinor"]
     c["capRoomMinor"] = _diff(exposure["limitMinor"], exposure["existingMinor"])
+    receivable = " proposal.roles.buyer proposal.invoice proposal.contract" if packet["action"] == "factor" else ""
     add("capital-cap", {"within": "supported", "exceeded": "block", "unknown": "open"}[exposure["limitStatus"]],
         "Credit", f"At least {_usd(c['grossLowerBoundMinor'])} against {_usd(c['grossCapMinor'])} gross.",
         "Confirm existing exposure across facilities before considering any recovery.",
         "Does gross exposure fit the buyer limit?", "總曝險是否超過上限？",
-        "proposal.amountMinor finance.outstandingMinor", data=exposure)
+        "proposal.amountMinor finance.outstandingMinor" + receivable, data=exposure)
     share = f["shareBps"]
     add("capital-concentration", "open" if share is None else "block" if share > concentration else "supported",
         "Procurement", f"One supplier accounts for {share if share is not None else 'unknown'} basis points. Limit {concentration}.",
@@ -185,20 +193,24 @@ def _metrics(packet, c):
                    lambda gross, u, factor: F(gross) + F(u * factor, 10000)) if basis else None
     loss = _defined([ead, m["pdBps"], m["lgdBps"]], lambda e, p, l: F(e * p * l, 10**8))
     horizon = m["valuationDays"]
-    def dollars(fields, fn):
-        value = _defined([m[x] for x in fields.split()], fn)
-        return _round(value)
-    purchase = dollars("foreignMinor fxMoveBps commodityMoveBps",
-                       lambda x, fx, p: F(x * ((10_000 + fx) * (10_000 + p) - 10**8), 10**8))
-    interest = dollars("floatingMinor rateMoveBps valuationDays", lambda x, b, d: F(x * b * d, 3650000))
-    energy = dollars("energyMinor energyMoveBps", lambda x, b: F(x * b, 10000))
+
+    def exact(fields, fn):
+        return _defined([m[x] for x in fields.split()], fn)
+
+    purchase = exact("foreignMinor fxMoveBps commodityMoveBps",
+                     lambda x, fx, p: F(x * ((10_000 + fx) * (10_000 + p) - 10**8), 10**8))
+    interest = exact("floatingMinor rateMoveBps valuationDays", lambda x, b, d: F(x * b * d, 3650000))
+    energy = exact("energyMinor energyMoveBps", lambda x, b: F(x * b, 10000))
     disruption = _defined([c["uncoveredDays"], m["downtimeDayMinor"], m["replaceMinor"]],
                           lambda days, contribution, premium: days * contribution + premium)
+    # Up to 36,500 days at 10^12 cents per day exceeds the exact JSON integer domain.
+    if disruption is not None and disruption > MAX_INTEGER:
+        disruption = str(disruption)
     amount = packet["proposal"]["amountMinor"]
-    alt = dollars("alternativeBps valuationDays", lambda b, d: F(amount * b * d, 3650000))
-    benefit = dollars("projectBps valuationDays", lambda b, d: F(amount * b * d, 3650000))
-    incremental_loss = (_defined([m["pdBps"], m["lgdBps"]],
-                                 lambda pd, lgd: _round(F(amount * pd * lgd, 10**8)))
+    alt = exact("alternativeBps valuationDays", lambda b, d: F(amount * b * d, 3650000))
+    benefit = exact("projectBps valuationDays", lambda b, d: F(amount * b * d, 3650000))
+    incremental = _diff(benefit, alt)
+    incremental_loss = (exact("pdBps lgdBps", lambda pd, lgd: F(amount * pd * lgd, 10**8))
                         if basis else None)
     return dict(
         kind="assumption", currency="USD", valuationDays=horizon,
@@ -208,35 +220,56 @@ def _metrics(packet, c):
         pdBps=m["pdBps"] if basis else None, lgdBps=m["lgdBps"] if basis else None,
         expectedLossMinor=_round(loss), expectedLossExact=_exact(loss),
         spreadBps=_diff(m["yieldBps"], m["benchmarkBps"]),
-        fxAndCommodityDeltaMinor=purchase, floatingCostDeltaMinor=interest, energyDeltaMinor=energy,
+        fxAndCommodityDeltaMinor=_round(purchase), floatingCostDeltaMinor=_round(interest),
+        energyDeltaMinor=_round(energy),
         interruptionWithReplacementMinor=disruption,
-        opportunityCostMinor=alt, assumedProjectBenefitMinor=benefit,
-        incrementalBeforeRiskMinor=_diff(benefit, alt),
-        incrementalLossMinor=incremental_loss,
-        afterIllustrativeLossMinor=_diff(_diff(benefit, alt), incremental_loss),
+        opportunityCostMinor=_round(alt), assumedProjectBenefitMinor=_round(benefit),
+        incrementalBeforeRiskMinor=_round(incremental),
+        incrementalLossMinor=_round(incremental_loss),
+        afterIllustrativeLossMinor=_round(_diff(incremental, incremental_loss)),
         limitations=[
             "These are conditional estimates. No default rate, recovery or tradable price has been observed.",
+            "Each result rounds once from exact inputs. Rounded line items may differ from their displayed total.",
             "Loss covers the modeled facility including prior balances and assumed drawdown. Project benefit covers the proposal only.",
             "The incremental comparison assumes unchanged default and recovery rates for the new amount only. No double deduction for collateral.",
             "Cash-conversion days are an operating indicator and do not increase unrestricted cash.",
         ])
 
 
-def stranded(packet):
-    """Current stock, future purchase commitments and funding charges on separate bases."""
+def _exit_terms(packet):
+    """Return unrounded proceeds, settlement fee and signed financing effect."""
     m = packet["finance"]["metrics"]
     stock, obligation = m["stockCostMinor"], m["purchaseCommitmentMinor"]
-    recovery = _defined([stock, m["resaleBps"]], lambda s, b: _round(F(s * b, 10000)))
-    fee = _defined([obligation, m["cancelBps"]], lambda o, b: _round(F(o * b, 10000)))
-    carry = _defined([stock, m["carryBps"], m["carryDays"]], lambda s, b, d: _round(F(s * b * d, 3650000)))
+    recovery = _defined([stock, m["resaleBps"]], lambda s, b: F(s * b, 10000))
+    fee = _defined([obligation, m["cancelBps"]], lambda o, b: F(o * b, 10000))
+    carry = _defined([stock, m["carryBps"], m["carryDays"]], lambda s, b, d: F(s * b * d, 3650000))
+    return stock, obligation, recovery, fee, carry
+
+
+def _gross_cash(principal, carry):
+    """Do not reduce a gross payment by a hypothetical benefit from negative rates."""
+    return _round(_defined([principal, carry], lambda p, c: p + max(0, c)))
+
+
+def exit_cash(packet):
+    """Conditional gross cash for settlement, assuming separately established exit rights."""
+    _, _, _, fee, carry = _exit_terms(packet)
+    return _gross_cash(fee, carry)
+
+
+def stranded(packet):
+    """Current stock, future purchase commitments and funding charges on separate bases."""
+    stock, obligation, recovery, fee, carry = _exit_terms(packet)
     trapped = _diff(stock, recovery)
-    return dict(kind="assumption", stockMinor=stock, assumedAlternativeProceedsMinor=recovery,
-                strandedStockMinor=trapped, carryMinor=carry, purchaseCommitmentMinor=obligation,
-                negotiatedExitCostMinor=fee, exitWithCarryMinor=_sum(trapped, carry, fee),
-                grossCashIfPerformanceRequiredMinor=_sum(obligation, carry),
+    return dict(kind="assumption", stockMinor=stock, assumedAlternativeProceedsMinor=_round(recovery),
+                strandedStockMinor=_round(trapped), carryMinor=_round(carry), purchaseCommitmentMinor=obligation,
+                negotiatedExitCostMinor=_round(fee), exitWithCarryMinor=_round(_sum(trapped, carry, fee)),
+                grossCashIfPerformanceRequiredMinor=_gross_cash(obligation, carry),
                 caveat="An exit fee assumes contractual termination rights or a negotiated settlement. "
                        "A licensing issue does not cancel a purchase obligation. "
-                       "There is no offset for unsold inventory against cash due.")
+                       "Exit with carry is a net scenario including any assumed financing benefit. "
+                       "Gross cash includes positive carrying charges only, with no offset for inventory. "
+                       "Each amount rounds once from exact inputs.")
 
 
 def complete(packet, c, secured, checks):
@@ -254,16 +287,23 @@ def complete(packet, c, secured, checks):
         bounds["unpaid"] = _diff(t["faceMinor"], t["paidMinor"])
     if action in {"factor", "inventory", "po", "reserve"}:
         bounds["security"] = secured
+    # A missing exact ceiling stays missing even if a best case excludes this amount.
+    every = None not in bounds.values()
+    if action in PAY and bounds["unpaid"] is None and t["faceMinor"] is not None:
+        bounds["face"] = t["faceMinor"]
+    if bounds["gross"] is None:
+        bounds["grossUpperBound"] = c["grossCapMinor"]
+    if bounds["reviewer"] is None:
+        bounds["rosterUpperBound"] = LIMITS["delegationMinor"]
+    if bounds["reserve"] is None and c["reserveUpperBoundMinor"] is not None:
+        bounds["reserveUpperBound"] = c["reserveUpperBoundMinor"]
+    optimistic = c.get("waterfall", {}).get("upperBoundMinor")
+    if secured is None and optimistic is not None:
+        bounds["securityUpperBound"] = optimistic
     c["ceilingComponents"] = bounds
     known = [v for v in bounds.values() if v is not None]
-    every = len(known) == len(bounds)
-    if c["reserveUpperBoundMinor"] is not None:
-        known.append(c["reserveUpperBoundMinor"])
-    optimistic = c.get("waterfall", {}).get("upperBoundMinor")
-    if optimistic is not None:
-        known.append(optimistic)
     c["upperBoundMinor"] = min(known) if known else None
-    c["maximumMinor"] = min(known) if every and min(known) >= 0 else None
+    c["maximumMinor"] = c["upperBoundMinor"] if every and c["upperBoundMinor"] >= 0 else None
     c["bindingLimits"] = sorted(k for k, v in bounds.items() if v is not None and v == c["upperBoundMinor"])
     c["basis"] = "Illustrative ceilings on supplied terms. No amount is authorized. Nonmonetary checks still apply."
     c["recoverableIfTermsHoldMinor"] = None if secured is None else min(c["requestMinor"], secured)

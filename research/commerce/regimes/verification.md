@@ -18,7 +18,7 @@ The first checks register structure, date and digest formatting, unique editions
 
 The 35 cases and six transitions in [expectations.json](expectations.json) predate implementation of the first candidate. Their SHA-256 is `f1bf704e194d4cf36bde9d5d1f529db96b58f9669c2fe1f60f41f53cf22c7ca3`. The comparison order is cases followed by transitions. The result digest uses the ordered result array encoded in UTF-8 as compact JSON with sorted keys, literal Unicode and no trailing newline.
 
-| Recorded run | Result |
+| Archived version 2 run | Result |
 |---|---|
 | Corrected evaluator SHA-256 | `1f723a465d9f6048a367454da69c707ecd673b41acda738843a8b7674327ec43` |
 | Fixed comparisons | 41/41 matched named and overall expectations. 16 blocked, 18 open, 7 supported. No action authorized or executed. |
@@ -27,6 +27,10 @@ The 35 cases and six transitions in [expectations.json](expectations.json) preda
 | Fresh official byte checks | 4/4 matched in the targeted comparison below. The denominator is those four, not all 151. |
 
 These are synthetic conformance tests designed by the research lane. They supply no prevalence, predictive accuracy, practitioner agreement or out-of-sample estimate.
+
+## Preserve the license and notice correction
+
+The [version 3 study](notice.md) reproduces all 41 version 2 results by digest and 21 targeted historical outputs. It documents the license validity failure, dependencies, repair and seven additional passing test methods. The coverage test includes 1,458 combinations across three legs, three destinations, six validity windows and three values each for conditions, refusal and recipient notice. These are structured comparisons. Both the original 11 methods and the 41 frozen expectations still pass. The version 3 evaluator SHA-256 is `b9970e522a7d82e67cd99934a2a7841ad1f96b9ca221dbf0a2b418792e114c94` and the ordered 41-result array digest is `21ebdbd7bae8bd89c05a9a28ca10b93db89872e9b0dc5c9e6020d744eab13fbb`. Version, evidence dependencies, explanations and citations affect the digest even where conclusions agree.
 
 ## Preserve the enforcement-guidance correction
 
@@ -48,7 +52,8 @@ Run the following from the recorded corrected revision using GNU patch 2.8. The 
 
 ```sh
 tempdir=$(mktemp -d)
-patch -o "$tempdir/before.py" wse/commerce/regulation.py < research/commerce/regimes/before-guidance.patch
+patch -o "$tempdir/v2.py" wse/commerce/regulation.py < research/commerce/regimes/before-notice.patch
+patch -o "$tempdir/before.py" "$tempdir/v2.py" < research/commerce/regimes/before-guidance.patch
 sha256sum "$tempdir/before.py"
 patch -o "$tempdir/regulation.py" "$tempdir/before.py" < research/commerce/regimes/initial.patch
 python3 -B research/commerce/regimes/replay.py --prior "$tempdir/regulation.py"

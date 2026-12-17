@@ -134,7 +134,10 @@ def base(action):
 
 
 def example(action="export"):
-    return document(base(action))
+    sample = document(base(action))
+    if action in INSTRUMENTS:
+        document(sample, ["presentation"], issue=sample["terms"]["presentedOn"])
+    return sample
 
 
 def observation(packet, key, role="verifier"):

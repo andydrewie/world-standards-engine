@@ -4,7 +4,7 @@ from __future__ import annotations
 from . import kernel
 from .economics import _diff, _usd
 from .findings import check
-from .profile import ASSET, BALANCE, PAY
+from .profile import ASSET, BALANCE, PAY, LIMITS, invoice_claims
 from .wire import FUNDED, INSTRUMENTS, get
 from ..treasury_capital import CEILINGS
 
@@ -60,49 +60,61 @@ def _priority(r, statuses, c, add):
         state, code = "conflict", "unreconciled-senior"
     elif ambiguous:
         state, code = "open", "unverified-release"
+    elif t["law"] != "NY":
+        state, code = "open", "law-requires-opinion"
     elif t["security"] is None or t["seniorMinor"] is None:
         state, code = "open", "unknown-priority"
     else:
         state, code = "supported", "reviewed-waterfall"
-    basis = [claims, p["roles"]["financier"], asset, target, t["security"], t["seniorMinor"]]
+    basis = [claims, p["roles"]["financier"], asset, target, t["security"], t["seniorMinor"], t["law"]]
     add("competing-claims", state, code, "Secured lending",
         "Can the same asset support another advance?", "同一資產是否已支應其他融資？",
         f"{len(active)} existing active, filed or disputed claims in the selected pool. "
         "The register is scoped to the submitted search.",
         "Reconcile the payer, asset and claimant. Obtain payoff, subordination or an independent priority opinion.",
-        "terms.asset terms.claims terms.security terms.seniorMinor proposal.roles.financier",
+        "terms.asset terms.claims terms.security terms.seniorMinor terms.law proposal.roles.financier",
         source="assignment", refs=[v["id"] for v in claims], basis=basis)
     v, haircut, senior = t["collateralMinor"], t["haircutBps"], t["seniorMinor"]
-    gross_eligible = None if v is None or haircut is None else (v * (10000 - haircut)) // 10_000
-    remaining = None if gross_eligible is None or senior is None else max(0, gross_eligible - senior)
-    # Receivables cannot generate a recovery higher than the unpaid asset.
+    # Repayment reduces the underlying asset, including the amount against
+    # which the haircut and senior deductions are applied. Preserve any known
+    # upper bound even if part of the valuation is missing.
+    base = best = v
+    unpaid = None
     if action == "factor":
         unpaid = _diff(t["faceMinor"], t["paidMinor"])
-        remaining = None if remaining is None or unpaid is None else min(remaining, max(0, unpaid))
+        base = None if unpaid is None or v is None else min(v, max(0, unpaid))
+        if t["faceMinor"] is not None:
+            limit = max(0, t["faceMinor"] - (t["paidMinor"] or 0))
+            best = limit if v is None else min(v, limit)
+    gross_eligible = None if base is None or haircut is None else (base * (10000 - haircut)) // 10_000
+    remaining = None if gross_eligible is None or senior is None else max(0, gross_eligible - senior)
     recognized = remaining if state == "supported" and statuses.get("priority") == "supported" else None
     if action == "reserve" and (t["refund"] != "escrow" or statuses.get("reservation") != "supported"):
         recognized = None
     if action == "inventory" and any(statuses.get(x) != "supported" for x in ("warehouse", "custody", "custody-chain")):
         recognized = None
-    if action == "factor" and (statuses.get("assignment") != "supported" or t["notice"] != "effective" or t["dispute"] is not False):
+    if action == "factor" and (any(statuses.get(x) != "supported" for x in ("assignment","invoice"))
+                               or t["notice"] != "effective" or t["dispute"] is not False):
         recognized = None
     if action == "po" and (statuses.get("purchase") != "supported" or t["cancellable"] is not False):
         recognized = None
     # The best possible missing haircut and senior amount are zero. Never let a
     # gap in either input conceal that even this optimistic bound is too small.
-    optimistic = None if v is None else max(0, v * (10_000 - (haircut or 0)) // 10_000 - (senior or 0))
-    if action == "factor" and t["faceMinor"] is not None:
-        face_bound = max(0, t["faceMinor"] - (t["paidMinor"] or 0))
-        optimistic = face_bound if optimistic is None else min(optimistic, face_bound)
+    optimistic = None if best is None else max(0, best * (10_000 - (haircut or 0)) // 10_000 - (senior or 0))
+    if haircut == 10_000:
+        optimistic = 0
     at_least_short = optimistic is not None and p["amountMinor"] > optimistic
     sufficient = "block" if at_least_short else tri(_le(p["amountMinor"], recognized))
+    proof = {"factor": ["invoice", "assignment"], "inventory": ["warehouse", "custody", "custody-chain"],
+             "reserve": ["reservation"], "po": ["purchase"]}[action]
+    underlying = " terms.faceMinor terms.paidMinor terms.notice terms.dispute" if action == "factor" else ""
     add("security-limit", sufficient, "coverage-" + sufficient, "Collateral control",
         "How much value is left after prior claims?", "扣除先順位權利後還有多少擔保價值？",
         f"Conditional residual {_usd(remaining)}. Eligible for this calculation {_usd(recognized)}.",
         "Check valuation, liquidation costs, insurance, priority and whether the same asset has been pledged twice.",
-        "terms.haircutBps terms.collateralMinor terms.seniorMinor proposal.amountMinor",
-        refs=["priority", "competing-claims"], source="assignment",
-        basis=[basis, v, haircut, senior, p["amountMinor"], recognized])
+        "terms.haircutBps terms.collateralMinor terms.seniorMinor proposal.amountMinor" + underlying,
+        refs=["priority", "competing-claims", *proof], source="assignment",
+        basis=[basis, v, unpaid, haircut, senior, p["amountMinor"], recognized, optimistic])
     c["waterfall"] = {"asset": asset, "valueMinor": v, "afterHaircutMinor": gross_eligible,
                       "seniorMinor": senior, "residualMinor": remaining, "upperBoundMinor": optimistic,
                       "acceptedInScenarioMinor": recognized,
@@ -128,9 +140,10 @@ def _bank(r, c, add):
     timely = _le(received, t["expiry"])
     remaining = _diff(t["faceMinor"], t["paidMinor"])
     deadline_passed = bool(t["bankDeadline"] and r["asOf"] > t["bankDeadline"])
+    planned_late = bool(t["bankDeadline"] and r["actionDate"] > t["bankDeadline"])
     clean = _all([timely, _within(t["documents"], ("complying",)) if received else None,
                   _le(p["amountMinor"], t["faceMinor"]), _le(p["amountMinor"], remaining)])
-    if (t["bankDeadline"] is None or deadline_passed) and clean == "supported":
+    if (t["bankDeadline"] is None or deadline_passed or planned_late) and clean == "supported":
         clean = "open"
     if received and t["bankDeadline"] and t["bankDeadline"] < received:
         clean = "conflict"
@@ -139,12 +152,13 @@ def _bank(r, c, add):
         f"Date received {received or 'unestablished'}. Instrument expiry {t['expiry'] or 'unknown'}. "
         f"Supplied response deadline {t['bankDeadline'] or 'unknown'}. "
         f"Remaining face amount {_usd(remaining)} after earlier drawings."
-        + (" Urgent review of a past deadline required." if deadline_passed else ""),
+        + (" Urgent review of a past deadline required." if deadline_passed else
+           " Bring the planned action forward for urgent examination." if planned_late else ""),
         "Preserve notice and examination rights immediately. Escalate any discrepancy or missed deadline to the bank.",
-        "terms.presentedOn terms.expiry terms.documents terms.bankDeadline terms.faceMinor terms.paidMinor proposal.amountMinor asOf",
+        "terms.presentedOn terms.expiry terms.documents terms.bankDeadline terms.faceMinor terms.paidMinor proposal.amountMinor asOf actionDate",
         source="instrument", refs=["presentation"],
         basis=[received, t["expiry"], t["documents"] if received else None, t["bankDeadline"],
-               t["faceMinor"], t["paidMinor"], p["amountMinor"], deadline_passed])
+               t["faceMinor"], t["paidMinor"], p["amountMinor"], deadline_passed, planned_late])
     exceptions = _all([_yes(t["fraudConcern"]), _yes(t["injunction"])])
     add("bank-exception", exceptions, "specialist-" + exceptions, "Bank counsel",
         "Is urgent specialist intervention required?", "是否應立即請銀行法務介入？",
@@ -209,7 +223,7 @@ def assess(r, checks, c):
         "terms.maker terms.checker", source="governance", refs=["authority"])
     ceilings = [t["limitMinor"]]
     if funds:
-        ceilings.append(CEILINGS.get(t["checker"]))
+        ceilings.extend((CEILINGS.get(t["checker"]), LIMITS["delegationMinor"]))
     status = _all([_le(amount, cap) for cap in ceilings])
     add("commitment-limit", status, "mandate-" + status, "Controller",
         "Is the amount within the mandate?", "金額是否在授權額度內？",
@@ -246,13 +260,22 @@ def assess(r, checks, c):
                  "supported" if direct or t["collectionBasis"] in ("assignment", "mandate") else "open")
         if title == "supported" and statuses["collection"] != "supported":
             title = "open"
-        add("beneficiary-right", title, "collection-" + title, "Legal",
+        claims = invoice_claims(r)
+        active = [c for c in claims if c["state"] in ("active", "filed", "disputed")]
+        uncertain = [c for c in claims if not c["verified"]]
+        if active:
+            title = "conflict"
+        elif uncertain and title == "supported":
+            title = "open"
+        add("beneficiary-right", title, "invoice-claim" if active else "collection-" + title, "Legal",
             "Does the payment reach the entitled recipient?", "收款人是否有權收款？",
-            "Shared ownership cannot transfer collection rights. Confirm the account independently.",
+            ("An outstanding claim names this invoice. Reconcile assignment and discharge before funding."
+             if active else "A release or priority record requires verification." if uncertain else
+             "Shared ownership cannot transfer collection rights. Confirm the account independently."),
             "Obtain a valid mandate or assignment and confirmation that payment discharges this debt.",
-            "proposal.roles.beneficiary proposal.roles.seller terms.collectionBasis",
-            source="assignment", refs=["collection"],
-            basis=[p["roles"]["beneficiary"], p["roles"]["seller"], t["collectionBasis"],
+            "proposal.roles.beneficiary proposal.roles.seller proposal.invoice terms.collectionBasis terms.claims",
+            source="assignment", refs=["collection", *["claim/" + c["id"] for c in claims]],
+            basis=[p["roles"]["beneficiary"], p["roles"]["seller"], t["collectionBasis"], claims,
                    next(x["basisSha256"] for x in checks if x["id"] == "collection")])
     if a == "factor":
         notice = _all([_within(t["notice"], ("effective",)), _yes(t["dispute"])])

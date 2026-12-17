@@ -1,0 +1,349 @@
+{
+  "version": "notice-review/1",
+  "reviewedOn": "2026-12-17",
+  "action": "2026-12-15",
+  "knowledge": "2026-12-15",
+  "beforeCommit": "90ab0f9d69b88549846804fb53859681dfe3815a",
+  "beforeSource": "1f723a465d9f6048a367454da69c707ecd673b41acda738843a8b7674327ec43",
+  "beforeRegister": "aacfabf50328abe7c05484017b3e9bf4f6523e781b0df664e7eaeff0b7c09823",
+  "beforeResults": "ed55a30b9552143354b958a11e2ae93c62f0c2e728b63af70e5ef63ee8612198",
+  "terms": "All variants start with the aligned synthetic example. Strictly selected cases known to the reviewer. Historical digests use sorted compact UTF-8 JSON with literal Unicode. No reliance.",
+  "affected": "Reassess otherwise unlicensed post-change routes where an asserted license displaced recipient notice without current coverage. Preserve independent stops.",
+  "authority": [
+    "ear74424",
+    "ear7426",
+    "ear74310",
+    "ear7507",
+    "ear7508",
+    "ear7362"
+  ],
+  "cases": [
+    {
+      "name": "JP-expired",
+      "patch": {
+        "destination": "JP",
+        "noticeGiven": false,
+        "licenseThrough": "2026-12-14"
+      },
+      "inputSHA256": "5efb199ac35acd6fdfd9c27079c5d63dd3ee79499fa78aacd49d2f9723e5fd68",
+      "beforeSHA256": "7c3ba44238ee8ab2ba18fec60bee08e493eb7082273c01344ddcc082abe21a8b",
+      "before": "outside",
+      "beforeOverall": "supported",
+      "expect": "open",
+      "expectOverall": "open"
+    },
+    {
+      "name": "JP-future",
+      "patch": {
+        "destination": "JP",
+        "noticeGiven": false,
+        "licenseFrom": "2026-12-16"
+      },
+      "inputSHA256": "ee8b7f8b45d0cefbf4d5c0c2b60e98b726996760cf2cbbfc9bdcb406cbe69f7e",
+      "beforeSHA256": "7c3ba44238ee8ab2ba18fec60bee08e493eb7082273c01344ddcc082abe21a8b",
+      "before": "outside",
+      "beforeOverall": "supported",
+      "expect": "open",
+      "expectOverall": "open"
+    },
+    {
+      "name": "JP-incomplete",
+      "patch": {
+        "destination": "JP",
+        "noticeGiven": false,
+        "licenseConditions": null,
+        "licenseThrough": null,
+        "licenseDenied": null
+      },
+      "inputSHA256": "c263555545b7a798845a7bae2a56b3b9df2c2986d0618061ea21bc7beb6517e9",
+      "beforeSHA256": "7c3ba44238ee8ab2ba18fec60bee08e493eb7082273c01344ddcc082abe21a8b",
+      "before": "outside",
+      "beforeOverall": "supported",
+      "expect": "open",
+      "expectOverall": "open"
+    },
+    {
+      "name": "JP-condition",
+      "patch": {
+        "destination": "JP",
+        "noticeGiven": false,
+        "licenseConditions": false
+      },
+      "inputSHA256": "e5dbda221e42091b1604328c720898695308db28aa4b3c10177545c828456e50",
+      "beforeSHA256": "b2b1dfd5309977dada6a0c05a64b3cdb73db8f16c8b37afb8d0abd66a625f4c1",
+      "before": "outside",
+      "beforeOverall": "block",
+      "expect": "open",
+      "expectOverall": "block"
+    },
+    {
+      "name": "JP-refusal",
+      "patch": {
+        "destination": "JP",
+        "noticeGiven": false,
+        "licenseDenied": true
+      },
+      "inputSHA256": "8167f28e2df43e548c2589a69d45992d361cec726a687dfd0f74491c5da33edf",
+      "beforeSHA256": "b2b1dfd5309977dada6a0c05a64b3cdb73db8f16c8b37afb8d0abd66a625f4c1",
+      "before": "outside",
+      "beforeOverall": "block",
+      "expect": "open",
+      "expectOverall": "block"
+    },
+    {
+      "name": "JP-current",
+      "patch": {
+        "destination": "JP",
+        "noticeGiven": false
+      },
+      "inputSHA256": "d0801d4f40e10ee1c16df4888d3a9d95bf27219c6f73372ff8911ce51dc327f0",
+      "beforeSHA256": "7c3ba44238ee8ab2ba18fec60bee08e493eb7082273c01344ddcc082abe21a8b",
+      "before": "outside",
+      "beforeOverall": "supported",
+      "expect": "outside",
+      "expectOverall": "supported"
+    },
+    {
+      "name": "JP-absent",
+      "patch": {
+        "destination": "JP",
+        "noticeGiven": false,
+        "licenseMatches": false,
+        "licenseConditions": null,
+        "licenseFrom": null,
+        "licenseThrough": null
+      },
+      "inputSHA256": "2b182bef2bb11350b7c115c97ab0a571289d6f48be0335c9ee3c2eda1ada5a14",
+      "beforeSHA256": "2da927921b07e33540f0a14cdd0a33676780d0c472d72693afdca5f52b71d0e2",
+      "before": "block",
+      "beforeOverall": "block",
+      "expect": "block",
+      "expectOverall": "block"
+    },
+    {
+      "name": "TW-expired",
+      "patch": {
+        "destination": "TW",
+        "noticeGiven": false,
+        "licenseThrough": "2026-12-14"
+      },
+      "inputSHA256": "9c3377064c554099e3653351d557e91abf009735e6cd27d14ea6fc6b192f8ece",
+      "beforeSHA256": "7c3ba44238ee8ab2ba18fec60bee08e493eb7082273c01344ddcc082abe21a8b",
+      "before": "outside",
+      "beforeOverall": "supported",
+      "expect": "open",
+      "expectOverall": "open"
+    },
+    {
+      "name": "TW-future",
+      "patch": {
+        "destination": "TW",
+        "noticeGiven": false,
+        "licenseFrom": "2026-12-16"
+      },
+      "inputSHA256": "064c3716af08e96489ef33bc297453a9334f72c32680a21b319e6e36f3ab1c05",
+      "beforeSHA256": "7c3ba44238ee8ab2ba18fec60bee08e493eb7082273c01344ddcc082abe21a8b",
+      "before": "outside",
+      "beforeOverall": "supported",
+      "expect": "open",
+      "expectOverall": "open"
+    },
+    {
+      "name": "TW-incomplete",
+      "patch": {
+        "destination": "TW",
+        "noticeGiven": false,
+        "licenseConditions": null,
+        "licenseThrough": null,
+        "licenseDenied": null
+      },
+      "inputSHA256": "5659a3a8ff08fafe327f921abf90a5044b103aca93ced0c4a9960c6ccd483475",
+      "beforeSHA256": "7c3ba44238ee8ab2ba18fec60bee08e493eb7082273c01344ddcc082abe21a8b",
+      "before": "outside",
+      "beforeOverall": "supported",
+      "expect": "open",
+      "expectOverall": "open"
+    },
+    {
+      "name": "TW-condition",
+      "patch": {
+        "destination": "TW",
+        "noticeGiven": false,
+        "licenseConditions": false
+      },
+      "inputSHA256": "5b94d9036d2ae171037f1f5409e4062981953f68d56bbc7c7361d45efb1ce344",
+      "beforeSHA256": "b2b1dfd5309977dada6a0c05a64b3cdb73db8f16c8b37afb8d0abd66a625f4c1",
+      "before": "outside",
+      "beforeOverall": "block",
+      "expect": "open",
+      "expectOverall": "block"
+    },
+    {
+      "name": "TW-refusal",
+      "patch": {
+        "destination": "TW",
+        "noticeGiven": false,
+        "licenseDenied": true
+      },
+      "inputSHA256": "ddc83cdc5a31a0b082c3a43d776097fe2e6976f1961d1627cc56b3b3fe27b338",
+      "beforeSHA256": "b2b1dfd5309977dada6a0c05a64b3cdb73db8f16c8b37afb8d0abd66a625f4c1",
+      "before": "outside",
+      "beforeOverall": "block",
+      "expect": "open",
+      "expectOverall": "block"
+    },
+    {
+      "name": "TW-current",
+      "patch": {
+        "destination": "TW",
+        "noticeGiven": false
+      },
+      "inputSHA256": "c5c94c84af000295074a47557c096e2f902441818e693d345094dc5268dc6317",
+      "beforeSHA256": "7c3ba44238ee8ab2ba18fec60bee08e493eb7082273c01344ddcc082abe21a8b",
+      "before": "outside",
+      "beforeOverall": "supported",
+      "expect": "outside",
+      "expectOverall": "supported"
+    },
+    {
+      "name": "TW-absent",
+      "patch": {
+        "destination": "TW",
+        "noticeGiven": false,
+        "licenseMatches": false,
+        "licenseConditions": null,
+        "licenseFrom": null,
+        "licenseThrough": null
+      },
+      "inputSHA256": "8d20c7814cff63e8b613a95e843425706f680922258693512e412ada318db8c0",
+      "beforeSHA256": "2da927921b07e33540f0a14cdd0a33676780d0c472d72693afdca5f52b71d0e2",
+      "before": "block",
+      "beforeOverall": "block",
+      "expect": "block",
+      "expectOverall": "block"
+    },
+    {
+      "name": "SG-expired",
+      "patch": {
+        "destination": "SG",
+        "noticeGiven": false,
+        "licenseThrough": "2026-12-14",
+        "userHQ": "US",
+        "consigneeHQ": "US",
+        "reportPlan": true
+      },
+      "inputSHA256": "b43fe11fd2f6cd44914af8a2f2245fff156015804d28f987cdd2cbc000aabdae",
+      "beforeSHA256": "e5854aabeab381e0fe53e80122c7c2dbeaf2c909d2841c931d6fe0e62374e772",
+      "before": "outside",
+      "beforeOverall": "supported",
+      "expect": "open",
+      "expectOverall": "open"
+    },
+    {
+      "name": "SG-future",
+      "patch": {
+        "destination": "SG",
+        "noticeGiven": false,
+        "licenseFrom": "2026-12-16",
+        "userHQ": "US",
+        "consigneeHQ": "US",
+        "reportPlan": true
+      },
+      "inputSHA256": "dc79e214dbb9f23875b5dc41bbafdb8dd7ee9af7fba917ba685c74094d178a83",
+      "beforeSHA256": "e5854aabeab381e0fe53e80122c7c2dbeaf2c909d2841c931d6fe0e62374e772",
+      "before": "outside",
+      "beforeOverall": "supported",
+      "expect": "open",
+      "expectOverall": "open"
+    },
+    {
+      "name": "SG-incomplete",
+      "patch": {
+        "destination": "SG",
+        "noticeGiven": false,
+        "licenseConditions": null,
+        "licenseThrough": null,
+        "licenseDenied": null,
+        "userHQ": "US",
+        "consigneeHQ": "US",
+        "reportPlan": true
+      },
+      "inputSHA256": "1433d14c144e7b22b08f7db36f255af3a14b88bdeea322909250bcabab748077",
+      "beforeSHA256": "e5854aabeab381e0fe53e80122c7c2dbeaf2c909d2841c931d6fe0e62374e772",
+      "before": "outside",
+      "beforeOverall": "supported",
+      "expect": "open",
+      "expectOverall": "open"
+    },
+    {
+      "name": "SG-condition",
+      "patch": {
+        "destination": "SG",
+        "noticeGiven": false,
+        "licenseConditions": false,
+        "userHQ": "US",
+        "consigneeHQ": "US",
+        "reportPlan": true
+      },
+      "inputSHA256": "07b1ac83de30ef528434f267c9a2d48dbc59a9ebaa086515c1160794cc90873f",
+      "beforeSHA256": "4552d4e74d4ddb2394d8032bc5fa9c081a40ee73222c90e9debd8e97749f58a8",
+      "before": "outside",
+      "beforeOverall": "block",
+      "expect": "open",
+      "expectOverall": "block"
+    },
+    {
+      "name": "SG-refusal",
+      "patch": {
+        "destination": "SG",
+        "noticeGiven": false,
+        "licenseDenied": true,
+        "userHQ": "US",
+        "consigneeHQ": "US",
+        "reportPlan": true
+      },
+      "inputSHA256": "1ec8eeae229a5383a11990d724a1bc9b6bd6c98a3dea2da4d2882fe7b097655e",
+      "beforeSHA256": "4552d4e74d4ddb2394d8032bc5fa9c081a40ee73222c90e9debd8e97749f58a8",
+      "before": "outside",
+      "beforeOverall": "block",
+      "expect": "open",
+      "expectOverall": "block"
+    },
+    {
+      "name": "SG-current",
+      "patch": {
+        "destination": "SG",
+        "noticeGiven": false,
+        "userHQ": "US",
+        "consigneeHQ": "US",
+        "reportPlan": true
+      },
+      "inputSHA256": "5bbb4f06378807a6556bd8bd3f1c9af43309270cb1fc38a93be2671afb5dc1ce",
+      "beforeSHA256": "e5854aabeab381e0fe53e80122c7c2dbeaf2c909d2841c931d6fe0e62374e772",
+      "before": "outside",
+      "beforeOverall": "supported",
+      "expect": "outside",
+      "expectOverall": "supported"
+    },
+    {
+      "name": "SG-absent",
+      "patch": {
+        "destination": "SG",
+        "noticeGiven": false,
+        "licenseMatches": false,
+        "licenseConditions": null,
+        "licenseFrom": null,
+        "licenseThrough": null,
+        "userHQ": "US",
+        "consigneeHQ": "US",
+        "reportPlan": true
+      },
+      "inputSHA256": "4d5aaf3c98ca671e0f2b15d694403ecff813285ea67b46f3efbd75f773d31f08",
+      "beforeSHA256": "6e3d783bd1971b2696caa3b39d2dec2a8ba7b1d4b811201296b85bb75ed8bf51",
+      "before": "block",
+      "beforeOverall": "block",
+      "expect": "block",
+      "expectOverall": "block"
+    }
+  ]
+}

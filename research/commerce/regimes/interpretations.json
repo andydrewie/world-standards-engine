@@ -1,5 +1,5 @@
 {
-  "version": "wse-commerce-regimes/2",
+  "version": "wse-commerce-regimes/3",
   "scope": "Synthetic single physical action only. No authorization, certification, clearance or service.",
   "authorityRegister": "sources.json",
   "profileCheckpoints": [
@@ -17,7 +17,8 @@
       "ear.list",
       "ear.rs",
       "ear.hq",
-      "ear.cloud"
+      "ear.cloud",
+      "ear.notice"
     ],
     "interpretation": "A reviewed current license must match every triggered basis, item, party, territory, quantity, use and action, with an inclusive normalized validity interval, no refusal and satisfied conditions. Explicit denial or contrary conditions stop. Unknown coverage or stale records require review. For confirmed absence apply the rule-specific limits. Unresolved eligible exception or transitional claims are never grants.",
     "evidence": "Preserve the issued instrument, scope match, conditions, use and shipment log, issuer standing, authorization dates, denials, revocations and outstanding obligations.",
@@ -353,11 +354,14 @@
       "id": "ear.notice",
       "sourceIds": [
         "bisRemoteFAQ",
+        "ear7362",
         "ear7426",
         "ear74310",
         "ear74411",
         "ear74423",
         "ear74424",
+        "ear7507",
+        "ear7508",
         "ear7622",
         "ear7626",
         "ear772",
@@ -366,10 +370,10 @@
       "authority": "law-and-policy",
       "owner": "Trade compliance",
       "review": "pending-independent-specialist",
-      "applies": "Post-change modeled route with no license, no other modeled trigger and no exception or transition claim.",
-      "interpretation": "Require evidence the recipient was informed of the later change-of-use authorization and diligence conditions. An established omission stops this plan. An unknown notice stays open.",
-      "exceptionsAndLimits": "§744.24(e) depends on the actual reason a license was unnecessary. This check assumes the residual review excludes every other requirement. No delivery, future-use detection or notice scheduling is performed.",
-      "evidence": "Retain exact recipient, delivered message, receipt and dates, transferor duties, later change controls and transaction records.",
+      "applies": "From 19 November 2026, determine why the physical action would proceed without authorization. Examine the recipient notice when neither the selected knowledge predicate nor another EAR license requirement applies.",
+      "interpretation": "A separate modeled license requirement excludes this narrow no-authorization route. Otherwise, current matching authority may remove this notice question only after the full license test. A stale, incomplete or contradicted match reopens review. An independent refusal or contrary condition remains adverse. For confirmed absence on the modeled route, require evidence of notice covering change-of-use approval and diligence. A known omission stops this plan.",
+      "exceptionsAndLimits": "§744.24(e) depends on the actual basis for proceeding. Assume separate confirmation that residual requirements are absent. A §743.10 reporting plan does not give a BIS license or notify the recipient. Unresolved exceptions and savings require review. No delivery, future-use detection or notice scheduling is performed.",
+      "evidence": "Provide the current instrument and standing or confirm the unlicensed basis. Retain the recipient, delivered message, receipt and dates, transferor duties, future-use controls and records.",
       "inputs": [
         "action",
         "knowledge",
@@ -393,6 +397,10 @@
         "partiesScreened",
         "listedRestriction",
         "licenseMatches",
+        "licenseFrom",
+        "licenseThrough",
+        "licenseConditions",
+        "licenseDenied",
         "exceptionClaimed",
         "savingsClaimed",
         "reportPlan",

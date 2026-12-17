@@ -4,7 +4,6 @@ from unittest import TestCase
 
 from wse.commerce import engine, examples, facility, facility_examples, library
 from wse.commerce.profile import PAY
-from wse.commerce.wire import sha
 
 
 def filed(asset):

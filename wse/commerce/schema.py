@@ -205,7 +205,8 @@ def validate(r):
     if r["custody"] is not None:
         unique(r["custody"]["events"], "custody events", 64)
     need(r["action"] == "export" or r["regulatory"] is None, "regulatory extension requires export review")
-    from .profile import required
+    from .profile import required, PHYSICAL
+    need(r["action"] in PHYSICAL or r["custody"] is None, "custody requires export, warehouse or production review")
     required_keys = required(r["action"]).keys()
     need(all(row["id"] in required_keys for row in r["links"]), "unexpected link for action")
     recs = {e["id"]: e for e in r["evidence"]}
@@ -286,9 +287,9 @@ CALCULATIONS["properties"].update({
                      "recoverableIfTermsHoldMinor", "reserveUpperBoundMinor", "upperBoundMinor")},
     "reserveSatisfiedAtZero": nullable(BOOL), "bindingLimits": items(ID), "outsideHorizon": items(ID),
     "unresolvedOutsideAmount": items(ID),
-    "ladder": items(obj(dict(day=integer(29), knownCostMinor=INTEGER, complete=BOOL, atMostAfterMinor=N,
-                            exactAfterMinor=N, ifPriorReceiptsSettleMinor=N, excludedReceiptsMinor=INTEGER,
-                            refs=items(ID, 64))), 30),
+    "ladder": items(obj(dict(day=integer(29, -3652058), knownCostMinor=INTEGER, complete=BOOL, atMostAfterMinor=N,
+                            exactAfterMinor=N, ifPriorReceiptsSettleMinor=N, excludedReceiptsMinor=N,
+                            refs=items(ID, 64))), 65),
     "waterfall": obj(dict(asset=ID, valueMinor=N, afterHaircutMinor=N, seniorMinor=N, residualMinor=N,
                           upperBoundMinor=N, acceptedInScenarioMinor=N, claimIds=items(ID),
                           competingClaimIds=items(ID))),
@@ -302,9 +303,10 @@ CALCULATIONS["properties"].update({
         "creditBasis": enum("illustration", "unavailable"), "limitations": items(SHORT),
         **{k: N for k in ("valuationDays", "workingCapitalMinor", "eadMinor", "pdBps", "lgdBps",
                           "expectedLossMinor", "spreadBps", "fxAndCommodityDeltaMinor", "floatingCostDeltaMinor",
-                          "energyDeltaMinor", "interruptionWithReplacementMinor", "opportunityCostMinor",
+                          "energyDeltaMinor", "opportunityCostMinor",
                           "assumedProjectBenefitMinor", "incrementalBeforeRiskMinor", "incrementalLossMinor",
                           "afterIllustrativeLossMinor")},
+        "interruptionWithReplacementMinor": {"oneOf": [N, {"type": "string", "pattern": "^[1-9][0-9]{15,16}$"}]},
         **{k: RATIO for k in ("daysSalesOutstanding", "daysInventory", "daysPayable", "cashConversionDays",
                               "eadExact", "expectedLossExact")},
     }),
@@ -345,7 +347,7 @@ RESULT = {"$schema": DRAFT, "title": "WSE internal commerce report v1", **obj({
 })}
 
 CHANGE = {"$schema": DRAFT, "title": "WSE commerce comparison v1", "$defs": {"report": RESULT}, **obj({
-    "version": constant("wse.commerce-change/1"),
+    "version": constant("wse.commerce-change/1"), "handoff":HANDOFF, "unresolvedHistory":items(ID),
     "previous": {"$ref": "#/$defs/report"}, "current": {"$ref": "#/$defs/report"},
     "unchanged": items(ID), "retainedSupport": items(ID), "added": items(ID), "removed": items(ID),
     "reconsidered": items(obj(dict(id=ID, before=STATE, after=STATE, scopeChanged=BOOL, basisChanged=BOOL,
@@ -372,4 +374,13 @@ def report(value, comparison=False):
             handoff = ("hold-proposal" if stop else "reassess" if result["retrospective"] else
                        "seek-evidence" if gaps else "human-review")
             need(handoff == result["handoff"], "inconsistent handoff")
+    if comparison:
+        keys = {k["id"]:k["state"] for k in value["previous"]["checks"]}
+        current = value["current"]
+        pending = value["unresolvedHistory"]
+        need(set(pending)<=keys.keys() and sorted(set(pending))==pending,"unknown or duplicate unsettled check")
+        hold = any(keys[k] in ("block","conflict") for k in pending)
+        expected = ("hold-proposal" if hold or current["blocking"] else
+                    "seek-evidence" if pending and not current["retrospective"] else current["handoff"])
+        need(expected==value["handoff"],"inconsistent revision handoff")
     return value

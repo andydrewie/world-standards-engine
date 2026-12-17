@@ -141,18 +141,18 @@ _schedule = (
           "insolvency", "A warning calls for review. It does not establish insolvency."),
     _item("reservation", ("reserve",), "Procurement",
           "Which entity must deliver capacity or refund the deposit?", "哪個法人必須提供產能或返還訂金？",
-          "roles.seller", "reserves-capacity-at", "site", "product quantity contract"
+          "roles.seller", "reserves-capacity-at", "site", "product quantity contract $terms.asset"
           " $terms.refund $terms.security", "reservation-review", "reservation",
           "Rights against the borrowing entity and the wafer supplier can differ."),
     _item("priority", ASSET + ("reserve",), "Secured lending",
           "Whose claim attaches, with what priority and value?", "哪些權利有效，順位與價值如何？",
           "roles.financier", "claims", "facility", "invoice lot roles.seller roles.buyer $terms.claims $terms.security"
-          " $terms.collateralMinor $terms.haircutBps $terms.seniorMinor $terms.asset",
+          " $terms.collateralMinor $terms.haircutBps $terms.seniorMinor $terms.asset $terms.law",
           "priority-opinion", "assignment", "A registry hit is a lead. Search scope and local law matter."),
     _item("assignment", ("factor",), "Receivables counsel",
           "Were title, notice, defenses and set-off examined?", "是否已核對債權歸屬、通知、抗辯與抵銷？",
           "roles.seller", "assigns", "invoice",
-          "roles.financier roles.payer $terms.notice $terms.dispute $terms.asset",
+          "roles.financier roles.payer roles.buyer contract $terms.notice $terms.dispute $terms.asset $terms.law",
           "debtor-confirmation", "assignment", "Priority and the debtor's discharge are separate questions."),
     _item("warehouse", ("inventory",), "Collateral control",
           "Does the warehouse control the specific pledged units?", "倉庫是否實際控制這批設質貨物？",
@@ -172,22 +172,46 @@ _schedule = (
     _item("presentation", CREDIT, "Document examiner",
           "Did the bank receive a timely complying presentation?", "銀行是否在期限內收到相符提示？",
           "roles.beneficiary", "presents-under", "instrument",
-          "amountMinor currency $terms.presentedOn $terms.documents $terms.fraudConcern $terms.injunction"
+          "amountMinor currency roles.financier $terms.bankRole $terms.instrumentType $terms.presentedOn $terms.documents $terms.fraudConcern $terms.injunction"
           " $terms.bankDeadline", "document-check", "instrument",
           "The bank or counsel must preserve the live response deadline."),
     _item("control", ("acquire",), "Investment committee",
           "Does the proposed acquisition include the necessary rights?", "收購標的是否包含交易所需的權利？",
           "roles.buyer", "acquires-control-of", "roles.seller",
-          "site $terms.changeConsent $terms.clearances $terms.title $terms.integrateMinor",
+          "site contract $terms.changeConsent $terms.clearances $terms.title $terms.integrateMinor",
           "diligence", "governance", "Commercial synergies cannot supply a required consent."),
 )
 
 
 def required(action):
-    return {i["id"]: i for i in _schedule if action in i["actions"]}
+    selected = {i["id"]: i for i in _schedule if action in i["actions"]}
+    if action == "factor":
+        # The debtor may differ from the seller of the receivable.
+        entry = selected["exposure"]
+        selected["exposure"] = {**entry, "fields": [*entry["fields"], "roles.buyer", "invoice", "contract"]}
+    return selected
+
+
+def invoice_claims(packet):
+    """The invoice is at risk even when a different asset secures this advance."""
+    return sorted((c for c in packet["terms"]["claims"] if c["asset"] == packet["proposal"]["invoice"]
+                   and c["recordedOn"] <= packet["asOf"] and c["effective"] <= packet["actionDate"]),
+                  key=lambda c: c["id"])
+
+
+def subjects(packet, spec):
+    """An ordinary uncontested sale and empty invoice search have the original v2 shape."""
+    key = spec["id"]
+    if key == "contract" and packet["action"] not in CREDIT and packet["terms"]["dispute"] is not False:
+        return [*spec["fields"], "$terms.dispute"]
+    if key == "collection" and invoice_claims(packet):
+        return [*spec["fields"], "$invoiceClaims"]
+    return spec["fields"]
 
 
 def _read(request, path):
+    if path == "$invoiceClaims":
+        return invoice_claims(request)
     value = get(request, path[1:]) if path.startswith("$") else get(request["proposal"], path)
     # A packet can contain observations that were not available to the reviewer.
     # A later record cannot change an earlier scope digest.
@@ -207,7 +231,7 @@ def bind(request, spec):
     terms = {}
     parties = {}
     entities = {e["id"]: e for e in request["entities"]}
-    for path in spec["fields"]:
+    for path in subjects(request, spec):
         item = _read(request, path)
         terms[path] = sha(item) if isinstance(item, (dict, list)) else item
         if path.startswith("roles."):
@@ -219,7 +243,7 @@ def bind(request, spec):
             if item["current"]:
                 related.add(item["current"])
             related.update(e[side] for e in item["events"] for side in ("source", "recipient"))
-        if path == "$terms.claims":
+        if path in {"$terms.claims","$invoiceClaims"}:
             related.update(row["creditor"] for row in item if row["state"] != "released")
         for other in sorted(related):
             parties["related." + other] = sha(entities[other]) if other in entities else None

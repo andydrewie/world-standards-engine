@@ -175,7 +175,7 @@ def case(name):
     # only on a genuinely new basis. Incomplete changes below never reissue evidence.
     original = case(sample["previous"]) if sample["previous"] else None
     if original is None:
-        document(x, issue="2026-12-14" if name in {"duplicate", "warehouse-claim", "trough"} else "2026-11-14")
+        document(x, issue="2026-12-14" if name in {"credit", "guarantee", "duplicate", "warehouse-claim", "trough"} else "2026-11-14")
     else:
         from .profile import required, relationship
         before = {e["id"]:e for e in original["links"]}

@@ -37,7 +37,7 @@ REG_TITLES = {
     "ear.rs": ("Does the destination require a license review?", "目的地是否要求審查許可？"),
     "ear.hq": ("Where are the relevant headquarters?", "相關總部設於何處？"),
     "ear.cloud": ("Who will have access to the computing capacity?", "誰將使用這些算力？"),
-    "ear.notice": ("Is notice required after the change?", "變更後是否需要通知？"),
+    "ear.notice": ("Was the recipient informed about future changes of use?", "是否已告知收受人日後變更用途的要求？"),
     "ofac.identity": ("Does the sanctions screen cover the correct party?", "制裁篩查對象是否正確？"),
     "ofac.ownership": ("What does the ownership chain establish?", "持股鏈能證明什麼？"),
     "ofac.control": ("Is control distinct from ownership?", "控制與持股是否已分別檢視？"),
@@ -79,13 +79,43 @@ def _regulatory(r, existing):
     graph_match = parties["endUser"] == ownership.get("target")
     terms = bool(None not in filed.values() and filed == subject and graph_match)
     screens = regulation.screen(r["actionDate"], r["asOf"], facts)
-    rows = [check("filing-scope", "supported" if terms else "open",
-                  "same-leg" if terms else "unmatched-leg-or-user", "Export counsel",
-                  "The screened movement and party match the packet." if terms else
-                  "The submitted screen does not establish the proposed movement and end user.",
+    state = "supported" if terms else "open"
+    code = "same-leg" if terms else "unmatched-leg-or-user"
+    description = ("The screened movement and party match the packet." if terms else
+                   "The submitted screen does not establish the proposed movement and end user.")
+    conflicts=[]
+    if parties["endUser"] and parties["endUser"]==p["roles"]["consignee"]:
+        for left,right in (("userHQ","consigneeHQ"),("parentHQ","consigneeParentHQ")):
+            if facts.get(left) and facts.get(right) and facts[left]!=facts[right]:
+                conflicts.append(left)
+    # Entity aliases are local to this packet. A blocked owner presenting
+    # independently as a contracting participant warrants their own review,
+    # even below the threshold for the company's derivative treatment.
+    direct = set(ownership.get("blocked",[]))
+    for tier in screens.get("ownership",{}).get("tiers",[]):
+        direct.update(tier)
+    active = sorted(k for k,v in p["roles"].items() if v in direct and v!=parties["endUser"])
+    # Keep precautionary action on adverse declarations when a legal edition
+    # is unknown. Do not decide the legal question through the internal rule.
+    uncertain = any(t["id"]=="scope.date" and t["status"]=="open" for t in screens["findings"])
+    asserted = [k for k in ("knownViolation","licenseDenied","listedRestriction","ofacDirect")
+                if facts.get(k) is True and uncertain]
+    if conflicts:
+        state,code="conflict","contradictory-headquarters"
+        description="One company is given different headquarters for the same role or parent. Resolve " + ", ".join(conflicts) + "."
+    if active:
+        state,code="block","party-needs-own-review"
+        description=("A person in the submitted blocked ownership set is also a party. Obtain a separate scoped "
+                     "review for " + ", ".join(active) + ". A target-company percentage cannot clear a participant.")
+    if asserted:
+        state,code="block","adverse-unresolved-edition"
+        description="An unresolved edition cannot remove the reported warning. Examine " + ", ".join(asserted) + "."
+    rows = [check("filing-scope", state, code, "Export counsel", description,
                   "Rebuild the screen for the actual movement, recipient, ownership and use.",
-                  rule="filing-scope", basis=[subject, filed, parties, ownership.get("target")],
-                  refs=["consignee", "end-user", "ownership"], reads=["proposal.route", "regulatory"],
+                  rule="filing-scope", basis=[subject, filed, parties, p["roles"]["consignee"],
+                  ownership.get("target"), conflicts, active, asserted,
+                  {k:facts.get(k) for k in ("userHQ","parentHQ","consigneeHQ","consigneeParentHQ")}],
+                  refs=["consignee", "end-user", "ownership", "screening"], reads=["proposal.route", "proposal.roles", "regulatory"],
                   question="Is this the same leg and user?", zh="是否為同一運送階段及使用者？",
                   sources=["trade"])]
     assessed = {x["id"]: x for x in existing}
@@ -97,9 +127,9 @@ def _regulatory(r, existing):
         # These law applications remain conditional. A submitted red flag survives
         # a gap. A positive screen never fills missing corroboration.
         state = source["status"]
-        if state == "outside":
-            # A licensing document is not needed to establish a trigger is absent.
-            # The underlying facts that exclude the trigger still need support.
+        if state == "outside" and not source.get("reliesOnLicenseFile",False):
+            # Preserve conditional exceptions granted only on reviewed
+            # documentation. Other absent triggers have their own evidence.
             linked.discard("license")
         unsupported = [k for k in sorted(linked) if assessed[k]["state"] != "supported"]
         if state in {"supported", "outside"} and unsupported:
@@ -148,6 +178,11 @@ def _operations(packet):
     # Optional diagnostics may prompt a question. No emissions comparison proves an identity.
     status = {"conflict": "open", "outside": "outside", "open": "outside",
               "supported": "supported"}[o["status"]]
+    # A new derivative cannot erase an earlier tension by making the
+    # sources look dependent. A switch to shared streams requires review.
+    if any(s["linked"] for s in o["signals"].values()):
+        status = "open"
+        o["reason"] += " Separate the reused measurements before relying on this comparison."
     evidence_ids = o.get("evidence", [])
     row = check("resource-consistency", status, "operational-" + o["status"], "Plant engineer",
                 o["reason"], "Check metering, allocated use, yield, outsourcing and reporting boundaries. "
@@ -172,7 +207,7 @@ def _current(r):
     checks.extend(trade)
     consistency, operational = _operations(r)
     checks.extend(consistency)
-    component_checks, composition = components.evaluate(r)
+    component_checks, composition = components.evaluate(r, operating=operational)
     checks.extend(component_checks)
     need(len(checks) == len(set(c["id"] for c in checks)), "duplicate result identity")
     requirements.attach(checks, r["action"])
@@ -235,8 +270,21 @@ def evaluate(request):
         # Reconstruct the selected packet's then-visible records, keeping the
         # submitted proposal fixed. An actual previous issue requires compare().
         history = _current({**r, "asOf": r["actionDate"]})
-        result["historical"] = {k: history[k] for k in ("asOf", "handoff", "blocking", "open")}
-        result["historical"]["basis"] = "Same proposed terms, then-visible records. No proof of a prior decision."
+        prior = {k:history[k] for k in ("asOf","handoff","blocking","open")}
+        prior["basis"] = "Same proposed terms, then-visible records. No proof of a prior decision."
+        # Flat fields in one file have no per-revision clock. If the required
+        # earlier evidence is unavailable, do not back-project the current
+        # screening, net balance or policy interpretation as a historical fact.
+        incomplete = [x["id"] for x in history["relationships"] if x["state"]=="open"]
+        if incomplete:
+            observed = {d["id"] for d in history["relationships"]}
+            observed.update(("custody-chain","policy-conflict"))
+            prior["blocking"] = [k for k in history["blocking"] if k in observed]
+            prior["open"] = incomplete
+            prior["handoff"] = "hold-proposal" if prior["blocking"] else "seek-evidence"
+            prior["basis"] = ("Incomplete dated file. Only observed evidence, custody and dated directions can supply "
+                              "prior stops here. Obtain the original packet to reconstruct other findings.")
+        result["historical"] = prior
     else:
         result["historical"] = None
     result["digest"] = sha(result)
@@ -268,13 +316,101 @@ def compare(previous, current):
             changed.append({"id": k, "before": former, "after": now, "scopeChanged": not scope,
                             "basisChanged": not basis, "historical": not fresh,
                             "changedTerms": after[k].get("changedTerms", [])})
+    # The fresh standalone result answers a different question from the
+    # revision. Do not let a removed annex, observation or search result
+    # settle an unresolved finding merely by dropping it from the file.
+    dropped = [k for k,v in before.items() if v["state"] in ("open", "conflict", "block")
+               and (k not in after or after[k]["state"] == "outside")]
+    def frozen(rows, when):
+        # A correction has a new identity and names its predecessor. A
+        # withdrawal can update status, never rewrite the earlier statement.
+        return {r["id"]:sha({k:v for k,v in r.items() if k not in ("withdrawnOn","disclose")})
+                for r in rows if r["recordedOn"]<=when and r["access"]=="review"}
+    current_ids = frozen(current["evidence"], new["asOf"])
+    old_ids = frozen(previous["evidence"], old["asOf"])
+    for r in old["observations"]:
+        if (r["status"]=="current" and r["value"] is False and old_ids[r["id"]]!=current_ids.get(r["id"]) and
+                r["link"] in after and before[r["link"]]["scopeSha256"]==after[r["link"]]["scopeSha256"]):
+            dropped.append(r["link"])
+    # Removing an effective mandatory instruction is a change to investigate.
+    # A real withdrawal or a documented end date has a different effect.
+    present={d["id"]:d for d in current["terms"]["directives"] if d["recordedOn"]<=new["asOf"]}
+    for d in previous["terms"]["directives"]:
+        if (d["mode"]!="forbid" or d["action"]!=old["action"] or d["recordedOn"]>old["asOf"] or
+                not d["validFrom"]<=new["actionDate"]<=d["validThrough"] or
+                (d["withdrawnOn"] and d["withdrawnOn"]<=old["asOf"])):
+            continue
+        p=present.get(d["id"])
+        if not p or any(d[k]!=p[k] for k in d if k!="withdrawnOn"):
+            dropped.append("policy-conflict")
+    current_claims = {c["id"]:c for c in current["terms"]["claims"] if c["recordedOn"]<=new["asOf"]
+                      and c["effective"]<=new["actionDate"]}
+    for c in previous["terms"]["claims"]:
+        if c["recordedOn"]>old["asOf"] or c["effective"]>old["actionDate"] or c["state"] not in (
+                "active", "filed", "disputed"):
+            continue
+        item=current_claims.get(c["id"])
+        if (not item or any(item[t]!=c[t] for t in ("asset","creditor","facility","amountMinor")) or
+                (item["state"] in ("released","subordinated") and
+                 (not item["verified"] or item["recordedOn"]<=c["recordedOn"] or item["effective"]<c["effective"]))):
+            if c["asset"]==current["proposal"]["invoice"] and "beneficiary-right" in before:
+                dropped.append("beneficiary-right")
+            if c["asset"]==current["terms"]["asset"] and "competing-claims" in before:
+                dropped.append("competing-claims")
+    # A favorable older copy cannot settle newly reported adverse information.
+    # Keep old remedies separate from actual business changes such as reducing
+    # a proposed amount. Within one day the available clock cannot prove order.
+    def attested(report,key):
+        return max((r["recordedOn"] for r in report["observations"] if r["link"]==key
+                    and r["status"]=="current" and r["role"]=="verifier"), default="")
+    for key,link in (("continuity","solvency"),("performance","contract"),
+                     ("legal-direction","screening"),
+                     ("bank-exception","presentation"),("control-transfer","control"),
+                     ("firm-order","purchase"),("debtor-rights","assignment"),
+                     ("deposit-security","reservation")):
+        if (key in before and before[key]["state"] in ("block","conflict") and
+                after[key]["state"]=="supported" and
+                attested(new,link)<=max(attested(old,link), old["asOf"])):
+            dropped.append(key)
+    if "capital-stress" in before:
+        active_flows = {v["id"]:v for v in current["finance"]["ladder"] if v["recordedOn"]<=new["asOf"]}
+        for v in previous["finance"]["ladder"]:
+            if (v["recordedOn"]<=old["asOf"] and v["kind"]=="outflow" and v["basis"]=="committed" and
+                    v["on"]>=new["asOf"] and active_flows.get(v["id"])!=v and
+                    attested(new,"liquidity")<=max(attested(old,"liquidity"), old["asOf"])):
+                dropped.append("capital-stress")
+    # Component lots have no implicit amendment operation. Replacing a count
+    # in place or dropping a certificate cannot remedy an earlier adverse lot.
+    def production(req):
+        return {r["id"]:sha({k:v for k,v in r.items() if k!="withdrawnOn"})
+                for lot in (req.get("components") or {}).get("lots",[])
+                for r in (lot["count"],lot["certificate"],lot["declaration"])
+                if r and r["access"]=="review" and r["recordedOn"]<=req["asOf"]}
+    archive,present=production(previous),production(current)
+    for k,v in before.items():
+        if v["rule"]=="component-balance" and v["state"] in ("block","conflict"):
+            if any(key in archive and archive[key]!=present.get(key) for key in v["refs"]):
+                dropped.append(k)
+            def custody_records(q):
+                return {e["id"]:e for e in (q.get("custody") or {}).get("events",[])
+                        if e["access"]=="review" and e["recordedOn"]<=q["asOf"] and e["observedOn"]<=q["actionDate"]}
+            old_events,new_events=custody_records(previous),custody_records(current)
+            if (any(t.startswith("production-after-") for t in v.get("issues",[])) and
+                    previous["proposal"]["lot"]==current["proposal"]["lot"] and
+                    (any(new_events.get(i)!=e for i,e in old_events.items()) or
+                     previous["components"]["producedOn"]!=(current.get("components") or {}).get("producedOn"))):
+                dropped.append(k)
+    unsettled = sorted(set(dropped))
+    stop = any(before[k]["state"] in ("block","conflict") for k in unsettled)
+    handoff = ("hold-proposal" if stop or new["blocking"] else
+               "seek-evidence" if unsettled and not new["retrospective"] else new["handoff"])
     record = {
-        "version": "wse.commerce-change/1", "previous": old, "current": new,
+        "version": "wse.commerce-change/1", "handoff": handoff, "unresolvedHistory": unsettled, "previous": old, "current": new,
         "unchanged": stable, "retainedSupport": [k for k in stable if before[k]["state"] == "supported"],
         "reconsidered": changed, "added": sorted(after.keys() - before.keys()),
         "removed": sorted(before.keys() - after.keys()), "permissions": new["permissions"],
         "method": "Full re-evaluation at each cutoff. Unchanged identifies findings with the same scope, "
-                  "basis and state. No earlier authorization transfers.",
+                  "basis and state. Resolve omitted adverse records before relying on the new packet. No earlier authorization transfers.",
     }
     record["digest"] = sha(record)
     return schema.clean(record)

@@ -4,7 +4,7 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from . import kernel
 from .findings import check
-from .profile import PHYSICAL, relationship, required
+from .profile import PHYSICAL, invoice_claims, relationship, required
 from .wire import canonical, sha
 
 
@@ -41,6 +41,10 @@ def _latest(packet, key):
                 if e["access"] == "review" and e["observedOn"] <= packet["actionDate"]]
     elif key == "liquidity":
         rows = packet["finance"]["ladder"]
+    elif key == "presentation":
+        return packet["terms"]["presentedOn"] or ""
+    elif key == "collection":
+        rows = invoice_claims(packet)
     elif key == "priority":
         rows = packet["terms"]["claims"]
     else:
@@ -100,10 +104,49 @@ def _index(packet, specs):
     return indexed, gaps, sorted(visible, key=lambda x: x["id"])
 
 
+def _ancestry(indexed,visible):
+    # A source can have copies. Its records can also cite another current
+    # source by name or identifier. Follow parents only, so a shared downstream
+    # digest does not turn two independent suppliers into a single one.
+    labels, tokens, roots = defaultdict(set), defaultdict(set), defaultdict(set)
+    # Expiry or withdrawal ends support. It does not make an admitted
+    # derivative independent. Private and future records never enter visible.
+    for r in visible:
+        s=r["source"]
+        for alias in (s,r["id"]):
+            labels[alias].add(s)
+        tokens[s].update({s,r["issuer"],r["id"],r["origin"],*r.get("roots",[])})
+        roots[s].update(r.get("roots",[]))
+        if r["origin"] not in (r["id"],s):
+            roots[s].add(r["origin"])
+    parents={s:{k for x in roots[s] for k in labels.get(x,())} for s in tokens}
+    lookup={}
+    active=set()
+    def visit(key):
+        if key in active:
+            return set(),True
+        if key in lookup:
+            return lookup[key]
+        active.add(key)
+        found,circular=set(tokens[key]),False
+        for p in sorted(parents[key]):
+            inherited,cycle=visit(p)
+            found.update(inherited)
+            circular=circular or cycle
+        active.remove(key)
+        lookup[key]=found,circular
+        return found,circular
+    for source in sorted(tokens):
+        visit(source)
+    return {link:[{**r,"roots":lookup[r["source"]][0],"circular":lookup[r["source"]][1]} for r in rs]
+            for link,rs in indexed.items()}
+
+
 def _paired(records):
     claims = [r for r in records if r["role"] == "claimant"]
     verified = [r for r in records if r["role"] == "verifier"]
-    pair = any(a["value"] and b["value"] and _separate(a, b) for a in claims for b in verified)
+    pair = any(a["value"] and b["value"] and not a["circular"] and not b["circular"] and
+               _separate(a,b) for a in claims for b in verified)
     return (any(r["value"] for r in claims), any(not r["value"] for r in claims),
             any(r["value"] for r in verified), any(not r["value"] for r in verified), pair)
 
@@ -143,7 +186,8 @@ def assess(packet):
     specs = required(packet["action"])
     provided = {i["id"]: i for i in packet["links"]}
     indexed, gaps, visible = _index(packet, specs)
-    flags = [_paired(indexed[k]) for k in specs]
+    resolved = _ancestry(indexed, visible)
+    flags = [_paired(resolved.get(k,())) for k in specs]
     results, graph = [], []
     for (key, spec), bits, state in zip(specs.items(), flags, kernel.reconcile(flags), strict=True):
         edge = relationship(packet, spec)
@@ -154,8 +198,9 @@ def assess(packet):
         if attached is not None:
             before = attached["scope"].get("terms", {})
             before = before if isinstance(before, dict) else {}
-            mismatch = [path for path, value in edge["scope"]["terms"].items()
-                        if path not in before or canonical(value) != canonical(before[path])]
+            current = edge["scope"]["terms"]
+            mismatch = [path for path in before.keys() | current.keys()
+                        if path not in before or path not in current or canonical(current[path]) != canonical(before[path])]
         if state not in {"block", "conflict"}:
             if any(g["reason"] == "access-ambiguity" for g in gaps[key]):
                 state, reason, why = "open", "access-ambiguity", "Conflicting permissions or a restricted amendment affect a source needed here."
@@ -175,8 +220,13 @@ def assess(packet):
         evidence_refs = [v["id"] for v in basis_rows]
         path = [f"links/{key}", *[s[1:] if s.startswith("$") else "proposal." + s
                                   for s in spec["fields"]]]
+        if key == "contract" and packet["action"] not in ("credit", "guarantee"):
+            path.append("terms.dispute")
+        if key == "collection":
+            path.append("terms.claims")
+        ancestry=sorted((r["id"],sha(sorted(r["roots"])),r["circular"]) for r in resolved.get(key,()))
         out = check(key, state, reason, spec["owner"], why, follow,
-                    rule="evidence." + key, basis=[spec, attached, basis_rows, reason],
+                    rule="evidence." + key, basis=[spec, attached, basis_rows, reason, ancestry],
                     scope=edge, refs=evidence_refs, reads=path, question=spec["question"], zh=spec["zh"],
                     sources=[spec["reference"]])
         out["excluded"] = sorted(gaps[key], key=canonical)
@@ -202,7 +252,9 @@ def custody(packet):
     visible = sorted(events, key=lambda e: (e["observedOn"], e["id"]))
     restricted = any(e["recordedOn"] <= known and e["observedOn"] <= effective and e["access"] != "review"
                      for e in (data or {}).get("events", []))
-    tied = len(visible) != len({e["observedOn"] for e in visible})
+    moments = Counter(e["observedOn"] for e in visible)
+    first_tie = min((day for day,n in moments.items() if n>1), default=None)
+    tied = first_tie is not None
     base = {} if data is None else {k: data[k] for k in ("current", "serialFirst", "serialLast")}
     state, code = "supported", "reconciled"
     issues = []
@@ -235,10 +287,15 @@ def custody(packet):
         if seal and e["seal"] and seal != e["seal"]:
             issues.append("broken-seal")
         seal = e["seal"] or seal
-        if tied:
-            continue  # A lexical event id is not a timestamp. Never manufacture the order.
+        if e["step"] == "commission" and (e["source"] != e["recipient"] or e["site"] != p["site"]
+                                            or observed_steps["commission"]>1):
+            issues.append("invalid-commission")
+        if first_tie and e["observedOn"] >= first_tie:
+            # Preserve the certain prefix and row contradictions, then
+            # stop ordering. A lexical event identifier is not a timestamp.
+            continue
         if e["step"] == "commission":
-            if holder is not None or pending or e["source"] != e["recipient"] or e["site"] != p["site"]:
+            if holder is not None or pending:
                 issues.append("invalid-commission")
             holder, location = e["recipient"], e["site"]
         elif e["step"] == "dispatch":
@@ -257,6 +314,10 @@ def custody(packet):
             elif any(e[k] != pending[k] for k in ("source", "recipient")):
                 issues.append("broken-handoff")
             pending, holder, location = None, e["recipient"], e["site"]
+    if tied and visible and data["current"] and moments[visible[-1]["observedOn"]]==1:
+        last = visible[-1]
+        if last["step"] in ("receive","commission") and last["recipient"] != data["current"]:
+            issues.append("other-custodian")
     if pending or not observed_steps["receive"] or not observed_steps["commission"]:
         gaps.append("unclosed-chain")
     elif not tied and data and data["current"] and holder != data["current"]:

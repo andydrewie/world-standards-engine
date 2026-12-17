@@ -12,6 +12,7 @@ The [US analysis](us-controls.md) explains which of those questions changed and 
 | [Interpretation register](interpretations.json) | For each executable finding read its inputs, authority type, applicability, interpretation, limits, proof needed and responsible reviewer. Source IDs include branches that can apply under different facts. |
 | [Single evaluator](../../../wse/commerce/regulation.py) | Apply those selected screens to one proposed action. Its findings give the narrower citations used in that evaluation. There are no list searches or live services. |
 | [Frozen examples](expectations.json) and [later challenges](challenges.json) | Reproduce the distinctions between adverse facts, unknown facts, superseded rules and independent restrictions. |
+| [License and notice review](notice.md) | Reproduce the version 3 correction for stale license claims and distinguish recipient notice from monthly reports to BIS. |
 
 **Research status.** This is a machine interpretation for an experimental profile. Every legal interpretation awaits independent specialist review. The case assumes authenticated professional judgments to test their consequences. No practitioner supplied those judgments about a real product, user, license or shipment. No output authorizes an export, transfer, account, access grant, payment, unblocking or filing.
 

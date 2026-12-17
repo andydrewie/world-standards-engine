@@ -1,0 +1,28 @@
+--- interpretations.json
++++ interpretations.json
+@@ -2 +2 @@
+-  "version": "wse-commerce-regimes/3",
++  "version": "wse-commerce-regimes/2",
+@@ -20,2 +20 @@
+-      "ear.cloud",
+-      "ear.notice"
++      "ear.cloud"
+@@ -357 +355,0 @@
+-        "ear7362",
+@@ -363,2 +360,0 @@
+-        "ear7507",
+-        "ear7508",
+@@ -373,4 +369,4 @@
+-      "applies": "From 19 November 2026, determine why the physical action would proceed without authorization. Examine the recipient notice when neither the selected knowledge predicate nor another EAR license requirement applies.",
+-      "interpretation": "A separate modeled license requirement excludes this narrow no-authorization route. Otherwise, current matching authority may remove this notice question only after the full license test. A stale, incomplete or contradicted match reopens review. An independent refusal or contrary condition remains adverse. For confirmed absence on the modeled route, require evidence of notice covering change-of-use approval and diligence. A known omission stops this plan.",
+-      "exceptionsAndLimits": "§744.24(e) depends on the actual basis for proceeding. Assume separate confirmation that residual requirements are absent. A §743.10 reporting plan does not give a BIS license or notify the recipient. Unresolved exceptions and savings require review. No delivery, future-use detection or notice scheduling is performed.",
+-      "evidence": "Provide the current instrument and standing or confirm the unlicensed basis. Retain the recipient, delivered message, receipt and dates, transferor duties, future-use controls and records.",
++      "applies": "Post-change modeled route with no license, no other modeled trigger and no exception or transition claim.",
++      "interpretation": "Require evidence the recipient was informed of the later change-of-use authorization and diligence conditions. An established omission stops this plan. An unknown notice stays open.",
++      "exceptionsAndLimits": "§744.24(e) depends on the actual reason a license was unnecessary. This check assumes the residual review excludes every other requirement. No delivery, future-use detection or notice scheduling is performed.",
++      "evidence": "Retain exact recipient, delivered message, receipt and dates, transferor duties, later change controls and transaction records.",
+@@ -400,4 +395,0 @@
+-        "licenseFrom",
+-        "licenseThrough",
+-        "licenseConditions",
+-        "licenseDenied",

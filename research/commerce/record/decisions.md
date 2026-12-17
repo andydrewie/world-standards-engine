@@ -53,3 +53,21 @@ Three fresh funding probes mattered. An unsecured proposal with a missing senior
 ## 9 · Isolate the incremental effect · 17 December
 
 The separate intervention candidate was fixed at `d3315c6` before independent disclosure. The assessor's executable agreement `38a72dec631782b66f3d7bba9c3330fb9b6191e5962614417ca700d9d1fd8c0e` contains 81 dated contexts observed under four evidence policies and separate invalid-input tests. [The first comparison](../counterfactual-test/README.md) found **no difference** between the evaluator and a careful worksheet at equal access. Preserve that trial edition. Improve the receipt and decision history around it separately. Aggregate disclosures may prompt diligence. No public fact from the NVIDIA ecosystem supplies an identified unit or end user to a synthetic case.
+
+## 10 · Separate four interpretations of time
+
+A company's event date differs from publication, the recipient's first lawful access, and the proposed action day. The [public reconstruction](../../../wse/commerce/history.py) uses a filing or an identified dated edition. The retrospective notice reconstruction adds only a message known to its sender and addressee. The analyst must never give the sender's private record to a nearby supplier or use a later allegation as contemporary knowledge. A hypothetical network confers no information in that historical run. Hypotheses with new records have their own [fictional histories](../experiments/design.md).
+
+The [ecosystem](../../../wse/commerce/ecosystem.py) joins known overlapping premises only after applying the cutoff. A shared body, address or declared source family joins the copies. Distinct components are **not established to be independent**. The same historical report appears across specialist papers. Counting those papers as independent confirmations would reward duplication. A new cross-check rejected two dates for the same copy of a January 2025 White House memorandum. The harmonized map retains its signature date as context and admits the selected later web edition on January 28.
+
+## 11 · Inspect the receipt before assessing a warning's contribution
+
+A chronology check performed before handing a case to an evaluator can itself open a question. Removing an input only at the evaluator misses the upstream effect. Preserve the two [removal experiments](../experiments/README.md#failure-of-the-first-removal-test). Reopen on a dated change. Keep receipt, issue and review basis distinct. If the available date cannot order delivery and review exclude the favorable opinion pending clarification.
+
+## 12 · Reserve once and examine separately
+
+The [joint review](facility.md) requires permission to examine an entire synthetic file at one institution. It asks whether two loans were individually compared to the same undiminished balance or the proceeds of one sale. It checks reserves for a prior undertaking before recognizing additional capacity. The bank examiner keeps a separate workload, trigger set and clock. Numerical optimization never selects a legal outcome.
+
+## 13 · Preserve a design and test its weakest premise
+
+Commit 7509e10 copies ten design assets from the frozen intake worktree. The code and media in that worktree remain untouched. The diagrams describe a proposed assistant and are retained as such. The local prototype tests narrowly bounded, source-linked extraction. Confirmation states the proposal a person meant to submit. It cannot prove that a collection mandate exists or that a supplier controls a new bank account.

@@ -1,0 +1,92 @@
+"""End-to-end linked action tests, separate from the independent arithmetic trial."""
+from copy import deepcopy
+from unittest import TestCase
+
+from wse.commerce import facility, facility_examples, engine, schema
+from wse.commerce.wire import sha, canonical
+
+
+class OneFacility(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data={s: facility_examples.fixture(s) for s in facility_examples.CASES}
+        cls.records={k:facility.review(v) for k,v in cls.data.items()}
+
+    def test_boundaries_and_safety(self):
+        groups={"human-review":{"balanced","repriced","restored","separate"},
+                "seek-evidence":{"unknown","before","late"},
+                "hold-proposal":{"trapped","cent","overlap","cash-gap","amendment","change","dispute",
+                                 "contingent","other-claim","restrained"}}
+        for kind,expected in groups.items():
+            self.assertEqual(expected,{n for n,r in self.records.items() if r["proposedFundingHandoff"]==kind})
+        for n,r in self.records.items():
+            self.assertFalse(any(r["permissions"].values()))
+            self.assertEqual(sha(self.data[n]),r["inputSha256"])
+            self.assertIsNone(r["independentInstrument"]["honorDetermination"])
+            for c in r["components"].values():
+                self.assertFalse(any(c["permissions"].values()))
+        ordinary=self.records["balanced"]
+        amount=ordinary["allocation"]
+        self.assertEqual((amount["total"],amount["maximum"],amount["otherAfterWarehouse"]),
+                         (3500000,3500000,1500000))
+        self.assertEqual(self.records["overlap"]["allocation"]["excessMinor"],{"cash":500000})
+        self.assertEqual(self.records["cent"]["allocation"]["excessMinor"],{"cash":1})
+        self.assertEqual(self.records["trapped"]["allocation"]["excessMinor"],{"pool":1000000})
+        self.assertEqual(self.records["contingent"]["tests"]["credit-reserve"],"block")
+        self.assertEqual(self.records["late"]["reviewState"],"withheld")
+        self.assertIsNone(self.records["unknown"]["allocation"]["maximum"])
+        self.assertEqual(self.records["cash-gap"]["allocation"]["optimisticMinor"],2500000)
+        for n in ("overlap","trapped","cent","unknown","amendment","late","contingent"):
+            self.assertTrue(all(v["handoff"]=="human-review" for v in self.records[n]["components"].values()))
+
+    def test_date_and_credit_isolation(self):
+        a,b,c,d=(self.records[k] for k in ("before","change","amendment","repriced"))
+        self.assertIn("ear.rs",a["components"]["export"]["open"])
+        self.assertIn("ear.rs",b["components"]["export"]["blocking"])
+        self.assertEqual(c["components"]["export"]["handoff"],"human-review")
+        self.assertEqual(c["allocation"]["otherAfterWarehouse"],500000)
+        self.assertEqual(d["allocation"]["state"],"supported")
+        for r in (a,b,c,d,self.records["dispute"]):
+            separate=r["independentInstrument"]
+            self.assertEqual(separate["handoff"],"human-review")
+            self.assertEqual(separate["responseDeadline"],"2026-11-24")
+        self.assertEqual(self.records["restrained"]["independentInstrument"]["independentStop"],["bank-exception"])
+        self.assertFalse(c["reviewedExitRight"])
+        self.assertIsNone(d["conditionalExitCashMinor"])
+        self.assertEqual(c["stockStress"]["grossCashIfPerformanceRequiredMinor"],8470137)
+        self.assertEqual(self.records["restored"]["conditionalExitCashMinor"],2470137)
+
+    def test_a_recalculation_is_not_a_receipt(self):
+        after=deepcopy(self.data["amendment"])
+        after["packets"]["po"]["proposal"]["amountMinor"]=500000
+        after["packets"]["po"]["proposal"]["revision"]+=1
+        r=facility.review(after, details=True)
+        self.assertIn("account",r["reports"]["po"]["open"])
+        self.assertEqual(r["reviewState"],"different-terms")
+        self.assertNotEqual(r["proposedFundingHandoff"],"human-review")
+        for action, v in r["reports"].items():
+            self.assertEqual(v["digest"],r["components"][action]["digest"])
+            schema.report(v)
+        # Falsify a favorable reuse claim without revisiting the crosswalk.
+        draft=deepcopy(self.data["repriced"])
+        draft["review"]["exitRight"]=True
+        self.assertIsNone(facility.review(draft)["conditionalExitCashMinor"])
+
+    def test_invalid_join_or_missing_evidence(self):
+        for field in ("order","lot","contract","facility","product","shipment"):
+            x=deepcopy(self.data["balanced"])
+            x["packets"]["credit"]["proposal"][field]+="Z"
+            with self.assertRaises(ValueError):
+                facility.review(x)
+        x=deepcopy(self.data["balanced"])
+        x["packets"]["inventory"]["finance"]["cashMinor"]-=1
+        with self.assertRaises(ValueError):
+            facility.review(x)
+        x=deepcopy(self.data["balanced"])
+        x["review"]["access"]="private"
+        y=facility.review(x)
+        self.assertEqual(y["reviewState"],"withheld")
+        self.assertEqual(y["proposedFundingHandoff"],"seek-evidence")
+        x=deepcopy(self.data["separate"])
+        x["review"]["warehouseRight"]=x["review"]["productionRight"]
+        self.assertEqual(facility.review(x)["reviewState"],"unreconciled-rights")

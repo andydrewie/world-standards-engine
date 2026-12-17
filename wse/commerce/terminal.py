@@ -95,6 +95,24 @@ def brief(op, value, language="en"):
                        " · "+item["issue"]+" · "+ids(item["records"]))
         bank = x["independentInstrument"]
         yield line(tr("Bank review","另行審單"),str(bank.get("responseDeadline") or "—")+"  ·  "+route(bank["handoff"]))
+    elif op in ("sequence","reconcile"):
+        yield route(x["handoff"]) + "  ·  " + x["handoff"]
+        yield line(tr("Current file","單看本次"), route(x["current"]["handoff"]))
+        yield line(tr("Last pair only","僅比前次"), route(x["latestPair"]))
+        yield line(tr("Full register","全部紀錄"), route(x["handoff"]))
+        for c in x["comparisons"]:
+            p = c["prior"]
+            yield line(f'r{p["revision"]} → r{x["current"]["proposal"]["revision"]}',
+                       f'{p["asOf"]}  {route(c["handoff"])}  ·  {ids(c["unresolvedHistory"])}')
+            if p["unpaidMinor"] is not None:
+                yield line(tr("Earlier balance","先前未付餘額"), dollars(p["unpaidMinor"]))
+        yield line(tr("New request","本次申請"), dollars(x["current"]["proposal"]["amountMinor"]))
+        yield line(tr("Prior stops","舊案未解限制"),ids(x["blockingHistory"]))
+        yield line(tr("Prior gaps","舊案待補證據"),ids(x["openHistory"]))
+        yield line(tr("Current stops","本次暫停原因"),ids(x["current"]["blocking"]))
+        yield line(tr("Current gaps","本次待補證據"),ids(x["current"]["open"]))
+        yield tr("Internal review only. Trust in the original register is assumed.",
+                 "限內部覆核。須另行確認原始登錄資料可信。")
     elif op == "history":
         yield x["asOf"]+"  ·  "+local(x["role"]["name"])+"  ·  "+local(x["evaluation"]["label"])
         yield local(x["role"]["question"])

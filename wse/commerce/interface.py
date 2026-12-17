@@ -100,6 +100,7 @@ def run(op, **params):
     """Return plain JSON. Never silently repair a malformed supplied packet."""
     fields = {
         "list":"", "schema":"kind", "registry":"", "example":"name", "demo":"name", "pair":"name",
+        "sequence-example":"name", "sequence-register":"name", "sequence":"name", "reconcile":"packet register",
         "evaluate":"packet", "compare":"before packet", "amend":"packet edits",
         "replay":"packet report digest", "joint":"name details", "facility-example":"name",
         "role-example":"name", "roles":"name", "role-review":"packet",
@@ -129,6 +130,17 @@ def run(op, **params):
         return SCHEMAS[v["kind"]]
     if op == "registry":
         return requirements.registry()
+    if op in ("sequence-example","sequence-register","sequence","reconcile"):
+        from . import history_review, wire
+        if op == "reconcile":
+            return history_review.assess(decode(v["packet"]), decode(v["register"]))
+        items = history_review.fixture(v["name"])
+        register = [wire.sha(p) for p in items["packets"]]
+        if op == "sequence-example":
+            return items
+        if op == "sequence-register":
+            return register
+        return history_review.assess(items, register)
     if op == "example":
         return _case(v["name"])
     if op == "demo":

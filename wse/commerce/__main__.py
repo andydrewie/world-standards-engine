@@ -32,6 +32,11 @@ def parser():
     command("pair","Compare a named transaction with its listed predecessor", "name",short=True)
     command("evaluate","Evaluate a local proposal file", "packet",short=True)
     command("compare","Re-evaluate two versions and retain unresolved earlier findings", "before","packet",short=True)
+    command("sequence-example","Emit synthetic chronological packets", "name")
+    command("sequence-register","Illustrative external register for a named example only", "name")
+    command("sequence","Compare all prior revisions to a named candidate", "name",short=True)
+    command("reconcile","Check the entire submitted sequence against a separately trusted ordered register",
+            "packet","register",short=True)
     command("amend","Read a JSON object of changed field paths from a second file. Retain the evidence.", "packet","edits")
     p = command("replay","Check a saved report against a fresh evaluation", "packet","report")
     p.add_argument("--digest",help="trusted SHA-256 from a separate record")
@@ -107,7 +112,7 @@ def execute(args, stdin):
         wire.need(len(raw)<=limit,"file exceeds the review limit")
         return raw
 
-    for key in ("packet","before","report","resolution","draft","edits"):
+    for key in ("packet","before","report","resolution","draft","edits","register"):
         if key in v:
             data = read(v[key])
             v[key] = wire.decode(data) if key=="edits" else data.decode("utf-8")

@@ -1,0 +1,718 @@
+{
+  "type": "synthetic illustration",
+  "asOf": "2026-12-17",
+  "protocolSHA256": "bfcb1d85197811b3946a6d4bffed4040abfac5563110684d917d93e51959c202",
+  "rowOrder": [
+    "truth",
+    "supplied",
+    "logicalResult",
+    "matchedWorksheet"
+  ],
+  "comparisons": {
+    "A": {
+      "counts": {
+        "found": 4,
+        "hidden": 3,
+        "falseMatch": 0,
+        "falseConflict": 0,
+        "alignedOpen": 1,
+        "alignedMatch": 0,
+        "worksheetDisagreements": 0
+      },
+      "rows": [
+        [
+          {
+            "inventory": false,
+            "site": false,
+            "beneficiary": false
+          },
+          {
+            "inventory": false
+          },
+          "conflict",
+          "conflict"
+        ],
+        [
+          {
+            "inventory": false,
+            "site": false,
+            "beneficiary": true
+          },
+          {
+            "inventory": false
+          },
+          "conflict",
+          "conflict"
+        ],
+        [
+          {
+            "inventory": false,
+            "site": true,
+            "beneficiary": false
+          },
+          {
+            "inventory": false
+          },
+          "conflict",
+          "conflict"
+        ],
+        [
+          {
+            "inventory": false,
+            "site": true,
+            "beneficiary": true
+          },
+          {
+            "inventory": false
+          },
+          "conflict",
+          "conflict"
+        ],
+        [
+          {
+            "inventory": true,
+            "site": false,
+            "beneficiary": false
+          },
+          {
+            "inventory": true
+          },
+          "open",
+          "open"
+        ],
+        [
+          {
+            "inventory": true,
+            "site": false,
+            "beneficiary": true
+          },
+          {
+            "inventory": true
+          },
+          "open",
+          "open"
+        ],
+        [
+          {
+            "inventory": true,
+            "site": true,
+            "beneficiary": false
+          },
+          {
+            "inventory": true
+          },
+          "open",
+          "open"
+        ],
+        [
+          {
+            "inventory": true,
+            "site": true,
+            "beneficiary": true
+          },
+          {
+            "inventory": true
+          },
+          "open",
+          "open"
+        ]
+      ]
+    },
+    "B": {
+      "counts": {
+        "found": 0,
+        "hidden": 7,
+        "falseMatch": 0,
+        "falseConflict": 0,
+        "alignedOpen": 1,
+        "alignedMatch": 0,
+        "worksheetDisagreements": 0
+      },
+      "rows": [
+        [
+          {
+            "inventory": false,
+            "site": false,
+            "beneficiary": false
+          },
+          {},
+          "open",
+          "open"
+        ],
+        [
+          {
+            "inventory": false,
+            "site": false,
+            "beneficiary": true
+          },
+          {},
+          "open",
+          "open"
+        ],
+        [
+          {
+            "inventory": false,
+            "site": true,
+            "beneficiary": false
+          },
+          {},
+          "open",
+          "open"
+        ],
+        [
+          {
+            "inventory": false,
+            "site": true,
+            "beneficiary": true
+          },
+          {},
+          "open",
+          "open"
+        ],
+        [
+          {
+            "inventory": true,
+            "site": false,
+            "beneficiary": false
+          },
+          {},
+          "open",
+          "open"
+        ],
+        [
+          {
+            "inventory": true,
+            "site": false,
+            "beneficiary": true
+          },
+          {},
+          "open",
+          "open"
+        ],
+        [
+          {
+            "inventory": true,
+            "site": true,
+            "beneficiary": false
+          },
+          {},
+          "open",
+          "open"
+        ],
+        [
+          {
+            "inventory": true,
+            "site": true,
+            "beneficiary": true
+          },
+          {},
+          "open",
+          "open"
+        ]
+      ]
+    },
+    "C": {
+      "counts": {
+        "found": 6,
+        "hidden": 1,
+        "falseMatch": 0,
+        "falseConflict": 0,
+        "alignedOpen": 1,
+        "alignedMatch": 0,
+        "worksheetDisagreements": 0
+      },
+      "rows": [
+        [
+          {
+            "inventory": false,
+            "site": false,
+            "beneficiary": false
+          },
+          {
+            "inventory": false,
+            "site": false
+          },
+          "conflict",
+          "conflict"
+        ],
+        [
+          {
+            "inventory": false,
+            "site": false,
+            "beneficiary": true
+          },
+          {
+            "inventory": false,
+            "site": false
+          },
+          "conflict",
+          "conflict"
+        ],
+        [
+          {
+            "inventory": false,
+            "site": true,
+            "beneficiary": false
+          },
+          {
+            "inventory": false,
+            "site": true
+          },
+          "conflict",
+          "conflict"
+        ],
+        [
+          {
+            "inventory": false,
+            "site": true,
+            "beneficiary": true
+          },
+          {
+            "inventory": false,
+            "site": true
+          },
+          "conflict",
+          "conflict"
+        ],
+        [
+          {
+            "inventory": true,
+            "site": false,
+            "beneficiary": false
+          },
+          {
+            "inventory": true,
+            "site": false
+          },
+          "conflict",
+          "conflict"
+        ],
+        [
+          {
+            "inventory": true,
+            "site": false,
+            "beneficiary": true
+          },
+          {
+            "inventory": true,
+            "site": false
+          },
+          "conflict",
+          "conflict"
+        ],
+        [
+          {
+            "inventory": true,
+            "site": true,
+            "beneficiary": false
+          },
+          {
+            "inventory": true,
+            "site": true
+          },
+          "open",
+          "open"
+        ],
+        [
+          {
+            "inventory": true,
+            "site": true,
+            "beneficiary": true
+          },
+          {
+            "inventory": true,
+            "site": true
+          },
+          "open",
+          "open"
+        ]
+      ]
+    },
+    "D": {
+      "counts": {
+        "found": 7,
+        "hidden": 0,
+        "falseMatch": 0,
+        "falseConflict": 0,
+        "alignedOpen": 0,
+        "alignedMatch": 1,
+        "worksheetDisagreements": 0
+      },
+      "rows": [
+        [
+          {
+            "inventory": false,
+            "site": false,
+            "beneficiary": false
+          },
+          {
+            "inventory": false,
+            "site": false,
+            "beneficiary": false
+          },
+          "conflict",
+          "conflict"
+        ],
+        [
+          {
+            "inventory": false,
+            "site": false,
+            "beneficiary": true
+          },
+          {
+            "inventory": false,
+            "site": false,
+            "beneficiary": true
+          },
+          "conflict",
+          "conflict"
+        ],
+        [
+          {
+            "inventory": false,
+            "site": true,
+            "beneficiary": false
+          },
+          {
+            "inventory": false,
+            "site": true,
+            "beneficiary": false
+          },
+          "conflict",
+          "conflict"
+        ],
+        [
+          {
+            "inventory": false,
+            "site": true,
+            "beneficiary": true
+          },
+          {
+            "inventory": false,
+            "site": true,
+            "beneficiary": true
+          },
+          "conflict",
+          "conflict"
+        ],
+        [
+          {
+            "inventory": true,
+            "site": false,
+            "beneficiary": false
+          },
+          {
+            "inventory": true,
+            "site": false,
+            "beneficiary": false
+          },
+          "conflict",
+          "conflict"
+        ],
+        [
+          {
+            "inventory": true,
+            "site": false,
+            "beneficiary": true
+          },
+          {
+            "inventory": true,
+            "site": false,
+            "beneficiary": true
+          },
+          "conflict",
+          "conflict"
+        ],
+        [
+          {
+            "inventory": true,
+            "site": true,
+            "beneficiary": false
+          },
+          {
+            "inventory": true,
+            "site": true,
+            "beneficiary": false
+          },
+          "conflict",
+          "conflict"
+        ],
+        [
+          {
+            "inventory": true,
+            "site": true,
+            "beneficiary": true
+          },
+          {
+            "inventory": true,
+            "site": true,
+            "beneficiary": true
+          },
+          "match",
+          "match"
+        ]
+      ]
+    }
+  },
+  "leaveOneOut": {
+    "inventory": {
+      "found": 6,
+      "hidden": 1,
+      "falseMatch": 0,
+      "falseConflict": 0,
+      "alignedOpen": 1,
+      "alignedMatch": 0,
+      "worksheetDisagreements": 0
+    },
+    "site": {
+      "found": 6,
+      "hidden": 1,
+      "falseMatch": 0,
+      "falseConflict": 0,
+      "alignedOpen": 1,
+      "alignedMatch": 0,
+      "worksheetDisagreements": 0
+    },
+    "beneficiary": {
+      "found": 6,
+      "hidden": 1,
+      "falseMatch": 0,
+      "falseConflict": 0,
+      "alignedOpen": 1,
+      "alignedMatch": 0,
+      "worksheetDisagreements": 0
+    }
+  },
+  "unavailableBeneficiary": {
+    "refused": {
+      "found": 6,
+      "hidden": 1,
+      "falseMatch": 0,
+      "falseConflict": 0,
+      "alignedOpen": 1,
+      "alignedMatch": 0,
+      "worksheetDisagreements": 0
+    },
+    "stale": {
+      "found": 6,
+      "hidden": 1,
+      "falseMatch": 0,
+      "falseConflict": 0,
+      "alignedOpen": 1,
+      "alignedMatch": 0,
+      "worksheetDisagreements": 0
+    },
+    "revoked": {
+      "found": 6,
+      "hidden": 1,
+      "falseMatch": 0,
+      "falseConflict": 0,
+      "alignedOpen": 1,
+      "alignedMatch": 0,
+      "worksheetDisagreements": 0
+    },
+    "changedRevision": {
+      "found": 6,
+      "hidden": 1,
+      "falseMatch": 0,
+      "falseConflict": 0,
+      "alignedOpen": 1,
+      "alignedMatch": 0,
+      "worksheetDisagreements": 0
+    },
+    "late": {
+      "found": 6,
+      "hidden": 1,
+      "falseMatch": 0,
+      "falseConflict": 0,
+      "alignedOpen": 1,
+      "alignedMatch": 0,
+      "worksheetDisagreements": 0
+    },
+    "sameRoot": {
+      "found": 6,
+      "hidden": 1,
+      "falseMatch": 0,
+      "falseConflict": 0,
+      "alignedOpen": 1,
+      "alignedMatch": 0,
+      "worksheetDisagreements": 0
+    }
+  },
+  "trustedPremiseBroken": {
+    "counts": {
+      "found": 6,
+      "hidden": 1,
+      "falseMatch": 1,
+      "falseConflict": 0,
+      "alignedOpen": 0,
+      "alignedMatch": 1,
+      "worksheetDisagreements": 0
+    },
+    "rows": [
+      [
+        {
+          "inventory": false,
+          "site": false,
+          "beneficiary": false
+        },
+        {
+          "inventory": false,
+          "site": false,
+          "beneficiary": false
+        },
+        "conflict",
+        "conflict"
+      ],
+      [
+        {
+          "inventory": false,
+          "site": false,
+          "beneficiary": true
+        },
+        {
+          "inventory": false,
+          "site": false,
+          "beneficiary": true
+        },
+        "conflict",
+        "conflict"
+      ],
+      [
+        {
+          "inventory": false,
+          "site": true,
+          "beneficiary": false
+        },
+        {
+          "inventory": false,
+          "site": true,
+          "beneficiary": false
+        },
+        "conflict",
+        "conflict"
+      ],
+      [
+        {
+          "inventory": false,
+          "site": true,
+          "beneficiary": true
+        },
+        {
+          "inventory": false,
+          "site": true,
+          "beneficiary": true
+        },
+        "conflict",
+        "conflict"
+      ],
+      [
+        {
+          "inventory": true,
+          "site": false,
+          "beneficiary": false
+        },
+        {
+          "inventory": true,
+          "site": false,
+          "beneficiary": false
+        },
+        "conflict",
+        "conflict"
+      ],
+      [
+        {
+          "inventory": true,
+          "site": false,
+          "beneficiary": true
+        },
+        {
+          "inventory": true,
+          "site": false,
+          "beneficiary": true
+        },
+        "conflict",
+        "conflict"
+      ],
+      [
+        {
+          "inventory": true,
+          "site": true,
+          "beneficiary": false
+        },
+        {
+          "inventory": true,
+          "site": true,
+          "beneficiary": true
+        },
+        "match",
+        "match"
+      ],
+      [
+        {
+          "inventory": true,
+          "site": true,
+          "beneficiary": true
+        },
+        {
+          "inventory": true,
+          "site": true,
+          "beneficiary": true
+        },
+        "match",
+        "match"
+      ]
+    ]
+  },
+  "costSensitivity": {
+    "totalUSDPerRequest": {
+      "A": 28,
+      "B": 12,
+      "C": 268,
+      "D": 328
+    },
+    "incrementalNetworkUSD": 60,
+    "sensitivity": [
+      {
+        "responsePercent": 0,
+        "extraCostUSD": 0,
+        "breakEvenPrevalenceBasisPoints": null
+      },
+      {
+        "responsePercent": 0,
+        "extraCostUSD": 100,
+        "breakEvenPrevalenceBasisPoints": null
+      },
+      {
+        "responsePercent": 25,
+        "extraCostUSD": 0,
+        "breakEvenPrevalenceBasisPoints": 96.0
+      },
+      {
+        "responsePercent": 25,
+        "extraCostUSD": 100,
+        "breakEvenPrevalenceBasisPoints": 256.0
+      },
+      {
+        "responsePercent": 50,
+        "extraCostUSD": 0,
+        "breakEvenPrevalenceBasisPoints": 48.0
+      },
+      {
+        "responsePercent": 50,
+        "extraCostUSD": 100,
+        "breakEvenPrevalenceBasisPoints": 128.0
+      },
+      {
+        "responsePercent": 100,
+        "extraCostUSD": 0,
+        "breakEvenPrevalenceBasisPoints": 24.0
+      },
+      {
+        "responsePercent": 100,
+        "extraCostUSD": 100,
+        "breakEvenPrevalenceBasisPoints": 64.0
+      }
+    ]
+  }
+}

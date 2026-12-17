@@ -21,6 +21,7 @@ function selectValue(key,v){
  if(key==="timeline")state.recordCap=10;
  if(key==="role")resetRoles();
  if(key==="issuerName"||key==="day")state.nameCap=6;
+ if(key==="principal")user.principal=null;
  if(key==="draw")user.draw=null;
  if(key==="price")user.pricing=null;
  if(key==="batch")user.batch=null;
@@ -38,6 +39,8 @@ function navigate(name){
    selectValue("price","offset");state.section="review";state.fileType="values";
  }else if(name==="orders"){
    selectValue("batch","shared");state.section="review";state.fileType="batch";
+ }else if(name==="principal"){
+   state.section="review";state.fileType="principal";
  }else if(name==="fields"){
    selectValue("role","address");state.section="review";state.fileType="fields";
  }else if(["lease","draw"].includes(name)){
@@ -109,7 +112,7 @@ function clearDraftResult(){
 }
 document.addEventListener("input",evt=>{
  const node=evt.target;
- if(node.matches("#edit-form input,#raw,#earlier,#texts,#roleJson,#batchJson,#bookJson,#priceJson,#priceReceipt,#drawJson,#sequenceJson,#registerJson,#jointJson,#confirmation input,#confirmation textarea")){
+ if(node.matches("#edit-form input,#raw,#earlier,#texts,#roleJson,#batchJson,#bookJson,#priceJson,#priceReceipt,#drawJson,#principalJson,#sequenceJson,#registerJson,#jointJson,#confirmation input,#confirmation textarea")){
     // An edit in progress invalidates any still outstanding form response.
     if(document.body.classList.contains("busy")){generation++;busy(false);}
  }
@@ -119,6 +122,11 @@ document.addEventListener("input",evt=>{
  if(node.id==="raw"){user.raw=node.value;clearDraftResult();}
  if(node.id==="earlier"){user.prior=node.value;clearDraftResult();}
  if(node.id==="texts"){user.texts=node.value.split("\n");user.draft=null;$("#draft-area").replaceChildren();}
+ if(node.id==="principalJson"){
+   user.principal={raw:node.value,dirty:true};
+   $("#principal-result").hidden=true;
+   $("#principal-state").textContent=tr("Recheck the edited file.","請重查修改後的資料。");
+ }
  if(node.id==="drawJson"){
    user.draw={raw:node.value,dirty:true};
    $("#draw-result").hidden=true;
@@ -225,9 +233,16 @@ document.addEventListener("submit",async evt=>{
  const submit=form.querySelector("button[type=submit],button:not([type])"); if(submit)submit.disabled=true;
  try{
    const name=state.case;
+   if(form.id==="principal-form"){
+     const packet=$("#principalJson").value;
+     const result=await api("principal-review",{packet});
+     if(g!==generation)return;
+     user.principal={packet:JSON.parse(packet),raw:packet,result,dirty:false};
+     return render("#principal-result");
+   }
    if(form.id==="draw-form"){
      const packet=$("#drawJson").value;
-     const result=await api("draw-review",{packet});
+     const result=await api("borrowing-review",{packet});
      if(g!==generation)return;
      user.draw={packet:JSON.parse(packet),raw:packet,result,dirty:false};
      return render("#draw-result");
@@ -321,6 +336,8 @@ function address(){
    selectValue("day",catalog.last);state.section="history";state.histTab="network";state.graphMode="lists";
  }else if(["amounts","orders","sequence"].includes(tab)){
    state.section="review";state.fileType=({amounts:"values",orders:"batch",sequence:"sequence"})[tab];
+ }else if(tab==="principal"){
+   state.section="review";state.fileType="principal";
  }else if(tab==="fields"){
    state.section="review";state.fileType="fields";
  }else if(["lease","draw"].includes(tab)){

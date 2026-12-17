@@ -13,7 +13,7 @@ const state={
    section:"brief", histTab:"review", day:"2025-04-09", desk:"exporter", mode:"A",
    sector:"", pair:"", claim:"", lane:"", status:"", party:"", evidence:"", timeline:"", recordCap:10, edgeCap:12,
    fileType:"review", price:"offset", graphMode:"edges", issuerName:"", nameCap:6, batch:"shared", sequence:"gap", role:"alert", case:"changed-user", fileTab:"review", caseGroup:"export", checkGroup:"priority",
-   financeType:"linked", draw:"partial", leaseAsOf:"2026-11-05", leaseStart:"2029-10-31", leaseEnd:"2029-10-31", leaseRisk:"",
+   financeType:"linked", draw:"partial", principal:"missing", leaseAsOf:"2026-11-05", leaseStart:"2029-10-31", leaseEnd:"2029-10-31", leaseRisk:"",
    joint:"overlap", scene:"receipt", simDate:"2025-06-07", simDesk:"exporter", simTab:"conditions",
    notice:"sent", dayN:"2026-12-15", deskN:"distributor", trace:"aligned", art:"h20",
    base:"A",against:"D",duration:"0", q:""
@@ -159,15 +159,15 @@ function home(){
    [tr("9 Apr","4 月 9 日"),tr("A license requirement","收到許可要求"),tr("NVIDIA later reported receiving a direct instruction. Other desks still need their own evidence.","輝達事後披露當日接獲指令。其他單位須另行確認。")],
    [tr("15 Apr","4 月 15 日"),tr("NVIDIA reports the requirement","公司對外揭露"),tr("The filing estimates charges of up to about US$5.5 billion. The amount remains preliminary.","公司申報費用初估上限約 55 億美元，尚未定案。")]];
  const shelf=[
-   [tr("Exposure","財務曝險"),tr("What could still be changed?","哪些承諾還能改？"),
-    tr("A timely warning helps only if a right remains open. Test the last date to reduce an order and the cost of waiting.","警訊要有價值，必須還能行使權利。查明最後減量日與等待成本。"),"finance",tr("Check linked financing","檢視關聯融資")],
-   [tr("Downstream use","下游用途"),tr("Who will use the hardware?","誰實際使用設備？"),
-    tr("An invoice can identify the billed entity. Verify the contracting buyer and the tenant separately. Change the user and see what reopens.","發票可指明開票對象。另查締約買方與租戶。換個使用者，查看哪些結論須重審。"),"review",tr("Inspect a fictional order","覆核虛構訂單")],
+   [tr("Exposure","財務曝險"),tr("What if no loan amount fits?","怎麼調都沒有適用金額？"),
+    tr("One test supports US$900,000. The agreement ordinarily requires US$1 million. Check two ways a smaller request could qualify.","一項試算支持 90 萬美元，契約一般最低額卻是 100 萬。查查哪兩種條件可讓小額申請符合要求。"),"draw",tr("Test a fictional loan","試算虛構貸款")],
+   [tr("Downstream use","下游用途"),tr("Who is the purchase for?","這筆採購是為了誰？"),
+    tr("Keep the equipment and computing capacity fixed. A finding about the indirect purchaser changes what the exporter should do next.","設備與算力相同，新增一項關於間接採購方的判定，就能改變出口商下一步的處置。"),"principal",tr("Compare the evidence","比對兩份資料")],
    [tr("Resilience","商業韌性"),tr("Does more evidence help?","多一份證據有用嗎？"),
     tr("A second record can uncover a mismatch or repeat the same mistake. Compare a capable desk and three levels of access.","第二份紀錄可能揭露不符，也可能重複同一錯誤。比較專業人員與三種存取條件。"),"trial",tr("Compare four conditions","比較四種條件")]];
  return `<div class="hero"><section>${kicker(tr("Semiconductors · Historical study","半導體｜歷史研究"))}
  <h1>${tr("What could NVIDIA have known in time?","輝達能提早知道什麼？")}</h1>
- <p class="read">${tr("A public request to tighten H20 controls preceded the April notice by 69 days. A later filing shows NVIDIA had planned for that risk in March. Could it still change a purchase order? The public record leaves that open.","美國眾議員公開建議加強 H20 管制，69 天後輝達收到通知。事後公開的文件顯示，公司 3 月已在薪酬制度中預作安排。當時還能改哪張採購單？公開資料無從判定。")}</p>
+ <p class="read">${tr("A public request to tighten H20 controls preceded the April notice by 69 days. A later filing shows NVIDIA’s compensation committee planned for that risk in March. Could it still change a purchase order? The public record leaves that open.","美國眾議員公開建議加強 H20 管制，69 天後輝達收到通知。事後公開的文件顯示，公司 3 月已在薪酬制度中預作安排。當時還能改哪張採購單？公開資料無從判定。")}</p>
  <div class="actions">${go(tr("Replay 9 April","回到 4 月 9 日"),"opening","btn")}${go(tr("Explore the companies","查看商務關係"),"companies")}${go(tr("Try a transaction","試做一筆交易"),"review")}</div></section>
  <aside class="dark"><div class="eyebrow">${tr("H20 · Three dates in 2025","H20｜2025 年三個關鍵日")}</div><ol class="dates">${moments.map(([date,title,copy])=>`<li><time>${date}</time><i class="dot"></i><div><b>${title}</b><span class="small">${copy}</span></div></li>`).join("")}</ol>
  <div class="caption">${tr("On 28 May, NVIDIA reported a US$4.538 billion charge. Avoidable loss remains unknown.","5 月 28 日，輝達披露 45.38 億美元費用。可避免的損失仍未知。")}</div></aside></div>
@@ -175,5 +175,5 @@ function home(){
  <p>${tr("WSE is a decision model for institutions. It compares a proposal with dated evidence, rules and financial limits. It returns reasons to pause, questions to resolve or a file ready for human review.","WSE 是機構決策模型。它將提案與特定日期的證據、規則及財務限額逐項核對，列出暫停原因、待解問題，或交由獲授權人員覆核。")}</p></div>
  <div class="shelf">${shelf.map(([kind,title,msg,dest,label],i)=>`<section><span class="eyebrow">0${i+1} · ${kind}</span><h3>${title}</h3><p>${msg}</p>${go(label,dest)}</section>`).join("")}</div>
  <div class="leading">${subhead(tr("Where the claim stops","證據能支持到哪裡？"))}${note(tr("A careful worksheet reached the same decisions on the same records. The strongest opportunity is getting a trustworthy record to the right reviewer while an option remains. Cost and time savings need a real trial.","用同一批紀錄，審慎填寫的工作表得出相同結果。較值得驗證的是在選項仍有效時，將可信紀錄送達負責人。成本及時間效益仍待實測。"))}
- <div class="actions">${go(tr("Trace the sources","核對來源"),"sources")}${go(tr("Check a delivery address","查核送貨地址"),"fields")}${go(tr("Combine two orders","合併兩張訂單"),"orders")}${go(tr("Reconcile two amounts","核對兩筆金額"),"amounts")}${go(tr("Stress a real contract","測試已申報契約"),"lease")}${go(tr("See the decision architecture","查看決策架構"),"architecture")}</div></div>`;
+ <div class="actions">${go(tr("Trace the sources","核對來源"),"sources")}${go(tr("Check a delivery address","查核送貨地址"),"fields")}${go(tr("Review linked financing","檢視關聯融資"),"finance")}${go(tr("Combine two orders","合併兩張訂單"),"orders")}${go(tr("Reconcile two amounts","核對兩筆金額"),"amounts")}${go(tr("Stress a real contract","測試已申報契約"),"lease")}${go(tr("See the decision architecture","查看決策架構"),"architecture")}</div></div>`;
 }

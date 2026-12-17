@@ -323,6 +323,14 @@ class Run:
         self.save(1,"roles","address")
         self.pick("role","order")
         self.save(1,"roles","order")
+        self.pick("fileType","principal")
+        for choice in ("missing","cleared","purchase","primary","restricted","received"):
+            self.action("#principal",choice)
+            self.measure("principal-"+choice)
+            self.save(0,"principal-example",choice)
+            record=self.save(1,"principal",choice)
+            if choice=="purchase":
+                expect(record["handoff"]=="hold-proposal" and record["roleHandoff"]=="human-review","additional principal")
         self.pick("fileType","review")
         self.tab("finance")
         self.measure("finance")
@@ -337,13 +345,15 @@ class Run:
         expect(joint["proposedFundingHandoff"]!=joint["independentInstrument"]["handoff"],"bank independence")
         self.pick("joint","overlap")
         self.pick("financeType","draw")
-        for name in ("partial","excess","unread","conflict","missing","confirmed","ordinary"):
+        for name in ("partial","remainder","consent","excess","clock","unread","conflict","missing","confirmed","ordinary"):
             self.action("#draw",name)
             self.measure("draw-"+name)
-            self.save(0,"draw-example",name)
-            saved=self.save(1,"draw",name)
+            self.save(0,"borrowing-example",name)
+            saved=self.save(1,"borrowing",name)
+            if name=="partial":
+                expect(saved["original"]["ordinaryPossible"] is False and saved["original"]["floorGapMinor"]==10000000,"gap")
             if name=="missing":
-                expect([v["state"] for v in saved["filings"]]==["overdue","timely","pending"],"separate filings")
+                expect([v["state"] for v in saved["screen"]["filings"]]==["overdue","timely","pending"],"separate filings")
         self.pick("financeType","lease")
         self.measure("secured")
         self.save(0,"lease")
@@ -481,6 +491,18 @@ class Run:
         self.save(0,"role-example","tenant")
         self.save(1,"roles","tenant")
         self.counts["checkedEdits"]+=1
+        self.pick("fileType","principal")
+        self.action("#principal","cleared")
+        self.pg.locator("#principal-edit summary").click()
+        editor=self.pg.locator("#principalJson")
+        editor.fill("{")
+        self.pg.locator("#principal-form button").click()
+        self.pg.wait_for_selector("#principal-form [role=alert]")
+        expect(not self.pg.locator("#principal-result").is_visible(),"stale principal result")
+        editor.fill(json.dumps(command("principal-example","purchase")))
+        self.action("#principal-form button")
+        self.save(1,"principal","purchase")
+        self.counts["checkedEdits"]+=1
         self.pick("fileType","review")
         self.tab("finance")
         self.pg.locator("details:has(#linked-form) summary").click()
@@ -502,9 +524,9 @@ class Run:
         expect(not self.pg.locator("#draw-result").is_visible(),"obsolete draw review")
         self.pg.locator("#draw-form button").click()
         self.pg.wait_for_selector("#draw-form [role=alert]")
-        held.fill(old.replace('"amountMinor": 90000000','"amountMinor": 90000001'))
+        held.fill(json.dumps(command("borrowing-example","excess")))
         self.action("#draw-form button")
-        self.save(1,"draw","excess")
+        self.save(1,"borrowing","excess")
         self.pick("financeType","linked")
         self.counts["checkedEdits"]+=1
 

@@ -30,7 +30,7 @@ def brief(op, value, language="en"):
 
     x = value
     if op == "list":
-        for group, cmd in (("cases","demo"),("balances","batch"),("principals","principal"),("draws","draw"),("valuations","values"),("sequences","sequence"),("roles","roles"),("joint","joint"),("scenes","trial"),("notice","notice")):
+        for group, cmd in (("cases","demo"),("balances","batch"),("principals","principal"),("borrowings","borrowing"),("draws","draw"),("valuations","values"),("sequences","sequence"),("roles","roles"),("joint","joint"),("scenes","trial"),("notice","notice")):
             for row in value[group]:
                 yield line(f"{cmd} {row['id']}",local(row))
         return
@@ -206,6 +206,25 @@ def brief(op, value, language="en"):
             yield line(local(c),tr(c["state"],label))
         yield tr("Counsel supplies the assessment. Neither figure alone settles the question.",
                  "須由出口法務判定，兩項數值均無法單獨決定結果。")
+    elif op in ("borrowing","borrowing-review"):
+        a=x["reconstructed"]
+        yield tr("Fictional loan · selected conditions","虛構貸款 · 僅覆核指定條件")
+        yield line(tr("June 4 review","6 月 4 日覆核"), route(x["original"]["handoff"]))
+        yield line(x["asOf"], route(a["handoff"]))
+        yield line(tr("Request","擬借金額"),dollars(a["requestedMinor"]))
+        yield line(tr("Ordinary minimum","一般最低申請金額"),dollars(a["minimumMinor"]))
+        yield line(tr("Supported ceiling","有佐證的上限"),dollars(a["supportedUpperMinor"]))
+        yield line(tr("Optimistic ceiling","最佳情況下的上限"),dollars(a["possibleUpperMinor"]))
+        if a["ordinaryPossible"] is False:
+            yield tr("No ordinary amount fits. Check the specific exception.","無符合一般條件的金額。另查特定例外。")
+        if a["specificAgreement"] is True:
+            yield tr("Smaller request separately agreed in this example.","本例已另行同意較小金額。")
+        yield line(tr("Latest filing (NY)","最晚送件（紐約）"), a["requestByNewYork"])
+        yield line(tr("Stop / open","暫停 / 待查"),ids(a["blocking"])+" / "+ids(a["open"]))
+        for f in x["screen"]["filings"]:
+            state = dict(timely="按期",late="逾期送達",due="今日到期",overdue="過期待查",pending="未到期",conflict="資料衝突")
+            yield line(f["id"],f["dueOn"]+"  "+tr(f["state"],state[f["state"]]))
+        yield local(x["limits"])
     elif op in ("draw", "draw-review"):
         yield tr("Illustrative loan · selected checks only","虛構貸款 · 僅覆核指定條件")
         yield line(tr("Request","擬借金額"),dollars(x["terms"]["amountMinor"]))

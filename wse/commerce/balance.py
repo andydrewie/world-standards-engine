@@ -108,6 +108,12 @@ def check(data):
         records=list(entries)
         trusted=[r for r in records if r["proof"]=="independent"]
         uncertain=[r for r in records if r["proof"] in ("withheld","copied")]
+        # A shipment attributed to this *same* line outside its term is
+        # inconsistent. An independently booked reservation may predate use.
+        # If a prior grant carried the load, obtain a separate reconciliation.
+        for r in trusted:
+            if r["kind"]=="ship" and not data["effective"]<=r["day"]<=data["through"]:
+                stops.append("shipment-outside-term."+r["id"])
         for r in records:
             if r["proof"]=="conflict":
                 stops.append("conflict."+r["id"])
@@ -146,7 +152,7 @@ def check(data):
     single=[dict(move=r["move"],fitsBoth=all(r[k]<=narrow[k] for k in COLUMNS)) for r in data["batch"]]
     reliable=(not questions and not any(not k.startswith("limit.") for k in stops))
     route,permissions=kernel.route([dict(state="block" if stops else "open" if questions else "supported")],False)
-    out=dict(version="balance-result/1",asOf=data["asOf"],policy="two-ceilings/1",
+    out=dict(version="balance-result/1",asOf=data["asOf"],policy="two-ceilings/2",
              basis=wire.sha({**data,"entries":visible}),movements=movements,used=prior,
              requested=requested,limits=rows,binding=binding,individually=single,
              supportedRemaining=narrow if reliable and all(v>=0 for v in narrow.values()) else None,

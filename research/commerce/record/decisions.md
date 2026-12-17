@@ -190,3 +190,23 @@ Keep [public inspection](../legal-review/INSPECTION.md) and [intraday funding](.
 ## 35 · Require one opening and a serial history
 
 A correct total for one packet does not protect a balance against two writers. [Precommitted experiment](concurrency.md). Test the existing export review against one shared sequence under an exclusive local writing transaction. Evaluate the entire accepted prefix before including a proposal. A digest does not prevent rollback without an independently controlled head. Keep intake, alternatives, internal queue, authority and operational action separate. No persistence of real business decisions.
+
+## 36 · Join ownership records to the actual participants
+
+A stake and an operational role express different relationships. A screen identifying a small blocked owner of a target might leave the target outside the modeled ownership threshold. If the same identifier appears as a processor, recipient, billing party or beneficiary, pause for a review of that participant. This independent [control](role-reconciliation.md) operates at the wider role layer. An internally supplied general approval never resolves it. We keep [the missed pauses](../role-join/README.md) and [the other reviewer's results](../opinion-audit/README.md) for future tests.
+
+## 37 · Treat a right separately from its exercise
+
+Equipment can be idle under more than one kind of agreement. A [repeat commitment](service.md) now asks about authorized entitlement and actual outside service over a specified prior period. It binds to the underlying transaction and earlier service agreement. Group status, the manufacturer table and device reports alone cannot answer those questions. Avoid requesting customer identities or job histories when an authorized scoped statement would suffice. A complete existing register can give the same result.
+
+## 38 · Keep the first definition of independence falsifiable
+
+[Two extra controls](interests.md) exposed the weakness of issuer inequality. For a positive second witness, withhold weight from a known order participant, a declared group member or their disclosed source. Keep relevant attributable exceptions. Add a separate request for the affected dates. The first record and historical scoring stay available even when an interpretation in the original text requires correction.
+
+## 39 · Price the decision on its actual clock
+
+[One error](editorial.py) can be priced against first readiness at the deadline, days actually held after that date or the entire life of the file. We retain all three clocks and both the price of a paid request and the zero cost of an unrequested check. A credible test must fix its own decision date, deadlines, correction process, financial transfer and staffing calendar before observing the result.
+
+## 40 · Make independent inspection a deliverable
+
+The [verification command](../VERIFY.md) records expected exits and unexpected results. The preserved negative tests also have direct strict invocations. Dated evidence and replayed JSON live separately from current interpretations. The private delivery carries one branch with history and a list of content hashes for inspection. Hashes compare bytes. No institutional endorsement or independent timestamp is implied.

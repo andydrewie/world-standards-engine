@@ -90,7 +90,7 @@ class Workbench(unittest.TestCase):
 
     def test_roundtrip_display(self):
         ops = [
-            ("list",{}), ("demo",dict(name="export")), ("pair",dict(name="changed-user")),
+            ("list",{}), ("roles",dict(name="alert")), ("demo",dict(name="export")), ("pair",dict(name="changed-user")),
             ("joint",dict(name="overlap",details=False)), ("option",dict(name="receipt",baseline="C")),
             ("history",dict(date="2025-04-09",actor="exporter",mode="A",since=None)),
             ("notice",dict(name="sent",date="2026-12-15",actor="distributor")),

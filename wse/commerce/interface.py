@@ -9,11 +9,11 @@ from __future__ import annotations
 from copy import deepcopy
 
 from . import (desk, engine, ecosystem, epcis, facility, facility_examples, history, intake,
-               library, notice, requirements, scenarios, schema)
+               library, notice, parties, requirements, role_examples, scenarios, schema)
 from .wire import decode, need, exact, token
 
 SCHEMAS = {"request": schema.REQUEST, "result": schema.RESULT, "change": schema.CHANGE}
-CHOICES = {"joint": facility_examples.CASES, "notice": notice.CASES}
+CHOICES = {"joint": facility_examples.CASES, "notice": notice.CASES, "roles": role_examples.CASES}
 ENCODING = "commerce-workbench/1"
 LEASE_WINDOWS = ("2026-05-05","2026-05-06","2026-07-28","2026-11-05")
 LEASE_DATES = ("2029-10-30","2029-10-31","2029-11-01","unknown")
@@ -102,6 +102,7 @@ def run(op, **params):
         "list":"", "schema":"kind", "registry":"", "example":"name", "demo":"name", "pair":"name",
         "evaluate":"packet", "compare":"before packet", "amend":"packet edits",
         "replay":"packet report digest", "joint":"name details", "facility-example":"name",
+        "role-example":"name", "roles":"name", "role-review":"packet",
         "facility":"packet details", "history":"date actor mode since", "matrix":"date",
         "map":"date lane party status since", "trial":"name date actor", "notice":"name date actor",
         "intake":"packet texts", "confirm":"packet draft resolution", "trace":"name",
@@ -135,6 +136,9 @@ def run(op, **params):
     if op == "pair":
         a, b = library.sample_pair(v["name"])
         return _review(b, a)
+    if op in ("role-example","roles"):
+        packet = role_examples.fixture(v["name"])
+        return packet if op=="role-example" else parties.assess(packet)
     if op == "facility-example":
         return _joint(v["name"])
     if op == "joint":
@@ -164,6 +168,8 @@ def run(op, **params):
     if op == "map":
         return ecosystem.index(v["date"],lane=v["lane"],party=v["party"],status=v["status"],**date_args(v))
     packet = decode(v["packet"])
+    if op == "role-review":
+        return parties.assess(packet)
     if op == "facility":
         return facility.review(packet, details=v["details"])
     if op == "evaluate":

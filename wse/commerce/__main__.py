@@ -38,6 +38,9 @@ def parser():
     p = command("schema","Export the JSON Schema. The runtime also enforces cross-field conditions.")
     p.add_argument("kind",choices=api.SCHEMAS)
     command("registry","Inspect implemented conditions and their sources")
+    command("role-example","Emit an order, authorized source fields and attributed opinions","name")
+    command("roles","Check the parties behind a fictional order","name",short=True)
+    command("role-review","Recheck an order against submitted role and opinion files","packet",short=True)
     command("facility-example","Emit a linked file for four desks","name")
     for op,field in (("joint","name"),("facility","packet")):
         p = command(op,"Evaluate a linked " + ("example" if op=="joint" else "file") +

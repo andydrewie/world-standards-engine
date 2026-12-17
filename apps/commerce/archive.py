@@ -73,6 +73,9 @@ def compile_book():
                 continue
             name=item["id"]
             book.add(op,{"name":name},api.run(op,name=name))
+    for item in catalog["roles"]:
+        for op in ("role-example","roles"):
+            book.add(op,{"name":item["id"]},api.run(op,name=item["id"]))
     for item in catalog["joint"]:
         args=dict(name=item["id"],details=False)
         book.add("joint",args,api.run("joint",**args))

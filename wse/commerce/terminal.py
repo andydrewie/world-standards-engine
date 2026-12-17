@@ -30,7 +30,7 @@ def brief(op, value, language="en"):
 
     x = value
     if op == "list":
-        for group, cmd in (("cases","demo"),("joint","joint"),("scenes","trial"),("notice","notice")):
+        for group, cmd in (("cases","demo"),("roles","roles"),("joint","joint"),("scenes","trial"),("notice","notice")):
             for row in value[group]:
                 yield line(f"{cmd} {row['id']}",local(row))
         return
@@ -57,6 +57,20 @@ def brief(op, value, language="en"):
             item = next((c for c in x["checks"] if c["id"]==r["condition"]), None)
             if item:
                 yield f"• {item['id']} · {r['owner']}  " + (item["zh"] if zh else r["action"])
+    elif op in ("roles","role-review"):
+        yield line(tr("Combined","合併覆核"),route(x["handoff"])+"  ·  "+x["handoff"])
+        yield line(tr("Order alone","單看原訂單"),route(x["merchantHandoff"]))
+        yield line(tr("Order stops","訂單暫停"),ids(x["merchant"]["blocking"]))
+        yield line(tr("Order open","訂單待查"),ids(x["merchant"]["open"]))
+        yield line(tr("As of","資訊截至"),x["asOf"]+"  ·  "+x["merchant"]["proposal"]["order"])
+        for k,row in x["slots"].items():
+            issues=list(dict.fromkeys(r["code"] for r in row["blocking"]+row["open"]))
+            yield line(k, local(row)+"  ·  "+route(row["handoff"]) +
+                       ("  ·  "+row["owner"]+"  ·  "+ids(issues) if issues else ""))
+        if x["unplacedReviews"]:
+            yield line(tr("Unplaced","無法對應的覆核"),ids(x["unplacedReviews"]))
+        yield tr("Check the source columns and any undisclosed participants separately.",
+                 "請另查原始欄位是否完整，以及是否仍有其他參與者。")
     elif op in ("joint","facility"):
         f = x["allocation"]
         yield line(tr("Funding only","僅融資部分"),route(x["proposedFundingHandoff"])+"  ·  "+x["order"])
@@ -97,7 +111,7 @@ def brief(op, value, language="en"):
             yield line(c["id"],c["state"]+"  ·  "+local(c))
     else:
         raise ValueError("omit --brief for this structured record")
-    if op in ("demo","pair","evaluate","compare","trace","notice","joint","facility","trial"):
+    if op in ("demo","pair","evaluate","compare","trace","notice","roles","role-review","joint","facility","trial"):
         yield tr("Internal only. Digests can distinguish alternative input files.","限內部使用。摘要雜湊值可用於比對不同輸入檔。")
     if "digest" in value:
         yield "SHA-256  "+value["digest"]

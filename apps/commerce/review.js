@@ -206,7 +206,7 @@ function draftPanel(){
  <div id="draft-area">${confirmation}</div>
  ${note(tr("A synthetic voice said fourteen thousand. Speech recognition returned forty thousand and appeared to agree with a different document. Agreement alone cannot confirm intent.","合成語音說一萬四千，辨識卻得到四萬，恰與另一文件相符。兩份結果一致仍不能確認原意。"))}</div>`;
 }
-async function transaction(){
+async function fileReview(){
  const name=state.case,item=catalog.cases.find(c=>c.id===name), packets=catalog.cases.filter(c=>c.action===item.action);
  const pick=`<div class="picker"><div class="formgrid">
  ${select("caseGroup",tr("Action","交易類型"),[...new Set(catalog.cases.map(c=>c.action))].map(k=>[k,actionName(k)]))}

@@ -19,6 +19,7 @@ function selectValue(key,v){
  }
  if(key==="party"||key==="lane"||key==="status"||key==="day")state.edgeCap=12;
  if(key==="timeline")state.recordCap=10;
+ if(key==="role")resetRoles();
  if(key==="joint")resetJoint();
  if(key==="scene")state.simDate=catalog.scenes.find(f=>f.id===v).focus;
  if(key==="fileTab"&&v==="draft")user.draft=null;
@@ -28,6 +29,8 @@ function selectValue(key,v){
 function navigate(name){
  if(["brief","review","finance","history","trial","atlas"].includes(name)){
    state.section=name;
+ }else if(name==="fields"){
+   selectValue("role","address");state.section="review";state.fileType="fields";
  }else if(name==="lease"){
    state.section="finance";state.financeType="lease";
  }else if(name==="companies"){
@@ -36,7 +39,7 @@ function navigate(name){
    Object.assign(state,{section:"history",histTab:name==="sources"?"sources":"review",evidence:"",
    day:name==="sources"?"2025-05-28":"2025-04-09",mode:"A",desk:"exporter",party:"",lane:"",status:"",timeline:"",recordCap:10});
  }else if(name==="advance"){
-   selectValue("case","stress"); state.section="review";
+   selectValue("case","stress"); state.section="review";state.fileType="review";
  }else if(art.plates.includes(name)){
    state.section="atlas";state.art=name;
  }else return;
@@ -97,7 +100,7 @@ function clearDraftResult(){
 }
 document.addEventListener("input",evt=>{
  const node=evt.target;
- if(node.matches("#edit-form input,#raw,#earlier,#texts,#jointJson,#confirmation input,#confirmation textarea")){
+ if(node.matches("#edit-form input,#raw,#earlier,#texts,#roleJson,#jointJson,#confirmation input,#confirmation textarea")){
     // An edit in progress invalidates any still outstanding form response.
     if(document.body.classList.contains("busy")){generation++;busy(false);}
  }
@@ -107,6 +110,11 @@ document.addEventListener("input",evt=>{
  if(node.id==="raw"){user.raw=node.value;clearDraftResult();}
  if(node.id==="earlier"){user.prior=node.value;clearDraftResult();}
  if(node.id==="texts"){user.texts=node.value.split("\n");user.draft=null;$("#draft-area").replaceChildren();}
+ if(node.id==="roleJson"){
+   user.roleText=node.value;user.roleDirty=true;
+   $("#role-state").textContent=tr("Unsubmitted. The earlier result is stale.","變更尚未送出。先前結果已過時。");
+   $("#roles-result").hidden=true;
+ }
  if(node.id==="jointJson"){
    user.financeText=node.value;user.financeDirty=true;
    $("#linked-state").textContent=tr("Unsubmitted. The earlier result is stale.","變更尚未送出。先前結果已過時。");
@@ -160,6 +168,7 @@ document.addEventListener("click",async evt=>{
  if(action==="retry")return render();
  if(action==="restart"){window.location.reload();return;}
  if(action==="resetFile"){resetFile();state.fileTab="review";return render();}
+ if(action==="resetRoles"){resetRoles();return render();}
  if(action==="resetJoint"){resetJoint();return render();}
  if(action==="more"){state[v]+=12;return render();}
  if(action==="save"){
@@ -187,6 +196,13 @@ document.addEventListener("submit",async evt=>{
  const submit=form.querySelector("button[type=submit],button:not([type])"); if(submit)submit.disabled=true;
  try{
    const name=state.case;
+   if(form.id==="role-form"){
+     const raw=$("#roleJson").value;
+     const result=await api("role-review",{packet:raw});
+     if(g!==generation)return;
+     Object.assign(user,{roleResult:result,roleText:raw,roleSaved:raw,roleDirty:false});
+     return render("#roles-result");
+   }
    if(form.id==="linked-form"){
      const raw=$("#jointJson").value;
      const result=await api("facility",{packet:raw,details:false});
@@ -244,6 +260,8 @@ function address(){
  const tab=location.hash.slice(1);
  if(tab==="companies"){
    selectValue("day",catalog.last);state.section="history";state.histTab="network";
+ }else if(tab==="fields"){
+   state.section="review";state.fileType="fields";
  }else if(tab==="lease"){
    state.section="finance";state.financeType="lease";
  }else if(art.plates.includes(tab)){

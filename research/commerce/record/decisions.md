@@ -113,3 +113,15 @@ Release audit at `25f5f6a`. Suspend claims of complete transfer between files. P
 Use only permission metadata within this one institution to identify different grants against the same current evidence source. Seek evidence without inspecting the private payload. A negative statement alone requires inquiry. Opposite current accounts or adverse independent verification require a hold. Use the underlying model's rule for that distinction. Carry operational source aliases only in the namespace where they are defined.
 
 A local correction may retire an identical stale duplicate elsewhere if the target already holds the correction. A positive correction filed elsewhere cannot reverse a still live local stop. One critic expects such a transfer in either direction. Preserve the more conservative local control and report the disagreement. A future protocol could issue, address and acknowledge the correction at the target, then re-evaluate the actual file. Never imply that a qualified reviewer has done that.
+
+## 21 · Conditional financing terms need their own clock
+
+A projected maturity in the issuer's schedule is an assumption. For the separate [secured note exercise](../lease/README.md) reconstruct the clause from the agreement, take the later of the two required milestones and keep term changes or unknowns unresolved. Preserve distinct cash, restricted reserves, debt outstanding, reported expense and conditional coupons. An apparent delay in principal may cost interest. It says nothing about a particular GPU or an avoided H20 charge.
+
+## 22 · Start with the records inside the institution
+
+The [official comparisons](../adjudication/README.md) challenge any claim that the next investment must be a broad intercompany network. An address column, a credit inquiry or an unacknowledged notice may already be in hand. Before buying additional signals, ask which record actually reached an accountable reviewer. Test the real cost of resolving an ambiguity.
+
+The [field contract](party-study.md) adds a separately selected internal reconciliation to the merchant export file. A different bill-to party, receiving warehouse or processor can be perfectly legitimate. Role and site bind each supplied opinion. Effective internal objections outrank clearances. An incomplete extract cannot establish that every source field was examined. The interface refuses names or addresses as substitutes for a scoped identity. The inputs assume permissioned extracts with no personal records. The application cannot detect a source that a participant omitted entirely.
+
+The independent [trial design](../roletrial/protocol.md) and the first engine snapshot are fixed separately from the earlier evaluations. Preserve merits and limitations of an equally informed worksheet. Never revise the earlier evaluation keys or count a profile that requires more inputs as automatic coverage of historical transactions.

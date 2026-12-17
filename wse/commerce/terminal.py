@@ -30,7 +30,7 @@ def brief(op, value, language="en"):
 
     x = value
     if op == "list":
-        for group, cmd in (("cases","demo"),("balances","batch"),("valuations","values"),("sequences","sequence"),("roles","roles"),("joint","joint"),("scenes","trial"),("notice","notice")):
+        for group, cmd in (("cases","demo"),("balances","batch"),("draws","draw"),("valuations","values"),("sequences","sequence"),("roles","roles"),("joint","joint"),("scenes","trial"),("notice","notice")):
             for row in value[group]:
                 yield line(f"{cmd} {row['id']}",local(row))
         return
@@ -195,6 +195,18 @@ def brief(op, value, language="en"):
         for k,option in x["options"].items():
             r=option["report"]
             yield line(k, route(r["handoff"])+"  ·  "+ids(r["blocking"]+r["open"]))
+    elif op in ("draw", "draw-review"):
+        yield tr("Illustrative loan · selected checks only","虛構貸款 · 僅覆核指定條件")
+        yield line(tr("Request","擬借金額"),dollars(x["terms"]["amountMinor"]))
+        for name,key in [(tr("Event day","當日判斷"),"original"),(tr("As known later","按所選日重查"),"reconstructed")]:
+            r = x[key]
+            yield line(name, r["knownBy"]+"  "+route(r["handoff"]))
+            yield line(tr("Price bounds","按採購價試算"),dollars(r["supportedMinor"])+" – "+dollars(r["possibleMinor"]))
+            yield line(tr("Hold / open","暫停 / 待查"),ids(r["blocking"])+" / "+ids(r["open"]))
+        for v in x["filings"]:
+            state = dict(timely="按期",late="逾期送達",due="今日到期",overdue="過期待查",pending="未到期",conflict="資料衝突")
+            yield line(v["id"],v["dueOn"]+"  "+tr(v["state"],state[v["state"]]))
+        yield local(x["limits"])
     elif op == "lease":
         from research.commerce.lease import model
         yield model.render(x,zh=zh)

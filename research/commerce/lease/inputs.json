@@ -1,0 +1,58 @@
+{
+  "issuer": "Core Scientific Finance I LLC",
+  "parent": "Core Scientific, Inc.",
+  "tenantDefined": "CoreWeave, Inc. and permitted successors and assigns",
+  "security": "7.750% senior secured notes due May 15, 2031",
+  "faceMinor": 330000000000,
+  "issuePriceBps": 9925,
+  "couponBps": 775,
+  "annualPrincipalBps": 1150,
+  "issueDate": "2026-05-06",
+  "firstPayment": "2026-11-15",
+  "maturity": "2031-05-15",
+  "minimumDays": 15,
+  "aggregateDateAssumptions": {"finalCommencement": "2029-10-31", "creditsEnd": "2029-10-31"},
+  "disclosures": [
+    {
+      "periodEnd": "2026-06-30",
+      "termId": "june",
+      "termIds": ["june", "juneDef", "juneCash", "juneFund", "juneCredit"],
+      "assumedFirstDate": "2029-11-15",
+      "securedColumnThousands": [0, 0, 0, 189750, 379500, 2730750, 3300000],
+      "restrictedReserveTenthsMillion": 3448,
+      "capexFundedTenthsMillion": 1809,
+      "ppePurchasesThousands": 954244,
+      "operatingCashDeferredChangeThousands": 98409,
+      "deferredThousands": {
+        "colocation": [553878, 181149, -58710, -24029, 652288],
+        "hostedMining": [1973, 2154, -1972, 0, 2155],
+        "total": [555851, 183303, -60682, -24029, 654443]
+      }
+    },
+    {
+      "periodEnd": "2026-09-30",
+      "termId": "september",
+      "termIds": ["september", "septemberNotes", "septemberDef", "septemberCash", "septemberFund", "septemberCredit"],
+      "assumedFirstDate": "2029-11-15",
+      "securedColumnThousands": [0, 0, 0, 189750, 379500, 2730750, 3300000],
+      "restrictedReserveTenthsMillion": 3479,
+      "capexFundedTenthsMillion": 1809,
+      "ppePurchasesThousands": 1494979,
+      "operatingCashDeferredChangeThousands": 19151,
+      "deferredThousands": {
+        "colocation": [553878, 181937, -113440, -49346, 573029],
+        "hostedMining": [1973, 541, -1972, 0, 542],
+        "total": [555851, 182478, -115412, -49346, 573571]
+      }
+    }
+  ],
+  "polaris": {
+    "buyer": "Core Scientific, Inc.",
+    "companyParent": "Top Access Enterprises Limited",
+    "closedOn": "2026-08-13",
+    "statusThrough": "2026-09-30",
+    "agreementLastDay": "2026-12-31",
+    "grossConditionalMinor": 4000000000,
+    "paymentBusinessDays": 10
+  }
+}

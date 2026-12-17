@@ -17,7 +17,7 @@ class RoleReview(TestCase):
         return r
 
     def test_different_roles(self):
-        targets = {"human-review":("order","group","future"), "hold-proposal":("alert","tenant"),
+        targets = {"human-review":("order","group","future","below"), "hold-proposal":("alert","tenant","minority","tier"),
                    "seek-evidence":("processor","address","correction","shared","new-site","expired")}
         self.assertEqual(set(role_examples.CASES),set(sum(targets.values(),())))
         for outcome,names in targets.items():

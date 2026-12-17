@@ -1,0 +1,6 @@
+('review', 'credit-file') human-review usable supported 3500000 human-review supported
+('review', 'other') human-review usable supported 3500000 human-review supported
+('private', 'credit-file') human-review usable supported 3500000 human-review supported
+('poolClaim', 'review') hold-proposal usable conflict None human-review supported
+('poolClaim', 'private') seek-evidence withheld supported None human-review supported
+('poolClaim', 'none') seek-evidence missing supported None human-review supported

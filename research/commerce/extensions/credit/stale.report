@@ -1,0 +1,12 @@
+drop before due committed
+['capital-stress'] human-review hold-proposal ['capital-stress'] 3500000
+drop after due committed
+['capital-stress'] human-review human-review [] 3500000
+keep past-due committed
+['capital-stress'] human-review human-review [] 3500000
+drop before due forecast
+['capital-stress'] human-review human-review [] 3500000
+drop after due forecast
+['capital-stress'] human-review human-review [] 3500000
+keep past-due forecast
+['capital-stress'] human-review human-review [] 3500000

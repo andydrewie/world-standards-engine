@@ -24,6 +24,7 @@ def request(data):
     op,args = body["op"],body["args"]
     wire.need(type(op) is str and len(op)<=30 and type(args) is dict and len(args)<=10,
               "invalid request")
+    wire.need("op" not in args, "unexpected operation argument")
     # Raw JSON strings are parsed again in the protocol before engine use.
     wire.clean({k:v for k,v in args.items() if k not in ("packet","before","draft","resolution","report")})
     return wire.canonical(interface.run(op,**args))
@@ -96,7 +97,7 @@ class Review(BaseHTTPRequestHandler):
 
 
 class Local(ThreadingHTTPServer):
-    """One serialized reviewer. No credential vault, no exposed cross-origin service."""
+    """Up to three concurrent requests for one workstation. No credential vault, no exposed cross-origin service."""
     allow_reuse_address = False
 
     def __init__(self,port=0):

@@ -31,6 +31,8 @@ class Archive:
             t=list
         else:
             wire.need(t in (type(None),bool,int,str),"unsupported primitive")
+            if t is int:
+                wire.need(abs(value)<=wire.MAX_INTEGER,"nonportable integer in offline edition")
             data=value
         mark=(t,data)
         k=self.by_value.get(mark)

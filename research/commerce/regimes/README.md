@@ -2,7 +2,7 @@
 
 **Decision record · 17 December 2026 · Synthetic research only**
 
-A Singapore delivery address cannot answer this question. On 19 November the US expressly added Singapore to a destination provision. The headquarters of the intended beneficiary and its ultimate parent can independently matter. Access at linked data centers can raise a third question even if the equipment never moves again. An unchanged serial number, a local reseller and a valid license for an earlier leg leave all three questions live.
+A Singapore delivery address cannot answer this question. On 19 November the US expressly added Singapore to a destination provision. The headquarters of the intended beneficiary and its ultimate parent can independently matter, including under pre-change enforcement guidance. Access at linked data centers can raise a third question even if the equipment never moves again. An unchanged serial number, a local reseller and a valid license for an earlier leg leave all three questions live.
 
 The [US analysis](us-controls.md) explains which of those questions changed and why. [Sanctions and financial integrity](financial-integrity.md) traces ownership, payments and alerts. The [jurisdiction comparison](jurisdictions.md) identifies the next checks when another country touches the chain. [Verification](verification.md) gives the commands, failures, fixes and limits.
 
@@ -59,8 +59,8 @@ A finding marked `outside` concerns one absent trigger. `supported` means the se
 
 這是一份以虛構加速器 AC-8 為例的研究紀錄。研究人員於 2026 年 12 月 17 日查閱公開資料，程式只比較 2026 年 11 月 18 日至 12 月 15 日的特定情境。所有法律詮釋仍待適任專業人士審核。系統沒有查詢實際客戶、名單或許可證，也不能核准出貨、付款或遠端存取。
 
-美國法規在 11 月 18 日仍保留全球許可要求的條文，主管機關先前已宣布不執行相關規定。若欠缺適用許可，應交由專業人員釐清。11 月 19 日新規明列新加坡。即使當地經銷商身分已核實，仍須分別查明最終收貨人、最終使用者、用途、總部及最終母公司的總部。若判斷時只能使用 11 月 18 日以前的資料，系統會保留待查狀態。
+美國法規在 11 月 18 日仍保留全球許可要求的條文，主管機關先前已宣布不執行相關規定。若欠缺適用許可，應交由專業人員釐清。美國主管機關 6 月 17 日的問答已說明涉及 D:5 或澳門總部的執法指引涵蓋 3A090.a，不能從舊條文單一段落推論免許可。11 月 19 日新規明列新加坡。即使當地經銷商身分已核實，仍須分別查明最終收貨人、最終使用者、用途、總部及最終母公司的總部。若判斷時只能使用 11 月 18 日以前的資料，系統會保留待查狀態。
 
-資料中心的特定管制須檢視單一或相互連接的設施對相關企業提供的運算資源。門檻為總 TPP **超過** 12,000,000。境外資料中心拒絕或無法提供充分查核資料時，還須處理知情推定。即使已有許可證，內部審查仍會獨立檢視這項風險。日後改變用途，也可能另須取得授權並事先告知收受人。
+資料中心的特定管制須檢視單一或相互連接的設施對相關企業提供的運算資源。門檻為總 TPP **超過** 12,000,000。境外資料中心拒絕或無法提供充分查核資料時，還須處理知情推定。即使已有許可證，內部審查仍會獨立檢視這項風險。12 月 1 日問答說明，特定既有遠端服務須在 2027 年 2 月 17 日前取得授權。新服務或硬體出貨不能據此主張九十天寬限。日後改變用途，也可能另須取得授權並事先告知收受人。
 
 美國財政部海外資產控制辦公室的受凍結者合計持股規則，與美國商務部工業暨安全局暫緩實施的關係企業規則分屬不同制度。控制權、受益所有權、持股比例與實際簽約人應分開調查。自臺灣再出口還須依《貿易法》及《戰略性高科技貨品輸出入管理辦法》查明品項、目的地、原出口國要求、許可及留存義務。任何單項結果都不能取代完整的法律、金融及海關審查。

@@ -69,6 +69,32 @@ class RegulationTests(unittest.TestCase):
                 self.assertEqual(editions[0]["asOf"], "2026-11-19")
                 self.assertEqual(editions[0]["sha256"], editions[-1]["sha256"])
 
+    def test_historical_enforcement_guard(self):
+        amendment = (FIXTURES / "amendment.json").read_bytes()
+        self.assertEqual(hashlib.sha256(amendment).hexdigest(),
+                         "49cdabbe02ded60b49359449d73f745a730b740677a177f3529107b0e5f2ad25")
+        record = json.loads(amendment)
+        for case in record["cases"]:
+            with self.subTest(case=case["patch"]):
+                f = example() | case["patch"]
+                raw = json.dumps(f, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), case["inputSHA256"])
+                result = screen(record["action"], record["knowledge"], f)
+                hq = finding(result, "ear.hq")
+                self.assertEqual(hq["status"], case["expect"])
+                self.assertEqual(result["status"], case["expectOverall"])
+                self.assertIn("bisMayFAQ", hq["sources"])
+                self.assertIn("ear7426", hq["sources"])
+                self.assertNotIn("frRemote", json.dumps(result))
+                self.assertNotIn("bisRemoteFAQ", json.dumps(result))
+        for act, known, seen in [("2026-11-30", DAY, False), (DAY, "2026-11-30", False),
+                                 ("2026-12-01", "2026-12-01", True), (DAY, DAY, True)]:
+            with self.subTest(action=act, knowledge=known):
+                report = screen(act, known, example("cloud"))
+                cloud = finding(report, "ear.cloud")
+                self.assertEqual(cloud["status"], "block")
+                self.assertEqual("bisRemoteFAQ" in cloud["sources"], seen)
+
     def test_prior_challenges(self):
         record = json.loads((FIXTURES / "challenges.json").read_text())
         for case in record["cases"]:

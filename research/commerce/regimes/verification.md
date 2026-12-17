@@ -2,7 +2,7 @@
 
 [Decision and scope](README.md) · [Source register](sources.json) · [Requirement register](interpretations.json)
 
-The 17 December 2026 study records 106 sources, 149 retrieval receipts, 24 additional XML selection fingerprints and 14 executable finding types. Four receipts cover only stated prefixes of EU texts. The five XML instruments are compared on selected provisions. These counts are inventory and test coverage. They measure neither legal completeness nor confidence in a real transaction.
+The 17 December 2026 study records 108 sources, 151 retrieval receipts, 24 additional XML selection fingerprints and 14 executable finding types. Four receipts cover only stated prefixes of EU texts. The five XML instruments are compared on selected provisions. These counts are inventory and test coverage. They measure neither legal completeness nor confidence in a real transaction.
 
 ## Local checks
 
@@ -20,17 +20,23 @@ The 35 cases and six transitions in [expectations.json](expectations.json) preda
 
 | Recorded run | Result |
 |---|---|
-| Corrected evaluator SHA-256 | `de0f380377d24589b86e2d854740b1a0405728d98bce31247ace497044ac742c` |
+| Corrected evaluator SHA-256 | `1f723a465d9f6048a367454da69c707ecd673b41acda738843a8b7674327ec43` |
 | Fixed comparisons | 41/41 matched named and overall expectations. 16 blocked, 18 open, 7 supported. No action authorized or executed. |
-| Ordered result array SHA-256 | `7ab7ad6db36d731fbe03adae9196019fd2d1b0524034d2a8ab6e22489402c02b` |
-| Unit tests | 10/10 methods passed, including the additional checks above. These overlap the 41 comparisons. |
-| Fresh official byte checks | 4/4 matched in the targeted comparison below. The denominator is those four, not all 149. |
+| Ordered result array SHA-256 | `ed55a30b9552143354b958a11e2ae93c62f0c2e728b63af70e5ef63ee8612198` |
+| Unit tests | 11/11 methods passed, including the additional checks above. These overlap the 41 comparisons. |
+| Fresh official byte checks | 4/4 matched in the targeted comparison below. The denominator is those four, not all 151. |
 
 These are synthetic conformance tests designed by the research lane. They supply no prevalence, predictive accuracy, practitioner agreement or out-of-sample estimate.
 
+## Preserve the enforcement-guidance correction
+
+The first corrected profile at a50ae2a treated the absence of 3A090.a from one earlier §744.23 paragraph as sufficient to exclude a headquarters question. [amendment.json](amendment.json) freezes six further cases, the superseded evidence and source digests, and the original 41-result array digest. The issue was discovered while comparing testimony with BIS guidance. Version 2 now checks the pre-change link separately under §742.6 and the June FAQ. If either relevant HQ is unknown without another established link, review stays open. A reviewed positive link still needs matching authority. The original six headquarters outputs were all outside. The amended results in order are open, supported, open, open, block and outside. The original 41 expected findings and summaries remain satisfied.
+
+The December FAQ adds a sixth checkpoint on 1 December with no assumption of a new XML edition that day. An earlier information cutoff cannot import that FAQ into the cloud or notice finding. The review exercises both sides of this date and confirms that even a post-FAQ assessment cannot obtain a 90-day reprieve for a new hardware proposal. During the update the crosswalk test caught the obsolete version field. The aligned version and references now pass.
+
 ## Preserve a failed result
 
-The initial candidate passed the fixed comparisons but failed additional challenges. The original outputs are unsafe for reliance. [challenges.json](challenges.json) identifies the exact inputs, prior source and full prior response digests. [initial.patch](initial.patch) reconstructs the initial code **only into a separate temporary copy** from the recorded corrected source. Never replace the active evaluator. The patch also captures changes in checkpoint selection, the EEI reminder and the date guard for sanctions. Those edits can affect result digests even where the status stays the same.
+The initial candidate passed the fixed comparisons but failed additional challenges. The original outputs are unsafe for reliance. [challenges.json](challenges.json) identifies the exact inputs, prior source and full prior response digests. [before-guidance.patch](before-guidance.patch) restores the first correction for analysis. [initial.patch](initial.patch) then reconstructs the initial candidate. Use **separate temporary copies**. Never replace the active evaluator. The patch also captures changes in checkpoint selection, the EEI reminder and the date guard for sanctions. Those edits can affect result digests even where the status stays the same.
 
 | Additional challenge on 15 December | Prior outcome | Corrected consequence |
 |---|---|---|
@@ -42,7 +48,9 @@ Run the following from the recorded corrected revision using GNU patch 2.8. The 
 
 ```sh
 tempdir=$(mktemp -d)
-patch -o "$tempdir/regulation.py" wse/commerce/regulation.py < research/commerce/regimes/initial.patch
+patch -o "$tempdir/before.py" wse/commerce/regulation.py < research/commerce/regimes/before-guidance.patch
+sha256sum "$tempdir/before.py"
+patch -o "$tempdir/regulation.py" "$tempdir/before.py" < research/commerce/regimes/initial.patch
 python3 -B research/commerce/regimes/replay.py --prior "$tempdir/regulation.py"
 ```
 
@@ -69,7 +77,7 @@ The responses measured 38,154, 33,421, 9,751 and 433,941 bytes respectively. The
 | `ear7426` | One worldwide paragraph on 18 Nov, then four selected destination and exclusion rows. The four later selections agree on 19 Nov, 20 Nov, 10 Dec and 15 Dec, despite changes to the wider section. |
 | `ear7402` | Two selected exception-limit paragraphs changed between 18 and 19 Nov and then agreed across the remaining sample. |
 | `ear772` | Two selected definitions on 18 Nov, three including aggregate TPP thereafter. |
-| `ear732` | All six selected general customer guidance steps agreed across the five checkpoints. |
+| `ear732` | All six selected general customer guidance steps agreed across the five sampled XML dates. |
 | `ear740s1` | Five selected rows for four countries agreed on 18 and 19 Nov, 10 and 15 Dec. A new 20 Nov table was not sampled. |
 
 For the unsliced `ear74424` XML the 19 November and 15 December digests match. The program chooses the most recent profile checkpoint available by both the action and the information cutoff, applying the 19 November change only once available. The study carries the selected interpretation between sampled dates. This is an explicit modeling assumption. The sample cannot establish uninterrupted legal continuity, the time of posting during a day, the actual knowledge of any actor or the state of a live party list. Review all intervening notices before operational reliance.

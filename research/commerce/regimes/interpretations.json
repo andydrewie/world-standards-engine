@@ -1,11 +1,12 @@
 {
-  "version": "wse-commerce-regimes/1",
+  "version": "wse-commerce-regimes/2",
   "scope": "Synthetic single physical action only. No authorization, certification, clearance or service.",
   "authorityRegister": "sources.json",
   "profileCheckpoints": [
     "2026-11-18",
     "2026-11-19",
     "2026-11-20",
+    "2026-12-01",
     "2026-12-10",
     "2026-12-15"
   ],
@@ -222,6 +223,7 @@
     {
       "id": "ear.rs",
       "sourceIds": [
+        "bisMayFAQ",
         "bisNotice",
         "ear7402",
         "ear7408",
@@ -270,19 +272,21 @@
     {
       "id": "ear.hq",
       "sourceIds": [
+        "bisMayFAQ",
         "ear7402",
         "ear7408",
         "ear740s1",
+        "ear7426",
         "ear74423",
         "ear7507",
         "ear7508",
         "frRemote"
       ],
-      "authority": "law-with-reviewed-trigger",
+      "authority": "law-and-enforcement-policy",
       "owner": "Trade compliance",
       "review": "pending-independent-specialist",
       "applies": "Known shipment or transfer for the modeled entity in the three selected destinations, within §744.23(a)(3)(i)(A).",
-      "interpretation": "The selected earlier paragraph omitted 3A090.a. From 19 November trigger on known end-user or ultimate-parent HQ in Macau or China in the finite HQ set. Unknown HQ is unresolved absent an independently positive link.",
+      "interpretation": "The earlier §744.23 paragraph omitted 3A090.a, but the §742.6 enforcement guidance independently requires review. For 18 November seek dated corroboration of any uncovered D:5 or Macau link. From 19 November apply the returned §744.23 trigger for known end-user or ultimate-parent HQ in Macau or China in the finite set. Unknown HQ is unresolved absent an independently positive link.",
       "exceptionsAndLimits": "The actual rule covers D:5 and Macau. The model has only one D:5 member. Multiple users, a distinct beneficiary, informed notices, other item paragraphs, fabs and different end uses need separate review.",
       "evidence": "Trace every intended beneficiary, use and ultimate parent to corroborated effective headquarters. Record the knowledge basis and any separate license.",
       "inputs": [
@@ -307,6 +311,7 @@
     {
       "id": "ear.cloud",
       "sourceIds": [
+        "bisRemoteFAQ",
         "ear7426",
         "ear74424",
         "ear7507",
@@ -320,7 +325,7 @@
       "review": "pending-independent-specialist",
       "applies": "Post-change covered hardware destined to qualifying data-center use under §744.24(a)(1).",
       "interpretation": "A reviewed access group and strictly more than 12000000 aggregate TPP at one or linked facilities trigger the license check. An unresolved Note 3 refusal or insufficiency presumptively supplies knowledge. Missing proof stays open.",
-      "exceptionsAndLimits": "No generic exception path. Claimed exclusive commercial recommender use requires separate evidence and BIS submission review. Transitional provisions, informed notices, scope of linked sites, technical computation and treatment of fractional TPP are outside.",
+      "exceptionsAndLimits": "No generic exception path. Claimed exclusive commercial recommender use requires separate evidence and BIS submission review. The December FAQ addresses certain continuing access cases only. No automated 90-day relief. Informed notices, scope of linked sites, technical computation and fractional TPP are outside.",
       "evidence": "Client diligence and resolution, covered group, linked-site inventory and allocation, exact reviewed aggregate for relevant access, use, notice history and license.",
       "inputs": [
         "action",
@@ -347,6 +352,7 @@
     {
       "id": "ear.notice",
       "sourceIds": [
+        "bisRemoteFAQ",
         "ear7426",
         "ear74310",
         "ear74411",

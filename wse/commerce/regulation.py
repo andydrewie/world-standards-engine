@@ -16,8 +16,9 @@ from typing import Any
 _START = "2026-11-18"
 _REMOTE = "2026-11-19"
 _END = "2026-12-15"
-_EDITIONS = (_START, _REMOTE, "2026-11-20", "2026-12-10", _END)
-_PROFILE = "wse-commerce-regimes/1"
+_ACCESS_FAQ = "2026-12-01"
+_EDITIONS = (_START, _REMOTE, "2026-11-20", _ACCESS_FAQ, "2026-12-10", _END)
+_PROFILE = "wse-commerce-regimes/2"
 _ROUTES = frozenset({"JP", "SG", "TW"})
 _NAMED_HQ = _ROUTES | {"US", "CN", "MO"}
 _CONCERN = frozenset({"CN", "MO"})
@@ -311,7 +312,10 @@ def screen(action: str, knowledge: str, facts: Mapping) -> dict:
     us_consignee = _any_hq((f["consigneeHQ"], f["consigneeParentHQ"]), {"US"})
     concern = _any_hq((f["userHQ"], f["parentHQ"]), _CONCERN)
     if scoped and legacy:
-        rs, hq, cloud = True, False, False
+        # The earlier §744.23(a)(3)(i)(A) omitted .a, but the worldwide
+        # §742.6 text and BIS's June guidance still require a headquarters
+        # assessment. Do not infer a negative from the old subparagraph.
+        rs, hq, cloud = True, concern, False
     elif scoped and post:
         hq = concern
         if dest != "SG" or f["reportPlan"] is False or (us_user is False and us_consignee is False):
@@ -329,19 +333,22 @@ def screen(action: str, knowledge: str, facts: Mapping) -> dict:
             elif f["kycVerified"] is True and (access is False or (tpp is not None and tpp <= 12000000)):
                 cloud = False
 
-    rs_sources = "ear7426 ear740s1" + (" frRemote ear74310" if post else " frAID bisNotice" if legacy else "")
-    rs_reason = ("The published worldwide 3A090.a provision coexisted with a BIS non-enforcement instruction."
+    rs_sources = "ear7426 ear740s1" + (" frRemote ear74310" if post else " frAID bisNotice bisMayFAQ" if legacy else "")
+    rs_reason = ("The worldwide provision, BIS non-enforcement statement and later headquarters guidance require separate review."
                  if legacy else "Review the Singapore destination and the U.S. headquarters reporting exclusion."
                  if dest == "SG" else "Check the selected regional stability destination provision.")
     if post and rs is False and dest == "SG":
         rs_reason = "The reviewed U.S. links and monthly reporting route fit Note 1. Reports fall due on the first business day of the following month."
     duty("ear.rs", rs, rs_sources, (*_ITEM_FIELDS, *_GROUP_FIELDS, "reportPlan", *_PARTY_FIELDS),
          rs_reason, old=legacy)
-    duty("ear.hq", hq, "ear74423 ear740s1" + (" frRemote" if post else ""),
-         (*_ITEM_FIELDS, "userHQ", "parentHQ"),
+    hq_sources = "ear74423 ear740s1" + (" frRemote" if post else " ear7426 bisMayFAQ" if legacy else "")
+    duty("ear.hq", hq, hq_sources, (*_ITEM_FIELDS, "userHQ", "parentHQ"),
          "Review the end-user and ultimate-parent headquarters independently of the installation site."
-         if not legacy else "The earlier selected headquarters paragraph did not include 3A090.a.")
+         if not legacy else "The earlier §744.23 paragraph omitted 3A090.a. Check §742.6 and the June BIS enforcement FAQ.",
+         old=legacy)
     cloud_sources = "ear74424 ear772 frRemote" if post else "ear7426" if legacy else ""
+    if post and profile >= _ACCESS_FAQ:
+        cloud_sources += " bisRemoteFAQ"
     cloud_reason = ("Apply the reviewed access total across one or linked data centers under §744.24."
                     if post else "No later data-center rule is applied to this earlier or unsupported view.")
     if post and f["dataCenter"] is True and f["kycVerified"] is False:

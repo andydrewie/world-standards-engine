@@ -39,6 +39,8 @@ Use the first matching row in the diagram. The [Lean function](../engine/Wse/Tre
 
 [Replay these examples](TREASURY.md) · [Original policy and arithmetic](standards/advance.md) · [Fictional inputs](../wse/treasury_examples.py)
 
+**Design proposal** · [What if you could show the order and say “Pay the affiliate”?](proposal-intake/README.md) See where you would confirm the request and why the payee would still need verification.
+
 ## 繁體中文
 
 **暫緩預付。** 截至 2026 年 12 月 16 日，模擬買方尚有 6 萬美元的預付款未結清。若 12 月 18 日再預付 5 萬美元，總額將達 11 萬美元，**超出上限 1 萬美元**。所稱保證不能抵減這筆總額。資金調度審查者須先處理超額問題，再重新送審。
@@ -75,6 +77,8 @@ Use the first matching row in the diagram. The [Lean function](../engine/Wse/Tre
 - **12 月 17 日，三種替代方案。** 分別以 16 日的檔案試算。將預付金額降至 4 萬美元，總額剛好達上限。無論採用這個金額或改回原本的 2 萬 5 千美元，都須補查收款權限的佐證。若改回由賣方收款，但維持預付 5 萬美元，仍會超出上限。
 
 [重現案例](TREASURY.md) · [原始政策與計算](standards/advance.md) · [模擬輸入](../wse/treasury_examples.py)
+
+**設計構想** · [如果能出示訂單，直接說「改付給關係企業」呢？](proposal-intake/README.zh-Hant.md) 看看在哪一步核對提案，以及為何仍須查證代收權限。
 
 ## Reproduce
 

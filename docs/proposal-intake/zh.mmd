@@ -1,0 +1,28 @@
+flowchart TB
+    accTitle: 從口述提案到結構化審查
+    accDescr: 設計構想。Astra 擬出提案並標示來源。人員先釐清重要差異，再將確認過的內容交給 WSE 審查。若條件改變，需重新核對。只有符合送審條件的案件才交由獲授權人員另行決定。
+    subgraph intake["提案輸入構想"]
+        proposal["出示文件或螢幕錄影<br/>口述想變更的事項"]
+        draft["Astra 擬出提案<br/>標示出處與待釐清之處"]
+        confirm{"你能逐項確認<br/>重要內容嗎？"}
+        clarify["釐清差異<br/>未釐清前保留草稿"]
+        proposal --> draft --> confirm
+        confirm -->|否| clarify
+        clarify -. 修正草稿 .-> confirm
+    end
+    inputs["組織目標與限額<br/>適用規定與合約<br/>有日期的佐證與風險金額"]
+    wse["WSE 審查結構化資料"]
+    review["摘要與 JSON<br/>當時的判斷、目前的下一步與負責人"]
+    revisit["找出哪些條件會改變結果<br/>比較替代方案或補充佐證"]
+    decision["在 WSE 之外<br/>由獲授權人員另行決定"]
+    confirm -->|已核對的提案| wse
+    inputs --> wse --> review
+    review --> revisit
+    revisit -. 條件或佐證有變 .-> confirm
+    review -->|僅限符合送審條件者| decision
+    classDef core fill:#103637,stroke:#09645a,color:#fffefa
+    classDef fact fill:#e2f1e9,stroke:#09645a,color:#103637
+    classDef person fill:#fff2d9,stroke:#91401e,color:#703114
+    class wse core
+    class proposal,inputs,review fact
+    class confirm,clarify,decision person

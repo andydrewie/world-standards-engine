@@ -13,10 +13,10 @@ class OneFacility(TestCase):
         cls.records={k:facility.review(v) for k,v in cls.data.items()}
 
     def test_boundaries_and_safety(self):
-        groups={"human-review":{"balanced","repriced","restored","separate"},
-                "seek-evidence":{"unknown","before","late"},
+        groups={"human-review":{"balanced","repriced","restored","separate","bank-alert"},
+                "seek-evidence":{"unknown","before","late","one-source"},
                 "hold-proposal":{"trapped","cent","overlap","cash-gap","amendment","change","dispute",
-                                 "contingent","other-claim","restrained"}}
+                                 "contingent","other-claim","restrained","misfiled","same-net"}}
         for kind,expected in groups.items():
             self.assertEqual(expected,{n for n,r in self.records.items() if r["proposedFundingHandoff"]==kind})
         for n,r in self.records.items():
@@ -55,6 +55,14 @@ class OneFacility(TestCase):
         self.assertIsNone(d["conditionalExitCashMinor"])
         self.assertEqual(c["stockStress"]["grossCashIfPerformanceRequiredMinor"],8470137)
         self.assertEqual(self.records["restored"]["conditionalExitCashMinor"],2470137)
+
+    def test_separate_desk_omissions(self):
+        for key in ("bank-alert","misfiled","same-net","one-source"):
+            v=self.records[key]
+            self.assertTrue(all(r["handoff"]=="human-review" for r in v["components"].values()), key)
+            self.assertTrue(v["jointReview"]["commonEvidence"]["issues"])
+            self.assertEqual("hold-proposal" if key=="bank-alert" else "human-review",v["independentInstrument"]["handoff"])
+        self.assertNotEqual("human-review",self.records["misfiled"]["proposedFundingHandoff"])
 
     def test_a_recalculation_is_not_a_receipt(self):
         after=deepcopy(self.data["amendment"])

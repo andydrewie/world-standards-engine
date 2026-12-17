@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 
-from . import examples, facility
+from . import components, examples, facility
 from .wire import need
 
 CASES = {
@@ -24,6 +24,10 @@ CASES = {
     "cash-gap":("A missing cost estimate and a known cash breach", "缺少成本估計，但已確定現金不足"),
     "repriced":("Reissued documents for the smaller draw", "調降金額並重新取得文件"),
     "restored":("A new review and an alternative for stock", "重新審查並評估存貨替代方案"),
+    "misfiled":("The warehouse holds a payment objection", "倉庫檔案內有收款異議"),
+    "bank-alert":("A bank alert in the shipping file", "出貨檔案內的銀行警訊"),
+    "one-source":("Both checks came from the same ledger", "兩份查核來自同一本帳"),
+    "same-net":("Same net count, different rejects", "淨數量相同，報廢數不同"),
 }
 
 
@@ -78,5 +82,28 @@ def fixture(name):
                warehouseRight="liquidation-proceeds",
                productionRight="insurance-escrow" if relation=="independent" else
                       None if relation=="unknown" else "liquidation-proceeds")
+    if name in ("misfiled","bank-alert"):
+        action,link,lane=("credit","screening","export") if name=="bank-alert" else ("po","account","inventory")
+        alert=deepcopy(examples.observation(packets[action],link))
+        alert.update(id="objection-27",issuer="separate-checker",reviewer="independent-review",
+                     source="objection-27-src",origin="dispatch-ledger",value=False)
+        packets[lane]["evidence"].append(alert)
+    if name=="one-source":
+        # A third desk has the index that ties the two purportedly separate sources together.
+        target=packets["po"]
+        reviewer=examples.observation(target,"account")
+        claimant=examples.observation(target,"account","claimant")
+        index=deepcopy(examples.observation(packets["export"],"contract"))
+        index.update(id="register-91",source="transcript",issuer="compiler",
+                     origin="recording",roots=[claimant["source"]])
+        packets["export"]["evidence"].append(index)
+        reviewer.update(source="production-call",roots=["transcript"])
+    if name=="same-net":
+        for action in ("inventory","po"):
+            packets[action]["components"]=components.sample()
+        for role in ("count","declaration"):
+            obs=packets["po"]["components"]["lots"][1][role]
+            obs["received"]+=1
+            obs["rejected"]+=1
     proof["subject"]=facility.common_basis(packets,pool,proof)
     return {"version":facility.VERSION,"packets":packets,"pool":pool,"review":proof}

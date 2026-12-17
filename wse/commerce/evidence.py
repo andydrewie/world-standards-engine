@@ -52,16 +52,53 @@ def _latest(packet, key):
     return max((e["recordedOn"] for e in rows if e["recordedOn"] <= packet["asOf"]), default="")
 
 
-def _index(packet, specs):
+def _closure_filter(records, states, specs, independent=None, claims=()):
+    """Keep a live verifier objection until its own correction is independent.
+
+    A later positive assertion can be competent in isolation yet originate
+    with the very declarant it purports to clear. Test the actual correction,
+    even when a different favorable pair is available. A visible objection
+    cannot be retired by a party reviewing its own replacement.
+    """
+    if not any(r["supersedes"] and r["role"] == "verifier" and r["value"] for r in records):
+        return set()
+    visible = [r for r,s in zip(records,states,strict=True) if s != "later" and r["access"] == "review"]
+    live = [r for r,s in zip(records,states,strict=True)
+            if s == "current" and r["access"] == "review" and not _usable_record(r,specs[r["link"]])]
+    adverse = {r["id"] for r in live if r["role"] == "verifier" and r["value"] is False}
+    if not adverse:
+        return set()
+    if independent is None:
+        lineage = _ancestry({"all": visible}, visible)["all"]
+        lookup = {r["id"]:r for r in lineage}
+
+        def independent(a,b):
+            x,y = lookup[a["id"]],lookup[b["id"]]
+            return not (x["circular"] or y["circular"]) and _separate(x,y)
+
+    protected = set()
+    for r in visible:
+        if r["value"] is not True or adverse.isdisjoint(r["supersedes"]):
+            continue
+        current = [t for t in (*live, *claims)
+                   if t["role"] == "claimant" and t["value"] and r["link"]==t["link"]
+                   and canonical(r["scope"]) == canonical(t["scope"])]
+        if not current or not all(independent(r,t) for t in current):
+            protected.add(r["id"])
+    return protected
+
+
+def _index(packet, specs, *, independent=None, claims=()):
     known, effective = packet["asOf"], packet["actionDate"]
     records = packet["evidence"]
     states = kernel.currency(records, effective, known)
     displaced = set()
+    protected = _closure_filter(records, states, specs, independent, claims)
     for rec, state in zip(records, states, strict=True):
         # Only an inspectable, competent replacement displaces the old assertion.
         # A hidden or unverified correction cannot silently clear a live adverse finding.
         # Expiry of a properly admitted replacement does not revive its predecessor.
-        if (state not in {"later", "not-effective"} and rec["validFrom"] <= effective
+        if (rec["id"] not in protected and state not in {"later", "not-effective"} and rec["validFrom"] <= effective
                 and rec["access"] == "review" and not _usable_record(rec, specs[rec["link"]])
                 and (not rec["value"] or rec["recordedOn"] >= _latest(packet, rec["link"]))):
             displaced.update(rec["supersedes"])
@@ -83,6 +120,8 @@ def _index(packet, specs):
             continue
         if rec["id"] in displaced:
             state = "superseded"
+        elif rec["id"] in protected and state == "current":
+            state = "unresolved-correction"
         if state == "current":
             expected = relationship(packet, specs[key])
             if canonical(rec["scope"]) != canonical(expected["scope"]):

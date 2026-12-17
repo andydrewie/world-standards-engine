@@ -10,7 +10,7 @@ from datetime import date
 from pathlib import Path
 from hashlib import sha256
 
-from . import economics, engine, kernel, operations, schema
+from . import economics, engine, kernel, operations, schema, reconciliation
 from .profile import LIMITS
 from .wire import MAX_BYTES, canonical, clean, day, exact, integer, need, sha, token
 
@@ -365,13 +365,15 @@ def review(bundle, *, details=False):
     mandate=_mandate(bundle,reports,allocation)
     sale,pool_status=_sale_and_pool(bundle,bank,opinion)
     cross=_reconcile(packets,bundle["pool"],bundle["review"] if status!="withheld" else None)
+    shared=reconciliation.assess({key:_visible(doc) for key,doc in packets.items()})
+    cross["commonEvidence"]=shared
     if cross["assetState"]!="supported" or pool_status!="supported":
         # Preserve the arithmetic counterfactual without claiming a currently
         # supported asset ceiling on the incomplete or competing proceeds.
         allocation["ignoringClaimConflict"]={k:allocation[k] for k in ("maximum","otherAfterWarehouse")}
         allocation["maximum"]=allocation["otherAfterWarehouse"]=None
     tests={
-        "shared-claims":cross["assetState"],
+        "shared-claims":cross["assetState"], "common-evidence":shared["funding"],
         **{"policy-"+k:cross["direction"][k] for k in ("export",*LINES)},
         "sale-status":sale, "shared-priority":pool_status, "aggregate-mandate":mandate,
         "shipment":_outcome(exporter), "warehouse":_outcome(reports["inventory"]),
@@ -386,6 +388,13 @@ def review(bundle, *, details=False):
          "unexpected authority")
     ready=handoff=="human-review"
     bank_conflict=cross["direction"]["credit"] in ("block","conflict")
+    bank_objection=shared["bank"]=="conflict"
+    bank_gap=shared["bank"]=="open"
+    bank_state=bank["handoff"]
+    if bank_conflict or bank_objection:
+        bank_state="hold-proposal"
+    elif bank_gap and bank_state=="human-review":
+        bank_state="seek-evidence"
     schedule=bank["calculations"]["bank"]
     response=schedule["responseDeadline"]
     days=None if response is None else (date.fromisoformat(response)-date.fromisoformat(bank["asOf"])).days
@@ -401,11 +410,13 @@ def review(bundle, *, details=False):
              order=bank["proposal"]["order"],lot=bank["proposal"]["lot"],facility=bank["proposal"]["facility"],
              reviewState=status, tests=tests, numericalInputs=numbers, allocation=allocation, jointReview=cross,
              proposedFundingHandoff=handoff, readyForIndependentDecision=ready,
-             independentInstrument=dict(handoff="hold-proposal" if bank_conflict else bank["handoff"],responseDeadline=response,daysRemaining=days,
+             independentInstrument=dict(handoff=bank_state,responseDeadline=response,daysRemaining=days,
                                         preserveExamination=True,honorDetermination=None,
                                         remainingMinor=schedule["remainingMinor"],saleDisputed=schedule["saleDisputed"],
-                                        independentStop=bank["blocking"]+(["policy-credit"] if bank_conflict else []),open=bank["open"],
-                                        urgent=days is None or days<=0 or bank_conflict or bool(bank["blocking"]) or
+                                        independentStop=bank["blocking"]+(["policy-credit"] if bank_conflict else [])
+                                            +(["common-evidence"] if bank_objection else []),
+                                        open=bank["open"]+(["common-evidence"] if bank_gap else []),
+                                        urgent=days is None or days<=0 or bank_conflict or bank_objection or bool(bank["blocking"]) or
                                         (response is not None and response<bank["actionDate"])),
              stockStress=stock,reviewedExitRight=available,conditionalExitCashMinor=exit_cash,
              bankAndBorrowerAreSeparate=True,
@@ -416,7 +427,9 @@ def review(bundle, *, details=False):
                      "The exporter and the financier have separate cash flows. Recoveries require lawful evidence.",
                      "The reviewer must establish scope, priority, permission and completeness."],
              permissions=gates,inputSha256=sha(bundle),
-             implementationSha256=sha256(Path(__file__).read_bytes()).hexdigest())
+             implementationSha256=sha({"facility":sha256(Path(__file__).read_bytes()).hexdigest(),
+                                       "reconciliation":sha256(Path(reconciliation.__file__).read_bytes()).hexdigest(),
+                                       "commerce":sha(engine.source_manifest())}))
     if details:
         rec["reports"]=reports
     rec["digest"]=sha(rec)

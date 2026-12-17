@@ -73,7 +73,7 @@ class Challenge(unittest.TestCase):
             self.assertEqual("hold-proposal" if mode in ("own","copy") else "human-review",handoff,mode)
 
     def test_loan_to_bank_to_warehouse(self):
-        for pattern in ("separate","ancestor","descendant","withdrawn","future","hidden","cycle","second","reverse"):
+        for pattern in ("separate","ancestor","descendant","withdrawn","future","hidden","cycle","second","independent-second","reverse"):
             with self.subTest(pattern=pattern):
                 b=sample()
                 a=b["packets"]["inventory"]
@@ -102,10 +102,15 @@ class Challenge(unittest.TestCase):
                     parent["roots"]=[bridge["id"]]
                 if pattern=="second":
                     a["evidence"].append({**adverse(a,"account","other"),"value":True})
+                if pattern=="independent-second":
+                    v["source"]="inventory-only"
+                    a["evidence"].append({**adverse(a,"account","fresh"),"roots":["another-check"],"value":True})
                 if pattern=="reverse":
                     for packet in b["packets"].values():
                         packet["evidence"].reverse()
-                gap=pattern in ("ancestor","withdrawn","cycle","reverse")
+                # The original second copy both inherits the same parent AND leaves
+                # the PO relying on that source. The independent control splits both.
+                gap=pattern in ("ancestor","withdrawn","cycle","second","reverse")
                 self.assess(b,"seek-evidence" if gap else "human-review")
 
     def test_an_incompatible_record_cannot_be_offset(self):

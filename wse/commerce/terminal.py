@@ -64,6 +64,9 @@ def brief(op, value, language="en"):
         yield line(tr("Numeric ceiling","數值上限"),dollars(f.get("maximum")))
         yield line(tr("Stops","停止原因"),ids(k for k,v in x["tests"].items() if v in ("block","conflict")))
         yield line(tr("Open","待查"),ids(k for k,v in x["tests"].items() if v=="open"))
+        for item in x["jointReview"]["commonEvidence"]["issues"]:
+            yield line(tr("Record to reconcile","待核對紀錄"),item["filedWith"]+" → "+item["target"]+
+                       " · "+item["issue"]+" · "+ids(item["records"]))
         bank = x["independentInstrument"]
         yield line(tr("Bank review","另行審單"),str(bank.get("responseDeadline") or "—")+"  ·  "+route(bank["handoff"]))
     elif op == "history":

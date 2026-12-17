@@ -1,4 +1,5 @@
 const financeTests=k=>({
+ "common-evidence":tr("Reconcile across files","跨檔核對"),
  "aggregate-mandate":tr("Combined mandate","合併授權限額"),"crosswalk":tr("Rights across files","跨案權利"),
  "credit-reserve":tr("Reserve for the credit","信用狀準備額"),"policy-export":tr("Shipment mandate","交貨政策"),
  "policy-inventory":tr("Warehouse mandate","倉庫融資政策"),"policy-po":tr("Order mandate","訂單融資政策"),
@@ -15,6 +16,22 @@ function reviewBank(b){
  <div class="small">${tr("Amount remaining on the instrument","承諾剩餘金額")} · ${money(b.remainingMinor)}</div>
  ${b.urgent?paragraph(tr("Urgent specialist intervention required.","須立即請專業人員介入。")):""}
  ${b.independentStop.length?paragraph(listText(b.independentStop)):""}</section>`;
+}
+function linkedConflicts(record,labels){
+ const issues=record.jointReview.commonEvidence.issues;
+ if(!issues.length)return "";
+ const explanation={
+  "completion-day":tr("The files give incompatible completion dates for one finished batch. Confirm the production log.","同一完工批次有不同完工日。請核對生產日誌。"),
+  "stock-line":tr("Compare gross receipts, rejects and allocations line by line. The same available balance can hide a changed count.","逐筆比對收料、報廢及已分配量。可用餘額相同，原始數量仍可能不同。"),
+ };
+ const filedWith={inventory:tr("Warehouse file","倉庫檔案"),po:tr("Production file","生產檔案"),credit:tr("Bank file","銀行檔案"),export:tr("Shipping file","出貨檔案")};
+ return `<div class="paper flow"><h3>${tr("What the separate files miss","合併查核發現")}</h3>
+ ${issues.map(i=>`<div class="record"><b>${e(filedWith[i.filedWith])} → ${e(labels[i.target]||tr("Funding","融資"))}</b>
+ ${paragraph(explanation[i.issue]||(i.rule==="objection"?
+    tr("A current objection concerns this exact action. Resolve it with the responsible reviewer. An unrelated positive report cannot clear it.","現行異議對應本次行動。須由負責人處理，不能以無關的有利報告解除。"):
+    tr("The apparent confirmation depends on an existing source. Obtain a separate check.","表面上獨立的查核依賴既有來源。請另行查證。")))}
+ <div class="small">${code(i.issue)} · ${e(listText(i.records))}</div></div>`).join("")}
+ </div>`;
 }
 async function financing(){
  const n=state.joint;
@@ -41,7 +58,8 @@ async function financing(){
  const ask=`<div class="picker">${select("joint",tr("Linked scenario","關聯情境"),options(catalog.joint))}
  <div class="tools">${shortcuts("joint",[["balanced",tr("At limit","上限")],["overlap",tr("Double use","重複使用")],
  ["change",tr("Rule change","規定改變")],["amendment",tr("License arrives","取得許可")],
- ["repriced",tr("Reduce the draw","降低動用額")],["restored",tr("Exit right","退出權")]])}</div></div>`;
+ ["repriced",tr("Reduce the draw","降低動用額")],["restored",tr("Exit right","退出權")],["bank-alert",tr("Bank alert","銀行警訊")],
+ ["same-net",tr("Count conflict","數量衝突")],["misfiled",tr("Misfiled objection","放錯檔案的異議")],["one-source",tr("Copied check","重複查核")]])}</div></div>`;
  const stress=data.stockStress;
  return head(tr("Four linked requests · Fictional file","四筆關聯申請｜虛構案件"),tr("Can both loans draw on the same cash?","兩筆融資可以動用同一筆資金嗎？"),
  tr("The warehouse and production teams can each pass a single-file review. Together they may exceed one cash reserve or rely on the same proceeds.","倉庫與生產融資單獨覆核都可能符合條件。合併後可能超過同一筆現金限額，或依賴同一筆回收款。"))+ask+
@@ -49,6 +67,7 @@ async function financing(){
  ((user.finance||user.financeDirty)?btn("resetJoint",tr("Restore example","恢復範例"),"textlink"):"")+
  `<div id="facility-result" class="aside reverse" ${user.financeDirty?"hidden":""}><div class="stack">
  ${outcome(data.proposedFundingHandoff,(user.finance?tr("Custom file","自訂檔案"):gloss("joint",catalog.joint))+" · "+data.asOf,reason)}
+ ${linkedConflicts(data,labels)}
  <div class="paper flow"><h3>${tr("The combined request","合併申請")}</h3>
  <div class="metrics">${metric(tr("Warehouse","倉庫"),money(facts.warehouse))}
  ${metric(tr("Production","生產"),money(facts.production))}${metric(tr("Total requested","申請總額"),money(r.total))}</div>

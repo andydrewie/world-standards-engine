@@ -9,7 +9,7 @@ from __future__ import annotations
 from copy import deepcopy
 
 from . import (desk, engine, ecosystem, epcis, facility, facility_examples, history, intake,
-               library, notice, parties, requirements, role_examples, scenarios, schema)
+               library, history_review, notice, parties, requirements, role_examples, scenarios, schema)
 from .wire import decode, need, exact, token
 
 SCHEMAS = {"request": schema.REQUEST, "result": schema.RESULT, "change": schema.CHANGE}
@@ -34,6 +34,7 @@ def calendar():
 
 def catalog():
     return dict(version=ENCODING, cases=list(library.CATALOG.values()),
+                sequences=[dict(id=k,en=en,zh=zh) for k,(en,zh) in history_review.CHOICES.items()],
                 lease=dict(asOf=LEASE_WINDOWS, dates=LEASE_DATES, exceptions=LEASE_EXCEPTIONS),
                 **{key: [dict(id=k, en=en, zh=zh) for k,(en,zh) in values.items()]
                    for key,values in CHOICES.items()},
@@ -131,7 +132,7 @@ def run(op, **params):
     if op == "registry":
         return requirements.registry()
     if op in ("sequence-example","sequence-register","sequence","reconcile"):
-        from . import history_review, wire
+        from . import wire
         if op == "reconcile":
             return history_review.assess(decode(v["packet"]), decode(v["register"]))
         items = history_review.fixture(v["name"])

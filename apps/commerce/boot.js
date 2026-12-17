@@ -20,6 +20,7 @@ function selectValue(key,v){
  if(key==="party"||key==="lane"||key==="status"||key==="day")state.edgeCap=12;
  if(key==="timeline")state.recordCap=10;
  if(key==="role")resetRoles();
+ if(key==="sequence")user.holder=null;
  if(key==="joint")resetJoint();
  if(key==="scene")state.simDate=catalog.scenes.find(f=>f.id===v).focus;
  if(key==="fileTab"&&v==="draft")user.draft=null;
@@ -100,7 +101,7 @@ function clearDraftResult(){
 }
 document.addEventListener("input",evt=>{
  const node=evt.target;
- if(node.matches("#edit-form input,#raw,#earlier,#texts,#roleJson,#jointJson,#confirmation input,#confirmation textarea")){
+ if(node.matches("#edit-form input,#raw,#earlier,#texts,#roleJson,#sequenceJson,#registerJson,#jointJson,#confirmation input,#confirmation textarea")){
     // An edit in progress invalidates any still outstanding form response.
     if(document.body.classList.contains("busy")){generation++;busy(false);}
  }
@@ -110,6 +111,11 @@ document.addEventListener("input",evt=>{
  if(node.id==="raw"){user.raw=node.value;clearDraftResult();}
  if(node.id==="earlier"){user.prior=node.value;clearDraftResult();}
  if(node.id==="texts"){user.texts=node.value.split("\n");user.draft=null;$("#draft-area").replaceChildren();}
+ if(node.id==="sequenceJson"||node.id==="registerJson"){
+   user.holder={packet:$("#sequenceJson").value, register:$("#registerJson").value, dirty:true};
+   $("#sequence-result").hidden=true;
+   $("#sequence-state").textContent=tr("Edited. Check the register to review this submission.","內容已修改。請重新比對登錄簿。");
+ }
  if(node.id==="roleJson"){
    user.roleText=node.value;user.roleDirty=true;
    $("#role-state").textContent=tr("Unsubmitted. The earlier result is stale.","變更尚未送出。先前結果已過時。");
@@ -196,6 +202,13 @@ document.addEventListener("submit",async evt=>{
  const submit=form.querySelector("button[type=submit],button:not([type])"); if(submit)submit.disabled=true;
  try{
    const name=state.case;
+   if(form.id==="sequence-form"){
+     const packet=$("#sequenceJson").value, register=$("#registerJson").value;
+     const result=await api("reconcile",{packet,register});
+     if(g!==generation)return;
+     user.holder={packet,register,result,dirty:false};
+     return render("#sequence-result");
+   }
    if(form.id==="role-form"){
      const raw=$("#roleJson").value;
      const result=await api("role-review",{packet:raw});

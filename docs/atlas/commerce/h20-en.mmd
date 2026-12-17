@@ -1,19 +1,22 @@
 flowchart TB
-    accTitle: When could H20 risk be tested?
-    %% title: When could H20<br/>risk be tested?
-    accDescr: In 2025, a public request for H20 controls preceded NVIDIA’s reported licensing notice by 69 days. On 15 April NVIDIA estimated up to about $5.5 billion of charges. On 28 May it reported a $4,538 million Q1 charge. Any savings from earlier review remain unknown.
-    %% topic: NVIDIA H20 · 2025
-    %% lag: 6 days
-    %% question: Could supply be redirected?
-    prompt["30 Jan<br/>Public call to consider<br/>H20 controls."]
-    window["69<br/>days to test<br/>exposure"]
+    accTitle: H20 before and after the notice
+    %% title: H20 before and<br/>after the notice
+    accDescr: A CSIS analyst discussed a possible ban on H20 exports to China in December 2024. The 69 days run from the 30 January 2025 publication of a House request to the 9 April notice NVIDIA reported on 15 April. The early estimate was up to about $5.5 billion. On 28 May NVIDIA reported a $4,538 million Q1 charge. Any savings remain unknown.
+    %% topic: NVIDIA H20 · 2024–25
+    %% question: Could orders still change?
+    analyst["12 Dec 2024<br/>CSIS analyst weighs risk of<br/>a ban on H20 sales to China."]
+    prompt["30 Jan 2025<br/>House panel posts a call<br/>to consider H20 controls."]
+    window["69<br/>days from<br/>House post<br/>to notice"]
     notice["9 Apr<br/>U.S. tells NVIDIA some<br/>H20 exports need a license."]
+    lag["6 days"]
     filing["15 Apr<br/>Public estimate<br/>Up to about<br/>$5.5bn"]
     charge["28 May<br/>FY2026 Q1<br/>Reported charge<br/>$4,538m"]
     action["Check commitments early.<br/>Savings from earlier review<br/>remain unknown."]
+    analyst --- prompt
     prompt --> window
     window --> notice
-    notice -->|6 days| filing
+    notice --> lag
+    lag --> filing
     filing --> charge
     prompt -.-> action
     charge --- action

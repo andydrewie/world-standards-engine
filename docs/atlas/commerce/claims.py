@@ -6,7 +6,7 @@ import unittest
 from xml.etree import ElementTree as ET
 
 from wse import freight
-from wse.commerce import economics, evidence, examples, obligations, operations, privacy, regulation, scenarios
+from wse.commerce import economics, evidence, examples, obligations, operations, option, privacy, regulation, scenarios
 
 from .catalog import CODES, Graph, HERE, PLATES, ROOT
 
@@ -173,6 +173,8 @@ class CommercePlates(unittest.TestCase):
         self.visit("reconsider", "11,820–11,988", "12,020–12,080", "1,000", 999, 799, 800, "80%", "FAB-1")
 
     def test_h20(self):
+        precursor = next(x for x in record("nv-findings/ecosystem.json") if x["id"] == "FD-011")
+        self.assertEqual((precursor["source"], precursor["known"]), ("PR-ALLEN", "2024-12-12"))
         links = {x["id"]: x for x in record("nv-controls/ecosystem.json")}
         events = {x["id"]: x for x in record("nvidia/timeline.json")["events"]}
         notice = events["h20-notice"]
@@ -181,18 +183,26 @@ class CommercePlates(unittest.TestCase):
         self.assertEqual(notice["publicOn"], estimate["publicOn"])
         days = list(map(date.fromisoformat, [links["CT-037"]["known"], notice["eventDate"],
                                             estimate["publicOn"], charge["publicOn"]]))
+        self.assertEqual((days[0] - date.fromisoformat(precursor["known"])).days, 49)
         self.assertEqual([(d - days[0]).days for d in days], [0, 69, 75, 118])
         for e, key, value, precision in [(estimate, "h20Indication", "5500", "up-to-approximately"),
                                          (charge, "q1Charge", "4538", "reported")]:
             figure = next(f for f in e["figures"] if f["id"] == key)
             self.assertEqual((figure["value"], figure["precision"], figure["unit"]), (value, precision, "USDm"))
         for g in atlas_graphs("h20"):
+            self.assertEqual(g.nodes["analyst"][0], "2024 年 12 月 12 日" if g.lang else "12 Dec 2024")
+            self.assertEqual(g.nodes["window"][0], "69")
+            self.assertIn("prompt --> window", g.edges)
+            self.assertIn("window --> notice", g.edges)
+            self.assertEqual(g.nodes["lag"][0], "6 天" if g.lang else "6 days")
             for k, d in zip(("prompt", "notice", "filing", "charge"), days, strict=True):
                 label = f"{d.month} 月 {d.day} 日" if g.lang else f"{d.day} " + {1:"Jan", 4:"Apr", 5:"May"}[d.month]
+                if k == "prompt":
+                    label = f"{d.year} 年 {label}" if g.lang else f"{label} {d.year}"
                 self.assertEqual(g.nodes[k][0], label)
             self.assertEqual(g.nodes["filing"][-1], "55 億美元" if g.lang else "$5.5bn")
             self.assertEqual(g.nodes["charge"][-1], "45.38 億美元" if g.lang else "$4,538m")
-        self.visit("h20", 2025, "H20", 69, 6, "NVIDIA")
+        self.visit("h20", 2024, 2025, "CSIS", "H20", 69, 6, "NVIDIA")
 
     def test_compute(self):
         technical = next(x for x in record("nv-controls/ecosystem.json") if x["id"] == "CT-015")
@@ -213,6 +223,14 @@ class CommercePlates(unittest.TestCase):
         self.assertEqual(daily["matchedCells"], 4152)
         model = scenarios.synthetic("receipt")
         self.assertEqual(model["case"]["optionThrough"], "2025-06-08")
+        adverse = next(x for x in model["entries"] if x["id"] == "adverse")
+        self.assertEqual({r["channel"]: (r["arrived"], r["available"])
+                          for r in adverse["grants"] if r["reader"] == "exporter"}, {
+            "network": ("2025-06-04", "2025-06-04"), "shared": ("2025-06-04", "2025-06-07"),
+            "local": ("2025-06-09", "2025-06-09")})
+        rows = option.summary("receipt", model["case"]["optionThrough"], baseline="C", candidate="D")
+        self.assertEqual([(r["reviewDays"], r["baselineTimely"], r["candidateTimely"])
+                          for r in rows["matchedLagSensitivity"]], [(d, d <= 1, d <= 4) for d in range(6)])
         receipt = daily["scenes"]["receipt"]["exporter"]
         equal = daily["scenes"]["equal"]["exporter"]
         for condition, day in (("D",4), ("C",7), ("A",9)):
@@ -221,8 +239,18 @@ class CommercePlates(unittest.TestCase):
             self.assertEqual(equal[condition]["first"]["hold-proposal"], "2025-06-04")
         self.assertEqual(receipt["B"]["decision"], "seek-evidence")
         for g in atlas_graphs("receipt"):
+            self.assertEqual(g.nodes["arrived"][1], g.nodes["network"][-2])
             for key, day in (("network",4), ("shared",7), ("deadline",8), ("local",9)):
                 self.assertIn(f"6 月 {day} 日" if g.lang else f"{day} Jun", g.nodes[key])
+            bands = [("0 至 1 天", "C 與 D"), ("2 至 4 天", "僅 D"), ("5 天", "都來不及")] if g.lang else [
+                ("0–1 days", "C and D"), ("2–4 days", "D only"), ("5 days", "Neither")]
+            for key, pair in zip(("quick", "middle", "slow"), bands, strict=True):
+                self.assertEqual(tuple(g.nodes[key]), pair)
+            for suffix in ("", "-small"):
+                svg = ET.parse(HERE / f"{g.slug}{suffix}.svg")
+                labels = [t.text for t in svg.findall(".//{http://www.w3.org/2000/svg}text")]
+                for period, result in bands:
+                    self.assertEqual(labels[labels.index(period)+1], result)
         self.visit("receipt", 2025, "WSE", 4, 7, 8, 9)
 
 

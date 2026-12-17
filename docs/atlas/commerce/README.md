@@ -19,7 +19,7 @@ The transaction cases are fictional. Some reuse a lot or invoice to compare sepa
 
 **Disclosure, capital and corrections** · [Can two replies reveal inventory?](#disclosure) · [Can we advance $40,000?](#exposure) · [Could this line make 800 units?](#reconsider)
 
-**NVIDIA and a separate timing test** · [When could H20 risk be tested?](#h20) · [Who benefits from this GPU?](#compute) · [What did three extra days buy?](#receipt) · [Who does what around NVIDIA?](#ecosystem)
+**NVIDIA and a separate timing test** · [H20 before and after the notice](#h20) · [Who benefits from this GPU?](#compute) · [When do three days matter?](#receipt) · [Who does what around NVIDIA?](#ecosystem)
 
 <a name="roles"></a>
 
@@ -176,20 +176,20 @@ The 14 December correction replaces a withdrawn reading and includes a fresh rev
 
 <a name="h20"></a>
 
-## 10 · When could H20 risk be tested?
+## 10 · H20 before and after the notice
 
-**Historical** · In 2025, a public request for H20 controls preceded NVIDIA’s reported licensing notice by 69 days. On 15 April NVIDIA estimated up to about $5.5 billion of charges. On 28 May it reported a $4,538 million Q1 charge. Any savings from earlier review remain unknown.
+**Historical** · A CSIS analyst discussed a possible ban on H20 exports to China in December 2024. The 69 days run from the 30 January 2025 publication of a House request to the 9 April notice NVIDIA reported on 15 April. The early estimate was up to about $5.5 billion. On 28 May NVIDIA reported a $4,538 million Q1 charge. Any savings remain unknown.
 
 <picture>
   <source media="(max-width: 760px)" srcset="h20-en-small.svg">
-  <img width="100%" src="h20-en.svg" alt="In 2025, a public request for H20 controls preceded NVIDIA’s reported licensing notice by 69 days. On 15 April NVIDIA estimated up to about $5.5 billion of charges. On 28 May it reported a $4,538 million Q1 charge. Any savings from earlier review remain unknown.">
+  <img width="100%" src="h20-en.svg" alt="A CSIS analyst discussed a possible ban on H20 exports to China in December 2024. The 69 days run from the 30 January 2025 publication of a House request to the 9 April notice NVIDIA reported on 15 April. The early estimate was up to about $5.5 billion. On 28 May NVIDIA reported a $4,538 million Q1 charge. Any savings remain unknown.">
 </picture>
 
-On 30 January a House committee published a letter from two of its leaders asking the National Security Advisor to consider H20 controls (CT-037). The request changed no law. The 15 April filing dates NVIDIA’s notice to 9 April and the indefinite-duration update to 14 April (B25). The requirement covered specified items and destinations, including a headquarters or ultimate-parent test. The Q1 reconciliation gives the later charge (C126). Dollars are U.S. dollars. The 69 days measure time between events. Contract deadlines, usable alternatives and any benefit from earlier review remain unknown.
+The 12 December 2024 CSIS report (FD-011) documents an earlier debate. Its date identifies the PDF edition. First public access and actual readership are uncertain. On 30 January 2025 a House committee published its leaders’ 29 January letter asking the National Security Advisor to consider H20 controls (CT-037). The request changed no law. The 15 April filing dates NVIDIA’s notice to 9 April and the indefinite-duration update to 14 April (B25). The requirement covered specified items and destinations, including a headquarters or ultimate-parent test. The Q1 reconciliation gives the later charge (C126). Dollars are U.S. dollars. The 69 days measure the interval from House publication to company notice. Contract deadlines, usable alternatives and any benefit from earlier review remain unknown.
 
 [Mermaid](h20-en.mmd) · [Mobile SVG](h20-en-small.svg) · [Wide SVG](h20-en.svg)
 
-**Basis** · [Dated controls evidence](../../../research/commerce/nv-controls/ecosystem.json) · [Amounts and dates](../../../research/commerce/nvidia/timeline.json) · [Financial chronology](../../../research/commerce/nvidia/README.md)
+**Basis** · [Earlier discussion](../../../research/commerce/precursor/README.md) · [Analyst record](../../../research/commerce/nv-findings/ecosystem.json) · [Dated controls evidence](../../../research/commerce/nv-controls/ecosystem.json) · [Amounts and dates](../../../research/commerce/nvidia/timeline.json) · [Financial chronology](../../../research/commerce/nvidia/README.md)
 
 <a name="compute"></a>
 
@@ -210,20 +210,20 @@ The table describes NVIDIA’s 14 August revision (CT-015). An unlisted feature 
 
 <a name="receipt"></a>
 
-## 12 · What did three extra days buy?
+## 12 · When do three days matter?
 
-**Experimental** · In a fictional June 2025 order, the network reveals a recipient conflict on 4 June and bilateral access on 7 June. Both precede the 8 June deadline to request an amendment. The local file arrives on 9 June. The worksheet and WSE agree on identical inputs.
+**Experimental** · In a fictional June 2025 order, C and D receive the record on 4 June. D can use it that day and C on 7 June. With the same response time, both can ask by 8 June at 0–1 days, only D at 2–4 days and neither at 5 days. A change requires consent. WSE and the worksheet agree on identical inputs.
 
 <picture>
   <source media="(max-width: 760px)" srcset="receipt-en-small.svg">
-  <img width="100%" src="receipt-en.svg" alt="In a fictional June 2025 order, the network reveals a recipient conflict on 4 June and bilateral access on 7 June. Both precede the 8 June deadline to request an amendment. The local file arrives on 9 June. The worksheet and WSE agree on identical inputs.">
+  <img width="100%" src="receipt-en.svg" alt="In a fictional June 2025 order, C and D receive the record on 4 June. D can use it that day and C on 7 June. With the same response time, both can ask by 8 June at 0–1 days, only D at 2–4 days and neither at 5 days. A change requires consent. WSE and the worksheet agree on identical inputs.">
 </picture>
 
-In the receipt test, each of three private channels makes the same disputed record available to the exporter on a different date. Earlier access advances the recommendation. If the local file also arrives on 4 June, the timing difference disappears. Across the wider experiment, the worksheet and WSE agreed on all 4,152 matched views using the same admission filter. A recommendation cannot amend the contract.
+The exporter receives the disputed record on 4 June in both C and D. The bilateral grant in C takes effect on 7 June. D adds network permission from 4 June. Add the same number of calendar days to each permitted date to find who can request an amendment through 8 June inclusive. At 0–1 days both can ask, at 2–4 only D can and at 5 neither can. An amendment still requires consent. If the local file A is also usable on 4 June, the lead disappears. With a common admission filter, the worksheet and WSE agreed on all 4,152 matched views across the wider experiment.
 
 [Mermaid](receipt-en.mmd) · [Mobile SVG](receipt-en-small.svg) · [Wide SVG](receipt-en.svg)
 
-**Basis** · [Experiment](../../../research/commerce/experiments/README.md) · [Daily decisions](../../../research/commerce/experiments/observations.json) · [scenarios.py](../../../wse/commerce/scenarios.py)
+**Basis** · [Response times](../../../research/commerce/option/README.md) · [Experiment](../../../research/commerce/experiments/README.md) · [Daily decisions](../../../research/commerce/experiments/observations.json) · [scenarios.py](../../../wse/commerce/scenarios.py) · [option.py](../../../wse/commerce/option.py)
 
 <a name="ecosystem"></a>
 

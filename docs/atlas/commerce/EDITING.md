@@ -36,12 +36,14 @@ The [browser test](verify.py) uses the index picture markup with 33 CSS pixels o
 | --- | --- |
 | Case replay | 13 of 13 plates including 12 example checks and one map checked against 13 dated rows |
 | Editable graphs | 26 of 26 Mermaid renders with equal node and link counts across languages |
-| SVG text | 52 drawings, 1,543 labels per font stack. Primary Liberation Sans and Serif, alternate DejaVu Sans and Serif. Both used Noto CJK for Traditional Chinese. Lowest sampled contrast 5.56 to 1. |
+| SVG text | 52 drawings, 1,595 labels per font stack. Primary Liberation Sans and Serif, alternate DejaVu Sans and Serif. Both used Noto CJK for Traditional Chinese. Lowest sampled contrast 5.56 to 1. |
 | Picture selection | 104 of 104 at 320, 390, 768 and 1,440 CSS px. Smallest type 13.06 CSS px at a content width of 254. |
-| A4 portrait | 26 pages. All 779 label strings present. Smallest text span 12.37 pt. |
-| A4 landscape | 26 pages. All 764 label strings present. Smallest text span 13.11 pt. |
+| A4 portrait | 26 pages. All 807 label strings present. Smallest text span 12.37 pt. |
+| A4 landscape | 26 pages. All 788 label strings present. Smallest text span 12.49 pt. |
 
 In an early fallback-font pass, 16 of 36 drawings had a margin or text-box warning. In the later set of 12 drawings, two mobile diagrams also needed shorter English labels or adjusted column positions. Shorter wording and wider gaps resolved the warnings. Mermaid initially used HTML for link labels even with the global HTML option disabled. The test now also disables HTML in the flowchart settings. This setting affects the offline source test only.
+
+The timing checks distinguish the earlier CSIS analysis from the House publication that starts the 69-day interval. They also compare the exporter’s delivery and permission dates and replay six common response times against the amendment deadline.
 
 The map uses ten role examples and three observations about one credit agreement. [relationships.py](relationships.py) checks party names, dates, source IDs, declared overlap, diagram branches and labels. Keep the facility separate and the role links undirected. A dated corporate statement cannot satisfy an order-level check.
 
@@ -58,8 +60,10 @@ Local check environment included Python 3.12, Playwright 1.62.0, Chromium 156.0.
 
 產圖與比對位元組只用 Python 標準函式庫。重現案例需要專案本機的交易判定核心。瀏覽器測試使用 Playwright、Chromium、英文字型與繁體中文字型。將 `MERMAID` 設為可信任的本機程式檔路徑。若需指定瀏覽器，設定 `WSE_CHROMIUM_BIN`。另做列印檢查時，將 `PROOFS` 設為專案外的暫存目錄，再以 PyMuPDF 核對兩份 PDF。
 
-本次本機驗證涵蓋 13 項圖解、26 份 Mermaid、52 張 SVG。初測替代字型時，原有 36 張圖有 16 張出現邊界或文字框重疊警示，後來新增的 12 張圖也有兩張英文手機版需要調整。縮短文字、調整間距後，兩套字型各通過 1,543 個文字標示的檢查。Mermaid 最初以 HTML 繪製連線標示，加上流程圖專用設定後改用 SVG 文字。
+本次本機驗證涵蓋 13 項圖解、26 份 Mermaid、52 張 SVG。初測替代字型時，原有 36 張圖有 16 張出現邊界或文字框重疊警示，後來新增的 12 張圖也有兩張英文手機版需要調整。縮短文字、調整間距後，兩套字型各通過 1,595 個文字標示的檢查。Mermaid 最初以 HTML 繪製連線標示，加上流程圖專用設定後改用 SVG 文字。
+
+時間軸的檢查分開核對較早的 CSIS 分析和眾院公布信函的日期，69 天由後者起算。程式也核對出口商收到紀錄及獲准使用的日期，逐一重現六種回應天數，查明能否趕上改約申請期限。
 
 生態系圖包含十個角色範例，以及同一份融資協議的三項紀錄。程式核對當事人、日期、來源代號、紀錄重疊關係、圖中分支及文字。公司角色分支不標方向，融資協議另列。即使公司公告有明確日期，仍不能代替特定訂單查核。
 
-四種螢幕寬度共 104 次選圖皆符合預期，兩側各留 33 像素。最小字級為 13.06 CSS 像素，取樣所得最低文字對比為 5.56 比 1。A4 直式與橫式各 26 頁，分別找回 779 與 764 個文字標示，最小字級為 12.37 與 13.11 點。其他裝置或字型可能改變排版。箭頭位置和語意仍須目視確認。這些檢查未量測讀者理解速度、法律效力或實際採用情形。
+四種螢幕寬度共 104 次選圖皆符合預期，兩側各留 33 像素。最小字級為 13.06 CSS 像素，取樣所得最低文字對比為 5.56 比 1。A4 直式與橫式各 26 頁，分別找回 807 與 788 個文字標示，最小字級為 12.37 與 12.49 點。其他裝置或字型可能改變排版。箭頭位置和語意仍須目視確認。這些檢查未量測讀者理解速度、法律效力或實際採用情形。

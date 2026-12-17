@@ -490,9 +490,9 @@ def draw(plate, code, small):
         "disclosure": (disclosure, 596, 566),
         "exposure": (exposure, 651, 919),
         "reconsider": (reconsider, 625, 857),
-        "h20": (h20, 558, 866),
+        "h20": (h20, 634, 977),
         "compute": (compute, 664, 836),
-        "receipt": (receipt, 678, 877),
+        "receipt": (receipt, 736, 964),
         "ecosystem": (ecosystem, 696, 988),
     }
     painter, wide, mobile = layouts[plate.key]

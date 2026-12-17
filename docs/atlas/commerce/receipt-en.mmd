@@ -1,25 +1,29 @@
 flowchart TB
-    accTitle: What did three extra days buy?
-    %% title: What did three<br/>extra days buy?
-    accDescr: In a fictional June 2025 order, the network reveals a recipient conflict on 4 June and bilateral access on 7 June. Both precede the 8 June deadline to request an amendment. The local file arrives on 9 June. The worksheet and WSE agree on identical inputs.
+    accTitle: When do three days matter?
+    %% title: When do three<br/>days matter?
+    accDescr: In a fictional June 2025 order, C and D receive the record on 4 June. D can use it that day and C on 7 June. With the same response time, both can ask by 8 June at 0–1 days, only D at 2–4 days and neither at 5 days. A change requires consent. WSE and the worksheet agree on identical inputs.
     %% topic: Test · June 2025
-    %% label: First hold recommendation
-    %% days: June
-    %% public: Public records only
+    %% label: First permitted use
     %% clash: Recipient records disagree
-    network["D<br/>Network<br/>4 Jun<br/>4 days left"]
-    shared["C<br/>Bilateral<br/>7 Jun<br/>1 day left"]
+    arrived["C and D get the record<br/>4 Jun"]
+    network["D<br/>Network<br/>May use from<br/>4 Jun<br/>4 days left"]
+    shared["C<br/>Bilateral<br/>May use from<br/>7 Jun<br/>1 day left"]
     deadline["8 Jun<br/>Last day to request a change"]
-    local["A<br/>Local file<br/>9 Jun<br/>1 day late"]
-    outside["B<br/>Conflict unseen"]
+    local["A<br/>Local file<br/>May use from<br/>9 Jun<br/>1 day late"]
+    outside["B<br/>Public only<br/>Conflict unseen"]
+    lag["Same response time<br/>Who can ask by 8 Jun?"]
+    quick["0–1 days<br/>C and D"]
+    middle["2–4 days<br/>D only"]
+    slow["5 days<br/>Neither"]
     tie["Same inputs<br/>Worksheet and WSE agree."]
-    action["C and D could ask in time.<br/>An amendment still needed<br/>the other party’s consent."]
-    network & shared --> deadline
-    deadline -->|Too late| local
-    outside --- tie
-    network & shared & local --- tie
-    deadline --> action
+    action["Count from permitted use.<br/>A change still needs<br/>the other party’s consent."]
+    arrived --> network & shared
+    network & shared & local & outside --- deadline
+    deadline --- lag
+    lag --- quick & middle & slow
+    quick & middle & slow --- action
+    action --- tie
     classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
-    class deadline ink
+    class deadline,middle ink
     classDef risk fill:#ffead4,color:#792e11,stroke:#923f1c
     class local risk

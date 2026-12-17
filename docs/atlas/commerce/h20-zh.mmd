@@ -1,19 +1,22 @@
 flowchart TB
-    accTitle: 何時能檢視 H20 曝險？
-    %% title: 何時能檢視<br/> H20 曝險？
-    accDescr: 2025 年，美國眾議員公開建議管制 H20。據 NVIDIA 後來申報，公司在 69 天後收到許可要求。4 月 15 日預估費用最高約 55 億美元，5 月 28 日公布首季費用 45.38 億美元。提前審查能省下多少仍未知。
-    %% topic: NVIDIA H20 · 2025 年
-    %% lag: 6 天
-    %% question: 能改向其他買方供貨嗎？
-    prompt["1 月 30 日<br/>眾議員公開建議<br/>管制 H20。"]
-    window["69<br/>天可供<br/>檢視曝險"]
+    accTitle: H20 許可通知前後有何變化？
+    %% title: H20 許可通知<br/>前後有何變化？
+    accDescr: 2024 年 12 月已有 CSIS 分析師討論 H20 可能禁售中國。2025 年 1 月 30 日美國眾院公布建議管制的信函，距 4 月 9 日 NVIDIA 收到許可要求通知相隔 69 天。4 月 15 日公司公開說明，預估費用最高約 55 億美元。5 月 28 日公布首季費用 45.38 億美元。提前審查可省多少仍未知。
+    %% topic: NVIDIA H20 · 2024–25 年
+    %% question: 當時還能改單嗎？
+    analyst["2024 年 12 月 12 日<br/>CSIS 分析師討論日後可能<br/>禁止 H20 出口至中國。"]
+    prompt["2025 年 1 月 30 日<br/>眾院公開信函，建議<br/>考慮管制 H20。"]
+    window["69<br/>天，從<br/>公布信函到<br/>收到通知"]
     notice["4 月 9 日<br/>美方通知 NVIDIA，<br/>部分 H20 出口須取得許可。"]
+    lag["6 天"]
     filing["4 月 15 日<br/>公開預估費用<br/>最高約<br/>55 億美元"]
     charge["5 月 28 日<br/>2026 財年第一季<br/>公布費用<br/>45.38 億美元"]
     action["及早查明採購承諾。<br/>提前審查能省下多少，<br/>仍無法確定。"]
+    analyst --- prompt
     prompt --> window
     window --> notice
-    notice -->|6 天| filing
+    notice --> lag
+    lag --> filing
     filing --> charge
     prompt -.-> action
     charge --- action

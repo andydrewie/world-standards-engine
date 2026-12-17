@@ -19,7 +19,7 @@
 
 **揭露、資金與更正** · [兩個回答就能推算出存量嗎？](#disclosure) · [能預付 4 萬美元嗎？](#exposure) · [這條產線能生產全部 800 件嗎？](#reconsider)
 
-**NVIDIA 與獨立的時序實驗** · [何時能檢視 H20 曝險？](#h20) · [誰從這顆 GPU 的運算中受益？](#compute) · [提早三天，能改變什麼？](#receipt) · [NVIDIA 生態系中誰負責什麼？](#ecosystem)
+**NVIDIA 與獨立的時序實驗** · [H20 許可通知前後有何變化？](#h20) · [誰從這顆 GPU 的運算中受益？](#compute) · [多出三天，何時有用？](#receipt) · [NVIDIA 生態系中誰負責什麼？](#ecosystem)
 
 <a name="roles"></a>
 
@@ -176,20 +176,20 @@
 
 <a name="h20"></a>
 
-## 10 · 何時能檢視 H20 曝險？
+## 10 · H20 許可通知前後有何變化？
 
-**歷史紀錄** · 2025 年，美國眾議員公開建議管制 H20。據 NVIDIA 後來申報，公司在 69 天後收到許可要求。4 月 15 日預估費用最高約 55 億美元，5 月 28 日公布首季費用 45.38 億美元。提前審查能省下多少仍未知。
+**歷史紀錄** · 2024 年 12 月已有 CSIS 分析師討論 H20 可能禁售中國。2025 年 1 月 30 日美國眾院公布建議管制的信函，距 4 月 9 日 NVIDIA 收到許可要求通知相隔 69 天。4 月 15 日公司公開說明，預估費用最高約 55 億美元。5 月 28 日公布首季費用 45.38 億美元。提前審查可省多少仍未知。
 
 <picture>
   <source media="(max-width: 760px)" srcset="h20-zh-small.svg">
-  <img width="100%" src="h20-zh.svg" alt="2025 年，美國眾議員公開建議管制 H20。據 NVIDIA 後來申報，公司在 69 天後收到許可要求。4 月 15 日預估費用最高約 55 億美元，5 月 28 日公布首季費用 45.38 億美元。提前審查能省下多少仍未知。">
+  <img width="100%" src="h20-zh.svg" alt="2024 年 12 月已有 CSIS 分析師討論 H20 可能禁售中國。2025 年 1 月 30 日美國眾院公布建議管制的信函，距 4 月 9 日 NVIDIA 收到許可要求通知相隔 69 天。4 月 15 日公司公開說明，預估費用最高約 55 億美元。5 月 28 日公布首季費用 45.38 億美元。提前審查可省多少仍未知。">
 </picture>
 
-美國眾議院一個委員會於 1 月 30 日公布兩位委員會領袖的信函，建議國家安全顧問考慮管制 H20（CT-037）。這項請求沒有改變法規。據 4 月 15 日申報，NVIDIA 於 9 日收到許可要求，14 日獲告知期限未定（B25）。許可要求涉及指定品項和目的地，也須查總部及最終母公司所在地。首季財務調節表列出後來認列的費用（C126）。69 天是事件間隔。合約期限、可行替代方案與提前審查的效益仍未知。
+CSIS 報告（FD-011）記錄了更早的討論。2024 年 12 月 12 日是 PDF 版本日期，首次公開時間與實際讀者均未確定。美國眾議院一個委員會於 2025 年 1 月 30 日公布兩位委員會領袖 29 日的信函，建議國家安全顧問考慮管制 H20（CT-037）。這項請求沒有改變法規。據 4 月 15 日申報，NVIDIA 於 9 日收到許可要求，14 日獲告知期限未定（B25）。許可要求涉及指定品項和目的地，也須查總部及最終母公司所在地。首季財務調節表列出後來認列的費用（C126）。69 天是從眾院公布信函到公司接獲通知的間隔。合約期限、可行替代方案與提前審查的效益仍未知。
 
 [Mermaid](h20-zh.mmd) · [手機版 SVG](h20-zh-small.svg) · [寬版 SVG](h20-zh.svg)
 
-**依據** · [管制證據時序](../../../research/commerce/nv-controls/ecosystem.json) · [金額與日期](../../../research/commerce/nvidia/timeline.json) · [財務紀錄](../../../research/commerce/nvidia/zh-Hant.md)
+**依據** · [更早的討論](../../../research/commerce/precursor/README.md) · [分析師紀錄](../../../research/commerce/nv-findings/ecosystem.json) · [管制證據時序](../../../research/commerce/nv-controls/ecosystem.json) · [金額與日期](../../../research/commerce/nvidia/timeline.json) · [財務紀錄](../../../research/commerce/nvidia/zh-Hant.md)
 
 <a name="compute"></a>
 
@@ -210,20 +210,20 @@
 
 <a name="receipt"></a>
 
-## 12 · 提早三天，能改變什麼？
+## 12 · 多出三天，何時有用？
 
-**實驗模型** · 在 2025 年 6 月的虛構訂單中，授權網路使出口商 4 日發現收貨人紀錄不符，雙方直接交換則是 7 日。兩種方式都趕得上 8 日的改約請求期限，內部文件 9 日才到。資料相同時，檢核表與 WSE 建議一致。
+**實驗模型** · 在 2025 年 6 月的虛構訂單中，C 與 D 都在 4 日收到紀錄，D 當天就能用，C 到 7 日才獲准使用。若兩者回應時間相同，需 0 至 1 天時都能在 8 日前或當天請求改約，需 2 至 4 天時僅 D 趕得及，需 5 天時都來不及。改約仍須對方同意。資料相同時，WSE 與檢核表的建議一致。
 
 <picture>
   <source media="(max-width: 760px)" srcset="receipt-zh-small.svg">
-  <img width="100%" src="receipt-zh.svg" alt="在 2025 年 6 月的虛構訂單中，授權網路使出口商 4 日發現收貨人紀錄不符，雙方直接交換則是 7 日。兩種方式都趕得上 8 日的改約請求期限，內部文件 9 日才到。資料相同時，檢核表與 WSE 建議一致。">
+  <img width="100%" src="receipt-zh.svg" alt="在 2025 年 6 月的虛構訂單中，C 與 D 都在 4 日收到紀錄，D 當天就能用，C 到 7 日才獲准使用。若兩者回應時間相同，需 0 至 1 天時都能在 8 日前或當天請求改約，需 2 至 4 天時僅 D 趕得及，需 5 天時都來不及。改約仍須對方同意。資料相同時，WSE 與檢核表的建議一致。">
 </picture>
 
-在收貨測試中，出口商透過三種非公開管道取得同一份爭議紀錄，能使用紀錄的日期不同。若內部文件也在 6 月 4 日送達，時間優勢就消失。整套實驗以同一套權限條件篩選證據，檢核表與 WSE 在 4,152 個對照視角的建議全數一致。提出建議不會改變合約。
+同一出口商在 C 與 D 兩種情境均於 6 月 4 日收到有爭議的收貨紀錄。C 依雙方約定於 7 日才獲准使用，D 透過授權網路在 4 日就可使用。從各自獲准使用當天加上相同的回應天數，按日曆日計，8 日當天仍可請求改約。需 0 至 1 天時兩者都來得及，需 2 至 4 天時僅 D 趕得及，需 5 天時都來不及。改約仍須對方同意。若內部檔案 A 也在 4 日可用，時間優勢就消失。整套實驗以同一套權限條件篩選證據，檢核表與 WSE 在 4,152 個對照視角的建議全數一致。
 
 [Mermaid](receipt-zh.mmd) · [手機版 SVG](receipt-zh-small.svg) · [寬版 SVG](receipt-zh.svg)
 
-**依據** · [實驗設計與結果](../../../research/commerce/experiments/zh-Hant.md) · [逐日判定](../../../research/commerce/experiments/observations.json) · [scenarios.py](../../../wse/commerce/scenarios.py)
+**依據** · [回應時間](../../../research/commerce/option/zh-Hant.md) · [實驗設計與結果](../../../research/commerce/experiments/zh-Hant.md) · [逐日判定](../../../research/commerce/experiments/observations.json) · [scenarios.py](../../../wse/commerce/scenarios.py) · [option.py](../../../wse/commerce/option.py)
 
 <a name="ecosystem"></a>
 

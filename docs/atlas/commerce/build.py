@@ -42,12 +42,15 @@ GROUPS = (("Parties and rights", "當事人與權利"),
           ("Disclosure, capital and corrections", "揭露、資金與更正"),
           ("NVIDIA and a separate timing test", "NVIDIA 與獨立的時序實驗"))
 READABLE_BASIS = {
+    "precursor/README.md": ("Earlier discussion", "更早的討論"),
+    "nv-findings/ecosystem.json": ("Analyst record", "分析師紀錄"),
     "nv-controls/ecosystem.json": ("Dated controls evidence", "管制證據時序"),
     "nvidia/timeline.json": ("Amounts and dates", "金額與日期"),
     "nvidia/README.md": ("Financial chronology", "財務紀錄"),
     "nv-environment/SOURCES.md": ("Technical sources", "技術來源"),
     "experiments/README.md": ("Experiment", "實驗設計與結果"),
     "experiments/observations.json": ("Daily decisions", "逐日判定"),
+    "option/README.md": ("Response times", "回應時間"),
     "nv-upstream/ecosystem.json": ("Supplier records", "上游紀錄"),
     "nv-downstream/ecosystem.json": ("Systems, distribution and cloud", "系統、經銷與雲端"),
     "nv-finance/ecosystem.json": ("Financing records", "融資紀錄"),
@@ -58,7 +61,7 @@ READABLE_BASIS = {
 def basis_link(path, lang):
     key = path.removeprefix("research/commerce/")
     label = READABLE_BASIS[key][lang] if key in READABLE_BASIS else path.rsplit("/", 1)[-1]
-    if lang and key in ("nvidia/README.md", "experiments/README.md"):
+    if lang and key in ("nvidia/README.md", "experiments/README.md", "option/README.md"):
         path = path.replace("README.md", "zh-Hant.md")
     return f"[{label}](../../../{path})"
 

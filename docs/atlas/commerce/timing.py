@@ -4,6 +4,17 @@ from .canvas import BLUE, GOLD, INK, LINE, MINT, PAPER, PEACH, RUST, SEA, SLATE,
 
 def h20(c):
     n, m, t = c.nodes, c.meta, c.text
+    c.begin("earlier-analyst-discussion")
+    if c.small:
+        c.rect(18, 141, 314, 94, BLUE, r=6)
+        t(30, 168, n["analyst"][0], 18, SEA, True)
+        c.lines(30, 194, n["analyst"][1:], 18, 24, INK)
+    else:
+        c.rect(40, 145, 980, 54, BLUE, r=6)
+        t(58, 180, n["analyst"][0], 21, SEA, True)
+        t(287, 180, c.join(n["analyst"][1:]), 21, INK)
+    c.finish()
+    c.begin("house-request-to-charge", "translate(0 111)" if c.small else "translate(0 76)")
     c.begin("policy-request-and-notice")
     if c.small:
         c.line(37, 163, 37, 717, LINE, 3)
@@ -13,11 +24,11 @@ def h20(c):
             t(64, y+7, n[key][0], 24, color, True)
             c.lines(64, y+37, n[key][1:], 19, 26, INK)
         t(65, 319, n["window"][0], 76, TEAL, True, serif=True)
-        c.lines(188, 287, n["window"][1:], 21, 28, TEAL, True)
+        c.lines(184, 269, n["window"][1:], 20, 26, TEAL, True)
         t(64, 363, m["question"][0], 18, SUB)
         c.line(37, 419, 37, 538, RUST, 3)
         c.line(37, 503, 53, 503, RUST, 2)
-        t(64, 510, m["lag"][0], 18, RUST, True)
+        t(64, 510, n["lag"][0], 18, RUST, True)
     else:
         # This wide axis has a constant scale. Day zero is the public posting.
         origin, step, y = 57, 8, 282
@@ -35,10 +46,10 @@ def h20(c):
             t(x+24, 179, n[key][0], 32, color, True)
             c.lines(x+24, 215, n[key][1:], 24, 30, INK)
         c.path("M609 304v9h48v-9", RUST, 2)
-        t(633, 341, m["lag"][0], 21, RUST, True, "middle")
+        t(633, 341, n["lag"][0], 21, RUST, True, "middle")
         c.path("M57 305v13H578v-13", TEAL, 2)
         t(45, 458, n["window"][0], 130, TEAL, True, serif=True)
-        c.lines(244, 406, n["window"][1:], 26, 38, TEAL, True)
+        c.lines(244, 384, n["window"][1:], 25, 34, TEAL, True)
         t(47, 514, m["question"][0], 23, SUB)
     c.finish()
     c.begin("estimate-and-charge")
@@ -58,6 +69,7 @@ def h20(c):
             t(anchor, 385, n[key][0], 28, color, True)
             c.lines(anchor, 421, n[key][1:3], 21, 28, SUB)
             t(anchor, 516, n[key][3], 42 if not c.lang else 35, color, True, serif=True)
+    c.finish()
     c.finish()
 
 
@@ -157,70 +169,104 @@ def compute(c):
 
 
 def receipt(c):
+    """Receiving a document, permission to use it and responding are separate events."""
     n, m, t = c.nodes, c.meta, c.text
-    c.begin("access-dates")
+    c.begin("arrival-and-use")
     if c.small:
-        t(18, 163, m["clash"][0], 21, INK, True)
-        t(18, 196, m["label"][0], 18, SUB)
-        c.line(40, 244, 40, 584, LINE, 3)
-        c.line(40, 244, 40, 461, TEAL, 4)
-        c.line(40, 463, 40, 584, RUST, 3, "7 6")
-        for y, key, color in [(244, "network", TEAL), (346, "shared", TEAL), (584, "local", RUST)]:
-            c.dot(40, y, 20, color)
+        t(18, 161, m["clash"][0], 21, INK, True)
+        c.rect(18, 177, 314, 67, BLUE, r=6)
+        t(31, 203, n["arrived"][1], 19, SEA, True)
+        t(31, 230, n["arrived"][0], 18, INK)
+        t(18, 278, m["label"][0], 18, SUB, True)
+        c.line(40, 317, 40, 546, LINE, 3)
+        c.line(40, 317, 40, 466, TEAL, 4)
+        c.line(40, 468, 40, 546, RUST, 3, "7 6")
+        for y, key, color in [(317, "network", TEAL), (392, "shared", TEAL), (546, "local", RUST)]:
+            c.dot(40, y, 19, color)
             t(40, y+7, n[key][0], 19, WHITE, True, "middle")
-            t(80, y+7, n[key][1], 21, INK, True)
-            t(332, y+7, n[key][2], 20, color, True, "end")
-            t(80, y+41, n[key][3], 19, SUB)
-        c.rect(18, 426, 314, 99, PEACH, r=6)
-        c.path("M34 462V441H54L47 449L54 456H34", RUST, 2, GOLD)
-        t(80, 462, n["deadline"][0], 22, RUST, True)
-        t(34, 501, n["deadline"][1], 18, RUST, True)
-        c.line(18, 655, 332, 655, LINE, 1.5)
-        c.dot(40, 702, 19, PAPER, SLATE, 2)
-        t(40, 709, n["outside"][0], 19, SUB, True, "middle")
-        t(80, 698, m["public"][0], 19, INK, True)
-        t(80, 729, n["outside"][1], 19, SUB)
-        c.rect(18, 763, 314, 87, MINT, r=6)
-        t(33, 799, n["tie"][0], 18, TEAL, True)
-        t(33, 830, n["tie"][1], 18, INK)
+            t(77, y+7, n[key][1], 20, INK, True)
+            t(332, y+7, n[key][-2], 19, color, True, "end")
+            t(77, y+34, n[key][-1], 18, SUB)
+        c.rect(18, 443, 314, 68, PEACH, r=6)
+        c.path("M34 472V451H54L47 459L54 466H34", RUST, 2, GOLD)
+        t(77, 471, n["deadline"][0], 20, RUST, True)
+        t(31, 498, n["deadline"][1], 18, RUST, True)
+        c.dot(40, 620, 18, PAPER, SLATE, 2)
+        t(40, 627, n["outside"][0], 19, SUB, True, "middle")
+        t(77, 622, n["outside"][1], 19, INK, True)
+        t(77, 649, n["outside"][2], 18, SUB)
     else:
-        t(40, 173, m["clash"][0], 26, INK, True)
-        t(1020, 173, m["label"][0], 22, SUB, False, "end")
+        t(40, 171, m["clash"][0], 25, INK, True)
+        t(1020, 171, m["label"][0], 22, SUB, True, "end")
         x0, step, limit = 325, 125, 825
-        c.line(x0, 246, x0+5*step, 246, LINE, 1.5)
+        c.line(x0, 235, x0+5*step, 235, LINE, 1.5)
         for i in range(6):
             x = x0+i*step
             day = 4+i
-            # The four decision dates come from the same editable source as on phones.
-            date = {4: n["network"][2], 7: n["shared"][2], 8: n["deadline"][0],
-                    9: n["local"][2]}.get(day, f"6 月 {day} 日" if c.lang else f"{day} Jun")
+            date = {4: n["network"][-2], 7: n["shared"][-2], 8: n["deadline"][0],
+                    9: n["local"][-2]}.get(day, f"6 月 {day} 日" if c.lang else f"{day} Jun")
             if i == 4:
-                c.rect(x-57, 196, 114, 43, PEACH, r=4)
-            t(x, 225, date, 21, RUST if i == 4 else SUB, True, "middle")
-            c.line(x, 246, x, 444, RUST if i == 4 else LINE, 2 if i == 4 else 1.5, "5 5")
+                c.rect(x-57, 188, 114, 39, PEACH, r=4)
+            t(x, 215, date, 21, RUST if i == 4 else SUB, True, "middle")
+            end = 431 if i == 4 else 419
+            c.line(x, 235, x, end, RUST if i == 4 else LINE, 2 if i == 4 else 1.5, "5 5")
         for i, (key, day, color) in enumerate([("network", 4, TEAL), ("shared", 7, TEAL), ("local", 9, RUST)]):
             x = x0+(day-4)*step
-            y = 286 + i*65
+            y = 270 + i*62
             c.dot(59, y, 18, color)
             t(59, y+8, n[key][0], 21, WHITE, True, "middle")
             t(95, y+8, n[key][1], 23, INK, True)
-            c.rect(min(x, limit), y-15, abs(x-limit), 30, MINT if i < 2 else PEACH)
+            c.rect(min(x, limit), y-16, abs(x-limit), 32, MINT if i < 2 else PEACH)
             c.line(x, y, limit, y, color, 4)
+            if i == 1:
+                # The same record arrives on 4 June, then waits for bilateral permission.
+                c.dot(x0, y, 9, BLUE, SEA, 2.7)
+                c.line(x0+11, y, x-10, y, SEA, 2, "3 6")
+                c.rect(349, y-20, 329, 40, BLUE, r=5)
+                t(513, y+7, n["arrived"][1]+" · "+n["arrived"][0], 20, SEA, False, "middle")
             c.dot(x, y, 10, color)
             if i == 0:
-                c.rect(473, y-23, 204, 46, MINT, r=6)
-                t(575, y+8, n[key][3], 22, TEAL, True, "middle")
+                c.rect(476, y-21, 198, 42, MINT, r=6)
+                t(575, y+7, n[key][-1], 21, TEAL, True, "middle")
+            elif i == 1:
+                c.rect(712, y-21, 111, 42, MINT)
+                t(767, y+7, n[key][-1], 20, TEAL, True, "middle")
             else:
-                c.rect(457, y-23, 202, 46, PAPER)
-                t(649, y+8, n[key][3], 22, color, True, "end")
-        c.path("M825 448V460H840", RUST, 2)
-        t(1019, 493, n["deadline"][1], 23, RUST, True, "end")
-        c.line(40, 518, 1020, 518, LINE, 1.5)
-        c.dot(59, 555, 18, PAPER, SLATE)
-        t(59, 563, n["outside"][0], 21, SUB, True, "middle")
-        t(95, 563, m["public"][0], 22, INK, True)
-        t(1019, 563, n["outside"][1], 22, SUB, True, "end")
-        c.rect(40, 592, 980, 58, MINT, r=6)
-        t(60, 629, n["tie"][0], 23, TEAL, True)
-        t(999, 629, n["tie"][1], 23, INK, False, "end")
+                c.rect(457, y-21, 202, 42, PAPER)
+                t(649, y+7, n[key][-1], 21, color, True, "end")
+        c.path("M825 427V440H840", RUST, 2)
+        t(1019, 471, n["deadline"][1], 22, RUST, True, "end")
+        c.dot(59, 463, 18, PAPER, SLATE)
+        t(59, 471, n["outside"][0], 21, SUB, True, "middle")
+        t(95, 471, n["outside"][1], 22, INK, True)
+        t(325, 471, n["outside"][2], 22, SUB)
+    c.finish()
+
+    c.begin("matched-response-times")
+    if c.small:
+        c.line(18, 668, 332, 668, LINE, 1.5)
+        t(18, 699, n["lag"][0], 20, INK, True)
+        t(18, 728, c.join(n["lag"][1:]), 18, SUB)
+        for i, key in enumerate(("quick", "middle", "slow")):
+            y = 765+i*38
+            if i == 1:
+                c.rect(18, y-24, 314, 34, MINT, r=5)
+            color = [SUB, TEAL, RUST][i]
+            t(31, y, n[key][0], 18, INK, i == 1)
+            t(319, y, n[key][1], 18, color, True, "end")
+        c.rect(18, 865, 314, 73, BLUE, r=6)
+        t(31, 894, n["tie"][0], 18, SEA, True)
+        t(31, 922, n["tie"][1], 18, INK)
+    else:
+        c.line(40, 499, 1020, 499, LINE, 1.5)
+        t(40, 546, n["lag"][0], 23, INK, True)
+        t(40, 595, c.join(n["lag"][1:]), 22, SUB)
+        for x, key, color in [(453, "quick", SUB), (682, "middle", TEAL), (911, "slow", RUST)]:
+            if key == "middle":
+                c.rect(x-100, 516, 200, 96, MINT, r=6)
+            t(x, 546, n[key][0], 22, INK, True, "middle")
+            t(x, 595, n[key][1], 24, color, True, "middle")
+        c.rect(40, 645, 980, 58, BLUE, r=6)
+        t(60, 682, n["tie"][0], 23, SEA, True)
+        t(999, 682, n["tie"][1], 23, INK, False, "end")
     c.finish()

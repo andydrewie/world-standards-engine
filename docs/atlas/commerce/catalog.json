@@ -151,17 +151,19 @@
     "id": "h20",
     "status": "historical",
     "basis": [
+      "research/commerce/precursor/README.md",
+      "research/commerce/nv-findings/ecosystem.json",
       "research/commerce/nv-controls/ecosystem.json",
       "research/commerce/nvidia/timeline.json",
       "research/commerce/nvidia/README.md"
     ],
     "en": {
-      "title": "When could H20 risk be tested?",
-      "summary": "In 2025, a public request for H20 controls preceded NVIDIA’s reported licensing notice by 69 days. On 15 April NVIDIA estimated up to about $5.5 billion of charges. On 28 May it reported a $4,538 million Q1 charge. Any savings from earlier review remain unknown."
+      "title": "H20 before and after the notice",
+      "summary": "A CSIS analyst discussed a possible ban on H20 exports to China in December 2024. The 69 days run from the 30 January 2025 publication of a House request to the 9 April notice NVIDIA reported on 15 April. The early estimate was up to about $5.5 billion. On 28 May NVIDIA reported a $4,538 million Q1 charge. Any savings remain unknown."
     },
     "zh": {
-      "title": "何時能檢視 H20 曝險？",
-      "summary": "2025 年，美國眾議員公開建議管制 H20。據 NVIDIA 後來申報，公司在 69 天後收到許可要求。4 月 15 日預估費用最高約 55 億美元，5 月 28 日公布首季費用 45.38 億美元。提前審查能省下多少仍未知。"
+      "title": "H20 許可通知前後有何變化？",
+      "summary": "2024 年 12 月已有 CSIS 分析師討論 H20 可能禁售中國。2025 年 1 月 30 日美國眾院公布建議管制的信函，距 4 月 9 日 NVIDIA 收到許可要求通知相隔 69 天。4 月 15 日公司公開說明，預估費用最高約 55 億美元。5 月 28 日公布首季費用 45.38 億美元。提前審查可省多少仍未知。"
     }
   },
   {
@@ -185,17 +187,19 @@
     "id": "receipt",
     "status": "experimental",
     "basis": [
+      "research/commerce/option/README.md",
       "research/commerce/experiments/README.md",
       "research/commerce/experiments/observations.json",
-      "wse/commerce/scenarios.py"
+      "wse/commerce/scenarios.py",
+      "wse/commerce/option.py"
     ],
     "en": {
-      "title": "What did three extra days buy?",
-      "summary": "In a fictional June 2025 order, the network reveals a recipient conflict on 4 June and bilateral access on 7 June. Both precede the 8 June deadline to request an amendment. The local file arrives on 9 June. The worksheet and WSE agree on identical inputs."
+      "title": "When do three days matter?",
+      "summary": "In a fictional June 2025 order, C and D receive the record on 4 June. D can use it that day and C on 7 June. With the same response time, both can ask by 8 June at 0–1 days, only D at 2–4 days and neither at 5 days. A change requires consent. WSE and the worksheet agree on identical inputs."
     },
     "zh": {
-      "title": "提早三天，能改變什麼？",
-      "summary": "在 2025 年 6 月的虛構訂單中，授權網路使出口商 4 日發現收貨人紀錄不符，雙方直接交換則是 7 日。兩種方式都趕得上 8 日的改約請求期限，內部文件 9 日才到。資料相同時，檢核表與 WSE 建議一致。"
+      "title": "多出三天，何時有用？",
+      "summary": "在 2025 年 6 月的虛構訂單中，C 與 D 都在 4 日收到紀錄，D 當天就能用，C 到 7 日才獲准使用。若兩者回應時間相同，需 0 至 1 天時都能在 8 日前或當天請求改約，需 2 至 4 天時僅 D 趕得及，需 5 天時都來不及。改約仍須對方同意。資料相同時，WSE 與檢核表的建議一致。"
     }
   },
   {

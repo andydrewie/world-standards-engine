@@ -1,5 +1,9 @@
 # Execution status
 
+## Verifiable global commerce · private Phase II
+
+[Audit, acceptance gates and work queue](research/commerce/README.md) · Local development only. The released site and film are unchanged.
+
 ## Who should review a changed payee? · 15 December 2026
 
 [Compare ten fictional payments](https://andydrewie.github.io/world-standards-engine/treasury/) · [WSE Visual Atlas](docs/atlas/README.md) · [Public research and verification](research/treasury/publication.md)

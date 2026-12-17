@@ -1,0 +1,31 @@
+flowchart TB
+    accTitle: 有符合兩項條件的金額嗎？
+    %% title: 有符合兩項<br/>條件的金額嗎？
+    accDescr: 這筆虛構的 GPU 貸款只有 100 萬美元的叢集取得書面驗收。假設沒有其他費用，按 90% 計，動支上限為 90 萬美元。一般申請下限是 100 萬美元。剩餘承諾額為 200 萬美元，代理行未同意本次 90 萬美元的申請。上下限相差 10 萬美元，沒有金額能同時符合兩者。這兩項檢查無法確認實際可貸額。
+    %% topic: GPU 貸款 · 美元
+    basis["書面驗收 · §1.01"]
+    floor["動支申請 · §2.03(b)"]
+    accepted["A · 已驗收<br/>$1,000,000"]
+    excluded["B · 未驗收<br/>$600,000"]
+    remaining["剩餘承諾額<br/>$2,000,000"]
+    agreement["代理行未同意本次<br/>$900,000 的申請"]
+    ceiling["按 A 的 90% 計，無其他費用<br/>§4.02(j) · 動支上限<br/>$900,000"]
+    minimum["一般申請下限<br/>$1,000,000"]
+    exceptions["申請下限的例外<br/>代理行同意本次較低金額。<br/>剩餘承諾額低於 $1,000,000，<br/>且借款人申請全額動支。"]
+    gap["相差 $100,000"]
+    action["沒有符合一般條件的金額。<br/>申請動支前，<br/>請重新核對條款。"]
+    basis --- accepted & excluded
+    floor --- remaining & agreement
+    accepted & excluded --> ceiling
+    remaining & agreement --> minimum
+    exceptions -.-> minimum
+    ceiling & minimum --> gap
+    gap --> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class action ink
+    classDef risk fill:#ffead4,color:#792e11,stroke:#923f1c
+    class gap risk
+    classDef upper fill:#dcefe3,color:#09685d,stroke:#09685d
+    class ceiling upper
+    classDef lower fill:#dcebed,color:#205477,stroke:#205477
+    class minimum lower

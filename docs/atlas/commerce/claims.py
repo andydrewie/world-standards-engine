@@ -7,7 +7,7 @@ import unittest
 from xml.etree import ElementTree as ET
 
 from wse import freight
-from wse.commerce import allocations, balance
+from wse.commerce import allocations, balance, borrowing, borrowing_examples, draw, draw_examples
 from wse.commerce import economics, evidence, examples, obligations, operations, option, privacy, regulation, scenarios
 
 from .catalog import CODES, Graph, HERE, PLATES, ROOT
@@ -382,6 +382,145 @@ class CommercePlates(unittest.TestCase):
                              ["1 unit over", "US$5,000 over"])
         self.visit("balance", "AC-8", "1,200", "1,201", 400, 800, "US$6,000,000", "US$2,000,000",
                    "US$4,000,000", "US$5,000", "US$6,005,000")
+
+    def rendered(self, g):
+        """Check all editable labels on both canvases, including ones split differently on mobile."""
+        def compact(s):
+            return "".join(s.upper().split())
+
+        drawings = []
+        for suffix in ("", "-small"):
+            path = HERE / f"{g.slug}{suffix}.svg"
+            svg = ET.parse(path)
+            labels = compact("".join(t.text for t in svg.findall(".//{*}text")))
+            for values in [*g.nodes.values(), *g.meta.values()]:
+                for value in values:
+                    self.assertIn(compact(value), labels, path.name)
+            drawings.append(svg)
+        return drawings
+
+    def loan(self, key, name):
+        source = next(x for x in record("nv-downstream/sources.json")["sourceRecords"] if x["id"] == "DN-CW40")
+        self.assertEqual((source["filing"]["periodEndOrEvent"], source["known"]), ("2026-03-30", "2026-03-31"))
+        self.assertEqual(source["sha256"], "7b73c88b731fde26b159cdbf41ef823df0c90351f403a2d26fe025632c5c583b")
+        self.assertEqual(source["url"], draw.CONTRACT)
+        self.assertEqual(RECORDS[key][0][:2], (source["id"], source["url"]))
+        for g in atlas_graphs(key):
+            self.rendered(g)
+        data = borrowing_examples.example(name)
+        self.assertEqual(data["draw"], draw_examples.example(name))
+        checked = borrowing.review(data)
+        self.assertEqual(checked["screen"], draw.review(data["draw"]))
+        self.assertFalse(any(checked["permissions"].values()))
+        return checked
+
+    def test_postdraw(self):
+        packet = self.loan("postdraw", "missing")
+        self.assertIs(packet["original"]["specificAgreement"], True)
+        review = packet["screen"]
+        self.assertTrue(review["terms"]["drawn"])
+        self.assertEqual(review["terms"]["route"], "accepted")
+        self.assertEqual((review["reviewDay"], review["asOf"]), ("2026-06-04", "2026-07-07"))
+        self.assertEqual(states(review["original"]["checks"])["testing-certificate"], "supported")
+        items = {r["id"]: r for r in review["filings"]}
+        self.assertEqual(states(review["filings"]), {"report": "overdue", "completion": "timely", "rack": "pending"})
+        day, cutoff = map(date.fromisoformat, (review["reviewDay"], review["asOf"]))
+        for key, clause, days, due in [("report", "5.29(1)", 30, "2026-07-06"),
+                                       ("completion", "5.29(2)", 30, "2026-07-06"),
+                                       ("rack", "5.22(a)", 60, "2026-08-03")]:
+            item = items[key]
+            self.assertEqual((item["clause"], item["dueOn"]), (clause, due))
+            nominal = date.fromisoformat(item["nominalOn"])
+            self.assertEqual(((nominal-day).days, nominal.weekday()), (days, 5 if days == 30 else 0))
+        self.assertEqual((date.fromisoformat(items["rack"]["dueOn"])-cutoff).days, 27)
+        self.assertIsNone(items["report"]["deliveredOn"])
+        self.assertEqual(items["completion"]["deliveredOn"], "2026-07-02")
+        # Same July 7 file, even when evidence of timely delivery reaches the desk the next day.
+        other = draw_examples.example("confirmed")
+        self.assertEqual(draw.review(other | {"asOf": review["asOf"]}), review)
+        after = draw.review(other | {"asOf": "2026-07-08"})
+        report = next(r for r in after["filings"] if r["id"] == "report")
+        self.assertEqual((report["deliveredOn"], report["knownOn"], report["state"]),
+                         ("2026-07-06", "2026-07-08", "timely"))
+        self.assertEqual(draw.review(other | {"drawn": False})["filings"], [])
+        for g in atlas_graphs("postdraw"):
+            self.assertIn("early --> report & completion", g.edges)
+            self.assertIn("later --> rack", g.edges)
+            dates = [g.nodes[k][i] for k, i in [("loan", 1), ("early", 1), ("completion", 2), ("later", 1)]]
+            self.assertEqual(dates, ["6 月 4 日", "7 月 6 日到期", "7 月 2 日已送達", "8 月 3 日到期"]
+                             if g.lang else ["4 Jun", "Due 6 Jul", "Delivered 2 Jul", "Due 3 Aug"])
+            self.assertEqual(g.nodes["report"][1], "尚未確認送達" if g.lang else "Delivery unverified")
+        self.visit("postdraw", "2026", "§1.01", "§5.29", "§5.22(a)", "30", "60", "27")
+
+    def test_overlap(self):
+        study = record("net-benefit/results.json")
+        a, population = study["assumptions"], study["population"]
+        M, K, all_requests = a["adverse"], a["protected"], a["requests"]
+        E, rem = divmod(a["timelyAdverse"] * a["effectiveness_bps"], 10000)
+        self.assertEqual((M, K, E, rem, all_requests), (1000, 250, 400, 0, 100_000))
+        timely = all_requests * a["access_bps"] // 10000
+        errors, rem = divmod((timely-a["timelyAdverse"]) * a["false_bps"], 10000)
+        self.assertEqual((timely, errors, rem), (80000, 792, 0))
+        delay, rem = divmod(errors * a["days"] * a["per_day"], all_requests)
+        self.assertEqual((delay, rem, a["fee"], a["downside"]), (3168, 0, 23000, 10_000_000))
+        # First row only. No extra restriction on the pool or credit for displaced costs.
+        cost = delay + a["fee"]
+        self.assertEqual((a["downside"], cost), (100 * all_requests, 26168))
+        outcomes = {}
+        for both in range(max(0, E+K-M), min(E, K)+1):
+            extra, desk_only = E-both, K-both
+            self.assertGreaterEqual(M - (both+extra+desk_only), 0)
+            outcomes[both] = 100*extra - cost
+        self.assertEqual((len(outcomes), max(i for i, x in outcomes.items() if x > 0)), (251, 138))
+        self.assertEqual((outcomes[138], outcomes[139]), (32, -68))
+        self.assertEqual(population["sensitivity"]["strictMinimumNewRescues"], E-138)
+        result = population["separate"]["protected250"]
+        self.assertEqual(result["newRescues"], [E-K, E])
+        self.assertEqual(result["netMinor"], [min(outcomes.values()), max(outcomes.values())])
+        for both, w in zip((K, 0), result["witnesses"], strict=True):
+            self.assertEqual((w["both"], w["enhancedOnly"], w["deskOnly"], w["neitherInside"], w["outside"]),
+                             (both, E-both, K-both, M-E-K+both, 0))
+        for g in atlas_graphs("overlap"):
+            self.assertEqual([g.nodes[k][0] for k in ("team", "second", "loss", "gain")],
+                             [str(K), str(E), "−$111.68", "+$138.32"])
+            for svg in self.rendered(g):
+                full = svg.find(".//{*}g[@id='distinct-cases']/{*}rect")
+                split = svg.findall(".//{*}g[@id='shared-cases']/{*}rect")
+                self.assertEqual([int(r.attrib["width"])*E for r in split],
+                                 [int(full.attrib["width"])*n for n in (K, E-K)])
+        self.visit("overlap", "1,000", "$100,000", "250", "400", "150", "$230", "$31.68", "$261.68", "262")
+
+    def test_minimum(self):
+        packet = self.loan("minimum", "partial")
+        prior, now = packet["screen"]["original"], packet["original"]
+        self.assertEqual([(r["id"], r["priceMinor"], r["included"]) for r in prior["purchases"]],
+                         [("A", 100_000_000, True), ("B", 60_000_000, False)])
+        self.assertEqual([now["checks"][k]["value"] for k in ("remaining", "headroom", "lesser")],
+                         [200_000_000, 200_000_000, False])
+        cap = prior["confirmedPurchasesMinor"] * 9 // 10
+        self.assertEqual((now["supportedUpperMinor"], now["possibleUpperMinor"], now["requestedMinor"]),
+                         (cap, cap, 90_000_000))
+        self.assertEqual((now["minimumMinor"], now["floorGapMinor"]), (100_000_000, 100_000_000-cap))
+        self.assertEqual((prior["handoff"], now["handoff"], now["blocking"]),
+                         ("human-review", "hold-proposal", ["minimum"]))
+        self.assertIs(now["ordinaryPossible"], False)
+        # The exact sum has separate evidence. Even a cent left behind defeats the full-remainder test.
+        for name, possible, agreement, handoff in [("consent", False, True, "human-review"),
+                                                   ("remainder", True, None, "human-review"),
+                                                   ("cent", False, False, "hold-proposal")]:
+            result = borrowing.review(borrowing_examples.example(name))
+            r = result["original"]
+            self.assertEqual((r["ordinaryPossible"], r["specificAgreement"], r["handoff"]),
+                             (possible, agreement, handoff))
+            self.assertFalse(any(result["permissions"].values()))
+            if name != "consent":
+                self.assertEqual(r["minimumMinor"] - r["requestedMinor"], int(name == "cent"))
+        for g in atlas_graphs("minimum"):
+            self.assertIn("ceiling & minimum --> gap", g.edges)
+            self.assertIn("exceptions -.-> minimum", g.edges)
+            self.assertEqual((g.nodes["ceiling"][-1], g.nodes["minimum"][-1]), ("$900,000", "$1,000,000"))
+        self.visit("minimum", "90%", "§1.01", "§4.02(j)", "§2.03(b)", "$600,000", "$1,000,000",
+                   "$2,000,000", "$900,000", "$100,000")
 
 
 if __name__ == "__main__":

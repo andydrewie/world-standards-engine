@@ -23,7 +23,7 @@ The transaction cases are fictional. Some reuse a lot or invoice to compare sepa
 
 **Named roles and filing dates** · [Who does what around NVIDIA?](#ecosystem) · [When did EDGAR show both?](#edgar) · [Did lower goals raise payouts?](#proxy)
 
-**Shared export limits** · [Can one balance cover both?](#balance)
+**Limits, loan records and value** · [Can one balance cover both?](#balance) · [Which record needs follow-up?](#postdraw) · [Is a second check worth it?](#overlap) · [Can any loan amount fit?](#minimum)
 
 <a name="roles"></a>
 
@@ -322,3 +322,64 @@ These internal limits allow no overage in this exercise. The example sets no leg
 [Mermaid](balance-en.mmd) · [Mobile SVG](balance-en-small.svg) · [Wide SVG](balance-en.svg)
 
 **Basis** · [Test design](../../../research/commerce/record/balance.md) · [export.json](../../../cases/commerce/export.json) · [Shared example](../../../wse/commerce/allocations.py) · [Balance calculation](../../../wse/commerce/balance.py)
+
+<a name="postdraw"></a>
+
+## 17 · Which record needs follow-up?
+
+**Experimental** · Assume a 4 June 2026 draw under the GPU cluster acceptance route, with the agent’s agreement to this smaller amount. As of 7 July, delivery of the data hall report due 6 July remains unverified. The separate delivery and power certificate arrived on 2 July. Rack serial numbers are due on 3 August. Check the report before drawing conclusions about default.
+
+<picture>
+  <source media="(max-width: 760px)" srcset="postdraw-en-small.svg">
+  <img width="100%" src="postdraw-en.svg" alt="Assume a 4 June 2026 draw under the GPU cluster acceptance route, with the agent’s agreement to this smaller amount. As of 7 July, delivery of the data hall report due 6 July remains unverified. The separate delivery and power certificate arrived on 2 July. Rack serial numbers are due on 3 August. Check the report before drawing conclusions about default.">
+</picture>
+
+The reference is CoreWeave’s 30 March 2026 credit agreement, filed 31 March (DN-CW40). The loan and records are fictional. Separately assume the agent agreed to a smaller amount under §2.03(b) and the borrower drew it on 4 June. Under the final paragraph of “DC Funding Conditions” the acceptance and testing documents stand in for clauses (b)–(d) within the covered scope. Title and separate insurance and installation requirements still need review. Some terms are redacted.
+
+Assume no extension. Under §1.05 and the example’s bank calendar, Saturday 4 July moves to Monday 6 July. The later officer certificate covers delivery, power supply and power contracts. It differs from the testing certificate. In a second version, delivery of the report on 6 July becomes known on 8 July. Both files look the same on 7 July. The 60-day list covers racks purchased with the loan. Individual GPU serials have a separate provision in §5.22(b).
+
+[Mermaid](postdraw-en.mmd) · [Mobile SVG](postdraw-en-small.svg) · [Wide SVG](postdraw-en.svg)
+
+**Basis** · [Loan exercise](../../../research/commerce/record/borrowing.md) · [Filed source ledger](../../../research/commerce/nv-downstream/sources.json) · [Document check](../../../wse/commerce/draw.py) · [Fictional loans](../../../wse/commerce/draw_examples.py) · [Commitment examples](../../../wse/commerce/borrowing_examples.py)
+
+**SEC records** · [Exhibit 10.1 §§1.01, 1.05, 2.03(b), 5.22 and 5.29](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000129/ex1011.htm)
+
+<a name="overlap"></a>
+
+## 18 · Is a second check worth it?
+
+**Experimental** · Assume 100,000 requests and 1,000 adverse cases. The current team protects 250. A second check could protect 400. If 250 overlap, only 150 are new and the net loss is US$111.68 per request. If none overlap, all 400 are new and the net gain is US$138.32. At a cost of US$261.68 per request, 262 additional successes are needed for a gain. These are fictional alternatives.
+
+<picture>
+  <source media="(max-width: 760px)" srcset="overlap-en-small.svg">
+  <img width="100%" src="overlap-en.svg" alt="Assume 100,000 requests and 1,000 adverse cases. The current team protects 250. A second check could protect 400. If 250 overlap, only 150 are new and the net loss is US$111.68 per request. If none overlap, all 400 are new and the net gain is US$138.32. At a cost of US$261.68 per request, 262 additional successes are needed for a gain. These are fictional alternatives.">
+</picture>
+
+Keep every existing remedy. Of 1,000 adverse cases, 800 receive timely replies and 400 could benefit from an additional check. Only this check can still prompt a new intervention in time. Its fee displaces no other expense. The bars divide those same 400 cases two ways. Match the cases to the 250 the team already protects. The drawing uses the first row of the study, with no further limit on the pool.
+
+Each newly protected case is worth $100,000 after remedy costs. Divide by all 100,000 requests, including unanswered ones. Among 79,200 timely replies on legitimate files, assume 1% trigger a false alarm. Those 792 delays cost two days at $2,000 per day, or $31.68 per request. Add the $230 fee. A gain requires overlap of at most 138 cases. These are possible endpoints under the stated assumptions. No commercial return was measured.
+
+[Mermaid](overlap-en.mmd) · [Mobile SVG](overlap-en-small.svg) · [Wide SVG](overlap-en.svg)
+
+**Basis** · [Cost study](../../../research/commerce/net-benefit/README.md) · [Exact outcomes](../../../research/commerce/net-benefit/results.json) · [Reproduce the bounds](../../../research/commerce/net-benefit/study.py)
+
+<a name="minimum"></a>
+
+## 19 · Can any loan amount fit?
+
+**Experimental** · In this fictional GPU loan, only the US$1 million cluster has written acceptance. With no extra costs, 90% of its price caps the draw at US$900,000. The ordinary minimum is US$1 million. Commitments of US$2 million remain and the agent has not agreed to this US$900,000 request. The US$100,000 gap leaves no amount within both ordinary limits. These two tests cannot establish loan availability.
+
+<picture>
+  <source media="(max-width: 760px)" srcset="minimum-en-small.svg">
+  <img width="100%" src="minimum-en.svg" alt="In this fictional GPU loan, only the US$1 million cluster has written acceptance. With no extra costs, 90% of its price caps the draw at US$900,000. The ordinary minimum is US$1 million. Commitments of US$2 million remain and the agent has not agreed to this US$900,000 request. The US$100,000 gap leaves no amount within both ordinary limits. These two tests cannot establish loan availability.">
+</picture>
+
+This separate fictional request uses the same filed agreement as plate 17. Here the agent has not agreed to this $900,000 request. Assume a non-initial borrowing outside the top-up provision, $2 million in remaining commitments, no extra fees, premiums or expenses and no other counted costs. All amounts are USD. Cluster A alone has written acceptance. Apply the 90% purchase component only to A.
+
+The highest amount under that calculation falls $100,000 short of the ordinary request minimum. Any change to the amount needs its own timely request and evidence. A separate $900,000 remainder would fit exactly. Leave even one cent of a $900,000.01 remainder undrawn and that exception disappears. The graphic is schematic. These terms alone cannot establish actual availability or authority to borrow.
+
+[Mermaid](minimum-en.mmd) · [Mobile SVG](minimum-en-small.svg) · [Wide SVG](minimum-en.svg)
+
+**Basis** · [Request minimum](../../../research/commerce/record/minimum.md) · [Filed source ledger](../../../research/commerce/nv-downstream/sources.json) · [Combined check](../../../wse/commerce/borrowing.py) · [Commitment examples](../../../wse/commerce/borrowing_examples.py) · [Document check](../../../wse/commerce/draw.py)
+
+**SEC records** · [Exhibit 10.1 §§1.01, 2.03(b) and 4.02(j)](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000129/ex1011.htm)

@@ -43,8 +43,18 @@ GROUPS = (("Parties and rights", "當事人與權利"),
           ("Disclosure, capital and corrections", "揭露、資金與更正"),
           ("NVIDIA and a separate timing test", "NVIDIA 與獨立的時序實驗"),
           ("Named roles and filing dates", "公司角色與申報日期"),
-          ("Shared export limits", "共用出口額度"))
+          ("Limits, loan records and value", "額度、貸款文件與效益"))
 READABLE_BASIS = {
+    "record/minimum.md": ("Request minimum", "申請下限"),
+    "wse/commerce/borrowing.py": ("Combined check", "合併查核"),
+    "wse/commerce/borrowing_examples.py": ("Commitment examples", "承諾額案例"),
+    "record/borrowing.md": ("Loan exercise", "貸款實驗設計"),
+    "nv-downstream/sources.json": ("Filed source ledger", "申報來源紀錄"),
+    "wse/commerce/draw.py": ("Document check", "文件查核"),
+    "wse/commerce/draw_examples.py": ("Fictional loans", "虛構貸款"),
+    "net-benefit/README.md": ("Cost study", "成本研究"),
+    "net-benefit/results.json": ("Exact outcomes", "精確計算結果"),
+    "net-benefit/study.py": ("Reproduce the bounds", "重現上下界"),
     "record/balance.md": ("Test design", "測試設計"),
     "wse/commerce/allocations.py": ("Shared example", "共用額度案例"),
     "wse/commerce/balance.py": ("Balance calculation", "餘額計算"),
@@ -72,7 +82,7 @@ READABLE_BASIS = {
 def basis_link(path, lang):
     key = path.removeprefix("research/commerce/")
     label = READABLE_BASIS[key][lang] if key in READABLE_BASIS else path.rsplit("/", 1)[-1]
-    if lang and key in ("nvidia/README.md", "experiments/README.md", "option/README.md"):
+    if lang and key in ("nvidia/README.md", "experiments/README.md", "option/README.md", "net-benefit/README.md"):
         path = path.replace("README.md", "zh-Hant.md")
     return f"[{label}](../../../{path})"
 

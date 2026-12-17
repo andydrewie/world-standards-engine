@@ -5,6 +5,7 @@ from .timing import compute, h20, receipt
 from .ecosystem import ecosystem
 from .filings import edgar, proxy
 from .balance import balance
+from .decision import minimum, overlap, postdraw
 
 
 def roles(c):
@@ -499,6 +500,9 @@ def draw(plate, code, small):
         "edgar": (edgar, 696, 985),
         "proxy": (proxy, 674, 1006),
         "balance": (balance, 705, 920),
+        "postdraw": (postdraw, 667, 962),
+        "overlap": (overlap, 740, 961),
+        "minimum": (minimum, 702, 940),
     }
     painter, wide, mobile = layouts[plate.key]
     c = Canvas(plate, code, small, mobile if small else wide)

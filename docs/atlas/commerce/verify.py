@@ -10,6 +10,7 @@ from xml.etree import ElementTree as ET
 from playwright.sync_api import sync_playwright
 
 from .build import INDEX, build
+from .canvas import LINE
 from .catalog import CODES, Graph, HERE, PLATES
 from .plates import draw
 
@@ -19,6 +20,8 @@ LABELS = r"""async () => {
     await document.fonts.ready;
     const svg = document.querySelector("svg"), box = svg.getBoundingClientRect();
     const labels = [...svg.querySelectorAll("text")], errors = [];
+    const dividers = [...svg.querySelectorAll('path[stroke="DIVIDER_COLOR"]')]
+      .map(path => [path, path.getBoundingClientRect()]).filter(([, b]) => b.height < .05 || b.width < .05);
     const shapes = [...svg.querySelectorAll("path,circle,rect")].reverse()
       .filter(s => getComputedStyle(s).fill !== "none")
       .map(s => [s, s.getScreenCTM().inverse(), getComputedStyle(s).fill]);
@@ -40,6 +43,16 @@ LABELS = r"""async () => {
                 Math.min(other.bottom,bottom)-Math.max(other.top,top) > 2)
                 errors.push([text, "overlap", other.text]);
         }
+        // A table rule or connector may be covered by a later, opaque label background.
+        for (const [path, rule] of dividers) {
+            if (rule.right <= left || rule.left >= right || rule.top >= bottom-2 || rule.bottom <= top+2)
+                continue;
+            const center = new DOMPoint((Math.max(left,rule.left)+Math.min(right,rule.right))/2,
+                                        (Math.max(top,rule.top)+Math.min(bottom,rule.bottom))/2);
+            const hit = shapes.find(([shape,inv]) => shape.isPointInFill(center.matrixTransform(inv)));
+            if (!hit || !(path.compareDocumentPosition(hit[0]) & Node.DOCUMENT_POSITION_FOLLOWING))
+                errors.push([text, "divider crossing", rule.x, rule.y]);
+        }
         seen.push({text,left,top,right,bottom});
         for (const x of [3/width,0.5,1-3/width]) {
             const center = new DOMPoint(left+width*x, top+height*.5);
@@ -52,7 +65,7 @@ LABELS = r"""async () => {
         }
     }
     return {errors, minContrast, minFont, count: labels.length, width: box.width, height: box.height};
-}"""
+}""".replace("DIVIDER_COLOR", LINE)
 
 
 def require(ok, message):

@@ -185,6 +185,63 @@ PLATES = (
         "合計數量和金額都超過上限。\n\n"
         "本例的內部條件不允許超額，無法據此推定法定規則或容許差額。提請權責人員核准前，"
         "須先核對共用台帳。此項查核不會預留額度，也未指定哪一組優先。")),
+    Plate("postdraw", "experimental", ("research/commerce/record/borrowing.md",
+                                      "research/commerce/nv-downstream/sources.json",
+                                      "wse/commerce/draw.py", "wse/commerce/draw_examples.py",
+                                      "wse/commerce/borrowing_examples.py"), (
+        "The reference is CoreWeave’s 30 March 2026 credit agreement, filed 31 March (DN-CW40). "
+        "The loan and records are fictional. Separately assume the agent agreed to a smaller amount under "
+        "§2.03(b) and the borrower drew it on 4 June. Under the final paragraph of “DC Funding Conditions” "
+        "the acceptance and testing documents stand in for clauses (b)–(d) within the covered scope. "
+        "Title and separate insurance and installation requirements still need review. Some terms are redacted.\n\n"
+        "Assume no extension. Under §1.05 and the example’s bank calendar, Saturday 4 July moves to Monday 6 July. "
+        "The later officer certificate covers delivery, power supply and power contracts. It differs from the "
+        "testing certificate. In a second version, delivery of the report on 6 July becomes known on 8 July. "
+        "Both files look the same on 7 July. The 60-day list covers racks purchased with the loan. "
+        "Individual GPU serials have a separate provision in §5.22(b).",
+        "條款出自 CoreWeave 於 2026 年 3 月 30 日簽訂、3 月 31 日申報的貸款協議（DN-CW40）。"
+        "本例貸款與文件均屬虛構。另假設代理行依第 2.03(b) 條同意較低金額，借款人於 6 月 4 日動支。"
+        "依「DC Funding Conditions」定義末段，在適用範圍內，有書面驗收和測試證明可視為已符合 (b) 至 (d) 款。"
+        "仍須另查所有權、保險及安裝等要求。部分條文內容未公開。\n\n"
+        "假設未展延，按第 1.05 條及本例銀行營業日，7 月 4 日週六順延至 7 月 6 日週一。事後提交的主管證明涵蓋交貨、"
+        "開始供電及供電合約，與動支時的測試證明有別。另一情境中，報告於 7 月 6 日送達，但到 8 日才得知。"
+        "7 日檢視時，兩份檔案看來相同。60 天的期限適用於本筆貸款購置的機櫃序號。個別 GPU 序號另見第 5.22(b) 條。")),
+    Plate("overlap", "experimental", ("research/commerce/net-benefit/README.md",
+                                     "research/commerce/net-benefit/results.json",
+                                     "research/commerce/net-benefit/study.py"), (
+        "Keep every existing remedy. Of 1,000 adverse cases, 800 receive timely replies and 400 could benefit "
+        "from an additional check. Only this check can still prompt a new intervention in time. Its fee displaces "
+        "no other expense. The bars divide those same 400 cases two ways. Match the cases to the 250 the team "
+        "already protects. The drawing uses the first row of the study, with no further limit on the pool.\n\n"
+        "Each newly protected case is worth $100,000 after remedy costs. Divide by all 100,000 requests, including "
+        "unanswered ones. Among 79,200 timely replies on legitimate files, assume 1% trigger a false alarm. "
+        "Those 792 delays cost two days at $2,000 per day, or $31.68 per request. Add the $230 fee. "
+        "A gain requires overlap of at most 138 cases. These are possible endpoints under the stated assumptions. "
+        "No commercial return was measured.",
+        "保留原有補救成果。1,000 件異常案件中，800 件及時取得回覆，其中 400 件可望靠新增查核補救。假設此時僅新增查核"
+        "還來得及促成進一步補救，原有費用也無法省下。兩個長條把同一批 400 件分成兩種情境，須與原團隊已補救的 250 件逐案比對。"
+        "圖中採研究表格第一列，未另設可補救總件數上限。\n\n"
+        "每多補救一件，扣除補救成本後可保全 100,000 美元。分母為全部 100,000 筆查詢，包括未獲回覆者。"
+        "79,200 件按時回覆的正常案件中，假設 1% 誤報。這 792 件各延誤兩天，每天損失 2,000 美元，"
+        "平均每筆查詢損失 31.68 美元，另付 230 美元查詢費。重疊至多 138 件才有正效益。"
+        "以上為假設條件下的兩個極端情境，尚未實測商業報酬。")),
+    Plate("minimum", "experimental", ("research/commerce/record/minimum.md",
+                                     "research/commerce/nv-downstream/sources.json",
+                                     "wse/commerce/borrowing.py", "wse/commerce/borrowing_examples.py",
+                                     "wse/commerce/draw.py"), (
+        "This separate fictional request uses the same filed agreement as plate 17. Here the agent has not "
+        "agreed to this $900,000 request. Assume a non-initial borrowing outside the top-up provision, $2 million in remaining "
+        "commitments, no extra fees, premiums or expenses and no other counted costs. All amounts are USD. "
+        "Cluster A alone has written acceptance. Apply the 90% purchase component only to A.\n\n"
+        "The highest amount under that calculation falls $100,000 short of the ordinary request minimum. "
+        "Any change to the amount needs its own timely request and evidence. A separate $900,000 remainder "
+        "would fit exactly. Leave even one cent of a $900,000.01 remainder undrawn and that exception disappears. "
+        "The graphic is schematic. These terms alone cannot establish actual availability or authority to borrow.",
+        "本圖另設一筆虛構申請，採用第 17 圖的同一份公開協議。本例代理行未同意這筆 90 萬美元的申請。假設並非首次動支，也不適用追加動支條款。"
+        "剩餘承諾額為 200 萬美元，沒有額外手續費、溢價、支出或其他計入成本。金額均為美元。"
+        "只有叢集 A 取得書面驗收，故僅按 A 的採購價計算 90%。\n\n"
+        "按此算法，最高金額仍比一般申請下限少 10 萬美元。更改金額須另備佐證並如期重新申請。若剩餘承諾額正好為 90 萬美元，"
+        "申請全額即可符合這項例外。若剩餘 900,000.01 美元，少申請一美分就無法適用。圖中距離未按比例繪製。僅憑這些條款無法確認實際可貸額或動支權限。")),
 )
 
 

@@ -1,0 +1,29 @@
+flowchart TB
+    accTitle: Which record needs follow-up?
+    %% title: Which record<br/>needs follow-up?
+    accDescr: Assume a 4 June 2026 draw under the GPU cluster acceptance route, with the agent’s agreement to this smaller amount. As of 7 July, delivery of the data hall report due 6 July remains unverified. The separate delivery and power certificate arrived on 2 July. Rack serial numbers are due on 3 August. Check the report before drawing conclusions about default.
+    %% topic: GPU loan · 7 Jul 2026
+    route["§1.01 · Acceptance route"]
+    accept["Written acceptance for<br/>each counted cluster"]
+    testing["Agent received the<br/>testing certificate"]
+    loan["Draw assumed<br/>4 Jun<br/>Agent agreed to less"]
+    early["30 days · §5.29<br/>Due 6 Jul<br/>4 Jul was a Saturday"]
+    report["Data hall report<br/>Delivery unverified"]
+    completion["Delivery and power<br/>certificate<br/>Delivered 2 Jul"]
+    later["60 days · §5.22(a)<br/>Due 3 Aug"]
+    rack["Rack serial numbers<br/>27 days left"]
+    action["Check report delivery.<br/>On 7 Jul 2026 the file alone<br/>cannot establish default."]
+    accept & testing --- route
+    route --- loan
+    loan --> early & later
+    early --> report & completion
+    later --> rack
+    report & completion & rack --> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class action ink
+    classDef urgent fill:#ffead4,color:#792e11,stroke:#923f1c
+    class report urgent
+    classDef pending fill:#dcebed,color:#205477,stroke:#205477
+    class rack pending
+    classDef timely fill:#dcefe3,color:#09685d,stroke:#09685d
+    class completion timely

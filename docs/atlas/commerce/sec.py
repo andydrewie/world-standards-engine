@@ -1,7 +1,16 @@
-"""Links for the two filing plates. Check these exact paths against the local source ledgers."""
+"""Official exhibit and filing links. Check these exact paths against the local source ledgers."""
 ORIGIN = "https://www.sec.gov/Archives/edgar/"
 ISSUER = ORIGIN + "data/1045810/"
+AGREEMENT = ORIGIN + "data/1769628/000176962826000129/ex1011.htm"
 RECORDS = {
+    "postdraw": (
+        ("DN-CW40", AGREEMENT, "Exhibit 10.1 §§1.01, 1.05, 2.03(b), 5.22 and 5.29",
+         "附件 10.1 第 1.01、1.05、2.03(b)、5.22 及 5.29 條"),
+    ),
+    "minimum": (
+        ("DN-CW40", AGREEMENT, "Exhibit 10.1 §§1.01, 2.03(b) and 4.02(j)",
+         "附件 10.1 第 1.01、2.03(b) 及 4.02(j) 條"),
+    ),
     "edgar": (
         ("staff", ISSUER + "000000000025007684/filename1.pdf",
          "Staff letter p. 1, comment 1", "證交會人員來函第 1 頁，意見 1"),

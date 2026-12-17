@@ -372,6 +372,41 @@ def compare(previous, current):
                 after[key]["state"]=="supported" and
                 attested(new,link)<=max(attested(old,link), old["asOf"])):
             dropped.append(key)
+    # Changing the proposed amount alone can genuinely cure an overage.
+    # Replacing the books, contract cap or a measured recovery time is a
+    # different claim. A later report about cash cannot cure a stale drawing.
+    # Require a fresh check of each changed premise that could have removed
+    # the adverse result, even if a reviewer also changes the nominal amount.
+    guards = (
+        ("invoice-balance","invoice","terms.faceMinor terms.paidMinor"),
+        ("presentation-match","undertaking","terms.faceMinor terms.paidMinor terms.expiry"),
+        ("presentation-match","presentation","terms.presentedOn terms.documents terms.bankDeadline"),
+        ("bank-role","undertaking","terms.independent terms.bankRole terms.instrumentType terms.law"),
+        ("commitment-limit","authority","terms.limitMinor terms.checker"),
+        ("capital-cap","exposure","finance.outstandingMinor"),
+        ("capital-stress","liquidity","finance.cashMinor finance.committedMinor finance.stressMinor"),
+        ("capital-stress","control","terms.integrateMinor"),
+        ("capital-recovery","recovery","finance.restoreDays finance.stockDays finance.alternate"),
+        ("capital-concentration","recovery","finance.shareBps"),
+        ("security-limit","priority","terms.seniorMinor terms.collateralMinor terms.haircutBps terms.asset"),
+        ("security-limit","invoice","terms.faceMinor terms.paidMinor"),
+    )
+    def requires_update(key,link,fields):
+        return (key in before and link in before and before[key]["state"] in ("block","conflict")
+                and key in after and after[key]["state"] in ("supported","open")
+                and any(get(previous,field)!=get(current,field) for field in fields)
+                and attested(new,link)<=max(attested(old,link),old["asOf"]))
+    for key,link,fields in guards:
+        if requires_update(key,link,fields.split()):
+            dropped.append(key)
+    for key,rule in before.items():
+        if rule["state"] not in ("block","conflict"):
+            continue
+        for field in rule["inputs"]:
+            if field.startswith("regulatory."):
+                link = EVIDENCE_OWNERS.get(field.split(".",1)[-1])
+                if link and requires_update(key,link,[field]):
+                    dropped.append(key)
     if "capital-stress" in before:
         active_flows = {v["id"]:v for v in current["finance"]["ladder"] if v["recordedOn"]<=new["asOf"]}
         for v in previous["finance"]["ladder"]:

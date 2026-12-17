@@ -50,6 +50,7 @@ For full verification put `python`, `python3`, `node`, `git`, `bash`, `openssl`,
 
 * [Lean sources](../../engine/Wse/Commerce.lean) and the [source lock](record/kernel.sha256) are included. Make the toolchain in [lean-toolchain](../../lean-toolchain) available before going offline. The kernel verifies its source manifest. No assurance of a trusted binary or operating system follows from that manifest.
 * The controlled [intake experiment](capture/) uses a Linux host, Poppler `pdftotext` and `pdftoppm`, Tesseract 5 with English data, FFmpeg and FFprobe with the filters and codecs in [samples.py](capture/samples.py), including Flite, DejaVu Sans and the local PocketSphinx US English model. The run used FFmpeg 7.1.5 and Tesseract 5.5.0. The tested PocketSphinx 5.0.4 CPython 3.12 x86-64 wheel SHA-256 was `efd1ab4a14560764b4d635f4995994e6d94d6fa70a00f5e38d08418a90ea8547`. The recognition output is an experiment in fallibility. Confirm all source terms.
+* For the offline research library use Pandoc 3.1.11.1 with its GFM reader and `--sandbox`, plus lxml. The static text pages have no scripts. Both interactive players use the pinned response archive.
 * Install the [Atlas fonts](../../docs/atlas/commerce/EDITING.md), including Noto CJK, Liberation and DejaVu. Use Playwright with an isolated local Chromium and set `WSE_CHROMIUM_BIN` to its path. `MERMAID` is a trusted browser bundle, the tested Mermaid 11.12.2 distribution file with SHA-256 `d0830a6c05546e9edb8fe20a8f545f3e0dc7c4c3134d584bad9c13a99d7a71e0`. It is needed for the editable graph test. The saved images are SVG.
 * The [public filing profile](../../adapters/company_ixbrl/) supports reprocessing issuer files and taxonomies from a local cache. Set `WSE_COMPANY_IXBRL_CACHE` only to the independently acquired collection matching its manifest. The inherited test for those originals skips without it. Report that skip as such. Do not redistribute third-party taxonomies.
 
@@ -153,3 +154,16 @@ Keep the primary material separate from the synthetic cases. Acceptance on synth
 第四節的 `--list` 可先列出每一項命令及預期結束碼。`--all` 加上瀏覽器、向量圖與既有功能，另指定 `--site` 才會檢查綁定版本的完整網站及影片。請用全新的專案外目錄，查看 `receipt.json` 和逐項紀錄。原始檔與授權條款須依第六節分開檢查。
 
 兩項負面測試必須保留。舊評分認為 W03、W06 可送審，新條件仍要求補證。另一項爭議是兩份檔案之間能否反向沿用更正。一般模式確認失敗可重現，`--strict` 會把這些差異列為不通過。沒有任何測試能授權出貨、付款或公開資料。
+
+## 6 · Read locally and check print quality
+
+The reader is an index of the underlying records. It contains no trusted approval service. Open `index.html` or `zh-Hant.html` in the unpacked library. On a phone, try `reading-en.html` or `reading-zh-Hant.html` in a browser. The two standalone files contain the assessment, paper, institutional study and acceptance notes. Source locators in these files identify material in the bundle. The full library lets you follow the links. The interactive `workbench-*.html` files have separate script and decompression requirements. Use the terminal or local application for new transactions.
+
+To repeat only the typesetting and navigation checks after building the saved cases, choose new destinations outside the checkout. This uses the system Pandoc and locally installed Chromium. During browser testing Playwright supplies the generated files directly. No real server or access to the cited websites is needed.
+
+~~~sh
+python -m operations.commerce_library --book "$work/complete/cases.json.gz" --out "$work/edition"
+python -m tests.commerce.library "$work/edition" --full --pdf "$work/papers"
+~~~
+
+The validator checks local paths, section IDs, responsive image choice, overflow, mobile table labels, contents navigation and selectable text in the English and Chinese papers. It requires vector output, a minimum measured text size of 8.45 points and no missing measured segments. The dedicated Atlas check separately matches source labels to its printed vector plates. Font versions, print engines, metadata and timestamps affect PDF bytes. Neither a rendering test nor an accessible structure tree establishes usability for all people and devices. The links to independent publications require a network if a reader deliberately follows one. They can change and are outside the offline link check.

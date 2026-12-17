@@ -170,9 +170,12 @@ def schedule(opts,out):
     add("reader","all-demos",["py","-m","apps.commerce.archive","--build","--book",book,"--out",out/"index.html"])
     add("reader","localized",["py","-m","apps.commerce.archive","--book",book,"--lang","zh","--out",out/"zh-Hant.html"])
     add("reader","integrity",["py","-m","research.commerce.record.edition",book])
+    add("reader","reports",["py","-m","operations.commerce_library","--book",book,"--out",out/"library"])
+    add("reader","references",["py","-m","tests.commerce.library",out/"library"])
     add("atlas","vector-print",["py","-m","docs.atlas.commerce.verify","--mermaid",opts.mermaid,"--proof-dir",out/"proofs"])
     add("atlas","bookmarks",["py","-m","docs.atlas.commerce.proof_text",out/"proofs","--booklets",out/"art","--edition","2026-12-17"])
     add("web","browser",["py","-u","-m","tests.commerce.browser","--book",book,"--full"])
+    add("web","reading",["py","-u","-m","tests.commerce.library",out/"library","--full","--pdf",out/"print"])
     local("web","disclosure-test","browser.py","-ui",root=True)
     if opts.site:
         base=opts.site.resolve()

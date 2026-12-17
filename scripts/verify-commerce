@@ -80,6 +80,7 @@ def schedule(opts,out):
     for name in ("calendar_check.py --both --check","pause_check.py --check","selection.py"):
         local("historic","crit-synthesis",name,"-"+name.split(".")[0],root=True)
     local("money","net-actual","replay.py")
+    local("money","desk-race","verify.py",root=True)
     local("money","wire-test","verify.py --root .",root=True)
     local("money","wire-test","grade.py --root . --graded --check research/commerce/wire-test/first.json","-graded",root=True)
     local("money","draw-test","repeat.py")

@@ -1,4 +1,4 @@
-# 提早三天取得紀錄，值得多付 80 美元嗎？
+# 提早三天使用紀錄，值得多付 80 美元嗎？
 
 [English](README.md) · [試算程式](../../../wse/commerce/option.py) · [事前固定的題目](challenge.tsv) · [敏感度表，單位為美分](sensitivity.tsv)
 

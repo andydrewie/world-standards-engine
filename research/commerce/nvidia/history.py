@@ -163,7 +163,7 @@ def derive(visible):
             "Standalone H20 add-back at reported sales. The issuer's full non-GAAP bridge has other adjustments.")
     compare("h1-net-charge", {"q1Charge": "h20-charge", "q2Release": "h20-release"},
             "q1Charge + q2Release", lambda a, b: a + b, "USDm",
-            "H20 first-half pretax net charge. See the independent reported net figure in fy26-h1-net.")
+            "H20 first-half pretax net charge. Compare the same issuer’s reconciliation in fy26-h1-net.")
     compare("q1-china-presentation", {"q1HQCN": "china-hk-headquarters", "q1BillingCN": "china-hk-billing"},
             "q1HQCN - q1BillingCN", lambda a, b: a - b, "USDm",
             "Same Q1 FY2026, two geographic presentations of the same worldwide revenue.")

@@ -144,7 +144,7 @@ function costs(x){
  ${metric(tr("Earlier on same record","同一紀錄提早天數"),c.sameRecordLeadDays??"—")}
  ${metric(tr("Additional cost","新增成本"),money(c.incrementalCostMinor))}</div>`;
  const side=(k,v)=>`<div class="paper flow"><h3>${k} · ${tr(...accessLabel[k])}</h3>
- ${dl([[tr("First signal","首個警訊"),v.firstSignalOn],[tr("Cost to date","累計成本"),money(v.costMinor)],
+ ${dl([[tr("Earliest current signal","目前有效的最早訊號"),v.firstSignalOn],[tr("Access cost to deadline","截至期限的查證費"),money(v.costMinor)],
  [tr("Time left in days","剩餘天數"),v.marginDays],[tr("Ready in time","來得及處理"),lag?flag(k==="D"?lag.candidateTimely:lag.baselineTimely):"—"]])}</div>`;
  let price=note(tr("The file lacks a usable valuation. A numeric benefit is withheld.","缺乏有效估值，無法量化效益。"),true);
  if(c.status==="conditional"&&lag){
@@ -161,7 +161,7 @@ function costs(x){
  return `<div class="flow"><h2>${tr("At the last opportunity","最後可行日")} · ${x.optionThrough}</h2>
  <p>${tr("Both desks get the same response time. Move it from zero to two days and check whether the earlier record changes the set of possible actions.","雙方使用相同的處理天數。從零天改為兩天，檢查提早取得紀錄是否增加可行選項。")}</p>
  ${costs}<div class="split">${side(x.baseline,a)}${side("D",d)}</div>${price}
- ${note(tr("Separate legitimate-order stress · added access and delay at US$2,000 per day through this cutoff. Net ","另測正常訂單因補取資料及延遲產生的影響，每天假設 2,000 美元。至此日淨額 ")+money(c.netIfLegitimateMinor))}
+ ${note(tr("Legitimate order · extra access plus delay at US$2,000 per day through the deadline. Later waiting costs remain unobserved here. Net ","正常訂單另計查證費，延遲每日假設 2,000 美元。只算到截止日，後續等待成本未知。淨額 ")+money(c.netIfLegitimateMinor))}
  <p class="small">${tr("All amounts are synthetic. A record that arrives earlier may still miss the action deadline. The outcome and preventable loss at NVIDIA are unknown.","金額均為虛構。即使提前收到紀錄，仍可能來不及行動。輝達的反事實結果與可避免損失未知。")}</p>
  ${jsonBox(tr("All current assumptions and lag tests","假設與時間敏感度"),x)}
  ${download("option-"+state.scene,x)}</div>`;

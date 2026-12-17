@@ -154,19 +154,19 @@ function atlas(){
 }
 function home(){
  const moments=[
-   [tr("30 Jan","1 月 30 日"),tr("A public warning","公開政策訊號"),tr("A House letter asks for H20 controls. Procurement can identify orders still open to change.","眾議員公開信要求管制 H20。採購可先查哪些訂單尚可調整。")],
+   [tr("30 Jan","1 月 30 日"),tr("A public warning","公開政策訊號"),tr("Two House members ask officials to consider H20 controls. Procurement can check which orders are still open.","兩名眾議員公開提請考慮管制 H20。採購可先查哪些訂單尚可調整。")],
    [tr("9 Apr","4 月 9 日"),tr("A license requirement","收到許可要求"),tr("NVIDIA later reported receiving a direct instruction. Other desks still need their own evidence.","輝達事後披露當日接獲指令。其他單位須另行確認。")],
-   [tr("15 Apr","4 月 15 日"),tr("The notice becomes public","公司對外揭露"),tr("The filing estimates charges of up to about US$5.5 billion. The amount remains preliminary.","公司申報費用初估上限約 55 億美元，尚未定案。")]];
+   [tr("15 Apr","4 月 15 日"),tr("NVIDIA reports the requirement","公司對外揭露"),tr("The filing estimates charges of up to about US$5.5 billion. The amount remains preliminary.","公司申報費用初估上限約 55 億美元，尚未定案。")]];
  const shelf=[
    [tr("Exposure","財務曝險"),tr("What could still be changed?","哪些承諾還能改？"),
     tr("A timely warning helps only if a right remains open. Test the last date to reduce an order and the cost of waiting.","警訊要有價值，必須還能行使權利。查明最後減量日與等待成本。"),"finance",tr("Check linked financing","檢視關聯融資")],
    [tr("Downstream use","下游用途"),tr("Who will use the hardware?","誰實際使用設備？"),
-    tr("A valid invoice names a buyer. It cannot establish the tenant using a server. Change that one role and see what reopens.","發票可以確認買方，卻無法查明誰租用伺服器。改變這個角色，查看哪些結論須重審。"),"review",tr("Inspect a fictional order","覆核虛構訂單")],
+    tr("An invoice can identify the billed entity. Verify the contracting buyer and the tenant separately. Change the user and see what reopens.","發票可指明開票對象。另查締約買方與租戶。換個使用者，查看哪些結論須重審。"),"review",tr("Inspect a fictional order","覆核虛構訂單")],
    [tr("Resilience","商業韌性"),tr("Does more evidence help?","多一份證據有用嗎？"),
     tr("A second record can uncover a mismatch or repeat the same mistake. Compare a capable desk and three levels of access.","第二份紀錄可能揭露不符，也可能重複同一錯誤。比較專業人員與三種存取條件。"),"trial",tr("Compare four conditions","比較四種條件")]];
  return `<div class="hero"><section>${kicker(tr("Semiconductors · Historical study","半導體｜歷史研究"))}
  <h1>${tr("What could NVIDIA have known in time?","輝達能提早知道什麼？")}</h1>
- <p class="read">${tr("An analyst discussed H20 risk in December 2024. A House committee then raised it 69 days before NVIDIA received the licensing instruction. Which orders could still change, and at what cost? The public record leaves that open.","2024 年 12 月已有分析師討論 H20 風險。美國眾議院一個委員會隨後提出建議，69 天後輝達接獲許可要求。哪些訂單還能改、代價多少？公開紀錄仍無解答。")}</p>
+ <p class="read">${tr("An analyst discussed H20 risk in December 2024. Two House members raised it 69 days before the instruction NVIDIA later reported. Which orders could still change, and at what cost? The public record leaves that open.","2024 年 12 月已有分析師討論 H20 風險。兩名美國眾議員隨後提出建議。輝達事後披露，69 天後接獲許可要求。哪些訂單還能改、代價多少？公開紀錄仍無解答。")}</p>
  <div class="actions">${go(tr("Replay 9 April","回到 4 月 9 日"),"opening","btn")}${go(tr("Explore the companies","查看商務關係"),"companies")}${go(tr("Try a transaction","試做一筆交易"),"review")}</div></section>
  <aside class="dark"><div class="eyebrow">${tr("H20 · Three dates in 2025","H20｜2025 年三個關鍵日")}</div><ol class="dates">${moments.map(([date,title,copy])=>`<li><time>${date}</time><i class="dot"></i><div><b>${title}</b><span class="small">${copy}</span></div></li>`).join("")}</ol>
  <div class="caption">${tr("On 28 May, NVIDIA reported a US$4.538 billion charge. Avoidable loss remains unknown.","5 月 28 日，輝達披露 45.38 億美元費用。可避免的損失仍未知。")}</div></aside></div>

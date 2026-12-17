@@ -35,7 +35,7 @@ For a covered line, the chance under these weights of assignment to any particul
 
 The model assumes perfect findings upon arrival, so **zero misses and zero false adverse findings are built into the main case**. The cost of abstention is visible. By assumption each pending pair includes one unaffected line. The two additional information families interact. Faster HQ evidence alone saves three unaffected line-days but earns no credit. The faster letter alone earns $7,500 more. Obtaining both raises the mean another $7,500 beyond those separate effects.
 
-B has no orders, roles or private notice. The H20 policy watch is public from January 30. The actual notice is public from April 15, five calendar days after the fictional review. We cannot score a competent public-only system as clearing or failing lines it never saw. As misuse bounds, treating silence as clearance at review would miss all 576 affected lines and treating uncertainty as a universal restriction would falsely flag all 576 unaffected lines.
+B has no orders, roles or private notice. The H20 policy watch is public from January 30. NVIDIA reported the requirement on April 15, five calendar days after the fictional review. We cannot score a competent public-only system as clearing or failing lines it never saw. As misuse bounds, treating silence as clearance at review would miss all 576 affected lines and treating uncertainty as a universal restriction would falsely flag all 576 unaffected lines.
 
 ### When the advantage disappears
 

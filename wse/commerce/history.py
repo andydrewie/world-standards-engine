@@ -152,6 +152,7 @@ def _clocks(mapped, items):
         else:
             continue
         readings.append(dict(record=source,clock=t,key=k,stamp=row["source_stamp"],
+                    relation="related-release" if k=="J30" else "document",
                     referenceDay=row["comparison_day"],eastern=row["New_York"],
                     taipei=row["Taipei_and_Singapore"],dayOffset=int(row["date_shift_days"])))
     return readings
@@ -202,7 +203,7 @@ def _snapshot(on, actor, condition, material):
     cards = desk.role(actor)
     milestones = [x for x in desk.STEPS if x[1] in known]
     highlights = dict.fromkeys([key for _,key,*_ in milestones if key in mapped]+
-                               [k for k in (*CONTROL,"FD-012","CT-030","CT-031","CT-032","CR-022") if k in mapped])
+                               [k for k in (*CONTROL,"FD-012","CR-020","CT-030","CT-031","CT-032","CR-022") if k in mapped])
     overlap = graph.reconcile(list(mapped.values()))
     context = [{**mapped[k],"overlap":overlap[k][0]} for k in highlights]
     calculations = filings.derive(list(public.values()))

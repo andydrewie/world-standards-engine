@@ -112,7 +112,7 @@ World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸
 
 ## 出口商來得及知道什麼？
 
-[2024 年 12 月已有分析師討論 H20 風險](research/commerce/precursor/README.md)。2025 年 1 月 30 日，美國眾議院一個委員會[公開建議](research/commerce/nv-controls/README.md)考慮管制 H20。輝達後來披露，4 月 9 日收到許可要求通知。**相隔 69 天，已有理由盤點曝險。** 公開紀錄無法證明哪一筆訂單當時仍可撤改，也無法估算輝達原本能少認列多少費用。
+[2024 年 12 月已有分析師討論 H20 風險](research/commerce/precursor/README.md)。2025 年 1 月 30 日，兩位美國眾議員[公開建議](research/commerce/nv-controls/README.md)考慮管制 H20。輝達後來披露，4 月 9 日收到許可要求通知。**相隔 69 天，已有理由盤點曝險。** 公開紀錄無法證明哪一筆訂單當時仍可撤改，也無法估算輝達原本能少認列多少費用。
 
 <picture>
   <source media="(max-width: 760px)" srcset="docs/atlas/commerce/ecosystem-zh-small.svg">

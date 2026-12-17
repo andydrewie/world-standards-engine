@@ -2,7 +2,7 @@
 
 [繁體中文](zh-Hant.md) · [Calculator](../../../wse/commerce/option.py) · [Frozen design](design.md) · [Sensitivity table in cents](sensitivity.tsv)
 
-**Only if something useful changes in those three days.** In the fictional receiving dispute, the bilateral file costs $150. The same observation is usable three days earlier through a network costing $230. If a competent desk needs one day to respond, both files support a request by the deadline. The network costs $80 extra. If the desk needs two days, only the network file arrives in time. The least net improvement covering that difference is **$80**. The first positive return needs **$80.01**. A refused request leaves the full $80 cost.
+**Only if something useful changes in those three days.** In the fictional receiving dispute, the bilateral file costs $150. The same observation is usable three days earlier through a network costing $230. If a competent desk needs one day to respond, both files support a request by the deadline. The network costs $80 extra. If the desk needs two days, only the network permits use in time. The least net improvement covering that difference is **$80**. The first positive return needs **$80.01**. A refused request leaves the full $80 cost.
 
 A decision-maker would need a defensible response timetable and a feasible commercial remedy before paying that premium. The $100,000 stress below is a hypothetical improvement after remedy costs, still before review costs. Every result compares the candidate with the baseline on **one invented lot**. No savings were observed.
 

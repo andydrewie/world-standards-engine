@@ -57,7 +57,8 @@ The relevant fiscal year is **FY2026**, which ended on 25 January 2026. Q1 and Q
 | 28 May | About 1,900 + 2,600 | H20 inventory provision plus H20 excess-order charge. The rounded sum explains the reported 4,500. [Q126] |
 | 28 May | 4,538 | More precise Q1 charge from the CFO’s reconciliation. The arithmetic gap to 5,500 is about 962. NVIDIA attributed the lower charge to reuse of some materials. The record supplies no unit-level calculation of value recovered. [C126] [Q126] |
 | 27 August | (180) | Q2 release associated with previously reserved H20 inventory. It sits inside the wider 501 of releases across products. [Q226] [C226] |
-| 27 August | **4,358** | First-half pretax net charge, independently shown in the issuer’s reconciliation. **4,538 − 180 = 4,358**. [C226] |
+| 27 August | **4,358** | First-half pretax net charge in the same issuer’s reconciliation. **4,538 − 180 = 4,358**. [C226] |
+| 19 November 2025 | Insignificant | The [Q3 commentary](https://www.sec.gov/Archives/edgar/data/1045810/000104581025000228/q3fy26cfocommentary.htm) describes Q3 in qualitative terms. See CR-020. |
 | 25 February 2026 | Insignificant | The Q4 commentary characterizes Q3 and Q4 H20 charges or releases this way. The source does not establish exact zeros. [C426] |
 
 The accounting entry says little by itself about timing of cash. The Q1 note shows roughly $5.3 billion of total inventory and excess-order provisions across products. Within that, $2.3 billion concerned stock and $3.0 billion excess orders. The all-product excess purchase obligation **liability balance** rose from $2,095 million to $4,310 million. Adding that ending balance to the charge would count some exposure twice and mix an ending balance with a period expense. Obtain the supplier-level roll-forward, remaining unavoidable payments, secured interests and evidence of later deployment before valuing a recovery. [Q126]

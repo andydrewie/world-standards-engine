@@ -2,7 +2,7 @@
 
 [繁體中文](zh-Hant.md) · [Design locked before scoring](design.md) · [Daily decisions](observations.json) · [Removal tests](effects.json) · [Separate blinded assessment](../counterfactual-test/README.md)
 
-The disputed record reached the desk on 4 June. The exporter could use it under a bilateral agreement on 7 June. An amendment could still be **requested** on 8 June. The ordinary local file arrived on 9 June. In this invented case the third day gained by the network moved the inquiry earlier, but the bilateral review was already in time. Reproducing the same information arrival locally removed the entire timing difference.
+The disputed record reached the desk on 4 June. The exporter could use it under a bilateral agreement on 7 June. An amendment could still be **requested** on 8 June. The ordinary local file arrived on 9 June. In this invented case the third day gained by the network moved the inquiry earlier, but a bilateral reviewer with at most one response day could also ask in time. [A slower response changes the comparison.](../option/README.md) Reproducing the same information arrival locally removed the entire timing difference.
 
 ## A test of information, timing and cost
 

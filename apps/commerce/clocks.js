@@ -13,8 +13,9 @@ function clockCards(x){
  const items=stamps.slice().reverse().map(row=>{
   const doc=x.public.find(t=>t.references.some(r=>r.id===row.record));
   const label=doc?.id||row.record;
-  return `<section class="record"><div class="row"><b>${e(row.key)} · ${e(map[row.clock])}</b>${evidenceLink(label)}</div>
+  return `<section class="record"><div class="row"><b>${e(row.key)} · ${e(row.relation==="related-release"?tr("Related news release","相關新聞稿"):map[row.clock])}</b>${evidenceLink(label)}</div>
    <div class="metrics clocks">${metric(tr("New York","紐約"),fmt(row.eastern))}${metric(tr("Taipei & Singapore","臺北與新加坡"),fmt(row.taipei))}</div>
+   ${row.relation==="related-release"?paragraph(tr("This timestamp is for the accompanying release. The letter’s first download time is unknown.","此時刻屬於相關新聞稿。無從得知誰何時首次下載信件。")):""}
    ${row.clock==="acceptance"?`<p class="small">${tr("US filing date","美國申報日")} · ${row.referenceDay}</p>`:""}
    ${row.clock==="covered-entry"?paragraph(tr("This is the announced start for covered entries, subject to exceptions.","此為公告列明的適用起算時間，仍有例外。")):""}</section>`;
  });

@@ -148,6 +148,8 @@ A [two-edition legal check](legal-review/README.md) reconstructs the prior code 
 
 ## 6 · Audit originals separately
 
+[Compare every source behind the relationship map](record/public-receipts.md) · [繁體中文說明](record/public-receipts.zh-Hant.md). The baseline checks the index. To compare all 232 actual copies, use `python -m research.commerce.record.receipts --public-files "$public_source_dir"` with one or more dedicated public-only directories. A missing original fails this optional comparison.
+
 The source registries preserve publisher, scope, identifiers, dates, locators and hashes where available. They do not grant redistribution rights. Check access terms before acquiring any third-party record. When a live publisher has replaced the file, record that separately and compare with the named historical object. Never silently update a hash.
 
 | Question | Starting points for original-file checks |

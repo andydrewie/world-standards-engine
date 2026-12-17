@@ -51,6 +51,7 @@ def schedule(opts,out):
         add(group,path.replace(".","-"),"py -m research.commerce."+path+" "+flags)
     add("prepare","kernel","lake build wse-commerce Wse.CommerceProofs")
     mod("baseline","record.library")
+    mod("baseline","record.receipts")
     add("baseline","audit","py -m research.commerce.record.recount --git")
     add("baseline","old-catalog","py -m wse.coverage --check")
     add("core","commerce-cases","py -m unittest discover -s tests/commerce -v")

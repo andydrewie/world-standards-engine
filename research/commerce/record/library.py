@@ -16,6 +16,10 @@ def resolve(key, zh):
     if not base.is_dir():
         if not base.is_file():
             raise ValueError(key)
+        if zh and base.suffix==".md":
+            translated=base.with_suffix(".zh-Hant.md")
+            if translated.is_file():
+                return translated.relative_to(ROOT).as_posix()
         return key
     options=["README.md"]
     if zh:

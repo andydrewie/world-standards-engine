@@ -48,6 +48,7 @@
 
 ### 供應鏈有哪些關係能成立？
 
+* [五筆觀察、兩份檔案，如何追溯到同一篇公告？](record/public-receipts.zh-Hant.md)
 * [核對晶圓、記憶體、封裝、測試佐證](nv-upstream/zh-Hant.md)
 * [分清系統、通路、雲端及機房營運方](nv-downstream/README.zh-Hant.md)
 * [有佐證才連結機架、發票與融資契約](bridges/zh-Hant.md)

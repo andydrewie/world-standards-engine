@@ -152,3 +152,8 @@ The integrated candidate at `f511c5d` received both dated shareholder informatio
 * All ten original intake file hashes still match. A read-only check of GitHub returned the same public main and Pages heads as at intake. No public action.
 * The first single-branch transfer included 34 public commits and 214 private commits. Preserving the original shallow marker made a local, independently verifiable repository possible without fetching older unrelated history. Check the final count on the delivery manifest.
 * The recovery experiment reproduced on four further runs. The intermediate reader yielded 988 HTML documents, 914 viewport readings and six vector print editions. A final typesetting pass reduces excess space between references. Rebuild the final release and record those results outside this tree.
+
+## 20:10–20:19 UTC · Challenge source coverage and delivery
+
+* The independent first pass found 226 of 232 captured bodies. Six records were stored with the study of existing service tools. Recovered the missing links and repeated the comparison against all seven relationship files. All 382 observations mapped to the corresponding bytes. Reviewed the two versions of one announcement, which accounted for five observations. Keep the [index audit](public-receipts.md) and the original-file comparison distinct.
+* Discovered residual Git bundle wording in the operator guide. Both language editions now refer to the verified, self-contained local repository. The source inspection command and five targeted tests were added after the initial full run began at 0ada8ca. Record the exact revision of every run and repeat the checks on the delivery revision.

@@ -33,7 +33,9 @@ For the last command the supplier appeared in an outlook. A literal mention is p
 
 ## Set up a private copy
 
-Use the supplied development checkout or clone the **private Git bundle**. Public main does not contain this edition. These examples assume a Unix-like shell at the repository root, Python 3.12, Bash and Git. Install [Elan](https://lean-lang.org/install/) and the toolchain in [lean-toolchain](../lean-toolchain) before going offline. Keep the bundle private. A full clone is necessary to replay historical commits.
+Use the supplied checkout or unpack the private archive and [clone its local `WSE.git` folder](../research/commerce/VERIFY.md). Public main does not contain this edition. The archive preserves every Phase II commit required by the comparisons. No earlier history needs to be fetched. Keep this copy private.
+
+Run these commands from the cloned repository root with Python 3.12, Bash and Git. Install [Elan](https://lean-lang.org/install/), the toolchain in [lean-toolchain](../lean-toolchain) and Python dependencies before going offline.
 
 ~~~sh
 python3.12 -m venv .venv

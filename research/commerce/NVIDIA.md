@@ -132,6 +132,8 @@ In a [separate synthetic challenge](principal-test/assessment.md), the role-only
 
 Treat each link as its own proposition. A confirmed statement about one process step cannot authenticate the adjacent step. The [interactive map](replay/README.md) admits observations by date. Use a name filter for orientation, then inspect the original wording, organizations in collective lists, period, product and limits. The [BOM and packaging study](nv-upstream/README.md) and [system and cloud contracts](nv-downstream/README.md) include the negative searches and qualifications.
 
+**Five observations, one announcement.** In a [separate check of all 232 captured files](record/public-receipts.md), two copies of NVIDIA’s April 2025 manufacturing announcement differed in length. Their article texts matched. Three upstream observations and two about systems came from this one announcement. They cannot corroborate each other.
+
 ### Production, assembly and distribution
 
 * **Wafers and memory.** NVIDIA's manufacturing disclosures name TSMC and Samsung Electronics as foundries. Separate Samsung legal names across the memory disclosures. SK hynix reported HBM3 sample evaluation and anticipated H100 supply in June 2022. Micron described HBM3E integration for H200 in February 2024. There is product-level support for particular relationships. Substituting H20 for either product breaks the inference. [Six annual editions and supplier releases](nv-upstream/SOURCES.md)

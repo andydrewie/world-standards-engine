@@ -33,7 +33,9 @@ python -m wse.commerce mentions --date 2022-05-23 --party ASUS --brief zh
 
 ## 在本機執行
 
-使用交付的開發副本，或從私有 Git 封存檔建立完整副本。公開主分支尚無這一版。下列指令假設您在儲存庫根目錄，以 Bash、Git 和 Python 3.12 操作。離線使用前，請先備妥 [Elan](https://lean-lang.org/install/) 和 [指定版本](../lean-toolchain) 的 Lean。要重現以前各次試驗，須保留完整提交歷史。
+使用交付的開發副本，或解壓縮後[從本地 `WSE.git` 資料夾複製](../research/commerce/VERIFY.md)。公開主分支尚無這一版。封存檔已保留比較所需的第二期歷程，不必下載更早版本。請勿對外公開。
+
+下列指令在複製後的儲存庫根目錄以 Bash、Git 和 Python 3.12 執行。離線前請備妥 [Elan](https://lean-lang.org/install/)、[指定版本](../lean-toolchain) 的 Lean 與 Python 相依套件。
 
 ~~~sh
 python3.12 -m venv .venv

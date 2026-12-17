@@ -238,3 +238,7 @@ The [custodian experiment](../custody/README.md) uses an independently assigned 
 ## 47 · Preserve the actual ancestry boundary
 
 The intake repository ends at public commit `f44c184` with an older parent outside its local object set. Preserve that shallow boundary explicitly. Export only this Phase II branch via a local, single-branch Git transport. Keep the object pack, index, branch reference, symbolic head, minimal bare configuration and shallow marker. Do not copy local remote URLs, configuration, worktree references, credentials, hooks, extraneous objects or other private branches. Test a second independent clone, its tree, reachability, the original public base, strict Git object integrity and reproduction. Earlier public history is unnecessary for these comparisons.
+
+## 48 · Distinguish the reference list from the originals
+
+Two captured versions of the [same issuer announcement](public-receipts.md) differed in file length but contained the same article text. A selector that counts files overstates source independence even when it filters by exact bytes. Retain the existing origin grouping. The baseline command reconstructs the observation index. A separate, explicit local comparison requires lawful copies and fails when even one is missing. Hashes, locators and checks stay with the research. Publisher bodies stay out of the delivery.

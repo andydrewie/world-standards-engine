@@ -48,6 +48,7 @@ These links start at the argument or the score. Follow the local references for 
 
 ### Which links in the chain can be established?
 
+* [How five observations and two captures came from one announcement](record/public-receipts.md)
 * [Identify foundry, memory, packaging and test evidence](nv-upstream/README.md)
 * [Distinguish systems, distribution, cloud and site operators](nv-downstream/README.md)
 * [Connect the rack, invoice and finance agreement only where supported](bridges/README.md)

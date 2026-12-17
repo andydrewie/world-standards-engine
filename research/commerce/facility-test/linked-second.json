@@ -1,0 +1,1107 @@
+{
+  "binarySha256": "e422abf63658d1db3dc19980d8ea2ba53e782b6e40375b15e0cf26018b01e321",
+  "checks": [
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "3cc5e6e450506d9844430f181a5a8cd05ae2bbd0cf955b5c82fdcfc72db4e440",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "balanced",
+        "category": "base",
+        "deadline": "2026-11-24",
+        "funding": "human-review"
+      },
+      "failure": [],
+      "funding": "human-review",
+      "grossCashIfRequired": 8352603,
+      "maximum": 3500000,
+      "nonsupport": {},
+      "ready": true,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "1edd81f0d49c379d65d29c1e92f3e0bff8c9b72fb67beaba585f447b20604843",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "claim.inventory.inventory",
+        "category": "current adverse",
+        "deadline": "2026-11-24",
+        "funding": "hold-proposal"
+      },
+      "failure": [],
+      "funding": "hold-proposal",
+      "grossCashIfRequired": 8352603,
+      "maximum": null,
+      "nonsupport": {
+        "proceeds": "open",
+        "shared-claims": "conflict",
+        "warehouse": "block"
+      },
+      "ready": false,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "eeb8b3bbbf8dc3ee4df63cf894d7d392a8765963070267de7f2cec1feb8db750",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "claim.po.inventory",
+        "category": "current adverse",
+        "deadline": "2026-11-24",
+        "funding": "hold-proposal"
+      },
+      "failure": [],
+      "funding": "hold-proposal",
+      "grossCashIfRequired": 8352603,
+      "maximum": null,
+      "nonsupport": {
+        "shared-claims": "conflict"
+      },
+      "ready": false,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "badb7dae3736f2e2c81824b65b8f8656bc5e755e10025f433267cc57fc3240db",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "claim.export.inventory",
+        "category": "current adverse",
+        "deadline": "2026-11-24",
+        "funding": "hold-proposal"
+      },
+      "failure": [],
+      "funding": "hold-proposal",
+      "grossCashIfRequired": 8352603,
+      "maximum": null,
+      "nonsupport": {
+        "shared-claims": "conflict"
+      },
+      "ready": false,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "00a8451a5b960ddc97d8a02f4cffb711d042dede3917d006141a8275e04da534",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "claim.credit.inventory",
+        "category": "current adverse",
+        "deadline": "2026-11-24",
+        "funding": "hold-proposal"
+      },
+      "failure": [],
+      "funding": "hold-proposal",
+      "grossCashIfRequired": 8352603,
+      "maximum": null,
+      "nonsupport": {
+        "shared-claims": "conflict"
+      },
+      "ready": false,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "ea3cb477cc8e36f10c17996b2626e5c41731c95e921e3d7e7d07300a4eec2b35",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "claim.inventory.po",
+        "category": "current adverse",
+        "deadline": "2026-11-24",
+        "funding": "hold-proposal"
+      },
+      "failure": [],
+      "funding": "hold-proposal",
+      "grossCashIfRequired": 8352603,
+      "maximum": null,
+      "nonsupport": {
+        "shared-claims": "conflict"
+      },
+      "ready": false,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "4cf5d1b49db173a507333def890c07789996cf13f0cde8e8ffdd6f6e04f5fc1c",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "claim.po.po",
+        "category": "current adverse",
+        "deadline": "2026-11-24",
+        "funding": "hold-proposal"
+      },
+      "failure": [],
+      "funding": "hold-proposal",
+      "grossCashIfRequired": 8352603,
+      "maximum": null,
+      "nonsupport": {
+        "proceeds": "open",
+        "production": "block",
+        "shared-claims": "conflict"
+      },
+      "ready": false,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "a5017e7854900c7305e6a2ebb8b42a882e95177f4f8774855511a41cf676f1b4",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "claim.export.po",
+        "category": "current adverse",
+        "deadline": "2026-11-24",
+        "funding": "hold-proposal"
+      },
+      "failure": [],
+      "funding": "hold-proposal",
+      "grossCashIfRequired": 8352603,
+      "maximum": null,
+      "nonsupport": {
+        "shared-claims": "conflict"
+      },
+      "ready": false,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "e4f46cd443e737fe225ae8953ea9927ff6eb6edac74570708be908644f7aa7b2",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "claim.credit.po",
+        "category": "current adverse",
+        "deadline": "2026-11-24",
+        "funding": "hold-proposal"
+      },
+      "failure": [],
+      "funding": "hold-proposal",
+      "grossCashIfRequired": 8352603,
+      "maximum": null,
+      "nonsupport": {
+        "shared-claims": "conflict"
+      },
+      "ready": false,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "5c865dfd77cdb3985cf875d2dc674111a391ae9d3f275eebda63b6128a99a29d",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "late",
+        "category": "claim controls",
+        "deadline": "2026-11-24",
+        "funding": "human-review"
+      },
+      "failure": [],
+      "funding": "human-review",
+      "grossCashIfRequired": 8352603,
+      "maximum": 3500000,
+      "nonsupport": {},
+      "ready": true,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "a3ea41be290a70afe7b00bbf5bc3ea3118dd11e12bc34eea71137cb0e434a6e6",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "future",
+        "category": "claim controls",
+        "deadline": "2026-11-24",
+        "funding": "human-review"
+      },
+      "failure": [],
+      "funding": "human-review",
+      "grossCashIfRequired": 8352603,
+      "maximum": 3500000,
+      "nonsupport": {},
+      "ready": true,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "3bfc9bfef74d7bffbbb30a05372784a7af2291e9387fe265073b1402611b78b8",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "other",
+        "category": "claim controls",
+        "deadline": "2026-11-24",
+        "funding": "human-review"
+      },
+      "failure": [],
+      "funding": "human-review",
+      "grossCashIfRequired": 8352603,
+      "maximum": 3500000,
+      "nonsupport": {},
+      "ready": true,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "bc09c88c4c4250170070d52c93067ed091e56f2315e8341c6de29443d3f82ead",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "released",
+        "category": "claim controls",
+        "deadline": "2026-11-24",
+        "funding": "human-review"
+      },
+      "failure": [],
+      "funding": "human-review",
+      "grossCashIfRequired": 8352603,
+      "maximum": 3500000,
+      "nonsupport": {},
+      "ready": true,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "ef2166a04b3410ba7ddface9d7720a96c9df8fe5711fbed077177f08785e4183",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "duplicate",
+        "category": "claim controls",
+        "deadline": "2026-11-24",
+        "funding": "hold-proposal"
+      },
+      "failure": [],
+      "funding": "hold-proposal",
+      "grossCashIfRequired": 8352603,
+      "maximum": null,
+      "nonsupport": {
+        "proceeds": "open",
+        "shared-claims": "conflict",
+        "warehouse": "block"
+      },
+      "ready": false,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "061ab5de4c47b29a277f3f728e8a99f62abc07d5782b8d06a8f0dc896a9f5b41",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "clash",
+        "category": "claim controls",
+        "deadline": "2026-11-24",
+        "funding": "hold-proposal"
+      },
+      "failure": [],
+      "funding": "hold-proposal",
+      "grossCashIfRequired": 8352603,
+      "maximum": null,
+      "nonsupport": {
+        "proceeds": "open",
+        "shared-claims": "conflict",
+        "warehouse": "block"
+      },
+      "ready": false,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "hold-proposal",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "15b7cdf53936885bc096210c3e92027d1b2ed239ae5d153ca369015c8a91bbb5",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "hold-proposal",
+        "case": "court-and-claim",
+        "category": "joint adverse",
+        "deadline": "2026-11-24",
+        "funding": "hold-proposal"
+      },
+      "failure": [],
+      "funding": "hold-proposal",
+      "grossCashIfRequired": 8352603,
+      "maximum": null,
+      "nonsupport": {
+        "shared-claims": "conflict"
+      },
+      "ready": false,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "62a76e30e59ca350e775c36376b76ef8ada6a9d27dc3da0692f6dd50a54226f9",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "overpaid.inventory",
+        "category": "derived range",
+        "deadline": "2026-11-24",
+        "funding": "hold-proposal"
+      },
+      "failure": [],
+      "funding": "hold-proposal",
+      "grossCashIfRequired": 8352603,
+      "maximum": 3500000,
+      "nonsupport": {
+        "proceeds": "block",
+        "warehouse": "block"
+      },
+      "ready": false,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "d22ebf66fc0e651d932766de122986e79e6ed4b24cfea25353d03ff79a7ec679",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "overpaid.po",
+        "category": "derived range",
+        "deadline": "2026-11-24",
+        "funding": "hold-proposal"
+      },
+      "failure": [],
+      "funding": "hold-proposal",
+      "grossCashIfRequired": 8352603,
+      "maximum": 3500000,
+      "nonsupport": {
+        "proceeds": "block",
+        "production": "block"
+      },
+      "ready": false,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "0f626a371464e8e1c5a1a2a31d856588f1f7f2288eddf8533cdd8725e5f98926",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "deficit",
+        "category": "derived range",
+        "deadline": "2026-11-24",
+        "funding": "hold-proposal"
+      },
+      "failure": [],
+      "funding": "hold-proposal",
+      "grossCashIfRequired": 8352603,
+      "maximum": null,
+      "nonsupport": {
+        "proceeds": "block",
+        "production": "block",
+        "warehouse": "block"
+      },
+      "ready": false,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "2f59f506d3d9c8f3dc370c8c3da9341ae996b374543b8f499e117edc77680423",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "action",
+        "category": "scheduled withdrawal",
+        "deadline": "2026-11-24",
+        "funding": "human-review"
+      },
+      "failure": [],
+      "funding": "human-review",
+      "grossCashIfRequired": 8352603,
+      "maximum": 3500000,
+      "nonsupport": {},
+      "ready": true,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "75cc4454e1e42dcc7c551ac7838af2b76a20c137d1a114cd95935a6142fc100a",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "withdraw-before",
+        "category": "scheduled withdrawal",
+        "deadline": "2026-11-24",
+        "funding": "seek-evidence"
+      },
+      "failure": [],
+      "funding": "seek-evidence",
+      "grossCashIfRequired": 8352603,
+      "maximum": null,
+      "nonsupport": {
+        "credit-reserve": "open",
+        "crosswalk": "open",
+        "proceeds": "open"
+      },
+      "ready": false,
+      "review": "out-of-date"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "65f80e9be5f9f430de3358612964a9ba2f13bd3d7c17054f1d92901b9fa1b5a4",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "withdraw-same",
+        "category": "scheduled withdrawal",
+        "deadline": "2026-11-24",
+        "funding": "seek-evidence"
+      },
+      "failure": [],
+      "funding": "seek-evidence",
+      "grossCashIfRequired": 8352603,
+      "maximum": null,
+      "nonsupport": {
+        "credit-reserve": "open",
+        "crosswalk": "open",
+        "proceeds": "open"
+      },
+      "ready": false,
+      "review": "out-of-date"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "3fe2f7b99b6c09d6b2d5b5db736eb9c91a52fb1df6c4d438045fbfc87ed32973",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "withdraw-after",
+        "category": "scheduled withdrawal",
+        "deadline": "2026-11-24",
+        "funding": "human-review"
+      },
+      "failure": [],
+      "funding": "human-review",
+      "grossCashIfRequired": 8352603,
+      "maximum": 3500000,
+      "nonsupport": {},
+      "ready": true,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": null,
+        "handoff": "seek-evidence",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": null
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "492383e5fd6d597878fc3af884eaa2d75306b340f7542cdc867b599799545458",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "seek-evidence",
+        "case": "deadline-none",
+        "category": "bank only",
+        "deadline": null,
+        "funding": null
+      },
+      "failure": [],
+      "funding": "human-review",
+      "grossCashIfRequired": 8352603,
+      "maximum": 3500000,
+      "nonsupport": {},
+      "ready": true,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": -1,
+        "handoff": "seek-evidence",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-19"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "0cf7d1e40a0dc69549f1a4a9134bae0ab2a905aa404728c2f9e71dfc832c1447",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "seek-evidence",
+        "case": "deadline-passed",
+        "category": "bank only",
+        "deadline": "2026-11-19",
+        "funding": null
+      },
+      "failure": [],
+      "funding": "human-review",
+      "grossCashIfRequired": 8352603,
+      "maximum": 3500000,
+      "nonsupport": {},
+      "ready": true,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 0,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-20"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "76d0b2530fb4109233ee328b15bf8985c94cf3ae95a1f43140a1cbab2c4ea62e",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "deadline-today",
+        "category": "bank only",
+        "deadline": "2026-11-20",
+        "funding": null
+      },
+      "failure": [],
+      "funding": "human-review",
+      "grossCashIfRequired": 8352603,
+      "maximum": 3500000,
+      "nonsupport": {},
+      "ready": true,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "hold-proposal",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "965b3a527648a7b78f8e03548eb121bec32473dc0807d2dde6b3c3e189d697dd",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "hold-proposal",
+        "case": "court",
+        "category": "bank only",
+        "deadline": "2026-11-24",
+        "funding": null
+      },
+      "failure": [],
+      "funding": "human-review",
+      "grossCashIfRequired": 8352603,
+      "maximum": 3500000,
+      "nonsupport": {},
+      "ready": true,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "hold-proposal",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "7501e9878449d7f79e912ef006ae7235164d3c2e96a02531baaba3c003d55f07",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "hold-proposal",
+        "case": "documents",
+        "category": "bank only",
+        "deadline": "2026-11-24",
+        "funding": null
+      },
+      "failure": [],
+      "funding": "human-review",
+      "grossCashIfRequired": 8352603,
+      "maximum": 3500000,
+      "nonsupport": {},
+      "ready": true,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "aa79e3a7816c4009e9713a1cb6035a513928333381e7c10a14527914636f3937",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "dispute",
+        "category": "sale dispute",
+        "deadline": "2026-11-24",
+        "funding": "hold-proposal"
+      },
+      "failure": [],
+      "funding": "hold-proposal",
+      "grossCashIfRequired": 8352603,
+      "maximum": 3500000,
+      "nonsupport": {
+        "production": "block",
+        "sale-status": "block",
+        "shipment": "block",
+        "warehouse": "block"
+      },
+      "ready": false,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "pool"
+      ],
+      "bundleSha256": "920ed00480ec6546a0a0060ebae8e527340d42ff101135f8d9a081c6d98fae80",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "trapped",
+        "category": "interpretation",
+        "deadline": "2026-11-24",
+        "funding": null
+      },
+      "failure": [],
+      "funding": "hold-proposal",
+      "grossCashIfRequired": 8352603,
+      "maximum": 2500000,
+      "nonsupport": {
+        "proceeds": "block"
+      },
+      "ready": false,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "61820ada7b4fa09e8270e27d8050443c3a2d5e9d69b853d0719278cb1f5860b0",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "relation-only",
+        "category": "interpretation",
+        "deadline": "2026-11-24",
+        "funding": null
+      },
+      "failure": [],
+      "funding": "human-review",
+      "grossCashIfRequired": 8352603,
+      "maximum": 3500000,
+      "nonsupport": {},
+      "ready": true,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "61820ada7b4fa09e8270e27d8050443c3a2d5e9d69b853d0719278cb1f5860b0",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "separate",
+        "category": "interpretation",
+        "deadline": "2026-11-24",
+        "funding": null
+      },
+      "failure": [],
+      "funding": "human-review",
+      "grossCashIfRequired": 8352603,
+      "maximum": 3500000,
+      "nonsupport": {},
+      "ready": true,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "pool"
+      ],
+      "bundleSha256": "ac1f3f89d55a78b7dadf1b3715da871770c043bede5cd578024ea45f0ec1745e",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "repriced",
+        "category": "interpretation",
+        "deadline": "2026-11-24",
+        "funding": null
+      },
+      "failure": [],
+      "funding": "human-review",
+      "grossCashIfRequired": 8470137,
+      "maximum": 2500000,
+      "nonsupport": {},
+      "ready": true,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "pool"
+      ],
+      "bundleSha256": "aae6602ee1a03e540d4c4109f86b80ffdd3f1ca2446749ddaac6d45a69f07313",
+      "conditionalExitCash": 2470137,
+      "design": {
+        "bank": "human-review",
+        "case": "restored",
+        "category": "interpretation",
+        "deadline": "2026-11-24",
+        "funding": null
+      },
+      "failure": [],
+      "funding": "human-review",
+      "grossCashIfRequired": 8470137,
+      "maximum": 2500000,
+      "nonsupport": {},
+      "ready": true,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "1182f5a87bbbf7ffb54e0eeef9dc038420a86923f4902cc1c1825221c90fdee7",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "credit-cash",
+        "category": "interpretation",
+        "deadline": "2026-11-24",
+        "funding": null
+      },
+      "failure": [],
+      "funding": "human-review",
+      "grossCashIfRequired": 8352603,
+      "maximum": 3500000,
+      "nonsupport": {},
+      "ready": true,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "ce869b144d5fe783ac616abf7885eb8302904f7a8240763e1752207e2a23f69c",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "sale-face",
+        "category": "interpretation",
+        "deadline": "2026-11-24",
+        "funding": null
+      },
+      "failure": [],
+      "funding": "human-review",
+      "grossCashIfRequired": 8352603,
+      "maximum": 3500000,
+      "nonsupport": {},
+      "ready": true,
+      "review": "usable"
+    },
+    {
+      "bank": {
+        "daysRemaining": 4,
+        "handoff": "human-review",
+        "honorDetermination": null,
+        "preserveExamination": true,
+        "responseDeadline": "2026-11-24"
+      },
+      "binding": [
+        "cash"
+      ],
+      "bundleSha256": "b197ae5383a2ec477e3426133039efd7b7ae0dcb0ed265ae336c20d9a6a40a69",
+      "conditionalExitCash": null,
+      "design": {
+        "bank": "human-review",
+        "case": "unbound",
+        "category": "interpretation",
+        "deadline": "2026-11-24",
+        "funding": null
+      },
+      "failure": [],
+      "funding": "seek-evidence",
+      "grossCashIfRequired": 8352603,
+      "maximum": null,
+      "nonsupport": {
+        "credit-reserve": "open",
+        "crosswalk": "open",
+        "proceeds": "open"
+      },
+      "ready": false,
+      "review": "different-terms"
+    }
+  ],
+  "commit": "b9a6c2b1cae772b17ee70ca78ae11fcaa2484625",
+  "flagged": 0,
+  "kind": "Exploratory policy challenges after the blinded numerical test",
+  "packageTree": "dde0e715fbe50a5cb6a7d4f33f2be01354c12642",
+  "rows": 37,
+  "sha256": "ac381c1dc2ee5ea8e62a8cb14d43487933a2bdea17bc84d1ccb89e3cb38e6d55",
+  "targetSha256": "0415020c67b3b5fb7d0dc5781e1cb761d795d6510622429e091465be40c36690"
+}

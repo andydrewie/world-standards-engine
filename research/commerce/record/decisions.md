@@ -226,3 +226,11 @@ The [first blind comparison](../continuation-test/README.md) found nine omission
 ## 44 · Retain an obligation without retaining the withdrawn source
 
 A request can look clear after inspection rights change. Keeping an illicit copy would conceal that failure. The [new comparison](objection-plan.md) assumes a separate authority to retain an unresolved status and to disclose the minimum to an internal decision owner. Require an independent current checkpoint even for an empty register. Every open objection must have a matching disposition and an acceptance at the responsible desk before it can close on that scope. A contradictory current assessment takes precedence. A current anchor delivered with its records cannot establish source honesty or protect against coordinated rollback. This tests one possible policy. It leaves the [earlier dispute](../joins/README.md) and the independent bank clock intact.
+
+## 45 · Keep the original positive controls
+
+An operator can file an adverse statement under the wrong role. The old test expected a referral at E08. A later role policy treats the attribution dispute itself as a reason to pause. Preserve the [unfavorable score](../attribution/README.md), even where the operator's warning makes the new policy defensible. The runner checks both the failure and the exact live responses. Keep [W03 and W06](../challenge-current/README.md) and the [opposite correction direction](../joins/README.md) separate. A new policy or shared status contract cannot revise what an older file actually contained.
+
+## 46 · Identify a retry without retaining a report
+
+The [custodian experiment](../custody/README.md) uses an independently assigned request number per act. Reuse that number across recovery and bind disposition and acceptance to the actual terms. Require independent confirmation of the current generation before trusting the minimal status. Preserve a current visible hold even if the register cannot be consulted. A second digest office helps with an isolated restore. The experiment does not establish independence of two stores on one host. Loss before intake, fresh identities for duplicates and coordinated rollback remain unsafe. Do not activate the experiment in the normal decision path or claim that a distributed ledger would repair those gaps.

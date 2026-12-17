@@ -117,6 +117,8 @@ The default includes the initial build, inherited catalog comparison, unit and c
 
 `receipt.json` records the revision, interpreter, working directories, exact arguments, timings, expected and observed exits, per-check log lengths and digests. A missing executable fails its step. Treat unexpected exits, missing markers, skips and timeouts as distinct outcomes. The runner continues independent groups after an error. Actual wall time and browser screenshots are environment-dependent. Compare substantive outputs, digests where specified and declared denominators. Never add overlapping case counts to estimate independent observations.
 
+For a short recovery test, run `python -B research/commerce/custody/experiment.py --check`. The [16 deliberate interruptions](custody/README.md) and coordinated rollback are checked under `controls`. A reproduced counterexample is a successful test of the stated limitation.
+
 Three **expected negative tests** preserve unresolved objections. Without `--strict` the wrapper succeeds when the failure and identifying output are reproduced and all other checks match. With `--strict` it returns nonzero even if all three failures reproduce exactly. To inspect them directly run the following separately.
 
 ~~~sh

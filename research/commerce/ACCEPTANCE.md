@@ -62,6 +62,8 @@ A [minimal objections register](objection/README.md) preserves this status only 
 
 A [local signed receiver](receiver/README.md) rejects replays in its retained database. Restoring an old database allowed a replay. Three keys in one process demonstrate a message protocol, with no independent identity or rollback protection. Full internal reports, including their digests, can differ across some cases even where one field is withheld. Never disclose the internal report by hiding a field or using a screenshot. Rights to inspect, derive, retain, object and reissue require real controls.
 
+A [local two-office follow-up](custody/README.md) verified 16 interruptions and exact retries for four acts, including correction and renewed dispute. Reverting either store alone prevented reliance. Restoring both together lost a stop. A lost opening before the first write did too. An unrecognized second request for the same event can create a duplicate. These are engineering observations outside the frozen cohorts.
+
 ### G8 · Formal scope
 
 [Fourteen core properties](formal/README.md) were proved without additional axioms. The compiled evaluator and interpreter matched 8,228 accepted vectors and rejected the malformed set. [Additional work](assurance/README.md) addresses joint exposure and indistinguishable histories. The [shared-limit investigation](limit-proof/README.md) checks further properties. [Eight prior allocation claims](continuation/README.md) include a construction of two compatible histories with opposite outcomes for each inconclusive statement. Six claims use propositional extensionality. The direct, interpreted and compiled reductions match a register across all 729 codes. The proofs cover the specified models and represented premises. The input adapters, interpretation of law, honest reporting, operational permissions, distributed state and authenticity of the world remain outside those proofs.
@@ -88,4 +90,4 @@ The [live reader](../../docs/COMMERCE.md) submits editable structured files to t
 
 獨立封存的 81 組、324 個條件中，71 件應暫緩者和 75 件合格正例均符合預期。傳統工作表與 WSE 在相同資訊下表現相同。各研究可能重複使用同一筆資料，不宜合併為一個命中率。原始試驗另有一個角色標籤用了隔天資訊，保留原分數及修訂解讀。
 
-不能從這些結果推論真實採用率、避免的損失或人員效率。資料庫回復舊版可讓已用收據再被接受。正式使用前，仍須取得法務、金融、資安、資料保護、營運與獨立確信專業人員的覆核。
+不能從這些結果推論真實採用率、避免的損失或人員效率。資料庫回復舊版可讓已用收據再被接受。[兩個單位核對的實驗](custody/zh-Hant.md)中，16 次中斷都能按原編號重送，但兩份紀錄一起退回舊版，仍會漏掉異議。正式使用前，仍須取得法務、金融、資安、資料保護、營運與獨立確信專業人員的覆核。

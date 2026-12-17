@@ -120,6 +120,7 @@ def schedule(opts,out):
     add("controls","continuation-panel",["py","research/commerce/continuation/rescore.py",
                                         out/"continuation-current.jsonl.xz"])
     local("controls","objection","study.py --check",root=True)
+    local("controls","custody","experiment.py --check",root=True)
     add("controls","objection-panel",["py","research/commerce/objection/recheck.py",
                                      out/"objection-current"])
     local("controls","rights-test")

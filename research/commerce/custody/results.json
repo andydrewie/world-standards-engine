@@ -1,0 +1,186 @@
+{
+  "control": {
+    "accepted": "human-review",
+    "challenge": "hold-proposal",
+    "correction": "hold-proposal",
+    "freshObjectionAfterAcceptance": "hold-proposal",
+    "generation": 4,
+    "localBytes": 939,
+    "noGrantVariants": 4,
+    "opening": "hold-proposal",
+    "sameIdResubmissions": 4,
+    "witnessBytes": 148
+  },
+  "damaged": [
+    [
+      "intake.sqlite",
+      "missing slot",
+      "seek-evidence",
+      "hold-proposal"
+    ],
+    [
+      "intake.sqlite",
+      "broken representation",
+      "seek-evidence",
+      "hold-proposal"
+    ],
+    [
+      "intake.sqlite",
+      "unreadable",
+      "seek-evidence",
+      "hold-proposal"
+    ],
+    [
+      "continuity.sqlite",
+      "missing slot",
+      "seek-evidence",
+      "hold-proposal"
+    ],
+    [
+      "continuity.sqlite",
+      "broken representation",
+      "seek-evidence",
+      "hold-proposal"
+    ],
+    [
+      "continuity.sqlite",
+      "unreadable",
+      "seek-evidence",
+      "hold-proposal"
+    ]
+  ],
+  "differentKeys": {
+    "competing": 1,
+    "entriesAfterReconciliation": 2,
+    "recorded": 1,
+    "retried": 0
+  },
+  "interrupted": [
+    {
+      "afterRetry": "hold-proposal",
+      "fault": "before",
+      "freshOnly": "human-review",
+      "registered": 1,
+      "retry": "recorded",
+      "visibleStillHeld": true
+    },
+    {
+      "afterRetry": "hold-proposal",
+      "fault": "intent",
+      "freshOnly": "seek-evidence",
+      "registered": 1,
+      "retry": "recorded",
+      "visibleStillHeld": true
+    },
+    {
+      "afterRetry": "hold-proposal",
+      "fault": "local",
+      "freshOnly": "seek-evidence",
+      "registered": 1,
+      "retry": "recorded",
+      "visibleStillHeld": true
+    },
+    {
+      "afterRetry": "hold-proposal",
+      "fault": "reply",
+      "freshOnly": "hold-proposal",
+      "registered": 1,
+      "retry": "already-recorded",
+      "visibleStillHeld": true
+    }
+  ],
+  "laterInterruptions": [
+    {
+      "act": "resolve",
+      "after": "hold-proposal",
+      "during": "hold-proposal",
+      "fault": "before"
+    },
+    {
+      "act": "resolve",
+      "after": "hold-proposal",
+      "during": "seek-evidence",
+      "fault": "intent"
+    },
+    {
+      "act": "resolve",
+      "after": "hold-proposal",
+      "during": "seek-evidence",
+      "fault": "local"
+    },
+    {
+      "act": "resolve",
+      "after": "hold-proposal",
+      "during": "hold-proposal",
+      "fault": "reply"
+    },
+    {
+      "act": "accept",
+      "after": "human-review",
+      "during": "hold-proposal",
+      "fault": "before"
+    },
+    {
+      "act": "accept",
+      "after": "human-review",
+      "during": "seek-evidence",
+      "fault": "intent"
+    },
+    {
+      "act": "accept",
+      "after": "human-review",
+      "during": "seek-evidence",
+      "fault": "local"
+    },
+    {
+      "act": "accept",
+      "after": "human-review",
+      "during": "human-review",
+      "fault": "reply"
+    },
+    {
+      "act": "challenge",
+      "after": "hold-proposal",
+      "during": "human-review",
+      "fault": "before"
+    },
+    {
+      "act": "challenge",
+      "after": "hold-proposal",
+      "during": "seek-evidence",
+      "fault": "intent"
+    },
+    {
+      "act": "challenge",
+      "after": "hold-proposal",
+      "during": "seek-evidence",
+      "fault": "local"
+    },
+    {
+      "act": "challenge",
+      "after": "hold-proposal",
+      "during": "hold-proposal",
+      "fault": "reply"
+    }
+  ],
+  "previous": {
+    "afterFirstDisposition": "hold-proposal",
+    "proposalCount": 2
+  },
+  "recovery": {
+    "alteredTicket": "seek-evidence",
+    "foreignChecks": 2,
+    "missingFiles": 2,
+    "restored": {
+      "both": "human-review",
+      "journal": "seek-evidence",
+      "office": "seek-evidence"
+    }
+  },
+  "sameKey": {
+    "competing": 0,
+    "entriesAfterReconciliation": 1,
+    "recorded": 1,
+    "retried": 1
+  }
+}

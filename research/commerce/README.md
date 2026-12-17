@@ -74,6 +74,7 @@ These links start at the argument or the score. Follow the local references for 
 * [What can the provider confirm before the next order?](participation/README.md)
 * [Does ending launch access end actual provision?](continuation/README.md)
 * [After access ends, can a complaint survive and later be corrected?](objection/README.md)
+* [What happens if the registrar loses a receipt or restores an old backup?](custody/README.md)
 * [Count lost objections, false holds and what the answer reveals](objection-test/README.md)
 * [Inspect the original nine omissions and the separately scored repair](continuation-test/README.md)
 * [Should an operator’s adverse filing count under the wrong role?](attribution/README.md)

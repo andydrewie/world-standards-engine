@@ -67,3 +67,5 @@ The [two independently scored panels](../objection-test/README.md) compare the c
 ### What would change the conclusion?
 
 A conventional register can implement the same rule. For a commercial trial, measure the original rate of objections lost between desks, the count of valid corrections that miss the deadline, and the labor and disclosure cost of reconciling either. Require a distinct action still available when the answer arrives. If the incumbent already retains and closes the same objections on time, this test offers no evidence of further commercial value. The [earlier dispute between the payment desk and warehouse](../joins/README.md) remains a different matter. There was no evidence of this additional agreement in that case.
+
+**If the receipt or the latest copy is lost**, see the [two-office follow-up](../custody/README.md). A stable intake number helped with retries. Neither office could identify a common rollback.

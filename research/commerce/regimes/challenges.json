@@ -1,0 +1,48 @@
+{
+  "version": "wse-regime-challenge/1",
+  "observedOn": "2026-12-17",
+  "sourceBeforeRepair": "949444bb1e6191f6bf4a7e077d370f0d4223a4ef3e779fd06aeb34e671dc0ff2",
+  "action": "2026-12-15",
+  "knowledge": "2026-12-15",
+  "example": "aligned",
+  "cases": [
+    {
+      "patch": {
+        "dataCenter": true,
+        "kycVerified": false
+      },
+      "inputSHA256": "737bd51ae4784af30c7f3a24f8a5532a9ee9e633da1ab264e7e9765ff3fc0e10",
+      "before": "supported",
+      "priorOutputSHA256": "ad6fd6eb600d3ed460f9434fee228c5834a68e1bb84719cfc61830c0c07cfa99",
+      "expected": "block"
+    },
+    {
+      "patch": {
+        "dataCenter": true,
+        "kycVerified": null,
+        "groupAccess": true,
+        "aggregateTPP": 12000001
+      },
+      "inputSHA256": "0a62e98b4fcddecc1f9c5678968489a942777283117d60c397850e8a479fe54f",
+      "before": "supported",
+      "priorOutputSHA256": "a8d92e61757d6ef0b37b11bef254d58eda939e9dea13d1696c46bb29380d8fb5",
+      "expected": "open"
+    },
+    {
+      "patch": {
+        "ownership": {
+          "target": "customer",
+          "complete": true,
+          "blocked": [
+            "customer"
+          ],
+          "stakes": []
+        }
+      },
+      "inputSHA256": "0ef3065b6b61d8ba9e26a06dc2015cc14de7fb9fe5ca58a32a827842db1f01df",
+      "before": "block",
+      "priorOutputSHA256": "c848159f5d730f8fa02e06b8b0c834a1922b1b11b505d0d025525d7f464e257e",
+      "expected": "reject"
+    }
+  ]
+}

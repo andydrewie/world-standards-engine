@@ -96,9 +96,13 @@ def _regulatory(r, existing):
         linked = {EVIDENCE_OWNERS[k] for k in dependencies}
         # These law applications remain conditional. A submitted red flag survives
         # a gap. A positive screen never fills missing corroboration.
-        unsupported = [k for k in sorted(linked) if assessed[k]["state"] != "supported"]
         state = source["status"]
-        if state == "supported" and unsupported:
+        if state == "outside":
+            # A licensing document is not needed to establish a trigger is absent.
+            # The underlying facts that exclude the trigger still need support.
+            linked.discard("license")
+        unsupported = [k for k in sorted(linked) if assessed[k]["state"] != "supported"]
+        if state in {"supported", "outside"} and unsupported:
             state = "open"
         en, zh = REG_TITLES.get(key, (key, key))
         basis = [screens["version"], screens["edition"], sorted(source["sources"]),
@@ -106,6 +110,8 @@ def _regulatory(r, existing):
                  {k: assessed[k]["basisSha256"] for k in sorted(linked)},
                  source["reason"], state]
         statement = source["reason"]
+        if state == "block" and unsupported:
+            statement = "Precautionary stop on submitted adverse information. " + statement
         if unsupported:
             statement += " Unresolved premises: " + ", ".join(unsupported) + "."
         item = check(key, state, "basis-open" if unsupported and state == "open" else key + "-" + state,

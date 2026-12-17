@@ -32,3 +32,12 @@ Keep the four aims distinct. An informative failed experiment is research progre
 * Test the best remaining monetary bound before asking for uncertain inputs. No favorable recovery estimate can override a known shortfall.
 
 **Residual risk.** A supplied file can still omit an entire obligor or lien. The engine has no privileged access to unsubmitted evidence. Ask for search coverage, dated receipts and a separate reviewer. A party label and a numerical model cannot authenticate the world. Preserve the independent record even where a new result is identical.
+## 7 · Who may inspect which source · empirical revision
+
+The first policy 2 candidate corrected all five failures among twelve follow-up probes. Five additional custody probes at `599a2b7` then reached human review despite a hidden event, inconsistent grant, attestation before the movement, unordered events or an unexplained site change.
+
+A blanket rule to reopen on **any** unseen record fixed those five but gave two false alarms on the original cases E16 and A16 (`70a18e8`). It treated an unrelated restricted record as a defect in a complete visible pair. The final rule uses only grant metadata. Reopen for conflicting rights on the same source, a current restricted replacement or a missing link in a physical history. Otherwise the private assertion supplies neither support nor contradiction. Do not inspect its value to decide. This assumes link, source handle, time, grant and replacement metadata are themselves authorized for internal review.
+
+Also preserve the last nonempty seal across a missing scan. A confirmation that predates a movement cannot supersede an adverse finding concerning that movement. The evidence adapter permits multiple explicitly identified provenance roots. A shared upstream root defeats the independence test even when filenames and bundle digests differ. An issuer that omits a common root can still fool this check. Test both directions.
+
+The traced role of each trade fact is directional. Classification supports a licensing review. Failure to establish a current license alone does not invalidate a classification. A condition described as outside a rule's reach remains open if the premise excluding it is unsubstantiated. A reported prohibition is treated as a precautionary stop when its basis is unresolved.

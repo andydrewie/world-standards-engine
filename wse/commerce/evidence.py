@@ -29,8 +29,9 @@ def _separate(left, right):
     # Different filenames, staff members and methods do not imply different origins.
     if left["reviewer"] == right["issuer"] or right["reviewer"] == left["issuer"]:
         return False
-    return not ({left[k] for k in ("origin", "issuer", "id", "source")}
-                & {right[k] for k in ("origin", "issuer", "id", "source")})
+    def ancestry(r):
+        return {r[k] for k in ("origin", "issuer", "id", "source")} | set(r.get("roots", []))
+    return not ancestry(left).intersection(ancestry(right))
 
 
 def _latest(packet, key):
@@ -57,8 +58,15 @@ def _index(packet, specs):
         # A hidden or unverified correction cannot silently clear a live adverse finding.
         # Expiry of a properly admitted replacement does not revive its predecessor.
         if (state not in {"later", "not-effective"} and rec["validFrom"] <= effective
-                and rec["access"] == "review" and not _usable_record(rec, specs[rec["link"]])):
+                and rec["access"] == "review" and not _usable_record(rec, specs[rec["link"]])
+                and (not rec["value"] or rec["recordedOn"] >= _latest(packet, rec["link"]))):
             displaced.update(rec["supersedes"])
+    # Use permission metadata only. If the same source has contradictory grants,
+    # or a private amendment addresses an active record, seek clarification.
+    public = {(r["link"], r["source"]) for r, s in zip(records, states, strict=True)
+              if s == "current" and r["access"] == "review" and r["id"] not in displaced}
+    active = {r["id"] for r, s in zip(records, states, strict=True)
+              if s == "current" and r["access"] == "review" and r["id"] not in displaced}
     indexed, gaps, visible = defaultdict(list), defaultdict(list), []
     for rec, state in zip(records, states, strict=True):
         key = rec["link"]
@@ -66,7 +74,8 @@ def _index(packet, specs):
             continue
         if rec["access"] != "review":
             if state == "current" and rec["id"] not in displaced:
-                gaps[key].append({"reason": "restricted"})
+                overlaps = (key, rec["source"]) in public or bool(active.intersection(rec["supersedes"]))
+                gaps[key].append({"reason": "access-ambiguity" if overlaps else "restricted"})
             continue
         if rec["id"] in displaced:
             state = "superseded"
@@ -85,7 +94,8 @@ def _index(packet, specs):
         visible.append({"link": key, "status": state, **{k: rec[k] for k in (
             "id", "issuer", "origin", "source", "reviewer", "kind", "role", "method",
             "validFrom", "validThrough", "recordedOn", "value", "disclose", "limit")},
-            "scopeSha256": sha(rec["scope"]),
+            "scopeSha256": sha(rec["scope"]), "roots": sorted(rec.get("roots", [rec["origin"]])),
+            "supersedes": sorted(rec["supersedes"]),
             "withdrawnOn": rec["withdrawnOn"] if rec["withdrawnOn"] and rec["withdrawnOn"] <= known else None})
     return indexed, gaps, sorted(visible, key=lambda x: x["id"])
 
@@ -147,8 +157,8 @@ def assess(packet):
             mismatch = [path for path, value in edge["scope"]["terms"].items()
                         if path not in before or canonical(value) != canonical(before[path])]
         if state not in {"block", "conflict"}:
-            if any(g["reason"] == "restricted" for g in gaps[key]):
-                state, reason, why = "open", "restricted", "Active material cannot be examined under the current grant."
+            if any(g["reason"] == "access-ambiguity" for g in gaps[key]):
+                state, reason, why = "open", "access-ambiguity", "Conflicting permissions or a restricted amendment affect a source needed here."
                 follow = "Ask an authorized reviewer for a limited determination. Do not infer the withheld content."
             if attached is None:
                 state, reason, why = "open", "missing-link", "The relationship is absent."
@@ -224,7 +234,7 @@ def custody(packet):
             gaps.append("missing-seal")
         if seal and e["seal"] and seal != e["seal"]:
             issues.append("broken-seal")
-        seal = e["seal"]
+        seal = e["seal"] or seal
         if tied:
             continue  # A lexical event id is not a timestamp. Never manufacture the order.
         if e["step"] == "commission":

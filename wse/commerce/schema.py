@@ -62,6 +62,9 @@ EVIDENCE = obj({
     **_stamp(), "supersedes": {**items(ID, 16), "uniqueItems": True},
     "value": nullable(BOOL), "limit": TEXT,
 })
+# Optional upstream dependence classes. "origin" alone is a single complete
+# class only when the institution takes responsibility for that assertion.
+EVIDENCE["properties"]["roots"] = {**items(ID, 32), "minItems": 1, "uniqueItems": True}
 DIRECTIVE = obj({
     "id": ID, "action": enum(*ACTIONS), "mode": enum("require", "forbid"), "source": ID,
     "owner": ID, **_stamp(),

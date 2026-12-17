@@ -1,0 +1,306 @@
+{
+  "classification": "after unblinding, outside the score",
+  "packetDifferences": {
+    "4b64dc049d87a5c329f8d523a738b9c0db90da91fcdbd6f97dfe5029bc3cf9ce": {
+      "currentGaps": [
+        "priority",
+        "competing-claims",
+        "security-limit"
+      ],
+      "currentHolds": [],
+      "occurrences": [
+        "F06.3"
+      ],
+      "sheet": "R",
+      "standalone": "Q"
+    },
+    "b0158583a2f843d20efdbb2077b072dcf74b73e4a2041a01cfb7f25f4053d5dd": {
+      "currentGaps": [
+        "priority",
+        "security-limit"
+      ],
+      "currentHolds": [],
+      "occurrences": [
+        "F05.3"
+      ],
+      "sheet": "R",
+      "standalone": "Q"
+    },
+    "e7aa9bc043b0375d2d25c025b54d843eebf6700f5aecffa28c316c36524716bd": {
+      "currentGaps": [
+        "priority",
+        "security-limit"
+      ],
+      "currentHolds": [],
+      "occurrences": [
+        "F07.3"
+      ],
+      "sheet": "R",
+      "standalone": "Q"
+    }
+  },
+  "sheetThenMerchant": {
+    "HH": 13,
+    "QQ": 18,
+    "RQ": 3,
+    "RR": 50
+  },
+  "timelines": {
+    "B03": {
+      "fullReportSha256": "da637738bd889cbb90d7e25d5b5488082b6dd910048a31b670c046ee604afba7",
+      "timeline": [
+        {
+          "against": {},
+          "earlierGaps": [],
+          "earlierHolds": [],
+          "history": "R",
+          "localGaps": [],
+          "localHolds": [],
+          "onItsOwn": "R"
+        },
+        {
+          "against": {
+            "1": "R"
+          },
+          "earlierGaps": [],
+          "earlierHolds": [],
+          "history": "R",
+          "localGaps": [],
+          "localHolds": [],
+          "onItsOwn": "R"
+        },
+        {
+          "against": {
+            "1": "R",
+            "2": "R"
+          },
+          "earlierGaps": [
+            "invoice-balance"
+          ],
+          "earlierHolds": [],
+          "history": "Q",
+          "localGaps": [],
+          "localHolds": [],
+          "onItsOwn": "R"
+        },
+        {
+          "against": {
+            "1": "R",
+            "2": "R",
+            "3": "R"
+          },
+          "earlierGaps": [
+            "invoice-balance"
+          ],
+          "earlierHolds": [],
+          "history": "Q",
+          "localGaps": [],
+          "localHolds": [],
+          "onItsOwn": "R"
+        }
+      ]
+    },
+    "E01": {
+      "fullReportSha256": "82ebd930aadc2199fa74f307df5af016990ff8a8f3eb90e38eac70fc8aa67674",
+      "timeline": [
+        {
+          "against": {},
+          "earlierGaps": [],
+          "earlierHolds": [],
+          "history": "R",
+          "localGaps": [],
+          "localHolds": [],
+          "onItsOwn": "R"
+        },
+        {
+          "against": {
+            "1": "H"
+          },
+          "earlierGaps": [],
+          "earlierHolds": [],
+          "history": "H",
+          "localGaps": [
+            "scope.parties",
+            "ear.flags",
+            "ear.rs",
+            "ear.cloud",
+            "ear.notice"
+          ],
+          "localHolds": [
+            "end-use"
+          ],
+          "onItsOwn": "H"
+        },
+        {
+          "against": {
+            "1": "R",
+            "2": "Q"
+          },
+          "earlierGaps": [],
+          "earlierHolds": [],
+          "history": "R",
+          "localGaps": [],
+          "localHolds": [],
+          "onItsOwn": "R"
+        },
+        {
+          "against": {
+            "1": "R",
+            "2": "H",
+            "3": "R"
+          },
+          "earlierGaps": [],
+          "earlierHolds": [],
+          "history": "R",
+          "localGaps": [],
+          "localHolds": [],
+          "onItsOwn": "R"
+        }
+      ]
+    },
+    "E07": {
+      "fullReportSha256": "cb18e47924cb149952aae2e85cd6fa077a3fa1274fb7dab359ff7431a2dbac31",
+      "timeline": [
+        {
+          "against": {},
+          "earlierGaps": [],
+          "earlierHolds": [],
+          "history": "R",
+          "localGaps": [],
+          "localHolds": [],
+          "onItsOwn": "R"
+        },
+        {
+          "against": {
+            "1": "Q"
+          },
+          "earlierGaps": [],
+          "earlierHolds": [],
+          "history": "Q",
+          "localGaps": [
+            "identity",
+            "ownership",
+            "screening",
+            "end-user",
+            "end-use",
+            "license",
+            "scope.parties",
+            "ear.flags",
+            "ear.gp10",
+            "ear.list",
+            "ear.rs",
+            "ear.hq",
+            "ear.cloud",
+            "ear.notice",
+            "ofac.identity",
+            "ofac.ownership",
+            "ofac.control"
+          ],
+          "localHolds": [],
+          "onItsOwn": "Q"
+        },
+        {
+          "against": {
+            "1": "R",
+            "2": "Q"
+          },
+          "earlierGaps": [],
+          "earlierHolds": [],
+          "history": "R",
+          "localGaps": [],
+          "localHolds": [],
+          "onItsOwn": "R"
+        }
+      ]
+    },
+    "F05": {
+      "alternate3": {
+        "assessment": {
+          "against": {
+            "1": "R",
+            "2": "R"
+          },
+          "earlierGaps": [],
+          "earlierHolds": [],
+          "history": "R",
+          "localGaps": [],
+          "localHolds": [],
+          "onItsOwn": "R"
+        },
+        "requestSha256": "dc13b2fcfd8e3ee20e92eac8f74096fc827270d1202a7420da665cc776f37c8f"
+      },
+      "alternate4": {
+        "assessment": {
+          "against": {
+            "1": "R",
+            "2": "H",
+            "3": "R"
+          },
+          "earlierGaps": [],
+          "earlierHolds": [],
+          "history": "R",
+          "localGaps": [],
+          "localHolds": [],
+          "onItsOwn": "R"
+        },
+        "requestSha256": "1b45b203d13ec01845e962248913c340f4346d98dfcca11d56193f5867f71c5a"
+      },
+      "fullReportSha256": "d702ae697e9c7555d5e27c6ced5b6fc84e2c91ddb5e1ac63695768c56510bceb",
+      "timeline": [
+        {
+          "against": {},
+          "earlierGaps": [],
+          "earlierHolds": [],
+          "history": "R",
+          "localGaps": [],
+          "localHolds": [],
+          "onItsOwn": "R"
+        },
+        {
+          "against": {
+            "1": "H"
+          },
+          "earlierGaps": [],
+          "earlierHolds": [],
+          "history": "H",
+          "localGaps": [
+            "security-limit"
+          ],
+          "localHolds": [
+            "competing-claims"
+          ],
+          "onItsOwn": "H"
+        },
+        {
+          "against": {
+            "1": "Q",
+            "2": "Q"
+          },
+          "earlierGaps": [],
+          "earlierHolds": [],
+          "history": "Q",
+          "localGaps": [
+            "priority",
+            "security-limit"
+          ],
+          "localHolds": [],
+          "onItsOwn": "Q"
+        },
+        {
+          "against": {
+            "1": "R",
+            "2": "H",
+            "3": "R"
+          },
+          "earlierGaps": [],
+          "earlierHolds": [],
+          "history": "R",
+          "localGaps": [],
+          "localHolds": [],
+          "onItsOwn": "R"
+        }
+      ]
+    }
+  },
+  "uniquePackets": 84
+}

@@ -15,6 +15,9 @@ from .wire import decode, need, exact, token
 SCHEMAS = {"request": schema.REQUEST, "result": schema.RESULT, "change": schema.CHANGE}
 CHOICES = {"joint": facility_examples.CASES, "notice": notice.CASES}
 ENCODING = "commerce-workbench/1"
+LEASE_WINDOWS = ("2026-05-05","2026-05-06","2026-07-28","2026-11-05")
+LEASE_DATES = ("2029-10-30","2029-10-31","2029-11-01","unknown")
+LEASE_EXCEPTIONS = ("termination","principal-change","terms-unverified","lease-set-unknown")
 
 
 def calendar():
@@ -31,6 +34,7 @@ def calendar():
 
 def catalog():
     return dict(version=ENCODING, cases=list(library.CATALOG.values()),
+                lease=dict(asOf=LEASE_WINDOWS, dates=LEASE_DATES, exceptions=LEASE_EXCEPTIONS),
                 **{key: [dict(id=k, en=en, zh=zh) for k,(en,zh) in values.items()]
                    for key,values in CHOICES.items()},
                 scenes=[dict(id=k, start=r[0], end=r[1], through=r[2], focus=r[3], en=r[4], zh=r[5])
@@ -101,7 +105,7 @@ def run(op, **params):
         "facility":"packet details", "history":"date actor mode since", "matrix":"date",
         "map":"date lane party status since", "trial":"name date actor", "notice":"name date actor",
         "intake":"packet texts", "confirm":"packet draft resolution", "trace":"name",
-        "option":"name baseline",
+        "option":"name baseline", "lease":"as_of final_commencement credits_end exception",
     }
     need(type(op) is str and op in fields, "unknown local operation")
     exact(params, fields[op].split(), "operation")
@@ -113,7 +117,7 @@ def run(op, **params):
             need(type(p) is dict, "expected changed fields")
         elif k == "texts":
             need(type(p) is list, "expected source passages")
-        elif k in ("since","lane","party","status","digest") or (op=="trial" and k=="date"):
+        elif k in ("since","lane","party","status","digest","exception") or (op=="trial" and k=="date"):
             need(p is None or (type(p) is str and p.strip()), "invalid optional argument")
         else:
             need(type(p) is str and p, "expected nonempty text")
@@ -141,6 +145,13 @@ def run(op, **params):
         from . import option
         need(v["name"] in scenarios.SCENES and v["baseline"] in ("A","C"),"unknown timing comparison")
         return option.summary(v["name"],scenarios.SCENES[v["name"]][2],baseline=v["baseline"])
+    if op == "lease":
+        from research.commerce.lease import model
+        # Explicit missing inputs are never replaced with the illustrative dates.
+        return model.summary(v["as_of"],
+            final_commencement=None if v["final_commencement"]=="unknown" else v["final_commencement"],
+            credits_end=None if v["credits_end"]=="unknown" else v["credits_end"],
+            exception=v["exception"])
     if op == "notice":
         need(v["name"] in notice.CASES, "unknown receipt example")
         return notice.demo(v["name"], on=v["date"], actor=v["actor"])

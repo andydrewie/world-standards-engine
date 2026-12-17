@@ -67,6 +67,29 @@ class Terminal(TestCase):
             with self.assertRaises(ValueError):
                 call("confirm",str(a),str(d),"-",raw=wire.canonical(dict(resolution,checked=True)))
 
+    def test_no_knowledge_no_inferred_cash(self):
+        early=json.loads(call("lease","--as-of","2026-05-05"))
+        self.assertIsNone(early["terms"])
+        self.assertIsNone(early["issuerSchedule"])
+        missing=json.loads(call("lease","--credits-end","unknown"))
+        self.assertEqual(missing["state"],"missing-evidence")
+        self.assertIsNone(missing["timing"]["nominalFirstDate"])
+        late=json.loads(call("lease","--credits-end","2029-11-01"))
+        current=json.loads(call("lease"))
+        self.assertIsNone(current["actualBenefitMinor"])
+        self.assertIsNone(current["availableCashMinor"])
+        self.assertEqual(current["timing"]["firstPrincipalMinor"],18975000000)
+        self.assertEqual(current["alternate"]["nominalFirstDate"],late["timing"]["nominalFirstDate"])
+        self.assertEqual(current["alternate"]["firstDateShiftDays"],181)
+        self.assertEqual(current["alternate"]["regularCouponDeltaMinor"],3*18975000000*775//20000)
+        for rec in (early,missing,current,late):
+            self.assertFalse(any(rec["permissions"].values()))
+        for key in api.LEASE_EXCEPTIONS:
+            item=json.loads(call("lease","--exception",key))
+            self.assertEqual(item["schedule"],[])
+        self.assertRaises(ValueError,call,"lease","--credits-end","2029-02-29")
+        self.assertRaises(ValueError,call,"lease","--as-of","2027-01-01")
+
     def test_ancillary_interfaces(self):
         for name in ("request","result","change"):
             self.assertIn("$schema",json.loads(call("schema",name)))
@@ -74,7 +97,7 @@ class Terminal(TestCase):
         self.assertEqual(call("joint","change"),call("facility","-",raw=call("facility-example","change")))
         for cmd in (("trace","aligned"),("trial","receipt"),("notice","sent"),
                     ("history","--date","2025-04-10","--actor","regulator","--mode","B"),
-                    ("joint","change"),("list",),("map","--party","TSMC"),("pair","changed-user")):
+                    ("joint","change"),("lease",),("list",),("map","--party","TSMC"),("pair","changed-user")):
             for lang in ("en","zh"):
                 out=call(*cmd,"--brief",lang).decode()
                 self.assertTrue(out)

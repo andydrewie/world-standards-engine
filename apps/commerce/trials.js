@@ -40,7 +40,7 @@ function linkedConflicts(record,labels){
  <div class="small">${code(i.issue)} · ${e(listText(i.records))}</div></div>`).join("")}
  </div>`;
 }
-async function financing(){
+async function linkedFinancing(){
  const n=state.joint;
  const data=user.finance||await api("joint",{name:n,details:false});
  const file=await api("facility-example",{name:n});

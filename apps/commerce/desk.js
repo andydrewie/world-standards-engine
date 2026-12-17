@@ -13,6 +13,7 @@ const state={
    section:"brief", histTab:"review", day:"2025-04-09", desk:"exporter", mode:"A",
    sector:"", pair:"", claim:"", lane:"", status:"", party:"", evidence:"", timeline:"", recordCap:10, edgeCap:12,
    case:"changed-user", fileTab:"review", caseGroup:"export", checkGroup:"priority",
+   financeType:"linked", leaseAsOf:"2026-11-05", leaseStart:"2029-10-31", leaseEnd:"2029-10-31", leaseRisk:"",
    joint:"overlap", scene:"receipt", simDate:"2025-06-07", simDesk:"exporter", simTab:"conditions",
    notice:"sent", dayN:"2026-12-15", deskN:"distributor", trace:"aligned", art:"h20",
    base:"A",against:"D",duration:"0", q:""
@@ -128,7 +129,7 @@ function chrome(){
  ${btn("language",tr("繁體中文","English"),"language","","lang="+(lang==="zh"?"en":"zh-Hant"))}</div>`;
  $("#nav").setAttribute("aria-label",tr("Review sections","覆核章節"));
  $("#nav").innerHTML=["brief","history","review","finance","trial","atlas"].map(k=>btn("go",sect(k),"",k,state.section===k?'aria-current="page"':"")).join("");
- $("#foot").innerHTML=`<div><strong>World Standards Engine</strong>${tr("Private research edition · 17 December 2026","內部研究版｜2026 年 12 月 17 日")}${hasSite?`<br><a href="../">${tr("All decisions","所有決策")}</a>`:""}</div>
+ $("#foot").innerHTML=`<div><strong>World Standards Engine</strong>${tr("Private research edition · 17 December 2026","內部研究版｜2026 年 12 月 17 日")}${hasSite?`<br><a href="${tr("../","../?lang=zh-Hant")}">${tr("All decisions","所有決策")}</a>`:""}</div>
  <p>${isLocal?tr("Local review. Use fictional files only. Edits stay in this tab and the local evaluation process.","本機覆核，僅使用虛構檔案。編輯內容只在此分頁及本機評估程序處理。"):tr("Saved evaluations. Select an example to inspect its record. Custom files require the local evaluator.","預存評估結果。選取案例可查看紀錄，自訂檔案須使用本機評估器。")} ${advisory()}</p>`;
 }
 function illustration(key,caption=""){
@@ -146,6 +147,7 @@ function atlas(){
    ${mark((pos+1)+" / "+art.plates.length)}${pos+1<art.plates.length?move(pos+1,tr("Next →","下一張 →")):"<span></span>"}</div>
    ${select("art",tr("Drawing","圖解"),art.plates.map((p,i)=>[p,(i+1)+" · "+art.images[p+"-"+lang+".svg"].title]))}
    ${illustration(key,art.images[key+"-"+lang+".svg"].desc)}
+   ${key==="ecosystem"?go(tr("Inspect the dated records","檢視時點紀錄"),"companies"):""}
    ${note(isResearch?tr("Research model. Its value over years of institutional use remains to be established.","長期研究模型。仍須透過機構長期使用檢驗價值。"):
    tr("The observed facts and the fictional exercises have separate evidence files. No diagram certifies a transaction.","公開事實與虛構練習分別建檔。圖解不代表對交易的認證。"))}
    <div class="tools">${btn("svg",tr("Save desktop SVG","儲存桌機版 SVG"),"textlink",key+"-"+lang+".svg")}${btn("svg",tr("Save mobile SVG","儲存手機版 SVG"),"textlink",key+"-"+lang+"-small.svg")}</div></div>`;
@@ -172,5 +174,5 @@ function home(){
  <p>${tr("WSE is a decision model for institutions. It compares a proposal with dated evidence, rules and financial limits. It returns reasons to pause, questions to resolve or a file ready for human review.","WSE 是機構決策模型。它將提案與特定日期的證據、規則及財務限額逐項核對，列出暫停原因、待解問題，或交由獲授權人員覆核。")}</p></div>
  <div class="shelf">${shelf.map(([kind,title,msg,dest,label],i)=>`<section><span class="eyebrow">0${i+1} · ${kind}</span><h3>${title}</h3><p>${msg}</p>${go(label,dest)}</section>`).join("")}</div>
  <div class="leading">${subhead(tr("Where the claim stops","證據能支持到哪裡？"))}${note(tr("A careful worksheet reached the same decisions on the same records. The strongest opportunity is getting a trustworthy record to the right reviewer while an option remains. Cost and time savings need a real trial.","用同一批紀錄，審慎填寫的工作表得出相同結果。較值得驗證的是在選項仍有效時，將可信紀錄送達負責人。成本及時間效益仍待實測。"))}
- <div class="actions">${go(tr("Trace the sources","核對來源"),"sources")}${go(tr("See the decision architecture","查看決策架構"),"architecture")}</div></div>`;
+ <div class="actions">${go(tr("Trace the sources","核對來源"),"sources")}${go(tr("Stress a real contract","測試已申報契約"),"lease")}${go(tr("See the decision architecture","查看決策架構"),"architecture")}</div></div>`;
 }

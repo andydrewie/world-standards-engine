@@ -13,7 +13,7 @@ from wse.commerce.wire import need, canonical
 HERE = Path(__file__).resolve().parent
 ATLAS = HERE.parents[1] / "docs/atlas"
 PLATES = ("architecture","roles","flows","counterparty","regulation","evidence","carbon",
-          "disclosure","exposure","reconsider","h20","compute","receipt","philosophy","memory")
+          "disclosure","exposure","reconsider","h20","compute","receipt","ecosystem","philosophy","memory")
 PRIOR = {"architecture","philosophy","memory"}
 
 
@@ -41,7 +41,7 @@ def page(*, token=None, book=None, lang="en", site=False):
     need(bool(token) != bool(book) and lang in ("en","zh"), "select one edition")
     need(not token or re.fullmatch("[A-Za-z0-9_-]{32,128}",token),"invalid request token")
     css=(HERE/"desk.css").read_text()
-    js="\n".join((HERE/(name+".js")).read_text() for name in ("desk","clocks","companies","history","review","trials","boot"))
+    js="\n".join((HERE/(name+".js")).read_text() for name in ("desk","clocks","companies","history","review","trials","lease","boot"))
     # Encode the small illustrated edition separately. A missing connection or
     # unsupported decompressor must not quietly switch the source of a result.
     art=canonical(dict(images=assets(),plates=PLATES)).decode().replace("<","\\u003c")

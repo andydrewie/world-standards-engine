@@ -88,6 +88,9 @@ def brief(op, value, language="en"):
         for k,option in x["options"].items():
             r=option["report"]
             yield line(k, route(r["handoff"])+"  ·  "+ids(r["blocking"]+r["open"]))
+    elif op == "lease":
+        from research.commerce.lease import model
+        yield model.render(x,zh=zh)
     elif op == "notice":
         yield x["asOf"]+"  ·  "+x["actor"]+"  ·  "+route(x["handoff"])
         for c in x["agreementSteps"]:

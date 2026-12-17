@@ -28,6 +28,8 @@ function selectValue(key,v){
 function navigate(name){
  if(["brief","review","finance","history","trial","atlas"].includes(name)){
    state.section=name;
+ }else if(name==="lease"){
+   state.section="finance";state.financeType="lease";
  }else if(name==="companies"){
    selectValue("day",catalog.last);state.section="history";state.histTab="network";
  }else if(name==="opening"||name==="sources"){
@@ -133,6 +135,11 @@ document.addEventListener("click",async evt=>{
  const b=evt.target.closest("button[data-act]");
  if(!b||!catalog)return;
  const action=b.dataset.act,v=b.dataset.val||"";
+ if(action==="milestone"){
+   state.leaseStart="2029-10-31";
+   state.leaseEnd=v==="after"?"2029-11-01":v==="missing"?"unknown":"2029-10-31";
+   return render();
+ }
  if(action==="channel"){
    const [key,value]=v.split("!");
    if(key==="sector"){state.sector=value;state.pair=state.claim="";}
@@ -233,19 +240,31 @@ document.addEventListener("submit",async evt=>{
     if(submit)submit.disabled=false;
  }
 });
-window.addEventListener("popstate",()=>{
+function address(){
  const tab=location.hash.slice(1);
- state.section=["brief","history","review","finance","trial","atlas"].includes(tab)?tab:"brief";
+ if(tab==="companies"){
+   selectValue("day",catalog.last);state.section="history";state.histTab="network";
+ }else if(tab==="lease"){
+   state.section="finance";state.financeType="lease";
+ }else if(art.plates.includes(tab)){
+   state.section="atlas";state.art=tab;
+ }else{
+   state.section=["brief","history","review","finance","trial","atlas"].includes(tab)?tab:"brief";
+   if(tab==="finance")state.financeType="linked";
+ }
+}
+window.addEventListener("popstate",()=>{
+ if(!catalog)return;
+ address();
  render("top");
 });
 (async()=>{
  try{
-   const start=location.hash.slice(1);
-   if(["brief","history","review","finance","trial","atlas"].includes(start))state.section=start;
    if(!isLocal)await loadBook();
    catalog=await api("list");
    state.base="C";
-   await render();
+   address();
+   await render(location.hash==="#companies"?"#companies":"");
  }catch(err){
    $("#main").innerHTML='<div id="fail" class="initial"></div>';
    failure(err,$("#fail"));

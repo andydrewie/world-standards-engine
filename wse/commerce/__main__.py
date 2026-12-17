@@ -76,6 +76,11 @@ def parser():
     p.add_argument("--date",default=api.notice.DEADLINE)
     p = command("option","At the fictional deadline, compare a desk with network access. See wse.commerce.option for custom stresses.","name")
     p.add_argument("--baseline",default="C",choices=("A","C"))
+    p = command("lease","Stress a public secured note against hypothetical lease milestones",short=True)
+    p.add_argument("--as-of",default="2026-11-05",help="public document cutoff YYYY-MM-DD")
+    p.add_argument("--final-commencement",default="2029-10-31",help="hypothesis YYYY-MM-DD or unknown")
+    p.add_argument("--credits-end",default="2029-10-31",help="hypothesis YYYY-MM-DD or unknown")
+    p.add_argument("--exception",choices=api.LEASE_EXCEPTIONS)
     p = command("serve","Serve the private application only on 127.0.0.1")
     p.add_argument("--port",type=int,default=8781,help="0 selects any available port")
     return program

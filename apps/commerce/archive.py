@@ -78,6 +78,11 @@ def compile_book():
         book.add("joint",args,api.run("joint",**args))
         args=dict(name=item["id"])
         book.add("facility-example",args,api.run("facility-example",**args))
+    from itertools import product
+    terms=catalog["lease"]
+    for cutoff,first,last,reason in product(terms["asOf"],terms["dates"],terms["dates"],(None,*terms["exceptions"])):
+        args=dict(as_of=cutoff,final_commencement=first,credits_end=last,exception=reason)
+        book.add("lease",args,api.run("lease",**args))
     for name in catalog["trace"]:
         book.add("trace",dict(name=name),api.run("trace",name=name))
     print("Transactions, linked capital and trace records",book.counts,flush=True)

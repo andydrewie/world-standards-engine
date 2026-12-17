@@ -5,6 +5,7 @@ research/commerce/record/facility.md. No right to fund, trade or dishonor.
 """
 from __future__ import annotations
 
+from copy import deepcopy
 from datetime import date
 from pathlib import Path
 from hashlib import sha256
@@ -27,13 +28,20 @@ def allocate(facts):
     An incomplete premise can disqualify a maximum while a known ceiling can
     still block a request. Best is an upper bound, never a draw recommendation.
     """
+    return _allocate(facts,HIGH)
+
+
+def _allocate(facts,negative):
+    # The compact public arithmetic wire only accepts ±10^12. The linked
+    # review additionally sums up to 64 known mandatory outflows. Preserve
+    # the entire signed deficit instead of throwing away the bank's clock.
     exact(facts,FIELDS,"capital calculation")
     need(facts["relation"] in ("shared","independent","unknown"),"unrecognized proceeds relation")
     shared = facts["relation"]=="shared"
     for k,n in facts.items():
         if k=="relation" or (n is None and k not in ("warehouse","production")):
             continue
-        integer(n,k,-HIGH if k in SIGNED else 0,HIGH)
+        integer(n,k,-negative if k in SIGNED else 0,HIGH)
     need(shared or facts["pool"] is facts["poolBest"] is None,"unexpected common pool")
     for k in PAIR:
         need(facts[k] is None or facts[k+"Best"] == facts[k],"exact ceiling conflicts with best bound")
@@ -73,9 +81,54 @@ ISSUE = ("subject","issued","expires","withdrawn","party","verifier","front","or
 CEILINGS = ("mandate","reviewer","security","unpaid")
 
 
+
+def _visible(packet):
+    """The cross-facility review binds the usable as-of file, not later records."""
+    v=deepcopy(packet)
+    when=v["asOf"]
+    for parent,key in ((v["terms"],"claims"),(v["terms"],"directives"),
+                       (v["finance"],"ladder"),(v,"evidence"),(v.get("custody"),"events")):
+        if parent is not None:
+            parent[key]=[r for r in parent[key] if r["recordedOn"]<=when]
+            for row in parent[key]:
+                if row.get("withdrawnOn") and row["withdrawnOn"]>when:
+                    row["withdrawnOn"]=None
+    return v
+
+
+def _reconcile(packets):
+    """Cross-reference, without rewriting the evidence seen by an individual desk."""
+    p=packets["export"]["proposal"]
+    assets={p["lot"],p["order"],*(q["proposal"]["invoice"] for q in packets.values())}
+    claims,policies = {},{k:[] for k in ACTIONS}
+    for lane,r in packets.items():
+        for c in r["terms"]["claims"]:
+            if c["recordedOn"]>r["asOf"] or c["effective"]>r["actionDate"] or c["asset"] not in assets:
+                continue
+            # Multiple deliveries do not multiply the value of a receivable.
+            # An adverse entry remains until reconciled even if another desk
+            # supplies a release with an ambiguous basis.
+            claims.setdefault(sha(c),{"record":c,"filedWith":[]})["filedWith"].append(lane)
+        rules=r["terms"]["directives"]
+        current=kernel.currency(rules,r["actionDate"],r["asOf"])
+        for d,status in zip(rules,current,strict=True):
+            if status=="current" and d["action"] in policies:
+                policies[d["action"]].append(dict(filedWith=lane,id=d["id"],source=d["source"],mode=d["mode"]))
+    flags=[row["record"] for row in claims.values()]
+    adverse=any(x["state"] in ("active","filed","disputed") for x in flags)
+    pending=any(not x["verified"] for x in flags)
+    states={}
+    for action,rows in policies.items():
+        modes={d["mode"] for d in rows}
+        states[action]=kernel.directives("require" in modes,"forbid" in modes) if modes else "supported"
+    return {"assetFindings":sorted(claims.values(),key=lambda x:sha(x["record"])),
+            "assetState":"conflict" if adverse else "open" if pending else "supported",
+            "directives":policies,"direction":states}
+
+
 def common_basis(packets, proceeds, review):
     """Dated crosswalk over four offerings for an explicitly authorized inside reviewer."""
-    return sha({"packets":{k:sha(packets[k]) for k in ACTIONS},"pool":proceeds,"policy":VERSION,
+    return sha({"packets":{k:sha(_visible(packets[k])) for k in ACTIONS},"pool":proceeds,"policy":VERSION,
                 "assertion":{k:v for k,v in review.items() if k!="subject"}})
 
 
@@ -142,7 +195,7 @@ def _join(bundle):
     if review["access"]!="review" or when>master["asOf"]:
         return "withheld"
     if when>master["actionDate"] or review["expires"]<master["actionDate"] or (
-                   review["withdrawn"] and review["withdrawn"]<=master["asOf"]):
+                   review["withdrawn"] and review["withdrawn"]<=max(master["asOf"],master["actionDate"])):
         return "out-of-date"
     if review["relation"]!="unknown" and (
             not (review["warehouseRight"] and review["productionRight"]) or
@@ -165,7 +218,10 @@ def _money(reports, pool, opinion):
                     cashBest=a["reserveUpperBoundMinor"],gross=a["capRoomMinor"],
                     relation=opinion["relation"] if opinion else "unknown",pool=None,poolBest=None)
     for k,c in (("first",a),("second",b)):
-        limits=[c["ceilingComponents"][name] for name in CEILINGS]
+        # An overpaid invoice leaves exactly zero additional proceeds. The
+        # standalone invoice-balance test still reports the adverse arithmetic.
+        limits=[None if c["ceilingComponents"][name] is None else max(0,c["ceilingComponents"][name])
+                for name in CEILINGS]
         quality=c["waterfall"]["upperBoundMinor"]
         exact_caps[k]=min(limits) if None not in limits else None
         exact_caps[k+"Best"]=min((n for n in [*limits,quality] if n is not None),default=None)
@@ -204,8 +260,16 @@ def review(bundle, *, details=False):
     exporter,bank=reports["export"],reports["credit"]
     stock=exporter["calculations"]["strandingScenario"]
     numbers=_money(reports,bundle["pool"],opinion)
-    allocation=allocate(numbers)
+    allocation=_allocate(numbers,2**53-1)
+    cross=_reconcile(packets)
+    if cross["assetState"]!="supported":
+        # Preserve the arithmetic counterfactual without claiming a currently
+        # supported asset ceiling on the incomplete or competing proceeds.
+        allocation["ignoringClaimConflict"]={k:allocation[k] for k in ("maximum","otherAfterWarehouse")}
+        allocation["maximum"]=allocation["otherAfterWarehouse"]=None
     tests={
+        "shared-claims":cross["assetState"],
+        **{"policy-"+k:cross["direction"][k] for k in ("export",*LINES)},
         "sale-status":"block" if bank["calculations"]["bank"]["saleDisputed"] is True
                       else "open" if bank["calculations"]["bank"]["saleDisputed"] is None else "supported",
         "shipment":_outcome(exporter), "warehouse":_outcome(reports["inventory"]),
@@ -219,6 +283,7 @@ def review(bundle, *, details=False):
     need(not any(gates.values()) and not any(any(r["permissions"].values()) for r in reports.values()),
          "unexpected authority")
     ready=handoff=="human-review"
+    bank_conflict=cross["direction"]["credit"] in ("block","conflict")
     schedule=bank["calculations"]["bank"]
     response=schedule["responseDeadline"]
     days=None if response is None else (date.fromisoformat(response)-date.fromisoformat(bank["asOf"])).days
@@ -232,12 +297,13 @@ def review(bundle, *, details=False):
         exit_cash=stock["negotiatedExitCostMinor"]+stock["carryMinor"]
     rec=dict(version=VERSION,asOf=bank["asOf"],actionDate=bank["actionDate"],
              order=bank["proposal"]["order"],lot=bank["proposal"]["lot"],facility=bank["proposal"]["facility"],
-             reviewState=status, tests=tests, numericalInputs=numbers, allocation=allocation,
+             reviewState=status, tests=tests, numericalInputs=numbers, allocation=allocation, jointReview=cross,
              proposedFundingHandoff=handoff, readyForIndependentDecision=ready,
-             independentInstrument=dict(handoff=bank["handoff"],responseDeadline=response,daysRemaining=days,
+             independentInstrument=dict(handoff="hold-proposal" if bank_conflict else bank["handoff"],responseDeadline=response,daysRemaining=days,
                                         preserveExamination=True,honorDetermination=None,
                                         remainingMinor=schedule["remainingMinor"],saleDisputed=schedule["saleDisputed"],
-                                        independentStop=bank["blocking"],open=bank["open"]),
+                                        independentStop=bank["blocking"]+(["policy-credit"] if bank_conflict else []),open=bank["open"],
+                                        urgent=days is None or days<=0 or bank_conflict or bool(bank["blocking"])),
              stockStress=stock,reviewedExitRight=available,conditionalExitCashMinor=exit_cash,
              bankAndBorrowerAreSeparate=True,
              components={k:brief(r) for k,r in reports.items()},

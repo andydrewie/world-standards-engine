@@ -90,3 +90,53 @@ class OneFacility(TestCase):
         x=deepcopy(self.data["separate"])
         x["review"]["warehouseRight"]=x["review"]["productionRight"]
         self.assertEqual(facility.review(x)["reviewState"],"unreconciled-rights")
+
+    def test_cross_ledger_safeguards_on_the_join(self):
+        # Repeat urgent adverse tests in the wrong dossier, at the relevant date.
+        for asset in ("PO-800","LOT-08"):
+            for lane in facility.ACTIONS:
+                x=deepcopy(self.data["balanced"])
+                claim=deepcopy(self.data["other-claim"]["packets"]["inventory"]["terms"]["claims"][0])
+                x["packets"][lane]["terms"]["claims"]=[dict(claim,asset=asset)]
+                r=facility.review(x)
+                self.assertEqual(r["proposedFundingHandoff"],"hold-proposal")
+                self.assertEqual(r["jointReview"]["assetState"],"conflict")
+                self.assertIsNone(r["allocation"]["maximum"])
+                self.assertEqual(r["independentInstrument"]["responseDeadline"],"2026-11-24")
+                self.assertEqual(r["independentInstrument"]["handoff"],"human-review")
+        x=deepcopy(self.data["balanced"])
+        x["packets"]["credit"]["terms"]["claims"]=[dict(claim,recordedOn="2026-11-21")]
+        self.assertEqual(facility.review(x)["proposedFundingHandoff"],"human-review")
+
+    def test_cross_ledger_directives(self):
+        x=deepcopy(self.data["balanced"])
+        b=x["review"]
+        forbid=dict(id="restricted-by-board",mode="forbid",source="terms",owner="secretary",action="credit",
+                    validFrom="2026-11-18",validThrough="2026-11-30",recordedOn="2026-11-19",withdrawnOn=None)
+        x["packets"]["export"]["terms"]["directives"]=[forbid]
+        b["subject"]=facility.common_basis(x["packets"],x["pool"],b)
+        r=facility.review(x)
+        self.assertEqual(r["independentInstrument"]["independentStop"],["policy-credit"])
+        self.assertTrue(r["independentInstrument"]["urgent"])
+        self.assertEqual(r["independentInstrument"]["handoff"],"hold-proposal")
+        self.assertIsNone(r["independentInstrument"]["honorDetermination"])
+        forbid["action"]="inventory"
+        x["packets"]["credit"]["terms"]["directives"]=[dict(forbid,id="second",mode="require")]
+        r=facility.review(x)
+        self.assertEqual(r["tests"]["policy-inventory"],"conflict")
+        self.assertEqual(r["independentInstrument"]["handoff"],"human-review")
+
+    def test_negative_balances_do_not_drop_the_independent_duty(self):
+        x=deepcopy(self.data["balanced"])
+        x["packets"]["inventory"]["terms"]["paidMinor"]=5000001
+        r=facility.review(x)
+        self.assertIn("invoice-balance",r["components"]["inventory"]["blocking"])
+        self.assertEqual(r["independentInstrument"]["daysRemaining"],4)
+        y=deepcopy(self.data["balanced"])
+        for k in ("po","inventory"):
+            y["packets"][k]["finance"].update(cashMinor=0,committedMinor=10**12,stressMinor=10**12)
+        r=facility.review(y)
+        self.assertEqual(r["allocation"]["state"],"block")
+        self.assertEqual(r["numericalInputs"]["cash"],-2*10**12-3000000)
+        self.assertIsNone(r["allocation"]["maximum"])
+        self.assertEqual(r["independentInstrument"]["daysRemaining"],4)

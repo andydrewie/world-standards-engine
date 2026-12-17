@@ -1,0 +1,80 @@
+{
+  "I01": {
+    "handoff": "human-review",
+    "prior": "human-review",
+    "rights": "supported",
+    "service": "supported",
+    "rightsReviewer": "examiner-r",
+    "known": "2026-12-10",
+    "expires": "2026-12-15",
+    "asOf": "2026-12-14",
+    "actionDate": "2026-12-15",
+    "scope": "9efa63240c51246579fa60d3da836b6ded72e89b48bb14344efbc469bcb9e41e",
+    "records": 4
+  },
+  "I02": {
+    "handoff": "human-review",
+    "prior": "human-review",
+    "rights": "supported",
+    "service": "supported",
+    "rightsReviewer": "examiner-r",
+    "known": "2026-12-10",
+    "expires": "2026-12-15",
+    "asOf": "2026-12-14",
+    "actionDate": "2026-12-15",
+    "scope": "9efa63240c51246579fa60d3da836b6ded72e89b48bb14344efbc469bcb9e41e",
+    "records": 4
+  },
+  "E01": {
+    "handoff": "hold-proposal",
+    "prior": "human-review",
+    "rights": "conflict",
+    "service": "supported",
+    "rightsReviewer": "examiner-r",
+    "known": "2026-12-10",
+    "expires": "2026-12-15",
+    "asOf": "2026-12-14",
+    "actionDate": "2026-12-15",
+    "scope": "9efa63240c51246579fa60d3da836b6ded72e89b48bb14344efbc469bcb9e41e",
+    "records": 5
+  },
+  "accountAsReviewer": {
+    "handoff": "seek-evidence",
+    "prior": "human-review",
+    "rights": "open",
+    "service": "open",
+    "rightsReviewer": "customer",
+    "known": "2026-12-10",
+    "expires": "2026-12-15",
+    "asOf": "2026-12-14",
+    "actionDate": "2026-12-15",
+    "scope": "9efa63240c51246579fa60d3da836b6ded72e89b48bb14344efbc469bcb9e41e",
+    "records": 4
+  },
+  "accountAffiliateReviewer": {
+    "handoff": "seek-evidence",
+    "prior": "human-review",
+    "rights": "open",
+    "service": "open",
+    "rightsReviewer": "owner",
+    "known": "2026-12-10",
+    "expires": "2026-12-15",
+    "asOf": "2026-12-14",
+    "actionDate": "2026-12-15",
+    "scope": "9efa63240c51246579fa60d3da836b6ded72e89b48bb14344efbc469bcb9e41e",
+    "records": 4
+  },
+  "retrospectiveKnownAfterExpiry": {
+    "handoff": "reassess",
+    "prior": "reassess",
+    "rights": "supported",
+    "service": "supported",
+    "rightsReviewer": "examiner-r",
+    "known": "2026-12-16",
+    "expires": "2026-12-15",
+    "asOf": "2026-12-16",
+    "actionDate": "2026-12-15",
+    "scope": "9efa63240c51246579fa60d3da836b6ded72e89b48bb14344efbc469bcb9e41e",
+    "records": 4
+  }
+}

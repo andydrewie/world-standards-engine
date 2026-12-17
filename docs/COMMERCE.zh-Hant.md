@@ -111,7 +111,10 @@ python -m wse.commerce balance "$d/orders.json" "$d/receipt.json" --brief zh
 | `principal purchase` | 服務占比四成，為什麼還要查間接採購人？ |
 | `queue shared` | 比較兩種申請順序。正確登錄餘額，是否就能得到最好的配置？ |
 | `borrowing partial` | 成本上限 90 萬美元，能否滿足 100 萬美元的一般最低動支額？另查例外條款。 |
+| `borrowing unconfirmed` | 60 萬美元的叢集已確認尚未驗收，還是尚未取得驗收紀錄？現有額度相同，潛在空間卻不同。 |
 | `wire minute-after --at 12:01` | 改在 `13:10` 再看。貸方何時才知道款項已匯出？ |
+| `roles minority` | 持有客戶 1% 股權的公司本身也要加工這批設備，應如何處理？再比較 `tier`、`below`。請查[完整角色](../research/commerce/role-join/README.zh-Hant.md)，訂單摘要可能缺人。 |
+| `service permitted`、`service idle-right` | 是否曾有其他客戶取得預留容量的權利但一直未使用？再看 `service interested`，確認誰提供佐證。[使用權和服務](../research/commerce/rights-test/zh-Hant.md)。 |
 | `roles address` | 只查姓名或公司名稱，是否忽略實際加工地址？ |
 | `trace corrected` | 更正原始紀錄後，[保管鏈](../research/commerce/trace/README.zh-Hant.md)是否改變？ |
 | `notice hidden` | 當重要事件沒被登錄，雙方可能都忽略什麼？ |

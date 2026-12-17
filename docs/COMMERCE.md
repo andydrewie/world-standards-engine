@@ -111,7 +111,10 @@ The register commands return **demonstration fixtures only**. A real process nee
 | `principal purchase` | Why can a 40% service share coexist with a concern about an indirect purchaser? |
 | `queue shared` | Compare both orders of arrival. Can a reliable balance still leave an economically poor allocation? |
 | `borrowing partial` | Can a $900,000 cost ceiling satisfy a $1 million ordinary minimum? Check the separate exception. |
+| `borrowing unconfirmed` | Do we know the $600,000 cluster is still awaiting acceptance, or is the record missing? The supported ceiling is the same, the remaining opportunity differs. |
 | `wire minute-after --at 12:01` | Repeat at `13:10`. When did the desk learn that the funds had gone? |
+| `roles minority` | What if a 1% shareholder is **also the processor**? Compare `tier` with `below`. An order-level summary may omit the participant. Use the [full role review](../research/commerce/role-join/README.md). |
+| `service permitted`, `service idle-right` | Did a prior customer hold an unused right to the same capacity? Compare `service interested` to see who corroborated the claim. [Rights and use](../research/commerce/record/service.md). |
 | `roles address` | Was the processor's address omitted when only names were checked? |
 | `trace corrected` | Does a correction change the apparent custody link? See [EPCIS tests](../research/commerce/trace/). |
 | `notice hidden` | Which unreported concern can both parties miss? |

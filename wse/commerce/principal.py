@@ -14,7 +14,7 @@ from . import kernel, parties, wire
 from .wire import need, sha
 
 VERSION = "principal-file/1"
-REVIEW = "principal-review/1"
+REVIEW = "principal-review/1.1"
 START = "2026-11-19"
 END = "2026-12-15"
 FAQ = "2026-12-01"
@@ -80,6 +80,11 @@ def _one(topic, visible, required, origins, applies):
         ask("scope-or-edition")
     if not (use["periodFrom"]<=cutoff<=use["periodThrough"]):
         ask("outside-service-period")
+    # An opinion cannot by itself supply a missing party register. Keep the
+    # underlying role mismatches and referrals separate in the outer result.
+    roles={x["field"] for x in required["fields"] if x["from"]<=cutoff<=x["through"]}
+    if not set(parties.FIELDS)<=roles:
+        ask("confirm-complete-role-register")
     if topic=="remote" and use["shareBps"] is None:
         ask("confirm-service-boundary")
     for row in visible:
@@ -99,7 +104,10 @@ def _one(topic, visible, required, origins, applies):
         elif row["finding"]=="covered":
             positive.append(key)
         elif row["finding"]=="excluded":
-            negative.append(key)
+            if row["from"]<START:
+                ask("confirm-disposition-under-this-edition",key)
+            else:
+                negative.append(key)
         else:
             ask("uncertain",key)
     if positive:
@@ -131,6 +139,9 @@ def review(packet):
     origins.add(use["source"])
     visible=sorted((r for r in packet["opinions"] if r["access"]=="review" and
                     r["known"]<=cutoff and r["from"]<=action),key=lambda r:r["id"])
+    if not applies:
+        # Do not disclose or characterize submissions under a later profile.
+        visible=[]
     checks=[_one(k,visible,basis,origins,applies) for k in TOPICS]
     # Preserve active original holds, gaps, retrospective routing and all existing checks.
     gates=list(prior["merchant"]["checks"])+[dict(state=r["state"]) for r in prior["slots"].values()]
@@ -143,6 +154,8 @@ def review(packet):
     if prior["handoff"]!="human-review":
         need(decision!="human-review","inconsistent referral")
     refs=["frRemote","ear74423","ear74424","ear740s1","ear7485","ear772"] if START<=edition<=END else []
+    if not applies:
+        refs=[]
     if refs and edition>=FAQ:
         refs.append("bisRemoteFAQ")
     technical=[dict(id=v["id"],state=v["state"]) for v in prior["merchant"]["checks"]
@@ -156,7 +169,11 @@ def review(packet):
                     merchantOpen=prior["merchant"]["open"]),
                 checks=checks,blocking=[r["id"] for r in checks if r["state"] in ("block","conflict")],
                 open=[r["id"] for r in checks if r["state"]=="open"],
-                sources=refs, edition=edition if refs else None, policy=POLICY, applies=applies,
+                sources=refs, edition=edition if refs else None, applies=applies,
+                policy=POLICY if applies else {"review":"outside-profile","owner":"Export counsel"},
+                assumptions=["The holder independently maps the reviewed service site and period to this order.",
+                             "The examiner attests source rights and timely issuance. There is no independent issuance timestamp.",
+                             "This snapshot cannot withdraw, correct or replace an objection filed in another version."],
                 observations=visible, allocation=use, aggregateTPP=f.get("aggregateTPP"),
                 disclosure=dict(audience="internal-review",default="withhold"),
                 reproducibility=dict(version=REVIEW,scopeSha256=sha(basis),kernelLock=kernel.PIN,

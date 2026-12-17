@@ -34,6 +34,7 @@
 ### 輝達在當時可能知道什麼？
 
 * [分開核對 H20、H200 揭露與會計期間](nvidia/zh-Hant.md)
+* [中國以外的銷售收回原始成本了嗎？](sale-basis/README.md)
 * [核對稅額調整與非公認會計原則口徑變動](after-tax/README.md)
 * [檢查期限內仍能採取行動的案件數](referee/README.md)
 * [尋找明確點名 H20 的預警](precursor/README.md)

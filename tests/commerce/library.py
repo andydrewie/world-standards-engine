@@ -20,7 +20,7 @@ from operations.commerce_library import (
     LANG, PAPER, PROHIBITED, base, chapter, chapters, html_path, require, ATLAS,
 )
 
-WORKBENCH={"history","service","continuation","companies","wire","trial"}
+WORKBENCH={"history","service","continuation","objection","companies","wire","trial"}
 
 
 def inspect(out):

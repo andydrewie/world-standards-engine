@@ -61,6 +61,7 @@ def schedule(opts,out):
     local("core","limit-proof","verify.py --check",root=True)
     local("core","continuation","verify.py --check",root=True)
     local("sources","after-tax","check.py")
+    local("sources","sale-basis","check.py")
     local("sources","participation","verify.py --downstream ../nv-downstream/sources.json")
     for script in ("referee","rights","audit_amounts"):
         local("sources","referee",script+".py","-"+script)

@@ -395,6 +395,7 @@ def front(out,tw):
         (path("NVIDIA"),t("Read the NVIDIA study","閱讀輝達研究全文")),
         (book+"companies",t("Trace a reported relationship","查閱企業關係與來源")),
         (book+"continuation",t("Test whether service ended","查明服務是否已結束")),
+        (book+"objection",t("Follow an unresolved objection","追蹤未決異議")),
         (book+"wire",t("Compare notice and payment times","比對通知與匯款時間")),
         (book+"trial",t("Challenge the comparison","檢驗對照實驗")),
         (path("JUDGMENT"),t("What the project should become","這項工作值得繼續嗎？")),

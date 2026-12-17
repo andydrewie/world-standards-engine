@@ -65,7 +65,7 @@ A [local signed receiver](receiver/README.md) rejects replays in its retained da
 
 ### G9 · Usability and correspondence
 
-The [live reader](../../docs/COMMERCE.md) submits editable structured files to the same evaluator used by the terminal. The saved reader is a deterministic selection. Its 7,628 indexed requests include inputs, supporting records and repeated views. These are not 7,628 independent transactions. [New editable illustrations](../../docs/atlas/commerce/README.md) supplement the preserved Atlas. The [browser suite](../../tests/commerce/browser.py) checks selection, language, phone and desktop layout, edited state, downloads and command equivalence. A successful layout test cannot measure comprehension or prove compatibility with every mobile viewer. The release has no new public GitHub or live-site test.
+The [live reader](../../docs/COMMERCE.md) submits editable structured files to the same evaluator used by the terminal. The saved reader is a deterministic selection. Its 7,640 indexed requests include inputs, supporting records and repeated views. These are not 7,640 independent transactions. [New editable illustrations](../../docs/atlas/commerce/README.md) supplement the preserved Atlas. The [browser suite](../../tests/commerce/browser.py) checks selection, language, phone and desktop layout, edited state, downloads and command equivalence. A successful layout test cannot measure comprehension or prove compatibility with every mobile viewer. The release has no new public GitHub or live-site test.
 
 ### G10 · Reproduction and professional review
 

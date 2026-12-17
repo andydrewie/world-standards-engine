@@ -210,3 +210,19 @@ Equipment can be idle under more than one kind of agreement. A [repeat commitmen
 ## 40 · Make independent inspection a deliverable
 
 The [verification command](../VERIFY.md) records expected exits and unexpected results. The preserved negative tests also have direct strict invocations. Dated evidence and replayed JSON live separately from current interpretations. The private delivery carries one branch with history and a list of content hashes for inspection. Hashes compare bytes. No institutional endorsement or independent timestamp is implied.
+
+## 41 · Preserve contrary results on the issuer's own basis
+
+[One reconciliation](../after-tax/README.md) supplies a half-year income comparison using only the 27 August 2025 release. A later comparative includes stock compensation. We preserve the failed subtraction and the change of basis instead of interpreting a discrepancy as a transaction cost. Likewise [two apparently additional referrals](../referee/README.md) arise only after the opportunity had expired. Count changes while action is possible, and separately track whether an alternative actually replaces or merely supplements an existing control.
+
+## 42 · Test rights, access and continued service independently
+
+The [provider study](../participation/README.md) separates the scope and timing of the contractual promise from permission to initiate new service and receipt of actual capacity. Keep these distinctions out of the April 2025 clock unless established at the time. The [new service study](../continuation/README.md) reduces an authorized interval assertion per issuer, then applies existing review rules. It does not collect a list of accounts or jobs. A competent register ties the result. Even a single clean period answer can reveal the underlying activity status throughout that period.
+
+## 43 · Distinguish permission to see a record from support for a finding
+
+The [first blind comparison](../continuation-test/README.md) found nine omissions in the presence of a different mandate. Preserve permitted material for reconciliation without counting it toward that order. An operator's own adverse statement still requires a pause if it appears under the independent reviewer role. Flag the dispute. Treat a later replay as regression evidence only.
+
+## 44 · Retain an obligation without retaining the withdrawn source
+
+A request can look clear after inspection rights change. Keeping an illicit copy would conceal that failure. The [new comparison](objection-plan.md) assumes a separate authority to retain an unresolved status and to disclose the minimum to an internal decision owner. Require an independent current checkpoint even for an empty register. Every open objection must have a matching disposition and an acceptance at the responsible desk before it can close on that scope. A contradictory current assessment takes precedence. A current anchor delivered with its records cannot establish source honesty or protect against coordinated rollback. This tests one possible policy. It leaves the [earlier dispute](../joins/README.md) and the independent bank clock intact.

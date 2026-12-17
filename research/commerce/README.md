@@ -34,6 +34,7 @@ These links start at the argument or the score. Follow the local references for 
 ### What could NVIDIA have known?
 
 * [Match the H20 and H200 disclosures to separate periods](nvidia/README.md)
+* [Did the sale outside China cover its original cost?](sale-basis/README.md)
 * [Reconcile the tax line and the change in reporting basis](after-tax/README.md)
 * [Challenge the intervention counts before expiry](referee/README.md)
 * [Look for a warning that actually named H20](precursor/README.md)

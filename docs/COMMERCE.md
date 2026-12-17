@@ -116,6 +116,7 @@ The register commands return **demonstration fixtures only**. A real process nee
 | `roles minority` | What if a 1% shareholder is **also the processor**? Compare `tier` with `below`. An order-level summary may omit the participant. Use the [full role review](../research/commerce/role-join/README.md). |
 | `service permitted`, `service idle-right` | Did a prior customer hold an unused right to the same capacity? Compare `service interested` to see who corroborated the claim. [Rights and use](../research/commerce/record/service.md). |
 | `continuation withdrawn`, `continuation continuing`, `continuation cleared` | A provider disabled new launches. What happened to prior allocations and to running instances that could join later? [Check the interval](../research/commerce/continuation/README.md) |
+| `objection removed`, `objection pending`, `objection resolved`, `objection reopened` | Can the order return to review when a report disappears? Follow one [retained objection](../research/commerce/objection/README.md) on an unchanged current file. |
 | `roles address` | Was the processor's address omitted when only names were checked? |
 | `trace corrected` | Does a correction change the apparent custody link? See [EPCIS tests](../research/commerce/trace/). |
 | `notice hidden` | Which unreported concern can both parties miss? |

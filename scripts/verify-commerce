@@ -119,9 +119,14 @@ def schedule(opts,out):
     local("controls","role-join","verify.py --check",root=True)
     add("controls","continuation-panel",["py","research/commerce/continuation/rescore.py",
                                         out/"continuation-current.jsonl.xz"])
+    local("controls","objection","study.py --check",root=True)
+    add("controls","objection-panel",["py","research/commerce/objection/recheck.py",
+                                     out/"objection-current"])
     local("controls","rights-test")
-    add("controls","service-current",["py","research/commerce/rights-test/score.py","--root",".",
-        "--check","research/commerce/rights-test/first.json","--save",out/"service-current.xz"])
+    add("controls","service-current","py research/commerce/attribution/compare.py --live --require-pass",
+        expected=1,must=("Original 88 of 88. Preserved replay 87 of 88. Extra hold E08.",
+                         "Live replies matched the 107 retained responses.",
+                         "E08 expected human-review observed hold-proposal"))
     local("controls","opinion-audit","check.py")
     add("controls","operational-roles",["py","research/commerce/opinion-audit/replay.py",
         "--project",".","--output",out/"roles"])

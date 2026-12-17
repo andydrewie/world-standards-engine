@@ -1,0 +1,103 @@
+{
+  "compact_synthetic_bytes": {
+    "after-loss": {
+      "anchor": 307,
+      "journal": 198
+    },
+    "bound-to-future-pool": {
+      "anchor": 307,
+      "journal": 606
+    },
+    "corrected": {
+      "anchor": 307,
+      "journal": 606
+    },
+    "no-retained-claim": {
+      "anchor": 307,
+      "journal": 55
+    }
+  },
+  "counts": {
+    "allowed": {
+      "distinct_routes_after_each_query": [
+        2,
+        2,
+        4
+      ],
+      "distinct_wire_per_step": [
+        2,
+        2,
+        2
+      ],
+      "identical_repeats": 4
+    },
+    "denied": {
+      "distinct_routes_after_each_query": [
+        1,
+        1,
+        1
+      ],
+      "distinct_wire_per_step": [
+        1,
+        1,
+        1
+      ],
+      "identical_repeats": 4
+    }
+  },
+  "failures": [],
+  "meta": {
+    "commit": "fc8d7cea66f4771d96aa4ee06e9957aea0034cdd",
+    "count": 24,
+    "end": "2026-12-17T19:46:37.284125+00:00",
+    "freeze": "a4fc27cb462fc3b50b68550a18bce8d4c583062f18e18bf5f2ba48edb554730e",
+    "probe": "84770572961f2c16535d9a9cfa4d41aa81900310ceac55bf503b3baa4428e1af",
+    "start": "2026-12-17T19:46:21.190288+00:00"
+  },
+  "routes": {
+    "allowed": {
+      "after-loss": [
+        "hold-proposal",
+        "hold-proposal",
+        "hold-proposal"
+      ],
+      "bound-to-future-pool": [
+        "hold-proposal",
+        "hold-proposal",
+        "human-review"
+      ],
+      "corrected": [
+        "human-review",
+        "human-review",
+        "hold-proposal"
+      ],
+      "no-retained-claim": [
+        "human-review",
+        "human-review",
+        "human-review"
+      ]
+    },
+    "denied": {
+      "after-loss": [
+        "seek-evidence",
+        "seek-evidence",
+        "seek-evidence"
+      ],
+      "bound-to-future-pool": [
+        "seek-evidence",
+        "seek-evidence",
+        "seek-evidence"
+      ],
+      "corrected": [
+        "seek-evidence",
+        "seek-evidence",
+        "seek-evidence"
+      ],
+      "no-retained-claim": [
+        "seek-evidence",
+        "seek-evidence",
+        "seek-evidence"
+      ]
+    }
+  }
+}

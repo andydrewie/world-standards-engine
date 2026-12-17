@@ -1,0 +1,84 @@
+{
+  "adverse-on-closing-day": {
+    "adverse": {
+      "ev5": "premature-opinion"
+    },
+    "disputed": [],
+    "handoff": "human-review",
+    "rights": "supported",
+    "service": "supported"
+  },
+  "as-filed": {
+    "adverse": {
+      "ev5": "exception",
+      "ev6": "unconfirmed-issuer"
+    },
+    "disputed": [
+      "ev5"
+    ],
+    "handoff": "hold-proposal",
+    "rights": "conflict",
+    "service": "supported"
+  },
+  "issuer-corrected": {
+    "adverse": {
+      "ev6": "exception"
+    },
+    "disputed": [],
+    "handoff": "hold-proposal",
+    "rights": "supported",
+    "service": "conflict"
+  },
+  "known-operator-only": {
+    "adverse": {
+      "ev5": "exception"
+    },
+    "disputed": [
+      "ev5"
+    ],
+    "handoff": "hold-proposal",
+    "rights": "conflict",
+    "service": "supported"
+  },
+  "known-role-corrected": {
+    "adverse": {
+      "ev5": "exception"
+    },
+    "disputed": [],
+    "handoff": "hold-proposal",
+    "rights": "conflict",
+    "service": "supported"
+  },
+  "neither": {
+    "adverse": {},
+    "disputed": [],
+    "handoff": "human-review",
+    "rights": "supported",
+    "service": "supported"
+  },
+  "other-obligation": {
+    "adverse": {
+      "ev5": "different-scope"
+    },
+    "disputed": [],
+    "handoff": "human-review",
+    "rights": "supported",
+    "service": "supported"
+  },
+  "private": {
+    "adverse": {},
+    "disputed": [],
+    "handoff": "human-review",
+    "rights": "supported",
+    "service": "supported"
+  },
+  "unrecognized-operator-only": {
+    "adverse": {
+      "ev6": "unconfirmed-issuer"
+    },
+    "disputed": [],
+    "handoff": "human-review",
+    "rights": "supported",
+    "service": "supported"
+  }
+}

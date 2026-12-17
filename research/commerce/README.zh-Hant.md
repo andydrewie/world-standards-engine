@@ -73,7 +73,10 @@
 * [先讀封存試驗的覆核身分更正](record/interests.md)
 * [下一筆訂單前，服務商能證明哪些事？](participation/zh-Hant.md)
 * [關閉新啟動權限後，既有分配是否結束？](continuation/zh-Hant.md)
+* [查閱權到期後，如何保留異議與更正？](objection/zh-Hant.md)
+* [核算遺漏異議、誤攔與處置透露的資訊](objection-test/README.md)
 * [重現初次漏列的九項觀察與修正後的評分](continuation-test/README.md)
+* [營運方填錯角色的異議，是否應暫停處理？](attribution/README.md)
 * [分開查明閒置權利與實際對外服務](rights-test/zh-Hant.md)
 
 ### 多一份證據有什麼用？

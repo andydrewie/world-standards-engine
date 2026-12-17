@@ -73,7 +73,10 @@ These links start at the argument or the score. Follow the local references for 
 * [Read this correction to the archived reviewer descriptions first](record/interests.md)
 * [What can the provider confirm before the next order?](participation/README.md)
 * [Does ending launch access end actual provision?](continuation/README.md)
+* [After access ends, can a complaint survive and later be corrected?](objection/README.md)
+* [Count lost objections, false holds and what the answer reveals](objection-test/README.md)
 * [Inspect the original nine omissions and the separately scored repair](continuation-test/README.md)
+* [Should an operator’s adverse filing count under the wrong role?](attribution/README.md)
 * [Distinguish an unused right from service to a third party](rights-test/README.md)
 
 ### What would additional evidence buy?

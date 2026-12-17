@@ -68,6 +68,10 @@ for case in withdrawn continuing cleared attached; do
   python -m wse.commerce continuation "$case" --brief en
 done
 python -B research/commerce/continuation/rescore.py
+for case in visible removed pending resolved reopened no-access; do
+  python -m wse.commerce objection "$case" --brief en
+done
+python -B research/commerce/objection/study.py --check
 python -m wse.commerce sequence gap --brief en
 python -m wse.commerce queue shared --brief en
 for c in ordinary stress advance cent delay; do
@@ -113,14 +117,15 @@ The default includes the initial build, inherited catalog comparison, unit and c
 
 `receipt.json` records the revision, interpreter, working directories, exact arguments, timings, expected and observed exits, per-check log lengths and digests. A missing executable fails its step. Treat unexpected exits, missing markers, skips and timeouts as distinct outcomes. The runner continues independent groups after an error. Actual wall time and browser screenshots are environment-dependent. Compare substantive outputs, digests where specified and declared denominators. Never add overlapping case counts to estimate independent observations.
 
-Two **expected negative tests** preserve unresolved objections. Without `--strict` the wrapper succeeds when the failure and identifying output are reproduced and all other checks match. With `--strict` it returns nonzero even if the two failures reproduce exactly. To inspect them directly run the following separately.
+Three **expected negative tests** preserve unresolved objections. Without `--strict` the wrapper succeeds when the failure and identifying output are reproduced and all other checks match. With `--strict` it returns nonzero even if all three failures reproduce exactly. To inspect them directly run the following separately.
 
 ~~~sh
 python research/commerce/challenge-current/verify.py --live --require-pass
 python research/commerce/joins/compare.py --rerun --require-pass
+python research/commerce/attribution/compare.py --live --require-pass
 ~~~
 
-The first retains W03 and W06, which the older rubric counted as eligible. The current engine requests more evidence. The second retains the disagreement about whether a correction can travel in the opposite direction across two files. [Original conclusions](challenge-current/) · [Separate correction dispute](joins/). A failed historical criterion cannot be repaired by rewriting its label.
+The first retains W03 and W06, which the older rubric counted as eligible. The current engine requests more evidence. The second retains the disagreement about whether a correction can travel in the opposite direction across two files. The third records the [additional hold at E08](attribution/). [Original conclusions](challenge-current/) · [Separate correction dispute](joins/). A failed historical criterion cannot be repaired by rewriting its label.
 
 ## 5 · Review the website without deployment
 
@@ -143,7 +148,8 @@ The source registries preserve publisher, scope, identifiers, dates, locators an
 
 | Question | Starting points for original-file checks |
 | --- | --- |
-| When was an SEC statement accessible? | [Filing dates and acceptance times](edgar-clock/) · [Accounting amounts](net-actual/) · [Earlier planning](option-falsification/) |
+| When was an SEC statement accessible? | [Filing dates and acceptance times](edgar-clock/) · [Accounting amounts](net-actual/) · [Reporting basis](after-tax/) · [Cost of the outside sale](sale-basis/) · [Earlier planning](option-falsification/) |
+| Do corrections survive the loss of inspection rights? | [Register](objection/) · [First comparison and privacy test](objection-test/) · [Receipt timing and public agreements](participation/) |
 | What can a counterparty relationship establish? | [Manufacturing](nv-upstream/) · [Downstream evidence](nv-downstream/) · [Cross-document joins](bridges/) · [Counterparties](counterparty/) |
 | Are the public events and rules timed correctly? | [Rule corpus](regimes/) · [Public inspection](legal-review/INSPECTION.md) · [Orders and admissions](adjudication/) · [Adjudication rows](record/columns.py) |
 | Are the device and environmental signals independent? | [Fleet](nv-controls/fleet.md) · [Version study](device-bounds/) · [Environmental originals](nv-environment/SOURCES.md) |
@@ -157,7 +163,7 @@ Keep the primary material separate from the synthetic cases. Acceptance on synth
 
 第四節的 `--list` 可先列出每一項命令及預期結束碼。`--all` 加上瀏覽器、向量圖與既有功能，另指定 `--site` 才會檢查綁定版本的完整網站及影片。請用全新的專案外目錄，查看 `receipt.json` 和逐項紀錄。原始檔與授權條款須依第六節分開檢查。
 
-兩項負面測試必須保留。舊評分認為 W03、W06 可送審，新條件仍要求補證。另一項爭議是兩份檔案之間能否反向沿用更正。一般模式確認失敗可重現，`--strict` 會把這些差異列為不通過。沒有任何測試能授權出貨、付款或公開資料。
+三項負面測試必須保留。舊評分認為 W03、W06 可送審，新條件仍要求補證。另一項爭議是兩份檔案之間能否反向沿用更正。E08 則多攔一件角色有爭議的訂單。一般模式確認失敗可重現，`--strict` 會把這些差異列為不通過。沒有任何測試能授權出貨、付款或公開資料。
 
 ## 7 · Read locally and check print quality
 

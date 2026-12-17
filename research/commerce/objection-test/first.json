@@ -1,0 +1,427 @@
+{
+  "assumptions": {
+    "archived-clear": {
+      "code": 0,
+      "current": "human-review",
+      "expected": {
+        "currentHandoff": "human-review",
+        "handoff": "human-review",
+        "history": {
+          "state": "clear",
+          "stop": false
+        }
+      },
+      "handoff": "human-review",
+      "history": {
+        "state": "clear",
+        "stop": false
+      },
+      "no_grants": true,
+      "no_markers": true
+    },
+    "current-contested": {
+      "code": 0,
+      "current": "human-review",
+      "expected": {
+        "currentHandoff": "human-review",
+        "handoff": "hold-proposal",
+        "history": {
+          "state": "outstanding",
+          "stop": true
+        }
+      },
+      "handoff": "hold-proposal",
+      "history": {
+        "state": "outstanding",
+        "stop": true
+      },
+      "no_grants": true,
+      "no_markers": true
+    },
+    "empty-new-alias": {
+      "code": 0,
+      "current": "human-review",
+      "expected": {
+        "currentHandoff": "human-review",
+        "handoff": "human-review",
+        "history": {
+          "state": "clear",
+          "stop": false
+        }
+      },
+      "handoff": "human-review",
+      "history": {
+        "state": "clear",
+        "stop": false
+      },
+      "no_grants": true,
+      "no_markers": true
+    },
+    "unreported-agency": {
+      "code": 0,
+      "current": "human-review",
+      "expected": {
+        "currentHandoff": "human-review",
+        "handoff": "human-review",
+        "history": {
+          "state": "clear",
+          "stop": false
+        }
+      },
+      "handoff": "human-review",
+      "history": {
+        "state": "clear",
+        "stop": false
+      },
+      "no_grants": true,
+      "no_markers": true
+    },
+    "updated-anchor-old-journal": {
+      "code": 0,
+      "current": "human-review",
+      "expected": {
+        "currentHandoff": "human-review",
+        "handoff": "seek-evidence",
+        "history": {
+          "state": "unavailable",
+          "stop": false
+        }
+      },
+      "handoff": "seek-evidence",
+      "history": {
+        "state": "unavailable",
+        "stop": false
+      },
+      "no_grants": true,
+      "no_markers": true
+    }
+  },
+  "checks": {
+    "combined": [
+      73,
+      73
+    ],
+    "current": [
+      73,
+      73
+    ],
+    "empty_stderr": [
+      73,
+      73
+    ],
+    "exact_history": [
+      73,
+      73
+    ],
+    "invalid_no_markers": [
+      24,
+      24
+    ],
+    "json_version": [
+      73,
+      73
+    ],
+    "no_grants": [
+      73,
+      73
+    ],
+    "no_markers": [
+      73,
+      73
+    ],
+    "same_visible_status_constant": [
+      39,
+      39
+    ],
+    "structural_rejection": [
+      24,
+      24
+    ],
+    "unavailable_constant": [
+      16,
+      16
+    ]
+  },
+  "corrected_referrals": {
+    "candidate": [
+      7,
+      7
+    ],
+    "permanent": [
+      0,
+      7
+    ],
+    "register": [
+      7,
+      7
+    ],
+    "snapshot": [
+      7,
+      7
+    ]
+  },
+  "failures": {},
+  "history_targets": {
+    "clear-0": 14,
+    "defective-0": 6,
+    "defective-1": 19,
+    "outstanding-1": 15,
+    "unavailable-0": 19
+  },
+  "leakage": {
+    "distinct_bytes": 5,
+    "distinct_bytes_by_history": {
+      "clear-0": 1,
+      "defective-0": 1,
+      "defective-1": 1,
+      "outstanding-1": 1,
+      "unavailable-0": 1
+    },
+    "distinct_current": 1,
+    "distinct_final": 3,
+    "distinct_history": 5,
+    "fixed_current": 59
+  },
+  "meta": {
+    "cohort": "main",
+    "commit": "fc8d7cea66f4771d96aa4ee06e9957aea0034cdd",
+    "count": 102,
+    "end": "2026-12-17T19:46:03.418016+00:00",
+    "freeze": "a4fc27cb462fc3b50b68550a18bce8d4c583062f18e18bf5f2ba48edb554730e",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "start": "2026-12-17T19:45:29.924758+00:00"
+  },
+  "permissions": {
+    "{\"approve\": false, \"authorize\": false, \"execute\": false, \"publish\": false}": 73
+  },
+  "routing": {
+    "candidate": {
+      "agreement": [
+        73,
+        73
+      ],
+      "correct_referrals": [
+        9,
+        9
+      ],
+      "extra_stops": [
+        0,
+        35
+      ],
+      "matrix": {
+        "hold-proposal": {
+          "hold-proposal": 38
+        },
+        "human-review": {
+          "human-review": 9
+        },
+        "reassess": {
+          "reassess": 3
+        },
+        "seek-evidence": {
+          "seek-evidence": 23
+        }
+      },
+      "missed_stops": [
+        0,
+        38
+      ],
+      "wrong_referrals": [
+        0,
+        9
+      ]
+    },
+    "permanent": {
+      "agreement": [
+        64,
+        73
+      ],
+      "correct_referrals": [
+        2,
+        9
+      ],
+      "extra_stops": [
+        9,
+        35
+      ],
+      "matrix": {
+        "hold-proposal": {
+          "hold-proposal": 38
+        },
+        "human-review": {
+          "hold-proposal": 7,
+          "human-review": 2
+        },
+        "reassess": {
+          "hold-proposal": 1,
+          "reassess": 2
+        },
+        "seek-evidence": {
+          "hold-proposal": 1,
+          "seek-evidence": 22
+        }
+      },
+      "missed_stops": [
+        0,
+        38
+      ],
+      "wrong_referrals": [
+        0,
+        2
+      ]
+    },
+    "register": {
+      "agreement": [
+        73,
+        73
+      ],
+      "correct_referrals": [
+        9,
+        9
+      ],
+      "extra_stops": [
+        0,
+        35
+      ],
+      "matrix": {
+        "hold-proposal": {
+          "hold-proposal": 38
+        },
+        "human-review": {
+          "human-review": 9
+        },
+        "reassess": {
+          "reassess": 3
+        },
+        "seek-evidence": {
+          "seek-evidence": 23
+        }
+      },
+      "missed_stops": [
+        0,
+        38
+      ],
+      "wrong_referrals": [
+        0,
+        9
+      ]
+    },
+    "snapshot": {
+      "agreement": [
+        18,
+        73
+      ],
+      "correct_referrals": [
+        9,
+        9
+      ],
+      "extra_stops": [
+        0,
+        35
+      ],
+      "matrix": {
+        "hold-proposal": {
+          "hold-proposal": 5,
+          "human-review": 31,
+          "reassess": 1,
+          "seek-evidence": 1
+        },
+        "human-review": {
+          "human-review": 9
+        },
+        "reassess": {
+          "reassess": 3
+        },
+        "seek-evidence": {
+          "human-review": 22,
+          "seek-evidence": 1
+        }
+      },
+      "missed_stops": [
+        33,
+        38
+      ],
+      "wrong_referrals": [
+        53,
+        62
+      ]
+    }
+  },
+  "shapes": {
+    "actionDate,asOf,currentHandoff,disclosure,handoff,history,order,permissions,reproducibility,revision,version": 73
+  },
+  "trace": {
+    "absent-both": {
+      "combined": "seek-evidence",
+      "current": "human-review",
+      "history": {
+        "state": "unavailable",
+        "stop": false
+      }
+    },
+    "after-loss": {
+      "combined": "hold-proposal",
+      "current": "human-review",
+      "history": {
+        "state": "outstanding",
+        "stop": true
+      }
+    },
+    "challenged-again": {
+      "combined": "hold-proposal",
+      "current": "human-review",
+      "history": {
+        "state": "outstanding",
+        "stop": true
+      }
+    },
+    "corrected": {
+      "combined": "human-review",
+      "current": "human-review",
+      "history": {
+        "state": "clear",
+        "stop": false
+      }
+    },
+    "live-denied": {
+      "combined": "hold-proposal",
+      "current": "hold-proposal",
+      "history": {
+        "state": "unavailable",
+        "stop": false
+      }
+    },
+    "logged-before-loss": {
+      "combined": "hold-proposal",
+      "current": "hold-proposal",
+      "history": {
+        "state": "outstanding",
+        "stop": true
+      }
+    },
+    "observed": {
+      "combined": "hold-proposal",
+      "current": "hold-proposal",
+      "history": {
+        "state": "clear",
+        "stop": false
+      }
+    },
+    "pending": {
+      "combined": "hold-proposal",
+      "current": "human-review",
+      "history": {
+        "state": "outstanding",
+        "stop": true
+      }
+    },
+    "repaired-again": {
+      "combined": "human-review",
+      "current": "human-review",
+      "history": {
+        "state": "clear",
+        "stop": false
+      }
+    }
+  }
+}

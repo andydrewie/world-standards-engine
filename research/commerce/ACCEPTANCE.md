@@ -33,11 +33,12 @@ The [core contract](../../docs/COMMERCE-PROTOCOL.md) is versioned. Explicit exte
 | [Current readings of original files](challenge-current/README.md) | 60/60 initial, 20/20 funding, 20/20 access, **10/12 later probes** | 31/31 required holds, 33/35 eligible referrals across 112 positions with 109 distinct requests. No inappropriate referrals. |
 | [Separately frozen downstream set](counterfactual-test/README.md) | 324/324 views over 81 groups, 20 additional malformed inputs | 71/71 required holds, 75/75 eligible, no hold on 253 other views. Equal worksheet result. |
 | [Operational role recheck](role-join/README.md) | 108/108 valid, 9 malformed, all 1,080 role judgments | At role level 57/57 stops and 24/24 eligible. At principal level 58/58 stops and 22/22 eligible. |
-| [Separate service challenge](rights-test/README.md) | 88/88 routes, 19 malformed | 23 holds, 43 inquiries, 21 referrals, one reassessment. One original calendar key corrected before running. [Two additional conflict controls](record/interests.md) exposed a premise weakness. |
+| [Separate service challenge](rights-test/README.md) | 88/88 initial, **87/88 now**, 19 malformed | 23/23 holds, 43 inquiries, 20/21 eligible referrals, one reassessment. One [additional hold](attribution/README.md) at E08. One original calendar key corrected before running. [Two additional conflict controls](record/interests.md) exposed a premise weakness. |
 | [Continuing provision](continuation-test/README.md) | 191/191 decisions including 71 required holds and 43 eligible. All 67 malformed files rejected. Six further cases kept separate. | A complete conventional register tied WSE. Treating removal of launch access as clearance missed 65/71 stops. The first build displayed 1,089 of 1,098 permitted statements. The repaired replay displays all 1,098, marks a mismatched mandate unusable and retains a known operator’s adverse report when it claims the reviewer role. |
+| [After loss of access](objection-test/README.md) | 73/73 initial, 48/48 reserve, 24 rejections, five assumption probes outside score | WSE and a competent register found 38/38 and 20/20 holds. They referred all 7 and 6 eligible corrected orders. Removing history missed 33 and 20 holds. Never closing the objection blocked all those corrections. |
 | [Linked files](joins/README.md) | 55/56 comparisons | One remaining missed positive under the independent reading. A correction accepted elsewhere had yet to resolve the payment desk’s objection. |
 
-No tested operational permission was granted. **The full positive-control condition failed.** W03 and W06 would have qualified under the older expectation. Today's scoped records omit required participants, terms or governing law. [Requiring evidence](g3-credit/README.md) leaves them open. The third dispute is `copy-reverse`. A shared correction needs a controlled acknowledgment or a separately justified alternative. The active program must not silently insert missing evidence to satisfy an old label. The [original challenges](challenge/README.md) include a genuinely missed hold in the first diagnostic build. Keep it in the record.
+No tested operational permission was granted. **The full positive-control condition failed.** W03 and W06 would have qualified under the older expectation. Today's scoped records omit required participants, terms or governing law. [Requiring evidence](g3-credit/README.md) leaves them open. A third dispute is `copy-reverse`. A shared correction needs a controlled acknowledgment or a separately justified alternative. The fourth is E08. The institution now pauses to check a known operator’s in-scope exception attributed to the wrong role. The active program must not silently insert missing evidence to satisfy an old label. The [original challenges](challenge/README.md) include a genuinely missed hold in the first diagnostic build. Keep it in the record.
 
 ### G4 · What to keep after change
 
@@ -56,6 +57,8 @@ The [walkthrough](record/walkthrough.py) reopens affected findings and reports 1
 In the [counterfactual test](counterfactual-test/README.md), no excluded row ID appeared in the tested lists across 2,277 excluded appearances. A [joint-history policy](privacy/README.md) yielded zero uniquely identified quantities among 5,832 specified histories versus 722 with full answering. It issued 13,720 of 17,496 answers. A recipient with outside information can do better. These are narrowly defined counts, without a general privacy guarantee.
 
 [Prior allocations](continuation/README.md) provide a second counterexample. Over 256 synthetic eight-day histories a single whole-period answer determines 8/2,048 daily states. Five overlapping four-day answers determine 288. An [additional 28 variants](continuation-test/README.md) confirm separation of permitted and withheld inputs on misaligned mandates. The test also found that a previously visible objection can disappear from a later snapshot. Separate lawful retention of unresolved disputes is essential.
+
+A [minimal objections register](objection/README.md) preserves this status only with separate authority. Updating a disputed file without the affected desk’s acceptance keeps it on hold. Restoring both the record and an obsolete checkpoint incorrectly returned a referral. In the [24-response probe](objection-test/README.md), even a minimal handoff for two legitimate scopes distinguished all four constructed histories. No additional identity fields were required.
 
 A [local signed receiver](receiver/README.md) rejects replays in its retained database. Restoring an old database allowed a replay. Three keys in one process demonstrate a message protocol, with no independent identity or rollback protection. Full internal reports, including their digests, can differ across some cases even where one field is withheld. Never disclose the internal report by hiding a field or using a screenshot. Rights to inspect, derive, retain, object and reissue require real controls.
 
@@ -81,7 +84,7 @@ The [live reader](../../docs/COMMERCE.md) submits editable structured files to t
 
 ## 驗收結論
 
-這次交付可供內部重現與質疑，尚未通過全部準則。原始 112 個評分位置共 109 份不同請求，31 件應暫緩者均已攔下，35 件應送審者中有 33 件送審。原有融資正例 W03、W06 仍要求補件。另有一件跨部門更正爭議，一方收到更正，付款方仍有未決異議。這三項均保留為未達原正例預期。
+這次交付可供內部重現與質疑，尚未通過全部準則。原始 112 個評分位置共 109 份不同請求，31 件應暫緩者均已攔下，35 件應送審者中有 33 件送審。原有融資正例 W03、W06 仍要求補件。另有一件跨部門更正爭議，一方收到更正，付款方仍有未決異議。另有營運方角色爭議 E08，依原評分新增一次誤攔。這四項均保留為未達原正例預期。
 
 獨立封存的 81 組、324 個條件中，71 件應暫緩者和 75 件合格正例均符合預期。傳統工作表與 WSE 在相同資訊下表現相同。各研究可能重複使用同一筆資料，不宜合併為一個命中率。原始試驗另有一個角色標籤用了隔天資訊，保留原分數及修訂解讀。
 

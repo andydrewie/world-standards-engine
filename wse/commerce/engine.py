@@ -388,6 +388,16 @@ def compare(previous, current):
         day=max(cutoff,old["asOf"])
         candidates=[r for r in ancestry[link] if r["role"]=="claimant" or r["recordedOn"]>day]
         return evidence._paired(candidates)[-1]
+    # An older apparent authorization cannot overturn a known expiry on
+    # the same lot. Expiry is an open question, distinct from a refusal.
+    prior_through = (previous.get("regulatory") or {}).get("licenseThrough")
+    if (prior_through and prior_through < current["actionDate"]
+            and before.get("license", {}).get("state") == "open"
+            and after.get("license", {}).get("state") == "supported"
+            and all(old["proposal"][key] == new["proposal"][key]
+                    for key in ("instrument", "lot", "product"))
+            and not fresh("license")):
+        dropped.append("license")
     for key,link in (("continuity","solvency"),("performance","contract"),
                      ("legal-direction","screening"),
                      ("bank-exception","presentation"),("control-transfer","control"),

@@ -1,0 +1,26 @@
+flowchart TB
+    accTitle: 這條產線能生產全部 800 件嗎？
+    %% title: 這條產線能生產<br/>全部 800 件嗎？
+    accDescr: 針對同一筆 12 月 15 日的決策，依 13 日資料最多只能有 799 件合格品。14 日更正電表紀錄後，上限提高到 800 件。保留兩次判定，另查實際產量。
+    %% topic: 電表紀錄更正
+    question["2026 年 12 月 15 日決策<br/>FAB-1 廠 10 月產量"]
+    basis["每件投產至少耗電 12 度<br/>良率上限 80%"]
+    limit["材料與產能最多可供 1,000 件投產。"]
+    unchanged["運輸排放判定不變"]
+    prior["12 月 13 日<br/>最初用電量範圍<br/>11,820–11,988 度"]
+    later["12 月 14 日<br/>更正後用電量範圍<br/>12,020–12,080 度"]
+    old["最多投產 999 件<br/>799<br/>件合格品（上限）"]
+    new["最多投產 1,000 件<br/>800<br/>件合格品（上限）"]
+    gap["少 1 件"]
+    fits["符合上限"]
+    action["保留兩次判定。<br/>查閱驗收紀錄，確認合格數量。"]
+    basis & limit --- old & new
+    unchanged --- question
+    prior --> old --> gap
+    later --> new --> fits
+    gap & fits --- question
+    question --> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class new ink
+    classDef risk fill:#ffead4,color:#792e11,stroke:#923f1c
+    class old risk

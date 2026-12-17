@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="835" viewBox="0 0 350 835" lang="en" role="img" aria-labelledby="title" aria-describedby="description" font-family="Liberation Sans,Arial,Noto Sans CJK TC,PingFang TC,Microsoft JhengHei,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title id="title">Which route fits 220 kg CO₂e?</title>
+<desc id="description">For one tonne, two different routes each yield 220 kg CO₂e. Freight emissions alone cannot identify the journey. Ask for carrier records and handoffs.</desc>
+<!-- Mermaid SHA-256 5fa23934b2843c245d19650aceb67bdf71901b30407c567d39729b2532fcb49f -->
+<rect x="1" y="1" width="348" height="833" rx="14" fill="#fbf8ef" stroke="#d5dbcf" stroke-width="1.5"/>
+<g id="masthead">
+<text x="18" y="33" fill="#913d19" font-size="18" font-weight="700" text-anchor="start">06</text>
+<path d="M47.7 18.6L47.7 33" fill="none" stroke="#913d19" stroke-width="2"/>
+<text x="59.4" y="33" fill="#913d19" font-size="18" font-weight="700" text-anchor="start">FREIGHT EMISSIONS</text>
+<text x="18" y="72" fill="#0c3436" font-size="30" font-weight="700" text-anchor="start" font-family="Liberation Serif,Times New Roman,Noto Serif CJK TC,Songti TC,serif">Which route fits</text>
+<text x="18" y="106" fill="#0c3436" font-size="30" font-weight="700" text-anchor="start" font-family="Liberation Serif,Times New Roman,Noto Serif CJK TC,Songti TC,serif">220 kg CO₂e?</text>
+<path d="M18 126L332 126" fill="none" stroke="#a4bcb3" stroke-width="1.5"/>
+</g>
+<g id="assumptions">
+<text x="18" y="164" fill="#0c3436" font-size="22" font-weight="700" text-anchor="start">One tonne of freight</text>
+<text x="18" y="195" fill="#345757" font-size="18" font-weight="400" text-anchor="start">Grams CO₂e per tonne-km</text>
+<text x="18" y="222" fill="#09685d" font-size="19" font-weight="700" text-anchor="start">Road 100   /   Sea 20</text>
+</g>
+<g id="road-sea-road">
+<g id="roadin" transform="translate(26.36 257) scale(0.68)">
+<path d="M3 7H64V44H3ZM64 19H83L94 32V45H64Z" fill="#ffce8a" stroke="#0c3436" stroke-width="2.6"/>
+<path d="M3 7H64V39H3Z" fill="#fffefa" stroke="#0c3436" stroke-width="2.6"/>
+<path d="M70 24H81L88 32H70Z" fill="#dcebed" stroke="#0c3436" stroke-width="2"/>
+<path d="M11 14L11 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M19 14L19 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M27 14L27 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M35 14L35 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M43 14L43 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M51 14L51 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M59 14L59 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<circle cx="17" cy="46" r="7" fill="#0c3436" stroke="none" stroke-width="2"/>
+<circle cx="17" cy="46" r="3" fill="#fbf8ef" stroke="none" stroke-width="2"/>
+<circle cx="31" cy="46" r="7" fill="#0c3436" stroke="none" stroke-width="2"/>
+<circle cx="31" cy="46" r="3" fill="#fbf8ef" stroke="none" stroke-width="2"/>
+<circle cx="80" cy="46" r="7" fill="#0c3436" stroke="none" stroke-width="2"/>
+<circle cx="80" cy="46" r="3" fill="#fbf8ef" stroke="none" stroke-width="2"/>
+</g>
+<text x="59" y="325" fill="#0c3436" font-size="18" font-weight="700" text-anchor="middle">Road</text>
+<text x="59" y="351.1" fill="#345757" font-size="18" font-weight="400" text-anchor="middle">150 km</text>
+<text x="59" y="382.6" fill="#09685d" font-size="20" font-weight="700" text-anchor="middle">15 kg</text>
+<path d="M101 279L133 279" fill="none" stroke="#527670" stroke-width="2"/>
+<path d="M0 0L-10 -5.5V5.5Z" fill="#527670" transform="translate(133 279) rotate(0.0) scale(0.9)"/>
+<g id="container-ship" transform="translate(141.0 257) scale(0.68)">
+<path d="M8 32V13H24V32M6 13H26M14 13V4H20V13" fill="#fffefa" stroke="#0c3436" stroke-width="2.5"/>
+<rect x="29" y="23" width="19" height="10" rx="0" fill="#ffce8a" stroke="#0c3436" stroke-width="2"/>
+<rect x="29" y="12" width="19" height="10" rx="0" fill="#dcefe3" stroke="#0c3436" stroke-width="2"/>
+<rect x="49" y="23" width="19" height="10" rx="0" fill="#dcefe3" stroke="#0c3436" stroke-width="2"/>
+<rect x="49" y="12" width="19" height="10" rx="0" fill="#dcebed" stroke="#0c3436" stroke-width="2"/>
+<rect x="69" y="23" width="19" height="10" rx="0" fill="#dcebed" stroke="#0c3436" stroke-width="2"/>
+<path d="M3 33H67L75 27H98L82 45H12Z" fill="#09685d" stroke="#0c3436" stroke-width="2.5"/>
+<path d="M3 51q6 4 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0" fill="none" stroke="#205477" stroke-width="2.6"/>
+</g>
+<text x="175" y="325" fill="#0c3436" font-size="18" font-weight="700" text-anchor="middle">Sea</text>
+<text x="175" y="351.1" fill="#345757" font-size="18" font-weight="400" text-anchor="middle">10,000 km</text>
+<text x="175" y="382.6" fill="#09685d" font-size="20" font-weight="700" text-anchor="middle">200 kg</text>
+<path d="M217 279L249 279" fill="none" stroke="#527670" stroke-width="2"/>
+<path d="M0 0L-10 -5.5V5.5Z" fill="#527670" transform="translate(249 279) rotate(0.0) scale(0.9)"/>
+<g id="roadout" transform="translate(258.36 257) scale(0.68)">
+<path d="M3 7H64V44H3ZM64 19H83L94 32V45H64Z" fill="#ffce8a" stroke="#0c3436" stroke-width="2.6"/>
+<path d="M3 7H64V39H3Z" fill="#fffefa" stroke="#0c3436" stroke-width="2.6"/>
+<path d="M70 24H81L88 32H70Z" fill="#dcebed" stroke="#0c3436" stroke-width="2"/>
+<path d="M11 14L11 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M19 14L19 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M27 14L27 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M35 14L35 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M43 14L43 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M51 14L51 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M59 14L59 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<circle cx="17" cy="46" r="7" fill="#0c3436" stroke="none" stroke-width="2"/>
+<circle cx="17" cy="46" r="3" fill="#fbf8ef" stroke="none" stroke-width="2"/>
+<circle cx="31" cy="46" r="7" fill="#0c3436" stroke="none" stroke-width="2"/>
+<circle cx="31" cy="46" r="3" fill="#fbf8ef" stroke="none" stroke-width="2"/>
+<circle cx="80" cy="46" r="7" fill="#0c3436" stroke="none" stroke-width="2"/>
+<circle cx="80" cy="46" r="3" fill="#fbf8ef" stroke="none" stroke-width="2"/>
+</g>
+<text x="291" y="325" fill="#0c3436" font-size="18" font-weight="700" text-anchor="middle">Road</text>
+<text x="291" y="351.1" fill="#345757" font-size="18" font-weight="400" text-anchor="middle">50 km</text>
+<text x="291" y="382.6" fill="#09685d" font-size="20" font-weight="700" text-anchor="middle">5 kg</text>
+</g>
+<g id="road-only">
+<path d="M59 397V410H291V397M175 397V410" fill="none" stroke="#09685d" stroke-width="2"/>
+<path d="M291 410H320V596H306" fill="none" stroke="#09685d" stroke-width="2"/>
+<path d="M0 0L-10 -5.5V5.5Z" fill="#09685d" transform="translate(306 596) rotate(180) scale(0.9)"/>
+<g id="road" transform="translate(22 450) scale(0.76)">
+<path d="M3 7H64V44H3ZM64 19H83L94 32V45H64Z" fill="#ffce8a" stroke="#0c3436" stroke-width="2.6"/>
+<path d="M3 7H64V39H3Z" fill="#fffefa" stroke="#0c3436" stroke-width="2.6"/>
+<path d="M70 24H81L88 32H70Z" fill="#dcebed" stroke="#0c3436" stroke-width="2"/>
+<path d="M11 14L11 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M19 14L19 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M27 14L27 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M35 14L35 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M43 14L43 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M51 14L51 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M59 14L59 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<circle cx="17" cy="46" r="7" fill="#0c3436" stroke="none" stroke-width="2"/>
+<circle cx="17" cy="46" r="3" fill="#fbf8ef" stroke="none" stroke-width="2"/>
+<circle cx="31" cy="46" r="7" fill="#0c3436" stroke="none" stroke-width="2"/>
+<circle cx="31" cy="46" r="3" fill="#fbf8ef" stroke="none" stroke-width="2"/>
+<circle cx="80" cy="46" r="7" fill="#0c3436" stroke="none" stroke-width="2"/>
+<circle cx="80" cy="46" r="3" fill="#fbf8ef" stroke="none" stroke-width="2"/>
+</g>
+<text x="103" y="466" fill="#0c3436" font-size="19" font-weight="700" text-anchor="start">Road only</text>
+<text x="103" y="493" fill="#345757" font-size="18" font-weight="400" text-anchor="start">2,200 km</text>
+<text x="307" y="481" fill="#09685d" font-size="20" font-weight="700" text-anchor="end">220 kg</text>
+<path d="M60 506V596H73" fill="none" stroke="#09685d" stroke-width="2"/>
+<path d="M0 0L-10 -5.5V5.5Z" fill="#09685d" transform="translate(73 596) rotate(0) scale(0.9)"/>
+</g>
+<g id="equal-total">
+<circle cx="188" cy="602" r="95" fill="#dcefe3" stroke="#09685d" stroke-width="2.5"/>
+<text x="188" y="558" fill="#09685d" font-size="18" font-weight="700" text-anchor="middle">Both routes</text>
+<text x="188" y="625" fill="#0c3436" font-size="69" font-weight="700" text-anchor="middle" font-family="Liberation Serif,Times New Roman,Noto Serif CJK TC,Songti TC,serif">220</text>
+<text x="188" y="666" fill="#09685d" font-size="23" font-weight="700" text-anchor="middle">kg CO₂e</text>
+</g>
+<g id="takeaway">
+<path d="M1 726H349V820Q349 834 335 834H15Q1 834 1 820Z" fill="#0c3436" stroke="none" stroke-width="0"/>
+<text x="18" y="758" fill="#ffce8a" font-size="18" font-weight="700" text-anchor="start">Either route fits the total.</text>
+<text x="18" y="783" fill="#fffefa" font-size="18" font-weight="400" text-anchor="start">Check carrier and handoff records.</text>
+<text x="18" y="819" fill="#dcefe3" font-size="18" font-weight="400" text-anchor="start">Experimental   /   Fictional case</text>
+</g>
+</svg>

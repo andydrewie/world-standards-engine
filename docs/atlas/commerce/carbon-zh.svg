@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="708" viewBox="0 0 1060 708" lang="zh-Hant" role="img" aria-labelledby="title" aria-describedby="description" font-family="Liberation Sans,Arial,Noto Sans CJK TC,PingFang TC,Microsoft JhengHei,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title id="title">哪條路線的排放量是 220 公斤 CO₂e？</title>
+<desc id="description">一公噸貨物走兩條不同路線，試算結果都是 220 公斤 CO₂e。單靠排放量無法判定實際路線，須調閱承運與交接紀錄。</desc>
+<!-- Mermaid SHA-256 d905b2af5ba1d0c43898a0dbe60655c72d504cb5e878cfb639ed0a3d93214c5a -->
+<rect x="1" y="1" width="1058" height="706" rx="14" fill="#fbf8ef" stroke="#d5dbcf" stroke-width="1.5"/>
+<g id="masthead">
+<text x="40" y="45" fill="#913d19" font-size="21" font-weight="700" text-anchor="start">06</text>
+<path d="M74.65 28.2L74.65 45" fill="none" stroke="#913d19" stroke-width="2"/>
+<text x="88.3" y="45" fill="#913d19" font-size="21" font-weight="700" text-anchor="start">運輸排放</text>
+<text x="40" y="101" fill="#0c3436" font-size="47" font-weight="700" text-anchor="start" font-family="Liberation Serif,Times New Roman,Noto Serif CJK TC,Songti TC,serif">哪條路線的排放量是 220 公斤 CO₂e？</text>
+<path d="M40 126L1020 126" fill="none" stroke="#a4bcb3" stroke-width="1.5"/>
+</g>
+<g id="assumptions">
+<text x="40" y="174" fill="#0c3436" font-size="26" font-weight="700" text-anchor="start">一公噸貨物</text>
+<text x="390" y="174" fill="#345757" font-size="22" font-weight="400" text-anchor="start">每噸公里排放量（克 CO₂e）</text>
+<text x="1020" y="174" fill="#09685d" font-size="23" font-weight="700" text-anchor="end">公路 100   /   海運 20</text>
+</g>
+<g id="road-sea-road">
+<g id="roadin" transform="translate(66 230) scale(1)">
+<path d="M3 7H64V44H3ZM64 19H83L94 32V45H64Z" fill="#ffce8a" stroke="#0c3436" stroke-width="2.6"/>
+<path d="M3 7H64V39H3Z" fill="#fffefa" stroke="#0c3436" stroke-width="2.6"/>
+<path d="M70 24H81L88 32H70Z" fill="#dcebed" stroke="#0c3436" stroke-width="2"/>
+<path d="M11 14L11 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M19 14L19 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M27 14L27 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M35 14L35 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M43 14L43 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M51 14L51 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M59 14L59 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<circle cx="17" cy="46" r="7" fill="#0c3436" stroke="none" stroke-width="2"/>
+<circle cx="17" cy="46" r="3" fill="#fbf8ef" stroke="none" stroke-width="2"/>
+<circle cx="31" cy="46" r="7" fill="#0c3436" stroke="none" stroke-width="2"/>
+<circle cx="31" cy="46" r="3" fill="#fbf8ef" stroke="none" stroke-width="2"/>
+<circle cx="80" cy="46" r="7" fill="#0c3436" stroke="none" stroke-width="2"/>
+<circle cx="80" cy="46" r="3" fill="#fbf8ef" stroke="none" stroke-width="2"/>
+</g>
+<text x="114" y="320" fill="#0c3436" font-size="22" font-weight="700" text-anchor="middle">公路</text>
+<text x="114" y="351.9" fill="#345757" font-size="22" font-weight="400" text-anchor="middle">150 公里</text>
+<text x="114" y="390.4" fill="#09685d" font-size="24" font-weight="700" text-anchor="middle">15 公斤</text>
+<path d="M183 260L248 260" fill="none" stroke="#527670" stroke-width="3"/>
+<path d="M0 0L-10 -5.5V5.5Z" fill="#527670" transform="translate(248 260) rotate(0.0) scale(1.3)"/>
+<g id="container-ship" transform="translate(265 230) scale(1)">
+<path d="M8 32V13H24V32M6 13H26M14 13V4H20V13" fill="#fffefa" stroke="#0c3436" stroke-width="2.5"/>
+<rect x="29" y="23" width="19" height="10" rx="0" fill="#ffce8a" stroke="#0c3436" stroke-width="2"/>
+<rect x="29" y="12" width="19" height="10" rx="0" fill="#dcefe3" stroke="#0c3436" stroke-width="2"/>
+<rect x="49" y="23" width="19" height="10" rx="0" fill="#dcefe3" stroke="#0c3436" stroke-width="2"/>
+<rect x="49" y="12" width="19" height="10" rx="0" fill="#dcebed" stroke="#0c3436" stroke-width="2"/>
+<rect x="69" y="23" width="19" height="10" rx="0" fill="#dcebed" stroke="#0c3436" stroke-width="2"/>
+<path d="M3 33H67L75 27H98L82 45H12Z" fill="#09685d" stroke="#0c3436" stroke-width="2.5"/>
+<path d="M3 51q6 4 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0" fill="none" stroke="#205477" stroke-width="2.6"/>
+</g>
+<text x="315" y="320" fill="#0c3436" font-size="22" font-weight="700" text-anchor="middle">海運</text>
+<text x="315" y="351.9" fill="#345757" font-size="22" font-weight="400" text-anchor="middle">10,000 公里</text>
+<text x="315" y="390.4" fill="#09685d" font-size="24" font-weight="700" text-anchor="middle">200 公斤</text>
+<path d="M384 260L449 260" fill="none" stroke="#527670" stroke-width="3"/>
+<path d="M0 0L-10 -5.5V5.5Z" fill="#527670" transform="translate(449 260) rotate(0.0) scale(1.3)"/>
+<g id="roadout" transform="translate(468 230) scale(1)">
+<path d="M3 7H64V44H3ZM64 19H83L94 32V45H64Z" fill="#ffce8a" stroke="#0c3436" stroke-width="2.6"/>
+<path d="M3 7H64V39H3Z" fill="#fffefa" stroke="#0c3436" stroke-width="2.6"/>
+<path d="M70 24H81L88 32H70Z" fill="#dcebed" stroke="#0c3436" stroke-width="2"/>
+<path d="M11 14L11 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M19 14L19 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M27 14L27 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M35 14L35 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M43 14L43 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M51 14L51 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M59 14L59 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<circle cx="17" cy="46" r="7" fill="#0c3436" stroke="none" stroke-width="2"/>
+<circle cx="17" cy="46" r="3" fill="#fbf8ef" stroke="none" stroke-width="2"/>
+<circle cx="31" cy="46" r="7" fill="#0c3436" stroke="none" stroke-width="2"/>
+<circle cx="31" cy="46" r="3" fill="#fbf8ef" stroke="none" stroke-width="2"/>
+<circle cx="80" cy="46" r="7" fill="#0c3436" stroke="none" stroke-width="2"/>
+<circle cx="80" cy="46" r="3" fill="#fbf8ef" stroke="none" stroke-width="2"/>
+</g>
+<text x="516" y="320" fill="#0c3436" font-size="22" font-weight="700" text-anchor="middle">公路</text>
+<text x="516" y="351.9" fill="#345757" font-size="22" font-weight="400" text-anchor="middle">50 公里</text>
+<text x="516" y="390.4" fill="#09685d" font-size="24" font-weight="700" text-anchor="middle">5 公斤</text>
+</g>
+<g id="road-only">
+<path d="M114 410V429H516V410M315 410V429M516 429H613Q650 429 650 392V371Q650 334 687 334H720" fill="none" stroke="#09685d" stroke-width="3"/>
+<path d="M0 0L-10 -5.5V5.5Z" fill="#09685d" transform="translate(720 334) rotate(0) scale(1.3)"/>
+<g id="road" transform="translate(66 494) scale(1)">
+<path d="M3 7H64V44H3ZM64 19H83L94 32V45H64Z" fill="#ffce8a" stroke="#0c3436" stroke-width="2.6"/>
+<path d="M3 7H64V39H3Z" fill="#fffefa" stroke="#0c3436" stroke-width="2.6"/>
+<path d="M70 24H81L88 32H70Z" fill="#dcebed" stroke="#0c3436" stroke-width="2"/>
+<path d="M11 14L11 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M19 14L19 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M27 14L27 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M35 14L35 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M43 14L43 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M51 14L51 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<path d="M59 14L59 32" fill="none" stroke="#527670" stroke-width="1.7"/>
+<circle cx="17" cy="46" r="7" fill="#0c3436" stroke="none" stroke-width="2"/>
+<circle cx="17" cy="46" r="3" fill="#fbf8ef" stroke="none" stroke-width="2"/>
+<circle cx="31" cy="46" r="7" fill="#0c3436" stroke="none" stroke-width="2"/>
+<circle cx="31" cy="46" r="3" fill="#fbf8ef" stroke="none" stroke-width="2"/>
+<circle cx="80" cy="46" r="7" fill="#0c3436" stroke="none" stroke-width="2"/>
+<circle cx="80" cy="46" r="3" fill="#fbf8ef" stroke="none" stroke-width="2"/>
+</g>
+<text x="223" y="530" fill="#0c3436" font-size="24" font-weight="700" text-anchor="start">全程公路</text>
+<text x="368" y="530" fill="#345757" font-size="22" font-weight="400" text-anchor="start">2,200 公里</text>
+<text x="520" y="530" fill="#09685d" font-size="24" font-weight="700" text-anchor="start">220 公斤</text>
+<path d="M634 521H643Q681 521 681 483V476Q681 439 718 439H735" fill="none" stroke="#09685d" stroke-width="3"/>
+<path d="M0 0L-10 -5.5V5.5Z" fill="#09685d" transform="translate(735 439) rotate(0) scale(1.3)"/>
+</g>
+<g id="equal-total">
+<circle cx="877" cy="382" r="138" fill="#dcefe3" stroke="#09685d" stroke-width="3"/>
+<text x="877" y="302" fill="#09685d" font-size="23" font-weight="700" text-anchor="middle">兩條路線皆為</text>
+<text x="877" y="410" fill="#0c3436" font-size="105" font-weight="700" text-anchor="middle" font-family="Liberation Serif,Times New Roman,Noto Serif CJK TC,Songti TC,serif">220</text>
+<text x="877" y="472" fill="#09685d" font-size="32" font-weight="700" text-anchor="middle">公斤 CO₂e</text>
+</g>
+<g id="takeaway">
+<path d="M1 600H1059V693Q1059 707 1045 707H15Q1 707 1 693Z" fill="#0c3436" stroke="none" stroke-width="0"/>
+<path d="M39 653L76 653" fill="none" stroke="#ffce8a" stroke-width="3.5"/>
+<path d="M0 0L-10 -5.5V5.5Z" fill="#ffce8a" transform="translate(76 653) rotate(0.0) scale(1.3)"/>
+<text x="100" y="643" fill="#ffce8a" font-size="25" font-weight="700" text-anchor="start">兩條路線的排放總量相同。</text>
+<text x="100" y="677" fill="#fffefa" font-size="23" font-weight="400" text-anchor="start">須查承運與交接紀錄。</text>
+<text x="1020" y="643" fill="#dcefe3" font-size="21" font-weight="700" text-anchor="end">實驗模型</text>
+<text x="1020" y="675" fill="#fffefa" font-size="21" font-weight="400" text-anchor="end">模擬案例</text>
+</g>
+</svg>

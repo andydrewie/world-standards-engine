@@ -1,0 +1,21 @@
+flowchart TB
+    accTitle: Can two replies reveal inventory?
+    %% title: Can two replies<br/>reveal inventory?
+    accDescr: If the buyer hears “at least 14 units” and the lender hears “fewer than 15”, sharing the answers reveals exactly 14. Withhold the second answer for all four remaining quantities.
+    %% topic: Disclosure risk
+    menu["Possible stock<br/>10 to 17 units"]
+    buyer["Buyer asks<br/>At least 14?<br/>Yes"]
+    lender["Lender asks<br/>At least 15?<br/>No"]
+    first["14, 15, 16, 17"]
+    second["10, 11, 12, 13, 14"]
+    match["Shared answers<br/>Only 14 fits"]
+    action["Refuse the lender at 14–17.<br/>A refusal only at 14 can<br/>also reveal the quantity."]
+    menu --> buyer & lender
+    buyer --> first
+    lender --> second
+    first & second --> match
+    first -.-> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class action ink
+    classDef risk fill:#ffead4,color:#792e11,stroke:#923f1c
+    class match risk

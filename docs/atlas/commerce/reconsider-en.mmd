@@ -1,0 +1,26 @@
+flowchart TB
+    accTitle: Could this line make 800 units?
+    %% title: Could this line<br/>make 800 units?
+    accDescr: For the same 15 December decision, the 13 December file allows at most 799 accepted units. A meter correction on 14 December raises the ceiling to 800. Keep both assessments and verify actual output.
+    %% topic: Meter correction
+    question["Decision on 15 Dec 2026<br/>October production at FAB-1"]
+    basis["At least 12 kWh per start<br/>At most 80% accepted"]
+    limit["Fab and inputs cap<br/>starts at 1,000."]
+    unchanged["Freight finding unchanged"]
+    prior["13 Dec<br/>Original meter range<br/>11,820–11,988 kWh"]
+    later["14 Dec<br/>Corrected meter range<br/>12,020–12,080 kWh"]
+    old["999 starts at most<br/>799<br/>accepted at most"]
+    new["1,000 starts at most<br/>800<br/>accepted at most"]
+    gap["One short"]
+    fits["Claim fits"]
+    action["Keep both assessments.<br/>Verify output in the acceptance log."]
+    basis & limit --- old & new
+    unchanged --- question
+    prior --> old --> gap
+    later --> new --> fits
+    gap & fits --- question
+    question --> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class new ink
+    classDef risk fill:#ffead4,color:#792e11,stroke:#923f1c
+    class old risk

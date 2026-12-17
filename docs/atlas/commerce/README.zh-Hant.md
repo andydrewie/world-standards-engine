@@ -1,0 +1,172 @@
+# WSE 圖解導覽 · 審查半導體交易
+
+[English](README.md) · [私有專案](../../../README.zh-Hant.md) · [編輯與驗證圖解](EDITING.md)
+
+**什麼情況下該暫緩？** 先認清訂單上的各方，再分開追查貨物、債權與佐證。試著改變一項條件，看看哪些判定需要重審。
+
+案例均屬虛構。有些提案沿用同一批號或發票，方便比較不同情境。出口範例引用特定日期的美國法規版本。圖解不授予出貨、付款或揭露資料的權限。
+
+* **已實作** 表示可在本機根據指定輸入執行檢查，仍須由權責人員決定。[決策架構](../README.zh-Hant.md#architecture)
+* **實驗模型** 透過假設案例，檢驗在特定前提下能推論到什麼程度。實務成效仍待評估。
+* **研究假設** 包含從[四個面向](../README.zh-Hant.md#philosophy)持續學習，以及保留[機構記憶](../README.zh-Hant.md#memory)。原有圖解說明了這些目標。
+
+## 選擇要審查的問題
+
+**當事人與權利** · [誰會使用這批硬體？](#roles) · [這張倉單能證明什麼？](#flows) · [改由關係企業收款能清償債務嗎？](#counterparty)
+
+**規則與佐證** · [11 月 19 日適用哪些規定？](#regulation) · [第二份紀錄能補強佐證嗎？](#evidence) · [哪條路線的排放量是 220 公斤 CO₂e？](#carbon)
+
+**揭露、資金與更正** · [兩個回答就能推算出存量嗎？](#disclosure) · [能預付 4 萬美元嗎？](#exposure) · [這條產線能生產全部 800 件嗎？](#reconsider)
+
+<a name="roles"></a>
+
+## 01 · 誰會使用這批硬體？
+
+**已實作** · 提案由 East Pier 下單、付款及收貨。Relay 將操作設備，供 Horizon Compute 使用。最終使用者和存取條件都要另行核實。
+
+<picture>
+  <source media="(max-width: 760px)" srcset="roles-zh-small.svg">
+  <img width="100%" src="roles-zh.svg" alt="提案由 East Pier 下單、付款及收貨。Relay 將操作設備，供 Horizon Compute 使用。最終使用者和存取條件都要另行核實。">
+</picture>
+
+提案由 East Pier 兼任三個角色。營運商與最終使用者另有存取紀錄。Horizon Holdings 控制最終使用者，貨物則屬於 Orchard Devices。實際移交紀錄只到美國倉庫。
+
+[Mermaid](roles-zh.mmd) · [手機版 SVG](roles-zh-small.svg) · [寬版 SVG](roles-zh.svg)
+
+**依據** · [export.json](../../../cases/commerce/export.json) · [profile.py](../../../wse/commerce/profile.py)
+
+<a name="flows"></a>
+
+## 02 · 這張倉單能證明什麼？
+
+**已實作** · Harbor Storage 已收存 LOT-08。Estuary Finance 擬以該批貨物為擔保提供融資。僅憑內部保管紀錄，無法判定債權順位。
+
+<picture>
+  <source media="(max-width: 760px)" srcset="flows-zh-small.svg">
+  <img width="100%" src="flows-zh.svg" alt="Harbor Storage 已收存 LOT-08。Estuary Finance 擬以該批貨物為擔保提供融資。僅憑內部保管紀錄，無法判定債權順位。">
+</picture>
+
+另以存貨融資為例。箭頭分別表示實際移交、擬取得的擔保權和內部資料流向。核對批號、序號 30101 至 30900 及封條 SEAL-8，再查誰對同一批擔保品主張權利。
+
+[Mermaid](flows-zh.mmd) · [手機版 SVG](flows-zh-small.svg) · [寬版 SVG](flows-zh.svg)
+
+**依據** · [examples.py](../../../wse/commerce/examples.py) · [evidence.py](../../../wse/commerce/evidence.py) · [obligations.py](../../../wse/commerce/obligations.py)
+
+<a name="counterparty"></a>
+
+## 03 · 改由關係企業收款能清償債務嗎？
+
+**已實作** · 發票仍與訂單相符。改由 Orchard Collections 收款，涉及收款人的佐證須重查。法務要確認收款權，財務須透過原有聯絡管道查證帳戶。
+
+<picture>
+  <source media="(max-width: 760px)" srcset="counterparty-zh-small.svg">
+  <img width="100%" src="counterparty-zh.svg" alt="發票仍與訂單相符。改由 Orchard Collections 收款，涉及收款人的佐證須重查。法務要確認收款權，財務須透過原有聯絡管道查證帳戶。">
+</picture>
+
+僅更改預付款收款人，授權、所有權、交易限制、收款權、帳戶、法人身分與曝險佐證都須重查。原來直接付給賣方的條件也不足以證明關係企業有權收款。請索取有效的代收授權或債權讓與文件，確認付款能否清償這筆債務。
+
+[Mermaid](counterparty-zh.mmd) · [手機版 SVG](counterparty-zh-small.svg) · [寬版 SVG](counterparty-zh.svg)
+
+**依據** · [advance.json](../../../cases/commerce/advance.json) · [profile.py](../../../wse/commerce/profile.py) · [obligations.py](../../../wse/commerce/obligations.py)
+
+<a name="regulation"></a>
+
+## 04 · 11 月 19 日適用哪些規定？
+
+**已實作** · 這筆美國出口至新加坡的提案缺少適用許可。依所選美國《出口管理條例》條文，2026 年 11 月 18 日仍待釐清，19 日版則須暫緩。若只掌握 18 日的資料，還無法判定新規的影響。
+
+<picture>
+  <source media="(max-width: 760px)" srcset="regulation-zh-small.svg">
+  <img width="100%" src="regulation-zh.svg" alt="這筆美國出口至新加坡的提案缺少適用許可。依所選美國《出口管理條例》條文，2026 年 11 月 18 日仍待釐清，19 日版則須暫緩。若只掌握 18 日的資料，還無法判定新規的影響。">
+</picture>
+
+本例只比較美國《出口管理條例》（EAR）的部分規定。假設分類已核實，收貨人、使用者及各自母公司的總部均在新加坡，用途與資料中心無關。本案無適用許可，未主張例外或過渡措施，也無申報計畫。較早的條文與美國商務部工業與安全局暫不執法的指示仍須交法務判讀。其他管制另查。
+
+[Mermaid](regulation-zh.mmd) · [手機版 SVG](regulation-zh-small.svg) · [寬版 SVG](regulation-zh.svg)
+
+**依據** · [sources.json](../../../research/commerce/regimes/sources.json) · [regulation.py](../../../wse/commerce/regulation.py)
+
+<a name="evidence"></a>
+
+## 05 · 第二份紀錄能補強佐證嗎？
+
+**已實作** · 就同一張發票而言，沿用同一來源仍待補證。獨立核對結果一致，才足以支持發票相符的判定。若佐證互相矛盾，須暫緩提案並查明原因。
+
+<picture>
+  <source media="(max-width: 760px)" srcset="evidence-zh-small.svg">
+  <img width="100%" src="evidence-zh.svg" alt="就同一張發票而言，沿用同一來源仍待補證。獨立核對結果一致，才足以支持發票相符的判定。若佐證互相矛盾，須暫緩提案並查明原因。">
+</picture>
+
+保持發票主張不變，分別更改第二份紀錄的來源或結論。假設方法、日期、存取權與範圍均符合要求。紀錄真偽須由審查人員核實。
+
+[Mermaid](evidence-zh.mmd) · [手機版 SVG](evidence-zh-small.svg) · [寬版 SVG](evidence-zh.svg)
+
+**依據** · [advance.json](../../../cases/commerce/advance.json) · [evidence.py](../../../wse/commerce/evidence.py) · [Commerce.lean](../../../engine/Wse/Commerce.lean)
+
+<a name="carbon"></a>
+
+## 06 · 哪條路線的排放量是 220 公斤 CO₂e？
+
+**實驗模型** · 一公噸貨物走兩條不同路線，試算結果都是 220 公斤 CO₂e。單靠排放量無法判定實際路線，須調閱承運與交接紀錄。
+
+<picture>
+  <source media="(max-width: 760px)" srcset="carbon-zh-small.svg">
+  <img width="100%" src="carbon-zh.svg" alt="一公噸貨物走兩條不同路線，試算結果都是 220 公斤 CO₂e。單靠排放量無法判定實際路線，須調閱承運與交接紀錄。">
+</picture>
+
+以一公噸計，各段公里數乘以假設的每噸公里排放克數，再除以 1,000。海陸聯運三段分別排放 15、200 和 5 公斤，全程公路也得出 220 公斤。兩條假設路線的起訖點未必相同。圖中距離未按比例繪製。
+
+[Mermaid](carbon-zh.mmd) · [手機版 SVG](carbon-zh-small.svg) · [寬版 SVG](carbon-zh.svg)
+
+**依據** · [README.md](../../../research/commerce/operations/README.md) · [freight.py](../../../wse/freight.py)
+
+<a name="disclosure"></a>
+
+## 07 · 兩個回答就能推算出存量嗎？
+
+**實驗模型** · 若存量可能是 10 至 17 件，買方得知至少有 14 件，貸方又得知不到 15 件，合併就能推知恰好有 14 件。對剩下四種可能存量，一律拒答第二題。
+
+<picture>
+  <source media="(max-width: 760px)" srcset="disclosure-zh-small.svg">
+  <img width="100%" src="disclosure-zh.svg" alt="若存量可能是 10 至 17 件，買方得知至少有 14 件，貸方又得知不到 15 件，合併就能推知恰好有 14 件。對剩下四種可能存量，一律拒答第二題。">
+</picture>
+
+圖中示範要防範的洩漏。假設有揭露許可、掌握收件人共享的完整紀錄，而且原始存量為 10 至 17 件。回答前先檢查每種可能的答案。第一題後若改問是否至少有 16 件，兩種回答都各留下兩種可能。收件人另有資訊時，防護可能失效。
+
+[Mermaid](disclosure-zh.mmd) · [手機版 SVG](disclosure-zh-small.svg) · [寬版 SVG](disclosure-zh.svg)
+
+**依據** · [README.md](../../../research/commerce/privacy/README.md) · [privacy.py](../../../wse/commerce/privacy.py)
+
+<a name="exposure"></a>
+
+## 08 · 能預付 4 萬美元嗎？
+
+**已實作** · 預付 4 萬美元未超過總曝險上限，但現金比底線少 5,000 美元。降到 35,000 美元並在十天內恢復供應，即符合本例資金條件。多一美分或多一天會分別觸及不同限制。
+
+<picture>
+  <source media="(max-width: 760px)" srcset="exposure-zh-small.svg">
+  <img width="100%" src="exposure-zh.svg" alt="預付 4 萬美元未超過總曝險上限，但現金比底線少 5,000 美元。降到 35,000 美元並在十天內恢復供應，即符合本例資金條件。多一美分或多一天會分別觸及不同限制。">
+</picture>
+
+把預付申請從 35,000 元提高到 40,000 元。金額均為美元。壓力情境預留 45,000 元，包含額外的 20,000 元。買方須保留 30,000 元現金。其餘條件維持不變，另查恢復供應計畫。替代方案只比較資金條件。
+
+[Mermaid](exposure-zh.mmd) · [手機版 SVG](exposure-zh-small.svg) · [寬版 SVG](exposure-zh.svg)
+
+**依據** · [advance.json](../../../cases/commerce/advance.json) · [economics.py](../../../wse/commerce/economics.py) · [baseline.md](../../../research/commerce/record/baseline.md)
+
+<a name="reconsider"></a>
+
+## 09 · 這條產線能生產全部 800 件嗎？
+
+**實驗模型** · 針對同一筆 12 月 15 日的決策，依 13 日資料最多只能有 799 件合格品。14 日更正電表紀錄後，上限提高到 800 件。保留兩次判定，另查實際產量。
+
+<picture>
+  <source media="(max-width: 760px)" srcset="reconsider-zh-small.svg">
+  <img width="100%" src="reconsider-zh.svg" alt="針對同一筆 12 月 15 日的決策，依 13 日資料最多只能有 799 件合格品。14 日更正電表紀錄後，上限提高到 800 件。保留兩次判定，另查實際產量。">
+</picture>
+
+12 月 14 日以更正值取代撤回的電表讀數，並附上新的查證意見。每件投產至少耗電 12 度、良率上限 80% 皆為假設。10 月的廠內產量不含委外、庫存與期初在製品。各階段上限皆取整數，捨去小數。單看更正後的用電量，投產上限介於 1,001 和 1,006 件，材料與產能則限制在 1,000 件。
+
+[Mermaid](reconsider-zh.mmd) · [手機版 SVG](reconsider-zh-small.svg) · [寬版 SVG](reconsider-zh.svg)
+
+**依據** · [operations.py](../../../wse/commerce/operations.py) · [README.md](../../../research/commerce/operations/README.md)

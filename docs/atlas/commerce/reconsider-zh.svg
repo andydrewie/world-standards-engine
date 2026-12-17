@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="733" viewBox="0 0 1060 733" lang="zh-Hant" role="img" aria-labelledby="title" aria-describedby="description" font-family="Liberation Sans,Arial,Noto Sans CJK TC,PingFang TC,Microsoft JhengHei,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title id="title">這條產線能生產全部 800 件嗎？</title>
+<desc id="description">針對同一筆 12 月 15 日的決策，依 13 日資料最多只能有 799 件合格品。14 日更正電表紀錄後，上限提高到 800 件。保留兩次判定，另查實際產量。</desc>
+<!-- Mermaid SHA-256 195f33152b624abff8eda525bf41e37c7aa82dd38a54eeb76c34dd8a355fbc0c -->
+<rect x="1" y="1" width="1058" height="731" rx="14" fill="#fbf8ef" stroke="#d5dbcf" stroke-width="1.5"/>
+<g id="masthead">
+<text x="40" y="45" fill="#913d19" font-size="21" font-weight="700" text-anchor="start">09</text>
+<path d="M74.65 28.2L74.65 45" fill="none" stroke="#913d19" stroke-width="2"/>
+<text x="88.3" y="45" fill="#913d19" font-size="21" font-weight="700" text-anchor="start">電表紀錄更正</text>
+<text x="40" y="101" fill="#0c3436" font-size="47" font-weight="700" text-anchor="start" font-family="Liberation Serif,Times New Roman,Noto Serif CJK TC,Songti TC,serif">這條產線能生產全部 800 件嗎？</text>
+<path d="M40 126L1020 126" fill="none" stroke="#a4bcb3" stroke-width="1.5"/>
+</g>
+<g id="decision-date">
+<text x="40" y="169" fill="#0c3436" font-size="23" font-weight="700" text-anchor="start">2026 年 12 月 15 日決策</text>
+<text x="1020" y="169" fill="#0c3436" font-size="23" font-weight="700" text-anchor="end">FAB-1 廠 10 月產量</text>
+<rect x="40" y="196" width="980" height="58" rx="4" fill="#dcefe3" stroke="none" stroke-width="2"/>
+<text x="59" y="232" fill="#345757" font-size="21" font-weight="400" text-anchor="start">每件投產至少耗電 12 度</text>
+<text x="358" y="232" fill="#345757" font-size="21" font-weight="400" text-anchor="start">良率上限 80%</text>
+<text x="628" y="232" fill="#345757" font-size="21" font-weight="400" text-anchor="start">材料與產能最多可供 1,000 件投產。</text>
+</g>
+<g id="reading-prior">
+<g id="meter-prior" transform="translate(40 283)">
+<circle cx="40" cy="40" r="37" fill="#fffefa" stroke="#0c3436" stroke-width="2.5"/>
+<path d="M14 46A26 26 0 0 1 66 46" fill="none" stroke="#527670" stroke-width="3"/>
+<path d="M20 29l5 4M32 20l2 6M48 20l-2 6M60 29l-5 4" fill="none" stroke="#0c3436" stroke-width="2"/>
+<path d="M40 45L25 30" fill="none" stroke="#913d19" stroke-width="4"/>
+<circle cx="40" cy="45" r="5" fill="#0c3436" stroke="none" stroke-width="2"/>
+<rect x="26" y="56" width="28" height="8" rx="2" fill="#dcefe3" stroke="#0c3436" stroke-width="1.8"/>
+</g>
+<text x="140" y="299" fill="#913d19" font-size="26" font-weight="700" text-anchor="start">12 月 13 日</text>
+<text x="140" y="332" fill="#345757" font-size="22" font-weight="400" text-anchor="start">最初用電量範圍</text>
+<text x="140" y="363" fill="#0c3436" font-size="24" font-weight="700" text-anchor="start">11,820–11,988 度</text>
+<text x="40" y="420" fill="#345757" font-size="24" font-weight="400" text-anchor="start">最多投產 999 件</text>
+<text x="40" y="517" fill="#913d19" font-size="90" font-weight="700" text-anchor="start" font-family="Liberation Serif,Times New Roman,Noto Serif CJK TC,Songti TC,serif">799</text>
+<text x="244" y="478" fill="#0c3436" font-size="23" font-weight="400" text-anchor="start">件合格品（上限）</text>
+<text x="244" y="516" fill="#913d19" font-size="25" font-weight="700" text-anchor="start">少 1 件</text>
+</g>
+<g id="reading-later">
+<path d="M461 324L519 324" fill="none" stroke="#527670" stroke-width="3"/>
+<path d="M0 0L-10 -5.5V5.5Z" fill="#527670" transform="translate(519 324) rotate(0.0) scale(1.3)"/>
+<g id="meter-later" transform="translate(545 283)">
+<circle cx="40" cy="40" r="37" fill="#fffefa" stroke="#0c3436" stroke-width="2.5"/>
+<path d="M14 46A26 26 0 0 1 66 46" fill="none" stroke="#527670" stroke-width="3"/>
+<path d="M20 29l5 4M32 20l2 6M48 20l-2 6M60 29l-5 4" fill="none" stroke="#0c3436" stroke-width="2"/>
+<path d="M40 45L55 30" fill="none" stroke="#09685d" stroke-width="4"/>
+<circle cx="40" cy="45" r="5" fill="#0c3436" stroke="none" stroke-width="2"/>
+<rect x="26" y="56" width="28" height="8" rx="2" fill="#dcefe3" stroke="#0c3436" stroke-width="1.8"/>
+</g>
+<text x="645" y="299" fill="#09685d" font-size="26" font-weight="700" text-anchor="start">12 月 14 日</text>
+<text x="645" y="332" fill="#345757" font-size="22" font-weight="400" text-anchor="start">更正後用電量範圍</text>
+<text x="645" y="363" fill="#0c3436" font-size="24" font-weight="700" text-anchor="start">12,020–12,080 度</text>
+<text x="545" y="420" fill="#345757" font-size="24" font-weight="400" text-anchor="start">最多投產 1,000 件</text>
+<text x="545" y="517" fill="#09685d" font-size="90" font-weight="700" text-anchor="start" font-family="Liberation Serif,Times New Roman,Noto Serif CJK TC,Songti TC,serif">800</text>
+<text x="749" y="478" fill="#0c3436" font-size="23" font-weight="400" text-anchor="start">件合格品（上限）</text>
+<text x="749" y="516" fill="#09685d" font-size="25" font-weight="700" text-anchor="start">符合上限</text>
+</g>
+<path d="M40 550L1020 550" fill="none" stroke="#a4bcb3" stroke-width="1.5"/>
+<text x="530.0" y="589" fill="#345757" font-size="22" font-weight="700" text-anchor="middle">運輸排放判定不變</text>
+<g id="takeaway">
+<path d="M1 625H1059V718Q1059 732 1045 732H15Q1 732 1 718Z" fill="#0c3436" stroke="none" stroke-width="0"/>
+<path d="M39 678L76 678" fill="none" stroke="#ffce8a" stroke-width="3.5"/>
+<path d="M0 0L-10 -5.5V5.5Z" fill="#ffce8a" transform="translate(76 678) rotate(0.0) scale(1.3)"/>
+<text x="100" y="668" fill="#ffce8a" font-size="25" font-weight="700" text-anchor="start">保留兩次判定。</text>
+<text x="100" y="702" fill="#fffefa" font-size="23" font-weight="400" text-anchor="start">查閱驗收紀錄，確認合格數量。</text>
+<text x="1020" y="668" fill="#dcefe3" font-size="21" font-weight="700" text-anchor="end">實驗模型</text>
+<text x="1020" y="700" fill="#fffefa" font-size="21" font-weight="400" text-anchor="end">模擬案例</text>
+</g>
+</svg>

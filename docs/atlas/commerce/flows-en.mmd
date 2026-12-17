@@ -1,0 +1,26 @@
+flowchart TB
+    accTitle: What does a receipt prove?
+    %% title: What does a<br/>receipt prove?
+    accDescr: Harbor Storage received LOT-08. Estuary Finance proposes to lend against it. Internal custody records alone cannot settle whose claim comes first.
+    %% topic: Inventory finance
+    %% physical: Goods
+    %% financial: Claim
+    %% information: Information
+    maker["Orchard Devices<br/>Dispatched 11 Nov"]
+    depot["Harbor Storage<br/>Received 13 Nov"]
+    bank["Estuary Finance<br/>Proposed lender"]
+    pledge["LOT-08 as collateral<br/>Verify priority"]
+    records["Custody records<br/>Serials and seal"]
+    review["Internal reviewer<br/>No sharing right"]
+    %% year: LOT-08   /   2026
+    action["The receipt supports custody.<br/>Check for competing claims."]
+    maker -->|Goods| depot
+    bank -.->|Claim| pledge
+    records -->|Information| review
+    depot --- action
+    pledge --- action
+    review --- action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class action ink
+    classDef risk fill:#ffead4,color:#792e11,stroke:#923f1c
+    class pledge risk

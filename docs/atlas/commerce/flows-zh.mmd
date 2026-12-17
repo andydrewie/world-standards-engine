@@ -1,0 +1,26 @@
+flowchart TB
+    accTitle: 這張倉單能證明什麼？
+    %% title: 這張倉單<br/>能證明什麼？
+    accDescr: Harbor Storage 已收存 LOT-08。Estuary Finance 擬以該批貨物為擔保提供融資。僅憑內部保管紀錄，無法判定債權順位。
+    %% topic: 存貨融資
+    %% physical: 貨物
+    %% financial: 擔保權
+    %% information: 資料
+    maker["Orchard Devices<br/>11 月 11 日出貨"]
+    depot["Harbor Storage<br/>11 月 13 日入庫"]
+    bank["Estuary Finance<br/>擬提供融資"]
+    pledge["以 LOT-08 作擔保<br/>須確認債權順位"]
+    records["保管紀錄<br/>序號與封條"]
+    review["內部審查人員<br/>未獲對外揭露許可"]
+    %% year: LOT-08   /   2026
+    action["倉單可佐證保管關係。<br/>另查是否有其他債權人主張權利。"]
+    maker -->|貨物| depot
+    bank -.->|擔保權| pledge
+    records -->|資料| review
+    depot --- action
+    pledge --- action
+    review --- action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class action ink
+    classDef risk fill:#ffead4,color:#792e11,stroke:#923f1c
+    class pledge risk

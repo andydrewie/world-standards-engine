@@ -1,0 +1,22 @@
+flowchart TB
+    accTitle: 第二份紀錄能補強佐證嗎？
+    %% title: 第二份紀錄<br/>能補強佐證嗎？
+    accDescr: 就同一張發票而言，沿用同一來源仍待補證。獨立核對結果一致，才足以支持發票相符的判定。若佐證互相矛盾，須暫緩提案並查明原因。
+    %% topic: 核對發票
+    claim["主張<br/>發票 INV-8 符合訂單 PO-800"]
+    copy["一致<br/>出自同一來源"]
+    verify["一致<br/>已獨立查證"]
+    deny["不一致<br/>已獨立查證"]
+    gap["待補證<br/>另尋獨立來源。"]
+    support["有佐證<br/>保留兩份紀錄。"]
+    conflict["矛盾<br/>暫緩並釐清差異。"]
+    action["逐份追溯原始資料。<br/>發票相符仍須另行核准付款。"]
+    claim --> copy & verify & deny
+    copy --> gap
+    verify --> support
+    deny --> conflict
+    gap & support & conflict --- action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class support ink
+    classDef risk fill:#ffead4,color:#792e11,stroke:#923f1c
+    class conflict risk

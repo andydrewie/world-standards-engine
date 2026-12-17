@@ -1,0 +1,22 @@
+flowchart TB
+    accTitle: Does a second record help?
+    %% title: Does a second<br/>record help?
+    accDescr: For the same invoice, a copied confirmation leaves the check open. Independent agreement supports the invoice match. A conflicting verification stops the proposal until the records are reconciled.
+    %% topic: Invoice match
+    claim["Claim<br/>INV-8 matches PO-800"]
+    copy["Agrees<br/>Same source"]
+    verify["Agrees<br/>Separate check"]
+    deny["Disagrees<br/>Separate check"]
+    gap["Open<br/>Seek another source."]
+    support["Supported<br/>Keep both records."]
+    conflict["Conflict<br/>Hold and reconcile."]
+    action["Trace each file to its source.<br/>A match gives no authority to pay."]
+    claim --> copy & verify & deny
+    copy --> gap
+    verify --> support
+    deny --> conflict
+    gap & support & conflict --- action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class support ink
+    classDef risk fill:#ffead4,color:#792e11,stroke:#923f1c
+    class conflict risk

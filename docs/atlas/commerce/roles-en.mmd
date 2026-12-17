@@ -1,0 +1,28 @@
+flowchart TB
+    accTitle: Who will use the hardware?
+    %% title: Who will use the<br/>hardware?
+    accDescr: The proposal names East Pier as buyer, payer and consignee. Relay would operate the hardware for Horizon Compute. Verify the end user and access terms separately.
+    %% topic: AC-8 export
+    lot["LOT-08<br/>800 units"]
+    seller["Seller and owner<br/>Orchard Devices"]
+    depot["Current custodian<br/>Harbor Storage"]
+    buyer["Buyer"]
+    payer["Payer"]
+    consignee["Consignee"]
+    east["East Pier Distribution<br/>Singapore"]
+    operator["Operator<br/>Relay Operations"]
+    user["End user<br/>Horizon Compute"]
+    parent["Controlling company<br/>Horizon Holdings"]
+    %% access: Provides access
+    %% controls: Controls
+    action["Verify who has access.<br/>A group name cannot prove it."]
+    seller --- lot
+    depot --- lot
+    lot --- buyer & payer & consignee
+    buyer & payer & consignee --- east
+    lot --- operator
+    operator -->|Provides access| user
+    parent -->|Controls| user
+    user --> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class user,lot ink

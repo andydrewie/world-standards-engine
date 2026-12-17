@@ -1,0 +1,150 @@
+[
+  {
+    "id": "roles",
+    "status": "implemented",
+    "basis": [
+      "cases/commerce/export.json",
+      "wse/commerce/profile.py"
+    ],
+    "en": {
+      "title": "Who will use the hardware?",
+      "summary": "The proposal names East Pier as buyer, payer and consignee. Relay would operate the hardware for Horizon Compute. Verify the end user and access terms separately."
+    },
+    "zh": {
+      "title": "誰會使用這批硬體？",
+      "summary": "提案由 East Pier 下單、付款及收貨。Relay 將操作設備，供 Horizon Compute 使用。最終使用者和存取條件都要另行核實。"
+    }
+  },
+  {
+    "id": "flows",
+    "status": "implemented",
+    "basis": [
+      "wse/commerce/examples.py",
+      "wse/commerce/evidence.py",
+      "wse/commerce/obligations.py"
+    ],
+    "en": {
+      "title": "What does a receipt prove?",
+      "summary": "Harbor Storage received LOT-08. Estuary Finance proposes to lend against it. Internal custody records alone cannot settle whose claim comes first."
+    },
+    "zh": {
+      "title": "這張倉單能證明什麼？",
+      "summary": "Harbor Storage 已收存 LOT-08。Estuary Finance 擬以該批貨物為擔保提供融資。僅憑內部保管紀錄，無法判定債權順位。"
+    }
+  },
+  {
+    "id": "counterparty",
+    "status": "implemented",
+    "basis": [
+      "cases/commerce/advance.json",
+      "wse/commerce/profile.py",
+      "wse/commerce/obligations.py"
+    ],
+    "en": {
+      "title": "Who can collect the advance?",
+      "summary": "The invoice still matches. Naming Orchard Collections as payee reopens the checks tied to the recipient. Legal must establish collection rights and Treasury must confirm the account through a known contact."
+    },
+    "zh": {
+      "title": "改由關係企業收款能清償債務嗎？",
+      "summary": "發票仍與訂單相符。改由 Orchard Collections 收款，涉及收款人的佐證須重查。法務要確認收款權，財務須透過原有聯絡管道查證帳戶。"
+    }
+  },
+  {
+    "id": "regulation",
+    "status": "implemented",
+    "basis": [
+      "research/commerce/regimes/sources.json",
+      "wse/commerce/regulation.py"
+    ],
+    "en": {
+      "title": "Which rules apply on 19 Nov?",
+      "summary": "For this U.S. export to Singapore without a matching license, the selected EAR review is open on 18 November 2026. The 19 November edition produces a hold. An earlier cutoff leaves that change unresolved."
+    },
+    "zh": {
+      "title": "11 月 19 日適用哪些規定？",
+      "summary": "這筆美國出口至新加坡的提案缺少適用許可。依所選美國《出口管理條例》條文，2026 年 11 月 18 日仍待釐清，19 日版則須暫緩。若只掌握 18 日的資料，還無法判定新規的影響。"
+    }
+  },
+  {
+    "id": "evidence",
+    "status": "implemented",
+    "basis": [
+      "cases/commerce/advance.json",
+      "wse/commerce/evidence.py",
+      "engine/Wse/Commerce.lean"
+    ],
+    "en": {
+      "title": "Does a second record help?",
+      "summary": "For the same invoice, a copied confirmation leaves the check open. Independent agreement supports the invoice match. A conflicting verification stops the proposal until the records are reconciled."
+    },
+    "zh": {
+      "title": "第二份紀錄能補強佐證嗎？",
+      "summary": "就同一張發票而言，沿用同一來源仍待補證。獨立核對結果一致，才足以支持發票相符的判定。若佐證互相矛盾，須暫緩提案並查明原因。"
+    }
+  },
+  {
+    "id": "carbon",
+    "status": "experimental",
+    "basis": [
+      "research/commerce/operations/README.md",
+      "wse/freight.py"
+    ],
+    "en": {
+      "title": "Which route fits 220 kg CO₂e?",
+      "summary": "For one tonne, two different routes each yield 220 kg CO₂e. Freight emissions alone cannot identify the journey. Ask for carrier records and handoffs."
+    },
+    "zh": {
+      "title": "哪條路線的排放量是 220 公斤 CO₂e？",
+      "summary": "一公噸貨物走兩條不同路線，試算結果都是 220 公斤 CO₂e。單靠排放量無法判定實際路線，須調閱承運與交接紀錄。"
+    }
+  },
+  {
+    "id": "disclosure",
+    "status": "experimental",
+    "basis": [
+      "research/commerce/privacy/README.md",
+      "wse/commerce/privacy.py"
+    ],
+    "en": {
+      "title": "Can two replies reveal inventory?",
+      "summary": "If the buyer hears “at least 14 units” and the lender hears “fewer than 15”, sharing the answers reveals exactly 14. Withhold the second answer for all four remaining quantities."
+    },
+    "zh": {
+      "title": "兩個回答就能推算出存量嗎？",
+      "summary": "若存量可能是 10 至 17 件，買方得知至少有 14 件，貸方又得知不到 15 件，合併就能推知恰好有 14 件。對剩下四種可能存量，一律拒答第二題。"
+    }
+  },
+  {
+    "id": "exposure",
+    "status": "implemented",
+    "basis": [
+      "cases/commerce/advance.json",
+      "wse/commerce/economics.py",
+      "research/commerce/record/baseline.md"
+    ],
+    "en": {
+      "title": "Can we advance $40,000?",
+      "summary": "The $40,000 request fits the gross limit but leaves cash $5,000 below the reserve. At $35,000, recovery must take ten days or less. One extra cent breaches the reserve. An eleventh day breaks the supply limit."
+    },
+    "zh": {
+      "title": "能預付 4 萬美元嗎？",
+      "summary": "預付 4 萬美元未超過總曝險上限，但現金比底線少 5,000 美元。降到 35,000 美元並在十天內恢復供應，即符合本例資金條件。多一美分或多一天會分別觸及不同限制。"
+    }
+  },
+  {
+    "id": "reconsider",
+    "status": "experimental",
+    "basis": [
+      "wse/commerce/operations.py",
+      "research/commerce/operations/README.md"
+    ],
+    "en": {
+      "title": "Could this line make 800 units?",
+      "summary": "For the same 15 December decision, the 13 December file allows at most 799 accepted units. A meter correction on 14 December raises the ceiling to 800. Keep both assessments and verify actual output."
+    },
+    "zh": {
+      "title": "這條產線能生產全部 800 件嗎？",
+      "summary": "針對同一筆 12 月 15 日的決策，依 13 日資料最多只能有 799 件合格品。14 日更正電表紀錄後，上限提高到 800 件。保留兩次判定，另查實際產量。"
+    }
+  }
+]

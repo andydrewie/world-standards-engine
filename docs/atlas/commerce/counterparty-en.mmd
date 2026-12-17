@@ -1,0 +1,35 @@
+flowchart TB
+    accTitle: Who can collect the advance?
+    %% title: Who can collect<br/>the advance?
+    accDescr: The invoice still matches. Naming Orchard Collections as payee reopens the checks tied to the recipient. Legal must establish collection rights and Treasury must confirm the account through a known contact.
+    %% topic: Payee change
+    %% group: One corporate group
+    seller["Seller<br/>Orchard Devices"]
+    affiliate["Proposed payee<br/>Orchard Collections"]
+    invoice["Invoice still matches"]
+    %% reopen: Who checks the payee?
+    identity["Legal identity"]
+    ownership["Ownership"]
+    mandate["Mandate"]
+    %% secretary: Board secretary
+    screening["Restrictions"]
+    collection["Right to collect"]
+    account["Account callback"]
+    exposure["Gross exposure"]
+    %% compliance: Compliance
+    %% legal: Legal
+    %% treasury: Treasury
+    %% credit: Credit
+    action["Will payment clear the debt?<br/>Check the account with a contact<br/>already on file."]
+    seller ---|One corporate group| affiliate
+    seller --- invoice
+    affiliate -->|Compliance| identity & ownership & screening
+    affiliate -->|Board secretary| mandate
+    affiliate -->|Legal| collection
+    affiliate -->|Treasury| account
+    affiliate -->|Credit| exposure
+    collection & account --> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class invoice ink
+    classDef risk fill:#ffead4,color:#792e11,stroke:#923f1c
+    class affiliate risk

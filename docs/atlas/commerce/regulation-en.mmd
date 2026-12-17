@@ -1,0 +1,29 @@
+flowchart TB
+    accTitle: Which rules apply on 19 Nov?
+    %% title: Which rules<br/>apply on 19 Nov?
+    accDescr: For this U.S. export to Singapore without a matching license, the selected EAR review is open on 18 November 2026. The 19 November edition produces a hold. An earlier cutoff leaves that change unresolved.
+    %% topic: U.S. export rules  /  EAR
+    route["U.S. to Singapore<br/>ECCN 3A090.a<br/>No matching license"]
+    assumptions["Use outside data centers<br/>Singapore HQ for consignee,<br/>end user and both parents"]
+    calendar["November 2026<br/>Export date<br/>File cutoff"]
+    %% result: Selected EAR check
+    earlier["18 Nov<br/>18 Nov"]
+    open["Open<br/>Text and non-enforcement notice need legal review."]
+    gap["19 Nov<br/>18 Nov"]
+    unknown["Open<br/>The new edition is unavailable at this cutoff."]
+    later["19 Nov<br/>19 Nov"]
+    stop["Hold<br/>This route needs a license under the new edition."]
+    %% earlier: Text and non-enforcement<br/>notice need legal review.
+    %% gap: The new edition is unavailable<br/>at this cutoff.
+    %% later: This route needs a license<br/>under the new edition.
+    action["Verify date, parties and use.<br/>Shipment needs separate approval."]
+    route --- assumptions --- calendar
+    calendar --> earlier & gap & later
+    earlier --> open
+    gap --> unknown
+    later --> stop
+    open & unknown & stop --> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class route ink
+    classDef risk fill:#ffead4,color:#792e11,stroke:#923f1c
+    class stop risk

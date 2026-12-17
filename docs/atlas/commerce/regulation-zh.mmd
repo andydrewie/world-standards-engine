@@ -1,0 +1,29 @@
+flowchart TB
+    accTitle: 11 月 19 日適用哪些規定？
+    %% title: 11 月 19 日<br/>適用哪些規定？
+    accDescr: 這筆美國出口至新加坡的提案缺少適用許可。依所選美國《出口管理條例》條文，2026 年 11 月 18 日仍待釐清，19 日版則須暫緩。若只掌握 18 日的資料，還無法判定新規的影響。
+    %% topic: 美國出口規則  /  EAR
+    route["美國出口至新加坡<br/>ECCN 3A090.a<br/>無適用許可"]
+    assumptions["用途與資料中心無關<br/>收貨人、最終使用者及各自<br/>母公司的總部均在新加坡"]
+    calendar["2026 年 11 月<br/>出口日<br/>資料截至"]
+    %% result: 所選條文判定
+    earlier["11 月 18 日<br/>11 月 18 日"]
+    open["待釐清<br/>條文與暫不執法通知須交法務判讀。"]
+    gap["11 月 19 日<br/>11 月 18 日"]
+    unknown["待釐清<br/>截止時還沒有新版條文。"]
+    later["11 月 19 日<br/>11 月 19 日"]
+    stop["暫緩<br/>依新版條文，本案出口須有許可。"]
+    %% earlier: 條文與暫不執法通知<br/>須交法務判讀。
+    %% gap: 截止時還沒有新版條文。
+    %% later: 依新版條文，<br/>本案出口須有許可。
+    action["重查日期、當事人及用途。<br/>出貨須由權責人員核准。"]
+    route --- assumptions --- calendar
+    calendar --> earlier & gap & later
+    earlier --> open
+    gap --> unknown
+    later --> stop
+    open & unknown & stop --> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class route ink
+    classDef risk fill:#ffead4,color:#792e11,stroke:#923f1c
+    class stop risk

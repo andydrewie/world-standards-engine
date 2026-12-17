@@ -85,6 +85,8 @@ def compile_book():
         for item in catalog[group]:
             for op in (prefix+"-example",prefix):
                 book.add(op,{"name":item["id"]},api.run(op,name=item["id"]))
+    for item in catalog["objections"]:
+        book.add("objection",{"name":item["id"]},api.run("objection",name=item["id"]))
     for item in catalog["draws"]:
         for op in ("draw-example","draw"):
             book.add(op,{"name":item["id"]},api.run(op,name=item["id"]))

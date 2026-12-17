@@ -383,6 +383,23 @@ class Run:
                 expect(len(r["observations"])==1,"invisible witness")
             if choice in ("continuing","attached"):
                 expect(r["handoff"]=="hold-proposal","outside service survived")
+        self.action('main [data-val="objection"]')
+        current_files=set()
+        for choice in ("visible","removed","pending","resolved","reopened","no-access","another",
+                       "other-scope","unchanged","incomplete","broken","empty"):
+            self.action("#objection",choice)
+            self.measure("objection-"+choice)
+            r=self.save(0,"objection",choice)
+            expect(not any(r["permissions"].values()),"objection grants authority")
+            expect(set(r["history"])=={"state","stop"},"register details in the order desk output")
+            if choice in ("removed","pending","resolved","reopened"):
+                current_files.add(r["reproducibility"]["currentReviewSha256"])
+                expect(r["currentHandoff"]=="human-review","changed current record")
+                expect(r["handoff"]==("human-review" if choice=="resolved" else "hold-proposal"),
+                       "history effect")
+            expect(self.pg.locator("#snapshot-status").inner_text().strip() and
+                   self.pg.locator("#register-status").inner_text().strip(),"empty comparison")
+        expect(len(current_files)==1,"current inputs differ in the objection comparison")
         self.action('[data-act="go"][data-val="service"]')
         self.pg.wait_for_selector("#service")
         self.pick("fileType","review")

@@ -9,12 +9,12 @@ from __future__ import annotations
 from copy import deepcopy
 
 from . import (allocations, continuation, continuation_examples, desk, engine, ecosystem, epcis, facility, facility_examples, history, intake,
-               library, history_review, notice, parties, requirements, role_examples, scenarios, schema,
+               library, history_review, notice, objection, objection_examples, parties, requirements, role_examples, scenarios, schema,
                service, service_examples, listings, valuation, draw, draw_examples, principal, principal_examples, borrowing, borrowing_examples, lender, lender_examples, inspection, pending_demo)
 from .wire import decode, need, exact, token
 
 SCHEMAS = {"request": schema.REQUEST, "result": schema.RESULT, "change": schema.CHANGE}
-CHOICES = {"continuations": continuation_examples.CASES, "services": service_examples.CASES, "queues": pending_demo.CASES, "wires": lender_examples.CASES, "borrowings": borrowing_examples.CASES, "principals": principal_examples.CASES, "draws": draw_examples.CASES, "joint": facility_examples.CASES, "notice": notice.CASES, "roles": role_examples.CASES}
+CHOICES = {"objections": objection_examples.CASES, "continuations": continuation_examples.CASES, "services": service_examples.CASES, "queues": pending_demo.CASES, "wires": lender_examples.CASES, "borrowings": borrowing_examples.CASES, "principals": principal_examples.CASES, "draws": draw_examples.CASES, "joint": facility_examples.CASES, "notice": notice.CASES, "roles": role_examples.CASES}
 ENCODING = "commerce-workbench/1"
 LEASE_WINDOWS = ("2026-05-05","2026-05-06","2026-07-28","2026-11-05")
 LEASE_DATES = ("2029-10-30","2029-10-31","2029-11-01","unknown")
@@ -106,6 +106,7 @@ def run(op, **params):
     fields = {
         "list":"", "schema":"kind", "registry":"", "example":"name", "demo":"name", "pair":"name",
         "queue":"name", "inspection":"at", "wire":"name at", "wire-example":"name at", "wire-review":"packet",
+        "objection":"name",
         "continuation":"name", "continuation-example":"name", "continuation-review":"packet",
         "service":"name", "service-example":"name", "service-review":"packet",
         "principal":"name", "principal-example":"name", "principal-review":"packet",
@@ -153,6 +154,8 @@ def run(op, **params):
     if op in ("wire","wire-example"):
         sample=lender_examples.example(v["name"],v["at"])
         return sample if op=="wire-example" else lender.review(sample)
+    if op=="objection":
+        return objection.review(*objection_examples.example(v["name"]))
     if op=="continuation-review":
         return continuation.review(decode(v["packet"]))
     if op in ("continuation","continuation-example"):

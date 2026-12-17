@@ -39,6 +39,9 @@ def parser():
         p=command(key,desc,"name",short=key=="wire")
         p.add_argument("--at",default="12:45",help="New York local minute HH:MM on June 4, 2026")
     command("wire-review","Check a dated lender file and commitment record","packet",short=True)
+    command("objection","Compare an order with the retained objection status","name",short=True)
+    command("objection-example","Emit the synthetic custodian packet","name")
+    command("objection-anchor","Emit its synthetic independent checkpoint","name")
     command("objection-review","Compare an order with a separately authorized record of objections",
             "packet","anchor",short=True)
     command("continuation","Check provision from a prior reservation","name",short=True)
@@ -153,7 +156,10 @@ def execute(args, stdin):
         if key in v:
             data = read(v[key])
             v[key] = wire.decode(data) if key=="edits" else data.decode("utf-8")
-    if op=="objection-review":
+    if op in ("objection-example","objection-anchor"):
+        packet,anchor=api.objection_examples.example(v["name"])
+        result=packet if op=="objection-example" else anchor
+    elif op=="objection-review":
         # Two separate operator files. Never expose the authority input on a
         # network endpoint. Only named synthetic pairs enter the browser.
         from . import objection

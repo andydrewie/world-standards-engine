@@ -45,7 +45,7 @@ function navigate(name){
  }else if(name==="orders"){
    state.batchMode="joint";
    selectValue("batch","shared");state.section="review";state.fileType="batch";
- }else if(name==="service"||name==="continuation"){
+ }else if(["service","continuation","objection"].includes(name)){
    state.section="review";state.fileType="service";state.poolMode=name;
  }else if(name==="principal"){
    state.section="review";state.fileType="principal";
@@ -65,7 +65,7 @@ function navigate(name){
  }else if(art.plates.includes(name)){
    state.section="atlas";state.art=name;
  }else return;
- const fragment=["service","continuation"].includes(name)?name:state.section;
+ const fragment=["service","continuation","objection"].includes(name)?name:state.section;
  if(location.hash!=="#"+fragment){
    try{window.history.pushState({}, "", "#"+fragment);}catch(_){/* Some file viewers disallow history. */}
  }
@@ -376,7 +376,7 @@ function address(){
  }else if(["amounts","orders","sequence"].includes(tab)){
    state.batchMode="joint";
    state.section="review";state.fileType=({amounts:"values",orders:"batch",sequence:"sequence"})[tab];
- }else if(tab==="service"||tab==="continuation"){
+ }else if(["service","continuation","objection"].includes(tab)){
    state.section="review";state.fileType="service";state.poolMode=tab;
  }else if(tab==="principal"){
    state.section="review";state.fileType="principal";

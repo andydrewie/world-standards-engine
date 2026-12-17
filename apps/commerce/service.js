@@ -44,6 +44,7 @@ function serviceCaveats(x){
 
 async function serviceReview(){
  if(state.poolMode==="continuation")return continuationPage();
+ if(state.poolMode==="objection")return objectionPage();
  const name=state.service, saved=user.service;
  const lead=head(tr("Repeat order · Earlier service","追加訂單｜先前服務"),
     tr("Did another customer have a right to the same capacity?","其他客戶也有權使用這份容量嗎？"),
@@ -52,7 +53,8 @@ async function serviceReview(){
  const pick=`<div class="picker">${select("service",tr("Review file","審查資料"),options(catalog.services))}
    ${shortcuts("service",[["activity",tr("Activity alone","只有活動紀錄")],["use-only",tr("Use verified","已核實使用情形")],
     ["idle-right",tr("Unused right","閒置權利")],["gap",tr("One missing day","缺一天")],["interested",tr("Self-review","自行覆核")],["permitted",tr("Both verified","兩項均有佐證")]])}
-   <div class="tools">${go(tr("Does removing access end service?","關閉權限就代表服務結束了嗎？"),"continuation")}</div></div>`;
+   <div class="tools">${go(tr("Does removing access end service?","關閉權限就代表服務結束了嗎？"),"continuation")}
+   ${go(tr("What if the objection disappears?","異議從檔案中消失了呢？"),"objection")}</div></div>`;
  const packet=saved?.packet??await api("service-example",{name});
  const form=isLocal?`<details id="service-edit"><summary>${tr("Change the fictional records","修改虛構紀錄")}</summary>
    <div class="inside"><form id="service-form" class="flow">
@@ -142,7 +144,8 @@ async function continuationPage(){
    ${shortcuts("continuation",[
      ["withdrawn",tr("Launch disabled","停用新啟動")],["continuing",tr("Still allocated","原分配持續")],
      ["attached",tr("Moved in","中途轉入")],["cleared",tr("All paths checked","逐項查明")]])}
-   <div class="tools">${go(tr("Check the underlying rights","核對既有權利"),"service")}</div></div>`;
+   <div class="tools">${go(tr("Check the underlying rights","核對既有權利"),"service")}
+   ${go(tr("What if the objection disappears?","異議從檔案中消失了呢？"),"objection")}</div></div>`;
  const packet=saved?.packet??await api("continuation-example",{name});
  const form=isLocal?`<details id="continuation-edit"><summary>${tr("Change the evidence","修改佐證")}</summary>
   <div class="inside"><form id="continuation-form" class="flow">
@@ -193,4 +196,61 @@ async function continuationPage(){
     ${download("continuation-review",r,tr("Internal review","內部覆核結果"))}</div>
     ${jsonBox(tr("Inspect the full decision record","查看完整決策紀錄"),r)}
   </div></div>`;
+}
+
+// Only synthetic named cases enter this view. The desk cannot submit a
+// journal or a checkpoint. Do not reconstruct private metadata from a result.
+async function objectionPage(){
+ const name=state.objection, r=await api("objection",{name});
+ const lead=head(tr("Repeat order · Fictional exercise","追加訂單｜虛構演練"),
+   tr("The objection disappeared. Can the order proceed?","看不見異議了。訂單就能繼續嗎？"),
+   tr("An exporter loses access to a report about earlier service. The custodian may have separate permission to record that a dispute is still open.",
+      "出口商無法再查閱先前的服務報告。保管人可能另有權限，登記這筆訂單仍有未決異議。"));
+ const pick=`<div class="picker">${select("objection",tr("Fictional history","虛構歷程"),options(catalog.objections))}
+   ${shortcuts("objection",[
+     ["visible",tr("1 · Report visible","1｜看得到報告")],["removed",tr("2 · Access lost","2｜撤回權限")],
+     ["pending",tr("3 · Sent","3｜已送出")],["resolved",tr("4 · Accepted","4｜已接受")],
+     ["reopened",tr("5 · Challenged","5｜再提異議")]])}</div>`;
+ const statusText={
+   clear:tr("No open objection on record","登記簿中無未決異議"),
+   outstanding:tr("Unresolved for this order","此訂單仍有未決異議"),
+   unavailable:tr("History cannot be verified","無法核實歷史紀錄"),
+   defective:tr("Register needs reconciliation","登記紀錄有誤，須釐清")
+ }[r.history.state];
+ const why=r.history.stop?
+   tr("An earlier objection still blocks this version of the order. Ask the custodian to reconcile the record.",
+      "先前的異議仍使這版訂單暫緩。請保管人核對登記紀錄。"):
+   r.currentHandoff==="hold-proposal"?
+    tr("A current objection stands on its own. A clear register cannot lift it.",
+       "本次資料本身就有異議。即使登記簿沒有未決案件，也不能放行。"):
+   r.history.state!=="clear"?
+    tr("Ask for an authorized status check. No one can infer the answer from the missing report.",
+       "請有權限的人員查明狀態。無法從一份看不見的報告推論結果。"):
+   r.currentHandoff==="human-review"?
+    tr("The register and current assessment both support a referral. An authorized person decides.",
+       "登記紀錄和本次審查均支持送審，由獲授權人員另行決定。"):
+    tr("The register cannot supply missing evidence for the current review.",
+       "登記簿無法補足本次審查缺少的證據。");
+ return lead+pick+`<div class="stack" id="objection-result">
+  ${outcome(r.handoff,r.order+" · "+r.asOf,why)}
+  <div class="pool-pair"><section class="paper flow">
+  <div class="small">${tr("Current file alone","只看本次檔案")}</div>
+  <h3 id="snapshot-status">${e(status(r.currentHandoff))}</h3>
+  ${paragraph(tr("The same current file appears in steps 2 to 5. Compare the handoffs above.",
+    "第 2 至第 5 步的本次檔案完全相同。請比較上方處置結果。"))}</section>
+  <section class="paper flow">
+  <div class="small">${tr("Separate review history","另行查核的歷史紀錄")}</div>
+  <h3 id="register-status">${e(statusText)}</h3>
+  ${paragraph(tr("A reviewer proposes a correction. The order desk must accept it for these exact terms. A new challenge reopens the dispute.",
+    "覆核人提出更正後，訂單部門須就相同條件確認接受。若有新的異議，須重啟審查。"))}
+  </section></div>
+  <section class="paper flow">
+   <h3>${tr("What the order desk receives","訂單部門收到的內容")}</h3>
+   ${paragraph(tr("Only a status is returned from the register. Even this reveals information. Keep it internal. A missing entry or a restored old copy can defeat this check.",
+      "登記簿只回傳狀態。即使如此，仍可能透露資訊，僅供內部使用。漏登或還原舊版可能使查核失效。"))}
+   ${note(advisory(),true)}
+   <div class="tools">${download("objection-status",r,tr("Save internal review","儲存內部審查結果"))}
+     ${go(tr("Review the original promises","查核原承諾"),"service")}</div>
+   ${jsonBox(tr("Inspect the internal response","查看內部回覆"),r)}
+  </section></div>`;
 }

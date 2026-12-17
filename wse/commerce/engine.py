@@ -5,7 +5,7 @@ from hashlib import sha256
 from pathlib import Path
 from copy import deepcopy
 
-from . import economics, evidence, kernel, obligations, operations, regulation, schema
+from . import components, dossier, economics, evidence, kernel, obligations, operations, regulation, requirements, schema
 from .findings import check
 from .profile import LIMITS
 from .wire import PROTOCOL, POLICY, canonical, get, need, sha
@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 IMPLEMENTATION = (
     "wse/commerce/wire.py", "wse/commerce/schema.py", "wse/commerce/kernel.py",
     "wse/commerce/profile.py", "wse/commerce/evidence.py", "wse/commerce/economics.py",
-    "wse/commerce/obligations.py", "wse/commerce/regulation.py", "wse/commerce/operations.py",
+    "wse/commerce/components.py", "wse/commerce/dossier.py", "wse/commerce/requirements.py", "wse/commerce/obligations.py", "wse/commerce/regulation.py", "wse/commerce/operations.py",
     "wse/commerce/engine.py", "wse/commerce/findings.py", "wse/treasury_capital.py",
     "wse/atlas_exposure.py", "research/commerce/record/kernel.sha256",
 )
@@ -137,7 +137,14 @@ def _operations(packet):
     if payload is None:
         return [], None
     subject = {k: packet["proposal"][k] for k in ("order", "lot", "product", "site", "quantity")}
-    o = operations.evaluate(payload, subject=subject, effective=packet["actionDate"], known=packet["asOf"])
+    # Validate the complete input, then evaluate the party's view. A future reading
+    # or unreleased opinion must not change even an exclusion count or the prior basis.
+    as_of = packet["asOf"]
+    operations._validate(payload, subject, packet["actionDate"], as_of)
+    rows = [{**row, "review": None if row["review"] and row["review"]["known"] > as_of else row["review"]}
+            for row in payload["records"] if row["known"] <= as_of]
+    o = operations.evaluate({**payload, "records": rows}, subject=subject,
+                            effective=packet["actionDate"], known=as_of)
     # Optional diagnostics may prompt a question. No emissions comparison proves an identity.
     status = {"conflict": "open", "outside": "outside", "open": "outside",
               "supported": "supported"}[o["status"]]
@@ -165,7 +172,20 @@ def _current(r):
     checks.extend(trade)
     consistency, operational = _operations(r)
     checks.extend(consistency)
+    component_checks, composition = components.evaluate(r)
+    checks.extend(component_checks)
     need(len(checks) == len(set(c["id"] for c in checks)), "duplicate result identity")
+    requirements.attach(checks, r["action"])
+    # Numerical facts (e.g. the reserve arithmetic) survive an evidence gap as
+    # conditional calculations. A new observation still changes their review basis.
+    by_id = {c["id"]: c for c in checks}
+    for row in checks:
+        if row["rule"].startswith("evidence.") or row["rule"] in {
+                "component-balance", "trace.chain", "policy-conflict", "resource-consistency", "competing-claims"}:
+            continue
+        ancestors = {key: by_id[key]["basisSha256"] for key in row["refs"] if key in by_id}
+        if ancestors:
+            row["basisSha256"] = sha([row["basisSha256"], ancestors])
     economics.complete(r, money, security, checks)
     historical = r["asOf"] > r["actionDate"]
     gain = (money.get("sensitivity") or {}).get("assumedProjectBenefitMinor")
@@ -185,6 +205,10 @@ def _current(r):
         "relationships": graph, "entities": r["entities"], "observations": records,
         "checks": checks, "blocking": blocking, "open": gaps, "review": todos,
         "calculations": money, "regulation": law, "operations": operational,
+        "components": composition, "model": dossier.graph(r, checks, graph, records, operational, composition),
+        "questions": [dict(id=k, kind=kind, answer=answer) for k, kind, answer in
+                      dossier.questions(r, checks, money, todos)],
+        "worklist": dossier.worklist(checks, blocking, gaps, instruction),
         "status": status, "handoff": handoff, "instruction": instruction, "permissions": permissions,
         "disclosure": {"audience": "internal-review", "default": "withhold",
                        "scope": "The raw decision includes commercial terms and evidence references. "
@@ -216,7 +240,7 @@ def evaluate(request):
     else:
         result["historical"] = None
     result["digest"] = sha(result)
-    return result
+    return schema.clean(result)
 
 
 def compare(previous, current):
@@ -253,7 +277,7 @@ def compare(previous, current):
                   "basis and state. No earlier authorization transfers.",
     }
     record["digest"] = sha(record)
-    return record
+    return schema.clean(record)
 
 
 def replay(request, saved, *, expected_digest=None):

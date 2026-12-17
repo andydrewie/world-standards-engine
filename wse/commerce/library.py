@@ -1,7 +1,7 @@
 """Bilingual case index. These are authored experiments with fictional actors and terms."""
 from __future__ import annotations
 
-from . import operations, regulation
+from . import components, operations, regulation
 from .examples import base, document, observation
 from .wire import need
 
@@ -33,6 +33,9 @@ INDEX = (
     ("meter", "export", None, "A plant claims 800 units but supports at most 799", "工廠申報 800 件，紀錄最多支持 799 件"),
     ("meter-correction", "export", "meter", "A corrected reading changes the bound", "更正讀數後，產量上限改變"),
     ("copied", "export", None, "Two reports share a meter", "兩份報告使用同一筆電表資料"),
+    ("materials", "export", None, "Two lots support the assembly plan", "兩批零件足以支應組裝計畫"),
+    ("one-stack", "export", "materials", "One more memory stack is already committed", "另有一組記憶體已承諾供貨"),
+    ("other-site", "export", "materials", "A valid certificate names the wrong plant", "證書有效，廠址卻不符"),
     ("advance", "advance", None, "Test the $35,000 reserve boundary", "檢查 35,000 美元的準備金界線"),
     ("payee", "advance", "advance", "The supplier requests payment to an affiliate", "供應商要求改付關係企業"),
     ("payee-mandate", "advance", "payee", "Collection rights arrive before the callback", "已收到代收授權，仍待回撥確認"),
@@ -56,6 +59,8 @@ INDEX = (
     ("cancel", "po", "po", "The customer can cancel", "買方有權撤單"),
     ("credit", "credit", None, "Examine a documentary credit", "審查跟單信用狀"),
     ("dispute", "credit", "credit", "The underlying sale is disputed", "基礎買賣發生爭議"),
+    ("drawn", "credit", "credit", "An earlier drawing used part of the credit", "信用狀額度已有部分動用"),
+    ("deadline", "credit", "credit", "The examination deadline has passed", "審單回覆期限已過"),
     ("injunction", "credit", "dispute", "The bank receives a court order", "銀行收到法院命令"),
     ("guarantee", "guarantee", None, "Review an independent demand guarantee", "審查獨立見索即付保函"),
     ("late-demand", "guarantee", "guarantee", "Presentation follows expiry", "提示已超過效期"),
@@ -103,6 +108,9 @@ def _prime(x, name):
     if name in {"meter", "meter-correction", "copied"}:
         x["asOf"] = {"meter": "2026-12-13", "meter-correction": "2026-12-14", "copied": "2026-12-15"}[name]
         x["operations"] = operations.example("copied" if name == "copied" else "corrected")
+    if name in {"materials", "one-stack", "other-site"}:
+        x["components"] = components.sample({"materials": "aligned", "one-stack": "short",
+                                             "other-site": "alias"}[name])
     if name in {"payee-mandate", "payee-verified"}:
         p["roles"]["beneficiary"] = "affiliate"
         p["account"] = "ACCOUNT-9"
@@ -139,6 +147,10 @@ def _prime(x, name):
         t["cancellable"] = True
     if name in {"dispute", "injunction"}:
         t["dispute"] = True
+    if name == "drawn":
+        t["paidMinor"] = 1_500_001
+    if name == "deadline":
+        t["bankDeadline"] = "2026-12-14"
     if name == "injunction":
         t["injunction"] = True
     if name == "late-demand":

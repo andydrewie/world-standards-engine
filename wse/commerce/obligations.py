@@ -31,7 +31,7 @@ def _within(a, allowed):
 
 def _days(directives, p):
     c = kernel.currency(directives, p["actionDate"], p["asOf"])
-    return [d for d, state in zip(directives, c, strict=True)
+    return [{**d, "withdrawnOn": None} for d, state in zip(directives, c, strict=True)
             if d["action"] == p["action"] and state == "current"]
 
 
@@ -52,16 +52,16 @@ def _priority(r, statuses, c, add):
         state = "conflict"
         code = ("another-pledge" if any(z["creditor"] != p["roles"]["financier"] for z in active)
                 else "duplicate-request")
-    elif ambiguous:
-        state, code = "open", "unverified-release"
     elif t["security"] == "disputed":
         state, code = "conflict", "priority-disputed"
-    elif t["security"] is None or t["seniorMinor"] is None:
-        state, code = "open", "unknown-priority"
-    elif t["security"] == "first" and t["seniorMinor"] > 0:
-        state, code = "conflict", "unreconciled-senior"
     elif t["security"] == "none":
         state, code = "block", "unsecured"
+    elif t["security"] == "first" and (t["seniorMinor"] or 0) > 0:
+        state, code = "conflict", "unreconciled-senior"
+    elif ambiguous:
+        state, code = "open", "unverified-release"
+    elif t["security"] is None or t["seniorMinor"] is None:
+        state, code = "open", "unknown-priority"
     else:
         state, code = "supported", "reviewed-waterfall"
     basis = [claims, p["roles"]["financier"], asset, target, t["security"], t["seniorMinor"]]
@@ -126,21 +126,25 @@ def _bank(r, c, add):
     # Only an observation received at the cutoff counts. Do not invent a generic bank deadline.
     received = t["presentedOn"] if t["presentedOn"] and t["presentedOn"] <= min(r["actionDate"], r["asOf"]) else None
     timely = _le(received, t["expiry"])
+    remaining = _diff(t["faceMinor"], t["paidMinor"])
+    deadline_passed = bool(t["bankDeadline"] and r["asOf"] > t["bankDeadline"])
     clean = _all([timely, _within(t["documents"], ("complying",)) if received else None,
-                  _le(p["amountMinor"], t["faceMinor"])])
-    if t["bankDeadline"] is None and clean == "supported":
+                  _le(p["amountMinor"], t["faceMinor"]), _le(p["amountMinor"], remaining)])
+    if (t["bankDeadline"] is None or deadline_passed) and clean == "supported":
         clean = "open"
     if received and t["bankDeadline"] and t["bankDeadline"] < received:
         clean = "conflict"
     add("presentation-match", clean, "documents-" + clean, "Document examiner",
         "Did the bank receive complying documents in time?", "是否在期限內向銀行提示相符文件？",
         f"Date received {received or 'unestablished'}. Instrument expiry {t['expiry'] or 'unknown'}. "
-        f"Supplied response deadline {t['bankDeadline'] or 'unknown'}.",
+        f"Supplied response deadline {t['bankDeadline'] or 'unknown'}. "
+        f"Remaining face amount {_usd(remaining)} after earlier drawings."
+        + (" Urgent review of a past deadline required." if deadline_passed else ""),
         "Preserve notice and examination rights immediately. Escalate any discrepancy or missed deadline to the bank.",
-        "terms.presentedOn terms.expiry terms.documents terms.bankDeadline terms.faceMinor proposal.amountMinor",
+        "terms.presentedOn terms.expiry terms.documents terms.bankDeadline terms.faceMinor terms.paidMinor proposal.amountMinor asOf",
         source="instrument", refs=["presentation"],
         basis=[received, t["expiry"], t["documents"] if received else None, t["bankDeadline"],
-               t["faceMinor"], p["amountMinor"]])
+               t["faceMinor"], t["paidMinor"], p["amountMinor"], deadline_passed])
     exceptions = _all([_yes(t["fraudConcern"]), _yes(t["injunction"])])
     add("bank-exception", exceptions, "specialist-" + exceptions, "Bank counsel",
         "Is urgent specialist intervention required?", "是否應立即請銀行法務介入？",
@@ -149,7 +153,7 @@ def _bank(r, c, add):
         "terms.fraudConcern terms.injunction", source="instrument")
     c["bank"] = {
         "separateUndertaking": t["independent"], "issuerReview": scope, "presentation": clean,
-        "saleDisputed": t["dispute"], "responseDeadline": t["bankDeadline"],
+        "saleDisputed": t["dispute"], "remainingMinor": remaining, "responseDeadline": t["bankDeadline"],
         "deadlineReached": None if not t["bankDeadline"] else r["asOf"] >= t["bankDeadline"],
         "advice": "Protect the examination and response deadline even when another control stops payment.",
         "honorDetermination": None, "applicantReimbursement": "separate review",

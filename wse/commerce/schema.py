@@ -164,9 +164,28 @@ REQUEST = {"$schema": DRAFT, "title": "WSE commerce request v1", **obj({
 })}
 
 
+_PART = enum("DIE", "STACK")
+_COMPONENT_ASSERTION = {
+    "id": ID, "issuer": ID, "source": ID, "roots": {**items(ID, 32), "minItems": 1, "uniqueItems": True},
+    "access": enum("review", "private"), **_stamp(),
+}
+_COMPONENT_COUNT = nullable(obj({
+    **_COMPONENT_ASSERTION, "received": integer(), "rejected": integer(), "priorAllocation": integer(),
+    "scope": obj({"part": _PART, "inputLot": ID, "sourceSite": ID, "outputLot": ID, "order": ID}),
+}))
+_COMPONENT_CERT = nullable(obj({**_COMPONENT_ASSERTION, "part": _PART, "site": ID, "qualified": nullable(BOOL)}))
+REQUEST["properties"]["components"] = nullable(obj({
+    "version": constant("board-sourcing/1"),
+    "subject": obj({"product": ID, "order": ID, "lot": ID, "site": ID, "quantity": integer(10**8, 1)}),
+    "producedOn": DATE, "lots": items(obj({"id": ID, "part": _PART, "site": ID,
+                                            "declaration": _COMPONENT_COUNT, "count": _COMPONENT_COUNT,
+                                            "certificate": _COMPONENT_CERT}), 32),
+}))
+
+
 @lru_cache(None)
 def _validator(which):
-    spec = REQUEST if which == "request" else RESULT
+    spec = {"request": REQUEST, "result": RESULT, "change": CHANGE}[which]
     Draft202012Validator.check_schema(spec)
     return Draft202012Validator(spec, format_checker=FormatChecker())
 
@@ -203,3 +222,154 @@ def validate(r):
             need(all(target[f] == e[f] for f in ("issuer", "role", "link")) and
                  canonical(target["scope"]) == canonical(e["scope"]), "unrelated supersession")
     return r
+
+# Internal advisory report. JSON Schema constrains the wire. Verification of
+# references, field dependencies and calculations requires an independent replay.
+SHORT = {"type": "string", "minLength": 1, "maxLength": 2048}
+INTEGER = integer(2**53 - 1, -(2**53 - 1))
+N = nullable(INTEGER)
+STATE = enum(*STATES)
+HANDOFF = enum("hold-proposal", "seek-evidence", "human-review", "reassess")
+PERMISSIONS = obj(dict(approve=NO, authorize=NO, execute=NO, publish=NO))
+REVIEW = obj(dict(condition=nullable(ID), owner=TEXT, action=SHORT))
+WORK = obj({**REVIEW["properties"], "alsoRecheck": items(ID)})
+CHECK = obj({
+    "id": ID, "state": STATE, "reason": ID, "rule": ID, "owner": TEXT,
+    "question": TEXT, "zh": TEXT, "explanation": SHORT, "next": SHORT,
+    "kind": enum(*KINDS), "refs": items(TEXT, 512), "inputs": items(TEXT), "sources": items(TEXT),
+    "scopeSha256": DIGEST, "basisSha256": DIGEST,
+    "requirement": obj({
+        "authority": TEXT, "edition": nullable(TEXT), "review": constant("pending-independent-specialist"),
+        "referenceIds": items(TEXT), "reading": TEXT, "contextOnly": BOOL, "registerVersion": TEXT,
+    }),
+})
+CHECK["properties"].update({
+    "authorityType": ID, "edition": nullable(TEXT), "conditionalState": STATE, "unresolvedPremises": items(ID),
+    "method": ID, "excluded": items(obj({"id": ID, "reason": ID}, required=["reason"]), 384),
+    "changedTerms": items(TEXT), "issues": items(ID), "observation": STATE,
+})
+RELATION = obj({**LINK["properties"], "state": STATE, "assertion": TEXT, "review": ID,
+                "limit": TEXT, "observations": items(ID, 384), "decision": ID})
+OBSERVATION = obj({
+    **{k: v for k,v in EVIDENCE["properties"].items() if k not in ("access", "scope")},
+    "scopeSha256": DIGEST, "status": ID,
+})
+MODEL_NODE = obj({"id": TEXT, "kind": ID, "key": TEXT, "action": enum(*ACTIONS),
+                  "revision": MONEY, "product": ID, "identified": BOOL}, required=["id", "kind", "key"])
+MODEL_EDGE = obj({
+    "id": ID, "from": TEXT, "relation": ID, "to": TEXT, "kind": enum(*KINDS),
+    "assertedBy": items(TEXT, 384), "source": TEXT, "observations": items(ID, 384), "asOf": DATE,
+    "firstJointKnowledge": nullable(DATE), "effectiveFrom": nullable(DATE), "effectiveThrough": nullable(DATE),
+    "scope": obj(dict(decision=TEXT, order=ID, contract=ID, action=enum(*ACTIONS))),
+    "checkedBy": items(ID), "states": {"type": "object", "additionalProperties": STATE},
+    "conflicts": items(ID), "corrections": items(ID, 384), "expiresBeforeCommonStart": BOOL,
+    "inspection": constant("internal-review"), "disclosure": constant("none"),
+    "facts": {"type": "object"}, "limit": SHORT,
+    "corroboration": items(obj(dict(id=ID, issuer=ID, method=ID, recordedOn=DATE, status=ID)), 384),
+})
+RATIO = nullable(obj({"numerator": {"type": "string", "pattern": "^-?[0-9]+$"},
+                      "denominator": {"type": "string", "pattern": "^[1-9][0-9]*$"}}))
+SCENARIO = nullable(obj({
+    "kind": constant("assumption"), **{k: N for k in (
+        "stockMinor", "assumedAlternativeProceedsMinor", "strandedStockMinor", "carryMinor",
+        "purchaseCommitmentMinor", "negotiatedExitCostMinor", "exitWithCarryMinor",
+        "grossCashIfPerformanceRequiredMinor")}, "caveat": SHORT,
+}))
+CALCULATIONS = obj({
+    "currency": constant("USD"), "requestMinor": MONEY, "grossMinor": N, "reserveCeilingMinor": N,
+    "maximumMinor": N, "uncoveredDays": N, "strandingScenario": SCENARIO, "basis": SHORT,
+})
+CALCULATIONS["properties"].update({
+    **{k: N for k in ("aboveToleranceDays", "afterMinor", "afterNoRecoveryMinor", "allowedDays",
+                     "capRoomMinor", "floorMinor", "freeAfterMinor", "gapAtLeastMinor", "grossCapMinor",
+                     "grossLowerBoundMinor", "netIfRecoveredMinor", "protectedCostLowerBoundMinor",
+                     "recoverableIfTermsHoldMinor", "reserveUpperBoundMinor", "upperBoundMinor")},
+    "reserveSatisfiedAtZero": nullable(BOOL), "bindingLimits": items(ID), "outsideHorizon": items(ID),
+    "unresolvedOutsideAmount": items(ID),
+    "ladder": items(obj(dict(day=integer(29), knownCostMinor=INTEGER, complete=BOOL, atMostAfterMinor=N,
+                            exactAfterMinor=N, ifPriorReceiptsSettleMinor=N, excludedReceiptsMinor=INTEGER,
+                            refs=items(ID, 64))), 30),
+    "waterfall": obj(dict(asset=ID, valueMinor=N, afterHaircutMinor=N, seniorMinor=N, residualMinor=N,
+                          upperBoundMinor=N, acceptedInScenarioMinor=N, claimIds=items(ID),
+                          competingClaimIds=items(ID))),
+    "ceilingComponents": {"type": "object", "additionalProperties": N},
+    "bank": obj(dict(separateUndertaking=nullable(BOOL), issuerReview=STATE, presentation=STATE,
+                     saleDisputed=nullable(BOOL), remainingMinor=N, responseDeadline=nullable(DATE),
+                     deadlineReached=nullable(BOOL), advice=SHORT, honorDetermination=constant(None),
+                     applicantReimbursement=constant("separate review"))),
+    "sensitivity": obj({
+        "kind": constant("assumption"), "currency": constant("USD"),
+        "creditBasis": enum("illustration", "unavailable"), "limitations": items(SHORT),
+        **{k: N for k in ("valuationDays", "workingCapitalMinor", "eadMinor", "pdBps", "lgdBps",
+                          "expectedLossMinor", "spreadBps", "fxAndCommodityDeltaMinor", "floatingCostDeltaMinor",
+                          "energyDeltaMinor", "interruptionWithReplacementMinor", "opportunityCostMinor",
+                          "assumedProjectBenefitMinor", "incrementalBeforeRiskMinor", "incrementalLossMinor",
+                          "afterIllustrativeLossMinor")},
+        **{k: RATIO for k in ("daysSalesOutstanding", "daysInventory", "daysPayable", "cashConversionDays",
+                              "eadExact", "expectedLossExact")},
+    }),
+})
+QUESTION_KEYS = ("purpose", "exchange", "participants", "obligations", "representations", "independentSupport",
+                 "requirements", "lossMechanisms", "lossBearer", "alternatives", "reconsider", "authority")
+RESULT = {"$schema": DRAFT, "title": "WSE internal commerce report v1", **obj({
+    "version": constant(PROTOCOL), "engine": constant("commerce-review/1"), "policyId": constant(POLICY),
+    "action": enum(*ACTIONS), "asOf": DATE, "actionDate": DATE, "proposal": PROPOSAL,
+    "institutionalIntent": obj(dict(purpose=ID, policy=constant(POLICY), limits={"type": "object"},
+                                    authority=constant("external-human"))),
+    "relationships": items(RELATION, 64), "entities": items(ENTITY, 128),
+    "observations": items(OBSERVATION, 384), "checks": {**items(CHECK), "minItems": 1},
+    "blocking": items(ID), "open": items(ID), "review": {**items(REVIEW), "minItems": 1},
+    "calculations": CALCULATIONS,
+    "regulation": nullable(obj(dict(version=TEXT, action=DATE, knowledge=DATE, edition=nullable(DATE),
+                                     ownership={"type": "object"}, residual=items(SHORT), authorized=NO, executed=NO,
+                                     conditionalStatus=STATE, additionalReview=items(SHORT)))),
+    "operations": nullable(obj(dict(version=constant("operations/1"), effective=DATE, known=DATE,
+                                     advisoryOnly=constant(True), status=STATE, permissions=PERMISSIONS,
+                                     signals={"type": "object"}, reason=SHORT, evidence=items(TEXT,512),
+                                     ablations={"type": "object"}), closed=False)),
+    "components": nullable(obj(dict(version=constant("board-sourcing/1"), producedOn=DATE,
+                                   balances={"type": "object"}, claims=items({"type": "object"}),
+                                   sources=items({"type": "object"}), scope=TEXT, basisSha256=DIGEST))),
+    "model": obj(dict(version=constant("wse.relationships/1"), nodes=items(MODEL_NODE, 2048),
+                      edges=items(MODEL_EDGE, 2048), convention=SHORT)),
+    "questions": {"type": "array", "minItems": 12, "maxItems": 12, "prefixItems": [
+        obj(dict(id=constant(key), kind=enum(*KINDS), answer={})) for key in QUESTION_KEYS]},
+    "worklist": {**items(WORK), "minItems": 1},
+    "status": enum("hold", "investigate", "human-review", "reassess"),
+    "handoff": HANDOFF, "instruction": SHORT, "permissions": PERMISSIONS,
+    "disclosure": obj(dict(audience=constant("internal-review"), default=constant("withhold"), scope=SHORT)),
+    "reproducibility": obj(dict(protocol=constant(PROTOCOL), kernelLock=DIGEST, implementationSha256=DIGEST,
+                               basis=SHORT, wallClock=NO)), "requestSha256": DIGEST, "retrospective": BOOL,
+    "historical": nullable(obj(dict(asOf=DATE, handoff=HANDOFF, blocking=items(ID), open=items(ID), basis=SHORT))),
+    "limits": items(SHORT), "digest": DIGEST,
+})}
+
+CHANGE = {"$schema": DRAFT, "title": "WSE commerce comparison v1", "$defs": {"report": RESULT}, **obj({
+    "version": constant("wse.commerce-change/1"),
+    "previous": {"$ref": "#/$defs/report"}, "current": {"$ref": "#/$defs/report"},
+    "unchanged": items(ID), "retainedSupport": items(ID), "added": items(ID), "removed": items(ID),
+    "reconsidered": items(obj(dict(id=ID, before=STATE, after=STATE, scopeChanged=BOOL, basisChanged=BOOL,
+                                   historical=BOOL, changedTerms=items(TEXT)))),
+    "method": SHORT, "permissions": PERMISSIONS, "digest": DIGEST,
+})}
+
+
+def report(value, comparison=False):
+    """Shape and self-consistency only. For evidence and program identity use replay."""
+    from .wire import sha
+    clean(value)
+    error = next(_validator("change" if comparison else "result").iter_errors(value), None)
+    if error:
+        raise ValueError(f"Invalid report {error.json_path} ({error.validator})")
+    for result in (value, value["previous"], value["current"]) if comparison else (value,):
+        need(result["digest"] == sha({k: v for k, v in result.items() if k != "digest"}),
+             "inconsistent report checksum")
+        if result.get("version") == PROTOCOL:
+            unique(result["checks"], "check", 256)
+            stop = [c["id"] for c in result["checks"] if c["state"] in ("block", "conflict")]
+            gaps = [c["id"] for c in result["checks"] if c["state"] == "open"]
+            need(stop == result["blocking"] and gaps == result["open"], "inconsistent issue list")
+            handoff = ("hold-proposal" if stop else "reassess" if result["retrospective"] else
+                       "seek-evidence" if gaps else "human-review")
+            need(handoff == result["handoff"], "inconsistent handoff")
+    return value

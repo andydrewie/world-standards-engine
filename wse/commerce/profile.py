@@ -167,7 +167,7 @@ _schedule = (
           "Which independent instrument governs this presentation?", "提示應適用哪一份獨立付款承諾？",
           "roles.financier", "issues", "instrument",
           "roles.beneficiary currency $terms.instrumentType $terms.expiry $terms.law $terms.bankRole"
-          " $terms.faceMinor $terms.independent", "instrument-review", "instrument",
+          " $terms.faceMinor $terms.paidMinor $terms.independent", "instrument-review", "instrument",
           "The bank's undertaking, applicant reimbursement and sale are distinct."),
     _item("presentation", CREDIT, "Document examiner",
           "Did the bank receive a timely complying presentation?", "銀行是否在期限內收到相符提示？",

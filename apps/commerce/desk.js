@@ -13,7 +13,7 @@ const state={
    section:"brief", histTab:"review", day:"2025-04-09", desk:"exporter", mode:"A",
    sector:"", pair:"", claim:"", lane:"", status:"", party:"", evidence:"", timeline:"", recordCap:10, edgeCap:12,
    fileType:"review", price:"offset", graphMode:"edges", issuerName:"", nameCap:6, batch:"shared", sequence:"gap", role:"alert", case:"changed-user", fileTab:"review", caseGroup:"export", checkGroup:"priority",
-   financeType:"linked", leaseAsOf:"2026-11-05", leaseStart:"2029-10-31", leaseEnd:"2029-10-31", leaseRisk:"",
+   financeType:"linked", draw:"partial", leaseAsOf:"2026-11-05", leaseStart:"2029-10-31", leaseEnd:"2029-10-31", leaseRisk:"",
    joint:"overlap", scene:"receipt", simDate:"2025-06-07", simDesk:"exporter", simTab:"conditions",
    notice:"sent", dayN:"2026-12-15", deskN:"distributor", trace:"aligned", art:"h20",
    base:"A",against:"D",duration:"0", q:""

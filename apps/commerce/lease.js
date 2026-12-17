@@ -2,8 +2,9 @@
 // terminal, the loopback review, and the pre-evaluated offline cases.
 async function financing(){
  const top=tabs("financeType",[["linked",tr("Linked requests","關聯申請")],
+                               ["draw",tr("GPU financing","GPU 融資")],
                                ["lease",tr("Core Scientific · lease timing","Core Scientific｜租約時點")]]);
- return top+(state.financeType==="lease"?await lease():await linkedFinancing());
+ return top+(state.financeType==="lease"?await lease():state.financeType==="draw"?await drawPage():await linkedFinancing());
 }
 function leaseSource(row){
  return `<div class="record"><strong>${sourceLink(row.url,row.locator)}</strong>

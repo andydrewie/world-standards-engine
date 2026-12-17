@@ -336,6 +336,14 @@ class Run:
         joint=self.save(1,"joint","bank-alert")
         expect(joint["proposedFundingHandoff"]!=joint["independentInstrument"]["handoff"],"bank independence")
         self.pick("joint","overlap")
+        self.pick("financeType","draw")
+        for name in ("partial","excess","unread","conflict","missing","confirmed","ordinary"):
+            self.action("#draw",name)
+            self.measure("draw-"+name)
+            self.save(0,"draw-example",name)
+            saved=self.save(1,"draw",name)
+            if name=="missing":
+                expect([v["state"] for v in saved["filings"]]==["overdue","timely","pending"],"separate filings")
         self.pick("financeType","lease")
         self.measure("secured")
         self.save(0,"lease")
@@ -485,6 +493,20 @@ class Run:
         self.save(0,"facility-example","repriced")
         self.save(1,"joint","repriced")
         self.counts["checkedEdits"]+=4
+        self.pick("financeType","draw")
+        self.action("#draw","partial")
+        self.pg.locator("#draw-edit summary").click()
+        held=self.pg.locator("#drawJson")
+        old=held.input_value()
+        held.fill(old.replace('"drawn": false','"drawn": false,"drawn": true'))
+        expect(not self.pg.locator("#draw-result").is_visible(),"obsolete draw review")
+        self.pg.locator("#draw-form button").click()
+        self.pg.wait_for_selector("#draw-form [role=alert]")
+        held.fill(old.replace('"amountMinor": 90000000','"amountMinor": 90000001'))
+        self.action("#draw-form button")
+        self.save(1,"draw","excess")
+        self.pick("financeType","linked")
+        self.counts["checkedEdits"]+=1
 
     def all_examples(self):
         """Run every supplied example through the saved reader UI and compare the actual reports."""

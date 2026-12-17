@@ -73,6 +73,9 @@ def compile_book():
                 continue
             name=item["id"]
             book.add(op,{"name":name},api.run(op,name=name))
+    for item in catalog["draws"]:
+        for op in ("draw-example","draw"):
+            book.add(op,{"name":item["id"]},api.run(op,name=item["id"]))
     for item in catalog["valuations"]:
         for op in ("values-example","values-register","values"):
             book.add(op,{"name":item["id"]},api.run(op,name=item["id"]))

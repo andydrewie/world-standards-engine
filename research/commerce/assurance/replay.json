@@ -1,0 +1,723 @@
+{
+  "arithmeticPath": "wse/commerce/facility.py",
+  "arithmeticSelection": "PAIR = through final line of _allocate, including line ending",
+  "arithmeticSha256": "c11163a2607650648d3c9fdeaaffa784e65988832660704b1010eec19e4263da",
+  "audit": {
+    "helpers": [
+      {
+        "axioms": [],
+        "name": "_private.CapitalProofs.0.Wse.CapitalProofs.belowZero",
+        "usesFrozenTargets": [],
+        "usesHelpers": [],
+        "usesModel": [],
+        "usesTheorems": []
+      },
+      {
+        "axioms": [],
+        "name": "_private.CapitalProofs.0.Wse.CapitalProofs.both",
+        "usesFrozenTargets": [],
+        "usesHelpers": [],
+        "usesModel": [],
+        "usesTheorems": []
+      },
+      {
+        "axioms": [],
+        "name": "_private.CapitalProofs.0.Wse.CapitalProofs.castMin",
+        "usesFrozenTargets": [],
+        "usesHelpers": [
+          "_private.CapitalProofs.0.Wse.CapitalProofs.belowZero",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.castOrder",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.zeroSub"
+        ],
+        "usesModel": [],
+        "usesTheorems": []
+      },
+      {
+        "axioms": [],
+        "name": "_private.CapitalProofs.0.Wse.CapitalProofs.castOrder",
+        "usesFrozenTargets": [],
+        "usesHelpers": [
+          "_private.CapitalProofs.0.Wse.CapitalProofs.zeroSub"
+        ],
+        "usesModel": [],
+        "usesTheorems": []
+      },
+      {
+        "axioms": [],
+        "name": "_private.CapitalProofs.0.Wse.CapitalProofs.minimum",
+        "usesFrozenTargets": [],
+        "usesHelpers": [
+          "_private.CapitalProofs.0.Wse.CapitalProofs.both"
+        ],
+        "usesModel": [],
+        "usesTheorems": []
+      },
+      {
+        "axioms": [],
+        "name": "_private.CapitalProofs.0.Wse.CapitalProofs.oneWrong",
+        "usesFrozenTargets": [],
+        "usesHelpers": [],
+        "usesModel": [
+          "Wse.Observation.wrong"
+        ],
+        "usesTheorems": []
+      },
+      {
+        "axioms": [],
+        "name": "_private.CapitalProofs.0.Wse.CapitalProofs.remaining",
+        "usesFrozenTargets": [],
+        "usesHelpers": [
+          "_private.CapitalProofs.0.Wse.CapitalProofs.removePrefix",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.restorePrefix"
+        ],
+        "usesModel": [],
+        "usesTheorems": []
+      },
+      {
+        "axioms": [],
+        "name": "_private.CapitalProofs.0.Wse.CapitalProofs.removePrefix",
+        "usesFrozenTargets": [],
+        "usesHelpers": [],
+        "usesModel": [],
+        "usesTheorems": []
+      },
+      {
+        "axioms": [],
+        "name": "_private.CapitalProofs.0.Wse.CapitalProofs.restorePrefix",
+        "usesFrozenTargets": [],
+        "usesHelpers": [
+          "_private.CapitalProofs.0.Wse.CapitalProofs.removePrefix"
+        ],
+        "usesModel": [],
+        "usesTheorems": []
+      },
+      {
+        "axioms": [],
+        "name": "_private.CapitalProofs.0.Wse.CapitalProofs.signedRoom",
+        "usesFrozenTargets": [],
+        "usesHelpers": [
+          "_private.CapitalProofs.0.Wse.CapitalProofs.belowZero",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.castOrder",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.zeroSub"
+        ],
+        "usesModel": [
+          "Wse.Capital.Limits",
+          "Wse.Capital.ceiling",
+          "Wse.Capital.maximum"
+        ],
+        "usesTheorems": []
+      },
+      {
+        "axioms": [],
+        "name": "_private.CapitalProofs.0.Wse.CapitalProofs.total",
+        "usesFrozenTargets": [],
+        "usesHelpers": [
+          "_private.CapitalProofs.0.Wse.CapitalProofs.belowZero",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.castMin",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.castOrder",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.signedRoom",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.zeroSub"
+        ],
+        "usesModel": [
+          "Wse.Capital.Limits",
+          "Wse.Capital.ceiling",
+          "Wse.Capital.maximum"
+        ],
+        "usesTheorems": []
+      },
+      {
+        "axioms": [],
+        "name": "_private.CapitalProofs.0.Wse.CapitalProofs.zeroSub",
+        "usesFrozenTargets": [],
+        "usesHelpers": [],
+        "usesModel": [],
+        "usesTheorems": []
+      },
+      {
+        "axioms": [],
+        "name": "_private.CapitalProofs.0.Wse.CapitalProofs.zeroTest",
+        "usesFrozenTargets": [],
+        "usesHelpers": [
+          "_private.CapitalProofs.0.Wse.CapitalProofs.belowZero",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.castOrder",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.zeroSub"
+        ],
+        "usesModel": [],
+        "usesTheorems": []
+      }
+    ],
+    "modelDeclarations": 51,
+    "named": [
+      {
+        "axioms": [],
+        "name": "Wse.CapitalProofs.deficitExactly",
+        "usesFrozenTargets": [
+          "Wse.CapitalTargets.deficitExactly"
+        ],
+        "usesHelpers": [
+          "_private.CapitalProofs.0.Wse.CapitalProofs.belowZero",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.castMin",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.castOrder",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.signedRoom",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.total",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.zeroSub",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.zeroTest"
+        ],
+        "usesModel": [
+          "Wse.Capital.Limits",
+          "Wse.Capital.ceiling",
+          "Wse.Capital.maximum"
+        ],
+        "usesTheorems": []
+      },
+      {
+        "axioms": [],
+        "name": "Wse.CapitalProofs.infeasibleExactly",
+        "usesFrozenTargets": [
+          "Wse.CapitalTargets.infeasibleExactly",
+          "Wse.CapitalTargets.requestExactly",
+          "Wse.CapitalTargets.constructiveMaximum"
+        ],
+        "usesHelpers": [
+          "_private.CapitalProofs.0.Wse.CapitalProofs.belowZero",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.both",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.castMin",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.castOrder",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.minimum",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.removePrefix",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.restorePrefix",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.signedRoom",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.total",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.zeroSub"
+        ],
+        "usesModel": [
+          "Wse.Capital.Limits",
+          "Wse.Capital.Fits",
+          "Wse.Capital.ceiling",
+          "Wse.Capital.maximum",
+          "Wse.Capital.splitAt"
+        ],
+        "usesTheorems": [
+          "Wse.CapitalProofs.requestExactly",
+          "Wse.CapitalProofs.constructiveMaximum"
+        ]
+      },
+      {
+        "axioms": [],
+        "name": "Wse.CapitalProofs.requestExactly",
+        "usesFrozenTargets": [
+          "Wse.CapitalTargets.requestExactly"
+        ],
+        "usesHelpers": [
+          "_private.CapitalProofs.0.Wse.CapitalProofs.belowZero",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.castMin",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.castOrder",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.signedRoom",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.total",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.zeroSub"
+        ],
+        "usesModel": [
+          "Wse.Capital.Limits",
+          "Wse.Capital.Fits",
+          "Wse.Capital.ceiling",
+          "Wse.Capital.maximum"
+        ],
+        "usesTheorems": []
+      },
+      {
+        "axioms": [],
+        "name": "Wse.CapitalProofs.constructiveMaximum",
+        "usesFrozenTargets": [
+          "Wse.CapitalTargets.requestExactly",
+          "Wse.CapitalTargets.constructiveMaximum"
+        ],
+        "usesHelpers": [
+          "_private.CapitalProofs.0.Wse.CapitalProofs.belowZero",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.both",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.castMin",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.castOrder",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.minimum",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.removePrefix",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.restorePrefix",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.signedRoom",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.total",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.zeroSub"
+        ],
+        "usesModel": [
+          "Wse.Capital.Limits",
+          "Wse.Capital.Fits",
+          "Wse.Capital.ceiling",
+          "Wse.Capital.maximum",
+          "Wse.Capital.splitAt"
+        ],
+        "usesTheorems": [
+          "Wse.CapitalProofs.requestExactly"
+        ]
+      },
+      {
+        "axioms": [],
+        "name": "Wse.CapitalProofs.sharedRecovery",
+        "usesFrozenTargets": [
+          "Wse.CapitalTargets.deficitExactly",
+          "Wse.CapitalTargets.sharedRecovery"
+        ],
+        "usesHelpers": [
+          "_private.CapitalProofs.0.Wse.CapitalProofs.belowZero",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.both",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.castMin",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.castOrder",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.minimum",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.signedRoom",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.total",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.zeroSub",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.zeroTest"
+        ],
+        "usesModel": [
+          "Wse.Capital.Limits",
+          "Wse.Capital.ceiling",
+          "Wse.Capital.maximum"
+        ],
+        "usesTheorems": [
+          "Wse.CapitalProofs.deficitExactly"
+        ]
+      },
+      {
+        "axioms": [],
+        "name": "Wse.CapitalProofs.residualExactly",
+        "usesFrozenTargets": [
+          "Wse.CapitalTargets.requestExactly",
+          "Wse.CapitalTargets.residualExactly"
+        ],
+        "usesHelpers": [
+          "_private.CapitalProofs.0.Wse.CapitalProofs.belowZero",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.both",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.castMin",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.castOrder",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.remaining",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.removePrefix",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.restorePrefix",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.signedRoom",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.total",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.zeroSub"
+        ],
+        "usesModel": [
+          "Wse.Capital.Limits",
+          "Wse.Capital.Fits",
+          "Wse.Capital.ceiling",
+          "Wse.Capital.maximum",
+          "Wse.Capital.otherAfterWarehouse"
+        ],
+        "usesTheorems": [
+          "Wse.CapitalProofs.requestExactly"
+        ]
+      },
+      {
+        "axioms": [],
+        "name": "Wse.CapitalProofs.residualAbsent",
+        "usesFrozenTargets": [
+          "Wse.CapitalTargets.requestExactly",
+          "Wse.CapitalTargets.residualExactly",
+          "Wse.CapitalTargets.residualAbsent"
+        ],
+        "usesHelpers": [
+          "_private.CapitalProofs.0.Wse.CapitalProofs.belowZero",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.both",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.castMin",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.castOrder",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.remaining",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.removePrefix",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.restorePrefix",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.signedRoom",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.total",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.zeroSub"
+        ],
+        "usesModel": [
+          "Wse.Capital.Limits",
+          "Wse.Capital.Fits",
+          "Wse.Capital.ceiling",
+          "Wse.Capital.maximum",
+          "Wse.Capital.otherAfterWarehouse"
+        ],
+        "usesTheorems": [
+          "Wse.CapitalProofs.requestExactly",
+          "Wse.CapitalProofs.residualExactly"
+        ]
+      },
+      {
+        "axioms": [],
+        "name": "Wse.CapitalProofs.residualMaximum",
+        "usesFrozenTargets": [
+          "Wse.CapitalTargets.requestExactly",
+          "Wse.CapitalTargets.residualExactly",
+          "Wse.CapitalTargets.residualMaximum"
+        ],
+        "usesHelpers": [
+          "_private.CapitalProofs.0.Wse.CapitalProofs.belowZero",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.both",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.castMin",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.castOrder",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.remaining",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.removePrefix",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.restorePrefix",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.signedRoom",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.total",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.zeroSub"
+        ],
+        "usesModel": [
+          "Wse.Capital.Limits",
+          "Wse.Capital.Fits",
+          "Wse.Capital.ceiling",
+          "Wse.Capital.maximum",
+          "Wse.Capital.otherAfterWarehouse"
+        ],
+        "usesTheorems": [
+          "Wse.CapitalProofs.requestExactly",
+          "Wse.CapitalProofs.residualExactly"
+        ]
+      },
+      {
+        "axioms": [],
+        "name": "Wse.CapitalProofs.substitutionBound",
+        "usesFrozenTargets": [
+          "Wse.CapitalTargets.requestExactly",
+          "Wse.CapitalTargets.residualExactly",
+          "Wse.CapitalTargets.residualMaximum",
+          "Wse.CapitalTargets.substitutionBound"
+        ],
+        "usesHelpers": [
+          "_private.CapitalProofs.0.Wse.CapitalProofs.belowZero",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.both",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.castMin",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.castOrder",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.remaining",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.removePrefix",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.restorePrefix",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.signedRoom",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.total",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.zeroSub"
+        ],
+        "usesModel": [
+          "Wse.Capital.Limits",
+          "Wse.Capital.Fits",
+          "Wse.Capital.ceiling",
+          "Wse.Capital.maximum",
+          "Wse.Capital.otherAfterWarehouse"
+        ],
+        "usesTheorems": [
+          "Wse.CapitalProofs.requestExactly",
+          "Wse.CapitalProofs.residualExactly",
+          "Wse.CapitalProofs.residualMaximum"
+        ]
+      },
+      {
+        "axioms": [],
+        "name": "Wse.CapitalProofs.pairedErrors",
+        "usesFrozenTargets": [
+          "Wse.CapitalTargets.pairedErrors"
+        ],
+        "usesHelpers": [
+          "_private.CapitalProofs.0.Wse.CapitalProofs.oneWrong"
+        ],
+        "usesModel": [
+          "Wse.Observation.wrong",
+          "Wse.Observation.errors"
+        ],
+        "usesTheorems": []
+      },
+      {
+        "axioms": [],
+        "name": "Wse.CapitalProofs.triageFloor",
+        "usesFrozenTargets": [
+          "Wse.CapitalTargets.triageFloor"
+        ],
+        "usesHelpers": [
+          "_private.CapitalProofs.0.Wse.CapitalProofs.both",
+          "_private.CapitalProofs.0.Wse.CapitalProofs.minimum"
+        ],
+        "usesModel": [
+          "Wse.Observation.Handoff",
+          "Wse.Observation.penalty"
+        ],
+        "usesTheorems": []
+      }
+    ],
+    "proofDeclarations": 24,
+    "targetDeclarations": 11
+  },
+  "correspondence": {
+    "capital": {
+      "byClass": {
+        "illustrations": {
+          "block": 4,
+          "fixedSplitAvailable": 4,
+          "independent": 2,
+          "infeasibleAtZero": 2,
+          "rows": 7,
+          "shared": 5,
+          "supported": 3,
+          "warehouseInfeasibleOnly": 1
+        },
+        "one_cent": {
+          "block": 2032,
+          "fixedSplitAvailable": 1944,
+          "independent": 729,
+          "rows": 2916,
+          "shared": 2187,
+          "supported": 884,
+          "warehouseInfeasibleOnly": 972
+        },
+        "small": {
+          "block": 80920,
+          "fixedSplitAvailable": 18480,
+          "independent": 14400,
+          "infeasibleAtZero": 26400,
+          "rows": 86400,
+          "shared": 72000,
+          "supported": 5480,
+          "warehouseInfeasibleOnly": 41520
+        },
+        "wire_extremes": {
+          "block": 1976,
+          "fixedSplitAvailable": 656,
+          "independent": 576,
+          "infeasibleAtZero": 1280,
+          "rows": 2304,
+          "shared": 1728,
+          "supported": 328,
+          "warehouseInfeasibleOnly": 368
+        }
+      },
+      "examples": [
+        {
+          "answer": [
+            "supported",
+            3500000,
+            3500000,
+            3500000,
+            1500000,
+            3500000,
+            0
+          ],
+          "row": [
+            2000000,
+            1500000,
+            3500000,
+            4000000,
+            4250000,
+            4250000,
+            4250000
+          ]
+        },
+        {
+          "answer": [
+            "supported",
+            120,
+            120,
+            120,
+            60,
+            65,
+            55
+          ],
+          "row": [
+            60,
+            60,
+            120,
+            120,
+            65,
+            75,
+            null
+          ]
+        },
+        {
+          "answer": [
+            "block",
+            120,
+            100,
+            100,
+            40,
+            65,
+            35
+          ],
+          "row": [
+            60,
+            60,
+            120,
+            120,
+            65,
+            75,
+            100
+          ]
+        },
+        {
+          "answer": [
+            "block",
+            96,
+            100,
+            100,
+            null,
+            65,
+            35
+          ],
+          "row": [
+            66,
+            30,
+            120,
+            120,
+            65,
+            75,
+            100
+          ]
+        },
+        {
+          "answer": [
+            "supported",
+            80,
+            100,
+            100,
+            75,
+            65,
+            35
+          ],
+          "row": [
+            25,
+            55,
+            120,
+            120,
+            65,
+            75,
+            100
+          ]
+        },
+        {
+          "answer": [
+            "block",
+            0,
+            -1,
+            null,
+            null,
+            null,
+            null
+          ],
+          "row": [
+            0,
+            0,
+            -1,
+            120,
+            65,
+            75,
+            100
+          ]
+        },
+        {
+          "answer": [
+            "block",
+            0,
+            -1,
+            null,
+            null,
+            null,
+            null
+          ],
+          "row": [
+            0,
+            0,
+            120,
+            -1,
+            65,
+            75,
+            null
+          ]
+        }
+      ],
+      "rows": 91627
+    },
+    "distinguishablePairErrors": [
+      1,
+      0
+    ],
+    "expectedSha256": "b0f2b968bbb283ac3daa45a9ec86776ff22eeeffde84f0253de0e5d37d30ea83",
+    "inputsSha256": "5c0454d766dd8d37fc71f8a3cad139ca6e6dd30a2aa95bd8b0be90b68e493e61",
+    "observedSha256": {
+      "interpreted": "b0f2b968bbb283ac3daa45a9ec86776ff22eeeffde84f0253de0e5d37d30ea83",
+      "native": "b0f2b968bbb283ac3daa45a9ec86776ff22eeeffde84f0253de0e5d37d30ea83"
+    },
+    "timing": {
+      "actors": [
+        "exporter",
+        "supplier",
+        "distributor",
+        "financier",
+        "regulator",
+        "observer"
+      ],
+      "conditions": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "costPairs": 16,
+      "deadline": "2025-06-08",
+      "finalDay": "2025-06-10",
+      "firstDay": "2025-06-02",
+      "journalSha256": "6373f5776411b615be58bbeb3d6be5529713f7125aed5e80caae1bf0f8f8a655",
+      "orderedViewsSha256": "d27a59b1302a67f2d9c1ae97ef35d8fe15b0e6c0c54cedae4019dc5c195af44b",
+      "pairedPrefixes": 216,
+      "penaltyValues": [
+        0,
+        1,
+        3,
+        100000
+      ],
+      "throughDeadline": 168
+    }
+  },
+  "frozenCommit": "801aa4b176906522952d887d912da9cf562bf809",
+  "hostSpecificSha256": {
+    "binary": "a45823009687e66b13bd9e76ef6ab84075bd230c0c45ed388e65d8a050c16ea6",
+    "modules": {
+      "CapitalModel": "5c6bb4eb845755eeefd2c6d69c14854e18bec43028aa7c179d392c1385bc9331",
+      "CapitalProofs": "b093a05c6699595b72086c63074e5cc594849ad1f65798b3750b7e59204404f0",
+      "CapitalTargets": "5327774387b742c7d27d9d614d8588944b37576b4d2cca3c696db0b2fb02ca45"
+    },
+    "runtimeModule": "ad10d453a3d73ae9462d9b50fd811786dacdeab6c769c4318fbcc34145ccb9ad"
+  },
+  "leanCommit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "refused": {
+    "kernel": {
+      "assumeResult": "audit error: altered proposition Wse.CapitalProofs.triageFloor",
+      "differentTarget": "audit error: altered proposition Wse.CapitalProofs.triageFloor",
+      "falseDefinitionOfError": "audit error: kernel replay failed: (kernel) declaration type mismatch, '_private.CapitalProofs.0.Wse.CapitalProofs.forged' has type\n  Eq (Wse.Observation.wrong Bool.false Bool.false) (Wse.Observation.wrong Bool.false Bool.false)\nbut it is expected to have type\n  Eq (Wse.Observation.wrong Bool.false Bool.false) 1",
+      "falseDefinitionOfTarget": "audit error: kernel replay failed: (kernel) declaration type mismatch, 'Wse.CapitalProofs.triageFloor' has type\n  True\nbut it is expected to have type\n  Wse.CapitalTargets.triageFloor",
+      "gapInHelper": "audit error: transitive axioms at Wse.CapitalProofs.triageFloor: #[sorryAx]",
+      "introducedAxiom": "audit error: declared axiom _private.CapitalProofs.0.Wse.CapitalProofs.hole",
+      "missingTheorem": "audit error: missing theorem Wse.CapitalProofs.triageFloor",
+      "unusedExtensionality": "audit error: transitive axioms at _private.CapitalProofs.0.Wse.CapitalProofs.unused: #[propext]"
+    },
+    "source": {
+      "editedModel": "altered frozen source research/commerce/assurance/CapitalModel.lean",
+      "editedProof": "unreviewed study source research/commerce/assurance/CapitalProofs.lean",
+      "editedProposition": "altered frozen source research/commerce/assurance/CapitalTargets.lean",
+      "relocked": "altered freeze manifest"
+    }
+  },
+  "schema": "commerce-assurance/1",
+  "sources": {
+    "cases/commerce/experiments.json": "9cd663d1b6a3aed90eb93da92aba5d985262ebd093244f664ceb928752a49e35",
+    "lean-toolchain": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
+    "research/commerce/assurance/CapitalAudit.lean": "692502a0b1df8b434adf76ff720723a5dd18c83bb619bcb3f51e91ce77a67a81",
+    "research/commerce/assurance/CapitalModel.lean": "c00687c267fa30fd075dd317e8e45d7a85d3df4590684a8fb0a83b52d0e6524c",
+    "research/commerce/assurance/CapitalProofs.lean": "f25eabffe4ed6b67b0e7374133045bfbec1d0291845fea187ec82f488ff8637e",
+    "research/commerce/assurance/CapitalRuntime.lean": "b492f7f58b82929a71af1d59b2919f2d48dfc51cb1b2760762660b995c50e95a",
+    "research/commerce/assurance/CapitalTargets.lean": "580585f33496f8a70136d92e39c6662e50e9bdf8bc7d8ae8c3069d696c2a9e45",
+    "research/commerce/assurance/frozen.sha256": "557d24d90e94046bf9d4faf9fb3bd26845320c40661d831e84a1bdf3e03aa07c",
+    "research/commerce/assurance/vectors.py": "61e4155b607b80470b097ed74437716b2b53b9693cc4957a234b32c8fab7db21",
+    "research/commerce/assurance/verify.py": "6bd5c612ae63c9acf52691685f3d066d6a83bdf8f3fec5857593828d8f24f762",
+    "research/commerce/experiments/design.md": "0813de6f93c2e7f5c6aa378cfe8d0530ac05a5d409fc468f858f0de7bcf9d2cb",
+    "research/commerce/record/facility.md": "c0870a714678d1306330d9174ab60842ac6d0db26f9da112d8e38706dd4e0f15",
+    "wse/commerce/intervention.py": "0ac8547b8afd23f59b7bf3b311ff2cde1cb0b7b7cdf74b07d6ac26cf6757d7c7",
+    "wse/commerce/ledger.py": "ad8f1f7670c6f621566aaca8de8a7254c047e8a9fe0d29deb3d175fe64f65070",
+    "wse/commerce/scenarios.py": "e76c5544e203fe337b3b4d9a74876c9765f81ca9325e0e780192a6cf64b7d4d1",
+    "wse/commerce/wire.py": "f318b6b22dd448c69ba3ab810c2d9f2e69c76762dd1d103fbc48f1360219644d"
+  }
+}

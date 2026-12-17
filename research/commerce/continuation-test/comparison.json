@@ -1,0 +1,139 @@
+{
+  "disputes": {
+    "already-lapsed": {
+      "exitFirst": 0,
+      "exitReplay": 0,
+      "initial": "hold-proposal",
+      "knownAfterExpiry": [
+        "opal"
+      ],
+      "operatorRoleDisputes": [],
+      "replay": "hold-proposal"
+    },
+    "duplicated-json-key": {
+      "exitFirst": 2,
+      "exitReplay": 2,
+      "initial": null,
+      "knownAfterExpiry": null,
+      "operatorRoleDisputes": null,
+      "replay": null
+    },
+    "multiple-objections": {
+      "exitFirst": 0,
+      "exitReplay": 0,
+      "initial": "hold-proposal",
+      "knownAfterExpiry": [],
+      "operatorRoleDisputes": [],
+      "replay": "hold-proposal"
+    },
+    "self-adverse": {
+      "exitFirst": 0,
+      "exitReplay": 0,
+      "initial": "human-review",
+      "knownAfterExpiry": [],
+      "operatorRoleDisputes": [
+        "reed"
+      ],
+      "replay": "hold-proposal"
+    },
+    "unicode-alias": {
+      "exitFirst": 2,
+      "exitReplay": 2,
+      "initial": null,
+      "knownAfterExpiry": null,
+      "operatorRoleDisputes": null,
+      "replay": null
+    },
+    "unused-entity": {
+      "exitFirst": 0,
+      "exitReplay": 0,
+      "initial": "human-review",
+      "knownAfterExpiry": [],
+      "operatorRoleDisputes": [],
+      "replay": "human-review"
+    }
+  },
+  "first": "8432eef2d2f658fff9cc69181d0983fbff5e2833",
+  "follow_up": {
+    "attachment-operator": {
+      "initial": "hold-proposal",
+      "knownAfterExpiry": [],
+      "operatorRoleDisputes": [],
+      "replay": "hold-proposal"
+    },
+    "attachment-reviewer": {
+      "initial": "human-review",
+      "knownAfterExpiry": [],
+      "operatorRoleDisputes": [
+        "reed"
+      ],
+      "replay": "hold-proposal"
+    },
+    "direct-operator": {
+      "initial": "hold-proposal",
+      "knownAfterExpiry": [],
+      "operatorRoleDisputes": [],
+      "replay": "hold-proposal"
+    },
+    "direct-reviewer": {
+      "initial": "human-review",
+      "knownAfterExpiry": [],
+      "operatorRoleDisputes": [
+        "reed"
+      ],
+      "replay": "hold-proposal"
+    },
+    "preexpired-adverse": {
+      "initial": "hold-proposal",
+      "knownAfterExpiry": [
+        "reed"
+      ],
+      "operatorRoleDisputes": [],
+      "replay": "hold-proposal"
+    },
+    "preexpired-favorable": {
+      "initial": "seek-evidence",
+      "knownAfterExpiry": [
+        "reed"
+      ],
+      "operatorRoleDisputes": [],
+      "replay": "seek-evidence"
+    }
+  },
+  "main_and_probe_route_changes": {
+    "self-adverse": {
+      "initial": "human-review",
+      "knownAfterExpiry": [],
+      "operatorRoleDisputes": [
+        "reed"
+      ],
+      "replay": "hold-proposal"
+    }
+  },
+  "replay": "db77e9629f49f081388e508270a18cb4d80b9896",
+  "restored_rows": {
+    "changed-agreement": {
+      "reed": "mandate-mismatch"
+    },
+    "changed-operator": {
+      "reed": "mandate-mismatch"
+    },
+    "changed-site": {
+      "reed": "mandate-mismatch"
+    },
+    "changed-start": {
+      "reed": "mandate-mismatch"
+    },
+    "changed-user": {
+      "reed": "mandate-mismatch"
+    },
+    "stop-despite-mismatch": {
+      "opal": "mandate-mismatch",
+      "reed": "mandate-mismatch"
+    },
+    "unclosed-mandate": {
+      "opal": "mandate-mismatch",
+      "reed": "mandate-mismatch"
+    }
+  }
+}

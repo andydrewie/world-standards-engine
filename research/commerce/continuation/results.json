@@ -1,0 +1,238 @@
+{
+  "comparison": {
+    "answers": {
+      "confirmed": 6,
+      "exception": 633,
+      "unknown": 90
+    },
+    "complete": 62,
+    "completeWithNoUnpermittedNewLaunch": 46,
+    "coverageContribution": {
+      "attachments": {
+        "confirmed->unknown": 6,
+        "exception->unknown": 48
+      },
+      "closing": {
+        "exception->confirmed": 3,
+        "exception->unknown": 45
+      },
+      "launchAccess": {},
+      "launches": {
+        "confirmed->unknown": 6,
+        "exception->unknown": 48
+      },
+      "opening": {
+        "confirmed->unknown": 6,
+        "exception->unknown": 48
+      },
+      "other": {
+        "confirmed->unknown": 6,
+        "exception->unknown": 48
+      }
+    },
+    "heuristics": {
+      "allAdmissionsClosedAndQuietOpening": {
+        "outside": 0,
+        "selected": 2
+      },
+      "alsoNoNewLaunch": {
+        "outside": 14,
+        "selected": 15
+      },
+      "launchPermissionRemoved": {
+        "outside": 14,
+        "selected": 15
+      },
+      "noFreshLaunchAndQuietEndpoints": {
+        "outside": 6,
+        "selected": 8
+      },
+      "samePlusNoLaunchPermission": {
+        "outside": 3,
+        "selected": 4
+      }
+    },
+    "removalOnly": {
+      "confirmed": 2,
+      "conflict": 1,
+      "exception": 210,
+      "unknown": 30
+    },
+    "reports": 729,
+    "states": {
+      "confirmed": 6,
+      "conflict": 3,
+      "exception": 630,
+      "unknown": 90
+    }
+  },
+  "disclosures": {
+    "daily": {
+      "determinedDayBits": 2048,
+      "distinctReplies": 256,
+      "identifiedHistories": 256,
+      "overallBits": 2048
+    },
+    "one": {
+      "determinedDayBits": 8,
+      "distinctReplies": 2,
+      "identifiedHistories": 1,
+      "overallBits": 2048
+    },
+    "repeatSame": {
+      "determinedDayBits": 8,
+      "distinctReplies": 2,
+      "identifiedHistories": 1,
+      "overallBits": 2048
+    },
+    "rollingFour": {
+      "determinedDayBits": 288,
+      "distinctReplies": 16,
+      "identifiedHistories": 4,
+      "overallBits": 2048
+    },
+    "twoHalves": {
+      "determinedDayBits": 128,
+      "distinctReplies": 4,
+      "identifiedHistories": 1,
+      "overallBits": 2048
+    }
+  },
+  "lean": {
+    "generatedExclusions": [
+      "Pool.served._unsafe_rec",
+      "Pool.Statement.mk.injEq"
+    ],
+    "invalidRuntime": 7,
+    "nativeMatchesInterpreter": 729,
+    "replayedModel": 133,
+    "replayedProofs": 50,
+    "substitution": "rejected",
+    "targets": [
+      {
+        "axioms": [
+          "propext"
+        ],
+        "name": "occurrence"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "name": "confirms"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "name": "adverse"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "name": "residual"
+      },
+      {
+        "axioms": [],
+        "name": "decoupled"
+      },
+      {
+        "axioms": [],
+        "name": "between"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "name": "continuation"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "name": "incompatible"
+      }
+    ]
+  },
+  "workbench": {
+    "attached": {
+      "handoff": "hold-proposal",
+      "rights": "supported",
+      "service": "block",
+      "sha256": "a90fa27c87aa3b5c4e3b3e15f7a8df9c8440d1da6fc76c1bf18f6a6d4c859d3c"
+    },
+    "cleared": {
+      "handoff": "human-review",
+      "rights": "supported",
+      "service": "supported",
+      "sha256": "56ff50bc73147335baabbccf162e5da7c245247558079744f0848c10904c2193"
+    },
+    "continuing": {
+      "handoff": "hold-proposal",
+      "rights": "supported",
+      "service": "block",
+      "sha256": "506979a14e480402a875f26c793ca28260590a85530e5fa3cce6da9035672de2"
+    },
+    "delayed": {
+      "handoff": "seek-evidence",
+      "rights": "supported",
+      "service": "open",
+      "sha256": "7ab337fb639e7eeff6226c4a7e89e2eaeaec87b73d8336627b241e15854e30d9"
+    },
+    "last": {
+      "handoff": "hold-proposal",
+      "rights": "supported",
+      "service": "block",
+      "sha256": "501357fa8c1dcec37abf0cbd465445a1f228c29883817a830299b6adb8d16a33"
+    },
+    "limited": {
+      "handoff": "seek-evidence",
+      "rights": "supported",
+      "service": "open",
+      "sha256": "7ab337fb639e7eeff6226c4a7e89e2eaeaec87b73d8336627b241e15854e30d9"
+    },
+    "missing": {
+      "handoff": "seek-evidence",
+      "rights": "supported",
+      "service": "open",
+      "sha256": "77926aa3b385ba0acb1bef39867afc8a0016e4d33576132471afcd1f307b2b10"
+    },
+    "objection": {
+      "handoff": "hold-proposal",
+      "rights": "supported",
+      "service": "conflict",
+      "sha256": "93f1538bc582fad963eaa6084308a8c681c428e6ff238cf3dcf3ddf976a77044"
+    },
+    "origin": {
+      "handoff": "seek-evidence",
+      "rights": "supported",
+      "service": "open",
+      "sha256": "b48db057ee7c744e7a03400a7e4ed3fb6e1fd2ca89a776d2f4277483dd369d4e"
+    },
+    "permission-only": {
+      "handoff": "human-review",
+      "rights": "supported",
+      "service": "supported",
+      "sha256": "e99425f1ac697f8034622ce6b547e971794254a028fd59cd1c96b12063d99eb6"
+    },
+    "quiet": {
+      "handoff": "seek-evidence",
+      "rights": "supported",
+      "service": "open",
+      "sha256": "1075c21839e06b1142d8b15b5f60a559925b562a8f6851e7b0b6361aa5de323b"
+    },
+    "separate": {
+      "handoff": "hold-proposal",
+      "rights": "block",
+      "service": "supported",
+      "sha256": "2159e230f44bec4273286f7d88be5202faf568e51cf17b32a1068d61260dc74f"
+    },
+    "withdrawn": {
+      "handoff": "seek-evidence",
+      "rights": "supported",
+      "service": "open",
+      "sha256": "4a2b84475aa8c20ecc0b9ef9ff1c5db45bc04a147953f0c0295c0414943e518a"
+    }
+  }
+}

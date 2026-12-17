@@ -69,6 +69,25 @@ class RoleReview(TestCase):
                 y["fields"][2][code]=""
                 self.read(y)
 
+    def test_party_ids_and_unresolved_existing_instruction(self):
+        for when in ("2026-12-01", "2026-12-31"):
+            x=role_examples.fixture("order")
+            x["fields"][0].update(known=when, party="missing")
+            with self.assertRaisesRegex(ValueError,"unregistered party"):
+                self.read(x)
+        # A stop under an exact current record binding is a docket control.
+        # Wrong-scope fields cannot clear or establish liability on this order.
+        x=role_examples.fixture("alert")
+        field=next(r for r in x["fields"] if r["field"]=="work.processor")
+        field["scope"]=wire.sha({"unknown":"different revision"})
+        for r in x["reviews"]:
+            if r["target"]==field["id"]:
+                r["binding"]=wire.sha(field)
+        s=self.read(x)["slots"]["work.processor"]
+        self.assertEqual(s["handoff"],"hold-proposal")
+        self.assertEqual(s["blocking"][0]["code"],"internal-stop")
+        self.assertEqual(s["open"][0]["code"],"proposal-mismatch")
+
     def test_same_party_conflicting_places(self):
         x=role_examples.fixture("order")
         row={**x["fields"][0],"site":"S2","id":"additional"}

@@ -54,6 +54,7 @@ def _read(case):
     need(case["version"] == VERSION, "unsupported role register")
     base = case["merchant"]
     need(type(base) is dict and base.get("action")=="export", "expected one export file")
+    entities = unique(base.get("entities"),"merchant entity",128)
     members = unique(case["fields"],"source field",100)
     opinions = unique(case["reviews"],"professional check",200)
     for row in members.values():
@@ -63,7 +64,9 @@ def _read(case):
         token(row["site"], "site")
         _stamp(row,"scope")
         if row["party"] is not None:
-            token(row["party"],"party")
+            # Validate local references before projecting cutoff dates.
+            # The unknown-party representation is a pair of explicit nulls.
+            need(token(row["party"],"party") in entities, "unregistered party reference")
             _stamp(row,"identity")
         else:
             need(row["identity"] is None,"identity without party")

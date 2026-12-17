@@ -46,7 +46,33 @@ class HolderReview(unittest.TestCase):
             self.assertFalse(seen["comparisons"])
             self.assertFalse(any(seen["permissions"].values()))
         f = revised("export","new-use","cloud")
-        self.assertEqual(h.assess(f,pins(f))["handoff"],"human-review")
+        cloud = h.assess(f,pins(f))
+        # The account review leaves a separate license restriction.
+        self.assertEqual(cloud["handoff"],"hold-proposal")
+        self.assertIn("ear.cloud",cloud["current"]["blocking"])
+        payee = revised("advance","payee","payee-mandate","payee-verified")
+        self.assertEqual(h.assess(payee,pins(payee))["handoff"],"human-review")
+
+    def test_expiry_discovered_after_the_supporting_file(self):
+        from wse.commerce.examples import document
+        f = revised("export","expired","export")
+        rev = h.assess(f,pins(f))
+        self.assertEqual(rev["handoff"], "seek-evidence")
+        self.assertIn("license",rev["openHistory"])
+        # Use separate dates for new factual support. Use the prior day for
+        # the first two orders so all trading dates are inside the profile.
+        for packet in f["packets"][:2]:
+            packet["asOf"]=packet["actionDate"]="2026-12-14"
+            if packet["proposal"]["revision"] == 2:
+                packet["regulatory"]["licenseThrough"]="2026-12-13"
+            document(packet,issue=packet["asOf"])
+        for e in f["packets"][1]["evidence"]:
+            if e["link"]=="license":
+                e["validThrough"]="2026-12-13"
+        document(f["packets"][2], issue="2026-12-15")
+        now = h.assess(f,pins(f))
+        self.assertEqual(now["handoff"],"human-review")
+        self.assertFalse(now["unresolvedHistory"])
 
     def test_ordered_external_register(self):
         a = h.fixture("gap")

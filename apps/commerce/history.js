@@ -176,14 +176,17 @@ function geography(x){
    ${note(tr("Accounting figures alone cannot establish a shipment, an end user, diversion or the amount of loss a business could avoid.","無法單憑財報數字認定出貨、使用者、轉移或企業可避免的損失。"))}</div>`;
 }
 async function historyPage(){
- const x=await api("history",dayArgs());
  const current=state.histTab;
+ const chooser=tabs("histTab",[["review",tr("Priorities","優先事項")],["sources",tr("Timeline","時間軸")],
+ ["network",tr("Ecosystem","供應網路")],["roles",tr("Eight gaps","八項缺口")],["numbers",tr("Financial bridge","財務調節")],
+ ["time",tr("Timing","時區與期限")],["inspection",tr("Public inspection","公開檢閱")]]);
+ if(current==="inspection")return chooser+await inspectionPage();
+ const x=await api("history",dayArgs());
  const body= current==="network"?await graphScreen():
    current==="sources"?eventFeed(x):current==="roles"?roleGaps(x):current==="numbers"?geography(x):current==="time"?clockCards(x):profile(x);
  return head(tr("Historical replay · Public sources","歷史回放｜公開資料"),tr("What did this desk know?","這個角色當時能知道什麼？"),
  tr("Choose a date and a role. See which questions the evidence could support at that time. Actual internal decisions are unknown.","選擇日期及角色，查看當時的證據足以提出哪些問題。無法得知實際內部決策。"))+
- dateBar()+tabs("histTab",[["review",tr("Priorities","優先事項")],["sources",tr("Timeline","時間軸")],
- ["network",tr("Ecosystem","供應網路")],["roles",tr("Eight gaps","八項缺口")],["numbers",tr("Financial bridge","財務調節")],["time",tr("Timing","時區與期限")]])+
+ dateBar()+chooser+
  body+`<div class="leading">${jsonBox(tr("Full dated assessment","完整時點評估"),x)}<div class="tools">${download("history-"+x.asOf,x)}
  ${go(tr("Test a fictional order","檢驗虛構訂單"),"trial")}</div></div>`;
 }

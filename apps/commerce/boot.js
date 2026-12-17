@@ -43,8 +43,10 @@ function navigate(name){
    state.section="review";state.fileType="principal";
  }else if(name==="fields"){
    selectValue("role","address");state.section="review";state.fileType="fields";
- }else if(["lease","draw"].includes(name)){
+ }else if(["lease","draw","wire"].includes(name)){
    state.section="finance";state.financeType=name;
+ }else if(name==="inspection"){
+   state.section="history";state.histTab="inspection";
  }else if(name==="companies"){
    selectValue("day",catalog.last);state.section="history";state.histTab="network";state.graphMode="edges";
  }else if(name==="opening"||name==="sources"){
@@ -330,7 +332,9 @@ document.addEventListener("submit",async evt=>{
 });
 function address(){
  const tab=location.hash.slice(1);
- if(tab==="companies"){
+ if(tab==="inspection"){
+   state.section="history";state.histTab="inspection";
+ }else if(tab==="companies"){
    selectValue("day",catalog.last);state.section="history";state.histTab="network";state.graphMode="edges";
  }else if(tab==="names"){
    selectValue("day",catalog.last);state.section="history";state.histTab="network";state.graphMode="lists";
@@ -340,7 +344,7 @@ function address(){
    state.section="review";state.fileType="principal";
  }else if(tab==="fields"){
    state.section="review";state.fileType="fields";
- }else if(["lease","draw"].includes(tab)){
+ }else if(["lease","draw","wire"].includes(tab)){
    state.section="finance";state.financeType=tab;
  }else if(art.plates.includes(tab)){
    state.section="atlas";state.art=tab;

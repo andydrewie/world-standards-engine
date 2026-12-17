@@ -84,6 +84,7 @@ async function drawPage(){
  ${dl([[tr("90% of supported costs","有佐證金額的 90%"),money(x.original.supportedMinor)]])}
  ${x.reconsidered.length||b.changed.length?paragraph((b.handoffChanged?tr("Later evidence changed the decision. Keep the first finding.","事後取得的證據改變了判斷。請保留原結論。"):tr("Later evidence changed the basis. The handoff is the same.","事後取得的證據改變了判斷依據，處理方式不變。"))):""}</div>
  ${note(local(x.limits),true)}
+ ${go(tr("Revisit the hour before funding","回到匯款前一小時"),"wire")}
  <div class="paper flow"><h3>${tr("Check the agreement","查閱合約")}</h3>
  <p>${sourceLink(x.profile.url,tr("CoreWeave · filed March 31, 2026","CoreWeave｜2026 年 3 月 31 日申報"))}</p>
  ${paragraph(tr("See DC Funding Conditions and sections 2.03, 4.02, 5.22 and 5.29. Public terms and fictional evidence. Verify withheld terms with counsel.",

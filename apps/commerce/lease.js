@@ -3,8 +3,9 @@
 async function financing(){
  const top=tabs("financeType",[["linked",tr("Linked requests","關聯申請")],
                                ["draw",tr("GPU financing","GPU 融資")],
+                               ["wire",tr("Before the wire","匯款時點")],
                                ["lease",tr("Core Scientific · lease timing","Core Scientific｜租約時點")]]);
- return top+(state.financeType==="lease"?await lease():state.financeType==="draw"?await drawPage():await linkedFinancing());
+ return top+(state.financeType==="wire"?await wirePage():state.financeType==="lease"?await lease():state.financeType==="draw"?await drawPage():await linkedFinancing());
 }
 function leaseSource(row){
  return `<div class="record"><strong>${sourceLink(row.url,row.locator)}</strong>

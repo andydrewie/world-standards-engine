@@ -1,0 +1,47 @@
+{
+  "asOf": "2026-12-17",
+  "measure": "Listed entries and nominal schedule values in USD cents. Entries include exports, transfers, loans or attempts as applicable. No loss or prevention measure.",
+  "interval": "start inclusive, stop exclusive. For each source sum the disjoint bands only. Never add a total to a subset or combine different proceedings.",
+  "tables": {
+    "order-sgt": {
+      "id": "E2836",
+      "pages": [42, 72],
+      "scope": "All 429 entries, any January date in one band because the supplier notification was on or about 27 January 2021. The HDD unit count is independent of the entry count.",
+      "locator": "Order ¶¶18,27–28",
+      "bands": [
+        {"key":"earlier", "start":"2020-01-01", "stop":"2021-01-01", "rows":108, "units":1527539, "cents":21814547480},
+        {"key":"noticeMonth", "start":"2021-01-01", "stop":"2021-02-01", "rows":23, "units":352135, "cents":4803621900},
+        {"key":"later", "start":"2021-02-01", "stop":"2021-10-01", "rows":298, "units":5540822, "cents":83855051155}
+      ],
+      "total":{"rows":429, "units":7420496, "cents":110473220535}
+    },
+    "order-gfs": {
+      "id": "E2972",
+      "pages": [19, 20],
+      "scope": "74 entries on the first customer's route. Separate evidence for the second customer provides a reference day only. No license on the second route is attributed to the first.",
+      "locator": "Incorporated charging letter ¶¶8–10 and Order pp3–4",
+      "bands": [
+        {"key":"earlier", "start":"2021-01-01", "stop":"2021-08-30", "rows":13, "cents":235012040},
+        {"key":"otherLicenseDay", "start":"2021-08-30", "stop":"2021-08-31", "rows":0, "cents":0},
+        {"key":"later", "start":"2021-08-31", "stop":"2022-11-01", "rows":61, "cents":1475155862}
+      ],
+      "total":{"rows":74, "cents":1710167902}
+    },
+    "order-cdn": {
+      "id": "E2996",
+      "pages": [55, 59],
+      "scope": "Only entries 1–56. April discussion date unspecified. Includes loans. Out of scope 57–61 are a different charge group. Entry 33 is explicitly attempted, counted separately.",
+      "locator": "Order ¶¶2,27–28, table #33",
+      "bands": [
+        {"key":"earlier", "start":"2015-01-01", "stop":"2020-04-01", "rows":36, "cents":2936687527},
+        {"key":"discussionMonth", "start":"2020-04-01", "stop":"2020-05-01", "rows":1, "cents":700000},
+        {"key":"later", "start":"2020-05-01", "stop":"2020-10-01", "rows":19, "cents":1593144214}
+      ],
+      "total":{"rows":56, "cents":4530531741},
+      "laterPartition":{
+        "attempt":{"rows":1, "cents":30000000},
+        "other":{"rows":18, "cents":1563144214}
+      }
+    }
+  }
+}

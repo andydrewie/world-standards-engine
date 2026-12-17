@@ -110,11 +110,13 @@ These are investigative requests. A duplicate invoice supplied by two intermedia
 
 NVIDIA’s first two FY2026 reports used the customer’s billing location. The Q3 filing changed the basis to customer headquarters and recast prior information. Subsequent Q1 and Q2 comparative columns allow the **same period** to be compared under both presentations. China here includes Hong Kong. Amounts are millions of U.S. dollars. [Q126] [Q226] [Q326] [Q127] [Q227]
 
-| FY2026 period | Original billing | Later headquarters | Change in attribution | Worldwide in both | Comparison available by |
+| FY2026 period | Original billing | Later headquarters | Change in attribution | Worldwide in both | Direct comparative column |
 | --- | ---: | ---: | ---: | ---: | --- |
 | Q1 | 5,522 | 9,659 | +4,137 | 44,062 | 20 May 2026 |
 | Q2 | 2,769 | 3,985 | +1,216 | 46,743 | 26 August 2026 |
 | First half | 8,291 | 13,644 | **+5,353** | **90,805** | 26 August 2026 |
+
+**Could a careful analyst see this sooner?** Yes. On 19 November 2025 the Q3 filing [Q326] let the analyst subtract Q3 from nine months. For China and Hong Kong, 16,617 − 2,973 = 13,644. Worldwide, 147,811 − 57,006 = 90,805. On 20 May 2026 [Q127] the new Q1 comparative made Q2 derivable as 13,644 − 9,659 = 3,985. The 26 August comparative [Q227] confirms both earlier inferences. The original replay below dates the directly printed figures. The [historical desk](../../../wse/commerce/history.py) also dates the earlier arithmetic. All use rounded filed amounts.
 
 The columns reconcile independently. For example, 4,137 + 1,216 = 5,353 and 44,062 + 46,743 = 90,805. The first-half row repeats the two quarters. The comparison measures a change of attribution. It gives no evidence that these amounts crossed a border or that any conduct was unlawful.
 

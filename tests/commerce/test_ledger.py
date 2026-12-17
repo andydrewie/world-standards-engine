@@ -100,3 +100,17 @@ class JournalTest(TestCase):
         self.assertEqual(F(r["expectedChangeAtOnePctMinor"]),40000-3168-23000)
         for edit in (dict(access_bps=0),dict(preserved_bps=10000),dict(downside=0)):
             self.assertFalse(economics(**{**base,**edit})["canBePositive"])
+
+    def test_no_same_day_inference_or_backdated_effective_review(self):
+        for issued, basis, expected in (("2025-04-10","2025-04-08",True),
+                                        ("2025-04-09","2025-04-09",True),
+                                        ("2025-04-10","2025-04-10",False)):
+            x=scenarios.synthetic("instruction")
+            for e in x["entries"]:
+                if e["key"] in ("permission", "restriction"):
+                    e.update(issued=issued,effective=basis)
+                    for g in e["grants"]:
+                        g.update(arrived="2025-04-11",available="2025-04-11")
+            r=ledger.run(x,sha(x),"2025-04-11","exporter","A")
+            self.assertEqual(r["report"]["open"], ["permission","restriction"] if expected else [])
+            self.assertEqual(r["report"]["handoff"], "seek-evidence" if expected else "human-review")

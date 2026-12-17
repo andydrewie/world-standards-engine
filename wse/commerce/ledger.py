@@ -133,7 +133,11 @@ def project(book, trusted, as_of, actor, condition):
     rights = []
     for k in sorted(ledger):
         e, g = ledger[k]
-        stale = bool(refresh and e["issued"] < refresh and e["key"] in ("permission", "restriction")
+        # A later receipt is not a later review. For a favorable scoped opinion
+        # the effective day is the day of the actual assessment on this basis.
+        # A date alone cannot order two events within the same day.
+        stale = bool(refresh and min(e["issued"], e["effective"]) <= refresh
+                     and e["key"] in ("permission", "restriction")
                      and e["value"] in ("granted", "clear"))
         if not stale:
             packet["events"].append(_record(e, g, arrivals[k][0], packet["revision"]))

@@ -1,0 +1,442 @@
+{
+  "audit": {
+    "generatedEquationTheorems": [
+      "Line.finish.eq_1",
+      "Line.finish.eq_2",
+      "Line.seen.eq_1",
+      "Line.seen.eq_2",
+      "Line.serial.eq_1",
+      "Line.serial.eq_2"
+    ],
+    "generatedModelExclusions": [
+      "Line.load._unsafe_rec",
+      "Line.Fresh._unsafe_rec",
+      "Line.finish._unsafe_rec",
+      "Line.seen._unsafe_rec",
+      "Line.tight._unsafe_rec",
+      "Line.serial._unsafe_rec",
+      "Line.Amount.mk.injEq",
+      "Line.Caps.mk.injEq",
+      "Line.Flow.mk.injEq",
+      "Line.Change.mk.injEq",
+      "Line.Posting.mk.injEq"
+    ],
+    "generatedSplitters": 2,
+    "modelReplayed": 140,
+    "privateHelpers": 35,
+    "proofDeclarations": 55,
+    "targetDeclarations": 12,
+    "targets": [
+      "jointBound",
+      "residualExact",
+      "edge",
+      "replace",
+      "release",
+      "noRestoration",
+      "conservation",
+      "closed",
+      "batchExactly",
+      "once",
+      "staleSnapshots",
+      "actualFork"
+    ],
+    "transitiveAxioms": []
+  },
+  "capturedProduction": {
+    "wse/commerce/allocations.py": "0abca7e44dbc32d8d3c910409163ba8cb2d7019ff8a5f0399180347e19a95a30",
+    "wse/commerce/balance.py": "4756936be92084742453d3116da2316cbb31a59735b712d382481441dd9a710f",
+    "wse/commerce/kernel.py": "336628d6146ebf9f1e18c867a2b1811dc14cfcab1e58d1b6ea74e98f0a6719ff",
+    "wse/commerce/wire.py": "f318b6b22dd448c69ba3ab810c2d9f2e69c76762dd1d103fbc48f1360219644d"
+  },
+  "freeze": "bca27d1923fb95b2905502a86ba4c651b38c65cd5fad6932d5488359c5c382d3",
+  "lean": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "localSources": {
+    "LineAudit.lean": "eed969ae8102f507f8068f7c3879185d7ef89872ec30222dfe2a50d33d7bb785",
+    "LineProofs.lean": "35f82c3e0f2253c3278532ac0c6c07cec06372900add15a1d07a87232cb2b4fe",
+    "LineRuntime.lean": "8d2ef65d7a9786cc7234bdfda1cd8d0aac7a97c1998ecd3ca536b03350fa7ca5",
+    "comparison.py": "732ceefe7b0f16dba2bbb10fac5fc1c4282aa3b105a7c2b818317926361b3a17",
+    "vectors.py": "d7a678eaf67e8d99cf7d94332c1e73c9c31043b50bbe035b698c1f45000df2bc"
+  },
+  "test": {
+    "batchOnly": {
+      "alone": [
+        "human-review",
+        "human-review"
+      ],
+      "converted": [
+        "hold-proposal",
+        "hold-proposal"
+      ],
+      "denied": [
+        "human-review",
+        "hold-proposal"
+      ],
+      "new-user": [
+        "human-review",
+        "hold-proposal"
+      ],
+      "overlap": [
+        "human-review",
+        "hold-proposal"
+      ],
+      "quantity": [
+        "hold-proposal",
+        "hold-proposal"
+      ],
+      "released": [
+        "human-review",
+        "human-review"
+      ],
+      "restricted": [
+        "human-review",
+        "seek-evidence"
+      ],
+      "returned": [
+        "hold-proposal",
+        "hold-proposal"
+      ],
+      "second-limit": [
+        "hold-proposal",
+        "hold-proposal"
+      ],
+      "shared": [
+        "hold-proposal",
+        "hold-proposal"
+      ],
+      "stale": [
+        "seek-evidence",
+        "seek-evidence"
+      ],
+      "unconfirmed": [
+        "seek-evidence",
+        "seek-evidence"
+      ],
+      "unverified-value": [
+        "human-review",
+        "seek-evidence"
+      ],
+      "value": [
+        "hold-proposal",
+        "hold-proposal"
+      ]
+    },
+    "boundaryOnly": {
+      "beforeGrant": [
+        "hold-proposal",
+        [
+          "shipment-outside-term.E1"
+        ],
+        []
+      ],
+      "conflict": [
+        "hold-proposal",
+        [
+          "conflict.E1"
+        ],
+        []
+      ],
+      "copied": [
+        "seek-evidence",
+        [],
+        [
+          "verify.E1"
+        ]
+      ],
+      "duplicate-id": [
+        "rejected"
+      ],
+      "empty-batch": [
+        "rejected"
+      ],
+      "empty-limits": [
+        "rejected"
+      ],
+      "equality": [
+        "human-review",
+        [],
+        []
+      ],
+      "futureNotRead": [
+        "human-review",
+        [],
+        []
+      ],
+      "incomplete": [
+        "seek-evidence",
+        [],
+        [
+          "incomplete-register"
+        ]
+      ],
+      "invalid-0": [
+        "rejected"
+      ],
+      "invalid-1000000000001": [
+        "rejected"
+      ],
+      "invalid-True": [
+        "rejected"
+      ],
+      "newlyKnown": [
+        "hold-proposal",
+        [
+          "limit.C0.units",
+          "limit.C0.cents"
+        ],
+        []
+      ],
+      "prebooked": [
+        "human-review",
+        [],
+        []
+      ],
+      "repeated-demand": [
+        "rejected"
+      ],
+      "stale": [
+        "seek-evidence",
+        [],
+        [
+          "stale-register"
+        ]
+      ],
+      "stalePlusBreach": [
+        "hold-proposal",
+        [
+          "limit.C0.units"
+        ],
+        [
+          "stale-register"
+        ]
+      ],
+      "unseen-predecessor": [
+        "seek-evidence",
+        [],
+        [
+          "verify.E1",
+          "reconcile.E2"
+        ]
+      ],
+      "withheld": [
+        "seek-evidence",
+        [],
+        [
+          "verify.E1"
+        ]
+      ]
+    },
+    "distinctModelRows": 1497,
+    "distinctSchedules": 1498,
+    "examples": {
+      "cutoff": [
+        {
+          "blocking": [
+            "limit.C0.units",
+            "limit.C0.cents"
+          ],
+          "inputSha256": "b614c4951561337f6f3c0aaafb1e915ab70c7bd94570e9c340c6976c9ee01919",
+          "known": "2026-12-15",
+          "output": "2.4|1.2|2.4|0.0|0|-|0|1.2.4.0.0.0.0.0.0",
+          "route": "hold-proposal",
+          "vector": "2.4|1.r.2.4|2.1.2"
+        },
+        {
+          "blocking": [],
+          "inputSha256": "15f5ba9f3aeebc43d070e766975bf1ffe7a6de853aa2007e8da1f351846b43a6",
+          "known": "2026-12-16",
+          "output": "0.0|1.2|2.4|2.4|1|1.2|1|1.0.0.0.0.0.0.2.4",
+          "route": "human-review",
+          "vector": "2.4|1.r.2.4.c.2.4|2.1.2"
+        },
+        {
+          "blocking": [],
+          "inputSha256": "e7fa3df6952834286eebbeee06cbd79effeb2fd1d042d2f8bb2cfca020d03e1d",
+          "known": "2026-12-15",
+          "output": "0.0|1.2|2.4|2.4|1|1.2|1|",
+          "route": "human-review",
+          "vector": "2.4|-|1.1.2"
+        },
+        {
+          "blocking": [
+            "limit.C0.units",
+            "limit.C0.cents"
+          ],
+          "inputSha256": "0dbb63bd2ebb450dcde9309e02da6fd2620d96670511a0c73d30d02473ed28f2",
+          "known": "2026-12-16",
+          "output": "2.4|1.2|2.4|0.0|0|-|0|1.0.0.2.4.0.0.0.0",
+          "route": "hold-proposal",
+          "vector": "2.4|1.s.2.4|2.1.2"
+        },
+        {
+          "blocking": [
+            "limit.C0.units",
+            "limit.C0.cents"
+          ],
+          "inputSha256": "421c8b2e1cc49841ef9b7856c101dfc7141eff5905cf364315e063a421e71903",
+          "known": "2026-12-15",
+          "output": "2.4|1.2|2.4|0.0|0|-|0|1.0.0.2.4.0.0.0.0",
+          "route": "hold-proposal",
+          "vector": "2.4|1.s.2.4|2.1.2"
+        },
+        {
+          "blocking": [
+            "limit.C0.units",
+            "limit.C0.cents"
+          ],
+          "inputSha256": "642009b9d9d90853af56f0905248ed6e94c2b8e9435fbb0e5b57d203e4c6b4b0",
+          "known": "2026-12-16",
+          "output": "2.4|1.2|2.4|0.0|0|-|0|1.0.0.2.4.1.2.0.0",
+          "route": "hold-proposal",
+          "vector": "2.4|1.s.2.4.b.1.2|2.1.2"
+        }
+      ],
+      "fork": [
+        {
+          "blocking": [],
+          "inputSha256": "3d5245f7f47ae5ad2b27a62a8e8bc6f91cb34fc687350c596dd014cb0b0adba1",
+          "known": "2026-12-15",
+          "output": "1.3|4.8|5.11|4.8|1|5.11|1|1.0.0.1.3.0.0.0.0",
+          "route": "human-review",
+          "vector": "5.11|1.s.1.3|2.4.8"
+        },
+        {
+          "blocking": [],
+          "inputSha256": "253b2ab152e6757f6d2bc8420a13d20f911a34de33f535026acd2524ca1bf365",
+          "known": "2026-12-15",
+          "output": "1.3|1.2|5.11|4.8|1|2.5|1|1.0.0.1.3.0.0.0.0",
+          "route": "human-review",
+          "vector": "5.11|1.s.1.3|2.1.2"
+        },
+        {
+          "blocking": [
+            "limit.C0.units",
+            "limit.C0.cents"
+          ],
+          "inputSha256": "522faccac08e84c6777f8cc0a53a39f1dbf09ed743844141224aff46140c3c56",
+          "known": "2026-12-15",
+          "output": "1.3|5.10|5.11|4.8|0|-|11|1.0.0.1.3.0.0.0.0",
+          "route": "hold-proposal",
+          "vector": "5.11|1.s.1.3|2.4.8,3.1.2"
+        },
+        {
+          "blocking": [
+            "limit.C0.units",
+            "limit.C0.cents"
+          ],
+          "inputSha256": "2679c9a7e71fc41e9d109a607082eb5d5d94e3666696d1db4e059dbcb9b32268",
+          "known": "2026-12-15",
+          "output": "5.11|1.2|5.11|0.0|0|-|0|1.0.0.1.3.0.0.0.0,2.4.8.0.0.0.0.0.0",
+          "route": "hold-proposal",
+          "vector": "5.11|1.s.1.3,2.r.4.8|3.1.2"
+        },
+        {
+          "blocking": [
+            "limit.C0.units",
+            "limit.C0.cents"
+          ],
+          "inputSha256": "cf6233f88e6ae1a606307a699a01633a3e78e810100c4118ec482a887b309491",
+          "known": "2026-12-15",
+          "output": "2.5|4.8|5.11|3.6|0|-|0|1.0.0.1.3.0.0.0.0,2.1.2.0.0.0.0.0.0",
+          "route": "hold-proposal",
+          "vector": "5.11|1.s.1.3,2.r.1.2|3.4.8"
+        }
+      ],
+      "sameDay": [
+        {
+          "blocking": [],
+          "inputSha256": "e50a3a4838bf45cd1d5aad321391ecaa0a5648b0b5c4780a6125b1e22f0dd85d",
+          "known": "2026-12-15",
+          "output": "1.2|1.2|2.4|1.2|1|2.4|1|1.0.0.1.2.0.0.1.2",
+          "route": "human-review",
+          "vector": "2.4|1.r.2.4.s.1.2.c.1.2|2.1.2"
+        },
+        {
+          "blocking": [
+            "reconcile.E2",
+            "limit.C0.units",
+            "limit.C0.cents"
+          ],
+          "inputSha256": "5590ef76ba71051cb9c6f3cbfd7a23dbab97d0cafe9f85fc9416e18b2028b74a",
+          "known": "2026-12-15",
+          "output": "invalid",
+          "route": "hold-proposal",
+          "vector": "2.4|1.r.2.4.c.1.2.s.1.2|2.1.2"
+        }
+      ]
+    },
+    "modelInputSha256": "12658f0cfed666ff9014aaf96a8958201069f3b95ecd6b4ff1f5ca7aec963dad",
+    "modelOutputSha256": "e057234dc3d97b0d2b1e9c863263eb9dfb90ae57f6e85bc321aaab461f8b9e70",
+    "overlappingCounts": {
+      "differentBindingLimits": 696,
+      "priorDeficit": 68,
+      "priorIdReuse": 37,
+      "separateReadsMissJointBreach": 358,
+      "tiedCeiling": 181
+    },
+    "receiptOnly": {
+      "changed-register": "holder receipt mismatch",
+      "not-a-cutoff-snapshot": "submit the authorized cutoff snapshot only"
+    },
+    "scheduleSha256": "c935e2a7d7a69673b2092f98c74781a4ca0dc936c0f298f4d76cc42230ca8c07",
+    "sections": {
+      "adjacent": {
+        "overLimit": 20,
+        "tested": 36,
+        "withinAndFresh": 16
+      },
+      "cutoff": {
+        "overLimit": 4,
+        "tested": 6,
+        "withinAndFresh": 2
+      },
+      "fork": {
+        "overLimit": 3,
+        "tested": 5,
+        "withinAndFresh": 2
+      },
+      "fraction": {
+        "invalidTransition": 92,
+        "tested": 96,
+        "withinAndFresh": 4
+      },
+      "grid": {
+        "overLimit": 370,
+        "tested": 588,
+        "withinAndFresh": 218
+      },
+      "maximum": {
+        "overLimit": 18,
+        "tested": 21,
+        "withinAndFresh": 3
+      },
+      "mixed": {
+        "overLimit": 222,
+        "tested": 360,
+        "withinAndFresh": 126,
+        "withinButReused": 12
+      },
+      "order": {
+        "invalidTransition": 355,
+        "tested": 380,
+        "withinAndFresh": 25
+      },
+      "reuse": {
+        "tested": 4,
+        "withinButReused": 4
+      },
+      "sameDay": {
+        "invalidTransition": 1,
+        "tested": 2,
+        "withinAndFresh": 1
+      }
+    },
+    "total": {
+      "invalidTransition": 448,
+      "overLimit": 637,
+      "tested": 1498,
+      "withinAndFresh": 397,
+      "withinButReused": 16
+    }
+  },
+  "wrongTypeRefused": true
+}

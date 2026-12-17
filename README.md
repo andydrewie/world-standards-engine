@@ -1,10 +1,10 @@
 # World Standards Engine
 
-**The supplier wants us to pay its affiliate. How much of yesterday’s review can we reuse?** The records still support five of twelve checks in this fictional order. The earlier call confirmed the supplier’s account. Treasury needs to verify the affiliate’s account.
+**The buyer is the same. A different company will use the chips. Can we still ship?** In this fictional order, the classification and custody records still apply. The previous review cannot establish whether the license covers the new user.
 
 World Standards Engine (WSE) is a **rules-based decision model** for people and AI agents. It checks a proposal against the requirements and dated evidence you supply. The brief and JSON show what changed, what blocks the decision and who should follow up. People retain authority to commit money or start work.
 
-[Compare 10 payment scenarios](https://andydrewie.github.io/world-standards-engine/treasury/) · [Choose a decision](https://andydrewie.github.io/world-standards-engine/reviews/) · [Run locally](#run-the-engine) · [CLI and JSON](#cli-and-json) · [繁體中文](README.zh-Hant.md)
+[**Run the private commerce edition**](docs/COMMERCE.md) · [NVIDIA case study](research/commerce/NVIDIA.md) · [Review the evidence](research/commerce/README.md) · [繁體中文](README.zh-Hant.md)
 
 [▶ Before You Say Yes · 59.4 s](https://andydrewie.github.io/world-standards-engine/before/twin-pinions.html) · [Landscape MP4](https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/landscape-en.mp4) · [Portrait MP4](https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/portrait-en.mp4) · [Film notes](media/sign/README.md)
 
@@ -26,7 +26,7 @@ A person or AI agent proposes an action. Reviewers supply the requirements, date
   <img width="100%" src="docs/atlas/architecture-en.svg" alt="A person or AI agent submits a proposal. WSE checks requirements, evidence and institutional intent, then returns dated findings and a next step. An authorized person decides. Execution is separate. Changes can reopen review.">
 </picture>
 
-[**WSE Visual Atlas**](docs/atlas/README.md) · [Browse the diagrams online](https://andydrewie.github.io/world-standards-engine/atlas/) · [Research proposal for an open decision protocol](docs/JUDGMENT.md#four-ambitions)
+[**WSE Visual Atlas**](docs/atlas/README.md) · [Semiconductors and financing](docs/atlas/commerce/README.md) · [Four dimensions of WSE](docs/atlas/README.md#philosophy)
 
 <a name="which-requirements-apply"></a>
 
@@ -37,6 +37,8 @@ A test report answers a technical question. A contract can require separate cons
 | Decision | Sources to examine |
 | --- | --- |
 | What [must this decision achieve](docs/standards/tasks.md#task-intent)? | [ISO 37000](docs/standards/corporate-governance.md#wse-iso-37000), ISO 31000, delegated authority |
+| Can we [transfer these accelerators](research/commerce/regimes/README.md)? | U.S. EAR, license terms, [controls on each leg](research/commerce/regimes/jurisdictions.md) |
+| Who can claim the [same invoice proceeds](research/commerce/record/reconciliation.md)? | [Assignment, priority and bank obligations](research/commerce/finance/instruments.md), payment history |
 | Do [two suppliers](docs/standards/tasks.md#task-dependencies) share one point of failure? | [NIST SP 1326](docs/standards/software-hardware-supply-chain.md#wse-nist-sp-1326), ISO/IEC 27036, ISO 22301 |
 | Can we [accept this hardware](docs/standards/tasks.md#task-hardware)? | [NIST SP 1800-34](docs/standards/software-hardware-supply-chain.md#wse-nist-sp-1800-34), TCG, IPC-1782, GS1 EPCIS |
 | Can we pay an [overseas supplier](docs/standards/tasks.md#task-counterparty) who changed the payee? | FATF ownership guidance, [trade controls](docs/standards/tasks.md#task-trade), [payment permissions](docs/standards/tasks.md#task-payments) |
@@ -108,7 +110,31 @@ Reviewers select the policy and confirm which edition, jurisdiction and terms ap
 
 </details>
 
+## What could an exporter have known in time?
+
+On 30 January 2025 a U.S. House committee [published a request](research/commerce/nv-controls/README.md) to consider controls on H20. NVIDIA later reported receiving a licensing notice on 9 April. **Those 69 days gave reviewers a reason to check exposure.** We could establish neither a right to change a particular order nor a saving on NVIDIA’s charge.
+
+<picture>
+  <source media="(max-width: 760px)" srcset="docs/atlas/commerce/ecosystem-en-small.svg">
+  <img width="100%" src="docs/atlas/commerce/ecosystem-en.svg" alt="Public records identify suppliers, system makers, distributors, compute providers and financing roles. Each connection to one lot, user or loan still needs evidence.">
+</picture>
+
+[Inspect the sources behind the map](docs/atlas/commerce/README.md#ecosystem) · [Reconstruct the timeline](research/commerce/replay/README.md) · [Read the case against WSE](research/commerce/nv-critique/README.md)
+
+**Try the end-user change.** The fictional order for 800 accelerators is separate from the historical study. Run these commands in the [prepared private checkout](docs/COMMERCE.md).
+
+~~~sh
+python -m wse.commerce pair changed-user --brief en
+python -m wse.commerce pair changed-user > change.json
+~~~
+
+The comparison retains 17 supported findings and rechecks 19. Of those, 18 still need evidence. Follow `end-user` to the reviewer and examine the license scope. The handoff changes from `human-review` to `seek-evidence`. Neither permits shipment.
+
+[Example input](cases/commerce/export.json) · [Original assessment](research/commerce/consumer/export.report.json) · [Independent JSON reader](research/commerce/consumer/README.md) · [Two missed referrals](research/commerce/challenge-current/README.md)
+
 ## Can the buyer advance the money?
+
+**The supplier wants us to pay its affiliate. How much of yesterday’s review can we reuse?** The records still support five of twelve checks in this fictional order. The earlier call confirmed the supplier’s account. Treasury needs to verify the affiliate’s account.
 
 **Hold the USD 50,000 advance.** With USD 60,000 outstanding, the fictional buyer would exceed its limit by USD 10,000. Reducing the advance to USD 40,000 brings the total back to the limit. Counsel still needs to establish whether paying the affiliate would settle the debt.
 
@@ -241,6 +267,8 @@ Both examples are fictional. They run separately from the eight decision API wor
 
 ## Run the engine
 
+**This branch** adds the [commerce evaluator and bilingual local reader](docs/COMMERCE.md). The public links below open the earlier release. The following clone instructions install that release.
+
 Install Git, Bash, Python 3.12 and [Elan](https://lean-lang.org/install/). The shallow clone skips earlier releases. The first run installs pinned dependencies in a virtual environment, builds the Lean executables and prints the interface as JSON.
 
 ~~~sh
@@ -263,6 +291,8 @@ cd world-standards-engine
 The catalog command exits with code 1 when a changed or unavailable catalog requires review. Inspect `reviewChecks` in the JSON.
 
 ## CLI and JSON
+
+[Commerce commands and protocol](docs/COMMERCE.md) · [Two linked loans and an independent bank deadline](research/commerce/record/facility.md) · [Reproduce the tests](research/commerce/VERIFY.md)
 
 ### Supplier advance with buyer controls
 

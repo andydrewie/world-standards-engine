@@ -2,6 +2,8 @@
 
 [English](README.md) · [開啟互動圖解](https://andydrewie.github.io/world-standards-engine/atlas/zh-Hant.html) · [圖解編輯方式](EDITING.md)
 
+[**商務研究版**](commerce/README.zh-Hant.md) · 追查半導體訂單中的交易角色、融資與佐證。
+
 先看**誰來做決定**，再從案例了解 WSE 能查核什麼。最後一組探討機構如何從歷次決策中學習。
 
 [決策架構](#architecture) · [兩套限額](#mandates) · [四個面向](#philosophy) · [組織記憶](#memory)

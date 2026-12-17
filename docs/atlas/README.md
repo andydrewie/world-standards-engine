@@ -2,6 +2,8 @@
 
 [繁體中文](README.zh-Hant.md) · [Open the interactive Atlas](https://andydrewie.github.io/world-standards-engine/atlas/index.html) · [How to edit these diagrams](EDITING.md)
 
+[**Commerce edition**](commerce/README.md) · Trace the parties, financing and evidence behind a semiconductor order.
+
 Start with **who decides**. Follow the cases to see what WSE can check. The final group asks how institutions could learn from decisions over time.
 
 [Decision architecture](#architecture) · [Two mandates](#mandates) · [Four ambitions](#philosophy) · [Institutional memory](#memory)

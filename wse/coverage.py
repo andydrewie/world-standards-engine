@@ -285,6 +285,16 @@ def render(snapshot=None):
     lines = [
         "# Coverage and current capability",
         "",
+        "## Verifiable global commerce · private edition",
+        "",
+        "The [commerce application](docs/COMMERCE.md) evaluates a dated order or financing request. "
+        "A second review can link inventory, production, shipment and credit files. "
+        "The [application rules](research/commerce/regimes/README.md) rely on supplied professional judgments. "
+        "They have a [separate register](wse/commerce/requirements.py). There is no live party screening, "
+        "license adjudication or authority to transact. The [test record](research/commerce/VERIFY.md) "
+        "includes missed referrals and contested judgments. The registration counts below still describe "
+        "the original WSE registry. Source listings alone supply no decision.",
+        "",
         "## Before committing resources",
         "",
         "[The local decision API](docs/ROUTE.md) accepts eight workflows through one versioned "

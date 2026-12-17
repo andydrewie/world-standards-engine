@@ -1,5 +1,9 @@
 # Coverage and current capability
 
+## Verifiable global commerce · private edition
+
+The [commerce application](docs/COMMERCE.md) evaluates a dated order or financing request. A second review can link inventory, production, shipment and credit files. The [application rules](research/commerce/regimes/README.md) rely on supplied professional judgments. They have a [separate register](wse/commerce/requirements.py). There is no live party screening, license adjudication or authority to transact. The [test record](research/commerce/VERIFY.md) includes missed referrals and contested judgments. The registration counts below still describe the original WSE registry. Source listings alone supply no decision.
+
 ## Before committing resources
 
 [The local decision API](docs/ROUTE.md) accepts eight workflows through one versioned request. It replays saved supply and decision histories, selected sources, supplier advances, acquisition and bond assumptions, a capacity reservation and a [scope review](docs/MATCH.md). That review tests an exact lot, a permitted data use or available subsidiary cash against a fictional policy. Reviewers still verify the records. The [reserve case](docs/CAPACITY.md) evaluates a fictional liquidity floor, minimum order, mandate, restrictions and pilot cap. Preferences compare eligible plans only. These are applications of the existing evaluator. The source directory and registered-rule counts below are unchanged.

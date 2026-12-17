@@ -1,10 +1,10 @@
 # World Standards Engine
 
-**供應商改由關係企業收款，昨天的查核還能沿用幾項？** 這筆模擬訂單原有 12 項查核，5 項仍成立。昨天回電確認的是供應商的帳戶，財務人員還得查證關係企業的帳戶。
+**買方沒變，晶片改由另一家公司使用，還能出貨嗎？** 在這筆模擬訂單中，原有的商品分類與保管紀錄仍適用。先前的查核無法證明許可涵蓋新的最終使用者。
 
 World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸入提案、適用要求與有日期的佐證，便能看出哪些判定有變、哪些問題阻礙決策、該由誰跟進。決策者看摘要，AI 代理讀 JSON。承諾支出或開工仍須由權責人員核准。
 
-[比較 10 個付款情境](https://andydrewie.github.io/world-standards-engine/treasury/zh-Hant.html) · [選擇決策案例](https://andydrewie.github.io/world-standards-engine/reviews/zh-Hant.html) · [在本機執行](#在本機執行) · [命令列與 JSON](#命令列與-json) · [English](README.md)
+[**在本機執行商務研究版**](docs/COMMERCE.zh-Hant.md) · [輝達個案研究](research/commerce/NVIDIA.zh-Hant.md) · [查閱研究依據](research/commerce/README.zh-Hant.md) · [English](README.md)
 
 [▶ 在你答應之前 · 國語 59.4 秒](https://andydrewie.github.io/world-standards-engine/before/twin-pinions.html?lang=zh-Hant) · [橫式 MP4](https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/landscape-cmn-zh-Hant.mp4) · [直式 MP4](https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/portrait-cmn-zh-Hant.mp4) · [製作紀錄](media/sign/README.md)
 
@@ -26,7 +26,7 @@ World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸
   <img width="100%" src="docs/atlas/architecture-zh.svg" alt="人或 AI 代理提案。WSE 核對適用要求、佐證及組織的決策目標，列出當時的判定與現在的下一步。權責人員決定是否核准，另行執行。條件改變時可重審。">
 </picture>
 
-[**WSE 圖解導覽**](docs/atlas/README.zh-Hant.md) · [線上瀏覽圖解](https://andydrewie.github.io/world-standards-engine/atlas/zh-Hant.html) · [開放決策協定的研究構想](docs/JUDGMENT.md#繁體中文)
+[**WSE 圖解導覽**](docs/atlas/README.zh-Hant.md) · [半導體交易與融資](docs/atlas/commerce/README.zh-Hant.md) · [WSE 的四個面向](docs/atlas/README.zh-Hant.md#philosophy)
 
 <a name="要查哪些要求"></a>
 
@@ -37,6 +37,8 @@ World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸
 | 決策問題 | 可查閱的依據 |
 | --- | --- |
 | [決策目的](docs/standards/tasks.md#task-intent)是什麼？ | [ISO 37000](docs/standards/corporate-governance.md#wse-iso-37000)、ISO 31000、授權範圍 |
+| [運算加速器可以轉手嗎](research/commerce/regimes/README.md)？ | 美國《出口管理條例》、許可條件、[各段適用的管制](research/commerce/regimes/jurisdictions.md) |
+| [同一筆應收款](research/commerce/record/reconciliation.md)誰有權收取？ | [債權讓與、受償順位與銀行義務](research/commerce/finance/instruments.md)、收付款紀錄 |
 | [兩家供應商](docs/standards/tasks.md#task-dependencies)會同時斷供嗎？ | [NIST SP 1326](docs/standards/software-hardware-supply-chain.md#wse-nist-sp-1326)、ISO/IEC 27036、ISO 22301 |
 | 能[驗收這批硬體](docs/standards/tasks.md#task-hardware)嗎？ | [NIST SP 1800-34](docs/standards/software-hardware-supply-chain.md#wse-nist-sp-1800-34)、TCG、IPC-1782、GS1 EPCIS |
 | [境外交易對手](docs/standards/tasks.md#task-counterparty)更換收款人，可以付款嗎？ | FATF 實質受益人、[跨境出貨](docs/standards/tasks.md#task-trade)、[支付服務許可](docs/standards/tasks.md#task-payments) |
@@ -108,7 +110,31 @@ World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸
 
 </details>
 
+## 出口商來得及知道什麼？
+
+2025 年 1 月 30 日，美國眾議院一個委員會[公開建議](research/commerce/nv-controls/README.md)考慮管制 H20。輝達後來披露，4 月 9 日收到許可要求通知。**相隔 69 天，已有理由盤點曝險。** 公開紀錄無法證明哪一筆訂單當時仍可撤改，也無法估算輝達原本能少認列多少費用。
+
+<picture>
+  <source media="(max-width: 760px)" srcset="docs/atlas/commerce/ecosystem-zh-small.svg">
+  <img width="100%" src="docs/atlas/commerce/ecosystem-zh.svg" alt="公開資料可指出供應商、系統廠、通路、算力服務商與融資機構各自的角色。特定批次、使用者或貸款之間的關係仍待查證。">
+</picture>
+
+[逐一核對圖中來源](docs/atlas/commerce/README.zh-Hant.md#ecosystem) · [重建決策時間軸](research/commerce/replay/zh-Hant.md) · [質疑 WSE 的價值](research/commerce/nv-critique/zh-Hant.md)
+
+**試著更換最終使用者。** 這筆 800 顆加速器的訂單是獨立的模擬案例，與歷史研究分開。在[設定完成的本機研究版](docs/COMMERCE.zh-Hant.md)執行下列指令。
+
+~~~sh
+python -m wse.commerce pair changed-user --brief zh
+python -m wse.commerce pair changed-user > change.json
+~~~
+
+比對後有 17 項原判定仍有佐證。另重查 19 項，其中 18 項仍待補件。由 `end-user` 找到負責人，再核對許可範圍。下一步由 `human-review`（送交人工決策）改為 `seek-evidence`（補取證據）。兩者均未授權出貨。
+
+[輸入範例](cases/commerce/export.json) · [原始評估](research/commerce/consumer/export.report.json) · [獨立 JSON 檢查工具](research/commerce/consumer/README.zh-Hant.md) · [兩筆未如預期送審的案件](research/commerce/challenge-current/README.md)
+
 ## 這筆預付款能付嗎？
+
+**供應商改由關係企業收款，昨天的查核還能沿用幾項？** 這筆模擬訂單原有 12 項查核，5 項仍成立。昨天回電確認的是供應商的帳戶，財務人員還得查證關係企業的帳戶。
 
 **暫緩預付 5 萬美元。** 模擬買方尚有 6 萬美元的預付款未結清。若再預付 5 萬，總額將達 11 萬美元，超出上限 1 萬美元。即使將這筆預付款降至 4 萬美元，法務仍須確認買方向關係企業付款能否清償債務。
 
@@ -241,6 +267,8 @@ AI 代理可以整理方案，供董事會表決。由董事決定接受哪些�
 
 ## 在本機執行
 
+**本分支**新增[商務評估工具與本機雙語介面](docs/COMMERCE.zh-Hant.md)。以下公開連結及下載指令對應既有發行版。
+
 先安裝 Git、Bash、Python 3.12 與 [Elan](https://lean-lang.org/install/)。下列指令只下載最新版本。首次執行審查指令會建立虛擬環境、安裝指定版本的套件、編譯 Lean 執行檔，並以 JSON 輸出介面說明。
 
 ~~~sh
@@ -263,6 +291,8 @@ cd world-standards-engine
 若目錄變動或無法取得而需要複核，比對指令會以代碼 1 結束。請查看 JSON 中的 `reviewChecks`。
 
 ## 命令列與 JSON
+
+[商務指令與協定](docs/COMMERCE.zh-Hant.md) · [兩筆融資與銀行獨立審單期限](research/commerce/record/facility.md) · [重現測試](research/commerce/VERIFY.md)
 
 ### 依買方內規審查預付款
 

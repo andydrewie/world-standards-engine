@@ -1,5 +1,13 @@
 # Architecture
 
+## Before committing to a shipment
+
+The [private commerce application](docs/COMMERCE.md) separates transaction evidence, interpretation, advisory routing and the authority to act. [Terminal](wse/commerce/__main__.py) and [loopback browser](wse/commerce/server.py) pass structured input to the [same interface](wse/commerce/interface.py). The [offline edition](apps/commerce/archive.py) stores a fixed selection of the resulting records. Its menus cannot change evidence or confer access.
+
+The [resolver](wse/commerce/evidence.py) binds claims to the requested action and the effective and knowledge dates. The [merchant evaluator](wse/commerce/engine.py) combines those results with selected regulatory and financial conditions. [Lean](research/commerce/formal/README.md) checks a limited decision model. The [linked funding review](wse/commerce/facility.py) rechecks shared evidence, proceeds and authority limits across four files. The bank's separate clock survives. A [recipient protocol](research/commerce/receiver/README.md) tests narrowly scoped receipts outside the internal report.
+
+The [historical reconstruction](wse/commerce/history.py) never supplies transaction evidence. It uses [dated claims](wse/commerce/ecosystem.py) with source and role limits. The [counterfactual trials](research/commerce/experiments/README.md) compare access under fictional grants. The [decision log](research/commerce/record/decisions.md) records corrections, including proposed controls that failed their first tests.
+
 ## From a dated result to the next reviewer
 
 The [operational diagram](docs/TREASURY-FLOW.md) follows a fictional supplier payment. A separate [research diagram](docs/JUDGMENT.md#four-ambitions) describes the long-term hypotheses. Keep those two kinds of claim separate.

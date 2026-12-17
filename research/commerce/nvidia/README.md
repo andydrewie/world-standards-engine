@@ -240,6 +240,10 @@ The corrected comparison therefore has **49/55 exact originals and 124/130 exact
 
 Sources were retrieved from public publisher or government HTTPS endpoints without private credentials. Successful observations record requested and resolved URLs where distinct. Public EDGAR access does not confer redistribution rights over issuer exhibits. The [GovInfo policy][GPO] distinguishes federal work and other content. Source register rights keys identify the treatment used here. The package contains research, selected numerical facts, references and hashes. It excludes original documents, private licenses, restricted transcripts, case exhibits and personal records. Some public discovery attempts were inaccessible or returned no relevant instrument, including attempts to establish underlying charging documents. Those gaps cannot establish absence of proceedings. The most recent periodic NVIDIA filing selected from the [SEC submissions index][SEC] was the 9 December report for the quarter ended 25 October. Later reporting or a different official version requires a new review.
 
+### Correction to the testimony locator
+
+The earlier pass measured identity of the chosen bytes. We subsequently found one matched passage pointed at the wrong testimony. In the [Teter transcript][TETERT], the selector omits pages without text. The original units 16–17 map to printed pages 25–26, while the cited account of cloud customers is on **printed pages 16–17**, units 7–8. An independent reread and another download confirmed the printed page and line numbers. The original text of the finding and its publication date stand. The [correction record](locator.md) preserves both fingerprints. The earlier 124/130 counts describe the earlier selection only.
+
 <!-- Primary source links -->
 
 [A22]: https://www.sec.gov/Archives/edgar/data/1045810/000104581022000146/nvda-20220826.htm

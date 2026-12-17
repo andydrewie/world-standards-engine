@@ -49,6 +49,35 @@ MEASURE = r"""async () => {
      if(!n.naturalWidth||!n.alt||narrow&&(w<=760)!==(narrow.srcset===n.currentSrc))note(n,["image",n.naturalWidth,n.alt,narrow?.srcset===n.currentSrc]);
    }
  }
+ // The desk uses solid backgrounds. Check rendered direct text nodes
+ // against the first opaque ancestor, separate from control geometry.
+ // This excludes native controls, diagrams, hover and focus indicators.
+ const L = c => {
+   const [r,g,b] = c.match(/[\d.]+/g).slice(0,3).map(x=>x/255)
+    .map(x=>x<=0.04045?x/12.92:((x+0.055)/1.055)**2.4);
+   return .2126*r+.7152*g+.0722*b;
+ };
+ const colors=new Map();
+ for(const n of document.querySelectorAll("body *")){
+   if(![...n.childNodes].some(t=>t.nodeType===3&&t.data.trim())||
+      n.closest("script,style,select,textarea,.skip,:disabled,[hidden]")||
+      !n.getClientRects().length)continue;
+   const style=getComputedStyle(n);
+   if(style.visibility!=="visible")continue;
+   let bg;
+   for(let p=n;p;p=p.parentElement){
+      bg=getComputedStyle(p).backgroundColor;
+      if(bg!=="rgba(0, 0, 0, 0)")break;
+   }
+   const fg=style.color,k=fg+"|"+bg;
+   if(!colors.has(k)){
+     const a=L(fg),b=L(bg);
+     colors.set(k,(Math.max(a,b)+.05)/(Math.min(a,b)+.05));
+   }
+   const size=parseFloat(style.fontSize),bold=Number(style.fontWeight)>=700;
+   if(colors.get(k)<(size>=24||(size>=18.67&&bold)?3:4.5))
+     note(n,["contrast",fg,bg,colors.get(k).toFixed(2)]);
+ }
  return bugs;
 }"""
 

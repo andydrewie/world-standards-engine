@@ -17,7 +17,8 @@ main:focus{outline:none}
 main{padding-bottom:38px;min-height:70vh}
 a{color:var(--pine);text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid #2975c3;outline-offset:4px}
+:focus-visible{outline:3px solid #2262a7;outline-offset:4px}
+.dark :focus-visible{outline-color:var(--brass)}
 button,select,input,textarea{font:inherit;color:inherit}
 button,select,input[type=date],summary{cursor:pointer}
 button{background:none;border:none;padding:0;text-align:inherit}
@@ -70,7 +71,7 @@ nav button:hover{border-color:#639589}
 .hero p,.head p,.section-head p{margin-top:15px}
 .hero .read{max-width:46ch}
 .dark{background:var(--deep);color:#fdf9ed;position:relative;border-radius:11px;padding:26px 32px}
-.dark .small,.dark .muted{color:#c6ded6}
+.dark .small,.dark .muted,.dark dt{color:#c6ded6}
 .dark .eyebrow,.dark .kicker{color:var(--brass)}
 .dark button:not(.btn){color:var(--brass)}
 .dark a{color:#ffd18d}
@@ -129,13 +130,13 @@ fieldset{margin:0;padding:0;border:0;min-inline-size:0}
 legend{font-size:.93rem;margin-bottom:9px;font-weight:700}
 label{display:block;font-size:.89rem;font-weight:620;color:var(--quiet);min-width:0}
 label input,label select,label textarea{display:block;width:100%;margin-top:5px}
-select,input:not([type=checkbox]),textarea{border:1px solid #849f96;border-radius:4px;background:#fff;color:var(--ink);padding:9px 10px;
+select,input:not([type=checkbox]),textarea{border:1px solid #68857e;border-radius:4px;background:#fff;color:var(--ink);padding:9px 10px;
  min-height:46px;max-width:100%;font-size:1rem;font-weight:400;line-height:1.32}
 .choice{display:block;position:relative;margin-top:5px}
-.chosen{display:block;border:1px solid #849f96;background:#fff;color:var(--ink);border-radius:4px;padding:11px 35px 11px 12px;font-size:1rem;line-height:1.36;min-height:46px;overflow-wrap:anywhere;font-weight:400}
+.chosen{display:block;border:1px solid #68857e;background:#fff;color:var(--ink);border-radius:4px;padding:11px 35px 11px 12px;font-size:1rem;line-height:1.36;min-height:46px;overflow-wrap:anywhere;font-weight:400}
 .chosen:after{content:"";position:absolute;top:calc(50% - 6px);right:15px;width:7px;height:7px;transform:rotate(45deg);border:solid var(--pine);border-width:0 2px 2px 0}
 .choice select{position:absolute;inset:0;margin:0;height:100%;min-height:0;opacity:0}
-.choice:focus-within .chosen{outline:3px solid var(--brass);outline-offset:2px;border-color:var(--pine)}
+.choice:focus-within .chosen{outline:3px solid #2262a7;outline-offset:2px;border-color:var(--pine)}
 .choice:hover .chosen{border-color:var(--pine)}
 [hidden]{display:none!important}
 select:focus,input:focus,textarea:focus{border-color:var(--pine)}

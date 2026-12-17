@@ -30,7 +30,7 @@ def brief(op, value, language="en"):
 
     x = value
     if op == "list":
-        for group, cmd in (("cases","demo"),("balances","batch"),("queues","queue"),("wires","wire"),("principals","principal"),("services","service"),("borrowings","borrowing"),("draws","draw"),("valuations","values"),("sequences","sequence"),("roles","roles"),("joint","joint"),("scenes","trial"),("notice","notice")):
+        for group, cmd in (("cases","demo"),("balances","batch"),("queues","queue"),("wires","wire"),("principals","principal"),("services","service"),("continuations","continuation"),("borrowings","borrowing"),("draws","draw"),("valuations","values"),("sequences","sequence"),("roles","roles"),("joint","joint"),("scenes","trial"),("notice","notice")):
             for row in value[group]:
                 yield line(f"{cmd} {row['id']}",local(row))
         return
@@ -233,6 +233,33 @@ def brief(op, value, language="en"):
         yield line(tr("Open","待確認"),ids(x["open"]))
         yield tr("An earlier wire is possible. Confirm actual obligations with counsel.",
                  "可能已提前匯款，須由法務確認實際義務。")
+    elif op in ("continuation","continuation-review"):
+        yield tr("Did outside service actually end?","對其他帳戶的服務是否確實終止？")
+        yield tr("Stopping new launches alone cannot answer this.","單憑停止新啟動，無法得知答案。")
+        result=x["review"]
+        yield result["asOf"]+"  ·  "+result["order"]+"  ·  "+route(x["handoff"])+"  ·  "+x["handoff"]
+        yield line(tr("Face value","訂單面額"),dollars(result["orderFaceMinor"]))
+        if not result["aligned"]:
+            yield line(tr("Check scope","核對範圍"),ids(result["alignmentIssues"]))
+        short={"launches":"新啟動","attachments":"既有執行個體轉入","opening":"期初狀態",
+               "closing":"期末狀態","other":"其他分配途徑"}
+        why={"current":"有效","unknown":"待查","exception":"有反面證據","expired":"已過期",
+             "check-interest":"利益關係待查","different-scope":"範圍不符","unconfirmed-issuer":"出具者待查",
+             "outside-period":"期間不符","premature-opinion":"觀察期未結束","inconclusive":"佐證不足"}
+        for row in x["observations"]:
+            word={"confirmed":"有佐證","unknown":"待查","exception":"有例外"}[row["finding"]]
+            yield line(row["id"],tr(row["finding"],word)+" · "+tr(row["admission"],why.get(row["admission"],row["admission"])))
+            if row["outsideReported"]:
+                yield line(tr("Outside allocation","其他帳戶獲分配"),ids([tr(k,short[k]) for k in row["outsideReported"]]))
+            if row["inconsistent"]:
+                yield tr("Resolve the inconsistent closing statement.","先釐清期末紀錄的矛盾。")
+            if row["missing"]:
+                yield line(tr("Ask about","須補查"),ids([tr(k,short[k]) for k in row["missing"]]))
+        for item in result["topics"].values():
+            yield line(local(item),tr(item["state"],{"open":"待查","conflict":"有衝突","block":"須暫停",
+                                                   "supported":"有佐證"}[item["state"]]))
+        yield line(tr("Order review","訂單覆核"),route(result["prior"]["handoff"]))
+        yield tr("Earlier provision only. No estimate of loss.","僅覆核先前的容量分配。無損失估計。")
     elif op in ("service","service-review"):
         yield x["asOf"]+"  ·  "+x["order"]+"  ·  "+route(x["handoff"])+"  ·  "+x["handoff"]
         yield line(tr("Order review","訂單覆核"),route(x["prior"]["handoff"]))

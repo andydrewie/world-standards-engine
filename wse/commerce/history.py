@@ -10,7 +10,7 @@ import csv
 from collections import Counter
 
 from research.commerce.nvidia import history as filings
-from . import ecosystem as graph, desk
+from . import ecosystem as graph, desk, retrospect
 from .desk import both
 from .wire import decode, need, sha
 
@@ -161,7 +161,7 @@ def _clocks(mapped, items):
 def _basis(mapped, items):
     # A desk may receive a new publication even if no curated reminder changes.
     # No future evidence, counterfactual actor or time-of-day inference is added.
-    return sha([items, mapped, _transcripts(mapped), _clocks(mapped,items)])
+    return sha([items, mapped, _transcripts(mapped), _clocks(mapped,items), retrospect.findings(items,mapped)])
 
 
 def _review(actor, condition, known, direct, manifest):
@@ -203,7 +203,7 @@ def _snapshot(on, actor, condition, material):
     cards = desk.role(actor)
     milestones = [x for x in desk.STEPS if x[1] in known]
     highlights = dict.fromkeys([key for _,key,*_ in milestones if key in mapped]+
-                               [k for k in (*CONTROL,"FD-012","CR-020","CT-030","CT-031","CT-032","CR-022") if k in mapped])
+                               [k for k in (*CONTROL,*(f"FD-{i:03}" for i in range(12,21)),"CR-020","CT-030","CT-031","CT-032","CR-022") if k in mapped])
     overlap = graph.reconcile(list(mapped.values()))
     context = [{**mapped[k],"overlap":overlap[k][0]} for k in highlights]
     calculations = filings.derive(list(public.values()))
@@ -225,6 +225,7 @@ def _snapshot(on, actor, condition, material):
                   controlRecords=[k for k in CONTROL if k in mapped],
                   fleetRecords=[k for k in FLEET if k in mapped],
                   unknowns=desk.gaps(chronology),
+                  counterevidence=retrospect.findings(items,mapped),
                   limits=both("End of the source day. Verify local receipt and deadlines separately. Where available, only the sender and addressee get the "
                               "reported direct instruction early. No order file or evidence of what management decided is supplied.",
                               "以來源日結束時為準。另查當地收件時刻與期限。只有發文與受文方可提前看到事後披露的指令。未取得個別訂單或管理層實際決定。"),

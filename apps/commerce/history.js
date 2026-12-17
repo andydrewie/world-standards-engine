@@ -12,7 +12,7 @@ const laneTitle=k=>({
  findings:tr("Additional public records","補充公開資料"),critique:tr("Counterevidence","反證")
 })[k];
 function dateBar(){
- const keyDates=["2024-12-12","2025-01-30","2025-04-09","2025-04-15","2025-05-28","2026-12-17"];
+ const keyDates=["2024-12-12","2025-01-30","2025-04-09","2025-04-15","2025-05-28","2025-08-27","2026-01-13","2026-05-12","2026-12-17"];
  const clock=tr("Source date · end of day","來源日期｜截至當日結束");
  const dateField=isLocal?
     `<label>${clock}<input type="date" id="day" data-select="day" min="${catalog.first}" max="${catalog.last}" value="${e(state.day)}"></label>`:
@@ -51,6 +51,13 @@ function historicItem(x,id,open=true){
  return notice+(row?eventRecord(row,open):related?edgeRecord(related,open):"")+
    transcripts.map(r=>`<div class="notice">${e(local(r))}${reference(r)}</div>`).join("");
 }
+function laterRecords(x){
+ return (x.counterevidence||[]).map(c=>`<section class="paper leading flow" data-insight="${e(c.id)}">
+   <div class="meta">${e(c.publicBy)} · ${tr("What a later disclosure adds","後來公開的紀錄")}</div><h3>${e(local(c.title))}</h3>
+   <p>${e(local(c.reading))}</p><p><strong>${e(local(c.followUp))}</strong></p>
+   <div class="chips">${c.sources.map(evidenceLink).join("")}</div>
+   ${jsonBox(tr("Dates and calculations","日期與試算"), c.quantities)}</section>`).join("");
+}
 function profile(x){
  const v=x.evaluation;
  const known=v.noticeView.filter(r=>!r.publicRecord);
@@ -80,7 +87,7 @@ function profile(x){
  <h2>${title}</h2>${available}
  <div class="small">${tr("Only a named sender or recipient can see a reconstructed instruction early. C and D receive no invented partner records. The exercise cannot establish who actually read a notice.","僅發文與受文方能提前查閱回溯指令。C、D 不虛構夥伴提供的紀錄。本次演練無法證明誰實際讀過通知。")}</div></div>`;
  return stop+ (source?`<div class="paper leading" id="detail"><div class="row"><h3>${tr("Selected record","選取紀錄")}</h3>${btn("evidence",tr("Close","關閉"),"textlink","")}</div>${source}</div>`:"")+
- `<div class="aside reverse leading"><div>${blocks}${paragraph(local(x.selection))}</div>${aside}</div>`;
+ laterRecords(x)+`<div class="aside reverse leading"><div>${blocks}${paragraph(local(x.selection))}</div>${aside}</div>`;
 }
 function roleGaps(x){
  return subhead(tr("Eight links an invoice cannot establish","一張發票無法回答的八個問題"),

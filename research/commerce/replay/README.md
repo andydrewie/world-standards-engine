@@ -30,10 +30,16 @@ The only early direct items in [the mapping](../../../wse/commerce/desk.py) are 
 ## What is in a replay?
 
 * The [chronology](../nvidia/README.md) has 78 events. Each early instruction is a limited statement. The code separately constructs public items, calculations, tables, hearing exchanges, [clock conversions](../replay-audit/clocks.tsv), [translated briefs](briefs.tsv), actions and missing evidence. Suggested questions are editorial interpretations. The earliest selected prompt cannot tell us when management learned something.
-* The [graph](../../../wse/commerce/ecosystem.py) contains 368 observations. There are 105 [upstream](../nv-upstream/), 108 [downstream](../nv-downstream/), 61 [finance](../nv-finance/), 39 [controls](../nv-controls/), 20 [environmental](../nv-environment/), 23 [objections and comparisons](../nv-critique/) and 12 [supplemental entries](../nv-findings/ecosystem.json). These sets overlap the chronology. A named capability can be documented while its application to a given order remains unknown.
-* The 220 URL strings and 221 distinct byte digests yield 171 **overlap groups**. The grouping joins shared URLs, source roots, hashes and explicit [aliases](overlap.json) only among visible observations. It can recognize translations with a common source. One group can contain several claims. Separate groups may share a hidden input. Neither count measures independence. Use observation IDs for stable references.
+* The [graph](../../../wse/commerce/ecosystem.py) contains 376 observations. There are 105 [upstream](../nv-upstream/), 108 [downstream](../nv-downstream/), 61 [finance](../nv-finance/), 39 [controls](../nv-controls/), 20 [environmental](../nv-environment/), 23 [objections and comparisons](../nv-critique/) and 20 [supplemental entries](../nv-findings/ecosystem.json). These sets overlap the chronology. A named capability can be documented while its application to a given order remains unknown.
+* The 225 URL strings and 226 distinct byte digests yield 173 **overlap groups**. The grouping joins shared URLs, source roots, hashes and explicit [aliases](overlap.json) only among visible observations. It can recognize translations with a common source. One group can contain several claims. Separate groups may share a hidden input. Neither count measures independence. Use observation IDs for stable references.
 * Examine eight different roles on the same lot. A billing address does not establish the contractual buyer, controlling owner, actual consignee, equipment owner, operator, authorized compute user or economic beneficiary. See [the role review](../roletrial/) for what someone with more documents can test.
 * Date filters are for research. A person with the offline edition can inspect later rows, run a retrospective matrix and view external sources. Real systems must gate source files, derivatives, logs, comparisons and disclosures. See the [recipient study](../disclosure-test/).
+
+## When a later account changes the interpretation
+
+Move from **27 August 2025** to **13 January 2026**. A sales disclosure about one customer is now comparable with what NVIDIA told SEC staff about the market for H20. The reply predates the sales disclosure. The [daily dissemination index](../edgar-clock/) puts the reply in the public record 166 days after the company submitted it. The number of sales and the repeatability of that demand remain unknown.
+
+Move to **12 May 2026**. A proxy statement now documents that management had a product-specific contingency in March 2025. The committee could reset stretch targets. The [outcome calculation](../option-falsification/) holds performance fixed. The same payout caps apply under both sets of targets. No right to cancel a purchase follows from a compensation plan. Compare [edition 6](explicit-receipt-6.json) and its [source list](explicit-receipt-6.lock) to reproduce the earlier coverage.
 
 ## Reproduce or challenge
 
@@ -44,7 +50,7 @@ python -m unittest tests.commerce.test_history
 (cd research/commerce/replay-audit && python3 -I -B check.py --integrated)
 ~~~
 
-[Edition 6](current.json) covers 311 graph boundary days, including dates before the review interval, and **306 × 6 × 4 = 7,344** dated desk views. The interval runs 1 January 2022 to 17 December 2026. There are 170 public-change dates in the audit. The computed boundary set, independent clock probes and saved browser's 180 selected dates have different denominators. No particular H20 order or avoided dollar amount was identified.
+[Edition 7](current.json) covers 313 graph boundary days, including dates before the review interval, and **308 × 6 × 4 = 7,392** dated desk views. The interval runs 1 January 2022 to 17 December 2026. There are 171 public-change dates in the audit. The computed boundary set, independent clock probes and saved browser's 181 selected dates have different denominators. No particular H20 order or avoided dollar amount was identified.
 
 **Failure retained.** The [first structural test](date-only.json) suggested date leakage was zero. Reading the prose uncovered 34 candidate strings containing future judgments. We removed later comparisons from earlier views and checked the words as well as the dates. See the [corrected structural run](results.json), [old receipts](explicit-receipt-5.lock), [v5 wording](explicit-receipt-5.tsv), [current input hashes](lock.json) and [calendar challenge](../replay-audit/). A finite phrase check cannot guarantee the absence of hindsight.
 

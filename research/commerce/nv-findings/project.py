@@ -19,6 +19,17 @@ def material():
     for r in json.loads((HERE.parent/"precursor"/"sources.json").read_bytes())["sources"]:
         if r["id"] in ("PR-ALLEN","PR-EPOCH"):
             sources[r["id"]]={k:r[k] for k in ("url","sha256","issuer","known")}
+    edgar = json.loads((HERE.parent/"edgar-clock"/"sources.json").read_bytes())["source"]
+    for name,ref,issuer in (("EC-IN","staff","SEC staff"),("EC-OUT","c192","NVIDIA"),
+                            ("EC-END","close","SEC staff"),("EC-DAY","idx13","SEC")):
+        sources[name]=dict(known="2026-01-13",issuer=issuer,
+                           **{k:edgar[ref][k] for k in ("url","sha256")})
+    sources["EC-CASH"]=dict(issuer="NVIDIA",known="2025-03-07",
+        url="https://www.sec.gov/Archives/edgar/data/1045810/000104581025000039/nvda-20250303.htm",
+        sha256="1d49df677e8dcf94dc7ad3448f0bbcb9ad3743a6997d3f8d70b1ab6e949a048c")
+    proxy = next(e for e in json.loads((HERE.parent/"nv-environment"/"ecosystem.json").read_bytes())
+                 if e["id"]=="EN-008")
+    sources["EC-PROXY"]=dict(issuer="NVIDIA",**{k:proxy[k] for k in ("known","url","sha256")})
     return sources
 
 
@@ -90,6 +101,54 @@ def project():
         "標示 2024 年 12 月 6 日的電子報同時討論 H20 可繼續出口及日後受限的可能性。作者明言難以確切預測。",
         "Revision history is unknown. Use the displayed date only for sensitivity and admit this wording on the retrieval day. No clear call for a ban was located in these passages.",
         "無法核實修訂歷程。頁面日期僅供敏感度分析，現有文字以查閱日納入。所引段落未見明確呼籲禁止出口。","H20-Epoch-CSIS","2024-12-06")
+    add(13,"EC-CASH","NVIDIA","NVIDIA","cash compensation plan",
+        "Form 8-K, 7 March 2025, Item 5.02, Fiscal 2026 Variable Cash Compensation Plan.",
+        "The compensation committee adopted the fiscal 2026 cash plan and set performance goals on March 3.",
+        "薪酬委員會於 3 月 3 日通過 2026 會計年度現金獎酬計畫並訂定績效目標。",
+        "The summary identifies no product-specific condition or actual target amount.",
+        "這份摘要沒有列出個別產品的附帶條件或實際目標金額。","NV-CASH-MARCH","2025-03-03")
+    add(14,"EC-IN","SEC staff","NVIDIA","comment on financial reporting",
+        "22 July 2025 letter, p. 1, question 1. File 000-23985.",
+        "SEC staff asked about the treatment of the H20 charge in supplemental measures and the possibility of other sales or uses.",
+        "美國證券交易委員會人員詢問補充性財務指標如何處理 H20 費用，以及其他銷售或用途的可能性。",
+        "This question concerns financial disclosure. The letter became public on the indexed dissemination day.",
+        "問題針對財務揭露。此處以公開發布索引日期納入信函。","SEC-COMMENTS-2025","2025-07-22")
+    add(15,"EC-OUT","NVIDIA","U.S. government","reported notice of manufacturing plans",
+        "31 July 2025 CORRESP, response to comment 1, paragraph beginning ‘The U.S. government’.",
+        "NVIDIA says it notified the US government of H20 manufacturing and shipment plans in October 2023 and procured substantial material for orders received from China.",
+        "NVIDIA 稱，2023 年 10 月已向美國政府告知製造及出貨 H20 的計畫，並為收到的中國客戶訂單採購大量材料。",
+        "No day in October, contents, acknowledgment, approval, specific order or change right is supplied.",
+        "未列 10 月確切日期、通知原文、回覆、核准、特定訂單或調整權。","SEC-COMMENTS-2025","2025-07-31")
+    add(16,"EC-OUT","NVIDIA","SEC staff","statement about the addressable market",
+        "31 July 2025 CORRESP, response to comment 1, discussion of Hopper and Blackwell.",
+        "Responding to a question on non-GAAP measures, NVIDIA described no market outside China for H20 and minimal alternative use.",
+        "回覆非一般公認會計原則指標的提問時，NVIDIA 表示 H20 在中國以外沒有市場，其他用途也極有限。",
+        "Compare the later published Q2 revenue. Ask which units and which dates underlie each statement before estimating a recovery.",
+        "應對照其後公布的第二季營收，先釐清各自涉及哪些產品及日期，再估算可回收價值。","SEC-COMMENTS-2025","2025-07-31")
+    add(17,"EC-END","SEC staff","NVIDIA","completion of filing review",
+        "10 September 2025, p. 1. Subject names the FY2025 10-K. File 000-23985.",
+        "Staff closed its review and reminded the company that management remained responsible for its disclosures.",
+        "審查人員通知審閱完畢，並重申管理階層仍應對公司揭露負責。",
+        "The letter gives no separate conclusion on the H20 answer, export authority or individual accounting treatment.",
+        "信函沒有就 H20 回覆、出口權限或個別會計處理另作結論。","SEC-COMMENTS-2025","2025-09-10")
+    add(18,"EC-DAY","SEC","Public record","dissemination",
+        "Daily Index of EDGAR Dissemination Feed for January 13, 2026, lines 72–74.",
+        "The daily feed lists the July request and response and September closure together.",
+        "當日索引一併列出 7 月詢問、回覆及 9 月結案信函。",
+        "The recorded filing date is different from public dissemination. No exact first reading time is inferred.",
+        "文件所載申報日與公開發布日不同。無法推定首次閱讀的確切時刻。","SEC-COMMENTS-2025")
+    add(19,"EC-PROXY","NVIDIA","NVIDIA","contingent compensation targets",
+        "2026 DEF 14A, pp. 40, 44, Performance Metrics and Goals. March setting and April trigger.",
+        "NVIDIA says its committee specified an H20 contingency in March 2025. Controls in the first fiscal half triggered lower stretch goals for revenue and adjusted operating income.",
+        "NVIDIA 表示薪酬委員會於 2025 年 3 月預設 H20 條件。上半會計年度的新管制觸發營收與調整後營業利益挑戰目標下調。",
+        "Retrospective evidence of planning at committee level. It establishes neither a cancellation clause nor knowledge by every sales desk.",
+        "這是事後披露的委員會規劃紀錄。無法證明可取消訂單，也不能推定各業務單位當時均已知情。","NV-PROXY-2026","2025-03 to 2025-04")
+    add(20,"EC-PROXY","NVIDIA","NVIDIA","performance against original targets",
+        "2026 DEF 14A, pp. 44–45, Performance Goals and Performance Achievement, and p. 48 reconciliation.",
+        "FY2026 revenue of $215.9bn and proxy-defined non-GAAP operating income of $137.3bn exceeded both original and adjusted stretch levels.",
+        "2026 會計年度營收 2,159 億美元，依委託書定義的非一般公認會計原則營業利益為 1,373 億美元。兩者都高於原定及調整後的挑戰目標。",
+        "Hold actual results fixed. The ceilings were reached either way. Behavior, service conditions and losses avoided are separate questions.",
+        "若固定實績不變，兩套目標均達獎酬上限。行為改變、服務條件與減少多少損失須分開研究。","NV-PROXY-2026","FY2026")
     return a
 
 

@@ -125,6 +125,11 @@ def brief(op, value, language="en"):
             if last:
                 yield line(local(track["name"]),f"{last['known']}  [{last['record']}] "+local(last["task"]))
         yield line(tr("Still needed","仍需取得"),local(x["role"]["missing"]))
+        for c in x["counterevidence"]:
+            yield line(c["publicBy"],local(c["title"]))
+            yield local(c["reading"])
+            yield local(c["followUp"])
+            yield line(tr("Records","紀錄"),ids(c["sources"]))
         yield tr("No actual order or savings established.","無法證實特定訂單或可節省金額。")
     elif op == "map":
         for row in x["links"]:

@@ -204,3 +204,55 @@ class HistoricalTests(TestCase):
         self.assertEqual(23,sum(r["dayOffset"]==1 for r in rows.values()))
         self.assertEqual(-2,rows["Q223"]["dayOffset"])
         self.assertNotIn("Q223",readings("2023-08-27"))
+
+    def test_retrospective_record_stays_public_for_all_desks(self):
+        # A role is not a grant of access to a particular SEC review or
+        # compensation file. Even D gets no fabricated internal chronology.
+        boundaries={"2025-03-07":(13,), "2026-01-13":range(14,19), "2026-05-12":(19,20)}
+        for when, numbers in boundaries.items():
+            names={"FD-%03d"%i for i in numbers}
+            for actor in desk.ROLE:
+                for condition in history.MODES:
+                    earlier=self.read(prior(when),actor,condition)
+                    later=self.read(when,actor,condition)
+                    for v,arrived in ((earlier,False),(later,True)):
+                        ids={r["id"] for r in v["context"]}
+                        self.assertEqual(ids&names, names if arrived else set())
+                        if not arrived:
+                            self.assertTrue(all(k.encode() not in canonical(v) for k in names))
+                        insights={r["id"] for r in v["counterevidence"]}
+                        self.assertEqual("market" in insights, v["asOf"]>="2026-01-13")
+                        self.assertEqual("incentives" in insights, v["asOf"]>="2026-05-12")
+                        self.assertTrue(all(k["id"] not in names for k in v["evaluation"]["noticeView"]))
+                        self.assertFalse(any(v["permissions"].values()))
+                        self.assertIsNone(v["evaluation"]["estimatedSavings"])
+
+    def test_march_cash_plan_is_silent_about_product_trigger(self):
+        for d in ("2025-03-07","2025-07-31","2025-08-27","2025-09-10","2026-01-12"):
+            x=self.read(d)
+            self.assertFalse(x["counterevidence"])
+            self.assertNotIn("H20",str(next(r for r in x["context"] if r["id"]=="FD-013")))
+            self.assertNotIn(b"SEC-COMMENTS-2025",canonical(x))
+        x=self.read("2026-01-13",since="2026-01-12")
+        self.assertTrue({"FD-016","FD-018"}<=set(x["change"]["contextAdded"]))
+        sale=x["counterevidence"][0]
+        self.assertEqual(sale["publicBy"],"2026-01-13")
+        self.assertEqual(sale["quantities"],dict(periodEnded="2025-07-27",responseDate="2025-07-31",
+            filingDay="2025-08-27",correspondencePublicBy="2026-01-13",revenueUSDmApprox=650,
+            daysFromCloseToLetter=4,daysFromLetterToPublic=166,daysFromRevenueDisclosureToPublic=139))
+        self.assertFalse(sale["incrementalOutcomeKnown"])
+        self.assertIsNone(sale["avoidedLossMinor"])
+
+    def test_proxy_holds_realized_results_fixed(self):
+        x=self.read("2026-05-12",since="2026-05-11")
+        award=x["counterevidence"][0]
+        self.assertEqual(award["publicBy"],"2026-05-12")
+        q=award["quantities"]
+        self.assertEqual([i["aboveOriginalUSDm"] for i in q["metrics"]],[25900,17300])
+        self.assertEqual([i["aboveRevisedUSDm"] for i in q["metrics"]],[55900,41300])
+        self.assertTrue(q["capReachedInBothAtFixedResults"])
+        self.assertEqual(q["cashPayoutCapPct"],200)
+        self.assertEqual(q["singleYearEligibleSharesCapPct"],{"CEO":150,"otherNamedExecutives":200})
+        self.assertEqual(q["mechanicalChangeAtFixedResultsPctPoints"],0)
+        self.assertFalse(award["incrementalOutcomeKnown"])
+        self.assertIsNone(award["avoidedLossMinor"])

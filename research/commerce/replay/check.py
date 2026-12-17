@@ -65,11 +65,13 @@ def audit():
         need(all(val["knownFrom"]<=when for val in r["calculations"].values()),"estimation leakage")
         need(all(val["known"]<=when and set(val["records"])<=public and
                  (not val["matchedBy"] or val["matchedBy"] in public) for val in r["geography"]),"geography leakage")
+        need(all(x["publicBy"]<=when and set(x["sources"])<=public|visible and x["avoidedLossMinor"] is None
+                 for x in r["counterevidence"]),"early or ungrounded interpretation")
         need(all(r["state"]=="open" and not r["evidenceForLot"] for r in r["unknowns"]),"lot inferred")
         snapshots.append([when,mat["digest"],r["digest"],g["digest"]])
     e=graph.index(h.LAST,rows=edges)
     return dict(denominators=views,groupSummary=e["counts"],partiesAndLabels=len(e["nodes"]),
-                events=len(rows),edition="explicit-receipt/6",resultDigest=sha(snapshots),
+                events=len(rows),edition="explicit-receipt/7",resultDigest=sha(snapshots),
                 controls=dict(execution=0,structuralDateExceptions=0,identifiedOrders=0,
                               timingAdvantageImputedToSoftware=False,avoidedLoss=None))
 

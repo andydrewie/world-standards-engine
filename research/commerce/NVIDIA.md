@@ -339,7 +339,7 @@ Break-even requires 655/1,251 of adverse cases to respond on time, approximately
 
 ### An incumbent can reverse the sign
 
-How many of those 400 effective interventions would the existing desk have accomplished anyway? Suppose the existing desk already protects 250 of the 1,000 adverse cases. The two sets might barely intersect or one might contain the other. With only those counts, the additional successes range from 150 to 400. At the stated prices and false-stop costs, that leaves **−$111.68 to +$138.32 per request**. If only 500 cases can be remedied by either desk combined, the additional successes cannot exceed 250. The result is then **−$111.68 to −$11.68**. This last limit is an extra assumption. It does not follow from 50% conditional effectiveness.
+How many of those 400 effective interventions would the existing desk have accomplished anyway? Suppose the existing desk already protects 250 of the 1,000 adverse cases. First assume the desk keeps all 250 protections and adds D, with no refund of prior fees. The two sets might barely intersect or one might contain the other. With only those counts, the additional successes range from 150 to 400. At the stated prices and false-stop costs, that leaves **−$111.68 to +$138.32 per request**. If only 500 cases can be remedied by either desk combined, the additional successes cannot exceed 250. The result is then **−$111.68 to −$11.68**. This last limit is an extra assumption. It does not follow from 50% conditional effectiveness.
 
 <picture>
   <source media="(max-width:760px)" srcset="../../docs/atlas/commerce/overlap-en-small.svg">

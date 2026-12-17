@@ -352,7 +352,8 @@ This table compares two paid checks. At the 2–4 day lag, a desk that skips a k
 
 This separate stress compares an enhanced review with a zero-fee baseline that preserves none of the modeled incremental upside. Assume 1% adverse cases, 80% timely authorized replies overall, 50% effectiveness, $100,000 upside when effective, $230 per request and 1% false alarms costing $4,000 among timely legitimate files. If **x** is the fraction of adverse cases with timely replies, net value per request is
 
-> 0.01 × x × 0.50 × $100,000 − $230 − (0.80 − 0.01 × x) × 0.01 × $4,000  
+> 0.01 × x × 0.50 × $100,000 − $230 − (0.80 − 0.01 × x) × 0.01 × $4,000
+>
 > = **$500.40 × x − $262**.
 
 Break-even requires 655/1,251 of adverse cases to respond on time, approximately **52.36%**, or at least 524 of 1,000. The [exact comparison](crit-synthesis/README.md) varies from −$262 to +$238.40. In 100,000 synthetic requests, 800 timely adverse replies give **+$138.32** per request across all 100,000. Replace 300 of these by timely replies from legitimate cases and the result becomes **−$11.80** per request at exactly the same overall coverage. At 800, the projected gross of $400 faces $230 in fees and $31.68 in false stops per request. If an existing control already preserves **34.58%** of the gross with no additional cost, even that positive margin disappears. A network can attract its easiest customers and lose economic value while meeting its headline participation target. No response rate was observed.

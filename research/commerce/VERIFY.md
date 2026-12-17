@@ -2,19 +2,21 @@
 
 [English guide](../../docs/COMMERCE.md) · [繁體中文操作](../../docs/COMMERCE.zh-Hant.md) · [Acceptance agreement](record/acceptance.md) · [Executive assessment](ASSESSMENT.md) · [Research library](README.md)
 
-**Use a private, full-history checkout.** All commands below run locally. None publishes, sends a transaction or fetches a decision. Use trusted synthetic files. A reproducible failed test is still a failed test. The runner reports those explicitly. It will never mark a decision system ready for use.
+**Use a private checkout with all Phase II history.** All commands below run locally. None publishes, sends a transaction or fetches a decision. Use trusted synthetic files. A reproducible failed test is still a failed test. The runner reports those explicitly. It will never mark a decision system ready for use.
 
 ## 1 · Identify the release
 
-Check the delivery manifest before opening executable material. Use the provided branch directly or clone its private bundle. A normal source archive lacks the historical objects used by some challenges. The bundle is limited to the named development history and its ancestors. Git records do not contain the private research workspace, original media library, licensed publisher caches or browser binaries.
+Check the delivery manifest before opening executable material. Use the provided branch directly or unpack the private archive and clone its local `WSE.git` directory. An ordinary snapshot lacks historical objects required by some comparisons. The supplied repository has one branch, the complete Phase II sequence and the same 34 commits of earlier public history available at intake. It preserves the existing shallow boundary at `f44c1848968ce426d1d0f15287040145a4507a88`. It is independent of the original machine and contains no other branch histories beyond the ancestors of that branch. Git records do not contain the private research workspace, original media library, licensed publisher caches or browser binaries.
 
 ~~~sh
-git clone --no-tags --single-branch -b development/verifiable-global-commerce-II \
-  WSE.bundle wse-review
+git clone --no-local --no-tags --single-branch -b development/verifiable-global-commerce-II \
+  ./WSE.git wse-review
 cd wse-review
 git rev-parse HEAD HEAD^{tree}
 git merge-base --is-ancestor 3370492ac3ec1ea408214b467b5d4751bc7934c0 HEAD
-git fsck --full --no-dangling
+git fsck --full --strict --no-dangling
+git rev-parse --is-shallow-repository
+git rev-list --max-parents=0 HEAD
 git status --short --branch
 ~~~
 
@@ -164,6 +166,8 @@ Keep the primary material separate from the synthetic cases. Acceptance on synth
 請先核對私人交付包清單、Git 版本及原始碼樹。離線閱讀器只能查看預先算好的範例。修改自訂交易須在本機執行評估器。第三節列出最短重現路徑，將 `--brief en` 改成 `--brief zh` 即可閱讀繁體中文摘要。
 
 第四節的 `--list` 可先列出每一項命令及預期結束碼。`--all` 加上瀏覽器、向量圖與既有功能，另指定 `--site` 才會檢查綁定版本的完整網站及影片。請用全新的專案外目錄，查看 `receipt.json` 和逐項紀錄。原始檔與授權條款須依第六節分開檢查。
+
+解壓縮後，依第一節由本地 `WSE.git` 複製。包含第二期全部開發歷程與原先既有的 34 筆公開提交。既有歷程起點維持在 `f44c184`，不需連線補抓更早版本。
 
 三項負面測試必須保留。舊評分認為 W03、W06 可送審，新條件仍要求補證。另一項爭議是兩份檔案之間能否反向沿用更正。E08 則多攔一件角色有爭議的訂單。一般模式確認失敗可重現，`--strict` 會把這些差異列為不通過。沒有任何測試能授權出貨、付款或公開資料。
 

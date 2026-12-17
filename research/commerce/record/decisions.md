@@ -234,3 +234,7 @@ An operator can file an adverse statement under the wrong role. The old test exp
 ## 46 · Identify a retry without retaining a report
 
 The [custodian experiment](../custody/README.md) uses an independently assigned request number per act. Reuse that number across recovery and bind disposition and acceptance to the actual terms. Require independent confirmation of the current generation before trusting the minimal status. Preserve a current visible hold even if the register cannot be consulted. A second digest office helps with an isolated restore. The experiment does not establish independence of two stores on one host. Loss before intake, fresh identities for duplicates and coordinated rollback remain unsafe. Do not activate the experiment in the normal decision path or claim that a distributed ledger would repair those gaps.
+
+## 47 · Preserve the actual ancestry boundary
+
+The intake repository ends at public commit `f44c184` with an older parent outside its local object set. Preserve that shallow boundary explicitly. Export only this Phase II branch via a local, single-branch Git transport. Keep the object pack, index, branch reference, symbolic head, minimal bare configuration and shallow marker. Do not copy local remote URLs, configuration, worktree references, credentials, hooks, extraneous objects or other private branches. Test a second independent clone, its tree, reachability, the original public base, strict Git object integrity and reproduction. Earlier public history is unnecessary for these comparisons.

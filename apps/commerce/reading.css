@@ -182,7 +182,7 @@ h1+.lead{font-size:1.15rem;line-height:1.5;color:var(--mid)}
 @media print{
  article+article{border:none;margin:0}
  .print-stamp+h1{margin-top:9pt}
- .crossref li{font-size:10pt}
+ .crossref li{font-size:10pt;padding:.46rem 0;margin:0}
 }
 
 article>.no-print{margin-top:2rem;border-top:1px solid var(--line);padding:.9rem 0 .2rem}

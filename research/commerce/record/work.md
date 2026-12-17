@@ -146,3 +146,9 @@ The integrated candidate at `f511c5d` received both dated shareholder informatio
 * The service replay exposed [E08](../attribution/README.md). Repeated 107 live responses reproduced the revised result. Preserve the extra hold and keep all earlier failures in the strict release decision.
 * Froze the [recovery experiment](custody-plan.md) separately. Reproduced the duplicate and rollback, then challenged the loss of a reply, two writers, corrupted stores and 16 interrupted transitions. A stable request number cannot identify duplicate issuance under another number. Matched rollback and loss before first intake still defeat it.
 * Local release work now requires a clean clone of the final branch, inherited, formal and browser checks, media and private overlay comparison, a sensitive-content review and a receipt outside the examined tree. No production pilot, public deployment or professional sign-off.
+
+## 20:05–20:10 UTC · Private handoff checks
+
+* All ten original intake file hashes still match. A read-only check of GitHub returned the same public main and Pages heads as at intake. No public action.
+* The first single-branch transfer included 34 public commits and 214 private commits. Preserving the original shallow marker made a local, independently verifiable repository possible without fetching older unrelated history. Check the final count on the delivery manifest.
+* The recovery experiment reproduced on four further runs. The intermediate reader yielded 988 HTML documents, 914 viewport readings and six vector print editions. A final typesetting pass reduces excess space between references. Rebuild the final release and record those results outside this tree.

@@ -1,0 +1,2281 @@
+{
+  "edition": "participation/1",
+  "cutoff": "2026-12-17",
+  "scope": "Private source and arithmetic audit. No account, deployment, commercial trial, transaction, breach or legal disposition.",
+  "clock": "recordDay denotes the edition, source statement, filing, code snapshot or observation specified in edition. It is not a general availability or effectiveness claim. observed is UTC retrieval in this workspace. lastModified is HTTP metadata when available.",
+  "rights": "Publisher materials remain with their owners. URLs, short search cues, observations, factual transcriptions and hashes only. No redistribution rights inferred.",
+  "method": "Each body digest covers decoded HTTP entity bytes after transport decompression. Ranges are NFKC whitespace-folded Unicode code point offsets [begin,end) within page 1 for markup or JSON, or each one-based PDF page. See verify.py. Labels and interpretations are analyst judgements, pending specialist review.",
+  "origin": "Grouping is conservative. Related issuers, common signers, alternate versions, exhibits and their indexes are not separate confirmations of a transaction.",
+  "sources": [
+    {
+      "id": "cwms",
+      "publisher": "CoreWeave · SEC EDGAR",
+      "title": "Microsoft MSA · S-1 EX-10.23",
+      "edition": "Redacted public exhibit. Filing date in cited record.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000119312525044231/d899798dex1023.htm",
+      "observed": "2026-12-17T19:02:28Z",
+      "lastModified": "2025-03-03T22:01:25+00:00",
+      "kind": "html",
+      "size": 112980,
+      "sha256": "22ae32dc7180d696f5eb6e52bc01ee5f52a59f0805a5fea936d54925833a55c5",
+      "pageChars": [
+        52339
+      ],
+      "hints": "Limited to filed terms. §6(a) confidential terms omitted.",
+      "pins": [
+        {
+          "locator": "§§1(f,n), 2(a)",
+          "page": 1,
+          "begin": 1846,
+          "end": 5008,
+          "sha256": "6671014673b822dbae9ea8ad61cace6e88294c57d3daef72a7f4bad88bef367d",
+          "anchor": "f. “ End User ”",
+          "about": "Specified quantity and kind. Services to the customer’s customers are contemplated."
+        },
+        {
+          "locator": "§§3(c–d), 3(g), 4(a)",
+          "page": 1,
+          "begin": 11842,
+          "end": 16525,
+          "sha256": "9a926f97bf98a0b07f57c3c5d37d0b755443befecc6a576195e378b1801f5508",
+          "anchor": "unless mutually agreed",
+          "about": "Nonaffiliate resale condition, restricted disclosure and prompt incident notification and assistance."
+        },
+        {
+          "locator": "§§4(g), 6, 7(a)",
+          "page": 1,
+          "begin": 21347,
+          "end": 24489,
+          "sha256": "aae04e52c1f22c66a492a73b60e63b6f0504f3a3d6ed9a89334901aa8c2e7b48",
+          "anchor": "g. Aggregate Statistics",
+          "about": "Statistics restrictions, redacted confidentiality, knowledge qualifier."
+        },
+        {
+          "locator": "§§10(b–c)",
+          "page": 1,
+          "begin": 34071,
+          "end": 39012,
+          "sha256": "af623a907dfd3c51448aa892f351c663aafe40256557de3da079a95c89b60a6b",
+          "anchor": "forty-five (45) days",
+          "about": "Cure, period, conditional transfer, credit, continuation and exceptions."
+        },
+        {
+          "locator": "§§11(a,b)",
+          "page": 1,
+          "begin": 39173,
+          "end": 40986,
+          "sha256": "3db362711e5fab4e57a41a82969298bf88ca9996034fcccbcc6956f2b12d7145",
+          "anchor": "11. PAYMENT OF FEES",
+          "about": "Payment, local document priority and the apparent cure cross-reference."
+        },
+        {
+          "locator": "§§13(b,e,f)",
+          "page": 1,
+          "begin": 46381,
+          "end": 49945,
+          "sha256": "a08393445a5c4439d838746a6865b1ce2fac3ca03a11a16c6378b5c10274c68a",
+          "anchor": "b. Governing Law",
+          "about": "New York, priority, and two notice directions."
+        },
+        {
+          "locator": "signature page",
+          "page": 1,
+          "begin": 52120,
+          "end": 52158,
+          "sha256": "575c9b50bc78b8738045767a87a96e677d7c0a32f57fd4d5c5bf5f85b4bae14d",
+          "anchor": "Feb 22, 2023 Feb",
+          "about": "Dates on face."
+        }
+      ],
+      "recordDay": "2025-03-03",
+      "origin": "CoreWeave"
+    },
+    {
+      "id": "cwnv",
+      "publisher": "CoreWeave · SEC EDGAR",
+      "title": "NVIDIA MSA · S-4/A EX-10.31",
+      "edition": "Redacted public exhibit. Filing date in cited record.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000114036125036118/ny20053122x6_ex10-31.htm",
+      "observed": "2026-12-17T19:02:29Z",
+      "lastModified": "2025-09-25T19:33:20+00:00",
+      "kind": "html",
+      "size": 127046,
+      "sha256": "6bef14c2e268bbd34093202dd0f57ba5f0d788e8d973ed3300cd2fb869ac189e",
+      "pageChars": [
+        52627
+      ],
+      "hints": "NVIDIA is the service customer here. No attribution to any order.",
+      "pins": [
+        {
+          "locator": "§§1(g,m,o,p,q), 2(a)",
+          "page": 1,
+          "begin": 2021,
+          "end": 6039,
+          "sha256": "6695a2e9a06fa7c6017c8ae489e363f3f66bb9fb654a7bccdb43fdaa99342141",
+          "anchor": "g. “ End User ”",
+          "about": "User, affiliate, protected data, reservation, incident, delegation and redacted capacity rule."
+        },
+        {
+          "locator": "§§3(c,d)",
+          "page": 1,
+          "begin": 12656,
+          "end": 14697,
+          "sha256": "4bb5c2fb0fb1653378635a99f517ed57d7247c74b88ef50a1627f470b6f820a0",
+          "anchor": "Customer will state",
+          "about": "Flow-down, optional monitoring, written instructions and official demand procedure."
+        },
+        {
+          "locator": "§§3(g), 4(a)",
+          "page": 1,
+          "begin": 16251,
+          "end": 17937,
+          "sha256": "2fae894ff20b4ebcc249569a0b9dd3036c99e146cdc893d9793cf0a6856b0d20",
+          "anchor": "g. Notification by Customer",
+          "about": "Customer notice and assistance. Provider service and legal-purpose limits."
+        },
+        {
+          "locator": "§§4(f,g)",
+          "page": 1,
+          "begin": 21100,
+          "end": 23491,
+          "sha256": "6b979420532d4c7cce38990658c6b0cd70ea905ac4159948f52953c914036bcd",
+          "anchor": "f. Notification by CoreWeave",
+          "about": "Provider notice and assistance. Statistics scope."
+        },
+        {
+          "locator": "§6(a–d)",
+          "page": 1,
+          "begin": 26916,
+          "end": 31233,
+          "sha256": "797fcc14ace6cfd33bfc6c656624fc9227a303ca8d5a18aa96f8981d5f5c4bf3",
+          "anchor": "6. CONFIDENTIALITY",
+          "about": "Representatives, need, written approval, narrow exceptions, archival and compelled routes."
+        },
+        {
+          "locator": "§§10(b,c)",
+          "page": 1,
+          "begin": 39158,
+          "end": 42881,
+          "sha256": "384db533eb1727755240eb40d491d3f48c222b6cb20b0266166a3af15f665765",
+          "anchor": "10. TERM AND TERMINATION",
+          "about": "User-specific relief, repeated breach escalation, cure and reconfiguration."
+        },
+        {
+          "locator": "§§13(b,e,f)",
+          "page": 1,
+          "begin": 47850,
+          "end": 50826,
+          "sha256": "d53146f94020a70e9e6fd1729ec33c82340da634e7f26094b12599ab9f429151",
+          "anchor": "b. Governing Law",
+          "about": "New York, priority and redacted notice periods."
+        }
+      ],
+      "recordDay": "2025-09-25",
+      "origin": "CoreWeave"
+    },
+    {
+      "id": "cwme",
+      "publisher": "CoreWeave · SEC EDGAR",
+      "title": "Meta Platforms MSA · 8-K EX-10.1",
+      "edition": "Redacted public exhibit. Filing date in cited record.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962825000050/redactedmetamsa929finald.htm",
+      "observed": "2026-12-17T19:02:27Z",
+      "lastModified": "2025-09-30T13:00:42+00:00",
+      "kind": "html",
+      "size": 60096,
+      "sha256": "21d83bf7ecacd6fbd7199c9b548f7a47fbeb8820559ac5070433a137e3a9a2c1",
+      "pageChars": [
+        53304
+      ],
+      "hints": "Use the applicable order. Check required writing and recipients separately.",
+      "pins": [
+        {
+          "locator": "opening and §1(i,q)",
+          "page": 1,
+          "begin": 632,
+          "end": 6312,
+          "sha256": "90f827d3bad23aed45cb583321a84b8c7eae3e289b1bb31666ddf3e3b0b99431",
+          "anchor": "the customer named above",
+          "about": "Customer group, individual and reservation meanings."
+        },
+        {
+          "locator": "§7(a–f)",
+          "page": 1,
+          "begin": 25219,
+          "end": 29336,
+          "sha256": "6050171f704db223a1f66145d34f51bf7e7d5b5ad6947dd9b73c23ada8867067",
+          "anchor": "7. CONFIDENTIALITY",
+          "about": "Order terms confidential, need, exceptions, conflict and publicity limits."
+        },
+        {
+          "locator": "§§15(a,c,d)",
+          "page": 1,
+          "begin": 46892,
+          "end": 50539,
+          "sha256": "bf7b85ec02a660b87b44f796f4eb8c6a9fd6681f7e9e98a8ecc5335675bb7a0d",
+          "anchor": "a. Governing Law",
+          "about": "New York, different precedence and notice directions. Addresses partly withheld."
+        }
+      ],
+      "recordDay": "2025-09-30",
+      "origin": "CoreWeave"
+    },
+    {
+      "id": "cwoa",
+      "publisher": "CoreWeave · SEC EDGAR",
+      "title": "OpenAI OpCo bare metal MSA · 8-K EX-10.1",
+      "edition": "Redacted public exhibit. Filing date in cited record.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000119312525216497/d17274dex101.htm",
+      "observed": "2026-12-17T19:02:29Z",
+      "lastModified": "2025-09-25T13:01:02+00:00",
+      "kind": "html",
+      "size": 93634,
+      "sha256": "08cfb77a9e7ca46a41c33cd659f62fe07a40dd062d5904da97f96d9b69b83717",
+      "pageChars": [
+        69167
+      ],
+      "hints": "§10(d,e) refer to 10(f). The visible 10(f) is survival. Confirmation is necessary.",
+      "pins": [
+        {
+          "locator": "§§1(n), 2(a)",
+          "page": 1,
+          "begin": 3831,
+          "end": 6043,
+          "sha256": "de8b046dc6e4395f7a2bb586dab437a00187a0592cb80edb1b777cda8c913066",
+          "anchor": "n. “ Reserved Instances ”",
+          "about": "Specified configuration. Customers of customer."
+        },
+        {
+          "locator": "§4(a)",
+          "page": 1,
+          "begin": 15028,
+          "end": 15988,
+          "sha256": "ed0337c6cc6698805de6e9609b01570252c92949e19dbc12dd02193c49b7a92c",
+          "anchor": "a. CoreWeave Access to Information",
+          "about": "Protected data and disclosure restrictions."
+        },
+        {
+          "locator": "§6(b–d)",
+          "page": 1,
+          "begin": 27881,
+          "end": 32202,
+          "sha256": "922409aeb155401056a020b8b993d72b8aeeeca18a0e7e76b78060690a3f1258",
+          "anchor": "b. Confidentiality Obligations",
+          "about": "Need, restrictions and exceptions."
+        },
+        {
+          "locator": "§§10(b,d–f)",
+          "page": 1,
+          "begin": 48577,
+          "end": 54804,
+          "sha256": "ffb3a0538639f9312d96e23f7fd967864bf488285540d2d4caae6a6771021391",
+          "anchor": "10. TERM AND TERMINATION",
+          "about": "Conditional transition, conflicting reference, timing, disposition and sale credit."
+        },
+        {
+          "locator": "§11(c)",
+          "page": 1,
+          "begin": 56580,
+          "end": 57021,
+          "sha256": "c2e1ad93427957a1e91ce642898d6922bd67612115a1d2b8dd6943400749d6c0",
+          "anchor": "c. Notification of Reportable Event",
+          "about": "Prospective inability to pay, notice delay withheld."
+        },
+        {
+          "locator": "§§13(b,e,f)",
+          "page": 1,
+          "begin": 61487,
+          "end": 66216,
+          "sha256": "9d93a8a72040eb6065b5b48df871cc282ed4be9d924c6c12f4bb79b9ee1aaefd",
+          "anchor": "b. Governing Law",
+          "about": "New York, terms of questionnaires, priority and notice periods."
+        }
+      ],
+      "recordDay": "2025-09-25",
+      "origin": "CoreWeave"
+    },
+    {
+      "id": "sec-nvindex",
+      "publisher": "CoreWeave · SEC EDGAR",
+      "title": "S-4/A exhibit index",
+      "edition": "SEC filing date",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000114036125036118/ny20053122x6_s4a.htm",
+      "observed": "2026-12-17T19:08:29Z",
+      "lastModified": "2025-09-25T19:33:20+00:00",
+      "kind": "html",
+      "size": 9294476,
+      "sha256": "34b0079e2cee604c3bea3793fd9fb9baf992668b75f1335e46e67de9283e40fc",
+      "pageChars": [
+        2207422
+      ],
+      "hints": "Check signatures, effectiveness and orders independently.",
+      "pins": [
+        {
+          "locator": "EX-10.31",
+          "page": 1,
+          "begin": 2196459,
+          "end": 2196553,
+          "sha256": "d4bb751d1a6d971252fbf209545b33057877e7c75012f4983c40276686c24521",
+          "anchor": "Master Services Agreement between CoreWeave,",
+          "about": "Date ascribed to agreement."
+        }
+      ],
+      "recordDay": "2025-09-25",
+      "origin": "CoreWeave"
+    },
+    {
+      "id": "sec-me8",
+      "publisher": "CoreWeave · SEC EDGAR",
+      "title": "8-K Meta exhibit index",
+      "edition": "SEC filing date",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962825000050/crwv-20250925.htm",
+      "observed": "2026-12-17T19:08:29Z",
+      "lastModified": "2025-09-30T13:00:42+00:00",
+      "kind": "html",
+      "size": 29222,
+      "sha256": "2bf07077dfb96e2bbc007de0e039026ba506ef4a353d567fa46b532a6251c764",
+      "pageChars": [
+        5014
+      ],
+      "hints": "Check signatures, effectiveness and orders independently.",
+      "pins": [
+        {
+          "locator": "Item 9.01, EX-10.1",
+          "page": 1,
+          "begin": 4087,
+          "end": 4186,
+          "sha256": "dbffd0105a3e7c316e7e3877130a022ffd5d938c829ddac5f7439476022e4922",
+          "anchor": "Master Services Agreement between CoreWeave,",
+          "about": "Date ascribed to agreement."
+        }
+      ],
+      "recordDay": "2025-09-30",
+      "origin": "CoreWeave"
+    },
+    {
+      "id": "sec-oa8",
+      "publisher": "CoreWeave · SEC EDGAR",
+      "title": "8-K OpenAI OpCo exhibit index",
+      "edition": "SEC filing date",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000119312525216497/d17274d8k.htm",
+      "observed": "2026-12-17T19:08:29Z",
+      "lastModified": "2025-09-25T13:01:02+00:00",
+      "kind": "html",
+      "size": 26363,
+      "sha256": "a0919a3492aa84bacba7b7a65db33041a5b3440f7c72788a919348c6bb20c9bd",
+      "pageChars": [
+        4637
+      ],
+      "hints": "Check signatures, effectiveness and orders independently.",
+      "pins": [
+        {
+          "locator": "Item 9.01, EX-10.1",
+          "page": 1,
+          "begin": 3717,
+          "end": 3806,
+          "sha256": "852b962a6be077a7c72487b1a32ad7eacdfac03ef1865a27c7b873135596f876",
+          "anchor": "Master Services Agreement between CoreWeave,",
+          "about": "Date ascribed to agreement."
+        }
+      ],
+      "recordDay": "2025-09-25",
+      "origin": "CoreWeave"
+    },
+    {
+      "id": "sec-index",
+      "publisher": "SEC",
+      "title": "CIK 0001769628 submissions",
+      "edition": "Public EDGAR index observed",
+      "url": "https://data.sec.gov/submissions/CIK0001769628.json",
+      "observed": "2026-12-17T19:08:28Z",
+      "lastModified": null,
+      "kind": "json",
+      "size": 157035,
+      "sha256": "09b00cc31d155af5ffe74ceac7ef73f5f46ce211a9ee52762c2aa6a246ad390c",
+      "pageChars": [
+        173153
+      ],
+      "hints": "Rolling data, current index does not establish earliest visibility.",
+      "pins": [
+        {
+          "locator": "accessionNumber list",
+          "page": 1,
+          "begin": 52036,
+          "end": 52272,
+          "sha256": "34c497626650d0ce2a13cb9b66d44be6f4035a7f6bfe425d93bd8018ca81e3c0",
+          "anchor": "0001769628-25-000050",
+          "about": "Match filing and acceptance dates by row position."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "CoreWeave"
+    },
+    {
+      "id": "sec-index1",
+      "publisher": "SEC",
+      "title": "CIK 0001769628 submissions",
+      "edition": "Public EDGAR index observed",
+      "url": "https://data.sec.gov/submissions/CIK0001769628-submissions-001.json",
+      "observed": "2026-12-17T19:08:28Z",
+      "lastModified": null,
+      "kind": "json",
+      "size": 30555,
+      "sha256": "05875c4e08360bd47b8bcee1bdc02846ad8d89013ae4d32f00830baf791baf6f",
+      "pageChars": [
+        33658
+      ],
+      "hints": "Rolling data, current index does not establish earliest visibility.",
+      "pins": [
+        {
+          "locator": "accessionNumber list",
+          "page": 1,
+          "begin": 9650,
+          "end": 9670,
+          "sha256": "dc0e06f9768f1c407374a8b551008b9a1d3a60ce93bd5436c855a558a787564e",
+          "anchor": "0001193125-25-044231",
+          "about": "Match filing and acceptance dates by row position."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "CoreWeave"
+    },
+    {
+      "id": "aws-history",
+      "publisher": "Amazon Web Services",
+      "title": "EC2 User Guide · Document history",
+      "edition": "Living documentation observed. No original publication inferred.",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/DocumentHistory.html",
+      "observed": "2026-12-17T19:01:46Z",
+      "lastModified": "2026-12-17T17:55:09+00:00",
+      "kind": "html",
+      "size": 224491,
+      "sha256": "47e93ae79d64a017230afe5f5a57d25a2e10f14f4c9d9d919f9714d669a23c51",
+      "pageChars": [
+        118924
+      ],
+      "hints": "History entries date statements in the consolidated log. No proof of a past installation or precise live text.",
+      "pins": [
+        {
+          "locator": "On-Demand Capacity Reservation sharing",
+          "page": 1,
+          "begin": 86334,
+          "end": 86452,
+          "sha256": "c4aa430e9b2b2b9e2abef10d8ee163fa68e91e8fce6a42ae32a1022e31951c6b",
+          "anchor": "On-Demand Capacity Reservation sharing You",
+          "about": "Vendor dates basic cross-account sharing."
+        },
+        {
+          "locator": "Billing assignment for shared Capacity Reservations",
+          "page": 1,
+          "begin": 61131,
+          "end": 61354,
+          "sha256": "079094d204ab029db382ceae01b496c20f5390c3e96dcdcd00b82c23423d2b08",
+          "anchor": "Billing assignment for shared Capacity",
+          "about": "Vendor dates reassignment."
+        },
+        {
+          "locator": "New EC2 Capacity Manager",
+          "page": 1,
+          "begin": 50860,
+          "end": 51101,
+          "sha256": "85c39e3bf66a681eb06f8c9e402eedcc6170598882c5c719796ed41e33a699f3",
+          "anchor": "New EC2 Capacity Manager Amazon",
+          "about": "Date in product history."
+        },
+        {
+          "locator": "Capacity Blocks sharing",
+          "page": 1,
+          "begin": 45952,
+          "end": 46076,
+          "sha256": "f965bdee53e9dcc4bdf50a79475c7857d72c76591521aca0c5492725c5e767a3",
+          "anchor": "Capacity Blocks sharing You",
+          "about": "Within organization."
+        },
+        {
+          "locator": "Capacity Reservation unsharing behavior",
+          "page": 1,
+          "begin": 21393,
+          "end": 21636,
+          "sha256": "b17decc42b7d809a068bff36a2b77645e7b2a79d417a340aa4fe08d2daeb4f80",
+          "anchor": "Capacity Reservation unsharing behavior Added",
+          "about": "New explanatory material."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "AWS"
+    },
+    {
+      "id": "aws-shared",
+      "publisher": "Amazon Web Services",
+      "title": "EC2 · Shared Capacity Reservations",
+      "edition": "Living documentation observed. No original publication inferred.",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/capacity-reservation-sharing.html",
+      "observed": "2026-12-17T19:02:10Z",
+      "lastModified": "2026-12-17T17:55:56+00:00",
+      "kind": "html",
+      "size": 21784,
+      "sha256": "8758c99d9e2a3eb0b07184caca8a1322d5ec8acc796121275ce1db3be0594b15",
+      "pageChars": [
+        7401
+      ],
+      "hints": "No legal actor identification from an account alone.",
+      "pins": [
+        {
+          "locator": "opening, Prerequisites and Related services",
+          "page": 1,
+          "begin": 396,
+          "end": 3152,
+          "sha256": "7024098e0194e1e8aee36616aa83ef1ce89ca7e6f03c82184b47fbbdf3dcd226",
+          "anchor": "Capacity Reservation sharing enables",
+          "about": "Eligible owner, consumer, state, tenancy and organization choices."
+        },
+        {
+          "locator": "Shared Capacity Reservation permissions to Billing and metering",
+          "page": 1,
+          "begin": 4697,
+          "end": 6428,
+          "sha256": "94f86aa1228f32a78cd146c652fb3685daa3e7c59d6e49c21b97fad4a359f7b3",
+          "anchor": "Owners are responsible",
+          "about": "Control boundaries and default billing."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "AWS"
+    },
+    {
+      "id": "aws-share-cr",
+      "publisher": "Amazon Web Services",
+      "title": "EC2 · Share a Capacity Reservation",
+      "edition": "Living documentation observed. No original publication inferred.",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/sharing-cr.html",
+      "observed": "2026-12-17T19:03:11Z",
+      "lastModified": "2026-12-17T17:56:23+00:00",
+      "kind": "html",
+      "size": 18338,
+      "sha256": "0d7b14e7db50ad86895f22cf7d85b9bfc1120fc1302031bd94fec3a447b32fe5",
+      "pageChars": [
+        4059
+      ],
+      "hints": "Open matching can change coverage without a fresh launch. No service-level timing.",
+      "pins": [
+        {
+          "locator": "opening and Important",
+          "page": 1,
+          "begin": 222,
+          "end": 2570,
+          "sha256": "27dba2464ba8d018b95dad2469ce183ef4f259fde0b497cfb9fe1a9add7db8a3",
+          "anchor": "When you share a Capacity",
+          "about": "Running and new matching instances, invitation paths and caveat on access."
+        },
+        {
+          "locator": "Console",
+          "page": 1,
+          "begin": 2913,
+          "end": 3004,
+          "sha256": "82d92c04d646025a26a0b4c99183c523e92353c14f9cf69ccf3c14440b80e6e1",
+          "anchor": "It could take a few",
+          "about": "Access delay possible."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "AWS"
+    },
+    {
+      "id": "aws-end",
+      "publisher": "Amazon Web Services",
+      "title": "EC2 · Stop sharing a Capacity Reservation",
+      "edition": "Living documentation observed. No original publication inferred.",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/unsharing-cr.html",
+      "observed": "2026-12-17T19:02:10Z",
+      "lastModified": "2026-12-17T17:55:25+00:00",
+      "kind": "html",
+      "size": 16263,
+      "sha256": "1a90ddd2b477b793ace8e9d3760900e141a8e2bb4d71385277c38d6da539fc89",
+      "pageChars": [
+        2539
+      ],
+      "hints": "Owner withdrawal under stated path. No conclusion on the entire contract or every access path.",
+      "pins": [
+        {
+          "locator": "opening and two rules",
+          "page": 1,
+          "begin": 243,
+          "end": 800,
+          "sha256": "a971d15dd30b140ca3826d89afb0a616215b5d63ecd1b03f13d2e77d4af98627",
+          "anchor": "The Capacity Reservation owner can",
+          "about": "No new launch after unsharing. Existing running instances remain in the reservation."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "AWS"
+    },
+    {
+      "id": "aws-cancel",
+      "publisher": "Amazon Web Services",
+      "title": "EC2 · Cancel a Capacity Reservation",
+      "edition": "Living documentation observed. No original publication inferred.",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/capacity-reservations-release.html",
+      "observed": "2026-12-17T19:03:12Z",
+      "lastModified": "2026-12-17T17:55:18+00:00",
+      "kind": "html",
+      "size": 26524,
+      "sha256": "1d10e1e12fa1fab122259f21952eb459364c1a75ff56479ee92ad1b5ffb6c983",
+      "pageChars": [
+        7864
+      ],
+      "hints": "Cancellation and unsharing give different coverage.",
+      "pins": [
+        {
+          "locator": "opening notes",
+          "page": 1,
+          "begin": 295,
+          "end": 1187,
+          "sha256": "609791178960610b37b813c7eaa7f34e5c279d871bbaeafabf22dd19eb39b62a",
+          "anchor": "You can cancel a Capacity",
+          "about": "Cancellation charges and continued use outside the reservation. Block exception."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "AWS"
+    },
+    {
+      "id": "aws-launch",
+      "publisher": "Amazon Web Services",
+      "title": "EC2 · Launch instances into an existing Capacity Reservation",
+      "edition": "Living documentation observed. No original publication inferred.",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/capacity-reservations-launch.html",
+      "observed": "2026-12-17T19:03:12Z",
+      "lastModified": "2026-12-17T17:55:23+00:00",
+      "kind": "html",
+      "size": 26886,
+      "sha256": "a3efcd52d5b0f6ea59d850150c8373cef19e40d26aa527a08ba7320ded9eaae1",
+      "pageChars": [
+        8072
+      ],
+      "hints": "Technical eligibility does not guarantee fulfillment.",
+      "pins": [
+        {
+          "locator": "Prerequisites and Console",
+          "page": 1,
+          "begin": 300,
+          "end": 2293,
+          "sha256": "348350bc0763a89f55baae56ccc66168cfd959a6a55602e56ee2ebb2bea36b99",
+          "anchor": "You can only launch an",
+          "about": "Matching, sufficient capacity, active, different targeting cases."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "AWS"
+    },
+    {
+      "id": "aws-view",
+      "publisher": "Amazon Web Services",
+      "title": "EC2 · View the state of a Capacity Reservation",
+      "edition": "Living documentation observed. No original publication inferred.",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/capacity-reservations-view.html",
+      "observed": "2026-12-17T19:03:11Z",
+      "lastModified": "2026-12-17T17:55:40+00:00",
+      "kind": "html",
+      "size": 20407,
+      "sha256": "60fc0a63bd0d8b6a8004aaa3c583eda3d3fbe392a130c1f7d1c0dcb450f73b26",
+      "pageChars": [
+        4724
+      ],
+      "hints": "Five-minute statement addresses creation state only.",
+      "pins": [
+        {
+          "locator": "opening",
+          "page": 1,
+          "begin": 358,
+          "end": 783,
+          "sha256": "50ca702d5656ca515da13d243cf4e037b1bfe8c929714b2f53f0a041fc5d4526",
+          "anchor": "Due to the eventual consistency",
+          "about": "Possible lag in displayed state after creation."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "AWS"
+    },
+    {
+      "id": "aws-usage",
+      "publisher": "Amazon Web Services",
+      "title": "EC2 API · GetCapacityReservationUsage",
+      "edition": "Living documentation observed. No original publication inferred.",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetCapacityReservationUsage.html",
+      "observed": "2026-12-17T19:01:45Z",
+      "lastModified": "2026-12-17T17:55:32+00:00",
+      "kind": "html",
+      "size": 25327,
+      "sha256": "5a0cb406255dc4ae27c976e0a57556fb7d0322c53900acd4a002b5ac7c9a228a",
+      "pageChars": [
+        5955
+      ],
+      "hints": "No promise to identify an idle consumer or a continuing former consumer individually after unsharing.",
+      "pins": [
+        {
+          "locator": "opening and Response Elements",
+          "page": 1,
+          "begin": 275,
+          "end": 2783,
+          "sha256": "f2d0904727b849325d50b39a6135f5a47186ec06a8307bbe0dccc391dddfa669",
+          "anchor": "Gets usage information",
+          "about": "Owner and current users when shared, otherwise owner. Remaining count, pagination."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "AWS"
+    },
+    {
+      "id": "aws-billa",
+      "publisher": "Amazon Web Services",
+      "title": "EC2 · Billing assignment for shared Capacity Reservations",
+      "edition": "Living documentation observed. No original publication inferred.",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/assign-billing.html",
+      "observed": "2026-12-17T19:02:13Z",
+      "lastModified": "2026-12-17T17:55:40+00:00",
+      "kind": "html",
+      "size": 22913,
+      "sha256": "6b8a5723a3bf661652a41657efc95867aa5ec725d2ce5ce3d3b1fce2beb184b5",
+      "pageChars": [
+        6399
+      ],
+      "hints": "Unused capacity can be charged to a different account. No resale inference.",
+      "pins": [
+        {
+          "locator": "opening, Important, How it works",
+          "page": 1,
+          "begin": 352,
+          "end": 3244,
+          "sha256": "67f04860f7b063818b7df3d6c0f156b2e354b22366ddc3bf866dc4caf71f9dfe",
+          "anchor": "By default, when a Capacity",
+          "about": "No additional privileges, consolidated payer, 12-hour acceptance and timeout."
+        },
+        {
+          "locator": "Cost and Usage Report tables and Considerations",
+          "page": 1,
+          "begin": 3345,
+          "end": 5697,
+          "sha256": "a15a5910a4ab5fdf864597428074413771b0b2b0436dcb8c0402ac3a27ead909",
+          "anchor": "The following table shows which",
+          "about": "Line item locations and revocation on end of sharing."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "AWS"
+    },
+    {
+      "id": "aws-block",
+      "publisher": "Amazon Web Services",
+      "title": "EC2 · Capacity Blocks for ML",
+      "edition": "Living documentation observed. No original publication inferred.",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-blocks.html",
+      "observed": "2026-12-17T19:02:11Z",
+      "lastModified": "2026-12-17T17:55:12+00:00",
+      "kind": "html",
+      "size": 37284,
+      "sha256": "53180653c40a30ea5c18c0f5583c0b7b9869a52971995fba638a008c928eb7b9",
+      "pageChars": [
+        9142
+      ],
+      "hints": "Do not generalize across instance types, locations or dates.",
+      "pins": [
+        {
+          "locator": "Supported instance types and Regions",
+          "page": 1,
+          "begin": 2921,
+          "end": 4035,
+          "sha256": "c7d44fb227121c519f40c0d73eebe1929ed2bd01baca5d4f54b27330810854d9",
+          "anchor": "Instance Capacity Blocks Instance type",
+          "about": "Selected instance families."
+        },
+        {
+          "locator": "Considerations",
+          "page": 1,
+          "begin": 5659,
+          "end": 6835,
+          "sha256": "f04eb3c37824c36ef3666bbe9cfebcb02ec22b591291d38154f961d708fe2a63",
+          "anchor": "You can describe Capacity Block",
+          "about": "Final times and sharing restrictions."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "AWS"
+    },
+    {
+      "id": "aws-block-share",
+      "publisher": "Amazon Web Services",
+      "title": "EC2 · Share Capacity Blocks",
+      "edition": "Living documentation observed. No original publication inferred.",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/capacity-blocks-share.html",
+      "observed": "2026-12-17T19:03:11Z",
+      "lastModified": "2026-12-17T17:55:28+00:00",
+      "kind": "html",
+      "size": 31333,
+      "sha256": "9227303c393754f1d3dee9a23d5bcd3cdae8ea22dfcce66d0c7a8f96971757a5",
+      "pageChars": [
+        9149
+      ],
+      "hints": "Instance Block only. Termination begins before expiry.",
+      "pins": [
+        {
+          "locator": "Prerequisites and permissions",
+          "page": 1,
+          "begin": 458,
+          "end": 3264,
+          "sha256": "81cdcff7a98ad8063ffbcf388f61b35a5c872b648e623a14092ced2990a03544",
+          "anchor": "Capacity Block sharing enables",
+          "about": "Organization, eligibility, no UltraServers and separate owner and consumer powers."
+        },
+        {
+          "locator": "Share a Capacity Block final paragraph through Pricing and billing",
+          "page": 1,
+          "begin": 5254,
+          "end": 8766,
+          "sha256": "ae3ef43804259e412b444714636dfe3801a4432c40a497c58b8eda38bc28de0f",
+          "anchor": "Capacity Blocks operate on a",
+          "about": "First come, first served. Timing, monitoring, event notices, extensions and payer rules."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "AWS"
+    },
+    {
+      "id": "aws-ec2-types",
+      "publisher": "Amazon Web Services",
+      "title": "EC2 accelerated computing instances",
+      "edition": "Living documentation observed. No original publication inferred.",
+      "url": "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+      "observed": "2026-12-17T19:11:12Z",
+      "lastModified": "2026-12-17T17:53:51+00:00",
+      "kind": "html",
+      "size": 194131,
+      "sha256": "d6da61e95ce5d86e226c27c21a62d149e6e793e578563285d17576bef7743355",
+      "pageChars": [
+        41554
+      ],
+      "hints": "Instance specification only. No real service identified.",
+      "pins": [
+        {
+          "locator": "Performance specifications, P5 and P5e",
+          "page": 1,
+          "begin": 12272,
+          "end": 12465,
+          "sha256": "f9d71b53c03f20523ffaf1edd82fe462c21b95c6a7dffe7867289233098c98d8",
+          "anchor": "p5.48xlarge 2048.00",
+          "about": "Different listed accelerators at otherwise similar instance names."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "AWS"
+    },
+    {
+      "id": "aws-ram-invite",
+      "publisher": "Amazon Web Services",
+      "title": "RAM · Accepting and rejecting resource share invitations",
+      "edition": "Living documentation observed. No original publication inferred.",
+      "url": "https://docs.aws.amazon.com/ram/latest/userguide/working-with-shared-invitations.html",
+      "observed": "2026-12-17T19:03:14Z",
+      "lastModified": "2026-12-17T17:54:41+00:00",
+      "kind": "html",
+      "size": 24039,
+      "sha256": "941a277841ca238943ac4eddce03e40c33e1feec9792acbc20884ba3bf7e08d6",
+      "pageChars": [
+        7134
+      ],
+      "hints": "Invitation clock is distinct from the billing change clock.",
+      "pins": [
+        {
+          "locator": "opening, time limits and exception list",
+          "page": 1,
+          "begin": 283,
+          "end": 2260,
+          "sha256": "eeda19badb667f0446c7754f6759e18bde56cb0954b3f0776521f87844969ee5",
+          "anchor": "To access shared resources",
+          "about": "Automatic sharing and invitation paths. Seven-day exception for EC2 capacity reservations."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "AWS"
+    },
+    {
+      "id": "aws-assoc",
+      "publisher": "Amazon Web Services",
+      "title": "RAM API · GetResourceShareAssociations",
+      "edition": "Living documentation observed. No original publication inferred.",
+      "url": "https://docs.aws.amazon.com/ram/latest/APIReference/API_GetResourceShareAssociations.html",
+      "observed": "2026-12-17T19:10:06Z",
+      "lastModified": "2026-12-17T17:53:58+00:00",
+      "kind": "html",
+      "size": 30094,
+      "sha256": "1f446958bc27154a7fc03b2ece8dbe7f4fb7391149decc89d892b03e6d14e930",
+      "pageChars": [
+        6439
+      ],
+      "hints": "An empty page can precede later results.",
+      "pins": [
+        {
+          "locator": "opening note and Request Body",
+          "page": 1,
+          "begin": 281,
+          "end": 1669,
+          "sha256": "73e6b04f625382e0b50705bebc6beb47a9e52e00d74ddf20cdde323165984b62",
+          "anchor": "Retrieves the lists of resources",
+          "about": "Owner, pagination and status filters."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "AWS"
+    },
+    {
+      "id": "aws-assoctype",
+      "publisher": "Amazon Web Services",
+      "title": "RAM API · ResourceShareAssociation",
+      "edition": "Living documentation observed. No original publication inferred.",
+      "url": "https://docs.aws.amazon.com/ram/latest/APIReference/API_ResourceShareAssociation.html",
+      "observed": "2026-12-17T19:10:07Z",
+      "lastModified": "2026-12-17T17:53:57+00:00",
+      "kind": "html",
+      "size": 18759,
+      "sha256": "f3954b8b5fa75cad115672586de1af4d96ab53fedbb0693b7bc36e8d4217913d",
+      "pageChars": [
+        2335
+      ],
+      "hints": "Generic RAM schema. Use service-specific principal types.",
+      "pins": [
+        {
+          "locator": "Contents",
+          "page": 1,
+          "begin": 186,
+          "end": 1681,
+          "sha256": "6f601e9f955f9b61725dace44cf01523e80d505e93c6e3d127992931c048d359",
+          "anchor": "Describes an association",
+          "about": "Entity scope, optional times, current status."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "AWS"
+    },
+    {
+      "id": "aws-ram-log",
+      "publisher": "Amazon Web Services",
+      "title": "RAM · Logging API calls with AWS CloudTrail",
+      "edition": "Living documentation observed. No original publication inferred.",
+      "url": "https://docs.aws.amazon.com/ram/latest/userguide/cloudtrail-logging.html",
+      "observed": "2026-12-17T19:11:11Z",
+      "lastModified": "2026-12-17T17:54:42+00:00",
+      "kind": "html",
+      "size": 23264,
+      "sha256": "6cc72bfd5505d77b73654d6deb9917dbba269c56c349710b3b6df31cd598db7c",
+      "pageChars": [
+        8206
+      ],
+      "hints": "Examples have illustrative times. No claim about event deployment date.",
+      "pins": [
+        {
+          "locator": "AWS RAM information and Understanding log file entries",
+          "page": 1,
+          "begin": 2355,
+          "end": 3633,
+          "sha256": "8f058134912e0e402b993332895740d0a2f0ddcbcc6fb042558fa8328fd0c530",
+          "anchor": "All AWS RAM actions are",
+          "about": "API calls, successful changes, unordered records."
+        },
+        {
+          "locator": "CreateResourceShareAssociation example",
+          "page": 1,
+          "begin": 5241,
+          "end": 5460,
+          "sha256": "9de718a84552088059068d3b39585bdea39c0901b4ef9c5a638cd2317a5cca25",
+          "anchor": "CloudTrail log entry for the",
+          "about": "Completion event."
+        },
+        {
+          "locator": "RemoveResourceShareAssociation example",
+          "page": 1,
+          "begin": 6527,
+          "end": 6744,
+          "sha256": "b614210197f6771280bd438298fd4ffa3203b551c0739e23c2df53263328b9bb",
+          "anchor": "CloudTrail log entry for the",
+          "about": "Removal event."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "AWS"
+    },
+    {
+      "id": "aws-ram-eb",
+      "publisher": "Amazon Web Services",
+      "title": "RAM · Monitoring using EventBridge",
+      "edition": "Living documentation observed. No original publication inferred.",
+      "url": "https://docs.aws.amazon.com/ram/latest/userguide/using-eventbridge.html",
+      "observed": "2026-12-17T19:11:11Z",
+      "lastModified": "2026-12-17T17:54:36+00:00",
+      "kind": "html",
+      "size": 16983,
+      "sha256": "575879c4709e8e0b9fb2430a5132f3d4f155f70a6075403ddbdbb6e6e5506698",
+      "pageChars": [
+        4086
+      ],
+      "hints": "Silence is inconclusive.",
+      "pins": [
+        {
+          "locator": "opening and Example on share failures",
+          "page": 1,
+          "begin": 854,
+          "end": 1980,
+          "sha256": "fbe2f6e3b5d0497bbe628d3127f344377e259b3b85eb108b0655ff29cf9dcaf5",
+          "anchor": "These events are not guaranteed",
+          "about": "Best effort delivery."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "AWS"
+    },
+    {
+      "id": "aws-event",
+      "publisher": "Amazon Web Services",
+      "title": "CloudTrail · Working with event history",
+      "edition": "Living documentation observed. No original publication inferred.",
+      "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html",
+      "observed": "2026-12-17T19:01:46Z",
+      "lastModified": "2026-12-17T17:54:53+00:00",
+      "kind": "html",
+      "size": 18195,
+      "sha256": "8b21a93e19c34e97ed391fc084d4a0c0b0e03e12866794a6c0b9ad82fc46817e",
+      "pageChars": [
+        4815
+      ],
+      "hints": "No full population assurance or retrospective fill.",
+      "pins": [
+        {
+          "locator": "opening, Note and Limitations of Event history",
+          "page": 1,
+          "begin": 254,
+          "end": 2744,
+          "sha256": "0ce91ed297c9079b557f0f488a8a578a5f32e61b5c0ab89b6e6132a8b2dfb404",
+          "anchor": "CloudTrail is enabled by default",
+          "about": "Regional 90-day management history and introduction gap for new events."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "AWS"
+    },
+    {
+      "id": "aws-manager",
+      "publisher": "Amazon Web Services",
+      "title": "EC2 · Capacity Manager",
+      "edition": "Living documentation observed. No original publication inferred.",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/capacity-manager.html",
+      "observed": "2026-12-17T19:10:06Z",
+      "lastModified": "2026-12-17T17:55:14+00:00",
+      "kind": "html",
+      "size": 16008,
+      "sha256": "e2e8ee2708ae938918d1c72d2c9aacc11607c73a511f5aff5772865df473cc62",
+      "pageChars": [
+        3893
+      ],
+      "hints": "Usage analytics. No complete grant history promised here.",
+      "pins": [
+        {
+          "locator": "opening and Key Features",
+          "page": 1,
+          "begin": 211,
+          "end": 2626,
+          "sha256": "755ac590f9ebb5176064eddbfe3ef8ddb597cab1d4531c477c24d9afa44255f9",
+          "anchor": "Amazon EC2 Capacity Manager helps",
+          "about": "Hourly refresh, enabled organization integration, cost basis, export and date selector."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "AWS"
+    },
+    {
+      "id": "aws-in-acct",
+      "publisher": "Amazon Web Services",
+      "title": "Account Management · Manage accounts in India",
+      "edition": "Living documentation observed. No original publication inferred.",
+      "url": "https://docs.aws.amazon.com/accounts/latest/reference/managing-accounts-india.html",
+      "observed": "2026-12-17T19:09:09Z",
+      "lastModified": "2026-12-17T17:52:57+00:00",
+      "kind": "html",
+      "size": 40847,
+      "sha256": "69b41730f98088364cc9774cfb53e8ce1a13904bdd0b4566e46ff9e5806bc890",
+      "pageChars": [
+        17395
+      ],
+      "hints": "Procedure as documented by AWS. No independent CERT-In interpretation or observed volume.",
+      "pins": [
+        {
+          "locator": "opening and Create an AWS account with AWS India",
+          "page": 1,
+          "begin": 293,
+          "end": 2616,
+          "sha256": "b54d208c31d7819bf686ef4fd795eb5e565a2747129b30cdf9f566f3c79dd43c",
+          "anchor": "This information is about managing",
+          "about": "Advanced scope, seller, contact and billing triggers."
+        },
+        {
+          "locator": "Manage your customer verification information",
+          "page": 1,
+          "begin": 6392,
+          "end": 7302,
+          "sha256": "0dcd47fdcd4f8a7bb6e92faff836a3345784cc8493c90744bc5aa266ee60bde5",
+          "anchor": "before granting you new or",
+          "about": "Identity comparison and updates."
+        },
+        {
+          "locator": "Manage customer verification inheritance for AWS Organizations",
+          "page": 1,
+          "begin": 11146,
+          "end": 13850,
+          "sha256": "25d5287aa2c2336261e133fc24317f6a043e29128c2f670c3354627bc62837ea",
+          "anchor": "With AWS Organizations , you",
+          "about": "Shared origin, regulator requests and exit rules."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "AWS"
+    },
+    {
+      "id": "aws-csa",
+      "publisher": "Amazon Web Services",
+      "title": "Customer Agreement",
+      "edition": "Last updated on page",
+      "url": "https://aws.amazon.com/agreement/",
+      "observed": "2026-12-17T19:04:02Z",
+      "lastModified": "2026-12-17T03:38:40+00:00",
+      "kind": "html",
+      "size": 512356,
+      "sha256": "e6d43e5537fdf1080d95877c04a708f150b2b79e06644a7448cc2b739484002f",
+      "pageChars": [
+        68021
+      ],
+      "hints": "Public standard form. Verify actual agreement, seller, law and any changes.",
+      "pins": [
+        {
+          "locator": "heading and §1.4",
+          "page": 1,
+          "begin": 5414,
+          "end": 8021,
+          "sha256": "3b1bb2cadbdfee93dae82595231e6530b9fae64fb3c628781cb18c183d88c096",
+          "anchor": "Last Updated:",
+          "about": "Application, privacy and account distinction."
+        },
+        {
+          "locator": "§2.5",
+          "page": 1,
+          "begin": 10698,
+          "end": 11403,
+          "sha256": "e6dd91210032f48ae2524c44a6c7920b4420e868a0422bd72ce5224b14ec0c9b",
+          "anchor": "2.5 End Users.",
+          "about": "Responsibility and suspension trigger."
+        },
+        {
+          "locator": "§§11.2–4",
+          "page": 1,
+          "begin": 27436,
+          "end": 29554,
+          "sha256": "836be79ef41df6e3d242c6a6555d83f4bad3e7bf49e67e53e71c13061a7403ec",
+          "anchor": "11.2 Entire Agreement",
+          "about": "Service terms precedence and jurisdiction."
+        },
+        {
+          "locator": "§11.6",
+          "page": 1,
+          "begin": 40726,
+          "end": 42074,
+          "sha256": "a6ed5b359028687897c0bc38dac20b27dafe4f12d7da6c9b40aaae980824fa51",
+          "anchor": "11.6 Trade Compliance",
+          "about": "Trade responsibility."
+        },
+        {
+          "locator": "§12 Account Information",
+          "page": 1,
+          "begin": 55254,
+          "end": 55558,
+          "sha256": "e7cde66c41007409462e84aff9c448cf9d54351ef5df86207167d93ca6aa171f",
+          "anchor": "“Account Information” means",
+          "about": "Account category."
+        },
+        {
+          "locator": "§12 End User",
+          "page": 1,
+          "begin": 61612,
+          "end": 62003,
+          "sha256": "86ffc0a4ff2a53bc3a97f2d94eddd8ea3d9d0ce187bf92af511827a533119555",
+          "anchor": "“End User” means",
+          "about": "Own-account exclusion."
+        },
+        {
+          "locator": "§12 Your Content",
+          "page": 1,
+          "begin": 66485,
+          "end": 66916,
+          "sha256": "535131ed0c3840487538a31456c658a030158d73f5c52044e4d7c24692bd559c",
+          "anchor": "“Your Content” means",
+          "about": "Different protected category."
+        }
+      ],
+      "recordDay": "2026-10-29",
+      "origin": "AWS"
+    },
+    {
+      "id": "aws-st",
+      "publisher": "Amazon Web Services",
+      "title": "Service Terms",
+      "edition": "Last updated on page",
+      "url": "https://aws.amazon.com/service-terms/",
+      "observed": "2026-12-17T19:04:02Z",
+      "lastModified": "2026-12-17T03:47:28+00:00",
+      "kind": "html",
+      "size": 1072248,
+      "sha256": "6e9fd001f061ae2efedbd61accac5198c74e58e7627962ce770584771a2b946a",
+      "pageChars": [
+        314107
+      ],
+      "hints": "Standard terms only. Check governing private arrangements and service-specific law.",
+      "pins": [
+        {
+          "locator": "heading, §§1.2–3",
+          "page": 1,
+          "begin": 4586,
+          "end": 5980,
+          "sha256": "efc3849e15dcd46de58fd5b6c9be425e34e14612427977ee07ae67321a69b4b7",
+          "anchor": "Last Updated:",
+          "about": "Documentation, reasonable compliance requests and cooperation."
+        },
+        {
+          "locator": "§1.14",
+          "page": 1,
+          "begin": 11017,
+          "end": 12181,
+          "sha256": "ca7e5ae1b5ad83397935c7194fd065811c44f04b13fb4a4bab8398cfef2c4bfe",
+          "anchor": "1.14. Data Protection",
+          "about": "Addenda and transfer conditions."
+        },
+        {
+          "locator": "§§5.5.1–2",
+          "page": 1,
+          "begin": 42037,
+          "end": 43597,
+          "sha256": "ebf8abe274d29fe2253f47c980ef9a444fa822db9e1b3b2b47b3b0ebf704375f",
+          "anchor": "5.5.1. EC2 On-Demand Capacity Reservations",
+          "about": "Resale, commercial limitations and final window. Distinguish marketplace instruments."
+        }
+      ],
+      "recordDay": "2026-12-04",
+      "origin": "AWS"
+    },
+    {
+      "id": "aws-dpa2",
+      "publisher": "Amazon Web Services",
+      "title": "Data Processing Addendum linked from §1.14.1",
+      "edition": "Living documentation observed. No original publication inferred.",
+      "url": "https://d1.awsstatic.com/legal/aws-dpa/aws-dpa.pdf",
+      "observed": "2026-12-17T19:05:20Z",
+      "lastModified": "2024-03-19T22:01:25+00:00",
+      "kind": "pdf",
+      "size": 212839,
+      "sha256": "15f95fd3f83f4880e538ec08867b58f4648bf48fb7a0f8af7d0f79c94f456c19",
+      "pageChars": [
+        3072,
+        3459,
+        3447,
+        3545,
+        3794,
+        3382,
+        1125,
+        3421,
+        3413,
+        365
+      ],
+      "hints": "PDF metadata 2023-07-27. CDN Last-Modified 2024-03-19. No individual legal basis inferred.",
+      "pins": [
+        {
+          "locator": "§1.1",
+          "page": 1,
+          "begin": 733,
+          "end": 948,
+          "sha256": "e3f8ae8ae244b8989d3e0a94b6dbcce7e1924e3270f39fe1facbc6d6b8f8ad0d",
+          "anchor": "Scope and Roles.",
+          "about": "Provider processing role."
+        },
+        {
+          "locator": "§3",
+          "page": 2,
+          "begin": 966,
+          "end": 1816,
+          "sha256": "25949feba2349cfe9d0da81ea8967a0815f0d1d2698df83220d351167e28ed0a",
+          "anchor": "3. Confidentiality of Customer Data",
+          "about": "Limited use, disclosures, governmental requests and notice conditions."
+        },
+        {
+          "locator": "§§10.2–11",
+          "page": 5,
+          "begin": 325,
+          "end": 2302,
+          "sha256": "be8dcdf4ae63ea19d669e12cd7d81413fbc37eb88dc5a3ec854839f759f6d967",
+          "anchor": "10.2 AWS Audits.",
+          "about": "Annual security review and conditional report and audit process."
+        },
+        {
+          "locator": "§12",
+          "page": 5,
+          "begin": 2303,
+          "end": 3002,
+          "sha256": "a063a98e283ce221c4f2189ae26e2ffcf6bbe15a02adc6bc6e5a094a7e2ec043",
+          "anchor": "12.1 Regions.",
+          "about": "Processing locations and transfers."
+        },
+        {
+          "locator": "§§16–17",
+          "page": 6,
+          "begin": 1340,
+          "end": 2546,
+          "sha256": "0f369c4016daf4031f8b00c45aa0e2b9dfc4701d80c1b3e85637c7a23e9b0458",
+          "anchor": "Service Terms will control",
+          "about": "Precedence, Customer Data definition."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "AWS"
+    },
+    {
+      "id": "aws-protect",
+      "publisher": "Amazon Web Services",
+      "title": "CLOUD Act · AWS FAQ",
+      "edition": "Living documentation observed. No original publication inferred.",
+      "url": "https://aws.amazon.com/compliance/cloud-act/",
+      "observed": "2026-12-17T19:10:43Z",
+      "lastModified": "2026-12-17T03:38:09+00:00",
+      "kind": "html",
+      "size": 408503,
+      "sha256": "2da8139d5bcaeba3acf0545c468bb136e191cf5f8c88349f3b3cdaaf8d9c233d",
+      "pageChars": [
+        18825
+      ],
+      "hints": "No underlying request denominator, private disclosure comparison or later inference.",
+      "pins": [
+        {
+          "locator": "introductory reporting statement",
+          "page": 1,
+          "begin": 5796,
+          "end": 6106,
+          "sha256": "0c6c10554de4d3c4bf9ac6c33d7cd0640fa81e80f1b9242d89a939e78f57d456",
+          "anchor": "As we disclose in our",
+          "about": "Reported start year."
+        },
+        {
+          "locator": "How does the CLOUD Act impact AWS enterprise and government customers?",
+          "page": 1,
+          "begin": 12655,
+          "end": 12871,
+          "sha256": "9b56d4b8603f0d3d2e2bf55734bc3a101241692755b4174e7385e0dafcf8424d",
+          "anchor": "As of June 2025,",
+          "about": "Narrow category with no qualifying disclosure reported."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "AWS"
+    },
+    {
+      "id": "iaasfr.pdf",
+      "publisher": "US Department of Commerce · BIS",
+      "title": "89 FR 5698 · 2024-01580",
+      "edition": "Proposed, subsequently marked withdrawn",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2024-01-29/pdf/2024-01580.pdf",
+      "observed": "2026-12-17T19:01:35Z",
+      "lastModified": "2025-09-22T23:39:07+00:00",
+      "kind": "pdf",
+      "size": 1530145,
+      "sha256": "62488bc47383ffd9d8969e9fcb0bb9f5bfc1421be3633caa4f8ef1083ef12959",
+      "pageChars": [
+        7256,
+        7679,
+        7562,
+        7222,
+        6885,
+        7620,
+        7439,
+        7622,
+        7647,
+        7120,
+        1034,
+        1659,
+        1703,
+        1484,
+        1802,
+        1601,
+        1807,
+        1963,
+        1514,
+        3155,
+        916,
+        1754,
+        2075,
+        1897,
+        1986,
+        5710,
+        7694,
+        6928,
+        7290,
+        7510,
+        7257,
+        7537,
+        7378,
+        7208,
+        7536,
+        7580,
+        7286,
+        3782
+      ],
+      "hints": "Proposed subpart D, part 7. Projections are neither prices nor observed outcomes.",
+      "pins": [
+        {
+          "locator": "89 FR 5712, table 3",
+          "page": 15,
+          "begin": 1323,
+          "end": 1397,
+          "sha256": "74f5633b678c672a98169faa055923bc8b9bd82ae163004df04c4065896caba1",
+          "anchor": "Table 3: Framework",
+          "about": "Provider implementation cost."
+        },
+        {
+          "locator": "89 FR 5713, table 3 rows 3–10, numeric text order differs from visible grid",
+          "page": 16,
+          "begin": 309,
+          "end": 856,
+          "sha256": "a27106dbf647a74cbed9e8d0bcb7ec6575e623e08c879eb072c8b63b031811a8",
+          "anchor": "Number of new Accounts",
+          "about": "Entities, accounts, time and cost inputs and totals."
+        },
+        {
+          "locator": "89 FR 5725, Paperwork Reduction Act",
+          "page": 28,
+          "begin": 2046,
+          "end": 3154,
+          "sha256": "610a3587ded6d10d6b74c9774654b6a83cf9dccd88831efd18d451974ac469fa",
+          "anchor": "245,229 hours",
+          "about": "Separate burdens, government cost and factors."
+        },
+        {
+          "locator": "89 FR 5727, proposed §7.302(a–d)",
+          "page": 30,
+          "begin": 4608,
+          "end": 6173,
+          "sha256": "a5e48ff27a82f0e6f99285f2272188dfa2fc8b33076c4fcc902c065c36a1a1ed",
+          "anchor": "§ 7.302 Customer Identification",
+          "about": "Written programs and risk-based procedures."
+        },
+        {
+          "locator": "89 FR 5728, proposed §7.302(d)(2–3)",
+          "page": 31,
+          "begin": 1835,
+          "end": 4871,
+          "sha256": "7f2abf1946a2d7217b6127e9315555113a025e6f47d1fdd19563c95b07516105",
+          "anchor": "Customer verification. The CIP",
+          "about": "Pre-opening language, US condition and incomplete verification cases."
+        },
+        {
+          "locator": "89 FR 5728, proposed §7.302(e)(2–3)",
+          "page": 31,
+          "begin": 5786,
+          "end": 6796,
+          "sha256": "5c090addb176fe75e229f2733ae1bcd805edb57526b371e71730f8d39136149e",
+          "anchor": "Retention of records. U.S.",
+          "about": "Retention, third-party access and threat-information distinction."
+        },
+        {
+          "locator": "89 FR 5729, proposed §§7.303(b–e), 7.304(a)",
+          "page": 32,
+          "begin": 493,
+          "end": 4059,
+          "sha256": "f56faed3b12acb323a2374a4f2b3d760a1a6a0c90ec61888cbb4fa50e2fce9ba",
+          "anchor": "CIP requirements. Each U.S.",
+          "about": "Reseller programs, official request and potential response."
+        },
+        {
+          "locator": "89 FR 5730, proposed §7.305(a)",
+          "page": 33,
+          "begin": 1645,
+          "end": 2419,
+          "sha256": "ad6bf09e1e3d1c7de783ea0c0901d820487ffe448ddf625c5bad0d73c847d437",
+          "anchor": "Government inspection. All U.S.",
+          "about": "Official program inspection."
+        },
+        {
+          "locator": "89 FR 5730, proposed §7.306(a)",
+          "page": 33,
+          "begin": 5358,
+          "end": 5965,
+          "sha256": "4d459ae3386803b56b3660b1f2dfc120310df3c3ea804437262bc4dfdfec29c2",
+          "anchor": "§ 7.306 Customer Identification",
+          "about": "Conditional exemptions, retained exceptions."
+        }
+      ],
+      "recordDay": "2024-01-29",
+      "origin": "DOC-2021-0007-0027"
+    },
+    {
+      "id": "nprm-xml",
+      "publisher": "US Federal Register",
+      "title": "2024-01580 structured article",
+      "edition": "Same published proposal in XML",
+      "url": "https://www.federalregister.gov/documents/full_text/xml/2024/01/29/2024-01580.xml",
+      "observed": "2026-12-17T19:12:13Z",
+      "lastModified": "2024-05-30T02:16:53+00:00",
+      "kind": "xml",
+      "size": 215628,
+      "sha256": "8f594b5e52d67addd72d0e43248e5b5098970fffb593885ddb189eca623007f4",
+      "pageChars": [
+        165059
+      ],
+      "hints": "Same issuer and underlying rule, second representation only.",
+      "pins": [
+        {
+          "locator": "Paperwork Reduction Act",
+          "page": 1,
+          "begin": 93197,
+          "end": 93371,
+          "sha256": "5fb50239a2335a172963110158a4195c1151113d8e1e248e42b9aa4c109a8ff9",
+          "anchor": "The total estimated cost to",
+          "about": "Government cost comparison."
+        }
+      ],
+      "recordDay": "2024-01-29",
+      "origin": "DOC-2021-0007-0027"
+    },
+    {
+      "id": "nprm-head",
+      "publisher": "US Federal Register",
+      "title": "2024-01580 metadata",
+      "edition": "API record seen",
+      "url": "https://www.federalregister.gov/api/v1/documents/2024-01580.json",
+      "observed": "2026-12-17T19:12:13Z",
+      "lastModified": null,
+      "kind": "json",
+      "size": 23925,
+      "sha256": "b5d164eca041a802e124abf9371c779b74e40dbdb2737575508aa44590f66ff8",
+      "pageChars": [
+        25116
+      ],
+      "hints": "Limited check of this record, not a comprehensive legal update.",
+      "pins": [
+        {
+          "locator": "correction list and docket",
+          "page": 1,
+          "begin": 1796,
+          "end": 1909,
+          "sha256": "f6582a9c595ce1ef434ba758cae1ef27d95b6ad68182fb8c2404f654e50c3cca",
+          "anchor": "\"corrections\":",
+          "about": "No listed correction in this record."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "DOC-2021-0007-0027"
+    },
+    {
+      "id": "iaasreg",
+      "publisher": "OIRA · Reginfo.gov",
+      "title": "RIN 0694-AJ35",
+      "edition": "Unified Agenda display Spring 2025",
+      "url": "https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202504&RIN=0694-AJ35",
+      "observed": "2026-12-17T19:01:36Z",
+      "lastModified": null,
+      "kind": "html",
+      "size": 55909,
+      "sha256": "23a0b3127104a04fd4f9a53ca067b172e681d6c95db7796b5b07c1d18a5b1760",
+      "pageChars": [
+        2944
+      ],
+      "hints": "Observed version of timetable. No inference of first public date.",
+      "pins": [
+        {
+          "locator": "identification, stage and timetable",
+          "page": 1,
+          "begin": 539,
+          "end": 2080,
+          "sha256": "93cbe19fbdb85057b45b18974a0422d1af23b2b0044f3edf3ec3901dd5afcebb",
+          "anchor": "RIN: 0694-AJ35 Publication ID: Spring",
+          "about": "Review the actual agenda label and end of timetable."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "RIN-0694-AJ35"
+    },
+    {
+      "id": "iaasreg2",
+      "publisher": "OIRA · Reginfo.gov",
+      "title": "RIN 0694-AJ35",
+      "edition": "Unified Agenda display 2026",
+      "url": "https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202510&RIN=0694-AJ35",
+      "observed": "2026-12-17T19:04:13Z",
+      "lastModified": null,
+      "kind": "html",
+      "size": 55816,
+      "sha256": "8c4ba7209ba780f65fdb2cfb0701e05bb8222a34a44299d79552f8984537cf4f",
+      "pageChars": [
+        2898
+      ],
+      "hints": "Observed version of timetable. No inference of first public date.",
+      "pins": [
+        {
+          "locator": "identification, stage and timetable",
+          "page": 1,
+          "begin": 539,
+          "end": 2070,
+          "sha256": "f87c80c37401c10f18e05f72fc528a33f191fc1021468b7483ed2b7cd230dafd",
+          "anchor": "RIN: 0694-AJ35 Publication ID: 2026",
+          "about": "Review the actual agenda label and end of timetable."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "RIN-0694-AJ35"
+    },
+    {
+      "id": "ag-xml-old",
+      "publisher": "OIRA · Reginfo.gov",
+      "title": "0694-AJ35 machine timetable",
+      "edition": "Unified Agenda XML 202504",
+      "url": "https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202504&RIN=0694-AJ35&operation=OPERATION_EXPORT_XML",
+      "observed": "2026-12-17T19:12:14Z",
+      "lastModified": null,
+      "kind": "xml",
+      "size": 4787,
+      "sha256": "c1f3ac359c4fd59d00a674e1e224f56f20656028a756991d1b17d9f3a9fc2745",
+      "pageChars": [
+        731
+      ],
+      "hints": "Same timetable origin. XML export run date may change.",
+      "pins": [
+        {
+          "locator": "PUBLICATION_ID, TIMETABLE_LIST",
+          "page": 1,
+          "begin": 0,
+          "end": 536,
+          "sha256": "552fa6916e69e558f69c1ec6b5d604ca2893bdfbe65b90fc0c06c7861d6c3f28",
+          "anchor": "0694-AJ35 202504",
+          "about": "Inspect planned and withdrawn actions as separate versions."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "RIN-0694-AJ35"
+    },
+    {
+      "id": "ag-xml",
+      "publisher": "OIRA · Reginfo.gov",
+      "title": "0694-AJ35 machine timetable",
+      "edition": "Unified Agenda XML 202510",
+      "url": "https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202510&RIN=0694-AJ35&operation=OPERATION_EXPORT_XML",
+      "observed": "2026-12-17T19:08:30Z",
+      "lastModified": null,
+      "kind": "xml",
+      "size": 4752,
+      "sha256": "aba085fa1a51130eade1dc9a02acea4d29e17000c0c1fabf1c376bd06313b6d6",
+      "pageChars": [
+        727
+      ],
+      "hints": "Same timetable origin. XML export run date may change.",
+      "pins": [
+        {
+          "locator": "PUBLICATION_ID, TIMETABLE_LIST",
+          "page": 1,
+          "begin": 0,
+          "end": 561,
+          "sha256": "0a9e00c00f9d721d03211d8f17322bb68c7981c4bce53c35248a65189fdc5541",
+          "anchor": "0694-AJ35 202510",
+          "about": "Inspect planned and withdrawn actions as separate versions."
+        }
+      ],
+      "recordDay": "2026-12-17",
+      "origin": "RIN-0694-AJ35"
+    },
+    {
+      "id": "iaas-ecfr7",
+      "publisher": "OFR · GPO",
+      "title": "15 CFR part 7",
+      "edition": "eCFR editorial snapshot",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-15.xml?part=7",
+      "observed": "2026-12-17T19:05:20Z",
+      "lastModified": null,
+      "kind": "xml",
+      "size": 267,
+      "sha256": "cce25a9355698645ffbc8e5665fe1c6f38e9ba5d337903264bca8ee6bc1fda0c",
+      "pageChars": [
+        17
+      ],
+      "hints": "Time-limited test, no intervening-day claims.",
+      "pins": [
+        {
+          "locator": "Part heading",
+          "page": 1,
+          "begin": 0,
+          "end": 17,
+          "sha256": "c0ce16d2991b55e9902594102c9fbe5ddea3e16cb553d5ff7c9beedfc7af2086",
+          "anchor": "PART 7",
+          "about": "Proposed numbering cannot be used."
+        }
+      ],
+      "recordDay": "2026-12-15",
+      "origin": "eCFR"
+    },
+    {
+      "id": "iaas-ecfr",
+      "publisher": "OFR · GPO",
+      "title": "15 CFR part 791",
+      "edition": "eCFR editorial snapshot",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-15.xml?part=791",
+      "observed": "2026-12-17T19:05:15Z",
+      "lastModified": null,
+      "kind": "xml",
+      "size": 132324,
+      "sha256": "1d996317afd89c48a74b75880a60c54bdaad414eac7f5047b181a15564a459fd",
+      "pageChars": [
+        117082
+      ],
+      "hints": "Checks agenda citation only. Out-of-scope regulation is not disproved.",
+      "pins": [
+        {
+          "locator": "Subpart D heading",
+          "page": 1,
+          "begin": 49619,
+          "end": 49666,
+          "sha256": "e065cbb108436059cc9e0e4143339428bfcad4a3e0c0eb528a26048f1b424106",
+          "anchor": "Subpart D—ICTS Supply Chain:",
+          "about": "Different subject matter at current numbering."
+        },
+        {
+          "locator": "§791.302",
+          "page": 1,
+          "begin": 61958,
+          "end": 62005,
+          "sha256": "3ca0af8e3688617f8ae94dcc6a6ce3663c2edad76c6d184daa3d581a38c238b9",
+          "anchor": "§ 791.302 Prohibited",
+          "about": "Current numbered provision."
+        }
+      ],
+      "recordDay": "2026-12-15",
+      "origin": "eCFR"
+    },
+    {
+      "id": "bsa-comment",
+      "publisher": "BSA",
+      "title": "Policy submission",
+      "edition": "Date displayed by publisher",
+      "url": "https://www.bsa.org/policy-filings/us-bsa-comments-on-department-of-commerce-request-for-comments-on-proposed-rule-on-significant-malicious-cyber-enabled-activities",
+      "observed": "2026-12-17T19:06:40Z",
+      "lastModified": "2026-12-17T19:06:40+00:00",
+      "kind": "html",
+      "size": 46539,
+      "sha256": "185ac600721cffe8545efba717be4d4eb8eed1f2192404aa305dd7178ef834fa",
+      "pageChars": [
+        3226
+      ],
+      "hints": "Organization-hosted version, not verified identical to docket attachment.",
+      "pins": [
+        {
+          "locator": "publication heading",
+          "page": 1,
+          "begin": 1404,
+          "end": 1416,
+          "sha256": "9a44ef627b5d02c97822e82f2ea784000813d78124db8d4514262456bbbd099b",
+          "anchor": "APR 25, 2024",
+          "about": "Date on publication page."
+        }
+      ],
+      "recordDay": "2024-04-25",
+      "origin": "BSA"
+    },
+    {
+      "id": "ccia-comment",
+      "publisher": "CCIA",
+      "title": "IaaS comments",
+      "edition": "Date displayed by publisher",
+      "url": "https://ccianet.org/library/ccia-comments-to-commerce-rule-for-iaas-providers/",
+      "observed": "2026-12-17T19:06:43Z",
+      "lastModified": "2026-12-17T19:06:43+00:00",
+      "kind": "html",
+      "size": 86069,
+      "sha256": "8cf0ea7d5be157a6bf26d1a275309d301f45de97703e9be277116d28e7b9ef1b",
+      "pageChars": [
+        1654
+      ],
+      "hints": "Organization-hosted version, not verified identical to docket attachment.",
+      "pins": [
+        {
+          "locator": "publication heading",
+          "page": 1,
+          "begin": 704,
+          "end": 728,
+          "sha256": "18608ea301f925904c36f96e00594b0f2e5ee055ca4df6e24695e2a9e5e04672",
+          "anchor": "Published April 29, 2024",
+          "about": "Date on publication page."
+        }
+      ],
+      "recordDay": "2024-04-29",
+      "origin": "CCIA joint and signers"
+    },
+    {
+      "id": "ccia-joint",
+      "publisher": "CCIA as publisher",
+      "title": "Joint letter",
+      "edition": "Date displayed by publisher",
+      "url": "https://ccianet.org/library/multi-trade-association-letter-on-commerce-kyc-iaas-rule/",
+      "observed": "2026-12-17T19:06:44Z",
+      "lastModified": null,
+      "kind": "html",
+      "size": 86002,
+      "sha256": "e0e88077e11bb278d4cbcc7898cbee7fe3a0b4558c2ca6434ee38d8205e1f4b6",
+      "pageChars": [
+        1676
+      ],
+      "hints": "Organization-hosted version, not verified identical to docket attachment.",
+      "pins": [
+        {
+          "locator": "publication heading",
+          "page": 1,
+          "begin": 711,
+          "end": 735,
+          "sha256": "cb3b6ff6600c1831c80f01614216945b79beb40b4ad4bedb646740738d669321",
+          "anchor": "Published April 30, 2024",
+          "about": "Date on publication page."
+        }
+      ],
+      "recordDay": "2024-04-30",
+      "origin": "CCIA joint and signers"
+    },
+    {
+      "id": "bsa.pdf",
+      "publisher": "BSA | The Software Alliance",
+      "title": "Cloud identification comments",
+      "edition": "Dated statement as posted by BSA",
+      "url": "https://www.bsa.org/files/policy-filings/04252024bsaiaasnprm.pdf",
+      "observed": "2026-12-17T19:07:06Z",
+      "lastModified": "2025-08-21T18:29:47+00:00",
+      "kind": "pdf",
+      "size": 218212,
+      "sha256": "b27693353746f14219a8f5083eff3b850ddceaea675c40c3088310331c679d16",
+      "pageChars": [
+        3003,
+        4045,
+        4050,
+        3913,
+        4144,
+        4012,
+        3948,
+        4548,
+        4345,
+        755
+      ],
+      "hints": "Interested policy submission. No provider denominator or legal finding.",
+      "pins": [
+        {
+          "locator": "§III B–D",
+          "page": 4,
+          "begin": 0,
+          "end": 3911,
+          "sha256": "efe7a5a7ea0aaca3728e89e12b47ae8638d3b3c08ca3b55069b5e1819464f66c",
+          "anchor": "B. The Final Rule Should",
+          "about": "Access during verification, location and retention concerns."
+        },
+        {
+          "locator": "§III E–F",
+          "page": 5,
+          "begin": 0,
+          "end": 2669,
+          "sha256": "1d3b88a03f78fd29cbf9ae883e0484712fa76e91ba9ce683a04e4fef5762c88d",
+          "anchor": "E. The Final Rule Should",
+          "about": "Visibility into foreign resellers and certification costs."
+        },
+        {
+          "locator": "model information",
+          "page": 9,
+          "begin": 2107,
+          "end": 2842,
+          "sha256": "ca61bf6488186127d1f477bec4d1843ae930783800d0232d830b06cab792f697",
+          "anchor": "visibility into the customer",
+          "about": "Contractual and legal concerns about accessing practices."
+        }
+      ],
+      "recordDay": "2024-04-25",
+      "origin": "BSA"
+    },
+    {
+      "id": "ccia.pdf",
+      "publisher": "Computer & Communications Industry Association",
+      "title": "Comment on proposed IaaS rule",
+      "edition": "Published by CCIA",
+      "url": "https://ccianet.org/wp-content/uploads/2024/04/CCIA-Comments-to-Commerce-Rule-for-IaaS-Providers.pdf",
+      "observed": "2026-12-17T19:07:06Z",
+      "lastModified": "2024-09-28T20:17:03+00:00",
+      "kind": "pdf",
+      "size": 214593,
+      "sha256": "1d58e8fd0b13ffb25a99dd92eb2d22d9a77a220a4ee904d612fbabef028115fd",
+      "pageChars": [
+        1832,
+        2860,
+        2548,
+        2476,
+        2554,
+        2670,
+        1713,
+        417
+      ],
+      "hints": "Advocacy. Assessed together with the joint submission.",
+      "pins": [
+        {
+          "locator": "privacy",
+          "page": 5,
+          "begin": 602,
+          "end": 817,
+          "sha256": "ce3638da386b96ac645275eb715adf07b7dab2ff5cf359da2db4acad470e4883",
+          "anchor": "Companies operating in the European",
+          "about": "Expressed concern about privacy."
+        },
+        {
+          "locator": "final paragraph",
+          "page": 7,
+          "begin": 1498,
+          "end": 1677,
+          "sha256": "fd6dd6b2309d9a21bfd599df4a0e60cd804c221d274934698e7a266369136b6e",
+          "anchor": "Leading IaaS providers already",
+          "about": "Existing abuse controls claimed."
+        }
+      ],
+      "recordDay": "2024-04-29",
+      "origin": "CCIA joint and signers"
+    },
+    {
+      "id": "ccia-joint.pdf",
+      "publisher": "Joint industry associations via CCIA",
+      "title": "Multi-association letter",
+      "edition": "Dated April 29. Publisher page April 30.",
+      "url": "https://ccianet.org/wp-content/uploads/2024/04/IaaS-Multi-Association-Letter.pdf",
+      "observed": "2026-12-17T19:07:07Z",
+      "lastModified": "2024-09-28T20:17:34+00:00",
+      "kind": "pdf",
+      "size": 99811,
+      "sha256": "d8c2c76a650391f11350f01937a01e76f4dc6ce503892a016dd851a602141170",
+      "pageChars": [
+        2500,
+        3289,
+        1577
+      ],
+      "hints": "Trade positions, not independent observations.",
+      "pins": [
+        {
+          "locator": "dateline",
+          "page": 1,
+          "begin": 0,
+          "end": 14,
+          "sha256": "5b9c2d8423bc0600e9c6abe6c1e87c53116ad74c93c7ffe846bf6a7320c01ce6",
+          "anchor": "April 29, 2024",
+          "about": "Letter date."
+        },
+        {
+          "locator": "operating practices and limits",
+          "page": 2,
+          "begin": 329,
+          "end": 1827,
+          "sha256": "53560c19289df106a1841b6ddd8aca5f8b0d8c452410de28a11e60e0ce9d54fb",
+          "anchor": "already implementing best practices",
+          "about": "Reported incumbent practices and expected deterrence limits."
+        },
+        {
+          "locator": "access and organizational signatories",
+          "page": 3,
+          "begin": 20,
+          "end": 1101,
+          "sha256": "d56a0210460164f43bd91b55f4bd291d04ca0c0f586dee31580a3da1cf8db508",
+          "anchor": "IaaS providers do not readily",
+          "about": "Customer practices and common signers."
+        }
+      ],
+      "recordDay": "2024-04-30",
+      "origin": "CCIA joint and signers"
+    },
+    {
+      "id": "uscc-comment",
+      "publisher": "US Chamber of Commerce",
+      "title": "EO 13984 NPRM comments",
+      "edition": "Letter dated April 29. Published April 30. HTML only.",
+      "url": "https://www.uschamber.com/security/cybersecurity/u-s-chamber-of-commerce-eo-13984-nprm-comments-to-commerce-department",
+      "observed": "2026-12-17T19:06:41Z",
+      "lastModified": "2026-12-17T19:06:41+00:00",
+      "kind": "html",
+      "size": 247765,
+      "sha256": "644e384536d94383ed5eda649cfd3590f27f192928eb30e35b5b16c5b6a534bd",
+      "pageChars": [
+        32108
+      ],
+      "hints": "Position of a trade organization and co-signer. Image-based PDF excluded from text tests.",
+      "pins": [
+        {
+          "locator": "datelines",
+          "page": 1,
+          "begin": 525,
+          "end": 570,
+          "sha256": "61f67b5eb3a58f6be59ea20b109785ec13513b92da142b7a720aed16158ab1fa",
+          "anchor": "Published April 30, 2024",
+          "about": "Publication and document dates."
+        },
+        {
+          "locator": "Finding 3.1",
+          "page": 1,
+          "begin": 9264,
+          "end": 9917,
+          "sha256": "8e3714ede9a15816f76f29e8005d16d7b025d5434ed74844967fac926239614c",
+          "anchor": "Finding 3.1:",
+          "about": "Expressly limited basis for broad comparison with banking."
+        }
+      ],
+      "recordDay": "2024-04-30",
+      "origin": "CCIA joint and signers"
+    }
+  ],
+  "gaps": [
+    {
+      "url": "https://www.regulations.gov/docket/DOC-2021-0007/comments",
+      "seen": "2026-12-17T19:01:37Z",
+      "limit": "HTTP 403. Use only independently published statements where available."
+    },
+    {
+      "url": "https://downloads.regulations.gov/DOC-2021-0007-0514/attachment_1.pdf",
+      "seen": "2026-12-17T19:05:36Z",
+      "limit": "HTTP 403. Use only independently published statements where available."
+    },
+    {
+      "url": "https://downloads.regulations.gov/DOC-2021-0007-0508/attachment_1.pdf",
+      "seen": "2026-12-17T19:05:36Z",
+      "limit": "HTTP 403. Use only independently published statements where available."
+    },
+    {
+      "url": "https://downloads.regulations.gov/DOC-2021-0007-0480/attachment_1.pdf",
+      "seen": "2026-12-17T19:05:37Z",
+      "limit": "HTTP 403. Use only independently published statements where available."
+    },
+    {
+      "url": "https://downloads.regulations.gov/DOC-2021-0007-0513/attachment_1.pdf",
+      "seen": "2026-12-17T19:05:37Z",
+      "limit": "HTTP 403. Use only independently published statements where available."
+    },
+    {
+      "url": "https://downloads.regulations.gov/DOC-2021-0007-0239/attachment_1.pdf",
+      "seen": "2026-12-17T19:05:37Z",
+      "limit": "HTTP 403. Use only independently published statements where available."
+    },
+    {
+      "url": "https://downloads.regulations.gov/DOC-2021-0007-0060/attachment_1.docx",
+      "seen": "2026-12-17T19:05:37Z",
+      "limit": "HTTP 403. Use only independently published statements where available."
+    },
+    {
+      "url": "https://www.regulations.gov/comment/DOC-2021-0007-0481",
+      "seen": "2026-12-17T19:05:23Z",
+      "limit": "Official attachment metadata request rate-limited. Comment link for reference only."
+    },
+    {
+      "url": "https://www.cisa.gov/sites/default/files/2024-01/NSTAC_Report_to_the_President_on_Addressing_the_Abuse_of_Domestic_Infrastructure_by_Foreign_Malicious_Actors_508c.pdf",
+      "seen": "2026-12-17T19:07:07Z",
+      "limit": "HTTP 403. Use only independently published statements where available."
+    },
+    {
+      "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GYSDRGWQ2C2CRYEF",
+      "seen": "2026-12-17T19:10:43Z",
+      "limit": "HTTP 503. No body relied on."
+    },
+    {
+      "url": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf",
+      "seen": "2026-12-17T19:08:24Z",
+      "limit": "Retrieval timed out. No body relied on."
+    },
+    {
+      "url": "https://www.cert-in.org.in/PDF/FAQs_on_CyberSecurityDirections_May2022.pdf",
+      "seen": "2026-12-17T19:08:29Z",
+      "limit": "HTTP 503. No body relied on."
+    }
+  ],
+  "agreements": [
+    {
+      "source": "cwms",
+      "serviceCustomer": "Microsoft Corporation",
+      "priorSource": "DN-CWMS",
+      "agreementDay": "2023-02-22",
+      "daySource": "cwms",
+      "accession": "0001193125-25-044231",
+      "index": "sec-index1",
+      "filed": "2025-03-03",
+      "acceptedUTC": "2025-03-03T22:00:54.000Z",
+      "sections": "13(b,e,f)",
+      "noticeHours": [
+        24,
+        24
+      ],
+      "priority": [
+        "order",
+        "attachments",
+        "text",
+        "documentation"
+      ]
+    },
+    {
+      "source": "cwnv",
+      "serviceCustomer": "NVIDIA Corporation",
+      "priorSource": "DN-CWNV",
+      "agreementDay": "2023-04-10",
+      "daySource": "sec-nvindex",
+      "accession": "0001140361-25-036118",
+      "index": "sec-index",
+      "filed": "2025-09-25",
+      "acceptedUTC": "2025-09-25T19:32:51.000Z",
+      "sections": "13(b,e,f)",
+      "noticeHours": [
+        null,
+        null,
+        null
+      ],
+      "priority": [
+        "order",
+        "attachments",
+        "text",
+        "documentation"
+      ]
+    },
+    {
+      "source": "cwme",
+      "serviceCustomer": "Meta Platforms, Inc.",
+      "priorSource": "DN-CWME",
+      "agreementDay": "2023-12-10",
+      "daySource": "sec-me8",
+      "accession": "0001769628-25-000050",
+      "index": "sec-index",
+      "filed": "2025-09-30",
+      "acceptedUTC": "2025-09-30T13:00:22.000Z",
+      "sections": "15(a,c,d)",
+      "noticeHours": [
+        24,
+        72
+      ],
+      "priority": [
+        "order",
+        "text",
+        "attachments",
+        "documentation"
+      ]
+    },
+    {
+      "source": "cwoa",
+      "serviceCustomer": "OpenAI OpCo, LLC",
+      "priorSource": "DN-CWOA",
+      "agreementDay": "2025-05-08",
+      "daySource": "sec-oa8",
+      "accession": "0001193125-25-216497",
+      "index": "sec-index",
+      "filed": "2025-09-25",
+      "acceptedUTC": "2025-09-25T13:00:25.000Z",
+      "sections": "13(b,e,f)",
+      "noticeHours": [
+        24,
+        24
+      ],
+      "priority": [
+        "order",
+        "attachments",
+        "text",
+        "documentation"
+      ]
+    }
+  ],
+  "direction": "noticeHours in visible textual order. First to customer, second to CoreWeave. NVIDIA first limited to ongoing service notice, third to customer. Null for withheld time. Conditional on valid address and form.",
+  "awsLog": [
+    [
+      "2019-07-29",
+      "On-Demand Capacity Reservation sharing"
+    ],
+    [
+      "2024-10-14",
+      "Billing assignment for shared Capacity Reservations"
+    ],
+    [
+      "2025-10-15",
+      "New EC2 Capacity Manager"
+    ],
+    [
+      "2026-02-02",
+      "Capacity Blocks sharing"
+    ],
+    [
+      "2026-07-22",
+      "Capacity Reservation unsharing behavior"
+    ]
+  ],
+  "agency": {
+    "source": "iaasfr.pdf",
+    "provider": {
+      "locator": "89 FR 5713, table 3 rows 3–10",
+      "entities": [
+        20,
+        1837
+      ],
+      "newAccounts": [
+        100,
+        1000
+      ],
+      "printedHours": "0.3",
+      "annualHours": [
+        33,
+        330
+      ],
+      "hourlyUSD": 118,
+      "perAccountUSD": 39,
+      "perFirmUSD": [
+        3894,
+        38940
+      ],
+      "totalUSD": [
+        77880,
+        71532780
+      ]
+    },
+    "publicHours": {
+      "locator": "89 FR 5725, respondents, hours and displayed total",
+      "initial": [
+        897,
+        274,
+        245229
+      ],
+      "update": [
+        929,
+        91,
+        84494
+      ],
+      "reseller": [
+        692,
+        184,
+        127328
+      ]
+    },
+    "review": {
+      "locator": "89 FR 5725, column 2",
+      "notifications": 500,
+      "staff": 2,
+      "hourlyUSD": "102.30",
+      "hoursEach": 10,
+      "publishedUSD": 409200
+    },
+    "agenda": [
+      [
+        "202504",
+        "Spring 2025",
+        "Final Action",
+        "12/00/2026"
+      ],
+      [
+        "202510",
+        "2026",
+        "Withdrawn",
+        "12/16/2025"
+      ]
+    ]
+  }
+}

@@ -70,6 +70,7 @@ These links start at the argument or the score. Follow the local references for 
 * [Review the party behind a purchase and a remote service](principal-test/assessment.md)
 * [Test the limits of specific device and workload attributes](device-bounds/README.md)
 * [Read this correction to the archived reviewer descriptions first](record/interests.md)
+* [What can the provider confirm before the next order?](participation/README.md)
 * [Does ending launch access end actual provision?](continuation/README.md)
 * [Inspect the original nine omissions and the separately scored repair](continuation-test/README.md)
 * [Distinguish an unused right from service to a third party](rights-test/README.md)

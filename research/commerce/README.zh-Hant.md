@@ -70,6 +70,7 @@
 * [查核背後委託人與遠端使用情形](principal-test/assessment.md)
 * [檢驗設備和工作負載欄位的推論界限](device-bounds/zh-Hant.md)
 * [先讀封存試驗的覆核身分更正](record/interests.md)
+* [下一筆訂單前，服務商能證明哪些事？](participation/zh-Hant.md)
 * [關閉新啟動權限後，既有分配是否結束？](continuation/zh-Hant.md)
 * [重現初次漏列的九項觀察與修正後的評分](continuation-test/README.md)
 * [分開查明閒置權利與實際對外服務](rights-test/zh-Hant.md)

@@ -12,7 +12,7 @@ For NVIDIA, we found a reason to stress the business earlier, no evidence that W
 
 ## A decision in one minute
 
-An exporter is considering another $4 million equipment order at a shared site. The site has an existing contract to reserve part of its capacity for one customer. During an earlier week the operator and reviewer agree that nobody else received service. Does that settle whether the promise was kept?
+An exporter is considering another $4 million equipment order at a shared site. The site has an existing contract to reserve part of its capacity for one customer. For 1–8 December the operator and reviewer agree that nobody else received service. Does that settle whether the promise was kept?
 
 <picture>
   <source media="(max-width:760px)" srcset="../../docs/atlas/commerce/userights-en-small.svg">
@@ -30,11 +30,13 @@ python -m wse.commerce service interested
 python -m wse.commerce service permitted
 ~~~
 
+**Test the opposite mistake.** A customer can lose permission to start a new instance while its existing one keeps using a reservation. In the [ordinary EC2 example](participation/README.md), an already running instance can also join a reservation without a fresh launch. Check prior occupancy and all admissions. In [191 difficult synthetic decisions](continuation-test/README.md), treating removal as clearance missed 65 of 71 required holds. A complete register and WSE both caught all 71. This is a reason to repair a specific check. It says nothing about the frequency of mistakes at NVIDIA.
+
 ## Three answers about NVIDIA
 
 **1. Financial exposure.** A December 2024 analysis offered an H20 stress scenario. A [public congressional request](precursor/README.md) was available 69 days before NVIDIA’s reported 9 April 2025 notice. The [May 2026 proxy](option-falsification/README.md) shows that the compensation committee had already allowed for tighter controls in March 2025. That later evidence challenges a claim of unique foresight. It says little about procurement decisions. A reviewer could have asked which tranches would become irreversible, at what price, with which cancellation, reuse or substitution rights. We could not identify a specific tranche, timely alternative, accountable decision and better net result from public information.
 
-NVIDIA reports the licensing notice on 9 April and indefinite duration on 14 April. [Its public filing on 15 April](https://www.sec.gov/Archives/edgar/data/1045810/000104581025000082/nvda-20250409.htm) estimated up to $5.5 billion of charges. The later reconciliations identify $4.538 billion in the first quarter and a $180 million release in the second, leaving $4.358 billion for the first half. The separate nine-month H200 amount was about $400 million. Keep products, periods, estimates, booked charges and realized proceeds separate. None is a savings estimate. [Accounting bridge](nvidia/README.md) · [What opening advances can bound](net-actual/README.md)
+NVIDIA reports the licensing notice on 9 April and indefinite duration on 14 April. [Its public filing on 15 April](https://www.sec.gov/Archives/edgar/data/1045810/000104581025000082/nvda-20250409.htm) estimated up to $5.5 billion of charges. The later reconciliations identify $4.538 billion in the first quarter and a $180 million release in the second, leaving $4.358 billion pretax for the first half. The [after-tax difference](after-tax/README.md) between two issuer presentations was $3.553 billion. The separate nine-month H200 amount was about $400 million. Keep products, periods, estimates, booked charges and realized proceeds separate. None is a savings estimate. [Accounting bridge](nvidia/README.md) · [What opening advances can bound](net-actual/README.md)
 
 **2. Downstream inconsistency.** An order can name the same buyer after the actual processor, equipment operator or remote user changes. In a [controlled example](role-join/README.md), a party in the supplied blocked-owner file held only 1% of a customer. The same party would itself process the goods. The operational role required separate review. Our earlier role check missed 39 of 57 mandatory internal holds across 108 valid files. The correction and a conventional register both caught all 57 and referred all 24 eligible cases at that layer. Public relationships and the example cannot establish a real event or any wrongdoing.
 

@@ -76,6 +76,8 @@ def schedule(opts,out):
     for name in ("calendar_check.py --both --check","pause_check.py --check","selection.py"):
         local("historic","crit-synthesis",name,"-"+name.split(".")[0],root=True)
     local("money","draw-test","repeat.py")
+    local("money","minimum-test","compare.py --root .",root=True)
+    local("money","minimum-test","remedies.py --check","-controls")
     local("money","finance")
     local("money","finance","test_finance.py","-test")
     local("money","finance/second")
@@ -96,6 +98,7 @@ def schedule(opts,out):
     mod("controls","permission.matrix","--check")
     mod("controls","roletrial.replay","--check --live")
     mod("controls","roletrial.coverage")
+    local("controls","principal-test","verify.py --live .",root=True)
     mod("controls","notice.study","--check")
     local("controls","basis-test","verify.py --root .",root=True)
     local("controls","balance-test","verify.py --root .",root=True)

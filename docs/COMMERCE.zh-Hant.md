@@ -21,6 +21,16 @@ python -m wse.commerce batch released --brief zh
 
 [本案公司規定](../research/commerce/record/balance.md)不准超額。貨物實際退回，不表示許可額度也恢復。若原本僅預留、尚未出貨，並有獨立紀錄證實已撤銷該筆預留，才可能釋出空間。請比較三種不同歷程。系統沒有指定哪一筆優先，也沒有鎖定餘額。真正承諾前，仍須依最新登錄簿再次查核，防止兩人同時動用同一額度。
 
+**合計相同也要逐筆查。** 在「交易覆核 → 金額核對」切換「差額互抵」與「逐筆相符」。兩組都是 10,000 美元。第一批原始計價是 6,001 美元，簿上卻是 6,000 美元。第二批差 1 美元，方向正好相反。應分批核實後再採用餘額。
+
+~~~sh
+python -m wse.commerce values offset --brief zh
+python -m wse.commerce values matched --brief zh
+python -m wse.commerce mentions --date 2022-05-23 --party ASUS --brief zh
+~~~
+
+最後一行查到的是供應展望。選「歷史回放 → 供應網路 → 文件具名清單」即可查看原文拼法。[名單索引](../research/commerce/mentions/mentions.md)補上文件中列舉的公司，不能用來補足特定交易的證據。另見[資料協定](COMMERCE-PROTOCOL.zh-Hant.md)。
+
 ## 在本機執行
 
 使用交付的開發副本，或從私有 Git 封存檔建立完整副本。公開主分支尚無這一版。下列指令假設您在儲存庫根目錄，以 Bash、Git 和 Python 3.12 操作。離線使用前，請先備妥 [Elan](https://lean-lang.org/install/) 和 [指定版本](../lean-toolchain) 的 Lean。要重現以前各次試驗，須保留完整提交歷史。

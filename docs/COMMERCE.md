@@ -21,6 +21,16 @@ python -m wse.commerce batch released --brief en
 
 This [fictional policy](../research/commerce/record/balance.md) permits no overage. A physical return has no automatic effect on this limit. Independently canceling a reserved but unshipped unit can free space. Examples compare different histories. The model makes no choice of priority. A qualifying file can still change before action. Reconcile again with the live holder and apply separate controls that prevent simultaneous draws.
 
+**Inspect the amount behind the total.** In **Transaction → Amounts**, compare *Offsetting errors* with *Reconciled*. The same $10,000 appears in both. One movement on the source says $6,001 while the ledger says $6,000. The other has the opposite $1 error. Check each amount against its own independently supplied movement before relying on the total.
+
+~~~sh
+python -m wse.commerce values offset --brief en
+python -m wse.commerce values matched --brief en
+python -m wse.commerce mentions --date 2022-05-23 --party ASUS --brief en
+~~~
+
+For the last command the supplier appeared in an outlook. A literal mention is public context. In the browser use **NVIDIA → Ecosystem → Names in the sources**. The separate [name index](../research/commerce/mentions/mentions.md) recovers firms inside collective lists. It never fills a missing transaction link. See the [protocol guide](COMMERCE-PROTOCOL.md) for the wire rules.
+
 ## Set up a private copy
 
 Use the supplied development checkout or clone the **private Git bundle**. Public main does not contain this edition. These examples assume a Unix-like shell at the repository root, Python 3.12, Bash and Git. Install [Elan](https://lean-lang.org/install/) and the toolchain in [lean-toolchain](../lean-toolchain) before going offline. Keep the bundle private. A full clone is necessary to replay historical commits.

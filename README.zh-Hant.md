@@ -112,14 +112,14 @@ World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸
 
 ## 出口商來得及知道什麼？
 
-[2024 年 12 月已有分析師討論 H20 風險](research/commerce/precursor/README.md)。2025 年 1 月 30 日，兩位美國眾議員[公開建議](research/commerce/nv-controls/README.md)考慮管制 H20。輝達後來披露，4 月 9 日收到許可要求通知。**相隔 69 天，已有理由盤點曝險。** 公開紀錄無法證明哪一筆訂單當時仍可撤改，也無法估算輝達原本能少認列多少費用。
+[2024 年 12 月已有分析師討論 H20 風險](research/commerce/precursor/README.md)。2025 年 1 月 30 日，兩位美國眾議員[公開建議](research/commerce/nv-controls/README.md)考慮管制 H20。輝達後來披露，4 月 9 日收到許可要求通知。這 **69 天**足以提出一個問題，當時哪些訂單還能改？[事後公開的委託書](research/commerce/option-falsification/README.md)顯示，輝達 3 月已就 H20 管制加嚴預設薪酬調整條件。公開資料未指出任何一筆採購當時能如何撤改，也無從估算可避免的損失。
 
 <picture>
   <source media="(max-width: 760px)" srcset="docs/atlas/commerce/ecosystem-zh-small.svg">
   <img width="100%" src="docs/atlas/commerce/ecosystem-zh.svg" alt="公開資料可指出供應商、系統廠、通路、算力服務商與融資機構各自的角色。特定批次、使用者或貸款之間的關係仍待查證。">
 </picture>
 
-[逐一核對圖中來源](docs/atlas/commerce/README.zh-Hant.md#ecosystem) · [重建決策時間軸](research/commerce/replay/zh-Hant.md) · [質疑 WSE 的價值](research/commerce/nv-critique/zh-Hant.md)
+[逐一核對圖中來源](docs/atlas/commerce/README.zh-Hant.md#ecosystem) · [重建決策時間軸](research/commerce/replay/zh-Hant.md) · [質疑 WSE 的價值](research/commerce/nv-critique/AFTER.md) · [原始文件提到哪些公司？](research/commerce/mentions/mentions.md)
 
 **試著更換最終使用者。** 這筆 800 顆加速器的訂單是獨立的模擬案例，與歷史研究分開。在[設定完成的本機研究版](docs/COMMERCE.zh-Hant.md)執行下列指令。
 
@@ -133,6 +133,8 @@ python -m wse.commerce pair changed-user > change.json
 [輸入範例](cases/commerce/export.json) · [原始評估](research/commerce/consumer/export.report.json) · [獨立 JSON 檢查工具](research/commerce/consumer/README.zh-Hant.md) · [兩筆未如預期送審的案件](research/commerce/challenge-current/README.md)
 
 **為什麼要前後比對？** [第二次申請 35,000 美元](research/commerce/extensions/README.md)符合現金限額，但所附的真實發票早於上次付款。昨天的明細只剩 **34,999.99 美元**可付。分開看，兩次都可送審。用 `python -m wse.commerce pair older-invoice --brief zh` 比對，便能找出須暫停的原因。[閱讀 NVIDIA 完整研究](research/commerce/NVIDIA.zh-Hant.md)
+
+**總額對了，逐筆也對嗎？** 兩份紀錄合計都是 10,000 美元。第一批多記 1 美元，第二批少記 1 美元。執行 `python -m wse.commerce values offset --brief zh`，再將 `offset` 改成 `matched`。[獨立測試](research/commerce/basis-test/assessment.md)另列 10,420 美元發票、10,250 美元出口地價值及逐批動用額度。取得相同資料的試算表也找出這兩筆差異。
 
 ## 這筆預付款能付嗎？
 

@@ -112,14 +112,14 @@ Reviewers select the policy and confirm which edition, jurisdiction and terms ap
 
 ## What could an exporter have known in time?
 
-[An analyst raised H20 risk in December 2024](research/commerce/precursor/README.md). On 30 January 2025 two U.S. House members [published a request](research/commerce/nv-controls/README.md) to consider controls on H20. NVIDIA later reported receiving a licensing notice on 9 April. **Those 69 days gave reviewers a reason to check exposure.** We could establish neither a right to change a particular order nor a saving on NVIDIA’s charge.
+[An analyst raised H20 risk in December 2024](research/commerce/precursor/README.md). On 30 January 2025 two U.S. House members [published a request](research/commerce/nv-controls/README.md) to consider controls on H20. NVIDIA later reported receiving a licensing notice on 9 April. That gave reviewers a **69-day window to ask which orders were still reversible**. A [later proxy](research/commerce/option-falsification/README.md) shows NVIDIA had already planned for additional H20 controls in March, in its compensation policy. We found no matched procurement remedy or defensible estimate of avoidable loss.
 
 <picture>
   <source media="(max-width: 760px)" srcset="docs/atlas/commerce/ecosystem-en-small.svg">
   <img width="100%" src="docs/atlas/commerce/ecosystem-en.svg" alt="Public records identify suppliers, system makers, distributors, compute providers and financing roles. Each connection to one lot, user or loan still needs evidence.">
 </picture>
 
-[Inspect the sources behind the map](docs/atlas/commerce/README.md#ecosystem) · [Reconstruct the timeline](research/commerce/replay/README.md) · [Full investigation](research/commerce/NVIDIA.md) · [Read the case against WSE](research/commerce/nv-critique/README.md)
+[Inspect the sources behind the map](docs/atlas/commerce/README.md#ecosystem) · [Reconstruct the timeline](research/commerce/replay/README.md) · [Full investigation](research/commerce/NVIDIA.md) · [Read the case against WSE](research/commerce/nv-critique/AFTER.md) · [Who appears in the original lists?](research/commerce/mentions/mentions.md)
 
 **Try the end-user change.** The fictional order for 800 accelerators is separate from the historical study. Run these commands in the [prepared private checkout](docs/COMMERCE.md).
 
@@ -133,6 +133,8 @@ The comparison retains 17 supported findings and rechecks 19. Of those, 18 still
 [Example input](cases/commerce/export.json) · [Original assessment](research/commerce/consumer/export.report.json) · [Independent JSON reader](research/commerce/consumer/README.md) · [Two missed referrals](research/commerce/challenge-current/README.md)
 
 **Why compare two files?** A [second request for $35,000](research/commerce/extensions/README.md) fits the cash limit. Its genuine invoice predates a payment. Yesterday’s ledger leaves **$34,999.99**. Each request reaches human review alone. `python -m wse.commerce pair older-invoice --brief en` stops the revised proposal and identifies the difference.
+
+**What does a correct total hide?** The two teams’ schedules agree on $10,000. One movement is $1 high and the other $1 low. Compare `python -m wse.commerce values offset --brief en` with `values matched`. The [independent assessment](research/commerce/basis-test/assessment.md) separates shipment evidence, a $10,420 invoice and a $10,250 port value. A source-aware worksheet also caught the error.
 
 ## Can the buyer advance the money?
 

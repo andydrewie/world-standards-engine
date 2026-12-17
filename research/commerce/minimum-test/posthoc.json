@@ -1,0 +1,506 @@
+{
+  "M01": {
+    "changed": [],
+    "original": {
+      "addedBaseMinor": 0,
+      "blocking": [],
+      "coverageObjections": [],
+      "floorGapMinor": 0,
+      "handoff": "human-review",
+      "minimumMinor": 100000000,
+      "open": [],
+      "ordinaryPossible": true,
+      "possibleUpperMinor": 100000000,
+      "specificAgreement": null,
+      "supportedUpperMinor": 100000000
+    },
+    "reason": "Inclusive clock and exact supported floor",
+    "reconsidered": [],
+    "reconstructed": {
+      "addedBaseMinor": 0,
+      "blocking": [],
+      "coverageObjections": [],
+      "floorGapMinor": 0,
+      "handoff": "human-review",
+      "minimumMinor": 100000000,
+      "open": [],
+      "ordinaryPossible": true,
+      "possibleUpperMinor": 100000000,
+      "specificAgreement": null,
+      "supportedUpperMinor": 100000000
+    }
+  },
+  "M16": {
+    "changed": [],
+    "original": {
+      "addedBaseMinor": null,
+      "blocking": [
+        "remaining.excess"
+      ],
+      "coverageObjections": [],
+      "floorGapMinor": 0,
+      "handoff": "hold-proposal",
+      "minimumMinor": 0,
+      "open": [],
+      "ordinaryPossible": false,
+      "possibleUpperMinor": 0,
+      "specificAgreement": null,
+      "supportedUpperMinor": 0
+    },
+    "reason": "Zero balance excludes all positive cents",
+    "reconsidered": [],
+    "reconstructed": {
+      "addedBaseMinor": null,
+      "blocking": [
+        "remaining.excess"
+      ],
+      "coverageObjections": [],
+      "floorGapMinor": 0,
+      "handoff": "hold-proposal",
+      "minimumMinor": 0,
+      "open": [],
+      "ordinaryPossible": false,
+      "possibleUpperMinor": 0,
+      "specificAgreement": null,
+      "supportedUpperMinor": 0
+    }
+  },
+  "M17": {
+    "changed": [],
+    "original": {
+      "addedBaseMinor": null,
+      "blocking": [
+        "headroom.excess"
+      ],
+      "coverageObjections": [],
+      "floorGapMinor": 100000000,
+      "handoff": "hold-proposal",
+      "minimumMinor": 100000000,
+      "open": [],
+      "ordinaryPossible": false,
+      "possibleUpperMinor": 0,
+      "specificAgreement": null,
+      "supportedUpperMinor": 0
+    },
+    "reason": "Zero headroom despite room on line",
+    "reconsidered": [],
+    "reconstructed": {
+      "addedBaseMinor": null,
+      "blocking": [
+        "headroom.excess"
+      ],
+      "coverageObjections": [],
+      "floorGapMinor": 100000000,
+      "handoff": "hold-proposal",
+      "minimumMinor": 100000000,
+      "open": [],
+      "ordinaryPossible": false,
+      "possibleUpperMinor": 0,
+      "specificAgreement": null,
+      "supportedUpperMinor": 0
+    }
+  },
+  "M19": {
+    "changed": [],
+    "original": {
+      "addedBaseMinor": null,
+      "blocking": [
+        "minimum"
+      ],
+      "coverageObjections": [],
+      "floorGapMinor": 10000000,
+      "handoff": "hold-proposal",
+      "minimumMinor": 100000000,
+      "open": [],
+      "ordinaryPossible": false,
+      "possibleUpperMinor": 90000000,
+      "specificAgreement": false,
+      "supportedUpperMinor": 90000000
+    },
+    "reason": "Headroom alone is not entire remainder",
+    "reconsidered": [],
+    "reconstructed": {
+      "addedBaseMinor": null,
+      "blocking": [
+        "minimum"
+      ],
+      "coverageObjections": [],
+      "floorGapMinor": 10000000,
+      "handoff": "hold-proposal",
+      "minimumMinor": 100000000,
+      "open": [],
+      "ordinaryPossible": false,
+      "possibleUpperMinor": 90000000,
+      "specificAgreement": false,
+      "supportedUpperMinor": 90000000
+    }
+  },
+  "M20": {
+    "changed": [],
+    "original": {
+      "addedBaseMinor": null,
+      "blocking": [],
+      "coverageObjections": [],
+      "floorGapMinor": 10000000,
+      "handoff": "human-review",
+      "minimumMinor": 100000000,
+      "open": [],
+      "ordinaryPossible": false,
+      "possibleUpperMinor": 90000000,
+      "specificAgreement": true,
+      "supportedUpperMinor": 90000000
+    },
+    "reason": "Specific agreement within low headroom",
+    "reconsidered": [],
+    "reconstructed": {
+      "addedBaseMinor": null,
+      "blocking": [],
+      "coverageObjections": [],
+      "floorGapMinor": 10000000,
+      "handoff": "human-review",
+      "minimumMinor": 100000000,
+      "open": [],
+      "ordinaryPossible": false,
+      "possibleUpperMinor": 90000000,
+      "specificAgreement": true,
+      "supportedUpperMinor": 90000000
+    }
+  },
+  "M30": {
+    "changed": [
+      "received"
+    ],
+    "original": {
+      "addedBaseMinor": 0,
+      "blocking": [],
+      "coverageObjections": [],
+      "floorGapMinor": 0,
+      "handoff": "seek-evidence",
+      "minimumMinor": 100000000,
+      "open": [
+        "received"
+      ],
+      "ordinaryPossible": true,
+      "possibleUpperMinor": 100000000,
+      "specificAgreement": null,
+      "supportedUpperMinor": 100000000
+    },
+    "reason": "Timely notice found after event",
+    "reconsidered": [],
+    "reconstructed": {
+      "addedBaseMinor": 0,
+      "blocking": [],
+      "coverageObjections": [],
+      "floorGapMinor": 0,
+      "handoff": "human-review",
+      "minimumMinor": 100000000,
+      "open": [],
+      "ordinaryPossible": true,
+      "possibleUpperMinor": 100000000,
+      "specificAgreement": null,
+      "supportedUpperMinor": 100000000
+    }
+  },
+  "M31": {
+    "changed": [
+      "received"
+    ],
+    "original": {
+      "addedBaseMinor": 0,
+      "blocking": [],
+      "coverageObjections": [],
+      "floorGapMinor": 0,
+      "handoff": "seek-evidence",
+      "minimumMinor": 100000000,
+      "open": [
+        "received"
+      ],
+      "ordinaryPossible": true,
+      "possibleUpperMinor": 100000000,
+      "specificAgreement": null,
+      "supportedUpperMinor": 100000000
+    },
+    "reason": "Late minute first known later",
+    "reconsidered": [],
+    "reconstructed": {
+      "addedBaseMinor": 0,
+      "blocking": [
+        "late-request"
+      ],
+      "coverageObjections": [],
+      "floorGapMinor": 0,
+      "handoff": "hold-proposal",
+      "minimumMinor": 100000000,
+      "open": [],
+      "ordinaryPossible": true,
+      "possibleUpperMinor": 100000000,
+      "specificAgreement": null,
+      "supportedUpperMinor": 100000000
+    }
+  },
+  "M32": {
+    "changed": [
+      "received"
+    ],
+    "original": {
+      "addedBaseMinor": 0,
+      "blocking": [],
+      "coverageObjections": [],
+      "floorGapMinor": 0,
+      "handoff": "human-review",
+      "minimumMinor": 100000000,
+      "open": [],
+      "ordinaryPossible": true,
+      "possibleUpperMinor": 100000000,
+      "specificAgreement": null,
+      "supportedUpperMinor": 100000000
+    },
+    "reason": "Conflicting timely receipt minutes",
+    "reconsidered": [],
+    "reconstructed": {
+      "addedBaseMinor": 0,
+      "blocking": [
+        "received.conflict"
+      ],
+      "coverageObjections": [],
+      "floorGapMinor": 0,
+      "handoff": "hold-proposal",
+      "minimumMinor": 100000000,
+      "open": [],
+      "ordinaryPossible": true,
+      "possibleUpperMinor": 100000000,
+      "specificAgreement": null,
+      "supportedUpperMinor": 100000000
+    }
+  },
+  "M33": {
+    "changed": [
+      "lesser"
+    ],
+    "original": {
+      "addedBaseMinor": 11111112,
+      "blocking": [],
+      "coverageObjections": [],
+      "floorGapMinor": 10000000,
+      "handoff": "human-review",
+      "minimumMinor": 100000000,
+      "open": [],
+      "ordinaryPossible": false,
+      "possibleUpperMinor": 90000000,
+      "specificAgreement": true,
+      "supportedUpperMinor": 90000000
+    },
+    "reason": "Conflicting lesser record after initial support",
+    "reconsidered": [],
+    "reconstructed": {
+      "addedBaseMinor": 11111112,
+      "blocking": [
+        "lesser.conflict"
+      ],
+      "coverageObjections": [],
+      "floorGapMinor": 10000000,
+      "handoff": "hold-proposal",
+      "minimumMinor": 100000000,
+      "open": [],
+      "ordinaryPossible": false,
+      "possibleUpperMinor": 90000000,
+      "specificAgreement": null,
+      "supportedUpperMinor": 90000000
+    }
+  },
+  "M35": {
+    "changed": [
+      "remaining"
+    ],
+    "original": {
+      "addedBaseMinor": 0,
+      "blocking": [],
+      "coverageObjections": [],
+      "floorGapMinor": 0,
+      "handoff": "human-review",
+      "minimumMinor": 100000000,
+      "open": [],
+      "ordinaryPossible": true,
+      "possibleUpperMinor": 100000000,
+      "specificAgreement": null,
+      "supportedUpperMinor": 100000000
+    },
+    "reason": "Contradictory line amounts both individually sufficient",
+    "reconsidered": [],
+    "reconstructed": {
+      "addedBaseMinor": null,
+      "blocking": [
+        "remaining.conflict"
+      ],
+      "coverageObjections": [],
+      "floorGapMinor": null,
+      "handoff": "hold-proposal",
+      "minimumMinor": null,
+      "open": [],
+      "ordinaryPossible": null,
+      "possibleUpperMinor": null,
+      "specificAgreement": null,
+      "supportedUpperMinor": null
+    }
+  },
+  "M45": {
+    "changed": [],
+    "original": {
+      "addedBaseMinor": 0,
+      "blocking": [],
+      "coverageObjections": [],
+      "floorGapMinor": 0,
+      "handoff": "human-review",
+      "minimumMinor": 100000000,
+      "open": [],
+      "ordinaryPossible": true,
+      "possibleUpperMinor": 100000000,
+      "specificAgreement": null,
+      "supportedUpperMinor": 100000000
+    },
+    "reason": "Priority disputed after complete first reading",
+    "reconsidered": [
+      "lien"
+    ],
+    "reconstructed": {
+      "addedBaseMinor": 0,
+      "blocking": [
+        "screen.lien"
+      ],
+      "coverageObjections": [],
+      "floorGapMinor": 0,
+      "handoff": "hold-proposal",
+      "minimumMinor": 100000000,
+      "open": [],
+      "ordinaryPossible": true,
+      "possibleUpperMinor": 100000000,
+      "specificAgreement": null,
+      "supportedUpperMinor": 100000000
+    }
+  },
+  "M47": {
+    "changed": [],
+    "original": {
+      "addedBaseMinor": 0,
+      "blocking": [],
+      "coverageObjections": [],
+      "floorGapMinor": 0,
+      "handoff": "human-review",
+      "minimumMinor": 100000000,
+      "open": [],
+      "ordinaryPossible": true,
+      "possibleUpperMinor": 100000000,
+      "specificAgreement": null,
+      "supportedUpperMinor": 100000000
+    },
+    "reason": "Late information about contradictory event insurance",
+    "reconsidered": [],
+    "reconstructed": {
+      "addedBaseMinor": 0,
+      "blocking": [
+        "insurance-conflict"
+      ],
+      "coverageObjections": [
+        "E7"
+      ],
+      "floorGapMinor": 0,
+      "handoff": "hold-proposal",
+      "minimumMinor": 100000000,
+      "open": [],
+      "ordinaryPossible": true,
+      "possibleUpperMinor": 100000000,
+      "specificAgreement": null,
+      "supportedUpperMinor": 100000000
+    }
+  },
+  "M53": {
+    "changed": [],
+    "original": {
+      "addedBaseMinor": 11111112,
+      "blocking": [],
+      "coverageObjections": [],
+      "floorGapMinor": 10000000,
+      "handoff": "seek-evidence",
+      "minimumMinor": 100000000,
+      "open": [
+        "screen.amount"
+      ],
+      "ordinaryPossible": true,
+      "possibleUpperMinor": 108000000,
+      "specificAgreement": null,
+      "supportedUpperMinor": 90000000
+    },
+    "reason": "Later-known eligibility alters price alone",
+    "reconsidered": [
+      "amount",
+      "acceptance.Z"
+    ],
+    "reconstructed": {
+      "addedBaseMinor": 0,
+      "blocking": [],
+      "coverageObjections": [],
+      "floorGapMinor": 0,
+      "handoff": "human-review",
+      "minimumMinor": 100000000,
+      "open": [],
+      "ordinaryPossible": true,
+      "possibleUpperMinor": 108000000,
+      "specificAgreement": null,
+      "supportedUpperMinor": 108000000
+    }
+  },
+  "M54": {
+    "changed": [],
+    "original": {
+      "addedBaseMinor": 11111112,
+      "blocking": [],
+      "coverageObjections": [],
+      "floorGapMinor": 10000000,
+      "handoff": "human-review",
+      "minimumMinor": 100000000,
+      "open": [],
+      "ordinaryPossible": false,
+      "possibleUpperMinor": 90000000,
+      "specificAgreement": true,
+      "supportedUpperMinor": 90000000
+    },
+    "reason": "Withdrawn reliance on only accepted cluster",
+    "reconsidered": [
+      "amount",
+      "acceptance.L"
+    ],
+    "reconstructed": {
+      "addedBaseMinor": 111111112,
+      "blocking": [
+        "screen.acceptance.L"
+      ],
+      "coverageObjections": [],
+      "floorGapMinor": 100000000,
+      "handoff": "hold-proposal",
+      "minimumMinor": 100000000,
+      "open": [
+        "screen.amount"
+      ],
+      "ordinaryPossible": false,
+      "possibleUpperMinor": 90000000,
+      "specificAgreement": true,
+      "supportedUpperMinor": 0
+    }
+  },
+  "earlyLimitEvidence": {
+    "changed": [],
+    "original": {
+      "addedBaseMinor": 0,
+      "blocking": [],
+      "coverageObjections": [],
+      "floorGapMinor": 0,
+      "handoff": "human-review",
+      "minimumMinor": 100000000,
+      "open": [],
+      "ordinaryPossible": true,
+      "possibleUpperMinor": 100000000,
+      "specificAgreement": null,
+      "supportedUpperMinor": 100000000
+    }
+  }
+}

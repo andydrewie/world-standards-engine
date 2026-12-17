@@ -1,0 +1,112 @@
+[
+  {
+    "name": "proposed",
+    "requestSHA256": "3a81c945d146a9595c0d81cbb60803e21e38297e7d8f32ae9e0464ab71c3dce5",
+    "handoff": "seek-evidence",
+    "minimumMinor": 100000000,
+    "supportedUpperMinor": 100000000,
+    "possibleUpperMinor": 100000000,
+    "ordinaryPossible": true,
+    "floorGapMinor": 0,
+    "addedBaseMinor": 0
+  },
+  {
+    "name": "changedPrincipalOnly",
+    "requestSHA256": "e1fe7e18550622e42bff376d3fdf9a525a00643b1f1b2d5412c6951d6e3b4099",
+    "handoff": "seek-evidence",
+    "minimumMinor": null,
+    "supportedUpperMinor": null,
+    "possibleUpperMinor": null,
+    "ordinaryPossible": null,
+    "floorGapMinor": null,
+    "addedBaseMinor": null
+  },
+  {
+    "name": "reconfirmedAndTimely",
+    "requestSHA256": "fd490e69d30c7d2dfce9b84df886edb5767ac8bf42bb0616e54bcea347660567",
+    "handoff": "human-review",
+    "minimumMinor": 100000000,
+    "supportedUpperMinor": 100000000,
+    "possibleUpperMinor": 100000000,
+    "ordinaryPossible": true,
+    "floorGapMinor": 0,
+    "addedBaseMinor": 0
+  },
+  {
+    "name": "reconfirmedButLate",
+    "requestSHA256": "003195a587b8df8ca45ea3a536fbc1d54c546dceec23bd9a3d50742360bb85cd",
+    "handoff": "hold-proposal",
+    "minimumMinor": 100000000,
+    "supportedUpperMinor": 100000000,
+    "possibleUpperMinor": 100000000,
+    "ordinaryPossible": true,
+    "floorGapMinor": 0,
+    "addedBaseMinor": 0
+  },
+  {
+    "name": "partialAcceptance",
+    "requestSHA256": "da07d3c67dcf38920d4419b541183e80b57772950995aec59962320dc69d7600",
+    "handoff": "hold-proposal",
+    "minimumMinor": 100000000,
+    "supportedUpperMinor": 90000000,
+    "possibleUpperMinor": 90000000,
+    "ordinaryPossible": false,
+    "floorGapMinor": 10000000,
+    "addedBaseMinor": 11111112
+  },
+  {
+    "name": "fullAcceptanceSameRequest",
+    "requestSHA256": "69df9b1b8171d587b6a4022d99d1d06dc114295cdf035e3a64a8d4013d3021fc",
+    "handoff": "hold-proposal",
+    "minimumMinor": 100000000,
+    "supportedUpperMinor": 108000000,
+    "possibleUpperMinor": 108000000,
+    "ordinaryPossible": true,
+    "floorGapMinor": 0,
+    "addedBaseMinor": 0
+  },
+  {
+    "name": "specificAgreement",
+    "requestSHA256": "d031ecfd65acde063b31fb1ad8b3aeb0c747979b173392111d8241b4972266e2",
+    "handoff": "human-review",
+    "minimumMinor": 100000000,
+    "supportedUpperMinor": 90000000,
+    "possibleUpperMinor": 90000000,
+    "ordinaryPossible": false,
+    "floorGapMinor": 10000000,
+    "addedBaseMinor": 11111112
+  },
+  {
+    "name": "independentCapShortByCent",
+    "requestSHA256": "cda0ac69fb7d18e0452a6248d3561f240e85c7e568fb5ce6580ee1096c8b2ec1",
+    "handoff": "hold-proposal",
+    "minimumMinor": 100000000,
+    "supportedUpperMinor": 89999999,
+    "possibleUpperMinor": 89999999,
+    "ordinaryPossible": false,
+    "floorGapMinor": 10000001,
+    "addedBaseMinor": null
+  },
+  {
+    "name": "noticeTimeProjection",
+    "requestSHA256": "ff477ff7cb286b7cae81c2e09e6f43dff6059590b7d8433b5636afabbe2b16d0",
+    "handoff": "human-review",
+    "minimumMinor": 100000000,
+    "supportedUpperMinor": 100000000,
+    "possibleUpperMinor": 100000000,
+    "ordinaryPossible": true,
+    "floorGapMinor": 0,
+    "addedBaseMinor": 0
+  },
+  {
+    "name": "laterAttestationConflicts",
+    "requestSHA256": "09f632e89e370c50c92af69b87dd0f0b0c328d28f795b4caac686b429d3dbb58",
+    "handoff": "hold-proposal",
+    "minimumMinor": null,
+    "supportedUpperMinor": null,
+    "possibleUpperMinor": null,
+    "ordinaryPossible": null,
+    "floorGapMinor": null,
+    "addedBaseMinor": null
+  }
+]

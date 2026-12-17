@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/phase2/minimum-test/score.py", line 279, in <module>
+    main()
+  File "/workspace/phase2/minimum-test/score.py", line 269, in main
+    result=study(None if args.controls_only else args.root.resolve())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/phase2/minimum-test/score.py", line 251, in study
+    for ident in {i for i,_,_ in rows}),
+                        ^^^^^
+ValueError: too many values to unpack (expected 3)

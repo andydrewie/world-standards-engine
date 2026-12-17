@@ -24,7 +24,7 @@ import time
 
 ROOT=Path(__file__).resolve().parents[1]
 LIB=ROOT/"research/commerce"
-GROUPS=("baseline","core","sources","historic","money","operations","controls","privacy",
+GROUPS=("prepare","baseline","core","sources","historic","money","operations","controls","privacy",
         "comparison","exposures","critics","versions","adoption","workbooks","intake","reader","atlas","web","legacy")
 FIXED=("baseline","core","sources","historic","money","operations","controls","privacy","comparison",
        "exposures","critics","versions","adoption","workbooks","intake","reader")
@@ -49,9 +49,9 @@ def schedule(opts,out):
             cwd=ROOT if root else LIB/folder)
     def mod(group,path,flags=""):
         add(group,path.replace(".","-"),"py -m research.commerce."+path+" "+flags)
+    add("prepare","kernel","lake build wse-commerce Wse.CommerceProofs")
     add("baseline","audit","py -m research.commerce.record.recount --git")
     add("baseline","old-catalog","py -m wse.coverage --check")
-    add("core","kernel","lake build wse-commerce Wse.CommerceProofs")
     add("core","commerce-cases","py -m unittest discover -s tests/commerce -v")
     add("core","native-correspondence","py engine/check_commerce.py")
     local("core","assurance","verify.py --check",root=True)
@@ -171,6 +171,10 @@ def main():
         ap.error("unknown group "+str(sorted(unknown)))
     if "web" in requested and "reader" not in requested:
         requested.insert(0,"reader")
+    # Several data-only looking entry points build a reference transaction.
+    # Compile once on a fresh clone before any of them can call the kernel.
+    if any(group not in {"atlas","legacy"} for group in requested):
+        requested.insert(0,"prepare")
     selected=[k for k in GROUPS if k in requested]
     if "atlas" in selected and not opts.list:
         if not Path(opts.mermaid).is_file():

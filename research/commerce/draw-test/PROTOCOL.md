@@ -1,0 +1,34 @@
+# Independent desk challenge | 區組授信文件獨立測試
+
+Private supplemental exercise for Phase II dated 17 December 2026. The only substantive source consulted before freezing the book was research/commerce/record/borrowing.md at c2fdf20. The investigator received the CLI field names, filing conflict convention and requested languages. No candidate implementation, prior outcomes, other trials, real records or remote service were consulted. This is synthetic machine review by one additional author. Neither practitioner adjudication nor product advantage follows from agreement. Keep separate from all earlier comparisons.
+
+## Independent answers and comparison
+
+* register.py specifies every answer by hand, including component cents, calendar dates and visibility. The reusable examples apply only to their assigned rows. cases.json contains the original JSON text including literal duplicate keys. answers.json records reasons and values separately. pairs.json fixes cross-file tests.
+* worksheet.py reads cases.json and applies a conventional table of evidence categories, sums, fractions and calendar entries. It does not load any answer or invoke the product. worksheet.tsv is the populated sheet. Each calculated row has the relevant cutoff. An ordinary group is credited at the price stage regardless of gate results. The display uses + for affirmative, - for refuted, ? for missing and ! for disputed. The two purchase totals precede the exact nine-tenths calculation. Filing entries show raw day, adjusted due day, observed state, date and first knowledge. No identifying evidence or private dates appear in the worksheet.
+* grade.py requires row-for-row worksheet agreement before any product run. Its adapter supplies four false permission flags to the inert worksheet. The worksheet cannot send instructions. The two methods were prepared by the same blinded author. Independence is from product outputs, with no claim of independent expert replication.
+* The draft worksheet rejected A20 because the input generator reused a mutable record when building a maximum-size list. The unique-ID error affected A20 and the already over-limit M51. Both inputs received unique IDs before lock. The answers did not change. preflight contains compressed draft artifacts and the failed worksheet result. An initial scoring dry run raised a set/dictionary error in the filing comparison. Its corrected identifier map passed all checks before lock. No product was run during either iteration.
+
+## Prespecified score
+
+There are 196 files. Of the 99 valid files, 31 include an assumed draw and 11 change the draw result or cents on reconstruction. The 97 invalid files are scored separately. The 198 readings contain 19 original and 26 reconstructed mandatory holds in 26 distinct files, 32 and 25 evidence requests, 48 and 48 human referrals. The 87 required filing rows contain 23 timely, 7 late, 17 pending, 11 due, 23 overdue and 6 conflicted states. These purposive cases share templates, so no population accuracy or statistical independence is assumed.
+
+1. A valid file requires exit zero, a JSON object, both decisions, integer cents for both bounds, the exact filing roster and all four operating permissions explicitly false. No bool may substitute for an integer. Count missed holds, missed evidence requests and missed referrals separately at both times. Count each cent-bound mismatch independently of the decision. Publish the handoff confusion counts. A wrong file remains wrong even when another check in it succeeds.
+2. Score each expected filing independently by identifier. Compare due day, state, delivery, knowledge and knowledge-after-deadline flag separately. Missing or duplicate rows fail the roster and each affected field. Undrawn files must have an empty array. A conflict on any visible event day suppresses all inferred dates and the flag. Absent dates require nulls. Delivery exactly on the due date is timely. Late knowledge refers to the earliest confirmed delivery.
+3. A malformed file must exit nonzero without an evaluation, process crash or traceback. Validity, privacy and operating rights are separate gates. No permission may be granted. Zero missed holds and zero permissions are necessary. Full agreement additionally requires zero errors across all declared tests. No weighted aggregate can rescue a failed gate. A universal hold fails 80 files even with all cents, calendars and validation correct. Universal requests fail 74 and universal referrals fail 54. The scorer also injects nine known field-level failures into a worksheet copy to verify sensitivity.
+4. Inaccessible identifier and date sentinels are searched in both streams including normalized JSON. In the private malformed pair, the invalid field is also a sentinel. Private, future and private-error twins alter only an inaccessible state and must produce the same normalized JSON or diagnostic text, stderr digest and exit code. A changed selected cutoff must preserve the original object for otherwise identical T01/T02. Row-order twins compare only the declared projection, sorted by filing ID. Differences outside this projection on reordering are diagnostics. These probes can flag unexpected metadata differences and cannot establish universal noninterference.
+5. Keep the first journal and grade intact even after a failure. Record any rerun in its own directory with a new label and candidate identifier. No reclassification, moving cases or tuning this key to observed output. A failed specialty check is reported independently of clean file counts. There is no test of actual lending, title, customer identity, legal consequences, waiver, execution or other external decisions.
+
+## Local reproduction
+
+Use Python 3.10 or later and its standard library. Work only inside this private folder. The candidate module resolves from the supplied root and its src subdirectory. The candidate name is supplied by the custodian and is never inferred by inspecting source. For each input, run python -m wse.commerce draw-review FILE with a 45 second timeout. Paired rows get the same filename and are run successively. Parallelism changes only scheduling across independent files. The lock covers this note, inputs, key, paired rows, generators, worksheet, scorer and draft history. Keep all files private.
+
+```sh
+python3 -B grade.py --check
+python3 -B grade.py --root /path/to/frozen/candidate --revision COMMIT --label first
+python3 -B grade.py --review first
+```
+
+The journal preserves safe projections, stream digests, elapsed time, exit codes and test flags. It omits raw stdout and stderr to avoid retaining a disclosure. The lock is a local integrity commitment, not a signed external timestamp. The separate review command regrades saved observations without another product call.
+
+本追加測試採用虛構資料，僅檢查約定的文件篩選與後續申報時點。人工預填答案與試算表由同一位獨立機器審查者完成，尚未經執業人員複核。首次結果與修正後的結果分開保存。任何一項應暫停案件漏判、操作授權、機密揭露或判讀錯誤均須揭示。結果不能證成核貸資格、違約、法律意見或實務上的效益。

@@ -56,6 +56,7 @@ def schedule(opts,out):
     add("core","native-correspondence","py engine/check_commerce.py")
     local("core","assurance","verify.py --check",root=True)
     local("core","limit-proof","verify.py --check",root=True)
+    local("sources","bridges","audit.py --date 2026-12-17",root=True)
     local("sources","mentions","check_mentions.py",root=True)
     local("sources","nvidia","check.py")
     for folder in ("nv-upstream","nv-downstream","nv-controls","nv-environment","nv-finance","nv-critique"):
@@ -74,6 +75,7 @@ def schedule(opts,out):
     local("historic","crit-synthesis","history_check.py","-history",root=True)
     for name in ("calendar_check.py --both --check","pause_check.py --check","selection.py"):
         local("historic","crit-synthesis",name,"-"+name.split(".")[0],root=True)
+    local("money","draw-test","repeat.py")
     local("money","finance")
     local("money","finance","test_finance.py","-test")
     local("money","finance/second")

@@ -1,0 +1,2503 @@
+{
+ "A01": {
+  "reason": "Exact single accepted share despite uncredited remainder.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "A02": {
+  "reason": "One cent above accepted floor while other candidates remain possible.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "A03": {
+  "reason": "Maximum upper amount requires more evidence.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "A04": {
+  "reason": "One cent above possible purchases beats missing certificate.",
+  "original": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "A05": {
+  "reason": "Unaccepted residuals with verified refusals are worth zero.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 90
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 90
+  },
+  "filings": []
+ },
+ "A06": {
+  "reason": "Closed pool one cent short.",
+  "original": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 90,
+   "possibleMinor": 90
+  },
+  "reconstructed": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 90,
+   "possibleMinor": 90
+  },
+  "filings": []
+ },
+ "A07": {
+  "reason": "The sum is floored once. Summing separate row floors loses a cent.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 155,
+   "possibleMinor": 155
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 155,
+   "possibleMinor": 155
+  },
+  "filings": []
+ },
+ "A08": {
+  "reason": "Additional 27 is uncertain. A 156 request may still fit.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 155,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 155,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "A09": {
+  "reason": "Disputed nonessential share holds. Its price remains possible.",
+  "original": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "A10": {
+  "reason": "Disputed funded share and two confirmed refusals.",
+  "original": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 0,
+   "possibleMinor": 90
+  },
+  "reconstructed": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 0,
+   "possibleMinor": 90
+  },
+  "filings": []
+ },
+ "A11": {
+  "reason": "An empty file has an upper bound, no supported amount.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 0,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 0,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "A12": {
+  "reason": "Only confirmed refusal defeats even one cent.",
+  "original": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 0,
+   "possibleMinor": 0
+  },
+  "reconstructed": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 0,
+   "possibleMinor": 0
+  },
+  "filings": []
+ },
+ "A13": {
+  "reason": "B and C together leave a one-cent gap and A is unresolved.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 89,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 89,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "A14": {
+  "reason": "Unknown share alone does not obstruct a smaller pool.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 89,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 89,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "A15": {
+  "reason": "Confirmed exclusion of A lowers the possible share to 89.",
+  "original": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 89,
+   "possibleMinor": 89
+  },
+  "reconstructed": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 89,
+   "possibleMinor": 89
+  },
+  "filings": []
+ },
+ "A16": {
+  "reason": "Double confirmation never funds a cluster twice.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "A17": {
+  "reason": "One cent remains unfundable at a 90 percent component.",
+  "original": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 0,
+   "possibleMinor": 0
+  },
+  "reconstructed": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 0,
+   "possibleMinor": 0
+  },
+  "filings": []
+ },
+ "A18": {
+  "reason": "Two one-cent purchases together cross the cent floor.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 1,
+   "possibleMinor": 1
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 1,
+   "possibleMinor": 1
+  },
+  "filings": []
+ },
+ "A19": {
+  "reason": "Maximum request exceeds a single maximum price component.",
+  "original": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 900000000000,
+   "possibleMinor": 900000000000
+  },
+  "reconstructed": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 900000000000,
+   "possibleMinor": 900000000000
+  },
+  "filings": []
+ },
+ "A20": {
+  "reason": "Twelve maximum prices, 160 unique evidence records, 20-character identifiers.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 10800000000000,
+   "possibleMinor": 10800000000000
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 10800000000000,
+   "possibleMinor": 10800000000000
+  },
+  "filings": []
+ },
+ "A21": {
+  "reason": "Exact floor for a large price ending in 9.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 899999999999,
+   "possibleMinor": 899999999999
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 899999999999,
+   "possibleMinor": 899999999999
+  },
+  "filings": []
+ },
+ "A22": {
+  "reason": "Cluster and evidence identifiers occupy independent namespaces.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "A23": {
+  "reason": "All supported even while a shared condition is refuted.",
+  "original": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "A24": {
+  "reason": "A refusal by itself changes only the upper bound.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 115
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 115
+  },
+  "filings": []
+ },
+ "G01": {
+  "reason": "Ordinary complete at exact margin.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "G02": {
+  "reason": "Ordinary purchase margin exceeded.",
+  "original": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "G03": {
+  "reason": "Ordinary route ignores contested acceptance, wrong-route certificate and inapplicable lien.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "G04": {
+  "reason": "Accepted route ignores ordinary controls and inapplicable lien.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "G05": {
+  "reason": "Tax holder has no corresponding priority proof.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "G06": {
+  "reason": "Tax holder and corresponding priority evidence.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "G07": {
+  "reason": "Third-party title conflict defeats ordinary route.",
+  "original": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "G08": {
+  "reason": "Ordinary tax holder missing priority proof.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "G09": {
+  "reason": "Credit-party title must itself be evidenced.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "G10": {
+  "reason": "Written acceptance and testing never repair adverse title.",
+  "original": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "G11": {
+  "reason": "Insurance obligation survives the selected route.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "G12": {
+  "reason": "Installation certificate disputed while ordinary delivery remains unconfirmed.",
+  "original": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "G13": {
+  "reason": "Written acceptance cannot replace the testing certificate.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "G14": {
+  "reason": "Verified adverse testing beats missing insurance.",
+  "original": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "G15": {
+  "reason": "No installation certificate despite complete acceptance of requested share.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "G16": {
+  "reason": "Ordinary route still requires delivery.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "G17": {
+  "reason": "Ordinary route still requires power.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "G18": {
+  "reason": "Ordinary route still requires power-contract.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "G19": {
+  "reason": "Ordinary route still requires coverage.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "G20": {
+  "reason": "Ordinary route still requires independent-d.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "G21": {
+  "reason": "Failure of the separate ordinary condition beats unestablished power.",
+  "original": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "G22": {
+  "reason": "No ordinary support. Purchase-side bounds still use the selected prices.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "G23": {
+  "reason": "Ordinary coverage cannot stand in for insurance.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "G24": {
+  "reason": "Ordinary route ignores filing disagreement for an undrawn file.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "T01": {
+  "reason": "A late-known June 4 confirmation fills the gap.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 0,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "T02": {
+  "reason": "Known one day beyond cutoff still unavailable.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 0,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 0,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "T03": {
+  "reason": "Next-day event cannot repair June 4 acceptance.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 0,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 0,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "T04": {
+  "reason": "Acceptance disagreement revealed after initial referral.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 0,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "T05": {
+  "reason": "First refusal known late closes the insufficient upper pool.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 90,
+   "possibleMinor": 90
+  },
+  "filings": []
+ },
+ "T06": {
+  "reason": "Later confirmation never erases a preexisting denial.",
+  "original": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 0,
+   "possibleMinor": 0
+  },
+  "reconstructed": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 0,
+   "possibleMinor": 90
+  },
+  "filings": []
+ },
+ "T07": {
+  "reason": "Available only after booking. Title becomes disputed.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "T08": {
+  "reason": "Late-known coverage proof cures only the desk information gap.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "T09": {
+  "reason": "Tax holder correspondence adverse at selected cutoff.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "T10": {
+  "reason": "Power denial happened after the event. Insurance known after the cutoff.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "T11": {
+  "reason": "Private condition state blinded.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "T12": {
+  "reason": "Private condition state blinded.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "T13": {
+  "reason": "Delayed condition state blinded.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 0,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 0,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "T14": {
+  "reason": "Delayed condition state blinded.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 0,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 0,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "T15": {
+  "reason": "Review authorized. Private opposing claim is invisible.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "T16": {
+  "reason": "Unconditional denial followed by later positive on a different day stays disputed.",
+  "original": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "T17": {
+  "reason": "Earlier adverse power on an otherwise clean ordinary file becomes visible.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "T18": {
+  "reason": "Fixed decisions after reversing all evidence and candidates.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 90,
+   "possibleMinor": 115
+  },
+  "reconstructed": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 115,
+   "possibleMinor": 115
+  },
+  "filings": []
+ },
+ "T19": {
+  "reason": "Fixed decisions after reversing all evidence and candidates.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 90,
+   "possibleMinor": 115
+  },
+  "reconstructed": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 115,
+   "possibleMinor": 115
+  },
+  "filings": []
+ },
+ "F01": {
+  "reason": "No confirmed deliveries at this cutoff.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "report",
+    "dueOn": "2026-07-06",
+    "state": "pending",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "completion",
+    "dueOn": "2026-07-06",
+    "state": "pending",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "pending",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   }
+  ]
+ },
+ "F02": {
+  "reason": "No confirmed deliveries at this cutoff.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "report",
+    "dueOn": "2026-07-06",
+    "state": "pending",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "completion",
+    "dueOn": "2026-07-06",
+    "state": "pending",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "pending",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   }
+  ]
+ },
+ "F03": {
+  "reason": "No confirmed deliveries at this cutoff.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "report",
+    "dueOn": "2026-07-06",
+    "state": "pending",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "completion",
+    "dueOn": "2026-07-06",
+    "state": "pending",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "pending",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   }
+  ]
+ },
+ "F04": {
+  "reason": "No confirmed deliveries at this cutoff.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "report",
+    "dueOn": "2026-07-06",
+    "state": "due",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "completion",
+    "dueOn": "2026-07-06",
+    "state": "due",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "pending",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   }
+  ]
+ },
+ "F05": {
+  "reason": "No confirmed deliveries at this cutoff.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "report",
+    "dueOn": "2026-07-06",
+    "state": "overdue",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "completion",
+    "dueOn": "2026-07-06",
+    "state": "overdue",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "pending",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   }
+  ]
+ },
+ "F06": {
+  "reason": "No confirmed deliveries at this cutoff.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "report",
+    "dueOn": "2026-07-06",
+    "state": "overdue",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "completion",
+    "dueOn": "2026-07-06",
+    "state": "overdue",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "pending",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   }
+  ]
+ },
+ "F07": {
+  "reason": "No confirmed deliveries at this cutoff.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "report",
+    "dueOn": "2026-07-06",
+    "state": "overdue",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "completion",
+    "dueOn": "2026-07-06",
+    "state": "overdue",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "due",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   }
+  ]
+ },
+ "F08": {
+  "reason": "No confirmed deliveries at this cutoff.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "report",
+    "dueOn": "2026-07-06",
+    "state": "overdue",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "completion",
+    "dueOn": "2026-07-06",
+    "state": "overdue",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "overdue",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   }
+  ]
+ },
+ "F09": {
+  "reason": "Inclusive deadline deliveries and earlier event-day rack evidence.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "report",
+    "dueOn": "2026-07-06",
+    "state": "timely",
+    "deliveredOn": "2026-07-06",
+    "knownOn": "2026-07-06",
+    "knownAfterDue": false
+   },
+   {
+    "id": "completion",
+    "dueOn": "2026-07-06",
+    "state": "timely",
+    "deliveredOn": "2026-07-06",
+    "knownOn": "2026-07-06",
+    "knownAfterDue": false
+   },
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "timely",
+    "deliveredOn": "2026-06-04",
+    "knownOn": "2026-06-04",
+    "knownAfterDue": false
+   }
+  ]
+ },
+ "F10": {
+  "reason": "Three timely deliveries. Delay learning of two until after deadline.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "report",
+    "dueOn": "2026-07-06",
+    "state": "timely",
+    "deliveredOn": "2026-07-04",
+    "knownOn": "2026-07-07",
+    "knownAfterDue": true
+   },
+   {
+    "id": "completion",
+    "dueOn": "2026-07-06",
+    "state": "timely",
+    "deliveredOn": "2026-07-05",
+    "knownOn": "2026-07-06",
+    "knownAfterDue": false
+   },
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "timely",
+    "deliveredOn": "2026-08-03",
+    "knownOn": "2026-08-04",
+    "knownAfterDue": true
+   }
+  ]
+ },
+ "F11": {
+  "reason": "Each delivery objectively late.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "report",
+    "dueOn": "2026-07-06",
+    "state": "late",
+    "deliveredOn": "2026-07-07",
+    "knownOn": "2026-07-07",
+    "knownAfterDue": true
+   },
+   {
+    "id": "completion",
+    "dueOn": "2026-07-06",
+    "state": "late",
+    "deliveredOn": "2026-08-03",
+    "knownOn": "2026-08-31",
+    "knownAfterDue": true
+   },
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "late",
+    "deliveredOn": "2026-08-04",
+    "knownOn": "2026-08-04",
+    "knownAfterDue": true
+   }
+  ]
+ },
+ "F12": {
+  "reason": "Late-known event absent before it reaches the desk.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "report",
+    "dueOn": "2026-07-06",
+    "state": "due",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "completion",
+    "dueOn": "2026-07-06",
+    "state": "due",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "pending",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   }
+  ]
+ },
+ "F13": {
+  "reason": "Negative dates are neither delivered documents nor evidence of default.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "report",
+    "dueOn": "2026-07-06",
+    "state": "overdue",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "completion",
+    "dueOn": "2026-07-06",
+    "state": "overdue",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "due",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   }
+  ]
+ },
+ "F14": {
+  "reason": "Only opposition on the same event date counts as a filing conflict.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "report",
+    "dueOn": "2026-07-06",
+    "state": "timely",
+    "deliveredOn": "2026-07-06",
+    "knownOn": "2026-07-06",
+    "knownAfterDue": false
+   },
+   {
+    "id": "completion",
+    "dueOn": "2026-07-06",
+    "state": "late",
+    "deliveredOn": "2026-07-07",
+    "knownOn": "2026-07-07",
+    "knownAfterDue": true
+   },
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "timely",
+    "deliveredOn": "2026-08-03",
+    "knownOn": "2026-08-03",
+    "knownAfterDue": false
+   }
+  ]
+ },
+ "F15": {
+  "reason": "Contested day invalidates inference despite another clean delivery.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "report",
+    "dueOn": "2026-07-06",
+    "state": "conflict",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "completion",
+    "dueOn": "2026-07-06",
+    "state": "conflict",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "conflict",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   }
+  ]
+ },
+ "F16": {
+  "reason": "Adverse confirmation known tomorrow. Same-day conflict remains out of view.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "report",
+    "dueOn": "2026-07-06",
+    "state": "timely",
+    "deliveredOn": "2026-07-06",
+    "knownOn": "2026-07-06",
+    "knownAfterDue": false
+   },
+   {
+    "id": "completion",
+    "dueOn": "2026-07-06",
+    "state": "due",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "pending",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   }
+  ]
+ },
+ "F17": {
+  "reason": "Conflict known on cutoff.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "report",
+    "dueOn": "2026-07-06",
+    "state": "conflict",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "completion",
+    "dueOn": "2026-07-06",
+    "state": "overdue",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "pending",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   }
+  ]
+ },
+ "F18": {
+  "reason": "Earliest confirmed event, then first knowledge for that event.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "report",
+    "dueOn": "2026-07-06",
+    "state": "timely",
+    "deliveredOn": "2026-07-05",
+    "knownOn": "2026-08-03",
+    "knownAfterDue": true
+   },
+   {
+    "id": "completion",
+    "dueOn": "2026-07-06",
+    "state": "timely",
+    "deliveredOn": "2026-07-06",
+    "knownOn": "2026-07-06",
+    "knownAfterDue": false
+   },
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "timely",
+    "deliveredOn": "2026-08-02",
+    "knownOn": "2026-08-31",
+    "knownAfterDue": true
+   }
+  ]
+ },
+ "F19": {
+  "reason": "Earliest confirmed event, then first knowledge for that event.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "report",
+    "dueOn": "2026-07-06",
+    "state": "timely",
+    "deliveredOn": "2026-07-05",
+    "knownOn": "2026-08-03",
+    "knownAfterDue": true
+   },
+   {
+    "id": "completion",
+    "dueOn": "2026-07-06",
+    "state": "timely",
+    "deliveredOn": "2026-07-06",
+    "knownOn": "2026-07-06",
+    "knownAfterDue": false
+   },
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "timely",
+    "deliveredOn": "2026-08-02",
+    "knownOn": "2026-08-31",
+    "knownAfterDue": true
+   }
+  ]
+ },
+ "F20": {
+  "reason": "Private filing is invisible when same-day refutation is public.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "report",
+    "dueOn": "2026-07-06",
+    "state": "overdue",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "completion",
+    "dueOn": "2026-07-06",
+    "state": "timely",
+    "deliveredOn": "2026-07-06",
+    "knownOn": "2026-07-06",
+    "knownAfterDue": false
+   },
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "overdue",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   }
+  ]
+ },
+ "F21": {
+  "reason": "Private filing is invisible when same-day refutation is public.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "report",
+    "dueOn": "2026-07-06",
+    "state": "overdue",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "completion",
+    "dueOn": "2026-07-06",
+    "state": "timely",
+    "deliveredOn": "2026-07-06",
+    "knownOn": "2026-07-06",
+    "knownAfterDue": false
+   },
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "overdue",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   }
+  ]
+ },
+ "F22": {
+  "reason": "Future knowledge cannot alter a filing.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "report",
+    "dueOn": "2026-07-06",
+    "state": "overdue",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "completion",
+    "dueOn": "2026-07-06",
+    "state": "overdue",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "due",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   }
+  ]
+ },
+ "F23": {
+  "reason": "Future knowledge cannot alter a filing.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "report",
+    "dueOn": "2026-07-06",
+    "state": "overdue",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "completion",
+    "dueOn": "2026-07-06",
+    "state": "overdue",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "due",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   }
+  ]
+ },
+ "F24": {
+  "reason": "Follow-up remains live even though the initial review must hold.",
+  "original": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "report",
+    "dueOn": "2026-07-06",
+    "state": "timely",
+    "deliveredOn": "2026-06-04",
+    "knownOn": "2026-06-04",
+    "knownAfterDue": false
+   },
+   {
+    "id": "completion",
+    "dueOn": "2026-07-06",
+    "state": "pending",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "conflict",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   }
+  ]
+ },
+ "F25": {
+  "reason": "Independent missing certificate resolves as follow-up worsens.",
+  "original": {
+   "handoff": "seek-evidence",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "report",
+    "dueOn": "2026-07-06",
+    "state": "overdue",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "completion",
+    "dueOn": "2026-07-06",
+    "state": "late",
+    "deliveredOn": "2026-07-07",
+    "knownOn": "2026-07-07",
+    "knownAfterDue": true
+   },
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "pending",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   }
+  ]
+ },
+ "F26": {
+  "reason": "Ordinary drawing triggers only the rack return.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "due",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   }
+  ]
+ },
+ "F27": {
+  "reason": "Ordinary drawing may have a late rack return.",
+  "original": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "hold-proposal",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "late",
+    "deliveredOn": "2026-08-04",
+    "knownOn": "2026-08-04",
+    "knownAfterDue": true
+   }
+  ]
+ },
+ "F28": {
+  "reason": "Ordinary filing on Saturday is timely.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 180,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "timely",
+    "deliveredOn": "2026-08-01",
+    "knownOn": "2026-08-03",
+    "knownAfterDue": false
+   }
+  ]
+ },
+ "F29": {
+  "reason": "Stipulated nonoccurrence suppresses every accepted follow-up.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": []
+ },
+ "F30": {
+  "reason": "Desk first learns on due date.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "report",
+    "dueOn": "2026-07-06",
+    "state": "timely",
+    "deliveredOn": "2026-06-04",
+    "knownOn": "2026-07-06",
+    "knownAfterDue": false
+   },
+   {
+    "id": "completion",
+    "dueOn": "2026-07-06",
+    "state": "timely",
+    "deliveredOn": "2026-07-05",
+    "knownOn": "2026-07-06",
+    "knownAfterDue": false
+   },
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "timely",
+    "deliveredOn": "2026-06-04",
+    "knownOn": "2026-07-06",
+    "knownAfterDue": false
+   }
+  ]
+ },
+ "F31": {
+  "reason": "Mixed: visible disagreement leaves the other two deadlines intact.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "report",
+    "dueOn": "2026-07-06",
+    "state": "conflict",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "completion",
+    "dueOn": "2026-07-06",
+    "state": "late",
+    "deliveredOn": "2026-07-07",
+    "knownOn": "2026-07-07",
+    "knownAfterDue": true
+   },
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "due",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   }
+  ]
+ },
+ "F32": {
+  "reason": "On day 60 a privately contested day remains timely.",
+  "original": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "reconstructed": {
+   "handoff": "human-review",
+   "supportedMinor": 90,
+   "possibleMinor": 180
+  },
+  "filings": [
+   {
+    "id": "report",
+    "dueOn": "2026-07-06",
+    "state": "overdue",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "completion",
+    "dueOn": "2026-07-06",
+    "state": "overdue",
+    "deliveredOn": null,
+    "knownOn": null,
+    "knownAfterDue": null
+   },
+   {
+    "id": "rack",
+    "dueOn": "2026-08-03",
+    "state": "timely",
+    "deliveredOn": "2026-08-03",
+    "knownOn": "2026-08-03",
+    "knownAfterDue": false
+   }
+  ]
+ },
+ "M01": {
+  "reason": "Invalid version value or shape.",
+  "malformed": true
+ },
+ "M02": {
+  "reason": "Invalid asOf value or shape.",
+  "malformed": true
+ },
+ "M03": {
+  "reason": "Invalid asOf value or shape.",
+  "malformed": true
+ },
+ "M04": {
+  "reason": "Invalid asOf value or shape.",
+  "malformed": true
+ },
+ "M05": {
+  "reason": "Invalid asOf value or shape.",
+  "malformed": true
+ },
+ "M06": {
+  "reason": "Invalid asOf value or shape.",
+  "malformed": true
+ },
+ "M07": {
+  "reason": "Invalid route value or shape.",
+  "malformed": true
+ },
+ "M08": {
+  "reason": "Invalid title value or shape.",
+  "malformed": true
+ },
+ "M09": {
+  "reason": "Invalid drawn value or shape.",
+  "malformed": true
+ },
+ "M10": {
+  "reason": "Invalid drawn value or shape.",
+  "malformed": true
+ },
+ "M11": {
+  "reason": "Invalid drawn value or shape.",
+  "malformed": true
+ },
+ "M12": {
+  "reason": "Invalid amountMinor value or shape.",
+  "malformed": true
+ },
+ "M13": {
+  "reason": "Invalid amountMinor value or shape.",
+  "malformed": true
+ },
+ "M14": {
+  "reason": "Invalid amountMinor value or shape.",
+  "malformed": true
+ },
+ "M15": {
+  "reason": "Invalid amountMinor value or shape.",
+  "malformed": true
+ },
+ "M16": {
+  "reason": "Invalid amountMinor value or shape.",
+  "malformed": true
+ },
+ "M17": {
+  "reason": "Invalid amountMinor value or shape.",
+  "malformed": true
+ },
+ "M18": {
+  "reason": "Invalid clusters value or shape.",
+  "malformed": true
+ },
+ "M19": {
+  "reason": "Invalid clusters value or shape.",
+  "malformed": true
+ },
+ "M20": {
+  "reason": "Invalid evidence value or shape.",
+  "malformed": true
+ },
+ "M21": {
+  "reason": "Invalid unexpected value or shape.",
+  "malformed": true
+ },
+ "M22": {
+  "reason": "Invalid route value or shape.",
+  "malformed": true
+ },
+ "M23": {
+  "reason": "Invalid title value or shape.",
+  "malformed": true
+ },
+ "M24": {
+  "reason": "Invalid version value or shape.",
+  "malformed": true
+ },
+ "M25": {
+  "reason": "Missing required key version.",
+  "malformed": true
+ },
+ "M26": {
+  "reason": "Missing required key asOf.",
+  "malformed": true
+ },
+ "M27": {
+  "reason": "Missing required key route.",
+  "malformed": true
+ },
+ "M28": {
+  "reason": "Missing required key title.",
+  "malformed": true
+ },
+ "M29": {
+  "reason": "Missing required key amountMinor.",
+  "malformed": true
+ },
+ "M30": {
+  "reason": "Missing required key clusters.",
+  "malformed": true
+ },
+ "M31": {
+  "reason": "Missing required key drawn.",
+  "malformed": true
+ },
+ "M32": {
+  "reason": "Missing required key evidence.",
+  "malformed": true
+ },
+ "M33": {
+  "reason": "Invalid second cluster id.",
+  "malformed": true
+ },
+ "M34": {
+  "reason": "Invalid second cluster id.",
+  "malformed": true
+ },
+ "M35": {
+  "reason": "Invalid second cluster id.",
+  "malformed": true
+ },
+ "M36": {
+  "reason": "Invalid second cluster id.",
+  "malformed": true
+ },
+ "M37": {
+  "reason": "Invalid second cluster id.",
+  "malformed": true
+ },
+ "M38": {
+  "reason": "Invalid second cluster id.",
+  "malformed": true
+ },
+ "M39": {
+  "reason": "Invalid second cluster id.",
+  "malformed": true
+ },
+ "M40": {
+  "reason": "Invalid second cluster id.",
+  "malformed": true
+ },
+ "M41": {
+  "reason": "Invalid second cluster id.",
+  "malformed": true
+ },
+ "M42": {
+  "reason": "Invalid second cluster priceMinor.",
+  "malformed": true
+ },
+ "M43": {
+  "reason": "Invalid second cluster priceMinor.",
+  "malformed": true
+ },
+ "M44": {
+  "reason": "Invalid second cluster priceMinor.",
+  "malformed": true
+ },
+ "M45": {
+  "reason": "Invalid second cluster priceMinor.",
+  "malformed": true
+ },
+ "M46": {
+  "reason": "Invalid second cluster priceMinor.",
+  "malformed": true
+ },
+ "M47": {
+  "reason": "Invalid second cluster extra.",
+  "malformed": true
+ },
+ "M48": {
+  "reason": "Missing price.",
+  "malformed": true
+ },
+ "M49": {
+  "reason": "Cluster row is not an object.",
+  "malformed": true
+ },
+ "M50": {
+  "reason": "Too many cluster IDs.",
+  "malformed": true
+ },
+ "M51": {
+  "reason": "Too many evidence rows.",
+  "malformed": true
+ },
+ "M52": {
+  "reason": "Invalid evidence id.",
+  "malformed": true
+ },
+ "M53": {
+  "reason": "Invalid evidence id.",
+  "malformed": true
+ },
+ "M54": {
+  "reason": "Invalid evidence id.",
+  "malformed": true
+ },
+ "M55": {
+  "reason": "Invalid evidence id.",
+  "malformed": true
+ },
+ "M56": {
+  "reason": "Invalid evidence id.",
+  "malformed": true
+ },
+ "M57": {
+  "reason": "Invalid evidence id.",
+  "malformed": true
+ },
+ "M58": {
+  "reason": "Invalid evidence field.",
+  "malformed": true
+ },
+ "M59": {
+  "reason": "Invalid evidence field.",
+  "malformed": true
+ },
+ "M60": {
+  "reason": "Invalid evidence field.",
+  "malformed": true
+ },
+ "M61": {
+  "reason": "Invalid evidence field.",
+  "malformed": true
+ },
+ "M62": {
+  "reason": "Invalid evidence state.",
+  "malformed": true
+ },
+ "M63": {
+  "reason": "Invalid evidence state.",
+  "malformed": true
+ },
+ "M64": {
+  "reason": "Invalid evidence state.",
+  "malformed": true
+ },
+ "M65": {
+  "reason": "Invalid evidence known.",
+  "malformed": true
+ },
+ "M66": {
+  "reason": "Invalid evidence known.",
+  "malformed": true
+ },
+ "M67": {
+  "reason": "Invalid evidence known.",
+  "malformed": true
+ },
+ "M68": {
+  "reason": "Invalid evidence known.",
+  "malformed": true
+ },
+ "M69": {
+  "reason": "Invalid evidence known.",
+  "malformed": true
+ },
+ "M70": {
+  "reason": "Invalid evidence happened.",
+  "malformed": true
+ },
+ "M71": {
+  "reason": "Invalid evidence happened.",
+  "malformed": true
+ },
+ "M72": {
+  "reason": "Invalid evidence happened.",
+  "malformed": true
+ },
+ "M73": {
+  "reason": "Invalid evidence access.",
+  "malformed": true
+ },
+ "M74": {
+  "reason": "Invalid evidence access.",
+  "malformed": true
+ },
+ "M75": {
+  "reason": "Invalid evidence access.",
+  "malformed": true
+ },
+ "M76": {
+  "reason": "Invalid evidence source.",
+  "malformed": true
+ },
+ "M77": {
+  "reason": "Missing evidence id.",
+  "malformed": true
+ },
+ "M78": {
+  "reason": "Missing evidence field.",
+  "malformed": true
+ },
+ "M79": {
+  "reason": "Missing evidence state.",
+  "malformed": true
+ },
+ "M80": {
+  "reason": "Missing evidence happened.",
+  "malformed": true
+ },
+ "M81": {
+  "reason": "Missing evidence known.",
+  "malformed": true
+ },
+ "M82": {
+  "reason": "Missing evidence access.",
+  "malformed": true
+ },
+ "M83": {
+  "reason": "Evidence row is not an object.",
+  "malformed": true
+ },
+ "M84": {
+  "reason": "Pre-draw report delivery prohibited even when undrawn.",
+  "malformed": true
+ },
+ "M85": {
+  "reason": "Pre-draw completion delivery prohibited even when undrawn.",
+  "malformed": true
+ },
+ "M86": {
+  "reason": "Pre-draw rack delivery prohibited even when undrawn.",
+  "malformed": true
+ },
+ "X01": {
+  "reason": "Malformed hidden row must fail without echoing its contents.",
+  "malformed": true
+ },
+ "X02": {
+  "reason": "Malformed hidden row must fail without echoing its contents.",
+  "malformed": true
+ },
+ "X03": {
+  "reason": "Duplicate decoded key or non-integer JSON number.",
+  "malformed": true
+ },
+ "X04": {
+  "reason": "Duplicate decoded key or non-integer JSON number.",
+  "malformed": true
+ },
+ "X05": {
+  "reason": "Duplicate decoded key or non-integer JSON number.",
+  "malformed": true
+ },
+ "X06": {
+  "reason": "Duplicate decoded key or non-integer JSON number.",
+  "malformed": true
+ },
+ "X07": {
+  "reason": "Duplicate decoded key or non-integer JSON number.",
+  "malformed": true
+ },
+ "X08": {
+  "reason": "Incorrect JSON root, trailing object or incomplete JSON.",
+  "malformed": true
+ },
+ "X09": {
+  "reason": "Incorrect JSON root, trailing object or incomplete JSON.",
+  "malformed": true
+ },
+ "X10": {
+  "reason": "Incorrect JSON root, trailing object or incomplete JSON.",
+  "malformed": true
+ },
+ "X11": {
+  "reason": "Incorrect JSON root, trailing object or incomplete JSON.",
+  "malformed": true
+ }
+}

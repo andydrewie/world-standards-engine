@@ -30,7 +30,7 @@ def brief(op, value, language="en"):
 
     x = value
     if op == "list":
-        for group, cmd in (("cases","demo"),("balances","batch"),("principals","principal"),("borrowings","borrowing"),("draws","draw"),("valuations","values"),("sequences","sequence"),("roles","roles"),("joint","joint"),("scenes","trial"),("notice","notice")):
+        for group, cmd in (("cases","demo"),("balances","batch"),("wires","wire"),("principals","principal"),("borrowings","borrowing"),("draws","draw"),("valuations","values"),("sequences","sequence"),("roles","roles"),("joint","joint"),("scenes","trial"),("notice","notice")):
             for row in value[group]:
                 yield line(f"{cmd} {row['id']}",local(row))
         return
@@ -195,6 +195,16 @@ def brief(op, value, language="en"):
         for k,option in x["options"].items():
             r=option["report"]
             yield line(k, route(r["handoff"])+"  ·  "+ids(r["blocking"]+r["open"]))
+    elif op in ("wire","wire-review"):
+        yield x["date"]+" "+x["at"]+" (New York) · "+route(x["handoff"])
+        yield line(tr("Lender to agent","貸方匯予代理行"),x["toAgentBy"])
+        yield line(tr("Minutes to deadline","距時限分鐘數"),x["minutesToDeadline"])
+        yield line(tr("Register balance","獨立紀錄餘額"),dollars(x["remainingByRegisterMinor"]))
+        yield line(tr("Wire reported","已獲報匯款"),x["settlement"]["wire"] if x["settlementKnown"] else tr("Unknown","尚未確認"))
+        yield line(tr("Contrary","不符"),ids(x["blocking"]))
+        yield line(tr("Open","待確認"),ids(x["open"]))
+        yield tr("An earlier wire is possible. Confirm actual obligations with counsel.",
+                 "可能已提前匯款，須由法務確認實際義務。")
     elif op in ("principal","principal-review"):
         yield x["asOf"]+"  ·  "+route(x["handoff"])
         yield line(tr("Role check","身分覆核"),route(x["roleHandoff"]))

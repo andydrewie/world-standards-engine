@@ -1,0 +1,25 @@
+flowchart TB
+    accTitle: Did lower goals raise payouts?
+    %% title: Did lower goals<br/>raise payouts?
+    accDescr: NVIDIA’s March 2025 plan automatically lowered two FY2026 stretch goals if new H20 restrictions applied in the first half. The 9 April license notice met that condition. The 12 May 2026 proxy reports US$215.9bn revenue versus goals of US$190bn and US$160bn, and US$137.3bn non-GAAP operating income versus US$120bn and US$96bn. Either set of goals gives the same capped payout rates at those results.
+    %% topic: NVIDIA · FY2026 pay
+    %% units: US$ billions
+    %% legend: Adjusted<br/>Original<br/>Actual
+    plan["Mar 2025<br/>Committee sets lower goals<br/>if H20 limits tighten in H1."]
+    trigger["9 Apr 2025<br/>H20 license notice triggers<br/>the automatic adjustment."]
+    disclosure["12 May 2026<br/>Proxy reports both sets<br/>of goals and results."]
+    revenue["Revenue<br/>Variable cash plan<br/>US$ billions<br/>Original 190<br/>Adjusted 160<br/>Actual 215.9"]
+    income["Non-GAAP operating income<br/>Performance stock units<br/>US$ billions<br/>Original 120<br/>Adjusted 96<br/>Actual 137.3"]
+    cash["Cash · % of target<br/>200%"]
+    shares["Eligible units · % of target<br/>CEO 150%<br/>Other named officers 200%"]
+    action["Same rates at these results.<br/>Performance exceeded<br/>both sets of stretch goals."]
+    plan --> trigger
+    trigger --> disclosure
+    disclosure --> revenue & income
+    revenue --> cash
+    income --> shares
+    cash & shares --> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class action ink
+    classDef result fill:#dcefe3,color:#09685d,stroke:#09685d
+    class revenue,income result

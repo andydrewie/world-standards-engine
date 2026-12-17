@@ -132,6 +132,46 @@ PLATES = (
         "serials independently. Dates identify the public versions used here.",
         "請分支閱讀。具名公司的角色不能推及整個集團。下方另列 2026 年 3 月 30 日簽訂的延遲動支定期貸款協議。"
         "表末三筆紀錄均指同一筆融資。實際動支、擔保權設定及序號查閱權須另查。日期表示本圖所用公開版本可取得的時間。")),
+    Plate("edgar", "historical", ("research/commerce/edgar-clock/README.md",
+                                  "research/commerce/edgar-clock/clock.json",
+                                  "research/commerce/edgar-clock/sources.json",
+                                  "research/commerce/nvidia/timeline.json"), (
+        "SEC staff asked about other buyers and uses while reviewing NVIDIA’s supplemental presentation "
+        "of a first-quarter charge. The reply described the market for H20 and customers’ preference for newer "
+        "Blackwell products. The quarterly report describes one customer. The number of sales, their dates and "
+        "the underlying orders remain unknown. The reserve release reduced expense. Do not add it to revenue.\n\n"
+        "EDGAR records July filing and acceptance dates for this exchange. Its 13 January dissemination index lists "
+        "these letters and a separate 10 September review completion letter. On 27 August an EDGAR reader could see "
+        "the quarterly results. The correspondence became available through this channel in January. "
+        "Sales to one customer could coexist with weak recurring demand. How NVIDIA defined “market” and who "
+        "knew what about those sales at the time remain open questions. The records provide no basis to infer "
+        "misconduct or quantify preventable loss.",
+        "美國證交會人員審閱 NVIDIA 對第一季費用的補充財務說明時，詢問 H20 能否另尋買家或用途。"
+        "公司回函提及 H20 的市場及客戶偏好新一代 Blackwell 產品。季報提到一家客戶，"
+        "並未列出銷售筆數、日期或訂單紀錄。存貨備抵回轉會減少費用，不可加計為營收。\n\n"
+        "EDGAR 記載的兩封信函申報及受理日期都在 7 月。這兩封信與 9 月 10 日的審閱完成函同列於隔年 1 月 13 日的公開發布索引。"
+        "8 月 27 日已可在 EDGAR 查到季度業績，到隔年 1 月才可查到這些信函。一家客戶的交易與後續需求疲弱可能同時成立。何謂「市場」、誰在何時"
+        "得知交易仍未釐清。這些紀錄不足以認定有不當行為，也無法據以計算可避免的損失。")),
+    Plate("proxy", "historical", ("research/commerce/option-falsification/README.md",
+                                  "research/commerce/option-falsification/index.json",
+                                  "research/commerce/nvidia/timeline.json"), (
+        "The proxy dates the compensation committee’s decision to March 2025. By the time EDGAR accepted "
+        "the proxy on 12 May 2026 in New York, it was already 13 May in Taipei. "
+        "The committee provided for an automatic reduction if additional H20 export controls arose in the first "
+        "half of FY2026. NVIDIA reported the 9 April notice on 15 April. Neither the precise March day nor the "
+        "committee’s knowledge of a specific future notice is established.\n\n"
+        "Hold the FY2026 results fixed and compare each to its original and adjusted stretch goal. At either set "
+        "the cash plan reaches 200% of target and the single-year performance stock units reach 150% for the CEO "
+        "and 200% for the other named executive officers. These are maximum payout and eligibility rates. "
+        "Vesting, realized compensation and any effect on behavior are separate questions. Both bars start at "
+        "zero and use the same scale.",
+        "股東會委託書的受理日期是紐約時間 2026 年 5 月 12 日，當時臺北已是 13 日。文件回溯說明，"
+        "薪酬委員會於 2025 年 3 月訂定條件，若 2026 財年上半年新增 H20 出口管制，"
+        "最高獎酬門檻就自動調降。NVIDIA 於 4 月 15 日申報 9 日收到的通知。現有資料未載明 3 月的決定日期，"
+        "也無法確認委員會是否預先知道具體通知內容。\n\n"
+        "以相同的 2026 財年實績分別套用兩套門檻。兩者的現金獎酬都達到目標額的 200%，單年度績效股票可歸屬股數"
+        "也都達到目標股數的 150%（執行長）及 200%（其他列名高階主管）。這些是現金獎酬及可歸屬股數的比率上限。"
+        "實際歸屬、最終報酬及行為是否改變須另查。兩圖皆從零起算，比例尺相同。")),
 )
 
 

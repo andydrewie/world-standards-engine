@@ -1,0 +1,27 @@
+flowchart TB
+    accTitle: When did EDGAR show both?
+    %% title: When did EDGAR<br/>show both?
+    accDescr: On 22 July 2025 SEC staff asked about other buyers or uses for H20. For the quarter ended 27 July NVIDIA reported about US$650m in H20 revenue from one unrestricted customer outside China and a US$180m inventory reserve release. On 31 July it told staff there was no H20 market outside China and minimal alternative use. The quarterly results appeared on EDGAR on 27 August. The letters appeared on 13 January 2026, 166 days after the reply and 139 days after the results. Lasting demand remains uncertain.
+    %% topic: NVIDIA H20 · 2025–26
+    %% public: Publication dates
+    question["22 Jul 2025<br/>SEC staff asks about other<br/>buyers or uses for H20."]
+    period["27 Jul<br/>FY2026 Q2 ends<br/>≈US$650m<br/>H20 revenue from one<br/>unrestricted customer<br/>outside China<br/>US$180m<br/>inventory reserve release"]
+    delay["4 days later"]
+    reply["31 Jul<br/>NVIDIA replies to SEC<br/>“there is not a market<br/>outside of China for H20.”<br/>NVIDIA also describes<br/>minimal alternative use."]
+    results["27 Aug 2025<br/>Q2 results on EDGAR<br/>31 days after quarter end"]
+    letters["13 Jan 2026<br/>Both letters on EDGAR<br/>166 days after the reply"]
+    wait["139 days later"]
+    action["Check for repeat orders.<br/>One customer leaves future<br/>demand uncertain."]
+    question --- period
+    period --> delay
+    delay --> reply
+    reply --- results
+    period -.-> results
+    results --> wait
+    reply -.-> letters
+    wait --> letters
+    letters --> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class letters,results ink
+    classDef occasion fill:#ffead4,color:#792e11,stroke:#923f1c
+    class reply occasion

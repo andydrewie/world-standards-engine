@@ -1,6 +1,7 @@
 """Replay the illustrated variants. This checks examples, not translation quality or legal conclusions."""
 from copy import deepcopy
 from datetime import date
+from decimal import Decimal
 import json
 import unittest
 from xml.etree import ElementTree as ET
@@ -9,6 +10,7 @@ from wse import freight
 from wse.commerce import economics, evidence, examples, obligations, operations, option, privacy, regulation, scenarios
 
 from .catalog import CODES, Graph, HERE, PLATES, ROOT
+from .sec import RECORDS
 
 
 def states(rows):
@@ -252,6 +254,90 @@ class CommercePlates(unittest.TestCase):
                 for period, result in bands:
                     self.assertEqual(labels[labels.index(period)+1], result)
         self.visit("receipt", 2025, "WSE", 4, 7, 8, 9)
+
+    def test_edgar(self):
+        data = record("edgar-clock/sources.json")["source"]
+        for key, url, *_ in RECORDS["edgar"]:
+            self.assertEqual(url, data[key]["url"])
+        releases = {r["id"]: r for r in record("edgar-clock/clock.json")["records"]}
+        published = "2026-01-13"
+        self.assertTrue(data["idx13"]["url"].endswith("master.20260113.idx"))
+        for key, name, filed, elapsed in [("staff", "comment", "2025-07-22", 175),
+                                           ("c192", "response", "2025-07-31", 166),
+                                           ("close", "completion", "2025-09-10", 125)]:
+            row = data[key]
+            self.assertEqual((row["filingDate"], row["accepted"][:10], row["archivePublicDay"]),
+                             (filed, filed, published))
+            self.assertEqual((releases[name]["eventOrPeriodEnd"], releases[name]["publicBy"]),
+                             (filed, published))
+            self.assertIn("idx13", releases[name]["sources"])
+            self.assertEqual((date.fromisoformat(published)-date.fromisoformat(filed)).days, elapsed)
+        quarter, public = data["q2"]["reportDate"], data["q2"]["filingDate"]
+        self.assertEqual((quarter, public), ("2025-07-27", "2025-08-27"))
+        days = list(map(date.fromisoformat, (quarter, data["c192"]["filingDate"], public, published)))
+        self.assertEqual([(d-days[0]).days for d in days], [0, 4, 31, 170])
+        self.assertEqual((days[3]-days[2]).days, 139)
+        issuer = {x["id"]: x for x in record("nvidia/sources.json")["sources"]}
+        for source, alias in (("q2", "Q226"), ("cfo2", "C226")):
+            self.assertEqual(issuer[alias]["sha256"], data[source]["sha256"])
+            self.assertEqual(issuer[alias]["publicOn"], public)
+        timeline = {x["id"]: x for x in record("nvidia/timeline.json")["events"]}
+        for event, key, value, precision in (("fy26-q2-sale", "outsideH20", "650", "approximate"),
+                                               ("fy26-h1-net", "q2Release", "-180", "reported")):
+            row = timeline[event]
+            self.assertEqual((row["periodEnd"], row["publicOn"]), (quarter, public))
+            measure = next(x for x in row["figures"] if x["id"] == key)
+            self.assertEqual((measure["unit"], measure["value"], measure["precision"]),
+                             ("USDm", value, precision))
+        for g in atlas_graphs("edgar"):
+            labels = [g.nodes[k][0] for k in ("question", "period", "reply", "results", "letters")]
+            self.assertEqual(labels, ["2025 年 7 月 22 日", "7 月 27 日", "7 月 31 日",
+                                      "2025 年 8 月 27 日", "2026 年 1 月 13 日"] if g.lang else
+                             ["22 Jul 2025", "27 Jul", "31 Jul", "27 Aug 2025", "13 Jan 2026"])
+            self.assertEqual((g.nodes["period"][2], g.nodes["period"][6]),
+                             ("約 6.5 億美元", "1.8 億美元") if g.lang else ("≈US$650m", "US$180m"))
+            if not g.lang:
+                self.assertEqual(g.join(g.nodes["reply"][2:4]), "“there is not a market outside of China for H20.”")
+            self.assertIn("period -.-> results", g.edges)
+            self.assertIn("reply -.-> letters", g.edges)
+        self.visit("edgar", "EDGAR", "NVIDIA", "H20", 2025, 2026, 4, 139, 166)
+
+    def test_proxy(self):
+        review = record("option-falsification/index.json")
+        sources, formula = review["sources"], review["formulaCheck"]
+        source = sources["PROXY2026"]
+        notice = record("edgar-clock/sources.json")["source"]["k0"]
+        for key, url, *_ in RECORDS["proxy"]:
+            self.assertEqual(url, (notice if key == "k0" else sources[key])["url"])
+        self.assertEqual(source["sha256"], "d08eefa39b12dc2388f76b4a7418b90a3fc752284fda7c049b86644153534e4f")
+        self.assertEqual(source["EDGARfeed"], "MA20260512:113")
+        self.assertEqual(source["filed"], sources["MA20260512"]["indexDate"])
+        self.assertEqual((source["NewYork"][:10], source["Taipei"][:10]), ("2026-05-12", "2026-05-13"))
+        self.assertEqual((notice["reportDate"], notice["filingDate"], source["filed"]),
+                         ("2025-04-09", "2025-04-15", "2026-05-12"))
+        # P. 44 notes 1 and 4 cap each rate above its stretch goal. Hold p. 45 results fixed.
+        income = formula["USD_million"]["SYmetricNonGAAPOI"]
+        self.assertEqual(sum(income["bridge"]), income["reported"])
+        cash, shares = formula["variableCashUSD"], formula["SYperformanceUnits"]
+        self.assertEqual(cash["capPercent"], 200)
+        self.assertEqual(shares["capPercent"], [150, 200, 200, 200, 200])
+        for outcome in (cash, shares):
+            self.assertEqual(outcome["incrementalFromChangingGoalAtReportedMetric"], 0)
+        for g in atlas_graphs("proxy"):
+            dates = [g.nodes[k][0] for k in ("plan", "trigger", "disclosure")]
+            self.assertEqual(dates, ["2025 年 3 月", "2025 年 4 月 9 日", "2026 年 5 月 12 日"] if g.lang else
+                             ["Mar 2025", "9 Apr 2025", "12 May 2026"])
+            for metric, row, result in (("revenue", formula["USD_million"]["cashMetricRevenue"], "reportedRounded"),
+                                        ("income", income, "reported")):
+                labels = g.nodes[metric]
+                self.assertEqual(labels[2], "十億美元" if g.lang else "US$ billions")
+                amounts = [Decimal(s.rsplit(" ", 1)[-1])*1000 for s in labels[3:]]
+                self.assertEqual(amounts, [row["original"], row["reset"], row[result]])
+                original, adjusted, actual = amounts
+                self.assertTrue(actual > original > adjusted)
+            self.assertEqual(g.nodes["cash"][1], "200%")
+            self.assertEqual([s.rsplit(" ", 1)[-1] for s in g.nodes["shares"][1:]], ["150%", "200%"])
+        self.visit("proxy", "H20", 2025, 2026, 190, 160, "215.9", 120, 96, "137.3", "150%", "200%")
 
 
 if __name__ == "__main__":

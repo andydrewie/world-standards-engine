@@ -1,0 +1,27 @@
+flowchart TB
+    accTitle: EDGAR 上何時能對照兩份資料？
+    %% title: EDGAR 上何時能<br/>對照兩份資料？
+    accDescr: 2025 年 7 月 22 日，美國證交會（SEC）人員詢問 H20 能否另尋買家或用途。NVIDIA 申報，截至 7 月 27 日當季，來自中國境外一家未受限客戶的 H20 營收約 6.5 億美元，存貨備抵回轉 1.8 億美元。7 月 31 日，公司回覆稱 H20 在中國以外沒有市場，其他用途也極少。季度業績於 8 月 27 日在 EDGAR 公開，兩封信函則在 2026 年 1 月 13 日公開，距回函 166 天，距業績公布 139 天。需求能否持續仍未知。
+    %% topic: NVIDIA H20 · 2025–26 年
+    %% public: 公開日期
+    question["2025 年 7 月 22 日<br/>美國證交會人員詢問 H20<br/>能否另尋買家或用途。"]
+    period["7 月 27 日<br/>2026 財年第二季結束<br/>約 6.5 億美元<br/>H20 營收來自<br/>中國境外一家<br/>未受限的客戶<br/>1.8 億美元<br/>存貨備抵回轉"]
+    delay["4 天後"]
+    reply["7 月 31 日<br/>NVIDIA 回覆證交會<br/>「H20 在中國以外<br/>沒有市場。」（譯文）<br/>公司也表示，<br/>其他用途極少。"]
+    results["2025 年 8 月 27 日<br/>EDGAR 公開季度業績<br/>距季末 31 天"]
+    letters["2026 年 1 月 13 日<br/>EDGAR 公開兩封信函<br/>距回函 166 天"]
+    wait["139 天後"]
+    action["查明客戶會不會再下單。<br/>僅憑一家客戶的交易，<br/>仍無法判斷需求是否持續。"]
+    question --- period
+    period --> delay
+    delay --> reply
+    reply --- results
+    period -.-> results
+    results --> wait
+    reply -.-> letters
+    wait --> letters
+    letters --> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class letters,results ink
+    classDef occasion fill:#ffead4,color:#792e11,stroke:#923f1c
+    class reply occasion

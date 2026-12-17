@@ -208,6 +208,16 @@ class Run:
         self.action("#mode","B")
         self.action("#desk","observer")
         self.save(-1,"history","--actor","observer","--mode","B","--date","2025-04-09")
+        for when,seen in [("2025-08-27",[]),("2026-01-13",["market"]),
+                          ("2026-05-12",["incentives","market"]),("2025-04-15",[])]:
+            self.pick("day",when)
+            self.measure("public-clock-"+when)
+            expect(self.pg.locator("main [data-insight]").evaluate_all(
+                "(items)=>items.map(e=>e.dataset.insight)")==seen, "future comparative evidence")
+            if seen:
+                item="FD-019" if len(seen)==2 else "FD-016"
+                self.action(f'[data-insight] [data-val="{item}"]')
+                expect(item in self.pg.locator("main #detail").inner_text(),"missing public source")
         self.pick("day","2026-12-17")
         for key in ("sources","network","roles","numbers","time"):
             self.pick("histTab",key)

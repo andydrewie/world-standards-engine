@@ -219,5 +219,40 @@
       "title": "NVIDIA 生態系中誰負責什麼？",
       "summary": "NVIDIA 列出台積電與 SK hynix 為供應商。其他紀錄分別說明系統、經銷及雲端服務角色。另一份申報顯示，MUFG Bank 是 CoreWeave 子公司融資的行政代理行與貸款人之一。這些資料無法追蹤特定出貨。"
     }
+  },
+  {
+    "id": "edgar",
+    "status": "historical",
+    "basis": [
+      "research/commerce/edgar-clock/README.md",
+      "research/commerce/edgar-clock/clock.json",
+      "research/commerce/edgar-clock/sources.json",
+      "research/commerce/nvidia/timeline.json"
+    ],
+    "en": {
+      "title": "When did EDGAR show both?",
+      "summary": "On 22 July 2025 SEC staff asked about other buyers or uses for H20. For the quarter ended 27 July NVIDIA reported about US$650m in H20 revenue from one unrestricted customer outside China and a US$180m inventory reserve release. On 31 July it told staff there was no H20 market outside China and minimal alternative use. The quarterly results appeared on EDGAR on 27 August. The letters appeared on 13 January 2026, 166 days after the reply and 139 days after the results. Lasting demand remains uncertain."
+    },
+    "zh": {
+      "title": "EDGAR 上何時能對照兩份資料？",
+      "summary": "2025 年 7 月 22 日，美國證交會（SEC）人員詢問 H20 能否另尋買家或用途。NVIDIA 申報，截至 7 月 27 日當季，來自中國境外一家未受限客戶的 H20 營收約 6.5 億美元，存貨備抵回轉 1.8 億美元。7 月 31 日，公司回覆稱 H20 在中國以外沒有市場，其他用途也極少。季度業績於 8 月 27 日在 EDGAR 公開，兩封信函則在 2026 年 1 月 13 日公開，距回函 166 天，距業績公布 139 天。需求能否持續仍未知。"
+    }
+  },
+  {
+    "id": "proxy",
+    "status": "historical",
+    "basis": [
+      "research/commerce/option-falsification/README.md",
+      "research/commerce/option-falsification/index.json",
+      "research/commerce/nvidia/timeline.json"
+    ],
+    "en": {
+      "title": "Did lower goals raise payouts?",
+      "summary": "NVIDIA’s March 2025 plan automatically lowered two FY2026 stretch goals if new H20 restrictions applied in the first half. The 9 April license notice met that condition. The 12 May 2026 proxy reports US$215.9bn revenue versus goals of US$190bn and US$160bn, and US$137.3bn non-GAAP operating income versus US$120bn and US$96bn. Either set of goals gives the same capped payout rates at those results."
+    },
+    "zh": {
+      "title": "調降目標後，獎酬增加了嗎？",
+      "summary": "2025 年 3 月，NVIDIA 薪酬委員會訂明，若上半財年新增 H20 管制，將自動調低 2026 財年兩項最高獎酬門檻。4 月 9 日的許可通知符合條件。2026 年 5 月 12 日的股東會委託書顯示，營收 2,159 億美元，高於原訂的 1,900 億及調降後的 1,600 億。非 GAAP 營業利益 1,373 億美元，也高於原訂的 1,200 億及調降後的 960 億。依此業績計算，兩套門檻的獎酬比率均達相同上限。"
+    }
   }
 ]

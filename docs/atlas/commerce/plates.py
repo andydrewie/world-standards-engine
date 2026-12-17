@@ -3,6 +3,7 @@ from .canvas import (BLUE, GOLD, INK, LINE, MINT, PAPER, PEACH, RUST, SEA, SLATE
                      TEAL, WHITE, Canvas, chip, document, meter, ship, truck)
 from .timing import compute, h20, receipt
 from .ecosystem import ecosystem
+from .filings import edgar, proxy
 
 
 def roles(c):
@@ -494,6 +495,8 @@ def draw(plate, code, small):
         "compute": (compute, 664, 836),
         "receipt": (receipt, 736, 964),
         "ecosystem": (ecosystem, 696, 988),
+        "edgar": (edgar, 696, 985),
+        "proxy": (proxy, 674, 1006),
     }
     painter, wide, mobile = layouts[plate.key]
     c = Canvas(plate, code, small, mobile if small else wide)

@@ -19,7 +19,9 @@ The transaction cases are fictional. Some reuse a lot or invoice to compare sepa
 
 **Disclosure, capital and corrections** · [Can two replies reveal inventory?](#disclosure) · [Can we advance $40,000?](#exposure) · [Could this line make 800 units?](#reconsider)
 
-**NVIDIA and a separate timing test** · [H20 before and after the notice](#h20) · [Who benefits from this GPU?](#compute) · [When do three days matter?](#receipt) · [Who does what around NVIDIA?](#ecosystem)
+**NVIDIA and a separate timing test** · [H20 before and after the notice](#h20) · [Who benefits from this GPU?](#compute) · [When do three days matter?](#receipt)
+
+**Named roles and filing dates** · [Who does what around NVIDIA?](#ecosystem) · [When did EDGAR show both?](#edgar) · [Did lower goals raise payouts?](#proxy)
 
 <a name="roles"></a>
 
@@ -257,3 +259,45 @@ Read each branch separately. A role belongs to the named entity. It does not ext
 | 2026-03-31 | `FN-036` · `CW-DDTL40` | CoreWeave reported a facility for its subsidiary. The parent guarantee covers specified bad acts. |
 | 2026-03-31 | `DN-103` · `DN-CW40` | MUFG Bank, Ltd. is the administrative agent. On receipt of the specified GPU list, the borrower owes commercially reasonable efforts to send copies. |
 | 2026-03-31 | `FN-030` · `CW-DDTL40A` | MUFG also signed as one lender. Its individual balance and any link to a chip remain unknown. |
+
+<a name="edgar"></a>
+
+## 14 · When did EDGAR show both?
+
+**Historical** · On 22 July 2025 SEC staff asked about other buyers or uses for H20. For the quarter ended 27 July NVIDIA reported about US$650m in H20 revenue from one unrestricted customer outside China and a US$180m inventory reserve release. On 31 July it told staff there was no H20 market outside China and minimal alternative use. The quarterly results appeared on EDGAR on 27 August. The letters appeared on 13 January 2026, 166 days after the reply and 139 days after the results. Lasting demand remains uncertain.
+
+<picture>
+  <source media="(max-width: 760px)" srcset="edgar-en-small.svg">
+  <img width="100%" src="edgar-en.svg" alt="On 22 July 2025 SEC staff asked about other buyers or uses for H20. For the quarter ended 27 July NVIDIA reported about US$650m in H20 revenue from one unrestricted customer outside China and a US$180m inventory reserve release. On 31 July it told staff there was no H20 market outside China and minimal alternative use. The quarterly results appeared on EDGAR on 27 August. The letters appeared on 13 January 2026, 166 days after the reply and 139 days after the results. Lasting demand remains uncertain.">
+</picture>
+
+SEC staff asked about other buyers and uses while reviewing NVIDIA’s supplemental presentation of a first-quarter charge. The reply described the market for H20 and customers’ preference for newer Blackwell products. The quarterly report describes one customer. The number of sales, their dates and the underlying orders remain unknown. The reserve release reduced expense. Do not add it to revenue.
+
+EDGAR records July filing and acceptance dates for this exchange. Its 13 January dissemination index lists these letters and a separate 10 September review completion letter. On 27 August an EDGAR reader could see the quarterly results. The correspondence became available through this channel in January. Sales to one customer could coexist with weak recurring demand. How NVIDIA defined “market” and who knew what about those sales at the time remain open questions. The records provide no basis to infer misconduct or quantify preventable loss.
+
+[Mermaid](edgar-en.mmd) · [Mobile SVG](edgar-en-small.svg) · [Wide SVG](edgar-en.svg)
+
+**Basis** · [Reconstruct the dates](../../../research/commerce/edgar-clock/README.md) · [Event and publication dates](../../../research/commerce/edgar-clock/clock.json) · [Filing records](../../../research/commerce/edgar-clock/sources.json) · [Amounts and dates](../../../research/commerce/nvidia/timeline.json)
+
+**SEC records** · [Staff letter p. 1, comment 1](https://www.sec.gov/Archives/edgar/data/1045810/000000000025007684/filename1.pdf) · [NVIDIA response 1, outside-China paragraph](https://www.sec.gov/Archives/edgar/data/1045810/000104581025000192/filename1.htm) · [Q2 10-Q, Item 2 pp. 24–25](https://www.sec.gov/Archives/edgar/data/1045810/000104581025000209/nvda-20250727.htm) · [8-K Exhibit 99.2, H20 reconciliation](https://www.sec.gov/Archives/edgar/data/1045810/000104581025000207/q2fy26cfocommentary.htm) · [13 January dissemination index, lines 72–74](https://www.sec.gov/Archives/edgar/daily-index/2026/QTR1/master.20260113.idx)
+
+<a name="proxy"></a>
+
+## 15 · Did lower goals raise payouts?
+
+**Historical** · NVIDIA’s March 2025 plan automatically lowered two FY2026 stretch goals if new H20 restrictions applied in the first half. The 9 April license notice met that condition. The 12 May 2026 proxy reports US$215.9bn revenue versus goals of US$190bn and US$160bn, and US$137.3bn non-GAAP operating income versus US$120bn and US$96bn. Either set of goals gives the same capped payout rates at those results.
+
+<picture>
+  <source media="(max-width: 760px)" srcset="proxy-en-small.svg">
+  <img width="100%" src="proxy-en.svg" alt="NVIDIA’s March 2025 plan automatically lowered two FY2026 stretch goals if new H20 restrictions applied in the first half. The 9 April license notice met that condition. The 12 May 2026 proxy reports US$215.9bn revenue versus goals of US$190bn and US$160bn, and US$137.3bn non-GAAP operating income versus US$120bn and US$96bn. Either set of goals gives the same capped payout rates at those results.">
+</picture>
+
+The proxy dates the compensation committee’s decision to March 2025. By the time EDGAR accepted the proxy on 12 May 2026 in New York, it was already 13 May in Taipei. The committee provided for an automatic reduction if additional H20 export controls arose in the first half of FY2026. NVIDIA reported the 9 April notice on 15 April. Neither the precise March day nor the committee’s knowledge of a specific future notice is established.
+
+Hold the FY2026 results fixed and compare each to its original and adjusted stretch goal. At either set the cash plan reaches 200% of target and the single-year performance stock units reach 150% for the CEO and 200% for the other named executive officers. These are maximum payout and eligibility rates. Vesting, realized compensation and any effect on behavior are separate questions. Both bars start at zero and use the same scale.
+
+[Mermaid](proxy-en.mmd) · [Mobile SVG](proxy-en-small.svg) · [Wide SVG](proxy-en.svg)
+
+**Basis** · [Test the alternatives](../../../research/commerce/option-falsification/README.md) · [Formula and source records](../../../research/commerce/option-falsification/index.json) · [Amounts and dates](../../../research/commerce/nvidia/timeline.json)
+
+**SEC records** · [8-K, Item 8.01, notice and filing dates](https://www.sec.gov/Archives/edgar/data/1045810/000104581025000082/nvda-20250409.htm) · [DEF 14A pp. 44–48, goals, caps and reconciliation](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000036/nvda-20260512.htm) · [12 May dissemination index, line 113](https://www.sec.gov/Archives/edgar/daily-index/2026/QTR2/master.20260512.idx)

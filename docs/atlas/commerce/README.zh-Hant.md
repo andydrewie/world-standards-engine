@@ -19,7 +19,9 @@
 
 **揭露、資金與更正** · [兩個回答就能推算出存量嗎？](#disclosure) · [能預付 4 萬美元嗎？](#exposure) · [這條產線能生產全部 800 件嗎？](#reconsider)
 
-**NVIDIA 與獨立的時序實驗** · [H20 許可通知前後有何變化？](#h20) · [誰從這顆 GPU 的運算中受益？](#compute) · [多出三天，何時有用？](#receipt) · [NVIDIA 生態系中誰負責什麼？](#ecosystem)
+**NVIDIA 與獨立的時序實驗** · [H20 許可通知前後有何變化？](#h20) · [誰從這顆 GPU 的運算中受益？](#compute) · [多出三天，何時有用？](#receipt)
+
+**公司角色與申報日期** · [NVIDIA 生態系中誰負責什麼？](#ecosystem) · [EDGAR 上何時能對照兩份資料？](#edgar) · [調降目標後，獎酬增加了嗎？](#proxy)
 
 <a name="roles"></a>
 
@@ -257,3 +259,45 @@ CSIS 報告（FD-011）記錄了更早的討論。2024 年 12 月 12 日是 PDF 
 | 2026-03-31 | `FN-036` · `CW-DDTL40` | CoreWeave 申報子公司取得融資額度，母公司僅就特定不當行為提供保證。 |
 | 2026-03-31 | `DN-103` · `DN-CW40` | MUFG Bank, Ltd. 為行政代理行。借款人收到指定 GPU 清單後才須盡商業上合理努力提供副本。 |
 | 2026-03-31 | `FN-030` · `CW-DDTL40A` | MUFG 另以貸款人之一的身分簽約。個別餘額與特定晶片的關係均未確認。 |
+
+<a name="edgar"></a>
+
+## 14 · EDGAR 上何時能對照兩份資料？
+
+**歷史紀錄** · 2025 年 7 月 22 日，美國證交會（SEC）人員詢問 H20 能否另尋買家或用途。NVIDIA 申報，截至 7 月 27 日當季，來自中國境外一家未受限客戶的 H20 營收約 6.5 億美元，存貨備抵回轉 1.8 億美元。7 月 31 日，公司回覆稱 H20 在中國以外沒有市場，其他用途也極少。季度業績於 8 月 27 日在 EDGAR 公開，兩封信函則在 2026 年 1 月 13 日公開，距回函 166 天，距業績公布 139 天。需求能否持續仍未知。
+
+<picture>
+  <source media="(max-width: 760px)" srcset="edgar-zh-small.svg">
+  <img width="100%" src="edgar-zh.svg" alt="2025 年 7 月 22 日，美國證交會（SEC）人員詢問 H20 能否另尋買家或用途。NVIDIA 申報，截至 7 月 27 日當季，來自中國境外一家未受限客戶的 H20 營收約 6.5 億美元，存貨備抵回轉 1.8 億美元。7 月 31 日，公司回覆稱 H20 在中國以外沒有市場，其他用途也極少。季度業績於 8 月 27 日在 EDGAR 公開，兩封信函則在 2026 年 1 月 13 日公開，距回函 166 天，距業績公布 139 天。需求能否持續仍未知。">
+</picture>
+
+美國證交會人員審閱 NVIDIA 對第一季費用的補充財務說明時，詢問 H20 能否另尋買家或用途。公司回函提及 H20 的市場及客戶偏好新一代 Blackwell 產品。季報提到一家客戶，並未列出銷售筆數、日期或訂單紀錄。存貨備抵回轉會減少費用，不可加計為營收。
+
+EDGAR 記載的兩封信函申報及受理日期都在 7 月。這兩封信與 9 月 10 日的審閱完成函同列於隔年 1 月 13 日的公開發布索引。8 月 27 日已可在 EDGAR 查到季度業績，到隔年 1 月才可查到這些信函。一家客戶的交易與後續需求疲弱可能同時成立。何謂「市場」、誰在何時得知交易仍未釐清。這些紀錄不足以認定有不當行為，也無法據以計算可避免的損失。
+
+[Mermaid](edgar-zh.mmd) · [手機版 SVG](edgar-zh-small.svg) · [寬版 SVG](edgar-zh.svg)
+
+**依據** · [重建時序](../../../research/commerce/edgar-clock/README.md) · [事件與公開日期](../../../research/commerce/edgar-clock/clock.json) · [申報紀錄](../../../research/commerce/edgar-clock/sources.json) · [金額與日期](../../../research/commerce/nvidia/timeline.json)
+
+**美國證交會原始資料** · [證交會人員來函第 1 頁，意見 1](https://www.sec.gov/Archives/edgar/data/1045810/000000000025007684/filename1.pdf) · [NVIDIA 回函第 1 點，中國境外市場段落](https://www.sec.gov/Archives/edgar/data/1045810/000104581025000192/filename1.htm) · [第二季 10-Q，第 2 項第 24 至 25 頁](https://www.sec.gov/Archives/edgar/data/1045810/000104581025000209/nvda-20250727.htm) · [8-K 附件 99.2，H20 調節表](https://www.sec.gov/Archives/edgar/data/1045810/000104581025000207/q2fy26cfocommentary.htm) · [1 月 13 日發布索引，第 72 至 74 行](https://www.sec.gov/Archives/edgar/daily-index/2026/QTR1/master.20260113.idx)
+
+<a name="proxy"></a>
+
+## 15 · 調降目標後，獎酬增加了嗎？
+
+**歷史紀錄** · 2025 年 3 月，NVIDIA 薪酬委員會訂明，若上半財年新增 H20 管制，將自動調低 2026 財年兩項最高獎酬門檻。4 月 9 日的許可通知符合條件。2026 年 5 月 12 日的股東會委託書顯示，營收 2,159 億美元，高於原訂的 1,900 億及調降後的 1,600 億。非 GAAP 營業利益 1,373 億美元，也高於原訂的 1,200 億及調降後的 960 億。依此業績計算，兩套門檻的獎酬比率均達相同上限。
+
+<picture>
+  <source media="(max-width: 760px)" srcset="proxy-zh-small.svg">
+  <img width="100%" src="proxy-zh.svg" alt="2025 年 3 月，NVIDIA 薪酬委員會訂明，若上半財年新增 H20 管制，將自動調低 2026 財年兩項最高獎酬門檻。4 月 9 日的許可通知符合條件。2026 年 5 月 12 日的股東會委託書顯示，營收 2,159 億美元，高於原訂的 1,900 億及調降後的 1,600 億。非 GAAP 營業利益 1,373 億美元，也高於原訂的 1,200 億及調降後的 960 億。依此業績計算，兩套門檻的獎酬比率均達相同上限。">
+</picture>
+
+股東會委託書的受理日期是紐約時間 2026 年 5 月 12 日，當時臺北已是 13 日。文件回溯說明，薪酬委員會於 2025 年 3 月訂定條件，若 2026 財年上半年新增 H20 出口管制，最高獎酬門檻就自動調降。NVIDIA 於 4 月 15 日申報 9 日收到的通知。現有資料未載明 3 月的決定日期，也無法確認委員會是否預先知道具體通知內容。
+
+以相同的 2026 財年實績分別套用兩套門檻。兩者的現金獎酬都達到目標額的 200%，單年度績效股票可歸屬股數也都達到目標股數的 150%（執行長）及 200%（其他列名高階主管）。這些是現金獎酬及可歸屬股數的比率上限。實際歸屬、最終報酬及行為是否改變須另查。兩圖皆從零起算，比例尺相同。
+
+[Mermaid](proxy-zh.mmd) · [手機版 SVG](proxy-zh-small.svg) · [寬版 SVG](proxy-zh.svg)
+
+**依據** · [檢驗其他解釋](../../../research/commerce/option-falsification/README.md) · [公式及原始紀錄](../../../research/commerce/option-falsification/index.json) · [金額與日期](../../../research/commerce/nvidia/timeline.json)
+
+**美國證交會原始資料** · [8-K 第 8.01 項，通知及申報日期](https://www.sec.gov/Archives/edgar/data/1045810/000104581025000082/nvda-20250409.htm) · [DEF 14A 第 44 至 48 頁，目標、上限及調節表](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000036/nvda-20260512.htm) · [5 月 12 日發布索引，第 113 行](https://www.sec.gov/Archives/edgar/daily-index/2026/QTR2/master.20260512.idx)

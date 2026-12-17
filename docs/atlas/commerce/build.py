@@ -6,6 +6,7 @@ import re
 from .catalog import CODES, Graph, HERE, PLATES, TAGS, catalog
 from .plates import draw
 from .relationships import crosswalk
+from . import sec
 
 INDEX = ("README.md", "README.zh-Hant.md")
 INTRO = (
@@ -40,8 +41,14 @@ The transaction cases are fictional. Some reuse a lot or invoice to compare sepa
 GROUPS = (("Parties and rights", "當事人與權利"),
           ("Rules and evidence", "規則與佐證"),
           ("Disclosure, capital and corrections", "揭露、資金與更正"),
-          ("NVIDIA and a separate timing test", "NVIDIA 與獨立的時序實驗"))
+          ("NVIDIA and a separate timing test", "NVIDIA 與獨立的時序實驗"),
+          ("Named roles and filing dates", "公司角色與申報日期"))
 READABLE_BASIS = {
+    "edgar-clock/clock.json": ("Event and publication dates", "事件與公開日期"),
+    "edgar-clock/sources.json": ("Filing records", "申報紀錄"),
+    "edgar-clock/README.md": ("Reconstruct the dates", "重建時序"),
+    "option-falsification/README.md": ("Test the alternatives", "檢驗其他解釋"),
+    "option-falsification/index.json": ("Formula and source records", "公式及原始紀錄"),
     "precursor/README.md": ("Earlier discussion", "更早的討論"),
     "nv-findings/ecosystem.json": ("Analyst record", "分析師紀錄"),
     "nv-controls/ecosystem.json": ("Dated controls evidence", "管制證據時序"),
@@ -91,6 +98,8 @@ def index(code):
         ])
         if p.key == "ecosystem":
             output.append(crosswalk(lang))
+        if p.key in sec.RECORDS:
+            output.append(sec.links(p.key, lang))
     return "\n\n".join(output) + "\n"
 
 
@@ -108,9 +117,13 @@ def outputs():
 def check_links():
     count = 0
     for doc in (*INDEX, "EDITING.md"):
+        official = set()
         text = (HERE / doc).read_text("utf-8")
         for link in re.findall(r'\]\(([^)]+)\)|(?:src|srcset)="([^"]+)"', text):
             url = link[0] or link[1]
+            if url in sec.URLS:
+                official.add(url)
+                continue
             path, _, fragment = url.partition("#")
             target = HERE / (path or doc)
             if not target.is_file():
@@ -118,7 +131,10 @@ def check_links():
             if fragment and f'<a name="{fragment}"></a>' not in target.read_text("utf-8"):
                 raise ValueError(f"Missing anchor in {doc}: {url}")
             count += 1
+        if doc in INDEX and official != sec.URLS:
+            raise ValueError(f"Check SEC citations in {doc}")
     print(f"Verified {count} local links and picture paths")
+    print(f"Matched {len(sec.URLS)} SEC URLs in each index offline")
 
 
 def build(check):

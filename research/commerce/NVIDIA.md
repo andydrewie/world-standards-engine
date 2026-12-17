@@ -109,6 +109,12 @@ The [November 2026 rule](https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2
 
 In a [fictional Japan order](record/principal.md), all ten role checks can match and the capacity measure can remain exactly 12,000,000. The first review could not distinguish the principal behind the order. Hold the independently supplied 40% allocation fixed. Change a professional finding about the indirect purchaser and the revised desk stops for licensing review. No customer identity or diversion follows. An earlier warning is a separate question. The [public inspection record](https://www.federalregister.gov/api/v1/public-inspection-documents/2026-23529.json) records a 16 November filing, before the 19 November publication and effect. The dates in this paragraph concern the later rules alone.
 
+### The filing can precede the printed issue
+
+When a source carries several dates, use the one relevant to the decision. Ten [public inspection records](legal-review/INSPECTION.md) preceded the corresponding printed issues by **one to seven calendar days** in New York. An observer on 16 November 2026 could have flagged a Federal Register filing at 4:15 p.m. Eastern. The inspection PDF records an update eleven seconds later, already 17 November in Taipei. Our [separate comparison](record/clocks.md) first identifies the filing, then asks about the entity for which a shipment is made. It cannot verify the bytes available that minute, what anyone read or whether the new text yet governed a proposed act. Other channels, including a presidential release, may have been earlier. Counsel must check the legal effect of filing, actual knowledge, operative instructions, phase-in, exceptions and intervening corrections.
+
+In a [separate synthetic challenge](principal-test/assessment.md), the role-only check would have referred 48 of 52 files to people for decision. With the same underlying technical screen, separate dispositions about the purchaser, remote customer and other principals changed nine of those 48 to holds and 24 to evidence requests. An independently programmed checklist matched the expanded screen in all 52. A percentage of computing capacity could not supply those opinions.
+
 ## 3 · The map is a set of claims
 
 <picture>
@@ -147,6 +153,10 @@ A [controlled borrowing exercise](record/minimum.md) exposed a gap in our own sc
 </picture>
 
 The [narrow screen](draw-test/README.md) reproduced all 99 valid decisions on its original scope. Its scorer initially misread the error channel for all 97 invalid inputs. A separate check of every stream established rejection. The expanded policy tested 61 different files on two dates each. The price screen alone would have missed 35 required holds and 22 evidence inquiries on those 122 readings. The expanded implementation and a competent independent worksheet both matched 122. The study establishes the consequence of checking more conditions. It supplies no evidence of what the parties actually requested or of incremental savings over an equipped desk.
+
+**Fifty-nine minutes left and already too late.** In the [timed exercise](wire-test/README.md), the desk learns of an insurance objection at 12:01. The lender-to-agent wire is due by 1 p.m. At 1:10 a permitted report shows it went at noon. The desk should escalate the objection without presuming either an opportunity to stop the wire or receipt of funds by the borrower. This is a fictional clock under the filed form, unrelated to evidence of an actual disbursement.
+
+The [timed register](wire-test/notice.md) and WSE agreed on 97 of 97 readings, including eight requests for evidence and 44 referrals. Of ten matched last-minute histories, only two objections had a verified time strictly before the assumed wire. Assuming day-level evidence was available at the start of the day added six holds. A further minute to achieve effective receipt would leave **zero** of the six precisely timed objections strictly ahead of the wire. Two other records lack a time and two are private. Neither the model nor a generic notice can establish which objections are legally effective or whether a lender may delay performance.
 
 ### What the public record cannot connect
 
@@ -198,6 +208,10 @@ Three administrative orders include admissions of the conduct described in the i
 | [Cadence E2996](https://www.bis.gov/media/1849) | Credit, field and legal records became salient at different times. A later official alias was unavailable on earlier sales. | Preserve contemporaneous service and credit evidence. Reopen on a reassignment. Good payment history cannot resolve end-use eligibility. |
 
 The [first extraction](adjudication/README.md) and a [second reader using page coordinates](record/columns.py) checked all 559 listed entries within those three selected ranges. Dates divide the specified schedules. The resulting subtotals do not measure avoidable loss, fault attributable to a system, or value that would transfer to NVIDIA. The most practical lesson is to find an omitted role **before** paying for broader external data. The [role experiment](roletrial/README.md) found that a complete conventional desk reached the same 161 routes as WSE, with a shared merchant evaluation. WSE matched 1,609 of 1,610 individual expectations. It left one current inquiry unassigned. The frozen worksheet and answer key assigned it using a field first supplied the following day. We retained that disagreement.
+
+**An incumbent may already do the work.** [The prior capability review](incumbent-join/README.md) documents order screening, handoffs and false-positive resolution in 2010 manuals, with later options for screening multiple address lines. We cannot identify the configurations deployed in these cases. The Cadence order records an internal hold on 31 March 2021, eight days before the listing took effect. The proposed hardware transfer went uncompleted. The attempted transfer still appears among the charges. Neither physical noncompletion nor an early internal warning establishes a legally successful process.
+
+Compare a deliberately strict fictional requirement that the processor and the receiving site agree. In 32 histories at four dates each, screening only the receiving party missed 55 of 85 worksheet pauses. A conventional database with the specified comparison reproduced all 128 decisions. Processing the complete review one interval later reduced timely recoveries after a stop from six to zero. Applying that identity condition where processors and recipients may lawfully differ could create needless delays. The pilot question is who maintains the correct comparison and current file. A timing gain must be measured against the existing process.
 
 ## 5 · Can environmental evidence close the gap?
 
@@ -312,11 +326,19 @@ Separate impairment of inventory, supplier liabilities, revenue delayed or forgo
 
 The [financial study](nv-finance/economics.md) and [contract search](option-falsification/README.md) did not supply H20-specific exercise dates, quoted changes, a second executable buyer, the marginal redeployment cost or the baseline action for a matched lot. Public filing rules can leave ordinary-course terms private. The amount that WSE could have saved is **unidentified**. Zero and a positive improvement remain possible, as does value destruction through needless delay or disclosure.
 
+### A narrower claim we could bound
+
+Consider one pool in isolation. NVIDIA reported **$81 million** of current customer advances at 26 January 2025. Even assigning every dollar to H20, assuming it would otherwise be refunded and assuming it could lawfully be retained at par, the gross contribution of that opening pool alone cannot exceed **$81.5 million** under nearest-million rounding. The assumptions favor the proposed intervention. We found no match to a customer or right. The reported $6.2 billion in additions during the quarter defeats use of either endpoint as a balance for 9 April. [Reproduction from 13 filings](net-actual/README.md)
+
+On the supplier side the stated policy associates excess-order liabilities with noncancelable commitments. A remedy must precede irrevocability or arise under a separate right or negotiated change. A [conditional accounting exercise](net-actual/LIMITS.md) can constrain how much of an initial cohort remains only by restricting other additions, netting and changes in scope. It cannot identify a cash payment. One further reason to check the original document is that the Q1 tagged total prints 4.5 billion with a precision field implying a million-dollar interval. That narrow interval excludes the CFO schedule's 4,538 million. Reading the narrative as rounded to a tenth of a billion reconciles the amounts. Retain the two source conventions for review.
+
 ## 8 · The smallest system worth testing
 
 A large verification network makes the strongest assumptions about cooperation. Start with the institution's own records.
 
 **At one company.** A processor name in an address, a canceled reservation still in a schedule or an earlier payment missing from a revised invoice can be enough to change a review. [Two proposed orders](record/balance.md) each fit 800 remaining units. They request 801 together. In the [three-version example](../../wse/commerce/history_review.py) (`sequence gap`), a prior payment leaves $34,999.99 of a $50,000 claim. A later $35,000 request fits a cash test and exceeds the earlier unpaid balance by one cent. In [the independent test B02](history-trial/README.md), different amounts reproduce the same problem. The record shows $33,219.96 available against $33,219.97 requested. A new substantive correction can change either answer. In both cases an independently maintained register can reproduce the result.
+
+An [advisory queue](record/concurrency.md) replays the two possible orders of arrival for the 800 and 1 devices. Each order fits an isolated review. Entering the 800 first leaves no room. Entering the one first leaves room for 799, still short of the proposed 800. With assumed benefits of $20,000 and $1,500, taking the larger order first preserves $18,500 more. If the single part instead avoids $50,000 of downtime, the same priority costs $30,000. Neither valuation can change the limit. The test reserves no actual balance and assigns no commercial priority.
 
 **With one counterparty.** Request independent support for a named role, valuation or last change date. Retain only a permitted, correctable statement with purpose, semantics, scope, time and issuer. The [notice comparison](notice/README.md) tests sending, receiving, challenge, disposition and loss of access across 630 desk-days. A paper process with the same information can agree. Both desks missed each of two concealed facts, four decisions affected by a shared blind spot. A retained unresolved status requires its own authority.
 

@@ -1,0 +1,27 @@
+{
+  "edition": "upstream-date-check/1",
+  "review": "2026-12-17",
+  "change": "UP-075 was provisionally dated by the article dateline. The article has a later explicit modification timestamp. Quarantine the former earlier availability and use 2026-06-01 for this version. This isolated correction changes no numerical test, January warning or April notice.",
+  "scope": "All 24 selected issuer announcements reviewed. The other 23 have unchanged available dates. The House posting is a historical publication event supported by separate PDF evidence and retains its January clock. Later index wording is excluded.",
+  "supersededMapHash": "47224a2e14ba33414a88466abfed556d2cb78cd4ecb568ed0ff68bdeacc7c543",
+  "supersededLedgerHash": "093fe8d6b9784f017928a133733226cc3788e2fdc0221993d691452d1feeaa4f",
+  "supersededObservation": {
+    "id": "UP-075",
+    "from": "NVIDIA",
+    "to": "TSMC",
+    "relationship": "foundry",
+    "status": "documented",
+    "en": "NVIDIA describes its first US Blackwell wafer celebration and reports reaching volume production.",
+    "zh": "NVIDIA 說明美國首片 Blackwell 晶圓慶祝活動，並表示已達量產階段。",
+    "limit": "The milestone says nothing about a specific unit's downstream route.",
+    "limitZh": "此里程碑無法說明個別產品的下游路線。",
+    "source": "nv-az2",
+    "known": "2025-10-17",
+    "period": "Release 2025-10-17",
+    "issuer": "NVIDIA",
+    "url": "https://blogs.nvidia.com/blog/tsmc-blackwell-manufacturing/",
+    "locator": "First US Blackwell wafer celebration, opening paragraph",
+    "sha256": "cf53c46454c574685a9d9937c6e6bd8c7be2e5ff6ed716488fe60f155e2f8da1",
+    "root": "NV-US-25-OCT"
+  }
+}

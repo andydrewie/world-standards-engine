@@ -1,0 +1,17 @@
+id,devices_claimed,minimum_w,hours,meter_kwh,error_kwh,C_quality,C_aux_max,C_other_min,D_quality,D_aux_max,D_other_min,documented_count,truth_active,actual_w,actual_aux,actual_other,design
+E01,800,500,100,40000,400,admitted,0,0,admitted,0,0,,800,500,0,0,Claim met at floor
+E02,800,500,100,35000,350,admitted,0,0,admitted,0,0,,700,500,0,0,Shortfall with independent meter
+E03,800,500,100,30000,300,admitted,,0,admitted,10000,0,,800,500,10000,0,Behind-meter generation covers load
+E04,800,500,100,39500,500,admitted,0,0,admitted,0,0,,790,500,0,0,Uncertainty touches requirement
+E05,800,500,100,44000,440,admitted,0,0,admitted,0,11500,,640,500,0,12000,Unrelated load separately bounded only in D
+E06,800,250,100,20000,200,admitted,0,0,admitted,0,0,,800,250,0,0,Lower contracted workload
+E07,800,500,100,30000,300,admitted,0,0,admitted,0,0,600,600,500,0,0,Authenticated count already contradicts
+E08,800,500,100,40000,4000,admitted,0,0,admitted,0,0,800,800,500,0,0,Authenticated count consistent
+E09,800,500,100,35000,350,copied,0,0,admitted,0,0,,700,500,0,0,Independent replacement for a copied estimate only in D
+E10,800,500,100,20000,200,wrong-period,0,0,wrong-period,0,0,,800,500,0,0,The available reading is for a different window
+E11,800,500,100,30000,300,withheld,0,0,withheld,0,0,,600,500,0,0,No permission to inspect the reading in C or D
+E12,800,500,50,20000,200,admitted,0,0,admitted,0,0,,800,500,0,0,Contract covers fifty hours
+E13,800,,100,40000,3000,admitted,0,0,admitted,0,0,,800,500,0,0,No warranted lower bound on workload
+E14,800,500,100,40000,400,admitted,0,9000,admitted,0,9000,,600,500,0,10000,Non-device load separately bounded
+E15,800,500,100,39990,20,admitted,0,0,admitted,0,0,,800,500,0,0,Within meter tolerance
+E16,800,500,100,37500,250,admitted,,0,admitted,0,0,,750,500,0,0,Network confirms absence of additional feeds

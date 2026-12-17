@@ -1,0 +1,796 @@
+{
+  "version": "upstream-advance-results/1",
+  "design": "0833c692052fb70d51f9b27ca063f4e69f6c0ef6ab12e9dee866f4023de56b51",
+  "permission": false,
+  "worldsPerPolicy": 288,
+  "anchors": {
+    "us-jan-date": "2025-01-30",
+    "nv25": "2025-02-26",
+    "company-notice": "2025-04-09",
+    "nv-8k25": "2025-04-15"
+  },
+  "availableCalendarDays": {
+    "us-jan-date": 67,
+    "nv25": 40,
+    "company-notice": -2,
+    "nv-8k25": -8
+  },
+  "cutoff": "2025-04-07",
+  "extension": "2025-04-14",
+  "policiesIfTimely": {
+    "public": {
+      "queries": 0,
+      "dossiers": 0,
+      "nonproductiveDossiers": 0,
+      "credits": 0,
+      "missedCredits": 72,
+      "costPerWorld": "0",
+      "grossIfShockPerWorld": "0",
+      "breakEvenIfApplicable": null
+    },
+    "calendar": {
+      "queries": 0,
+      "dossiers": 288,
+      "nonproductiveDossiers": 216,
+      "credits": 72,
+      "missedCredits": 0,
+      "costPerWorld": "1500",
+      "grossIfShockPerWorld": "15000",
+      "breakEvenIfApplicable": "1/10"
+    },
+    "precheck": {
+      "queries": 288,
+      "dossiers": 144,
+      "nonproductiveDossiers": 72,
+      "credits": 72,
+      "missedCredits": 0,
+      "costPerWorld": "950",
+      "grossIfShockPerWorld": "15000",
+      "breakEvenIfApplicable": "19/300"
+    },
+    "watch-L1-L2": {
+      "queries": 144,
+      "dossiers": 72,
+      "nonproductiveDossiers": 18,
+      "credits": 54,
+      "missedCredits": 18,
+      "costPerWorld": "475",
+      "grossIfShockPerWorld": "11250",
+      "breakEvenIfApplicable": "19/450"
+    },
+    "watch-L1-L3": {
+      "queries": 144,
+      "dossiers": 72,
+      "nonproductiveDossiers": 18,
+      "credits": 54,
+      "missedCredits": 18,
+      "costPerWorld": "475",
+      "grossIfShockPerWorld": "11250",
+      "breakEvenIfApplicable": "19/450"
+    },
+    "watch-L1-L4": {
+      "queries": 144,
+      "dossiers": 72,
+      "nonproductiveDossiers": 36,
+      "credits": 36,
+      "missedCredits": 36,
+      "costPerWorld": "475",
+      "grossIfShockPerWorld": "7500",
+      "breakEvenIfApplicable": "19/300"
+    },
+    "watch-L2-L3": {
+      "queries": 144,
+      "dossiers": 72,
+      "nonproductiveDossiers": 36,
+      "credits": 36,
+      "missedCredits": 36,
+      "costPerWorld": "475",
+      "grossIfShockPerWorld": "7500",
+      "breakEvenIfApplicable": "19/300"
+    },
+    "watch-L2-L4": {
+      "queries": 144,
+      "dossiers": 72,
+      "nonproductiveDossiers": 54,
+      "credits": 18,
+      "missedCredits": 54,
+      "costPerWorld": "475",
+      "grossIfShockPerWorld": "3750",
+      "breakEvenIfApplicable": "19/150"
+    },
+    "watch-L3-L4": {
+      "queries": 144,
+      "dossiers": 72,
+      "nonproductiveDossiers": 54,
+      "credits": 18,
+      "missedCredits": 54,
+      "costPerWorld": "475",
+      "grossIfShockPerWorld": "3750",
+      "breakEvenIfApplicable": "19/150"
+    }
+  },
+  "timingColumns": [
+    "anchor",
+    "calendarWork",
+    "additionalPrecheckWait",
+    "calendarFeasible",
+    "precheckFeasible"
+  ],
+  "timing": [
+    [
+      "us-jan-date",
+      0,
+      0,
+      true,
+      true
+    ],
+    [
+      "us-jan-date",
+      0,
+      2,
+      true,
+      true
+    ],
+    [
+      "us-jan-date",
+      0,
+      7,
+      true,
+      true
+    ],
+    [
+      "us-jan-date",
+      40,
+      0,
+      true,
+      true
+    ],
+    [
+      "us-jan-date",
+      40,
+      2,
+      true,
+      true
+    ],
+    [
+      "us-jan-date",
+      40,
+      7,
+      true,
+      true
+    ],
+    [
+      "us-jan-date",
+      41,
+      0,
+      true,
+      true
+    ],
+    [
+      "us-jan-date",
+      41,
+      2,
+      true,
+      true
+    ],
+    [
+      "us-jan-date",
+      41,
+      7,
+      true,
+      true
+    ],
+    [
+      "us-jan-date",
+      60,
+      0,
+      true,
+      true
+    ],
+    [
+      "us-jan-date",
+      60,
+      2,
+      true,
+      true
+    ],
+    [
+      "us-jan-date",
+      60,
+      7,
+      true,
+      true
+    ],
+    [
+      "us-jan-date",
+      65,
+      0,
+      true,
+      true
+    ],
+    [
+      "us-jan-date",
+      65,
+      2,
+      true,
+      true
+    ],
+    [
+      "us-jan-date",
+      65,
+      7,
+      true,
+      false
+    ],
+    [
+      "us-jan-date",
+      66,
+      0,
+      true,
+      true
+    ],
+    [
+      "us-jan-date",
+      66,
+      2,
+      true,
+      false
+    ],
+    [
+      "us-jan-date",
+      66,
+      7,
+      true,
+      false
+    ],
+    [
+      "us-jan-date",
+      67,
+      0,
+      true,
+      true
+    ],
+    [
+      "us-jan-date",
+      67,
+      2,
+      true,
+      false
+    ],
+    [
+      "us-jan-date",
+      67,
+      7,
+      true,
+      false
+    ],
+    [
+      "us-jan-date",
+      68,
+      0,
+      false,
+      false
+    ],
+    [
+      "us-jan-date",
+      68,
+      2,
+      false,
+      false
+    ],
+    [
+      "us-jan-date",
+      68,
+      7,
+      false,
+      false
+    ],
+    [
+      "nv25",
+      0,
+      0,
+      true,
+      true
+    ],
+    [
+      "nv25",
+      0,
+      2,
+      true,
+      true
+    ],
+    [
+      "nv25",
+      0,
+      7,
+      true,
+      true
+    ],
+    [
+      "nv25",
+      40,
+      0,
+      true,
+      true
+    ],
+    [
+      "nv25",
+      40,
+      2,
+      true,
+      false
+    ],
+    [
+      "nv25",
+      40,
+      7,
+      true,
+      false
+    ],
+    [
+      "nv25",
+      41,
+      0,
+      false,
+      false
+    ],
+    [
+      "nv25",
+      41,
+      2,
+      false,
+      false
+    ],
+    [
+      "nv25",
+      41,
+      7,
+      false,
+      false
+    ],
+    [
+      "nv25",
+      60,
+      0,
+      false,
+      false
+    ],
+    [
+      "nv25",
+      60,
+      2,
+      false,
+      false
+    ],
+    [
+      "nv25",
+      60,
+      7,
+      false,
+      false
+    ],
+    [
+      "nv25",
+      65,
+      0,
+      false,
+      false
+    ],
+    [
+      "nv25",
+      65,
+      2,
+      false,
+      false
+    ],
+    [
+      "nv25",
+      65,
+      7,
+      false,
+      false
+    ],
+    [
+      "nv25",
+      66,
+      0,
+      false,
+      false
+    ],
+    [
+      "nv25",
+      66,
+      2,
+      false,
+      false
+    ],
+    [
+      "nv25",
+      66,
+      7,
+      false,
+      false
+    ],
+    [
+      "nv25",
+      67,
+      0,
+      false,
+      false
+    ],
+    [
+      "nv25",
+      67,
+      2,
+      false,
+      false
+    ],
+    [
+      "nv25",
+      67,
+      7,
+      false,
+      false
+    ],
+    [
+      "nv25",
+      68,
+      0,
+      false,
+      false
+    ],
+    [
+      "nv25",
+      68,
+      2,
+      false,
+      false
+    ],
+    [
+      "nv25",
+      68,
+      7,
+      false,
+      false
+    ],
+    [
+      "company-notice",
+      0,
+      0,
+      false,
+      false
+    ],
+    [
+      "company-notice",
+      0,
+      2,
+      false,
+      false
+    ],
+    [
+      "company-notice",
+      0,
+      7,
+      false,
+      false
+    ],
+    [
+      "company-notice",
+      40,
+      0,
+      false,
+      false
+    ],
+    [
+      "company-notice",
+      40,
+      2,
+      false,
+      false
+    ],
+    [
+      "company-notice",
+      40,
+      7,
+      false,
+      false
+    ],
+    [
+      "company-notice",
+      41,
+      0,
+      false,
+      false
+    ],
+    [
+      "company-notice",
+      41,
+      2,
+      false,
+      false
+    ],
+    [
+      "company-notice",
+      41,
+      7,
+      false,
+      false
+    ],
+    [
+      "company-notice",
+      60,
+      0,
+      false,
+      false
+    ],
+    [
+      "company-notice",
+      60,
+      2,
+      false,
+      false
+    ],
+    [
+      "company-notice",
+      60,
+      7,
+      false,
+      false
+    ],
+    [
+      "company-notice",
+      65,
+      0,
+      false,
+      false
+    ],
+    [
+      "company-notice",
+      65,
+      2,
+      false,
+      false
+    ],
+    [
+      "company-notice",
+      65,
+      7,
+      false,
+      false
+    ],
+    [
+      "company-notice",
+      66,
+      0,
+      false,
+      false
+    ],
+    [
+      "company-notice",
+      66,
+      2,
+      false,
+      false
+    ],
+    [
+      "company-notice",
+      66,
+      7,
+      false,
+      false
+    ],
+    [
+      "company-notice",
+      67,
+      0,
+      false,
+      false
+    ],
+    [
+      "company-notice",
+      67,
+      2,
+      false,
+      false
+    ],
+    [
+      "company-notice",
+      67,
+      7,
+      false,
+      false
+    ],
+    [
+      "company-notice",
+      68,
+      0,
+      false,
+      false
+    ],
+    [
+      "company-notice",
+      68,
+      2,
+      false,
+      false
+    ],
+    [
+      "company-notice",
+      68,
+      7,
+      false,
+      false
+    ],
+    [
+      "nv-8k25",
+      0,
+      0,
+      false,
+      false
+    ],
+    [
+      "nv-8k25",
+      0,
+      2,
+      false,
+      false
+    ],
+    [
+      "nv-8k25",
+      0,
+      7,
+      false,
+      false
+    ],
+    [
+      "nv-8k25",
+      40,
+      0,
+      false,
+      false
+    ],
+    [
+      "nv-8k25",
+      40,
+      2,
+      false,
+      false
+    ],
+    [
+      "nv-8k25",
+      40,
+      7,
+      false,
+      false
+    ],
+    [
+      "nv-8k25",
+      41,
+      0,
+      false,
+      false
+    ],
+    [
+      "nv-8k25",
+      41,
+      2,
+      false,
+      false
+    ],
+    [
+      "nv-8k25",
+      41,
+      7,
+      false,
+      false
+    ],
+    [
+      "nv-8k25",
+      60,
+      0,
+      false,
+      false
+    ],
+    [
+      "nv-8k25",
+      60,
+      2,
+      false,
+      false
+    ],
+    [
+      "nv-8k25",
+      60,
+      7,
+      false,
+      false
+    ],
+    [
+      "nv-8k25",
+      65,
+      0,
+      false,
+      false
+    ],
+    [
+      "nv-8k25",
+      65,
+      2,
+      false,
+      false
+    ],
+    [
+      "nv-8k25",
+      65,
+      7,
+      false,
+      false
+    ],
+    [
+      "nv-8k25",
+      66,
+      0,
+      false,
+      false
+    ],
+    [
+      "nv-8k25",
+      66,
+      2,
+      false,
+      false
+    ],
+    [
+      "nv-8k25",
+      66,
+      7,
+      false,
+      false
+    ],
+    [
+      "nv-8k25",
+      67,
+      0,
+      false,
+      false
+    ],
+    [
+      "nv-8k25",
+      67,
+      2,
+      false,
+      false
+    ],
+    [
+      "nv-8k25",
+      67,
+      7,
+      false,
+      false
+    ],
+    [
+      "nv-8k25",
+      68,
+      0,
+      false,
+      false
+    ],
+    [
+      "nv-8k25",
+      68,
+      2,
+      false,
+      false
+    ],
+    [
+      "nv-8k25",
+      68,
+      7,
+      false,
+      false
+    ]
+  ],
+  "whenInfeasible": "Use public row, no spending or request by this strategy. Calendar alternative can still be feasible.",
+  "ifNoRight": "Zero gross benefit. Any spent diligence cost remains lost.",
+  "ifNoShock": "Zero gross benefit. Every requested dossier is nonproductive."
+}

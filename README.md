@@ -112,7 +112,7 @@ Reviewers select the policy and confirm which edition, jurisdiction and terms ap
 
 ## What could an exporter have known in time?
 
-On 30 January 2025 a U.S. House committee [published a request](research/commerce/nv-controls/README.md) to consider controls on H20. NVIDIA later reported receiving a licensing notice on 9 April. **Those 69 days gave reviewers a reason to check exposure.** We could establish neither a right to change a particular order nor a saving on NVIDIA’s charge.
+[An analyst raised H20 risk in December 2024](research/commerce/precursor/README.md). On 30 January 2025 a U.S. House committee [published a request](research/commerce/nv-controls/README.md) to consider controls on H20. NVIDIA later reported receiving a licensing notice on 9 April. **Those 69 days gave reviewers a reason to check exposure.** We could establish neither a right to change a particular order nor a saving on NVIDIA’s charge.
 
 <picture>
   <source media="(max-width: 760px)" srcset="docs/atlas/commerce/ecosystem-en-small.svg">

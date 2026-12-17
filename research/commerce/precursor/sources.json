@@ -1,0 +1,272 @@
+{
+  "method": "Retrieved without login on 17 December 2026. SHA-256 uses original HTTPS response bytes. Source id joins this register to the appendix. The known field is a use boundary for this specific purpose. It can denote official publication, a dated version, a media sensitivity, a publication event only, or retrieval where edition history is unclear. It does not certify actual awareness.",
+  "projection": "P counts all HTML paragraphs from 1. PDF counts physical pages from 1 with pdftotext -layout. FR uses printed Federal Register page markers. META indicates metadata alone. Exact whitespace and dash handling is specified in check.py. HTTP Last-Modified alone cannot date publication or a page edit.",
+  "rights": "Only links, facts, attributed summaries and checksums. Publicly visible content only, including the free introduction on a commercial site. No paid services or reuse rights assumed.",
+  "sources": [
+    {
+      "id": "PR-ALLEN",
+      "issuer": "Center for Strategic and International Studies",
+      "known": "2024-12-12",
+      "locator": "Gregory C. Allen, Understanding the Biden Administration’s Updated Export Controls. December 2024, printed and physical p. 12, discussion of H20 and hyperlink to Epoch AI.",
+      "limit": "Version-specific metadata dates the recovered report. The author attributes a recommendation to a third party. Reconstruct discussion of risk only.",
+      "dates": {
+        "pdfCreated": "2024-12-12T09:44:55-05:00",
+        "pdfModified": "2024-12-12T09:48:14-05:00"
+      },
+      "url": "https://csis-website-prod.s3.amazonaws.com/s3fs-public/2024-12/241211_Allen_Export_Controls.pdf?VersionId=Rgf8qtl1MwYQZMVp.JBCf5eJxCMnr3Cb",
+      "retrieved": "2026-12-17T14:36:22.417858+00:00",
+      "httpModified": "Thu, 12 Dec 2024 15:13:09 GMT",
+      "bytes": 253321,
+      "sha256": "98d1c9494987646360320a310a35127cb921389f856408f5ce77af0b2ba66cf7",
+      "projection": "PDF",
+      "anchors": {
+        "12": "433702eb7c31ee50e5e477239f5df52d6e1b592e254a821dc34b4a13e9e125f6"
+      },
+      "cache": "allenpdf"
+    },
+    {
+      "id": "PR-EPOCH",
+      "issuer": "Epoch AI",
+      "known": "2026-12-17",
+      "locator": "Ege Erdil, What did US export controls mean for China’s AI capabilities? Gradient Updates. December 2024 update and closing assessment.",
+      "limit": "JSON-LD and visible date give December 6, 2024. No edition history verified. The passages weigh continued exports and possible later tightening. Treat their earlier date as a sensitivity.",
+      "dates": {
+        "displayed": "2024-12-06",
+        "modified": null
+      },
+      "url": "https://epoch.ai/gradient-updates/us-export-controls-china-ai",
+      "retrieved": "2026-12-17T14:36:22.374168+00:00",
+      "httpModified": null,
+      "bytes": 123360,
+      "sha256": "feb2d139717612ccde1e0ea890e03fb5f39d17c29774fd167f44cc5614271f7b",
+      "projection": "P",
+      "anchors": {
+        "18": "a7541c6fa2cc92f71c6a2f8983517bc604173bd7826880e628a91ca780a7860b",
+        "20": "beab4d790c79d3a33a1974a10ca607d9b86190052f5e17b73e96cb9514baabef",
+        "23": "3f986c89e5d4fa4740d10c7e4cefc716dfb15e3b1f27f2dc8dc3e079660d8375",
+        "24": "c592a7329d9d9d7ef6ef2b04f3c18cd07576e71a8a56188cb9ced62d4a5de35e",
+        "28": "774d966a82e9a8da90c5877c8547a29110c4d002d21d373215cbbbde4f25d431"
+      },
+      "cache": "epoch"
+    },
+    {
+      "id": "PR-CSIS",
+      "issuer": "Center for Strategic and International Studies",
+      "known": "2026-05-26",
+      "locator": "Current article, H20 paragraphs and Download link to the versioned report.",
+      "limit": "Citation date December 11, 2024. Metadata indicates later revision. The PDF supplies the dated wording.",
+      "dates": {
+        "displayed": "2024-12-11",
+        "modified": "2026-05-26T09:57:47-04:00"
+      },
+      "url": "https://www.csis.org/analysis/understanding-biden-administrations-updated-export-controls",
+      "retrieved": "2026-12-17T14:35:15.598641+00:00",
+      "httpModified": "Thu, 17 Dec 2026 05:24:27 GMT",
+      "bytes": 171093,
+      "sha256": "94968062d58a6dacc45aaad3c38783531abb909e13e88f0d0d48cbee8e7e1d27",
+      "projection": "P",
+      "anchors": {
+        "81": "aa08c2805a73608a53fa77915e32b763ee11b4fa0acaf8d4f1d38a220eb4460d",
+        "82": "fe7eaaf7b21369a20d4eca7d41626ece3c026cc92e2c048e2948d2bca88f66f7"
+      },
+      "cache": "csis22_133"
+    },
+    {
+      "id": "PR-QZ",
+      "issuer": "Quartz",
+      "known": "2024-08-28",
+      "locator": "Nvidia could find a key part of its China business blocked. Subheading and paragraph attributing an October scenario to Jefferies.",
+      "limit": "Published July 18, 2024. Use the later article metadata stamp for a press-only scenario. Unverified underlying note. No handoff to an official desk established.",
+      "dates": {
+        "published": "2024-07-18T20:46:00.028Z",
+        "modified": "2024-08-28T14:16:34.611Z"
+      },
+      "url": "https://qz.com/nvidia-h20-chip-designed-china-us-ban-analysts-biden-1851599028",
+      "retrieved": "2026-12-17T14:39:25.627953+00:00",
+      "httpModified": "Thu, 17 Dec 2026 14:39:25 GMT",
+      "bytes": 257873,
+      "sha256": "047be8364397a01b36f3a0a6ab8d760f868915778ec95ebdfa192a5cd53e7195",
+      "projection": "P",
+      "anchors": {
+        "3": "268a6a13432d959daa06c0020134fbc636aebee360dbd9a3bd352c82f54774ed",
+        "5": "44bedb9de06311e9e28272b6999795ce2e7f5af79f329e8d12ceddfaed41abf7"
+      },
+      "cache": "qzcom"
+    },
+    {
+      "id": "PR-TOM",
+      "issuer": "Tom’s Hardware",
+      "known": "2024-07-21",
+      "locator": "News report dated July 21, 2024. Opening and explicit reference to QZ.",
+      "limit": "Attribution chain through Quartz. No additional independent forecast or evidence of a government decision.",
+      "dates": {
+        "published": "2024-07-21T13:31:10Z",
+        "modified": "2024-07-21T13:31:10Z"
+      },
+      "url": "https://www.tomshardware.com/pc-components/gpus/nvidia-could-lose-up-to-dollar12-billion-in-revenue-if-us-bans-new-china-oriented-gpu-analysts-believe-the-h20-will-get-the-banhammer-soon",
+      "retrieved": "2026-12-17T14:37:34.633442+00:00",
+      "httpModified": "Thu, 17 Dec 2026 13:45:50 GMT",
+      "bytes": 1887448,
+      "sha256": "f254b3d0fe7a7edf03fb7df366c4f6e3ffc4761fe5da7b2c8f98410aa80ffe74",
+      "projection": "P",
+      "anchors": {
+        "38": "bf6e11834c165cea8bdabba112e0ae364f539b7d4bc57753d06b268a89dcae43",
+        "40": "433bcb3d5517c7d2b8069a33e040e83945c826fbf0e2b8dc97a3a1b4239570c7"
+      },
+      "cache": "tom"
+    },
+    {
+      "id": "PR-SEMI",
+      "issuer": "SemiAnalysis",
+      "known": "2025-10-29",
+      "locator": "Freely visible introduction to Nvidia’s New China AI Chips Circumvent US Restrictions, current destination of the article URL cited by IAPS.",
+      "limit": "Displayed November 9, 2023. Open Graph revision conflicts with JSON-LD. Later date retained for actual wording. Title wording differs from IAPS. No paywalled material reviewed.",
+      "dates": {
+        "published": "2023-11-09T10:18:29+00:00",
+        "ogModified": "2025-10-29T21:22:06.375Z",
+        "schemaModified": "2023-11-09T10:18:29+00:00"
+      },
+      "url": "https://www.semianalysis.com/p/nvidias-new-china-ai-chips-circumvent",
+      "resolved": "https://newsletter.semianalysis.com/p/nvidias-new-china-ai-chips-circumvent",
+      "retrieved": "2026-12-17T14:37:35.952184+00:00",
+      "httpModified": null,
+      "bytes": 130741,
+      "sha256": "c59deb4ff07acd2695ca07e735eefe9723c69ed6a845deb58c8a562ab45b1a86",
+      "projection": "P",
+      "anchors": {
+        "1": "3ef66b050c423113611055ad1a339e3cb3cfb03fb7eed062034809d21a762507",
+        "3": "e48e9f79c1cc90d67f99015a7961e710f77a25773f48a41c9123af02b39ae699",
+        "4": "fca91b059107c28bc4c4339eb3978eedd1a07e1bef2f91dd4123dffb6919231a"
+      },
+      "cache": "semi"
+    },
+    {
+      "id": "PR-IAPS",
+      "issuer": "Institute for AI Policy and Strategy",
+      "known": "2026-12-17",
+      "locator": "Erich Grunewald, Are Consumer GPUs a Problem for US Export Controls? May 2024. Physical pp. 20, 45 and 58, notes 60, 135 and bibliography.",
+      "limit": "All H20 mentions are in the title of a cited SemiAnalysis item. Note 60 gives access on April 25, 2024. No independently dated original file version established.",
+      "dates": {
+        "issue": "2024-05"
+      },
+      "url": "https://www.iaps.ai/s/Are-Consumer-GPUs-a-Problem-for-US-Export-Controls.pdf",
+      "resolved": "https://static1.squarespace.com/static/64edf8e7f2b10d716b5ba0e1/t/66599d3e27245b021d2ebd79/1791302718931/Are+Consumer+GPUs+a+Problem+for+US+Export+Controls.pdf",
+      "retrieved": "2026-12-17T14:35:14.348985+00:00",
+      "httpModified": null,
+      "bytes": 1771406,
+      "sha256": "06a60c62e078215704aa5c6eb9723f6d6fba7d249ab1d8d1bebf14892aafe923",
+      "projection": "PDF",
+      "anchors": {
+        "20": "741003137695e0a71b9202e75522932058264ccc2af384938e72608c72361592",
+        "45": "08066fec682d91674a3b6ff0ecb8d754e84d2f1ca5701e9da0247bd819fbdc49",
+        "58": "2fd8ba959ae92da083335810df380b0ab07b1c53e14f4cf5d23faad402971e66"
+      },
+      "cache": "i90pdf"
+    },
+    {
+      "id": "PR-IAPS-PAGE",
+      "issuer": "Institute for AI Policy and Strategy",
+      "known": "2025-04-11",
+      "locator": "Publication listing and linked PDF. Item properties datePublished and dateModified.",
+      "limit": "A posting timestamp does not fix the linked PDF version.",
+      "dates": {
+        "published": "2024-05-31T10:31:31+01:00",
+        "modified": "2025-04-11T16:46:50+01:00"
+      },
+      "url": "https://www.iaps.ai/research/are-consumer-gpus-a-problem-for-us-export-controls",
+      "retrieved": "2026-12-17T14:34:18.985220+00:00",
+      "httpModified": null,
+      "bytes": 129949,
+      "sha256": "a885413128486bcfcf2366b730061aaf303eb7474af9d7647582c4881b68dcfc",
+      "projection": "META",
+      "anchors": {},
+      "cache": "iaps_90"
+    },
+    {
+      "id": "PR-BIS",
+      "issuer": "Bureau of Industry and Security, U.S. Department of Commerce",
+      "known": "2024-12-05",
+      "locator": "89 FR 96790, document 2024-28270. Discussion at 96800 and technical note to 3A090.c at 96820.",
+      "limit": "Published December 5, 2024. The rule states December 2 as its effective date. Check the applicable provisions and dates independently. No named H20 result inferred.",
+      "dates": {
+        "published": "2024-12-05",
+        "effective": "2024-12-02"
+      },
+      "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/html/2024-28270.htm",
+      "retrieved": "2026-12-17T14:42:13.634121+00:00",
+      "httpModified": "Tue, 23 Sep 2025 00:33:54 GMT",
+      "bytes": 307941,
+      "sha256": "6ce11fbbc05165ee533fb3c3283dc6d98e7ac814dff522a242c955e2b5724548",
+      "projection": "FR",
+      "anchors": {
+        "96800": "c576cfb57593efe2c80c60c9a008b808c22442bf862fd054bc3d09b1fe0c51fe",
+        "96820": "59347208745f53e199b8d0ddc3fd23d2c8811a4f29918181562e1686d56b3349"
+      },
+      "cache": "frdec"
+    },
+    {
+      "id": "PR-HOUSE",
+      "issuer": "House Select Committee on the CCP",
+      "known": "2025-01-30",
+      "locator": "Publication event only. Article metadata and attachment link. Body anchor checked at retrieval, excluding later wording from the historical decision.",
+      "limit": "The displayed January 30 archive item was subsequently revised. The public date does not certify the posting instant of the attachment.",
+      "dates": {
+        "published": "2025-01-30T14:04:58-05:00",
+        "modified": "2026-09-09T09:57:01-04:00"
+      },
+      "url": "https://chinaselectcommittee.house.gov/media/letters/letter-to-nsa-waltz-calling-for-tightening-export-controls-on-chips-critical-to-china-s-ai-platform-deepseek-and-other-measures-to-address-its-risks-to-americans-data-and-security",
+      "retrieved": "2026-12-17T14:38:32.726352+00:00",
+      "httpModified": "Thu, 17 Dec 2026 11:51:12 GMT",
+      "bytes": 44735,
+      "sha256": "053eb76400d6c0adae32790d7ddb7f3ef904e5a1fcffe6fda97d5c6794fce8f5",
+      "projection": "P",
+      "anchors": {
+        "1": "f34efc6f255d5ea0b41ac3bc06753b8fa2cfe88ebd67579278aca162950d6e94"
+      },
+      "cache": "hc8_9"
+    },
+    {
+      "id": "PR-LETTER",
+      "issuer": "John Moolenaar and Raja Krishnamoorthi",
+      "known": "2025-01-30",
+      "locator": "Letter to National Security Advisor Michael Waltz, dated January 29, 2025. Physical p. 1 H20 request, p. 2 diversion question and p. 3 signatures.",
+      "limit": "Use the January 30 publication event. Primary evidence of the request. The signatories’ account of model use remains a claim.",
+      "dates": {
+        "dated": "2025-01-29"
+      },
+      "url": "https://chinaselectcommittee.house.gov/sites/evo-subsites/selectcommitteeontheccp.house.gov/files/evo-media-document/1.29.25%20Letter%20to%20NSC%20on%20DeepSeek.pdf",
+      "retrieved": "2026-12-17T14:38:32.932862+00:00",
+      "httpModified": "Thu, 30 Jan 2025 15:19:32 GMT",
+      "bytes": 197120,
+      "sha256": "552aca5e232b7438d36cebb2cd6dd90a9a00eecb750c2bbeb1119a46cc49d21d",
+      "projection": "PDF",
+      "anchors": {
+        "1": "af97aa91bc18cf6af213a2499d197592c5bf290b465c2f740744853989417325",
+        "2": "ba47a345656aff52f59a06e4f4fe62016baf9c3eb2b39c13a65d5d400c6c74a0",
+        "3": "51beb30647340b4209bedc917a5f4f19d71bb9fd75256bbd5d39a68cea4c0613"
+      },
+      "cache": "hc8_9d0"
+    },
+    {
+      "id": "PR-COMM",
+      "issuer": "U.S.-China Economic and Security Review Commission",
+      "known": "2026-12-17",
+      "locator": "2024 Annual Report to Congress. Full text-layer scan. Physical pp. 69 and 193 supply controls for the NVIDIA search.",
+      "limit": "A negative search on the observed report. No inference about every hearing, briefing, image or witness.",
+      "dates": {
+        "issue": "2024"
+      },
+      "url": "https://www.uscc.gov/sites/default/files/2024-11/2024_Annual_Report_to_Congress.pdf",
+      "retrieved": "2026-12-17T14:31:51.310244+00:00",
+      "httpModified": "Mon, 18 Nov 2024 22:26:07 GMT",
+      "bytes": 10776483,
+      "sha256": "d3def4d28bb0eb3a49703de8a7e4cf45c2bbbf046579f3c66f40f827624d8c3b",
+      "projection": "PDF",
+      "anchors": {
+        "69": "26ba8e84dfe44f4d019099ec3d55bb5ca8019cf4ef73d4219c9eef7ee6244d2b",
+        "193": "1de416a35f9b88ff0323c3f3c43e5adeb189ef6b37952e872959106ea44e581c"
+      },
+      "cache": "uscc24"
+    }
+  ]
+}

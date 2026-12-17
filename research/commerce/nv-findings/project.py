@@ -16,6 +16,9 @@ def material():
                 if entry:
                     sources[name]={k:entry[k] for k in ("url","sha256")}
                     sources[name].update(url=urljoin(r["url"],entry["url"]),issuer=r["issuer"],known=r["known"])
+    for r in json.loads((HERE.parent/"precursor"/"sources.json").read_bytes())["sources"]:
+        if r["id"] in ("PR-ALLEN","PR-EPOCH"):
+            sources[r["id"]]={k:r[k] for k in ("url","sha256","issuer","known")}
     return sources
 
 
@@ -75,6 +78,18 @@ def project():
         "12 月 10 日的信函要求於 12 月 14 日前提供許可、例外、個別通知及部分最終用途查核文件。公開日就是所列期限。",
         "The date on a letter supplies no four-day public lead. The response and its adequacy remain unknown.",
         "信函日期沒有給公眾提前四天的資訊。無法得知答覆內容或其充分性。","senate-records","2026-12-10 to 2026-12-14")
+    add(11,"PR-ALLEN","CSIS","NVIDIA","published analyst discussion",
+        "Gregory C. Allen, December 2024 report, p. 12. H20 discussion and link to Epoch AI. PDF modification and versioned server stamp on December 12.",
+        "A CSIS analyst discussed a possible future prohibition on H20 exports to China while describing continued sales as permissible under the rules he reviewed.",
+        "戰略暨國際研究中心分析師討論日後可能禁止 H20 出口至中國，同時認為按他檢視的規定仍可銷售。",
+        "The analyst attributes a recommendation to another author. Treat this as a signal to test exposure. It supplies no official proposal, authority or evidence of a specific order.",
+        "分析師將建議歸於另一位作者。可據此檢視曝險，仍無法證明官方已提案、已有許可或存在特定訂單。","H20-Epoch-CSIS","2024-12-12")
+    add(12,"PR-EPOCH","Epoch AI","NVIDIA","publication date sensitivity",
+        "Ege Erdil, Gradient Updates, December 6, 2024. HTML paragraphs 23–24 and 28, counted from one. Revision history unknown.",
+        "The newsletter dated December 6, 2024 considers continued H20 exports and a chance of later restrictions. The author declines to predict confidently.",
+        "標示 2024 年 12 月 6 日的電子報同時討論 H20 可繼續出口及日後受限的可能性。作者明言難以確切預測。",
+        "Revision history is unknown. Use the displayed date only for sensitivity and admit this wording on the retrieval day. No clear call for a ban was located in these passages.",
+        "無法核實修訂歷程。頁面日期僅供敏感度分析，現有文字以查閱日納入。所引段落未見明確呼籲禁止出口。","H20-Epoch-CSIS","2024-12-06")
     return a
 
 

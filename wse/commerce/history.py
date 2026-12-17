@@ -113,7 +113,8 @@ def _windows(known):
     result=[]
     for a,b in (("CT-037","h20-notice"),("h20-notice","h20-duration"),
                 ("h20-notice","h20-estimate"),("h20-estimate","fy26-q1-charge"),
-                ("h200-license","h200-zero"),("h200-license","h200-partial")):
+                ("h200-license","h200-zero"),("h200-license","h200-partial"),
+                ("FD-011","h20-notice")):
         if a in known and b in known:
             result.append(dict(start=a,end=b,on=known[a],until=known[b],calendarDays=distance(a,b)))
     return result
@@ -176,7 +177,7 @@ def _review(actor, condition, known, direct, manifest):
                              sameDay=[r for r in revisions if r["known"]==revisions[-1]["known"]],
                              first=revisions[0]["known"] if revisions else None,
                              history=[r["record"] for r in revisions])
-    warnings = ["CT-037","fy25-base","h20-notice","h20-duration","h20-estimate","fy26-q1-charge",
+    warnings = ["FD-011","CT-037","fy25-base","h20-notice","h20-duration","h20-estimate","fy26-q1-charge",
                 "h20-application","h20-license","fy26-h1-net","h20-license-q3","h20-license-fy","h20-tension"]
     state=dict(actor=actor,priorities=priorities,noticeView=notices,publicRecordDigest=manifest,
                h20Milestones=[{"id":k,"known":info[k]} for k in warnings if k in info
@@ -201,7 +202,7 @@ def _snapshot(on, actor, condition, material):
     cards = desk.role(actor)
     milestones = [x for x in desk.STEPS if x[1] in known]
     highlights = dict.fromkeys([key for _,key,*_ in milestones if key in mapped]+
-                               [k for k in (*CONTROL,"CT-030","CT-031","CT-032","CR-022") if k in mapped])
+                               [k for k in (*CONTROL,"FD-012","CT-030","CT-031","CT-032","CR-022") if k in mapped])
     overlap = graph.reconcile(list(mapped.values()))
     context = [{**mapped[k],"overlap":overlap[k][0]} for k in highlights]
     calculations = filings.derive(list(public.values()))

@@ -171,6 +171,21 @@ class HistoricalTests(TestCase):
         self.assertNotIn("FD-010",self.read("2026-12-13")["ecosystem"]["ids"])
         self.assertIn("FD-010",self.read("2026-12-14")["ecosystem"]["ids"])
 
+    def test_analyst_revisions_do_not_make_a_policy_request(self):
+        self.assertNotIn("FD-011",self.read("2024-12-11")["ecosystem"]["ids"])
+        report=self.read("2024-12-12")
+        self.assertIn("FD-011",report["ecosystem"]["ids"])
+        self.assertNotIn("FD-011",report["controlRecords"])
+        self.assertNotIn("CT-037",report["ecosystem"]["ids"])
+        self.assertEqual([],report["evaluation"]["windows"])
+        self.assertEqual("FD-011",report["evaluation"]["priorities"]["exposure"]["latest"]["record"])
+        self.assertNotIn("FD-012",self.read("2026-12-16")["ecosystem"]["ids"])
+        g=graph.index("2026-12-17",rows=self.edges)
+        self.assertTrue(any({"FD-011","FD-012"}<=set(r) for r in g["overlapGroups"].values()))
+        for day,mode,elapsed in [("2025-04-09","A",118),("2025-04-15","B",124)]:
+            w=self.read(day,"exporter",mode)["evaluation"]["windows"]
+            self.assertEqual([elapsed],[r["calendarDays"] for r in w if r["start"]=="FD-011"])
+
     def test_fleet_language_editions_share_one_origin(self):
         v=self.read("2026-05-21")
         self.assertEqual(["CT-039"],v["fleetRecords"])

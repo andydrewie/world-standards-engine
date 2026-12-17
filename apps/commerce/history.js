@@ -12,7 +12,7 @@ const laneTitle=k=>({
  findings:tr("Additional public records","補充公開資料"),critique:tr("Counterevidence","反證")
 })[k];
 function dateBar(){
- const keyDates=["2025-01-30","2025-04-09","2025-04-15","2025-05-28","2026-12-17"];
+ const keyDates=["2024-12-12","2025-01-30","2025-04-09","2025-04-15","2025-05-28","2026-12-17"];
  const clock=tr("Source date · end of day","來源日期｜截至當日結束");
  const dateField=isLocal?
     `<label>${clock}<input type="date" id="day" data-select="day" min="${catalog.first}" max="${catalog.last}" value="${e(state.day)}"></label>`:
@@ -63,6 +63,7 @@ function profile(x){
  ${item.history.some(id=>!item.sameDay.some(c=>c.record===id))?expandable(tr("Earlier references","先前參考資料"),' <div class="chips">'+item.history.filter(id=>!item.sameDay.some(c=>c.record===id)).reverse().map(evidenceLink).join("")+'</div>'):""}</section>`).join("");
  const source=state.evidence?historicItem(x,state.evidence):"";
  const highlights=known.length?known.map(r=>`<p><b>${r.known}</b> · ${e(local(r.fact))}</p>`).join(""): "";
+ const analyst=v.windows.find(r=>r.start==="FD-011"&&r.end==="h20-notice");
  const last=v.windows.find(r=>r.start==="CT-037"&&r.end==="h20-notice");
  let title=tr("Public record and open questions","公開紀錄與待解問題");
  if(known.length)title=tr("Direct notice, ahead of publication","直接知悉指令，尚未公開");
@@ -73,7 +74,7 @@ function profile(x){
  ${btn("set",tr("Inspect the eight roles →","檢視八種角色 →"),"textlink","histTab!roles")}</div>
  <div class="notice">${e(local(x.limits))}</div>
  ${last?`<div class="paper flow"><div class="eyebrow">${tr("H20 · Interval","H20｜相隔時間")}</div><h2>${last.calendarDays} ${tr("days","天")}</h2><p>${tr("From the selected policy request to the first instruction visible to this desk. No saving or software advantage follows from the interval.","從選定政策請求到此角色可得知許可要求之日。這段期間無法證明節省金額或軟體優勢。")}</p>
- <p class="small">${last.on} → ${last.until}</p></div>`:""}
+ <p class="small">${last.on} → ${last.until}</p>${analyst?`<p>${tr("An analyst discussed the possibility earlier, on ","分析師更早曾討論這項可能性，日期為 ")}${analyst.on}${tr(". That spans ","，相隔 ")}${analyst.calendarDays}${tr(" days. A scenario carries no legal force."," 天。這項情境沒有法律效力。")}</p>`:""}</div>`:""}
  </aside>`;
  const stop=`<div class="dark flow"><div class="eyebrow">${state.day} · ${state.mode} · ${e(local(v.label))}</div>
  <h2>${title}</h2>${available}

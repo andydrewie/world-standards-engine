@@ -166,7 +166,7 @@ function home(){
     tr("A second record can uncover a mismatch or repeat the same mistake. Compare a capable desk and three levels of access.","第二份紀錄可能揭露不符，也可能重複同一錯誤。比較專業人員與三種存取條件。"),"trial",tr("Compare four conditions","比較四種條件")]];
  return `<div class="hero"><section>${kicker(tr("Semiconductors · Historical study","半導體｜歷史研究"))}
  <h1>${tr("What could NVIDIA have known in time?","輝達能提早知道什麼？")}</h1>
- <p class="read">${tr("The public record gave a reason to stress-test H20 orders 69 days before the reported licensing instruction. It cannot tell us which orders NVIDIA could cancel or how much it could have saved.","在輝達接獲許可要求前 69 天，公開資料已足以啟動 H20 訂單壓力測試。哪些訂單仍可取消、能省多少錢，仍須取得合約與內部紀錄。")}</p>
+ <p class="read">${tr("An analyst discussed H20 risk in December 2024. A House committee then raised it 69 days before NVIDIA received the licensing instruction. Which orders could still change, and at what cost? The public record leaves that open.","2024 年 12 月已有分析師討論 H20 風險。美國眾議院一個委員會隨後提出建議，69 天後輝達接獲許可要求。哪些訂單還能改、代價多少？公開紀錄仍無解答。")}</p>
  <div class="actions">${go(tr("Replay 9 April","回到 4 月 9 日"),"opening","btn")}${go(tr("Explore the companies","查看商務關係"),"companies")}${go(tr("Try a transaction","試做一筆交易"),"review")}</div></section>
  <aside class="dark"><div class="eyebrow">${tr("H20 · Three dates in 2025","H20｜2025 年三個關鍵日")}</div><ol class="dates">${moments.map(([date,title,copy])=>`<li><time>${date}</time><i class="dot"></i><div><b>${title}</b><span class="small">${copy}</span></div></li>`).join("")}</ol>
  <div class="caption">${tr("On 28 May, NVIDIA reported a US$4.538 billion charge. Avoidable loss remains unknown.","5 月 28 日，輝達披露 45.38 億美元費用。可避免的損失仍未知。")}</div></aside></div>

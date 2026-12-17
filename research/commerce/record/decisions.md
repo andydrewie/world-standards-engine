@@ -175,3 +175,18 @@ A desk may improve its own process, reuse a bilateral confirmation or decline an
 ## 31 · Keep three funding questions separate
 
 An order record may precede both a loan and a serial-number report. The document used at a borrowing, a subsequent correction about the borrowing date and the delivery of a new report require different clocks. [The exercise](borrowing.md) tests one selected path in a filed form under fictional assumptions. Accepting a cluster does not in itself confer ownership or meet a separate insurance condition. Preserve uncertainty about confidential clauses, actual rights and the form of the next borrowing. The constraint on an asserted purchase basis is not bank availability.
+## 32 · Verify the principal separately from a percentage
+
+[The narrower role review](principal.md) left an unexamined question. An additional professional opinion about an indirect purchaser can matter when the allocation and technical quantities stay the same. Require independently scoped determinations and preserve withheld, disputed and early opinions. The source of an interpretation matters. The engine cannot supply counsel by inferring from a percentage. See [52 frozen reviews](../principal-test/assessment.md) and the [legal examiner's earlier challenge](../legal-review/REVIEW.md).
+
+## 33 · A minimum can defeat an otherwise sensible smaller request
+
+Intersect the [cost test](borrowing.md), [remaining commitments, minimum, separate limits, signed request and continuing conditions](minimum.md). A favorable lower-level answer never supersedes another stop. In the first [supplemental filing test](../minimum-test/README.md) a contrary coverage finding could reverse a decision invisibly in both change lists. `request-changes/2` names the affected observations, screens, limits, reasons and route. Re-evaluate the files. Do not use a prior loan amount as proof of agreement for a new one.
+
+## 34 · Record an inquiry separately from performance
+
+Keep [public inspection](../legal-review/INSPECTION.md) and [intraday funding](../wire-test/README.md) separate from pre-existing public-day views. A dated release can invite review without changing the law, and an irreversible transfer can precede an apparently timely alert. [Separate prospective controls](clocks.md) commit to an as-of response including only what the observer could use. Report actual receipt, rights and action windows separately. Do not infer a lender's remedy from an internal warning.
+
+## 35 · Require one opening and a serial history
+
+A correct total for one packet does not protect a balance against two writers. [Precommitted experiment](concurrency.md). Test the existing export review against one shared sequence under an exclusive local writing transaction. Evaluate the entire accepted prefix before including a proposal. A digest does not prevent rollback without an independently controlled head. Keep intake, alternatives, internal queue, authority and operational action separate. No persistence of real business decisions.

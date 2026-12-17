@@ -5,7 +5,7 @@ defaultTargets = ["wse-eval", "Wse.Proofs", "Wse.CapProofs", "wse-treasury", "Ws
 [[lean_lib]]
 name = "Wse"
 srcDir = "engine"
-roots = ["Wse.Semantics", "Wse.Wire", "Wse.Targets", "Wse.Proofs", "Wse.StatutoryCap", "Wse.CapTargets", "Wse.CapProofs", "Wse.CapWire", "Wse.StrictJson", "Wse.ChangeTargets", "Wse.ChangeProofs", "Wse.BoardEvidence", "Wse.BoardTargets", "Wse.BoardProofs", "Wse.Treasury", "Wse.TreasuryTargets", "Wse.TreasuryProofs", "Wse.Commerce", "Wse.CommerceTargets"]
+roots = ["Wse.Semantics", "Wse.Wire", "Wse.Targets", "Wse.Proofs", "Wse.StatutoryCap", "Wse.CapTargets", "Wse.CapProofs", "Wse.CapWire", "Wse.StrictJson", "Wse.ChangeTargets", "Wse.ChangeProofs", "Wse.BoardEvidence", "Wse.BoardTargets", "Wse.BoardProofs", "Wse.Treasury", "Wse.TreasuryTargets", "Wse.TreasuryProofs", "Wse.Commerce", "Wse.CommerceTargets", "Wse.CommerceProofs"]
 
 [[lean_exe]]
 name = "wse-eval"

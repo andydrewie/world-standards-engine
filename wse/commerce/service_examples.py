@@ -15,6 +15,7 @@ CASES = {
     "withheld": ("No access to the independent opinion","未獲准查閱獨立意見"),
     "premature": ("The period had not ended","出具時觀察期尚未結束"),
     "other-slice": ("The agreement names another slice","合約另指定其他容量"),
+    "interested": ("The customer reviews its own right","客戶自行覆核使用權"),
     "separate": ("Evidence fits, the principal does not","佐證齊全，委託關係待處理"),
     "holder": ("The processor also appears in the ownership file","加工廠也出現在持股資料"),
 }
@@ -54,6 +55,8 @@ def example(name):
                 access="private" if name=="withheld" else "review")
         if name=="amendment":
             add("amended","rights","operator","2026-12-04","2026-12-07",value="exception")
+    if name=="interested":
+        rows[-1]["issuer"]=m["user"]
     if name!="activity":
         add("delivery","service","operator")
         add("assurance","service","reviewer",value="exception" if name=="off-contract" else "confirmed")

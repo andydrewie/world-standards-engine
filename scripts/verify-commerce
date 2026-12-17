@@ -110,6 +110,8 @@ def schedule(opts,out):
     local("controls","principal-test","verify.py --live .",root=True)
     local("controls","role-join","verify.py --check",root=True)
     local("controls","rights-test")
+    add("controls","service-current",["py","research/commerce/rights-test/score.py","--root",".",
+        "--check","research/commerce/rights-test/first.json","--save",out/"service-current.xz"])
     local("controls","opinion-audit","check.py")
     add("controls","operational-roles",["py","research/commerce/opinion-audit/replay.py",
         "--project",".","--output",out/"roles"])

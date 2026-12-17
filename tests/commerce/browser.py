@@ -359,7 +359,7 @@ class Run:
             if choice=="purchase":
                 expect(record["handoff"]=="hold-proposal" and record["roleHandoff"]=="human-review","additional principal")
         self.pick("fileType","service")
-        for choice in ("idle-right","activity","use-only","permitted","gap","amendment","holder","echo"):
+        for choice in ("idle-right","activity","use-only","permitted","gap","amendment","holder","echo","interested"):
             self.action("#service",choice)
             self.measure("service-"+choice)
             self.save(0,"service-example",choice)
@@ -367,6 +367,8 @@ class Run:
             if choice=="idle-right":
                 expect(r["handoff"]=="hold-proposal" and r["topics"]["service"]["state"]=="supported",
                        "right not equivalent to service")
+            if choice=="interested":
+                expect(r["handoff"]=="seek-evidence" and len(r["topics"]["rights"]["checkInterestDays"])==8, "reviewer independence")
             expect(self.pg.locator(".cell-day").count()==16, "calendar coverage")
         self.pick("fileType","review")
         self.tab("finance")

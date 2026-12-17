@@ -76,7 +76,21 @@ def _alignment(m, p):
     return [k for k,v in tests.items() if not v]
 
 
-def _present(row, m, scope, action):
+def _participants(m, p):
+    """Conservative conflict screen using only the known party file.
+
+    A shared reported group prompts review. Neither independence nor control
+    can be established from these tokens.
+    """
+    file = p["roles"]
+    base = file["merchant"]
+    interests = set(base["proposal"]["roles"].values()) | {m["operator"], m["user"]}
+    interests.update(f["party"] for f in file["fields"] if f["known"] <= base["asOf"])
+    groups = {v["group"] for v in base["entities"] if v["id"] in interests and v["group"]}
+    return interests | groups | {v["id"] for v in base["entities"] if v["group"] in groups}
+
+
+def _present(row, m, scope, action, participants):
     """Return a reason. Lapsed favorable reliance cannot erase a known exception."""
     if row["binding"] != scope:
         return "different-scope"
@@ -94,6 +108,8 @@ def _present(row, m, scope, action):
         return "exception"
     if row["expires"] < action:
         return "expired"
+    if row["role"] == "reviewer" and participants.intersection([row["issuer"], *row["roots"]]):
+        return "check-interest"
     return "current"
 
 
@@ -126,7 +142,20 @@ def _topic(key, days, visible):
     state = ("conflict" if any(e["contradicted"] for e in exceptions) else
              "block" if exceptions else "open" if missing else "supported")
     title,zh,owner = TOPICS[key]
+    concerns = sorted({d for r in records if r["admission"]=="check-interest"
+                       for d in missing if r["from"] <= d <= r["through"]})
+    subject = {"rights":"the complete grant history, including any unused rights",
+               "service":"any provision to others, including service without an assigned right"}[key]
+    request = []
+    if exceptions:
+        request.append("Resolve the stated exceptions for their full intervals with the responsible reviewer.")
+    if concerns:
+        request.append("Check conflicts and obtain a source outside the participants and their declared groups.")
+    if missing:
+        request.append("Obtain an operator statement and independent limited confirmation covering "
+                       + subject + " for the listed gaps. Do not request raw logs.")
     return dict(id=key,en=title,zh=zh,state=state,owner=owner,supportingPairs=paired,
+                nextRequests=request,checkInterestDays=concerns,
                 missingDays=missing,sharedOriginDays=common,exceptions=exceptions)
 
 
@@ -140,12 +169,13 @@ def review(packet):
     target = binding(m, p)
     visible = []
     if not gaps:
+        participants = _participants(m,p)
         for row in sorted(packet["attestations"], key=lambda r:r["id"]):
             # Restricted assertions and future reports leave no count, name,
             # full-file digest or implicit warning in this recipient's view.
             if row["access"] != "review" or row["known"] > base["asOf"]:
                 continue
-            visible.append(dict(row,admission=_present(row,m,target,base["actionDate"])))
+            visible.append(dict(row,admission=_present(row,m,target,base["actionDate"],participants)))
     topics = {k:_topic(k, days, visible) for k in TOPICS}
     checks = [dict(state={"hold-proposal":"block", "seek-evidence":"open",
                           "reassess":"open", "human-review":"supported"}[prior["handoff"]]),
@@ -155,7 +185,7 @@ def review(packet):
          "unexpected operating permissions")
     order = base["proposal"]
     result = dict(
-        version="service-review/1",policy="prior-pool/1",asOf=base["asOf"],
+        version="service-review/1.1",policy="prior-pool/1.1",asOf=base["asOf"],
         actionDate=base["actionDate"],order=order["order"],revision=order["revision"],
         currency=order["currency"],orderFaceMinor=order["amountMinor"],lossEstimateMinor=None,
         prior=prior,mandate=m,aligned=not gaps,alignmentIssues=gaps,topics=topics,records=visible,
@@ -165,6 +195,7 @@ def review(packet):
         disclosure=dict(audience="internal-review",default="withhold"),
         limits=["A separate institutional condition on a repeat order, not a determination under export law.",
                 "Attestors, contract scope, timing, consent and source completeness must be verified separately.",
+                "Screening named participants and groups cannot establish freedom from conflicts. Verify independence separately.",
                 "This snapshot cannot restore a withheld objection or settle an earlier dispute. Reconcile the retained history.",
                 "Only disclosed roots are compared. A device signal cannot identify the beneficiary or establish an unused right."],
         reproducibility=dict(binding=target,ruleSha256=sha256(GUIDE.read_bytes()).hexdigest(),

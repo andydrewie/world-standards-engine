@@ -26,6 +26,10 @@ function coverageRow(t){
   ${issue}
   ${!flag&&t.missingDays.length?paragraph(t.sharedOriginDays.length?tr("An apparent second record repeats the source. Ask for independent evidence.",
    "第二份紀錄有相同來源，請另取獨立佐證。"):tr("Request a scoped confirmation for the missing days.","請就缺漏日期另取限定範圍的確認。")):""}
+  ${t.checkInterestDays.length?paragraph(tr("A named participant or group is linked to the reviewer or source. Check the relationship and seek other evidence.",
+    "覆核人或資料來源涉及已知參與方或同集團成員，請先核對關係並另取佐證。")):""}
+  ${t.missingDays.length?paragraph(t.id==="rights"?tr("Ask the contract owner to cover every grant, even when unused.","請契約負責人確認全部授權，包含未使用的權利。"):
+    tr("Ask for limited confirmation of any outside service. Leave out raw logs.","請向服務查核人員確認是否曾對外服務，無須索取原始紀錄。")):""}
   ${sources.length?expandable(tr("Daily references","逐日佐證編號"),dl(sources),mark(sources.length),false):""}</section>`;
 }
 
@@ -37,7 +41,7 @@ async function serviceReview(){
        "虛構契約在共用機房中為一位客戶預留部分容量。追加出貨前，先查這份既有容量所涉及的兩項承諾。"));
  const pick=`<div class="picker">${select("service",tr("Review file","審查資料"),options(catalog.services))}
    ${shortcuts("service",[["activity",tr("Activity alone","只有活動紀錄")],["use-only",tr("Use verified","已核實使用情形")],
-    ["idle-right",tr("Unused right","閒置權利")],["gap",tr("One missing day","缺一天")],["permitted",tr("Both verified","兩項均有佐證")]])}</div>`;
+    ["idle-right",tr("Unused right","閒置權利")],["gap",tr("One missing day","缺一天")],["interested",tr("Self-review","自行覆核")],["permitted",tr("Both verified","兩項均有佐證")]])}</div>`;
  const packet=saved?.packet??await api("service-example",{name});
  const form=isLocal?`<details id="service-edit"><summary>${tr("Change the fictional records","修改虛構紀錄")}</summary>
    <div class="inside"><form id="service-form" class="flow">
@@ -53,12 +57,14 @@ async function serviceReview(){
  const R=x.topics.rights,S=x.topics.service;
  const adverse=t=>["block","conflict"].includes(t.state);
  const why=!x.aligned?tr("Confirm the pool, customer and complete reporting period against the order.","先核對預留容量、客戶及完整服務期間是否與提案相符。"):
-    adverse(R)&&S.state==="supported"?tr("An exception challenges exclusive rights even though service to others was ruled out. Resolve the contract issue first.",
+    adverse(R)&&S.state==="supported"?tr("An exception challenges exclusive rights. The two service records support a different promise. Resolve the contract issue first.",
     "雖有佐證顯示未對外服務，專屬使用權卻有異議。須先處理契約問題。"):
     adverse(S)||adverse(R)?tr("A contrary statement requires review. Check each period with the contract owner.",
     "有反面紀錄，須由契約負責人逐段核對。"):
     x.prior.handoff!=="human-review"?tr("The underlying order still requires attention. Service evidence cannot resolve a separate objection.",
     "原訂單仍有未決事項，服務佐證無法排除其他異議。"):
+    R.checkInterestDays.length||S.checkInterestDays.length?tr("Check for a conflict of interest before relying on this confirmation.",
+    "採信前須先排除利益衝突。"):
     R.state==="open"&&S.state==="supported"?tr("Evidence of use cannot exclude an unused right. Ask the contract owner about earlier grants.",
     "知道使用情形，仍無法排除閒置權利。請契約負責人查核先前授權。"):
     x.open.length?tr("Check the gaps in the earlier period. A device report cannot establish either promise.",
@@ -77,7 +83,7 @@ async function serviceReview(){
    <section class="paper flow"><h3>${tr("Scope of the promise","承諾範圍")}</h3>
    ${dl([[tr("Share","預留容量"),m.pool],[tr("Site","機房"),m.site],[tr("Customer","客戶"),m.user],
     [tr("Starts","起日"),m.start],[tr("Ends","迄日"),m.end],[tr("Order alone","原訂單審查"),status(x.prior.handoff)]])}
-   ${paragraph(tr("This test concerns an earlier service period. It says nothing about where the new goods are.",
-    "此項檢查只涉及先前服務期間，無法推論新貨物在哪裡。"))}</section>
+   ${paragraph(tr("The review covers an earlier period. Verify reviewer independence and completeness separately.",
+    "本次僅核對先前的服務期間。覆核人是否獨立、資料是否完整仍須另查。"))}</section>
    ${note(advisory(),true)}${go(tr("Compare the principal review","比較委託關係查核"),"principal")}</aside></div>`;
 }

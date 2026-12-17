@@ -10,11 +10,11 @@ from copy import deepcopy
 
 from . import (allocations, desk, engine, ecosystem, epcis, facility, facility_examples, history, intake,
                library, history_review, notice, parties, requirements, role_examples, scenarios, schema,
-               listings, valuation, draw, draw_examples)
+               listings, valuation, draw, draw_examples, principal, principal_examples)
 from .wire import decode, need, exact, token
 
 SCHEMAS = {"request": schema.REQUEST, "result": schema.RESULT, "change": schema.CHANGE}
-CHOICES = {"draws": draw_examples.CASES, "joint": facility_examples.CASES, "notice": notice.CASES, "roles": role_examples.CASES}
+CHOICES = {"principals": principal_examples.CASES, "draws": draw_examples.CASES, "joint": facility_examples.CASES, "notice": notice.CASES, "roles": role_examples.CASES}
 ENCODING = "commerce-workbench/1"
 LEASE_WINDOWS = ("2026-05-05","2026-05-06","2026-07-28","2026-11-05")
 LEASE_DATES = ("2029-10-30","2029-10-31","2029-11-01","unknown")
@@ -104,6 +104,7 @@ def run(op, **params):
     """Return plain JSON. Never silently repair a malformed supplied packet."""
     fields = {
         "list":"", "schema":"kind", "registry":"", "example":"name", "demo":"name", "pair":"name",
+        "principal":"name", "principal-example":"name", "principal-review":"packet",
         "draw":"name", "draw-example":"name", "draw-review":"packet",
         "values-example":"name", "values-register":"name", "values":"name", "value-review":"packet register",
         "mentions":"date party",
@@ -138,6 +139,11 @@ def run(op, **params):
         return SCHEMAS[v["kind"]]
     if op == "registry":
         return requirements.registry()
+    if op=="principal-review":
+        return principal.review(decode(v["packet"]))
+    if op in ("principal","principal-example"):
+        sample=principal_examples.example(v["name"])
+        return sample if op=="principal-example" else principal.review(sample)
     if op=="draw-review":
         return draw.review(decode(v["packet"]))
     if op in ("draw", "draw-example"):

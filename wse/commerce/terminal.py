@@ -30,7 +30,7 @@ def brief(op, value, language="en"):
 
     x = value
     if op == "list":
-        for group, cmd in (("cases","demo"),("balances","batch"),("draws","draw"),("valuations","values"),("sequences","sequence"),("roles","roles"),("joint","joint"),("scenes","trial"),("notice","notice")):
+        for group, cmd in (("cases","demo"),("balances","batch"),("principals","principal"),("draws","draw"),("valuations","values"),("sequences","sequence"),("roles","roles"),("joint","joint"),("scenes","trial"),("notice","notice")):
             for row in value[group]:
                 yield line(f"{cmd} {row['id']}",local(row))
         return
@@ -195,6 +195,17 @@ def brief(op, value, language="en"):
         for k,option in x["options"].items():
             r=option["report"]
             yield line(k, route(r["handoff"])+"  ·  "+ids(r["blocking"]+r["open"]))
+    elif op in ("principal","principal-review"):
+        yield x["asOf"]+"  ·  "+route(x["handoff"])
+        yield line(tr("Role check","身分覆核"),route(x["roleHandoff"]))
+        yield line(tr("Aggregate TPP","彙總 TPP"),x["aggregateTPP"])
+        pct=x["allocation"]["shareBps"]
+        yield line(tr("Center share","機房算力占比"),f"{pct//100}.{pct%100:02d}%" if pct is not None else "—")
+        for c in x["checks"]:
+            label={"conflict":"意見衝突","block":"須暫停","open":"待釐清","supported":"有佐證"}[c["state"]]
+            yield line(local(c),tr(c["state"],label))
+        yield tr("Counsel supplies the assessment. Neither figure alone settles the question.",
+                 "須由出口法務判定，兩項數值均無法單獨決定結果。")
     elif op in ("draw", "draw-review"):
         yield tr("Illustrative loan · selected checks only","虛構貸款 · 僅覆核指定條件")
         yield line(tr("Request","擬借金額"),dollars(x["terms"]["amountMinor"]))

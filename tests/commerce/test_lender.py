@@ -17,6 +17,16 @@ class ContractTests(unittest.TestCase):
         request = dict(op=operation+"-review",args=dict(packet=wire.canonical(packet).decode()))
         self.assertEqual(result, wire.decode(server.request(wire.canonical(request))))
 
+    def test_confirmed_nonacceptance_and_absent_record_have_different_frontiers(self):
+        for name, upper, possible in [("partial", 90_000_000, False), ("unconfirmed", 144_000_000, True)]:
+            with self.subTest(name):
+                view = borrowing.review(borrowing_examples.example(name))["original"]
+                self.assertEqual((view["handoff"], view["blocking"]), (HOLD, ["minimum"]))
+                self.assertEqual(view["supportedUpperMinor"], 90_000_000)
+                self.assertEqual(view["possibleUpperMinor"], upper)
+                self.assertIs(view["ordinaryPossible"], possible)
+                self.assertIs(view["ordinarySupported"], False)
+
     def test_request_versions(self):
         for name in borrowing_examples.CASES:
             with self.subTest(name):

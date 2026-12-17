@@ -6,7 +6,7 @@ async function drawPage(){
    tr("Compare the minimum request with the amount supported by the equipment. Then check who could agree to a smaller loan.",
       "先比較最低申請額與採購設備所支持的金額，再查誰有權同意較小的申請。"));
  const pick=`<div class="picker">${select("draw",tr("Try another file","選擇案例"),options(catalog.borrowings))}
- ${shortcuts("draw",[["partial",tr("Partial acceptance","部分驗收")],["consent",tr("With consent","另有同意")],["remainder",tr("Full remainder","剩餘全額")],
+ ${shortcuts("draw",[["partial",tr("One unaccepted","一組未驗收")],["unconfirmed",tr("Status unknown","驗收待查")],["consent",tr("With consent","另有同意")],["remainder",tr("Full remainder","剩餘全額")],
  ["missing",tr("Missing report","缺少報告")],["confirmed",tr("Learned later","事後得知")]])}</div>`;
  const packet=saved?.packet??await api("borrowing-example",{name});
  const form=isLocal?`<details id="draw-edit"><summary>${tr("Change the fictional loan file","修改虛構貸款資料")}</summary>

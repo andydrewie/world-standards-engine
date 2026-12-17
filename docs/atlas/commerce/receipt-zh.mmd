@@ -1,0 +1,25 @@
+flowchart TB
+    accTitle: 提早三天，能改變什麼？
+    %% title: 提早三天，<br/>能改變什麼？
+    accDescr: 在 2025 年 6 月的虛構訂單中，授權網路使出口商 4 日發現收貨人紀錄不符，雙方直接交換則是 7 日。兩種方式都趕得上 8 日的改約請求期限，內部文件 9 日才到。資料相同時，檢核表與 WSE 建議一致。
+    %% topic: 虛構訂單 · 2025 年 6 月
+    %% label: 首次建議暫緩的日期
+    %% days: 6 月
+    %% public: 僅有公開資訊
+    %% clash: 兩份收貨紀錄不符
+    network["D<br/>授權網路<br/>6 月 4 日<br/>還有 4 天"]
+    shared["C<br/>雙方交換<br/>6 月 7 日<br/>還有 1 天"]
+    deadline["6 月 8 日<br/>請求改約的最後一天"]
+    local["A<br/>內部文件<br/>6 月 9 日<br/>晚了 1 天"]
+    outside["B<br/>未發現矛盾"]
+    tie["資料相同時<br/>檢核表與 WSE 建議一致。"]
+    action["C 與 D 都能及時提出請求。<br/>能否改約，<br/>仍須取得對方同意。"]
+    network & shared --> deadline
+    deadline -->|超過期限| local
+    outside --- tie
+    network & shared & local --- tie
+    deadline --> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class deadline ink
+    classDef risk fill:#ffead4,color:#792e11,stroke:#923f1c
+    class local risk

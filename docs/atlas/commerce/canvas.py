@@ -91,7 +91,9 @@ class Canvas(Graph):
                   "none", 0, INK)
         action = self.nodes["action"]
         status = TAGS[self.plate.status][self.lang]
-        example = "模擬案例" if self.lang else "Fictional case"
+        example = {"historical": ("Public record", "公開紀錄"),
+                   "technical": ("Issuer sources", "公司資料")}.get(
+                       self.plate.status, ("Fictional case", "模擬案例"))[self.lang]
         if self.small:
             self.text(18, y+32, action[0], 18, GOLD, True)
             self.lines(18, y+57, action[1:], 18, 25, WHITE)

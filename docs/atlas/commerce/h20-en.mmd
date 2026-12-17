@@ -1,0 +1,23 @@
+flowchart TB
+    accTitle: When could H20 risk be tested?
+    %% title: When could H20<br/>risk be tested?
+    accDescr: In 2025, a public request for H20 controls preceded NVIDIA’s reported licensing notice by 69 days. On 15 April NVIDIA estimated up to about $5.5 billion of charges. On 28 May it reported a $4,538 million Q1 charge. Any savings from earlier review remain unknown.
+    %% topic: NVIDIA H20 · 2025
+    %% lag: 6 days
+    %% question: Could supply be redirected?
+    prompt["30 Jan<br/>Public call to consider<br/>H20 controls."]
+    window["69<br/>days to test<br/>exposure"]
+    notice["9 Apr<br/>U.S. tells NVIDIA some<br/>H20 exports need a license."]
+    filing["15 Apr<br/>Public estimate<br/>Up to about<br/>$5.5bn"]
+    charge["28 May<br/>FY2026 Q1<br/>Reported charge<br/>$4,538m"]
+    action["Check commitments early.<br/>Savings from earlier review<br/>remain unknown."]
+    prompt --> window
+    window --> notice
+    notice -->|6 days| filing
+    filing --> charge
+    prompt -.-> action
+    charge --- action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class window ink
+    classDef risk fill:#ffead4,color:#792e11,stroke:#923f1c
+    class notice risk

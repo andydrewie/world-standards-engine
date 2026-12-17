@@ -146,5 +146,56 @@
       "title": "這條產線能生產全部 800 件嗎？",
       "summary": "針對同一筆 12 月 15 日的決策，依 13 日資料最多只能有 799 件合格品。14 日更正電表紀錄後，上限提高到 800 件。保留兩次判定，另查實際產量。"
     }
+  },
+  {
+    "id": "h20",
+    "status": "historical",
+    "basis": [
+      "research/commerce/nv-controls/ecosystem.json",
+      "research/commerce/nvidia/timeline.json",
+      "research/commerce/nvidia/README.md"
+    ],
+    "en": {
+      "title": "When could H20 risk be tested?",
+      "summary": "In 2025, a public request for H20 controls preceded NVIDIA’s reported licensing notice by 69 days. On 15 April NVIDIA estimated up to about $5.5 billion of charges. On 28 May it reported a $4,538 million Q1 charge. Any savings from earlier review remain unknown."
+    },
+    "zh": {
+      "title": "何時能檢視 H20 曝險？",
+      "summary": "2025 年，美國眾議員公開建議管制 H20。據 NVIDIA 後來申報，公司在 69 天後收到許可要求。4 月 15 日預估費用最高約 55 億美元，5 月 28 日公布首季費用 45.38 億美元。提前審查能省下多少仍未知。"
+    }
+  },
+  {
+    "id": "compute",
+    "status": "technical",
+    "basis": [
+      "research/commerce/nv-controls/ecosystem.json",
+      "research/commerce/nv-environment/SOURCES.md",
+      "research/commerce/experiments/README.md"
+    ],
+    "en": {
+      "title": "Who benefits from this GPU?",
+      "summary": "Check the device and site, then the contracts, then user access and the project beneficiary. NVIDIA’s August 2026 article lists three GPU families for Fleet Intelligence and two for its attestation feature. Device evidence alone cannot identify the beneficiary."
+    },
+    "zh": {
+      "title": "誰從這顆 GPU 的運算中受益？",
+      "summary": "分開查設備及場址、合約權利、使用者與專案受益人。NVIDIA 在 2026 年 8 月修訂的文章列出三個支援 Fleet Intelligence 的 GPU 系列，其中兩個列有機群驗證。僅憑設備紀錄無法確認受益人。"
+    }
+  },
+  {
+    "id": "receipt",
+    "status": "experimental",
+    "basis": [
+      "research/commerce/experiments/README.md",
+      "research/commerce/experiments/observations.json",
+      "wse/commerce/scenarios.py"
+    ],
+    "en": {
+      "title": "What did three extra days buy?",
+      "summary": "In a fictional June 2025 order, the network reveals a recipient conflict on 4 June and bilateral access on 7 June. Both precede the 8 June deadline to request an amendment. The local file arrives on 9 June. The worksheet and WSE agree on identical inputs."
+    },
+    "zh": {
+      "title": "提早三天，能改變什麼？",
+      "summary": "在 2025 年 6 月的虛構訂單中，授權網路使出口商 4 日發現收貨人紀錄不符，雙方直接交換則是 7 日。兩種方式都趕得上 8 日的改約請求期限，內部文件 9 日才到。資料相同時，檢核表與 WSE 建議一致。"
+    }
   }
 ]

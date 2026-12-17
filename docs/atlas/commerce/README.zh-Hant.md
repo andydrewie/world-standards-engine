@@ -4,10 +4,11 @@
 
 **什麼情況下該暫緩？** 先認清訂單上的各方，再分開追查貨物、債權與佐證。試著改變一項條件，看看哪些判定需要重審。
 
-案例均屬虛構。有些提案沿用同一批號或發票，方便比較不同情境。出口範例引用特定日期的美國法規版本。圖解不授予出貨、付款或揭露資料的權限。
+交易案例均屬虛構。有些提案沿用同一批號或發票，方便比較不同情境。出口範例引用特定日期的美國法規版本。圖解不授予出貨、付款或揭露資料的權限。
 
 * **已實作** 表示可在本機根據指定輸入執行檢查，仍須由權責人員決定。[決策架構](../README.zh-Hant.md#architecture)
 * **實驗模型** 透過假設案例，檢驗在特定前提下能推論到什麼程度。實務成效仍待評估。
+* **歷史紀錄** 與 **技術資料** 引用公開來源，並說明哪些問題仍待釐清。
 * **研究假設** 包含從[四個面向](../README.zh-Hant.md#philosophy)持續學習，以及保留[機構記憶](../README.zh-Hant.md#memory)。原有圖解說明了這些目標。
 
 ## 選擇要審查的問題
@@ -17,6 +18,8 @@
 **規則與佐證** · [11 月 19 日適用哪些規定？](#regulation) · [第二份紀錄能補強佐證嗎？](#evidence) · [哪條路線的排放量是 220 公斤 CO₂e？](#carbon)
 
 **揭露、資金與更正** · [兩個回答就能推算出存量嗎？](#disclosure) · [能預付 4 萬美元嗎？](#exposure) · [這條產線能生產全部 800 件嗎？](#reconsider)
+
+**NVIDIA 與獨立的時序實驗** · [何時能檢視 H20 曝險？](#h20) · [誰從這顆 GPU 的運算中受益？](#compute) · [提早三天，能改變什麼？](#receipt)
 
 <a name="roles"></a>
 
@@ -170,3 +173,54 @@
 [Mermaid](reconsider-zh.mmd) · [手機版 SVG](reconsider-zh-small.svg) · [寬版 SVG](reconsider-zh.svg)
 
 **依據** · [operations.py](../../../wse/commerce/operations.py) · [README.md](../../../research/commerce/operations/README.md)
+
+<a name="h20"></a>
+
+## 10 · 何時能檢視 H20 曝險？
+
+**歷史紀錄** · 2025 年，美國眾議員公開建議管制 H20。據 NVIDIA 後來申報，公司在 69 天後收到許可要求。4 月 15 日預估費用最高約 55 億美元，5 月 28 日公布首季費用 45.38 億美元。提前審查能省下多少仍未知。
+
+<picture>
+  <source media="(max-width: 760px)" srcset="h20-zh-small.svg">
+  <img width="100%" src="h20-zh.svg" alt="2025 年，美國眾議員公開建議管制 H20。據 NVIDIA 後來申報，公司在 69 天後收到許可要求。4 月 15 日預估費用最高約 55 億美元，5 月 28 日公布首季費用 45.38 億美元。提前審查能省下多少仍未知。">
+</picture>
+
+美國眾議院一個委員會於 1 月 30 日公布兩位委員會領袖的信函，建議國家安全顧問考慮管制 H20（CT-037）。這項請求沒有改變法規。據 4 月 15 日申報，NVIDIA 於 9 日收到許可要求，14 日獲告知期限未定（B25）。許可要求涉及指定品項和目的地，也須查總部及最終母公司所在地。首季財務調節表列出後來認列的費用（C126）。69 天是事件間隔。合約期限、可行替代方案與提前審查的效益仍未知。
+
+[Mermaid](h20-zh.mmd) · [手機版 SVG](h20-zh-small.svg) · [寬版 SVG](h20-zh.svg)
+
+**依據** · [管制證據時序](../../../research/commerce/nv-controls/ecosystem.json) · [金額與日期](../../../research/commerce/nvidia/timeline.json) · [財務紀錄](../../../research/commerce/nvidia/zh-Hant.md)
+
+<a name="compute"></a>
+
+## 11 · 誰從這顆 GPU 的運算中受益？
+
+**技術資料** · 分開查設備及場址、合約權利、使用者與專案受益人。NVIDIA 在 2026 年 8 月修訂的文章列出三個支援 Fleet Intelligence 的 GPU 系列，其中兩個列有機群驗證。僅憑設備紀錄無法確認受益人。
+
+<picture>
+  <source media="(max-width: 760px)" srcset="compute-zh-small.svg">
+  <img width="100%" src="compute-zh.svg" alt="分開查設備及場址、合約權利、使用者與專案受益人。NVIDIA 在 2026 年 8 月修訂的文章列出三個支援 Fleet Intelligence 的 GPU 系列，其中兩個列有機群驗證。僅憑設備紀錄無法確認受益人。">
+</picture>
+
+表格依據 NVIDIA 於 8 月 14 日修訂的文章（CT-015）。文中未列的功能，不能推論其他服務或日後版本也沒有。簽章清冊可供驗證報告來源及完整性。設備保管、租戶權限、允許用途與經濟受益人仍須分開核實。在虛構的租戶測試中，序號雖然相符，使用者紀錄卻有出入。這項測試未模擬 NVIDIA 的服務。
+
+[Mermaid](compute-zh.mmd) · [手機版 SVG](compute-zh-small.svg) · [寬版 SVG](compute-zh.svg)
+
+**依據** · [管制證據時序](../../../research/commerce/nv-controls/ecosystem.json) · [技術來源](../../../research/commerce/nv-environment/SOURCES.md) · [實驗設計與結果](../../../research/commerce/experiments/zh-Hant.md)
+
+<a name="receipt"></a>
+
+## 12 · 提早三天，能改變什麼？
+
+**實驗模型** · 在 2025 年 6 月的虛構訂單中，授權網路使出口商 4 日發現收貨人紀錄不符，雙方直接交換則是 7 日。兩種方式都趕得上 8 日的改約請求期限，內部文件 9 日才到。資料相同時，檢核表與 WSE 建議一致。
+
+<picture>
+  <source media="(max-width: 760px)" srcset="receipt-zh-small.svg">
+  <img width="100%" src="receipt-zh.svg" alt="在 2025 年 6 月的虛構訂單中，授權網路使出口商 4 日發現收貨人紀錄不符，雙方直接交換則是 7 日。兩種方式都趕得上 8 日的改約請求期限，內部文件 9 日才到。資料相同時，檢核表與 WSE 建議一致。">
+</picture>
+
+在收貨測試中，出口商透過三種非公開管道取得同一份爭議紀錄，能使用紀錄的日期不同。若內部文件也在 6 月 4 日送達，時間優勢就消失。整套實驗以同一套權限條件篩選證據，檢核表與 WSE 在 4,152 個對照視角的建議全數一致。提出建議不會改變合約。
+
+[Mermaid](receipt-zh.mmd) · [手機版 SVG](receipt-zh-small.svg) · [寬版 SVG](receipt-zh.svg)
+
+**依據** · [實驗設計與結果](../../../research/commerce/experiments/zh-Hant.md) · [逐日判定](../../../research/commerce/experiments/observations.json) · [scenarios.py](../../../wse/commerce/scenarios.py)

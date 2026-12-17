@@ -1,0 +1,23 @@
+flowchart TB
+    accTitle: 何時能檢視 H20 曝險？
+    %% title: 何時能檢視<br/> H20 曝險？
+    accDescr: 2025 年，美國眾議員公開建議管制 H20。據 NVIDIA 後來申報，公司在 69 天後收到許可要求。4 月 15 日預估費用最高約 55 億美元，5 月 28 日公布首季費用 45.38 億美元。提前審查能省下多少仍未知。
+    %% topic: NVIDIA H20 · 2025 年
+    %% lag: 6 天
+    %% question: 能改向其他買方供貨嗎？
+    prompt["1 月 30 日<br/>眾議員公開建議<br/>管制 H20。"]
+    window["69<br/>天可供<br/>檢視曝險"]
+    notice["4 月 9 日<br/>美方通知 NVIDIA，<br/>部分 H20 出口須取得許可。"]
+    filing["4 月 15 日<br/>公開預估費用<br/>最高約<br/>55 億美元"]
+    charge["5 月 28 日<br/>2026 財年第一季<br/>公布費用<br/>45.38 億美元"]
+    action["及早查明採購承諾。<br/>提前審查能省下多少，<br/>仍無法確定。"]
+    prompt --> window
+    window --> notice
+    notice -->|6 天| filing
+    filing --> charge
+    prompt -.-> action
+    charge --- action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class window ink
+    classDef risk fill:#ffead4,color:#792e11,stroke:#923f1c
+    class notice risk

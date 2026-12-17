@@ -4,10 +4,11 @@
 
 **What would make you pause?** Start with the people named on the order. Follow the goods, the financial claims and the evidence separately. Then change one fact and see which conclusion needs another look.
 
-The cases are fictional. Some reuse a lot or invoice to compare separate proposals. The dates in the export example refer to specific editions of real U.S. rules. No drawing grants permission to ship, pay or share data.
+The transaction cases are fictional. Some reuse a lot or invoice to compare separate proposals. The dates in the export example refer to specific editions of real U.S. rules. No drawing grants permission to ship, pay or share data.
 
 * **Implemented** means a local check runs on specified inputs. An authorized person still decides. [Decision architecture](../README.md#architecture)
 * **Experimental** means a constructed test probes what can be inferred under explicit assumptions. Its usefulness in practice remains unmeasured.
+* **Historical** and **Technical** drawings cite public records and identify questions those records leave open.
 * **Research hypotheses** include learning across [four dimensions](../README.md#philosophy) and preserving [institutional memory](../README.md#memory). These earlier drawings explain the aims.
 
 ## Choose a decision
@@ -17,6 +18,8 @@ The cases are fictional. Some reuse a lot or invoice to compare separate proposa
 **Rules and evidence** · [Which rules apply on 19 Nov?](#regulation) · [Does a second record help?](#evidence) · [Which route fits 220 kg CO₂e?](#carbon)
 
 **Disclosure, capital and corrections** · [Can two replies reveal inventory?](#disclosure) · [Can we advance $40,000?](#exposure) · [Could this line make 800 units?](#reconsider)
+
+**NVIDIA and a separate timing test** · [When could H20 risk be tested?](#h20) · [Who benefits from this GPU?](#compute) · [What did three extra days buy?](#receipt)
 
 <a name="roles"></a>
 
@@ -170,3 +173,54 @@ The 14 December correction replaces a withdrawn reading and includes a fresh rev
 [Mermaid](reconsider-en.mmd) · [Mobile SVG](reconsider-en-small.svg) · [Wide SVG](reconsider-en.svg)
 
 **Basis** · [operations.py](../../../wse/commerce/operations.py) · [README.md](../../../research/commerce/operations/README.md)
+
+<a name="h20"></a>
+
+## 10 · When could H20 risk be tested?
+
+**Historical** · In 2025, a public request for H20 controls preceded NVIDIA’s reported licensing notice by 69 days. On 15 April NVIDIA estimated up to about $5.5 billion of charges. On 28 May it reported a $4,538 million Q1 charge. Any savings from earlier review remain unknown.
+
+<picture>
+  <source media="(max-width: 760px)" srcset="h20-en-small.svg">
+  <img width="100%" src="h20-en.svg" alt="In 2025, a public request for H20 controls preceded NVIDIA’s reported licensing notice by 69 days. On 15 April NVIDIA estimated up to about $5.5 billion of charges. On 28 May it reported a $4,538 million Q1 charge. Any savings from earlier review remain unknown.">
+</picture>
+
+On 30 January a House committee published a letter from two of its leaders asking the National Security Advisor to consider H20 controls (CT-037). The request changed no law. The 15 April filing dates NVIDIA’s notice to 9 April and the indefinite-duration update to 14 April (B25). The requirement covered specified items and destinations, including a headquarters or ultimate-parent test. The Q1 reconciliation gives the later charge (C126). Dollars are U.S. dollars. The 69 days measure time between events. Contract deadlines, usable alternatives and any benefit from earlier review remain unknown.
+
+[Mermaid](h20-en.mmd) · [Mobile SVG](h20-en-small.svg) · [Wide SVG](h20-en.svg)
+
+**Basis** · [Dated controls evidence](../../../research/commerce/nv-controls/ecosystem.json) · [Amounts and dates](../../../research/commerce/nvidia/timeline.json) · [Financial chronology](../../../research/commerce/nvidia/README.md)
+
+<a name="compute"></a>
+
+## 11 · Who benefits from this GPU?
+
+**Technical** · Check the device and site, then the contracts, then user access and the project beneficiary. NVIDIA’s August 2026 article lists three GPU families for Fleet Intelligence and two for its attestation feature. Device evidence alone cannot identify the beneficiary.
+
+<picture>
+  <source media="(max-width: 760px)" srcset="compute-en-small.svg">
+  <img width="100%" src="compute-en.svg" alt="Check the device and site, then the contracts, then user access and the project beneficiary. NVIDIA’s August 2026 article lists three GPU families for Fleet Intelligence and two for its attestation feature. Device evidence alone cannot identify the beneficiary.">
+</picture>
+
+The table describes NVIDIA’s 14 August revision (CT-015). An unlisted feature in that article says nothing about another service or a later release. A signed inventory report can establish the report’s origin and integrity. Verify physical custody, tenant access, permitted use and the economic beneficiary separately. In the fictional tenant test a matching serial coexists with a disputed user. That test does not simulate NVIDIA’s service.
+
+[Mermaid](compute-en.mmd) · [Mobile SVG](compute-en-small.svg) · [Wide SVG](compute-en.svg)
+
+**Basis** · [Dated controls evidence](../../../research/commerce/nv-controls/ecosystem.json) · [Technical sources](../../../research/commerce/nv-environment/SOURCES.md) · [Experiment](../../../research/commerce/experiments/README.md)
+
+<a name="receipt"></a>
+
+## 12 · What did three extra days buy?
+
+**Experimental** · In a fictional June 2025 order, the network reveals a recipient conflict on 4 June and bilateral access on 7 June. Both precede the 8 June deadline to request an amendment. The local file arrives on 9 June. The worksheet and WSE agree on identical inputs.
+
+<picture>
+  <source media="(max-width: 760px)" srcset="receipt-en-small.svg">
+  <img width="100%" src="receipt-en.svg" alt="In a fictional June 2025 order, the network reveals a recipient conflict on 4 June and bilateral access on 7 June. Both precede the 8 June deadline to request an amendment. The local file arrives on 9 June. The worksheet and WSE agree on identical inputs.">
+</picture>
+
+In the receipt test, each of three private channels makes the same disputed record available to the exporter on a different date. Earlier access advances the recommendation. If the local file also arrives on 4 June, the timing difference disappears. Across the wider experiment, the worksheet and WSE agreed on all 4,152 matched views using the same admission filter. A recommendation cannot amend the contract.
+
+[Mermaid](receipt-en.mmd) · [Mobile SVG](receipt-en-small.svg) · [Wide SVG](receipt-en.svg)
+
+**Basis** · [Experiment](../../../research/commerce/experiments/README.md) · [Daily decisions](../../../research/commerce/experiments/observations.json) · [scenarios.py](../../../wse/commerce/scenarios.py)

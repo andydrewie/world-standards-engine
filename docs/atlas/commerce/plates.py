@@ -1,6 +1,7 @@
-"""Nine decisions. The phone drawings have their own reading order and geometry."""
+"""The phone drawings have their own reading order and geometry."""
 from .canvas import (BLUE, GOLD, INK, LINE, MINT, PAPER, PEACH, RUST, SEA, SLATE, SUB,
                      TEAL, WHITE, Canvas, chip, document, meter, ship, truck)
+from .timing import compute, h20, receipt
 
 
 def roles(c):
@@ -488,6 +489,9 @@ def draw(plate, code, small):
         "disclosure": (disclosure, 596, 566),
         "exposure": (exposure, 651, 919),
         "reconsider": (reconsider, 625, 857),
+        "h20": (h20, 558, 866),
+        "compute": (compute, 664, 836),
+        "receipt": (receipt, 678, 877),
     }
     painter, wide, mobile = layouts[plate.key]
     c = Canvas(plate, code, small, mobile if small else wide)

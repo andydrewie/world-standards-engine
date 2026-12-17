@@ -14,10 +14,11 @@ INTRO = (
 
 **What would make you pause?** Start with the people named on the order. Follow the goods, the financial claims and the evidence separately. Then change one fact and see which conclusion needs another look.
 
-The cases are fictional. Some reuse a lot or invoice to compare separate proposals. The dates in the export example refer to specific editions of real U.S. rules. No drawing grants permission to ship, pay or share data.
+The transaction cases are fictional. Some reuse a lot or invoice to compare separate proposals. The dates in the export example refer to specific editions of real U.S. rules. No drawing grants permission to ship, pay or share data.
 
 * **Implemented** means a local check runs on specified inputs. An authorized person still decides. [Decision architecture](../README.md#architecture)
 * **Experimental** means a constructed test probes what can be inferred under explicit assumptions. Its usefulness in practice remains unmeasured.
+* **Historical** and **Technical** drawings cite public records and identify questions those records leave open.
 * **Research hypotheses** include learning across [four dimensions](../README.md#philosophy) and preserving [institutional memory](../README.md#memory). These earlier drawings explain the aims.
 
 ## Choose a decision""",
@@ -27,16 +28,34 @@ The cases are fictional. Some reuse a lot or invoice to compare separate proposa
 
 **什麼情況下該暫緩？** 先認清訂單上的各方，再分開追查貨物、債權與佐證。試著改變一項條件，看看哪些判定需要重審。
 
-案例均屬虛構。有些提案沿用同一批號或發票，方便比較不同情境。出口範例引用特定日期的美國法規版本。圖解不授予出貨、付款或揭露資料的權限。
+交易案例均屬虛構。有些提案沿用同一批號或發票，方便比較不同情境。出口範例引用特定日期的美國法規版本。圖解不授予出貨、付款或揭露資料的權限。
 
 * **已實作** 表示可在本機根據指定輸入執行檢查，仍須由權責人員決定。[決策架構](../README.zh-Hant.md#architecture)
 * **實驗模型** 透過假設案例，檢驗在特定前提下能推論到什麼程度。實務成效仍待評估。
+* **歷史紀錄** 與 **技術資料** 引用公開來源，並說明哪些問題仍待釐清。
 * **研究假設** 包含從[四個面向](../README.zh-Hant.md#philosophy)持續學習，以及保留[機構記憶](../README.zh-Hant.md#memory)。原有圖解說明了這些目標。
 
 ## 選擇要審查的問題""")
 GROUPS = (("Parties and rights", "當事人與權利"),
           ("Rules and evidence", "規則與佐證"),
-          ("Disclosure, capital and corrections", "揭露、資金與更正"))
+          ("Disclosure, capital and corrections", "揭露、資金與更正"),
+          ("NVIDIA and a separate timing test", "NVIDIA 與獨立的時序實驗"))
+READABLE_BASIS = {
+    "nv-controls/ecosystem.json": ("Dated controls evidence", "管制證據時序"),
+    "nvidia/timeline.json": ("Amounts and dates", "金額與日期"),
+    "nvidia/README.md": ("Financial chronology", "財務紀錄"),
+    "nv-environment/SOURCES.md": ("Technical sources", "技術來源"),
+    "experiments/README.md": ("Experiment", "實驗設計與結果"),
+    "experiments/observations.json": ("Daily decisions", "逐日判定"),
+}
+
+
+def basis_link(path, lang):
+    key = path.removeprefix("research/commerce/")
+    label = READABLE_BASIS[key][lang] if key in READABLE_BASIS else path.rsplit("/", 1)[-1]
+    if lang and key in ("nvidia/README.md", "experiments/README.md"):
+        path = path.replace("README.md", "zh-Hant.md")
+    return f"[{label}](../../../{path})"
 
 
 def index(code):
@@ -59,7 +78,7 @@ def index(code):
                         f"[{('Mobile SVG', '手機版 SVG')[lang]}]({slug}-small.svg)",
                         f"[{('Wide SVG', '寬版 SVG')[lang]}]({slug}.svg)"]),
             ("**Basis**" if not lang else "**依據**") + " · " +
-            " · ".join(f"[{path.rsplit('/', 1)[-1]}](../../../{path})" for path in p.basis),
+            " · ".join(basis_link(path, lang) for path in p.basis),
         ])
     return "\n\n".join(output) + "\n"
 

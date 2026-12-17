@@ -1,0 +1,27 @@
+flowchart LR
+    accTitle: Who benefits from this GPU?
+    %% title: Who benefits<br/>from this GPU?
+    accDescr: Check the device and site, then the contracts, then user access and the project beneficiary. NVIDIA’s August 2026 article lists three GPU families for Fleet Intelligence and two for its attestation feature. Device evidence alone cannot identify the beneficiary.
+    %% topic: Hardware and access
+    %% listing: NVIDIA Fleet Intelligence
+    %% revision: 14 Aug 2026 article revision
+    %% family: GPU family
+    %% service: Service
+    %% feature: Attestation
+    %% listed: Listed
+    %% absent: Unlisted
+    hardware["Physical custody<br/>Serial and site check<br/>Which unit is here?"]
+    contract["Contract rights<br/>Lease and service terms<br/>Who may operate it?"]
+    access["Access and benefit<br/>User log and mandate<br/>Whose work runs here?"]
+    hopper["Hopper"]
+    blackwell["Blackwell"]
+    rubin["Vera Rubin"]
+    service["Service support"]
+    attest["Fleet attestation"]
+    action["Check user and beneficiary.<br/>A verified device can serve<br/>a different user."]
+    hopper & blackwell & rubin --> service
+    blackwell & rubin --> attest
+    service & attest -.-> hardware
+    hardware & contract & access --> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class action ink

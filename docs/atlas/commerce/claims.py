@@ -1,17 +1,27 @@
 """Replay the illustrated variants. This checks examples, not translation quality or legal conclusions."""
 from copy import deepcopy
+from datetime import date
 import json
 import unittest
 from xml.etree import ElementTree as ET
 
 from wse import freight
-from wse.commerce import economics, evidence, examples, obligations, operations, privacy, regulation
+from wse.commerce import economics, evidence, examples, obligations, operations, privacy, regulation, scenarios
 
 from .catalog import CODES, Graph, HERE, PLATES, ROOT
 
 
 def states(rows):
     return {row["id"]: row["state"] for row in rows}
+
+
+def record(path):
+    return json.loads((ROOT / "research/commerce" / path).read_text("utf-8"))
+
+
+def atlas_graphs(key):
+    plate = next(plate for plate in PLATES if plate.key == key)
+    return [Graph(plate, code) for code in CODES]
 
 
 class CommercePlates(unittest.TestCase):
@@ -161,6 +171,59 @@ class CommercePlates(unittest.TestCase):
             self.assertEqual(min(1000, interval[1])*80//100, cap[1])
             self.assertFalse(any(report["permissions"].values()))
         self.visit("reconsider", "11,820–11,988", "12,020–12,080", "1,000", 999, 799, 800, "80%", "FAB-1")
+
+    def test_h20(self):
+        links = {x["id"]: x for x in record("nv-controls/ecosystem.json")}
+        events = {x["id"]: x for x in record("nvidia/timeline.json")["events"]}
+        notice = events["h20-notice"]
+        estimate, charge = events["h20-estimate"], events["fy26-q1-charge"]
+        self.assertEqual(links["CT-037"]["source"], "CT-WALTZP")
+        self.assertEqual(notice["publicOn"], estimate["publicOn"])
+        days = list(map(date.fromisoformat, [links["CT-037"]["known"], notice["eventDate"],
+                                            estimate["publicOn"], charge["publicOn"]]))
+        self.assertEqual([(d - days[0]).days for d in days], [0, 69, 75, 118])
+        for e, key, value, precision in [(estimate, "h20Indication", "5500", "up-to-approximately"),
+                                         (charge, "q1Charge", "4538", "reported")]:
+            figure = next(f for f in e["figures"] if f["id"] == key)
+            self.assertEqual((figure["value"], figure["precision"], figure["unit"]), (value, precision, "USDm"))
+        for g in atlas_graphs("h20"):
+            for k, d in zip(("prompt", "notice", "filing", "charge"), days, strict=True):
+                label = f"{d.month} 月 {d.day} 日" if g.lang else f"{d.day} " + {1:"Jan", 4:"Apr", 5:"May"}[d.month]
+                self.assertEqual(g.nodes[k][0], label)
+            self.assertEqual(g.nodes["filing"][-1], "55 億美元" if g.lang else "$5.5bn")
+            self.assertEqual(g.nodes["charge"][-1], "45.38 億美元" if g.lang else "$4,538m")
+        self.visit("h20", 2025, "H20", 69, 6, "NVIDIA")
+
+    def test_compute(self):
+        technical = next(x for x in record("nv-controls/ecosystem.json") if x["id"] == "CT-015")
+        self.assertEqual((technical["known"], technical["source"]), ("2026-08-14", "CT-NPROD"))
+        for g in atlas_graphs("compute"):
+            self.assertIn("hopper & blackwell & rubin --> service", g.edges)
+            self.assertIn("blackwell & rubin --> attest", g.edges)
+        tenant = scenarios.synthetic("tenant")
+        party = tenant["case"]["proposal"]
+        observed = {r["id"]: r for r in tenant["entries"]}
+        self.assertEqual(observed["device"]["value"], party["serial"])
+        self.assertNotEqual(observed["access"]["value"], party["user"])
+        self.assertNotEqual(party["user"], party["beneficiary"])
+        self.visit("compute", "NVIDIA Fleet Intelligence", 2026, 14, "Hopper", "Blackwell", "Vera Rubin")
+
+    def test_receipt(self):
+        daily = record("experiments/observations.json")["daily"]
+        self.assertEqual(daily["matchedCells"], 4152)
+        model = scenarios.synthetic("receipt")
+        self.assertEqual(model["case"]["optionThrough"], "2025-06-08")
+        receipt = daily["scenes"]["receipt"]["exporter"]
+        equal = daily["scenes"]["equal"]["exporter"]
+        for condition, day in (("D",4), ("C",7), ("A",9)):
+            self.assertEqual(receipt[condition]["first"]["hold-proposal"], f"2025-06-{day:02d}")
+            self.assertEqual(receipt[condition]["daysBeforeExpiry"], 8-day)
+            self.assertEqual(equal[condition]["first"]["hold-proposal"], "2025-06-04")
+        self.assertEqual(receipt["B"]["decision"], "seek-evidence")
+        for g in atlas_graphs("receipt"):
+            for key, day in (("network",4), ("shared",7), ("deadline",8), ("local",9)):
+                self.assertIn(f"6 月 {day} 日" if g.lang else f"{day} Jun", g.nodes[key])
+        self.visit("receipt", 2025, "WSE", 4, 7, 8, 9)
 
 
 if __name__ == "__main__":

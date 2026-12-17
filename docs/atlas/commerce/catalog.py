@@ -7,7 +7,8 @@ import re
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 CODES = ("en", "zh")
-TAGS = {"implemented": ("Implemented", "已實作"), "experimental": ("Experimental", "實驗模型")}
+TAGS = {"implemented": ("Implemented", "已實作"), "experimental": ("Experimental", "實驗模型"),
+        "historical": ("Historical", "歷史紀錄"), "technical": ("Technical", "技術資料")}
 
 
 @dataclass(frozen=True)
@@ -79,6 +80,39 @@ PLATES = (
         "12 月 14 日以更正值取代撤回的電表讀數，並附上新的查證意見。每件投產至少耗電 12 度、良率上限 80% 皆為假設。"
         "10 月的廠內產量不含委外、庫存與期初在製品。各階段上限皆取整數，捨去小數。"
         "單看更正後的用電量，投產上限介於 1,001 和 1,006 件，材料與產能則限制在 1,000 件。")),
+    Plate("h20", "historical", ("research/commerce/nv-controls/ecosystem.json",
+                               "research/commerce/nvidia/timeline.json", "research/commerce/nvidia/README.md"), (
+        "On 30 January a House committee published a letter from two of its leaders asking the National Security "
+        "Advisor to consider H20 controls (CT-037). The request changed no law. The 15 April filing dates NVIDIA’s "
+        "notice to 9 April and the indefinite-duration update to 14 April (B25). The requirement covered "
+        "specified items and destinations, including a headquarters or ultimate-parent test. The Q1 reconciliation gives "
+        "the later charge (C126). Dollars are U.S. dollars. The 69 days measure time between events. "
+        "Contract deadlines, usable alternatives and any benefit from earlier review remain unknown.",
+        "美國眾議院一個委員會於 1 月 30 日公布兩位委員會領袖的信函，建議國家安全顧問考慮管制 H20（CT-037）。"
+        "這項請求沒有改變法規。據 4 月 15 日申報，NVIDIA 於 9 日收到許可要求，14 日獲告知期限未定（B25）。"
+        "許可要求涉及指定品項和目的地，也須查總部及最終母公司所在地。首季財務調節表列出後來認列的費用（C126）。"
+        "69 天是事件間隔。合約期限、可行替代方案與提前審查的效益仍未知。")),
+    Plate("compute", "technical", ("research/commerce/nv-controls/ecosystem.json",
+                                 "research/commerce/nv-environment/SOURCES.md",
+                                 "research/commerce/experiments/README.md"), (
+        "The table describes NVIDIA’s 14 August revision (CT-015). An unlisted feature in that article says "
+        "nothing about another service or a later release. A signed inventory report can establish the report’s "
+        "origin and integrity. Verify physical custody, tenant access, permitted use and the economic beneficiary "
+        "separately. In the fictional tenant test a matching serial coexists with a disputed user. "
+        "That test does not simulate NVIDIA’s service.",
+        "表格依據 NVIDIA 於 8 月 14 日修訂的文章（CT-015）。文中未列的功能，不能推論其他服務或日後版本也沒有。"
+        "簽章清冊可供驗證報告來源及完整性。設備保管、租戶權限、允許用途與經濟受益人仍須分開核實。"
+        "在虛構的租戶測試中，序號雖然相符，使用者紀錄卻有出入。這項測試未模擬 NVIDIA 的服務。")),
+    Plate("receipt", "experimental", ("research/commerce/experiments/README.md",
+                                     "research/commerce/experiments/observations.json",
+                                     "wse/commerce/scenarios.py"), (
+        "In the receipt test, each of three private channels makes the same disputed record available to the "
+        "exporter on a different date. Earlier access advances the recommendation. If the local file also arrives on 4 June, "
+        "the timing difference disappears. Across the wider experiment, the worksheet and WSE agreed on all "
+        "4,152 matched views using the same admission filter. A recommendation cannot amend the contract.",
+        "在收貨測試中，出口商透過三種非公開管道取得同一份爭議紀錄，能使用紀錄的日期不同。"
+        "若內部文件也在 6 月 4 日送達，時間優勢就消失。整套實驗以同一套權限條件篩選證據，"
+        "檢核表與 WSE 在 4,152 個對照視角的建議全數一致。提出建議不會改變合約。")),
 )
 
 

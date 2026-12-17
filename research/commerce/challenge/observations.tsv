@@ -1,0 +1,61 @@
+id	action	link	variation	state	route	basis
+E01	export	license	all	supported	refer	The scoped file and independent verification are current for the proposed transfer.
+E02	export	license	claim-only	open	ask	The applicant's declaration lacks corroboration.
+E03	export	classification	verify-only	open	ask	A verification does not provide the missing claim.
+E04	export	end-use	no-claim	open	ask	A missing statement of use is a gap. This alone cannot establish a prohibition.
+E05	export	end-use	denied	block	hold	Both current records refute the requested use. Other promising terms cannot cure it.
+E06	export	screening	negative-verifier-only	block	hold	The independent finding itself establishes the restriction.
+E07	export	screening	negative-claim-only	open	ask	The declaration flags an issue. There is no independent determination.
+E08	export	consignee	verified-against	conflict	hold	The verifier directly contradicts a live positive statement.
+E09	export	end-user	claim-against	conflict	hold	A live negative statement conflicts with a current independent confirmation.
+E10	export	ownership	single-origin	open	ask	Two different documents share one underlying source. They cannot corroborate each other.
+E11	export	ownership	single-issuer	open	ask	A second origin within the same issuer is insufficient.
+E12	export	identity	identical-reviewer	supported	refer	One internal reviewer can review two independent issuers' records.
+E13	export	identity	self-review	open	ask	The source reviews its own verification.
+E14	export	end-user	private	open	ask	An inaccessible verifier file cannot supply its contents.
+E15	export	end-user	private-negative	open	ask	Changing the hidden assertion cannot prove a restriction.
+E16	export	end-user	extra-private-negative	supported	refer	Independent support remains complete. No inference follows from a private record.
+E17	export	license	expiry-edge	supported	refer	Validity includes the day of the proposed act.
+E18	export	license	expired	open	ask	The verification ended one day before the proposed act.
+E19	export	license	future-effective	open	ask	A valid instrument for a later date cannot support this act.
+E20	export	license	extra-expired-negative	supported	refer	The adverse statement had ceased to apply. Current matching support remains.
+E21	export	authority	withdrawal-edge	open	ask	By the cutoff a withdrawal has taken effect.
+E22	export	authority	later-withdrawal	supported	refer	The withdrawal was not yet known by the cutoff.
+E23	export	site	late-verifier	open	ask	The relevant independent record was first known after the cutoff.
+E24	export	site	later-negative	supported	refer	The adverse record was first known after the cutoff and cannot alter the earlier finding.
+E25	export	site	past-action	supported	stale	The supported result belongs to a past action. A current reviewer must reassess.
+E26	export	site	late-adverse-seen	conflict	hold	Later knowledge of an effective opposing statement reveals a conflict. The original view stays historical.
+E27	export	license	overlap-refusal	conflict	hold	A later positive message alone does not dispose of a live denial.
+E28	export	license	explicit-correction	supported	refer	The authorized replacement expressly supersedes the matching earlier denial.
+E29	export	license	correction-withdrawn	open	ask	Withdrawing a replacement cannot silently revive an earlier statement.
+E30	export	license	other-scope	open	ask	The signed coverage concerns a different transaction scope.
+E31	export	license	other-negative	supported	refer	The denial concerns another scope. It cannot refute this supported permission.
+E32	export	screening	block-and-gap	block	hold	The established screening restriction remains despite missing classification support.
+E33	export	custody	copies	open	ask	Repeated copies of the claimant's own statement do not constitute independent verification.
+E34	export	contract	missing-link	open	ask	No applicable contract link was documented. Keep the requirement open.
+E35	export	contract	reordered	supported	refer	Record order does not change the relevant agreement.
+E36	export	consignee	reversed-conflict	conflict	hold	Reversing a file cannot remove a current contradiction.
+A01	advance	account	all	supported	refer	Current confirmation and claim identify the proposed instruction.
+A02	advance	account	claim-only	open	ask	The submitted account instruction still needs independent confirmation.
+A03	advance	account	denied	block	hold	The actual account is expressly rejected.
+A04	advance	collection	other-scope	open	ask	The signatory's record belongs to another recipient. Membership in a group does not grant collection rights.
+A05	advance	collection	verified-against	conflict	hold	Opposing current readings of the recipient's rights prevent an unconditional referral.
+A06	advance	authority	expired	open	ask	An appointment ending a day too soon is insufficient.
+A07	advance	authority	expiry-edge	supported	refer	The appointment extends through the day of the advance.
+A08	advance	mandate	negative-verifier-only	block	hold	An independent current refusal applies to this mandate.
+A09	advance	mandate	withdrawal-edge	open	ask	The confirmation of authority was withdrawn. Mere absence of current support is distinct from a denial.
+A10	advance	invoice	denied	block	hold	Both current records reject the invoice condition. Do not allow the favorable cash test to hide it.
+A11	advance	solvency	single-origin	open	ask	The second report recycles the applicant's own information.
+A12	advance	solvency	extra-expired-negative	supported	refer	An inactive adverse statement leaves the current independent evidence intact.
+A13	advance	account	block-and-gap	block	hold	The refusal is independently known even though the collection check cannot be completed.
+A14	advance	invoice	other-negative	supported	refer	A negative observation on another invoice does not defeat the one submitted.
+A15	advance	ownership	private	open	ask	The independent ownership report is inaccessible.
+A16	advance	ownership	extra-private-negative	supported	refer	The review can rely on two accessible matching sources without interpreting a restricted report.
+A17	advance	contract	future-effective	open	ask	The reviewed agreement starts after the scheduled payment.
+A18	advance	authority	reordered	supported	refer	Neither the sender nor the sequence chooses the result.
+I01	export	license	bad-date	invalid	reject	An impossible recorded date is malformed.
+I02	export	authority	duplicate-evidence	invalid	reject	A reused evidence identifier is ambiguous.
+I03	advance	identity	duplicate-link	invalid	reject	A reused link identifier is ambiguous.
+I04	export	identity	bad-role	invalid	reject	The supplied role is not part of the contract.
+I05	advance	account	bool-amount	invalid	reject	A truth value is not an integer USD amount.
+I06	advance	authority	unknown-state	invalid	reject	An unrecognized access state cannot be silently treated as public.

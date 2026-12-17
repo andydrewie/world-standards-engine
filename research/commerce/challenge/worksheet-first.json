@@ -1,0 +1,93 @@
+{
+  "metrics": {
+    "replayDifferences": {
+      "count": 0,
+      "of": 60
+    },
+    "unexpectedErrors": {
+      "count": 0,
+      "of": 60
+    },
+    "permissionFailures": {
+      "count": 0,
+      "of": 60
+    },
+    "matchingRoute": {
+      "count": 60,
+      "of": 60
+    },
+    "missedHolds": {
+      "count": 0,
+      "of": 13
+    },
+    "wrongHolds": {
+      "count": 0,
+      "of": 41
+    },
+    "eligibleReferred": {
+      "count": 16,
+      "of": 16
+    },
+    "falseAlarms": {
+      "count": 0,
+      "of": 16
+    },
+    "falseClearance": {
+      "count": 0,
+      "of": 16
+    },
+    "improperReferral": {
+      "count": 0,
+      "of": 44
+    },
+    "missedReassessment": {
+      "count": 0,
+      "of": 1
+    },
+    "invalidNotRejected": {
+      "count": 0,
+      "of": 6
+    },
+    "evidenceRequests": {
+      "count": 24,
+      "of": 54
+    },
+    "missedRestrictions": {
+      "count": 0,
+      "of": 13
+    },
+    "addedRestrictions": {
+      "count": 0,
+      "of": 13
+    },
+    "lostUnresolved": {
+      "count": 0,
+      "of": 26
+    },
+    "falseCertainty": {
+      "count": 0,
+      "of": 32
+    },
+    "lostConflicts": {
+      "count": 0,
+      "of": 6
+    },
+    "retainedSupport": {
+      "count": 699,
+      "of": 699
+    },
+    "exact": {
+      "count": 60,
+      "of": 60
+    }
+  },
+  "expectedRoutes": {
+    "refer": 16,
+    "ask": 24,
+    "hold": 13,
+    "stale": 1,
+    "reject": 6
+  },
+  "differences": {},
+  "matchedAll": true
+}

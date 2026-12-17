@@ -1,0 +1,21 @@
+id,stressedCash,gross,reserve,exposure,recovery,why
+M01,4500000,10000000,supported,supported,supported,The original spending estimate leaves USD 15000 above the floor and exposure exactly at the cap.
+M02,2500000,10000000,block,supported,supported,Additional USD 20000 stress produces a USD 5000 shortfall despite gross exposure meeting its cap.
+M03,3000000,9500000,supported,supported,supported,Reducing the advance by USD 5000 restores the reserve exactly.
+M04,2999999,9500001,block,supported,supported,One cent more than M03 breaches the reserve only.
+M05,3000001,9499999,supported,supported,supported,One cent less than M03 leaves one cent of headroom.
+M06,3000000,9500000,supported,supported,block,Eleven days exceeds eight days of stock and two days of tolerance.
+M07,3000000,10000001,supported,block,supported,Outstanding exposure rose by one cent above the amount that would fit.
+M08,3000000,10000000,supported,supported,supported,Existing exposure of USD 65000 exactly fits alongside this advance.
+M09,3000000,9500000,supported,supported,supported,The drill restores operations before stock runs out.
+M10,2999999,10000001,block,block,block,One cent beyond each limit and one day too slow. All three reasons matter.
+M11,3000000,10000000,supported,supported,supported,All three constraints are exactly at their boundaries.
+M12,3000000,9400000,supported,supported,supported,Another USD 1000 of stress is balanced by a USD 1000 smaller advance.
+M13,4000000,10500000,supported,block,supported,Under the original stress assumption liquidity holds but exposure is USD 5000 over.
+M14,2999999,9500000,block,supported,supported,One cent less in unrestricted cash breaches the reserve.
+M15,,9500000,open,supported,supported,Before the unknown outflow cash could be as high as USD 75000. The final balance is unresolved.
+M16,,9500000,block,supported,supported,Known commitments alone leave at most USD 29999.99 regardless of the missing nonnegative outflow.
+M17,-3500001,,block,block,supported,The advance alone exceeds the cap by one cent. Cash is negative even without any further cost.
+M18,4500000,,supported,open,supported,The request alone fits but unknown existing exposure could exhaust the remaining USD 60000.
+M19,3000000,9500000,supported,supported,open,An unavailable recovery time leaves the schedule open.
+M20,,9500000,open,supported,supported,The upper bound equals the reserve. A zero outflow could still meet it and a positive outflow would fail.

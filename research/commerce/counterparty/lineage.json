@@ -1,0 +1,17 @@
+{
+  "version": "origin-overlap/1",
+  "status": "Adversarial experiment agreed after observing scalar misuse, before explicit lineage replay.",
+  "sample": "Ordered pair of nonempty subsets of the three declared dependence roots A, B and C. One claimant and one verifier on account. All else is the aligned synthetic advance.",
+  "roots": ["A", "B", "C"],
+  "criterion": "Admit a positive pair only when each supplied origin is complete and the two sets are disjoint. All other roles, issuance, actions, methods, dates and observations are held fixed. The admission route is human review only.",
+  "expected": {
+    "pairs": 49,
+    "disjoint": 12,
+    "overlap": 37,
+    "digestOnly": {"missedDependence": 30, "unnecessaryQuestions": 0},
+    "sharedClass": {"missedDependence": 0, "unnecessaryQuestions": 12},
+    "explicitRoots": {"missedDependence": 0, "unnecessaryQuestions": 0}
+  },
+  "crossFields": ["id", "issuer", "source", "origin"],
+  "invalidInputs": [[], ["A", "A"], [null], "A"]
+}

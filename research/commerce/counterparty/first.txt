@@ -1,0 +1,11 @@
+account seek-evidence ['account'] retained ['authority', 'beneficiary-right', 'collection', 'contract', 'identity', 'mandate', 'ownership']
+amountMinor human-review [] retained ['account', 'authority', 'beneficiary-right', 'collection', 'contract', 'identity', 'mandate', 'ownership']
+invoice seek-evidence ['invoice', 'collection'] retained ['account', 'authority', 'beneficiary-right', 'contract', 'identity', 'mandate', 'ownership']
+contract seek-evidence ['contract', 'mandate', 'invoice', 'collection', 'solvency'] retained ['account', 'authority', 'identity', 'ownership']
+roles.beneficiary seek-evidence ['identity', 'screening', 'collection', 'account', 'exposure', 'beneficiary-right'] retained ['authority', 'contract', 'mandate', 'ownership']
+roles.beneficiary relinked human-review []
+roles.seller seek-evidence ['identity', 'ownership', 'contract', 'screening', 'invoice', 'collection', 'recovery', 'exposure', 'solvency', 'beneficiary-right'] retained ['account', 'authority', 'mandate']
+roles.buyer seek-evidence ['identity', 'ownership', 'contract', 'mandate', 'screening', 'invoice', 'solvency'] retained ['account', 'authority', 'beneficiary-right', 'collection']
+controller mismatch human-review []
+before private correction hold-proposal
+with private correction human-review

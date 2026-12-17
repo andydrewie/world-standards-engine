@@ -148,6 +148,9 @@ function atlas(){
    ${select("art",tr("Drawing","圖解"),art.plates.map((p,i)=>[p,(i+1)+" · "+art.images[p+"-"+lang+".svg"].title]))}
    ${illustration(key,art.images[key+"-"+lang+".svg"].desc)}
    ${key==="balance"?go(tr("Review the batch","覆核這批申請"),"orders"):""}
+   ${["minimum","postdraw"].includes(key)?go(tr("Check the borrowing","核對貸款申請"),"draw"):""}
+   ${key==="roles"?go(tr("Check the principal","核對實際委託人"),"principal"):""}
+   ${key==="overlap"?go(tr("Compare the evidence","比較資料來源"),"trial"):""}
    ${key==="ecosystem"?go(tr("Inspect the dated records","檢視時點紀錄"),"companies"):""}
    ${note(isResearch?tr("Research model. Its value over years of institutional use remains to be established.","長期研究模型。仍須透過機構長期使用檢驗價值。"):
    tr("The observed facts and the fictional exercises have separate evidence files. No diagram certifies a transaction.","公開事實與虛構練習分別建檔。圖解不代表對交易的認證。"))}

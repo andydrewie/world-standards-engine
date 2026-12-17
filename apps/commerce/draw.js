@@ -79,10 +79,10 @@ async function drawPage(){
  ${files}${band}${review}<div class="paper flow"><h3>${tr("Checks on the selected path","所選程序的檢核")}</h3>${dl(checks)}</div>
  <div class="paper flow"><div class="tools">${download("draw-file",packet,tr("Synthetic input","虛構輸入"))}
  ${download("draw-result",b,tr("Decision record","覆核紀錄"))}</div>${jsonBox(tr("Review all checks and sources","檢視全部條件與來源"),b)}</div></div>
- <aside class="stack"><div class="paper flow"><h3>${tr("Known on the day","當日已知")}</h3>
+ <aside class="stack"><div class="paper flow"><h3>${tr("By the end of June 4","截至 6 月 4 日結束")}</h3>
  <p>${e(x.reviewDay)} · ${tag(b.original.handoff)}</p>
  ${dl([[tr("90% of supported costs","有佐證金額的 90%"),money(x.original.supportedMinor)]])}
- ${x.reconsidered.length||b.changed.length?paragraph(tr("New records changed the basis. Preserve the earlier finding.","新資料改變了判斷依據，保留當時的結論。")):""}</div>
+ ${x.reconsidered.length||b.changed.length?paragraph((b.handoffChanged?tr("Later evidence changed the decision. Keep the first finding.","事後取得的證據改變了判斷。請保留原結論。"):tr("Later evidence changed the basis. The handoff is the same.","事後取得的證據改變了判斷依據，處理方式不變。"))):""}</div>
  ${note(local(x.limits),true)}
  <div class="paper flow"><h3>${tr("Check the agreement","查閱合約")}</h3>
  <p>${sourceLink(x.profile.url,tr("CoreWeave · filed March 31, 2026","CoreWeave｜2026 年 3 月 31 日申報"))}</p>

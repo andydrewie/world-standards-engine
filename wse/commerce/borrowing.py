@@ -152,12 +152,22 @@ def review(file):
                    key=lambda r:r["id"])
     before=_one("original",screen,allowed,binding)
     after=_one("reconstructed",screen,allowed,binding)
+    # A coverage objection can change the loan decision even when neither
+    # the narrower price screen nor the four request checks change (M47).
+    changed=[k for k in QUESTIONS if before["checks"][k]!=after["checks"][k]]
+    changed.extend("screen."+k for k in screen["reconsidered"])
+    for k in ("coverageObjections","minimumMinor","supportedUpperMinor","possibleUpperMinor",
+              "floorGapMinor","addedBaseMinor","ordinaryPossible","ordinarySupported",
+              "smallerRequestNeeded","priceHandoff","blocking","open","handoff"):
+        if before[k]!=after[k]:
+            changed.append(k)
     result=dict(version=PROFILE,policy=POLICY,asOf=screen["asOf"],currency="USD",
                 original=before,reconstructed=after,screen=screen,statements=allowed,
                 permissions=dict(draw.NO_RIGHT),disclosure=dict(default="withhold",audience="internal-review"),
                 scopeSha256=binding,policySha256=hashlib.sha256(RULE.read_bytes()).hexdigest(),
-                changed=[k for k in QUESTIONS if before["checks"][k]!=after["checks"][k]],
+                changed=changed, handoffChanged=before["handoff"]!=after["handoff"],
+                changeProfile="request-changes/2", observationUnit="end-of-day",
                 limits=dict(en="Only the arithmetic intersection is evaluated. Check actual authorization, consent, "
-                               "availability and deadlines independently. A changed amount needs a new, timely request.",
-                            zh="僅試算指定條件的交集。另查實際權限、同意、可用額度與時限。變更金額須重新申請並符合期限。"))
+                               "availability and deadlines independently. A changed amount needs a new, timely request. Same-day evidence may postdate an actual wire.",
+                            zh="僅試算指定條件的交集。另查實際權限、同意、可用額度與時限。變更金額須重新申請並符合期限。當日紀錄可能晚於匯款時間。"))
     return wire.clean(dict(result,digest=sha(result)))

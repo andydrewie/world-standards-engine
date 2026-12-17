@@ -117,7 +117,7 @@ def graph(r, checks, relations, visible, operation, composition):
     specs = required(action)
     for recorded in relations:
         spec = specs[recorded["id"]]
-        edge(end(spec["left"]), spec["relation"], end(spec["right"]), grounded=[spec["id"]],
+        edge(end(spec["left"]), recorded["relation"], end(spec["right"]), grounded=[spec["id"]],
              source="links/" + spec["id"], kind="interpretation",
              facts={"state": recorded["state"], "method": spec["method"],
                     "binding": sha(recorded["scope"])}, limit=spec["limitation"])
@@ -126,8 +126,8 @@ def graph(r, checks, relations, visible, operation, composition):
     # The commercial obligation and the issuer obligation must remain separate.
     if action in INSTRUMENTS:
         edge(end("instrument"), "undertaking-in-favour-of", end("roles.beneficiary"),
-             source="terms", grounded=["undertaking", "presentation-match", "bank-exception"],
-             facts={k: r["terms"][k] for k in ("independent", "faceMinor", "paidMinor", "bankDeadline")},
+             source="terms", grounded=["undertaking", "bank-role", "presentation", "presentation-match", "bank-exception"],
+             facts={k: r["terms"][k] for k in ("bankRole", "independent", "faceMinor", "paidMinor", "bankDeadline")},
              limit="The instrument needs its own review. Protect the response deadline during a sale dispute.")
         edge(end("roles.buyer"), "applicant-reimbursement-to-examine", end("roles.financier"),
              kind="assumption", source="proposal",
@@ -196,8 +196,14 @@ def graph(r, checks, relations, visible, operation, composition):
             if claim["recordedOn"] > as_of:
                 continue
             fact = {k: claim[k] for k in ("facility", "amountMinor", "state", "verified")}
+            relevant = []
+            if claim["effective"] <= r["actionDate"]:
+                if claim["asset"] == p["invoice"]:
+                    relevant.append("beneficiary-right")
+                if claim["asset"] == r["terms"]["asset"]:
+                    relevant.append("competing-claims")
             edge(org(claim["creditor"]), "claims-against", node("collateral", claim["asset"]),
-                 grounded=["competing-claims"], source=claim["source"], facts=fact,
+                 grounded=relevant, source=claim["source"], facts=fact,
                  effective=claim["effective"], knowledge=claim["recordedOn"],
                  limit="A submitted claim is neither a title determination nor a priority opinion.")
     if operation:

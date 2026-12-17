@@ -5,7 +5,7 @@ from hashlib import sha256
 from pathlib import Path
 from copy import deepcopy
 
-from . import components, dossier, economics, evidence, kernel, obligations, operations, regulation, requirements, schema
+from . import components, continuity, dossier, economics, evidence, kernel, obligations, operations, regulation, requirements, schema
 from .findings import check
 from .profile import LIMITS
 from .wire import PROTOCOL, POLICY, canonical, get, need, sha
@@ -16,7 +16,7 @@ IMPLEMENTATION = (
     "wse/commerce/wire.py", "wse/commerce/schema.py", "wse/commerce/kernel.py",
     "wse/commerce/profile.py", "wse/commerce/evidence.py", "wse/commerce/economics.py",
     "wse/commerce/components.py", "wse/commerce/dossier.py", "wse/commerce/requirements.py", "wse/commerce/obligations.py", "wse/commerce/regulation.py", "wse/commerce/operations.py",
-    "wse/commerce/engine.py", "wse/commerce/findings.py", "wse/treasury_capital.py",
+    "wse/commerce/engine.py", "wse/commerce/findings.py", "wse/commerce/continuity.py", "wse/treasury_capital.py",
     "wse/atlas_exposure.py", "research/commerce/record/kernel.sha256",
 )
 INSTRUCTIONS = {
@@ -103,6 +103,12 @@ def _regulatory(r, existing):
     if conflicts:
         state,code="conflict","contradictory-headquarters"
         description="One company is given different headquarters for the same role or parent. Resolve " + ", ".join(conflicts) + "."
+    custodian = (r.get("custody") or {}).get("current")
+    overlap = bool(custodian and custodian in direct and custodian!=parties["endUser"])
+    if overlap and state=="supported":
+        state,code="open","custodian-needs-review"
+        description=("An entity named in the blocked ownership set also holds this lot. Check the "
+                     "custody service and any applicable permissions separately from the ownership threshold.")
     if active:
         state,code="block","party-needs-own-review"
         description=("A person in the submitted blocked ownership set is also a party. Obtain a separate scoped "
@@ -113,9 +119,9 @@ def _regulatory(r, existing):
     rows = [check("filing-scope", state, code, "Export counsel", description,
                   "Rebuild the screen for the actual movement, recipient, ownership and use.",
                   rule="filing-scope", basis=[subject, filed, parties, p["roles"]["consignee"],
-                  ownership.get("target"), conflicts, active, asserted,
+                  ownership.get("target"), conflicts, active, asserted, custodian if overlap else None,
                   {k:facts.get(k) for k in ("userHQ","parentHQ","consigneeHQ","consigneeParentHQ")}],
-                  refs=["consignee", "end-user", "ownership", "screening"], reads=["proposal.route", "proposal.roles", "regulatory"],
+                  refs=["consignee", "end-user", "ownership", "screening"], reads=["proposal.route", "proposal.roles", "regulatory", "custody.current"],
                   question="Is this the same leg and user?", zh="是否為同一運送階段及使用者？",
                   sources=["trade"])]
     assessed = {x["id"]: x for x in existing}
@@ -200,7 +206,11 @@ def _operations(packet):
 def _current(r):
     checks, graph, records = evidence.assess(r)
     checks.extend(evidence.custody(r))
-    cash_checks, money = economics.projection(r)
+    unreconciled = (any(x["id"]=="liquidity" and x["state"]!="supported" for x in checks)
+                    and any(e["kind"]=="outflow" and e["recordedOn"]<=r["asOf"]
+                            and e["on"]<min(r["asOf"],r["actionDate"])
+                            for e in r["finance"]["ladder"]))
+    cash_checks, money = economics.projection(r, unreconciled=unreconciled)
     checks.extend(cash_checks)
     commercial, security = obligations.assess(r, checks, money)
     checks.extend(commercial)
@@ -307,7 +317,7 @@ def compare(previous, current):
     for k in shared:
         a, b = before[k], after[k]
         pairs.append((a["scopeSha256"] == b["scopeSha256"], a["basisSha256"] == b["basisSha256"],
-                      not new["retrospective"], a["state"], b["state"]))
+                      not (old["retrospective"] or new["retrospective"]), a["state"], b["state"]))
     stable, changed = [], []
     for k, pair, retain in zip(shared, pairs, kernel.unchanged(pairs), strict=True):
         scope, basis, fresh, former, now = pair
@@ -361,9 +371,23 @@ def compare(previous, current):
     # A favorable older copy cannot settle newly reported adverse information.
     # Keep old remedies separate from actual business changes such as reducing
     # a proposed amount. Within one day the available clock cannot prove order.
-    def attested(report,key):
-        return max((r["recordedOn"] for r in report["observations"] if r["link"]==key
-                    and r["status"]=="current" and r["role"]=="verifier"), default="")
+    ancestry=None
+    def fresh(link, cutoff=""):
+        nonlocal ancestry
+        if after.get(link,{}).get("state")!="supported":
+            return False
+        if ancestry is None:
+            visible=new["observations"]
+            active={k:[] for k in after}
+            for r in visible:
+                if r["status"]=="current":
+                    active[r["link"]].append(r)
+            ancestry=evidence._ancestry(active,visible)
+        # A new signature from a dependent source cannot refresh an older
+        # independent pair. Retain a matching live assertion for the new check.
+        day=max(cutoff,old["asOf"])
+        candidates=[r for r in ancestry[link] if r["role"]=="claimant" or r["recordedOn"]>day]
+        return evidence._paired(candidates)[-1]
     for key,link in (("continuity","solvency"),("performance","contract"),
                      ("legal-direction","screening"),
                      ("bank-exception","presentation"),("control-transfer","control"),
@@ -371,7 +395,7 @@ def compare(previous, current):
                      ("deposit-security","reservation")):
         if (key in before and before[key]["state"] in ("block","conflict") and
                 after[key]["state"]=="supported" and
-                attested(new,link)<=max(attested(old,link), old["asOf"])):
+                not fresh(link)):
             dropped.append(key)
     # Changing the proposed amount alone can genuinely cure an overage.
     # Replacing the books, contract cap or a measured recovery time is a
@@ -380,6 +404,8 @@ def compare(previous, current):
     # the adverse result, even if a reviewer also changes the nominal amount.
     guards = (
         ("invoice-balance","invoice","terms.faceMinor terms.paidMinor"),
+        ("beneficiary-right","collection","terms.collectionBasis"),
+        ("competing-claims","priority","terms.security terms.seniorMinor terms.law terms.asset"),
         ("presentation-match","undertaking","terms.faceMinor terms.paidMinor terms.expiry"),
         ("presentation-match","presentation","terms.presentedOn terms.documents terms.bankDeadline"),
         ("bank-role","undertaking","terms.independent terms.bankRole terms.instrumentType terms.law"),
@@ -396,7 +422,7 @@ def compare(previous, current):
         return (key in before and link in before and before[key]["state"] in ("block","conflict")
                 and key in after and after[key]["state"] in ("supported","open")
                 and any(get(previous,field)!=get(current,field) for field in fields)
-                and attested(new,link)<=max(attested(old,link),old["asOf"]))
+                and not fresh(link))
     for key,link,fields in guards:
         if requires_update(key,link,fields.split()):
             dropped.append(key)
@@ -408,13 +434,12 @@ def compare(previous, current):
                 link = EVIDENCE_OWNERS.get(field.split(".",1)[-1])
                 if link and requires_update(key,link,[field]):
                     dropped.append(key)
-    if "capital-stress" in before:
-        active_flows = {v["id"]:v for v in current["finance"]["ladder"] if v["recordedOn"]<=new["asOf"]}
-        for v in previous["finance"]["ladder"]:
-            if (v["recordedOn"]<=old["asOf"] and v["kind"]=="outflow" and v["basis"]=="committed" and
-                    v["on"]>=new["asOf"] and active_flows.get(v["id"])!=v and
-                    attested(new,"liquidity")<=max(attested(old,"liquidity"), old["asOf"])):
-                dropped.append("capital-stress")
+    dropped.extend(continuity.unresolved_bounds(old,new,before,after,fresh))
+    if "capital-stress" in before and continuity.past_due(previous,current,fresh):
+        dropped.append("capital-stress")
+    if ("custody-chain" in before and continuity.rewritten_leg(previous,current)
+            and before["custody-chain"]["state"] in ("conflict","block")):
+        dropped.append("custody-chain")
     # Component lots have no implicit amendment operation. Replacing a count
     # in place or dropping a certificate cannot remedy an earlier adverse lot.
     def production(req):
@@ -437,7 +462,7 @@ def compare(previous, current):
                      previous["components"]["producedOn"]!=(current.get("components") or {}).get("producedOn"))):
                 dropped.append(k)
     unsettled = sorted(set(dropped))
-    stop = any(before[k]["state"] in ("block","conflict") for k in unsettled)
+    stop = continuity.stop_keys(old,new,unsettled)
     handoff = ("hold-proposal" if stop or new["blocking"] else
                "seek-evidence" if unsettled and not new["retrospective"] else new["handoff"])
     record = {
@@ -446,7 +471,7 @@ def compare(previous, current):
         "reconsidered": changed, "added": sorted(after.keys() - before.keys()),
         "removed": sorted(before.keys() - after.keys()), "permissions": new["permissions"],
         "method": "Full re-evaluation at each cutoff. Unchanged identifies findings with the same scope, "
-                  "basis and state. Resolve omitted adverse records before relying on the new packet. No earlier authorization transfers.",
+                  "basis and state. Reconcile omitted objections and earlier limits against the requested amount. No earlier authorization transfers.",
     }
     record["digest"] = sha(record)
     return schema.clean(record)

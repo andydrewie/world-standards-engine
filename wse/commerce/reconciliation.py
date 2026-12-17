@@ -65,7 +65,7 @@ class Origins:
     predecessor cycle precludes positive reliance. Integer sets bound memory
     on long chains. No recursive walk on user-supplied input.
     """
-    def __init__(self, packets):
+    def __init__(self, packets, *, mandate=None):
         labels, tokens, named = (defaultdict(set) for _ in range(3))
 
         def add(key, ids, issuers, roots):
@@ -91,6 +91,14 @@ class Origins:
                 add(r["instrument"],components._names(*ids),{r["issuer"],r["control"]},
                     components._names(*r["roots"]))
 
+        if mandate is not None:
+            # These handles can also be cited by an admitted upstream source.
+            # Give each end its own local node and follow its named parents.
+            for label,party in (("origin","party"),("front","verifier")):
+                key = ("mandate",label)
+                source = mandate[label]
+                tokens[key].update((source,mandate[party]))
+                named[key].add(source)
         alphabet={v:i for i,v in enumerate(sorted(set().union(*tokens.values())))}
         self.origins = {s:sum(1<<alphabet[x] for x in values) for s,values in tokens.items()}
         waiting = {s:{p for handle in refs for p in labels.get(handle,())} for s,refs in named.items()}
@@ -107,6 +115,10 @@ class Origins:
                 if not waiting[child]:
                     ready.append(child)
         self.untrusted={s for s,parents in waiting.items() if parents}
+
+    def independent_mandate(self):
+        a,b=("mandate","origin"),("mandate","front")
+        return a not in self.untrusted and b not in self.untrusted and not self.origins[a] & self.origins[b]
 
     def separate(self,a,b):
         x,y = a["source"],b["source"]

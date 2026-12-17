@@ -4,7 +4,7 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from . import kernel
 from .findings import check
-from .profile import PHYSICAL, invoice_claims, relationship, required
+from .profile import PHYSICAL, invoice_claims, relationship, required, subjects
 from .wire import canonical, sha
 
 
@@ -41,6 +41,15 @@ def _latest(packet, key):
                 if e["access"] == "review" and e["observedOn"] <= packet["actionDate"]]
     elif key == "liquidity":
         rows = packet["finance"]["ladder"]
+        cutoff = min(packet["asOf"], packet["actionDate"])
+        # Cash is an opening balance. A same-day record cannot prove settlement
+        # of that day's expenses. A later reconciliation may replace the balance.
+        from datetime import date, timedelta
+        passed = max((e["on"] for e in rows if e["recordedOn"] <= packet["asOf"]
+                      and e["kind"] == "outflow" and e["on"] < cutoff), default=None)
+        if passed:
+            return max((date.fromisoformat(passed)+timedelta(days=1)).isoformat(),
+                       max(e["recordedOn"] for e in rows if e["recordedOn"] <= packet["asOf"]))
     elif key == "presentation":
         return packet["terms"]["presentedOn"] or ""
     elif key == "collection":
@@ -258,7 +267,7 @@ def assess(packet):
         basis_rows = [v for v in visible if v["id"] in visible_refs]
         evidence_refs = [v["id"] for v in basis_rows]
         path = [f"links/{key}", *[s[1:] if s.startswith("$") else "proposal." + s
-                                  for s in spec["fields"]]]
+                                  for s in subjects(packet, spec) if s != "$invoiceClaims"]]
         if key == "contract" and packet["action"] not in ("credit", "guarantee"):
             path.append("terms.dispute")
         if key == "collection":

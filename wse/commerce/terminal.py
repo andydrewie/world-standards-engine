@@ -38,17 +38,28 @@ def brief(op, value, language="en"):
         if op == "trace":
             x = x["result"]
         yield route(x["handoff"]) + "  ·  " + x["handoff"]
-        if "current" in x:
+        comparison = "current" in x
+        if comparison:
+            from .continuity import limit, stop_keys
             yield line(tr("Earlier","先前"),route(x["previous"]["handoff"]))
             yield line(tr("Retained","支持仍有效"),ids(x["retainedSupport"]))
             yield line(tr("Rechecked","重查"),ids(r["id"] for r in x["reconsidered"]))
             yield line(tr("History open","歷史待查"),ids(x["unresolvedHistory"]))
+            stops=stop_keys(x["previous"], x["current"], x["unresolvedHistory"])
+            if stops:
+                yield line(tr("Carried stops","前案續停"),ids(stops))
+                for key in stops:
+                    cap=limit(x["previous"],key)
+                    if cap is not None and x["current"]["proposal"]["amountMinor"]>cap:
+                        yield line(tr("Prior limit","先前上限"),key+" · "+dollars(cap))
+            if x["unresolvedHistory"]:
+                yield line(tr("New file alone","僅看新資料"), route(x["current"]["handoff"]))
             x = x["current"]
         p = x["proposal"]
         yield line(tr("Action","擬議行動"),f"{x['action']}  {p['id']}  r{p['revision']}  {x['actionDate']}")
         yield line(tr("Known by","資訊截至"),x["asOf"])
-        yield line(tr("Stops","停止原因"),ids(x["blocking"]))
-        yield line(tr("Unresolved","仍待釐清"),ids(x["open"]))
+        yield line(tr("Current stops","本次停止原因") if comparison else tr("Stops","停止原因"),ids(x["blocking"]))
+        yield line(tr("Current gaps","本次待查") if comparison else tr("Unresolved","仍待釐清"),ids(x["open"]))
         for k, en, tc in (("requestMinor","Request","金額"),("reserveCeilingMinor","Cash test only","僅現金測試"),
                           ("maximumMinor","Numeric ceiling","數值上限")):
             if x["calculations"].get(k) is not None:

@@ -206,6 +206,23 @@ def subjects(packet, spec):
         return [*spec["fields"], "$terms.dispute"]
     if key == "collection" and invoice_claims(packet):
         return [*spec["fields"], "$invoiceClaims"]
+    if packet["action"] == "export":
+        # These are institutional review scopes. A change requests a new
+        # interpretation; it does not itself invalidate a legal instrument.
+        f = packet.get("regulatory") or {}
+        additional = ""
+        if key == "screening" and (f.get("ofacAuthorization") or f.get("dataCenter")
+                                      or f.get("groupAccess") or f.get("aggregateTPP")):
+            additional = (LOT + " use shipment contract invoice account currency amountMinor instrument"
+                          " $actionDate $regulatory.dataCenter $regulatory.groupAccess $regulatory.aggregateTPP"
+                          " $regulatory.eccn $regulatory.subjectEAR $regulatory.userHQ $regulatory.parentHQ"
+                          " $regulatory.consigneeHQ $regulatory.consigneeParentHQ")
+        if key == "end-use" and f.get("licenseMatches") is not True:
+            additional = "shipment route.origin route.leg roles.seller $actionDate"
+        if key == "license" and f.get("listedRestriction"):
+            additional = "roles.payer roles.beneficiary roles.financier contract amountMinor currency"
+        if additional:
+            return list(dict.fromkeys([*spec["fields"], *additional.split()]))
     return spec["fields"]
 
 
@@ -237,6 +254,14 @@ def bind(request, spec):
         if path.startswith("roles."):
             parties[path.split(".")[1]] = sha(entities[item]) if item in entities else None
         related = set()
+        if path == "$regulatory.ownership" and isinstance(item, dict):
+            # A stable local alias may now identify a different company.
+            # Bind intermediate legal persons as well as the direct roles.
+            aliases = {item.get("target"), *item.get("blocked", [])}
+            for edge in item.get("stakes", []):
+                aliases.update((edge["entity"], edge["owner"]))
+            direct = {_read(request, name) for name in spec["fields"] if name.startswith("roles.")}
+            related.update(aliases - direct - {None})
         if path == "$finance.alternate" and item:
             related.add(item)
         if path == "$custody" and item:
@@ -252,6 +277,10 @@ def bind(request, spec):
 
 
 def relationship(request, spec):
+    relation = spec["relation"]
+    if spec["id"] == "undertaking" and request["terms"]["bankRole"] != "issuer":
+        relation = {"adviser": "advises-on", "confirmer": "confirms"}.get(
+            request["terms"]["bankRole"], "role-under-review")
     return {"id": spec["id"], "from": _read(request, spec["left"]),
-            "relation": spec["relation"], "to": _read(request, spec["right"]),
+            "relation": relation, "to": _read(request, spec["right"]),
             "scope": bind(request, spec)}

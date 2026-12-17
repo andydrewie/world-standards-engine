@@ -3,7 +3,7 @@ import {canonical, contracts, hash, matches, parse, requireThat as check} from '
 
 const finding = ['supported', 'open', 'block', 'conflict', 'outside']
 const provenance = ['current', 'other-scope', 'expired', 'not-effective', 'superseded', 'withdrawn',
-  'unresolved', 'unreviewed', 'wrong-method', 'not-fact', 'not-assertion', 'predates-event']
+  'unresolved', 'unreviewed', 'wrong-method', 'not-fact', 'not-assertion', 'predates-event', 'unresolved-correction']
 const closed = Object.freeze({approve: false, authorize: false, execute: false, publish: false})
 const same = (a, b) => canonical(a) === canonical(b)
 const keys = rows => rows.map(x => x.id)
@@ -102,7 +102,7 @@ function graph(r, checks) {
     }
     for (const x of item.excluded ?? []) {
       const o = obs.get(x.id)
-      check(x.id === undefined ? x.reason === 'restricted' : o?.link === link.id && o.status === x.reason
+      check(x.id === undefined ? ['restricted', 'access-ambiguity'].includes(x.reason) : o?.link === link.id && o.status === x.reason
         && o.status !== 'current', 'excluded')
     }
   }
@@ -171,11 +171,37 @@ function report(r, bytes) {
   }}
 }
 
+// Reconstruct the hold from the two reports. Only a prior limit on the
+// same right can make an unresolved old balance a binding objection.
+function priorStops(p, r, id) {
+  if (p.blocking.includes(id)) return true
+  const a = p.proposal, b = r.proposal, caps = p.calculations.ceilingComponents ?? {}
+  const sameFacility = a.facility === b.facility && a.roles.payer === b.roles.payer
+  let limit
+  if (a.currency !== b.currency) return false
+  switch (id) {
+    case 'invoice-balance':
+      if (a.invoice === b.invoice && a.contract === b.contract) limit = caps.unpaid
+      break
+    case 'presentation-match':
+      if (a.instrument === b.instrument) limit = p.calculations.bank?.remainingMinor
+      break
+    case 'capital-stress': if (sameFacility) limit = caps.reserve; break
+    case 'capital-cap': if (sameFacility) limit = caps.gross; break
+    case 'commitment-limit':
+      if (a.order === b.order && a.contract === b.contract) limit = caps.mandate
+      break
+    case 'security-limit':
+      if (a.facility === b.facility && a.invoice === b.invoice && a.lot === b.lot) limit = caps.security
+  }
+  return Number.isSafeInteger(limit) && b.amountMinor > limit
+}
+
 function compare(c, before, after) {
   integrity(c)
   const {current: r, previous: p} = c
   check(r.action === p.action && r.proposal.id === p.proposal.id && r.asOf >= p.asOf
-    && (same(r.proposal, p.proposal) || r.proposal.revision > p.proposal.revision), 'case')
+    && ((same(r.proposal, p.proposal) && r.actionDate === p.actionDate) || r.proposal.revision > p.proposal.revision), 'case')
   sameSet(c.added, [...after.keys()].filter(id => !before.has(id)), 'added')
   sameSet(c.removed, [...before.keys()].filter(id => !after.has(id)), 'removed')
   const common = [...after.keys()].filter(id => before.has(id))
@@ -193,8 +219,10 @@ function compare(c, before, after) {
   }
   sameSet(c.retainedSupport, c.unchanged.filter(id => after.get(id).state === 'supported'), 'retained')
   check(unique(c.unresolvedHistory) && c.unresolvedHistory.every(id => before.has(id)), 'history')
-  const gaps = [...r.open, ...c.unresolvedHistory]
-  check(c.handoff === direction(r.blocking, gaps, r.retrospective)[0], 'change-handoff')
+  const stop = c.unresolvedHistory.some(id => priorStops(p, r, id))
+  const route = stop || r.blocking.length ? 'hold-proposal' :
+    (c.unresolvedHistory.length && !r.retrospective ? 'seek-evidence' : r.handoff)
+  check(c.handoff === route, 'change-handoff')
 }
 
 function question(item) {

@@ -379,7 +379,8 @@ def report(value, comparison=False):
         current = value["current"]
         pending = value["unresolvedHistory"]
         need(set(pending)<=keys.keys() and sorted(set(pending))==pending,"unknown or duplicate unsettled check")
-        hold = any(keys[k] in ("block","conflict") for k in pending)
+        from .continuity import stop_keys
+        hold = stop_keys(value["previous"],current,pending)
         expected = ("hold-proposal" if hold or current["blocking"] else
                     "seek-evidence" if pending and not current["retrospective"] else current["handoff"])
         need(expected==value["handoff"],"inconsistent revision handoff")

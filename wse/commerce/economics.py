@@ -49,14 +49,14 @@ def _usd(x):
     return f"{'-' if x < 0 else ''}USD {abs(x)//100:,}.{abs(x)%100:02}"
 
 
-def _cash(packet):
+def _cash(packet, *, unreconciled=False):
     """Protect base costs at inception and bridge review to the action's 30-day window."""
     p, f, terms = (packet[k] for k in ("proposal", "finance", "terms"))
     reserve, _, _ = PROFILES["balanced"]
     integrate = terms["integrateMinor"] if packet["action"] == "acquire" else 0
     costs = [f["committedMinor"], f["stressMinor"]]
     required = sum(v for v in costs if v is not None)
-    complete = None not in costs
+    complete = None not in costs and not unreconciled
     start = date.fromisoformat(packet["actionDate"]).toordinal()
     # Negative offsets are known commitments before a proposed future action.
     # A retrospective review keeps day zero at the action and revises its evidence.
@@ -105,7 +105,7 @@ def _cash(packet):
     )
 
 
-def projection(packet):
+def projection(packet, *, unreconciled=False):
     p, f = packet["proposal"], packet["finance"]
     floor, concentration, gap = PROFILES["balanced"]
     need((floor, concentration, gap) == (LIMITS["reserveMinor"], LIMITS["shareBps"], LIMITS["gapDays"]),
@@ -130,12 +130,13 @@ def projection(packet):
                              basis=[inputs, data], reads=paths, question=question, zh=zh,
                              refs=refs, sources=["capital"], basis_kind="decision"))
 
-    state, cash = _cash(packet)
+    state, cash = _cash(packet, unreconciled=unreconciled)
     c.update(cash)
     amount = p["amountMinor"]
     upper = cash["reserveUpperBoundMinor"]
     bound = "ceiling" if cash["reserveCeilingMinor"] is not None else "upper bound"
     add("capital-stress", state, "Treasury",
+        ("A prior outflow passed its due date without a fresh balance. " if unreconciled else "") +
         f"Reserve {_usd(floor)}. Cash-test {bound} before the proposed {_usd(amount)} is {_usd(upper)}.",
         "Reconcile cash, intervening payments, the action's 30-day outflows and stress allowance. "
         "Reprice or stage only after review.",

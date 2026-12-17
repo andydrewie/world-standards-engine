@@ -134,8 +134,10 @@ def _reconcile(packets, pool, search):
     # adverse claims. Only a usable opinion can establish favorable terms.
     if search:
         assets.update(k for k in (search["warehouseRight"],search["productionRight"]) if k)
-        if pool:
-            assets.add(pool["origin"])
+    # The applicant submitted this pool in the common file. Its visibility
+    # does not depend on permission to read the separate signer's opinion.
+    if pool:
+        assets.add(pool["origin"])
     claims,policies = {},{k:[] for k in ACTIONS}
     for lane,r in packets.items():
         for c in r["terms"]["claims"]:
@@ -246,7 +248,8 @@ def _join(bundle):
             (review["warehouseRight"]==review["productionRight"])!=(review["relation"]=="shared")):
         return "unreconciled-rights"
     if ({review["party"],review["origin"]} & {review["verifier"],review["front"]} or
-            review["method"]!="mandate-check"):
+            review["method"]!="mandate-check" or
+            not reconciliation.Origins(visible, mandate=review).independent_mandate()):
         return "uncorroborated"
     need(type(review["subject"]) is str and len(review["subject"])==64,"invalid crosswalk digest")
     if review["subject"]!=_basis(visible,pool,review):

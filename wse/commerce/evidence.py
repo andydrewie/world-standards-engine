@@ -1,0 +1,234 @@
+"""Dated assertions, independent corroboration, scoped corrections and physical custody."""
+from __future__ import annotations
+
+from collections import Counter, defaultdict
+from . import kernel
+from .findings import check
+from .profile import PHYSICAL, relationship, required
+from .wire import canonical, sha
+
+
+def _usable_record(rec, spec):
+    # The submitting institution is responsible for authenticating these attestations.
+    # A verified method on a declaration alone is never a fact.
+    if not rec["reviewer"] or rec["reviewer"] == rec["issuer"]:
+        return "unreviewed"
+    if rec["value"] is None:
+        return "unresolved"
+    if rec["role"] == "verifier":
+        if rec["kind"] != "fact":
+            return "not-fact"
+        if rec["method"] != spec["method"]:
+            return "wrong-method"
+    elif rec["kind"] not in ("declaration", "fact"):
+        return "not-assertion"
+    return None
+
+
+def _separate(left, right):
+    # Different filenames, staff members and methods do not imply different origins.
+    if left["reviewer"] == right["issuer"] or right["reviewer"] == left["issuer"]:
+        return False
+    return not ({left[k] for k in ("origin", "issuer", "id", "source")}
+                & {right[k] for k in ("origin", "issuer", "id", "source")})
+
+
+def _index(packet, specs):
+    known, effective = packet["asOf"], packet["actionDate"]
+    records = packet["evidence"]
+    states = kernel.currency(records, effective, known)
+    displaced = set()
+    for rec, state in zip(records, states, strict=True):
+        # The validity end of a newer document cannot revive a superseded document.
+        # A restricted correction suspends reliance even when its contents are withheld.
+        if state not in {"later", "not-effective"} and rec["validFrom"] <= effective:
+            displaced.update(rec["supersedes"])
+    indexed, gaps, visible = defaultdict(list), defaultdict(list), []
+    for rec, state in zip(records, states, strict=True):
+        key = rec["link"]
+        if state == "later":
+            continue
+        if rec["access"] != "review":
+            gaps[key].append({"reason": "restricted"})
+            continue
+        if rec["id"] in displaced:
+            state = "superseded"
+        if state == "current":
+            expected = relationship(packet, specs[key])
+            if canonical(rec["scope"]) != canonical(expected["scope"]):
+                state = "other-scope"
+            else:
+                state = _usable_record(rec, specs[key]) or "current"
+        if state == "current":
+            indexed[key].append(rec)
+        else:
+            gaps[key].append({"id": rec["id"], "reason": state})
+        visible.append({"link": key, "status": state, **{k: rec[k] for k in (
+            "id", "issuer", "origin", "source", "reviewer", "kind", "role", "method",
+            "validFrom", "validThrough", "recordedOn", "value", "disclose", "limit")},
+            "scopeSha256": sha(rec["scope"]),
+            "withdrawnOn": rec["withdrawnOn"] if rec["withdrawnOn"] and rec["withdrawnOn"] <= known else None})
+    return indexed, gaps, sorted(visible, key=lambda x: x["id"])
+
+
+def _paired(records):
+    claims = [r for r in records if r["role"] == "claimant"]
+    verified = [r for r in records if r["role"] == "verifier"]
+    pair = any(a["value"] and b["value"] and _separate(a, b) for a in claims for b in verified)
+    return (any(r["value"] for r in claims), any(not r["value"] for r in claims),
+            any(r["value"] for r in verified), any(not r["value"] for r in verified), pair)
+
+
+def _label(state, flags, exclusions):
+    yes, no, checked, negative, agreeing_pair = flags
+    if state == "conflict":
+        return ("opposed", "Current records disagree about this same proposition.",
+                "Reconcile the adverse record with the issuer. Preserve both accounts.")
+    if state == "block":
+        return ("refuted", "A current reviewed verification refutes this requirement.",
+                "Stop this proposal and resolve the adverse finding or change the terms.")
+    if state == "supported":
+        return ("corroborated", "The assertion and a separately sourced check agree on these terms.",
+                "Retain the two sources and revisit them if the scope changes.")
+    if yes and checked and not agreeing_pair:
+        return ("dependent", "The apparent confirmation shares an origin, issuer or review dependency.",
+                "Obtain an independent check from a different source.")
+    if no and not negative:
+        return ("unconfirmed-adverse", "An unconfirmed adverse assertion requires investigation.",
+                "Ask the responsible reviewer to confirm or refute the assertion.")
+    priority = ("other-scope", "expired", "withdrawn", "superseded", "restricted",
+                "not-effective", "wrong-method", "not-fact", "not-assertion", "unreviewed", "unresolved")
+    reason = next((v for v in priority if any(g["reason"] == v for g in exclusions)), None)
+    if reason:
+        return (reason, "The required assertion or check is unavailable for this review.",
+                "Resolve the exclusion shown in the evidence record and check the current terms.")
+    if yes:
+        return ("declaration-only", "An assertion is present without an independent verification.",
+                "Obtain the independent check using the required method.")
+    return ("missing-claim" if checked else "missing",
+            "No applicable assertion and independent confirmation were established.",
+            "Obtain the first-party record and its independent check.")
+
+
+def assess(packet):
+    specs = required(packet["action"])
+    provided = {i["id"]: i for i in packet["links"]}
+    indexed, gaps, visible = _index(packet, specs)
+    flags = [_paired(indexed[k]) for k in specs]
+    results, graph = [], []
+    for (key, spec), bits, state in zip(specs.items(), flags, kernel.reconcile(flags), strict=True):
+        edge = relationship(packet, spec)
+        rows = sorted(indexed[key], key=lambda x: x["id"])
+        reason, why, follow = _label(state, bits, gaps[key])
+        attached = provided.get(key)
+        mismatch = []
+        if attached is not None:
+            before = attached["scope"].get("terms", {})
+            before = before if isinstance(before, dict) else {}
+            mismatch = [path for path, value in edge["scope"]["terms"].items()
+                        if path not in before or canonical(value) != canonical(before[path])]
+        if state not in {"block", "conflict"}:
+            if attached is None:
+                state, reason, why = "open", "missing-link", "The relationship is absent."
+            elif canonical(attached) != canonical(edge):
+                state, reason, why = "open", "changed-link", "The recorded relationship covers different terms."
+            elif any(v is None for v in edge["scope"]["entities"].values()):
+                state, reason, why = "open", "unresolved-party", "A named role lacks an identified legal entity."
+            if reason in {"missing-link", "changed-link", "unresolved-party"}:
+                follow = "Identify the correct parties and obtain matching records for the revised link."
+        # Include only as-known, decision-relevant material in basis fingerprints.
+        # A future withdrawal is not an input to yesterday's review.
+        visible_refs = {r["id"] for r in rows}
+        basis_rows = [v for v in visible if v["id"] in visible_refs]
+        evidence_refs = [v["id"] for v in basis_rows]
+        path = [f"links/{key}", *[s[1:] if s.startswith("$") else "proposal." + s
+                                  for s in spec["fields"]]]
+        out = check(key, state, reason, spec["owner"], why, follow,
+                    rule="evidence." + key, basis=[spec, attached, basis_rows, reason],
+                    scope=edge, refs=evidence_refs, reads=path, question=spec["question"], zh=spec["zh"],
+                    sources=[spec["reference"]])
+        out["excluded"] = sorted(gaps[key], key=canonical)
+        out["changedTerms"] = sorted(mismatch)
+        out["method"] = spec["method"]
+        results.append(out)
+        graph.append({**edge, "state": state, "assertion": spec["question"], "review": key,
+                      "limit": spec["limitation"], "observations": evidence_refs,
+                      "decision": packet["proposal"]["id"]})
+    return results, graph, visible
+
+
+def custody(packet):
+    """Reconcile the observed leg. A future contemplated shipment has no receipt yet."""
+    if packet["action"] not in PHYSICAL:
+        return []
+    p, data = packet["proposal"], packet["custody"]
+    known, effective = packet["asOf"], packet["actionDate"]
+    subject = {k: p[k] for k in ("lot", "product", "quantity", "site")}
+    events = [] if data is None else [e for e in data["events"]
+                                       if e["recordedOn"] <= known and e["observedOn"] <= effective
+                                       and e["access"] == "review"]
+    visible = sorted(events, key=lambda e: (e["observedOn"], e["id"]))
+    base = {} if data is None else {k: data[k] for k in ("current", "serialFirst", "serialLast")}
+    state, code = "supported", "reconciled"
+    issues = []
+    gaps = []
+    people = {i["id"] for i in packet["entities"]}
+    pending = None
+    holder = None
+    seal = None
+    observed_steps = Counter(e["step"] for e in events)
+    if data is None or not data["current"] or not visible:
+        gaps.append("missing-custody")
+    if data is not None and data["serialLast"] - data["serialFirst"] + 1 != p["quantity"]:
+        issues.append("serial-range")
+    for e in visible:
+        if e["observedOn"] > e["recordedOn"]:
+            issues.append("recorded-before-observation")
+        if any(e[k] != p[k] for k in ("quantity", "product", "lot")):
+            issues.append("wrong-goods")
+        if any(e[k] != data[k] for k in ("serialFirst", "serialLast")):
+            issues.append("wrong-serials")
+        if e["source"] not in people or e["recipient"] not in people:
+            gaps.append("unidentified-custodian")
+        if not e["seal"]:
+            gaps.append("missing-seal")
+        if seal and e["seal"] and seal != e["seal"]:
+            issues.append("broken-seal")
+        seal = e["seal"]
+        if e["step"] == "commission":
+            if holder is not None or pending or e["source"] != e["recipient"] or e["site"] != p["site"]:
+                issues.append("invalid-commission")
+            holder = e["recipient"]
+        elif e["step"] == "dispatch":
+            if pending:
+                issues.append("overlapping-dispatch")
+            if not holder:
+                gaps.append("unobserved-holder")
+            elif e["source"] != holder:
+                issues.append("wrong-dispatcher")
+            pending = e
+        else:
+            if pending is None:
+                gaps.append("unobserved-dispatch")
+            elif any(e[k] != pending[k] for k in ("source", "recipient")):
+                issues.append("broken-handoff")
+            pending, holder = None, e["recipient"]
+    if pending or not observed_steps["receive"] or not observed_steps["commission"]:
+        gaps.append("unclosed-chain")
+    elif data and data["current"] and holder != data["current"]:
+        issues.append("other-custodian")
+    if issues:
+        state, code = "conflict", issues[0]
+    elif gaps:
+        state, code = "open", gaps[0]
+    out = check("custody-chain", state, code, "Logistics",
+                {"supported": "The serial range, quantity, seal and transfers match through the staging depot.",
+                 "open": "An observed leg or custodian is missing.",
+                 "conflict": "The observations cannot all describe one consistent transfer."}[state],
+                "Reconcile serials, seals, the sender and the receiving depot. Verify final delivery separately.",
+                rule="trace.chain", basis=[base, visible], scope=subject, sources=["trace"],
+                reads=["custody", "proposal.lot", "proposal.quantity", "proposal.product", "proposal.site"],
+                refs=[e["id"] for e in visible], question="Do dispatch and receipt reconcile?",
+                zh="出貨與收貨紀錄是否一致？")
+    out["issues"] = sorted(set(issues + gaps))
+    return [out]

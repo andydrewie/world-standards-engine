@@ -107,6 +107,7 @@ def schedule(opts,out):
     local("comparison","counterfactual-test","economics.py","-economics",root=True)
     mod("comparison","experiments.study","--check")
     mod("comparison","experiments.effects","--check")
+    local("comparison","net-benefit","study.py --check")
     local("comparison","incumbents","evidence.py")
     local("comparison","incumbents","model.py --check","-queues")
     mod("comparison","asymmetry.study","--check")

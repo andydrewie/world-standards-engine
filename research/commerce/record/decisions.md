@@ -159,3 +159,19 @@ State the algebraic claims separately from record quality and the live transacti
 The private [verification script](../../../scripts/verify-commerce) checks both the reproducible successes and the known disagreements. A matched failure is useful evidence. Only the stricter release criterion may treat that criterion as passed after the original controls and required holds both succeed. Track first versions, mitigations and residual blocks separately. Never issue a live action from the demonstrator.
 
 The portable reader contains saved evaluations and can explain which inputs produced them. The local operator desk runs new evaluations. The two must agree on shared inputs. No caller can use the offline reader as an authorization token. The evidence package may carry source locators and fingerprints but excludes raw restricted materials, private institutional files and any data room.
+
+## 28 · Reconcile independent movement amounts before using a pooled ceiling
+
+A matching invoice total can conceal two opposite posting differences. Check each shipment against separately authorized supporting amounts, the planned date for each part and the exact authorization. Distinguish delivered price, port value and allocation against an instrument. Never infer one basis solely from another. Preserve the [failed cases and revised comparison](../basis-test/assessment.md). Keep the [two-limit proof](../limit-proof/README.md) separate from the completeness of an event register or concurrency control in an actual system.
+
+## 29 · A name in a list is not an assignment
+
+A collection of companies named together can disappear in an exact-party search. [Index the literal mentions](../mentions/mentions.md) with sources and dates independently of transaction roles. The index can aid retrieval. It cannot supply a supply agreement, ownership interest, payment or access right for a specific transaction. Never use the later presence of a company to supply an earlier missing link.
+
+## 30 · Measure the best lawful alternative
+
+A desk may improve its own process, reuse a bilateral confirmation or decline an optional lookup. A margin assuming zero prior mitigation can disappear when the incumbent already protects some of the same positions. [Keep the competing valuations](../net-benefit/README.md), the original first-referral measure and a second active-day sensitivity. Do not price the same rescue twice. Require an identified last opportunity and avoid extrapolation to an issuer.
+
+## 31 · Keep three funding questions separate
+
+An order record may precede both a loan and a serial-number report. The document used at a borrowing, a subsequent correction about the borrowing date and the delivery of a new report require different clocks. [The exercise](borrowing.md) tests one selected path in a filed form under fictional assumptions. Accepting a cluster does not in itself confer ownership or meet a separate insurance condition. Preserve uncertainty about confidential clauses, actual rights and the form of the next borrowing. The constraint on an asserted purchase basis is not bank availability.

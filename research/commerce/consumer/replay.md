@@ -80,3 +80,7 @@ bash research/commerce/consumer/catalog.sh
 At producer `eca248d64c06c71c2eb4ef24aa910cc95fcc403b67f983107ecb577c5152b695` the [broader review](../extensions/README.md) included 20 standalones and 45 comparisons. All 110 inner reports and requests plus 45 envelopes matched the Node checks. Outer decisions were 21 referrals, 17 requests for evidence and 27 holds. Ordered catalog SHA-256 was `1a88dce6e0ec5112c5218c7623787c2d667bc1c3d49b4faea172a94eacfe0e4b`. This is producer C in the history of this reader. It is unrelated to the A–D access conditions.
 
 第三次重播保留原始檔案的識別值。新版另比對 20 份單獨報告與 45 份前後比較。65 案中 21 案可送人工決策、17 案待補證、27 案暫停。兩次各自可送審的紀錄，比對後仍可能須暫停。請先讀最外層結果。
+
+Producer D includes the [expiry correction](../extensions/). A later license description can no longer erase a known earlier expiry without the required examination. Implementation `8f4c9c4c87b334fa69fe4651a2b3cc15973d004f3ab9d10fd6e2b9536c28ab8b` returned the same 21/17/27 split and 45 comparisons among 65 entries. The independently validated ordered digest changed to `e8b267a0398969a96da43b963f7a752f6c401d704a74718e6a30a011955abe4c`. A stable count does not imply identical results. The external pin caught the deliberate self-consistent rewrite again.
+
+第四次重播保留已知到期事實，要求另行覆核更新的許可文件。雖然 65 案的分流總數不變，新舊結果的摘要值不同。核對個案須使用相同版本及外部保存的識別值。

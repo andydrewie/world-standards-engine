@@ -121,7 +121,9 @@ async function sequencePage(){
    return `<div class="record flow"><div class="row"><strong>r${p.revision} → r${r.proposal.revision}</strong> ${tag(item.handoff)}</div>
     ${dl([[tr("Earlier file","先前資料"),p.asOf],[tr("Earlier request","先前申請"),money(p.amountMinor)],
         ...(p.unpaidMinor==null?[]:[[tr("Recorded balance","當時未付餘額"),money(p.unpaidMinor)]]),
-        [tr("Still unresolved","先前未解"),listText(item.unresolvedHistory)]])}</div>`;
+        [tr("Pair alone","單次比對"),listText(item.unresolvedHistory)],
+        ...(Object.keys(item.disposition.reconciled).length?[[tr("Reconciled later","其後解決"),listText(Object.keys(item.disposition.reconciled))]]:[]),
+        [tr("Still unresolved","尚未解決"),listText(item.disposition.remaining)]])}</div>`;
  }).join("");
  return intro+opts+form+`<div id="sequence-result" class="aside reverse"><div class="stack">
    ${outcome(v.handoff,tr("Full register","全部紀錄")+" · "+e(v.case)+" · r"+r.proposal.revision,explanation)}

@@ -104,6 +104,10 @@ def brief(op, value, language="en"):
             p = c["prior"]
             yield line(f'r{p["revision"]} → r{x["current"]["proposal"]["revision"]}',
                        f'{p["asOf"]}  {route(c["handoff"])}  ·  {ids(c["unresolvedHistory"])}')
+            if c["disposition"]["reconciled"]:
+                yield line(tr("Reconciled","其後解決"),ids(c["disposition"]["reconciled"]))
+            if c["disposition"]["discrepancies"]:
+                yield line(tr("Books differ","餘額不符"),ids(c["disposition"]["discrepancies"]))
             if p["unpaidMinor"] is not None:
                 yield line(tr("Earlier balance","先前未付餘額"), dollars(p["unpaidMinor"]))
         yield line(tr("New request","本次申請"), dollars(x["current"]["proposal"]["amountMinor"]))

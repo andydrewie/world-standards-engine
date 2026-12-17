@@ -11,7 +11,7 @@ from hmac import compare_digest
 from pathlib import Path
 import re
 
-from . import continuity, engine, schema, wire
+from . import continuity, dispositions, engine, schema, wire
 
 VERSION = "merchant-history/1"
 RESULT = "merchant-history-review/1"
@@ -86,17 +86,21 @@ def assess(request, register):
     now = _summary(current)
     comparisons = []
     stops, requests = set(), set()
-    for earlier in files[:-1]:
-        r = schema.report(engine.compare(earlier, files[-1]), comparison=True)
+    comparisons_raw = [schema.report(engine.compare(f, files[-1]), comparison=True) for f in files[:-1]]
+    history = [dispositions.Filing(f, r["previous"]) for f,r in zip(files[:-1],comparisons_raw,strict=True)]
+    final = dispositions.Filing(files[-1],current)
+    for i, r in enumerate(comparisons_raw):
         wire.need(r["current"]["digest"] == current["digest"] and r["permissions"] == NONE,
                   "unstable evaluation")
         prior = r["previous"]
-        pending = r["unresolvedHistory"]
-        binding = continuity.stop_keys(prior, current, pending)
+        held = dispositions.reconcile(history[i], history[i+1:], final, r)
+        pending = held["remaining"]
+        binding = held["binding"]
         stops.update(binding)
         requests.update(set(pending).difference(binding))
         comparisons.append(dict(prior=_summary(prior), handoff=r["handoff"],
-                                digest=r["digest"], unresolvedHistory=pending,
+                                digest=r["digest"], unresolvedHistory=r["unresolvedHistory"],
+                                disposition=held,
                                 blockingHistory=binding, retainedSupport=r["retainedSupport"],
                                 reconsidered=[v["id"] for v in r["reconsidered"]]))
     handoff = ("hold-proposal" if stops or current["blocking"] else
@@ -112,11 +116,13 @@ def assess(request, register):
                 limits=["The register is a separate trust assumption.",
                         "Unrecorded activity and missing originals outside the register remain unknown.",
                         "Each earlier file is compared to the candidate under the same selected policy.",
+                        "Dispositions record additional questions and intervening cures. Raw comparisons are retained.",
                         "Amounts are in USD cents. A numeric ceiling alone never decides eligibility.",
                         "No action is authorized."],
                 replay=dict(count=len(files), registerSha256=wire.sha(register),
                             sequenceSha256=wire.sha(request),
                             engine=current["reproducibility"]["implementationSha256"],
-                            reviewerSha256=sha256(Path(__file__).read_bytes()).hexdigest()))
+                            reviewerSha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+                            dispositionSha256=sha256(Path(dispositions.__file__).read_bytes()).hexdigest()))
     data["digest"] = wire.sha(data)
     return wire.clean(data)

@@ -1,0 +1,19 @@
+{
+  "files": {
+    "cases/commerce/experiments.json": "9cd663d1b6a3aed90eb93da92aba5d985262ebd093244f664ceb928752a49e35",
+    "research/commerce/option/assumptions.json": "136c9ec804566cce0cfaa3206d20a4a9d64f7c6980e0e9f3c634a7d14c8a918f",
+    "research/commerce/option/challenge.tsv": "9cef7093a1c4eb53356ba01479ba329c7d1a0e46623a1c4c71643dfb50035e91",
+    "research/commerce/option/design.md": "bfa79eb7c0cff167495a091758275dfc3ab8549fd658699859aee74df60974f5",
+    "wse/commerce/intervention.py": "0ac8547b8afd23f59b7bf3b311ff2cde1cb0b7b7cdf74b07d6ac26cf6757d7c7",
+    "wse/commerce/ledger.py": "ad8f1f7670c6f621566aaca8de8a7254c047e8a9fe0d29deb3d175fe64f65070",
+    "wse/commerce/scenarios.py": "e76c5544e203fe337b3b4d9a74876c9765f81ca9325e0e780192a6cf64b7d4d1"
+  },
+  "recordedUtc": "2026-12-17T13:18:00+00:00",
+  "rows": 16,
+  "scope": "New economic combinations on existing synthetic histories. Same machine reviewer designed tests and implementation. No external time witness or blind holdout.",
+  "targetAbsentAtLock": [
+    "wse/commerce/option.py",
+    "tests/commerce/test_option.py"
+  ],
+  "version": "option-challenge/1"
+}

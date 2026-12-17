@@ -1,0 +1,19 @@
+{
+  "version": "amendment-assumptions/1",
+  "label": "Synthetic scenario only. No observed commercial prices, remedy, outcome or probabilities.",
+  "default": {
+    "baseline": "A",
+    "candidate": "D",
+    "actor": "exporter",
+    "reviewDays": 0,
+    "baselineDays": 0,
+    "extraFeeMinor": 0,
+    "dailyCostMinor": 200000,
+    "stakeMinor": 10000000
+  },
+  "sourceOfScale": "research/commerce/experiments/study.py thresholds() uses the same $2,000 per day and $100,000 net adverse stake. Those are fictional stress parameters.",
+  "lagDays": [0, 1, 2, 3, 4, 5],
+  "billing": "The first observed selection per record is charged once. The hypothetical accounting ledger retains cumulative amounts after a correction. A surcharge, if supplied, is paid once by the candidate. No other implementation costs supplied.",
+  "waiting": "Elapsed whole calendar days after the request deadline while not yet ready, through the cutoff. A separate lawful-order stress.",
+  "remedy": "A timely signal can support asking. Independent legal, operational and counterparty action is required. A zero-realization alternative remains."
+}

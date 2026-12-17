@@ -1,0 +1,262 @@
+{
+  "version": "asymmetry-sources/1",
+  "retrievedUTC": "2026-12-17",
+  "policy": "Selected primary studies on writing, signaling, credibility and assisted review. Public documents and publisher or author abstracts only. No private records or source republication. Byte digests identify the response at retrieval. Dynamic metadata and HTML may change. Do not infer independent replication from multiple records of the same study.",
+  "records": [
+    {
+      "id": "AI-01",
+      "authors": "Shakked Noy and Whitney Zhang",
+      "title": "Experimental evidence on the productivity effects of generative artificial intelligence",
+      "edition": "Science 381 (2023), 187–192",
+      "doi": "10.1126/science.adh2586",
+      "locator": "Publisher abstract via Crossref, dated 14 July 2023",
+      "marker": "453 college-educated professionals",
+      "reported": "453 professionals, incentivized occupation-specific writing. Access reduced average time by 40% and raised rated quality by 18%.",
+      "boundary": "Grades on short tasks are not measures of identity, conduct or transaction truth.",
+      "url": "https://api.crossref.org/works/10.1126/science.adh2586",
+      "format": "application/json",
+      "bytes": 10580,
+      "sha256": "09487f5f2bd9559ba545cf0b6a3ad978678132154dbe7f2c4745b1239a843ecc"
+    },
+    {
+      "id": "AI-01a",
+      "authors": "Shakked Noy and Whitney Zhang",
+      "title": "Experimental Evidence on the Productivity Effects of Generative Artificial Intelligence",
+      "edition": "Authors’ public manuscript, accessed 17 December 2026",
+      "doi": "10.1126/science.adh2586",
+      "locator": "PDF pp. 3–4, 7, 12. Same experiment as AI-01. Version date unspecified in copy.",
+      "marker": "context-specific knowledge or precise factual accuracy",
+      "reported": "Methods identify GPT-3.5, blinded professional evaluators and imperfect compliance. Page 7 explicitly excludes a requirement for precise factual accuracy.",
+      "boundary": "Use AI-01 for headline magnitudes. Do not pool manuscript estimates from different measures or incentive subsets.",
+      "url": "https://shakkednoy.com/Noy%20Zhang%20NBER%20SI.pdf",
+      "format": "application/pdf",
+      "bytes": 478675,
+      "sha256": "b1626b7cfcc82374cc55df5a6e51c336577677559b871b491d603db6657d4a7e"
+    },
+    {
+      "id": "AI-02",
+      "authors": "Emma Wiles, Zanele T. Munyikwa and John J. Horton",
+      "title": "Algorithmic Writing Assistance on Jobseekers’ Resumes Increases Hires",
+      "edition": "NBER working paper 30886, revised October 2023",
+      "doi": "10.3386/w30886",
+      "locator": "Working paper page, abstract",
+      "marker": "hired 8% more often",
+      "reported": "Nearly half a million jobseekers in an online labor market. The treatment group was hired 8% more often. The authors report no evidence of reduced employer satisfaction.",
+      "boundary": "Algorithmic résumé assistance. The reported increase is relative. Lack of evidence of reduced satisfaction does not establish equivalence.",
+      "url": "https://www.nber.org/papers/w30886",
+      "format": "text/html",
+      "bytes": 93658,
+      "sha256": "83b6c2e80a31ee705f3a32be8e1e1b42620a292827c5a00dc52dd03bbca8095b"
+    },
+    {
+      "id": "AI-03",
+      "authors": "Anaïs Galdin and Jesse Silbert",
+      "title": "Making Talk Cheap: Generative AI and Labor Market Signaling",
+      "edition": "Author PDF dated 14 November 2025, working paper",
+      "doi": "10.2139/ssrn.5735785",
+      "locator": "PDF pp. 1, 13–14, 25, 28, 68 and 91–92. Use the linked 124-page author file for the cited numbers. SSRN’s landing date and pagination differ.",
+      "marker": "Consideration Set Summary Statistics",
+      "reported": "Reported pre- and post-period applications, words and selected outcomes in a filtered set of Freelancer.com coding jobs. See extracted tables within this ledger.",
+      "boundary": "Observed and simulated outcomes are separate. Consideration is inferred. Table 4 uses selected winners with observed effort and a shorter post period. Table 2 pre-period application counts do not reconcile with Table 1, so we exclude Table 2 from the computations.",
+      "url": "https://agaldin.github.io/webfiles/GaldinSilbert_MakingTalkCheap.pdf",
+      "format": "application/pdf",
+      "bytes": 3658233,
+      "sha256": "0a09fd1063dee5f6c6b513239354e4bd2f0c3cd98cd4ce08627e425ea2c96165"
+    },
+    {
+      "id": "AI-04",
+      "authors": "Giovanni Spitale, Nikola Biller-Andorno and Federico Germani",
+      "title": "AI model GPT-3 (dis)informs us better than humans",
+      "edition": "Science Advances 9 (2023), eadh1850",
+      "doi": "10.1126/sciadv.adh1850",
+      "locator": "Open full text through NCBI BioC, PMC10306283. Results and Fig. 1B–D. Zero-based passages 11, 13, 15 and 46.",
+      "marker": "scores 0.92 versus 0.89",
+      "reported": "Among 697 respondents the scores for recognizing true posts were 0.84 synthetic and 0.72 organic. Recognition of false posts was 0.89 synthetic and 0.92 organic. The net recognition average was 0.87 and 0.82, respectively, as reported.",
+      "boundary": "The caption reports 615 speed exclusions. Main text reports 15, which reconciles 869 less 157 incomplete and 15 too fast to 697. Use main text and flag the discrepancy. Different selected posts. No estimate of forgery success, document costs or business prevalence.",
+      "url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC10306283/unicode",
+      "format": "application/json",
+      "bytes": 75617,
+      "sha256": "254f8b39cd000008ed7cca03152bc94487e4b787b555d8024d7e66414c6011d5"
+    },
+    {
+      "id": "AI-05",
+      "authors": "Kevin Aslett, Zeve Sanderson, William Godel, Nathaniel Persily, Jonathan Nagler and Joshua A. Tucker",
+      "title": "Online searches to evaluate misinformation can increase its perceived veracity",
+      "edition": "Nature 625 (2024), 548–556. Online 20 December 2023",
+      "doi": "10.1038/s41586-023-06883-y",
+      "locator": "Publisher abstract via Crossref",
+      "marker": "across five experiments",
+      "reported": "Across five experiments searching to assess false news increased belief in it. The effect was concentrated among people receiving lower-quality search results.",
+      "boundary": "Search and news context. Does not show common provenance in a specific transaction or a universal effect of search.",
+      "url": "https://api.crossref.org/works/10.1038/s41586-023-06883-y",
+      "format": "application/json",
+      "bytes": 21308,
+      "sha256": "42de9da310f0110da52f25ad3102633d96e423b61410f2cdc85fd5136d88d60d"
+    },
+    {
+      "id": "AI-06",
+      "authors": "Erik Brynjolfsson, Danielle Li and Lindsey Raymond",
+      "title": "Generative AI at Work",
+      "edition": "Quarterly Journal of Economics 140 (2025), 889–942",
+      "doi": "10.1093/qje/qjae044",
+      "locator": "Publisher abstract via Crossref, online 4 February 2025",
+      "marker": "5,172 customer-support agents",
+      "reported": "Staggered introduction among 5,172 agents. Issues resolved per hour rose 15% on average, with heterogeneous quality and speed changes.",
+      "boundary": "Use these journal figures, not earlier working-paper estimates. Support issues are not verification decisions.",
+      "url": "https://api.crossref.org/works/10.1093/qje/qjae044",
+      "format": "application/json",
+      "bytes": 25384,
+      "sha256": "3664f519767491e6408d30d4fc0654be110e11641c7890ac0e23fbcc320a8c3b"
+    },
+    {
+      "id": "AI-07",
+      "authors": "Jonathan H. Choi, Amy Monahan and Daniel Schwarcz",
+      "title": "Lawyering in the Age of Artificial Intelligence",
+      "edition": "Author abstract on SSRN, revised 18 November 2026",
+      "doi": "10.2139/ssrn.4626276",
+      "locator": "Randomized law-student task study, abstract",
+      "marker": "large and consistent increases in speed",
+      "reported": "Students with GPT-4 worked faster, with small and inconsistent quality changes under blind grading.",
+      "boundary": "Students and fixed legal tasks. No measured professional due diligence effect.",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4626276",
+      "format": "text/html",
+      "bytes": 97788,
+      "sha256": "e8742b5cdaa2ac7577eb3b241e1b26bcad6a07205cedcc6fafb4a36a6d9c2b84"
+    },
+    {
+      "id": "AI-08",
+      "authors": "Daniel Schwarcz, Sam Manning, J.J. Prescott, Patrick Barry, David R. Cleveland and Beverly Rich",
+      "title": "AI-Powered Lawyering: AI Reasoning Models, Retrieval Augmented Generation, and the Future of Legal Practice",
+      "edition": "Journal of Law & Empirical Analysis 3 (2026), issue 1",
+      "doi": "10.1177/2755323X261427048",
+      "locator": "Publisher abstract via Crossref, dated 9 April 2026",
+      "marker": "five out of six tested legal tasks",
+      "reported": "Randomized upper-level law students using Vincent AI 2024, o1-preview or neither. The authors report improved quality and significant productivity gains in five of six tasks.",
+      "boundary": "Task definitions and model generations differ from AI-07. Do not infer a trend, perfect factuality or a measured cost per independent check.",
+      "url": "https://api.crossref.org/works/10.1177/2755323X261427048",
+      "format": "application/json",
+      "bytes": 20917,
+      "sha256": "ea96beed8a3135eafe955456a4622d28a66ab66df3cfa6410b7e3bb733472cc2"
+    },
+    {
+      "id": "AI-09",
+      "authors": "Fabrizio Dell’Acqua and colleagues",
+      "title": "Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality",
+      "edition": "Harvard Business School working paper 24-013, SSRN revision 17 March 2026",
+      "doi": "10.2139/ssrn.4573321",
+      "locator": "Authors’ abstract, three-arm preregistered consultant experiment",
+      "marker": "758 knowledge workers",
+      "reported": "758 participants. The abstract reports more completed work and greater speed on selected tasks. On a complex managerial task users of AI were less likely to be correct.",
+      "boundary": "Use the direction of the contrasting accuracy finding. The summary's percentage wording does not establish the percentage-point contrast or a general failure rate.",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4573321",
+      "format": "text/html",
+      "bytes": 74897,
+      "sha256": "07a8cf253a5653a86082507ee9d00bc087c600c3cd65d65ed3059db154190fb8"
+    },
+    {
+      "id": "AI-10",
+      "authors": "Yuta Koreeda and Christopher D. Manning",
+      "title": "ContractNLI: A Dataset for Document-level Natural Language Inference for Contracts",
+      "edition": "Findings of EMNLP 2021, 1907–1919",
+      "doi": "10.18653/v1/2021.findings-emnlp.164",
+      "locator": "PDF pp. 1907, 1911–1913. Section 4.2, Tables 4 and 7. Table 6 is a different controlled binary task.",
+      "marker": "607 annotated",
+      "reported": "607 annotated contracts. Table 4 Span NLI BERT large, accuracy .875 and contradiction F1 .357 under the authors’ averaging. Exceptions tested separately.",
+      "boundary": "Contract classification and evidence spans are different from truth and eligibility. These are 2021 benchmark results.",
+      "url": "https://aclanthology.org/2021.findings-emnlp.164.pdf",
+      "format": "application/pdf",
+      "bytes": 1118938,
+      "sha256": "a60bfb31fb5d9b5aa7697715380e241a47704049913f0b8dd3c48401fd2bccd3"
+    },
+    {
+      "id": "AI-11",
+      "authors": "Thomas Renault, Mohsen Mosleh, Hause Lin, Gordon Pennycook and David Gertler Rand",
+      "title": "Fact-Checking Using AI",
+      "edition": "PsyArXiv preprint v5, 30 September 2026",
+      "doi": "10.31234/osf.io/85quw_v5",
+      "locator": "Versioned preprint abstract via Crossref",
+      "marker": "19 frontier LLMs",
+      "reported": "The authors compare 19 models to professional headline checks and report that search restrictions can degrade accuracy. A distinct survey experiment has 1,592 respondents.",
+      "boundary": "Preprint, abstract only. Agreement against reference checks does not establish ground truth or access to confidential records.",
+      "url": "https://api.crossref.org/works/10.31234/osf.io/85quw_v5",
+      "format": "application/json",
+      "bytes": 4579,
+      "sha256": "0fe00beaeedc72ebbc57e27352b34523c9d0f6921deefe7ce049b87a6e784411"
+    },
+    {
+      "id": "AI-12",
+      "authors": "Jung Ho Choi and Chloe L. Xie",
+      "title": "Human + AI in Accounting: Early Evidence from the Field",
+      "edition": "Journal of Accounting Research 64 (2026), 1333–1373",
+      "doi": "10.1111/1475-679x.70052",
+      "locator": "Publisher abstract via Crossref, dated 16 April 2026",
+      "marker": "survey data from 277 professional accountants",
+      "reported": "Separate survey, platform and framed field experiment. Over 200,000 transaction records at 79 small and medium-sized enterprises. Use was associated with finer ledgers and faster close. Experimental classification accuracy improved on average, with greater error risk possible on non-consensus recommendations.",
+      "boundary": "Platform associations and experimental classification effects answer different questions. No original microdata. SSRN 5240924 and trial page 14740 returned HTTP 403. Use only the journal abstract here.",
+      "url": "https://api.crossref.org/works/10.1111/1475-679x.70052",
+      "format": "application/json",
+      "bytes": 14406,
+      "sha256": "ae22cb725f78acc62039e7497ca0809af5292f38f4a91eb216bed2ff35e134a5"
+    }
+  ],
+  "tables": {
+    "source": "AI-03",
+    "table1": {
+      "before": {
+        "applications": 957442,
+        "posts": 33112,
+        "meanWords": "89.03",
+        "applicationsPerPost": "28.92"
+      },
+      "after": {
+        "applications": 1723462,
+        "posts": 27500,
+        "meanWords": "110.67",
+        "applicationsPerPost": "62.67"
+      }
+    },
+    "tableA2": {
+      "before": {
+        "applicationsPerPost": "12.13",
+        "meanWords": "86.54"
+      },
+      "after": {
+        "applicationsPerPost": "17.38",
+        "meanWords": "109.54"
+      }
+    },
+    "table4": {
+      "before": {
+        "column": 2,
+        "winners": 8185,
+        "coefficient": "0.0158",
+        "robustSE": "0.0017"
+      },
+      "after": {
+        "column": 5,
+        "winners": 1659,
+        "coefficient": "0.0025",
+        "robustSE": "0.0026"
+      }
+    },
+    "description": "Table 1 and A2 use pre/post periods around 30 November 2022, sampled 1 January 2021 to 26 July 2024. Fixed-price English coding jobs in USD with a $30–250 budget among other filters. Consideration is modeled with activity and timing rules. Table 4 columns 2 and 5 regress five-star completion on the customization signal with bid, reputation, arrival and country controls, selected winners with effort observed. Its post period is after 26 March 2024."
+  },
+  "credibility": {
+    "source": "AI-04",
+    "recruited": 869,
+    "incomplete": 157,
+    "speedInText": 15,
+    "speedInCaption": 615,
+    "included": 697,
+    "recognition": {
+      "true": {
+        "organic": "0.72",
+        "synthetic": "0.84"
+      },
+      "false": {
+        "organic": "0.92",
+        "synthetic": "0.89"
+      }
+    }
+  }
+}

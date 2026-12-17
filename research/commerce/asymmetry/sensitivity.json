@@ -1,0 +1,71 @@
+{
+  "calculations": {
+    "platform": {
+      "table1": {
+        "applicationsPerPost": [
+          "28.915257",
+          "62.671345"
+        ],
+        "countsFactor": "2.167414",
+        "fixedShareAtTieForHalfWordCost": null,
+        "halfWordCostOnly": "1.347118",
+        "halfWordCostWithHalfFixed": "1.757266",
+        "requiredFallPerApplication": "0.538621",
+        "requiredFallPerWord": "0.628837",
+        "requiredWordReductionWithHalfFixed": null,
+        "roundedRange": [
+          "2.693962",
+          "2.694508"
+        ],
+        "wordsFactor": "2.694235",
+        "wordsPerPost": [
+          "2574.325358",
+          "6935.837801"
+        ]
+      },
+      "tableA2": {
+        "applicationsPerPost": [
+          "12.130000",
+          "17.380000"
+        ],
+        "countsFactor": "1.432811",
+        "fixedShareAtTieForHalfWordCost": "0.177172",
+        "halfWordCostOnly": "0.906807",
+        "halfWordCostWithHalfFixed": "1.169809",
+        "requiredFallPerApplication": "0.302071",
+        "requiredFallPerWord": "0.448615",
+        "requiredWordReductionWithHalfFixed": "0.687260",
+        "roundedRange": [
+          "1.812158",
+          "1.815071"
+        ],
+        "wordsFactor": "1.813614",
+        "wordsPerPost": [
+          "1049.730200",
+          "1903.805200"
+        ]
+      }
+    },
+    "recognition": {
+      "errorCostRatioAtOneTenthFalse": "36",
+      "falseDifference": "-3/100",
+      "impliedByCaption": 97,
+      "roundedRangeAtOneTenthFalse": [
+        "24.750000",
+        "58.500000"
+      ],
+      "textIncluded": 697,
+      "thresholdShareFalseAtEqualErrorCost": "4/5",
+      "trueDifference": "3/25"
+    }
+  },
+  "hashes": {
+    "results.json": "d8ece528d14f328afd78479df4bcec9cd0293805c001a917b96cfb995c313907",
+    "sources.json": "484ad201f9d132b77b9b959e183dd3a9a01341f13fd4a9f6ca5a946da854cfc1",
+    "study.py": "b63506f54099660aca7f69fc15ec3686665a51ca3084e5b6b084f985376412c9",
+    "verify.py": "2d2a1f737cede35541fa11b1fbf9407589432cf2b143f372a0dcb66edec1c2b2"
+  },
+  "independentScoreChecks": 216,
+  "sourceReceipts": 13,
+  "version": "asymmetry-sensitivity/1"
+}

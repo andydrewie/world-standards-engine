@@ -1,0 +1,127 @@
+{
+  "freight": {
+    "collision": {
+      "currentKg": "220",
+      "daysSaved": 0,
+      "deltaCost": "0",
+      "deltaKg": "0",
+      "proposalKg": "220"
+    },
+    "illustration": {
+      "currentKg": "220",
+      "daysSaved": 20,
+      "deltaCost": "4500",
+      "deltaKg": "4590",
+      "proposalKg": "4810"
+    },
+    "publishedFactors": {
+      "currentKg": "197.46395",
+      "daysSaved": 0,
+      "deltaCost": "0",
+      "deltaKg": "0",
+      "proposalKg": "197.46395"
+    },
+    "rf": {
+      "currentKg": "168.015",
+      "daysSaved": 20,
+      "deltaCost": "4500",
+      "deltaKg": "8121.1",
+      "proposalKg": "8289.115"
+    },
+    "withoutRf": {
+      "currentKg": "168.015",
+      "daysSaved": 20,
+      "deltaCost": "4500",
+      "deltaKg": "5176.38",
+      "proposalKg": "5344.395"
+    }
+  },
+  "grid": {
+    "baseline": {
+      "open": 648
+    },
+    "comparisons": 16848,
+    "families": {
+      "capacity": {
+        "addedInOrder": 216,
+        "alone": 216,
+        "cumulative": 216,
+        "lostWithout": 10,
+        "without": 621
+      },
+      "electricity": {
+        "addedInOrder": 96,
+        "alone": 216,
+        "cumulative": 456,
+        "lostWithout": 10,
+        "without": 621
+      },
+      "freight": {
+        "addedInOrder": 17,
+        "alone": 162,
+        "cumulative": 614,
+        "lostWithout": 17,
+        "without": 614
+      },
+      "materials": {
+        "addedInOrder": 144,
+        "alone": 216,
+        "cumulative": 360,
+        "lostWithout": 10,
+        "without": 621
+      },
+      "process": {
+        "addedInOrder": 64,
+        "alone": 216,
+        "cumulative": 520,
+        "lostWithout": 10,
+        "without": 621
+      },
+      "product": {
+        "addedInOrder": 17,
+        "alone": 162,
+        "cumulative": 597,
+        "lostWithout": 17,
+        "without": 614
+      },
+      "renewable": {
+        "addedInOrder": 17,
+        "alone": 162,
+        "cumulative": 631,
+        "lostWithout": 17,
+        "without": 614
+      },
+      "yield": {
+        "addedInOrder": 60,
+        "alone": 0,
+        "cumulative": 580,
+        "lostWithout": 15,
+        "without": 616
+      }
+    },
+    "files": 648,
+    "full": {
+      "conflict": 631,
+      "supported": 17
+    },
+    "independentChecklist": {
+      "conflict": 631,
+      "supported": 17
+    },
+    "rawRemovals": 11016
+  },
+  "locks": {
+    "challenge.csv": "4d51dd3c0a341a02568084e56c861eb18e6d5027db24386273ec3e7aecbc57cb",
+    "protocol.md": "809362e486bbb10654f5aac15d37c06a67aab7271a31426ea613f14ab0ee9db5"
+  },
+  "named": {
+    "byStatus": {
+      "conflict": 12,
+      "open": 17,
+      "supported": 2
+    },
+    "cases": 31,
+    "matched": 31
+  },
+  "version": "operations/1"
+}

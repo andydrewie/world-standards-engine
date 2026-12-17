@@ -1,0 +1,167 @@
+{
+  "correctBounds": {
+    "conflict": 1,
+    "open": 8,
+    "supported": 1
+  },
+  "lock": "fd1bb69973f83563fb7a6748f9e9850a5dbc8e126f7986af7741909f27053d24",
+  "pointErrors": {
+    "conflict": 2,
+    "supported": 2
+  },
+  "scenarios": [
+    {
+      "biasKWh": -24,
+      "displayedKWh": 11976,
+      "evaluated": "open",
+      "measuredRange": [
+        11952,
+        12000
+      ],
+      "pointOnly": "conflict",
+      "reference": "supported",
+      "trueKWh": 12000
+    },
+    {
+      "biasKWh": -12,
+      "displayedKWh": 11988,
+      "evaluated": "open",
+      "measuredRange": [
+        11964,
+        12012
+      ],
+      "pointOnly": "conflict",
+      "reference": "supported",
+      "trueKWh": 12000
+    },
+    {
+      "biasKWh": 0,
+      "displayedKWh": 12000,
+      "evaluated": "open",
+      "measuredRange": [
+        11976,
+        12024
+      ],
+      "pointOnly": "supported",
+      "reference": "supported",
+      "trueKWh": 12000
+    },
+    {
+      "biasKWh": 12,
+      "displayedKWh": 12012,
+      "evaluated": "open",
+      "measuredRange": [
+        11988,
+        12036
+      ],
+      "pointOnly": "supported",
+      "reference": "supported",
+      "trueKWh": 12000
+    },
+    {
+      "biasKWh": 24,
+      "displayedKWh": 12024,
+      "evaluated": "supported",
+      "measuredRange": [
+        12000,
+        12048
+      ],
+      "pointOnly": "supported",
+      "reference": "supported",
+      "trueKWh": 12000
+    },
+    {
+      "afterQualityWithdrawal": "open",
+      "biasKWh": -100,
+      "displayedKWh": 11900,
+      "evaluated": "conflict",
+      "measuredRange": [
+        11876,
+        11924
+      ],
+      "pointOnly": "conflict",
+      "reference": "supported",
+      "trueKWh": 12000
+    },
+    {
+      "biasKWh": -24,
+      "displayedKWh": 11964,
+      "evaluated": "conflict",
+      "measuredRange": [
+        11940,
+        11988
+      ],
+      "pointOnly": "conflict",
+      "reference": "conflict",
+      "trueKWh": 11988
+    },
+    {
+      "biasKWh": -12,
+      "displayedKWh": 11976,
+      "evaluated": "open",
+      "measuredRange": [
+        11952,
+        12000
+      ],
+      "pointOnly": "conflict",
+      "reference": "conflict",
+      "trueKWh": 11988
+    },
+    {
+      "biasKWh": 0,
+      "displayedKWh": 11988,
+      "evaluated": "open",
+      "measuredRange": [
+        11964,
+        12012
+      ],
+      "pointOnly": "conflict",
+      "reference": "conflict",
+      "trueKWh": 11988
+    },
+    {
+      "biasKWh": 12,
+      "displayedKWh": 12000,
+      "evaluated": "open",
+      "measuredRange": [
+        11976,
+        12024
+      ],
+      "pointOnly": "supported",
+      "reference": "conflict",
+      "trueKWh": 11988
+    },
+    {
+      "biasKWh": 24,
+      "displayedKWh": 12012,
+      "evaluated": "open",
+      "measuredRange": [
+        11988,
+        12036
+      ],
+      "pointOnly": "supported",
+      "reference": "conflict",
+      "trueKWh": 11988
+    },
+    {
+      "afterQualityWithdrawal": "open",
+      "biasKWh": 100,
+      "displayedKWh": 12088,
+      "evaluated": "supported",
+      "measuredRange": [
+        12064,
+        12112
+      ],
+      "pointOnly": "supported",
+      "reference": "conflict",
+      "trueKWh": 11988
+    }
+  ],
+  "scope2Kg": {
+    "locationBased": [
+      4200,
+      4200
+    ],
+    "marketIfAllEligible": 0
+  }
+}

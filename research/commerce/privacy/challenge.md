@@ -1,0 +1,18 @@
+# Second challenge after the first score
+
+Private · 17 December 2026 · G7
+
+The [first plan](plan.md) fixed the refusal examples and 729 schedules. Its SHA-256 is `da0eb2bf7f4d183a4b948b6d482509396c6582b79119fffa706e95255595eee5`. The initial 16 tests passed locally. All 5,832 guarded transcripts matched the direct calculation. The first reader kept the signed single-condition and quantity exercises separate. A reviewed-history flag cannot by itself enforce a comparison among actual answers. Keep that boundary for arbitrary custody conditions and require a stronger demonstration for the fully specified quantity model.
+
+1. Bind the known threshold and public correction to the quantity proof. Replaying it as a custody predicate, a different question or a different correction must fail. No new business fields should reach the recipient.
+2. Give two separately permitted audiences one pool of old messages. At initial quantity 14 the buyer can receive the answer for 14. The lender must get the ordinary refusal for 15, including for every other member of the upper group. It may learn the answer for 16. Repeated or repeated-after-correction presentations of old records cannot clear a new challenge.
+3. Check the original signed profile separately with OpenSSL over a message independently reconstructed from the documented profile. All three valid signatures should verify. Each should fail after changing either the audience or the condition. This checks encoding and invocation. Both cryptographic providers can share upstream code.
+4. Use a fresh trial to test the scope of the quantity result. Vary known priors, including ones already too small, with a live choice of next question based on preceding answers. Test an unknown outside observation that would defeat the guarantee. Keep the first benchmark fixed.
+
+## Integration check fixed before the adapter
+
+The quantity follow-up met the four predictions above. Now join the existing custody condition to the commerce evaluator. The default export example should withhold despite a synthetic grant, since the linked receipts permit no disclosure. Changing just the linked disclosure marks to buyer in an authorized copy should permit a scoped predicate only when both the custody and custody-chain checks support it, at a common action and knowledge date. Require an independent synthetic, one-use permission bound to the same input. Reject any changed input on that permission. Check a private event, an absent or incomplete authorization, an unsupported or conflicting result, a displaced link, another day and a reused permission. A new grant on a file with an unrelated hold may still permit the narrow predicate. The recipient must never see the local policy diagnosis, identifying fields, full-file hashes or buried data. First isolate this adapter on simulated evaluator responses. Then repeat on the actual integrated engine before claiming an end-to-end result.
+
+## Integration contract observed during review
+
+The first isolated adapter tests use simulated evaluator outputs and only the permission rules are under test there. The [finding constructor](../../../wse/commerce/findings.py) serializes references as a sorted set, even though [custody](../../../wse/commerce/evidence.py) evaluates events chronologically. Compare the canonical ID list at the recipient boundary. Leave order reconciliation to that evaluator. A separate local call using `evidence.assess` and `evidence.custody` with the compiled kernel in place of the still-developing top-level dispatcher gave the expected refusal and scoped answer. This is a subsystem check. It cannot stand in for the full commerce adapter test.

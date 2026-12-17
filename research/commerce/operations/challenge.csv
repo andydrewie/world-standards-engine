@@ -1,0 +1,32 @@
+case,expected,why
+aligned,supported,All four resource ceilings permit 1000 starts and 80 percent yield allows exactly 800 goods. Three disclosed account comparisons fit.
+tension,conflict,An upper 11988000 Wh supports at most 999 starts and 799 goods.
+withdrawn,open,Withdrawn meter cannot contribute at the cutoff.
+shared,open,One unallocated reading covers unrelated users with unknown completeness.
+market,open,A market based emission allocation cannot stand in for physical input.
+missing,open,No usable energy record.
+copied,open,Recalculation from the shipment declaration is circular.
+contradicted,conflict,Two disjoint live readings cannot both describe the same meter quantity even if both would allow the order.
+outsourced,conflict,A subcontracted unit could close a one unit supply gap but would change the all local assertion.
+stock,conflict,A stored unit could close the one unit gap but says nothing about new production.
+meter-error,open,The uncertainty range spans the 12000 kWh minimum.
+corrected,supported,A corrected measured interval above the floor replaces a withdrawn reading.
+wrong-method,open,Cradle to grave is a different product account.
+mixed-unit,open,A rate in tonnes cannot be read as grams.
+other-lot,open,A meter statement for another lot is outside the claim.
+near-touch,open,Sharing a single endpoint is not containment or strict separation.
+product-gap,conflict,The entire product interval exceeds the declared maximum.
+freight-gap,conflict,The entire independently allocated carrier interval exceeds the declared maximum.
+certificate-gap,conflict,Eleven qualifying certificates cannot evidence a twelve MWh attribute assignment on a complete register.
+no-authority,open,Absent purpose permission prevents use regardless of a low reading.
+expired,open,A lapsed opinion cannot support the comparison.
+later,open,The opinion was unavailable by the cutoff.
+unreviewed,open,No independent assessment of the meter reading.
+common-control,open,The producer controls the purportedly separate meter assertion.
+copy-of-meter,open,The delivered footprint recycles the meter stream and is ineligible as separate corroboration.
+incomplete,open,An incomplete instrument register cannot establish the shortfall.
+yield-limit,conflict,At 7999 basis points of 1000 starts at most 799 goods can pass.
+capacity-limit,conflict,At 7999 utilization basis points of 1250 rated starts only 999 whole starts fit.
+materials-limit,conflict,One gram short of a million permits only 999 starts in the declared net input model.
+direct-limit,conflict,At 39999 grams the characterized process GHG ceiling permits only 999 starts.
+dual-gap,conflict,The active carrier tension survives an unrelated missing energy record.

@@ -1,0 +1,58 @@
+{
+  "initialQuantities": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "actors": [
+    "buyer",
+    "lender",
+    "buyer"
+  ],
+  "thresholds": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "schedules": 729,
+  "fileSchedules": 5832,
+  "requestedAnswers": 17496,
+  "counts": {
+    "answer-all": {
+      "singletons": 722,
+      "answers": 17496,
+      "wrongAnswers": 0
+    },
+    "separate-books": {
+      "singletons": 122,
+      "answers": 13644,
+      "wrongAnswers": 0
+    },
+    "inspect-actual-branch": {
+      "singletons": 606,
+      "answers": 16230,
+      "wrongAnswers": 0
+    },
+    "guarded": {
+      "singletons": 0,
+      "answers": 13720,
+      "wrongAnswers": 0
+    },
+    "withhold-all": {
+      "singletons": 0,
+      "answers": 0,
+      "wrongAnswers": 0
+    }
+  }
+}

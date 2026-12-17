@@ -138,5 +138,7 @@ class Terminal(TestCase):
             with self.subTest(facility=key):
                 value=api.run("joint",name=key,details=False)
                 for lang in ("en","zh"):
-                    self.assertTrue(list(brief("joint",value,lang)))
+                    lines = list(brief("joint",value,lang))
+                    self.assertIn("Funding only" if lang=="en" else "僅融資部分",lines[0])
+                    self.assertIn("Bank review" if lang=="en" else "另行審單"," ".join(lines))
                 self.assertFalse(any(value["permissions"].values()))

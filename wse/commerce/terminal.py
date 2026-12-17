@@ -59,7 +59,7 @@ def brief(op, value, language="en"):
                 yield f"• {item['id']} · {r['owner']}  " + (item["zh"] if zh else r["action"])
     elif op in ("joint","facility"):
         f = x["allocation"]
-        yield route(x["proposedFundingHandoff"])+"  ·  "+x["order"]
+        yield line(tr("Funding only","僅融資部分"),route(x["proposedFundingHandoff"])+"  ·  "+x["order"])
         yield tr("Internal file for the authorized joint reviewer.","限獲授權的合併覆核人員查閱。")
         yield line(tr("Cash requested","申請合計"),dollars(f.get("total")))
         yield line(tr("Numeric ceiling","數值上限"),dollars(f.get("maximum")))

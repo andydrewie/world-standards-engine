@@ -75,7 +75,8 @@ async function linkedFinancing(){
  (user.financeDirty?note(tr("Changed file. Re-evaluate to see a result.","檔案已變更。請重新評估查看結果。"),true):"")+
  ((user.finance||user.financeDirty)?btn("resetJoint",tr("Restore example","恢復範例"),"textlink"):"")+
  `<div id="facility-result" class="aside reverse" ${user.financeDirty?"hidden":""}><div class="stack">
- ${outcome(data.proposedFundingHandoff,(user.finance?tr("Custom file","自訂檔案"):gloss("joint",catalog.joint))+" · "+data.asOf,reason)}
+ ${outcome(data.proposedFundingHandoff,tr("Funding only · ","僅融資部分 · ")+(user.finance?tr("Custom file","自訂檔案"):gloss("joint",catalog.joint))+" · "+data.asOf,reason)}
+ ${credit.handoff!==data.proposedFundingHandoff?note(tr("The bank has a different next step. Check its independent response deadline.","銀行須採取不同的下一步，請另查審單回覆期限。")+" "+(credit.responseDeadline||tr("Date unresolved","日期待查"))+" · "+status(credit.handoff)):""}
  ${linkedConflicts(data,labels)}
  <div class="paper flow"><h3>${tr("The combined request","合併申請")}</h3>
  <div class="metrics">${metric(tr("Warehouse","倉庫"),money(facts.warehouse))}

@@ -111,7 +111,7 @@ function network(g){
  const candidate=records.filter(r=>(!state.party||[r.from,r.to].includes(state.party))&&(!state.lane||r.lane===state.lane)&&(!state.status||r.status===state.status));
  const keys=["NVIDIA","TSMC","SK hynix","Hon Hai","Supermicro","CoreWeave"].filter(k=>names.includes(k));
  const n=state.edgeCap;
- return `<div class="flow"><div class="inputs">
+ return `<div class="flow">${commercialGraph(g)}<div id="directory">${subhead(tr("Search every record","檢索所有紀錄"),tr("Also includes claims about a single organization, unresolved questions and allegations.","也包含單一機構的紀錄、待釐清的問題與指控。"))}</div><div class="inputs">
   ${select("party",tr("Organization or node","組織或節點"),[["",tr("All","全部")],...names.map(k=>[k,k])])}
   ${select("lane",tr("Subject","主題"),[["",tr("All subjects","所有主題")],...catalog.lanes.map(k=>[k,laneTitle(k)])])}
   ${select("status",tr("Evidence type","證據狀態"),[["",tr("All types","全部")],...catalog.statuses.map(k=>[k,status(k)])])}</div>
@@ -119,7 +119,7 @@ function network(g){
   <div class="metrics">
   ${metric(tr("Matching records","符合的紀錄"),candidate.length)}
   ${metric(tr("Source groups","來源組"),new Set(candidate.map(r=>r.overlap)).size)}
-  ${metric(tr("Proven orders","已證實訂單"),"0")}</div>
+  ${metric(tr("Transaction evidence","可作交易佐證"),candidate.filter(r=>r.maySatisfyTransaction).length)}</div>
   ${note(tr("Read each link as a claim in a public document. The arrow indicates the recorded relationship. It may describe an announcement, a contract or an allegation. Overlapping sources share a group. A group can still depend on another group.","每條連結代表一項公開陳述。箭頭可能涉及公告、契約或指控。重疊來源歸為同組，不同組仍可能相互依賴。"))}
   <div>${candidate.slice(0,n).map(r=>edgeRecord(r)).join("")||paragraph(tr("No matching link by this date.","截至此日無對應紀錄。"))}</div>
   ${n<candidate.length?btn("more",tr("Show more links","載入更多關係"),"btn secondary","edgeCap"):""}

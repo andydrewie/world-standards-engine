@@ -11,7 +11,7 @@ const local=obj=>obj?.[lang]||"";
 const e=val=>String(val??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const state={
    section:"brief", histTab:"review", day:"2025-04-09", desk:"exporter", mode:"A",
-   lane:"", status:"", party:"", evidence:"", timeline:"", recordCap:10, edgeCap:12,
+   sector:"", pair:"", claim:"", lane:"", status:"", party:"", evidence:"", timeline:"", recordCap:10, edgeCap:12,
    case:"changed-user", fileTab:"review", caseGroup:"export", checkGroup:"priority",
    joint:"overlap", scene:"receipt", simDate:"2025-06-07", simDesk:"exporter", simTab:"conditions",
    notice:"sent", dayN:"2026-12-15", deskN:"distributor", trace:"aligned", art:"h20",
@@ -141,7 +141,7 @@ function atlas(){
  const move=(id,label)=>btn("set",label,"textlink","art!"+art.plates[id]);
  const isResearch=["memory","philosophy"].includes(key);
  return head(tr("Visual atlas","圖解集"),tr("Follow one relationship.","看懂關鍵關係"),
-   tr("Read the question, follow the evidence and check what remains unknown. Choose any of the 15 drawings.","從問題出發，沿著證據找出尚未釐清的事。可選擇以下 15 張圖解。"))+
+   tr("Read the question, follow the evidence and check what remains unknown.","從問題出發，沿著證據找出尚未釐清的事。"))+
    `<div class="album stack"><div class="platestop">${pos?move(pos-1,tr("← Previous","← 上一張")):"<span></span>"}
    ${mark((pos+1)+" / "+art.plates.length)}${pos+1<art.plates.length?move(pos+1,tr("Next →","下一張 →")):"<span></span>"}</div>
    ${select("art",tr("Drawing","圖解"),art.plates.map((p,i)=>[p,(i+1)+" · "+art.images[p+"-"+lang+".svg"].title]))}
@@ -165,7 +165,7 @@ function home(){
  return `<div class="hero"><section>${kicker(tr("Semiconductors · Historical study","半導體｜歷史研究"))}
  <h1>${tr("What could NVIDIA have known in time?","輝達能提早知道什麼？")}</h1>
  <p class="read">${tr("The public record gave a reason to stress-test H20 orders 69 days before the reported licensing instruction. It cannot tell us which orders NVIDIA could cancel or how much it could have saved.","在輝達接獲許可要求前 69 天，公開資料已足以啟動 H20 訂單壓力測試。哪些訂單仍可取消、能省多少錢，仍須取得合約與內部紀錄。")}</p>
- <div class="actions">${go(tr("Replay 9 April","回到 4 月 9 日"),"opening","btn")}${go(tr("Try a transaction","試做一筆交易"),"review")}</div></section>
+ <div class="actions">${go(tr("Replay 9 April","回到 4 月 9 日"),"opening","btn")}${go(tr("Explore the companies","查看商務關係"),"companies")}${go(tr("Try a transaction","試做一筆交易"),"review")}</div></section>
  <aside class="dark"><div class="eyebrow">${tr("H20 · Three dates in 2025","H20｜2025 年三個關鍵日")}</div><ol class="dates">${moments.map(([date,title,copy])=>`<li><time>${date}</time><i class="dot"></i><div><b>${title}</b><span class="small">${copy}</span></div></li>`).join("")}</ol>
  <div class="caption">${tr("On 28 May, NVIDIA reported a US$4.538 billion charge. Avoidable loss remains unknown.","5 月 28 日，輝達披露 45.38 億美元費用。可避免的損失仍未知。")}</div></aside></div>
  <div class="section-head"><h2>${tr("Before committing capital","投入資本之前")}</h2>

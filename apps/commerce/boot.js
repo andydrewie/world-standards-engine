@@ -15,7 +15,7 @@ function selectValue(key,v){
  }
  if(key==="day"||key==="mode"||key==="desk"){
    state.evidence=""; state.timeline=""; state.recordCap=10;
-   state.lane="";state.status="";state.party="";
+   state.lane="";state.status="";state.party="";state.sector="";state.pair="";state.claim="";
  }
  if(key==="party"||key==="lane"||key==="status"||key==="day")state.edgeCap=12;
  if(key==="timeline")state.recordCap=10;
@@ -28,6 +28,8 @@ function selectValue(key,v){
 function navigate(name){
  if(["brief","review","finance","history","trial","atlas"].includes(name)){
    state.section=name;
+ }else if(name==="companies"){
+   selectValue("day",catalog.last);state.section="history";state.histTab="network";
  }else if(name==="opening"||name==="sources"){
    Object.assign(state,{section:"history",histTab:name==="sources"?"sources":"review",evidence:"",
    day:name==="sources"?"2025-05-28":"2025-04-09",mode:"A",desk:"exporter",party:"",lane:"",status:"",timeline:"",recordCap:10});
@@ -39,7 +41,7 @@ function navigate(name){
  if(location.hash!=="#"+state.section){
    try{window.history.pushState({}, "", "#"+state.section);}catch(_){/* Some file viewers disallow history. */}
  }
- return render("top");
+ return render(name==="companies"?"#companies":"top");
 }
 function busy(active){
  $("#main").setAttribute("aria-busy",String(active));
@@ -127,10 +129,23 @@ document.addEventListener("change",evt=>{
  selectValue(node.dataset.select,node.value);
  render();
 });
-document.addEventListener("click",evt=>{
+document.addEventListener("click",async evt=>{
  const b=evt.target.closest("button[data-act]");
  if(!b||!catalog)return;
  const action=b.dataset.act,v=b.dataset.val||"";
+ if(action==="channel"){
+   const [key,value]=v.split("!");
+   if(key==="sector"){state.sector=value;state.pair=state.claim="";}
+   if(key==="pair"){state.pair=value; state.claim="";}
+   if(key==="claim")state.claim=value;
+   const dest=(key==="pair"||key==="claim")&&window.innerWidth<=760?"#market-card":"";
+   await render(dest);
+   $(dest||"#map-"+key+"-"+value)?.focus({preventScroll:true});
+   return;
+ }
+ if(action==="directory"){
+   state.lane="";state.status="";selectValue("party",v);return render("#directory");
+ }
  if(action==="language"){lang=lang==="en"?"zh":"en";return render();}
  if(action==="go")return navigate(v);
  if(action==="set"){const [k,t]=v.split("!");selectValue(k,t);return render();}

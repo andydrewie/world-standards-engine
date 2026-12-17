@@ -1,0 +1,231 @@
+"""Bilingual desk instructions. No implied rights or evidence about an actual order."""
+from __future__ import annotations
+
+
+def both(en, zh):
+    return {"en":en, "zh":zh}
+
+
+# A public filing can describe an edge type. No public relationship can populate
+# one of the following fields for an unnamed order.
+ROLE = {
+    "exporter": (
+        both("Exporter","出口商"), both("Commit supply or release a lot?","能否承諾供貨或交付一批產品？"),
+        both("Export counsel and inventory controller","出口法務及存貨主管"),
+        both("Hold affected releases for case review. Separate stock on hand, open orders and recoverable inputs.",
+             "受影響交付須逐案覆核。分開核對現貨、未結訂單與可回收投入。"),
+        both("The original notice, order book, license schedules, last cancellation dates and approved alternates.",
+             "通知原件、訂單、許可附件、最後取消日及已核准的替代用途。")),
+    "supplier": (
+        both("Supplier","供應商"), both("Start a build or reserve capacity?","要投產還是保留產能？"),
+        both("Capacity planner and contracting officer","產能規劃及合約主管"),
+        both("Identify the last reversible step. Seek a written election before committing a new lot.",
+             "找出最後可逆步驟，在承諾新批次前取得書面選擇。"),
+        both("Actual wafer or assembly allocation, stage of work, qualification and signed rescheduling rights.",
+             "實際晶圓或組裝分配、在製進度、合格驗證與改期權文件。")),
+    "distributor": (
+        both("Distributor","經銷商"), both("Forward goods or change the recipient?","能否轉交貨物或變更收貨人？"),
+        both("Channel compliance lead","通路合規主管"),
+        both("Check each transfer and stop an unmatched instruction. Escalate unresolved or conflicting directions.",
+             "逐次核對移轉，指示不符時暫停並通報未解問題。"),
+        both("Current order, precise consignee and user, serial acceptance, permission and competent correction of discrepancies.",
+             "現行訂單、確切收貨人與使用者、序號驗收、許可及有效更正。")),
+    "financier": (
+        both("Financier","融資方"), both("Fund, reserve or examine documents?","撥款、保留額度或審單？"),
+        both("Credit officer and instrument examiner","授信主管及審單人員"),
+        both("Revalue the eligible base and claims. Keep the independent instrument and its examination deadline separate.",
+             "重估合格資產與權利順位。分開處理獨立付款承諾及審單期限。"),
+        both("Borrower-specific schedules, availability, priority searches, financial covenants, instrument text and dates.",
+             "特定借款人明細、可用額度、順位查核、財務約定、付款工具原文及日期。")),
+    "regulator": (
+        both("Issuing authority","發文機關"), both("Which obligation or review actually applies?","何項義務或審查確實適用？"),
+        both("Competent agency reviewer","主管機關承辦人"),
+        both("Confirm addressee, effective date, scope and amendments. Distinguish a request for information from a determination.",
+             "確認受文者、生效日、範圍及修訂。分辨資料請求與正式認定。"),
+        both("Authenticated directive and case file. No other agency's confidential knowledge is imputed.",
+             "經驗證的指令與案件資料。不能推定已取得其他機關的機密資訊。")),
+    "observer": (
+        both("Public observer","外部觀察者"), both("What conclusion can a public reader defend?","哪些結論有公開資料支持？"),
+        both("Research reviewer","研究覆核人"),
+        both("Test the sensitivity of public exposures. Mark transaction, intent, attribution and loss avoided as unresolved.",
+             "檢視已揭露曝險的敏感度。個案、意圖、歸因與避免損失仍未確立。"),
+        both("No private receipt, institutional file, lot assignment, or right to inspect customer records is assumed.",
+             "不假設有私人通知、內部資料、批次分配或客戶紀錄查閱權。")),
+}
+
+
+def role(name):
+    return dict(zip(("name","question","owner","action","missing"),ROLE[name],strict=True))
+
+
+GAPS = {
+    "buyer": ("Contractual buyer","合約買方",
+              "Executed order and amendment naming the entity and scope of signature.",
+              "已簽訂單與修訂，列明法人及簽署權限。",
+              "A framework agreement can cover several future orders.","主合約可能涵蓋多筆未來訂單。",
+              "DN-068 DN-069 DN-070"),
+    "billedTo": ("Billing entity","開票對象",
+                 "Invoice matched to order and authorized payer, including treasury-agent authority.",
+                 "核對發票、訂單、付款人及代理權。",
+                 "A group can centralize billing in a third jurisdiction.","集團可在第三地集中開票。",
+                 "DN-100 DN-101 fy26-q1-billing fy26-geo-change"),
+    "beneficialOwner": ("Beneficial ownership and control","實質所有權與控制",
+                        "Dated ownership chain and control instruments, tested for each relevant regime separately.",
+                        "具日期的持股鏈與控制文件，逐一適用各法域的判準。",
+                        "A direct investment does not establish ultimate control.","直接投資不足以證明最終控制。",
+                        "DN-040 DN-041 DN-076"),
+    "recipient": ("Physical recipient","實體收貨人",
+                  "Independent receiving and carrier records for the same unit at the transfer date.",
+                  "移轉當日同一設備的獨立收貨與運送紀錄。",
+                  "A rack list can follow funding and need not name each GPU.","機櫃清單可能在撥款後才交付，未必列出每顆晶片。",
+                  "DN-095 DN-103 DN-104 DN-105"),
+    "owner": ("Equipment owner","設備所有權人",
+              "Title or lease chain, release terms, pledged assets and competing rights.",
+              "所有權或租賃沿革、解除條件、擔保標的與競合權利。",
+              "A tenant may hire compute without buying a server.","租用算力未必購買伺服器。",
+              "DN-063 DN-075 DN-096"),
+    "operator": ("Data center operator","資料中心營運者",
+                 "Facility contract and independently checked acceptance for this deployment period.",
+                 "設施合約及該部署期間的獨立驗收。",
+                 "Leased, installed, billable and utilized megawatts differ.","已租、裝設、可計費及實際使用的容量有別。",
+                 "DN-082 DN-091 DN-094"),
+    "user": ("Authorized compute user","獲授權算力使用者",
+             "Time-limited independent review of the tenant entitlement and delegation for this service.",
+             "獨立限期查核該服務的租戶權限與轉授範圍。",
+             "Equipment state cannot establish who has service access.","設備狀況無法說明誰有服務存取權。",
+             "DN-057 DN-060 DN-070 CT-015 CT-029"),
+    "beneficiary": ("Ultimate economic beneficiary","最終經濟受益人",
+                    "Purpose, principal, funding, delegation and use rights confirmed for the project with lawful access.",
+                    "在合法授權範圍內核實專案目的、委託人、資金、委派及使用權。",
+                    "Payer, operator, tenant and beneficiary can differ.","付款人、營運者、租戶與受益人可能不同。",
+                    "DN-060 DN-067 DN-072 DN-077"),
+}
+
+
+def gaps(visible):
+    return [dict(id=k,name=both(a,b),state="open",needed=both(c,d),alternative=both(e,f),
+                 publicContext=[x for x in links.split() if x in visible],
+                 allowedEvidence="authorized-review-only", evidenceForLot=[])
+            for k,(a,b,c,d,e,f,links) in GAPS.items()]
+
+
+# A direct notice card is a conservative reconstruction of the sender and
+# recipient's knowledge, supported separately at the later publication date.
+DIRECT = {
+    "aug22-notice": both("Immediate license requirement reported for specified A100 and H100 activity.",
+                         "據後來揭露，指定 A100 與 H100 活動立即適用許可要求。"),
+    "oct23-accelerated": both("Earlier application for the specified data center subset. Recheck open releases.",
+                              "指定資料中心品項提前適用，重查未完成交付。"),
+    "h20-notice": both("License requirement for covered H20 and related items and parties. Reopen affected files.",
+                       "涉及 H20 等品項與特定對象的許可要求，重審相關案件。"),
+    "h20-duration": both("No fixed end to the requirement was given. Revisit the duration assumption.",
+                         "要求未定終止日，重新評估期間假設。"),
+}
+
+
+# Review prompts by question. A later stage supersedes the earlier priority,
+# never the original evidence record or the law.
+TRACKS = {
+    "exposure": both("Financial exposure","財務曝險"),
+    "chain": both("Downstream assurance","下游查證"),
+    "options": both("Commercial resilience","商業韌性"),
+}
+
+STEPS = (
+    ("exposure","aug22-notice",
+     "Identify product-specific forecast exposure. Preserve any lawful options before relying on a sale.",
+     "找出受影響產品的預估銷售，先確認可合法保留的選項。"),
+    ("options","aug22-relief",
+     "Separate limited development, support and logistics permissions by expiry and application.",
+     "依到期日與活動分開核對開發、支援及物流的有限許可。"),
+    ("exposure","oct22-split",
+     "Separate inventory on hand from orders already placed. Stress lower demand independently.",
+     "分開評估庫存與已下單承諾，另測需求下降。"),
+    ("chain","oct23-plan",
+     "Check the destination and the headquarters and ultimate parent of each relevant party.",
+     "查核目的地以及相關各方的總部與最終母公司。"),
+    ("options","oct23-accelerated",
+     "Recheck orders using the prior transition date. Stop affected releases pending scoped review.",
+     "重查依舊過渡期處理的訂單，受影響者暫停交付並逐案覆核。"),
+    ("options","nov24-ramp",
+     "Stress the ability to reuse inputs if a market-specific product becomes restricted.",
+     "檢視特定市場產品一旦受限，投入材料能否再利用。"),
+    ("chain","jan25-fabs",
+     "Map design, foundry and packaging roles. Establish who can confirm the product and process.",
+     "釐清設計、晶圓製造與封裝分工，確認誰能證明產品與製程。"),
+    ("exposure","CT-037",
+     "Ask which H20 orders can still be changed. Price a delay and an option. The letter imposes no ban.",
+     "查明哪些 H20 訂單仍可調整，估算延遲與保留選項的成本。信函未創設禁令。"),
+    ("options","fy25-base",
+     "Request the last reversible date by supplier. A corporate balance cannot price a cancellation.",
+     "逐一取得供應商最後可調整日。合併總額不足以計算解約成本。"),
+    ("chain","DN-095",
+     "Find which lender can inspect which server identifiers and when. Obtain a scoped permission first.",
+     "確認哪一家貸方何時可查哪些伺服器序號，先取得適當授權。"),
+    ("options","h20-notice",
+     "Pause affected releases for a licensing review. Preserve contractual deadlines separately.",
+     "受影響交付暫停，重審許可。另保留合約期限。"),
+    ("exposure","h20-notice",
+     "Revalue affected inventory and unfilled commitments. Do not assume the duration or charge.",
+     "重估相關存貨與未履行承諾。期間與費用尚待確認。"),
+    ("exposure","h20-duration",
+     "Stress a prolonged restriction without assuming any date of relief.",
+     "測試長期受限情境，不預設解除日期。"),
+    ("exposure","h20-estimate",
+     "Bridge the preliminary estimate to stock, contracts and reserves. Obtain the actual reuse schedule.",
+     "將初估連回存貨、合約及準備項目，取得可再利用明細。"),
+    ("exposure","fy26-q1-charge",
+     "Reconcile the booked amount, reuse and open orders. No saving is attributable from that bridge alone.",
+     "核對入帳、材料再利用及未結訂單，不能由此推算避免的損失。"),
+    ("options","h20-application",
+     "A filing or assurance does not complete review. Obtain the actual license and dated conditions.",
+     "申請及口頭保證都不足以結案，須取得實際許可與具日期的條件。"),
+    ("options","h20-license",
+     "Check customer and product schedules, import feasibility and actual demand before committing.",
+     "承諾前核對指定產品與客戶、進口可行性及實際需求。"),
+    ("exposure","fy26-h1-net",
+     "Reconcile the inventory release once. Keep unshipped sales and forecasts out of the charge.",
+     "存貨迴轉只計一次，另處理未出貨金額及預測。"),
+    ("chain","DN-070",
+     "Translate service, delegation and disclosure terms into separate questions for each permitted party.",
+     "分開檢查各方的服務、轉授及揭露條款。"),
+    ("chain","fy26-geo-change",
+     "Bridge the same periods under both definitions. Obtain separate evidence of receipt and authorized use.",
+     "同期間依兩種定義調節，收貨與使用權另取證據。"),
+    ("options","h200-policy",
+     "Model conditional application, denial and delay separately. Check every import and tariff dependency.",
+     "分開測試申請、否決與延遲，逐項核對進口及關稅條件。"),
+    ("options","h200-license",
+     "Even with a license, obtain import acceptance, inspection evidence, landed cost and binding demand.",
+     "即使已獲許可，仍須確認進口、查驗、完稅成本及具約束力的需求。"),
+    ("chain","DN-103",
+     "Test when each identifier is due. A later rack report leaves a separate pre-funding question.",
+     "逐項查明序號交付時點。日後的機櫃報告無法回答撥款前的問題。"),
+    ("options","h200-zero",
+     "Stress no revenue despite a license. Seek evidence of a viable destination before making new commitments.",
+     "測試已有許可仍無收入的情境，取得可行交付依據後再承諾。"),
+    ("chain","CT-015",
+     "Confirm enrollment, generation and scope. Request separate evidence for title, tenant and end use.",
+     "確認設備世代、登錄及涵蓋範圍。所有權、租戶與最終用途另行查核。"),
+    ("exposure","h200-partial",
+     "Separate the H200 provision from H20. Model demand shortfall and unrecovered duty independently.",
+     "分列 H200 和 H20 費用，分別評估需求不足與未能轉嫁的關稅。"),
+    ("chain","remote-rule",
+     "Review remote access with current counsel. Check linked capacity, parties, use and effective provisions.",
+     "由法務依現行規則覆核遠端存取、相連算力、各方、用途與生效條文。"),
+    ("chain","CT-021",
+     "Ask which systems actually participate and who sees exceptions. Establish the tenant independently.",
+     "查明實際涵蓋哪些系統及誰可處理例外。另行確認租戶。"),
+    ("chain","controls-warning",
+     "Independently test escalation. Retain evidence of delivery, receipt and closure at different desks.",
+     "獨立檢驗通報流程，分別保存各單位發送、接收及結案紀錄。"),
+    ("options","h200-close",
+     "Separate stopped sales, successor authority, other family revenue and remaining contractual exposure.",
+     "分開審查停售、後續許可、同系列收入與未結合約曝險。"),
+    ("chain","taiwan-review",
+     "Request scoped transaction records through authorized reviewers. Avoid attributing a customer or conduct.",
+     "由獲授權的覆核人調閱特定交易，不推定客戶或行為。"),
+    ("exposure","fy27-q3-credit",
+     "Separate commitments, conditional maxima, guarantees, collateral and actual cash payments.",
+     "分列承諾、附條件上限、保證、擔保品及實際現金支出。"),
+)

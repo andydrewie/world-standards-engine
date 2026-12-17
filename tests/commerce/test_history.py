@@ -1,0 +1,131 @@
+"""Historical exercises use dated sources only. All actual orders remain unidentified."""
+from copy import deepcopy
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+from datetime import date,timedelta
+
+from wse.commerce import desk, ecosystem as graph, history
+from wse.commerce.wire import sha, canonical
+
+
+def prior(d):
+    return (date.fromisoformat(d)-timedelta(days=1)).isoformat()
+
+
+class HistoricalTests(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data=history._data()
+        cls.rows,cls.sources,cls.edges=cls.data
+
+    def read(self,*a,**kw):
+        return history.view(*a,**kw,_material=self.data)
+
+    def test_source_provenance_edition_lookup(self):
+        keys={row["id"] for row in self.rows+self.edges}
+        self.assertEqual(len(self.rows)+len(self.edges),len(keys))
+        self.assertTrue(all(ref in keys for _,ref,*_ in desk.STEPS))
+        self.assertTrue(all(ref in keys for v in desk.GAPS.values() for ref in v[-1].split()))
+        self.assertTrue(set(history.CONTROL+history.FLEET)<=keys)
+        with TemporaryDirectory() as td:
+            root=Path(td)
+            (root/"replay").mkdir()
+            (root/"replay/lock.json").write_bytes(graph.LOCK.read_bytes())
+            f="replay/briefs.tsv"
+            (root/f).write_bytes(graph.read_checked(f)+b"modified")
+            with self.assertRaises(ValueError):
+                graph.read_checked(f,root)
+
+    def test_retro_only_named_parties_only_until_public(self):
+        for ident,when,pub in (("aug22-notice","2022-08-26","2022-08-31"),
+                               ("oct23-accelerated","2023-10-23","2023-10-24"),
+                               ("h20-notice","2025-04-09","2025-04-15"),
+                               ("h20-duration","2025-04-14","2025-04-15")):
+            for d in (prior(when),when,prior(pub),pub):
+                answer=history.matrix(d,_material=self.data)
+                self.assertEqual(ident in answer["publicIds"],d>=pub)
+                for a, review in answer["desks"].items():
+                    for k,v in review.items():
+                        notices={r["id"]:r for r in v["noticeView"]}
+                        self.assertEqual(ident in notices, a in {"exporter","regulator"} and k!="B" and d>=when)
+                        if ident in notices:
+                            self.assertEqual(notices[ident]["publicRecord"],ident if d>=pub else None)
+                            self.assertEqual(notices[ident]["known"],when)
+                        self.assertIsNone(v["shipmentDecision"])
+                        self.assertIsNone(v["estimatedSavings"])
+                        self.assertFalse(any(v["permissions"].values()))
+                    self.assertEqual(len({review[c]["informationDigest"] for c in "ACD"}),1)
+
+    def test_no_early_financial_assumption_or_retroactive_policy_event(self):
+        after=self.read("2025-04-14",since="2025-04-08")
+        self.assertEqual(after["change"]["noticesAdded"],["h20-notice","h20-duration"])
+        self.assertEqual(after["change"]["publicAdded"],[])
+        self.assertNotIn(b"h20Indication",canonical(after))
+        self.assertNotIn(b"h20-estimate",canonical(after))
+        self.assertEqual(after["evaluation"]["windows"][0]["calendarDays"],69)
+        self.assertEqual(self.read("2025-04-15","exporter","B")["evaluation"]["windows"][0]["calendarDays"],75)
+        self.assertIn(b"h20Indication",canonical(self.read("2025-04-15")))
+        self.assertNotIn(b"q1Charge",canonical(self.read("2025-05-27")))
+        self.assertIn(b"q1Charge",canonical(self.read("2025-05-28")))
+        self.assertEqual(self.read("2025-12-31")["fleetRecords"],[])
+        self.assertNotIn("CT-030",self.read("2026-12-07")["ecosystem"]["ids"])
+        self.assertEqual(next(r for r in self.read("2026-12-08")["context"] if r["id"]=="CT-030")["status"],"allegation")
+        self.assertNotIn(b"hearing-held",canonical(self.read("2026-12-09")))
+
+    def test_changing_later_data_does_not_change_prior_explicit_view(self):
+        # Falsification. Rename future counterparties and inject a root identical
+        # to the earliest record. There must be no changed hashes, counts or links.
+        data=deepcopy(self.data)
+        first="2025-04-09"
+        for r in data[2]:
+            if r["known"]>first:
+                r.update(en="future",root=data[2][0]["root"],to="Unannounced")
+        for r in data[0]:
+            if r["publicOn"]>first:
+                r.update(disclosure="not yet announced",figures=[])
+        for c in "ABCD":
+            self.assertEqual(self.read(first,"exporter",c),
+                             history.view(first,"exporter",c,_material=data))
+        self.assertEqual(graph.index(first,rows=data[2]),graph.index(first,rows=self.edges))
+
+    def test_rerun_claim_groups_dates_and_no_transitive_certification(self):
+        g=graph.index(history.LAST,rows=self.edges)
+        clusters={r["id"]:r["overlap"] for r in g["links"]}
+        # The same PDF signals scrutiny once even if encountered by two teams.
+        for a,b in (("CT-037","CR-016"),("UP-067","DN-030"),("CT-009","FN-018")):
+            self.assertEqual(clusters[a],clusters[b])
+        self.assertFalse(any(r["maySatisfyTransaction"] for r in g["links"]))
+        t=self.read()
+        self.assertEqual(len(t["unknowns"]),8)
+        self.assertTrue(all(not r["evidenceForLot"] and r["state"]=="open" for r in t["unknowns"]))
+        self.assertEqual(sha({k:v for k,v in t.items() if k!="digest"}),t["digest"])
+        for field in ("TSMC","Hon Hai","SK hynix","Samsung Electronics","Micron","Quanta Cloud Technology",
+                      "GIGABYTE","ASUS","Supermicro","Wistron","Microsoft","CoreWeave"):
+            records=graph.index(history.LAST,party=field,rows=self.edges)["links"]
+            self.assertTrue(records,field)
+            self.assertTrue(all(field in (r["to"],r["from"]) for r in records))
+
+    def test_earliest_derived_amounts_and_same_base(self):
+        self.assertEqual(self.read("2025-11-18")["geography"],[])
+        half=self.read("2025-11-19")["geography"]
+        self.assertEqual(len(half),1)
+        h=half[0]
+        self.assertEqual((h["billed"],h["headquarters"],h["globalTotal"],h["delta"]),(8291,16617-2973,147811-57006,5353))
+        self.assertIsNone(h["matchedBy"])
+        q=self.read("2026-05-20")["geography"]
+        self.assertEqual([r["delta"] for r in q],[5353,4137,1216])
+        self.assertIsNone(q[2]["matchedBy"])
+        self.assertTrue(all(r["matchedBy"] for r in self.read("2026-08-26")["geography"]))
+
+    def test_reader_and_role_are_enforced(self):
+        for d,a,k in (("2021-12-31","exporter","A"),("2026-12-18","financier","A"),
+                      ("2026-02-29","exporter","A"),("2025-04-14","publisher","C"),
+                      ("2025-04-14","supplier","F")):
+            with self.assertRaises(ValueError):
+                self.read(d,a,k)
+        for k in ({"party":""},{"status":"confirmed"},{"lane":"unlimited"},{"since":"2026-12-17"}):
+            with self.assertRaises(ValueError):
+                graph.index(history.LAST,rows=self.edges,**k)
+        with self.assertRaises(ValueError):
+            self.read("2026-04-06",since="2026-04-07")

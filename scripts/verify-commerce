@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""Reproduce the private commerce edition, including the recorded failures.
+
+This orchestrator does not contact outside services. Install the pinned tools
+first. Keep output in a fresh directory outside the repository. A successful
+reproduction can include a failed product criterion. Use --strict for both.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import defaultdict
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import shlex
+import subprocess
+import sys
+import tempfile
+import time
+
+
+ROOT=Path(__file__).resolve().parents[1]
+LIB=ROOT/"research/commerce"
+GROUPS=("baseline","core","sources","historic","money","operations","controls","privacy",
+        "comparison","exposures","critics","versions","adoption","workbooks","intake","reader","atlas","web","legacy")
+FIXED=("baseline","core","sources","historic","money","operations","controls","privacy","comparison",
+       "exposures","critics","versions","adoption","workbooks","intake","reader")
+
+
+def stamp():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def schedule(opts,out):
+    rows=defaultdict(list)
+    def add(group,name,args,*,cwd=ROOT,expected=0,must=()):
+        argv=shlex.split(args) if isinstance(args,str) else list(map(str,args))
+        if argv[0]=="py":
+            argv=[sys.executable,"-B",*argv[1:]]
+        rows[group].append((name,argv,cwd,expected,must))
+    def local(group,folder,cmd="verify.py",suffix="",*,root=False,isolated=False):
+        args=shlex.split(cmd)
+        if root:
+            args[0]=str(Path("research/commerce",folder,args[0]))
+        add(group,folder.replace("/","-")+suffix,["py",*(["-I"] if isolated else []),*args],
+            cwd=ROOT if root else LIB/folder)
+    def mod(group,path,flags=""):
+        add(group,path.replace(".","-"),"py -m research.commerce."+path+" "+flags)
+    add("baseline","audit","py -m research.commerce.record.recount --git")
+    add("baseline","old-catalog","py -m wse.coverage --check")
+    add("core","kernel","lake build wse-commerce Wse.CommerceProofs")
+    add("core","commerce-cases","py -m unittest discover -s tests/commerce -v")
+    add("core","native-correspondence","py engine/check_commerce.py")
+    local("core","assurance","verify.py --check",root=True)
+    local("sources","nvidia","check.py")
+    for folder in ("nv-upstream","nv-downstream","nv-controls","nv-environment","nv-finance","nv-critique"):
+        local("sources",folder,"verify.py --cross" if folder=="nv-downstream" else "verify.py")
+    for name in ("precursor","adjudication"):
+        local("sources",name,"check.py")
+    local("sources","option-falsification","check.py")
+    local("sources","edgar-clock")
+    local("sources","edgar-clock","challenge.py","-time")
+    for file in ("verify","register"):
+        local("sources","counterparty",file+".py","-"+file,root=True)
+    mod("sources","nv-findings.project")
+    mod("historic","replay.check","--check")
+    mod("historic","replay.words")
+    local("historic","replay-audit","check.py --integrated",isolated=True)
+    local("historic","crit-synthesis","history_check.py","-history",root=True)
+    for name in ("calendar_check.py --both --check","pause_check.py --check","selection.py"):
+        local("historic","crit-synthesis",name,"-"+name.split(".")[0],root=True)
+    local("money","finance")
+    local("money","finance","test_finance.py","-test")
+    local("money","finance/second")
+    local("money","finance/second","calendar_check.py --controls","-controls")
+    local("money","finance/second","calendar_check.py","-calendars")
+    local("money","nv-finance","test_model.py","-economic")
+    mod("money","lease.verify","--check")
+    for name in ("option/check","option/grid"):
+        local("money","option",name.split("/")[1]+".py --check","-"+name.split("/")[1],root=True)
+    mod("operations","operations.study","--check")
+    mod("operations","operations.meters")
+    mod("operations","trace.compare_serials")
+    add("operations","freight","py -m unittest tests.scope.test_freight -v")
+    local("operations","meter-risk")
+    local("controls","regimes")
+    local("controls","regimes","replay.py","-replay")
+    mod("controls","permission.matrix","--check")
+    mod("controls","roletrial.replay","--check --live")
+    mod("controls","roletrial.coverage")
+    mod("controls","notice.study","--check")
+    local("controls","balance-test","verify.py --root .",root=True)
+    local("controls","g3-credit","probe.py --check")
+    mod("privacy","privacy.openssl_check")
+    mod("privacy","privacy.adaptive")
+    mod("privacy","privacy.transcripts")
+    mod("privacy","receiver.verify","--check")
+    local("privacy","disclosure-test","verify.py --signed --live",root=True)
+    local("comparison","counterfactual-test","verify.py --git --live",root=True)
+    local("comparison","counterfactual-test","economics.py","-economics",root=True)
+    mod("comparison","experiments.study","--check")
+    mod("comparison","experiments.effects","--check")
+    local("comparison","incumbents","evidence.py")
+    local("comparison","incumbents","model.py --check","-queues")
+    mod("comparison","asymmetry.study","--check")
+    mod("comparison","asymmetry.verify","--check")
+    local("exposures","nv-critique","challenge.py --both","-mutations")
+    local("exposures","crosscheck","verify.py --original","-initial",root=True)
+    local("exposures","crosscheck","verify.py --current --require-all","-new",root=True)
+    mod("exposures","extensions.verify")
+    local("critics","challenge-current","verify.py --check --git","-locked",root=True)
+    local("critics","challenge-current","diagnostic.py --check --live","-diagnose",root=True)
+    local("critics","joins","compare.py","-first",root=True)
+    local("critics","joins","compare.py --rerun","-recheck",root=True)
+    add("critics","unresolved-controls","py research/commerce/challenge-current/verify.py --live --require-pass",
+        expected=1,must=("All original criteria met False","W03 expected human-review observed seek-evidence",
+                         "W06 expected human-review observed seek-evidence","Reproduction checks passed."))
+    add("critics","unresolved-reversal","py research/commerce/joins/compare.py --rerun --require-pass",
+        expected=1,must=("differences 1 of 16","copy-reverse expected RR observed HR"))
+    local("versions","challenge","verify.py --git --historical",root=True)
+    for name in ("notice-test","facility-test"):
+        local("versions",name,"check.py --full",isolated=True)
+    local("versions","history-trial","replay.py --check",root=True)
+    for folder in ("challenge","counterfactual-test","challenge-current","incumbents"):
+        add("adoption","scorer-"+folder,f"py -m unittest discover -s research/commerce/{folder} -v")
+    add("adoption","wire","bash research/commerce/consumer/test.sh")
+    add("adoption","cross-language","bash research/commerce/consumer/catalog.sh")
+    local("workbooks","history-econ")
+    for name in ("workbook","handoff","desk"):
+        local("workbooks","history-econ",name+".py --check","-"+name)
+    local("workbooks","history-trial","workbook.py --verify review.xlsx","-book")
+    add("intake","speech","py -m research.commerce.capture.trial --replay")
+    for modname,suffix in (("build","--check"),("claims","-v"),("relationships","")):
+        add("reader","illustration-"+modname,"py -m docs.atlas.commerce."+modname+" "+suffix)
+    book=out/"cases.json.gz"
+    add("reader","all-demos",["py","-m","apps.commerce.archive","--build","--book",book,"--out",out/"index.html"])
+    add("reader","localized",["py","-m","apps.commerce.archive","--book",book,"--lang","zh","--out",out/"zh-Hant.html"])
+    add("reader","integrity",["py","-m","research.commerce.record.edition",book])
+    add("atlas","vector-print",["py","-m","docs.atlas.commerce.verify","--mermaid",opts.mermaid,"--proof-dir",out/"proofs"])
+    add("atlas","bookmarks",["py","-m","docs.atlas.commerce.proof_text",out/"proofs","--booklets",out/"art","--edition","2026-12-17"])
+    add("web","browser",["py","-u","-m","tests.commerce.browser","--book",book,"--full"])
+    local("web","disclosure-test","browser.py","-ui",root=True)
+    if opts.site:
+        base=opts.site.resolve()
+        add("web","film",["py","-m","tests.commerce.film",base])
+        add("web","stage",["py","-m","operations.commerce_site",base,out/"site","--book",book,"--full"])
+        add("web","site",["py","-m","tests.commerce.site",base,out/"site"])
+    add("legacy","inherited","bash scripts/verify")
+    return rows
+
+
+def main():
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("groups",nargs="*",metavar="GROUP",help=", ".join(GROUPS))
+    ap.add_argument("--all",action="store_true",help="every group, including browser, diagrams and inherited tests")
+    ap.add_argument("--out",type=Path,help="new directory outside checkout (default temporary)")
+    ap.add_argument("--list",action="store_true",help="show commands and expected exits without running")
+    ap.add_argument("--strict",action="store_true",help="also fail the run for any reproduced criterion failure")
+    ap.add_argument("--mermaid",default=os.environ.get("MERMAID",""))
+    ap.add_argument("--site",type=Path,help="also test a verified local copy of the original Pages tree")
+    opts=ap.parse_args()
+    requested=list(GROUPS if opts.all else opts.groups or FIXED)
+    if unknown:=set(requested)-set(GROUPS):
+        ap.error("unknown group "+str(sorted(unknown)))
+    if "web" in requested and "reader" not in requested:
+        requested.insert(0,"reader")
+    selected=[k for k in GROUPS if k in requested]
+    if "atlas" in selected and not opts.list:
+        if not Path(opts.mermaid).is_file():
+            ap.error("atlas requires an offline --mermaid JS file")
+        opts.mermaid=str(Path(opts.mermaid).resolve())
+    if opts.list:
+        plan=schedule(opts,Path("OUTPUT"))
+        for group in selected:
+            for name,cmd,cwd,expect,_ in plan[group]:
+                print(f"{group}/{name} ({expect}) in {cwd.relative_to(ROOT)}",shlex.join(cmd))
+        return 0
+    if not __debug__:
+        ap.error("use an unoptimized Python interpreter")
+    if opts.out:
+        out=opts.out.resolve()
+        if out.is_relative_to(ROOT) or out.exists():
+            ap.error("--out must be new and outside the repository")
+        out.mkdir(mode=0o700,parents=True)
+    else:
+        out=Path(tempfile.mkdtemp(prefix="wse-verification-"))
+    print(out, flush=True)
+    plan=schedule(opts,out)
+    env={**os.environ,"PYTHONDONTWRITEBYTECODE":"1","PYTHONUNBUFFERED":"1"}
+    env.pop("PYTHONOPTIMIZE",None)
+    rev=subprocess.run(["git","rev-parse","HEAD"],cwd=ROOT,capture_output=True,text=True)
+    results=[]
+    record=dict(started=stamp(),revision=rev.stdout.strip() or None,python=platform.python_version(),
+                groups=selected,originalSite=bool(opts.site),runs=results)
+    for group in selected:
+        for name,cmd,cwd,expect,markers in plan[group]:
+            log=out/(group+"-"+name+".log")
+            t0=time.monotonic()
+            print("Running",group,name,flush=True)
+            with log.open("xb") as f:
+                try:
+                    code=subprocess.run(cmd,stdout=f,stderr=subprocess.STDOUT,env=env,cwd=cwd).returncode
+                except OSError as e:
+                    code=127
+                    f.write(str(e).encode())
+            raw=log.read_bytes()
+            ok=code==expect and all(m.encode() in raw for m in markers)
+            item=dict(group=group,name=name,command=shlex.join(cmd),cwd=str(cwd.relative_to(ROOT)),
+                seconds=round(time.monotonic()-t0,3),expected=expect,observed=code,
+                log=log.name,bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest(),reproduced=ok)
+            results.append(item)
+            (out/"receipt.json").write_text(json.dumps(record,indent=2)+"\n")
+            if not ok:
+                print("UNEXPECTED",name,code,raw[-500:].decode(errors="replace"),flush=True)
+            elif expect:
+                print("REPRODUCED FAILURE",name,flush=True)
+    faults=[r["name"] for r in results if not r["reproduced"]]
+    gaps=[r["name"] for r in results if r["expected"] and r["reproduced"]]
+    record.update(finished=stamp(),unexpected=faults,knownNegativeTests=gaps,eligibleForUse=False)
+    (out/"receipt.json").write_text(json.dumps(record,indent=2)+"\n")
+    print(len(results),"checks · unexpected results",faults,"· reproduced negative tests",gaps)
+    print("Successful reproduction alone cannot release this research edition for use.")
+    return 1 if faults or opts.strict and gaps else 0
+
+
+if __name__=="__main__":
+    raise SystemExit(main())

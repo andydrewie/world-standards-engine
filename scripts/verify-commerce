@@ -55,6 +55,8 @@ def schedule(opts,out):
     add("core","commerce-cases","py -m unittest discover -s tests/commerce -v")
     add("core","native-correspondence","py engine/check_commerce.py")
     local("core","assurance","verify.py --check",root=True)
+    local("core","limit-proof","verify.py --check",root=True)
+    local("sources","mentions","check_mentions.py",root=True)
     local("sources","nvidia","check.py")
     for folder in ("nv-upstream","nv-downstream","nv-controls","nv-environment","nv-finance","nv-critique"):
         local("sources",folder,"verify.py --cross" if folder=="nv-downstream" else "verify.py")
@@ -93,6 +95,7 @@ def schedule(opts,out):
     mod("controls","roletrial.replay","--check --live")
     mod("controls","roletrial.coverage")
     mod("controls","notice.study","--check")
+    local("controls","basis-test","verify.py --root .",root=True)
     local("controls","balance-test","verify.py --root .",root=True)
     local("controls","g3-credit","probe.py --check")
     mod("privacy","privacy.openssl_check")

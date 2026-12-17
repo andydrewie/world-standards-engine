@@ -1,6 +1,6 @@
 {
-  "gzipSha256": "db12b27c134ce477e2a55059d77e809d580f209b3ebf71e4f787ab3175edeb7a",
-  "jsonSha256": "c45543315bfb285d0d0ef2288d335bb7ff5417f14c9de618c367d7dc2140add2",
+  "gzipSha256": "139d6177571a1a895a37301fa95a658505706f7d7d0e39a15b9d784f06860aec",
+  "jsonSha256": "151c6a4d8f787ed67b0149cad16a3c053b3b1d90597db0d0f64bf9064371af5b",
   "counts": {
     "batch": 15,
     "batch-example": 15,
@@ -13,6 +13,7 @@
     "lease": 320,
     "list": 1,
     "map": 184,
+    "mentions": 184,
     "notice": 630,
     "option": 22,
     "pair": 45,
@@ -22,6 +23,9 @@
     "sequence-example": 3,
     "sequence-register": 3,
     "trace": 6,
-    "trial": 1038
+    "trial": 1038,
+    "values": 14,
+    "values-example": 14,
+    "values-register": 14
   }
 }

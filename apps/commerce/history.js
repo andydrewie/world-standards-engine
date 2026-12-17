@@ -128,7 +128,7 @@ function network(g){
  const candidate=records.filter(r=>(!state.party||[r.from,r.to].includes(state.party))&&(!state.lane||r.lane===state.lane)&&(!state.status||r.status===state.status));
  const keys=["NVIDIA","TSMC","SK hynix","Hon Hai","Supermicro","CoreWeave"].filter(k=>names.includes(k));
  const n=state.edgeCap;
- return `<div class="flow">${commercialGraph(g)}<div id="directory">${subhead(tr("Search every record","檢索所有紀錄"),tr("Also includes claims about a single organization, unresolved questions and allegations.","也包含單一機構的紀錄、待釐清的問題與指控。"))}</div><div class="inputs">
+ return `<div class="flow">${commercialGraph(g)}<div id="directory">${subhead(tr("Search the relationships","查詢商務關係"),tr("The filter matches the two endpoints. For a company mentioned inside a longer list, use Names in the sources.","這裡只比對關係兩端。若公司列在長名單中，請另查「文件具名清單」。"))}</div><div class="inputs">
   ${select("party",tr("Organization or node","組織或節點"),[["",tr("All","全部")],...names.map(k=>[k,k])])}
   ${select("lane",tr("Subject","主題"),[["",tr("All subjects","所有主題")],...catalog.lanes.map(k=>[k,laneTitle(k)])])}
   ${select("status",tr("Evidence type","證據狀態"),[["",tr("All types","全部")],...catalog.statuses.map(k=>[k,status(k)])])}</div>
@@ -178,7 +178,7 @@ function geography(x){
 async function historyPage(){
  const x=await api("history",dayArgs());
  const current=state.histTab;
- const body= current==="network"?network(await api("map",mapArgs())):
+ const body= current==="network"?await graphScreen():
    current==="sources"?eventFeed(x):current==="roles"?roleGaps(x):current==="numbers"?geography(x):current==="time"?clockCards(x):profile(x);
  return head(tr("Historical replay · Public sources","歷史回放｜公開資料"),tr("What did this desk know?","這個角色當時能知道什麼？"),
  tr("Choose a date and a role. See which questions the evidence could support at that time. Actual internal decisions are unknown.","選擇日期及角色，查看當時的證據足以提出哪些問題。無法得知實際內部決策。"))+

@@ -15,11 +15,13 @@ function selectValue(key,v){
  }
  if(key==="day"||key==="mode"||key==="desk"){
    state.evidence=""; state.timeline=""; state.recordCap=10;
-   state.lane="";state.status="";state.party="";state.sector="";state.pair="";state.claim="";
+   state.lane="";state.status="";state.party="";state.sector="";state.pair="";state.claim="";state.issuerName="";
  }
  if(key==="party"||key==="lane"||key==="status"||key==="day")state.edgeCap=12;
  if(key==="timeline")state.recordCap=10;
  if(key==="role")resetRoles();
+ if(key==="issuerName"||key==="day")state.nameCap=6;
+ if(key==="price")user.pricing=null;
  if(key==="batch")user.batch=null;
  if(key==="sequence")user.holder=null;
  if(key==="joint")resetJoint();
@@ -31,6 +33,8 @@ function selectValue(key,v){
 function navigate(name){
  if(["brief","review","finance","history","trial","atlas"].includes(name)){
    state.section=name;
+ }else if(name==="amounts"){
+   selectValue("price","offset");state.section="review";state.fileType="values";
  }else if(name==="orders"){
    selectValue("batch","shared");state.section="review";state.fileType="batch";
  }else if(name==="fields"){
@@ -38,7 +42,7 @@ function navigate(name){
  }else if(name==="lease"){
    state.section="finance";state.financeType="lease";
  }else if(name==="companies"){
-   selectValue("day",catalog.last);state.section="history";state.histTab="network";
+   selectValue("day",catalog.last);state.section="history";state.histTab="network";state.graphMode="edges";
  }else if(name==="opening"||name==="sources"){
    Object.assign(state,{section:"history",histTab:name==="sources"?"sources":"review",evidence:"",
    day:name==="sources"?"2025-05-28":"2025-04-09",mode:"A",desk:"exporter",party:"",lane:"",status:"",timeline:"",recordCap:10});
@@ -104,7 +108,7 @@ function clearDraftResult(){
 }
 document.addEventListener("input",evt=>{
  const node=evt.target;
- if(node.matches("#edit-form input,#raw,#earlier,#texts,#roleJson,#batchJson,#bookJson,#sequenceJson,#registerJson,#jointJson,#confirmation input,#confirmation textarea")){
+ if(node.matches("#edit-form input,#raw,#earlier,#texts,#roleJson,#batchJson,#bookJson,#priceJson,#priceReceipt,#sequenceJson,#registerJson,#jointJson,#confirmation input,#confirmation textarea")){
     // An edit in progress invalidates any still outstanding form response.
     if(document.body.classList.contains("busy")){generation++;busy(false);}
  }
@@ -114,6 +118,11 @@ document.addEventListener("input",evt=>{
  if(node.id==="raw"){user.raw=node.value;clearDraftResult();}
  if(node.id==="earlier"){user.prior=node.value;clearDraftResult();}
  if(node.id==="texts"){user.texts=node.value.split("\n");user.draft=null;$("#draft-area").replaceChildren();}
+ if(node.id==="priceJson"||node.id==="priceReceipt"){
+   user.pricing={packet:$("#priceJson").value,register:$("#priceReceipt").value,dirty:true};
+   $("#price-result").hidden=true;
+   $("#price-state").textContent=tr("Recheck the source records.","請重新核對來源資料。");
+ }
  if(node.id==="batchJson"||node.id==="bookJson"){
    user.batch={packet:$("#batchJson").value,register:$("#bookJson").value,dirty:true};
    $("#batch-result").hidden=true;
@@ -210,6 +219,13 @@ document.addEventListener("submit",async evt=>{
  const submit=form.querySelector("button[type=submit],button:not([type])"); if(submit)submit.disabled=true;
  try{
    const name=state.case;
+   if(form.id==="price-form"){
+     const packet=$("#priceJson").value, register=$("#priceReceipt").value;
+     const result=await api("value-review",{packet,register});
+     if(g!==generation)return;
+     user.pricing={packet:JSON.parse(packet),register:JSON.parse(register),result,dirty:false};
+     return render("#price-result");
+   }
    if(form.id==="batch-form"){
      const packet=$("#batchJson").value, register=$("#bookJson").value;
      const result=await api("balance",{packet,register});
@@ -287,7 +303,11 @@ document.addEventListener("submit",async evt=>{
 function address(){
  const tab=location.hash.slice(1);
  if(tab==="companies"){
-   selectValue("day",catalog.last);state.section="history";state.histTab="network";
+   selectValue("day",catalog.last);state.section="history";state.histTab="network";state.graphMode="edges";
+ }else if(tab==="names"){
+   selectValue("day",catalog.last);state.section="history";state.histTab="network";state.graphMode="lists";
+ }else if(["amounts","orders","sequence"].includes(tab)){
+   state.section="review";state.fileType=({amounts:"values",orders:"batch",sequence:"sequence"})[tab];
  }else if(tab==="fields"){
    state.section="review";state.fileType="fields";
  }else if(tab==="lease"){

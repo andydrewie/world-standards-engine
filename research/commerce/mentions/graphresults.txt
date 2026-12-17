@@ -1,0 +1,23 @@
+all reports 163 distinct change days 293 on or one day before checks {'observations': 382, 'publicAddresses': 231, 'byteReceipts': 232, 'overlapGroups': 179, 'byStatus': {'documented': 379, 'allegation': 1, 'unknown': 2}}
+all graph status Counter({'documented': 379, 'unknown': 2, 'allegation': 1})
+UP {'observations': 105, 'url': 59, 'sha256': 59, 'root': 56, 'overlap': 56, 'known': 51, 'issuer': 8} local receipt matches 59
+DN {'observations': 108, 'url': 83, 'sha256': 83, 'root': 75, 'overlap': 75, 'known': 72, 'issuer': 16} local receipt matches 83
+EN {'observations': 20, 'url': 19, 'sha256': 19, 'root': 15, 'overlap': 15, 'known': 9, 'issuer': 4} local receipt matches 19
+FN {'observations': 61, 'url': 43, 'sha256': 43, 'root': 30, 'overlap': 29, 'known': 35, 'issuer': 3} local receipt matches 43
+All four {'observations': 294, 'url': 177, 'sha256': 178, 'root': 159, 'overlap': 145, 'known': 133, 'issuer': 25} local receipt matches 204
+catalog projection okay
+cross-lane overlap groups 27
+UP-067 DN-030 same overlap True same hash False dates 2025-04-14 2025-04-14
+UP-076 UP-077 same overlap True same hash False dates 2025-10-30 2025-10-31
+UP-092 UP-093 same overlap True same hash False dates 2026-06-07 2026-06-08
+FN-033 DN-103 same overlap True same hash True dates 2026-03-31 2026-03-31
+UP-088 EN-007 same overlap True same hash False dates 2026-04-16 2026-04-17
+DN-059 DN-107 same overlap False same hash False dates 2026-10-22 2023-03-21
+DN-064 DN-065 same overlap True same hash False dates 2026-10-22 2025-02-04
+DN-040 DN-041 same overlap False same hash False dates 2026-12-17 2026-12-17
+endpoint only ASUS 1 DN-022 2024-03-25
+endpoint only Hon Hai 5 DN-023 2023-10-17
+endpoint only Wistron 4 DN-024 2024-03-18
+endpoint only Quanta Cloud Technology 7 DN-017 2022-05-23
+endpoint only Samsung Electronics 14 UP-001 2018-08-14
+endpoint only CoreWeave 42 DN-106 2023-03-21

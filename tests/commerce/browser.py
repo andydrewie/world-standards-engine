@@ -241,6 +241,19 @@ class Run:
                 self.pick("day","2026-12-17")
                 self.action("#party","TSMC")
                 self.save(0,"map","--date","2026-12-17")
+                self.pick("graphMode","lists")
+                self.measure("lists")
+                listing=self.save(0,"mentions","--date","2026-12-17")
+                expect(listing["counts"]==dict(groups=71,mentions=280,publications=23),"supplemental source counts")
+                self.action("#issuerName","ASUS")
+                self.measure("named-issuer")
+                expect("DN-017" in self.pg.locator("#names-list").inner_text(),"missing named outlook")
+                self.pick("day","2025-01-30")
+                self.action("#issuerName","ASUS")
+                panel=self.pg.locator("#names-list").inner_text()
+                expect("DN-029" not in panel and "DN-017" in panel,"future name leaked")
+                self.pick("day","2026-12-17")
+                self.pick("graphMode","edges")
             if key=="sources":
                 self.pg.locator('input[type="search"]').fill("h20-notice")
                 self.action(".controls [type=submit]")
@@ -286,6 +299,21 @@ class Run:
                 expect("5,000" in self.pg.locator("#batch-result").inner_text(),"missing shortfall")
         self.pick("fileType","fields")
         self.pick("role","alert")
+        self.pick("fileType","values")
+        for choice,route in (("offset","hold-proposal"),("matched","human-review"),
+                             ("under","hold-proposal"),("missing","seek-evidence"),
+                             ("timed","human-review"),("overdue","hold-proposal")):
+            self.action("#price",choice)
+            self.measure("amounts-"+choice)
+            report=self.save(2,"values",choice)
+            expect(report["handoff"]==route and not any(report["permissions"].values()),
+                   "source comparison drift")
+            if choice=="offset":
+                display=self.pg.locator("#price-result").inner_text()
+                expect(all(t in display for t in ("6,001","3,999","10,250","10,420","10,000")),
+                       "cannot see offset or distinct bases")
+                expect(report["booking"]["handoff"]=="human-review","lost motivating discrepancy")
+        self.pick("fileType","fields")
         self.measure("processor-alert")
         self.save(0,"role-example","alert")
         alert=self.save(1,"roles","alert")
@@ -379,7 +407,20 @@ class Run:
         book.fill(old)
         self.action("#batch-form [type=submit]")
         self.save(2,"batch","shared")
-        self.counts["checkedEdits"]+=2
+        self.pick("fileType","values")
+        self.pick("price","matched")
+        self.pg.locator("#pricing-edit summary").click()
+        held=self.pg.locator("#priceReceipt")
+        old=held.input_value()
+        held.fill(old.replace("allocation-sources/1","allocation-sources/8"))
+        expect(self.pg.locator("#price-result").is_hidden(),"obsolete source review")
+        self.pg.locator("#price-form [type=submit]").click()
+        self.pg.wait_for_selector("#price-form [role=alert]")
+        self.measure("source-refused",(320,))
+        held.fill(old)
+        self.action("#price-form [type=submit]")
+        self.save(2,"values","matched")
+        self.counts["checkedEdits"]+=3
         self.pick("fileType","review")
         self.pick("case","advance")
         self.pick("fileTab","edit")

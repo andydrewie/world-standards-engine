@@ -30,7 +30,7 @@ def brief(op, value, language="en"):
 
     x = value
     if op == "list":
-        for group, cmd in (("cases","demo"),("balances","batch"),("sequences","sequence"),("roles","roles"),("joint","joint"),("scenes","trial"),("notice","notice")):
+        for group, cmd in (("cases","demo"),("balances","batch"),("valuations","values"),("sequences","sequence"),("roles","roles"),("joint","joint"),("scenes","trial"),("notice","notice")):
             for row in value[group]:
                 yield line(f"{cmd} {row['id']}",local(row))
         return
@@ -68,6 +68,21 @@ def brief(op, value, language="en"):
             item = next((c for c in x["checks"] if c["id"]==r["condition"]), None)
             if item:
                 yield f"• {item['id']} · {r['owner']}  " + (item["zh"] if zh else r["action"])
+    elif op in ("values","value-review"):
+        yield line(tr("Combined","合併覆核"),route(x["handoff"])+"  ·  "+x["handoff"])
+        yield line(tr("Ledger only","單看登錄簿"), route(x["booking"]["handoff"]))
+        yield line(tr("Cutoff","資料截止"), x["at"]+"  ·  "+x["stage"])
+        for r in x["comparison"]["amounts"]:
+            yield line(r["ref"],tr("Delivered ","交貨價 ")+dollars(r["invoiceCents"])+
+                       tr("  ·  Port ","  ·  出口地價值 ")+dollars(100*r["portDollars"])+
+                       tr("  ·  Draw ","  ·  動用額度 ")+dollars(r["drawCents"]))
+        for r in x["matches"]:
+            yield line(r["move"], tr("Ledger ","登錄簿 ")+dollars(r["ledgerCents"])+
+                       tr("  ·  Source ","  ·  原始資料 ")+dollars(r["sourceCents"]))
+        yield line(tr("Stops","停止原因"),ids(x["blocking"]))
+        yield line(tr("Unresolved","待釐清"),ids(x["open"]))
+        yield tr("Internal comparison. No filing or reservation. Verify actual terms and clocks.",
+                 "限內部比對，尚未申報或預留額度。應另查實際條款與時間。")
     elif op in ("balance","batch"):
         c=x["balance"]
         def volume(r):
@@ -153,6 +168,24 @@ def brief(op, value, language="en"):
             yield local(c["followUp"])
             yield line(tr("Records","紀錄"),ids(c["sources"]))
         yield tr("No actual order or savings established.","無法證實特定訂單或可節省金額。")
+    elif op == "mentions":
+        yield tr("Selected public lists through ","選錄公開名單，截至 ")+x["asOf"]
+        for r in x["lists"]:
+            yield r["available"]+"  ·  "+r["id"]+"  ·  "+r["member"]+"  "+local(r)
+            yield "  "+", ".join(r["names"])
+            yield "  "+r["locator"]+"  "+r["url"]
+        yield tr("Partial coverage. A name on a list establishes no shipment or current contract.",
+                 "僅收錄部分名單。出現名稱無法證明曾出貨或合約仍然有效。")
+    elif op == "option":
+        yield tr("Hypothetical response times  ","假設回應時間  ")+x["baseline"]+" → "+x["candidate"]
+        yield line(tr("Last request","申請截止"),str(x["optionThrough"] or "—"))
+        yield line(tr("Extra cost","新增費用"),dollars(x["comparison"].get("incrementalCostMinor")))
+        yield tr("Equal delay in both desks · Net change if effective / if ineffective",
+                 "兩邊延遲相同天數｜方案有效或無效的淨差額")
+        for r in x["matchedLagSensitivity"]:
+            yield line(str(r["reviewDays"])+tr(" days"," 天"),
+                       dollars(r.get("netIfEffectiveMinor"))+" / "+dollars(r.get("netIfNoRemedyMinor")))
+        yield tr("No right to amend or measured benefit is established.","尚無法證實變更權利或實際效益。")
     elif op == "map":
         for row in x["links"]:
             yield f"{row['known']}  {row['id']}  {row['from']} → {row['to']}  {row['status']}  {local(row)}"

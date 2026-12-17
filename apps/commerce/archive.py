@@ -73,6 +73,9 @@ def compile_book():
                 continue
             name=item["id"]
             book.add(op,{"name":name},api.run(op,name=name))
+    for item in catalog["valuations"]:
+        for op in ("values-example","values-register","values"):
+            book.add(op,{"name":item["id"]},api.run(op,name=item["id"]))
     for item in catalog["balances"]:
         for op in ("batch-example","batch-register","batch"):
             book.add(op,{"name":item["id"]},api.run(op,name=item["id"]))
@@ -100,6 +103,7 @@ def compile_book():
     # projections are stored. Verify reconstruction against history.view.
     material=history._data()
     for d in catalog["calendar"]:
+        book.add("mentions",dict(date=d,party=None),api.listings.select(d,rows=material[2]))
         matrix=history.matrix(d, _material=material)
         base=history.view(d, "observer", "B", _material=material)
         book.add("map",dict(date=d,lane=None,status=None,since=None,party=None),

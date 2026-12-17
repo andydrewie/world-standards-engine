@@ -62,3 +62,39 @@ function commercialGraph(g){
  <div class="tools">${[focus.from,focus.to].map(n=>btn("directory",tr("All records","所有紀錄")+" · "+n,"textlink",n)).join("")}</div>
  </div></div></section>`;
 }
+
+function listDirectory(x){
+ const names=[...new Set(x.lists.flatMap(r=>r.names))].sort((a,b)=>a.localeCompare(b));
+ const rows=x.lists.filter(r=>!state.issuerName||r.names.includes(state.issuerName));
+ const selected=["ASUS","QCT","Wistron Corporation","Samsung Electronics","SK hynix","Hon Hai Precision Industry Co."].filter(s=>names.includes(s));
+ const roles={
+  outlook:tr("Outlook","展望"),availability:tr("Availability","供應情形"),development:tr("Development","開發"),
+  supplier:tr("Supplier","供應方"),"customer-report":tr("Company account","公司陳述"),
+  finance:tr("Financial role","融資角色"),capability:tr("Capability","技術能力")
+ };
+ return `<div class="flow" id="names-list">
+ ${subhead(tr("Who is named in the original?","原始資料提到了誰？"),
+   tr("A company can appear in a list without being a named endpoint in the map. Select its spelling in the original publication. Each statement keeps its own period.",
+   "同一份名單可能列出多家公司，關係圖不一定逐一標示。請按原文名稱查閱各份文件及其適用期間。"))}
+ <div class="picker">
+ ${select("issuerName",tr("Name as printed","文件中的名稱"),[["",tr("All names","所有名稱")],...names.map(n=>[n,n])])}
+ ${shortcuts("issuerName",[["",tr("All","全部")],...selected.map(k=>[k,k])])}</div>
+ <div class="metrics">
+ ${metric(tr("Selected lists","符合的名單"),rows.length)}
+ ${metric(tr("Distinct documents","不同文件"),new Set(rows.map(r=>r.sha256)).size)}
+ ${metric(tr("Shipment evidence","可證實出貨"),0)}</div>
+ ${note(tr("Selected lists only. An outlook can name a supplier years before a shipment. A shared announcement adds no independent witness. We do not merge related entities.",
+ "僅選錄部分名單。供應商可能在出貨前數年就列入展望。同一公告不增加獨立佐證，關係企業也不合併認定。"))}
+ <div>${download("lists-"+x.asOf,x,tr("Save all lists at this date","儲存截至當日的全部名單"))}</div>
+ ${rows.slice(0,state.nameCap).map(r=>`<article class="paper flow">
+ <div class="row"><span class="meta">${e(r.available)} · ${e(r.id)} · ${e(r.member)}</span>${mark(roles[r.role])}</div>
+ <h3>${e(r.period)}</h3>${paragraph(local(r))}
+ <div class="small">${r.names.map(n=>n===state.issuerName?"<strong>"+e(n)+"</strong>":e(n)).join(tr(", ","、"))}</div>
+ <div>${sourceLink(r.url,r.issuer)} · <span class="small">${e(r.locator)}</span></div>
+ </article>`).join("")||paragraph(tr("No match in these lists at this date. The relationship remains unknown.","截至當日，這批名單沒有相符紀錄，關係仍待查。"))}
+ ${rows.length>state.nameCap?btn("more",tr("Show more lists","查看更多名單"),"btn secondary","nameCap"):""}</div>`;
+}
+async function graphScreen(){
+ const bar=tabs("graphMode",[["edges",tr("Relationship map","商務關係圖")],["lists",tr("Names in the sources","文件具名清單")]]);
+ return bar+(state.graphMode==="lists"?listDirectory(await api("mentions",{date:state.day,party:null})):network(await api("map",mapArgs())));
+}

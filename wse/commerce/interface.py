@@ -9,7 +9,8 @@ from __future__ import annotations
 from copy import deepcopy
 
 from . import (allocations, desk, engine, ecosystem, epcis, facility, facility_examples, history, intake,
-               library, history_review, notice, parties, requirements, role_examples, scenarios, schema)
+               library, history_review, notice, parties, requirements, role_examples, scenarios, schema,
+               listings, valuation)
 from .wire import decode, need, exact, token
 
 SCHEMAS = {"request": schema.REQUEST, "result": schema.RESULT, "change": schema.CHANGE}
@@ -34,6 +35,7 @@ def calendar():
 
 def catalog():
     return dict(version=ENCODING, cases=list(library.CATALOG.values()),
+                valuations=[dict(id=k,en=en,zh=zh) for k,(en,zh) in valuation.SAMPLES.items()],
                 balances=[dict(id=k,en=en,zh=zh) for k,(en,zh) in allocations.CHOICES.items()],
                 sequences=[dict(id=k,en=en,zh=zh) for k,(en,zh) in history_review.CHOICES.items()],
                 lease=dict(asOf=LEASE_WINDOWS, dates=LEASE_DATES, exceptions=LEASE_EXCEPTIONS),
@@ -102,6 +104,8 @@ def run(op, **params):
     """Return plain JSON. Never silently repair a malformed supplied packet."""
     fields = {
         "list":"", "schema":"kind", "registry":"", "example":"name", "demo":"name", "pair":"name",
+        "values-example":"name", "values-register":"name", "values":"name", "value-review":"packet register",
+        "mentions":"date party",
         "batch-example":"name", "batch-register":"name", "batch":"name", "balance":"packet register",
         "sequence-example":"name", "sequence-register":"name", "sequence":"name", "reconcile":"packet register",
         "evaluate":"packet", "compare":"before packet", "amend":"packet edits",
@@ -133,6 +137,17 @@ def run(op, **params):
         return SCHEMAS[v["kind"]]
     if op == "registry":
         return requirements.registry()
+    if op=="mentions":
+        return listings.select(v["date"],v["party"])
+    if op in ("values","values-example","values-register","value-review"):
+        if op=="value-review":
+            return valuation.review(decode(v["packet"]),decode(v["register"]))
+        sample=valuation.sample(v["name"])
+        if op=="values-example":
+            return sample
+        if op=="values-register":
+            return valuation.receipt(sample)
+        return valuation.review(sample,valuation.receipt(sample))
     if op in ("batch-example","batch-register","batch","balance"):
         from .wire import sha
         if op=="balance":

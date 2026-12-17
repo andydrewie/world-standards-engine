@@ -15,7 +15,7 @@ const state={
    fileType:"review", price:"offset", graphMode:"edges", issuerName:"", nameCap:6, batch:"shared", sequence:"gap", role:"alert", case:"changed-user", fileTab:"review", caseGroup:"export", checkGroup:"priority",
    batchMode:"joint",pendingCase:"shared",payoff:"routine",
    wireCase:"minute-after", wireTime:"12:01", inspectTime:"2026-11-16T21:15:11Z",
-   financeType:"linked", draw:"partial", principal:"missing", leaseAsOf:"2026-11-05", leaseStart:"2029-10-31", leaseEnd:"2029-10-31", leaseRisk:"",
+   financeType:"linked", draw:"partial", service:"idle-right", principal:"missing", leaseAsOf:"2026-11-05", leaseStart:"2029-10-31", leaseEnd:"2029-10-31", leaseRisk:"",
    joint:"overlap", scene:"receipt", simDate:"2025-06-07", simDesk:"exporter", simTab:"conditions",
    notice:"sent", dayN:"2026-12-15", deskN:"distributor", trace:"aligned", art:"h20",
    base:"A",against:"D",duration:"0", q:""

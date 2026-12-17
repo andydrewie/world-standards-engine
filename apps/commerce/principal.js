@@ -55,5 +55,5 @@ async function principalReview(){
  ${paragraph(tr("Check on whose behalf the equipment moves under 744.23. Examine remote access under 744.24 separately.",
  "依第 744.23 條確認這批設備為誰移轉，另依第 744.24 條查核遠端存取。"))}</section>`:""}
  ${note(tr("Recheck both rules with the actual principals and permissions. The earlier technical screen only considers the filed roles.","請按實際委託人及許可範圍重查兩項規定。先前技術篩查只考慮已填報的角色。"))}
- ${note(advisory(),true)}${go(tr("Inspect the ten roles","查看十個角色"),"fields")}</aside></div>`;
+ ${note(advisory(),true)}${go(tr("Check the service promise","另查服務承諾"),"service")}${go(tr("Inspect the ten roles","查看十個角色"),"fields")}</aside></div>`;
 }

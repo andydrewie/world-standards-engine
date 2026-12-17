@@ -4,8 +4,8 @@ function resetRoles(){
  Object.assign(user,{roleResult:null,roleText:null,roleSaved:null,roleDirty:false});
 }
 async function transaction(){
- return tabs("fileType",[["review",tr("Order review","訂單覆核")],["fields",tr("Who was screened?","查過哪些人？")],["principal",tr("For whom?","為誰採購？")],["sequence",tr("Earlier filings","歷次送審")],["batch",tr("Shared balance","共用額度")],["values",tr("Amounts","金額核對")]])+
-   (state.fileType==="principal"?await principalReview():state.fileType==="values"?await valuationPage():state.fileType==="batch"?await batchScreen():state.fileType==="sequence"?await sequencePage():state.fileType==="fields"?await roleReview():await fileReview());
+ return tabs("fileType",[["review",tr("Order review","訂單覆核")],["fields",tr("Who was screened?","查過哪些人？")],["principal",tr("For whom?","為誰採購？")],["service",tr("Service rights","使用權")],["sequence",tr("Earlier filings","歷次送審")],["batch",tr("Shared balance","共用額度")],["values",tr("Amounts","金額核對")]])+
+   (state.fileType==="service"?await serviceReview():state.fileType==="principal"?await principalReview():state.fileType==="values"?await valuationPage():state.fileType==="batch"?await batchScreen():state.fileType==="sequence"?await sequencePage():state.fileType==="fields"?await roleReview():await fileReview());
 }
 const fieldIssue=c=>({
  "inactive-target":tr("Check why the opinion names an inactive record.","核對覆核意見為何指向失效的紀錄。"),

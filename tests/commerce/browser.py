@@ -345,14 +345,29 @@ class Run:
         self.save(1,"roles","address")
         self.pick("role","order")
         self.save(1,"roles","order")
+        for choice in ("minority","tier","below"):
+            self.pick("role",choice)
+            self.measure("benefit-"+choice)
+            self.save(1,"roles",choice)
+        self.pick("role","order")
         self.pick("fileType","principal")
-        for choice in ("missing","cleared","purchase","primary","restricted","received"):
+        for choice in ("missing","cleared","beneficiary","purchase","primary","restricted","received"):
             self.action("#principal",choice)
             self.measure("principal-"+choice)
             self.save(0,"principal-example",choice)
             record=self.save(1,"principal",choice)
             if choice=="purchase":
                 expect(record["handoff"]=="hold-proposal" and record["roleHandoff"]=="human-review","additional principal")
+        self.pick("fileType","service")
+        for choice in ("idle-right","activity","use-only","permitted","gap","amendment","holder","echo"):
+            self.action("#service",choice)
+            self.measure("service-"+choice)
+            self.save(0,"service-example",choice)
+            r=self.save(1,"service",choice)
+            if choice=="idle-right":
+                expect(r["handoff"]=="hold-proposal" and r["topics"]["service"]["state"]=="supported",
+                       "right not equivalent to service")
+            expect(self.pg.locator(".cell-day").count()==16, "calendar coverage")
         self.pick("fileType","review")
         self.tab("finance")
         self.measure("finance")
@@ -367,7 +382,7 @@ class Run:
         expect(joint["proposedFundingHandoff"]!=joint["independentInstrument"]["handoff"],"bank independence")
         self.pick("joint","overlap")
         self.pick("financeType","draw")
-        for name in ("partial","remainder","consent","excess","clock","unread","conflict","missing","confirmed","ordinary"):
+        for name in ("partial","unconfirmed","remainder","consent","excess","clock","unread","conflict","missing","confirmed","ordinary"):
             self.action("#draw",name)
             self.measure("draw-"+name)
             self.save(0,"borrowing-example",name)
@@ -533,7 +548,18 @@ class Run:
         editor.fill(json.dumps(command("principal-example","purchase")))
         self.action("#principal-form button")
         self.save(1,"principal","purchase")
-        self.counts["checkedEdits"]+=1
+        self.pick("fileType","service")
+        self.action("#service","permitted")
+        self.pg.locator("#service-edit summary").click()
+        editor=self.pg.locator("#serviceJson")
+        editor.fill("{")
+        self.pg.locator("#service-form button").click()
+        self.pg.wait_for_selector("#service-form [role=alert]")
+        expect(not self.pg.locator("#service-result").is_visible(),"stale service result")
+        editor.fill(json.dumps(command("service-example","gap")))
+        self.action("#service-form button")
+        self.save(1,"service","gap")
+        self.counts["checkedEdits"]+=2
         self.pick("fileType","review")
         self.tab("finance")
         self.pg.locator("details:has(#linked-form) summary").click()

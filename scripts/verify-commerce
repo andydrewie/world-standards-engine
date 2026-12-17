@@ -86,6 +86,7 @@ def schedule(opts,out):
     mod("operations","trace.compare_serials")
     add("operations","freight","py -m unittest tests.scope.test_freight -v")
     local("operations","meter-risk")
+    local("controls","quantity-law")
     local("controls","regimes")
     local("controls","regimes","replay.py","-replay")
     mod("controls","permission.matrix","--check")

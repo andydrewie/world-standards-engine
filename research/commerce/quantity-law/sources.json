@@ -1,0 +1,2208 @@
+{
+  "asOf": "2026-12-15",
+  "accessDayUTC": "2026-12-17",
+  "legalReview": "pending, research only",
+  "normalization": "SHA256 of raw HTTP payload after transport decoding. P-body pins use UTF-8 XML P descendants joined in document order, all Unicode whitespace removed, no separator, GovInfo SECTION/EDNOTE excluded. FR line pins use LF-split raw bytes, one-based inclusive, selected in listed order, rejoined with single LF, no final LF.",
+  "limits": "Current eCFR is editorial. Compare annual CFR and Federal Register, actual instrument and dated notices. Neither authoritativeness nor machine enforcement is established by byte equality.",
+  "sources": [
+    {
+      "id": "a30",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-04-15/title-15.xml?part=30",
+      "observed": "2026-12-17T15:57:12+00:00",
+      "bytes": 204414,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "78c785e5b783752940825391e2754b4a9df3122663e0d83be434f2031adb5d4e",
+      "asOf": "2025-04-15"
+    },
+    {
+      "id": "a74010",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-04-15/title-15.xml?section=740.10",
+      "observed": "2026-12-17T15:57:16+00:00",
+      "bytes": 18892,
+      "httpStatus": 200,
+      "mediaType": "text/xml",
+      "sha256": "b0209e7097e83cff64021199f19d47b2fb2b573118d26ac0b8d6acada2bda895",
+      "asOf": "2025-04-15"
+    },
+    {
+      "id": "a748",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-04-15/title-15.xml?part=748",
+      "observed": "2026-12-17T15:57:11+00:00",
+      "bytes": 257725,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "19fecaf79ceb01a89d983794579c9646426720a8296294d5bb2c0e68e320212c",
+      "asOf": "2025-04-15"
+    },
+    {
+      "id": "a750",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-04-15/title-15.xml?part=750",
+      "observed": "2026-12-17T15:57:16+00:00",
+      "bytes": 51343,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "4d2619c114a71da1ad161d4fcafc3a87806506da4b3ecd4b040926e0467dff60",
+      "asOf": "2025-04-15"
+    },
+    {
+      "id": "a758",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-04-15/title-15.xml?part=758",
+      "observed": "2026-12-17T15:57:11+00:00",
+      "bytes": 57661,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "0393d87435c78770662ea254a9c2841780c9c9a259ded3eedaf5a5fa0cc39c8d",
+      "asOf": "2025-04-15"
+    },
+    {
+      "id": "b30",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-12-31/title-15.xml?part=30",
+      "observed": "2026-12-17T15:57:27+00:00",
+      "bytes": 212970,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "ac70632903dbad55cf53b96e2fffb7c6782b87ab73bf3c3e2921c199d2c1f4b1",
+      "asOf": "2025-12-31"
+    },
+    {
+      "id": "b74010",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-12-31/title-15.xml?section=740.10",
+      "observed": "2026-12-17T15:57:22+00:00",
+      "bytes": 18892,
+      "httpStatus": 200,
+      "mediaType": "text/xml",
+      "sha256": "b0209e7097e83cff64021199f19d47b2fb2b573118d26ac0b8d6acada2bda895",
+      "asOf": "2025-12-31"
+    },
+    {
+      "id": "b748",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-12-31/title-15.xml?part=748",
+      "observed": "2026-12-17T15:57:21+00:00",
+      "bytes": 254785,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "e1de2d5fceb3fb37ffab63e6c37b6c718bbb4f0a6babb46eecd702a985b8f6f5",
+      "asOf": "2025-12-31"
+    },
+    {
+      "id": "b750",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-12-31/title-15.xml?part=750",
+      "observed": "2026-12-17T15:57:21+00:00",
+      "bytes": 50764,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "c0638d3da912920230130e563d4b98bdd83f41153bee84123ab2ecab6e5e829f",
+      "asOf": "2025-12-31"
+    },
+    {
+      "id": "b758",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-12-31/title-15.xml?part=758",
+      "observed": "2026-12-17T15:57:26+00:00",
+      "bytes": 56601,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "3d68843e74907eba7894028089d92ac8bd265d6a2f5f46751035734cc7d77174",
+      "asOf": "2025-12-31"
+    },
+    {
+      "id": "bisMay3",
+      "url": "https://www.bis.gov/press-release/department-commerce-announces-rescission-biden-era-artificial-intelligence-diffusion-rule-strengthens",
+      "observed": "2026-12-17T16:03:17+00:00",
+      "bytes": 53301,
+      "httpStatus": 200,
+      "mediaType": "text/html; charset=utf-8",
+      "sha256": "f78563f2db2c4cec24bde520f66804d8237039dca69b0cd09c64a88a80a68d5a"
+    },
+    {
+      "id": "c748",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-18/title-15.xml?part=748",
+      "observed": "2026-12-17T16:04:37+00:00",
+      "bytes": 265118,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "d6d79279d75bf32b0d610d9c14c83c954e7806ba2b1640a5a4fc00e545ae2d6e",
+      "asOf": "2026-11-18"
+    },
+    {
+      "id": "c750",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-18/title-15.xml?part=750",
+      "observed": "2026-12-17T15:57:32+00:00",
+      "bytes": 50764,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "c0638d3da912920230130e563d4b98bdd83f41153bee84123ab2ecab6e5e829f",
+      "asOf": "2026-11-18"
+    },
+    {
+      "id": "c758",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-18/title-15.xml?part=758",
+      "observed": "2026-12-17T15:57:37+00:00",
+      "bytes": 56681,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "5a08f0ced93f957345a126006c568c1a50ce746a499a480d0fbd6d572dc7e8a5",
+      "asOf": "2026-11-18"
+    },
+    {
+      "id": "d750r",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-19/title-15.xml?part=750",
+      "observed": "2026-12-17T15:59:42+00:00",
+      "bytes": 50764,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "c0638d3da912920230130e563d4b98bdd83f41153bee84123ab2ecab6e5e829f",
+      "asOf": "2026-11-19"
+    },
+    {
+      "id": "d758",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-19/title-15.xml?part=758",
+      "observed": "2026-12-17T15:57:32+00:00",
+      "bytes": 56681,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "5a08f0ced93f957345a126006c568c1a50ce746a499a480d0fbd6d572dc7e8a5",
+      "asOf": "2026-11-19"
+    },
+    {
+      "id": "e30",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-01-01/title-15.xml?part=30",
+      "observed": "2026-12-17T15:59:48+00:00",
+      "bytes": 204414,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "78c785e5b783752940825391e2754b4a9df3122663e0d83be434f2031adb5d4e",
+      "asOf": "2025-01-01"
+    },
+    {
+      "id": "e74010",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-01-01/title-15.xml?section=740.10",
+      "observed": "2026-12-17T15:59:52+00:00",
+      "bytes": 18892,
+      "httpStatus": 200,
+      "mediaType": "text/xml",
+      "sha256": "b0209e7097e83cff64021199f19d47b2fb2b573118d26ac0b8d6acada2bda895",
+      "asOf": "2025-01-01"
+    },
+    {
+      "id": "e748",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-01-01/title-15.xml?part=748",
+      "observed": "2026-12-17T15:59:42+00:00",
+      "bytes": 218294,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "0ca233db869c0cb2fceb121c772a3ab5fc700822961423801e02c380f80d0996",
+      "asOf": "2025-01-01"
+    },
+    {
+      "id": "e750",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-01-01/title-15.xml?part=750",
+      "observed": "2026-12-17T15:59:42+00:00",
+      "bytes": 51124,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "28a617b434dd6b2734bab8212743025e62529938d2e1c836bcb3bf615546ee8f",
+      "asOf": "2025-01-01"
+    },
+    {
+      "id": "e758",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-01-01/title-15.xml?part=758",
+      "observed": "2026-12-17T15:59:47+00:00",
+      "bytes": 57532,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "6307ec38f670fa5ef90d9649c6e4e160914df191afa201bbe364bed6879821ba",
+      "asOf": "2025-01-01"
+    },
+    {
+      "id": "e762r",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-01-01/title-15.xml?part=762",
+      "observed": "2026-12-17T16:05:41+00:00",
+      "bytes": 21507,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "b38752a953957693f87862d8ce95f9621de66146cefa922640d5213162313bc8",
+      "asOf": "2025-01-01"
+    },
+    {
+      "id": "ecp1",
+      "url": "https://www.bis.gov/sites/default/files/documents/ECP_0.pdf",
+      "observed": "2026-12-17T16:07:39+00:00",
+      "bytes": 340047,
+      "httpStatus": 200,
+      "mediaType": "application/pdf",
+      "sha256": "1f757636ba40f5860da631e1f7cbed4422305a98b771dfe681f70e598ce03bea"
+    },
+    {
+      "id": "f748",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-07-31/title-15.xml?part=748",
+      "observed": "2026-12-17T15:59:58+00:00",
+      "bytes": 257725,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "19fecaf79ceb01a89d983794579c9646426720a8296294d5bb2c0e68e320212c",
+      "asOf": "2025-07-31"
+    },
+    {
+      "id": "f750",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-07-31/title-15.xml?part=750",
+      "observed": "2026-12-17T15:59:50+00:00",
+      "bytes": 51343,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "4d2619c114a71da1ad161d4fcafc3a87806506da4b3ecd4b040926e0467dff60",
+      "asOf": "2025-07-31"
+    },
+    {
+      "id": "f758",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-07-31/title-15.xml?part=758",
+      "observed": "2026-12-17T15:59:55+00:00",
+      "bytes": 57661,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "0393d87435c78770662ea254a9c2841780c9c9a259ded3eedaf5a5fa0cc39c8d",
+      "asOf": "2025-07-31"
+    },
+    {
+      "id": "f_30",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-07-31/title-15.xml?part=30",
+      "observed": "2026-12-17T16:03:39+00:00",
+      "bytes": 204414,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "78c785e5b783752940825391e2754b4a9df3122663e0d83be434f2031adb5d4e",
+      "asOf": "2025-07-31"
+    },
+    {
+      "id": "frdec16",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-16/html/FR-2026-12-16-ReaderAids.htm",
+      "observed": "2026-12-17T16:05:48+00:00",
+      "bytes": 26864,
+      "httpStatus": 200,
+      "mediaType": "text/html",
+      "sha256": "e9eb8ac6542d89f99a7f6dd6d6651de96442eb33d175289218354051b34eccc6"
+    },
+    {
+      "id": "frdec17",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-17/html/FR-2026-12-17-ReaderAids.htm",
+      "observed": "2026-12-17T16:05:48+00:00",
+      "bytes": 28400,
+      "httpStatus": 200,
+      "mediaType": "text/html",
+      "sha256": "1afb472a1ccc519765bef50f6fe6bf0451d2d793e91156d24b191ac692ca5b65"
+    },
+    {
+      "id": "frfront16",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-16/html/FR-2026-12-16-FrontMatter.htm",
+      "observed": "2026-12-17T16:13:21+00:00",
+      "bytes": 14468,
+      "httpStatus": 200,
+      "mediaType": "text/html",
+      "sha256": "e30a238a8c8fce31502cc2b67087900e5b45ecbdd24abf51c41edb9230d56da3"
+    },
+    {
+      "id": "frfront17",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-17/html/FR-2026-12-17-FrontMatter.htm",
+      "observed": "2026-12-17T16:13:22+00:00",
+      "bytes": 17316,
+      "httpStatus": 200,
+      "mediaType": "text/html",
+      "sha256": "2dd39ac1f6d0c31b5b7e0cbe8e1f53967e0f6a84a5c4ca22a7f24a5c2b2c60de"
+    },
+    {
+      "id": "frguns",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2025-09-30/html/2025-18992.htm",
+      "observed": "2026-12-17T16:03:17+00:00",
+      "bytes": 251812,
+      "httpStatus": 200,
+      "mediaType": "text/html",
+      "sha256": "8d63716f5af95e7559d2fc1ac2e960b912d8da46ad15998a03ba865a0802bd53"
+    },
+    {
+      "id": "frh20",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00789.htm",
+      "observed": "2026-12-17T16:04:36+00:00",
+      "bytes": 32709,
+      "httpStatus": 200,
+      "mediaType": "text/html",
+      "sha256": "55732988093371d1d206b0c59ab8971517433209954f7c54fd5dc97d966178b2"
+    },
+    {
+      "id": "frjan",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-15/html/2025-00636.htm",
+      "observed": "2026-12-17T16:02:36+00:00",
+      "bytes": 326329,
+      "httpStatus": 200,
+      "mediaType": "text/html",
+      "sha256": "26713cb37c38e8593db77c2503f157bd6d0c0829643aa30f7da6eeaa1275f616"
+    },
+    {
+      "id": "frnew",
+      "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-16&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-17&conditions%5Bagencies%5D%5B%5D=industry-and-security-bureau",
+      "observed": "2026-12-17T16:05:47+00:00",
+      "bytes": 2541,
+      "httpStatus": 200,
+      "mediaType": "application/json; charset=utf-8",
+      "sha256": "4bfe5db8cb6241adefedadd7d1ca75109f2db7e0b4843c81f7221e68234c70ae"
+    },
+    {
+      "id": "frnewc",
+      "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bpublication_date%5D%5Bgte%5D=2026-12-16&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-17&conditions%5Bagencies%5D%5B%5D=census-bureau",
+      "observed": "2026-12-17T16:05:48+00:00",
+      "bytes": 100,
+      "httpStatus": 200,
+      "mediaType": "application/json; charset=utf-8",
+      "sha256": "cafa394bd0c377017b43f4f296b89e23523f7ec199e3bd8c73143459669a4c3c"
+    },
+    {
+      "id": "frnov",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm",
+      "observed": "2026-12-17T16:03:17+00:00",
+      "bytes": 220254,
+      "httpStatus": 200,
+      "mediaType": "text/html",
+      "sha256": "9d140acc490d0e3ac20e364d66b49d3855365d7d37d1c0602c847dc2d1646f52"
+    },
+    {
+      "id": "ftr2025",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2025-08-14/html/2025-15493.htm",
+      "observed": "2026-12-17T16:13:21+00:00",
+      "bytes": 89728,
+      "httpStatus": 200,
+      "mediaType": "text/html",
+      "sha256": "93a9c4c72e77db3564dd0091484be7ee522448a4b4d397ebe6f52d20668c1820"
+    },
+    {
+      "id": "ftrfaq",
+      "url": "https://www.census.gov/foreign-trade/regulations/ftrfaqs.pdf",
+      "observed": "2026-12-17T16:13:56+00:00",
+      "bytes": 515033,
+      "httpStatus": 200,
+      "mediaType": "application/pdf",
+      "sha256": "a4fa1c5230a225c325061d0c2acefb5bbd8cb201d949f4af1ea8612a13ea92a8"
+    },
+    {
+      "id": "ftrfix",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2025-08-27/html/2025-16389.htm",
+      "observed": "2026-12-17T16:13:21+00:00",
+      "bytes": 4517,
+      "httpStatus": 200,
+      "mediaType": "text/html",
+      "sha256": "9c50820349c649500447b24411b896ee872f70809a48306a2b1a2835f3853565"
+    },
+    {
+      "id": "ftrupdate",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-05-26/html/2026-10370.htm",
+      "observed": "2026-12-17T16:13:09+00:00",
+      "bytes": 7925,
+      "httpStatus": 200,
+      "mediaType": "text/html",
+      "sha256": "447e101b20b007d996147f6e29bcca3b14d18398d730225c938b32de095a6fee"
+    },
+    {
+      "id": "g25f",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title15-vol1/xml/CFR-2025-title15-vol1-part30.xml",
+      "observed": "2026-12-17T16:00:46+00:00",
+      "bytes": 248192,
+      "httpStatus": 200,
+      "mediaType": "application/xml",
+      "sha256": "b6eb40afef2f93b9b2487b55cefdb2fd9e3de9f8ae50ae9c364da0b99a1a3eaf"
+    },
+    {
+      "id": "g25p3",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title15-vol3/xml/CFR-2025-title15-vol3-part750.xml",
+      "observed": "2026-12-17T16:01:36+00:00",
+      "bytes": 58987,
+      "httpStatus": 200,
+      "mediaType": "application/xml",
+      "sha256": "d400acc9c83d3660ba7c56a60d048e9f875dbf64a8b5e0380fafa0d530724cc4"
+    },
+    {
+      "id": "g25q3",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title15-vol3/xml/CFR-2025-title15-vol3-part748.xml",
+      "observed": "2026-12-17T16:02:35+00:00",
+      "bytes": 244131,
+      "httpStatus": 200,
+      "mediaType": "application/xml",
+      "sha256": "42d5891490b8a3f687968e05e4b1c9f948634f1ad2f54d0a97eb67c39d870eed"
+    },
+    {
+      "id": "g25r2",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title15-vol2/xml/CFR-2025-title15-vol2-part740.xml",
+      "observed": "2026-12-17T16:04:36+00:00",
+      "bytes": 422789,
+      "httpStatus": 200,
+      "mediaType": "application/xml",
+      "sha256": "c19010d8d17db0b7cf770e760893fdeaf0dd9def985f9d8ec6b1c316be0f0cb0"
+    },
+    {
+      "id": "g25rec3",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title15-vol3/xml/CFR-2025-title15-vol3-part762.xml",
+      "observed": "2026-12-17T16:05:41+00:00",
+      "bytes": 25527,
+      "httpStatus": 200,
+      "mediaType": "application/xml",
+      "sha256": "f4a3a6670ebb3c1543b4e8a4851db4c7061efefd04d4c0cc1ae5ede8b53885cc"
+    },
+    {
+      "id": "g25s3",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title15-vol3/xml/CFR-2025-title15-vol3-part758.xml",
+      "observed": "2026-12-17T16:02:35+00:00",
+      "bytes": 67456,
+      "httpStatus": 200,
+      "mediaType": "application/xml",
+      "sha256": "fbda19652b9e00a8d3174ea46730d015baa153117817ce134ed1b75ad8f4a67d"
+    },
+    {
+      "id": "g26f",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title15-vol1/xml/CFR-2026-title15-vol1-part30.xml",
+      "observed": "2026-12-17T16:00:46+00:00",
+      "bytes": 257709,
+      "httpStatus": 200,
+      "mediaType": "application/xml",
+      "sha256": "ce6cf18ced3716f027b5646899fa6c4153e70a77fa47bd0958bd1ab2727bd1e6"
+    },
+    {
+      "id": "g26p3",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title15-vol3/xml/CFR-2026-title15-vol3-part750.xml",
+      "observed": "2026-12-17T16:01:36+00:00",
+      "bytes": 58475,
+      "httpStatus": 200,
+      "mediaType": "application/xml",
+      "sha256": "51196da6fac9afeca653670fdbb3e42b31fc008ec1efb54822fb483cfbe4d864"
+    },
+    {
+      "id": "g26q3",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title15-vol3/xml/CFR-2026-title15-vol3-part748.xml",
+      "observed": "2026-12-17T16:02:35+00:00",
+      "bytes": 285623,
+      "httpStatus": 200,
+      "mediaType": "application/xml",
+      "sha256": "c3bca12e733fa4a90cd035473c5ae81229d3f1ad353d39fdbdb529f724072c66"
+    },
+    {
+      "id": "g26r2",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title15-vol2/xml/CFR-2026-title15-vol2-part740.xml",
+      "observed": "2026-12-17T16:04:36+00:00",
+      "bytes": 450130,
+      "httpStatus": 200,
+      "mediaType": "application/xml",
+      "sha256": "93328a7c62f11831b91713cebd6119397efe57246ee402371738a1a66dfec4c6"
+    },
+    {
+      "id": "g26rec3",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title15-vol3/xml/CFR-2026-title15-vol3-part762.xml",
+      "observed": "2026-12-17T16:05:41+00:00",
+      "bytes": 25909,
+      "httpStatus": 200,
+      "mediaType": "application/xml",
+      "sha256": "71a8f70b530b4132bbb9e08cb67e61d15113cb94395bdd89da0824a88956e30e"
+    },
+    {
+      "id": "g26s3",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title15-vol3/xml/CFR-2026-title15-vol3-part758.xml",
+      "observed": "2026-12-17T16:02:35+00:00",
+      "bytes": 66681,
+      "httpStatus": 200,
+      "mediaType": "application/xml",
+      "sha256": "0d890e7b09a818dfb3f444383d633d8b3ad70df614d9db52c8ffc003252fcfc0"
+    },
+    {
+      "id": "h30",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-08-20/title-15.xml?part=30",
+      "observed": "2026-12-17T16:00:51+00:00",
+      "bytes": 207295,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "ffeaa627e1ee3b199c50b094252331791304c05a4576569818401eb5a507fb5c",
+      "asOf": "2025-08-20"
+    },
+    {
+      "id": "h_748",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-01-15/title-15.xml?part=748",
+      "observed": "2026-12-17T16:04:42+00:00",
+      "bytes": 264948,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "9e2130dbae2d81d522f505946729456d75016012e0ba5b5df908686914d859ae",
+      "asOf": "2026-01-15"
+    },
+    {
+      "id": "i30",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-05-25/title-15.xml?part=30",
+      "observed": "2026-12-17T16:00:48+00:00",
+      "bytes": 208628,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "ac80f7dd7d17d22c5287e816ef2dd073986dac5f292b867cdae43f9438ed8c10",
+      "asOf": "2026-05-25"
+    },
+    {
+      "id": "i30r",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-15.xml?part=30",
+      "observed": "2026-12-17T16:05:47+00:00",
+      "bytes": 212970,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "ac70632903dbad55cf53b96e2fffb7c6782b87ab73bf3c3e2921c199d2c1f4b1",
+      "asOf": "2026-01-01"
+    },
+    {
+      "id": "i74010",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-15.xml?section=740.10",
+      "observed": "2026-12-17T16:05:42+00:00",
+      "bytes": 18892,
+      "httpStatus": 200,
+      "mediaType": "text/xml",
+      "sha256": "b0209e7097e83cff64021199f19d47b2fb2b573118d26ac0b8d6acada2bda895",
+      "asOf": "2026-01-01"
+    },
+    {
+      "id": "i748r",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-15.xml?part=748",
+      "observed": "2026-12-17T16:01:37+00:00",
+      "bytes": 254785,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "e1de2d5fceb3fb37ffab63e6c37b6c718bbb4f0a6babb46eecd702a985b8f6f5",
+      "asOf": "2026-01-01"
+    },
+    {
+      "id": "i750",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-15.xml?part=750",
+      "observed": "2026-12-17T16:00:57+00:00",
+      "bytes": 50764,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "c0638d3da912920230130e563d4b98bdd83f41153bee84123ab2ecab6e5e829f",
+      "asOf": "2026-01-01"
+    },
+    {
+      "id": "i758",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-15.xml?part=758",
+      "observed": "2026-12-17T16:00:52+00:00",
+      "bytes": 56601,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "3d68843e74907eba7894028089d92ac8bd265d6a2f5f46751035734cc7d77174",
+      "asOf": "2026-01-01"
+    },
+    {
+      "id": "i762",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-15.xml?part=762",
+      "observed": "2026-12-17T16:05:51+00:00",
+      "bytes": 21914,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "7d58f5b468fc08865123cd93d09cf1c76019cd1eca71f90259d513da57ccdbbf",
+      "asOf": "2026-01-01"
+    },
+    {
+      "id": "j30",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-05-26/title-15.xml?part=30",
+      "observed": "2026-12-17T16:00:53+00:00",
+      "bytes": 207545,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "fdaf9ae551bbda9b6cd3867576f25b7898577c0d3d55115ff25c20773168c492",
+      "asOf": "2026-05-26"
+    },
+    {
+      "id": "j750r",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-09-30/title-15.xml?part=750",
+      "observed": "2026-12-17T16:01:42+00:00",
+      "bytes": 50764,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "c0638d3da912920230130e563d4b98bdd83f41153bee84123ab2ecab6e5e829f",
+      "asOf": "2025-09-30"
+    },
+    {
+      "id": "k750",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-01-15/title-15.xml?part=750",
+      "observed": "2026-12-17T16:01:02+00:00",
+      "bytes": 51343,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "4d2619c114a71da1ad161d4fcafc3a87806506da4b3ecd4b040926e0467dff60",
+      "asOf": "2025-01-15"
+    },
+    {
+      "id": "k758",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-07-23/title-15.xml?part=758",
+      "observed": "2026-12-17T16:00:57+00:00",
+      "bytes": 56681,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "5a08f0ced93f957345a126006c568c1a50ce746a499a480d0fbd6d572dc7e8a5",
+      "asOf": "2026-07-23"
+    },
+    {
+      "id": "m30",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-19/title-15.xml?part=30",
+      "observed": "2026-12-17T16:03:44+00:00",
+      "bytes": 207574,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "15893e290ed142973a727f65cb7a30a9745f8e216c82044d041e423cff12bd60",
+      "asOf": "2026-11-19"
+    },
+    {
+      "id": "m748",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-19/title-15.xml?part=748",
+      "observed": "2026-12-17T16:03:38+00:00",
+      "bytes": 237244,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "42481014e4a4b321faa2b74de6fdc8b18b10f926109afa23df57026933ba1650",
+      "asOf": "2026-11-19"
+    },
+    {
+      "id": "m_748",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-15.xml?part=748",
+      "observed": "2026-12-17T16:04:38+00:00",
+      "bytes": 237203,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "1c9b54eb7150f287afd3cb04f974b91fed86796d6b0916c8e4098d7cfafcc614",
+      "asOf": "2026-12-10"
+    },
+    {
+      "id": "n_30",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-09-15/title-15.xml?part=30",
+      "observed": "2026-12-17T16:07:10+00:00",
+      "bytes": 212798,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "489b71c10cb0d8460ecd6b8708f09a9b5873188d422c97f56732f821a6731418",
+      "asOf": "2025-09-15"
+    },
+    {
+      "id": "n_748",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-09/title-15.xml?part=748",
+      "observed": "2026-12-17T16:04:47+00:00",
+      "bytes": 265118,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "d6d79279d75bf32b0d610d9c14c83c954e7806ba2b1640a5a4fc00e545ae2d6e",
+      "asOf": "2026-11-09"
+    },
+    {
+      "id": "now30",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-15.xml?part=30",
+      "observed": "2026-12-17T15:56:52+00:00",
+      "bytes": 207574,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "15893e290ed142973a727f65cb7a30a9745f8e216c82044d041e423cff12bd60",
+      "asOf": "2026-12-15"
+    },
+    {
+      "id": "now7362",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-15.xml?section=736.2",
+      "observed": "2026-12-17T15:55:37+00:00",
+      "bytes": 15884,
+      "httpStatus": 200,
+      "mediaType": "text/xml",
+      "sha256": "4cdc537817210c54fcc5997fc7c7b9e21b80e76a0586630d0a61506a359f7e22",
+      "asOf": "2026-12-15"
+    },
+    {
+      "id": "now74010",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-15.xml?section=740.10",
+      "observed": "2026-12-17T15:55:27+00:00",
+      "bytes": 18892,
+      "httpStatus": 200,
+      "mediaType": "text/xml",
+      "sha256": "b0209e7097e83cff64021199f19d47b2fb2b573118d26ac0b8d6acada2bda895",
+      "asOf": "2026-12-15"
+    },
+    {
+      "id": "now7402",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-15.xml?section=740.2",
+      "observed": "2026-12-17T15:55:32+00:00",
+      "bytes": 20215,
+      "httpStatus": 200,
+      "mediaType": "text/xml",
+      "sha256": "c97a729b9e52364b573b8d1a7fe83b2922d3000dca7b2daa9fff6aee0a888c36",
+      "asOf": "2026-12-15"
+    },
+    {
+      "id": "now7426",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-15.xml?section=742.6",
+      "observed": "2026-12-17T15:56:56+00:00",
+      "bytes": 35069,
+      "httpStatus": 200,
+      "mediaType": "text/xml",
+      "sha256": "6a0519419545c3a6b3c807ca626aaa66e66d48eafef16bc9dc0ae2eaf4dc29db",
+      "asOf": "2026-12-15"
+    },
+    {
+      "id": "now74310",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-15.xml?section=743.10",
+      "observed": "2026-12-17T16:05:47+00:00",
+      "bytes": 3585,
+      "httpStatus": 200,
+      "mediaType": "text/xml",
+      "sha256": "c88d6961b58a834bab3726529d585f6573aaf1cd03059af456ff528eced5d2d6",
+      "asOf": "2026-12-15"
+    },
+    {
+      "id": "now74424",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-15.xml?section=744.24",
+      "observed": "2026-12-17T15:57:06+00:00",
+      "bytes": 9751,
+      "httpStatus": 200,
+      "mediaType": "text/xml",
+      "sha256": "7d8c5bbaedfb5c59f4dd5d50586fae6db9e7cdff87b63398efa33b8bea6654e7",
+      "asOf": "2026-12-15"
+    },
+    {
+      "id": "now748",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-15.xml?part=748",
+      "observed": "2026-12-17T15:56:56+00:00",
+      "bytes": 237203,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "1c9b54eb7150f287afd3cb04f974b91fed86796d6b0916c8e4098d7cfafcc614",
+      "asOf": "2026-12-15"
+    },
+    {
+      "id": "now750",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-15.xml?part=750",
+      "observed": "2026-12-17T15:55:22+00:00",
+      "bytes": 50634,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "38c7ed2f29043a6d5c3d45248cc880ef94c1c7f1efb78185842baf72a49d64c2",
+      "asOf": "2026-12-15"
+    },
+    {
+      "id": "now758",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-15.xml?part=758",
+      "observed": "2026-12-17T15:55:27+00:00",
+      "bytes": 56681,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "5a08f0ced93f957345a126006c568c1a50ce746a499a480d0fbd6d572dc7e8a5",
+      "asOf": "2026-12-15"
+    },
+    {
+      "id": "now762",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-15.xml?part=762",
+      "observed": "2026-12-17T16:04:52+00:00",
+      "bytes": 22030,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "bdcaa68892aa0c52355d31d6cb0244b1e75914e4c4ec55b06d164af2ad5577e3",
+      "asOf": "2026-12-15"
+    },
+    {
+      "id": "now7642",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-15.xml?section=764.2",
+      "observed": "2026-12-17T15:57:06+00:00",
+      "bytes": 4206,
+      "httpStatus": 200,
+      "mediaType": "text/xml",
+      "sha256": "e34fb616685d630b1fa0ab814206b51078785bf475b36884b83c342054028bde",
+      "asOf": "2026-12-15"
+    },
+    {
+      "id": "titles",
+      "url": "https://www.ecfr.gov/api/versioner/v1/titles.json",
+      "observed": "2026-12-17T15:55:33+00:00",
+      "bytes": 8033,
+      "httpStatus": 200,
+      "mediaType": "application/json; charset=utf-8",
+      "sha256": "b4ba3731028798174f50c8eb6ae54c77db869b936f1d68f66e852069ba43e7d0"
+    },
+    {
+      "id": "u_30",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-09-14/title-15.xml?part=30",
+      "observed": "2026-12-17T16:07:20+00:00",
+      "bytes": 207631,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "9e254cb154650ffd1ea72c950b81bdaa774ba5587569470e030239e4c7c13035",
+      "asOf": "2025-09-14"
+    },
+    {
+      "id": "v30",
+      "url": "https://www.ecfr.gov/api/versioner/v1/versions/title-15.json?part=30",
+      "observed": "2026-12-17T15:57:33+00:00",
+      "bytes": 62484,
+      "httpStatus": 200,
+      "mediaType": "application/json; charset=utf-8",
+      "sha256": "3f99bbf06b143b4fa249b23401558688fe06477eae5ddbc565dbf27e8b8ebd7b"
+    },
+    {
+      "id": "v74010",
+      "url": "https://www.ecfr.gov/api/versioner/v1/versions/title-15.json?section=740.10",
+      "observed": "2026-12-17T15:59:49+00:00",
+      "bytes": 2169,
+      "httpStatus": 200,
+      "mediaType": "application/json; charset=utf-8",
+      "sha256": "0bba72767c6247022594b2f85def8850b8880956944b19cd6b95da3334be4c67"
+    },
+    {
+      "id": "v7402",
+      "url": "https://www.ecfr.gov/api/versioner/v1/versions/title-15.json?section=740.2",
+      "observed": "2026-12-17T15:59:50+00:00",
+      "bytes": 9225,
+      "httpStatus": 200,
+      "mediaType": "application/json; charset=utf-8",
+      "sha256": "16ea383213c83bbee46fa7f5d54b57ea97b277cf92d290f64b7cc5a034015b11"
+    },
+    {
+      "id": "v74310",
+      "url": "https://www.ecfr.gov/api/versioner/v1/versions/title-15.json?section=743.10",
+      "observed": "2026-12-17T16:07:09+00:00",
+      "bytes": 468,
+      "httpStatus": 200,
+      "mediaType": "application/json; charset=utf-8",
+      "sha256": "69fb12c2a88373ed32a7d704220d4b5d69a04bb936725b5f4dff49f85f010875"
+    },
+    {
+      "id": "v748",
+      "url": "https://www.ecfr.gov/api/versioner/v1/versions/title-15.json?part=748",
+      "observed": "2026-12-17T15:57:32+00:00",
+      "bytes": 41640,
+      "httpStatus": 200,
+      "mediaType": "application/json; charset=utf-8",
+      "sha256": "0e4d7f63cf42fe632890849db6dbddafbc34d21167f56d501eb01ef927bb2a66"
+    },
+    {
+      "id": "v750",
+      "url": "https://www.ecfr.gov/api/versioner/v1/versions/title-15.json?part=750",
+      "observed": "2026-12-17T15:55:32+00:00",
+      "bytes": 9005,
+      "httpStatus": 200,
+      "mediaType": "application/json; charset=utf-8",
+      "sha256": "9a1b40fc46cf564035b5790c358787650aeba09f7091be72f3e15b00cc2055f3"
+    },
+    {
+      "id": "v758",
+      "url": "https://www.ecfr.gov/api/versioner/v1/versions/title-15.json?part=758",
+      "observed": "2026-12-17T15:55:33+00:00",
+      "bytes": 13916,
+      "httpStatus": 200,
+      "mediaType": "application/json; charset=utf-8",
+      "sha256": "34b7ad2c33bdd192315a1d5ab89b791e0ea56121b1d446167c36b80b0c055c2c"
+    },
+    {
+      "id": "v762",
+      "url": "https://www.ecfr.gov/api/versioner/v1/versions/title-15.json?part=762",
+      "observed": "2026-12-17T16:05:48+00:00",
+      "bytes": 9700,
+      "httpStatus": 200,
+      "mediaType": "application/json; charset=utf-8",
+      "sha256": "dcf49e1b8dd759566399cbe5aa7f2bd4e4138cb6369e47d01e433aad2b9dcf8e"
+    },
+    {
+      "id": "x750",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-09-29/title-15.xml?part=750",
+      "observed": "2026-12-17T16:02:42+00:00",
+      "bytes": 51343,
+      "httpStatus": 200,
+      "mediaType": "application/xml; charset=utf-8",
+      "sha256": "4d2619c114a71da1ad161d4fcafc3a87806506da4b3ecd4b040926e0467dff60",
+      "asOf": "2025-09-29"
+    }
+  ],
+  "nonSuccess": [
+    {
+      "id": "bis_ear",
+      "url": "https://www.bis.gov/regulations/export-administration-regulations",
+      "observed": "2026-12-17T16:00:46+00:00",
+      "bytes": 44820,
+      "httpStatus": 404,
+      "mediaType": "text/html; charset=utf-8",
+      "sha256": "e257ff8ce45d52a12a93d4905dab652a74456d71b9a31d7b67ab519f66b977dd"
+    },
+    {
+      "id": "cbpaes",
+      "url": "https://www.cbp.gov/trade/aes/aestir",
+      "observed": "2026-12-17T15:59:48+00:00",
+      "bytes": 389,
+      "httpStatus": 403,
+      "mediaType": "text/html",
+      "sha256": "a52a6cd2df66f8b3ceb629a68d52f89f98afc473244e523b75af36a4345937b8"
+    },
+    {
+      "id": "cbpaesapp",
+      "url": "https://www.cbp.gov/trade/aes/aestir/appendices",
+      "observed": "2026-12-17T16:00:44+00:00",
+      "bytes": 404,
+      "httpStatus": 403,
+      "mediaType": "text/html",
+      "sha256": "cc01d72528ea549a08f06b3807d45103ba1e118a0bce06099bdbc8aefede6fbd"
+    },
+    {
+      "id": "cbpaesappF",
+      "url": "https://www.cbp.gov/document/guidance/aestir-appendix-f-license-and-license-exemption-type-codes",
+      "observed": "2026-12-17T16:00:44+00:00",
+      "bytes": 481,
+      "httpStatus": 403,
+      "mediaType": "text/html",
+      "sha256": "14df119d6a0cf0229a621c4d4ca7d4976196ab5414fcdd731b16a55431a8d7f9"
+    },
+    {
+      "id": "cbpaesintro",
+      "url": "https://www.cbp.gov/trade/aes/aestir/introduction-and-guidelines",
+      "observed": "2026-12-17T16:00:44+00:00",
+      "bytes": 429,
+      "httpStatus": 403,
+      "mediaType": "text/html",
+      "sha256": "6141ad1003d563ff99ebaa23e8c8e5ec66e7714fc53170d0714fc07c6acd7607"
+    },
+    {
+      "id": "cen_aes",
+      "url": "https://www.census.gov/foreign-trade/aes/documentlibrary/appendix_f.html",
+      "observed": "2026-12-17T15:59:48+00:00",
+      "bytes": 15070,
+      "httpStatus": 404,
+      "mediaType": "text/html;charset=UTF-8",
+      "sha256": "fd246ea06b241199b212f05366b57d9fb4461dc72404da40de53a146d6986831"
+    },
+    {
+      "id": "cen_aes2",
+      "url": "https://www.census.gov/foreign-trade/aes/documentlibrary/index.html",
+      "observed": "2026-12-17T15:59:49+00:00",
+      "bytes": 15070,
+      "httpStatus": 404,
+      "mediaType": "text/html;charset=UTF-8",
+      "sha256": "fd246ea06b241199b212f05366b57d9fb4461dc72404da40de53a146d6986831"
+    },
+    {
+      "id": "d750",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-19/title-15.xml?part=750",
+      "observed": "2026-12-17T15:57:31+00:00",
+      "bytes": 162,
+      "httpStatus": 429,
+      "mediaType": "text/html",
+      "sha256": "413d294fad14524bf94e764b33ff0f327682549408545171fcf9240189c154ae"
+    },
+    {
+      "id": "e762",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-01-01/title-15.xml?part=762",
+      "observed": "2026-12-17T16:04:43+00:00",
+      "bytes": 162,
+      "httpStatus": 429,
+      "mediaType": "text/html",
+      "sha256": "413d294fad14524bf94e764b33ff0f327682549408545171fcf9240189c154ae"
+    },
+    {
+      "id": "g25p",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title15-vol2/xml/CFR-2025-title15-vol2-part750.xml",
+      "observed": "2026-12-17T16:00:45+00:00",
+      "bytes": 0,
+      "httpStatus": 302,
+      "mediaType": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "g25p2h",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title15-vol2/html/CFR-2025-title15-vol2-part750.htm",
+      "observed": "2026-12-17T16:01:36+00:00",
+      "bytes": 0,
+      "httpStatus": 302,
+      "mediaType": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "g25p2s",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title15-vol2/xml/CFR-2025-title15-vol2-sec750-7.xml",
+      "observed": "2026-12-17T16:01:36+00:00",
+      "bytes": 0,
+      "httpStatus": 302,
+      "mediaType": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "g25q",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title15-vol2/xml/CFR-2025-title15-vol2-part748.xml",
+      "observed": "2026-12-17T16:00:47+00:00",
+      "bytes": 0,
+      "httpStatus": 302,
+      "mediaType": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "g25r",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title15-vol3/xml/CFR-2025-title15-vol3-part740.xml",
+      "observed": "2026-12-17T16:03:18+00:00",
+      "bytes": 0,
+      "httpStatus": 302,
+      "mediaType": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "g25r3",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title15-vol3/xml/CFR-2025-title15-vol3-sec740-10.xml",
+      "observed": "2026-12-17T16:02:35+00:00",
+      "bytes": 0,
+      "httpStatus": 302,
+      "mediaType": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "g25s",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title15-vol2/xml/CFR-2025-title15-vol2-part758.xml",
+      "observed": "2026-12-17T16:00:47+00:00",
+      "bytes": 0,
+      "httpStatus": 302,
+      "mediaType": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "g26p",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title15-vol2/xml/CFR-2026-title15-vol2-part750.xml",
+      "observed": "2026-12-17T16:00:46+00:00",
+      "bytes": 0,
+      "httpStatus": 302,
+      "mediaType": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "g26p2pdf",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title15-vol2/pdf/CFR-2026-title15-vol2-part750.pdf",
+      "observed": "2026-12-17T16:01:42+00:00",
+      "bytes": 0,
+      "httpStatus": 302,
+      "mediaType": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "g26p2s",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title15-vol2/xml/CFR-2026-title15-vol2-sec750-7.xml",
+      "observed": "2026-12-17T16:01:36+00:00",
+      "bytes": 0,
+      "httpStatus": 302,
+      "mediaType": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "g26q",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title15-vol2/xml/CFR-2026-title15-vol2-part748.xml",
+      "observed": "2026-12-17T16:00:47+00:00",
+      "bytes": 0,
+      "httpStatus": 302,
+      "mediaType": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "g26r",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title15-vol3/xml/CFR-2026-title15-vol3-part740.xml",
+      "observed": "2026-12-17T16:03:18+00:00",
+      "bytes": 0,
+      "httpStatus": 302,
+      "mediaType": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "g26r3",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title15-vol3/xml/CFR-2026-title15-vol3-sec740-10.xml",
+      "observed": "2026-12-17T16:02:35+00:00",
+      "bytes": 0,
+      "httpStatus": 302,
+      "mediaType": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "g26s",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title15-vol2/xml/CFR-2026-title15-vol2-part758.xml",
+      "observed": "2026-12-17T16:00:47+00:00",
+      "bytes": 0,
+      "httpStatus": 302,
+      "mediaType": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "i748",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-15.xml?part=748",
+      "observed": "2026-12-17T16:00:51+00:00",
+      "bytes": 162,
+      "httpStatus": 429,
+      "mediaType": "text/html",
+      "sha256": "413d294fad14524bf94e764b33ff0f327682549408545171fcf9240189c154ae"
+    },
+    {
+      "id": "j750",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-09-30/title-15.xml?part=750",
+      "observed": "2026-12-17T16:00:57+00:00",
+      "bytes": 162,
+      "httpStatus": 429,
+      "mediaType": "text/html",
+      "sha256": "413d294fad14524bf94e764b33ff0f327682549408545171fcf9240189c154ae"
+    },
+    {
+      "id": "maybis",
+      "url": "https://www.bis.gov/press-release/department-commerce-rescinds-biden-era-artificial-intelligence-diffusion-rule-strengthens-chip-related",
+      "observed": "2026-12-17T16:02:36+00:00",
+      "bytes": 116,
+      "httpStatus": 307,
+      "mediaType": "",
+      "sha256": "a4765c43da2053f2fda7ffc3249665e19450d47f675601e5f920fd458a9addff"
+    },
+    {
+      "id": "maybis2",
+      "url": "https://www.bis.gov/press-release/department-commerce-rescinds-biden-era-artificial-intelligence-diffusion-rule-strengthens-chip-related-export-controls",
+      "observed": "2026-12-17T16:02:37+00:00",
+      "bytes": 44820,
+      "httpStatus": 404,
+      "mediaType": "text/html; charset=utf-8",
+      "sha256": "e257ff8ce45d52a12a93d4905dab652a74456d71b9a31d7b67ab519f66b977dd"
+    },
+    {
+      "id": "now740supp",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-15.xml?part=740",
+      "observed": "2026-12-17T16:04:38+00:00",
+      "bytes": 162,
+      "httpStatus": 429,
+      "mediaType": "text/html",
+      "sha256": "413d294fad14524bf94e764b33ff0f327682549408545171fcf9240189c154ae"
+    },
+    {
+      "id": "now740suppr",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-15.xml?part=740",
+      "observed": "2026-12-17T16:05:43+00:00",
+      "bytes": 162,
+      "httpStatus": 429,
+      "mediaType": "text/html",
+      "sha256": "413d294fad14524bf94e764b33ff0f327682549408545171fcf9240189c154ae"
+    }
+  ],
+  "groupComparison": {
+    "annualPMatches": [
+      [
+        "g25q3",
+        "e748",
+        "748.4"
+      ],
+      [
+        "g25q3",
+        "e748",
+        "748.9"
+      ],
+      [
+        "g25q3",
+        "e748",
+        "748.10"
+      ],
+      [
+        "g25q3",
+        "e748",
+        "748.11"
+      ],
+      [
+        "g26q3",
+        "i748r",
+        "748.4"
+      ],
+      [
+        "g26q3",
+        "i748r",
+        "748.9"
+      ],
+      [
+        "g26q3",
+        "i748r",
+        "748.10"
+      ],
+      [
+        "g26q3",
+        "i748r",
+        "748.11"
+      ],
+      [
+        "g25p3",
+        "e750",
+        "750.7"
+      ],
+      [
+        "g25p3",
+        "e750",
+        "750.8"
+      ],
+      [
+        "g25p3",
+        "e750",
+        "750.9"
+      ],
+      [
+        "g25p3",
+        "e750",
+        "750.10"
+      ],
+      [
+        "g25p3",
+        "e750",
+        "750.11"
+      ],
+      [
+        "g26p3",
+        "i750",
+        "750.7"
+      ],
+      [
+        "g26p3",
+        "i750",
+        "750.8"
+      ],
+      [
+        "g26p3",
+        "i750",
+        "750.9"
+      ],
+      [
+        "g26p3",
+        "i750",
+        "750.10"
+      ],
+      [
+        "g26p3",
+        "i750",
+        "750.11"
+      ],
+      [
+        "g25s3",
+        "e758",
+        "758.1"
+      ],
+      [
+        "g25s3",
+        "e758",
+        "758.4"
+      ],
+      [
+        "g25s3",
+        "e758",
+        "758.5"
+      ],
+      [
+        "g25s3",
+        "e758",
+        "758.8"
+      ],
+      [
+        "g26s3",
+        "i758",
+        "758.1"
+      ],
+      [
+        "g26s3",
+        "i758",
+        "758.4"
+      ],
+      [
+        "g26s3",
+        "i758",
+        "758.5"
+      ],
+      [
+        "g26s3",
+        "i758",
+        "758.8"
+      ],
+      [
+        "g25r2",
+        "e74010",
+        "740.10"
+      ],
+      [
+        "g26r2",
+        "i74010",
+        "740.10"
+      ],
+      [
+        "g25rec3",
+        "e762r",
+        "762.2"
+      ],
+      [
+        "g25rec3",
+        "e762r",
+        "762.6"
+      ],
+      [
+        "g26rec3",
+        "i762",
+        "762.2"
+      ],
+      [
+        "g26rec3",
+        "i762",
+        "762.6"
+      ],
+      [
+        "g25f",
+        "e30",
+        "30.1"
+      ],
+      [
+        "g25f",
+        "e30",
+        "30.4"
+      ],
+      [
+        "g25f",
+        "e30",
+        "30.6"
+      ],
+      [
+        "g25f",
+        "e30",
+        "30.9"
+      ],
+      [
+        "g25f",
+        "e30",
+        "30.10"
+      ],
+      [
+        "g25f",
+        "e30",
+        "30.28"
+      ],
+      [
+        "g25f",
+        "e30",
+        "30.29"
+      ],
+      [
+        "g25f",
+        "e30",
+        "30.60"
+      ],
+      [
+        "g26f",
+        "i30r",
+        "30.1"
+      ],
+      [
+        "g26f",
+        "i30r",
+        "30.4"
+      ],
+      [
+        "g26f",
+        "i30r",
+        "30.6"
+      ],
+      [
+        "g26f",
+        "i30r",
+        "30.9"
+      ],
+      [
+        "g26f",
+        "i30r",
+        "30.10"
+      ],
+      [
+        "g26f",
+        "i30r",
+        "30.28"
+      ],
+      [
+        "g26f",
+        "i30r",
+        "30.29"
+      ],
+      [
+        "g26f",
+        "i30r",
+        "30.60"
+      ]
+    ],
+    "groupedPBodySha256": {
+      "748.4": {
+        "2957783a2108f1baba9a6ac0e7b3968b5a5707fe464e27ddc24ccb72df1b75ad": [
+          "e748",
+          "a748",
+          "f748",
+          "b748",
+          "i748r",
+          "h_748",
+          "n_748",
+          "c748",
+          "m748",
+          "m_748",
+          "now748"
+        ]
+      },
+      "748.9": {
+        "cc913f450a2edf7dc46dd7eb8ebcdcdf4b9bd868537f0c731599be2c3085dd69": [
+          "e748",
+          "a748",
+          "f748",
+          "b748",
+          "i748r",
+          "h_748",
+          "n_748",
+          "c748",
+          "m748",
+          "m_748",
+          "now748"
+        ]
+      },
+      "748.10": {
+        "78879eef774e321f68116cc1c3518548a22d754177f36ac39cf12ec7d7348295": [
+          "e748",
+          "a748",
+          "f748",
+          "b748",
+          "i748r",
+          "h_748",
+          "n_748",
+          "c748",
+          "m748",
+          "m_748",
+          "now748"
+        ]
+      },
+      "748.11": {
+        "c40e3dcd1c643879ebbaeadda4a67b8fe3d9cf065ad12f29c874014dee1cbf8d": [
+          "e748",
+          "a748",
+          "f748",
+          "b748",
+          "i748r",
+          "h_748",
+          "n_748",
+          "c748",
+          "m748",
+          "m_748",
+          "now748"
+        ]
+      },
+      "S1-748": {
+        "35826b43b4ed31e633fd632cf2b47322a1b2a4049da7ce5fcc1ea67824ba7f9c": [
+          "e748",
+          "a748",
+          "f748",
+          "b748",
+          "i748r",
+          "h_748",
+          "n_748",
+          "c748",
+          "m748",
+          "m_748",
+          "now748"
+        ]
+      },
+      "S2-748": {
+        "2670134b69c7c61083cf9621a04ba82051f173d8e41944feef7bdefe077f7d58": [
+          "e748"
+        ],
+        "7015917077cab46ef2bc5a23ea73537fa4f5a8e65aa27ee4a9a2524fc42be468": [
+          "a748",
+          "f748"
+        ],
+        "f7360f4a432569eb4abf1c4a1be562c4865cc45ab3fd5dbb66685cc8a8c40fbd": [
+          "b748",
+          "i748r"
+        ],
+        "7820d6fdbb5741d2380e993e0436c1f53c753d42e63297a4d33d209af9509693": [
+          "h_748",
+          "n_748",
+          "c748"
+        ],
+        "0dc2eb17ec35d098df1d3140d4299427fba92c13da5b015d4476c0f228ec1795": [
+          "m748"
+        ],
+        "b58c77a2fe1cf0dd1a4e60f22d9c34f80a45ac6fc8e0a1364591d5cb7f909a1c": [
+          "m_748",
+          "now748"
+        ]
+      },
+      "750.7": {
+        "bf575ddd8cc4ea882f493238934e9db1f890409744d7917fbf1a74eb3e8fb40a": [
+          "e750"
+        ],
+        "8242e3d31022dfd873587c0dc84bb8837f8117a58f575c455a23ae8c54036c20": [
+          "k750",
+          "a750",
+          "f750",
+          "x750"
+        ],
+        "139dedb90a9871158710030b4e7a7df35c04a9497dc29eb80cc14b454f5dba52": [
+          "j750r",
+          "b750",
+          "i750",
+          "c750",
+          "d750r",
+          "now750"
+        ]
+      },
+      "750.8": {
+        "0f1c163f519d551ff9aae27977f8b3c0de5b7b0dfce3b9af3c54704cb4479ee2": [
+          "e750",
+          "k750",
+          "a750",
+          "f750",
+          "x750",
+          "j750r",
+          "b750",
+          "i750",
+          "c750",
+          "d750r",
+          "now750"
+        ]
+      },
+      "750.9": {
+        "0cd613184fd47f150a6057e03a8f446dc4dfb6a4398c9ee23449fc5cf9b21563": [
+          "e750",
+          "k750",
+          "a750",
+          "f750",
+          "x750",
+          "j750r",
+          "b750",
+          "i750",
+          "c750",
+          "d750r",
+          "now750"
+        ]
+      },
+      "750.10": {
+        "2e7fcc9eeb9e586550a1e6e6b28be317ceb0aa11b0810185269ed2055bc46ed5": [
+          "e750",
+          "k750",
+          "a750",
+          "f750",
+          "x750",
+          "j750r",
+          "b750",
+          "i750",
+          "c750",
+          "d750r",
+          "now750"
+        ]
+      },
+      "750.11": {
+        "0add7627b2d2294dfe359c15b37b26c68a25a4a9f78992c29fbe27360cd835fc": [
+          "e750",
+          "k750",
+          "a750",
+          "f750",
+          "x750",
+          "j750r",
+          "b750",
+          "i750",
+          "c750",
+          "d750r",
+          "now750"
+        ]
+      },
+      "758.1": {
+        "964706405f437d04a20f141bcfa1bae2f8c1390e95cad569f1c890387540ce27": [
+          "e758"
+        ],
+        "280d70b80eafd1fb6aa01b72a531aa15bbcfb40517ed1d46820d2bd56550f938": [
+          "a758",
+          "f758"
+        ],
+        "9ee38ada3a55c62c556412024a86c48b0bda2a5c9ff224237632851cb1ee59cb": [
+          "b758",
+          "i758"
+        ],
+        "1b87d6d2187ddc89b97c04881b8006806d65e210df6f84d696c6e82b69c49b3b": [
+          "k758",
+          "c758",
+          "d758",
+          "now758"
+        ]
+      },
+      "758.4": {
+        "d08c6765e6975bfadd37b5b15a5b0ade3b20c985ff5041213c3694bd24acf01b": [
+          "e758",
+          "a758",
+          "f758",
+          "b758",
+          "i758",
+          "k758",
+          "c758",
+          "d758",
+          "now758"
+        ]
+      },
+      "758.5": {
+        "6b4fdeeaa9adc61fd5f3522365710ba61c27132159c84a101dade3a6bbdb8e3c": [
+          "e758",
+          "a758",
+          "f758",
+          "b758",
+          "i758",
+          "k758",
+          "c758",
+          "d758",
+          "now758"
+        ]
+      },
+      "758.8": {
+        "a5909a7556128bc82fa609eaade78b6a78b41d6491b288032e4ba6db819a9bc0": [
+          "e758",
+          "a758",
+          "f758",
+          "b758",
+          "i758",
+          "k758",
+          "c758",
+          "d758",
+          "now758"
+        ]
+      },
+      "740.10": {
+        "f20c6840887b86d1e430d04ab8021156b1e24747a579f4c5b1742ec41161b600": [
+          "e74010",
+          "a74010",
+          "b74010",
+          "i74010",
+          "now74010"
+        ]
+      },
+      "762.2": {
+        "d4db606faaad382d10938eea5bba390c088f840f6639e448d78fb434489177ca": [
+          "e762r"
+        ],
+        "d5285f009f4ef049173c4d0c352bfc0088543a5e18746fa46151bda6bd7c5d63": [
+          "i762"
+        ],
+        "551d79149a7bc5bfce2a07203cae529a6dee28e02a318368a15af360be028b65": [
+          "now762"
+        ]
+      },
+      "762.6": {
+        "40dce14cbc3b2bba1780b341c895521bfc110583c8dbc546130e8f6da32a8982": [
+          "e762r",
+          "i762",
+          "now762"
+        ]
+      },
+      "30.1": {
+        "c4d08cb40d2b8e3e6ee46609e57f1ca34b8dee91f7e3aa5ad9e875cf264896af": [
+          "e30",
+          "a30",
+          "f_30",
+          "h30",
+          "u_30"
+        ],
+        "b098cae01d44ea3cc5a33ce57b951091815c242e3f4054ab366ac1e750e8778f": [
+          "n_30"
+        ],
+        "9f3ae9901056a76f2ee20d2339f6e4f1da1411b7371f42494ece162f96232ffd": [
+          "b30",
+          "i30r"
+        ],
+        "b0ff157e67c332a4f96d9560bf40b03a8aac69179862a214a83b79825752d11d": [
+          "i30",
+          "j30",
+          "m30",
+          "now30"
+        ]
+      },
+      "30.4": {
+        "eeae6bd062bcaf8c626c93088c3795cb82cbd27080dd620fac339df7c6e00408": [
+          "e30",
+          "a30",
+          "f_30",
+          "h30",
+          "u_30"
+        ],
+        "e8f659e5e23106df520ec7464bcbdb52176aca9ce8a977d2a2269a4df0a63ae4": [
+          "n_30",
+          "b30",
+          "i30r",
+          "i30",
+          "j30",
+          "m30",
+          "now30"
+        ]
+      },
+      "30.6": {
+        "9574328ad959d3eda614e834625640c360ad229275e15019f4efa9c53b22c579": [
+          "e30",
+          "a30",
+          "f_30",
+          "h30",
+          "u_30"
+        ],
+        "3be7b7ba1d3d8428defe10860046a2c73c51562fee0753553917e850cdb86c8a": [
+          "n_30",
+          "b30",
+          "i30r",
+          "i30"
+        ],
+        "eba9eb8d74908447c9061496e50cb841ddd0b4322229d42f7f42cb520560ca7e": [
+          "j30",
+          "m30",
+          "now30"
+        ]
+      },
+      "30.9": {
+        "166720464d0fb063a91cd4b945b089fd93a38ad0714d4f8eb76b8b29358489e6": [
+          "e30",
+          "a30",
+          "f_30",
+          "h30",
+          "u_30",
+          "n_30",
+          "b30",
+          "i30r",
+          "i30",
+          "j30",
+          "m30",
+          "now30"
+        ]
+      },
+      "30.10": {
+        "60b03728f453b79cdb63a8e07835aeff5715bc7538cb3a5bd71830d2d8e55420": [
+          "e30",
+          "a30",
+          "f_30",
+          "h30",
+          "u_30"
+        ],
+        "e420b57a2ed9d327c24792d6a7d63706875a9b22e895653a8969de34c612e792": [
+          "n_30",
+          "b30",
+          "i30r",
+          "i30",
+          "j30",
+          "m30",
+          "now30"
+        ]
+      },
+      "30.28": {
+        "b3022b7c18f5f48d1b390b8a6a4eda03e06ac970cd5c21c35fcf2dfbbd0da3ab": [
+          "e30",
+          "a30",
+          "f_30",
+          "h30",
+          "u_30",
+          "n_30",
+          "b30",
+          "i30r",
+          "i30",
+          "j30",
+          "m30",
+          "now30"
+        ]
+      },
+      "30.29": {
+        "ad4f4420bc4f914203964b0d7a7d208882e6285fd7323797d1cce09598abcdce": [
+          "e30",
+          "a30",
+          "f_30",
+          "h30",
+          "u_30"
+        ],
+        "462fcb98ca0c270f653e411b448e7e5cfe77b719c0c13e74ca8c20d43987c18e": [
+          "n_30",
+          "b30",
+          "i30r",
+          "i30",
+          "j30",
+          "m30",
+          "now30"
+        ]
+      },
+      "30.60": {
+        "c5befef2265e7f78a95170a32e1b1f9cf68e98fb4a0fa3a914be0372a5015eb7": [
+          "e30",
+          "a30",
+          "f_30",
+          "h30",
+          "u_30"
+        ],
+        "499aec1c1f65a10223deb247640f776711506d1cfbf3350b8fee3f375d5cdc62": [
+          "n_30",
+          "b30",
+          "i30r",
+          "i30",
+          "j30",
+          "m30",
+          "now30"
+        ]
+      }
+    },
+    "decrementLiteralHits": []
+  },
+  "passages": {
+    "BOOK": {
+      "receipt": "now30",
+      "locator": "§30.1(c), Shipment and Split shipment",
+      "node": "30.1",
+      "pZeroBased": "123,128",
+      "count": 2,
+      "pBodySha256": "8e171a4d4c20f3cd40d939c5ec93ffdcf58b34df20c370947997433bff6950e9"
+    },
+    "SPLIT": {
+      "receipt": "now30",
+      "locator": "§30.28, opening and (a)–(b)",
+      "node": "30.28",
+      "pZeroBased": "*",
+      "count": 3,
+      "pBodySha256": "b3022b7c18f5f48d1b390b8a6a4eda03e06ac970cd5c21c35fcf2dfbbd0da3ab"
+    },
+    "GP": {
+      "receipt": "now7362",
+      "locator": "§736.2(b)(9)–(10)",
+      "node": "736.2",
+      "pZeroBased": "36-37",
+      "count": 2,
+      "pBodySha256": "544a6287430276ca76e3ad0134a3dc793c04d1c142a2d67a49f967ed6cf78847"
+    },
+    "UPDATE": {
+      "receipt": "now7642",
+      "locator": "§764.2(g)(1)–(2)",
+      "node": "764.2",
+      "pZeroBased": "6-10",
+      "count": 5,
+      "pBodySha256": "2aaf9068d2df1605939aa9d8557e37fddb232a46876402fc074a8124daf23ea4"
+    },
+    "PRE": {
+      "receipt": "now758",
+      "locator": "§758.2(b)(5)",
+      "node": "758.2",
+      "pZeroBased": "2,7",
+      "count": 2,
+      "pBodySha256": "2b2ab900bcd940d34fe6f0ea8f8bd27630a878da8009d9ac4063362bf39bd19c"
+    },
+    "MULTI": {
+      "receipt": "now748",
+      "locator": "§748.4(d)–(f)",
+      "node": "748.4",
+      "pZeroBased": "9-13",
+      "count": 5,
+      "pBodySha256": "7d33d531b1837f90868ceb2c20bf37099ccf31d1047fd484960dab1ed13ec9fd"
+    },
+    "BLOCK": {
+      "receipt": "now748",
+      "locator": "Part 748 Supp. 1 Blocks 11, 22–24",
+      "node": "S1-748",
+      "pZeroBased": "15,27-39",
+      "count": 14,
+      "pBodySha256": "89fc35b849be70527422efbf11d6db59b14d14175bca519cc9493075ad81980b"
+    },
+    "SUPPORT": {
+      "receipt": "now748",
+      "locator": "§748.9(b)–(g)",
+      "node": "748.9",
+      "pZeroBased": "1-26",
+      "count": 26,
+      "pBodySha256": "5ae11a3c45f944f80bc42bc3e1ccbff322ed7ae01ad50d2c498b38d99285850c"
+    },
+    "PRC": {
+      "receipt": "now748",
+      "locator": "§748.10(a)–(d), including notes",
+      "node": "748.10",
+      "pZeroBased": "0-21",
+      "count": 22,
+      "pBodySha256": "78879eef774e321f68116cc1c3518548a22d754177f36ac39cf12ec7d7348295"
+    },
+    "SUB": {
+      "receipt": "now748",
+      "locator": "§748.11(a),(d)",
+      "node": "748.11",
+      "pZeroBased": "0-4,14-16",
+      "count": 8,
+      "pBodySha256": "396bdbbc849b26a2f4be99c980b5b2e2a00e106c494c8121553f03b6f6052a92"
+    },
+    "SCOPE": {
+      "receipt": "now750",
+      "locator": "§750.7(a)(1)–(2),(d)",
+      "node": "750.7",
+      "pZeroBased": "0-1,38",
+      "count": 3,
+      "pBodySha256": "d53c59e2a3e3652de889c7f3f6fdd0f1a1296d877bab8235fddaae80ad9a8e4d"
+    },
+    "LIMIT": {
+      "receipt": "now750",
+      "locator": "§750.7(f)",
+      "node": "750.7",
+      "pZeroBased": "40",
+      "count": 1,
+      "pBodySha256": "5417f885e7d7041ba70ebcefc1ff0164780783e0fd55bbc1462ed6e992b6ee2a"
+    },
+    "TOL": {
+      "receipt": "now750",
+      "locator": "§750.11 opening, (a),(b)(1)–(2)",
+      "node": "750.11",
+      "pZeroBased": "0-4",
+      "count": 5,
+      "pBodySha256": "0add7627b2d2294dfe359c15b37b26c68a25a4a9f78992c29fbe27360cd835fc"
+    },
+    "CHANGE": {
+      "receipt": "now750",
+      "locator": "§750.7(c),(h)(4),(i)–(j)",
+      "node": "750.7",
+      "pZeroBased": "4-37,51-53",
+      "count": 37,
+      "pBodySha256": "220fb176b25a021619d2d1d35492219a16b08e1d3aebe7e3fdd45adb87eac25e"
+    },
+    "TERM": {
+      "receipt": "now750",
+      "locator": "§750.7(g)",
+      "node": "750.7",
+      "pZeroBased": "41-47",
+      "count": 7,
+      "pBodySha256": "180d2bf75d30d4e388637e4bd5ebf86d5b07923eda32563f6ee525baab2b1b14"
+    },
+    "REVOKE": {
+      "receipt": "now750",
+      "locator": "§750.8",
+      "node": "750.8",
+      "pZeroBased": "*",
+      "count": 2,
+      "pBodySha256": "0f1c163f519d551ff9aae27977f8b3c0de5b7b0dfce3b9af3c54704cb4479ee2"
+    },
+    "DUP": {
+      "receipt": "now750",
+      "locator": "§750.9",
+      "node": "750.9",
+      "pZeroBased": "*",
+      "count": 4,
+      "pBodySha256": "0cd613184fd47f150a6057e03a8f446dc4dfb6a4398c9ee23449fc5cf9b21563"
+    },
+    "TRANSFER": {
+      "receipt": "now750",
+      "locator": "§750.10(a)–(c)",
+      "node": "750.10",
+      "pZeroBased": "*",
+      "count": 19,
+      "pBodySha256": "2e7fcc9eeb9e586550a1e6e6b28be317ceb0aa11b0810185269ed2055bc46ed5"
+    },
+    "SHIP": {
+      "receipt": "now758",
+      "locator": "§758.4(a)–(d)",
+      "node": "758.4",
+      "pZeroBased": "*",
+      "count": 9,
+      "pBodySha256": "d08c6765e6975bfadd37b5b15a5b0ade3b20c985ff5041213c3694bd24acf01b"
+    },
+    "DOC": {
+      "receipt": "now758",
+      "locator": "§758.5(a)–(b)",
+      "node": "758.5",
+      "pZeroBased": "0-1",
+      "count": 2,
+      "pBodySha256": "d5dec527d622be6773f0431cfbaa6019ad858151e8f86ef0900129edb0baaeca"
+    },
+    "ORDER": {
+      "receipt": "now758",
+      "locator": "§758.8(a)–(b)",
+      "node": "758.8",
+      "pZeroBased": "0-1",
+      "count": 2,
+      "pBodySha256": "3162043b53f9c05c5ce4287fe7c438dca52a1a701be0c140c387b7f22e789d8a"
+    },
+    "RPL": {
+      "receipt": "now74010",
+      "locator": "§740.10(a),(b)(1)–(3)",
+      "node": "740.10",
+      "pZeroBased": "0-35",
+      "count": 36,
+      "pBodySha256": "f1a8a089ec4110692c3ad5a36619b1578c4a791c24acf3ef6f0774c92ecdf824"
+    },
+    "RPLGATE": {
+      "receipt": "now7402",
+      "locator": "§740.2(a)(9)(ii)(A),(b)–(d)",
+      "node": "740.2",
+      "pZeroBased": "29-30,66-68",
+      "count": 5,
+      "pBodySha256": "c69ece48b0f4709631110382cb6c97ea2a7fd75d3a134622c553d4502faa9147"
+    },
+    "EEI": {
+      "receipt": "now758",
+      "locator": "§758.1(b)(2),(c),(e),(f),(g)(1)",
+      "node": "758.1",
+      "pZeroBased": "1,3,14-21,23-29",
+      "count": 17,
+      "pBodySha256": "53d8028c7e76c992652e5dcef970d1ea8d75d7b1cba7d9beac7719d04348e51c"
+    },
+    "ITN": {
+      "receipt": "now30",
+      "locator": "§30.1(c), Internal Transaction Number, Proof of filing citation",
+      "node": "30.1",
+      "pZeroBased": "85,112",
+      "count": 2,
+      "pBodySha256": "2b81218ea00164cce833ae357dd2122ced962c8ca2eead5782d54a79af43243e"
+    },
+    "FILING": {
+      "receipt": "now30",
+      "locator": "§30.4(a)(8),(b)(2), predeparture and transport-specific filing",
+      "node": "30.4",
+      "pZeroBased": "1,9,13-20",
+      "count": 10,
+      "pBodySha256": "ee28c8f859e644fd2c9e72760ec44ef5d4296799adeb74fb704337e7e4d9995a"
+    },
+    "VALUE": {
+      "receipt": "now30",
+      "locator": "§30.6(a)(15),(17),(b)(8),(15),(16)",
+      "node": "30.6",
+      "pZeroBased": "28,30-42,70,81-91",
+      "count": 26,
+      "pBodySha256": "fcc58474f7704936754b97390bc6841e2191181a814ac015e4808e0390c94ace"
+    },
+    "CORRECT": {
+      "receipt": "now30",
+      "locator": "§30.9(a)–(b)",
+      "node": "30.9",
+      "pZeroBased": "*",
+      "count": 2,
+      "pBodySha256": "166720464d0fb063a91cd4b945b089fd93a38ad0714d4f8eb76b8b29358489e6"
+    },
+    "REPAIR": {
+      "receipt": "now30",
+      "locator": "§30.29(a)(2),(b)(2)",
+      "node": "30.29",
+      "pZeroBased": "3,5",
+      "count": 2,
+      "pBodySha256": "f215e9c5de51ae6b41a54b1e2efac95f6785c535fb4c12ac13db67ee7493d489"
+    },
+    "EEICOPY": {
+      "receipt": "now30",
+      "locator": "§30.10(a)",
+      "node": "30.10",
+      "pZeroBased": "0-1",
+      "count": 2,
+      "pBodySha256": "32fa43b8ea0c8702a58708cb5f7b935a56a39d8f87e61410978b18cbc5713a70"
+    },
+    "CONF": {
+      "receipt": "now30",
+      "locator": "§30.60(a),(b)(2),(c)–(e)",
+      "node": "30.60",
+      "pZeroBased": "0,10-17",
+      "count": 9,
+      "pBodySha256": "eed5c8de8a45e2e2c49d9b4a2d0bd52a3ef3a6236d786285769c54b51cadc052"
+    },
+    "RECORD": {
+      "receipt": "now762",
+      "locator": "§762.2(a)",
+      "node": "762.2",
+      "pZeroBased": "0-6",
+      "count": 7,
+      "pBodySha256": "adcc928304fd31fabf9f1d34ef0c7bda8771905ed398685eb693405f68ca317e"
+    },
+    "RETAIN": {
+      "receipt": "now762",
+      "locator": "§762.6(a)–(b)",
+      "node": "762.6",
+      "pZeroBased": "*",
+      "count": 6,
+      "pBodySha256": "40dce14cbc3b2bba1780b341c895521bfc110583c8dbc546130e8f6da32a8982"
+    },
+    "RS": {
+      "receipt": "now7426",
+      "locator": "§742.6(a)(6)(iii)(A)(1), Note 1",
+      "node": "742.6",
+      "pZeroBased": "18-20",
+      "count": 3,
+      "pBodySha256": "196bc3700f00713ea7877c6bd2de44ba688f6886703c748fb6b2ed0571c0e509"
+    },
+    "NOTE": {
+      "receipt": "now74310",
+      "locator": "§743.10(a)–(d)",
+      "node": "743.10",
+      "pZeroBased": "0-17",
+      "count": 18,
+      "pBodySha256": "b1bdb981175604643b34c35ab63fabf3b2a5208481a5b1c7b5e9cb1bbd158004"
+    },
+    "USE": {
+      "receipt": "now74424",
+      "locator": "§744.24(a)–(b),(e)",
+      "node": "744.24",
+      "pZeroBased": "0-6,14",
+      "count": 8,
+      "pBodySha256": "4aacd0a3dd99594126ccd669e840d5286a285e9945947a5896e89e5a2748f9fc"
+    },
+    "POLICY": {
+      "receipt": "now748",
+      "locator": "Part 748 Supp. 2 (dd) opening and (dd)(1)(i)–(iii)",
+      "node": "S2-748",
+      "pZeroBased": "147-151",
+      "count": 5,
+      "pBodySha256": "98472402bd3f7ecc75e4e6dd79c0765f5af194841596be278323f44956eb4255"
+    },
+    "AIPO": {
+      "receipt": "a748",
+      "locator": "Part 748 Supp. 2 (c)(3)–(4), historical",
+      "node": "S2-748",
+      "pZeroBased": "8-9",
+      "count": 2,
+      "pBodySha256": "fc48da210413c6925fffc581ecce80bd4800cf7e5035b32712bf9afae1c244c5"
+    },
+    "EARLY": {
+      "receipt": "e750",
+      "locator": "§750.7(g) introductory text, 2025-01-01",
+      "node": "750.7",
+      "pZeroBased": "41",
+      "count": 1,
+      "pBodySha256": "8566c7a98e29c76b8e6cda3899be49e93d6e6b238e168bc91355d6e6d451c170"
+    },
+    "SHORT": {
+      "receipt": "k750",
+      "locator": "§750.7(g) introductory text, 2025-01-15",
+      "node": "750.7",
+      "pZeroBased": "41",
+      "count": 1,
+      "pBodySha256": "918e7948fb2646facc25cfa92e34ecf681dbbb780ed5ca31fe925b774cdff754"
+    },
+    "TRADE": {
+      "receipt": "ftr2025",
+      "locator": "90 FR 39112 DATES, 39116–17 explanation, 39121 §30.10 note, 39122–23 §30.60(c)(4)",
+      "lfLinesOneBased": "58,518-520,648-649,1351-1359,1530-1552",
+      "joinedLinesSha256": "05c029f985ae4749f1246d80630b9ebcc1cff7a72866825c60d6980ff2958f88"
+    },
+    "FIX": {
+      "receipt": "ftrfix",
+      "locator": "90 FR 41776–77 correction, DATES and §§30.1,30.3, Appendix B",
+      "lfLinesOneBased": "46,57-98",
+      "joinedLinesSha256": "53e133e5bb5376096c9df0e05b783632848727754a8b89a9c6f10029fcdf4236"
+    },
+    "ENTRY": {
+      "receipt": "ftrupdate",
+      "locator": "91 FR 30485–86 correction §30.6(b)(13)",
+      "lfLinesOneBased": "45,67-71,144-154",
+      "joinedLinesSha256": "1a69ed323ad2d6a205179acb207b56f391a6d98709dda40fc18ea4ccfa04ad9c"
+    },
+    "AISET": {
+      "receipt": "frjan",
+      "locator": "90 FR 4544 DATES, 4552 rationale, 4564 Supp.2(c), 4567 amendment 20",
+      "lfLinesOneBased": "103-123,1137-1150,2744-2762,3188-3215",
+      "joinedLinesSha256": "ddefbd680c62c288b149f6f2585cc002e37df09d6d68779606dc0ef061dd1138"
+    },
+    "REV": {
+      "receipt": "frguns",
+      "locator": "90 FR 47170 DATES, 47187 explanation, 47194–95 amendment 18",
+      "lfLinesOneBased": "106,1991-1994,2925-2950",
+      "joinedLinesSha256": "c869707cf883e25a916787c0f63f47f5d29927a5582762bea078c37ba5f46be8"
+    },
+    "CNMO": {
+      "receipt": "frh20",
+      "locator": "91 FR 1685 DATES, 1688 Part 748 Supp.2(dd)(1)(iii)",
+      "lfLinesOneBased": "50-52,491-504",
+      "joinedLinesSha256": "f8412d9ea566364f591ea92005da22d92b433d57ea4937d419fd32cba445c691"
+    },
+    "SUNSET": {
+      "receipt": "frnov",
+      "locator": "91 FR 74970 summary and DATES, 74976–77 RS, 74980 amendment 20",
+      "lfLinesOneBased": "129-137,1002-1013,1066-1121,1516-1517",
+      "joinedLinesSha256": "5a8da0af67830b919cb41b7397d493baa79b757c4f7924cec6ddd7f4d5e00029"
+    },
+    "FAQ": {
+      "receipt": "ftrfaq",
+      "locator": "Census, Frequently Asked Questions of the Foreign Trade Regulations, footer updated 2026-04-07. PDF pp. 7–8 Company A Value and License Value, pp. 8–9 Repairs and Replacements, p.12 Confidentiality. Guidance only. Metadata 2026-04-08 UTC, first public release unverified."
+    },
+    "STANCE": {
+      "receipt": "bisMay3",
+      "locator": "BIS May 13 2025 press release, paragraph preceding quoted statement of Under Secretary"
+    },
+    "GUIDE": {
+      "receipt": "ecp1",
+      "locator": "BIS Export Compliance Guidelines, printed pp. 14, 25, 37 (PDF pp. 18, 29, 41), risk assessment, audits, follow-up. Guidance only. PDF metadata 2016, public release date unverified."
+    }
+  }
+}

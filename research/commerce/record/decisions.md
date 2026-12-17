@@ -141,3 +141,21 @@ Reassess each prior packet against the candidate. Keep current and historical re
 * Test a stale amount after a clean intervening revision, an eligible reduction, current support after a genuine correction, a newly issued authority, invalid register and tampering. Zero false approvals, zero execution or authorization, zero missed binding holds, and retain the valid non-adverse controls under the frozen comparison. Record timing and all disagreements. Apply the same cost skepticism as in the [workflow comparison](../incumbents/).
 * Keep the individual transaction and each instrument distinct. A contested instruction is a reason to route for review. The receiving institution must decide how to handle uncontested components or independent payment deadlines.
 * Predeclare an independent exercise in a separate folder. Its assessor has seen the protocol and the old examples. Keep it blind to the new implementation until it and the new exercise are fixed. Record any design or key repairs.
+
+## 25 · Use the release date of a document, even when it damages the thesis
+
+The [SEC publication test](../edgar-clock/) and [counterevidence](../option-falsification/) correct two asymmetric errors. A private response is not public at submission. A later proxy can establish an earlier planning process without making the process publicly knowable on that earlier day. Reconstruct an actor's receipt only when the record warrants it. Distinguish knowledge of a risk from authority and ability to exit a commitment.
+
+The [independent timing comparison](../crit-synthesis/) also found that the initial sampling dates concealed differences. Keep the frozen sampling frame and add a day-by-day analysis. Compare identical information with identical access. Attribute gains from a special pause to the pause. Allow for selection into participation.
+
+## 26 · Compare simultaneous commitments under an explicit mandate
+
+See [the original agreement](balance.md), [challenge and discrepancy](../balance-test/assessment.md) and [official background](../quantity-law/NOTE.md). A per-order clearance is insufficient to assess a portfolio exposure. Add a separate holder comparison across a single, professionally interpreted line in a single unit basis. Preserve each order. Do not infer authority from customer, support statement, invoice or payment. Include quantity, monetary consumption, reservations, conversion, returns, competing internal limits and each batch member. Require a separate authorizing system to provide atomic capacity control.
+
+State the algebraic claims separately from record quality and the live transaction. Compare the implementation against independent cases and a competent conventional register. Do not change the payment proofs or prior evaluation sets to accommodate the new tests.
+
+## 27 · Keep the research record and the release test distinct
+
+The private [verification script](../../../scripts/verify-commerce) checks both the reproducible successes and the known disagreements. A matched failure is useful evidence. Only the stricter release criterion may treat that criterion as passed after the original controls and required holds both succeed. Track first versions, mitigations and residual blocks separately. Never issue a live action from the demonstrator.
+
+The portable reader contains saved evaluations and can explain which inputs produced them. The local operator desk runs new evaluations. The two must agree on shared inputs. No caller can use the offline reader as an authorization token. The evidence package may carry source locators and fingerprints but excludes raw restricted materials, private institutional files and any data room.

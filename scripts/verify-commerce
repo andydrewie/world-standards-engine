@@ -65,6 +65,7 @@ def schedule(opts,out):
         local("sources",name,"check.py")
     local("sources","option-falsification","check.py")
     local("sources","incumbent-join")
+    local("sources","incumbent-join","arrival.py","-arrival")
     local("sources","legal-review","check.py --live",root=True)
     local("sources","edgar-clock")
     local("sources","edgar-clock","challenge.py","-time")

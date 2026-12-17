@@ -22,6 +22,8 @@ function selectValue(key,v){
  if(key==="role")resetRoles();
  if(key==="issuerName"||key==="day")state.nameCap=6;
  if(key==="service")user.service=null;
+ if(key==="continuation")user.continuation=null;
+ if(key==="fileType"&&v==="service")state.poolMode="service";
  if(key==="principal")user.principal=null;
  if(key==="draw")user.draw=null;
  if(key==="price")user.pricing=null;
@@ -43,8 +45,8 @@ function navigate(name){
  }else if(name==="orders"){
    state.batchMode="joint";
    selectValue("batch","shared");state.section="review";state.fileType="batch";
- }else if(name==="service"){
-   state.section="review";state.fileType="service";
+ }else if(name==="service"||name==="continuation"){
+   state.section="review";state.fileType="service";state.poolMode=name;
  }else if(name==="principal"){
    state.section="review";state.fileType="principal";
  }else if(name==="fields"){
@@ -63,8 +65,9 @@ function navigate(name){
  }else if(art.plates.includes(name)){
    state.section="atlas";state.art=name;
  }else return;
- if(location.hash!=="#"+state.section){
-   try{window.history.pushState({}, "", "#"+state.section);}catch(_){/* Some file viewers disallow history. */}
+ const fragment=["service","continuation"].includes(name)?name:state.section;
+ if(location.hash!=="#"+fragment){
+   try{window.history.pushState({}, "", "#"+fragment);}catch(_){/* Some file viewers disallow history. */}
  }
  return render(name==="companies"?"#companies":"top");
 }
@@ -120,7 +123,7 @@ function clearDraftResult(){
 }
 document.addEventListener("input",evt=>{
  const node=evt.target;
- if(node.matches("#edit-form input,#raw,#earlier,#texts,#roleJson,#batchJson,#bookJson,#priceJson,#priceReceipt,#drawJson,#principalJson,#serviceJson,#sequenceJson,#registerJson,#jointJson,#confirmation input,#confirmation textarea")){
+ if(node.matches("#edit-form input,#raw,#earlier,#texts,#roleJson,#batchJson,#bookJson,#priceJson,#priceReceipt,#drawJson,#principalJson,#serviceJson,#continuationJson,#sequenceJson,#registerJson,#jointJson,#confirmation input,#confirmation textarea")){
     // An edit in progress invalidates any still outstanding form response.
     if(document.body.classList.contains("busy")){generation++;busy(false);}
  }
@@ -130,6 +133,11 @@ document.addEventListener("input",evt=>{
  if(node.id==="raw"){user.raw=node.value;clearDraftResult();}
  if(node.id==="earlier"){user.prior=node.value;clearDraftResult();}
  if(node.id==="texts"){user.texts=node.value.split("\n");user.draft=null;$("#draft-area").replaceChildren();}
+ if(node.id==="continuationJson"){
+   user.continuation={raw:node.value,dirty:true};
+   $("#continuation-result").hidden=true;
+   $("#continuation-state").textContent=tr("Recheck the edited file.","請重查修改後的資料。");
+ }
  if(node.id==="serviceJson"){
    user.service={raw:node.value,dirty:true};
    $("#service-result").hidden=true;
@@ -246,6 +254,13 @@ document.addEventListener("submit",async evt=>{
  const submit=form.querySelector("button[type=submit],button:not([type])"); if(submit)submit.disabled=true;
  try{
    const name=state.case;
+   if(form.id==="continuation-form"){
+     const packet=$("#continuationJson").value;
+     const result=await api("continuation-review",{packet});
+     if(g!==generation)return;
+     user.continuation={packet:JSON.parse(packet),raw:packet,result,dirty:false};
+     return render("#continuation-result");
+   }
    if(form.id==="service-form"){
      const packet=$("#serviceJson").value;
      const result=await api("service-review",{packet});
@@ -361,8 +376,8 @@ function address(){
  }else if(["amounts","orders","sequence"].includes(tab)){
    state.batchMode="joint";
    state.section="review";state.fileType=({amounts:"values",orders:"batch",sequence:"sequence"})[tab];
- }else if(tab==="service"){
-   state.section="review";state.fileType="service";
+ }else if(tab==="service"||tab==="continuation"){
+   state.section="review";state.fileType="service";state.poolMode=tab;
  }else if(tab==="principal"){
    state.section="review";state.fileType="principal";
  }else if(tab==="fields"){

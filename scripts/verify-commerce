@@ -59,6 +59,10 @@ def schedule(opts,out):
     add("core","native-correspondence","py engine/check_commerce.py")
     local("core","assurance","verify.py --check",root=True)
     local("core","limit-proof","verify.py --check",root=True)
+    local("core","continuation","verify.py --check",root=True)
+    local("sources","after-tax","check.py")
+    for script in ("referee","rights","audit_amounts"):
+        local("sources","referee",script+".py","-"+script)
     local("sources","bridges","audit.py --date 2026-12-17",root=True)
     local("sources","mentions","check_mentions.py",root=True)
     local("sources","nvidia","check.py")
@@ -111,6 +115,8 @@ def schedule(opts,out):
     mod("controls","roletrial.coverage")
     local("controls","principal-test","verify.py --live .",root=True)
     local("controls","role-join","verify.py --check",root=True)
+    add("controls","continuation-panel",["py","research/commerce/continuation/rescore.py",
+                                        out/"continuation-current.jsonl.xz"])
     local("controls","rights-test")
     add("controls","service-current",["py","research/commerce/rights-test/score.py","--root",".",
         "--check","research/commerce/rights-test/first.json","--save",out/"service-current.xz"])

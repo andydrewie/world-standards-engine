@@ -34,6 +34,8 @@ These links start at the argument or the score. Follow the local references for 
 ### What could NVIDIA have known?
 
 * [Match the H20 and H200 disclosures to separate periods](nvidia/README.md)
+* [Reconcile the tax line and the change in reporting basis](after-tax/README.md)
+* [Challenge the intervention counts before expiry](referee/README.md)
 * [Look for a warning that actually named H20](precursor/README.md)
 * [Try to refute the claim of earlier foresight](option-falsification/README.md)
 * [Read the SEC correspondence on its public date](edgar-clock/README.md)
@@ -68,6 +70,8 @@ These links start at the argument or the score. Follow the local references for 
 * [Review the party behind a purchase and a remote service](principal-test/assessment.md)
 * [Test the limits of specific device and workload attributes](device-bounds/README.md)
 * [Read this correction to the archived reviewer descriptions first](record/interests.md)
+* [Does ending launch access end actual provision?](continuation/README.md)
+* [Inspect the original nine omissions and the separately scored repair](continuation-test/README.md)
 * [Distinguish an unused right from service to a third party](rights-test/README.md)
 
 ### What would additional evidence buy?

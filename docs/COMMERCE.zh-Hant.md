@@ -115,6 +115,7 @@ python -m wse.commerce balance "$d/orders.json" "$d/receipt.json" --brief zh
 | `wire minute-after --at 12:01` | 改在 `13:10` 再看。貸方何時才知道款項已匯出？ |
 | `roles minority` | 持有客戶 1% 股權的公司本身也要加工這批設備，應如何處理？再比較 `tier`、`below`。請查[完整角色](../research/commerce/role-join/README.zh-Hant.md)，訂單摘要可能缺人。 |
 | `service permitted`、`service idle-right` | 是否曾有其他客戶取得預留容量的權利但一直未使用？再看 `service interested`，確認誰提供佐證。[使用權和服務](../research/commerce/rights-test/zh-Hant.md)。 |
+| `continuation withdrawn`、`continuation continuing`、`continuation cleared` | 停用新啟動權限後，既有分配是否仍有效？已執行的執行個體能否再轉入？[檢查整段期間](../research/commerce/continuation/zh-Hant.md) |
 | `roles address` | 只查姓名或公司名稱，是否忽略實際加工地址？ |
 | `trace corrected` | 更正原始紀錄後，[保管鏈](../research/commerce/trace/README.zh-Hant.md)是否改變？ |
 | `notice hidden` | 當重要事件沒被登錄，雙方可能都忽略什麼？ |

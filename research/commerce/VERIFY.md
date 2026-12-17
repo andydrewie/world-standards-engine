@@ -64,6 +64,10 @@ python -m wse.commerce roles minority --brief en
 python -m wse.commerce principal beneficiary --brief en
 python -m wse.commerce service idle-right --brief en
 python -m wse.commerce service permitted --brief en
+for case in withdrawn continuing cleared attached; do
+  python -m wse.commerce continuation "$case" --brief en
+done
+python -B research/commerce/continuation/rescore.py
 python -m wse.commerce sequence gap --brief en
 python -m wse.commerce queue shared --brief en
 for c in ordinary stress advance cent delay; do
@@ -155,7 +159,7 @@ Keep the primary material separate from the synthetic cases. Acceptance on synth
 
 兩項負面測試必須保留。舊評分認為 W03、W06 可送審，新條件仍要求補證。另一項爭議是兩份檔案之間能否反向沿用更正。一般模式確認失敗可重現，`--strict` 會把這些差異列為不通過。沒有任何測試能授權出貨、付款或公開資料。
 
-## 6 · Read locally and check print quality
+## 7 · Read locally and check print quality
 
 The reader is an index of the underlying records. It contains no trusted approval service. Open `index.html` or `zh-Hant.html` in the unpacked library. On a phone, try `reading-en.html` or `reading-zh-Hant.html` in a browser. The two standalone files contain the assessment, paper, institutional study and acceptance notes. Source locators in these files identify material in the bundle. The full library lets you follow the links. The interactive `workbench-*.html` files have separate script and decompression requirements. Use the terminal or local application for new transactions.
 

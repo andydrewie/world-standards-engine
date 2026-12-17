@@ -361,3 +361,14 @@ pre,.jsonbox{word-break:break-word}
 .cell-day.echo{color:#733411;background:#f9e6d8}
 .service-exception{padding:.85rem;border-inline-start:.25rem solid #a34023;background:#fff3e9;color:#613018}
 .service-exception>p{margin:.35rem 0}
+
+.pool-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.05rem}
+.pool-witness,.pool-steps{min-width:0;overflow-wrap:anywhere}
+.pool-steps>div{display:flex;justify-content:space-between;gap:.6rem;padding:.6rem .25rem;border-bottom:1px solid #c9d6ce}
+.pool-steps dd{font-weight:700;text-align:right;min-width:4.25em}
+.pool-steps .context{background:#eff2ed;color:#415953;padding-inline:.65rem;margin-bottom:.45rem}
+.pool-steps .present dd{color:#913817}
+.pool-steps .unknown dd{color:#73531f}
+.pool-steps .absent dd{color:#076055}
+.pool-steps dt{max-width:70%}
+@media(max-width:790px){.pool-pair{grid-template-columns:100%}}

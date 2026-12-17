@@ -370,6 +370,21 @@ class Run:
             if choice=="interested":
                 expect(r["handoff"]=="seek-evidence" and len(r["topics"]["rights"]["checkInterestDays"])==8, "reviewer independence")
             expect(self.pg.locator(".cell-day").count()==16, "calendar coverage")
+        self.action('main [data-val="continuation"]')
+        for choice in ("withdrawn","continuing","attached","quiet","last","cleared","permission-only",
+                       "limited","delayed","objection","origin","missing","separate"):
+            self.action("#continuation",choice)
+            self.measure("continuation-"+choice)
+            self.save(0,"continuation-example",choice)
+            r=self.save(1,"continuation",choice)
+            expect(self.pg.locator(".pool-witness").count()==len(r["observations"]),"pool coverage")
+            expect(not any(r["permissions"].values()),"continuation grants authority")
+            if choice in ("limited","delayed"):
+                expect(len(r["observations"])==1,"invisible witness")
+            if choice in ("continuing","attached"):
+                expect(r["handoff"]=="hold-proposal","outside service survived")
+        self.action('[data-act="go"][data-val="service"]')
+        self.pg.wait_for_selector("#service")
         self.pick("fileType","review")
         self.tab("finance")
         self.measure("finance")
@@ -562,6 +577,19 @@ class Run:
         self.action("#service-form button")
         self.save(1,"service","gap")
         self.counts["checkedEdits"]+=2
+        self.action('main [data-val="continuation"]')
+        self.action("#continuation","cleared")
+        self.pg.locator("#continuation-edit summary").click()
+        editor=self.pg.locator("#continuationJson")
+        editor.fill('{"version":1,"version":1}')
+        self.pg.locator("#continuation-form button").click()
+        self.pg.wait_for_selector("#continuation-form [role=alert]")
+        expect(not self.pg.locator("#continuation-result").is_visible(),"stale capacity outcome")
+        editor.fill(json.dumps(command("continuation-example","attached")))
+        self.action("#continuation-form button")
+        changed=self.save(1,"continuation","attached")
+        expect(changed["handoff"]=="hold-proposal","editor lost outside observation")
+        self.counts["checkedEdits"]+=1
         self.pick("fileType","review")
         self.tab("finance")
         self.pg.locator("details:has(#linked-form) summary").click()

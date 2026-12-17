@@ -34,6 +34,8 @@
 ### 輝達在當時可能知道什麼？
 
 * [分開核對 H20、H200 揭露與會計期間](nvidia/zh-Hant.md)
+* [核對稅額調整與非公認會計原則口徑變動](after-tax/README.md)
+* [檢查期限內仍能採取行動的案件數](referee/README.md)
 * [尋找明確點名 H20 的預警](precursor/README.md)
 * [用薪酬決策等紀錄反駁預警優勢](option-falsification/README.md)
 * [按實際公開日讀美國證管會往來文件](edgar-clock/README.md)
@@ -68,6 +70,8 @@
 * [查核背後委託人與遠端使用情形](principal-test/assessment.md)
 * [檢驗設備和工作負載欄位的推論界限](device-bounds/zh-Hant.md)
 * [先讀封存試驗的覆核身分更正](record/interests.md)
+* [關閉新啟動權限後，既有分配是否結束？](continuation/zh-Hant.md)
+* [重現初次漏列的九項觀察與修正後的評分](continuation-test/README.md)
 * [分開查明閒置權利與實際對外服務](rights-test/zh-Hant.md)
 
 ### 多一份證據有什麼用？

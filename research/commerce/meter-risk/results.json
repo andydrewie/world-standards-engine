@@ -1,0 +1,2380 @@
+{
+  "baselineCountOnly": [
+    "E07"
+  ],
+  "boundaries": {
+    "allThreeRequireOverstatementCapBelow": "9/151",
+    "allThreeRequireScaleAbove": "151/160",
+    "byCase": {
+      "C": {
+        "E01": {
+          "requiredWh": 40000000,
+          "thresholdPercent": "101",
+          "upperWh": 40400000
+        },
+        "E02": {
+          "requiredWh": 40000000,
+          "thresholdPercent": "707/8",
+          "upperWh": 35350000
+        },
+        "E03": "unknown-feed",
+        "E04": {
+          "requiredWh": 40000000,
+          "thresholdPercent": "100",
+          "upperWh": 40000000
+        },
+        "E05": {
+          "requiredWh": 40000000,
+          "thresholdPercent": "1111/10",
+          "upperWh": 44440000
+        },
+        "E06": {
+          "requiredWh": 20000000,
+          "thresholdPercent": "101",
+          "upperWh": 20200000
+        },
+        "E07": {
+          "requiredWh": 40000000,
+          "thresholdPercent": "303/4",
+          "upperWh": 30300000
+        },
+        "E08": {
+          "requiredWh": 40000000,
+          "thresholdPercent": "110",
+          "upperWh": 44000000
+        },
+        "E09": "copied",
+        "E10": "wrong-period",
+        "E11": "withheld",
+        "E12": {
+          "requiredWh": 20000000,
+          "thresholdPercent": "101",
+          "upperWh": 20200000
+        },
+        "E13": "unknown-floor",
+        "E14": {
+          "requiredWh": 40000000,
+          "thresholdPercent": "157/2",
+          "upperWh": 31400000
+        },
+        "E15": {
+          "requiredWh": 40000000,
+          "thresholdPercent": "4001/40",
+          "upperWh": 40010000
+        },
+        "E16": "unknown-feed"
+      },
+      "D": {
+        "E01": {
+          "requiredWh": 40000000,
+          "thresholdPercent": "101",
+          "upperWh": 40400000
+        },
+        "E02": {
+          "requiredWh": 40000000,
+          "thresholdPercent": "707/8",
+          "upperWh": 35350000
+        },
+        "E03": {
+          "requiredWh": 40000000,
+          "thresholdPercent": "403/4",
+          "upperWh": 40300000
+        },
+        "E04": {
+          "requiredWh": 40000000,
+          "thresholdPercent": "100",
+          "upperWh": 40000000
+        },
+        "E05": {
+          "requiredWh": 40000000,
+          "thresholdPercent": "1647/20",
+          "upperWh": 32940000
+        },
+        "E06": {
+          "requiredWh": 20000000,
+          "thresholdPercent": "101",
+          "upperWh": 20200000
+        },
+        "E07": {
+          "requiredWh": 40000000,
+          "thresholdPercent": "303/4",
+          "upperWh": 30300000
+        },
+        "E08": {
+          "requiredWh": 40000000,
+          "thresholdPercent": "110",
+          "upperWh": 44000000
+        },
+        "E09": {
+          "requiredWh": 40000000,
+          "thresholdPercent": "707/8",
+          "upperWh": 35350000
+        },
+        "E10": "wrong-period",
+        "E11": "withheld",
+        "E12": {
+          "requiredWh": 20000000,
+          "thresholdPercent": "101",
+          "upperWh": 20200000
+        },
+        "E13": "unknown-floor",
+        "E14": {
+          "requiredWh": 40000000,
+          "thresholdPercent": "157/2",
+          "upperWh": 31400000
+        },
+        "E15": {
+          "requiredWh": 40000000,
+          "thresholdPercent": "4001/40",
+          "upperWh": 40010000
+        },
+        "E16": {
+          "requiredWh": 40000000,
+          "thresholdPercent": "755/8",
+          "upperWh": 37750000
+        }
+      }
+    },
+    "firstFalseAbove": "4001/4000"
+  },
+  "changedInformation": [
+    "E03",
+    "E05",
+    "E09",
+    "E16"
+  ],
+  "circularity": {
+    "assumedDevices": 650,
+    "challengeWithoutIndependentDeduction": false,
+    "deductionFromAssumedKWh": 11500,
+    "deductionFromClaimKWh": 4000,
+    "improperChallengeFromClaim": false,
+    "improperChallengeIfAccepted": true,
+    "observedGridKWh": 44000,
+    "site": "E05",
+    "worlds": [
+      {
+        "actualOtherKWh": 12000,
+        "claimTrue": false,
+        "devices": 640,
+        "warrantedFloorPossible": true
+      },
+      {
+        "actualOtherKWh": 4000,
+        "claimTrue": true,
+        "devices": 800,
+        "warrantedFloorPossible": false
+      }
+    ]
+  },
+  "fixedTruth": {
+    "100": {
+      "C": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 2,
+        "challenged": [
+          "E02",
+          "E07",
+          "E14"
+        ],
+        "correct": 3,
+        "energyOnly": [
+          "E02",
+          "E14"
+        ],
+        "false": [],
+        "laborUSD": 660,
+        "minutes": 330,
+        "missed": [
+          "E04",
+          "E05",
+          "E09",
+          "E11",
+          "E16"
+        ]
+      },
+      "D": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 5,
+        "challenged": [
+          "E02",
+          "E05",
+          "E07",
+          "E09",
+          "E14",
+          "E16"
+        ],
+        "correct": 6,
+        "energyOnly": [
+          "E02",
+          "E05",
+          "E09",
+          "E14",
+          "E16"
+        ],
+        "false": [],
+        "laborUSD": 1250,
+        "minutes": 625,
+        "missed": [
+          "E04",
+          "E11"
+        ]
+      },
+      "DminusC": {
+        "caseDays": 3,
+        "costWithDelayUSD": 740,
+        "extraFalse": [],
+        "laborUSD": 590,
+        "minimumWholeCentsEachForGainIfAllDistinct": 24667,
+        "netUSDByUsefulDecisionCountStartingAtZero": [
+          -740,
+          -490,
+          -240,
+          10
+        ],
+        "new": [
+          "E05",
+          "E09",
+          "E16"
+        ],
+        "requests": 16,
+        "surviveRecheck": [
+          "E05",
+          "E09",
+          "E16"
+        ]
+      },
+      "focused": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 4,
+        "challenged": [
+          "E02",
+          "E07",
+          "E09",
+          "E14",
+          "E16"
+        ],
+        "correct": 5,
+        "energyOnly": [
+          "E02",
+          "E09",
+          "E14",
+          "E16"
+        ],
+        "false": [],
+        "laborUSD": 900,
+        "minutes": 450,
+        "missed": [
+          "E04",
+          "E05",
+          "E11"
+        ]
+      },
+      "focusedMinusC": {
+        "caseDays": 2,
+        "costWithDelayUSD": 340,
+        "extraFalse": [],
+        "laborUSD": 240,
+        "minimumWholeCentsEachForGainIfAllDistinct": 17001,
+        "netUSDByUsefulDecisionCountStartingAtZero": [
+          -340,
+          -90,
+          160
+        ],
+        "new": [
+          "E09",
+          "E16"
+        ],
+        "requests": 3,
+        "surviveRecheck": [
+          "E09",
+          "E16"
+        ]
+      },
+      "scale": "1"
+    },
+    "100.025": {
+      "C": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 3,
+        "challenged": [
+          "E02",
+          "E04",
+          "E07",
+          "E14"
+        ],
+        "correct": 4,
+        "energyOnly": [
+          "E02",
+          "E04",
+          "E14"
+        ],
+        "false": [],
+        "laborUSD": 750,
+        "minutes": 375,
+        "missed": [
+          "E05",
+          "E09",
+          "E11",
+          "E16"
+        ]
+      },
+      "D": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 6,
+        "challenged": [
+          "E02",
+          "E04",
+          "E05",
+          "E07",
+          "E09",
+          "E14",
+          "E16"
+        ],
+        "correct": 7,
+        "energyOnly": [
+          "E02",
+          "E04",
+          "E05",
+          "E09",
+          "E14",
+          "E16"
+        ],
+        "false": [],
+        "laborUSD": 1340,
+        "minutes": 670,
+        "missed": [
+          "E11"
+        ]
+      },
+      "DminusC": {
+        "caseDays": 3,
+        "costWithDelayUSD": 740,
+        "extraFalse": [],
+        "laborUSD": 590,
+        "minimumWholeCentsEachForGainIfAllDistinct": 24667,
+        "netUSDByUsefulDecisionCountStartingAtZero": [
+          -740,
+          -490,
+          -240,
+          10
+        ],
+        "new": [
+          "E05",
+          "E09",
+          "E16"
+        ],
+        "requests": 16,
+        "surviveRecheck": [
+          "E05",
+          "E09",
+          "E16"
+        ]
+      },
+      "focused": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 5,
+        "challenged": [
+          "E02",
+          "E04",
+          "E07",
+          "E09",
+          "E14",
+          "E16"
+        ],
+        "correct": 6,
+        "energyOnly": [
+          "E02",
+          "E04",
+          "E09",
+          "E14",
+          "E16"
+        ],
+        "false": [],
+        "laborUSD": 990,
+        "minutes": 495,
+        "missed": [
+          "E05",
+          "E11"
+        ]
+      },
+      "focusedMinusC": {
+        "caseDays": 2,
+        "costWithDelayUSD": 340,
+        "extraFalse": [],
+        "laborUSD": 240,
+        "minimumWholeCentsEachForGainIfAllDistinct": 17001,
+        "netUSDByUsefulDecisionCountStartingAtZero": [
+          -340,
+          -90,
+          160
+        ],
+        "new": [
+          "E09",
+          "E16"
+        ],
+        "requests": 3,
+        "surviveRecheck": [
+          "E09",
+          "E16"
+        ]
+      },
+      "scale": "4001/4000"
+    },
+    "100.026": {
+      "C": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 4,
+        "challenged": [
+          "E02",
+          "E04",
+          "E07",
+          "E14",
+          "E15"
+        ],
+        "correct": 4,
+        "energyOnly": [
+          "E02",
+          "E04",
+          "E14",
+          "E15"
+        ],
+        "false": [
+          "E15"
+        ],
+        "laborUSD": 840,
+        "minutes": 420,
+        "missed": [
+          "E05",
+          "E09",
+          "E11",
+          "E16"
+        ]
+      },
+      "D": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 7,
+        "challenged": [
+          "E02",
+          "E04",
+          "E05",
+          "E07",
+          "E09",
+          "E14",
+          "E15",
+          "E16"
+        ],
+        "correct": 7,
+        "energyOnly": [
+          "E02",
+          "E04",
+          "E05",
+          "E09",
+          "E14",
+          "E15",
+          "E16"
+        ],
+        "false": [
+          "E15"
+        ],
+        "laborUSD": 1430,
+        "minutes": 715,
+        "missed": [
+          "E11"
+        ]
+      },
+      "DminusC": {
+        "caseDays": 3,
+        "costWithDelayUSD": 740,
+        "extraFalse": [],
+        "laborUSD": 590,
+        "minimumWholeCentsEachForGainIfAllDistinct": 24667,
+        "netUSDByUsefulDecisionCountStartingAtZero": [
+          -740,
+          -490,
+          -240,
+          10
+        ],
+        "new": [
+          "E05",
+          "E09",
+          "E16"
+        ],
+        "requests": 16,
+        "surviveRecheck": [
+          "E05",
+          "E09",
+          "E16"
+        ]
+      },
+      "focused": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 6,
+        "challenged": [
+          "E02",
+          "E04",
+          "E07",
+          "E09",
+          "E14",
+          "E15",
+          "E16"
+        ],
+        "correct": 6,
+        "energyOnly": [
+          "E02",
+          "E04",
+          "E09",
+          "E14",
+          "E15",
+          "E16"
+        ],
+        "false": [
+          "E15"
+        ],
+        "laborUSD": 1080,
+        "minutes": 540,
+        "missed": [
+          "E05",
+          "E11"
+        ]
+      },
+      "focusedMinusC": {
+        "caseDays": 2,
+        "costWithDelayUSD": 340,
+        "extraFalse": [],
+        "laborUSD": 240,
+        "minimumWholeCentsEachForGainIfAllDistinct": 17001,
+        "netUSDByUsefulDecisionCountStartingAtZero": [
+          -340,
+          -90,
+          160
+        ],
+        "new": [
+          "E09",
+          "E16"
+        ],
+        "requests": 3,
+        "surviveRecheck": [
+          "E09",
+          "E16"
+        ]
+      },
+      "scale": "50013/50000"
+    },
+    "100.75": {
+      "C": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 4,
+        "challenged": [
+          "E02",
+          "E04",
+          "E07",
+          "E14",
+          "E15"
+        ],
+        "correct": 4,
+        "energyOnly": [
+          "E02",
+          "E04",
+          "E14",
+          "E15"
+        ],
+        "false": [
+          "E15"
+        ],
+        "laborUSD": 840,
+        "minutes": 420,
+        "missed": [
+          "E05",
+          "E09",
+          "E11",
+          "E16"
+        ]
+      },
+      "D": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 7,
+        "challenged": [
+          "E02",
+          "E04",
+          "E05",
+          "E07",
+          "E09",
+          "E14",
+          "E15",
+          "E16"
+        ],
+        "correct": 7,
+        "energyOnly": [
+          "E02",
+          "E04",
+          "E05",
+          "E09",
+          "E14",
+          "E15",
+          "E16"
+        ],
+        "false": [
+          "E15"
+        ],
+        "laborUSD": 1430,
+        "minutes": 715,
+        "missed": [
+          "E11"
+        ]
+      },
+      "DminusC": {
+        "caseDays": 3,
+        "costWithDelayUSD": 740,
+        "extraFalse": [],
+        "laborUSD": 590,
+        "minimumWholeCentsEachForGainIfAllDistinct": 24667,
+        "netUSDByUsefulDecisionCountStartingAtZero": [
+          -740,
+          -490,
+          -240,
+          10
+        ],
+        "new": [
+          "E05",
+          "E09",
+          "E16"
+        ],
+        "requests": 16,
+        "surviveRecheck": [
+          "E05",
+          "E09",
+          "E16"
+        ]
+      },
+      "focused": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 6,
+        "challenged": [
+          "E02",
+          "E04",
+          "E07",
+          "E09",
+          "E14",
+          "E15",
+          "E16"
+        ],
+        "correct": 6,
+        "energyOnly": [
+          "E02",
+          "E04",
+          "E09",
+          "E14",
+          "E15",
+          "E16"
+        ],
+        "false": [
+          "E15"
+        ],
+        "laborUSD": 1080,
+        "minutes": 540,
+        "missed": [
+          "E05",
+          "E11"
+        ]
+      },
+      "focusedMinusC": {
+        "caseDays": 2,
+        "costWithDelayUSD": 340,
+        "extraFalse": [],
+        "laborUSD": 240,
+        "minimumWholeCentsEachForGainIfAllDistinct": 17001,
+        "netUSDByUsefulDecisionCountStartingAtZero": [
+          -340,
+          -90,
+          160
+        ],
+        "new": [
+          "E09",
+          "E16"
+        ],
+        "requests": 3,
+        "surviveRecheck": [
+          "E09",
+          "E16"
+        ]
+      },
+      "scale": "403/400"
+    },
+    "101": {
+      "C": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 4,
+        "challenged": [
+          "E02",
+          "E04",
+          "E07",
+          "E14",
+          "E15"
+        ],
+        "correct": 4,
+        "energyOnly": [
+          "E02",
+          "E04",
+          "E14",
+          "E15"
+        ],
+        "false": [
+          "E15"
+        ],
+        "laborUSD": 840,
+        "minutes": 420,
+        "missed": [
+          "E05",
+          "E09",
+          "E11",
+          "E16"
+        ]
+      },
+      "D": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 8,
+        "challenged": [
+          "E02",
+          "E03",
+          "E04",
+          "E05",
+          "E07",
+          "E09",
+          "E14",
+          "E15",
+          "E16"
+        ],
+        "correct": 7,
+        "energyOnly": [
+          "E02",
+          "E03",
+          "E04",
+          "E05",
+          "E09",
+          "E14",
+          "E15",
+          "E16"
+        ],
+        "false": [
+          "E03",
+          "E15"
+        ],
+        "laborUSD": 1520,
+        "minutes": 760,
+        "missed": [
+          "E11"
+        ]
+      },
+      "DminusC": {
+        "caseDays": 4,
+        "costWithDelayUSD": 880,
+        "extraFalse": [
+          "E03"
+        ],
+        "laborUSD": 680,
+        "minimumWholeCentsEachForGainIfAllDistinct": 29334,
+        "netUSDByUsefulDecisionCountStartingAtZero": [
+          -880,
+          -630,
+          -380,
+          -130
+        ],
+        "new": [
+          "E03",
+          "E05",
+          "E09",
+          "E16"
+        ],
+        "requests": 16,
+        "surviveRecheck": [
+          "E05",
+          "E09",
+          "E16"
+        ]
+      },
+      "focused": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 7,
+        "challenged": [
+          "E02",
+          "E03",
+          "E04",
+          "E07",
+          "E09",
+          "E14",
+          "E15",
+          "E16"
+        ],
+        "correct": 6,
+        "energyOnly": [
+          "E02",
+          "E03",
+          "E04",
+          "E09",
+          "E14",
+          "E15",
+          "E16"
+        ],
+        "false": [
+          "E03",
+          "E15"
+        ],
+        "laborUSD": 1170,
+        "minutes": 585,
+        "missed": [
+          "E05",
+          "E11"
+        ]
+      },
+      "focusedMinusC": {
+        "caseDays": 3,
+        "costWithDelayUSD": 480,
+        "extraFalse": [
+          "E03"
+        ],
+        "laborUSD": 330,
+        "minimumWholeCentsEachForGainIfAllDistinct": 24001,
+        "netUSDByUsefulDecisionCountStartingAtZero": [
+          -480,
+          -230,
+          20
+        ],
+        "new": [
+          "E03",
+          "E09",
+          "E16"
+        ],
+        "requests": 3,
+        "surviveRecheck": [
+          "E09",
+          "E16"
+        ]
+      },
+      "scale": "101/100"
+    },
+    "105": {
+      "C": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 7,
+        "challenged": [
+          "E01",
+          "E02",
+          "E04",
+          "E06",
+          "E07",
+          "E12",
+          "E14",
+          "E15"
+        ],
+        "correct": 4,
+        "energyOnly": [
+          "E01",
+          "E02",
+          "E04",
+          "E06",
+          "E12",
+          "E14",
+          "E15"
+        ],
+        "false": [
+          "E01",
+          "E06",
+          "E12",
+          "E15"
+        ],
+        "laborUSD": 1110,
+        "minutes": 555,
+        "missed": [
+          "E05",
+          "E09",
+          "E11",
+          "E16"
+        ]
+      },
+      "D": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 11,
+        "challenged": [
+          "E01",
+          "E02",
+          "E03",
+          "E04",
+          "E05",
+          "E06",
+          "E07",
+          "E09",
+          "E12",
+          "E14",
+          "E15",
+          "E16"
+        ],
+        "correct": 7,
+        "energyOnly": [
+          "E01",
+          "E02",
+          "E03",
+          "E04",
+          "E05",
+          "E06",
+          "E09",
+          "E12",
+          "E14",
+          "E15",
+          "E16"
+        ],
+        "false": [
+          "E01",
+          "E03",
+          "E06",
+          "E12",
+          "E15"
+        ],
+        "laborUSD": 1790,
+        "minutes": 895,
+        "missed": [
+          "E11"
+        ]
+      },
+      "DminusC": {
+        "caseDays": 4,
+        "costWithDelayUSD": 880,
+        "extraFalse": [
+          "E03"
+        ],
+        "laborUSD": 680,
+        "minimumWholeCentsEachForGainIfAllDistinct": 29334,
+        "netUSDByUsefulDecisionCountStartingAtZero": [
+          -880,
+          -630,
+          -380,
+          -130
+        ],
+        "new": [
+          "E03",
+          "E05",
+          "E09",
+          "E16"
+        ],
+        "requests": 16,
+        "surviveRecheck": [
+          "E05",
+          "E09",
+          "E16"
+        ]
+      },
+      "focused": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 10,
+        "challenged": [
+          "E01",
+          "E02",
+          "E03",
+          "E04",
+          "E06",
+          "E07",
+          "E09",
+          "E12",
+          "E14",
+          "E15",
+          "E16"
+        ],
+        "correct": 6,
+        "energyOnly": [
+          "E01",
+          "E02",
+          "E03",
+          "E04",
+          "E06",
+          "E09",
+          "E12",
+          "E14",
+          "E15",
+          "E16"
+        ],
+        "false": [
+          "E01",
+          "E03",
+          "E06",
+          "E12",
+          "E15"
+        ],
+        "laborUSD": 1440,
+        "minutes": 720,
+        "missed": [
+          "E05",
+          "E11"
+        ]
+      },
+      "focusedMinusC": {
+        "caseDays": 3,
+        "costWithDelayUSD": 480,
+        "extraFalse": [
+          "E03"
+        ],
+        "laborUSD": 330,
+        "minimumWholeCentsEachForGainIfAllDistinct": 24001,
+        "netUSDByUsefulDecisionCountStartingAtZero": [
+          -480,
+          -230,
+          20
+        ],
+        "new": [
+          "E03",
+          "E09",
+          "E16"
+        ],
+        "requests": 3,
+        "surviveRecheck": [
+          "E09",
+          "E16"
+        ]
+      },
+      "scale": "21/20"
+    },
+    "110": {
+      "C": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 7,
+        "challenged": [
+          "E01",
+          "E02",
+          "E04",
+          "E06",
+          "E07",
+          "E12",
+          "E14",
+          "E15"
+        ],
+        "correct": 4,
+        "energyOnly": [
+          "E01",
+          "E02",
+          "E04",
+          "E06",
+          "E12",
+          "E14",
+          "E15"
+        ],
+        "false": [
+          "E01",
+          "E06",
+          "E12",
+          "E15"
+        ],
+        "laborUSD": 1110,
+        "minutes": 555,
+        "missed": [
+          "E05",
+          "E09",
+          "E11",
+          "E16"
+        ]
+      },
+      "D": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 11,
+        "challenged": [
+          "E01",
+          "E02",
+          "E03",
+          "E04",
+          "E05",
+          "E06",
+          "E07",
+          "E09",
+          "E12",
+          "E14",
+          "E15",
+          "E16"
+        ],
+        "correct": 7,
+        "energyOnly": [
+          "E01",
+          "E02",
+          "E03",
+          "E04",
+          "E05",
+          "E06",
+          "E09",
+          "E12",
+          "E14",
+          "E15",
+          "E16"
+        ],
+        "false": [
+          "E01",
+          "E03",
+          "E06",
+          "E12",
+          "E15"
+        ],
+        "laborUSD": 1790,
+        "minutes": 895,
+        "missed": [
+          "E11"
+        ]
+      },
+      "DminusC": {
+        "caseDays": 4,
+        "costWithDelayUSD": 880,
+        "extraFalse": [
+          "E03"
+        ],
+        "laborUSD": 680,
+        "minimumWholeCentsEachForGainIfAllDistinct": 29334,
+        "netUSDByUsefulDecisionCountStartingAtZero": [
+          -880,
+          -630,
+          -380,
+          -130
+        ],
+        "new": [
+          "E03",
+          "E05",
+          "E09",
+          "E16"
+        ],
+        "requests": 16,
+        "surviveRecheck": [
+          "E05",
+          "E09",
+          "E16"
+        ]
+      },
+      "focused": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 10,
+        "challenged": [
+          "E01",
+          "E02",
+          "E03",
+          "E04",
+          "E06",
+          "E07",
+          "E09",
+          "E12",
+          "E14",
+          "E15",
+          "E16"
+        ],
+        "correct": 6,
+        "energyOnly": [
+          "E01",
+          "E02",
+          "E03",
+          "E04",
+          "E06",
+          "E09",
+          "E12",
+          "E14",
+          "E15",
+          "E16"
+        ],
+        "false": [
+          "E01",
+          "E03",
+          "E06",
+          "E12",
+          "E15"
+        ],
+        "laborUSD": 1440,
+        "minutes": 720,
+        "missed": [
+          "E05",
+          "E11"
+        ]
+      },
+      "focusedMinusC": {
+        "caseDays": 3,
+        "costWithDelayUSD": 480,
+        "extraFalse": [
+          "E03"
+        ],
+        "laborUSD": 330,
+        "minimumWholeCentsEachForGainIfAllDistinct": 24001,
+        "netUSDByUsefulDecisionCountStartingAtZero": [
+          -480,
+          -230,
+          20
+        ],
+        "new": [
+          "E03",
+          "E09",
+          "E16"
+        ],
+        "requests": 3,
+        "surviveRecheck": [
+          "E09",
+          "E16"
+        ]
+      },
+      "scale": "11/10"
+    },
+    "80": {
+      "C": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 1,
+        "challenged": [
+          "E07",
+          "E14"
+        ],
+        "correct": 2,
+        "energyOnly": [
+          "E14"
+        ],
+        "false": [],
+        "laborUSD": 570,
+        "minutes": 285,
+        "missed": [
+          "E02",
+          "E04",
+          "E05",
+          "E09",
+          "E11",
+          "E16"
+        ]
+      },
+      "D": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 1,
+        "challenged": [
+          "E07",
+          "E14"
+        ],
+        "correct": 2,
+        "energyOnly": [
+          "E14"
+        ],
+        "false": [],
+        "laborUSD": 890,
+        "minutes": 445,
+        "missed": [
+          "E02",
+          "E04",
+          "E05",
+          "E09",
+          "E11",
+          "E16"
+        ]
+      },
+      "DminusC": {
+        "caseDays": 0,
+        "costWithDelayUSD": 320,
+        "extraFalse": [],
+        "laborUSD": 320,
+        "minimumWholeCentsEachForGainIfAllDistinct": null,
+        "netUSDByUsefulDecisionCountStartingAtZero": [
+          -320
+        ],
+        "new": [],
+        "requests": 16,
+        "surviveRecheck": []
+      },
+      "focused": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 1,
+        "challenged": [
+          "E07",
+          "E14"
+        ],
+        "correct": 2,
+        "energyOnly": [
+          "E14"
+        ],
+        "false": [],
+        "laborUSD": 630,
+        "minutes": 315,
+        "missed": [
+          "E02",
+          "E04",
+          "E05",
+          "E09",
+          "E11",
+          "E16"
+        ]
+      },
+      "focusedMinusC": {
+        "caseDays": 0,
+        "costWithDelayUSD": 60,
+        "extraFalse": [],
+        "laborUSD": 60,
+        "minimumWholeCentsEachForGainIfAllDistinct": null,
+        "netUSDByUsefulDecisionCountStartingAtZero": [
+          -60
+        ],
+        "new": [],
+        "requests": 3,
+        "surviveRecheck": []
+      },
+      "scale": "4/5"
+    },
+    "90": {
+      "C": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 2,
+        "challenged": [
+          "E02",
+          "E07",
+          "E14"
+        ],
+        "correct": 3,
+        "energyOnly": [
+          "E02",
+          "E14"
+        ],
+        "false": [],
+        "laborUSD": 660,
+        "minutes": 330,
+        "missed": [
+          "E04",
+          "E05",
+          "E09",
+          "E11",
+          "E16"
+        ]
+      },
+      "D": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 4,
+        "challenged": [
+          "E02",
+          "E05",
+          "E07",
+          "E09",
+          "E14"
+        ],
+        "correct": 5,
+        "energyOnly": [
+          "E02",
+          "E05",
+          "E09",
+          "E14"
+        ],
+        "false": [],
+        "laborUSD": 1160,
+        "minutes": 580,
+        "missed": [
+          "E04",
+          "E11",
+          "E16"
+        ]
+      },
+      "DminusC": {
+        "caseDays": 2,
+        "costWithDelayUSD": 600,
+        "extraFalse": [],
+        "laborUSD": 500,
+        "minimumWholeCentsEachForGainIfAllDistinct": 30001,
+        "netUSDByUsefulDecisionCountStartingAtZero": [
+          -600,
+          -350,
+          -100
+        ],
+        "new": [
+          "E05",
+          "E09"
+        ],
+        "requests": 16,
+        "surviveRecheck": [
+          "E05",
+          "E09"
+        ]
+      },
+      "focused": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 3,
+        "challenged": [
+          "E02",
+          "E07",
+          "E09",
+          "E14"
+        ],
+        "correct": 4,
+        "energyOnly": [
+          "E02",
+          "E09",
+          "E14"
+        ],
+        "false": [],
+        "laborUSD": 810,
+        "minutes": 405,
+        "missed": [
+          "E04",
+          "E05",
+          "E11",
+          "E16"
+        ]
+      },
+      "focusedMinusC": {
+        "caseDays": 1,
+        "costWithDelayUSD": 200,
+        "extraFalse": [],
+        "laborUSD": 150,
+        "minimumWholeCentsEachForGainIfAllDistinct": 20001,
+        "netUSDByUsefulDecisionCountStartingAtZero": [
+          -200,
+          50
+        ],
+        "new": [
+          "E09"
+        ],
+        "requests": 3,
+        "surviveRecheck": [
+          "E09"
+        ]
+      },
+      "scale": "9/10"
+    },
+    "95": {
+      "C": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 2,
+        "challenged": [
+          "E02",
+          "E07",
+          "E14"
+        ],
+        "correct": 3,
+        "energyOnly": [
+          "E02",
+          "E14"
+        ],
+        "false": [],
+        "laborUSD": 660,
+        "minutes": 330,
+        "missed": [
+          "E04",
+          "E05",
+          "E09",
+          "E11",
+          "E16"
+        ]
+      },
+      "D": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 5,
+        "challenged": [
+          "E02",
+          "E05",
+          "E07",
+          "E09",
+          "E14",
+          "E16"
+        ],
+        "correct": 6,
+        "energyOnly": [
+          "E02",
+          "E05",
+          "E09",
+          "E14",
+          "E16"
+        ],
+        "false": [],
+        "laborUSD": 1250,
+        "minutes": 625,
+        "missed": [
+          "E04",
+          "E11"
+        ]
+      },
+      "DminusC": {
+        "caseDays": 3,
+        "costWithDelayUSD": 740,
+        "extraFalse": [],
+        "laborUSD": 590,
+        "minimumWholeCentsEachForGainIfAllDistinct": 24667,
+        "netUSDByUsefulDecisionCountStartingAtZero": [
+          -740,
+          -490,
+          -240,
+          10
+        ],
+        "new": [
+          "E05",
+          "E09",
+          "E16"
+        ],
+        "requests": 16,
+        "surviveRecheck": [
+          "E05",
+          "E09",
+          "E16"
+        ]
+      },
+      "focused": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 4,
+        "challenged": [
+          "E02",
+          "E07",
+          "E09",
+          "E14",
+          "E16"
+        ],
+        "correct": 5,
+        "energyOnly": [
+          "E02",
+          "E09",
+          "E14",
+          "E16"
+        ],
+        "false": [],
+        "laborUSD": 900,
+        "minutes": 450,
+        "missed": [
+          "E04",
+          "E05",
+          "E11"
+        ]
+      },
+      "focusedMinusC": {
+        "caseDays": 2,
+        "costWithDelayUSD": 340,
+        "extraFalse": [],
+        "laborUSD": 240,
+        "minimumWholeCentsEachForGainIfAllDistinct": 17001,
+        "netUSDByUsefulDecisionCountStartingAtZero": [
+          -340,
+          -90,
+          160
+        ],
+        "new": [
+          "E09",
+          "E16"
+        ],
+        "requests": 3,
+        "surviveRecheck": [
+          "E09",
+          "E16"
+        ]
+      },
+      "scale": "19/20"
+    }
+  },
+  "focusedRequests": [
+    "E03",
+    "E09",
+    "E16"
+  ],
+  "illustrationsUSD": {
+    "caseDay": 50,
+    "oneUsefulAction": 250
+  },
+  "inputsSHA256": {
+    "parameters.json": "b9a5e839024a7542ccbd6f0c9bcd147bed5231ffe21bb6ff2c8e9147c8fad2d3",
+    "results.json": "4b15a787a9b2b341818ed7f38138d1f176ba68ae06a24457bd0bef33752140f9",
+    "sites.csv": "0e7e404e4a0587a51fffe055d4c6a3ab23eacaf1b519ea5f38293c8d35256686",
+    "study.py": "bd0aed7ec54c6b9da6742ecc22395b7f35bd328dc9a83f5418c2cb18f8dd6a62"
+  },
+  "labor": {
+    "delay_days_if_new_exception": 1,
+    "extra_review_minutes": 45,
+    "minutes_per_site_C": 15,
+    "minutes_per_site_D": 25,
+    "usd_per_hour": 120
+  },
+  "partialAccess": {
+    "100": [
+      {
+        "bestCaseNetUSD": -320,
+        "costUSD": 320,
+        "new": [],
+        "received": [],
+        "validated": []
+      },
+      {
+        "bestCaseNetUSD": -320,
+        "costUSD": 320,
+        "new": [],
+        "received": [
+          "E03"
+        ],
+        "validated": []
+      },
+      {
+        "bestCaseNetUSD": -210,
+        "costUSD": 460,
+        "new": [
+          "E05"
+        ],
+        "received": [
+          "E05"
+        ],
+        "validated": [
+          "E05"
+        ]
+      },
+      {
+        "bestCaseNetUSD": -210,
+        "costUSD": 460,
+        "new": [
+          "E09"
+        ],
+        "received": [
+          "E09"
+        ],
+        "validated": [
+          "E09"
+        ]
+      },
+      {
+        "bestCaseNetUSD": -210,
+        "costUSD": 460,
+        "new": [
+          "E16"
+        ],
+        "received": [
+          "E16"
+        ],
+        "validated": [
+          "E16"
+        ]
+      },
+      {
+        "bestCaseNetUSD": -210,
+        "costUSD": 460,
+        "new": [
+          "E05"
+        ],
+        "received": [
+          "E03",
+          "E05"
+        ],
+        "validated": [
+          "E05"
+        ]
+      },
+      {
+        "bestCaseNetUSD": -210,
+        "costUSD": 460,
+        "new": [
+          "E09"
+        ],
+        "received": [
+          "E03",
+          "E09"
+        ],
+        "validated": [
+          "E09"
+        ]
+      },
+      {
+        "bestCaseNetUSD": -210,
+        "costUSD": 460,
+        "new": [
+          "E16"
+        ],
+        "received": [
+          "E03",
+          "E16"
+        ],
+        "validated": [
+          "E16"
+        ]
+      },
+      {
+        "bestCaseNetUSD": -100,
+        "costUSD": 600,
+        "new": [
+          "E05",
+          "E09"
+        ],
+        "received": [
+          "E05",
+          "E09"
+        ],
+        "validated": [
+          "E05",
+          "E09"
+        ]
+      },
+      {
+        "bestCaseNetUSD": -100,
+        "costUSD": 600,
+        "new": [
+          "E05",
+          "E16"
+        ],
+        "received": [
+          "E05",
+          "E16"
+        ],
+        "validated": [
+          "E05",
+          "E16"
+        ]
+      },
+      {
+        "bestCaseNetUSD": -100,
+        "costUSD": 600,
+        "new": [
+          "E09",
+          "E16"
+        ],
+        "received": [
+          "E09",
+          "E16"
+        ],
+        "validated": [
+          "E09",
+          "E16"
+        ]
+      },
+      {
+        "bestCaseNetUSD": -100,
+        "costUSD": 600,
+        "new": [
+          "E05",
+          "E09"
+        ],
+        "received": [
+          "E03",
+          "E05",
+          "E09"
+        ],
+        "validated": [
+          "E05",
+          "E09"
+        ]
+      },
+      {
+        "bestCaseNetUSD": -100,
+        "costUSD": 600,
+        "new": [
+          "E05",
+          "E16"
+        ],
+        "received": [
+          "E03",
+          "E05",
+          "E16"
+        ],
+        "validated": [
+          "E05",
+          "E16"
+        ]
+      },
+      {
+        "bestCaseNetUSD": -100,
+        "costUSD": 600,
+        "new": [
+          "E09",
+          "E16"
+        ],
+        "received": [
+          "E03",
+          "E09",
+          "E16"
+        ],
+        "validated": [
+          "E09",
+          "E16"
+        ]
+      },
+      {
+        "bestCaseNetUSD": 10,
+        "costUSD": 740,
+        "new": [
+          "E05",
+          "E09",
+          "E16"
+        ],
+        "received": [
+          "E05",
+          "E09",
+          "E16"
+        ],
+        "validated": [
+          "E05",
+          "E09",
+          "E16"
+        ]
+      },
+      {
+        "bestCaseNetUSD": 10,
+        "costUSD": 740,
+        "new": [
+          "E05",
+          "E09",
+          "E16"
+        ],
+        "received": [
+          "E03",
+          "E05",
+          "E09",
+          "E16"
+        ],
+        "validated": [
+          "E05",
+          "E09",
+          "E16"
+        ]
+      }
+    ],
+    "101": [
+      {
+        "bestCaseNetUSD": -320,
+        "costUSD": 320,
+        "new": [],
+        "received": [],
+        "validated": []
+      },
+      {
+        "bestCaseNetUSD": -460,
+        "costUSD": 460,
+        "new": [
+          "E03"
+        ],
+        "received": [
+          "E03"
+        ],
+        "validated": []
+      },
+      {
+        "bestCaseNetUSD": -210,
+        "costUSD": 460,
+        "new": [
+          "E05"
+        ],
+        "received": [
+          "E05"
+        ],
+        "validated": [
+          "E05"
+        ]
+      },
+      {
+        "bestCaseNetUSD": -210,
+        "costUSD": 460,
+        "new": [
+          "E09"
+        ],
+        "received": [
+          "E09"
+        ],
+        "validated": [
+          "E09"
+        ]
+      },
+      {
+        "bestCaseNetUSD": -210,
+        "costUSD": 460,
+        "new": [
+          "E16"
+        ],
+        "received": [
+          "E16"
+        ],
+        "validated": [
+          "E16"
+        ]
+      },
+      {
+        "bestCaseNetUSD": -350,
+        "costUSD": 600,
+        "new": [
+          "E03",
+          "E05"
+        ],
+        "received": [
+          "E03",
+          "E05"
+        ],
+        "validated": [
+          "E05"
+        ]
+      },
+      {
+        "bestCaseNetUSD": -350,
+        "costUSD": 600,
+        "new": [
+          "E03",
+          "E09"
+        ],
+        "received": [
+          "E03",
+          "E09"
+        ],
+        "validated": [
+          "E09"
+        ]
+      },
+      {
+        "bestCaseNetUSD": -350,
+        "costUSD": 600,
+        "new": [
+          "E03",
+          "E16"
+        ],
+        "received": [
+          "E03",
+          "E16"
+        ],
+        "validated": [
+          "E16"
+        ]
+      },
+      {
+        "bestCaseNetUSD": -100,
+        "costUSD": 600,
+        "new": [
+          "E05",
+          "E09"
+        ],
+        "received": [
+          "E05",
+          "E09"
+        ],
+        "validated": [
+          "E05",
+          "E09"
+        ]
+      },
+      {
+        "bestCaseNetUSD": -100,
+        "costUSD": 600,
+        "new": [
+          "E05",
+          "E16"
+        ],
+        "received": [
+          "E05",
+          "E16"
+        ],
+        "validated": [
+          "E05",
+          "E16"
+        ]
+      },
+      {
+        "bestCaseNetUSD": -100,
+        "costUSD": 600,
+        "new": [
+          "E09",
+          "E16"
+        ],
+        "received": [
+          "E09",
+          "E16"
+        ],
+        "validated": [
+          "E09",
+          "E16"
+        ]
+      },
+      {
+        "bestCaseNetUSD": -240,
+        "costUSD": 740,
+        "new": [
+          "E03",
+          "E05",
+          "E09"
+        ],
+        "received": [
+          "E03",
+          "E05",
+          "E09"
+        ],
+        "validated": [
+          "E05",
+          "E09"
+        ]
+      },
+      {
+        "bestCaseNetUSD": -240,
+        "costUSD": 740,
+        "new": [
+          "E03",
+          "E05",
+          "E16"
+        ],
+        "received": [
+          "E03",
+          "E05",
+          "E16"
+        ],
+        "validated": [
+          "E05",
+          "E16"
+        ]
+      },
+      {
+        "bestCaseNetUSD": -240,
+        "costUSD": 740,
+        "new": [
+          "E03",
+          "E09",
+          "E16"
+        ],
+        "received": [
+          "E03",
+          "E09",
+          "E16"
+        ],
+        "validated": [
+          "E09",
+          "E16"
+        ]
+      },
+      {
+        "bestCaseNetUSD": 10,
+        "costUSD": 740,
+        "new": [
+          "E05",
+          "E09",
+          "E16"
+        ],
+        "received": [
+          "E05",
+          "E09",
+          "E16"
+        ],
+        "validated": [
+          "E05",
+          "E09",
+          "E16"
+        ]
+      },
+      {
+        "bestCaseNetUSD": -130,
+        "costUSD": 880,
+        "new": [
+          "E03",
+          "E05",
+          "E09",
+          "E16"
+        ],
+        "received": [
+          "E03",
+          "E05",
+          "E09",
+          "E16"
+        ],
+        "validated": [
+          "E05",
+          "E09",
+          "E16"
+        ]
+      }
+    ]
+  },
+  "safeFloorByMaximumOverstatementPct": {
+    "5": {
+      "C": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 2,
+        "challenged": [
+          "E02",
+          "E07",
+          "E14"
+        ],
+        "correct": 3,
+        "energyOnly": [
+          "E02",
+          "E14"
+        ],
+        "false": [],
+        "laborUSD": 660,
+        "minutes": 330,
+        "missed": [
+          "E04",
+          "E05",
+          "E09",
+          "E11",
+          "E16"
+        ]
+      },
+      "D": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 5,
+        "challenged": [
+          "E02",
+          "E05",
+          "E07",
+          "E09",
+          "E14",
+          "E16"
+        ],
+        "correct": 6,
+        "energyOnly": [
+          "E02",
+          "E05",
+          "E09",
+          "E14",
+          "E16"
+        ],
+        "false": [],
+        "laborUSD": 1250,
+        "minutes": 625,
+        "missed": [
+          "E04",
+          "E11"
+        ]
+      },
+      "DminusC": {
+        "caseDays": 3,
+        "costWithDelayUSD": 740,
+        "extraFalse": [],
+        "laborUSD": 590,
+        "minimumWholeCentsEachForGainIfAllDistinct": 24667,
+        "netUSDByUsefulDecisionCountStartingAtZero": [
+          -740,
+          -490,
+          -240,
+          10
+        ],
+        "new": [
+          "E05",
+          "E09",
+          "E16"
+        ],
+        "requests": 16,
+        "surviveRecheck": [
+          "E05",
+          "E09",
+          "E16"
+        ]
+      },
+      "focused": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 4,
+        "challenged": [
+          "E02",
+          "E07",
+          "E09",
+          "E14",
+          "E16"
+        ],
+        "correct": 5,
+        "energyOnly": [
+          "E02",
+          "E09",
+          "E14",
+          "E16"
+        ],
+        "false": [],
+        "laborUSD": 900,
+        "minutes": 450,
+        "missed": [
+          "E04",
+          "E05",
+          "E11"
+        ]
+      },
+      "focusedMinusC": {
+        "caseDays": 2,
+        "costWithDelayUSD": 340,
+        "extraFalse": [],
+        "laborUSD": 240,
+        "minimumWholeCentsEachForGainIfAllDistinct": 17001,
+        "netUSDByUsefulDecisionCountStartingAtZero": [
+          -340,
+          -90,
+          160
+        ],
+        "new": [
+          "E09",
+          "E16"
+        ],
+        "requests": 3,
+        "surviveRecheck": [
+          "E09",
+          "E16"
+        ]
+      },
+      "scale": "20/21"
+    },
+    "6": {
+      "C": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 2,
+        "challenged": [
+          "E02",
+          "E07",
+          "E14"
+        ],
+        "correct": 3,
+        "energyOnly": [
+          "E02",
+          "E14"
+        ],
+        "false": [],
+        "laborUSD": 660,
+        "minutes": 330,
+        "missed": [
+          "E04",
+          "E05",
+          "E09",
+          "E11",
+          "E16"
+        ]
+      },
+      "D": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 4,
+        "challenged": [
+          "E02",
+          "E05",
+          "E07",
+          "E09",
+          "E14"
+        ],
+        "correct": 5,
+        "energyOnly": [
+          "E02",
+          "E05",
+          "E09",
+          "E14"
+        ],
+        "false": [],
+        "laborUSD": 1160,
+        "minutes": 580,
+        "missed": [
+          "E04",
+          "E11",
+          "E16"
+        ]
+      },
+      "DminusC": {
+        "caseDays": 2,
+        "costWithDelayUSD": 600,
+        "extraFalse": [],
+        "laborUSD": 500,
+        "minimumWholeCentsEachForGainIfAllDistinct": 30001,
+        "netUSDByUsefulDecisionCountStartingAtZero": [
+          -600,
+          -350,
+          -100
+        ],
+        "new": [
+          "E05",
+          "E09"
+        ],
+        "requests": 16,
+        "surviveRecheck": [
+          "E05",
+          "E09"
+        ]
+      },
+      "focused": {
+        "bothCountAndMeter": [
+          "E07"
+        ],
+        "caseDays": 3,
+        "challenged": [
+          "E02",
+          "E07",
+          "E09",
+          "E14"
+        ],
+        "correct": 4,
+        "energyOnly": [
+          "E02",
+          "E09",
+          "E14"
+        ],
+        "false": [],
+        "laborUSD": 810,
+        "minutes": 405,
+        "missed": [
+          "E04",
+          "E05",
+          "E11",
+          "E16"
+        ]
+      },
+      "focusedMinusC": {
+        "caseDays": 1,
+        "costWithDelayUSD": 200,
+        "extraFalse": [],
+        "laborUSD": 150,
+        "minimumWholeCentsEachForGainIfAllDistinct": 20001,
+        "netUSDByUsefulDecisionCountStartingAtZero": [
+          -200,
+          50
+        ],
+        "new": [
+          "E09"
+        ],
+        "requests": 3,
+        "surviveRecheck": [
+          "E09"
+        ]
+      },
+      "scale": "50/53"
+    }
+  },
+  "scope": "Fixed synthetic claims. Questions only. No legal outcomes, prices or observed savings.",
+  "version": "meter-risk/1"
+}

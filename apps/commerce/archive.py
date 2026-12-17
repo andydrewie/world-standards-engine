@@ -81,7 +81,7 @@ def compile_book():
         for at in catalog["wireMinutes"]:
             args=dict(name=item["id"],at=at)
             book.add("wire",args,api.run("wire",**args))
-    for group,prefix in [("principals","principal"),("borrowings","borrowing")]:
+    for group,prefix in [("principals","principal"),("borrowings","borrowing"),("services","service")]:
         for item in catalog[group]:
             for op in (prefix+"-example",prefix):
                 book.add(op,{"name":item["id"]},api.run(op,name=item["id"]))

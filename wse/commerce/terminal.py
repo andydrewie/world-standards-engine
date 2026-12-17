@@ -30,7 +30,7 @@ def brief(op, value, language="en"):
 
     x = value
     if op == "list":
-        for group, cmd in (("cases","demo"),("balances","batch"),("queues","queue"),("wires","wire"),("principals","principal"),("borrowings","borrowing"),("draws","draw"),("valuations","values"),("sequences","sequence"),("roles","roles"),("joint","joint"),("scenes","trial"),("notice","notice")):
+        for group, cmd in (("cases","demo"),("balances","batch"),("queues","queue"),("wires","wire"),("principals","principal"),("services","service"),("borrowings","borrowing"),("draws","draw"),("valuations","values"),("sequences","sequence"),("roles","roles"),("joint","joint"),("scenes","trial"),("notice","notice")):
             for row in value[group]:
                 yield line(f"{cmd} {row['id']}",local(row))
         return
@@ -233,6 +233,23 @@ def brief(op, value, language="en"):
         yield line(tr("Open","待確認"),ids(x["open"]))
         yield tr("An earlier wire is possible. Confirm actual obligations with counsel.",
                  "可能已提前匯款，須由法務確認實際義務。")
+    elif op in ("service","service-review"):
+        yield x["asOf"]+"  ·  "+x["order"]+"  ·  "+route(x["handoff"])+"  ·  "+x["handoff"]
+        yield line(tr("Order review","訂單覆核"),route(x["prior"]["handoff"]))
+        yield line(tr("Face value","訂單面額"),dollars(x["orderFaceMinor"]))
+        m=x["mandate"]
+        yield line(tr("Earlier pool","先前容量"),m["pool"]+" · "+m["start"]+" / "+m["end"])
+        if not x["aligned"]:
+            yield line(tr("Check scope","核對範圍"),ids(x["alignmentIssues"]))
+        for row in x["topics"].values():
+            tag={"open":"待查","conflict":"有衝突","block":"須暫停","supported":"有佐證"}[row["state"]]
+            yield line(local(row),tr(row["state"],tag))
+            for v in row["exceptions"]:
+                yield line(tr("Exception within","異議涵蓋期間"),v["from"]+" / "+v["through"])
+            if row["missingDays"]:
+                yield line(tr("Without support","缺佐證天數"),len(row["missingDays"]))
+        yield tr("An unused right can matter. Equipment activity settles neither claim. No loss estimate.",
+                 "未行使的權利仍可能影響結果。設備活動無法判定兩項主張。無損失估計。")
     elif op in ("principal","principal-review"):
         yield x["asOf"]+"  ·  "+route(x["handoff"])
         yield line(tr("Role check","身分覆核"),route(x["roleHandoff"]))

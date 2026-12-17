@@ -60,6 +60,7 @@ def brief(op, value, language="en"):
     elif op in ("joint","facility"):
         f = x["allocation"]
         yield route(x["proposedFundingHandoff"])+"  ·  "+x["order"]
+        yield tr("Internal file for the authorized joint reviewer.","限獲授權的合併覆核人員查閱。")
         yield line(tr("Cash requested","申請合計"),dollars(f.get("total")))
         yield line(tr("Numeric ceiling","數值上限"),dollars(f.get("maximum")))
         yield line(tr("Stops","停止原因"),ids(k for k,v in x["tests"].items() if v in ("block","conflict")))
@@ -93,6 +94,8 @@ def brief(op, value, language="en"):
             yield line(c["id"],c["state"]+"  ·  "+local(c))
     else:
         raise ValueError("omit --brief for this structured record")
+    if op in ("demo","pair","evaluate","compare","trace","notice","joint","facility","trial"):
+        yield tr("Internal only. Digests can distinguish alternative input files.","限內部使用。摘要雜湊值可用於比對不同輸入檔。")
     if "digest" in value:
         yield "SHA-256  "+value["digest"]
     yield tr("Advisory only. No approval or execution authority.","僅供覆核。無核准或執行權限。")

@@ -13,10 +13,10 @@ class OneFacility(TestCase):
         cls.records={k:facility.review(v) for k,v in cls.data.items()}
 
     def test_boundaries_and_safety(self):
-        groups={"human-review":{"balanced","repriced","restored","separate","bank-alert"},
-                "seek-evidence":{"unknown","before","late","one-source"},
+        groups={"human-review":{"balanced","repriced","restored","separate","bank-alert","acknowledged"},
+                "seek-evidence":{"unknown","before","late","one-source","priority-gap"},
                 "hold-proposal":{"trapped","cent","overlap","cash-gap","amendment","change","dispute",
-                                 "contingent","other-claim","restrained","misfiled","same-net"}}
+                                 "contingent","other-claim","restrained","misfiled","same-net","sale-objection","unacknowledged"}}
         for kind,expected in groups.items():
             self.assertEqual(expected,{n for n,r in self.records.items() if r["proposedFundingHandoff"]==kind})
         for n,r in self.records.items():
@@ -38,6 +38,20 @@ class OneFacility(TestCase):
         self.assertEqual(self.records["cash-gap"]["allocation"]["optimisticMinor"],2500000)
         for n in ("overlap","trapped","cent","unknown","amendment","late","contingent"):
             self.assertTrue(all(v["handoff"]=="human-review" for v in self.records[n]["components"].values()))
+
+    def test_compared_review_dependencies(self):
+        bank, sale, gap, held, fresh=(self.records[k] for k in
+            ("bank-alert","sale-objection","priority-gap","unacknowledged","acknowledged"))
+        self.assertEqual(bank["tests"]["sale-status"],"supported")
+        self.assertEqual(sale["tests"]["sale-status"],"block")
+        self.assertIn("common-evidence",sale["independentInstrument"]["independentStop"])
+        self.assertEqual(bank["independentInstrument"]["responseDeadline"],sale["independentInstrument"]["responseDeadline"])
+        self.assertEqual(gap["jointReview"]["commonEvidence"]["reliance"]["second"]["state"],"open")
+        self.assertIsNone(gap["allocation"]["maximum"])
+        self.assertEqual(gap["allocation"]["optimisticMinor"],3500000)
+        self.assertEqual(held["components"]["po"]["handoff"],"hold-proposal")
+        self.assertEqual(fresh["components"]["po"]["handoff"],"human-review")
+        self.assertEqual(held["independentInstrument"],fresh["independentInstrument"])
 
     def test_date_and_credit_isolation(self):
         a,b,c,d=(self.records[k] for k in ("before","change","amendment","repriced"))

@@ -25,6 +25,10 @@ CASES = {
     "repriced":("Reissued documents for the smaller draw", "調降金額並重新取得文件"),
     "restored":("A new review and an alternative for stock", "重新審查並評估存貨替代方案"),
     "misfiled":("The warehouse holds a payment objection", "倉庫檔案內有收款異議"),
+    "sale-objection":("The challenged sale also underpins the credit", "遭異議的合約也是信用狀覆核的依據"),
+    "priority-gap":("Two security checks share a source", "兩份擔保權查核來自同一來源"),
+    "acknowledged":("The responsible desk receives the correction", "承辦單位收到更正紀錄"),
+    "unacknowledged":("The correction is still at the other desk", "更正紀錄仍在其他單位"),
     "bank-alert":("A bank alert in the shipping file", "出貨檔案內的銀行警訊"),
     "one-source":("Both checks came from the same ledger", "兩份查核來自同一本帳"),
     "same-net":("Same net count, different rejects", "淨數量相同，報廢數不同"),
@@ -82,17 +86,31 @@ def fixture(name):
                warehouseRight="liquidation-proceeds",
                productionRight="insurance-escrow" if relation=="independent" else
                       None if relation=="unknown" else "liquidation-proceeds")
-    if name in ("misfiled","bank-alert"):
-        action,link,lane=("credit","screening","export") if name=="bank-alert" else ("po","account","inventory")
+    if name in ("misfiled","bank-alert","sale-objection"):
+        action,link,lane={"bank-alert":("credit","screening","export"),
+                          "sale-objection":("credit","contract","inventory"),
+                          "misfiled":("po","account","inventory")}[name]
         alert=deepcopy(examples.observation(packets[action],link))
         alert.update(id="objection-27",issuer="separate-checker",reviewer="independent-review",
                      source="objection-27-src",origin="dispatch-ledger",value=False)
         packets[lane]["evidence"].append(alert)
-    if name=="one-source":
+    if name in ("unacknowledged","acknowledged"):
+        holder=packets["po"]
+        objection=deepcopy(examples.observation(holder,"account"))
+        objection.update(id="query-1",source="call-117",origin="recording-117",issuer="callback-team",
+                         reviewer="reviewer-11",recordedOn="2026-11-18",value=False)
+        amendment={**objection, "id":"correction-1","source":"call-132","origin":"recording-132",
+                   "recordedOn":"2026-11-19","value":True,"supersedes":["query-1"]}
+        packets["inventory"]["evidence"].extend([deepcopy(objection),deepcopy(amendment)])
+        holder["evidence"].append(objection)
+        if name=="acknowledged":
+            holder["evidence"].append(amendment)
+    if name in ("one-source","priority-gap"):
         # A third desk has the index that ties the two purportedly separate sources together.
+        topic="account" if name=="one-source" else "priority"
         target=packets["po"]
-        reviewer=examples.observation(target,"account")
-        claimant=examples.observation(target,"account","claimant")
+        reviewer=examples.observation(target,topic)
+        claimant=examples.observation(target,topic,"claimant")
         index=deepcopy(examples.observation(packets["export"],"contract"))
         index.update(id="register-91",source="transcript",issuer="compiler",
                      origin="recording",roots=[claimant["source"]])

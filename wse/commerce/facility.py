@@ -360,12 +360,18 @@ def review(bundle, *, details=False):
     reports={k:engine.evaluate(packets[k]) for k in ACTIONS}
     exporter,bank=reports["export"],reports["credit"]
     stock=exporter["calculations"]["strandingScenario"]
+    shared=reconciliation.assess({key:_visible(doc) for key,doc in packets.items()},
+                                 grants=reconciliation.grant_index(packets))
+    dependencies=shared["reliance"]
     numbers=_money(reports,bundle["pool"],opinion)
+    for line in ("first","second"):
+        if dependencies[line]["state"]!="supported":
+            # The optimistic bound still exposes an excessive request.
+            numbers[line]=None
     allocation=_allocate(numbers,2**53-1)
     mandate=_mandate(bundle,reports,allocation)
     sale,pool_status=_sale_and_pool(bundle,bank,opinion)
     cross=_reconcile(packets,bundle["pool"],bundle["review"] if status!="withheld" else None)
-    shared=reconciliation.assess({key:_visible(doc) for key,doc in packets.items()})
     cross["commonEvidence"]=shared
     if cross["assetState"]!="supported" or pool_status!="supported":
         # Preserve the arithmetic counterfactual without claiming a currently
@@ -383,6 +389,11 @@ def review(bundle, *, details=False):
         "total-mandate":"block" if allocation["total"]>reports["po"]["calculations"]["grossCapMinor"]
                         else "supported",
     }
+    # Carry the exact sale and credit premises into funding. A local hold
+    # always survives an open cross-desk query, and vice versa.
+    for test in ("sale-status","credit-reserve"):
+        states={tests[test],dependencies[test]["state"]}
+        tests[test]="block" if "block" in states else "open" if "open" in states else "supported"
     handoff,gates=kernel.route([dict(state=s) for s in tests.values()],exporter["retrospective"])
     need(not any(gates.values()) and not any(any(r["permissions"].values()) for r in reports.values()),
          "unexpected authority")

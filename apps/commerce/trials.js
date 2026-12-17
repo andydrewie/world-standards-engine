@@ -18,7 +18,11 @@ function reviewBank(b){
  ${b.independentStop.length?paragraph(listText(b.independentStop)):""}</section>`;
 }
 function linkedConflicts(record,labels){
- const issues=record.jointReview.commonEvidence.issues;
+ const {issues,reliance}=record.jointReview.commonEvidence;
+ const affects=n=>Object.entries(reliance).filter(([,r])=>r.issueIndexes.includes(n)).map(([k])=>({
+  first:tr("Warehouse collateral ceiling","倉儲擔保品上限"),
+  second:tr("Production collateral ceiling","生產擔保品上限")
+ })[k]||financeTests(k));
  if(!issues.length)return "";
  const explanation={
   "completion-day":tr("The files give incompatible completion dates for one finished batch. Confirm the production log.","同一完工批次有不同完工日。請核對生產日誌。"),
@@ -26,10 +30,13 @@ function linkedConflicts(record,labels){
  };
  const filedWith={inventory:tr("Warehouse file","倉庫檔案"),po:tr("Production file","生產檔案"),credit:tr("Bank file","銀行檔案"),export:tr("Shipping file","出貨檔案")};
  return `<div class="paper flow"><h3>${tr("What the separate files miss","合併查核發現")}</h3>
- ${issues.map(i=>`<div class="record"><b>${e(filedWith[i.filedWith])} → ${e(labels[i.target]||tr("Funding","融資"))}</b>
- ${paragraph(explanation[i.issue]||(i.rule==="objection"?
+ ${issues.map((i,n)=>`<div class="record"><b>${e(filedWith[i.filedWith])} → ${e(labels[i.target]||tr("Funding","融資"))}</b>
+ ${paragraph(i.rule==="permissions"?
+    tr("Access records disagree. Ask the grant administrator to confirm permission. The withheld value was excluded.","存取權紀錄不一致。請管理員確認授權。未採用受限內容。"):
+    explanation[i.issue]||(i.rule==="objection"?
     tr("A current objection concerns this exact action. Resolve it with the responsible reviewer. An unrelated positive report cannot clear it.","現行異議對應本次行動。須由負責人處理，不能以無關的有利報告解除。"):
     tr("The apparent confirmation depends on an existing source. Obtain a separate check.","表面上獨立的查核依賴既有來源。請另行查證。")))}
+ <div class="small">${tag(i.state)} ${affects(n).length?e(tr("Also affects ","連帶影響 ")+listText(affects(n))):""}</div>
  <div class="small">${code(i.issue)} · ${e(listText(i.records))}</div></div>`).join("")}
  </div>`;
 }
@@ -59,6 +66,8 @@ async function financing(){
  <div class="tools">${shortcuts("joint",[["balanced",tr("At limit","上限")],["overlap",tr("Double use","重複使用")],
  ["change",tr("Rule change","規定改變")],["amendment",tr("License arrives","取得許可")],
  ["repriced",tr("Reduce the draw","降低動用額")],["restored",tr("Exit right","退出權")],["bank-alert",tr("Bank alert","銀行警訊")],
+ ["sale-objection",tr("Disputed contract","合約異議")],["priority-gap",tr("Priority gap","順位待查")],
+ ["unacknowledged",tr("Before receipt","收到更正前")],["acknowledged",tr("After receipt","收到更正後")],
  ["same-net",tr("Count conflict","數量衝突")],["misfiled",tr("Misfiled objection","放錯檔案的異議")],["one-source",tr("Copied check","重複查核")]])}</div></div>`;
  const stress=data.stockStress;
  return head(tr("Four linked requests · Fictional file","四筆關聯申請｜虛構案件"),tr("Can both loans draw on the same cash?","兩筆融資可以動用同一筆資金嗎？"),
@@ -86,8 +95,9 @@ async function financing(){
  ${jsonBox(tr("Full joint assessment","合併評估明細"),data)}</div></div>
  <aside class="stack">${reviewBank(credit)}
  <div class="paper"><h3>${tr("Separate desk reviews","各單位個別覆核")}</h3>${board}</div></aside></div>
+ <p class="small" id="custody-rule">${tr("Internal files for the authorized joint reviewer. Inputs can contain restricted material. A digest can reveal which file was assessed.","限獲授權的合併覆核人員使用。輸入檔可能包含受限資料，雜湊值可供比對送審檔案。")}</p>
  <div class="tools" id="facility-files" ${user.financeDirty?"hidden":""}>${download("linked-proposal",user.financeSaved??file,user.finance?tr("Submitted input","已送出檔案"):tr("Example input","範例輸入"))}
- ${download("linked-assessment",data,tr("Combined results","合併評估結果"))}${go(tr("Test a supplier advance","檢驗預付貨款"),"advance")}</div>${editor}`;
+ ${download("linked-assessment",data,tr("Internal results","內部評估結果"))}${go(tr("Test a supplier advance","檢驗預付貨款"),"advance")}</div>${editor}`;
 }
 
 function scenePick(current){
@@ -97,10 +107,11 @@ function scenePick(current){
  select("simDesk",tr("Reviewing desk","審查角色"),byName(catalog.actors)):
  select("base",tr("Compare with D","與 D 比較"),[["A",tr("A · Conventional","A · 一般審查")],["C",tr("C · Authorized","C · 授權紀錄")]])+
  select("duration",tr("Both need this many days","雙方處理天數"),Array.from({length:6},(_,i)=>[i,i+" "+tr("days","天")]));
- return `<div class="picker"><div class="inputs">${select("scene",tr("Fictional history","虛構情境"),options(catalog.scenes))}${controls}</div>
+ return `<div class="picker"><div class="inputs">${select("scene",tr("Scenario · full story","情境設定｜全程"),options(catalog.scenes))}${controls}</div>
   <div class="tools">${shortcuts("scene",[["receipt",tr("Conflicting recipient","收貨人不符")],
   ["equal",tr("Same-day control","同日對照")],["clerical",tr("Recording error","登錄錯誤")],["clean",tr("Complete","完整紀錄")],["unreported",tr("Unreported change","未通報異動")]])}</div>
-  <p class="case-title">${e(local(s))}</p></div>`;
+  <p class="case-title">${e(local(s))}</p>
+ <p class="small">${tr("Training setup. The scenario label can include events outside the selected desk’s file. The assessments below use the dated records only.","演練設定可能預告所選角色尚未知悉的情節。以下僅依當時可見的資料評估。")}</p></div>`;
 }
 function methods(x){
  const group=Object.entries(x.options).map(([k,o])=>{
@@ -163,12 +174,13 @@ const stepName=k=>({
 function correspondence(x){
  const title=tr("A sender can record dispatch before the recipient has seen the notice.","發文方完成寄送時，收件方可能還沒看見通知。");
  return `<div class="picker"><div class="inputs">
- ${select("notice",tr("Notice history","通知情境"),options(catalog.notice))}
+ ${select("notice",tr("Scenario · full story","情境設定｜全程"),options(catalog.notice))}
  ${select("dayN",tr("Review date","覆核日"),dateList("2026-12-01","2026-12-15"))}
  ${select("deskN",tr("Desk","角色"),[["exporter",tr("Exporter","出口商")],["distributor",tr("Distributor","經銷商")]])}</div>
- <div class="tools">${shortcuts("notice",[["sent",tr("Sent","已發出")],["delivered",tr("Delivered","已送達")],["complete",tr("Closed","已結案")],["corrected",tr("Corrected","已更正")],["hidden",tr("Unreported","未通報")]])}</div></div>
+ <div class="tools">${shortcuts("notice",[["sent",tr("Sent","已發出")],["delivered",tr("Delivered","已送達")],["complete",tr("Closed","已結案")],["corrected",tr("Corrected","已更正")],["hidden",tr("Unreported","未通報")]])}</div>
+ <p class="small">${tr("Training setup. Names describe the full scenario. The result below covers only what this desk could know by the selected date.","演練名稱概括完整情節。以下僅顯示所選角色截至當日可知的結果。")}</p></div>
  <div class="aside reverse"><div class="stack">
- ${outcome(x.handoff,gloss("notice",catalog.notice),x.challenge?local(x.challenge):advisory())}
+ ${outcome(x.handoff,(state.deskN==="exporter"?tr("Exporter","出口商"):tr("Distributor","經銷商"))+" · "+state.dayN,x.challenge?local(x.challenge):advisory())}
  <div>${x.agreementSteps.map(s=>expandable(stepName(s.id),paragraph(local(s)),tag(s.state))).join("")}</div></div>
  <aside class="stack">${note(title)}<div class="paper flow"><h3>${tr("Order alone","僅審查訂單")}</h3>${tag(x.merchant.handoff)}
  <h3>${tr("Visible receipt","可見回執")}</h3>
@@ -176,7 +188,7 @@ function correspondence(x){
  paragraph(tr("No usable receipt here.","此處無可用回執。"))}</div>
  <p class="small">${tr("This is a registered example. It tests correspondence, not the identity of a sender. The separate local receiver exercise checks signatures and repeat use.","這是登錄案例，用於核對紀錄是否相符，無法辨識實際發送者。簽章與重複使用另由本機程式演練。")}</p>
  ${jsonBox(tr("Complete internal record","完整內部紀錄"),x)}
- ${download("notice-"+state.notice+"-"+state.dayN,x)}</aside></div>`;
+ ${download("notice-"+state.notice+"-"+state.deskN+"-"+state.dayN,x,tr("Save internal file including agreement and terms","儲存含協議與條款的內部檔案"))}</aside></div>`;
 }
 async function trials(){
  const chosen=state.simTab;

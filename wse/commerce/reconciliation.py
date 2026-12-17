@@ -11,11 +11,19 @@ from collections import defaultdict, deque
 from . import components, evidence, kernel, profile
 from .wire import canonical, sha
 
-VERSION = "shared-review/1"
+VERSION = "shared-review/2"
+# Match the support requirements of obligations._priority and facility's sale
+# and reserve reviews. Issues do not affect unrelated numerical inputs.
+RELIANCE = {
+    "sale-status": ("credit", ("contract",)),
+    "credit-reserve": ("credit", ("undertaking",)),
+    "first": ("inventory", ("custody", "priority", "warehouse")),
+    "second": ("po", ("priority", "purchase")),
+}
 POLICIES = {
     "objection": (
         "Credit or compliance desk responsible for the exact instruction",
-        "Carry a current scoped denial to its target. Require an independently reviewed correction.",
+        "Reconcile current scoped denials. Investigate a lone negative declaration. Require independent correction.",
         "A different action, party, instruction or other material scope is excluded.",
         "Current visible denial, scope, applicable method and specific correction."),
     "corroboration": (
@@ -23,6 +31,16 @@ POLICIES = {
         "Require a separate originating claim and check at the responsible desk. Follow visible named parents.",
         "A common downstream summary is insufficient to establish dependence.",
         "Institution-wide source handles, issuers, permitted parent records, admissible pair."),
+    "permissions": (
+        "Grant administrator",
+        "Resolve inconsistent availability of a live source before relying on it.",
+        "Only approved current grant metadata is visible to the common reviewer. Hidden payloads never qualify.",
+        "Grant status, current window and stable link/source or superseded observation reference."),
+    "reliance": (
+        "Facility risk officer",
+        "Propagate an objection or gap to every financial test that uses the proposition.",
+        "A bank-only screening concern does not decide the sale or the eligible proceeds.",
+        "Reviewed contract, undertaking and proof of priority, security and control for the affected line."),
     "production": (
         "Operations controller",
         "Reconcile one completion date and the gross, rejected and previously allocated quantities by immutable line.",
@@ -64,12 +82,14 @@ class Origins:
             for lot in (doc.get("components") or {}).get("lots",[]):
                 for role in components.ROLES:
                     if r:=lot[role]:
-                        add(r["source"],{r["id"],r["source"]},{r["issuer"]},set(r["roots"]))
+                        add(r["source"],components._names(r["id"],r["source"]),{r["issuer"]},
+                            components._names(*r["roots"]))
             for r in (doc.get("operations") or {}).get("records",[]):
                 ids={r["id"],r["instrument"]}
                 if r["review"]:
                     ids.add(r["review"]["id"])
-                add(r["instrument"],ids,{r["issuer"],r["control"]},set(r["roots"]))
+                add(r["instrument"],components._names(*ids),{r["issuer"],r["control"]},
+                    components._names(*r["roots"]))
 
         alphabet={v:i for i,v in enumerate(sorted(set().union(*tokens.values())))}
         self.origins = {s:sum(1<<alphabet[x] for x in values) for s,values in tokens.items()}
@@ -95,35 +115,74 @@ class Origins:
                 and a.get("reviewer") != b["issuer"] and b.get("reviewer") != a["issuer"])
 
 
-def _assertions(packets, roots, report):
-    for action,packet in packets.items():
-        specs=profile.required(action)
-        scope={k:canonical(profile.relationship(packet,s)["scope"]) for k,s in specs.items()}
-        admitted, _, _ = evidence._index(packet,specs,independent=roots.separate)
-        for link,rows in admitted.items():
-            declarations=[r for r in rows if r["role"]=="claimant" and r["value"]]
-            responses=[r for r in rows if r["role"]=="verifier" and r["value"]]
+def grant_index(packets):
+    """A minimal institution-wide grant directory. Do not use private scope,
+    value, holder or issuer fields. Aliases only match within a topic. Forbid
+    using an access clash as affirmative evidence for either side.
+    """
+    restricted = [r for packet in packets.values() for r in packet["evidence"] if r["access"] != "review"]
+    if not restricted:
+        return set(), set()
+    clock = packets["export"]
+    states = kernel.currency(restricted, clock["actionDate"], clock["asOf"])
+    sources, changes = set(), set()
+    for r, state in zip(restricted, states, strict=True):
+        if state == "current":
+            sources.add((r["link"], r["source"]))
+            changes.update((r["link"], before) for before in r["supersedes"])
+    return sources, changes
+
+
+def _assertions(packets, roots, report, grants):
+    private, restricted_changes = grants
+    for action, packet in packets.items():
+        specs = profile.required(action)
+        scope = {k:canonical(profile.relationship(packet,s)["scope"]) for k,s in specs.items()}
+        admitted, _, history = evidence._index(packet,specs,independent=roots.separate)
+        # A correction in the target file can retire an identical outside copy.
+        # Never let a positive correction elsewhere cure the target's own stop.
+        retired = {r["id"] for r in history if r["status"] == "superseded"}
+        displaced = {canonical(r) for r in packet["evidence"] if r["id"] in retired}
+        opposition = defaultdict(list)
+        positive = set()
+        for link, rows in admitted.items():
+            declarations = [r for r in rows if r["role"]=="claimant" and r["value"]]
+            responses = [r for r in rows if r["role"]=="verifier" and r["value"]]
+            if declarations or responses:
+                positive.add(link)
             if declarations and responses and not any(roots.separate(a,b) for a in declarations for b in responses):
                 report(action,"corroboration",link,"open",action,rows)
-            for row in rows:
-                if row["value"] is False:
-                    report(action,"objection",link,"conflict",action,[row])
-        claims=[r for rows in admitted.values() for r in rows if r["role"]=="claimant"]
+            for r in rows:
+                if (link,r["source"]) in private or (link,r["id"]) in restricted_changes:
+                    report(action,"permissions",link,"open",action,[r])
+                if r["value"] is False:
+                    opposition[link].append((action,r))
+        claims = [r for rows in admitted.values() for r in rows if r["role"]=="claimant"]
+        # Evaluate every file with an exactly scoped current assertion on
+        # a disputed topic, including a positive account in a third file.
+        disputed = set(opposition) | {
+            r["link"] for doc in packets.values() for r in doc["evidence"]
+            if r["value"] is False and r["link"] in scope and canonical(r["scope"]) == scope[r["link"]]
+        }
         for source, other in packets.items():
-            if source==action:
+            if source == action or not disputed:
                 continue
-            records=[r for r in other["evidence"] if r["link"] in specs and
-                     canonical(r["scope"])==scope[r["link"]]]
-            if not any(r["value"] is False for r in records):
+            records = [r for r in other["evidence"] if r["link"] in disputed and
+                       canonical(r["scope"]) == scope[r["link"]]]
+            if not records:
                 continue
-            # Preserve the issuing file's identifier and correction namespace,
-            # rechecking coverage and recency against the actual target action.
-            matched,_,_=evidence._index({**packet,"evidence":records},specs,
-                                        independent=roots.separate,claims=claims)
+            matched,_,_ = evidence._index({**packet,"evidence":records},specs,
+                                          independent=roots.separate,claims=claims)
             for link, rows in matched.items():
-                for row in rows:
-                    if row["value"] is False:
-                        report(action,"objection",link,"conflict",source,[row])
+                for r in rows:
+                    if r["value"] is False and canonical(r) not in displaced:
+                        opposition[link].append((source,r))
+                    elif r["value"] and canonical(r) not in displaced:
+                        positive.add(link)
+        for link, objections in opposition.items():
+            for source,r in objections:
+                contrary = link in positive or r["role"] == "verifier"
+                report(action,"objection",link,"conflict" if contrary else "open",source,[r])
 
 
 def _batches(packets, roots, report):
@@ -163,7 +222,7 @@ def _batches(packets, roots, report):
                     report("funding","production",issue,"conflict",lane,[row])
 
 
-def assess(visible):
+def assess(visible, *, grants):
     """Caller must project to the permitted review calendar before this join."""
     roots=Origins(visible)
     issues=defaultdict(set)
@@ -171,11 +230,18 @@ def assess(visible):
     def report(target,rule,issue,state,source,records):
         issues[(target,rule,issue,state,source)].update(r["id"] for r in records)
 
-    _assertions(visible,roots,report)
+    _assertions(visible,roots,report,grants)
     _batches(visible,roots,report)
     rows=[dict(target=t,rule=k,issue=i,state=s,filedWith=f,records=sorted(ids))
           for (t,k,i,s,f),ids in sorted(issues.items())]
     def rank(bank):
         flags={r["state"] for r in rows if (r["target"]=="credit")==bank}
         return "conflict" if "conflict" in flags else "open" if flags else "supported"
-    return dict(edition=VERSION,issues=rows,funding=rank(False),bank=rank(True),schedule=schedule())
+    reliance = {}
+    for test, (target, keys) in RELIANCE.items():
+        evidence_rows = [i for i,r in enumerate(rows) if r["target"]==target and r["issue"] in keys]
+        stop = any(rows[i]["state"] == "conflict" for i in evidence_rows)
+        reliance[test] = dict(target=target, premises=list(keys), issueIndexes=evidence_rows,
+                              state="block" if stop else "open" if evidence_rows else "supported")
+    return dict(edition=VERSION,issues=rows,funding=rank(False),bank=rank(True),
+                reliance=reliance,schedule=schedule())

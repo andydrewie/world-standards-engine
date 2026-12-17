@@ -88,6 +88,14 @@ class Workbench(unittest.TestCase):
             self.web(dict(op="evaluate", args={"packet":s}), status=422)
         self.web(dict(op="history",args={"date":"2028-01-01","actor":"exporter","mode":"A","since":None}), status=422)
 
+    def test_displayed_multiline_register_roundtrip(self):
+        args={field:json.dumps(interface.run("sequence-"+key,name="gap"),indent=2)
+              for field,key in (("packet","example"),("register","register"))}
+        got=self.web(dict(op="reconcile",args=args))
+        self.assertEqual(got,wire.canonical(interface.run("sequence",name="gap")))
+        self.web(dict(op="reconcile",args={**args,"register":'["bad\\nmember"]'}),status=422)
+        self.web(dict(op="reconcile",args={**args,"register":'{"x":1,"x":2}'}),status=422)
+
     def test_roundtrip_display(self):
         ops = [
             ("list",{}), ("roles",dict(name="alert")), ("demo",dict(name="export")), ("pair",dict(name="changed-user")),

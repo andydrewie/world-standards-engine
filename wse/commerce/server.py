@@ -26,7 +26,7 @@ def request(data):
               "invalid request")
     wire.need("op" not in args, "unexpected operation argument")
     # Raw JSON strings are parsed again in the protocol before engine use.
-    wire.clean({k:v for k,v in args.items() if k not in ("packet","before","draft","resolution","report")})
+    wire.clean({k:v for k,v in args.items() if k not in ("packet","before","draft","resolution","report","register")})
     return wire.canonical(interface.run(op,**args))
 
 

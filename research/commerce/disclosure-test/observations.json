@@ -1,0 +1,325 @@
+{
+  "observed": "2026-12-17",
+  "browser": "156.0.8078.79",
+  "python": {
+    "crypto": "50.0.0",
+    "python": "3.12.14"
+  },
+  "source": {
+    "initialAnchor": "4c1b40c8566a4cebe20ae908456c24ab9db87788",
+    "repeatAnchor": "a55d4abfaf3a255ac22bd905770f3225880fa419",
+    "singleImplementation": "2fed3195ea94973413081d714ff2a57fad9575210417241d3a4952076efa42e0",
+    "jointImplementation": "c70c0d3900f1cb4419c103fb07b65c363a0f8ede9ad3fdf91082bd26d08fec68"
+  },
+  "noticeOutcomes": [
+    {
+      "lang": "en",
+      "name": "sent",
+      "asOf": "2026-12-02",
+      "first": "The exporter sends a stop",
+      "repeat": "Distributor · 2026-12-02",
+      "handoff": "seek-evidence",
+      "challenge": "delivery",
+      "receiptPresent": false,
+      "stops": 0
+    },
+    {
+      "lang": "en",
+      "name": "corrected",
+      "asOf": "2026-12-01",
+      "first": "A false alarm is resolved on 15 December",
+      "repeat": "Distributor · 2026-12-01",
+      "handoff": "seek-evidence",
+      "challenge": "request",
+      "receiptPresent": false,
+      "stops": 0
+    },
+    {
+      "lang": "en",
+      "name": "hidden",
+      "asOf": "2026-12-15",
+      "first": "Control · a new concern goes unreported",
+      "repeat": "Distributor · 2026-12-15",
+      "handoff": "human-review",
+      "challenge": null,
+      "receiptPresent": true,
+      "stops": 0
+    },
+    {
+      "lang": "en",
+      "name": "no-grant",
+      "asOf": "2026-12-15",
+      "first": "Dispatch without permission to inspect",
+      "repeat": "Distributor · 2026-12-15",
+      "handoff": "seek-evidence",
+      "challenge": "grant",
+      "receiptPresent": false,
+      "stops": 0
+    },
+    {
+      "lang": "en",
+      "name": "complete",
+      "asOf": "2026-12-15",
+      "first": "Both desks have all required records",
+      "repeat": "Distributor · 2026-12-15",
+      "handoff": "human-review",
+      "challenge": null,
+      "receiptPresent": true,
+      "stops": 0
+    },
+    {
+      "lang": "zh",
+      "name": "sent",
+      "asOf": "2026-12-02",
+      "first": "出口商已發出暫停通知",
+      "repeat": "經銷商 · 2026-12-02",
+      "handoff": "seek-evidence",
+      "challenge": "delivery",
+      "receiptPresent": false,
+      "stops": 0
+    },
+    {
+      "lang": "zh",
+      "name": "corrected",
+      "asOf": "2026-12-01",
+      "first": "12 月 15 日釐清誤報",
+      "repeat": "經銷商 · 2026-12-01",
+      "handoff": "seek-evidence",
+      "challenge": "request",
+      "receiptPresent": false,
+      "stops": 0
+    },
+    {
+      "lang": "zh",
+      "name": "hidden",
+      "asOf": "2026-12-15",
+      "first": "對照組｜新問題無人通報",
+      "repeat": "經銷商 · 2026-12-15",
+      "handoff": "human-review",
+      "challenge": null,
+      "receiptPresent": true,
+      "stops": 0
+    },
+    {
+      "lang": "zh",
+      "name": "no-grant",
+      "asOf": "2026-12-15",
+      "first": "已發送，但未授權查閱",
+      "repeat": "經銷商 · 2026-12-15",
+      "handoff": "seek-evidence",
+      "challenge": "grant",
+      "receiptPresent": false,
+      "stops": 0
+    },
+    {
+      "lang": "zh",
+      "name": "complete",
+      "asOf": "2026-12-15",
+      "first": "雙方均已取得必要紀錄",
+      "repeat": "經銷商 · 2026-12-15",
+      "handoff": "human-review",
+      "challenge": null,
+      "receiptPresent": true,
+      "stops": 0
+    }
+  ],
+  "internalDownloads": [
+    {
+      "first": "Save JSON",
+      "repeat": "Save internal file including agreement and terms",
+      "file": "notice-sent-distributor-2026-12-02.json",
+      "bytes": 199256
+    },
+    {
+      "first": "Save JSON",
+      "repeat": "Save internal file including agreement and terms",
+      "file": "notice-complete-distributor-2026-12-15.json",
+      "bytes": 199270
+    },
+    {
+      "first": "儲存 JSON",
+      "repeat": "儲存含協議與條款的內部檔案",
+      "file": "notice-sent-distributor-2026-12-02.json",
+      "bytes": 199256
+    },
+    {
+      "first": "儲存 JSON",
+      "repeat": "儲存含協議與條款的內部檔案",
+      "file": "notice-complete-distributor-2026-12-15.json",
+      "bytes": 199270
+    }
+  ],
+  "initialDownloads": 6,
+  "repeatDownloads": 16,
+  "notices": [
+    "sent",
+    "delivered",
+    "acknowledged",
+    "complete",
+    "asserted",
+    "corrected",
+    "late",
+    "stale",
+    "other-stop",
+    "omitted",
+    "impostor",
+    "no-grant",
+    "revoked",
+    "expired",
+    "retained",
+    "withdrawn",
+    "reused",
+    "changed-user",
+    "merchant-hold",
+    "hidden",
+    "hidden-withdrawal"
+  ],
+  "noticeChecks": {
+    "briefs": 1260,
+    "desk-days": 630,
+    "identical-unreported-triples": 30,
+    "matched-recipient": 23,
+    "mismatches-rejected": 184,
+    "receipt-absent": 230,
+    "receipt-present": 400
+  },
+  "single": {
+    "evidence": "seek-evidence",
+    "custody": "seek-evidence",
+    "operations": "seek-evidence",
+    "review-only": "seek-evidence",
+    "components": "hold-proposal"
+  },
+  "shared": {
+    "misfiled": {
+      "original": [
+        "hold-proposal",
+        "human-review"
+      ],
+      "restricted": [
+        "seek-evidence",
+        "human-review",
+        "different-terms",
+        []
+      ]
+    },
+    "bank-alert": {
+      "original": [
+        "human-review",
+        "hold-proposal"
+      ],
+      "restricted": [
+        "seek-evidence",
+        "human-review",
+        "different-terms",
+        []
+      ]
+    },
+    "one-source": {
+      "original": [
+        "seek-evidence",
+        "human-review"
+      ],
+      "restricted": [
+        "seek-evidence",
+        "human-review",
+        "different-terms",
+        []
+      ]
+    },
+    "same-net": {
+      "original": [
+        "hold-proposal",
+        "human-review"
+      ],
+      "restricted": [
+        "hold-proposal",
+        "human-review",
+        "different-terms",
+        [
+          "stock-line"
+        ]
+      ]
+    },
+    "balanced": {
+      "original": [
+        "human-review",
+        "human-review"
+      ],
+      "restricted": [
+        "seek-evidence",
+        "human-review",
+        "withheld",
+        []
+      ]
+    },
+    "sale-objection": {
+      "original": [
+        "hold-proposal",
+        "hold-proposal"
+      ],
+      "restricted": [
+        "seek-evidence",
+        "human-review",
+        "different-terms",
+        []
+      ]
+    },
+    "priority-gap": {
+      "original": [
+        "seek-evidence",
+        "human-review"
+      ],
+      "restricted": [
+        "seek-evidence",
+        "human-review",
+        "different-terms",
+        []
+      ]
+    },
+    "acknowledged": {
+      "original": [
+        "human-review",
+        "human-review"
+      ],
+      "restricted": [
+        "hold-proposal",
+        "human-review",
+        "different-terms",
+        [
+          "account"
+        ]
+      ]
+    },
+    "unacknowledged": {
+      "original": [
+        "hold-proposal",
+        "human-review"
+      ],
+      "restricted": [
+        "hold-proposal",
+        "human-review",
+        "different-terms",
+        [
+          "account"
+        ]
+      ]
+    }
+  },
+  "permissions": {
+    "signed-admitted-once": 13,
+    "signed-withheld": 8,
+    "wrong-grants": 12,
+    "custody-withheld": 10,
+    "custody-eligible": 2
+  },
+  "reviewControls": {
+    "twins": 45,
+    "sharedWithUntouchedBase": 9,
+    "privateMarkerLeaks": 0,
+    "outcomesChangedBeyondDigests": 0,
+    "appliedDeskTests": 630,
+    "bilingualNoticePairs": 10
+  },
+  "invalidFirstOperationsProbes": 3
+}

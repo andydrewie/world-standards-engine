@@ -1,5 +1,5 @@
 function resetFile(){
- Object.assign(user,{packet:null,prior:null,draft:null,draftError:"",texts:["Pay USD 35,000 to affiliate ACCOUNT-9."],
+ Object.assign(user,{packet:null,compared:null,prior:null,draft:null,draftError:"",texts:["Pay USD 35,000 to affiliate ACCOUNT-9."],
    adjusted:null,review:null,dirty:false,form:null,raw:null});
  state.checkGroup="priority";
 }
@@ -44,7 +44,7 @@ function navigate(name){
 function busy(active){
  $("#main").setAttribute("aria-busy",String(active));
  document.body.classList.toggle("busy",active);
- if(active)$("#message").textContent="";
+ if(active){$("#message").textContent="";$("#message").classList.remove("error");}
 }
 function failure(err,where){
  const msg=tr("No new assessment. ","未產生新的評估。")+(err?.message||tr("Check the input.","請檢查輸入。"));
@@ -68,6 +68,8 @@ async function render(destination=""){
    if(!content)throw Error("Missing view");
    for(const key of ledger.keys())if(Number(key.slice(1))<=start)ledger.delete(key);
    pane.innerHTML=content;
+   const visibleRefs=new Set([...pane.querySelectorAll("[data-json],button[data-act=save]")].map(el=>el.dataset.json||el.dataset.val));
+   for(const key of ledger.keys())if(!visibleRefs.has(key))ledger.delete(key);
    pane.dataset.ready=state.section;
    pane.dataset.render=String(g);
    busy(false);
@@ -91,7 +93,7 @@ function clearDraftResult(){
 }
 document.addEventListener("input",evt=>{
  const node=evt.target;
- if(node.matches("#edit-form input,#raw,#earlier,#texts,#jointJson")){
+ if(node.matches("#edit-form input,#raw,#earlier,#texts,#jointJson,#confirmation input,#confirmation textarea")){
     // An edit in progress invalidates any still outstanding form response.
     if(document.body.classList.contains("busy")){generation++;busy(false);}
  }
@@ -105,6 +107,7 @@ document.addEventListener("input",evt=>{
    user.financeText=node.value;user.financeDirty=true;
    $("#linked-state").textContent=tr("Unsubmitted. The earlier result is stale.","變更尚未送出。先前結果已過時。");
    $("#facility-result").hidden=true;
+   $("#facility-files").hidden=true;
  }
 });
 document.addEventListener("toggle",event=>{
@@ -156,6 +159,7 @@ document.addEventListener("submit",async evt=>{
  }
  if(!isLocal||document.body.classList.contains("busy"))return;
  const g=++generation;busy(true);
+ if(form.id==="json-form"||form.id==="edit-form")clearDraftResult();
  const prev=form.querySelector(".form-error"); if(prev)prev.remove();
  const field=document.createElement("div");field.className="form-error";form.append(field);
  const submit=form.querySelector("button[type=submit],button:not([type])"); if(submit)submit.disabled=true;
@@ -202,7 +206,8 @@ document.addEventListener("submit",async evt=>{
    }
    const result=earlier?await api("compare",{before:earlier,packet:raw}):await api("evaluate",{packet:raw});
    if(g!==generation)return;
-   Object.assign(user,{review:result,packet:JSON.parse(raw),dirty:false,adjusted});
+   Object.assign(user,{review:result,packet:JSON.parse(raw),compared:earlier?JSON.parse(earlier):null,
+      dirty:false,adjusted,raw,prior:earlier,form:form.id==="edit-form"?values:null});
    state.fileTab="review";state.checkGroup="priority";
    return render("#file-result");
  }catch(err){

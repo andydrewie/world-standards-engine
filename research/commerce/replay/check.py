@@ -69,7 +69,7 @@ def audit():
         snapshots.append([when,mat["digest"],r["digest"],g["digest"]])
     e=graph.index(h.LAST,rows=edges)
     return dict(denominators=views,groupSummary=e["counts"],partiesAndLabels=len(e["nodes"]),
-                events=len(rows),edition="explicit-receipt/3",resultDigest=sha(snapshots),
+                events=len(rows),edition="explicit-receipt/3.1",resultDigest=sha(snapshots),
                 controls=dict(execution=0,structuralDateExceptions=0,identifiedOrders=0,
                               timingAdvantageImputedToSoftware=False,avoidedLoss=None))
 

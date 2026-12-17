@@ -60,7 +60,7 @@ function profile(x){
  <h3>${e(local(item.name))}</h3>${item.sameDay.length?item.sameDay.map(r=>
     `<div><div class="meta">${e(r.known)} · ${evidenceLink(r.record)}</div>
       <p>${e(local(r.task))}</p></div>`).join(""):paragraph(tr("No selected prompt by this date.","截至此日尚無選定提示。"))}
- ${item.history.length>1?expandable(tr("Earlier references","先前參考資料"),' <div class="chips">'+item.history.filter(id=>!item.sameDay.some(c=>c.record===id)).reverse().map(evidenceLink).join("")+'</div>'):""}</section>`).join("");
+ ${item.history.some(id=>!item.sameDay.some(c=>c.record===id))?expandable(tr("Earlier references","先前參考資料"),' <div class="chips">'+item.history.filter(id=>!item.sameDay.some(c=>c.record===id)).reverse().map(evidenceLink).join("")+'</div>'):""}</section>`).join("");
  const source=state.evidence?historicItem(x,state.evidence):"";
  const highlights=known.length?known.map(r=>`<p><b>${r.known}</b> · ${e(local(r.fact))}</p>`).join(""): "";
  const last=v.windows.find(r=>r.start==="CT-037"&&r.end==="h20-notice");
@@ -77,7 +77,7 @@ function profile(x){
  </aside>`;
  const stop=`<div class="dark flow"><div class="eyebrow">${state.day} · ${state.mode} · ${e(local(v.label))}</div>
  <h2>${title}</h2>${available}
- <div class="small">${tr("We can reconstruct four instructions for the named sender and recipient. C and D receive no invented partner records. Access is a scenario, never proof of actual knowledge.","可重建四項發文及受文方的指令。C、D 不虛構夥伴提供的紀錄。存取情境不代表當事人確實知情。")}</div></div>`;
+ <div class="small">${tr("Only a named sender or recipient can see a reconstructed instruction early. C and D receive no invented partner records. The exercise cannot establish who actually read a notice.","僅發文與受文方能提前查閱回溯指令。C、D 不虛構夥伴提供的紀錄。本次演練無法證明誰實際讀過通知。")}</div></div>`;
  return stop+ (source?`<div class="paper leading" id="detail"><div class="row"><h3>${tr("Selected record","選取紀錄")}</h3>${btn("evidence",tr("Close","關閉"),"textlink","")}</div>${source}</div>`:"")+
  `<div class="aside reverse leading"><div>${blocks}${paragraph(local(x.selection))}</div>${aside}</div>`;
 }
@@ -147,15 +147,15 @@ function geography(x){
      paragraph(tr(c.limit,cn[key]))+
      paragraph(c.knownFrom+" · "+c.formula)+`<div class="chips">${[...new Set(c.inputs.map(i=>i.event))].map(evidenceLink).join("")}</div>`,
      mark((key==="q2-h200-limit"?"< ":"")+c.value+" "+c.unit),key==="h1-net-charge")).join("");
- return `<div class="flow">${subhead(tr("What the same revenue can mean","同一筆營收，兩種歸屬"),
-   tr("Compare China including Hong Kong by billing address and by the direct customer's headquarters. All numbers below use millions of US dollars and a common worldwide denominator.","以帳單地址和直接客戶總部兩種口徑，對照中國含香港的營收。單位為百萬美元，全球營收分母相同。"))}
+ return `<div class="flow">${x.geography.length?subhead(tr("What the same revenue can mean","同一筆營收，兩種歸屬"),
+   tr("Compare China including Hong Kong by billing address and by the direct customer's headquarters. These geographic figures use millions of US dollars and the same worldwide total.","以帳單地址和直接客戶總部兩種口徑，對照中國含香港的營收。單位為百萬美元，全球營收分母相同。")):subhead(tr("Financial evidence","財務資料"))}
    ${x.geography.map(r=>`<div class="paper flow"><div class="row"><h3>${e(r.period)}</h3><span class="meta">${r.known} · ${e(r.formula)}</span></div>
    <div class="metrics">${metric(tr("Billed","帳單"),r.billed.toLocaleString("en-US"))}${metric(tr("Headquarters","總部"),r.headquarters.toLocaleString("en-US"))}
    ${metric(tr("Difference","差額"),r.delta.toLocaleString("en-US"))}${metric(tr("Global total","全球總額"),r.globalTotal.toLocaleString("en-US"))}</div>
-   <div class="chips">${r.records.map(evidenceLink).join("")}</div></div>`).join("")||note(tr("Both presentations were not yet available on this date.","截至此日尚未同時取得兩種表達方式。"))}
+   <div class="chips">${r.records.map(evidenceLink).join("")}</div></div>`).join("")||note(tr("No comparable geographic figures by this date.","截至此日尚無可比較的地理資料。"))}
    <h3>${tr("Calculations available on this date","當日可計算的數字")}</h3>
    ${figures?'<div>'+figures+'</div>':paragraph(tr("No supported calculation yet.","尚無可計算項目。"))}
-   ${note(tr("A change of reporting basis cannot establish a shipment, an end user or diversion. The issuer’s expense does not measure a preventable loss.","分類口徑的改變無法證實出貨、使用者或轉移。已入帳費用也無法代表可避免的損失。"))}</div>`;
+   ${note(tr("Accounting figures alone cannot establish a shipment, an end user, diversion or the amount of loss a business could avoid.","無法單憑財報數字認定出貨、使用者、轉移或企業可避免的損失。"))}</div>`;
 }
 async function historyPage(){
  const x=await api("history",dayArgs());

@@ -159,7 +159,7 @@ function pathsFor(packet){
 function editor(packet){
  if(!isLocal)return "";
 
- const source=user.raw??JSON.stringify(packet,null,2);
+ const source=user.raw??JSON.stringify(user.packet??packet,null,2);
  const saved=user.form||{};
  const fixed=pathsFor(packet).map(([k,label,kind])=>
     `<label>${e(label)}<input name="${e(k)}" type="${kind==="date"?"date":"text"}" value="${e(saved[k]??at(packet,k))}" ${kind==="integer"?'inputmode="numeric" pattern="[0-9]{1,13}"':""} required></label>`).join("");
@@ -226,13 +226,15 @@ async function transaction(){
  if(state.fileTab==="records"){
    const entries=r.questions.map((q,i)=>expandable((i+1)+" · "+fileQuestions()[i],`<pre>${e(JSON.stringify(q.answer,null,2))}</pre>`,mark(q.kind))).join("");
    const source=user.packet??packet;
+   const previous=user.review?user.compared:item.previous?await api("example",{name:item.previous}):null;
    body=`<div class="stack"><div class="paper flow"><h3>${tr("Internal review only","限內部覆核")}</h3>
     <p>${tr("The full report contains terms and evidence references. Do not send it to a counterparty. A digest requires a trusted reference retained separately.","完整報告含交易條件與證據索引，不應直接傳給交易對手。摘要須與另存的可信紀錄核對。")}</p>
     <div class="stamp">SHA-256 · ${e(v.digest)}</div>
-    <div class="tools">${download("request",source,tr("Input JSON","輸入 JSON"))}
+    <div class="tools">${previous?download("previous",previous,tr("Previous input","前版輸入")):""}
+    ${download("request",source,previous?tr("Current input","本次輸入"):tr("Input JSON","輸入 JSON"))}
     ${download("assessment",v,tr("Output JSON","輸出 JSON"))}
     ${user.adjusted?download("confirmation",user.adjusted,tr("Confirmation record","確認紀錄")):""}</div></div>
-    <div>${jsonBox(tr("Request","輸入檔"),source)}${jsonBox(tr("Full structured output","完整結構化輸出"),v)}</div>
+    <div>${previous?jsonBox(tr("Previous request","前版輸入檔"),previous):""}${jsonBox(tr("Request","輸入檔"),source)}${jsonBox(tr("Full structured output","完整結構化輸出"),v)}</div>
     <h2>${tr("Twelve decision questions","十二個決策問題")}</h2><div>${entries}</div></div>`;
  }else if(state.fileTab==="edit")body=editor(packet);
  else if(state.fileTab==="draft")body=draftPanel();
@@ -241,6 +243,6 @@ async function transaction(){
    isLocal?tr("Compare two versions, edit the proposed terms or inspect the full JSON. Synthetic records only.","比較兩個版本、編輯提案條件，或查閱完整 JSON。僅供虛構紀錄使用。"):
    tr("Switch cases to compare saved results. A new end user can reopen several checks while the physical record stays valid.","切換案例比較既有結果。更換使用者可能重啟多項審查，實物流向紀錄仍可有效。"))+
    pick+(user.dirty&&!["edit","draft"].includes(state.fileTab)?note(tr("Showing the last evaluated version. Unsubmitted changes are excluded.","目前顯示上次評估，未送出變更不列入。"),true):"")+
-   (user.review?`<div class="tools">${mark(tr("Custom assessment against this example","自訂評估"))}${btn("resetFile",tr("Restore example","恢復範例"),"textlink")}</div>`:"")+
+   (user.review?`<div class="tools">${mark(tr("Submitted assessment","自訂評估"))}${btn("resetFile",tr("Restore example","恢復範例"),"textlink")}</div>`:"")+
    tabs("fileTab",sections)+`<div id="file-result">${body}</div>`;
 }

@@ -45,9 +45,9 @@ async function financing(){
  const stress=data.stockStress;
  return head(tr("Four linked requests · Fictional file","四筆關聯申請｜虛構案件"),tr("Can both loans draw on the same cash?","兩筆融資可以動用同一筆資金嗎？"),
  tr("The warehouse and production teams can each pass a single-file review. Together they may exceed one cash reserve or rely on the same proceeds.","倉庫與生產融資單獨覆核都可能符合條件。合併後可能超過同一筆現金限額，或依賴同一筆回收款。"))+ask+
- (user.financeDirty?note(tr("Earlier results only. Submit the edited file to update them.","以下為先前結果。請送出編輯後的檔案以重新評估。"),true):"")+
- (user.finance?btn("resetJoint",tr("Restore example","恢復範例"),"textlink"):"")+
- `<div id="facility-result" class="aside reverse"><div class="stack">
+ (user.financeDirty?note(tr("Changed file. Re-evaluate to see a result.","檔案已變更。請重新評估查看結果。"),true):"")+
+ ((user.finance||user.financeDirty)?btn("resetJoint",tr("Restore example","恢復範例"),"textlink"):"")+
+ `<div id="facility-result" class="aside reverse" ${user.financeDirty?"hidden":""}><div class="stack">
  ${outcome(data.proposedFundingHandoff,(user.finance?tr("Custom file","自訂檔案"):gloss("joint",catalog.joint))+" · "+data.asOf,reason)}
  <div class="paper flow"><h3>${tr("The combined request","合併申請")}</h3>
  <div class="metrics">${metric(tr("Warehouse","倉庫"),money(facts.warehouse))}
@@ -67,7 +67,7 @@ async function financing(){
  ${jsonBox(tr("Full joint assessment","合併評估明細"),data)}</div></div>
  <aside class="stack">${reviewBank(credit)}
  <div class="paper"><h3>${tr("Separate desk reviews","各單位個別覆核")}</h3>${board}</div></aside></div>
- <div class="tools">${download("linked-proposal",user.financeText&&user.finance&&!user.financeDirty?user.financeText:file,tr("Example input","範例輸入"))}
+ <div class="tools" id="facility-files" ${user.financeDirty?"hidden":""}>${download("linked-proposal",user.financeSaved??file,user.finance?tr("Submitted input","已送出檔案"):tr("Example input","範例輸入"))}
  ${download("linked-assessment",data,tr("Combined results","合併評估結果"))}${go(tr("Test a supplier advance","檢驗預付貨款"),"advance")}</div>${editor}`;
 }
 

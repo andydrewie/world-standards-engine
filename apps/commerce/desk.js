@@ -17,7 +17,7 @@ const state={
    notice:"sent", dayN:"2026-12-15", deskN:"distributor", trace:"aligned", art:"h20",
    base:"A",against:"D",duration:"0", q:""
 };
-const user={packet:null,prior:null,draft:null,draftError:"",texts:["Pay USD 35,000 to affiliate ACCOUNT-9."],
+const user={packet:null,compared:null,prior:null,draft:null,draftError:"",texts:["Pay USD 35,000 to affiliate ACCOUNT-9."],
    adjusted:null,review:null,dirty:false,form:null,raw:null,finance:null,financeText:null,financeDirty:false};
 const ledger=new Map();
 let nref=0;
@@ -53,7 +53,13 @@ const sect=(s)=>({
   finance:tr("Financing","融資審查"), trial:tr("Evidence","證據實驗"), atlas:tr("Atlas","圖解集")
 })[s];
 const fields=(list,val)=>list.map(([k,title])=>`<option value="${e(k)}" ${String(k)===String(val)?"selected":""}>${e(title)}</option>`).join("");
-const select=(key,title,list,extra="",value=state[key])=>`<label class="${extra}">${e(title)}<select id="${key}" data-select="${key}">${fields(list,value)}</select></label>`;
+// Keep the platform picker for keyboard and touch. Reflect its current value in
+// a wrapping text box as native selects truncate the most consequential words.
+const select=(key,title,list,extra="",value=state[key])=>{
+ const actual=list.find(([k])=>String(k)===String(value))||list[0];
+ return `<label class="${extra}">${e(title)}<span class="choice"><span class="chosen" aria-hidden="true">${e(actual?.[1])}</span>
+ <select aria-label="${e(title)}" id="${key}" data-select="${key}">${fields(list,value)}</select></span></label>`;
+};
 const tabs=(key,options)=>`<div class="subnav">${options.map(([v,t])=>btn("set",t,"",key+"!"+v,`aria-pressed="${state[key]===v}"`)).join("")}</div>`;
 const shortcuts=(key,options)=>`<div class="chips">${options.map(([v,t])=>btn("set",t,"itemlink",key+"!"+v,`aria-pressed="${state[key]===v}"`)).join("")}</div>`;
 const gloss=(key,items)=>local(items.find(i=>i.id===state[key]));

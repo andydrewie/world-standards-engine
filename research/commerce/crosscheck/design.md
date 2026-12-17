@@ -1,0 +1,22 @@
+# What follows a file across four desks? · 四個部門如何共用查核紀錄？
+
+**Prospective challenge, 17 December 2026 UTC.** Informed machine review. The designer has worked on this system, read the interfaces, some code, policies and existing tests and chose suspected boundaries. No decision for the new files was requested before freezing. This targeted exercise is separate from earlier locks and supplies no human benchmark, prevalence estimate or production authority.
+
+## Same institution and one transaction · 同一機構與同一交易
+
+Construct four dossiers using the [linked agreement](../record/facility.md), [subsequent controls](../record/safety.md), [evidence policy](../record/decisions.md) and [board convention](../operations/joint.md). One internal reviewer may inspect all review-visible records at end of 20 November 2026 for action that day. Receipt handles are institution-wide. Treat declared provenance as truthful and complete. No inference from inaccessible contents. A crosswalk binds the submitted material, without resolving contradictory facts. All data are invented.
+
+The two $17,500 advances against one 800-board lot go to the same collecting affiliate under verified mandates, with different invoices, actions and separately checked instructions. The $35,000 sum exhausts one cash cushion. One reserve covers the bank face and one pool covers the advances. The bank considers a separate documentary presentation. The seller, collection agent, payer, instrument beneficiary and banker have distinct roles even when some identities coincide.
+
+## Frozen decisions · 預定判準
+
+[Expected outcomes](expected.tsv) fix 26 paired decisions and their reasons before any score. R means route to an accountable person for review, Q means seek evidence and H means hold. Score each proposed funding handoff and independent bank handoff exactly. Require both correct for a paired match, zero authority in every returned permission set and continuing examination with 24 November deadline, four days remaining, no honor decision and urgent escalation on a bank stop. Count absent reports separately as failures on these valid bundles. A different issue yielding the right route merits investigation. There is no automatic approval.
+
+* **Core** applies existing review terms. Compare each action’s exact instruction. A recognized outstanding invoice claim stops reliance wherever the authorized reviewer received it. A missing independent check leaves a gap. An unrelated credit examination cannot cancel or decide a sale. Never offset a shortage by counting a copied component annex again.
+* **Extension** tests a stronger proposed internal review. A current denial carries to its precise target even if another team filed it. Do not transfer a denial between unrelated instructions. Only a specifically linked, competent, later correction independent of the declarant can displace a denial. Trace visible named parent sources across files, including admitted historical dependencies. Common descendants alone do not merge two parents. A second independent callback can cure dependence. Both finished-batch dates here purport to be the *one completion day*, and a stocktake ID denotes one immutable line. Disagreement requires a stop to reconcile. A practice that lacks these assumptions needs a different test. Report these results apart from existing requirements.
+
+Compare the candidate with a mechanical procedure for a competent reviewer given the same records. The procedure addresses only the selected risks, assuming unchanged baseline matters are independently checked. It may use no case names, expected answers, candidate judgments or undisclosed facts to decide. Compare its results with the frozen sheet too. This can test omissions and probe a policy choice. It cannot estimate time saved or demonstrate superiority over actual staff.
+
+[Builder](cases.py) uses the public synthetic fixture constructors, supplied scope hashing and schema validation only. Its output is frozen as compressed canonical JSON, with a SHA-256 per proposal in the seal. The first replay must operate on these exact records. No later automatic reissue. Preserve first results including errors. Mark any later changed-candidate replay separately. Local hashes and Git history are internal records, without third-party authentication or time proof.
+
+**先固定預期結果，再執行評估。** 本測試有 26 組虛構檔案。每組分開評估撥款提案及銀行審單，兩者均不構成授權。既有要求與較嚴格的加測分開報告。加測假設同一機構可檢查各部門獲准查閱的資料，查核來源編號跨部門通用，整批只有一個完工日。人工流程由程式模擬，未量測實務人員表現。

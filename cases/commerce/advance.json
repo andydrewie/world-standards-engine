@@ -1,7 +1,7 @@
 {
   "version": "wse.commerce/1",
   "action": "advance",
-  "policyId": "merchant/1",
+  "policyId": "merchant/2",
   "actionDate": "2026-12-15",
   "asOf": "2026-12-15",
   "proposal": {
@@ -126,7 +126,7 @@
       "relation": "contracts-with",
       "to": "maker",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -162,7 +162,7 @@
       "relation": "controls",
       "to": "customer",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -171,7 +171,12 @@
           "roles.endUser": "customer",
           "roles.buyer": "buyer",
           "roles.seller": "maker",
+          "roles.payer": "buyer",
+          "roles.beneficiary": "maker",
+          "roles.consignee": "buyer",
           "roles.owner": "maker",
+          "roles.operator": "operator",
+          "roles.financier": "bank",
           "$regulatory.ownership": null
         },
         "entities": {
@@ -179,7 +184,12 @@
           "endUser": "bf333ee8569edb57e55527acf8ae39c9f3a602d0bbfa02bdca12c89c9e79bf81",
           "buyer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008",
           "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
-          "owner": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671"
+          "payer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008",
+          "beneficiary": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "consignee": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008",
+          "owner": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "operator": "bf310e03f1f3f3827133de2b97a8dc85d1e5c1e93d99061468b544bfc163333c",
+          "financier": "778bf59d4615dfdf2d51a1fb1d2bafed649cbe892d4de9a694cb6c48955388b9"
         }
       }
     },
@@ -189,7 +199,7 @@
       "relation": "owes-performance-under",
       "to": "SALE-45",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -215,7 +225,7 @@
       "relation": "proposes",
       "to": "PO-800",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -225,10 +235,16 @@
           "intent": "maintain-supply",
           "contract": "SALE-45",
           "currency": "USD",
+          "roles.seller": "maker",
+          "roles.payer": "buyer",
+          "roles.beneficiary": "maker",
           "$terms.limitMinor": 5000000
         },
         "entities": {
-          "buyer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008"
+          "buyer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008",
+          "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "payer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008",
+          "beneficiary": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671"
         }
       }
     },
@@ -238,7 +254,7 @@
       "relation": "screens-beneficiary",
       "to": "maker",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -256,6 +272,7 @@
           "route.origin": "US",
           "route.destination": "US",
           "route.leg": "domestic",
+          "$terms.restriction": "clear",
           "$regulatory.partiesScreened": null,
           "$regulatory.flagsResolved": null,
           "$regulatory.listedRestriction": null,
@@ -288,7 +305,7 @@
       "relation": "submits-to",
       "to": "LINE-4",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -311,7 +328,7 @@
       "relation": "arises-from",
       "to": "PO-800",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -337,22 +354,27 @@
       "relation": "collects-under",
       "to": "SALE-45",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
         "terms": {
           "roles.beneficiary": "maker",
           "contract": "SALE-45",
-          "invoice": "INV-8",
-          "roles.payer": "buyer",
+          "roles.buyer": "buyer",
           "roles.seller": "maker",
+          "roles.payer": "buyer",
+          "invoice": "INV-8",
+          "account": "ACCOUNT-7",
+          "currency": "USD",
+          "amountMinor": 3500000,
           "$terms.collectionBasis": "direct"
         },
         "entities": {
           "beneficiary": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
-          "payer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008",
-          "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671"
+          "buyer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008",
+          "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "payer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008"
         }
       }
     },
@@ -362,18 +384,25 @@
       "relation": "receives-at",
       "to": "ACCOUNT-7",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
         "terms": {
           "roles.beneficiary": "maker",
           "account": "ACCOUNT-7",
+          "roles.buyer": "buyer",
+          "roles.seller": "maker",
+          "contract": "SALE-45",
           "roles.payer": "buyer",
-          "currency": "USD"
+          "invoice": "INV-8",
+          "currency": "USD",
+          "amountMinor": 3500000
         },
         "entities": {
           "beneficiary": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "buyer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008",
+          "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
           "payer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008"
         }
       }
@@ -384,7 +413,7 @@
       "relation": "funds",
       "to": "LINE-4",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -408,7 +437,7 @@
       "relation": "supplies",
       "to": "FAB-1",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -422,7 +451,8 @@
           "$finance.alternate": "backup"
         },
         "entities": {
-          "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671"
+          "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "related.backup": "feba77943b612e087c24e31aefa140ec2fe4ad9d13b77b064e3a51c29bf14744"
         }
       }
     },
@@ -432,7 +462,7 @@
       "relation": "underwrites",
       "to": "LINE-4",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -457,7 +487,7 @@
       "relation": "owes-under",
       "to": "SALE-45",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -486,7 +516,7 @@
       "reviewer": "examiner-identity",
       "method": "declaration",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -536,7 +566,7 @@
       "reviewer": "examiner-identity",
       "method": "registry",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -586,7 +616,7 @@
       "reviewer": "examiner-ownership",
       "method": "declaration",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -595,7 +625,12 @@
           "roles.endUser": "customer",
           "roles.buyer": "buyer",
           "roles.seller": "maker",
+          "roles.payer": "buyer",
+          "roles.beneficiary": "maker",
+          "roles.consignee": "buyer",
           "roles.owner": "maker",
+          "roles.operator": "operator",
+          "roles.financier": "bank",
           "$regulatory.ownership": null
         },
         "entities": {
@@ -603,7 +638,12 @@
           "endUser": "bf333ee8569edb57e55527acf8ae39c9f3a602d0bbfa02bdca12c89c9e79bf81",
           "buyer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008",
           "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
-          "owner": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671"
+          "payer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008",
+          "beneficiary": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "consignee": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008",
+          "owner": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "operator": "bf310e03f1f3f3827133de2b97a8dc85d1e5c1e93d99061468b544bfc163333c",
+          "financier": "778bf59d4615dfdf2d51a1fb1d2bafed649cbe892d4de9a694cb6c48955388b9"
         }
       },
       "access": "review",
@@ -627,7 +667,7 @@
       "reviewer": "examiner-ownership",
       "method": "ownership-review",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -636,7 +676,12 @@
           "roles.endUser": "customer",
           "roles.buyer": "buyer",
           "roles.seller": "maker",
+          "roles.payer": "buyer",
+          "roles.beneficiary": "maker",
+          "roles.consignee": "buyer",
           "roles.owner": "maker",
+          "roles.operator": "operator",
+          "roles.financier": "bank",
           "$regulatory.ownership": null
         },
         "entities": {
@@ -644,7 +689,12 @@
           "endUser": "bf333ee8569edb57e55527acf8ae39c9f3a602d0bbfa02bdca12c89c9e79bf81",
           "buyer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008",
           "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
-          "owner": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671"
+          "payer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008",
+          "beneficiary": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "consignee": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008",
+          "owner": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "operator": "bf310e03f1f3f3827133de2b97a8dc85d1e5c1e93d99061468b544bfc163333c",
+          "financier": "778bf59d4615dfdf2d51a1fb1d2bafed649cbe892d4de9a694cb6c48955388b9"
         }
       },
       "access": "review",
@@ -668,7 +718,7 @@
       "reviewer": "examiner-contract",
       "method": "declaration",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -708,7 +758,7 @@
       "reviewer": "examiner-contract",
       "method": "executed-contract",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -748,7 +798,7 @@
       "reviewer": "examiner-mandate",
       "method": "declaration",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -758,10 +808,16 @@
           "intent": "maintain-supply",
           "contract": "SALE-45",
           "currency": "USD",
+          "roles.seller": "maker",
+          "roles.payer": "buyer",
+          "roles.beneficiary": "maker",
           "$terms.limitMinor": 5000000
         },
         "entities": {
-          "buyer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008"
+          "buyer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008",
+          "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "payer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008",
+          "beneficiary": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671"
         }
       },
       "access": "review",
@@ -785,7 +841,7 @@
       "reviewer": "examiner-mandate",
       "method": "signed-mandate",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -795,10 +851,16 @@
           "intent": "maintain-supply",
           "contract": "SALE-45",
           "currency": "USD",
+          "roles.seller": "maker",
+          "roles.payer": "buyer",
+          "roles.beneficiary": "maker",
           "$terms.limitMinor": 5000000
         },
         "entities": {
-          "buyer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008"
+          "buyer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008",
+          "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "payer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008",
+          "beneficiary": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671"
         }
       },
       "access": "review",
@@ -822,7 +884,7 @@
       "reviewer": "examiner-screening",
       "method": "declaration",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -840,6 +902,7 @@
           "route.origin": "US",
           "route.destination": "US",
           "route.leg": "domestic",
+          "$terms.restriction": "clear",
           "$regulatory.partiesScreened": null,
           "$regulatory.flagsResolved": null,
           "$regulatory.listedRestriction": null,
@@ -886,7 +949,7 @@
       "reviewer": "examiner-screening",
       "method": "list-review",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -904,6 +967,7 @@
           "route.origin": "US",
           "route.destination": "US",
           "route.leg": "domestic",
+          "$terms.restriction": "clear",
           "$regulatory.partiesScreened": null,
           "$regulatory.flagsResolved": null,
           "$regulatory.listedRestriction": null,
@@ -950,7 +1014,7 @@
       "reviewer": "examiner-authority",
       "method": "declaration",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -987,7 +1051,7 @@
       "reviewer": "examiner-authority",
       "method": "roster",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -1024,7 +1088,7 @@
       "reviewer": "examiner-invoice",
       "method": "declaration",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -1064,7 +1128,7 @@
       "reviewer": "examiner-invoice",
       "method": "three-way-match",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -1104,22 +1168,27 @@
       "reviewer": "examiner-collection",
       "method": "declaration",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
         "terms": {
           "roles.beneficiary": "maker",
           "contract": "SALE-45",
-          "invoice": "INV-8",
-          "roles.payer": "buyer",
+          "roles.buyer": "buyer",
           "roles.seller": "maker",
+          "roles.payer": "buyer",
+          "invoice": "INV-8",
+          "account": "ACCOUNT-7",
+          "currency": "USD",
+          "amountMinor": 3500000,
           "$terms.collectionBasis": "direct"
         },
         "entities": {
           "beneficiary": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
-          "payer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008",
-          "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671"
+          "buyer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008",
+          "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "payer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008"
         }
       },
       "access": "review",
@@ -1143,22 +1212,27 @@
       "reviewer": "examiner-collection",
       "method": "collection-opinion",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
         "terms": {
           "roles.beneficiary": "maker",
           "contract": "SALE-45",
-          "invoice": "INV-8",
-          "roles.payer": "buyer",
+          "roles.buyer": "buyer",
           "roles.seller": "maker",
+          "roles.payer": "buyer",
+          "invoice": "INV-8",
+          "account": "ACCOUNT-7",
+          "currency": "USD",
+          "amountMinor": 3500000,
           "$terms.collectionBasis": "direct"
         },
         "entities": {
           "beneficiary": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
-          "payer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008",
-          "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671"
+          "buyer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008",
+          "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "payer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008"
         }
       },
       "access": "review",
@@ -1182,18 +1256,25 @@
       "reviewer": "examiner-account",
       "method": "declaration",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
         "terms": {
           "roles.beneficiary": "maker",
           "account": "ACCOUNT-7",
+          "roles.buyer": "buyer",
+          "roles.seller": "maker",
+          "contract": "SALE-45",
           "roles.payer": "buyer",
-          "currency": "USD"
+          "invoice": "INV-8",
+          "currency": "USD",
+          "amountMinor": 3500000
         },
         "entities": {
           "beneficiary": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "buyer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008",
+          "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
           "payer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008"
         }
       },
@@ -1218,18 +1299,25 @@
       "reviewer": "examiner-account",
       "method": "trusted-callback",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
         "terms": {
           "roles.beneficiary": "maker",
           "account": "ACCOUNT-7",
+          "roles.buyer": "buyer",
+          "roles.seller": "maker",
+          "contract": "SALE-45",
           "roles.payer": "buyer",
-          "currency": "USD"
+          "invoice": "INV-8",
+          "currency": "USD",
+          "amountMinor": 3500000
         },
         "entities": {
           "beneficiary": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "buyer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008",
+          "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
           "payer": "8785fed51f921b4eb92438cc8bd3ec9da089dac956d2d2eef63ec6b73ecda008"
         }
       },
@@ -1254,7 +1342,7 @@
       "reviewer": "examiner-liquidity",
       "method": "declaration",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -1292,7 +1380,7 @@
       "reviewer": "examiner-liquidity",
       "method": "cash-reconciliation",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -1330,7 +1418,7 @@
       "reviewer": "examiner-recovery",
       "method": "declaration",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -1344,7 +1432,8 @@
           "$finance.alternate": "backup"
         },
         "entities": {
-          "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671"
+          "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "related.backup": "feba77943b612e087c24e31aefa140ec2fe4ad9d13b77b064e3a51c29bf14744"
         }
       },
       "access": "review",
@@ -1368,7 +1457,7 @@
       "reviewer": "examiner-recovery",
       "method": "recovery-test",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -1382,7 +1471,8 @@
           "$finance.alternate": "backup"
         },
         "entities": {
-          "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671"
+          "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "related.backup": "feba77943b612e087c24e31aefa140ec2fe4ad9d13b77b064e3a51c29bf14744"
         }
       },
       "access": "review",
@@ -1406,7 +1496,7 @@
       "reviewer": "examiner-exposure",
       "method": "declaration",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -1445,7 +1535,7 @@
       "reviewer": "examiner-exposure",
       "method": "exposure-register",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -1484,7 +1574,7 @@
       "reviewer": "examiner-solvency",
       "method": "declaration",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",
@@ -1520,7 +1610,7 @@
       "reviewer": "examiner-solvency",
       "method": "credit-review",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-advance",
         "action": "advance",
         "order": "PO-800",

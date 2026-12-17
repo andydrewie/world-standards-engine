@@ -39,9 +39,11 @@ def _index(packet, specs):
     states = kernel.currency(records, effective, known)
     displaced = set()
     for rec, state in zip(records, states, strict=True):
-        # The validity end of a newer document cannot revive a superseded document.
-        # A restricted correction suspends reliance even when its contents are withheld.
-        if state not in {"later", "not-effective"} and rec["validFrom"] <= effective:
+        # Only an inspectable, competent replacement displaces the old assertion.
+        # A hidden or unverified correction cannot silently clear a live adverse finding.
+        # Expiry of a properly admitted replacement does not revive its predecessor.
+        if (state not in {"later", "not-effective"} and rec["validFrom"] <= effective
+                and rec["access"] == "review" and not _usable_record(rec, specs[rec["link"]])):
             displaced.update(rec["supersedes"])
     indexed, gaps, visible = defaultdict(list), defaultdict(list), []
     for rec, state in zip(records, states, strict=True):

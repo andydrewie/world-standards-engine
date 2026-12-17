@@ -88,7 +88,13 @@ def _priority(r, statuses, c, add):
         recognized = None
     if action == "po" and (statuses.get("purchase") != "supported" or t["cancellable"] is not False):
         recognized = None
-    at_least_short = any(x is not None and p["amountMinor"] > x for x in (v, gross_eligible, remaining))
+    # The best possible missing haircut and senior amount are zero. Never let a
+    # gap in either input conceal that even this optimistic bound is too small.
+    optimistic = None if v is None else max(0, v * (10_000 - (haircut or 0)) // 10_000 - (senior or 0))
+    if action == "factor" and t["faceMinor"] is not None:
+        face_bound = max(0, t["faceMinor"] - (t["paidMinor"] or 0))
+        optimistic = face_bound if optimistic is None else min(optimistic, face_bound)
+    at_least_short = optimistic is not None and p["amountMinor"] > optimistic
     sufficient = "block" if at_least_short else tri(_le(p["amountMinor"], recognized))
     add("security-limit", sufficient, "coverage-" + sufficient, "Collateral control",
         "How much value is left after prior claims?", "扣除先順位權利後還有多少擔保價值？",
@@ -98,7 +104,8 @@ def _priority(r, statuses, c, add):
         refs=["priority", "competing-claims"], source="assignment",
         basis=[basis, v, haircut, senior, p["amountMinor"], recognized])
     c["waterfall"] = {"asset": asset, "valueMinor": v, "afterHaircutMinor": gross_eligible,
-                      "seniorMinor": senior, "residualMinor": remaining, "acceptedInScenarioMinor": recognized,
+                      "seniorMinor": senior, "residualMinor": remaining, "upperBoundMinor": optimistic,
+                      "acceptedInScenarioMinor": recognized,
                       "claimIds": sorted(v["id"] for v in claims), "competingClaimIds": sorted(v["id"] for v in active)}
     return recognized
 
@@ -223,7 +230,8 @@ def assess(r, checks, c):
             "finance.distress proposal.roles.seller", source="insolvency", refs=["solvency"])
     if a in PAY:
         unpaid = _diff(t["faceMinor"], t["paidMinor"])
-        due = tri(_le(amount, unpaid))
+        due = ("block" if t["faceMinor"] is not None and amount > t["faceMinor"]
+               else tri(_le(amount, unpaid)))
         add("invoice-balance", due, "unpaid-" + due, "Accounts payable",
             "How much of the invoice is still unpaid?", "發票尚未清償的餘額是多少？",
             f"The submitted balance is {_usd(unpaid)}.",

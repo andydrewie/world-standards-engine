@@ -1,7 +1,7 @@
 """The fictional merchant's evidence schedule. Link IDs do not come from the caller."""
 from __future__ import annotations
 
-from .wire import ACTIONS, FUNDED, INSTRUMENTS, POLICY, get, sha
+from .wire import ACTIONS, FUNDED, POLICY, get, sha
 
 TRADE = ("export",)
 PAY = ("advance", "reserve", "factor", "inventory", "po")
@@ -15,6 +15,7 @@ USERS = "roles.endUser roles.operator roles.consignee roles.buyer"
 LOT = "product lot quantity site"
 PATH = "route.origin route.destination route.leg"
 CC = "roles.buyer roles.seller contract"
+PAYMENT = CC + " roles.payer roles.beneficiary invoice account currency amountMinor"
 DOSSIER = " ".join("roles." + key for key in
                    ("buyer", "seller", "payer", "beneficiary", "consignee", "owner",
                     "operator", "endUser", "controller", "financier"))
@@ -36,7 +37,7 @@ _schedule = (
     _item("ownership", ACTIONS, "Compliance",
           "Who ultimately owns or controls the counterparty?", "誰最終持有或控制交易對手？",
           "roles.controller", "controls", "roles.endUser",
-          "roles.buyer roles.seller roles.owner $regulatory.ownership", "ownership-review",
+          DOSSIER + " $regulatory.ownership", "ownership-review",
           "party", "Do not attribute authority to another member of the group."),
     _item("contract", ACTIONS, "Legal",
           "Which obligations survive non-delivery?", "未交貨時，哪些義務仍然存在？",
@@ -45,12 +46,12 @@ _schedule = (
           "commercial", "A payment undertaking may survive a separate dispute."),
     _item("mandate", ACTIONS, "Board secretary",
           "Does the mandate cover this purpose and commitment?", "授權範圍是否涵蓋本次目的與承諾？",
-          "roles.buyer", "proposes", "order", "intent contract currency $terms.limitMinor",
+          "roles.buyer", "proposes", "order", "intent contract currency roles.seller roles.payer roles.beneficiary $terms.limitMinor",
           "signed-mandate", "governance", "A review mandate cannot authorize payment."),
     _item("screening", ACTIONS, "Compliance",
           "Were parties, ownership and applicable restrictions checked?", "是否已核對各方、持股與適用限制？",
           "roles.payer", "screens-beneficiary", "roles.beneficiary",
-          DOSSIER + " " + PATH + " $regulatory.partiesScreened $regulatory.flagsResolved"
+          DOSSIER + " " + PATH + " $terms.restriction $regulatory.partiesScreened $regulatory.flagsResolved"
           " $regulatory.listedRestriction $regulatory.knownViolation $regulatory.kycVerified"
           " $regulatory.ofacNexus $regulatory.ofacScreened $regulatory.ofacDirect"
           " $regulatory.ofacControl $regulatory.ofacAuthorization $regulatory.ownership",
@@ -112,11 +113,11 @@ _schedule = (
     _item("collection", PAY, "Legal",
           "Who can collect and discharge this obligation?", "付款給誰才能清償這筆債務？",
           "roles.beneficiary", "collects-under", "contract",
-          "invoice roles.payer roles.seller $terms.collectionBasis", "collection-opinion",
+          PAYMENT + " $terms.collectionBasis", "collection-opinion",
           "assignment", "A collection mandate differs from assignment and from priority."),
     _item("account", PAY, "Treasury",
           "Did a known contact confirm the account independently?", "是否透過原有聯絡管道獨立確認收款帳戶？",
-          "roles.beneficiary", "receives-at", "account", "roles.payer currency",
+          "roles.beneficiary", "receives-at", "account", PAYMENT,
           "trusted-callback", "commercial", "Do not call a number supplied in the change request."),
     _item("liquidity", FUNDED, "Treasury",
           "Which unrestricted cash and dated commitments are verified?", "哪些可動用現金與到期支出已核實？",
@@ -145,7 +146,7 @@ _schedule = (
           "Rights against the borrowing entity and the wafer supplier can differ."),
     _item("priority", ASSET + ("reserve",), "Secured lending",
           "Whose claim attaches, with what priority and value?", "哪些權利有效，順位與價值如何？",
-          "roles.financier", "claims", "facility", "invoice lot $terms.claims $terms.security"
+          "roles.financier", "claims", "facility", "invoice lot roles.seller roles.buyer $terms.claims $terms.security"
           " $terms.collateralMinor $terms.haircutBps $terms.seniorMinor $terms.asset",
           "priority-opinion", "assignment", "A registry hit is a lead. Search scope and local law matter."),
     _item("assignment", ("factor",), "Receivables counsel",
@@ -165,13 +166,13 @@ _schedule = (
     _item("undertaking", CREDIT, "Issuing bank",
           "Which independent instrument governs this presentation?", "提示應適用哪一份獨立付款承諾？",
           "roles.financier", "issues", "instrument",
-          "roles.beneficiary $terms.instrumentType $terms.expiry $terms.law $terms.bankRole"
+          "roles.beneficiary currency $terms.instrumentType $terms.expiry $terms.law $terms.bankRole"
           " $terms.faceMinor $terms.independent", "instrument-review", "instrument",
           "The bank's undertaking, applicant reimbursement and sale are distinct."),
     _item("presentation", CREDIT, "Document examiner",
           "Did the bank receive a timely complying presentation?", "銀行是否在期限內收到相符提示？",
           "roles.beneficiary", "presents-under", "instrument",
-          "$terms.presentedOn $terms.documents $terms.fraudConcern $terms.injunction"
+          "amountMinor currency $terms.presentedOn $terms.documents $terms.fraudConcern $terms.injunction"
           " $terms.bankDeadline", "document-check", "instrument",
           "The bank or counsel must preserve the live response deadline."),
     _item("control", ("acquire",), "Investment committee",
@@ -187,7 +188,18 @@ def required(action):
 
 
 def _read(request, path):
-    return get(request, path[1:]) if path.startswith("$") else get(request["proposal"], path)
+    value = get(request, path[1:]) if path.startswith("$") else get(request["proposal"], path)
+    # A packet can contain observations that were not available to the reviewer.
+    # A later record cannot change an earlier scope digest.
+    if path in {"$finance.ladder", "$terms.claims"}:
+        return sorted((row for row in value if row["recordedOn"] <= request["asOf"]),
+                      key=lambda row: row["id"])
+    if path == "$custody" and value:
+        return {**value, "events": sorted(
+            (row for row in value["events"] if row["recordedOn"] <= request["asOf"]
+             and row["observedOn"] <= request["actionDate"] and row["access"] == "review"),
+            key=lambda row: (row["observedOn"], row["id"]))}
+    return value
 
 
 def bind(request, spec):
@@ -200,6 +212,17 @@ def bind(request, spec):
         terms[path] = sha(item) if isinstance(item, (dict, list)) else item
         if path.startswith("roles."):
             parties[path.split(".")[1]] = sha(entities[item]) if item in entities else None
+        related = set()
+        if path == "$finance.alternate" and item:
+            related.add(item)
+        if path == "$custody" and item:
+            if item["current"]:
+                related.add(item["current"])
+            related.update(e[side] for e in item["events"] for side in ("source", "recipient"))
+        if path == "$terms.claims":
+            related.update(row["creditor"] for row in item if row["state"] != "released")
+        for other in sorted(related):
+            parties["related." + other] = sha(entities[other]) if other in entities else None
     return {"policy": POLICY, "case": request["proposal"]["id"], "action": request["action"],
             "order": request["proposal"]["order"], "terms": terms, "entities": parties}
 

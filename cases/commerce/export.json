@@ -1,7 +1,7 @@
 {
   "version": "wse.commerce/1",
   "action": "export",
-  "policyId": "merchant/1",
+  "policyId": "merchant/2",
   "actionDate": "2026-12-15",
   "asOf": "2026-12-15",
   "proposal": {
@@ -126,7 +126,7 @@
       "relation": "contracts-with",
       "to": "maker",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -162,7 +162,7 @@
       "relation": "controls",
       "to": "customer",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -171,7 +171,12 @@
           "roles.endUser": "customer",
           "roles.buyer": "reseller",
           "roles.seller": "maker",
+          "roles.payer": "reseller",
+          "roles.beneficiary": "maker",
+          "roles.consignee": "reseller",
           "roles.owner": "maker",
+          "roles.operator": "operator",
+          "roles.financier": "bank",
           "$regulatory.ownership": "d601ef310b1914b50b2a413915d381fcba3137003c60ac78190cb3b72a3ee9aa"
         },
         "entities": {
@@ -179,7 +184,12 @@
           "endUser": "7c149da42327a43fb38ae4052eaef33b085b15f20d21754a8e4c10a7194c4c2a",
           "buyer": "df90a043e64308c88c92dda00b2cfa242a86dac7295d33c22643c017761728ef",
           "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
-          "owner": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671"
+          "payer": "df90a043e64308c88c92dda00b2cfa242a86dac7295d33c22643c017761728ef",
+          "beneficiary": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "consignee": "df90a043e64308c88c92dda00b2cfa242a86dac7295d33c22643c017761728ef",
+          "owner": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "operator": "82248df50b17762ec9440b416edb9bb32281259dba13782ac7cfb90d1148469c",
+          "financier": "778bf59d4615dfdf2d51a1fb1d2bafed649cbe892d4de9a694cb6c48955388b9"
         }
       }
     },
@@ -189,7 +199,7 @@
       "relation": "owes-performance-under",
       "to": "SALE-45",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -215,7 +225,7 @@
       "relation": "proposes",
       "to": "PO-800",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -225,10 +235,16 @@
           "intent": "deliver-order",
           "contract": "SALE-45",
           "currency": "USD",
+          "roles.seller": "maker",
+          "roles.payer": "reseller",
+          "roles.beneficiary": "maker",
           "$terms.limitMinor": 400000000
         },
         "entities": {
-          "buyer": "df90a043e64308c88c92dda00b2cfa242a86dac7295d33c22643c017761728ef"
+          "buyer": "df90a043e64308c88c92dda00b2cfa242a86dac7295d33c22643c017761728ef",
+          "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "payer": "df90a043e64308c88c92dda00b2cfa242a86dac7295d33c22643c017761728ef",
+          "beneficiary": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671"
         }
       }
     },
@@ -238,7 +254,7 @@
       "relation": "screens-beneficiary",
       "to": "maker",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -256,6 +272,7 @@
           "route.origin": "US",
           "route.destination": "SG",
           "route.leg": "export",
+          "$terms.restriction": "clear",
           "$regulatory.partiesScreened": true,
           "$regulatory.flagsResolved": true,
           "$regulatory.listedRestriction": false,
@@ -288,7 +305,7 @@
       "relation": "submits-to",
       "to": "LINE-4",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -311,7 +328,7 @@
       "relation": "specified-by",
       "to": "PO-800",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -331,7 +348,7 @@
       "relation": "takes-delivery-of",
       "to": "MOVE-18",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -359,7 +376,7 @@
       "relation": "provides-access-to",
       "to": "customer",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -390,7 +407,7 @@
       "relation": "uses",
       "to": "AC-8",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -425,7 +442,7 @@
       "relation": "covers-transfer-of",
       "to": "MOVE-18",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -486,7 +503,7 @@
       "relation": "contains",
       "to": "LOT-08",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -502,7 +519,9 @@
         },
         "entities": {
           "owner": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
-          "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671"
+          "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "related.depot": "60db998175bcebb589abaa7bf6f675eaa5bf2cc7331cd61109f5beb0ad88a49b",
+          "related.maker": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671"
         }
       }
     },
@@ -512,7 +531,7 @@
       "relation": "qualified-for",
       "to": "AC-8",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -532,7 +551,7 @@
       "relation": "owes-under",
       "to": "SALE-45",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -561,7 +580,7 @@
       "reviewer": "examiner-identity",
       "method": "declaration",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -611,7 +630,7 @@
       "reviewer": "examiner-identity",
       "method": "registry",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -661,7 +680,7 @@
       "reviewer": "examiner-ownership",
       "method": "declaration",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -670,7 +689,12 @@
           "roles.endUser": "customer",
           "roles.buyer": "reseller",
           "roles.seller": "maker",
+          "roles.payer": "reseller",
+          "roles.beneficiary": "maker",
+          "roles.consignee": "reseller",
           "roles.owner": "maker",
+          "roles.operator": "operator",
+          "roles.financier": "bank",
           "$regulatory.ownership": "d601ef310b1914b50b2a413915d381fcba3137003c60ac78190cb3b72a3ee9aa"
         },
         "entities": {
@@ -678,7 +702,12 @@
           "endUser": "7c149da42327a43fb38ae4052eaef33b085b15f20d21754a8e4c10a7194c4c2a",
           "buyer": "df90a043e64308c88c92dda00b2cfa242a86dac7295d33c22643c017761728ef",
           "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
-          "owner": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671"
+          "payer": "df90a043e64308c88c92dda00b2cfa242a86dac7295d33c22643c017761728ef",
+          "beneficiary": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "consignee": "df90a043e64308c88c92dda00b2cfa242a86dac7295d33c22643c017761728ef",
+          "owner": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "operator": "82248df50b17762ec9440b416edb9bb32281259dba13782ac7cfb90d1148469c",
+          "financier": "778bf59d4615dfdf2d51a1fb1d2bafed649cbe892d4de9a694cb6c48955388b9"
         }
       },
       "access": "review",
@@ -702,7 +731,7 @@
       "reviewer": "examiner-ownership",
       "method": "ownership-review",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -711,7 +740,12 @@
           "roles.endUser": "customer",
           "roles.buyer": "reseller",
           "roles.seller": "maker",
+          "roles.payer": "reseller",
+          "roles.beneficiary": "maker",
+          "roles.consignee": "reseller",
           "roles.owner": "maker",
+          "roles.operator": "operator",
+          "roles.financier": "bank",
           "$regulatory.ownership": "d601ef310b1914b50b2a413915d381fcba3137003c60ac78190cb3b72a3ee9aa"
         },
         "entities": {
@@ -719,7 +753,12 @@
           "endUser": "7c149da42327a43fb38ae4052eaef33b085b15f20d21754a8e4c10a7194c4c2a",
           "buyer": "df90a043e64308c88c92dda00b2cfa242a86dac7295d33c22643c017761728ef",
           "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
-          "owner": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671"
+          "payer": "df90a043e64308c88c92dda00b2cfa242a86dac7295d33c22643c017761728ef",
+          "beneficiary": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "consignee": "df90a043e64308c88c92dda00b2cfa242a86dac7295d33c22643c017761728ef",
+          "owner": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "operator": "82248df50b17762ec9440b416edb9bb32281259dba13782ac7cfb90d1148469c",
+          "financier": "778bf59d4615dfdf2d51a1fb1d2bafed649cbe892d4de9a694cb6c48955388b9"
         }
       },
       "access": "review",
@@ -743,7 +782,7 @@
       "reviewer": "examiner-contract",
       "method": "declaration",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -783,7 +822,7 @@
       "reviewer": "examiner-contract",
       "method": "executed-contract",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -823,7 +862,7 @@
       "reviewer": "examiner-mandate",
       "method": "declaration",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -833,10 +872,16 @@
           "intent": "deliver-order",
           "contract": "SALE-45",
           "currency": "USD",
+          "roles.seller": "maker",
+          "roles.payer": "reseller",
+          "roles.beneficiary": "maker",
           "$terms.limitMinor": 400000000
         },
         "entities": {
-          "buyer": "df90a043e64308c88c92dda00b2cfa242a86dac7295d33c22643c017761728ef"
+          "buyer": "df90a043e64308c88c92dda00b2cfa242a86dac7295d33c22643c017761728ef",
+          "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "payer": "df90a043e64308c88c92dda00b2cfa242a86dac7295d33c22643c017761728ef",
+          "beneficiary": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671"
         }
       },
       "access": "review",
@@ -860,7 +905,7 @@
       "reviewer": "examiner-mandate",
       "method": "signed-mandate",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -870,10 +915,16 @@
           "intent": "deliver-order",
           "contract": "SALE-45",
           "currency": "USD",
+          "roles.seller": "maker",
+          "roles.payer": "reseller",
+          "roles.beneficiary": "maker",
           "$terms.limitMinor": 400000000
         },
         "entities": {
-          "buyer": "df90a043e64308c88c92dda00b2cfa242a86dac7295d33c22643c017761728ef"
+          "buyer": "df90a043e64308c88c92dda00b2cfa242a86dac7295d33c22643c017761728ef",
+          "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "payer": "df90a043e64308c88c92dda00b2cfa242a86dac7295d33c22643c017761728ef",
+          "beneficiary": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671"
         }
       },
       "access": "review",
@@ -897,7 +948,7 @@
       "reviewer": "examiner-screening",
       "method": "declaration",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -915,6 +966,7 @@
           "route.origin": "US",
           "route.destination": "SG",
           "route.leg": "export",
+          "$terms.restriction": "clear",
           "$regulatory.partiesScreened": true,
           "$regulatory.flagsResolved": true,
           "$regulatory.listedRestriction": false,
@@ -961,7 +1013,7 @@
       "reviewer": "examiner-screening",
       "method": "list-review",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -979,6 +1031,7 @@
           "route.origin": "US",
           "route.destination": "SG",
           "route.leg": "export",
+          "$terms.restriction": "clear",
           "$regulatory.partiesScreened": true,
           "$regulatory.flagsResolved": true,
           "$regulatory.listedRestriction": false,
@@ -1025,7 +1078,7 @@
       "reviewer": "examiner-authority",
       "method": "declaration",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -1062,7 +1115,7 @@
       "reviewer": "examiner-authority",
       "method": "roster",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -1099,7 +1152,7 @@
       "reviewer": "examiner-classification",
       "method": "declaration",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -1133,7 +1186,7 @@
       "reviewer": "examiner-classification",
       "method": "technical-review",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -1167,7 +1220,7 @@
       "reviewer": "examiner-consignee",
       "method": "declaration",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -1209,7 +1262,7 @@
       "reviewer": "examiner-consignee",
       "method": "consignee-review",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -1251,7 +1304,7 @@
       "reviewer": "examiner-end-user",
       "method": "declaration",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -1296,7 +1349,7 @@
       "reviewer": "examiner-end-user",
       "method": "user-review",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -1341,7 +1394,7 @@
       "reviewer": "examiner-end-use",
       "method": "declaration",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -1390,7 +1443,7 @@
       "reviewer": "examiner-end-use",
       "method": "use-review",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -1439,7 +1492,7 @@
       "reviewer": "examiner-license",
       "method": "declaration",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -1514,7 +1567,7 @@
       "reviewer": "examiner-license",
       "method": "authority-review",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -1589,7 +1642,7 @@
       "reviewer": "examiner-custody",
       "method": "declaration",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -1605,7 +1658,9 @@
         },
         "entities": {
           "owner": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
-          "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671"
+          "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "related.depot": "60db998175bcebb589abaa7bf6f675eaa5bf2cc7331cd61109f5beb0ad88a49b",
+          "related.maker": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671"
         }
       },
       "access": "review",
@@ -1629,7 +1684,7 @@
       "reviewer": "examiner-custody",
       "method": "physical-reconciliation",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -1645,7 +1700,9 @@
         },
         "entities": {
           "owner": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
-          "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671"
+          "seller": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671",
+          "related.depot": "60db998175bcebb589abaa7bf6f675eaa5bf2cc7331cd61109f5beb0ad88a49b",
+          "related.maker": "515241f2c9a342fbd664b5cb298d6475b1ec84296d1c55921977ae252f446671"
         }
       },
       "access": "review",
@@ -1669,7 +1726,7 @@
       "reviewer": "examiner-site",
       "method": "declaration",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -1703,7 +1760,7 @@
       "reviewer": "examiner-site",
       "method": "site-audit",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -1737,7 +1794,7 @@
       "reviewer": "examiner-solvency",
       "method": "declaration",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",
@@ -1773,7 +1830,7 @@
       "reviewer": "examiner-solvency",
       "method": "credit-review",
       "scope": {
-        "policy": "merchant/1",
+        "policy": "merchant/2",
         "case": "CASE-export",
         "action": "export",
         "order": "PO-800",

@@ -8,7 +8,7 @@ import unicodedata
 from datetime import date
 
 PROTOCOL = "wse.commerce/1"
-POLICY = "merchant/1"
+POLICY = "merchant/2"
 MAX_BYTES = 2_000_000
 MAX_INTEGER = (1 << 53) - 1
 ACTIONS = ("export", "advance", "reserve", "factor", "inventory", "po", "credit", "guarantee", "acquire")

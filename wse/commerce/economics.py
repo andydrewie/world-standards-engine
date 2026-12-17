@@ -259,6 +259,9 @@ def complete(packet, c, secured, checks):
     every = len(known) == len(bounds)
     if c["reserveUpperBoundMinor"] is not None:
         known.append(c["reserveUpperBoundMinor"])
+    optimistic = c.get("waterfall", {}).get("upperBoundMinor")
+    if optimistic is not None:
+        known.append(optimistic)
     c["upperBoundMinor"] = min(known) if known else None
     c["maximumMinor"] = min(known) if every and min(known) >= 0 else None
     c["bindingLimits"] = sorted(k for k, v in bounds.items() if v is not None and v == c["upperBoundMinor"])

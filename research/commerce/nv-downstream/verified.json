@@ -1,0 +1,584 @@
+{
+  "cutoff": "2026-12-17",
+  "areas": [
+    "United States",
+    "Taiwan",
+    "China including Hong Kong",
+    "Residual"
+  ],
+  "observations": 108,
+  "sources": 83,
+  "issuers": 16,
+  "origins": 75,
+  "versionAfterDateline": {
+    "DN-A3": [
+      "2023-05-10",
+      "2023-05-11"
+    ],
+    "DN-ASUS": [
+      "2023-06-09",
+      "2024-03-25"
+    ],
+    "DN-AZ21": [
+      "2021-06-01",
+      "2025-06-25"
+    ],
+    "DN-AZ22": [
+      "2022-06-01",
+      "2025-06-18"
+    ],
+    "DN-CWDL": [
+      "2026-12-08",
+      "2026-12-11"
+    ],
+    "DN-CWGB": [
+      "2025-02-04",
+      "2026-10-22"
+    ],
+    "DN-CWH": [
+      "2023-03-21",
+      "2026-10-22"
+    ],
+    "DN-DELL": [
+      "2023-01-17",
+      "2023-01-31"
+    ],
+    "DN-FOX24": [
+      "2024-11-18",
+      "2026-12-14"
+    ],
+    "DN-GIGA": [
+      "2026-10-06",
+      "2026-10-07"
+    ],
+    "DN-GIGAC": [
+      "2026-12-01",
+      "2026-12-07"
+    ],
+    "DN-NET23": [
+      "2023-04-04",
+      "2024-05-23"
+    ],
+    "DN-NET24": [
+      "2024-03-19",
+      "2024-12-12"
+    ],
+    "DN-NET25": [
+      "2025-03-19",
+      "2025-09-23"
+    ],
+    "DN-P5": [
+      "2023-07-26",
+      "2023-08-14"
+    ],
+    "DN-WIS26": [
+      "2026-07-21",
+      "2026-07-30"
+    ]
+  },
+  "types": {
+    "issuer release": 32,
+    "filing": 36,
+    "filed exhibit": 13,
+    "company profile": 1,
+    "company directory": 1
+  },
+  "files": {
+    "ecosystem.json": "34d0310053cc94db6d14708413720cf37445e4d07c7cb179a6aa3072304e3782",
+    "sources.json": "aeb82715a87f21c2edb523cdc91536d46af22dc01e2296289f35f4f4706ea7ee",
+    "tables.json": "448536301d758cffe1e2f1de7b493519f550c35027ff9c114d18011b39ca0736",
+    "context.json": "fd15939502ab228d7235bfdd165bb2d0840914b471f8f1fc5218d530737842f4",
+    "anchors.py": "682628b80de4ea0d508210ebe23a29395ee2ed82036490a5bccff6b037ae2a70",
+    "extract.py": "70b6a631ee94b846547f9a33137b039ada1459050df2b948cb08df9facf1d7ec",
+    "geography.py": "6354cc77a4420a380780584448cde2b74d7e06ba040f3d0701c9e99aed082ff3",
+    "revisions.py": "aa4f2b0c4e8e858efed2c0ae8a6a90e57b31282cd0a5ecb80968eacbb01e10f9",
+    "checks.py": "9e83b0c6c2d625cf5e407e0d7ed7fa135be571c34bc9c92301196ec7391bbeed",
+    "verify.py": "262a61c9b80f16212b9c55f2312cc0a6914da330ee0a0e5af8da30856f794263"
+  },
+  "raw": {
+    "bytes": 86958145,
+    "sourceBodies": 83,
+    "paragraphSpans": 157,
+    "locatorTerms": 339,
+    "geographicTables": 12,
+    "indexBodies": 6,
+    "filingIndexMatches": 49
+  },
+  "crossCheck": {
+    "nv-finance": {
+      "DN-CW26Q3": "CW-26Q3",
+      "DN-CW40": "CW-DDTL40A",
+      "DN-CW45": "CW-DDTL45A",
+      "DN-CW55": "CW-DDTL55A",
+      "DN-CWF": "CW-C1",
+      "DN-CWNV": "CW-MSA",
+      "DN-CWON": "CW-ORDER",
+      "DN-CWS": "CW-IPO",
+      "DN-NV-K22": "NV-FY2022",
+      "DN-NV-K23": "NV-FY2023",
+      "DN-NV-K24": "NV-FY2024",
+      "DN-NV-K25": "NV-FY2025",
+      "DN-NV-K26": "NV-FY2026",
+      "DN-NV-Q251": "NV-FY2025Q1",
+      "DN-NV-Q252": "NV-FY2025Q2",
+      "DN-NV-Q253": "NV-FY2025Q3",
+      "DN-NV-Q261": "NV-FY2026Q1",
+      "DN-NV-Q262": "NV-FY2026Q2",
+      "DN-NV-Q263": "NV-FY2026Q3",
+      "DN-NV-Q271": "NV-FY2027Q1",
+      "DN-NV-Q272": "NV-FY2027Q2",
+      "DN-NV-Q273": "NV-FY2027Q3",
+      "DN-NVSE": "NV-CW"
+    },
+    "nvidia": {
+      "DN-CW25": "CWK",
+      "DN-CWON": "CW8",
+      "DN-NV-K24": "K24",
+      "DN-NV-K25": "K25",
+      "DN-NV-K26": "K26",
+      "DN-NV-Q253": "Q324",
+      "DN-NV-Q261": "Q126",
+      "DN-NV-Q262": "Q226",
+      "DN-NV-Q263": "Q326",
+      "DN-NV-Q271": "Q127",
+      "DN-NV-Q272": "Q227",
+      "DN-NV-Q273": "Q327",
+      "DN-SM27Q1": "SMQ"
+    },
+    "worldwideRevenueCrossCheckUSDm": {
+      "K24": 60922,
+      "Q251": 26044,
+      "Q252": 30040,
+      "Q253": 35082,
+      "K25": 130497,
+      "Q261": 44062,
+      "Q262": 46743,
+      "Q263": 57006,
+      "K26": 215938,
+      "Q271": 81615,
+      "Q272": 96221,
+      "Q273": 115844
+    },
+    "independentChinaChangesUSDm": [
+      4137,
+      5353
+    ]
+  },
+  "supplementary": {
+    "CT-015": {
+      "sameRecordedBody": false,
+      "primaryTested": true,
+      "siblingMetadataTested": true
+    },
+    "CT-021": {
+      "sameRecordedBody": true,
+      "primaryTested": true,
+      "siblingMetadataTested": true
+    }
+  },
+  "contractToDisclosure": {
+    "DN-068": {
+      "documentDay": "2023-02-22",
+      "publicCopyDay": "2025-03-03",
+      "elapsedDays": 740
+    },
+    "DN-070": {
+      "documentDay": "2023-04-10",
+      "publicCopyDay": "2025-09-25",
+      "elapsedDays": 899
+    },
+    "DN-075": {
+      "documentDay": "2023-12-10",
+      "publicCopyDay": "2025-09-30",
+      "elapsedDays": 660
+    },
+    "DN-073": {
+      "documentDay": "2025-05-08",
+      "publicCopyDay": "2025-09-25",
+      "elapsedDays": 140
+    },
+    "DN-095": {
+      "documentDay": "2023-07-30",
+      "publicCopyDay": "2025-03-03",
+      "elapsedDays": 582
+    },
+    "DN-098": {
+      "documentDay": "2024-05-16",
+      "publicCopyDay": "2025-03-03",
+      "elapsedDays": 291
+    },
+    "DN-103": {
+      "documentDay": "2026-03-30",
+      "publicCopyDay": "2026-03-31",
+      "elapsedDays": 1
+    },
+    "DN-104": {
+      "documentDay": "2026-08-07",
+      "publicCopyDay": "2026-08-10",
+      "elapsedDays": 3
+    },
+    "DN-105": {
+      "documentDay": "2026-12-11",
+      "publicCopyDay": "2026-12-14",
+      "elapsedDays": 3
+    },
+    "DN-069": {
+      "documentDay": "2025-09-09",
+      "publicCopyDay": "2025-09-15",
+      "elapsedDays": 6
+    },
+    "DN-072": {
+      "documentDay": "2025-09-23",
+      "publicCopyDay": "2025-09-25",
+      "elapsedDays": 2
+    },
+    "DN-074": {
+      "documentDay": "2025-09-25",
+      "publicCopyDay": "2025-09-30",
+      "elapsedDays": 5
+    }
+  },
+  "comparisons": {
+    "25H1": {
+      "billing": "Q252.25H1",
+      "headquarters": "(Q263.25M9 - Q263.25Q3)",
+      "available": "2025-11-19",
+      "billingUSDm": [
+        26518,
+        10113,
+        6158,
+        13295
+      ],
+      "headquartersUSDm": [
+        34253,
+        11176,
+        9088,
+        1567
+      ],
+      "worldUSDm": 56084,
+      "changeUSDm": [
+        7735,
+        1063,
+        2930,
+        -11728
+      ],
+      "minimumUSDm": 11728,
+      "minimumPercent": 20.911,
+      "roundingUSDm": [
+        11726.0,
+        11730.0
+      ],
+      "worldRadiusUSDm": 0.5
+    },
+    "25Q3": {
+      "billing": "Q253.25Q3",
+      "headquarters": "Q263.25Q3",
+      "available": "2025-11-19",
+      "billingUSDm": [
+        14800,
+        5153,
+        5416,
+        9713
+      ],
+      "headquartersUSDm": [
+        19620,
+        6188,
+        8142,
+        1132
+      ],
+      "worldUSDm": 35082,
+      "changeUSDm": [
+        4820,
+        1035,
+        2726,
+        -8581
+      ],
+      "minimumUSDm": 8581,
+      "minimumPercent": 24.46,
+      "roundingUSDm": [
+        8579.5,
+        8582.5
+      ],
+      "worldRadiusUSDm": 0.5
+    },
+    "25M9": {
+      "billing": "Q253.25M9",
+      "headquarters": "Q263.25M9",
+      "available": "2025-11-19",
+      "billingUSDm": [
+        41318,
+        15266,
+        11574,
+        23008
+      ],
+      "headquartersUSDm": [
+        53873,
+        17364,
+        17230,
+        2699
+      ],
+      "worldUSDm": 91166,
+      "changeUSDm": [
+        12555,
+        2098,
+        5656,
+        -20309
+      ],
+      "minimumUSDm": 20309,
+      "minimumPercent": 22.277,
+      "roundingUSDm": [
+        20307.5,
+        20310.5
+      ],
+      "worldRadiusUSDm": 0.5
+    },
+    "26H1": {
+      "billing": "Q262.26H1",
+      "headquarters": "(Q263.26M9 - Q263.26Q3)",
+      "available": "2025-11-19",
+      "billingUSDm": [
+        44209,
+        15687,
+        8291,
+        22618
+      ],
+      "headquartersUSDm": [
+        58582,
+        16550,
+        13644,
+        2029
+      ],
+      "worldUSDm": 90805,
+      "changeUSDm": [
+        14373,
+        863,
+        5353,
+        -20589
+      ],
+      "minimumUSDm": 20589,
+      "minimumPercent": 22.674,
+      "roundingUSDm": [
+        20587.0,
+        20591.0
+      ],
+      "worldRadiusUSDm": 0.5
+    },
+    "FY24": {
+      "billing": "K24.FY24",
+      "headquarters": "K26.FY24",
+      "available": "2026-02-25",
+      "billingUSDm": [
+        26966,
+        13405,
+        10306,
+        10245
+      ],
+      "headquartersUSDm": [
+        31533,
+        14912,
+        12330,
+        2147
+      ],
+      "worldUSDm": 60922,
+      "changeUSDm": [
+        4567,
+        1507,
+        2024,
+        -8098
+      ],
+      "minimumUSDm": 8098,
+      "minimumPercent": 13.292,
+      "roundingUSDm": [
+        8097.0,
+        8099.0
+      ],
+      "worldRadiusUSDm": 0.5
+    },
+    "FY25": {
+      "billing": "K25.FY25",
+      "headquarters": "K26.FY25",
+      "available": "2026-02-25",
+      "billingUSDm": [
+        61257,
+        20573,
+        17108,
+        31559
+      ],
+      "headquartersUSDm": [
+        77482,
+        23600,
+        25048,
+        4367
+      ],
+      "worldUSDm": 130497,
+      "changeUSDm": [
+        16225,
+        3027,
+        7940,
+        -27192
+      ],
+      "minimumUSDm": 27192,
+      "minimumPercent": 20.837,
+      "roundingUSDm": [
+        27190.5,
+        27193.5
+      ],
+      "worldRadiusUSDm": 0.5
+    },
+    "25Q4": {
+      "billing": "(K25.FY25 - Q253.25M9)",
+      "headquarters": "(K26.FY25 - Q263.25M9)",
+      "available": "2026-02-25",
+      "billingUSDm": [
+        19939,
+        5307,
+        5534,
+        8551
+      ],
+      "headquartersUSDm": [
+        23609,
+        6236,
+        7818,
+        1668
+      ],
+      "worldUSDm": 39331,
+      "changeUSDm": [
+        3670,
+        929,
+        2284,
+        -6883
+      ],
+      "minimumUSDm": 6883,
+      "minimumPercent": 17.5,
+      "roundingUSDm": [
+        6880.0,
+        6886.0
+      ],
+      "worldRadiusUSDm": 1.0
+    },
+    "26Q1": {
+      "billing": "Q261.26Q1",
+      "headquarters": "Q271.26Q1",
+      "available": "2026-05-20",
+      "billingUSDm": [
+        20739,
+        7158,
+        5522,
+        10643
+      ],
+      "headquartersUSDm": [
+        25685,
+        7648,
+        9659,
+        1070
+      ],
+      "worldUSDm": 44062,
+      "changeUSDm": [
+        4946,
+        490,
+        4137,
+        -9573
+      ],
+      "minimumUSDm": 9573,
+      "minimumPercent": 21.726,
+      "roundingUSDm": [
+        9571.5,
+        9574.5
+      ],
+      "worldRadiusUSDm": 0.5
+    },
+    "26Q2": {
+      "billing": "Q262.26Q2",
+      "headquarters": "((Q263.26M9 - Q263.26Q3) - Q271.26Q1)",
+      "available": "2026-05-20",
+      "billingUSDm": [
+        23470,
+        8529,
+        2769,
+        11975
+      ],
+      "headquartersUSDm": [
+        32897,
+        8902,
+        3985,
+        959
+      ],
+      "worldUSDm": 46743,
+      "changeUSDm": [
+        9427,
+        373,
+        1216,
+        -11016
+      ],
+      "minimumUSDm": 11016,
+      "minimumPercent": 23.567,
+      "roundingUSDm": [
+        11013.5,
+        11018.5
+      ],
+      "worldRadiusUSDm": 0.5
+    },
+    "26Q2-direct": {
+      "billing": "Q262.26Q2",
+      "headquarters": "Q272.26Q2",
+      "available": "2026-08-26",
+      "billingUSDm": [
+        23470,
+        8529,
+        2769,
+        11975
+      ],
+      "headquartersUSDm": [
+        32897,
+        8902,
+        3985,
+        959
+      ],
+      "worldUSDm": 46743,
+      "changeUSDm": [
+        9427,
+        373,
+        1216,
+        -11016
+      ],
+      "minimumUSDm": 11016,
+      "minimumPercent": 23.567,
+      "roundingUSDm": [
+        11014.5,
+        11017.5
+      ],
+      "worldRadiusUSDm": 0.5
+    },
+    "26H1-direct": {
+      "billing": "Q262.26H1",
+      "headquarters": "Q272.26H1",
+      "available": "2026-08-26",
+      "billingUSDm": [
+        44209,
+        15687,
+        8291,
+        22618
+      ],
+      "headquartersUSDm": [
+        58582,
+        16550,
+        13644,
+        2029
+      ],
+      "worldUSDm": 90805,
+      "changeUSDm": [
+        14373,
+        863,
+        5353,
+        -20589
+      ],
+      "minimumUSDm": 20589,
+      "minimumPercent": 22.674,
+      "roundingUSDm": [
+        20587.5,
+        20590.5
+      ],
+      "worldRadiusUSDm": 0.5
+    }
+  }
+}

@@ -1,0 +1,3255 @@
+{
+  "format": "downstream-receipts/1",
+  "cutoff": "2026-12-17",
+  "extraction": "extract.py",
+  "extractionSha256": "70b6a631ee94b846547f9a33137b039ada1459050df2b948cb08df9facf1d7ec",
+  "sourceRecords": [
+    {
+      "id": "DN-A3",
+      "root": "GOOGLE-A3-PREVIEW",
+      "file": "DN-A3.html",
+      "url": "https://cloud.google.com/blog/products/compute/introducing-a3-supercomputers-with-nvidia-h100-gpus",
+      "retrieved": "2026-12-17T11:43:39+00:00",
+      "bytes": 180931,
+      "sha256": "9a6857d898713eadcefeb4ca44e423132bfec8fdae4e5c9646573c752c8b31c5",
+      "normalizedSha256": "0430a141de6ef737b8f4a0349a9936d9236ae941893dbdbcbd8a6737b82dbfac",
+      "printed": "2023-05-10",
+      "versionMetadata": [
+        {
+          "field": "datePublished",
+          "value": "2023-05-11",
+          "day": "2023-05-11"
+        },
+        {
+          "field": "published_time",
+          "value": "2023-05-10T21:04:04-0400",
+          "day": "2023-05-11"
+        }
+      ],
+      "title": "Announcing A3 supercomputers with NVIDIA H100 GPUs, purpose-built for AI",
+      "issuer": "Google Cloud",
+      "known": "2023-05-11",
+      "dateBasis": "May 10, 2023",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-ASUS",
+      "root": "ASUS-ESC-2023",
+      "file": "DN-ASUS.html",
+      "url": "https://press.asus.com/news/press-releases/asus-unveils-escn8-e11-an-hgx-h100-eight-gpu-server",
+      "retrieved": "2026-12-17T11:41:59+00:00",
+      "bytes": 100527,
+      "sha256": "13b7bc777f1670a8aeaa1c3eac7ea51ef4dada4d903f032cea656dbf4027a8d4",
+      "normalizedSha256": "4b431fc095065476a15372e735ad3f457d5d336f2431ec089da2f9891548a971",
+      "printed": "2023-06-09",
+      "versionMetadata": [
+        {
+          "field": "article:published_time",
+          "value": "2023-06-09T00:00:00",
+          "day": "2023-06-09"
+        },
+        {
+          "field": "dateModified",
+          "value": "2024-03-25T09:37:03.555Z",
+          "day": "2024-03-25"
+        },
+        {
+          "field": "datePublished",
+          "value": "2023-06-09T00:00:00",
+          "day": "2023-06-09"
+        }
+      ],
+      "title": "ASUS Unveils ESC N8-E11, an HGX H100 Eight-GPU Server",
+      "issuer": "ASUS",
+      "known": "2024-03-25",
+      "dateBasis": "June 9, 2023",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-AZ21",
+      "root": "AZURE-GA-A100-2021",
+      "file": "DN-AZ21.html",
+      "url": "https://azure.microsoft.com/en-us/blog/azure-announces-general-availability-of-scaleup-scaleout-nvidia-a100-gpu-instances-claims-title-of-fastest-public-cloud-super/",
+      "retrieved": "2026-12-17T11:43:36+00:00",
+      "bytes": 298774,
+      "sha256": "9698919e4b388000cc3cdeef61bc88e84d69f5353580d8cf00a256af5d9877ea",
+      "normalizedSha256": "9662ddac136eccbab9607e6cc5aa6c66338cea66d3271c427a6a0ed10436ffda",
+      "printed": "2021-06-01",
+      "versionMetadata": [
+        {
+          "field": "article:modified_time",
+          "value": "2025-06-25T12:17:41+00:00",
+          "day": "2025-06-25"
+        },
+        {
+          "field": "article:published_time",
+          "value": "2021-06-01T07:00:00+00:00",
+          "day": "2021-06-01"
+        },
+        {
+          "field": "dateModified",
+          "value": "2025-06-25T12:17:41+00:00",
+          "day": "2025-06-25"
+        },
+        {
+          "field": "datePublished",
+          "value": "2021-06-01T07:00:00+00:00",
+          "day": "2021-06-01"
+        }
+      ],
+      "title": "Azure announces general availability of scale-out NVIDIA A100 GPU Clusters",
+      "issuer": "Microsoft",
+      "known": "2025-06-25",
+      "dateBasis": "June 1, 2021",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-AZ22",
+      "root": "AZURE-NC-A100-2022",
+      "file": "DN-AZ22.html",
+      "url": "https://azure.microsoft.com/en-us/blog/azure-nc-a100-v4-vms-for-ai-now-generally-available/",
+      "retrieved": "2026-12-17T11:43:34+00:00",
+      "bytes": 294684,
+      "sha256": "a664cbf26a7f4bf0f9fc4a10e11d5560d88a99a328a708cfd8483d71abde4af2",
+      "normalizedSha256": "82a4c10432afd06d71227517984cb704e18728b8c93b2ae2e7068250e741f761",
+      "printed": "2022-06-01",
+      "versionMetadata": [
+        {
+          "field": "article:modified_time",
+          "value": "2025-06-18T06:23:48+00:00",
+          "day": "2025-06-18"
+        },
+        {
+          "field": "article:published_time",
+          "value": "2022-06-01T00:00:00+00:00",
+          "day": "2022-06-01"
+        },
+        {
+          "field": "dateModified",
+          "value": "2025-06-18T06:23:48+00:00",
+          "day": "2025-06-18"
+        },
+        {
+          "field": "datePublished",
+          "value": "2022-06-01T00:00:00+00:00",
+          "day": "2022-06-01"
+        }
+      ],
+      "title": "Azure NC A100 v4 VMs for AI now generally available",
+      "issuer": "Microsoft",
+      "known": "2025-06-18",
+      "dateBasis": "June 1, 2022",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-BW",
+      "root": "NV-BW-2024",
+      "file": "DN-BW.html",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-blackwell-platform-arrives-to-power-a-new-era-of-computing",
+      "retrieved": "2026-12-17T11:37:58+00:00",
+      "bytes": 95972,
+      "sha256": "59eb4c05517d45b418ee9e8d1f113dd3fd67260f08f4295e0ba779013f4293e4",
+      "normalizedSha256": "6292845f0539e05155581db9f97bab77375239a3a9b235dc95928cd0ec0bbc76",
+      "printed": "2024-03-18",
+      "versionMetadata": [],
+      "title": "NVIDIA Blackwell Platform Arrives to Power a New Era of Computing",
+      "issuer": "NVIDIA",
+      "known": "2024-03-18",
+      "dateBasis": "March 18, 2024",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-BWU",
+      "root": "NV-BWU-2025",
+      "file": "DN-BWU.html",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-blackwell-ultra-ai-factory-platform-paves-way-for-age-of-ai-reasoning",
+      "retrieved": "2026-12-17T11:37:59+00:00",
+      "bytes": 80109,
+      "sha256": "99ac9690d497cc2b1db052104c66fb25cd14f5ad1e3d3af8a9b04716fe9792c2",
+      "normalizedSha256": "9cad2c8e0cbac735ccfe16057995323230702a5436c08ddfc68a483d26b9169a",
+      "printed": "2025-03-18",
+      "versionMetadata": [],
+      "title": "NVIDIA Blackwell Ultra AI Factory Platform Paves Way for Age of AI Reasoning",
+      "issuer": "NVIDIA",
+      "known": "2025-03-18",
+      "dateBasis": "March 18, 2025",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-CM",
+      "root": "CORZ-CW-TERMINATION",
+      "file": "DN-CM.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000095010325014006/dp236631_8k.htm",
+      "retrieved": "2026-12-17T11:47:15+00:00",
+      "bytes": 30174,
+      "sha256": "3155f8980fc698805513189b17618a2d224f3466ee4174fb894220006e05d9b0",
+      "normalizedSha256": "f9cf815b09da84d1b55f14845be62a2a2492ca159b05a8c4250aa4948f7a5a66",
+      "filing": {
+        "form": "8-K",
+        "filed": "2025-10-31",
+        "indexFile": "CIK0001769628.json",
+        "accession": "0000950103-25-014006",
+        "periodEndOrEvent": "2025-10-30",
+        "accepted": "2025-10-30T23:23:27.000Z",
+        "primary": "dp236631_8k.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001769628.json",
+        "indexSha256": "09b00cc31d155af5ffe74ceac7ef73f5f46ce211a9ee52762c2aa6a246ad390c",
+        "indexRetrieved": "2026-12-17T11:37:28+00:00"
+      },
+      "title": "CoreWeave 8-K Item 1.02, termination of merger agreement",
+      "issuer": "CoreWeave",
+      "known": "2025-10-31",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-CW25",
+      "root": "CW-2025-10K",
+      "file": "DN-CW25.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm",
+      "retrieved": "2026-12-17T11:38:22+00:00",
+      "bytes": 2792142,
+      "sha256": "c08d9ec972ecb6ca7bc03a9244d630033e3737af3feccae20f0cc3fa2e1fd569",
+      "normalizedSha256": "a4498e5d471213e4860c8cc2b8c77d52b2cb6466261c4c34e5377cbfbeb4aef6",
+      "filing": {
+        "form": "10-K",
+        "filed": "2026-03-02",
+        "indexFile": "CIK0001769628.json",
+        "accession": "0001769628-26-000104",
+        "periodEndOrEvent": "2025-12-31",
+        "accepted": "2026-03-02T21:14:01.000Z",
+        "primary": "crwv-20251231.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001769628.json",
+        "indexSha256": "09b00cc31d155af5ffe74ceac7ef73f5f46ce211a9ee52762c2aa6a246ad390c",
+        "indexRetrieved": "2026-12-17T11:37:28+00:00"
+      },
+      "title": "CoreWeave 10-K period ended 2025-12-31",
+      "issuer": "CoreWeave",
+      "known": "2026-03-02",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-CW26Q3",
+      "root": "CW-26Q3",
+      "file": "DN-CW26Q3.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+      "retrieved": "2026-12-17T11:38:23+00:00",
+      "bytes": 2440224,
+      "sha256": "16402e9cf8892eb75a4732127d2daef7af034304615861ed46197114d52f9a3b",
+      "normalizedSha256": "46048c476000ad107fb0e58a9ab10a46beda5cefe612628ef5728745146f561b",
+      "filing": {
+        "form": "10-Q",
+        "filed": "2026-11-12",
+        "indexFile": "CIK0001769628.json",
+        "accession": "0001769628-26-000465",
+        "periodEndOrEvent": "2026-09-30",
+        "accepted": "2026-11-12T12:20:41.000Z",
+        "primary": "crwv-20260930.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001769628.json",
+        "indexSha256": "09b00cc31d155af5ffe74ceac7ef73f5f46ce211a9ee52762c2aa6a246ad390c",
+        "indexRetrieved": "2026-12-17T11:37:28+00:00"
+      },
+      "title": "CoreWeave 10-Q period ended 2026-09-30",
+      "issuer": "CoreWeave",
+      "known": "2026-11-12",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-CW40",
+      "root": "CW-DDTL40",
+      "file": "DN-CW40.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000129/ex1011.htm",
+      "retrieved": "2026-12-17T12:03:25+00:00",
+      "bytes": 1569880,
+      "sha256": "7b73c88b731fde26b159cdbf41ef823df0c90351f403a2d26fe025632c5c583b",
+      "normalizedSha256": "60f2f2a65a8bcc9e7231b9619c288902596dc6af94a3be5fcd1f67c1d757107b",
+      "filing": {
+        "form": "8-K",
+        "filed": "2026-03-31",
+        "indexFile": "CIK0001769628.json",
+        "accession": "0001769628-26-000129",
+        "periodEndOrEvent": "2026-03-30",
+        "accepted": "2026-03-31T12:59:24.000Z",
+        "primary": "crwv-20260330.htm",
+        "exhibit": true,
+        "index": "https://data.sec.gov/submissions/CIK0001769628.json",
+        "indexSha256": "09b00cc31d155af5ffe74ceac7ef73f5f46ce211a9ee52762c2aa6a246ad390c",
+        "indexRetrieved": "2026-12-17T11:37:28+00:00"
+      },
+      "title": "CoreWeave 8-K Ex. 10.1, credit agreement 4.0",
+      "issuer": "CoreWeave",
+      "known": "2026-03-31",
+      "dateBasis": "SEC filing date",
+      "kind": "filed exhibit"
+    },
+    {
+      "id": "DN-CW45",
+      "root": "CW-DDTL45",
+      "file": "DN-CW45.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000496/ex101ca.htm",
+      "retrieved": "2026-12-17T12:03:27+00:00",
+      "bytes": 1560962,
+      "sha256": "7c1b1541188c214947787d06c450c62481e4a35e669829cfa4413d76bbca7540",
+      "normalizedSha256": "e91fb8851ec3868b25dca1897e51fc5c84764fae9ebce849d5730bca6456e896",
+      "filing": {
+        "form": "8-K",
+        "filed": "2026-12-14",
+        "indexFile": "CIK0001769628.json",
+        "accession": "0001769628-26-000496",
+        "periodEndOrEvent": "2026-12-11",
+        "accepted": "2026-12-14T21:04:34.000Z",
+        "primary": "crwv-20261211.htm",
+        "exhibit": true,
+        "index": "https://data.sec.gov/submissions/CIK0001769628.json",
+        "indexSha256": "09b00cc31d155af5ffe74ceac7ef73f5f46ce211a9ee52762c2aa6a246ad390c",
+        "indexRetrieved": "2026-12-17T11:37:28+00:00"
+      },
+      "title": "CoreWeave 8-K Ex. 10.1, credit agreement 4.5",
+      "issuer": "CoreWeave",
+      "known": "2026-12-14",
+      "dateBasis": "SEC filing date",
+      "kind": "filed exhibit"
+    },
+    {
+      "id": "DN-CW55",
+      "root": "CW-DDTL55",
+      "file": "DN-CW55.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000357/ex101creditagreement.htm",
+      "retrieved": "2026-12-17T12:03:26+00:00",
+      "bytes": 1480007,
+      "sha256": "db273fc4ba2c4c3b28faedb239f6fc71e0be012812e0d1763274b58b50c1c967",
+      "normalizedSha256": "7c30b1fa0aa7c64c53eb70be7053f2b2f045be79cf2af0e72663e7eb9f5b1e10",
+      "filing": {
+        "form": "8-K",
+        "filed": "2026-08-10",
+        "indexFile": "CIK0001769628.json",
+        "accession": "0001769628-26-000357",
+        "periodEndOrEvent": "2026-08-07",
+        "accepted": "2026-08-10T20:10:22.000Z",
+        "primary": "crwv-20260807.htm",
+        "exhibit": true,
+        "index": "https://data.sec.gov/submissions/CIK0001769628.json",
+        "indexSha256": "09b00cc31d155af5ffe74ceac7ef73f5f46ce211a9ee52762c2aa6a246ad390c",
+        "indexRetrieved": "2026-12-17T11:37:28+00:00"
+      },
+      "title": "CoreWeave 8-K Ex. 10.1, credit agreement 5.5",
+      "issuer": "CoreWeave",
+      "known": "2026-08-10",
+      "dateBasis": "SEC filing date",
+      "kind": "filed exhibit"
+    },
+    {
+      "id": "DN-CWDL",
+      "root": "CW-DELL-2026",
+      "file": "DN-CWDL.html",
+      "url": "https://www.coreweave.com/blog/our-top-5-benchmark-results-of-2026-co-engineered-with-nvidia-and-dell",
+      "retrieved": "2026-12-17T11:46:21+00:00",
+      "bytes": 326414,
+      "sha256": "44181434a1c8d7f0d9271325a482f88236dc4584856aa7e6ff4c3abbb2331cce",
+      "normalizedSha256": "2c6af73ad617928bcedb38f2e239c7be1af32bf5669df1c76e2483ff71f602bc",
+      "printed": "2026-12-08",
+      "versionMetadata": [
+        {
+          "field": "dateModified",
+          "value": "2026-12-11T17:51:42.959Z",
+          "day": "2026-12-11"
+        },
+        {
+          "field": "datePublished",
+          "value": "2026-12-11T22:13:18.781Z",
+          "day": "2026-12-11"
+        }
+      ],
+      "title": "Our Top 5 Benchmark Results of 2026, Co-engineered with NVIDIA and Dell",
+      "issuer": "CoreWeave",
+      "known": "2026-12-11",
+      "dateBasis": "December 8, 2026",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-CWF",
+      "root": "CW-S1",
+      "file": "DN-CWF.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000119312525044231/d899798dex108.htm",
+      "retrieved": "2026-12-17T11:40:23+00:00",
+      "bytes": 819508,
+      "sha256": "1fdae17726d1491ac5eff30952e6e5198e1170f60558c722b3f46448f5acb27f",
+      "normalizedSha256": "4c622ab0336ac3de9ea3bbee00ab3f863001eda8096040393d3f744bb11896cb",
+      "filing": {
+        "form": "S-1",
+        "filed": "2025-03-03",
+        "indexFile": "CIK0001769628-submissions-001.json",
+        "accession": "0001193125-25-044231",
+        "periodEndOrEvent": "",
+        "accepted": "2025-03-03T22:00:54.000Z",
+        "primary": "d899798ds1.htm",
+        "exhibit": true,
+        "index": "https://data.sec.gov/submissions/CIK0001769628-submissions-001.json",
+        "indexSha256": "05875c4e08360bd47b8bcee1bdc02846ad8d89013ae4d32f00830baf791baf6f",
+        "indexRetrieved": "2026-12-17T11:38:32+00:00"
+      },
+      "title": "CoreWeave S-1 Ex. 10.8, July 30, 2023 credit agreement",
+      "issuer": "CoreWeave",
+      "known": "2025-03-03",
+      "dateBasis": "SEC filing date",
+      "kind": "filed exhibit"
+    },
+    {
+      "id": "DN-CWFA",
+      "root": "CW-S1",
+      "file": "DN-CWFA.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000119312525044231/d899798dex109.htm",
+      "retrieved": "2026-12-17T11:45:09+00:00",
+      "bytes": 918036,
+      "sha256": "97625460b64535c3c39b33d8eea070d2b06850608882144da64ffb455b97f3fd",
+      "normalizedSha256": "2c7b9385fb78f73a886108f56646bfa4b70587ab4f2ffd62afd7326095cd65e0",
+      "filing": {
+        "form": "S-1",
+        "filed": "2025-03-03",
+        "indexFile": "CIK0001769628-submissions-001.json",
+        "accession": "0001193125-25-044231",
+        "periodEndOrEvent": "",
+        "accepted": "2025-03-03T22:00:54.000Z",
+        "primary": "d899798ds1.htm",
+        "exhibit": true,
+        "index": "https://data.sec.gov/submissions/CIK0001769628-submissions-001.json",
+        "indexSha256": "05875c4e08360bd47b8bcee1bdc02846ad8d89013ae4d32f00830baf791baf6f",
+        "indexRetrieved": "2026-12-17T11:38:32+00:00"
+      },
+      "title": "CoreWeave S-1 Ex. 10.9, first amendment dated May 16, 2024",
+      "issuer": "CoreWeave",
+      "known": "2025-03-03",
+      "dateBasis": "SEC filing date",
+      "kind": "filed exhibit"
+    },
+    {
+      "id": "DN-CWGB",
+      "root": "CW-GB200-GA-2025",
+      "file": "DN-CWGB.html",
+      "url": "https://www.coreweave.com/blog/coreweave-becomes-the-first-cloud-provider-with-generally-available-nvidia-gb200-nvl72-instances",
+      "retrieved": "2026-12-17T11:46:21+00:00",
+      "bytes": 318474,
+      "sha256": "444aa002f37128ad9bd2c4e4a37cdc0adeb8f530f940ff4158ce0096094ad452",
+      "normalizedSha256": "3847d467ad060ab8e294f5e06db2f3b43b13aee4b487bc613fd4494c95712b7e",
+      "printed": "2025-02-04",
+      "versionMetadata": [
+        {
+          "field": "dateModified",
+          "value": "2026-10-22T16:02:10.569Z",
+          "day": "2026-10-22"
+        },
+        {
+          "field": "datePublished",
+          "value": "2026-10-22T16:27:39.719Z",
+          "day": "2026-10-22"
+        }
+      ],
+      "title": "CoreWeave Becomes the First Cloud Provider with Generally Available NVIDIA GB200 NVL72 Instances",
+      "issuer": "CoreWeave",
+      "known": "2026-10-22",
+      "dateBasis": "February 4, 2025",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-CWH",
+      "root": "CW-H100-GA-2023",
+      "file": "DN-CWH.html",
+      "url": "https://www.coreweave.com/blog/coreweave-announces-novelai-as-among-the-first-to-have-nvidia-hgx-h100-gpus-online",
+      "retrieved": "2026-12-17T11:46:22+00:00",
+      "bytes": 316424,
+      "sha256": "bb50775be69afffbdcf21134416c897f6e1b23094f10496978de8e4d00d0d8d4",
+      "normalizedSha256": "b29eb02a3a9736058c430852c5d82b3293f380cff6049d96592e10f5a289277a",
+      "printed": "2023-03-21",
+      "versionMetadata": [
+        {
+          "field": "dateModified",
+          "value": "2026-10-22T16:02:14.957Z",
+          "day": "2026-10-22"
+        },
+        {
+          "field": "datePublished",
+          "value": "2026-10-22T16:27:39.719Z",
+          "day": "2026-10-22"
+        }
+      ],
+      "title": "CoreWeave announces HGX H100 instances and prospective early users",
+      "issuer": "CoreWeave",
+      "known": "2026-10-22",
+      "dateBasis": "March 21, 2023",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-CWME",
+      "root": "CW-2025-META-ORDER",
+      "file": "DN-CWME.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962825000050/redactedmetamsa929finald.htm",
+      "retrieved": "2026-12-17T11:40:21+00:00",
+      "bytes": 60096,
+      "sha256": "21d83bf7ecacd6fbd7199c9b548f7a47fbeb8820559ac5070433a137e3a9a2c1",
+      "normalizedSha256": "d2625c413aeb358d4e821c012275052031b60953cc48a74087cab4516944acc6",
+      "filing": {
+        "form": "8-K",
+        "filed": "2025-09-30",
+        "indexFile": "CIK0001769628.json",
+        "accession": "0001769628-25-000050",
+        "periodEndOrEvent": "2025-09-25",
+        "accepted": "2025-09-30T13:00:22.000Z",
+        "primary": "crwv-20250925.htm",
+        "exhibit": true,
+        "index": "https://data.sec.gov/submissions/CIK0001769628.json",
+        "indexSha256": "09b00cc31d155af5ffe74ceac7ef73f5f46ce211a9ee52762c2aa6a246ad390c",
+        "indexRetrieved": "2026-12-17T11:37:28+00:00"
+      },
+      "title": "CoreWeave 8-K Ex. 10.1, Meta MSA",
+      "issuer": "CoreWeave",
+      "known": "2025-09-30",
+      "dateBasis": "SEC filing date",
+      "kind": "filed exhibit"
+    },
+    {
+      "id": "DN-CWMS",
+      "root": "CW-S1",
+      "file": "DN-CWMS.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000119312525044231/d899798dex1023.htm",
+      "retrieved": "2026-12-17T11:40:22+00:00",
+      "bytes": 112980,
+      "sha256": "22ae32dc7180d696f5eb6e52bc01ee5f52a59f0805a5fea936d54925833a55c5",
+      "normalizedSha256": "129d1d36facce0822c32107e897db27ba89bae8916957dcd253edcb519c127b3",
+      "filing": {
+        "form": "S-1",
+        "filed": "2025-03-03",
+        "indexFile": "CIK0001769628-submissions-001.json",
+        "accession": "0001193125-25-044231",
+        "periodEndOrEvent": "",
+        "accepted": "2025-03-03T22:00:54.000Z",
+        "primary": "d899798ds1.htm",
+        "exhibit": true,
+        "index": "https://data.sec.gov/submissions/CIK0001769628-submissions-001.json",
+        "indexSha256": "05875c4e08360bd47b8bcee1bdc02846ad8d89013ae4d32f00830baf791baf6f",
+        "indexRetrieved": "2026-12-17T11:38:32+00:00"
+      },
+      "title": "CoreWeave S-1 Ex. 10.23, Microsoft MSA",
+      "issuer": "CoreWeave",
+      "known": "2025-03-03",
+      "dateBasis": "SEC filing date",
+      "kind": "filed exhibit"
+    },
+    {
+      "id": "DN-CWNV",
+      "root": "CW-MSA",
+      "file": "DN-CWNV.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000114036125036118/ny20053122x6_ex10-31.htm",
+      "retrieved": "2026-12-17T11:40:37+00:00",
+      "bytes": 127046,
+      "sha256": "6bef14c2e268bbd34093202dd0f57ba5f0d788e8d973ed3300cd2fb869ac189e",
+      "normalizedSha256": "6ecb934d7996c122caba605c6d36f6e6bf6097badafa458cd8455e3fc5d8e1b6",
+      "filing": {
+        "form": "S-4/A",
+        "filed": "2025-09-25",
+        "indexFile": "CIK0001769628.json",
+        "accession": "0001140361-25-036118",
+        "periodEndOrEvent": "",
+        "accepted": "2025-09-25T19:32:51.000Z",
+        "primary": "ny20053122x6_s4a.htm",
+        "exhibit": true,
+        "index": "https://data.sec.gov/submissions/CIK0001769628.json",
+        "indexSha256": "09b00cc31d155af5ffe74ceac7ef73f5f46ce211a9ee52762c2aa6a246ad390c",
+        "indexRetrieved": "2026-12-17T11:37:28+00:00"
+      },
+      "title": "CoreWeave S-4/A Ex. 10.31, NVIDIA MSA",
+      "issuer": "CoreWeave",
+      "known": "2025-09-25",
+      "dateBasis": "SEC filing date",
+      "kind": "filed exhibit"
+    },
+    {
+      "id": "DN-CWOA",
+      "root": "CW-2025-OPENAI-ORDER",
+      "file": "DN-CWOA.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000119312525216497/d17274dex101.htm",
+      "retrieved": "2026-12-17T11:43:25+00:00",
+      "bytes": 93634,
+      "sha256": "08cfb77a9e7ca46a41c33cd659f62fe07a40dd062d5904da97f96d9b69b83717",
+      "normalizedSha256": "4a7b14fdd9388710060a1556e2d3656cd27ebe3d774f0c1dd794b6d9f4296377",
+      "filing": {
+        "form": "8-K",
+        "filed": "2025-09-25",
+        "indexFile": "CIK0001769628.json",
+        "accession": "0001193125-25-216497",
+        "periodEndOrEvent": "2025-09-23",
+        "accepted": "2025-09-25T13:00:25.000Z",
+        "primary": "d17274d8k.htm",
+        "exhibit": true,
+        "index": "https://data.sec.gov/submissions/CIK0001769628.json",
+        "indexSha256": "09b00cc31d155af5ffe74ceac7ef73f5f46ce211a9ee52762c2aa6a246ad390c",
+        "indexRetrieved": "2026-12-17T11:37:28+00:00"
+      },
+      "title": "CoreWeave 8-K Ex. 10.1, Bare Metal Environment MSA",
+      "issuer": "CoreWeave",
+      "known": "2025-09-25",
+      "dateBasis": "SEC filing date",
+      "kind": "filed exhibit"
+    },
+    {
+      "id": "DN-CWOM",
+      "root": "CW-2025-META-ORDER",
+      "file": "DN-CWOM.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962825000050/crwv-20250925.htm",
+      "retrieved": "2026-12-17T11:39:36+00:00",
+      "bytes": 29222,
+      "sha256": "2bf07077dfb96e2bbc007de0e039026ba506ef4a353d567fa46b532a6251c764",
+      "normalizedSha256": "8df8e2cd7d1613fa9619e43ab68a73d3721c44ad942b1bc0b5620746fdfb2797",
+      "filing": {
+        "form": "8-K",
+        "filed": "2025-09-30",
+        "indexFile": "CIK0001769628.json",
+        "accession": "0001769628-25-000050",
+        "periodEndOrEvent": "2025-09-25",
+        "accepted": "2025-09-30T13:00:22.000Z",
+        "primary": "crwv-20250925.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001769628.json",
+        "indexSha256": "09b00cc31d155af5ffe74ceac7ef73f5f46ce211a9ee52762c2aa6a246ad390c",
+        "indexRetrieved": "2026-12-17T11:37:28+00:00"
+      },
+      "title": "CoreWeave 8-K Item 1.01, Meta order",
+      "issuer": "CoreWeave",
+      "known": "2025-09-30",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-CWON",
+      "root": "CW-MSA",
+      "file": "DN-CWON.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962825000047/crwv-20250909.htm",
+      "retrieved": "2026-12-17T11:39:34+00:00",
+      "bytes": 25775,
+      "sha256": "1a25683729d289a525099aa1c57caeda32a2968928faf581bf051e714ee9d0e0",
+      "normalizedSha256": "be2f6c8810dedafd95640ad61f7011d84a05dfcf473a4e57a1e6f1cd391b8961",
+      "filing": {
+        "form": "8-K",
+        "filed": "2025-09-15",
+        "indexFile": "CIK0001769628-submissions-001.json",
+        "accession": "0001769628-25-000047",
+        "periodEndOrEvent": "2025-09-09",
+        "accepted": "2025-09-15T12:59:20.000Z",
+        "primary": "crwv-20250909.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001769628-submissions-001.json",
+        "indexSha256": "05875c4e08360bd47b8bcee1bdc02846ad8d89013ae4d32f00830baf791baf6f",
+        "indexRetrieved": "2026-12-17T11:38:32+00:00"
+      },
+      "title": "CoreWeave 8-K Item 1.01, NVIDIA order",
+      "issuer": "CoreWeave",
+      "known": "2025-09-15",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-CWOO",
+      "root": "CW-2025-OPENAI-ORDER",
+      "file": "DN-CWOO.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000119312525216497/d17274d8k.htm",
+      "retrieved": "2026-12-17T11:39:36+00:00",
+      "bytes": 26363,
+      "sha256": "a0919a3492aa84bacba7b7a65db33041a5b3440f7c72788a919348c6bb20c9bd",
+      "normalizedSha256": "51dab17c89339bfe8b82da2a93d7ed8e99c549eb461793fb43da46a4acdb0b53",
+      "filing": {
+        "form": "8-K",
+        "filed": "2025-09-25",
+        "indexFile": "CIK0001769628.json",
+        "accession": "0001193125-25-216497",
+        "periodEndOrEvent": "2025-09-23",
+        "accepted": "2025-09-25T13:00:25.000Z",
+        "primary": "d17274d8k.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001769628.json",
+        "indexSha256": "09b00cc31d155af5ffe74ceac7ef73f5f46ce211a9ee52762c2aa6a246ad390c",
+        "indexRetrieved": "2026-12-17T11:37:28+00:00"
+      },
+      "title": "CoreWeave 8-K Item 1.01, OpenAI OpCo order",
+      "issuer": "CoreWeave",
+      "known": "2025-09-25",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-CWS",
+      "root": "CW-S1",
+      "file": "DN-CWS.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000119312525044231/d899798ds1.htm",
+      "retrieved": "2026-12-17T11:39:35+00:00",
+      "bytes": 3042436,
+      "sha256": "5912b209cbc74058667ec927ed0b48b3404aeed257dd6bb116d8e47b2eca5fe0",
+      "normalizedSha256": "228a94e0a22d389e58f7bde2914fa8acb7a63d8aa13f3e054146d2227fdb115e",
+      "filing": {
+        "form": "S-1",
+        "filed": "2025-03-03",
+        "indexFile": "CIK0001769628-submissions-001.json",
+        "accession": "0001193125-25-044231",
+        "periodEndOrEvent": "",
+        "accepted": "2025-03-03T22:00:54.000Z",
+        "primary": "d899798ds1.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001769628-submissions-001.json",
+        "indexSha256": "05875c4e08360bd47b8bcee1bdc02846ad8d89013ae4d32f00830baf791baf6f",
+        "indexRetrieved": "2026-12-17T11:38:32+00:00"
+      },
+      "title": "CoreWeave S-1 initial registration statement",
+      "issuer": "CoreWeave",
+      "known": "2025-03-03",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-DELL",
+      "root": "NV-DELL-2023",
+      "file": "DN-DELL.html",
+      "url": "https://blogs.nvidia.com/blog/dell-ai-portfolio/",
+      "retrieved": "2026-12-17T11:41:55+00:00",
+      "bytes": 110261,
+      "sha256": "57feed246aba05ca5300eaa51500493907af5f8ccd293121fd9606ef6bd8fd26",
+      "normalizedSha256": "2dd45f29a2935d25a24c463e3231744e6cc426cd785c524c99591642647192bb",
+      "printed": "2023-01-17",
+      "versionMetadata": [
+        {
+          "field": "article:modified_time",
+          "value": "2023-01-31T00:11:06+00:00",
+          "day": "2023-01-31"
+        },
+        {
+          "field": "article:published_time",
+          "value": "2023-01-17T15:00:33+00:00",
+          "day": "2023-01-17"
+        },
+        {
+          "field": "dateModified",
+          "value": "2023-01-31T00:11:06+00:00",
+          "day": "2023-01-31"
+        },
+        {
+          "field": "datePublished",
+          "value": "2023-01-17T15:00:33+00:00",
+          "day": "2023-01-17"
+        }
+      ],
+      "title": "NVIDIA and Dell Technologies Expand AI Portfolio",
+      "issuer": "NVIDIA",
+      "known": "2023-01-31",
+      "dateBasis": "January 17, 2023",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-DSX",
+      "root": "FOXCONN-DSX-2026",
+      "file": "DN-DSX.html",
+      "url": "https://www.honhai.com/en-us/press-center/press-releases/latest-news/2130",
+      "retrieved": "2026-12-17T11:41:59+00:00",
+      "bytes": 979351,
+      "sha256": "29e3808744eb30c2ce51bd502abb621daa837ff31226f652baf5debb452f6ecd",
+      "normalizedSha256": "9f113a53457812582ba4d9cc36c45dd4865e7e3080aa774813d67b77738c8cc4",
+      "printed": "2026-10-30",
+      "versionMetadata": [],
+      "title": "Foxconn Demonstrates Faster AI Deployment with NVIDIA DSX POD at Hon Hai Tech Day 2026",
+      "issuer": "Hon Hai",
+      "known": "2026-10-30",
+      "dateBasis": "30 October 2026",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-EQ",
+      "root": "EQIX-DGX-2024",
+      "file": "DN-EQ.html",
+      "url": "https://newsroom.equinix.com/2024-01-24-Equinix-Announces-Fully-Managed-Service-for-NVIDIA-DGX-AI-Supercomputing",
+      "retrieved": "2026-12-17T11:47:14+00:00",
+      "bytes": 128075,
+      "sha256": "58cfa4855e4c8acff44592953b53e7f83341ca61ed8b28efc65081668cc817b5",
+      "normalizedSha256": "a40f87f00ebdb21e8f47aead0b5734dbecc7722c39994286a5508e4b931e0d88",
+      "printed": "2024-01-24",
+      "versionMetadata": [],
+      "title": "Equinix Announces Fully Managed Service for NVIDIA DGX AI Supercomputing",
+      "issuer": "Equinix",
+      "known": "2024-01-24",
+      "dateBasis": "January 24, 2024",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-F24",
+      "root": "CORZ-2024-Q2-10Q",
+      "file": "DN-F24.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828024035714/core-20240630.htm",
+      "retrieved": "2026-12-17T11:39:37+00:00",
+      "bytes": 2359958,
+      "sha256": "5ec2e93ec2f5b59e336a3e1e5884470c443fa06652f0e319e744c1cfeb37f41c",
+      "normalizedSha256": "b16b1af9a527085d840fd4edcaae2ed67704132495f59e23842d36284dabf06a",
+      "filing": {
+        "form": "10-Q",
+        "filed": "2024-08-07",
+        "indexFile": "CIK0001839341.json",
+        "accession": "0001628280-24-035714",
+        "periodEndOrEvent": "2024-06-30",
+        "accepted": "2024-08-07T21:18:29.000Z",
+        "primary": "core-20240630.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001839341.json",
+        "indexSha256": "af7605d4fb005cd46500e8d62ca1eee04882d8a42a04077411d1f34ce63f7f27",
+        "indexRetrieved": "2026-12-17T11:37:28+00:00"
+      },
+      "title": "Core Scientific 10-Q period ended 2024-06-30",
+      "issuer": "Core Scientific",
+      "known": "2024-08-07",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-F25",
+      "root": "CORZ-2025-10K",
+      "file": "DN-F25.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828026013305/core-20251231.htm",
+      "retrieved": "2026-12-17T11:38:24+00:00",
+      "bytes": 4367213,
+      "sha256": "001ef12b3698a5cf7c8eb439835523bb811ab97cc2a8d53abef1c5d669c08fad",
+      "normalizedSha256": "de6240c649e3706b31c930f5194ecff6f34208cacfb95beeebe12c798dd35067",
+      "filing": {
+        "form": "10-K",
+        "filed": "2026-03-02",
+        "indexFile": "CIK0001839341.json",
+        "accession": "0001628280-26-013305",
+        "periodEndOrEvent": "2025-12-31",
+        "accepted": "2026-03-02T21:52:38.000Z",
+        "primary": "core-20251231.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001839341.json",
+        "indexSha256": "af7605d4fb005cd46500e8d62ca1eee04882d8a42a04077411d1f34ce63f7f27",
+        "indexRetrieved": "2026-12-17T11:37:28+00:00"
+      },
+      "title": "Core Scientific 10-K period ended 2025-12-31",
+      "issuer": "Core Scientific",
+      "known": "2026-03-02",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-F26Q1",
+      "root": "CORZ-2026-Q1-10Q",
+      "file": "DN-F26Q1.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828026031396/core-20260331.htm",
+      "retrieved": "2026-12-17T11:54:45+00:00",
+      "bytes": 2151555,
+      "sha256": "6f3c23567b5b6f0da69e7fba66f975c678450ea420e004e8392a10ee1c8900d1",
+      "normalizedSha256": "270bce2cc6bf67ef40dc1f129904f78dffd6396cc3cee1d88ab044fd839b87b3",
+      "filing": {
+        "form": "10-Q",
+        "filed": "2026-05-06",
+        "indexFile": "CIK0001839341.json",
+        "accession": "0001628280-26-031396",
+        "periodEndOrEvent": "2026-03-31",
+        "accepted": "2026-05-06T20:54:54.000Z",
+        "primary": "core-20260331.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001839341.json",
+        "indexSha256": "af7605d4fb005cd46500e8d62ca1eee04882d8a42a04077411d1f34ce63f7f27",
+        "indexRetrieved": "2026-12-17T11:37:28+00:00"
+      },
+      "title": "Core Scientific 10-Q period ended 2026-03-31",
+      "issuer": "Core Scientific",
+      "known": "2026-05-06",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-F26Q2",
+      "root": "CORZ-2026-Q2-10Q",
+      "file": "DN-F26Q2.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000014/core-20260630.htm",
+      "retrieved": "2026-12-17T11:54:46+00:00",
+      "bytes": 1531553,
+      "sha256": "54410e516c8e22e27e3051941a3b526cf815ed1891e4e3da9b601e0c57c8523a",
+      "normalizedSha256": "314c75a75d60a9957a844fc1ddae993ef3452ec29a7bae37c5149774a62f6ce3",
+      "filing": {
+        "form": "10-Q",
+        "filed": "2026-07-28",
+        "indexFile": "CIK0001839341.json",
+        "accession": "0001839341-26-000014",
+        "periodEndOrEvent": "2026-06-30",
+        "accepted": "2026-07-28T11:08:46.000Z",
+        "primary": "core-20260630.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001839341.json",
+        "indexSha256": "af7605d4fb005cd46500e8d62ca1eee04882d8a42a04077411d1f34ce63f7f27",
+        "indexRetrieved": "2026-12-17T11:37:28+00:00"
+      },
+      "title": "Core Scientific 10-Q period ended 2026-06-30",
+      "issuer": "Core Scientific",
+      "known": "2026-07-28",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-F26Q3",
+      "root": "CORZ-2026-Q3-10Q",
+      "file": "DN-F26Q3.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm",
+      "retrieved": "2026-12-17T11:54:25+00:00",
+      "bytes": 1711224,
+      "sha256": "fb22a2dcb96623be4a156ec380b0289fa5e0f80f5eaa618a9b110709ed77c365",
+      "normalizedSha256": "84b53a7f6a598c21627b4fb8cc15edf1240d80741f710ad3a8a39bf9e48b5ea8",
+      "filing": {
+        "form": "10-Q",
+        "filed": "2026-11-05",
+        "indexFile": "CIK0001839341.json",
+        "accession": "0001839341-26-000030",
+        "periodEndOrEvent": "2026-09-30",
+        "accepted": "2026-11-05T13:09:17.000Z",
+        "primary": "core-20260930.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001839341.json",
+        "indexSha256": "af7605d4fb005cd46500e8d62ca1eee04882d8a42a04077411d1f34ce63f7f27",
+        "indexRetrieved": "2026-12-17T11:37:28+00:00"
+      },
+      "title": "Core Scientific 10-Q period ended 2026-09-30",
+      "issuer": "Core Scientific",
+      "known": "2026-11-05",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-FJ",
+      "root": "CORZ-20240604",
+      "file": "DN-FJ.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828024026483/corzcoreweavehpc.htm",
+      "retrieved": "2026-12-17T11:44:54+00:00",
+      "bytes": 23455,
+      "sha256": "afb99e95a12f5560b62e525b47d8fafe3c7ee28967dc6b38034cf08afe4c5c1b",
+      "normalizedSha256": "860dbc79f6a749744516988250800887ab6d29f2a106694ca7c20e47e7d81c57",
+      "filing": {
+        "form": "8-K",
+        "filed": "2024-06-04",
+        "indexFile": "CIK0001839341.json",
+        "accession": "0001628280-24-026483",
+        "periodEndOrEvent": "2024-06-03",
+        "accepted": "2024-06-04T12:46:53.000Z",
+        "primary": "core-20240603.htm",
+        "exhibit": true,
+        "index": "https://data.sec.gov/submissions/CIK0001839341.json",
+        "indexSha256": "af7605d4fb005cd46500e8d62ca1eee04882d8a42a04077411d1f34ce63f7f27",
+        "indexRetrieved": "2026-12-17T11:37:28+00:00"
+      },
+      "title": "Core Scientific 8-K Ex. 99.1, hosting contracts",
+      "issuer": "Core Scientific",
+      "known": "2024-06-04",
+      "dateBasis": "SEC filing date",
+      "kind": "filed exhibit"
+    },
+    {
+      "id": "DN-FM",
+      "root": "CORZ-CW-TERMINATION",
+      "file": "DN-FM.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000114036125039808/ef20057995_8k.htm",
+      "retrieved": "2026-12-17T11:47:14+00:00",
+      "bytes": 43067,
+      "sha256": "396d785d1b4e1f52f875eee76286dcdde80ce0c25032d6e08e1c77a9f7dbacf9",
+      "normalizedSha256": "2465ec911d70ba9bce208f70b8b43901ee53378d842bb1072ad51dd9fc0a72fb",
+      "filing": {
+        "form": "8-K",
+        "filed": "2025-10-30",
+        "indexFile": "CIK0001839341.json",
+        "accession": "0001140361-25-039808",
+        "periodEndOrEvent": "2025-10-30",
+        "accepted": "2025-10-30T14:55:04.000Z",
+        "primary": "ef20057995_8k.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001839341.json",
+        "indexSha256": "af7605d4fb005cd46500e8d62ca1eee04882d8a42a04077411d1f34ce63f7f27",
+        "indexRetrieved": "2026-12-17T11:37:28+00:00"
+      },
+      "title": "Core Scientific 8-K Item 1.02, termination of merger agreement",
+      "issuer": "Core Scientific",
+      "known": "2025-10-30",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-FO1",
+      "root": "CORZ-20240625",
+      "file": "DN-FO1.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828024029900/ex991-finalcorzhpcoptionre.htm",
+      "retrieved": "2026-12-17T11:44:27+00:00",
+      "bytes": 21520,
+      "sha256": "bf563120ebfc6a2743253c69d3070f49dff0b799a34f5698d4f8ed2ec2b6d35f",
+      "normalizedSha256": "a35171cf700e66f4677a1df9f06de9b0390eddb557d00d44a122cb967253ed52",
+      "filing": {
+        "form": "8-K",
+        "filed": "2024-06-25",
+        "indexFile": "CIK0001839341.json",
+        "accession": "0001628280-24-029900",
+        "periodEndOrEvent": "2024-06-25",
+        "accepted": "2024-06-25T20:17:26.000Z",
+        "primary": "core-20240625.htm",
+        "exhibit": true,
+        "index": "https://data.sec.gov/submissions/CIK0001839341.json",
+        "indexSha256": "af7605d4fb005cd46500e8d62ca1eee04882d8a42a04077411d1f34ce63f7f27",
+        "indexRetrieved": "2026-12-17T11:37:28+00:00"
+      },
+      "title": "Core Scientific 8-K Ex. 99.1, first expansion option",
+      "issuer": "Core Scientific",
+      "known": "2024-06-25",
+      "dateBasis": "SEC filing date",
+      "kind": "filed exhibit"
+    },
+    {
+      "id": "DN-FO2",
+      "root": "CORZ-20240806",
+      "file": "DN-FO2.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000162828024034989/exhibit991-corescientifich.htm",
+      "retrieved": "2026-12-17T11:44:29+00:00",
+      "bytes": 21536,
+      "sha256": "a80545b1c34d49e6d297dbd972d77d6d821a3b040e266831007b81c54d159423",
+      "normalizedSha256": "b42846481d4830af8576c5d6d52bec0de4287d6dc42b9751bf22742c27ddd2b2",
+      "filing": {
+        "form": "8-K",
+        "filed": "2024-08-06",
+        "indexFile": "CIK0001839341.json",
+        "accession": "0001628280-24-034989",
+        "periodEndOrEvent": "2024-08-06",
+        "accepted": "2024-08-06T13:20:35.000Z",
+        "primary": "core-20240806.htm",
+        "exhibit": true,
+        "index": "https://data.sec.gov/submissions/CIK0001839341.json",
+        "indexSha256": "af7605d4fb005cd46500e8d62ca1eee04882d8a42a04077411d1f34ce63f7f27",
+        "indexRetrieved": "2026-12-17T11:37:28+00:00"
+      },
+      "title": "Core Scientific 8-K Ex. 99.1, additional expansion",
+      "issuer": "Core Scientific",
+      "known": "2024-08-06",
+      "dateBasis": "SEC filing date",
+      "kind": "filed exhibit"
+    },
+    {
+      "id": "DN-FOX",
+      "root": "NV-HONHAI-2023",
+      "file": "DN-FOX.html",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-partners-with-foxconn-to-build-factories-and-systemsfor-the-ai-industrial-revolution",
+      "retrieved": "2026-12-17T11:37:57+00:00",
+      "bytes": 72449,
+      "sha256": "2f64da20a1a0f900a51f10ed3aad0eb76deed5dcd77ed25c81f2c27429da408c",
+      "normalizedSha256": "4cdf985cfc67abd93a78d3bb0c1705f3f9cb59ee9944f3e5936fe96f287a9a0f",
+      "printed": "2023-10-17",
+      "versionMetadata": [],
+      "title": "NVIDIA Partners With Foxconn to Build Factories and Systems for the AI Industrial Revolution",
+      "issuer": "NVIDIA",
+      "known": "2023-10-17",
+      "dateBasis": "October 17, 2023",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-FOX24",
+      "root": "NV-FOX-2024",
+      "file": "DN-FOX24.html",
+      "url": "https://blogs.nvidia.com/blog/foxconn-blackwell-omniverse/",
+      "retrieved": "2026-12-17T11:41:53+00:00",
+      "bytes": 111003,
+      "sha256": "39d8a2715c0cc9b4f2902533843b88e7a7b7059a77ebc93f821813b82343206c",
+      "normalizedSha256": "0670c0511963ea728573f37cf01243794b32b1a3bbe2dbe2b4e8061f37af638f",
+      "printed": "2024-11-18",
+      "versionMetadata": [
+        {
+          "field": "article:modified_time",
+          "value": "2026-12-14T19:43:22+00:00",
+          "day": "2026-12-14"
+        },
+        {
+          "field": "article:published_time",
+          "value": "2024-11-18T18:30:09+00:00",
+          "day": "2024-11-18"
+        },
+        {
+          "field": "dateModified",
+          "value": "2026-12-14T19:43:22+00:00",
+          "day": "2026-12-14"
+        },
+        {
+          "field": "datePublished",
+          "value": "2024-11-18T18:30:09+00:00",
+          "day": "2024-11-18"
+        }
+      ],
+      "title": "Foxconn Expands Blackwell Production with New Factories in US, Mexico, and Taiwan",
+      "issuer": "NVIDIA",
+      "known": "2026-12-14",
+      "dateBasis": "November 18, 2024",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-FOX25",
+      "root": "NV-HONHAI-TW-2025",
+      "file": "DN-FOX25.html",
+      "url": "https://nvidianews.nvidia.com/news/foxconn-ai-factory-tsmc-taiwan-nvidia",
+      "retrieved": "2026-12-17T11:37:58+00:00",
+      "bytes": 78089,
+      "sha256": "707b8ecc6580b23bbb3743ed004e3a4dcb1ed85086ce29f7a81fd6675c49f98f",
+      "normalizedSha256": "d929eeb466ef0e28c42749830a7e19beb85bd4ab01ec3f7216f2fa29407a0ff9",
+      "printed": "2025-05-18",
+      "versionMetadata": [],
+      "title": "Foxconn Builds AI Factory in Partnership With Taiwan and NVIDIA",
+      "issuer": "NVIDIA",
+      "known": "2025-05-18",
+      "dateBasis": "May 18, 2025",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-GIGA",
+      "root": "GIGABYTE-ABUDHABI-2026",
+      "file": "DN-GIGA.html",
+      "url": "https://www.gigabyte.com/press/news/2457",
+      "retrieved": "2026-12-17T11:44:34+00:00",
+      "bytes": 445565,
+      "sha256": "2c5b9824cafd9d826d9f945736997e588bee99241a79b7a02074ad9e0df04812",
+      "normalizedSha256": "89799a55d84985f99702f0efd92a7a5ce4164b12a1773c324632946ea8b7fb5f",
+      "printed": "2026-10-06",
+      "versionMetadata": [
+        {
+          "field": "dateModified",
+          "value": "2026-10-07T02:34:32Z",
+          "day": "2026-10-07"
+        },
+        {
+          "field": "datePublished",
+          "value": "2026-10-06T06:00:00Z",
+          "day": "2026-10-06"
+        }
+      ],
+      "title": "GIGABYTE Showcases NVIDIA-Powered AI from Desktop to Enterprise Scale at Ai Everything Abu Dhabi 2026",
+      "issuer": "GIGABYTE",
+      "known": "2026-10-07",
+      "dateBasis": "Oct 06, 2026",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-GIGAC",
+      "root": "GIGA-COMPUTING-GTC-2026",
+      "file": "DN-GIGAC.html",
+      "url": "https://www.gigabyte.com/press/news/2474",
+      "retrieved": "2026-12-17T11:41:56+00:00",
+      "bytes": 451252,
+      "sha256": "91aa0373a7636ba721df63f29beeda6d916a5fec295859e44f55b8aa769453c3",
+      "normalizedSha256": "513067ff561ec482d36e4a870ceaa11ffc1d68a0c0272a072588cdd14b6adf02",
+      "printed": "2026-12-01",
+      "versionMetadata": [
+        {
+          "field": "dateModified",
+          "value": "2026-12-07T07:06:18Z",
+          "day": "2026-12-07"
+        },
+        {
+          "field": "datePublished",
+          "value": "2026-12-01T10:00:00Z",
+          "day": "2026-12-01"
+        }
+      ],
+      "title": "Giga Computing Unveils New NVIDIA Vera RTX PRO Server at NVIDIA GTC D.C.",
+      "issuer": "Giga Computing",
+      "known": "2026-12-07",
+      "dateBasis": "December 1, 2026",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-GRACE",
+      "root": "NV-GRACE-2022",
+      "file": "DN-GRACE.html",
+      "url": "https://nvidianews.nvidia.com/news/taiwans-tech-titans-adopt-worlds-first-nvidia-grace-cpu-powered-system-designs",
+      "retrieved": "2026-12-17T11:37:57+00:00",
+      "bytes": 77097,
+      "sha256": "d29154404f491fc361726946ff511470af1d2cac8feb1e97e64068035041c096",
+      "normalizedSha256": "24c5beae40258c81cb791c836c81a5e9bdc9f248a0b6bf8f37939e11f8705bb7",
+      "printed": "2022-05-23",
+      "versionMetadata": [],
+      "title": "Taiwan’s Tech Titans Adopt World’s First NVIDIA Grace CPU-Powered System Designs",
+      "issuer": "NVIDIA",
+      "known": "2022-05-23",
+      "dateBasis": "May 23, 2022",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-H100",
+      "root": "NV-HOPPER-2023",
+      "file": "DN-H100.html",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-hopper-gpus-expand-reach-as-demand-for-ai-grows",
+      "retrieved": "2026-12-17T11:37:59+00:00",
+      "bytes": 84646,
+      "sha256": "5966c8f386b4ce1cdeebe16217da7def91e4f29a8c0f55ba7cf829d1000aedc9",
+      "normalizedSha256": "6ab212e4b42c517bfa20c5ba364335a4906efd98ecd9711c5032e55864fb6ebf",
+      "printed": "2023-03-21",
+      "versionMetadata": [],
+      "title": "NVIDIA Hopper GPUs Expand Reach as Demand for AI Grows",
+      "issuer": "NVIDIA",
+      "known": "2023-03-21",
+      "dateBasis": "March 21, 2023",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-HOPPER",
+      "root": "NV-HOPPER-2022",
+      "file": "DN-HOPPER.html",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-hopper-in-full-production",
+      "retrieved": "2026-12-17T11:37:57+00:00",
+      "bytes": 74612,
+      "sha256": "38debbf2e290a8a5f1674cd6175361b24d985dd64f8b42a318daf5e2fbfce254",
+      "normalizedSha256": "ca398b10263bfa5c2898fa3c781b32d70e6692a4281405b0a6664b0cf0773266",
+      "printed": "2022-09-20",
+      "versionMetadata": [],
+      "title": "NVIDIA Hopper in Full Production",
+      "issuer": "NVIDIA",
+      "known": "2022-09-20",
+      "dateBasis": "September 20, 2022",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-ING24",
+      "root": "ING-FY24-10K",
+      "file": "DN-ING24.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1897762/000162828025010298/ingm-20241228.htm",
+      "retrieved": "2026-12-17T11:40:18+00:00",
+      "bytes": 3020167,
+      "sha256": "26b7208ff1c84e9eb3b77c3d652119bd7160e79e0cb113880afb7b85e3f8b839",
+      "normalizedSha256": "a8eea448f2c388f0631a28d5b6880752d9afd4c88c07d710051e8532fa4279dc",
+      "filing": {
+        "form": "10-K",
+        "filed": "2025-03-05",
+        "indexFile": "CIK0001897762.json",
+        "accession": "0001628280-25-010298",
+        "periodEndOrEvent": "2024-12-28",
+        "accepted": "2025-03-05T16:10:04.000Z",
+        "primary": "ingm-20241228.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001897762.json",
+        "indexSha256": "08d51ec4f71a1063b627bb3417f10506b3bef0d2fc8ae23c5760e62c61c54e46",
+        "indexRetrieved": "2026-12-17T11:39:44+00:00"
+      },
+      "title": "Ingram Micro 10-K period ended 2024-12-28",
+      "issuer": "Ingram Micro",
+      "known": "2025-03-05",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-ING25",
+      "root": "ING-FY25-10K",
+      "file": "DN-ING25.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1897762/000162828026013588/ingm-20251227.htm",
+      "retrieved": "2026-12-17T11:40:17+00:00",
+      "bytes": 2334321,
+      "sha256": "38792a79cba4444a6310388737f87bafd9f096d0d189c43578cea6a113095a03",
+      "normalizedSha256": "190f4e5cffc08127b3fb0b4048feee2f4c2a5e9471b6148fc3d0e2e47e18010e",
+      "filing": {
+        "form": "10-K",
+        "filed": "2026-03-03",
+        "indexFile": "CIK0001897762.json",
+        "accession": "0001628280-26-013588",
+        "periodEndOrEvent": "2025-12-27",
+        "accepted": "2026-03-03T14:10:01.000Z",
+        "primary": "ingm-20251227.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001897762.json",
+        "indexSha256": "08d51ec4f71a1063b627bb3417f10506b3bef0d2fc8ae23c5760e62c61c54e46",
+        "indexRetrieved": "2026-12-17T11:39:44+00:00"
+      },
+      "title": "Ingram Micro 10-K period ended 2025-12-27",
+      "issuer": "Ingram Micro",
+      "known": "2026-03-03",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-NET23",
+      "root": "NV-NPN-2023",
+      "file": "DN-NET23.html",
+      "url": "https://blogs.nvidia.com/blog/nvidia-partner-network-awards/",
+      "retrieved": "2026-12-17T11:41:55+00:00",
+      "bytes": 116157,
+      "sha256": "9debaf93dce070ec784da950e2357c1a6bc6518e7f163f37fca79b70c89e2b94",
+      "normalizedSha256": "fce8919aff8aef03b49bea1eb8e141971a0566da9c80bb23fa579471c2f1c656",
+      "printed": "2023-04-04",
+      "versionMetadata": [
+        {
+          "field": "article:modified_time",
+          "value": "2024-05-23T15:48:13+00:00",
+          "day": "2024-05-23"
+        },
+        {
+          "field": "article:published_time",
+          "value": "2023-04-04T15:00:34+00:00",
+          "day": "2023-04-04"
+        },
+        {
+          "field": "dateModified",
+          "value": "2024-05-23T15:48:13+00:00",
+          "day": "2024-05-23"
+        },
+        {
+          "field": "datePublished",
+          "value": "2023-04-04T15:00:34+00:00",
+          "day": "2023-04-04"
+        }
+      ],
+      "title": "NVIDIA Honors Partners Helping Industries Harness AI to Transform Business",
+      "issuer": "NVIDIA",
+      "known": "2024-05-23",
+      "dateBasis": "April 4, 2023",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-NET24",
+      "root": "NV-NPN-2024",
+      "file": "DN-NET24.html",
+      "url": "https://blogs.nvidia.com/blog/nvidia-partner-network-npn-awards-2024/",
+      "retrieved": "2026-12-17T11:41:54+00:00",
+      "bytes": 114988,
+      "sha256": "7ec57ac8a2c26282977fc3ac06941e542562dfb880b5d3c0af636adf5c1514b3",
+      "normalizedSha256": "f580d00fa72ec0585fc24359b90967753555394a0e3e02e5fd731a84c88ab21f",
+      "printed": "2024-03-19",
+      "versionMetadata": [
+        {
+          "field": "article:modified_time",
+          "value": "2024-12-12T21:02:49+00:00",
+          "day": "2024-12-12"
+        },
+        {
+          "field": "article:published_time",
+          "value": "2024-03-19T15:00:03+00:00",
+          "day": "2024-03-19"
+        },
+        {
+          "field": "dateModified",
+          "value": "2024-12-12T21:02:49+00:00",
+          "day": "2024-12-12"
+        },
+        {
+          "field": "datePublished",
+          "value": "2024-03-19T15:00:03+00:00",
+          "day": "2024-03-19"
+        }
+      ],
+      "title": "NVIDIA Celebrates Americas Partners Driving AI-Powered Transformation",
+      "issuer": "NVIDIA",
+      "known": "2024-12-12",
+      "dateBasis": "March 19, 2024",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-NET25",
+      "root": "NV-NPN-2025",
+      "file": "DN-NET25.html",
+      "url": "https://blogs.nvidia.com/blog/partner-network-awards-2025/",
+      "retrieved": "2026-12-17T11:41:54+00:00",
+      "bytes": 115058,
+      "sha256": "2cac314050f4e32f7f6a84fbb2330ae45b9efe474a2d16edebe7ef4e067ac777",
+      "normalizedSha256": "0dea3b05cc452602d937cdd1574dab419a7b5f6670d9dbb3110768c33ae8817f",
+      "printed": "2025-03-19",
+      "versionMetadata": [
+        {
+          "field": "article:modified_time",
+          "value": "2025-09-23T22:47:23+00:00",
+          "day": "2025-09-23"
+        },
+        {
+          "field": "article:published_time",
+          "value": "2025-03-19T15:00:44+00:00",
+          "day": "2025-03-19"
+        },
+        {
+          "field": "dateModified",
+          "value": "2025-09-23T22:47:23+00:00",
+          "day": "2025-09-23"
+        },
+        {
+          "field": "datePublished",
+          "value": "2025-03-19T15:00:44+00:00",
+          "day": "2025-03-19"
+        }
+      ],
+      "title": "NVIDIA Honors Americas Partners Advancing Agentic and Physical AI",
+      "issuer": "NVIDIA",
+      "known": "2025-09-23",
+      "dateBasis": "March 19, 2025",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-NV-K22",
+      "root": "NV-FY2022-10K",
+      "file": "DN-NV-K22.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581022000036/nvda-20220130.htm",
+      "retrieved": "2026-12-17T11:38:29+00:00",
+      "bytes": 2548538,
+      "sha256": "6fe71350027d384b9134679fbe03c0389e69a533fc37fe7f6d80da5c1a94cc58",
+      "normalizedSha256": "a45a9c17c38cb16bbd88309e95610c4d65277088080e71014e62abc1eaf31f44",
+      "filing": {
+        "form": "10-K",
+        "filed": "2022-03-18",
+        "indexFile": "CIK0001045810.json",
+        "accession": "0001045810-22-000036",
+        "periodEndOrEvent": "2022-01-30",
+        "accepted": "2022-03-18T00:33:34.000Z",
+        "primary": "nvda-20220130.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001045810.json",
+        "indexSha256": "72837b31f39ad6ae73e1a684f8df269876f93bd07364408034d5d4ece7887183",
+        "indexRetrieved": "2026-12-17T11:37:26+00:00"
+      },
+      "title": "NVIDIA 10-K period ended 2022-01-30",
+      "issuer": "NVIDIA",
+      "known": "2022-03-18",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-NV-K23",
+      "root": "NV-FY2023-10K",
+      "file": "DN-NV-K23.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581023000017/nvda-20230129.htm",
+      "retrieved": "2026-12-17T11:38:28+00:00",
+      "bytes": 2669349,
+      "sha256": "db09780c42d124e03bd72363fe6772060719169beeb48cc2da0dee87d1ee4da2",
+      "normalizedSha256": "5dd35b71f113039e7a3fd5e4b92962bcff74d802bbef58c31bfa1b07df0969b6",
+      "filing": {
+        "form": "10-K",
+        "filed": "2023-02-24",
+        "indexFile": "CIK0001045810.json",
+        "accession": "0001045810-23-000017",
+        "periodEndOrEvent": "2023-01-29",
+        "accepted": "2023-02-24T22:23:43.000Z",
+        "primary": "nvda-20230129.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001045810.json",
+        "indexSha256": "72837b31f39ad6ae73e1a684f8df269876f93bd07364408034d5d4ece7887183",
+        "indexRetrieved": "2026-12-17T11:37:26+00:00"
+      },
+      "title": "NVIDIA 10-K period ended 2023-01-29",
+      "issuer": "NVIDIA",
+      "known": "2023-02-24",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-NV-K24",
+      "root": "NV-FY2024-10K",
+      "file": "DN-NV-K24.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+      "retrieved": "2026-12-17T11:38:28+00:00",
+      "bytes": 2085676,
+      "sha256": "818748b35603763ce0ca71736f5960796f0da5c362ec7536d70667e165677ef2",
+      "normalizedSha256": "6fd3f0778e246de9a52a58f223a831608b6bd13054f4332b911a0a99db06e46d",
+      "filing": {
+        "form": "10-K",
+        "filed": "2024-02-21",
+        "indexFile": "CIK0001045810.json",
+        "accession": "0001045810-24-000029",
+        "periodEndOrEvent": "2024-01-28",
+        "accepted": "2024-02-21T21:36:57.000Z",
+        "primary": "nvda-20240128.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001045810.json",
+        "indexSha256": "72837b31f39ad6ae73e1a684f8df269876f93bd07364408034d5d4ece7887183",
+        "indexRetrieved": "2026-12-17T11:37:26+00:00"
+      },
+      "title": "NVIDIA 10-K period ended 2024-01-28",
+      "issuer": "NVIDIA",
+      "known": "2024-02-21",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-NV-K25",
+      "root": "NV-FY2025-10K",
+      "file": "DN-NV-K25.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm",
+      "retrieved": "2026-12-17T11:38:27+00:00",
+      "bytes": 2067630,
+      "sha256": "3059bfa45003607175aa9eb4deddee664757df1ce53fad16b67ba6f0b9784899",
+      "normalizedSha256": "9eaa624b62b2f2fd208d7a0e7ad6063f2fbe0e9ef7461ea09d486048e5e3170d",
+      "filing": {
+        "form": "10-K",
+        "filed": "2025-02-26",
+        "indexFile": "CIK0001045810.json",
+        "accession": "0001045810-25-000023",
+        "periodEndOrEvent": "2025-01-26",
+        "accepted": "2025-02-26T21:48:33.000Z",
+        "primary": "nvda-20250126.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001045810.json",
+        "indexSha256": "72837b31f39ad6ae73e1a684f8df269876f93bd07364408034d5d4ece7887183",
+        "indexRetrieved": "2026-12-17T11:37:26+00:00"
+      },
+      "title": "NVIDIA 10-K period ended 2025-01-26",
+      "issuer": "NVIDIA",
+      "known": "2025-02-26",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-NV-K26",
+      "root": "NV-FY2026-10K",
+      "file": "DN-NV-K26.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+      "retrieved": "2026-12-17T11:38:26+00:00",
+      "bytes": 1967926,
+      "sha256": "ac3bab5c7d235bbbb56d9fcd547691033412296a44ed6f17aee31dd00925fd41",
+      "normalizedSha256": "964b45fac43cf076541dcace872748fc05678740a57f5ec56f5ba90263f1a786",
+      "filing": {
+        "form": "10-K",
+        "filed": "2026-02-25",
+        "indexFile": "CIK0001045810.json",
+        "accession": "0001045810-26-000021",
+        "periodEndOrEvent": "2026-01-25",
+        "accepted": "2026-02-25T21:42:19.000Z",
+        "primary": "nvda-20260125.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001045810.json",
+        "indexSha256": "72837b31f39ad6ae73e1a684f8df269876f93bd07364408034d5d4ece7887183",
+        "indexRetrieved": "2026-12-17T11:37:26+00:00"
+      },
+      "title": "NVIDIA 10-K period ended 2026-01-25",
+      "issuer": "NVIDIA",
+      "known": "2026-02-25",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-NV-Q251",
+      "root": "NV-FY2025Q1-10Q",
+      "file": "DN-NV-Q251.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000124/nvda-20240428.htm",
+      "retrieved": "2026-12-17T12:02:16+00:00",
+      "bytes": 1202645,
+      "sha256": "85c93e4fda34036ecf8d90878f04128e0713e951ab01138ee444262e9eaf7813",
+      "normalizedSha256": "92f745ddabb0431a46f873fbecaf597f33a1d5e9dd1526ca75ecb6fadba4b786",
+      "filing": {
+        "form": "10-Q",
+        "filed": "2024-05-29",
+        "indexFile": "CIK0001045810.json",
+        "accession": "0001045810-24-000124",
+        "periodEndOrEvent": "2024-04-28",
+        "accepted": "2024-05-29T20:36:32.000Z",
+        "primary": "nvda-20240428.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001045810.json",
+        "indexSha256": "72837b31f39ad6ae73e1a684f8df269876f93bd07364408034d5d4ece7887183",
+        "indexRetrieved": "2026-12-17T11:37:26+00:00"
+      },
+      "title": "NVIDIA 10-Q period ended 2024-04-28",
+      "issuer": "NVIDIA",
+      "known": "2024-05-29",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-NV-Q252",
+      "root": "NV-FY2025Q2-10Q",
+      "file": "DN-NV-Q252.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000264/nvda-20240728.htm",
+      "retrieved": "2026-12-17T12:02:17+00:00",
+      "bytes": 1461461,
+      "sha256": "c95a6ebb67a202ba382e67ee1b30ee93a972612760b3fd7fde6793d0a1e9788c",
+      "normalizedSha256": "57b1681b9054bc886357632545661f76e9ca98c420dad652e529c6a44ef0e8eb",
+      "filing": {
+        "form": "10-Q",
+        "filed": "2024-08-28",
+        "indexFile": "CIK0001045810.json",
+        "accession": "0001045810-24-000264",
+        "periodEndOrEvent": "2024-07-28",
+        "accepted": "2024-08-28T21:05:08.000Z",
+        "primary": "nvda-20240728.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001045810.json",
+        "indexSha256": "72837b31f39ad6ae73e1a684f8df269876f93bd07364408034d5d4ece7887183",
+        "indexRetrieved": "2026-12-17T11:37:26+00:00"
+      },
+      "title": "NVIDIA 10-Q period ended 2024-07-28",
+      "issuer": "NVIDIA",
+      "known": "2024-08-28",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-NV-Q253",
+      "root": "NV-FY2025Q3-10Q",
+      "file": "DN-NV-Q253.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000316/nvda-20241027.htm",
+      "retrieved": "2026-12-17T12:02:18+00:00",
+      "bytes": 1440342,
+      "sha256": "51131bd66fd1a8da5dfae92ab79440ea33b80bfe7ab21e884dbcc23f7ff00eef",
+      "normalizedSha256": "69e0f310bee56c6c1ffeb512385d506cbabbe651b35bc4d09c0f0039c3dc3eed",
+      "filing": {
+        "form": "10-Q",
+        "filed": "2024-11-20",
+        "indexFile": "CIK0001045810.json",
+        "accession": "0001045810-24-000316",
+        "periodEndOrEvent": "2024-10-27",
+        "accepted": "2024-11-20T21:31:22.000Z",
+        "primary": "nvda-20241027.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001045810.json",
+        "indexSha256": "72837b31f39ad6ae73e1a684f8df269876f93bd07364408034d5d4ece7887183",
+        "indexRetrieved": "2026-12-17T11:37:26+00:00"
+      },
+      "title": "NVIDIA 10-Q period ended 2024-10-27",
+      "issuer": "NVIDIA",
+      "known": "2024-11-20",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-NV-Q261",
+      "root": "NV-FY2026Q1-10Q",
+      "file": "DN-NV-Q261.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000116/nvda-20250427.htm",
+      "retrieved": "2026-12-17T11:39:39+00:00",
+      "bytes": 1132299,
+      "sha256": "d8983b3772a90d349d3fda8604ceadd5877170861e8cb2c47df8c8d7bd24ab01",
+      "normalizedSha256": "bf20485dc77fe5bea63f4ea9aca6e3e60579c98ab54dee6b9ddd5830c0199b92",
+      "filing": {
+        "form": "10-Q",
+        "filed": "2025-05-28",
+        "indexFile": "CIK0001045810.json",
+        "accession": "0001045810-25-000116",
+        "periodEndOrEvent": "2025-04-27",
+        "accepted": "2025-05-28T20:32:57.000Z",
+        "primary": "nvda-20250427.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001045810.json",
+        "indexSha256": "72837b31f39ad6ae73e1a684f8df269876f93bd07364408034d5d4ece7887183",
+        "indexRetrieved": "2026-12-17T11:37:26+00:00"
+      },
+      "title": "NVIDIA 10-Q period ended 2025-04-27",
+      "issuer": "NVIDIA",
+      "known": "2025-05-28",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-NV-Q262",
+      "root": "NV-FY2026Q2-10Q",
+      "file": "DN-NV-Q262.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000209/nvda-20250727.htm",
+      "retrieved": "2026-12-17T11:39:40+00:00",
+      "bytes": 1349533,
+      "sha256": "4cf85c6b7baa8ff5bb0ad9d1b0f065daec1183aca9353216c0c24ecc75e19e32",
+      "normalizedSha256": "67f0801a24b8f51284351a2ae304c848df8d541e98c8bebb86f4c81ea690284e",
+      "filing": {
+        "form": "10-Q",
+        "filed": "2025-08-27",
+        "indexFile": "CIK0001045810.json",
+        "accession": "0001045810-25-000209",
+        "periodEndOrEvent": "2025-07-27",
+        "accepted": "2025-08-27T20:52:07.000Z",
+        "primary": "nvda-20250727.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001045810.json",
+        "indexSha256": "72837b31f39ad6ae73e1a684f8df269876f93bd07364408034d5d4ece7887183",
+        "indexRetrieved": "2026-12-17T11:37:26+00:00"
+      },
+      "title": "NVIDIA 10-Q period ended 2025-07-27",
+      "issuer": "NVIDIA",
+      "known": "2025-08-27",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-NV-Q263",
+      "root": "NV-FY2026Q3-10Q",
+      "file": "DN-NV-Q263.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/nvda-20251026.htm",
+      "retrieved": "2026-12-17T11:39:38+00:00",
+      "bytes": 1381440,
+      "sha256": "afaa95f4a59300059fe20f8d946850680f6eeeff86168cc1b5f7d964c70b0169",
+      "normalizedSha256": "4d351283e65714f9ca9c6a6c46aed94f42932b978cb61b30f7cd77ecda6a146c",
+      "filing": {
+        "form": "10-Q",
+        "filed": "2025-11-19",
+        "indexFile": "CIK0001045810.json",
+        "accession": "0001045810-25-000230",
+        "periodEndOrEvent": "2025-10-26",
+        "accepted": "2025-11-19T21:36:17.000Z",
+        "primary": "nvda-20251026.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001045810.json",
+        "indexSha256": "72837b31f39ad6ae73e1a684f8df269876f93bd07364408034d5d4ece7887183",
+        "indexRetrieved": "2026-12-17T11:37:26+00:00"
+      },
+      "title": "NVIDIA 10-Q period ended 2025-10-26",
+      "issuer": "NVIDIA",
+      "known": "2025-11-19",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-NV-Q271",
+      "root": "NV-FY2027Q1-10Q",
+      "file": "DN-NV-Q271.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/nvda-20260426.htm",
+      "retrieved": "2026-12-17T11:48:22+00:00",
+      "bytes": 1167163,
+      "sha256": "e03e6ece7aecf311e5d2981973c715e37899b87b9bea23e2d268da89fb53c164",
+      "normalizedSha256": "df2c9d1923213848aedc5fc7d19fcebf6958a24c825029e2a46bc95afb4fd8e4",
+      "filing": {
+        "form": "10-Q",
+        "filed": "2026-05-20",
+        "indexFile": "CIK0001045810.json",
+        "accession": "0001045810-26-000052",
+        "periodEndOrEvent": "2026-04-26",
+        "accepted": "2026-05-20T20:35:52.000Z",
+        "primary": "nvda-20260426.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001045810.json",
+        "indexSha256": "72837b31f39ad6ae73e1a684f8df269876f93bd07364408034d5d4ece7887183",
+        "indexRetrieved": "2026-12-17T11:37:26+00:00"
+      },
+      "title": "NVIDIA 10-Q period ended 2026-04-26",
+      "issuer": "NVIDIA",
+      "known": "2026-05-20",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-NV-Q272",
+      "root": "NV-FY2027Q2-10Q",
+      "file": "DN-NV-Q272.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+      "retrieved": "2026-12-17T11:48:23+00:00",
+      "bytes": 1517157,
+      "sha256": "f4a51e8af7b6d2812301c540cb3cab607b35fc99d63670672082f554840d2458",
+      "normalizedSha256": "6fbaf349f30b7697839381131f298d1eddf68add040d7de8f7b37e0d3f14b7bb",
+      "filing": {
+        "form": "10-Q",
+        "filed": "2026-08-26",
+        "indexFile": "CIK0001045810.json",
+        "accession": "0001045810-26-000075",
+        "periodEndOrEvent": "2026-07-26",
+        "accepted": "2026-08-26T20:36:00.000Z",
+        "primary": "nvda-20260726.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001045810.json",
+        "indexSha256": "72837b31f39ad6ae73e1a684f8df269876f93bd07364408034d5d4ece7887183",
+        "indexRetrieved": "2026-12-17T11:37:26+00:00"
+      },
+      "title": "NVIDIA 10-Q period ended 2026-07-26",
+      "issuer": "NVIDIA",
+      "known": "2026-08-26",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-NV-Q273",
+      "root": "NV-FY2027Q3-10Q",
+      "file": "DN-NV-Q273.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "retrieved": "2026-12-17T11:38:30+00:00",
+      "bytes": 1665710,
+      "sha256": "57d42d72dd3850e11a2948eb8997c91dd7e8ee4b9855ac776f540db01c273853",
+      "normalizedSha256": "7675662f01781750441d82575611f8d6fb789d61a8c64dde713ecad8d50b1992",
+      "filing": {
+        "form": "10-Q",
+        "filed": "2026-12-09",
+        "indexFile": "CIK0001045810.json",
+        "accession": "0001045810-26-000101",
+        "periodEndOrEvent": "2026-10-25",
+        "accepted": "2026-12-09T21:41:29.000Z",
+        "primary": "nvda-20261025.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001045810.json",
+        "indexSha256": "72837b31f39ad6ae73e1a684f8df269876f93bd07364408034d5d4ece7887183",
+        "indexRetrieved": "2026-12-17T11:37:26+00:00"
+      },
+      "title": "NVIDIA 10-Q period ended 2026-10-25",
+      "issuer": "NVIDIA",
+      "known": "2026-12-09",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-NVGB",
+      "root": "CW-GB200-GA-2025",
+      "file": "DN-NVGB.html",
+      "url": "https://blogs.nvidia.com/blog/blackwell-coreweave-gb200-nvl72-instances-cloud/",
+      "retrieved": "2026-12-17T11:41:55+00:00",
+      "bytes": 110507,
+      "sha256": "c242ee5c08c58ef37e141713fe80654abbcd00087061bad97798f0a588a71e64",
+      "normalizedSha256": "3d3cfdd993d58f8b5f03a7300762300798d1e20942f5e24bab473f5498d27480",
+      "printed": "2025-02-04",
+      "versionMetadata": [
+        {
+          "field": "article:published_time",
+          "value": "2025-02-04T17:26:57+00:00",
+          "day": "2025-02-04"
+        },
+        {
+          "field": "datePublished",
+          "value": "2025-02-04T17:26:57+00:00",
+          "day": "2025-02-04"
+        }
+      ],
+      "title": "NVIDIA Blackwell Now Generally Available in the Cloud",
+      "issuer": "NVIDIA",
+      "known": "2025-02-04",
+      "dateBasis": "February 4, 2025",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-NVSE",
+      "root": "CW-EQUITY26",
+      "file": "DN-NVSE.html",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-and-coreweave-strengthen-collaboration-to-accelerate-buildout-of-ai-factories",
+      "retrieved": "2026-12-17T11:37:58+00:00",
+      "bytes": 102919,
+      "sha256": "eaafdcddb6181546e16919bcce082811feb9edda3d4be6836dcd90294d5b8018",
+      "normalizedSha256": "c8f861fff9d0fb0fe3e0cf8a16eb2d478411945b487160717879d5f8d30f75e3",
+      "printed": "2026-01-26",
+      "versionMetadata": [],
+      "title": "NVIDIA and CoreWeave Strengthen Collaboration to Accelerate Buildout of AI Factories",
+      "issuer": "NVIDIA",
+      "known": "2026-01-26",
+      "dateBasis": "January 26, 2026",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-P5",
+      "root": "AWS-P5-GA-2023",
+      "file": "DN-P5.html",
+      "url": "https://aws.amazon.com/blogs/aws/new-amazon-ec2-p5-instances-powered-by-nvidia-h100-tensor-core-gpus-for-accelerating-generative-ai-and-hpc-applications/",
+      "retrieved": "2026-12-17T11:39:52+00:00",
+      "bytes": 1603902,
+      "sha256": "e1192e6d0a16076bdf53ca1b17b8da962115f171deec9bdb5429ee5863e4da3e",
+      "normalizedSha256": "bb196e9f51bb720a923083fca189d1fb2347a56b6a782331c4d10f81af96888f",
+      "printed": "2023-07-26",
+      "versionMetadata": [
+        {
+          "field": "article:modified_time",
+          "value": "2023-08-14T13:09:14-07:00",
+          "day": "2023-08-14"
+        },
+        {
+          "field": "article:published_time",
+          "value": "2023-07-26T09:12:27-07:00",
+          "day": "2023-07-26"
+        },
+        {
+          "field": "datePublished",
+          "value": "2023-07-26T09:12:27-07:00",
+          "day": "2023-07-26"
+        }
+      ],
+      "title": "New Amazon EC2 P5 Instances Powered by NVIDIA H100 Tensor Core GPUs",
+      "issuer": "Amazon Web Services",
+      "known": "2023-08-14",
+      "dateBasis": "26 JUL 2023",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-PROP",
+      "root": "CORZ-CW-MERGER",
+      "file": "DN-PROP.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1839341/000119312525156266/d945892d8k.htm",
+      "retrieved": "2026-12-17T12:13:05+00:00",
+      "bytes": 74657,
+      "sha256": "40723f6b3d197004e6e9ecb0d5dc26294eed2f941da2f0b5184acb7d91dd2042",
+      "normalizedSha256": "7ff46d79aa687e15195498d3f4ff94120e31f1c74655b8e272a207946b819518",
+      "filing": {
+        "form": "8-K",
+        "filed": "2025-07-07",
+        "indexFile": "CIK0001839341.json",
+        "accession": "0001193125-25-156266",
+        "periodEndOrEvent": "2025-07-07",
+        "accepted": "2025-07-07T21:08:44.000Z",
+        "primary": "d945892d8k.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001839341.json",
+        "indexSha256": "af7605d4fb005cd46500e8d62ca1eee04882d8a42a04077411d1f34ce63f7f27",
+        "indexRetrieved": "2026-12-17T11:37:28+00:00"
+      },
+      "title": "Core Scientific 8-K Item 1.01, agreement and plan of merger",
+      "issuer": "Core Scientific",
+      "known": "2025-07-07",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-QCT",
+      "root": "QCT-COMPANY",
+      "file": "DN-QCT.html",
+      "url": "https://www.qct.io/Company-AboutQCT/index",
+      "retrieved": "2026-12-17T11:44:33+00:00",
+      "bytes": 52498,
+      "sha256": "5e53264cdd8d3274c6291ecbda76bb33f57988910b987f7663bc8718835efcab",
+      "normalizedSha256": "878262dff3cbfa79c24c9c098860dd6908d945ef6e4888b5eb13bb199e051149",
+      "title": "QCT company profile",
+      "issuer": "Quanta Cloud Technology",
+      "known": "2026-12-17",
+      "dateBasis": "undated, acquisition only",
+      "kind": "company profile"
+    },
+    {
+      "id": "DN-QCT24",
+      "root": "QCT-LITEON-2024",
+      "file": "DN-QCT24.html",
+      "url": "https://www.qct.io/Press-Releases/index/PR/Corporation/QCT-Teams-Up-with-LITEON-to-Showcase-NVIDIA-GB200-NVL72-Cabinet-Power-Solution-at-COMPUTEX-2024/4/0",
+      "retrieved": "2026-12-17T11:44:30+00:00",
+      "bytes": 50411,
+      "sha256": "fba360c5b4644dd25312ded12109835f3c4c51608274909177a23c62a349600d",
+      "normalizedSha256": "2b5597d5358fd8fe0518dba492a9773e70ae98580e3affc8dcef01fcb0e1eb39",
+      "printed": "2024-06-06",
+      "versionMetadata": [],
+      "title": "QCT Teams Up with LITEON to Showcase NVIDIA GB200 NVL72 Cabinet Power Solution at COMPUTEX 2024",
+      "issuer": "Quanta Cloud Technology",
+      "known": "2024-06-06",
+      "dateBasis": "June 6, 2024",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-QCT25",
+      "root": "QCT-SC-2025",
+      "file": "DN-QCT25.html",
+      "url": "https://www.qct.io/Press-Releases/index/PR/Server/QCT-Showcases-NVIDIA-accelerated-AI-Solutions-at-Supercomputing-2025/2/0",
+      "retrieved": "2026-12-17T11:44:53+00:00",
+      "bytes": 50418,
+      "sha256": "806c66809a5da370890bcb39734d9cc584977b8abfe603a45c1bb28ace5e6c8e",
+      "normalizedSha256": "10eba2efd87cab7de7e16fb45eb7ff1ba3d3cd8c7793b1fa5518dd3dd113d491",
+      "printed": "2025-11-17",
+      "versionMetadata": [],
+      "title": "QCT Showcases NVIDIA-accelerated AI Solutions at Supercomputing 2025",
+      "issuer": "Quanta Cloud Technology",
+      "known": "2025-11-17",
+      "dateBasis": "November 17, 2025",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-QCT26",
+      "root": "QCT-GTC-2026",
+      "file": "DN-QCT26.html",
+      "url": "https://www.qct.io/Press-Releases/index/PR/Server/QCT-Builds-the-Next-Frontier-of-AI-With-NVIDIA-at-GTC-2026/2/0",
+      "retrieved": "2026-12-17T11:44:32+00:00",
+      "bytes": 57789,
+      "sha256": "043ef39df7e6a13d58aeca5eb8c2fce208434d53daba1656c1c4ff676454559c",
+      "normalizedSha256": "87d5032d9fb2c846581f83611b00761e8c8413f904300f4c1d479020a24de676",
+      "printed": "2026-03-16",
+      "versionMetadata": [],
+      "title": "QCT Builds the Next Frontier of AI With NVIDIA at GTC 2026",
+      "issuer": "Quanta Cloud Technology",
+      "known": "2026-03-16",
+      "dateBasis": "March 16, 2026",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-QUANTA",
+      "root": "QUANTA-PARENT",
+      "file": "DN-QUANTA.html",
+      "url": "https://www.quantatw.com/Quanta/english/Default.aspx",
+      "retrieved": "2026-12-17T11:43:28+00:00",
+      "bytes": 16644,
+      "sha256": "1a6301bbb8047ba3ce8f779e2b59fb6383ddfe59ca6b8264b25327ef0ef30276",
+      "normalizedSha256": "b5d365e43e9aace46c96b304ebd1f225fcf21e44d4a9574d90a72548af1f1894",
+      "title": "Quanta Computer, Subsidiaries/Affiliates menu",
+      "issuer": "Quanta",
+      "known": "2026-12-17",
+      "dateBasis": "undated, acquisition only",
+      "kind": "company directory"
+    },
+    {
+      "id": "DN-SM22",
+      "root": "SM-FY22-10K",
+      "file": "DN-SM22.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536522000103/smci-20220630.htm",
+      "retrieved": "2026-12-17T11:38:20+00:00",
+      "bytes": 3861734,
+      "sha256": "520e5d9a110daaeae1c44c0bdc9cecd86a68d1681e551e009bbefe0e519a40ac",
+      "normalizedSha256": "69de299851853def6d62bb36a3c1a45d17ff7d7ed213ac7de957bfb14879ceba",
+      "filing": {
+        "form": "10-K",
+        "filed": "2022-08-29",
+        "indexFile": "CIK0001375365.json",
+        "accession": "0001375365-22-000103",
+        "periodEndOrEvent": "2022-06-30",
+        "accepted": "2022-08-26T23:14:09.000Z",
+        "primary": "smci-20220630.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001375365.json",
+        "indexSha256": "bc452fb9f0d268f4e30cb23b5bf70b71a2d0de4aa53900e28f1de7d78b384e45",
+        "indexRetrieved": "2026-12-17T11:37:27+00:00"
+      },
+      "title": "Supermicro 10-K period ended 2022-06-30",
+      "issuer": "Supermicro",
+      "known": "2022-08-29",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-SM23",
+      "root": "SM-FY23-10K",
+      "file": "DN-SM23.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536523000036/smci-20230630.htm",
+      "retrieved": "2026-12-17T11:38:20+00:00",
+      "bytes": 3261641,
+      "sha256": "15cad855c7bb05f5f9051a165de3011bfeedf3f43ac90e69942ee7336574da5e",
+      "normalizedSha256": "f611bdb7df496e49377712e02dc2512b83d34df4b4812e26a0db34ccd0383b7d",
+      "filing": {
+        "form": "10-K",
+        "filed": "2023-08-28",
+        "indexFile": "CIK0001375365.json",
+        "accession": "0001375365-23-000036",
+        "periodEndOrEvent": "2023-06-30",
+        "accepted": "2023-08-25T23:32:29.000Z",
+        "primary": "smci-20230630.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001375365.json",
+        "indexSha256": "bc452fb9f0d268f4e30cb23b5bf70b71a2d0de4aa53900e28f1de7d78b384e45",
+        "indexRetrieved": "2026-12-17T11:37:27+00:00"
+      },
+      "title": "Supermicro 10-K period ended 2023-06-30",
+      "issuer": "Supermicro",
+      "known": "2023-08-28",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-SM24",
+      "root": "SM-FY24-10K",
+      "file": "DN-SM24.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536525000004/smci-20240630.htm",
+      "retrieved": "2026-12-17T11:38:19+00:00",
+      "bytes": 3650256,
+      "sha256": "8c7d7f8b7f1dccb595e12829fe0da6d76f691cad03f67639e6dcc16ecb0e46c9",
+      "normalizedSha256": "66f9ec7b878f9f8887261607908b029a579afa526650f6878fe3dbfbd7f95f0d",
+      "filing": {
+        "form": "10-K",
+        "filed": "2025-02-25",
+        "indexFile": "CIK0001375365.json",
+        "accession": "0001375365-25-000004",
+        "periodEndOrEvent": "2024-06-30",
+        "accepted": "2025-02-25T21:43:51.000Z",
+        "primary": "smci-20240630.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001375365.json",
+        "indexSha256": "bc452fb9f0d268f4e30cb23b5bf70b71a2d0de4aa53900e28f1de7d78b384e45",
+        "indexRetrieved": "2026-12-17T11:37:27+00:00"
+      },
+      "title": "Supermicro 10-K period ended 2024-06-30",
+      "issuer": "Supermicro",
+      "known": "2025-02-25",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-SM25",
+      "root": "SM-FY25-10K",
+      "file": "DN-SM25.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536525000027/smci-20250630.htm",
+      "retrieved": "2026-12-17T11:38:18+00:00",
+      "bytes": 3743114,
+      "sha256": "060d4108bb8b515a7d9ca81bc259b68d24f4241ca6782612d7c93fd3d65ea351",
+      "normalizedSha256": "206312e82adb879b415b764c3d289e7495d916f48c5b4e6e2dbc15bc70ad73bb",
+      "filing": {
+        "form": "10-K",
+        "filed": "2025-08-28",
+        "indexFile": "CIK0001375365.json",
+        "accession": "0001375365-25-000027",
+        "periodEndOrEvent": "2025-06-30",
+        "accepted": "2025-08-28T21:00:22.000Z",
+        "primary": "smci-20250630.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001375365.json",
+        "indexSha256": "bc452fb9f0d268f4e30cb23b5bf70b71a2d0de4aa53900e28f1de7d78b384e45",
+        "indexRetrieved": "2026-12-17T11:37:27+00:00"
+      },
+      "title": "Supermicro 10-K period ended 2025-06-30",
+      "issuer": "Supermicro",
+      "known": "2025-08-28",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-SM26",
+      "root": "SM-FY26-10K",
+      "file": "DN-SM26.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000022/smci-20260630.htm",
+      "retrieved": "2026-12-17T11:38:17+00:00",
+      "bytes": 3990479,
+      "sha256": "32049be0a6a6905628cbce90378d0c2ec022e38befee94ec5e0b19f6e274d1a3",
+      "normalizedSha256": "8e40ee52d88968fc5e5cbb71cf440a36a29dccadab43d4e9605f622f7a0d6252",
+      "filing": {
+        "form": "10-K",
+        "filed": "2026-08-31",
+        "indexFile": "CIK0001375365.json",
+        "accession": "0001375365-26-000022",
+        "periodEndOrEvent": "2026-06-30",
+        "accepted": "2026-08-31T18:21:23.000Z",
+        "primary": "smci-20260630.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001375365.json",
+        "indexSha256": "bc452fb9f0d268f4e30cb23b5bf70b71a2d0de4aa53900e28f1de7d78b384e45",
+        "indexRetrieved": "2026-12-17T11:37:27+00:00"
+      },
+      "title": "Supermicro 10-K period ended 2026-06-30",
+      "issuer": "Supermicro",
+      "known": "2026-08-31",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-SM27Q1",
+      "root": "SM-FY27-Q1-10Q",
+      "file": "DN-SM27Q1.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000027/smci-20260930.htm",
+      "retrieved": "2026-12-17T11:38:21+00:00",
+      "bytes": 1712587,
+      "sha256": "ea1fa90c706a60ef75f62fdbae9634d8bf750d9ad8106e88b9490667910616c4",
+      "normalizedSha256": "2028e03e4a66cb5316cf55791b7c654efd1cbffefe9d6e3ffc40c49f07770a8d",
+      "filing": {
+        "form": "10-Q",
+        "filed": "2026-11-06",
+        "indexFile": "CIK0001375365.json",
+        "accession": "0001375365-26-000027",
+        "periodEndOrEvent": "2026-09-30",
+        "accepted": "2026-11-06T00:25:23.000Z",
+        "primary": "smci-20260930.htm",
+        "exhibit": false,
+        "index": "https://data.sec.gov/submissions/CIK0001375365.json",
+        "indexSha256": "bc452fb9f0d268f4e30cb23b5bf70b71a2d0de4aa53900e28f1de7d78b384e45",
+        "indexRetrieved": "2026-12-17T11:37:27+00:00"
+      },
+      "title": "Supermicro 10-Q period ended 2026-09-30",
+      "issuer": "Supermicro",
+      "known": "2026-11-06",
+      "dateBasis": "SEC filing date",
+      "kind": "filing"
+    },
+    {
+      "id": "DN-SM8K",
+      "root": "SM-MAR26-8K",
+      "file": "DN-SM8K.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000011/a991.htm",
+      "retrieved": "2026-12-17T11:44:24+00:00",
+      "bytes": 6341,
+      "sha256": "4e7bd90f62d0ab47595f89be889f8212380a64338cabaad739721f02b81ba4c1",
+      "normalizedSha256": "95ea99e68b639892791abe5d1dc75a903edd64a0cf8f4eb4ee49f738634ed1d1",
+      "filing": {
+        "form": "8-K",
+        "filed": "2026-03-20",
+        "indexFile": "CIK0001375365.json",
+        "accession": "0001375365-26-000011",
+        "periodEndOrEvent": "2026-03-20",
+        "accepted": "2026-03-20T21:11:06.000Z",
+        "primary": "smci-20260320.htm",
+        "exhibit": true,
+        "index": "https://data.sec.gov/submissions/CIK0001375365.json",
+        "indexSha256": "bc452fb9f0d268f4e30cb23b5bf70b71a2d0de4aa53900e28f1de7d78b384e45",
+        "indexRetrieved": "2026-12-17T11:37:27+00:00"
+      },
+      "title": "Supermicro 8-K Ex. 99.1, March 19 company statement",
+      "issuer": "Supermicro",
+      "known": "2026-03-20",
+      "dateBasis": "SEC filing date",
+      "kind": "filed exhibit"
+    },
+    {
+      "id": "DN-TX",
+      "root": "NV-US-20250414",
+      "file": "DN-TX.html",
+      "url": "https://blogs.nvidia.com/blog/nvidia-manufacture-american-made-ai-supercomputers-us/",
+      "retrieved": "2026-12-17T11:41:52+00:00",
+      "bytes": 106751,
+      "sha256": "4901489b55dd052a09119227d53b9b05285492e28b26f8ebab582d0dc762bea9",
+      "normalizedSha256": "4d9f6708f054b7e9c988f7de7be79ca2b4307fc2d9d807a5e4f5269d1e8ac51d",
+      "printed": "2025-04-14",
+      "versionMetadata": [
+        {
+          "field": "article:modified_time",
+          "value": "2025-04-14T18:09:11+00:00",
+          "day": "2025-04-14"
+        },
+        {
+          "field": "article:published_time",
+          "value": "2025-04-14T12:59:52+00:00",
+          "day": "2025-04-14"
+        },
+        {
+          "field": "dateModified",
+          "value": "2025-04-14T18:09:11+00:00",
+          "day": "2025-04-14"
+        },
+        {
+          "field": "datePublished",
+          "value": "2025-04-14T12:59:52+00:00",
+          "day": "2025-04-14"
+        }
+      ],
+      "title": "NVIDIA to Manufacture American-Made AI Supercomputers in US for First Time",
+      "issuer": "NVIDIA",
+      "known": "2025-04-14",
+      "dateBasis": "April 14, 2025",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-WIS",
+      "root": "WISTRON-COMPUTEX-2024",
+      "file": "DN-WIS.html",
+      "url": "https://www.wistron.com/en/Newsroom/2024-06-04",
+      "retrieved": "2026-12-17T11:40:43+00:00",
+      "bytes": 3048703,
+      "sha256": "d4affa460e431db62b4b2bd31285886e2744bf61910eaeea20cc2cf8d167b5fa",
+      "normalizedSha256": "0332c7927d05cb8833625d1e81e5dc89a9480e490b83c01cb39613b4c6c5b8b7",
+      "printed": "2024-06-04",
+      "versionMetadata": [],
+      "title": "Wistron will showcase NVIDIA GB200 NVL72 and GPU servers at COMPUTEX 2024",
+      "issuer": "Wistron",
+      "known": "2024-06-04",
+      "dateBasis": "2024/06/04",
+      "kind": "issuer release"
+    },
+    {
+      "id": "DN-WIS26",
+      "root": "NV-WISTRON-TX-2026",
+      "file": "DN-WIS26.html",
+      "url": "https://blogs.nvidia.com/blog/wistron-manufacturing-texas/",
+      "retrieved": "2026-12-17T11:41:52+00:00",
+      "bytes": 114959,
+      "sha256": "34dd85d629466d432b295e8834972c778ba51549522b785d2558efb196d40db5",
+      "normalizedSha256": "034cf12d184c18ee7a84fe181fdc03289fea6f4e81fdfad74d2ee3a2cba4ba53",
+      "printed": "2026-07-21",
+      "versionMetadata": [
+        {
+          "field": "article:modified_time",
+          "value": "2026-07-30T19:59:09+00:00",
+          "day": "2026-07-30"
+        },
+        {
+          "field": "article:published_time",
+          "value": "2026-07-21T22:35:45+00:00",
+          "day": "2026-07-21"
+        },
+        {
+          "field": "dateModified",
+          "value": "2026-07-30T19:59:09+00:00",
+          "day": "2026-07-30"
+        },
+        {
+          "field": "datePublished",
+          "value": "2026-07-21T22:35:45+00:00",
+          "day": "2026-07-21"
+        }
+      ],
+      "title": "Built in Fort Worth, Wistron D1 facility opening",
+      "issuer": "NVIDIA",
+      "known": "2026-07-30",
+      "dateBasis": "July 21, 2026",
+      "kind": "issuer release"
+    }
+  ],
+  "passages": {
+    "DN-001": [
+      {
+        "start": 292400,
+        "stop": 293180,
+        "sha256": "11fb5d9bd87c65d1f60db0c6e3c27fc56eb81b9a8241501988ee753f1cb5a716"
+      }
+    ],
+    "DN-002": [
+      {
+        "start": 306100,
+        "stop": 306900,
+        "sha256": "72736eaa7dda4cc78f7b509e274b4dfd661ce75d3d2f2954a62afc7a652d6246"
+      }
+    ],
+    "DN-003": [
+      {
+        "start": 204330,
+        "stop": 205440,
+        "sha256": "1e5e300fb5925a779e2adbca0f43a7183d2ee388ae3c1f35c5a4e030e7d28f93"
+      },
+      {
+        "start": 327910,
+        "stop": 328565,
+        "sha256": "02898b54d56b31e09714303833ccf29b8fc5099c61795881d9624d4bf6e0a12c"
+      }
+    ],
+    "DN-004": [
+      {
+        "start": 211290,
+        "stop": 212910,
+        "sha256": "eebc1f580d7ae7516181c2cba4561b895f9e04abcf33a780235b2a9deec4c566"
+      }
+    ],
+    "DN-005": [
+      {
+        "start": 332610,
+        "stop": 333540,
+        "sha256": "971e4a77946fcee627b7b7fc67a09c5f6f506ec7a9a90a481286d22efdbc92cc"
+      }
+    ],
+    "DN-006": [
+      {
+        "start": 258145,
+        "stop": 258800,
+        "sha256": "de2a47bf169e62810821fefa418c98f654ef84967055861249d8eac542ef3580"
+      }
+    ],
+    "DN-007": [
+      {
+        "start": 51200,
+        "stop": 52375,
+        "sha256": "cf40eb22246447a56bcb63cd60d046659d4c45ab4bfcf1b84178d7e44438ce06"
+      }
+    ],
+    "DN-008": [
+      {
+        "start": 53055,
+        "stop": 54200,
+        "sha256": "01029915d832e3234ea8810cac63e429dd1d3562db0eac40ce8bc6865549ac1b"
+      }
+    ],
+    "DN-009": [
+      {
+        "start": 54940,
+        "stop": 56335,
+        "sha256": "32b6d89520ce42b2711ab46a27a90b4ae87ac4f2558a180591b5cdb79bab4377"
+      }
+    ],
+    "DN-010": [
+      {
+        "start": 324350,
+        "stop": 325610,
+        "sha256": "1b64a99291c484588da2641700e1fd69ae5ac7406f077bc4121dce5e10d0133d"
+      }
+    ],
+    "DN-011": [
+      {
+        "start": 203470,
+        "stop": 205610,
+        "sha256": "ceec10eda49d766e91bba0968115c1f2bd774fabdd474d5bfa04ee2de6226658"
+      }
+    ],
+    "DN-012": [
+      {
+        "start": 72600,
+        "stop": 75460,
+        "sha256": "76e4565fd63006e621d5e1754421da2463e14296b0aa7759f422df9563358cfb"
+      }
+    ],
+    "DN-013": [
+      {
+        "start": 110880,
+        "stop": 112765,
+        "sha256": "a38843724f4e89ee47d4a502a2a5811852db6194ced99b61406a7ee997f9c920"
+      }
+    ],
+    "DN-014": [
+      {
+        "start": 49200,
+        "stop": 50850,
+        "sha256": "05bb1a768a990246047edacc4fffba0e2bb0333f9a8c9c6900c5efddfd741561"
+      }
+    ],
+    "DN-015": [
+      {
+        "start": 59130,
+        "stop": 61000,
+        "sha256": "f5bd2b2a8b82b195a978a5a2a1be99b15945666f38ded98a398a9593b589d5cb"
+      }
+    ],
+    "DN-100": [
+      {
+        "start": 50200,
+        "stop": 51105,
+        "sha256": "a887142abae69dd5db9643f02de56e672158f645445598a08a652f37732ed823"
+      }
+    ],
+    "DN-101": [
+      {
+        "start": 55265,
+        "stop": 56120,
+        "sha256": "11d615b6f69b36afaee39e118ac1cd94b9acc28596c09c9a8589906643933bcc"
+      }
+    ],
+    "DN-102": [
+      {
+        "start": 55435,
+        "stop": 56315,
+        "sha256": "75b52ec3d6bb8daf79d2db2861c87f7f83d5f3bef3f83fcd2119d906b461dd5d"
+      }
+    ],
+    "DN-016": [
+      {
+        "start": 745,
+        "stop": 1650,
+        "sha256": "5dcfb64dddb09f1476e305fdc5a8b14a97f0255fc687d4b04b3dfd5db87ea2a6"
+      }
+    ],
+    "DN-017": [
+      {
+        "start": 745,
+        "stop": 1650,
+        "sha256": "5dcfb64dddb09f1476e305fdc5a8b14a97f0255fc687d4b04b3dfd5db87ea2a6"
+      }
+    ],
+    "DN-018": [
+      {
+        "start": 730,
+        "stop": 1230,
+        "sha256": "f47d208e7d6d8c1fbb912f1d50630fcc7c9e0be0c04c73d315d975e76a5832b6"
+      },
+      {
+        "start": 3620,
+        "stop": 4150,
+        "sha256": "f3e52349eb7a60c2b679b4bd16bd7f51d6851d15355fb260e8d003799e859820"
+      }
+    ],
+    "DN-019": [
+      {
+        "start": 130,
+        "stop": 1030,
+        "sha256": "8de6436c053a6044480568b6f9174c718b71e1e21ad580121bfe5de32feae66a"
+      }
+    ],
+    "DN-020": [
+      {
+        "start": 10305,
+        "stop": 10810,
+        "sha256": "4689b586ed95e4bac8a83a5b937489f470e53b0e561e4783b137e00aa133a17e"
+      }
+    ],
+    "DN-021": [
+      {
+        "start": 10305,
+        "stop": 10810,
+        "sha256": "4689b586ed95e4bac8a83a5b937489f470e53b0e561e4783b137e00aa133a17e"
+      }
+    ],
+    "DN-022": [
+      {
+        "start": 805,
+        "stop": 1720,
+        "sha256": "155534784b9ebbca63d75ad7aeab365b9fc78448b8f8a1ac7d875983b5ab0751"
+      }
+    ],
+    "DN-023": [
+      {
+        "start": 910,
+        "stop": 1895,
+        "sha256": "0ef062e4741367488067eace0e679494b446b16320bc65fb91ff9fbdadd7287a"
+      }
+    ],
+    "DN-024": [
+      {
+        "start": 10735,
+        "stop": 11512,
+        "sha256": "d932da819679b41463a8f7917e76d30724269403e241369f438d6b06340639c3"
+      }
+    ],
+    "DN-025": [
+      {
+        "start": 10735,
+        "stop": 11512,
+        "sha256": "d932da819679b41463a8f7917e76d30724269403e241369f438d6b06340639c3"
+      }
+    ],
+    "DN-026": [
+      {
+        "start": 170,
+        "stop": 807,
+        "sha256": "cd4e75e111f5bf1247913d42a2243337cd61071ea4da385cdd576da22cfa5202"
+      }
+    ],
+    "DN-027": [
+      {
+        "start": 1260,
+        "stop": 2160,
+        "sha256": "2f7561bdb14a261cec1867d386de6206f62d29d8fbbce05f1ae1e448411c2d58"
+      }
+    ],
+    "DN-028": [
+      {
+        "start": 0,
+        "stop": 1320,
+        "sha256": "afe53f720f4e4b3e858adb626633a158b62e1cb1d01c489340ae1323b84a8ab3"
+      }
+    ],
+    "DN-029": [
+      {
+        "start": 4760,
+        "stop": 5510,
+        "sha256": "69d7dc4e12444bac4ff08f8009c6971d1e51f1085cb8b0c861b9feca9008febf"
+      }
+    ],
+    "DN-030": [
+      {
+        "start": 260,
+        "stop": 1100,
+        "sha256": "37e3b638f681f1f6bc450e3f371d56156ee89fbc49398b4e09a356d46e1e6cf0"
+      }
+    ],
+    "DN-031": [
+      {
+        "start": 260,
+        "stop": 1100,
+        "sha256": "37e3b638f681f1f6bc450e3f371d56156ee89fbc49398b4e09a356d46e1e6cf0"
+      }
+    ],
+    "DN-032": [
+      {
+        "start": 1150,
+        "stop": 2060,
+        "sha256": "c55100faa535ac4b061e01b62a45d3a2a30eceea6dba161956e32caa7564d9b5"
+      }
+    ],
+    "DN-033": [
+      {
+        "start": 1200,
+        "stop": 2290,
+        "sha256": "c7cb3c695647a1cff958efc01d3a6f42da1f204750e7eedece64ad2575b044c2"
+      }
+    ],
+    "DN-034": [
+      {
+        "start": 1300,
+        "stop": 1750,
+        "sha256": "152b12188be015d4d81045aaf2574da63e341125358dc8370f43012ce0c0f9c8"
+      },
+      {
+        "start": 2300,
+        "stop": 2920,
+        "sha256": "66848241878ebb22304f0527c1def5c915b9bb59b5a50484c2e86cb925876f47"
+      }
+    ],
+    "DN-035": [
+      {
+        "start": 1290,
+        "stop": 1970,
+        "sha256": "acfd1bd2533680601026a34b732126845cca9a76930dbc88caef9e92f1104501"
+      }
+    ],
+    "DN-036": [
+      {
+        "start": 330,
+        "stop": 900,
+        "sha256": "f109b0c7065ac6e1175200c4c8a6177940b4301cb80163c1c57f2f3f7dd34ba2"
+      },
+      {
+        "start": 1350,
+        "stop": 1750,
+        "sha256": "91c81d8015bae5a142904c4d23af7f6833c3690807def3402aa4a00fbac94ee9"
+      }
+    ],
+    "DN-037": [
+      {
+        "start": 115,
+        "stop": 785,
+        "sha256": "14d0e75be52ee89276690fd528bf87c974271b29446b8058ba3e59c10439dc38"
+      },
+      {
+        "start": 1220,
+        "stop": 1650,
+        "sha256": "b7f10d3b26185ea9384d859e22bcf16a181aa745c7b08d1c181363ccd376fd98"
+      }
+    ],
+    "DN-038": [
+      {
+        "start": 2490,
+        "stop": 3670,
+        "sha256": "291c42c511e3967596d46bffbcc1bc3ae25d77912f66bbe4e4aeda90aec9f003"
+      }
+    ],
+    "DN-039": [
+      {
+        "start": 135,
+        "stop": 915,
+        "sha256": "4786537bb197abd7e7419536f9a39e49848f4805480239249c0fd3b43b84fdbb"
+      }
+    ],
+    "DN-040": [
+      {
+        "start": 1340,
+        "stop": 2315,
+        "sha256": "05859ce03b65f986c84096896d6d39acd7372d4603d53898720b31c9864a9252"
+      },
+      {
+        "start": 4570,
+        "stop": 4920,
+        "sha256": "04581304e665f0b92e3fd0481beab47532cedae691c36885a0c02dcc8bfb5440"
+      }
+    ],
+    "DN-041": [
+      {
+        "start": 0,
+        "stop": 115,
+        "sha256": "90a018f8a9d21a136846958a963402a401ddb99aa9c63d925144f3640a868553"
+      },
+      {
+        "start": 540,
+        "stop": 850,
+        "sha256": "f32f94cdca0087d03894e879e213dd7304bf0ea4cab932cc894226202e7aa200"
+      }
+    ],
+    "DN-042": [
+      {
+        "start": 112375,
+        "stop": 113805,
+        "sha256": "02f6f82ae9d04c4263f00939907aac441314078e59b0b6e04c5ef18b3dc58a20"
+      }
+    ],
+    "DN-043": [
+      {
+        "start": 14440,
+        "stop": 15150,
+        "sha256": "37c993748ebd6cf3f92424cce6c2bfcc6319e47c7947a7cd3b73bbd7fbb1c8e6"
+      },
+      {
+        "start": 111900,
+        "stop": 112515,
+        "sha256": "954fd582173abe0a08fa46ab31eba94e79125ee314e457de8b794a18f5221b35"
+      }
+    ],
+    "DN-044": [
+      {
+        "start": 23445,
+        "stop": 24860,
+        "sha256": "77ac0288ef2b93c8f6c72129b0623a390efbb85919ecf6f9d01efa1bec8d4f07"
+      }
+    ],
+    "DN-045": [
+      {
+        "start": 19720,
+        "stop": 20580,
+        "sha256": "8b9fb6fe9443f3263d6ad297bc76fc5bade387b2224d7096b98d941cfccdeaf7"
+      },
+      {
+        "start": 131805,
+        "stop": 132260,
+        "sha256": "cb446163602dc7c7260f71a29a5fc42349a90078c950de092d7bcda60b65fb7e"
+      }
+    ],
+    "DN-046": [
+      {
+        "start": 38620,
+        "stop": 40035,
+        "sha256": "be0df3af3181da2193535a0d7a6d503ca2574bd09454715c9116f9cda427f9e2"
+      }
+    ],
+    "DN-047": [
+      {
+        "start": 25,
+        "stop": 572,
+        "sha256": "6c412e0b72f8b56d881fb92b9a558cf9ead8d9a7eff716078225abaafd4f47e3"
+      },
+      {
+        "start": 930,
+        "stop": 1510,
+        "sha256": "008e454d44347fe2b893a85dd4905d6e050f56e53e4ef8823a0d2f4f3546eff7"
+      }
+    ],
+    "DN-048": [
+      {
+        "start": 107950,
+        "stop": 108730,
+        "sha256": "e1cbdaed2566bb609e572483ce7b3d10eaf9e7e90de06a23b73b801f39913bdf"
+      },
+      {
+        "start": 133760,
+        "stop": 136535,
+        "sha256": "9c305e638323f2c18d02ed21806ba5a373b893e84c29115d921b4bda74f54791"
+      }
+    ],
+    "DN-049": [
+      {
+        "start": 44115,
+        "stop": 45415,
+        "sha256": "d69e375a2c9a8a52f032be8d674fbe9a84cab5bec7ad6c9d49d58449f60be26e"
+      },
+      {
+        "start": 135005,
+        "stop": 136585,
+        "sha256": "8fa5f79689a2ed14cf53817036b148fea26b3da5e64acea4d89613c8710331a9"
+      }
+    ],
+    "DN-050": [
+      {
+        "start": 115300,
+        "stop": 116320,
+        "sha256": "d4e17e3e00f616c3e58cce2a573a715b72e48261fb45ebc55e502b5749be7693"
+      }
+    ],
+    "DN-051": [
+      {
+        "start": 1420,
+        "stop": 2100,
+        "sha256": "ab8f04e00f305136624b81d565dc0d5c168c0e54b55362ddb0c1f4138a427439"
+      }
+    ],
+    "DN-052": [
+      {
+        "start": 5030,
+        "stop": 5600,
+        "sha256": "b3f1042f61952cc07b84836f433930c2d4004a82c58a41e503c6e6ae4952a698"
+      }
+    ],
+    "DN-053": [
+      {
+        "start": 6200,
+        "stop": 6930,
+        "sha256": "8eddf35622ab5cb2e43b3e72fbd7d665c291d7262b2abc0120663d7ea5e57748"
+      }
+    ],
+    "DN-054": [
+      {
+        "start": 14200,
+        "stop": 15135,
+        "sha256": "acf43c0e999d08932ee418117b2c6ab74f154d488a92aca6762e9a6c6206bd36"
+      }
+    ],
+    "DN-055": [
+      {
+        "start": 14960,
+        "stop": 15870,
+        "sha256": "2dc69ba929e64573fa80189d8bcb2f0fc4732fdde30937844740d8328e4be68b"
+      },
+      {
+        "start": 216010,
+        "stop": 217025,
+        "sha256": "7cb213e2f265a234f36908678652d448350865c27ea37b5d0cd9635dde972a55"
+      }
+    ],
+    "DN-056": [
+      {
+        "start": 216010,
+        "stop": 216655,
+        "sha256": "124737757ece73bbe048fca1a9a11c47055203faf8deefd1ea2d2f8dc009e66b"
+      }
+    ],
+    "DN-057": [
+      {
+        "start": 2710,
+        "stop": 3640,
+        "sha256": "1ddcbd989d778ffc35694529a9c36837614acee161c876b643359cd349bc3b51"
+      }
+    ],
+    "DN-058": [
+      {
+        "start": 2590,
+        "stop": 2940,
+        "sha256": "1b97cc52cc03b08e7b445e06dc91f17dabcc10727d7a7c3285d6fc4efd66f0f7"
+      },
+      {
+        "start": 6030,
+        "stop": 6690,
+        "sha256": "0c16e0ef41cc09b6a2132576053fe9a2447224086ca82e64271adc7f1b2af556"
+      }
+    ],
+    "DN-059": [
+      {
+        "start": 4850,
+        "stop": 5560,
+        "sha256": "d523c3f3972a64c3d2503da853f8fbaa4d4578aa3ff58e6ff77e7cf2598f456d"
+      }
+    ],
+    "DN-060": [
+      {
+        "start": 4850,
+        "stop": 5780,
+        "sha256": "b0d15f254a0cb1a7db97b8185c6e9f6d73399c1d9f2d45d21e127852fc4b8ae9"
+      }
+    ],
+    "DN-061": [
+      {
+        "start": 935,
+        "stop": 1200,
+        "sha256": "68154e7e3a48c4a9d3ea253222e8447945e642ff2465e01c2b06663473e0a39f"
+      },
+      {
+        "start": 1580,
+        "stop": 2480,
+        "sha256": "13ea2ff615c11f807e7a79c58db628532f86cc45b83798610ea3152cbeaee3b1"
+      }
+    ],
+    "DN-062": [
+      {
+        "start": 4780,
+        "stop": 4980,
+        "sha256": "e0e746bc80e8e7f6cb710d6344da76ed8c54dc1a1366319804f5f21744a1e6b1"
+      },
+      {
+        "start": 6310,
+        "stop": 6880,
+        "sha256": "351edea7228d105573bf0c72748bf8e378bd97807d2d775d3b071acec2956636"
+      },
+      {
+        "start": 12485,
+        "stop": 12910,
+        "sha256": "f9f93a5ad2dcb23d25a2bab3d5e2261c583932f9b8bdd1b47d39a91e036ef022"
+      }
+    ],
+    "DN-063": [
+      {
+        "start": 1040,
+        "stop": 2170,
+        "sha256": "d6005c9b5d42085191fb29928567b00f70010454886ff35a299fadb819226655"
+      }
+    ],
+    "DN-064": [
+      {
+        "start": 4830,
+        "stop": 5630,
+        "sha256": "3027e2c1bc563589ee672528cf3df4084b75d8662f6a4f5eeb13679722e141a3"
+      }
+    ],
+    "DN-065": [
+      {
+        "start": 0,
+        "stop": 1470,
+        "sha256": "e23b35de368411a31e64ef7437caded5eee3333e69e96f7c148ce35527eadaba"
+      }
+    ],
+    "DN-066": [
+      {
+        "start": 106030,
+        "stop": 107330,
+        "sha256": "5c794d30dd27800e2413349439657bd51a5b2ac4bf04282e8f2b4ef8fe4cf863"
+      }
+    ],
+    "DN-067": [
+      {
+        "start": 591180,
+        "stop": 592540,
+        "sha256": "f840743a6a14e76c7147532d7b99aee213ffc85dc37ca2ff90d593ca3c760c35"
+      },
+      {
+        "start": 1109390,
+        "stop": 1109760,
+        "sha256": "f71ad5a213da2281206d7f4d706620bd4b6a9508669648fcfab0e688cf86d76c"
+      }
+    ],
+    "DN-068": [
+      {
+        "start": 200,
+        "stop": 670,
+        "sha256": "be13c54987a5e95260ff53cd92ff0c3f635911cafbfcea0453ec65578d31348f"
+      },
+      {
+        "start": 6060,
+        "stop": 7880,
+        "sha256": "d3fd469dec15026afecab366e6611c4aaba636f5dbfe82a594655a8b37030973"
+      },
+      {
+        "start": 9660,
+        "stop": 10100,
+        "sha256": "d6fa7ed23ed28b6ead10616262e3504b1b2567df077aa2bbb35d7d0e552a410d"
+      },
+      {
+        "start": 10800,
+        "stop": 12060,
+        "sha256": "6244157b0f1dacbefbe022d26766d1a6287e09c1e77f52c026403fe6b5d6b2fd"
+      },
+      {
+        "start": 51980,
+        "stop": 52235,
+        "sha256": "7e8437c51dbf04c2b56ea7adeb352d6445dfd1369cd3dee32aa97b3b52d62f96"
+      }
+    ],
+    "DN-069": [
+      {
+        "start": 2250,
+        "stop": 3980,
+        "sha256": "831a1603d4e335d6083bedd0241a291876041b4958559c587fa01cb8676eb291"
+      }
+    ],
+    "DN-070": [
+      {
+        "start": 180,
+        "stop": 815,
+        "sha256": "51ec4915bb3d1dc9c370c3f535a0924720fe4b2dc7a12d5e134152fef72eb334"
+      },
+      {
+        "start": 4940,
+        "stop": 6170,
+        "sha256": "cddd612a93129a8e541703191629a73265a5375e3f70157e4abc8609f9ea2daf"
+      },
+      {
+        "start": 52200,
+        "stop": 52580,
+        "sha256": "5f10b6a491d9c6af7aedfffe3e6628eddb5623e70f60ef0beb76379cf068d509"
+      }
+    ],
+    "DN-071": [
+      {
+        "start": 280,
+        "stop": 690,
+        "sha256": "d7d977e11c554cdd7c19f0aa0ff6d69a9fafd4af3fa1c42e9415fdc4152447fc"
+      },
+      {
+        "start": 14620,
+        "stop": 15780,
+        "sha256": "903ebd323cdd6416c85f18adfe7299888e57d296e3e010e0556859245d661280"
+      },
+      {
+        "start": 16915,
+        "stop": 17520,
+        "sha256": "f002bf190af5155ba94054d3b99b638468e94794494adbc1704f1caef6b24eb5"
+      },
+      {
+        "start": 52200,
+        "stop": 52580,
+        "sha256": "5f10b6a491d9c6af7aedfffe3e6628eddb5623e70f60ef0beb76379cf068d509"
+      }
+    ],
+    "DN-072": [
+      {
+        "start": 2075,
+        "stop": 3300,
+        "sha256": "ed0c77efc769af7352ce82fbd96d9c9bd32c46888b8423bac8c3fa20f15305c2"
+      }
+    ],
+    "DN-073": [
+      {
+        "start": 145,
+        "stop": 830,
+        "sha256": "67cbcaa436baa2a39c8bff1744e317343f724eb8e736f02cc4a172922b27d94a"
+      },
+      {
+        "start": 4735,
+        "stop": 5590,
+        "sha256": "625ceabb18f6dd22d1fc362c1f39b137ad45dbb9f2129470b5e12318c4a68ef3"
+      },
+      {
+        "start": 6240,
+        "stop": 8070,
+        "sha256": "24a670e49753879c016ab88f7c771d1165b85827cca046de38b6c66743ad94a7"
+      },
+      {
+        "start": 68750,
+        "stop": 69020,
+        "sha256": "3ea92f10013ee55e93169e1e6f109b98a89d5a9274a981f84c527d2f5f8bba40"
+      }
+    ],
+    "DN-074": [
+      {
+        "start": 2240,
+        "stop": 3590,
+        "sha256": "3392deeab0cde1f4efd6eb89bb3918498f4d85a0a3d7fff18b9b9a89b30864e5"
+      }
+    ],
+    "DN-075": [
+      {
+        "start": 250,
+        "stop": 800,
+        "sha256": "b43009c2e99793982d5aed61ac45012652b6caff7a8afb38e55ee4a6c0aa8865"
+      },
+      {
+        "start": 22660,
+        "stop": 23870,
+        "sha256": "8c213c19b1a0e190ef5a7a3811fd2889be2a0640f1fc9add8637c72167e977f3"
+      },
+      {
+        "start": 52780,
+        "stop": 53120,
+        "sha256": "8515088424c748793aed2525b859694d64dcf4746905c5dc6a0e4c4ee1e29583"
+      }
+    ],
+    "DN-076": [
+      {
+        "start": 950,
+        "stop": 2210,
+        "sha256": "d292939bfa228d021f8e93dc61532829a93e8de2db385b71b11c4e24cd0f263e"
+      }
+    ],
+    "DN-077": [
+      {
+        "start": 85970,
+        "stop": 86780,
+        "sha256": "d5870a89b6b9aa2894624c67b426af1b6bc33316def0b5480637d6db61bd4d22"
+      }
+    ],
+    "DN-078": [
+      {
+        "start": 62000,
+        "stop": 63075,
+        "sha256": "b38c662cfc70aadaf3a2f4bb5f2bf9d3627583cdc2d29a656014739c88b6c5db"
+      },
+      {
+        "start": 66410,
+        "stop": 66960,
+        "sha256": "ae36c497a743890dc188a2823b006633cb0240af16bffcb7eeed88089cc209c5"
+      }
+    ],
+    "DN-079": [
+      {
+        "start": 562670,
+        "stop": 563430,
+        "sha256": "74b5ab7df175b67a7287bcbfdd76bc57ccd2aa6010ad768af5a7edef17f79400"
+      }
+    ],
+    "DN-080": [
+      {
+        "start": 188140,
+        "stop": 189440,
+        "sha256": "4645520c19faeb26396bdd07fbd03d9c834f3cc32f5f54f5d10e4abadc50c386"
+      },
+      {
+        "start": 193460,
+        "stop": 194080,
+        "sha256": "fa0e06651f23f9d3f4ffbd44b4201b6cc8612a8762749dd97097b6f07aa0b682"
+      }
+    ],
+    "DN-081": [
+      {
+        "start": 4820,
+        "stop": 6275,
+        "sha256": "fd43904475d482b2f195eaf09e7ef1e2fabd16220878dfecd8736034d6799a3f"
+      }
+    ],
+    "DN-099": [
+      {
+        "start": 3810,
+        "stop": 4260,
+        "sha256": "c92d478ba45f76cb3a2c2f0ba4b4be5e2053bf98b2bb663b0230e5f4426ea99d"
+      }
+    ],
+    "DN-106": [
+      {
+        "start": 9870,
+        "stop": 10590,
+        "sha256": "2a818646f66d9211d697971ec9f2e4db35b6c851462be4f00f3fd86a0f73d0a7"
+      }
+    ],
+    "DN-107": [
+      {
+        "start": 4790,
+        "stop": 5230,
+        "sha256": "3a5e6b0a594b0143cddd107e6c4ae5588edd0775fa1dc229bc37b5ed4a78c58c"
+      }
+    ],
+    "DN-108": [
+      {
+        "start": 9870,
+        "stop": 10590,
+        "sha256": "2a818646f66d9211d697971ec9f2e4db35b6c851462be4f00f3fd86a0f73d0a7"
+      }
+    ],
+    "DN-082": [
+      {
+        "start": 485,
+        "stop": 1460,
+        "sha256": "2d09030569d8b97f34c19055a44b03afd188b6b1f15b26244b6d48463c4689de"
+      },
+      {
+        "start": 2860,
+        "stop": 3350,
+        "sha256": "2110278b48a19283edb2f9734995130ba9094e3a1df668ccda79988264a98721"
+      }
+    ],
+    "DN-083": [
+      {
+        "start": 850,
+        "stop": 1370,
+        "sha256": "18ee31b17a1dfa56a931facc785f97a7fb6426309f24787256c44c63cddf60d5"
+      },
+      {
+        "start": 2860,
+        "stop": 3470,
+        "sha256": "f58a4ce3da820cec1654c284fb8a3ad1753bffd51d26490a558968a8fab9ac4b"
+      }
+    ],
+    "DN-084": [
+      {
+        "start": 310,
+        "stop": 1610,
+        "sha256": "7f439501fe88568f023d741515436d15a5f5b8e45db03fc9c4d735ee6e737086"
+      }
+    ],
+    "DN-085": [
+      {
+        "start": 480,
+        "stop": 1620,
+        "sha256": "621e3b968071e1c8f656612b3de42e6fe13a1fc69c7d17d717ab3116ce38f9ea"
+      }
+    ],
+    "DN-086": [
+      {
+        "start": 141525,
+        "stop": 142770,
+        "sha256": "f5cd740fb0f7826d29e41d56721b159a22ee80e7408170d26b22e39a606c23be"
+      }
+    ],
+    "DN-087": [
+      {
+        "start": 2220,
+        "stop": 3940,
+        "sha256": "88b260d46577d4107d9d89932bedfe054a8e3bccdb9db55726c18ea2c6f3184e"
+      }
+    ],
+    "DN-088": [
+      {
+        "start": 2250,
+        "stop": 3470,
+        "sha256": "6e8beed2f3d73ea6731fc895108751ef3615c86998ff45c94e7a2820f6703f4a"
+      }
+    ],
+    "DN-089": [
+      {
+        "start": 2130,
+        "stop": 3390,
+        "sha256": "01bcdd77a31d667d1ab629a5b8e8a11ed480389f4d87175f665aa85a70488117"
+      }
+    ],
+    "DN-090": [
+      {
+        "start": 17980,
+        "stop": 19020,
+        "sha256": "60862bf58aea15e47c44c213e7686128a1db7d2c67f14962f8cd860d02d1ec92"
+      },
+      {
+        "start": 245380,
+        "stop": 246960,
+        "sha256": "85942b265f71fc4b020e15a51e8c6d964a6c06460730a138bb602424760bbfef"
+      }
+    ],
+    "DN-091": [
+      {
+        "start": 111035,
+        "stop": 112880,
+        "sha256": "7abde4a8ff3e04d0a6ddb6caa21cb18dc1e0546f7ec0683708a0f74ad3b4cbb8"
+      }
+    ],
+    "DN-092": [
+      {
+        "start": 98010,
+        "stop": 98915,
+        "sha256": "88abbad25ccb2dfe7ae6fe9660ec62f06acd5cf7d874aa7d1d9b45de9d795b33"
+      }
+    ],
+    "DN-093": [
+      {
+        "start": 87215,
+        "stop": 87900,
+        "sha256": "c9bd5edf19cca51c2f7645c8a2776ca97f7a3242878a3c40abc670a2fc6cbdc4"
+      },
+      {
+        "start": 89820,
+        "stop": 90345,
+        "sha256": "6565e0021ed8b867a2c6996b5b80dae97042e9bacd802ec0b49a467462b464b5"
+      }
+    ],
+    "DN-094": [
+      {
+        "start": 102420,
+        "stop": 103260,
+        "sha256": "3638ea844452a331031b68e23aa720b7bf714208a49ff686674f67639c9eba4b"
+      },
+      {
+        "start": 105205,
+        "stop": 105680,
+        "sha256": "3cbb6de9c15dd7d8902413a6b9838b37e7019bad8b6535e66a5c5cf6cbac0baa"
+      },
+      {
+        "start": 114055,
+        "stop": 114670,
+        "sha256": "16f59a19ab809e00090fb83f0f0667db61a4111f798e59bcdbedba6a63d09be6"
+      }
+    ],
+    "DN-095": [
+      {
+        "start": 215,
+        "stop": 720,
+        "sha256": "84ea0cb3cacea04d3296bec6aa8bdbaa8a779deb01ff5e80351c723829b61ae3"
+      },
+      {
+        "start": 146730,
+        "stop": 149380,
+        "sha256": "fa7a9fe8bac0eab61a1a2f2e51f3459ff95a6649f14381b24f760feabce1f1ca"
+      }
+    ],
+    "DN-096": [
+      {
+        "start": 220,
+        "stop": 740,
+        "sha256": "4115f1738dbe06acdd6cff1ffd8c229d033042099d7fd07eed8e0a3f9366a450"
+      },
+      {
+        "start": 225770,
+        "stop": 226625,
+        "sha256": "88aed21c1c4c1d6be17165ffd01209178ade6aa1bb0adb79a1cf7bc84c75ca61"
+      },
+      {
+        "start": 244645,
+        "stop": 247060,
+        "sha256": "b1da32dc520f31b1eba65c7a8ec691a74f62e68089553f27c065684d97af7ca7"
+      }
+    ],
+    "DN-097": [
+      {
+        "start": 284218,
+        "stop": 285590,
+        "sha256": "3a21d35a2cdb446c205b18f7c72c698ab509b768656a04e90386d005808cc5bd"
+      },
+      {
+        "start": 440480,
+        "stop": 443995,
+        "sha256": "243b35a3317be6d08377f2e076748e16ce00ceb18c7c2eb5c86e3cf039d6f89c"
+      }
+    ],
+    "DN-098": [
+      {
+        "start": 235,
+        "stop": 1160,
+        "sha256": "0e8f8bea4903184a92b3d501279ff69948c02d5714c6f601a893deb0dfd83392"
+      },
+      {
+        "start": 166690,
+        "stop": 169115,
+        "sha256": "0774e3c3996db67f99a52e7bcab22c3b4d27f33ff9ff84bb7c6888a7d46b8975"
+      },
+      {
+        "start": 265675,
+        "stop": 266785,
+        "sha256": "accd3689a4d4501fdc4888e8b210c4ab3c93bc1b79ea6533e22916c3be88750a"
+      }
+    ],
+    "DN-103": [
+      {
+        "start": 200,
+        "stop": 740,
+        "sha256": "b6858d46fdd6fdcac0c3678c2649339d124dd27fb4de0a40f1bc65de102dbd80"
+      },
+      {
+        "start": 337645,
+        "stop": 338480,
+        "sha256": "5ef7b25d2358f0f0a919ac36b7a869d0273d91319ab3dcc64fd2c12ea2414d86"
+      }
+    ],
+    "DN-104": [
+      {
+        "start": 210,
+        "stop": 775,
+        "sha256": "3d39c4aadff5d46a987819145414b011b896374d243c3fc9f45dd17cbafa1842"
+      },
+      {
+        "start": 322120,
+        "stop": 323010,
+        "sha256": "c739ad343ac8f4afe22e4b53dd28756b2e7fd66ecbbd13515c8e7c10978352ca"
+      }
+    ],
+    "DN-105": [
+      {
+        "start": 190,
+        "stop": 735,
+        "sha256": "33af531392dab688dbd80128f046316774a8f2480079d6d4b295eb6c80b1bc27"
+      },
+      {
+        "start": 327915,
+        "stop": 328715,
+        "sha256": "b5c49793ee0f6b6993ca027ca5017eff46599ede6ac93cf0ac17b59674c6576a"
+      }
+    ]
+  }
+}

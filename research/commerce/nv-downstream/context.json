@@ -1,0 +1,41 @@
+{
+  "version": "downstream-context/1",
+  "purpose": "Additional source controls for two NVIDIA passages. These retain the existing observations from the controls study without adding duplicate edges.",
+  "context": [
+    {
+      "observation": "CT-015",
+      "issuer": "NVIDIA",
+      "known": "2026-08-14",
+      "url": "https://developer.nvidia.com/blog/introducing-nvidia-fleet-intelligence-for-real-time-gpu-fleet-visibility-and-optimization/",
+      "locator": "Get started with NVIDIA Fleet Intelligence, final sentences on eligibility and attestation",
+      "file": "DN-FLEET-BLOG.html",
+      "retrieved": "2026-12-17T12:11:28+00:00",
+      "bytes": 270010,
+      "sha256": "5509ac03b02bcb442de026ee56da5740c7255e287fb567d769fb0f0abfb2b9e8",
+      "otherSha256": "15ad39eb34d669304f2c6a0bb4cb0a4d0778a26fdfb5549af34556aab73a24bf",
+      "start": 10600, "stop": 10884,
+      "passageSha256": "a05227a5f9b4f734fe0f4004b8672bca3f1d454fefb2ac24bc1377222b66e37b",
+      "markers": ["2026-08-14T20:10:35"],
+      "terms": ["Hopper", "Attestation", "Blackwell", "Vera Rubin"],
+      "outcome": "The original bodies differ. Both machine reviewers independently extracted the same 284-character passage using extract.py and obtained identical hashes. The May article carries an August revision. The dates of individual feature changes are unresolved."
+    },
+    {
+      "observation": "CT-021",
+      "issuer": "NVIDIA",
+      "known": "2026-11-30",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
+      "locator": "Deploying Fleet Intelligence, coverage and site-verification paragraphs",
+      "file": "DN-FLEET-PROGRAM.html",
+      "retrieved": "2026-12-17T12:11:25+00:00",
+      "bytes": 68621,
+      "sha256": "626bd4781224e2404deb73dacd3ed0429d06606531bcfd8387dad45d2e14c687",
+      "otherSha256": "626bd4781224e2404deb73dacd3ed0429d06606531bcfd8387dad45d2e14c687",
+      "start": 2184, "stop": 2792,
+      "passageSha256": "bbb6a7f8392d14306501bf9ead4473ba71e6af978932378528b15b2924433cbe",
+      "markers": ["November 30, 2026"],
+      "terms": ["will require", "non-US", "100,000", "post-shipment"],
+      "outcome": "Identical body. The statement distinguishes an announced future requirement, reported coverage and continuing site checks."
+    }
+  ],
+  "limits": "The issuer controls these pages. Only the body fingerprints, brief locators and interpretations are retained. Confirm rights and check any later versions separately. This review tests no live product, operator or deployment."
+}

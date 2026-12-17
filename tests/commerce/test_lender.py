@@ -108,6 +108,22 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(lender.review(p)["blocking"],["reduction.amount"])
         self.assertIsNone(lender.review(p)["remainingByRegisterMinor"])
 
+    def test_combined_receipt_limit(self):
+        file=lender_examples.example("whole")
+        draw_rows=file["request"]["draw"]["evidence"]
+        terms=file["request"]["statements"]
+        for rows,n,prefix in [(draw_rows,160,"X"),(terms,40,"T")]:
+            for i in range(len(rows),n):
+                key=prefix+str(i)
+                rows.append(dict(rows[0],id=key))
+                file["receipts"].append(dict(id=key,minute="11:30"))
+        out=lender.review(file)
+        self.assertEqual(len(out["receipts"]),200)
+        self.assertEqual(out["handoff"],HR)
+        self.check("wire",file,out)
+        file["receipts"].append(dict(id="OVER",minute="11:30"))
+        self.assertRaises(ValueError,lender.review,file)
+
     def test_malformed_times_and_register(self):
         first=lender_examples.example("whole")
         for adjust in (lambda p:p.update(at="13:60"),lambda p:p["settlement"].update(reported="11:00"),

@@ -53,7 +53,8 @@ def _visible(packet, at):
     original = request["draw"]
     need(original["asOf"] == draw.DAY and not original["drawn"],
          "use an application for this day, without conclusions about a disbursement")
-    times = wire.unique(packet["receipts"], "dated receipt", 160)
+    # The parent packet permits 160 price records plus 40 lender statements.
+    times = wire.unique(packet["receipts"], "dated receipt", 200)
     for r in times.values():
         exact(r, ("id", "minute"), "receipt")
         if r["minute"] is not None:

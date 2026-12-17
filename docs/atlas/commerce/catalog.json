@@ -347,5 +347,23 @@
       "title": "貸款人來得及攔下匯款嗎？",
       "summary": "2026 年 6 月 4 日紐約時間 12:01，覆核人員收到保險反證，離附帶條件的 13:00 匯款期限還有 59 分鐘，當時匯款狀態不明。13:10 收到報告才知貸款人已於 12:00 匯款，假設款項無法撤回，則反證晚了 1 分鐘。保險仍有疑義，應立即提報。尚無證據顯示異議已有效送達代理行或貸款人有權暫停撥款。"
     }
+  },
+  {
+    "id": "userights",
+    "status": "experimental",
+    "basis": [
+      "research/commerce/record/service.md",
+      "wse/commerce/service.py",
+      "wse/commerce/service_examples.py",
+      "research/commerce/device-bounds/README.md"
+    ],
+    "en": {
+      "title": "Does use prove exclusive rights?",
+      "summary": "Before a repeat order, review an earlier compute allocation for 1–8 December 2026. One customer was promised exclusive rights. Both files indicate that nobody else received service. In A, the rights records support exclusivity on all eight days. Refer for human review. In B, a reviewer reports that someone else held an unused right at some point from 2 to 5 December. The precise day is unknown. Pause the order. Neither file establishes diversion or authorizes shipment."
+    },
+    "zh": {
+      "title": "使用紀錄能證明專屬使用權嗎？",
+      "summary": "審查追加訂單前，先查 2026 年 12 月 1 至 8 日既有的算力配額。當時承諾由單一客戶專享。兩案都有佐證顯示未向其他人提供服務。甲案的專屬使用權佐證涵蓋八天，轉交人工覆核。乙案的覆核人員指出，12 月 2 至 5 日間另有人享有使用權但未使用，確切日期不明。暫緩追加訂單。兩案均未證實算力遭轉用，也都不授權出貨。"
+    }
   }
 ]

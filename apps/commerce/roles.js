@@ -47,7 +47,8 @@ async function roleReview(){
  const picker=`<div class="picker">${select("role",tr("Source records","來源紀錄"),options(catalog.roles))}
    ${shortcuts("role",[["order",tr("Complete","齊全")],["address",tr("Address only","只有地址")],
     ["processor",tr("Missing review","漏查")],["alert",tr("Credit alert","授信警訊")],
-    ["minority",tr("1% owner","持股 1%")],["tenant",tr("Different user","使用者不符")],["new-site",tr("New site","新場址")]])}</div>`;
+    ["minority",tr("1% owner","持股 1%")],["tier",tr("50% of processor","加工廠股權 50%")],
+    ["below",tr("49.99% of processor","加工廠股權 49.99%")],["tenant",tr("Different user","使用者不符")],["new-site",tr("New site","新場址")]])}</div>`;
  const issues=Object.values(r.slots).filter(x=>x.state!=="supported");
  const notes=[r.blocking.length?tr("Pause for ","須暫停查核的角色：")+listText(labels(r.blocking)):"",
    r.open.length?tr("Missing or disputed evidence for ","佐證待補或有異議：")+listText(labels(r.open)):"",

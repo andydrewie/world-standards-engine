@@ -1,0 +1,35 @@
+[
+  {
+    "id": "E14",
+    "manual": {
+      "aligned": true,
+      "handoff": "hold-proposal",
+      "prior": "human-review",
+      "rights": {
+        "missingDays": [],
+        "state": "conflict"
+      },
+      "service": {
+        "missingDays": [],
+        "state": "supported"
+      }
+    },
+    "worksheet": {
+      "handoff": "hold-proposal",
+      "aligned": true,
+      "prior": "human-review",
+      "rights": {
+        "state": "conflict",
+        "missingDays": [
+          "2026-12-07",
+          "2026-12-08",
+          "2026-12-09"
+        ]
+      },
+      "service": {
+        "state": "supported",
+        "missingDays": []
+      }
+    }
+  }
+]

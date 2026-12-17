@@ -7,6 +7,7 @@ from .filings import edgar, proxy
 from .balance import balance
 from .decision import minimum, overlap, postdraw
 from .wiretime import wiretime
+from .userights import userights
 
 
 def roles(c):
@@ -505,6 +506,7 @@ def draw(plate, code, small):
         "overlap": (overlap, 740, 961),
         "minimum": (minimum, 702, 940),
         "wiretime": (wiretime, 612, 819),
+        "userights": (userights, 684, 898),
     }
     painter, wide, mobile = layouts[plate.key]
     c = Canvas(plate, code, small, mobile if small else wide)

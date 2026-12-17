@@ -10,7 +10,7 @@ from xml.etree import ElementTree as ET
 from wse import freight
 from wse.commerce import allocations, balance, borrowing, borrowing_examples, draw, draw_examples
 from wse.commerce import economics, evidence, examples, obligations, operations, option, privacy, regulation, scenarios
-from wse.commerce import lender, lender_examples
+from wse.commerce import lender, lender_examples, service, service_examples
 
 from .catalog import CODES, Graph, HERE, PLATES, ROOT
 from .sec import RECORDS
@@ -606,6 +606,71 @@ class CommercePlates(unittest.TestCase):
                         angle = atan2(x - cx, cy - y)
                         self.assertAlmostEqual(angle * 60 / tau, expected % 60, places=3)
         self.visit("wiretime", 2026, "12:00", "12:01", "13:00", "13:10", "§2.04", left)
+
+    def test_userights(self):
+        # The reviewer’s rights opinion is the only change between the two files.
+        firm, idle = (service_examples.example(name) for name in ("permitted", "idle-right"))
+
+        def omit(file, topic, role=None):
+            keep = [r for r in file["attestations"]
+                    if r["topic"] != topic or (role is not None and r["role"] != role)]
+            return file | {"attestations": keep}
+
+        self.assertEqual(omit(firm, "rights", "reviewer"), omit(idle, "rights", "reviewer"))
+        shared = omit(idle, "rights")
+        self.assertEqual(shared, service_examples.example("use-only"))
+        a, b, missing = map(service.review, (firm, idle, shared))
+        days = [f"2026-12-{i:02}" for i in range(1, 9)]
+        for file, state, route in [(a, "supported", "human-review"), (b, "block", "hold-proposal"),
+                                   (missing, "open", "seek-evidence")]:
+            m, checks = file["mandate"], file["topics"]
+            self.assertEqual((m["pool"], m["start"], m["end"]), ("SLICE-8", days[0], days[-1]))
+            self.assertTrue(file["aligned"])
+            self.assertEqual((file["asOf"], file["actionDate"]), ("2026-12-14", "2026-12-15"))
+            self.assertEqual(file["prior"]["handoff"], "human-review")
+            self.assertEqual((checks["rights"]["state"], file["handoff"]), (state, route))
+            self.assertEqual(checks["service"], a["topics"]["service"])
+            self.assertEqual(checks["service"]["state"], "supported")
+            self.assertFalse(any(file["permissions"].values()))
+            self.assertIsNone(file["lossEstimateMinor"])
+        for key, pair in [("service", ("delivery", "assurance")), ("rights", ("grant", "counterpart"))]:
+            supports = a["topics"][key]["supportingPairs"]
+            self.assertEqual([(p["day"], p["operator"], p["reviewer"]) for p in supports],
+                             [(day, *pair) for day in days])
+        rights = b["topics"]["rights"]
+        self.assertEqual((b["blocking"], rights["owner"], rights["missingDays"]),
+                         (["rights"], "Contract owner", days))
+        self.assertEqual(rights["exceptions"], [
+            {"id": "unused", "from": days[1], "through": days[4], "contradicted": False}])
+        # Device activity alone resolves neither question. Also check the converse of the illustration.
+        device = service.review(omit(shared, "service"))
+        self.assertEqual((set(device["open"]), device["handoff"]), ({"service", "rights"}, "seek-evidence"))
+        outside = service.review(service_examples.example("off-contract"))
+        self.assertEqual((outside["topics"]["rights"], outside["blocking"], outside["handoff"]),
+                         (a["topics"]["rights"], ["service"], "hold-proposal"))
+
+        for g in atlas_graphs("userights"):
+            self.assertIn("use --> only & extra", g.edges)
+            self.assertIn("allDays --> refer", g.edges)
+            self.assertIn("uncertain --> hold", g.edges)
+            self.assertEqual(g.nodes["scope"][1], "2026 年 12 月 1 至 8 日" if g.lang else "1–8 Dec 2026")
+            self.assertEqual(g.nodes["uncertain"], ["12 月 2 至 5 日間", "確切日期不明"] if g.lang
+                             else ["2–5 Dec", "Exact day unknown"])
+            self.assertEqual([g.nodes[k][0] for k in ("refer", "hold")],
+                             ["轉交人工覆核", "暫緩追加訂單"] if g.lang
+                             else ["Refer for human review", "Pause the repeat order"])
+            for drawing in self.rendered(g):
+                for name, first, last in [("paired-coverage", 1, 8), ("exception-window", 2, 5)]:
+                    group = drawing.find(f".//{{*}}g[@id='{name}']")
+                    labels = group.findall("./{*}text")
+                    self.assertEqual([t.text for t in labels[:8]], [str(i) for i in range(1, 9)])
+                    centres = [t.get("x") for t in labels[:8]]
+                    bracket = group.findall("./{*}path")[-1]
+                    self.assertTrue(bracket.get("d").startswith(f"M{centres[first-1]} "))
+                    self.assertIn(f"H{centres[last-1]}V", bracket.get("d"))
+                    unknown = name == "exception-window"
+                    self.assertEqual(bool(bracket.get("stroke-dasharray")), unknown)
+                    self.assertEqual([t.text for t in labels[8:]], ["?"] if unknown else [])
 
 
 if __name__ == "__main__":

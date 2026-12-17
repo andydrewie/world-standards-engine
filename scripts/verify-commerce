@@ -109,6 +109,7 @@ def schedule(opts,out):
     mod("controls","roletrial.coverage")
     local("controls","principal-test","verify.py --live .",root=True)
     local("controls","role-join","verify.py --check",root=True)
+    local("controls","rights-test")
     local("controls","opinion-audit","check.py")
     add("controls","operational-roles",["py","research/commerce/opinion-audit/replay.py",
         "--project",".","--output",out/"roles"])

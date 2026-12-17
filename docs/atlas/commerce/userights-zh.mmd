@@ -1,0 +1,31 @@
+flowchart TB
+    accTitle: 使用紀錄能證明專屬使用權嗎？
+    %% title: 使用紀錄能證明<br/>專屬使用權嗎？
+    accDescr: 審查追加訂單前，先查 2026 年 12 月 1 至 8 日既有的算力配額。當時承諾由單一客戶專享。兩案都有佐證顯示未向其他人提供服務。甲案的專屬使用權佐證涵蓋八天，轉交人工覆核。乙案的覆核人員指出，12 月 2 至 5 日間另有人享有使用權但未使用，確切日期不明。暫緩追加訂單。兩案均未證實算力遭轉用，也都不授權出貨。
+    %% topic: 追加訂單
+    scope["先前分配的算力額度<br/>2026 年 12 月 1 至 8 日"]
+    promise["承諾由單一客戶專享"]
+    use["兩案的服務紀錄相同<br/>八天內未向他人提供服務"]
+    only["甲案 · 權利覆核<br/>佐證支持單一客戶專享"]
+    extra["乙案 · 權利覆核<br/>另有人享有使用權<br/>但未使用"]
+    allDays["8 天都有佐證"]
+    uncertain["12 月 2 至 5 日間<br/>確切日期不明"]
+    refer["轉交人工覆核"]
+    hold["暫緩追加訂單"]
+    action["一併查核未行使的權利。<br/>未證實算力遭轉用。<br/>兩案均未授權出貨。"]
+    scope --- promise
+    promise --- use
+    use --> only & extra
+    only --- allDays
+    extra --- uncertain
+    allDays --> refer
+    uncertain --> hold
+    refer & hold --- action
+    classDef shared fill:#dcebed,color:#205477,stroke:#205477
+    class use shared
+    classDef referred fill:#dcefe3,color:#09685d,stroke:#09685d
+    class refer referred
+    classDef paused fill:#ffead4,color:#792e11,stroke:#923f1c
+    class hold paused
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class action ink

@@ -25,7 +25,7 @@ The transaction cases are fictional. Some reuse a lot or invoice to compare sepa
 
 **Limits, loan records and value** · [Can one balance cover both?](#balance) · [Which record needs follow-up?](#postdraw) · [Is a second check worth it?](#overlap)
 
-**Borrowing and wire timing** · [Can any loan amount fit?](#minimum) · [Could the lender stop the wire?](#wiretime)
+**Funding and service rights** · [Can any loan amount fit?](#minimum) · [Could the lender stop the wire?](#wiretime) · [Does use prove exclusive rights?](#userights)
 
 <a name="roles"></a>
 
@@ -406,3 +406,24 @@ In a separate timing test, assume the wire is the first irreversible step. Among
 **Basis** · [Minute-by-minute study](../../../research/commerce/wire-test/README.md) · [Notice and authority](../../../research/commerce/wire-test/notice.md) · [Clause references](../../../research/commerce/wire-test/passages.json) · [Delay test](../../../research/commerce/wire-test/lag.json) · [Lender review](../../../wse/commerce/lender.py) · [Timing examples](../../../wse/commerce/lender_examples.py)
 
 **SEC records** · [Exhibit 10.1 §§2.04, 4.02, 8.04 and 9.01](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000129/ex1011.htm)
+
+<a name="userights"></a>
+
+## 21 · Does use prove exclusive rights?
+
+**Experimental** · Before a repeat order, review an earlier compute allocation for 1–8 December 2026. One customer was promised exclusive rights. Both files indicate that nobody else received service. In A, the rights records support exclusivity on all eight days. Refer for human review. In B, a reviewer reports that someone else held an unused right at some point from 2 to 5 December. The precise day is unknown. Pause the order. Neither file establishes diversion or authorizes shipment.
+
+<picture>
+  <source media="(max-width: 760px)" srcset="userights-en-small.svg">
+  <img width="100%" src="userights-en.svg" alt="Before a repeat order, review an earlier compute allocation for 1–8 December 2026. One customer was promised exclusive rights. Both files indicate that nobody else received service. In A, the rights records support exclusivity on all eight days. Refer for human review. In B, a reviewer reports that someone else held an unused right at some point from 2 to 5 December. The precise day is unknown. Pause the order. Neither file establishes diversion or authorizes shipment.">
+</picture>
+
+The 14 December review concerns a repeat order planned for 15 December. The earlier allocation is one slice of a shared pool. No observation concerns the equipment awaiting shipment. An operator and a reviewer report no outside service across the eight days. This allows idle time. The daily checks cover the reports, without requiring individual job logs.
+
+The same service evidence leaves three possible decisions. Without rights evidence, ask for the entitlement history. In A, operator and reviewer reports with separate declared sources support one customer’s exclusive rights throughout. In B, a reviewer reports an exception somewhere in the bracketed period. That challenges the promise even though the other right went unused. The bracket identifies neither a particular day nor a four-day duration. The contract owner must resolve the exception. No decision authorizes shipment.
+
+The separate device study uses a different two-day example. Even perfect identification of active users can miss an earlier unused right. An authorized custodian must verify the scope, sources and completeness of the history. The test does not measure any advantage over a reviewer with the same information.
+
+[Mermaid](userights-en.mmd) · [Mobile SVG](userights-en-small.svg) · [Wide SVG](userights-en.svg)
+
+**Basis** · [Review conditions](../../../research/commerce/record/service.md) · [Service and rights checks](../../../wse/commerce/service.py) · [Fictional cases](../../../wse/commerce/service_examples.py) · [Limits of device evidence](../../../research/commerce/device-bounds/README.md)

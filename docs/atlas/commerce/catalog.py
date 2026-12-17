@@ -264,6 +264,32 @@ PLATES = (
         "另設時間測試，假定匯款是第一個不可逆步驟。六筆有確切時間的警示中，兩筆在匯款前一分鐘送達覆核人員。"
         "若覆核、授權及有效送達代理行共耗時零個整分鐘，兩筆都可能提早送達。若耗時一分鐘，兩筆都只趕上匯款的"
         "同一分鐘，沒有一筆早於匯款。測試無法證實法律上的截止時點、成功攔阻或節省金額。")),
+    Plate("userights", "experimental", ("research/commerce/record/service.md",
+                                        "wse/commerce/service.py", "wse/commerce/service_examples.py",
+                                        "research/commerce/device-bounds/README.md"), (
+        "The 14 December review concerns a repeat order planned for 15 December. The earlier allocation "
+        "is one slice of a shared pool. No observation concerns the equipment awaiting shipment. "
+        "An operator and a reviewer report no outside service across the eight days. This allows idle "
+        "time. The daily checks cover the reports, without requiring individual job logs.\n\n"
+        "The same service evidence leaves three possible decisions. Without rights evidence, ask for "
+        "the entitlement history. In A, operator and reviewer reports with separate declared sources "
+        "support one customer’s exclusive rights throughout. In B, a reviewer reports an exception "
+        "somewhere in the bracketed period. That challenges the promise even though the other right "
+        "went unused. The bracket identifies neither a particular day nor a four-day duration. "
+        "The contract owner must resolve the exception. No decision authorizes shipment.\n\n"
+        "The separate device study uses a different two-day example. Even perfect identification of "
+        "active users can miss an earlier unused right. An authorized custodian must verify the scope, "
+        "sources and completeness of the history. The test does not measure any advantage over a "
+        "reviewer with the same information.",
+        "12 月 14 日覆核預計於 15 日承接的追加訂單。查核對象是先前自共用算力池分配的一份額度，"
+        "不涉及尚未出貨的設備。營運商和覆核人員的報告均指出，八天內沒有向其他人提供服務。"
+        "其間可能有閒置時段。逐日核對的是報告的涵蓋範圍，無須逐筆調閱運算工作紀錄。\n\n"
+        "服務佐證相同，仍有三種處理方式。若欠缺權利佐證，先索取全期權利紀錄。甲案的營運商和覆核人員"
+        "各自申報的來源沒有重疊，兩份佐證涵蓋八天，支持單一客戶全期專享。乙案的覆核人員指出，"
+        "括號標示的期間內另有人持有使用權。這份額度即使未動用，也對專屬承諾構成疑義。"
+        "括號無法表明是哪一天，也不表示權利持續四天。須由合約負責人釐清。兩案都不授權出貨。\n\n"
+        "另有一項裝置研究採用不同的兩日案例。即使完全掌握實際使用者，先前未動用的權利仍可能被忽略。"
+        "須由獲授權的保管人核實範圍、來源與紀錄完整性。測試未衡量相對於取得相同資訊的覆核人員有何優勢。")),
 )
 
 

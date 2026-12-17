@@ -44,8 +44,12 @@ GROUPS = (("Parties and rights", "當事人與權利"),
           ("NVIDIA and a separate timing test", "NVIDIA 與獨立的時序實驗"),
           ("Named roles and filing dates", "公司角色與申報日期"),
           ("Limits, loan records and value", "額度、貸款文件與效益"),
-          ("Borrowing and wire timing", "動支與匯款時序"))
+          ("Funding and service rights", "撥款與服務使用權"))
 READABLE_BASIS = {
+    "record/service.md": ("Review conditions", "覆核條件"),
+    "wse/commerce/service.py": ("Service and rights checks", "服務與權利查核"),
+    "wse/commerce/service_examples.py": ("Fictional cases", "模擬案例"),
+    "device-bounds/README.md": ("Limits of device evidence", "裝置佐證的限制"),
     "wire-test/README.md": ("Minute-by-minute study", "逐分鐘檢驗"),
     "wire-test/notice.md": ("Notice and authority", "通知與權限"),
     "wire-test/passages.json": ("Clause references", "條文位置"),
@@ -90,7 +94,7 @@ def basis_link(path, lang):
     key = path.removeprefix("research/commerce/")
     label = READABLE_BASIS[key][lang] if key in READABLE_BASIS else path.rsplit("/", 1)[-1]
     if lang and key in ("nvidia/README.md", "experiments/README.md", "option/README.md", "net-benefit/README.md",
-                         "wire-test/README.md"):
+                         "wire-test/README.md", "device-bounds/README.md"):
         path = path.replace("README.md", "zh-Hant.md")
     return f"[{label}](../../../{path})"
 

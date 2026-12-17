@@ -17,6 +17,18 @@ CHOICES = {"joint": facility_examples.CASES, "notice": notice.CASES}
 ENCODING = "commerce-workbench/1"
 
 
+def calendar():
+    events, _, edges = history._data()
+    dates = {r["publicOn"] for r in events}
+    dates.update(r["eventDate"] for r in events if r["id"] in desk.DIRECT)
+    dates.update(r["known"] for r in edges if r["known"]>=history.FIRST)
+    # Selected quiet days let the reader cross-test the state on either side
+    # of a receipt without suggesting the event was foreseeable.
+    dates.update((history.FIRST,history.LAST,"2025-01-29","2025-04-08","2025-04-13",
+                  "2025-05-27","2025-12-31","2026-11-18","2026-12-03","2026-12-06"))
+    return sorted(dates)
+
+
 def catalog():
     return dict(version=ENCODING, cases=list(library.CATALOG.values()),
                 **{key: [dict(id=k, en=en, zh=zh) for k,(en,zh) in values.items()]
@@ -25,7 +37,7 @@ def catalog():
                         for k,r in scenarios.SCENES.items()],
                 actors={k:v[0] for k,v in desk.ROLE.items()}, modes=history.MODES,
                 lanes=list(ecosystem.LANES.values()), statuses=list(ecosystem.STATUS),
-                first=history.FIRST, last=history.LAST, trace=epcis.EXAMPLES, confirmation=intake.CONFIRM)
+                first=history.FIRST, last=history.LAST, calendar=calendar(), trace=epcis.EXAMPLES, confirmation=intake.CONFIRM)
 
 
 def date_args(v):
@@ -89,6 +101,7 @@ def run(op, **params):
         "facility":"packet details", "history":"date actor mode since", "matrix":"date",
         "map":"date lane party status since", "trial":"name date actor", "notice":"name date actor",
         "intake":"packet texts", "confirm":"packet draft resolution", "trace":"name",
+        "option":"name baseline",
     }
     need(type(op) is str and op in fields, "unknown local operation")
     exact(params, fields[op].split(), "operation")
@@ -124,6 +137,10 @@ def run(op, **params):
         return facility.review(_joint(v["name"]), details=v["details"])
     if op == "trial":
         return scenarios.experiment(v["name"],v["date"],v["actor"])
+    if op == "option":
+        from . import option
+        need(v["name"] in scenarios.SCENES and v["baseline"] in ("A","C"),"unknown timing comparison")
+        return option.summary(v["name"],scenarios.SCENES[v["name"]][2],baseline=v["baseline"])
     if op == "notice":
         need(v["name"] in notice.CASES, "unknown receipt example")
         return notice.demo(v["name"], on=v["date"], actor=v["actor"])

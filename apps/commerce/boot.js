@@ -1,0 +1,234 @@
+function resetFile(){
+ Object.assign(user,{packet:null,prior:null,draft:null,draftError:"",texts:["Pay USD 35,000 to affiliate ACCOUNT-9."],
+   adjusted:null,review:null,dirty:false,form:null,raw:null});
+ state.checkGroup="priority";
+}
+function resetJoint(){
+ Object.assign(user,{finance:null,financeText:null,financeDirty:false,financeSaved:null});
+}
+function selectValue(key,v){
+ if(key==="caseGroup")return selectValue("case",catalog.cases.find(c=>c.action===v).id);
+ if(key==="case"){
+   state.caseGroup=catalog.cases.find(c=>c.id===v).action;
+   resetFile();
+   state.fileTab="review";
+ }
+ if(key==="day"||key==="mode"||key==="desk"){
+   state.evidence=""; state.timeline=""; state.recordCap=10;
+   state.lane="";state.status="";state.party="";
+ }
+ if(key==="party"||key==="lane"||key==="status"||key==="day")state.edgeCap=12;
+ if(key==="timeline")state.recordCap=10;
+ if(key==="joint")resetJoint();
+ if(key==="scene")state.simDate=catalog.scenes.find(f=>f.id===v).focus;
+ if(key==="fileTab"&&v==="draft")user.draft=null;
+ if(key==="histTab")state.evidence="";
+ if(Object.hasOwn(state,key))state[key]=v;
+}
+function navigate(name){
+ if(["brief","review","finance","history","trial","atlas"].includes(name)){
+   state.section=name;
+ }else if(name==="opening"||name==="sources"){
+   Object.assign(state,{section:"history",histTab:name==="sources"?"sources":"review",evidence:"",
+   day:name==="sources"?"2025-05-28":"2025-04-09",mode:"A",desk:"exporter",party:"",lane:"",status:"",timeline:"",recordCap:10});
+ }else if(name==="advance"){
+   selectValue("case","stress"); state.section="review";
+ }else if(art.plates.includes(name)){
+   state.section="atlas";state.art=name;
+ }else return;
+ if(location.hash!=="#"+state.section){
+   try{window.history.pushState({}, "", "#"+state.section);}catch(_){/* Some file viewers disallow history. */}
+ }
+ return render("top");
+}
+function busy(active){
+ $("#main").setAttribute("aria-busy",String(active));
+ document.body.classList.toggle("busy",active);
+ if(active)$("#message").textContent="";
+}
+function failure(err,where){
+ const msg=tr("No new assessment. ","未產生新的評估。")+(err?.message||tr("Check the input.","請檢查輸入。"));
+ const target=where||$("#message");
+ target.textContent=msg;target.setAttribute("role","alert");
+ target.classList.add("error");
+ if(where)target.scrollIntoView({block:"nearest"});
+ busy(false);
+}
+async function render(destination=""){
+ const g=++generation;
+ chrome();busy(true);
+ const previousFocus=document.activeElement?.id;
+ const scroll=window.scrollY;
+ const pane=$("#main");
+ try{
+   const tasks={brief:home,history:historyPage,review:transaction,finance:financing,trial:trials,atlas};
+   const start=nref;
+   const content=await tasks[state.section]();
+   if(g!==generation)return;
+   if(!content)throw Error("Missing view");
+   for(const key of ledger.keys())if(Number(key.slice(1))<=start)ledger.delete(key);
+   pane.innerHTML=content;
+   pane.dataset.ready=state.section;
+   pane.dataset.render=String(g);
+   busy(false);
+   if(destination==="top"){window.scrollTo(0,0);pane.focus({preventScroll:true});}
+   else if(destination&&$(destination))$(destination).scrollIntoView({block:"start"});
+   else{
+     if(previousFocus&&document.getElementById(previousFocus))document.getElementById(previousFocus).focus({preventScroll:true});
+     window.scrollTo(0,scroll);
+   }
+ }catch(err){
+   if(g!==generation)return;
+   pane.innerHTML=`<div class="initial"><div id="fail"></div><div class="actions">${btn("retry",tr("Try again","重試"))}${btn("restart",tr("Restore defaults","恢復預設"),"btn secondary")}</div></div>`;
+   pane.dataset.ready="error";
+   failure(err,$("#fail"));
+ }
+}
+function clearDraftResult(){
+ user.dirty=true;
+ const hint=$("#edit-state");
+ if(hint)hint.textContent=tr("Unsubmitted. Re-evaluate before relying on any earlier result.","變更尚未送出。引用先前結果前請重新評估。");
+}
+document.addEventListener("input",evt=>{
+ const node=evt.target;
+ if(node.matches("#edit-form input,#raw,#earlier,#texts,#jointJson")){
+    // An edit in progress invalidates any still outstanding form response.
+    if(document.body.classList.contains("busy")){generation++;busy(false);}
+ }
+ if(node.matches("#edit-form input")){
+   user.form=Object.fromEntries(new FormData($("#edit-form")));clearDraftResult();
+ }
+ if(node.id==="raw"){user.raw=node.value;clearDraftResult();}
+ if(node.id==="earlier"){user.prior=node.value;clearDraftResult();}
+ if(node.id==="texts"){user.texts=node.value.split("\n");user.draft=null;$("#draft-area").replaceChildren();}
+ if(node.id==="jointJson"){
+   user.financeText=node.value;user.financeDirty=true;
+   $("#linked-state").textContent=tr("Unsubmitted. The earlier result is stale.","變更尚未送出。先前結果已過時。");
+   $("#facility-result").hidden=true;
+ }
+});
+document.addEventListener("toggle",event=>{
+ const node=event.target;
+ if(node.open&&node.dataset.json){
+  const v=ledger.get(node.dataset.json);
+  if(v)node.querySelector("pre").textContent=JSON.stringify(v.data,null,2);
+ }
+},true);
+document.addEventListener("change",evt=>{
+ const node=evt.target;
+ if(!node.dataset.select||!catalog)return;
+ if(node.type==="date"&&(!node.value||!node.validity.valid)){
+   node.value=state.day;
+   $("#message").textContent=tr("Choose a date in the study period.","請在研究期間內選擇日期。");return;
+ }
+ selectValue(node.dataset.select,node.value);
+ render();
+});
+document.addEventListener("click",evt=>{
+ const b=evt.target.closest("button[data-act]");
+ if(!b||!catalog)return;
+ const action=b.dataset.act,v=b.dataset.val||"";
+ if(action==="language"){lang=lang==="en"?"zh":"en";return render();}
+ if(action==="go")return navigate(v);
+ if(action==="set"){const [k,t]=v.split("!");selectValue(k,t);return render();}
+ if(action==="evidence"){state.histTab="review";state.evidence=v;return render(v?"#detail":"");}
+ if(action==="retry")return render();
+ if(action==="restart"){window.location.reload();return;}
+ if(action==="resetFile"){resetFile();state.fileTab="review";return render();}
+ if(action==="resetJoint"){resetJoint();return render();}
+ if(action==="more"){state[v]+=12;return render();}
+ if(action==="save"){
+   const item=ledger.get(v);
+   if(item)textFile(item.kind+".json",typeof item.data==="string"?item.data:JSON.stringify(item.data,null,2)+"\n");
+ }
+ if(action==="svg"&&Object.hasOwn(art.images,v)){
+   const raw=Uint8Array.from(atob(art.images[v].src.split(",")[1]),c=>c.charCodeAt(0));
+   textFile(v,raw,"image/svg+xml");
+ }
+});
+document.addEventListener("submit",async evt=>{
+ evt.preventDefault();
+ const form=evt.target;
+ if(!catalog)return;
+ const values=Object.fromEntries(new FormData(form));
+ if(form.hasAttribute("data-find")){
+    selectValue(form.dataset.find,values.find.trim());return render();
+ }
+ if(!isLocal||document.body.classList.contains("busy"))return;
+ const g=++generation;busy(true);
+ const prev=form.querySelector(".form-error"); if(prev)prev.remove();
+ const field=document.createElement("div");field.className="form-error";form.append(field);
+ const submit=form.querySelector("button[type=submit],button:not([type])"); if(submit)submit.disabled=true;
+ try{
+   const name=state.case;
+   if(form.id==="linked-form"){
+     const raw=$("#jointJson").value;
+     const result=await api("facility",{packet:raw,details:false});
+     if(g!==generation)return;
+     Object.assign(user,{finance:result,financeText:raw,financeSaved:raw,financeDirty:false});
+     return render("#facility-result");
+   }
+   let raw,earlier,adjusted=null;
+   if(form.id==="json-form"){raw=$("#raw").value;earlier=$("#earlier").value.trim();}
+   else{
+     const initial=await api("example",{name});
+     if(g!==generation)return;
+     earlier=JSON.stringify(initial);
+     if(form.id==="edit-form"){
+       const edits={};
+       for(const [path,,kind] of pathsFor(initial)){
+         const val=values[path];
+         if(kind==="integer"&&!/^\d{1,13}$/.test(val))throw Error(tr("Use whole US cents or integer days.","金額以整數美分輸入，天數以整數輸入。"));
+         const chosen=kind==="integer"?Number(val):val;
+         if(at(initial,path)!==chosen)edits[path]=chosen;
+       }
+       const amendment=await api("amend",{packet:earlier,edits});
+       if(g!==generation)return;
+       raw=JSON.stringify(amendment);
+     }else if(form.id==="source-text"){
+       const texts=$("#texts").value.split("\n").filter(t=>t.trim());
+       const d=await api("intake",{packet:earlier,texts});
+       if(g!==generation)return;
+       user.draft=d;user.texts=texts;return render("#draft-area");
+     }else if(form.id==="confirmation"){
+       const d=user.draft;
+       if(!d||values.checked!=="on")throw Error(tr("Review the original text first.","請先核對原文。"));
+       const resolution={digest:d.digest,checked:catalog.confirmation,reason:values.reason,
+         terms:{amountMinor:Number(values.amountMinor),account:values.account,beneficiary:values.beneficiary}};
+       adjusted=await api("confirm",{packet:earlier,draft:JSON.stringify(d),resolution:JSON.stringify(resolution)});
+       if(g!==generation)return;
+       raw=JSON.stringify(adjusted.request);
+     }else throw Error("Unexpected form");
+   }
+   const result=earlier?await api("compare",{before:earlier,packet:raw}):await api("evaluate",{packet:raw});
+   if(g!==generation)return;
+   Object.assign(user,{review:result,packet:JSON.parse(raw),dirty:false,adjusted});
+   state.fileTab="review";state.checkGroup="priority";
+   return render("#file-result");
+ }catch(err){
+    if(g!==generation)return;
+    failure(err,field);
+ }finally{
+    if(g===generation)busy(false);
+    if(submit)submit.disabled=false;
+ }
+});
+window.addEventListener("popstate",()=>{
+ const tab=location.hash.slice(1);
+ state.section=["brief","history","review","finance","trial","atlas"].includes(tab)?tab:"brief";
+ render("top");
+});
+(async()=>{
+ try{
+   const start=location.hash.slice(1);
+   if(["brief","history","review","finance","trial","atlas"].includes(start))state.section=start;
+   if(!isLocal)await loadBook();
+   catalog=await api("list");
+   state.base="C";
+   await render();
+ }catch(err){
+   $("#main").innerHTML='<div id="fail" class="initial"></div>';
+   failure(err,$("#fail"));
+ }
+})();
+})();

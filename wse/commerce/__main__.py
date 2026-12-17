@@ -71,6 +71,11 @@ def parser():
     command("trace","Import a sample EPCIS batch. For other files see python -m wse.commerce.epcis --help.",
             "name",short=True)
     command("disclosure","Compare withholding with one authorized fictional custody summary. Optional cryptography.")
+    p = command("receiver","Try one authorized, signed delivery and replay on a second connection.")
+    p.add_argument("name",nargs="?",default="complete")
+    p.add_argument("--date",default=api.notice.DEADLINE)
+    p = command("option","At the fictional deadline, compare a desk with network access. See wse.commerce.option for custom stresses.","name")
+    p.add_argument("--baseline",default="C",choices=("A","C"))
     p = command("serve","Serve the private application only on 127.0.0.1")
     p.add_argument("--port",type=int,default=8781,help="0 selects any available port")
     return program
@@ -98,7 +103,11 @@ def execute(args, stdin):
         if key in v:
             data = read(v[key])
             v[key] = wire.decode(data) if key=="edits" else data.decode("utf-8")
-    if op=="disclosure":
+    if op=="receiver":
+        from . import receiver
+        wire.need(v["name"] in api.notice.CASES,"unknown receipt")
+        result=receiver.demo(v["name"],v["date"])
+    elif op=="disclosure":
         from . import privacy
         wire.need(privacy.Ed25519PrivateKey is not None, "the optional cryptography package is required")
         result = privacy.custody_demo()

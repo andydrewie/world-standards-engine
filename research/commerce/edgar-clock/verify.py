@@ -14,6 +14,8 @@ from zoneinfo import ZoneInfo
 
 HERE=Path(__file__).resolve().parent
 PINS={
+    'controls.json':'ff0641a0f43b84a5c3b72a4651aabdaced6add1f0b3440c4e65aa38546f9a3c5',
+    'passages.json':'0846f5ff402076be5defe249202fe876bedff87f2da021c692cf7d63cb479f98',
     'sources.json':'0df72860890961e70978225824834727c05543521bbf483c1505439244d19010',
     'clock.json':'7cd989a04d2f50d9299595e49308678d742b2f0b43110cc95a4cdf3f21cfec23'}
 GROUPS=[
@@ -112,14 +114,14 @@ def section_header(data,r):
 def paths(sources):
     return {k:'edgar/data/1045810/'+sources[k]['accession']+'.txt' for k in DOCS}
 
-def index(data,k,sources):
+def index(data,k,sources,control_day=None):
     t=data.decode('latin1')
-    day=parse_day(EXPECTED_INDEX_DATE[k])
+    day=parse_day(control_day or EXPECTED_INDEX_DATE[k])
     require('Daily Index of EDGAR Dissemination Feed' in t[:300],'daily type')
     require(re.search(r'Last Data Received:\s+'+day.strftime('%b %d, %Y').replace(' 0',' '),t[:300]),'day')
     for doc,f in paths(sources).items():
         r=sources[doc]
-        count=1 if EXPECTED_INDEX_DATE[k]==DISSEMINATION else 0
+        count=1 if day.isoformat()==DISSEMINATION else 0
         require(t.count(f)==count,k+' '+doc+' path count')
         if not count:continue
         line,=[x for x in t.splitlines() if f in x]
@@ -182,16 +184,36 @@ def replay(directory,sources,all_files):
             pdf=pdf_from_sec(obj)
             require(sha256(pdf).hexdigest()==sources[doc]['sha256'],'PDF extraction')
             if all_files: require(pdf==raw[doc],'served PDF')
-    for k in EXPECTED_INDEX_DATE:index(raw[k],k,sources)
+    for k in sorted(set(raw)&set(EXPECTED_INDEX_DATE)):index(raw[k],k,sources)
     print('OK complete SEC submissions, private-to-public flags, original PDFs, dates and five daily indexes')
     if all_files:
         full_index(directory,sources)
         review_metadata(directory,sources)
         print('OK all 46 pinned responses, served documents, acceptance metadata and three rebuilt quarterly indexes')
 
+def supplemental(directory,sources):
+    controls=load('controls.json')
+    require(len(controls['source'])==7,'control dimensions')
+    for k,r in controls['source'].items():
+        if k in controls['sameEdition']:
+            require(r['sha256']==sources[controls['sameEdition'][k]]['sha256'],
+                    'regulation text drift '+k)
+        else:
+            expected=controls['negativeDays'][k]
+            require(r['url'].endswith('master.'+expected.replace('-','')+'.idx'),'index URL')
+        if not directory:continue
+        data=(directory/k).read_bytes()
+        require(len(data)==r['bytes'] and sha256(data).hexdigest()==r['sha256'],'control bytes '+k)
+        if k in controls['negativeDays']:
+            index(data,k,sources,controls['negativeDays'][k])
+    if directory:print('OK three extra day controls and four extra Regulation G snapshots')
+    require(sum(len(s) for s in load('passages.json')['passages'].values())==53,'passage pins')
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--through')
+    p.add_argument('--controls',type=Path,help='additional daily masters and Regulation G files')
     a=p.add_mutually_exclusive_group()
     a.add_argument('--core',type=Path,help='private cache containing the eight source IDs for core replay')
     a.add_argument('--all',type=Path,help='private cache containing all sources by ID')
@@ -199,11 +221,13 @@ def main():
     sources=load('sources.json')['source']
     events=load('clock.json')['records']
     checks(sources,events)
+    require(not (ns.through and ns.controls),'separate views')
+    supplemental(ns.controls,sources)
     if ns.through:
         require(not(ns.core or ns.all),'separate retrospective from early views')
         print(json.dumps(select(events,ns.through),indent=2))
         return
     print('OK local research pins, scoped public views, date ordering and interval checks')
     if ns.core or ns.all:replay(ns.core or ns.all,sources,bool(ns.all))
-    else:print('No originals supplied. No network use or raw-source verification.')
+    elif not ns.controls:print('No originals supplied. No network use or raw-source verification.')
 if __name__=='__main__':main()

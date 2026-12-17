@@ -159,6 +159,8 @@ def _snapshot(on, actor, condition, material):
     overlap = graph.reconcile(list(mapped.values()))
     context = [{**mapped[k],"overlap":overlap[k][0]} for k in highlights]
     record = dict(version="historical-desk/1", asOf=on, role=cards, evaluation=chosen,
+                  reading=both("Review questions for an authorized holder, subject to role and lawful access.",
+                               "供有權人員依職責及合法查閱範圍評估的問題。"),
                   public=items[::-1], context=sorted(context,key=lambda r:r["known"],reverse=True),
                   calculations=filings.derive(list(public.values())),geography=_tables(public),
                   ecosystem=dict(ids=list(reversed(mapped)),counts=dict(Counter(x["lane"] for x in mapped.values())),

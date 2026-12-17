@@ -36,6 +36,7 @@ def read_checked(name, base=ROOT):
 
 def records():
     claims, publications = {}, {}
+    notes=decode(read_checked("replay/annotations.json"))
     for prefix,topic in LANES.items():
         rows = decode(read_checked(f"nv-{topic}/ecosystem.json"))
         need(type(rows) is list and rows,"empty research lane")
@@ -44,6 +45,14 @@ def records():
             key = r["id"]
             need(all(type(v) is str and v.strip() for v in r.values()),"missing source detail")
             need(re.fullmatch(prefix + r"-[0-9]{3}",key) and key not in claims,"ambiguous source key")
+            # These project the same publication without later comparisons or
+            # hindsight in a locator. Never move a knowledge date earlier.
+            if key in notes:
+                patch=notes.pop(key)
+                need(set(patch)<={"limit","limitZh","en","zh","locator","known"} and
+                     patch.get("known",r["known"])>=r["known"] and
+                     all(type(t) is str and t.strip() for t in patch.values()),"invalid dated presentation")
+                r={**r,**patch}
             need(r["status"] in STATUS and FIRST <= day(r["known"]) <= LAST,"status or date outside study")
             u = urlsplit(r["url"])
             need(u.scheme == "https" and u.hostname and not u.username and not u.password
@@ -51,6 +60,7 @@ def records():
             need(publications.setdefault(r["sha256"], r["known"]) == r["known"],
                  "same receipt given inconsistent dates")
             claims[key] = {**r, "lane":topic}
+    need(not notes,"unapplied date qualification")
     return sorted(claims.values(),key=lambda x:(x["known"],x["id"]))
 
 

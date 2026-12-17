@@ -179,7 +179,7 @@ STEPS = (
      "核對入帳、材料再利用及未結訂單，不能由此推算避免的損失。"),
     ("options","h20-application",
      "A filing or assurance does not complete review. Obtain the actual license and dated conditions.",
-     "申請及口頭保證都不足以結案，須取得實際許可與具日期的條件。"),
+     "申請或保證均不足以結案，須取得實際許可與具日期的條件。"),
     ("options","h20-license",
      "Check customer and product schedules, import feasibility and actual demand before committing.",
      "承諾前核對指定產品與客戶、進口可行性及實際需求。"),

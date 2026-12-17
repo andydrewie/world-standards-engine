@@ -12,6 +12,7 @@ const fieldIssue=c=>({
  "proposal-mismatch":tr("Request the extract for this exact order revision.","請索取本次訂單版本的欄位紀錄。"),
  "confirm-identity":tr("Get the legal identity from an authorized record. An address alone is insufficient.","請用獲授權的紀錄確認法律身分，地址本身不足為據。"),
  "proposal-party-missing":tr("Reconcile the party named on the order.","請核實訂單應記載的對象。"),
+ "separate-party-review":tr("The same ID appears in the reported blocked owner set or an associated ownership tier. Pause for a separate sanctions review of this participant. The identity check cannot settle this.","相同識別碼出現在所報受封鎖所有人清單或依持股推算的層級。先暫停，交制裁法務另查這名參與者。確認身分仍不足。"),
  "role-disagreement":tr("The submitted party differs from the one on the order. Reconcile the change.","所報對象與訂單所載不符，須查明變更。"),
  "opinion-mismatch":tr("The opinion predates the field or covers a different version or site. Ask for a fresh check.","覆核早於欄位紀錄，或適用其他版本或場址，須重新查核。"),
  "internal-stop":tr("An objection to this exact record remains. Confirm who can resolve it.","這筆紀錄仍有暫停指示，請確認誰有權處理。"),
@@ -46,7 +47,7 @@ async function roleReview(){
  const picker=`<div class="picker">${select("role",tr("Source records","來源紀錄"),options(catalog.roles))}
    ${shortcuts("role",[["order",tr("Complete","齊全")],["address",tr("Address only","只有地址")],
     ["processor",tr("Missing review","漏查")],["alert",tr("Credit alert","授信警訊")],
-    ["tenant",tr("Different user","使用者不符")],["new-site",tr("New site","新場址")]])}</div>`;
+    ["minority",tr("1% owner","持股 1%")],["tenant",tr("Different user","使用者不符")],["new-site",tr("New site","新場址")]])}</div>`;
  const issues=Object.values(r.slots).filter(x=>x.state!=="supported");
  const notes=[r.blocking.length?tr("Pause for ","須暫停查核的角色：")+listText(labels(r.blocking)):"",
    r.open.length?tr("Missing or disputed evidence for ","佐證待補或有異議：")+listText(labels(r.open)):"",

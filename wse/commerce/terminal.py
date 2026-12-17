@@ -109,6 +109,10 @@ def brief(op, value, language="en"):
             issues=list(dict.fromkeys(r["code"] for r in row["blocking"]+row["open"]))
             yield line(k, local(row)+"  ·  "+route(row["handoff"]) +
                        ("  ·  "+row["owner"]+"  ·  "+ids(issues) if issues else ""))
+        disputed=[s for s,row in x["slots"].items()
+                  if any(q["code"]=="separate-party-review" for q in row["blocking"])]
+        if disputed:
+            yield line(tr("Sanctions counsel","制裁法務另查"),ids(disputed))
         if x["unplacedReviews"]:
             yield line(tr("Unplaced","無法對應的覆核"),ids(x["unplacedReviews"]))
         yield tr("Check the source columns and any undisclosed participants separately.",
@@ -232,6 +236,8 @@ def brief(op, value, language="en"):
     elif op in ("principal","principal-review"):
         yield x["asOf"]+"  ·  "+route(x["handoff"])
         yield line(tr("Role check","身分覆核"),route(x["roleHandoff"]))
+        if x["earlierIssues"]["separateParties"]:
+            yield line(tr("Sanctions counsel","制裁法務另查"),ids([i["slot"] for i in x["earlierIssues"]["separateParties"]]))
         yield line(tr("Aggregate TPP","彙總 TPP"),x["aggregateTPP"])
         pct=x["allocation"]["shareBps"]
         yield line(tr("Center share","機房算力占比"),f"{pct//100}.{pct%100:02d}%" if pct is not None else "—")

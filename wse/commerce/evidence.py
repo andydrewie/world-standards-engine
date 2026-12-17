@@ -261,6 +261,15 @@ def assess(packet):
                 state, reason, why = "open", "unresolved-party", "A named role lacks an identified legal entity."
             if reason in {"missing-link", "changed-link", "unresolved-party"}:
                 follow = "Identify the correct parties and obtain matching records for the revised link."
+        if key == "license" and state == "supported":
+            claimed = (packet.get("regulatory") or {}).get("licenseMatches")
+            why = ("The two records agree on the filed license position. " +
+                   ("The file reports a match. Check validity, conditions and applicable rules separately."
+                    if claimed is True else
+                    "The file reports no matching license. A supported record cannot establish permission."
+                    if claimed is False else
+                    "Coverage remains unknown. A supported record cannot establish permission."))
+            follow = "Review actual parties, license scope and applicable restrictions with export counsel."
         # Include only as-known, decision-relevant material in basis fingerprints.
         # A future withdrawal is not an input to yesterday's review.
         visible_refs = {r["id"] for r in rows}

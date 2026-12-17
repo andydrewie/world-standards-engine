@@ -27,7 +27,7 @@ python -m research.commerce.record.walkthrough --check
 d=cases/commerce/evidence
 node research/commerce/consumer/check.mjs "$d/change.json" \
   --previous cases/commerce/export.json --request "$d/changed-user.request.json" \
-  --expect 900f9c480d0c2c006b7d013034660907e52ca344df1519f92b7cc78787134679 \
+  --expect 67ba1746aa6446f07a58aa9f549835e5edf8c20600c3de7e268938863fe281df \
   --challenge end-user
 ~~~
 

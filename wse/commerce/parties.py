@@ -34,6 +34,7 @@ _OPINION = ("id","target","binding","origin","reviewer","result",*_DATES)
 SHA = re.compile(r"[a-f0-9]{64}")
 ROUTE = {"supported":"human-review", "open":"seek-evidence", "block":"hold-proposal"}
 MANDATE = Path(__file__).resolve().parents[2] / "research/commerce/record/party-study.md"
+RECONCILIATION = MANDATE.with_name("role-reconciliation.md")
 
 
 def _stamp(row, key):
@@ -89,7 +90,27 @@ def _current(row, on):
     return row["from"] <= on <= row["through"]
 
 
-def _slot(key, merchant, sources, by_target, orgs):
+def _separate_parties(merchant, report):
+    """Positive local IDs, never inferred from addresses or similar names.
+
+    The end user keeps its own dated assessment. Coverage of the filed
+    transaction needs reconciliation against each additional role.
+    Each tier derives from the input graph, even if its share of the target
+    is small. This is an internal precaution, not a designation.
+    """
+    owner = (merchant.get("regulatory") or {}).get("ownership") or {}
+    findings = {alias: 0 for alias in owner.get("blocked", ())}
+    verified = (report.get("regulation") or {}).get("ownership", {})
+    for depth, tier in enumerate(verified.get("tiers", ()), 1):
+        for alias in tier:
+            findings[alias] = depth
+    target = merchant["proposal"]["roles"]["endUser"]
+    if owner.get("target") == target:
+        findings.pop(target, None)
+    return findings
+
+
+def _slot(key, merchant, sources, by_target, orgs, separate):
     expected, owner, en, zh = FIELDS[key]
     proposal = merchant["proposal"]
     original = proposal["roles"].get(expected)
@@ -121,6 +142,11 @@ def _slot(key, merchant, sources, by_target, orgs):
             asks.append(dict(code="proposal-party-missing",field=ref))
         if identity and scoped:
             positions.add((party,field["site"]))
+            if party in separate:
+                # A field reviewer can confirm who the processor is without
+                # resolving the separate question of that party's participation.
+                holds.append(dict(code="separate-party-review",field=ref,alias=party,
+                                  tier=separate[party],owner="Sanctions counsel"))
             if expected and original and original != party:
                 holds.append(dict(code="role-disagreement",field=ref))
 
@@ -165,7 +191,8 @@ def assess(file):
         elif _current(check,base["actionDate"]):
             # An early opinion is itself present. Reveal no field metadata.
             unanswered.append(check["id"])
-    slots = {k:_slot(k,base,columns[k],checks,orgs) for k in FIELDS}
+    separate = _separate_parties(base, decision)
+    slots = {k:_slot(k,base,columns[k],checks,orgs,separate) for k in FIELDS}
     new = [dict(state=r["state"]) for r in slots.values()]
     if unanswered:
         new.append(dict(state="open"))
@@ -183,8 +210,12 @@ def assess(file):
         limitations=["Review the mapped fields, completeness of the source extracts and every unresolved objection.",
                      "A positive screen is specific to one role, site, party and proposal. It cannot authorize a transfer.",
                      "No automated identity resolution, live list query, withdrawal service or grant verification.",
+                     "A separate-party-review marks a reported owner (tier 0) or positive modeled tier. Check the "
+                     "participant, nexus, authority and program with sanctions counsel. No legal status is inferred.",
                      "Full input digests can distinguish files that differ only in later entries. Keep them private."],
-        reproducibility=dict(application="role-review/1",rulesSha256=sha256(MANDATE.read_bytes()).hexdigest(),
+        reproducibility=dict(application="role-review/1.1",
+                             reconciliationSha256=sha256(RECONCILIATION.read_bytes()).hexdigest(),
+                             rulesSha256=sha256(MANDATE.read_bytes()).hexdigest(),
                              implementationSha256=sha256(Path(__file__).read_bytes()).hexdigest(),
                              requestSha256=sha(file),kernelLock=kernel.PIN))
     result["digest"] = sha(result)

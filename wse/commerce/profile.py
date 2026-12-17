@@ -85,8 +85,8 @@ _schedule = (
           " $regulatory.groupAccess $regulatory.noticeGiven", "use-review", "trade",
           "A declaration is one assertion. Cloud access needs separate examination."),
     _item("license", TRADE, "Export counsel",
-          "Does the authorization cover this item, leg, user, use and quantity?",
-          "許可是否涵蓋這批貨物、運送階段、使用者、用途及數量？",
+          "Is the reported license position for this item, leg, user, use and quantity corroborated?",
+          "這批貨物、運送階段、使用者、用途及數量所申報的許可狀況有佐證嗎？",
           "instrument", "covers-transfer-of", "shipment",
           LOT + " " + USERS + " " + PATH + " roles.seller roles.owner roles.controller use"
           " $actionDate $regulatory.eccn $regulatory.licenseMatches $regulatory.licenseDenied"

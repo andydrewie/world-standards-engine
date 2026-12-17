@@ -4,6 +4,7 @@ from .wire import need, sha
 
 CASES = {
     "missing": ("Identity alone", "僅確認身分"),
+    "beneficiary": ("Check a beneficiary named in the ownership file", "另查持股資料中的經濟受益方"),
     "cleared": ("40% with three reviews", "40%，三項均已覆核"),
     "half": ("50% and an unresolved question", "50%，仍有疑問"),
     "purchase": ("Same 40%, a purchaser finding", "同為 40%，新增採購方意見"),
@@ -47,6 +48,8 @@ def _base():
 def example(name):
     need(type(name) is str and name in CASES,"unknown principal exercise")
     role=_base()
+    if name=="beneficiary":
+        role_examples.owner_file(role["merchant"],"resource-client")
     if name=="received":
         role["merchant"]["asOf"]="2026-12-15"
     use=dict(site="CAMPUS-2",agreement="STUDY-9",periodFrom="2026-12-01",periodThrough="2027-03-31",

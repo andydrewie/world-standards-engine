@@ -1,9 +1,12 @@
 """Fictional authorized source extracts for the role review. No real list data."""
-from . import library, parties
+from . import examples, library, parties
 from .wire import need, sha
 
 CASES = {
     "order": ("Ten documented roles","十個角色均有查核紀錄"),
+    "minority": ("The processor also owns one percent","這家加工廠也持股百分之一"),
+    "tier": ("The processor is in a covered tier","加工廠位於須核對的持股層級"),
+    "below": ("A different holding in the processor","加工廠的股權比重不同"),
     "address": ("The delivery address is the only clue","僅有送貨地址"),
     "processor": ("A processor has no separate review","加工廠未另行審查"),
     "alert": ("Credit reports a stop for that processor","授信部門通報加工廠須暫停"),
@@ -25,6 +28,20 @@ MORE = {
 }
 
 
+def owner_file(m, participant, stake=None):
+    """Separate simulated snapshots. No real designation or party is involved."""
+    owner = participant if stake is None else "minority-fund"
+    stakes = [{"owner":participant,"entity":"customer","bps":100},
+              {"owner":"owner","entity":"customer","bps":9900}]
+    if stake is not None:
+        m["entities"].extend(dict(id=alias,kind="organization",label="Fictional "+alias,
+                                  group="G-"+alias,country="US") for alias in (owner,"unrelated"))
+        stakes.extend([{"owner":owner,"entity":participant,"bps":stake},
+                       {"owner":"unrelated","entity":participant,"bps":10000-stake}])
+    m["regulatory"]["ownership"]=dict(target="customer",complete=True,blocked=[owner],stakes=stakes)
+    examples.document(m,issue="2026-12-02")
+
+
 def fixture(name):
     need(type(name) is str and name in CASES,"unknown role example")
     m=library.case("expired" if name=="expired" else "export")
@@ -32,6 +49,8 @@ def fixture(name):
                                 ("intake","Fern Logistics","SG")):
         m["entities"].append(dict(id=ident,kind="organization",label=label,
                                  group="G-"+ident,country=country))
+    if name in ("minority","tier","below"):
+        owner_file(m, "package", {"tier":5000, "below":4999}.get(name))
     records={e["id"]:sha(e) for e in m["entities"]}
     p=m["proposal"]
     fields=[]

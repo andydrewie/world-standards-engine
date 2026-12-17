@@ -14,7 +14,7 @@ from . import kernel, parties, wire
 from .wire import need, sha
 
 VERSION = "principal-file/1"
-REVIEW = "principal-review/1.1"
+REVIEW = "principal-review/1.2"
 START = "2026-11-19"
 END = "2026-12-15"
 FAQ = "2026-12-01"
@@ -162,21 +162,27 @@ def review(packet):
                if v["id"] in ("ear.hq","ear.cloud","ear.notice","ear.permission")]
     # A full role report carries a whole-input hash, including future fields.
     # Return only the holder's scoped view. Re-run roles separately on that private desk.
+    separate = [dict(slot=k, **issue) for k, slot in prior["slots"].items()
+                for issue in slot["blocking"] if issue["code"] == "separate-party-review"]
     result=dict(version=REVIEW, asOf=cutoff, actionDate=action, handoff=decision,permissions=rights,
                 roleHandoff=prior["handoff"],merchantHandoff=prior["merchantHandoff"],technical=technical,
-                earlierIssues=dict(roleStops=prior["blocking"],roleOpen=prior["open"],
+                earlierIssues=dict(separateParties=separate,roleStops=prior["blocking"],roleOpen=prior["open"],
                     unplaced=prior["unplacedReviews"],merchantStops=prior["merchant"]["blocking"],
                     merchantOpen=prior["merchant"]["open"]),
                 checks=checks,blocking=[r["id"] for r in checks if r["state"] in ("block","conflict")],
                 open=[r["id"] for r in checks if r["state"]=="open"],
                 sources=refs, edition=edition if refs else None, applies=applies,
                 policy=POLICY if applies else {"review":"outside-profile","owner":"Export counsel"},
-                assumptions=["The holder independently maps the reviewed service site and period to this order.",
+                assumptions=["Earlier technical screens are conditional on the filed roles. Recheck 744.23 and 744.24(e) "
+                             "with the actual principals, use, permission and effective law before reliance.",
+                             "The holder independently maps the reviewed service site and period to this order.",
                              "The examiner attests source rights and timely issuance. There is no independent issuance timestamp.",
                              "This snapshot cannot withdraw, correct or replace an objection filed in another version."],
                 observations=visible, allocation=use, aggregateTPP=f.get("aggregateTPP"),
                 disclosure=dict(audience="internal-review",default="withhold"),
                 reproducibility=dict(version=REVIEW,scopeSha256=sha(basis),kernelLock=kernel.PIN,
+                    roleRulesSha256=prior["reproducibility"]["reconciliationSha256"],
+                    roleCodeSha256=prior["reproducibility"]["implementationSha256"],
                     controlsSha256=hashlib.sha256(MANDATE.read_bytes()).hexdigest(),
                     implementationSha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()))
     return wire.clean(dict(result,digest=sha(result)))

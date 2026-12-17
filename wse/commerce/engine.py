@@ -146,6 +146,9 @@ def _regulatory(r, existing):
                  {k: assessed[k]["basisSha256"] for k in sorted(linked)},
                  source["reason"], state]
         statement = source["reason"]
+        if unsupported and source["status"] in {"supported", "outside"}:
+            statement = ("No conclusion on this test. Its result on the submitted assumptions "
+                         "requires corroboration for the actual proposal.")
         if state == "block" and unsupported:
             statement = "Precautionary stop on submitted adverse information. " + statement
         if unsupported:
@@ -164,6 +167,8 @@ def _regulatory(r, existing):
         "Refresh restricted-party lists and all license conditions at the actual commitment.",
         "Resolve U.S. electronic export filing obligations, including 15 CFR 758.1, and local import or transit rules.",
         "Review later transfers, tenants, remote access and any changed use on their own facts.",
+        "The technical screens are conditional on the roles submitted. Reconcile operational parties, "
+        "purchasers and anyone on whose behalf they act separately.",
     ]
     return rows, summary
 

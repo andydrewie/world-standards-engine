@@ -1,0 +1,125 @@
+{
+  "method": "Official US Senate public pages and linked PDFs. HTTPS GET on 2026-12-17, no login. Use first paragraph numbers from 1 in document order, including page furniture. See fleet.json for text normalization. Each h1 field hashes the normalized title. Each p field maps paragraph numbers to SHA-256. Page publication uses JSON-LD datePublished, or metadata name=date and visible time for RA-SF. Document modification uses PDF metadata. Null means no comparable dateModified found. Neither stamp guarantees first posting or unchanged content.",
+  "rights": "Locators, dates, hashes and attributed summaries only. Public access does not grant access to any referenced license or other private record.",
+  "sources": [
+    {
+      "id": "RA-A15",
+      "known": "2025-04-15",
+      "description": "A Senate release displays April 14. The linked letter dated the next day cites reports of a pause in planned H20 restrictions. Neither authenticates the private direction. Use April 15 for this paired comparison.",
+      "issuer": "U.S. Senate Banking Committee, Minority",
+      "published": "2025-04-14T16:00:00+00:00",
+      "modified": null,
+      "h1": "66d286130f5b44ea25ea8f0ea835e91e2baecb61b1e42fbcef3157d44d52fe79",
+      "p": {
+        "3": "39c61727a7602017e5629d4efa5ec166e7be36af2a0cad289ce0179465503740",
+        "6": "34ef610e411967cd1b4edf830e3018cd09b8ac9029cc60544ea115582fbb33a3",
+        "7": "c33731da33603f849e413f2e5df4826fb28d4fa500c5510366f6c2dbd1c76ac9",
+        "8": "34a399ac8be7dd6d2d55d6e00c73516acbcdcd17cef4aaeb35867fcbfa7f65c2",
+        "9": "593e8ec52e15c2cf345de2b404501858f669f0937767de576e07d95ea23beef8"
+      },
+      "url": "https://www.banking.senate.gov/newsroom/minority/warren-urges-commerce-department-to-block-ai-chip-exports-to-china-amid-reports-of-nvidia-backroom-deal/",
+      "read": "2026-12-17T13:45:19.037311Z",
+      "bytes": 120774,
+      "sha256": "7cd7117387aa1f4e2464cb53fbb982a0bd4636c26183f714a546d52661c1172d",
+      "pdf": {
+        "dated": "2025-04-15",
+        "modified": "2025-04-14T16:58:35-04:00",
+        "locator": "Opening paragraph, p. 1. Footnote 1 identifies a report. Page 3 bears the signature.",
+        "url": "/wp-content/uploads/media/doc/letter_to_lutnick.pdf",
+        "read": "2026-12-17T13:45:19.184193Z",
+        "bytes": 169626,
+        "sha256": "74c762fc89ad75c7f6090d6371287930ada7ff61d4b09c78913accaf0df294d7"
+      }
+    },
+    {
+      "id": "RA-B3",
+      "known": "2025-12-03",
+      "description": "Warren and Kim opposed possible H200 sales to China after reports. Their intervention dates the question, with no confirmation of a policy decision.",
+      "issuer": "U.S. Senate Banking Committee, Minority",
+      "published": "2025-12-03T18:58:00+00:00",
+      "modified": null,
+      "h1": "57ec2b6e169205eda46f97b30874bd8116388220bd348abd8d8d2f6276220f47",
+      "p": {
+        "3": "d575580dd8d4d5280cfdace996f06786eb51629a6c8ac8a5623b628c5b4a8f76",
+        "5": "34ef610e411967cd1b4edf830e3018cd09b8ac9029cc60544ea115582fbb33a3",
+        "8": "ad9f93efe9a21906bdc4e44729010a6a119e9247d0a9e91e38bad2854fa8730c",
+        "9": "042113fd4b759bde99070375355e97a7fb25c98c2f6538ad75e99d91e9b7dab7"
+      },
+      "url": "https://www.banking.senate.gov/newsroom/minority/warren-criticizes-nvidia-ceos-closed-door-meeting-on-capitol-hill-presses-administration-not-to-greenlight-sale-of-h200-ai-chips-to-china/",
+      "read": "2026-12-17T13:45:19.449064Z",
+      "bytes": 121080,
+      "sha256": "90ded00a3cced69a1cae63e9fb82495bba6432f691af8154ee31efea58e9b2c6",
+      "pdf": {
+        "dated": "2025-12-03",
+        "modified": "2025-12-03T10:10:44-05:00",
+        "locator": "Opening paragraph, p. 1. Closing signature block, p. 3.",
+        "url": "/wp-content/uploads/media/doc/letter_to_lutnick_re_h200_chip_salespdf.pdf",
+        "read": "2026-12-17T13:45:19.766031Z",
+        "bytes": 286949,
+        "sha256": "bbbddd349e65f0e182abe15ce9e9f32aa24b874d9cb747e0ff537ff6b1cef148"
+      }
+    },
+    {
+      "id": "RA-SF",
+      "known": "2025-12-08",
+      "description": "A group of senators reacted to a reported decision on NVIDIA H200 exports to China. See heading and opening sentence. Source day only.",
+      "issuer": "U.S. Senate Foreign Relations Committee, Democrats",
+      "published": "2025-12-08",
+      "modified": null,
+      "h1": "d81fa800be7a454fa08962fd2f10e3f5961f1313822789bdb969034ca230521f",
+      "p": {
+        "1": "fc44f909e1b25d21d57aa780470d6adec892603cb97b8a5df50eb6d6ddb730ab"
+      },
+      "url": "https://www.foreign.senate.gov/press/dem/release/ranking-member-shaheen-senator-coons-national-security-democrats-statement-on-president-trumps-decision-to-allow-the-export-of-advanced-nvidia-h200-ai-chips-to-china",
+      "read": "2026-12-17T13:43:41.623117Z",
+      "bytes": 213994,
+      "sha256": "a68b0e6d3b087cb3dd5b0ed4dd6701ee43a332137080940a7be90721665c4541"
+    },
+    {
+      "id": "RA-B8",
+      "known": "2025-12-08",
+      "description": "Warren separately described reporting on a plan to grant a request. That same political development supplies no license.",
+      "issuer": "U.S. Senate Banking Committee, Minority",
+      "published": "2025-12-08T19:38:00+00:00",
+      "modified": null,
+      "h1": "fbd97a9b0b774f36d23d24db33b20d2c503e5d62fa7ede4bd13fa64d61cb2384",
+      "p": {
+        "3": "8cabe5011afa24c284eb3065e7424d7ce319a6d5a376b62ceb83693bc01bb86e",
+        "4": "ab05f826e33afa6181c355569bfa3938b3457d51c8539f15f3b4846947e85243",
+        "6": "11f80a692f22bbd36075c3d186cfc8bd40e82bda6a49c0b51dd821bf37c781f1"
+      },
+      "url": "https://www.banking.senate.gov/newsroom/minority/warren-statement-on-trump-administration-greenlighting-sale-of-h200-chips-to-china/",
+      "read": "2026-12-17T13:45:20.038598Z",
+      "bytes": 118214,
+      "sha256": "a26cb214c3a939ed55ba26640f2e99eb0a7cb407099339e0387a2e8a41402a18"
+    },
+    {
+      "id": "RA-B14",
+      "known": "2026-12-14",
+      "description": "The letter dated December 10 requests license, exception, individual notice and selected end-use records by December 14. The release appeared on that deadline. No reply, finding or documentary permission follows.",
+      "issuer": "U.S. Senate Banking Committee, Minority",
+      "published": "2026-12-14T15:53:11+00:00",
+      "modified": "2026-12-14T15:53:13+00:00",
+      "h1": "ff00844c64993e92a10c2b5020c38ec756e7b06e975283f08a27aa7a1a4d2c3b",
+      "p": {
+        "3": "0b0673295ff3df4502554f52390bccad08dfb598a73887b5cd1e0b3473868a5c",
+        "6": "34ef610e411967cd1b4edf830e3018cd09b8ac9029cc60544ea115582fbb33a3",
+        "7": "14e4a3bcb0c3960b263522fc2fc3bda10187d55f8ee006bb8f882f80b647363f",
+        "10": "51d3f5dea0f810b23383123e592930e7f78f4f003bca52df2ce38e5a2b797976"
+      },
+      "url": "https://www.banking.senate.gov/newsroom/minority/ahead-of-lutnick-testimony-warren-seeks-complete-information-from-commerce-about-licenses-authorizing-the-export-of-advanced-ai-chips-to-china/",
+      "read": "2026-12-17T13:45:20.623196Z",
+      "bytes": 131853,
+      "sha256": "cd07eaafcb340bd2091f14a088f5a7abbe2e28c8bb0f4c648a049733e76f7592",
+      "pdf": {
+        "dated": "2026-12-10",
+        "modified": "2026-12-10T12:45:03-05:00",
+        "locator": "Page 1, first paragraph and request deadline immediately above item 1. Pages 1–2, items 1–4.",
+        "url": "https://www.banking.senate.gov/wp-content/uploads/2026/12/2026.12.10-Letter-to-Lutnick-and-Kessler-Requesting-Information-Pursuant-to-50-USC-4820h2.pdf",
+        "read": "2026-12-17T13:45:20.954010Z",
+        "bytes": 283079,
+        "sha256": "b03b933240ba778bd9fefc46051f13b4a413cfc3c8f7f3b0547f0205c558645f"
+      }
+    }
+  ]
+}

@@ -16,7 +16,7 @@ from .wire import day, decode, exact, need, sha
 
 ROOT = Path(__file__).resolve().parents[2] / "research" / "commerce"
 LOCK = ROOT / "replay" / "lock.json"
-LANES = dict(UP="upstream", DN="downstream", CT="controls", FN="finance", EN="environment", CR="critique")
+LANES = dict(UP="upstream", DN="downstream", CT="controls", FN="finance", EN="environment", CR="critique", FD="findings")
 STATUS = ("documented","plausible","hypothetical","allegation","unknown")
 FIELDS = ("id","known","period","from","to","relationship","status","en","zh","limit","limitZh",
           "source","issuer","url","locator","sha256","root")

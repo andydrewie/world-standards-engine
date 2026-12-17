@@ -9,11 +9,11 @@ const accessOptions=()=>Object.entries(accessLabel).map(([k,v])=>[k,k+" · "+tr(
 const laneTitle=k=>({
  upstream:tr("Manufacturing","製造與供應"),downstream:tr("Sales & compute","銷售及算力"),
  environment:tr("Environment","環境"),finance:tr("Finance","財務"),controls:tr("Controls","監管與控制"),
- critique:tr("Counterevidence","反證")
+ findings:tr("Additional public records","補充公開資料"),critique:tr("Counterevidence","反證")
 })[k];
 function dateBar(){
  const keyDates=["2025-01-30","2025-04-09","2025-04-15","2025-05-28","2026-12-17"];
- const clock=tr("Through day-end","截至當日結束");
+ const clock=tr("Source date · end of day","來源日期｜截至當日結束");
  const dateField=isLocal?
     `<label>${clock}<input type="date" id="day" data-select="day" min="${catalog.first}" max="${catalog.last}" value="${e(state.day)}"></label>`:
     select("day",clock,catalog.calendar.map(k=>[k,k]));
@@ -21,7 +21,7 @@ function dateBar(){
    ${select("desk",tr("Decision-maker","審查角色"),byName(catalog.actors))}
    ${select("mode",tr("Information access","資訊範圍"),accessOptions())}</div>
    <div class="tools">${shortcuts("day",keyDates.map(k=>[k,k]))}</div>
-   <p class="small">${tr("The dates are navigation aids. The reconstruction uses only records available by your cutoff.","日期供切換使用。回放僅採用當時已可取得的紀錄。")}</p></div>`;
+   <p class="small">${tr("Dates follow the source calendar. A late US filing may reach Taipei the next day. Check exact times before relying on a deadline.","回放依來源當地日期，晚間在美國申報時，臺北可能已是翌日。處理期限前請核對時區與確切時刻。")}</p></div>`;
 }
 function reference(r){
  return `<div class="record"><div class="meta">${e(r.id||r.source)} · ${e(r.known||r.available)}</div>
@@ -65,11 +65,11 @@ function profile(x){
  const highlights=known.length?known.map(r=>`<p><b>${r.known}</b> · ${e(local(r.fact))}</p>`).join(""): "";
  const last=v.windows.find(r=>r.start==="CT-037"&&r.end==="h20-notice");
  let title=tr("Public record and open questions","公開紀錄與待解問題");
- if(known.length)title=tr("Direct notice, ahead of publication","已收到指令，尚未公開");
+ if(known.length)title=tr("Direct notice, ahead of publication","直接知悉指令，尚未公開");
  const available=known.length?highlights:paragraph(tr("No earlier nonpublic instruction is imputed to this desk at this cutoff.","截至所選日期，不假設此單位擁有尚未公開的指令。"));
  const aside=`<aside class="stack">
  <div class="paper flow"><div class="eyebrow">${e(local(x.role.name))}</div><h3>${e(local(x.role.question))}</h3>
- <p>${e(local(x.role.owner))}</p><div class="small">${gapLabels}</div><p>${e(local(x.role.missing))}</p>
+ <p>${e(local(x.role.owner))}</p><p><strong>${e(local(x.role.action))}</strong></p><div class="small">${gapLabels}</div><p>${e(local(x.role.missing))}</p>
  ${btn("set",tr("Inspect the eight roles →","檢視八種角色 →"),"textlink","histTab!roles")}</div>
  <div class="notice">${e(local(x.limits))}</div>
  ${last?`<div class="paper flow"><div class="eyebrow">${tr("H20 · Interval","H20｜相隔時間")}</div><h2>${last.calendarDays} ${tr("days","天")}</h2><p>${tr("From the selected policy request to the first instruction visible to this desk. No saving or software advantage follows from the interval.","從選定政策請求到此角色可得知許可要求之日。這段期間無法證明節省金額或軟體優勢。")}</p>
@@ -143,10 +143,11 @@ function geography(x){
   "h1-china-presentation":"同一上半年全球營收。分類改變不能證明貨物移動。",
   "q2-h200-limit":"依披露精度計，出貨低於此值。無法推定確切金額。",
   "q3-hopper-share":"分子包含產品系列，數值經四捨五入。"};
+ const unit=(key)=>lang==="en"?key:({"percentage points":"個百分點","USDm":"百萬美元","USDm strict upper bound":"百萬美元（嚴格上限）","approximate percent":"%（約）"})[key]||key;
  const figures=Object.entries(calc).map(([key,c])=>expandable(metricLabels[key]||key,
      paragraph(tr(c.limit,cn[key]))+
      paragraph(c.knownFrom+" · "+c.formula)+`<div class="chips">${[...new Set(c.inputs.map(i=>i.event))].map(evidenceLink).join("")}</div>`,
-     mark((key==="q2-h200-limit"?"< ":"")+c.value+" "+c.unit),key==="h1-net-charge")).join("");
+     mark((key==="q2-h200-limit"?"< ":"")+c.value+" "+unit(c.unit)),key==="h1-net-charge")).join("");
  return `<div class="flow">${x.geography.length?subhead(tr("What the same revenue can mean","同一筆營收，兩種歸屬"),
    tr("Compare China including Hong Kong by billing address and by the direct customer's headquarters. These geographic figures use millions of US dollars and the same worldwide total.","以帳單地址和直接客戶總部兩種口徑，對照中國含香港的營收。單位為百萬美元，全球營收分母相同。")):subhead(tr("Financial evidence","財務資料"))}
    ${x.geography.map(r=>`<div class="paper flow"><div class="row"><h3>${e(r.period)}</h3><span class="meta">${r.known} · ${e(r.formula)}</span></div>
@@ -161,11 +162,11 @@ async function historyPage(){
  const x=await api("history",dayArgs());
  const current=state.histTab;
  const body= current==="network"?network(await api("map",mapArgs())):
-   current==="sources"?eventFeed(x):current==="roles"?roleGaps(x):current==="numbers"?geography(x):profile(x);
+   current==="sources"?eventFeed(x):current==="roles"?roleGaps(x):current==="numbers"?geography(x):current==="time"?clockCards(x):profile(x);
  return head(tr("Historical replay · Public sources","歷史回放｜公開資料"),tr("What did this desk know?","這個角色當時能知道什麼？"),
  tr("Choose a date and a role. See which questions the evidence could support at that time. Actual internal decisions are unknown.","選擇日期及角色，查看當時的證據足以提出哪些問題。無法得知實際內部決策。"))+
  dateBar()+tabs("histTab",[["review",tr("Priorities","優先事項")],["sources",tr("Timeline","時間軸")],
- ["network",tr("Ecosystem","供應網路")],["roles",tr("Eight gaps","八項缺口")],["numbers",tr("Financial bridge","財務調節")]])+
+ ["network",tr("Ecosystem","供應網路")],["roles",tr("Eight gaps","八項缺口")],["numbers",tr("Financial bridge","財務調節")],["time",tr("Timing","時區與期限")]])+
  body+`<div class="leading">${jsonBox(tr("Full dated assessment","完整時點評估"),x)}<div class="tools">${download("history-"+x.asOf,x)}
  ${go(tr("Test a fictional order","檢驗虛構訂單"),"trial")}</div></div>`;
 }

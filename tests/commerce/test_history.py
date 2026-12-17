@@ -159,3 +159,33 @@ class HistoricalTests(TestCase):
             self.assertEqual(v["evaluation"]["priorities"]["options"]["latest"]["record"], latest)
             self.assertTrue(all(x["available"]<=v["asOf"] for x in v["transcripts"]))
             self.assertTrue(all(x["kind"]=="question-premise" for x in v["transcripts"] if day<"07"))
+
+    def test_third_party_prompts_are_neither_licenses_nor_early_disclosures(self):
+        before=self.read("2025-12-02")
+        after=self.read("2025-12-03")
+        self.assertNotIn("FD-004",before["ecosystem"]["ids"])
+        self.assertIn("FD-004",after["ecosystem"]["ids"])
+        self.assertNotIn("FD-005",after["ecosystem"]["ids"])
+        self.assertEqual("FD-005",self.read("2025-12-08")["evaluation"]["priorities"]["options"]["latest"]["record"])
+        self.assertIsNone(after["evaluation"]["shipmentDecision"])
+        self.assertNotIn("FD-010",self.read("2026-12-13")["ecosystem"]["ids"])
+        self.assertIn("FD-010",self.read("2026-12-14")["ecosystem"]["ids"])
+
+    def test_fleet_language_editions_share_one_origin(self):
+        v=self.read("2026-05-21")
+        self.assertEqual(["CT-039"],v["fleetRecords"])
+        self.assertEqual(["CT-039","FD-007"],self.read("2026-05-22")["fleetRecords"])
+        g=graph.index("2026-08-14",rows=self.edges)
+        self.assertTrue(any({"FD-007","FD-008","CT-015"}<=set(r) for r in g["overlapGroups"].values()))
+        self.assertFalse(any(x["maySatisfyTransaction"] for x in g["links"]))
+
+    def test_acceptance_clocks_preserve_management_cutoffs(self):
+        def readings(day):
+            return {r["key"]:r for r in self.read(day)["sourceClocks"] if r["clock"]=="acceptance"}
+        self.assertNotIn("B25",readings("2025-04-14"))
+        self.assertEqual("2025-04-16T05:22:59+08:00",readings("2025-04-15")["B25"]["taipei"])
+        rows=readings(history.LAST)
+        self.assertEqual(26,len(rows))
+        self.assertEqual(23,sum(r["dayOffset"]==1 for r in rows.values()))
+        self.assertEqual(-2,rows["Q223"]["dayOffset"])
+        self.assertNotIn("Q223",readings("2023-08-27"))

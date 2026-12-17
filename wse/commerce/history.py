@@ -6,6 +6,7 @@ files, actual beliefs and reliance cannot be inferred from external evidence.
 from __future__ import annotations
 
 from datetime import date
+import csv
 from collections import Counter
 
 from research.commerce.nvidia import history as filings
@@ -22,8 +23,9 @@ MODES = {
 }
 
 CONTROL = ("CT-006","CT-007","CT-011","CT-013","CT-039","CT-015","CT-017","CT-018","CT-019","CT-020",
-           "CT-021","CT-022","CT-023","CT-024","CT-026","CT-027","CT-028","CT-029","CT-033","CT-035")
-FLEET = ("CT-039","CT-015","CT-021","CT-026","CT-029")
+           "CT-021","CT-022","CT-023","CT-024","CT-026","CT-027","CT-028","CT-029","CT-033","CT-035",
+           "FD-001","FD-002","FD-003","FD-004","FD-005","FD-006","FD-007","FD-008","FD-009","FD-010")
+FLEET = ("CT-039","FD-007","FD-008","CT-015","CT-021","CT-026","CT-029")
 
 
 def _briefs(events):
@@ -128,10 +130,36 @@ def _transcripts(mapped):
     return out
 
 
+def _clocks(mapped, items):
+    """Source timestamps only. A stamp cannot establish receipt or a usable deadline."""
+    links={r["source"]:r["id"] for r in mapped.values()}
+    sources={r["id"]:r for e in items for r in e["references"]}
+    readings=[]
+    for row in csv.DictReader(graph.read_checked("replay-audit/clocks.tsv").decode().splitlines(),delimiter="\t"):
+        k,t=row["key"],row["clock"]
+        if t=="acceptance" and k in sources:
+            source=k
+            need(sources[k]["known"]==row["comparison_day"],"filing clock differs from availability")
+        elif t=="publication" and k=="J30" and "CT-037" in mapped:
+            source="CT-037"
+        elif k=="JAN26" and k in links and t in ("publication","covered-entry"):
+            source=links[k]
+        elif t=="revision" and k in ("RA-KR","RA-CN","RA-B14") and k in links:
+            source=links[k]
+        elif t=="agent-release" and k in mapped:
+            source=k
+        else:
+            continue
+        readings.append(dict(record=source,clock=t,key=k,stamp=row["source_stamp"],
+                    referenceDay=row["comparison_day"],eastern=row["New_York"],
+                    taipei=row["Taipei_and_Singapore"],dayOffset=int(row["date_shift_days"])))
+    return readings
+
+
 def _basis(mapped, items):
     # A desk may receive a new publication even if no curated reminder changes.
     # No future evidence, counterfactual actor or time-of-day inference is added.
-    return sha([items, mapped, _transcripts(mapped)])
+    return sha([items, mapped, _transcripts(mapped), _clocks(mapped,items)])
 
 
 def _review(actor, condition, known, direct, manifest):
@@ -191,12 +219,13 @@ def _snapshot(on, actor, condition, material):
                                  "優先事項為選取的研究提示。最早日期只涵蓋本資料集。其他事件也可能重要，須另查當地期限。"),
                   ecosystem=dict(ids=list(reversed(mapped)),counts=dict(Counter(x["lane"] for x in mapped.values())),
                                  overlappingGroups=len({x[0] for x in overlap.values()})),
+                  sourceClocks=_clocks(mapped,items),
                   controlRecords=[k for k in CONTROL if k in mapped],
                   fleetRecords=[k for k in FLEET if k in mapped],
                   unknowns=desk.gaps(chronology),
-                  limits=both("End-of-day reconstruction. Where available, only the sender and addressee get the "
+                  limits=both("End of the source day. Verify local receipt and deadlines separately. Where available, only the sender and addressee get the "
                               "reported direct instruction early. No order file or evidence of what management decided is supplied.",
-                              "以當日結束時為準。只有發文與受文方可提前看到事後披露的指令。未取得個別訂單或管理層實際決定。"),
+                              "以來源日結束時為準。另查當地收件時刻與期限。只有發文與受文方可提前看到事後披露的指令。未取得個別訂單或管理層實際決定。"),
                   permissions=dict(graph.DENIED))
     return record
 

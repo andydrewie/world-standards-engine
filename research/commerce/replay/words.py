@@ -55,7 +55,11 @@ for ix in ("h20-application",):
     task=view("2025-07-14")["evaluation"]["priorities"]["options"]["latest"]
     check("口頭" not in task["task"]["zh"],"desk.STEPS h20-application zh asserts oral medium")
 # Track dates embedded in public text, markers and links. Future targets were public.
-datesp=r"20(2[0-9])([-/]?)(0[1-9]|1[012])\2(0[1-9]|[12][0-9]|3[01])"
+# Never parse …/2026/12/2026.12.10-… as 20 December. Support dotted
+# document dates and compact timestamps as well as ordinary ISO days.
+datesp=r"20(2[0-9])([./-]?)(0[1-9]|1[012])\2(0[1-9]|[12][0-9]|3[01])(?=(?:[0-9]{6})?(?:\D|$))"
+check([m.group(0) for m in re.finditer(datesp,"/2026/12/2026.12.10-Letter")]==["2026.12.10"],"path-date boundaries")
+check(len(re.findall(datesp,"20261222120304 2026-12-22 2026/12/22 20261222"))==4,"time marker detection")
 for r in [*rows,*events]:
     when=r.get('known',r.get("publicOn"))
     for k,v in r.items():
@@ -66,13 +70,13 @@ for r in [*rows,*events]:
             if r['id'] in {'CR-015','CR-021'} and k=='period':continue
             findings.append([when,"unexpected embedded date",r["id"],k,hit])
 # Tagged release, product article, rollout announcement and published interviews differ.
-fleet={"CT-039":"2026-03-12","CT-015":"2026-08-14","CT-021":"2026-11-30","CT-026":"2026-12-04","CT-029":"2026-12-07"}
+fleet={"CT-039":"2026-03-12","FD-007":"2026-05-22","FD-008":"2026-06-04","CT-015":"2026-08-14","CT-021":"2026-11-30","CT-026":"2026-12-04","CT-029":"2026-12-07"}
 for key,start in fleet.items():
     for date_cut in (prev(start),start):
         seen=set(view(date_cut)["fleetRecords"])
         check(seen=={k for k,d in fleet.items() if d<=date_cut},[date_cut,"Fleet timeline"])
 # Cross-study equality checks and possible discrepancies.
-keys={'controls':None,'critique':'records','upstream':'sources','downstream':'sourceRecords','environment':None,'finance':'sources'}
+keys={'findings':None,'controls':None,'critique':'records','upstream':'sources','downstream':'sourceRecords','environment':None,'finance':'sources'}
 dates=defaultdict(list)
 for lane,field in keys.items():
     src=json.loads((BASE/f'research/commerce/nv-{lane}/sources.json').read_text())

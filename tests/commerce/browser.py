@@ -180,7 +180,7 @@ class Run:
         self.action("#desk","observer")
         self.save(-1,"history","--actor","observer","--mode","B","--date","2025-04-09")
         self.pick("day","2026-12-17")
-        for key in ("sources","network","roles","numbers"):
+        for key in ("sources","network","roles","numbers","time"):
             self.pick("histTab",key)
             self.measure("history-"+key)
             if key=="network":

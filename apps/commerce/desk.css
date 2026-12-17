@@ -312,3 +312,6 @@ pre,.jsonbox{word-break:break-word}
  pre{max-height:none}
  .figure img{max-height:88vh;object-fit:contain}
 }
+
+.metrics.clocks{grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));gap:10px}
+.clocks strong{font:600 1.05rem/1.35 var(--body,Arial,sans-serif);letter-spacing:.01em}

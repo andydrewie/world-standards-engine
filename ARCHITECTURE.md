@@ -2,6 +2,10 @@
 
 ## Before committing to a shipment
 
+[Request and response](docs/COMMERCE-PROTOCOL.md) · [Decision architecture](docs/atlas/commerce/README.md) · [What can be reused across decisions](research/commerce/JUDGMENT.md)
+
+Choose a question before choosing an evaluator. The service file contains the principal file. That contains the role file, which contains one order. Each layer can introduce a new reason to pause. A favorable inner finding cannot settle the outer question. Separate files cover competing orders, changing claims, advisory ceilings and independent instruments. The host institution must decide which apply and ensure they are all present. No single command covers an institution.
+
 The [private commerce application](docs/COMMERCE.md) separates transaction evidence, interpretation, advisory routing and the authority to act. [Terminal](wse/commerce/__main__.py) and [loopback browser](wse/commerce/server.py) pass structured input to the [same interface](wse/commerce/interface.py). The [offline edition](apps/commerce/archive.py) stores a fixed selection of the resulting records. Its menus cannot change evidence or confer access.
 
 The [resolver](wse/commerce/evidence.py) binds claims to the requested action and the effective and knowledge dates. The [merchant evaluator](wse/commerce/engine.py) combines those results with selected regulatory and financial conditions. [Lean](research/commerce/formal/README.md) checks a limited decision model. The [linked funding review](wse/commerce/facility.py) rechecks shared evidence, proceeds and authority limits across four files. The bank's separate clock survives. A [recipient protocol](research/commerce/receiver/README.md) tests narrowly scoped receipts outside the internal report.

@@ -240,12 +240,16 @@ def assess(r, checks, c):
         direct = t["collectionBasis"] == "direct" and p["roles"]["beneficiary"] == p["roles"]["seller"]
         title = ("block" if t["collectionBasis"] == "denied" else
                  "supported" if direct or t["collectionBasis"] in ("assignment", "mandate") else "open")
+        if title == "supported" and statuses["collection"] != "supported":
+            title = "open"
         add("beneficiary-right", title, "collection-" + title, "Legal",
             "Does the payment reach the entitled recipient?", "收款人是否有權收款？",
             "Shared ownership cannot transfer collection rights. Confirm the account independently.",
             "Obtain a valid mandate or assignment and confirmation that payment discharges this debt.",
             "proposal.roles.beneficiary proposal.roles.seller terms.collectionBasis",
-            source="assignment", refs=["collection", "account"])
+            source="assignment", refs=["collection"],
+            basis=[p["roles"]["beneficiary"], p["roles"]["seller"], t["collectionBasis"],
+                   next(x["basisSha256"] for x in checks if x["id"] == "collection")])
     if a == "factor":
         notice = _all([_within(t["notice"], ("effective",)), _yes(t["dispute"])])
         add("debtor-rights", notice, "debtor-" + notice, "Receivables counsel",

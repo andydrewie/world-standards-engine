@@ -7,7 +7,7 @@ from copy import deepcopy
 
 from . import economics, evidence, kernel, obligations, operations, regulation, schema
 from .findings import check
-from .profile import LIMITS, required
+from .profile import LIMITS
 from .wire import PROTOCOL, POLICY, canonical, get, need, sha
 
 ENGINE = "commerce-review/1"
@@ -44,6 +44,23 @@ REG_TITLES = {
 }
 
 
+# A license depends on classification, but the classification does not depend
+# on an unexpired license. Use the owner of each fact in the forward direction.
+EVIDENCE_OWNERS = {
+    k: link for link, fields in {
+        "classification": "subjectEAR eccn",
+        "consignee": "leg origin destination consigneeVerified consigneeHQ consigneeParentHQ",
+        "end-user": "endUserVerified userHQ parentHQ",
+        "end-use": "endUseVerified dataCenter groupAccess aggregateTPP noticeGiven",
+        "ownership": "ownership",
+        "screening": ("partiesScreened kycVerified flagsResolved listedRestriction knownViolation "
+                      "ofacNexus ofacScreened ofacDirect ofacControl ofacAuthorization"),
+        "license": ("licenseFrom licenseThrough licenseDenied licenseMatches licenseConditions "
+                    "exceptionClaimed savingsClaimed reportPlan recommenderClaimed"),
+    }.items() for k in fields.split()
+}
+
+
 def source_manifest():
     return {name: sha256((ROOT / name).read_bytes()).hexdigest() for name in IMPLEMENTATION}
 
@@ -71,15 +88,12 @@ def _regulatory(r, existing):
                   refs=["consignee", "end-user", "ownership"], reads=["proposal.route", "regulatory"],
                   question="Is this the same leg and user?", zh="是否為同一運送階段及使用者？",
                   sources=["trade"])]
-    specs = required(r["action"])
     assessed = {x["id"]: x for x in existing}
     for source in screens["findings"]:
         key = source["id"]
         dependencies = {x for x in source["dependencies"] if x not in {"action", "knowledge"}}
-        linked = {k for k, spec in specs.items()
-                  if any("$regulatory." + dep in spec["fields"] for dep in dependencies)}
-        if {"leg", "origin", "destination"} & dependencies:
-            linked.add("consignee")
+        need(dependencies <= EVIDENCE_OWNERS.keys(), "unmapped legal premise")
+        linked = {EVIDENCE_OWNERS[k] for k in dependencies}
         # These law applications remain conditional. A submitted red flag survives
         # a gap. A positive screen never fills missing corroboration.
         unsupported = [k for k in sorted(linked) if assessed[k]["state"] != "supported"]

@@ -33,6 +33,20 @@ def _separate(left, right):
                 & {right[k] for k in ("origin", "issuer", "id", "source")})
 
 
+def _latest(packet, key):
+    """A general opinion may predate a movement. A confirmation of that movement cannot."""
+    if key in ("custody", "warehouse"):
+        rows = [e for e in (packet["custody"] or {}).get("events", [])
+                if e["access"] == "review" and e["observedOn"] <= packet["actionDate"]]
+    elif key == "liquidity":
+        rows = packet["finance"]["ladder"]
+    elif key == "priority":
+        rows = packet["terms"]["claims"]
+    else:
+        return ""
+    return max((e["recordedOn"] for e in rows if e["recordedOn"] <= packet["asOf"]), default="")
+
+
 def _index(packet, specs):
     known, effective = packet["asOf"], packet["actionDate"]
     records = packet["evidence"]
@@ -51,7 +65,8 @@ def _index(packet, specs):
         if state == "later":
             continue
         if rec["access"] != "review":
-            gaps[key].append({"reason": "restricted"})
+            if state == "current" and rec["id"] not in displaced:
+                gaps[key].append({"reason": "restricted"})
             continue
         if rec["id"] in displaced:
             state = "superseded"
@@ -61,6 +76,8 @@ def _index(packet, specs):
                 state = "other-scope"
             else:
                 state = _usable_record(rec, specs[key]) or "current"
+                if state == "current" and rec["value"] and rec["recordedOn"] < _latest(packet, key):
+                    state = "predates-event"
         if state == "current":
             indexed[key].append(rec)
         else:
@@ -98,7 +115,7 @@ def _label(state, flags, exclusions):
     if no and not negative:
         return ("unconfirmed-adverse", "An unconfirmed adverse assertion requires investigation.",
                 "Ask the responsible reviewer to confirm or refute the assertion.")
-    priority = ("other-scope", "expired", "withdrawn", "superseded", "restricted",
+    priority = ("other-scope", "predates-event", "expired", "withdrawn", "superseded", "restricted",
                 "not-effective", "wrong-method", "not-fact", "not-assertion", "unreviewed", "unresolved")
     reason = next((v for v in priority if any(g["reason"] == v for g in exclusions)), None)
     if reason:
@@ -130,6 +147,9 @@ def assess(packet):
             mismatch = [path for path, value in edge["scope"]["terms"].items()
                         if path not in before or canonical(value) != canonical(before[path])]
         if state not in {"block", "conflict"}:
+            if any(g["reason"] == "restricted" for g in gaps[key]):
+                state, reason, why = "open", "restricted", "Active material cannot be examined under the current grant."
+                follow = "Ask an authorized reviewer for a limited determination. Do not infer the withheld content."
             if attached is None:
                 state, reason, why = "open", "missing-link", "The relationship is absent."
             elif canonical(attached) != canonical(edge):
@@ -170,12 +190,20 @@ def custody(packet):
                                        if e["recordedOn"] <= known and e["observedOn"] <= effective
                                        and e["access"] == "review"]
     visible = sorted(events, key=lambda e: (e["observedOn"], e["id"]))
+    restricted = any(e["recordedOn"] <= known and e["observedOn"] <= effective and e["access"] != "review"
+                     for e in (data or {}).get("events", []))
+    tied = len(visible) != len({e["observedOn"] for e in visible})
     base = {} if data is None else {k: data[k] for k in ("current", "serialFirst", "serialLast")}
     state, code = "supported", "reconciled"
     issues = []
     gaps = []
     people = {i["id"] for i in packet["entities"]}
+    if restricted:
+        gaps.append("restricted-event")
+    if tied:
+        gaps.append("ambiguous-order")
     pending = None
+    location = None
     holder = None
     seal = None
     observed_steps = Counter(e["step"] for e in events)
@@ -197,11 +225,15 @@ def custody(packet):
         if seal and e["seal"] and seal != e["seal"]:
             issues.append("broken-seal")
         seal = e["seal"]
+        if tied:
+            continue  # A lexical event id is not a timestamp. Never manufacture the order.
         if e["step"] == "commission":
             if holder is not None or pending or e["source"] != e["recipient"] or e["site"] != p["site"]:
                 issues.append("invalid-commission")
-            holder = e["recipient"]
+            holder, location = e["recipient"], e["site"]
         elif e["step"] == "dispatch":
+            if location and e["site"] != location:
+                gaps.append("unobserved-move")
             if pending:
                 issues.append("overlapping-dispatch")
             if not holder:
@@ -214,10 +246,10 @@ def custody(packet):
                 gaps.append("unobserved-dispatch")
             elif any(e[k] != pending[k] for k in ("source", "recipient")):
                 issues.append("broken-handoff")
-            pending, holder = None, e["recipient"]
+            pending, holder, location = None, e["recipient"], e["site"]
     if pending or not observed_steps["receive"] or not observed_steps["commission"]:
         gaps.append("unclosed-chain")
-    elif data and data["current"] and holder != data["current"]:
+    elif not tied and data and data["current"] and holder != data["current"]:
         issues.append("other-custodian")
     if issues:
         state, code = "conflict", issues[0]
@@ -228,7 +260,7 @@ def custody(packet):
                  "open": "An observed leg or custodian is missing.",
                  "conflict": "The observations cannot all describe one consistent transfer."}[state],
                 "Reconcile serials, seals, the sender and the receiving depot. Verify final delivery separately.",
-                rule="trace.chain", basis=[base, visible], scope=subject, sources=["trace"],
+                rule="trace.chain", basis=[base, visible, restricted, sorted(set(issues + gaps))], scope=subject, sources=["trace"],
                 reads=["custody", "proposal.lot", "proposal.quantity", "proposal.product", "proposal.site"],
                 refs=[e["id"] for e in visible], question="Do dispatch and receipt reconcile?",
                 zh="出貨與收貨紀錄是否一致？")

@@ -2,7 +2,7 @@
 
 Research-only checks on proposed acts through 15 December 2026, reviewed 17 December. This is a code and evidence audit. No authorization, test of actual records, legal advice or professional signoff. Source and implementation fingerprints are in checked.json. Only synthetic proposals were used.
 
-From the current folder, with PYTHONPATH="$PWD" from the repository root, run python3 -B lawcheck.py and python3 -B probe.py. The accompanying text files preserve the first observations. No original cases are overwritten. The tests create packets in memory and have no operational authority. Frozen prior studies remain distinct.
+From the repository root use `export PYTHONPATH="$PWD"`, change to this directory and run `python3 -B lawcheck.py` and `python3 -B probe.py`. The accompanying text files preserve the first observations. No original cases are overwritten. The tests create packets in memory and have no operational authority. Frozen prior studies remain distinct.
 
 ## Bottom line
 

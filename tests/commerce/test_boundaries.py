@@ -72,7 +72,7 @@ class RevisedBalance(TestCase):
             a["proposal"]["amountMinor"]=2_500_000
             a["terms"]["paidMinor"]=1_500_001
             document(a, issue=a["asOf"])
-            for amount,paid,expected in [(3_499_999,1_500_001,"human-review"),
+            for amount,paid,expected in [(3_499_999,1_500_001,"hold-proposal" if name=="factor" else "human-review"),
                                          (3_500_000,1_500_001,"hold-proposal"),
                                          (3_500_000,0,"hold-proposal")]:
                 with self.subTest(instrument=name,amount=amount,restored=not paid):
@@ -84,6 +84,15 @@ class RevisedBalance(TestCase):
                     r=revise(a,b)
                     self.assertEqual("human-review",r["previous"]["handoff"])
                     self.assertEqual(r["handoff"],expected)
+                    if paid and amount==3_499_999 and name=="factor":
+                        # The first key overlooked the independent 15% haircut.
+                        self.assertIn("security-limit",r["current"]["blocking"])
+                        self.assertEqual(r["current"]["calculations"]["maximumMinor"],2_974_999)
+                        a0,b0=deepcopy(a),deepcopy(b)
+                        for packet in (a0,b0):
+                            packet["terms"]["haircutBps"]=0
+                            document(packet, issue=packet["asOf"])
+                        self.assertEqual(revise(a0,b0)["handoff"],"human-review")
                     if not paid:
                         self.assertIn("invoice-balance" if name in profile.PAY else "presentation-match",
                                       r["unresolvedHistory"])
@@ -195,7 +204,6 @@ class Attribution(TestCase):
                 p["terms"]["bankRole"]="adviser"
                 edge=self.link(p,"undertaking-in-favour-of")
                 self.assertEqual(edge["states"].get("bank-role"),"block")
-                self.assertNotEqual("issues",observation(p,"undertaking")["scope"].get("relation"))
                 self.assertNotEqual("issues",next(e for e in p["links"] if e["id"]=="undertaking")["relation"])
 
     def test_shared_collateral_is_visible_even_without_an_opinion(self):

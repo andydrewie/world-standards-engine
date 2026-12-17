@@ -1,0 +1,1274 @@
+{
+ "cutoff": "2026-12-17",
+ "format": "desk-research/1",
+ "scope": "Public primary checks. Byte fingerprints and normalized windows, no originals. Publisher time and receipt time serve different purposes. See findings.md.",
+ "receipts": [
+  {
+   "key": "newsbc2",
+   "title": "NVIDIA announces Base Command Platform",
+   "kind": "html",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-base-command-platform-provides-enterprises-with-fast-path-to-scale-production-ai",
+   "bytes": 74484,
+   "sha256": "42d74e79d0da31cdbac320b793ff17678d80ae86b088fd064f207ea17d0213a6",
+   "editionEvidence": "2021-05-31 issuer dateline",
+   "locator": "Intro, dashboards, Availability (early access)",
+   "httpDate": "2026-12-17T15:45:24+00:00",
+   "spans": [
+    {
+     "unit": "body",
+     "start": 970,
+     "end": 1400,
+     "sha256": "9e5a1b22b6bdb1b27462359d138148d5c4b565d72c6a4fdcf8e66ecd18881efa"
+    },
+    {
+     "unit": "body",
+     "start": 3680,
+     "end": 4510,
+     "sha256": "df1289b1213c2a59b69bc85d854822645f7296305670060340d76e9334bf0dba"
+    }
+   ]
+  },
+  {
+   "key": "newsbc",
+   "title": "NVIDIA announces North American Base Command availability",
+   "kind": "html",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-advances-instant-ai-with-north-american-availability-of-base-command-platform",
+   "bytes": 76815,
+   "sha256": "0b6b043cb5af9d9a92d67f1a6e6b4cc71986fb6aae9057c4b76b880090430313",
+   "editionEvidence": "2021-08-02 issuer dateline",
+   "locator": "Intro, early-access Adobe discussion, management and reporting",
+   "httpDate": "2026-12-17T15:45:24+00:00",
+   "spans": [
+    {
+     "unit": "body",
+     "start": 955,
+     "end": 1920,
+     "sha256": "498b5e6e9e13d5d4ea8c1bcaf2c92025df416ee965875e63189961f704796b2e"
+    },
+    {
+     "unit": "body",
+     "start": 2355,
+     "end": 2770,
+     "sha256": "db7374b6318a4905e2741560c2c190df8101ed99fa9dac8d7e960b56d1d43dc5"
+    },
+    {
+     "unit": "body",
+     "start": 3690,
+     "end": 4240,
+     "sha256": "37dd9c93ab3475f9e340967d11b561c9ad52fd502e6acf573db02ae3f200e924"
+    }
+   ]
+  },
+  {
+   "key": "nvgpu",
+   "title": "NVIDIA per-pod GPU metrics with DCGM",
+   "kind": "html",
+   "url": "https://developer.nvidia.com/blog/monitoring-gpus-in-kubernetes-with-dcgm/",
+   "bytes": 304344,
+   "sha256": "908c1c706219363768b40279e147e7b9503094832906fdc44c3455bde3c4c703",
+   "editionEvidence": "Dateline 2020-11-04. Publisher article:modified_time 2022-08-21T23:40:45Z.",
+   "locator": "Per-pod GPU metrics in a Kubernetes cluster",
+   "httpDate": "2026-12-17T15:37:55+00:00",
+   "spans": [
+    {
+     "unit": "body",
+     "start": 170,
+     "end": 410,
+     "sha256": "7a507afdd62bf73e781ecc71b0339862de0a84009f15da3cdb858dec5ae757ca"
+    },
+    {
+     "unit": "body",
+     "start": 4980,
+     "end": 5840,
+     "sha256": "fb50c0459e84b748a95013064a40c9c009b1c3958a06930a7f59364447d1c445"
+    }
+   ]
+  },
+  {
+   "key": "newsd",
+   "title": "NVIDIA Hopper in full production",
+   "kind": "html",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-hopper-in-full-production",
+   "bytes": 74612,
+   "sha256": "38debbf2e290a8a5f1674cd6175361b24d985dd64f8b42a318daf5e2fbfce254",
+   "editionEvidence": "2022-09-20 issuer dateline. Same receipt as DN-HOPPER.",
+   "locator": "Opening rollout and five-year license paragraph",
+   "httpDate": "2026-12-17T15:44:45+00:00",
+   "spans": [
+    {
+     "unit": "body",
+     "start": 916,
+     "end": 1310,
+     "sha256": "4cab29b80f96abcf7e7f9d351c5c9503cc4e437ce93e1a6fa6fd0bef9af2d9fc"
+    },
+    {
+     "unit": "body",
+     "start": 2210,
+     "end": 2650,
+     "sha256": "653446b57ebdb665ac95d634e16e5b7450b7ed5a821648400ec03e087f74306f"
+    }
+   ]
+  },
+  {
+   "key": "nvsmold",
+   "title": "NVIDIA System Management DU-09242-001 v02",
+   "kind": "pdf",
+   "url": "https://docs.nvidia.com/dgx/pdf/nvsm-user-guide.pdf",
+   "bytes": 1688629,
+   "sha256": "11f8daf649785a76e82ce60f4d7890b26ece496883b50f5043d59601f5eb2f73",
+   "editionEvidence": "2018-11. PDF created 2018. Later HTTP revision in 2022.",
+   "locator": "Printed p17. V100 example with UUID and serial.",
+   "httpDate": "2026-12-17T15:36:39+00:00",
+   "httpLastModified": "2022-11-09T23:35:30+00:00",
+   "pdfCreationDate": "Thu Nov  1 21:04:38 2018 UTC",
+   "spans": [
+    {
+     "unit": "1",
+     "start": 0,
+     "end": 69,
+     "sha256": "c0a562f68b596452572a85c5d6a10599fa6c8c4a915b6f258c2605ed44312f65"
+    },
+    {
+     "unit": "21",
+     "start": 0,
+     "end": 2030,
+     "sha256": "3cd438e9bdfc5bb06195964cc4fd64d949ea18bff03c737c55f379d1adcf6239"
+    }
+   ]
+  },
+  {
+   "key": "nvsga",
+   "title": "NVIDIA DGX A100 System Service Manual DU-10044-001 v03",
+   "kind": "pdf",
+   "url": "https://docs.nvidia.com/dgx/pdf/dgxa100-service-manual.pdf",
+   "bytes": 3055439,
+   "sha256": "b2c39f0afdf2f47db34ce4d15ed6bdbb62ea2c4188b0b48670aa63bb06b54c5f",
+   "editionEvidence": "2022-12. PDF revised 2022-12-15, HTTP revision 2023-02-03.",
+   "locator": "Introduction p1. Return authorization number and replacement guidance.",
+   "httpDate": "2026-12-17T15:37:58+00:00",
+   "httpLastModified": "2023-02-03T21:50:55+00:00",
+   "pdfCreationDate": "Wed Dec 14 20:35:08 2022 UTC",
+   "pdfModDate": "Thu Dec 15 16:18:58 2022 UTC",
+   "spans": [
+    {
+     "unit": "1",
+     "start": 0,
+     "end": 71,
+     "sha256": "9d0ac7277c1513159e4ceb3778a5d4fa1e8871b73a5d402ca0b821e97293ac7d"
+    },
+    {
+     "unit": "7",
+     "start": 0,
+     "end": 1264,
+     "sha256": "4c0c5a20b29cf35e3a1c0aa5fe104fb2943cd6b46d21604ca25bae370418484d"
+    }
+   ]
+  },
+  {
+   "key": "dgxag",
+   "title": "NVIDIA DGX A100 User Guide DU-09821-001 v01",
+   "kind": "pdf",
+   "url": "https://docs.nvidia.com/dgx/pdf/dgxa100-user-guide.pdf",
+   "bytes": 2758845,
+   "sha256": "b04cff63f1bfbf5ba99405a3d3df9b0c2206677b3afb1ec558579c684a357217",
+   "editionEvidence": "2023-04. PDF and HTTP 2023-04-25.",
+   "locator": "Section 4.2 printed p25. Entitlement email and registration.",
+   "httpDate": "2026-12-17T15:33:11+00:00",
+   "httpLastModified": "2023-04-25T16:13:33+00:00",
+   "pdfCreationDate": "Tue Apr 25 16:10:09 2023 UTC",
+   "pdfModDate": "Tue Apr 25 16:10:49 2023 UTC",
+   "spans": [
+    {
+     "unit": "1",
+     "start": 0,
+     "end": 57,
+     "sha256": "6396eb60e75df43ef6b3be5ca9c945c4524f965c1e7277c45b1cec90f06924f4"
+    },
+    {
+     "unit": "33",
+     "start": 0,
+     "end": 1723,
+     "sha256": "af677d642442687ba263ae3a313ffba35da532fb533b8c370a1361bbe6888f6c"
+    }
+   ]
+  },
+  {
+   "key": "dgxterms",
+   "title": "NVIDIA Services for DGX Products Terms and Conditions",
+   "kind": "pdf",
+   "url": "https://dam-cdn.nvd.orangelogic.com/AssetLink/v08i57dsm6e0v7o82in488i2w1n7o4pm.pdf",
+   "bytes": 163199,
+   "sha256": "5250496875ffd146ba29e29b85ac388b83121f75e895336a2c2bfe550eef2f28",
+   "editionEvidence": "Printed release 2023-10-24. PDF metadata 2023-11-04, CDN 2026-12-09.",
+   "locator": "pp1–5,7. Opening, A.1,A.4,D,E, general service terms, Note 1, registration, termination, changes.",
+   "httpDate": "2026-12-17T15:34:23+00:00",
+   "httpLastModified": "2026-12-09T02:57:39+00:00",
+   "pdfCreationDate": "Sat Nov  4 00:19:34 2023 UTC",
+   "pdfModDate": "Sat Nov  4 00:19:34 2023 UTC",
+   "spans": [
+    {
+     "unit": "1",
+     "start": 0,
+     "end": 3880,
+     "sha256": "7af538b5a961f22edea78cbd13aff391356f4531ce9bf792d0f96f5db33d175f"
+    },
+    {
+     "unit": "2",
+     "start": 0,
+     "end": 3280,
+     "sha256": "274997b9ee4b6d6abb9fab922182bb0ab9235f9a18cdef7aa271237a4e0924c3"
+    },
+    {
+     "unit": "3",
+     "start": 0,
+     "end": 4179,
+     "sha256": "a5cf7ea77dbc54bf5d8c3910b02de6b43adb51c1d0adcd1a49bfba73d0fa0be4"
+    },
+    {
+     "unit": "4",
+     "start": 0,
+     "end": 4403,
+     "sha256": "f3dc44ef6918a4d4af9225079f90b999c994655d3289963c58d5aabe095a7248"
+    },
+    {
+     "unit": "5",
+     "start": 0,
+     "end": 4773,
+     "sha256": "11ede09a04c0390d01c246d18eea08bcb5eeac7680614eda536a856227709c85"
+    },
+    {
+     "unit": "7",
+     "start": 0,
+     "end": 3908,
+     "sha256": "3ce6820c03a211e3ee2bba2a640bd0701744a1ed50f113206845127012d19e60"
+    }
+   ]
+  },
+  {
+   "key": "lenh1",
+   "title": "Lenovo Press LP1732 official revision history",
+   "kind": "html",
+   "url": "https://lenovopress.lenovo.com/lp1732-thinksystem-nvidia-h100-pcie-gen5-gpu",
+   "bytes": 390698,
+   "sha256": "20a07857d43c5805fad2e7c52f30c7f280142952cad3c31a9b0e7302c159d868",
+   "editionEvidence": "Full Change History dated entries on current 2026 edition. In particular 2023-11-08.",
+   "locator": "Full Change History up to November 2023 subscription clarification",
+   "httpDate": "2026-12-17T15:45:24+00:00",
+   "spans": [
+    {
+     "unit": "body",
+     "start": 48703,
+     "end": 49643,
+     "sha256": "8be8caa1e0e76c2c442790a717b9edd900a3d1b5521195705b320e24d7254347"
+    }
+   ]
+  },
+  {
+   "key": "lenh1p",
+   "title": "Lenovo Press LP1732 ThinkSystem NVIDIA H100 PCIe Gen5 GPUs",
+   "kind": "pdf",
+   "url": "https://lenovopress.lenovo.com/lp1732.pdf",
+   "bytes": 2427230,
+   "sha256": "463e63ba83ba632594eafcc638b7fcee54cb3a80dd7b1f9c2187455a57057f2a",
+   "editionEvidence": "Current regenerated PDF 2026-12-02.",
+   "locator": "NVIDIA GPU software, p10. PCIe part numbers and SXM distinction.",
+   "httpDate": "2026-12-17T15:45:24+00:00",
+   "httpLastModified": "2026-12-02T11:05:36+00:00",
+   "pdfCreationDate": "Wed Dec  2 11:05:34 2026 UTC",
+   "pdfModDate": "Wed Dec  2 11:05:34 2026 UTC",
+   "spans": [
+    {
+     "unit": "1",
+     "start": 0,
+     "end": 1538,
+     "sha256": "db3ca7ecf382335d86c61f7687079759c1c1ce680e667138396a12274eb0d45f"
+    },
+    {
+     "unit": "10",
+     "start": 0,
+     "end": 2747,
+     "sha256": "29b5faa55300a6f6c2d0872f0d5d7c0d954a2199d9784f40d7d6c8bb61af4c39"
+    }
+   ]
+  },
+  {
+   "key": "nvaieguide",
+   "title": "NVIDIA AI Enterprise QSG-10396-001 v4.3",
+   "kind": "pdf",
+   "url": "https://docs.nvidia.com/ai-enterprise/4.3/pdf/nvidia-ai-enterprise-quick-start-guide.pdf",
+   "bytes": 763712,
+   "sha256": "c2392117b5c42075597970a7ddc83ba5d0a420c922521572dd27f0426f8908ad",
+   "editionEvidence": "Printed Oct 2024. PDF date 2024-10-03. Later archive copy.",
+   "locator": "Sections 1.1–1.2, printed pp1–2. Prerequisites and a purchase confirmation.",
+   "resolvedURL": "https://archive.docs.nvidia.com/ai-enterprise/4.3/pdf/nvidia-ai-enterprise-quick-start-guide.pdf",
+   "httpDate": "2026-12-17T15:44:47+00:00",
+   "httpLastModified": "2026-03-24T01:38:36+00:00",
+   "pdfCreationDate": "Thu Oct  3 20:52:29 2024 UTC",
+   "spans": [
+    {
+     "unit": "1",
+     "start": 0,
+     "end": 73,
+     "sha256": "6f3f7db610cf6605fdcbc94a8f65604c0bdef91ed1c755bae3789881791e91ed"
+    },
+    {
+     "unit": "5",
+     "start": 0,
+     "end": 1550,
+     "sha256": "cfb8a8ec74e0ae47faab7c32c66d9273c86dd3fa7b30bcd3b74dcbb25611a833"
+    },
+    {
+     "unit": "6",
+     "start": 0,
+     "end": 2614,
+     "sha256": "81a4e1b03db16f0af2dcad34a60dc4f099af899a2044352aef0c08a392c6b774"
+    }
+   ]
+  },
+  {
+   "key": "nvsm24",
+   "title": "NVIDIA System Management User Guide 24.03",
+   "kind": "pdf",
+   "url": "https://docs.nvidia.com/datacenter/nvsm/nvsm-user-guide/24.03/nvsm-user-guide.pdf",
+   "bytes": 563942,
+   "sha256": "ca249bd297424d2c19f7ec45bcc7310bde828824ab2cc6ba1be3476c76f87f49",
+   "editionEvidence": "Dated 2024-08-23. Section 2.1 reports 24.03.03 release April 2024.",
+   "locator": "Printed pp1,13,32,73–74,76. Scope, release note, §3.5.6.1, §§5.1–5.2.2.",
+   "httpDate": "2026-12-17T15:36:38+00:00",
+   "httpLastModified": "2024-08-23T17:34:35+00:00",
+   "pdfCreationDate": "Fri Aug 23 17:34:15 2024 UTC",
+   "spans": [
+    {
+     "unit": "1",
+     "start": 0,
+     "end": 81,
+     "sha256": "ee22abc3b13e73f84192265fe5eb422477ca95bdaac9aa2e65fb8e61449b2223"
+    },
+    {
+     "unit": "7",
+     "start": 0,
+     "end": 2336,
+     "sha256": "f0be5bfe81bab2ed172d3b1595f5d021bc5b8218122b965cc4833a27c0e82dab"
+    },
+    {
+     "unit": "19",
+     "start": 0,
+     "end": 975,
+     "sha256": "62cf524768c947f7e2530d11b619cf051e283a59e8a844776e2e423c83f36a16"
+    },
+    {
+     "unit": "38",
+     "start": 0,
+     "end": 1434,
+     "sha256": "3c356716139138d08da6950d5dd29733855f865927931bb9ee9f149f78d9cef3"
+    },
+    {
+     "unit": "79",
+     "start": 0,
+     "end": 1315,
+     "sha256": "c3a1781b3d397c75b9156ab38e5e2b717f8e640c25d0d021362dd00293b3a82f"
+    },
+    {
+     "unit": "80",
+     "start": 0,
+     "end": 1730,
+     "sha256": "a180b99d5668208aee6e069d2e8615672087f0c96b7a411f2bfd3d55f26cc7ac"
+    },
+    {
+     "unit": "82",
+     "start": 0,
+     "end": 2014,
+     "sha256": "656b540e497813ed3aef9afbddfd4c28b603b3d5a6061b8b10bc5dd570199045"
+    }
+   ]
+  },
+  {
+   "key": "nvsm25",
+   "title": "NVIDIA System Management User Guide 25.03",
+   "kind": "pdf",
+   "url": "https://docs.nvidia.com/datacenter/nvsm/nvsm-user-guide/25.03/nvsm-user-guide.pdf",
+   "bytes": 608159,
+   "sha256": "8a6c2d3e68e904f6b0fd70348025e1ef4bfd52e2376405d6ea24d22f15e7081b",
+   "editionEvidence": "Dated 2025-07-01.",
+   "locator": "Ch. 6, printed p81. Multi-node cluster health.",
+   "httpDate": "2026-12-17T15:36:38+00:00",
+   "httpLastModified": "2025-07-01T18:32:59+00:00",
+   "pdfCreationDate": "Tue Jul  1 18:32:21 2025 UTC",
+   "spans": [
+    {
+     "unit": "1",
+     "start": 0,
+     "end": 81,
+     "sha256": "3571a1b90e4fd19278fd83656fc487285b5a0e382ae23d6c43c0be21f5ea73a1"
+    },
+    {
+     "unit": "87",
+     "start": 0,
+     "end": 1531,
+     "sha256": "d34bbcdf8dbf4e1a0cd455ee53fb8c31b6e8b54cbc3806db6e992a4acabb32b0"
+    }
+   ]
+  },
+  {
+   "key": "gker",
+   "title": "Google Kubernetes Engine release notes",
+   "kind": "html",
+   "url": "https://cloud.google.com/kubernetes-engine/docs/release-notes",
+   "bytes": 4167585,
+   "sha256": "b28d357a85cbaa194040e20803ff3b5c1fb2d7566112fb265f4f49cec578a6b6",
+   "editionEvidence": "Updated 2026-12-16. Historical entries only.",
+   "locator": "GKE managed DCGM features, 2024-07-03 and 2025-02-20. Cost allocation feature 2022-10-14.",
+   "resolvedURL": "https://docs.cloud.google.com/kubernetes-engine/docs/release-notes",
+   "httpDate": "2026-12-17T15:38:51+00:00",
+   "httpLastModified": "2026-12-16T22:21:29+00:00",
+   "spans": [
+    {
+     "unit": "body",
+     "start": 1108873,
+     "end": 1108992,
+     "sha256": "3606708d880c6efaa6f1a64935587f0d9e09907f97cb3d8c774922668b1548cc"
+    },
+    {
+     "unit": "body",
+     "start": 1112810,
+     "end": 1113580,
+     "sha256": "d4d2f0579d5b8dc9925f7f38a14d473c5c420e41a34d90b62734cc25069e9fb4"
+    },
+    {
+     "unit": "body",
+     "start": 844775,
+     "end": 844931,
+     "sha256": "59c3ba9efc0af9d8c5b5ba4ed7fcd5af646ffb356c126466b705bc6a077f3db3"
+    },
+    {
+     "unit": "body",
+     "start": 845395,
+     "end": 846325,
+     "sha256": "13cf6394ae56228cc8203561163f1ef0ffa0c25336ec687cb413cec4221d3942"
+    },
+    {
+     "unit": "body",
+     "start": 1421740,
+     "end": 1422080,
+     "sha256": "169f9dd8455dbd440623fc4769d714776414a67c00c0c1aaa12bd1a8bd972643"
+    }
+   ]
+  },
+  {
+   "key": "gkegpu",
+   "title": "Google Cloud GKE, Collect and view DCGM metrics",
+   "kind": "html",
+   "url": "https://cloud.google.com/kubernetes-engine/docs/how-to/dcgm-metrics",
+   "bytes": 284810,
+   "sha256": "a1accd198a5e730494234affe379c8b0e5d2ecea2bcbd662b0d02ce4dcda4088",
+   "editionEvidence": "Updated 2026-12-10.",
+   "locator": "Requirements and DCGM metrics labels",
+   "resolvedURL": "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/dcgm-metrics",
+   "httpDate": "2026-12-17T15:38:48+00:00",
+   "httpLastModified": "2026-12-10T18:02:47+00:00",
+   "spans": [
+    {
+     "unit": "body",
+     "start": 18550,
+     "end": 19350,
+     "sha256": "83b979cca07a72a1ca37aadc197bcabb74b3803f1496733bc8f0198c8e72060a"
+    },
+    {
+     "unit": "body",
+     "start": 21200,
+     "end": 21905,
+     "sha256": "57631c636d88d4401aad1dc3736c91f6c975b911714001c237a5587aa327f238"
+    },
+    {
+     "unit": "body",
+     "start": 24560,
+     "end": 25395,
+     "sha256": "e9d0471bfc309efd76ba2968497a9e967baf6c5b0c811bb7a0b85871e96f21d7"
+    }
+   ]
+  },
+  {
+   "key": "gkeb",
+   "title": "Google Cloud GKE, Allocation and cluster costs",
+   "kind": "html",
+   "url": "https://cloud.google.com/kubernetes-engine/docs/how-to/cost-allocations",
+   "bytes": 286071,
+   "sha256": "394e9ffb64ee3d09c3e580d33469723430beed5ee35799f63c5260f33d9255a1",
+   "editionEvidence": "Updated 2026-12-15.",
+   "locator": "Data-volume caveat, limitations, requested resources, GPU SKUs",
+   "resolvedURL": "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cost-allocations",
+   "httpDate": "2026-12-17T15:39:56+00:00",
+   "httpLastModified": "2026-12-15T20:22:01+00:00",
+   "spans": [
+    {
+     "unit": "body",
+     "start": 19340,
+     "end": 19770,
+     "sha256": "d1275a1cbaa5c55c4e47bcdd8d0501e531723f3774da5b42776b50a5bf43e15a"
+    },
+    {
+     "unit": "body",
+     "start": 21580,
+     "end": 22816,
+     "sha256": "4cee541e5e49d9b6ee12f4737933f5d22ce24a4f90e94886164f17569c894046"
+    }
+   ]
+  },
+  {
+   "key": "nvdgxcloud",
+   "title": "NVIDIA DGX Cloud Slurm Cluster User Guide",
+   "kind": "html",
+   "url": "https://docs.nvidia.com/dgx-cloud/cluster-user-guide/latest/",
+   "bytes": 234765,
+   "sha256": "5284babfb4f6a2477387b024d83ded122090c7c255c04a4e7404362ac41c79df",
+   "editionEvidence": "Document update 2025-05-19. HTTP revision 2025-10-30. Earlier timestamps are examples.",
+   "locator": "User Portal and job details example",
+   "resolvedURL": "https://docs.nvidia.com/dgx-cloud/slurm/latest/cluster-user-guide.html",
+   "httpDate": "2026-12-17T15:38:52+00:00",
+   "httpLastModified": "2025-10-30T05:04:08+00:00",
+   "spans": [
+    {
+     "unit": "body",
+     "start": 13730,
+     "end": 14090,
+     "sha256": "146d1adac6705ba25c145f3f322f2a0392f4bd23530df3793b984d87ca358e17"
+    },
+    {
+     "unit": "body",
+     "start": 22180,
+     "end": 23333,
+     "sha256": "c564ac2ca6beb0b5e006e45a9e8482598230d05fa338f1432e51f13e09be2ac4"
+    }
+   ]
+  },
+  {
+   "key": "termss",
+   "title": "NVIDIA Enterprise Solution Support Terms and Conditions",
+   "kind": "html",
+   "url": "https://www.nvidia.com/en-us/agreements/enterprise-services/solution-support-policy/",
+   "bytes": 343440,
+   "sha256": "21a54593cb9875f954d2f8a5080c0e30e0da615529d152c1db25afb1e0154cfd",
+   "editionEvidence": "Printed 2025-06-11. nv-pub-date and nv-update-date 2025-09-03T09:32:20Z.",
+   "locator": "GPU Troubleshooting Services, General Service Terms, Upgrade and True-Up Process, Your Responsibilities, registration privacy, Trade Compliance, Changes and Definitions.",
+   "httpDate": "2026-12-17T15:34:24+00:00",
+   "httpLastModified": "2026-12-14T07:23:44+00:00",
+   "spans": [
+    {
+     "unit": "body",
+     "start": 20220,
+     "end": 21090,
+     "sha256": "b2320957fa5320182d1d0195bdadb9cef21b39e133a094372081a82d9d6bebcc"
+    },
+    {
+     "unit": "body",
+     "start": 29510,
+     "end": 31386,
+     "sha256": "0cdd87fe76a8487f9bf417f3613e92912fceb85bd8939d3323471b73596ee8a3"
+    },
+    {
+     "unit": "body",
+     "start": 31820,
+     "end": 35380,
+     "sha256": "858acaaa106366a24778a387388ce26b9b947ff71fb1e613f568e2a0ef5beaf8"
+    },
+    {
+     "unit": "body",
+     "start": 39320,
+     "end": 40180,
+     "sha256": "f69fbcf7701161c571e1c26dda2b4da80c7500aa417d55c18db88a3daf2bebfa"
+    },
+    {
+     "unit": "body",
+     "start": 44400,
+     "end": 47880,
+     "sha256": "5ec0853d2bfbd5519b83efc4ece03930363349a378ff785d0d98e02f34d1f875"
+    }
+   ]
+  },
+  {
+   "key": "termsp",
+   "title": "NVIDIA Solution Support Packages",
+   "kind": "html",
+   "url": "https://www.nvidia.com/en-us/agreements/enterprise-services/solution-support-packages-policy/",
+   "bytes": 305539,
+   "sha256": "e48734f83f268d04d17c763d7bc7661df161c2436e4f17297ecc0f5a9386279f",
+   "editionEvidence": "Printed 2025-06-11. nv-pub-date and nv-update-date 2026-06-09T15:28:40Z.",
+   "locator": "Package 1, Comprehensive Support (GPU + Networking), product rows and entitlement level.",
+   "httpDate": "2026-12-17T15:34:23+00:00",
+   "httpLastModified": "2026-12-16T16:53:28+00:00",
+   "spans": [
+    {
+     "unit": "body",
+     "start": 20220,
+     "end": 21127,
+     "sha256": "c10941454fe6315532d132297f777fab3f565130fd2854d79d1498396787d7f1"
+    }
+   ]
+  },
+  {
+   "key": "acthttps",
+   "title": "NVIDIA Activate NVIDIA AI Enterprise",
+   "kind": "html",
+   "url": "https://www.nvidia.com/en-us/data-center/activate-license/",
+   "bytes": 324715,
+   "sha256": "f3f964643726611250139474ba813789389a888cc2e635d7cc3bc3be2c68cc30",
+   "editionEvidence": "nv-pub-date and nv-update-date 2026-08-07T05:29:57Z. Creation date alone does not place current words in 2024.",
+   "locator": "Acceleration out of the Box and How to Activate Your Subscription",
+   "httpDate": "2026-12-17T15:42:40+00:00",
+   "httpLastModified": "2026-12-14T07:20:47+00:00",
+   "spans": [
+    {
+     "unit": "body",
+     "start": 9720,
+     "end": 10170,
+     "sha256": "02f605e3cf48cb415da05182659124556752d8ef1a65caa54ca3bd6135081e18"
+    },
+    {
+     "unit": "body",
+     "start": 11130,
+     "end": 11790,
+     "sha256": "46ce9465c3c8aae2f50700fa298f9bc339eacbe6f82c06b434cae596dac3faca"
+    }
+   ]
+  },
+  {
+   "key": "actpdf",
+   "title": "NVIDIA activation instructions, publication wrapper",
+   "kind": "html",
+   "url": "https://resources.nvidia.com/en-us-ai-enterprise-license/activation-instructions",
+   "bytes": 521363,
+   "sha256": "8958df9ba1745796ad40aa95172594c144d76e7810635e6613cd1d5fc594469f",
+   "editionEvidence": "JSON-LD datePublished 2022-10-11, dateModified 2026-08-18.",
+   "locator": "Public viewer page title. Read metadata in the original body and linked PDF separately.",
+   "httpDate": "2026-12-17T15:43:25+00:00",
+   "spans": [
+    {
+     "unit": "body",
+     "start": 0,
+     "end": 84,
+     "sha256": "915e03f661d269bd97e0c036e746e226642b8e0a118b6cdc7bf951bdd9b517b2"
+    }
+   ]
+  },
+  {
+   "key": "actguide",
+   "title": "NVIDIA Activating your NVIDIA Software Subscription and Enterprise Support",
+   "kind": "pdf",
+   "url": "https://dam-cdn.nvd.orangelogic.com/AssetLink/337r3l6p2u40lobc77f3h5c76t617qy6.pdf",
+   "bytes": 101397,
+   "sha256": "163c029069531b4120ae83486c591e016a626d4f9d98594ca2a38ea5ad831dc7",
+   "editionEvidence": "Footer 2843294 OCT2025. Linked from actpdf. Later CDN timestamp 2026-12-09.",
+   "locator": "pp1–3. Included products, register, activation review and timing.",
+   "httpDate": "2026-12-16T16:13:39+00:00",
+   "httpLastModified": "2026-12-09T03:41:31+00:00",
+   "spans": [
+    {
+     "unit": "1",
+     "start": 0,
+     "end": 1514,
+     "sha256": "a085edfd755409927af20caca88ab09a3c7eae45c85ad07d850129a00a2dc539"
+    },
+    {
+     "unit": "2",
+     "start": 0,
+     "end": 2431,
+     "sha256": "f50ac0305c0f8ba0f0b025b6a2501978814218a146211da8ddfc19e73c193797"
+    },
+    {
+     "unit": "3",
+     "start": 0,
+     "end": 99,
+     "sha256": "c23c5e63cfd60c5fd061a44c670d2f1601f3fa3cb35ce9f592ce99ae2dad6fdc"
+    }
+   ]
+  },
+  {
+   "key": "ngcp",
+   "title": "NVIDIA NGC User Guide",
+   "kind": "html",
+   "url": "https://docs.nvidia.com/ngc/latest/ngc-user-guide.html",
+   "bytes": 690261,
+   "sha256": "44a5fb1f88213956936146a2f319c6dbd0990982ec40b757068ef9f848d118c3",
+   "editionEvidence": "JSON-LD dateModified 2026-12-11T20:20:31.279Z.",
+   "locator": "Transferring Your Product Activation Invitation, Activating Your Subscription (Offer Dependent)",
+   "resolvedURL": "https://docs.nvidia.com/ngc/ngc-user-guide",
+   "httpDate": "2026-12-17T15:33:12+00:00",
+   "httpLastModified": "2026-12-17T15:28:54+00:00",
+   "spans": [
+    {
+     "unit": "body",
+     "start": 23400,
+     "end": 23760,
+     "sha256": "3040bfe26f91af3f24c73de077621060084d5ad5a91bf6a0532aa9c7f58d9876"
+    },
+    {
+     "unit": "body",
+     "start": 24450,
+     "end": 25594,
+     "sha256": "3dd38388c29dab8cb65a4a33befa65c12ab9e5be32e00dda01fafb255cfdf3d9"
+    }
+   ]
+  },
+  {
+   "key": "entd",
+   "title": "NVIDIA Enterprise Support Details",
+   "kind": "html",
+   "url": "https://docs.nvidia.com/enterprise-support-and-services-user-guide/support-details",
+   "bytes": 157344,
+   "sha256": "0640cd9a23dd1a8534a03e2ba502e9948ad719fbd0e111d788b15a8971cf7773",
+   "editionEvidence": "JSON-LD dateModified 2026-10-08T19:17:09.965Z.",
+   "locator": "Support entitlements, RMA service level and relocation",
+   "httpDate": "2026-12-17T15:33:47+00:00",
+   "httpLastModified": "2026-12-17T15:28:54+00:00",
+   "spans": [
+    {
+     "unit": "body",
+     "start": 5200,
+     "end": 6510,
+     "sha256": "6b3bbdc3ce2235a7d95fde50d9489b890a4b9256ea5e89a02166d056b8e940e3"
+    },
+    {
+     "unit": "body",
+     "start": 11750,
+     "end": 12480,
+     "sha256": "50e9fc9568a658c8b51f970719fc149fa1102c2408c31d0f8a5dfbc851c7e1b6"
+    }
+   ]
+  },
+  {
+   "key": "entg",
+   "title": "NVIDIA Enterprise Support and Services User Guide",
+   "kind": "html",
+   "url": "https://docs.nvidia.com/enterprise-support-and-services-user-guide/enterprise-support-and-services-user-guide.pdf",
+   "bytes": 93702,
+   "sha256": "9a33cb183007e75df04331ad32fd6f289bc41aef7b9f61774ad30de8b82e40b1",
+   "editionEvidence": "Checked 2026-12-17.",
+   "locator": "Overview, non-binding character",
+   "resolvedURL": "https://docs.nvidia.com/enterprise-support-and-services-user-guide/",
+   "httpDate": "2026-12-17T15:32:48+00:00",
+   "httpLastModified": "2026-12-17T15:28:54+00:00",
+   "spans": [
+    {
+     "unit": "body",
+     "start": 445,
+     "end": 1050,
+     "sha256": "6a51e716cc777cafebf0aad7fb401333a263f97407a358f803e28296b161d333"
+    }
+   ]
+  },
+  {
+   "key": "nda",
+   "title": "NVIDIA Software License Agreement, publication page",
+   "kind": "html",
+   "url": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/",
+   "bytes": 360306,
+   "sha256": "5cb11c794626ca4159ba109a09a70dc604e680a89802b8ea81a4aeb90b229ac5",
+   "editionEvidence": "Printed last modified 2026-12-14, nv-pub-date and nv-update-date 2026-12-17T14:55:21Z.",
+   "locator": "Last modified, trade and compliance, audit and sharing",
+   "httpDate": "2026-12-17T15:41:04+00:00",
+   "httpLastModified": "2026-12-17T10:09:07+00:00",
+   "spans": [
+    {
+     "unit": "body",
+     "start": 20244,
+     "end": 20579,
+     "sha256": "d814fa1c1ad47a31fb0308efc6c09f511e2711e13f6b2cc47168825a4783e556"
+    },
+    {
+     "unit": "body",
+     "start": 60520,
+     "end": 61208,
+     "sha256": "5933a419156ed291240511f0ad6c6be11ca42fc96b006035f2a5bc39989151f2"
+    },
+    {
+     "unit": "body",
+     "start": 63320,
+     "end": 64718,
+     "sha256": "722bed91742d6139155140d638b2921ec9080a82b2f8fa5843f699c92842f538"
+    }
+   ]
+  },
+  {
+   "key": "ndapdf",
+   "title": "NVIDIA Software License Agreement, publisher-linked PDF",
+   "kind": "pdf",
+   "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/license-agreements/enterprise-software/nvidia-software-license-agreement-2026-12-04-final-1.pdf",
+   "bytes": 345333,
+   "sha256": "2855c6bacb2f89478dc7488dc89dd49f3089b97caa2c4e65929ead9bdf8c0392",
+   "editionEvidence": "Footer v. 2026-12-04. PDF creation and modification 2026-12-17. Internal title refers to 14Oct2025.",
+   "locator": "pp1–2,12–13,18. Scope and §§1.3.3,1.7,16.4,16.7 and footer.",
+   "httpDate": "2026-12-17T15:42:06+00:00",
+   "httpLastModified": "2026-12-17T09:49:00+00:00",
+   "pdfCreationDate": "Thu Dec 17 01:28:24 2026 UTC",
+   "pdfModDate": "Thu Dec 17 01:28:31 2026 UTC",
+   "spans": [
+    {
+     "unit": "1",
+     "start": 0,
+     "end": 2996,
+     "sha256": "dc434304ab8c446c59c6a51394b046594164e4577ef31a05eb33aef0e403b4e8"
+    },
+    {
+     "unit": "2",
+     "start": 0,
+     "end": 3836,
+     "sha256": "bac69f8dc6b0b0212fae2faf96352057e5764bbf069d87d0637c4c0103b8e0eb"
+    },
+    {
+     "unit": "12",
+     "start": 0,
+     "end": 4072,
+     "sha256": "d71f3cee5b516ae06252501e54ae8cf823def55e3e5f5036a532a8fb046a2549"
+    },
+    {
+     "unit": "13",
+     "start": 0,
+     "end": 3692,
+     "sha256": "0b25062811b5351423726d45409ffa1d76f2e29ec3c0a86381932ef85a6f7c72"
+    },
+    {
+     "unit": "18",
+     "start": 0,
+     "end": 319,
+     "sha256": "1c6206b52eae594f271df9d82166488739a958ea4587c68d0d941dd8193023c7"
+    }
+   ]
+  },
+  {
+   "key": "teter",
+   "title": "U.S. House joint committee interview of Timothy Teter",
+   "kind": "pdf",
+   "url": "https://chinaselectcommittee.house.gov/sites/evo-subsites/selectcommitteeontheccp.house.gov/files/evo-media-document/teter-ti_r.pdf",
+   "bytes": 1974101,
+   "sha256": "3e5d80f308033052c78d14124cb55d63c456ae2c3cecda0bb2070b92d8c1e442",
+   "editionEvidence": "2026-12-02 interview. Public release 2026-12-07. Same witness and receipt family as nv-controls.",
+   "locator": "pp16–17,29 lines 8–21,50–51,120 lines 8–25,121 lines 8–25,161 lines 8–25,162 lines 1–10. Read full context.",
+   "httpDate": "2026-12-17T15:33:11+00:00",
+   "httpLastModified": "2026-12-07T20:00:59+00:00",
+   "spans": [
+    {
+     "unit": "1",
+     "start": 0,
+     "end": 507,
+     "sha256": "b2139acf5b64452096cab5590545a35f375999a7c9559a26a1f1954d15580410"
+    },
+    {
+     "unit": "16",
+     "start": 0,
+     "end": 1668,
+     "sha256": "017590f5d9c4d03336724d61e8c04bc343acc2aee888fe645ab2ed8994394c10"
+    },
+    {
+     "unit": "17",
+     "start": 0,
+     "end": 1656,
+     "sha256": "024692397e5c57e0f6d675512408a28d272aac954e00793f07396a5311228087"
+    },
+    {
+     "unit": "29",
+     "start": 0,
+     "end": 1645,
+     "sha256": "855e339ac15eeeda7637ab058a27fd3ec18839226b16812d4776fd536edb5326"
+    },
+    {
+     "unit": "50",
+     "start": 0,
+     "end": 1719,
+     "sha256": "938c2866cd61f44eb98b3850b826c52846d5f2598bdb0628e8ba52b301a27a97"
+    },
+    {
+     "unit": "51",
+     "start": 0,
+     "end": 2103,
+     "sha256": "b43a1beba736d7bcc2cf94aafe9dc2ff3eace9253f57d882f1a0606d6fe1772f"
+    },
+    {
+     "unit": "120",
+     "start": 0,
+     "end": 1769,
+     "sha256": "3b6bed77c6103e675db76cf89748b34eb901b2c77281c8f6c03bc51d4f9ace3f"
+    },
+    {
+     "unit": "121",
+     "start": 0,
+     "end": 1576,
+     "sha256": "851fa63d43d090648f13419eccf4c2a80c22626f47a09776afbbb508c509ee16"
+    },
+    {
+     "unit": "161",
+     "start": 0,
+     "end": 2194,
+     "sha256": "d2e2dc602d5345dfdf57ecda04560602c23f911d33b503158e0067e671009639"
+    },
+    {
+     "unit": "162",
+     "start": 0,
+     "end": 1880,
+     "sha256": "d51f950641b1280ffadd21e4e6127ff9af9b7ab56fd33022d382c644b5694b0f"
+    }
+   ]
+  },
+  {
+   "key": "usecft",
+   "title": "U.S. eCFR title dates",
+   "kind": "json",
+   "url": "https://www.ecfr.gov/api/versioner/v1/titles.json",
+   "bytes": 8033,
+   "sha256": "b4ba3731028798174f50c8eb6ae54c77db869b936f1d68f66e852069ba43e7d0",
+   "editionEvidence": "Title 15 through 2026-12-15, retrieved 2026-12-17.",
+   "locator": "Title 15 entry",
+   "httpDate": "2026-12-17T15:48:07+00:00",
+   "spans": [
+    {
+     "unit": "title-15",
+     "start": 0,
+     "end": 175,
+     "sha256": "18238f61ebdd9360f550c8a483cff2efd5c1eddafe12bc8093597b90c2b6b8ba"
+    }
+   ]
+  },
+  {
+   "key": "usecfr221",
+   "title": "U.S. eCFR, Title 15, Part 748, point-in-time editorial text",
+   "kind": "xml",
+   "url": "https://www.ecfr.gov/api/versioner/v1/full/2022-08-26/title-15.xml?part=748",
+   "bytes": 211477,
+   "sha256": "3f1d0446f24fcbfe4a8114e2246c8eab5a454b4cf45888065f6eb7251461f1b4",
+   "editionEvidence": "2022-08-26",
+   "locator": "Sections 748.5, .9, .10, .11 and Supplements 1 and 3. Byte hashes after HTTP content decoding.",
+   "httpDate": "2026-12-17T15:48:07+00:00",
+   "spans": [
+    {
+     "unit": "748.5",
+     "start": 0,
+     "end": 2006,
+     "sha256": "e9c1ff7092dd0cb2b8082683435f2e96d26aba847f1f819c02244acc68597e19"
+    },
+    {
+     "unit": "748.9",
+     "start": 0,
+     "end": 9276,
+     "sha256": "3c1c604a99b071f73efba16c68a583ec3d3cc5342675d6cc9556685a3f44fb33"
+    },
+    {
+     "unit": "748.10",
+     "start": 0,
+     "end": 4763,
+     "sha256": "d2f74aa4d93cb07903777d10f2bc41a551dcdb9c41dba2ee5cf7ac045c1a106b"
+    },
+    {
+     "unit": "748.11",
+     "start": 0,
+     "end": 5137,
+     "sha256": "d998f0bed850452427987325164ce0683ef8c94b9822f816993628063ad9dffb"
+    },
+    {
+     "unit": "Supplement No. 1 to Part 748",
+     "start": 0,
+     "end": 16478,
+     "sha256": "6182ce224aa2e5833b87702ec081c37d0753da8d8c3ce3c883cd302014a249db"
+    },
+    {
+     "unit": "Supplement No. 3 to Part 748",
+     "start": 0,
+     "end": 7591,
+     "sha256": "f95f0af1f35d33806090aaf2607d324c1d494e6948335b0a0327888a6cd578a2"
+    }
+   ]
+  },
+  {
+   "key": "usecfr23",
+   "title": "U.S. eCFR, Title 15, Part 748, point-in-time editorial text",
+   "kind": "xml",
+   "url": "https://www.ecfr.gov/api/versioner/v1/full/2023-10-23/title-15.xml?part=748",
+   "bytes": 212579,
+   "sha256": "9e92f14ff0f264dbd8086631783e294973c66bdf44351d4d9161cf70ad28814a",
+   "editionEvidence": "2023-10-23",
+   "locator": "Sections 748.5, .9, .10, .11 and Supplements 1 and 3. Byte hashes after HTTP content decoding.",
+   "httpDate": "2026-12-17T15:48:03+00:00",
+   "spans": [
+    {
+     "unit": "748.5",
+     "start": 0,
+     "end": 2006,
+     "sha256": "e9c1ff7092dd0cb2b8082683435f2e96d26aba847f1f819c02244acc68597e19"
+    },
+    {
+     "unit": "748.9",
+     "start": 0,
+     "end": 9276,
+     "sha256": "3c1c604a99b071f73efba16c68a583ec3d3cc5342675d6cc9556685a3f44fb33"
+    },
+    {
+     "unit": "748.10",
+     "start": 0,
+     "end": 4763,
+     "sha256": "d2f74aa4d93cb07903777d10f2bc41a551dcdb9c41dba2ee5cf7ac045c1a106b"
+    },
+    {
+     "unit": "748.11",
+     "start": 0,
+     "end": 5137,
+     "sha256": "d998f0bed850452427987325164ce0683ef8c94b9822f816993628063ad9dffb"
+    },
+    {
+     "unit": "Supplement No. 1 to Part 748",
+     "start": 0,
+     "end": 16478,
+     "sha256": "6182ce224aa2e5833b87702ec081c37d0753da8d8c3ce3c883cd302014a249db"
+    },
+    {
+     "unit": "Supplement No. 3 to Part 748",
+     "start": 0,
+     "end": 7591,
+     "sha256": "f95f0af1f35d33806090aaf2607d324c1d494e6948335b0a0327888a6cd578a2"
+    }
+   ]
+  },
+  {
+   "key": "usecfr249",
+   "title": "U.S. eCFR, Title 15, Part 748, point-in-time editorial text",
+   "kind": "xml",
+   "url": "https://www.ecfr.gov/api/versioner/v1/full/2024-12-31/title-15.xml?part=748",
+   "bytes": 218294,
+   "sha256": "0ca233db869c0cb2fceb121c772a3ab5fc700822961423801e02c380f80d0996",
+   "editionEvidence": "2024-12-31",
+   "locator": "Sections 748.5, .9, .10, .11 and Supplements 1 and 3. Byte hashes after HTTP content decoding.",
+   "httpDate": "2026-12-17T15:48:07+00:00",
+   "spans": [
+    {
+     "unit": "748.5",
+     "start": 0,
+     "end": 2006,
+     "sha256": "e9c1ff7092dd0cb2b8082683435f2e96d26aba847f1f819c02244acc68597e19"
+    },
+    {
+     "unit": "748.9",
+     "start": 0,
+     "end": 9276,
+     "sha256": "3c1c604a99b071f73efba16c68a583ec3d3cc5342675d6cc9556685a3f44fb33"
+    },
+    {
+     "unit": "748.10",
+     "start": 0,
+     "end": 4763,
+     "sha256": "d2f74aa4d93cb07903777d10f2bc41a551dcdb9c41dba2ee5cf7ac045c1a106b"
+    },
+    {
+     "unit": "748.11",
+     "start": 0,
+     "end": 5137,
+     "sha256": "d998f0bed850452427987325164ce0683ef8c94b9822f816993628063ad9dffb"
+    },
+    {
+     "unit": "Supplement No. 1 to Part 748",
+     "start": 0,
+     "end": 16478,
+     "sha256": "6182ce224aa2e5833b87702ec081c37d0753da8d8c3ce3c883cd302014a249db"
+    },
+    {
+     "unit": "Supplement No. 3 to Part 748",
+     "start": 0,
+     "end": 7591,
+     "sha256": "f95f0af1f35d33806090aaf2607d324c1d494e6948335b0a0327888a6cd578a2"
+    }
+   ]
+  },
+  {
+   "key": "usecfr245",
+   "title": "U.S. eCFR, Title 15, Part 748, point-in-time editorial text",
+   "kind": "xml",
+   "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-01-30/title-15.xml?part=748",
+   "bytes": 257725,
+   "sha256": "46793578382263c1dd984f5957ba0f196c0cb51523746241183c6f9ebfb62db8",
+   "editionEvidence": "2025-01-30",
+   "locator": "Sections 748.5, .9, .10, .11 and Supplements 1 and 3. Byte hashes after HTTP content decoding.",
+   "httpDate": "2026-12-17T15:48:12+00:00",
+   "spans": [
+    {
+     "unit": "748.5",
+     "start": 0,
+     "end": 2006,
+     "sha256": "e9c1ff7092dd0cb2b8082683435f2e96d26aba847f1f819c02244acc68597e19"
+    },
+    {
+     "unit": "748.9",
+     "start": 0,
+     "end": 9276,
+     "sha256": "3c1c604a99b071f73efba16c68a583ec3d3cc5342675d6cc9556685a3f44fb33"
+    },
+    {
+     "unit": "748.10",
+     "start": 0,
+     "end": 4763,
+     "sha256": "d2f74aa4d93cb07903777d10f2bc41a551dcdb9c41dba2ee5cf7ac045c1a106b"
+    },
+    {
+     "unit": "748.11",
+     "start": 0,
+     "end": 5137,
+     "sha256": "d998f0bed850452427987325164ce0683ef8c94b9822f816993628063ad9dffb"
+    },
+    {
+     "unit": "Supplement No. 1 to Part 748",
+     "start": 0,
+     "end": 16478,
+     "sha256": "6182ce224aa2e5833b87702ec081c37d0753da8d8c3ce3c883cd302014a249db"
+    },
+    {
+     "unit": "Supplement No. 3 to Part 748",
+     "start": 0,
+     "end": 7591,
+     "sha256": "f95f0af1f35d33806090aaf2607d324c1d494e6948335b0a0327888a6cd578a2"
+    }
+   ]
+  },
+  {
+   "key": "usecfr259",
+   "title": "U.S. eCFR, Title 15, Part 748, point-in-time editorial text",
+   "kind": "xml",
+   "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-04-09/title-15.xml?part=748",
+   "bytes": 257725,
+   "sha256": "19fecaf79ceb01a89d983794579c9646426720a8296294d5bb2c0e68e320212c",
+   "editionEvidence": "2025-04-09",
+   "locator": "Sections 748.5, .9, .10, .11 and Supplements 1 and 3. Byte hashes after HTTP content decoding.",
+   "httpDate": "2026-12-17T15:48:02+00:00",
+   "spans": [
+    {
+     "unit": "748.5",
+     "start": 0,
+     "end": 2006,
+     "sha256": "e9c1ff7092dd0cb2b8082683435f2e96d26aba847f1f819c02244acc68597e19"
+    },
+    {
+     "unit": "748.9",
+     "start": 0,
+     "end": 9276,
+     "sha256": "3c1c604a99b071f73efba16c68a583ec3d3cc5342675d6cc9556685a3f44fb33"
+    },
+    {
+     "unit": "748.10",
+     "start": 0,
+     "end": 4763,
+     "sha256": "d2f74aa4d93cb07903777d10f2bc41a551dcdb9c41dba2ee5cf7ac045c1a106b"
+    },
+    {
+     "unit": "748.11",
+     "start": 0,
+     "end": 5137,
+     "sha256": "d998f0bed850452427987325164ce0683ef8c94b9822f816993628063ad9dffb"
+    },
+    {
+     "unit": "Supplement No. 1 to Part 748",
+     "start": 0,
+     "end": 16478,
+     "sha256": "6182ce224aa2e5833b87702ec081c37d0753da8d8c3ce3c883cd302014a249db"
+    },
+    {
+     "unit": "Supplement No. 3 to Part 748",
+     "start": 0,
+     "end": 7591,
+     "sha256": "f95f0af1f35d33806090aaf2607d324c1d494e6948335b0a0327888a6cd578a2"
+    }
+   ]
+  },
+  {
+   "key": "usecfr261",
+   "title": "U.S. eCFR, Title 15, Part 748, point-in-time editorial text",
+   "kind": "xml",
+   "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-01-16/title-15.xml?part=748",
+   "bytes": 264948,
+   "sha256": "9e2130dbae2d81d522f505946729456d75016012e0ba5b5df908686914d859ae",
+   "editionEvidence": "2026-01-16",
+   "locator": "Sections 748.5, .9, .10, .11 and Supplements 1 and 3. Byte hashes after HTTP content decoding.",
+   "httpDate": "2026-12-17T15:48:12+00:00",
+   "spans": [
+    {
+     "unit": "748.5",
+     "start": 0,
+     "end": 2006,
+     "sha256": "e9c1ff7092dd0cb2b8082683435f2e96d26aba847f1f819c02244acc68597e19"
+    },
+    {
+     "unit": "748.9",
+     "start": 0,
+     "end": 9276,
+     "sha256": "3c1c604a99b071f73efba16c68a583ec3d3cc5342675d6cc9556685a3f44fb33"
+    },
+    {
+     "unit": "748.10",
+     "start": 0,
+     "end": 4763,
+     "sha256": "d2f74aa4d93cb07903777d10f2bc41a551dcdb9c41dba2ee5cf7ac045c1a106b"
+    },
+    {
+     "unit": "748.11",
+     "start": 0,
+     "end": 5137,
+     "sha256": "d998f0bed850452427987325164ce0683ef8c94b9822f816993628063ad9dffb"
+    },
+    {
+     "unit": "Supplement No. 1 to Part 748",
+     "start": 0,
+     "end": 16478,
+     "sha256": "6182ce224aa2e5833b87702ec081c37d0753da8d8c3ce3c883cd302014a249db"
+    },
+    {
+     "unit": "Supplement No. 3 to Part 748",
+     "start": 0,
+     "end": 7591,
+     "sha256": "f95f0af1f35d33806090aaf2607d324c1d494e6948335b0a0327888a6cd578a2"
+    }
+   ]
+  },
+  {
+   "key": "usecfr26",
+   "title": "U.S. eCFR, Title 15, Part 748, point-in-time editorial text",
+   "kind": "xml",
+   "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-15.xml?part=748",
+   "bytes": 237203,
+   "sha256": "1c9b54eb7150f287afd3cb04f974b91fed86796d6b0916c8e4098d7cfafcc614",
+   "editionEvidence": "2026-12-15",
+   "locator": "Sections 748.5, .9, .10, .11 and Supplements 1 and 3. Byte hashes after HTTP content decoding.",
+   "httpDate": "2026-12-17T15:48:02+00:00",
+   "spans": [
+    {
+     "unit": "748.5",
+     "start": 0,
+     "end": 2006,
+     "sha256": "e9c1ff7092dd0cb2b8082683435f2e96d26aba847f1f819c02244acc68597e19"
+    },
+    {
+     "unit": "748.9",
+     "start": 0,
+     "end": 9276,
+     "sha256": "3c1c604a99b071f73efba16c68a583ec3d3cc5342675d6cc9556685a3f44fb33"
+    },
+    {
+     "unit": "748.10",
+     "start": 0,
+     "end": 4763,
+     "sha256": "d2f74aa4d93cb07903777d10f2bc41a551dcdb9c41dba2ee5cf7ac045c1a106b"
+    },
+    {
+     "unit": "748.11",
+     "start": 0,
+     "end": 5137,
+     "sha256": "d998f0bed850452427987325164ce0683ef8c94b9822f816993628063ad9dffb"
+    },
+    {
+     "unit": "Supplement No. 1 to Part 748",
+     "start": 0,
+     "end": 16478,
+     "sha256": "6182ce224aa2e5833b87702ec081c37d0753da8d8c3ce3c883cd302014a249db"
+    },
+    {
+     "unit": "Supplement No. 3 to Part 748",
+     "start": 0,
+     "end": 7591,
+     "sha256": "f95f0af1f35d33806090aaf2607d324c1d494e6948335b0a0327888a6cd578a2"
+    }
+   ]
+  }
+ ]
+}

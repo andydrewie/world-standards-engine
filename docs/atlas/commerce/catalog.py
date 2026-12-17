@@ -242,6 +242,28 @@ PLATES = (
         "只有叢集 A 取得書面驗收，故僅按 A 的採購價計算 90%。\n\n"
         "按此算法，最高金額仍比一般申請下限少 10 萬美元。更改金額須另備佐證並如期重新申請。若剩餘承諾額正好為 90 萬美元，"
         "申請全額即可符合這項例外。若剩餘 900,000.01 美元，少申請一美分就無法適用。圖中距離未按比例繪製。僅憑這些條款無法確認實際可貸額或動支權限。")),
+    Plate("wiretime", "experimental", ("research/commerce/wire-test/README.md",
+                                      "research/commerce/wire-test/notice.md",
+                                      "research/commerce/wire-test/passages.json",
+                                      "research/commerce/wire-test/lag.json",
+                                      "wse/commerce/lender.py", "wse/commerce/lender_examples.py"), (
+        "Read the first dial at 12:01 and the second one in hindsight. Both show one hour. "
+        "The 13:10 report concerns the lender’s noon wire. Receipt by the Administrative Agent and credit "
+        "to the borrower need separate evidence. The insurance objection triggers internal review. "
+        "Verify the funding conditions, the authority to act and effective delivery of any written notice "
+        "under the applicable terms. The lender, times and records are fictional. The clauses come from "
+        "the same March 2026 CoreWeave agreement as plates 17 and 19 (DN-CW40).\n\n"
+        "In a separate timing test, assume the wire is the first irreversible step. Among six precisely "
+        "timed alerts, two reach the reviewer a minute before the wire. With zero whole minutes from review "
+        "to effective receipt at the agent, both could arrive early. With one minute, both tie the wire "
+        "and neither is strictly early. The exercise establishes no legal cutoff, successful intervention or savings.",
+        "第一個錶盤顯示 12:01 當時的判斷，第二個錶盤是事後回看。兩者一圈都是 60 分鐘。13:10 的報告只涉及"
+        "貸款人中午匯出的款項。行政代理行收款、借款人入帳仍須分別查證。保險反證觸發內部覆核，"
+        "須核實撥款條件、行動權限，以及書面異議是否依適用條款有效送達。本例的貸款人、時點和文件均屬虛構。"
+        "條款與第 17、19 圖同樣出自 CoreWeave 於 2026 年 3 月簽訂的協議（DN-CW40）。\n\n"
+        "另設時間測試，假定匯款是第一個不可逆步驟。六筆有確切時間的警示中，兩筆在匯款前一分鐘送達覆核人員。"
+        "若覆核、授權及有效送達代理行共耗時零個整分鐘，兩筆都可能提早送達。若耗時一分鐘，兩筆都只趕上匯款的"
+        "同一分鐘，沒有一筆早於匯款。測試無法證實法律上的截止時點、成功攔阻或節省金額。")),
 )
 
 

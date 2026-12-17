@@ -23,7 +23,9 @@ The transaction cases are fictional. Some reuse a lot or invoice to compare sepa
 
 **Named roles and filing dates** · [Who does what around NVIDIA?](#ecosystem) · [When did EDGAR show both?](#edgar) · [Did lower goals raise payouts?](#proxy)
 
-**Limits, loan records and value** · [Can one balance cover both?](#balance) · [Which record needs follow-up?](#postdraw) · [Is a second check worth it?](#overlap) · [Can any loan amount fit?](#minimum)
+**Limits, loan records and value** · [Can one balance cover both?](#balance) · [Which record needs follow-up?](#postdraw) · [Is a second check worth it?](#overlap)
+
+**Borrowing and wire timing** · [Can any loan amount fit?](#minimum) · [Could the lender stop the wire?](#wiretime)
 
 <a name="roles"></a>
 
@@ -383,3 +385,24 @@ The highest amount under that calculation falls $100,000 short of the ordinary r
 **Basis** · [Request minimum](../../../research/commerce/record/minimum.md) · [Filed source ledger](../../../research/commerce/nv-downstream/sources.json) · [Combined check](../../../wse/commerce/borrowing.py) · [Commitment examples](../../../wse/commerce/borrowing_examples.py) · [Document check](../../../wse/commerce/draw.py)
 
 **SEC records** · [Exhibit 10.1 §§1.01, 2.03(b) and 4.02(j)](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000129/ex1011.htm)
+
+<a name="wiretime"></a>
+
+## 20 · Could the lender stop the wire?
+
+**Experimental** · On 4 June 2026 in New York, the reviewer receives an insurance objection at 12:01. The lender has 59 minutes until the conditional 13:00 wire deadline. The reviewer cannot tell whether funds have been sent. At 13:10 a report reveals a 12:00 wire, assumed irreversible. The objection came one minute too late. Escalate the unresolved coverage issue. Effective notice to the agent and any right to suspend are unverified.
+
+<picture>
+  <source media="(max-width: 760px)" srcset="wiretime-en-small.svg">
+  <img width="100%" src="wiretime-en.svg" alt="On 4 June 2026 in New York, the reviewer receives an insurance objection at 12:01. The lender has 59 minutes until the conditional 13:00 wire deadline. The reviewer cannot tell whether funds have been sent. At 13:10 a report reveals a 12:00 wire, assumed irreversible. The objection came one minute too late. Escalate the unresolved coverage issue. Effective notice to the agent and any right to suspend are unverified.">
+</picture>
+
+Read the first dial at 12:01 and the second one in hindsight. Both show one hour. The 13:10 report concerns the lender’s noon wire. Receipt by the Administrative Agent and credit to the borrower need separate evidence. The insurance objection triggers internal review. Verify the funding conditions, the authority to act and effective delivery of any written notice under the applicable terms. The lender, times and records are fictional. The clauses come from the same March 2026 CoreWeave agreement as plates 17 and 19 (DN-CW40).
+
+In a separate timing test, assume the wire is the first irreversible step. Among six precisely timed alerts, two reach the reviewer a minute before the wire. With zero whole minutes from review to effective receipt at the agent, both could arrive early. With one minute, both tie the wire and neither is strictly early. The exercise establishes no legal cutoff, successful intervention or savings.
+
+[Mermaid](wiretime-en.mmd) · [Mobile SVG](wiretime-en-small.svg) · [Wide SVG](wiretime-en.svg)
+
+**Basis** · [Minute-by-minute study](../../../research/commerce/wire-test/README.md) · [Notice and authority](../../../research/commerce/wire-test/notice.md) · [Clause references](../../../research/commerce/wire-test/passages.json) · [Delay test](../../../research/commerce/wire-test/lag.json) · [Lender review](../../../wse/commerce/lender.py) · [Timing examples](../../../wse/commerce/lender_examples.py)
+
+**SEC records** · [Exhibit 10.1 §§2.04, 4.02, 8.04 and 9.01](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000129/ex1011.htm)

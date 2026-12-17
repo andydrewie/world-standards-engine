@@ -327,5 +327,25 @@
       "title": "有符合兩項條件的金額嗎？",
       "summary": "這筆虛構的 GPU 貸款只有 100 萬美元的叢集取得書面驗收。假設沒有其他費用，按 90% 計，動支上限為 90 萬美元。一般申請下限是 100 萬美元。剩餘承諾額為 200 萬美元，代理行未同意本次 90 萬美元的申請。上下限相差 10 萬美元，沒有金額能同時符合兩者。這兩項檢查無法確認實際可貸額。"
     }
+  },
+  {
+    "id": "wiretime",
+    "status": "experimental",
+    "basis": [
+      "research/commerce/wire-test/README.md",
+      "research/commerce/wire-test/notice.md",
+      "research/commerce/wire-test/passages.json",
+      "research/commerce/wire-test/lag.json",
+      "wse/commerce/lender.py",
+      "wse/commerce/lender_examples.py"
+    ],
+    "en": {
+      "title": "Could the lender stop the wire?",
+      "summary": "On 4 June 2026 in New York, the reviewer receives an insurance objection at 12:01. The lender has 59 minutes until the conditional 13:00 wire deadline. The reviewer cannot tell whether funds have been sent. At 13:10 a report reveals a 12:00 wire, assumed irreversible. The objection came one minute too late. Escalate the unresolved coverage issue. Effective notice to the agent and any right to suspend are unverified."
+    },
+    "zh": {
+      "title": "貸款人來得及攔下匯款嗎？",
+      "summary": "2026 年 6 月 4 日紐約時間 12:01，覆核人員收到保險反證，離附帶條件的 13:00 匯款期限還有 59 分鐘，當時匯款狀態不明。13:10 收到報告才知貸款人已於 12:00 匯款，假設款項無法撤回，則反證晚了 1 分鐘。保險仍有疑義，應立即提報。尚無證據顯示異議已有效送達代理行或貸款人有權暫停撥款。"
+    }
   }
 ]

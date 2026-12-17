@@ -13,7 +13,7 @@ from wse.commerce.wire import need, canonical
 HERE = Path(__file__).resolve().parent
 ATLAS = HERE.parents[1] / "docs/atlas"
 PLATES = ("architecture","roles","flows","counterparty","regulation","evidence","carbon",
-          "disclosure","exposure","reconsider","h20","edgar","proxy","compute","receipt","balance","postdraw","overlap","minimum","ecosystem","philosophy","memory")
+          "disclosure","exposure","reconsider","h20","edgar","proxy","compute","receipt","balance","postdraw","overlap","minimum","wiretime","ecosystem","philosophy","memory")
 PRIOR = {"architecture","philosophy","memory"}
 
 

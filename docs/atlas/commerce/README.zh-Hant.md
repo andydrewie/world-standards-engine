@@ -23,7 +23,9 @@
 
 **公司角色與申報日期** · [NVIDIA 生態系中誰負責什麼？](#ecosystem) · [EDGAR 上何時能對照兩份資料？](#edgar) · [調降目標後，獎酬增加了嗎？](#proxy)
 
-**額度、貸款文件與效益** · [剩餘額度夠兩筆申請嗎？](#balance) · [該追查哪份文件？](#postdraw) · [多查一次值得嗎？](#overlap) · [有符合兩項條件的金額嗎？](#minimum)
+**額度、貸款文件與效益** · [剩餘額度夠兩筆申請嗎？](#balance) · [該追查哪份文件？](#postdraw) · [多查一次值得嗎？](#overlap)
+
+**動支與匯款時序** · [有符合兩項條件的金額嗎？](#minimum) · [貸款人來得及攔下匯款嗎？](#wiretime)
 
 <a name="roles"></a>
 
@@ -383,3 +385,24 @@ EDGAR 記載的兩封信函申報及受理日期都在 7 月。這兩封信與 9
 **依據** · [申請下限](../../../research/commerce/record/minimum.md) · [申報來源紀錄](../../../research/commerce/nv-downstream/sources.json) · [合併查核](../../../wse/commerce/borrowing.py) · [承諾額案例](../../../wse/commerce/borrowing_examples.py) · [文件查核](../../../wse/commerce/draw.py)
 
 **美國證交會原始資料** · [附件 10.1 第 1.01、2.03(b) 及 4.02(j) 條](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000129/ex1011.htm)
+
+<a name="wiretime"></a>
+
+## 20 · 貸款人來得及攔下匯款嗎？
+
+**實驗模型** · 2026 年 6 月 4 日紐約時間 12:01，覆核人員收到保險反證，離附帶條件的 13:00 匯款期限還有 59 分鐘，當時匯款狀態不明。13:10 收到報告才知貸款人已於 12:00 匯款，假設款項無法撤回，則反證晚了 1 分鐘。保險仍有疑義，應立即提報。尚無證據顯示異議已有效送達代理行或貸款人有權暫停撥款。
+
+<picture>
+  <source media="(max-width: 760px)" srcset="wiretime-zh-small.svg">
+  <img width="100%" src="wiretime-zh.svg" alt="2026 年 6 月 4 日紐約時間 12:01，覆核人員收到保險反證，離附帶條件的 13:00 匯款期限還有 59 分鐘，當時匯款狀態不明。13:10 收到報告才知貸款人已於 12:00 匯款，假設款項無法撤回，則反證晚了 1 分鐘。保險仍有疑義，應立即提報。尚無證據顯示異議已有效送達代理行或貸款人有權暫停撥款。">
+</picture>
+
+第一個錶盤顯示 12:01 當時的判斷，第二個錶盤是事後回看。兩者一圈都是 60 分鐘。13:10 的報告只涉及貸款人中午匯出的款項。行政代理行收款、借款人入帳仍須分別查證。保險反證觸發內部覆核，須核實撥款條件、行動權限，以及書面異議是否依適用條款有效送達。本例的貸款人、時點和文件均屬虛構。條款與第 17、19 圖同樣出自 CoreWeave 於 2026 年 3 月簽訂的協議（DN-CW40）。
+
+另設時間測試，假定匯款是第一個不可逆步驟。六筆有確切時間的警示中，兩筆在匯款前一分鐘送達覆核人員。若覆核、授權及有效送達代理行共耗時零個整分鐘，兩筆都可能提早送達。若耗時一分鐘，兩筆都只趕上匯款的同一分鐘，沒有一筆早於匯款。測試無法證實法律上的截止時點、成功攔阻或節省金額。
+
+[Mermaid](wiretime-zh.mmd) · [手機版 SVG](wiretime-zh-small.svg) · [寬版 SVG](wiretime-zh.svg)
+
+**依據** · [逐分鐘檢驗](../../../research/commerce/wire-test/zh-Hant.md) · [通知與權限](../../../research/commerce/wire-test/notice.md) · [條文位置](../../../research/commerce/wire-test/passages.json) · [延遲測試](../../../research/commerce/wire-test/lag.json) · [貸款人覆核](../../../wse/commerce/lender.py) · [時序案例](../../../wse/commerce/lender_examples.py)
+
+**美國證交會原始資料** · [附件 10.1 第 2.04、4.02、8.04 及 9.01 條](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000129/ex1011.htm)

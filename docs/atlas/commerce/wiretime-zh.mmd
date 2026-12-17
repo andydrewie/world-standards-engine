@@ -1,0 +1,29 @@
+flowchart TB
+    accTitle: 貸款人來得及攔下匯款嗎？
+    %% title: 貸款人來得及<br/>攔下匯款嗎？
+    accDescr: 2026 年 6 月 4 日紐約時間 12:01，覆核人員收到保險反證，離附帶條件的 13:00 匯款期限還有 59 分鐘，當時匯款狀態不明。13:10 收到報告才知貸款人已於 12:00 匯款，假設款項無法撤回，則反證晚了 1 分鐘。保險仍有疑義，應立即提報。尚無證據顯示異議已有效送達代理行或貸款人有權暫停撥款。
+    %% topic: 紐約 · 2026 年 6 月 4 日
+    when["紐約 · 2026 年 6 月 4 日"]
+    desk["12:01<br/>覆核人員收到<br/>保險反證"]
+    unknown["當時匯款狀態不明"]
+    due["13:00 · §2.04<br/>應匯給代理行<br/>前提是撥款條件<br/>已符合或獲豁免。"]
+    left["還有<br/>59<br/>分鐘"]
+    report["13:10<br/>覆核人員收到<br/>匯款報告"]
+    sent["貸款人已於 12:00 匯款"]
+    late["晚了<br/>1<br/>分鐘"]
+    finality["12:01 收到反證<br/>當時已經匯款。<br/>本例假設款項<br/>匯出後無法撤回。"]
+    action["保險仍有疑義，立即提報。<br/>尚未證實異議已送達代理行，<br/>也未證實貸款人有權暫停撥款。"]
+    when --- desk & report
+    desk --> unknown
+    report --> sent
+    unknown --- due
+    sent --- finality
+    due --> left
+    finality --> late
+    left & late --> action
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class action ink
+    classDef then fill:#dcebed,color:#205477,stroke:#205477
+    class unknown,left then
+    classDef later fill:#ffead4,color:#792e11,stroke:#923f1c
+    class sent,late later

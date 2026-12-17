@@ -3,6 +3,10 @@ ORIGIN = "https://www.sec.gov/Archives/edgar/"
 ISSUER = ORIGIN + "data/1045810/"
 AGREEMENT = ORIGIN + "data/1769628/000176962826000129/ex1011.htm"
 RECORDS = {
+    "wiretime": (
+        ("DN-CW40", AGREEMENT, "Exhibit 10.1 §§2.04, 4.02, 8.04 and 9.01",
+         "附件 10.1 第 2.04、4.02、8.04 及 9.01 條"),
+    ),
     "postdraw": (
         ("DN-CW40", AGREEMENT, "Exhibit 10.1 §§1.01, 1.05, 2.03(b), 5.22 and 5.29",
          "附件 10.1 第 1.01、1.05、2.03(b)、5.22 及 5.29 條"),

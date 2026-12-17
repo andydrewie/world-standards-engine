@@ -156,6 +156,11 @@ The [narrow screen](draw-test/README.md) reproduced all 99 valid decisions on it
 
 **Fifty-nine minutes left and already too late.** In the [timed exercise](wire-test/README.md), the desk learns of an insurance objection at 12:01. The lender-to-agent wire is due by 1 p.m. At 1:10 a permitted report shows it went at noon. The desk should escalate the objection without presuming either an opportunity to stop the wire or receipt of funds by the borrower. This is a fictional clock under the filed form, unrelated to evidence of an actual disbursement.
 
+<picture>
+  <source media="(max-width:760px)" srcset="../../docs/atlas/commerce/wiretime-en-small.svg">
+  <img width="100%" src="../../docs/atlas/commerce/wiretime-en.svg" alt="An objection at 12:01 precedes the deadline but follows the assumed wire. The reviewer learns the wire time at 13:10.">
+</picture>
+
 The [timed register](wire-test/notice.md) and WSE agreed on 97 of 97 readings, including eight requests for evidence and 44 referrals. Of ten matched last-minute histories, only two objections had a verified time strictly before the assumed wire. Assuming day-level evidence was available at the start of the day added six holds. A further minute to achieve effective receipt would leave **zero** of the six precisely timed objections strictly ahead of the wire. Two other records lack a time and two are private. Neither the model nor a generic notice can establish which objections are legally effective or whether a lender may delay performance.
 
 ### What the public record cannot connect

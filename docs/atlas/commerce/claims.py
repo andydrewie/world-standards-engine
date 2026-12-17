@@ -2,6 +2,7 @@
 from copy import deepcopy
 from datetime import date
 from decimal import Decimal
+from math import atan2, tau
 import json
 import unittest
 from xml.etree import ElementTree as ET
@@ -9,6 +10,7 @@ from xml.etree import ElementTree as ET
 from wse import freight
 from wse.commerce import allocations, balance, borrowing, borrowing_examples, draw, draw_examples
 from wse.commerce import economics, evidence, examples, obligations, operations, option, privacy, regulation, scenarios
+from wse.commerce import lender, lender_examples
 
 from .catalog import CODES, Graph, HERE, PLATES, ROOT
 from .sec import RECORDS
@@ -521,6 +523,89 @@ class CommercePlates(unittest.TestCase):
             self.assertEqual((g.nodes["ceiling"][-1], g.nodes["minimum"][-1]), ("$900,000", "$1,000,000"))
         self.visit("minimum", "90%", "§1.01", "§4.02(j)", "§2.03(b)", "$600,000", "$1,000,000",
                    "$2,000,000", "$900,000", "$100,000")
+
+    def test_wiretime(self):
+        source = next(x for x in record("nv-downstream/sources.json")["sourceRecords"] if x["id"] == "DN-CW40")
+        passages = record("wire-test/passages.json")
+        self.assertEqual((passages["id"], passages["url"]), RECORDS["wiretime"][0][:2])
+        self.assertEqual((passages["url"], passages["rawSHA256"], passages["normalizedSHA256"]),
+                         (source["url"], source["sha256"], source["normalizedSha256"]))
+        self.assertEqual((lender.POLICY["url"], lender.POLICY["publicFrom"]), (source["url"], passages["filed"]))
+        self.assertLessEqual({"2.04", "4.02 opening", "4.02(s)-(w), end paragraphs", "8.04 reliance by Agents", "9.01"},
+                             {p["locator"] for p in passages["anchors"]})
+
+        def minute(hhmm):
+            h, m = map(int, hhmm.split(":"))
+            return 60*h + m
+
+        # Compare a noon wire, one at the deadline and no report. Only the report can distinguish them.
+        for at in ("12:00", "12:01", "13:00", "13:09", "13:10"):
+            file = lender_examples.example("minute-after", at)
+            desk = lender.review(file)
+            later = lender.review(file | {"settlement": file["settlement"] | {"wire": "13:00"}})
+            silent = lender.review(file | {"settlement": None})
+            self.assertEqual((desk["date"], desk["timeZone"], desk["toAgentBy"]),
+                             ("2026-06-04", "America/New_York", "13:00"))
+            self.assertEqual(desk["minutesToDeadline"], minute("13:00") - minute(at))
+            self.assertEqual(desk["blocking"], ["insurance-conflict"] if at >= "12:01" else [])
+            self.assertEqual(desk["handoff"], "hold-proposal" if at >= "12:01" else "human-review")
+            self.assertFalse(any(desk["permissions"].values()))
+            self.assertEqual(desk["borrowerCredit"], "unverified")
+            if at < "13:10":
+                self.assertEqual(desk, later)
+                self.assertEqual(desk, silent)
+                self.assertEqual((desk["settlementKnown"], desk["settlement"], desk["wireTiming"]),
+                                 (False, None, "unverified"))
+            else:
+                self.assertEqual(desk["settlement"], {"wire": "12:00", "reported": "13:10", "access": "review"})
+                self.assertEqual((desk["settlementKnown"], desk["wireTiming"]), (True, "by-deadline"))
+                self.assertEqual(later["settlement"]["wire"], "13:00")
+                self.assertIsNone(silent["settlement"])
+        objection = next(r["minute"] for r in desk["receipts"] if r["id"] == "OBJECTION")
+        sent = minute(desk["settlement"]["wire"])
+        left, late = minute(desk["toAgentBy"]) - minute(objection), minute(objection) - sent
+        self.assertEqual((objection, left, late), ("12:01", 59, 1))
+        before = lender.review(lender_examples.example("minute-before", "11:59"))
+        self.assertEqual((before["blocking"], before["settlement"]), (["insurance-conflict"], None))
+        self.assertEqual(lender.review(lender_examples.example("minute-after", "11:59"))["blocking"], [])
+
+        # Separate stress test on the six exact alerts. The two early alerts become ties at one minute.
+        early = set()
+        for lag in (0, 1):
+            row = next(r for r in record("wire-test/lag.json")
+                       if r["earlierGateByMinutes"] == 0 and r["assumedLagMinutes"] == lag)
+            outcomes = dict(row["byHistory"])
+            exact = {k: v for k, v in outcomes.items() if v in ("earlier", "same-minute", "later")}
+            self.assertEqual(len(exact), 6)
+            strict = sum(w + delta + lag < w for w in (sent, sent+60) for delta in (-1, 0, 1))
+            self.assertEqual(row["strictExact"], strict)
+            if lag == 0:
+                early = {k for k, v in exact.items() if v == "earlier"}
+                self.assertEqual(len(early), 2)
+            else:
+                self.assertEqual({k for k, v in exact.items() if v == "same-minute"}, early)
+                self.assertNotIn("earlier", exact.values())
+
+        for g in atlas_graphs("wiretime"):
+            self.assertEqual([g.nodes[k][0] for k in ("desk", "report", "due")],
+                             ["12:01", "13:10", "13:00 · §2.04"])
+            self.assertIn("12:00", g.nodes["sent"][0])
+            self.assertEqual([g.nodes[k][-2] for k in ("left", "late")], [str(left), str(late)])
+            for svg in self.rendered(g):
+                for key, start, span in [("left", late, left), ("late", 0, late)]:
+                    group = svg.find(f".//{{*}}g[@id='{key}-interval']")
+                    face = group.find("./{*}circle")
+                    cx, cy = (float(face.get(k)) for k in ("cx", "cy"))
+                    band, major, minor = [p.get("d") for p in group.findall("./{*}path")]
+                    self.assertEqual((major.count("M"), minor.count("M")), (12, 48))
+                    origin, arc = band[1:].split("A", 1)
+                    outer = arc.split("L", 1)[0].split()
+                    self.assertEqual(outer[3:5], [str(int(span > 30)), "1"])
+                    for coordinates, expected in [(origin.split(), start), (outer[-2:], start + span)]:
+                        x, y = map(float, coordinates)
+                        angle = atan2(x - cx, cy - y)
+                        self.assertAlmostEqual(angle * 60 / tau, expected % 60, places=3)
+        self.visit("wiretime", 2026, "12:00", "12:01", "13:00", "13:10", "§2.04", left)
 
 
 if __name__ == "__main__":

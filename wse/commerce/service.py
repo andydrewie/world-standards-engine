@@ -99,6 +99,11 @@ def _present(row, m, scope, action, participants):
     if row["known"] <= row["through"]:
         return "premature-opinion"
     if (row["role"]=="operator") != (row["issuer"] == m["operator"]):
+        # A known operator cannot convert its own adverse filing into a
+        # non-event by selecting "reviewer". Preserve an in-scope stop,
+        # identify the role discrepancy, never grant independent credit.
+        if row["issuer"]==m["operator"] and row["finding"]=="exception" and row["topic"] in TOPICS:
+            return "exception"
         return "unconfirmed-issuer"
     if row["topic"] == "device":
         return "context-only"
@@ -177,6 +182,12 @@ def review(packet):
                 continue
             visible.append(dict(row,admission=_present(row,m,target,base["actionDate"],participants)))
     topics = {k:_topic(k, days, visible) for k in TOPICS}
+    authority = [r["id"] for r in visible if r["admission"]=="exception"
+                 and r["issuer"]==m["operator"] and r["role"]=="reviewer"]
+    lapsed = [r["id"] for r in visible if r["known"]>r["expires"]]
+    for key,topic in topics.items():
+        if any(r["id"] in authority and r["topic"]==key for r in visible):
+            topic["nextRequests"].insert(0,"Confirm the operator's role and the adverse statement before proceeding.")
     checks = [dict(state={"hold-proposal":"block", "seek-evidence":"open",
                           "reassess":"open", "human-review":"supported"}[prior["handoff"]]),
               *topics.values()]
@@ -185,10 +196,11 @@ def review(packet):
          "unexpected operating permissions")
     order = base["proposal"]
     result = dict(
-        version="service-review/1.1",policy="prior-pool/1.1",asOf=base["asOf"],
+        version="service-review/1.2",policy="prior-pool/1.2",asOf=base["asOf"],
         actionDate=base["actionDate"],order=order["order"],revision=order["revision"],
         currency=order["currency"],orderFaceMinor=order["amountMinor"],lossEstimateMinor=None,
         prior=prior,mandate=m,aligned=not gaps,alignmentIssues=gaps,topics=topics,records=visible,
+        operatorRoleDisputes=authority,knownAfterExpiry=lapsed,
         blocking=[k for k,t in topics.items() if t["state"] in ("block","conflict")],
         open=[k for k,t in topics.items() if t["state"]=="open"],
         handoff=outcome,permissions=permissions,

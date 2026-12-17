@@ -243,7 +243,7 @@ def brief(op, value, language="en"):
             yield line(tr("Check scope","核對範圍"),ids(result["alignmentIssues"]))
         short={"launches":"新啟動","attachments":"既有執行個體轉入","opening":"期初狀態",
                "closing":"期末狀態","other":"其他分配途徑"}
-        why={"current":"有效","unknown":"待查","exception":"有反面證據","expired":"已過期",
+        why={"mandate-mismatch":"不適用於此提案","current":"有效","unknown":"待查","exception":"有反面證據","expired":"已過期",
              "check-interest":"利益關係待查","different-scope":"範圍不符","unconfirmed-issuer":"出具者待查",
              "outside-period":"期間不符","premature-opinion":"觀察期未結束","inconclusive":"佐證不足"}
         for row in x["observations"]:
@@ -255,6 +255,10 @@ def brief(op, value, language="en"):
                 yield tr("Resolve the inconsistent closing statement.","先釐清期末紀錄的矛盾。")
             if row["missing"]:
                 yield line(tr("Ask about","須補查"),ids([tr(k,short[k]) for k in row["missing"]]))
+        if result["operatorRoleDisputes"]:
+            yield line(tr("Confirm issuer role","核對出具者身分"),ids(result["operatorRoleDisputes"]))
+        if result["knownAfterExpiry"]:
+            yield line(tr("Learned after expiry","逾期才得知"),ids(result["knownAfterExpiry"]))
         for item in result["topics"].values():
             yield line(local(item),tr(item["state"],{"open":"待查","conflict":"有衝突","block":"須暫停",
                                                    "supported":"有佐證"}[item["state"]]))
@@ -268,6 +272,10 @@ def brief(op, value, language="en"):
         yield line(tr("Earlier pool","先前容量"),m["pool"]+" · "+m["start"]+" / "+m["end"])
         if not x["aligned"]:
             yield line(tr("Check scope","核對範圍"),ids(x["alignmentIssues"]))
+        if x["operatorRoleDisputes"]:
+            yield line(tr("Confirm issuer role","核對出具者身分"),ids(x["operatorRoleDisputes"]))
+        if x["knownAfterExpiry"]:
+            yield line(tr("Learned after expiry","逾期才得知"),ids(x["knownAfterExpiry"]))
         for row in x["topics"].values():
             tag={"open":"待查","conflict":"有衝突","block":"須暫停","supported":"有佐證"}[row["state"]]
             yield line(local(row),tr(row["state"],tag))

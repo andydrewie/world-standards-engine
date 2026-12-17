@@ -12,7 +12,7 @@ from pathlib import Path
 from . import service, wire
 
 FILE = "continuation-file/1"
-DECISION = "continuation-review/1"
+DECISION = "continuation-review/1.1"
 LOCK = "076b543cbb4a4dbf39081aaea0e984bac6f107b76cc39845c67fb48a8f8f2e7a"
 DEFINITION = ("id","binding","role","issuer","roots","from","through","known","expires","access")
 CHANNELS = ("opening","launches","attachments","other")
@@ -49,6 +49,8 @@ def _explain(row, reduced):
     missing = [k for k in CHANNELS if row[k]=="unknown"] if answer=="unknown" else []
     inconsistent = row["closing"]=="present" and all(row[k]=="absent" for k in CHANNELS)
     return dict(id=row["id"],finding=answer,admission=reduced["admission"],
+                role=row["role"],issuer=row["issuer"],known=row["known"],
+                **{"from":row["from"],"through":row["through"]},
                 launchAccess=row["launchAccess"],signals={k:row[k] for k in PROVISION},
                 outsideReported=positive,missing=missing,inconsistent=inconsistent)
 
@@ -69,6 +71,12 @@ def review(packet):
     decision = service.review(inputs)
     visible = [_explain(observations[row["id"]],row) for row in decision["records"]
                if row["id"] in observations]
+    if not decision["aligned"]:
+        # The custodian still needs to reconcile a visible mismatch. The
+        # nested service view gets no records, evidence weight or exception.
+        visible = [_explain(observations[r["id"]],dict(r,admission="mandate-mismatch"))
+                   for r in sorted(derived,key=lambda r:r["id"])
+                   if r["access"]=="review" and r["known"]<=decision["asOf"]]
     # No count, digest, alert or request comes from withheld or future rows.
     result = dict(
         version=DECISION,

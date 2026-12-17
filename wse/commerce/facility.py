@@ -10,7 +10,7 @@ from datetime import date
 from pathlib import Path
 from hashlib import sha256
 
-from . import economics, engine, kernel, schema
+from . import economics, engine, kernel, operations, schema
 from .profile import LIMITS
 from .wire import MAX_BYTES, canonical, clean, day, exact, integer, need, sha, token
 
@@ -83,39 +83,57 @@ CEILINGS = ("mandate","reviewer","security","unpaid")
 
 
 
-def _visible(packet):
-    """The cross-facility review binds the usable as-of file, not later records."""
-    v=deepcopy(packet)
-    when=v["asOf"]
-    for parent,key in ((v["terms"],"claims"),(v["terms"],"directives"),
-                       (v["finance"],"ladder"),(v,"evidence"),(v.get("custody"),"events")):
-        if parent is not None:
-            parent[key]=[r for r in parent[key] if r["recordedOn"]<=when]
-            for row in parent[key]:
-                if row.get("withdrawnOn") and row["withdrawnOn"]>when:
-                    row["withdrawnOn"]=None
-    if v.get("operations"):
-        rows=v["operations"]["records"]
-        v["operations"]["records"]=[r for r in rows if r["known"]<=when and r["access"]=="buyer-internal"]
+def _visible(packet, *, dates=None):
+    """Project the authorized file. Optionally retain its admission and withdrawal dates."""
+    v = deepcopy(packet)
+    cutoff = v["asOf"]
+
+    def remember(row, known, withdrawal):
+        if dates is not None:
+            dates.append(row[known])
+            if row.get(withdrawal):
+                dates.append(row[withdrawal])
+
+    def admitted(row):
+        if row["recordedOn"] > cutoff:
+            return False
+        if row.get("withdrawnOn") and row["withdrawnOn"] > cutoff:
+            row["withdrawnOn"] = None
+        remember(row, "recordedOn", "withdrawnOn")
+        return True
+
+    for parent, key in ((v["terms"], "claims"), (v["terms"], "directives"), (v["finance"], "ladder")):
+        parent[key] = [r for r in parent[key] if admitted(r)]
+    # Each desk still receives the original packet. A restricted amendment or
+    # custody event can open its coverage check without disclosing the payload.
+    v["evidence"] = [r for r in v["evidence"] if r["access"] == "review" and admitted(r)]
+    custody = v.get("custody")
+    if custody:
+        custody["events"] = [r for r in custody["events"]
+                             if r["access"] == "review" and r["observedOn"] <= v["actionDate"] and admitted(r)]
+    if v.get("operations") is not None:
+        v["operations"] = operations.visible_file(v["operations"], cutoff)
         for r in v["operations"]["records"]:
-            if r["review"] and r["review"]["known"]>when:
-                r["review"]=None
-    for lot in (v.get("components") or {}).get("lots",[]):
-        for k in ("count","declaration","certificate"):
-            r=lot[k]
-            if r and (r["recordedOn"]>when or r["access"]!="review"):
-                lot[k]=None
+            remember(r, "known", "withdrawn")
+            if r["review"]:
+                remember(r["review"], "known", "withdrawn")
+    for lot in (v.get("components") or {}).get("lots", []):
+        for key in ("count", "declaration", "certificate"):
+            r = lot[key]
+            if r and (r["access"] != "review" or not admitted(r)):
+                lot[key] = None
     return v
 
 
-def _reconcile(packets, pool, opinion):
+def _reconcile(packets, pool, search):
     """Cross-reference, without rewriting the evidence seen by an individual desk."""
     p=packets["export"]["proposal"]
     assets={p["lot"],p["order"],*(q["proposal"]["invoice"] for q in packets.values())}
     # An institution can encumber a right to proceeds without naming the goods.
-    # Never obtain new evidence from a private or future crosswalk.
-    if opinion:
-        assets.update(k for k in (opinion["warehouseRight"],opinion["productionRight"]) if k)
+    # A visible but stale assertion can still identify a right to check for
+    # adverse claims. Only a usable opinion can establish favorable terms.
+    if search:
+        assets.update(k for k in (search["warehouseRight"],search["productionRight"]) if k)
         if pool:
             assets.add(pool["origin"])
     claims,policies = {},{k:[] for k in ACTIONS}
@@ -144,10 +162,16 @@ def _reconcile(packets, pool, opinion):
             "directives":policies,"direction":states}
 
 
+def _basis(visible, proceeds, review):
+    # The signer's scheduled withdrawal is a term of the opinion (decision 14).
+    # It is distinct from the date a withdrawal of supporting evidence is learned.
+    return sha({"packets":{k:sha(visible[k]) for k in ACTIONS},"pool":proceeds,"policy":VERSION,
+                "assertion":{k:v for k,v in review.items() if k!="subject"}})
+
+
 def common_basis(packets, proceeds, review):
     """Dated crosswalk over four offerings for an explicitly authorized inside reviewer."""
-    return sha({"packets":{k:sha(_visible(packets[k])) for k in ACTIONS},"pool":proceeds,"policy":VERSION,
-                "assertion":{k:v for k,v in review.items() if k!="subject"}})
+    return _basis({k: _visible(packets[k]) for k in ACTIONS}, proceeds, review)
 
 
 def _join(bundle):
@@ -159,6 +183,8 @@ def _join(bundle):
     for k,packet in packets.items():
         schema.validate(packet)
         need(packet["action"]==k,"unrelated action")
+    dates = []
+    visible = {k: _visible(packets[k], dates=dates) for k in ACTIONS}
     master=packets["export"]
     keys=set()
     for k,x in packets.items():
@@ -177,9 +203,9 @@ def _join(bundle):
         if k in (*LINES,"credit"):
             need(q["roles"]["payer"]==q["roles"]["financier"],"different funding account")
         if k in LINES:
-            need(x["finance"]==packets["po"]["finance"],"two views of facility cash")
+            need(visible[k]["finance"]==visible["po"]["finance"],"two views of facility cash")
             if x["custody"] and master["custody"]:
-                need(x["custody"]==master["custody"],"different staged units")
+                need(visible[k]["custody"]==visible["export"]["custody"],"different staged units")
     # Different invoices must never silently be treated as different recoveries.
     # Same invoice for two proposed advances is outside this four-leg profile.
     first,second=packets["inventory"],packets["po"]
@@ -205,13 +231,13 @@ def _join(bundle):
     for key in ("warehouseRight","productionRight"):
         if review[key] is not None:
             token(review[key],key)
-    need((review["relation"]=="shared")==bool(pool),"inconsistent shared pool identification")
     when=day(review["issued"])
     need(when<=day(review["expires"]),"reversed authorization")
     if review["withdrawn"] is not None:
         need(when<=day(review["withdrawn"]),"withdrawal before issue")
     if review["access"]!="review" or when>master["asOf"]:
         return "withheld"
+    need((review["relation"]=="shared")==bool(pool),"inconsistent shared pool identification")
     if when>master["actionDate"] or review["expires"]<master["actionDate"] or (
                    review["withdrawn"] and review["withdrawn"]<=max(master["asOf"],master["actionDate"])):
         return "out-of-date"
@@ -223,25 +249,10 @@ def _join(bundle):
             review["method"]!="mandate-check"):
         return "uncorroborated"
     need(type(review["subject"]) is str and len(review["subject"])==64,"invalid crosswalk digest")
-    if review["subject"]!=common_basis(packets,pool,review):
+    if review["subject"]!=_basis(visible,pool,review):
         return "different-terms"
-    if any(d["recordedOn"]>when for x in packets.values() for d in x["evidence"]
-           if d["access"]=="review" and d["recordedOn"]<=master["asOf"]):
+    if any(learned > when for learned in dates):
         return "predates-file"
-    if any(d["recordedOn"]>when for x in packets.values()
-           for d in x["terms"]["claims"] + x["terms"]["directives"] + x["finance"]["ladder"]
-           if d["recordedOn"]<=master["asOf"]):
-        return "predates-file"
-    for raw in packets.values():
-        visible=_visible(raw)
-        for lot in (visible.get("components") or {}).get("lots",[]):
-            if any(lot[k] and lot[k]["recordedOn"]>when for k in ("count","declaration","certificate")):
-                return "predates-file"
-        for obs in (visible.get("operations") or {}).get("records",[]):
-            if obs["known"]>when or (obs["review"] and obs["review"]["known"]>when):
-                return "predates-file"
-        if any(row["access"]=="review" and row["recordedOn"]>when for row in (visible.get("custody") or {}).get("events",[])):
-            return "predates-file"
     return "usable"
 
 
@@ -353,7 +364,7 @@ def review(bundle, *, details=False):
     allocation=_allocate(numbers,2**53-1)
     mandate=_mandate(bundle,reports,allocation)
     sale,pool_status=_sale_and_pool(bundle,bank,opinion)
-    cross=_reconcile(packets,bundle["pool"],opinion)
+    cross=_reconcile(packets,bundle["pool"],bundle["review"] if status!="withheld" else None)
     if cross["assetState"]!="supported" or pool_status!="supported":
         # Preserve the arithmetic counterfactual without claiming a currently
         # supported asset ceiling on the incomplete or competing proceeds.

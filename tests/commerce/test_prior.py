@@ -68,3 +68,14 @@ class PriorBook(TestCase):
         history = self.check(a,b)
         self.assertIn("ear.permission", history["unresolvedHistory"])
         self.assertEqual("hold-proposal", history["handoff"])
+
+    def test_review_basis_records_the_reviewer_but_never_a_later_withdrawal(self):
+        from wse.commerce import operations
+        a = library.case("advance")
+        a["operations"] = operations.example()
+        for delta in (dict(by="NEW-PRACTICE"),dict(known="2026-12-11"),dict(withdrawn="2026-12-20")):
+            b=deepcopy(a)
+            b["operations"]["records"][0]["review"].update(**delta)
+            report = self.check(a,b)
+            self.assertEqual("resource-consistency" in report["unchanged"],"withdrawn" in delta)
+            self.assertEqual(report["previous"]["operations"], report["current"]["operations"])

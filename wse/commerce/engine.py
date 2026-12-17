@@ -187,7 +187,8 @@ def _operations(packet):
     row = check("resource-consistency", status, "operational-" + o["status"], "Plant engineer",
                 o["reason"], "Check metering, allocated use, yield, outsourcing and reporting boundaries. "
                 "No inference of identity or destination follows.",
-                rule="resource-consistency", scope=subject, basis=[o["signals"], o["status"]],
+                rule="resource-consistency", scope=subject,
+                basis=[operations.visible_file(payload, as_of), o["signals"], o["status"]],
                 refs=evidence_ids, reads=["operations", "proposal.quantity", "proposal.site", "proposal.product",
                             "proposal.order", "proposal.lot", "actionDate", "asOf"],
                 question="Can the stated production be reconciled?", zh="所述產量是否與資源紀錄相符？",

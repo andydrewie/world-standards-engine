@@ -146,6 +146,34 @@ def _validate(payload, subject, effective, known):
         _name(review["opinion"])
 
 
+def visible_file(payload, when):
+    """Detached, dated source file for internal review fingerprints.
+
+    Validate the submitted shape first. Exclusion reasons belong to the separate
+    review result. Withheld records and later opinions supply no statement here.
+    """
+    _require(type(payload) is dict and "subject" in payload and "effective" in payload)
+    _validate(payload, payload["subject"], payload["effective"], when)
+
+    def snapshot(item):
+        copy = deepcopy(item)
+        if copy["withdrawn"] and copy["withdrawn"] > when:
+            copy["withdrawn"] = None
+        return copy
+
+    result = deepcopy({k: v for k, v in payload.items() if k != "records"})
+    rows = []
+    for row in payload["records"]:
+        if row["access"] != "buyer-internal" or row["known"] > when:
+            continue
+        statement = snapshot({k: v for k, v in row.items() if k != "review"})
+        review = row["review"]
+        statement["review"] = snapshot(review) if review and review["known"] <= when else None
+        rows.append(statement)
+    result["records"] = sorted(rows, key=lambda r: r["id"])
+    return result
+
+
 def _unavailable(item, effective, known):
     if item["known"] > known:
         return "later"

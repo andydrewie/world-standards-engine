@@ -54,6 +54,7 @@ def schedule(opts,out):
     add("baseline","old-catalog","py -m wse.coverage --check")
     add("core","commerce-cases","py -m unittest discover -s tests/commerce -v")
     mod("core","record.walkthrough","--check")
+    add("core","editorial",["py","-m","research.commerce.record.editorial","--live",out/"interests.xz"])
     add("core","native-correspondence","py engine/check_commerce.py")
     local("core","assurance","verify.py --check",root=True)
     local("core","limit-proof","verify.py --check",root=True)

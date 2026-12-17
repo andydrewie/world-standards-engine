@@ -29,7 +29,7 @@ An independent assay of the real-world premise and source authority, legal and p
 
 ## Revision 1.1 · Conflict of interest
 
-**Added after the frozen run of 1.0.** The independent reviewer supplied two revealing controls. A customer or its equipment owner could make the second favorable statement about the customer's exclusivity. Each had an issuer ID different from the operator and could supply a different source. The acceptance test above was too weak. Preserve that test, output, failure and score.
+**Added after the frozen run of 1.0.** The independent reviewer supplied two revealing controls. A customer or its sole shareholder could make the second favorable statement about the customer's exclusivity. Each had an issuer ID different from the operator and could supply a different source. The acceptance test above was too weak. Preserve that test, output, failure and score.
 
 For the next edition use the same input. Restrict the *positive second witness* for both commercial questions. A counterparty, any person named in a visible field of this order or any entity in one of their declared groups has an interest. Include the operator, user, all order roles and visible assignments. Treat an issuer or root matching one of those IDs or declared group IDs as a reason to obtain other evidence. A matching group is only a potential conflict. It proves neither legal control nor the merits. Keep exceptions from interested witnesses visible and preserve timely holds. Never infer credibility from an unrecognized label. The custodian remains responsible for checking eligibility, control, incentives, identity, disjoint roots and unseen conflicts. No lookup against unrelated accounts.
 

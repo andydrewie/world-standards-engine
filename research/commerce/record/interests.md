@@ -12,10 +12,12 @@ A complete calendar solved the first test. It did not establish independence. An
 | Identical file, unreported idle grant stipulated outside the file | Human review | Human review |
 | Visible rights objection | Hold | Hold |
 | Customer as reviewer | Human review | Seek evidence |
-| Related owner as reviewer | Human review | Seek evidence |
+| Sole shareholder as reviewer | Human review | Seek evidence |
 | Knowledge acquired after the action date | Reassess | Reassess |
 
 [First control results](../rights-test/cautions.json) · [Current results](interests.json) · [Current live tests](../../../tests/commerce/test_service.py). A current report concerning the earlier period can be reconstructed after the deadline. Its existence then cannot be used as evidence of timely knowledge. Human review is a route to a person with no approval or execution permission attached.
+
+**Correction to the archived study.** The two descriptions on line 48 of the archived English and Chinese accounts refer to the issuer `owner` as an equipment owner. The supplied I01 record puts `owner` in the controller role with 10,000 basis points of `customer`. The equipment title and proposal both name `maker`. No statement about title to the earlier pool follows. We preserved the locked reports and corrected the interpretation in the current paper. Both reviewer IDs are parties, so these two controls alone do not isolate affiliation. [Check the actual roles](editorial.py).
 
 ## Recheck
 
@@ -34,6 +36,6 @@ All 88 route decisions and 19 malformed-file rejections remain unchanged. The se
 
 ## 繁體中文摘要
 
-兩份來源不同的文件，仍可能由有利害關係的人出具。舊版允許客戶或同集團設備所有人自行佐證。修訂後，兩案都要求其他來源。已有效提出的反面紀錄仍須處理。88 件原始案件的分流和 19 件格式不合的退件結果均未改變。
+兩份來源不同的文件，仍可能由有利害關係的人出具。舊版允許客戶或其唯一股東自行佐證。原報告兩個語言版本第 48 行誤稱該股東為設備所有人。I01 的識別碼 `owner` 代表持有客戶全部股權的控制者，`maker` 才是訂單所列的設備所有人。既有容量的產權仍未知。原始檔封存供比對。修訂後，兩案都要求其他來源。已有效提出的反面紀錄仍須處理。88 件原始案件的分流和 19 件格式不合的退件結果均未改變。
 
 若雙方都漏掉曾經授予卻未使用的權利，檔案可能看似齊全。新舊兩版和試算表都無法單靠已知資料區分。簽署前應由具資格的人員確認來源完整性、利益衝突與異議管道。修正前已知道這兩個反例，後測只能確認修正有沒有生效。

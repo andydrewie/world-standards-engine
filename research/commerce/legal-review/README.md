@@ -12,18 +12,22 @@ The timing study tests earlier publication channels without changing the histori
 * [Committee pages](pages.json) compare four independent HTML captures with the original passage receipts. All four bodies differed. All four normalized cited spans matched at their original positions. No changed document is substituted for the registered original.
 * [Single-leg projections](scope.json) and [separate role reviews](role_scope.json) reproduce the limitations of the reviewed implementation. The two illustrative allocations are stipulated scenarios, with no legal classification inferred from their numerical values. The [draft registry](proposed.json) is a design proposal. No part of this review applies the proposal to any existing score.
 
-## Reproduce without a network
+## Reproduce both versions
+
+From the repository root in a complete private clone, build the commerce kernel and run `python -B research/commerce/legal-review/versions.py`. This runs the archived checks using the original project files at `c4edd61`. It also compares each current projection with its reviewed capture. The [separate recording](role_scope_current.json) was made at `8f21b1b`. The six input digests and six selected decisions agree between the first and second projections. Four module digests and all six output digests differ. The role check now also considers participant matches in the ownership file. Its additional [tests](../role-join/README.md) show when that difference matters. The original reference and its hash manifest remain intact.
+
+## Reproduce the original review only
 
 From this folder, run the following commands.
 
 ```sh
 python3 -B check.py
-python3 -B check.py --live
+WSE_REVIEW_ROOT=/path/to/built/c4edd61 python3 -B check.py --live
 ```
 
 The first command uses only this folder, Python and time-zone data. It checks the archived JSON and script hashes in [files.json](files.json), recalculates clock and date relationships and validates selected control outputs. The manifest detects differences relative to this copy. It cannot authenticate a source. The first command does not reread original documents.
 
-The second command additionally reruns `scope.py`, `role_scope.py`, `dates.py` and `draft.py` with exact output comparison. It requires the reviewed project, including its commerce implementation, adapters, research files, checked inputs and normal runtime dependencies. A standalone copy can set `WSE_REVIEW_ROOT` to the project root. Changed inputs, modules, authority registers or downstream digests must be reviewed. There is no path or digest substitution in the comparison. Both modes passed in the original workspace and after relocating the review files with access to the same project modules. A miniature test tree missing the project's adapters package failed to import. Restoring that dependency allowed the relocated run to pass.
+The second command requires that earlier checkout. Pointing it to the latest implementation correctly rejects the changed module fingerprints. It additionally reruns `scope.py`, `role_scope.py`, `dates.py` and `draft.py` with exact output comparison. It requires the reviewed project, including its commerce implementation, adapters, research files, checked inputs and normal runtime dependencies. A standalone copy can set `WSE_REVIEW_ROOT` to the project root. Changed inputs, modules, authority registers or downstream digests must be reviewed. There is no path or digest substitution in the comparison. Both modes passed in the original workspace and after relocating the review files with access to the same project modules. A miniature test tree missing the project's adapters package failed to import. Restoring that dependency allowed the relocated run to pass.
 
 ## Optional original-body verification
 

@@ -1,0 +1,147 @@
+{
+  "version": "private-audit/1",
+  "trial": "Constructed after reading roletrial. No score change or blindness claim.",
+  "modules": {
+    "wse.commerce.parties": "ec309c8a754a2cffc53cedaaf94fe7c91ac2a1b3a836fc760b986cf8986fea13",
+    "wse.commerce.role_examples": "606d5a13ccb93df95b68fe17f52da31bd681deb6a7e97edf39bcc78de80272e9",
+    "wse.commerce.engine": "927f9447d2fceefac71599220e92d6ab5f1eed01be2421845c8b5100ae21309f",
+    "wse.commerce.profile": "e0fa7db50d87e1bb4e2468f42e7fad10f84c50f9c8b17dc0ad51a7f0bdfd6e31",
+    "wse.commerce.requirements": "e5e0cdcc8af3d53771af7138b6f06322be2d90e5d633fe74c1ad566501de7228"
+  },
+  "profile": "JP hardware end user and operator. Separate fictional remote beneficiary identified, no file field for indirect purchaser or independently assessed share of center compute. Country label alone establishes no HQ, parent, authority or violation.",
+  "projections": "Same complete role-file/1 for worlds with independently asserted 40% and 60% of total compute. Identity opinions alone do not adjudicate 744.23. TPP held at 12000000. No divisions or safety claim.",
+  "results": {
+    "tenCurrentReviews": {
+      "inputDigest": "4a5a266fbb85a22f2ebc7e7d649a5d3c205fe3f6a99e3b6d997c070659785fc8",
+      "merchant": "human-review",
+      "decision": "human-review",
+      "roleStates": {},
+      "selected": {
+        "scope.parties": "supported",
+        "ear.flags": "supported",
+        "ear.gp10": "outside",
+        "ear.permission": "outside",
+        "ear.list": "outside",
+        "ear.rs": "outside",
+        "ear.hq": "outside",
+        "ear.cloud": "outside",
+        "ear.notice": "supported"
+      },
+      "unresolvedRoles": [],
+      "holds": [],
+      "outputDigest": "304d5b9cdf704616584d4f634d36ce107bda9c1fae8617a8991391b44099cce1"
+    },
+    "questionToday": {
+      "inputDigest": "1e39b9c9431cd00ee14e1af151cb952ac07b344d3f9880f6eeb1267f948f569f",
+      "merchant": "human-review",
+      "decision": "seek-evidence",
+      "roleStates": {
+        "benefit.recipient": "open"
+      },
+      "selected": {
+        "scope.parties": "supported",
+        "ear.flags": "supported",
+        "ear.gp10": "outside",
+        "ear.permission": "outside",
+        "ear.list": "outside",
+        "ear.rs": "outside",
+        "ear.hq": "outside",
+        "ear.cloud": "outside",
+        "ear.notice": "supported"
+      },
+      "unresolvedRoles": [
+        "benefit.recipient"
+      ],
+      "holds": [],
+      "outputDigest": "977ef3084f0967844821025701936e7b416afb2ccabd18a53b4badf61a3c67d4"
+    },
+    "stopToday": {
+      "inputDigest": "a3742f23cc06dc428ae4882b31a964ab53389a0cf0fb01f47482caef197c85bb",
+      "merchant": "human-review",
+      "decision": "hold-proposal",
+      "roleStates": {
+        "benefit.recipient": "block"
+      },
+      "selected": {
+        "scope.parties": "supported",
+        "ear.flags": "supported",
+        "ear.gp10": "outside",
+        "ear.permission": "outside",
+        "ear.list": "outside",
+        "ear.rs": "outside",
+        "ear.hq": "outside",
+        "ear.cloud": "outside",
+        "ear.notice": "supported"
+      },
+      "unresolvedRoles": [],
+      "holds": [
+        "benefit.recipient"
+      ],
+      "outputDigest": "045c39991755887e11c34037c33040acbc5440f5b084bf94c79a4225217c7376"
+    },
+    "stopKnownTomorrow": {
+      "inputDigest": "dc31c0f54e374665e7da4c216479d47dc9151d75664da1537a9b167703e5965c",
+      "merchant": "human-review",
+      "decision": "human-review",
+      "roleStates": {},
+      "selected": {
+        "scope.parties": "supported",
+        "ear.flags": "supported",
+        "ear.gp10": "outside",
+        "ear.permission": "outside",
+        "ear.list": "outside",
+        "ear.rs": "outside",
+        "ear.hq": "outside",
+        "ear.cloud": "outside",
+        "ear.notice": "supported"
+      },
+      "unresolvedRoles": [],
+      "holds": [],
+      "outputDigest": "1f0aa671708fa6414fee51173e51083891b5a38654f1379d3a0a2414eba86676"
+    },
+    "stopAtReceipt": {
+      "inputDigest": "00830fd237ac1ff8b416b962f0e52e4fb307554ac693561fd5687d899fdd7b27",
+      "merchant": "human-review",
+      "decision": "hold-proposal",
+      "roleStates": {
+        "benefit.recipient": "block"
+      },
+      "selected": {
+        "scope.parties": "supported",
+        "ear.flags": "supported",
+        "ear.gp10": "outside",
+        "ear.permission": "outside",
+        "ear.list": "outside",
+        "ear.rs": "outside",
+        "ear.hq": "outside",
+        "ear.cloud": "outside",
+        "ear.notice": "supported"
+      },
+      "unresolvedRoles": [],
+      "holds": [
+        "benefit.recipient"
+      ],
+      "outputDigest": "312edf6d2ddc75a23c1593b496311086627260bfd2e2c313348d295815659304"
+    },
+    "withheldEndUserSignOff": {
+      "inputDigest": "6d54938eb6f459345e65a06921c2d3de559ca27c4edd837b6b7f9c3bf86951d1",
+      "merchant": "seek-evidence",
+      "decision": "seek-evidence",
+      "roleStates": {},
+      "selected": {
+        "scope.parties": "open",
+        "ear.flags": "supported",
+        "ear.gp10": "outside",
+        "ear.permission": "outside",
+        "ear.list": "outside",
+        "ear.rs": "outside",
+        "ear.hq": "outside",
+        "ear.cloud": "outside",
+        "ear.notice": "supported"
+      },
+      "unresolvedRoles": [],
+      "holds": [],
+      "outputDigest": "5ee831880c3642a18089fadb66107cd1652bfb1da6939c5b3cddf46bdaeb6ab0"
+    }
+  }
+}

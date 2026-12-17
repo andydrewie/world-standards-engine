@@ -130,6 +130,8 @@ python scripts/verify-commerce --all --site "$site" --out "$work/complete"
 
 `PAGES_GIT` must point to that separate local repository. The application bundle does not include the unrelated Pages branch. For the UI alone run `python -m wse.commerce serve --port 8781` and open the printed loopback address. For saved readers use the HTML files in the delivery. [Site staging](../../operations/commerce_site.py) only writes a fresh directory. The seven adjusted entry pages and two new reader pages leave the film bytes unchanged. [Browser procedure](../../tests/commerce/browser.py) · [Staged site](../../tests/commerce/site.py) · [Film checks](../../tests/commerce/film.py).
 
+A [two-edition legal check](legal-review/README.md) reconstructs the prior code from Git and reuses the locked Lean primitives only after checking their hashes. It compares both current and historic role responses to their own recordings. Running only the old comparison against the latest code reports a fingerprint change, as it should.
+
 ## 6 · Audit originals separately
 
 The source registries preserve publisher, scope, identifiers, dates, locators and hashes where available. They do not grant redistribution rights. Check access terms before acquiring any third-party record. When a live publisher has replaced the file, record that separately and compare with the named historical object. Never silently update a hash.

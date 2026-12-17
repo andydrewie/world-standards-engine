@@ -121,6 +121,7 @@ def schedule(opts,out):
     mod("comparison","experiments.study","--check")
     mod("comparison","experiments.effects","--check")
     local("comparison","net-benefit","study.py --check")
+    local("comparison","value-audit")
     local("comparison","incumbents","evidence.py")
     local("comparison","incumbents","model.py --check","-queues")
     mod("comparison","asymmetry.study","--check")

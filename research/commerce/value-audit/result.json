@@ -1,0 +1,374 @@
+{
+  "units": "Fictional USD cents unless a field says USD. Paired methods use the same projection.",
+  "tenant": {
+    "intact": {
+      "C": {
+        "firstReferral": "2026-11-30",
+        "firstHold": "2026-12-08",
+        "feeMinor": 15000,
+        "sequence": "RRRRRRRRH"
+      },
+      "D": {
+        "firstReferral": "2026-11-30",
+        "firstHold": "2026-12-04",
+        "feeMinor": 23000,
+        "sequence": "RRRRHHHHH"
+      }
+    },
+    "device": {
+      "C": {
+        "firstReferral": "2026-11-30",
+        "firstHold": "2026-12-08",
+        "feeMinor": 15000,
+        "sequence": "RRRRRRRRH"
+      },
+      "D": {
+        "firstReferral": "2026-11-30",
+        "firstHold": "2026-12-04",
+        "feeMinor": 23000,
+        "sequence": "RRRRHHHHH"
+      }
+    },
+    "access": {
+      "C": {
+        "firstReferral": "2026-11-30",
+        "firstHold": null,
+        "feeMinor": 0,
+        "sequence": "RRRRRRRRR"
+      },
+      "D": {
+        "firstReferral": "2026-11-30",
+        "firstHold": null,
+        "feeMinor": 0,
+        "sequence": "RRRRRRRRR"
+      }
+    },
+    "check-serial": {
+      "C": {
+        "firstReferral": "2026-12-01",
+        "firstHold": "2026-12-08",
+        "feeMinor": 15000,
+        "sequence": "QRRRRRRRH"
+      },
+      "D": {
+        "firstReferral": "2026-12-01",
+        "firstHold": "2026-12-04",
+        "feeMinor": 23000,
+        "sequence": "QRRRHHHHH"
+      }
+    },
+    "device,access": {
+      "C": {
+        "firstReferral": "2026-11-30",
+        "firstHold": null,
+        "feeMinor": 0,
+        "sequence": "RRRRRRRRR"
+      },
+      "D": {
+        "firstReferral": "2026-11-30",
+        "firstHold": null,
+        "feeMinor": 0,
+        "sequence": "RRRRRRRRR"
+      }
+    },
+    "device,check-serial": {
+      "C": {
+        "firstReferral": null,
+        "firstHold": "2026-12-08",
+        "feeMinor": 15000,
+        "sequence": "QQQQQQQQH"
+      },
+      "D": {
+        "firstReferral": null,
+        "firstHold": "2026-12-04",
+        "feeMinor": 23000,
+        "sequence": "QQQQHHHHH"
+      }
+    },
+    "access,check-serial": {
+      "C": {
+        "firstReferral": "2026-12-01",
+        "firstHold": null,
+        "feeMinor": 0,
+        "sequence": "QRRRRRRRR"
+      },
+      "D": {
+        "firstReferral": "2026-12-01",
+        "firstHold": null,
+        "feeMinor": 0,
+        "sequence": "QRRRRRRRR"
+      }
+    },
+    "device,access,check-serial": {
+      "C": {
+        "firstReferral": null,
+        "firstHold": null,
+        "feeMinor": 0,
+        "sequence": "QQQQQQQQQ"
+      },
+      "D": {
+        "firstReferral": null,
+        "firstHold": null,
+        "feeMinor": 0,
+        "sequence": "QQQQQQQQQ"
+      }
+    }
+  },
+  "earlyBilateral": {
+    "C": {
+      "firstReferral": "2026-11-30",
+      "firstHold": "2026-12-04",
+      "feeMinor": 15000,
+      "sequence": "RRRRHHHHH"
+    },
+    "D": {
+      "firstReferral": "2026-11-30",
+      "firstHold": "2026-12-04",
+      "feeMinor": 15000,
+      "sequence": "RRRRHHHHH"
+    }
+  },
+  "receipt": {
+    "C": {
+      "firstReferral": "2025-06-02",
+      "firstHold": "2025-06-07",
+      "feeMinor": 15000,
+      "sequence": "RRRRRHH"
+    },
+    "D": {
+      "firstReferral": "2025-06-02",
+      "firstHold": "2025-06-04",
+      "feeMinor": 23000,
+      "sequence": "RRHHHHH"
+    }
+  },
+  "tenantPolicy": {
+    "calendar": {
+      "commonWorkdays": {
+        "0": {
+          "C": "2026-12-08",
+          "D": "2026-12-04",
+          "effectiveDMinusCMinor": -8000,
+          "effectiveDMinusSkipMinor": 9977000
+        },
+        "1": {
+          "C": "2026-12-09",
+          "D": "2026-12-05",
+          "effectiveDMinusCMinor": 9992000,
+          "effectiveDMinusSkipMinor": 9977000
+        },
+        "2": {
+          "C": "2026-12-10",
+          "D": "2026-12-06",
+          "effectiveDMinusCMinor": 9992000,
+          "effectiveDMinusSkipMinor": 9977000
+        },
+        "3": {
+          "C": "2026-12-11",
+          "D": "2026-12-07",
+          "effectiveDMinusCMinor": 9992000,
+          "effectiveDMinusSkipMinor": 9977000
+        },
+        "4": {
+          "C": "2026-12-12",
+          "D": "2026-12-08",
+          "effectiveDMinusCMinor": 9992000,
+          "effectiveDMinusSkipMinor": 9977000
+        },
+        "5": {
+          "C": "2026-12-13",
+          "D": "2026-12-09",
+          "effectiveDMinusCMinor": -8000,
+          "effectiveDMinusSkipMinor": -23000
+        }
+      }
+    },
+    "weekday": {
+      "commonWorkdays": {
+        "0": {
+          "C": "2026-12-08",
+          "D": "2026-12-04",
+          "effectiveDMinusCMinor": -8000,
+          "effectiveDMinusSkipMinor": 9977000
+        },
+        "1": {
+          "C": "2026-12-09",
+          "D": "2026-12-07",
+          "effectiveDMinusCMinor": 9992000,
+          "effectiveDMinusSkipMinor": 9977000
+        },
+        "2": {
+          "C": "2026-12-10",
+          "D": "2026-12-08",
+          "effectiveDMinusCMinor": 9992000,
+          "effectiveDMinusSkipMinor": 9977000
+        },
+        "3": {
+          "C": "2026-12-11",
+          "D": "2026-12-09",
+          "effectiveDMinusCMinor": -8000,
+          "effectiveDMinusSkipMinor": -23000
+        },
+        "4": {
+          "C": "2026-12-14",
+          "D": "2026-12-10",
+          "effectiveDMinusCMinor": -8000,
+          "effectiveDMinusSkipMinor": -23000
+        },
+        "5": {
+          "C": "2026-12-15",
+          "D": "2026-12-11",
+          "effectiveDMinusCMinor": -8000,
+          "effectiveDMinusSkipMinor": -23000
+        }
+      }
+    }
+  },
+  "receiptPolicy": {
+    "calendar": {
+      "commonWorkdays": {
+        "0": {
+          "C": "2025-06-07",
+          "D": "2025-06-04",
+          "effectiveDMinusCMinor": -8000,
+          "effectiveDMinusSkipMinor": 9977000
+        },
+        "1": {
+          "C": "2025-06-08",
+          "D": "2025-06-05",
+          "effectiveDMinusCMinor": -8000,
+          "effectiveDMinusSkipMinor": 9977000
+        },
+        "2": {
+          "C": "2025-06-09",
+          "D": "2025-06-06",
+          "effectiveDMinusCMinor": 9992000,
+          "effectiveDMinusSkipMinor": 9977000
+        },
+        "3": {
+          "C": "2025-06-10",
+          "D": "2025-06-07",
+          "effectiveDMinusCMinor": 9992000,
+          "effectiveDMinusSkipMinor": 9977000
+        },
+        "4": {
+          "C": "2025-06-11",
+          "D": "2025-06-08",
+          "effectiveDMinusCMinor": 9992000,
+          "effectiveDMinusSkipMinor": 9977000
+        },
+        "5": {
+          "C": "2025-06-12",
+          "D": "2025-06-09",
+          "effectiveDMinusCMinor": -8000,
+          "effectiveDMinusSkipMinor": -23000
+        }
+      },
+      "twoDayQueue": {
+        "finish": [
+          "2025-06-06",
+          "2025-06-08",
+          "2025-06-10"
+        ],
+        "timely": 2,
+        "secondMarginalMinorIfDistinct": 9977000
+      }
+    },
+    "weekday": {
+      "commonWorkdays": {
+        "0": {
+          "C": "2025-06-09",
+          "D": "2025-06-04",
+          "effectiveDMinusCMinor": 9992000,
+          "effectiveDMinusSkipMinor": 9977000
+        },
+        "1": {
+          "C": "2025-06-09",
+          "D": "2025-06-05",
+          "effectiveDMinusCMinor": 9992000,
+          "effectiveDMinusSkipMinor": 9977000
+        },
+        "2": {
+          "C": "2025-06-10",
+          "D": "2025-06-06",
+          "effectiveDMinusCMinor": 9992000,
+          "effectiveDMinusSkipMinor": 9977000
+        },
+        "3": {
+          "C": "2025-06-11",
+          "D": "2025-06-09",
+          "effectiveDMinusCMinor": -8000,
+          "effectiveDMinusSkipMinor": -23000
+        },
+        "4": {
+          "C": "2025-06-12",
+          "D": "2025-06-10",
+          "effectiveDMinusCMinor": -8000,
+          "effectiveDMinusSkipMinor": -23000
+        },
+        "5": {
+          "C": "2025-06-13",
+          "D": "2025-06-11",
+          "effectiveDMinusCMinor": -8000,
+          "effectiveDMinusSkipMinor": -23000
+        }
+      },
+      "twoDayQueue": {
+        "finish": [
+          "2025-06-06",
+          "2025-06-10",
+          "2025-06-12"
+        ],
+        "timely": 1,
+        "secondMarginalMinorIfDistinct": -23000
+      }
+    }
+  },
+  "arithmetic": {
+    "threshold": "655/1251",
+    "fullPopulationNetUSD": [
+      "-2792/25",
+      "3458/25"
+    ],
+    "restrictedNetUSD": [
+      "-2792/25",
+      "-292/25"
+    ],
+    "unreadyChecksVsElapsed": {
+      "A": [
+        6,
+        4
+      ],
+      "B": [
+        12,
+        8
+      ],
+      "C": [
+        2,
+        2
+      ],
+      "D": [
+        2,
+        2
+      ]
+    }
+  },
+  "minimum": {
+    "reviewedNo": {
+      "handoff": "hold-proposal",
+      "minimumMinor": 100000000,
+      "supportedUpperMinor": 90000000,
+      "possibleUpperMinor": 90000000,
+      "ordinarySupported": false,
+      "ordinaryPossible": false
+    },
+    "missing": {
+      "handoff": "hold-proposal",
+      "minimumMinor": 100000000,
+      "supportedUpperMinor": 90000000,
+      "possibleUpperMinor": 144000000,
+      "ordinarySupported": false,
+      "ordinaryPossible": true
+    }
+  }
+}

@@ -1,0 +1,23 @@
+# Mini-study fixed before coding decisions
+
+Question for treasury. On an identified, sequenced, independently reconciled register, does retaining the review packets in another evaluator change the referral decision? Seek conditions where a maintained workbook is sufficient, where one more prior packet fails, and where a history rule overreacts. No inspection or measurement of current software.
+
+Three unrelated synthetic USD instalment accounts. Each has one $50,000 receivable with one optional next instalment proposal at a time. A01.I8 and B02.I8 deliberately share invoice shorthand I8 across sellers. No funding, reservation, acceptance or settlement follows a review. No concurrency or transfer of the cap across subjects. These are discretionary internal referrals, not legal outcomes or permission to hold an obligation past its deadline.
+
+Events have gap-free receipt numbers. Each review uses a separately controlled high-water receipt number. Include only that prefix. Days in November 2026 with intra-day receipt number ordering ties. Effective day cannot be later than receipt. Never backfill a past review. External custodians verify proof, scope, amount, signing power, segregation and callback independently. We test consequences of the certified facts and keys. Proof names are fictional references.
+
+OPEN establishes face, beneficiary and verified account. DRAW consumes cap. RESTORE is a bank-confirmed return with separate authority to reinstate capacity, never presumed from mere repayment. CORRECT removes a documented duplicate book entry without moving cash. Both use positive cents, a named original draw and cumulative same-draw limit. MEMO permanently consumes contractual headroom without moving cash. Neither an offer to return funds nor an unaccepted amendment enters the register.
+
+CHANGE opens a routing alert. CALL closes that exact alert and verifies the named beneficiary/account pair. CANCEL closes it without changing the prior pair. NOTICE opens an assignment question, CLEAR closes only the named question. RIGHT is a separate approved collection instruction. It does not verify a bank account. A call neither decides ownership nor closes an assignment issue. The latest verified pair must match the request. Assignment notices, competing priority and discharge are adjudicated outside this model.
+
+For each review compute an ordered string of exceptions. B claimed consumption differs from reconciled use. L proposal exceeds current headroom. N one or more assignment issues open. C one or more routing alerts open. P requested person differs from entitled beneficiary. A requested person/account tuple differs from the verified tuple. D unresolved issue disclosed by this request alone where no N or C recorded. Any exception suspends this referral. OK means only these tests pass. Malformed or incomplete register leads to STOP. Compare exact labels and referral outcomes against handwritten answers in cases.csv. No approval or actual cash.
+
+## Alternatives and falsification
+
+1. Use a protected formula-driven workbook with checked append-only event table, control count, linked amendment checks, subject keys, effective and receipt days, explicit reconciliation and an actual spreadsheet engine. No hand-filled results. Keep expected answers outside it.
+2. Implement direct event replay using identity sets apart from workbook and its derived fields. Compare intermediate values and decisions.
+3. Diagnostic comparators only. Screen current packet assertions. Then add only preceding same-subject packet (use greater claimed consumption, sticky previously disclosed unresolved issue, flag any route change). Then retain peak actual consumption and any historical unresolved issue ever observed. These deliberately discard information or resolution. None is attributed to installed systems. Test a sufficient certified current state mathematically.
+4. Perturb inputs for incompleteness, repeated or wrong-subject resolutions, untrusted historical inputs and a common-mode omission. Include a defect neither calculation detects. Report mismatches and any investigator mistakes. Do not silently edit labels after coding starts.
+5. Count source and decision entries, transitions, verification checks, referral changes and maintenance surface. No timing or wage inference. Test net value boundary from avoided work, incremental administration and added delay. No incidence, probability, loss avoided or named institution claims.
+
+One investigator authored scope, data and labels. This is a deterministic challenge, neither blinded nor held out. Failure can falsify exact equivalence on this ledger. A match cannot establish correctness elsewhere.

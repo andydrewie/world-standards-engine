@@ -1,0 +1,7 @@
+# Desk response to the intake failure
+
+Post-hoc remediation after the original exercise and the handoff failures. This is a controlled challenge, not new blind evidence. Same issuers, dates and economics as B9–B11. Restrict each issue-bearing submission to one distinct issue. Keep the original register decision. Add a cross-reference for each reported issue, including those already in the register. The control is a signed handoff receipt at an independently attested register position no earlier than that review. The source event must be a distinct CHANGE or NOTICE ticket for the same subject. Proof identifiers represent external controls. A checker also verifies identity, timing and content, which formulas cannot establish.
+
+The next ordinary referral must be diverted to the missing-receipt queue Q if an earlier issue in this subject lacks this matching, timely acknowledgment. Never conceal a failed register check. Preserve underlying issue codes even if the queue also catches something. This exercise accepts no handoff to the same preexisting ticket twice. Multiple disclosures of the same issue would require separate treatment.
+
+Predictions for prior cases are unchanged. With B9 omitted, B10 and B11 should both remain blocked by Q. With a complete recording B10 should retain N and B11 should return to OK. A linked old ticket, missing independent receipt reference, or late acceptance should each show Q at both new cutoffs. No spreadsheet claim about attribution or genuine authority. Count additional manual fields and identify conditions for parity.

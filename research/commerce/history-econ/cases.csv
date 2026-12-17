@@ -1,0 +1,30 @@
+id,day,through,subject,request,claimedUsed,payee,account,reportsIssue,expect,why
+C1,3,4,C03.I9,3500000,0,GAMMA,G1,0,OK,earlier check before backdated notice arrives
+A1,3,5,A01.I8,2500000,1500001,ALPHA,A1,0,OK,smaller request fits
+B1,3,5,B02.I8,1000000,0,BETA,B2,1,CA,account change requested
+C2,4,6,C03.I9,3500000,0,GAMMA,G1,1,N,first notice arrives
+A2,4,6,A01.I8,3499999,1500001,ALPHA,A1,0,OK,exact balance
+B2,4,6,B02.I8,1000000,0,BETA,B1,0,C,old account does not remove alert
+C3,5,7,C03.I9,3000000,0,GAMMA,G1,0,N,second notice with no disclosure
+B3,5,8,B02.I8,1000000,0,BETA,B2,0,OK,callback completed
+A3,5,8,A01.I8,3500000,0,ALPHA,A1,0,BL,revision uses older zero balance
+A4,5,8,A01.I8,3500000,1500001,ALPHA,A1,0,L,one cent too much
+A5,6,9,A01.I8,3549999,1450001,ALPHA,A1,0,OK,returned funds and approved reinstatement
+B4,6,10,B02.I8,1000000,0,MULE,X1,1,CPA,unverified redirection
+C4,9,11,C03.I9,3000000,0,GAMMA,G1,0,N,releasing only U leaves V
+A6,9,12,A01.I8,3549999,1450001,ALPHA,A1,0,BL,register has second debit
+B5,10,13,B02.I8,1000000,0,BETA,B2,0,OK,proposal rejected old verified route preserved
+A7,10,14,A01.I8,3549999,1450001,ALPHA,A1,0,OK,documented duplicate reversed without cash
+C5,11,16,C03.I9,3000000,0,BANKV,V1,0,A,V entitled but bank not verified
+C6,12,17,C03.I9,3000000,0,BANKV,V1,0,CA,bank change in progress
+C7,12,18,C03.I9,3000000,0,BANKV,V1,0,OK,separate account verification
+C8,12,18,C03.I9,3000000,0,GAMMA,G1,0,PA,obsolete seller route fails
+A8,13,19,A01.I8,3500000,1500001,ALPHA,A1,0,L,noncash adjustment cuts limit
+A9,13,19,A01.I8,3499999,1500001,ALPHA,A1,0,OK,proposal reduced one cent
+C9,13,20,C03.I9,1000000,0,BANKV,V1,0,N,release under review
+B6,16,22,B02.I8,1000000,0,BETA,B2,0,C,parallel requests outstanding
+B7,17,23,B02.I8,1000000,0,BETA,B3,0,C,one of two requests verified
+C10,17,25,C03.I9,1000000,0,GAMMA,G1,0,A,rights restored but not bank verification
+C11,18,27,C03.I9,1000000,0,GAMMA,G1,0,OK,rights and bank both restored
+B8,19,28,B02.I8,1000000,0,BETA,B3,0,OK,other request independently cancelled
+B9,19,28,B02.I8,1000000,0,BETA,B3,1,D,current packet raises new concern

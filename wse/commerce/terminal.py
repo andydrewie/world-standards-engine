@@ -30,7 +30,7 @@ def brief(op, value, language="en"):
 
     x = value
     if op == "list":
-        for group, cmd in (("cases","demo"),("balances","batch"),("wires","wire"),("principals","principal"),("borrowings","borrowing"),("draws","draw"),("valuations","values"),("sequences","sequence"),("roles","roles"),("joint","joint"),("scenes","trial"),("notice","notice")):
+        for group, cmd in (("cases","demo"),("balances","batch"),("queues","queue"),("wires","wire"),("principals","principal"),("borrowings","borrowing"),("draws","draw"),("valuations","values"),("sequences","sequence"),("roles","roles"),("joint","joint"),("scenes","trial"),("notice","notice")):
             for row in value[group]:
                 yield line(f"{cmd} {row['id']}",local(row))
         return
@@ -195,6 +195,20 @@ def brief(op, value, language="en"):
         for k,option in x["options"].items():
             r=option["report"]
             yield line(k, route(r["handoff"])+"  ·  "+ids(r["blocking"]+r["open"]))
+    elif op=="queue":
+        yield tr("Two fictional pending reviews","兩筆虛構待審申請")
+        yield line(tr("In isolation","各自檢核")," / ".join(route(v) for v in x["stale"]["isolated"]))
+        for l in x["stale"]["limits"]:
+            yield line(tr("Excess","超出額度"),str(l["excess"]["units"])+" · "+dollars(l["excess"]["cents"]))
+        for run in x["serial"]:
+            yield line(" → ".join(run["order"])," / ".join(route(r["handoff"]) for r in run["entries"]))
+            yield line(tr("Pending units","待審台數"),run["pending"]["units"])
+        for s in x["sensitivity"]:
+            premise=tr("Routine","例行需求") if s["assumption"]=="routine" else tr("Outage","停機")
+            yield line(premise+" · "+tr("A first minus B first","A 優先減 B 優先"),
+                       dollars(s["byOrderMinor"]["AB"]-s["byOrderMinor"]["BA"]))
+        yield tr("No priority or right assigned. The two payoffs are hypothetical.",
+                 "並未決定優先順序或授予權利。兩種效益均為假設。")
     elif op=="inspection":
         yield line(tr("Observation · UTC","查核時間 · UTC"),x["observedBy"]["utc"])
         for r in reversed(x["filings"]):

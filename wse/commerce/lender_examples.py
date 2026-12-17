@@ -2,7 +2,7 @@
 from . import borrowing_examples, draw, lender
 from .wire import need
 
-MINUTES = ("09:29","09:30","09:35","11:29","11:30","11:55","12:14","12:15","12:44",
+MINUTES = ("09:29","09:30","09:35","11:29","11:30","11:55","11:59","12:00","12:01","12:14","12:15","12:44",
            "12:45","12:59","13:00","13:01","13:09","13:10","17:00")
 
 CASES = {
@@ -18,13 +18,15 @@ CASES = {
     "lesser": ("Amount agreed separately", "另行同意金額"),
     "invalid": ("Check notice", "核對通知期間"),
     "unseen": ("No settlement record", "未取得匯款紀錄"),
+    "minute-before": ("One minute before", "早一分鐘"),
+    "minute-after": ("One minute after", "晚一分鐘"),
 }
 
 
 def example(name, at="12:45"):
     need(type(name) is str and name in CASES, "unknown funding comparison")
     lender.minute(at)
-    issue = name in ("timely", "early", "same", "late", "undated", "private")
+    issue = name in ("timely", "early", "same", "late", "undated", "private", "minute-before", "minute-after")
     request = borrowing_examples.example("consent" if name == "lesser" else "remainder")
     remaining = next(r for r in request["statements"] if r["kind"]=="remaining")
     opening = 190_000_000
@@ -43,8 +45,8 @@ def example(name, at="12:45"):
         rows.append(dict(id="OBJECTION",field="coverage",state="no",happened=draw.DAY,known=draw.DAY,
                          access="private" if name=="private" else "review"))
         times.append(dict(id="OBJECTION",minute={
-            "undated":None,"early":"12:15","same":"12:45","late":"13:01"
+            "minute-before":"11:59","minute-after":"12:01","undated":None,"early":"12:15","same":"12:45","late":"13:01"
         }.get(name,"11:30")))
     settlement = None if name=="unseen" else dict(
-        wire="11:55" if name=="early" else "12:45",reported="13:10",access="review")
+        wire="12:00" if name.startswith("minute-") else "11:55" if name=="early" else "12:45",reported="13:10",access="review")
     return dict(version=lender.VERSION,at=at,request=request,receipts=times,register=reg,settlement=settlement)

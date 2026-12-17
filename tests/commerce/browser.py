@@ -306,6 +306,19 @@ class Run:
             if choice=="shared":
                 expect(all(r["handoff"]=="human-review" for r in found["orders"]),"incorrect individual result")
                 expect("5,000" in self.pg.locator("#batch-result").inner_text(),"missing shortfall")
+        self.pick("batchMode","queue")
+        for q in ("shared","value","released","overlap"):
+            self.action("#pendingCase",q)
+            self.measure("serial-"+q)
+            sequence=self.save(0,"queue",q)
+            if q=="shared":
+                self.pick("payoff","outage")
+                self.measure("serial-outage",(320,390))
+                expect("30,000" in self.pg.locator("#queue-results").inner_text(),"lost alternate priority")
+                self.pick("payoff","routine")
+            if q=="value":
+                expect(sequence["stale"]["limits"][0]["excess"]["cents"]==1,"lost single cent")
+        self.pick("batchMode","joint")
         self.pick("fileType","fields")
         self.pick("role","alert")
         self.pick("fileType","values")
@@ -364,13 +377,14 @@ class Run:
             if name=="missing":
                 expect([v["state"] for v in saved["screen"]["filings"]]==["overdue","timely","pending"],"separate filings")
         self.pick("financeType","wire")
-        for name,at in [("early","12:15"),("early","13:10"),("whole","09:30"),("whole","09:35"),("invalid","12:59")]:
+        for name,at in [("minute-after","12:01"),("minute-after","13:10"),("early","12:15"),("early","13:10"),("whole","09:30"),("whole","09:35"),("invalid","12:59")]:
             self.action("#wireCase",name)
             self.action("#wireTime",at)
             self.measure("wire-"+name+at.replace(":",""))
             x=self.save(0,"wire",name,"--at",at)
             observed=self.pg.locator("#minute-file").inner_text()
             if name=="early":expect(("11:55" in observed)==x["settlementKnown"],"premature or missing wire")
+            if name=="minute-after":expect(("12:00" in observed)==x["settlementKnown"],"noon disclosure error")
         self.pick("financeType","lease")
         self.measure("secured")
         self.save(0,"lease")

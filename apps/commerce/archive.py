@@ -73,6 +73,8 @@ def compile_book():
                 continue
             name=item["id"]
             book.add(op,{"name":name},api.run(op,name=name))
+    for item in catalog["queues"]:
+        book.add("queue",dict(name=item["id"]),api.run("queue",name=item["id"]))
     for at in catalog["inspectionTimes"]:
         book.add("inspection",dict(at=at),api.run("inspection",at=at))
     for item in catalog["wires"]:

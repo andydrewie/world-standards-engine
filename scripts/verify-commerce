@@ -64,6 +64,7 @@ def schedule(opts,out):
     for name in ("precursor","adjudication"):
         local("sources",name,"check.py")
     local("sources","option-falsification","check.py")
+    local("sources","incumbent-join")
     local("sources","legal-review","check.py --live",root=True)
     local("sources","edgar-clock")
     local("sources","edgar-clock","challenge.py","-time")
@@ -76,6 +77,9 @@ def schedule(opts,out):
     local("historic","crit-synthesis","history_check.py","-history",root=True)
     for name in ("calendar_check.py --both --check","pause_check.py --check","selection.py"):
         local("historic","crit-synthesis",name,"-"+name.split(".")[0],root=True)
+    local("money","net-actual","replay.py")
+    local("money","wire-test","verify.py --root .",root=True)
+    local("money","wire-test","grade.py --root . --graded --check research/commerce/wire-test/first.json","-graded",root=True)
     local("money","draw-test","repeat.py")
     local("money","minimum-test","compare.py --root .",root=True)
     local("money","minimum-test","remedies.py --check","-controls")

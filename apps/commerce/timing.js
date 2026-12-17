@@ -18,15 +18,16 @@ async function wirePage(){
     tr("The selected conditions support referral at this minute. The lender still has other duties to check.",
        "依本分鐘已知資料，指定條件足以送交覆核。貸方尚須另查其他義務。");
  const mins=deadlines===0?tr("Due now","已屆時限"):deadlines>0?tr(deadlines+" min left","尚餘 "+deadlines+" 分鐘"):tr(-deadlines+" min past","已過 "+(-deadlines)+" 分鐘");
- const experiment=tr("Try file B at 12:15 and again at 13:10. A deadline can be later than the wire. What could the desk still do?",
- "試看 B 卷宗中午 12:15 與下午 1:10 的紀錄。款項可能提早匯出，當時還能怎麼做？");
+ const experiment=tr("Compare 12:01 with 13:10 in file N. See when the lender learns that a warning came too late.",
+ "比對 N 卷宗的 12:01 與 13:10。貸方何時才知道警訊來晚了？");
  const labels=tr("File ","卷宗 ");
  return head(tr("4 June 2026 · New York · Fictional request","2026 年 6 月 4 日｜紐約｜虛構申請"),
      tr("Can the lender still intervene?","貸方還來得及介入嗎？"),experiment)+
    `<div class="picker flow">
    <div class="formgrid">${select("wireCase",tr("Evidence history","證據歷程"),catalog.wires.map((c,i)=>[c.id,labels+String.fromCharCode(65+i)]))}
    ${select("wireTime",tr("Review at","覆核時刻"),catalog.wireMinutes.map(t=>[t,t]))}</div>
-   ${shortcuts("wireTime",["11:30","12:15","12:45","13:00","13:10"].map(t=>[t,t]))}</div>
+   ${shortcuts("wireCase",[["minute-before",tr("File M","卷宗 M")],["minute-after",tr("File N","卷宗 N")],["whole",tr("File G","卷宗 G")]])}
+   ${shortcuts("wireTime",["11:59","12:00","12:01","13:00","13:10"].map(t=>[t,t]))}</div>
    <div class="stack" id="minute-file">
    ${outcome(x.handoff,x.at+" · "+tr("Funding conditions","動支條件"),msg)}
    <div class="metrics">${metric(tr("Time to lender deadline","距貸方匯款時限"),mins,"13:00 · "+tr("To the agent","匯至代理行"))}
@@ -80,4 +81,47 @@ async function inspectionPage(){
      ${cards||note(tr("No selected filing yet.","選取範圍內尚無送件紀錄。"))}
      <div class="tools">${download("public-inspection",x,tr("Save this view","儲存此時點資料"))}</div>
      ${jsonBox(tr("Recorded filing times","送件時刻紀錄"),x)}</div>`;
+}
+
+async function batchScreen(){
+ return tabs("batchMode",[["joint",tr("Together","合併審查")],["queue",tr("One at a time","依序送審")]])+
+   (state.batchMode==="queue"?await queuePage():await batchPage());
+}
+async function queuePage(){
+ const x=await api("queue",{name:state.pendingCase});
+ const limit=x.stale.limits[0],a=x.serial[0].entries[0],b=x.serial[1].entries[0];
+ const moneyUnit=m=>m.units+tr(" devices · "," 台 · ")+money(m.cents);
+ const offer=x.sensitivity.find(r=>r.assumption===state.payoff);
+ const why=state.pendingCase==="overlap"?tr("The totals fit. The serial ranges include the same device.","總額符合限制，兩筆申請卻包含同一台設備。"):
+   state.pendingCase==="duplicate"?tr("The second submission would count the same movement twice.","後送的申請會重複計入同一批貨。"):
+   state.pendingCase==="copied"?tr("Order A needs independent evidence. Its incomplete request uses no room here.","A 單缺少獨立佐證。這裡不會先扣除待補件的數量。"):
+   !(limit.excess.units||limit.excess.cents)?tr("Both fit after independent cancellation of the unused quantity.","未動用的數量經獨立確認取消後，兩筆均可送審。"):
+   tr("The first order changes what remains for the second. Neither reviewer can safely rely on the original balance twice.",
+      "第一筆申請改變了剩餘額度。兩位覆核人員不能重複採用期初數字。");
+ const rows=x.serial.map(r=>`<section class="paper flow"><h3>${r.order.split("").join(" → ")}</h3>
+   ${r.entries.map(z=>`<div class="row"><b>${e(z.key)} · ${e(moneyUnit(z.requested))}</b>${tag(z.handoff)}</div>`).join("")}
+   ${dl([[tr("Pending review","送交覆核"),moneyUnit(r.pending)]])}</section>`).join("");
+ const sensitivity=offer?`<section class="paper flow"><h3>${tr("Which order deserves priority?","哪一筆應優先？")}</h3>
+   ${paragraph(tr("Assume a net benefit for completing each order. What if B prevents an outage? The financial ranking can change while both hard limits stay fixed.",
+    "假設完成每筆訂單可產生以下淨效益。如果 B 單可避免停機，效益排名可能改變，兩項硬性限制不變。"))}
+   ${tabs("payoff",[["routine",tr("Routine order","一般訂單")],["outage",tr("Prevent an outage","避免停機")]])}
+   ${dl([["A · "+tr("Assumption","假設"),money(offer.netBenefitMinor.A)],["B · "+tr("Assumption","假設"),money(offer.netBenefitMinor.B)],
+      ["A → B",money(offer.byOrderMinor.AB)],["B → A",money(offer.byOrderMinor.BA)],
+      [tr("Difference · A first minus B first","差額｜A 優先減 B 優先"),money(offer.byOrderMinor.AB-offer.byOrderMinor.BA)]])}
+   ${note(tr("Illustrative net benefits. Neither priority nor authority to ship follows.","淨效益均屬假設。系統不決定優先順序，也不授權出貨。"))}</section>`:"";
+ return head(tr("Two teams · Simulated register","兩個團隊｜模擬登錄簿"),tr("Who saw the old balance?","誰看到的是舊餘額？"),
+   tr("A and B each read the same statement. Replay both arrival orders. An eligible submission uses room only in this local exercise.",
+      "A、B 兩單各自採用同一份紀錄。試看不同送件順序。符合送審條件的申請僅在本機試算中占用額度。"))+
+   `<div class="picker flow">${select("pendingCase",tr("Choose a comparison","選擇比較情境"),options(catalog.queues))}
+   ${shortcuts("pendingCase",[["shared",tr("Short by one","少一台")],["value",tr("One cent","一美分")],["released",tr("Room for both","兩單均可")]])}</div>
+   <div class="stack" id="queue-results">
+    <div class="paper flow"><h3>${tr("Two separate readings","各看一次")}</h3>
+    ${dl([[tr("Opening room","期初可用額度"),moneyUnit(limit.before)],
+        ["A",moneyUnit(a.requested)],["B",moneyUnit(b.requested)]])}
+    <div class="row"><b>A</b>${tag(x.stale.isolated[0])}<b>B</b>${tag(x.stale.isolated[1])}</div>
+    ${dl([[tr("Together, over by","合計超額"),moneyUnit(limit.excess)]])}
+    ${note(why)}</div>
+    ${subhead(tr("Share a fresh balance","同步剩餘額度"))}${rows}${sensitivity}
+    <div class="tools">${download("queue",x,tr("Save both orders of arrival","儲存兩種順序"))}</div>${jsonBox(tr("Inspect both sequences","檢視兩種順序"),x)}
+   </div>`;
 }

@@ -37,7 +37,10 @@ function navigate(name){
    state.section=name;
  }else if(name==="amounts"){
    selectValue("price","offset");state.section="review";state.fileType="values";
+ }else if(name==="queue"){
+   state.section="review";state.fileType="batch";state.batchMode="queue";
  }else if(name==="orders"){
+   state.batchMode="joint";
    selectValue("batch","shared");state.section="review";state.fileType="batch";
  }else if(name==="principal"){
    state.section="review";state.fileType="principal";
@@ -338,7 +341,10 @@ function address(){
    selectValue("day",catalog.last);state.section="history";state.histTab="network";state.graphMode="edges";
  }else if(tab==="names"){
    selectValue("day",catalog.last);state.section="history";state.histTab="network";state.graphMode="lists";
+ }else if(tab==="queue"){
+   state.section="review";state.fileType="batch";state.batchMode="queue";
  }else if(["amounts","orders","sequence"].includes(tab)){
+   state.batchMode="joint";
    state.section="review";state.fileType=({amounts:"values",orders:"batch",sequence:"sequence"})[tab];
  }else if(tab==="principal"){
    state.section="review";state.fileType="principal";

@@ -10,11 +10,11 @@ from copy import deepcopy
 
 from . import (allocations, desk, engine, ecosystem, epcis, facility, facility_examples, history, intake,
                library, history_review, notice, parties, requirements, role_examples, scenarios, schema,
-               listings, valuation, draw, draw_examples, principal, principal_examples, borrowing, borrowing_examples, lender, lender_examples, inspection)
+               listings, valuation, draw, draw_examples, principal, principal_examples, borrowing, borrowing_examples, lender, lender_examples, inspection, pending_demo)
 from .wire import decode, need, exact, token
 
 SCHEMAS = {"request": schema.REQUEST, "result": schema.RESULT, "change": schema.CHANGE}
-CHOICES = {"wires": lender_examples.CASES, "borrowings": borrowing_examples.CASES, "principals": principal_examples.CASES, "draws": draw_examples.CASES, "joint": facility_examples.CASES, "notice": notice.CASES, "roles": role_examples.CASES}
+CHOICES = {"queues": pending_demo.CASES, "wires": lender_examples.CASES, "borrowings": borrowing_examples.CASES, "principals": principal_examples.CASES, "draws": draw_examples.CASES, "joint": facility_examples.CASES, "notice": notice.CASES, "roles": role_examples.CASES}
 ENCODING = "commerce-workbench/1"
 LEASE_WINDOWS = ("2026-05-05","2026-05-06","2026-07-28","2026-11-05")
 LEASE_DATES = ("2029-10-30","2029-10-31","2029-11-01","unknown")
@@ -105,7 +105,7 @@ def run(op, **params):
     """Return plain JSON. Never silently repair a malformed supplied packet."""
     fields = {
         "list":"", "schema":"kind", "registry":"", "example":"name", "demo":"name", "pair":"name",
-        "inspection":"at", "wire":"name at", "wire-example":"name at", "wire-review":"packet",
+        "queue":"name", "inspection":"at", "wire":"name at", "wire-example":"name at", "wire-review":"packet",
         "principal":"name", "principal-example":"name", "principal-review":"packet",
         "borrowing":"name", "borrowing-example":"name", "borrowing-review":"packet",
         "draw":"name", "draw-example":"name", "draw-review":"packet",
@@ -142,6 +142,8 @@ def run(op, **params):
         return SCHEMAS[v["kind"]]
     if op == "registry":
         return requirements.registry()
+    if op=="queue":
+        return pending_demo.compare(v["name"])
     if op=="inspection":
         return inspection.review(v["at"])
     if op=="wire-review":

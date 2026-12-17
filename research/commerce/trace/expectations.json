@@ -1,0 +1,18 @@
+{
+  "version": "staging-observations-expectations/1",
+  "scope": "Internal regression cases specific to the adapter. These are open engineering probes, not independent holdouts.",
+  "cutoff": "2026-12-15",
+  "expected": {
+    "aligned": ["human-review", "supported", "reconciled"],
+    "corrected": ["hold-proposal", "open", "broken-seal"],
+    "withdrawn": ["seek-evidence", "open", "unclosed-chain"],
+    "altered": ["hold-proposal", "open", "broken-seal"],
+    "statement": ["seek-evidence", "open", "unclosed-chain"],
+    "private": ["seek-evidence", "open", "unclosed-chain"]
+  },
+  "order": ["handoff", "custody assertion status", "physical chain reason"],
+  "schemaPositiveDocuments": ["commission", "dispatch", "receive", "correct", "withdraw", "alter", "declare"],
+  "schemaNegativeControls": ["missing-event-time", "unknown-action"],
+  "schemaInsufficient": ["altered-seal", "withheld-middle-unit", "other-context"],
+  "authority": {"approve": false, "authorize": false, "execute": false, "publish": false}
+}

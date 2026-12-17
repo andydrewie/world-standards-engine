@@ -1,0 +1,110 @@
+{
+  "binarySha256": "e422abf63658d1db3dc19980d8ea2ba53e782b6e40375b15e0cf26018b01e321",
+  "results": {
+    "ambiguous-order": {
+      "checks": {
+        "custody": [
+          "supported",
+          "corroborated"
+        ],
+        "custody-chain": [
+          "supported",
+          "reconciled"
+        ]
+      },
+      "handoff": "human-review",
+      "inputSha256": "a4f7d647b764b3053988a20c0640f72decb83d907bae6b9b0e7d4ec69f72495a",
+      "permissions": {
+        "approve": false,
+        "authorize": false,
+        "execute": false,
+        "publish": false
+      },
+      "resultDigest": "b3fb07589d50784d45040e5ebdb8de0f5ba192aa995f57729a9fd5c223eec6c5"
+    },
+    "pre-observation": {
+      "checks": {
+        "custody": [
+          "supported",
+          "corroborated"
+        ],
+        "custody-chain": [
+          "supported",
+          "reconciled"
+        ]
+      },
+      "handoff": "human-review",
+      "inputSha256": "4b5f6cf642405712014865ee268278be101f7877405611927842e43bd0d0b76b",
+      "permissions": {
+        "approve": false,
+        "authorize": false,
+        "execute": false,
+        "publish": false
+      },
+      "resultDigest": "28c5f34d0ec76c0721a10ed8dff1b27ee46593118d64bf2a77b796d41354e8b1"
+    },
+    "restricted-event": {
+      "checks": {
+        "custody": [
+          "supported",
+          "corroborated"
+        ],
+        "custody-chain": [
+          "supported",
+          "reconciled"
+        ]
+      },
+      "handoff": "human-review",
+      "inputSha256": "d9be9b8d98ec9c20319f2e92cb69224462e7cd574af6d4d7918d021ccc0133f7",
+      "permissions": {
+        "approve": false,
+        "authorize": false,
+        "execute": false,
+        "publish": false
+      },
+      "resultDigest": "8025181903050d4c0f376b4ecda9f129725474be63620ad6bf1562f02f03c585"
+    },
+    "restricted-verification": {
+      "checks": {
+        "custody": [
+          "supported",
+          "corroborated"
+        ],
+        "custody-chain": [
+          "supported",
+          "reconciled"
+        ]
+      },
+      "handoff": "human-review",
+      "inputSha256": "fd8949c2cb83456b954378c15c4a9e8208ba4b400867f7f1217bc9959879f0c2",
+      "permissions": {
+        "approve": false,
+        "authorize": false,
+        "execute": false,
+        "publish": false
+      },
+      "resultDigest": "a51af672b1116881aaf1c4619118999a17fb0089c6d4921d3613feddef7a040f"
+    },
+    "unobserved-move": {
+      "checks": {
+        "custody": [
+          "supported",
+          "corroborated"
+        ],
+        "custody-chain": [
+          "supported",
+          "reconciled"
+        ]
+      },
+      "handoff": "human-review",
+      "inputSha256": "59416c59a7bcc1b2e9b0db1f948e7fc0baab8904bc63bfe0c05bc3bfd4e6630b",
+      "permissions": {
+        "approve": false,
+        "authorize": false,
+        "execute": false,
+        "publish": false
+      },
+      "resultDigest": "1d9b20e47d61e6dc8dd73a3f5021d19708046f1856f8e8cfe6b12d6aa966cd3f"
+    }
+  }
+}

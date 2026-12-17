@@ -1,0 +1,39 @@
+{
+  "templateSha256": "389a6b0dda55a29e0e3e65da6b5104ef8832b0086c7ab5ba8918af6aa460924c",
+  "with": {
+    "adapterSha256": "4be16791e87e8c6ccd630f671eade6e1089f04b525c73bf094385b7f740efef7",
+    "current": "maker",
+    "engineSha256": "bc44e82a9b42d844478a5b4cbe3039d27ff416a389539c87a69f63dab8a36f02",
+    "handoff": "hold-proposal",
+    "permissions": {
+      "approve": false,
+      "authorize": false,
+      "execute": false,
+      "publish": false
+    },
+    "reasons": {
+      "custody": "missing-link",
+      "custody-chain": "other-custodian"
+    },
+    "requestSha256": "71429c97469c3a42e6689dccdcd1de0b3953bb7a6feae3275bab59c670b8a238",
+    "resultDigest": "89437938b801feccc420d215ac082f09c3c74ae44232faf80428d4265ed18751"
+  },
+  "without": {
+    "adapterSha256": "4be16791e87e8c6ccd630f671eade6e1089f04b525c73bf094385b7f740efef7",
+    "current": "maker",
+    "engineSha256": "bc44e82a9b42d844478a5b4cbe3039d27ff416a389539c87a69f63dab8a36f02",
+    "handoff": "hold-proposal",
+    "permissions": {
+      "approve": false,
+      "authorize": false,
+      "execute": false,
+      "publish": false
+    },
+    "reasons": {
+      "custody": "changed-link",
+      "custody-chain": "other-custodian"
+    },
+    "requestSha256": "389a6b0dda55a29e0e3e65da6b5104ef8832b0086c7ab5ba8918af6aa460924c",
+    "resultDigest": "534155f9c7e114dec3e48d6c2853d334f9b643212f24e635adb63fa01f697e17"
+  }
+}

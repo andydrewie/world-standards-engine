@@ -1,0 +1,88 @@
+{
+  "jsonschema": "4.26.0",
+  "method": "GS1 structural JSON Schema Draft 7, no optional format checks or SHACL. The adapter independently checks restricted URI and timestamp forms.",
+  "tests": [
+    {
+      "controlAccepted": {
+        "altered-seal": true,
+        "missing-event-time": false,
+        "other-context": true,
+        "unknown-action": false,
+        "withheld-middle-unit": true
+      },
+      "positiveDocuments": {
+        "alter": {
+          "bytes": 49965,
+          "sha256": "2f461b77bc1eae0537ec1e706d4adda8bee42e37c5065a4324da54f6711a4b40"
+        },
+        "commission": {
+          "bytes": 49696,
+          "sha256": "f0d2f4080c4b9e257c8b7c6955e68d7204a520221cec12d17782a65a4866454d"
+        },
+        "correct": {
+          "bytes": 99824,
+          "sha256": "6cce94fa0033d5bc835915b5a41de946475b38e813744e188138df58e2a783e4"
+        },
+        "declare": {
+          "bytes": 49961,
+          "sha256": "d7584227e4593a9fc889872417b1680c44d93988876d75c1086cced0faab91be"
+        },
+        "dispatch": {
+          "bytes": 49962,
+          "sha256": "0323829e367cc15b91882d771b9c3d6f73cc7d7fbedd359975c924f10c18d342"
+        },
+        "receive": {
+          "bytes": 49965,
+          "sha256": "f21213081eb9b167c916e67edb1767082d5def0270343bf001b524c699f2cefa"
+        },
+        "withdraw": {
+          "bytes": 50095,
+          "sha256": "ffa9365dc49d7e9d36c17323c330a593ffea7515b7d6297227edd604c62f304d"
+        }
+      },
+      "release": "2.0.0",
+      "schemaSha256": "cfabd8620cc4dd67a53e6aa397bc26379f8b05bb9147c8a37a60bbec69a62572"
+    },
+    {
+      "controlAccepted": {
+        "altered-seal": true,
+        "missing-event-time": false,
+        "other-context": true,
+        "unknown-action": false,
+        "withheld-middle-unit": true
+      },
+      "positiveDocuments": {
+        "alter": {
+          "bytes": 49965,
+          "sha256": "2f461b77bc1eae0537ec1e706d4adda8bee42e37c5065a4324da54f6711a4b40"
+        },
+        "commission": {
+          "bytes": 49696,
+          "sha256": "f0d2f4080c4b9e257c8b7c6955e68d7204a520221cec12d17782a65a4866454d"
+        },
+        "correct": {
+          "bytes": 99824,
+          "sha256": "6cce94fa0033d5bc835915b5a41de946475b38e813744e188138df58e2a783e4"
+        },
+        "declare": {
+          "bytes": 49961,
+          "sha256": "d7584227e4593a9fc889872417b1680c44d93988876d75c1086cced0faab91be"
+        },
+        "dispatch": {
+          "bytes": 49962,
+          "sha256": "0323829e367cc15b91882d771b9c3d6f73cc7d7fbedd359975c924f10c18d342"
+        },
+        "receive": {
+          "bytes": 49965,
+          "sha256": "f21213081eb9b167c916e67edb1767082d5def0270343bf001b524c699f2cefa"
+        },
+        "withdraw": {
+          "bytes": 50095,
+          "sha256": "ffa9365dc49d7e9d36c17323c330a593ffea7515b7d6297227edd604c62f304d"
+        }
+      },
+      "release": "2.0.1",
+      "schemaSha256": "0f46ff694efffd8d8ce840a33dfde84228add11b516b8b258f3200740ae210af"
+    }
+  ]
+}

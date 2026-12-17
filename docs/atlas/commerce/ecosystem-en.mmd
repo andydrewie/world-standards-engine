@@ -1,0 +1,45 @@
+flowchart LR
+    accTitle: Who does what around NVIDIA?
+    %% title: Who does what<br/>around NVIDIA?
+    accDescr: NVIDIA names TSMC and SK hynix as suppliers. System, distribution and cloud records identify separate roles. A different filing names MUFG Bank as agent and a lender to a CoreWeave subsidiary. These records trace no shipment.
+    %% topic: As of 17 Dec 2026
+    %% evidence: Named roles
+    %% scope: Separate financing
+    %% borrower: Borrower
+    %% parent: Parent
+    hub["NVIDIA"]
+    chip["Chip supply<br/>Lot?"]
+    foundry["TSMC<br/>Wafer foundry"]
+    memory["SK hynix<br/>Memory"]
+    package["SPIL<br/>Packaging plan"]
+    systems["Systems<br/>Serial?"]
+    rack["QCT<br/>Rack design"]
+    factory["Wistron<br/>GB300 line"]
+    module["Hon Hai<br/>DSX POD demo"]
+    channel["Distribution<br/>Buyer?"]
+    vendor["Ingram Micro<br/>Lists NVIDIA"]
+    award["TD SYNNEX<br/>Partner award"]
+    cloud["Cloud services<br/>Tenant?"]
+    operator["CoreWeave<br/>GPU use"]
+    service["AWS<br/>EC2 P5 launch"]
+    facility["DDTL 4.0<br/>Filed 31 Mar 2026"]
+    borrower["CoreWeave Compute<br/>Acquisition Co. VIII, LLC"]
+    bank["MUFG Bank<br/>Administrative agent<br/>Lender at signing"]
+    parent["CoreWeave<br/>Guarantee only for<br/>specified bad acts"]
+    action["Trace the actual order.<br/>A role alone cannot prove<br/>a shipment or its financing."]
+    hub --- chip & systems & channel & cloud
+    chip --- foundry & memory & package
+    systems --- rack & factory & module
+    channel --- vendor & award
+    cloud --- operator & service
+    facility ---|Borrower| borrower
+    facility --- bank
+    borrower ---|Parent| parent
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class hub,action ink
+    classDef makers fill:#dcefe3,color:#0c3436,stroke:#09685d
+    class chip,foundry,memory,package,systems,rack,factory,module makers
+    classDef services fill:#fbf8ef,color:#0c3436,stroke:#205477
+    class channel,vendor,award,cloud,operator,service services
+    classDef separate fill:#dcebed,color:#0c3436,stroke:#205477
+    class facility,borrower,bank,parent separate

@@ -19,7 +19,7 @@
 
 **揭露、資金與更正** · [兩個回答就能推算出存量嗎？](#disclosure) · [能預付 4 萬美元嗎？](#exposure) · [這條產線能生產全部 800 件嗎？](#reconsider)
 
-**NVIDIA 與獨立的時序實驗** · [何時能檢視 H20 曝險？](#h20) · [誰從這顆 GPU 的運算中受益？](#compute) · [提早三天，能改變什麼？](#receipt)
+**NVIDIA 與獨立的時序實驗** · [何時能檢視 H20 曝險？](#h20) · [誰從這顆 GPU 的運算中受益？](#compute) · [提早三天，能改變什麼？](#receipt) · [NVIDIA 生態系中誰負責什麼？](#ecosystem)
 
 <a name="roles"></a>
 
@@ -224,3 +224,36 @@
 [Mermaid](receipt-zh.mmd) · [手機版 SVG](receipt-zh-small.svg) · [寬版 SVG](receipt-zh.svg)
 
 **依據** · [實驗設計與結果](../../../research/commerce/experiments/zh-Hant.md) · [逐日判定](../../../research/commerce/experiments/observations.json) · [scenarios.py](../../../wse/commerce/scenarios.py)
+
+<a name="ecosystem"></a>
+
+## 13 · NVIDIA 生態系中誰負責什麼？
+
+**歷史紀錄** · NVIDIA 列出台積電與 SK hynix 為供應商。其他紀錄分別說明系統、經銷及雲端服務角色。另一份申報顯示，MUFG Bank 是 CoreWeave 子公司融資的行政代理行與貸款人之一。這些資料無法追蹤特定出貨。
+
+<picture>
+  <source media="(max-width: 760px)" srcset="ecosystem-zh-small.svg">
+  <img width="100%" src="ecosystem-zh.svg" alt="NVIDIA 列出台積電與 SK hynix 為供應商。其他紀錄分別說明系統、經銷及雲端服務角色。另一份申報顯示，MUFG Bank 是 CoreWeave 子公司融資的行政代理行與貸款人之一。這些資料無法追蹤特定出貨。">
+</picture>
+
+請分支閱讀。具名公司的角色不能推及整個集團。下方另列 2026 年 3 月 30 日簽訂的延遲動支定期貸款協議。表末三筆紀錄均指同一筆融資。實際動支、擔保權設定及序號查閱權須另查。日期表示本圖所用公開版本可取得的時間。
+
+[Mermaid](ecosystem-zh.mmd) · [手機版 SVG](ecosystem-zh-small.svg) · [寬版 SVG](ecosystem-zh.svg)
+
+**依據** · [上游紀錄](../../../research/commerce/nv-upstream/ecosystem.json) · [系統、經銷與雲端](../../../research/commerce/nv-downstream/ecosystem.json) · [融資紀錄](../../../research/commerce/nv-finance/ecosystem.json) · [時序索引](../../../wse/commerce/ecosystem.py)
+
+| 可用版本日期 | 紀錄 · 來源 | 紀錄涵蓋範圍 |
+| --- | --- | --- |
+| 2026-02-25 | `UP-085` · `nv26` | NVIDIA 列出台積電為晶圓代工廠，未指明廠址或批次。 |
+| 2026-02-25 | `UP-082` · `nv26` | 同一份申報列出記憶體供應商 SK hynix，未載明型號或數量。 |
+| 2025-04-14 | `UP-068` · `nv-az` | NVIDIA 亞利桑那州封測計畫列出矽品，未確定商轉日期。 |
+| 2025-11-17 | `DN-034` · `DN-QCT25` | 廣達雲端科技（QCT）介紹將在 SC25 展示的 AI POD，未提供部署紀錄。 |
+| 2026-07-30 | `DN-036` · `DN-WIS26` | NVIDIA 說明緯創沃斯堡 D1 廠生產 GB300，未指明產量。 |
+| 2026-10-30 | `DN-038` · `DN-DSX` | 鴻海介紹 DSX POD 展示。現場驗收須另查。 |
+| 2026-03-03 | `DN-055` · `DN-ING25` | 英邁將 NVIDIA 列為供應商，訂單條款須逐筆確認。 |
+| 2025-09-23 | `DN-053` · `DN-NET25` | NVIDIA 肯定 TD SYNNEX 的經銷表現，未指明特定交貨。 |
+| 2026-11-12 | `DN-080` · `DN-CW26Q3` | CoreWeave 表示使用 NVIDIA GPU，未獨立核實個別設備。 |
+| 2023-08-14 | `DN-062` · `DN-P5` | AWS 7 月公告的 8 月版本說明推出搭載 H100 的 EC2 P5，未指明租戶。 |
+| 2026-03-31 | `FN-036` · `CW-DDTL40` | CoreWeave 申報子公司取得融資額度，母公司僅就特定不當行為提供保證。 |
+| 2026-03-31 | `DN-103` · `DN-CW40` | MUFG Bank, Ltd. 為行政代理行。借款人收到指定 GPU 清單後才須盡商業上合理努力提供副本。 |
+| 2026-03-31 | `FN-030` · `CW-DDTL40A` | MUFG 另以貸款人之一的身分簽約。個別餘額與特定晶片的關係均未確認。 |

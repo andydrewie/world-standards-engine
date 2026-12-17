@@ -5,6 +5,7 @@ import re
 
 from .catalog import CODES, Graph, HERE, PLATES, TAGS, catalog
 from .plates import draw
+from .relationships import crosswalk
 
 INDEX = ("README.md", "README.zh-Hant.md")
 INTRO = (
@@ -47,6 +48,10 @@ READABLE_BASIS = {
     "nv-environment/SOURCES.md": ("Technical sources", "技術來源"),
     "experiments/README.md": ("Experiment", "實驗設計與結果"),
     "experiments/observations.json": ("Daily decisions", "逐日判定"),
+    "nv-upstream/ecosystem.json": ("Supplier records", "上游紀錄"),
+    "nv-downstream/ecosystem.json": ("Systems, distribution and cloud", "系統、經銷與雲端"),
+    "nv-finance/ecosystem.json": ("Financing records", "融資紀錄"),
+    "wse/commerce/ecosystem.py": ("Dated index", "時序索引"),
 }
 
 
@@ -63,7 +68,8 @@ def index(code):
     graphs = [Graph(p, code) for p in PLATES]
     output = [INTRO[lang]]
     for j, label in enumerate(GROUPS):
-        links = [f"[{g.title}](#{g.plate.key})" for g in graphs[3*j:3*j+3]]
+        section = graphs[3*j:] if j == len(GROUPS)-1 else graphs[3*j:3*j+3]
+        links = [f"[{g.title}](#{g.plate.key})" for g in section]
         output.append(" · ".join([f"**{label[lang]}**", *links]))
     for number, g in enumerate(graphs, 1):
         p, slug = g.plate, g.slug
@@ -80,6 +86,8 @@ def index(code):
             ("**Basis**" if not lang else "**依據**") + " · " +
             " · ".join(basis_link(path, lang) for path in p.basis),
         ])
+        if p.key == "ecosystem":
+            output.append(crosswalk(lang))
     return "\n\n".join(output) + "\n"
 
 

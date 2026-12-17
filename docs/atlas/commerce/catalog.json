@@ -197,5 +197,23 @@
       "title": "提早三天，能改變什麼？",
       "summary": "在 2025 年 6 月的虛構訂單中，授權網路使出口商 4 日發現收貨人紀錄不符，雙方直接交換則是 7 日。兩種方式都趕得上 8 日的改約請求期限，內部文件 9 日才到。資料相同時，檢核表與 WSE 建議一致。"
     }
+  },
+  {
+    "id": "ecosystem",
+    "status": "historical",
+    "basis": [
+      "research/commerce/nv-upstream/ecosystem.json",
+      "research/commerce/nv-downstream/ecosystem.json",
+      "research/commerce/nv-finance/ecosystem.json",
+      "wse/commerce/ecosystem.py"
+    ],
+    "en": {
+      "title": "Who does what around NVIDIA?",
+      "summary": "NVIDIA names TSMC and SK hynix as suppliers. System, distribution and cloud records identify separate roles. A different filing names MUFG Bank as agent and a lender to a CoreWeave subsidiary. These records trace no shipment."
+    },
+    "zh": {
+      "title": "NVIDIA 生態系中誰負責什麼？",
+      "summary": "NVIDIA 列出台積電與 SK hynix 為供應商。其他紀錄分別說明系統、經銷及雲端服務角色。另一份申報顯示，MUFG Bank 是 CoreWeave 子公司融資的行政代理行與貸款人之一。這些資料無法追蹤特定出貨。"
+    }
   }
 ]

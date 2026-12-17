@@ -19,7 +19,7 @@ The transaction cases are fictional. Some reuse a lot or invoice to compare sepa
 
 **Disclosure, capital and corrections** · [Can two replies reveal inventory?](#disclosure) · [Can we advance $40,000?](#exposure) · [Could this line make 800 units?](#reconsider)
 
-**NVIDIA and a separate timing test** · [When could H20 risk be tested?](#h20) · [Who benefits from this GPU?](#compute) · [What did three extra days buy?](#receipt)
+**NVIDIA and a separate timing test** · [When could H20 risk be tested?](#h20) · [Who benefits from this GPU?](#compute) · [What did three extra days buy?](#receipt) · [Who does what around NVIDIA?](#ecosystem)
 
 <a name="roles"></a>
 
@@ -224,3 +224,36 @@ In the receipt test, each of three private channels makes the same disputed reco
 [Mermaid](receipt-en.mmd) · [Mobile SVG](receipt-en-small.svg) · [Wide SVG](receipt-en.svg)
 
 **Basis** · [Experiment](../../../research/commerce/experiments/README.md) · [Daily decisions](../../../research/commerce/experiments/observations.json) · [scenarios.py](../../../wse/commerce/scenarios.py)
+
+<a name="ecosystem"></a>
+
+## 13 · Who does what around NVIDIA?
+
+**Historical** · NVIDIA names TSMC and SK hynix as suppliers. System, distribution and cloud records identify separate roles. A different filing names MUFG Bank as agent and a lender to a CoreWeave subsidiary. These records trace no shipment.
+
+<picture>
+  <source media="(max-width: 760px)" srcset="ecosystem-en-small.svg">
+  <img width="100%" src="ecosystem-en.svg" alt="NVIDIA names TSMC and SK hynix as suppliers. System, distribution and cloud records identify separate roles. A different filing names MUFG Bank as agent and a lender to a CoreWeave subsidiary. These records trace no shipment.">
+</picture>
+
+Read each branch separately. A role belongs to the named entity. It does not extend to its group. The lower panel concerns one delayed draw term loan agreement dated 30 March 2026. Its three entries below describe the same financing. Verify any draw, security grant and access to serials independently. Dates identify the public versions used here.
+
+[Mermaid](ecosystem-en.mmd) · [Mobile SVG](ecosystem-en-small.svg) · [Wide SVG](ecosystem-en.svg)
+
+**Basis** · [Supplier records](../../../research/commerce/nv-upstream/ecosystem.json) · [Systems, distribution and cloud](../../../research/commerce/nv-downstream/ecosystem.json) · [Financing records](../../../research/commerce/nv-finance/ecosystem.json) · [Dated index](../../../wse/commerce/ecosystem.py)
+
+| Public version | Row · source | What the record supports |
+| --- | --- | --- |
+| 2026-02-25 | `UP-085` · `nv26` | NVIDIA names TSMC as a foundry. The filing identifies no specific fab or lot. |
+| 2026-02-25 | `UP-082` · `nv26` | The same filing names SK hynix for memory without specifying models or quantities. |
+| 2025-04-14 | `UP-068` · `nv-az` | NVIDIA names SPIL in an Arizona packaging and test plan. The start of operations is unverified. |
+| 2025-11-17 | `DN-034` · `DN-QCT25` | Quanta Cloud Technology (QCT) described its AI POD for SC25 without identifying a deployment. |
+| 2026-07-30 | `DN-036` · `DN-WIS26` | NVIDIA reported GB300 production at Wistron D1 in Fort Worth without specifying output. |
+| 2026-10-30 | `DN-038` · `DN-DSX` | Hon Hai described a DSX POD demonstration. Site acceptance requires separate proof. |
+| 2026-03-03 | `DN-055` · `DN-ING25` | Ingram Micro named NVIDIA as a vendor. Check the terms for each order. |
+| 2025-09-23 | `DN-053` · `DN-NET25` | NVIDIA recognized TD SYNNEX for distribution. No particular delivery is identified. |
+| 2026-11-12 | `DN-080` · `DN-CW26Q3` | CoreWeave reported using NVIDIA GPUs. Individual devices remain unverified. |
+| 2023-08-14 | `DN-062` · `DN-P5` | The August version of the July AWS announcement describes H100 EC2 P5 availability without naming a tenant. |
+| 2026-03-31 | `FN-036` · `CW-DDTL40` | CoreWeave reported a facility for its subsidiary. The parent guarantee covers specified bad acts. |
+| 2026-03-31 | `DN-103` · `DN-CW40` | MUFG Bank, Ltd. is the administrative agent. On receipt of the specified GPU list, the borrower owes commercially reasonable efforts to send copies. |
+| 2026-03-31 | `FN-030` · `CW-DDTL40A` | MUFG also signed as one lender. Its individual balance and any link to a chip remain unknown. |

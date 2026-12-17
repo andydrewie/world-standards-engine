@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="1122" viewBox="0 0 350 1122" lang="zh-Hant" role="img" aria-labelledby="title" aria-describedby="description" font-family="Liberation Sans,Arial,Noto Sans CJK TC,PingFang TC,Microsoft JhengHei,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title id="title">NVIDIA 生態系中誰負責什麼？</title>
+<desc id="description">NVIDIA 列出台積電與 SK hynix 為供應商。其他紀錄分別說明系統、經銷及雲端服務角色。另一份申報顯示，MUFG Bank 是 CoreWeave 子公司融資的行政代理行與貸款人之一。這些資料無法追蹤特定出貨。</desc>
+<!-- Mermaid SHA-256 d9b37f53d9dc185b95e08d1ffd0be058e1627a48f36bbfd26c2a18eb4387a0a0 -->
+<rect x="1" y="1" width="348" height="1120" rx="14" fill="#fbf8ef" stroke="#d5dbcf" stroke-width="1.5"/>
+<g id="masthead">
+<text x="18" y="33" fill="#913d19" font-size="18" font-weight="700" text-anchor="start">13</text>
+<path d="M47.7 18.6L47.7 33" fill="none" stroke="#913d19" stroke-width="2"/>
+<text x="59.4" y="33" fill="#913d19" font-size="18" font-weight="700" text-anchor="start">截至 2026 年 12 月 17 日</text>
+<text x="18" y="72" fill="#0c3436" font-size="30" font-weight="700" text-anchor="start" font-family="Liberation Serif,Times New Roman,Noto Serif CJK TC,Songti TC,serif">NVIDIA 生態系中</text>
+<text x="18" y="106" fill="#0c3436" font-size="30" font-weight="700" text-anchor="start" font-family="Liberation Serif,Times New Roman,Noto Serif CJK TC,Songti TC,serif">誰負責什麼？</text>
+<path d="M18 126L332 126" fill="none" stroke="#a4bcb3" stroke-width="1.5"/>
+</g>
+<g id="role-key">
+<circle cx="25" cy="158" r="9" fill="#ffce8a" stroke="#0c3436" stroke-width="2"/>
+<text x="47" y="166" fill="#0c3436" font-size="24" font-weight="700" text-anchor="start" font-family="Liberation Serif,Times New Roman,Noto Serif CJK TC,Songti TC,serif">NVIDIA</text>
+<text x="332" y="166" fill="#345757" font-size="18" font-weight="400" text-anchor="end">具名角色</text>
+<path d="M25 167V540Q25 551 36 551H49" fill="none" stroke="#527670" stroke-width="2"/>
+</g>
+<g id="role-chip">
+<path d="M25 205L49 205" fill="none" stroke="#527670" stroke-width="2"/>
+<circle cx="25" cy="205" r="3.4" fill="#09685d" stroke="none" stroke-width="2"/>
+<g id="symbol-chip" transform="translate(62 206) scale(0.61)">
+<circle cx="0" cy="0" r="22" fill="#dcefe3" stroke="#0c3436" stroke-width="2.5"/>
+<path d="M0 -21L0 21" fill="none" stroke="#09685d" stroke-width="1.6"/>
+<path d="M-21 0L21 0" fill="none" stroke="#09685d" stroke-width="1.6"/>
+<path d="M10 -19L10 19" fill="none" stroke="#09685d" stroke-width="1.6"/>
+<path d="M-19 10L19 10" fill="none" stroke="#09685d" stroke-width="1.6"/>
+<path d="M-10 -19L-10 19" fill="none" stroke="#09685d" stroke-width="1.6"/>
+<path d="M-19 -10L19 -10" fill="none" stroke="#09685d" stroke-width="1.6"/>
+<path d="M18 -12L18 12" fill="none" stroke="#09685d" stroke-width="1.6"/>
+<path d="M-12 18L12 18" fill="none" stroke="#09685d" stroke-width="1.6"/>
+<path d="M-18 -12L-18 12" fill="none" stroke="#09685d" stroke-width="1.6"/>
+<path d="M-12 -18L12 -18" fill="none" stroke="#09685d" stroke-width="1.6"/>
+<rect x="-9" y="-9" width="8" height="8" rx="0" fill="#ffce8a" stroke="#0c3436" stroke-width="1.5"/>
+<path d="M-4 22L0 18L4 22" fill="#fbf8ef" stroke="#0c3436" stroke-width="2.2"/>
+</g>
+<text x="89" y="213" fill="#09685d" font-size="20" font-weight="700" text-anchor="start">晶片供應</text>
+<text x="332" y="213" fill="#913d19" font-size="18" font-weight="400" text-anchor="end">哪一批？</text>
+<text x="47" y="244" fill="#0c3436" font-size="18" font-weight="700" text-anchor="start">台積電</text>
+<text x="332" y="244" fill="#345757" font-size="18" font-weight="400" text-anchor="end">晶圓代工</text>
+<text x="47" y="271" fill="#0c3436" font-size="18" font-weight="700" text-anchor="start">SK hynix</text>
+<text x="332" y="271" fill="#345757" font-size="18" font-weight="400" text-anchor="end">記憶體</text>
+<text x="47" y="298" fill="#0c3436" font-size="18" font-weight="700" text-anchor="start">矽品</text>
+<text x="332" y="298" fill="#345757" font-size="18" font-weight="400" text-anchor="end">封測計畫</text>
+</g>
+<g id="role-systems">
+<path d="M25 332L49 332" fill="none" stroke="#527670" stroke-width="2"/>
+<circle cx="25" cy="332" r="3.4" fill="#09685d" stroke="none" stroke-width="2"/>
+<g id="symbol-systems" transform="translate(62 333) scale(0.61)">
+<path d="M-19 -17L-7 -23H20V15L9 22H-19Z" fill="#09685d" stroke="#0c3436" stroke-width="2.3"/>
+<path d="M-19 -17H9L20 -23H-7Z" fill="#dcefe3" stroke="#0c3436" stroke-width="2"/>
+<rect x="-19" y="-17" width="28" height="13" rx="1.7" fill="#fffefa" stroke="#0c3436" stroke-width="2"/>
+<path d="M-14 -10.5L-4 -10.5" fill="none" stroke="#09685d" stroke-width="2.3"/>
+<circle cx="3" cy="-10.5" r="1.9" fill="#0c3436" stroke="none" stroke-width="2"/>
+<rect x="-19" y="-4" width="28" height="13" rx="1.7" fill="#fffefa" stroke="#0c3436" stroke-width="2"/>
+<path d="M-14 2.5L-4 2.5" fill="none" stroke="#09685d" stroke-width="2.3"/>
+<circle cx="3" cy="2.5" r="1.9" fill="#0c3436" stroke="none" stroke-width="2"/>
+<rect x="-19" y="9" width="28" height="13" rx="1.7" fill="#ffce8a" stroke="#0c3436" stroke-width="2"/>
+<path d="M-14 15.5L-4 15.5" fill="none" stroke="#09685d" stroke-width="2.3"/>
+<circle cx="3" cy="15.5" r="1.9" fill="#0c3436" stroke="none" stroke-width="2"/>
+</g>
+<text x="89" y="340" fill="#09685d" font-size="20" font-weight="700" text-anchor="start">系統製造與整合</text>
+<text x="332" y="340" fill="#913d19" font-size="18" font-weight="400" text-anchor="end">序號？</text>
+<text x="47" y="371" fill="#0c3436" font-size="18" font-weight="700" text-anchor="start">廣達雲端科技</text>
+<text x="332" y="371" fill="#345757" font-size="18" font-weight="400" text-anchor="end">機櫃設計</text>
+<text x="47" y="398" fill="#0c3436" font-size="18" font-weight="700" text-anchor="start">緯創</text>
+<text x="332" y="398" fill="#345757" font-size="18" font-weight="400" text-anchor="end">生產 GB300</text>
+<text x="47" y="425" fill="#0c3436" font-size="18" font-weight="700" text-anchor="start">鴻海</text>
+<text x="332" y="425" fill="#345757" font-size="18" font-weight="400" text-anchor="end">展示 DSX POD</text>
+</g>
+<g id="role-channel">
+<path d="M25 459L49 459" fill="none" stroke="#527670" stroke-width="2"/>
+<circle cx="25" cy="459" r="3.4" fill="#205477" stroke="none" stroke-width="2"/>
+<g id="symbol-channel" transform="translate(62 460) scale(0.61)">
+<path d="M-20 -10L0 -21L20 -10V11L0 22L-20 11Z" fill="#ffce8a" stroke="#0c3436" stroke-width="2.4"/>
+<path d="M-20 -10L0 0L20 -10L0 -21Z" fill="#fffefa" stroke="#0c3436" stroke-width="2.2"/>
+<path d="M0 0L20 -10V11L0 22Z" fill="#dcebed" stroke="#0c3436" stroke-width="2.2"/>
+<path d="M-12 -15L8 -4V5L13 2V-7L-7 -17Z" fill="#fffefa" stroke="#0c3436" stroke-width="1.9"/>
+<path d="M-14 8L-6 12" fill="none" stroke="#0c3436" stroke-width="2"/>
+</g>
+<text x="89" y="467" fill="#205477" font-size="20" font-weight="700" text-anchor="start">經銷</text>
+<text x="332" y="467" fill="#913d19" font-size="18" font-weight="400" text-anchor="end">買方？</text>
+<text x="47" y="498" fill="#0c3436" font-size="18" font-weight="700" text-anchor="start">英邁</text>
+<text x="332" y="498" fill="#345757" font-size="18" font-weight="400" text-anchor="end">列 NVIDIA 為供應商</text>
+<text x="47" y="525" fill="#0c3436" font-size="18" font-weight="700" text-anchor="start">TD SYNNEX</text>
+<text x="332" y="525" fill="#345757" font-size="18" font-weight="400" text-anchor="end">經銷夥伴獎</text>
+</g>
+<g id="role-cloud">
+<g id="symbol-cloud" transform="translate(62 551) scale(0.61)">
+<path d="M-15 10C-30 10 -29 -10 -15 -10C-10 -26 12 -25 13 -9C29 -10 29 10 15 10Z" fill="#dcebed" stroke="#0c3436" stroke-width="2.5"/>
+<path d="M0 0H-14V18" fill="none" stroke="#205477" stroke-width="2"/>
+<circle cx="-14" cy="18" r="3.5" fill="#ffce8a" stroke="#0c3436" stroke-width="1.8"/>
+<path d="M0 0H0V18" fill="none" stroke="#205477" stroke-width="2"/>
+<circle cx="0" cy="18" r="3.5" fill="#ffce8a" stroke="#0c3436" stroke-width="1.8"/>
+<path d="M0 0H14V18" fill="none" stroke="#205477" stroke-width="2"/>
+<circle cx="14" cy="18" r="3.5" fill="#ffce8a" stroke="#0c3436" stroke-width="1.8"/>
+</g>
+<text x="89" y="558" fill="#205477" font-size="20" font-weight="700" text-anchor="start">雲端服務</text>
+<text x="332" y="558" fill="#913d19" font-size="18" font-weight="400" text-anchor="end">租戶？</text>
+<text x="47" y="589" fill="#0c3436" font-size="18" font-weight="700" text-anchor="start">CoreWeave</text>
+<text x="332" y="589" fill="#345757" font-size="18" font-weight="400" text-anchor="end">使用 GPU</text>
+<text x="47" y="616" fill="#0c3436" font-size="18" font-weight="700" text-anchor="start">AWS</text>
+<text x="332" y="616" fill="#345757" font-size="18" font-weight="400" text-anchor="end">推出 EC2 P5</text>
+</g>
+<g id="separate-facility">
+<rect x="1" y="644" width="348" height="344" rx="0" fill="#dcebed" stroke="none" stroke-width="2"/>
+<text x="18" y="675" fill="#205477" font-size="19" font-weight="700" text-anchor="start">另案融資</text>
+<text x="332" y="675" fill="#205477" font-size="18" font-weight="700" text-anchor="end">DDTL 4.0</text>
+<text x="18" y="700" fill="#345757" font-size="18" font-weight="400" text-anchor="start">2026 年 3 月 31 日申報</text>
+<path d="M18 714L332 714" fill="none" stroke="#527670" stroke-width="1.3"/>
+<circle cx="25" cy="737" r="5.2" fill="#ffce8a" stroke="#205477" stroke-width="1.8"/>
+<text x="44" y="743" fill="#205477" font-size="18" font-weight="700" text-anchor="start">借款人</text>
+<text x="44" y="768" fill="#0c3436" font-size="18" font-weight="400" text-anchor="start">CoreWeave Compute</text>
+<text x="44" y="791" fill="#0c3436" font-size="18" font-weight="400" text-anchor="start">Acquisition Co. VIII, LLC</text>
+<circle cx="25" cy="822" r="5.2" fill="#ffce8a" stroke="#205477" stroke-width="1.8"/>
+<text x="44" y="828" fill="#205477" font-size="18" font-weight="700" text-anchor="start">母公司 · CoreWeave</text>
+<text x="44" y="853" fill="#0c3436" font-size="18" font-weight="400" text-anchor="start">保證責任僅限於</text>
+<text x="44" y="876" fill="#0c3436" font-size="18" font-weight="400" text-anchor="start">特定不當行為</text>
+<circle cx="25" cy="907" r="5.2" fill="#ffce8a" stroke="#205477" stroke-width="1.8"/>
+<text x="44" y="913" fill="#205477" font-size="18" font-weight="700" text-anchor="start">MUFG Bank</text>
+<text x="44" y="938" fill="#0c3436" font-size="18" font-weight="400" text-anchor="start">行政代理行</text>
+<text x="44" y="961" fill="#0c3436" font-size="18" font-weight="400" text-anchor="start">簽約時為貸款人之一</text>
+</g>
+<g id="takeaway">
+<path d="M1 988H349V1107Q349 1121 335 1121H15Q1 1121 1 1107Z" fill="#0c3436" stroke="none" stroke-width="0"/>
+<text x="18" y="1020" fill="#ffce8a" font-size="18" font-weight="700" text-anchor="start">逐筆追查訂單。</text>
+<text x="18" y="1045" fill="#fffefa" font-size="18" font-weight="400" text-anchor="start">僅憑角色無法證實</text>
+<text x="18" y="1070" fill="#fffefa" font-size="18" font-weight="400" text-anchor="start">特定出貨或相關融資。</text>
+<text x="18" y="1106" fill="#dcefe3" font-size="18" font-weight="400" text-anchor="start">歷史紀錄   /   公開紀錄</text>
+</g>
+</svg>

@@ -1,0 +1,45 @@
+flowchart LR
+    accTitle: NVIDIA 生態系中誰負責什麼？
+    %% title: NVIDIA 生態系中<br/>誰負責什麼？
+    accDescr: NVIDIA 列出台積電與 SK hynix 為供應商。其他紀錄分別說明系統、經銷及雲端服務角色。另一份申報顯示，MUFG Bank 是 CoreWeave 子公司融資的行政代理行與貸款人之一。這些資料無法追蹤特定出貨。
+    %% topic: 截至 2026 年 12 月 17 日
+    %% evidence: 具名角色
+    %% scope: 另案融資
+    %% borrower: 借款人
+    %% parent: 母公司
+    hub["NVIDIA"]
+    chip["晶片供應<br/>哪一批？"]
+    foundry["台積電<br/>晶圓代工"]
+    memory["SK hynix<br/>記憶體"]
+    package["矽品<br/>封測計畫"]
+    systems["系統製造與整合<br/>序號？"]
+    rack["廣達雲端科技<br/>機櫃設計"]
+    factory["緯創<br/>生產 GB300"]
+    module["鴻海<br/>展示 DSX POD"]
+    channel["經銷<br/>買方？"]
+    vendor["英邁<br/>列 NVIDIA 為供應商"]
+    award["TD SYNNEX<br/>經銷夥伴獎"]
+    cloud["雲端服務<br/>租戶？"]
+    operator["CoreWeave<br/>使用 GPU"]
+    service["AWS<br/>推出 EC2 P5"]
+    facility["DDTL 4.0<br/>2026 年 3 月 31 日申報"]
+    borrower["CoreWeave Compute<br/>Acquisition Co. VIII, LLC"]
+    bank["MUFG Bank<br/>行政代理行<br/>簽約時為貸款人之一"]
+    parent["CoreWeave<br/>保證責任僅限於<br/>特定不當行為"]
+    action["逐筆追查訂單。<br/>僅憑角色無法證實<br/>特定出貨或相關融資。"]
+    hub --- chip & systems & channel & cloud
+    chip --- foundry & memory & package
+    systems --- rack & factory & module
+    channel --- vendor & award
+    cloud --- operator & service
+    facility ---|借款人| borrower
+    facility --- bank
+    borrower ---|母公司| parent
+    classDef ink fill:#0c3436,color:#fffefa,stroke:#0c3436
+    class hub,action ink
+    classDef makers fill:#dcefe3,color:#0c3436,stroke:#09685d
+    class chip,foundry,memory,package,systems,rack,factory,module makers
+    classDef services fill:#fbf8ef,color:#0c3436,stroke:#205477
+    class channel,vendor,award,cloud,operator,service services
+    classDef separate fill:#dcebed,color:#0c3436,stroke:#205477
+    class facility,borrower,bank,parent separate

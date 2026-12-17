@@ -113,6 +113,16 @@ PLATES = (
         "在收貨測試中，出口商透過三種非公開管道取得同一份爭議紀錄，能使用紀錄的日期不同。"
         "若內部文件也在 6 月 4 日送達，時間優勢就消失。整套實驗以同一套權限條件篩選證據，"
         "檢核表與 WSE 在 4,152 個對照視角的建議全數一致。提出建議不會改變合約。")),
+    Plate("ecosystem", "historical", ("research/commerce/nv-upstream/ecosystem.json",
+                                     "research/commerce/nv-downstream/ecosystem.json",
+                                     "research/commerce/nv-finance/ecosystem.json",
+                                     "wse/commerce/ecosystem.py"), (
+        "Read each branch separately. A role belongs to the named entity. It does not extend to its group. "
+        "The lower panel concerns one delayed draw term loan agreement dated 30 March 2026. "
+        "Its three entries below describe the same financing. Verify any draw, security grant and access to "
+        "serials independently. Dates identify the public versions used here.",
+        "請分支閱讀。具名公司的角色不能推及整個集團。下方另列 2026 年 3 月 30 日簽訂的延遲動支定期貸款協議。"
+        "表末三筆紀錄均指同一筆融資。實際動支、擔保權設定及序號查閱權須另查。日期表示本圖所用公開版本可取得的時間。")),
 )
 
 

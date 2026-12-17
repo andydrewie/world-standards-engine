@@ -107,6 +107,11 @@ The register commands return **demonstration fixtures only**. A real process nee
 | `history --date 2025-04-09 --actor exporter --mode A` | What could a receiving exporter reconsider then? Switch to B and forward to April 15. The financial estimate arrives separately. |
 | `map --date 2025-04-15 --party TSMC` | Which published relationships could a reviewer examine? No particular order is verified. |
 | `trial withdrawal --date 2025-06-04` | What does a discrepancy add while the authorized record is visible? Compare June 8. These are synthetic dates. |
+| `inspection --at 2026-11-16T21:15:11Z` | What could a US public inspection filing justify checking before the printed edition? Check commencement separately. |
+| `principal purchase` | Why can a 40% service share coexist with a concern about an indirect purchaser? |
+| `queue shared` | Compare both orders of arrival. Can a reliable balance still leave an economically poor allocation? |
+| `borrowing partial` | Can a $900,000 cost ceiling satisfy a $1 million ordinary minimum? Check the separate exception. |
+| `wire minute-after --at 12:01` | Repeat at `13:10`. When did the desk learn that the funds had gone? |
 | `roles address` | Was the processor's address omitted when only names were checked? |
 | `trace corrected` | Does a correction change the apparent custody link? See [EPCIS tests](../research/commerce/trace/). |
 | `notice hidden` | Which unreported concern can both parties miss? |

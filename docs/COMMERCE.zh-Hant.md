@@ -107,6 +107,11 @@ python -m wse.commerce balance "$d/orders.json" "$d/receipt.json" --brief zh
 | `history --date 2025-04-09 --actor exporter --mode A` | 出口商何時可重新審查？切換 B，再移至 4 月 15 日，看看費用估計何時才公開。 |
 | `map --date 2025-04-15 --party TSMC` | 當時有哪些公開關係？還缺哪些個別批次資料？ |
 | `trial withdrawal --date 2025-06-04` | 取得許可時可查的矛盾，和 6 月 8 日仍保留的暫停指示有何不同？此為虛構情境。 |
+| `inspection --at 2026-11-16T21:15:11Z` | 美國法規在正式刊登前已供公眾查閱，此時可以先查什麼？生效日仍須另查。 |
+| `principal purchase` | 服務占比四成，為什麼還要查間接採購人？ |
+| `queue shared` | 比較兩種申請順序。正確登錄餘額，是否就能得到最好的配置？ |
+| `borrowing partial` | 成本上限 90 萬美元，能否滿足 100 萬美元的一般最低動支額？另查例外條款。 |
+| `wire minute-after --at 12:01` | 改在 `13:10` 再看。貸方何時才知道款項已匯出？ |
 | `roles address` | 只查姓名或公司名稱，是否忽略實際加工地址？ |
 | `trace corrected` | 更正原始紀錄後，[保管鏈](../research/commerce/trace/README.zh-Hant.md)是否改變？ |
 | `notice hidden` | 當重要事件沒被登錄，雙方可能都忽略什麼？ |

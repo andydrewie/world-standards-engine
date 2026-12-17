@@ -130,11 +130,21 @@ python -m wse.commerce pair changed-user > change.json
 
 The comparison retains 17 supported findings and rechecks 19. Of those, 18 still need evidence. Follow `end-user` to the reviewer and examine the license scope. The handoff changes from `human-review` to `seek-evidence`. Neither permits shipment.
 
-[Example input](cases/commerce/export.json) · [Original assessment](research/commerce/consumer/export.report.json) · [Independent JSON reader](research/commerce/consumer/README.md) · [Two missed referrals](research/commerce/challenge-current/README.md)
+[Original input](cases/commerce/export.json) → [Revised input](cases/commerce/evidence/changed-user.request.json) · [Before and after JSON](cases/commerce/evidence/change.json) · [Exchange format](docs/COMMERCE-PROTOCOL.md) · [Independent JSON reader](research/commerce/consumer/README.md) · [Two missed referrals](research/commerce/challenge-current/README.md)
 
 **Why compare two files?** A [second request for $35,000](research/commerce/extensions/README.md) fits the cash limit. Its genuine invoice predates a payment. Yesterday’s ledger leaves **$34,999.99**. Each request reaches human review alone. `python -m wse.commerce pair older-invoice --brief en` stops the revised proposal and identifies the difference.
 
 **What does a correct total hide?** The two teams’ schedules agree on $10,000. One movement is $1 high and the other $1 low. Compare `python -m wse.commerce values offset --brief en` with `values matched`. The [independent assessment](research/commerce/basis-test/assessment.md) separates shipment evidence, a $10,420 invoice and a $10,250 port value. A source-aware worksheet also caught the error.
+
+### When two correct reviews disagree
+
+| Question | What the second check reveals |
+| --- | --- |
+| Can we accept both orders? | `queue shared` compares two arrival orders. Each request fits on its own. Together they exceed the available quantity by one unit. An [ordered worksheet](research/commerce/desk-race/) did just as well. |
+| Can we borrow the maximum? | `borrowing partial` supports up to $900,000 on cost. The [ordinary minimum](research/commerce/minimum-test/) is $1 million. The agent declined the smaller request. No ordinary amount fits. |
+| Do we still have time? | `wire minute-after --at 12:01` leaves 59 minutes to a deadline. The [13:10 update](docs/atlas/commerce/README.md#wiretime) reveals the assumed wire went out at noon. |
+
+Add `python -m wse.commerce` before a command and `--brief en` after it. Each exercise uses a separate fictional record. [Findings and limits](research/commerce/ASSESSMENT.md) · [Reproduce the checks](research/commerce/VERIFY.md)
 
 ## Can the buyer advance the money?
 

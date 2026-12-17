@@ -130,11 +130,21 @@ python -m wse.commerce pair changed-user > change.json
 
 比對後有 17 項原判定仍有佐證。另重查 19 項，其中 18 項仍待補件。由 `end-user` 找到負責人，再核對許可範圍。下一步由 `human-review`（送交人工決策）改為 `seek-evidence`（補取證據）。兩者均未授權出貨。
 
-[輸入範例](cases/commerce/export.json) · [原始評估](research/commerce/consumer/export.report.json) · [獨立 JSON 檢查工具](research/commerce/consumer/README.zh-Hant.md) · [兩筆未如預期送審的案件](research/commerce/challenge-current/README.md)
+[原提案](cases/commerce/export.json) → [修訂提案](cases/commerce/evidence/changed-user.request.json) · [前後比對 JSON](cases/commerce/evidence/change.json) · [交換規格](docs/COMMERCE-PROTOCOL.zh-Hant.md) · [獨立 JSON 檢查工具](research/commerce/consumer/README.zh-Hant.md) · [兩筆未如預期送審的案件](research/commerce/challenge-current/README.md)
 
 **為什麼要前後比對？** [第二次申請 35,000 美元](research/commerce/extensions/README.md)符合現金限額，但所附的真實發票早於上次付款。昨天的明細只剩 **34,999.99 美元**可付。分開看，兩次都可送審。用 `python -m wse.commerce pair older-invoice --brief zh` 比對，便能找出須暫停的原因。[閱讀 NVIDIA 完整研究](research/commerce/NVIDIA.zh-Hant.md)
 
 **總額對了，逐筆也對嗎？** 兩份紀錄合計都是 10,000 美元。第一批多記 1 美元，第二批少記 1 美元。執行 `python -m wse.commerce values offset --brief zh`，再將 `offset` 改成 `matched`。[獨立測試](research/commerce/basis-test/assessment.md)另列 10,420 美元發票、10,250 美元出口地價值及逐批動用額度。取得相同資料的試算表也找出這兩筆差異。
+
+### 兩邊都核對過，合起來為什麼還有問題？
+
+| 決策 | 多核對一項條件後的發現 |
+| --- | --- |
+| 兩張訂單都能接嗎？ | `queue shared` 比較兩種到件順序。各自看都在額度內，合計卻超出一台。[按序登錄的試算表](research/commerce/desk-race/README.zh-Hant.md)也能找出差異。 |
+| 能按上限動支嗎？ | `borrowing partial` 依成本最多支持 90 萬美元。[一般最低動支額](research/commerce/minimum-test/)為 100 萬美元，代理行已拒絕這次例外申請，沒有符合兩項條件的一般金額。 |
+| 還來得及嗎？ | `wire minute-after --at 12:01` 顯示距期限還有 59 分鐘。[13:10 收到的紀錄](docs/atlas/commerce/README.zh-Hant.md#wiretime)才顯示，在這個假設中，中午已匯出。 |
+
+指令前加 `python -m wse.commerce`，末尾加 `--brief zh`。三個練習各用獨立的虛構資料。[成果與限制](research/commerce/ASSESSMENT.zh-Hant.md) · [重現與驗證](research/commerce/VERIFY.md)
 
 ## 這筆預付款能付嗎？
 

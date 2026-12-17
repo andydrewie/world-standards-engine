@@ -1,0 +1,486 @@
+{
+  "counts": {
+    "originalsInRegister": 94,
+    "overlapWithPriorRegister": 27,
+    "passageLocators": 183,
+    "inlineObservations": 595,
+    "periods": 20,
+    "datesWithEarlierResults": 9,
+    "eventRows": 55,
+    "mapRows": 61,
+    "conditionalRows": 100
+  },
+  "completedUtc": "2026-12-17T12:06:20Z",
+  "originalChecks": [
+    {
+      "id": "CFO-FY2022",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "ER-FY2022",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-FY2022",
+      "passages": 3,
+      "inlineFacts": 26
+    },
+    {
+      "id": "CFO-FY2023Q1",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "ER-FY2023Q1",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-FY2023Q1",
+      "passages": 1,
+      "inlineFacts": 24
+    },
+    {
+      "id": "NV-PRELIM",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "CFO-FY2023Q2",
+      "passages": 2,
+      "inlineFacts": 0
+    },
+    {
+      "id": "ER-FY2023Q2",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-FY2023Q2",
+      "passages": 2,
+      "inlineFacts": 26
+    },
+    {
+      "id": "NV-NOTICE22",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-AUTH22",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "CFO-FY2023Q3",
+      "passages": 2,
+      "inlineFacts": 0
+    },
+    {
+      "id": "ER-FY2023Q3",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-FY2023Q3",
+      "passages": 1,
+      "inlineFacts": 27
+    },
+    {
+      "id": "CFO-FY2023",
+      "passages": 2,
+      "inlineFacts": 0
+    },
+    {
+      "id": "ER-FY2023",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-FY2023",
+      "passages": 2,
+      "inlineFacts": 28
+    },
+    {
+      "id": "CFO-FY2024Q1",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "ER-FY2024Q1",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-FY2024Q1",
+      "passages": 1,
+      "inlineFacts": 26
+    },
+    {
+      "id": "CFO-FY2024Q2",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "ER-FY2024Q2",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-FY2024Q2",
+      "passages": 1,
+      "inlineFacts": 28
+    },
+    {
+      "id": "NV-RULE23",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-ACCEL23",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "CFO-FY2024Q3",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "ER-FY2024Q3",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-FY2024Q3",
+      "passages": 1,
+      "inlineFacts": 29
+    },
+    {
+      "id": "CFO-FY2024",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "ER-FY2024",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-FY2024",
+      "passages": 1,
+      "inlineFacts": 29
+    },
+    {
+      "id": "CFO-FY2025Q1",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "ER-FY2025Q1",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-FY2025Q1",
+      "passages": 1,
+      "inlineFacts": 29
+    },
+    {
+      "id": "CFO-FY2025Q2",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "ER-FY2025Q2",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-FY2025Q2",
+      "passages": 1,
+      "inlineFacts": 33
+    },
+    {
+      "id": "OA-REV24",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "CFO-FY2025Q3",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "ER-FY2025Q3",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-FY2025Q3",
+      "passages": 1,
+      "inlineFacts": 33
+    },
+    {
+      "id": "NV-DIFF25",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "CFO-FY2025",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "ER-FY2025",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-FY2025",
+      "passages": 9,
+      "inlineFacts": 33
+    },
+    {
+      "id": "CW-C1",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "CW-C2",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "CW-IPO",
+      "passages": 4,
+      "inlineFacts": 0
+    },
+    {
+      "id": "CW-REV",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-H20",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "CFO-FY2026Q1",
+      "passages": 4,
+      "inlineFacts": 0
+    },
+    {
+      "id": "ER-FY2026Q1",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-FY2026Q1",
+      "passages": 6,
+      "inlineFacts": 32
+    },
+    {
+      "id": "CFO-FY2026Q2",
+      "passages": 3,
+      "inlineFacts": 0
+    },
+    {
+      "id": "ER-FY2026Q2",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-FY2026Q2",
+      "passages": 5,
+      "inlineFacts": 33
+    },
+    {
+      "id": "CW-ORDER",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-OAI",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "CW-MSA",
+      "passages": 4,
+      "inlineFacts": 0
+    },
+    {
+      "id": "CFO-FY2026Q3",
+      "passages": 2,
+      "inlineFacts": 0
+    },
+    {
+      "id": "ER-FY2026Q3",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-FY2026Q3",
+      "passages": 2,
+      "inlineFacts": 34
+    },
+    {
+      "id": "CW-EQUITY",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-CW",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "CFO-FY2026",
+      "passages": 2,
+      "inlineFacts": 0
+    },
+    {
+      "id": "ER-FY2026",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-FY2026",
+      "passages": 5,
+      "inlineFacts": 30
+    },
+    {
+      "id": "OA-ROUND",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "CW-DDTL40",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "CW-DDTL40A",
+      "passages": 2,
+      "inlineFacts": 0
+    },
+    {
+      "id": "OA-CLOSE",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "CFO-FY2027Q1",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "ER-FY2027Q1",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-FY2027Q1",
+      "passages": 3,
+      "inlineFacts": 31
+    },
+    {
+      "id": "NV-PRICE",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-OFFER",
+      "passages": 3,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-CLOSE",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-UW",
+      "passages": 3,
+      "inlineFacts": 0
+    },
+    {
+      "id": "CW-DDTL55",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "CW-DDTL55A",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-PLATFORMS",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-PORTS",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "CFO-FY2027Q2",
+      "passages": 3,
+      "inlineFacts": 0
+    },
+    {
+      "id": "ER-FY2027Q2",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-FY2027Q2",
+      "passages": 10,
+      "inlineFacts": 32
+    },
+    {
+      "id": "NV-GFORM",
+      "passages": 3,
+      "inlineFacts": 0
+    },
+    {
+      "id": "CW-26Q3",
+      "passages": 2,
+      "inlineFacts": 0
+    },
+    {
+      "id": "CFO-FY2027Q3",
+      "passages": 5,
+      "inlineFacts": 0
+    },
+    {
+      "id": "ER-FY2027Q3",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-NT",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "NV-FY2027Q3",
+      "passages": 23,
+      "inlineFacts": 32
+    },
+    {
+      "id": "CW-DDTL45",
+      "passages": 1,
+      "inlineFacts": 0
+    },
+    {
+      "id": "CW-DDTL45A",
+      "passages": 1,
+      "inlineFacts": 0
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "unit": "USDm, nominal, before tax",
+  "meaning": "Entirely hypothetical decision inputs, including dates expressed as days since a fictional commitment. No calibrated probability, exposure share, financing quote or contractual permission.",
+  "simpleDiscountPct": "8",
+  "yearDays": 365,
+  "option": {
+    "poolSharesBp": [1,10,100],
+    "purchaseDay": 365,
+    "materialReuseDay": 540,
+    "fallbackRecoveryOfCostPct": "35",
+    "exerciseDeadlineDayInclusive": 120,
+    "cancellationFeePct": "10",
+    "optionPremiumPct": "1",
+    "incrementalReviewUSDm": "0.040",
+    "falseHoldUSDm": "0.025",
+    "eventWeightsPct": [0,5,20,100],
+    "comparisons": [
+      {"id":"buy-right","conventionalDay":130,"candidateDay":110,"conventionalRight":false,"candidateRight":true,"exercisablePct":25},
+      {"id":"info-only","conventionalDay":130,"candidateDay":110,"conventionalRight":true,"candidateRight":true,"exercisablePct":25},
+      {"id":"parity","conventionalDay":110,"candidateDay":110,"conventionalRight":true,"candidateRight":true,"exercisablePct":25},
+      {"id":"no-right","conventionalDay":130,"candidateDay":110,"conventionalRight":false,"candidateRight":false,"exercisablePct":0},
+      {"id":"last-day","conventionalDay":130,"candidateDay":120,"conventionalRight":true,"candidateRight":true,"exercisablePct":25},
+      {"id":"expired","conventionalDay":130,"candidateDay":121,"conventionalRight":true,"candidateRight":true,"exercisablePct":25},
+      {"id":"slower","conventionalDay":110,"candidateDay":121,"conventionalRight":true,"candidateRight":true,"exercisablePct":25},
+      {"id":"full-flex","conventionalDay":130,"candidateDay":110,"conventionalRight":true,"candidateRight":true,"exercisablePct":100}
+    ]
+  },
+  "reuse": {
+    "invoiceFaceUSDm": "100",
+    "firmCashStillDueUSDm": "60",
+    "netMaterialValueUSDm": "45",
+    "reuseDay": 60,
+    "requalifyAndAdaptUSDm": "10",
+    "displacedContributionUSDm": "15",
+    "discountsPct": [5,25,50],
+    "receiptDays": [45,180,365]
+  },
+  "import": {
+    "baseInvoiceUSDm": "100",
+    "incrementalProductUSDm": "68",
+    "inspectionAndHandlingUSDm": "4",
+    "compliantAlternativeContributionUSDm": "12",
+    "customsValuesUSDm": [40,60,80],
+    "receiptDays": [90,365],
+    "hypotheticalPassThroughPct": [0,50,100]
+  },
+  "credit": {
+    "invoiceUSDm": "100",
+    "referenceDays": 30,
+    "collectionDays": [90,180,365],
+    "syntheticRateAdditionsBp": [0,300,600]
+  },
+  "secured": {
+    "saleDays": [0,365,730],
+    "noncurrentHaircutsPct": [0,10,25,50],
+    "currentCollectiblePct": "70",
+    "seniorAndSaleCostsUSDm": "100",
+    "fundingBlockUSDm": "100",
+    "sofrScenariosPct": [0,3,5],
+    "fundingDays": 30,
+    "dayBasis": 360
+  },
+  "cloud": {
+    "periodCapUSDm": "100",
+    "thirdPartyUsePct": [0,60,95,100],
+    "economicUsePctOfResidual": "30"
+  },
+  "support": {
+    "effectiveGuaranteedSliceUSDm": "100",
+    "netReplacementProceedsUSDm": [20,50,100],
+    "laterReimbursementPct": [0,25,100],
+    "reimbursementDays": 365
+  }
+}

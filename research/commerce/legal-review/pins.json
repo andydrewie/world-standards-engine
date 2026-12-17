@@ -1,0 +1,705 @@
+{
+  "normalization": "Raw body SHA256, point-in-time P by ElementTree itertext or table TD joined with |. PDF page via pdftotext -raw, one-based line and page. NFKC and collapse whitespace for text SHA256. eCFR edition is snapshot date. For Federal Register and BIS see document date.",
+  "sources": [
+    {
+      "key": "bisMayFAQ",
+      "source": "bisMayFAQ",
+      "url": "https://www.bis.gov/media/documents/May-31-FAQ.pdf",
+      "observed": "2026-12-17T16:52:16+00:00",
+      "httpStatus": 200,
+      "bytes": 105172,
+      "sha256": "8dd58516939f25012f9e22ed54fe07cd36867403c0e5adc9b7392098460d39c0",
+      "pinned": true,
+      "locatorPins": [
+        {
+          "locator": "BIS Q1 A1, June 17 FAQ referring to May 31, 2026 guidance",
+          "pdfPage": 1,
+          "rawLineSpanInclusive": [
+            1,
+            11
+          ],
+          "textSha256": "1b25425817a3e6870e790836671945075f32eb8e3a19d3f6be1c1c64192159dc"
+        }
+      ],
+      "edition": "2026-06-17",
+      "publication": "2026-06-17",
+      "force": "agency guidance"
+    },
+    {
+      "key": "bisRemoteFAQ",
+      "source": "bisRemoteFAQ",
+      "url": "https://www.bis.gov/media/documents/faq-12.1.2026.pdf",
+      "observed": "2026-12-17T16:52:17+00:00",
+      "httpStatus": 200,
+      "bytes": 130715,
+      "sha256": "502208c9768fdbc2fff20468179d7343e8941f11352d6fc72bb42733934b350e",
+      "pinned": true,
+      "locatorPins": [
+        {
+          "locator": "BIS Remote Access Rule FAQ Q1 A1, existing access and 744.23 examples",
+          "pdfPage": 1,
+          "rawLineSpanInclusive": [
+            1,
+            39
+          ],
+          "textSha256": "9818421e794d8e379fe53c1d6ea2480d812c668b8e460e8a34c215a36f8a500d"
+        },
+        {
+          "locator": "BIS Remote Access Rule FAQ Q1 continuation and Q2",
+          "pdfPage": 2,
+          "rawLineSpanInclusive": [
+            1,
+            24
+          ],
+          "textSha256": "6485d63ef2a0fba2b9279a338a53c0ea666a7729d680784a1f5e35f682f309c0"
+        }
+      ],
+      "edition": "2026-12-01",
+      "publication": "2026-12-01",
+      "force": "agency guidance"
+    },
+    {
+      "key": "ear74022026-11-19",
+      "source": "ear7402",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-19/title-15.xml?section=740.2",
+      "observed": "2026-12-17T16:57:35+00:00",
+      "httpStatus": 200,
+      "bytes": 19778,
+      "sha256": "eba994bd73253fb31772906ce8a043f65d343831b0e6a550fff7afe3040fb35d",
+      "pinned": true,
+      "locatorPins": [
+        {
+          "locator": "§740.2(a)(9)(ii) head and item",
+          "PZeroBased": 29,
+          "textSha256": "15d620d2cc492c7c00c71a365f4618a5c02b09ee372719b7c5b64e483d1b5235"
+        },
+        {
+          "locator": "§740.2(a)(9)(ii)(A)",
+          "PZeroBased": 30,
+          "textSha256": "2473073bf0bd65ddca2c8391c8b0d81b9067706c096b6d8aa93c9f22869733fa"
+        }
+      ],
+      "edition": "2026-11-19",
+      "publication": null,
+      "force": "codified text via editorial point-in-time eCFR"
+    },
+    {
+      "key": "ear74022026-12-15",
+      "source": "ear7402",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-15.xml?section=740.2",
+      "observed": "2026-12-17T16:57:35+00:00",
+      "httpStatus": 200,
+      "bytes": 20215,
+      "sha256": "c97a729b9e52364b573b8d1a7fe83b2922d3000dca7b2daa9fff6aee0a888c36",
+      "pinned": true,
+      "locatorPins": [
+        {
+          "locator": "§740.2(a)(9)(ii) head and item",
+          "PZeroBased": 29,
+          "textSha256": "15d620d2cc492c7c00c71a365f4618a5c02b09ee372719b7c5b64e483d1b5235"
+        },
+        {
+          "locator": "§740.2(a)(9)(ii)(A)",
+          "PZeroBased": 30,
+          "textSha256": "2473073bf0bd65ddca2c8391c8b0d81b9067706c096b6d8aa93c9f22869733fa"
+        }
+      ],
+      "edition": "2026-12-15",
+      "publication": null,
+      "force": "codified text via editorial point-in-time eCFR"
+    },
+    {
+      "key": "ear740s12026-11-18",
+      "source": "ear740s1",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-18/title-15.xml?part=740&appendix=Supplement%20No.%201%20to%20Part%20740",
+      "observed": "2026-12-17T16:54:30+00:00",
+      "httpStatus": 200,
+      "bytes": 39868,
+      "sha256": "4bfd7a84f343176022812921867de01b4292e5d12fd476826e901b0431d22e9a",
+      "pinned": true,
+      "locatorPins": [
+        {
+          "locator": "Part 740 Supplement 1, A:5 Japan",
+          "textSha256": "15faabf302520abb0542dc3bfbad6af813f176eee09ad7cf8f8b3581018367bb"
+        },
+        {
+          "locator": "Part 740 Supplement 1, A:6 Singapore",
+          "textSha256": "fffcfaf5c9a506b946217b7db79a56495eb2647376a18dcb523095ea75fb8d5e"
+        },
+        {
+          "locator": "Part 740 Supplement 1, A:6 Taiwan",
+          "textSha256": "5dff0331ee37d8d37f08e41864a52cc7c1fbc12083bb53456759a4dcebd3b1b2"
+        },
+        {
+          "locator": "Part 740 Supplement 1, D:5 China (PRC)",
+          "textSha256": "f8d869f6e1442491edb5d74a2f177fbf82b3c6d1cb9c3b6314e392771a30e6b0"
+        }
+      ],
+      "edition": "2026-11-18",
+      "publication": null,
+      "force": "codified text via editorial point-in-time eCFR"
+    },
+    {
+      "key": "ear740s12026-11-19",
+      "source": "ear740s1",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-19/title-15.xml?part=740&appendix=Supplement%20No.%201%20to%20Part%20740",
+      "observed": "2026-12-17T16:52:17+00:00",
+      "httpStatus": 200,
+      "bytes": 39868,
+      "sha256": "4bfd7a84f343176022812921867de01b4292e5d12fd476826e901b0431d22e9a",
+      "pinned": true,
+      "locatorPins": [
+        {
+          "locator": "Part 740 Supplement 1, A:5 Japan",
+          "textSha256": "15faabf302520abb0542dc3bfbad6af813f176eee09ad7cf8f8b3581018367bb"
+        },
+        {
+          "locator": "Part 740 Supplement 1, A:6 Singapore",
+          "textSha256": "fffcfaf5c9a506b946217b7db79a56495eb2647376a18dcb523095ea75fb8d5e"
+        },
+        {
+          "locator": "Part 740 Supplement 1, A:6 Taiwan",
+          "textSha256": "5dff0331ee37d8d37f08e41864a52cc7c1fbc12083bb53456759a4dcebd3b1b2"
+        },
+        {
+          "locator": "Part 740 Supplement 1, D:5 China (PRC)",
+          "textSha256": "f8d869f6e1442491edb5d74a2f177fbf82b3c6d1cb9c3b6314e392771a30e6b0"
+        }
+      ],
+      "edition": "2026-11-19",
+      "publication": null,
+      "force": "codified text via editorial point-in-time eCFR"
+    },
+    {
+      "key": "ear740s12026-12-15",
+      "source": "ear740s1",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-15.xml?part=740&appendix=Supplement%20No.%201%20to%20Part%20740",
+      "observed": "2026-12-17T16:54:30+00:00",
+      "httpStatus": 200,
+      "bytes": 39751,
+      "sha256": "a9251e1571a8169e9d4748504cda9b1519cdc61dd1e1aafa3e6763775427829d",
+      "pinned": true,
+      "locatorPins": [
+        {
+          "locator": "Part 740 Supplement 1, A:5 Japan",
+          "textSha256": "15faabf302520abb0542dc3bfbad6af813f176eee09ad7cf8f8b3581018367bb"
+        },
+        {
+          "locator": "Part 740 Supplement 1, A:6 Singapore",
+          "textSha256": "fffcfaf5c9a506b946217b7db79a56495eb2647376a18dcb523095ea75fb8d5e"
+        },
+        {
+          "locator": "Part 740 Supplement 1, A:6 Taiwan",
+          "textSha256": "5dff0331ee37d8d37f08e41864a52cc7c1fbc12083bb53456759a4dcebd3b1b2"
+        },
+        {
+          "locator": "Part 740 Supplement 1, D:5 China (PRC)",
+          "textSha256": "f8d869f6e1442491edb5d74a2f177fbf82b3c6d1cb9c3b6314e392771a30e6b0"
+        }
+      ],
+      "edition": "2026-12-15",
+      "publication": null,
+      "force": "codified text via editorial point-in-time eCFR"
+    },
+    {
+      "key": "ear74262026-11-18",
+      "source": "ear7426",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-18/title-15.xml?section=742.6",
+      "observed": "2026-12-17T16:52:17+00:00",
+      "httpStatus": 200,
+      "bytes": 38154,
+      "sha256": "bcf06fc6d436ce43172ddf51fada484c09b5536f76a4a69a944f0c1e2cd34eb7",
+      "pinned": true,
+      "locatorPins": [
+        {
+          "locator": "§742.6(a)(6)(iii)(A)",
+          "PZeroBased": 18,
+          "textSha256": "e3243827bda0eb56d679b40b1e97404546937589171cc5b4791551c5cec4942c"
+        }
+      ],
+      "edition": "2026-11-18",
+      "publication": null,
+      "force": "codified text via editorial point-in-time eCFR"
+    },
+    {
+      "key": "ear74262026-11-19",
+      "source": "ear7426",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-19/title-15.xml?section=742.6",
+      "observed": "2026-12-17T16:52:22+00:00",
+      "httpStatus": 200,
+      "bytes": 33421,
+      "sha256": "fbb4212fdb5104eccf88922715ebfdde1fbc19119e4e55338ae7a02344b6526a",
+      "pinned": true,
+      "locatorPins": [
+        {
+          "locator": "§742.6(a)(6)(iii)(A)",
+          "PZeroBased": 18,
+          "textSha256": "0f07c6b6b62d711b71688057e96bc3f84e1706931363bf0bc272c06c3747f5c6"
+        },
+        {
+          "locator": "§742.6(a)(6)(iii)(A)(1)",
+          "PZeroBased": 19,
+          "textSha256": "10377602dcad6e78cea81ef1db360a251207d953f03079a876688b11e00a3009"
+        },
+        {
+          "locator": "§742.6(a)(6)(iii)(A)(1), Note 1",
+          "PZeroBased": 20,
+          "textSha256": "0bc20f672e536f59e783b5b0e30cd2872f41018aca2978f9f1e075cde8066ef9"
+        }
+      ],
+      "edition": "2026-11-19",
+      "publication": null,
+      "force": "codified text via editorial point-in-time eCFR"
+    },
+    {
+      "key": "ear74262026-12-15",
+      "source": "ear7426",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-15.xml?section=742.6",
+      "observed": "2026-12-17T16:52:23+00:00",
+      "httpStatus": 200,
+      "bytes": 35069,
+      "sha256": "6a0519419545c3a6b3c807ca626aaa66e66d48eafef16bc9dc0ae2eaf4dc29db",
+      "pinned": true,
+      "locatorPins": [
+        {
+          "locator": "§742.6(a)(6)(iii)(A)",
+          "PZeroBased": 18,
+          "textSha256": "0f07c6b6b62d711b71688057e96bc3f84e1706931363bf0bc272c06c3747f5c6"
+        },
+        {
+          "locator": "§742.6(a)(6)(iii)(A)(1)",
+          "PZeroBased": 19,
+          "textSha256": "10377602dcad6e78cea81ef1db360a251207d953f03079a876688b11e00a3009"
+        },
+        {
+          "locator": "§742.6(a)(6)(iii)(A)(1), Note 1",
+          "PZeroBased": 20,
+          "textSha256": "0bc20f672e536f59e783b5b0e30cd2872f41018aca2978f9f1e075cde8066ef9"
+        }
+      ],
+      "edition": "2026-12-15",
+      "publication": null,
+      "force": "codified text via editorial point-in-time eCFR"
+    },
+    {
+      "key": "ear744232026-11-18",
+      "source": "ear74423",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-18/title-15.xml?section=744.23",
+      "observed": "2026-12-17T16:52:27+00:00",
+      "httpStatus": 200,
+      "bytes": 11700,
+      "sha256": "e7fc22d788f51d2f6bd4d3f51c04939f387476d151407827c00da795ea858cbb",
+      "pinned": true,
+      "locatorPins": [
+        {
+          "locator": "§744.23(a), knowledge chapeau",
+          "PZeroBased": 0,
+          "textSha256": "1244e6ee354239a8f229a5dcbc0755daf83e280ea48a98cb0db800ca87483999"
+        },
+        {
+          "locator": "§744.23(a)(3)(i)(A)",
+          "PZeroBased": 9,
+          "textSha256": "b47e668b2dd66ca716b7f2d2faf0d9e6664feb1e76fd0aacf159143b1a0ad1fc"
+        }
+      ],
+      "edition": "2026-11-18",
+      "publication": null,
+      "force": "codified text via editorial point-in-time eCFR"
+    },
+    {
+      "key": "ear744232026-11-19",
+      "source": "ear74423",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-19/title-15.xml?section=744.23",
+      "observed": "2026-12-17T16:52:32+00:00",
+      "httpStatus": 200,
+      "bytes": 12034,
+      "sha256": "a1447dd8cf40f28cc15b3dd1a902b920bc226ec992a8348130084d74e82e4726",
+      "pinned": true,
+      "locatorPins": [
+        {
+          "locator": "§744.23(a), knowledge chapeau",
+          "PZeroBased": 0,
+          "textSha256": "1244e6ee354239a8f229a5dcbc0755daf83e280ea48a98cb0db800ca87483999"
+        },
+        {
+          "locator": "§744.23(a)(3)(i)(A)",
+          "PZeroBased": 9,
+          "textSha256": "c6b22ebe75855d2de36118544bbf382dd16c7eb7ae451d0046c2b109b4db5c65"
+        },
+        {
+          "locator": "§744.23(a)(5)",
+          "PZeroBased": 24,
+          "textSha256": "1f38b1339527821fb011dbe7d54bc5839d05aac29a45791d8d3e7b7140fa04c4"
+        },
+        {
+          "locator": "§744.23(b)",
+          "PZeroBased": 25,
+          "textSha256": "ebaf474fa13e7306e6768934be54eeb218dfa095a7a840b4dc3e4c439157886c"
+        },
+        {
+          "locator": "§744.23(c)",
+          "PZeroBased": 26,
+          "textSha256": "0ef813d717ca5e224de0fbdcd02945da9b899771114f33efbf0a6d72d0b682b4"
+        },
+        {
+          "locator": "§744.23(d)",
+          "PZeroBased": 27,
+          "textSha256": "1f415461d8ede313a334c2febe74d22b2d1c576837aacecfaca9bc2943436585"
+        }
+      ],
+      "edition": "2026-11-19",
+      "publication": null,
+      "force": "codified text via editorial point-in-time eCFR"
+    },
+    {
+      "key": "ear744232026-12-15",
+      "source": "ear74423",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-15.xml?section=744.23",
+      "observed": "2026-12-17T16:52:33+00:00",
+      "httpStatus": 200,
+      "bytes": 12034,
+      "sha256": "a1447dd8cf40f28cc15b3dd1a902b920bc226ec992a8348130084d74e82e4726",
+      "pinned": true,
+      "locatorPins": [
+        {
+          "locator": "§744.23(a), knowledge chapeau",
+          "PZeroBased": 0,
+          "textSha256": "1244e6ee354239a8f229a5dcbc0755daf83e280ea48a98cb0db800ca87483999"
+        },
+        {
+          "locator": "§744.23(a)(3)(i)(A)",
+          "PZeroBased": 9,
+          "textSha256": "c6b22ebe75855d2de36118544bbf382dd16c7eb7ae451d0046c2b109b4db5c65"
+        },
+        {
+          "locator": "§744.23(a)(5)",
+          "PZeroBased": 24,
+          "textSha256": "1f38b1339527821fb011dbe7d54bc5839d05aac29a45791d8d3e7b7140fa04c4"
+        },
+        {
+          "locator": "§744.23(b)",
+          "PZeroBased": 25,
+          "textSha256": "ebaf474fa13e7306e6768934be54eeb218dfa095a7a840b4dc3e4c439157886c"
+        },
+        {
+          "locator": "§744.23(c)",
+          "PZeroBased": 26,
+          "textSha256": "0ef813d717ca5e224de0fbdcd02945da9b899771114f33efbf0a6d72d0b682b4"
+        },
+        {
+          "locator": "§744.23(d)",
+          "PZeroBased": 27,
+          "textSha256": "1f415461d8ede313a334c2febe74d22b2d1c576837aacecfaca9bc2943436585"
+        }
+      ],
+      "edition": "2026-12-15",
+      "publication": null,
+      "force": "codified text via editorial point-in-time eCFR"
+    },
+    {
+      "key": "ear744242026-11-19",
+      "source": "ear74424",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-19/title-15.xml?section=744.24",
+      "observed": "2026-12-17T16:52:37+00:00",
+      "httpStatus": 200,
+      "bytes": 9751,
+      "sha256": "7d8c5bbaedfb5c59f4dd5d50586fae6db9e7cdff87b63398efa33b8bea6654e7",
+      "pinned": true,
+      "locatorPins": [
+        {
+          "locator": "§744.24(a)(1)",
+          "PZeroBased": 0,
+          "textSha256": "b77bd241291d8408676f23f4749aa3c8f62df07e4251ee9dce92b8d01226373c"
+        },
+        {
+          "locator": "§744.24(a)(1) Note 3",
+          "PZeroBased": 3,
+          "textSha256": "4fe23ad2767cd1e2d980413f8635ba8833cfcd8695821254623de2a0c359f106"
+        },
+        {
+          "locator": "§744.24(b)(1)",
+          "PZeroBased": 5,
+          "textSha256": "30527793bc2f6843b2ad16a9116b24af749788335f7cef4fe259f83705cf1df4"
+        },
+        {
+          "locator": "§744.24(b)(2)",
+          "PZeroBased": 6,
+          "textSha256": "13b5a165e3a50aa96af6342afb6382a9709db79e14208a42a624cb777c958ea7"
+        },
+        {
+          "locator": "§744.24(e)",
+          "PZeroBased": 14,
+          "textSha256": "82ae1855e5a23244bed9cbf0b7218df680a82130685f7b08ffd82413160857fa"
+        }
+      ],
+      "edition": "2026-11-19",
+      "publication": null,
+      "force": "codified text via editorial point-in-time eCFR"
+    },
+    {
+      "key": "ear744242026-12-15",
+      "source": "ear74424",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-15.xml?section=744.24",
+      "observed": "2026-12-17T16:52:38+00:00",
+      "httpStatus": 200,
+      "bytes": 9751,
+      "sha256": "7d8c5bbaedfb5c59f4dd5d50586fae6db9e7cdff87b63398efa33b8bea6654e7",
+      "pinned": true,
+      "locatorPins": [
+        {
+          "locator": "§744.24(a)(1)",
+          "PZeroBased": 0,
+          "textSha256": "b77bd241291d8408676f23f4749aa3c8f62df07e4251ee9dce92b8d01226373c"
+        },
+        {
+          "locator": "§744.24(a)(1) Note 3",
+          "PZeroBased": 3,
+          "textSha256": "4fe23ad2767cd1e2d980413f8635ba8833cfcd8695821254623de2a0c359f106"
+        },
+        {
+          "locator": "§744.24(b)(1)",
+          "PZeroBased": 5,
+          "textSha256": "30527793bc2f6843b2ad16a9116b24af749788335f7cef4fe259f83705cf1df4"
+        },
+        {
+          "locator": "§744.24(b)(2)",
+          "PZeroBased": 6,
+          "textSha256": "13b5a165e3a50aa96af6342afb6382a9709db79e14208a42a624cb777c958ea7"
+        },
+        {
+          "locator": "§744.24(e)",
+          "PZeroBased": 14,
+          "textSha256": "82ae1855e5a23244bed9cbf0b7218df680a82130685f7b08ffd82413160857fa"
+        }
+      ],
+      "edition": "2026-12-15",
+      "publication": null,
+      "force": "codified text via editorial point-in-time eCFR"
+    },
+    {
+      "key": "ear74852026-11-18",
+      "source": "ear7485",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-18/title-15.xml?section=748.5",
+      "observed": "2026-12-17T16:54:30+00:00",
+      "httpStatus": 200,
+      "bytes": 2363,
+      "sha256": "0d5e6713df78286b9c069d87df07445473406eb0f987edb2c415bfd9b8874331",
+      "pinned": true,
+      "locatorPins": [
+        {
+          "locator": "§748.5(c) Purchaser",
+          "PZeroBased": 3,
+          "textSha256": "12aa7ea2e51593ca863509662f5b844ccce2cf6ab69edc3bc52c983aff8def12"
+        },
+        {
+          "locator": "§748.5(d) Intermediate consignee",
+          "PZeroBased": 4,
+          "textSha256": "b1a2b863148c3ab9aa8d48b1d2a33023c949b27323f0be4b7ac3b118a7072e21"
+        },
+        {
+          "locator": "§748.5(e) Ultimate consignee",
+          "PZeroBased": 5,
+          "textSha256": "034b802e69604df8e8bf95e569d0a5dd8e10c26925fc091e354a38cfe0fb4aa8"
+        },
+        {
+          "locator": "§748.5(f) End-user",
+          "PZeroBased": 6,
+          "textSha256": "a56155a6b88488a155a839eead28a029b22b59e7e23fcb138bfae5802415863e"
+        }
+      ],
+      "edition": "2026-11-18",
+      "publication": null,
+      "force": "codified text via editorial point-in-time eCFR"
+    },
+    {
+      "key": "ear74852026-11-19",
+      "source": "ear7485",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-19/title-15.xml?section=748.5",
+      "observed": "2026-12-17T16:52:43+00:00",
+      "httpStatus": 200,
+      "bytes": 2363,
+      "sha256": "0d5e6713df78286b9c069d87df07445473406eb0f987edb2c415bfd9b8874331",
+      "pinned": true,
+      "locatorPins": [
+        {
+          "locator": "§748.5(c) Purchaser",
+          "PZeroBased": 3,
+          "textSha256": "12aa7ea2e51593ca863509662f5b844ccce2cf6ab69edc3bc52c983aff8def12"
+        },
+        {
+          "locator": "§748.5(d) Intermediate consignee",
+          "PZeroBased": 4,
+          "textSha256": "b1a2b863148c3ab9aa8d48b1d2a33023c949b27323f0be4b7ac3b118a7072e21"
+        },
+        {
+          "locator": "§748.5(e) Ultimate consignee",
+          "PZeroBased": 5,
+          "textSha256": "034b802e69604df8e8bf95e569d0a5dd8e10c26925fc091e354a38cfe0fb4aa8"
+        },
+        {
+          "locator": "§748.5(f) End-user",
+          "PZeroBased": 6,
+          "textSha256": "a56155a6b88488a155a839eead28a029b22b59e7e23fcb138bfae5802415863e"
+        }
+      ],
+      "edition": "2026-11-19",
+      "publication": null,
+      "force": "codified text via editorial point-in-time eCFR"
+    },
+    {
+      "key": "ear74852026-12-15",
+      "source": "ear7485",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-15.xml?section=748.5",
+      "observed": "2026-12-17T16:54:35+00:00",
+      "httpStatus": 200,
+      "bytes": 2363,
+      "sha256": "0d5e6713df78286b9c069d87df07445473406eb0f987edb2c415bfd9b8874331",
+      "pinned": true,
+      "locatorPins": [
+        {
+          "locator": "§748.5(c) Purchaser",
+          "PZeroBased": 3,
+          "textSha256": "12aa7ea2e51593ca863509662f5b844ccce2cf6ab69edc3bc52c983aff8def12"
+        },
+        {
+          "locator": "§748.5(d) Intermediate consignee",
+          "PZeroBased": 4,
+          "textSha256": "b1a2b863148c3ab9aa8d48b1d2a33023c949b27323f0be4b7ac3b118a7072e21"
+        },
+        {
+          "locator": "§748.5(e) Ultimate consignee",
+          "PZeroBased": 5,
+          "textSha256": "034b802e69604df8e8bf95e569d0a5dd8e10c26925fc091e354a38cfe0fb4aa8"
+        },
+        {
+          "locator": "§748.5(f) End-user",
+          "PZeroBased": 6,
+          "textSha256": "a56155a6b88488a155a839eead28a029b22b59e7e23fcb138bfae5802415863e"
+        }
+      ],
+      "edition": "2026-12-15",
+      "publication": null,
+      "force": "codified text via editorial point-in-time eCFR"
+    },
+    {
+      "key": "ear7722026-11-19",
+      "source": "ear772",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-19/title-15.xml?part=772",
+      "observed": "2026-12-17T16:52:48+00:00",
+      "httpStatus": 200,
+      "bytes": 159303,
+      "sha256": "1bd9dbc8c615d467937ae1d9601726fd021590a46d37d9bed9dd6735947ee0c2",
+      "pinned": true,
+      "locatorPins": [
+        {
+          "locator": "§772.1 Aggregate TPP.",
+          "PZeroBased": 23,
+          "textSha256": "c7876ae1d2842b061855e33bc3ad711181fccd556145de2819f4579342d5db05"
+        },
+        {
+          "locator": "§772.1 End-user.",
+          "PZeroBased": 155,
+          "textSha256": "62eefb0140bb9b76abcdebb09b0d0e271b6ada43cd139ff6cd3e97dc8ea902c2"
+        },
+        {
+          "locator": "§772.1 Knowledge.",
+          "PZeroBased": 260,
+          "textSha256": "6ef3a3b6668ca7b3dc188bd0a2e26e07fd89021a9c1e944ae8bab5cd9ca64bf8"
+        }
+      ],
+      "edition": "2026-11-19",
+      "publication": null,
+      "force": "codified text via editorial point-in-time eCFR"
+    },
+    {
+      "key": "ear7722026-12-15",
+      "source": "ear772",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-15.xml?part=772",
+      "observed": "2026-12-17T16:52:53+00:00",
+      "httpStatus": 200,
+      "bytes": 159558,
+      "sha256": "c42b21097715559517e9ae55e7db5bb911add61c53e9e552bb54325f6a2963bd",
+      "pinned": true,
+      "locatorPins": [
+        {
+          "locator": "§772.1 Aggregate TPP.",
+          "PZeroBased": 23,
+          "textSha256": "c7876ae1d2842b061855e33bc3ad711181fccd556145de2819f4579342d5db05"
+        },
+        {
+          "locator": "§772.1 End-user.",
+          "PZeroBased": 156,
+          "textSha256": "62eefb0140bb9b76abcdebb09b0d0e271b6ada43cd139ff6cd3e97dc8ea902c2"
+        },
+        {
+          "locator": "§772.1 Knowledge.",
+          "PZeroBased": 261,
+          "textSha256": "6ef3a3b6668ca7b3dc188bd0a2e26e07fd89021a9c1e944ae8bab5cd9ca64bf8"
+        }
+      ],
+      "edition": "2026-12-15",
+      "publication": null,
+      "force": "codified text via editorial point-in-time eCFR"
+    },
+    {
+      "key": "frRemote",
+      "source": "frRemote",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf",
+      "observed": "2026-12-17T16:52:53+00:00",
+      "httpStatus": 200,
+      "bytes": 433941,
+      "sha256": "ae455160b91d3fb24e6aee93aeeae766a5ad5fb78e0b3514762aa44640b694e4",
+      "pinned": true,
+      "locatorPins": [
+        {
+          "locator": "91 FR 74970 DATES",
+          "pdfPage": 1,
+          "rawLineSpanInclusive": [
+            1,
+            158
+          ],
+          "textSha256": "d2537e42d15434333b83509416b36b198555183e18f0fb9a4682cb2a3edb062d"
+        },
+        {
+          "locator": "91 FR 74973 col. 1 to col. 2, preamble, meaning of for an entity",
+          "pdfPage": 4,
+          "rawLineSpanInclusive": [
+            34,
+            80
+          ],
+          "textSha256": "eae87623172287d1182c70c5cdfd1f1806299c1f0d8ee0ff110cacb9718db556"
+        },
+        {
+          "locator": "91 FR 74977 §744.23(a)(3)(i)(A), amendment 15",
+          "pdfPage": 8,
+          "rawLineSpanInclusive": [
+            161,
+            187
+          ],
+          "textSha256": "69ec936dd36760505629674e01e14a781d3b313a882dac0e3f59dfcb44fd7aff"
+        },
+        {
+          "locator": "91 FR 74978 §744.24(a)(1)",
+          "pdfPage": 9,
+          "rawLineSpanInclusive": [
+            8,
+            63
+          ],
+          "textSha256": "584e8f34a356acd3c49a25b332c4ee9e12b910da54943f240bdd4204d7daf5d7"
+        },
+        {
+          "locator": "91 FR 74979 §744.24(e)",
+          "pdfPage": 10,
+          "rawLineSpanInclusive": [
+            16,
+            55
+          ],
+          "textSha256": "985cdeba7ba9035613b53ad0393d856a9e2c2dc5002cc71f3449ca0364e2d50d"
+        }
+      ],
+      "edition": "2026-11-19",
+      "publication": "2026-11-19",
+      "force": "interim final rule, preamble interpretive"
+    }
+  ]
+}

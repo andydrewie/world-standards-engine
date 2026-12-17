@@ -1,0 +1,312 @@
+{
+  "normalization": "Raw body SHA-256, PDF via pdftotext -raw one-based lines per page or HTML lxml UTF-8 div.section text_content with NFKC and collapsed whitespace for each span. Dated eCFR HTML accessible, point-in-time XML returned HTTP 406. Read paths on their own authority and dates.",
+  "sources": [
+    {
+      "id": "usc44old-1503",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title44/pdf/USCODE-2023-title44-chap15-sec1503.pdf",
+      "retrievedUtc": "2026-12-17T17:16:49.803030+00:00",
+      "locator": "2023 U.S. Code, Title 44 §1503 p.54",
+      "sha256": "0e6342036c15a2bd26dc0ab6e50fa75ecfe1735372b5ab8d406f4a6edca3d768",
+      "bytes": 124953,
+      "pins": [
+        {
+          "page": 1,
+          "linesInclusive": [
+            78,
+            104
+          ],
+          "sha256": "8ecf4d7df5c50841b9fa43069b8ffdcb39ec57205ebfe8d3faaf824c9dbd1921"
+        }
+      ]
+    },
+    {
+      "id": "usc44old-1507",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title44/pdf/USCODE-2023-title44-chap15-sec1507.pdf",
+      "retrievedUtc": "2026-12-17T17:16:49.922149+00:00",
+      "locator": "2023 U.S. Code, Title 44 §1507 pp.57–58",
+      "sha256": "034b95d0fcc1e12b0fa4eaf0728732a0b7f9afbd82c184242926578a14a17b51",
+      "bytes": 125032,
+      "pins": [
+        {
+          "page": 1,
+          "linesInclusive": [
+            129,
+            135
+          ],
+          "sha256": "daf94d987948d4a35a92d01d92349a41fbb1180c64b5928264a0380a0712c5f2"
+        },
+        {
+          "page": 2,
+          "linesInclusive": [
+            4,
+            27
+          ],
+          "sha256": "9756c8f1b38a1315e1527333505a1c39ce0d2926683ebc8af748c9ae35f0fa01"
+        }
+      ]
+    },
+    {
+      "id": "slip-118-267",
+      "url": "https://www.govinfo.gov/content/pkg/PLAW-118publ267/pdf/PLAW-118publ267.pdf",
+      "retrievedUtc": "2026-12-17T17:16:50.394143+00:00",
+      "locator": "Federal Register Modernization Act of 2024, approved 4 January 2025, §2(a)(2), (c), 138 Stat. 2983–84",
+      "sha256": "332e1ee3a3ec1d6f32a957120fae5a1d9370e9fbc7f01f2c1ad15b333d0ce6bf",
+      "bytes": 209561,
+      "pins": [
+        {
+          "page": 1,
+          "linesInclusive": [
+            13,
+            46
+          ],
+          "sha256": "4cbbddd77db87d272f94f2f05141b7ba9d478d8cf56c2b1878df661580ca45a0"
+        },
+        {
+          "page": 2,
+          "linesInclusive": [
+            1,
+            17
+          ],
+          "sha256": "eed68b3ec9c5078258d4ad5d3e8b04c8102100539ac34cfcac4ead0b8b61f27a"
+        }
+      ]
+    },
+    {
+      "id": "usc44-1503",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title44/pdf/USCODE-2024-title44-chap15-sec1503.pdf",
+      "retrievedUtc": "2026-12-17T17:14:58.329159+00:00",
+      "locator": "2024 U.S. Code, Title 44 §1503 p.54, including 4 January 2025 amendment",
+      "sha256": "2e04be46e520edd9a5c64cc5a492c6b3765813fc5a8bfea5e0b1f81a0f70ffce",
+      "bytes": 138327,
+      "pins": [
+        {
+          "page": 1,
+          "linesInclusive": [
+            93,
+            109
+          ],
+          "sha256": "e425d6ae4360fad18a4c6b00abef6b6591e69b7bf7cbaec4389f2d85fdceabfe"
+        }
+      ]
+    },
+    {
+      "id": "usc44-1505",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title44/pdf/USCODE-2024-title44-chap15-sec1505.pdf",
+      "retrievedUtc": "2026-12-17T17:16:50.231170+00:00",
+      "locator": "2024 U.S. Code, Title 44 §1505(a) p.55",
+      "sha256": "6c646fa6b2e5701ba878be386425003de075368d5f5452a1838f79eb58648e58",
+      "bytes": 155433,
+      "pins": [
+        {
+          "page": 1,
+          "linesInclusive": [
+            81,
+            103
+          ],
+          "sha256": "b6fd228036c4a236bdf2b61323441c618358fc1b2d5a4c3d9e3a5d54ff7716ab"
+        }
+      ]
+    },
+    {
+      "id": "usc44-1507",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title44/pdf/USCODE-2024-title44-chap15-sec1507.pdf",
+      "retrievedUtc": "2026-12-17T17:14:58.510030+00:00",
+      "locator": "2024 U.S. Code, Title 44 §1507 p.58, including 4 January 2025 amendment",
+      "sha256": "323237b3d4781f70fa5ddc1c8db0847f36e766f1dbe95284ce97c375883fa162",
+      "bytes": 133478,
+      "pins": [
+        {
+          "page": 1,
+          "linesInclusive": [
+            24,
+            56
+          ],
+          "sha256": "bbb4c6906fbb102f7cfdadd22e1b36d9f86649713d1a7acbd68ee29994834bc3"
+        }
+      ]
+    },
+    {
+      "id": "usc5-552",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title5/pdf/USCODE-2024-title5-partI-chap5-subchapII-sec552.pdf",
+      "retrievedUtc": "2026-12-17T17:14:58.716114+00:00",
+      "locator": "2024 U.S. Code, Title 5 §552(a)(1) p.109",
+      "sha256": "aa8c03b8b58873d438619315256b7c9b17c1e16a943bfa426d721acdeb5ad531",
+      "bytes": 240938,
+      "pins": [
+        {
+          "page": 1,
+          "linesInclusive": [
+            27,
+            68
+          ],
+          "sha256": "d5e58cdad12409f3ef59bbf5ffdaf1a3c2bab3454f9a64437f607c6c37ffef59"
+        }
+      ]
+    },
+    {
+      "id": "usc50-4821",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title50/pdf/USCODE-2024-title50-chap58-subchapI-sec4821.pdf",
+      "retrievedUtc": "2026-12-17T17:16:50.079836+00:00",
+      "locator": "2024 U.S. Code, Title 50 §4821(a) p.1216",
+      "sha256": "5d5f7a4c92d9bd7bdea93ab2359d4a0697107d4673c4e0f1156a0472400dcc29",
+      "bytes": 134245,
+      "pins": [
+        {
+          "page": 1,
+          "linesInclusive": [
+            86,
+            92
+          ],
+          "sha256": "871ed6d3eeeb78a4b90c4b2a14f4d037a43a4a82e263885ad841ab8852e08b00"
+        }
+      ]
+    },
+    {
+      "id": "court-caDC",
+      "url": "https://www.govinfo.gov/content/pkg/USCOURTS-caDC-20-05291/pdf/USCOURTS-caDC-20-05291-0.pdf",
+      "retrievedUtc": "2026-12-17T17:18:03.883037+00:00",
+      "locator": "Humane Society v. USDA, D.C. Cir. No. 20-5291, slip opinion 22 July 2022, majority pp. 2,16–17,20 and dissent separately",
+      "sha256": "c67fb5fb90a288a6d8d0b34cfed1243dd8b843eaa0ecaf915f514bc4c26777e3",
+      "bytes": 398662,
+      "pins": [
+        {
+          "page": 2,
+          "linesInclusive": [
+            1,
+            15
+          ],
+          "sha256": "d41d32d8a9e4109bff420de7a092fb4277be8dd9b882cc1e5ce53cf71b596c72"
+        },
+        {
+          "page": 16,
+          "linesInclusive": [
+            26,
+            35
+          ],
+          "sha256": "a9e663059e11e00b7c3e028b7bf43d3431c44ecaab407756be84cb5e78e8d8bf"
+        },
+        {
+          "page": 17,
+          "linesInclusive": [
+            1,
+            16
+          ],
+          "sha256": "6014489c5ad81eda7160c6466949ae3cc4e90bdafbbfe9018ce63ac5a9515b8a"
+        },
+        {
+          "page": 20,
+          "linesInclusive": [
+            1,
+            21
+          ],
+          "sha256": "9372da2c4803aa20ae2af382596c1ede3b41b0b7ff720fd90ab6226397ab4e1e"
+        }
+      ]
+    },
+    {
+      "id": "frRemote",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf",
+      "retrievedUtc": "2026-12-17T16:52:53+00:00",
+      "locator": "91 FR 74975 Rulemaking Requirements no. 4 and 74999 filing notation",
+      "sha256": "ae455160b91d3fb24e6aee93aeeae766a5ad5fb78e0b3514762aa44640b694e4",
+      "bytes": 433941,
+      "pins": [
+        {
+          "page": 6,
+          "linesInclusive": [
+            118,
+            125
+          ],
+          "sha256": "aa0f23de100884d84a77f818edcc94a30e829ae15a7dad01fba90be5fe699583"
+        },
+        {
+          "page": 30,
+          "linesInclusive": [
+            15,
+            15
+          ],
+          "sha256": "a61ff0311bb116fb9dc8e43e64f266bf8406cc5850838d627d7e320d91774510"
+        }
+      ]
+    },
+    {
+      "id": "faq23",
+      "url": "https://www.bis.gov/media/documents/2023-frequently-asked-questions-003-clean-posting.pdf",
+      "retrievedUtc": "2026-12-17T17:07:17.817824+00:00",
+      "locator": "BIS SME & AC/S IFR FAQ 29 December 2023 p.1 dates and whole text negative lexical control",
+      "sha256": "15f90e363d2525372eea0f730dc36d40b8622bb1ed05f69ba9ec5aed35479221",
+      "bytes": 352150,
+      "pins": [
+        {
+          "page": 1,
+          "linesInclusive": [
+            1,
+            11
+          ],
+          "sha256": "2cbe57a83f89731c6ed52ba19e4296503e0c344e6616617bc47f59e38ab186be"
+        }
+      ],
+      "lexicalCount": {
+        "total compute": 0,
+        "exclusive or primary": 0,
+        "for an entity": 0
+      }
+    },
+    {
+      "id": "cfr-17.1-2026-11-16-web",
+      "url": "https://www.ecfr.gov/on/2026-11-16/title-1/section-17.1",
+      "retrievedUtc": "2026-12-17T17:16:50.791903+00:00",
+      "locator": "1 CFR §17.1 eCFR 2026-11-16",
+      "sha256": "c9f1509ba7bd23bb8c913aaff6f80edebc119aafa4c127753e40702da7e3b9f7",
+      "bytes": 74800,
+      "pins": [
+        {
+          "sectionSha256": "81ef8042165b5828711b8cf5bfb1e91b467acb4c18b348567aee4704b209679a"
+        }
+      ],
+      "finalURL": "https://www.ecfr.gov/on/2026-11-16/title-1/chapter-I/subchapter-E/part-17/subpart-A/section-17.1"
+    },
+    {
+      "id": "cfr-18.13-2026-11-16-web",
+      "url": "https://www.ecfr.gov/on/2026-11-16/title-1/section-18.13",
+      "retrievedUtc": "2026-12-17T17:16:51.280102+00:00",
+      "locator": "1 CFR §18.13 eCFR 2026-11-16",
+      "sha256": "ec70b10ffa5c9b1c700fe0e54ecad1bfaa2597729ecfee92a437b728421a0ed7",
+      "bytes": 74816,
+      "pins": [
+        {
+          "sectionSha256": "6919065194e991f46b662566a6e62dbf1d62049a436debea70e4e841c3d018be"
+        }
+      ],
+      "finalURL": "https://www.ecfr.gov/on/2026-11-16/title-1/chapter-I/subchapter-E/part-18/section-18.13"
+    },
+    {
+      "id": "cfr-17.1-2026-12-15-web",
+      "url": "https://www.ecfr.gov/on/2026-12-15/title-1/section-17.1",
+      "retrievedUtc": "2026-12-17T17:16:51.046474+00:00",
+      "locator": "1 CFR §17.1 eCFR 2026-12-15",
+      "sha256": "5c161784e94b74f33885952c505ad3adb60f055f9c30bbb451c3a79a11f096a5",
+      "bytes": 74800,
+      "pins": [
+        {
+          "sectionSha256": "81ef8042165b5828711b8cf5bfb1e91b467acb4c18b348567aee4704b209679a"
+        }
+      ],
+      "finalURL": "https://www.ecfr.gov/on/2026-12-15/title-1/chapter-I/subchapter-E/part-17/subpart-A/section-17.1"
+    },
+    {
+      "id": "cfr-18.13-2026-12-15-web",
+      "url": "https://www.ecfr.gov/on/2026-12-15/title-1/section-18.13",
+      "retrievedUtc": "2026-12-17T17:16:51.578112+00:00",
+      "locator": "1 CFR §18.13 eCFR 2026-12-15",
+      "sha256": "03c435d8a46559b65950bbaa9a748f67476864f18a528af6a9a039e2259ca3a4",
+      "bytes": 74816,
+      "pins": [
+        {
+          "sectionSha256": "6919065194e991f46b662566a6e62dbf1d62049a436debea70e4e841c3d018be"
+        }
+      ],
+      "finalURL": "https://www.ecfr.gov/on/2026-12-15/title-1/chapter-I/subchapter-E/part-18/section-18.13"
+    }
+  ]
+}

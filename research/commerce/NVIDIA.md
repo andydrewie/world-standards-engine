@@ -82,7 +82,9 @@ Holding those results fixed, the mechanical difference at the caps was **zero**.
 | Q2 release | 180 | Release on previously reserved inventory. Only this related amount enters this calculation. |
 | [H1 net](https://www.sec.gov/Archives/edgar/data/1045810/000104581025000207/q2fy26cfocommentary.htm) | **4,358** | 4,538 less 180. No cash-flow equivalence follows. |
 
-Subtracting $4,538 million from the approximate ceiling gives about $962 million. That is the difference between an early ceiling and a later figure. It cannot price reuse or establish avoided losses. Subsequent period and rounding conventions, including the nine-month disclosure, are [recorded separately](nvidia/README.md).
+Subtracting $4,538 million from the approximate ceiling gives about $962 million. That is the difference between an early ceiling and a later figure. It cannot price reuse or establish avoided losses. Subsequent period and rounding conventions, including the nine-month disclosure, are [recorded separately](nv-critique/README.md).
+
+**The income measure matters.** In the [27 August 2025 reconciliation](after-tax/README.md), the $4,358 million H20 pretax adjustment and a negative $805 million related tax adjustment account for a **$3,553 million difference between two first-half non-GAAP presentations**. That is neither tax cash flow nor a loss that a reviewer could have prevented. Later comparatives include stock compensation. Subtracting a later $43,855 million base from the original further adjusted $49,230 million gives $5,375 million, overstating the comparable difference by $1,822 million. The check retains a separate $2 million residual in adding later rounded figures.
 
 ### One document arrived 166 days later than the date on its face
 
@@ -207,7 +209,7 @@ Two cautions cut in opposite directions. A [May 2024 release](https://github.com
   <img src="../../docs/atlas/commerce/userights-en.svg" alt="An unused grant can defeat exclusivity even when nobody else received service. A separate check can stop the repeat order.">
 </picture>
 
-Even a perfect record of **active users** can miss an unused right. Consider [625 small histories](device-bounds/README.md) in which activity and the active user are known for each slice in both periods and only the holder can use that slice. Add the complete second-period rights register. Exclusivity is settled in 565 histories. Of the remaining 60, twelve meet the promise and 48 break it. A limited inquiry about the earlier idle periods resolves those 60 under the stipulated premises. The numbers come from enumerating possibilities. They say nothing about how often this happens.
+Even a perfect record of **active users** can miss an unused right. Consider [625 small histories](device-bounds/README.md) in which activity and the active user are known for each slice in both periods and only the holder can use that slice. Add the complete second-period rights register. Exclusivity is settled in 565 histories. Of the remaining 60, twelve meet the promise and 48 break it. Only 28 include another holder. In 20 the only problem is unallocated capacity. If the contract merely excludes other holders and permits gaps, [135 of 625 remain open](referee/README.md), including 72 that satisfy that narrower promise. Each cell allows just one holder. This experiment cannot establish simultaneous grants to two customers. A limited inquiry about the earlier idle periods resolves those 60 under the stipulated premises. The numbers come from enumerating possibilities. They say nothing about how often this happens.
 
 We therefore built a [separate follow-on check](record/service.md) for another order of equipment at a shared site. The rights issue concerns an **existing** pool. A [frozen comparison](rights-test/README.md) gave the complete register and WSE identical results on 88 files. A hidden unreported grant fooled both. Two further challenges exposed a mistake in our own definition of independence. The account user or its sole shareholder could corroborate the user’s claim. [The revised check](record/interests.md) asks for another source in both files. It cannot discover an undisclosed affiliation. The remedy is a purpose-limited confirmation from a reviewer whose independence somebody has actually checked.
 
@@ -274,9 +276,11 @@ In the [frozen challenge](counterfactual-test/README.md), 81 groups were evaluat
 | C · authorized bilateral | 22 | 34 | 25 |
 | D · hypothetical network | 27 | 28 | 26 |
 
-WSE and the independent worksheet each matched **324/324** routes. Both identified all **71** required stops, kept all **75** positive controls and rejected the **20** malformed inputs separately. No case authorized or executed an action. B received a stipulated proposal even a public observer might lack. Four of its stops derive from that proposal and two from a modeled class restriction. It had no positive cases from which to estimate its own false-alarm rate.
+WSE and the independent worksheet each matched **324/324** routes. Both identified all **71** required stops, kept all **75** positive controls and rejected the **20** malformed inputs separately. No case authorized or executed an action. B received a stipulated proposal even a public observer might lack. Four of its stops derive from that proposal and two from a modeled class restriction. It had no eligible controls from which to estimate a false-alarm rate among eligible transactions.
 
 D changed **20 of 81** routes relative to A. Eleven became holds and nine moved from a question to human review. A conventional desk given the additional information made those same changes. Attributing all 20 changes to WSE would misidentify the cause.
+
+**Did the option still exist?** Among 73 groups marked available on the submitted date, A, B, C and D yielded **24, 0, 25 and 24** referrals. Seven A referrals became D holds, and seven open A files reached D referral. The apparent two-referral advantage of D over A came entirely from K055 and K081, after the relevant option had elapsed. This [independent check](referee/README.md) leaves six elapsed and two unknown clocks separate. These are status changes on particular dates, with no measured gain or loss.
 
 ### How easy is it to miss the first useful day?
 

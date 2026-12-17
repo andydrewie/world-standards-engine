@@ -117,7 +117,24 @@ def _windows(known):
     return result
 
 
-def _review(actor, condition, known, direct):
+def _transcripts(mapped):
+    # List the additional passages separately from the original filing claims.
+    out = []
+    for row in decode(graph.read_checked("replay/transcripts.json")):
+        if row["record"] in mapped:
+            r = mapped[row["record"]]
+            need(r["known"]==row["available"] and r["sha256"]==row["sha256"], "different testimony")
+            out.append(dict(**row, url=r["url"]))
+    return out
+
+
+def _basis(mapped, items):
+    # A desk may receive a new publication even if no curated reminder changes.
+    # No future evidence, counterfactual actor or time-of-day inference is added.
+    return sha([items, mapped, _transcripts(mapped)])
+
+
+def _review(actor, condition, known, direct, manifest):
     # A, C and D have no special evidence where the historical record supplies
     # none. Giving D the record of a later investigation would manufacture lead.
     notices = direct if condition!="B" and actor in {"exporter","regulator"} else []
@@ -128,11 +145,12 @@ def _review(actor, condition, known, direct):
                    for lane,source,en,zh in desk.STEPS if key==lane and source in info]
         revisions.sort(key=lambda row:row["known"])
         priorities[key]=dict(name=title,latest=revisions[-1] if revisions else None,
+                             sameDay=[r for r in revisions if r["known"]==revisions[-1]["known"]],
                              first=revisions[0]["known"] if revisions else None,
                              history=[r["record"] for r in revisions])
     warnings = ["CT-037","fy25-base","h20-notice","h20-duration","h20-estimate","fy26-q1-charge",
                 "h20-application","h20-license","fy26-h1-net","h20-license-q3","h20-license-fy","h20-tension"]
-    state=dict(actor=actor,priorities=priorities,noticeView=notices,
+    state=dict(actor=actor,priorities=priorities,noticeView=notices,publicRecordDigest=manifest,
                h20Milestones=[{"id":k,"known":info[k]} for k in warnings if k in info
                               and (k!="fy25-base" or "CT-037" in info)],
                windows=_windows(info),specificOrderVerified=False,
@@ -148,7 +166,7 @@ def _data():
 
 def _snapshot(on, actor, condition, material):
     public,mapped,items,known,direct=_on_file(on,*material)
-    chosen = _review(actor,condition,known,direct)
+    chosen = _review(actor,condition,known,direct,_basis(mapped,items))
     chronology = {**known,**{r["id"]:r["known"] for r in chosen["noticeView"]}}
     # Retrospective interventions in other conditions never enter the selected
     # view. C/D are not shifted forward for undocumented permission changes.
@@ -158,11 +176,19 @@ def _snapshot(on, actor, condition, material):
                                [k for k in (*CONTROL,"CT-030","CT-031","CT-032","CR-022") if k in mapped])
     overlap = graph.reconcile(list(mapped.values()))
     context = [{**mapped[k],"overlap":overlap[k][0]} for k in highlights]
-    record = dict(version="historical-desk/1", asOf=on, role=cards, evaluation=chosen,
+    calculations = filings.derive(list(public.values()))
+    if "h1-net-charge" in calculations:
+        calculations["h1-net-charge"]["limit"] = (
+            "H20 first-half pretax net charge. The same issuer reconciles the inputs and the "
+            "net figure in fy26-h1-net. This is an arithmetic cross-check.")
+    record = dict(version="historical-desk/2", asOf=on, role=cards, evaluation=chosen,
                   reading=both("Review questions for an authorized holder, subject to role and lawful access.",
                                "供有權人員依職責及合法查閱範圍評估的問題。"),
                   public=items[::-1], context=sorted(context,key=lambda r:r["known"],reverse=True),
-                  calculations=filings.derive(list(public.values())),geography=_tables(public),
+                  calculations=calculations,geography=_tables(public),transcripts=_transcripts(mapped),
+                  selection=both("Priorities are selected research prompts. The first prompt is the earliest selected "
+                                 "in this evidence set. Other events can matter. Verify local deadlines independently.",
+                                 "優先事項為選取的研究提示。最早日期只涵蓋本資料集。其他事件也可能重要，須另查當地期限。"),
                   ecosystem=dict(ids=list(reversed(mapped)),counts=dict(Counter(x["lane"] for x in mapped.values())),
                                  overlappingGroups=len({x[0] for x in overlap.values()})),
                   controlRecords=[k for k in CONTROL if k in mapped],
@@ -201,9 +227,10 @@ def view(as_of=LAST, actor="exporter", condition="A", *, since=None, _material=N
 def matrix(as_of=LAST, *, _material=None):
     """A retrospective teaching comparison across six desks. Never an actor's feed."""
     on = filings.cutoff(as_of)
-    _,_,_,known,direct = _on_file(on,*(_material or _data()))
-    desks = {a:{c:_review(a,c,known,direct) for c in MODES} for a in desk.ROLE}
-    result=dict(asOf=on,version="desk-comparison/1",retrospective=True,
+    _,mapped,items,known,direct = _on_file(on,*(_material or _data()))
+    manifest = _basis(mapped,items)
+    desks = {a:{c:_review(a,c,known,direct,manifest) for c in MODES} for a in desk.ROLE}
+    result=dict(asOf=on,version="desk-comparison/2",retrospective=True,
                 publicIds=sorted(known),desks=desks,permissions=dict(graph.DENIED))
     result["digest"]=sha(result)
     return result

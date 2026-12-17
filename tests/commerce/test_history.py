@@ -129,3 +129,33 @@ class HistoricalTests(TestCase):
                 graph.index(history.LAST,rows=self.edges,**k)
         with self.assertRaises(ValueError):
             self.read("2026-04-06",since="2026-04-07")
+
+    def test_no_double_count_of_exhibits_or_second_delivery(self):
+        known = {x["id"]:x["known"] for x in self.edges}
+        for pair in (("UP-072","EN-002"),("UP-088","EN-007"),("CT-012","DN-047")):
+            start = max(known[k] for k in pair)
+            groups=graph.index(start,rows=self.edges)["overlapGroups"]
+            self.assertTrue(any(set(pair)<=set(rows) for rows in groups.values()))
+            earlier=graph.index(prior(start),rows=self.edges)["overlapGroups"]
+            self.assertFalse(any(set(pair)<=set(rows) for rows in earlier.values()))
+
+    def test_changed_public_evidence_changes_a_desk_even_between_curated_prompts(self):
+        a = self.read("2026-08-26","observer","B")
+        b = self.read("2026-11-17","observer","B",since=a["asOf"])
+        self.assertNotEqual(a["evaluation"]["informationDigest"],b["evaluation"]["informationDigest"])
+        self.assertEqual(b["change"]["previous"],a["evaluation"])
+        self.assertIn("exposure",b["change"]["prioritiesReopened"])
+        self.assertEqual("h200-partial",a["evaluation"]["priorities"]["options"]["latest"]["record"])
+        self.assertEqual("fy27-q3-preview",b["evaluation"]["priorities"]["exposure"]["latest"]["record"])
+        self.assertEqual("2022-02-16",a["evaluation"]["priorities"]["exposure"]["first"])
+        self.assertNotIn("independent",a["calculations"]["h1-net-charge"]["limit"])
+
+    def test_testimony_is_neither_a_filing_nor_earlier_confirmation(self):
+        for day,ids,latest in (("03",[],"fy27-q3-hopper"),("04",["hearing-question"],"CT-026"),
+                               ("07",["hearing-question","shipment-testimony","partner-notification"],"CT-029"),
+                               ("09",["hearing-question","shipment-testimony","partner-notification"],"h200-close")):
+            v=self.read("2026-12-"+day)
+            self.assertEqual([r["id"] for r in v["transcripts"]],ids)
+            self.assertEqual(v["evaluation"]["priorities"]["options"]["latest"]["record"], latest)
+            self.assertTrue(all(x["available"]<=v["asOf"] for x in v["transcripts"]))
+            self.assertTrue(all(x["kind"]=="question-premise" for x in v["transcripts"] if day<"07"))

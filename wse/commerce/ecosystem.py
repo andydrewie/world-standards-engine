@@ -80,6 +80,13 @@ def reconcile(rows):
             other = first.setdefault((k,x[k]),ident)
             u,v = sorted((head(other),head(ident)))
             parent[v] = u
+    # Some issuers deliver the same filing under two URLs, others attach
+    # an exhibit. Preserve both receipts. Link only after BOTH are known.
+    for alias in decode(read_checked("replay/overlap.json")):
+        a,b = alias["left"],alias["right"]
+        if a in parent and b in parent:
+            u,v = sorted((head(a),head(b)))
+            parent[v] = u
     groups = defaultdict(list)
     for r in rows:
         groups[head(r["id"])].append(r["id"])

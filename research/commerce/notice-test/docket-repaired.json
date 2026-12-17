@@ -1,0 +1,157 @@
+{
+  "commit": "ab28b266e1ac9a08bee7b8fa5c4e33e8e6d9d881",
+  "deadline": {
+    "E": 16,
+    "H": 18,
+    "R": 8
+  },
+  "differences": [],
+  "independent": {
+    "acknowledged": {
+      "distributor": "EEHHHHHHHHHHHHH",
+      "exporter": "EHHHHHHHHHHHHHH"
+    },
+    "asserted": {
+      "distributor": "EEEEEEEEEEEEEEE",
+      "exporter": "EEEEEEEEEEEEEEE"
+    },
+    "changed-user": {
+      "distributor": "EEEEEEEEEEEEEEE",
+      "exporter": "EEEEEEEEEEEEEEE"
+    },
+    "complete": {
+      "distributor": "EEEEEERRRRRRRRR",
+      "exporter": "EEEEEERRRRRRRRR"
+    },
+    "corrected": {
+      "distributor": "EEHHHHHHHHHHHHR",
+      "exporter": "EHHHHHHHHHHHHHR"
+    },
+    "delivered": {
+      "distributor": "EEHHHHHHHHHHHHH",
+      "exporter": "EHHHHHHHHHHHHHH"
+    },
+    "expired": {
+      "distributor": "EEEEEEEEEEEEEEE",
+      "exporter": "EEEEEEEEEEEEEEE"
+    },
+    "hidden": {
+      "distributor": "EEEEEERRRRRRRRR",
+      "exporter": "EEEEEERRRRRRRRR"
+    },
+    "hidden-withdrawal": {
+      "distributor": "EEEEEERRRRRRRRR",
+      "exporter": "EEEEEERRRRRRRRR"
+    },
+    "impostor": {
+      "distributor": "EEEEEEEEEEEEEEE",
+      "exporter": "EEEEEEEEEEEEEEE"
+    },
+    "late": {
+      "distributor": "EEHHHHHHHHHHHHH",
+      "exporter": "EHHHHHHHHHHHHHH"
+    },
+    "merchant-hold": {
+      "distributor": "HHHHHHHHHHHHHHH",
+      "exporter": "HHHHHHHHHHHHHHH"
+    },
+    "no-grant": {
+      "distributor": "EEEEEEEEEEEEEEE",
+      "exporter": "EHHHHHHHHHHHHHH"
+    },
+    "omitted": {
+      "distributor": "EEEEEERRREEEEEE",
+      "exporter": "EEEEEERRREEEEEE"
+    },
+    "other-stop": {
+      "distributor": "EEHHHHHHHHHHHHH",
+      "exporter": "EHHHHHHHHHHHHHH"
+    },
+    "retained": {
+      "distributor": "EEHHHHHHHHHHHHH",
+      "exporter": "EHHHHHHHHHHHHHH"
+    },
+    "reused": {
+      "distributor": "EEHHHHHHHHHHHHH",
+      "exporter": "EHHHHHHHHHHHHHH"
+    },
+    "revoked": {
+      "distributor": "EEEEEERRRRREEEE",
+      "exporter": "EEEEEERRRRREEEE"
+    },
+    "sent": {
+      "distributor": "EEEEEEEEEEEEEEE",
+      "exporter": "EHHHHHHHHHHHHHH"
+    },
+    "stale": {
+      "distributor": "EEHHHHHHHHHHHHH",
+      "exporter": "EHHHHHHHHHHHHHH"
+    },
+    "withdrawn": {
+      "distributor": "EEEEEERRRRREEEE",
+      "exporter": "EEEEEERRRRREEEE"
+    }
+  },
+  "matched": 630,
+  "moduleSha256": "b3d1a6ed31889d929778d18a559089addfea3eb255551ed7eee880d27a19b5e2",
+  "receipt": {
+    "acceptedAcross": [
+      false,
+      false
+    ],
+    "acceptedAgainWithEmptyHistory": true,
+    "acceptedSame": [
+      true,
+      true
+    ],
+    "acceptedSpent": false,
+    "acceptedWrongPurpose": false,
+    "differentScopes": true,
+    "equalReceipts": false,
+    "heldIndependently": true,
+    "revisions": {
+      "complete": 1,
+      "merchant-hold": 2
+    }
+  },
+  "scriptSha256": "b42cceb88a18c6af14185a4a93ccaeb4d4d69cf349043ecf745e47bbca6d565d",
+  "sensitivity": {
+    "1": {
+      "currentVersusStale": {
+        "E/E": 52,
+        "H/E": 9,
+        "H/H": 141,
+        "R/E": 4,
+        "R/H": 2,
+        "R/R": 32
+      },
+      "deadline": {
+        "E/E": 1,
+        "H/H": 9,
+        "R/H": 2,
+        "R/R": 4
+      }
+    },
+    "2": {
+      "currentVersusStale": {
+        "E/E": 52,
+        "H/E": 18,
+        "H/H": 132,
+        "R/E": 8,
+        "R/H": 2,
+        "R/R": 28
+      },
+      "deadline": {
+        "E/E": 1,
+        "H/H": 9,
+        "R/H": 2,
+        "R/R": 4
+      }
+    }
+  },
+  "total": {
+    "E": 276,
+    "H": 272,
+    "R": 82
+  }
+}

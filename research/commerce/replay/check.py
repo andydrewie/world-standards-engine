@@ -20,6 +20,7 @@ def audit():
     dates.update((h.FIRST,h.LAST))
     dates.update((date.fromisoformat(d)-timedelta(1)).isoformat() for d in sorted(dates))
     views, snapshots, previous = Counter(),[], set()
+    last_keys,last_manifest = None,None
     for when in sorted(dates):
         visible={e["id"] for e in edges if e["known"]<=when}
         public={e["id"] for e in rows if e["publicOn"]<=when}
@@ -34,10 +35,18 @@ def audit():
         mat=h.matrix(when,_material=data)
         need(set(mat["publicIds"])==public | visible,"wrong historical record")
         views["reviewDays"]+=1
+        public_digest=mat["desks"]["observer"]["B"]["publicRecordDigest"]
+        if last_keys is not None:
+            change=last_keys!=mat["publicIds"]
+            need(change==(public_digest!=last_manifest),"public receipt digest drift")
+            if change:
+                views["newPublicDays"]+=1
+        last_keys,last_manifest=mat["publicIds"],public_digest
         for a in desk.ROLE:
             r=mat["desks"][a]
             need(len({r[v]["informationDigest"] for v in "ACD"})==1,"invented cooperative receipt")
             for mode,report in r.items():
+                need(report["publicRecordDigest"]==public_digest,"incorrect public basis")
                 expected = {e["id"]:e["eventDate"] for e in rows if e["id"] in desk.DIRECT
                             and e["eventDate"]<=when and mode!="B" and a in ("regulator","exporter")}
                 actual={r["id"]:r["known"] for r in report["noticeView"]}
@@ -60,14 +69,14 @@ def audit():
         snapshots.append([when,mat["digest"],r["digest"],g["digest"]])
     e=graph.index(h.LAST,rows=edges)
     return dict(denominators=views,groupSummary=e["counts"],partiesAndLabels=len(e["nodes"]),
-                events=len(rows),edition="explicit-receipt/2",resultDigest=sha(snapshots),
+                events=len(rows),edition="explicit-receipt/3",resultDigest=sha(snapshots),
                 controls=dict(execution=0,structuralDateExceptions=0,identifiedOrders=0,
                               timingAdvantageImputedToSoftware=False,avoidedLoss=None))
 
 
 if __name__=="__main__":
     answer = audit()
-    path = Path(__file__).with_name("results.json")
+    path = Path(__file__).with_name("current.json")
     encoded = json.dumps(answer,sort_keys=True,indent=2)+"\n"
     if sys.argv[1:]==["--check"]:
         need(path.read_text()==encoded,"historical replay changed")

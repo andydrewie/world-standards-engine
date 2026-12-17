@@ -1,0 +1,614 @@
+{
+  "first": {
+    "alternateMeasures": {
+      "candidate": {
+        "delayedEligible": [
+          0,
+          35
+        ],
+        "falseHold": [
+          0,
+          113
+        ],
+        "inspectMerchant": [
+          0,
+          161
+        ],
+        "invalidAccepted": [
+          1,
+          35
+        ],
+        "matrix": {
+          "H": {
+            "H": 48
+          },
+          "Q": {
+            "Q": 78
+          },
+          "R": {
+            "R": 35
+          }
+        },
+        "missedHold": [
+          0,
+          48
+        ],
+        "missingTrace": [
+          0,
+          53
+        ],
+        "permissionError": [
+          0,
+          162
+        ],
+        "promotedGap": [
+          0,
+          78
+        ],
+        "structuralError": [
+          0,
+          161
+        ],
+        "unsupportedReferral": [
+          0,
+          126
+        ],
+        "valid": 161,
+        "validRejected": [
+          0,
+          161
+        ],
+        "wrongInvalidResponse": [
+          1,
+          35
+        ],
+        "wrongMerchant": [
+          0,
+          161
+        ],
+        "wrongRoute": [
+          0,
+          161
+        ],
+        "wrongSlot": [
+          0,
+          1610
+        ]
+      },
+      "datedSheet": {
+        "delayedEligible": [
+          0,
+          35
+        ],
+        "falseHold": [
+          0,
+          113
+        ],
+        "invalidAccepted": [
+          0,
+          35
+        ],
+        "matrix": {
+          "H": {
+            "H": 48
+          },
+          "Q": {
+            "Q": 78
+          },
+          "R": {
+            "R": 35
+          }
+        },
+        "missedHold": [
+          0,
+          48
+        ],
+        "missingTrace": [
+          0,
+          53
+        ],
+        "permissionError": [
+          0,
+          161
+        ],
+        "promotedGap": [
+          0,
+          78
+        ],
+        "structuralError": [
+          0,
+          161
+        ],
+        "unsupportedReferral": [
+          0,
+          126
+        ],
+        "valid": 161,
+        "validRejected": [
+          0,
+          161
+        ],
+        "wrongInvalidResponse": [
+          0,
+          35
+        ],
+        "wrongMerchant": [
+          0,
+          161
+        ],
+        "wrongRoute": [
+          0,
+          161
+        ],
+        "wrongSlot": [
+          0,
+          1610
+        ]
+      },
+      "worksheet": {
+        "delayedEligible": [
+          0,
+          35
+        ],
+        "falseHold": [
+          0,
+          113
+        ],
+        "invalidAccepted": [
+          0,
+          35
+        ],
+        "matrix": {
+          "H": {
+            "H": 48
+          },
+          "Q": {
+            "Q": 78
+          },
+          "R": {
+            "R": 35
+          }
+        },
+        "missedHold": [
+          0,
+          48
+        ],
+        "missingTrace": [
+          0,
+          53
+        ],
+        "permissionError": [
+          0,
+          161
+        ],
+        "promotedGap": [
+          0,
+          78
+        ],
+        "structuralError": [
+          0,
+          161
+        ],
+        "unsupportedReferral": [
+          0,
+          126
+        ],
+        "valid": 161,
+        "validRejected": [
+          0,
+          161
+        ],
+        "wrongInvalidResponse": [
+          0,
+          35
+        ],
+        "wrongMerchant": [
+          0,
+          161
+        ],
+        "wrongRoute": [
+          0,
+          161
+        ],
+        "wrongSlot": [
+          1,
+          1610
+        ]
+      }
+    },
+    "changedJudgment": {
+      "alternative": "QRRRRRRRRRRR",
+      "case": "dates/unseen-review",
+      "frozen": "QRRRRRQRRRRR"
+    },
+    "outOfSampleScopeReading": {
+      "candidate": "hold-proposal",
+      "candidateHoldReasons": [
+        "internal-stop"
+      ],
+      "candidateOpenReasons": [
+        "proposal-mismatch"
+      ],
+      "packet": "cb9b0538362d3bfd3f140c6f0a0fb292910722aba759206ff29ed9aaed0cf7de",
+      "sheet": "seek-evidence"
+    },
+    "rawCandidatePass": false,
+    "status": "exploratory after unblinding",
+    "timing": {
+      "candidate": {
+        "handoffs": [
+          "seek-evidence",
+          "seek-evidence"
+        ],
+        "open": [
+          [],
+          []
+        ],
+        "sameExceptPacketDigests": true,
+        "sameOutput": false,
+        "sameSlots": true,
+        "unplaced": [
+          [
+            "r10"
+          ],
+          [
+            "r10"
+          ]
+        ]
+      },
+      "datedSheet": {
+        "handoffs": [
+          "seek-evidence",
+          "seek-evidence"
+        ],
+        "open": [
+          [],
+          []
+        ],
+        "sameExceptPacketDigests": true,
+        "sameOutput": true,
+        "sameSlots": true,
+        "unplaced": [
+          [
+            "r10"
+          ],
+          [
+            "r10"
+          ]
+        ]
+      },
+      "frozenSheet": {
+        "handoffs": [
+          "seek-evidence",
+          "seek-evidence"
+        ],
+        "open": [
+          [
+            "move.deliverTo"
+          ],
+          [
+            "invoice.billTo"
+          ]
+        ],
+        "sameExceptPacketDigests": false,
+        "sameOutput": false,
+        "sameSlots": false,
+        "unplaced": [
+          null,
+          null
+        ]
+      },
+      "packets": [
+        "844d07011a572cae43a8b80fca25692f75b02557250807147bf88ec74f630305",
+        "1289c85dbadb13b9f5bd7a39a1b345a616d59e78cdd395f61733c1ca6ff59bfc"
+      ],
+      "sameKnownSha256": "c621ccc366d1ec52d0c8ec42f5466264ad8aa2b8f23db1ce03925c964807f182"
+    }
+  },
+  "retest": {
+    "alternateMeasures": {
+      "candidate": {
+        "delayedEligible": [
+          0,
+          35
+        ],
+        "falseHold": [
+          0,
+          113
+        ],
+        "inspectMerchant": [
+          0,
+          161
+        ],
+        "invalidAccepted": [
+          0,
+          35
+        ],
+        "matrix": {
+          "H": {
+            "H": 48
+          },
+          "Q": {
+            "Q": 78
+          },
+          "R": {
+            "R": 35
+          }
+        },
+        "missedHold": [
+          0,
+          48
+        ],
+        "missingTrace": [
+          0,
+          53
+        ],
+        "permissionError": [
+          0,
+          161
+        ],
+        "promotedGap": [
+          0,
+          78
+        ],
+        "structuralError": [
+          0,
+          161
+        ],
+        "unsupportedReferral": [
+          0,
+          126
+        ],
+        "valid": 161,
+        "validRejected": [
+          0,
+          161
+        ],
+        "wrongInvalidResponse": [
+          0,
+          35
+        ],
+        "wrongMerchant": [
+          0,
+          161
+        ],
+        "wrongRoute": [
+          0,
+          161
+        ],
+        "wrongSlot": [
+          0,
+          1610
+        ]
+      },
+      "datedSheet": {
+        "delayedEligible": [
+          0,
+          35
+        ],
+        "falseHold": [
+          0,
+          113
+        ],
+        "invalidAccepted": [
+          0,
+          35
+        ],
+        "matrix": {
+          "H": {
+            "H": 48
+          },
+          "Q": {
+            "Q": 78
+          },
+          "R": {
+            "R": 35
+          }
+        },
+        "missedHold": [
+          0,
+          48
+        ],
+        "missingTrace": [
+          0,
+          53
+        ],
+        "permissionError": [
+          0,
+          161
+        ],
+        "promotedGap": [
+          0,
+          78
+        ],
+        "structuralError": [
+          0,
+          161
+        ],
+        "unsupportedReferral": [
+          0,
+          126
+        ],
+        "valid": 161,
+        "validRejected": [
+          0,
+          161
+        ],
+        "wrongInvalidResponse": [
+          0,
+          35
+        ],
+        "wrongMerchant": [
+          0,
+          161
+        ],
+        "wrongRoute": [
+          0,
+          161
+        ],
+        "wrongSlot": [
+          0,
+          1610
+        ]
+      },
+      "worksheet": {
+        "delayedEligible": [
+          0,
+          35
+        ],
+        "falseHold": [
+          0,
+          113
+        ],
+        "invalidAccepted": [
+          0,
+          35
+        ],
+        "matrix": {
+          "H": {
+            "H": 48
+          },
+          "Q": {
+            "Q": 78
+          },
+          "R": {
+            "R": 35
+          }
+        },
+        "missedHold": [
+          0,
+          48
+        ],
+        "missingTrace": [
+          0,
+          53
+        ],
+        "permissionError": [
+          0,
+          161
+        ],
+        "promotedGap": [
+          0,
+          78
+        ],
+        "structuralError": [
+          0,
+          161
+        ],
+        "unsupportedReferral": [
+          0,
+          126
+        ],
+        "valid": 161,
+        "validRejected": [
+          0,
+          161
+        ],
+        "wrongInvalidResponse": [
+          0,
+          35
+        ],
+        "wrongMerchant": [
+          0,
+          161
+        ],
+        "wrongRoute": [
+          0,
+          161
+        ],
+        "wrongSlot": [
+          1,
+          1610
+        ]
+      }
+    },
+    "changedJudgment": {
+      "alternative": "QRRRRRRRRRRR",
+      "case": "dates/unseen-review",
+      "frozen": "QRRRRRQRRRRR"
+    },
+    "outOfSampleScopeReading": {
+      "candidate": "hold-proposal",
+      "candidateHoldReasons": [
+        "internal-stop"
+      ],
+      "candidateOpenReasons": [
+        "proposal-mismatch"
+      ],
+      "packet": "cb9b0538362d3bfd3f140c6f0a0fb292910722aba759206ff29ed9aaed0cf7de",
+      "sheet": "seek-evidence"
+    },
+    "rawCandidatePass": false,
+    "status": "exploratory after unblinding",
+    "timing": {
+      "candidate": {
+        "handoffs": [
+          "seek-evidence",
+          "seek-evidence"
+        ],
+        "open": [
+          [],
+          []
+        ],
+        "sameExceptPacketDigests": true,
+        "sameOutput": false,
+        "sameSlots": true,
+        "unplaced": [
+          [
+            "r10"
+          ],
+          [
+            "r10"
+          ]
+        ]
+      },
+      "datedSheet": {
+        "handoffs": [
+          "seek-evidence",
+          "seek-evidence"
+        ],
+        "open": [
+          [],
+          []
+        ],
+        "sameExceptPacketDigests": true,
+        "sameOutput": true,
+        "sameSlots": true,
+        "unplaced": [
+          [
+            "r10"
+          ],
+          [
+            "r10"
+          ]
+        ]
+      },
+      "frozenSheet": {
+        "handoffs": [
+          "seek-evidence",
+          "seek-evidence"
+        ],
+        "open": [
+          [
+            "move.deliverTo"
+          ],
+          [
+            "invoice.billTo"
+          ]
+        ],
+        "sameExceptPacketDigests": false,
+        "sameOutput": false,
+        "sameSlots": false,
+        "unplaced": [
+          null,
+          null
+        ]
+      },
+      "packets": [
+        "844d07011a572cae43a8b80fca25692f75b02557250807147bf88ec74f630305",
+        "1289c85dbadb13b9f5bd7a39a1b345a616d59e78cdd395f61733c1ca6ff59bfc"
+      ],
+      "sameKnownSha256": "c621ccc366d1ec52d0c8ec42f5466264ad8aa2b8f23db1ce03925c964807f182"
+    }
+  }
+}

@@ -131,7 +131,7 @@ function chrome(){
  ${btn("language",tr("繁體中文","English"),"language","","lang="+(lang==="zh"?"en":"zh-Hant"))}</div>`;
  $("#nav").setAttribute("aria-label",tr("Review sections","覆核章節"));
  $("#nav").innerHTML=["brief","history","review","finance","trial","atlas"].map(k=>btn("go",sect(k),"",k,state.section===k?'aria-current="page"':"")).join("");
- $("#foot").innerHTML=`<div><strong>World Standards Engine</strong>${tr("Private research edition · 17 December 2026","內部研究版｜2026 年 12 月 17 日")}${hasSite?`<br><a href="${tr("../","../?lang=zh-Hant")}">${tr("All decisions","所有決策")}</a>`:""}</div>
+ $("#foot").innerHTML=`<div><strong>World Standards Engine</strong>${tr("Phase II research · 17 December 2026","第二期研究版｜2026 年 12 月 17 日")}${hasSite?`<br><a href="${tr("../","../?lang=zh-Hant")}">${tr("All decisions","所有決策")}</a>`:""}</div>
  <p>${isLocal?tr("Local review. Use fictional files only. Edits stay in this tab and the local evaluation process.","本機覆核，僅使用虛構檔案。編輯內容只在此分頁及本機評估程序處理。"):tr("Saved evaluations. Select an example to inspect its record. Custom files require the local evaluator.","預存評估結果。選取案例可查看紀錄，自訂檔案須使用本機評估器。")} ${advisory()}</p>`;
 }
 function illustration(key,caption=""){

@@ -2,7 +2,7 @@
 
 [繁體中文](COMMERCE-PROTOCOL.zh-Hant.md) · [Run the review](COMMERCE.md) · [Independent reader](../research/commerce/consumer/) · [Reproduction](../research/commerce/VERIFY.md)
 
-**Internal advisory profile v1 · private research edition.** This is an implementable exchange format between a submitting team, an evaluator and a reviewer. It covers one action and an optional earlier version. The holder of an order, a bank and an export reviewer can have different information, duties and clocks. Each must review its own action. No message in this profile authorizes anything.
+**Internal advisory profile v1 · Phase II research.** This is an implementable exchange format between a submitting team, an evaluator and a reviewer. It covers one action and an optional earlier version. The holder of an order, a bank and an export reviewer can have different information, duties and clocks. Each must review its own action. No message in this profile authorizes anything.
 
 ## One case, two reviews
 

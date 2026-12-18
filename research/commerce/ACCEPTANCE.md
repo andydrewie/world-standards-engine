@@ -2,7 +2,7 @@
 
 [Executive assessment](ASSESSMENT.md) · [繁體中文摘要](ASSESSMENT.zh-Hant.md) · [Original agreement](record/acceptance.md) · [Verification instructions](VERIFY.md) · [Work log](record/work.md)
 
-**Disposition · Private inspection only.** We did not meet every agreed criterion. The test runner distinguishes a reproducible experiment from an acceptable product result. The private delivery receipt identifies the build, tests run, omissions, measured durations and unexpected exits. These results describe synthetic records or checks of public evidence. They provide no legal opinion or demonstrated benefit at a real enterprise.
+**Disposition · Research review only.** We did not meet every agreed criterion. The test runner distinguishes a reproducible experiment from an acceptable product result. The private delivery receipt identifies the build, tests run, omissions, measured durations and unexpected exits. These results describe synthetic records or checks of public evidence. They provide no legal opinion or demonstrated benefit at a real enterprise.
 
 ## What to challenge first
 
@@ -14,7 +14,7 @@
 
 ### G0 · Prior work preserved
 
-[Audit](record/baseline.md) and [machine inventory](record/baseline.json) identify main, release, worktrees, prior experiments and pending design work. The [recount](record/recount.py) checks changed existing paths, inherited media, catalog and rule totals against the pinned main tree. The private staged website verifies its base and eligible modifications. English, Mandarin, horizontal and vertical film assets retain their identities. The two supply-chain orientations, general architecture and four-dimensional research model remain. Uncommitted intake work in the sibling tree stays separate. No public write.
+[Audit](record/baseline.md) and [machine inventory](record/baseline.json) identify main, release, worktrees, prior experiments and pending design work. The [recount](record/recount.py) checks changed existing paths, inherited media, catalog and rule totals against the pinned main tree. The private staged website verifies its base and eligible modifications. English, Mandarin, horizontal and vertical film assets retain their identities. The two supply-chain orientations, general architecture and four-dimensional research model remain. Uncommitted intake work in the sibling tree stays separate. The original study ran locally without publishing the results.
 
 ### G1 · Source coverage has limits
 
@@ -70,11 +70,11 @@ A [local two-office follow-up](custody/README.md) verified 16 interruptions and 
 
 ### G9 · Usability and correspondence
 
-The [live reader](../../docs/COMMERCE.md) submits editable structured files to the same evaluator used by the terminal. The saved reader is a deterministic selection. Its 7,640 indexed requests include inputs, supporting records and repeated views. These are not 7,640 independent transactions. [New editable illustrations](../../docs/atlas/commerce/README.md) supplement the preserved Atlas. The [browser suite](../../tests/commerce/browser.py) checks selection, language, phone and desktop layout, edited state, downloads and command equivalence. A successful layout test cannot measure comprehension or prove compatibility with every mobile viewer. The release has no new public GitHub or live-site test.
+The [live reader](../../docs/COMMERCE.md) submits editable structured files to the same evaluator used by the terminal. The saved reader is a deterministic selection. Its 7,640 indexed requests include inputs, supporting records and repeated views. These are not 7,640 independent transactions. [New editable illustrations](../../docs/atlas/commerce/README.md) supplement the preserved Atlas. The [browser suite](../../tests/commerce/browser.py) checks selection, language, phone and desktop layout, edited state, downloads and command equivalence. A successful layout test cannot measure comprehension or prove compatibility with every mobile viewer. These measurements cover local renders only.
 
 ### G10 · Reproduction and professional review
 
-[Commands and dependencies](VERIFY.md) cover local reconstruction from the private history. A saved edition can be used without running any code beyond its local JavaScript. A full replay requires the toolchain. Source-body rechecks require lawful access to originals, some of which change in place. The local delivery contains the final test receipts. A manifest verifies integrity against trusted digests. No independent certification is claimed.
+[Commands and dependencies](VERIFY.md) cover local reconstruction from the Phase II Git history. A saved edition can be used without running any code beyond its local JavaScript. A full replay requires the toolchain. Source-body rechecks require lawful access to originals, some of which change in place. The local delivery contains the final test receipts. A manifest verifies integrity against trusted digests. No independent certification is claimed.
 
 ## What remains for specialists
 

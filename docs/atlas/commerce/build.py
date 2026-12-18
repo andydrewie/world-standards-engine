@@ -12,7 +12,7 @@ INDEX = ("README.md", "README.zh-Hant.md")
 INTRO = (
     """# WSE Visual Atlas · Reviewing a semiconductor transaction
 
-[繁體中文](README.zh-Hant.md) · [Private project](../../../README.md) · [Edit and verify the drawings](EDITING.md)
+[繁體中文](README.zh-Hant.md) · [Repository](../../../README.md) · [Edit and verify the drawings](EDITING.md)
 
 **What would make you pause?** Start with the people named on the order. Follow the goods, the financial claims and the evidence separately. Then change one fact and see which conclusion needs another look.
 
@@ -26,7 +26,7 @@ The transaction cases are fictional. Some reuse a lot or invoice to compare sepa
 ## Choose a decision""",
     """# WSE 圖解導覽 · 審查半導體交易
 
-[English](README.md) · [私有專案](../../../README.zh-Hant.md) · [編輯與驗證圖解](EDITING.md)
+[English](README.md) · [儲存庫首頁](../../../README.zh-Hant.md) · [編輯與驗證圖解](EDITING.md)
 
 **什麼情況下該暫緩？** 先認清訂單上的各方，再分開追查貨物、債權與佐證。試著改變一項條件，看看哪些判定需要重審。
 

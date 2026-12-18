@@ -1,6 +1,6 @@
 # 錢匯出前，還有什麼能改？
 
-**World Standards Engine｜內部執行摘要｜2026 年 12 月 17 日**
+**World Standards Engine｜第二期執行摘要｜2026 年 12 月 17 日**
 
 [English](ASSESSMENT.md) · [輝達研究全文](NVIDIA.zh-Hant.md) · [試一筆交易](../../docs/COMMERCE.zh-Hant.md) · [研究索引](README.zh-Hant.md) · [重現結果](VERIFY.md)
 
@@ -82,7 +82,7 @@ python -m wse.commerce service permitted
 
 ## 目前能用在哪裡？
 
-**可供獨立的內部檢驗。現階段不宜上線作業。** 請合讀[原先驗收條件](record/acceptance.md)、[結果與限制](ACCEPTANCE.md)及[驗證指南](VERIFY.md)。指定的 324 個觀察條件中，71 件應暫緩案件全數攔下，75 件合格對照全數送交人員審議，未授予交易權限。另有兩個較早的融資正例、一項更正爭議，以及[營運方角色登記有誤的案件](attribution/README.md)，仍未符合原本的正例預期，保留為失敗紀錄。這些結果無法證明實際採用、法規充分性、正式授權、獨立查核意見或人員生產力改善。
+**可供獨立檢驗。現階段不宜上線作業。** 請合讀[原先驗收條件](record/acceptance.md)、[結果與限制](ACCEPTANCE.md)及[驗證指南](VERIFY.md)。指定的 324 個觀察條件中，71 件應暫緩案件全數攔下，75 件合格對照全數送交人員審議，未授予交易權限。另有兩個較早的融資正例、一項更正爭議，以及[營運方角色登記有誤的案件](attribution/README.md)，仍未符合原本的正例預期，保留為失敗紀錄。這些結果無法證明實際採用、法規充分性、正式授權、獨立查核意見或人員生產力改善。
 
 [復原測試](custody/zh-Hant.md)顯示，兩個單位有一方回復舊備份，核對就能發現。雙方一起回復，異議仍會消失。誰能獨立確定最新版本，必須先說清楚。
 

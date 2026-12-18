@@ -285,7 +285,7 @@ def render(snapshot=None):
     lines = [
         "# Coverage and current capability",
         "",
-        "## Verifiable global commerce · private edition",
+        "## Verifiable global commerce · Phase II research",
         "",
         "Read the [coverage and acceptance findings](research/commerce/ASSESSMENT.md) before using a narrower report. The base order file, ten operational roles, principal review and [earlier service promises](research/commerce/record/service.md) answer different questions. Only the outermost applicable review can summarize its dependencies. Parallel files require [separate reconciliation](research/commerce/record/reconciliation.md).",
         "",

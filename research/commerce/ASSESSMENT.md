@@ -1,6 +1,6 @@
 # What would have changed before the money moved?
 
-**World Standards Engine · Private executive assessment · 17 December 2026**
+**World Standards Engine · Phase II executive assessment · 17 December 2026**
 
 [繁體中文](ASSESSMENT.zh-Hant.md) · [The NVIDIA paper](NVIDIA.md) · [Run a case](../../docs/COMMERCE.md) · [Evidence library](README.md) · [Independent checks](VERIFY.md)
 
@@ -78,7 +78,7 @@ In a [fictional 100,000-request pool](net-benefit/README.md), the stronger proce
 
 ## Release judgment
 
-**Suitable for independent private examination. Operational deployment is unwarranted.** The [original criteria](record/acceptance.md), [full accounting of tests](ACCEPTANCE.md) and [reproduction guide](VERIFY.md) belong together. On 324 specified views there were zero missed holds in 71, all 75 eligible controls reached human review and no transaction permissions were granted. Two finance probes, a disputed correction and [an operator recorded in the wrong role](attribution/README.md) still miss earlier positive expectations. The last change adds a hold and reduces eligible referrals from 21 to 20 on that service test. These remain explicit failures. No measured adoption, regulatory sufficiency, live authorization, independent audit opinion or professional productivity improvement follows.
+**Suitable for independent examination. Operational deployment is unwarranted.** The [original criteria](record/acceptance.md), [full accounting of tests](ACCEPTANCE.md) and [reproduction guide](VERIFY.md) belong together. On 324 specified views there were zero missed holds in 71, all 75 eligible controls reached human review and no transaction permissions were granted. Two finance probes, a disputed correction and [an operator recorded in the wrong role](attribution/README.md) still miss earlier positive expectations. The last change adds a hold and reduces eligible referrals from 21 to 20 on that service test. These remain explicit failures. No measured adoption, regulatory sufficiency, live authorization, independent audit opinion or professional productivity improvement follows.
 
 A [recovery test](custody/README.md) shows why ownership matters. Two offices caught an old backup restored by either one alone. Both restored together, they missed an objection. Ask who can independently establish which record is current.
 

@@ -2,7 +2,7 @@
 
 [繁體中文](COMMERCE.zh-Hant.md) · [What the NVIDIA evidence supports](../research/commerce/NVIDIA.md) · [Study index](../research/commerce/README.md) · [Verify the edition](../research/commerce/VERIFY.md)
 
-**Private research edition · 17 December 2026.** A decision model for reviewing an action on specific terms. People supply the evidence, interpretations, authority and objectives. The result is an internal report. No payment, export, signature, allocation or publication is possible here. Use fictional records only.
+**Phase II research · 17 December 2026.** A decision model for reviewing an action on specific terms. People supply the evidence, interpretations, authority and objectives. The result is an internal report. No payment, export, signature, allocation or publication is possible here. Use fictional records only.
 
 ## Five minutes with the product
 
@@ -31,9 +31,14 @@ python -m wse.commerce mentions --date 2022-05-23 --party ASUS --brief en
 
 For the last command the supplier appeared in an outlook. A literal mention is public context. In the browser use **NVIDIA → Ecosystem → Names in the sources**. The separate [name index](../research/commerce/mentions/mentions.md) recovers firms inside collective lists. It never fills a missing transaction link. See the [protocol guide](COMMERCE-PROTOCOL.md) for the wire rules.
 
-## Set up a private copy
+## Set up the local evaluator
 
-Use the supplied checkout or unpack the private archive and [clone its local `WSE.git` folder](../research/commerce/VERIFY.md). Public main does not contain this edition. The archive preserves every Phase II commit required by the comparisons. No earlier history needs to be fetched. Keep this copy private.
+If you already have the repository, start at its root. Otherwise clone it with the history required to [reproduce the studies](../research/commerce/VERIFY.md).
+
+~~~sh
+git clone https://github.com/andydrewie/world-standards-engine.git
+cd world-standards-engine
+~~~
 
 Run these commands from the cloned repository root with Python 3.12, Bash and Git. Install [Elan](https://lean-lang.org/install/), the toolchain in [lean-toolchain](../lean-toolchain) and Python dependencies before going offline.
 
@@ -48,7 +53,7 @@ python -m wse.commerce serve --port 8781
 
 Open the printed loopback address on the same machine. Stop with Ctrl+C. Use the language switch for Traditional Chinese. The service checks host, origin and a page token. It offers no user accounts, secure vault, persistent ledger or production isolation. Keep it on a trusted local computer. Do not expose its port. All covered examples are synthetic. Never paste data belonging to an actual transaction into the reader. Do not open untrusted PDFs, screen captures or media.
 
-**Without a build**, open the supplied saved reader in a current browser with JavaScript and gzip decompression. It shows precomputed responses to selected queries. No backend or credential is required. If a file viewer disables scripts, the supplied reading edition and vector PDFs work without the interactive controls. The approved film links still point to the earlier public release. A live evaluator is needed for free-form changes.
+**Without a build**, inspect the [original order](../cases/commerce/export.json), [changed user](../cases/commerce/evidence/changed-user.request.json) and [saved comparison](../cases/commerce/evidence/change.json). The [Visual Atlas](atlas/commerce/README.md) explains the findings. Use the local evaluator to change the terms.
 
 ## Change the evidence
 

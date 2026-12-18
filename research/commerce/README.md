@@ -1,6 +1,6 @@
 # Verifiable global commerce
 
-**Private research library · World Standards Engine · 17 December 2026** · [繁體中文](README.zh-Hant.md)
+**Phase II research library · World Standards Engine · 17 December 2026** · [繁體中文](README.zh-Hant.md)
 
 **Could NVIDIA have made a better decision in time?** Its public record supports an early stress test. The evidence does not identify a particular avoidable loss. The most promising use of WSE is narrower. Before committing money or equipment, establish who will receive the benefit, which terms still apply and when the last reversible action expires.
 

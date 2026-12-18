@@ -1,6 +1,6 @@
 # WSE Visual Atlas · Reviewing a semiconductor transaction
 
-[繁體中文](README.zh-Hant.md) · [Private project](../../../README.md) · [Edit and verify the drawings](EDITING.md)
+[繁體中文](README.zh-Hant.md) · [Repository](../../../README.md) · [Edit and verify the drawings](EDITING.md)
 
 **What would make you pause?** Start with the people named on the order. Follow the goods, the financial claims and the evidence separately. Then change one fact and see which conclusion needs another look.
 

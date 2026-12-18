@@ -1,6 +1,6 @@
 # What could NVIDIA have changed before the commitment became binding?
 
-**World Standards Engine · Private applied research · 17 December 2026**
+**World Standards Engine · Phase II applied research · 17 December 2026**
 
 [繁體中文](NVIDIA.zh-Hant.md) · [Executive assessment](ASSESSMENT.md) · [Run the replay](replay/README.md) · [Reproduce the evidence](VERIFY.md) · [Research library](README.md)
 
@@ -421,7 +421,7 @@ AI can lower preparation costs on both sides. In a [local language and provenanc
 
 ## Reproduce and challenge
 
-Use the [private operator guide](../../docs/COMMERCE.md) for setup. Values below are local read-only queries. Change the cutoff and actor separately.
+Use the [local setup guide](../../docs/COMMERCE.md) for setup. Values below are local read-only queries. Change the cutoff and actor separately.
 
 ~~~sh
 python -m wse.commerce history --date 2025-04-09 --actor exporter --mode A --brief en

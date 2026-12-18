@@ -4,7 +4,7 @@
 
 World Standards Engine (WSE) is a **rules-based decision model** for people and AI agents. It checks a proposal against the requirements and dated evidence you supply. The brief and JSON show what changed, what blocks the decision and who should follow up. People retain authority to commit money or start work.
 
-[**Run the private commerce edition**](docs/COMMERCE.md) · [NVIDIA case study](research/commerce/NVIDIA.md) · [Review the evidence](research/commerce/README.md) · [繁體中文](README.zh-Hant.md)
+[**Run a transaction review locally**](docs/COMMERCE.md) · [NVIDIA case study](research/commerce/NVIDIA.md) · [Review the evidence](research/commerce/README.md) · [繁體中文](README.zh-Hant.md)
 
 [▶ Before You Say Yes · 59.4 s](https://andydrewie.github.io/world-standards-engine/before/twin-pinions.html) · [Landscape MP4](https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/landscape-en.mp4) · [Portrait MP4](https://raw.githubusercontent.com/andydrewie/world-standards-engine/2f3acec92609f35d71dc8c80beb7361215cf70f0/before/portrait-en.mp4) · [Film notes](media/sign/README.md)
 
@@ -121,7 +121,7 @@ Reviewers select the policy and confirm which edition, jurisdiction and terms ap
 
 [Inspect the sources behind the map](docs/atlas/commerce/README.md#ecosystem) · [Reconstruct the timeline](research/commerce/replay/README.md) · [Full investigation](research/commerce/NVIDIA.md) · [Read the case against WSE](research/commerce/nv-critique/AFTER.md) · [Who appears in the original lists?](research/commerce/mentions/mentions.md)
 
-**Try the end-user change.** The fictional order for 800 accelerators is separate from the historical study. Run these commands in the [prepared private checkout](docs/COMMERCE.md).
+**Try the end-user change.** The fictional order for 800 accelerators is separate from the historical study. [Build the commerce evaluator](docs/COMMERCE.md#set-up-the-local-evaluator), then run these commands.
 
 ~~~sh
 python -m wse.commerce pair changed-user --brief en
@@ -281,12 +281,12 @@ Both examples are fictional. They run separately from the eight decision API wor
 
 ## Run the engine
 
-**This branch** adds the [commerce evaluator and bilingual local reader](docs/COMMERCE.md). The public links below open the earlier release. The following clone instructions install that release.
+For the chip order, follow the [commerce setup](docs/COMMERCE.md#set-up-the-local-evaluator). The commands below start the original decision tools. Both use the same repository. The [research assessment](research/commerce/ACCEPTANCE.md) explains why four cases still fail the original criteria.
 
-Install Git, Bash, Python 3.12 and [Elan](https://lean-lang.org/install/). The shallow clone skips earlier releases. The first run installs pinned dependencies in a virtual environment, builds the Lean executables and prints the interface as JSON.
+Install Git, Bash, Python 3.12 and [Elan](https://lean-lang.org/install/). Keep the Git history to replay earlier reviews. The first run installs pinned dependencies in a virtual environment, builds the Lean executables and prints the interface as JSON.
 
 ~~~sh
-git clone --depth 1 https://github.com/andydrewie/world-standards-engine.git
+git clone https://github.com/andydrewie/world-standards-engine.git
 cd world-standards-engine
 ./scripts/review --brief --describe
 ~~~

@@ -121,7 +121,7 @@ World Standards Engine（WSE）是**依明確規則運算的決策模型**。輸
 
 [逐一核對圖中來源](docs/atlas/commerce/README.zh-Hant.md#ecosystem) · [重建決策時間軸](research/commerce/replay/zh-Hant.md) · [質疑 WSE 的價值](research/commerce/nv-critique/AFTER.md) · [原始文件提到哪些公司？](research/commerce/mentions/mentions.md)
 
-**試著更換最終使用者。** 這筆 800 顆加速器的訂單是獨立的模擬案例，與歷史研究分開。在[設定完成的本機研究版](docs/COMMERCE.zh-Hant.md)執行下列指令。
+**試著更換最終使用者。** 這筆 800 顆加速器的訂單是獨立的模擬案例，與歷史研究分開。先[在本機建置商務評估工具](docs/COMMERCE.zh-Hant.md#在本機執行)，再執行下列指令。
 
 ~~~sh
 python -m wse.commerce pair changed-user --brief zh
@@ -281,12 +281,12 @@ AI 代理可以整理方案，供董事會表決。由董事決定接受哪些�
 
 ## 在本機執行
 
-**本分支**新增[商務評估工具與本機雙語介面](docs/COMMERCE.zh-Hant.md)。以下公開連結及下載指令對應既有發行版。
+要試算晶片訂單，請依照[商務評估工具的安裝步驟](docs/COMMERCE.zh-Hant.md#在本機執行)。以下指令啟動同一儲存庫中的原有決策工具。[驗證摘要](research/commerce/VERIFY.md#繁體中文複核摘要)說明四個案例為何仍未達到原先的驗收條件。
 
-先安裝 Git、Bash、Python 3.12 與 [Elan](https://lean-lang.org/install/)。下列指令只下載最新版本。首次執行審查指令會建立虛擬環境、安裝指定版本的套件、編譯 Lean 執行檔，並以 JSON 輸出介面說明。
+先安裝 Git、Bash、Python 3.12 與 [Elan](https://lean-lang.org/install/)。請保留 Git 歷程，才能重現先前的覆核結果。首次執行審查指令會建立虛擬環境、安裝指定版本的套件、編譯 Lean 執行檔，並以 JSON 輸出介面說明。
 
 ~~~sh
-git clone --depth 1 https://github.com/andydrewie/world-standards-engine.git
+git clone https://github.com/andydrewie/world-standards-engine.git
 cd world-standards-engine
 ./scripts/review --brief --describe
 ~~~

@@ -2,7 +2,7 @@
 
 [English](COMMERCE.md) · [輝達研究](../research/commerce/NVIDIA.zh-Hant.md) · [研究索引](../research/commerce/README.zh-Hant.md) · [重現與驗證](../research/commerce/VERIFY.md)
 
-**內部研究版，2026 年 12 月 17 日。** WSE 是一套決策模型。人員先界定擬採取的行動、目的及權限，再提供適用條件、事實與佐證。系統列出暫停理由、待確認事項，以及何時可交由有權人員決定。沒有付款、出口、簽署、預留額度或對外發布的功能。請只使用虛構資料。
+**第二期研究版，2026 年 12 月 17 日。** WSE 是一套決策模型。人員先界定擬採取的行動、目的及權限，再提供適用條件、事實與佐證。系統列出暫停理由、待確認事項，以及何時可交由有權人員決定。沒有付款、出口、簽署、預留額度或對外發布的功能。請只使用虛構資料。
 
 ## 先花五分鐘看一個例子
 
@@ -33,7 +33,12 @@ python -m wse.commerce mentions --date 2022-05-23 --party ASUS --brief zh
 
 ## 在本機執行
 
-使用交付的開發副本，或解壓縮後[從本地 `WSE.git` 資料夾複製](../research/commerce/VERIFY.md)。公開主分支尚無這一版。封存檔已保留比較所需的第二期歷程，不必下載更早版本。請勿對外公開。
+已有儲存庫的讀者可直接從根目錄開始。首次下載請保留 Git 歷程，以便[重現研究結果](../research/commerce/VERIFY.md#繁體中文複核摘要)。
+
+~~~sh
+git clone https://github.com/andydrewie/world-standards-engine.git
+cd world-standards-engine
+~~~
 
 下列指令在複製後的儲存庫根目錄以 Bash、Git 和 Python 3.12 執行。離線前請備妥 [Elan](https://lean-lang.org/install/)、[指定版本](../lean-toolchain) 的 Lean 與 Python 相依套件。
 
@@ -48,7 +53,7 @@ python -m wse.commerce serve --port 8781
 
 在同一台電腦開啟終端機顯示的本機網址，切換至繁體中文。按 Ctrl+C 停止。服務會檢查主機、來源及頁面權杖。沒有正式的權限管理、機密庫、資料隔離或永久登錄簿。請勿對外開放連接埠，勿使用真實交易內容或不受信任的檔案。
 
-**只想查看案例**，可用支援 JavaScript 及 gzip 解壓縮的現代瀏覽器開啟交付的離線閱讀器。這些是預先計算的結果，毋須帳戶。若檔案預覽器封鎖程式，另有文字閱讀版與向量 PDF。原核定影片仍連往原本的公開網站。自訂條件及重新計算須啟動本機服務。
+**只想查看案例**，可直接閱讀[原始訂單](../cases/commerce/export.json)、[更換使用者的提案](../cases/commerce/evidence/changed-user.request.json)及[前後比對結果](../cases/commerce/evidence/change.json)。[圖解集](atlas/commerce/README.zh-Hant.md)說明判定依據。自訂條件及重新計算須啟動本機評估工具。
 
 ## 改變一項事實
 

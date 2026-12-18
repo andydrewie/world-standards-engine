@@ -1,6 +1,6 @@
 # 在承諾產生約束力前，輝達還能改變什麼？
 
-**World Standards Engine · 內部應用研究 · 2026 年 12 月 17 日**
+**World Standards Engine · 第二期應用研究 · 2026 年 12 月 17 日**
 
 [English](NVIDIA.md) · [決策摘要](ASSESSMENT.zh-Hant.md) · [重現當時情況](replay/README.md) · [重現與驗證](VERIFY.md) · [研究索引](README.zh-Hant.md)
 

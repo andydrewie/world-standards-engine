@@ -1,36 +1,36 @@
-# Reproduce the private commerce edition
+# Reproduce the Phase II commerce study
 
 [English guide](../../docs/COMMERCE.md) · [繁體中文操作](../../docs/COMMERCE.zh-Hant.md) · [Acceptance agreement](record/acceptance.md) · [Executive assessment](ASSESSMENT.md) · [Research library](README.md)
 
-**Use a private checkout with all Phase II history.** All commands below run locally. None publishes, sends a transaction or fetches a decision. Use trusted synthetic files. A reproducible failed test is still a failed test. The runner reports those explicitly. It will never mark a decision system ready for use.
+**Use a local checkout with all Phase II history.** All commands below run locally. None publishes, sends a transaction or fetches a decision. Use trusted synthetic files. A reproducible failed test is still a failed test. The runner reports those explicitly. It will never mark a decision system ready for use.
 
 ## 1 · Identify the release
 
-Check the delivery manifest before opening executable material. Use the provided branch directly or unpack the private archive and clone its local `WSE.git` directory. An ordinary snapshot lacks historical objects required by some comparisons. The supplied repository has one branch, the complete Phase II sequence and the same 34 commits of earlier public history available at intake. It preserves the existing shallow boundary at `f44c1848968ce426d1d0f15287040145a4507a88`. It is independent of the original machine and contains no other branch histories beyond the ancestors of that branch. Git records do not contain the private research workspace, original media library, licensed publisher caches or browser binaries.
+Clone the repository with its history. Several experiments read earlier revisions directly with Git. A ZIP snapshot or a shallow clone can omit those revisions. The [institutional audit](record/baseline.md) identifies the starting application and Pages revisions.
 
 ~~~sh
-git clone --no-local --no-tags --single-branch -b development/verifiable-global-commerce-II \
-  ./WSE.git wse-review
+git clone https://github.com/andydrewie/world-standards-engine.git wse-review
 cd wse-review
-git rev-parse HEAD HEAD^{tree}
-git merge-base --is-ancestor 3370492ac3ec1ea408214b467b5d4751bc7934c0 HEAD
-git fsck --full --strict --no-dangling
-git rev-parse --is-shallow-repository
-git rev-list --max-parents=0 HEAD
+study=d942d9a3c28512005500fd1f342e9b18111c1fe3
+git merge-base --is-ancestor 3370492ac3ec1ea408214b467b5d4751bc7934c0 "$study"
+git merge-base --is-ancestor "$study" HEAD
+git rev-parse "$study^{tree}"
 git status --short --branch
 ~~~
 
-Compare revision and tree to the delivery receipt. The same archive can contain a manifest and altered data. Authenticate the delivery independently before reliance. The earlier project and website revisions, inspected paths and limits are in the [audit](record/baseline.md). The [recount](record/recount.py) checks the original tree, tracked changes and coverage counts. It requires clean tracked files.
+The 17 December study ends at `d942d9a`. Its tree is `3751ef98665131fe320a0d0b7b8aaa5817860c85`. To replay precisely that edition, run `git switch --detach "$study"` in the fresh clone before building. Otherwise stay on the current branch. The [recount](record/recount.py) needs a clean tracked tree and checks the inherited files against the original base. Both revisions contain the research code, synthetic transactions and saved findings.
+
+Older reports refer to a private delivery and use `/workspace/commerce` for the repository root. Substitute the path printed by `git rev-parse --show-toplevel`. The original archive, local logs and licensed source caches are separate from this repository. This guide explains which checks require additional files.
 
 ## 2 · Choose a level
 
 | Question | Minimum route |
 | --- | --- |
-| Can a reader inspect the examples without a development environment? | Open the supplied saved HTML on a device with JavaScript and gzip decompression. It cannot evaluate arbitrary new files. PDF and static HTML reading editions require no script. |
+| Can a reader inspect the examples without a development environment? | Compare the [original request](../../cases/commerce/export.json) with the [saved findings](../../cases/commerce/evidence/change.json) and [illustrations](../../docs/atlas/commerce/README.md). |
 | Can a different implementation read the structured records? | Node 24 and [the conformance example](../../docs/COMMERCE-PROTOCOL.md). Run `node research/commerce/consumer/tests.mjs`. This tests the reader, not the truth of a record. |
 | Does changing the evidence change the action? | Python 3.12, jsonschema 4.26.0, referencing 0.37.0, the specified Lean toolchain and the small run below. |
 | Does the research reproduce? | Use the review environment, historical Git objects, [test plan](../../scripts/verify-commerce) and the default groups. |
-| Does the full private edition hold together? | Add graphics, Chromium and the inherited suites. For media and the complete staged website, also supply the exact local Pages tree. |
+| Can I check the browser, diagrams and earlier workflows? | Add graphics, Chromium and the inherited suites. For media and the complete staged website, also supply the exact local Pages tree. |
 | Do the source references match the original material? | Check each publisher file independently. Cached-body checks and source re-acquisition are separate from offline reconstruction. See section 6. |
 
 The original review used Linux x86-64, CPython 3.12.14, Lean 4.24.0, Node 24.22.3 and Chromium 156.0.8078.79. [Direct Python dependencies](requirements-review.txt) include the [project requirements](../../requirements.txt). The review ran the optional modules in a second environment with lxml 6.1.1, the inherited Arelle checks under lxml 6.2.1. A local installation using the project-compatible versions is sufficient for the ordinary workflow. Dependency versions alone cannot guarantee identical OCR, browser fonts, file metadata or runtime. The reference proof is tied to its Lean toolchain.
@@ -115,7 +115,7 @@ python scripts/verify-commerce --out "$work/research"
 python scripts/verify-commerce --all --out "$work/full"
 ~~~
 
-The default includes the initial build, inherited catalog comparison, unit and correspondence tests, research and financial studies, held-out challenges, historical replays, spreadsheets, signed-message and intake checks, plus regeneration and verification of both saved readers. With `--all` it adds vector proofing, live and saved browser comparisons and the full inherited `scripts/verify`. Include `--site` to exercise the release-specific checks below. The nightly and third-party services of a public repository are outside this private run.
+The default includes the initial build, inherited catalog comparison, unit and correspondence tests, research and financial studies, held-out challenges, historical replays, spreadsheets, signed-message and intake checks, plus regeneration and verification of both saved readers. With `--all` it adds vector proofing, live and saved browser comparisons and the full inherited `scripts/verify`. Include `--site` to exercise the release-specific checks below. The [GitHub workflow](../../.github/workflows/verify.yml) runs the inherited suite. Run `scripts/verify-commerce` separately for Phase II.
 
 `receipt.json` records the revision, interpreter, working directories, exact arguments, timings, expected and observed exits, per-check log lengths and digests. A missing executable fails its step. Treat unexpected exits, missing markers, skips and timeouts as distinct outcomes. The runner continues independent groups after an error. Actual wall time and browser screenshots are environment-dependent. Compare substantive outputs, digests where specified and declared denominators. Never add overlapping case counts to estimate independent observations.
 
@@ -165,11 +165,11 @@ Keep the primary material separate from the synthetic cases. Acceptance on synth
 
 ## 繁體中文複核摘要
 
-請先核對私人交付包清單、Git 版本及原始碼樹。離線閱讀器只能查看預先算好的範例。修改自訂交易須在本機執行評估器。第三節列出最短重現路徑，將 `--brief en` 改成 `--brief zh` 即可閱讀繁體中文摘要。
+依第一節複製儲存庫並核對版本及原始碼樹。離線閱讀器只能查看預先算好的範例。修改自訂交易須在本機執行評估器。第三節列出最短重現路徑，將 `--brief en` 改成 `--brief zh` 即可閱讀繁體中文摘要。
 
 第四節的 `--list` 可先列出每一項命令及預期結束碼。`--all` 加上瀏覽器、向量圖與既有功能，另指定 `--site` 才會檢查綁定版本的完整網站及影片。請用全新的專案外目錄，查看 `receipt.json` 和逐項紀錄。原始檔與授權條款須依第六節分開檢查。
 
-解壓縮後，依第一節由本地 `WSE.git` 複製。包含第二期全部開發歷程與原先既有的 34 筆公開提交。既有歷程起點維持在 `f44c184`，不需連線補抓更早版本。
+部分測試會讀取先前的 Git 版本，請保留完整歷程。若要重現 12 月 17 日的研究原貌，可在新複製的目錄中執行 `git switch --detach "$study"`。舊報告中的 `/workspace/commerce` 指本機儲存庫根目錄。GitHub 的例行檢查只涵蓋既有流程，第二期測試須另行執行。
 
 三項負面測試必須保留。舊評分認為 W03、W06 可送審，新條件仍要求補證。另一項爭議是兩份檔案之間能否反向沿用更正。E08 則多攔一件角色有爭議的訂單。一般模式確認失敗可重現，`--strict` 會把這些差異列為不通過。沒有任何測試能授權出貨、付款或公開資料。
 

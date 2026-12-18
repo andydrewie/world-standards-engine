@@ -283,10 +283,11 @@ Both examples are fictional. They run separately from the eight decision API wor
 
 For the chip order, follow the [commerce setup](docs/COMMERCE.md#set-up-the-local-evaluator). The commands below start the original decision tools. Both use the same repository. The [research assessment](research/commerce/ACCEPTANCE.md) explains why four cases still fail the original criteria.
 
-Install Git, Bash, Python 3.12 and [Elan](https://lean-lang.org/install/). Keep the Git history to replay earlier reviews. The first run installs pinned dependencies in a virtual environment, builds the Lean executables and prints the interface as JSON.
+Install Git, Bash, Python 3.12 and [Elan](https://lean-lang.org/install/). This downloads the history of `main` for replay and skips the separate website branch. The first run installs pinned dependencies in a virtual environment, builds the Lean executables and prints the interface as JSON.
 
 ~~~sh
-git clone https://github.com/andydrewie/world-standards-engine.git
+git clone --single-branch --branch main --no-tags \
+  https://github.com/andydrewie/world-standards-engine.git
 cd world-standards-engine
 ./scripts/review --brief --describe
 ~~~

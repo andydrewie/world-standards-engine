@@ -36,7 +36,8 @@ For the last command the supplier appeared in an outlook. A literal mention is p
 If you already have the repository, start at its root. Otherwise clone it with the history required to [reproduce the studies](../research/commerce/VERIFY.md).
 
 ~~~sh
-git clone https://github.com/andydrewie/world-standards-engine.git
+git clone --single-branch --branch main --no-tags \
+  https://github.com/andydrewie/world-standards-engine.git
 cd world-standards-engine
 ~~~
 

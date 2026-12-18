@@ -6,10 +6,11 @@
 
 ## 1 · Identify the release
 
-Clone the repository with its history. Several experiments read earlier revisions directly with Git. A ZIP snapshot or a shallow clone can omit those revisions. The [institutional audit](record/baseline.md) identifies the starting application and Pages revisions.
+Clone the complete history of `main`. The website and its media live on a separate branch. Several experiments read earlier revisions directly with Git. A ZIP snapshot or a shallow clone can omit those revisions. The [institutional audit](record/baseline.md) identifies the starting application and Pages revisions.
 
 ~~~sh
-git clone https://github.com/andydrewie/world-standards-engine.git wse-review
+git clone --single-branch --branch main --no-tags \
+  https://github.com/andydrewie/world-standards-engine.git wse-review
 cd wse-review
 study=d942d9a3c28512005500fd1f342e9b18111c1fe3
 git merge-base --is-ancestor 3370492ac3ec1ea408214b467b5d4751bc7934c0 "$study"
@@ -115,7 +116,7 @@ python scripts/verify-commerce --out "$work/research"
 python scripts/verify-commerce --all --out "$work/full"
 ~~~
 
-The default includes the initial build, inherited catalog comparison, unit and correspondence tests, research and financial studies, held-out challenges, historical replays, spreadsheets, signed-message and intake checks, plus regeneration and verification of both saved readers. With `--all` it adds vector proofing, live and saved browser comparisons and the full inherited `scripts/verify`. Include `--site` to exercise the release-specific checks below. The [GitHub workflow](../../.github/workflows/verify.yml) runs the inherited suite. Run `scripts/verify-commerce` separately for Phase II.
+The default includes the initial build, inherited catalog comparison, unit and correspondence tests, research and financial studies, held-out challenges, historical replays, spreadsheets, signed-message and intake checks, plus regeneration and verification of both saved readers. With `--all` it adds vector proofing, live and saved browser comparisons and the full inherited `scripts/verify`. Include `--site` to exercise the release-specific checks below. GitHub Actions runs the [inherited suite](../../scripts/verify) through `.github/workflows/verify.yml`. Run `scripts/verify-commerce` separately for Phase II.
 
 `receipt.json` records the revision, interpreter, working directories, exact arguments, timings, expected and observed exits, per-check log lengths and digests. A missing executable fails its step. Treat unexpected exits, missing markers, skips and timeouts as distinct outcomes. The runner continues independent groups after an error. Actual wall time and browser screenshots are environment-dependent. Compare substantive outputs, digests where specified and declared denominators. Never add overlapping case counts to estimate independent observations.
 

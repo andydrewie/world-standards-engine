@@ -36,7 +36,8 @@ python -m wse.commerce mentions --date 2022-05-23 --party ASUS --brief zh
 已有儲存庫的讀者可直接從根目錄開始。首次下載請保留 Git 歷程，以便[重現研究結果](../research/commerce/VERIFY.md#繁體中文複核摘要)。
 
 ~~~sh
-git clone https://github.com/andydrewie/world-standards-engine.git
+git clone --single-branch --branch main --no-tags \
+  https://github.com/andydrewie/world-standards-engine.git
 cd world-standards-engine
 ~~~
 

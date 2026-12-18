@@ -283,10 +283,11 @@ AI 代理可以整理方案，供董事會表決。由董事決定接受哪些�
 
 要試算晶片訂單，請依照[商務評估工具的安裝步驟](docs/COMMERCE.zh-Hant.md#在本機執行)。以下指令啟動同一儲存庫中的原有決策工具。[驗證摘要](research/commerce/VERIFY.md#繁體中文複核摘要)說明四個案例為何仍未達到原先的驗收條件。
 
-先安裝 Git、Bash、Python 3.12 與 [Elan](https://lean-lang.org/install/)。請保留 Git 歷程，才能重現先前的覆核結果。首次執行審查指令會建立虛擬環境、安裝指定版本的套件、編譯 Lean 執行檔，並以 JSON 輸出介面說明。
+先安裝 Git、Bash、Python 3.12 與 [Elan](https://lean-lang.org/install/)。以下指令保留主分支的完整歷程，方便重現先前的覆核結果，並略過獨立的網站分支。首次執行審查指令會建立虛擬環境、安裝指定版本的套件、編譯 Lean 執行檔，並以 JSON 輸出介面說明。
 
 ~~~sh
-git clone https://github.com/andydrewie/world-standards-engine.git
+git clone --single-branch --branch main --no-tags \
+  https://github.com/andydrewie/world-standards-engine.git
 cd world-standards-engine
 ./scripts/review --brief --describe
 ~~~
